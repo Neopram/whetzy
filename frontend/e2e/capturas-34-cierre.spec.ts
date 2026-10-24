@@ -81,3 +81,22 @@ for (const lang of ['es', 'en'] as const) {
     });
   }
 }
+
+// 34.3: «/_ui con cada componente en sus variantes; capturas en el PR». Solo
+// existe en desarrollo (App.tsx lo carga con import.meta.env.DEV y
+// scripts/check-dev-only.mjs vigila que no llegue al build), por eso sus rótulos
+// de ejemplo van en español sin i18n. Página entera, oscuro y claro.
+for (const theme of ['dark', 'light'] as const) {
+  for (const width of [390, 1280]) {
+    test(`34.3 /_ui (${theme}, ${width} px)`, async ({ page }) => {
+      await page.setViewportSize({ width, height: 900 });
+      await page.addInitScript((th) => {
+        try { localStorage.setItem('whetzy_theme', th); } catch { /* sin almacenamiento */ }
+      }, theme);
+      await page.goto('/_ui');
+      await expect(page.getByTestId('uikit-bottomnav')).toBeVisible();
+      await waitForAnimations(page);
+      await page.screenshot({ path: `${SHOTS}/ui-kit-${theme}-${width}.png`, fullPage: true });
+    });
+  }
+}

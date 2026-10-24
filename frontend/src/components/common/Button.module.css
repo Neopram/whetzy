@@ -19,6 +19,12 @@
      (Hoy, «Comprar un comodín · 150 créditos», 2026-10-15). */
   white-space: normal;
   text-align: center;
+  /* 34.3: objetivo táctil mínimo en todos los tamaños. Sin ancho mínimo, un
+     rótulo corto («OK», «md») dejaba el botón en 21-31 px, y `sm` (salir del
+     quiz, comodines, back-office) no llegaba a 44 de alto (verificador
+     adversario, 2026-10-24). */
+  min-width: 44px;
+  min-height: 44px;
 }
 
 .btn:focus-visible {

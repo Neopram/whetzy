@@ -152,6 +152,9 @@ const PUBLIC = [
   '/landing', '/privacy', '/terms', '/refund', '/evidence', '/status', '/es/carrera', '/es/empresas', '/blog',
   '/reset-password?token=e2e-no-valido', '/verify-email?token=e2e-no-valido', '/delete-account',
   '/certificate/E2E-NO-VALIDO', '/report/e2e-no-valido', '/u/e2e-no-existe',
+  // /_ui enseña cada Button en todos sus tamaños: si uno baja de 44 px, sale aquí
+  // (verificador adversario de 34.3, 2026-10-24: `xs`, `sm` y los de rótulo corto).
+  '/_ui',
 ];
 const IN_APP: { screen: string; state?: object }[] = [
   { screen: 'stats' }, { screen: 'league' }, { screen: 'profile' }, { screen: 'duels' }, { screen: 'wallet' },
