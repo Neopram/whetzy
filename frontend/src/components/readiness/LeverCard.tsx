@@ -9,6 +9,7 @@ import { useTranslation } from 'react-i18next';
 import { bandForDomain } from '../../lib/evidenceBand';
 import type { DomainReadiness } from '../../services/api';
 import styles from './LeverCard.module.css';
+import { Button } from '../common/Button';
 
 export function LeverCard({
   lever,
@@ -40,9 +41,9 @@ export function LeverCard({
       <p className={styles.leverBody}>
         {t('readiness.leverBody', { name, weight: lever.weight_pct, band: t(`bands.${bandForDomain(lever)}`) })}
       </p>
-      <button type="button" className={styles.btnPrimary} onClick={onPractice}>
+      <Button type="button" className={styles.cta} onClick={onPractice}>
         {t('readiness.practice')}
-      </button>
+      </Button>
       <p className={styles.hint}>{t('readiness.practiceHint')}</p>
     </motion.section>
   );

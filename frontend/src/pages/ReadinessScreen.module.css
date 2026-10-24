@@ -83,24 +83,13 @@
   text-align: center;
 }
 
-.btnSecondary {
-  display: grid;
-  place-items: center;
-  gap: 2px;
+/* Volver y Empezar simulacro son el Button común (34.3); el simulacro lleva
+   debajo su formato (preguntas y minutos), por eso va en columna. */
+.stack {
   width: 100%;
-  min-height: 48px;
-  padding: var(--le-space-xs) var(--le-space-md);
-  border-radius: var(--le-radius-sm);
-  font-size: var(--le-fs-sm);
-  font-weight: var(--le-fw-bold);
+  flex-direction: column;
+  gap: 2px;
 }
-
-.btnSecondary {
-  border: 1px solid var(--le-border);
-  color: var(--le-text);
-}
-
-.btnSecondary:hover { border-color: var(--le-text-muted); }
 
 .btnMeta {
   color: var(--le-text-muted);

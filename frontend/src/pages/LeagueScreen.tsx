@@ -9,6 +9,7 @@ import styles from './LeagueScreen.module.css';
 import { listItemVariants, listVariants } from '../lib/motion';
 import { GameIcon, type GameIconName } from '../components/common/AppIcon';
 import { Loading } from '../components/common/Loading';
+import { Button } from '../components/common/Button';
 
 const TIER_META: Record<string, { icon: GameIconName }> = {
   bronze: { icon: 'bronce' }, silver: { icon: 'plata' }, gold: { icon: 'oro' },
@@ -53,7 +54,7 @@ export function LeagueScreen() {
       <div className={styles.screen}>
         <RankingTabs />
         <p className={styles.loading} role="alert">{t('league.loadError')}</p>
-        <button type="button" className={styles.retry} onClick={fetched.reload}>{t('league.retry')}</button>
+        <Button type="button" variant="ghost" className={styles.retry} onClick={fetched.reload}>{t('league.retry')}</Button>
       </div>
     );
   }

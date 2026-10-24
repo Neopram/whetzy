@@ -31,6 +31,7 @@ import { useBackGuard } from '../lib/screenHistory';
 import styles from './MockExamScreen.module.css';
 import own from './TrackExamScreen.module.css';
 import { Loading } from '../components/common/Loading';
+import { Button } from '../components/common/Button';
 
 interface Props {
   /** A track final ('track_final') or a module test-out ('test_out'). */
@@ -120,17 +121,17 @@ export function TrackExamScreen({
             {exam.error}
           </p>
         )}
-        <button
-          className={styles.primary}
+        <Button
+          className={styles.wide}
           onClick={() => void exam.start()}
           disabled={exam.phase === 'grading'}
         >
           {exam.phase === 'grading' ? t(`${ns}.starting`) : t(`${ns}.start`)}
-        </button>
+        </Button>
         {onExit && (
-          <button className={styles.secondary} onClick={onExit}>
+          <Button variant="ghost" className={styles.wide} onClick={onExit}>
             {t('back')}
-          </button>
+          </Button>
         )}
       </div>
     );
@@ -216,13 +217,13 @@ export function TrackExamScreen({
         )}
 
         <p className={styles.elapsed}>{t('mockExam.elapsed', { minutes: elapsedMinutes })}</p>
-        <button className={styles.primary} onClick={() => void exam.start()}>
+        <Button className={styles.wide} onClick={() => void exam.start()}>
           {t('trackExam.retry')}
-        </button>
+        </Button>
         {onExit && (
-          <button className={styles.secondary} onClick={onExit}>
+          <Button variant="ghost" className={styles.wide} onClick={onExit}>
             {t('back')}
-          </button>
+          </Button>
         )}
       </div>
     );

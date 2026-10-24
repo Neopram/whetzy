@@ -21,6 +21,8 @@ import { showToast } from '../components/common/Toast';
 import { useBackGuard } from '../lib/screenHistory';
 import styles from './MockExamScreen.module.css';
 import { Loading } from '../components/common/Loading';
+import { Button } from '../components/common/Button';
+import btn from '../components/common/Button.module.css';
 
 type Phase = 'intro' | 'running' | 'grading' | 'result';
 /** `mock` rehearses the real exam; `certifying` is the paid sitting that can earn a certificate (38.7). */
@@ -159,9 +161,9 @@ export function MockExamScreen({ trackId, questionCount, durationMinutes, onExit
         </p>
         <p className={styles.intro}>{t('trackExam.unansweredCountsWrong')}</p>
         {error && <p className={styles.error} role="alert">{error}</p>}
-        <button className={styles.primary} onClick={() => void start('mock')} disabled={phase === 'grading'}>
+        <Button className={styles.wide} onClick={() => void start('mock')} disabled={phase === 'grading'}>
           {phase === 'grading' ? t('mockExam.starting') : t('mockExam.start')}
-        </button>
+        </Button>
 
         {access && (
           <section className={styles.certifying} aria-labelledby="certifying-title" data-testid="certifying">
@@ -174,17 +176,17 @@ export function MockExamScreen({ trackId, questionCount, durationMinutes, onExit
               <p className={styles.intro} role="note">{t('mockExam.certUnavailable')}</p>
             )}
             {access.available && !access.can_start && (
-              <a className={styles.primary} href={checkoutHref('certification', trackId)}>
+              <a className={`${btn.btn} ${btn.primary} ${btn.md} ${btn.full}`} href={checkoutHref('certification', trackId)}>
                 {t('mockExam.certBuy')}
               </a>
             )}
-            <button
-              className={styles.secondary}
+            <Button
+              variant="ghost" className={styles.wide}
               onClick={() => void start('certifying')}
               disabled={phase === 'grading' || !access.can_start}
             >
               {t('mockExam.certStart')}
-            </button>
+            </Button>
           </section>
         )}
       </div>
@@ -267,13 +269,13 @@ export function MockExamScreen({ trackId, questionCount, durationMinutes, onExit
         </ul>
 
         <p className={styles.elapsed}>{t('mockExam.elapsed', { minutes: elapsedMinutes })}</p>
-        <button className={styles.primary} onClick={() => void start()}>
+        <Button className={styles.wide} onClick={() => void start()}>
           {mode === 'certifying' ? t('mockExam.certRetry') : t('mockExam.retry')}
-        </button>
+        </Button>
         {onExit && (
-          <button className={styles.secondary} onClick={onExit}>
+          <Button variant="ghost" className={styles.wide} onClick={onExit}>
             {t('back')}
-          </button>
+          </Button>
         )}
       </div>
     );

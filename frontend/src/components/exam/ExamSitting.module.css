@@ -121,20 +121,8 @@
 
 .nav { display: flex; gap: var(--le-space-xs); }
 
-.primary,
-.secondary {
-  flex: 1;
-  min-height: 48px;
-  border-radius: var(--le-radius-sm);
-  font-size: var(--le-fs-sm);
-  font-weight: var(--le-fw-bold);
-}
-
-.primary { background: var(--le-brand); color: var(--le-text-inverse); }
-.primary:hover:not(:disabled) { background: var(--le-brand-2); }
-.secondary { border: 1px solid var(--le-border); color: var(--le-text); }
-.secondary:hover:not(:disabled) { border-color: var(--le-text-muted); }
-.secondary:disabled { color: var(--le-text-muted); cursor: default; }
+/* Anterior, Siguiente y Entregar son el Button común (34.3): aquí solo el reparto. */
+.grow { flex: 1; }
 
 .confirm {
   display: grid;

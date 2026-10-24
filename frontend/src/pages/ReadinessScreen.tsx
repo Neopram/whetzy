@@ -11,6 +11,7 @@ import { LeverCard } from '../components/readiness/LeverCard';
 import { biggestLever } from '../lib/readinessLever';
 import styles from './ReadinessScreen.module.css';
 import { Loading } from '../components/common/Loading';
+import { Button } from '../components/common/Button';
 
 interface Props {
   trackId: string;
@@ -54,7 +55,7 @@ export function ReadinessScreen({ trackId, onExit }: Props) {
     return (
       <div className={styles.screen}>
         <p className={styles.muted}>{error ?? t('readiness.errorLoading')}</p>
-        <button type="button" className={styles.btnSecondary} onClick={onExit}>{t('back')}</button>
+        <Button type="button" variant="ghost" className={styles.stack} onClick={onExit}>{t('back')}</Button>
       </div>
     );
   }
@@ -120,9 +121,9 @@ export function ReadinessScreen({ trackId, onExit }: Props) {
         ))}
       </motion.ul>
 
-      <button
+      <Button
         type="button"
-        className={styles.btnSecondary}
+        variant="ghost" className={styles.stack}
         onClick={() => {
           onExit();
           startMockExam(trackId, track?.exam_question_count ?? undefined, track?.exam_duration_minutes ?? undefined);
@@ -134,7 +135,7 @@ export function ReadinessScreen({ trackId, onExit }: Props) {
             {t('mockExam.format', { count: track.exam_question_count, minutes: track.exam_duration_minutes })}
           </span>
         )}
-      </button>
+      </Button>
 
       <p className={styles.explainer}>{t('readiness.explainer')}</p>
     </div>
