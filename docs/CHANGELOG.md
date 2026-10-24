@@ -5,6 +5,26 @@ Versioning: [Semantic Versioning](https://semver.org/)
 
 ---
 
+## [Unreleased] — 2026-10-24 (serie 34, cierre: un solo botón en toda la app y la landing móvil enseña el producto)
+
+**ES**
+
+- Todas las acciones de la app usan el mismo botón: Lección, Prueba de nivel, Playground, Proyectos, Quiz, Rutas, exámenes, Liga, Preparación, Hoy, Cartera, Checkout, Marketplace, Informe, Certificado, tutor, Legal, Blog y los avisos. Los botones que se quedan propios son piezas de la interfaz (opciones, pestañas, interruptores, filas, iconos de cerrar).
+- Landing en el móvil: la vista previa de una pregunta de Whetzy sale en la primera pantalla, justo debajo de los botones.
+- Todo lo que se toca mide al menos 44 px en toda la app («Volver» de Proyectos medía 33), y el foco con teclado se ve siempre.
+- Playground: el editor ya no empuja la pantalla 16 px al cargar.
+- `/_ui` enseña también la barra superior y la inferior.
+
+**EN**
+
+- Every action in the app uses the same button: Lesson, Placement, Playground, Projects, Quiz, Paths, exams, League, Readiness, Today, Wallet, Checkout, Marketplace, Report, Certificate, tutor, Legal, Blog and the notices. The buttons that stay custom are interface pieces (options, tabs, switches, rows, close icons).
+- Landing on mobile: the preview of a Whetzy question shows on the first screen, right below the buttons.
+- Everything you tap is at least 44 px across the app (Projects' «Back» was 33), and keyboard focus is always visible.
+- Playground: the editor no longer pushes the screen 16 px down when it loads.
+- `/_ui` also shows the top and bottom bars.
+
+---
+
 ## [Unreleased] — 2026-10-24 (series 34 y 46: accesibilidad en cada ruta, esqueletos, cifras que cuentan)
 
 **ES**

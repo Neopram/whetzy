@@ -382,11 +382,11 @@ uno. Sin H.11 y H.SEED, nada de esta serie existe para un usuario.
 | 34.12 | **2** | Plural e idioma en la UI: `HomeScreen.tsx` sin `count`… | **DONE** | `772fe5d` → §T |
 | 34.1 | **0** | Devolver el estilo a las 13 pantallas rotas: por fichero,… | **DONE** | `e58b6b2` → §T |
 | 34.2 | **1** | **Un solo juego de tokens**: una sola fuente (`src/theme/tokens.css` o… | **DONE** | 2026-10-24 verificador: 0 `var(--x, #`, sin `src/theme/`, contraste 79/79, claro mantenido (DECISIONS «Marca») → §T |
-| 34.3 | **1** | Componentes base al estilo de la landing: `Button`, `Card`… | **PARCIAL** | `Button` en Auth, Duelo, Perfil, Quiz (#214, #216); cargando con nombre (`d083aa4`). Falta en Tracks, exámenes, Cartera, Lección… → §T |
+| 34.3 | **1** | Componentes base al estilo de la landing: `Button`, `Card`… | **PARCIAL** | 2026-10-24: `Button` común en toda la app (90 piezas propias en lista blanca), `/_ui` con las 14 y Modal/Sheet abiertos, 44 px en todo tamaño, foco visible (guarda). Verificador: 3 refutaciones; arregladas 2, la 3.ª pide el PR → §T |
 | 34.4 | **1** | **Primer uso**: Auth (login, registro, OAuth, olvido/reset), Onboarding,… | **PARCIAL** | 2026-10-16: Auth y olvido/reset con `Button` (#214, #216); «atrás» y `replace` en la entrada (#215). Falta `ttfq-prod.spec.ts` contra producción (dueño) → §T |
 | 34.5 | **1** | Aprendizaje: Home, Tracks, Lesson y Quiz (con Monaco, WhyB… | **DONE** | → §T |
-| 34.6 | **2** | **Progreso y social**: Profile, Stats, League, Duel, Readiness, MockExam,… | **PARCIAL** | Stats con bandas y cifras que cuentan, Liga ▲▼ con nombre, Cartera con error y saldo que cuenta (2026-10-24) → §T |
-| 34.7 | **2** | **Resto**: Admin, Instructor, Marketplace, Legal, Evidence, DeleteAccount | **PARCIAL** | Admin solo dueño (#202) y 403 honesto (`d083aa4`), Instructor en módulo (#327), Evidencia AA (`d083aa4`) → §T |
+| 34.6 | **2** | **Progreso y social**: Profile, Stats, League, Duel, Readiness, MockExam,… | **PARCIAL** | 2026-10-24: capturas ES/EN 390/1280 contra el backend real y auditoría: 0 datos inventados (`docs/ui-snapshots/34-cierre`). Falta el verificador → §T |
+| 34.7 | **2** | **Resto**: Admin, Instructor, Marketplace, Legal, Evidence, DeleteAccount | **PARCIAL** | Admin solo dueño (#202) y 403 honesto (`d083aa4`); 2026-10-24 capturas ES/EN y auditoría con 34.6. Falta el verificador → §T |
 | 34.8 | **2** | Regresión visual: Playwright con capturas por ruta (ES/EN × móvil/… | **DONE** | 2026-10-24 verificador (2.ª vuelta): `e2e/axe-rutas.spec.ts` 50 casos, ES/EN × oscuro/claro; huecos: `/admin` del dueño, Quiz solo es/oscuro. Visual: 20/64 baselines no casan aquí, igual en la base → §T |
 | 34.9 | **2** | Verificación y re-puntuación: verificador adversario (protocolo §7… | **PARCIAL** | 2026-10-24: verificador sobre 34.2 y 34.8; teardown §15 con capturas fechadas. Resto, al cerrar cada fila → §I |
 
