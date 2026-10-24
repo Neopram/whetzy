@@ -65,6 +65,11 @@ async function auditTargets(page: import('@playwright/test').Page, where: string
       // privacidad», #318) van en línea con el texto, como pide 2.5.8.
       if (el.tagName === 'A' && style.display === 'inline' && el.closest('p')) return;
 
+      // El editor de código: el objetivo es la caja entera de Monaco (cientos de
+      // px), no su <textarea> interna, que Monaco mueve y redimensiona según el
+      // cursor (salió a 163x38 una vez de cada pocas en el Playground, 2026-10-24).
+      if (el.closest('.monaco-editor')) return;
+
       // A checkbox/radio wrapped in its own <label> isn't the real target —
       // the label (AuthScreen.tsx's age-confirmation row) is what receives
       // the click and toggles the input; the input itself stays UA-sized.

@@ -129,20 +129,11 @@
   font-size: var(--le-fs-sm);
 }
 
-.btnStudy {
+/* Las acciones de Hoy son el Button común (34.3): aquí solo su sitio. */
+.study {
   width: 100%;
-  min-height: 48px;
   margin-top: var(--le-space-xs);
-  border-radius: var(--le-radius-sm);
-  background: var(--le-brand);
-  color: var(--le-text-inverse);
-  font-size: var(--le-fs-sm);
-  font-weight: var(--le-fw-bold);
-  letter-spacing: 0.04em;
-  transition: background var(--le-transition-base);
 }
-
-.btnStudy:hover { background: var(--le-brand-2); }
 
 .split { display: grid; gap: var(--le-space-md); }
 
@@ -185,19 +176,7 @@
   line-height: 1;
 }
 
-.btnSecondary {
-  align-self: flex-start;
-  min-height: 44px;
-  padding: var(--le-space-xs) var(--le-space-lg);
-  border: 1px solid var(--le-border);
-  border-radius: var(--le-radius-sm);
-  background: var(--le-bg-elevated);
-  color: var(--le-text);
-  font-size: var(--le-fs-sm);
-  font-weight: var(--le-fw-semibold);
-}
-
-.btnSecondary:hover { border-color: var(--le-text-muted); }
+.alignStart { align-self: flex-start; }
 
 .decay {
   display: grid;
@@ -273,15 +252,6 @@
   font-family: var(--le-font-mono);
   font-size: var(--le-fs-xs);
 }
-
-.link {
-  min-height: 44px;
-  color: var(--le-text-muted);
-  font-size: var(--le-fs-sm);
-  font-weight: var(--le-fw-semibold);
-}
-
-.link:hover { color: var(--le-brand-text); }
 
 .trackList { display: grid; border-top: 1px solid var(--le-border); }
 

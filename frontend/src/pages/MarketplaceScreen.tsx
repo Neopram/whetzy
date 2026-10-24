@@ -8,6 +8,7 @@ import { StaggerItem, StaggerList } from '../components/common/Stagger';
 import styles from './MarketplaceScreen.module.css';
 import { TrackIcon } from '../components/common/AppIcon';
 import { Loading } from '../components/common/Loading';
+import { Button } from '../components/common/Button';
 
 /**
  * Catálogo de lo que se puede estudiar.
@@ -161,20 +162,21 @@ export function MarketplaceScreen() {
                 )}
 
                 <div className={styles.mktCardActions}>
-                  <button
+                  <Button
                     type="button"
-                    className={`${styles.mktBtn} ${styles.mktBtnPrimary}`}
+                    className={styles.grow}
                     onClick={() => void study(tr.id)}
                   >
                     {empezado ? t('marketplace.continue') : t('marketplace.start')}
-                  </button>
-                  <button
+                  </Button>
+                  <Button
                     type="button"
-                    className={styles.mktBtn}
+                    variant="ghost"
+                    className={styles.grow}
                     onClick={() => setScreen('tracks')}
                   >
                     {t('marketplace.see_syllabus')}
-                  </button>
+                  </Button>
                 </div>
               </StaggerItem>
             );

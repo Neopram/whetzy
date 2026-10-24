@@ -5,9 +5,9 @@
  * de duelo) y `quiz.spec.ts` se quedaron buscando clases que ya no existían, y
  * ni vitest ni el nivel 2 corren los E2E. Esta guarda falla si un E2E nombra
  * una clase que no está en ningún `.module.css` de `src/`. Límite: si otra
- * pantalla conserva una clase con el mismo nombre (`.btnStudy` sigue en
- * Hoy), la guarda no lo ve; por eso los botones se buscan por su
- * nombre accesible, no por la clase.
+ * pantalla conserva una clase con el mismo nombre (`.btnStudy` siguió en
+ * Hoy hasta el 2026-10-24), la guarda no lo ve; por eso los botones se buscan
+ * por su nombre accesible, no por la clase.
  */
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';

@@ -11,6 +11,7 @@ import { useTranslation } from 'react-i18next';
 
 import { API_BASE_URL, type CertificatePublic } from '../../services/api';
 import styles from './CertificateCard.module.css';
+import { Button } from '../common/Button';
 
 /** Where the certificate lives. Built from the current origin so it is right in
  *  dev, in preview and in production without a build-time constant to forget. */
@@ -93,9 +94,9 @@ export function CertificateCard({ certificate, showShare = true }: Props) {
       {showShare && (
         <>
           <p className={styles.url}>{url}</p>
-          <button className={styles.copy} onClick={() => void copy()}>
+          <Button variant="success" className={styles.copy} onClick={() => void copy()}>
             {copied ? t('certificate.copied') : t('certificate.copyLink')}
-          </button>
+          </Button>
           <a
             className={styles.badge}
             href={`${API_BASE_URL}/exams/certificates/${certificate.code}/badge`}

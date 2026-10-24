@@ -16,6 +16,7 @@ import { Loading } from '../components/common/Loading';
 import { ErrorState } from '../components/common/ErrorState';
 import { CountUp } from '../components/quiz/CountUp';
 import { DUR } from '../lib/motion';
+import { Button } from '../components/common/Button';
 
 export default function WalletScreen() {
   const { t, i18n } = useTranslation();
@@ -209,14 +210,14 @@ export default function WalletScreen() {
                 </span>
                 <span className={styles.amount}>−{s.cost}</span>
                 {s.item === 'mastery_report' && !native && (
-                  <button
+                  <Button
                     type="button"
-                    className={styles.btnSecondary}
+                    variant="ghost" className={styles.noShrink}
                     disabled={reportBusy || (balance?.balance ?? 0) < s.cost}
                     onClick={() => void buyReport()}
                   >
                     {t('wallet.reportCta')}
-                  </button>
+                  </Button>
                 )}
               </StaggerItem>
             ))}
@@ -237,9 +238,9 @@ export default function WalletScreen() {
           <p className={styles.muted}>{t('wallet.referralDesc')}</p>
           <div className={styles.referralCode}>
             <code>{referral.code}</code>
-            <button className={styles.btnSecondary} onClick={handleCopy} type="button">
+            <Button variant="ghost" className={styles.noShrink} onClick={handleCopy} type="button">
               {copied ? t('wallet.copied') : t('wallet.copyCode')}
-            </button>
+            </Button>
           </div>
         </section>
       )}
@@ -258,9 +259,9 @@ export default function WalletScreen() {
               placeholder={t('wallet.promoPlaceholder')}
               autoComplete="off"
             />
-            <button className={styles.btnSecondary} type="submit" disabled={promoLoading || !promoCode.trim()}>
+            <Button variant="ghost" className={styles.noShrink} type="submit" disabled={promoLoading || !promoCode.trim()}>
               {t('wallet.redeem')}
-            </button>
+            </Button>
           </form>
           {promoMsg && (
             <p className={promoMsg.ok ? styles.promoSuccess : styles.promoError} role="status">

@@ -18,6 +18,7 @@ import { LeverCard } from '../components/readiness/LeverCard';
 import styles from './HomeScreen.module.css';
 import { TrackIcon } from '../components/common/AppIcon';
 import { Loading } from '../components/common/Loading';
+import { Button } from '../components/common/Button';
 
 // Saludo entero por clave: «Buenos» + «noches» salía «Buenos noches».
 function greetingKey(): 'home.greetingMorning' | 'home.greetingAfternoon' | 'home.greetingEvening' {
@@ -138,9 +139,9 @@ export function HomeScreen() {
           {activeTrackId
             ? <span>{t('home.activeTrack', { name: activeTrack ? (lang === 'es' ? activeTrack.name_es : activeTrack.name_en) : activeTrackId })}</span>
             : <span>{t('home.noActiveTrack')}</span>}
-          <button type="button" className={styles.link} onClick={browseTracks}>
+          <Button type="button" variant="text" onClick={browseTracks}>
             {activeTrackId ? t('home.changeTrack') : t('home.chooseTrack')}
-          </button>
+          </Button>
         </p>
       </motion.header>
 
@@ -171,9 +172,9 @@ export function HomeScreen() {
           {skills.error !== null ? (
             <>
               <p className={styles.threshold} role="alert">{t('home.bandError')}</p>
-              <motion.button className={styles.btnStudy} onClick={skills.reload} whileTap={{ scale: 0.98 }}>
+              <Button className={styles.study} onClick={skills.reload}>
                 {t('home.retryBand')}
-              </motion.button>
+              </Button>
             </>
           ) : (
             <div className={skills.loading ? styles.bandPending : styles.bandBody} aria-hidden={skills.loading || undefined}>
@@ -213,12 +214,12 @@ export function HomeScreen() {
             // Segundo §7 de 43.5: si el currículo no carga no hay forma de
             // saber la siguiente lección; lanzar un quiz entonces es lo mismo
             // que pulsar mientras carga. Se ofrece reintentar.
-            <motion.button className={styles.btnStudy} onClick={cur.reload} whileTap={{ scale: 0.98 }}>
+            <Button className={styles.study} onClick={cur.reload}>
               {t('home.retry')}
-            </motion.button>
+            </Button>
           ) : (
-          <motion.button
-            className={styles.btnStudy}
+          <Button
+            className={styles.study}
             // §7 de 43.5: mientras carga el currículo de la ruta activa no se
             // sabe cuál es la siguiente lección; pulsar entonces lanzaba un quiz
             // y el backend respondía `needs_lesson`. Sin ruta activa no hay
@@ -229,10 +230,9 @@ export function HomeScreen() {
               if (nextLessonId) startLesson(nextLessonId);
               else startQuiz('study', 10, activeTrackId ? { trackId: activeTrackId } : undefined);
             }}
-            whileTap={{ scale: 0.98 }}
           >
             {t('home.studyNow')}
-          </motion.button>
+          </Button>
           )}
         </motion.section>
       </div>
@@ -247,9 +247,9 @@ export function HomeScreen() {
                 <p className={styles.reviewCount}>
                   <strong>{reviewsDue}</strong> {t('home.reviewsPending')}
                 </p>
-                <button type="button" className={styles.btnSecondary} onClick={() => startQuiz('review', reviewsDue, activeTrackId ? { trackId: activeTrackId } : undefined)}>
+                <Button type="button" variant="ghost" className={styles.alignStart} onClick={() => startQuiz('review', reviewsDue, activeTrackId ? { trackId: activeTrackId } : undefined)}>
                   {t('home.review')}
-                </button>
+                </Button>
               </>
             ) : (
               // «Vuelve mañana» no casa con una lista de skills que se olvidan hoy.
@@ -318,9 +318,9 @@ export function HomeScreen() {
         <motion.section className={styles.section} variants={listItemVariants}>
           <div className={styles.cardHeader}>
             <h2 className={styles.sectionTitle}>{activeTrackId ? t('home.otherTracks') : t('home.yourTracks')}</h2>
-            <button type="button" className={styles.link} onClick={() => setScreen('tracks')}>
+            <Button type="button" variant="text" onClick={() => setScreen('tracks')}>
               {t('home.allTracks')} →
-            </button>
+            </Button>
           </div>
           <div className={styles.trackList}>
             {shownTracks.map((tr) => (

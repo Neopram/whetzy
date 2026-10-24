@@ -70,16 +70,8 @@
   background: var(--le-bg-elevated);
   box-shadow: inset 0 0 0 1px var(--le-border);
 }
-.headerCta {
-  flex-shrink: 0; border: none; cursor: pointer;
-  border-radius: var(--le-radius-full);
-  background: var(--le-brand);
-  color: var(--le-text-inverse);
-  padding: 0.5rem 1.25rem; font-size: 0.875rem; font-weight: 800;
-  transition: transform var(--le-transition-fast);
-  display: inline-flex; align-items: center; min-height: 44px;
-}
-.headerCta:hover { transform: translateY(-2px); }
+/* Las CTA de la landing usan las clases del Button común (34.3); aquí solo su sitio. */
+.headerCta { flex-shrink: 0; }
 .loginLink {
   flex-shrink: 0; white-space: nowrap;
   font-size: 0.875rem; font-weight: 700; color: var(--le-text-secondary);
@@ -99,7 +91,8 @@
   .headerActions { gap: 0.5rem; }
   .langBtn { width: 1.75rem; height: 1.75rem; min-width: 44px; min-height: 44px; }
   .loginLink { padding-inline: 0; }
-  .headerCta { padding: 0.5rem 0.75rem; font-size: 0.8125rem; }
+  /* A 390 px la cabecera va justa: la CTA se compacta sin bajar de 44 px. */
+  a.headerCta { padding: 0.5rem 0.75rem; font-size: 0.8125rem; }
 }
 @media (max-width: 379px) {
   .navContainer { padding-inline: 0.75rem; }
@@ -160,24 +153,6 @@
   margin-top: 2rem; display: flex; flex-direction: column; gap: 0.75rem;
 }
 @media (min-width: 640px) { .heroActions { flex-direction: row; } }
-.primaryBtn {
-  display: inline-flex; align-items: center; justify-content: center;
-  border: none; cursor: pointer;
-  border-radius: var(--le-radius-full);
-  background: var(--le-brand);
-  color: var(--le-text-inverse);
-  padding: 0.875rem 1.75rem; font-size: 1rem; font-weight: 800;
-  transition: transform var(--le-transition-fast);
-}
-.primaryBtn:hover { transform: translateY(-2px); }
-.secondaryBtn {
-  display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
-  border-radius: var(--le-radius-full);
-  border: 1px solid var(--le-border);
-  color: var(--le-text);
-  padding: 0.875rem 1.75rem; font-size: 1rem; font-weight: 700;
-  text-decoration: none;
-}
 
 
 /* Maqueta de la app en HTML (components/landing): quieta, sin flotado. */
@@ -327,14 +302,7 @@
 .perksList { list-style: none; margin: 1.5rem 0 0; padding: 0; display: grid; gap: 0.75rem; font-size: 0.875rem; }
 .perkItem { display: flex; align-items: flex-start; gap: 0.625rem; }
 .perkCheck { margin-top: 0.125rem; width: 1rem; height: 1rem; flex-shrink: 0; color: var(--le-text-muted); }
-.planCta, .planCtaFeatured {
-  margin-top: 2rem; width: 100%; cursor: pointer; border: none;
-  display: block; border-radius: 9999px; padding: 0.75rem 1.5rem;
-  text-align: center; font-size: 0.875rem; font-weight: 800;
-}
-/* El acento solo en el plan destacado; los demás, botón secundario. */
-.planCta { border: 1px solid var(--le-border); background: transparent; color: var(--le-text); }
-.planCtaFeatured { background: var(--le-brand); color: var(--le-text-inverse); }
+.planCta { margin-top: 2rem; }
 
 /* Testimonials */
 .testimonialsGrid { display: grid; gap: 1.25rem; margin-top: 0; }
@@ -365,16 +333,7 @@
 }
 @media (min-width: 640px) { .finalCtaHeading { font-size: 3rem; } }
 .finalCtaSubheading { margin: 1rem auto 0; max-width: 32rem; color: var(--le-text-secondary); }
-.finalCtaBtn {
-  margin-top: 2rem; cursor: pointer; border: none;
-  display: inline-flex; align-items: center; justify-content: center;
-  border-radius: 9999px;
-  background: var(--le-brand);
-  color: var(--le-text-inverse);
-  padding: 1rem 2rem; font-size: 1rem; font-weight: 800;
-  transition: transform var(--le-transition-fast);
-}
-.finalCtaBtn:hover { transform: translateY(-2px); }
+.finalCtaBtn { margin-top: 2rem; }
 
 /* Footer en columnas: solo enlaces que existen (sin redes ni blog). */
 .footer { border-top: 1px solid var(--le-border); padding: 3.5rem 1.25rem 2rem; }
@@ -394,16 +353,6 @@
   max-width: 80rem; margin: 2.5rem auto 0; padding-top: 1.5rem;
   border-top: 1px solid var(--le-border);
   font-size: 0.8125rem; color: var(--le-text-secondary);
-}
-
-/* Las CTA son <a> (34.x): mismo aspecto que cuando eran <button>. */
-.headerCta, .primaryBtn, .planCta, .planCtaFeatured, .finalCtaBtn {
-  text-decoration: none;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  box-sizing: border-box;
 }
 
 /* «Próximamente» + nota no caben en una línea a 390 px. */

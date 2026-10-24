@@ -55,15 +55,8 @@
 
 .note { color: var(--le-text-muted); font-size: var(--le-fs-xs); line-height: 1.5; }
 
-.print {
-  align-self: center;
-  min-height: 44px;
-  padding: 0 var(--le-space-lg);
-  border: 1px solid var(--le-border);
-  border-radius: var(--le-radius-sm);
-  color: var(--le-text);
-  font-weight: var(--le-fw-bold);
-}
+/* Imprimir es el Button común (34.3); la clase queda para colocarlo y para ocultarlo al imprimir. */
+.print { align-self: center; }
 
 @media print {
   .print { display: none; }
