@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test';
-import { registerUser, markLessonSeen, answerCurrentQuestion, uniqueUsername } from './helpers';
+import { registerUser, markLessonSeen, answerCurrentQuestion, uniqueUsername, waitForAnimations } from './helpers';
 
 /**
  * 34.3's own criterion: every interactive control reachable at a 390px
@@ -138,3 +138,70 @@ test.describe('34.3: objetivos tactiles >= 44x44px a 390px', () => {
     expect(allFindings, summary).toHaveLength(0);
   });
 });
+
+// Serie 34 (cierre, 2026-10-24): el resto de la app, con el mismo recorrido que
+// `axe-rutas.spec.ts`. Las pantallas internas sin ruta propia se abren por el
+// store, como hace la app.
+type StoreW = { __whetzyStore: { setState: (s: object) => void } };
+const PUBLIC = [
+  '/landing', '/privacy', '/terms', '/refund', '/evidence', '/status', '/es/carrera', '/es/empresas', '/blog',
+  '/reset-password?token=e2e-no-valido', '/verify-email?token=e2e-no-valido', '/delete-account',
+  '/certificate/E2E-NO-VALIDO', '/report/e2e-no-valido', '/u/e2e-no-existe',
+];
+const IN_APP: { screen: string; state?: object }[] = [
+  { screen: 'stats' }, { screen: 'league' }, { screen: 'profile' }, { screen: 'duels' }, { screen: 'wallet' },
+  { screen: 'marketplace' }, { screen: 'playground' }, { screen: 'projects' }, { screen: 'instructor' },
+  { screen: 'readiness', state: { readinessTrackId: 'track09' } },
+  { screen: 'placement', state: { placementTrackId: 'track01' } },
+  { screen: 'mockexam', state: { mockExamTrackId: 'track09' } },
+  { screen: 'trackexam', state: { trackExamTargetId: 'track01', trackExamKind: 'track_final' } },
+];
+
+test.describe('34.3: objetivos tactiles >= 44x44px en el resto de la app', () => {
+  test.use({ viewport: VIEWPORT });
+
+  test('rutas públicas', async ({ page }) => {
+    test.setTimeout(300_000);
+    const allFindings: Finding[] = [];
+
+    for (const path of PUBLIC) {
+      await page.goto(path);
+      await expect(page.locator('h1, h2').first()).toBeVisible({ timeout: 15_000 });
+      await waitForAnimations(page);
+      allFindings.push(...await auditTargets(page, path));
+    }
+
+    report(allFindings);
+  });
+
+  // Página nueva: el alta tras recorrer las públicas en la misma pestaña se
+  // quedaba en el formulario (2026-10-24).
+  test('Hoy y pantallas internas', async ({ page }) => {
+    test.setTimeout(300_000);
+    const allFindings: Finding[] = [];
+    await registerUser(page, { username: uniqueUsername('e2e_touch_all_'), displayName: 'Touch All' });
+    await waitForAnimations(page);
+    allFindings.push(...await auditTargets(page, 'Hoy'));
+    for (const { screen, state } of IN_APP) {
+      await page.evaluate(([s, extra]) => {
+        (window as unknown as StoreW).__whetzyStore.setState({ ...(extra as object), currentScreen: s });
+      }, [screen, state ?? {}] as const);
+      await expect(page.getByTestId('home-active-track')).toHaveCount(0);
+      await expect(page.locator('[aria-busy="true"]:visible')).toHaveCount(0, { timeout: 20_000 });
+      await waitForAnimations(page);
+      allFindings.push(...await auditTargets(page, screen));
+      await page.evaluate(() => (window as unknown as StoreW).__whetzyStore.setState({ currentScreen: 'home' }));
+      await expect(page.getByTestId('home-active-track')).toBeVisible({ timeout: 15_000 });
+    }
+
+    report(allFindings);
+  });
+});
+
+function report(allFindings: Finding[]) {
+  const summary = allFindings
+    .map((f) => `  ${f.where}: <${f.role}> "${f.name}" — ${f.width}x${f.height}px (maquetación ${f.layout})`)
+    .join('\n');
+  console.log(allFindings.length === 0 ? 'Sin objetivos por debajo de 44x44px.' : `${allFindings.length} objetivo(s):\n${summary}`);
+  expect(allFindings, summary).toHaveLength(0);
+}

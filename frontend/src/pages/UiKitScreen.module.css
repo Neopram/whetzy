@@ -63,3 +63,15 @@
   font-size: 0.85rem;
   color: var(--le-text-muted);
 }
+
+/* Marco para TopBar y BottomNav (34.3): `transform` convierte el marco en el
+   bloque contenedor de sus hijos `position: fixed`. */
+.chromeFrame {
+  position: relative;
+  transform: translateZ(0);
+  height: 88px;
+  overflow: hidden;
+  border: 1px solid var(--le-border);
+  border-radius: var(--le-radius-md);
+  background: var(--le-bg);
+}

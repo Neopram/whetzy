@@ -11,6 +11,8 @@ import { Sheet } from '../components/common/Sheet';
 import { Skeleton, SkeletonText } from '../components/common/Skeleton';
 import { TabsNav, type TabItem } from '../components/common/TabsNav';
 import { showToast, Toast } from '../components/common/Toast';
+import { TopBar } from '../components/layout/TopBar';
+import { BottomNav } from '../components/layout/BottomNav';
 import styles from './UiKitScreen.module.css';
 
 /**
@@ -146,6 +148,16 @@ export function UiKitScreen() {
       <Section title="TabsNav">
         <TabsNav tabs={TABS} activeTab={tab} onChange={setTab} />
         <p className={styles.tabResult}>Pestaña activa: {tab}</p>
+      </Section>
+
+      {/* Las dos barras son `position: fixed`: el marco lleva `transform`, que lo
+          hace bloque contenedor, y así se ven aquí en vez de sobre la página. */}
+      <Section title="TopBar">
+        <div className={styles.chromeFrame} data-testid="uikit-topbar"><TopBar /></div>
+      </Section>
+
+      <Section title="BottomNav">
+        <div className={styles.chromeFrame} data-testid="uikit-bottomnav"><BottomNav /></div>
       </Section>
     </div>
   );
