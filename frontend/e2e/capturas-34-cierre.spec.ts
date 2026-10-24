@@ -97,6 +97,15 @@ for (const theme of ['dark', 'light'] as const) {
       await expect(page.getByTestId('uikit-bottomnav')).toBeVisible();
       await waitForAnimations(page);
       await page.screenshot({ path: `${SHOTS}/ui-kit-${theme}-${width}.png`, fullPage: true });
+      // Modal y Sheet solo se ven abiertos: una captura de cada uno.
+      for (const [name, file] of [['Abrir Modal', 'modal'], ['Abrir Sheet', 'sheet']] as const) {
+        await page.getByRole('button', { name }).click();
+        await expect(page.getByRole('dialog')).toBeVisible();
+        await waitForAnimations(page);
+        await page.screenshot({ path: `${SHOTS}/ui-kit-${file}-${theme}-${width}.png` });
+        await page.keyboard.press('Escape');
+        await expect(page.getByRole('dialog')).toHaveCount(0);
+      }
     });
   }
 }

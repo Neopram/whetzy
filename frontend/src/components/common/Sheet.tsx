@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useEffect, useId, useRef } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { createPortal } from 'react-dom';
 import { backdropVariants, sheetVariants } from '../../lib/motion';
@@ -12,6 +12,9 @@ interface SheetProps {
 }
 
 export function Sheet({ open, onClose, title, children }: SheetProps) {
+  const panel = useRef<HTMLDivElement>(null);
+  const titleId = useId();
+
   useEffect(() => {
     if (!open) return;
     const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') onClose(); };
@@ -19,6 +22,15 @@ export function Sheet({ open, onClose, title, children }: SheetProps) {
     document.body.style.overflow = 'hidden';
     return () => { document.removeEventListener('keydown', onKey); document.body.style.overflow = ''; };
   }, [open, onClose]);
+
+  // 34.3 (verificador adversario, 2026-10-24): al abrir, el foco entra en el
+  // panel; al cerrar, vuelve a quien lo abrió. Antes se quedaba detrás del fondo.
+  useEffect(() => {
+    if (!open) return;
+    const before = document.activeElement as HTMLElement | null;
+    panel.current?.focus();
+    return () => before?.focus();
+  }, [open]);
 
   return createPortal(
     <AnimatePresence>
@@ -40,9 +52,12 @@ export function Sheet({ open, onClose, title, children }: SheetProps) {
             exit="exit"
             role="dialog"
             aria-modal="true"
+            aria-labelledby={title ? titleId : undefined}
+            ref={panel}
+            tabIndex={-1}
           >
             <div className={styles.handle} aria-hidden="true" />
-            {title && <h2 className={styles.title}>{title}</h2>}
+            {title && <h2 id={titleId} className={styles.title}>{title}</h2>}
             {children}
           </motion.div>
         </>

@@ -41,8 +41,10 @@
 
 .closeBtn {
   flex-shrink: 0;
-  width: 32px;
-  height: 32px;
+  /* 44 px: objetivo táctil mínimo (34.3). Con 32 lo marcó el segundo
+     verificador adversario el 2026-10-24; el Modal sale en toda la app. */
+  width: 44px;
+  height: 44px;
   border-radius: var(--le-radius-full);
   background: var(--le-border-light);
   color: var(--le-text-secondary);

@@ -179,6 +179,18 @@ test.describe('34.3: objetivos tactiles >= 44x44px en el resto de la app', () =>
       allFindings.push(...await auditTargets(page, path));
     }
 
+    // Modal y Sheet solo montan su panel abiertos: cerrados, su ✕ no se medía
+    // (segundo verificador de 34.3, 2026-10-24: el ✕ del Modal era de 32 px).
+    await page.goto('/_ui');
+    for (const name of ['Abrir Modal', 'Abrir Sheet']) {
+      await page.getByRole('button', { name }).click();
+      await expect(page.getByRole('dialog')).toBeVisible();
+      await waitForAnimations(page);
+      allFindings.push(...await auditTargets(page, `/_ui ${name}`));
+      await page.keyboard.press('Escape');
+      await expect(page.getByRole('dialog')).toHaveCount(0);
+    }
+
     report(allFindings);
   });
 
