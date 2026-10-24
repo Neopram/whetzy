@@ -305,7 +305,7 @@ export function CheckoutScreen() {
           </Button>
         )}
         {phase === 'closed' && opener.current && (
-          <Button type="button"  onClick={() => opener.current?.()}>
+          <Button type="button" onClick={() => opener.current?.()}>
             {t('checkout.reopen')}
           </Button>
         )}

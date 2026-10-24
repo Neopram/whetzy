@@ -35,7 +35,6 @@
   gap: var(--le-space-sm);
 }
 
-.resend,
 .close {
   min-height: 44px;
   min-width: 44px;
@@ -47,22 +46,11 @@
   cursor: pointer;
 }
 
-.resend {
-  padding: 0 var(--le-space-md);
-  font-weight: 600;
-}
-
-.resend:disabled {
-  color: var(--le-text-muted);
-  cursor: default;
-}
-
 .close {
   font-size: 1.25rem;
   line-height: 1;
 }
 
-.resend:focus-visible,
 .close:focus-visible {
   outline: 3px solid var(--le-brand);
   outline-offset: 2px;

@@ -1,6 +1,7 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 import styles from './ErrorState.module.css';
+import { Button } from './Button';
 
 interface ErrorStateProps {
   message: string;
@@ -23,9 +24,9 @@ export const ErrorState: React.FC<ErrorStateProps> = ({
       </div>
       <p className={styles.message}>{message}</p>
       {onRetry && (
-        <button type="button" className={styles.retryBtn} onClick={onRetry}>
+        <Button type="button" variant="ghost" onClick={onRetry}>
           {retryLabel ?? t('common.retry')}
-        </button>
+        </Button>
       )}
     </div>
   );

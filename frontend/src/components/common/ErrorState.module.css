@@ -25,26 +25,6 @@
   line-height: 1.5;
 }
 
-.retryBtn {
-  /* Fondo sólido: el tinte al 15 % sobre el tinte del contenedor dejaba el texto
-     en 4,34:1 en modo claro (axe por ruta, 34.8). */
-  background: var(--le-surface);
-  color: var(--le-danger-text);
-  border: 1px solid color-mix(in srgb, var(--le-danger) 35%, transparent);
-  padding: 0.5rem 1.2rem;
-  font-size: 0.85rem;
-  font-weight: 600;
-  border-radius: 8px;
-  cursor: pointer;
-  min-height: 42px;
-  transition: all 0.15s ease;
-}
-
-.retryBtn:hover {
-  background: color-mix(in srgb, var(--le-danger) 25%, transparent);
-  color: var(--le-text);
-}
-
 .icon {
   font-size: 1.5rem;
   line-height: 1;

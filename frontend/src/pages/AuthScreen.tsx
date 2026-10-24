@@ -223,13 +223,13 @@ export function AuthScreen({ onAuthed }: Props) {
           <Button type="submit" size="lg" full disabled={loading} className={styles.submit}>
             {loading ? t('auth.loading') : t('auth.mfaCta')}
           </Button>
-          <button
+          <Button
             type="button"
-            className={styles.forgotLink}
+            variant="text" className={styles.forgotLink}
             onClick={() => { setMfaStep(false); setMode('login'); setError(null); }}
           >
             {t('auth.mfaBack')}
-          </button>
+          </Button>
         </form>
       </div>
     );
@@ -378,9 +378,9 @@ export function AuthScreen({ onAuthed }: Props) {
           />
         </label>
         {mode === 'login' && (
-          <button type="button" className={styles.forgotLink} onClick={() => setMode('forgot')}>
+          <Button type="button" variant="text" className={styles.forgotLink} onClick={() => setMode('forgot')}>
             {t('auth.forgotPassword')}
-          </button>
+          </Button>
         )}
 
         {mode === 'register' && (

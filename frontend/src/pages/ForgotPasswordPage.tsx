@@ -70,7 +70,7 @@ export function ForgotPasswordPage({ onBack }: Props) {
         {error && <FormError className={styles.error} message={error}>⚠️ {error}</FormError>}
         <Button type="submit" size="lg" full disabled={loading} className={styles.submit}>{loading ? t('auth.loading') : t('forgotPassword.submit')}</Button>
       </form>
-      <button type="button" className={styles.forgotLink} onClick={onBack}>{t('forgotPassword.back')}</button>
+      <Button type="button" variant="text" className={styles.forgotLink} onClick={onBack}>{t('forgotPassword.back')}</Button>
     </div>
   );
 }

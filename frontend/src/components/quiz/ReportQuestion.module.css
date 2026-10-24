@@ -1,17 +1,5 @@
 /* Reportar un problema con una pregunta: discreto (un enlace) hasta que se usa. */
 
-.link {
-  align-self: flex-start;
-  min-height: 44px;
-  padding: 0;
-  color: var(--le-text-muted);
-  font-size: var(--le-fs-xs);
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-
-.link:hover { color: var(--le-text); }
-
 .form {
   display: grid;
   gap: var(--le-space-sm);
@@ -62,20 +50,11 @@
 
 .actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--le-space-xs); }
 
-.primary,
-.secondary {
-  min-height: 44px;
-  border-radius: var(--le-radius-sm);
-  font-size: var(--le-fs-sm);
-  font-weight: var(--le-fw-bold);
-}
-
-.primary { background: var(--le-brand); color: var(--le-text-inverse); }
-.primary:disabled { background: var(--le-bg-elevated); color: var(--le-text-muted); }
-.secondary { border: 1px solid var(--le-border); color: var(--le-text); }
-
 .thanks,
 .error { font-size: var(--le-fs-sm); }
 
 .thanks { color: var(--le-success-text); }
 .error { color: var(--le-danger-text); }
+
+/* Reportar, Cancelar y Enviar son el Button común (34.3): aquí solo su sitio. */
+.alignStart { align-self: flex-start; }

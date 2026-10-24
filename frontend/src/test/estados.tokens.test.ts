@@ -26,8 +26,11 @@ describe('estados comunes — un solo sistema de tokens (46.3a)', () => {
   }
 
   it('el hover de «Reintentar» usa un color de texto que sigue al tema', () => {
-    const css = readFileSync(join(COMMON, 'ErrorState.module.css'), 'utf8');
-    const hover = css.slice(css.indexOf('.retryBtn:hover'), css.indexOf('}', css.indexOf('.retryBtn:hover')));
+    // Desde el 2026-10-24 «Reintentar» es el Button común (ghost): el hover que
+    // se vigila es el de esa variante.
+    expect(readFileSync(join(COMMON, 'ErrorState.tsx'), 'utf8')).toMatch(/<Button[^>]*variant="ghost"/);
+    const css = readFileSync(join(COMMON, 'Button.module.css'), 'utf8');
+    const hover = css.slice(css.indexOf('.ghost:hover'), css.indexOf('}', css.indexOf('.ghost:hover')));
     expect(hover).toMatch(/color:\s*var\(--le-text\)/);
   });
 });

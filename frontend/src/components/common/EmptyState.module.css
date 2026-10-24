@@ -45,27 +45,3 @@
   line-height: 1.5;
 }
 
-.actionBtn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  padding: 0.65rem 1.4rem;
-  font-size: 0.88rem;
-  font-weight: 600;
-  color: var(--le-text-inverse);
-  background: linear-gradient(135deg, var(--le-brand), var(--le-blue));
-  border: none;
-  border-radius: 9999px;
-  cursor: pointer;
-  transition: transform 0.15s ease, box-shadow 0.15s ease;
-  min-height: 44px;
-}
-
-.actionBtn:hover {
-  transform: translateY(-1px);
-  box-shadow: 0 4px 14px -2px color-mix(in srgb, var(--le-brand) 40%, transparent);
-}
-
-.actionBtn:active {
-  transform: translateY(0);
-}

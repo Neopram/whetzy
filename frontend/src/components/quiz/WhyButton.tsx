@@ -4,6 +4,7 @@ import { ApiError, reports, tutor as tutorApi, type ExplainResponse, type TutorM
 import { useAppStore } from '../../stores/useAppStore';
 import { TUTOR_DAILY_LIMIT_PRO } from '../../lib/plans';
 import styles from './WhyButton.module.css';
+import { Button } from '../common/Button';
 
 type Status = 'idle' | 'upsell' | 'deepUpsell' | 'loading' | 'result' | 'error' | 'limit';
 
@@ -150,9 +151,9 @@ export function WhyButton({ questionId, isPremium, onUpgrade }: WhyButtonProps) 
               <span className={styles.upsellBadge}>{t('quiz.why.proMaxTag')}</span>
               <p className={styles.upsellTitle}>{t('quiz.why.deepUpsellTitle')}</p>
               <p className={styles.upsellBody}>{t('quiz.why.deepUpsellBody')}</p>
-              <button type="button" className={styles.upsellCta} onClick={onUpgrade}>
+              <Button type="button" className={styles.wide} onClick={onUpgrade}>
                 {t('quiz.why.limitCta')}
-              </button>
+              </Button>
             </div>
           )}
 
@@ -161,9 +162,9 @@ export function WhyButton({ questionId, isPremium, onUpgrade }: WhyButtonProps) 
               <span className={styles.upsellBadge}>{t('quiz.why.upsellBadge')}</span>
               <p className={styles.upsellTitle}>{t('quiz.why.upsellTitle')}</p>
               <p className={styles.upsellBody}>{t('quiz.why.upsellBody')}</p>
-              <button type="button" className={styles.upsellCta} onClick={onUpgrade}>
+              <Button type="button" className={styles.wide} onClick={onUpgrade}>
                 {t('quiz.why.upsellCta')}
-              </button>
+              </Button>
             </div>
           )}
 
@@ -171,9 +172,9 @@ export function WhyButton({ questionId, isPremium, onUpgrade }: WhyButtonProps) 
             <div className={styles.upsell} role="status">
               <p className={styles.upsellTitle}>{t('quiz.why.limitTitle')}</p>
               <p className={styles.upsellBody}>{t('quiz.why.limitBody', { limit: TUTOR_DAILY_LIMIT_PRO })}</p>
-              <button type="button" className={styles.upsellCta} onClick={onUpgrade}>
+              <Button type="button" className={styles.wide} onClick={onUpgrade}>
                 {t('quiz.why.limitCta')}
-              </button>
+              </Button>
             </div>
           )}
 
@@ -189,9 +190,9 @@ export function WhyButton({ questionId, isPremium, onUpgrade }: WhyButtonProps) 
           {status === 'error' && (
             <div className={styles.errorBox} role="alert">
               <p className={styles.errorText}>{t('quiz.why.error')}</p>
-              <button type="button" className={styles.retryBtn} onClick={() => void fetchExplanation(mode)}>
+              <Button type="button" variant="secondary" onClick={() => void fetchExplanation(mode)}>
                 {t('quiz.why.retry')}
-              </button>
+              </Button>
             </div>
           )}
 
@@ -209,14 +210,14 @@ export function WhyButton({ questionId, isPremium, onUpgrade }: WhyButtonProps) 
               {result.explanation && (aiReport === 'sent' ? (
                 <p className={styles.aiReported} role="status">{t('quiz.why.reportedAi')}</p>
               ) : (
-                <button
+                <Button
                   type="button"
-                  className={styles.reportAi}
+                  variant="text"
                   onClick={() => void reportExplanation()}
                   disabled={aiReport === 'sending'}
                 >
                   {aiReport === 'error' ? t('quiz.why.reportAiRetry') : t('quiz.why.reportAi')}
-                </button>
+                </Button>
               ))}
             </div>
           )}

@@ -150,7 +150,7 @@ export function UsersPanel() {
             <dt>{t('admin.users.fields.email')}</dt>
             <dd className={styles.email}>
               <span>{detail.account.email}</span>
-              <button type="button" className={styles.link} onClick={copyEmail}>{t('admin.users.copyEmail')}</button>
+              <Button type="button" variant="text" onClick={copyEmail}>{t('admin.users.copyEmail')}</Button>
             </dd>
             <dt>{t('admin.users.fields.status')}</dt><dd>{t(`admin.users.status.${detail.account.status}`)}</dd>
             <dt>{t('admin.users.fields.verified')}</dt><dd>{detail.account.email_verified ? t('admin.users.yes') : t('admin.users.no')}</dd>

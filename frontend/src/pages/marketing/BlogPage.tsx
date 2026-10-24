@@ -12,6 +12,7 @@ import styles from './BlogPage.module.css';
 import { useDocumentMeta } from '../../hooks/useDocumentMeta';
 import { postBySlug, postsByLang, type BlogLang } from './blogContent';
 import { renderMarkdown } from './blogMarkdown';
+import { Button } from '../../components/common/Button';
 
 function resolveBlogLang(): BlogLang {
   if (typeof window === 'undefined') return 'es';
@@ -105,9 +106,9 @@ export default function BlogPage() {
     return (
       <main className={styles.page}>
         <p className={styles.notFound}>{t('blog.notFound')}</p>
-        <button type="button" className={styles.backLink} onClick={backToList}>
+        <Button type="button" variant="text" className={styles.backLink} onClick={backToList}>
           {t('blog.back')}
-        </button>
+        </Button>
       </main>
     );
   }
@@ -115,9 +116,9 @@ export default function BlogPage() {
   if (post) {
     return (
       <main className={styles.page}>
-        <button type="button" className={styles.backLink} onClick={backToList}>
+        <Button type="button" variant="text" className={styles.backLink} onClick={backToList}>
           {t('blog.back')}
-        </button>
+        </Button>
         <article>
           <h1 className={styles.articleTitle}>{post.title}</h1>
           <p className={styles.byLine}>{t('blog.byLine', { author: post.author, date: formatDate(post.date, lang) })}</p>
@@ -146,9 +147,9 @@ export default function BlogPage() {
               <h2 className={styles.listTitle}>{p.title}</h2>
               <p className={styles.byLine}>{t('blog.byLine', { author: p.author, date: formatDate(p.date, lang) })}</p>
               <p className={styles.summary}>{p.summary}</p>
-              <button type="button" className={styles.readMore} onClick={() => openPost(p.slug)}>
+              <Button type="button" variant="text" onClick={() => openPost(p.slug)}>
                 {t('blog.readMore')}
-              </button>
+              </Button>
             </li>
           ))}
         </ul>

@@ -84,26 +84,6 @@
   margin-bottom: var(--le-space-md);
 }
 
-.upsellCta {
-  width: 100%;
-  padding: var(--le-space-sm) var(--le-space-lg);
-  background: linear-gradient(135deg, var(--le-gold) 0%, var(--le-orange) 100%);
-  /* Gradiente fijo, no sigue el tema: ni --le-text ni --le-text-inverse
-     valen (los dos se invierten con el tema — el mismo motivo de la nota de
-     arriba). Negro plano da más contraste que el casi-negro fijo que había. */
-  color: black;
-  border: none;
-  border-radius: var(--le-radius-md);
-  font-size: var(--le-fs-sm);
-  font-weight: var(--le-fw-black);
-  cursor: pointer;
-  transition: transform var(--le-transition-base);
-}
-
-.upsellCta:active {
-  transform: scale(0.97);
-}
-
 /* ===== Loading — skeleton, never a centered spinner ===== */
 .skeleton {
   display: flex;
@@ -147,17 +127,6 @@
   font-size: var(--le-fs-sm);
   color: var(--le-text);
   margin-bottom: var(--le-space-sm);
-}
-
-.retryBtn {
-  padding: var(--le-space-xs) var(--le-space-md);
-  background: var(--le-bg);
-  color: var(--le-text);
-  border: 2px solid var(--le-border);
-  border-radius: var(--le-radius-md);
-  font-size: var(--le-fs-xs);
-  font-weight: var(--le-fw-bold);
-  cursor: pointer;
 }
 
 /* ===== Result ===== */
@@ -210,17 +179,6 @@
   letter-spacing: 0.02em;
 }
 
-.reportAi {
-  min-height: 44px;
-  padding: 0;
-  color: var(--le-text-muted);
-  font-size: var(--le-fs-xs);
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-
-.reportAi:hover:not(:disabled) { color: var(--le-text); }
-
 .aiReported {
   color: var(--le-success-text);
   font-size: var(--le-fs-xs);
@@ -258,3 +216,6 @@
   color: var(--le-text-muted);
   font-size: var(--le-fs-xs);
 }
+
+/* Las acciones del tutor son el Button común (34.3): aquí solo el ancho de la CTA. */
+.wide { width: 100%; }

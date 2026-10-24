@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ApiError, auth } from '../../services/api';
 import styles from './TwoFactorSettings.module.css';
+import { Button } from '../common/Button';
 
 type Setup = { qr_svg: string; secret: string; backup_codes: string[] };
 type View = 'idle' | 'setup' | 'disable';
@@ -85,14 +86,14 @@ export function TwoFactorSettings() {
       {done && <p className={styles.done} role="status">{done}</p>}
 
       {view === 'idle' && (
-        <button
+        <Button
           type="button"
-          className={styles.action}
+          variant="ghost"
           onClick={() => (enabled ? (setView('disable'), setCode(''), setError(null), setDone(null)) : void startSetup())}
           disabled={busy}
         >
           {enabled ? t('twoFactor.turnOff') : t('twoFactor.turnOn')}
-        </button>
+        </Button>
       )}
 
       {view !== 'idle' && (
@@ -127,12 +128,12 @@ export function TwoFactorSettings() {
           </label>
           {error && <p className={styles.error} role="alert">{error}</p>}
           <div className={styles.row}>
-            <button type="button" className={styles.secondary} onClick={() => { setView('idle'); setSetup(null); setError(null); }}>
+            <Button type="button" variant="ghost" onClick={() => { setView('idle'); setSetup(null); setError(null); }}>
               {t('twoFactor.cancel')}
-            </button>
-            <button type="submit" className={styles.primary} disabled={busy || code.length < 6}>
+            </Button>
+            <Button type="submit" disabled={busy || code.length < 6}>
               {view === 'setup' ? t('twoFactor.confirm') : t('twoFactor.turnOff')}
-            </button>
+            </Button>
           </div>
         </form>
       )}

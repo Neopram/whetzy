@@ -1,5 +1,6 @@
 import { Trans, useTranslation } from 'react-i18next';
 import styles from './LegalScreen.module.css';
+import { Button } from '../components/common/Button';
 
 interface Props {
   doc: 'privacy' | 'terms' | 'refund';
@@ -10,7 +11,7 @@ export function LegalScreen({ doc }: Props) {
   return (
     // <main>: son rutas sueltas, fuera del <main> de la app (axe: landmark-one-main).
     <main className={styles.page}>
-      <button className={styles.back} onClick={() => history.back()}>← {t('legal.back')}</button>
+      <Button variant="text" className={styles.back} onClick={() => history.back()}>← {t('legal.back')}</Button>
       {doc === 'privacy' ? <PrivacyContent /> : doc === 'refund' ? <RefundContent /> : <TermsContent />}
     </main>
   );
