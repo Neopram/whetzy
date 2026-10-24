@@ -16,6 +16,7 @@ import styles from './ProjectScreen.module.css';
 import { GameIcon } from '../components/common/AppIcon';
 import { Loading } from '../components/common/Loading';
 import { ErrorState } from '../components/common/ErrorState';
+import { Button } from '../components/common/Button';
 
 const MonacoCodeEditor = lazy(
   () => import('../components/quiz/MonacoCodeEditor').then((m) => ({ default: m.MonacoCodeEditor }))
@@ -342,21 +343,21 @@ function ProjectRunner({ slug, onBack }: { slug: string; onBack: () => void }) {
           </div>
 
           <div className={styles.controls}>
-            <button
-              className={styles.runBtn}
+            <Button
+              className={styles.grow}
               onClick={handleRun}
               disabled={isRunning || runtimeStatus !== 'ready'}
               aria-busy={isRunning}
             >
               {isRunning ? t('playground.running') : t('playground.run')}
-            </button>
-            <button
-              className={styles.testBtn}
+            </Button>
+            <Button
+              variant="success" className={styles.grow}
               onClick={handleRunTests}
               disabled={isRunning || runtimeStatus !== 'ready'}
             >
               {t('project.runTests')}
-            </button>
+            </Button>
           </div>
 
           {(output || error || testResult) && (

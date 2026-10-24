@@ -770,14 +770,14 @@ export function QuizScreen() {
                 autoFocus
               />
               {!answered && (
-                <button
+                <Button
                   type="button"
-                  className={styles.btnRun}
+                  variant="ghost" className={styles.btnRun}
                   onClick={() => void handleFillBlankSubmit()}
                   disabled={answered || submitting || !userInput.trim()}
                 >
                   {submitting ? t('quiz.submitting', 'Enviando...') : t('quiz.submit', 'Confirmar')}
-                </button>
+                </Button>
               )}
               {answered && feedback && (
                 <div className={`${styles.outputBox} ${feedback.correct ? styles.outputCorrect : styles.outputWrong}`}>
@@ -846,14 +846,14 @@ export function QuizScreen() {
           )}
 
           {question.type !== 'fill_blank' && !answered && (
-            <button
+            <Button
               type="button"
-              className={styles.btnRun}
+              variant="ghost" className={styles.btnRun}
               onClick={() => void handleRun()}
               disabled={runLoading || answered || pyodideStatus !== 'ready'}
             >
               {runLoading ? t('quiz.executing') : engineLabel ?? `▶ ${t('quiz.runCode')}`}
-            </button>
+            </Button>
           )}
 
           {runResult && (
@@ -880,26 +880,26 @@ export function QuizScreen() {
           {question.type !== 'fill_blank' && !answered && runResult && (
             <>
               {staleRun && <p className={styles.keysHint}>{t('quiz.rerunNeeded')}</p>}
-              <button
+              <Button
                 type="button"
-                className={styles.btnRun}
+                variant="ghost" className={styles.btnRun}
                 onClick={() => void handleSubmitExec()}
                 disabled={submitting || runLoading || staleRun}
               >
                 {submitting ? t('quiz.submitting', 'Enviando...') : t('quiz.submit')}
-              </button>
+              </Button>
             </>
           )}
 
           {question.type !== 'fill_blank' && !answered && (
-            <button
+            <Button
               type="button"
-              className={styles.unknownBtn}
+              variant="ghost" className={styles.unknownBtn}
               onClick={handleUnknown}
               disabled={submitting}
             >
               {t('quiz.dontKnow')}
-            </button>
+            </Button>
           )}
         </div>
 
@@ -958,14 +958,14 @@ export function QuizScreen() {
       </div>
 
       {!answered && (
-        <button
+        <Button
           type="button"
-          className={styles.unknownBtn}
+          variant="ghost" className={styles.unknownBtn}
           onClick={handleUnknown}
           disabled={submitting}
         >
           {t('quiz.dontKnow')}
-        </button>
+        </Button>
       )}
       {!answered && <p className={styles.keysHint}>{t('quiz.keysHint')}</p>}
 
@@ -977,9 +977,9 @@ export function QuizScreen() {
               <pre className={styles.outputPre} tabIndex={0}>{verifyOutput}</pre>
             </div>
           ) : (
-            <button
+            <Button
               type="button"
-              className={styles.btnVerify}
+              variant="ghost" className={styles.wide}
               onClick={() => void handleVerify()}
               disabled={verifyLoading || pyodideStatus !== 'ready'}
             >
@@ -988,7 +988,7 @@ export function QuizScreen() {
                 : pyodideStatus === 'loading'
                   ? t('quiz.engineLoading')
                   : `▶ ${t('quiz.runToVerify')}`}
-            </button>
+            </Button>
           )}
         </div>
       )}
@@ -1115,9 +1115,9 @@ function SessionSummary({
       transition={{ duration: 0.25, ease: 'easeOut' }}
     >
       {counting && (
-        <button type="button" className={styles.summarySkip} onClick={skip}>
+        <Button type="button" variant="ghost" className={styles.summarySkip} onClick={skip}>
           {t('producto:fx.summary.skip')}
-        </button>
+        </Button>
       )}
       <motion.div
         className={styles.summaryGrade}

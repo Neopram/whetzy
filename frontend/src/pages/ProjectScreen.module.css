@@ -21,6 +21,9 @@
   cursor: pointer;
   color: var(--le-text);
   padding: var(--le-space-xs);
+  /* 34.3: la flecha sola medía 33 px de ancho (touchTargets, 2026-10-24). */
+  min-width: 44px;
+  min-height: 44px;
 }
 
 .title {
@@ -133,49 +136,8 @@
   background: var(--le-surface);
 }
 
-.runBtn {
-  flex: 1;
-  padding: var(--le-space-sm) var(--le-space-md);
-  background: var(--le-brand);
-  color: var(--le-text-inverse);
-  border: none;
-  border-radius: var(--le-radius-md);
-  font-size: var(--le-fs-sm);
-  font-weight: var(--le-fw-black);
-  cursor: pointer;
-  transition: transform var(--le-transition-base);
-}
-
-.runBtn:active {
-  transform: scale(0.97);
-}
-
-.runBtn:disabled {
-  opacity: 0.5;
-  cursor: default;
-}
-
-.testBtn {
-  flex: 1;
-  padding: var(--le-space-sm) var(--le-space-md);
-  background: var(--le-green);
-  color: var(--le-text-inverse);
-  border: none;
-  border-radius: var(--le-radius-md);
-  font-size: var(--le-fs-sm);
-  font-weight: var(--le-fw-black);
-  cursor: pointer;
-  transition: transform var(--le-transition-base);
-}
-
-.testBtn:active {
-  transform: scale(0.97);
-}
-
-.testBtn:disabled {
-  opacity: 0.5;
-  cursor: default;
-}
+/* Ejecutar y Pasar tests son el Button común (34.3): aquí solo el reparto. */
+.grow { flex: 1; }
 
 /* ===== Output panel ===== */
 .outputPanel {

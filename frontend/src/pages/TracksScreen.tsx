@@ -28,6 +28,7 @@ import { TRACK_GROUPS, fieldOf, type TrackGroupId } from '../lib/trackGroups';
 import styles from './TracksScreen.module.css';
 import { TrackIcon } from '../components/common/AppIcon';
 import { Loading } from '../components/common/Loading';
+import { Button } from '../components/common/Button';
 
 type View = 'curriculum' | 'map' | 'glossary';
 type Filter = 'all' | 'learn' | 'cert';
@@ -258,9 +259,9 @@ function TrackDetail({ track, lang, onBrowse }: { track: TrackRead; lang: 'es' |
 
   return (
     <div className={styles.screen}>
-      <button type="button" className={styles.back} onClick={onBrowse}>
+      <Button type="button" variant="text" className={styles.back} onClick={onBrowse}>
         ← {t('tracks.allTracks')}
-      </button>
+      </Button>
 
       {retiredCert && (
         <p className={styles.certRetiredNotice} role="status" data-testid="retired-cert-notice">
@@ -305,28 +306,28 @@ function TrackDetail({ track, lang, onBrowse }: { track: TrackRead; lang: 'es' |
         {activeTrackId === track.id ? (
           <p className={styles.activeBadge} data-testid="track-is-active">{t('tracks.isYourTrack')}</p>
         ) : (
-          <button
+          <Button
             type="button"
-            className={styles.makeActive}
+            variant="success"
             onClick={() => {
               setActiveTrack(track.id);
               setOfferPlacement(practised.length === 0);
             }}
           >
             {t('tracks.makeActive')}
-          </button>
+          </Button>
         )}
       </div>
       {offerPlacement && activeTrackId === track.id && (
         <div className={styles.placementOffer} role="status">
           <p>{t('tracks.offerPlacement')}</p>
           <div className={styles.placementOfferActions}>
-            <button type="button" className={styles.makeActive} onClick={() => startPlacement(track.id)}>
+            <Button type="button" variant="success" onClick={() => startPlacement(track.id)}>
               {t('tracks.offerPlacementYes')}
-            </button>
-            <button type="button" className={styles.back} onClick={() => setOfferPlacement(false)}>
+            </Button>
+            <Button type="button" variant="text" className={styles.back} onClick={() => setOfferPlacement(false)}>
               {t('tracks.offerPlacementNo')}
-            </button>
+            </Button>
           </div>
         </div>
       )}
@@ -597,18 +598,18 @@ function ModuleItem({
             </ul>
             {!locked && (
               <div className={styles.actions}>
-                <button type="button" className={styles.learnBtn} onClick={() => onLesson(weakestSkill(m.skills))}>
+                <Button type="button" variant="ghost" className={styles.grow} onClick={() => onLesson(weakestSkill(m.skills))}>
                   {t('tracks.learn')}
-                </button>
-                <button
+                </Button>
+                <Button
                   type="button"
-                  className={styles.practiceBtn}
+                  className={styles.grow}
                   disabled={needsLesson}
                   title={needsLesson ? t('tracks.needsLessonNote') : undefined}
                   onClick={onPractice}
                 >
                   {m.status === 'completed' ? t('tracks.reinforce') : t('tracks.practice')}
-                </button>
+                </Button>
               </div>
             )}
             {needsLesson && <p className={styles.note}>{t('tracks.needsLessonNote')}</p>}

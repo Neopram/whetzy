@@ -9,6 +9,7 @@ import { EmptyState } from '../components/common/EmptyState';
 import { ErrorState } from '../components/common/ErrorState';
 import styles from './LessonScreen.module.css';
 import { GameIcon } from '../components/common/AppIcon';
+import { Button } from '../components/common/Button';
 
 interface Props {
   skillId: string;
@@ -166,9 +167,9 @@ export function LessonScreen({ skillId, onExit, onStartQuiz }: Props) {
                 {lesson.example_code && <CopyCode code={lesson.example_code} />}
                 {lesson.example_code && lesson.code_runtime && (
                   // 43.7 (ADR-65 D9): el ejemplo se abre en el playground, en su runtime.
-                  <button
+                  <Button
                     type="button"
-                    className={styles.btnGhost}
+                    variant="ghost"
                     onClick={() => {
                       useAppStore.setState({ lessonReturn: { skillId, step } });
                       openPlayground({
@@ -179,7 +180,7 @@ export function LessonScreen({ skillId, onExit, onStartQuiz }: Props) {
                     }}
                   >
                     <span aria-hidden="true">▶</span> {t('lesson.tryCode')}
-                  </button>
+                  </Button>
                 )}
                 {lesson.example_output && (
                   showOutput ? (
@@ -193,9 +194,9 @@ export function LessonScreen({ skillId, onExit, onStartQuiz }: Props) {
                   ) : (
                     <div className={styles.predict}>
                       <p>{t('lesson.predict')}</p>
-                      <button type="button" className={styles.btnGhost} onClick={() => setShowOutput(true)}>
+                      <Button type="button" variant="ghost" onClick={() => setShowOutput(true)}>
                         {t('lesson.showOutput')}
-                      </button>
+                      </Button>
                     </div>
                   )
                 )}
@@ -218,22 +219,22 @@ export function LessonScreen({ skillId, onExit, onStartQuiz }: Props) {
       </main>
 
       <footer className={styles.footer}>
-        <button
+        <Button
           type="button"
-          className={styles.btnGhost}
+          variant="ghost"
           onClick={() => setStep((s) => s - 1)}
           disabled={step === 0}
         >
           ← {t('lesson.prev')}
-        </button>
+        </Button>
         {!isLast ? (
-          <button type="button" className={styles.btnPrimary} onClick={() => setStep((s) => s + 1)}>
+          <Button type="button" className={styles.grow} onClick={() => setStep((s) => s + 1)}>
             {t('lesson.next')} →
-          </button>
+          </Button>
         ) : (
-          <button type="button" className={styles.btnPrimary} onClick={finish}>
+          <Button type="button" className={styles.grow} onClick={finish}>
             {onStartQuiz ? t('lesson.startPractice') : t('lesson.done')}
-          </button>
+          </Button>
         )}
       </footer>
     </div>
@@ -264,9 +265,9 @@ function CopyCode({ code }: { code: string }) {
 
   return (
     <div className={styles.copyRow}>
-      <button type="button" className={styles.btnGhost} onClick={copy}>
+      <Button type="button" variant="ghost" onClick={copy}>
         {t('lesson.copyCode')}
-      </button>
+      </Button>
       <span role="status" className={styles.copyStatus}>
         {state === 'copied' ? t('lesson.copied') : state === 'failed' ? t('lesson.copyFailed') : ''}
       </span>

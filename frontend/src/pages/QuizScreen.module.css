@@ -270,18 +270,7 @@
 
 .dimmed { opacity: 0.55; }
 
-.unknownBtn {
-  align-self: center;
-  min-height: 44px;
-  padding: 0 var(--le-space-lg);
-  border: 1px dashed var(--le-border);
-  border-radius: var(--le-radius-sm);
-  color: var(--le-text-secondary);
-  font-size: var(--le-fs-sm);
-  font-weight: var(--le-fw-semibold);
-}
-
-.unknownBtn:hover:not(:disabled) { color: var(--le-text); border-color: var(--le-text-muted); }
+.unknownBtn { align-self: center; }
 
 .keysHint {
   text-align: center;
@@ -319,23 +308,10 @@
   background: var(--le-code-bg);
 }
 
+/* Los botones del quiz son el Button común (34.3). `.btnRun` se queda solo con
+   el ancho: tres e2e (js_exec, pyodide, sql-exec) lo buscan por su clase. */
 .btnRun,
-.btnVerify {
-  width: 100%;
-  min-height: 48px;
-  border: 1px solid var(--le-border);
-  border-radius: var(--le-radius-sm);
-  background: var(--le-bg-elevated);
-  color: var(--le-text);
-  font-size: var(--le-fs-sm);
-  font-weight: var(--le-fw-bold);
-}
-
-.btnRun:hover:not(:disabled),
-.btnVerify:hover:not(:disabled) { border-color: var(--le-text-muted); }
-
-.btnRun:disabled,
-.btnVerify:disabled { color: var(--le-text-muted); cursor: not-allowed; }
+.wide { width: 100%; }
 
 .verifyArea { display: grid; grid-template-columns: minmax(0, 1fr); }
 
@@ -577,18 +553,7 @@
 }
 
 /* 46.7b: «Saltar recuento», a la vista desde el primer fotograma. */
-.summarySkip {
-  align-self: flex-end;
-  min-height: 44px;
-  padding: var(--le-space-xs) var(--le-space-md);
-  border: 1px solid var(--le-border);
-  border-radius: var(--le-radius-sm);
-  color: var(--le-text-secondary);
-  font-size: var(--le-fs-sm);
-  font-weight: var(--le-fw-semibold);
-}
-
-.summarySkip:hover { color: var(--le-text); border-color: var(--le-text-muted); }
+.summarySkip { align-self: flex-end; }
 
 .creditCoin { display: inline-block; vertical-align: middle; }
 

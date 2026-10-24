@@ -12,6 +12,7 @@ import { parseQuestion, splitInlineCode } from '../lib/question';
 import styles from './PlacementScreen.module.css';
 import { GameIcon } from '../components/common/AppIcon';
 import { Loading } from '../components/common/Loading';
+import { Button } from '../components/common/Button';
 
 /**
  * Prueba de nivel adaptativa.
@@ -155,10 +156,10 @@ export function PlacementScreen({ trackId }: Props) {
             <span>{t('placement.skipModules')}</span>
           </div>
         </div>
-        <button className={styles.startBtn} onClick={empezar}>{t('placement.start')}</button>
-        <button className={styles.skipBtn} onClick={() => setScreen('home')}>
+        <Button size="lg" className={styles.cta} onClick={empezar}>{t('placement.start')}</Button>
+        <Button variant="text" onClick={() => setScreen('home')}>
           {t('placement.skip')}
-        </button>
+        </Button>
       </div>
     );
   }
@@ -172,9 +173,9 @@ export function PlacementScreen({ trackId }: Props) {
       <div className={styles.intro}>
         <span className={styles.introIcon}>⚠️</span>
         <p className={styles.introDesc} role="alert">{fallo}</p>
-        <button className={styles.skipBtn} onClick={() => setScreen('home')}>
+        <Button variant="text" onClick={() => setScreen('home')}>
           {t('placement.skip')}
-        </button>
+        </Button>
       </div>
     );
   }
@@ -237,9 +238,9 @@ export function PlacementScreen({ trackId }: Props) {
           <p className={styles.resultDesc}>{t('placement.noSkips')}</p>
         )}
 
-        <button className={styles.startBtn} onClick={() => setScreen('home')}>
+        <Button size="lg" className={styles.cta} onClick={() => setScreen('home')}>
           {t('placement.startLearning')}
-        </button>
+        </Button>
       </div>
     );
   }
