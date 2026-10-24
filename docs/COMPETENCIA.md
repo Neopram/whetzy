@@ -200,15 +200,17 @@ como §A.2c; entregadas al dueño). Hora UTC de cada carga, la que imprimió el 
 | Duolingo, portada | `https://www.duolingo.com/` | 15:22:12 | 200 | logo, ilustración con la mascota y personajes, un titular («¡La forma más divertida de aprender idiomas, ajedrez y más!»), dos botones: «Empieza ahora» y «Ya tengo una cuenta» |
 | Brilliant, portada | `https://brilliant.org/` | 15:21:05 y 15:22:28 | 200 | **dos portadas distintas en dos cargas seguidas** (prueba A/B, probablemente). 15:21:05 (`brilliant-home-390-1521.png`): vista previa del producto arriba del todo (puzle de código por bloques: `while`, `move`, `collect`), titular, sellos «Editors' Choice» y «Featured App», dos botones. 15:22:28 (`brilliant-home-390.png`): titular arriba, dos botones y debajo una tarjeta «Visual, interactive tutoring» con capturas del producto. En las dos, aviso de cookies |
 | Brilliant, cursos | `https://brilliant.org/courses/` | 15:22:44 | 200 | pestañas por materia con icono, ruta de cursos con ilustración propia por curso y etiqueta de curso escolar |
-| Whetzy, landing | `https://whetzy.com/landing` | 15:22:59 | 200 | cifras («35 rutas · 12.037 preguntas · ES / EN»), titular, un párrafo que explica el motor (BKT + FSRS + Elo), dos botones; **ninguna imagen del producto** en la primera pantalla |
+| Whetzy, landing | `https://whetzy.com/landing` | 15:22:59 | 200 | cifras («35 rutas · 12.037 preguntas · ES / EN»), titular, un párrafo que explica el motor (BKT + FSRS + Elo), dos botones; a 390 px **ninguna imagen del producto** en la primera pantalla. A 1440 px (15:23:05, `whetzy-landing-1440.png`) sí: a la derecha, `HeroQuizMock`, una pregunta de ejemplo con la respuesta correcta marcada |
 
 **Lo que esto no es:** el interior de una lección. Duolingo y Brilliant piden cuenta para
 entrar a una, y esta captura no crea cuentas. Comparar la experiencia de aprendizaje por dentro
 sigue sin evidencia (40.13 abierta en ese punto).
 
 **Lo que sí enseña:** los dos rivales abren con el producto o su personaje a la vista; Whetzy
-abre con texto. Propuesta para el dueño, no decisión: una vista previa real (una pregunta con su
-feedback, o el mapa de bandas de Hoy) arriba de la landing.
+también en escritorio (`HeroQuizMock`), pero **en móvil** la vista previa queda debajo del texto
+y de las cifras. Corrección del mismo día: la primera versión de esta sección decía que Whetzy no
+enseñaba el producto, mirando solo la captura de 390 px. Decidido el 2026-10-24: subirla a la
+primera pantalla en móvil (fila 34.x de la sesión de cierre de la serie 34).
 
 ### A.3 La lógica de negocio del mercado, y dónde encaja Whetzy
 
