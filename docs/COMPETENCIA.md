@@ -210,7 +210,11 @@ sigue sin evidencia (40.13 abierta en ese punto).
 también en escritorio (`HeroQuizMock`), pero **en móvil** la vista previa queda debajo del texto
 y de las cifras. Corrección del mismo día: la primera versión de esta sección decía que Whetzy no
 enseñaba el producto, mirando solo la captura de 390 px. Decidido el 2026-10-24: subirla a la
-primera pantalla en móvil (fila 34.x de la sesión de cierre de la serie 34).
+primera pantalla en móvil (fila 34.x de la sesión de cierre de la serie 34). **Hecho el mismo día
+en la rama, sin desplegar:** a ≤ 639 px la vista previa va detrás de las CTA y antes de las cifras.
+En local empezaba a 1066 px y ahora empieza por debajo de 764 px en ES y en EN. Lo comprueba
+`e2e/landing-movil.spec.ts`, con CLS < 0,01 y axe en verde. La captura de producción de esta tabla
+sigue siendo la de antes hasta que el dueño fusione.
 
 ### A.3 La lógica de negocio del mercado, y dónde encaja Whetzy
 

@@ -157,6 +157,20 @@
 
 /* Maqueta de la app en HTML (components/landing): quieta, sin flotado. */
 .heroVisual { display: grid; justify-items: center; }
+/* Móvil (COMPETENCIA §A.2e, 2026-10-24): la vista previa del producto subía
+   debajo de las cifras y empezaba a 1066 px, fuera de la primera pantalla de un
+   iPhone. Aquí el bloque de texto se deshace (display: contents) y la vista
+   previa va justo después de las CTA; las cifras, debajo. Sin cambiar el HTML, así
+   el prerender y el LCP (el titular) siguen igual. */
+@media (max-width: 639px) {
+  .heroSection { padding-top: 1.5rem; }
+  .heroHeading { font-size: 2.125rem; }
+  .heroContainer { gap: 0; }
+  .heroContent { display: contents; }
+  .streakBadge { justify-self: start; }
+  .heroVisual { order: 1; margin-top: 2rem; }
+  .heroStats { order: 2; }
+}
 
 /* Franja beta: en lugar de testimonios, que no hay todavía (H.10). */
 .betaStrip { border-block: 1px solid var(--le-border); background: var(--le-surface); padding: 1.5rem 1.25rem; }
