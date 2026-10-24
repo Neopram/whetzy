@@ -66,6 +66,17 @@ export function UiKitScreen() {
             <Button variant={v} disabled>disabled</Button>
           </div>
         ))}
+        {/* Las dos variantes que no son de color ni tamaño (verificador de 34.3). */}
+        <div className={styles.row}>
+          <span className={styles.rowLabel}>iconOnly</span>
+          {BUTTON_SIZES.map((s) => (
+            <Button key={s} variant="ghost" size={s} iconOnly aria-label={`iconOnly ${s}`}>+</Button>
+          ))}
+        </div>
+        <div className={styles.row}>
+          <span className={styles.rowLabel}>full</span>
+          <Button full>full</Button>
+        </div>
       </Section>
 
       <Section title="Badge">
