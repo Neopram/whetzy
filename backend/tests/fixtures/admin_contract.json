@@ -31,7 +31,8 @@
     "/admin/metrics/users?range_days=30&segment=all": {
       "dau": "number",
       "wau": "number",
-      "mau": "number"
+      "mau": "number",
+      "active_range": "number"
     },
     "/admin/metrics/funnel?segment=all": {
       "total_users": "number",
@@ -162,11 +163,6 @@
     "/admin/security/lockouts": {
       "lockouts[].email": "string",
       "lockouts[].failed_attempts": "number"
-    },
-    "/admin/gdpr/exports?status=pending": {
-      "exports[].user_id": "string",
-      "exports[].created_at": "string",
-      "exports[].status": "string"
     },
     "/admin/gdpr/deletions?status=pending": {
       "deletions[].user_id": "string",

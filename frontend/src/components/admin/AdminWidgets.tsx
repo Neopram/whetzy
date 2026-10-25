@@ -35,8 +35,12 @@ export function useFmt() {
   const { t, i18n } = useTranslation();
   const nf = new Intl.NumberFormat(i18n.language === 'en' ? 'en-US' : 'es-ES', { maximumFractionDigits: 2 });
   const noData = t('producto:adminPanel.noData');
-  const num = (v: number | null | undefined) => (v === null || v === undefined ? noData : nf.format(v));
-  const pct = (v: number | null | undefined) => (v === null || v === undefined ? noData : `${nf.format(v)} %`);
+  // Una fracción pequeña (un K de 3/1000) no puede leerse como «0» medido: por
+  // debajo de 1 se dan dos cifras significativas (verificador §7, ronda 7).
+  const small = new Intl.NumberFormat(i18n.language === 'en' ? 'en-US' : 'es-ES', { maximumSignificantDigits: 2 });
+  const fmt = (v: number) => (v !== 0 && Math.abs(v) < 1 ? small.format(v) : nf.format(v));
+  const num = (v: number | null | undefined) => (v === null || v === undefined ? noData : fmt(v));
+  const pct = (v: number | null | undefined) => (v === null || v === undefined ? noData : `${fmt(v)} %`);
   // Las tasas que el backend da como fracción (0–1) se pintan en %.
   const frac = (v: number | null | undefined) => (v === null || v === undefined ? noData : pct(v * 100));
   // Un valor del backend (estado, origen, acción) se traduce; si no hay clave, se

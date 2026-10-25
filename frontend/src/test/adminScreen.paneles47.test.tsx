@@ -162,6 +162,33 @@ describe('Panel del dueño (47.9)', () => {
     expect(screen.queryByText(i18n.t('producto:adminPanel.growth.p50'))).toBeNull();
   });
 
+  it('una fracción pequeña no se lee como «0»: un K de 0,0042 sale «0,0042» (ronda 7)', async () => {
+    render(<AdminScreen />);
+    expect(await screen.findByTestId(`kpi-${i18n.t('producto:adminPanel.kpi.k_factor')}`)).toHaveTextContent('0,0042');
+  });
+
+  it('cada pestaña enseña solo los filtros que usa (ronda 7)', async () => {
+    render(<AdminScreen />);
+    await screen.findAllByTestId(/^kpi-/);
+    const has = (name: string) => screen.queryByRole('group', { name: i18n.t(`producto:adminPanel.filters.${name}`) }) !== null;
+    expect([has('segment'), has('range')], 'summary').toEqual([true, false]);
+    openTab('ops');
+    expect([has('segment'), has('range')], 'ops').toEqual([false, true]);
+    openTab('security');
+    expect([has('segment'), has('range')], 'security').toEqual([false, false]);
+    openTab('growth');
+    expect([has('segment'), has('range')], 'growth').toEqual([true, true]);
+    expect(await screen.findByText('Activos en 30 días')).toBeInTheDocument();
+  });
+
+  it('RGPD: sin tabla de exportaciones pendientes (la exportación es inmediata) (ronda 7)', async () => {
+    render(<AdminScreen />);
+    await screen.findAllByTestId(/^kpi-/);
+    openTab('gdpr');
+    expect(await screen.findByText(i18n.t('producto:adminPanel.gdpr.exportsNote'))).toBeInTheDocument();
+    expect(screen.queryByRole('region', { name: i18n.t('producto:adminPanel.gdpr.exports') })).toBeNull();
+  });
+
   it('ninguna pestaña enseña undefined, NaN ni «Invalid Date» (Usuarios con la ficha abierta y Registro incluidos)', async () => {
     render(<AdminScreen />);
     await screen.findAllByTestId(/^kpi-/);

@@ -17,6 +17,10 @@ type Tab = 'summary' | 'growth' | 'revenue' | 'economy' | 'content' | 'ops' | 's
 const TABS: Tab[] = ['summary', 'growth', 'revenue', 'economy', 'content', 'ops', 'security', 'gdpr', 'users', 'log'];
 const RANGES: AdminRange[] = [7, 30, 90];
 const SEGMENTS: AdminSegment[] = ['all', 'es', 'en'];
+const FILTERS: Record<Tab, ('segment' | 'range')[]> = {
+  summary: ['segment'], growth: ['segment', 'range'], revenue: ['segment', 'range'], economy: ['segment', 'range'],
+  content: ['segment', 'range'], ops: ['range'], security: [], gdpr: [], users: [], log: [],
+};
 
 interface TabProps { range: AdminRange; segment: AdminSegment; guard: <T>(p: Promise<T>) => Promise<T> }
 
@@ -46,7 +50,8 @@ export function AdminScreen() {
     );
   }
 
-  const filtered = tab !== 'users' && tab !== 'log';
+  // 47.9 (ronda 7): cada pestaña enseña solo los filtros que de verdad usa.
+  const uses = FILTERS[tab];
   const props: TabProps = { range, segment, guard };
   return (
     <AdminForbiddenContext.Provider value={onForbidden}>
@@ -71,20 +76,20 @@ export function AdminScreen() {
         ))}
       </div>
 
-      {filtered && (
+      {uses.length > 0 && (
         <div className={styles.filters}>
-          <Segmented
+          {uses.includes('segment') && <Segmented
             label={t('producto:adminPanel.filters.segment')}
             options={SEGMENTS.map((s) => ({ id: s, label: t(`producto:adminPanel.filters.${s}`) }))}
             value={segment}
             onChange={setSegment}
-          />
-          <Segmented
+          />}
+          {uses.includes('range') && <Segmented
             label={t('producto:adminPanel.filters.range')}
             options={RANGES.map((r) => ({ id: r, label: t('producto:adminPanel.filters.days', { count: r }) }))}
             value={range}
             onChange={setRange}
-          />
+          />}
         </div>
       )}
 
@@ -200,6 +205,7 @@ function GrowthTab({ range, segment, guard }: TabProps) {
           <Stat label={t('admin.metrics.dau')} value={num(users.dau)} />
           <Stat label={t('admin.metrics.wau')} value={num(users.wau)} />
           <Stat label={t('admin.metrics.mau')} value={num(users.mau)} />
+          <Stat label={t('producto:adminPanel.growth.activeRange', { count: range })} value={num(users.active_range)} />
         </Grid>
       </Section>
       <Section title={t('producto:adminPanel.growth.ttfq')} note={t('producto:adminPanel.growth.ttfqNote', { count: ttfq.count })}>
@@ -358,7 +364,7 @@ function ContentTab({ range, segment, guard }: TabProps) {
   const thinnest = [...skills].sort((a, b) => a.n - b.n).slice(0, 12);
   return (
     <>
-      <Section title={t('producto:adminPanel.content.parity')}>
+      <Section title={t('producto:adminPanel.content.parity')} note={t('producto:adminPanel.content.parityNote')}>
         <Grid>
           <Stat label={t('admin.metrics.esCount')} value={num(parity.es_count)} />
           <Stat label={t('admin.metrics.enCount')} value={num(parity.en_count)} />
@@ -498,12 +504,12 @@ function SecurityTab({ guard }: TabProps) {
 // ── RGPD: ¿hay solicitudes esperando? ────────────────────────────────────────
 function GdprTab({ guard }: TabProps) {
   const { t } = useTranslation();
-  const { date, label } = useFmt();
-  const s = useTab(() => guard(Promise.all([adminData.exports(), adminData.deletions()])), []);
+  const { date } = useFmt();
+  const s = useTab(() => guard(adminData.deletions()), []);
   const [msg, setMsg] = useState<{ ok: boolean; text: string } | null>(null);
   const forbid = useAdminForbidden();
   if (!s.data) return <Pending state={s} />;
-  const [exports, deletions] = s.data;
+  const deletions = s.data;
   const cancel = async (userId: string) => {
     try {
       await adminData.cancelDeletion(userId);
@@ -534,17 +540,9 @@ function GdprTab({ guard }: TabProps) {
           />
         )}
       </Section>
-      <Section title={t('producto:adminPanel.gdpr.exports')}>
-        <DataTable
-          caption={t('producto:adminPanel.gdpr.exports')}
-          columns={[
-            { key: 'user', label: t('producto:adminPanel.cols.user') },
-            { key: 'when', label: t('producto:adminPanel.cols.when') },
-            { key: 'status', label: t('producto:adminPanel.cols.result') },
-          ]}
-          rows={exports.exports.map((x) => ({ user: <code>{x.user_id}</code>, when: date(x.created_at), status: label('gdprStatus', x.status) }))}
-        />
-      </Section>
+      {/* 47.9 (ronda 7): la exportación es inmediata (export.py) y no deja
+          solicitudes; una tabla de «exportaciones pendientes» saldría siempre vacía. */}
+      <Section title={t('producto:adminPanel.gdpr.exports')} note={t('producto:adminPanel.gdpr.exportsNote')}>{null}</Section>
     </>
   );
 }

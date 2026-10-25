@@ -1877,7 +1877,7 @@ export interface AdminKpiDashboard {
   generated_at: string;
   kpis: Record<'registered' | 'paying' | 'mrr_usd' | 'retention_d30' | 'k_factor' | 'referral_pct', AdminKpi>;
 }
-export interface AdminUsersActivity { dau: number; wau: number; mau: number }
+export interface AdminUsersActivity { dau: number; wau: number; mau: number; active_range: number }
 export interface AdminFunnel { total_users: number; active_7d: number; active_1d: number; retention_d1: number | null; retention_d7: number | null }
 export interface AdminTtfq { p50: number | null; p90: number | null; count: number }
 export interface AdminEngagement {
@@ -1918,7 +1918,6 @@ export interface AdminTutorUsage {
 export interface AdminDeployInfo { alembic_head: string | null; app_version: string | null; railway_deployment_id: string | null; app_start_time: string | null }
 export interface AdminAuthEvents { events: { id: string; user_id: string | null; action: string; result: string; ip: string | null; timestamp: string }[] }
 export interface AdminLockouts { lockouts: { email: string; failed_attempts: number }[] }
-export interface AdminExports { exports: { id: string; user_id: string; status: string; export_url: string | null; created_at: string | null }[] }
 export interface AdminDeletions { deletions: { id: string; user_id: string; status: string; created_at: string | null; completed_at: string | null }[] }
 
 const seg = (s: AdminSegment) => `segment=${s}`;
@@ -1945,7 +1944,6 @@ export const adminData = {
   deployInfo: () => request<AdminDeployInfo>('/admin/ops/deploy-info'),
   authEvents: () => request<AdminAuthEvents>('/admin/security/auth-events?limit=50'),
   lockouts: () => request<AdminLockouts>('/admin/security/lockouts'),
-  exports: () => request<AdminExports>('/admin/gdpr/exports?status=pending'),
   deletions: () => request<AdminDeletions>('/admin/gdpr/deletions?status=pending'),
   cancelDeletion: (userId: string) =>
     request<{ id: string; status: string }>(`/admin/gdpr/deletions/${userId}/cancel`, { method: 'POST' }),

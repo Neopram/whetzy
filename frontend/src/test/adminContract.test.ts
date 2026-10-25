@@ -81,7 +81,7 @@ describe('contrato del panel del dueño (47.9)', () => {
       adminData.credits(30, 'all'), adminData.parity(), adminData.gaps('es'),
       adminData.reportsSummary(30, 'all'), adminData.recentReports(), adminData.health(),
       adminData.errors(), adminData.database(), adminData.tutorUsage(30), adminData.deployInfo(),
-      adminData.authEvents(), adminData.lockouts(), adminData.exports(), adminData.deletions(),
+      adminData.authEvents(), adminData.lockouts(), adminData.deletions(),
       adminEconomy.referrals('all'), adminUsers.search('test'), adminUsers.detail(USER_ID), adminUsers.log(),
     ]);
     expect(urls.sort()).toEqual(Object.keys(CONTRACT).sort());

@@ -56,16 +56,19 @@ async def get_metrics_users(
     segment: str = Query(default="all", pattern="^(all|es|en)$"),
     db: AsyncSession = Depends(get_db),
 ) -> dict[str, Any]:
-    cutoff = datetime.now(UTC) - timedelta(days=range_days)
-    
-    query_dau = select(func.count(func.distinct(StudySession.user_id))).where(
-        StudySession.started_at >= cutoff
-    )
-    if segment != "all":
-        query_dau = query_dau.select_from(StudySession).join(User).where(User.language == segment)
-    
-    dau_result = await db.execute(query_dau)
-    dau = dau_result.scalar() or 0
+    # 47.9 (verificador §7, ronda 7): «dau» usaba range_days como ventana y con
+    # 30 días daba los activos del mes. DAU es el último día; los activos del
+    # periodo pedido van aparte, en active_range.
+    async def _active(days: int) -> int:
+        q = select(func.count(func.distinct(StudySession.user_id))).where(
+            StudySession.started_at >= datetime.now(UTC) - timedelta(days=days)
+        )
+        if segment != "all":
+            q = q.select_from(StudySession).join(User).where(User.language == segment)
+        return (await db.execute(q)).scalar() or 0
+
+    dau = await _active(1)
+    active_range = await _active(range_days)
     
     query_wau = select(func.count(func.distinct(StudySession.user_id))).where(
         StudySession.started_at >= datetime.now(UTC) - timedelta(days=7)
@@ -89,6 +92,7 @@ async def get_metrics_users(
         "dau": dau,
         "wau": wau,
         "mau": mau,
+        "active_range": active_range,
         "range_days": range_days,
         "segment": segment,
     }
@@ -671,7 +675,12 @@ async def get_economy_credits(
     by_reason_rows = (await db.execute(by_reason_q)).all()
     by_reason = {r.reason: int(r.total) for r in by_reason_rows}
 
-    query = select(CreditLedger).order_by(desc(CreditLedger.created_at))
+    # 47.9 (ronda 7): la lista iba sin periodo bajo «Créditos en N días».
+    query = (
+        select(CreditLedger)
+        .where(CreditLedger.created_at >= cutoff)
+        .order_by(desc(CreditLedger.created_at))
+    )
     if user_id:
         query = query.where(CreditLedger.user_id == user_id)
     if segment != "all":
@@ -843,16 +852,15 @@ async def get_economy_scorecard(
 
     referral_pct = round(referred_count / total_users * 100, 2) if total_users else None
 
-    k_q = select(func.count(Referral.id)).where(Referral.status == "credited")
+    # 47.9 (ronda 7): el K iba de todos los tiempos bajo «N días». Referidos
+    # abonados en el periodo sobre las altas del periodo, como referral_pct.
+    k_q = select(func.count(Referral.id)).where(
+        Referral.status == "credited", Referral.created_at >= cutoff
+    )
     if segment != "all":
         k_q = k_q.join(User, User.id == Referral.referrer_id).where(User.language == segment)
     k_completed = (await db.execute(k_q)).scalar() or 0
-
-    all_users_q = select(func.count(User.id))
-    if segment != "all":
-        all_users_q = all_users_q.where(User.language == segment)
-    all_users = (await db.execute(all_users_q)).scalar() or 0
-    k_factor = round(k_completed / all_users, 4) if all_users else None
+    k_factor = round(k_completed / total_users, 4) if total_users else None
 
     from app.models.antifraud import FraudReviewQueue
 
@@ -862,6 +870,12 @@ async def get_economy_scorecard(
     total_activations_q = select(func.count(Referral.id)).where(
         Referral.created_at >= cutoff,
     )
+    # 47.9 (ronda 7): sin esto, la vista de un segmento enseñaba el fraude global.
+    if segment != "all":
+        fraud_q = fraud_q.join(User, User.id == FraudReviewQueue.referrer_id).where(User.language == segment)
+        total_activations_q = total_activations_q.join(User, User.id == Referral.referrer_id).where(
+            User.language == segment
+        )
     fraud_count = (await db.execute(fraud_q)).scalar() or 0
     total_activations = (await db.execute(total_activations_q)).scalar() or 0
     fraud_pct = round(fraud_count / total_activations * 100, 2) if total_activations else None
@@ -886,7 +900,13 @@ async def get_economy_scorecard(
     )
     total_promos = (await db.execute(total_promos_q)).scalar() or 0
     redeemed_promos = (await db.execute(redeemed_promos_q)).scalar() or 0
-    promo_rate = round(redeemed_promos / total_promos * 100, 2) if total_promos else None
+    # Un código promocional no tiene idioma: la tasa solo existe para todos los
+    # segmentos (ronda 7: antes se enseñaba la global bajo «Español»).
+    promo_rate = (
+        round(redeemed_promos / total_promos * 100, 2)
+        if total_promos and segment == "all"
+        else None
+    )
 
     # 47.9: sin denominador el valor es None y el estado «no_data»; antes un 0
     # de fraude salía «green» y un 0 de referidos «red» sin haber nada medido.

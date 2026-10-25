@@ -144,7 +144,6 @@ async def test_with_data_every_field_and_every_list_element_has_its_type(
         AuditLog(
             user_id=user.id, action="login_success", ip="192.0.2.1", result="success"
         ),
-        GDPRRequest(user_id=user.id, request_type="export", status="pending"),
         GDPRRequest(user_id=user.id, request_type="deletion", status="pending"),
         AdminActionLog(
             actor_id=owner2fa.id,
@@ -325,3 +324,59 @@ async def test_no_invented_values_where_there_is_no_data(client, owner2fa, monke
         assert (card[key]["value"], card[key]["status"]) == (None, "no_data"), key
     kpis = (await get("/kpi/dashboard?segment=all"))["kpis"]
     assert kpis["nps"]["value"] is None and kpis["retention_d30"]["value"] is None
+
+
+async def test_round7_windows_and_segments_mean_what_they_say(
+    client, owner2fa, user, plus_user, db_session
+):
+    """Verificador §7 de 47.9, ronda 7: DAU usaba el periodo como ventana; el K
+    del cuadro era de todos los tiempos; fraude y promos ignoraban el segmento;
+    la lista de créditos ignoraba el periodo."""
+    from datetime import UTC, datetime, timedelta
+
+    from app.models.antifraud import FraudReviewQueue
+    from app.models.economy import CreditLedger, Referral
+    from app.models.session import StudySession
+
+    now = datetime.now(UTC)
+    db_session.add_all(
+        [
+            StudySession(
+                user_id=user.id, mode="study", started_at=now - timedelta(days=10)
+            ),
+            Referral(referrer_id=plus_user.id, referred_id=user.id, status="credited"),
+            FraudReviewQueue(
+                referrer_id=plus_user.id, reason="velocity_exceeded", activation_count=6
+            ),
+            CreditLedger(
+                user_id=user.id,
+                amount=10,
+                reason="streak_7",
+                idempotency_key="t:viejo",
+                created_at=now - timedelta(days=40),
+            ),
+        ]
+    )
+    await db_session.commit()
+    h = {"Authorization": f"Bearer {owner2fa.token}"}
+
+    async def get(url: str) -> Any:
+        return (await client.get(f"/api/v1/admin{url}", headers=h)).json()
+
+    users = await get("/metrics/users?range_days=30&segment=all")
+    assert (users["dau"], users["active_range"]) == (0, 1)
+
+    def card(body: Any) -> dict[str, Any]:
+        return {m["key"]: m["value"] for m in body["metrics"]}
+
+    todos = card(await get("/economy/scorecard?days=30&segment=all"))
+    assert (
+        todos["fraud_pct"] == 100.0
+    )  # 1 bandera / 1 activación (referidor en español)
+    assert todos["k_factor"] is not None
+    ingles = card(await get("/economy/scorecard?days=30&segment=en"))
+    assert ingles["fraud_pct"] is None  # ningún referidor en inglés: no hay dato
+    assert ingles["promo_redemption_rate"] is None  # un código no tiene idioma
+
+    credits = await get("/economy/credits?days=30&segment=all&limit=20")
+    assert credits["entries"] == []  # el único movimiento es de hace 40 días

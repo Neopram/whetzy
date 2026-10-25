@@ -51,7 +51,7 @@
           }
         },
         "k_factor": {
-          "value": 0.05,
+          "value": 0.0042,
           "query": "q",
           "objectives": {
             "m3": 0.1,
@@ -83,7 +83,8 @@
       "wau": 40,
       "mau": 90,
       "range_days": 30,
-      "segment": "all"
+      "segment": "all",
+      "active_range": 70
     },
     "/admin/metrics/ttfq": {
       "p50": 95,
@@ -383,19 +384,6 @@
         }
       ],
       "active_only": true
-    },
-    "/admin/gdpr/exports": {
-      "exports": [
-        {
-          "id": "x1",
-          "user_id": "u-7",
-          "status": "pending",
-          "export_url": null,
-          "created_at": "2026-10-22T00:00:00Z"
-        }
-      ],
-      "limit": 50,
-      "offset": 0
     },
     "/admin/gdpr/deletions": {
       "deletions": [
