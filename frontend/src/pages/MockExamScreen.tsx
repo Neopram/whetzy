@@ -32,8 +32,8 @@ interface Props {
   trackId: string;
   /** Blueprint figures shown before starting, so the learner knows what they
    *  are committing to. The server is the authority once the exam begins. */
-  questionCount: number;
-  durationMinutes: number;
+  questionCount: number | null;
+  durationMinutes: number | null;
   onExit?: () => void;
 }
 
@@ -156,9 +156,12 @@ export function MockExamScreen({ trackId, questionCount, durationMinutes, onExit
         <h1 className={styles.title}>{t('mockExam.title')}</h1>
         <RetiredCertNotice trackId={trackId} />
         <p className={styles.intro}>{t('mockExam.intro')}</p>
-        <p className={styles.format}>
-          {t('mockExam.format', { count: questionCount, minutes: durationMinutes })}
-        </p>
+        {/* Sin el formato del track no se inventa ninguno (34.6). */}
+        {questionCount != null && durationMinutes != null && (
+          <p className={styles.format}>
+            {t('mockExam.format', { count: questionCount, minutes: durationMinutes })}
+          </p>
+        )}
         <p className={styles.intro}>{t('trackExam.unansweredCountsWrong')}</p>
         {error && <p className={styles.error} role="alert">{error}</p>}
         <Button className={styles.wide} onClick={() => void start('mock')} disabled={phase === 'grading'}>

@@ -99,18 +99,19 @@ interface AppState {
 
   // Mock exam
   mockExamTrackId: string | null;
-  mockExamQuestionCount: number;
-  mockExamDurationMinutes: number;
-  startMockExam: (trackId: string, questionCount?: number, durationMinutes?: number) => void;
+  /** Formato del track; null = desconocido, y entonces no se pinta ninguna cifra. */
+  mockExamQuestionCount: number | null;
+  mockExamDurationMinutes: number | null;
+  startMockExam: (trackId: string, questionCount?: number | null, durationMinutes?: number | null) => void;
 
   // Track final exam / module test-out (17.2). One slice for both: they are the
   // same sitting with a different blueprint, and `trackExamKind` is what the
   // screen switches on.
   trackExamKind: 'track_final' | 'test_out';
   trackExamTargetId: string | null;
-  trackExamQuestionCount: number;
-  trackExamDurationMinutes: number;
-  trackExamPassPct: number;
+  trackExamQuestionCount: number | null;
+  trackExamDurationMinutes: number | null;
+  trackExamPassPct: number | null;
   startTrackExam: (
     kind: 'track_final' | 'test_out',
     targetId: string,
@@ -343,20 +344,21 @@ export const useAppStore = create<AppState>()(
       resetQuiz: () => set({ quiz: defaultQuiz }),
 
       mockExamTrackId: null,
-      mockExamQuestionCount: 65,
-      mockExamDurationMinutes: 90,
-      startMockExam: (trackId, questionCount = 65, durationMinutes = 90) =>
+      // Sin cifras por defecto (34.6, 2026-10-25): 65 · 90 eran las de AWS y se
+      // pintaban en cualquier track al que se entrara sin su formato.
+      mockExamQuestionCount: null,
+      mockExamDurationMinutes: null,
+      startMockExam: (trackId, questionCount = null, durationMinutes = null) =>
         set((s) => ({ mockExamTrackId: trackId, mockExamQuestionCount: questionCount, mockExamDurationMinutes: durationMinutes, previousScreen: s.currentScreen, currentScreen: 'mockexam' })),
 
       trackExamKind: 'track_final',
       trackExamTargetId: null,
-      // Defaults match the service's floors (MIN_TRACK_EXAM_QUESTIONS = 20 at
-      // 90 s each, DEFAULT_PASS_PCT = 70) so a first paint before the blueprint
-      // arrives shows plausible figures rather than zeros. The server is the
-      // authority once the sitting starts.
-      trackExamQuestionCount: 20,
-      trackExamDurationMinutes: 30,
-      trackExamPassPct: 70,
+      // Sin cifras por defecto (34.6, 2026-10-25): 20 · 30 · 70 eran los mínimos
+      // del servicio y se veían como si fueran las del examen. Sin cifras, la
+      // pantalla las pide a /exams/.../blueprint.
+      trackExamQuestionCount: null,
+      trackExamDurationMinutes: null,
+      trackExamPassPct: null,
       startTrackExam: (kind, targetId, blueprint) =>
         set((s) => ({
           trackExamKind: kind,

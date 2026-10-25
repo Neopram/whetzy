@@ -347,7 +347,7 @@ function TrackDetail({ track, lang, onBrowse }: { track: TrackRead; lang: 'es' |
             <button
               type="button"
               className={styles.examCard}
-              onClick={() => startMockExam(track.id, track.exam_question_count ?? 65, track.exam_duration_minutes ?? 90)}
+              onClick={() => startMockExam(track.id, track.exam_question_count ?? null, track.exam_duration_minutes ?? null)}
             >
               <span className={styles.examTitle}>{t('mockExam.title')}</span>
               <span className={styles.examMeta}>

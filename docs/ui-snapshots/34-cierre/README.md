@@ -19,8 +19,8 @@ Nombre de fichero: `<pantalla>-<idioma>-<ancho>.png`. Hay 16 pantallas × 2 idio
 | `liga` | 34.6 | Liga Bronce de la semana con las cuentas que haya en la base local. Son otros alumnos de e2e («Ada», «Encuesta»…), no nombres inventados. |
 | `duelo` | 34.6 | «Sin duelos activos». |
 | `preparacion` | 34.6 | track09 (PCEP): «Evidencia insuficiente», sin % (ADR-60). La palanca cita el peso oficial del dominio en el examen. |
-| `simulacro` | 34.6 | track09: 65 preguntas · 90 minutos, sacado del track. El examen certificante sale «todavía no disponible». |
-| `examen-ruta` | 34.6 | track01, examen final: 20 preguntas · 30 minutos · se aprueba con 70 %, del backend. |
+| `simulacro` | 34.6 | track09, abierto con «Hacer simulacro ahora» de Preparación: 30 preguntas · 40 minutos, los de `content/curriculum/tracks.json` (PCEP-30-02). El examen certificante sale «todavía no disponible». |
+| `examen-ruta` | 34.6 | track01, examen final: 50 preguntas · 75 minutos · se aprueba con 70 %, de `GET /exams/track/track01/blueprint` (`backend/app/services/track_exam.py`: 52 skills con tope de 50 preguntas, 90 s por pregunta, 70 % por defecto). |
 | `certificado-no-existe` | 34.6 | `/certificate/E2E-NO-EXISTE`. En local no hay certificados emitidos; es lo que ve quien abre un enlace roto. |
 | `perfil-publico-desactivado` | 34.6 | `/u/<alumno>`. Los perfiles públicos son privados por defecto (24.8) y el flag global `PUBLIC_PROFILES_ENABLED` vale `False` (`backend/app/core/config.py`). Se ve el mismo «no existe» que para una cuenta inexistente, que es lo que pide 24.8. |
 | `admin-sin-permiso` | 34.7 | `/admin` con un alumno: «solo para la cuenta del dueño» (34.8). El panel con datos es solo del dueño y no se captura. |
@@ -52,6 +52,29 @@ Búsqueda hecha el 2026-10-24 sobre las 15 pantallas de los dos bloques y sus co
 - `acc 0,7281 / 0,7563` y `39.200 predicciones`, que coinciden con `test_acc` y `n_test_predictions` del mismo benchmark.
 
 Resultado: **ningún dato de alumno inventado** en estas pantallas.
+
+## Corrección (2026-10-25)
+
+La versión del 2026-10-24 de este README decía que el simulacro mostraba «65 preguntas · 90 minutos,
+sacado del track» y el examen de ruta «20 preguntas · 30 minutos · 70 %, del backend». **Las dos
+filas eran falsas** y las escribí leyendo la captura sin cruzarla con la fuente: track09 es 30 · 40 y
+el final de track01 es 50 · 75 · 70. Lo encontró el verificador adversario de 34.6.
+
+No era solo el README: era un fallo del producto que la búsqueda de arriba no cazó, porque las cifras
+no estaban en el JSX sino en los **valores por defecto del store** (`stores/useAppStore.ts`: 65 · 90
+para el simulacro y 20 · 30 · 70 para el examen de ruta). Cualquier entrada sin cifras —una
+Preparación cuyo track aún no había cargado, o la propia prueba de capturas, que ponía la pantalla a
+pelo— las pintaba como si fueran del examen. Arreglo:
+
+- el store ya no trae cifras: valen `null` hasta que alguien pasa las del track;
+- el Simulacro sin formato no pinta la línea de cifras;
+- el Examen de ruta sin cifras pide las suyas al backend (`trackBlueprint` / `testOutBlueprint`);
+- `TracksScreen` deja de caer en 65 · 90;
+- guarda: `src/test/examenes.cifrasReales.test.tsx`, comprobada en rojo con el valor por defecto
+  devuelto a 65 y con la petición al backend quitada;
+- la prueba de capturas abre el simulacro desde Preparación, como el alumno.
+
+Se regeneraron solo las 8 capturas `simulacro-*` y `examen-ruta-*`.
 
 ## Lo que estas capturas no prueban
 

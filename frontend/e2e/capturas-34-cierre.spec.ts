@@ -21,13 +21,17 @@ async function shot(page: Page, name: string) {
 
 // 34.6 (Perfil, Stats, Liga, Duelo, Preparación, Simulacro, Examen de ruta) y
 // 34.7 (Instructor, Marketplace): pantallas internas, por el store como la app.
-const IN_APP: { name: string; screen: string; state?: object }[] = [
+// El simulacro se abre como lo abre el alumno, con el botón de Preparación, que
+// le pasa el formato del track; el Examen de ruta pide el suyo al backend. Antes
+// se ponía la pantalla a pelo y salían las cifras por defecto del store, que no
+// eran las del examen (verificador de 34.6, 2026-10-25).
+const IN_APP: { name: string; screen: string; state?: object; via?: RegExp }[] = [
   { name: 'perfil', screen: 'profile' },
   { name: 'stats', screen: 'stats' },
   { name: 'liga', screen: 'league' },
   { name: 'duelo', screen: 'duels' },
   { name: 'preparacion', screen: 'readiness', state: { readinessTrackId: 'track09' } },
-  { name: 'simulacro', screen: 'mockexam', state: { mockExamTrackId: 'track09' } },
+  { name: 'simulacro', screen: 'readiness', state: { readinessTrackId: 'track09' }, via: /Hacer simulacro ahora|Take a mock exam now/ },
   { name: 'examen-ruta', screen: 'trackexam', state: { trackExamTargetId: 'track01', trackExamKind: 'track_final' } },
   { name: 'instructor', screen: 'instructor' },
   { name: 'marketplace', screen: 'marketplace' },
@@ -52,10 +56,11 @@ for (const lang of ['es', 'en'] as const) {
       }, lang);
       const sfx = `${lang}-${width}`;
 
-      for (const { name, screen, state } of IN_APP) {
+      for (const { name, screen, state, via } of IN_APP) {
         await page.evaluate(([s, extra]) => {
           (window as unknown as StoreW).__whetzyStore.setState({ ...(extra as object), currentScreen: s });
         }, [screen, state ?? {}] as const);
+        if (via) await page.getByRole('button', { name: via }).click();
         await expect(page.getByTestId('home-active-track')).toHaveCount(0);
         await shot(page, `${name}-${sfx}`);
         await page.evaluate(() => (window as unknown as StoreW).__whetzyStore.setState({ currentScreen: 'home' }));
