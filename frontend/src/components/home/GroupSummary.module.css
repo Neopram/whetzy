@@ -36,7 +36,9 @@
 .row[data-band="strong"] { border-left-color: var(--le-band-strong); }
 .row[data-band="developing"] { border-left-color: var(--le-band-developing); }
 .row[data-band="insufficient"] { border-left-color: var(--le-band-insufficient); }
-.row[data-locked] { opacity: 0.72; }
+/* Bloqueado: borde discontinuo, sin atenuar. Con `opacity` axe medía el texto
+   atenuado sobre la superficie (4,05:1 < 4,5; CI e2e `primer-minuto`). */
+.row[data-locked] { border-style: dashed; }
 
 .top {
   display: flex;
