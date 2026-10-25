@@ -50,7 +50,11 @@ const sub = (over: Partial<ProjectSubmissionRead> = {}): ProjectSubmissionRead =
 async function open() {
   render(<ProjectScreen />);
   fireEvent.click(await screen.findByText('Mascotas'));
-  return screen.findByText(/Paso \d: Paso/);
+  await screen.findByText(/Paso \d: Paso/);
+  // El editor es `lazy` y el título del paso queda fuera de su Suspense: con la
+  // CPU cargada el título salía con el editor aún en «Cargando editor…» y el
+  // `getByLabelText('code')` siguiente fallaba (2026-10-25). Se espera a los dos.
+  await screen.findByLabelText('code');
 }
 
 describe('Proyectos con progreso en el servidor', () => {

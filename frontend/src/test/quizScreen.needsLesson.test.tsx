@@ -51,6 +51,9 @@ describe('QuizScreen — falta ver la lección (needs_lesson)', () => {
   });
 
   it('un banco vacío de verdad sigue diciendo «Sin preguntas disponibles»', async () => {
+    // Fija su idioma: dependía del afterEach del test anterior, y en primer lugar
+    // (--sequence.shuffle, o -t solo) salía en inglés (2026-10-25).
+    await i18n.changeLanguage('es');
     sinPregunta('no_skills');
 
     render(<QuizScreen />);
