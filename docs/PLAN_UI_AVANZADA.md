@@ -427,3 +427,13 @@ Prototipo aprobado por el dueño: «Whetzy · estilo Duo». Se porta sobre lo qu
 | Ranking | Zonas de ascenso y descenso (si la liga tiene 10 o más) y el ascenso real de la semana pasada |
 | Yo | Cartera con precios del servidor y tabla «cómo se ganan»; nivel = XP ÷ 500 + 1, como el backend |
 | Legal, Admin, Instructor, Evidencia, Estado, Borrar cuenta | Quietas |
+
+### 8.1 Lo hecho y en qué se aparta del plan (2026-10-25, PR #330)
+
+- **Panel del dueño (47.9, pedido por el dueño tras aprobar el plan):** deja de estar «quieto». Diez pestañas (Resumen, Crecimiento, Ingresos, Economía, Contenido, Operación, Seguridad, RGPD, Usuarios, Registro) sobre 24 lecturas tipadas en `adminData`, con contrato compartido `backend/tests/fixtures/admin_contract.json` (ruta → tipo). Donde el backend no tiene dato devuelve `null` y el panel dice «sin dato»; la paridad de idiomas cuenta preguntas de verdad.
+- **Rutas:** el camino por skill es la vista por defecto, pero **se conserva** la vista «Currículo» (`SkillRow`) y el glosario. Los módulos bloqueados se pliegan a su cabecera (sin plegar, el camino medía 8.341 px a 390 px). **No hay nodo de examen** en el camino: la regla de apertura no está en el servidor.
+- **Preparación:** una `BandBar` de dominios por estado, no una barra por dominio.
+- **Checkout:** sin cambios; una guarda fija su diseño (Paddle T3).
+- **Practicar:** la pestaña no tenía e2e que colgaran de ella (el plan lo suponía); `e2e/helpers.ts` no cambia.
+- **Iconos que faltan** (los hace el dueño en Canva, `public/iconos/gamificacion/`): `creditos`, `duelo`, `simulacro`, `comodin`, `informe` y, opcional, `ajustes`. Mientras, `gema` hace de créditos y `FiSettings` de engranaje.
+- Capturas: antes en `docs/ui-snapshots/47/antes` (baselines de `8b8e1df`, que el nivel 2 de `b826980`, último commit antes de la serie, dio por buenas 64/64), después en `docs/ui-snapshots/47/despues` (`e2e/capturas-47.spec.ts` y las baselines regeneradas).

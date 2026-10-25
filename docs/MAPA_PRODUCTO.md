@@ -56,11 +56,12 @@ Mientras la cuenta no tenga el correo verificado, todas las pantallas con sesió
 | `Screen` | Pantalla | Se llega desde | Subvistas | Especificación |
 |---|---|---|---|---|
 | `home` | `HomeScreen` | pestaña Hoy | «Tu ruta» con «Cambiar» (43.4: preparación, siguiente paso, repaso FSRS y territorio solo de la ruta activa), racha, otras rutas en curso, misiones, herramientas | E2: `design/v2/brief-msg1.md` |
-| `tracks` | `TracksScreen` | pestaña Rutas, filas de «Tus rutas» | catálogo (filtros Todas / Aprender / Certificaciones) y detalle (vistas Currículo / Mapa / Glosario; en cada módulo disponible, la prueba para saltarlo si el backend puede montarla, O1.4) | E2: `design/v2/brief-msg2.md` §A–B |
+| `tracks` | `TracksScreen` | pestaña Rutas, filas de «Tus rutas» | catálogo (filtros Todas / Aprender / Certificaciones) y detalle (vistas Camino por skill —la de entrada desde 47.4— / Currículo / Glosario; en cada módulo disponible, la prueba para saltarlo si el backend puede montarla, O1.4) | E2: `design/v2/brief-msg2.md` §A–B |
 | `lesson` | `LessonScreen` | «Aprender», una habilidad en Rutas | pasos de texto + paso de ejemplo | E2: `design/v2/brief-msg2.md` §C |
-| `quiz` | `QuizScreen` | pestaña Practicar, «Practicar», repaso | pregunta, ejecución de código, feedback, tutor («¿Por qué?», con etiqueta de IA y «Reportar esta explicación»; se apaga en Ajustes), «Reportar un problema» con la pregunta | E2: `design/v2/brief-msg2.md` §D |
+| `practice` | `PracticeScreen` | pestaña Practicar (47.5) | práctica adaptativa, repaso, simulacro (solo ruta de certificación), duelo | E0: `docs/PLAN_UI_AVANZADA.md` §8 |
+| `quiz` | `QuizScreen` | Practicar → «Práctica adaptativa» o «Repaso», «Practicar» en Rutas | pregunta, ejecución de código, feedback, tutor («¿Por qué?», con etiqueta de IA y «Reportar esta explicación»; se apaga en Ajustes), «Reportar un problema» con la pregunta | E2: `design/v2/brief-msg2.md` §D |
 | `placement` | `PlacementScreen` | «¿Ya sabes algo de esto?» en el detalle de ruta, la oferta al entrar en una ruta sin práctica y el onboarding | intro, cargando, test, resultado, error | E0: ledger |
-| `readiness` | `ReadinessScreen` | «Preparación para la certificación» | arco + barras por dominio | E2: `design/v2/brief-msg2.md` §E |
+| `readiness` | `ReadinessScreen` | «Preparación para la certificación» | arco + dominios por estado en una barra de bandas (`BandBar`, 47.4) | E2: `design/v2/brief-msg2.md` §E |
 | `mockexam` | `MockExamScreen` | «Simulacro de examen» | modos simulacro / certificador; fases intro, en curso, corrigiendo, resultado | E2: `design/v2/brief-msg2.md` §F |
 | `trackexam` | `TrackExamScreen` | «Examen final del curso» | intro, examen, resultado; admite `test_out` de módulo, que lanza el detalle de ruta en Rutas | E2: `design/v2/brief-msg2.md` §F |
 | `league` | `LeagueScreen` | pestaña Ranking | pestañas Liga / Duelos (`RankingTabs`) | E1: `docs/API.md` (league) |
