@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { motion, useReducedMotion } from 'framer-motion'
+import { motion } from 'framer-motion'
+import { useStillMotion } from '../lib/useStillMotion'
 import { DUR } from '../lib/motion'
 import { useAppStore } from '../stores/useAppStore'
 import { auth, content, economy, type TrackRead } from '../services/api'
@@ -31,7 +32,7 @@ type Step = 'goal' | 'track' | 'cert' | 'experience' | 'start'
 
 export default function OnboardingScreen({ onDone }: { onDone: () => void }) {
   const { i18n, t } = useTranslation()
-  const reduce = useReducedMotion()
+  const reduce = useStillMotion()
   const startPlacement = useAppStore((s) => s.startPlacement)
   const setScreen = useAppStore((s) => s.setScreen)
   const updateUser = useAppStore((s) => s.updateUser)

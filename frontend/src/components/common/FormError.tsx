@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
-import { motion, useReducedMotion } from 'framer-motion';
+import { motion } from 'framer-motion';
 import { DUR } from '../../lib/motion';
+import { useStillMotion } from '../../lib/useStillMotion';
 
 /**
  * Error de formulario (46.15 A, docs/PLAN_UI_AVANZADA.md §7.5): tiembla una
@@ -8,7 +9,7 @@ import { DUR } from '../../lib/motion';
  * de pantalla lo oye por `role="alert"`. Con movimiento reducido, quieto.
  */
 export function FormError({ message, className, children }: { message: string; className?: string; children?: ReactNode }) {
-  const reduce = useReducedMotion();
+  const reduce = useStillMotion();
   return (
     <motion.p
       key={message}

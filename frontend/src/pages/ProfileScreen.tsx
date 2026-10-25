@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
-import { useReducedMotion } from 'framer-motion';
+import { useStillMotion } from '../lib/useStillMotion';
+import { XP_PER_LEVEL, xpIntoLevel } from '../lib/level';
 import { useTranslation } from 'react-i18next';
 import { useAppStore } from '../stores/useAppStore';
 import { Button } from '../components/common/Button';
@@ -41,7 +42,7 @@ export function ProfileScreen() {
 
   const badges = useApi(() => gamification.badges(), []);
   // 46.15 D: la insignia ganada desde la última visita brilla una vez.
-  const reduceMotion = useReducedMotion();
+  const reduceMotion = useStillMotion();
   const [newBadges, setNewBadges] = useState<ReadonlySet<string>>(new Set());
   useEffect(() => {
     if (!badges.data) return;
@@ -169,8 +170,8 @@ export function ProfileScreen() {
         <div className={styles.levelWrap}>
           <span className={styles.levelBadge}>{t('profile.level')} {user.level}</span>
           <div className={styles.xpBar}>
-            <ProgressBar value={user.totalXp % 500} max={500} label={t('a11y.progressXp')} color="var(--le-blue)" height={4} />
-            <span className={styles.xpText}>{user.totalXp.toLocaleString()} XP · {t('profile.nextLevel')} {500 - (user.totalXp % 500)} XP</span>
+            <ProgressBar value={xpIntoLevel(user.totalXp)} max={XP_PER_LEVEL} label={t('a11y.progressXp')} color="var(--le-blue)" height={4} />
+            <span className={styles.xpText}>{user.totalXp.toLocaleString()} XP · {t('profile.nextLevel')} {XP_PER_LEVEL - xpIntoLevel(user.totalXp)} XP</span>
           </div>
         </div>
       </div>

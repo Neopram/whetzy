@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { motion, useReducedMotion } from 'framer-motion';
+import { motion } from 'framer-motion';
 import { listItemVariants, listVariants } from '../lib/motion';
 import { useAppStore } from '../stores/useAppStore';
 import { useApi } from '../hooks/useApi';
@@ -13,6 +13,7 @@ import { biggestLever } from '../lib/readinessLever';
 import styles from './ReadinessScreen.module.css';
 import { Loading } from '../components/common/Loading';
 import { Button } from '../components/common/Button';
+import { useStillMotion } from '../lib/useStillMotion';
 
 interface Props {
   trackId: string;
@@ -21,7 +22,7 @@ interface Props {
 
 export function ReadinessScreen({ trackId, onExit }: Props) {
   const { t } = useTranslation();
-  const reduce = useReducedMotion();
+  const reduce = useStillMotion();
   const lang = useAppStore((s) => s.user.language);
   const startMockExam = useAppStore((s) => s.startMockExam);
   const startQuiz = useAppStore((s) => s.startQuiz);

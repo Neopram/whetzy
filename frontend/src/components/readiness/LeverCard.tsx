@@ -4,12 +4,13 @@
  * de Hoy. Late una vez al aparecer (docs/PLAN_UI_AVANZADA.md §6.2); con
  * movimiento reducido, aparece quieta.
  */
-import { motion, useReducedMotion } from 'framer-motion';
+import { motion } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
 import { bandForDomain } from '../../lib/evidenceBand';
 import type { DomainReadiness } from '../../services/api';
 import styles from './LeverCard.module.css';
 import { Button } from '../common/Button';
+import { useStillMotion } from '../../lib/useStillMotion';
 
 export function LeverCard({
   lever,
@@ -25,7 +26,7 @@ export function LeverCard({
   onPractice: () => void;
 }) {
   const { t } = useTranslation();
-  const reduce = useReducedMotion();
+  const reduce = useStillMotion();
   return (
     <motion.section
       className={styles.lever}

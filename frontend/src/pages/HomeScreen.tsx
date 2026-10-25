@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
+import { AnimatePresence, motion } from 'framer-motion';
 import { useAppStore } from '../stores/useAppStore';
 import { ProgressBar } from '../components/common/ProgressBar';
 import { Card } from '../components/common/Card';
@@ -22,6 +22,7 @@ import styles from './HomeScreen.module.css';
 import { TrackIcon } from '../components/common/AppIcon';
 import { Loading } from '../components/common/Loading';
 import { Button } from '../components/common/Button';
+import { useStillMotion } from '../lib/useStillMotion';
 
 // Saludo entero por clave: «Buenos» + «noches» salía «Buenos noches».
 function greetingKey(): 'home.greetingMorning' | 'home.greetingAfternoon' | 'home.greetingEvening' {
@@ -104,7 +105,7 @@ export function HomeScreen() {
   const correct = practicedSkills.reduce((sum, s) => sum + s.correct_count, 0);
   // 46.3b: lo que cambió desde la última visita se celebra una vez (foto en
   // localStorage, lib/homeMoments.ts). Sin foto previa no se celebra nada.
-  const reduceMotion = useReducedMotion();
+  const reduceMotion = useStillMotion();
   const [missionsJustDone, setMissionsJustDone] = useState<string[]>([]);
   const [skillsJustUp, setSkillsJustUp] = useState<string[]>([]);
   // 46.12: rutas con más skills dominadas que en la foto, con su valor anterior.

@@ -1,8 +1,9 @@
 import { useEffect, useState } from 'react';
-import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
+import { AnimatePresence, motion } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
 import { useAppStore } from '../../stores/useAppStore';
 import styles from './StreakFlame.module.css';
+import { useStillMotion } from '../../lib/useStillMotion';
 
 /**
  * Llama de la racha en la TopBar (46.11, docs/PLAN_UI_AVANZADA.md §7.3).
@@ -22,7 +23,7 @@ export const SHIELD_MS = 600;
 
 export function StreakFlame({ days }: { days: number }) {
   const { t } = useTranslation();
-  const reduce = useReducedMotion();
+  const reduce = useStillMotion();
   const shieldAt = useAppStore((s) => s.streakShieldAt);
   const [shield, setShield] = useState(false);
   const tier = flameTier(days);

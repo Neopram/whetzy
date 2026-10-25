@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { motion, useReducedMotion } from 'framer-motion';
+import { motion } from 'framer-motion';
 import { DUR } from '../lib/motion';
 import { emit as emitFx } from '../lib/feedbackFx';
 import {
@@ -23,6 +23,7 @@ import styles from './MockExamScreen.module.css';
 import { Loading } from '../components/common/Loading';
 import { Button } from '../components/common/Button';
 import btn from '../components/common/Button.module.css';
+import { useStillMotion } from '../lib/useStillMotion';
 
 type Phase = 'intro' | 'running' | 'grading' | 'result';
 /** `mock` rehearses the real exam; `certifying` is the paid sitting that can earn a certificate (38.7). */
@@ -145,7 +146,7 @@ export function MockExamScreen({ trackId, questionCount, durationMinutes, onExit
   );
 
   // 46.15 C: el resultado del servidor cierra la sesión (nivel 3), una vez.
-  const reduce = useReducedMotion();
+  const reduce = useStillMotion();
   useEffect(() => {
     if (phase === 'result' && report) emitFx({ type: 'session_end' });
   }, [phase, report]);

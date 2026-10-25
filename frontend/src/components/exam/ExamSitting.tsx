@@ -10,13 +10,14 @@
  */
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { motion, useReducedMotion } from 'framer-motion';
+import { motion } from 'framer-motion';
 import { DUR } from '../../lib/motion';
 import type { QuestionPublic } from '../../services/api';
 import { parseQuestion } from '../../lib/question';
 import { formatClock } from '../../hooks/useTimedExam';
 import styles from './ExamSitting.module.css';
 import { Button } from '../common/Button';
+import { useStillMotion } from '../../lib/useStillMotion';
 
 interface Props {
   title: string;
@@ -38,7 +39,7 @@ export function ExamSitting({
   const isSpanish = i18n.language.startsWith('es');
   const [flagged, setFlagged] = useState<Set<string>>(new Set());
   const [confirming, setConfirming] = useState(false);
-  const reduce = useReducedMotion();
+  const reduce = useStillMotion();
 
   const current = questions[index];
   if (!current) return null;

@@ -1,5 +1,5 @@
 import { useState, useEffect, useCallback, useLayoutEffect, useRef, lazy, Suspense } from 'react';
-import { motion, useReducedMotion } from 'framer-motion';
+import { motion } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
 import { Player } from '@lottiefiles/react-lottie-player';
 import { useAppStore } from '../stores/useAppStore';
@@ -32,6 +32,7 @@ import { useBackGuard } from '../lib/screenHistory';
 import styles from './QuizScreen.module.css';
 import { Loading } from '../components/common/Loading';
 import { FirstSessionSurvey } from '../components/quiz/FirstSessionSurvey';
+import { useStillMotion } from '../lib/useStillMotion';
 
 // Monaco is ~2 MB — lazy-load so the initial bundle stays small.
 const MonacoCodeEditor = lazy(() =>
@@ -40,7 +41,6 @@ const MonacoCodeEditor = lazy(() =>
 
 const EXEC_TYPES = new Set<QuestionPublic['type']>(['fill_blank_exec', 'fix_bug', 'fill_blank', 'sql_exec', 'js_exec']);
 const TARGET_QUESTIONS = 10;
-
 
 /**
  * `code_es`/`code_en` carry the runnable template for question types like
@@ -57,7 +57,6 @@ function resolveCode(
   if (explicit) return { prose: text, code: explicit };
   return parseQuestion(text);
 }
-
 
 /** Entrada de las opciones y su reacción a la respuesta (46.10). La reacción
  *  repite `opacity` e `y` de `shown`: framer devuelve al `initial` (oculto) todo
@@ -96,7 +95,7 @@ export function QuizScreen() {
   const [submitting, setSubmitting] = useState(false);
   const [lottieSrc, setLottieSrc] = useState<string | null>(null);
   // 46.1: con movimiento reducido no se monta el Player de Lottie.
-  const reduceMotion = useReducedMotion();
+  const reduceMotion = useStillMotion();
   // 46.10: el «+XP» nace en la tarjeta (`landed: false`) y aterriza en el marcador.
   const [xpPop, setXpPop] = useState<{ key: number; xp: number; landed: boolean } | null>(null);
   // «No lo sé» no castiga: ni la opción tiembla ni la correcta late (46.10).
@@ -1038,7 +1037,6 @@ function QuizError({
   );
 }
 
-
 /** Nota de la sesión por precisión; la misma que se estampa en el resumen. */
 function gradeFor(accuracy: number): keyof typeof GRADE_RANK {
   const pct = Math.round(accuracy * 100);
@@ -1061,7 +1059,7 @@ function SessionSummary({
   waiting?: boolean;
 }) {
   const { t } = useTranslation();
-  const reduce = useReducedMotion();
+  const reduce = useStillMotion();
   // 46.7b (§6.2): recuento de aciertos, precisión y XP, y la nota se estampa
   // al final. Con movimiento reducido no hay recuento; «Saltar recuento» lo
   // termina desde el primer fotograma y corta los tics que queden.

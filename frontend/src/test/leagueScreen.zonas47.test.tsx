@@ -8,7 +8,7 @@
  *   momento `league_move` suenan una vez por semana; si bajó, solo texto.
  */
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { cleanup, render, screen, waitFor } from '@testing-library/react';
+import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import i18n from '../i18n';
 import { LeagueScreen } from '../pages/LeagueScreen';
 import { useAppStore } from '../stores/useAppStore';
@@ -61,6 +61,45 @@ describe('Liga — zonas y movimiento (47.6)', () => {
     await screen.findByText(/Persona 6/);
     expect(screen.queryByTestId('zone-line-up')).toBeNull();
     expect(screen.queryByTestId('zone-line-down')).toBeNull();
+  });
+
+  // Verificador §7 de 47.6: el servidor numera a todos pero no envía a quien
+  // está bloqueado; si era el de la frontera, la línea no salía.
+  it('la línea sale aunque falte la fila de la frontera (bloqueado)', async () => {
+    const d = data();
+    d.standings = d.standings.filter((p) => p.rank !== 6 && p.rank !== 10);
+    current.mockResolvedValue(d);
+    render(<LeagueScreen />);
+    expect((await screen.findByTestId('zone-line-up')).nextElementSibling).toHaveTextContent('Persona 7');
+    expect(screen.getByTestId('zone-line-down').nextElementSibling).toHaveTextContent('Persona 11');
+    expect(screen.getAllByTestId('zone-line-up')).toHaveLength(1);
+    expect(screen.getAllByTestId('zone-line-down')).toHaveLength(1);
+  });
+
+  it('las reglas dicen los tamaños de zona del servidor, y sin zonas no prometen ascensos', async () => {
+    current.mockResolvedValue(data());
+    render(<LeagueScreen />);
+    expect(await screen.findByText('Top 5 ascienden · Últimos 3 descienden')).toBeInTheDocument();
+    cleanup();
+    current.mockResolvedValue(data({ promotion_zone: 0, demotion_zone: 0 }, 6));
+    render(<LeagueScreen />);
+    await screen.findByText(/Persona 6/);
+    expect(screen.queryByText(/ascienden/)).toBeNull();
+    expect(screen.getByText(i18n.t('league.rulesSmall'))).toBeInTheDocument();
+  });
+
+  it('sin almacenamiento, league_move suena una vez aunque cambie la participación', async () => {
+    const emit = vi.spyOn(fx, 'emit');
+    vi.spyOn(localStorage, 'getItem').mockImplementation(() => { throw new Error('bloqueado'); });
+    const promoted = data({ last_week_movement: 'promoted' });
+    current.mockResolvedValue(promoted);
+    (leagueApi.setParticipation as unknown as ReturnType<typeof vi.fn>).mockResolvedValue({ ...promoted });
+    render(<LeagueScreen />);
+    await waitFor(() => expect(emit).toHaveBeenCalledWith({ type: 'league_move' }));
+    fireEvent.click(screen.getByRole('switch'));
+    await waitFor(() => expect(leagueApi.setParticipation).toHaveBeenCalled());
+    await new Promise((r) => setTimeout(r, 20));
+    expect(emit.mock.calls.filter(([e]) => e.type === 'league_move')).toHaveLength(1);
   });
 
   it('la fila propia se distingue', async () => {
