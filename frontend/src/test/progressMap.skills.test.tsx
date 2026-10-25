@@ -77,9 +77,19 @@ describe('ProgressMap por skill (47.4)', () => {
     renderMap();
     expect(screen.getByRole('button', { name: 'Skill b · Evidencia insuficiente' })).toHaveAttribute('aria-pressed', 'true');
     const detail = screen.getByTestId('path-detail');
-    expect(detail).toHaveAttribute('aria-live', 'polite');
     expect(detail).toHaveTextContent('Skill b');
     expect(detail).toHaveTextContent('4 respuestas · 2 aciertos');
+  });
+
+  it('una sola región viva, siempre montada, anuncia la skill elegida (verificador §7 de 47.4)', () => {
+    renderMap();
+    const live = screen.getByTestId('path-announce');
+    expect(live).toHaveAttribute('aria-live', 'polite');
+    expect(live).toHaveTextContent('Skill b: 4 respuestas · 2 aciertos');
+    fireEvent.click(screen.getByRole('button', { name: /^Skill c/ }));
+    expect(screen.getByTestId('path-announce')).toBe(live);
+    expect(live).toHaveTextContent('Skill c');
+    expect(document.querySelectorAll('[aria-live]')).toHaveLength(1);
   });
 
   it('con la lección vista: Lección y Practicar esa skill', () => {
