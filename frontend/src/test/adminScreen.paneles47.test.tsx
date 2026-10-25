@@ -75,14 +75,21 @@ describe('Panel del dueño (47.9)', () => {
     expect(posted).toEqual(['/admin/gdpr/deletions/u-9/cancel']);
   });
 
-  it('ninguna pestaña enseña undefined ni NaN', async () => {
+  it('Ingresos: la conversión llega como fracción y se pinta en % (0.05 → 5 %)', async () => {
+    render(<AdminScreen />);
+    await screen.findAllByTestId(/^kpi-/);
+    openTab('revenue');
+    expect((await screen.findByText(i18n.t('producto:adminPanel.revenue.conversionRate'))).parentElement).toHaveTextContent(/(?<![\d,.])5 %/); // «0,05 %» no vale
+  });
+
+  it('ninguna pestaña enseña undefined, NaN ni «Invalid Date»', async () => {
     render(<AdminScreen />);
     await screen.findAllByTestId(/^kpi-/);
     for (const tab of ['summary', 'growth', 'revenue', 'economy', 'content', 'ops', 'security', 'gdpr']) {
       openTab(tab);
       await screen.findAllByRole('heading', { level: 2 });
       await new Promise((r) => setTimeout(r, 30));
-      expect(document.body.textContent, tab).not.toMatch(/undefined|NaN/);
+      expect(document.body.textContent, tab).not.toMatch(/undefined|NaN|Invalid Date/);
     }
   });
 });

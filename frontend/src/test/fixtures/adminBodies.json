@@ -1,5 +1,5 @@
 {
-  "_comment": "47.9: respuestas de /admin con la forma real del backend (admin.py). Las usan adminScreen.paneles47 (vitest) y e2e/admin.spec; adminContract.test comprueba que cumplen el contrato compartido.",
+  "_comment": "47.9: respuestas de /admin con la forma y los TIPOS reales del backend (admin.py). Las usan adminScreen.paneles47 (vitest) y e2e/admin.spec; adminContract.test comprueba que cumplen el contrato compartido, tipos incluidos. La primera versión inventaba error_rate: 0 donde el backend mandaba la cadena «low» (lo cazó el verificador §7).",
   "bodies": {
     "/admin/kpi/dashboard": {
       "segment": "all",
@@ -133,7 +133,7 @@
       "range_days": 30,
       "registered": 40,
       "conversions": 2,
-      "conversion_rate": 5,
+      "conversion_rate": 0.05,
       "segment": "all",
       "source": "db",
       "stripe_mode": "test",
@@ -141,7 +141,7 @@
     },
     "/admin/revenue/churn": {
       "window": "30d",
-      "churn_rate": 0,
+      "churn_rate": 0.0,
       "cancelled_subscriptions": 0,
       "active_subscriptions": 3,
       "segment": "all",
@@ -268,7 +268,7 @@
     "/admin/ops/errors": {
       "window": "24h",
       "error_count": 0,
-      "error_rate": 0
+      "error_rate": null
     },
     "/admin/ops/database": {
       "tables": {
@@ -291,10 +291,10 @@
     },
     "/admin/ops/deploy-info": {
       "alembic_head": "20261010_tutor_tokens",
-      "app_version": "1.0",
+      "app_version": null,
       "railway_deployment_id": null,
       "app_start_time": null,
-      "python_version": "3.12"
+      "python_version": "3.12.3"
     },
     "/admin/security/auth-events": {
       "events": [],

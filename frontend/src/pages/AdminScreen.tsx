@@ -249,12 +249,13 @@ function RevenueTab({ range, segment, guard }: TabProps) {
         <Grid>
           <Stat label={t('producto:adminPanel.revenue.registered')} value={num(conv.registered)} />
           <Stat label={t('producto:adminPanel.revenue.converted')} value={num(conv.conversions)} />
-          <Stat label={t('producto:adminPanel.revenue.conversionRate')} value={pct(conv.conversion_rate)} />
+          {/* El backend da fracciones (0–1): se pintan en %. */}
+          <Stat label={t('producto:adminPanel.revenue.conversionRate')} value={pct(conv.conversion_rate * 100)} />
         </Grid>
       </Section>
       <Section title={t('producto:adminPanel.revenue.churn', { count: range })}>
         <Grid>
-          <Stat label={t('producto:adminPanel.revenue.churnRate')} value={pct(churn.churn_rate)} tone={churn.churn_rate > 10 ? 'bad' : undefined} />
+          <Stat label={t('producto:adminPanel.revenue.churnRate')} value={pct(churn.churn_rate * 100)} tone={churn.churn_rate > 0.1 ? 'bad' : undefined} />
           <Stat label={t('producto:adminPanel.revenue.cancelled')} value={num(churn.cancelled_subscriptions)} />
           <Stat label={t('producto:adminPanel.revenue.subs')} value={num(churn.active_subscriptions)} />
         </Grid>
@@ -354,7 +355,11 @@ function ContentTab({ range, segment, guard }: TabProps) {
         <Grid>
           <Stat label={t('admin.metrics.esCount')} value={num(parity.es_count)} />
           <Stat label={t('admin.metrics.enCount')} value={num(parity.en_count)} />
-          <Stat label={t('producto:adminPanel.content.parityPct')} value={pct(parity.parity_percent)} tone={parity.parity_percent < 100 ? 'warn' : 'good'} />
+          <Stat
+            label={t('producto:adminPanel.content.parityPct')}
+            value={pct(parity.parity_percent)}
+            tone={parity.parity_percent === null ? undefined : parity.parity_percent < 100 ? 'warn' : 'good'}
+          />
         </Grid>
       </Section>
       <Section
@@ -400,7 +405,7 @@ function ContentTab({ range, segment, guard }: TabProps) {
 // ── Operación: ¿está todo en pie y qué cuesta el tutor? ──────────────────────
 function OpsTab({ range, guard }: TabProps) {
   const { t } = useTranslation();
-  const { num, pct, date } = useFmt();
+  const { num, date } = useFmt();
   const s = useTab(
     () => guard(Promise.all([adminData.health(), adminData.errors(), adminData.database(), adminData.tutorUsage(range), adminData.deployInfo()])),
     [range],
@@ -414,7 +419,7 @@ function OpsTab({ range, guard }: TabProps) {
         <Grid>
           <Stat label={t('admin.metrics.status')} value={health.status} tone={ok ? 'good' : 'bad'} />
           <Stat label={t('admin.metrics.database')} value={health.database} />
-          <Stat label={t('producto:adminPanel.ops.errors', { window: errors.window })} value={num(errors.error_count)} hint={pct(errors.error_rate)} tone={errors.error_count > 0 ? 'warn' : 'good'} />
+          <Stat label={t('producto:adminPanel.ops.errors', { window: errors.window })} value={num(errors.error_count)} tone={errors.error_count > 0 ? 'warn' : 'good'} />
         </Grid>
       </Section>
       <Section title={t('producto:adminPanel.ops.tables')}>

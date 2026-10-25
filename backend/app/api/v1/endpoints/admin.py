@@ -141,8 +141,9 @@ async def get_metrics_funnel(
         "total_users": total,
         "active_7d": active,
         "active_1d": d1,
-        "retention_d1": round((d1 / total * 100), 2) if total > 0 else 0,
-        "retention_d7": round((active / total * 100), 2) if total > 0 else 0,
+        # 47.9: sin usuarios no hay retención que medir: null, no 0.
+        "retention_d1": round((d1 / total * 100), 2) if total > 0 else None,
+        "retention_d7": round((active / total * 100), 2) if total > 0 else None,
         "segment": segment,
     }
 
@@ -328,17 +329,17 @@ async def get_content_parity(
     db: AsyncSession = Depends(get_db),
 ) -> dict[str, Any]:
     """Verify parity between ES and EN content (all questions should have both versions)."""
-    total_count = await db.execute(select(func.count(Question.id)))
-    total = total_count.scalar() or 0
-    
-    # Assuming all questions have both ES and EN versions
-    parity = 100.0 if total > 0 else 0.0
-    
+    # 47.9: antes «asumía» que todas tenían los dos idiomas y devolvía 100 %.
+    # Se cuentan los enunciados no vacíos de cada idioma; sin preguntas, no hay dato.
+    es = (await db.execute(select(func.count(Question.id)).where(func.length(Question.question_es) > 0))).scalar() or 0
+    en = (await db.execute(select(func.count(Question.id)).where(func.length(Question.question_en) > 0))).scalar() or 0
+    top = max(es, en)
+
     return {
         "segment": segment,
-        "es_count": total,
-        "en_count": total,
-        "parity_percent": parity,
+        "es_count": es,
+        "en_count": en,
+        "parity_percent": round(min(es, en) / top * 100, 2) if top else None,
     }
 
 
@@ -378,7 +379,9 @@ async def get_ops_errors(
     return {
         "window": window,
         "error_count": error_count.scalar() or 0,
-        "error_rate": "low",
+        # 47.9: era la cadena fija «low». No hay recuento de peticiones con el que
+        # dividir, así que no hay tasa que dar.
+        "error_rate": None,
     }
 
 
@@ -1178,7 +1181,8 @@ async def get_metrics_engagement(
     duels_total = (await db.execute(duel_q)).scalar() or 0
     duels_completed = (await db.execute(duel_completed_q)).scalar() or 0
 
-    accuracy = round(correct_resp / total_resp * 100, 2) if total_resp > 0 else 0
+    # 47.9: sin respuestas o sin alumnos elegibles no hay porcentaje: null, no 0.
+    accuracy = round(correct_resp / total_resp * 100, 2) if total_resp > 0 else None
 
     d30_cutoff = datetime.now(UTC) - timedelta(days=30)
     d7_cutoff = datetime.now(UTC) - timedelta(days=7)
@@ -1199,7 +1203,7 @@ async def get_metrics_engagement(
         )
     eligible = (await db.execute(eligible_q)).scalar() or 0
     retained = (await db.execute(retained_q)).scalar() or 0
-    retention_d30 = round(retained / eligible * 100, 2) if eligible > 0 else 0
+    retention_d30 = round(retained / eligible * 100, 2) if eligible > 0 else None
 
     top_skills_q = (
         select(Skill.id, Skill.name_es, func.count(Response.id).label("attempts"))
@@ -1307,16 +1311,18 @@ async def get_deploy_info() -> dict[str, Any]:
     import pathlib
     import sys
 
-    alembic_head = "unknown"
+    # 47.9: lo que no se sabe va como null, no como la cadena «unknown» (el panel
+    # la pintaba como fecha: «Invalid Date»).
+    alembic_head: str | None = None
     versions_dir = pathlib.Path(__file__).resolve().parents[4] / "alembic" / "versions"
     if versions_dir.is_dir():
         files = sorted(versions_dir.glob("*.py"), key=lambda p: p.name, reverse=True)
         if files:
             alembic_head = files[0].stem
 
-    app_version = getattr(importlib.import_module("app"), "__version__", "unknown")
-    start_time = os.environ.get("APP_START_TIME", "unknown")
-    railway_deployment = os.environ.get("RAILWAY_DEPLOYMENT_ID", "unknown")
+    app_version = getattr(importlib.import_module("app"), "__version__", None)
+    start_time = os.environ.get("APP_START_TIME") or None
+    railway_deployment = os.environ.get("RAILWAY_DEPLOYMENT_ID") or None
 
     return {
         "alembic_head": alembic_head,

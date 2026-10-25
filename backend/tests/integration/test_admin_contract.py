@@ -38,12 +38,24 @@ async def owner2fa(db_session, owner):
     return owner
 
 
-def _missing(body: Any, path: str) -> str | None:
+_TYPES: dict[str, Any] = {
+    "number": lambda v: isinstance(v, (int, float)) and not isinstance(v, bool),
+    "string": lambda v: isinstance(v, str),
+    "null": lambda v: v is None,
+    "boolean": lambda v: isinstance(v, bool),
+    "object": lambda v: isinstance(v, dict),
+    "array": lambda v: isinstance(v, list),
+}
+
+
+def _problem(body: Any, path: str, spec: str) -> str | None:
     node = body
     for part in path.split("."):
         if not isinstance(node, dict) or part not in node:
-            return path
+            return f"{path}: falta"
         node = node[part]
+    if not any(_TYPES[t](node) for t in spec.split("|")):
+        return f"{path}: {node!r} no es {spec}"
     return None
 
 
@@ -54,8 +66,12 @@ async def test_admin_endpoint_returns_what_the_panel_reads(client, owner2fa, end
     )
     assert res.status_code == 200, (endpoint, res.status_code, res.text[:300])
     body = res.json()
-    missing = [p for p in CONTRACT[endpoint] if _missing(body, p)]
-    assert missing == [], f"{endpoint} no devuelve {missing}; devuelve {sorted(body)}"
+    problems = [
+        p
+        for path, spec in CONTRACT[endpoint].items()
+        if (p := _problem(body, path, spec))
+    ]
+    assert problems == [], f"{endpoint}: {problems}; devuelve {sorted(body)}"
 
 
 def test_contract_names_only_admin_reads():
@@ -63,7 +79,9 @@ def test_contract_names_only_admin_reads():
     assert CONTRACT, "el contrato está vacío"
     for endpoint, paths in CONTRACT.items():
         assert endpoint.startswith("/admin/"), endpoint
-        assert paths and all(isinstance(p, str) and p for p in paths), endpoint
+        assert paths and all(
+            set(t.split("|")) <= set(_TYPES) for t in paths.values()
+        ), endpoint
 
 
 async def test_content_gaps_counts_real_practice_questions(
@@ -140,3 +158,49 @@ async def test_ttfq_measures_only_the_first_session(client, owner2fa, user, db_s
     body = res.json()
     assert body["count"] == 1
     assert body["p50"] == 60
+
+
+async def test_parity_counts_each_language_instead_of_assuming(
+    client, owner2fa, content_seed, db_session
+):
+    """Devolvía 100 % «asumiendo» que todas tenían los dos idiomas (verificador §7 de 47.9)."""
+    from app.models.content import Question
+
+    db_session.add(
+        Question(
+            id="q010101009",
+            skill_id="sk010101",
+            type="mcq",
+            question_es="¿Solo español?",
+            question_en="",
+            options_es=["a", "b"],
+            options_en=["a", "b"],
+            correct_index=0,
+        )
+    )
+    await db_session.commit()
+    body = (
+        await client.get(
+            "/api/v1/admin/content/parity",
+            headers={"Authorization": f"Bearer {owner2fa.token}"},
+        )
+    ).json()
+    assert (body["es_count"], body["en_count"]) == (2, 1)
+    assert body["parity_percent"] == 50.0
+
+
+async def test_no_invented_values_where_there_is_no_data(client, owner2fa, monkeypatch):
+    """«low» como tasa de error, «unknown» como fecha y 0 % como retención sin usuarios."""
+    monkeypatch.delenv("APP_START_TIME", raising=False)
+    monkeypatch.delenv("RAILWAY_DEPLOYMENT_ID", raising=False)
+    h = {"Authorization": f"Bearer {owner2fa.token}"}
+    errors = (await client.get("/api/v1/admin/ops/errors?window=24h", headers=h)).json()
+    assert errors["error_rate"] is None
+    deploy = (await client.get("/api/v1/admin/ops/deploy-info", headers=h)).json()
+    assert deploy["app_start_time"] is None and deploy["railway_deployment_id"] is None
+    eng = (
+        await client.get(
+            "/api/v1/admin/metrics/engagement?range_days=30&segment=all", headers=h
+        )
+    ).json()
+    assert eng["accuracy_pct"] is None

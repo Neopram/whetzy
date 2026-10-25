@@ -1879,10 +1879,10 @@ export interface AdminKpiDashboard {
   kpis: Record<'registered' | 'paying' | 'mrr_usd' | 'retention_d30' | 'k_factor' | 'referral_pct', AdminKpi>;
 }
 export interface AdminUsersActivity { dau: number; wau: number; mau: number }
-export interface AdminFunnel { total_users: number; active_7d: number; active_1d: number; retention_d1: number; retention_d7: number }
+export interface AdminFunnel { total_users: number; active_7d: number; active_1d: number; retention_d1: number | null; retention_d7: number | null }
 export interface AdminTtfq { p50: number | null; p90: number | null; count: number }
 export interface AdminEngagement {
-  quiz_sessions: number; total_responses: number; accuracy_pct: number; retention_d30: number;
+  quiz_sessions: number; total_responses: number; accuracy_pct: number | null; retention_d30: number | null;
   duels_total: number; duels_completed: number;
   top_skills: { skill_id: string; name_es: string; attempts: number }[];
 }
@@ -1890,6 +1890,7 @@ export interface AdminMrr {
   month: string; mrr: number; active_subscriptions: number;
   by_tier: Record<string, number>; source: string; stripe_mode: string; status: string;
 }
+/** `conversion_rate` y `churn_rate` son fracciones (0–1), no porcentajes. */
 export interface AdminConversions { registered: number; conversions: number; conversion_rate: number }
 export interface AdminChurn { churn_rate: number; cancelled_subscriptions: number; active_subscriptions: number }
 export interface AdminKFactor { k_factor: number; total_users: number; successful_referrals: number }
@@ -1904,12 +1905,12 @@ export interface AdminCredits {
   };
   entries: { id: string; user_id: string; amount: number; reason: string; created_at: string | null }[];
 }
-export interface AdminParity { es_count: number; en_count: number; parity_percent: number }
+export interface AdminParity { es_count: number; en_count: number; parity_percent: number | null }
 export interface AdminGaps { total_skills: number; coverage: Record<string, { name_es: string; name_en: string; question_count: number }> }
 export interface AdminReportsSummary { total_reports: number; by_reason: Record<string, number>; most_reported: { question_id: string; reports: number }[] }
 export interface AdminRecentReports { reports: { id: string; question_id: string; reason: string; notes: string | null; created_at: string | null }[] }
 export interface AdminHealth { status: string; database: string; timestamp: string }
-export interface AdminErrors { window: string; error_count: number; error_rate: number }
+export interface AdminErrors { window: string; error_count: number }
 export interface AdminDatabase { tables: { users: number; study_sessions: number; responses: number } }
 export interface AdminTutorUsage {
   per_user: { user_id: string; email: string; tier: string; total_explanations: number; active_days: number }[];

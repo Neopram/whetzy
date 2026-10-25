@@ -40,8 +40,11 @@ export function useFmt() {
     v === null || v === undefined || v === 'sin dato' ? t('producto:adminPanel.noData') : `${nf.format(v)} %`;
   const money = (v: number | null | undefined) =>
     v === null || v === undefined ? t('producto:adminPanel.noData') : `${nf.format(v)} USD`;
-  const date = (iso: string | null | undefined) =>
-    iso ? new Date(iso).toLocaleString(i18n.language === 'en' ? 'en-US' : 'es-ES') : '—';
+  // Una fecha que no se puede leer no se pinta como «Invalid Date».
+  const date = (iso: string | null | undefined) => {
+    const d = iso ? new Date(iso) : null;
+    return d && !Number.isNaN(d.getTime()) ? d.toLocaleString(i18n.language === 'en' ? 'en-US' : 'es-ES') : '—';
+  };
   return { num, pct, money, date };
 }
 

@@ -11,7 +11,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import { adminData } from '../services/api';
 import adminBodies from './fixtures/adminBodies.json';
 
-const CONTRACT: Record<string, string[]> = JSON.parse(
+const CONTRACT: Record<string, Record<string, string>> = JSON.parse(
   readFileSync(join(__dirname, '../../../backend/tests/fixtures/admin_contract.json'), 'utf8'),
 ).endpoints;
 
@@ -47,19 +47,26 @@ describe('contrato del panel del dueño (47.9)', () => {
     expect(reads).toHaveLength(Object.keys(CONTRACT).length);
   });
 
-  it('las respuestas simuladas (vitest y e2e) tienen cada campo que el contrato pide', () => {
-    // El mock viejo de e2e/admin.spec inventaba campos y tapaba el fallo.
+  it('las respuestas simuladas (vitest y e2e) tienen cada campo del contrato, con su tipo', () => {
+    // El mock viejo de e2e/admin.spec inventaba campos; el primero de 47.9 inventaba
+    // un 0 donde el backend mandaba la cadena «low» (verificador §7). Por eso, tipos.
+    const is: Record<string, (v: unknown) => boolean> = {
+      number: (v) => typeof v === 'number', string: (v) => typeof v === 'string', null: (v) => v === null,
+      boolean: (v) => typeof v === 'boolean', array: (v) => Array.isArray(v),
+      object: (v) => typeof v === 'object' && v !== null && !Array.isArray(v),
+    };
     const bodies = adminBodies.bodies as Record<string, unknown>;
-    const missing: string[] = [];
+    const problems: string[] = [];
     for (const [endpoint, paths] of Object.entries(CONTRACT)) {
       const body = bodies[endpoint.split('?')[0]];
-      if (body === undefined) { missing.push(`${endpoint}: sin respuesta`); continue; }
-      for (const p of paths) {
+      if (body === undefined) { problems.push(`${endpoint}: sin respuesta`); continue; }
+      for (const [p, spec] of Object.entries(paths)) {
         let node: unknown = body;
         for (const part of p.split('.')) node = (node as Record<string, unknown> | undefined)?.[part];
-        if (node === undefined) missing.push(`${endpoint}: ${p}`);
+        if (node === undefined) problems.push(`${endpoint}: falta ${p}`);
+        else if (!spec.split('|').some((t) => is[t]?.(node))) problems.push(`${endpoint}: ${p}=${JSON.stringify(node)} no es ${spec}`);
       }
     }
-    expect(missing).toEqual([]);
+    expect(problems).toEqual([]);
   });
 });
