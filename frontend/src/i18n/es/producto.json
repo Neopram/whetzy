@@ -120,5 +120,164 @@
   "leagueMove": {
     "up": "¡Subiste de liga la semana pasada! Aquí empieza otra carrera.",
     "down": "La semana pasada bajaste de liga. Esta semana puedes volver a subir."
+  },
+  "adminPanel": {
+    "subtitle": "Lo que necesitas para decidir, con los datos reales del backend.",
+    "tabs": {
+      "summary": "Resumen",
+      "growth": "Crecimiento",
+      "revenue": "Ingresos",
+      "economy": "Economía",
+      "content": "Contenido",
+      "ops": "Operación",
+      "security": "Seguridad",
+      "gdpr": "RGPD",
+      "users": "Usuarios",
+      "log": "Registro"
+    },
+    "filters": {
+      "segment": "Segmento",
+      "range": "Periodo",
+      "all": "Todos",
+      "es": "Español",
+      "en": "Inglés",
+      "days_one": "{{count}} día",
+      "days_other": "{{count}} días"
+    },
+    "noData": "sin dato",
+    "empty": "Sin datos todavía.",
+    "updated": "Actualizado: {{when}}",
+    "barsNote": "Cada barra está a escala de la mayor.",
+    "dayBars": "{{label}}: {{total}} en {{days}} días",
+    "kpi": {
+      "registered": "Registrados",
+      "paying": "De pago",
+      "mrr_usd": "MRR",
+      "retention_d30": "Retención D30",
+      "k_factor": "K-factor",
+      "referral_pct": "Altas por referido",
+      "progress": "{{name}} hacia el siguiente objetivo",
+      "next": "Siguiente objetivo: {{value}} ({{milestone}})",
+      "reached": "Objetivos de M12 alcanzados",
+      "noGoal": "Sin objetivo fijado"
+    },
+    "summary": {
+      "kpis": "Objetivos del negocio (M3 · M6 · M12)"
+    },
+    "funnel": {
+      "title": "Embudo de actividad",
+      "retention": "Retención D1 {{d1}} · D7 {{d7}}",
+      "total": "Registrados",
+      "active7": "Activos en 7 días",
+      "active1": "Activos hoy"
+    },
+    "growth": {
+      "activity": "Actividad",
+      "ttfq": "Del alta a la primera sesión",
+      "ttfqNote_one": "Con {{count}} alumno; p90 necesita 10.",
+      "ttfqNote_other": "Con {{count}} alumnos; p90 necesita 10.",
+      "seconds": "{{value}} s",
+      "engagement": "Práctica en {{count}} días",
+      "sessions": "Sesiones de quiz",
+      "responses": "Respuestas",
+      "accuracy": "Acierto",
+      "retentionD30": "Retención D30",
+      "duels": "Duelos completados / creados",
+      "topSkills": "Skills más practicadas"
+    },
+    "revenue": {
+      "mrr": "Ingresos recurrentes · {{month}}",
+      "source": "Fuente: {{source}} · modo {{mode}} · {{status}}",
+      "subs": "Suscripciones activas",
+      "byTier": "Por plan",
+      "conversions": "Conversión en {{count}} días",
+      "registered": "Altas",
+      "converted": "Pasaron a pago",
+      "conversionRate": "Conversión",
+      "churn": "Bajas en {{count}} días",
+      "churnRate": "Tasa de baja",
+      "cancelled": "Canceladas"
+    },
+    "economy": {
+      "scorecard": "Cuadro de objetivos · {{count}} días",
+      "metric": "Indicador",
+      "value": "Valor",
+      "goal": "Objetivo M3",
+      "status": "Estado",
+      "metrics": {
+        "referral_registration_pct": "Altas por referido",
+        "k_factor": "K-factor",
+        "fraud_pct": "Fraude",
+        "sink_source_ratio": "Gastado / emitido",
+        "promo_redemption_rate": "Promos canjeadas"
+      },
+      "statuses": {
+        "green": "En objetivo",
+        "yellow": "Cerca",
+        "red": "Lejos"
+      },
+      "referrals": "Referidos",
+      "credited": "Referidos acreditados",
+      "credits": "Créditos en {{count}} días",
+      "emitted": "Emitidos",
+      "spent": "Gastados",
+      "net": "Neto",
+      "ratio": "Gastado / emitido",
+      "inflation": "Alerta: se emite mucho más de lo que se gasta",
+      "byReason": "Por motivo",
+      "entries": "Últimos movimientos"
+    },
+    "cols": {
+      "when": "Cuándo",
+      "reason": "Motivo",
+      "amount": "Cantidad",
+      "skill": "Skill",
+      "questions": "Preguntas",
+      "question": "Pregunta",
+      "notes": "Notas",
+      "user": "Usuario",
+      "tier": "Plan",
+      "explanations": "Explicaciones",
+      "activeDays": "Días activos",
+      "email": "Correo",
+      "failedAttempts": "Intentos fallidos",
+      "action": "Acción",
+      "result": "Resultado"
+    },
+    "content": {
+      "parity": "Paridad de idiomas",
+      "parityPct": "Paridad",
+      "gaps": "Skills con menos preguntas",
+      "gapsNote": "{{empty}} de {{total}} skills sin ninguna pregunta de práctica.",
+      "reports": "Reportes de preguntas · {{count}} días",
+      "reportsTotal_one": "{{count}} reporte en el periodo.",
+      "reportsTotal_other": "{{count}} reportes en el periodo.",
+      "byReason": "Reportes por motivo"
+    },
+    "ops": {
+      "health": "Salud",
+      "errors": "Errores ({{window}})",
+      "tables": "Tamaño de la base",
+      "sessions": "Sesiones",
+      "responses": "Respuestas",
+      "tutor": "Uso del tutor · {{count}} días",
+      "tutorPerDay": "Explicaciones por día",
+      "tutorPerUser": "Quién más usa el tutor",
+      "deploy": "Despliegue",
+      "alembic": "Migración",
+      "version": "Versión",
+      "started": "Arrancó"
+    },
+    "security": {
+      "lockouts": "Cuentas bloqueadas",
+      "events": "Últimos accesos"
+    },
+    "gdpr": {
+      "deletions": "Bajas pendientes",
+      "exports": "Exportaciones pendientes",
+      "cancel": "Cancelar baja",
+      "cancelled": "Baja cancelada.",
+      "cancelError": "No se pudo cancelar la baja."
+    }
   }
 }

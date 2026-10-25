@@ -1,0 +1,41 @@
+{
+  "_comment": "47.9: lo que el panel del dueño lee de cada endpoint de /admin. Lo leen los dos lados: backend/tests/integration/test_admin_contract.py (el endpoint lo devuelve) y frontend/src/test/adminContract.test.ts (el cliente declara justo esto). Rutas con puntos para lo anidado. La pestaña vieja leía campos de un endpoint que no los daba.",
+  "endpoints": {
+    "/admin/kpi/dashboard?segment=all": [
+      "generated_at",
+      "kpis.registered.value", "kpis.registered.objectives.m3", "kpis.registered.objectives.m6", "kpis.registered.objectives.m12",
+      "kpis.paying.value", "kpis.paying.objectives.m3",
+      "kpis.mrr_usd.value", "kpis.mrr_usd.objectives.m3",
+      "kpis.retention_d30.value", "kpis.retention_d30.objectives.m3",
+      "kpis.k_factor.value", "kpis.k_factor.objectives.m3",
+      "kpis.referral_pct.value", "kpis.referral_pct.objectives.m3"
+    ],
+    "/admin/metrics/users?range_days=30&segment=all": ["dau", "wau", "mau"],
+    "/admin/metrics/funnel?segment=all": ["total_users", "active_7d", "active_1d", "retention_d1", "retention_d7"],
+    "/admin/metrics/ttfq?segment=all": ["p50", "p90", "count"],
+    "/admin/metrics/engagement?range_days=30&segment=all": [
+      "quiz_sessions", "total_responses", "accuracy_pct", "retention_d30", "duels_total", "duels_completed", "top_skills"
+    ],
+    "/admin/revenue/mrr?segment=all": ["month", "mrr", "active_subscriptions", "by_tier", "source", "stripe_mode", "status"],
+    "/admin/revenue/conversions?range_days=30&segment=all": ["registered", "conversions", "conversion_rate"],
+    "/admin/revenue/churn?window=30d&segment=all": ["churn_rate", "cancelled_subscriptions", "active_subscriptions"],
+    "/admin/economy/k-factor?segment=all": ["k_factor", "total_users", "successful_referrals"],
+    "/admin/economy/scorecard?days=30&segment=all": ["metrics", "targets"],
+    "/admin/economy/credits?days=30&segment=all&limit=20": [
+      "summary.emitted", "summary.spent", "summary.net", "summary.sink_source_ratio", "summary.inflation_alert", "summary.by_reason", "entries"
+    ],
+    "/admin/content/parity": ["es_count", "en_count", "parity_percent"],
+    "/admin/content/gaps?language=es": ["total_skills", "coverage"],
+    "/admin/metrics/reports?range_days=30&segment=all": ["total_reports", "by_reason", "most_reported"],
+    "/admin/reports/recent?limit=50": ["reports"],
+    "/admin/ops/health": ["status", "database", "timestamp"],
+    "/admin/ops/errors?window=24h": ["window", "error_count", "error_rate"],
+    "/admin/ops/database": ["tables.users", "tables.study_sessions", "tables.responses"],
+    "/admin/ops/tutor-usage?days=30": ["per_user", "per_day"],
+    "/admin/ops/deploy-info": ["alembic_head", "app_version", "railway_deployment_id", "app_start_time"],
+    "/admin/security/auth-events?limit=50": ["events"],
+    "/admin/security/lockouts": ["lockouts"],
+    "/admin/gdpr/exports?status=pending": ["exports"],
+    "/admin/gdpr/deletions?status=pending": ["deletions"]
+  }
+}

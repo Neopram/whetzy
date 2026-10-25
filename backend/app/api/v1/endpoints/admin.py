@@ -153,18 +153,27 @@ async def get_metrics_ttfq(
     db: AsyncSession = Depends(get_db),
 ) -> dict[str, Any]:
     """Time-to-first-question (signup to first study session) percentiles by segment."""
+    # 47.9: solo la PRIMERA sesión de cada alumno (antes entraban todas y la
+    # décima, un mes después, inflaba los percentiles). La resta se hace aquí
+    # para que valga igual en Postgres y en SQLite.
     query = (
-        select(
-            func.extract("epoch", StudySession.started_at - User.created_at)
-        )
+        select(User.created_at, func.min(StudySession.started_at))
         .select_from(StudySession)
         .join(User)
+        .group_by(User.id, User.created_at)
     )
     if segment != "all":
         query = query.where(User.language == segment)
-    
+
+    def _aware(d: datetime) -> datetime:
+        return d if d.tzinfo else d.replace(tzinfo=UTC)
+
     result = await db.execute(query)
-    seconds = [int(row[0]) for row in result if row[0] is not None]
+    seconds = [
+        int((_aware(first) - _aware(created)).total_seconds())
+        for created, first in result
+        if created is not None and first is not None
+    ]
     
     if not seconds:
         return {
@@ -286,7 +295,19 @@ async def get_content_gaps(
 ) -> dict[str, Any]:
     skills = await db.execute(select(Skill))
     all_skills = skills.scalars().all()
-    
+    # 47.9: el recuento era un 0 fijo. Preguntas de práctica con enunciado en el
+    # idioma pedido; el banco reservado del simulacro no cuenta (ADR-53 §4).
+    text_col = Question.question_es if language == "es" else Question.question_en
+    counts = dict(
+        (
+            await db.execute(
+                select(Question.skill_id, func.count(Question.id))
+                .where(Question.pool == "practica", func.length(text_col) > 0)
+                .group_by(Question.skill_id)
+            )
+        ).all()
+    )
+
     return {
         "language": language,
         "total_skills": len(all_skills),
@@ -294,7 +315,7 @@ async def get_content_gaps(
             s.id: {
                 "name_es": getattr(s, "name_es", ""),
                 "name_en": getattr(s, "name_en", ""),
-                "question_count": 0,
+                "question_count": counts.get(s.id, 0),
             }
             for s in all_skills
         },

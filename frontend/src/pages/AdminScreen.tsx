@@ -1,218 +1,36 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Loading } from '../components/common/Loading';
 import { ErrorState } from '../components/common/ErrorState';
+import { Button } from '../components/common/Button';
 import { ReferralClawback } from '../components/admin/ReferralClawback';
 import { UsersPanel } from '../components/admin/UsersPanel';
 import { ActionLogPanel } from '../components/admin/ActionLogPanel';
+import { BarList, Chip, DataTable, DayBars, Empty, Grid, KpiCard, Section, Stat, useFmt } from '../components/admin/AdminWidgets';
+import { useApi } from '../hooks/useApi';
+import { ApiError, adminData, type AdminRange, type AdminSegment } from '../services/api';
 import styles from './AdminScreen.module.css';
-import { API_BASE_URL } from '../services/api';
 
-interface Metrics {
-  dau?: number;
-  wau?: number;
-  mau?: number;
-  total_users?: number;
-  active_7d?: number;
-  retention_d1?: number;
-  retention_d7?: number;
-  p50?: number;
-  p90?: number;
-  p95?: number;
-  p99?: number;
-  count?: number;
-}
+// 47.9: pestañas por la decisión que ayudan a tomar, no por tabla del backend.
+type Tab = 'summary' | 'growth' | 'revenue' | 'economy' | 'content' | 'ops' | 'security' | 'gdpr' | 'users' | 'log';
+const TABS: Tab[] = ['summary', 'growth', 'revenue', 'economy', 'content', 'ops', 'security', 'gdpr', 'users', 'log'];
+const RANGES: AdminRange[] = [7, 30, 90];
+const SEGMENTS: AdminSegment[] = ['all', 'es', 'en'];
 
-type Tab = 'metrics' | 'users' | 'log' | 'security' | 'content' | 'ops' | 'gdpr' | 'revenue' | 'economy';
+interface TabProps { range: AdminRange; segment: AdminSegment; guard: <T>(p: Promise<T>) => Promise<T> }
 
 export function AdminScreen() {
   const { t } = useTranslation();
-  const [activeTab, setActiveTab] = useState<Tab>('metrics');
-  const [loading, setLoading] = useState(false);
-  const [error, setError] = useState<string | null>(null);
-
-  const [metricsData, setMetricsData] = useState<Metrics>({});
-  const [securityData, setSecurityData] = useState<any>({});
-  const [contentData, setContentData] = useState<any>({});
-  const [recentReports, setRecentReports] = useState<{ id: string; question_id: string; reason: string; notes: string | null; created_at: string | null }[]>([]);
-  const [opsData, setOpsData] = useState<any>({});
-  const [gdprData, setGDPRData] = useState<any>({});
-  const [revenueData, setRevenueData] = useState<any>({});
-  const [economyData, setEconomyData] = useState<any>({});
-
-  const apiBase = API_BASE_URL;
-  const fetchOpts = (): RequestInit => ({
-    headers: { 'Content-Type': 'application/json' },
-    credentials: 'include',
-  });
+  const [tab, setTab] = useState<Tab>('summary');
+  const [range, setRange] = useState<AdminRange>(30);
+  const [segment, setSegment] = useState<AdminSegment>('all');
   // Un 401/403 no es un fallo de red: el panel es solo del dueño (#202), y
   // «Reintentar» no lo arregla (axe por ruta, 34.8, 2026-10-24).
   const [forbidden, setForbidden] = useState(false);
-  const ensureOk = (res: Response) => {
-    if (res.status === 401 || res.status === 403) setForbidden(true);
-    if (!res.ok) throw new Error(t('admin.errors.fetchFailed'));
-  };
-
-  const fetchMetrics = async () => {
-    try {
-      setLoading(true);
-      setError(null);
-      const res = await fetch(`${apiBase}/admin/metrics/users?range_days=7`, fetchOpts());
-      ensureOk(res);
-      const data = await res.json();
-      setMetricsData(data);
-    } catch (err) {
-      setError(err instanceof Error ? err.message : t('admin.errors.generic'));
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  const fetchSecurity = async () => {
-    try {
-      setLoading(true);
-      setError(null);
-      const res = await fetch(`${apiBase}/admin/security/auth-events?limit=10`, fetchOpts());
-      ensureOk(res);
-      const data = await res.json();
-      setSecurityData(data);
-    } catch (err) {
-      setError(err instanceof Error ? err.message : t('admin.errors.generic'));
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  const fetchContent = async () => {
-    try {
-      setLoading(true);
-      setError(null);
-      const [res, rep] = await Promise.all([
-        fetch(`${apiBase}/admin/content/gaps?language=es`, fetchOpts()),
-        fetch(`${apiBase}/admin/reports/recent?limit=50`, fetchOpts()),
-      ]);
-      if (!res.ok || !rep.ok) throw new Error(t('admin.errors.fetchFailed'));
-      setContentData(await res.json());
-      setRecentReports((await rep.json()).reports ?? []);
-    } catch (err) {
-      setError(err instanceof Error ? err.message : t('admin.errors.generic'));
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  const fetchOps = async () => {
-    try {
-      setLoading(true);
-      setError(null);
-      const res = await fetch(`${apiBase}/admin/ops/health`, fetchOpts());
-      ensureOk(res);
-      const data = await res.json();
-      setOpsData(data);
-    } catch (err) {
-      setError(err instanceof Error ? err.message : t('admin.errors.generic'));
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  const fetchGDPR = async () => {
-    try {
-      setLoading(true);
-      setError(null);
-      const res = await fetch(`${apiBase}/admin/gdpr/exports?status=pending`, fetchOpts());
-      ensureOk(res);
-      const data = await res.json();
-      setGDPRData(data);
-    } catch (err) {
-      setError(err instanceof Error ? err.message : t('admin.errors.generic'));
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  const fetchRevenue = async () => {
-    try {
-      setLoading(true);
-      setError(null);
-      // El mes en curso (UTC). Antes era `2026-09` fijo: desde octubre el panel
-      // enseñaba un mes viejo sin decirlo (revisión de UI del 2026-10-23).
-      const month = new Date().toISOString().slice(0, 7);
-      const res = await fetch(`${apiBase}/admin/revenue/mrr?month=${month}`, fetchOpts());
-      ensureOk(res);
-      const data = await res.json();
-      setRevenueData(data);
-    } catch (err) {
-      setError(err instanceof Error ? err.message : t('admin.errors.generic'));
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  const fetchEconomy = async () => {
-    try {
-      setLoading(true);
-      setError(null);
-      const res = await fetch(`${apiBase}/admin/economy/credits?limit=10`, fetchOpts());
-      ensureOk(res);
-      const data = await res.json();
-      setEconomyData(data);
-    } catch (err) {
-      setError(err instanceof Error ? err.message : t('admin.errors.generic'));
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  // Una sola función carga cada pestaña: la usan el cambio de pestaña y el
-  // «Reintentar» del error, que antes era `() => {}` y no hacía nada.
-  const loadTab = (tab: Tab) => {
-    switch (tab) {
-      case 'metrics':
-        fetchMetrics();
-        break;
-      case 'security':
-        fetchSecurity();
-        break;
-      case 'content':
-        fetchContent();
-        break;
-      case 'ops':
-        fetchOps();
-        break;
-      case 'gdpr':
-        fetchGDPR();
-        break;
-      case 'revenue':
-        fetchRevenue();
-        break;
-      case 'economy':
-        fetchEconomy();
-        break;
-      case 'users':
-      case 'log':
-        // Cargan sus propios datos: que no se quede el error de otra pestaña.
-        setError(null);
-        setLoading(false);
-        break;
-    }
-  };
-
-  // eslint-disable-next-line react-hooks/exhaustive-deps
-  useEffect(() => loadTab(activeTab), [activeTab]);
-
-  const tabs: { id: Tab; label: string }[] = [
-    { id: 'metrics', label: t('admin.tabs.metrics') },
-    // 44.3: los paneles de usuarios y registro cargan solos (services/api).
-    { id: 'users', label: t('admin.tabs.users') },
-    { id: 'log', label: t('admin.tabs.log') },
-    { id: 'security', label: t('admin.tabs.security') },
-    { id: 'content', label: t('admin.tabs.content') },
-    { id: 'ops', label: t('admin.tabs.ops') },
-    { id: 'gdpr', label: t('admin.tabs.gdpr') },
-    { id: 'revenue', label: t('admin.tabs.revenue') },
-    { id: 'economy', label: t('admin.tabs.economy') },
-  ];
+  const guard = useCallback(<T,>(p: Promise<T>) => p.catch((e: unknown) => {
+    if (e instanceof ApiError && (e.status === 401 || e.status === 403)) setForbidden(true);
+    throw e;
+  }), []);
 
   if (forbidden) {
     return (
@@ -226,128 +44,66 @@ export function AdminScreen() {
     );
   }
 
+  const filtered = tab !== 'users' && tab !== 'log';
+  const props: TabProps = { range, segment, guard };
   return (
     <div className={styles.admin}>
       <div className={styles.header}>
         <h1>{t('admin.title')}</h1>
-        <p className={styles.subtitle}>{t('admin.subtitle')}</p>
+        <p className={styles.subtitle}>{t('producto:adminPanel.subtitle')}</p>
       </div>
 
-      <div className={styles.tabs}>
-        {tabs.map((tab) => (
+      <div className={styles.tabs} role="tablist" aria-label={t('admin.title')}>
+        {TABS.map((id) => (
           <button
-            key={tab.id}
-            className={`${styles.tab} ${activeTab === tab.id ? styles.active : ''}`}
-            onClick={() => setActiveTab(tab.id)}
+            key={id}
+            type="button"
+            role="tab"
+            aria-selected={tab === id}
+            className={`${styles.tab} ${tab === id ? styles.active : ''}`}
+            onClick={() => setTab(id)}
           >
-            {tab.label}
+            {t(`producto:adminPanel.tabs.${id}`)}
           </button>
         ))}
       </div>
 
-      <div className={styles.content}>
-        {loading && <Loading label={t('admin.loading', 'Cargando datos del panel...')} shape="list" />}
-        {error && <ErrorState message={error} onRetry={() => loadTab(activeTab)} />}
+      {filtered && (
+        <div className={styles.filters}>
+          <Segmented
+            label={t('producto:adminPanel.filters.segment')}
+            options={SEGMENTS.map((s) => ({ id: s, label: t(`producto:adminPanel.filters.${s}`) }))}
+            value={segment}
+            onChange={setSegment}
+          />
+          <Segmented
+            label={t('producto:adminPanel.filters.range')}
+            options={RANGES.map((r) => ({ id: r, label: t('producto:adminPanel.filters.days', { count: r }) }))}
+            value={range}
+            onChange={setRange}
+          />
+        </div>
+      )}
 
-        {activeTab === 'users' && (
+      <div className={styles.content} role="tabpanel">
+        {tab === 'summary' && <SummaryTab {...props} />}
+        {tab === 'growth' && <GrowthTab {...props} />}
+        {tab === 'revenue' && <RevenueTab {...props} />}
+        {tab === 'economy' && <EconomyTab {...props} />}
+        {tab === 'content' && <ContentTab {...props} />}
+        {tab === 'ops' && <OpsTab {...props} />}
+        {tab === 'security' && <SecurityTab {...props} />}
+        {tab === 'gdpr' && <GdprTab {...props} />}
+        {tab === 'users' && (
           <div className={styles.panel}>
             <h2>{t('admin.panel.users')}</h2>
             <UsersPanel />
           </div>
         )}
-
-        {activeTab === 'log' && (
+        {tab === 'log' && (
           <div className={styles.panel}>
             <h2>{t('admin.panel.log')}</h2>
             <ActionLogPanel />
-          </div>
-        )}
-
-        {!loading && !error && activeTab === 'metrics' && (
-          <div className={styles.panel}>
-            <h2>{t('admin.panel.metrics')}</h2>
-            <div className={styles.grid}>
-              <StatCard label={t('admin.metrics.dau')} value={metricsData.dau} />
-              <StatCard label={t('admin.metrics.wau')} value={metricsData.wau} />
-              <StatCard label={t('admin.metrics.mau')} value={metricsData.mau} />
-              <StatCard label={t('admin.metrics.totalUsers')} value={metricsData.total_users} />
-              <StatCard label={t('admin.metrics.retentionD1')} value={t('admin.metrics.percent', { value: metricsData.retention_d1 })} />
-              <StatCard label={t('admin.metrics.retentionD7')} value={t('admin.metrics.percent', { value: metricsData.retention_d7 })} />
-            </div>
-          </div>
-        )}
-
-        {!loading && !error && activeTab === 'security' && (
-          <div className={styles.panel}>
-            <h2>{t('admin.panel.security')}</h2>
-            <p>{t('admin.security.authEvents')}: {securityData.events?.length || 0}</p>
-            <p>{t('admin.security.lockouts')}: {securityData.lockouts?.length || 0}</p>
-          </div>
-        )}
-
-        {!loading && !error && activeTab === 'content' && (
-          <div className={styles.panel}>
-            <h2>{t('admin.panel.content')}</h2>
-            <div className={styles.grid}>
-              <StatCard label={t('admin.metrics.totalSkills')} value={contentData.total_skills} />
-              <StatCard label={t('admin.metrics.esCount')} value={contentData.es_count} />
-              <StatCard label={t('admin.metrics.enCount')} value={contentData.en_count} />
-              <StatCard label={t('admin.metrics.parity')} value={contentData.parity_percent} />
-            </div>
-            <h3>{t('admin.reports.title')}</h3>
-            {recentReports.length === 0 ? (
-              <p>{t('admin.reports.empty')}</p>
-            ) : (
-              <ul className={styles.reportList}>
-                {recentReports.map((r) => (
-                  <li key={r.id} className={styles.reportItem}>
-                    <code>{r.question_id}</code> · {t(`admin.reports.reasons.${r.reason}`, { defaultValue: r.reason })}
-                    {r.created_at && <> · {new Date(r.created_at).toLocaleString()}</>}
-                    {r.notes && <p className={styles.reportNotes}>{r.notes}</p>}
-                  </li>
-                ))}
-              </ul>
-            )}
-          </div>
-        )}
-
-        {!loading && !error && activeTab === 'ops' && (
-          <div className={styles.panel}>
-            <h2>{t('admin.panel.ops')}</h2>
-            <div className={styles.grid}>
-              <StatCard label={t('admin.metrics.status')} value={opsData.status} />
-              <StatCard label={t('admin.metrics.database')} value={opsData.database} />
-            </div>
-          </div>
-        )}
-
-        {!loading && !error && activeTab === 'gdpr' && (
-          <div className={styles.panel}>
-            <h2>{t('admin.panel.gdpr')}</h2>
-            <p>{t('admin.gdpr.exports')}: {gdprData.exports?.length || 0}</p>
-            <p>{t('admin.gdpr.deletions')}: {gdprData.deletions?.length || 0}</p>
-          </div>
-        )}
-
-        {!loading && !error && activeTab === 'revenue' && (
-          <div className={styles.panel}>
-            <h2>{t('admin.panel.revenue')}</h2>
-            <div className={styles.grid}>
-              <StatCard label={t('admin.metrics.mrr')} value={t('admin.metrics.money', { value: revenueData.mrr || 0 })} />
-              <StatCard label={t('admin.metrics.status')} value={revenueData.status} />
-            </div>
-          </div>
-        )}
-
-        {!loading && !error && activeTab === 'economy' && (
-          <div className={styles.panel}>
-            <h2>{t('admin.panel.economy')}</h2>
-            <div className={styles.grid}>
-              <StatCard label={t('admin.metrics.kFactor')} value={economyData.k_factor?.toFixed(4)} />
-              <StatCard label={t('admin.metrics.totalUsers')} value={economyData.total_users} />
-              <StatCard label={t('admin.metrics.referrals')} value={economyData.successful_referrals} />
-            </div>
-            <ReferralClawback />
           </div>
         )}
       </div>
@@ -355,12 +111,426 @@ export function AdminScreen() {
   );
 }
 
-function StatCard({ label, value }: { label: string; value?: string | number | null }) {
-  const { t } = useTranslation();
+function Segmented<T extends string | number>({ label, options, value, onChange }: {
+  label: string; options: { id: T; label: string }[]; value: T; onChange: (v: T) => void;
+}) {
   return (
-    <div className={styles.card}>
-      <div className={styles.cardLabel}>{label}</div>
-      <div className={styles.cardValue}>{value ?? t('admin.noValue')}</div>
+    <div className={styles.segGroup} role="group" aria-label={label}>
+      <span className={styles.segLabel}>{label}</span>
+      <div className={styles.segRow}>
+        {options.map((o) => (
+          <button key={o.id} type="button" className={styles.seg} aria-pressed={value === o.id} onClick={() => onChange(o.id)}>
+            {o.label}
+          </button>
+        ))}
+      </div>
     </div>
+  );
+}
+
+/** Carga varios endpoints a la vez para una pestaña; un error se reintenta entero. */
+function useTab<T>(load: () => Promise<T>, deps: unknown[]) {
+  return useApi(load, deps);
+}
+
+function Pending({ state }: { state: { loading: boolean; error: string | null; reload: () => void } }) {
+  const { t } = useTranslation();
+  if (state.loading) return <Loading label={t('admin.loading')} shape="list" />;
+  if (state.error) return <ErrorState message={t('admin.errors.fetchFailed')} onRetry={state.reload} />;
+  return null;
+}
+
+// ── Resumen: ¿vamos hacia los objetivos de M3/M6/M12? ─────────────────────────
+function SummaryTab({ segment, guard }: TabProps) {
+  const { t } = useTranslation();
+  const { num, pct, date } = useFmt();
+  const s = useTab(() => guard(Promise.all([adminData.kpi(segment), adminData.funnel(segment)])), [segment]);
+  if (!s.data) return <Pending state={s} />;
+  const [kpi, funnel] = s.data;
+  const k = kpi.kpis;
+  return (
+    <>
+      <Section title={t('producto:adminPanel.summary.kpis')} note={t('producto:adminPanel.updated', { when: date(kpi.generated_at) })}>
+        <Grid>
+          <KpiCard label={t('producto:adminPanel.kpi.registered')} kpi={k.registered} />
+          <KpiCard label={t('producto:adminPanel.kpi.paying')} kpi={k.paying} />
+          <KpiCard label={t('producto:adminPanel.kpi.mrr_usd')} kpi={k.mrr_usd} unit="USD" />
+          <KpiCard label={t('producto:adminPanel.kpi.retention_d30')} kpi={k.retention_d30} unit="%" />
+          <KpiCard label={t('producto:adminPanel.kpi.k_factor')} kpi={k.k_factor} />
+          <KpiCard label={t('producto:adminPanel.kpi.referral_pct')} kpi={k.referral_pct} unit="%" />
+        </Grid>
+      </Section>
+      <Section title={t('producto:adminPanel.funnel.title')} note={t('producto:adminPanel.funnel.retention', { d1: pct(funnel.retention_d1), d7: pct(funnel.retention_d7) })}>
+        <BarList
+          label={t('producto:adminPanel.funnel.title')}
+          format={(v) => num(v)}
+          items={[
+            { key: 'total', label: t('producto:adminPanel.funnel.total'), value: funnel.total_users },
+            { key: 'a7', label: t('producto:adminPanel.funnel.active7'), value: funnel.active_7d },
+            { key: 'a1', label: t('producto:adminPanel.funnel.active1'), value: funnel.active_1d },
+          ]}
+        />
+      </Section>
+    </>
+  );
+}
+
+// ── Crecimiento: ¿vuelven y practican? ────────────────────────────────────────
+function GrowthTab({ range, segment, guard }: TabProps) {
+  const { t } = useTranslation();
+  const { num, pct } = useFmt();
+  const s = useTab(
+    () => guard(Promise.all([adminData.users(range, segment), adminData.ttfq(segment), adminData.engagement(range, segment)])),
+    [range, segment],
+  );
+  if (!s.data) return <Pending state={s} />;
+  const [users, ttfq, eng] = s.data;
+  // p90 vale 0 con menos de 10 alumnos y p50 con ninguno: no son «0 s».
+  const secs = (v: number | null, enough: boolean) => (enough && v !== null ? t('producto:adminPanel.growth.seconds', { value: num(v) }) : t('producto:adminPanel.noData'));
+  return (
+    <>
+      <Section title={t('producto:adminPanel.growth.activity')}>
+        <Grid>
+          <Stat label={t('admin.metrics.dau')} value={num(users.dau)} />
+          <Stat label={t('admin.metrics.wau')} value={num(users.wau)} />
+          <Stat label={t('admin.metrics.mau')} value={num(users.mau)} />
+        </Grid>
+      </Section>
+      <Section title={t('producto:adminPanel.growth.ttfq')} note={t('producto:adminPanel.growth.ttfqNote', { count: ttfq.count })}>
+        <Grid>
+          <Stat label="p50" value={secs(ttfq.p50, ttfq.count > 0)} />
+          <Stat label="p90" value={secs(ttfq.p90, ttfq.count >= 10)} />
+        </Grid>
+      </Section>
+      <Section title={t('producto:adminPanel.growth.engagement', { count: range })}>
+        <Grid>
+          <Stat label={t('producto:adminPanel.growth.sessions')} value={num(eng.quiz_sessions)} />
+          <Stat label={t('producto:adminPanel.growth.responses')} value={num(eng.total_responses)} />
+          <Stat label={t('producto:adminPanel.growth.accuracy')} value={pct(eng.accuracy_pct)} />
+          <Stat label={t('producto:adminPanel.growth.retentionD30')} value={pct(eng.retention_d30)} />
+          <Stat label={t('producto:adminPanel.growth.duels')} value={`${num(eng.duels_completed)} / ${num(eng.duels_total)}`} />
+        </Grid>
+        <h3 className={styles.subTitle}>{t('producto:adminPanel.growth.topSkills')}</h3>
+        <BarList
+          label={t('producto:adminPanel.growth.topSkills')}
+          items={eng.top_skills.map((sk) => ({ key: sk.skill_id, label: sk.name_es || sk.skill_id, value: sk.attempts }))}
+          format={(v) => num(v)}
+        />
+      </Section>
+    </>
+  );
+}
+
+// ── Ingresos: ¿cuánto entra y cuánto se va? ──────────────────────────────────
+function RevenueTab({ range, segment, guard }: TabProps) {
+  const { t } = useTranslation();
+  const { num, pct, money } = useFmt();
+  const s = useTab(
+    () => guard(Promise.all([adminData.mrr(segment), adminData.conversions(range, segment), adminData.churn(range, segment)])),
+    [range, segment],
+  );
+  if (!s.data) return <Pending state={s} />;
+  const [mrr, conv, churn] = s.data;
+  return (
+    <>
+      <Section title={t('producto:adminPanel.revenue.mrr', { month: mrr.month })} note={t('producto:adminPanel.revenue.source', { source: mrr.source, mode: mrr.stripe_mode, status: mrr.status })}>
+        <Grid>
+          <Stat label={t('admin.metrics.mrr')} value={money(mrr.mrr)} />
+          <Stat label={t('producto:adminPanel.revenue.subs')} value={num(mrr.active_subscriptions)} />
+        </Grid>
+        <h3 className={styles.subTitle}>{t('producto:adminPanel.revenue.byTier')}</h3>
+        <BarList
+          label={t('producto:adminPanel.revenue.byTier')}
+          items={Object.entries(mrr.by_tier).map(([tier, n]) => ({ key: tier, label: tier, value: n }))}
+          format={(v) => num(v)}
+        />
+      </Section>
+      <Section title={t('producto:adminPanel.revenue.conversions', { count: range })}>
+        <Grid>
+          <Stat label={t('producto:adminPanel.revenue.registered')} value={num(conv.registered)} />
+          <Stat label={t('producto:adminPanel.revenue.converted')} value={num(conv.conversions)} />
+          <Stat label={t('producto:adminPanel.revenue.conversionRate')} value={pct(conv.conversion_rate)} />
+        </Grid>
+      </Section>
+      <Section title={t('producto:adminPanel.revenue.churn', { count: range })}>
+        <Grid>
+          <Stat label={t('producto:adminPanel.revenue.churnRate')} value={pct(churn.churn_rate)} tone={churn.churn_rate > 10 ? 'bad' : undefined} />
+          <Stat label={t('producto:adminPanel.revenue.cancelled')} value={num(churn.cancelled_subscriptions)} />
+          <Stat label={t('producto:adminPanel.revenue.subs')} value={num(churn.active_subscriptions)} />
+        </Grid>
+      </Section>
+    </>
+  );
+}
+
+// ── Economía: ¿los créditos y los referidos están sanos? ─────────────────────
+function EconomyTab({ range, segment, guard }: TabProps) {
+  const { t } = useTranslation();
+  const { num, date } = useFmt();
+  const s = useTab(
+    () => guard(Promise.all([adminData.kFactor(segment), adminData.scorecard(range, segment), adminData.credits(range, segment)])),
+    [range, segment],
+  );
+  if (!s.data) return <Pending state={s} />;
+  const [kf, card, credits] = s.data;
+  const tone = { green: 'good', yellow: 'warn', red: 'bad' } as const;
+  return (
+    <>
+      <Section title={t('producto:adminPanel.economy.scorecard', { count: range })}>
+        <DataTable
+          caption={t('producto:adminPanel.economy.scorecard', { count: range })}
+          columns={[
+            { key: 'metric', label: t('producto:adminPanel.economy.metric') },
+            { key: 'value', label: t('producto:adminPanel.economy.value'), numeric: true },
+            { key: 'goal', label: t('producto:adminPanel.economy.goal'), numeric: true },
+            { key: 'status', label: t('producto:adminPanel.economy.status') },
+          ]}
+          rows={card.metrics.map((m) => ({
+            metric: t(`producto:adminPanel.economy.metrics.${m.key}`, { defaultValue: m.key }),
+            value: `${num(m.value)}${m.unit ? ` ${m.unit}` : ''}`,
+            goal: card.targets[m.key] ? num(card.targets[m.key].m3) : '—',
+            status: <Chip tone={tone[m.status]}>{t(`producto:adminPanel.economy.statuses.${m.status}`)}</Chip>,
+          }))}
+        />
+      </Section>
+      <Section title={t('producto:adminPanel.economy.referrals')}>
+        <Grid>
+          <Stat label={t('admin.metrics.kFactor')} value={num(kf.k_factor)} />
+          <Stat label={t('producto:adminPanel.economy.credited')} value={num(kf.successful_referrals)} />
+          <Stat label={t('admin.metrics.totalUsers')} value={num(kf.total_users)} />
+        </Grid>
+        <ReferralClawback />
+      </Section>
+      <Section title={t('producto:adminPanel.economy.credits', { count: range })}>
+        <Grid>
+          <Stat label={t('producto:adminPanel.economy.emitted')} value={num(credits.summary.emitted)} />
+          <Stat label={t('producto:adminPanel.economy.spent')} value={num(credits.summary.spent)} />
+          <Stat label={t('producto:adminPanel.economy.net')} value={num(credits.summary.net)} />
+          <Stat
+            label={t('producto:adminPanel.economy.ratio')}
+            value={num(credits.summary.sink_source_ratio)}
+            tone={credits.summary.inflation_alert ? 'bad' : undefined}
+            hint={credits.summary.inflation_alert ? t('producto:adminPanel.economy.inflation') : undefined}
+          />
+        </Grid>
+        <h3 className={styles.subTitle}>{t('producto:adminPanel.economy.byReason')}</h3>
+        <BarList
+          label={t('producto:adminPanel.economy.byReason')}
+          items={Object.entries(credits.summary.by_reason).map(([r, n]) => ({ key: r, label: r, value: Math.abs(n) }))}
+          format={(v) => num(v)}
+        />
+        <h3 className={styles.subTitle}>{t('producto:adminPanel.economy.entries')}</h3>
+        <DataTable
+          caption={t('producto:adminPanel.economy.entries')}
+          columns={[
+            { key: 'when', label: t('producto:adminPanel.cols.when') },
+            { key: 'reason', label: t('producto:adminPanel.cols.reason') },
+            { key: 'amount', label: t('producto:adminPanel.cols.amount'), numeric: true },
+          ]}
+          rows={credits.entries.map((e) => ({ when: date(e.created_at), reason: e.reason, amount: num(e.amount) }))}
+        />
+      </Section>
+    </>
+  );
+}
+
+// ── Contenido: ¿dónde faltan preguntas y qué se reporta? ─────────────────────
+function ContentTab({ range, segment, guard }: TabProps) {
+  const { t, i18n } = useTranslation();
+  const { num, pct, date } = useFmt();
+  const lang = i18n.language === 'en' ? 'en' : 'es';
+  const s = useTab(
+    () => guard(Promise.all([adminData.parity(), adminData.gaps(lang), adminData.reportsSummary(range, segment), adminData.recentReports()])),
+    [range, segment, lang],
+  );
+  if (!s.data) return <Pending state={s} />;
+  const [parity, gaps, reports, recent] = s.data;
+  const skills = Object.entries(gaps.coverage).map(([id, c]) => ({ id, name: lang === 'en' ? c.name_en : c.name_es, n: c.question_count }));
+  const empty = skills.filter((x) => x.n === 0).length;
+  const thinnest = [...skills].sort((a, b) => a.n - b.n).slice(0, 12);
+  return (
+    <>
+      <Section title={t('producto:adminPanel.content.parity')}>
+        <Grid>
+          <Stat label={t('admin.metrics.esCount')} value={num(parity.es_count)} />
+          <Stat label={t('admin.metrics.enCount')} value={num(parity.en_count)} />
+          <Stat label={t('producto:adminPanel.content.parityPct')} value={pct(parity.parity_percent)} tone={parity.parity_percent < 100 ? 'warn' : 'good'} />
+        </Grid>
+      </Section>
+      <Section
+        title={t('producto:adminPanel.content.gaps')}
+        note={t('producto:adminPanel.content.gapsNote', { empty, total: gaps.total_skills })}
+      >
+        <DataTable
+          caption={t('producto:adminPanel.content.gaps')}
+          columns={[
+            { key: 'skill', label: t('producto:adminPanel.cols.skill') },
+            { key: 'n', label: t('producto:adminPanel.cols.questions'), numeric: true },
+          ]}
+          rows={thinnest.map((x) => ({ skill: x.name || x.id, n: num(x.n) }))}
+        />
+      </Section>
+      <Section title={t('producto:adminPanel.content.reports', { count: range })} note={t('producto:adminPanel.content.reportsTotal', { count: reports.total_reports })}>
+        <BarList
+          label={t('producto:adminPanel.content.byReason')}
+          items={Object.entries(reports.by_reason).map(([r, n]) => ({ key: r, label: t(`admin.reports.reasons.${r}`, { defaultValue: r }), value: n }))}
+          format={(v) => num(v)}
+        />
+        <h3 className={styles.subTitle}>{t('admin.reports.title')}</h3>
+        <DataTable
+          caption={t('admin.reports.title')}
+          columns={[
+            { key: 'when', label: t('producto:adminPanel.cols.when') },
+            { key: 'q', label: t('producto:adminPanel.cols.question') },
+            { key: 'reason', label: t('producto:adminPanel.cols.reason') },
+            { key: 'notes', label: t('producto:adminPanel.cols.notes') },
+          ]}
+          rows={recent.reports.map((r) => ({
+            when: date(r.created_at),
+            q: <code>{r.question_id}</code>,
+            reason: t(`admin.reports.reasons.${r.reason}`, { defaultValue: r.reason }),
+            notes: r.notes ?? '—',
+          }))}
+        />
+      </Section>
+    </>
+  );
+}
+
+// ── Operación: ¿está todo en pie y qué cuesta el tutor? ──────────────────────
+function OpsTab({ range, guard }: TabProps) {
+  const { t } = useTranslation();
+  const { num, pct, date } = useFmt();
+  const s = useTab(
+    () => guard(Promise.all([adminData.health(), adminData.errors(), adminData.database(), adminData.tutorUsage(range), adminData.deployInfo()])),
+    [range],
+  );
+  if (!s.data) return <Pending state={s} />;
+  const [health, errors, db, tutor, deploy] = s.data;
+  const ok = health.status === 'healthy' || health.status === 'ok';
+  return (
+    <>
+      <Section title={t('producto:adminPanel.ops.health')} note={t('producto:adminPanel.updated', { when: date(health.timestamp) })}>
+        <Grid>
+          <Stat label={t('admin.metrics.status')} value={health.status} tone={ok ? 'good' : 'bad'} />
+          <Stat label={t('admin.metrics.database')} value={health.database} />
+          <Stat label={t('producto:adminPanel.ops.errors', { window: errors.window })} value={num(errors.error_count)} hint={pct(errors.error_rate)} tone={errors.error_count > 0 ? 'warn' : 'good'} />
+        </Grid>
+      </Section>
+      <Section title={t('producto:adminPanel.ops.tables')}>
+        <Grid>
+          <Stat label={t('admin.metrics.totalUsers')} value={num(db.tables.users)} />
+          <Stat label={t('producto:adminPanel.ops.sessions')} value={num(db.tables.study_sessions)} />
+          <Stat label={t('producto:adminPanel.ops.responses')} value={num(db.tables.responses)} />
+        </Grid>
+      </Section>
+      <Section title={t('producto:adminPanel.ops.tutor', { count: range })}>
+        <DayBars label={t('producto:adminPanel.ops.tutorPerDay')} days={tutor.per_day} />
+        <DataTable
+          caption={t('producto:adminPanel.ops.tutorPerUser')}
+          columns={[
+            { key: 'email', label: t('producto:adminPanel.cols.user') },
+            { key: 'tier', label: t('producto:adminPanel.cols.tier') },
+            { key: 'n', label: t('producto:adminPanel.cols.explanations'), numeric: true },
+            { key: 'days', label: t('producto:adminPanel.cols.activeDays'), numeric: true },
+          ]}
+          rows={tutor.per_user.map((u) => ({ email: u.email, tier: u.tier, n: num(u.total_explanations), days: num(u.active_days) }))}
+        />
+      </Section>
+      <Section title={t('producto:adminPanel.ops.deploy')}>
+        <Grid>
+          <Stat label={t('producto:adminPanel.ops.alembic')} value={deploy.alembic_head ?? t('producto:adminPanel.noData')} />
+          <Stat label={t('producto:adminPanel.ops.version')} value={deploy.app_version ?? t('producto:adminPanel.noData')} />
+          <Stat label={t('producto:adminPanel.ops.started')} value={date(deploy.app_start_time)} />
+        </Grid>
+      </Section>
+    </>
+  );
+}
+
+// ── Seguridad: ¿alguien está intentando entrar? ──────────────────────────────
+function SecurityTab({ guard }: TabProps) {
+  const { t } = useTranslation();
+  const { num, date } = useFmt();
+  const s = useTab(() => guard(Promise.all([adminData.authEvents(), adminData.lockouts()])), []);
+  if (!s.data) return <Pending state={s} />;
+  const [events, locks] = s.data;
+  return (
+    <>
+      <Section title={t('producto:adminPanel.security.lockouts')}>
+        <DataTable
+          caption={t('producto:adminPanel.security.lockouts')}
+          columns={[
+            { key: 'email', label: t('producto:adminPanel.cols.email') },
+            { key: 'n', label: t('producto:adminPanel.cols.failedAttempts'), numeric: true },
+          ]}
+          rows={locks.lockouts.map((l) => ({ email: l.email, n: num(l.failed_attempts) }))}
+        />
+      </Section>
+      <Section title={t('producto:adminPanel.security.events')}>
+        <DataTable
+          caption={t('producto:adminPanel.security.events')}
+          columns={[
+            { key: 'when', label: t('producto:adminPanel.cols.when') },
+            { key: 'action', label: t('producto:adminPanel.cols.action') },
+            { key: 'result', label: t('producto:adminPanel.cols.result') },
+            { key: 'ip', label: 'IP' },
+          ]}
+          rows={events.events.map((e) => ({ when: date(e.timestamp), action: e.action, result: e.result, ip: e.ip ?? '—' }))}
+        />
+      </Section>
+    </>
+  );
+}
+
+// ── RGPD: ¿hay solicitudes esperando? ────────────────────────────────────────
+function GdprTab({ guard }: TabProps) {
+  const { t } = useTranslation();
+  const { date } = useFmt();
+  const s = useTab(() => guard(Promise.all([adminData.exports(), adminData.deletions()])), []);
+  const [msg, setMsg] = useState<{ ok: boolean; text: string } | null>(null);
+  if (!s.data) return <Pending state={s} />;
+  const [exports, deletions] = s.data;
+  const cancel = async (userId: string) => {
+    try {
+      await adminData.cancelDeletion(userId);
+      setMsg({ ok: true, text: t('producto:adminPanel.gdpr.cancelled') });
+      s.reload();
+    } catch {
+      setMsg({ ok: false, text: t('producto:adminPanel.gdpr.cancelError') });
+    }
+  };
+  return (
+    <>
+      <Section title={t('producto:adminPanel.gdpr.deletions')}>
+        {msg && <p role={msg.ok ? 'status' : 'alert'} className={styles.msg}>{msg.text}</p>}
+        {deletions.deletions.length === 0 ? <Empty /> : (
+          <DataTable
+            caption={t('producto:adminPanel.gdpr.deletions')}
+            columns={[
+              { key: 'user', label: t('producto:adminPanel.cols.user') },
+              { key: 'when', label: t('producto:adminPanel.cols.when') },
+              { key: 'act', label: t('producto:adminPanel.cols.action') },
+            ]}
+            rows={deletions.deletions.map((d) => ({
+              user: <code>{d.user_id}</code>,
+              when: date(d.created_at),
+              act: <Button type="button" size="sm" variant="ghost" onClick={() => void cancel(d.user_id)}>{t('producto:adminPanel.gdpr.cancel')}</Button>,
+            }))}
+          />
+        )}
+      </Section>
+      <Section title={t('producto:adminPanel.gdpr.exports')}>
+        <DataTable
+          caption={t('producto:adminPanel.gdpr.exports')}
+          columns={[
+            { key: 'user', label: t('producto:adminPanel.cols.user') },
+            { key: 'when', label: t('producto:adminPanel.cols.when') },
+            { key: 'status', label: t('producto:adminPanel.cols.result') },
+          ]}
+          rows={exports.exports.map((x) => ({ user: <code>{x.user_id}</code>, when: date(x.created_at), status: x.status }))}
+        />
+      </Section>
+    </>
   );
 }

@@ -33,16 +33,19 @@ describe('Back-office: reintentar y mes del MRR', () => {
     failNext = 1;
     render(<AdminScreen />);
     const retry = await screen.findByRole('button', { name: i18n.t('common.retry') });
-    const before = urls.filter((u) => u.includes('/admin/metrics/users')).length;
+    // 47.9: la pestaña de entrada es Resumen (KPI y embudo).
+    const before = urls.filter((u) => u.includes('/admin/kpi/dashboard')).length;
     fireEvent.click(retry);
-    expect(urls.filter((u) => u.includes('/admin/metrics/users')).length).toBe(before + 1);
+    await vi.waitFor(() => expect(urls.filter((u) => u.includes('/admin/kpi/dashboard')).length).toBe(before + 1));
   });
 
-  it('el MRR se pide para el mes en curso, no para 2026-09', async () => {
+  it('el MRR no fija un mes: lo pone el servidor (el bug era `month=2026-09` fijo)', async () => {
+    // 47.9: en /revenue/mrr el mes solo etiqueta; sin él, el backend pone el mes
+    // UTC en curso (admin.py, get_revenue_mrr). Así el cliente no puede quedarse viejo.
     render(<AdminScreen />);
-    fireEvent.click(screen.getByRole('button', { name: i18n.t('admin.tabs.revenue') }));
+    fireEvent.click(screen.getByRole('tab', { name: i18n.t('producto:adminPanel.tabs.revenue') }));
     await vi.waitFor(() => expect(urls.some((u) => u.includes('/admin/revenue/mrr'))).toBe(true));
     const mrr = urls.find((u) => u.includes('/admin/revenue/mrr')) ?? '';
-    expect(mrr).toContain('month=2026-10');
+    expect(mrr).not.toContain('month=');
   });
 });

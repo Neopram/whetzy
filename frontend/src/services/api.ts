@@ -1862,6 +1862,95 @@ export interface AdminLogItem {
 
 interface Page<T> { items: T[]; page: number; page_size: number; total: number }
 
+// ── 47.9: panel del dueño ─────────────────────────────────────────────────
+// Cada tipo lleva solo los campos que el panel lee, y esos campos son los de
+// backend/tests/fixtures/admin_contract.json: test_admin_contract.py comprueba
+// que el endpoint los devuelve y adminContract.test.ts que este cliente llama a
+// cada endpoint del contrato y a ninguno más.
+
+export type AdminSegment = 'all' | 'es' | 'en';
+export type AdminRange = 7 | 30 | 90;
+/** «sin dato» cuando no hay con qué calcularlo (el backend no inventa un 0). */
+export type MaybeNumber = number | 'sin dato';
+
+export interface AdminKpi { value: MaybeNumber; objectives: { m3: number | null; m6: number | null; m12: number | null } }
+export interface AdminKpiDashboard {
+  generated_at: string;
+  kpis: Record<'registered' | 'paying' | 'mrr_usd' | 'retention_d30' | 'k_factor' | 'referral_pct', AdminKpi>;
+}
+export interface AdminUsersActivity { dau: number; wau: number; mau: number }
+export interface AdminFunnel { total_users: number; active_7d: number; active_1d: number; retention_d1: number; retention_d7: number }
+export interface AdminTtfq { p50: number | null; p90: number | null; count: number }
+export interface AdminEngagement {
+  quiz_sessions: number; total_responses: number; accuracy_pct: number; retention_d30: number;
+  duels_total: number; duels_completed: number;
+  top_skills: { skill_id: string; name_es: string; attempts: number }[];
+}
+export interface AdminMrr {
+  month: string; mrr: number; active_subscriptions: number;
+  by_tier: Record<string, number>; source: string; stripe_mode: string; status: string;
+}
+export interface AdminConversions { registered: number; conversions: number; conversion_rate: number }
+export interface AdminChurn { churn_rate: number; cancelled_subscriptions: number; active_subscriptions: number }
+export interface AdminKFactor { k_factor: number; total_users: number; successful_referrals: number }
+export interface AdminScorecard {
+  metrics: { key: string; value: number; unit: string; status: 'green' | 'yellow' | 'red' }[];
+  targets: Record<string, { m3: number; m6: number; m12: number }>;
+}
+export interface AdminCredits {
+  summary: {
+    emitted: number; spent: number; net: number; sink_source_ratio: number;
+    inflation_alert: boolean; by_reason: Record<string, number>;
+  };
+  entries: { id: string; user_id: string; amount: number; reason: string; created_at: string | null }[];
+}
+export interface AdminParity { es_count: number; en_count: number; parity_percent: number }
+export interface AdminGaps { total_skills: number; coverage: Record<string, { name_es: string; name_en: string; question_count: number }> }
+export interface AdminReportsSummary { total_reports: number; by_reason: Record<string, number>; most_reported: { question_id: string; reports: number }[] }
+export interface AdminRecentReports { reports: { id: string; question_id: string; reason: string; notes: string | null; created_at: string | null }[] }
+export interface AdminHealth { status: string; database: string; timestamp: string }
+export interface AdminErrors { window: string; error_count: number; error_rate: number }
+export interface AdminDatabase { tables: { users: number; study_sessions: number; responses: number } }
+export interface AdminTutorUsage {
+  per_user: { user_id: string; email: string; tier: string; total_explanations: number; active_days: number }[];
+  per_day: { day: string; total: number; users: number }[];
+}
+export interface AdminDeployInfo { alembic_head: string | null; app_version: string | null; railway_deployment_id: string | null; app_start_time: string | null }
+export interface AdminAuthEvents { events: { id: string; user_id: string | null; action: string; result: string; ip: string | null; timestamp: string | null }[] }
+export interface AdminLockouts { lockouts: { email: string; failed_attempts: number }[] }
+export interface AdminExports { exports: { id: string; user_id: string; status: string; export_url: string | null; created_at: string | null }[] }
+export interface AdminDeletions { deletions: { id: string; user_id: string; status: string; created_at: string | null; completed_at: string | null }[] }
+
+const seg = (s: AdminSegment) => `segment=${s}`;
+export const adminData = {
+  kpi: (s: AdminSegment) => request<AdminKpiDashboard>(`/admin/kpi/dashboard?${seg(s)}`),
+  users: (r: AdminRange, s: AdminSegment) => request<AdminUsersActivity>(`/admin/metrics/users?range_days=${r}&${seg(s)}`),
+  funnel: (s: AdminSegment) => request<AdminFunnel>(`/admin/metrics/funnel?${seg(s)}`),
+  ttfq: (s: AdminSegment) => request<AdminTtfq>(`/admin/metrics/ttfq?${seg(s)}`),
+  engagement: (r: AdminRange, s: AdminSegment) => request<AdminEngagement>(`/admin/metrics/engagement?range_days=${r}&${seg(s)}`),
+  mrr: (s: AdminSegment) => request<AdminMrr>(`/admin/revenue/mrr?${seg(s)}`),
+  conversions: (r: AdminRange, s: AdminSegment) => request<AdminConversions>(`/admin/revenue/conversions?range_days=${r}&${seg(s)}`),
+  churn: (r: AdminRange, s: AdminSegment) => request<AdminChurn>(`/admin/revenue/churn?window=${r}d&${seg(s)}`),
+  kFactor: (s: AdminSegment) => request<AdminKFactor>(`/admin/economy/k-factor?${seg(s)}`),
+  scorecard: (r: AdminRange, s: AdminSegment) => request<AdminScorecard>(`/admin/economy/scorecard?days=${r}&${seg(s)}`),
+  credits: (r: AdminRange, s: AdminSegment) => request<AdminCredits>(`/admin/economy/credits?days=${r}&${seg(s)}&limit=20`),
+  parity: () => request<AdminParity>('/admin/content/parity'),
+  gaps: (lang: 'es' | 'en') => request<AdminGaps>(`/admin/content/gaps?language=${lang}`),
+  reportsSummary: (r: AdminRange, s: AdminSegment) => request<AdminReportsSummary>(`/admin/metrics/reports?range_days=${r}&${seg(s)}`),
+  recentReports: () => request<AdminRecentReports>('/admin/reports/recent?limit=50'),
+  health: () => request<AdminHealth>('/admin/ops/health'),
+  errors: () => request<AdminErrors>('/admin/ops/errors?window=24h'),
+  database: () => request<AdminDatabase>('/admin/ops/database'),
+  tutorUsage: (r: AdminRange) => request<AdminTutorUsage>(`/admin/ops/tutor-usage?days=${r}`),
+  deployInfo: () => request<AdminDeployInfo>('/admin/ops/deploy-info'),
+  authEvents: () => request<AdminAuthEvents>('/admin/security/auth-events?limit=50'),
+  lockouts: () => request<AdminLockouts>('/admin/security/lockouts'),
+  exports: () => request<AdminExports>('/admin/gdpr/exports?status=pending'),
+  deletions: () => request<AdminDeletions>('/admin/gdpr/deletions?status=pending'),
+  cancelDeletion: (userId: string) =>
+    request<{ id: string; status: string }>(`/admin/gdpr/deletions/${userId}/cancel`, { method: 'POST' }),
+};
+
 export const adminUsers = {
   search(q: string, page = 1) {
     return request<Page<AdminUserListItem>>(`/admin/users?q=${encodeURIComponent(q)}&page=${page}`);

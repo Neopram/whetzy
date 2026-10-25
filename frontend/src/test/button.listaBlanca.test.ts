@@ -19,7 +19,7 @@ const PROPIOS: Record<string, Record<string, string>> = {
     toggle: 'interruptor de sonido o vibración (role=switch)',
   },
   'components/tracks/SkillNode.tsx': { node: 'nodo de skill del camino (aria-pressed)' },
-  'pages/AdminScreen.tsx': { tab: 'pestaña del panel' },
+  'pages/AdminScreen.tsx': { tab: 'pestaña del panel', seg: 'segmento de filtro (aria-pressed)' },
   'pages/PracticeScreen.tsx': { mode: 'tarjeta de modo de práctica, en relieve (Pressable)' },
   'pages/AuthScreen.tsx': {
     tab: 'pestaña Entrar/Registrarse (aria-pressed)',

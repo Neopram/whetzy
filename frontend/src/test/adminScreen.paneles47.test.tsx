@@ -1,0 +1,88 @@
+/**
+ * 47.9: el panel del dueño pinta lo que el backend devuelve de verdad (formas
+ * del contrato, backend/tests/fixtures/admin_contract.json) y no inventa nada:
+ * «sin dato» donde el backend lo dice, p90 sin dato con menos de 10 alumnos,
+ * y ninguna pestaña enseña `undefined` ni `NaN`.
+ */
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { cleanup, fireEvent, render, screen } from '@testing-library/react';
+import i18n from '../i18n';
+import { AdminScreen } from '../pages/AdminScreen';
+import adminBodies from './fixtures/adminBodies.json';
+
+const BODIES: Record<string, unknown> = adminBodies.bodies;
+
+let posted: string[] = [];
+beforeEach(async () => {
+  posted = [];
+  await i18n.changeLanguage('es');
+  vi.stubGlobal('fetch', vi.fn(async (input: RequestInfo | URL, init?: RequestInit) => {
+    const url = String(input);
+    const path = url.slice(url.indexOf('/admin/')).split('?')[0];
+    if (init?.method === 'POST') {
+      posted.push(path);
+      return new Response(JSON.stringify({ id: 'd1', status: 'cancelled' }), { status: 200, headers: { 'Content-Type': 'application/json' } });
+    }
+    const body = BODIES[path];
+    return new Response(JSON.stringify(body ?? {}), { status: body ? 200 : 404, headers: { 'Content-Type': 'application/json' } });
+  }));
+});
+afterEach(() => { cleanup(); vi.unstubAllGlobals(); });
+
+const openTab = (name: string) => fireEvent.click(screen.getByRole('tab', { name: i18n.t(`producto:adminPanel.tabs.${name}`) }));
+
+describe('Panel del dueño (47.9)', () => {
+  it('Resumen: KPI con su siguiente objetivo, «sin dato» donde no hay, y el embudo', async () => {
+    render(<AdminScreen />);
+    const reg = await screen.findByTestId(`kpi-${i18n.t('producto:adminPanel.kpi.registered')}`);
+    expect(reg).toHaveTextContent('120');
+    expect(reg).toHaveTextContent('Siguiente objetivo: 500 (M3)');
+    expect(screen.getByTestId(`kpi-${i18n.t('producto:adminPanel.kpi.retention_d30')}`)).toHaveTextContent('sin dato');
+    expect(screen.getByRole('list', { name: 'Embudo de actividad' })).toHaveTextContent('40');
+  });
+
+  it('Crecimiento: p90 con menos de 10 alumnos es «sin dato», no «0 s»', async () => {
+    render(<AdminScreen />);
+    await screen.findAllByTestId(/^kpi-/);
+    openTab('growth');
+    const p90 = (await screen.findByText('p90')).parentElement!;
+    expect(p90).toHaveTextContent('sin dato');
+    expect(screen.getByText('p50').parentElement).toHaveTextContent('95 s');
+  });
+
+  it('Contenido: cuenta las skills sin preguntas y ordena por las que menos tienen', async () => {
+    render(<AdminScreen />);
+    await screen.findAllByTestId(/^kpi-/);
+    openTab('content');
+    expect(await screen.findByText('1 de 3 skills sin ninguna pregunta de práctica.')).toBeInTheDocument();
+    const rows = screen.getByRole('region', { name: 'Skills con menos preguntas' }).querySelectorAll('tbody tr');
+    expect(rows[0]).toHaveTextContent('Dos');
+  });
+
+  it('Economía: la alerta de inflación se dice', async () => {
+    render(<AdminScreen />);
+    await screen.findAllByTestId(/^kpi-/);
+    openTab('economy');
+    expect(await screen.findByText(i18n.t('producto:adminPanel.economy.inflation'))).toBeInTheDocument();
+  });
+
+  it('RGPD: cancelar una baja llama al endpoint y lo confirma', async () => {
+    render(<AdminScreen />);
+    await screen.findAllByTestId(/^kpi-/);
+    openTab('gdpr');
+    fireEvent.click(await screen.findByRole('button', { name: 'Cancelar baja' }));
+    expect(await screen.findByRole('status')).toHaveTextContent('Baja cancelada.');
+    expect(posted).toEqual(['/admin/gdpr/deletions/u-9/cancel']);
+  });
+
+  it('ninguna pestaña enseña undefined ni NaN', async () => {
+    render(<AdminScreen />);
+    await screen.findAllByTestId(/^kpi-/);
+    for (const tab of ['summary', 'growth', 'revenue', 'economy', 'content', 'ops', 'security', 'gdpr']) {
+      openTab(tab);
+      await screen.findAllByRole('heading', { level: 2 });
+      await new Promise((r) => setTimeout(r, 30));
+      expect(document.body.textContent, tab).not.toMatch(/undefined|NaN/);
+    }
+  });
+});

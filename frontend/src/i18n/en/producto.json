@@ -120,5 +120,164 @@
   "leagueMove": {
     "up": "You moved up a league last week! A new race starts here.",
     "down": "You moved down a league last week. You can climb back this week."
+  },
+  "adminPanel": {
+    "subtitle": "What you need to decide, with the backend's real data.",
+    "tabs": {
+      "summary": "Summary",
+      "growth": "Growth",
+      "revenue": "Revenue",
+      "economy": "Economy",
+      "content": "Content",
+      "ops": "Operations",
+      "security": "Security",
+      "gdpr": "GDPR",
+      "users": "Users",
+      "log": "Log"
+    },
+    "filters": {
+      "segment": "Segment",
+      "range": "Period",
+      "all": "All",
+      "es": "Spanish",
+      "en": "English",
+      "days_one": "{{count}} day",
+      "days_other": "{{count}} days"
+    },
+    "noData": "no data",
+    "empty": "No data yet.",
+    "updated": "Updated: {{when}}",
+    "barsNote": "Each bar is scaled to the largest.",
+    "dayBars": "{{label}}: {{total}} over {{days}} days",
+    "kpi": {
+      "registered": "Registered",
+      "paying": "Paying",
+      "mrr_usd": "MRR",
+      "retention_d30": "D30 retention",
+      "k_factor": "K-factor",
+      "referral_pct": "Sign-ups from referrals",
+      "progress": "{{name}} towards the next goal",
+      "next": "Next goal: {{value}} ({{milestone}})",
+      "reached": "M12 goals reached",
+      "noGoal": "No goal set"
+    },
+    "summary": {
+      "kpis": "Business goals (M3 · M6 · M12)"
+    },
+    "funnel": {
+      "title": "Activity funnel",
+      "retention": "D1 retention {{d1}} · D7 {{d7}}",
+      "total": "Registered",
+      "active7": "Active in 7 days",
+      "active1": "Active today"
+    },
+    "growth": {
+      "activity": "Activity",
+      "ttfq": "From sign-up to first session",
+      "ttfqNote_one": "From {{count}} learner; p90 needs 10.",
+      "ttfqNote_other": "From {{count}} learners; p90 needs 10.",
+      "seconds": "{{value}} s",
+      "engagement": "Practice over {{count}} days",
+      "sessions": "Quiz sessions",
+      "responses": "Answers",
+      "accuracy": "Accuracy",
+      "retentionD30": "D30 retention",
+      "duels": "Duels completed / created",
+      "topSkills": "Most practised skills"
+    },
+    "revenue": {
+      "mrr": "Recurring revenue · {{month}}",
+      "source": "Source: {{source}} · {{mode}} mode · {{status}}",
+      "subs": "Active subscriptions",
+      "byTier": "By plan",
+      "conversions": "Conversion over {{count}} days",
+      "registered": "Sign-ups",
+      "converted": "Went paid",
+      "conversionRate": "Conversion",
+      "churn": "Churn over {{count}} days",
+      "churnRate": "Churn rate",
+      "cancelled": "Cancelled"
+    },
+    "economy": {
+      "scorecard": "Goal scorecard · {{count}} days",
+      "metric": "Indicator",
+      "value": "Value",
+      "goal": "M3 goal",
+      "status": "Status",
+      "metrics": {
+        "referral_registration_pct": "Sign-ups from referrals",
+        "k_factor": "K-factor",
+        "fraud_pct": "Fraud",
+        "sink_source_ratio": "Spent / issued",
+        "promo_redemption_rate": "Promos redeemed"
+      },
+      "statuses": {
+        "green": "On target",
+        "yellow": "Close",
+        "red": "Far off"
+      },
+      "referrals": "Referrals",
+      "credited": "Credited referrals",
+      "credits": "Credits over {{count}} days",
+      "emitted": "Issued",
+      "spent": "Spent",
+      "net": "Net",
+      "ratio": "Spent / issued",
+      "inflation": "Alert: far more is issued than spent",
+      "byReason": "By reason",
+      "entries": "Latest movements"
+    },
+    "cols": {
+      "when": "When",
+      "reason": "Reason",
+      "amount": "Amount",
+      "skill": "Skill",
+      "questions": "Questions",
+      "question": "Question",
+      "notes": "Notes",
+      "user": "User",
+      "tier": "Plan",
+      "explanations": "Explanations",
+      "activeDays": "Active days",
+      "email": "Email",
+      "failedAttempts": "Failed attempts",
+      "action": "Action",
+      "result": "Result"
+    },
+    "content": {
+      "parity": "Language parity",
+      "parityPct": "Parity",
+      "gaps": "Skills with the fewest questions",
+      "gapsNote": "{{empty}} of {{total}} skills have no practice question at all.",
+      "reports": "Question reports · {{count}} days",
+      "reportsTotal_one": "{{count}} report in the period.",
+      "reportsTotal_other": "{{count}} reports in the period.",
+      "byReason": "Reports by reason"
+    },
+    "ops": {
+      "health": "Health",
+      "errors": "Errors ({{window}})",
+      "tables": "Database size",
+      "sessions": "Sessions",
+      "responses": "Answers",
+      "tutor": "Tutor usage · {{count}} days",
+      "tutorPerDay": "Explanations per day",
+      "tutorPerUser": "Who uses the tutor most",
+      "deploy": "Deployment",
+      "alembic": "Migration",
+      "version": "Version",
+      "started": "Started"
+    },
+    "security": {
+      "lockouts": "Locked accounts",
+      "events": "Latest sign-ins"
+    },
+    "gdpr": {
+      "deletions": "Pending deletions",
+      "exports": "Pending exports",
+      "cancel": "Cancel deletion",
+      "cancelled": "Deletion cancelled.",
+      "cancelError": "Could not cancel the deletion."
+    }
   }
 }

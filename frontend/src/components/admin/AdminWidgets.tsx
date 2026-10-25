@@ -1,0 +1,160 @@
+import type { ReactNode } from 'react';
+import { useTranslation } from 'react-i18next';
+import type { AdminKpi, MaybeNumber } from '../../services/api';
+import { ProgressBar } from '../common/ProgressBar';
+import styles from './AdminWidgets.module.css';
+
+/** 47.9: piezas del panel del dueño. Ninguna inventa un valor: lo que el
+ *  backend no tiene se dice («sin dato») y las listas vacías lo dicen también. */
+
+export function Section({ title, note, children }: { title: string; note?: string; children: ReactNode }) {
+  return (
+    <section className={styles.section}>
+      <h2 className={styles.sectionTitle}>{title}</h2>
+      {note && <p className={styles.note}>{note}</p>}
+      {children}
+    </section>
+  );
+}
+
+export function Grid({ children }: { children: ReactNode }) {
+  return <div className={styles.grid}>{children}</div>;
+}
+
+export function Stat({ label, value, hint, tone }: { label: string; value: ReactNode; hint?: string; tone?: 'good' | 'warn' | 'bad' }) {
+  return (
+    <div className={styles.stat} data-tone={tone}>
+      <span className={styles.statLabel}>{label}</span>
+      <span className={styles.statValue}>{value}</span>
+      {hint && <span className={styles.statHint}>{hint}</span>}
+    </div>
+  );
+}
+
+export function useFmt() {
+  const { t, i18n } = useTranslation();
+  const nf = new Intl.NumberFormat(i18n.language === 'en' ? 'en-US' : 'es-ES', { maximumFractionDigits: 2 });
+  const num = (v: MaybeNumber | null | undefined) =>
+    v === null || v === undefined || v === 'sin dato' ? t('producto:adminPanel.noData') : nf.format(v);
+  const pct = (v: MaybeNumber | null | undefined) =>
+    v === null || v === undefined || v === 'sin dato' ? t('producto:adminPanel.noData') : `${nf.format(v)} %`;
+  const money = (v: number | null | undefined) =>
+    v === null || v === undefined ? t('producto:adminPanel.noData') : `${nf.format(v)} USD`;
+  const date = (iso: string | null | undefined) =>
+    iso ? new Date(iso).toLocaleString(i18n.language === 'en' ? 'en-US' : 'es-ES') : '—';
+  return { num, pct, money, date };
+}
+
+/** Un KPI con sus objetivos M3/M6/M12 (ADR-32): el valor, el siguiente objetivo
+ *  y cuánto falta, en barra. Sin dato, lo dice y no pinta barra. */
+export function KpiCard({ label, kpi, unit }: { label: string; kpi: AdminKpi; unit?: '%' | 'USD' }) {
+  const { t } = useTranslation();
+  const { num } = useFmt();
+  const v = kpi.value;
+  const goals = (['m3', 'm6', 'm12'] as const)
+    .map((m) => ({ m, goal: kpi.objectives[m] }))
+    .filter((g): g is { m: 'm3' | 'm6' | 'm12'; goal: number } => typeof g.goal === 'number');
+  const next = typeof v === 'number' ? goals.find((g) => v < g.goal) : undefined;
+  const shown = typeof v === 'number' ? `${num(v)}${unit ? ` ${unit}` : ''}` : num(v);
+  return (
+    <div className={styles.kpi} data-testid={`kpi-${label}`}>
+      <span className={styles.statLabel}>{label}</span>
+      <span className={styles.statValue}>{shown}</span>
+      {typeof v === 'number' && next && (
+        <>
+          <ProgressBar value={v} max={next.goal} label={t('producto:adminPanel.kpi.progress', { name: label })} height={8} color="var(--le-brand)" />
+          <span className={styles.statHint}>
+            {t('producto:adminPanel.kpi.next', { value: num(next.goal), milestone: next.m.toUpperCase() })}
+          </span>
+        </>
+      )}
+      {typeof v === 'number' && goals.length > 0 && !next && (
+        <span className={styles.statHint} data-tone="good">{t('producto:adminPanel.kpi.reached')}</span>
+      )}
+      {goals.length === 0 && <span className={styles.statHint}>{t('producto:adminPanel.kpi.noGoal')}</span>}
+    </div>
+  );
+}
+
+/** Barras horizontales, cada una a escala de la mayor; el número va escrito. */
+export function BarList({ items, label, format }: { items: { key: string; label: string; value: number }[]; label: string; format?: (v: number) => string }) {
+  const { t } = useTranslation();
+  const max = Math.max(1, ...items.map((i) => i.value));
+  if (items.length === 0) return <Empty />;
+  return (
+    <ul className={styles.bars} aria-label={label}>
+      {items.map((i) => (
+        <li key={i.key} className={styles.barRow}>
+          <span className={styles.barLabel}>{i.label}</span>
+          <span className={styles.barTrack} aria-hidden="true">
+            <span className={styles.barFill} style={{ width: `${(i.value / max) * 100}%` }} />
+          </span>
+          <span className={styles.barValue}>{format ? format(i.value) : i.value}</span>
+        </li>
+      ))}
+      <li className={styles.srOnly}>{t('producto:adminPanel.barsNote')}</li>
+    </ul>
+  );
+}
+
+/** Serie diaria en barras verticales (SVG). El lector oye el total y los días. */
+export function DayBars({ days, label }: { days: { day: string; total: number }[]; label: string }) {
+  const { t } = useTranslation();
+  if (days.length === 0) return <Empty />;
+  const max = Math.max(1, ...days.map((d) => d.total));
+  const w = 12;
+  const gap = 4;
+  const h = 80;
+  const total = days.reduce((s, d) => s + d.total, 0);
+  return (
+    <svg
+      className={styles.dayBars}
+      viewBox={`0 0 ${days.length * (w + gap)} ${h}`}
+      role="img"
+      aria-label={t('producto:adminPanel.dayBars', { label, total, days: days.length })}
+      preserveAspectRatio="none"
+    >
+      {days.map((d, i) => {
+        const bh = Math.max(1, (d.total / max) * (h - 4));
+        return (
+          <rect key={d.day} x={i * (w + gap)} y={h - bh} width={w} height={bh} rx={2}>
+            <title>{`${d.day}: ${d.total}`}</title>
+          </rect>
+        );
+      })}
+    </svg>
+  );
+}
+
+export function DataTable({ caption, columns, rows }: {
+  caption: string;
+  columns: { key: string; label: string; numeric?: boolean }[];
+  rows: Record<string, ReactNode>[];
+}) {
+  if (rows.length === 0) return <Empty />;
+  return (
+    // Región con foco: a 390 px la tabla se desliza dentro y la página no.
+    <div className={styles.tableWrap} role="region" aria-label={caption} tabIndex={0}>
+      <table className={styles.table}>
+        <caption className={styles.srOnly}>{caption}</caption>
+        <thead>
+          <tr>{columns.map((c) => <th key={c.key} scope="col" data-numeric={c.numeric || undefined}>{c.label}</th>)}</tr>
+        </thead>
+        <tbody>
+          {rows.map((r, i) => (
+            <tr key={i}>{columns.map((c) => <td key={c.key} data-numeric={c.numeric || undefined}>{r[c.key]}</td>)}</tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+}
+
+export function Empty() {
+  const { t } = useTranslation();
+  return <p className={styles.empty}>{t('producto:adminPanel.empty')}</p>;
+}
+
+export function Chip({ tone, children }: { tone: 'good' | 'warn' | 'bad'; children: ReactNode }) {
+  return <span className={styles.chip} data-tone={tone}>{children}</span>;
+}
