@@ -8,7 +8,7 @@
  *   momento `league_move` suenan una vez por semana; si bajó, solo texto.
  */
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import i18n from '../i18n';
 import { LeagueScreen } from '../pages/LeagueScreen';
 import { useAppStore } from '../stores/useAppStore';
@@ -79,7 +79,7 @@ describe('Liga — zonas y movimiento (47.6)', () => {
   it('las reglas dicen los tamaños de zona del servidor, y sin zonas no prometen ascensos', async () => {
     current.mockResolvedValue(data());
     render(<LeagueScreen />);
-    expect(await screen.findByText('Top 5 ascienden · Últimos 3 descienden')).toBeInTheDocument();
+    expect(await screen.findByText('Los 5 primeros ascienden · Los 3 últimos descienden')).toBeInTheDocument();
     cleanup();
     current.mockResolvedValue(data({ promotion_zone: 0, demotion_zone: 0 }, 6));
     render(<LeagueScreen />);
@@ -100,6 +100,17 @@ describe('Liga — zonas y movimiento (47.6)', () => {
     await waitFor(() => expect(leagueApi.setParticipation).toHaveBeenCalled());
     await new Promise((r) => setTimeout(r, 20));
     expect(emit.mock.calls.filter(([e]) => e.type === 'league_move')).toHaveLength(1);
+  });
+
+  // Verificador §7 de 47.6, ronda 2: el podio está en la zona de ascenso pero
+  // no llevaba la ▲; con la frontera dentro del podio no se veía ninguna marca.
+  it('cada puesto de la zona de ascenso lleva la ▲, también los del podio', async () => {
+    current.mockResolvedValue(data());
+    render(<LeagueScreen />);
+    await screen.findByTestId('zone-line-up');
+    const podium = screen.getByTestId('league-podium');
+    expect(within(podium).getAllByRole('img', { name: 'Zona de ascenso' })).toHaveLength(3);
+    expect(screen.getAllByRole('img', { name: 'Zona de ascenso' })).toHaveLength(5);
   });
 
   it('la fila propia se distingue', async () => {
