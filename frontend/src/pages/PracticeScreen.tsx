@@ -32,8 +32,9 @@ export function PracticeScreen() {
   const scope = activeTrackId ? { trackId: activeTrackId } : undefined;
   // El simulacro necesita una certificación con formato de examen: la ruta
   // activa si lo es y, si no, la elegida en el onboarding (como en Hoy).
+  const catalog = Array.isArray(trackList.data) ? trackList.data : [];
   const cert = [activeTrackId, targetCertificationId]
-    .map((id) => trackList.data?.find((tr) => tr.id === id))
+    .map((id) => catalog.find((tr) => tr.id === id))
     .find((tr) => tr?.is_certification && tr.exam_question_count && tr.exam_duration_minutes);
 
   const modes: Mode[] = [

@@ -17,10 +17,13 @@ const MILESTONES = [
 export function StreakMilestones({ streak }: { streak: number }) {
   const { t } = useTranslation();
   const prices = useApi(() => economy.prices(), []);
-  if (!prices.data) return null;
+  // Una respuesta con otra forma no tumba Hoy (CI de df4a56f: con `{}`,
+  // `grifos.find` lanzaba y la pantalla entera se caía): no se pinta nada.
+  const grifos = Array.isArray(prices.data?.grifos) ? prices.data.grifos : null;
+  if (!prices.data || !grifos) return null;
 
   const rows = MILESTONES.flatMap((m) => {
-    const credits = prices.data!.grifos.find((g) => g.event === m.event)?.credits;
+    const credits = grifos.find((g) => g.event === m.event)?.credits;
     return credits === undefined ? [] : [{ ...m, credits }];
   });
   if (rows.length === 0) return null;

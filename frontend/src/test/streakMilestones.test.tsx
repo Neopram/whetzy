@@ -4,7 +4,7 @@
  * con la cifra de `/economy/prices`. Sin precios no se promete nada.
  */
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { cleanup, render, screen } from '@testing-library/react';
+import { act, cleanup, render, screen } from '@testing-library/react';
 import i18n from '../i18n';
 import { StreakMilestones } from '../components/home/StreakMilestones';
 import { economy } from '../services/api';
@@ -66,7 +66,18 @@ describe('StreakMilestones', () => {
   it('sin precios no pinta nada', async () => {
     prices.mockRejectedValue(new Error('offline'));
     const { container } = render(<StreakMilestones streak={3} />);
-    await Promise.resolve();
+    await act(async () => { await new Promise((r) => setTimeout(r, 20)); });
+    expect(container).toBeEmptyDOMElement();
+  });
+
+  it('una respuesta con otra forma (sin `grifos`) no tumba Hoy: no pinta nada', async () => {
+    // CI de df4a56f: tutor.spec responde `{}` a todo lo que no conoce y Hoy
+    // entera se caía en `grifos.find`.
+    prices.mockResolvedValue({});
+    const { container } = render(<StreakMilestones streak={3} />);
+    // Dejar que useApi entregue los datos y React vuelva a pintar con ellos.
+    await act(async () => { await new Promise((r) => setTimeout(r, 20)); });
+    expect(prices).toHaveBeenCalled();
     expect(container).toBeEmptyDOMElement();
   });
 

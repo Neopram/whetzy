@@ -227,7 +227,7 @@ function TrackDetail({ track, lang, onBrowse }: { track: TrackRead; lang: 'es' |
   const cur = useApi(() => progressApi.curriculum(track.id), [track.id]);
   // Las que el FSRS da por vencidas hoy en esta ruta: el camino las hace latir.
   const due = useApi(() => progressApi.decaying(1, 20, track.id), [track.id]);
-  const dueIds = new Set((due.data ?? []).filter((d) => d.days_until_due <= 0).map((d) => d.skill_id));
+  const dueIds = new Set((Array.isArray(due.data) ? due.data : []).filter((d) => d.days_until_due <= 0).map((d) => d.skill_id));
   // 43.6 (ADR-65 D8): la entrada a Proyectos sale solo si la ruta tiene alguno.
   const trackProjects = useApi(() => projectsApi.list(track.id), [track.id]);
   const openProjects = useAppStore((s) => s.openProjects);
