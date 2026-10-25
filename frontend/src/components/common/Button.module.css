@@ -30,6 +30,11 @@
   min-height: 44px;
 }
 
+/* 47.5: con efectos 0 («apaga el movimiento») el hundido es instantáneo. */
+:global(:root[data-fx="0"]) .btn {
+  transition: none;
+}
+
 .btn:focus-visible {
   outline: 3px solid var(--le-brand);
   outline-offset: 2px;

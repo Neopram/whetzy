@@ -140,12 +140,18 @@ export function formatViolations(violations: AxeViolation[]): string {
  * (pulsos, spinners) no acaban nunca y no cuentan.
  */
 export async function waitForAnimations(page: Page) {
-  await expect
-    .poll(() => page.evaluate(() => document.getAnimations().filter((a) => {
-      const end = a.effect?.getComputedTiming().endTime;
-      return a.playState === 'running' && typeof end === 'number' && Number.isFinite(end);
-    }).length), { timeout: 15_000 })
-    .toBe(0);
+  // Si no acaban, el fallo dice cuáles son (capturas-47 en el nivel 2 de
+  // cc0d1de: «Received: 3» sin más, y en local no se reproducía).
+  const running = () => page.evaluate(() => document.getAnimations().filter((a) => {
+    const end = a.effect?.getComputedTiming().endTime;
+    return a.playState === 'running' && typeof end === 'number' && Number.isFinite(end);
+  }).map((a) => {
+    const el = (a.effect as KeyframeEffect | null)?.target as Element | null;
+    const name = (a as CSSAnimation).animationName ?? (a as CSSTransition).transitionProperty ?? a.constructor.name;
+    const t = a.effect?.getComputedTiming();
+    return `${name} on <${el?.tagName.toLowerCase() ?? '?'} class="${el?.getAttribute('class') ?? ''}"> t=${Math.round(Number(a.currentTime))}/${Math.round(Number(t?.endTime))}`;
+  }));
+  await expect.poll(running, { timeout: 15_000 }).toEqual([]);
   await page.waitForTimeout(300);
 }
 

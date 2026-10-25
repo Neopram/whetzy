@@ -9,6 +9,7 @@ import styles from './LeagueScreen.module.css';
 import { listItemVariants, listVariants } from '../lib/motion';
 import { GameIcon, type GameIconName } from '../components/common/AppIcon';
 import { Loading } from '../components/common/Loading';
+import { staggerFor } from '../components/common/Stagger';
 import { Button } from '../components/common/Button';
 import { emit as emitFx } from '../lib/feedbackFx';
 import { useAppStore } from '../stores/useAppStore';
@@ -89,6 +90,14 @@ export function LeagueScreen() {
     ? {}
     : { 'data-enter': 'stagger', variants: listVariants, initial: 'initial', animate: 'animate' } as const;
   const rest = data.standings.slice(3);
+  // 47.6: una liga no tiene tope de miembros; con 0,055 s fijos entre filas, la
+  // 260.ª aparecía a los 14 s. Las filas recortan el total, como el catálogo.
+  const rowsStagger = reduce
+    ? {}
+    : {
+        ...stagger,
+        variants: { ...listVariants, animate: { transition: { staggerChildren: staggerFor(rest.length), delayChildren: 0.04 } } },
+      };
 
   return (
     <div className={styles.screen}>
@@ -144,7 +153,7 @@ export function LeagueScreen() {
 
       {data.participating && <Card>
         {rest.length === 0 && top3.length <= 1 && <p className={styles.loading}>{t('league.soloWeek')}</p>}
-        <motion.div data-testid="league-rows" {...stagger}>
+        <motion.div data-testid="league-rows" {...rowsStagger}>
         {rest.map((p) => (
           <Fragment key={p.user_id}>
           {/* 47.6: dónde acaba el ascenso y dónde empieza el descenso. El
