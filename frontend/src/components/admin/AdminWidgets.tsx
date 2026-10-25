@@ -72,7 +72,7 @@ export function KpiCard({ label, kpi, unit }: { label: string; kpi: AdminKpi; un
         <>
           <ProgressBar value={v} max={next.goal} label={t('producto:adminPanel.kpi.progress', { name: label })} height={8} color="var(--le-brand)" />
           <span className={styles.statHint}>
-            {t('producto:adminPanel.kpi.next', { value: num(next.goal), milestone: next.m.toUpperCase() })}
+            {t('producto:adminPanel.kpi.next', { value: `${num(next.goal)}${unit ? ` ${unit}` : ''}`, milestone: next.m.toUpperCase() })}
           </span>
         </>
       )}

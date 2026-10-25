@@ -134,6 +134,15 @@ describe('Panel del dueño (47.9)', () => {
     expect(await screen.findByText(i18n.t('admin.errors.forbidden'))).toBeInTheDocument();
   });
 
+  it('Registro: una fila sin motivo (abrir la ficha) dice «—», no queda en blanco (ronda 5)', async () => {
+    render(<AdminScreen />);
+    await screen.findAllByTestId(/^kpi-/);
+    openTab('log');
+    const rows = await screen.findAllByRole('listitem');
+    const view = rows.find((r) => r.textContent?.includes(i18n.t('admin.log.actions.view')))!;
+    expect(view.lastElementChild).toHaveTextContent('—');
+  });
+
   it('ninguna pestaña enseña undefined, NaN ni «Invalid Date» (Usuarios con la ficha abierta y Registro incluidos)', async () => {
     render(<AdminScreen />);
     await screen.findAllByTestId(/^kpi-/);
@@ -172,7 +181,7 @@ describe('Panel del dueño (47.9)', () => {
     render(<AdminScreen />);
     await screen.findAllByTestId(/^kpi-/);
     openTab('log');
-    await screen.findByText(/dueno/);
+    await screen.findAllByText(/dueno/);
     expect(document.body.textContent).not.toMatch(/Invalid Date/);
     await openUserDetail();
     expect(document.body.textContent).not.toMatch(/Invalid Date/);

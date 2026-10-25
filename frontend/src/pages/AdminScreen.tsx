@@ -9,7 +9,7 @@ import { ActionLogPanel } from '../components/admin/ActionLogPanel';
 import { BarList, Chip, DataTable, DayBars, Empty, Grid, KpiCard, Section, Stat, useFmt } from '../components/admin/AdminWidgets';
 import { useApi } from '../hooks/useApi';
 import { adminData, type AdminRange, type AdminSegment } from '../services/api';
-import { AdminForbiddenContext, isForbidden } from '../components/admin/forbidden';
+import { AdminForbiddenContext, isForbidden, useAdminForbidden } from '../components/admin/forbidden';
 import styles from './AdminScreen.module.css';
 
 // 47.9: pestañas por la decisión que ayudan a tomar, no por tabla del backend.
@@ -294,7 +294,7 @@ function EconomyTab({ range, segment, guard }: TabProps) {
           rows={card.metrics.map((m) => ({
             metric: t(`producto:adminPanel.economy.metrics.${m.key}`, { defaultValue: m.key }),
             value: m.value === null ? num(null) : `${num(m.value)}${m.unit ? ` ${m.unit}` : ''}`,
-            goal: card.targets[m.key] ? num(card.targets[m.key].m3) : '—',
+            goal: card.targets[m.key] ? `${num(card.targets[m.key].m3)}${m.unit ? ` ${m.unit}` : ''}` : '—',
             status: <Chip tone={tone[m.status]}>{t(`producto:adminPanel.economy.statuses.${m.status}`)}</Chip>,
           }))}
         />
@@ -499,6 +499,7 @@ function GdprTab({ guard }: TabProps) {
   const { date, label } = useFmt();
   const s = useTab(() => guard(Promise.all([adminData.exports(), adminData.deletions()])), []);
   const [msg, setMsg] = useState<{ ok: boolean; text: string } | null>(null);
+  const forbid = useAdminForbidden();
   if (!s.data) return <Pending state={s} />;
   const [exports, deletions] = s.data;
   const cancel = async (userId: string) => {
@@ -506,7 +507,8 @@ function GdprTab({ guard }: TabProps) {
       await adminData.cancelDeletion(userId);
       setMsg({ ok: true, text: t('producto:adminPanel.gdpr.cancelled') });
       s.reload();
-    } catch {
+    } catch (err) {
+      forbid(err);
       setMsg({ ok: false, text: t('producto:adminPanel.gdpr.cancelError') });
     }
   };
