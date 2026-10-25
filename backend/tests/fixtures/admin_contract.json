@@ -98,7 +98,8 @@
       "summary.by_reason.*": "number",
       "entries[].created_at": "string",
       "entries[].reason": "string",
-      "entries[].amount": "number"
+      "entries[].amount": "number",
+      "summary.expired": "number"
     },
     "/admin/economy/referrals?status=all&limit=100": {
       "referrals[].id": "string",
@@ -131,10 +132,6 @@
       "status": "string",
       "database": "string",
       "timestamp": "string"
-    },
-    "/admin/ops/errors?window=24h": {
-      "window": "string",
-      "error_count": "number|null"
     },
     "/admin/ops/database": {
       "tables.users": "number",

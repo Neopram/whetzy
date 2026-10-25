@@ -607,7 +607,10 @@ async def get_revenue_churn(
         select(func.count())
         .select_from(User)
         .where(User.subscription_status == "canceled")
-        .where(User.subscription_expires_at >= cutoff),
+        # Ronda 10: sin tope, una baja programada para el mes que viene contaba
+        # ya como baja del periodo.
+        .where(User.subscription_expires_at >= cutoff)
+        .where(User.subscription_expires_at <= datetime.now(UTC)),
         segment,
     )
     cancelled = (await db.execute(cancelled_q)).scalar() or 0

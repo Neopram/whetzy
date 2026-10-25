@@ -175,11 +175,11 @@
     "growth": {
       "activity": "Actividad",
       "ttfq": "Del alta a la primera sesión",
-      "ttfqNote_one": "Todos los alumnos del segmento desde el inicio, sin filtro de periodo: {{count}} alumno; p90 necesita 10.",
-      "ttfqNote_other": "Todos los alumnos del segmento desde el inicio, sin filtro de periodo: {{count}} alumnos; p90 necesita 10.",
+      "ttfqNote_one": "Alumnos del segmento con al menos una sesión, desde el inicio, sin filtro de periodo: {{count}} alumno; p90 necesita 10.",
+      "ttfqNote_other": "Alumnos del segmento con al menos una sesión, desde el inicio, sin filtro de periodo: {{count}} alumnos; p90 necesita 10.",
       "seconds": "{{value}} s",
       "engagement": "Práctica en {{count}} días",
-      "sessions": "Sesiones de quiz",
+      "sessions": "Sesiones (incluye pruebas de nivel)",
       "responses": "Respuestas",
       "accuracy": "Acierto",
       "retentionD30": "Retención D30",
@@ -194,17 +194,17 @@
     },
     "revenue": {
       "mrr": "Ingresos recurrentes · {{month}}",
-      "source": "Fuente: {{source}} (suscripciones activas × precio de lista) · modo {{mode}} · {{status}}",
+      "source": "Fuente: {{source}} (suscripciones activas o en prueba × precio de lista, foto de hoy sin filtro de periodo) · modo {{mode}} · {{status}}",
       "subs": "Suscripciones activas (con prueba)",
       "byTier": "Por plan",
       "conversions": "Conversión en {{count}} días",
       "registered": "Altas",
-      "converted": "Pasaron a pago o prueba",
+      "converted": "Altas del periodo con pago o prueba hoy",
       "conversionRate": "Conversión",
       "churn": "Bajas en {{count}} días",
       "churnRate": "Tasa de baja",
       "cancelled": "Canceladas",
-      "churnNote": "Suscripciones canceladas cuyo plan vence en el periodo, sobre (activas hoy + esas canceladas)."
+      "churnNote": "Suscripciones canceladas cuyo plan venció dentro del periodo, sobre (activas hoy + esas canceladas)."
     },
     "economy": {
       "scorecard": "Cuadro de objetivos · {{count}} días",
@@ -233,9 +233,10 @@
       "net": "Neto",
       "ratio": "Gastado / emitido",
       "inflation": "Alerta: se emite mucho más de lo que se gasta",
-      "byReason": "Por motivo",
+      "byReason": "Por motivo (gastos y caducados, en positivo)",
       "entries": "Últimos movimientos",
-      "referralsNote": "Desde el inicio, sin filtro de periodo; el K del cuadro de arriba es el del periodo."
+      "referralsNote": "Desde el inicio, sin filtro de periodo; el K del cuadro de arriba es el del periodo.",
+      "expired": "Caducados"
     },
     "cols": {
       "when": "Cuándo",
@@ -259,7 +260,7 @@
       "parity": "Paridad de idiomas",
       "parityPct": "Paridad",
       "gaps": "Skills con menos preguntas",
-      "gapsNote": "{{empty}} de {{total}} skills sin ninguna pregunta de práctica, en el idioma de la interfaz.",
+      "gapsNote": "{{empty}} de {{total}} skills sin ninguna pregunta de práctica, en el idioma de la interfaz; sin filtro de segmento ni periodo.",
       "reports": "Reportes de preguntas · {{count}} días",
       "reportsTotal_one": "{{count}} reporte en el periodo.",
       "reportsTotal_other": "{{count}} reportes en el periodo.",
@@ -269,18 +270,19 @@
     },
     "ops": {
       "health": "Salud",
-      "errors": "Errores ({{window}})",
-      "tables": "Tamaño de la base",
+      "tables": "Filas en la base",
       "sessions": "Sesiones",
       "responses": "Respuestas",
       "tutor": "Uso del tutor · {{count}} días",
       "tutorPerDay": "Explicaciones por día",
       "tutorPerUser": "Quién más usa el tutor",
       "deploy": "Despliegue",
-      "alembic": "Migración aplicada en la base"
+      "alembic": "Migración aplicada en la base",
+      "tablesNote": "Recuento de hoy, sin filtro de periodo.",
+      "errorsNote": "Los errores no se guardan en la base: se consultan en Sentry."
     },
     "security": {
-      "lockouts": "Cuentas bloqueadas",
+      "lockouts": "Correos con intentos fallidos repetidos",
       "events": "Últimos eventos de seguridad",
       "lockoutsNote": "Cuentas con 3 o más intentos fallidos en los últimos 15 minutos.",
       "eventsNote": "Los 50 últimos, de cualquier tipo (accesos, 2FA, sesiones, clawbacks)."
@@ -308,8 +310,8 @@
       },
       "tier": {
         "free": "Free",
-        "plus": "Plus",
-        "pro": "Pro",
+        "plus": "Pro",
+        "pro": "Pro Max",
         "pro_max": "Pro Max",
         "creator": "Creador",
         "unknown": "Sin plan"

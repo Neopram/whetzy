@@ -319,6 +319,7 @@ function EconomyTab({ range, segment, guard }: TabProps) {
         <Grid>
           <Stat label={t('producto:adminPanel.economy.emitted')} value={num(credits.summary.emitted)} />
           <Stat label={t('producto:adminPanel.economy.spent')} value={num(credits.summary.spent)} />
+          <Stat label={t('producto:adminPanel.economy.expired')} value={num(credits.summary.expired)} />
           <Stat label={t('producto:adminPanel.economy.net')} value={num(credits.summary.net)} />
           <Stat
             label={t('producto:adminPanel.economy.ratio')}
@@ -421,22 +422,23 @@ function OpsTab({ range, guard }: TabProps) {
   const { t } = useTranslation();
   const { num, date, label } = useFmt();
   const s = useTab(
-    () => guard(Promise.all([adminData.health(), adminData.errors(), adminData.database(), adminData.tutorUsage(range), adminData.deployInfo()])),
+    () => guard(Promise.all([adminData.health(), adminData.database(), adminData.tutorUsage(range), adminData.deployInfo()])),
     [range],
   );
   if (!s.data) return <Pending state={s} />;
-  const [health, errors, db, tutor, deploy] = s.data;
+  const [health, db, tutor, deploy] = s.data;
   const ok = health.status === 'healthy' || health.status === 'ok';
   return (
     <>
-      <Section title={t('producto:adminPanel.ops.health')} note={t('producto:adminPanel.updated', { when: date(health.timestamp) })}>
+      {/* Ronda 10: la tarjeta de errores no tenía fuente (la base no guarda
+          errores; están en Sentry) y siempre decía «sin dato». Fuera. */}
+      <Section title={t('producto:adminPanel.ops.health')} note={`${t('producto:adminPanel.updated', { when: date(health.timestamp) })} ${t('producto:adminPanel.ops.errorsNote')}`}>
         <Grid>
           <Stat label={t('admin.metrics.status')} value={label('health', health.status)} tone={ok ? 'good' : 'bad'} />
           <Stat label={t('admin.metrics.database')} value={label('db', health.database)} />
-          <Stat label={t('producto:adminPanel.ops.errors', { window: errors.window })} value={num(errors.error_count)} tone={errors.error_count === null ? undefined : errors.error_count > 0 ? 'warn' : 'good'} />
         </Grid>
       </Section>
-      <Section title={t('producto:adminPanel.ops.tables')}>
+      <Section title={t('producto:adminPanel.ops.tables')} note={t('producto:adminPanel.ops.tablesNote')}>
         <Grid>
           <Stat label={t('admin.metrics.totalUsers')} value={num(db.tables.users)} />
           <Stat label={t('producto:adminPanel.ops.sessions')} value={num(db.tables.study_sessions)} />

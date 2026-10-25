@@ -64,7 +64,7 @@ describe('Panel del dueño (47.9)', () => {
     render(<AdminScreen />);
     await screen.findAllByTestId(/^kpi-/);
     openTab('content');
-    expect(await screen.findByText('1 de 3 skills sin ninguna pregunta de práctica, en el idioma de la interfaz.')).toBeInTheDocument();
+    expect(await screen.findByText('1 de 3 skills sin ninguna pregunta de práctica, en el idioma de la interfaz; sin filtro de segmento ni periodo.')).toBeInTheDocument();
     const rows = screen.getByRole('region', { name: 'Skills con menos preguntas' }).querySelectorAll('tbody tr');
     expect(rows[0]).toHaveTextContent('Dos');
   });
@@ -143,13 +143,22 @@ describe('Panel del dueño (47.9)', () => {
     expect(view.lastElementChild).toHaveTextContent('—');
   });
 
-  it('Operación: los errores no tienen fuente en la base y dicen «sin dato», sin verde (ronda 6)', async () => {
+  it('Operación: sin tarjeta de errores (no hay fuente en la base); la nota manda a Sentry (rondas 6 y 10)', async () => {
     render(<AdminScreen />);
     await screen.findAllByTestId(/^kpi-/);
     openTab('ops');
-    const tile = (await screen.findByText(i18n.t('producto:adminPanel.ops.errors', { window: '24h' }))).parentElement!;
-    expect(tile).toHaveTextContent('sin dato');
-    expect(tile).not.toHaveAttribute('data-tone');
+    expect(await screen.findByText(new RegExp(i18n.t('producto:adminPanel.ops.errorsNote')))).toBeInTheDocument();
+    expect(screen.queryByText(/Errores \(/)).toBeNull();
+  });
+
+  it('regalar un plan: las opciones se llaman como se venden (plus = Pro, pro = Pro Max) (ronda 10)', async () => {
+    render(<AdminScreen />);
+    await screen.findAllByTestId(/^kpi-/);
+    await openUserDetail();
+    fireEvent.click(screen.getByRole('button', { name: i18n.t('admin.users.actions.grant_plan') }));
+    const select = await screen.findByLabelText(i18n.t('admin.users.tier'));
+    const options = [...select.querySelectorAll('option')].map((o) => [o.value, o.textContent]);
+    expect(options).toEqual([['plus', 'Pro'], ['pro', 'Pro Max']]);
   });
 
   it('al cambiar el periodo no se quedan las cifras del anterior mientras carga (ronda 6)', async () => {
@@ -222,8 +231,10 @@ describe('Panel del dueño (47.9)', () => {
     await screen.findAllByTestId(/^kpi-/);
     await openUserDetail();
     const detail = screen.getByRole('article');
-    expect(detail).toHaveTextContent('Plus');
-    expect(detail).toHaveTextContent('Pro');
+    // ADR-41: el código `plus` se vende como «Pro» y `pro` como «Pro Max» (ronda 10).
+    expect(detail).toHaveTextContent('Pro · ');
+    expect(detail).toHaveTextContent('Pro Max');
+    expect(detail.textContent).not.toMatch(/Plus/);
     expect(detail).toHaveTextContent('Export');
     expect(detail).toHaveTextContent('Sign-in · OK');
     expect(detail.textContent).not.toMatch(/\bplus\b|login_success|\bexport\b|success/);

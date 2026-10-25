@@ -474,3 +474,23 @@ async def test_round9_deploy_info_reports_the_applied_migration(
         )
     ).json()
     assert body["alembic_head"] == "20261022_perfil_publico"
+
+
+async def test_round10_churn_does_not_count_future_expiries(
+    client, owner2fa, user, db_session
+):
+    """Verificador §7 de 47.9, ronda 10: una baja programada (cancelada con el plan
+    vigente hasta el mes que viene) contaba ya como baja del periodo."""
+    from datetime import UTC, datetime, timedelta
+
+    user.subscription_status = "canceled"
+    user.subscription_tier = "plus"
+    user.subscription_expires_at = datetime.now(UTC) + timedelta(days=20)
+    await db_session.commit()
+    body = (
+        await client.get(
+            "/api/v1/admin/revenue/churn?window=30d&segment=all",
+            headers={"Authorization": f"Bearer {owner2fa.token}"},
+        )
+    ).json()
+    assert body["cancelled_subscriptions"] == 0

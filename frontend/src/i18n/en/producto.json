@@ -175,11 +175,11 @@
     "growth": {
       "activity": "Activity",
       "ttfq": "From sign-up to first session",
-      "ttfqNote_one": "Every learner in the segment since launch, no period filter: {{count}} learner; p90 needs 10.",
-      "ttfqNote_other": "Every learner in the segment since launch, no period filter: {{count}} learners; p90 needs 10.",
+      "ttfqNote_one": "Learners in the segment with at least one session, since launch, no period filter: {{count}} learner; p90 needs 10.",
+      "ttfqNote_other": "Learners in the segment with at least one session, since launch, no period filter: {{count}} learners; p90 needs 10.",
       "seconds": "{{value}} s",
       "engagement": "Practice over {{count}} days",
-      "sessions": "Quiz sessions",
+      "sessions": "Sessions (incl. placement tests)",
       "responses": "Answers",
       "accuracy": "Accuracy",
       "retentionD30": "D30 retention",
@@ -194,17 +194,17 @@
     },
     "revenue": {
       "mrr": "Recurring revenue · {{month}}",
-      "source": "Source: {{source}} (active subscriptions × list price) · {{mode}} mode · {{status}}",
+      "source": "Source: {{source}} (active or trial subscriptions × list price, today’s snapshot, no period filter) · {{mode}} mode · {{status}}",
       "subs": "Active subscriptions (incl. trial)",
       "byTier": "By plan",
       "conversions": "Conversion over {{count}} days",
       "registered": "Sign-ups",
-      "converted": "Moved to paid or trial",
+      "converted": "Period sign-ups paying or on trial today",
       "conversionRate": "Conversion",
       "churn": "Churn over {{count}} days",
       "churnRate": "Churn rate",
       "cancelled": "Cancelled",
-      "churnNote": "Cancelled subscriptions whose plan ends in the period, over (active today + those cancelled)."
+      "churnNote": "Cancelled subscriptions whose plan ended within the period, over (active today + those cancelled)."
     },
     "economy": {
       "scorecard": "Goal scorecard · {{count}} days",
@@ -233,9 +233,10 @@
       "net": "Net",
       "ratio": "Spent / issued",
       "inflation": "Alert: far more is issued than spent",
-      "byReason": "By reason",
+      "byReason": "By reason (spending and expiries shown positive)",
       "entries": "Latest movements",
-      "referralsNote": "Since launch, no period filter; the K in the scorecard above is the period one."
+      "referralsNote": "Since launch, no period filter; the K in the scorecard above is the period one.",
+      "expired": "Expired"
     },
     "cols": {
       "when": "When",
@@ -259,7 +260,7 @@
       "parity": "Language parity",
       "parityPct": "Parity",
       "gaps": "Skills with the fewest questions",
-      "gapsNote": "{{empty}} of {{total}} skills without a single practice question, in the interface language.",
+      "gapsNote": "{{empty}} of {{total}} skills without a single practice question, in the interface language; no segment or period filter.",
       "reports": "Question reports · {{count}} days",
       "reportsTotal_one": "{{count}} report in the period.",
       "reportsTotal_other": "{{count}} reports in the period.",
@@ -269,18 +270,19 @@
     },
     "ops": {
       "health": "Health",
-      "errors": "Errors ({{window}})",
-      "tables": "Database size",
+      "tables": "Rows in the database",
       "sessions": "Sessions",
       "responses": "Answers",
       "tutor": "Tutor usage · {{count}} days",
       "tutorPerDay": "Explanations per day",
       "tutorPerUser": "Who uses the tutor most",
       "deploy": "Deployment",
-      "alembic": "Migration applied in the database"
+      "alembic": "Migration applied in the database",
+      "tablesNote": "Today’s count, no period filter.",
+      "errorsNote": "Errors are not stored in the database: check Sentry."
     },
     "security": {
-      "lockouts": "Locked accounts",
+      "lockouts": "Emails with repeated failed attempts",
       "events": "Latest security events",
       "lockoutsNote": "Accounts with 3 or more failed attempts in the last 15 minutes.",
       "eventsNote": "The latest 50, of any kind (sign-ins, 2FA, sessions, clawbacks)."
@@ -308,8 +310,8 @@
       },
       "tier": {
         "free": "Free",
-        "plus": "Plus",
-        "pro": "Pro",
+        "plus": "Pro",
+        "pro": "Pro Max",
         "pro_max": "Pro Max",
         "creator": "Creator",
         "unknown": "No plan"

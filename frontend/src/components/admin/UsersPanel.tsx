@@ -212,8 +212,9 @@ export function UsersPanel() {
             <label className={styles.label}>
               {t('admin.users.tier')}
               <select className={styles.control} value={tier} onChange={(e) => setTier(e.target.value as 'plus' | 'pro')}>
-                <option value="plus">Plus</option>
-                <option value="pro">Pro</option>
+                {/* ADR-41: el plan `plus` se vende como «Pro» y `pro` como «Pro Max». */}
+                <option value="plus">{label('tier', 'plus')}</option>
+                <option value="pro">{label('tier', 'pro')}</option>
               </select>
             </label>
             <label className={styles.label}>
