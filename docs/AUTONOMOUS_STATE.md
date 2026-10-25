@@ -41,7 +41,7 @@
 
 | Serie | Nombre | DONE/Total | % | Abiertas |
 |---|---|---|---|---|
-| 47 | Lenguaje visual «estilo Duo» | 9/10 | 90 % | 47.8 |
+| 47 | Lenguaje visual «estilo Duo» | 10/10 | 100 % | — |
 | 43 | Flujo del alumno listo para pruebas | 7/8 | 88 % | 43.6 |
 | 42 | Ultracode: código tras la sincronización | 7/13 | 54 % | 42.1, 42.3, 42.7, 42.8, 42.10, 42.13 |
 | 41 | Documentación al día con el código | 5/6 | 83 % | 41.3 |
@@ -575,7 +575,7 @@ uno. Sin H.11 y H.SEED, nada de esta serie existe para un usuario.
 
 ### 47. Lenguaje visual «estilo Duo» (prototipo aprobado por el dueño 2026-10-25; ADR-72)
 
-> **Estado:** `ABIERTA`. **PRI:** 1. Un solo PR (#330), un commit por fila; plan en `PLAN_UI_AVANZADA.md` §8. 47.9 la pidió el dueño el 2026-10-25.
+> **Estado:** `HECHA` (10/10, 2026-10-25). **PRI:** 1. Un solo PR (#330), un commit por fila; plan en `PLAN_UI_AVANZADA.md` §8. 47.9 la pidió el dueño el 2026-10-25.
 
 | ID | PRI | Tarea | Estado | Criterio de aceptación |
 |---|---|---|---|---|
@@ -587,7 +587,7 @@ uno. Sin H.11 y H.SEED, nada de esta serie existe para un usuario.
 | 47.5 | **1** | Practicar (4 modos) y opciones con relieve | DONE — §7 CR salvo el e2e, que corrí aparte: 100/100 en `178f73e` (#330) | `practiceScreen` y e2e de quiz y duelo verdes |
 | 47.6 | **2** | Ranking (zonas, ascenso) y Yo (cartera con precios reales) | DONE — §7 CR, ronda 2 (#330): zonas, canje y `adr60` verdes | zonas, canje y `adr60` verdes |
 | 47.7 | **2** | Resto: Marketplace, Onboarding, Auth, Landing, Checkout | DONE — §7 CR (#330): las tres guardas verdes y sin diff desde `b826980` | `button.adopcion`, `landing.structure`, `publicCopy.honesty` sin tocar |
-| 47.8 | **1** | Baselines, capturas, docs y PR | PARCIAL — visual 64/64 sin `-u` y antes/después en el repo (#330); falta nivel 2 VERDE | visual 64/64 sin `-u`; antes/después; nivel 2 VERDE |
+| 47.8 | **1** | Baselines, capturas, docs y PR | DONE — nivel 2 VERDE en `653afba` (e2e 240, visual 64/64 sin `-u`); antes/después en el repo (#330) | visual 64/64 sin `-u`; antes/después; nivel 2 VERDE |
 | 47.9 | **1** | Panel del dueño: clientes tipados y contrato con el backend; Resumen, Crecimiento, Ingresos, Economía, Contenido, Operaciones, Seguridad, RGPD e Instructores con gráficos | DONE — §7 CR, ronda 13 (#330): contrato de 26 lecturas; axe y táctiles en `/admin` | 0 casillas vacías por campo ausente (test de contrato); mock del e2e con la forma real; axe y táctiles en `/admin` |
 
 ## 3. Cola HUMAN-BLOCKED

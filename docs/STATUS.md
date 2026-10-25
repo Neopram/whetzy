@@ -3017,4 +3017,7 @@ Rama `claude/youthful-allen-i8k7zb-auditoria-tracks`, desde `origin/master` (no 
 - Efectos 0–1 paran todo lo que decidía con `useReducedMotion` (`useStillMotion`, 25 ficheros); quedan fundidos.
 - Corrección: la ▲ del podio (`ce25b92`) contradecía 46.13 y se deshizo (`0a11b11`).
 - Verificado en local: vitest 219 ficheros y 1547 tests, visual 64/64 sin `-u`, e2e dirigidos 100/100 en `178f73e`.
-- Siguiente: push, nivel 2 VERDE con e2e, CI verde y el cuerpo de #330.
+- ADR-73 (por delegación): fuera el «80 % de dominio» de la Cartera; iconos propios `creditos`, `duelo`, `simulacro`,
+  `comodin`, `informe` y `ajustes` generados en Canva (tres desde una hoja de 200 px: la cuota de Canva se agotó).
+- Nivel 2 VERDE en `653afba` (e2e 240, visual 64/64) y CI de GitHub en verde: 47.8 DONE, serie 47 10/10.
+- Siguiente: lo decide el dueño al fusionar #330.
