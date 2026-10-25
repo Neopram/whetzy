@@ -79,8 +79,10 @@
   /* El color del track entra por variable desde el componente: es un dato del
      catálogo, no una decisión de esta hoja. */
   border-top: 3px solid var(--mkt-accent, var(--le-brand));
-  border-radius: 12px;
+  border-radius: var(--le-radius-card);
   background: var(--le-surface);
+  /* 47.7 (ADR-72): el canto en relieve de las tarjetas; quieta, no se pulsa entera. */
+  box-shadow: 0 var(--le-depth) 0 var(--le-border);
 }
 
 .mktCardTop {

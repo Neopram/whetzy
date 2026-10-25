@@ -94,6 +94,8 @@
 .tabActive {
   background: var(--le-brand);
   color: var(--le-text-inverse);
+  /* 47.7: canto corto y sin desplazarse (ver el comentario de .tab). */
+  box-shadow: 0 var(--le-depth-pressed) 0 color-mix(in srgb, var(--le-brand) 55%, var(--le-shadow-mix));
 }
 
 /* ===== Form ===== */
