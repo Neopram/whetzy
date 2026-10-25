@@ -927,7 +927,7 @@ async def get_economy_scorecard(
     metrics = [
         {"key": "referral_registration_pct", "value": referral_pct, "unit": "%", "status": _status("referral_registration_pct", referral_pct)},
         {"key": "k_factor", "value": k_factor, "unit": "", "status": _status("k_factor", k_factor)},
-        {"key": "fraud_pct", "value": fraud_pct, "unit": "%", "status": _status("fraud_pct", fraud_pct)},
+        {"key": "fraud_pct", "value": fraud_pct, "unit": "", "status": _status("fraud_pct", fraud_pct)},
         {"key": "sink_source_ratio", "value": sink_source, "unit": "", "status": _status("sink_source_ratio", sink_source)},
         {"key": "promo_redemption_rate", "value": promo_rate, "unit": "%", "status": _status("promo_redemption_rate", promo_rate)},
     ]
@@ -1331,20 +1331,24 @@ async def get_metrics_reports(
 
 
 @router.get("/ops/deploy-info", dependencies=[Depends(require_admin)])
-async def get_deploy_info() -> dict[str, Any]:
+async def get_deploy_info(db: AsyncSession = Depends(get_db)) -> dict[str, Any]:
     import importlib
     import os
-    import pathlib
     import sys
 
     # 47.9: lo que no se sabe va como null, no como la cadena «unknown» (el panel
     # la pintaba como fecha: «Invalid Date»).
+    # 47.9 (verificador §7, ronda 9): era el fichero que ordena último por nombre
+    # (20261022_track_blueprint), no la cabeza (20261022_perfil_publico). Ahora
+    # la revisión que la base tiene aplicada, que es lo que interesa al dueño.
+    from sqlalchemy import inspect, text
+
     alembic_head: str | None = None
-    versions_dir = pathlib.Path(__file__).resolve().parents[4] / "alembic" / "versions"
-    if versions_dir.is_dir():
-        files = sorted(versions_dir.glob("*.py"), key=lambda p: p.name, reverse=True)
-        if files:
-            alembic_head = files[0].stem
+    # Sin la tabla (base creada sin Alembic, como en los tests) no hay dato.
+    if await db.run_sync(lambda s: inspect(s.connection()).has_table("alembic_version")):
+        alembic_head = (
+            await db.execute(text("SELECT version_num FROM alembic_version"))
+        ).scalar()
 
     app_version = getattr(importlib.import_module("app"), "__version__", None)
     start_time = os.environ.get("APP_START_TIME") or None

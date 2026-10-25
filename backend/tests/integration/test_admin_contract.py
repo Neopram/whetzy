@@ -449,3 +449,28 @@ async def test_round8_top_skills_by_segment_and_promo_rate_never_over_100(
     assert promo(await get("/economy/scorecard?days=30&segment=all")) == 0.0
     assert promo(await get("/economy/scorecard?days=30&segment=es")) == 0.0
     assert promo(await get("/economy/scorecard?days=30&segment=en")) is None
+
+
+async def test_round9_deploy_info_reports_the_applied_migration(
+    client, owner2fa, db_session
+):
+    """Verificador §7 de 47.9, ronda 9: «la última migración» era el fichero que
+    ordena último por nombre (20261022_track_blueprint), no la cabeza. Ahora es
+    la revisión que la base tiene aplicada."""
+    from sqlalchemy import text
+
+    await db_session.execute(
+        text("CREATE TABLE IF NOT EXISTS alembic_version (version_num VARCHAR(64))")
+    )
+    await db_session.execute(text("DELETE FROM alembic_version"))
+    await db_session.execute(
+        text("INSERT INTO alembic_version VALUES ('20261022_perfil_publico')")
+    )
+    await db_session.commit()
+    body = (
+        await client.get(
+            "/api/v1/admin/ops/deploy-info",
+            headers={"Authorization": f"Bearer {owner2fa.token}"},
+        )
+    ).json()
+    assert body["alembic_head"] == "20261022_perfil_publico"

@@ -151,7 +151,7 @@
     "dayBars": "{{label}}: {{total}} over {{days}} days",
     "kpi": {
       "registered": "Registered",
-      "paying": "Paying",
+      "paying": "Paying or on trial",
       "mrr_usd": "MRR",
       "retention_d30": "D30 retention",
       "k_factor": "K-factor",
@@ -162,20 +162,21 @@
       "noGoal": "No goal set"
     },
     "summary": {
-      "kpis": "Business goals (M3 · M6 · M12)"
+      "kpis": "Business goals (M3 · M6 · M12)",
+      "kpisNote": "Today’s values, no period filter: D30 retention = learners 30+ days old active in the last 7; K-factor = credited referrals over all learners, since launch."
     },
     "funnel": {
       "title": "Activity funnel",
-      "retention": "Active out of all: today {{d1}} · in 7 days {{d7}}",
+      "retention": "Active out of all: last 24 h {{d1}} · 7 days {{d7}}",
       "total": "Registered",
       "active7": "Active in 7 days",
-      "active1": "Active today"
+      "active1": "Active in the last 24 h"
     },
     "growth": {
       "activity": "Activity",
       "ttfq": "From sign-up to first session",
-      "ttfqNote_one": "Every learner since launch, no period filter: {{count}} learner; p90 needs 10.",
-      "ttfqNote_other": "Every learner since launch, no period filter: {{count}} learners; p90 needs 10.",
+      "ttfqNote_one": "Every learner in the segment since launch, no period filter: {{count}} learner; p90 needs 10.",
+      "ttfqNote_other": "Every learner in the segment since launch, no period filter: {{count}} learners; p90 needs 10.",
       "seconds": "{{value}} s",
       "engagement": "Practice over {{count}} days",
       "sessions": "Quiz sessions",
@@ -187,21 +188,23 @@
       "p50": "Median (p50)",
       "p90": "p90",
       "activeRange_one": "Active in {{count}} day",
-      "activeRange_other": "Active in {{count}} days"
+      "activeRange_other": "Active in {{count}} days",
+      "activityNote": "DAU = last day, WAU = 7 days, MAU = 30 days; the chosen period is the last card.",
+      "engagementNote": "Sessions, answers, accuracy and duels are for the period. D30 retention does not depend on it: learners 30+ days old active in the last 7."
     },
     "revenue": {
       "mrr": "Recurring revenue · {{month}}",
       "source": "Source: {{source}} (active subscriptions × list price) · {{mode}} mode · {{status}}",
-      "subs": "Active subscriptions",
+      "subs": "Active subscriptions (incl. trial)",
       "byTier": "By plan",
       "conversions": "Conversion over {{count}} days",
       "registered": "Sign-ups",
-      "converted": "Went paid",
+      "converted": "Moved to paid or trial",
       "conversionRate": "Conversion",
       "churn": "Churn over {{count}} days",
       "churnRate": "Churn rate",
       "cancelled": "Cancelled",
-      "churnNote": "Cancelled in the period over (active today + cancelled in the period)."
+      "churnNote": "Cancelled subscriptions whose plan ends in the period, over (active today + those cancelled)."
     },
     "economy": {
       "scorecard": "Goal scorecard · {{count}} days",
@@ -210,11 +213,11 @@
       "goal": "M3 goal",
       "status": "Status",
       "metrics": {
-        "referral_registration_pct": "Sign-ups from referrals",
-        "k_factor": "K-factor",
-        "fraud_pct": "Fraud reviews (velocity)",
+        "referral_registration_pct": "Period referrals over period sign-ups",
+        "k_factor": "Period K (credited referrals over sign-ups)",
+        "fraud_pct": "Fraud flags per 100 referrals",
         "sink_source_ratio": "Spent / issued",
-        "promo_redemption_rate": "Promos redeemed"
+        "promo_redemption_rate": "Period codes already redeemed"
       },
       "statuses": {
         "green": "On target",
@@ -274,9 +277,7 @@
       "tutorPerDay": "Explanations per day",
       "tutorPerUser": "Who uses the tutor most",
       "deploy": "Deployment",
-      "alembic": "Latest migration in the code",
-      "version": "Version",
-      "started": "Started"
+      "alembic": "Migration applied in the database"
     },
     "security": {
       "lockouts": "Locked accounts",

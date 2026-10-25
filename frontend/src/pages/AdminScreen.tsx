@@ -161,7 +161,7 @@ function SummaryTab({ segment, guard }: TabProps) {
   const k = kpi.kpis;
   return (
     <>
-      <Section title={t('producto:adminPanel.summary.kpis')} note={t('producto:adminPanel.updated', { when: date(kpi.generated_at) })}>
+      <Section title={t('producto:adminPanel.summary.kpis')} note={`${t('producto:adminPanel.updated', { when: date(kpi.generated_at) })} ${t('producto:adminPanel.summary.kpisNote')}`}>
         <Grid>
           <KpiCard label={t('producto:adminPanel.kpi.registered')} kpi={k.registered} />
           <KpiCard label={t('producto:adminPanel.kpi.paying')} kpi={k.paying} />
@@ -200,7 +200,7 @@ function GrowthTab({ range, segment, guard }: TabProps) {
   const secs = (v: number | null) => (v === null ? t('producto:adminPanel.noData') : t('producto:adminPanel.growth.seconds', { value: num(v) }));
   return (
     <>
-      <Section title={t('producto:adminPanel.growth.activity')}>
+      <Section title={t('producto:adminPanel.growth.activity')} note={t('producto:adminPanel.growth.activityNote')}>
         <Grid>
           <Stat label={t('admin.metrics.dau')} value={num(users.dau)} />
           <Stat label={t('admin.metrics.wau')} value={num(users.wau)} />
@@ -214,7 +214,7 @@ function GrowthTab({ range, segment, guard }: TabProps) {
           <Stat label={t('producto:adminPanel.growth.p90')} value={secs(ttfq.p90)} />
         </Grid>
       </Section>
-      <Section title={t('producto:adminPanel.growth.engagement', { count: range })}>
+      <Section title={t('producto:adminPanel.growth.engagement', { count: range })} note={t('producto:adminPanel.growth.engagementNote')}>
         <Grid>
           <Stat label={t('producto:adminPanel.growth.sessions')} value={num(eng.quiz_sessions)} />
           <Stat label={t('producto:adminPanel.growth.responses')} value={num(eng.total_responses)} />
@@ -459,8 +459,6 @@ function OpsTab({ range, guard }: TabProps) {
       <Section title={t('producto:adminPanel.ops.deploy')}>
         <Grid>
           <Stat label={t('producto:adminPanel.ops.alembic')} value={deploy.alembic_head ?? t('producto:adminPanel.noData')} />
-          <Stat label={t('producto:adminPanel.ops.version')} value={deploy.app_version ?? t('producto:adminPanel.noData')} />
-          <Stat label={t('producto:adminPanel.ops.started')} value={date(deploy.app_start_time)} />
         </Grid>
       </Section>
     </>
