@@ -45,8 +45,10 @@ const ANA = {
     paddle_subscription_id: null, granted_tier: null, granted_tier_expires_at: null, certification_purchases: [],
   },
   progress: { target_track_id: null, target_certification_id: null, skills_practiced: 3, answers: 42, level: 2, current_streak: 1 },
-  security: { recent_events: [] },
-  gdpr: { pending: [] },
+  // Con un elemento cada una, para que la ficha pinte (y axe revise) esas listas
+  // y su traducción (verificador §7 de 47.9, ronda 3).
+  security: { recent_events: [{ action: 'login_failed', result: 'failed', timestamp: '2026-10-24T08:00:00Z' }] },
+  gdpr: { pending: [{ type: 'export', status: 'pending', created_at: '2026-10-22T00:00:00Z' }] },
 };
 
 for (const width of [390, 1280]) {
@@ -77,6 +79,8 @@ for (const width of [390, 1280]) {
     await page.getByRole('button', { name: /anabanana/ }).click();
     await expect(page.getByRole('heading', { name: 'Ficha de anabanana' })).toBeVisible();
     await expect(page.getByText('federica@gmail.com')).toBeVisible();
+    await expect(page.getByText(/Entrada fallida · Falló/)).toBeVisible();
+    await expect(page.getByText('Exportación')).toBeVisible();
 
     const axeFicha = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa']).analyze();
     expect(axeFicha.violations, formatViolations(axeFicha.violations)).toHaveLength(0);

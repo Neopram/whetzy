@@ -18,7 +18,8 @@ beforeEach(async () => {
   await i18n.changeLanguage('es');
   vi.stubGlobal('fetch', vi.fn(async (input: RequestInfo | URL, init?: RequestInit) => {
     const url = String(input);
-    const path = url.slice(url.indexOf('/admin/')).split('?')[0];
+    // La ficha se pide por id; en el fixture está bajo `{user_id}`, como en el contrato.
+    const path = url.slice(url.indexOf('/admin/')).split('?')[0].replace(/^\/admin\/users\/[0-9a-f-]{36}$/, '/admin/users/{user_id}');
     if (init?.method === 'POST') {
       posted.push(path);
       return new Response(JSON.stringify({ id: 'd1', status: 'cancelled' }), { status: 200, headers: { 'Content-Type': 'application/json' } });
@@ -30,6 +31,15 @@ beforeEach(async () => {
 afterEach(() => { cleanup(); vi.unstubAllGlobals(); });
 
 const openTab = (name: string) => fireEvent.click(screen.getByRole('tab', { name: i18n.t(`producto:adminPanel.tabs.${name}`) }));
+
+async function openUserDetail() {
+  openTab('users');
+  fireEvent.change(await screen.findByLabelText(i18n.t('admin.users.searchLabel')), { target: { value: 'test' } });
+  fireEvent.click(screen.getByRole('button', { name: i18n.t('admin.users.search') }));
+  fireEvent.click(await screen.findByRole('button', { name: /anabanana/ }));
+  await screen.findByRole('article');
+}
+
 
 describe('Panel del dueño (47.9)', () => {
   it('Resumen: KPI con su siguiente objetivo, «sin dato» donde no hay, y el embudo', async () => {
@@ -124,14 +134,47 @@ describe('Panel del dueño (47.9)', () => {
     expect(await screen.findByText(i18n.t('admin.errors.forbidden'))).toBeInTheDocument();
   });
 
-  it('ninguna pestaña enseña undefined, NaN ni «Invalid Date»', async () => {
+  it('ninguna pestaña enseña undefined, NaN ni «Invalid Date» (Usuarios con la ficha abierta y Registro incluidos)', async () => {
     render(<AdminScreen />);
     await screen.findAllByTestId(/^kpi-/);
-    for (const tab of ['summary', 'growth', 'revenue', 'economy', 'content', 'ops', 'security', 'gdpr']) {
+    for (const tab of ['summary', 'growth', 'revenue', 'economy', 'content', 'ops', 'security', 'gdpr', 'log']) {
       openTab(tab);
       await screen.findAllByRole('heading', { level: 2 });
       await new Promise((r) => setTimeout(r, 30));
       expect(document.body.textContent, tab).not.toMatch(/undefined|NaN|Invalid Date/);
     }
+    await openUserDetail();
+    expect(document.body.textContent, 'users').not.toMatch(/undefined|NaN|Invalid Date/);
+  });
+
+  it('Usuarios en inglés: plan, RGPD y eventos de acceso traducidos, no crudos (ronda 3 del verificador)', async () => {
+    await i18n.changeLanguage('en');
+    render(<AdminScreen />);
+    await screen.findAllByTestId(/^kpi-/);
+    await openUserDetail();
+    const detail = screen.getByRole('article');
+    expect(detail).toHaveTextContent('Plus');
+    expect(detail).toHaveTextContent('Pro');
+    expect(detail).toHaveTextContent('Export');
+    expect(detail).toHaveTextContent('Sign-in · OK');
+    expect(detail.textContent).not.toMatch(/\bplus\b|login_success|\bexport\b|success/);
+  });
+
+  it('una fecha ilegible del backend sale «—» en Registro y en la ficha, nunca «Invalid Date»', async () => {
+    const ok = globalThis.fetch;
+    vi.stubGlobal('fetch', vi.fn(async (input: RequestInfo | URL, init?: RequestInit) => {
+      const res = await ok(input, init);
+      const url = String(input);
+      if (!url.includes('/admin/action-log') && !/\/admin\/users\/[0-9a-f-]{36}$/.test(url)) return res;
+      const body = JSON.parse(JSON.stringify(await res.json()).replace(/"20\d\d-[^"]+Z"/g, '"no-es-una-fecha"'));
+      return new Response(JSON.stringify(body), { status: 200, headers: { 'Content-Type': 'application/json' } });
+    }));
+    render(<AdminScreen />);
+    await screen.findAllByTestId(/^kpi-/);
+    openTab('log');
+    await screen.findByText(/dueno/);
+    expect(document.body.textContent).not.toMatch(/Invalid Date/);
+    await openUserDetail();
+    expect(document.body.textContent).not.toMatch(/Invalid Date/);
   });
 });

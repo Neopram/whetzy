@@ -13,6 +13,11 @@ import { useAdminForbidden } from './forbidden';
 export function ActionLogPanel() {
   const { t, i18n } = useTranslation();
   const forbid = useAdminForbidden();
+  // Una fecha ilegible es «—», no «Invalid Date» (verificador §7 de 47.9, ronda 3).
+  const when = (iso: string) => {
+    const d = new Date(iso);
+    return Number.isNaN(d.getTime()) ? '—' : d.toLocaleString(i18n.language);
+  };
   const [items, setItems] = useState<AdminLogItem[] | null>(null);
   const [page, setPage] = useState(1);
   const [total, setTotal] = useState(0);
@@ -41,7 +46,7 @@ export function ActionLogPanel() {
       <ul className={styles.list} aria-label={t('admin.log.title')}>
         {items.map((it) => (
           <li key={it.id} className={`${styles.row} ${styles.static}`}>
-            <span className={styles.muted}>{new Date(it.created_at).toLocaleString(i18n.language)}</span>
+            <span className={styles.muted}>{when(it.created_at)}</span>
             <span className={styles.username}>{t(`admin.log.actions.${it.action}`, { defaultValue: it.action })}</span>
             <span>{it.actor_username ?? '—'} → {it.target_username ?? '—'}</span>
             <span className={styles.muted}>{it.reason ?? ''}</span>
