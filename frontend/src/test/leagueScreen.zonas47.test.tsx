@@ -8,7 +8,7 @@
  *   momento `league_move` suenan una vez por semana; si bajó, solo texto.
  */
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
+import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import i18n from '../i18n';
 import { LeagueScreen } from '../pages/LeagueScreen';
 import { useAppStore } from '../stores/useAppStore';
