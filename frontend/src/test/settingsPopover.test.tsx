@@ -81,6 +81,16 @@ describe('SettingsPopover', () => {
     expect(screen.getByRole('button', { name: 'ES' })).toHaveAttribute('aria-pressed', 'false');
   });
 
+  it('un clic fuera lo cierra; un clic dentro no (verificador §7 de 47.3)', () => {
+    render(<><SettingsPopover /><p>fuera</p></>);
+    open();
+    fireEvent.pointerDown(screen.getByRole('group', { name: 'Tema' }));
+    expect(screen.getByRole('group', { name: 'Tema' })).toBeInTheDocument();
+    fireEvent.pointerDown(screen.getByText('fuera'));
+    expect(screen.queryByRole('group', { name: 'Tema' })).toBeNull();
+    expect(screen.getByRole('button', { name: 'Ajustes' })).toHaveAttribute('aria-expanded', 'false');
+  });
+
   it('Escape cierra y devuelve el foco al engranaje', () => {
     render(<SettingsPopover />);
     open();

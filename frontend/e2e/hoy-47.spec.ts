@@ -1,0 +1,71 @@
+import { test, expect, type Page } from '@playwright/test';
+import AxeBuilder from '@axe-core/playwright';
+import { formatViolations, registerUser, uniqueUsername, waitForAnimations } from './helpers';
+
+/**
+ * 47.3 (criterio: «axe sin violaciones nuevas; CLS Hoy < 0,01»). El verificador
+ * §7 cazó que ningún e2e medía el CLS de Hoy (esqueletos-pantallas mide Perfil,
+ * Liga, Duelos y Cartera) ni pasaba axe con los Ajustes abiertos. Contra el
+ * backend real; cada llamada a la API llega 800 ms tarde, para que misiones,
+ * hitos de racha y bandas entren después de pintar.
+ */
+const TAGS = ['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa'];
+
+async function slowApi(page: Page) {
+  await page.route('**/api/v1/**', async (route) => {
+    if (route.request().method() === 'GET') await new Promise((r) => setTimeout(r, 800));
+    await route.continue();
+  });
+}
+
+for (const width of [390, 1280]) {
+  test(`Hoy: CLS < 0,01 con la red lenta (${width} px)`, async ({ page }) => {
+    await page.setViewportSize({ width, height: width === 390 ? 844 : 800 });
+    await registerUser(page, { username: uniqueUsername('e2e_hoy47_'), displayName: 'Hoy' });
+    await expect(page.getByTestId('home-active-track')).toBeVisible({ timeout: 15_000 });
+    await page.addInitScript(() => {
+      const w = window as unknown as { __cls: number; __clsSources: string[] };
+      w.__cls = 0;
+      w.__clsSources = [];
+      type Shift = { value: number; hadRecentInput: boolean; sources?: { node?: Node; previousRect: DOMRectReadOnly; currentRect: DOMRectReadOnly }[] };
+      new PerformanceObserver((list) => {
+        for (const e of list.getEntries() as unknown as Shift[]) {
+          if (e.hadRecentInput) continue;
+          w.__cls += e.value;
+          for (const src of e.sources ?? []) {
+            const el = src.node as Element | undefined;
+            w.__clsSources.push(`${e.value.toFixed(4)} ${el?.getAttribute?.('class') ?? el?.nodeName ?? '?'}: y ${Math.round(src.previousRect.y)}→${Math.round(src.currentRect.y)}, h ${Math.round(src.previousRect.height)}→${Math.round(src.currentRect.height)}`);
+          }
+        }
+      }).observe({ type: 'layout-shift', buffered: true });
+    });
+    await slowApi(page);
+    await page.reload();
+    await expect(page.getByTestId('home-active-track')).toBeVisible({ timeout: 20_000 });
+    await expect(page.getByTestId('missions-count')).toBeVisible({ timeout: 20_000 });
+    await expect(page.locator('[aria-busy="true"]:visible')).toHaveCount(0, { timeout: 20_000 });
+    await page.waitForLoadState('networkidle', { timeout: 15_000 }).catch(() => {});
+    await page.waitForTimeout(800);
+    const cls = await page.evaluate(() => (window as unknown as { __cls: number }).__cls);
+    const sources = await page.evaluate(() => (window as unknown as { __clsSources: string[] }).__clsSources);
+    expect(cls, `desplazamientos:\n${sources.join('\n')}`).toBeLessThan(0.01);
+  });
+}
+
+for (const lang of ['es', 'en'] as const) {
+  test(`Hoy con los Ajustes abiertos: axe sin violaciones (${lang}, 390 px)`, async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    // registerUser rellena el formulario en español; el idioma va después.
+    await registerUser(page, { username: uniqueUsername(`e2e_aj47_${lang}_`), displayName: 'Ajustes' });
+    await page.evaluate((l) => {
+      const w = window as unknown as { __whetzyStore: { getState: () => { user: object }; setState: (s: object) => void } };
+      w.__whetzyStore.setState({ user: { ...w.__whetzyStore.getState().user, language: l } });
+    }, lang);
+    const name = lang === 'es' ? 'Ajustes' : 'Settings';
+    await page.getByRole('button', { name }).click();
+    await expect(page.getByRole('region', { name })).toBeVisible();
+    await waitForAnimations(page);
+    const r = await new AxeBuilder({ page }).withTags(TAGS).analyze();
+    expect(r.violations, formatViolations(r.violations)).toHaveLength(0);
+  });
+}
