@@ -265,7 +265,7 @@ function RevenueTab({ range, segment, guard }: TabProps) {
           <Stat label={t('producto:adminPanel.revenue.conversionRate')} value={frac(conv.conversion_rate)} />
         </Grid>
       </Section>
-      <Section title={t('producto:adminPanel.revenue.churn', { count: range })}>
+      <Section title={t('producto:adminPanel.revenue.churn', { count: range })} note={t('producto:adminPanel.revenue.churnNote')}>
         <Grid>
           <Stat label={t('producto:adminPanel.revenue.churnRate')} value={frac(churn.churn_rate)} tone={churn.churn_rate !== null && churn.churn_rate > 0.1 ? 'bad' : undefined} />
           <Stat label={t('producto:adminPanel.revenue.cancelled')} value={num(churn.cancelled_subscriptions)} />
@@ -307,7 +307,7 @@ function EconomyTab({ range, segment, guard }: TabProps) {
           }))}
         />
       </Section>
-      <Section title={t('producto:adminPanel.economy.referrals')}>
+      <Section title={t('producto:adminPanel.economy.referrals')} note={t('producto:adminPanel.economy.referralsNote')}>
         <Grid>
           <Stat label={t('admin.metrics.kFactor')} value={num(kf.k_factor)} />
           <Stat label={t('producto:adminPanel.economy.credited')} value={num(kf.successful_referrals)} />
@@ -395,6 +395,7 @@ function ContentTab({ range, segment, guard }: TabProps) {
           format={(v) => num(v)}
         />
         <h3 className={styles.subTitle}>{t('admin.reports.title')}</h3>
+        <p className={styles.subNote}>{t('producto:adminPanel.content.recentNote')}</p>
         <DataTable
           caption={t('admin.reports.title')}
           columns={[
@@ -475,7 +476,7 @@ function SecurityTab({ guard }: TabProps) {
   const [events, locks] = s.data;
   return (
     <>
-      <Section title={t('producto:adminPanel.security.lockouts')}>
+      <Section title={t('producto:adminPanel.security.lockouts')} note={t('producto:adminPanel.security.lockoutsNote')}>
         <DataTable
           caption={t('producto:adminPanel.security.lockouts')}
           columns={[
@@ -485,7 +486,7 @@ function SecurityTab({ guard }: TabProps) {
           rows={locks.lockouts.map((l) => ({ email: l.email, n: num(l.failed_attempts) }))}
         />
       </Section>
-      <Section title={t('producto:adminPanel.security.events')}>
+      <Section title={t('producto:adminPanel.security.events')} note={t('producto:adminPanel.security.eventsNote')}>
         <DataTable
           caption={t('producto:adminPanel.security.events')}
           columns={[

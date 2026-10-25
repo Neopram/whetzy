@@ -596,7 +596,10 @@ async def get_revenue_churn(
     segment: str = Query(default="all", pattern="^(all|es|en)$"),
     db: AsyncSession = Depends(get_db),
 ) -> dict[str, Any]:
-    """Cancelled subscriptions in the window over the paying base at its start."""
+    """Cancelled subscriptions in the window over (active now + cancelled in the window).
+
+    47.9 (ronda 8): el docstring decía «la base de pago al empezar»; la cuenta
+    real es esta, y el panel la rotula así."""
     days = int(window.removesuffix("d"))
     cutoff = datetime.now(UTC) - timedelta(days=days)
 
@@ -895,18 +898,21 @@ async def get_economy_scorecard(
     sink_source = round(spent / emitted, 4) if emitted else None
 
     total_promos_q = select(func.count(PromoCode.id)).where(PromoCode.created_at >= cutoff)
-    redeemed_promos_q = select(func.count(func.distinct(PromoCodeRedemption.promo_code_id))).where(
-        PromoCodeRedemption.redeemed_at >= cutoff,
+    # Ronda 8: de los códigos creados en el periodo, cuántos se han canjeado
+    # (antes contaba canjes de códigos viejos y la tasa podía pasar del 100 %).
+    redeemed_promos_q = (
+        select(func.count(func.distinct(PromoCodeRedemption.promo_code_id)))
+        .join(PromoCode, PromoCode.id == PromoCodeRedemption.promo_code_id)
+        .where(PromoCode.created_at >= cutoff)
     )
+    # Ronda 8: con un segmento, los códigos de ese idioma (PromoCode.language);
+    # la ronda 7 decía, mal, que un código no tiene idioma y devolvía None.
+    if segment != "all":
+        total_promos_q = total_promos_q.where(PromoCode.language == segment)
+        redeemed_promos_q = redeemed_promos_q.where(PromoCode.language == segment)
     total_promos = (await db.execute(total_promos_q)).scalar() or 0
     redeemed_promos = (await db.execute(redeemed_promos_q)).scalar() or 0
-    # Un código promocional no tiene idioma: la tasa solo existe para todos los
-    # segmentos (ronda 7: antes se enseñaba la global bajo «Español»).
-    promo_rate = (
-        round(redeemed_promos / total_promos * 100, 2)
-        if total_promos and segment == "all"
-        else None
-    )
+    promo_rate = round(redeemed_promos / total_promos * 100, 2) if total_promos else None
 
     # 47.9: sin denominador el valor es None y el estado «no_data»; antes un 0
     # de fraude salía «green» y un 0 de referidos «red» sin haber nada medido.
@@ -1225,6 +1231,13 @@ async def get_metrics_engagement(
         .order_by(desc("attempts"))
         .limit(10)
     )
+    # 47.9 (verificador §7, ronda 8): la lista ignoraba el segmento.
+    if segment != "all":
+        top_skills_q = (
+            top_skills_q.join(StudySession, StudySession.id == Response.session_id)
+            .join(User, User.id == StudySession.user_id)
+            .where(User.language == segment)
+        )
     rows = (await db.execute(top_skills_q)).all()
     # 47.9: con name_en, para que el panel en inglés no enseñe el nombre en español.
     top_skills = [

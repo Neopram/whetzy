@@ -64,7 +64,7 @@ describe('Panel del dueño (47.9)', () => {
     render(<AdminScreen />);
     await screen.findAllByTestId(/^kpi-/);
     openTab('content');
-    expect(await screen.findByText('1 de 3 skills sin ninguna pregunta de práctica.')).toBeInTheDocument();
+    expect(await screen.findByText('1 de 3 skills sin ninguna pregunta de práctica, en el idioma de la interfaz.')).toBeInTheDocument();
     const rows = screen.getByRole('region', { name: 'Skills con menos preguntas' }).querySelectorAll('tbody tr');
     expect(rows[0]).toHaveTextContent('Dos');
   });
@@ -187,6 +187,20 @@ describe('Panel del dueño (47.9)', () => {
     openTab('gdpr');
     expect(await screen.findByText(i18n.t('producto:adminPanel.gdpr.exportsNote'))).toBeInTheDocument();
     expect(screen.queryByRole('region', { name: i18n.t('producto:adminPanel.gdpr.exports') })).toBeNull();
+  });
+
+  it('lo que no sigue los filtros lo dice: referidos, reportes recientes, accesos y bloqueos (ronda 8)', async () => {
+    render(<AdminScreen />);
+    await screen.findAllByTestId(/^kpi-/);
+    openTab('economy');
+    expect(await screen.findByText(i18n.t('producto:adminPanel.economy.referralsNote'))).toBeInTheDocument();
+    openTab('content');
+    expect(await screen.findByText(i18n.t('producto:adminPanel.content.recentNote'))).toBeInTheDocument();
+    openTab('security');
+    expect(await screen.findByText(i18n.t('producto:adminPanel.security.eventsNote'))).toBeInTheDocument();
+    expect(screen.getByText(i18n.t('producto:adminPanel.security.lockoutsNote'))).toBeInTheDocument();
+    openTab('revenue');
+    expect(await screen.findByText(i18n.t('producto:adminPanel.revenue.churnNote'))).toBeInTheDocument();
   });
 
   it('ninguna pestaña enseña undefined, NaN ni «Invalid Date» (Usuarios con la ficha abierta y Registro incluidos)', async () => {

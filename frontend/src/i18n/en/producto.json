@@ -155,7 +155,7 @@
       "mrr_usd": "MRR",
       "retention_d30": "D30 retention",
       "k_factor": "K-factor",
-      "referral_pct": "Sign-ups from referrals",
+      "referral_pct": "Credited referrals over all users",
       "progress": "{{name}} towards the next goal",
       "next": "Next goal: {{value}} ({{milestone}})",
       "reached": "M12 goals reached",
@@ -174,8 +174,8 @@
     "growth": {
       "activity": "Activity",
       "ttfq": "From sign-up to first session",
-      "ttfqNote_one": "From {{count}} learner; p90 needs 10.",
-      "ttfqNote_other": "From {{count}} learners; p90 needs 10.",
+      "ttfqNote_one": "Every learner since launch, no period filter: {{count}} learner; p90 needs 10.",
+      "ttfqNote_other": "Every learner since launch, no period filter: {{count}} learners; p90 needs 10.",
       "seconds": "{{value}} s",
       "engagement": "Practice over {{count}} days",
       "sessions": "Quiz sessions",
@@ -191,7 +191,7 @@
     },
     "revenue": {
       "mrr": "Recurring revenue · {{month}}",
-      "source": "Source: {{source}} · {{mode}} mode · {{status}}",
+      "source": "Source: {{source}} (active subscriptions × list price) · {{mode}} mode · {{status}}",
       "subs": "Active subscriptions",
       "byTier": "By plan",
       "conversions": "Conversion over {{count}} days",
@@ -200,7 +200,8 @@
       "conversionRate": "Conversion",
       "churn": "Churn over {{count}} days",
       "churnRate": "Churn rate",
-      "cancelled": "Cancelled"
+      "cancelled": "Cancelled",
+      "churnNote": "Cancelled in the period over (active today + cancelled in the period)."
     },
     "economy": {
       "scorecard": "Goal scorecard · {{count}} days",
@@ -230,7 +231,8 @@
       "ratio": "Spent / issued",
       "inflation": "Alert: far more is issued than spent",
       "byReason": "By reason",
-      "entries": "Latest movements"
+      "entries": "Latest movements",
+      "referralsNote": "Since launch, no period filter; the K in the scorecard above is the period one."
     },
     "cols": {
       "when": "When",
@@ -254,12 +256,13 @@
       "parity": "Language parity",
       "parityPct": "Parity",
       "gaps": "Skills with the fewest questions",
-      "gapsNote": "{{empty}} of {{total}} skills have no practice question at all.",
+      "gapsNote": "{{empty}} of {{total}} skills without a single practice question, in the interface language.",
       "reports": "Question reports · {{count}} days",
       "reportsTotal_one": "{{count}} report in the period.",
       "reportsTotal_other": "{{count}} reports in the period.",
       "byReason": "Reports by reason",
-      "parityNote": "The whole question bank: it does not depend on segment or period."
+      "parityNote": "The whole question bank: it does not depend on segment or period.",
+      "recentNote": "The latest 50, from any period and segment."
     },
     "ops": {
       "health": "Health",
@@ -271,13 +274,15 @@
       "tutorPerDay": "Explanations per day",
       "tutorPerUser": "Who uses the tutor most",
       "deploy": "Deployment",
-      "alembic": "Migration",
+      "alembic": "Latest migration in the code",
       "version": "Version",
       "started": "Started"
     },
     "security": {
       "lockouts": "Locked accounts",
-      "events": "Latest sign-ins"
+      "events": "Latest security events",
+      "lockoutsNote": "Accounts with 3 or more failed attempts in the last 15 minutes.",
+      "eventsNote": "The latest 50, of any kind (sign-ins, 2FA, sessions, clawbacks)."
     },
     "gdpr": {
       "deletions": "Pending deletions",

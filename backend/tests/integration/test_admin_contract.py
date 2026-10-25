@@ -376,7 +376,76 @@ async def test_round7_windows_and_segments_mean_what_they_say(
     assert todos["k_factor"] is not None
     ingles = card(await get("/economy/scorecard?days=30&segment=en"))
     assert ingles["fraud_pct"] is None  # ningún referidor en inglés: no hay dato
-    assert ingles["promo_redemption_rate"] is None  # un código no tiene idioma
+    assert ingles["promo_redemption_rate"] is None  # ningún código en inglés
 
     credits = await get("/economy/credits?days=30&segment=all&limit=20")
     assert credits["entries"] == []  # el único movimiento es de hace 40 días
+
+
+async def test_round8_top_skills_by_segment_and_promo_rate_never_over_100(
+    client, owner2fa, user, content_seed, db_session
+):
+    """Verificador §7 de 47.9, ronda 8: las skills más practicadas ignoraban el
+    segmento, y la tasa de promos contaba canjes de códigos viejos sobre los
+    creados en el periodo (podía pasar del 100 %)."""
+    from datetime import UTC, datetime, timedelta
+
+    from app.models.economy import CreditLedger, PromoCode, PromoCodeRedemption
+    from app.models.session import Response, StudySession
+
+    now = datetime.now(UTC)
+    session = StudySession(
+        user_id=user.id, mode="study", started_at=now
+    )  # alumno en español
+    viejo = PromoCode(
+        code="VIEJO1",
+        code_type="campaign",
+        credits=10,
+        created_by="test",
+        language="es",
+        created_at=now - timedelta(days=60),
+    )
+    nuevo = PromoCode(
+        code="NUEVO1",
+        code_type="campaign",
+        credits=10,
+        created_by="test",
+        language="es",
+    )
+    lote = CreditLedger(
+        user_id=user.id, amount=10, reason="promo_code", idempotency_key="t:promo"
+    )
+    db_session.add_all([session, viejo, nuevo, lote])
+    await db_session.flush()
+    db_session.add_all(
+        [
+            Response(
+                session_id=session.id,
+                question_id=content_seed["question_id"],
+                correct=True,
+                grade=3,
+                response_time_ms=3000,
+            ),
+            PromoCodeRedemption(
+                user_id=user.id, promo_code_id=viejo.id, credit_ledger_id=lote.id
+            ),
+        ]
+    )
+    await db_session.commit()
+    h = {"Authorization": f"Bearer {owner2fa.token}"}
+
+    async def get(url: str) -> Any:
+        return (await client.get(f"/api/v1/admin{url}", headers=h)).json()
+
+    assert (await get("/metrics/engagement?range_days=30&segment=es"))["top_skills"]
+    assert (await get("/metrics/engagement?range_days=30&segment=en"))[
+        "top_skills"
+    ] == []
+
+    def promo(body: Any) -> Any:
+        return {m["key"]: m["value"] for m in body["metrics"]}["promo_redemption_rate"]
+
+    # Un código creado en el periodo y sin canjear; el canjeado es de hace 60 días.
+    assert promo(await get("/economy/scorecard?days=30&segment=all")) == 0.0
+    assert promo(await get("/economy/scorecard?days=30&segment=es")) == 0.0
+    assert promo(await get("/economy/scorecard?days=30&segment=en")) is None
