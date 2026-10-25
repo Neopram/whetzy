@@ -53,6 +53,11 @@ for (const width of [390, 1280]) {
     const cls = await page.evaluate(() => (window as unknown as { __cls: number }).__cls);
     const sources = await page.evaluate(() => (window as unknown as { __clsSources: string[] }).__clsSources);
     expect(cls, `desplazamientos:\n${sources.join('\n')}`).toBeLessThan(0.01);
+    // Y axe sobre esta misma Hoy, con la barra de bandas pintada (verificador §7
+    // de 47.3, tercera ronda: los tests de axe de abajo usan un alumno sin skills).
+    await waitForAnimations(page);
+    const r = await new AxeBuilder({ page }).withTags(TAGS).analyze();
+    expect(r.violations, formatViolations(r.violations)).toHaveLength(0);
   });
 }
 
