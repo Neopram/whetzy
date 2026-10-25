@@ -41,7 +41,7 @@
 
 | Serie | Nombre | DONE/Total | % | Abiertas |
 |---|---|---|---|---|
-| 47 | Lenguaje visual «estilo Duo» | 10/10 | 100 % | — |
+| 47 | Lenguaje visual «estilo Duo» | 11/11 | 100 % | — |
 | 43 | Flujo del alumno listo para pruebas | 7/8 | 88 % | 43.6 |
 | 42 | Ultracode: código tras la sincronización | 7/13 | 54 % | 42.1, 42.3, 42.7, 42.8, 42.10, 42.13 |
 | 41 | Documentación al día con el código | 5/6 | 83 % | 41.3 |
@@ -575,7 +575,7 @@ uno. Sin H.11 y H.SEED, nada de esta serie existe para un usuario.
 
 ### 47. Lenguaje visual «estilo Duo» (prototipo aprobado por el dueño 2026-10-25; ADR-72)
 
-> **Estado:** `HECHA` (10/10, 2026-10-25). **PRI:** 1. Un solo PR (#330), un commit por fila; plan en `PLAN_UI_AVANZADA.md` §8. 47.9 la pidió el dueño el 2026-10-25.
+> **Estado:** `HECHA` (11/11, 2026-10-26). **PRI:** 1. Un solo PR (#330), un commit por fila; plan en `PLAN_UI_AVANZADA.md` §8. 47.9 la pidió el dueño el 2026-10-25; 47.10 (PR #334) la pidió el 2026-10-26 tras ver «Tu territorio».
 
 | ID | PRI | Tarea | Estado | Criterio de aceptación |
 |---|---|---|---|---|
@@ -589,6 +589,7 @@ uno. Sin H.11 y H.SEED, nada de esta serie existe para un usuario.
 | 47.7 | **2** | Resto: Marketplace, Onboarding, Auth, Landing, Checkout | DONE — §7 CR (#330): las tres guardas verdes y sin diff desde `b826980` | `button.adopcion`, `landing.structure`, `publicCopy.honesty` sin tocar |
 | 47.8 | **1** | Baselines, capturas, docs y PR | DONE — nivel 2 VERDE en `653afba` (e2e 240, visual 64/64 sin `-u`); antes/después en el repo (#330) | visual 64/64 sin `-u`; antes/después; nivel 2 VERDE |
 | 47.9 | **1** | Panel del dueño: clientes tipados y contrato con el backend; Resumen, Crecimiento, Ingresos, Economía, Contenido, Operaciones, Seguridad, RGPD e Instructores con gráficos | DONE — §7 CR, ronda 13 (#330): contrato de 26 lecturas; axe y táctiles en `/admin` | 0 casillas vacías por campo ausente (test de contrato); mock del e2e con la forma real; axe y táctiles en `/admin` |
+| 47.10 | **1** | Hoy por dominios: resumen por dominio (certificación) o módulo (aprendizaje) en lugar de «Tu territorio»; «Practicar» acota el quiz por `module_id`/`domain_id` (uno como mucho; persiste en `StudySession`, migración `20261026_quiz_scope`) | DONE — §7 CONFIRMADA, ronda 3 (#334, `1adde3fe`; rondas 1–2 REFUTADAS y corregidas: repasos y primera respuesta fuera del alcance): quiz 100/100, mutación 2 rojos, sonda 5/5; vitest 1565; `check_docs` PASSED. `force_question_id` (solo dev) ignora el alcance | `homeGroupSummary` 6/6; dos alcances → 422; el alcance manda en repasos y tras la primera respuesta; `home.territory` fuera de ES/EN; antes/después en `ui-snapshots/hoy-por-dominios` |
 
 ## 3. Cola HUMAN-BLOCKED
 
