@@ -388,7 +388,7 @@ uno. Sin H.11 y H.SEED, nada de esta serie existe para un usuario.
 | 34.6 | **2** | **Progreso y social**: Profile, Stats, League, Duel, Readiness, MockExam,… | **DONE** | 2026-10-25 verificador (2.ª vuelta) en `5fc199b`: vitest 1368/1368, guarda `examenes.cifrasReales` muerde, 30·40 y 50·75·70 de la fuente. 1.ª: cifras por defecto del store. Límites: Liga con cuentas e2e; Certificado y Perfil público solo «no existe» → §T |
 | 34.7 | **2** | **Resto**: Admin, Instructor, Marketplace, Legal, Evidence, DeleteAccount | **DONE** | 2026-10-25 verificador (2.ª vuelta) en `21fce53`: admin.spec 3/3, owner-only 3/3, i18n 1407=1407, 35 rutas · 12.037 = base, guarda `marketplace.resumen` muerde. 1.ª: procedencia de la cifra (`6136cf5`) → §T |
 | 34.8 | **2** | Regresión visual: Playwright con capturas por ruta (ES/EN × móvil/… | **DONE** | 2026-10-24 verificador (2.ª vuelta): `e2e/axe-rutas.spec.ts` 50 casos, ES/EN × oscuro/claro; huecos: `/admin` del dueño, Quiz solo es/oscuro. Visual: 20/64 baselines no casan aquí, igual en la base → §T |
-| 34.9 | **2** | Verificación y re-puntuación: verificador adversario (protocolo §7… | **PARCIAL** | 2026-10-25: verificadores CONFIRMADOS en 34.2, 34.3, 34.6, 34.7 y 34.8; teardown §15 fechado. Falta el verificador de esta fila; 34.4 es del dueño → §I |
+| 34.9 | **2** | Verificación y re-puntuación: verificador adversario (protocolo §7… | **PARCIAL** | 2026-10-25: verificadores CONFIRMADOS en 34.2, 34.3, 34.6, 34.7 y 34.8; teardown §15 fechado. Su criterio cubre 34.0–34.8: espera a 34.4 (dueño) → §I |
 
 ### 35. Lo que el mercado enseña: competencia verificada → producto (abierta 2026-09-24, a petición del dueño)
 
@@ -579,7 +579,7 @@ uno. Sin H.11 y H.SEED, nada de esta serie existe para un usuario.
 
 | ID | PRI | Tarea | Estado | Criterio de aceptación |
 |---|---|---|---|---|
-| 47.0 | **0** | Dieta (46 → archivo), ADR-72, GUIA.md, 34.9, #327–#329 cerrados | TODO | `check_docs` verde; `series 47` = 9 filas |
+| 47.0 | **0** | Dieta (46 → archivo), ADR-72, GUIA.md, #327–#329 cerrados | TODO | `check_docs` verde; `series 47` = 9 filas |
 | 47.1 | **1** | Tokens de relieve, `Button`, `Pressable`, `BandBar`, `SkillNode`, `/_ui` | TODO | `tokens.duo`, `button.duo`, `uiKit` verdes; 0 `shadow-btn`; touchTargets 3/3 |
 | 47.2 | **1** | Bus: `fxLevel` 0–4, canvas, `purchase`/`unlock`/`league_move`, `tap` | TODO | contrato fx ↔ `client_events.py` verde; sin `fx_emitted` de nivel 0 |
 | 47.3 | **1** | Hoy y TopBar: ajustes, bandas, misiones, hitos de racha | TODO | tests nuevos verdes; axe sin violaciones nuevas; CLS Hoy < 0,01 |
