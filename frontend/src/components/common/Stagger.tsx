@@ -1,6 +1,7 @@
 import { Children, type ReactNode } from 'react';
-import { motion, useReducedMotion, type HTMLMotionProps, type Variants } from 'framer-motion';
+import { motion, type HTMLMotionProps, type Variants } from 'framer-motion';
 import { DUR } from '../../lib/motion';
+import { useStillMotion } from '../../lib/useStillMotion';
 
 /**
  * Listas que entran escalonadas (46.15 D; plan §7.5). Un solo patrón para
@@ -27,7 +28,7 @@ type ItemTag = 'li' | 'div';
 export function StaggerList({
   as = 'ul', children, ...rest
 }: { as?: ListTag; children: ReactNode } & Omit<HTMLMotionProps<'ul'>, 'variants' | 'initial' | 'animate' | 'children'>) {
-  const reduce = useReducedMotion();
+  const reduce = useStillMotion();
   const Tag = motion[as] as typeof motion.ul;
   return (
     <Tag

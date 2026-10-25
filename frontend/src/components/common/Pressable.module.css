@@ -16,3 +16,8 @@
 .pressable:disabled {
   transform: none;
 }
+
+/* 47.5: con efectos 0 («apaga el movimiento») el hundido es instantáneo. */
+:global(:root[data-fx="0"]) .pressable {
+  transition: none;
+}

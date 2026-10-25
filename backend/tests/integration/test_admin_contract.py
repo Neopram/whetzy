@@ -376,7 +376,190 @@ async def test_round7_windows_and_segments_mean_what_they_say(
     assert todos["k_factor"] is not None
     ingles = card(await get("/economy/scorecard?days=30&segment=en"))
     assert ingles["fraud_pct"] is None  # ningún referidor en inglés: no hay dato
-    assert ingles["promo_redemption_rate"] is None  # un código no tiene idioma
+    assert ingles["promo_redemption_rate"] is None  # ningún código en inglés
 
     credits = await get("/economy/credits?days=30&segment=all&limit=20")
     assert credits["entries"] == []  # el único movimiento es de hace 40 días
+
+
+async def test_round8_top_skills_by_segment_and_promo_rate_never_over_100(
+    client, owner2fa, user, content_seed, db_session
+):
+    """Verificador §7 de 47.9, ronda 8: las skills más practicadas ignoraban el
+    segmento, y la tasa de promos contaba canjes de códigos viejos sobre los
+    creados en el periodo (podía pasar del 100 %)."""
+    from datetime import UTC, datetime, timedelta
+
+    from app.models.economy import CreditLedger, PromoCode, PromoCodeRedemption
+    from app.models.session import Response, StudySession
+
+    now = datetime.now(UTC)
+    session = StudySession(
+        user_id=user.id, mode="study", started_at=now
+    )  # alumno en español
+    viejo = PromoCode(
+        code="VIEJO1",
+        code_type="campaign",
+        credits=10,
+        created_by="test",
+        language="es",
+        created_at=now - timedelta(days=60),
+    )
+    nuevo = PromoCode(
+        code="NUEVO1",
+        code_type="campaign",
+        credits=10,
+        created_by="test",
+        language="es",
+    )
+    lote = CreditLedger(
+        user_id=user.id, amount=10, reason="promo_code", idempotency_key="t:promo"
+    )
+    db_session.add_all([session, viejo, nuevo, lote])
+    await db_session.flush()
+    db_session.add_all(
+        [
+            Response(
+                session_id=session.id,
+                question_id=content_seed["question_id"],
+                correct=True,
+                grade=3,
+                response_time_ms=3000,
+            ),
+            PromoCodeRedemption(
+                user_id=user.id, promo_code_id=viejo.id, credit_ledger_id=lote.id
+            ),
+        ]
+    )
+    await db_session.commit()
+    h = {"Authorization": f"Bearer {owner2fa.token}"}
+
+    async def get(url: str) -> Any:
+        return (await client.get(f"/api/v1/admin{url}", headers=h)).json()
+
+    assert (await get("/metrics/engagement?range_days=30&segment=es"))["top_skills"]
+    assert (await get("/metrics/engagement?range_days=30&segment=en"))[
+        "top_skills"
+    ] == []
+
+    def promo(body: Any) -> Any:
+        return {m["key"]: m["value"] for m in body["metrics"]}["promo_redemption_rate"]
+
+    # Un código creado en el periodo y sin canjear; el canjeado es de hace 60 días.
+    assert promo(await get("/economy/scorecard?days=30&segment=all")) == 0.0
+    assert promo(await get("/economy/scorecard?days=30&segment=es")) == 0.0
+    assert promo(await get("/economy/scorecard?days=30&segment=en")) is None
+
+
+async def test_round9_deploy_info_reports_the_applied_migration(
+    client, owner2fa, db_session
+):
+    """Verificador §7 de 47.9, ronda 9: «la última migración» era el fichero que
+    ordena último por nombre (20261022_track_blueprint), no la cabeza. Ahora es
+    la revisión que la base tiene aplicada."""
+    from sqlalchemy import text
+
+    await db_session.execute(
+        text("CREATE TABLE IF NOT EXISTS alembic_version (version_num VARCHAR(64))")
+    )
+    await db_session.execute(text("DELETE FROM alembic_version"))
+    await db_session.execute(
+        text("INSERT INTO alembic_version VALUES ('20261022_perfil_publico')")
+    )
+    await db_session.commit()
+    body = (
+        await client.get(
+            "/api/v1/admin/ops/deploy-info",
+            headers={"Authorization": f"Bearer {owner2fa.token}"},
+        )
+    ).json()
+    assert body["alembic_head"] == "20261022_perfil_publico"
+
+
+async def test_round10_churn_does_not_count_future_expiries(
+    client, owner2fa, user, db_session
+):
+    """Verificador §7 de 47.9, ronda 10: una baja programada (cancelada con el plan
+    vigente hasta el mes que viene) contaba ya como baja del periodo."""
+    from datetime import UTC, datetime, timedelta
+
+    user.subscription_status = "canceled"
+    user.subscription_tier = "plus"
+    user.subscription_expires_at = datetime.now(UTC) + timedelta(days=20)
+    await db_session.commit()
+    body = (
+        await client.get(
+            "/api/v1/admin/revenue/churn?window=30d&segment=all",
+            headers={"Authorization": f"Bearer {owner2fa.token}"},
+        )
+    ).json()
+    assert body["cancelled_subscriptions"] == 0
+
+
+async def test_round11_spent_is_learner_spending_only(
+    client, owner2fa, user, db_session
+):
+    """Verificador §7 de 47.9, ronda 11: «Gastados» y «Gastado / emitido» sumaban
+    toda salida menos la caducidad, así que la recuperación de un clawback y un
+    ajuste del dueño contaban como gasto del alumno. Gastar es un `spend_*`."""
+    from app.models.economy import CreditLedger
+
+    db_session.add_all(
+        [
+            CreditLedger(
+                user_id=user.id,
+                amount=amount,
+                reason=reason,
+                idempotency_key=f"t:r11:{reason}",
+            )
+            for amount, reason in [
+                (100, "streak_7"),
+                (-30, "spend_mock"),
+                (-20, "clawback"),
+                (-10, "admin_adjust"),
+                (-5, "expire"),
+            ]
+        ]
+    )
+    await db_session.commit()
+    h = {"Authorization": f"Bearer {owner2fa.token}"}
+    credits = (
+        await client.get(
+            "/api/v1/admin/economy/credits?days=30&segment=all&limit=20", headers=h
+        )
+    ).json()
+    assert (credits["summary"]["spent"], credits["summary"]["expired"]) == (30, 5)
+    assert credits["summary"]["sink_source_ratio"] == 0.3
+    card = (
+        await client.get(
+            "/api/v1/admin/economy/scorecard?days=30&segment=all", headers=h
+        )
+    ).json()
+    assert {m["key"]: m["value"] for m in card["metrics"]}["sink_source_ratio"] == 0.3
+
+
+async def test_round11_tutor_window_is_exactly_n_calendar_days(
+    client, owner2fa, user, db_session
+):
+    """Ronda 11: «en 30 días» cogía 31 fechas (de hoy − 30 a hoy, las dos
+    incluidas). Ahora son hoy y los 29 días de antes, como la gráfica pinta."""
+    from datetime import UTC, datetime, timedelta
+
+    from app.models.tutor_usage import TutorUsage
+
+    today = datetime.now(UTC).date()
+    db_session.add_all(
+        [
+            TutorUsage(user_id=user.id, day=today - timedelta(days=30), explanations=4),
+            TutorUsage(user_id=user.id, day=today - timedelta(days=29), explanations=1),
+        ]
+    )
+    await db_session.commit()
+    body = (
+        await client.get(
+            "/api/v1/admin/ops/tutor-usage?days=30",
+            headers={"Authorization": f"Bearer {owner2fa.token}"},
+        )
+    ).json()
+    assert [d["total"] for d in body["per_day"]] == [1]
+    assert body["per_user"][0]["total_explanations"] == 1

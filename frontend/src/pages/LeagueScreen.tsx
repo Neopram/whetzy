@@ -1,5 +1,5 @@
-import { Fragment, useEffect, useState } from 'react';
-import { motion, useReducedMotion } from 'framer-motion';
+import { Fragment, useEffect, useRef, useState } from 'react';
+import { motion } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
 import { Card } from '../components/common/Card';
 import { RankingTabs } from '../components/layout/RankingTabs';
@@ -9,9 +9,11 @@ import styles from './LeagueScreen.module.css';
 import { listItemVariants, listVariants } from '../lib/motion';
 import { GameIcon, type GameIconName } from '../components/common/AppIcon';
 import { Loading } from '../components/common/Loading';
+import { staggerFor } from '../components/common/Stagger';
 import { Button } from '../components/common/Button';
 import { emit as emitFx } from '../lib/feedbackFx';
 import { useAppStore } from '../stores/useAppStore';
+import { useStillMotion } from '../lib/useStillMotion';
 
 const TIER_META: Record<string, { icon: GameIconName }> = {
   bronze: { icon: 'bronce' }, silver: { icon: 'plata' }, gold: { icon: 'oro' },
@@ -20,7 +22,7 @@ const TIER_META: Record<string, { icon: GameIconName }> = {
 
 export function LeagueScreen() {
   const { t, i18n } = useTranslation();
-  const reduce = useReducedMotion();
+  const reduce = useStillMotion();
   // 404 = el servidor no tiene ligas sembradas: no hay liga, no es un fallo.
   // Antes cualquier error (red, 500) decía «la liga se activará cuando ganes
   // XP», que no era verdad en ninguno de los dos casos.
@@ -40,15 +42,21 @@ export function LeagueScreen() {
   const userId = useAppStore((s) => s.user.id);
   const movement = data?.last_week_movement;
   // 47.6 (ADR-72): haber subido de liga suena una vez por semana; bajar, no.
+  // Sin almacenamiento, el ref lo limita a una vez por montaje: el efecto se
+  // repetía con cada `data` nuevo (al cambiar la participación, verificador §7).
+  const playedFor = useRef<string | null>(null);
+  const weekStart = data?.week_start;
   useEffect(() => {
-    if (movement !== 'promoted' || !data) return;
-    const key = `whetzy_fx_league_${userId}_${data.week_start}`;
+    if (movement !== 'promoted' || !weekStart) return;
+    const key = `whetzy_fx_league_${userId}_${weekStart}`;
+    if (playedFor.current === key) return;
+    playedFor.current = key;
     try {
       if (localStorage.getItem(key)) return;
       localStorage.setItem(key, '1');
-    } catch { /* sin almacenamiento: suena igual, una vez por montaje */ }
+    } catch { /* sin almacenamiento: suena una vez por montaje */ }
     emitFx({ type: 'league_move' });
-  }, [movement, data, userId]);
+  }, [movement, weekStart, userId]);
 
   async function toggleParticipation(next: boolean) {
     setSaving(true);
@@ -89,6 +97,14 @@ export function LeagueScreen() {
     ? {}
     : { 'data-enter': 'stagger', variants: listVariants, initial: 'initial', animate: 'animate' } as const;
   const rest = data.standings.slice(3);
+  // 47.6: una liga no tiene tope de miembros; con 0,055 s fijos entre filas, la
+  // 260.ª aparecía a los 14 s. Las filas recortan el total, como el catálogo.
+  const rowsStagger = reduce
+    ? {}
+    : {
+        ...stagger,
+        variants: { ...listVariants, animate: { transition: { staggerChildren: staggerFor(rest.length), delayChildren: 0.04 } } },
+      };
 
   return (
     <div className={styles.screen}>
@@ -96,7 +112,14 @@ export function LeagueScreen() {
       <div className={styles.leagueHeader}>
         <span className={styles.leagueIcon}><GameIcon name={tier.icon} size={48} /></span>
         <h1 className={styles.leagueName}>{t('league.league')} {leagueName}</h1>
-        {data.participating && <p className={styles.leagueInfo}>{t('league.rules')}</p>}
+        {/* Las zonas las pone el servidor (0 con menos de 10 miembros): las reglas dicen esas. */}
+        {data.participating && (
+          <p className={styles.leagueInfo}>
+            {data.promotion_zone > 0
+              ? t('league.rules', { up: data.promotion_zone, down: data.demotion_zone })
+              : t('league.rulesSmall')}
+          </p>
+        )}
         <label className={styles.optToggle}>
           <input
             type="checkbox"
@@ -144,15 +167,22 @@ export function LeagueScreen() {
 
       {data.participating && <Card>
         {rest.length === 0 && top3.length <= 1 && <p className={styles.loading}>{t('league.soloWeek')}</p>}
-        <motion.div data-testid="league-rows" {...stagger}>
-        {rest.map((p) => (
+        <motion.div data-testid="league-rows" {...rowsStagger}>
+        {rest.map((p, i) => {
+          // El servidor numera a todos pero no envía a quien está bloqueado: la
+          // línea va antes de la primera fila que cruza la frontera, no en un
+          // rango exacto que puede faltar (verificador §7 de 47.6).
+          const prevRank = i === 0 ? (top3[top3.length - 1]?.rank ?? 0) : rest[i - 1].rank;
+          const upEdge = data.promotion_zone;
+          const downEdge = data.total_members - data.demotion_zone;
+          return (
           <Fragment key={p.user_id}>
           {/* 47.6: dónde acaba el ascenso y dónde empieza el descenso. El
               servidor pone las zonas a 0 por debajo de 10 miembros. */}
-          {data.promotion_zone > 0 && p.rank === data.promotion_zone + 1 && (
+          {data.promotion_zone > 0 && prevRank <= upEdge && p.rank > upEdge && (
             <p className={`${styles.zoneLine} ${styles.zoneUp}`} data-testid="zone-line-up">▲ {t('league.promotionZone')}</p>
           )}
-          {data.demotion_zone > 0 && p.rank === data.total_members - data.demotion_zone + 1 && (
+          {data.demotion_zone > 0 && prevRank <= downEdge && p.rank > downEdge && (
             <p className={`${styles.zoneLine} ${styles.zoneDown}`} data-testid="zone-line-down">▼ {t('league.demotionZone')}</p>
           )}
           <motion.div
@@ -182,7 +212,8 @@ export function LeagueScreen() {
             )}
           </motion.div>
           </Fragment>
-        ))}
+          );
+        })}
         </motion.div>
       </Card>}
     </div>

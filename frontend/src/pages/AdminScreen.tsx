@@ -161,7 +161,7 @@ function SummaryTab({ segment, guard }: TabProps) {
   const k = kpi.kpis;
   return (
     <>
-      <Section title={t('producto:adminPanel.summary.kpis')} note={t('producto:adminPanel.updated', { when: date(kpi.generated_at) })}>
+      <Section title={t('producto:adminPanel.summary.kpis')} note={`${t('producto:adminPanel.updated', { when: date(kpi.generated_at) })} ${t('producto:adminPanel.summary.kpisNote')}`}>
         <Grid>
           <KpiCard label={t('producto:adminPanel.kpi.registered')} kpi={k.registered} />
           <KpiCard label={t('producto:adminPanel.kpi.paying')} kpi={k.paying} />
@@ -200,7 +200,7 @@ function GrowthTab({ range, segment, guard }: TabProps) {
   const secs = (v: number | null) => (v === null ? t('producto:adminPanel.noData') : t('producto:adminPanel.growth.seconds', { value: num(v) }));
   return (
     <>
-      <Section title={t('producto:adminPanel.growth.activity')}>
+      <Section title={t('producto:adminPanel.growth.activity')} note={t('producto:adminPanel.growth.activityNote')}>
         <Grid>
           <Stat label={t('admin.metrics.dau')} value={num(users.dau)} />
           <Stat label={t('admin.metrics.wau')} value={num(users.wau)} />
@@ -214,7 +214,7 @@ function GrowthTab({ range, segment, guard }: TabProps) {
           <Stat label={t('producto:adminPanel.growth.p90')} value={secs(ttfq.p90)} />
         </Grid>
       </Section>
-      <Section title={t('producto:adminPanel.growth.engagement', { count: range })}>
+      <Section title={t('producto:adminPanel.growth.engagement', { count: range })} note={t('producto:adminPanel.growth.engagementNote')}>
         <Grid>
           <Stat label={t('producto:adminPanel.growth.sessions')} value={num(eng.quiz_sessions)} />
           <Stat label={t('producto:adminPanel.growth.responses')} value={num(eng.total_responses)} />
@@ -265,7 +265,7 @@ function RevenueTab({ range, segment, guard }: TabProps) {
           <Stat label={t('producto:adminPanel.revenue.conversionRate')} value={frac(conv.conversion_rate)} />
         </Grid>
       </Section>
-      <Section title={t('producto:adminPanel.revenue.churn', { count: range })}>
+      <Section title={t('producto:adminPanel.revenue.churn', { count: range })} note={t('producto:adminPanel.revenue.churnNote')}>
         <Grid>
           <Stat label={t('producto:adminPanel.revenue.churnRate')} value={frac(churn.churn_rate)} tone={churn.churn_rate !== null && churn.churn_rate > 0.1 ? 'bad' : undefined} />
           <Stat label={t('producto:adminPanel.revenue.cancelled')} value={num(churn.cancelled_subscriptions)} />
@@ -307,7 +307,11 @@ function EconomyTab({ range, segment, guard }: TabProps) {
           }))}
         />
       </Section>
-      <Section title={t('producto:adminPanel.economy.referrals')}>
+      <Section
+        title={t('producto:adminPanel.economy.referrals')}
+        note={segment === 'all' ? t('producto:adminPanel.economy.referralsNote')
+          : `${t('producto:adminPanel.economy.referralsNote')} ${t('producto:adminPanel.economy.referralsAllLanguages')}`}
+      >
         <Grid>
           <Stat label={t('admin.metrics.kFactor')} value={num(kf.k_factor)} />
           <Stat label={t('producto:adminPanel.economy.credited')} value={num(kf.successful_referrals)} />
@@ -319,6 +323,7 @@ function EconomyTab({ range, segment, guard }: TabProps) {
         <Grid>
           <Stat label={t('producto:adminPanel.economy.emitted')} value={num(credits.summary.emitted)} />
           <Stat label={t('producto:adminPanel.economy.spent')} value={num(credits.summary.spent)} />
+          <Stat label={t('producto:adminPanel.economy.expired')} value={num(credits.summary.expired)} />
           <Stat label={t('producto:adminPanel.economy.net')} value={num(credits.summary.net)} />
           <Stat
             label={t('producto:adminPanel.economy.ratio')}
@@ -330,8 +335,9 @@ function EconomyTab({ range, segment, guard }: TabProps) {
         <h3 className={styles.subTitle}>{t('producto:adminPanel.economy.byReason')}</h3>
         <BarList
           label={t('producto:adminPanel.economy.byReason')}
-          items={Object.entries(credits.summary.by_reason).map(([r, n]) => ({ key: r, label: label('creditReason', r), value: Math.abs(n) }))}
+          items={Object.entries(credits.summary.by_reason).map(([r, n]) => ({ key: r, label: label('creditReason', r), value: n }))}
           format={(v) => num(v)}
+          signed
         />
         <h3 className={styles.subTitle}>{t('producto:adminPanel.economy.entries')}</h3>
         <DataTable
@@ -395,6 +401,7 @@ function ContentTab({ range, segment, guard }: TabProps) {
           format={(v) => num(v)}
         />
         <h3 className={styles.subTitle}>{t('admin.reports.title')}</h3>
+        <p className={styles.subNote}>{t('producto:adminPanel.content.recentNote')}</p>
         <DataTable
           caption={t('admin.reports.title')}
           columns={[
@@ -420,22 +427,23 @@ function OpsTab({ range, guard }: TabProps) {
   const { t } = useTranslation();
   const { num, date, label } = useFmt();
   const s = useTab(
-    () => guard(Promise.all([adminData.health(), adminData.errors(), adminData.database(), adminData.tutorUsage(range), adminData.deployInfo()])),
+    () => guard(Promise.all([adminData.health(), adminData.database(), adminData.tutorUsage(range), adminData.deployInfo()])),
     [range],
   );
   if (!s.data) return <Pending state={s} />;
-  const [health, errors, db, tutor, deploy] = s.data;
+  const [health, db, tutor, deploy] = s.data;
   const ok = health.status === 'healthy' || health.status === 'ok';
   return (
     <>
-      <Section title={t('producto:adminPanel.ops.health')} note={t('producto:adminPanel.updated', { when: date(health.timestamp) })}>
+      {/* Ronda 10: la tarjeta de errores no tenía fuente (la base no guarda
+          errores; están en Sentry) y siempre decía «sin dato». Fuera. */}
+      <Section title={t('producto:adminPanel.ops.health')} note={`${t('producto:adminPanel.updated', { when: date(health.timestamp) })} ${t('producto:adminPanel.ops.errorsNote')}`}>
         <Grid>
           <Stat label={t('admin.metrics.status')} value={label('health', health.status)} tone={ok ? 'good' : 'bad'} />
           <Stat label={t('admin.metrics.database')} value={label('db', health.database)} />
-          <Stat label={t('producto:adminPanel.ops.errors', { window: errors.window })} value={num(errors.error_count)} tone={errors.error_count === null ? undefined : errors.error_count > 0 ? 'warn' : 'good'} />
         </Grid>
       </Section>
-      <Section title={t('producto:adminPanel.ops.tables')}>
+      <Section title={t('producto:adminPanel.ops.tables')} note={t('producto:adminPanel.ops.tablesNote')}>
         <Grid>
           <Stat label={t('admin.metrics.totalUsers')} value={num(db.tables.users)} />
           <Stat label={t('producto:adminPanel.ops.sessions')} value={num(db.tables.study_sessions)} />
@@ -443,7 +451,7 @@ function OpsTab({ range, guard }: TabProps) {
         </Grid>
       </Section>
       <Section title={t('producto:adminPanel.ops.tutor', { count: range })}>
-        <DayBars label={t('producto:adminPanel.ops.tutorPerDay')} days={tutor.per_day} />
+        <DayBars label={t('producto:adminPanel.ops.tutorPerDay')} days={tutor.per_day} windowDays={tutor.days} />
         <DataTable
           caption={t('producto:adminPanel.ops.tutorPerUser')}
           columns={[
@@ -452,14 +460,12 @@ function OpsTab({ range, guard }: TabProps) {
             { key: 'n', label: t('producto:adminPanel.cols.explanations'), numeric: true },
             { key: 'days', label: t('producto:adminPanel.cols.activeDays'), numeric: true },
           ]}
-          rows={tutor.per_user.map((u) => ({ email: u.email, tier: label('tier', u.tier ?? 'unknown'), n: num(u.total_explanations), days: num(u.active_days) }))}
+          rows={tutor.per_user.map((u) => ({ email: u.email, tier: label('tier', u.tier ?? 'free'), n: num(u.total_explanations), days: num(u.active_days) }))}
         />
       </Section>
       <Section title={t('producto:adminPanel.ops.deploy')}>
         <Grid>
           <Stat label={t('producto:adminPanel.ops.alembic')} value={deploy.alembic_head ?? t('producto:adminPanel.noData')} />
-          <Stat label={t('producto:adminPanel.ops.version')} value={deploy.app_version ?? t('producto:adminPanel.noData')} />
-          <Stat label={t('producto:adminPanel.ops.started')} value={date(deploy.app_start_time)} />
         </Grid>
       </Section>
     </>
@@ -475,7 +481,7 @@ function SecurityTab({ guard }: TabProps) {
   const [events, locks] = s.data;
   return (
     <>
-      <Section title={t('producto:adminPanel.security.lockouts')}>
+      <Section title={t('producto:adminPanel.security.lockouts')} note={t('producto:adminPanel.security.lockoutsNote')}>
         <DataTable
           caption={t('producto:adminPanel.security.lockouts')}
           columns={[
@@ -485,7 +491,7 @@ function SecurityTab({ guard }: TabProps) {
           rows={locks.lockouts.map((l) => ({ email: l.email, n: num(l.failed_attempts) }))}
         />
       </Section>
-      <Section title={t('producto:adminPanel.security.events')}>
+      <Section title={t('producto:adminPanel.security.events')} note={t('producto:adminPanel.security.eventsNote')}>
         <DataTable
           caption={t('producto:adminPanel.security.events')}
           columns={[
@@ -522,7 +528,10 @@ function GdprTab({ guard }: TabProps) {
   };
   return (
     <>
-      <Section title={t('producto:adminPanel.gdpr.deletions')}>
+      {/* 47.9 (ronda 7): la exportación es inmediata (export.py) y no deja
+          solicitudes, así que no hay tabla de exportaciones; la nota lo dice aquí
+          (ronda 11: una sección sin cuerpo estaba de más). */}
+      <Section title={t('producto:adminPanel.gdpr.deletions')} note={t('producto:adminPanel.gdpr.exportsNote')}>
         {msg && <p role={msg.ok ? 'status' : 'alert'} className={styles.msg}>{msg.text}</p>}
         {deletions.deletions.length === 0 ? <Empty /> : (
           <DataTable
@@ -540,9 +549,6 @@ function GdprTab({ guard }: TabProps) {
           />
         )}
       </Section>
-      {/* 47.9 (ronda 7): la exportación es inmediata (export.py) y no deja
-          solicitudes; una tabla de «exportaciones pendientes» saldría siempre vacía. */}
-      <Section title={t('producto:adminPanel.gdpr.exports')} note={t('producto:adminPanel.gdpr.exportsNote')}>{null}</Section>
     </>
   );
 }

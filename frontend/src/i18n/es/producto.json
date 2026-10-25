@@ -114,6 +114,8 @@
     "reviewDue_one": "{{count}} pendiente",
     "reviewDue_other": "{{count}} pendientes",
     "reviewNone": "Al día: no toca repasar nada",
+    "reviewLoading": "Cargando lo que toca repasar…",
+    "reviewUnknown": "No se pudo saber qué toca repasar",
     "duel": "Duelo",
     "duelMeta": "Reta a alguien: las mismas preguntas, pregunta a pregunta"
   },
@@ -148,37 +150,38 @@
     "empty": "Sin datos todavía.",
     "updated": "Actualizado: {{when}}",
     "barsNote": "Cada barra está a escala de la mayor.",
-    "dayBars": "{{label}}: {{total}} en {{days}} días",
+    "dayBars": "{{label}}: {{total}} en {{days}} días ({{active}} con uso)",
     "kpi": {
       "registered": "Registrados",
-      "paying": "De pago",
+      "paying": "De pago o en prueba",
       "mrr_usd": "MRR",
       "retention_d30": "Retención D30",
       "k_factor": "K-factor",
-      "referral_pct": "Altas por referido",
+      "referral_pct": "Referidos abonados sobre el total",
       "progress": "{{name}} hacia el siguiente objetivo",
       "next": "Siguiente objetivo: {{value}} ({{milestone}})",
       "reached": "Objetivos de M12 alcanzados",
       "noGoal": "Sin objetivo fijado"
     },
     "summary": {
-      "kpis": "Objetivos del negocio (M3 · M6 · M12)"
+      "kpis": "Objetivos del negocio (M3 · M6 · M12)",
+      "kpisNote": "Valores de hoy, sin filtro de periodo: retención D30 = alumnos con 30 días o más activos en los últimos 7; K-factor = referidos abonados sobre todos los alumnos, desde el inicio."
     },
     "funnel": {
       "title": "Embudo de actividad",
-      "retention": "Activos sobre el total: hoy {{d1}} · en 7 días {{d7}}",
+      "retention": "Activos sobre el total: últimas 24 h {{d1}} · 7 días {{d7}}",
       "total": "Registrados",
       "active7": "Activos en 7 días",
-      "active1": "Activos hoy"
+      "active1": "Activos en las últimas 24 h"
     },
     "growth": {
       "activity": "Actividad",
       "ttfq": "Del alta a la primera sesión",
-      "ttfqNote_one": "Con {{count}} alumno; p90 necesita 10.",
-      "ttfqNote_other": "Con {{count}} alumnos; p90 necesita 10.",
+      "ttfqNote_one": "Alumnos del segmento con al menos una sesión, desde el inicio, sin filtro de periodo: {{count}} alumno; p90 necesita 10.",
+      "ttfqNote_other": "Alumnos del segmento con al menos una sesión, desde el inicio, sin filtro de periodo: {{count}} alumnos; p90 necesita 10.",
       "seconds": "{{value}} s",
       "engagement": "Práctica en {{count}} días",
-      "sessions": "Sesiones de quiz",
+      "sessions": "Sesiones (incluye pruebas de nivel)",
       "responses": "Respuestas",
       "accuracy": "Acierto",
       "retentionD30": "Retención D30",
@@ -187,20 +190,23 @@
       "p50": "Mediana (p50)",
       "p90": "p90",
       "activeRange_one": "Activos en {{count}} día",
-      "activeRange_other": "Activos en {{count}} días"
+      "activeRange_other": "Activos en {{count}} días",
+      "activityNote": "DAU = último día, WAU = 7 días, MAU = 30 días; el periodo elegido, en la última tarjeta.",
+      "engagementNote": "Sesiones, respuestas, acierto y duelos, del periodo. Retención D30 no depende del periodo: alumnos con 30 días o más activos en los últimos 7."
     },
     "revenue": {
       "mrr": "Ingresos recurrentes · {{month}}",
-      "source": "Fuente: {{source}} · modo {{mode}} · {{status}}",
-      "subs": "Suscripciones activas",
+      "source": "Fuente: {{source}} (suscripciones activas o en prueba × precio de lista, foto de hoy sin filtro de periodo) · modo {{mode}} · {{status}}",
+      "subs": "Suscripciones activas (con prueba)",
       "byTier": "Por plan",
       "conversions": "Conversión en {{count}} días",
       "registered": "Altas",
-      "converted": "Pasaron a pago",
+      "converted": "Altas del periodo con pago o prueba hoy",
       "conversionRate": "Conversión",
       "churn": "Bajas en {{count}} días",
       "churnRate": "Tasa de baja",
-      "cancelled": "Canceladas"
+      "cancelled": "Canceladas",
+      "churnNote": "Suscripciones canceladas cuyo plan venció dentro del periodo, sobre (activas hoy + esas canceladas)."
     },
     "economy": {
       "scorecard": "Cuadro de objetivos · {{count}} días",
@@ -209,11 +215,11 @@
       "goal": "Objetivo M3",
       "status": "Estado",
       "metrics": {
-        "referral_registration_pct": "Altas por referido",
-        "k_factor": "K-factor",
-        "fraud_pct": "Revisiones antifraude (velocidad)",
+        "referral_registration_pct": "Referidos del periodo sobre altas del periodo",
+        "k_factor": "K del periodo (referidos abonados sobre altas)",
+        "fraud_pct": "Banderas antifraude por cada 100 referidos",
         "sink_source_ratio": "Gastado / emitido",
-        "promo_redemption_rate": "Promos canjeadas"
+        "promo_redemption_rate": "Códigos del periodo ya canjeados"
       },
       "statuses": {
         "green": "En objetivo",
@@ -225,12 +231,15 @@
       "credited": "Referidos acreditados",
       "credits": "Créditos en {{count}} días",
       "emitted": "Emitidos",
-      "spent": "Gastados",
-      "net": "Neto",
+      "spent": "Gastados por los alumnos",
+      "net": "Neto (emitidos − gastados − caducados)",
       "ratio": "Gastado / emitido",
       "inflation": "Alerta: se emite mucho más de lo que se gasta",
-      "byReason": "Por motivo",
-      "entries": "Últimos movimientos"
+      "byReason": "Por motivo (+ entra, − sale)",
+      "entries": "Últimos movimientos",
+      "referralsNote": "Desde el inicio, sin filtro de periodo; el K del cuadro de arriba es el del periodo.",
+      "referralsAllLanguages": "La lista de referidos es de todos los idiomas: no sigue el segmento.",
+      "expired": "Caducados"
     },
     "cols": {
       "when": "Cuándo",
@@ -254,34 +263,35 @@
       "parity": "Paridad de idiomas",
       "parityPct": "Paridad",
       "gaps": "Skills con menos preguntas",
-      "gapsNote": "{{empty}} de {{total}} skills sin ninguna pregunta de práctica.",
+      "gapsNote": "{{empty}} de {{total}} skills sin ninguna pregunta de práctica, en el idioma de la interfaz; sin filtro de segmento ni periodo.",
       "reports": "Reportes de preguntas · {{count}} días",
       "reportsTotal_one": "{{count}} reporte en el periodo.",
       "reportsTotal_other": "{{count}} reportes en el periodo.",
       "byReason": "Reportes por motivo",
-      "parityNote": "Todo el banco de preguntas: no depende del segmento ni del periodo."
+      "parityNote": "Todo el banco de preguntas: no depende del segmento ni del periodo.",
+      "recentNote": "Los 50 últimos, de cualquier periodo y segmento."
     },
     "ops": {
       "health": "Salud",
-      "errors": "Errores ({{window}})",
-      "tables": "Tamaño de la base",
+      "tables": "Filas en la base",
       "sessions": "Sesiones",
       "responses": "Respuestas",
       "tutor": "Uso del tutor · {{count}} días",
       "tutorPerDay": "Explicaciones por día",
       "tutorPerUser": "Quién más usa el tutor",
       "deploy": "Despliegue",
-      "alembic": "Migración",
-      "version": "Versión",
-      "started": "Arrancó"
+      "alembic": "Migración aplicada en la base",
+      "tablesNote": "Recuento de hoy, sin filtro de periodo.",
+      "errorsNote": "Los errores no se guardan en la base: se consultan en Sentry."
     },
     "security": {
-      "lockouts": "Cuentas bloqueadas",
-      "events": "Últimos accesos"
+      "lockouts": "Correos con intentos fallidos repetidos",
+      "events": "Últimos eventos de seguridad",
+      "lockoutsNote": "Cuentas con 3 o más intentos fallidos en los últimos 15 minutos.",
+      "eventsNote": "Los 50 últimos, de cualquier tipo (accesos, 2FA, sesiones, clawbacks)."
     },
     "gdpr": {
       "deletions": "Bajas pendientes",
-      "exports": "Exportaciones pendientes",
       "cancel": "Cancelar baja",
       "cancelled": "Baja cancelada.",
       "cancelError": "No se pudo cancelar la baja.",
@@ -301,9 +311,9 @@
         "test_mode": "sin cobros reales"
       },
       "tier": {
-        "free": "Free",
-        "plus": "Plus",
-        "pro": "Pro",
+        "free": "Gratis",
+        "plus": "Pro",
+        "pro": "Pro Max",
         "pro_max": "Pro Max",
         "creator": "Creador",
         "unknown": "Sin plan"
@@ -364,7 +374,7 @@
         "spend_marketplace": "Marketplace",
         "spend_company_seat": "Plaza de empresa",
         "expire": "Caducados",
-        "clawback": "Clawback",
+        "clawback": "Recuperación de un referido",
         "admin_adjust": "Ajuste del dueño"
       },
       "gdprType": {

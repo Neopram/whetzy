@@ -5,6 +5,30 @@ Versioning: [Semantic Versioning](https://semver.org/)
 
 ---
 
+## [Unreleased] — 2026-10-25 (serie 47: toda la app en el formato «estilo Duo», ADR-72; panel del dueño rehecho)
+
+**ES**
+
+- Botones, opciones de respuesta, tarjetas y nodos en relieve que se hunden al pulsarlos.
+- Ajustes desde el engranaje de la barra superior, también en el móvil: tema (sistema, oscuro o claro), idioma, efectos de 0 a 4, sonido y vibración.
+- Hoy: las bandas de tu ruta, las misiones del día y los hitos de racha de 7 y 30 días con los créditos que da el servidor.
+- Rutas: un camino por habilidad dentro de cada módulo, con su detalle (Lección, Practicar, Repasar). El currículo y el glosario siguen ahí.
+- Practicar: un centro con los modos de práctica (adaptativa, repaso, simulacro si tu ruta es de certificación, duelo).
+- Liga: zonas de ascenso y descenso, y un aviso cuando subes de liga. Las compras con créditos suenan.
+- El nivel que ves es el mismo que calcula el servidor.
+- Panel del dueño: diez pestañas con los datos reales del servidor; donde no hay dato dice «sin dato» en vez de un cero.
+
+**EN**
+
+- Buttons, answer options, cards and nodes have depth and press down when you tap them.
+- Settings from the gear in the top bar, on mobile too: theme (system, dark or light), language, effects from 0 to 4, sound and vibration.
+- Today: your track's bands, the day's missions and the 7- and 30-day streak milestones with the credits the server grants.
+- Tracks: a path of skills inside each module, with its detail (Lesson, Practice, Review). The curriculum and glossary are still there.
+- Practice: a hub with the practice modes (adaptive, review, mock exam if your track is a certification, duel).
+- League: promotion and relegation zones, and a notice when you move up. Credit purchases make a sound.
+- The level you see is the same one the server computes.
+- Owner panel: ten tabs with the server's real data; where there is no data it says "No data" instead of a zero.
+
 ## [Unreleased] — 2026-10-25 (cifras de examen y del catálogo reales; empieza el formato «estilo Duo», ADR-72)
 
 **ES**

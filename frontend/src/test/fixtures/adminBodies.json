@@ -176,7 +176,7 @@
         {
           "key": "fraud_pct",
           "value": null,
-          "unit": "%",
+          "unit": "",
           "status": "no_data"
         },
         {
@@ -231,7 +231,8 @@
         "inflation_alert": true,
         "by_reason": {
           "streak_7": 700,
-          "module_done": 900
+          "module_done": 900,
+          "spend_mock": -300
         }
       },
       "entries": [
@@ -324,11 +325,6 @@
       "database": "ok",
       "timestamp": "2026-10-25T08:00:00Z"
     },
-    "/admin/ops/errors": {
-      "window": "24h",
-      "error_count": null,
-      "error_rate": null
-    },
     "/admin/ops/database": {
       "tables": {
         "users": 120,
@@ -350,6 +346,11 @@
       ],
       "per_day": [
         {
+          "day": "2026-10-20",
+          "total": 2,
+          "users": 1
+        },
+        {
           "day": "2026-10-24",
           "total": 5,
           "users": 2
@@ -357,7 +358,7 @@
       ]
     },
     "/admin/ops/deploy-info": {
-      "alembic_head": "20261010_tutor_tokens",
+      "alembic_head": "20261022_perfil_publico",
       "app_version": null,
       "railway_deployment_id": null,
       "app_start_time": null,

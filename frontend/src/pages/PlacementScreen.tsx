@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { motion, useReducedMotion } from 'framer-motion';
+import { motion } from 'framer-motion';
 import { DUR } from '../lib/motion';
 import { useAppStore } from '../stores/useAppStore';
 import {
@@ -13,6 +13,7 @@ import styles from './PlacementScreen.module.css';
 import { GameIcon } from '../components/common/AppIcon';
 import { Loading } from '../components/common/Loading';
 import { Button } from '../components/common/Button';
+import { useStillMotion } from '../lib/useStillMotion';
 
 /**
  * Prueba de nivel adaptativa.
@@ -36,7 +37,6 @@ import { Button } from '../components/common/Button';
 /** Las mismas 20 de `PLACEMENT_LENGTH`; lo vigila `test_placement_regla_visible.py`. */
 export const PLACEMENT_LENGTH = 20;
 
-
 /** ADR-60: el resultado se dice en palabras, no como «nivel 63 %». Cinco
  *  tramos de un logit sobre la escala de theta (~-3..3). */
 export function nivelDeTheta(theta: number): 'advanced' | 'upperIntermediate' | 'intermediate' | 'basic' | 'beginner' {
@@ -55,7 +55,7 @@ export function PlacementScreen({ trackId }: Props) {
   const setScreen = useAppStore((s) => s.setScreen);
   const lang = useAppStore((s) => s.user.language);
   const { t } = useTranslation();
-  const reduce = useReducedMotion();
+  const reduce = useStillMotion();
 
   const [fase, setFase] = useState<'intro' | 'cargando' | 'test' | 'resultado' | 'error'>('intro');
   const [fallo, setFallo] = useState<string | null>(null);

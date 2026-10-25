@@ -208,3 +208,8 @@
     font-size: var(--le-fs-base);
   }
 }
+
+/* 47.5: con efectos 0 («apaga el movimiento») el hundido es instantáneo. */
+:root[data-fx="0"] .option {
+  transition: none;
+}

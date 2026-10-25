@@ -10,7 +10,7 @@
  * no aplica ascensos todavía, y celebrar uno que no ocurre sería mentir.
  */
 import { useEffect, useRef } from 'react';
-import { motion, useReducedMotion } from 'framer-motion';
+import { motion } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
 import { Button } from '../common/Button';
 import { GameIcon, type GameIconName } from '../common/AppIcon';
@@ -19,6 +19,7 @@ import { trackFxSkipped } from '../../lib/fxAnalytics';
 import { springs } from '../../lib/motion';
 import type { ServerFxEvent } from '../../services/api';
 import styles from './Ceremony.module.css';
+import { useStillMotion } from '../../lib/useStillMotion';
 
 export type CeremonyEvent = Extract<ServerFxEvent, { type: 'level_up' | 'badge_earned' | 'streak_milestone' }>;
 
@@ -73,7 +74,7 @@ export function Ceremony({
 }) {
   const { t } = useTranslation('producto');
   const title = useCeremonyTitle();
-  const reduce = useReducedMotion();
+  const reduce = useStillMotion();
   const done = useRef(false);
   const sounded = useRef(false);
   const close = (skipped: boolean) => {

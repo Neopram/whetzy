@@ -1903,7 +1903,7 @@ export interface AdminScorecard {
 }
 export interface AdminCredits {
   summary: {
-    emitted: number; spent: number; net: number; sink_source_ratio: number | null;
+    emitted: number; spent: number; expired: number; net: number; sink_source_ratio: number | null;
     inflation_alert: boolean; by_reason: Record<string, number>;
   };
   entries: { id: string; user_id: string; amount: number; reason: string; created_at: string | null }[];
@@ -1913,13 +1913,14 @@ export interface AdminGaps { total_skills: number; coverage: Record<string, { na
 export interface AdminReportsSummary { total_reports: number; by_reason: Record<string, number>; most_reported: { question_id: string; reports: number }[] }
 export interface AdminRecentReports { reports: { id: string; question_id: string; reason: string; notes: string | null; created_at: string | null }[] }
 export interface AdminHealth { status: string; database: string; timestamp: string }
-export interface AdminErrors { window: string; error_count: number | null }
 export interface AdminDatabase { tables: { users: number; study_sessions: number; responses: number } }
 export interface AdminTutorUsage {
+  /** El periodo pedido: la gráfica por día pinta todos sus días (ronda 11). */
+  days: number;
   per_user: { user_id: string; email: string; tier: string | null; total_explanations: number; active_days: number }[];
   per_day: { day: string; total: number; users: number }[];
 }
-export interface AdminDeployInfo { alembic_head: string | null; app_version: string | null; railway_deployment_id: string | null; app_start_time: string | null }
+export interface AdminDeployInfo { alembic_head: string | null }
 export interface AdminAuthEvents { events: { id: string; user_id: string | null; action: string; result: string; ip: string | null; timestamp: string }[] }
 export interface AdminLockouts { lockouts: { email: string; failed_attempts: number }[] }
 export interface AdminDeletions { deletions: { id: string; user_id: string; status: string; created_at: string | null; completed_at: string | null }[] }
@@ -1942,7 +1943,6 @@ export const adminData = {
   reportsSummary: (r: AdminRange, s: AdminSegment) => request<AdminReportsSummary>(`/admin/metrics/reports?range_days=${r}&${seg(s)}`),
   recentReports: () => request<AdminRecentReports>('/admin/reports/recent?limit=50'),
   health: () => request<AdminHealth>('/admin/ops/health'),
-  errors: () => request<AdminErrors>('/admin/ops/errors?window=24h'),
   database: () => request<AdminDatabase>('/admin/ops/database'),
   tutorUsage: (r: AdminRange) => request<AdminTutorUsage>(`/admin/ops/tutor-usage?days=${r}`),
   deployInfo: () => request<AdminDeployInfo>('/admin/ops/deploy-info'),

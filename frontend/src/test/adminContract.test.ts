@@ -80,7 +80,7 @@ describe('contrato del panel del dueño (47.9)', () => {
       adminData.churn(30, 'all'), adminData.kFactor('all'), adminData.scorecard(30, 'all'),
       adminData.credits(30, 'all'), adminData.parity(), adminData.gaps('es'),
       adminData.reportsSummary(30, 'all'), adminData.recentReports(), adminData.health(),
-      adminData.errors(), adminData.database(), adminData.tutorUsage(30), adminData.deployInfo(),
+      adminData.database(), adminData.tutorUsage(30), adminData.deployInfo(),
       adminData.authEvents(), adminData.lockouts(), adminData.deletions(),
       adminEconomy.referrals(['activated', 'credited']), adminUsers.search('test'), adminUsers.detail(USER_ID), adminUsers.log(),
     ]);

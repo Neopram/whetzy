@@ -49,8 +49,11 @@ export function PracticeScreen() {
       id: 'review',
       icon: 'libro',
       title: t('producto:practice.review'),
-      meta: reviewsDue > 0 ? t('producto:practice.reviewDue', { count: reviewsDue }) : t('producto:practice.reviewNone'),
-      disabled: reviewsDue === 0,
+      // Sin el panel no se sabe cuántas tocan: ni «Al día» ni un 0 inventado.
+      meta: dash.loading ? t('producto:practice.reviewLoading')
+        : dash.error ? t('producto:practice.reviewUnknown')
+        : reviewsDue > 0 ? t('producto:practice.reviewDue', { count: reviewsDue }) : t('producto:practice.reviewNone'),
+      disabled: dash.loading || !!dash.error || reviewsDue === 0,
       onClick: () => startQuiz('review', reviewsDue, scope),
     },
     ...(cert ? [{

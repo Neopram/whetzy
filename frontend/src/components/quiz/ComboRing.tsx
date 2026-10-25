@@ -6,10 +6,11 @@
  * 15 → ×5). Al cruzarlo, la etiqueta «×N» salta; con movimiento reducido solo
  * cambia, sin salto. El texto dice lo mismo que el anillo, para quien no lo ve.
  */
-import { motion, useReducedMotion } from 'framer-motion';
+import { motion } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
 import { springs } from '../../lib/motion';
 import styles from './ComboRing.module.css';
+import { useStillMotion } from '../../lib/useStillMotion';
 
 export const COMBO_STEPS: readonly [number, number][] = [[3, 2], [7, 3], [15, 5]];
 
@@ -35,7 +36,7 @@ const C = 2 * Math.PI * R;
 
 export function ComboRing({ combo }: { combo: number }) {
   const { t } = useTranslation();
-  const reduce = useReducedMotion();
+  const reduce = useStillMotion();
   const mult = multiplierFor(combo);
   const crossed = COMBO_STEPS.some(([at]) => at === combo);
   const dash = C * ringProgress(combo);

@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
+import { motion, AnimatePresence } from 'framer-motion';
+import { useStillMotion } from '../lib/useStillMotion';
 import { useAppStore } from '../stores/useAppStore';
 import { Badge } from '../components/common/Badge';
 import { ProgressBar } from '../components/common/ProgressBar';
@@ -246,7 +247,7 @@ function TrackDetail({ track, lang, onBrowse }: { track: TrackRead; lang: 'es' |
   const trackBand = overallBand(practised.map(bandForSkill));
   // 46.15 B: lo que subió de banda desde la última visita a Rutas (foto propia,
   // lib/homeMoments.ts). Con movimiento reducido no se marca nada.
-  const reduceMotion = useReducedMotion();
+  const reduceMotion = useStillMotion();
   const [risen, setRisen] = useState<ReadonlySet<string>>(new Set());
   useEffect(() => {
     if (!cur.data) return;

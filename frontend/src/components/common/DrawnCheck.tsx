@@ -1,6 +1,7 @@
-import { motion, useReducedMotion } from 'framer-motion';
+import { motion } from 'framer-motion';
 import { DUR } from '../../lib/motion';
 import styles from './DrawnCheck.module.css';
+import { useStillMotion } from '../../lib/useStillMotion';
 
 /**
  * Check que se dibuja (46.15 A, docs/PLAN_UI_AVANZADA.md §7.5): solo cuando el
@@ -8,7 +9,7 @@ import styles from './DrawnCheck.module.css';
  * el texto de al lado dice lo mismo. Con movimiento reducido, estático.
  */
 export function DrawnCheck() {
-  const reduce = useReducedMotion();
+  const reduce = useStillMotion();
   const draw = reduce ? {} : { initial: { pathLength: 0 }, animate: { pathLength: 1 } };
   return (
     <svg

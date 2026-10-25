@@ -13,7 +13,7 @@
  */
 import { useCallback, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { motion, useReducedMotion } from 'framer-motion';
+import { motion } from 'framer-motion';
 import { DUR } from '../lib/motion';
 import { emit as emitFx } from '../lib/feedbackFx';
 
@@ -32,6 +32,7 @@ import styles from './MockExamScreen.module.css';
 import own from './TrackExamScreen.module.css';
 import { Loading } from '../components/common/Loading';
 import { Button } from '../components/common/Button';
+import { useStillMotion } from '../lib/useStillMotion';
 
 interface Props {
   /** A track final ('track_final') or a module test-out ('test_out'). */
@@ -111,7 +112,7 @@ export function TrackExamScreen({
   // ── Intro ─────────────────────────────────────────────────────────────────
 
   // 46.15 C: el resultado del servidor cierra la sesión (nivel 3), una vez.
-  const reduce = useReducedMotion();
+  const reduce = useStillMotion();
   useEffect(() => {
     if (exam.phase === 'result' && exam.report) emitFx({ type: 'session_end' });
   }, [exam.phase, exam.report]);

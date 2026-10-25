@@ -69,4 +69,27 @@ describe('DuelScreen v2', () => {
     const times = m(duels.answer).mock.calls.map((c) => (c[1] as { response_time_ms: number }).response_time_ms);
     expect(times).toEqual([5000, 3000]);
   });
+
+  // Verificador §7 de 47.5: la buena se ponía verde, pero la fallada no tenía
+  // estado (ni borde rojo ni canto rojo) y una acertada no debe marcarse mal.
+  it.each([
+    [false, /optionWrong/],
+    [true, /^(?!.*optionWrong)/],
+  ])('tras contestar (acierto=%s), la elegida lleva su estado y la buena el suyo', async (correct, chosen) => {
+    m(duels.answer).mockResolvedValue({
+      duel_id: 'd2', answers_so_far: 1, completed: false, opponent_completed: false,
+      correct, correct_index: correct ? 0 : 1, explanation_es: '', explanation_en: '',
+    });
+    render(<DuelScreen />);
+    await screen.findByText(/Tipos numéricos/);
+    fireEvent.click(screen.getByRole('button', { name: 'Retar' }));
+    fireEvent.change(screen.getByPlaceholderText('Nombre de usuario'), { target: { value: 'rival' } });
+    await act(async () => { fireEvent.click(screen.getByRole('button', { name: 'Retar' })); });
+    await screen.findByText('Pregunta 1');
+    await act(async () => { fireEvent.click(screen.getByRole('button', { name: 'a' })); });
+    const [a, b] = screen.getAllByTestId('duel-option');
+    expect(a.className).toMatch(chosen);
+    expect((correct ? a : b).className).toMatch(/optionCorrect/);
+    expect(b.className).not.toMatch(/optionWrong/);
+  });
 });

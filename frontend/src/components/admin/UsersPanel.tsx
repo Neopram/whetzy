@@ -181,7 +181,7 @@ export function UsersPanel() {
             <dt>{t('admin.users.fields.created')}</dt><dd>{date(detail.account.created_at)}</dd>
             <dt>{t('admin.users.fields.lastActive')}</dt><dd>{date(detail.account.last_active)}</dd>
             <dt>{t('admin.users.fields.plan')}</dt>
-            <dd>{label('tier', detail.plan.subscription_tier ?? 'unknown')}{detail.plan.granted_tier && ` · ${t('admin.users.granted', { tier: label('tier', detail.plan.granted_tier), until: date(detail.plan.granted_tier_expires_at) })}`}</dd>
+            <dd>{label('tier', detail.plan.subscription_tier ?? 'free')}{detail.plan.granted_tier && ` · ${t('admin.users.granted', { tier: label('tier', detail.plan.granted_tier), until: date(detail.plan.granted_tier_expires_at) })}`}</dd>
             <dt>{t('admin.users.fields.progress')}</dt>
             <dd>{t('admin.users.progress', { skills: detail.progress.skills_practiced, answers: detail.progress.answers })}</dd>
             <dt>{t('admin.users.fields.gdpr')}</dt>
@@ -225,8 +225,9 @@ export function UsersPanel() {
             <label className={styles.label}>
               {t('admin.users.tier')}
               <select className={styles.control} value={tier} onChange={(e) => setTier(e.target.value as 'plus' | 'pro')}>
-                <option value="plus">Plus</option>
-                <option value="pro">Pro</option>
+                {/* ADR-41: el plan `plus` se vende como «Pro» y `pro` como «Pro Max». */}
+                <option value="plus">{label('tier', 'plus')}</option>
+                <option value="pro">{label('tier', 'pro')}</option>
               </select>
             </label>
             <label className={styles.label}>

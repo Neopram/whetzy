@@ -5,7 +5,7 @@
  * la ruta es una certificación con formato de examen) y duelo.
  */
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { cleanup, fireEvent, render, screen } from '@testing-library/react';
+import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
 import i18n from '../i18n';
 import { PracticeScreen } from '../pages/PracticeScreen';
 import { BottomNav } from '../components/layout/BottomNav';
@@ -73,6 +73,24 @@ describe('PracticeScreen (47.5)', () => {
     expect(await screen.findByRole('button', { name: /Repaso.*Al día/ })).toBeDisabled();
   });
 
+  // Verificador §7 de 47.5: mientras el panel carga, o si falla, decía «Al día»
+  // con 0 pendientes; eso es inventar un estado que no conoce.
+  it('repaso mientras carga: desactivado y sin decir «Al día»', async () => {
+    dashboard.mockReturnValue(new Promise(() => {}));
+    render(<PracticeScreen />);
+    const review = await screen.findByRole('button', { name: /Repaso.*Cargando/ });
+    expect(review).toBeDisabled();
+    expect(review.textContent).not.toMatch(/Al día/);
+  });
+
+  it('repaso si el panel no carga: desactivado y lo dice', async () => {
+    dashboard.mockRejectedValue(new Error('500'));
+    render(<PracticeScreen />);
+    const review = await screen.findByRole('button', { name: /Repaso.*No se pudo saber/ });
+    expect(review).toBeDisabled();
+    expect(review.textContent).not.toMatch(/Al día/);
+  });
+
   it('simulacro con el formato del examen de la certificación', async () => {
     render(<PracticeScreen />);
     fireEvent.click(await screen.findByRole('button', { name: /Simulacro de examen.*30 preguntas · 40 minutos/ }));
@@ -83,6 +101,25 @@ describe('PracticeScreen (47.5)', () => {
     useAppStore.setState({ activeTrackId: 'track01' });
     render(<PracticeScreen />);
     await screen.findByRole('button', { name: /Práctica adaptativa/ });
+    // Que el catálogo haya llegado: sin esto, el «no hay» se cumplía antes de saberlo.
+    await act(async () => { await tracks.mock.results[0]?.value; });
+    expect(screen.queryByRole('button', { name: /Simulacro/ })).toBeNull();
+  });
+
+  // Verificador §7 de 47.5, ronda 2: la rama de la certificación del onboarding
+  // no tenía test.
+  it('con una ruta que no es certificación, el simulacro sale de la certificación del onboarding', async () => {
+    useAppStore.setState((st) => ({ activeTrackId: 'track01', user: { ...st.user, targetCertificationId: 'track09' } }));
+    render(<PracticeScreen />);
+    fireEvent.click(await screen.findByRole('button', { name: /Simulacro de examen.*30 preguntas · 40 minutos/ }));
+    expect(startMockExam).toHaveBeenCalledWith('track09', 30, 40);
+  });
+
+  it('una certificación sin formato de examen no da simulacro', async () => {
+    tracks.mockResolvedValue([{ ...CERT, exam_question_count: null }, COURSE]);
+    render(<PracticeScreen />);
+    await screen.findByRole('button', { name: /Práctica adaptativa/ });
+    await act(async () => { await tracks.mock.results[0]?.value; });
     expect(screen.queryByRole('button', { name: /Simulacro/ })).toBeNull();
   });
 

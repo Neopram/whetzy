@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
-import { motion, useReducedMotion } from 'framer-motion';
+import { motion } from 'framer-motion';
 import { DUR } from '../../lib/motion';
+import { useStillMotion } from '../../lib/useStillMotion';
 
 /**
  * Entrada de las páginas sueltas (46.15 A y 46.14; plan §7.4): Auth, Verificar,
@@ -15,7 +16,7 @@ import { DUR } from '../../lib/motion';
  * primer fotograma, y el movimiento no cuenta para el LCP ni para el CLS.
  */
 export function PageEnter({ children, fade = true }: { children: ReactNode; fade?: boolean }) {
-  const reduce = useReducedMotion();
+  const reduce = useStillMotion();
   return (
     <motion.div
       data-fx={reduce ? undefined : 'enter'}

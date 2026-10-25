@@ -114,6 +114,8 @@
     "reviewDue_one": "{{count}} due",
     "reviewDue_other": "{{count}} due",
     "reviewNone": "All caught up: nothing due",
+    "reviewLoading": "Loading what's due…",
+    "reviewUnknown": "Couldn't load what's due",
     "duel": "Duel",
     "duelMeta": "Challenge someone: same questions, one by one"
   },
@@ -148,37 +150,38 @@
     "empty": "No data yet.",
     "updated": "Updated: {{when}}",
     "barsNote": "Each bar is scaled to the largest.",
-    "dayBars": "{{label}}: {{total}} over {{days}} days",
+    "dayBars": "{{label}}: {{total}} over {{days}} days ({{active}} with use)",
     "kpi": {
       "registered": "Registered",
-      "paying": "Paying",
+      "paying": "Paying or on trial",
       "mrr_usd": "MRR",
       "retention_d30": "D30 retention",
       "k_factor": "K-factor",
-      "referral_pct": "Sign-ups from referrals",
+      "referral_pct": "Credited referrals over all users",
       "progress": "{{name}} towards the next goal",
       "next": "Next goal: {{value}} ({{milestone}})",
       "reached": "M12 goals reached",
       "noGoal": "No goal set"
     },
     "summary": {
-      "kpis": "Business goals (M3 · M6 · M12)"
+      "kpis": "Business goals (M3 · M6 · M12)",
+      "kpisNote": "Today’s values, no period filter: D30 retention = learners 30+ days old active in the last 7; K-factor = credited referrals over all learners, since launch."
     },
     "funnel": {
       "title": "Activity funnel",
-      "retention": "Active out of all: today {{d1}} · in 7 days {{d7}}",
+      "retention": "Active out of all: last 24 h {{d1}} · 7 days {{d7}}",
       "total": "Registered",
       "active7": "Active in 7 days",
-      "active1": "Active today"
+      "active1": "Active in the last 24 h"
     },
     "growth": {
       "activity": "Activity",
       "ttfq": "From sign-up to first session",
-      "ttfqNote_one": "From {{count}} learner; p90 needs 10.",
-      "ttfqNote_other": "From {{count}} learners; p90 needs 10.",
+      "ttfqNote_one": "Learners in the segment with at least one session, since launch, no period filter: {{count}} learner; p90 needs 10.",
+      "ttfqNote_other": "Learners in the segment with at least one session, since launch, no period filter: {{count}} learners; p90 needs 10.",
       "seconds": "{{value}} s",
       "engagement": "Practice over {{count}} days",
-      "sessions": "Quiz sessions",
+      "sessions": "Sessions (incl. placement tests)",
       "responses": "Answers",
       "accuracy": "Accuracy",
       "retentionD30": "D30 retention",
@@ -187,20 +190,23 @@
       "p50": "Median (p50)",
       "p90": "p90",
       "activeRange_one": "Active in {{count}} day",
-      "activeRange_other": "Active in {{count}} days"
+      "activeRange_other": "Active in {{count}} days",
+      "activityNote": "DAU = last day, WAU = 7 days, MAU = 30 days; the chosen period is the last card.",
+      "engagementNote": "Sessions, answers, accuracy and duels are for the period. D30 retention does not depend on it: learners 30+ days old active in the last 7."
     },
     "revenue": {
       "mrr": "Recurring revenue · {{month}}",
-      "source": "Source: {{source}} · {{mode}} mode · {{status}}",
-      "subs": "Active subscriptions",
+      "source": "Source: {{source}} (active or trial subscriptions × list price, today’s snapshot, no period filter) · {{mode}} mode · {{status}}",
+      "subs": "Active subscriptions (incl. trial)",
       "byTier": "By plan",
       "conversions": "Conversion over {{count}} days",
       "registered": "Sign-ups",
-      "converted": "Went paid",
+      "converted": "Period sign-ups paying or on trial today",
       "conversionRate": "Conversion",
       "churn": "Churn over {{count}} days",
       "churnRate": "Churn rate",
-      "cancelled": "Cancelled"
+      "cancelled": "Cancelled",
+      "churnNote": "Cancelled subscriptions whose plan ended within the period, over (active today + those cancelled)."
     },
     "economy": {
       "scorecard": "Goal scorecard · {{count}} days",
@@ -209,11 +215,11 @@
       "goal": "M3 goal",
       "status": "Status",
       "metrics": {
-        "referral_registration_pct": "Sign-ups from referrals",
-        "k_factor": "K-factor",
-        "fraud_pct": "Fraud reviews (velocity)",
+        "referral_registration_pct": "Period referrals over period sign-ups",
+        "k_factor": "Period K (credited referrals over sign-ups)",
+        "fraud_pct": "Fraud flags per 100 referrals",
         "sink_source_ratio": "Spent / issued",
-        "promo_redemption_rate": "Promos redeemed"
+        "promo_redemption_rate": "Period codes already redeemed"
       },
       "statuses": {
         "green": "On target",
@@ -225,12 +231,15 @@
       "credited": "Credited referrals",
       "credits": "Credits over {{count}} days",
       "emitted": "Issued",
-      "spent": "Spent",
-      "net": "Net",
+      "spent": "Spent by learners",
+      "net": "Net (issued − spent − expired)",
       "ratio": "Spent / issued",
       "inflation": "Alert: far more is issued than spent",
-      "byReason": "By reason",
-      "entries": "Latest movements"
+      "byReason": "By reason (+ in, − out)",
+      "entries": "Latest movements",
+      "referralsNote": "Since launch, no period filter; the K in the scorecard above is the period one.",
+      "referralsAllLanguages": "The referral list covers every language: it ignores the segment.",
+      "expired": "Expired"
     },
     "cols": {
       "when": "When",
@@ -254,34 +263,35 @@
       "parity": "Language parity",
       "parityPct": "Parity",
       "gaps": "Skills with the fewest questions",
-      "gapsNote": "{{empty}} of {{total}} skills have no practice question at all.",
+      "gapsNote": "{{empty}} of {{total}} skills without a single practice question, in the interface language; no segment or period filter.",
       "reports": "Question reports · {{count}} days",
       "reportsTotal_one": "{{count}} report in the period.",
       "reportsTotal_other": "{{count}} reports in the period.",
       "byReason": "Reports by reason",
-      "parityNote": "The whole question bank: it does not depend on segment or period."
+      "parityNote": "The whole question bank: it does not depend on segment or period.",
+      "recentNote": "The latest 50, from any period and segment."
     },
     "ops": {
       "health": "Health",
-      "errors": "Errors ({{window}})",
-      "tables": "Database size",
+      "tables": "Rows in the database",
       "sessions": "Sessions",
       "responses": "Answers",
       "tutor": "Tutor usage · {{count}} days",
       "tutorPerDay": "Explanations per day",
       "tutorPerUser": "Who uses the tutor most",
       "deploy": "Deployment",
-      "alembic": "Migration",
-      "version": "Version",
-      "started": "Started"
+      "alembic": "Migration applied in the database",
+      "tablesNote": "Today’s count, no period filter.",
+      "errorsNote": "Errors are not stored in the database: check Sentry."
     },
     "security": {
-      "lockouts": "Locked accounts",
-      "events": "Latest sign-ins"
+      "lockouts": "Emails with repeated failed attempts",
+      "events": "Latest security events",
+      "lockoutsNote": "Accounts with 3 or more failed attempts in the last 15 minutes.",
+      "eventsNote": "The latest 50, of any kind (sign-ins, 2FA, sessions, clawbacks)."
     },
     "gdpr": {
       "deletions": "Pending deletions",
-      "exports": "Pending exports",
       "cancel": "Cancel deletion",
       "cancelled": "Deletion cancelled.",
       "cancelError": "Could not cancel the deletion.",
@@ -302,8 +312,8 @@
       },
       "tier": {
         "free": "Free",
-        "plus": "Plus",
-        "pro": "Pro",
+        "plus": "Pro",
+        "pro": "Pro Max",
         "pro_max": "Pro Max",
         "creator": "Creator",
         "unknown": "No plan"
@@ -364,7 +374,7 @@
         "spend_marketplace": "Marketplace",
         "spend_company_seat": "Company seat",
         "expire": "Expired",
-        "clawback": "Clawback",
+        "clawback": "Referral clawback",
         "admin_adjust": "Owner adjustment"
       },
       "gdprType": {

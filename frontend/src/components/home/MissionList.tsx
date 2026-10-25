@@ -1,10 +1,11 @@
 import { useTranslation } from 'react-i18next';
-import { motion, useReducedMotion } from 'framer-motion';
+import { motion } from 'framer-motion';
 import type { UserMissionRead } from '../../services/api';
 import { ProgressBar } from '../common/ProgressBar';
 import { GameIcon } from '../common/AppIcon';
 import { CountUp } from '../quiz/CountUp';
 import styles from './MissionList.module.css';
+import { useStillMotion } from '../../lib/useStillMotion';
 
 interface MissionListProps {
   missions: UserMissionRead[];
@@ -17,7 +18,7 @@ interface MissionListProps {
  *  de Hoy con los `data-testid` de 46.12 intactos. */
 export function MissionList({ missions, lang, justDone }: MissionListProps) {
   const { t } = useTranslation();
-  const reduce = useReducedMotion();
+  const reduce = useStillMotion();
   const done = missions.filter((m) => m.completed).length;
   // 46.12: cuenta desde las que ya estaban completas en la foto.
   const from = justDone.length > 0 && !reduce ? done - justDone.length : undefined;

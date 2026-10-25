@@ -103,6 +103,10 @@ describe('PublicProfileScreen — noindex mientras no haya perfil público (24.8
     expect(robots()).toBe('noindex');
     resolve(PROFILE);
     await waitFor(() => expect(screen.getByText('Ada Lovelace')).toBeInTheDocument());
-    expect(robots()).toBeNull();
+    // El texto entra en el commit; quitar la meta es la limpieza de un efecto
+    // pasivo, que React corre justo después. Mirarla en el mismo instante que el
+    // texto fallaba 1 de cada pocas centenas (nivel 2 de cc0d1de; con
+    // `repeats: 300`, rojo). Se espera a la meta, no a la vez que el texto.
+    await waitFor(() => expect(robots()).toBeNull());
   });
 });

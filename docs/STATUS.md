@@ -3006,3 +3006,15 @@ Rama `claude/youthful-allen-i8k7zb-auditoria-tracks`, desde `origin/master` (no 
 - El dueño aprueba el prototipo «estilo Duo» y pide toda la app en ese formato en un solo PR: ADR-72, serie 47.
   La serie 46 pasa al histórico (dieta del ledger). #327, #328 y #329 se cierran: #330 los contiene.
 - Siguiente: 47.1 (tokens de relieve y componentes base).
+
+## 2026-10-25 (tarde) — Serie 47 cerrada salvo el nivel 2 final (ADR-72)
+
+- 47.1–47.7 y 47.9 DONE con veredicto del verificador §7 (CONFIRMADA o con reservas; 47.9 tras 13 rondas, cada
+  refutación arreglada con su test en rojo antes). 47.8 PARCIAL hasta el nivel 2 VERDE con e2e.
+- El nivel 2 de `cc0d1de` salió ROJO: un test de vitest intermitente (meta `noindex` del perfil público, carrera
+  entre el commit y un efecto pasivo; reproducido con `repeats: 300`) y la Liga, que escalonaba sin tope sus filas y
+  tardaba ~15 s con cientos de miembros. Los dos arreglados (`99bbce2`, `a3de191`).
+- Efectos 0–1 paran todo lo que decidía con `useReducedMotion` (`useStillMotion`, 25 ficheros); quedan fundidos.
+- Corrección: la ▲ del podio (`ce25b92`) contradecía 46.13 y se deshizo (`0a11b11`).
+- Verificado en local: vitest 219 ficheros y 1547 tests, visual 64/64 sin `-u`, e2e dirigidos 100/100 en `178f73e`.
+- Siguiente: push, nivel 2 VERDE con e2e, CI verde y el cuerpo de #330.

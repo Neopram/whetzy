@@ -1,6 +1,7 @@
 import { useState, useCallback, useEffect, useRef, lazy, Suspense } from 'react';
 import { useTranslation } from 'react-i18next';
-import { motion, useReducedMotion } from 'framer-motion';
+import { motion } from 'framer-motion';
+import { useStillMotion } from '../lib/useStillMotion';
 import { DUR } from '../lib/motion';
 import { emit as emitFx } from '../lib/feedbackFx';
 import { useAppStore } from '../stores/useAppStore';
@@ -112,7 +113,7 @@ function ProjectRunner({ slug, onBack }: { slug: string; onBack: () => void }) {
   const [error, setError] = useState('');
   const [testResult, setTestResult] = useState<'pass' | 'fail' | null>(null);
   const [isRunning, setIsRunning] = useState(false);
-  const reduce = useReducedMotion();
+  const reduce = useStillMotion();
   // 43.6 (ADR-65 D8): el progreso es el del servidor. Antes vivía solo aquí y
   // se perdía al salir; el servidor nunca se enteraba.
   const [submission, setSubmission] = useState<ProjectSubmissionRead | null>(null);

@@ -41,9 +41,16 @@ export function ProgressMap({ modules, lang, dueIds, risen, onLesson, onPractice
   const [selected, setSelected] = useState<string | null>(() => firstOpen(ordered));
   const name = (x: { name_es: string; name_en: string }) => (lang === 'es' ? x.name_es : x.name_en);
   let index = 0;
+  const current = ordered.flatMap((m) => (m.status === 'locked' ? [] : m.skills)).find((s) => s.skill_id === selected);
 
   return (
     <div className={styles.path}>
+      {/* Una sola región viva, siempre montada: la del detalle se montaba de
+          nuevo al cambiar de módulo y los lectores no suelen anunciar una región
+          recién creada (verificador §7 de 47.4). */}
+      <p className={styles.srOnly} aria-live="polite" data-testid="path-announce">
+        {current ? `${name(current)}: ${current.attempts > 0 ? t('bands.evidence', { answers: current.attempts, correct: current.correct_count }) : t('producto:path.noAnswers')}` : ''}
+      </p>
       {ordered.map((m) => {
         const locked = m.status === 'locked';
         const prerequisite = ordered.find((p) => p.id === m.prerequisite_id);
@@ -119,7 +126,7 @@ function SkillDetail({ skill: s, name, due, onLesson, onPractice, onReview }: {
   // (o no se desbloqueó la práctica): el botón lo dice antes de pulsarlo.
   const practicable = canPractice(s);
   return (
-    <div className={styles.detail} data-testid="path-detail" aria-live="polite">
+    <div className={styles.detail} data-testid="path-detail">
       <p className={styles.detailHead}>
         <strong className={styles.detailName}>{name}</strong>
         {s.attempts > 0 && <BandChip band={bandForSkill(s)} />}

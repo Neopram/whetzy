@@ -1,6 +1,7 @@
-import { motion, useReducedMotion } from 'framer-motion';
+import { motion } from 'framer-motion';
 import { DUR } from '../../lib/motion';
 import styles from './ProgressBar.module.css';
+import { useStillMotion } from '../../lib/useStillMotion';
 
 interface Props {
   value: number;
@@ -20,7 +21,7 @@ interface Props {
 
 export function ProgressBar({ value, max, label, color = 'var(--le-green)', height = 12, showLabel = false, grow = false }: Props) {
   const pct = Math.min(100, Math.max(0, (value / max) * 100));
-  const reduce = useReducedMotion();
+  const reduce = useStillMotion();
   const animate = grow && !reduce;
 
   return (

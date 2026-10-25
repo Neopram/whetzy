@@ -2,7 +2,6 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { emit as emitFx } from '../lib/feedbackFx';
 import { Capacitor } from '@capacitor/core';
-import { useReducedMotion } from 'framer-motion';
 
 import {
   economy,
@@ -18,6 +17,7 @@ import { ErrorState } from '../components/common/ErrorState';
 import { CountUp } from '../components/quiz/CountUp';
 import { DUR } from '../lib/motion';
 import { Button } from '../components/common/Button';
+import { useStillMotion } from '../lib/useStillMotion';
 
 export default function WalletScreen() {
   const { t, i18n } = useTranslation();
@@ -44,7 +44,7 @@ export default function WalletScreen() {
 
   // §7.5 bloque D: el saldo cuenta cuando cambia (canjear, comprar), no al
   // entrar. `countFrom` es el saldo de antes del cambio; null, nada que contar.
-  const reduce = useReducedMotion() ?? false;
+  const reduce = useStillMotion() ?? false;
   const [countFrom, setCountFrom] = useState<number | null>(null);
   const balanceNow = useRef<number | null>(null);
   useEffect(() => { balanceNow.current = balance?.balance ?? null; }, [balance]);
@@ -221,6 +221,10 @@ export default function WalletScreen() {
                   >
                     {t('wallet.reportCta')}
                   </Button>
+                )}
+                {/* Verificador §7 de 47.6: desactivado sin decir por qué. */}
+                {s.item === 'mastery_report' && !native && balance && balance.balance < s.cost && (
+                  <span className={styles.rowMeta}>{t('wallet.shortBy', { count: s.cost - balance.balance })}</span>
                 )}
               </StaggerItem>
             ))}

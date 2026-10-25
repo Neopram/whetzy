@@ -5,7 +5,7 @@
  * y ninguna pestaña enseña `undefined` ni `NaN`.
  */
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { cleanup, fireEvent, render, screen } from '@testing-library/react';
+import { cleanup, fireEvent, render, screen, within } from '@testing-library/react';
 import i18n from '../i18n';
 import { AdminScreen } from '../pages/AdminScreen';
 import adminBodies from './fixtures/adminBodies.json';
@@ -64,7 +64,7 @@ describe('Panel del dueño (47.9)', () => {
     render(<AdminScreen />);
     await screen.findAllByTestId(/^kpi-/);
     openTab('content');
-    expect(await screen.findByText('1 de 3 skills sin ninguna pregunta de práctica.')).toBeInTheDocument();
+    expect(await screen.findByText('1 de 3 skills sin ninguna pregunta de práctica, en el idioma de la interfaz; sin filtro de segmento ni periodo.')).toBeInTheDocument();
     const rows = screen.getByRole('region', { name: 'Skills con menos preguntas' }).querySelectorAll('tbody tr');
     expect(rows[0]).toHaveTextContent('Dos');
   });
@@ -114,7 +114,8 @@ describe('Panel del dueño (47.9)', () => {
     expect(screen.queryByText('Bucles')).toBeNull();
     openTab('ops');
     expect(await screen.findByText('Responding')).toBeInTheDocument();
-    expect(screen.getByText('No plan')).toBeInTheDocument();
+    // Ronda 11: un plan nulo es el gratuito (ADR-41), no «sin plan».
+    expect(within(screen.getByRole('region', { name: 'Who uses the tutor most' })).getByText('Free')).toBeInTheDocument();
     openTab('security');
     expect(await screen.findByText('Failed sign-in')).toBeInTheDocument();
     expect(screen.queryByText('login_failed')).toBeNull();
@@ -143,13 +144,22 @@ describe('Panel del dueño (47.9)', () => {
     expect(view.lastElementChild).toHaveTextContent('—');
   });
 
-  it('Operación: los errores no tienen fuente en la base y dicen «sin dato», sin verde (ronda 6)', async () => {
+  it('Operación: sin tarjeta de errores (no hay fuente en la base); la nota manda a Sentry (rondas 6 y 10)', async () => {
     render(<AdminScreen />);
     await screen.findAllByTestId(/^kpi-/);
     openTab('ops');
-    const tile = (await screen.findByText(i18n.t('producto:adminPanel.ops.errors', { window: '24h' }))).parentElement!;
-    expect(tile).toHaveTextContent('sin dato');
-    expect(tile).not.toHaveAttribute('data-tone');
+    expect(await screen.findByText(new RegExp(i18n.t('producto:adminPanel.ops.errorsNote')))).toBeInTheDocument();
+    expect(screen.queryByText(/Errores \(/)).toBeNull();
+  });
+
+  it('regalar un plan: las opciones se llaman como se venden (plus = Pro, pro = Pro Max) (ronda 10)', async () => {
+    render(<AdminScreen />);
+    await screen.findAllByTestId(/^kpi-/);
+    await openUserDetail();
+    fireEvent.click(screen.getByRole('button', { name: i18n.t('admin.users.actions.grant_plan') }));
+    const select = await screen.findByLabelText(i18n.t('admin.users.tier'));
+    const options = [...select.querySelectorAll('option')].map((o) => [o.value, o.textContent]);
+    expect(options).toEqual([['plus', 'Pro'], ['pro', 'Pro Max']]);
   });
 
   it('al cambiar el periodo no se quedan las cifras del anterior mientras carga (ronda 6)', async () => {
@@ -186,7 +196,72 @@ describe('Panel del dueño (47.9)', () => {
     await screen.findAllByTestId(/^kpi-/);
     openTab('gdpr');
     expect(await screen.findByText(i18n.t('producto:adminPanel.gdpr.exportsNote'))).toBeInTheDocument();
-    expect(screen.queryByRole('region', { name: i18n.t('producto:adminPanel.gdpr.exports') })).toBeNull();
+    expect(screen.queryByRole('heading', { name: /Exportaciones/ })).toBeNull();
+  });
+
+  it('lo que no sigue los filtros lo dice: referidos, reportes recientes, accesos y bloqueos (ronda 8)', async () => {
+    render(<AdminScreen />);
+    await screen.findAllByTestId(/^kpi-/);
+    openTab('economy');
+    expect(await screen.findByText(i18n.t('producto:adminPanel.economy.referralsNote'))).toBeInTheDocument();
+    openTab('content');
+    expect(await screen.findByText(i18n.t('producto:adminPanel.content.recentNote'))).toBeInTheDocument();
+    openTab('security');
+    expect(await screen.findByText(i18n.t('producto:adminPanel.security.eventsNote'))).toBeInTheDocument();
+    expect(screen.getByText(i18n.t('producto:adminPanel.security.lockoutsNote'))).toBeInTheDocument();
+    openTab('revenue');
+    expect(await screen.findByText(i18n.t('producto:adminPanel.revenue.churnNote'))).toBeInTheDocument();
+  });
+
+  // Ronda 11 del verificador §7.
+  it('Economía: por motivo, cada movimiento con su signo (los grifos también entran) (ronda 11)', async () => {
+    render(<AdminScreen />);
+    await screen.findAllByTestId(/^kpi-/);
+    openTab('economy');
+    const list = await screen.findByRole('list', { name: i18n.t('producto:adminPanel.economy.byReason') });
+    expect(list).toHaveTextContent(/Módulo terminado\s*\+900/);
+    expect(list).toHaveTextContent(/−300/);
+  });
+
+  it('un plan nulo es el gratuito y se llama «Gratis», como se vende (ronda 11)', async () => {
+    render(<AdminScreen />);
+    await screen.findAllByTestId(/^kpi-/);
+    openTab('ops');
+    const table = await screen.findByRole('region', { name: i18n.t('producto:adminPanel.ops.tutorPerUser') });
+    expect(table).toHaveTextContent('Gratis');
+    expect(table).not.toHaveTextContent(/Sin plan|Free/);
+  });
+
+  it('Economía con un idioma elegido: la lista de referidos dice que es de todos (ronda 11)', async () => {
+    render(<AdminScreen />);
+    await screen.findAllByTestId(/^kpi-/);
+    openTab('economy');
+    await screen.findByText(i18n.t('producto:adminPanel.economy.referralsNote'));
+    expect(screen.queryByText(i18n.t('producto:adminPanel.economy.referralsAllLanguages'), { exact: false })).toBeNull();
+    const seg = screen.getByRole('group', { name: i18n.t('producto:adminPanel.filters.segment') });
+    fireEvent.click(within(seg).getByText(i18n.t('producto:adminPanel.filters.es')));
+    expect(await screen.findByText(i18n.t('producto:adminPanel.economy.referralsAllLanguages'), { exact: false })).toBeInTheDocument();
+  });
+
+  it('Operación: el tutor por día pinta todo el periodo, con los días sin uso a cero (ronda 11)', async () => {
+    vi.useFakeTimers({ toFake: ['Date'] });
+    vi.setSystemTime(new Date('2026-10-25T12:00:00Z'));
+    try {
+      render(<AdminScreen />);
+      await screen.findAllByTestId(/^kpi-/);
+      openTab('ops');
+      const chart = await screen.findByRole('img', { name: /Explicaciones por día/ });
+      expect(chart.getAttribute('aria-label')).toBe(i18n.t('producto:adminPanel.dayBars', {
+        label: i18n.t('producto:adminPanel.ops.tutorPerDay'), total: 7, days: 30, active: 2,
+      }));
+      const bars = chart.querySelectorAll('rect');
+      expect(bars).toHaveLength(30);
+      expect(bars[bars.length - 1].querySelector('title')?.textContent).toBe('2026-10-25: 0');
+      expect(bars[bars.length - 2].querySelector('title')?.textContent).toBe('2026-10-24: 5');
+      expect(bars[bars.length - 6].querySelector('title')?.textContent).toBe('2026-10-20: 2');
+    } finally {
+      vi.useRealTimers();
+    }
   });
 
   it('ninguna pestaña enseña undefined, NaN ni «Invalid Date» (Usuarios con la ficha abierta y Registro incluidos)', async () => {
@@ -208,8 +283,10 @@ describe('Panel del dueño (47.9)', () => {
     await screen.findAllByTestId(/^kpi-/);
     await openUserDetail();
     const detail = screen.getByRole('article');
-    expect(detail).toHaveTextContent('Plus');
-    expect(detail).toHaveTextContent('Pro');
+    // ADR-41: el código `plus` se vende como «Pro» y `pro` como «Pro Max» (ronda 10).
+    expect(detail).toHaveTextContent('Pro · ');
+    expect(detail).toHaveTextContent('Pro Max');
+    expect(detail.textContent).not.toMatch(/Plus/);
     expect(detail).toHaveTextContent('Export');
     expect(detail).toHaveTextContent('Sign-in · OK');
     expect(detail.textContent).not.toMatch(/\bplus\b|login_success|\bexport\b|success/);

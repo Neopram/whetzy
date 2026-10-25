@@ -19,7 +19,7 @@ from app.models.admin import GDPRRequest
 from app.models.auth import AuditLog, LoginAttempt
 from app.models.content import Question, Skill
 from app.models.duel import Duel
-from app.models.economy import CreditLedger, Referral
+from app.models.economy import CreditLedger, CreditReasonEnum, Referral
 from app.models.question_report import QuestionReport
 from app.models.session import Response, StudySession
 from app.models.user import User
@@ -27,6 +27,11 @@ from app.models.user import User
 logger = logging.getLogger("whetzy.admin")
 
 router = APIRouter()
+
+# 47.9 (ronda 11): «gastado» es lo que el alumno gasta (los sumideros
+# `spend_*` de CreditReasonEnum). Caducar, el clawback de un referido y el
+# ajuste del dueño también restan, pero no son gasto.
+_SPEND_REASONS = [r.value for r in CreditReasonEnum if r.value.startswith("spend_")]
 
 
 def require_admin(user: User = Depends(get_current_user)) -> User:
@@ -596,7 +601,10 @@ async def get_revenue_churn(
     segment: str = Query(default="all", pattern="^(all|es|en)$"),
     db: AsyncSession = Depends(get_db),
 ) -> dict[str, Any]:
-    """Cancelled subscriptions in the window over the paying base at its start."""
+    """Cancelled subscriptions in the window over (active now + cancelled in the window).
+
+    47.9 (ronda 8): el docstring decía «la base de pago al empezar»; la cuenta
+    real es esta, y el panel la rotula así."""
     days = int(window.removesuffix("d"))
     cutoff = datetime.now(UTC) - timedelta(days=days)
 
@@ -604,7 +612,10 @@ async def get_revenue_churn(
         select(func.count())
         .select_from(User)
         .where(User.subscription_status == "canceled")
-        .where(User.subscription_expires_at >= cutoff),
+        # Ronda 10: sin tope, una baja programada para el mes que viene contaba
+        # ya como baja del periodo.
+        .where(User.subscription_expires_at >= cutoff)
+        .where(User.subscription_expires_at <= datetime.now(UTC)),
         segment,
     )
     cancelled = (await db.execute(cancelled_q)).scalar() or 0
@@ -653,7 +664,7 @@ async def get_economy_credits(
     )
     spent_q = _segment_filter(
         select(func.coalesce(func.sum(func.abs(CreditLedger.amount)), 0)).where(
-            CreditLedger.amount < 0, CreditLedger.reason != "expire",
+            CreditLedger.amount < 0, CreditLedger.reason.in_(_SPEND_REASONS),
         )
     )
     expired_q = _segment_filter(
@@ -893,7 +904,7 @@ async def get_economy_scorecard(
         CreditLedger.amount > 0, CreditLedger.created_at >= cutoff,
     )
     spent_q = select(func.coalesce(func.sum(func.abs(CreditLedger.amount)), 0)).where(
-        CreditLedger.amount < 0, CreditLedger.reason != "expire",
+        CreditLedger.amount < 0, CreditLedger.reason.in_(_SPEND_REASONS),
         CreditLedger.created_at >= cutoff,
     )
     if segment != "all":
@@ -904,18 +915,21 @@ async def get_economy_scorecard(
     sink_source = round(spent / emitted, 4) if emitted else None
 
     total_promos_q = select(func.count(PromoCode.id)).where(PromoCode.created_at >= cutoff)
-    redeemed_promos_q = select(func.count(func.distinct(PromoCodeRedemption.promo_code_id))).where(
-        PromoCodeRedemption.redeemed_at >= cutoff,
+    # Ronda 8: de los códigos creados en el periodo, cuántos se han canjeado
+    # (antes contaba canjes de códigos viejos y la tasa podía pasar del 100 %).
+    redeemed_promos_q = (
+        select(func.count(func.distinct(PromoCodeRedemption.promo_code_id)))
+        .join(PromoCode, PromoCode.id == PromoCodeRedemption.promo_code_id)
+        .where(PromoCode.created_at >= cutoff)
     )
+    # Ronda 8: con un segmento, los códigos de ese idioma (PromoCode.language);
+    # la ronda 7 decía, mal, que un código no tiene idioma y devolvía None.
+    if segment != "all":
+        total_promos_q = total_promos_q.where(PromoCode.language == segment)
+        redeemed_promos_q = redeemed_promos_q.where(PromoCode.language == segment)
     total_promos = (await db.execute(total_promos_q)).scalar() or 0
     redeemed_promos = (await db.execute(redeemed_promos_q)).scalar() or 0
-    # Un código promocional no tiene idioma: la tasa solo existe para todos los
-    # segmentos (ronda 7: antes se enseñaba la global bajo «Español»).
-    promo_rate = (
-        round(redeemed_promos / total_promos * 100, 2)
-        if total_promos and segment == "all"
-        else None
-    )
+    promo_rate = round(redeemed_promos / total_promos * 100, 2) if total_promos else None
 
     # 47.9: sin denominador el valor es None y el estado «no_data»; antes un 0
     # de fraude salía «green» y un 0 de referidos «red» sin haber nada medido.
@@ -930,7 +944,7 @@ async def get_economy_scorecard(
     metrics = [
         {"key": "referral_registration_pct", "value": referral_pct, "unit": "%", "status": _status("referral_registration_pct", referral_pct)},
         {"key": "k_factor", "value": k_factor, "unit": "", "status": _status("k_factor", k_factor)},
-        {"key": "fraud_pct", "value": fraud_pct, "unit": "%", "status": _status("fraud_pct", fraud_pct)},
+        {"key": "fraud_pct", "value": fraud_pct, "unit": "", "status": _status("fraud_pct", fraud_pct)},
         {"key": "sink_source_ratio", "value": sink_source, "unit": "", "status": _status("sink_source_ratio", sink_source)},
         {"key": "promo_redemption_rate", "value": promo_rate, "unit": "%", "status": _status("promo_redemption_rate", promo_rate)},
     ]
@@ -952,7 +966,9 @@ async def get_tutor_usage(
 ) -> dict[str, Any]:
     from app.models.tutor_usage import TutorUsage
 
-    cutoff = (datetime.now(UTC) - timedelta(days=days)).date()
+    # 47.9 (ronda 11): «N días» son hoy y los N − 1 anteriores; con `days` a secas
+    # entraban N + 1 fechas.
+    cutoff = (datetime.now(UTC) - timedelta(days=days - 1)).date()
 
     rows = (
         await db.execute(
@@ -1234,6 +1250,13 @@ async def get_metrics_engagement(
         .order_by(desc("attempts"))
         .limit(10)
     )
+    # 47.9 (verificador §7, ronda 8): la lista ignoraba el segmento.
+    if segment != "all":
+        top_skills_q = (
+            top_skills_q.join(StudySession, StudySession.id == Response.session_id)
+            .join(User, User.id == StudySession.user_id)
+            .where(User.language == segment)
+        )
     rows = (await db.execute(top_skills_q)).all()
     # 47.9: con name_en, para que el panel en inglés no enseñe el nombre en español.
     top_skills = [
@@ -1327,20 +1350,24 @@ async def get_metrics_reports(
 
 
 @router.get("/ops/deploy-info", dependencies=[Depends(require_admin)])
-async def get_deploy_info() -> dict[str, Any]:
+async def get_deploy_info(db: AsyncSession = Depends(get_db)) -> dict[str, Any]:
     import importlib
     import os
-    import pathlib
     import sys
 
     # 47.9: lo que no se sabe va como null, no como la cadena «unknown» (el panel
     # la pintaba como fecha: «Invalid Date»).
+    # 47.9 (verificador §7, ronda 9): era el fichero que ordena último por nombre
+    # (20261022_track_blueprint), no la cabeza (20261022_perfil_publico). Ahora
+    # la revisión que la base tiene aplicada, que es lo que interesa al dueño.
+    from sqlalchemy import inspect, text
+
     alembic_head: str | None = None
-    versions_dir = pathlib.Path(__file__).resolve().parents[4] / "alembic" / "versions"
-    if versions_dir.is_dir():
-        files = sorted(versions_dir.glob("*.py"), key=lambda p: p.name, reverse=True)
-        if files:
-            alembic_head = files[0].stem
+    # Sin la tabla (base creada sin Alembic, como en los tests) no hay dato.
+    if await db.run_sync(lambda s: inspect(s.connection()).has_table("alembic_version")):
+        alembic_head = (
+            await db.execute(text("SELECT version_num FROM alembic_version"))
+        ).scalar()
 
     app_version = getattr(importlib.import_module("app"), "__version__", None)
     start_time = os.environ.get("APP_START_TIME") or None

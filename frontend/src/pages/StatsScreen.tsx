@@ -11,8 +11,9 @@ import { TrackIcon } from '../components/common/AppIcon';
 import { Loading } from '../components/common/Loading';
 import { ErrorState } from '../components/common/ErrorState';
 import { CountUp } from '../components/quiz/CountUp';
-import { useReducedMotion } from 'framer-motion';
+
 import { DUR } from '../lib/motion';
+import { useStillMotion } from '../lib/useStillMotion';
 
 // ADR-60: ni la ruta ni la skill se enseñan como % del modelo mientras no
 // esté calibrado. La ruta, por skills dominadas (un hecho); la skill, por banda.
@@ -35,7 +36,7 @@ export function StatsScreen() {
   const dash = useApi(() => progressApi.dashboard(), []);
   const skills = useApi(() => progressApi.skills(), []);
   const { t } = useTranslation();
-  const reduce = useReducedMotion() ?? false;
+  const reduce = useStillMotion() ?? false;
 
   // Solo las rutas empezadas: el panel devuelve las 35 y listarlas todas a 0 %
   // (o promediarlas) escondía el progreso real, como pasaba en Hoy.

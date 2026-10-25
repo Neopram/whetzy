@@ -1,6 +1,7 @@
 import { useState, useEffect, useCallback, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
-import { motion, useReducedMotion } from 'framer-motion';
+import { motion } from 'framer-motion';
+import { useStillMotion } from '../lib/useStillMotion';
 import { DUR } from '../lib/motion';
 import { emit as emitFx } from '../lib/feedbackFx';
 import { useAppStore } from '../stores/useAppStore';
@@ -166,7 +167,7 @@ export function DuelScreen() {
 
   // ── Render ────────────────────────────────────────────────────────────────
   // 46.15 C: el resultado del servidor cierra la sesión (nivel 3), una vez.
-  const reduce = useReducedMotion();
+  const reduce = useStillMotion();
   useEffect(() => {
     if (duelResult) emitFx({ type: 'session_end' });
   }, [duelResult]);
@@ -243,7 +244,7 @@ export function DuelScreen() {
               data-testid="duel-option"
               className={`${styles.option} ${selected === i ? styles.optionSelected : ''} ${
                 feedback?.correct_index === i ? styles.optionCorrect : ''
-              }`}
+              } ${feedback && selected === i && !feedback.correct ? styles.optionWrong : ''}`}
               onClick={() => handleAnswer(i)}
               disabled={selected !== null || submitting}
             >

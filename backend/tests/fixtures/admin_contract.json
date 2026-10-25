@@ -98,7 +98,8 @@
       "summary.by_reason.*": "number",
       "entries[].created_at": "string",
       "entries[].reason": "string",
-      "entries[].amount": "number"
+      "entries[].amount": "number",
+      "summary.expired": "number"
     },
     "/admin/economy/referrals?status=activated,credited&limit=20&offset=0": {
       "total": "number",
@@ -133,16 +134,13 @@
       "database": "string",
       "timestamp": "string"
     },
-    "/admin/ops/errors?window=24h": {
-      "window": "string",
-      "error_count": "number|null"
-    },
     "/admin/ops/database": {
       "tables.users": "number",
       "tables.study_sessions": "number",
       "tables.responses": "number"
     },
     "/admin/ops/tutor-usage?days=30": {
+      "days": "number",
       "per_user[].email": "string",
       "per_user[].tier": "string|null",
       "per_user[].total_explanations": "number",
@@ -151,9 +149,7 @@
       "per_day[].total": "number"
     },
     "/admin/ops/deploy-info": {
-      "alembic_head": "string|null",
-      "app_version": "string|null",
-      "app_start_time": "string|null"
+      "alembic_head": "string|null"
     },
     "/admin/security/auth-events?limit=50": {
       "events[].timestamp": "string",

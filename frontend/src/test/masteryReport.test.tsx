@@ -85,5 +85,7 @@ describe('Cartera — comprar el informe', () => {
     balance.mockResolvedValue({ balance: 299, currency: 'credits', expires_in_days: 80 });
     render(<WalletScreen />);
     expect(await screen.findByRole('button', { name: 'Generar' })).toBeDisabled();
+    // Verificador §7 de 47.6: desactivado sin decir por qué.
+    expect(screen.getByText('Te falta 1 crédito')).toBeInTheDocument();
   });
 });
