@@ -1,4 +1,6 @@
 import { test, expect } from '@playwright/test';
+import { readFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
 import { registerUser, markLessonSeen, answerCurrentQuestion, uniqueUsername, waitForAnimations } from './helpers';
 
 /**
@@ -232,3 +234,44 @@ function report(allFindings: Finding[]) {
   console.log(allFindings.length === 0 ? 'Sin objetivos por debajo de 44x44px.' : `${allFindings.length} objetivo(s):\n${summary}`);
   expect(allFindings, summary).toHaveLength(0);
 }
+
+// 47.9 (verificador §7, ronda 12): el criterio pide «táctiles en /admin» y
+// ninguna prueba lo medía. Un e2e no puede darse rol `owner` con 2FA, así que
+// el panel sale con las respuestas de la forma real de cada endpoint (el mismo
+// fixture que el contrato compartido), como en admin.spec y capturas-47.
+const ADMIN_BODIES: Record<string, unknown> = JSON.parse(
+  readFileSync(fileURLToPath(new URL('../src/test/fixtures/adminBodies.json', import.meta.url)), 'utf8'),
+).bodies;
+const ADMIN_TABS = ['Resumen', 'Crecimiento', 'Ingresos', 'Economía', 'Contenido', 'Operación', 'Seguridad', 'RGPD', 'Registro', 'Usuarios'];
+
+test.describe('47.9: objetivos tactiles >= 44x44px en /admin', () => {
+  test.use({ viewport: VIEWPORT });
+  test('cada pestaña y la ficha de un usuario', async ({ page }) => {
+    test.setTimeout(240_000);
+    await registerUser(page, { username: uniqueUsername('e2e_touch_admin_'), displayName: 'Dueño' });
+    await page.route('**/api/v1/admin/**', (route) => {
+      const url = new URL(route.request().url());
+      const path = url.pathname.slice(url.pathname.indexOf('/admin/')).replace(/^\/admin\/users\/[0-9a-f-]{36}$/, '/admin/users/{user_id}');
+      const body = ADMIN_BODIES[path];
+      return body === undefined
+        ? route.fallback()
+        : route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(body) });
+    });
+    await page.goto('/admin');
+    const allFindings: Finding[] = [];
+    for (const tab of ADMIN_TABS) {
+      await page.getByRole('tab', { name: tab, exact: true }).click();
+      await expect(page.getByRole('tab', { name: tab, exact: true })).toHaveAttribute('aria-selected', 'true');
+      await expect(page.locator('[aria-busy="true"]:visible')).toHaveCount(0, { timeout: 15_000 });
+      await waitForAnimations(page);
+      allFindings.push(...await auditTargets(page, `Admin — ${tab}`));
+    }
+    await page.getByLabel('Buscar por email, usuario o id').fill('test');
+    await page.getByRole('button', { name: 'Buscar', exact: true }).click();
+    await page.getByRole('button', { name: /anabanana/ }).click();
+    await expect(page.getByRole('article')).toBeVisible({ timeout: 15_000 });
+    await waitForAnimations(page);
+    allFindings.push(...await auditTargets(page, 'Admin — ficha'));
+    report(allFindings);
+  });
+});

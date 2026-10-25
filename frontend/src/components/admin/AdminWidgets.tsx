@@ -96,7 +96,7 @@ export function BarList({ items, label, format, signed = false }: { items: { key
   const max = Math.max(1, ...items.map((i) => Math.abs(i.value)));
   const shown = (v: number) => {
     const text = format ? format(signed ? Math.abs(v) : v) : String(signed ? Math.abs(v) : v);
-    return signed ? `${v < 0 ? '−' : '+'}${text}` : text;
+    return signed && v !== 0 ? `${v < 0 ? '−' : '+'}${text}` : text;
   };
   if (items.length === 0) return <Empty />;
   return (
