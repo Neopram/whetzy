@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { motion, useReducedMotion } from 'framer-motion';
+import { motion } from 'framer-motion';
 import { DUR } from '../lib/motion';
 import { emit as emitFx } from '../lib/feedbackFx';
 import {
@@ -21,6 +21,9 @@ import { showToast } from '../components/common/Toast';
 import { useBackGuard } from '../lib/screenHistory';
 import styles from './MockExamScreen.module.css';
 import { Loading } from '../components/common/Loading';
+import { Button } from '../components/common/Button';
+import btn from '../components/common/Button.module.css';
+import { useStillMotion } from '../lib/useStillMotion';
 
 type Phase = 'intro' | 'running' | 'grading' | 'result';
 /** `mock` rehearses the real exam; `certifying` is the paid sitting that can earn a certificate (38.7). */
@@ -30,8 +33,8 @@ interface Props {
   trackId: string;
   /** Blueprint figures shown before starting, so the learner knows what they
    *  are committing to. The server is the authority once the exam begins. */
-  questionCount: number;
-  durationMinutes: number;
+  questionCount: number | null;
+  durationMinutes: number | null;
   onExit?: () => void;
 }
 
@@ -143,7 +146,7 @@ export function MockExamScreen({ trackId, questionCount, durationMinutes, onExit
   );
 
   // 46.15 C: el resultado del servidor cierra la sesión (nivel 3), una vez.
-  const reduce = useReducedMotion();
+  const reduce = useStillMotion();
   useEffect(() => {
     if (phase === 'result' && report) emitFx({ type: 'session_end' });
   }, [phase, report]);
@@ -154,14 +157,17 @@ export function MockExamScreen({ trackId, questionCount, durationMinutes, onExit
         <h1 className={styles.title}>{t('mockExam.title')}</h1>
         <RetiredCertNotice trackId={trackId} />
         <p className={styles.intro}>{t('mockExam.intro')}</p>
-        <p className={styles.format}>
-          {t('mockExam.format', { count: questionCount, minutes: durationMinutes })}
-        </p>
+        {/* Sin el formato del track no se inventa ninguno (34.6). */}
+        {questionCount != null && durationMinutes != null && (
+          <p className={styles.format}>
+            {t('mockExam.format', { count: questionCount, minutes: durationMinutes })}
+          </p>
+        )}
         <p className={styles.intro}>{t('trackExam.unansweredCountsWrong')}</p>
         {error && <p className={styles.error} role="alert">{error}</p>}
-        <button className={styles.primary} onClick={() => void start('mock')} disabled={phase === 'grading'}>
+        <Button className={styles.wide} onClick={() => void start('mock')} disabled={phase === 'grading'}>
           {phase === 'grading' ? t('mockExam.starting') : t('mockExam.start')}
-        </button>
+        </Button>
 
         {access && (
           <section className={styles.certifying} aria-labelledby="certifying-title" data-testid="certifying">
@@ -174,17 +180,17 @@ export function MockExamScreen({ trackId, questionCount, durationMinutes, onExit
               <p className={styles.intro} role="note">{t('mockExam.certUnavailable')}</p>
             )}
             {access.available && !access.can_start && (
-              <a className={styles.primary} href={checkoutHref('certification', trackId)}>
+              <a className={`${btn.btn} ${btn.primary} ${btn.md} ${btn.full}`} href={checkoutHref('certification', trackId)}>
                 {t('mockExam.certBuy')}
               </a>
             )}
-            <button
-              className={styles.secondary}
+            <Button
+              variant="ghost" className={styles.wide}
               onClick={() => void start('certifying')}
               disabled={phase === 'grading' || !access.can_start}
             >
               {t('mockExam.certStart')}
-            </button>
+            </Button>
           </section>
         )}
       </div>
@@ -267,13 +273,13 @@ export function MockExamScreen({ trackId, questionCount, durationMinutes, onExit
         </ul>
 
         <p className={styles.elapsed}>{t('mockExam.elapsed', { minutes: elapsedMinutes })}</p>
-        <button className={styles.primary} onClick={() => void start()}>
+        <Button className={styles.wide} onClick={() => void start()}>
           {mode === 'certifying' ? t('mockExam.certRetry') : t('mockExam.retry')}
-        </button>
+        </Button>
         {onExit && (
-          <button className={styles.secondary} onClick={onExit}>
+          <Button variant="ghost" className={styles.wide} onClick={onExit}>
             {t('back')}
-          </button>
+          </Button>
         )}
       </div>
     );

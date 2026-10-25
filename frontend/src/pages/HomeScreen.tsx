@@ -1,10 +1,13 @@
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
+import { AnimatePresence, motion } from 'framer-motion';
 import { useAppStore } from '../stores/useAppStore';
 import { ProgressBar } from '../components/common/ProgressBar';
 import { Card } from '../components/common/Card';
 import { StreakFreezeShop } from '../components/home/StreakFreezeShop';
+import { StreakMilestones } from '../components/home/StreakMilestones';
+import { MissionList } from '../components/home/MissionList';
+import { BandBar } from '../components/common/BandBar';
 import { useApi } from '../hooks/useApi';
 import { content as contentApi, exams, progress as progressApi, gamification, type SkillMasteryDetail } from '../services/api';
 import { listVariants, listItemVariants } from '../lib/motion';
@@ -18,6 +21,8 @@ import { LeverCard } from '../components/readiness/LeverCard';
 import styles from './HomeScreen.module.css';
 import { TrackIcon } from '../components/common/AppIcon';
 import { Loading } from '../components/common/Loading';
+import { Button } from '../components/common/Button';
+import { useStillMotion } from '../lib/useStillMotion';
 
 // Saludo entero por clave: «Buenos» + «noches» salía «Buenos noches».
 function greetingKey(): 'home.greetingMorning' | 'home.greetingAfternoon' | 'home.greetingEvening' {
@@ -100,7 +105,7 @@ export function HomeScreen() {
   const correct = practicedSkills.reduce((sum, s) => sum + s.correct_count, 0);
   // 46.3b: lo que cambió desde la última visita se celebra una vez (foto en
   // localStorage, lib/homeMoments.ts). Sin foto previa no se celebra nada.
-  const reduceMotion = useReducedMotion();
+  const reduceMotion = useStillMotion();
   const [missionsJustDone, setMissionsJustDone] = useState<string[]>([]);
   const [skillsJustUp, setSkillsJustUp] = useState<string[]>([]);
   // 46.12: rutas con más skills dominadas que en la foto, con su valor anterior.
@@ -120,9 +125,10 @@ export function HomeScreen() {
   }, [missions.data, user.id]);
   useEffect(() => {
     if (!skills.data) return;
-    setSkillsJustUp(
-      bandMoments(user.id, skills.data.filter((s) => s.attempts > 0).map((s) => ({ id: s.skill_id, band: bandForSkill(s) }))),
-    );
+    const up = bandMoments(user.id, skills.data.filter((s) => s.attempts > 0).map((s) => ({ id: s.skill_id, band: bandForSkill(s) })));
+    setSkillsJustUp(up);
+    // 47.3 (ADR-72): una skill que subió de banda desde la última visita suena una vez.
+    if (up.length > 0) emitFx({ type: 'unlock' });
   }, [skills.data, user.id]);
 
   const avgElo = practicedSkills.length > 0
@@ -138,9 +144,9 @@ export function HomeScreen() {
           {activeTrackId
             ? <span>{t('home.activeTrack', { name: activeTrack ? (lang === 'es' ? activeTrack.name_es : activeTrack.name_en) : activeTrackId })}</span>
             : <span>{t('home.noActiveTrack')}</span>}
-          <button type="button" className={styles.link} onClick={browseTracks}>
+          <Button type="button" variant="text" onClick={browseTracks}>
             {activeTrackId ? t('home.changeTrack') : t('home.chooseTrack')}
-          </button>
+          </Button>
         </p>
       </motion.header>
 
@@ -157,24 +163,55 @@ export function HomeScreen() {
       <div className={styles.topGrid}>
         <motion.section className={styles.readiness} variants={listItemVariants} aria-label={t('home.bandTitle')}>
           <p className={styles.bandLabel}>{t('home.bandTitle')}</p>
-          <p className={`${styles.bandName} ${styles[BAND_CLASS[band]]}`} data-testid="home-band">
-            {t(`bands.${band}`)}
-          </p>
-          <p className={styles.gaugeMeta}>
-            <span className={styles.readyDot} aria-hidden="true" />
-            {t('bands.evidence', { answers, correct })}
-          </p>
-          <p className={styles.threshold}>
-            {band === 'insufficient'
-              // Aquí se suman las respuestas de todas las skills: «menos de 7
-              // respuestas» contradecía un total de 40. Lo que falta es por skill.
-              ? t('bands.why.insufficientPerSkill', { n: MIN_EVIDENCE_ANSWERS })
-              : t('home.bandCounts', {
-                strong: bandCount('strong'),
-                developing: bandCount('developing'),
-                insufficient: bandCount('insufficient'),
-              })}
-          </p>
+          {/* Revisión de UI del 2026-10-23: sin skills cargadas, `overallBand([])`
+              es «Evidencia insuficiente»; mientras cargaban o si fallaban, un
+              fallo de red se leía como un diagnóstico del alumno. Mientras carga,
+              la banda guarda su sitio oculta (sin ella, al llegar los datos
+              empujaba «Siguiente paso»: CLS 0,043 en esqueletos.spec) y el
+              esqueleto va encima. */}
+          {skills.loading && (
+            <div className={styles.bandLoading} data-testid="home-band-loading">
+              <Loading label={t('home.loading')} shape="line" />
+            </div>
+          )}
+          {skills.error !== null ? (
+            <>
+              <p className={styles.threshold} role="alert">{t('home.bandError')}</p>
+              <Button className={styles.study} onClick={skills.reload}>
+                {t('home.retryBand')}
+              </Button>
+            </>
+          ) : (
+            <div className={skills.loading ? styles.bandPending : styles.bandBody} aria-hidden={skills.loading || undefined}>
+              <p className={`${styles.bandName} ${styles[BAND_CLASS[band]]}`} data-testid={skills.loading ? undefined : 'home-band'}>
+                {t(`bands.${band}`)}
+              </p>
+              <p className={styles.gaugeMeta}>
+                <span className={styles.readyDot} aria-hidden="true" />
+                {t('bands.evidence', { answers, correct })}
+              </p>
+              <p className={styles.threshold}>
+                {band === 'insufficient'
+                  // Aquí se suman las respuestas de todas las skills: «menos de 7
+                  // respuestas» contradecía un total de 40. Lo que falta es por skill.
+                  ? t('bands.why.insufficientPerSkill', { n: MIN_EVIDENCE_ANSWERS })
+                  : t('home.bandCounts', {
+                    strong: bandCount('strong'),
+                    developing: bandCount('developing'),
+                    insufficient: bandCount('insufficient'),
+                  })}
+              </p>
+              {/* 47.3: los mismos recuentos, a la vista (ADR-60: sin porcentajes). */}
+              {skillBands.length > 0 && (
+                <BandBar
+                  className={styles.bandBar}
+                  strong={bandCount('strong')}
+                  developing={bandCount('developing')}
+                  insufficient={bandCount('insufficient')}
+                />
+              )}
+            </div>
+          )}
         </motion.section>
 
         <motion.section className={styles.next} variants={listItemVariants} aria-label={t('home.nextStep')}>
@@ -191,12 +228,12 @@ export function HomeScreen() {
             // Segundo §7 de 43.5: si el currículo no carga no hay forma de
             // saber la siguiente lección; lanzar un quiz entonces es lo mismo
             // que pulsar mientras carga. Se ofrece reintentar.
-            <motion.button className={styles.btnStudy} onClick={cur.reload} whileTap={{ scale: 0.98 }}>
+            <Button className={styles.study} onClick={cur.reload}>
               {t('home.retry')}
-            </motion.button>
+            </Button>
           ) : (
-          <motion.button
-            className={styles.btnStudy}
+          <Button
+            className={styles.study}
             // §7 de 43.5: mientras carga el currículo de la ruta activa no se
             // sabe cuál es la siguiente lección; pulsar entonces lanzaba un quiz
             // y el backend respondía `needs_lesson`. Sin ruta activa no hay
@@ -207,10 +244,9 @@ export function HomeScreen() {
               if (nextLessonId) startLesson(nextLessonId);
               else startQuiz('study', 10, activeTrackId ? { trackId: activeTrackId } : undefined);
             }}
-            whileTap={{ scale: 0.98 }}
           >
             {t('home.studyNow')}
-          </motion.button>
+          </Button>
           )}
         </motion.section>
       </div>
@@ -225,9 +261,9 @@ export function HomeScreen() {
                 <p className={styles.reviewCount}>
                   <strong>{reviewsDue}</strong> {t('home.reviewsPending')}
                 </p>
-                <button type="button" className={styles.btnSecondary} onClick={() => startQuiz('review', reviewsDue, activeTrackId ? { trackId: activeTrackId } : undefined)}>
+                <Button type="button" variant="ghost" className={styles.alignStart} onClick={() => startQuiz('review', reviewsDue, activeTrackId ? { trackId: activeTrackId } : undefined)}>
                   {t('home.review')}
-                </button>
+                </Button>
               </>
             ) : (
               // «Vuelve mañana» no casa con una lista de skills que se olvidan hoy.
@@ -287,6 +323,7 @@ export function HomeScreen() {
             <p className={styles.muted}>
               {t('home.freeze', { count: user.streakFreezeAvailable })} {t('home.streakKind')}
             </p>
+            <StreakMilestones streak={streak} />
             <StreakFreezeShop />
           </Card>
         </motion.div>
@@ -296,9 +333,9 @@ export function HomeScreen() {
         <motion.section className={styles.section} variants={listItemVariants}>
           <div className={styles.cardHeader}>
             <h2 className={styles.sectionTitle}>{activeTrackId ? t('home.otherTracks') : t('home.yourTracks')}</h2>
-            <button type="button" className={styles.link} onClick={() => setScreen('tracks')}>
+            <Button type="button" variant="text" onClick={() => setScreen('tracks')}>
               {t('home.allTracks')} →
-            </button>
+            </Button>
           </div>
           <div className={styles.trackList}>
             {shownTracks.map((tr) => (
@@ -348,50 +385,13 @@ export function HomeScreen() {
       {missions.data?.length !== 0 && (
         <motion.div variants={listItemVariants}>
           <Card className={styles.panel}>
-            <div className={styles.cardHeader}>
-              <h2 className={styles.cardTitle}>{t('home.missions')}</h2>
-              {missions.data && (
-                <MissionsCount
-                  done={missions.data.filter((m) => m.completed).length}
-                  total={missions.data.length}
-                  // 46.12: cuenta desde las que ya estaban completas en la foto.
-                  from={missionsJustDone.length > 0 && !reduceMotion
-                    ? missions.data.filter((m) => m.completed).length - missionsJustDone.length
-                    : undefined}
-                />
-              )}
-            </div>
-            {missions.loading && <Loading label={t('home.loading')} shape="line" />}
-            {missions.data?.map((m) => {
-              const name = lang === 'es' ? m.mission.name_es : m.mission.name_en;
-              return (
-                <div key={m.mission.id} className={styles.mission}>
-                  <div className={styles.missionInfo}>
-                    <p className={styles.missionTitle}>{name}</p>
-                    <ProgressBar
-                      value={m.progress}
-                      max={m.mission.target_value}
-                      label={t('a11y.progressMission', { name })}
-                      color={m.completed ? 'var(--le-green)' : 'var(--le-blue)'}
-                      height={6}
-                    />
-                  </div>
-                  <span className={m.completed ? styles.missionDone : styles.missionXp}>
-                    {missionsJustDone.includes(m.mission.id) && (
-                      <svg className={styles.check} viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" data-testid="mission-check">
-                        <motion.path
-                          d="M3 8.5 6.5 12 13 4.5"
-                          initial={reduceMotion ? false : { pathLength: 0 }}
-                          animate={{ pathLength: 1 }}
-                          transition={{ duration: 0.3, ease: 'easeOut' }}
-                        />
-                      </svg>
-                    )}
-                    {m.completed ? t('home.done') : `+${m.mission.xp_reward} XP`}
-                  </span>
-                </div>
-              );
-            })}
+            {missions.loading && (
+              <>
+                <h2 className={styles.cardTitle}>{t('home.missions')}</h2>
+                <Loading label={t('home.loading')} shape="line" />
+              </>
+            )}
+            {missions.data && <MissionList missions={missions.data} lang={lang} justDone={missionsJustDone} />}
           </Card>
         </motion.div>
       )}
@@ -460,14 +460,5 @@ export function HomeScreen() {
         </div>
       </motion.section>
     </motion.div>
-  );
-}
-
-/** «n/m» de las misiones (46.12): si hay `from`, cuenta desde ahí. */
-function MissionsCount({ done, total, from }: { done: number; total: number; from?: number }) {
-  return (
-    <span className={styles.badge} data-testid="missions-count" data-from={from}>
-      {from === undefined ? done : <CountUp value={done} from={from} state="run" durationMs={600} />}/{total}
-    </span>
   );
 }

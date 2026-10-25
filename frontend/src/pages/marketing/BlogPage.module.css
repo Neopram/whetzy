@@ -54,8 +54,6 @@
   color: var(--le-text-secondary);
 }
 
-.readMore,
-.backLink,
 .langSwitch {
   background: none;
   border: none;
@@ -65,15 +63,8 @@
   font-weight: var(--le-fw-semibold);
   cursor: pointer;
 }
-.readMore:hover,
-.backLink:hover,
 .langSwitch:hover {
   text-decoration: underline;
-}
-
-.backLink {
-  display: inline-block;
-  margin-bottom: var(--le-space-lg);
 }
 
 .langSwitch {
@@ -161,3 +152,6 @@
 .notFound {
   color: var(--le-text-secondary);
 }
+
+/* Volver y Leer más son el Button común (34.3): aquí solo su separación. */
+.backLink { margin-bottom: var(--le-space-lg); }

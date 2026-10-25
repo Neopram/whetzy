@@ -37,8 +37,7 @@
   border-color: var(--le-brand);
 }
 
-.answer:focus-visible,
-.dismiss:focus-visible {
+.answer:focus-visible {
   outline: 2px solid var(--le-brand);
   outline-offset: 2px;
 }
@@ -54,18 +53,6 @@
 .note {
   color: var(--le-text-muted);
   font-size: var(--le-fs-xs);
-}
-
-.dismiss {
-  min-height: 44px;
-  padding: 0 var(--le-space-xs);
-  border: 0;
-  background: none;
-  color: var(--le-text-secondary);
-  font: inherit;
-  font-size: var(--le-fs-sm);
-  text-decoration: underline;
-  cursor: pointer;
 }
 
 .thanks {

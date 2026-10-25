@@ -1,6 +1,27 @@
 import { test, expect, type Route } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
+import { readFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
 import { formatViolations, registerUser, uniqueUsername } from './helpers';
+
+// 47.9: respuestas con la forma real de cada endpoint (src/test/fixtures/adminBodies.json,
+// comprobadas contra el contrato compartido en adminContract.test.ts). El mock viejo
+// inventaba campos (`total_users` en /metrics/users) y tapaba que el panel no los recibía.
+const BODIES: Record<string, unknown> = JSON.parse(
+  // Los specs son módulos ES: la ruta sale de import.meta.url (e2e.esm.test.ts).
+  readFileSync(fileURLToPath(new URL('../src/test/fixtures/adminBodies.json', import.meta.url)), 'utf8'),
+).bodies;
+
+async function serveAdminBodies(page: import('@playwright/test').Page) {
+  await page.route('**/api/v1/admin/**', (route) => {
+    const url = new URL(route.request().url());
+    const path = url.pathname.slice(url.pathname.indexOf('/admin/'));
+    const body = BODIES[path];
+    return body === undefined
+      ? route.fallback()
+      : route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(body) });
+  });
+}
 
 /**
  * 44.3 (docs/PLAN_BACKOFFICE.md): pestañas «Usuarios» y «Registro».
@@ -24,8 +45,10 @@ const ANA = {
     paddle_subscription_id: null, granted_tier: null, granted_tier_expires_at: null, certification_purchases: [],
   },
   progress: { target_track_id: null, target_certification_id: null, skills_practiced: 3, answers: 42, level: 2, current_streak: 1 },
-  security: { recent_events: [] },
-  gdpr: { pending: [] },
+  // Con un elemento cada una, para que la ficha pinte (y axe revise) esas listas
+  // y su traducción (verificador §7 de 47.9, ronda 3).
+  security: { recent_events: [{ action: 'login_failed', result: 'failed', timestamp: '2026-10-24T08:00:00Z' }] },
+  gdpr: { pending: [{ type: 'export', status: 'pending', created_at: '2026-10-22T00:00:00Z' }] },
 };
 
 for (const width of [390, 1280]) {
@@ -35,6 +58,9 @@ for (const width of [390, 1280]) {
 
     const sent: { url: string; body: unknown }[] = [];
     const json = (route: Route, body: unknown) => route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(body) });
+    // La pestaña que abre por defecto (Resumen) también es del dueño: sin
+    // simularla, el 403 real pinta el aviso «solo para el dueño» (34.8).
+    await serveAdminBodies(page);
     await page.route('**/api/v1/admin/users?**', (r) => json(r, {
       items: [{ id: ANA.id, username: 'anabanana', email_masked: 'fe***@gmail.com', created_at: ANA.account.created_at, status: 'active' }],
       page: 1, page_size: 20, total: 1,
@@ -46,13 +72,15 @@ for (const width of [390, 1280]) {
     });
 
     await page.goto('/admin');
-    await page.getByRole('button', { name: 'Usuarios', exact: true }).click();
+    await page.getByRole('tab', { name: 'Usuarios', exact: true }).click();
     await page.getByLabel('Buscar por email, usuario o id').fill('fede');
     await page.getByRole('button', { name: 'Buscar', exact: true }).click();
     await expect(page.getByText('fe***@gmail.com')).toBeVisible();
     await page.getByRole('button', { name: /anabanana/ }).click();
     await expect(page.getByRole('heading', { name: 'Ficha de anabanana' })).toBeVisible();
     await expect(page.getByText('federica@gmail.com')).toBeVisible();
+    await expect(page.getByText(/Entrada fallida · Falló/)).toBeVisible();
+    await expect(page.getByText('Exportación')).toBeVisible();
 
     const axeFicha = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa']).analyze();
     expect(axeFicha.violations, formatViolations(axeFicha.violations)).toHaveLength(0);
@@ -72,17 +100,38 @@ for (const width of [390, 1280]) {
   });
 }
 
-test('un alumno no ve «Admin» en su perfil y el backend le niega la búsqueda', async ({ page }) => {
+test('un alumno no ve «Admin» en su perfil y el backend le niega el panel', async ({ page }) => {
   await registerUser(page, { username: uniqueUsername('e2e_alu_'), displayName: 'Alumno' });
   await page.getByRole('button', { name: 'Yo', exact: true }).click();
   await expect(page.getByRole('button', { name: /Panel de administración|Admin/ })).toHaveCount(0);
 
-  // Aunque escriba la URL a mano, el servidor dice que no (sin simular nada).
+  // Aunque escriba la URL a mano, el servidor dice que no (sin simular nada) y
+  // la pantalla lo dice en vez de ofrecer pestañas y «Reintentar» (34.8).
+  const metricas = page.waitForResponse((r) => r.url().includes('/api/v1/admin/metrics/'));
   await page.goto('/admin');
-  await page.getByRole('button', { name: 'Usuarios', exact: true }).click();
-  await page.getByLabel('Buscar por email, usuario o id').fill('fede');
-  const respuesta = page.waitForResponse((r) => r.url().includes('/api/v1/admin/users?'));
-  await page.getByRole('button', { name: 'Buscar', exact: true }).click();
-  expect((await respuesta).status()).toBe(403);
-  await expect(page.getByRole('alert')).toBeVisible();
+  expect((await metricas).status()).toBe(403);
+  await expect(page.getByText('Este panel es solo para la cuenta del dueño.')).toBeVisible();
+  await expect(page.getByRole('tab', { name: 'Usuarios', exact: true })).toHaveCount(0);
+
 });
+
+// 47.9: cada pestaña del panel, con datos de forma real, sin violaciones de axe y
+// sin desbordar a 390 px.
+for (const width of [390, 1280]) {
+  test(`panel del dueño: cada pestaña pinta sus datos, axe limpio (${width} px)`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 });
+    await registerUser(page, { username: uniqueUsername('e2e_pan_'), displayName: 'Dueño' });
+    await serveAdminBodies(page);
+    await page.goto('/admin');
+    await expect(page.getByTestId(/^kpi-/).first()).toBeVisible();
+    for (const tab of ['Resumen', 'Crecimiento', 'Ingresos', 'Economía', 'Contenido', 'Operación', 'Seguridad', 'RGPD']) {
+      await page.getByRole('tab', { name: tab, exact: true }).click();
+      await expect(page.getByRole('tab', { name: tab, exact: true })).toHaveAttribute('aria-selected', 'true');
+      await expect(page.getByRole('heading', { level: 2 }).first()).toBeVisible();
+      await expect(page.getByText(/undefined|NaN/)).toHaveCount(0);
+      const axe = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa']).analyze();
+      expect(axe.violations, `${tab}: ${formatViolations(axe.violations)}`).toHaveLength(0);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), tab).toBe(true);
+    }
+  });
+}

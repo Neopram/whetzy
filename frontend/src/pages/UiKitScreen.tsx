@@ -1,5 +1,7 @@
 import { useState } from 'react';
+import { GameIcon } from '../components/common/AppIcon';
 import { Badge } from '../components/common/Badge';
+import { BandBar } from '../components/common/BandBar';
 import { Button } from '../components/common/Button';
 import { Card } from '../components/common/Card';
 import { EmptyState } from '../components/common/EmptyState';
@@ -10,7 +12,10 @@ import { ProgressBar } from '../components/common/ProgressBar';
 import { Sheet } from '../components/common/Sheet';
 import { Skeleton, SkeletonText } from '../components/common/Skeleton';
 import { TabsNav, type TabItem } from '../components/common/TabsNav';
+import { SkillNode } from '../components/tracks/SkillNode';
 import { showToast, Toast } from '../components/common/Toast';
+import { TopBar } from '../components/layout/TopBar';
+import { BottomNav } from '../components/layout/BottomNav';
 import styles from './UiKitScreen.module.css';
 
 /**
@@ -28,7 +33,7 @@ const BUTTON_SIZES = ['xs', 'sm', 'md', 'lg', 'xl'] as const;
 const BADGE_VARIANTS = ['brand', 'green', 'gold', 'orange', 'muted'] as const;
 
 const TABS: TabItem<'a' | 'b' | 'c'>[] = [
-  { id: 'a', label: 'Con icono', icon: '🎯' },
+  { id: 'a', label: 'Con icono', icon: <GameIcon name="diana" size={20} /> },
   { id: 'b', label: 'Con insignia', badge: 3 },
   { id: 'c', label: 'Sin nada' },
 ];
@@ -46,6 +51,7 @@ export function UiKitScreen() {
   const [modalOpen, setModalOpen] = useState(false);
   const [sheetOpen, setSheetOpen] = useState(false);
   const [tab, setTab] = useState<'a' | 'b' | 'c'>('a');
+  const [node, setNode] = useState<'a' | 'b' | 'c' | null>(null);
 
   return (
     <div className={styles.page}>
@@ -64,6 +70,17 @@ export function UiKitScreen() {
             <Button variant={v} disabled>disabled</Button>
           </div>
         ))}
+        {/* Las dos variantes que no son de color ni tamaño (verificador de 34.3). */}
+        <div className={styles.row}>
+          <span className={styles.rowLabel}>iconOnly</span>
+          {BUTTON_SIZES.map((s) => (
+            <Button key={s} variant="ghost" size={s} iconOnly aria-label={`iconOnly ${s}`}>+</Button>
+          ))}
+        </div>
+        <div className={styles.row}>
+          <span className={styles.rowLabel}>full</span>
+          <Button full>full</Button>
+        </div>
       </Section>
 
       <Section title="Badge">
@@ -124,7 +141,7 @@ export function UiKitScreen() {
       </Section>
 
       <Section title="EmptyState">
-        <EmptyState icon="📭" title="Nada por aquí" description="Descripción opcional del estado vacío." actionLabel="Acción" onAction={() => showToast('Acción de EmptyState')} />
+        <EmptyState icon={<GameIcon name="libro" size={40} />} title="Nada por aquí" description="Descripción opcional del estado vacío." actionLabel="Acción" onAction={() => showToast('Acción de EmptyState')} />
       </Section>
 
       <Section title="LoadingState">
@@ -143,9 +160,35 @@ export function UiKitScreen() {
         <ErrorState message="Algo salió mal de verdad." onRetry={() => showToast('Reintentando…')} />
       </Section>
 
+      {/* 47.1 (ADR-72): las piezas del lenguaje «estilo Duo». */}
+      <Section title="BandBar">
+        <div className={styles.stack}>
+          <BandBar strong={3} developing={7} insufficient={9} legend />
+          <BandBar strong={0} developing={1} insufficient={0} />
+        </div>
+      </Section>
+
+      <Section title="SkillNode">
+        <div className={styles.row}>
+          <SkillNode name="Fuerte" band="strong" onClick={() => setNode('a')} pressed={node === 'a'} />
+          <SkillNode name="En desarrollo, toca repasar" band="developing" due onClick={() => setNode('b')} pressed={node === 'b'} />
+          <SkillNode name="Evidencia insuficiente" band="insufficient" onClick={() => setNode('c')} pressed={node === 'c'} />
+        </div>
+      </Section>
+
       <Section title="TabsNav">
         <TabsNav tabs={TABS} activeTab={tab} onChange={setTab} />
         <p className={styles.tabResult}>Pestaña activa: {tab}</p>
+      </Section>
+
+      {/* Las dos barras son `position: fixed`: el marco lleva `transform`, que lo
+          hace bloque contenedor, y así se ven aquí en vez de sobre la página. */}
+      <Section title="TopBar">
+        <div className={styles.chromeFrame} data-testid="uikit-topbar"><TopBar /></div>
+      </Section>
+
+      <Section title="BottomNav">
+        <div className={styles.chromeFrame} data-testid="uikit-bottomnav"><BottomNav /></div>
       </Section>
     </div>
   );

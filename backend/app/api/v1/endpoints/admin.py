@@ -19,7 +19,7 @@ from app.models.admin import GDPRRequest
 from app.models.auth import AuditLog, LoginAttempt
 from app.models.content import Question, Skill
 from app.models.duel import Duel
-from app.models.economy import CreditLedger, Referral
+from app.models.economy import CreditLedger, CreditReasonEnum, Referral
 from app.models.question_report import QuestionReport
 from app.models.session import Response, StudySession
 from app.models.user import User
@@ -27,6 +27,11 @@ from app.models.user import User
 logger = logging.getLogger("whetzy.admin")
 
 router = APIRouter()
+
+# 47.9 (ronda 11): «gastado» es lo que el alumno gasta (los sumideros
+# `spend_*` de CreditReasonEnum). Caducar, el clawback de un referido y el
+# ajuste del dueño también restan, pero no son gasto.
+_SPEND_REASONS = [r.value for r in CreditReasonEnum if r.value.startswith("spend_")]
 
 
 def require_admin(user: User = Depends(get_current_user)) -> User:
@@ -56,16 +61,19 @@ async def get_metrics_users(
     segment: str = Query(default="all", pattern="^(all|es|en)$"),
     db: AsyncSession = Depends(get_db),
 ) -> dict[str, Any]:
-    cutoff = datetime.now(UTC) - timedelta(days=range_days)
-    
-    query_dau = select(func.count(func.distinct(StudySession.user_id))).where(
-        StudySession.started_at >= cutoff
-    )
-    if segment != "all":
-        query_dau = query_dau.select_from(StudySession).join(User).where(User.language == segment)
-    
-    dau_result = await db.execute(query_dau)
-    dau = dau_result.scalar() or 0
+    # 47.9 (verificador §7, ronda 7): «dau» usaba range_days como ventana y con
+    # 30 días daba los activos del mes. DAU es el último día; los activos del
+    # periodo pedido van aparte, en active_range.
+    async def _active(days: int) -> int:
+        q = select(func.count(func.distinct(StudySession.user_id))).where(
+            StudySession.started_at >= datetime.now(UTC) - timedelta(days=days)
+        )
+        if segment != "all":
+            q = q.select_from(StudySession).join(User).where(User.language == segment)
+        return (await db.execute(q)).scalar() or 0
+
+    dau = await _active(1)
+    active_range = await _active(range_days)
     
     query_wau = select(func.count(func.distinct(StudySession.user_id))).where(
         StudySession.started_at >= datetime.now(UTC) - timedelta(days=7)
@@ -89,6 +97,7 @@ async def get_metrics_users(
         "dau": dau,
         "wau": wau,
         "mau": mau,
+        "active_range": active_range,
         "range_days": range_days,
         "segment": segment,
     }
@@ -141,8 +150,9 @@ async def get_metrics_funnel(
         "total_users": total,
         "active_7d": active,
         "active_1d": d1,
-        "retention_d1": round((d1 / total * 100), 2) if total > 0 else 0,
-        "retention_d7": round((active / total * 100), 2) if total > 0 else 0,
+        # 47.9: sin usuarios no hay retención que medir: null, no 0.
+        "retention_d1": round((d1 / total * 100), 2) if total > 0 else None,
+        "retention_d7": round((active / total * 100), 2) if total > 0 else None,
         "segment": segment,
     }
 
@@ -153,36 +163,36 @@ async def get_metrics_ttfq(
     db: AsyncSession = Depends(get_db),
 ) -> dict[str, Any]:
     """Time-to-first-question (signup to first study session) percentiles by segment."""
+    # 47.9: solo la PRIMERA sesión de cada alumno (antes entraban todas y la
+    # décima, un mes después, inflaba los percentiles). La resta se hace aquí
+    # para que valga igual en Postgres y en SQLite.
     query = (
-        select(
-            func.extract("epoch", StudySession.started_at - User.created_at)
-        )
+        select(User.created_at, func.min(StudySession.started_at))
         .select_from(StudySession)
         .join(User)
+        .group_by(User.id, User.created_at)
     )
     if segment != "all":
         query = query.where(User.language == segment)
-    
+
+    def _aware(d: datetime) -> datetime:
+        return d if d.tzinfo else d.replace(tzinfo=UTC)
+
     result = await db.execute(query)
-    seconds = [int(row[0]) for row in result if row[0] is not None]
+    seconds = [
+        int((_aware(first) - _aware(created)).total_seconds())
+        for created, first in result
+        if created is not None and first is not None
+    ]
     
-    if not seconds:
-        return {
-            "p50": 0,
-            "p90": 0,
-            "p95": 0,
-            "p99": 0,
-            "count": 0,
-            "segment": segment,
-        }
-    
+    # 47.9: un percentil sin alumnos suficientes es None, no 0 s.
     seconds.sort()
     n = len(seconds)
     return {
-        "p50": seconds[n // 2],
-        "p90": seconds[int(n * 0.9)] if n >= 10 else 0,
-        "p95": seconds[int(n * 0.95)] if n >= 20 else 0,
-        "p99": seconds[int(n * 0.99)] if n >= 100 else 0,
+        "p50": seconds[n // 2] if n else None,
+        "p90": seconds[int(n * 0.9)] if n >= 10 else None,
+        "p95": seconds[int(n * 0.95)] if n >= 20 else None,
+        "p99": seconds[int(n * 0.99)] if n >= 100 else None,
         "count": n,
         "segment": segment,
     }
@@ -286,7 +296,19 @@ async def get_content_gaps(
 ) -> dict[str, Any]:
     skills = await db.execute(select(Skill))
     all_skills = skills.scalars().all()
-    
+    # 47.9: el recuento era un 0 fijo. Preguntas de práctica con enunciado en el
+    # idioma pedido; el banco reservado del simulacro no cuenta (ADR-53 §4).
+    text_col = Question.question_es if language == "es" else Question.question_en
+    counts = dict(
+        (
+            await db.execute(
+                select(Question.skill_id, func.count(Question.id))
+                .where(Question.pool == "practica", func.length(text_col) > 0)
+                .group_by(Question.skill_id)
+            )
+        ).all()
+    )
+
     return {
         "language": language,
         "total_skills": len(all_skills),
@@ -294,7 +316,7 @@ async def get_content_gaps(
             s.id: {
                 "name_es": getattr(s, "name_es", ""),
                 "name_en": getattr(s, "name_en", ""),
-                "question_count": 0,
+                "question_count": counts.get(s.id, 0),
             }
             for s in all_skills
         },
@@ -307,17 +329,17 @@ async def get_content_parity(
     db: AsyncSession = Depends(get_db),
 ) -> dict[str, Any]:
     """Verify parity between ES and EN content (all questions should have both versions)."""
-    total_count = await db.execute(select(func.count(Question.id)))
-    total = total_count.scalar() or 0
-    
-    # Assuming all questions have both ES and EN versions
-    parity = 100.0 if total > 0 else 0.0
-    
+    # 47.9: antes «asumía» que todas tenían los dos idiomas y devolvía 100 %.
+    # Se cuentan los enunciados no vacíos de cada idioma; sin preguntas, no hay dato.
+    es = (await db.execute(select(func.count(Question.id)).where(func.length(Question.question_es) > 0))).scalar() or 0
+    en = (await db.execute(select(func.count(Question.id)).where(func.length(Question.question_en) > 0))).scalar() or 0
+    top = max(es, en)
+
     return {
         "segment": segment,
-        "es_count": total,
-        "en_count": total,
-        "parity_percent": parity,
+        "es_count": es,
+        "en_count": en,
+        "parity_percent": round(min(es, en) / top * 100, 2) if top else None,
     }
 
 
@@ -344,20 +366,16 @@ async def get_ops_errors(
     window: str = Query(default="1h", pattern="^(1h|24h)$"),
     db: AsyncSession = Depends(get_db),
 ) -> dict[str, Any]:
-    hours = 1 if window == "1h" else 24
-    threshold = datetime.now(UTC) - timedelta(hours=hours)
-    
-    error_count = await db.execute(
-        select(func.count(AuditLog.id)).where(
-            AuditLog.action.like("%error%"),
-            AuditLog.timestamp >= threshold,
-        )
-    )
-    
+    # 47.9 (verificador §7, ronda 6): contaba filas de AuditLog con «error» en
+    # la acción, y ninguna acción de auditoría lo lleva (core/security.py):
+    # salía 0 siempre, en verde. Los errores viven en Sentry, no en la base, así
+    # que aquí no hay recuento que dar.
     return {
         "window": window,
-        "error_count": error_count.scalar() or 0,
-        "error_rate": "low",
+        "error_count": None,
+        # 47.9: era la cadena fija «low». No hay recuento de peticiones con el que
+        # dividir, así que no hay tasa que dar.
+        "error_rate": None,
     }
 
 
@@ -569,7 +587,7 @@ async def get_revenue_conversions(
         "range_days": range_days,
         "registered": registered,
         "conversions": converted,
-        "conversion_rate": round(converted / registered, 4) if registered else 0.0,
+        "conversion_rate": round(converted / registered, 4) if registered else None,
         "segment": segment,
         "source": "db",
         "stripe_mode": _stripe_mode(),
@@ -583,7 +601,10 @@ async def get_revenue_churn(
     segment: str = Query(default="all", pattern="^(all|es|en)$"),
     db: AsyncSession = Depends(get_db),
 ) -> dict[str, Any]:
-    """Cancelled subscriptions in the window over the paying base at its start."""
+    """Cancelled subscriptions in the window over (active now + cancelled in the window).
+
+    47.9 (ronda 8): el docstring decía «la base de pago al empezar»; la cuenta
+    real es esta, y el panel la rotula así."""
     days = int(window.removesuffix("d"))
     cutoff = datetime.now(UTC) - timedelta(days=days)
 
@@ -591,7 +612,10 @@ async def get_revenue_churn(
         select(func.count())
         .select_from(User)
         .where(User.subscription_status == "canceled")
-        .where(User.subscription_expires_at >= cutoff),
+        # Ronda 10: sin tope, una baja programada para el mes que viene contaba
+        # ya como baja del periodo.
+        .where(User.subscription_expires_at >= cutoff)
+        .where(User.subscription_expires_at <= datetime.now(UTC)),
         segment,
     )
     cancelled = (await db.execute(cancelled_q)).scalar() or 0
@@ -607,7 +631,7 @@ async def get_revenue_churn(
     base = active + cancelled
     return {
         "window": window,
-        "churn_rate": round(cancelled / base, 4) if base else 0.0,
+        "churn_rate": round(cancelled / base, 4) if base else None,
         "cancelled_subscriptions": cancelled,
         "active_subscriptions": active,
         "segment": segment,
@@ -640,7 +664,7 @@ async def get_economy_credits(
     )
     spent_q = _segment_filter(
         select(func.coalesce(func.sum(func.abs(CreditLedger.amount)), 0)).where(
-            CreditLedger.amount < 0, CreditLedger.reason != "expire",
+            CreditLedger.amount < 0, CreditLedger.reason.in_(_SPEND_REASONS),
         )
     )
     expired_q = _segment_filter(
@@ -656,13 +680,18 @@ async def get_economy_credits(
     spent = (await db.execute(spent_q)).scalar() or 0
     expired = (await db.execute(expired_q)).scalar() or 0
 
-    sink_source_ratio = round(spent / emitted, 4) if emitted else 0.0
+    sink_source_ratio = round(spent / emitted, 4) if emitted else None
     inflation_alert = emitted > spent * 3 and days >= 30
 
     by_reason_rows = (await db.execute(by_reason_q)).all()
     by_reason = {r.reason: int(r.total) for r in by_reason_rows}
 
-    query = select(CreditLedger).order_by(desc(CreditLedger.created_at))
+    # 47.9 (ronda 7): la lista iba sin periodo bajo «Créditos en N días».
+    query = (
+        select(CreditLedger)
+        .where(CreditLedger.created_at >= cutoff)
+        .order_by(desc(CreditLedger.created_at))
+    )
     if user_id:
         query = query.where(CreditLedger.user_id == user_id)
     if segment != "all":
@@ -790,10 +819,9 @@ async def get_economy_k_factor(
     completed_referrals = await db.execute(query_referrals)
     completed = completed_referrals.scalar() or 0
     
-    k_factor = (completed / total) if total > 0 else 0
-    
+    # 47.9: sin alumnos no hay factor K (antes 0, que se lee «nadie invita»).
     return {
-        "k_factor": round(k_factor, 4),
+        "k_factor": round(completed / total, 4) if total > 0 else None,
         "total_users": total,
         "successful_referrals": completed,
         "segment": segment,
@@ -833,18 +861,17 @@ async def get_economy_scorecard(
         referred_q = referred_q.join(User, User.id == Referral.referred_id).where(User.language == segment)
     referred_count = (await db.execute(referred_q)).scalar() or 0
 
-    referral_pct = round((referred_count / total_users * 100) if total_users else 0, 2)
+    referral_pct = round(referred_count / total_users * 100, 2) if total_users else None
 
-    k_q = select(func.count(Referral.id)).where(Referral.status == "credited")
+    # 47.9 (ronda 7): el K iba de todos los tiempos bajo «N días». Referidos
+    # abonados en el periodo sobre las altas del periodo, como referral_pct.
+    k_q = select(func.count(Referral.id)).where(
+        Referral.status == "credited", Referral.created_at >= cutoff
+    )
     if segment != "all":
         k_q = k_q.join(User, User.id == Referral.referrer_id).where(User.language == segment)
     k_completed = (await db.execute(k_q)).scalar() or 0
-
-    all_users_q = select(func.count(User.id))
-    if segment != "all":
-        all_users_q = all_users_q.where(User.language == segment)
-    all_users = (await db.execute(all_users_q)).scalar() or 0
-    k_factor = round((k_completed / all_users) if all_users else 0, 4)
+    k_factor = round(k_completed / total_users, 4) if total_users else None
 
     from app.models.antifraud import FraudReviewQueue
 
@@ -854,15 +881,21 @@ async def get_economy_scorecard(
     total_activations_q = select(func.count(Referral.id)).where(
         Referral.created_at >= cutoff,
     )
+    # 47.9 (ronda 7): sin esto, la vista de un segmento enseñaba el fraude global.
+    if segment != "all":
+        fraud_q = fraud_q.join(User, User.id == FraudReviewQueue.referrer_id).where(User.language == segment)
+        total_activations_q = total_activations_q.join(User, User.id == Referral.referrer_id).where(
+            User.language == segment
+        )
     fraud_count = (await db.execute(fraud_q)).scalar() or 0
     total_activations = (await db.execute(total_activations_q)).scalar() or 0
-    fraud_pct = round((fraud_count / total_activations * 100) if total_activations else 0, 2)
+    fraud_pct = round(fraud_count / total_activations * 100, 2) if total_activations else None
 
     emitted_q = select(func.coalesce(func.sum(CreditLedger.amount), 0)).where(
         CreditLedger.amount > 0, CreditLedger.created_at >= cutoff,
     )
     spent_q = select(func.coalesce(func.sum(func.abs(CreditLedger.amount)), 0)).where(
-        CreditLedger.amount < 0, CreditLedger.reason != "expire",
+        CreditLedger.amount < 0, CreditLedger.reason.in_(_SPEND_REASONS),
         CreditLedger.created_at >= cutoff,
     )
     if segment != "all":
@@ -870,17 +903,30 @@ async def get_economy_scorecard(
         spent_q = spent_q.select_from(CreditLedger).join(User).where(User.language == segment)
     emitted = (await db.execute(emitted_q)).scalar() or 0
     spent = (await db.execute(spent_q)).scalar() or 0
-    sink_source = round(spent / emitted, 4) if emitted else 0.0
+    sink_source = round(spent / emitted, 4) if emitted else None
 
     total_promos_q = select(func.count(PromoCode.id)).where(PromoCode.created_at >= cutoff)
-    redeemed_promos_q = select(func.count(func.distinct(PromoCodeRedemption.promo_code_id))).where(
-        PromoCodeRedemption.redeemed_at >= cutoff,
+    # Ronda 8: de los códigos creados en el periodo, cuántos se han canjeado
+    # (antes contaba canjes de códigos viejos y la tasa podía pasar del 100 %).
+    redeemed_promos_q = (
+        select(func.count(func.distinct(PromoCodeRedemption.promo_code_id)))
+        .join(PromoCode, PromoCode.id == PromoCodeRedemption.promo_code_id)
+        .where(PromoCode.created_at >= cutoff)
     )
+    # Ronda 8: con un segmento, los códigos de ese idioma (PromoCode.language);
+    # la ronda 7 decía, mal, que un código no tiene idioma y devolvía None.
+    if segment != "all":
+        total_promos_q = total_promos_q.where(PromoCode.language == segment)
+        redeemed_promos_q = redeemed_promos_q.where(PromoCode.language == segment)
     total_promos = (await db.execute(total_promos_q)).scalar() or 0
     redeemed_promos = (await db.execute(redeemed_promos_q)).scalar() or 0
-    promo_rate = round((redeemed_promos / total_promos * 100) if total_promos else 0, 2)
+    promo_rate = round(redeemed_promos / total_promos * 100, 2) if total_promos else None
 
-    def _status(key: str, value: float) -> str:
+    # 47.9: sin denominador el valor es None y el estado «no_data»; antes un 0
+    # de fraude salía «green» y un 0 de referidos «red» sin haber nada medido.
+    def _status(key: str, value: float | None) -> str:
+        if value is None:
+            return "no_data"
         targets = SCORECARD_TARGETS[key]
         if key == "fraud_pct":
             return "green" if value <= targets["m3"] else "red"
@@ -889,7 +935,7 @@ async def get_economy_scorecard(
     metrics = [
         {"key": "referral_registration_pct", "value": referral_pct, "unit": "%", "status": _status("referral_registration_pct", referral_pct)},
         {"key": "k_factor", "value": k_factor, "unit": "", "status": _status("k_factor", k_factor)},
-        {"key": "fraud_pct", "value": fraud_pct, "unit": "%", "status": _status("fraud_pct", fraud_pct)},
+        {"key": "fraud_pct", "value": fraud_pct, "unit": "", "status": _status("fraud_pct", fraud_pct)},
         {"key": "sink_source_ratio", "value": sink_source, "unit": "", "status": _status("sink_source_ratio", sink_source)},
         {"key": "promo_redemption_rate", "value": promo_rate, "unit": "%", "status": _status("promo_redemption_rate", promo_rate)},
     ]
@@ -911,7 +957,9 @@ async def get_tutor_usage(
 ) -> dict[str, Any]:
     from app.models.tutor_usage import TutorUsage
 
-    cutoff = (datetime.now(UTC) - timedelta(days=days)).date()
+    # 47.9 (ronda 11): «N días» son hoy y los N − 1 anteriores; con `days` a secas
+    # entraban N + 1 fechas.
+    cutoff = (datetime.now(UTC) - timedelta(days=days - 1)).date()
 
     rows = (
         await db.execute(
@@ -1032,7 +1080,9 @@ async def get_kpi_dashboard(
     """Consolidated KPI dashboard (38.0 / ADR-32).
 
     Returns each KPI with its current value, the query source, and
-    M3/M6/M12 objectives. Uses "sin dato" where there is no data.
+    M3/M6/M12 objectives. `value` is None where there is no data (47.9: it
+    used to be the Spanish string "sin dato", which the contract could not tell
+    apart from any other invented placeholder).
     """
     now = datetime.now(UTC)
 
@@ -1074,9 +1124,9 @@ async def get_kpi_dashboard(
         if segment != "all":
             retained_q = retained_q.where(User.language == segment)
         retained = (await db.execute(retained_q)).scalar() or 0
-        d30: float | str = round(retained / eligible * 100, 2)
+        d30: float | None = round(retained / eligible * 100, 2)
     else:
-        d30 = "sin dato"
+        d30 = None
 
     referral_q = select(func.count(Referral.id)).where(Referral.status == "credited")
     if segment != "all":
@@ -1086,18 +1136,18 @@ async def get_kpi_dashboard(
             .where(User.language == segment)
         )
     completed_refs = (await db.execute(referral_q)).scalar() or 0
-    k_factor = round(completed_refs / total, 4) if total > 0 else "sin dato"
-    referral_pct = round(completed_refs / total * 100, 2) if total > 0 else "sin dato"
+    k_factor = round(completed_refs / total, 4) if total > 0 else None
+    referral_pct = round(completed_refs / total * 100, 2) if total > 0 else None
 
-    def _val_or_sin_dato(v: Any) -> Any:
-        return "sin dato" if total == 0 else v
+    def _val_or_none(v: Any) -> Any:
+        return None if total == 0 else v
 
     kpis = {
-        "registered":    {"value": _val_or_sin_dato(total), "query": "SELECT count(*) FROM users", "objectives": _KPI_OBJECTIVES["registered"]},
-        "paying":        {"value": _val_or_sin_dato(paying), "query": "SELECT count(*) FROM users WHERE subscription_status IN ('active','trialing')", "objectives": _KPI_OBJECTIVES["paying"]},
-        "mrr_usd":       {"value": _val_or_sin_dato(mrr), "query": "SUM(tier_price) WHERE subscription_status IN ('active','trialing')", "objectives": _KPI_OBJECTIVES["mrr_usd"]},
+        "registered":    {"value": _val_or_none(total), "query": "SELECT count(*) FROM users", "objectives": _KPI_OBJECTIVES["registered"]},
+        "paying":        {"value": _val_or_none(paying), "query": "SELECT count(*) FROM users WHERE subscription_status IN ('active','trialing')", "objectives": _KPI_OBJECTIVES["paying"]},
+        "mrr_usd":       {"value": _val_or_none(mrr), "query": "SUM(tier_price) WHERE subscription_status IN ('active','trialing')", "objectives": _KPI_OBJECTIVES["mrr_usd"]},
         "retention_d30": {"value": d30, "query": "users created>=30d ago with session in last 7d / total eligible", "objectives": _KPI_OBJECTIVES["retention_d30"]},
-        "nps":           {"value": "sin dato", "query": "no NPS survey model yet", "objectives": _KPI_OBJECTIVES["nps"]},
+        "nps":           {"value": None, "query": "no NPS survey model yet", "objectives": _KPI_OBJECTIVES["nps"]},
         "k_factor":      {"value": k_factor, "query": "completed_referrals / total_users", "objectives": _KPI_OBJECTIVES["k_factor"]},
         "referral_pct":  {"value": referral_pct, "query": "completed_referrals / total_users * 100", "objectives": _KPI_OBJECTIVES["referral_pct"]},
     }
@@ -1157,7 +1207,8 @@ async def get_metrics_engagement(
     duels_total = (await db.execute(duel_q)).scalar() or 0
     duels_completed = (await db.execute(duel_completed_q)).scalar() or 0
 
-    accuracy = round(correct_resp / total_resp * 100, 2) if total_resp > 0 else 0
+    # 47.9: sin respuestas o sin alumnos elegibles no hay porcentaje: null, no 0.
+    accuracy = round(correct_resp / total_resp * 100, 2) if total_resp > 0 else None
 
     d30_cutoff = datetime.now(UTC) - timedelta(days=30)
     d7_cutoff = datetime.now(UTC) - timedelta(days=7)
@@ -1178,20 +1229,30 @@ async def get_metrics_engagement(
         )
     eligible = (await db.execute(eligible_q)).scalar() or 0
     retained = (await db.execute(retained_q)).scalar() or 0
-    retention_d30 = round(retained / eligible * 100, 2) if eligible > 0 else 0
+    retention_d30 = round(retained / eligible * 100, 2) if eligible > 0 else None
 
     top_skills_q = (
-        select(Skill.id, Skill.name_es, func.count(Response.id).label("attempts"))
+        select(Skill.id, Skill.name_es, Skill.name_en, func.count(Response.id).label("attempts"))
         .select_from(Response)
         .join(Question, Question.id == Response.question_id)
         .join(Skill, Skill.id == Question.skill_id)
         .where(Response.created_at >= cutoff)
-        .group_by(Skill.id, Skill.name_es)
+        .group_by(Skill.id, Skill.name_es, Skill.name_en)
         .order_by(desc("attempts"))
         .limit(10)
     )
+    # 47.9 (verificador §7, ronda 8): la lista ignoraba el segmento.
+    if segment != "all":
+        top_skills_q = (
+            top_skills_q.join(StudySession, StudySession.id == Response.session_id)
+            .join(User, User.id == StudySession.user_id)
+            .where(User.language == segment)
+        )
     rows = (await db.execute(top_skills_q)).all()
-    top_skills = [{"skill_id": r[0], "name_es": r[1], "attempts": r[2]} for r in rows]
+    # 47.9: con name_en, para que el panel en inglés no enseñe el nombre en español.
+    top_skills = [
+        {"skill_id": r[0], "name_es": r[1], "name_en": r[2], "attempts": r[3]} for r in rows
+    ]
 
     return {
         "range_days": range_days,
@@ -1280,22 +1341,28 @@ async def get_metrics_reports(
 
 
 @router.get("/ops/deploy-info", dependencies=[Depends(require_admin)])
-async def get_deploy_info() -> dict[str, Any]:
+async def get_deploy_info(db: AsyncSession = Depends(get_db)) -> dict[str, Any]:
     import importlib
     import os
-    import pathlib
     import sys
 
-    alembic_head = "unknown"
-    versions_dir = pathlib.Path(__file__).resolve().parents[4] / "alembic" / "versions"
-    if versions_dir.is_dir():
-        files = sorted(versions_dir.glob("*.py"), key=lambda p: p.name, reverse=True)
-        if files:
-            alembic_head = files[0].stem
+    # 47.9: lo que no se sabe va como null, no como la cadena «unknown» (el panel
+    # la pintaba como fecha: «Invalid Date»).
+    # 47.9 (verificador §7, ronda 9): era el fichero que ordena último por nombre
+    # (20261022_track_blueprint), no la cabeza (20261022_perfil_publico). Ahora
+    # la revisión que la base tiene aplicada, que es lo que interesa al dueño.
+    from sqlalchemy import inspect, text
 
-    app_version = getattr(importlib.import_module("app"), "__version__", "unknown")
-    start_time = os.environ.get("APP_START_TIME", "unknown")
-    railway_deployment = os.environ.get("RAILWAY_DEPLOYMENT_ID", "unknown")
+    alembic_head: str | None = None
+    # Sin la tabla (base creada sin Alembic, como en los tests) no hay dato.
+    if await db.run_sync(lambda s: inspect(s.connection()).has_table("alembic_version")):
+        alembic_head = (
+            await db.execute(text("SELECT version_num FROM alembic_version"))
+        ).scalar()
+
+    app_version = getattr(importlib.import_module("app"), "__version__", None)
+    start_time = os.environ.get("APP_START_TIME") or None
+    railway_deployment = os.environ.get("RAILWAY_DEPLOYMENT_ID") or None
 
     return {
         "alembic_head": alembic_head,

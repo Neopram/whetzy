@@ -7,6 +7,8 @@ import { ApiError, auth, logout, setOnSessionExpired } from './services/api';
 import { TopBar } from './components/layout/TopBar';
 import { BottomNav } from './components/layout/BottomNav';
 import { Toast } from './components/common/Toast';
+import { FxCanvas } from './components/common/FxCanvas';
+import { applyFxLevel } from './lib/fxLevel';
 import { BrandMark } from './components/common/BrandMark';
 import './styles/global.css';
 import { OfflineIndicator } from './components/common/OfflineIndicator';
@@ -83,6 +85,9 @@ const PlaygroundScreen = lazy(() =>
 );
 const ProjectScreen = lazy(() =>
   import('./pages/ProjectScreen').then((m) => ({ default: m.ProjectScreen }))
+);
+const PracticeScreen = lazy(() =>
+  import('./pages/PracticeScreen').then((m) => ({ default: m.PracticeScreen }))
 );
 // Public, unauthenticated status page — checked before any auth machinery so
 // it stays reachable even when the backend is down.
@@ -353,6 +358,14 @@ function App() {
   const prevScreenRef = useRef(currentScreen);
   useEffect(() => { prevScreenRef.current = currentScreen; }, [currentScreen]);
 
+  // 47.2 (ADR-72 #3): el dial de efectos. Con 0 o 1, framer no anima nada
+  // («always»); con más, sigue a «reducir movimiento» del sistema («user»).
+  // El CSS lee el mismo dial en <html data-fx> (global.css). Arriba de los
+  // `return` por sesión por la misma razón que los dos de encima
+  // (app.hooksOrden.test.ts): debajo, la pantalla se quedaba en blanco al entrar.
+  const fxLevel = useAppStore((s) => s.fxLevel);
+  useEffect(() => { applyFxLevel(fxLevel); }, [fxLevel]);
+
   // En una pantalla inmersiva (examen, duelo, lección…) un swipe de sobra
   // saltaba a casa sin avisar — ni siquiera QuizScreen se salvaba: su propio
   // diálogo de «¿seguro que quieres salir?» (requestClose/confirmExit) solo
@@ -544,6 +557,7 @@ function App() {
       case 'wallet': return <WalletScreen />;
       case 'playground': return <PlaygroundScreen />;
       case 'projects': return <ProjectScreen />;
+      case 'practice': return <PracticeScreen />;
       default: return <HomeScreen />;
     }
   };
@@ -556,7 +570,7 @@ function App() {
     // transiciones CSS; framer escribe transforms en linea desde JS, asi que
     // sin esto los `repeat: Infinity` de lib/motion.ts (pulso del nodo actual)
     // siguen moviendose para quien pidio que no.
-    <MotionConfig reducedMotion="user">
+    <MotionConfig reducedMotion={fxLevel <= 1 ? 'always' : 'user'}>
       <TopBar />
       <main className="app-content">
         {/* 45.3: dentro de <main>, que ya deja sitio a la TopBar fija; fuera de
@@ -578,13 +592,14 @@ function App() {
       {!IMMERSIVE_SCREENS.has(currentScreen) && <BottomNav />}
       <Toast />
       <OfflineIndicator />
+      <FxCanvas />
     </MotionConfig>
   );
 }
 
 const SCREEN_ORDER: Record<string, number> = {
   home: 0, tracks: 1, stats: 2, league: 3, profile: 4, marketplace: 14,
-  quiz: 5, placement: 6, duels: 7, mockexam: 8, lesson: 9, trackexam: 10, readiness: 11, admin: 12, instructor: 13, playground: 15, projects: 16,
+  quiz: 5, placement: 6, duels: 7, mockexam: 8, lesson: 9, trackexam: 10, readiness: 11, admin: 12, instructor: 13, playground: 15, projects: 16, practice: 1.5,
 };
 function screenOrder(s: string) { return SCREEN_ORDER[s] ?? 0; }
 

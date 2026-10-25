@@ -55,33 +55,10 @@
   font-weight: var(--le-fw-bold);
 }
 
-.startBtn {
+/* «Empezar» es el Button común (34.3); aquí solo su ancho en la columna. */
+.cta {
   width: 100%;
   max-width: 300px;
-  padding: var(--le-space-md);
-  background: var(--le-purple);
-  color: var(--le-text-inverse);
-  border: none;
-  border-radius: var(--le-radius-md);
-  font-size: var(--le-fs-md);
-  font-weight: var(--le-fw-black);
-  letter-spacing: 1px;
-  cursor: pointer;
-  transition: transform var(--le-transition-base);
-}
-
-.startBtn:active {
-  transform: scale(0.97);
-}
-
-.skipBtn {
-  background: none;
-  border: none;
-  color: var(--le-text-muted);
-  font-size: var(--le-fs-sm);
-  font-weight: var(--le-fw-bold);
-  cursor: pointer;
-  padding: var(--le-space-sm);
 }
 
 /* ===== Header ===== */
@@ -116,34 +93,6 @@
   text-align: center;
 }
 
-/* ===== Ability Indicator ===== */
-.abilityIndicator {
-  display: flex;
-  align-items: center;
-  gap: var(--le-space-sm);
-}
-
-.abilityLabel {
-  font-size: 11px;
-  font-weight: var(--le-fw-black);
-  color: var(--le-text-muted);
-  white-space: nowrap;
-}
-
-.abilityBar {
-  flex: 1;
-  height: 6px;
-  background: var(--le-border);
-  border-radius: 100px;
-  overflow: hidden;
-}
-
-.abilityFill {
-  height: 100%;
-  background: linear-gradient(90deg, var(--le-green) 0%, var(--le-purple) 100%);
-  border-radius: 100px;
-  transition: width 0.6s cubic-bezier(0.25, 1, 0.5, 1);
-}
 
 /* ===== Question ===== */
 .questionCard {
@@ -180,20 +129,23 @@
 }
 
 .option {
+  /* 47.5 (ADR-72): la opción en relieve; se hunde al pulsarla. */
+  composes: pressable from '../components/common/Pressable.module.css';
   display: flex;
   align-items: center;
   gap: var(--le-space-md);
   padding: var(--le-space-md);
   background: var(--le-surface);
   border: 2px solid var(--le-border);
-  border-radius: var(--le-radius-md);
+  border-radius: var(--le-radius-lg);
   cursor: pointer;
   text-align: left;
   width: 100%;
   font-size: var(--le-fs-sm);
   font-weight: var(--le-fw-bold);
   color: var(--le-text);
-  transition: border-color var(--le-transition-base), background var(--le-transition-base);
+  transition: border-color var(--le-transition-base), background var(--le-transition-base),
+              transform var(--le-transition-press), box-shadow var(--le-transition-press);
 }
 
 .optLetter {
@@ -276,3 +228,7 @@
   white-space: pre-wrap;
   word-break: break-word;
 }
+
+/* 47.5: el canto en relieve toma el color del estado. */
+.option.correct { --pressable-edge: color-mix(in srgb, var(--le-green) 55%, var(--le-shadow-mix)); }
+.option.wrong { --pressable-edge: color-mix(in srgb, var(--le-red) 55%, var(--le-shadow-mix)); }

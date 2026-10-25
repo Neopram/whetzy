@@ -10,6 +10,8 @@ import { RetiredCertNotice } from '../components/common/RetiredCertNotice';
 import { DrawnCheck } from '../components/common/DrawnCheck';
 import styles from './CheckoutScreen.module.css';
 import { Loading } from '../components/common/Loading';
+import { Button } from '../components/common/Button';
+import btn from '../components/common/Button.module.css';
 
 /**
  * Página de pago (H.29): `/checkout?plan=plus|pro` o
@@ -295,21 +297,20 @@ export function CheckoutScreen() {
 
       <div className={styles.actions}>
         {phase === 'consent' && (
-          <button
+          <Button
             type="button"
-            className={styles.primary}
             onClick={() => (waiver ? opener.current?.() : setWaiverMissing(true))}
           >
             {offer ? t('checkout.payAmount', { price: offer.price, note: offer.note }) : t('checkout.pay')}
-          </button>
+          </Button>
         )}
         {phase === 'closed' && opener.current && (
-          <button type="button" className={styles.primary} onClick={() => opener.current?.()}>
+          <Button type="button" onClick={() => opener.current?.()}>
             {t('checkout.reopen')}
-          </button>
+          </Button>
         )}
         {phase !== 'loading' && phase !== 'consent' && phase !== 'open' && phase !== 'activating' && (
-          <a className={phase === 'active' ? styles.primary : styles.secondary} href="/">
+          <a className={`${btn.btn} ${phase === 'active' ? btn.primary : btn.ghost} ${btn.md}`} href="/">
             {t('checkout.backToApp')}
           </a>
         )}

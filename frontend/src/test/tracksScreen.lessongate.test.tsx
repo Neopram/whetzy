@@ -6,7 +6,7 @@
  * experiencia que uno deshabilitado con la razón.
  */
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { cleanup, render, screen, waitFor } from '@testing-library/react';
+import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import '../i18n';
 import { TracksScreen } from '../pages/TracksScreen';
 import { content as contentApi, exams as examsApi, progress as progressApi } from '../services/api';
@@ -60,6 +60,8 @@ afterEach(cleanup);
 
 async function openModule() {
   render(<TracksScreen />);
+  // 47.4: la vista de entrada es el camino; los módulos plegables están en «Currículo».
+  fireEvent.click(await screen.findByRole('tab', { name: /Currículo|Curriculum/ }));
   const header = await screen.findByRole('button', { expanded: false });
   header.click();
 }

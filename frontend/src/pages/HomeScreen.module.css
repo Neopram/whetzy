@@ -28,6 +28,7 @@
 .topGrid { display: grid; gap: var(--le-space-md); }
 
 .readiness {
+  position: relative;
   display: grid;
   justify-items: center;
   gap: var(--le-space-sm);
@@ -35,6 +36,26 @@
   border: 1px solid var(--le-border);
   border-radius: var(--le-radius-lg);
   background: var(--le-surface);
+}
+
+/* La banda va en un envoltorio sin caja propia: sus párrafos siguen en la
+   rejilla de .readiness, con el mismo hueco que antes. Mientras cargan las
+   skills ocupa su sitio oculta y el esqueleto se pinta encima (2026-10-23). */
+.bandBody,
+.bandPending {
+  display: contents;
+}
+
+.bandPending {
+  visibility: hidden;
+}
+
+.bandLoading {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: var(--le-space-xl) var(--le-space-lg);
 }
 
 .gaugeMeta {
@@ -70,6 +91,11 @@
   height: 8px;
   border-radius: var(--le-radius-full);
   background: var(--le-green);
+}
+
+/* 47.3: los recuentos por banda, en barra, bajo la frase que los dice. */
+.bandBar {
+  width: min(100%, 24rem);
 }
 
 .threshold {
@@ -108,20 +134,11 @@
   font-size: var(--le-fs-sm);
 }
 
-.btnStudy {
+/* Las acciones de Hoy son el Button común (34.3): aquí solo su sitio. */
+.study {
   width: 100%;
-  min-height: 48px;
   margin-top: var(--le-space-xs);
-  border-radius: var(--le-radius-sm);
-  background: var(--le-brand);
-  color: var(--le-text-inverse);
-  font-size: var(--le-fs-sm);
-  font-weight: var(--le-fw-bold);
-  letter-spacing: 0.04em;
-  transition: background var(--le-transition-base);
 }
-
-.btnStudy:hover { background: var(--le-brand-2); }
 
 .split { display: grid; gap: var(--le-space-md); }
 
@@ -164,19 +181,7 @@
   line-height: 1;
 }
 
-.btnSecondary {
-  align-self: flex-start;
-  min-height: 44px;
-  padding: var(--le-space-xs) var(--le-space-lg);
-  border: 1px solid var(--le-border);
-  border-radius: var(--le-radius-sm);
-  background: var(--le-bg-elevated);
-  color: var(--le-text);
-  font-size: var(--le-fs-sm);
-  font-weight: var(--le-fw-semibold);
-}
-
-.btnSecondary:hover { border-color: var(--le-text-muted); }
+.alignStart { align-self: flex-start; }
 
 .decay {
   display: grid;
@@ -252,15 +257,6 @@
   font-family: var(--le-font-mono);
   font-size: var(--le-fs-xs);
 }
-
-.link {
-  min-height: 44px;
-  color: var(--le-text-muted);
-  font-size: var(--le-fs-sm);
-  font-weight: var(--le-fw-semibold);
-}
-
-.link:hover { color: var(--le-brand-text); }
 
 .trackList { display: grid; border-top: 1px solid var(--le-border); }
 

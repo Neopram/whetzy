@@ -10,6 +10,8 @@ import {
 import { Button } from '../common/Button';
 import { Modal } from '../common/Modal';
 import styles from './UsersPanel.module.css';
+import { useAdminForbidden } from './forbidden';
+import { useFmt } from './AdminWidgets';
 
 /**
  * Admin → Usuarios (44.3, docs/PLAN_BACKOFFICE.md B2–B4): buscar, abrir la
@@ -28,6 +30,7 @@ function errorKey(err: unknown): string {
 
 export function UsersPanel() {
   const { t, i18n } = useTranslation();
+  const forbid = useAdminForbidden();
   const [q, setQ] = useState('');
   const [results, setResults] = useState<AdminUserListItem[] | null>(null);
   const [total, setTotal] = useState(0);
@@ -40,7 +43,12 @@ export function UsersPanel() {
   const [tier, setTier] = useState<'plus' | 'pro'>('pro');
   const [days, setDays] = useState(30);
 
-  const date = (iso: string | null) => (iso ? new Date(iso).toLocaleDateString(i18n.language) : '—');
+  const { label } = useFmt();
+  // 47.9 (verificador §7, ronda 3): una fecha ilegible es «—», no «Invalid Date».
+  const date = (iso: string | null) => {
+    const d = iso ? new Date(iso) : null;
+    return d && !Number.isNaN(d.getTime()) ? d.toLocaleDateString(i18n.language) : '—';
+  };
 
   async function search(e: React.FormEvent) {
     e.preventDefault();
@@ -53,6 +61,7 @@ export function UsersPanel() {
       setResults(page.items);
       setTotal(page.total);
     } catch (err) {
+      forbid(err);
       setError(t(errorKey(err)));
     } finally {
       setBusy(false);
@@ -66,6 +75,7 @@ export function UsersPanel() {
     try {
       setDetail(await adminUsers.detail(id));
     } catch (err) {
+      forbid(err);
       setError(t(errorKey(err)));
     } finally {
       setBusy(false);
@@ -86,6 +96,7 @@ export function UsersPanel() {
       setReason('');
       setDetail(await adminUsers.detail(detail.id));
     } catch (err) {
+      forbid(err);
       setError(t(errorKey(err)));
     } finally {
       setBusy(false);
@@ -150,18 +161,18 @@ export function UsersPanel() {
             <dt>{t('admin.users.fields.email')}</dt>
             <dd className={styles.email}>
               <span>{detail.account.email}</span>
-              <button type="button" className={styles.link} onClick={copyEmail}>{t('admin.users.copyEmail')}</button>
+              <Button type="button" variant="text" onClick={copyEmail}>{t('admin.users.copyEmail')}</Button>
             </dd>
             <dt>{t('admin.users.fields.status')}</dt><dd>{t(`admin.users.status.${detail.account.status}`)}</dd>
             <dt>{t('admin.users.fields.verified')}</dt><dd>{detail.account.email_verified ? t('admin.users.yes') : t('admin.users.no')}</dd>
             <dt>{t('admin.users.fields.created')}</dt><dd>{date(detail.account.created_at)}</dd>
             <dt>{t('admin.users.fields.lastActive')}</dt><dd>{date(detail.account.last_active)}</dd>
             <dt>{t('admin.users.fields.plan')}</dt>
-            <dd>{detail.plan.subscription_tier ?? '—'}{detail.plan.granted_tier && ` · ${t('admin.users.granted', { tier: detail.plan.granted_tier, until: date(detail.plan.granted_tier_expires_at) })}`}</dd>
+            <dd>{label('tier', detail.plan.subscription_tier ?? 'free')}{detail.plan.granted_tier && ` · ${t('admin.users.granted', { tier: label('tier', detail.plan.granted_tier), until: date(detail.plan.granted_tier_expires_at) })}`}</dd>
             <dt>{t('admin.users.fields.progress')}</dt>
             <dd>{t('admin.users.progress', { skills: detail.progress.skills_practiced, answers: detail.progress.answers })}</dd>
             <dt>{t('admin.users.fields.gdpr')}</dt>
-            <dd>{detail.gdpr.pending.length ? detail.gdpr.pending.map((g) => g.type).join(', ') : '—'}</dd>
+            <dd>{detail.gdpr.pending.length ? detail.gdpr.pending.map((g) => label('gdprType', g.type)).join(', ') : '—'}</dd>
           </dl>
 
           {detail.security.recent_events.length > 0 && (
@@ -169,7 +180,7 @@ export function UsersPanel() {
               <h4 className={styles.h4}>{t('admin.users.fields.security')}</h4>
               <ul className={styles.events}>
                 {detail.security.recent_events.map((e, i) => (
-                  <li key={i}>{date(e.timestamp)} · {e.action} · {e.result}</li>
+                  <li key={i}>{date(e.timestamp)} · {label('authAction', e.action)} · {label('authResult', e.result)}</li>
                 ))}
               </ul>
             </>
@@ -201,8 +212,9 @@ export function UsersPanel() {
             <label className={styles.label}>
               {t('admin.users.tier')}
               <select className={styles.control} value={tier} onChange={(e) => setTier(e.target.value as 'plus' | 'pro')}>
-                <option value="plus">Plus</option>
-                <option value="pro">Pro</option>
+                {/* ADR-41: el plan `plus` se vende como «Pro» y `pro` como «Pro Max». */}
+                <option value="plus">{label('tier', 'plus')}</option>
+                <option value="pro">{label('tier', 'pro')}</option>
               </select>
             </label>
             <label className={styles.label}>

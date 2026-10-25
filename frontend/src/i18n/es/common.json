@@ -3,6 +3,7 @@
   "loading": "Cargando…",
   "back": "VOLVER",
   "nav": {
+    "main": "Navegación principal",
     "home": "Hoy",
     "tracks": "Rutas",
     "practice": "Practicar",
@@ -85,6 +86,7 @@
     "checkEmailBody": "Si {{email}} tiene una cuenta, te llegará un enlace para restablecer la contraseña."
   },
   "resetPassword": {
+    "title": "Elige una contraseña nueva",
     "minLength": "Mínimo 8 caracteres",
     "mismatch": "No coinciden",
     "newPasswordPlaceholder": "Nueva contraseña",
@@ -156,6 +158,8 @@
     "nextStudy": "Sesión adaptativa · 10 preguntas",
     "nextHint": "El motor elige cada pregunta según tu dominio real.",
     "curriculumError": "No se pudo cargar tu ruta.",
+    "bandError": "No se pudo cargar tu progreso. No es un diagnóstico: es la conexión.",
+    "retryBand": "Reintentar progreso",
     "retry": "Reintentar",
     "nextLesson": "Lección: {{name}}",
     "nextLessonHint": "Primero la lección; después practicas lo que acabas de ver.",
@@ -213,12 +217,15 @@
     }
   },
   "league": {
+    "promotionZone": "Zona de ascenso",
+    "demotionZone": "Zona de descenso",
     "loading": "Cargando liga…",
     "notOpen": "Las ligas todavía no están abiertas.",
     "loadError": "No se pudo cargar la liga.",
     "retry": "Reintentar",
     "league": "Liga",
-    "rules": "Top 5 ascienden · Últimos 5 descienden",
+    "rules": "Los {{up}} primeros ascienden · Los {{down}} últimos descienden",
+    "rulesSmall": "Con menos de 10 participantes esta semana nadie asciende ni desciende.",
     "you": "tú",
     "soloWeek": "Eres el primero esta semana. ¡Gana XP para subir en la tabla!",
     "tiers": {
@@ -247,16 +254,11 @@
     "testOutCta": "¿Ya lo sabes? Salta este módulo con una prueba",
     "practice": "Practicar",
     "reinforce": "Reforzar",
-    "thresholdNote": "Una habilidad se marca dominada al {{n}}% de probabilidad de conocimiento (BKT). Un módulo desbloquea el siguiente al superar su umbral de dominio.",
+    "thresholdNote": "Una habilidad se marca dominada cuando el motor tiene evidencia fuerte de que la sabes. Un módulo desbloquea el siguiente al superar su umbral de dominio.",
     "searchTerms": "Buscar término…",
     "noTerms": "Sin resultados.",
     "empty": "No se pudieron cargar las rutas.",
-    "skillMap": "Mapa de habilidades",
-    "legendMastered": "Dominado",
-    "legendInProgress": "En progreso",
-    "legendStarted": "Iniciado",
-    "legendLocked": "Bloqueado",
-    "map": "Mapa",
+    "path": "Camino",
     "learn": "Aprender",
     "placementCta": "¿Ya sabes algo de esto?",
     "placementSub": "Haz la prueba de nivel: 20 preguntas y empiezas donde te toca",
@@ -544,7 +546,6 @@
     "algorithm": "20 preguntas: 15 de tres niveles y 5 que se ajustan a tus respuestas",
     "levelResult": "Nivel: {{level}}",
     "questionOf": "Pregunta {{n}} de {{total}}",
-    "estimatedLevel": "Nivel estimado",
     "start": "COMENZAR EXAMEN",
     "skip": "Ir a Hoy",
     "introDesc": "Veremos qué sabes ya de esta ruta para que Hoy no empiece por lo que dominas.",
@@ -867,7 +868,9 @@
     "doneTitle": "Solicitud recibida.",
     "doneBody": "Tu cuenta ha sido desactivada y será eliminada permanentemente en 30 días. Si cambias de opinión, contacta con soporte antes de ese plazo.",
     "unexpected": "Error inesperado. Inténtalo de nuevo.",
-    "retry": "Volver a intentar"
+    "retry": "Volver a intentar",
+    "verifyCode": "Verificar código",
+    "goHome": "Ir al inicio"
   },
   "a11y": {
     "progressMission": "Progreso de la misión: {{name}}",
@@ -1118,7 +1121,9 @@
     "noValue": "—",
     "errors": {
       "generic": "Error inesperado",
-      "fetchFailed": "No se han podido cargar los datos"
+      "fetchFailed": "No se han podido cargar los datos",
+      "forbidden": "Este panel es solo para la cuenta del dueño.",
+      "backHome": "Volver a la app"
     }
   },
   "instructor": {
@@ -1223,7 +1228,8 @@
     "no_courses": "No se encontraron cursos",
     "loading": "Cargando el catálogo…",
     "error": "No se ha podido cargar el catálogo. Vuelve a intentarlo.",
-    "summary": "{{tracks}} tracks · {{questions}} preguntas",
+    "summary_one": "{{count}} ruta · {{questions}} preguntas",
+    "summary_other": "{{count}} rutas · {{questions}} preguntas",
     "filter_all": "Todo",
     "filter_learning": "Aprendizaje",
     "filter_certification": "Certificaciones",
@@ -1492,10 +1498,12 @@
     "welcomeRule": "Caducan a los 30 días si no haces el diagnóstico.",
     "reportRule": "Una instantánea de tu dominio por ruta, con enlace público para compartir (quien tenga el enlace puede verlo) y para guardar en PDF.",
     "reportCta": "Generar",
+    "shortBy_one": "Te falta {{count}} crédito",
+    "shortBy_other": "Te faltan {{count}} créditos",
     "reportReady": "Tu informe está listo:",
     "reportError": "No se pudo generar. Vuelve a intentarlo: no se cobra dos veces.",
     "earnRule": {
-      "module_done": "Con todas sus skills al 80 % de dominio. Una vez por módulo.",
+      "module_done": "Cuando el motor da por aprendidas todas sus skills. Una vez por módulo.",
       "skill_skipped": "Al aprobar la prueba para saltar un módulo, por cada skill que quede al 80 %. Hasta 500 al mes.",
       "streak_7": "Una vez por semana mientras dure.",
       "streak_30": "Una vez al mes mientras dure."
@@ -1518,7 +1526,9 @@
   "common": {
     "loading": "Cargando…",
     "back": "Volver",
-    "close": "Cerrar"
+    "close": "Cerrar",
+    "retry": "Reintentar",
+    "loadError": "No se pudo cargar. Comprueba la conexión y vuelve a intentarlo."
   },
   "statusTitle": "Estado del sistema",
   "statusOperational": "Todos los sistemas operativos",
@@ -1611,7 +1621,7 @@
     "s4Link": "Ver la comparativa",
     "s5Title": "05 — Dónde vamos por detrás",
     "behind": {
-      "catalogBreadth": { "label": "Amplitud del catálogo:", "text": "{{tracks}} tracks / {{courses}} cursos. Es nuestra dimensión más débil y no afirmamos un ritmo de entrega que no podemos mostrar." },
+      "catalogBreadth": { "label": "Amplitud del catálogo:", "text": "{{tracks}} rutas / {{courses}} cursos. Es nuestra dimensión más débil y no afirmamos un ritmo de entrega que no podemos mostrar." },
       "videoContent": { "label": "Contenido en vídeo:", "text": "No tenemos ninguno. Usamos ejemplos de código y ejercicios resueltos en su lugar." },
       "community": { "label": "Comunidad:", "text": "Cero usuarios hoy (H.10). Foros, revisión entre pares y clasificaciones necesitan gente." },
       "mobileNative": { "label": "Móvil nativo:", "text": "Solo PWA. Todavía sin ficha en App Store / Play Store (H.2/H.3)." },

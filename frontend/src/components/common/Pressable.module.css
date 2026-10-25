@@ -1,0 +1,23 @@
+/* 47.1 (ADR-72 #1): el relieve de los botones, para lo que se pulsa y no es un
+   botón común: opciones de respuesta, tarjetas, nodos. Se usa con
+   `composes: pressable from '…/Pressable.module.css'` y cada uso elige el color
+   del canto con `--pressable-edge` (por defecto, el borde). */
+.pressable {
+  box-shadow: 0 var(--le-depth) 0 var(--pressable-edge, var(--le-border));
+  transition: transform var(--le-transition-press), box-shadow var(--le-transition-press),
+              border-color var(--le-transition-fast), background var(--le-transition-fast);
+}
+
+.pressable:active:not(:disabled) {
+  transform: translateY(calc(var(--le-depth) - var(--le-depth-pressed)));
+  box-shadow: 0 var(--le-depth-pressed) 0 var(--pressable-edge, var(--le-border));
+}
+
+.pressable:disabled {
+  transform: none;
+}
+
+/* 47.5: con efectos 0 («apaga el movimiento») el hundido es instantáneo. */
+:global(:root[data-fx="0"]) .pressable {
+  transition: none;
+}

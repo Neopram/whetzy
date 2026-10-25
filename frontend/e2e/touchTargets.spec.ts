@@ -1,5 +1,7 @@
 import { test, expect } from '@playwright/test';
-import { registerUser, markLessonSeen, answerCurrentQuestion, uniqueUsername } from './helpers';
+import { readFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
+import { registerUser, markLessonSeen, answerCurrentQuestion, uniqueUsername, waitForAnimations } from './helpers';
 
 /**
  * 34.3's own criterion: every interactive control reachable at a 390px
@@ -65,6 +67,11 @@ async function auditTargets(page: import('@playwright/test').Page, where: string
       // privacidad», #318) van en línea con el texto, como pide 2.5.8.
       if (el.tagName === 'A' && style.display === 'inline' && el.closest('p')) return;
 
+      // El editor de código: el objetivo es la caja entera de Monaco (cientos de
+      // px), no su <textarea> interna, que Monaco mueve y redimensiona según el
+      // cursor (salió a 163x38 una vez de cada pocas en el Playground, 2026-10-24).
+      if (el.closest('.monaco-editor')) return;
+
       // A checkbox/radio wrapped in its own <label> isn't the real target —
       // the label (AuthScreen.tsx's age-confirmation row) is what receives
       // the click and toggles the input; the input itself stays UA-sized.
@@ -109,10 +116,17 @@ test.describe('34.3: objetivos tactiles >= 44x44px a 390px', () => {
     await markLessonSeen(page);
 
     await page.getByRole('button', { name: 'Rutas' }).click();
-    await expect(page.locator('[aria-expanded]').first()).toBeVisible({ timeout: 15_000 });
+    // 47.4: primero el camino (nodos de 68 px y botones del detalle)…
+    await expect(page.getByTestId('path-detail')).toBeVisible({ timeout: 15_000 });
+    allFindings.push(...await auditTargets(page, 'Tracks — camino'));
+    // …y luego el currículo, con sus módulos plegables.
+    await page.getByRole('tab', { name: 'Currículo' }).click();
+    // Dentro de <main>: desde 47.3 el engranaje de Ajustes de la barra superior
+    // también lleva aria-expanded y es el primero del DOM.
+    await expect(page.locator('main [aria-expanded]').first()).toBeVisible({ timeout: 15_000 });
     allFindings.push(...await auditTargets(page, 'Tracks — colapsado'));
 
-    await page.locator('[aria-expanded="false"]').first().click();
+    await page.locator('main [aria-expanded="false"]').first().click();
     allFindings.push(...await auditTargets(page, 'Tracks — expandido'));
 
     await page.getByRole('button', { name: /Aprender/ }).first().click();
@@ -136,5 +150,128 @@ test.describe('34.3: objetivos tactiles >= 44x44px a 390px', () => {
       : `${allFindings.length} objetivo(s) por debajo de 44x44px:\n${summary}`);
 
     expect(allFindings, summary).toHaveLength(0);
+  });
+});
+
+// Serie 34 (cierre, 2026-10-24): el resto de la app, con el mismo recorrido que
+// `axe-rutas.spec.ts`. Las pantallas internas sin ruta propia se abren por el
+// store, como hace la app.
+type StoreW = { __whetzyStore: { setState: (s: object) => void } };
+const PUBLIC = [
+  '/landing', '/privacy', '/terms', '/refund', '/evidence', '/status', '/es/carrera', '/es/empresas', '/blog',
+  '/reset-password?token=e2e-no-valido', '/verify-email?token=e2e-no-valido', '/delete-account',
+  '/certificate/E2E-NO-VALIDO', '/report/e2e-no-valido', '/u/e2e-no-existe',
+  // /_ui enseña cada Button en todos sus tamaños: si uno baja de 44 px, sale aquí
+  // (verificador adversario de 34.3, 2026-10-24: `xs`, `sm` y los de rótulo corto).
+  '/_ui',
+];
+const IN_APP: { screen: string; state?: object }[] = [
+  { screen: 'stats' }, { screen: 'league' }, { screen: 'profile' }, { screen: 'duels' }, { screen: 'wallet' },
+  { screen: 'marketplace' }, { screen: 'playground' }, { screen: 'projects' }, { screen: 'instructor' },
+  { screen: 'readiness', state: { readinessTrackId: 'track09' } },
+  { screen: 'placement', state: { placementTrackId: 'track01' } },
+  { screen: 'mockexam', state: { mockExamTrackId: 'track09' } },
+  { screen: 'trackexam', state: { trackExamTargetId: 'track01', trackExamKind: 'track_final' } },
+];
+
+test.describe('34.3: objetivos tactiles >= 44x44px en el resto de la app', () => {
+  test.use({ viewport: VIEWPORT });
+
+  test('rutas públicas', async ({ page }) => {
+    test.setTimeout(300_000);
+    const allFindings: Finding[] = [];
+
+    for (const path of PUBLIC) {
+      await page.goto(path);
+      await expect(page.locator('h1, h2').first()).toBeVisible({ timeout: 15_000 });
+      await waitForAnimations(page);
+      allFindings.push(...await auditTargets(page, path));
+    }
+
+    // Modal y Sheet solo montan su panel abiertos: cerrados, su ✕ no se medía
+    // (segundo verificador de 34.3, 2026-10-24: el ✕ del Modal era de 32 px).
+    await page.goto('/_ui');
+    for (const name of ['Abrir Modal', 'Abrir Sheet']) {
+      await page.getByRole('button', { name }).click();
+      await expect(page.getByRole('dialog')).toBeVisible();
+      await waitForAnimations(page);
+      allFindings.push(...await auditTargets(page, `/_ui ${name}`));
+      await page.keyboard.press('Escape');
+      await expect(page.getByRole('dialog')).toHaveCount(0);
+    }
+
+    report(allFindings);
+  });
+
+  // Página nueva: el alta tras recorrer las públicas en la misma pestaña se
+  // quedaba en el formulario (2026-10-24).
+  test('Hoy y pantallas internas', async ({ page }) => {
+    test.setTimeout(300_000);
+    const allFindings: Finding[] = [];
+    await registerUser(page, { username: uniqueUsername('e2e_touch_all_'), displayName: 'Touch All' });
+    await waitForAnimations(page);
+    allFindings.push(...await auditTargets(page, 'Hoy'));
+    for (const { screen, state } of IN_APP) {
+      await page.evaluate(([s, extra]) => {
+        (window as unknown as StoreW).__whetzyStore.setState({ ...(extra as object), currentScreen: s });
+      }, [screen, state ?? {}] as const);
+      await expect(page.getByTestId('home-active-track')).toHaveCount(0);
+      await expect(page.locator('[aria-busy="true"]:visible')).toHaveCount(0, { timeout: 20_000 });
+      await waitForAnimations(page);
+      allFindings.push(...await auditTargets(page, screen));
+      await page.evaluate(() => (window as unknown as StoreW).__whetzyStore.setState({ currentScreen: 'home' }));
+      await expect(page.getByTestId('home-active-track')).toBeVisible({ timeout: 15_000 });
+    }
+
+    report(allFindings);
+  });
+});
+
+function report(allFindings: Finding[]) {
+  const summary = allFindings
+    .map((f) => `  ${f.where}: <${f.role}> "${f.name}" — ${f.width}x${f.height}px (maquetación ${f.layout})`)
+    .join('\n');
+  console.log(allFindings.length === 0 ? 'Sin objetivos por debajo de 44x44px.' : `${allFindings.length} objetivo(s):\n${summary}`);
+  expect(allFindings, summary).toHaveLength(0);
+}
+
+// 47.9 (verificador §7, ronda 12): el criterio pide «táctiles en /admin» y
+// ninguna prueba lo medía. Un e2e no puede darse rol `owner` con 2FA, así que
+// el panel sale con las respuestas de la forma real de cada endpoint (el mismo
+// fixture que el contrato compartido), como en admin.spec y capturas-47.
+const ADMIN_BODIES: Record<string, unknown> = JSON.parse(
+  readFileSync(fileURLToPath(new URL('../src/test/fixtures/adminBodies.json', import.meta.url)), 'utf8'),
+).bodies;
+const ADMIN_TABS = ['Resumen', 'Crecimiento', 'Ingresos', 'Economía', 'Contenido', 'Operación', 'Seguridad', 'RGPD', 'Registro', 'Usuarios'];
+
+test.describe('47.9: objetivos tactiles >= 44x44px en /admin', () => {
+  test.use({ viewport: VIEWPORT });
+  test('cada pestaña y la ficha de un usuario', async ({ page }) => {
+    test.setTimeout(240_000);
+    await registerUser(page, { username: uniqueUsername('e2e_touch_admin_'), displayName: 'Dueño' });
+    await page.route('**/api/v1/admin/**', (route) => {
+      const url = new URL(route.request().url());
+      const path = url.pathname.slice(url.pathname.indexOf('/admin/')).replace(/^\/admin\/users\/[0-9a-f-]{36}$/, '/admin/users/{user_id}');
+      const body = ADMIN_BODIES[path];
+      return body === undefined
+        ? route.fallback()
+        : route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(body) });
+    });
+    await page.goto('/admin');
+    const allFindings: Finding[] = [];
+    for (const tab of ADMIN_TABS) {
+      await page.getByRole('tab', { name: tab, exact: true }).click();
+      await expect(page.getByRole('tab', { name: tab, exact: true })).toHaveAttribute('aria-selected', 'true');
+      await expect(page.locator('[aria-busy="true"]:visible')).toHaveCount(0, { timeout: 15_000 });
+      await waitForAnimations(page);
+      allFindings.push(...await auditTargets(page, `Admin — ${tab}`));
+    }
+    await page.getByLabel('Buscar por email, usuario o id').fill('test');
+    await page.getByRole('button', { name: 'Buscar', exact: true }).click();
+    await page.getByRole('button', { name: /anabanana/ }).click();
+    await expect(page.getByRole('article')).toBeVisible({ timeout: 15_000 });
+    await waitForAnimations(page);
+    allFindings.push(...await auditTargets(page, 'Admin — ficha'));
+    report(allFindings);
   });
 });

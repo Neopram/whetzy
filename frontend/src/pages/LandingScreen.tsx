@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import styles from './LandingScreen.module.css';
+import btn from '../components/common/Button.module.css';
 import { CATALOG_QUESTIONS, CATALOG_TRACKS } from '../lib/catalog';
 import {
   COMPARISON_CHECKED_ON,
@@ -227,7 +228,7 @@ export default function LandingScreen() {
             {!hasSession && (
               <a className={styles.loginLink} href={loginHref}>{t('landing.nav.login')}</a>
             )}
-            <a className={styles.headerCta} href={ctaHref}>
+            <a className={`${btn.btn} ${btn.primary} ${btn.md} ${styles.headerCta}`} href={ctaHref}>
               {hasSession ? t('landing.nav.dashboard') : t('landing.nav.start')}
             </a>
           </div>
@@ -251,8 +252,8 @@ export default function LandingScreen() {
             <p className={styles.heroDescription}>{t('landing.heroBody')}</p>
 
             <div className={styles.heroActions}>
-              <a className={styles.primaryBtn} href={ctaHref}>{t('landing.heroCta')}</a>
-              <a href="#how" className={styles.secondaryBtn}>{t('landing.heroSecondary')}</a>
+              <a className={`${btn.btn} ${btn.primary} ${btn.lg}`} href={ctaHref}>{t('landing.heroCta')}</a>
+              <a href="#how" className={`${btn.btn} ${btn.ghost} ${btn.lg}`}>{t('landing.heroSecondary')}</a>
             </div>
 
             {/* Cifras de lib/catalog.ts y el objetivo de acierto del selector
@@ -274,7 +275,7 @@ export default function LandingScreen() {
       <section className={styles.betaStrip}>
         <div className={styles.betaInner}>
           <p className={styles.betaText}><strong>{t('landing.beta.title')}</strong> {t('landing.beta.body')}</p>
-          <a className={styles.secondaryBtn} href={ctaHref}>{t('landing.beta.cta')}</a>
+          <a className={`${btn.btn} ${btn.ghost} ${btn.lg}`} href={ctaHref}>{t('landing.beta.cta')}</a>
         </div>
       </section>
 
@@ -400,7 +401,7 @@ export default function LandingScreen() {
                     </li>
                   ))}
                 </ul>
-                <a className={p.featured ? styles.planCtaFeatured : styles.planCta} href={p.href}>{p.cta}</a>
+                <a className={`${btn.btn} ${p.featured ? btn.primary : btn.ghost} ${btn.md} ${btn.full} ${styles.planCta}`} href={p.href}>{p.cta}</a>
               </article>
             ))}
           </div>
@@ -441,7 +442,7 @@ export default function LandingScreen() {
         <div className={styles.finalCtaBox}>
           <h2 className={styles.finalCtaHeading}>{t('landing.finalTitle')}</h2>
           <p className={styles.finalCtaSubheading}>{t('landing.finalBody')}</p>
-          <a className={styles.finalCtaBtn} href={ctaHref}>{t('landing.finalCta')}</a>
+          <a className={`${btn.btn} ${btn.primary} ${btn.lg} ${styles.finalCtaBtn}`} href={ctaHref}>{t('landing.finalCta')}</a>
         </div>
       </section>
 

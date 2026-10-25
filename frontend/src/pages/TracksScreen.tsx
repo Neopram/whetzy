@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
+import { motion, AnimatePresence } from 'framer-motion';
+import { useStillMotion } from '../lib/useStillMotion';
 import { useAppStore } from '../stores/useAppStore';
 import { Badge } from '../components/common/Badge';
 import { ProgressBar } from '../components/common/ProgressBar';
@@ -28,8 +29,11 @@ import { TRACK_GROUPS, fieldOf, type TrackGroupId } from '../lib/trackGroups';
 import styles from './TracksScreen.module.css';
 import { TrackIcon } from '../components/common/AppIcon';
 import { Loading } from '../components/common/Loading';
+import { Button } from '../components/common/Button';
 
-type View = 'curriculum' | 'map' | 'glossary';
+// 47.4 (ADR-72): el camino por skill es la vista de entrada; el currículo
+// (descripciones, saltar módulo) y el glosario siguen al lado.
+type View = 'path' | 'curriculum' | 'glossary';
 type Filter = 'all' | 'learn' | 'cert';
 type StartQuiz = (mode: 'study', total: number, opts?: { trackId?: string; skillId?: string }) => void;
 
@@ -43,8 +47,6 @@ function weakestSkill(skills: CurriculumSkill[]): string {
   const weakest = [...skills].filter((s) => !s.mastered).sort((a, b) => a.p_known - b.p_known)[0];
   return weakest?.skill_id ?? skills[0]?.skill_id ?? '';
 }
-
-const pct = (x: number) => Math.round(x * 100);
 
 export function TracksScreen() {
   const lang = useAppStore((s) => s.user.language);
@@ -222,8 +224,11 @@ function TrackDetail({ track, lang, onBrowse }: { track: TrackRead; lang: 'es' |
   const setActiveTrack = useAppStore((s) => s.setActiveTrack);
   // 43.4 (D5): al hacer tuya una ruta sin progreso se ofrece su prueba de nivel.
   const [offerPlacement, setOfferPlacement] = useState(false);
-  const [view, setView] = useState<View>('curriculum');
+  const [view, setView] = useState<View>('path');
   const cur = useApi(() => progressApi.curriculum(track.id), [track.id]);
+  // Las que el FSRS da por vencidas hoy en esta ruta: el camino las hace latir.
+  const due = useApi(() => progressApi.decaying(1, 20, track.id), [track.id]);
+  const dueIds = new Set((Array.isArray(due.data) ? due.data : []).filter((d) => d.days_until_due <= 0).map((d) => d.skill_id));
   // 43.6 (ADR-65 D8): la entrada a Proyectos sale solo si la ruta tiene alguno.
   const trackProjects = useApi(() => projectsApi.list(track.id), [track.id]);
   const openProjects = useAppStore((s) => s.openProjects);
@@ -242,7 +247,7 @@ function TrackDetail({ track, lang, onBrowse }: { track: TrackRead; lang: 'es' |
   const trackBand = overallBand(practised.map(bandForSkill));
   // 46.15 B: lo que subió de banda desde la última visita a Rutas (foto propia,
   // lib/homeMoments.ts). Con movimiento reducido no se marca nada.
-  const reduceMotion = useReducedMotion();
+  const reduceMotion = useStillMotion();
   const [risen, setRisen] = useState<ReadonlySet<string>>(new Set());
   useEffect(() => {
     if (!cur.data) return;
@@ -260,9 +265,9 @@ function TrackDetail({ track, lang, onBrowse }: { track: TrackRead; lang: 'es' |
 
   return (
     <div className={styles.screen}>
-      <button type="button" className={styles.back} onClick={onBrowse}>
+      <Button type="button" variant="text" className={styles.back} onClick={onBrowse}>
         ← {t('tracks.allTracks')}
-      </button>
+      </Button>
 
       {retiredCert && (
         <p className={styles.certRetiredNotice} role="status" data-testid="retired-cert-notice">
@@ -307,28 +312,28 @@ function TrackDetail({ track, lang, onBrowse }: { track: TrackRead; lang: 'es' |
         {activeTrackId === track.id ? (
           <p className={styles.activeBadge} data-testid="track-is-active">{t('tracks.isYourTrack')}</p>
         ) : (
-          <button
+          <Button
             type="button"
-            className={styles.makeActive}
+            variant="success"
             onClick={() => {
               setActiveTrack(track.id);
               setOfferPlacement(practised.length === 0);
             }}
           >
             {t('tracks.makeActive')}
-          </button>
+          </Button>
         )}
       </div>
       {offerPlacement && activeTrackId === track.id && (
         <div className={styles.placementOffer} role="status">
           <p>{t('tracks.offerPlacement')}</p>
           <div className={styles.placementOfferActions}>
-            <button type="button" className={styles.makeActive} onClick={() => startPlacement(track.id)}>
+            <Button type="button" variant="success" onClick={() => startPlacement(track.id)}>
               {t('tracks.offerPlacementYes')}
-            </button>
-            <button type="button" className={styles.back} onClick={() => setOfferPlacement(false)}>
+            </Button>
+            <Button type="button" variant="text" className={styles.back} onClick={() => setOfferPlacement(false)}>
               {t('tracks.offerPlacementNo')}
-            </button>
+            </Button>
           </div>
         </div>
       )}
@@ -348,7 +353,7 @@ function TrackDetail({ track, lang, onBrowse }: { track: TrackRead; lang: 'es' |
             <button
               type="button"
               className={styles.examCard}
-              onClick={() => startMockExam(track.id, track.exam_question_count ?? 65, track.exam_duration_minutes ?? 90)}
+              onClick={() => startMockExam(track.id, track.exam_question_count ?? null, track.exam_duration_minutes ?? null)}
             >
               <span className={styles.examTitle}>{t('mockExam.title')}</span>
               <span className={styles.examMeta}>
@@ -411,7 +416,7 @@ function TrackDetail({ track, lang, onBrowse }: { track: TrackRead; lang: 'es' |
       </div>
 
       <div className={styles.viewToggle} role="tablist" aria-label={name}>
-        {(['curriculum', 'map', 'glossary'] as View[]).map((v) => (
+        {(['path', 'curriculum', 'glossary'] as View[]).map((v) => (
           <button
             key={v}
             type="button"
@@ -433,23 +438,20 @@ function TrackDetail({ track, lang, onBrowse }: { track: TrackRead; lang: 'es' |
             <Loading label={t('tracks.loading')} shape="line" />
           ) : cur.error || !cur.data ? (
             cur.error ? <p className={styles.muted}>{cur.error}</p> : <Loading label={t('tracks.loading')} shape="line" />
-          ) : view === 'map' ? (
+          ) : view === 'path' ? (
             <ProgressMap
               modules={modules}
               lang={lang}
-              onSelect={(mod) => {
-                if (mod.status === 'locked') return;
-                // 32.4: sin ninguna lección vista en el módulo, el backend
-                // bloquearía el quiz igual: directo a la lección.
-                if (!mod.skills.some(canPractice)) startLesson(weakestSkill(mod.skills));
-                else startQuiz('study', 10, { trackId: track.id });
-              }}
+              dueIds={dueIds}
+              risen={risen}
+              onLesson={startLesson}
+              onPractice={(skillId) => startQuiz('study', 10, { trackId: track.id, skillId })}
+              onReview={(skillId) => startQuiz('review', 10, { skillId })}
             />
           ) : (
             <Curriculum
               track={track.id}
               modules={modules}
-              threshold={cur.data.mastery_threshold}
               lang={lang}
               startQuiz={startQuiz}
               startLesson={startLesson}
@@ -463,11 +465,10 @@ function TrackDetail({ track, lang, onBrowse }: { track: TrackRead; lang: 'es' |
 }
 
 function Curriculum({
-  track, modules, threshold, lang, startQuiz, startLesson, risen,
+  track, modules, lang, startQuiz, startLesson, risen,
 }: {
   track: string;
   modules: CurriculumModule[];
-  threshold: number;
   lang: 'es' | 'en';
   startQuiz: StartQuiz;
   startLesson: (skillId: string) => void;
@@ -510,7 +511,8 @@ function Curriculum({
           </section>
         );
       })}
-      <p className={styles.footnote}>{t('tracks.thresholdNote', { n: pct(threshold) })}</p>
+      {/* ADR-71: el umbral se explica en palabras, no como «95 % (BKT)». */}
+      <p className={styles.footnote}>{t('tracks.thresholdNote')}</p>
     </>
   );
 }
@@ -600,18 +602,18 @@ function ModuleItem({
             </ul>
             {!locked && (
               <div className={styles.actions}>
-                <button type="button" className={styles.learnBtn} onClick={() => onLesson(weakestSkill(m.skills))}>
+                <Button type="button" variant="ghost" className={styles.grow} onClick={() => onLesson(weakestSkill(m.skills))}>
                   {t('tracks.learn')}
-                </button>
-                <button
+                </Button>
+                <Button
                   type="button"
-                  className={styles.practiceBtn}
+                  className={styles.grow}
                   disabled={needsLesson}
                   title={needsLesson ? t('tracks.needsLessonNote') : undefined}
                   onClick={onPractice}
                 >
                   {m.status === 'completed' ? t('tracks.reinforce') : t('tracks.practice')}
-                </button>
+                </Button>
               </div>
             )}
             {needsLesson && <p className={styles.note}>{t('tracks.needsLessonNote')}</p>}

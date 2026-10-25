@@ -2,6 +2,7 @@ import { useId, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { reports, type ReportReason } from '../../services/api';
 import styles from './ReportQuestion.module.css';
+import { Button } from '../common/Button';
 
 const REASONS: ReportReason[] = ['wrong_answer', 'typo', 'outdated', 'confusing', 'other'];
 
@@ -36,9 +37,9 @@ export function ReportQuestion({ questionId }: { questionId: string }) {
 
   if (status === 'closed') {
     return (
-      <button type="button" className={styles.link} onClick={() => setStatus('open')} aria-controls={formId} aria-expanded={false}>
+      <Button type="button" variant="text" className={styles.alignStart} onClick={() => setStatus('open')} aria-controls={formId} aria-expanded={false}>
         {t('quiz.report.button')}
-      </button>
+      </Button>
     );
   }
 
@@ -59,8 +60,8 @@ export function ReportQuestion({ questionId }: { questionId: string }) {
       </label>
       {status === 'error' && <p className={styles.error} role="alert">{t('quiz.report.error')}</p>}
       <div className={styles.actions}>
-        <button type="button" className={styles.secondary} onClick={() => setStatus('closed')}>{t('quiz.report.cancel')}</button>
-        <button type="submit" className={styles.primary} disabled={status === 'sending'}>{t('quiz.report.send')}</button>
+        <Button type="button" variant="ghost" onClick={() => setStatus('closed')}>{t('quiz.report.cancel')}</Button>
+        <Button type="submit" disabled={status === 'sending'}>{t('quiz.report.send')}</Button>
       </div>
     </form>
   );

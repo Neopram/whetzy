@@ -210,6 +210,8 @@
 .options { display: grid; gap: var(--le-space-xs); }
 
 .option {
+  /* 47.5 (ADR-72): la opción en relieve; se hunde al pulsarla. */
+  composes: pressable from '../components/common/Pressable.module.css';
   display: flex;
   align-items: center;
   gap: var(--le-space-sm);
@@ -217,11 +219,12 @@
   min-height: 56px;
   padding: var(--le-space-sm) var(--le-space-md);
   border: 1px solid var(--le-border);
-  border-radius: var(--le-radius-md);
+  border-radius: var(--le-radius-lg);
   background: var(--le-surface);
   color: var(--le-text);
   text-align: left;
-  transition: border-color var(--le-transition-base), background var(--le-transition-base);
+  transition: border-color var(--le-transition-base), background var(--le-transition-base),
+              transform var(--le-transition-press), box-shadow var(--le-transition-press);
 }
 
 .option:hover:not(:disabled) { border-color: var(--le-text-muted); }
@@ -270,18 +273,7 @@
 
 .dimmed { opacity: 0.55; }
 
-.unknownBtn {
-  align-self: center;
-  min-height: 44px;
-  padding: 0 var(--le-space-lg);
-  border: 1px dashed var(--le-border);
-  border-radius: var(--le-radius-sm);
-  color: var(--le-text-secondary);
-  font-size: var(--le-fs-sm);
-  font-weight: var(--le-fw-semibold);
-}
-
-.unknownBtn:hover:not(:disabled) { color: var(--le-text); border-color: var(--le-text-muted); }
+.unknownBtn { align-self: center; }
 
 .keysHint {
   text-align: center;
@@ -319,23 +311,10 @@
   background: var(--le-code-bg);
 }
 
+/* Los botones del quiz son el Button común (34.3). `.btnRun` se queda solo con
+   el ancho: tres e2e (js_exec, pyodide, sql-exec) lo buscan por su clase. */
 .btnRun,
-.btnVerify {
-  width: 100%;
-  min-height: 48px;
-  border: 1px solid var(--le-border);
-  border-radius: var(--le-radius-sm);
-  background: var(--le-bg-elevated);
-  color: var(--le-text);
-  font-size: var(--le-fs-sm);
-  font-weight: var(--le-fw-bold);
-}
-
-.btnRun:hover:not(:disabled),
-.btnVerify:hover:not(:disabled) { border-color: var(--le-text-muted); }
-
-.btnRun:disabled,
-.btnVerify:disabled { color: var(--le-text-muted); cursor: not-allowed; }
+.wide { width: 100%; }
 
 .verifyArea { display: grid; grid-template-columns: minmax(0, 1fr); }
 
@@ -577,18 +556,7 @@
 }
 
 /* 46.7b: «Saltar recuento», a la vista desde el primer fotograma. */
-.summarySkip {
-  align-self: flex-end;
-  min-height: 44px;
-  padding: var(--le-space-xs) var(--le-space-md);
-  border: 1px solid var(--le-border);
-  border-radius: var(--le-radius-sm);
-  color: var(--le-text-secondary);
-  font-size: var(--le-fs-sm);
-  font-weight: var(--le-fw-semibold);
-}
-
-.summarySkip:hover { color: var(--le-text); border-color: var(--le-text-muted); }
+.summarySkip { align-self: flex-end; }
 
 .creditCoin { display: inline-block; vertical-align: middle; }
 
@@ -604,3 +572,8 @@
 @media (prefers-reduced-motion: reduce) {
   .movedChanged { animation: none; }
 }
+
+/* 47.5: el canto en relieve toma el color del estado. */
+.option.selected { --pressable-edge: color-mix(in srgb, var(--le-blue) 55%, var(--le-shadow-mix)); }
+.option.correct { --pressable-edge: color-mix(in srgb, var(--le-green) 55%, var(--le-shadow-mix)); }
+.option.wrong { --pressable-edge: color-mix(in srgb, var(--le-red) 55%, var(--le-shadow-mix)); }

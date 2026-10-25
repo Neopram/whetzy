@@ -10,12 +10,14 @@
  */
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { motion, useReducedMotion } from 'framer-motion';
+import { motion } from 'framer-motion';
 import { DUR } from '../../lib/motion';
 import type { QuestionPublic } from '../../services/api';
 import { parseQuestion } from '../../lib/question';
 import { formatClock } from '../../hooks/useTimedExam';
 import styles from './ExamSitting.module.css';
+import { Button } from '../common/Button';
+import { useStillMotion } from '../../lib/useStillMotion';
 
 interface Props {
   title: string;
@@ -37,7 +39,7 @@ export function ExamSitting({
   const isSpanish = i18n.language.startsWith('es');
   const [flagged, setFlagged] = useState<Set<string>>(new Set());
   const [confirming, setConfirming] = useState(false);
-  const reduce = useReducedMotion();
+  const reduce = useStillMotion();
 
   const current = questions[index];
   if (!current) return null;
@@ -118,17 +120,17 @@ export function ExamSitting({
       {error && <p className={styles.error} role="alert">{error}</p>}
 
       <div className={styles.nav}>
-        <button type="button" className={styles.secondary} onClick={() => onGo(Math.max(0, index - 1))} disabled={index === 0}>
+        <Button type="button" variant="ghost" className={styles.grow} onClick={() => onGo(Math.max(0, index - 1))} disabled={index === 0}>
           {t('mockExam.previous')}
-        </button>
+        </Button>
         {!isLast ? (
-          <button type="button" className={styles.primary} onClick={() => onGo(index + 1)}>
+          <Button type="button" className={styles.grow} onClick={() => onGo(index + 1)}>
             {t('mockExam.next')}
-          </button>
+          </Button>
         ) : (
-          <button type="button" className={styles.primary} onClick={requestSubmit} disabled={grading}>
+          <Button type="button" className={styles.grow} onClick={requestSubmit} disabled={grading}>
             {grading ? t('mockExam.finishing') : t('mockExam.finish')}
-          </button>
+          </Button>
         )}
       </div>
 
@@ -136,12 +138,12 @@ export function ExamSitting({
         <div className={styles.confirm} role="alertdialog" aria-label={t('mockExam.confirmTitle')}>
           <p>{t('mockExam.unansweredWarning', { count: unanswered })}</p>
           <div className={styles.nav}>
-            <button type="button" className={styles.secondary} onClick={() => setConfirming(false)} autoFocus>
+            <Button type="button" variant="ghost" className={styles.grow} onClick={() => setConfirming(false)} autoFocus>
               {t('mockExam.keepAnswering')}
-            </button>
-            <button type="button" className={styles.primary} onClick={() => { setConfirming(false); onSubmit(); }}>
+            </Button>
+            <Button type="button" className={styles.grow} onClick={() => { setConfirming(false); onSubmit(); }}>
               {t('mockExam.submitAnyway')}
-            </button>
+            </Button>
           </div>
         </div>
       )}

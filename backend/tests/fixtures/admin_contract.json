@@ -1,0 +1,203 @@
+{
+  "_comment": "47.9: lo que el panel del dueño lee de cada endpoint de /admin y de qué tipo es («number|null»: puede no haber dato). `lista[].campo` se comprueba en cada elemento y `mapa.*.campo` en cada valor. `{user_id}` lo pone el test. Lo leen los dos lados: backend/tests/integration/test_admin_contract.py (el endpoint lo devuelve con ese tipo, con la base vacía y con datos sembrados) y frontend/src/test/adminContract.test.ts (el cliente llama justo a estos y las respuestas simuladas los cumplen). El verificador §7 cazó un 0 inventado donde el backend mandaba «low», y en la ronda 2 la cadena «sin dato» colándose por un «number|string»: por eso van tipos y ninguna cadena hace de «no hay dato».",
+  "endpoints": {
+    "/admin/kpi/dashboard?segment=all": {
+      "generated_at": "string",
+      "kpis.registered.value": "number|null",
+      "kpis.registered.objectives.m3": "number|null",
+      "kpis.registered.objectives.m6": "number|null",
+      "kpis.registered.objectives.m12": "number|null",
+      "kpis.paying.value": "number|null",
+      "kpis.paying.objectives.m3": "number|null",
+      "kpis.paying.objectives.m6": "number|null",
+      "kpis.paying.objectives.m12": "number|null",
+      "kpis.mrr_usd.value": "number|null",
+      "kpis.mrr_usd.objectives.m3": "number|null",
+      "kpis.mrr_usd.objectives.m6": "number|null",
+      "kpis.mrr_usd.objectives.m12": "number|null",
+      "kpis.retention_d30.value": "number|null",
+      "kpis.retention_d30.objectives.m3": "number|null",
+      "kpis.retention_d30.objectives.m6": "number|null",
+      "kpis.retention_d30.objectives.m12": "number|null",
+      "kpis.k_factor.value": "number|null",
+      "kpis.k_factor.objectives.m3": "number|null",
+      "kpis.k_factor.objectives.m6": "number|null",
+      "kpis.k_factor.objectives.m12": "number|null",
+      "kpis.referral_pct.value": "number|null",
+      "kpis.referral_pct.objectives.m3": "number|null",
+      "kpis.referral_pct.objectives.m6": "number|null",
+      "kpis.referral_pct.objectives.m12": "number|null"
+    },
+    "/admin/metrics/users?range_days=30&segment=all": {
+      "dau": "number",
+      "wau": "number",
+      "mau": "number",
+      "active_range": "number"
+    },
+    "/admin/metrics/funnel?segment=all": {
+      "total_users": "number",
+      "active_7d": "number",
+      "active_1d": "number",
+      "retention_d1": "number|null",
+      "retention_d7": "number|null"
+    },
+    "/admin/metrics/ttfq?segment=all": {
+      "p50": "number|null",
+      "p90": "number|null",
+      "count": "number"
+    },
+    "/admin/metrics/engagement?range_days=30&segment=all": {
+      "quiz_sessions": "number",
+      "total_responses": "number",
+      "accuracy_pct": "number|null",
+      "retention_d30": "number|null",
+      "duels_total": "number",
+      "duels_completed": "number",
+      "top_skills[].skill_id": "string",
+      "top_skills[].name_es": "string",
+      "top_skills[].name_en": "string",
+      "top_skills[].attempts": "number"
+    },
+    "/admin/revenue/mrr?segment=all": {
+      "month": "string",
+      "mrr": "number",
+      "active_subscriptions": "number",
+      "by_tier.*": "number",
+      "source": "string",
+      "stripe_mode": "string",
+      "status": "string"
+    },
+    "/admin/revenue/conversions?range_days=30&segment=all": {
+      "registered": "number",
+      "conversions": "number",
+      "conversion_rate": "number|null"
+    },
+    "/admin/revenue/churn?window=30d&segment=all": {
+      "churn_rate": "number|null",
+      "cancelled_subscriptions": "number",
+      "active_subscriptions": "number"
+    },
+    "/admin/economy/k-factor?segment=all": {
+      "k_factor": "number|null",
+      "total_users": "number",
+      "successful_referrals": "number"
+    },
+    "/admin/economy/scorecard?days=30&segment=all": {
+      "metrics[].key": "string",
+      "metrics[].value": "number|null",
+      "metrics[].unit": "string",
+      "metrics[].status": "string",
+      "targets.*.m3": "number"
+    },
+    "/admin/economy/credits?days=30&segment=all&limit=20": {
+      "summary.emitted": "number",
+      "summary.spent": "number",
+      "summary.net": "number",
+      "summary.sink_source_ratio": "number|null",
+      "summary.inflation_alert": "boolean",
+      "summary.by_reason.*": "number",
+      "entries[].created_at": "string",
+      "entries[].reason": "string",
+      "entries[].amount": "number",
+      "summary.expired": "number"
+    },
+    "/admin/economy/referrals?status=all&limit=100": {
+      "referrals[].id": "string",
+      "referrals[].referrer_id": "string",
+      "referrals[].referred_id": "string",
+      "referrals[].status": "string"
+    },
+    "/admin/content/parity": {
+      "es_count": "number",
+      "en_count": "number",
+      "parity_percent": "number|null"
+    },
+    "/admin/content/gaps?language=es": {
+      "total_skills": "number",
+      "coverage.*.name_es": "string",
+      "coverage.*.name_en": "string",
+      "coverage.*.question_count": "number"
+    },
+    "/admin/metrics/reports?range_days=30&segment=all": {
+      "total_reports": "number",
+      "by_reason.*": "number"
+    },
+    "/admin/reports/recent?limit=50": {
+      "reports[].created_at": "string|null",
+      "reports[].question_id": "string",
+      "reports[].reason": "string",
+      "reports[].notes": "string|null"
+    },
+    "/admin/ops/health": {
+      "status": "string",
+      "database": "string",
+      "timestamp": "string"
+    },
+    "/admin/ops/database": {
+      "tables.users": "number",
+      "tables.study_sessions": "number",
+      "tables.responses": "number"
+    },
+    "/admin/ops/tutor-usage?days=30": {
+      "days": "number",
+      "per_user[].email": "string",
+      "per_user[].tier": "string|null",
+      "per_user[].total_explanations": "number",
+      "per_user[].active_days": "number",
+      "per_day[].day": "string",
+      "per_day[].total": "number"
+    },
+    "/admin/ops/deploy-info": {
+      "alembic_head": "string|null"
+    },
+    "/admin/security/auth-events?limit=50": {
+      "events[].timestamp": "string",
+      "events[].action": "string",
+      "events[].result": "string",
+      "events[].ip": "string|null"
+    },
+    "/admin/security/lockouts": {
+      "lockouts[].email": "string",
+      "lockouts[].failed_attempts": "number"
+    },
+    "/admin/gdpr/deletions?status=pending": {
+      "deletions[].user_id": "string",
+      "deletions[].created_at": "string"
+    },
+    "/admin/users?q=test&page=1": {
+      "items[].id": "string",
+      "items[].username": "string",
+      "items[].email_masked": "string",
+      "items[].created_at": "string",
+      "items[].status": "string",
+      "total": "number"
+    },
+    "/admin/users/{user_id}": {
+      "id": "string",
+      "account.username": "string",
+      "account.email": "string",
+      "account.email_verified": "boolean",
+      "account.status": "string",
+      "account.created_at": "string",
+      "account.last_active": "string|null",
+      "plan.subscription_tier": "string|null",
+      "plan.granted_tier": "string|null",
+      "plan.granted_tier_expires_at": "string|null",
+      "progress.answers": "number",
+      "progress.skills_practiced": "number",
+      "security.recent_events[].timestamp": "string",
+      "security.recent_events[].action": "string",
+      "security.recent_events[].result": "string",
+      "gdpr.pending[].type": "string"
+    },
+    "/admin/action-log?page=1": {
+      "items[].id": "number",
+      "items[].created_at": "string",
+      "items[].action": "string",
+      "items[].reason": "string|null",
+      "items[].actor_username": "string|null",
+      "items[].target_username": "string|null",
+      "total": "number"
+    }
+  }
+}

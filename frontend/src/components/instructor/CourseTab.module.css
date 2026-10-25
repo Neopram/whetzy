@@ -17,23 +17,6 @@
   color: var(--le-text);
 }
 
-.addButton {
-  padding: 0.75rem 1.5rem;
-  background-color: var(--le-brand);
-  color: var(--le-text-inverse);
-  border: none;
-  border-radius: 4px;
-  font-size: 0.95rem;
-  font-weight: 600;
-  cursor: pointer;
-  transition: background-color 0.2s ease;
-  white-space: nowrap;
-}
-
-.addButton:hover {
-  background-color: var(--le-brand-dark);
-}
-
 .form {
   background-color: var(--le-surface);
   padding: 1.5rem;
@@ -78,23 +61,6 @@
   outline: none;
   border-color: var(--le-brand);
   box-shadow: 0 0 0 3px color-mix(in srgb, var(--le-brand) 35%, transparent);
-}
-
-.submitButton {
-  padding: 0.75rem 1.5rem;
-  background-color: var(--le-green);
-  color: var(--le-text-inverse);
-  border: none;
-  border-radius: 4px;
-  font-size: 1rem;
-  font-weight: 600;
-  cursor: pointer;
-  align-self: flex-start;
-  transition: background-color 0.2s ease;
-}
-
-.submitButton:hover {
-  background-color: var(--le-green-dark);
 }
 
 .coursesList {
@@ -194,10 +160,7 @@
     align-items: flex-start;
   }
 
-  .addButton {
-    width: 100%;
-    text-align: center;
-  }
+  
 
   .form {
     padding: 1rem;
@@ -208,12 +171,12 @@
     grid-template-columns: 1fr;
   }
 
-  .submitButton {
-    width: 100%;
-    text-align: center;
-  }
+  
 
   .stats {
     grid-template-columns: 1fr;
   }
 }
+
+/* Añadir y Enviar son el Button común (34.3): aquí solo su sitio. */
+.alignStart { align-self: flex-start; }

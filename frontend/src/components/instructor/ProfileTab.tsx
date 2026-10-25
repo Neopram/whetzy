@@ -4,6 +4,7 @@ import { useApi } from '../../hooks/useApi'
 import { instructor, type InstructorProfile } from '../../services/api'
 import styles from './ProfileTab.module.css'
 import { Loading } from '../common/Loading'
+import { Button } from '../common/Button'
 
 const EMPTY: InstructorProfile = { display_name: '', bio: null, avatar_url: null, website: null }
 
@@ -99,9 +100,9 @@ export default function ProfileTab() {
           />
         </div>
 
-        <button type="submit" disabled={isLoading} className={styles.submitButton}>
+        <Button type="submit" disabled={isLoading} className={styles.alignStart}>
           {isLoading ? t('instructor.common.saving') : t('instructor.common.save')}
-        </button>
+        </Button>
 
         {message && <div className={styles.message}>{message}</div>}
       </form>

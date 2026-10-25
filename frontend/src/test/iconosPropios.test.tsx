@@ -32,6 +32,15 @@ describe('iconos propios', () => {
     }
   });
 
+  it('cada nombre de GameIcon tiene su SVG (47: los seis que faltaban)', () => {
+    const src = readFileSync(join(process.cwd(), 'src', 'components', 'common', 'AppIcon.tsx'), 'utf-8');
+    const tipo = src.slice(src.indexOf('export type GameIconName'), src.indexOf(';', src.indexOf('export type GameIconName')));
+    const nombres = [...tipo.matchAll(/'([a-z]+)'/g)].map((m) => m[1]);
+    expect(nombres).toEqual(expect.arrayContaining(['creditos', 'duelo', 'simulacro', 'comodin', 'informe', 'ajustes']));
+    const svgs = new Set(readdirSync(join(ICONOS, 'gamificacion')));
+    expect(nombres.filter((n) => !svgs.has(`${n}.svg`))).toEqual([]);
+  });
+
   it('TrackIcon pinta el SVG del track y, si no hay, el emoji de respaldo', () => {
     const { container, rerender } = render(<TrackIcon trackId="track01" fallback="🐍" />);
     const img = container.querySelector('img');

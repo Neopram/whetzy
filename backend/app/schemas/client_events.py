@@ -20,13 +20,19 @@ FX_TIER: dict[str, int] = {
     "idk": 1,
     "combo": 2,
     "mission": 2,
+    "purchase": 2,
+    "unlock": 2,
+    "league_move": 2,
     "session_end": 3,
     "level_up": 4,
     "badge": 4,
     "streak": 4,
 }
 
-FxName = Literal["tap", "correct", "wrong", "idk", "combo", "mission", "session_end", "level_up", "badge", "streak"]
+FxName = Literal[
+    "tap", "correct", "wrong", "idk", "combo", "mission", "purchase", "unlock", "league_move",
+    "session_end", "level_up", "badge", "streak",
+]
 
 
 class _Closed(BaseModel):

@@ -2,6 +2,8 @@ import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { adminEconomy, type AdminReferral, type ClawbackReason } from '../../services/api';
 import styles from './ReferralClawback.module.css';
+import { Button } from '../common/Button';
+import { useAdminForbidden } from './forbidden';
 
 const REASONS: ClawbackReason[] = ['fraud', 'refund', 'ban'];
 
@@ -13,6 +15,7 @@ const REASONS: ClawbackReason[] = ['fraud', 'refund', 'ban'];
  */
 export function ReferralClawback() {
   const { t } = useTranslation();
+  const forbid = useAdminForbidden();
   const [rows, setRows] = useState<AdminReferral[] | null>(null);
   const [reason, setReason] = useState<Record<string, ClawbackReason>>({});
   const [confirming, setConfirming] = useState<string | null>(null);
@@ -24,7 +27,8 @@ export function ReferralClawback() {
     try {
       const { referrals } = await adminEconomy.referrals('all');
       setRows(referrals.filter((r) => r.status === 'credited' || r.status === 'activated'));
-    } catch {
+    } catch (err) {
+      forbid(err);
       setError(t('admin.referrals.loadError'));
     }
   }
@@ -41,7 +45,8 @@ export function ReferralClawback() {
       );
       setConfirming(null);
       await load();
-    } catch {
+    } catch (err) {
+      forbid(err);
       setError(t('admin.referrals.error'));
     } finally {
       setBusy(false);
@@ -75,17 +80,17 @@ export function ReferralClawback() {
               </label>
               {confirming === r.id ? (
                 <span className={styles.actions}>
-                  <button type="button" className={styles.danger} disabled={busy} onClick={() => void run(r.id)}>
+                  <Button type="button" variant="danger" disabled={busy} onClick={() => void run(r.id)}>
                     {t('admin.referrals.confirm')}
-                  </button>
-                  <button type="button" className={styles.secondary} onClick={() => setConfirming(null)}>
+                  </Button>
+                  <Button type="button" variant="ghost" onClick={() => setConfirming(null)}>
                     {t('admin.referrals.cancel')}
-                  </button>
+                  </Button>
                 </span>
               ) : (
-                <button type="button" className={styles.secondary} onClick={() => setConfirming(r.id)}>
+                <Button type="button" variant="ghost" onClick={() => setConfirming(r.id)}>
                   {t('admin.referrals.clawback')}
-                </button>
+                </Button>
               )}
             </li>
           ))}

@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { analyticsAllowed, trackFirstSessionSurvey } from '../../lib/fxAnalytics';
 import type { SurveyAnswer } from '../../services/api';
 import styles from './FirstSessionSurvey.module.css';
+import { Button } from '../common/Button';
 
 /**
  * 46.6: una pregunta tras la primera sesión de este navegador. Tres respuestas
@@ -62,16 +63,16 @@ export function FirstSessionSurvey() {
       </div>
       <div className={styles.foot}>
         <span className={styles.note}>{t('survey.anonymous')}</span>
-        <button
+        <Button
           type="button"
-          className={styles.dismiss}
+          variant="text"
           onClick={() => {
             markSeen();
             setState('hidden');
           }}
         >
           {t('survey.notNow')}
-        </button>
+        </Button>
       </div>
     </section>
   );

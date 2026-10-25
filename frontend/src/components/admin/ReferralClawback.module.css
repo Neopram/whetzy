@@ -34,14 +34,5 @@
 
 .actions { display: flex; gap: var(--le-space-xs); }
 
-.secondary,
-.danger {
-  min-height: 44px;
-  padding: 0 var(--le-space-sm);
-  border-radius: var(--le-radius-sm);
-  font-weight: var(--le-fw-semibold);
-}
+ /* como Button variant="danger" */
 
-.secondary { border: 1px solid var(--le-border); color: var(--le-text); }
-.danger { background: var(--le-danger); color: var(--le-text-inverse); } /* como Button variant="danger" */
-.danger:disabled { opacity: 0.6; cursor: not-allowed; }

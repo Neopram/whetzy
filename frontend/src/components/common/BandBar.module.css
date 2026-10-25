@@ -1,0 +1,65 @@
+.wrap {
+  display: grid;
+  gap: var(--le-space-xs);
+  min-width: 0;
+}
+
+.bar {
+  display: flex;
+  height: 10px;
+  border-radius: var(--le-radius-full);
+  overflow: hidden;
+  background: var(--le-bg-elevated);
+  gap: 2px;
+}
+
+.seg {
+  display: block;
+  height: 100%;
+  flex-basis: 0;
+}
+
+.seg[data-band="strong"] { background: var(--le-band-strong); }
+.seg[data-band="developing"] { background: var(--le-band-developing); }
+/* Rayado: se distingue de las otras dos sin depender solo del color. */
+.seg[data-band="insufficient"] {
+  background: repeating-linear-gradient(
+    135deg,
+    var(--le-band-insufficient-tint) 0 6px,
+    color-mix(in srgb, var(--le-band-insufficient) 45%, var(--le-band-insufficient-tint)) 6px 9px
+  );
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--le-space-xs) var(--le-space-md);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--le-fs-sm);
+  color: var(--le-text-secondary);
+}
+
+.item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.swatch {
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+}
+
+.swatch[data-band="strong"] { background: var(--le-band-strong); }
+.swatch[data-band="developing"] { background: var(--le-band-developing); }
+.swatch[data-band="insufficient"] { border: 2px dashed var(--le-band-insufficient); }
+
+.count {
+  font-family: var(--le-font-mono);
+  font-weight: var(--le-fw-bold);
+  font-variant-numeric: tabular-nums;
+  color: var(--le-text);
+}

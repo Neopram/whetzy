@@ -32,31 +32,6 @@
   gap: var(--le-space-sm);
 }
 
-.primary {
-  display: inline-block;
-  padding: var(--le-space-sm) var(--le-space-lg);
-  background: var(--le-brand);
-  color: var(--le-text-inverse);
-  border: none;
-  border-radius: var(--le-radius-md);
-  font-size: var(--le-fs-sm);
-  font-weight: var(--le-fw-bold);
-  text-decoration: none;
-  cursor: pointer;
-}
-
-.secondary {
-  display: inline-block;
-  padding: var(--le-space-sm) var(--le-space-lg);
-  background: none;
-  color: var(--le-text);
-  border: 1px solid var(--le-border);
-  border-radius: var(--le-radius-md);
-  font-size: var(--le-fs-sm);
-  text-decoration: none;
-  cursor: pointer;
-}
-
 .legal {
   margin-top: var(--le-space-lg);
   font-size: 0.8rem;
@@ -111,11 +86,16 @@
   border-radius: var(--le-radius-md);
   font-size: var(--le-fs-sm);
   cursor: pointer;
+  transition: transform var(--le-transition-base), box-shadow var(--le-transition-base);
 }
 
+/* La opción elegida se eleva (46.15 E); global.css apaga la transición con
+   movimiento reducido y queda solo el estado. */
 .choiceOn {
   border-color: var(--le-brand);
   font-weight: var(--le-fw-bold);
+  transform: translateY(-2px);
+  box-shadow: var(--le-shadow-md);
 }
 
 .price {

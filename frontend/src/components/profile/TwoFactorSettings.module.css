@@ -26,20 +26,6 @@
 .done { color: var(--le-success-text); font-size: var(--le-fs-sm); }
 .error { color: var(--le-danger-text); font-size: var(--le-fs-sm); }
 
-.action,
-.primary,
-.secondary {
-  min-height: 44px;
-  border-radius: var(--le-radius-sm);
-  font-size: var(--le-fs-sm);
-  font-weight: var(--le-fw-bold);
-}
-
-.action,
-.secondary { border: 1px solid var(--le-border); color: var(--le-text); }
-.primary { background: var(--le-brand); color: var(--le-text-inverse); }
-.primary:disabled { background: var(--le-bg-elevated); color: var(--le-text-muted); cursor: not-allowed; }
-
 .panel { display: grid; gap: var(--le-space-sm); }
 
 /* El QR necesita fondo claro para leerse con la cámara, también en tema oscuro. */

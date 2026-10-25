@@ -2,6 +2,7 @@ import { useId, useState, type FormEvent } from 'react';
 import { useTranslation } from 'react-i18next';
 import styles from './NewsletterForm.module.css';
 import { API_BASE_URL } from '../../services/api';
+import { Button } from '../common/Button';
 
 /* Alta al newsletter (26.10). Habla con el endpoint real, `POST /newsletter/subscribe`
    (doble opt-in: el alta no vale hasta confirmar el correo). El backend responde 202
@@ -64,9 +65,9 @@ export function NewsletterForm() {
               aria-invalid={failed ? true : undefined}
               aria-describedby={failed ? msgId : undefined}
             />
-            <button type="submit" className={styles.button} disabled={status === 'sending'}>
+            <Button type="submit" disabled={status === 'sending'}>
               {status === 'sending' ? t('landing.newsletter.sending') : t('landing.newsletter.submit')}
-            </button>
+            </Button>
           </div>
           {failed && (
             <p id={msgId} role="alert" className={styles.error}>

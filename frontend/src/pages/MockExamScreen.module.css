@@ -40,27 +40,8 @@
   font-size: var(--le-fs-sm);
 }
 
-.primary,
-.secondary {
-  display: grid;
-  place-items: center;
-  width: 100%;
-  min-height: 48px;
-  padding: 0 var(--le-space-md);
-  border-radius: var(--le-radius-sm);
-  font-size: var(--le-fs-sm);
-  font-weight: var(--le-fw-bold);
-  text-align: center;
-  text-decoration: none;
-}
-
-.primary { background: var(--le-brand); color: var(--le-text-inverse); }
-.primary:hover:not(:disabled) { background: var(--le-brand-2); }
-.primary:disabled { background: var(--le-bg-elevated); color: var(--le-text-muted); cursor: default; }
-
-.secondary { border: 1px solid var(--le-border); color: var(--le-text); }
-.secondary:hover:not(:disabled) { border-color: var(--le-text-muted); }
-.secondary:disabled { color: var(--le-text-muted); cursor: not-allowed; }
+/* Empezar, Reintentar y Volver son el Button común (34.3): aquí solo el ancho. */
+.wide { width: 100%; }
 
 .error {
   color: var(--le-danger-text);

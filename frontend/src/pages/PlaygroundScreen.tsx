@@ -12,6 +12,7 @@ import {
   type PlaygroundEntry,
 } from '../services/playgroundDb';
 import styles from './PlaygroundScreen.module.css';
+import { Button } from '../components/common/Button';
 
 const MonacoCodeEditor = lazy(
   () => import('../components/quiz/MonacoCodeEditor').then((m) => ({ default: m.MonacoCodeEditor })),
@@ -185,16 +186,16 @@ export function PlaygroundScreen() {
       {seed && (
         <div className={styles.seedBar}>
           <span>{t('playground.fromLesson')}</span>
-          <button
+          <Button
             type="button"
-            className={styles.historyBtn}
+            variant="ghost"
             onClick={() => {
               setCodes((prev) => ({ ...prev, [seed.runtime]: seed.code }));
               setActiveRuntime(seed.runtime);
             }}
           >
             {t('playground.restoreExample')}
-          </button>
+          </Button>
         </div>
       )}
 
@@ -223,8 +224,8 @@ export function PlaygroundScreen() {
       </div>
 
       <div className={styles.controls}>
-        <button
-          className={styles.runBtn}
+        <Button
+          className={styles.grow}
           onClick={handleRun}
           disabled={!runtimeReady || isRunning}
           aria-busy={isRunning}
@@ -234,10 +235,10 @@ export function PlaygroundScreen() {
             : runtimeLoading
               ? t('playground.loadingRuntime')
               : `▶ ${t('playground.run')}`}
-        </button>
-        <button className={styles.historyBtn} onClick={handleLoadHistory}>
+        </Button>
+        <Button variant="ghost" onClick={handleLoadHistory}>
           {t('playground.history')}
-        </button>
+        </Button>
       </div>
 
       <div className={styles.outputPanel} ref={outputRef}>
@@ -255,9 +256,9 @@ export function PlaygroundScreen() {
             <h2>{t('playground.historyTitle')}</h2>
             <div className={styles.historyActions}>
               {history.length > 0 && (
-                <button className={styles.clearBtn} onClick={handleClearHistory}>
+                <Button variant="text" className={styles.dangerText} onClick={handleClearHistory}>
                   {t('playground.clearHistory')}
-                </button>
+                </Button>
               )}
               <button className={styles.closeBtn} onClick={() => setShowHistory(false)} aria-label={t('common.close')}>
                 <span aria-hidden="true">✕</span>

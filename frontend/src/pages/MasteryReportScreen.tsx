@@ -13,6 +13,7 @@ import { StaggerItem, StaggerList } from '../components/common/Stagger';
 import styles from './MasteryReportScreen.module.css';
 import { TrackIcon } from '../components/common/AppIcon';
 import { Loading } from '../components/common/Loading';
+import { Button } from '../components/common/Button';
 
 type State = { status: 'loading' } | { status: 'found'; report: MasteryReport } | { status: 'missing' };
 
@@ -92,7 +93,7 @@ export function MasteryReportScreen({ code }: { code: string }) {
       )}
 
       <p className={styles.note}>{t('report.method')}</p>
-      <button type="button" className={styles.print} onClick={() => window.print()}>{t('report.print')}</button>
+      <Button type="button" variant="ghost" className={styles.print} onClick={() => window.print()}>{t('report.print')}</Button>
     </div>
   );
 }

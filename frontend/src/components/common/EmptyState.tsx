@@ -1,5 +1,6 @@
 import React from 'react';
 import styles from './EmptyState.module.css';
+import { Button } from './Button';
 
 interface EmptyStateProps {
   icon?: string | React.ReactNode;
@@ -24,9 +25,9 @@ export const EmptyState: React.FC<EmptyStateProps> = ({
       <h3 className={styles.title}>{title}</h3>
       {description && <p className={styles.description}>{description}</p>}
       {actionLabel && onAction && (
-        <button type="button" className={styles.actionBtn} onClick={onAction}>
+        <Button type="button" onClick={onAction}>
           {actionLabel}
-        </button>
+        </Button>
       )}
     </div>
   );

@@ -51,28 +51,6 @@
   min-height: 100px;
 }
 
-.submitButton {
-  padding: 0.75rem 1.5rem;
-  background-color: var(--le-brand);
-  color: var(--le-text-inverse);
-  border: none;
-  border-radius: 4px;
-  font-size: 1rem;
-  font-weight: 600;
-  cursor: pointer;
-  transition: background-color 0.2s ease;
-  align-self: flex-start;
-}
-
-.submitButton:hover:not(:disabled) {
-  background-color: var(--le-brand-dark);
-}
-
-.submitButton:disabled {
-  opacity: 0.6;
-  cursor: not-allowed;
-}
-
 .message {
   padding: 1rem;
   border-radius: 4px;
@@ -90,8 +68,8 @@
     gap: 1rem;
   }
 
-  .submitButton {
-    width: 100%;
-    align-self: auto;
-  }
+  
 }
+
+/* Guardar es el Button común (34.3): aquí solo su sitio. */
+.alignStart { align-self: flex-start; }

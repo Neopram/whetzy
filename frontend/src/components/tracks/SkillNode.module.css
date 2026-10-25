@@ -1,0 +1,67 @@
+.wrap {
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+.node {
+  composes: pressable from '../common/Pressable.module.css';
+  width: 68px;
+  height: 68px;
+  border: 0;
+  border-radius: var(--le-radius-full);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  background: var(--node-fill, var(--le-bg-elevated));
+  --pressable-edge: color-mix(in srgb, var(--node-fill, var(--le-border)) 55%, var(--le-shadow-mix));
+}
+
+.node[data-band="strong"] { --node-fill: var(--le-band-strong); }
+.node[data-band="developing"] { --node-fill: var(--le-band-developing); }
+/* Sin evidencia: hueco con contorno punteado, para no depender solo del color. */
+.node[data-band="insufficient"] {
+  --node-fill: var(--le-bg-elevated);
+  outline: 2px dashed var(--le-band-insufficient);
+  outline-offset: 3px;
+}
+
+/* 47.4: sin empezar, contorno punteado neutro (aún no hay nada que evaluar). */
+.node[data-state="new"] {
+  --node-fill: var(--le-bg-elevated);
+  outline: 2px dashed var(--le-text-muted);
+  outline-offset: 3px;
+}
+
+.node[aria-pressed="true"] {
+  outline: 3px solid var(--le-brand);
+  outline-offset: 4px;
+}
+
+/* fx-budget: el nodo que toca repasar late; es la única espera en bucle del camino
+   y se apaga con «reducir movimiento» y con el dial de efectos a 0 o 1. */
+.node[data-due="true"] {
+  animation: due 2.2s ease-in-out infinite;
+}
+
+@keyframes due {
+  50% {
+    box-shadow: 0 var(--le-depth) 0 var(--pressable-edge),
+                0 0 0 8px color-mix(in srgb, var(--le-brand) 25%, transparent);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .node[data-due="true"] { animation: none; }
+}
+
+.label {
+  max-width: 180px;
+  font-size: var(--le-fs-sm);
+  font-weight: var(--le-fw-semibold);
+  line-height: 1.25;
+  text-align: center;
+  color: var(--le-text);
+  overflow-wrap: anywhere;
+}

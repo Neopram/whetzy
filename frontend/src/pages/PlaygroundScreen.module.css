@@ -23,6 +23,7 @@
   padding: 4px 8px;
   border-radius: 8px;
   transition: background 0.15s;
+  min-width: 44px; min-height: 44px; /* 34.3: medía 33 px de ancho */
 }
 
 .backBtn:hover {
@@ -87,7 +88,10 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  height: 260px;
+  /* La altura del editor con sus 12 líneas mínimas (12 × 22 + 12, MonacoCodeEditor):
+     con 260 px, al montar Monaco todo lo de abajo bajaba 16 px, y axe medía el
+     botón Historial a medio mover sobre el fondo del editor (1,66:1, 2026-10-24). */
+  height: 276px;
   background: var(--le-editor-loading-bg);
   color: var(--le-editor-loading-text);
   font-size: 0.875rem;
@@ -97,45 +101,15 @@
   display: flex;
   gap: 8px;
   margin-bottom: 12px;
+  /* Monaco pinta capas absolutas (.lines-content, fondo #1E1E1E) más grandes que
+     su caja; axe las veía detrás de Historial, que es transparente, y daba
+     1,66:1. La fila va por encima y con el fondo de la página. */
+  position: relative;
+  background: var(--le-bg);
 }
 
-.runBtn {
-  flex: 1;
-  padding: 12px 20px;
-  border-radius: 10px;
-  border: none;
-  background: var(--le-brand);
-  color: var(--le-text-inverse);
-  font-size: 0.9375rem;
-  font-weight: 700;
-  cursor: pointer;
-  transition: opacity 0.15s;
-}
-
-.runBtn:disabled {
-  opacity: 0.5;
-  cursor: not-allowed;
-}
-
-.runBtn:not(:disabled):hover {
-  opacity: 0.9;
-}
-
-.historyBtn {
-  padding: 12px 16px;
-  border-radius: 10px;
-  border: 2px solid var(--le-border);
-  background: var(--le-surface);
-  color: var(--le-text-secondary);
-  font-size: 0.875rem;
-  font-weight: 600;
-  cursor: pointer;
-  transition: border-color 0.15s;
-}
-
-.historyBtn:hover {
-  border-color: var(--le-brand);
-}
+/* Ejecutar e Historial son el Button común (34.3): aquí solo el reparto. */
+.grow { flex: 1; }
 
 .outputPanel {
   border-radius: 12px;
@@ -208,19 +182,8 @@
   align-items: center;
 }
 
-.clearBtn {
-  background: none;
-  border: none;
-  color: var(--le-red);
-  font-size: 0.8125rem;
-  cursor: pointer;
-  padding: 4px 8px;
-  border-radius: 6px;
-}
-
-.clearBtn:hover {
-  background: color-mix(in srgb, var(--le-danger) 10%, transparent);
-}
+/* Borrar el historial es destructivo: texto en rojo legible (AA en los dos temas). */
+button.dangerText { color: var(--le-danger-text); }
 
 .closeBtn {
   background: none;
@@ -230,6 +193,8 @@
   cursor: pointer;
   padding: 4px 8px;
   border-radius: 6px;
+  min-width: 44px;
+  min-height: 44px;
 }
 
 .closeBtn:hover {

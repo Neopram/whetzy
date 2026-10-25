@@ -108,6 +108,20 @@ html {
   }
 }
 
+/* 47.2 (ADR-72 #3): el dial de efectos, en <html data-fx>. Lo animado lleva
+   `data-fx` (pulse, shake, band-up, count, grow, enter…): con 0 no se mueve
+   nada de eso; con 1 cambia de color pero no se anima. Los spinners y los
+   esqueletos de carga no llevan `data-fx`: avisan de que algo carga. */
+:root[data-fx="0"] [data-fx],
+:root[data-fx="0"] [data-fx] * {
+  animation: none !important;
+  transition: none !important;
+}
+:root[data-fx="1"] [data-fx],
+:root[data-fx="1"] [data-fx] * {
+  animation: none !important;
+}
+
 body {
   font-family: var(--le-font);
   font-size: var(--le-fs-base);
@@ -188,53 +202,12 @@ input, textarea, select { font-family: inherit; font-size: inherit; }
   border: 0;
 }
 
-/* Animation keyframes */
-@keyframes fadeIn {
-  from { opacity: 0; transform: translateY(8px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
-@keyframes slideUp {
-  from { opacity: 0; transform: translateY(20px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
-@keyframes scaleIn {
-  from { opacity: 0; transform: scale(0.9); }
-  to { opacity: 1; transform: scale(1); }
-}
-
+/* Animation keyframes. 47.2: fuera los que no usaba nadie (scaleIn, shake,
+   confettiFall, comboPulse, xpFloat, progressGlow, fadeIn y un slideUp
+   duplicado); quedan los que piden los estilos en línea. */
 @keyframes pulse {
   0%, 100% { transform: scale(1); }
   50% { transform: scale(1.05); }
-}
-
-@keyframes shake {
-  0%, 100% { transform: translateX(0); }
-  20% { transform: translateX(-8px); }
-  40% { transform: translateX(8px); }
-  60% { transform: translateX(-4px); }
-  80% { transform: translateX(4px); }
-}
-
-@keyframes confettiFall {
-  0% { transform: translateY(0) rotateZ(0deg); opacity: 1; }
-  100% { transform: translateY(100vh) rotateZ(720deg); opacity: 0; }
-}
-
-@keyframes comboPulse {
-  0%, 100% { transform: scale(1); }
-  50% { transform: scale(1.3); }
-}
-
-@keyframes xpFloat {
-  0% { opacity: 1; transform: translateY(0) scale(1); }
-  100% { opacity: 0; transform: translateY(-40px) scale(1.2); }
-}
-
-@keyframes progressGlow {
-  0%, 100% { box-shadow: 0 0 4px rgba(88, 204, 2, 0.3); }
-  50% { box-shadow: 0 0 12px rgba(88, 204, 2, 0.6); }
 }
 
 @keyframes slideUp {

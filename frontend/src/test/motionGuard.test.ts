@@ -4,7 +4,8 @@
  * 1. Con movimiento reducido, CSS se apaga en un solo sitio: el bloque global
  *    de `styles/global.css`. Si alguien lo quita, todas las @keyframes vuelven
  *    a moverse para quien pidió que no.
- * 2. framer lo apaga `MotionConfig reducedMotion="user"` en App.
+ * 2. framer lo apaga `MotionConfig reducedMotion` en App: «user», y «always» con
+ *    el dial de efectos a 0 o 1 (47.2, ADR-72 #3).
  * 3. Ninguna duración de framer pasa de 0,7 s (nivel 2 de §6.0) ni ninguna
  *    animación se repite sin fin sin una anotación `fx-budget:` en esa línea
  *    o la anterior que diga por qué (el resumen y las ceremonias, niveles 3–4,
@@ -54,8 +55,11 @@ describe('guarda de movimiento (46.16)', () => {
     expect(block).toMatch(/\*, \*::before, \*::after\s*\{[^}]*animation-duration: 0\.01ms !important;[^}]*animation-iteration-count: 1 !important;/);
   });
 
-  it('App envuelve la app en MotionConfig reducedMotion="user"', () => {
-    expect(read('App.tsx')).toMatch(/<MotionConfig reducedMotion="user">/);
+  it('App envuelve la app en MotionConfig: «user» siempre, y «always» con el dial de efectos a 0 o 1 (47.2)', () => {
+    const m = read('App.tsx').match(/<MotionConfig reducedMotion=\{([^}]*)\}>/);
+    expect(m, 'MotionConfig con reducedMotion').not.toBeNull();
+    expect(m![1]).toMatch(/'user'/);
+    expect(m![1]).toMatch(/fxLevel <= 1 \? 'always'/);
   });
 
   it('ninguna duración de framer pasa de 0,7 s sin anotación', () => {

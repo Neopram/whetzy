@@ -1,5 +1,5 @@
 import { useState, useEffect, useCallback, useLayoutEffect, useRef, lazy, Suspense } from 'react';
-import { motion, useReducedMotion } from 'framer-motion';
+import { motion } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
 import { Player } from '@lottiefiles/react-lottie-player';
 import { useAppStore } from '../stores/useAppStore';
@@ -32,6 +32,7 @@ import { useBackGuard } from '../lib/screenHistory';
 import styles from './QuizScreen.module.css';
 import { Loading } from '../components/common/Loading';
 import { FirstSessionSurvey } from '../components/quiz/FirstSessionSurvey';
+import { useStillMotion } from '../lib/useStillMotion';
 
 // Monaco is ~2 MB — lazy-load so the initial bundle stays small.
 const MonacoCodeEditor = lazy(() =>
@@ -40,7 +41,6 @@ const MonacoCodeEditor = lazy(() =>
 
 const EXEC_TYPES = new Set<QuestionPublic['type']>(['fill_blank_exec', 'fix_bug', 'fill_blank', 'sql_exec', 'js_exec']);
 const TARGET_QUESTIONS = 10;
-
 
 /**
  * `code_es`/`code_en` carry the runnable template for question types like
@@ -57,7 +57,6 @@ function resolveCode(
   if (explicit) return { prose: text, code: explicit };
   return parseQuestion(text);
 }
-
 
 /** Entrada de las opciones y su reacción a la respuesta (46.10). La reacción
  *  repite `opacity` e `y` de `shown`: framer devuelve al `initial` (oculto) todo
@@ -96,7 +95,7 @@ export function QuizScreen() {
   const [submitting, setSubmitting] = useState(false);
   const [lottieSrc, setLottieSrc] = useState<string | null>(null);
   // 46.1: con movimiento reducido no se monta el Player de Lottie.
-  const reduceMotion = useReducedMotion();
+  const reduceMotion = useStillMotion();
   // 46.10: el «+XP» nace en la tarjeta (`landed: false`) y aterriza en el marcador.
   const [xpPop, setXpPop] = useState<{ key: number; xp: number; landed: boolean } | null>(null);
   // «No lo sé» no castiga: ni la opción tiembla ni la correcta late (46.10).
@@ -770,14 +769,14 @@ export function QuizScreen() {
                 autoFocus
               />
               {!answered && (
-                <button
+                <Button
                   type="button"
-                  className={styles.btnRun}
+                  variant="ghost" className={styles.btnRun}
                   onClick={() => void handleFillBlankSubmit()}
                   disabled={answered || submitting || !userInput.trim()}
                 >
                   {submitting ? t('quiz.submitting', 'Enviando...') : t('quiz.submit', 'Confirmar')}
-                </button>
+                </Button>
               )}
               {answered && feedback && (
                 <div className={`${styles.outputBox} ${feedback.correct ? styles.outputCorrect : styles.outputWrong}`}>
@@ -846,14 +845,14 @@ export function QuizScreen() {
           )}
 
           {question.type !== 'fill_blank' && !answered && (
-            <button
+            <Button
               type="button"
-              className={styles.btnRun}
+              variant="ghost" className={styles.btnRun}
               onClick={() => void handleRun()}
               disabled={runLoading || answered || pyodideStatus !== 'ready'}
             >
               {runLoading ? t('quiz.executing') : engineLabel ?? `▶ ${t('quiz.runCode')}`}
-            </button>
+            </Button>
           )}
 
           {runResult && (
@@ -880,26 +879,26 @@ export function QuizScreen() {
           {question.type !== 'fill_blank' && !answered && runResult && (
             <>
               {staleRun && <p className={styles.keysHint}>{t('quiz.rerunNeeded')}</p>}
-              <button
+              <Button
                 type="button"
-                className={styles.btnRun}
+                variant="ghost" className={styles.btnRun}
                 onClick={() => void handleSubmitExec()}
                 disabled={submitting || runLoading || staleRun}
               >
                 {submitting ? t('quiz.submitting', 'Enviando...') : t('quiz.submit')}
-              </button>
+              </Button>
             </>
           )}
 
           {question.type !== 'fill_blank' && !answered && (
-            <button
+            <Button
               type="button"
-              className={styles.unknownBtn}
+              variant="ghost" className={styles.unknownBtn}
               onClick={handleUnknown}
               disabled={submitting}
             >
               {t('quiz.dontKnow')}
-            </button>
+            </Button>
           )}
         </div>
 
@@ -958,14 +957,14 @@ export function QuizScreen() {
       </div>
 
       {!answered && (
-        <button
+        <Button
           type="button"
-          className={styles.unknownBtn}
+          variant="ghost" className={styles.unknownBtn}
           onClick={handleUnknown}
           disabled={submitting}
         >
           {t('quiz.dontKnow')}
-        </button>
+        </Button>
       )}
       {!answered && <p className={styles.keysHint}>{t('quiz.keysHint')}</p>}
 
@@ -977,9 +976,9 @@ export function QuizScreen() {
               <pre className={styles.outputPre} tabIndex={0}>{verifyOutput}</pre>
             </div>
           ) : (
-            <button
+            <Button
               type="button"
-              className={styles.btnVerify}
+              variant="ghost" className={styles.wide}
               onClick={() => void handleVerify()}
               disabled={verifyLoading || pyodideStatus !== 'ready'}
             >
@@ -988,7 +987,7 @@ export function QuizScreen() {
                 : pyodideStatus === 'loading'
                   ? t('quiz.engineLoading')
                   : `▶ ${t('quiz.runToVerify')}`}
-            </button>
+            </Button>
           )}
         </div>
       )}
@@ -1038,7 +1037,6 @@ function QuizError({
   );
 }
 
-
 /** Nota de la sesión por precisión; la misma que se estampa en el resumen. */
 function gradeFor(accuracy: number): keyof typeof GRADE_RANK {
   const pct = Math.round(accuracy * 100);
@@ -1061,7 +1059,7 @@ function SessionSummary({
   waiting?: boolean;
 }) {
   const { t } = useTranslation();
-  const reduce = useReducedMotion();
+  const reduce = useStillMotion();
   // 46.7b (§6.2): recuento de aciertos, precisión y XP, y la nota se estampa
   // al final. Con movimiento reducido no hay recuento; «Saltar recuento» lo
   // termina desde el primer fotograma y corta los tics que queden.
@@ -1115,9 +1113,9 @@ function SessionSummary({
       transition={{ duration: 0.25, ease: 'easeOut' }}
     >
       {counting && (
-        <button type="button" className={styles.summarySkip} onClick={skip}>
+        <Button type="button" variant="ghost" className={styles.summarySkip} onClick={skip}>
           {t('producto:fx.summary.skip')}
-        </button>
+        </Button>
       )}
       <motion.div
         className={styles.summaryGrade}
@@ -1157,7 +1155,7 @@ function SessionSummary({
             animate={{ y: 0, opacity: 1 }}
             transition={{ delay: reduce ? 0 : COUNT_MS / 1000, type: 'spring', stiffness: 300, damping: 18 }}
           >
-            <GameIcon name="gema" size={18} />
+            <GameIcon name="creditos" size={18} />
           </motion.span>{' '}
           {t('quiz.creditsEarned', { count: summary.credits_earned })}
         </p>

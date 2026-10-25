@@ -1,16 +1,19 @@
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { motion, useReducedMotion } from 'framer-motion';
+import { motion } from 'framer-motion';
 import { listItemVariants, listVariants } from '../lib/motion';
 import { useAppStore } from '../stores/useAppStore';
 import { useApi } from '../hooks/useApi';
 import { bandForDomain, examBand, MIN_EVIDENCE_ANSWERS } from '../lib/evidenceBand';
+import { BandBar } from '../components/common/BandBar';
 import { content as contentApi, exams, type CertificationReadiness, type DomainReadiness, type TrackRead } from '../services/api';
 import { RetiredCertNotice } from '../components/common/RetiredCertNotice';
 import { LeverCard } from '../components/readiness/LeverCard';
 import { biggestLever } from '../lib/readinessLever';
 import styles from './ReadinessScreen.module.css';
 import { Loading } from '../components/common/Loading';
+import { Button } from '../components/common/Button';
+import { useStillMotion } from '../lib/useStillMotion';
 
 interface Props {
   trackId: string;
@@ -19,7 +22,7 @@ interface Props {
 
 export function ReadinessScreen({ trackId, onExit }: Props) {
   const { t } = useTranslation();
-  const reduce = useReducedMotion();
+  const reduce = useStillMotion();
   const lang = useAppStore((s) => s.user.language);
   const startMockExam = useAppStore((s) => s.startMockExam);
   const startQuiz = useAppStore((s) => s.startQuiz);
@@ -54,13 +57,14 @@ export function ReadinessScreen({ trackId, onExit }: Props) {
     return (
       <div className={styles.screen}>
         <p className={styles.muted}>{error ?? t('readiness.errorLoading')}</p>
-        <button type="button" className={styles.btnSecondary} onClick={onExit}>{t('back')}</button>
+        <Button type="button" variant="ghost" className={styles.stack} onClick={onExit}>{t('back')}</Button>
       </div>
     );
   }
 
   // ADR-60 / D-16: estado con su evidencia, no porcentaje del modelo.
-  const band = examBand(data.domains.map(bandForDomain));
+  const domainBands = data.domains.map(bandForDomain);
+  const band = examBand(domainBands);
   const answers = data.domains.reduce((sum, d) => sum + (d.answers ?? 0), 0);
   const correct = data.domains.reduce((sum, d) => sum + (d.correct ?? 0), 0);
   const domainsReady = data.domains.filter((d) => d.ready).length;
@@ -94,6 +98,15 @@ export function ReadinessScreen({ trackId, onExit }: Props) {
             ? t('readiness.whyInsufficient', { n: MIN_EVIDENCE_ANSWERS })
             : t(`bands.why.${band}`)}
         </p>
+        {/* 47.4 (ADR-72): cuántos dominios hay en cada estado, a la vista; los
+            recuentos salen de la misma banda que cada dominio lleva abajo. */}
+        <p className={styles.eyebrow}>{t('producto:readiness.domainsByBand')}</p>
+        <BandBar
+          className={styles.bandBar}
+          strong={domainBands.filter((b) => b === 'strong').length}
+          developing={domainBands.filter((b) => b === 'developing').length}
+          insufficient={domainBands.filter((b) => b === 'insufficient').length}
+        />
       </section>
 
       {lever && <LeverCard lever={lever} name={name(lever)} onPractice={() => startQuiz('study', 10, { trackId })} />}
@@ -120,9 +133,9 @@ export function ReadinessScreen({ trackId, onExit }: Props) {
         ))}
       </motion.ul>
 
-      <button
+      <Button
         type="button"
-        className={styles.btnSecondary}
+        variant="ghost" className={styles.stack}
         onClick={() => {
           onExit();
           startMockExam(trackId, track?.exam_question_count ?? undefined, track?.exam_duration_minutes ?? undefined);
@@ -134,7 +147,7 @@ export function ReadinessScreen({ trackId, onExit }: Props) {
             {t('mockExam.format', { count: track.exam_question_count, minutes: track.exam_duration_minutes })}
           </span>
         )}
-      </button>
+      </Button>
 
       <p className={styles.explainer}>{t('readiness.explainer')}</p>
     </div>

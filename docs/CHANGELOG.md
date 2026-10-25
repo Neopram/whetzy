@@ -5,6 +5,102 @@ Versioning: [Semantic Versioning](https://semver.org/)
 
 ---
 
+## [Unreleased] — 2026-10-25 (serie 47: toda la app en el formato «estilo Duo», ADR-72; panel del dueño rehecho)
+
+**ES**
+
+- Botones, opciones de respuesta, tarjetas y nodos en relieve que se hunden al pulsarlos.
+- Ajustes desde el engranaje de la barra superior, también en el móvil: tema (sistema, oscuro o claro), idioma, efectos de 0 a 4, sonido y vibración.
+- Hoy: las bandas de tu ruta, las misiones del día y los hitos de racha de 7 y 30 días con los créditos que da el servidor.
+- Rutas: un camino por habilidad dentro de cada módulo, con su detalle (Lección, Practicar, Repasar). El currículo y el glosario siguen ahí.
+- Practicar: un centro con los modos de práctica (adaptativa, repaso, simulacro si tu ruta es de certificación, duelo).
+- Liga: zonas de ascenso y descenso, y un aviso cuando subes de liga. Las compras con créditos suenan.
+- El nivel que ves es el mismo que calcula el servidor.
+- Panel del dueño: diez pestañas con los datos reales del servidor; donde no hay dato dice «sin dato» en vez de un cero.
+
+**EN**
+
+- Buttons, answer options, cards and nodes have depth and press down when you tap them.
+- Settings from the gear in the top bar, on mobile too: theme (system, dark or light), language, effects from 0 to 4, sound and vibration.
+- Today: your track's bands, the day's missions and the 7- and 30-day streak milestones with the credits the server grants.
+- Tracks: a path of skills inside each module, with its detail (Lesson, Practice, Review). The curriculum and glossary are still there.
+- Practice: a hub with the practice modes (adaptive, review, mock exam if your track is a certification, duel).
+- League: promotion and relegation zones, and a notice when you move up. Credit purchases make a sound.
+- The level you see is the same one the server computes.
+- Owner panel: ten tabs with the server's real data; where there is no data it says "No data" instead of a zero.
+
+## [Unreleased] — 2026-10-25 (cifras de examen y del catálogo reales; empieza el formato «estilo Duo», ADR-72)
+
+**ES**
+
+- Simulacro y Examen de ruta: ya no enseñan cifras inventadas. Sin las del examen no pintan ninguna, y el Examen de ruta pide las suyas al servidor (por ejemplo, 50 preguntas · 75 minutos · se aprueba con 70 %).
+- Marketplace: el resumen dice «35 rutas · 12.037 preguntas», en singular cuando toca, y sale de lo que devuelve el servidor.
+
+**EN**
+
+- Mock exam and track exam: they no longer show made-up figures. Without the exam's own they show none, and the track exam asks the server for its own (for example, 50 questions · 75 minutes · pass mark 70%).
+- Marketplace: the summary reads "35 tracks · 12,037 questions", singular when it should be, and comes from what the server returns.
+
+## [Unreleased] — 2026-10-24 (serie 34, cierre: un solo botón en toda la app y la landing móvil enseña el producto)
+
+**ES**
+
+- Todas las acciones de la app usan el mismo botón: Lección, Prueba de nivel, Playground, Proyectos, Quiz, Rutas, exámenes, Liga, Preparación, Hoy, Cartera, Checkout, Marketplace, Informe, Certificado, tutor, Legal, Blog y los avisos. Los botones que se quedan propios son piezas de la interfaz (opciones, pestañas, interruptores, filas, iconos de cerrar).
+- Landing en el móvil: la vista previa de una pregunta de Whetzy sale en la primera pantalla, justo debajo de los botones.
+- Todo lo que se toca mide al menos 44 px en toda la app («Volver» de Proyectos medía 33), y el foco con teclado se ve siempre.
+- Playground: el editor ya no empuja la pantalla 16 px al cargar.
+- `/_ui` enseña también la barra superior y la inferior.
+
+**EN**
+
+- Every action in the app uses the same button: Lesson, Placement, Playground, Projects, Quiz, Paths, exams, League, Readiness, Today, Wallet, Checkout, Marketplace, Report, Certificate, tutor, Legal, Blog and the notices. The buttons that stay custom are interface pieces (options, tabs, switches, rows, close icons).
+- Landing on mobile: the preview of a Whetzy question shows on the first screen, right below the buttons.
+- Everything you tap is at least 44 px across the app (Projects' «Back» was 33), and keyboard focus is always visible.
+- Playground: the editor no longer pushes the screen 16 px down when it loads.
+- `/_ui` also shows the top and bottom bars.
+
+---
+
+## [Unreleased] — 2026-10-24 (series 34 y 46: accesibilidad en cada ruta, esqueletos, cifras que cuentan)
+
+**ES**
+
+- axe en cada ruta y pantalla, en español e inglés y en tema oscuro y claro. Arreglado lo que encontró: el botón común quedaba sin nombre mientras cargaba (Entrar, Olvidé/Restablecer, Borrar cuenta), contrastes de Evidencia y del tema claro (insignia naranja, pestaña activa, «Reintentar»), y Restablecer, Verificar correo y el perfil público inexistente no tenían encabezado.
+- El panel de administración, sin permiso, dice que es solo del dueño en vez de «no se han podido cargar los datos».
+- Liga: ▲ y ▼ dicen «zona de ascenso» y «zona de descenso»; la barra inferior se nombra en el idioma de la app; las pestañas de entrada dicen cuál está activa.
+- Perfil, Liga, Duelos y Cartera enseñan su esqueleto al cargar, sin saltos. La Cartera ya no pinta «0 créditos» si falla la red, y pedir el código de invitación dos veces a la vez ya no da error.
+- Estadísticas: las cifras del resumen cuentan al llegar; Cartera: el saldo cuenta cuando cambia. Con movimiento reducido, nada.
+
+**EN**
+
+- axe on every route and screen, in Spanish and English and in dark and light. Fixed what it found: the shared button lost its name while loading (Sign in, Forgot/Reset, Delete account), contrast on Evidence and in the light theme (orange badge, active tab, «Retry»), and Reset password, Verify email and a missing public profile had no heading.
+- The admin panel, without permission, says it is owner-only instead of «could not load the data».
+- League: ▲ and ▼ read «promotion zone» and «relegation zone»; the bottom bar is named in the app language; the sign-in tabs say which one is active.
+- Profile, League, Duels and Wallet show their skeleton while loading, with no layout shift. The Wallet no longer shows «0 credits» on a network error, and asking for the invite code twice at once no longer fails.
+- Statistics: the summary figures count up when they arrive; Wallet: the balance counts when it changes. With reduced motion, none of it.
+
+---
+
+## [Unreleased] — 2026-10-23 (fallos de UI de la revisión completa, ADR-71)
+
+**ES**
+
+- Borrar cuenta funciona con verificación en dos pasos: pide el código antes de confirmar; los errores del servidor ya no salen crudos y al terminar hay un enlace de salida.
+- Hoy no dice «Evidencia insuficiente» mientras carga ni si falla la red; Estadísticas, Perfil (insignias), Proyectos y Duelos distinguen un fallo de red de «no hay nada» y dejan reintentar.
+- El modal no roba el foco al escribir, se llama como su título y retiene el Tab.
+- Back-office: «Reintentar» recarga la pestaña y el MRR es del mes en curso (antes, 2026-09 fijo).
+- Instructor tiene estilos propios; las tarjetas de proyecto se abren con teclado.
+- ADR-60: la nota del umbral en Rutas va en palabras y la prueba de nivel ya no dibuja una barra con la theta del modelo; el «75 %» de la landing se queda atado a su constante.
+
+**EN**
+
+- Delete account works with two-step verification: it asks for the code before confirming; server errors are no longer shown raw, and there is a way out at the end.
+- Today no longer says "Insufficient evidence" while loading or on a network failure; Stats, Profile (badges), Projects and Duels tell a network failure apart from "nothing here" and offer a retry.
+- The modal keeps focus while typing, is named after its title and traps Tab.
+- Back-office: "Try again" reloads the tab and MRR is for the current month (was hard-coded to 2026-09).
+- Instructor has its own styles; project cards open with the keyboard.
+- ADR-60: the mastery-threshold note in Tracks is in words and the placement test no longer draws a bar from the model's theta; the landing "75 %" stays, tied to its constant.
+
 ## [Unreleased] — 2026-10-22 (decisiones del dueño, ADR-70)
 
 **ES**

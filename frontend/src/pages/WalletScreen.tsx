@@ -1,5 +1,6 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { emit as emitFx } from '../lib/feedbackFx';
 import { Capacitor } from '@capacitor/core';
 
 import {
@@ -12,6 +13,15 @@ import {
 import { StaggerItem, StaggerList } from '../components/common/Stagger';
 import styles from './WalletScreen.module.css';
 import { Loading } from '../components/common/Loading';
+import { ErrorState } from '../components/common/ErrorState';
+import { CountUp } from '../components/quiz/CountUp';
+import { DUR } from '../lib/motion';
+import { Button } from '../components/common/Button';
+import { useStillMotion } from '../lib/useStillMotion';
+import { GameIcon, type GameIconName } from '../components/common/AppIcon';
+
+/** 47: los gastos con icono propio (el resto, sin icono). */
+const SPEND_ICON: Record<string, GameIconName> = { freeze_streak_1day: 'comodin', mastery_report: 'informe' };
 
 export default function WalletScreen() {
   const { t, i18n } = useTranslation();
@@ -22,6 +32,8 @@ export default function WalletScreen() {
   const [prices, setPrices] = useState<CreditPrices | null>(null);
   const [referral, setReferral] = useState<ReferralCodeInfo | null>(null);
   const [loading, setLoading] = useState(true);
+  // 2026-10-24: un fallo se tragaba y la pantalla decía «0 créditos».
+  const [loadFailed, setLoadFailed] = useState(false);
   const [copied, setCopied] = useState(false);
 
   const [promoCode, setPromoCode] = useState('');
@@ -34,6 +46,13 @@ export default function WalletScreen() {
   const [reportCode, setReportCode] = useState<string | null>(null);
   const [reportError, setReportError] = useState(false);
 
+  // §7.5 bloque D: el saldo cuenta cuando cambia (canjear, comprar), no al
+  // entrar. `countFrom` es el saldo de antes del cambio; null, nada que contar.
+  const reduce = useStillMotion() ?? false;
+  const [countFrom, setCountFrom] = useState<number | null>(null);
+  const balanceNow = useRef<number | null>(null);
+  useEffect(() => { balanceNow.current = balance?.balance ?? null; }, [balance]);
+
   const load = useCallback(async () => {
     try {
       const [b, p, r] = await Promise.all([
@@ -41,11 +60,14 @@ export default function WalletScreen() {
         economy.prices(),
         economy.referralCode(),
       ]);
+      if (balanceNow.current !== null) setCountFrom(balanceNow.current);
       setBalance(b);
       setPrices(p);
       setReferral(r);
+      setLoadFailed(false);
     } catch {
-      // API error — show empty state
+      // Un fallo no es un saldo vacío: se dice y se puede reintentar.
+      setLoadFailed(true);
     } finally {
       setLoading(false);
     }
@@ -71,6 +93,7 @@ export default function WalletScreen() {
     try {
       const report = await masteryReports.buy(reportRequest);
       setReportCode(report.code);
+      emitFx({ type: 'purchase' }); // 47.6
       setReportRequest(crypto.randomUUID()); // el siguiente es otra compra
       await load();
     } catch {
@@ -89,6 +112,8 @@ export default function WalletScreen() {
     try {
       const result = await economy.redeemPromo(code);
       setPromoMsg({ ok: true, text: t('wallet.redeemSuccess', { credits: result.credits }) });
+      emitFx({ type: 'purchase' }); // 47.6
+      if (balance) setCountFrom(balance.balance);
       setBalance((prev) => prev ? { ...prev, balance: result.balance } : prev);
       setPromoCode('');
     } catch {
@@ -100,6 +125,15 @@ export default function WalletScreen() {
 
   if (loading) {
     return <div className={styles.screen}><Loading label={t('common.loading')} shape="list" /></div>;
+  }
+
+  if (loadFailed) {
+    return (
+      <div className={styles.screen}>
+        <h1 className={styles.title}>{t('wallet.title')}</h1>
+        <ErrorState message={t('common.loadError')} onRetry={() => { setLoading(true); void load(); }} />
+      </div>
+    );
   }
 
   // Cada fila lleva su texto propio: el identificador del backend («module_done»,
@@ -116,7 +150,15 @@ export default function WalletScreen() {
       <h1 className={styles.title}>{t('wallet.title')}</h1>
 
       <section className={styles.balanceCard} aria-label={t('wallet.balance')}>
-        <span className={styles.balanceAmount}>{balance?.balance ?? 0}</span>
+        {(() => {
+          const value = balance?.balance ?? 0;
+          const counts = !reduce && countFrom !== null && countFrom !== value;
+          return (
+            <span className={styles.balanceAmount} data-testid="wallet-balance" data-fx={counts ? 'count' : undefined}>
+              <CountUp value={value} from={countFrom ?? value} state={counts ? 'run' : 'done'} durationMs={DUR.response * 1000} />
+            </span>
+          );
+        })()}
         <span className={styles.balanceLabel}>{t('wallet.credits')}</span>
         {balance && balance.expires_in_days > 0 && (
           <span className={styles.balanceExpiry}>{t('wallet.expiresIn', { days: balance.expires_in_days })}</span>
@@ -167,6 +209,7 @@ export default function WalletScreen() {
           <StaggerList className={styles.list}>
             {spend.map((s) => (
               <StaggerItem key={s.item} className={styles.row}>
+                {SPEND_ICON[s.item] && <GameIcon name={SPEND_ICON[s.item]} size={28} />}
                 <span className={styles.rowBody}>
                   <span className={styles.rowName}>{t(`wallet.spend.${s.item}`)}</span>
                   {s.item === 'mastery_report' && (
@@ -175,14 +218,18 @@ export default function WalletScreen() {
                 </span>
                 <span className={styles.amount}>−{s.cost}</span>
                 {s.item === 'mastery_report' && !native && (
-                  <button
+                  <Button
                     type="button"
-                    className={styles.btnSecondary}
+                    variant="ghost" className={styles.noShrink}
                     disabled={reportBusy || (balance?.balance ?? 0) < s.cost}
                     onClick={() => void buyReport()}
                   >
                     {t('wallet.reportCta')}
-                  </button>
+                  </Button>
+                )}
+                {/* Verificador §7 de 47.6: desactivado sin decir por qué. */}
+                {s.item === 'mastery_report' && !native && balance && balance.balance < s.cost && (
+                  <span className={styles.rowMeta}>{t('wallet.shortBy', { count: s.cost - balance.balance })}</span>
                 )}
               </StaggerItem>
             ))}
@@ -203,9 +250,9 @@ export default function WalletScreen() {
           <p className={styles.muted}>{t('wallet.referralDesc')}</p>
           <div className={styles.referralCode}>
             <code>{referral.code}</code>
-            <button className={styles.btnSecondary} onClick={handleCopy} type="button">
+            <Button variant="ghost" className={styles.noShrink} onClick={handleCopy} type="button">
               {copied ? t('wallet.copied') : t('wallet.copyCode')}
-            </button>
+            </Button>
           </div>
         </section>
       )}
@@ -224,9 +271,9 @@ export default function WalletScreen() {
               placeholder={t('wallet.promoPlaceholder')}
               autoComplete="off"
             />
-            <button className={styles.btnSecondary} type="submit" disabled={promoLoading || !promoCode.trim()}>
+            <Button variant="ghost" className={styles.noShrink} type="submit" disabled={promoLoading || !promoCode.trim()}>
               {t('wallet.redeem')}
-            </button>
+            </Button>
           </form>
           {promoMsg && (
             <p className={promoMsg.ok ? styles.promoSuccess : styles.promoError} role="status">

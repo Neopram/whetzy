@@ -169,15 +169,7 @@
 
 /* ── Detalle ──────────────────────────────────────────────────────────── */
 
-.back {
-  align-self: flex-start;
-  min-height: 44px;
-  color: var(--le-text-muted);
-  font-size: var(--le-fs-sm);
-  font-weight: var(--le-fw-semibold);
-}
-
-.back:hover { color: var(--le-text); }
+.back { align-self: flex-start; }
 
 .hero {
   display: grid;
@@ -491,34 +483,8 @@ button.skill:hover .skillName { color: var(--le-brand-text); }
 
 .actions { display: flex; gap: var(--le-space-xs); }
 
-.learnBtn,
-.practiceBtn {
-  flex: 1;
-  min-height: 44px;
-  border-radius: var(--le-radius-sm);
-  font-size: var(--le-fs-sm);
-  font-weight: var(--le-fw-bold);
-}
-
-.learnBtn {
-  border: 1px solid var(--le-border);
-  color: var(--le-text);
-}
-
-.learnBtn:hover { border-color: var(--le-text-muted); }
-
-.practiceBtn {
-  background: var(--le-brand);
-  color: var(--le-text-inverse);
-}
-
-.practiceBtn:hover:not(:disabled) { background: var(--le-brand-2); }
-
-.practiceBtn:disabled {
-  background: var(--le-bg-elevated);
-  color: var(--le-text-muted);
-  cursor: not-allowed;
-}
+/* Aprender y Practicar son el Button común (34.3): aquí solo el reparto. */
+.grow { flex: 1; }
 
 .note {
   color: var(--le-text-muted);
@@ -595,15 +561,6 @@ button.skill:hover .skillName { color: var(--le-brand-text); }
   margin: 0;
   font-weight: 700;
   color: var(--le-success-text);
-}
-.makeActive {
-  border: 2px solid var(--le-green);
-  border-radius: var(--le-radius-md);
-  background: var(--le-green-bg);
-  color: var(--le-success-text);
-  font-weight: 700;
-  padding: var(--le-space-xs) var(--le-space-md);
-  cursor: pointer;
 }
 .placementOffer {
   border: 1px solid var(--le-border);

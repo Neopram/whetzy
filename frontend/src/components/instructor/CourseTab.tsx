@@ -4,6 +4,7 @@ import { useApi } from '../../hooks/useApi'
 import { instructor, type InstructorCourse } from '../../services/api'
 import styles from './CourseTab.module.css'
 import { Loading } from '../common/Loading'
+import { Button } from '../common/Button'
 
 /**
  * Cursos del instructor autenticado.
@@ -74,13 +75,12 @@ export default function CourseTab() {
     <div className={styles.container}>
       <div className={styles.header}>
         <h2>{t('instructor.courses.title')}</h2>
-        <button
+        <Button
           type="button"
-          className={styles.addButton}
           onClick={() => setShowForm((v) => !v)}
         >
           {showForm ? t('instructor.common.cancel') : t('instructor.courses.addCourse')}
-        </button>
+        </Button>
       </div>
 
       {showForm && (
@@ -135,9 +135,9 @@ export default function CourseTab() {
 
           {fallo && <p role="alert">{fallo}</p>}
 
-          <button type="submit" className={styles.submitButton} disabled={enviando}>
+          <Button type="submit" variant="success" className={styles.alignStart} disabled={enviando}>
             {enviando ? t('instructor.common.loading') : t('instructor.courses.publishCourse')}
-          </button>
+          </Button>
         </form>
       )}
 

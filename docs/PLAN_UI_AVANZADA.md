@@ -1,5 +1,10 @@
 # Plan — Experiencia avanzada: interfaz y experiencia al nivel de Brilliant y Duolingo (serie 46)
 
+> **Nota del 2026-10-23 (revisión completa de la UI, PR #327).** La línea base del §1 describe `master` del 17 al 20 de
+> octubre y ya no es cierta en varios puntos: existen `frontend/src/widgets/` (tres widgets, 40.2), sonido y
+> vibración (`lib/feedbackFx.ts`), un solo sistema de tokens (46.4) y la regresión visual (`e2e/visual.spec.ts`,
+> 64 capturas). D3 se decidió **encendido** (ADR-67, 46.9). El estado de cada fila lo dice el ledger, no este plan.
+
 > **Normativo-vivo.** Pedido del dueño del 2026-10-17 («plan brutal» de interfaz y experiencia). Lo
 > ejecuta la sesión «Progreso del proyecto y oportunidades de mercado» con el prompt de
 > `docs/PROMPT_UI_AVANZADA.md`, **después** de la serie 45 (`PLAN_CORREO_ALTA.md`) y sin competir
@@ -155,7 +160,7 @@ un ilustrador a partir del brief de la fila 46.8, con la guía enmendada; D3 son
 - **D2 — Mascota o personaje.** Sí o no. Si sí: SVG + Lottie, que ya están en el bundle; **no Rive**
   (dependencia y binarios nuevos, licencia sin verificar). Sin mascota, 46.1 y 46.7 usan el icono de la racha y el check (§6.4).
 - **D3 — Sonido por defecto.** Propuesta: apagado (Duolingo lo lleva encendido; aquí el alumno lo
-  enciende en Perfil).
+  enciende en Perfil). **Decidido al revés: encendido** (ADR-67 D3; hecho en 46.9).
 - **D4 — `@capacitor/haptics`.** Único paquete nuevo del plan; `package.json` es compartido.
 
 ## 5. Lo que este plan no promete
@@ -349,24 +354,28 @@ Rigen las mismas líneas rojas de §6.0. El orden de cada fila es siempre el mis
 
 ### 7.5 Las 27 pantallas sin movimiento propio (46.15, un PR por bloque)
 
-| Bloque | Pantalla | Qué se mueve y con qué dato | A propósito quieto |
-|---|---|---|---|
-| A. Entrada | Auth | error de campo con sacudida de nivel 0 y sin sonido; el botón pasa a «enviando» sin cambiar de tamaño | — |
-| | Onboarding | barra de pasos que se llena; la tarjeta elegida se marca con un check dibujado; pasos con eje compartido | — |
-| | Prueba de nivel | puntos de progreso por pregunta respondida; la banda estimada aparece con `AnimatePresence`, sin % (ADR-60) | — |
-| | Verificar, Restablecer, Olvidé | check dibujado cuando el servidor confirma | — |
-| B. Aprender | Lección | las secciones aparecen al entrar en pantalla (IntersectionObserver, una vez); «Copiado» en los bloques de código | — |
-| | Tracks | el nodo que subió de banda desde la última visita late con la foto de `homeMoments` | — |
-| | Playground, Proyecto | botón «Ejecutar» con estado en curso; los resultados de los tests entran escalonados; todos en verde → `emit('correct')` | — |
-| C. Competir | Duelo | barra del rival en vivo; anillo de cuenta atrás; resultado del servidor como nivel 3 (`session_end`) | — |
-| | Simulacro, Examen de ruta | navegador de preguntas con puntos; el anillo del tiempo late una vez al entrar en los 5 últimos minutos, sin sonido; el resultado del servidor se cuenta como en el resumen, con la banda de aprobado o no | — |
-| D. Progreso | Perfil | insignias escalonadas; la insignia nueva desde la última foto brilla una vez | — |
-| | Stats | las barras crecen desde 0 al entrar; cifras con `CountUp` | — |
-| | Cartera | el saldo cuenta al cambiar; movimientos escalonados | — |
-| | Informe de dominio, Perfil público | bandas escalonadas | — |
-| | Certificado público | el sello se dibuja solo si el servidor lo da por válido | — |
-| E. Comprar | Checkout, Marketplace | la tarjeta del plan elegida se eleva; las tarjetas del catálogo entran escalonadas; el éxito solo con confirmación del servidor | — |
-| F. Leer | Legal, Evidencia, Estado, Borrar cuenta, Admin, Instructor | — | **quietas**: se leen, se deciden o son internas. Solo esqueletos (46.14) |
+**Rehecha contra el código el 2026-10-24** (§7.7). Cada promesa de la tabla original se buscó en `frontend/src`.
+Columna «Evidencia»: el test unitario (`src/test/…`) y el e2e (`e2e/…`) que lo afirman; «sin test propio» cuando
+está en el código y nada lo vigila. Lo que no se hace lleva el motivo; nada se da por hecho sin haberlo visto.
+
+| Bloque | Pantalla | Hecho (y con qué dato) | Evidencia | No se hace, y por qué |
+|---|---|---|---|---|
+| A. Entrada | Auth | el error del formulario tiembla (nivel 0, sin sonido) y se anuncia; con movimiento reducido no tiembla | `entrada46.test.tsx`, `entrada.spec.ts` · `e840523` | — («enviando» sin cambiar de tamaño: el botón es de ancho completo; sin test propio) |
+| | Onboarding | cada paso entra desplazándose; la barra de pasos se llena (transición de `width` en `onboarding.css`) | `entrada46.test.tsx`, `entrada.spec.ts`; la barra, sin test propio | check dibujado en la tarjeta elegida: el toque pasa de paso al instante y el check no llegaría a verse |
+| | Prueba de nivel | un punto por pregunta respondida; el nivel, en palabras y sin % (ADR-60), aparece con efecto | `entrada46.test.tsx`, `entrada.spec.ts` · `eb74c7d` | — |
+| | Verificar, Restablecer, Olvidé | check dibujado solo cuando el servidor confirma; con movimiento reducido, estático | `entrada46.test.tsx`, `resetPasswordPage.i18n.test.tsx`, `entrada.spec.ts` · Restablecer en `e7abd77` | — |
+| B. Aprender | Lección | «Copiado» al copiar el ejemplo; cada paso de la lección entra con desplazamiento (`motion.section key={step}`) | `aprender46.test.tsx`, `aprender.spec.ts` · `8ebc7b8`; el paso, sin test propio | IntersectionObserver por sección: la lección va por pasos, una tarjeta cada vez, y no hay página larga que recorrer |
+| | Tracks | la skill que subió de banda desde la última visita late una vez, con su propia foto | `aprender46.test.tsx` (3 casos), `aprender.spec.ts` | — |
+| | Playground, Proyecto | «Ejecutar» con estado en curso (Playground); paso aceptado por el servidor → `emit('correct')` y el aviso entra (Proyecto) | Proyecto: `aprender46.test.tsx`, `aprender.spec.ts`; «Ejecutar» del Playground (`aria-busy`, `PlaygroundScreen.tsx`), sin test propio | resultados de tests escalonados: el Proyecto recibe un solo veredicto (pasa / no pasa) y el Playground ejecuta código libre, sin casos de prueba del alumno que mostrar |
+| C. Competir | Duelo | el desenlace del servidor entra y cierra la sesión una vez; sin resultado del rival, nada | `competir46.test.tsx`, `competir.spec.ts` · `b1fcd2e` | barra del rival en vivo y anillo de cuenta atrás: los duelos son asíncronos (partida grabada, sin reloj) |
+| | Simulacro, Examen de ruta | el reloj late al entrar en los 5 últimos minutos, sin sonido; el veredicto entra y cierra la sesión una vez | `competir46.test.tsx`, `competir.spec.ts` | — (el navegador de preguntas existe: `components/exam/ExamSitting.tsx`, una casilla por pregunta con estado respondida / marcada / pendiente, con su test en `examSitting.test.tsx`; sin movimiento propio) |
+| D. Progreso | Perfil | insignias escalonadas; la nueva desde la última foto brilla una vez | `progreso46.test.tsx`, `progreso.spec.ts` · `b663309` | — |
+| | Stats | las barras crecen desde 0; listas escalonadas; las cifras del resumen cuentan al llegar los datos (2026-10-24) | `progreso46.test.tsx` («Cifras que cuentan»), `progreso.spec.ts` | — |
+| | Cartera | listas escalonadas; el saldo cuenta cuando cambia (canjear, comprar), no al entrar (2026-10-24) | `progreso46.test.tsx` («Cifras que cuentan», el caso de canjear; comprar, sin test propio) | — |
+| | Informe de dominio, Perfil público | rutas, certificados y proyectos escalonados | `progreso46.test.tsx` | — |
+| | Certificado público | el sello se dibuja solo si el servidor lo da por válido; revocado, sin sello | `progreso46.test.tsx`, `progreso.spec.ts` | — |
+| E. Comprar | Checkout, Marketplace | éxito (check dibujado) solo cuando el servidor confirma; las tarjetas del catálogo entran escalonadas; la opción elegida del selector de plan (`choiceOn`, con más de un mensual) se eleva (2026-10-24) | `comprar46.test.tsx`, `comprar.spec.ts` · `b6ba7e4`; la elevación, `checkout.eleccion.test.ts` (lee el CSS) | — |
+| F. Leer | Legal, Evidencia, Estado, Borrar cuenta, Admin, Instructor | **quietas a propósito**: se leen, se deciden o son internas | sin test propio de movimiento (que no se mueven no lo vigila nada; su axe, en `e2e/axe-rutas.spec.ts`) | — |
 
 ### 7.6 Orden sin excepciones (46.16)
 
@@ -388,3 +397,45 @@ Rigen las mismas líneas rojas de §6.0. El orden de cada fila es siempre el mis
 
 - **Por qué la guarda va antes de los bloques:** así los cinco bloques ya nacen dentro de las reglas.
 - **Cuándo cerrar:** la serie se cierra al rehacer la tabla de §7.5 contra el código, con capturas.
+
+---
+
+## 8. Serie 47: lenguaje visual «estilo Duo» (ADR-72, 2026-10-25)
+
+Prototipo aprobado por el dueño: «Whetzy · estilo Duo». Se porta sobre lo que ya existe; no cambia la paleta ni las reglas de §6.0.
+
+**Piezas comunes**
+- Tokens: `--le-depth` (5 px), `--le-depth-pressed` (1 px), `--le-shadow-mix`, `--le-transition-press`, `--le-radius-card` y los alias de banda `--le-band-*`. Se retiran `--le-shadow-btn*`.
+- `Button`: primary, success y danger con relieve que se hunde; secondary «quieto» con relieve de borde; ghost y text planos.
+- `Pressable.module.css`: el mismo relieve para opciones de respuesta, tarjetas y nodos, por `composes`.
+- `BandBar` (recuentos, sin %), `SkillNode`, `MissionList`, `StreakMilestones`, `SettingsPopover`, `FxCanvas`.
+
+**Efectos y sonido**
+- Todo sigue saliendo de `feedbackFx.emit`. Tipos nuevos de nivel 2: `purchase`, `unlock`, `league_move`, dados de alta también en `backend/app/schemas/client_events.py`.
+- `tap` es nivel 0: sin sonido, vibra solo en nativo y no va a la analítica.
+- Dial de efectos 0–4 (por defecto 3) en el store, independiente de sonido y vibración. 0 apaga el movimiento marcado con `data-fx`; 1 deja solo color; 3 añade partículas; 4, confeti en las ceremonias. Con «reducir movimiento», nunca más de 1.
+
+**Pantalla → cambio**
+
+| Pantalla | Cambio |
+|---|---|
+| Hoy y barra superior | Ajustes (tema sistema/oscuro/claro, idioma, efectos, sonido, vibración), bandas de la ruta activa, misiones, hitos de racha 7/30 con el comodín, palanca |
+| Rutas | Camino en zigzag por skill dentro de cada módulo, con detalle y nodo de examen |
+| Preparación | Bandas por dominio |
+| Practicar | Hub de 4 modos: adaptativa, repaso, simulacro (solo certificación), duelo |
+| Quiz, duelo, exámenes, prueba de nivel, onboarding | Opciones con relieve |
+| Ranking | Zonas de ascenso y descenso (si la liga tiene 10 o más) y el ascenso real de la semana pasada |
+| Yo | Cartera con precios del servidor y tabla «cómo se ganan»; nivel = XP ÷ 500 + 1, como el backend |
+| Legal, Admin, Instructor, Evidencia, Estado, Borrar cuenta | Quietas |
+
+### 8.1 Lo hecho y en qué se aparta del plan (2026-10-25, PR #330)
+
+- **Panel del dueño (47.9, pedido por el dueño tras aprobar el plan):** deja de estar «quieto». Diez pestañas (Resumen, Crecimiento, Ingresos, Economía, Contenido, Operación, Seguridad, RGPD, Usuarios, Registro) sobre 24 lecturas tipadas en `adminData`, con contrato compartido `backend/tests/fixtures/admin_contract.json` (ruta → tipo). Donde el backend no tiene dato devuelve `null` y el panel dice «sin dato»; la paridad de idiomas cuenta preguntas de verdad.
+- **Rutas:** el camino por skill es la vista por defecto, pero **se conserva** la vista «Currículo» (`SkillRow`) y el glosario. Los módulos bloqueados se pliegan a su cabecera (sin plegar, el camino medía 8.341 px a 390 px). **No hay nodo de examen** en el camino: la regla de apertura no está en el servidor.
+- **Preparación:** una `BandBar` de dominios por estado, no una barra por dominio.
+- **Checkout:** sin cambios; una guarda fija su diseño (Paddle T3).
+- **Practicar:** la pestaña no tenía e2e que colgaran de ella (el plan lo suponía); `e2e/helpers.ts` no cambia. El simulacro aparece si la ruta activa **o, si no lo es, la certificación elegida en el onboarding** (el mismo respaldo que Hoy) es una certificación **con formato de examen** (preguntas y minutos; Hoy no lo exige porque con la certificación solo pide su preparación y ofrece la palanca, no abre un simulacro), no solo con la ruta activa. Mientras el panel carga o si falla, el repaso dice que no se sabe y queda desactivado, no «Al día». El examen (`ExamSitting`) solo tiene canto azul: no corrige hasta entregar. Con efectos 0 lo que se pulsa se hunde sin animarse (botones, `pressable` y la opción del onboarding).
+- **Yo (47.6):** «Cómo se ganan» sigue como lista, no en `ResponsiveTable`: ese componente es un contenedor con desplazamiento horizontal (mínimo 600 px y un aviso fijo en español) y cada fila lleva su regla debajo; en un móvil la lista se lee mejor. Las filas de Estadísticas y los enlaces de Perfil quedan planos, como una lista de ajustes: el relieve es para tarjetas y opciones sueltas. Quedan en el i18n cifras que hoy coinciden con el backend pero no salen de él (`wallet.referralDesc`, `activationRule`, `earnRule.skill_skipped`): riesgo de deriva, anterior a la serie.
+- **Efectos 0 y 1 (47.2/47.6):** paran, además de lo marcado con `data-fx`, todo lo que decidía con `useReducedMotion`: `useStillMotion` (aparato con «reducir movimiento» o dial ≤ 1) lo sustituye en los 25 ficheros que lo usaban; `MotionConfig` con `'always'` dejaba animar la opacidad de los escalonados. **Quedan fundidos de opacidad sin desplazamiento** (cambio de pantalla en `App.tsx`, fondo de `Modal`/`Sheet`, y Lección, Playground, Practicar y el aviso de distribución): no mueven nada, pero tampoco son «nada».
+- **Iconos (ADR-73):** `creditos`, `duelo`, `simulacro`, `comodin`, `informe` y `ajustes`, generados en Canva como el resto y vectorizados; sustituyen a `gema`, `graduacion`/`musculo`, el escudo dibujado a mano y `FiSettings`.
+- Capturas: antes en `docs/ui-snapshots/47/antes` (baselines de `8b8e1df`, que el nivel 2 de `b826980`, último commit antes de la serie, dio por buenas 64/64), después en `docs/ui-snapshots/47/despues` (`e2e/capturas-47.spec.ts` y las baselines regeneradas).

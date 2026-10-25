@@ -1,0 +1,69 @@
+.screen {
+  display: grid;
+  gap: var(--le-space-lg);
+  max-width: 44rem;
+  margin-inline: auto;
+}
+
+.head { display: grid; gap: var(--le-space-xs); }
+
+.title {
+  font-size: var(--le-fs-2xl);
+  font-weight: var(--le-fw-bold);
+  text-wrap: balance;
+}
+
+.subtitle { color: var(--le-text-secondary); }
+
+.modes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+  gap: var(--le-space-md);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* 47.5: cada modo, una tarjeta en relieve que se hunde al pulsarla. */
+.mode {
+  composes: pressable from '../components/common/Pressable.module.css';
+  width: 100%;
+  min-height: 88px;
+  display: flex;
+  align-items: center;
+  gap: var(--le-space-md);
+  padding: var(--le-space-md);
+  border: 1px solid var(--le-border);
+  border-radius: var(--le-radius-card);
+  background: var(--le-surface);
+  color: var(--le-text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.mode:hover:not(:disabled) { border-color: var(--le-brand); }
+
+.mode:disabled {
+  cursor: default;
+  box-shadow: none;
+  background: var(--le-surface-2);
+}
+
+.icon {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border-radius: var(--le-radius-lg);
+  background: var(--le-surface-2);
+}
+
+.text { flex: 1; display: grid; gap: 2px; min-width: 0; }
+
+.modeTitle { font-weight: var(--le-fw-bold); font-size: var(--le-fs-md); }
+
+.meta { font-size: var(--le-fs-sm); color: var(--le-text-secondary); }
+
+.go { flex: none; color: var(--le-text-muted); font-weight: var(--le-fw-bold); }

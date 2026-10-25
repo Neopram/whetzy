@@ -421,6 +421,10 @@ export const auth = {
     return tokens;
   },
 
+  /** Borrado de cuenta (RGPD). Pasa por `request` para llevar el Bearer del
+   *  puente cuando el navegador bloquea las cookies, como el resto de la app. */
+  deleteAccount: () => request<unknown>('/auth/me/account', { method: 'DELETE' }),
+
   twoFactor: {
     status: () => request<{ enabled: boolean; backup_codes_left: number }>('/auth/2fa/status'),
     setup: () =>
@@ -1857,6 +1861,93 @@ export interface AdminLogItem {
 }
 
 interface Page<T> { items: T[]; page: number; page_size: number; total: number }
+
+// ── 47.9: panel del dueño ─────────────────────────────────────────────────
+// Cada tipo lleva solo los campos que el panel lee, y esos campos son los de
+// backend/tests/fixtures/admin_contract.json: test_admin_contract.py comprueba
+// que el endpoint los devuelve y adminContract.test.ts que este cliente llama a
+// cada endpoint del contrato y a ninguno más.
+
+export type AdminSegment = 'all' | 'es' | 'en';
+export type AdminRange = 7 | 30 | 90;
+// Sin con qué calcularlo, el backend manda null (no un 0 ni una cadena) y el
+// panel dice «sin dato» (verificador §7 de 47.9, ronda 2).
+export interface AdminKpi { value: number | null; objectives: { m3: number | null; m6: number | null; m12: number | null } }
+export interface AdminKpiDashboard {
+  generated_at: string;
+  kpis: Record<'registered' | 'paying' | 'mrr_usd' | 'retention_d30' | 'k_factor' | 'referral_pct', AdminKpi>;
+}
+export interface AdminUsersActivity { dau: number; wau: number; mau: number; active_range: number }
+export interface AdminFunnel { total_users: number; active_7d: number; active_1d: number; retention_d1: number | null; retention_d7: number | null }
+export interface AdminTtfq { p50: number | null; p90: number | null; count: number }
+export interface AdminEngagement {
+  quiz_sessions: number; total_responses: number; accuracy_pct: number | null; retention_d30: number | null;
+  duels_total: number; duels_completed: number;
+  top_skills: { skill_id: string; name_es: string; name_en: string; attempts: number }[];
+}
+export interface AdminMrr {
+  month: string; mrr: number; active_subscriptions: number;
+  by_tier: Record<string, number>; source: string; stripe_mode: string; status: string;
+}
+/** `conversion_rate` y `churn_rate` son fracciones (0–1), no porcentajes. */
+export interface AdminConversions { registered: number; conversions: number; conversion_rate: number | null }
+export interface AdminChurn { churn_rate: number | null; cancelled_subscriptions: number; active_subscriptions: number }
+export interface AdminKFactor { k_factor: number | null; total_users: number; successful_referrals: number }
+export interface AdminScorecard {
+  metrics: { key: string; value: number | null; unit: string; status: 'green' | 'yellow' | 'red' | 'no_data' }[];
+  targets: Record<string, { m3: number; m6: number; m12: number }>;
+}
+export interface AdminCredits {
+  summary: {
+    emitted: number; spent: number; expired: number; net: number; sink_source_ratio: number | null;
+    inflation_alert: boolean; by_reason: Record<string, number>;
+  };
+  entries: { id: string; user_id: string; amount: number; reason: string; created_at: string | null }[];
+}
+export interface AdminParity { es_count: number; en_count: number; parity_percent: number | null }
+export interface AdminGaps { total_skills: number; coverage: Record<string, { name_es: string; name_en: string; question_count: number }> }
+export interface AdminReportsSummary { total_reports: number; by_reason: Record<string, number>; most_reported: { question_id: string; reports: number }[] }
+export interface AdminRecentReports { reports: { id: string; question_id: string; reason: string; notes: string | null; created_at: string | null }[] }
+export interface AdminHealth { status: string; database: string; timestamp: string }
+export interface AdminDatabase { tables: { users: number; study_sessions: number; responses: number } }
+export interface AdminTutorUsage {
+  /** El periodo pedido: la gráfica por día pinta todos sus días (ronda 11). */
+  days: number;
+  per_user: { user_id: string; email: string; tier: string | null; total_explanations: number; active_days: number }[];
+  per_day: { day: string; total: number; users: number }[];
+}
+export interface AdminDeployInfo { alembic_head: string | null }
+export interface AdminAuthEvents { events: { id: string; user_id: string | null; action: string; result: string; ip: string | null; timestamp: string }[] }
+export interface AdminLockouts { lockouts: { email: string; failed_attempts: number }[] }
+export interface AdminDeletions { deletions: { id: string; user_id: string; status: string; created_at: string | null; completed_at: string | null }[] }
+
+const seg = (s: AdminSegment) => `segment=${s}`;
+export const adminData = {
+  kpi: (s: AdminSegment) => request<AdminKpiDashboard>(`/admin/kpi/dashboard?${seg(s)}`),
+  users: (r: AdminRange, s: AdminSegment) => request<AdminUsersActivity>(`/admin/metrics/users?range_days=${r}&${seg(s)}`),
+  funnel: (s: AdminSegment) => request<AdminFunnel>(`/admin/metrics/funnel?${seg(s)}`),
+  ttfq: (s: AdminSegment) => request<AdminTtfq>(`/admin/metrics/ttfq?${seg(s)}`),
+  engagement: (r: AdminRange, s: AdminSegment) => request<AdminEngagement>(`/admin/metrics/engagement?range_days=${r}&${seg(s)}`),
+  mrr: (s: AdminSegment) => request<AdminMrr>(`/admin/revenue/mrr?${seg(s)}`),
+  conversions: (r: AdminRange, s: AdminSegment) => request<AdminConversions>(`/admin/revenue/conversions?range_days=${r}&${seg(s)}`),
+  churn: (r: AdminRange, s: AdminSegment) => request<AdminChurn>(`/admin/revenue/churn?window=${r}d&${seg(s)}`),
+  kFactor: (s: AdminSegment) => request<AdminKFactor>(`/admin/economy/k-factor?${seg(s)}`),
+  scorecard: (r: AdminRange, s: AdminSegment) => request<AdminScorecard>(`/admin/economy/scorecard?days=${r}&${seg(s)}`),
+  credits: (r: AdminRange, s: AdminSegment) => request<AdminCredits>(`/admin/economy/credits?days=${r}&${seg(s)}&limit=20`),
+  parity: () => request<AdminParity>('/admin/content/parity'),
+  gaps: (lang: 'es' | 'en') => request<AdminGaps>(`/admin/content/gaps?language=${lang}`),
+  reportsSummary: (r: AdminRange, s: AdminSegment) => request<AdminReportsSummary>(`/admin/metrics/reports?range_days=${r}&${seg(s)}`),
+  recentReports: () => request<AdminRecentReports>('/admin/reports/recent?limit=50'),
+  health: () => request<AdminHealth>('/admin/ops/health'),
+  database: () => request<AdminDatabase>('/admin/ops/database'),
+  tutorUsage: (r: AdminRange) => request<AdminTutorUsage>(`/admin/ops/tutor-usage?days=${r}`),
+  deployInfo: () => request<AdminDeployInfo>('/admin/ops/deploy-info'),
+  authEvents: () => request<AdminAuthEvents>('/admin/security/auth-events?limit=50'),
+  lockouts: () => request<AdminLockouts>('/admin/security/lockouts'),
+  deletions: () => request<AdminDeletions>('/admin/gdpr/deletions?status=pending'),
+  cancelDeletion: (userId: string) =>
+    request<{ id: string; status: string }>(`/admin/gdpr/deletions/${userId}/cancel`, { method: 'POST' }),
+};
 
 export const adminUsers = {
   search(q: string, page = 1) {

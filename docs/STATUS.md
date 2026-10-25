@@ -2983,3 +2983,41 @@ Rama `claude/youthful-allen-i8k7zb-auditoria-tracks`, desde `origin/master` (no 
 - Regresión visual de `/auth`: las 8 capturas de Linux no coinciden en este entorno, ni con el texto viejo (3-7 % de píxeles; Chromium 1194 frente al 1248 del proyecto). No se regeneran aquí; toca regenerarlas en el nivel 2 local con el Chromium del proyecto (`npx playwright test -c playwright.visual.config.ts -u`).
 - Ledger: H.13 y H.48 cerradas; H.20, H.25, H.27, H.35 y H.54 decididas; H.55 sigue en pausa. Falta el nombre legal del dueño para los Términos.
 
+
+## 2026-10-23 — Revisión completa de la UI y PR de fallos (ADR-71)
+
+- Revisión de `master` (`9b27593`): las 33 pantallas, el mapa de rutas, los planes de UI y las filas del ledger.
+  Los hallazgos de los lectores se comprobaron uno a uno en el código antes de usarlos.
+- PR de fallos: borrar cuenta con 2FA, la banda de Hoy sin datos, errores de red pintados como «vacío» (Estadísticas,
+  insignias, Proyectos, Duelos), foco del modal, «Reintentar» y mes del MRR en el back-office, estilos de Instructor
+  y tarjetas de proyecto que no se abrían con teclado. Cada uno con su test en rojo antes del arreglo.
+- ADR-71, por delegación del dueño: umbral de Rutas en palabras, fuera la barra de theta de la prueba de nivel,
+  el «75 %» de la landing se queda atado a su constante, y las capturas aprobadas viven en el repo (D-28).
+- Verificado en local: `tsc -b`, `oxlint`, vitest 179 ficheros y 1299 tests, paridad i18n y `check_docs.py`.
+- Siguiente: PR de documentación (ledger, `MAPA_PRODUCTO`, threat model, `PLAN_UI_AVANZADA`, `SEGMENTOS`, diseño).
+
+## 2026-10-25 — Serie 34 cerrada salvo lo del dueño y serie 47 abierta (ADR-72)
+
+- Verificador adversario: 34.3, 34.6 y 34.7 CONFIRMADAS. Las dos refutaciones de hoy eran reales y quedaron
+  arregladas con su test en rojo antes: cifras de examen inventadas por los valores por defecto del store (`5fc199b`)
+  y la procedencia de la cifra del Marketplace, que el README atribuía a `lib/catalog.ts` (`6136cf5`).
+- Nivel 2: la visual fallaba 64/64 en el árbol del nivel 2 porque Vite negaba las fuentes por el enlace de
+  `node_modules`. Arreglo `21fce53`; nivel 2 VERDE sobre `b826980`, visual 64/64.
+- El dueño aprueba el prototipo «estilo Duo» y pide toda la app en ese formato en un solo PR: ADR-72, serie 47.
+  La serie 46 pasa al histórico (dieta del ledger). #327, #328 y #329 se cierran: #330 los contiene.
+- Siguiente: 47.1 (tokens de relieve y componentes base).
+
+## 2026-10-25 (tarde) — Serie 47 cerrada salvo el nivel 2 final (ADR-72)
+
+- 47.1–47.7 y 47.9 DONE con veredicto del verificador §7 (CONFIRMADA o con reservas; 47.9 tras 13 rondas, cada
+  refutación arreglada con su test en rojo antes). 47.8 PARCIAL hasta el nivel 2 VERDE con e2e.
+- El nivel 2 de `cc0d1de` salió ROJO: un test de vitest intermitente (meta `noindex` del perfil público, carrera
+  entre el commit y un efecto pasivo; reproducido con `repeats: 300`) y la Liga, que escalonaba sin tope sus filas y
+  tardaba ~15 s con cientos de miembros. Los dos arreglados (`99bbce2`, `a3de191`).
+- Efectos 0–1 paran todo lo que decidía con `useReducedMotion` (`useStillMotion`, 25 ficheros); quedan fundidos.
+- Corrección: la ▲ del podio (`ce25b92`) contradecía 46.13 y se deshizo (`0a11b11`).
+- Verificado en local: vitest 219 ficheros y 1547 tests, visual 64/64 sin `-u`, e2e dirigidos 100/100 en `178f73e`.
+- ADR-73 (por delegación): fuera el «80 % de dominio» de la Cartera; iconos propios `creditos`, `duelo`, `simulacro`,
+  `comodin`, `informe` y `ajustes` generados en Canva (tres desde una hoja de 200 px: la cuota de Canva se agotó).
+- Nivel 2 VERDE en `653afba` (e2e 240, visual 64/64) y CI de GitHub en verde: 47.8 DONE, serie 47 10/10.
+- Siguiente: lo decide el dueño al fusionar #330.

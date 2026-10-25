@@ -1,6 +1,5 @@
 import { forwardRef } from 'react';
-import { motion } from 'framer-motion';
-import { tapScale } from '../../lib/motion';
+import { emit } from '../../lib/feedbackFx';
 import styles from './Button.module.css';
 
 type Variant = 'primary' | 'secondary' | 'ghost' | 'danger' | 'success' | 'text';
@@ -29,6 +28,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
       children,
       disabled,
       className = '',
+      onPointerDown,
       ...rest
     },
     ref
@@ -44,16 +44,25 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
       .filter(Boolean)
       .join(' ');
 
+    // 47.1: un <button> sin framer. El gesto de pulsar es el relieve que se
+    // hunde (Button.module.css); encoger además era un gesto doble.
     return (
-      <motion.button
+      <button
         ref={ref}
         className={cls}
         disabled={disabled || loading}
-        whileTap={disabled || loading ? undefined : tapScale}
-        {...(rest as object)}
+        aria-busy={loading || undefined}
+        // 47.2: el toque es nivel 0 del bus: no suena, solo vibra en nativo.
+        onPointerDown={(e) => { emit({ type: 'tap' }); onPointerDown?.(e); }}
+        {...rest}
       >
         {loading ? (
-          <span className={styles.spinner} aria-hidden="true" />
+          <>
+            <span className={styles.spinner} aria-hidden="true" />
+            {/* El texto se queda para el lector de pantalla: sin él, el botón
+                no tenía nombre mientras cargaba (axe button-name, 34.8). */}
+            <span className="visually-hidden">{children}</span>
+          </>
         ) : (
           <>
             {leftIcon}
@@ -61,7 +70,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
             {rightIcon}
           </>
         )}
-      </motion.button>
+      </button>
     );
   }
 );

@@ -11,9 +11,9 @@
  * looks like a different product depending on which exam it is would be the
  * kind of inconsistency the design standard exists to prevent.
  */
-import { useCallback, useEffect } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { motion, useReducedMotion } from 'framer-motion';
+import { motion } from 'framer-motion';
 import { DUR } from '../lib/motion';
 import { emit as emitFx } from '../lib/feedbackFx';
 
@@ -31,16 +31,18 @@ import { useBackGuard } from '../lib/screenHistory';
 import styles from './MockExamScreen.module.css';
 import own from './TrackExamScreen.module.css';
 import { Loading } from '../components/common/Loading';
+import { Button } from '../components/common/Button';
+import { useStillMotion } from '../lib/useStillMotion';
 
 interface Props {
   /** A track final ('track_final') or a module test-out ('test_out'). */
   kind: 'track_final' | 'test_out';
   /** Track id for a final, module id for a test-out. */
   targetId: string;
-  /** Blueprint figures shown before committing. The server decides once it starts. */
-  questionCount: number;
-  durationMinutes: number;
-  passPct: number;
+  /** Blueprint figures shown before committing; null = ask the server. The server decides once it starts. */
+  questionCount: number | null;
+  durationMinutes: number | null;
+  passPct: number | null;
   onExit?: () => void;
 }
 
@@ -58,6 +60,22 @@ export function TrackExamScreen({
   // experiences differ — skipping a module and finishing a course should not
   // read the same.
   const ns = kind === 'test_out' ? 'testOut' : 'trackExam';
+
+  // Sin cifras (entrada directa), se piden al backend en vez de inventarlas (34.6).
+  const given = questionCount != null && durationMinutes != null && passPct != null
+    ? { count: questionCount, minutes: durationMinutes, pass: passPct }
+    : null;
+  const [fetched, setFetched] = useState<{ count: number; minutes: number; pass: number } | null>(null);
+  useEffect(() => {
+    if (given) return;
+    let alive = true;
+    const req = kind === 'test_out' ? exams.testOutBlueprint(targetId) : exams.trackBlueprint(targetId);
+    req.then((b) => { if (alive) setFetched({ count: b.questions, minutes: b.duration_minutes, pass: b.pass_pct }); })
+      .catch(() => { /* sin cifras: la pantalla no pinta ninguna */ });
+    return () => { alive = false; };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [kind, targetId, given === null]);
+  const figures = given ?? fetched;
 
   const start = useCallback(
     () =>
@@ -94,7 +112,7 @@ export function TrackExamScreen({
   // ── Intro ─────────────────────────────────────────────────────────────────
 
   // 46.15 C: el resultado del servidor cierra la sesión (nivel 3), una vez.
-  const reduce = useReducedMotion();
+  const reduce = useStillMotion();
   useEffect(() => {
     if (exam.phase === 'result' && exam.report) emitFx({ type: 'session_end' });
   }, [exam.phase, exam.report]);
@@ -104,13 +122,7 @@ export function TrackExamScreen({
       <div className={styles.screen}>
         <h1 className={styles.title}>{t(`${ns}.title`)}</h1>
         <p className={styles.intro}>{t(`${ns}.intro`)}</p>
-        <p className={styles.format}>
-          {t(`${ns}.format`, {
-            count: questionCount,
-            minutes: durationMinutes,
-            pass: passPct,
-          })}
-        </p>
+        {figures && <p className={styles.format}>{t(`${ns}.format`, figures)}</p>}
         <p className={own.honesty}>
           {kind === 'test_out' ? t('testOut.honesty') : t('trackExam.coverage')}
         </p>
@@ -120,17 +132,17 @@ export function TrackExamScreen({
             {exam.error}
           </p>
         )}
-        <button
-          className={styles.primary}
+        <Button
+          className={styles.wide}
           onClick={() => void exam.start()}
           disabled={exam.phase === 'grading'}
         >
           {exam.phase === 'grading' ? t(`${ns}.starting`) : t(`${ns}.start`)}
-        </button>
+        </Button>
         {onExit && (
-          <button className={styles.secondary} onClick={onExit}>
+          <Button variant="ghost" className={styles.wide} onClick={onExit}>
             {t('back')}
-          </button>
+          </Button>
         )}
       </div>
     );
@@ -216,13 +228,13 @@ export function TrackExamScreen({
         )}
 
         <p className={styles.elapsed}>{t('mockExam.elapsed', { minutes: elapsedMinutes })}</p>
-        <button className={styles.primary} onClick={() => void exam.start()}>
+        <Button className={styles.wide} onClick={() => void exam.start()}>
           {t('trackExam.retry')}
-        </button>
+        </Button>
         {onExit && (
-          <button className={styles.secondary} onClick={onExit}>
+          <Button variant="ghost" className={styles.wide} onClick={onExit}>
             {t('back')}
-          </button>
+          </Button>
         )}
       </div>
     );

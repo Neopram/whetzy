@@ -181,31 +181,9 @@
   background: var(--le-bg);
 }
 
-.btnGhost,
-.btnPrimary {
-  min-height: 48px;
-  padding: 0 var(--le-space-lg);
-  border-radius: var(--le-radius-sm);
-  font-size: var(--le-fs-sm);
-  font-weight: var(--le-fw-bold);
-}
-
-.btnGhost {
-  border: 1px solid var(--le-border);
-  color: var(--le-text);
-}
-
-.btnGhost:hover:not(:disabled) { border-color: var(--le-text-muted); }
-
-.btnGhost:disabled { color: var(--le-text-muted); opacity: 0.5; cursor: default; }
-
-.btnPrimary {
-  flex: 1;
-  background: var(--le-brand);
-  color: var(--le-text-inverse);
-}
-
-.btnPrimary:hover { background: var(--le-brand-2); }
+/* Los botones de la lección son el Button común (34.3); aquí solo queda que
+   «Siguiente» ocupe el resto del pie. */
+.grow { flex: 1; }
 
 /* 46.15 B: copiar el ejemplo. */
 .copyRow {

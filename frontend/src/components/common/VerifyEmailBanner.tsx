@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { auth } from '../../services/api';
 import { DEFAULT_USER_ID, useAppStore } from '../../stores/useAppStore';
 import styles from './VerifyEmailBanner.module.css';
+import { Button } from './Button';
 
 /**
  * 45.3 (ADR-66 E4): «Te enviamos un enlace a fe***@gmail.com · Reenviar · ×».
@@ -83,14 +84,14 @@ export function VerifyEmailBanner() {
         {status === 'error' && <span className={styles.error}> {t('verifyBanner.error')}</span>}
       </p>
       <div className={styles.actions}>
-        <button
+        <Button
           type="button"
-          className={styles.resend}
+          variant="secondary"
           onClick={resend}
           disabled={status === 'sending' || wait > 0}
         >
           {wait > 0 ? t('verifyBanner.resendIn', { s: wait }) : t('verifyBanner.resend')}
-        </button>
+        </Button>
         <button
           type="button"
           className={styles.close}

@@ -74,37 +74,8 @@
   margin-top: var(--le-space-sm);
 }
 
-.copy {
-  align-self: center;
-  padding: var(--le-space-sm) var(--le-space-lg);
-  border: none;
-  border-radius: var(--le-radius-md);
-  background: var(--le-green);
-  color: var(--le-text-inverse);
-  font-weight: var(--le-fw-bold);
-  font-size: var(--le-fs-sm);
-  cursor: pointer;
-  box-shadow: var(--le-shadow-btn);
-  transition: var(--le-transition-base);
-  /* Comfortably over the 44px touch target minimum (WCAG 2.5.8). */
-  min-height: 44px;
-  min-width: 44px;
-}
-
-.copy:active {
-  box-shadow: var(--le-shadow-btn-active);
-  transform: translateY(2px);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .copy {
-    transition: none;
-  }
-
-  .copy:active {
-    transform: none;
-  }
-}
+/* Copiar enlace es el Button común (34.3): aquí solo su sitio. */
+.copy { align-self: center; }
 
 .qr {
   align-self: center;

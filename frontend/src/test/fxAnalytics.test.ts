@@ -45,6 +45,17 @@ describe('fxAnalytics (46.6a)', () => {
     ]);
   });
 
+  it('47.2: los toques (nivel 0) no se cuentan: no son un momento, y serían una fila por clic', () => {
+    logIn();
+    startFxAnalytics();
+    emit({ type: 'tap' });
+    emit({ type: 'tap' });
+    emit({ type: 'correct' });
+    vi.advanceTimersByTime(FLUSH_MS);
+    const [batch] = send.mock.calls[0];
+    expect(batch.map((e: { fx?: string }) => e.fx)).toEqual(['correct']);
+  });
+
   it('sin sesión no manda nada', () => {
     startFxAnalytics();
     emit({ type: 'correct' });
@@ -90,7 +101,8 @@ describe('fxAnalytics (46.6a)', () => {
   it('50 eventos salen de inmediato, sin esperar al temporizador', () => {
     logIn();
     startFxAnalytics();
-    for (let i = 0; i < 50; i++) emit({ type: 'tap' });
+    // 47.2: `tap` ya no se cuenta (nivel 0); el lote se llena con aciertos.
+    for (let i = 0; i < 50; i++) emit({ type: 'correct' });
     expect(send).toHaveBeenCalledTimes(1);
     expect(send.mock.calls[0][0]).toHaveLength(50);
   });

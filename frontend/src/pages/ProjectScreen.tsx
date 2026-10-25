@@ -1,6 +1,7 @@
 import { useState, useCallback, useEffect, useRef, lazy, Suspense } from 'react';
 import { useTranslation } from 'react-i18next';
-import { motion, useReducedMotion } from 'framer-motion';
+import { motion } from 'framer-motion';
+import { useStillMotion } from '../lib/useStillMotion';
 import { DUR } from '../lib/motion';
 import { emit as emitFx } from '../lib/feedbackFx';
 import { useAppStore } from '../stores/useAppStore';
@@ -15,6 +16,8 @@ import {
 import styles from './ProjectScreen.module.css';
 import { GameIcon } from '../components/common/AppIcon';
 import { Loading } from '../components/common/Loading';
+import { ErrorState } from '../components/common/ErrorState';
+import { Button } from '../components/common/Button';
 
 const MonacoCodeEditor = lazy(
   () => import('../components/quiz/MonacoCodeEditor').then((m) => ({ default: m.MonacoCodeEditor }))
@@ -59,22 +62,28 @@ function ProjectList({ onSelect }: { onSelect: (slug: string) => void }) {
 
       {listing.loading && <Loading label={t('home.loading')} shape="line" />}
 
+      {/* Revisión de UI del 2026-10-23: un fallo de red dejaba la pantalla en blanco. */}
+      {listing.error !== null && <ErrorState message={t('common.loadError')} onRetry={listing.reload} />}
+
       {listing.data && listing.data.length === 0 && (
         <p className={styles.empty}>{t('project.noProjects')}</p>
       )}
 
       {listing.data?.map((p) => (
-        <motion.div
+        // Era un <div> con onClick: con teclado no se podía abrir ningún proyecto.
+        <motion.button
+          type="button"
           key={p.id}
           className={styles.projectCard}
           onClick={() => onSelect(p.slug)}
           whileTap={{ scale: 0.98 }}
         >
-          <div className={styles.projectInfo}>
-            <p className={styles.projectName}>
+          {/* Dentro de un <button> solo vale contenido en línea: <span>, no <p>/<div>. */}
+          <span className={styles.projectInfo}>
+            <span className={styles.projectName}>
               {lang === 'es' ? p.name_es : p.name_en}
-            </p>
-            <p className={styles.projectMeta}>
+            </span>
+            <span className={styles.projectMeta}>
               <span role="img" aria-label={`${p.difficulty}/3`}>
                 {Array.from({ length: Math.min(Math.max(p.difficulty, 1), 3) }, (_, k) => (
                   <GameIcon key={k} name="estrella" size={14} />
@@ -82,12 +91,12 @@ function ProjectList({ onSelect }: { onSelect: (slug: string) => void }) {
               </span>
               {' · '}
               {p.source_license}
-            </p>
-          </div>
+            </span>
+          </span>
           <span className={`${styles.runtimeBadge} ${runtimeClass[p.runtime] ?? ''}`}>
             {p.runtime.toUpperCase()}
           </span>
-        </motion.div>
+        </motion.button>
       ))}
     </div>
   );
@@ -104,7 +113,7 @@ function ProjectRunner({ slug, onBack }: { slug: string; onBack: () => void }) {
   const [error, setError] = useState('');
   const [testResult, setTestResult] = useState<'pass' | 'fail' | null>(null);
   const [isRunning, setIsRunning] = useState(false);
-  const reduce = useReducedMotion();
+  const reduce = useStillMotion();
   // 43.6 (ADR-65 D8): el progreso es el del servidor. Antes vivía solo aquí y
   // se perdía al salir; el servidor nunca se enteraba.
   const [submission, setSubmission] = useState<ProjectSubmissionRead | null>(null);
@@ -247,6 +256,18 @@ function ProjectRunner({ slug, onBack }: { slug: string; onBack: () => void }) {
     );
   }
 
+  // Revisión de UI del 2026-10-23: un fallo de red decía «no encontrado».
+  if (project.error !== null) {
+    return (
+      <div className={styles.screen}>
+        <div className={styles.header}>
+          <button className={styles.backBtn} onClick={onBack} aria-label={t('common.back')}><span aria-hidden="true">←</span></button>
+        </div>
+        <ErrorState message={t('common.loadError')} onRetry={project.reload} />
+      </div>
+    );
+  }
+
   if (!project.data || !step) {
     return (
       <div className={styles.screen}>
@@ -323,21 +344,21 @@ function ProjectRunner({ slug, onBack }: { slug: string; onBack: () => void }) {
           </div>
 
           <div className={styles.controls}>
-            <button
-              className={styles.runBtn}
+            <Button
+              className={styles.grow}
               onClick={handleRun}
               disabled={isRunning || runtimeStatus !== 'ready'}
               aria-busy={isRunning}
             >
               {isRunning ? t('playground.running') : t('playground.run')}
-            </button>
-            <button
-              className={styles.testBtn}
+            </Button>
+            <Button
+              variant="success" className={styles.grow}
               onClick={handleRunTests}
               disabled={isRunning || runtimeStatus !== 'ready'}
             >
               {t('project.runTests')}
-            </button>
+            </Button>
           </div>
 
           {(output || error || testResult) && (

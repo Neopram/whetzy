@@ -77,7 +77,7 @@ describe('WalletScreen v2', () => {
     });
     render(<WalletScreen />);
     expect(await screen.findByText('Completas un módulo')).toBeInTheDocument();
-    expect(screen.getByText('Con todas sus skills al 80 % de dominio. Una vez por módulo.')).toBeInTheDocument();
+    expect(screen.getByText('Cuando el motor da por aprendidas todas sus skills. Una vez por módulo.')).toBeInTheDocument();
     expect(screen.getByText(/Hasta 500 al mes/)).toBeInTheDocument();
     expect(screen.getByText('Una vez por semana mientras dure.')).toBeInTheDocument();
     expect(screen.getByText(/hasta 1500 créditos al mes/)).toBeInTheDocument();

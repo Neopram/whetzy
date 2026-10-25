@@ -62,5 +62,325 @@
     "anonymous": "Anonymous: we don't store who answers.",
     "notNow": "Not now",
     "thanks": "Thanks. This tells us what to improve first."
+  },
+  "path": {
+    "due": "Due for review",
+    "new": "Not started",
+    "lesson": "Lesson",
+    "practice": "Practice",
+    "review": "Review",
+    "needsLesson": "Open this skill's lesson before practising it.",
+    "noAnswers": "No answers yet."
+  },
+  "settings": {
+    "open": "Settings",
+    "theme": "Theme",
+    "themes": {
+      "system": "System",
+      "dark": "Dark",
+      "light": "Light"
+    },
+    "language": "Language",
+    "fx": "Effects",
+    "fxLevels": {
+      "0": "None",
+      "1": "Colour",
+      "2": "Pulse",
+      "3": "Particles",
+      "4": "Confetti"
+    },
+    "fxNote": "0 turns motion off; 3 adds sparks on achievements; 4 adds confetti when you level up, earn a badge or reach a streak milestone. With your device's reduce-motion setting on, it never goes above 1."
+  },
+  "streak": {
+    "milestoneTitle": "Streak milestones",
+    "milestoneDays_one": "{{count}} day",
+    "milestoneDays_other": "{{count}} days",
+    "rewardWeek": "+{{credits}} credits a week",
+    "rewardMonth": "+{{credits}} credits a month",
+    "reached": "Reached",
+    "left_one": "{{count}} day to go",
+    "left_other": "{{count}} days to go",
+    "capNote": "Paid while your streak holds, within the monthly cap of {{cap}} credits earned by learning."
+  },
+  "readiness": {
+    "domainsByBand": "Exam domains by status"
+  },
+  "practice": {
+    "title": "Practice",
+    "subtitle": "Choose how you want to practise today.",
+    "adaptive": "Adaptive practice",
+    "adaptiveMeta": "10 questions picked for your mastery",
+    "review": "Review",
+    "reviewDue_one": "{{count}} due",
+    "reviewDue_other": "{{count}} due",
+    "reviewNone": "All caught up: nothing due",
+    "reviewLoading": "Loading what's due…",
+    "reviewUnknown": "Couldn't load what's due",
+    "duel": "Duel",
+    "duelMeta": "Challenge someone: same questions, one by one"
+  },
+  "leagueMove": {
+    "up": "You moved up a league last week! A new race starts here.",
+    "down": "You moved down a league last week. You can climb back this week."
+  },
+  "adminPanel": {
+    "subtitle": "What you need to decide, with the backend's real data.",
+    "tabs": {
+      "summary": "Summary",
+      "growth": "Growth",
+      "revenue": "Revenue",
+      "economy": "Economy",
+      "content": "Content",
+      "ops": "Operations",
+      "security": "Security",
+      "gdpr": "GDPR",
+      "users": "Users",
+      "log": "Log"
+    },
+    "filters": {
+      "segment": "Segment",
+      "range": "Period",
+      "all": "All",
+      "es": "Spanish",
+      "en": "English",
+      "days_one": "{{count}} day",
+      "days_other": "{{count}} days"
+    },
+    "noData": "no data",
+    "empty": "No data yet.",
+    "updated": "Updated: {{when}}",
+    "barsNote": "Each bar is scaled to the largest.",
+    "dayBars": "{{label}}: {{total}} over {{days}} days ({{active}} with use)",
+    "kpi": {
+      "registered": "Registered",
+      "paying": "Paying or on trial",
+      "mrr_usd": "MRR",
+      "retention_d30": "D30 retention",
+      "k_factor": "K-factor",
+      "referral_pct": "Credited referrals over all users",
+      "progress": "{{name}} towards the next goal",
+      "next": "Next goal: {{value}} ({{milestone}})",
+      "reached": "M12 goals reached",
+      "noGoal": "No goal set"
+    },
+    "summary": {
+      "kpis": "Business goals (M3 · M6 · M12)",
+      "kpisNote": "Today’s values, no period filter: D30 retention = learners 30+ days old active in the last 7; K-factor = credited referrals over all learners, since launch."
+    },
+    "funnel": {
+      "title": "Activity funnel",
+      "retention": "Active out of all: last 24 h {{d1}} · 7 days {{d7}}",
+      "total": "Registered",
+      "active7": "Active in 7 days",
+      "active1": "Active in the last 24 h"
+    },
+    "growth": {
+      "activity": "Activity",
+      "ttfq": "From sign-up to first session",
+      "ttfqNote_one": "Learners in the segment with at least one session, since launch, no period filter: {{count}} learner; p90 needs 10.",
+      "ttfqNote_other": "Learners in the segment with at least one session, since launch, no period filter: {{count}} learners; p90 needs 10.",
+      "seconds": "{{value}} s",
+      "engagement": "Practice over {{count}} days",
+      "sessions": "Sessions (incl. placement tests)",
+      "responses": "Answers",
+      "accuracy": "Accuracy",
+      "retentionD30": "D30 retention",
+      "duels": "Duels completed / created",
+      "topSkills": "Most practised skills",
+      "p50": "Median (p50)",
+      "p90": "p90",
+      "activeRange_one": "Active in {{count}} day",
+      "activeRange_other": "Active in {{count}} days",
+      "activityNote": "DAU = last day, WAU = 7 days, MAU = 30 days; the chosen period is the last card.",
+      "engagementNote": "Sessions, answers, accuracy and duels are for the period. D30 retention does not depend on it: learners 30+ days old active in the last 7."
+    },
+    "revenue": {
+      "mrr": "Recurring revenue · {{month}}",
+      "source": "Source: {{source}} (active or trial subscriptions × list price, today’s snapshot, no period filter) · {{mode}} mode · {{status}}",
+      "subs": "Active subscriptions (incl. trial)",
+      "byTier": "By plan",
+      "conversions": "Conversion over {{count}} days",
+      "registered": "Sign-ups",
+      "converted": "Period sign-ups paying or on trial today",
+      "conversionRate": "Conversion",
+      "churn": "Churn over {{count}} days",
+      "churnRate": "Churn rate",
+      "cancelled": "Cancelled",
+      "churnNote": "Cancelled subscriptions whose plan ended within the period, over (active today + those cancelled)."
+    },
+    "economy": {
+      "scorecard": "Goal scorecard · {{count}} days",
+      "metric": "Indicator",
+      "value": "Value",
+      "goal": "M3 goal",
+      "status": "Status",
+      "metrics": {
+        "referral_registration_pct": "Period referrals over period sign-ups",
+        "k_factor": "Period K (credited referrals over sign-ups)",
+        "fraud_pct": "Fraud flags per 100 referrals",
+        "sink_source_ratio": "Spent / issued",
+        "promo_redemption_rate": "Period codes already redeemed"
+      },
+      "statuses": {
+        "green": "On target",
+        "yellow": "Close",
+        "red": "Far off",
+        "no_data": "No data"
+      },
+      "referrals": "Referrals",
+      "credited": "Credited referrals",
+      "credits": "Credits over {{count}} days",
+      "emitted": "Issued",
+      "spent": "Spent by learners",
+      "net": "Net (issued − spent − expired)",
+      "ratio": "Spent / issued",
+      "inflation": "Alert: far more is issued than spent",
+      "byReason": "By reason (+ in, − out)",
+      "entries": "Latest movements",
+      "referralsNote": "Since launch, no period filter; the K in the scorecard above is the period one.",
+      "referralsAllLanguages": "The referral list covers every language: it ignores the segment.",
+      "expired": "Expired"
+    },
+    "cols": {
+      "when": "When",
+      "reason": "Reason",
+      "amount": "Amount",
+      "skill": "Skill",
+      "questions": "Questions",
+      "question": "Question",
+      "notes": "Notes",
+      "user": "User",
+      "tier": "Plan",
+      "explanations": "Explanations",
+      "activeDays": "Active days",
+      "email": "Email",
+      "failedAttempts": "Failed attempts",
+      "action": "Action",
+      "result": "Result",
+      "ip": "IP"
+    },
+    "content": {
+      "parity": "Language parity",
+      "parityPct": "Parity",
+      "gaps": "Skills with the fewest questions",
+      "gapsNote": "{{empty}} of {{total}} skills without a single practice question, in the interface language; no segment or period filter.",
+      "reports": "Question reports · {{count}} days",
+      "reportsTotal_one": "{{count}} report in the period.",
+      "reportsTotal_other": "{{count}} reports in the period.",
+      "byReason": "Reports by reason",
+      "parityNote": "The whole question bank: it does not depend on segment or period.",
+      "recentNote": "The latest 50, from any period and segment."
+    },
+    "ops": {
+      "health": "Health",
+      "tables": "Rows in the database",
+      "sessions": "Sessions",
+      "responses": "Answers",
+      "tutor": "Tutor usage · {{count}} days",
+      "tutorPerDay": "Explanations per day",
+      "tutorPerUser": "Who uses the tutor most",
+      "deploy": "Deployment",
+      "alembic": "Migration applied in the database",
+      "tablesNote": "Today’s count, no period filter.",
+      "errorsNote": "Errors are not stored in the database: check Sentry."
+    },
+    "security": {
+      "lockouts": "Emails with repeated failed attempts",
+      "events": "Latest security events",
+      "lockoutsNote": "Accounts with 3 or more failed attempts in the last 15 minutes.",
+      "eventsNote": "The latest 50, of any kind (sign-ins, 2FA, sessions, clawbacks)."
+    },
+    "gdpr": {
+      "deletions": "Pending deletions",
+      "cancel": "Cancel deletion",
+      "cancelled": "Deletion cancelled.",
+      "cancelError": "Could not cancel the deletion.",
+      "exportsNote": "Data export is immediate from Profile and leaves no pending requests."
+    },
+    "enum": {
+      "source": {
+        "db": "database"
+      },
+      "stripeMode": {
+        "live": "live",
+        "test": "test",
+        "unconfigured": "not configured"
+      },
+      "billing": {
+        "live": "real charges",
+        "test_mode": "no real charges"
+      },
+      "tier": {
+        "free": "Free",
+        "plus": "Pro",
+        "pro": "Pro Max",
+        "pro_max": "Pro Max",
+        "creator": "Creator",
+        "unknown": "No plan"
+      },
+      "health": {
+        "healthy": "Up",
+        "unhealthy": "Failing"
+      },
+      "db": {
+        "ok": "Responding",
+        "error": "Not responding"
+      },
+      "authAction": {
+        "login_success": "Sign-in",
+        "login_failed": "Failed sign-in",
+        "login_lockout": "Locked out",
+        "login_mfa_required": "2FA requested",
+        "logout": "Sign-out",
+        "password_change": "Password change",
+        "refresh_failed": "Refresh failed",
+        "refresh_replay_attack": "Token reuse",
+        "refresh_token_issued": "Token refreshed",
+        "session_created": "Session opened",
+        "session_revoked": "Session closed",
+        "referral_clawback": "Referral clawback",
+        "2fa_enabled": "2FA turned on",
+        "2fa_disabled": "2FA turned off",
+        "2fa_backup_code_used": "Backup code used",
+        "session_evoked": "Oldest session closed (session limit)"
+      },
+      "authResult": {
+        "success": "OK",
+        "failed": "Failed",
+        "blocked": "Blocked",
+        "pending": "Pending"
+      },
+      "gdprStatus": {
+        "pending": "Pending",
+        "completed": "Done",
+        "cancelled": "Cancelled"
+      },
+      "creditReason": {
+        "module_done": "Module finished",
+        "streak_7": "7-day streak",
+        "streak_30": "30-day streak",
+        "project_delivered": "Project delivered",
+        "skill_skipped": "Skill skipped",
+        "mock_passed": "Mock exam passed",
+        "referral_activated": "Referral activated",
+        "referral_welcome": "Referral welcome",
+        "promo_code": "Promo code",
+        "reactivation": "Reactivation",
+        "onboarding_bonus": "Welcome bonus",
+        "spend_mock": "Mock exam",
+        "spend_freeze": "Streak freeze",
+        "spend_report": "Report",
+        "spend_bootcamp": "Bootcamp",
+        "spend_marketplace": "Marketplace",
+        "spend_company_seat": "Company seat",
+        "expire": "Expired",
+        "clawback": "Referral clawback",
+        "admin_adjust": "Owner adjustment"
+      },
+      "gdprType": {
+        "export": "Export",
+        "deletion": "Deletion"
+      }
+    }
   }
 }

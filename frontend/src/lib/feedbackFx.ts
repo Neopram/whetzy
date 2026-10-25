@@ -20,6 +20,8 @@ import { DUR } from './motion';
 export type FxType =
   | 'tap' | 'correct' | 'wrong' | 'idk'
   | 'combo' | 'mission'
+  // 47.2 (ADR-72): nivel 2, cada uno con un dato del servidor detrás.
+  | 'purchase' | 'unlock' | 'league_move'
   | 'session_end'
   | 'level_up' | 'badge' | 'streak';
 
@@ -30,12 +32,15 @@ export interface FxEvent {
   /** combo: multiplicador cruzado (2, 3 o 5); streak: días del hito;
    *  session_end: la nota de la sesión (`GRADE_RANK`). */
   value?: number;
+  /** 47.2: de dónde sale la ráfaga de partículas (coordenadas de pantalla). No
+   *  va a la analítica: solo lo usa el lienzo. */
+  origin?: { x: number; y: number };
 }
 
 export const TIER: Record<FxType, FxTier> = {
   tap: 0,
   correct: 1, wrong: 1, idk: 1,
-  combo: 2, mission: 2,
+  combo: 2, mission: 2, purchase: 2, unlock: 2, league_move: 2,
   session_end: 3,
   level_up: 4, badge: 4, streak: 4,
 };
@@ -54,6 +59,9 @@ const VIBRATION: Partial<Record<FxType, number[]>> = {
   wrong: [20, 40, 20],
   combo: [30],
   mission: [30],
+  purchase: [30],
+  unlock: [30],
+  league_move: [30],
   level_up: [50, 30, 50],
   badge: [50, 30, 50],
   streak: [50, 30, 50],
@@ -64,10 +72,15 @@ const VIBRATION: Partial<Record<FxType, number[]>> = {
 // corto, notificación para fallo y ceremonias. Mismos eventos que VIBRATION.
 type NativeHaptic = { impact: 'LIGHT' | 'MEDIUM' | 'HEAVY' } | { notification: 'SUCCESS' | 'WARNING' };
 const NATIVE_HAPTIC: Partial<Record<FxType, NativeHaptic>> = {
+  // 47.2: el toque solo se nota en el móvil; en web `vibrate` por clic molesta.
+  tap: { impact: 'LIGHT' },
   correct: { impact: 'LIGHT' },
   wrong: { notification: 'WARNING' },
   combo: { impact: 'MEDIUM' },
   mission: { impact: 'MEDIUM' },
+  purchase: { impact: 'MEDIUM' },
+  unlock: { impact: 'MEDIUM' },
+  league_move: { impact: 'MEDIUM' },
   level_up: { notification: 'SUCCESS' },
   badge: { notification: 'SUCCESS' },
   streak: { notification: 'SUCCESS' },
@@ -233,6 +246,10 @@ function play(ac: AudioContext, e: FxEvent): boolean {
       return true;
     }
     case 'mission': sequence(ac, [G5, C6, E6], 0.08); return true;
+    // 47.2: la misma familia de arpegios ascendentes del §6.1.
+    case 'purchase': sequence(ac, [E5, G5, C6], 0.08); return true;
+    case 'unlock': sequence(ac, [C5, G5], 0.09); return true;
+    case 'league_move': sequence(ac, [G5, C6, E6, G6], 0.08); return true;
     case 'session_end':
       if (e.value === undefined) sequence(ac, [G5, C6], 0.15);
       else sessionEnd(ac, e.value);
