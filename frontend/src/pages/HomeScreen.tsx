@@ -5,6 +5,9 @@ import { useAppStore } from '../stores/useAppStore';
 import { ProgressBar } from '../components/common/ProgressBar';
 import { Card } from '../components/common/Card';
 import { StreakFreezeShop } from '../components/home/StreakFreezeShop';
+import { StreakMilestones } from '../components/home/StreakMilestones';
+import { MissionList } from '../components/home/MissionList';
+import { BandBar } from '../components/common/BandBar';
 import { useApi } from '../hooks/useApi';
 import { content as contentApi, exams, progress as progressApi, gamification, type SkillMasteryDetail } from '../services/api';
 import { listVariants, listItemVariants } from '../lib/motion';
@@ -121,9 +124,10 @@ export function HomeScreen() {
   }, [missions.data, user.id]);
   useEffect(() => {
     if (!skills.data) return;
-    setSkillsJustUp(
-      bandMoments(user.id, skills.data.filter((s) => s.attempts > 0).map((s) => ({ id: s.skill_id, band: bandForSkill(s) }))),
-    );
+    const up = bandMoments(user.id, skills.data.filter((s) => s.attempts > 0).map((s) => ({ id: s.skill_id, band: bandForSkill(s) })));
+    setSkillsJustUp(up);
+    // 47.3 (ADR-72): una skill que subió de banda desde la última visita suena una vez.
+    if (up.length > 0) emitFx({ type: 'unlock' });
   }, [skills.data, user.id]);
 
   const avgElo = practicedSkills.length > 0
@@ -196,6 +200,15 @@ export function HomeScreen() {
                     insufficient: bandCount('insufficient'),
                   })}
               </p>
+              {/* 47.3: los mismos recuentos, a la vista (ADR-60: sin porcentajes). */}
+              {skillBands.length > 0 && (
+                <BandBar
+                  className={styles.bandBar}
+                  strong={bandCount('strong')}
+                  developing={bandCount('developing')}
+                  insufficient={bandCount('insufficient')}
+                />
+              )}
             </div>
           )}
         </motion.section>
@@ -309,6 +322,7 @@ export function HomeScreen() {
             <p className={styles.muted}>
               {t('home.freeze', { count: user.streakFreezeAvailable })} {t('home.streakKind')}
             </p>
+            <StreakMilestones streak={streak} />
             <StreakFreezeShop />
           </Card>
         </motion.div>
@@ -370,50 +384,13 @@ export function HomeScreen() {
       {missions.data?.length !== 0 && (
         <motion.div variants={listItemVariants}>
           <Card className={styles.panel}>
-            <div className={styles.cardHeader}>
-              <h2 className={styles.cardTitle}>{t('home.missions')}</h2>
-              {missions.data && (
-                <MissionsCount
-                  done={missions.data.filter((m) => m.completed).length}
-                  total={missions.data.length}
-                  // 46.12: cuenta desde las que ya estaban completas en la foto.
-                  from={missionsJustDone.length > 0 && !reduceMotion
-                    ? missions.data.filter((m) => m.completed).length - missionsJustDone.length
-                    : undefined}
-                />
-              )}
-            </div>
-            {missions.loading && <Loading label={t('home.loading')} shape="line" />}
-            {missions.data?.map((m) => {
-              const name = lang === 'es' ? m.mission.name_es : m.mission.name_en;
-              return (
-                <div key={m.mission.id} className={styles.mission}>
-                  <div className={styles.missionInfo}>
-                    <p className={styles.missionTitle}>{name}</p>
-                    <ProgressBar
-                      value={m.progress}
-                      max={m.mission.target_value}
-                      label={t('a11y.progressMission', { name })}
-                      color={m.completed ? 'var(--le-green)' : 'var(--le-blue)'}
-                      height={6}
-                    />
-                  </div>
-                  <span className={m.completed ? styles.missionDone : styles.missionXp}>
-                    {missionsJustDone.includes(m.mission.id) && (
-                      <svg className={styles.check} viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" data-testid="mission-check">
-                        <motion.path
-                          d="M3 8.5 6.5 12 13 4.5"
-                          initial={reduceMotion ? false : { pathLength: 0 }}
-                          animate={{ pathLength: 1 }}
-                          transition={{ duration: 0.3, ease: 'easeOut' }}
-                        />
-                      </svg>
-                    )}
-                    {m.completed ? t('home.done') : `+${m.mission.xp_reward} XP`}
-                  </span>
-                </div>
-              );
-            })}
+            {missions.loading && (
+              <>
+                <h2 className={styles.cardTitle}>{t('home.missions')}</h2>
+                <Loading label={t('home.loading')} shape="line" />
+              </>
+            )}
+            {missions.data && <MissionList missions={missions.data} lang={lang} justDone={missionsJustDone} />}
           </Card>
         </motion.div>
       )}
@@ -482,14 +459,5 @@ export function HomeScreen() {
         </div>
       </motion.section>
     </motion.div>
-  );
-}
-
-/** «n/m» de las misiones (46.12): si hay `from`, cuenta desde ahí. */
-function MissionsCount({ done, total, from }: { done: number; total: number; from?: number }) {
-  return (
-    <span className={styles.badge} data-testid="missions-count" data-from={from}>
-      {from === undefined ? done : <CountUp value={done} from={from} state="run" durationMs={600} />}/{total}
-    </span>
   );
 }

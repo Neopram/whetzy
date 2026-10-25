@@ -14,6 +14,10 @@ const SRC = join(__dirname, '..');
 
 /** fichero → clase del `<button>` → por qué no es el `Button` común. */
 const PROPIOS: Record<string, Record<string, string>> = {
+  'components/layout/SettingsPopover.tsx': {
+    segBtn: 'segmento de tema, idioma o efectos (aria-pressed)',
+    toggle: 'interruptor de sonido o vibración (role=switch)',
+  },
   'components/tracks/SkillNode.tsx': { node: 'nodo de skill del camino (aria-pressed)' },
   'pages/AdminScreen.tsx': { tab: 'pestaña del panel' },
   'pages/AuthScreen.tsx': {

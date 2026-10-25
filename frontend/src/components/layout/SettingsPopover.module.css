@@ -1,0 +1,110 @@
+.wrap {
+  position: relative;
+}
+
+/* Bajo la barra, alineado a la derecha; nunca más ancho que la pantalla. */
+.panel {
+  position: absolute;
+  right: 0;
+  top: calc(100% + var(--le-space-sm));
+  width: min(320px, calc(100vw - 2 * var(--le-space-md)));
+  display: grid;
+  gap: var(--le-space-md);
+  padding: var(--le-space-md);
+  background: var(--le-surface);
+  border: 1px solid var(--le-border);
+  border-radius: var(--le-radius-card);
+  box-shadow: var(--le-shadow-lg);
+  z-index: var(--le-z-dropdown);
+}
+
+.group {
+  display: grid;
+  gap: 6px;
+}
+
+.label {
+  font-size: var(--le-fs-xs);
+  font-weight: var(--le-fw-bold);
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--le-text-muted);
+}
+
+.seg {
+  display: flex;
+  border: 1px solid var(--le-border);
+  border-radius: var(--le-radius-md);
+  overflow: hidden;
+}
+
+.segBtn {
+  flex: 1;
+  min-height: 44px;
+  min-width: 44px;
+  border: 0;
+  background: transparent;
+  color: var(--le-text-secondary);
+  font: inherit;
+  font-weight: var(--le-fw-bold);
+  cursor: pointer;
+  transition: background var(--le-transition-fast), color var(--le-transition-fast);
+}
+
+.segBtn[aria-pressed="true"] {
+  background: var(--le-brand-light);
+  color: var(--le-brand-on-tint);
+}
+
+.note {
+  margin: 0;
+  font-size: var(--le-fs-sm);
+  color: var(--le-text-muted);
+}
+
+.switchRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--le-space-md);
+  color: var(--le-text);
+  font-weight: var(--le-fw-semibold);
+}
+
+.toggle {
+  position: relative;
+  width: 52px;
+  min-width: 52px;
+  height: 44px;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.toggle::before {
+  content: '';
+  position: absolute;
+  inset: 10px 0;
+  border-radius: var(--le-radius-full);
+  background: var(--le-border);
+  transition: background var(--le-transition-fast);
+}
+
+.toggle[aria-checked="true"]::before {
+  background: var(--le-brand);
+}
+
+.knob {
+  position: absolute;
+  top: 13px;
+  left: 3px;
+  width: 18px;
+  height: 18px;
+  border-radius: var(--le-radius-full);
+  background: var(--le-surface);
+  transition: transform var(--le-transition-fast);
+}
+
+.toggle[aria-checked="true"] .knob {
+  transform: translateX(28px);
+}

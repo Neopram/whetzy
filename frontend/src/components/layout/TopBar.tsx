@@ -6,6 +6,7 @@ import { useOfflineSync } from '../../hooks/useOfflineSync';
 import { BrandMark } from '../common/BrandMark';
 import { GameIcon } from '../common/AppIcon';
 import { StreakFlame } from './StreakFlame';
+import { SettingsPopover } from './SettingsPopover';
 import styles from './TopBar.module.css';
 
 function useCountUp(value: number) {
@@ -56,6 +57,7 @@ export function TopBar() {
           <motion.span className={styles.value}>{xpDisplay}</motion.span>
           <span className={styles.unit}>{t('topbar.xp')}</span>
         </div>
+        <SettingsPopover />
       </div>
     </header>
   );

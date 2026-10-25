@@ -41,7 +41,7 @@ export function LeverCard({
       <p className={styles.leverBody}>
         {t('readiness.leverBody', { name, weight: lever.weight_pct, band: t(`bands.${bandForDomain(lever)}`) })}
       </p>
-      <Button type="button" className={styles.cta} onClick={onPractice}>
+      <Button type="button" variant="success" className={styles.cta} onClick={onPractice}>
         {t('readiness.practice')}
       </Button>
       <p className={styles.hint}>{t('readiness.practiceHint')}</p>

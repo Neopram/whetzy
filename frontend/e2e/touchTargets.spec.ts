@@ -114,10 +114,12 @@ test.describe('34.3: objetivos tactiles >= 44x44px a 390px', () => {
     await markLessonSeen(page);
 
     await page.getByRole('button', { name: 'Rutas' }).click();
-    await expect(page.locator('[aria-expanded]').first()).toBeVisible({ timeout: 15_000 });
+    // Dentro de <main>: desde 47.3 el engranaje de Ajustes de la barra superior
+    // también lleva aria-expanded y es el primero del DOM.
+    await expect(page.locator('main [aria-expanded]').first()).toBeVisible({ timeout: 15_000 });
     allFindings.push(...await auditTargets(page, 'Tracks — colapsado'));
 
-    await page.locator('[aria-expanded="false"]').first().click();
+    await page.locator('main [aria-expanded="false"]').first().click();
     allFindings.push(...await auditTargets(page, 'Tracks — expandido'));
 
     await page.getByRole('button', { name: /Aprender/ }).first().click();

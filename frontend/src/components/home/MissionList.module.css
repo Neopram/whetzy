@@ -1,0 +1,95 @@
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--le-space-sm);
+}
+
+.title {
+  display: flex;
+  align-items: center;
+  gap: var(--le-space-xs);
+  font-size: var(--le-fs-md);
+  font-weight: var(--le-fw-bold);
+}
+
+.badge {
+  flex: none;
+  padding: 2px var(--le-space-xs);
+  border: 1px solid var(--le-border);
+  border-radius: var(--le-radius-sm);
+  color: var(--le-text-muted);
+  font-family: var(--le-font-mono);
+  font-size: var(--le-fs-xs);
+}
+
+.list {
+  display: grid;
+  gap: var(--le-space-xs);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* 47.3 (ADR-72): cada misión, una pieza con el mismo relieve de borde que las
+   tarjetas pulsables, quieta (no se pulsa). */
+.mission {
+  display: flex;
+  align-items: center;
+  gap: var(--le-space-sm);
+  padding: var(--le-space-sm);
+  border: 1px solid var(--le-border);
+  border-radius: var(--le-radius-lg);
+  background: var(--le-surface);
+  box-shadow: 0 3px 0 var(--le-border);
+}
+
+.mission[data-done] {
+  border-color: color-mix(in srgb, var(--le-green) 45%, var(--le-border));
+}
+
+.icon {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--le-radius-md);
+  background: var(--le-surface-2);
+}
+
+.info { flex: 1; display: grid; gap: var(--le-space-2xs); min-width: 0; }
+
+.name { font-size: var(--le-fs-sm); font-weight: var(--le-fw-semibold); }
+
+.progressRow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--le-space-xs);
+}
+
+.count,
+.xp,
+.done {
+  flex: none;
+  font-family: var(--le-font-mono);
+  font-size: var(--le-fs-xs);
+  font-weight: var(--le-fw-semibold);
+  font-variant-numeric: tabular-nums;
+}
+
+.count,
+.xp { color: var(--le-text-muted); }
+.done { color: var(--le-success-text); }
+
+/* 46.3b: misión completada desde la última visita: check que se dibuja. */
+.check {
+  margin-right: 4px;
+  vertical-align: -2px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
