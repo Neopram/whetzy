@@ -494,3 +494,72 @@ async def test_round10_churn_does_not_count_future_expiries(
         )
     ).json()
     assert body["cancelled_subscriptions"] == 0
+
+
+async def test_round11_spent_is_learner_spending_only(
+    client, owner2fa, user, db_session
+):
+    """Verificador §7 de 47.9, ronda 11: «Gastados» y «Gastado / emitido» sumaban
+    toda salida menos la caducidad, así que la recuperación de un clawback y un
+    ajuste del dueño contaban como gasto del alumno. Gastar es un `spend_*`."""
+    from app.models.economy import CreditLedger
+
+    db_session.add_all(
+        [
+            CreditLedger(
+                user_id=user.id,
+                amount=amount,
+                reason=reason,
+                idempotency_key=f"t:r11:{reason}",
+            )
+            for amount, reason in [
+                (100, "streak_7"),
+                (-30, "spend_mock"),
+                (-20, "clawback"),
+                (-10, "admin_adjust"),
+                (-5, "expire"),
+            ]
+        ]
+    )
+    await db_session.commit()
+    h = {"Authorization": f"Bearer {owner2fa.token}"}
+    credits = (
+        await client.get(
+            "/api/v1/admin/economy/credits?days=30&segment=all&limit=20", headers=h
+        )
+    ).json()
+    assert (credits["summary"]["spent"], credits["summary"]["expired"]) == (30, 5)
+    assert credits["summary"]["sink_source_ratio"] == 0.3
+    card = (
+        await client.get(
+            "/api/v1/admin/economy/scorecard?days=30&segment=all", headers=h
+        )
+    ).json()
+    assert {m["key"]: m["value"] for m in card["metrics"]}["sink_source_ratio"] == 0.3
+
+
+async def test_round11_tutor_window_is_exactly_n_calendar_days(
+    client, owner2fa, user, db_session
+):
+    """Ronda 11: «en 30 días» cogía 31 fechas (de hoy − 30 a hoy, las dos
+    incluidas). Ahora son hoy y los 29 días de antes, como la gráfica pinta."""
+    from datetime import UTC, datetime, timedelta
+
+    from app.models.tutor_usage import TutorUsage
+
+    today = datetime.now(UTC).date()
+    db_session.add_all(
+        [
+            TutorUsage(user_id=user.id, day=today - timedelta(days=30), explanations=4),
+            TutorUsage(user_id=user.id, day=today - timedelta(days=29), explanations=1),
+        ]
+    )
+    await db_session.commit()
+    body = (
+        await client.get(
+            "/api/v1/admin/ops/tutor-usage?days=30",
+            headers={"Authorization": f"Bearer {owner2fa.token}"},
+        )
+    ).json()
+    assert [d["total"] for d in body["per_day"]] == [1]
+    assert body["per_user"][0]["total_explanations"] == 1

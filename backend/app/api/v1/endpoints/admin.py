@@ -19,7 +19,7 @@ from app.models.admin import GDPRRequest
 from app.models.auth import AuditLog, LoginAttempt
 from app.models.content import Question, Skill
 from app.models.duel import Duel
-from app.models.economy import CreditLedger, Referral
+from app.models.economy import CreditLedger, CreditReasonEnum, Referral
 from app.models.question_report import QuestionReport
 from app.models.session import Response, StudySession
 from app.models.user import User
@@ -27,6 +27,11 @@ from app.models.user import User
 logger = logging.getLogger("whetzy.admin")
 
 router = APIRouter()
+
+# 47.9 (ronda 11): «gastado» es lo que el alumno gasta (los sumideros
+# `spend_*` de CreditReasonEnum). Caducar, el clawback de un referido y el
+# ajuste del dueño también restan, pero no son gasto.
+_SPEND_REASONS = [r.value for r in CreditReasonEnum if r.value.startswith("spend_")]
 
 
 def require_admin(user: User = Depends(get_current_user)) -> User:
@@ -659,7 +664,7 @@ async def get_economy_credits(
     )
     spent_q = _segment_filter(
         select(func.coalesce(func.sum(func.abs(CreditLedger.amount)), 0)).where(
-            CreditLedger.amount < 0, CreditLedger.reason != "expire",
+            CreditLedger.amount < 0, CreditLedger.reason.in_(_SPEND_REASONS),
         )
     )
     expired_q = _segment_filter(
@@ -890,7 +895,7 @@ async def get_economy_scorecard(
         CreditLedger.amount > 0, CreditLedger.created_at >= cutoff,
     )
     spent_q = select(func.coalesce(func.sum(func.abs(CreditLedger.amount)), 0)).where(
-        CreditLedger.amount < 0, CreditLedger.reason != "expire",
+        CreditLedger.amount < 0, CreditLedger.reason.in_(_SPEND_REASONS),
         CreditLedger.created_at >= cutoff,
     )
     if segment != "all":
@@ -952,7 +957,9 @@ async def get_tutor_usage(
 ) -> dict[str, Any]:
     from app.models.tutor_usage import TutorUsage
 
-    cutoff = (datetime.now(UTC) - timedelta(days=days)).date()
+    # 47.9 (ronda 11): «N días» son hoy y los N − 1 anteriores; con `days` a secas
+    # entraban N + 1 fechas.
+    cutoff = (datetime.now(UTC) - timedelta(days=days - 1)).date()
 
     rows = (
         await db.execute(

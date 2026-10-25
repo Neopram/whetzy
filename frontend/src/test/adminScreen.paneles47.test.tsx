@@ -5,7 +5,7 @@
  * y ninguna pestaña enseña `undefined` ni `NaN`.
  */
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { cleanup, fireEvent, render, screen } from '@testing-library/react';
+import { cleanup, fireEvent, render, screen, within } from '@testing-library/react';
 import i18n from '../i18n';
 import { AdminScreen } from '../pages/AdminScreen';
 import adminBodies from './fixtures/adminBodies.json';
@@ -114,7 +114,8 @@ describe('Panel del dueño (47.9)', () => {
     expect(screen.queryByText('Bucles')).toBeNull();
     openTab('ops');
     expect(await screen.findByText('Responding')).toBeInTheDocument();
-    expect(screen.getByText('No plan')).toBeInTheDocument();
+    // Ronda 11: un plan nulo es el gratuito (ADR-41), no «sin plan».
+    expect(within(screen.getByRole('region', { name: 'Who uses the tutor most' })).getByText('Free')).toBeInTheDocument();
     openTab('security');
     expect(await screen.findByText('Failed sign-in')).toBeInTheDocument();
     expect(screen.queryByText('login_failed')).toBeNull();
@@ -195,7 +196,7 @@ describe('Panel del dueño (47.9)', () => {
     await screen.findAllByTestId(/^kpi-/);
     openTab('gdpr');
     expect(await screen.findByText(i18n.t('producto:adminPanel.gdpr.exportsNote'))).toBeInTheDocument();
-    expect(screen.queryByRole('region', { name: i18n.t('producto:adminPanel.gdpr.exports') })).toBeNull();
+    expect(screen.queryByRole('heading', { name: /Exportaciones/ })).toBeNull();
   });
 
   it('lo que no sigue los filtros lo dice: referidos, reportes recientes, accesos y bloqueos (ronda 8)', async () => {
@@ -210,6 +211,57 @@ describe('Panel del dueño (47.9)', () => {
     expect(screen.getByText(i18n.t('producto:adminPanel.security.lockoutsNote'))).toBeInTheDocument();
     openTab('revenue');
     expect(await screen.findByText(i18n.t('producto:adminPanel.revenue.churnNote'))).toBeInTheDocument();
+  });
+
+  // Ronda 11 del verificador §7.
+  it('Economía: por motivo, cada movimiento con su signo (los grifos también entran) (ronda 11)', async () => {
+    render(<AdminScreen />);
+    await screen.findAllByTestId(/^kpi-/);
+    openTab('economy');
+    const list = await screen.findByRole('list', { name: i18n.t('producto:adminPanel.economy.byReason') });
+    expect(list).toHaveTextContent(/Módulo terminado\s*\+900/);
+    expect(list).toHaveTextContent(/−300/);
+  });
+
+  it('un plan nulo es el gratuito y se llama «Gratis», como se vende (ronda 11)', async () => {
+    render(<AdminScreen />);
+    await screen.findAllByTestId(/^kpi-/);
+    openTab('ops');
+    const table = await screen.findByRole('region', { name: i18n.t('producto:adminPanel.ops.tutorPerUser') });
+    expect(table).toHaveTextContent('Gratis');
+    expect(table).not.toHaveTextContent(/Sin plan|Free/);
+  });
+
+  it('Economía con un idioma elegido: la lista de referidos dice que es de todos (ronda 11)', async () => {
+    render(<AdminScreen />);
+    await screen.findAllByTestId(/^kpi-/);
+    openTab('economy');
+    await screen.findByText(i18n.t('producto:adminPanel.economy.referralsNote'));
+    expect(screen.queryByText(i18n.t('producto:adminPanel.economy.referralsAllLanguages'), { exact: false })).toBeNull();
+    const seg = screen.getByRole('group', { name: i18n.t('producto:adminPanel.filters.segment') });
+    fireEvent.click(within(seg).getByText(i18n.t('producto:adminPanel.filters.es')));
+    expect(await screen.findByText(i18n.t('producto:adminPanel.economy.referralsAllLanguages'), { exact: false })).toBeInTheDocument();
+  });
+
+  it('Operación: el tutor por día pinta todo el periodo, con los días sin uso a cero (ronda 11)', async () => {
+    vi.useFakeTimers({ toFake: ['Date'] });
+    vi.setSystemTime(new Date('2026-10-25T12:00:00Z'));
+    try {
+      render(<AdminScreen />);
+      await screen.findAllByTestId(/^kpi-/);
+      openTab('ops');
+      const chart = await screen.findByRole('img', { name: /Explicaciones por día/ });
+      expect(chart.getAttribute('aria-label')).toBe(i18n.t('producto:adminPanel.dayBars', {
+        label: i18n.t('producto:adminPanel.ops.tutorPerDay'), total: 7, days: 30, active: 2,
+      }));
+      const bars = chart.querySelectorAll('rect');
+      expect(bars).toHaveLength(30);
+      expect(bars[bars.length - 1].querySelector('title')?.textContent).toBe('2026-10-25: 0');
+      expect(bars[bars.length - 2].querySelector('title')?.textContent).toBe('2026-10-24: 5');
+      expect(bars[bars.length - 6].querySelector('title')?.textContent).toBe('2026-10-20: 2');
+    } finally {
+      vi.useRealTimers();
+    }
   });
 
   it('ninguna pestaña enseña undefined, NaN ni «Invalid Date» (Usuarios con la ficha abierta y Registro incluidos)', async () => {

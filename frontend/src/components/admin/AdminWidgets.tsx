@@ -89,9 +89,15 @@ export function KpiCard({ label, kpi, unit }: { label: string; kpi: AdminKpi; un
 }
 
 /** Barras horizontales, cada una a escala de la mayor; el número va escrito. */
-export function BarList({ items, label, format }: { items: { key: string; label: string; value: number }[]; label: string; format?: (v: number) => string }) {
+/** Barras horizontales. Con `signed`, la barra mide el valor absoluto y la cifra
+ *  lleva su signo (+ entra, − sale): un mismo listado mezcla grifos y sumideros. */
+export function BarList({ items, label, format, signed = false }: { items: { key: string; label: string; value: number }[]; label: string; format?: (v: number) => string; signed?: boolean }) {
   const { t } = useTranslation();
-  const max = Math.max(1, ...items.map((i) => i.value));
+  const max = Math.max(1, ...items.map((i) => Math.abs(i.value)));
+  const shown = (v: number) => {
+    const text = format ? format(signed ? Math.abs(v) : v) : String(signed ? Math.abs(v) : v);
+    return signed ? `${v < 0 ? '−' : '+'}${text}` : text;
+  };
   if (items.length === 0) return <Empty />;
   return (
     <ul className={styles.bars} aria-label={label}>
@@ -99,9 +105,9 @@ export function BarList({ items, label, format }: { items: { key: string; label:
         <li key={i.key} className={styles.barRow}>
           <span className={styles.barLabel}>{i.label}</span>
           <span className={styles.barTrack} aria-hidden="true">
-            <span className={styles.barFill} style={{ width: `${(i.value / max) * 100}%` }} />
+            <span className={styles.barFill} style={{ width: `${(Math.abs(i.value) / max) * 100}%` }} />
           </span>
-          <span className={styles.barValue}>{format ? format(i.value) : i.value}</span>
+          <span className={styles.barValue}>{shown(i.value)}</span>
         </li>
       ))}
       <li className={styles.srOnly}>{t('producto:adminPanel.barsNote')}</li>
@@ -109,25 +115,36 @@ export function BarList({ items, label, format }: { items: { key: string; label:
   );
 }
 
-/** Serie diaria en barras verticales (SVG). El lector oye el total y los días. */
-export function DayBars({ days, label }: { days: { day: string; total: number }[]; label: string }) {
+/** Las `n` fechas (UTC, AAAA-MM-DD) que acaban hoy, de la más vieja a hoy. */
+function lastDays(n: number): string[] {
+  const today = Date.UTC(new Date().getUTCFullYear(), new Date().getUTCMonth(), new Date().getUTCDate());
+  return Array.from({ length: n }, (_, i) => new Date(today - (n - 1 - i) * 86_400_000).toISOString().slice(0, 10));
+}
+
+/** Serie diaria en barras verticales (SVG), una por día del periodo: el backend
+ *  solo manda los días con uso, y sin rellenar los huecos las barras quedaban
+ *  juntas y el lector oía «en 4 días» de un periodo de 30 (ronda 11). */
+export function DayBars({ days: data, windowDays, label }: { days: { day: string; total: number }[]; windowDays: number; label: string }) {
   const { t } = useTranslation();
-  if (days.length === 0) return <Empty />;
+  if (data.length === 0) return <Empty />;
+  const byDay = new Map(data.map((d) => [d.day, d.total]));
+  const days = lastDays(windowDays).map((day) => ({ day, total: byDay.get(day) ?? 0 }));
   const max = Math.max(1, ...days.map((d) => d.total));
   const w = 12;
   const gap = 4;
   const h = 80;
   const total = days.reduce((s, d) => s + d.total, 0);
+  const active = days.filter((d) => d.total > 0).length;
   return (
     <svg
       className={styles.dayBars}
       viewBox={`0 0 ${days.length * (w + gap)} ${h}`}
       role="img"
-      aria-label={t('producto:adminPanel.dayBars', { label, total, days: days.length })}
+      aria-label={t('producto:adminPanel.dayBars', { label, total, days: windowDays, active })}
       preserveAspectRatio="none"
     >
       {days.map((d, i) => {
-        const bh = Math.max(1, (d.total / max) * (h - 4));
+        const bh = d.total === 0 ? 0 : Math.max(1, (d.total / max) * (h - 4));
         return (
           <rect key={d.day} x={i * (w + gap)} y={h - bh} width={w} height={bh} rx={2}>
             <title>{`${d.day}: ${d.total}`}</title>

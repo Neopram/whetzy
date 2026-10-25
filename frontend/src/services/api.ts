@@ -1911,6 +1911,8 @@ export interface AdminRecentReports { reports: { id: string; question_id: string
 export interface AdminHealth { status: string; database: string; timestamp: string }
 export interface AdminDatabase { tables: { users: number; study_sessions: number; responses: number } }
 export interface AdminTutorUsage {
+  /** El periodo pedido: la gráfica por día pinta todos sus días (ronda 11). */
+  days: number;
   per_user: { user_id: string; email: string; tier: string | null; total_explanations: number; active_days: number }[];
   per_day: { day: string; total: number; users: number }[];
 }
