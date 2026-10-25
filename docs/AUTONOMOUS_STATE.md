@@ -41,7 +41,7 @@
 
 | Serie | Nombre | DONE/Total | % | Abiertas |
 |---|---|---|---|---|
-| 46 | Experiencia avanzada | 20/20 | 100 % | — |
+| 47 | Lenguaje visual «estilo Duo» | 0/9 | 0 % | 47.0, 47.1, 47.2, 47.3, 47.4, 47.5 +3 |
 | 43 | Flujo del alumno listo para pruebas | 7/8 | 88 % | 43.6 |
 | 42 | Ultracode: código tras la sincronización | 7/13 | 54 % | 42.1, 42.3, 42.7, 42.8, 42.10, 42.13 |
 | 41 | Documentación al día con el código | 5/6 | 83 % | 41.3 |
@@ -571,32 +571,23 @@ uno. Sin H.11 y H.SEED, nada de esta serie existe para un usuario.
 
 ### Serie 45 — Alta con correo (4/4 DONE; detalle en LEDGER_HISTORY §B)
 
-### 46. Experiencia avanzada (dueño 2026-10-18; `PLAN_UI_AVANZADA.md`, #245)
+### Serie 46 — Experiencia avanzada (20/20 DONE; detalle en LEDGER_HISTORY §B)
 
-> **Estado:** `ABIERTA`. **PRI:** 1. Orden: 46.0, 46.2, 46.1b, 46.1, 46.3, 46.7, D1–D4, 40.1–40.6, 46.4–46.6.
+### 47. Lenguaje visual «estilo Duo» (prototipo aprobado por el dueño 2026-10-25; ADR-72)
+
+> **Estado:** `ABIERTA`. **PRI:** 1. Un solo PR (#330), un commit por fila; plan en `PLAN_UI_AVANZADA.md` §8.
 
 | ID | PRI | Tarea | Estado | Criterio de aceptación |
 |---|---|---|---|---|
-| 46.0 | **0** | Dieta del ledger y alta de la 46 | DONE — #262 `1e4979b`, §7 10-19 | ≤ 59.400 B; checks verdes |
-| 46.1 | **1** | Feedback del quiz sin tapar | DONE — #266; e2e «×3» en `e7abd77` | plan §2 y §6.4 |
-| 46.1b | **1** | `events[]` en `QuizAnswerResponse` | DONE — #265 `2840689`, §7 10-19 | plan §6.3 |
-| 46.2 | **1** | `feedbackFx.ts`: bus, sonido, vibración | DONE — #263 `0449034`, §7 10-19 | plan §6.0–6.1 |
-| 46.2b | **2** | `@capacitor/haptics` | DONE — #276 `00e52a5`, §7 10-20 | PR propio (ADR-67 D4) |
-| 46.3 | **1** | Estados vacíos y momentos de Home | DONE — #264, #267, #272; e2e de misión en `e7abd77` | plan §2 y §6.2 |
-| 46.4 | **2** | Un solo sistema de tokens | DONE `4393460` | 0 `var(--color-`; 0 variables sin definir |
-| 46.5 | **2** | Regresión visual en nivel 2 | DONE — verificador 2026-10-24: `--le-brand` rojo → 20/64 rojas, restaurado 64/64, ~107 s/pasada; no ve `--le-surface` ±5 | rojo al mutar un token |
-| 46.6 | **2** | Medición y re-puntuación | DONE — verificador 2026-10-24: teardown §15 (≈53→≈65), COMPETENCIA §A.2e; rivales sin nota, 40.13 abierta | tabla con evidencia |
-| 46.7 | **1** | Resumen y ceremonias | DONE — #269, #273, #288; e2e nivel 4 en `e7abd77` | plan §6.4 |
-| 46.8 | **2** | Mascota: brief para ilustrador | DONE — #277 `b15f062`, §7 10-20 | brief y 3 direcciones (ADR-67 D2) |
-| 46.9 | **1** | Sonido encendido por defecto | DONE — #275 `e5f5e5a`, §7 10-20 | sin preferencia → on (ADR-67 D3) |
-| 46.6a | **1** | Analítica fx anónima (ADR-68) | DONE — #288; `fx_skipped` del recuento en `4f19ee5` | plan §7.2 |
-| 46.10 | **1** | Quiz: opción late/tiembla, «+XP» vuela | DONE — #289, §7 10-21 | plan §7.3 |
-| 46.11 | **1** | Llama de racha en 3 tamaños + escudo | DONE — #290, §7 10-21 | plan §7.3 |
-| 46.12 | **1** | Home: contadores y banda con `AnimatePresence` | DONE — #291, §7 10-21 | plan §7.3 |
-| 46.13 | **2** | Liga y Preparación escalonadas | DONE — #292, §7 10-21 | plan §7.3 |
-| 46.14 | **1** | Transiciones de ruta y esqueletos de carga | DONE — verificador 2026-10-24: `esqueletos-pantallas.spec.ts` (`307e306`), mutado → rojo | e2e de esqueletos fuera de Stats |
-| 46.15 | **2** | Movimiento en las 27 pantallas sin él | DONE — verificador 2026-10-24 (4.ª vuelta): §7.5 rehecha contra el código, con CountUp y checkout nuevos (`928a069`) | plan §7.5 |
-| 46.16 | **2** | Tokens de movimiento y guarda | DONE — #294, §7 10-21 | plan §7.6 |
+| 47.0 | **0** | Dieta (46 → archivo), ADR-72, GUIA.md, 34.9, #327–#329 cerrados | TODO | `check_docs` verde; `series 47` = 9 filas |
+| 47.1 | **1** | Tokens de relieve, `Button`, `Pressable`, `BandBar`, `SkillNode`, `/_ui` | TODO | `tokens.duo`, `button.duo`, `uiKit` verdes; 0 `shadow-btn`; touchTargets 3/3 |
+| 47.2 | **1** | Bus: `fxLevel` 0–4, canvas, `purchase`/`unlock`/`league_move`, `tap` | TODO | contrato fx ↔ `client_events.py` verde; sin `fx_emitted` de nivel 0 |
+| 47.3 | **1** | Hoy y TopBar: ajustes, bandas, misiones, hitos de racha | TODO | tests nuevos verdes; axe sin violaciones nuevas; CLS Hoy < 0,01 |
+| 47.4 | **1** | Rutas: camino por skill; Preparación con bandas | TODO | `progressMap.skills` y e2e de Aprender verdes |
+| 47.5 | **1** | Practicar (4 modos) y opciones con relieve | TODO | `practiceScreen` y e2e de quiz y duelo verdes |
+| 47.6 | **2** | Ranking (zonas, ascenso) y Yo (cartera con precios reales) | TODO | zonas, canje y `adr60` verdes |
+| 47.7 | **2** | Resto: Marketplace, Onboarding, Auth, Landing, Checkout | TODO | `button.adopcion`, `landing.structure`, `publicCopy.honesty` sin tocar |
+| 47.8 | **1** | Baselines, capturas, docs y PR | TODO | visual 64/64 sin `-u`; antes/después; nivel 2 VERDE |
 
 ## 3. Cola HUMAN-BLOCKED
 

@@ -63,7 +63,7 @@ temas, y cambiar las fuentes. Las 28 pantallas cambian de piel de golpe. Tabla:
 | `--le-blue*` | `--ice` / `--steel` |
 | `--le-purple*`, `--le-pink`, `--le-teal` | `--steel` / `--ice` (fuera la paleta tipo Duolingo) |
 | `--le-pro-card-from/to` | `--surface-2` (sin grandes manchas de acento) |
-| `--le-shadow-btn*` | `none` (el botón 3D estilo Duolingo desaparece) |
+| `--le-shadow-btn*` | `none` (el botón 3D estilo Duolingo desaparece). **Enmienda 2026-10-25 (ADR-72 #1):** el relieve vuelve con `--le-depth` y `--le-shadow-mix`; `--le-shadow-btn*` se retira. La paleta no cambia. |
 | `--le-font` | `--font-body`; añadir `--font-display` |
 | `--le-font-mono` | `--font-mono` |
 

@@ -1845,3 +1845,17 @@ decisión de esta tabla reabre una ADR del dueño.
 | 3 | ADR-60, prueba de nivel | **Se quita la barra «Nivel estimado»** que se llenaba con theta durante la prueba: era un % del modelo dibujado. El resultado ya se dice en palabras (`placement.abilityResult`). | La misma guarda: `PlacementScreen.tsx` sin `thetaAPorcentaje` |
 | 4 | D-28 (34.8) | **Las capturas aprobadas viven en el repo:** las 64 PNG de `frontend/e2e/__screenshots__/linux/` que usa `playwright.visual.config.ts`. Solo se regeneran en un PR que lo diga, con el antes y el después. | 34.8 pasa a esperar solo axe por ruta |
 | 5 | Documentos de diseño | Donde un documento de `docs/design/`, `SEGMENTOS.md` o un plan choca con un ADR posterior o con el código verificado, **manda el ADR más reciente**; el documento se corrige con una nota de fecha, sin reescribir su historia. | `check_docs.py` |
+
+## ADR-72 — Lenguaje visual «estilo Duo» aprobado por el dueño el 2026-10-25: relieve, efectos y un solo PR (DUEÑO)
+
+**Origen.** El dueño aprobó el prototipo «Whetzy · estilo Duo» (una adaptación de una referencia tipo Duolingo a los datos reales de la app) y pidió llevar a ese formato todas las pantallas, con los iconos propios, todas las animaciones, sonido completo y una gamificación coherente con la lógica de negocio, en un solo PR. Las cuatro decisiones de abajo las tomó él respondiendo a la sesión. Plan: `PLAN_UI_AVANZADA.md` §8; ledger: serie 47.
+
+| # | Asunto | Decisión | Guarda |
+|---|---|---|---|
+| 1 | Relieve | **Vuelven los botones y superficies con relieve que se hunden al pulsar** (`--le-depth`, `--le-shadow-mix`). Enmienda `design/v2/GUIA.md`, que lo había quitado. La paleta Obsidian no cambia: no entra la de Duolingo. | `tokens.duo.test.ts`, `button.duo.test.tsx` |
+| 2 | Un solo PR | **Toda la serie 47 va en #330**, un commit por fila. Es una excepción a la mitad viva de 31.5 (ADR-68 #1, PRs ≤ 500 líneas). #327, #328 y #329 se cierran porque #330 los contiene enteros. | `git merge-base --is-ancestor` en la fila 47.0 |
+| 3 | Efectos | **Dial de efectos 0–4, por defecto 3**, además de los interruptores de sonido y vibración, que no cambian (sonido encendido, ADR-67 D3). El dial gobierna lo visual; con «reducir movimiento» del sistema nunca pasa de 1. | `motionGuard.test.ts`, `store.fxLevel.test.ts` |
+| 4 | Capturas | **Las 64 baselines visuales se regeneran en este PR** (ADR-71 #4), con el antes y el después. | `playwright.visual.config.ts` sin `-u`: 64/64 |
+| 5 | Iconos | Solo los propios (`public/iconos/`). Créditos, duelo, simulacro, comodín e informe no tienen icono propio: se usan los existentes de forma provisional y el dueño genera los nuevos en Canva con su procedencia. | `iconosPropios.test.tsx` |
+| 6 | Fuera | Mascota (ADR-67 D2), cofre o azar (plan §6.0), lista de amigos, duelo «fantasma» con tiempos, una regla de apertura del simulacro que el servidor no tiene, porcentajes del modelo (ADR-60) y contenido nuevo (ADR-62). | `adr60.sinPorcentajeDelModelo.test.ts` |
+| 7 | Modelo | El dueño fijó **Opus 5.5** para el hilo de esta sesión el 2026-10-25 (`/model`), después de un cambio a Fable que ADR-52 prohíbe. Se aparta de «hilo: Sonnet 5» solo para esta sesión; Fable y Opus 4.x siguen prohibidos. | — |

@@ -5,6 +5,18 @@ Versioning: [Semantic Versioning](https://semver.org/)
 
 ---
 
+## [Unreleased] — 2026-10-25 (cifras de examen y del catálogo reales; empieza el formato «estilo Duo», ADR-72)
+
+**ES**
+
+- Simulacro y Examen de ruta: ya no enseñan cifras inventadas. Sin las del examen no pintan ninguna, y el Examen de ruta pide las suyas al servidor (por ejemplo, 50 preguntas · 75 minutos · se aprueba con 70 %).
+- Marketplace: el resumen dice «35 rutas · 12.037 preguntas», en singular cuando toca, y sale de lo que devuelve el servidor.
+
+**EN**
+
+- Mock exam and track exam: they no longer show made-up figures. Without the exam's own they show none, and the track exam asks the server for its own (for example, 50 questions · 75 minutes · pass mark 70%).
+- Marketplace: the summary reads "35 tracks · 12,037 questions", singular when it should be, and comes from what the server returns.
+
 ## [Unreleased] — 2026-10-24 (serie 34, cierre: un solo botón en toda la app y la landing móvil enseña el producto)
 
 **ES**

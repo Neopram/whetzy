@@ -2995,3 +2995,14 @@ Rama `claude/youthful-allen-i8k7zb-auditoria-tracks`, desde `origin/master` (no 
   el «75 %» de la landing se queda atado a su constante, y las capturas aprobadas viven en el repo (D-28).
 - Verificado en local: `tsc -b`, `oxlint`, vitest 179 ficheros y 1299 tests, paridad i18n y `check_docs.py`.
 - Siguiente: PR de documentación (ledger, `MAPA_PRODUCTO`, threat model, `PLAN_UI_AVANZADA`, `SEGMENTOS`, diseño).
+
+## 2026-10-25 — Serie 34 cerrada salvo lo del dueño y serie 47 abierta (ADR-72)
+
+- Verificador adversario: 34.3, 34.6 y 34.7 CONFIRMADAS. Las dos refutaciones de hoy eran reales y quedaron
+  arregladas con su test en rojo antes: cifras de examen inventadas por los valores por defecto del store (`5fc199b`)
+  y la procedencia de la cifra del Marketplace, que el README atribuía a `lib/catalog.ts` (`6136cf5`).
+- Nivel 2: la visual fallaba 64/64 en el árbol del nivel 2 porque Vite negaba las fuentes por el enlace de
+  `node_modules`. Arreglo `21fce53`; nivel 2 VERDE sobre `b826980`, visual 64/64.
+- El dueño aprueba el prototipo «estilo Duo» y pide toda la app en ese formato en un solo PR: ADR-72, serie 47.
+  La serie 46 pasa al histórico (dieta del ledger). #327, #328 y #329 se cierran: #330 los contiene.
+- Siguiente: 47.1 (tokens de relieve y componentes base).

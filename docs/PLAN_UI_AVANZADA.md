@@ -397,3 +397,33 @@ está en el código y nada lo vigila. Lo que no se hace lleva el motivo; nada se
 
 - **Por qué la guarda va antes de los bloques:** así los cinco bloques ya nacen dentro de las reglas.
 - **Cuándo cerrar:** la serie se cierra al rehacer la tabla de §7.5 contra el código, con capturas.
+
+---
+
+## 8. Serie 47: lenguaje visual «estilo Duo» (ADR-72, 2026-10-25)
+
+Prototipo aprobado por el dueño: «Whetzy · estilo Duo». Se porta sobre lo que ya existe; no cambia la paleta ni las reglas de §6.0.
+
+**Piezas comunes**
+- Tokens: `--le-depth` (5 px), `--le-depth-pressed` (1 px), `--le-shadow-mix`, `--le-transition-press`, `--le-radius-card` y los alias de banda `--le-band-*`. Se retiran `--le-shadow-btn*`.
+- `Button`: primary, success y danger con relieve que se hunde; secondary «quieto» con relieve de borde; ghost y text planos.
+- `Pressable.module.css`: el mismo relieve para opciones de respuesta, tarjetas y nodos, por `composes`.
+- `BandBar` (recuentos, sin %), `SkillNode`, `MissionList`, `StreakMilestones`, `SettingsPopover`, `FxCanvas`.
+
+**Efectos y sonido**
+- Todo sigue saliendo de `feedbackFx.emit`. Tipos nuevos de nivel 2: `purchase`, `unlock`, `league_move`, dados de alta también en `backend/app/schemas/client_events.py`.
+- `tap` es nivel 0: sin sonido, vibra solo en nativo y no va a la analítica.
+- Dial de efectos 0–4 (por defecto 3) en el store, independiente de sonido y vibración. 0 apaga el movimiento marcado con `data-fx`; 1 deja solo color; 3 añade partículas; 4, confeti en las ceremonias. Con «reducir movimiento», nunca más de 1.
+
+**Pantalla → cambio**
+
+| Pantalla | Cambio |
+|---|---|
+| Hoy y barra superior | Ajustes (tema sistema/oscuro/claro, idioma, efectos, sonido, vibración), bandas de la ruta activa, misiones, hitos de racha 7/30 con el comodín, palanca |
+| Rutas | Camino en zigzag por skill dentro de cada módulo, con detalle y nodo de examen |
+| Preparación | Bandas por dominio |
+| Practicar | Hub de 4 modos: adaptativa, repaso, simulacro (solo certificación), duelo |
+| Quiz, duelo, exámenes, prueba de nivel, onboarding | Opciones con relieve |
+| Ranking | Zonas de ascenso y descenso (si la liga tiene 10 o más) y el ascenso real de la semana pasada |
+| Yo | Cartera con precios del servidor y tabla «cómo se ganan»; nivel = XP ÷ 500 + 1, como el backend |
+| Legal, Admin, Instructor, Evidencia, Estado, Borrar cuenta | Quietas |
