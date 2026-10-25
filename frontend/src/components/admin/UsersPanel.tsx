@@ -168,7 +168,7 @@ export function UsersPanel() {
             <dt>{t('admin.users.fields.created')}</dt><dd>{date(detail.account.created_at)}</dd>
             <dt>{t('admin.users.fields.lastActive')}</dt><dd>{date(detail.account.last_active)}</dd>
             <dt>{t('admin.users.fields.plan')}</dt>
-            <dd>{detail.plan.subscription_tier ? label('tier', detail.plan.subscription_tier) : '—'}{detail.plan.granted_tier && ` · ${t('admin.users.granted', { tier: label('tier', detail.plan.granted_tier), until: date(detail.plan.granted_tier_expires_at) })}`}</dd>
+            <dd>{label('tier', detail.plan.subscription_tier ?? 'unknown')}{detail.plan.granted_tier && ` · ${t('admin.users.granted', { tier: label('tier', detail.plan.granted_tier), until: date(detail.plan.granted_tier_expires_at) })}`}</dd>
             <dt>{t('admin.users.fields.progress')}</dt>
             <dd>{t('admin.users.progress', { skills: detail.progress.skills_practiced, answers: detail.progress.answers })}</dd>
             <dt>{t('admin.users.fields.gdpr')}</dt>
