@@ -89,7 +89,7 @@ describe('Hoy — pasada del 2026-10-15 (PR 1b)', () => {
     vi.stubEnv('DEV', false);
     skills.mockResolvedValue([skill({ skill_id: 'a', elo_rating: 1600, attempts: 5 })]);
     render(<HomeScreen />);
-    await screen.findByText('Bucles');
+    await screen.findByTestId('home-band');
     expect(screen.queryByText(/Elo/)).toBeNull();
   });
 

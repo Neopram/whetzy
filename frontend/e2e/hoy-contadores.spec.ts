@@ -33,11 +33,29 @@ for (const lang of ['es', 'en'] as const) {
       await page.route('**/api/v1/progress/skills*', (r) => json(r, [
         { skill_id: 'sk010101', name_es: 'Variables', name_en: 'Variables', module_id: 'mod0101', p_known: 0.95, elo_rating: 1500, attempts: 14, correct_count: 13, accuracy: 0.93, mastered: true, fsrs_due: null },
       ]));
+      // Hoy por módulos (2026-10-26): la banda que sube es la del módulo, no la de
+      // una skill suelta; la fila sale del currículo de la ruta activa. La activa es
+      // track03: track01 y track02 tienen que seguir en «Otras rutas en curso».
+      await page.route('**/api/v1/progress/curriculum*', (r) => json(r, {
+        track_id: 'track03', name_es: 'SQL', name_en: 'SQL', icon: '🗄️', color: '#000', mastery_threshold: 0.7,
+        modules: [{
+          id: 'mod0301', name_es: 'Fundamentos', name_en: 'Basics', order: 1, description_es: '', description_en: '',
+          min_mastery_to_unlock: 0, level: 1, average_mastery: 0.95, status: 'available', prerequisite_id: null, prerequisite_met: true,
+          skills: [{ skill_id: 'sk010101', name_es: 'Variables', name_en: 'Variables', order: 1, p_known: 0.95, mastered: true, attempts: 14, correct_count: 13, lesson_seen: true }],
+        }],
+      }));
       const today = new Date().toISOString().slice(0, 10);
       await page.evaluate((l) => {
         (window as unknown as { __whetzyStore: { setState: (f: (s: { user: object }) => object) => void } })
           .__whetzyStore.setState((s) => ({ user: { ...s.user, language: l } }));
       }, lang);
+      // La ruta activa y el idioma salen de /auth/me al recargar: una cuenta recién
+      // registrada no tiene ruta (y sin ella no hay filas por módulo) y vuelve a
+      // español, así que la variante en inglés pintaba en español.
+      await page.route('**/api/v1/auth/me', async (r) => {
+        const res = await r.fetch();
+        await r.fulfill({ response: res, json: { ...(await res.json()), target_track_id: 'track03', language: lang } });
+      });
       // La foto se escribe justo antes de que la app arranque tras recargar. Con
       // page.evaluate, Hoy (aún montada y ya con las rutas simuladas) podía
       // volver a pedir las misiones al cambiar de idioma y sobrescribir la foto
@@ -45,13 +63,15 @@ for (const lang of ['es', 'en'] as const) {
       await page.addInitScript(([id, day]) => {
         localStorage.setItem(`whetzy_fx_missions_${id}_${day}`, JSON.stringify({ m1: false, m2: false }));
         localStorage.setItem(`whetzy_fx_tracks_${id}`, JSON.stringify({ track01: 3, track02: 2 }));
-        localStorage.setItem(`whetzy_fx_bands_${id}`, JSON.stringify({ sk010101: 'developing' }));
+        localStorage.setItem(`whetzy_fx_bands_${id}`, JSON.stringify({ mod0301: 'developing' }));
       }, [userId, today] as const);
       await page.reload();
       await expect(page.getByTestId('missions-count')).toHaveAttribute('data-from', '0');
       await expect(page.getByTestId('track-mastered-track01')).toHaveAttribute('data-from', '3');
       await expect(page.getByTestId('track-icon-track01')).toHaveAttribute('data-fx', 'tap');
       await expect(page.getByTestId('track-mastered-track02')).not.toHaveAttribute('data-from');
+      await expect(page.locator('[data-band-up="true"]')).toHaveAttribute('data-fx', 'pulse');
+      await expect(page.locator('[data-band-up="true"]')).toContainText(lang === 'es' ? 'Fuerte' : 'Strong');
       // El recuento dura 600 ms; aquí se captura el final, y el punto de partida
       // lo fija `data-from` arriba.
       await expect(page.getByTestId('track-mastered-track01')).toContainText('6/32');

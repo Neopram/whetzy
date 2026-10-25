@@ -65,6 +65,9 @@ interface QuizState {
   recentAccuracy: boolean[];
   trackId: string | null;
   skillId: string | null;
+  /** Hoy por dominios (2026-10-26): el quiz acotado a un módulo o a un dominio del examen. */
+  moduleId: string | null;
+  domainId: string | null;
 }
 
 interface Mission {
@@ -91,7 +94,11 @@ interface AppState {
 
   // Quiz
   quiz: QuizState;
-  startQuiz: (mode: QuizState['mode'], totalQuestions: number, opts?: { trackId?: string; skillId?: string }) => void;
+  startQuiz: (
+    mode: QuizState['mode'],
+    totalQuestions: number,
+    opts?: { trackId?: string; skillId?: string; moduleId?: string; domainId?: string },
+  ) => void;
   /** Sube con cada startQuiz: la pantalla se monta de nuevo aunque ya estés en
    *  'quiz' (p. ej. «Otra sesión» desde el resumen), en vez de quedarse en él. */
   quizRun: number;
@@ -263,6 +270,8 @@ const defaultQuiz: QuizState = {
   recentAccuracy: [],
   trackId: null,
   skillId: null,
+  moduleId: null,
+  domainId: null,
 };
 
 const defaultMissions: Mission[] = [
@@ -313,6 +322,8 @@ export const useAppStore = create<AppState>()(
             totalQuestions,
             trackId: opts?.trackId ?? null,
             skillId: opts?.skillId ?? null,
+            moduleId: opts?.moduleId ?? null,
+            domainId: opts?.domainId ?? null,
           },
           currentScreen: 'quiz',
         })),

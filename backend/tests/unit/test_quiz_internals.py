@@ -17,7 +17,7 @@ import pytest
 from sqlalchemy import event
 
 from app.core.config import settings
-from app.models.content import Module, Question, Skill, Track
+from app.models.content import Domain, Module, Question, Skill, Track
 from app.models.lesson_completion import LessonCompletion
 from app.models.user import User, UserSkillState
 from app.schemas.session import FxEvent
@@ -495,6 +495,50 @@ class TestCandidateSkillIds:
         assert reason == "needs_lesson"
 
     @pytest.mark.asyncio
+    async def test_module_id_limits_to_that_module_and_respects_unlock(
+        self, db_session, user: User
+    ) -> None:
+        """Hoy por módulos (2026-10-26): «Practicar» en la fila de un módulo pide
+        solo sus skills. Un módulo bloqueado no da nada, igual que sin acotar."""
+        await build_track(db_session)
+        await mark_lesson_seen(
+            db_session, user.id, "trkA_m0_s0", "trkA_m0_s1", "trkA_m1_s0", "trkA_m1_s1"
+        )
+        got, reason = await _candidate_skill_ids(
+            db_session, user, "study", "trkA", None, module_id="trkA_m0"
+        )
+        assert set(got) == {"trkA_m0_s0", "trkA_m0_s1"}
+        assert reason == "low_mastery"
+        got, reason = await _candidate_skill_ids(
+            db_session, user, "study", "trkA", None, module_id="trkA_m1"
+        )
+        assert (got, reason) == ([], "no_skills")
+
+    @pytest.mark.asyncio
+    async def test_domain_id_limits_to_skills_of_that_exam_domain(
+        self, db_session, user: User
+    ) -> None:
+        """Hoy por dominios (2026-10-26): la fila de un dominio del examen practica
+        solo las skills que puntúan en él; un dominio sin skills desbloqueadas, nada."""
+        await build_track(db_session)
+        db_session.add(Domain(id="domX", track_id="trkA", name_es="X", name_en="X", weight_pct=60, order=1))
+        db_session.add(Domain(id="domY", track_id="trkA", name_es="Y", name_en="Y", weight_pct=40, order=2))
+        skill = await db_session.get(Skill, "trkA_m0_s0")
+        skill.domain_id = "domX"
+        other = await db_session.get(Skill, "trkA_m1_s0")  # módulo 1: bloqueado
+        other.domain_id = "domY"
+        await db_session.commit()
+        await mark_lesson_seen(db_session, user.id, "trkA_m0_s0", "trkA_m0_s1", "trkA_m1_s0")
+        got, reason = await _candidate_skill_ids(
+            db_session, user, "study", "trkA", None, domain_id="domX"
+        )
+        assert (got, reason) == (["trkA_m0_s0"], "low_mastery")
+        got, reason = await _candidate_skill_ids(
+            db_session, user, "study", "trkA", None, domain_id="domY"
+        )
+        assert (got, reason) == ([], "no_skills")
+
+    @pytest.mark.asyncio
     async def test_no_content_returns_empty(self, db_session, user: User) -> None:
         got, reason = await _candidate_skill_ids(db_session, user, "study", None, None)
         assert got == []
@@ -838,3 +882,19 @@ class TestStreakFreezeUsed:
             FxEvent(type="streak_freeze_used", payload={"days": 10})
         ]
         assert _fx_events(**common, freeze_used=False) == []  # type: ignore[arg-type]
+
+
+# ── /quiz/start acotado por módulo o dominio (Hoy por dominios, 2026-10-26) ───
+
+
+@pytest.mark.asyncio
+async def test_quiz_start_rejects_more_than_one_scope(client, auth_headers) -> None:
+    """`skill_id`, `module_id` y `domain_id` se excluyen: dos a la vez es un error
+    del cliente, no una elección del servidor."""
+    for body in (
+        {"skill_id": "s", "module_id": "m"},
+        {"skill_id": "s", "domain_id": "d"},
+        {"module_id": "m", "domain_id": "d"},
+    ):
+        res = await client.post("/api/v1/quiz/start", json=body, headers=auth_headers)
+        assert res.status_code == 422, body

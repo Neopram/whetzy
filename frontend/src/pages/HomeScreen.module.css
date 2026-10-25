@@ -72,6 +72,25 @@
   font-variant-numeric: tabular-nums;
 }
 
+/* El Elo de desarrollo (solo DEV) entra con las skills. La cabecera ocupa todo
+   el ancho y reserva su alto, y la insignia va en absoluto: al aparecer no
+   mueve ni ensancha nada (hoy-47 mide CLS < 0,01; la cabecera centrada que se
+   ensanchaba doblaba la distancia del desplazamiento). */
+.bandHeader {
+  position: relative;
+  width: 100%;
+  min-height: 24px;
+  display: grid;
+  align-items: center;
+  justify-items: center;
+}
+
+.eloBadge {
+  position: absolute;
+  top: 0;
+  right: 0;
+}
+
 .bandLabel {
   color: var(--le-text-muted);
   font-size: var(--le-fs-xs);
@@ -340,52 +359,6 @@
   stroke-linejoin: round;
 }
 
-.territoryGrid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--le-space-xs);
-}
-
-.node {
-  position: relative;
-  display: grid;
-  gap: var(--le-space-2xs);
-  padding: var(--le-space-sm);
-  overflow: hidden;
-  border: 1px solid var(--le-border);
-  border-radius: var(--le-radius-sm);
-  background: var(--le-surface);
-}
-
-.nodeName { font-size: var(--le-fs-xs); font-weight: var(--le-fw-semibold); overflow-wrap: anywhere; }
-
-.nodeMastery {
-  font-family: var(--le-font-mono);
-  font-variant-numeric: tabular-nums;
-  font-size: var(--le-fs-sm);
-}
-
-.nodeEvidence {
-  color: var(--le-text-muted);
-  font-size: var(--le-fs-xs);
-  font-variant-numeric: tabular-nums;
-}
-.dominated .nodeMastery { color: var(--le-success-text); }
-
-/* 46.3b: skill que subió de banda desde la última visita: el borde late una
-   vez en el color de su banda. Con movimiento reducido, solo el borde. */
-.bandUp { border-color: var(--le-brand); }
-.bandUp.dominated { border-color: var(--le-success-text); }
-
-@media (prefers-reduced-motion: no-preference) {
-  .bandUp { animation: bandUp 600ms ease-out 1; }
-}
-
-@keyframes bandUp {
-  0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--le-brand) 45%, transparent); }
-  100% { box-shadow: 0 0 0 8px transparent; }
-}
-
 .tools { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--le-space-xs); }
 
 .tool {
@@ -410,7 +383,6 @@
   .topGrid { grid-template-columns: minmax(0, 1.4fr) minmax(16rem, 1fr); align-items: stretch; }
   .next { align-content: center; }
   .split { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .territoryGrid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
 
 /* 43.4: «Tu ruta: …» con «Cambiar», bajo el título. */

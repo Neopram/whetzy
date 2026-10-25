@@ -10,13 +10,13 @@ import { HomeScreen } from '../pages/HomeScreen';
 import { bandMoments, missionMoments } from '../lib/homeMoments';
 import * as fx from '../lib/feedbackFx';
 import { useAppStore } from '../stores/useAppStore';
-import { progress as progressApi, gamification, type SkillMasteryDetail } from '../services/api';
+import { progress as progressApi, gamification } from '../services/api';
 
 vi.mock('../services/api', async (importOriginal) => {
   const actual = await importOriginal<typeof import('../services/api')>();
   return {
     ...actual,
-    progress: { ...actual.progress, dashboard: vi.fn(), decaying: vi.fn(), skills: vi.fn() },
+    progress: { ...actual.progress, dashboard: vi.fn(), decaying: vi.fn(), skills: vi.fn(), curriculum: vi.fn() },
     gamification: { ...actual.gamification, missions: vi.fn() },
   };
 });
@@ -24,14 +24,9 @@ vi.mock('../services/api', async (importOriginal) => {
 const dashboard = progressApi.dashboard as unknown as ReturnType<typeof vi.fn>;
 const decaying = progressApi.decaying as unknown as ReturnType<typeof vi.fn>;
 const skills = progressApi.skills as unknown as ReturnType<typeof vi.fn>;
+const curriculum = progressApi.curriculum as unknown as ReturnType<typeof vi.fn>;
 const missions = gamification.missions as unknown as ReturnType<typeof vi.fn>;
 
-const skill = (over: Partial<SkillMasteryDetail>): SkillMasteryDetail => ({
-  skill_id: 'sk1', name_es: 'Bucles', name_en: 'Loops', module_id: 'mod01',
-  p_known: 0.5, elo_rating: 1500, attempts: 0, correct_count: 0,
-  accuracy: 0, mastered: false, fsrs_due: null,
-  ...over,
-});
 const mission = (completed: boolean, progress = completed ? 3 : 2) => ({
   mission: { id: 'm1', type: 'questions_answered', target_value: 3, xp_reward: 20, name_es: 'Responde 3', name_en: 'Answer 3' },
   progress, completed,
@@ -42,12 +37,13 @@ const today = new Date().toISOString().slice(0, 10);
 beforeEach(async () => {
   localStorage.clear();
   await i18n.changeLanguage('es');
-  useAppStore.setState((s) => ({ user: { ...s.user, id: 'u1', language: 'es' } }));
+  useAppStore.setState((s) => ({ user: { ...s.user, id: 'u1', language: 'es' }, activeTrackId: null }));
   dashboard.mockResolvedValue({
     level: 1, total_xp: 0, current_streak: 0, max_streak: 0, streak_freeze_available: 0,
     last_active: null, reviews_due: 0, total_sessions: 3, tracks: [],
   });
   decaying.mockReturnValue(new Promise(() => {}));
+  curriculum.mockReturnValue(new Promise(() => {}));
   skills.mockResolvedValue([]);
 });
 afterEach(() => {
@@ -102,10 +98,18 @@ describe('Hoy — momentos (46.3b)', () => {
     expect(emit).not.toHaveBeenCalled();
   });
 
-  it('skill que sube de banda: su nodo lo marca', async () => {
-    localStorage.setItem('whetzy_fx_bands_u1', JSON.stringify({ a: 'developing' }));
+  it('módulo que sube de banda: su fila lo marca (hasta el 2026-10-26, el nodo de la skill)', async () => {
+    localStorage.setItem('whetzy_fx_bands_u1', JSON.stringify({ mod01: 'developing' }));
     missions.mockResolvedValue([]);
-    skills.mockResolvedValue([skill({ skill_id: 'a', attempts: 12, correct_count: 11, p_known: 0.97 })]);
+    curriculum.mockResolvedValue({
+      track_id: 'track01', name_es: 'Python', name_en: 'Python', icon: '🐍', color: '#000', mastery_threshold: 0.7,
+      modules: [{
+        id: 'mod01', name_es: 'Bucles', name_en: 'Loops', order: 1, description_es: '', description_en: '',
+        min_mastery_to_unlock: 0.7, level: 1, average_mastery: 0.9, status: 'available', prerequisite_id: null, prerequisite_met: true,
+        skills: [{ skill_id: 'a', name_es: 'For', name_en: 'For', order: 1, p_known: 0.97, mastered: true, attempts: 12, correct_count: 11, lesson_seen: true }],
+      }],
+    });
+    useAppStore.setState({ activeTrackId: 'track01' });
     render(<HomeScreen />);
     await waitFor(() => expect(document.querySelector('[data-band-up]')).not.toBeNull());
   });

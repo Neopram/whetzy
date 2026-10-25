@@ -1,7 +1,7 @@
 /**
  * 47.3 (ADR-72): Hoy en el lenguaje «estilo Duo». La banda trae su barra de
- * recuentos (sin porcentajes, ADR-60); una skill que subió de banda desde la
- * última visita suena una vez (`unlock`); las misiones salen por `MissionList`
+ * recuentos (sin porcentajes, ADR-60); un módulo o dominio que subió de banda
+ * desde la última visita suena una vez (`unlock`; por skill hasta el 2026-10-26); las misiones salen por `MissionList`
  * y la racha enseña sus hitos.
  */
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
@@ -16,7 +16,7 @@ vi.mock('../services/api', async (importOriginal) => {
   const actual = await importOriginal<typeof import('../services/api')>();
   return {
     ...actual,
-    progress: { ...actual.progress, dashboard: vi.fn(), decaying: vi.fn(), skills: vi.fn() },
+    progress: { ...actual.progress, dashboard: vi.fn(), decaying: vi.fn(), skills: vi.fn(), curriculum: vi.fn() },
     gamification: { ...actual.gamification, missions: vi.fn() },
     economy: { ...actual.economy, prices: vi.fn(), streakFreeze: vi.fn() },
   };
@@ -25,6 +25,7 @@ vi.mock('../services/api', async (importOriginal) => {
 const dashboard = progressApi.dashboard as unknown as ReturnType<typeof vi.fn>;
 const decaying = progressApi.decaying as unknown as ReturnType<typeof vi.fn>;
 const skills = progressApi.skills as unknown as ReturnType<typeof vi.fn>;
+const curriculum = progressApi.curriculum as unknown as ReturnType<typeof vi.fn>;
 const missions = gamification.missions as unknown as ReturnType<typeof vi.fn>;
 const prices = economy.prices as unknown as ReturnType<typeof vi.fn>;
 const streakFreeze = economy.streakFreeze as unknown as ReturnType<typeof vi.fn>;
@@ -39,7 +40,8 @@ const skill = (over: Partial<SkillMasteryDetail>): SkillMasteryDetail => ({
 beforeEach(async () => {
   localStorage.clear();
   await i18n.changeLanguage('es');
-  useAppStore.setState((s) => ({ user: { ...s.user, id: 'u1', language: 'es' } }));
+  useAppStore.setState((s) => ({ user: { ...s.user, id: 'u1', language: 'es' }, activeTrackId: null }));
+  curriculum.mockReturnValue(new Promise(() => {}));
   dashboard.mockResolvedValue({
     level: 1, total_xp: 0, current_streak: 5, max_streak: 5, streak_freeze_available: 0,
     last_active: null, reviews_due: 0, total_sessions: 3, tracks: [],
@@ -74,10 +76,18 @@ describe('Hoy — estilo Duo (47.3)', () => {
     expect(screen.queryByRole('img', { name: /Fuerte/ })).toBeNull();
   });
 
-  it('una skill que subió de banda suena «unlock» una vez', async () => {
+  it('un módulo que subió de banda suena «unlock» una vez', async () => {
     const emit = vi.spyOn(fx, 'emit');
-    localStorage.setItem('whetzy_fx_bands_u1', JSON.stringify({ a: 'developing' }));
-    skills.mockResolvedValue([skill({ skill_id: 'a', attempts: 12, correct_count: 11, p_known: 0.97 })]);
+    localStorage.setItem('whetzy_fx_bands_u1', JSON.stringify({ mod01: 'developing' }));
+    curriculum.mockResolvedValue({
+      track_id: 'track01', name_es: 'Python', name_en: 'Python', icon: '🐍', color: '#000', mastery_threshold: 0.7,
+      modules: [{
+        id: 'mod01', name_es: 'Bucles', name_en: 'Loops', order: 1, description_es: '', description_en: '',
+        min_mastery_to_unlock: 0.7, level: 1, average_mastery: 0.9, status: 'available', prerequisite_id: null, prerequisite_met: true,
+        skills: [{ skill_id: 'a', name_es: 'For', name_en: 'For', order: 1, p_known: 0.97, mastered: true, attempts: 12, correct_count: 11, lesson_seen: true }],
+      }],
+    });
+    useAppStore.setState({ activeTrackId: 'track01' });
     render(<HomeScreen />);
     await waitFor(() => expect(emit).toHaveBeenCalledWith({ type: 'unlock' }));
     expect(emit.mock.calls.filter(([e]) => e.type === 'unlock')).toHaveLength(1);

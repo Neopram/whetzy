@@ -2,8 +2,9 @@
  * 46.12 (docs/PLAN_UI_AVANZADA.md §7.3): Hoy cuenta lo que cambió desde la
  * última foto. El «n/m» de misiones y las skills dominadas de cada ruta cuentan
  * desde su valor anterior, el icono de la ruta que subió hace un toque, y la
- * etiqueta de banda de un nodo que subió entra con AnimatePresence. Sin foto
- * previa nada cuenta ni late.
+ * fila del módulo (o dominio) que subió de banda late una vez (hasta el
+ * 2026-10-26, la etiqueta del nodo del territorio). Sin foto previa nada cuenta
+ * ni late.
  */
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { cleanup, render, screen, waitFor } from '@testing-library/react';
@@ -11,7 +12,7 @@ import i18n from '../i18n';
 import { HomeScreen } from '../pages/HomeScreen';
 import { trackMoments } from '../lib/homeMoments';
 import { useAppStore } from '../stores/useAppStore';
-import { progress as progressApi, gamification, type SkillMasteryDetail } from '../services/api';
+import { progress as progressApi, gamification } from '../services/api';
 
 let reduce = false;
 vi.mock('framer-motion', async (importOriginal) => {
@@ -22,7 +23,7 @@ vi.mock('../services/api', async (importOriginal) => {
   const actual = await importOriginal<typeof import('../services/api')>();
   return {
     ...actual,
-    progress: { ...actual.progress, dashboard: vi.fn(), decaying: vi.fn(), skills: vi.fn() },
+    progress: { ...actual.progress, dashboard: vi.fn(), decaying: vi.fn(), skills: vi.fn(), curriculum: vi.fn() },
     gamification: { ...actual.gamification, missions: vi.fn() },
   };
 });
@@ -30,14 +31,9 @@ vi.mock('../services/api', async (importOriginal) => {
 const dashboard = progressApi.dashboard as unknown as ReturnType<typeof vi.fn>;
 const decaying = progressApi.decaying as unknown as ReturnType<typeof vi.fn>;
 const skills = progressApi.skills as unknown as ReturnType<typeof vi.fn>;
+const curriculum = progressApi.curriculum as unknown as ReturnType<typeof vi.fn>;
 const missions = gamification.missions as unknown as ReturnType<typeof vi.fn>;
 
-const skill = (over: Partial<SkillMasteryDetail>): SkillMasteryDetail => ({
-  skill_id: 'sk1', name_es: 'Bucles', name_en: 'Loops', module_id: 'mod01',
-  p_known: 0.5, elo_rating: 1500, attempts: 0, correct_count: 0,
-  accuracy: 0, mastered: false, fsrs_due: null,
-  ...over,
-});
 const mission = (id: string, completed: boolean) => ({
   mission: { id, type: 'questions_answered', target_value: 3, xp_reward: 20, name_es: `Misión ${id}`, name_en: `Mission ${id}` },
   progress: completed ? 3 : 1, completed,
@@ -48,7 +44,8 @@ beforeEach(async () => {
   reduce = false;
   localStorage.clear();
   await i18n.changeLanguage('es');
-  useAppStore.setState((s) => ({ user: { ...s.user, id: 'u1', language: 'es' } }));
+  useAppStore.setState((s) => ({ user: { ...s.user, id: 'u1', language: 'es' }, activeTrackId: null }));
+  curriculum.mockReturnValue(new Promise(() => {}));
   dashboard.mockResolvedValue({
     level: 1, total_xp: 0, current_streak: 0, max_streak: 0, streak_freeze_available: 0,
     last_active: null, reviews_due: 0, total_sessions: 3,
@@ -108,11 +105,20 @@ describe('Hoy — contadores (46.12)', () => {
     expect(screen.getByTestId('track-icon-track01')).not.toHaveAttribute('data-fx');
   });
 
-  it('banda que sube: la etiqueta nueva entra animada', async () => {
-    localStorage.setItem('whetzy_fx_bands_u1', JSON.stringify({ a: 'developing' }));
-    skills.mockResolvedValue([skill({ skill_id: 'a', attempts: 12, correct_count: 11, p_known: 0.97 })]);
+  it('módulo que sube de banda: su fila late una vez con la banda nueva', async () => {
+    localStorage.setItem('whetzy_fx_bands_u1', JSON.stringify({ mod01: 'developing' }));
+    curriculum.mockResolvedValue({
+      track_id: 'track01', name_es: 'Python', name_en: 'Python', icon: '🐍', color: '#000', mastery_threshold: 0.7,
+      modules: [{
+        id: 'mod01', name_es: 'Bucles', name_en: 'Loops', order: 1, description_es: '', description_en: '',
+        min_mastery_to_unlock: 0.7, level: 1, average_mastery: 0.9, status: 'available', prerequisite_id: null, prerequisite_met: true,
+        skills: [{ skill_id: 'a', name_es: 'For', name_en: 'For', order: 1, p_known: 0.97, mastered: true, attempts: 12, correct_count: 11, lesson_seen: true }],
+      }],
+    });
+    useAppStore.setState({ activeTrackId: 'track01' });
     render(<HomeScreen />);
-    await waitFor(() => expect(document.querySelector('[data-band-enter]')).not.toBeNull());
-    expect(document.querySelector('[data-band-enter]')).toHaveTextContent('Fuerte');
+    await waitFor(() => expect(document.querySelector('[data-band-up]')).not.toBeNull());
+    expect(document.querySelector('[data-band-up]')).toHaveTextContent('Fuerte');
+    expect(document.querySelector('[data-band-up]')).toHaveAttribute('data-fx', 'pulse');
   });
 });

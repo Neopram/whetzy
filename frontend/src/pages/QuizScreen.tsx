@@ -73,6 +73,8 @@ export function QuizScreen() {
   const mode = useAppStore((s) => s.quiz.mode);
   const trackId = useAppStore((s) => s.quiz.trackId);
   const skillId = useAppStore((s) => s.quiz.skillId);
+  const moduleId = useAppStore((s) => s.quiz.moduleId);
+  const domainId = useAppStore((s) => s.quiz.domainId);
   const language = useAppStore((s) => s.user.language);
   const setScreen = useAppStore((s) => s.setScreen);
   const resetQuiz = useAppStore((s) => s.resetQuiz);
@@ -152,7 +154,7 @@ export function QuizScreen() {
       .then((list) => { if (!cancelled) setSkillsBefore(new Map(list.map((s) => [s.skill_id, s]))); })
       .catch(() => { /* sin «antes», el resumen enseña solo el «después» */ });
     quizApi
-      .start(mode, trackId ?? undefined, skillId ?? undefined)
+      .start(mode, trackId ?? undefined, skillId ?? undefined, { moduleId: moduleId ?? undefined, domainId: domainId ?? undefined })
       .then((res) => {
         if (cancelled) return;
         setSessionId(res.session_id);
@@ -185,7 +187,7 @@ export function QuizScreen() {
         setLoading(false);
       });
     return () => { cancelled = true; };
-  }, [mode, trackId, skillId, t]);
+  }, [mode, trackId, skillId, moduleId, domainId, t]);
 
   // ── Reset exec state when question changes ─────────────────────────────
   useEffect(() => {

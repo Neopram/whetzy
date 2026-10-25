@@ -303,6 +303,9 @@ async def _candidate_skill_ids(
     mode: str,
     track_id: str | None,
     skill_id: str | None,
+    *,
+    module_id: str | None = None,
+    domain_id: str | None = None,
 ) -> tuple[list[str], str]:
     if skill_id:
         if mode in _LESSON_GATED_MODES and not await lesson_gate.practice_unlocked_skill_ids(
@@ -380,6 +383,19 @@ async def _candidate_skill_ids(
             unlock_p_known_by_skill,
         ):
             unlocked_skill_ids.extend(s.id for s in module.skills)
+
+    # Hoy por dominios (2026-10-26): la fila de un módulo o de un dominio del
+    # examen practica solo sus skills. Se filtra DESPUÉS del desbloqueo, que
+    # necesita el módulo anterior del mismo track en `modules`.
+    if module_id is not None or domain_id is not None:
+        allowed = {
+            s.id
+            for m in modules
+            for s in m.skills
+            if (module_id is None or m.id == module_id)
+            and (domain_id is None or s.domain_id == domain_id)
+        }
+        unlocked_skill_ids = [sid for sid in unlocked_skill_ids if sid in allowed]
 
     if not unlocked_skill_ids:
         return [], "no_skills"
@@ -585,7 +601,10 @@ async def start_session(
         question_public = await _to_question_public(question)
         reason = SelectionReason(pool="forced")
     else:
-        candidate_skill_ids, pool = await _candidate_skill_ids(db, user, req.mode, req.track_id, req.skill_id)
+        candidate_skill_ids, pool = await _candidate_skill_ids(
+            db, user, req.mode, req.track_id, req.skill_id,
+            module_id=req.module_id, domain_id=req.domain_id,
+        )
         # 32.4: el frontend necesita distinguir "sin preguntas por lo que sea"
         # de "faltó abrir la lección" para poder mandar a la lección en vez de
         # a un error genérico; sin esto `pool` se perdía en cuanto no había

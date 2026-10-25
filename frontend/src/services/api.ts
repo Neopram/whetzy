@@ -615,10 +615,19 @@ export interface AnswerEvidence {
 }
 
 export const quiz = {
-  async start(mode: string, trackId?: string, skillId?: string) {
+  /** Hoy por dominios (2026-10-26): `moduleId` o `domainId` acotan el quiz a un
+   *  módulo o a un dominio del examen. Como mucho uno de los tres alcances
+   *  (skill, módulo, dominio): el backend responde 422 con dos a la vez. */
+  async start(mode: string, trackId?: string, skillId?: string, scope: { moduleId?: string; domainId?: string } = {}) {
     return request<QuizStartResponse>('/quiz/start', {
       method: 'POST',
-      body: JSON.stringify({ mode, track_id: trackId ?? null, skill_id: skillId ?? null }),
+      body: JSON.stringify({
+        mode,
+        track_id: trackId ?? null,
+        skill_id: skillId ?? null,
+        module_id: scope.moduleId ?? null,
+        domain_id: scope.domainId ?? null,
+      }),
     });
   },
 
