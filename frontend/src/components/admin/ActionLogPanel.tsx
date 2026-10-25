@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ApiError, adminUsers, type AdminLogItem } from '../../services/api';
-import { Button } from '../common/Button';
+import { Pager } from './Pager';
 import { Loading } from '../common/Loading';
 import styles from './UsersPanel.module.css';
 import { useAdminForbidden } from './forbidden';
@@ -21,12 +21,13 @@ export function ActionLogPanel() {
   const [items, setItems] = useState<AdminLogItem[] | null>(null);
   const [page, setPage] = useState(1);
   const [total, setTotal] = useState(0);
+  const [pageSize, setPageSize] = useState(20);
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
     let cancelled = false;
     adminUsers.log(page).then(
-      (p) => { if (!cancelled) { setItems(p.items); setTotal(p.total); } },
+      (p) => { if (!cancelled) { setItems(p.items); setTotal(p.total); setPageSize(p.page_size); } },
       (err) => {
         if (cancelled) return;
         forbid(err);
@@ -40,7 +41,6 @@ export function ActionLogPanel() {
   if (!items) return <Loading label={t('admin.users.loading')} shape="list" />;
   if (items.length === 0) return <p className={styles.hint}>{t('admin.log.empty')}</p>;
 
-  const pages = Math.max(1, Math.ceil(total / 20));
   return (
     <div className={styles.panel}>
       <ul className={styles.list} aria-label={t('admin.log.title')}>
@@ -53,13 +53,7 @@ export function ActionLogPanel() {
           </li>
         ))}
       </ul>
-      {pages > 1 && (
-        <div className={styles.actions}>
-          <Button type="button" variant="ghost" size="sm" disabled={page <= 1} onClick={() => setPage(page - 1)}>{t('admin.log.prev')}</Button>
-          <span className={styles.muted}>{t('admin.log.page', { page, pages })}</span>
-          <Button type="button" variant="ghost" size="sm" disabled={page >= pages} onClick={() => setPage(page + 1)}>{t('admin.log.next')}</Button>
-        </div>
-      )}
+      <Pager page={page} total={total} pageSize={pageSize} onPage={setPage} />
     </div>
   );
 }

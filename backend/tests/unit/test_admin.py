@@ -175,6 +175,117 @@ async def test_admin_economy_referrals(client: AsyncClient, owner: User) -> None
     assert "limit" in data
 
 
+async def _seed_referrals(db_session, statuses: list[str], language: str = "es") -> list[str]:
+    """Un referido por estado, el primero el más antiguo. Devuelve sus ids."""
+    from app.models.economy import Referral
+
+    now = datetime.now(UTC)
+    referrer = User(
+        id=uuid.uuid4(),
+        email=f"ref-{uuid.uuid4().hex[:8]}@whetzy.test",
+        username=f"ref{uuid.uuid4().hex[:6]}",
+        hashed_password="x",
+        display_name="Referente",
+        language=language,
+    )
+    db_session.add(referrer)
+    ids: list[str] = []
+    for i, st in enumerate(statuses):
+        referred = User(
+            id=uuid.uuid4(),
+            email=f"new-{uuid.uuid4().hex[:8]}@whetzy.test",
+            username=f"new{uuid.uuid4().hex[:6]}",
+            hashed_password="x",
+            display_name="Referido",
+            language=language,
+        )
+        db_session.add(referred)
+        r = Referral(
+            referrer_id=referrer.id,
+            referred_id=referred.id,
+            status=st,
+            created_at=now - timedelta(minutes=len(statuses) - i),
+        )
+        db_session.add(r)
+        await db_session.flush()
+        ids.append(str(r.id))
+    await db_session.commit()
+    return ids
+
+
+@pytest.mark.asyncio
+async def test_admin_referrals_old_credited_one_is_reachable(
+    client: AsyncClient, owner: User, db_session
+) -> None:
+    """44.3 (verificador de 47.9): el panel pedía los 100 últimos de cualquier estado
+    y filtraba en el cliente, así que un abonado con 100 pendientes más nuevos no
+    salía nunca y el dueño no podía hacerle clawback."""
+    [old, *_] = await _seed_referrals(db_session, ["credited"] + ["pending"] * 100)
+    h = {"Authorization": f"Bearer {owner.token}"}
+
+    before = (await client.get("/api/v1/admin/economy/referrals?status=all&limit=100", headers=h)).json()
+    assert old not in [r["id"] for r in before["referrals"]]
+
+    res = await client.get(
+        "/api/v1/admin/economy/referrals?status=activated,credited&limit=20&offset=0", headers=h
+    )
+    assert res.status_code == status.HTTP_200_OK
+    body = res.json()
+    assert [r["id"] for r in body["referrals"]] == [old]
+    assert body["total"] == 1
+
+
+@pytest.mark.asyncio
+async def test_admin_referrals_several_statuses_total_and_offset(
+    client: AsyncClient, owner: User, db_session
+) -> None:
+    ids = await _seed_referrals(
+        db_session, ["activated", "pending", "credited", "clawed_back", "credited", "rejected", "activated"]
+    )
+    wanted = {ids[0], ids[2], ids[4], ids[6]}
+    h = {"Authorization": f"Bearer {owner.token}"}
+    url = "/api/v1/admin/economy/referrals?status=activated,credited&limit=3"
+
+    first = (await client.get(f"{url}&offset=0", headers=h)).json()
+    second = (await client.get(f"{url}&offset=3", headers=h)).json()
+    assert {r["status"] for r in first["referrals"] + second["referrals"]} == {"activated", "credited"}
+    assert (len(first["referrals"]), len(second["referrals"])) == (3, 1)
+    assert {r["id"] for r in first["referrals"] + second["referrals"]} == wanted
+    # El total es el del filtro, no el de la página.
+    assert first["total"] == second["total"] == 4
+
+    one = (await client.get("/api/v1/admin/economy/referrals?status=clawed_back", headers=h)).json()
+    assert ([r["id"] for r in one["referrals"]], one["total"]) == ([ids[3]], 1)
+    every = (await client.get("/api/v1/admin/economy/referrals?status=all", headers=h)).json()
+    assert every["total"] == 7
+
+
+@pytest.mark.asyncio
+async def test_admin_referrals_total_respects_segment(
+    client: AsyncClient, owner: User, db_session
+) -> None:
+    await _seed_referrals(db_session, ["credited", "activated"], language="es")
+    await _seed_referrals(db_session, ["credited"], language="en")
+    h = {"Authorization": f"Bearer {owner.token}"}
+    url = "/api/v1/admin/economy/referrals?status=activated,credited"
+    es = (await client.get(f"{url}&segment=es", headers=h)).json()
+    en = (await client.get(f"{url}&segment=en", headers=h)).json()
+    assert (len(es["referrals"]), es["total"]) == (2, 2)
+    assert (len(en["referrals"]), en["total"]) == (1, 1)
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("bad", ["activated,bogus", "all,credited", "", "credited,", ",credited"])
+async def test_admin_referrals_rejects_bad_status_lists(
+    client: AsyncClient, owner: User, bad: str
+) -> None:
+    res = await client.get(
+        f"/api/v1/admin/economy/referrals?status={bad}",
+        headers={"Authorization": f"Bearer {owner.token}"},
+    )
+    assert res.status_code == status.HTTP_422_UNPROCESSABLE_CONTENT, bad
+
+
 @pytest.mark.asyncio
 async def test_admin_economy_k_factor(client: AsyncClient, owner: User) -> None:
     response = await client.get(

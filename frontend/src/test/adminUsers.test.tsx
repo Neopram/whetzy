@@ -49,7 +49,7 @@ async function buscarYAbrir() {
   fireEvent.change(screen.getByLabelText('Buscar por email, usuario o id'), { target: { value: 'fede' } });
   fireEvent.click(screen.getByRole('button', { name: 'Buscar' }));
   expect(await screen.findByText('fe***@gmail.com')).toBeInTheDocument();
-  expect(api.search).toHaveBeenCalledWith('fede');
+  expect(api.search).toHaveBeenCalledWith('fede', 1);
   fireEvent.click(screen.getByRole('button', { name: /anabanana/ }));
   expect(await screen.findByRole('heading', { name: 'Ficha de anabanana' })).toBeInTheDocument();
 }
@@ -90,6 +90,37 @@ describe('Admin → Usuarios (44.3)', () => {
     await waitFor(() => expect(api.act).toHaveBeenCalledWith('u1', 'suspend', { reason: 'abuso' }));
   });
 
+  it('pagina los resultados de la búsqueda que se hizo, no la del cuadro', async () => {
+    // 44.3: el backend devuelve 20 por página y el panel decía «45 resultados» sin
+    // forma de ver más allá de los 20 primeros.
+    const item = (n: number) => ({ id: `u${n}`, username: `user${n}`, email_masked: `u${n}***@x.com`, created_at: '2026-10-01T10:00:00Z', status: 'active' });
+    api.search.mockResolvedValue({ items: [item(1)], page: 1, page_size: 20, total: 45 });
+    render(<UsersPanel />);
+    fireEvent.change(screen.getByLabelText('Buscar por email, usuario o id'), { target: { value: 'fede' } });
+    fireEvent.click(screen.getByRole('button', { name: 'Buscar' }));
+    expect(await screen.findByText('Página 1 de 3')).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Anterior' })).toBeDisabled();
+
+    // Cambiar el cuadro sin buscar no cambia qué se pagina.
+    fireEvent.change(screen.getByLabelText('Buscar por email, usuario o id'), { target: { value: 'otra' } });
+    api.search.mockResolvedValue({ items: [item(21)], page: 2, page_size: 20, total: 45 });
+    fireEvent.click(screen.getByRole('button', { name: 'Siguiente' }));
+    expect(await screen.findByText('u21***@x.com')).toBeInTheDocument();
+    expect(api.search).toHaveBeenLastCalledWith('fede', 2);
+    expect(screen.getByText('Página 2 de 3')).toBeInTheDocument();
+
+    // Una búsqueda nueva vuelve a la página 1.
+    api.search.mockResolvedValue({ items: [item(1)], page: 1, page_size: 20, total: 45 });
+    fireEvent.click(screen.getByRole('button', { name: 'Buscar' }));
+    expect(await screen.findByText('Página 1 de 3')).toBeInTheDocument();
+    expect(api.search).toHaveBeenLastCalledWith('otra', 1);
+  });
+
+  it('con una sola página no hay controles', async () => {
+    await buscarYAbrir();
+    expect(screen.queryByRole('button', { name: 'Siguiente' })).toBeNull();
+  });
+
   it('sin 2FA explica qué hacer', async () => {
     api.search.mockRejectedValue(new ApiError('2fa_required', 403, '2fa_required'));
     render(<UsersPanel />);
@@ -112,6 +143,17 @@ describe('Admin → Registro (44.3)', () => {
     expect(await screen.findByText('Regaló un plan')).toBeInTheDocument();
     expect(screen.getByText('dueno → anabanana')).toBeInTheDocument();
     expect(screen.getByText('probador')).toBeInTheDocument();
+  });
+
+  it('pagina el registro', async () => {
+    api.log.mockResolvedValue({ items: [{
+      id: 1, created_at: '2026-10-20T04:00:00Z', action: 'view', reason: null, data: {},
+      actor_username: 'dueno', target_user_id: 'u1', target_username: 'anabanana',
+    }], page: 1, page_size: 20, total: 41 });
+    render(<ActionLogPanel />);
+    expect(await screen.findByText('Página 1 de 3')).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: 'Siguiente' }));
+    await waitFor(() => expect(api.log).toHaveBeenLastCalledWith(2));
   });
 
   it('EN: los textos en inglés', async () => {
