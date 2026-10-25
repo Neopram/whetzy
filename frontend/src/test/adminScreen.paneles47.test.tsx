@@ -143,6 +143,25 @@ describe('Panel del dueño (47.9)', () => {
     expect(view.lastElementChild).toHaveTextContent('—');
   });
 
+  it('Operación: los errores no tienen fuente en la base y dicen «sin dato», sin verde (ronda 6)', async () => {
+    render(<AdminScreen />);
+    await screen.findAllByTestId(/^kpi-/);
+    openTab('ops');
+    const tile = (await screen.findByText(i18n.t('producto:adminPanel.ops.errors', { window: '24h' }))).parentElement!;
+    expect(tile).toHaveTextContent('sin dato');
+    expect(tile).not.toHaveAttribute('data-tone');
+  });
+
+  it('al cambiar el periodo no se quedan las cifras del anterior mientras carga (ronda 6)', async () => {
+    render(<AdminScreen />);
+    await screen.findAllByTestId(/^kpi-/);
+    openTab('growth');
+    await screen.findByText(i18n.t('producto:adminPanel.growth.p50'));
+    vi.stubGlobal('fetch', vi.fn(() => new Promise(() => {})));
+    fireEvent.click(screen.getByRole('button', { name: i18n.t('producto:adminPanel.filters.days', { count: 7 }) }));
+    expect(screen.queryByText(i18n.t('producto:adminPanel.growth.p50'))).toBeNull();
+  });
+
   it('ninguna pestaña enseña undefined, NaN ni «Invalid Date» (Usuarios con la ficha abierta y Registro incluidos)', async () => {
     render(<AdminScreen />);
     await screen.findAllByTestId(/^kpi-/);

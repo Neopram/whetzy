@@ -297,6 +297,7 @@ async def test_no_invented_values_where_there_is_no_data(client, owner2fa, monke
     h = {"Authorization": f"Bearer {owner2fa.token}"}
     errors = (await client.get("/api/v1/admin/ops/errors?window=24h", headers=h)).json()
     assert errors["error_rate"] is None
+    assert errors["error_count"] is None  # sin fuente en la base (ronda 6)
     deploy = (await client.get("/api/v1/admin/ops/deploy-info", headers=h)).json()
     assert deploy["app_start_time"] is None and deploy["railway_deployment_id"] is None
     eng = (

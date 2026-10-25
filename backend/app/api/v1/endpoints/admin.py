@@ -357,19 +357,13 @@ async def get_ops_errors(
     window: str = Query(default="1h", pattern="^(1h|24h)$"),
     db: AsyncSession = Depends(get_db),
 ) -> dict[str, Any]:
-    hours = 1 if window == "1h" else 24
-    threshold = datetime.now(UTC) - timedelta(hours=hours)
-    
-    error_count = await db.execute(
-        select(func.count(AuditLog.id)).where(
-            AuditLog.action.like("%error%"),
-            AuditLog.timestamp >= threshold,
-        )
-    )
-    
+    # 47.9 (verificador §7, ronda 6): contaba filas de AuditLog con «error» en
+    # la acción, y ninguna acción de auditoría lo lleva (core/security.py):
+    # salía 0 siempre, en verde. Los errores viven en Sentry, no en la base, así
+    # que aquí no hay recuento que dar.
     return {
         "window": window,
-        "error_count": error_count.scalar() or 0,
+        "error_count": None,
         # 47.9: era la cadena fija «low». No hay recuento de peticiones con el que
         # dividir, así que no hay tasa que dar.
         "error_rate": None,

@@ -88,7 +88,9 @@ export function AdminScreen() {
         </div>
       )}
 
-      <div className={styles.content} role="tabpanel">
+      {/* La clave remonta la pestaña al cambiar filtro: sin ella, useApi dejaba
+          las cifras del filtro anterior en pantalla mientras cargaban las nuevas. */}
+      <div className={styles.content} role="tabpanel" key={`${tab}-${range}-${segment}`}>
         {tab === 'summary' && <SummaryTab {...props} />}
         {tab === 'growth' && <GrowthTab {...props} />}
         {tab === 'revenue' && <RevenueTab {...props} />}
@@ -424,7 +426,7 @@ function OpsTab({ range, guard }: TabProps) {
         <Grid>
           <Stat label={t('admin.metrics.status')} value={label('health', health.status)} tone={ok ? 'good' : 'bad'} />
           <Stat label={t('admin.metrics.database')} value={label('db', health.database)} />
-          <Stat label={t('producto:adminPanel.ops.errors', { window: errors.window })} value={num(errors.error_count)} tone={errors.error_count > 0 ? 'warn' : 'good'} />
+          <Stat label={t('producto:adminPanel.ops.errors', { window: errors.window })} value={num(errors.error_count)} tone={errors.error_count === null ? undefined : errors.error_count > 0 ? 'warn' : 'good'} />
         </Grid>
       </Section>
       <Section title={t('producto:adminPanel.ops.tables')}>

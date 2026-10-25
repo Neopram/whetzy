@@ -1909,14 +1909,14 @@ export interface AdminGaps { total_skills: number; coverage: Record<string, { na
 export interface AdminReportsSummary { total_reports: number; by_reason: Record<string, number>; most_reported: { question_id: string; reports: number }[] }
 export interface AdminRecentReports { reports: { id: string; question_id: string; reason: string; notes: string | null; created_at: string | null }[] }
 export interface AdminHealth { status: string; database: string; timestamp: string }
-export interface AdminErrors { window: string; error_count: number }
+export interface AdminErrors { window: string; error_count: number | null }
 export interface AdminDatabase { tables: { users: number; study_sessions: number; responses: number } }
 export interface AdminTutorUsage {
   per_user: { user_id: string; email: string; tier: string | null; total_explanations: number; active_days: number }[];
   per_day: { day: string; total: number; users: number }[];
 }
 export interface AdminDeployInfo { alembic_head: string | null; app_version: string | null; railway_deployment_id: string | null; app_start_time: string | null }
-export interface AdminAuthEvents { events: { id: string; user_id: string | null; action: string; result: string; ip: string | null; timestamp: string | null }[] }
+export interface AdminAuthEvents { events: { id: string; user_id: string | null; action: string; result: string; ip: string | null; timestamp: string }[] }
 export interface AdminLockouts { lockouts: { email: string; failed_attempts: number }[] }
 export interface AdminExports { exports: { id: string; user_id: string; status: string; export_url: string | null; created_at: string | null }[] }
 export interface AdminDeletions { deletions: { id: string; user_id: string; status: string; created_at: string | null; completed_at: string | null }[] }
