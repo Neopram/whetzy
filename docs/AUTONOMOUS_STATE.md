@@ -50,7 +50,7 @@
 | 38 | Negocio medible — KPIs, pilotos B2B, instructores, afiliados | 6/6 | 100 % | — |
 | 37 | Catálogo uniforme 32 × 10, simulacros reservados y prioridad por dema… | 7/23 | 30 % | 37.1, 37.4, 37.5, 37.6, 37.7, 37.8 +10 |
 | 35 | Lo que el mercado enseña: competencia verificada → producto | 4/5 | 80 % | 35.6 |
-| 34 | Una sola interfaz: todas las pantallas al lenguaje visual de la landi… | 8/11 | 73 % | 34.4, 34.7, 34.9 |
+| 34 | Una sola interfaz: todas las pantallas al lenguaje visual de la landi… | 9/11 | 82 % | 34.4, 34.9 |
 | 33 | Operación medible — SLO, restauración y offline idempotente | 1/1 | 100 % | — |
 | 32 | Motor demostrable — calibración y evidencia de aprendizaje | 2/3 | 67 % | 32.2 |
 | 31 | Fuente única de cifras, staging y migraciones con datos | 3/7 | 50 % | 31.1, 31.5, 31.6, 31.8 |
@@ -386,9 +386,9 @@ uno. Sin H.11 y H.SEED, nada de esta serie existe para un usuario.
 | 34.4 | **1** | **Primer uso**: Auth (login, registro, OAuth, olvido/reset), Onboarding,… | **PARCIAL** | 2026-10-16: Auth y olvido/reset con `Button` (#214, #216); «atrás» y `replace` en la entrada (#215). Falta `ttfq-prod.spec.ts` contra producción (dueño) → §T |
 | 34.5 | **1** | Aprendizaje: Home, Tracks, Lesson y Quiz (con Monaco, WhyB… | **DONE** | → §T |
 | 34.6 | **2** | **Progreso y social**: Profile, Stats, League, Duel, Readiness, MockExam,… | **DONE** | 2026-10-25 verificador (2.ª vuelta) en `5fc199b`: vitest 1368/1368, guarda `examenes.cifrasReales` muerde, 30·40 y 50·75·70 de la fuente. 1.ª: cifras por defecto del store. Límites: Liga con cuentas e2e; Certificado y Perfil público solo «no existe» → §T |
-| 34.7 | **2** | **Resto**: Admin, Instructor, Marketplace, Legal, Evidence, DeleteAccount | **PARCIAL** | 2026-10-25 verificador: REFUTADA (la cifra del Marketplace sale de la API, no de `lib/catalog.ts`; «tracks» en ES). Arreglo `6136cf5`; falta la 2.ª vuelta → §T |
+| 34.7 | **2** | **Resto**: Admin, Instructor, Marketplace, Legal, Evidence, DeleteAccount | **DONE** | 2026-10-25 verificador (2.ª vuelta) en `21fce53`: admin.spec 3/3, owner-only 3/3, i18n 1407=1407, 35 rutas · 12.037 = base, guarda `marketplace.resumen` muerde. 1.ª: procedencia de la cifra (`6136cf5`) → §T |
 | 34.8 | **2** | Regresión visual: Playwright con capturas por ruta (ES/EN × móvil/… | **DONE** | 2026-10-24 verificador (2.ª vuelta): `e2e/axe-rutas.spec.ts` 50 casos, ES/EN × oscuro/claro; huecos: `/admin` del dueño, Quiz solo es/oscuro. Visual: 20/64 baselines no casan aquí, igual en la base → §T |
-| 34.9 | **2** | Verificación y re-puntuación: verificador adversario (protocolo §7… | **PARCIAL** | 2026-10-24: verificador sobre 34.2 y 34.8; teardown §15 con capturas fechadas. Resto, al cerrar cada fila → §I |
+| 34.9 | **2** | Verificación y re-puntuación: verificador adversario (protocolo §7… | **PARCIAL** | 2026-10-25: verificadores CONFIRMADOS en 34.2, 34.3, 34.6, 34.7 y 34.8; teardown §15 fechado. Falta el verificador de esta fila; 34.4 es del dueño → §I |
 
 ### 35. Lo que el mercado enseña: competencia verificada → producto (abierta 2026-09-24, a petición del dueño)
 
