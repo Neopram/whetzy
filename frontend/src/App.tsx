@@ -86,6 +86,9 @@ const PlaygroundScreen = lazy(() =>
 const ProjectScreen = lazy(() =>
   import('./pages/ProjectScreen').then((m) => ({ default: m.ProjectScreen }))
 );
+const PracticeScreen = lazy(() =>
+  import('./pages/PracticeScreen').then((m) => ({ default: m.PracticeScreen }))
+);
 // Public, unauthenticated status page — checked before any auth machinery so
 // it stays reachable even when the backend is down.
 const StatusPage = lazy(() => import('./pages/StatusPage'));
@@ -554,6 +557,7 @@ function App() {
       case 'wallet': return <WalletScreen />;
       case 'playground': return <PlaygroundScreen />;
       case 'projects': return <ProjectScreen />;
+      case 'practice': return <PracticeScreen />;
       default: return <HomeScreen />;
     }
   };
@@ -595,7 +599,7 @@ function App() {
 
 const SCREEN_ORDER: Record<string, number> = {
   home: 0, tracks: 1, stats: 2, league: 3, profile: 4, marketplace: 14,
-  quiz: 5, placement: 6, duels: 7, mockexam: 8, lesson: 9, trackexam: 10, readiness: 11, admin: 12, instructor: 13, playground: 15, projects: 16,
+  quiz: 5, placement: 6, duels: 7, mockexam: 8, lesson: 9, trackexam: 10, readiness: 11, admin: 12, instructor: 13, playground: 15, projects: 16, practice: 1.5,
 };
 function screenOrder(s: string) { return SCREEN_ORDER[s] ?? 0; }
 

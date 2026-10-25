@@ -11,7 +11,7 @@ type Screen = ReturnType<typeof useAppStore.getState>['currentScreen'];
 // para que la pestaña siga marcada al entrar en una de ellas — Ranking reúne
 // liga y duelos; Yo, perfil, estadísticas, cartera y paneles.
 const NAV_ITEMS: ReadonlyArray<{
-  id: 'home' | 'tracks' | 'quiz' | 'league' | 'profile';
+  id: 'home' | 'tracks' | 'practice' | 'league' | 'profile';
   labelKey: string;
   group: ReadonlyArray<Screen>;
   icon: ReactElement;
@@ -37,9 +37,9 @@ const NAV_ITEMS: ReadonlyArray<{
     ),
   },
   {
-    id: 'quiz',
+    id: 'practice',
     labelKey: 'nav.practice',
-    group: ['quiz'],
+    group: ['practice', 'quiz'],
     icon: (
       <svg viewBox="0 0 24 24" fill="currentColor" width="24" height="24">
         <path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm0 2a8 8 0 1 1 0 16 8 8 0 0 1 0-16zm0 3a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm0 2a3 3 0 1 1 0 6 3 3 0 0 1 0-6z" />
@@ -72,20 +72,14 @@ export function BottomNav() {
   const { t } = useTranslation('common');
   const currentScreen = useAppStore((s) => s.currentScreen);
   const setScreen = useAppStore((s) => s.setScreen);
-  const startQuiz = useAppStore((s) => s.startQuiz);
   // Se aparta al bajar por la página y vuelve al subir; con el foco dentro
   // (teclado) no se esconde nunca.
   const scrolledAway = useHideOnScroll(currentScreen);
   const [focused, setFocused] = useState(false);
   const hidden = scrolledAway && !focused;
 
-  const handleClick = (id: typeof NAV_ITEMS[number]['id']) => {
-    if (id === 'quiz') {
-      startQuiz('study', 10);
-    } else {
-      setScreen(id);
-    }
-  };
+  // 47.5: Practicar abre su centro de modos; ya no lanza una sesión sin preguntar.
+  const handleClick = (id: typeof NAV_ITEMS[number]['id']) => setScreen(id);
 
   return (
     <nav

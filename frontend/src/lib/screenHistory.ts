@@ -26,6 +26,7 @@ import { isImmersiveScreen } from './immersiveScreens';
 export const SCREEN_PATHS: Partial<Record<Screen, string>> = {
   home: '/',
   tracks: '/tracks',
+  practice: '/practice',
   league: '/ranking',
   profile: '/profile',
   stats: '/stats',

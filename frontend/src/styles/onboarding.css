@@ -63,13 +63,20 @@
   padding: var(--le-space-md) var(--le-space-xl);
   background-color: var(--le-surface-2);
   border: 2px solid var(--le-border);
-  border-radius: var(--le-radius-md);
+  border-radius: var(--le-radius-lg);
   color: var(--le-text);
   font-size: var(--le-fs-base);
   cursor: pointer;
   transition: all var(--le-transition-base);
   min-height: 44px;
   text-align: left;
+  /* 47.5 (ADR-72): relieve como Pressable.module.css (aquí no hay composes). */
+  box-shadow: 0 var(--le-depth) 0 var(--pressable-edge, var(--le-border));
+}
+
+.option:active:not(:disabled) {
+  transform: translateY(calc(var(--le-depth) - var(--le-depth-pressed)));
+  box-shadow: 0 var(--le-depth-pressed) 0 var(--pressable-edge, var(--le-border));
 }
 
 .option:hover:not(:disabled) {
@@ -78,6 +85,7 @@
 }
 
 .option.selected {
+  --pressable-edge: color-mix(in srgb, var(--le-brand) 55%, var(--le-shadow-mix));
   background-color: rgba(28, 176, 246, 0.1);
   border-color: var(--le-brand);
   color: var(--le-brand);

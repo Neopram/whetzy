@@ -65,6 +65,8 @@
 .options { display: grid; gap: var(--le-space-xs); }
 
 .option {
+  /* 47.5 (ADR-72): la opción en relieve; se hunde al pulsarla. */
+  composes: pressable from '../common/Pressable.module.css';
   display: flex;
   align-items: center;
   gap: var(--le-space-sm);
@@ -72,12 +74,14 @@
   min-height: 56px;
   padding: var(--le-space-sm) var(--le-space-md);
   border: 1px solid var(--le-border);
-  border-radius: var(--le-radius-md);
+  border-radius: var(--le-radius-lg);
   background: var(--le-surface);
   color: var(--le-text);
   font-size: var(--le-fs-sm);
   text-align: left;
   overflow-wrap: anywhere;
+  transition: border-color var(--le-transition-base), background var(--le-transition-base),
+              transform var(--le-transition-press), box-shadow var(--le-transition-press);
 }
 
 .option:hover { border-color: var(--le-text-muted); }
@@ -184,3 +188,6 @@
   color: var(--le-text-muted);
   font-size: var(--le-fs-xs);
 }
+
+/* 47.5: el canto en relieve toma el color del estado. */
+.option.optionSelected { --pressable-edge: color-mix(in srgb, var(--le-blue) 55%, var(--le-shadow-mix)); }

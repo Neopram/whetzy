@@ -20,6 +20,7 @@ const PROPIOS: Record<string, Record<string, string>> = {
   },
   'components/tracks/SkillNode.tsx': { node: 'nodo de skill del camino (aria-pressed)' },
   'pages/AdminScreen.tsx': { tab: 'pestaña del panel' },
+  'pages/PracticeScreen.tsx': { mode: 'tarjeta de modo de práctica, en relieve (Pressable)' },
   'pages/AuthScreen.tsx': {
     tab: 'pestaña Entrar/Registrarse (aria-pressed)',
     socialBtn: 'Apple y Google: botones con la guía de marca de cada uno',
