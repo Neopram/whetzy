@@ -101,7 +101,8 @@
       "entries[].amount": "number",
       "summary.expired": "number"
     },
-    "/admin/economy/referrals?status=all&limit=100": {
+    "/admin/economy/referrals?status=activated,credited&limit=20&offset=0": {
+      "total": "number",
       "referrals[].id": "string",
       "referrals[].referrer_id": "string",
       "referrals[].referred_id": "string",

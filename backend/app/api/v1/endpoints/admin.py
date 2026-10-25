@@ -730,25 +730,33 @@ async def get_economy_credits(
     }
 
 
+_REFERRAL_STATUS = "(pending|activated|credited|rejected|clawed_back)"
+
+
 @router.get("/economy/referrals", dependencies=[Depends(require_admin)])
 async def get_economy_referrals(
     # Estados reales de Referral (ADR-35): pending → activated → credited, o
-    # rejected; clawed_back tras un clawback (§3.5).
-    status: str = Query(default="all", pattern="^(all|pending|activated|credited|rejected|clawed_back)$"),
+    # rejected; clawed_back tras un clawback (§3.5). Uno o varios separados por
+    # comas: el clawback pide «activated,credited» al servidor, porque filtrar en
+    # el cliente los 100 últimos de cualquier estado dejaba fuera a los antiguos
+    # (44.3, verificador de 47.9).
+    status: str = Query(default="all", pattern=f"^(all|{_REFERRAL_STATUS}(,{_REFERRAL_STATUS})*)$"),
     segment: str = Query(default="all", pattern="^(all|es|en)$"),
     limit: int = Query(default=50, ge=1, le=500),
     offset: int = Query(default=0, ge=0),
     db: AsyncSession = Depends(get_db),
 ) -> dict[str, Any]:
-    query = select(Referral).order_by(desc(Referral.created_at))
+    base = select(Referral)
     if status != "all":
-        query = query.where(Referral.status == status)
+        base = base.where(Referral.status.in_(status.split(",")))
     if segment != "all":
-        query = query.select_from(Referral).join(User, User.id == Referral.referrer_id).where(User.language == segment)
-    
-    result = await db.execute(query.limit(limit).offset(offset))
+        base = base.join(User, User.id == Referral.referrer_id).where(User.language == segment)
+
+    # El total es el del filtro (con el segmento), no el de la página: el panel pagina con él.
+    total = (await db.execute(select(func.count()).select_from(base.subquery()))).scalar_one()
+    result = await db.execute(base.order_by(desc(Referral.created_at), desc(Referral.id)).limit(limit).offset(offset))
     referrals = result.scalars().all()
-    
+
     return {
         "referrals": [
             {
@@ -762,6 +770,7 @@ async def get_economy_referrals(
             }
             for r in referrals
         ],
+        "total": total,
         "limit": limit,
         "offset": offset,
         "segment": segment,

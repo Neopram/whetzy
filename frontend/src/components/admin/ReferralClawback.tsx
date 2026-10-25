@@ -4,8 +4,13 @@ import { adminEconomy, type AdminReferral, type ClawbackReason } from '../../ser
 import styles from './ReferralClawback.module.css';
 import { Button } from '../common/Button';
 import { useAdminForbidden } from './forbidden';
+import { Pager } from './Pager';
 
 const REASONS: ClawbackReason[] = ['fraud', 'refund', 'ban'];
+// Solo estos admiten clawback. Los pide al servidor: filtrar aquí los 100 últimos de
+// cualquier estado dejaba fuera a los antiguos (44.3, verificador de 47.9).
+const CLAWBACKABLE: AdminReferral['status'][] = ['activated', 'credited'];
+const PAGE_SIZE = 20;
 
 /**
  * Admin → Economía: referidos activados o abonados y su clawback (ECONOMIA
@@ -17,22 +22,28 @@ export function ReferralClawback() {
   const { t } = useTranslation();
   const forbid = useAdminForbidden();
   const [rows, setRows] = useState<AdminReferral[] | null>(null);
+  const [page, setPage] = useState(1);
+  const [total, setTotal] = useState(0);
   const [reason, setReason] = useState<Record<string, ClawbackReason>>({});
   const [confirming, setConfirming] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
 
-  async function load() {
+  async function load(at: number) {
     try {
-      const { referrals } = await adminEconomy.referrals('all');
-      setRows(referrals.filter((r) => r.status === 'credited' || r.status === 'activated'));
+      const res = await adminEconomy.referrals(CLAWBACKABLE, { limit: PAGE_SIZE, offset: (at - 1) * PAGE_SIZE });
+      // Un clawback saca su fila del filtro: si la última página se queda vacía, a la anterior.
+      if (res.referrals.length === 0 && at > 1) return load(at - 1);
+      setRows(res.referrals);
+      setTotal(res.total);
+      setPage(at);
     } catch (err) {
       forbid(err);
       setError(t('admin.referrals.loadError'));
     }
   }
-  useEffect(() => { void load(); }, []); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => { void load(1); }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
   async function run(id: string) {
     setBusy(true);
@@ -44,7 +55,7 @@ export function ReferralClawback() {
         + (res.milestone_revoked ? ` ${t('admin.referrals.milestoneRevoked', { milestone: res.milestone_revoked })}` : ''),
       );
       setConfirming(null);
-      await load();
+      await load(page);
     } catch (err) {
       forbid(err);
       setError(t('admin.referrals.error'));
@@ -96,6 +107,7 @@ export function ReferralClawback() {
           ))}
         </ul>
       )}
+      <Pager page={page} total={total} pageSize={PAGE_SIZE} onPage={(p) => void load(p)} />
     </section>
   );
 }
