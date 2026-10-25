@@ -1,5 +1,5 @@
 {
-  "_comment": "47.9: respuestas de /admin con la forma y los TIPOS reales del backend (admin.py). Las usan adminScreen.paneles47 (vitest) y e2e/admin.spec; adminContract.test comprueba que cumplen el contrato compartido, tipos incluidos. La primera versión inventaba error_rate: 0 donde el backend mandaba la cadena «low» (lo cazó el verificador §7).",
+  "_comment": "47.9: respuestas de /admin con la forma y los TIPOS reales del backend (admin.py, admin_users.py). Las usan adminScreen.paneles47 (vitest), e2e/admin.spec y e2e/capturas-47; adminContract.test comprueba que cumplen el contrato compartido, tipos y cada elemento de cada lista incluidos, y que ninguna lista que el panel lee viene vacía. Correcciones del verificador §7: la primera versión inventaba error_rate 0 donde el backend mandaba «low»; la segunda, «sin dato» como valor, database «connected» (el backend dice «ok») y objetivos de fraude que no son los de SCORECARD_TARGETS.",
   "bodies": {
     "/admin/kpi/dashboard": {
       "segment": "all",
@@ -33,7 +33,7 @@
           }
         },
         "retention_d30": {
-          "value": "sin dato",
+          "value": null,
           "query": "q",
           "objectives": {
             "m3": 5,
@@ -42,7 +42,7 @@
           }
         },
         "nps": {
-          "value": "sin dato",
+          "value": null,
           "query": "q",
           "objectives": {
             "m3": null,
@@ -87,9 +87,9 @@
     },
     "/admin/metrics/ttfq": {
       "p50": 95,
-      "p90": 0,
-      "p95": 0,
-      "p99": 0,
+      "p90": null,
+      "p95": null,
+      "p99": null,
       "count": 4,
       "segment": "all"
     },
@@ -107,6 +107,7 @@
         {
           "skill_id": "sk1",
           "name_es": "Bucles",
+          "name_en": "Loops",
           "attempts": 80
         }
       ]
@@ -160,6 +161,12 @@
       "segment": "all",
       "metrics": [
         {
+          "key": "referral_registration_pct",
+          "value": 2.5,
+          "unit": "%",
+          "status": "yellow"
+        },
+        {
           "key": "k_factor",
           "value": 0.05,
           "unit": "",
@@ -167,21 +174,48 @@
         },
         {
           "key": "fraud_pct",
-          "value": 0,
+          "value": null,
           "unit": "%",
-          "status": "green"
+          "status": "no_data"
+        },
+        {
+          "key": "sink_source_ratio",
+          "value": 0.24,
+          "unit": "",
+          "status": "red"
+        },
+        {
+          "key": "promo_redemption_rate",
+          "value": null,
+          "unit": "%",
+          "status": "no_data"
         }
       ],
       "targets": {
+        "referral_registration_pct": {
+          "m3": 5,
+          "m6": 15,
+          "m12": 25
+        },
         "k_factor": {
           "m3": 0.1,
           "m6": 0.3,
           "m12": 0.5
         },
         "fraud_pct": {
-          "m3": 5,
-          "m6": 5,
-          "m12": 5
+          "m3": 2,
+          "m6": 2,
+          "m12": 2
+        },
+        "sink_source_ratio": {
+          "m3": 0.6,
+          "m6": 0.7,
+          "m12": 0.8
+        },
+        "promo_redemption_rate": {
+          "m3": 10,
+          "m6": 15,
+          "m12": 20
         }
       }
     },
@@ -216,8 +250,18 @@
       "segment": "all"
     },
     "/admin/economy/referrals": {
-      "referrals": [],
-      "limit": 50,
+      "referrals": [
+        {
+          "id": "r1",
+          "referrer_id": "11111111-aaaa-bbbb-cccc-000000000001",
+          "referred_id": "22222222-aaaa-bbbb-cccc-000000000002",
+          "status": "credited",
+          "activated_at": "2026-10-20T10:00:00Z",
+          "credited_at": "2026-10-21T10:00:00Z",
+          "created_at": "2026-10-19T10:00:00Z"
+        }
+      ],
+      "limit": 100,
       "offset": 0,
       "segment": "all"
     },
@@ -255,14 +299,27 @@
       "by_reason": {
         "wrong_answer": 2
       },
-      "most_reported": []
+      "most_reported": [
+        {
+          "question_id": "q010101001",
+          "reports": 2
+        }
+      ]
     },
     "/admin/reports/recent": {
-      "reports": []
+      "reports": [
+        {
+          "id": "rep1",
+          "question_id": "q010101001",
+          "reason": "wrong_answer",
+          "notes": null,
+          "created_at": "2026-10-24T09:00:00Z"
+        }
+      ]
     },
     "/admin/ops/health": {
       "status": "healthy",
-      "database": "connected",
+      "database": "ok",
       "timestamp": "2026-10-25T08:00:00Z"
     },
     "/admin/ops/errors": {
@@ -280,7 +337,15 @@
     },
     "/admin/ops/tutor-usage": {
       "days": 30,
-      "per_user": [],
+      "per_user": [
+        {
+          "user_id": "u1",
+          "email": "ana@example.com",
+          "tier": null,
+          "total_explanations": 5,
+          "active_days": 2
+        }
+      ],
       "per_day": [
         {
           "day": "2026-10-24",
@@ -297,7 +362,16 @@
       "python_version": "3.12.3"
     },
     "/admin/security/auth-events": {
-      "events": [],
+      "events": [
+        {
+          "id": "a1",
+          "user_id": "u1",
+          "action": "login_failed",
+          "result": "failed",
+          "ip": "192.0.2.1",
+          "timestamp": "2026-10-24T08:00:00Z"
+        }
+      ],
       "limit": 50,
       "offset": 0
     },
@@ -311,7 +385,15 @@
       "active_only": true
     },
     "/admin/gdpr/exports": {
-      "exports": [],
+      "exports": [
+        {
+          "id": "x1",
+          "user_id": "u-7",
+          "status": "pending",
+          "export_url": null,
+          "created_at": "2026-10-22T00:00:00Z"
+        }
+      ],
       "limit": 50,
       "offset": 0
     },
@@ -327,6 +409,87 @@
       ],
       "limit": 50,
       "offset": 0
+    },
+    "/admin/users": {
+      "items": [
+        {
+          "id": "33333333-aaaa-bbbb-cccc-000000000003",
+          "username": "anabanana",
+          "email_masked": "an***@example.com",
+          "created_at": "2026-10-01T10:00:00Z",
+          "status": "active"
+        }
+      ],
+      "page": 1,
+      "page_size": 20,
+      "total": 1
+    },
+    "/admin/users/{user_id}": {
+      "id": "33333333-aaaa-bbbb-cccc-000000000003",
+      "account": {
+        "username": "anabanana",
+        "display_name": "Ana",
+        "email": "ana@example.com",
+        "email_verified": false,
+        "language": "es",
+        "status": "active",
+        "role": "user",
+        "created_at": "2026-10-01T10:00:00Z",
+        "last_active": null
+      },
+      "plan": {
+        "subscription_tier": null,
+        "subscription_status": null,
+        "subscription_expires_at": null,
+        "subscription_provider": null,
+        "paddle_subscription_id": null,
+        "granted_tier": null,
+        "granted_tier_expires_at": null,
+        "certification_purchases": []
+      },
+      "progress": {
+        "target_track_id": null,
+        "target_certification_id": null,
+        "skills_practiced": 3,
+        "answers": 42,
+        "level": 2,
+        "current_streak": 1
+      },
+      "security": {
+        "recent_events": [
+          {
+            "action": "login_success",
+            "result": "success",
+            "timestamp": "2026-10-24T08:00:00Z"
+          }
+        ]
+      },
+      "gdpr": {
+        "pending": [
+          {
+            "type": "export",
+            "status": "pending",
+            "created_at": "2026-10-22T00:00:00Z"
+          }
+        ]
+      }
+    },
+    "/admin/action-log": {
+      "items": [
+        {
+          "id": 1,
+          "created_at": "2026-10-24T11:00:00Z",
+          "action": "grant_plan",
+          "reason": "compensación",
+          "data": null,
+          "actor_username": "dueno",
+          "target_user_id": "33333333-aaaa-bbbb-cccc-000000000003",
+          "target_username": "anabanana"
+        }
+      ],
+      "page": 1,
+      "page_size": 20,
+      "total": 1
     }
   }
 }

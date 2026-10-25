@@ -1,14 +1,15 @@
 import { test, expect, type Route } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 import { readFileSync } from 'node:fs';
-import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { formatViolations, registerUser, uniqueUsername } from './helpers';
 
 // 47.9: respuestas con la forma real de cada endpoint (src/test/fixtures/adminBodies.json,
 // comprobadas contra el contrato compartido en adminContract.test.ts). El mock viejo
 // inventaba campos (`total_users` en /metrics/users) y tapaba que el panel no los recibía.
 const BODIES: Record<string, unknown> = JSON.parse(
-  readFileSync(join(__dirname, '../src/test/fixtures/adminBodies.json'), 'utf8'),
+  // Los specs son módulos ES: la ruta sale de import.meta.url (e2e.esm.test.ts).
+  readFileSync(fileURLToPath(new URL('../src/test/fixtures/adminBodies.json', import.meta.url)), 'utf8'),
 ).bodies;
 
 async function serveAdminBodies(page: import('@playwright/test').Page) {

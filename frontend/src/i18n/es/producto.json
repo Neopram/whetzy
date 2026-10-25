@@ -166,7 +166,7 @@
     },
     "funnel": {
       "title": "Embudo de actividad",
-      "retention": "Retención D1 {{d1}} · D7 {{d7}}",
+      "retention": "Activos sobre el total: hoy {{d1}} · en 7 días {{d7}}",
       "total": "Registrados",
       "active7": "Activos en 7 días",
       "active1": "Activos hoy"
@@ -183,7 +183,9 @@
       "accuracy": "Acierto",
       "retentionD30": "Retención D30",
       "duels": "Duelos completados / creados",
-      "topSkills": "Skills más practicadas"
+      "topSkills": "Skills más practicadas",
+      "p50": "Mediana (p50)",
+      "p90": "p90"
     },
     "revenue": {
       "mrr": "Ingresos recurrentes · {{month}}",
@@ -214,7 +216,8 @@
       "statuses": {
         "green": "En objetivo",
         "yellow": "Cerca",
-        "red": "Lejos"
+        "red": "Lejos",
+        "no_data": "Sin dato"
       },
       "referrals": "Referidos",
       "credited": "Referidos acreditados",
@@ -242,7 +245,8 @@
       "email": "Correo",
       "failedAttempts": "Intentos fallidos",
       "action": "Acción",
-      "result": "Resultado"
+      "result": "Resultado",
+      "ip": "IP"
     },
     "content": {
       "parity": "Paridad de idiomas",
@@ -278,6 +282,83 @@
       "cancel": "Cancelar baja",
       "cancelled": "Baja cancelada.",
       "cancelError": "No se pudo cancelar la baja."
+    },
+    "enum": {
+      "source": {
+        "db": "base de datos"
+      },
+      "stripeMode": {
+        "live": "real",
+        "test": "pruebas",
+        "unconfigured": "sin configurar"
+      },
+      "billing": {
+        "live": "cobros reales",
+        "test_mode": "sin cobros reales"
+      },
+      "tier": {
+        "free": "Free",
+        "plus": "Plus",
+        "pro": "Pro",
+        "pro_max": "Pro Max",
+        "creator": "Creador",
+        "unknown": "Sin plan"
+      },
+      "health": {
+        "healthy": "En pie",
+        "unhealthy": "Con fallos"
+      },
+      "db": {
+        "ok": "Responde",
+        "error": "No responde"
+      },
+      "authAction": {
+        "login_success": "Entrada",
+        "login_failed": "Entrada fallida",
+        "login_lockout": "Bloqueo por intentos",
+        "login_mfa_required": "Pidió 2FA",
+        "logout": "Salida",
+        "password_change": "Cambio de contraseña",
+        "refresh_failed": "Renovación fallida",
+        "refresh_replay_attack": "Reuso de token",
+        "refresh_token_issued": "Token renovado",
+        "session_created": "Sesión abierta",
+        "session_revoked": "Sesión cerrada",
+        "referral_clawback": "Clawback de referido"
+      },
+      "authResult": {
+        "success": "Bien",
+        "failed": "Falló",
+        "blocked": "Bloqueado",
+        "pending": "Pendiente"
+      },
+      "gdprStatus": {
+        "pending": "Pendiente",
+        "completed": "Hecha",
+        "cancelled": "Cancelada"
+      },
+      "creditReason": {
+        "module_done": "Módulo terminado",
+        "streak_7": "Racha de 7 días",
+        "streak_30": "Racha de 30 días",
+        "project_delivered": "Proyecto entregado",
+        "skill_skipped": "Skill saltada",
+        "mock_passed": "Simulacro aprobado",
+        "referral_activated": "Referido activado",
+        "referral_welcome": "Bienvenida por referido",
+        "promo_code": "Código promocional",
+        "reactivation": "Reactivación",
+        "onboarding_bonus": "Bono de bienvenida",
+        "spend_mock": "Simulacro",
+        "spend_freeze": "Comodín de racha",
+        "spend_report": "Informe",
+        "spend_bootcamp": "Bootcamp",
+        "spend_marketplace": "Marketplace",
+        "spend_company_seat": "Plaza de empresa",
+        "expire": "Caducados",
+        "clawback": "Clawback",
+        "admin_adjust": "Ajuste del dueño"
+      }
     }
   }
 }

@@ -48,30 +48,126 @@ _TYPES: dict[str, Any] = {
 }
 
 
-def _problem(body: Any, path: str, spec: str) -> str | None:
-    node = body
-    for part in path.split("."):
-        if not isinstance(node, dict) or part not in node:
-            return f"{path}: falta"
-        node = node[part]
-    if not any(_TYPES[t](node) for t in spec.split("|")):
-        return f"{path}: {node!r} no es {spec}"
-    return None
+def _check(
+    node: Any, parts: list[str], spec: str, path: str, empty: set[str]
+) -> list[str]:
+    """Problemas de `path` en `node`. `lista[]` baja a cada elemento y `*` a cada
+    valor de un mapa; una colección vacía no tiene nada que comprobar y se apunta
+    en `empty` (el test con datos sembrados exige que no quede ninguna)."""
+    if not parts:
+        ok = any(_TYPES[t](node) for t in spec.split("|"))
+        return [] if ok else [f"{path}: {node!r} no es {spec}"]
+    part, rest = parts[0], parts[1:]
+    if part == "*":
+        if not isinstance(node, dict):
+            return [f"{path}: {node!r} no es un mapa"]
+        if not node:
+            empty.add(path.split(".*")[0])
+        return [p for v in node.values() for p in _check(v, rest, spec, path, empty)]
+    key = part.removesuffix("[]")
+    if not isinstance(node, dict) or key not in node:
+        return [f"{path}: falta"]
+    node = node[key]
+    if part.endswith("[]"):
+        if not isinstance(node, list):
+            return [f"{path}: {node!r} no es una lista"]
+        if not node:
+            empty.add(path.split("[]")[0])
+        return [p for v in node for p in _check(v, rest, spec, path, empty)]
+    return _check(node, rest, spec, path, empty)
+
+
+async def _problems(
+    client: Any, owner: Any, endpoint: str, user_id: str
+) -> tuple[list[str], set[str]]:
+    res = await client.get(
+        f"/api/v1{endpoint.replace('{user_id}', user_id)}",
+        headers={"Authorization": f"Bearer {owner.token}"},
+    )
+    if res.status_code != 200:
+        return [f"{endpoint}: {res.status_code} {res.text[:300]}"], set()
+    body: Any = res.json()
+    empty: set[str] = set()
+    problems = [
+        p
+        for path, spec in CONTRACT[endpoint].items()
+        for p in _check(body, path.split("."), spec, path, empty)
+    ]
+    return problems, empty
 
 
 @pytest.mark.parametrize("endpoint", sorted(CONTRACT))
 async def test_admin_endpoint_returns_what_the_panel_reads(client, owner2fa, endpoint):
-    res = await client.get(
-        f"/api/v1{endpoint}", headers={"Authorization": f"Bearer {owner2fa.token}"}
-    )
-    assert res.status_code == 200, (endpoint, res.status_code, res.text[:300])
-    body = res.json()
-    problems = [
-        p
-        for path, spec in CONTRACT[endpoint].items()
-        if (p := _problem(body, path, spec))
+    """Con la base vacía: los tipos tienen que valer también sin un solo dato."""
+    problems, _ = await _problems(client, owner2fa, endpoint, str(owner2fa.id))
+    assert problems == []
+
+
+async def test_with_data_every_field_and_every_list_element_has_its_type(
+    client, owner2fa, user, plus_user, content_seed, db_session
+):
+    """Verificador §7 de 47.9 (ronda 2): con la base vacía las listas salen vacías y
+    los tipos se comprueban sobre ceros. Aquí hay al menos un elemento en cada lista
+    y cada mapa que el panel lee, y cada uno se comprueba campo a campo."""
+    from datetime import UTC, datetime
+
+    from app.models.admin import AdminActionLog, GDPRRequest
+    from app.models.auth import AuditLog, LoginAttempt
+    from app.models.economy import CreditLedger, Referral
+    from app.models.question_report import QuestionReport
+    from app.models.session import Response, StudySession
+    from app.models.tutor_usage import TutorUsage
+
+    now = datetime.now(UTC)
+    session = StudySession(user_id=user.id, mode="study", started_at=now)
+    db_session.add(session)
+    await db_session.flush()
+    seeded: list[Any] = [
+        Response(
+            session_id=session.id,
+            question_id=content_seed["question_id"],
+            correct=True,
+            grade=3,
+            response_time_ms=4000,
+        ),
+        CreditLedger(
+            user_id=user.id, amount=50, reason="streak_7", idempotency_key="t:contrato"
+        ),
+        Referral(referrer_id=plus_user.id, referred_id=user.id, status="credited"),
+        QuestionReport(
+            user_id=user.id,
+            question_id=content_seed["question_id"],
+            reason="wrong_answer",
+            notes="la b también vale",
+        ),
+        TutorUsage(user_id=user.id, day=now.date(), explanations=3, tokens_used=900),
+        AuditLog(
+            user_id=user.id, action="login_success", ip="192.0.2.1", result="success"
+        ),
+        GDPRRequest(user_id=user.id, request_type="export", status="pending"),
+        GDPRRequest(user_id=user.id, request_type="deletion", status="pending"),
+        AdminActionLog(
+            actor_id=owner2fa.id,
+            target_user_id=user.id,
+            action="grant_plan",
+            reason="prueba",
+        ),
     ]
-    assert problems == [], f"{endpoint}: {problems}; devuelve {sorted(body)}"
+    seeded += [
+        LoginAttempt(email=user.email, ip="192.0.2.2", success=False, created_at=now)
+        for _ in range(3)
+    ]
+    db_session.add_all(seeded)
+    await db_session.commit()
+
+    problems: list[str] = []
+    empty: set[str] = set()
+    for endpoint in sorted(CONTRACT):
+        p, e = await _problems(client, owner2fa, endpoint, str(user.id))
+        problems += p
+        empty |= {f"{endpoint} {x}" for x in e}
+    assert problems == []
+    assert empty == set(), "colecciones vacías: el contrato no se comprobó en ellas"
 
 
 def test_contract_names_only_admin_reads():
@@ -81,6 +177,11 @@ def test_contract_names_only_admin_reads():
         assert endpoint.startswith("/admin/"), endpoint
         assert paths and all(
             set(t.split("|")) <= set(_TYPES) for t in paths.values()
+        ), endpoint
+        # «no hay dato» es null: un tipo que admite cadena y número deja pasar
+        # «sin dato», «low» o «unknown» (verificador §7 de 47.9, ronda 2).
+        assert not any(
+            {"number", "string"} <= set(t.split("|")) for t in paths.values()
         ), endpoint
 
 
@@ -204,3 +305,22 @@ async def test_no_invented_values_where_there_is_no_data(client, owner2fa, monke
         )
     ).json()
     assert eng["accuracy_pct"] is None
+
+    # Ronda 2: sin denominador, None y estado «no_data», nunca 0 ni «green». Aquí
+    # solo existe el dueño: sin suscripciones, ni sesiones, ni referidos, ni lotes.
+    async def get(url: str) -> Any:
+        return (await client.get(f"/api/v1/admin{url}", headers=h)).json()
+
+    assert (await get("/revenue/churn?window=30d&segment=all"))["churn_rate"] is None
+    ttfq = await get("/metrics/ttfq?segment=all")
+    assert (ttfq["p50"], ttfq["p90"]) == (None, None)
+    credits = await get("/economy/credits?days=30&segment=all&limit=20")
+    assert credits["summary"]["sink_source_ratio"] is None
+    card = {
+        m["key"]: m
+        for m in (await get("/economy/scorecard?days=30&segment=all"))["metrics"]
+    }
+    for key in ("fraud_pct", "sink_source_ratio", "promo_redemption_rate"):
+        assert (card[key]["value"], card[key]["status"]) == (None, "no_data"), key
+    kpis = (await get("/kpi/dashboard?segment=all"))["kpis"]
+    assert kpis["nps"]["value"] is None and kpis["retention_d30"]["value"] is None

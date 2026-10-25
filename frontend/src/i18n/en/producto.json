@@ -166,7 +166,7 @@
     },
     "funnel": {
       "title": "Activity funnel",
-      "retention": "D1 retention {{d1}} · D7 {{d7}}",
+      "retention": "Active out of all: today {{d1}} · in 7 days {{d7}}",
       "total": "Registered",
       "active7": "Active in 7 days",
       "active1": "Active today"
@@ -183,7 +183,9 @@
       "accuracy": "Accuracy",
       "retentionD30": "D30 retention",
       "duels": "Duels completed / created",
-      "topSkills": "Most practised skills"
+      "topSkills": "Most practised skills",
+      "p50": "Median (p50)",
+      "p90": "p90"
     },
     "revenue": {
       "mrr": "Recurring revenue · {{month}}",
@@ -214,7 +216,8 @@
       "statuses": {
         "green": "On target",
         "yellow": "Close",
-        "red": "Far off"
+        "red": "Far off",
+        "no_data": "No data"
       },
       "referrals": "Referrals",
       "credited": "Credited referrals",
@@ -242,7 +245,8 @@
       "email": "Email",
       "failedAttempts": "Failed attempts",
       "action": "Action",
-      "result": "Result"
+      "result": "Result",
+      "ip": "IP"
     },
     "content": {
       "parity": "Language parity",
@@ -278,6 +282,83 @@
       "cancel": "Cancel deletion",
       "cancelled": "Deletion cancelled.",
       "cancelError": "Could not cancel the deletion."
+    },
+    "enum": {
+      "source": {
+        "db": "database"
+      },
+      "stripeMode": {
+        "live": "live",
+        "test": "test",
+        "unconfigured": "not configured"
+      },
+      "billing": {
+        "live": "real charges",
+        "test_mode": "no real charges"
+      },
+      "tier": {
+        "free": "Free",
+        "plus": "Plus",
+        "pro": "Pro",
+        "pro_max": "Pro Max",
+        "creator": "Creator",
+        "unknown": "No plan"
+      },
+      "health": {
+        "healthy": "Up",
+        "unhealthy": "Failing"
+      },
+      "db": {
+        "ok": "Responding",
+        "error": "Not responding"
+      },
+      "authAction": {
+        "login_success": "Sign-in",
+        "login_failed": "Failed sign-in",
+        "login_lockout": "Locked out",
+        "login_mfa_required": "2FA requested",
+        "logout": "Sign-out",
+        "password_change": "Password change",
+        "refresh_failed": "Refresh failed",
+        "refresh_replay_attack": "Token reuse",
+        "refresh_token_issued": "Token refreshed",
+        "session_created": "Session opened",
+        "session_revoked": "Session closed",
+        "referral_clawback": "Referral clawback"
+      },
+      "authResult": {
+        "success": "OK",
+        "failed": "Failed",
+        "blocked": "Blocked",
+        "pending": "Pending"
+      },
+      "gdprStatus": {
+        "pending": "Pending",
+        "completed": "Done",
+        "cancelled": "Cancelled"
+      },
+      "creditReason": {
+        "module_done": "Module finished",
+        "streak_7": "7-day streak",
+        "streak_30": "30-day streak",
+        "project_delivered": "Project delivered",
+        "skill_skipped": "Skill skipped",
+        "mock_passed": "Mock exam passed",
+        "referral_activated": "Referral activated",
+        "referral_welcome": "Referral welcome",
+        "promo_code": "Promo code",
+        "reactivation": "Reactivation",
+        "onboarding_bonus": "Welcome bonus",
+        "spend_mock": "Mock exam",
+        "spend_freeze": "Streak freeze",
+        "spend_report": "Report",
+        "spend_bootcamp": "Bootcamp",
+        "spend_marketplace": "Marketplace",
+        "spend_company_seat": "Company seat",
+        "expire": "Expired",
+        "clawback": "Clawback",
+        "admin_adjust": "Owner adjustment"
+      }
     }
   }
 }

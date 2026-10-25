@@ -45,9 +45,9 @@ describe('Panel del dueño (47.9)', () => {
     render(<AdminScreen />);
     await screen.findAllByTestId(/^kpi-/);
     openTab('growth');
-    const p90 = (await screen.findByText('p90')).parentElement!;
+    const p90 = (await screen.findByText(i18n.t('producto:adminPanel.growth.p90'))).parentElement!;
     expect(p90).toHaveTextContent('sin dato');
-    expect(screen.getByText('p50').parentElement).toHaveTextContent('95 s');
+    expect(screen.getByText(i18n.t('producto:adminPanel.growth.p50')).parentElement).toHaveTextContent('95 s');
   });
 
   it('Contenido: cuenta las skills sin preguntas y ordena por las que menos tienen', async () => {
@@ -80,6 +80,48 @@ describe('Panel del dueño (47.9)', () => {
     await screen.findAllByTestId(/^kpi-/);
     openTab('revenue');
     expect((await screen.findByText(i18n.t('producto:adminPanel.revenue.conversionRate'))).parentElement).toHaveTextContent(/(?<![\d,.])5 %/); // «0,05 %» no vale
+  });
+
+  it('Economía: un indicador sin dato no sale «0 %» ni en verde (ronda 2 del verificador)', async () => {
+    render(<AdminScreen />);
+    await screen.findAllByTestId(/^kpi-/);
+    openTab('economy');
+    const fraud = (await screen.findByText(i18n.t('producto:adminPanel.economy.metrics.fraud_pct'))).closest('tr')!;
+    expect(fraud).toHaveTextContent('sin dato');
+    expect(fraud).not.toHaveTextContent('0 %');
+    expect(fraud.querySelector('[data-tone="good"]')).toBeNull();
+    // Los motivos de crédito se traducen, no salen crudos.
+    expect(screen.getAllByText('Racha de 7 días').length).toBeGreaterThan(0);
+    expect(screen.queryByText('streak_7')).toBeNull();
+  });
+
+  it('en inglés: nombres de skill, planes y estados en inglés, sin valores crudos', async () => {
+    await i18n.changeLanguage('en');
+    render(<AdminScreen />);
+    await screen.findAllByTestId(/^kpi-/);
+    openTab('growth');
+    expect(await screen.findByText('Loops')).toBeInTheDocument();
+    expect(screen.queryByText('Bucles')).toBeNull();
+    openTab('ops');
+    expect(await screen.findByText('Responding')).toBeInTheDocument();
+    expect(screen.getByText('No plan')).toBeInTheDocument();
+    openTab('security');
+    expect(await screen.findByText('Failed sign-in')).toBeInTheDocument();
+    expect(screen.queryByText('login_failed')).toBeNull();
+  });
+
+  it('un 403 en un panel de 44.x (Registro) lleva a «solo para el dueño», no a un error', async () => {
+    const ok = globalThis.fetch;
+    vi.stubGlobal('fetch', vi.fn(async (input: RequestInfo | URL, init?: RequestInit) => {
+      if (String(input).includes('/admin/action-log')) {
+        return new Response(JSON.stringify({ detail: 'owner only' }), { status: 403, headers: { 'Content-Type': 'application/json' } });
+      }
+      return ok(input, init);
+    }));
+    render(<AdminScreen />);
+    await screen.findAllByTestId(/^kpi-/);
+    openTab('log');
+    expect(await screen.findByText(i18n.t('admin.errors.forbidden'))).toBeInTheDocument();
   });
 
   it('ninguna pestaña enseña undefined, NaN ni «Invalid Date»', async () => {

@@ -1870,10 +1870,9 @@ interface Page<T> { items: T[]; page: number; page_size: number; total: number }
 
 export type AdminSegment = 'all' | 'es' | 'en';
 export type AdminRange = 7 | 30 | 90;
-/** «sin dato» cuando no hay con qué calcularlo (el backend no inventa un 0). */
-export type MaybeNumber = number | 'sin dato';
-
-export interface AdminKpi { value: MaybeNumber; objectives: { m3: number | null; m6: number | null; m12: number | null } }
+// Sin con qué calcularlo, el backend manda null (no un 0 ni una cadena) y el
+// panel dice «sin dato» (verificador §7 de 47.9, ronda 2).
+export interface AdminKpi { value: number | null; objectives: { m3: number | null; m6: number | null; m12: number | null } }
 export interface AdminKpiDashboard {
   generated_at: string;
   kpis: Record<'registered' | 'paying' | 'mrr_usd' | 'retention_d30' | 'k_factor' | 'referral_pct', AdminKpi>;
@@ -1884,23 +1883,23 @@ export interface AdminTtfq { p50: number | null; p90: number | null; count: numb
 export interface AdminEngagement {
   quiz_sessions: number; total_responses: number; accuracy_pct: number | null; retention_d30: number | null;
   duels_total: number; duels_completed: number;
-  top_skills: { skill_id: string; name_es: string; attempts: number }[];
+  top_skills: { skill_id: string; name_es: string; name_en: string; attempts: number }[];
 }
 export interface AdminMrr {
   month: string; mrr: number; active_subscriptions: number;
   by_tier: Record<string, number>; source: string; stripe_mode: string; status: string;
 }
 /** `conversion_rate` y `churn_rate` son fracciones (0–1), no porcentajes. */
-export interface AdminConversions { registered: number; conversions: number; conversion_rate: number }
-export interface AdminChurn { churn_rate: number; cancelled_subscriptions: number; active_subscriptions: number }
-export interface AdminKFactor { k_factor: number; total_users: number; successful_referrals: number }
+export interface AdminConversions { registered: number; conversions: number; conversion_rate: number | null }
+export interface AdminChurn { churn_rate: number | null; cancelled_subscriptions: number; active_subscriptions: number }
+export interface AdminKFactor { k_factor: number | null; total_users: number; successful_referrals: number }
 export interface AdminScorecard {
-  metrics: { key: string; value: number; unit: string; status: 'green' | 'yellow' | 'red' }[];
+  metrics: { key: string; value: number | null; unit: string; status: 'green' | 'yellow' | 'red' | 'no_data' }[];
   targets: Record<string, { m3: number; m6: number; m12: number }>;
 }
 export interface AdminCredits {
   summary: {
-    emitted: number; spent: number; net: number; sink_source_ratio: number;
+    emitted: number; spent: number; net: number; sink_source_ratio: number | null;
     inflation_alert: boolean; by_reason: Record<string, number>;
   };
   entries: { id: string; user_id: string; amount: number; reason: string; created_at: string | null }[];
@@ -1913,7 +1912,7 @@ export interface AdminHealth { status: string; database: string; timestamp: stri
 export interface AdminErrors { window: string; error_count: number }
 export interface AdminDatabase { tables: { users: number; study_sessions: number; responses: number } }
 export interface AdminTutorUsage {
-  per_user: { user_id: string; email: string; tier: string; total_explanations: number; active_days: number }[];
+  per_user: { user_id: string; email: string; tier: string | null; total_explanations: number; active_days: number }[];
   per_day: { day: string; total: number; users: number }[];
 }
 export interface AdminDeployInfo { alembic_head: string | null; app_version: string | null; railway_deployment_id: string | null; app_start_time: string | null }

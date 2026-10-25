@@ -4,6 +4,7 @@ import { ApiError, adminUsers, type AdminLogItem } from '../../services/api';
 import { Button } from '../common/Button';
 import { Loading } from '../common/Loading';
 import styles from './UsersPanel.module.css';
+import { useAdminForbidden } from './forbidden';
 
 /**
  * Admin → Registro (44.3, docs/PLAN_BACKOFFICE.md B6): quién abrió qué ficha y
@@ -11,6 +12,7 @@ import styles from './UsersPanel.module.css';
  */
 export function ActionLogPanel() {
   const { t, i18n } = useTranslation();
+  const forbid = useAdminForbidden();
   const [items, setItems] = useState<AdminLogItem[] | null>(null);
   const [page, setPage] = useState(1);
   const [total, setTotal] = useState(0);
@@ -22,11 +24,12 @@ export function ActionLogPanel() {
       (p) => { if (!cancelled) { setItems(p.items); setTotal(p.total); } },
       (err) => {
         if (cancelled) return;
+        forbid(err);
         setError(t(err instanceof ApiError && err.message === '2fa_required' ? 'admin.users.errors.twoFactor' : 'admin.users.errors.generic'));
       },
     );
     return () => { cancelled = true; };
-  }, [page, t]);
+  }, [page, t, forbid]);
 
   if (error) return <p className={styles.error} role="alert">{error}</p>;
   if (!items) return <Loading label={t('admin.users.loading')} shape="list" />;

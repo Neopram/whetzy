@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
-import type { AdminKpi, MaybeNumber } from '../../services/api';
+import type { AdminKpi } from '../../services/api';
 import { ProgressBar } from '../common/ProgressBar';
 import styles from './AdminWidgets.module.css';
 
@@ -34,10 +34,15 @@ export function Stat({ label, value, hint, tone }: { label: string; value: React
 export function useFmt() {
   const { t, i18n } = useTranslation();
   const nf = new Intl.NumberFormat(i18n.language === 'en' ? 'en-US' : 'es-ES', { maximumFractionDigits: 2 });
-  const num = (v: MaybeNumber | null | undefined) =>
-    v === null || v === undefined || v === 'sin dato' ? t('producto:adminPanel.noData') : nf.format(v);
-  const pct = (v: MaybeNumber | null | undefined) =>
-    v === null || v === undefined || v === 'sin dato' ? t('producto:adminPanel.noData') : `${nf.format(v)} %`;
+  const noData = t('producto:adminPanel.noData');
+  const num = (v: number | null | undefined) => (v === null || v === undefined ? noData : nf.format(v));
+  const pct = (v: number | null | undefined) => (v === null || v === undefined ? noData : `${nf.format(v)} %`);
+  // Las tasas que el backend da como fracción (0–1) se pintan en %.
+  const frac = (v: number | null | undefined) => (v === null || v === undefined ? noData : pct(v * 100));
+  // Un valor del backend (estado, origen, acción) se traduce; si no hay clave, se
+  // enseña tal cual antes que inventarle un nombre.
+  const label = (group: string, raw: string | null | undefined) =>
+    raw === null || raw === undefined || raw === '' ? noData : t(`producto:adminPanel.enum.${group}.${raw}`, { defaultValue: raw });
   const money = (v: number | null | undefined) =>
     v === null || v === undefined ? t('producto:adminPanel.noData') : `${nf.format(v)} USD`;
   // Una fecha que no se puede leer no se pinta como «Invalid Date».
@@ -45,7 +50,7 @@ export function useFmt() {
     const d = iso ? new Date(iso) : null;
     return d && !Number.isNaN(d.getTime()) ? d.toLocaleString(i18n.language === 'en' ? 'en-US' : 'es-ES') : '—';
   };
-  return { num, pct, money, date };
+  return { num, pct, frac, label, money, date };
 }
 
 /** Un KPI con sus objetivos M3/M6/M12 (ADR-32): el valor, el siguiente objetivo
@@ -158,6 +163,6 @@ export function Empty() {
   return <p className={styles.empty}>{t('producto:adminPanel.empty')}</p>;
 }
 
-export function Chip({ tone, children }: { tone: 'good' | 'warn' | 'bad'; children: ReactNode }) {
+export function Chip({ tone, children }: { tone?: 'good' | 'warn' | 'bad'; children: ReactNode }) {
   return <span className={styles.chip} data-tone={tone}>{children}</span>;
 }

@@ -8,7 +8,8 @@ import { UsersPanel } from '../components/admin/UsersPanel';
 import { ActionLogPanel } from '../components/admin/ActionLogPanel';
 import { BarList, Chip, DataTable, DayBars, Empty, Grid, KpiCard, Section, Stat, useFmt } from '../components/admin/AdminWidgets';
 import { useApi } from '../hooks/useApi';
-import { ApiError, adminData, type AdminRange, type AdminSegment } from '../services/api';
+import { adminData, type AdminRange, type AdminSegment } from '../services/api';
+import { AdminForbiddenContext, isForbidden } from '../components/admin/forbidden';
 import styles from './AdminScreen.module.css';
 
 // 47.9: pestañas por la decisión que ayudan a tomar, no por tabla del backend.
@@ -27,10 +28,11 @@ export function AdminScreen() {
   // Un 401/403 no es un fallo de red: el panel es solo del dueño (#202), y
   // «Reintentar» no lo arregla (axe por ruta, 34.8, 2026-10-24).
   const [forbidden, setForbidden] = useState(false);
+  const onForbidden = useCallback((e: unknown) => { if (isForbidden(e)) setForbidden(true); }, []);
   const guard = useCallback(<T,>(p: Promise<T>) => p.catch((e: unknown) => {
-    if (e instanceof ApiError && (e.status === 401 || e.status === 403)) setForbidden(true);
+    onForbidden(e);
     throw e;
-  }), []);
+  }), [onForbidden]);
 
   if (forbidden) {
     return (
@@ -47,6 +49,7 @@ export function AdminScreen() {
   const filtered = tab !== 'users' && tab !== 'log';
   const props: TabProps = { range, segment, guard };
   return (
+    <AdminForbiddenContext.Provider value={onForbidden}>
     <div className={styles.admin}>
       <div className={styles.header}>
         <h1>{t('admin.title')}</h1>
@@ -108,6 +111,7 @@ export function AdminScreen() {
         )}
       </div>
     </div>
+    </AdminForbiddenContext.Provider>
   );
 }
 
@@ -177,7 +181,7 @@ function SummaryTab({ segment, guard }: TabProps) {
 
 // ── Crecimiento: ¿vuelven y practican? ────────────────────────────────────────
 function GrowthTab({ range, segment, guard }: TabProps) {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const { num, pct } = useFmt();
   const s = useTab(
     () => guard(Promise.all([adminData.users(range, segment), adminData.ttfq(segment), adminData.engagement(range, segment)])),
@@ -185,8 +189,8 @@ function GrowthTab({ range, segment, guard }: TabProps) {
   );
   if (!s.data) return <Pending state={s} />;
   const [users, ttfq, eng] = s.data;
-  // p90 vale 0 con menos de 10 alumnos y p50 con ninguno: no son «0 s».
-  const secs = (v: number | null, enough: boolean) => (enough && v !== null ? t('producto:adminPanel.growth.seconds', { value: num(v) }) : t('producto:adminPanel.noData'));
+  // Sin alumnos suficientes el backend manda null (p50 sin ninguno, p90 con menos de 10).
+  const secs = (v: number | null) => (v === null ? t('producto:adminPanel.noData') : t('producto:adminPanel.growth.seconds', { value: num(v) }));
   return (
     <>
       <Section title={t('producto:adminPanel.growth.activity')}>
@@ -198,8 +202,8 @@ function GrowthTab({ range, segment, guard }: TabProps) {
       </Section>
       <Section title={t('producto:adminPanel.growth.ttfq')} note={t('producto:adminPanel.growth.ttfqNote', { count: ttfq.count })}>
         <Grid>
-          <Stat label="p50" value={secs(ttfq.p50, ttfq.count > 0)} />
-          <Stat label="p90" value={secs(ttfq.p90, ttfq.count >= 10)} />
+          <Stat label={t('producto:adminPanel.growth.p50')} value={secs(ttfq.p50)} />
+          <Stat label={t('producto:adminPanel.growth.p90')} value={secs(ttfq.p90)} />
         </Grid>
       </Section>
       <Section title={t('producto:adminPanel.growth.engagement', { count: range })}>
@@ -213,7 +217,7 @@ function GrowthTab({ range, segment, guard }: TabProps) {
         <h3 className={styles.subTitle}>{t('producto:adminPanel.growth.topSkills')}</h3>
         <BarList
           label={t('producto:adminPanel.growth.topSkills')}
-          items={eng.top_skills.map((sk) => ({ key: sk.skill_id, label: sk.name_es || sk.skill_id, value: sk.attempts }))}
+          items={eng.top_skills.map((sk) => ({ key: sk.skill_id, label: (i18n.language === 'en' ? sk.name_en : sk.name_es) || sk.skill_id, value: sk.attempts }))}
           format={(v) => num(v)}
         />
       </Section>
@@ -224,7 +228,7 @@ function GrowthTab({ range, segment, guard }: TabProps) {
 // ── Ingresos: ¿cuánto entra y cuánto se va? ──────────────────────────────────
 function RevenueTab({ range, segment, guard }: TabProps) {
   const { t } = useTranslation();
-  const { num, pct, money } = useFmt();
+  const { num, frac, label, money } = useFmt();
   const s = useTab(
     () => guard(Promise.all([adminData.mrr(segment), adminData.conversions(range, segment), adminData.churn(range, segment)])),
     [range, segment],
@@ -233,7 +237,7 @@ function RevenueTab({ range, segment, guard }: TabProps) {
   const [mrr, conv, churn] = s.data;
   return (
     <>
-      <Section title={t('producto:adminPanel.revenue.mrr', { month: mrr.month })} note={t('producto:adminPanel.revenue.source', { source: mrr.source, mode: mrr.stripe_mode, status: mrr.status })}>
+      <Section title={t('producto:adminPanel.revenue.mrr', { month: mrr.month })} note={t('producto:adminPanel.revenue.source', { source: label('source', mrr.source), mode: label('stripeMode', mrr.stripe_mode), status: label('billing', mrr.status) })}>
         <Grid>
           <Stat label={t('admin.metrics.mrr')} value={money(mrr.mrr)} />
           <Stat label={t('producto:adminPanel.revenue.subs')} value={num(mrr.active_subscriptions)} />
@@ -241,7 +245,7 @@ function RevenueTab({ range, segment, guard }: TabProps) {
         <h3 className={styles.subTitle}>{t('producto:adminPanel.revenue.byTier')}</h3>
         <BarList
           label={t('producto:adminPanel.revenue.byTier')}
-          items={Object.entries(mrr.by_tier).map(([tier, n]) => ({ key: tier, label: tier, value: n }))}
+          items={Object.entries(mrr.by_tier).map(([tier, n]) => ({ key: tier, label: label('tier', tier), value: n }))}
           format={(v) => num(v)}
         />
       </Section>
@@ -249,13 +253,13 @@ function RevenueTab({ range, segment, guard }: TabProps) {
         <Grid>
           <Stat label={t('producto:adminPanel.revenue.registered')} value={num(conv.registered)} />
           <Stat label={t('producto:adminPanel.revenue.converted')} value={num(conv.conversions)} />
-          {/* El backend da fracciones (0–1): se pintan en %. */}
-          <Stat label={t('producto:adminPanel.revenue.conversionRate')} value={pct(conv.conversion_rate * 100)} />
+          {/* El backend da fracciones (0–1), o null sin altas: se pintan en %. */}
+          <Stat label={t('producto:adminPanel.revenue.conversionRate')} value={frac(conv.conversion_rate)} />
         </Grid>
       </Section>
       <Section title={t('producto:adminPanel.revenue.churn', { count: range })}>
         <Grid>
-          <Stat label={t('producto:adminPanel.revenue.churnRate')} value={pct(churn.churn_rate * 100)} tone={churn.churn_rate > 0.1 ? 'bad' : undefined} />
+          <Stat label={t('producto:adminPanel.revenue.churnRate')} value={frac(churn.churn_rate)} tone={churn.churn_rate !== null && churn.churn_rate > 0.1 ? 'bad' : undefined} />
           <Stat label={t('producto:adminPanel.revenue.cancelled')} value={num(churn.cancelled_subscriptions)} />
           <Stat label={t('producto:adminPanel.revenue.subs')} value={num(churn.active_subscriptions)} />
         </Grid>
@@ -267,14 +271,15 @@ function RevenueTab({ range, segment, guard }: TabProps) {
 // ── Economía: ¿los créditos y los referidos están sanos? ─────────────────────
 function EconomyTab({ range, segment, guard }: TabProps) {
   const { t } = useTranslation();
-  const { num, date } = useFmt();
+  const { num, date, label } = useFmt();
   const s = useTab(
     () => guard(Promise.all([adminData.kFactor(segment), adminData.scorecard(range, segment), adminData.credits(range, segment)])),
     [range, segment],
   );
   if (!s.data) return <Pending state={s} />;
   const [kf, card, credits] = s.data;
-  const tone = { green: 'good', yellow: 'warn', red: 'bad' } as const;
+  // «no_data» va sin color: ni verde ni rojo sin nada medido.
+  const tone = { green: 'good', yellow: 'warn', red: 'bad', no_data: undefined } as const;
   return (
     <>
       <Section title={t('producto:adminPanel.economy.scorecard', { count: range })}>
@@ -288,7 +293,7 @@ function EconomyTab({ range, segment, guard }: TabProps) {
           ]}
           rows={card.metrics.map((m) => ({
             metric: t(`producto:adminPanel.economy.metrics.${m.key}`, { defaultValue: m.key }),
-            value: `${num(m.value)}${m.unit ? ` ${m.unit}` : ''}`,
+            value: m.value === null ? num(null) : `${num(m.value)}${m.unit ? ` ${m.unit}` : ''}`,
             goal: card.targets[m.key] ? num(card.targets[m.key].m3) : '—',
             status: <Chip tone={tone[m.status]}>{t(`producto:adminPanel.economy.statuses.${m.status}`)}</Chip>,
           }))}
@@ -317,7 +322,7 @@ function EconomyTab({ range, segment, guard }: TabProps) {
         <h3 className={styles.subTitle}>{t('producto:adminPanel.economy.byReason')}</h3>
         <BarList
           label={t('producto:adminPanel.economy.byReason')}
-          items={Object.entries(credits.summary.by_reason).map(([r, n]) => ({ key: r, label: r, value: Math.abs(n) }))}
+          items={Object.entries(credits.summary.by_reason).map(([r, n]) => ({ key: r, label: label('creditReason', r), value: Math.abs(n) }))}
           format={(v) => num(v)}
         />
         <h3 className={styles.subTitle}>{t('producto:adminPanel.economy.entries')}</h3>
@@ -328,7 +333,7 @@ function EconomyTab({ range, segment, guard }: TabProps) {
             { key: 'reason', label: t('producto:adminPanel.cols.reason') },
             { key: 'amount', label: t('producto:adminPanel.cols.amount'), numeric: true },
           ]}
-          rows={credits.entries.map((e) => ({ when: date(e.created_at), reason: e.reason, amount: num(e.amount) }))}
+          rows={credits.entries.map((e) => ({ when: date(e.created_at), reason: label('creditReason', e.reason), amount: num(e.amount) }))}
         />
       </Section>
     </>
@@ -405,7 +410,7 @@ function ContentTab({ range, segment, guard }: TabProps) {
 // ── Operación: ¿está todo en pie y qué cuesta el tutor? ──────────────────────
 function OpsTab({ range, guard }: TabProps) {
   const { t } = useTranslation();
-  const { num, date } = useFmt();
+  const { num, date, label } = useFmt();
   const s = useTab(
     () => guard(Promise.all([adminData.health(), adminData.errors(), adminData.database(), adminData.tutorUsage(range), adminData.deployInfo()])),
     [range],
@@ -417,8 +422,8 @@ function OpsTab({ range, guard }: TabProps) {
     <>
       <Section title={t('producto:adminPanel.ops.health')} note={t('producto:adminPanel.updated', { when: date(health.timestamp) })}>
         <Grid>
-          <Stat label={t('admin.metrics.status')} value={health.status} tone={ok ? 'good' : 'bad'} />
-          <Stat label={t('admin.metrics.database')} value={health.database} />
+          <Stat label={t('admin.metrics.status')} value={label('health', health.status)} tone={ok ? 'good' : 'bad'} />
+          <Stat label={t('admin.metrics.database')} value={label('db', health.database)} />
           <Stat label={t('producto:adminPanel.ops.errors', { window: errors.window })} value={num(errors.error_count)} tone={errors.error_count > 0 ? 'warn' : 'good'} />
         </Grid>
       </Section>
@@ -439,7 +444,7 @@ function OpsTab({ range, guard }: TabProps) {
             { key: 'n', label: t('producto:adminPanel.cols.explanations'), numeric: true },
             { key: 'days', label: t('producto:adminPanel.cols.activeDays'), numeric: true },
           ]}
-          rows={tutor.per_user.map((u) => ({ email: u.email, tier: u.tier, n: num(u.total_explanations), days: num(u.active_days) }))}
+          rows={tutor.per_user.map((u) => ({ email: u.email, tier: label('tier', u.tier ?? 'unknown'), n: num(u.total_explanations), days: num(u.active_days) }))}
         />
       </Section>
       <Section title={t('producto:adminPanel.ops.deploy')}>
@@ -456,7 +461,7 @@ function OpsTab({ range, guard }: TabProps) {
 // ── Seguridad: ¿alguien está intentando entrar? ──────────────────────────────
 function SecurityTab({ guard }: TabProps) {
   const { t } = useTranslation();
-  const { num, date } = useFmt();
+  const { num, date, label } = useFmt();
   const s = useTab(() => guard(Promise.all([adminData.authEvents(), adminData.lockouts()])), []);
   if (!s.data) return <Pending state={s} />;
   const [events, locks] = s.data;
@@ -479,9 +484,9 @@ function SecurityTab({ guard }: TabProps) {
             { key: 'when', label: t('producto:adminPanel.cols.when') },
             { key: 'action', label: t('producto:adminPanel.cols.action') },
             { key: 'result', label: t('producto:adminPanel.cols.result') },
-            { key: 'ip', label: 'IP' },
+            { key: 'ip', label: t('producto:adminPanel.cols.ip') },
           ]}
-          rows={events.events.map((e) => ({ when: date(e.timestamp), action: e.action, result: e.result, ip: e.ip ?? '—' }))}
+          rows={events.events.map((e) => ({ when: date(e.timestamp), action: label('authAction', e.action), result: label('authResult', e.result), ip: e.ip ?? '—' }))}
         />
       </Section>
     </>
@@ -491,7 +496,7 @@ function SecurityTab({ guard }: TabProps) {
 // ── RGPD: ¿hay solicitudes esperando? ────────────────────────────────────────
 function GdprTab({ guard }: TabProps) {
   const { t } = useTranslation();
-  const { date } = useFmt();
+  const { date, label } = useFmt();
   const s = useTab(() => guard(Promise.all([adminData.exports(), adminData.deletions()])), []);
   const [msg, setMsg] = useState<{ ok: boolean; text: string } | null>(null);
   if (!s.data) return <Pending state={s} />;
@@ -533,7 +538,7 @@ function GdprTab({ guard }: TabProps) {
             { key: 'when', label: t('producto:adminPanel.cols.when') },
             { key: 'status', label: t('producto:adminPanel.cols.result') },
           ]}
-          rows={exports.exports.map((x) => ({ user: <code>{x.user_id}</code>, when: date(x.created_at), status: x.status }))}
+          rows={exports.exports.map((x) => ({ user: <code>{x.user_id}</code>, when: date(x.created_at), status: label('gdprStatus', x.status) }))}
         />
       </Section>
     </>

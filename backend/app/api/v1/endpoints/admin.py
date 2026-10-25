@@ -176,23 +176,14 @@ async def get_metrics_ttfq(
         if created is not None and first is not None
     ]
     
-    if not seconds:
-        return {
-            "p50": 0,
-            "p90": 0,
-            "p95": 0,
-            "p99": 0,
-            "count": 0,
-            "segment": segment,
-        }
-    
+    # 47.9: un percentil sin alumnos suficientes es None, no 0 s.
     seconds.sort()
     n = len(seconds)
     return {
-        "p50": seconds[n // 2],
-        "p90": seconds[int(n * 0.9)] if n >= 10 else 0,
-        "p95": seconds[int(n * 0.95)] if n >= 20 else 0,
-        "p99": seconds[int(n * 0.99)] if n >= 100 else 0,
+        "p50": seconds[n // 2] if n else None,
+        "p90": seconds[int(n * 0.9)] if n >= 10 else None,
+        "p95": seconds[int(n * 0.95)] if n >= 20 else None,
+        "p99": seconds[int(n * 0.99)] if n >= 100 else None,
         "count": n,
         "segment": segment,
     }
@@ -593,7 +584,7 @@ async def get_revenue_conversions(
         "range_days": range_days,
         "registered": registered,
         "conversions": converted,
-        "conversion_rate": round(converted / registered, 4) if registered else 0.0,
+        "conversion_rate": round(converted / registered, 4) if registered else None,
         "segment": segment,
         "source": "db",
         "stripe_mode": _stripe_mode(),
@@ -631,7 +622,7 @@ async def get_revenue_churn(
     base = active + cancelled
     return {
         "window": window,
-        "churn_rate": round(cancelled / base, 4) if base else 0.0,
+        "churn_rate": round(cancelled / base, 4) if base else None,
         "cancelled_subscriptions": cancelled,
         "active_subscriptions": active,
         "segment": segment,
@@ -680,7 +671,7 @@ async def get_economy_credits(
     spent = (await db.execute(spent_q)).scalar() or 0
     expired = (await db.execute(expired_q)).scalar() or 0
 
-    sink_source_ratio = round(spent / emitted, 4) if emitted else 0.0
+    sink_source_ratio = round(spent / emitted, 4) if emitted else None
     inflation_alert = emitted > spent * 3 and days >= 30
 
     by_reason_rows = (await db.execute(by_reason_q)).all()
@@ -814,10 +805,9 @@ async def get_economy_k_factor(
     completed_referrals = await db.execute(query_referrals)
     completed = completed_referrals.scalar() or 0
     
-    k_factor = (completed / total) if total > 0 else 0
-    
+    # 47.9: sin alumnos no hay factor K (antes 0, que se lee «nadie invita»).
     return {
-        "k_factor": round(k_factor, 4),
+        "k_factor": round(completed / total, 4) if total > 0 else None,
         "total_users": total,
         "successful_referrals": completed,
         "segment": segment,
@@ -857,7 +847,7 @@ async def get_economy_scorecard(
         referred_q = referred_q.join(User, User.id == Referral.referred_id).where(User.language == segment)
     referred_count = (await db.execute(referred_q)).scalar() or 0
 
-    referral_pct = round((referred_count / total_users * 100) if total_users else 0, 2)
+    referral_pct = round(referred_count / total_users * 100, 2) if total_users else None
 
     k_q = select(func.count(Referral.id)).where(Referral.status == "credited")
     if segment != "all":
@@ -868,7 +858,7 @@ async def get_economy_scorecard(
     if segment != "all":
         all_users_q = all_users_q.where(User.language == segment)
     all_users = (await db.execute(all_users_q)).scalar() or 0
-    k_factor = round((k_completed / all_users) if all_users else 0, 4)
+    k_factor = round(k_completed / all_users, 4) if all_users else None
 
     from app.models.antifraud import FraudReviewQueue
 
@@ -880,7 +870,7 @@ async def get_economy_scorecard(
     )
     fraud_count = (await db.execute(fraud_q)).scalar() or 0
     total_activations = (await db.execute(total_activations_q)).scalar() or 0
-    fraud_pct = round((fraud_count / total_activations * 100) if total_activations else 0, 2)
+    fraud_pct = round(fraud_count / total_activations * 100, 2) if total_activations else None
 
     emitted_q = select(func.coalesce(func.sum(CreditLedger.amount), 0)).where(
         CreditLedger.amount > 0, CreditLedger.created_at >= cutoff,
@@ -894,7 +884,7 @@ async def get_economy_scorecard(
         spent_q = spent_q.select_from(CreditLedger).join(User).where(User.language == segment)
     emitted = (await db.execute(emitted_q)).scalar() or 0
     spent = (await db.execute(spent_q)).scalar() or 0
-    sink_source = round(spent / emitted, 4) if emitted else 0.0
+    sink_source = round(spent / emitted, 4) if emitted else None
 
     total_promos_q = select(func.count(PromoCode.id)).where(PromoCode.created_at >= cutoff)
     redeemed_promos_q = select(func.count(func.distinct(PromoCodeRedemption.promo_code_id))).where(
@@ -902,9 +892,13 @@ async def get_economy_scorecard(
     )
     total_promos = (await db.execute(total_promos_q)).scalar() or 0
     redeemed_promos = (await db.execute(redeemed_promos_q)).scalar() or 0
-    promo_rate = round((redeemed_promos / total_promos * 100) if total_promos else 0, 2)
+    promo_rate = round(redeemed_promos / total_promos * 100, 2) if total_promos else None
 
-    def _status(key: str, value: float) -> str:
+    # 47.9: sin denominador el valor es None y el estado «no_data»; antes un 0
+    # de fraude salía «green» y un 0 de referidos «red» sin haber nada medido.
+    def _status(key: str, value: float | None) -> str:
+        if value is None:
+            return "no_data"
         targets = SCORECARD_TARGETS[key]
         if key == "fraud_pct":
             return "green" if value <= targets["m3"] else "red"
@@ -1056,7 +1050,9 @@ async def get_kpi_dashboard(
     """Consolidated KPI dashboard (38.0 / ADR-32).
 
     Returns each KPI with its current value, the query source, and
-    M3/M6/M12 objectives. Uses "sin dato" where there is no data.
+    M3/M6/M12 objectives. `value` is None where there is no data (47.9: it
+    used to be the Spanish string "sin dato", which the contract could not tell
+    apart from any other invented placeholder).
     """
     now = datetime.now(UTC)
 
@@ -1098,9 +1094,9 @@ async def get_kpi_dashboard(
         if segment != "all":
             retained_q = retained_q.where(User.language == segment)
         retained = (await db.execute(retained_q)).scalar() or 0
-        d30: float | str = round(retained / eligible * 100, 2)
+        d30: float | None = round(retained / eligible * 100, 2)
     else:
-        d30 = "sin dato"
+        d30 = None
 
     referral_q = select(func.count(Referral.id)).where(Referral.status == "credited")
     if segment != "all":
@@ -1110,18 +1106,18 @@ async def get_kpi_dashboard(
             .where(User.language == segment)
         )
     completed_refs = (await db.execute(referral_q)).scalar() or 0
-    k_factor = round(completed_refs / total, 4) if total > 0 else "sin dato"
-    referral_pct = round(completed_refs / total * 100, 2) if total > 0 else "sin dato"
+    k_factor = round(completed_refs / total, 4) if total > 0 else None
+    referral_pct = round(completed_refs / total * 100, 2) if total > 0 else None
 
-    def _val_or_sin_dato(v: Any) -> Any:
-        return "sin dato" if total == 0 else v
+    def _val_or_none(v: Any) -> Any:
+        return None if total == 0 else v
 
     kpis = {
-        "registered":    {"value": _val_or_sin_dato(total), "query": "SELECT count(*) FROM users", "objectives": _KPI_OBJECTIVES["registered"]},
-        "paying":        {"value": _val_or_sin_dato(paying), "query": "SELECT count(*) FROM users WHERE subscription_status IN ('active','trialing')", "objectives": _KPI_OBJECTIVES["paying"]},
-        "mrr_usd":       {"value": _val_or_sin_dato(mrr), "query": "SUM(tier_price) WHERE subscription_status IN ('active','trialing')", "objectives": _KPI_OBJECTIVES["mrr_usd"]},
+        "registered":    {"value": _val_or_none(total), "query": "SELECT count(*) FROM users", "objectives": _KPI_OBJECTIVES["registered"]},
+        "paying":        {"value": _val_or_none(paying), "query": "SELECT count(*) FROM users WHERE subscription_status IN ('active','trialing')", "objectives": _KPI_OBJECTIVES["paying"]},
+        "mrr_usd":       {"value": _val_or_none(mrr), "query": "SUM(tier_price) WHERE subscription_status IN ('active','trialing')", "objectives": _KPI_OBJECTIVES["mrr_usd"]},
         "retention_d30": {"value": d30, "query": "users created>=30d ago with session in last 7d / total eligible", "objectives": _KPI_OBJECTIVES["retention_d30"]},
-        "nps":           {"value": "sin dato", "query": "no NPS survey model yet", "objectives": _KPI_OBJECTIVES["nps"]},
+        "nps":           {"value": None, "query": "no NPS survey model yet", "objectives": _KPI_OBJECTIVES["nps"]},
         "k_factor":      {"value": k_factor, "query": "completed_referrals / total_users", "objectives": _KPI_OBJECTIVES["k_factor"]},
         "referral_pct":  {"value": referral_pct, "query": "completed_referrals / total_users * 100", "objectives": _KPI_OBJECTIVES["referral_pct"]},
     }
@@ -1206,17 +1202,20 @@ async def get_metrics_engagement(
     retention_d30 = round(retained / eligible * 100, 2) if eligible > 0 else None
 
     top_skills_q = (
-        select(Skill.id, Skill.name_es, func.count(Response.id).label("attempts"))
+        select(Skill.id, Skill.name_es, Skill.name_en, func.count(Response.id).label("attempts"))
         .select_from(Response)
         .join(Question, Question.id == Response.question_id)
         .join(Skill, Skill.id == Question.skill_id)
         .where(Response.created_at >= cutoff)
-        .group_by(Skill.id, Skill.name_es)
+        .group_by(Skill.id, Skill.name_es, Skill.name_en)
         .order_by(desc("attempts"))
         .limit(10)
     )
     rows = (await db.execute(top_skills_q)).all()
-    top_skills = [{"skill_id": r[0], "name_es": r[1], "attempts": r[2]} for r in rows]
+    # 47.9: con name_en, para que el panel en inglés no enseñe el nombre en español.
+    top_skills = [
+        {"skill_id": r[0], "name_es": r[1], "name_en": r[2], "attempts": r[3]} for r in rows
+    ]
 
     return {
         "range_days": range_days,

@@ -10,6 +10,7 @@ import {
 import { Button } from '../common/Button';
 import { Modal } from '../common/Modal';
 import styles from './UsersPanel.module.css';
+import { useAdminForbidden } from './forbidden';
 
 /**
  * Admin → Usuarios (44.3, docs/PLAN_BACKOFFICE.md B2–B4): buscar, abrir la
@@ -28,6 +29,7 @@ function errorKey(err: unknown): string {
 
 export function UsersPanel() {
   const { t, i18n } = useTranslation();
+  const forbid = useAdminForbidden();
   const [q, setQ] = useState('');
   const [results, setResults] = useState<AdminUserListItem[] | null>(null);
   const [total, setTotal] = useState(0);
@@ -53,6 +55,7 @@ export function UsersPanel() {
       setResults(page.items);
       setTotal(page.total);
     } catch (err) {
+      forbid(err);
       setError(t(errorKey(err)));
     } finally {
       setBusy(false);
@@ -66,6 +69,7 @@ export function UsersPanel() {
     try {
       setDetail(await adminUsers.detail(id));
     } catch (err) {
+      forbid(err);
       setError(t(errorKey(err)));
     } finally {
       setBusy(false);
@@ -86,6 +90,7 @@ export function UsersPanel() {
       setReason('');
       setDetail(await adminUsers.detail(detail.id));
     } catch (err) {
+      forbid(err);
       setError(t(errorKey(err)));
     } finally {
       setBusy(false);
