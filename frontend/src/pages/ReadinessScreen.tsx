@@ -5,6 +5,7 @@ import { listItemVariants, listVariants } from '../lib/motion';
 import { useAppStore } from '../stores/useAppStore';
 import { useApi } from '../hooks/useApi';
 import { bandForDomain, examBand, MIN_EVIDENCE_ANSWERS } from '../lib/evidenceBand';
+import { BandBar } from '../components/common/BandBar';
 import { content as contentApi, exams, type CertificationReadiness, type DomainReadiness, type TrackRead } from '../services/api';
 import { RetiredCertNotice } from '../components/common/RetiredCertNotice';
 import { LeverCard } from '../components/readiness/LeverCard';
@@ -61,7 +62,8 @@ export function ReadinessScreen({ trackId, onExit }: Props) {
   }
 
   // ADR-60 / D-16: estado con su evidencia, no porcentaje del modelo.
-  const band = examBand(data.domains.map(bandForDomain));
+  const domainBands = data.domains.map(bandForDomain);
+  const band = examBand(domainBands);
   const answers = data.domains.reduce((sum, d) => sum + (d.answers ?? 0), 0);
   const correct = data.domains.reduce((sum, d) => sum + (d.correct ?? 0), 0);
   const domainsReady = data.domains.filter((d) => d.ready).length;
@@ -95,6 +97,15 @@ export function ReadinessScreen({ trackId, onExit }: Props) {
             ? t('readiness.whyInsufficient', { n: MIN_EVIDENCE_ANSWERS })
             : t(`bands.why.${band}`)}
         </p>
+        {/* 47.4 (ADR-72): cuántos dominios hay en cada estado, a la vista; los
+            recuentos salen de la misma banda que cada dominio lleva abajo. */}
+        <p className={styles.eyebrow}>{t('producto:readiness.domainsByBand')}</p>
+        <BandBar
+          className={styles.bandBar}
+          strong={domainBands.filter((b) => b === 'strong').length}
+          developing={domainBands.filter((b) => b === 'developing').length}
+          insufficient={domainBands.filter((b) => b === 'insufficient').length}
+        />
       </section>
 
       {lever && <LeverCard lever={lever} name={name(lever)} onPractice={() => startQuiz('study', 10, { trackId })} />}

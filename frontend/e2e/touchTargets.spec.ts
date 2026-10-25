@@ -114,6 +114,11 @@ test.describe('34.3: objetivos tactiles >= 44x44px a 390px', () => {
     await markLessonSeen(page);
 
     await page.getByRole('button', { name: 'Rutas' }).click();
+    // 47.4: primero el camino (nodos de 68 px y botones del detalle)…
+    await expect(page.getByTestId('path-detail')).toBeVisible({ timeout: 15_000 });
+    allFindings.push(...await auditTargets(page, 'Tracks — camino'));
+    // …y luego el currículo, con sus módulos plegables.
+    await page.getByRole('tab', { name: 'Currículo' }).click();
     // Dentro de <main>: desde 47.3 el engranaje de Ajustes de la barra superior
     // también lleva aria-expanded y es el primero del DOM.
     await expect(page.locator('main [aria-expanded]').first()).toBeVisible({ timeout: 15_000 });

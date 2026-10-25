@@ -108,6 +108,8 @@ for (const width of [390, 1280]) {
     const raisedP = raiseFirstSkill(page);
     await page.getByRole('button', { name: 'Rutas', exact: true }).click();
     const skillId = await raisedP;
+    // 47.4: los módulos plegables están en «Currículo»; la entrada es el camino.
+    await page.getByRole('tab', { name: 'Currículo' }).click();
     const header = page.locator('[class*="moduleHeader_"]').first();
     await expect(header).toBeVisible({ timeout: 20_000 });
     // La foto dice que esa skill estaba en «Evidencia insuficiente»; ahora está en desarrollo.
@@ -116,6 +118,9 @@ for (const width of [390, 1280]) {
     // que «desde la última visita» se prueba recargando.
     await page.reload();
     await page.getByRole('button', { name: 'Rutas', exact: true }).click();
+    // En el camino, el nodo de esa skill lo marca también.
+    await expect(page.locator('li[data-fx="band-up"]')).toHaveCount(1, { timeout: 20_000 });
+    await page.getByRole('tab', { name: 'Currículo' }).click();
     await expect(header).toHaveAttribute('data-fx', 'band-up', { timeout: 20_000 });
     await header.click();
     const up = page.locator('[data-testid="skill-band"][data-fx="band-up"]');
@@ -133,11 +138,17 @@ test('rutas con movimiento reducido: nada late aunque haya subido', async ({ pag
   const raisedP = raiseFirstSkill(page);
   await page.getByRole('button', { name: 'Rutas', exact: true }).click();
   const skillId = await raisedP;
+  await page.getByRole('tab', { name: 'Currículo' }).click();
   const header = page.locator('[class*="moduleHeader_"]').first();
   await expect(header).toBeVisible({ timeout: 20_000 });
   await seedSnapshot(page, skillId);
   await page.reload();
   await page.getByRole('button', { name: 'Rutas', exact: true }).click();
+  // 47.4: tampoco el camino marca el nodo.
+  await expect(page.getByTestId('path-detail')).toBeVisible({ timeout: 20_000 });
+  await page.waitForTimeout(500);
+  await expect(page.locator('li[data-fx]')).toHaveCount(0);
+  await page.getByRole('tab', { name: 'Currículo' }).click();
   await expect(header).toBeVisible();
   await page.waitForTimeout(500);
   await expect(header).not.toHaveAttribute('data-fx', /.+/);

@@ -49,6 +49,22 @@ beforeEach(async () => {
 afterEach(cleanup);
 
 describe('ReadinessScreen v2', () => {
+  it('47.4: una barra cuenta los dominios por estado, sin porcentajes del modelo', async () => {
+    readiness.mockResolvedValue({
+      track_id: 'track09', overall_p_known: 0.42,
+      domains: [
+        { ...dom('d1', 'Uno', 35, 0.9, true), answers: 12, correct: 11 },
+        { ...dom('d2', 'Dos', 30, 0.5), answers: 9, correct: 5 },
+        { ...dom('d3', 'Tres', 25, 0.4), answers: 8, correct: 4 },
+        { ...dom('d4', 'Cuatro', 10, 0.0), answers: 2, correct: 1 },
+      ],
+    });
+    render(<ReadinessScreen trackId="track09" onExit={() => {}} />);
+    const bar = await screen.findByRole('img', { name: 'Fuerte 1 · En desarrollo 2 · Evidencia insuficiente 1' });
+    expect(bar.closest('section')).toHaveTextContent(i18n.t('producto:readiness.domainsByBand'));
+    expect(screen.queryByText(/\b(90|50|40) ?%/)).toBeNull();
+  });
+
   it('ordena por peso y elige como palanca el dominio con más peso × lo que falta', async () => {
     render(<ReadinessScreen trackId="track09" onExit={() => {}} />);
     const lever = await screen.findByRole('region', { name: 'Tu mayor palanca' });

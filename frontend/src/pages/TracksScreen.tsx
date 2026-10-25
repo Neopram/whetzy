@@ -30,7 +30,9 @@ import { TrackIcon } from '../components/common/AppIcon';
 import { Loading } from '../components/common/Loading';
 import { Button } from '../components/common/Button';
 
-type View = 'curriculum' | 'map' | 'glossary';
+// 47.4 (ADR-72): el camino por skill es la vista de entrada; el currículo
+// (descripciones, saltar módulo) y el glosario siguen al lado.
+type View = 'path' | 'curriculum' | 'glossary';
 type Filter = 'all' | 'learn' | 'cert';
 type StartQuiz = (mode: 'study', total: number, opts?: { trackId?: string; skillId?: string }) => void;
 
@@ -221,8 +223,11 @@ function TrackDetail({ track, lang, onBrowse }: { track: TrackRead; lang: 'es' |
   const setActiveTrack = useAppStore((s) => s.setActiveTrack);
   // 43.4 (D5): al hacer tuya una ruta sin progreso se ofrece su prueba de nivel.
   const [offerPlacement, setOfferPlacement] = useState(false);
-  const [view, setView] = useState<View>('curriculum');
+  const [view, setView] = useState<View>('path');
   const cur = useApi(() => progressApi.curriculum(track.id), [track.id]);
+  // Las que el FSRS da por vencidas hoy en esta ruta: el camino las hace latir.
+  const due = useApi(() => progressApi.decaying(1, 20, track.id), [track.id]);
+  const dueIds = new Set((due.data ?? []).filter((d) => d.days_until_due <= 0).map((d) => d.skill_id));
   // 43.6 (ADR-65 D8): la entrada a Proyectos sale solo si la ruta tiene alguno.
   const trackProjects = useApi(() => projectsApi.list(track.id), [track.id]);
   const openProjects = useAppStore((s) => s.openProjects);
@@ -410,7 +415,7 @@ function TrackDetail({ track, lang, onBrowse }: { track: TrackRead; lang: 'es' |
       </div>
 
       <div className={styles.viewToggle} role="tablist" aria-label={name}>
-        {(['curriculum', 'map', 'glossary'] as View[]).map((v) => (
+        {(['path', 'curriculum', 'glossary'] as View[]).map((v) => (
           <button
             key={v}
             type="button"
@@ -432,17 +437,15 @@ function TrackDetail({ track, lang, onBrowse }: { track: TrackRead; lang: 'es' |
             <Loading label={t('tracks.loading')} shape="line" />
           ) : cur.error || !cur.data ? (
             cur.error ? <p className={styles.muted}>{cur.error}</p> : <Loading label={t('tracks.loading')} shape="line" />
-          ) : view === 'map' ? (
+          ) : view === 'path' ? (
             <ProgressMap
               modules={modules}
               lang={lang}
-              onSelect={(mod) => {
-                if (mod.status === 'locked') return;
-                // 32.4: sin ninguna lección vista en el módulo, el backend
-                // bloquearía el quiz igual: directo a la lección.
-                if (!mod.skills.some(canPractice)) startLesson(weakestSkill(mod.skills));
-                else startQuiz('study', 10, { trackId: track.id });
-              }}
+              dueIds={dueIds}
+              risen={risen}
+              onLesson={startLesson}
+              onPractice={(skillId) => startQuiz('study', 10, { trackId: track.id, skillId })}
+              onReview={(skillId) => startQuiz('review', 10, { skillId })}
             />
           ) : (
             <Curriculum

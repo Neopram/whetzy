@@ -59,6 +59,8 @@ afterEach(cleanup);
 
 async function openModule() {
   render(<TracksScreen />);
+  // 47.4: la vista de entrada es el camino; los módulos plegables están en «Currículo».
+  fireEvent.click(await screen.findByRole('tab', { name: /Currículo|Curriculum/ }));
   fireEvent.click(await screen.findByRole('button', { expanded: false }));
 }
 

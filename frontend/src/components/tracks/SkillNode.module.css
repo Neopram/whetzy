@@ -27,6 +27,13 @@
   outline-offset: 3px;
 }
 
+/* 47.4: sin empezar, contorno punteado neutro (aún no hay nada que evaluar). */
+.node[data-state="new"] {
+  --node-fill: var(--le-bg-elevated);
+  outline: 2px dashed var(--le-text-muted);
+  outline-offset: 3px;
+}
+
 .node[aria-pressed="true"] {
   outline: 3px solid var(--le-brand);
   outline-offset: 4px;

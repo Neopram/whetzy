@@ -35,6 +35,12 @@ describe('SkillNode', () => {
     expect(onClick).toHaveBeenCalledTimes(1);
   });
 
+  it('sin respuestas todavía dice «Sin empezar», no una banda', () => {
+    render(<SkillNode name="VPC" band="insufficient" fresh onClick={() => {}} />);
+    const node = screen.getByRole('button', { name: 'VPC · Sin empezar' });
+    expect(node).toHaveAttribute('data-state', 'new');
+  });
+
   it('en inglés', async () => {
     await i18n.changeLanguage('en');
     render(<SkillNode name="IAM" band="strong" due onClick={() => {}} />);

@@ -1,192 +1,148 @@
-import { DUR } from '../../lib/motion';
-import { useRef, useCallback } from 'react';
-import { motion } from 'framer-motion';
+import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import type { CurriculumModule } from '../../services/api';
+import type { CurriculumModule, CurriculumSkill } from '../../services/api';
+import { bandForSkill } from '../../lib/evidenceBand';
+import { canPractice } from '../../lib/nextStep';
+import { BandChip } from '../common/BandChip';
+import { Button } from '../common/Button';
+import { SkillNode } from './SkillNode';
 import styles from './ProgressMap.module.css';
 
 interface ProgressMapProps {
   modules: CurriculumModule[];
   lang: 'es' | 'en';
-  onSelect: (mod: CurriculumModule) => void;
+  /** Skills que el FSRS da por vencidas hoy (`/progress/decaying`). */
+  dueIds: ReadonlySet<string>;
+  /** Subieron de banda desde la última visita a Rutas (46.15 B). */
+  risen: ReadonlySet<string>;
+  onLesson: (skillId: string) => void;
+  onPractice: (skillId: string) => void;
+  onReview: (skillId: string) => void;
 }
 
-// Zigzag layout: 3 columns
-const COLS = 3;
-const NODE_R = 28;
-const COL_GAP = 100;
-const ROW_GAP = 90;
-const PAD_X = 50;
-const PAD_Y = 50;
+/** El zigzag: el carril de cada nodo, por su posición en todo el camino. */
+const LANES = [0, 1, 2, 1, 0, -1, -2, -1];
 
-function nodePos(i: number): [number, number] {
-  const row = Math.floor(i / COLS);
-  const col = i % COLS;
-  const x = row % 2 === 0 ? PAD_X + col * COL_GAP : PAD_X + (COLS - 1 - col) * COL_GAP;
-  const y = PAD_Y + row * ROW_GAP;
-  return [x, y];
+/** De entrada, la primera skill sin dominar de un módulo abierto. */
+function firstOpen(modules: CurriculumModule[]): string | null {
+  for (const m of modules) {
+    if (m.status === 'locked') continue;
+    const s = m.skills.find((x) => !x.mastered);
+    if (s) return s.skill_id;
+  }
+  return null;
 }
 
-function statusColor(status: CurriculumModule['status'], mastery: number) {
-  if (status === 'locked') return 'var(--le-border)';
-  if (mastery >= 0.8) return 'var(--le-green)';
-  if (mastery >= 0.4) return 'var(--le-brand)';
-  return 'var(--le-orange)';
-}
-
-function statusBg(status: CurriculumModule['status'], mastery: number) {
-  if (status === 'locked') return 'var(--le-border-light)';
-  if (mastery >= 0.8) return 'var(--le-green-light)';
-  if (mastery >= 0.4) return 'var(--le-brand-light)';
-  return 'var(--le-orange-light)';
-}
-
-function buildPath(positions: [number, number][]): string {
-  if (positions.length < 2) return '';
-  const pts = positions.map(([x, y]) => `${x},${y}`).join(' L ');
-  return `M ${pts}`;
-}
-
-export function ProgressMap({ modules, lang, onSelect }: ProgressMapProps) {
+/** 47.4 (ADR-72): el camino de una ruta, skill a skill. Cada módulo es un tramo;
+ *  tocar un nodo abre debajo lo que se puede hacer con esa skill. */
+export function ProgressMap({ modules, lang, dueIds, risen, onLesson, onPractice, onReview }: ProgressMapProps) {
   const { t } = useTranslation();
-  const positions = modules.map((_, i) => nodePos(i));
-  const totalH = modules.length > 0 ? PAD_Y * 2 + Math.ceil(modules.length / COLS) * ROW_GAP : 200;
-  const totalW = PAD_X * 2 + (COLS - 1) * COL_GAP;
-  const unlockedCount = modules.filter(m => m.status !== 'locked').length;
-  const progressPath = buildPath(positions.slice(0, unlockedCount));
-  const fullPath = buildPath(positions);
-  const svgRef = useRef<SVGSVGElement>(null);
-
-  const handleKey = useCallback((e: React.KeyboardEvent, mod: CurriculumModule) => {
-    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onSelect(mod); }
-  }, [onSelect]);
+  const ordered = [...modules].sort((a, b) => a.order - b.order);
+  const [selected, setSelected] = useState<string | null>(() => firstOpen(ordered));
+  const name = (x: { name_es: string; name_en: string }) => (lang === 'es' ? x.name_es : x.name_en);
+  let index = 0;
 
   return (
-    <div className={styles.container}>
-      <svg
-        ref={svgRef}
-        viewBox={`0 0 ${totalW} ${totalH}`}
-        className={styles.svg}
-        role="list"
-        aria-label={t('tracks.skillMap')}
-      >
-        <path className={styles.trackPath} d={fullPath} />
-        {progressPath && (
-          <motion.path
-            className={styles.trackPathProgress}
-            d={progressPath}
-            initial={{ pathLength: 0 }}
-            animate={{ pathLength: 1 }}
-            transition={{ duration: DUR.milestone, ease: 'easeInOut', delay: 0.3 }}
-          />
-        )}
-
-        {modules.map((mod, i) => {
-          const [cx, cy] = positions[i];
-          const mastery = mod.average_mastery ?? 0;
-          const locked = mod.status === 'locked';
-          const completed = mod.status === 'completed';
-          const isCurrent = !locked && !completed && i === unlockedCount - 1;
-          const fill = statusColor(mod.status, mastery);
-          const bg = statusBg(mod.status, mastery);
-          const mastered = (mod.skills ?? []).filter((sk) => sk.mastered).length;
-          const label = lang === 'es' ? mod.name_es : mod.name_en;
-          const shortLabel = label.length > 12 ? label.slice(0, 11) + '…' : label;
-          const circleLen = 2 * Math.PI * (NODE_R - 4);
-
-          return (
-            <g
-              key={mod.id}
-              role="listitem"
-              tabIndex={locked ? -1 : 0}
-              className={styles.nodeGroup}
-              onClick={() => !locked && onSelect(mod)}
-              onKeyDown={(e) => !locked && handleKey(e, mod)}
-              aria-label={`${label} — ${t('tracks.moduleMastered', { mastered, total: mod.skills?.length ?? 0 })}`}
-              aria-disabled={locked}
-            >
-              {isCurrent && (
-                <motion.circle
-                  cx={cx} cy={cy} r={NODE_R + 8}
-                  fill="none"
-                  stroke="var(--le-brand)"
-                  strokeWidth={2}
-                  strokeOpacity={0.3}
-                  animate={{ scale: [1, 1.15, 1], opacity: [0.4, 0.1, 0.4] }}
-                  // fx-budget: pulso del nodo actual, la única espera en bucle (plan §7.6).
-                  transition={{ duration: 2, repeat: Infinity, ease: 'easeInOut' }}
-                  style={{ transformOrigin: `${cx}px ${cy}px` }}
-                />
-              )}
-              {isCurrent && (
-                <circle cx={cx} cy={cy} r={NODE_R + 4} fill="var(--le-brand)" opacity={0.12} />
-              )}
-              <motion.circle
-                cx={cx} cy={cy} r={NODE_R}
-                fill={bg}
-                stroke={fill}
-                strokeWidth={locked ? 2 : 3}
-                className={styles.nodeCircle}
-                initial={{ scale: 0, opacity: 0 }}
-                animate={{ scale: 1, opacity: 1 }}
-                transition={{ delay: i * 0.05, type: 'spring', stiffness: 300, damping: 20 }}
-                style={{ transformOrigin: `${cx}px ${cy}px` }}
+    <div className={styles.path}>
+      {ordered.map((m) => {
+        const locked = m.status === 'locked';
+        const prerequisite = ordered.find((p) => p.id === m.prerequisite_id);
+        const mastered = m.skills.filter((s) => s.mastered).length;
+        // Bloqueado, el tramo es solo su cabecera: con todos los nodos de los
+        // módulos cerrados el camino medía 8.300 px a 390 de ancho.
+        const sub = locked
+          ? `${prerequisite ? t('tracks.unlockWith', { name: name(prerequisite) }) : t('tracks.lockNote')} · ${m.skills.length} ${t('tracks.skills')}`
+          : t('tracks.moduleMastered', { mastered, total: m.skills.length });
+        const open = m.skills.find((s) => s.skill_id === selected);
+        const headId = `path-${m.id}`;
+        return (
+          <section key={m.id} className={styles.module} data-status={m.status} aria-labelledby={headId}>
+            <header className={styles.head}>
+              <span className={styles.step} aria-hidden="true">{m.status === 'completed' ? '✓' : m.order}</span>
+              <span className={styles.headText}>
+                <h3 id={headId} className={styles.name}>{name(m)}</h3>
+                <span className={styles.sub}>{sub}</span>
+              </span>
+            </header>
+            {!locked && (
+              <ol className={styles.nodes}>
+                {m.skills.map((s) => {
+                  const lane = LANES[index++ % LANES.length];
+                  return (
+                    <li
+                      key={s.skill_id}
+                      className={styles.slot}
+                      data-lane={lane}
+                      data-fx={risen.has(s.skill_id) ? 'band-up' : undefined}
+                      style={{ '--lane': lane } as React.CSSProperties}
+                    >
+                      <SkillNode
+                        name={name(s)}
+                        band={bandForSkill(s)}
+                        fresh={s.attempts === 0}
+                        due={dueIds.has(s.skill_id)}
+                        pressed={selected === s.skill_id}
+                        onClick={() => setSelected(s.skill_id)}
+                      />
+                    </li>
+                  );
+                })}
+              </ol>
+            )}
+            {open && !locked && (
+              <SkillDetail
+                skill={open}
+                name={name(open)}
+                due={dueIds.has(open.skill_id)}
+                onLesson={onLesson}
+                onPractice={onPractice}
+                onReview={onReview}
               />
-              {!locked && mastery > 0 && (
-                <motion.circle
-                  cx={cx} cy={cy}
-                  r={NODE_R - 4}
-                  fill="none"
-                  stroke={fill}
-                  strokeWidth={4}
-                  strokeOpacity={0.4}
-                  strokeLinecap="round"
-                  strokeDasharray={`0 ${circleLen}`}
-                  strokeDashoffset={circleLen * 0.25}
-                  animate={{ strokeDasharray: `${circleLen * mastery} ${circleLen}` }}
-                  transition={{ duration: DUR.milestone, delay: i * 0.05 + 0.4, ease: 'easeOut' }}
-                />
-              )}
-              {locked ? (
-                <text x={cx} y={cy} className={styles.nodeIcon} fontSize={16}>&#x1F512;</text>
-              ) : completed ? (
-                <text x={cx} y={cy} className={styles.nodeIcon} fontSize={18} fill="var(--le-green)">&#x2713;</text>
-              ) : (
-                <text x={cx} y={cy} className={styles.nodeIcon} fill={fill} fontWeight="900" fontSize={15}>
-                  {String(i + 1)}
-                </text>
-              )}
-              {!locked && mastered > 0 && (
-                <g transform={`translate(${cx + NODE_R - 6}, ${cy - NODE_R + 6})`}>
-                  <circle r={9} fill={fill} />
-                  <text className={styles.masteryBadge} fill="#fff">{mastered}</text>
-                </g>
-              )}
-              <text
-                x={cx} y={cy + NODE_R + 14}
-                className={styles.nodeLabel}
-                fill={locked ? 'var(--le-text-muted)' : 'var(--le-text-secondary)'}
-              >
-                {shortLabel}
-              </text>
-            </g>
-          );
-        })}
-      </svg>
+            )}
+          </section>
+        );
+      })}
+    </div>
+  );
+}
 
-      <div className={styles.legend}>
-        {[
-          { color: 'var(--le-green)',  key: 'tracks.legendMastered' },
-          { color: 'var(--le-brand)',  key: 'tracks.legendInProgress' },
-          { color: 'var(--le-orange)', key: 'tracks.legendStarted' },
-          { color: 'var(--le-border)', key: 'tracks.legendLocked' },
-        ].map(({ color, key }) => (
-          <div key={key} className={styles.legendItem}>
-            <div className={styles.legendDot} style={{ background: color }} />
-            <span>{t(key)}</span>
-          </div>
-        ))}
+function SkillDetail({ skill: s, name, due, onLesson, onPractice, onReview }: {
+  skill: CurriculumSkill;
+  name: string;
+  due: boolean;
+  onLesson: (skillId: string) => void;
+  onPractice: (skillId: string) => void;
+  onReview: (skillId: string) => void;
+}) {
+  const { t } = useTranslation();
+  // 32.4 / 43.5: el backend responde `needs_lesson` si no se vio la lección
+  // (o no se desbloqueó la práctica): el botón lo dice antes de pulsarlo.
+  const practicable = canPractice(s);
+  return (
+    <div className={styles.detail} data-testid="path-detail" aria-live="polite">
+      <p className={styles.detailHead}>
+        <strong className={styles.detailName}>{name}</strong>
+        {s.attempts > 0 && <BandChip band={bandForSkill(s)} />}
+      </p>
+      <p className={styles.evidence}>
+        {s.attempts > 0
+          ? t('bands.evidence', { answers: s.attempts, correct: s.correct_count })
+          : t('producto:path.noAnswers')}
+      </p>
+      <div className={styles.actions}>
+        <Button type="button" variant="secondary" onClick={() => onLesson(s.skill_id)}>
+          {t('producto:path.lesson')}
+        </Button>
+        <Button type="button" variant="success" disabled={!practicable} onClick={() => onPractice(s.skill_id)}>
+          {t('producto:path.practice')}
+        </Button>
+        {due && (
+          <Button type="button" onClick={() => onReview(s.skill_id)}>
+            {t('producto:path.review')}
+          </Button>
+        )}
       </div>
+      {!practicable && <p className={styles.note}>{t('producto:path.needsLesson')}</p>}
     </div>
   );
 }

@@ -101,7 +101,17 @@ test.describe('WCAG 2.2 AA — axe-core', () => {
     await registerUser(page, { username, displayName: 'A11y Tracks' });
 
     await page.getByRole('button', { name: 'Rutas' }).click();
-    // The module spine carries the status badges — the green/brand tint pills.
+    // 47.4: la vista de entrada es el camino por skill, con su detalle abierto.
+    await expect(page.getByTestId('path-detail')).toBeVisible({ timeout: 20_000 });
+
+    await waitForAnimations(page);
+    const path = await new AxeBuilder({ page })
+      .withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa'])
+      .analyze();
+    expect(path.violations, formatViolations(path.violations)).toHaveLength(0);
+
+    // Y el currículo: the module spine carries the status badges — the green/brand tint pills.
+    await page.getByRole('tab', { name: 'Currículo' }).click();
     await expect(page.locator('[class*="moduleHeader_"]').first()).toBeVisible({ timeout: 20_000 });
 
     await waitForAnimations(page);

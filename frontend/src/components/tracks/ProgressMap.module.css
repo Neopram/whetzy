@@ -1,92 +1,108 @@
-.container {
-  width: 100%;
-  padding: 8px 0 16px;
-  overflow-x: hidden;
+/* 47.4 (ADR-72): el camino de una ruta, skill a skill, en zigzag. */
+.path {
+  display: grid;
+  gap: var(--le-space-lg);
+  padding-block: var(--le-space-sm) var(--le-space-lg);
 }
 
-.svg {
-  width: 100%;
-  display: block;
+.module {
+  display: grid;
+  gap: var(--le-space-md);
 }
 
-/* Path track line */
-.trackPath {
-  stroke: var(--le-border);
-  stroke-width: 3;
-  fill: none;
-  stroke-linecap: round;
-  stroke-dasharray: 8 6;
-}
-
-.trackPathProgress {
-  stroke: var(--le-brand);
-  stroke-width: 3;
-  fill: none;
-  stroke-linecap: round;
-}
-
-/* Node wrappers */
-.nodeGroup { cursor: pointer; }
-.nodeGroup:focus-visible { outline: none; }
-
-/* Node circle states */
-.nodeCircle {
-  transition: filter 0.2s ease;
-}
-.nodeGroup:hover .nodeCircle { filter: brightness(1.1); }
-.nodeGroup:focus-visible .nodeCircle { filter: drop-shadow(0 0 6px var(--le-brand)); }
-
-/* Labels */
-.nodeLabel {
-  font-family: var(--le-font);
-  font-size: 10px;
-  font-weight: 700;
-  fill: var(--le-text-secondary);
-  text-anchor: middle;
-  dominant-baseline: central;
-  pointer-events: none;
-  user-select: none;
-}
-
-.nodeIcon {
-  font-size: 14px;
-  text-anchor: middle;
-  dominant-baseline: central;
-  pointer-events: none;
-  user-select: none;
-}
-
-/* Mastery badge */
-.masteryBadge {
-  font-family: var(--le-font);
-  font-size: 9px;
-  font-weight: 800;
-  text-anchor: middle;
-  dominant-baseline: central;
-}
-
-/* Legend */
-.legend {
-  display: flex;
-  gap: 12px;
-  justify-content: center;
-  flex-wrap: wrap;
-  margin-top: 8px;
-  padding: 0 16px;
-}
-
-.legendItem {
+.head {
   display: flex;
   align-items: center;
-  gap: 5px;
-  font-size: 11px;
-  font-weight: 700;
-  color: var(--le-text-secondary);
+  gap: var(--le-space-sm);
+  padding: var(--le-space-sm) var(--le-space-md);
+  border-radius: var(--le-radius-card);
+  background: var(--le-brand);
+  color: var(--le-text-inverse);
+  box-shadow: 0 var(--le-depth) 0 color-mix(in srgb, var(--le-brand) 55%, var(--le-shadow-mix));
 }
 
-.legendDot {
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  flex-shrink: 0;
+.module[data-status="completed"] .head {
+  background: var(--le-band-strong);
+  box-shadow: 0 var(--le-depth) 0 color-mix(in srgb, var(--le-band-strong) 55%, var(--le-shadow-mix));
 }
+
+.module[data-status="locked"] .head {
+  background: var(--le-surface-2);
+  color: var(--le-text-secondary);
+  box-shadow: 0 var(--le-depth) 0 var(--le-border);
+}
+
+.step {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: var(--le-radius-full);
+  background: color-mix(in srgb, currentColor 18%, transparent);
+  font-weight: var(--le-fw-bold);
+}
+
+.headText { display: grid; gap: 2px; min-width: 0; }
+
+.name {
+  margin: 0;
+  font-size: var(--le-fs-md);
+  font-weight: var(--le-fw-bold);
+  line-height: 1.2;
+}
+
+.sub { font-size: var(--le-fs-sm); }
+
+.nodes {
+  display: grid;
+  justify-items: center;
+  gap: var(--le-space-md);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Cada nodo se aparta de la línea central según su carril (-2…2). */
+.slot {
+  translate: calc(var(--lane, 0) * 44px) 0;
+}
+
+@media (max-width: 360px) {
+  .slot { translate: calc(var(--lane, 0) * 28px) 0; }
+}
+
+.detail {
+  display: grid;
+  gap: var(--le-space-xs);
+  padding: var(--le-space-md);
+  border: 1px solid var(--le-border);
+  border-radius: var(--le-radius-card);
+  background: var(--le-surface);
+  box-shadow: 0 3px 0 var(--le-border);
+}
+
+.detailHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--le-space-xs);
+  margin: 0;
+}
+
+.detailName { font-size: var(--le-fs-md); color: var(--le-text); }
+
+.evidence,
+.note {
+  margin: 0;
+  font-size: var(--le-fs-sm);
+  color: var(--le-text-muted);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--le-space-xs);
+}
+
+.actions > * { flex: 1 1 8rem; }

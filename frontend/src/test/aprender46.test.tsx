@@ -95,6 +95,8 @@ async function openTracks() {
   m(progressApi.curriculum).mockResolvedValue(curriculum());
   m(projectsApi.list).mockResolvedValue([]);
   render(<TracksScreen />);
+  // 47.4: la vista de entrada es el camino; los módulos plegables están en «Currículo».
+  fireEvent.click(await screen.findByRole('tab', { name: /Currículo|Curriculum/ }));
   return screen.findByRole('button', { expanded: false });
 }
 
