@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { Fragment, useEffect, useState } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
 import { Card } from '../components/common/Card';
@@ -10,6 +10,8 @@ import { listItemVariants, listVariants } from '../lib/motion';
 import { GameIcon, type GameIconName } from '../components/common/AppIcon';
 import { Loading } from '../components/common/Loading';
 import { Button } from '../components/common/Button';
+import { emit as emitFx } from '../lib/feedbackFx';
+import { useAppStore } from '../stores/useAppStore';
 
 const TIER_META: Record<string, { icon: GameIconName }> = {
   bronze: { icon: 'bronce' }, silver: { icon: 'plata' }, gold: { icon: 'oro' },
@@ -35,6 +37,18 @@ export function LeagueScreen() {
   const [saveError, setSaveError] = useState(false);
   const data = override ?? fetched.data;
   const { loading, error } = fetched;
+  const userId = useAppStore((s) => s.user.id);
+  const movement = data?.last_week_movement;
+  // 47.6 (ADR-72): haber subido de liga suena una vez por semana; bajar, no.
+  useEffect(() => {
+    if (movement !== 'promoted' || !data) return;
+    const key = `whetzy_fx_league_${userId}_${data.week_start}`;
+    try {
+      if (localStorage.getItem(key)) return;
+      localStorage.setItem(key, '1');
+    } catch { /* sin almacenamiento: suena igual, una vez por montaje */ }
+    emitFx({ type: 'league_move' });
+  }, [movement, data, userId]);
 
   async function toggleParticipation(next: boolean) {
     setSaving(true);
@@ -69,8 +83,8 @@ export function LeagueScreen() {
     ? t(`league.tiers.${data.league.tier}`)
     : data.league.name;
   const top3 = data.standings.slice(0, 3);
-  // 46.13: podio y filas entran escalonados; la ▲ late una vez. Sin ceremonia de
-  // ascenso: el servidor aún no aplica ascensos (plan §6.2).
+  // 46.13: podio y filas entran escalonados; la ▲ late una vez. El ascenso lo
+  // aplica el servidor al abrir la semana (2026-10-21) y se anuncia arriba (47.6).
   const stagger = reduce
     ? {}
     : { 'data-enter': 'stagger', variants: listVariants, initial: 'initial', animate: 'animate' } as const;
@@ -96,6 +110,13 @@ export function LeagueScreen() {
         <p className={styles.optNote}>{t('league.optionalNote')}</p>
         {saveError && <p className={styles.optNote} role="alert">{t('league.participationError')}</p>}
       </div>
+
+      {(movement === 'promoted' || movement === 'demoted') && (
+        <p className={`${styles.moved} ${movement === 'promoted' ? styles.movedUp : ''}`} role="status" data-testid="league-moved">
+          {movement === 'promoted' && <GameIcon name="trofeo" size={24} />}
+          {t(movement === 'promoted' ? 'producto:leagueMove.up' : 'producto:leagueMove.down')}
+        </p>
+      )}
 
       {!data.participating && (
         <Card>
@@ -125,7 +146,20 @@ export function LeagueScreen() {
         {rest.length === 0 && top3.length <= 1 && <p className={styles.loading}>{t('league.soloWeek')}</p>}
         <motion.div data-testid="league-rows" {...stagger}>
         {rest.map((p) => (
-          <motion.div key={p.user_id} className={`${styles.row} ${p.is_current_user ? styles.rowUser : ''}`} variants={listItemVariants}>
+          <Fragment key={p.user_id}>
+          {/* 47.6: dónde acaba el ascenso y dónde empieza el descenso. El
+              servidor pone las zonas a 0 por debajo de 10 miembros. */}
+          {data.promotion_zone > 0 && p.rank === data.promotion_zone + 1 && (
+            <p className={`${styles.zoneLine} ${styles.zoneUp}`} data-testid="zone-line-up">▲ {t('league.promotionZone')}</p>
+          )}
+          {data.demotion_zone > 0 && p.rank === data.total_members - data.demotion_zone + 1 && (
+            <p className={`${styles.zoneLine} ${styles.zoneDown}`} data-testid="zone-line-down">▼ {t('league.demotionZone')}</p>
+          )}
+          <motion.div
+            className={`${styles.row} ${p.is_current_user ? styles.rowUser : ''}`}
+            aria-current={p.is_current_user ? 'true' : undefined}
+            variants={listItemVariants}
+          >
             <span className={styles.rowRank}>{p.rank}</span>
             <span className={styles.rowAvatar}>{p.avatar_emoji}</span>
             <div className={styles.rowInfo}>
@@ -147,6 +181,7 @@ export function LeagueScreen() {
               <span className={styles.rowDemote} role="img" aria-label={t('league.demotionZone')}>▼</span>
             )}
           </motion.div>
+          </Fragment>
         ))}
         </motion.div>
       </Card>}

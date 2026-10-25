@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { emit as emitFx } from '../lib/feedbackFx';
 import { Capacitor } from '@capacitor/core';
 import { useReducedMotion } from 'framer-motion';
 
@@ -88,6 +89,7 @@ export default function WalletScreen() {
     try {
       const report = await masteryReports.buy(reportRequest);
       setReportCode(report.code);
+      emitFx({ type: 'purchase' }); // 47.6
       setReportRequest(crypto.randomUUID()); // el siguiente es otra compra
       await load();
     } catch {
@@ -106,6 +108,7 @@ export default function WalletScreen() {
     try {
       const result = await economy.redeemPromo(code);
       setPromoMsg({ ok: true, text: t('wallet.redeemSuccess', { credits: result.credits }) });
+      emitFx({ type: 'purchase' }); // 47.6
       if (balance) setCountFrom(balance.balance);
       setBalance((prev) => prev ? { ...prev, balance: result.balance } : prev);
       setPromoCode('');

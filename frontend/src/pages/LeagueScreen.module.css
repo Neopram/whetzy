@@ -121,6 +121,51 @@
   margin: 0 calc(var(--le-space-lg) * -1);
   padding: var(--le-space-sm) var(--le-space-lg);
   border-radius: var(--le-radius-md);
+  /* 47.6: la fila propia, con contorno y relieve, como un nodo del camino. */
+  outline: 2px solid var(--le-green);
+  outline-offset: -2px;
+  box-shadow: 0 3px 0 color-mix(in srgb, var(--le-green) 55%, var(--le-shadow-mix));
+}
+
+/* 47.6: la línea entre zonas, como en Duolingo: una raya con su nombre. */
+.zoneLine {
+  display: flex;
+  align-items: center;
+  gap: var(--le-space-xs);
+  margin: var(--le-space-xs) 0;
+  font-size: var(--le-fs-xs);
+  font-weight: var(--le-fw-bold);
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+}
+
+.zoneLine::after {
+  content: '';
+  flex: 1;
+  border-top: 2px dashed currentColor;
+  opacity: 0.6;
+}
+
+.zoneUp { color: var(--le-success-text); }
+.zoneDown { color: var(--le-danger-text); }
+
+/* 47.6: el aviso de cambio de liga de la semana pasada. */
+.moved {
+  display: flex;
+  align-items: center;
+  gap: var(--le-space-sm);
+  margin: 0;
+  padding: var(--le-space-sm) var(--le-space-md);
+  border: 1px solid var(--le-border);
+  border-radius: var(--le-radius-card);
+  background: var(--le-surface);
+  color: var(--le-text);
+  font-weight: var(--le-fw-semibold);
+}
+
+.movedUp {
+  border-color: var(--le-gold);
+  box-shadow: 0 3px 0 color-mix(in srgb, var(--le-gold) 55%, var(--le-shadow-mix));
 }
 
 .rowRank {

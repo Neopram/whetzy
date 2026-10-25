@@ -225,9 +225,10 @@ const defaultUser: UserProfile = {
   displayName: 'Federico G.',
   avatarEmoji: '🧠',
   email: '',
-  level: 12,
+  // 47.6: el nivel del marcador de posición sale de la misma regla que el backend.
+  level: levelFromXp(4320),
   totalXp: 4320,
-  xpToNextLevel: 6600,
+  xpToNextLevel: xpForLevel(levelFromXp(4320)),
   currentStreak: 14,
   maxStreak: 23,
   streakFreezeAvailable: 1,

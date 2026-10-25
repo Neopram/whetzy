@@ -4,6 +4,7 @@ import { Button } from '../common/Button';
 import { useApi } from '../../hooks/useApi';
 import { ApiError, economy, type StreakFreezeQuote } from '../../services/api';
 import { useAppStore } from '../../stores/useAppStore';
+import { emit as emitFx } from '../../lib/feedbackFx';
 import styles from './StreakFreezeShop.module.css';
 
 /** Id por intento de compra. Se reutiliza en los reintentos del mismo intento
@@ -44,6 +45,7 @@ export function StreakFreezeShop() {
     try {
       const r = await economy.buyStreakFreeze(requestId.current);
       updateUser({ streakFreezeAvailable: r.held });
+      emitFx({ type: 'purchase' }); // 47.6
       requestId.current = null;
       setMessage(t('home.freezeShop.bought', { count: r.held }));
       setPhase('done');
