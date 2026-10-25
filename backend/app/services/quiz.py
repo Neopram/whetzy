@@ -316,6 +316,19 @@ async def _candidate_skill_ids(
 
     now = _now()
 
+    # Hoy por dominios (2026-10-26): la fila de un módulo o de un dominio del
+    # examen practica solo sus skills. El alcance se fija aquí, una vez, y manda
+    # tanto sobre los repasos vencidos como sobre el estudio (verificador §7 de
+    # 47.10: en review los vencidos salían antes del filtro).
+    allowed: set[str] | None = None
+    if module_id is not None or domain_id is not None:
+        scope_query = select(Skill.id)
+        if module_id is not None:
+            scope_query = scope_query.where(Skill.module_id == module_id)
+        if domain_id is not None:
+            scope_query = scope_query.where(Skill.domain_id == domain_id)
+        allowed = set((await db.scalars(scope_query)).all())
+
     if mode == "review":
         query = select(UserSkillState.skill_id).where(
             UserSkillState.user_id == user.id,
@@ -328,6 +341,8 @@ async def _candidate_skill_ids(
             ).where(Module.track_id == track_id)
         result = await db.execute(query)
         due = [row[0] for row in result.all()]
+        if allowed is not None:
+            due = [sid for sid in due if sid in allowed]
         if due:
             # Un repaso vencido no basta: su lección tiene que estar vista
             # (§7 de 43.5; el repaso pudo programarlo un simulacro).
@@ -384,17 +399,9 @@ async def _candidate_skill_ids(
         ):
             unlocked_skill_ids.extend(s.id for s in module.skills)
 
-    # Hoy por dominios (2026-10-26): la fila de un módulo o de un dominio del
-    # examen practica solo sus skills. Se filtra DESPUÉS del desbloqueo, que
-    # necesita el módulo anterior del mismo track en `modules`.
-    if module_id is not None or domain_id is not None:
-        allowed = {
-            s.id
-            for m in modules
-            for s in m.skills
-            if (module_id is None or m.id == module_id)
-            and (domain_id is None or s.domain_id == domain_id)
-        }
+    # El alcance se aplica DESPUÉS del desbloqueo, que necesita el módulo
+    # anterior del mismo track en `modules`.
+    if allowed is not None:
         unlocked_skill_ids = [sid for sid in unlocked_skill_ids if sid in allowed]
 
     if not unlocked_skill_ids:

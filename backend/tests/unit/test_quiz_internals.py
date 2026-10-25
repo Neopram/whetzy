@@ -539,6 +539,37 @@ class TestCandidateSkillIds:
         assert (got, reason) == ([], "no_skills")
 
     @pytest.mark.asyncio
+    async def test_review_mode_keeps_the_module_and_domain_scope(
+        self, db_session, user: User
+    ) -> None:
+        """Verificador §7 de 47.10: en modo review los repasos vencidos salían antes
+        del filtro de módulo/dominio, así que `module_id` devolvía skills de otros
+        módulos. El alcance manda también sobre los vencidos."""
+        from datetime import UTC, datetime, timedelta
+
+        await build_track(db_session)
+        db_session.add(Domain(id="domX", track_id="trkA", name_es="X", name_en="X", weight_pct=100, order=1))
+        (await db_session.get(Skill, "trkA_m0_s0")).domain_id = "domX"
+        past = datetime.now(UTC) - timedelta(days=1)
+        db_session.add_all([
+            UserSkillState(user_id=user.id, skill_id="trkA_m0_s0", attempts=3, fsrs_due=past),
+            UserSkillState(user_id=user.id, skill_id="trkA_m1_s0", attempts=3, fsrs_due=past),
+        ])
+        await db_session.commit()
+        await mark_lesson_seen(db_session, user.id, "trkA_m0_s0", "trkA_m1_s0")
+
+        got, reason = await _candidate_skill_ids(db_session, user, "review", "trkA", None)
+        assert (set(got), reason) == ({"trkA_m0_s0", "trkA_m1_s0"}, "spaced_repetition_due")
+        got, reason = await _candidate_skill_ids(
+            db_session, user, "review", "trkA", None, module_id="trkA_m1"
+        )
+        assert (got, reason) == (["trkA_m1_s0"], "spaced_repetition_due")
+        got, reason = await _candidate_skill_ids(
+            db_session, user, "review", "trkA", None, domain_id="domX"
+        )
+        assert (got, reason) == (["trkA_m0_s0"], "spaced_repetition_due")
+
+    @pytest.mark.asyncio
     async def test_no_content_returns_empty(self, db_session, user: User) -> None:
         got, reason = await _candidate_skill_ids(db_session, user, "study", None, None)
         assert got == []
