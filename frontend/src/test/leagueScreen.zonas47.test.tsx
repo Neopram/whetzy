@@ -102,17 +102,6 @@ describe('Liga — zonas y movimiento (47.6)', () => {
     expect(emit.mock.calls.filter(([e]) => e.type === 'league_move')).toHaveLength(1);
   });
 
-  // Verificador §7 de 47.6, ronda 2: el podio está en la zona de ascenso pero
-  // no llevaba la ▲; con la frontera dentro del podio no se veía ninguna marca.
-  it('cada puesto de la zona de ascenso lleva la ▲, también los del podio', async () => {
-    current.mockResolvedValue(data());
-    render(<LeagueScreen />);
-    await screen.findByTestId('zone-line-up');
-    const podium = screen.getByTestId('league-podium');
-    expect(within(podium).getAllByRole('img', { name: 'Zona de ascenso' })).toHaveLength(3);
-    expect(screen.getAllByRole('img', { name: 'Zona de ascenso' })).toHaveLength(5);
-  });
-
   it('la fila propia se distingue', async () => {
     current.mockResolvedValue(data());
     render(<LeagueScreen />);

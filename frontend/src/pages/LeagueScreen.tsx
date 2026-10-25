@@ -156,13 +156,7 @@ export function LeagueScreen() {
             return (
               <motion.div key={p.user_id} className={styles.podiumSlot} variants={listItemVariants}>
                 <span className={styles.podiumAvatar}>{p.avatar_emoji}</span>
-                <span className={styles.podiumName}>
-                  {p.display_name.split(' ')[0]}
-                  {/* 47.6: el podio también está en la zona de ascenso (sin animar: ya entra escalonado). */}
-                  {data.promotion_zone > 0 && p.rank <= data.promotion_zone && (
-                    <span className={styles.rowPromo} role="img" aria-label={t('league.promotionZone')}> ▲</span>
-                  )}
-                </span>
+                <span className={styles.podiumName}>{p.display_name.split(' ')[0]}</span>
                 <span className={styles.podiumXp}>{p.xp_earned.toLocaleString()} XP</span>
                 <div className={styles.podiumBar} style={{ height: heights[i] }}><span className={styles.podiumMedal}><GameIcon name={medals[i]} size={28} /></span></div>
               </motion.div>
