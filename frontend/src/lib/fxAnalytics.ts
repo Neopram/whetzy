@@ -93,6 +93,9 @@ export function startFxAnalytics(): void {
   const onPageHide = () => flushFx(true);
   unsubscribe = [
     onFx((event, result) => {
+      // 47.2: un toque (nivel 0) no es un momento ni se puede saltar: contarlo
+      // solo llenaría `analytics_events` con una fila por clic.
+      if (result.tier === 0) return;
       enqueue({ type: 'fx_emitted', tier: result.tier, fx: event.type, sounded: result.sounded, vibrated: result.vibrated });
     }),
     // Se engancha después de leer las preferencias guardadas: cargarlas no es «cambiarlas».

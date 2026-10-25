@@ -1,4 +1,5 @@
 import { useState, type ReactElement } from 'react';
+import { emit } from '../../lib/feedbackFx';
 import { useTranslation } from 'react-i18next';
 import { useHideOnScroll } from '../../hooks/useHideOnScroll';
 import { useAppStore } from '../../stores/useAppStore';
@@ -103,6 +104,7 @@ export function BottomNav() {
             key={item.id}
             className={`${styles.item} ${active ? styles.active : ''}`}
             onClick={() => handleClick(item.id)}
+            onPointerDown={() => emit({ type: 'tap' })}
             aria-label={label}
             aria-current={active ? 'page' : undefined}
           >

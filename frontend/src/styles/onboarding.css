@@ -92,10 +92,12 @@
   font-size: var(--le-fs-sm);
   color: var(--le-brand);
   margin: 0;
-  animation: pulse 1s infinite;
+  animation: onboardingPulse 1s infinite;
 }
 
-@keyframes pulse {
+/* 47.2: nombre propio. Esta hoja es global y su `pulse` pisaba el de
+   global.css (escala) para toda la app en cuanto se cargaba Onboarding. */
+@keyframes onboardingPulse {
   0%, 100% { opacity: 0.6; }
   50% { opacity: 1; }
 }

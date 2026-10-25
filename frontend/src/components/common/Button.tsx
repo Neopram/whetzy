@@ -1,4 +1,5 @@
 import { forwardRef } from 'react';
+import { emit } from '../../lib/feedbackFx';
 import styles from './Button.module.css';
 
 type Variant = 'primary' | 'secondary' | 'ghost' | 'danger' | 'success' | 'text';
@@ -27,6 +28,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
       children,
       disabled,
       className = '',
+      onPointerDown,
       ...rest
     },
     ref
@@ -50,6 +52,8 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
         className={cls}
         disabled={disabled || loading}
         aria-busy={loading || undefined}
+        // 47.2: el toque es nivel 0 del bus: no suena, solo vibra en nativo.
+        onPointerDown={(e) => { emit({ type: 'tap' }); onPointerDown?.(e); }}
         {...rest}
       >
         {loading ? (

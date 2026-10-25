@@ -1,4 +1,6 @@
 import { create } from 'zustand';
+import { clampFxLevel, DEFAULT_FX_LEVEL, type FxLevel } from '../lib/fxLevel';
+import { levelFromXp, xpForLevel } from '../lib/level';
 import { persist } from 'zustand/middleware';
 import { auth, logout as apiLogout, type UserRead } from '../services/api';
 
@@ -170,14 +172,14 @@ interface AppState {
   toggleAiExplanations: () => void;
   hapticEnabled: boolean;
   toggleHaptic: () => void;
+  /** 47.2 (ADR-72 #3): dial de efectos visuales 0–4, por defecto 3. */
+  fxLevel: FxLevel;
+  setFxLevel: (level: FxLevel) => void;
   /** 46.11: cuándo gastó el servidor un comodín (escudo en la TopBar). No se guarda. */
   streakShieldAt: number | null;
   showStreakShield: () => void;
 }
 
-function xpForNextLevel(level: number): number {
-  return Math.round(1000 * Math.pow(1.15, Math.max(0, level - 1)));
-}
 
 function mapApiUser(u: UserRead): UserProfile {
   return {
@@ -188,7 +190,7 @@ function mapApiUser(u: UserRead): UserProfile {
     email: u.email,
     level: u.level,
     totalXp: u.total_xp,
-    xpToNextLevel: xpForNextLevel(u.level),
+    xpToNextLevel: xpForLevel(u.level),
     currentStreak: u.current_streak,
     maxStreak: u.max_streak,
     streakFreezeAvailable: u.streak_freeze_available,
@@ -290,18 +292,13 @@ export const useAppStore = create<AppState>()(
         apiLogout();
         set({ user: defaultUser, currentScreen: 'home', activeTrackId: null });
       },
+      // 47.2: el nivel sale de la XP como en el backend (lib/level), no de una
+      // curva propia que subía de nivel en sitios distintos.
       addXp: (amount) =>
         set((s) => {
-          const newXp = s.user.totalXp + amount;
-          let level = s.user.level;
-          let xpToNext = s.user.xpToNextLevel;
-          if (newXp >= xpToNext) {
-            level += 1;
-            xpToNext = Math.round(xpToNext * 1.15);
-          }
-          return {
-            user: { ...s.user, totalXp: newXp, level, xpToNextLevel: xpToNext },
-          };
+          const totalXp = s.user.totalXp + amount;
+          const level = levelFromXp(totalXp);
+          return { user: { ...s.user, totalXp, level, xpToNextLevel: xpForLevel(level) } };
         }),
 
       quiz: defaultQuiz,
@@ -423,6 +420,8 @@ export const useAppStore = create<AppState>()(
       toggleAiExplanations: () => set((s) => ({ aiExplanations: !s.aiExplanations })),
       hapticEnabled: true,
       toggleHaptic: () => set((s) => ({ hapticEnabled: !s.hapticEnabled })),
+      fxLevel: DEFAULT_FX_LEVEL,
+      setFxLevel: (level) => set({ fxLevel: clampFxLevel(level) }),
       streakShieldAt: null,
       showStreakShield: () => set({ streakShieldAt: Date.now() }),
     }),
@@ -432,13 +431,15 @@ export const useAppStore = create<AppState>()(
       // elegido). v2 (46.9, ADR-67 D3): encendido por defecto. Un false de v1
       // no distingue elección de valor forzado, así que pasa a encendido; un
       // true solo pudo ser elección y se queda. Desde v2, `soundChosen` lo dice.
-      version: 2,
+      // v3 (47.2, ADR-72 #3): el dial de efectos, por defecto 3.
+      version: 3,
       migrate: (persisted, version) => {
         const state = (persisted ?? {}) as Record<string, unknown>;
         if (version < 2) {
           state.soundEnabled = true;
           state.soundChosen = false;
         }
+        if (version < 3) state.fxLevel = DEFAULT_FX_LEVEL;
         return state as unknown as AppState;
       },
       partialize: (state) => ({
@@ -448,6 +449,7 @@ export const useAppStore = create<AppState>()(
         soundChosen: state.soundChosen,
         aiExplanations: state.aiExplanations,
         hapticEnabled: state.hapticEnabled,
+        fxLevel: state.fxLevel,
         missions: state.missions,
         selectedTrackId: state.selectedTrackId,
         activeTrackId: state.activeTrackId,

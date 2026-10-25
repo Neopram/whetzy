@@ -102,9 +102,3 @@ export const pulseVariants: Variants = {
   },
 };
 
-// ── Confetti burst (XP award) ───────────────────────────────────────────────
-export const xpBurstVariants: Variants = {
-  initial: { opacity: 0, scale: 0.3, y: 0 },
-  animate: { opacity: [0, 1, 1, 0], scale: [0.3, 1.4, 1.2, 0.8], y: -40,
-    transition: { duration: 0.65, ease: 'easeOut' } },
-};

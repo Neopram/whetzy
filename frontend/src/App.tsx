@@ -7,6 +7,8 @@ import { ApiError, auth, logout, setOnSessionExpired } from './services/api';
 import { TopBar } from './components/layout/TopBar';
 import { BottomNav } from './components/layout/BottomNav';
 import { Toast } from './components/common/Toast';
+import { FxCanvas } from './components/common/FxCanvas';
+import { applyFxLevel } from './lib/fxLevel';
 import { BrandMark } from './components/common/BrandMark';
 import './styles/global.css';
 import { OfflineIndicator } from './components/common/OfflineIndicator';
@@ -549,6 +551,11 @@ function App() {
   };
 
   const dir = screenOrder(currentScreen) >= screenOrder(prevScreenRef.current) ? 1 : -1;
+  // 47.2 (ADR-72 #3): el dial de efectos. Con 0 o 1, framer no anima nada
+  // («always»); con más, sigue a «reducir movimiento» del sistema («user»).
+  // El CSS lee el mismo dial en <html data-fx> (global.css).
+  const fxLevel = useAppStore((s) => s.fxLevel);
+  useEffect(() => { applyFxLevel(fxLevel); }, [fxLevel]);
 
   return (
     // `reducedMotion="user"` es lo unico que hace que framer-motion respete
@@ -556,7 +563,7 @@ function App() {
     // transiciones CSS; framer escribe transforms en linea desde JS, asi que
     // sin esto los `repeat: Infinity` de lib/motion.ts (pulso del nodo actual)
     // siguen moviendose para quien pidio que no.
-    <MotionConfig reducedMotion="user">
+    <MotionConfig reducedMotion={fxLevel <= 1 ? 'always' : 'user'}>
       <TopBar />
       <main className="app-content">
         {/* 45.3: dentro de <main>, que ya deja sitio a la TopBar fija; fuera de
@@ -578,6 +585,7 @@ function App() {
       {!IMMERSIVE_SCREENS.has(currentScreen) && <BottomNav />}
       <Toast />
       <OfflineIndicator />
+      <FxCanvas />
     </MotionConfig>
   );
 }

@@ -149,7 +149,8 @@ describe('preferencias guardadas', () => {
     const migrate = useAppStore.persist.getOptions().migrate!;
     expect(await migrate({ soundEnabled: false, language: 'es' }, 1)).toMatchObject({ soundEnabled: true, soundChosen: false });
     expect(await migrate({ soundEnabled: true, language: 'es' }, 1)).toMatchObject({ soundEnabled: true, soundChosen: false });
-    expect(useAppStore.persist.getOptions().version).toBe(2);
+    // v3 (47.2) añade el dial de efectos; la regla de v1 → v2 sigue igual.
+    expect(useAppStore.persist.getOptions().version).toBeGreaterThanOrEqual(2);
   });
 
   it('la elección se guarda con el resto de preferencias', () => {

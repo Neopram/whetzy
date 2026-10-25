@@ -25,6 +25,7 @@ export function SkillNode({ name, band, due = false, pressed = false, onClick }:
         className={styles.node}
         data-band={band}
         data-due={due ? 'true' : undefined}
+        data-fx={due ? 'pulse' : undefined}
         aria-pressed={pressed}
         aria-label={label}
         onClick={onClick}

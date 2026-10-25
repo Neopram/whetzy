@@ -122,3 +122,12 @@ def test_niveles_iguales_que_el_cliente():
 
     shared = json.loads((Path(__file__).parents[1] / "fixtures" / "fx_tiers.json").read_text())
     assert FX_TIER == shared
+
+
+def test_nombres_aceptados_iguales_que_los_niveles():
+    """47.2: un efecto con nivel pero fuera del `Literal` es un 422 y el lote entero se pierde."""
+    from typing import get_args
+
+    from app.schemas.client_events import FX_TIER, FxName
+
+    assert set(get_args(FxName)) == set(FX_TIER)
