@@ -1,5 +1,5 @@
 import { spawnSync } from 'node:child_process'
-import { createReadStream, existsSync, readFileSync, writeFileSync } from 'node:fs'
+import { createReadStream, existsSync, readFileSync, realpathSync, writeFileSync } from 'node:fs'
 import { createRequire } from 'node:module'
 import { dirname, extname, resolve } from 'node:path'
 import react from '@vitejs/plugin-react'
@@ -445,7 +445,12 @@ export default defineConfig({
     // ("Denied ID"). `vite build` doesn't enforce this (verified separately),
     // only the dev server (and vitest, which hits the same check — see
     // vitest.config.ts) do.
-    fs: { allow: [resolve(__dirname, '..')] },
+    // The second entry is node_modules' real path. The local level-2 gate
+    // (scripts/ci_local.sh) runs on a worktree whose node_modules is a link to
+    // the main tree's, outside this repo root: Vite resolves the link and
+    // answered 403 to every @fontsource font, so the visual regression saw the
+    // fallback font and failed 64/64 (2026-10-25).
+    fs: { allow: [resolve(__dirname, '..'), realpathSync(resolve(__dirname, 'node_modules'))] },
     // Cross-Origin isolation required by SharedArrayBuffer (pyodide interrupt).
     // COEP credentialless allows CDN resources without opt-in CORP headers.
     headers: {
