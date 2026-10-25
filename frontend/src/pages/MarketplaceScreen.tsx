@@ -82,7 +82,7 @@ export function MarketplaceScreen() {
         <h1 className={styles.mktTitle}>{t('marketplace.title')}</h1>
         <p className={styles.mktSub}>
           {t('marketplace.summary', {
-            tracks: tracks.data?.length ?? 0,
+            count: tracks.data?.length ?? 0,
             questions: totalPreguntas.toLocaleString(lang === 'es' ? 'es-ES' : 'en-US'),
           })}
         </p>

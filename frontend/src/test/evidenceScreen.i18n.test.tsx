@@ -44,6 +44,6 @@ describe('EvidenceScreen — ES y EN nativos (34.12)', () => {
     expect(screen.getByText(new RegExp(COMPARISON_CHECKED_ON))).toBeInTheDocument();
     expect(screen.queryByRole('columnheader', { name: /Total/ })).not.toBeInTheDocument();
     // The live catalog number still reaches the page, in «Dónde vamos por detrás».
-    expect(screen.getByText(new RegExp(`${CATALOG_TRACKS} tracks`))).toBeInTheDocument();
+    expect(screen.getByText(new RegExp(`${CATALOG_TRACKS} rutas`))).toBeInTheDocument();
   });
 });

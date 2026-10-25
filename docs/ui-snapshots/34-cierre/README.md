@@ -25,7 +25,7 @@ Nombre de fichero: `<pantalla>-<idioma>-<ancho>.png`. Hay 16 pantallas × 2 idio
 | `perfil-publico-desactivado` | 34.6 | `/u/<alumno>`. Los perfiles públicos son privados por defecto (24.8) y el flag global `PUBLIC_PROFILES_ENABLED` vale `False` (`backend/app/core/config.py`). Se ve el mismo «no existe» que para una cuenta inexistente, que es lo que pide 24.8. |
 | `admin-sin-permiso` | 34.7 | `/admin` con un alumno: «solo para la cuenta del dueño» (34.8). El panel con datos es solo del dueño y no se captura. |
 | `instructor` | 34.7 | Cuenta sin rol de creador: el aviso y «Volver al perfil». |
-| `marketplace` | 34.7 | El catálogo real. «35 tracks · 12.037 preguntas» sale de `lib/catalog.ts`, que `scripts/check_docs.py` [4] compara con el banco de verdad. |
+| `marketplace` | 34.7 | El catálogo real. «35 rutas · 12.037 preguntas» lo cuenta la pantalla con lo que devuelve `GET /content/tracks` (número de rutas y suma de `total_questions`); en la base `whetzy_e2e` hay 35 rutas y 12.037 preguntas. Guarda: `src/test/marketplace.resumen.test.tsx`. |
 | `legal-privacidad`, `legal-terminos` | 34.7 | Textos publicados (ADR-55). |
 | `evidencia` | 34.7 | Cifras del benchmark. |
 | `borrar-cuenta` | 34.7 | Formulario de borrado. |
@@ -75,6 +75,16 @@ pelo— las pintaba como si fueran del examen. Arreglo:
 - la prueba de capturas abre el simulacro desde Preparación, como el alumno.
 
 Se regeneraron solo las 8 capturas `simulacro-*` y `examen-ruta-*`.
+
+**Segunda corrección (2026-10-25, verificador adversario de 34.7).** La fila de `marketplace` decía que
+«35 tracks · 12.037 preguntas» salía de `lib/catalog.ts` y que la vigilaba `check_docs` [4]. **Era
+falso**: `MarketplaceScreen.tsx` no importa `lib/catalog.ts`; cuenta las rutas y suma las preguntas de
+`/content/tracks`. La cifra era real (la de la base), pero la procedencia estaba mal y ninguna guarda la
+vigilaba. Quien sí usa `lib/catalog.ts` es Evidencia («Dónde vamos por detrás»), y esa sí la compara
+`check_docs` [4]. Además, en español decía «tracks»; ahora dice «rutas», con singular («1 ruta»), como
+el resto de la app. Guarda nueva `src/test/marketplace.resumen.test.tsx`: en rojo con el texto anterior
+y con el recuento cambiado por una constante. Se regeneraron solo `marketplace-es-*`; en
+`evidencia-es-*` la frase cambiada queda por debajo de lo que entra en la captura.
 
 ## Lo que estas capturas no prueban
 
