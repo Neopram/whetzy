@@ -1041,8 +1041,12 @@ export interface AdminReferral {
 
 /** Admin → Economía: referidos y su clawback (ECONOMIA §3.5). */
 export const adminEconomy = {
-  async referrals(status: AdminReferral['status'] | 'all' = 'all', limit = 100) {
-    return request<{ referrals: AdminReferral[] }>(`/admin/economy/referrals?status=${status}&limit=${limit}`);
+  /** Filtra el servidor, no el cliente (44.3): `total` es el del filtro, para paginar. */
+  async referrals(statuses: AdminReferral['status'][] | 'all' = 'all', { limit = 20, offset = 0 } = {}) {
+    const status = statuses === 'all' ? 'all' : statuses.join(',');
+    return request<{ referrals: AdminReferral[]; total: number; limit: number; offset: number }>(
+      `/admin/economy/referrals?status=${status}&limit=${limit}&offset=${offset}`,
+    );
   },
   async clawback(referralId: string, reason: ClawbackReason) {
     return request<{ recovered_credits: number; unrecovered_credits: number; milestone_revoked: string | null }>(

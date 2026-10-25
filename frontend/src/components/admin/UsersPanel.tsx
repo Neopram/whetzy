@@ -12,6 +12,7 @@ import { Modal } from '../common/Modal';
 import styles from './UsersPanel.module.css';
 import { useAdminForbidden } from './forbidden';
 import { useFmt } from './AdminWidgets';
+import { Pager } from './Pager';
 
 /**
  * Admin → Usuarios (44.3, docs/PLAN_BACKOFFICE.md B2–B4): buscar, abrir la
@@ -34,6 +35,10 @@ export function UsersPanel() {
   const [q, setQ] = useState('');
   const [results, setResults] = useState<AdminUserListItem[] | null>(null);
   const [total, setTotal] = useState(0);
+  // La búsqueda que se hizo, no lo que hay en el cuadro: es la que se pagina (44.3).
+  const [submitted, setSubmitted] = useState('');
+  const [page, setPage] = useState(1);
+  const [pageSize, setPageSize] = useState(20);
   const [detail, setDetail] = useState<AdminUserDetail | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
@@ -53,13 +58,20 @@ export function UsersPanel() {
   async function search(e: React.FormEvent) {
     e.preventDefault();
     if (q.trim().length < 3) return;
+    await runSearch(q.trim(), 1);
+  }
+
+  async function runSearch(query: string, at: number) {
     setBusy(true);
     setError(null);
     setDetail(null);
     try {
-      const page = await adminUsers.search(q.trim());
-      setResults(page.items);
-      setTotal(page.total);
+      const res = await adminUsers.search(query, at);
+      setResults(res.items);
+      setTotal(res.total);
+      setPageSize(res.page_size);
+      setSubmitted(query);
+      setPage(at);
     } catch (err) {
       forbid(err);
       setError(t(errorKey(err)));
@@ -147,6 +159,7 @@ export function UsersPanel() {
               ))}
             </ul>
           )}
+          <Pager page={page} total={total} pageSize={pageSize} onPage={(p) => void runSearch(submitted, p)} />
         </section>
       )}
 
