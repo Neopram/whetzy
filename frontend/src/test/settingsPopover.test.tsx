@@ -70,6 +70,17 @@ describe('SettingsPopover', () => {
     expect(useAppStore.getState().language).toBe('en');
   });
 
+  it('idioma: marca el de la cuenta, que es el que manda en i18n (App.tsx), no el valor por defecto del store', () => {
+    // Al entrar en otro dispositivo, hydrateFromApi pone user.language = 'en' y la
+    // app se ve en inglés, pero `language` del store seguía en 'es' y el panel
+    // marcaba ES (captura de 47.8, 2026-10-25).
+    useAppStore.setState((s) => ({ language: 'es', user: { ...s.user, language: 'en' } }));
+    render(<SettingsPopover />);
+    open();
+    expect(screen.getByRole('button', { name: 'EN' })).toHaveAttribute('aria-pressed', 'true');
+    expect(screen.getByRole('button', { name: 'ES' })).toHaveAttribute('aria-pressed', 'false');
+  });
+
   it('Escape cierra y devuelve el foco al engranaje', () => {
     render(<SettingsPopover />);
     open();

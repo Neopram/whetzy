@@ -23,7 +23,9 @@ export function SettingsPopover() {
   const gearRef = useRef<HTMLButtonElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
 
-  const language = useAppStore((s) => s.language);
+  // El idioma de la cuenta es el que App.tsx aplica a i18n; `language` del store
+  // se queda en su valor por defecto al entrar en otro dispositivo.
+  const language = useAppStore((s) => s.user.language);
   const setLanguage = useAppStore((s) => s.setLanguage);
   const updateUser = useAppStore((s) => s.updateUser);
   const fxLevel = useAppStore((s) => s.fxLevel);
