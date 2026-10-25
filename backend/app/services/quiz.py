@@ -588,7 +588,12 @@ async def start_session(
     db: AsyncSession, user: User, req: QuizStartRequest
 ) -> QuizStartResponse:
     session = StudySession(
-        user_id=user.id, mode=req.mode, track_id=req.track_id, skill_id=req.skill_id
+        user_id=user.id,
+        mode=req.mode,
+        track_id=req.track_id,
+        skill_id=req.skill_id,
+        module_id=req.module_id,
+        domain_id=req.domain_id,
     )
     db.add(session)
     await db.flush()
@@ -935,7 +940,8 @@ async def submit_answer(
     pool = None
     if not quota_reached:
         candidate_skill_ids, pool = await _candidate_skill_ids(
-            db, user, session.mode, session.track_id, session.skill_id
+            db, user, session.mode, session.track_id, session.skill_id,
+            module_id=session.module_id, domain_id=session.domain_id,
         )
     # Con la puerta de lección cerrada no hay siguiente pregunta: el respaldo
     # de abajo (`or question.skill_id`) servía otra de la skill recién

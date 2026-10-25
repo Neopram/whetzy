@@ -929,3 +929,132 @@ async def test_quiz_start_rejects_more_than_one_scope(client, auth_headers) -> N
     ):
         res = await client.post("/api/v1/quiz/start", json=body, headers=auth_headers)
         assert res.status_code == 422, body
+
+
+async def _seed_scoped_track(db) -> None:
+    """`trkA` con módulo 0 dominado (desbloquea el 1), lecciones vistas en los
+    cuatro skills, dos preguntas por skill y un dominio `dom_a` que cubre solo
+    los skills del módulo 0.
+
+    Con el módulo 0 dominado, sin alcance el candidato son los skills NO
+    dominados (módulo 1): una sesión que pierda el alcance se sale de él de
+    forma determinista, sin depender del azar de `_select_skill`.
+    """
+    await build_track(db)
+    db.add(Domain(id="dom_a", track_id="trkA", name_es="D", name_en="D", weight_pct=100.0, order=0))
+    await db.flush()
+    for sid in ("trkA_m0_s0", "trkA_m0_s1"):
+        skill = await db.get(Skill, sid)
+        assert skill is not None
+        skill.domain_id = "dom_a"
+    for m in (0, 1):
+        for s in (0, 1):
+            for i in (1, 2):
+                db.add(Question(
+                    id=f"q_scope_m{m}s{s}_{i}",
+                    skill_id=f"trkA_m{m}_s{s}",
+                    type="mcq",
+                    difficulty_tier="easy",
+                    question_es=f"P{m}{s}{i}", question_en=f"Q{m}{s}{i}",
+                    options_es=["a", "b"], options_en=["a", "b"],
+                    correct_index=0,
+                    explanation_es="e", explanation_en="e",
+                    source="test",
+                    elo_rating=1200.0,
+                ))
+    await db.commit()
+
+
+async def _answer_chain(client, auth_headers, db, user, body: dict, rounds: int = 4) -> tuple[str, list[str]]:
+    """Abre una sesión con `body`, responde `rounds` preguntas encadenando cada
+    `next_question` y devuelve (session_id, skill de cada pregunta servida)."""
+    await _seed_scoped_track(db)
+    await mark_lesson_seen(db, user.id, "trkA_m0_s0", "trkA_m0_s1", "trkA_m1_s0", "trkA_m1_s1")
+    await set_mastery(db, user.id, "trkA_m0_s0", 1.0)
+    await set_mastery(db, user.id, "trkA_m0_s1", 1.0)
+    res = await client.post("/api/v1/quiz/start", json=body, headers=auth_headers)
+    assert res.status_code == 200, res.text
+    data = res.json()
+    served = [data["question"]["skill_id"]]
+    for _ in range(rounds):
+        res = await client.post(
+            "/api/v1/quiz/answer",
+            json={
+                "session_id": data["session_id"],
+                "question_id": data["question"]["id"],
+                "selected_index": 0,
+                "response_time_ms": 1000,
+            },
+            headers=auth_headers,
+        )
+        assert res.status_code == 200, res.text
+        nxt = res.json()["next_question"]
+        assert nxt is not None
+        served.append(nxt["skill_id"])
+        data["question"] = nxt
+    return data["session_id"], served
+
+
+async def test_quiz_module_scope_holds_after_the_first_answer(
+    client, auth_headers, user, db_session
+) -> None:
+    """`module_id` rige TODAS las preguntas de la sesión, no solo la primera:
+    `submit_answer` reconstruía los candidatos sin él y desde la segunda
+    pregunta salía de cualquier módulo desbloqueado."""
+    sid, served = await _answer_chain(
+        client, auth_headers, db_session, user, {"mode": "study", "module_id": "trkA_m0"}
+    )
+    assert set(served) <= {"trkA_m0_s0", "trkA_m0_s1"}, served
+
+    from sqlalchemy import select
+
+    from app.models.session import StudySession
+
+    row = (await db_session.scalars(select(StudySession).where(StudySession.id == uuid.UUID(sid)))).one()
+    assert (row.module_id, row.domain_id) == ("trkA_m0", None)
+
+
+async def test_quiz_domain_scope_holds_after_the_first_answer(
+    client, auth_headers, user, db_session
+) -> None:
+    sid, served = await _answer_chain(
+        client, auth_headers, db_session, user, {"mode": "study", "domain_id": "dom_a"}
+    )
+    assert set(served) <= {"trkA_m0_s0", "trkA_m0_s1"}, served
+
+    from sqlalchemy import select
+
+    from app.models.session import StudySession
+
+    row = (await db_session.scalars(select(StudySession).where(StudySession.id == uuid.UUID(sid)))).one()
+    assert (row.module_id, row.domain_id) == (None, "dom_a")
+
+
+async def test_quiz_without_scope_does_leave_the_mastered_module(
+    client, auth_headers, user, db_session
+) -> None:
+    """Control de los dos de arriba: sin alcance, la misma siembra sirve el
+    módulo 1. Si esto dejara de cumplirse, los tests de alcance no vigilarían nada."""
+    _, served = await _answer_chain(client, auth_headers, db_session, user, {"mode": "study"})
+    assert set(served) <= {"trkA_m1_s0", "trkA_m1_s1"}, served
+
+
+def test_quiz_start_request_treats_empty_strings_as_no_scope() -> None:
+    from app.schemas.session import QuizStartRequest
+
+    req = QuizStartRequest(module_id="", skill_id="s")
+    assert (req.skill_id, req.module_id, req.domain_id) == ("s", None, None)
+    req = QuizStartRequest(module_id="", domain_id="", skill_id="")
+    assert (req.skill_id, req.module_id, req.domain_id) == (None, None, None)
+
+
+async def test_quiz_start_accepts_empty_scope_strings(client, auth_headers) -> None:
+    """Un cliente que manda `""` por «sin alcance» no es un 422, y `""` no cuenta
+    como alcance al contar la exclusión mutua."""
+    for body in (
+        {"module_id": "", "skill_id": "s"},
+        {"module_id": "", "domain_id": ""},
+        {"module_id": "", "domain_id": "", "skill_id": ""},
+    ):
+        res = await client.post("/api/v1/quiz/start", json=body, headers=auth_headers)
+        assert res.status_code == 200, (body, res.text)

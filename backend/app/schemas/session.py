@@ -61,6 +61,13 @@ class QuizStartRequest(BaseModel):
     # Rejected outside ENVIRONMENT != "production" (see quiz.py start_session).
     force_question_id: str | None = None
 
+    # Un cliente que manda "" por «sin alcance» no tiene alcance: se normaliza a
+    # None antes de contar, o `{"module_id": "", "skill_id": "s"}` sería un 422.
+    @field_validator("skill_id", "module_id", "domain_id", mode="after")
+    @classmethod
+    def _empty_scope_is_none(cls, value: str | None) -> str | None:
+        return value if value is not None and value.strip() else None
+
     @model_validator(mode="after")
     def _one_scope_at_most(self) -> QuizStartRequest:
         scopes = [s for s in (self.skill_id, self.module_id, self.domain_id) if s is not None]
