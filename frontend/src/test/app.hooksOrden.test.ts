@@ -27,7 +27,8 @@ describe('App: ningún hook debajo de los return por sesión', () => {
     const cut = body.search(/\n {2}if \(authState\b/);
     expect(cut, 'el primer return por authState').toBeGreaterThan(-1);
     const after = body.slice(cut);
-    const hooks = after.match(/\buse[A-Z]\w*\(/g) ?? [];
+    // También con argumento de tipo: `useAppStore<number>(` (el verificador §7 de 47.2 lo coló).
+    const hooks = after.match(/\buse[A-Z]\w*\s*(?:<[^>()]*>)?\(/g) ?? [];
     expect(hooks).toEqual([]);
   });
 });

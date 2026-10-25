@@ -131,3 +131,15 @@ def test_nombres_aceptados_iguales_que_los_niveles():
     from app.schemas.client_events import FX_TIER, FxName
 
     assert set(get_args(FxName)) == set(FX_TIER)
+
+
+async def test_nivel_0_no_se_guarda_aunque_llegue(client, db_session, auth_headers):
+    """47.2 (verificador §7): «sin fx_emitted de nivel 0» solo lo cumplía el cliente.
+    Un bundle anterior o un POST directo lo guardaba. El servidor acepta el lote (si
+    lo rechazara, se perderían los demás eventos de ese cliente) y descarta el nivel 0."""
+    batch = {"events": [_emitted(0, "tap", sounded=False), _emitted(1, "correct")]}
+    res = await client.post(URL, json=batch, headers=auth_headers)
+    assert res.status_code == 202
+    assert res.json() == {"accepted": 1}
+    rows = await _rows(db_session)
+    assert [(r.properties or {}).get("fx") for r in rows] == ["correct"]

@@ -131,11 +131,15 @@ async def post_client_events(
         f"client-events:{current_user.id}", limit=30, window_seconds=60
     ):
         raise HTTPException(status_code=status.HTTP_429_TOO_MANY_REQUESTS, detail="rate_limited")
-    for e in batch.events:
+    # 47.2: el nivel 0 (tap) no es un momento que medir: el cliente ya no lo
+    # manda, pero un bundle anterior o un POST directo sí. Se acepta el lote
+    # (rechazarlo perdería los demás eventos) y se descarta solo ese.
+    kept = [e for e in batch.events if not (e.type == "fx_emitted" and e.tier == 0)]
+    for e in kept:
         props = e.model_dump(exclude={"type"})
         await track(db, e.type, user_id=None, properties=props)
     await db.commit()
-    return {"accepted": len(batch.events)}
+    return {"accepted": len(kept)}
 
 
 @router.get("/conversion", dependencies=[Depends(_require_admin_key)])
