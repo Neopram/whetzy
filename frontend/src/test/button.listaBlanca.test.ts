@@ -14,6 +14,7 @@ const SRC = join(__dirname, '..');
 
 /** fichero → clase del `<button>` → por qué no es el `Button` común. */
 const PROPIOS: Record<string, Record<string, string>> = {
+  'components/tracks/SkillNode.tsx': { node: 'nodo de skill del camino (aria-pressed)' },
   'pages/AdminScreen.tsx': { tab: 'pestaña del panel' },
   'pages/AuthScreen.tsx': {
     tab: 'pestaña Entrar/Registrarse (aria-pressed)',

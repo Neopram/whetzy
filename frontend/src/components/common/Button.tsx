@@ -1,6 +1,4 @@
 import { forwardRef } from 'react';
-import { motion } from 'framer-motion';
-import { tapScale } from '../../lib/motion';
 import styles from './Button.module.css';
 
 type Variant = 'primary' | 'secondary' | 'ghost' | 'danger' | 'success' | 'text';
@@ -44,14 +42,15 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
       .filter(Boolean)
       .join(' ');
 
+    // 47.1: un <button> sin framer. El gesto de pulsar es el relieve que se
+    // hunde (Button.module.css); encoger además era un gesto doble.
     return (
-      <motion.button
+      <button
         ref={ref}
         className={cls}
         disabled={disabled || loading}
-        whileTap={disabled || loading ? undefined : tapScale}
         aria-busy={loading || undefined}
-        {...(rest as object)}
+        {...rest}
       >
         {loading ? (
           <>
@@ -67,7 +66,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
             {rightIcon}
           </>
         )}
-      </motion.button>
+      </button>
     );
   }
 );

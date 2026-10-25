@@ -14,11 +14,13 @@ import UiKitScreen from '../pages/UiKitScreen';
 const BASE = [
   'Button', 'Card', 'Badge', 'Modal', 'Sheet', 'Toast', 'ProgressBar', 'Skeleton',
   'EmptyState', 'LoadingState', 'ErrorState', 'TopBar', 'BottomNav', 'TabsNav',
+  // 47.1 (ADR-72): las piezas del lenguaje «estilo Duo».
+  'BandBar', 'SkillNode',
 ];
 
 afterEach(cleanup);
 
-describe('/_ui enseña los 14 componentes base', () => {
+describe('/_ui enseña los 16 componentes base', () => {
   it('cada uno aparece en el JSX de la página', () => {
     const src = readFileSync(join(__dirname, '../pages/UiKitScreen.tsx'), 'utf8');
     for (const name of BASE) expect(src, name).toMatch(new RegExp(`<${name}\\b`));

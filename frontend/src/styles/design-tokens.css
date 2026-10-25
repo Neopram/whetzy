@@ -76,6 +76,14 @@
   --le-gold: #F5C04A;
   --le-gold-dark: #D9A12E;
   --le-gold-light: #2B2310;
+  /* 47.1: las tres bandas de evidencia (ADR-60) en un solo sitio. Son alias:
+     en claro siguen al verde, oro y rojo de ese tema sin redefinirlos. */
+  --le-band-strong: var(--le-green);
+  --le-band-strong-tint: var(--le-green-light);
+  --le-band-developing: var(--le-gold);
+  --le-band-developing-tint: var(--le-gold-light);
+  --le-band-insufficient: var(--le-red);
+  --le-band-insufficient-tint: var(--le-red-light);
 
   --le-teal: #7FB8D9;
   --le-pink: #FF6EB4;
@@ -151,9 +159,14 @@
   --le-shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.55);
   /* Hacia arriba: la hoja inferior (Sheet) proyecta sobre lo que tapa. */
   --le-shadow-up: 0 -8px 32px rgba(0, 0, 0, 0.55);
-  /* v2: sin botón «3D» con sombra inferior; la elevación es borde + luz interior. */
-  --le-shadow-btn: none;
-  --le-shadow-btn-active: none;
+  /* 47.1 (ADR-72 #1): vuelve el relieve. Lo que se pulsa lleva una sombra
+     inferior dura del color de su fondo mezclado con `--le-shadow-mix`, y al
+     pulsarlo baja `depth - depth-pressed` y la sombra se queda en 1 px. */
+  --le-depth: 5px;
+  --le-depth-pressed: 1px;
+  --le-shadow-mix: #000000;
+  --le-transition-press: 90ms ease-out;
+  --le-radius-card: 1.25rem;  /* 20px: tarjetas; los botones siguen en radius-lg */
 
   /* Transitions */
   --le-transition-fast: 150ms ease;
@@ -278,8 +291,7 @@
   --le-shadow-md: 0 2px 12px rgba(0, 0, 0, 0.08);
   --le-shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.10);
   --le-shadow-up: 0 -8px 32px rgba(0, 0, 0, 0.10);
-  --le-shadow-btn: none;
-  --le-shadow-btn-active: none;
+  --le-shadow-mix: #1A1A2E;
   --le-oauth-google-bg: #FFFFFF;
   --le-oauth-google-border: #747775;
   --le-oauth-google-text: #1F1F1F;

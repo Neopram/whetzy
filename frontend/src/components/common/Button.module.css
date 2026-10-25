@@ -5,13 +5,16 @@
   justify-content: center;
   gap: 8px;
   border: none;
-  border-radius: var(--le-radius-md);
+  border-radius: var(--le-radius-lg);
   font-family: var(--le-font);
   font-weight: var(--le-fw-bold);
   cursor: pointer;
   text-decoration: none;
+  /* 47.1: el hundido (translate + sombra) va con la duración corta del relieve;
+     el color, con la de siempre. */
   transition: background var(--le-transition-fast), color var(--le-transition-fast),
-              box-shadow var(--le-transition-fast), border-color var(--le-transition-fast);
+              border-color var(--le-transition-fast),
+              box-shadow var(--le-transition-press), translate var(--le-transition-press);
   position: relative;
   overflow: hidden;
   -webkit-tap-highlight-color: transparent;
@@ -36,11 +39,12 @@
   opacity: 0.45;
   cursor: not-allowed;
   pointer-events: none;
+  translate: none;
 }
 
 /* ── Sizes ─────────────────────────────────────────────────────────────────── */
 .xs { padding: 4px 10px;  font-size: var(--le-fs-xs);   border-radius: var(--le-radius-sm); }
-.sm { padding: 8px 16px;  font-size: var(--le-fs-sm);  }
+.sm { padding: 8px 16px;  font-size: var(--le-fs-sm);   border-radius: var(--le-radius-md); }
 /* 44 px: objetivo táctil mínimo (34.3, WCAG 2.5.5). Con 12 px arriba y abajo y una
    línea de texto se quedaba en ~43 px según la métrica de la fuente, y
    touchTargets.spec.ts lo veía en rojo unas veces sí y otras no (43.8). */
@@ -50,47 +54,60 @@
 
 .full { width: 100%; }
 
+/* ── Relieve (47.1, ADR-72 #1) ──────────────────────────────────────────────────
+   Tres niveles de énfasis: sólido con relieve (primary, success, danger),
+   quieto con relieve de borde (secondary) y plano (ghost, text). La sombra es
+   el color del botón mezclado con `--le-shadow-mix`; al pulsar baja
+   `depth - depth-pressed` y la sombra queda en 1 px. */
+
 /* ── Primary ────────────────────────────────────────────────────────────────── */
 .primary {
   background: var(--le-brand);
   color: var(--le-text-inverse);
-  box-shadow: 0 4px 0 var(--le-brand-dark), var(--le-shadow-md);
+  box-shadow: 0 var(--le-depth) 0 color-mix(in srgb, var(--le-brand) 55%, var(--le-shadow-mix));
 }
-.primary:hover:not(:disabled) {
-  background: var(--le-brand-dark);
-  box-shadow: 0 4px 0 var(--le-brand-deep), var(--le-shadow-md);
-}
+.primary:hover:not(:disabled) { background: var(--le-brand-dark); }
 .primary:active:not(:disabled) {
-  box-shadow: 0 2px 0 var(--le-brand-dark);
-  translate: 0 2px;
+  translate: 0 calc(var(--le-depth) - var(--le-depth-pressed));
+  box-shadow: 0 var(--le-depth-pressed) 0 color-mix(in srgb, var(--le-brand) 55%, var(--le-shadow-mix));
 }
 
 /* ── Success ────────────────────────────────────────────────────────────────── */
 .success {
   background: var(--le-green);
   color: var(--le-text-inverse);
-  box-shadow: 0 4px 0 var(--le-green-dark), var(--le-shadow-md);
+  box-shadow: 0 var(--le-depth) 0 color-mix(in srgb, var(--le-green) 55%, var(--le-shadow-mix));
 }
-.success:hover:not(:disabled)  { background: var(--le-green-dark); }
-.success:active:not(:disabled) { box-shadow: 0 2px 0 var(--le-green-dark); translate: 0 2px; }
+.success:hover:not(:disabled) { background: var(--le-green-dark); }
+.success:active:not(:disabled) {
+  translate: 0 calc(var(--le-depth) - var(--le-depth-pressed));
+  box-shadow: 0 var(--le-depth-pressed) 0 color-mix(in srgb, var(--le-green) 55%, var(--le-shadow-mix));
+}
 
 /* ── Danger ─────────────────────────────────────────────────────────────────── */
 .danger {
   background: var(--le-danger);
   color: var(--le-text-inverse);
-  box-shadow: 0 4px 0 var(--le-red-dark), var(--le-shadow-md);
+  box-shadow: 0 var(--le-depth) 0 color-mix(in srgb, var(--le-danger) 55%, var(--le-shadow-mix));
 }
-.danger:hover:not(:disabled)  { background: var(--le-red-dark); }
-.danger:active:not(:disabled) { box-shadow: 0 2px 0 var(--le-red-dark); translate: 0 2px; }
+.danger:hover:not(:disabled) { background: var(--le-red-dark); }
+.danger:active:not(:disabled) {
+  translate: 0 calc(var(--le-depth) - var(--le-depth-pressed));
+  box-shadow: 0 var(--le-depth-pressed) 0 color-mix(in srgb, var(--le-danger) 55%, var(--le-shadow-mix));
+}
 
-/* ── Secondary ──────────────────────────────────────────────────────────────── */
+/* ── Secondary («quieto»: sin color de acento de fondo, con relieve de borde) ── */
 .secondary {
   background: var(--le-bg-elevated);
   color: var(--le-brand-text);
-  border: 2px solid var(--le-brand);
+  border: 2px solid var(--le-border);
+  box-shadow: 0 var(--le-depth) 0 var(--le-border);
 }
-.secondary:hover:not(:disabled)  { background: var(--le-brand-light); }
-.secondary:active:not(:disabled) { background: color-mix(in srgb, var(--le-brand) 20%, transparent); }
+.secondary:hover:not(:disabled) { border-color: var(--le-brand); }
+.secondary:active:not(:disabled) {
+  translate: 0 calc(var(--le-depth) - var(--le-depth-pressed));
+  box-shadow: 0 var(--le-depth-pressed) 0 var(--le-border);
+}
 
 /* ── Ghost ──────────────────────────────────────────────────────────────────── */
 .ghost {

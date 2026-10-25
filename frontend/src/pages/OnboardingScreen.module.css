@@ -102,11 +102,12 @@
   font-weight: var(--le-fw-black);
   letter-spacing: 1px;
   cursor: pointer;
-  box-shadow: var(--le-shadow-md), var(--le-shadow-btn);
-  transition: transform var(--le-transition-base), box-shadow var(--le-transition-base);
+  /* 47.1 (ADR-72 #1): el mismo relieve que el botón común. */
+  box-shadow: 0 var(--le-depth) 0 color-mix(in srgb, var(--le-brand-dark) 55%, var(--le-shadow-mix));
+  transition: transform var(--le-transition-press), box-shadow var(--le-transition-press);
 }
 
 .cta:active {
-  transform: scale(0.98);
-  box-shadow: var(--le-shadow-sm), var(--le-shadow-btn-active);
+  transform: translateY(calc(var(--le-depth) - var(--le-depth-pressed)));
+  box-shadow: 0 var(--le-depth-pressed) 0 color-mix(in srgb, var(--le-brand-dark) 55%, var(--le-shadow-mix));
 }

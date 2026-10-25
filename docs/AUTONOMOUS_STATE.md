@@ -41,7 +41,7 @@
 
 | Serie | Nombre | DONE/Total | % | Abiertas |
 |---|---|---|---|---|
-| 47 | Lenguaje visual «estilo Duo» | 0/9 | 0 % | 47.0, 47.1, 47.2, 47.3, 47.4, 47.5 +3 |
+| 47 | Lenguaje visual «estilo Duo» | 1/9 | 11 % | 47.1, 47.2, 47.3, 47.4, 47.5, 47.6 +2 |
 | 43 | Flujo del alumno listo para pruebas | 7/8 | 88 % | 43.6 |
 | 42 | Ultracode: código tras la sincronización | 7/13 | 54 % | 42.1, 42.3, 42.7, 42.8, 42.10, 42.13 |
 | 41 | Documentación al día con el código | 5/6 | 83 % | 41.3 |
@@ -579,7 +579,7 @@ uno. Sin H.11 y H.SEED, nada de esta serie existe para un usuario.
 
 | ID | PRI | Tarea | Estado | Criterio de aceptación |
 |---|---|---|---|---|
-| 47.0 | **0** | Dieta (46 → archivo), ADR-72, GUIA.md, #327–#329 cerrados | TODO | `check_docs` verde; `series 47` = 9 filas |
+| 47.0 | **0** | Dieta (46 → archivo), ADR-72, GUIA.md, #327–#329 cerrados | DONE — verificador 2026-10-25: `check_docs` PASSED, 20/20 filas 46 idénticas en §B, #327–#329 cerrados (`9ea928c`, `7a01076`) | `check_docs` verde; `series 47` = 9 filas |
 | 47.1 | **1** | Tokens de relieve, `Button`, `Pressable`, `BandBar`, `SkillNode`, `/_ui` | TODO | `tokens.duo`, `button.duo`, `uiKit` verdes; 0 `shadow-btn`; touchTargets 3/3 |
 | 47.2 | **1** | Bus: `fxLevel` 0–4, canvas, `purchase`/`unlock`/`league_move`, `tap` | TODO | contrato fx ↔ `client_events.py` verde; sin `fx_emitted` de nivel 0 |
 | 47.3 | **1** | Hoy y TopBar: ajustes, bandas, misiones, hitos de racha | TODO | tests nuevos verdes; axe sin violaciones nuevas; CLS Hoy < 0,01 |

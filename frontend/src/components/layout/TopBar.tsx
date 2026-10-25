@@ -4,6 +4,7 @@ import { useSpring, useMotionValue, useTransform, motion } from 'framer-motion';
 import { useAppStore } from '../../stores/useAppStore';
 import { useOfflineSync } from '../../hooks/useOfflineSync';
 import { BrandMark } from '../common/BrandMark';
+import { GameIcon } from '../common/AppIcon';
 import { StreakFlame } from './StreakFlame';
 import styles from './TopBar.module.css';
 
@@ -51,9 +52,7 @@ export function TopBar() {
           <span className={styles.unit}>{t('topbar.days', { count: user.currentStreak })}</span>
         </div>
         <div className={`${styles.stat} ${styles.gems}`} title={t('topbar.xpLabel')}>
-          <svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16" aria-hidden="true">
-            <path d="M13 2L3 14h6l-1 8 10-12h-6l1-8z" />
-          </svg>
+          <GameIcon name="rayo" size={16} />
           <motion.span className={styles.value}>{xpDisplay}</motion.span>
           <span className={styles.unit}>{t('topbar.xp')}</span>
         </div>
