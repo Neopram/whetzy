@@ -73,6 +73,24 @@ describe('PracticeScreen (47.5)', () => {
     expect(await screen.findByRole('button', { name: /Repaso.*Al día/ })).toBeDisabled();
   });
 
+  // Verificador §7 de 47.5: mientras el panel carga, o si falla, decía «Al día»
+  // con 0 pendientes; eso es inventar un estado que no conoce.
+  it('repaso mientras carga: desactivado y sin decir «Al día»', async () => {
+    dashboard.mockReturnValue(new Promise(() => {}));
+    render(<PracticeScreen />);
+    const review = await screen.findByRole('button', { name: /Repaso.*Cargando/ });
+    expect(review).toBeDisabled();
+    expect(review.textContent).not.toMatch(/Al día/);
+  });
+
+  it('repaso si el panel no carga: desactivado y lo dice', async () => {
+    dashboard.mockRejectedValue(new Error('500'));
+    render(<PracticeScreen />);
+    const review = await screen.findByRole('button', { name: /Repaso.*No se pudo saber/ });
+    expect(review).toBeDisabled();
+    expect(review.textContent).not.toMatch(/Al día/);
+  });
+
   it('simulacro con el formato del examen de la certificación', async () => {
     render(<PracticeScreen />);
     fireEvent.click(await screen.findByRole('button', { name: /Simulacro de examen.*30 preguntas · 40 minutos/ }));

@@ -243,7 +243,7 @@ export function DuelScreen() {
               data-testid="duel-option"
               className={`${styles.option} ${selected === i ? styles.optionSelected : ''} ${
                 feedback?.correct_index === i ? styles.optionCorrect : ''
-              }`}
+              } ${feedback && selected === i && !feedback.correct ? styles.optionWrong : ''}`}
               onClick={() => handleAnswer(i)}
               disabled={selected !== null || submitting}
             >

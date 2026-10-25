@@ -18,11 +18,31 @@ const MODULES = [
   'components/exam/ExamSitting.module.css',
 ];
 
+/**
+ * Los colores del canto que cada hoja debe tener. El verificador §7 de 47.5 cazó
+ * que el Duelo solo teñía la seleccionada: la buena quedaba sin canto verde y la
+ * fallada no tenía estado; la guarda aceptaba cualquier regla. El examen no
+ * corrige durante la sesión (se corrige al entregar), así que solo hay azul.
+ */
+const EDGES: Record<string, string[]> = {
+  'pages/QuizScreen.module.css': ['blue', 'green', 'red'],
+  'pages/DuelScreen.module.css': ['blue', 'green', 'red'],
+  'pages/PlacementScreen.module.css': ['green', 'red'],
+  'components/exam/ExamSitting.module.css': ['blue'],
+};
+
 describe('opciones en relieve (47.5)', () => {
   it.each(MODULES)('%s: .option compone pressable y tiñe el canto por estado', (file) => {
     const css = src(file);
     expect(optionBlock(css)).toMatch(/composes: pressable from '[^']*Pressable\.module\.css'/);
-    expect(css).toMatch(/\.option\.\w+ \{ --pressable-edge: color-mix\(/);
+    const edges = [...css.matchAll(/\.option\.\w+ \{ --pressable-edge: color-mix\(in srgb, var\(--le-(\w+)\) 55%/g)].map((m) => m[1]);
+    expect(edges.sort()).toEqual([...EDGES[file]].sort());
+  });
+
+  it('Duelo: tras contestar, la fallada lleva su clase de error', () => {
+    const tsx = src('pages/DuelScreen.tsx');
+    expect(tsx).toMatch(/styles\.optionWrong/);
+    expect(src('pages/DuelScreen.module.css')).toMatch(/\n\.optionWrong \{[^}]*--le-red/);
   });
 
   it('onboarding (CSS global): la misma regla, copiada', () => {

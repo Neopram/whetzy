@@ -198,8 +198,9 @@
 
 .optionSelected { border-color: var(--le-blue); background: var(--le-blue-light); }
 
-/* 42.4: tras contestar, la opción buena queda marcada. */
+/* 42.4: tras contestar, la opción buena queda marcada; 47.5: y la fallada, en rojo. */
 .optionCorrect { border-color: var(--le-green); background: var(--le-green-bg); }
+.optionWrong { border-color: var(--le-red); background: var(--le-red-light); }
 
 .feedback {
   display: grid;
@@ -240,3 +241,5 @@
 
 /* 47.5: el canto en relieve toma el color del estado. */
 .option.optionSelected { --pressable-edge: color-mix(in srgb, var(--le-blue) 55%, var(--le-shadow-mix)); }
+.option.optionCorrect { --pressable-edge: color-mix(in srgb, var(--le-green) 55%, var(--le-shadow-mix)); }
+.option.optionWrong { --pressable-edge: color-mix(in srgb, var(--le-red) 55%, var(--le-shadow-mix)); }
