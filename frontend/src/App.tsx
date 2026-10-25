@@ -355,6 +355,14 @@ function App() {
   const prevScreenRef = useRef(currentScreen);
   useEffect(() => { prevScreenRef.current = currentScreen; }, [currentScreen]);
 
+  // 47.2 (ADR-72 #3): el dial de efectos. Con 0 o 1, framer no anima nada
+  // («always»); con más, sigue a «reducir movimiento» del sistema («user»).
+  // El CSS lee el mismo dial en <html data-fx> (global.css). Arriba de los
+  // `return` por sesión por la misma razón que los dos de encima
+  // (app.hooksOrden.test.ts): debajo, la pantalla se quedaba en blanco al entrar.
+  const fxLevel = useAppStore((s) => s.fxLevel);
+  useEffect(() => { applyFxLevel(fxLevel); }, [fxLevel]);
+
   // En una pantalla inmersiva (examen, duelo, lección…) un swipe de sobra
   // saltaba a casa sin avisar — ni siquiera QuizScreen se salvaba: su propio
   // diálogo de «¿seguro que quieres salir?» (requestClose/confirmExit) solo
@@ -551,11 +559,6 @@ function App() {
   };
 
   const dir = screenOrder(currentScreen) >= screenOrder(prevScreenRef.current) ? 1 : -1;
-  // 47.2 (ADR-72 #3): el dial de efectos. Con 0 o 1, framer no anima nada
-  // («always»); con más, sigue a «reducir movimiento» del sistema («user»).
-  // El CSS lee el mismo dial en <html data-fx> (global.css).
-  const fxLevel = useAppStore((s) => s.fxLevel);
-  useEffect(() => { applyFxLevel(fxLevel); }, [fxLevel]);
 
   return (
     // `reducedMotion="user"` es lo unico que hace que framer-motion respete
