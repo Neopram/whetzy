@@ -1859,3 +1859,16 @@ decisión de esta tabla reabre una ADR del dueño.
 | 5 | Iconos | Solo los propios (`public/iconos/`). Créditos, duelo, simulacro, comodín e informe no tienen icono propio: se usan los existentes de forma provisional y el dueño genera los nuevos en Canva con su procedencia. | `iconosPropios.test.tsx` |
 | 6 | Fuera | Mascota (ADR-67 D2), cofre o azar (plan §6.0), lista de amigos, duelo «fantasma» con tiempos, una regla de apertura del simulacro que el servidor no tiene, porcentajes del modelo (ADR-60) y contenido nuevo (ADR-62). | `adr60.sinPorcentajeDelModelo.test.ts` |
 | 7 | Modelo | El dueño fijó **Opus 5.5** para el hilo de esta sesión el 2026-10-25 (`/model`), después de un cambio a Fable que ADR-52 prohíbe. Se aparta de «hilo: Sonnet 5» solo para esta sesión; Fable y Opus 4.x siguen prohibidos. | — |
+
+## ADR-73 — Porcentajes que quedaban ante el alumno e iconos que faltaban, 2026-10-25 (DELEGACIÓN)
+
+**Origen.** El dueño, sobre las dos preguntas abiertas de #330: «decide tú» (porcentajes) y «créalos» (iconos).
+
+| # | Tema | Decisión | Guarda |
+|---|---|---|---|
+| 1 | Barra de dominio del quiz | Se queda: solo existe en desarrollo (`!import.meta.env.DEV`), el alumno no la ve. | `adr60.sinPorcentajeDelModelo` (excepción ya anotada) |
+| 2 | Prueba de nivel, «3 de 5 correctas · 60 %» | Se queda: es un **% de aciertos observados**, no una estimación del modelo; UX-DEC-01 prohíbe porcentajes de Knowledge, Retention y Readiness, y esta guarda ya permitía el de aciertos. | la misma |
+| 3 | Cartera, «al 80 % de dominio» | **Fuera**: era el umbral BKT (`MODULE_SKILL_MASTERY = 0,8`) dicho como %. Ahora: «cuando el motor da por aprendidas todas sus skills». No se dice «Fuerte»: la banda pide 0,95 y un 70 % de aciertos, y la frase mentiría. | la misma, ahora también sobre todo el i18n del alumno |
+| 4 | Iconos | `creditos`, `duelo`, `simulacro`, `comodin`, `informe` y `ajustes`, generados en Canva (`generate-image`) con la hoja de 2026-10-18 como referencia de estilo y vectorizados con `scripts/iconos/hoja_a_svg.py`, procedencia en cada SVG (`design/iconos/PROCEDENCIA.md`). Sustituyen a `gema` (créditos), `graduacion`/`musculo` (simulacro/duelo), el escudo dibujado a mano del comodín y `FiSettings`. | `iconosPropios` |
+
+**Límite conocido.** El conector de Canva solo deja descargar una vista previa de 200 px: tres iconos salen de imágenes sueltas (200×200) y tres (`comodin`, `informe`, `ajustes`) de una hoja de 200×133 reescalada antes de vectorizar, porque la cuota de créditos de Canva se agotó. Se ven bien a 20–96 px; para más nitidez, regenerarlos desde el original de 1536×1024 (`MAHZBYEq8aU`).

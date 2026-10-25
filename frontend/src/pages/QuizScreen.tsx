@@ -1155,7 +1155,7 @@ function SessionSummary({
             animate={{ y: 0, opacity: 1 }}
             transition={{ delay: reduce ? 0 : COUNT_MS / 1000, type: 'spring', stiffness: 300, damping: 18 }}
           >
-            <GameIcon name="gema" size={18} />
+            <GameIcon name="creditos" size={18} />
           </motion.span>{' '}
           {t('quiz.creditsEarned', { count: summary.credits_earned })}
         </p>

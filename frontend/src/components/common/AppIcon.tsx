@@ -9,7 +9,9 @@
 export type GameIconName =
   | 'racha' | 'rayo' | 'trofeo' | 'oro' | 'plata' | 'bronce' | 'corona' | 'gema'
   | 'estrella' | 'confeti' | 'diana' | 'cerebro' | 'bombilla' | 'musculo'
-  | 'graduacion' | 'libro';
+  | 'graduacion' | 'libro'
+  // 47 (2026-10-25): los que faltaban, generados en Canva como el resto.
+  | 'creditos' | 'duelo' | 'simulacro' | 'comodin' | 'informe' | 'ajustes';
 
 // Los 35 tracks del catálogo con icono propio; uno nuevo usa su emoji hasta
 // tener el suyo (lo vigila src/test/iconosPropios.test.tsx).

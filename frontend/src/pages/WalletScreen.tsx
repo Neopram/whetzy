@@ -18,6 +18,10 @@ import { CountUp } from '../components/quiz/CountUp';
 import { DUR } from '../lib/motion';
 import { Button } from '../components/common/Button';
 import { useStillMotion } from '../lib/useStillMotion';
+import { GameIcon, type GameIconName } from '../components/common/AppIcon';
+
+/** 47: los gastos con icono propio (el resto, sin icono). */
+const SPEND_ICON: Record<string, GameIconName> = { freeze_streak_1day: 'comodin', mastery_report: 'informe' };
 
 export default function WalletScreen() {
   const { t, i18n } = useTranslation();
@@ -205,6 +209,7 @@ export default function WalletScreen() {
           <StaggerList className={styles.list}>
             {spend.map((s) => (
               <StaggerItem key={s.item} className={styles.row}>
+                {SPEND_ICON[s.item] && <GameIcon name={SPEND_ICON[s.item]} size={28} />}
                 <span className={styles.rowBody}>
                   <span className={styles.rowName}>{t(`wallet.spend.${s.item}`)}</span>
                   {s.item === 'mastery_report' && (

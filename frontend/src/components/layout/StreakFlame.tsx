@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { useAppStore } from '../../stores/useAppStore';
 import styles from './StreakFlame.module.css';
 import { useStillMotion } from '../../lib/useStillMotion';
+import { GameIcon } from '../common/AppIcon';
 
 /**
  * Llama de la racha en la TopBar (46.11, docs/PLAN_UI_AVANZADA.md §7.3).
@@ -52,21 +53,18 @@ export function StreakFlame({ days }: { days: number }) {
       </svg>
       <AnimatePresence>
         {shield && (
-          <motion.svg
+          <motion.span
             key={shieldAt}
             data-testid="streak-shield"
             className={styles.shield}
-            viewBox="0 0 24 24"
-            width={size}
-            height={size}
             aria-hidden="true"
             initial={reduce ? { opacity: 0 } : { opacity: 0, scale: 0.6 }}
             animate={reduce ? { opacity: 1 } : { opacity: 1, scale: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.18 }}
           >
-            <path d="M12 2 4 5v6c0 5 3.4 9.7 8 11 4.6-1.3 8-6 8-11V5l-8-3Z" />
-          </motion.svg>
+            <GameIcon name="comodin" size={size} />
+          </motion.span>
         )}
       </AnimatePresence>
       {shield && <span className="visually-hidden" role="status">{t('topbar.streakShield')}</span>}

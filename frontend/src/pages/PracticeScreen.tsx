@@ -58,14 +58,14 @@ export function PracticeScreen() {
     },
     ...(cert ? [{
       id: 'mock',
-      icon: 'graduacion' as const,
+      icon: 'simulacro' as const,
       title: t('mockExam.title'),
       meta: t('mockExam.format', { count: cert.exam_question_count, minutes: cert.exam_duration_minutes }),
       onClick: () => startMockExam(cert.id, cert.exam_question_count ?? null, cert.exam_duration_minutes ?? null),
     }] : []),
     {
       id: 'duel',
-      icon: 'musculo',
+      icon: 'duelo',
       title: t('producto:practice.duel'),
       meta: t('producto:practice.duelMeta'),
       onClick: () => setScreen('duels'),

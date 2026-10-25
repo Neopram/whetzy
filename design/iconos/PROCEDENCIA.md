@@ -35,8 +35,12 @@ su IA **no se puede registrar como marca** por no ser exclusiva: por eso la masc
 | `MAHYWD1gfR0-tracks-2.jpg` | MAHYWD1gfR0 | track13–17, 19–21, 23, 26 (se descartan la ballena y el rombo: parecían logos) |
 | `MAHYWO-ZzRc-tracks-3.jpg` | MAHYWO-ZzRc | track27–30, 40, 42–46 (se descarta la serpiente doble: parecía el logo de Python) |
 | `MAHYWBbykx4-reemplazos.jpg` | MAHYWBbykx4 | track18 (cajas), track22 (nube con rayo), track41 (serpiente con libro) |
+| `MAHZBQWWMdU-creditos.png` | MAHZBQWWMdU | `creditos` (2026-10-25, ADR-73) |
+| `MAHZBTOEQQA-duelo.png` | MAHZBTOEQQA | `duelo` |
+| `MAHZBdYteYU-simulacro.png` | MAHZBdYteYU | `simulacro` |
+| `MAHZBYEq8aU-hoja-47.png` | MAHZBYEq8aU | hoja 3×2 de los seis; de ella salen `comodin`, `informe` y `ajustes` (vectorizados desde `MAHZBYEq8aU-hoja-47-x4.png`, la misma reescalada ×4) |
 
-Las hojas son los JPG que el dueño descargó de Canva y adjuntó en el chat: llegaron
+Las de 2026-10-25 (ADR-73) son las vistas previas de 200 px que devuelve el conector de Canva a la sesión (no deja descargar el original de 1536 px), con la hoja de 2026-10-18 como referencia de estilo. Las anteriores son los JPG que el dueño descargó de Canva y adjuntó en el chat: llegaron
 recomprimidos (800 px de ancho, 550 la de gamificación) y **sin metadatos C2PA**; no se sabe
 si los originales de Canva los traían. Los `procedencia-<id>.json` listan cada icono con su
 celda y el SHA-256 de su hoja.

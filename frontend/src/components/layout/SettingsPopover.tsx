@@ -1,6 +1,5 @@
 import { useEffect, useId, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { FiSettings } from 'react-icons/fi';
 import { Button } from '../common/Button';
 import { useAppStore } from '../../stores/useAppStore';
 import { auth } from '../../services/api';
@@ -8,6 +7,7 @@ import { preview } from '../../lib/feedbackFx';
 import type { FxLevel } from '../../lib/fxLevel';
 import { getThemePreference, setThemePreference, type ThemePreference } from '../../theme';
 import styles from './SettingsPopover.module.css';
+import { GameIcon } from '../common/AppIcon';
 
 const THEMES: ThemePreference[] = ['system', 'dark', 'light'];
 const LEVELS: FxLevel[] = [0, 1, 2, 3, 4];
@@ -79,7 +79,7 @@ export function SettingsPopover() {
         aria-controls={panelId}
         onClick={() => setOpen((v) => !v)}
       >
-        <FiSettings aria-hidden="true" size={20} />
+        <GameIcon name="ajustes" size={24} />
       </Button>
       {open && (
         <div ref={panelRef} id={panelId} className={styles.panel} role="region" aria-label={t('producto:settings.open')}>
