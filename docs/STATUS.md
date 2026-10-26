@@ -3097,5 +3097,10 @@ Rama `claude/youthful-allen-i8k7zb-auditoria-tracks`, desde `origin/master` (no 
 - E2E entera: 241 passed, 2 skipped, **2 failed**: `apple-boton` (dark y light). El conversor llevó el título del botón
   de Apple de 19 a 20 px y la HIG lo fija en el 43 % de 44 px. Arreglado con `--le-fs-apple` (19 px); `apple-boton`,
   `auth`, `oauth`, editores y proyectos: 15 passed. Vitest 1646/1646; visual 64/64 sin `-u`.
+- Verificador §7, ronda 2 (NO REPRODUCIBLE: no podía correr Playwright). Hallazgo: `tokenPx` lanzaba sin el token y la
+  app no tiene ErrorBoundary. Ahora devuelve `undefined` y Monaco usa su tamaño por defecto (2 tests vistos en rojo).
+  La guarda cubre además `font:` abreviado, `.ts` y props JSX `fontSize={…}` (M9-M11 en rojo). Vitest 1648/1648.
+  Anotado, sin tocar: 5 `.input` de módulo (boletín, borrar cuenta, duelo, acceso, widget) siguen por debajo de 16 px
+  y su especificidad gana al `--le-fs-input` móvil de `global.css`, así que iOS hace zoom al enfocarlos. Ya pasaba en `master`.
 - Corrección del plan: el cuerpo en el móvil era de 14 px, no de 15. Se añadió `5xl` para no bajar el titular de la
   portada de 60 a 48 px.

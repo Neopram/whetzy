@@ -30,7 +30,9 @@ describe('tokenPx (ADR-79)', () => {
     expect(tokenPx('--le-fs-sm')).toBe(13);
   });
 
-  it('sin el token definido falla en voz alta en vez de inventar un tamaño', () => {
-    expect(() => tokenPx('--le-fs-sm')).toThrow(/--le-fs-sm/);
+  // No hay ErrorBoundary en la app: lanzar en un render la desmontaría entera por un tamaño de letra.
+  // Sin el token no se inventa un número: se devuelve undefined y quien llama usa su valor por defecto.
+  it('sin el token definido devuelve undefined, sin lanzar ni inventar un tamaño', () => {
+    expect(tokenPx('--le-fs-sm')).toBeUndefined();
   });
 });

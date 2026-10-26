@@ -11,9 +11,11 @@
  * R3 `letter-spacing`: `inherit` o `var(--le-ls-*)`.
  * R4 todo token citado existe en `design-tokens.css`, y ningún `--le-fs-*`
  *    baja de 11 px (0.6875rem).
- * R5 lo mismo en los `style={{…}}` de los `.tsx`: `fontSize`, `lineHeight` y
- *    `letterSpacing` llevan `'var(--le-…)'`, no un número; donde la API pide
- *    px (Monaco), `tokenPx('--le-fs-…')`.
+ * R5 lo mismo en los `.ts`/`.tsx` (`style={{…}}`, opciones y props JSX):
+ *    `fontSize`, `lineHeight` y `letterSpacing` llevan `'var(--le-…)'`, no un
+ *    número; donde la API pide px (Monaco), `tokenPx('--le-fs-…')`.
+ * R6 el atajo `font:` solo como `inherit`: `font: 14px/1.5 …` colaría un
+ *    tamaño y un interlineado sin pasar por R1 ni R2.
  *
  * Las excepciones van en `tipografia.excepciones.json` con su motivo; una
  * entrada que ya no casa con nada también es un fallo, para que no se pudran.
@@ -48,7 +50,7 @@ function sinComentarios(raw: string): string {
   return raw.replace(/\/\*[\s\S]*?\*\//g, (c) => c.replace(/[^\n]/g, ' '))
 }
 
-const DECLARACION = /(?<![\w-])(font-size|line-height|letter-spacing)\s*:\s*([^;}]+)/g
+const DECLARACION = /(?<![\w-])(font-size|line-height|letter-spacing|font)\s*:\s*([^;}]+)/g
 
 function declaraciones(file: string): Declaracion[] {
   const css = sinComentarios(readFileSync(file, 'utf8'))
@@ -69,9 +71,11 @@ const PERMITIDO: Record<string, RegExp> = {
   'font-size': new RegExp(String.raw`^(inherit|${FS}|clamp\(\s*${FS}\s*,\s*[\d.]+vw\s*,\s*${FS}\s*\))$`),
   'line-height': /^(inherit|var\(--le-lh-[a-z]+\))$/,
   'letter-spacing': /^(inherit|var\(--le-ls-[a-z]+\))$/,
+  font: /^inherit$/,
 }
 
-const INLINE = /\b(fontSize|lineHeight|letterSpacing)\s*:\s*([^,}\n]+)/g
+// `fontSize: 14` (objeto) y `fontSize={14}` (prop JSX).
+const INLINE = /\b(fontSize|lineHeight|letterSpacing)\s*(?::\s*([^,}\n]+)|=\{([^}\n]+)\})/g
 // `tokenPx('--le-fs-*')` para las APIs que piden px numéricos (Monaco).
 const INLINE_OK = /^('(inherit|var\(--le-(fs|lh|ls)-[a-z0-9]+\))'|tokenPx\('--le-fs-[a-z0-9]+'\))$/
 
@@ -81,7 +85,7 @@ function inline(file: string): Declaracion[] {
     fichero: relative(RAIZ, file).split('\\').join('/'),
     linea: tsx.slice(0, m.index).split('\n').length,
     propiedad: m[1],
-    valor: m[2].trim(),
+    valor: (m[2] ?? m[3]).trim(),
   }))
 }
 
@@ -89,7 +93,7 @@ const esExcepcion = (d: Declaracion, e: Excepcion) =>
   e.fichero === d.fichero && e.propiedad === d.propiedad && e.valor === d.valor
 
 const todas = filesWith(SRC, '.css').flatMap(declaraciones)
-const enLinea = filesWith(SRC, '.tsx').flatMap(inline)
+const enLinea = [...filesWith(SRC, '.tsx'), ...filesWith(SRC, '.ts')].flatMap(inline)
 const lista = excepciones as Excepcion[]
 
 describe('tipografía solo con tokens (48.2, ADR-79)', () => {
@@ -97,7 +101,7 @@ describe('tipografía solo con tokens (48.2, ADR-79)', () => {
     expect(todas.filter((d) => d.propiedad === 'font-size').length).toBeGreaterThan(300)
   })
 
-  it.each(['font-size', 'line-height', 'letter-spacing'])('%s: ningún literal fuera de la escala', (propiedad) => {
+  it.each(['font-size', 'line-height', 'letter-spacing', 'font'])('%s: ningún literal fuera de la escala', (propiedad) => {
     const malas = todas
       .filter((d) => d.propiedad === propiedad && !PERMITIDO[propiedad].test(d.valor))
       .filter((d) => !lista.some((e) => esExcepcion(d, e)))

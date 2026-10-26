@@ -60,6 +60,12 @@ describe('tema del editor de código', () => {
     // ADR-79: el tamaño sale de --le-fs-sm (13 px), no de un literal.
     expect((props.options as { fontSize: number }).fontSize).toBe(13);
     document.documentElement.style.removeProperty('--le-fs-sm');
+  });
+
+  it('sin el token (CSS sin cargar) el editor se pinta igual con el tamaño por defecto de Monaco', async () => {
+    const { MonacoCodeEditor } = await import('../components/quiz/MonacoCodeEditor');
+    expect(() => render(<MonacoCodeEditor value="x" language="sql" />)).not.toThrow();
+    expect((props.options as { fontSize?: number }).fontSize).toBeUndefined();
     const defineTheme = vi.fn();
     (props.beforeMount as (m: unknown) => void)({ editor: { defineTheme } });
     expect(defineTheme).toHaveBeenCalledWith(WHETZY_DARK, whetzyDarkTheme);
