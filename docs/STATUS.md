@@ -3105,3 +3105,26 @@ Rama `claude/youthful-allen-i8k7zb-auditoria-tracks`, desde `origin/master` (no 
 - Corrección del plan: el cuerpo en el móvil era de 14 px, no de 15. Se añadió `5xl` para no bajar el titular de la
   portada de 60 a 48 px.
 - Verificador §7, ronda 3: CONFIRMADA (visual 64/64 sin `-u` reproducido, vitest 1648/1648, excepciones `[]`). 48.2 DONE.
+
+## 2026-10-26 (noche, 4) — Sistema Evidencia, oleada 1 (49.1, ADR-80 propuesta)
+
+- Origen: dos capturas del dueño (Hoy con repasos; «Tu estado por dominio») y la petición de detalles útiles e
+  interactivos. Dos prototipos fuera del repo (`whetzy-evidencia.html`, app; `whetzy-landing-evidencia.html`,
+  landing sin comparativa) contrastados contra el código; de ahí ADR-80 (propuesta; firma de A/B/C en H.65).
+- Piezas nuevas: `lib/evidenceMarks.ts` + `components/common/EvidenceMarks` (siete celdas: acierto llena, fallo
+  anillo, la séptima es la puerta; por encima de siete, proporcional y «+N») y `components/readiness/ExamMap`
+  (ancho = peso oficial, relleno = respuestas hacia 7, color = banda; `role="img"`, la lista es el control).
+- Hoy: con repasos vencidos, la pila (`GET /progress/decaying`, solo cuando toca; marcas desde las skills ya
+  cargadas), «+10 XP por acierto · ×2 desde 3 seguidos», llama apagada/encendida según `last_active` (fecha UTC) y
+  «Después» como texto. Sigue con un solo botón (ADR-75; el test lo exige). `GroupSummary` con marcas.
+- Preparación: el mapa sustituye a la `BandBar` de 47.4 (test v2 ajustado), anillo «Desbloquea tu banda» (respuestas
+  que faltan entre todos los dominios), marca en cada fila y etiqueta «Palanca». UiKit con las dos piezas.
+- i18n: 10 claves en `home.*`, 2 en `bands.*`, 6 en `readiness.*`, ES y EN (paridad PASS, 1429/1429).
+- Guardas: `evidenceMarks`, `examMap`, `homeScreen.evidencia`, `readinessScreen.evidencia`. Mutaciones M1 (fallos
+  como aciertos), M2 (ancho sin peso) y M3 (llama siempre apagada) en rojo y restauradas. **Tropiezo:** restaurar
+  con `git checkout` no toca ficheros sin seguimiento y sí devolvió `HomeScreen.tsx` a `master`; se reaplicaron los
+  cambios y se repitió todo. Lección: copia de seguridad con `cp`, nunca `git checkout`, para mutar ficheros nuevos.
+- Vitest 1669/1669 (237 ficheros), `tsc -b` y `oxlint --deny-warnings` a 0, `ledger.py check` OK (ledger a 61.096 de
+  61.440 bytes: la serie 49 va en tres filas cortas).
+- Entorno: este contenedor no tenía las dependencias del backend (`fastapi`, `alembic`) y `scipy==1.18.1` pide
+  Python ≥ 3.12; para `check_docs` y los e2e se instalaron en local con scipy 1.17.1 (desviación solo de este entorno).

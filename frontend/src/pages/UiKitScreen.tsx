@@ -2,6 +2,8 @@ import { useState } from 'react';
 import { GameIcon } from '../components/common/AppIcon';
 import { Badge } from '../components/common/Badge';
 import { BandBar } from '../components/common/BandBar';
+import { EvidenceMarks } from '../components/common/EvidenceMarks';
+import { ExamMap } from '../components/readiness/ExamMap';
 import { Button } from '../components/common/Button';
 import { Card } from '../components/common/Card';
 import { EmptyState } from '../components/common/EmptyState';
@@ -165,6 +167,34 @@ export function UiKitScreen() {
         <div className={styles.stack}>
           <BandBar strong={3} developing={7} insufficient={9} legend />
           <BandBar strong={0} developing={1} insufficient={0} />
+        </div>
+      </Section>
+
+      {/* ADR-80: la marca de evidencia y el mapa del examen. */}
+      <Section title="EvidenceMarks">
+        <div className={styles.row}>
+          <span className={styles.rowLabel}>2 · 1</span><EvidenceMarks attempts={2} correct={1} band="insufficient" />
+          <span className={styles.rowLabel}>5 · 3</span><EvidenceMarks attempts={5} correct={3} band="insufficient" />
+          <span className={styles.rowLabel}>7 · 5</span><EvidenceMarks attempts={7} correct={5} band="developing" />
+          <span className={styles.rowLabel}>12 · 11</span><EvidenceMarks attempts={12} correct={11} band="strong" />
+        </div>
+        <div className={styles.row}>
+          <span className={styles.rowLabel}>sm / md / lg</span>
+          <EvidenceMarks attempts={4} correct={3} size="sm" /><EvidenceMarks attempts={4} correct={3} /><EvidenceMarks attempts={4} correct={3} size="lg" fresh={1} />
+        </div>
+      </Section>
+
+      <Section title="ExamMap">
+        <div className={styles.stack}>
+          <ExamMap
+            lang="es"
+            domains={[
+              { domain_id: 'd1', name_es: 'Conceptos de la nube', name_en: 'Cloud Concepts', weight_pct: 24, p_known_mean: 0.5, skills_assessed: 4, skills_total: 4, ready: false, answers: 43, correct: 17 },
+              { domain_id: 'd2', name_es: 'Seguridad y cumplimiento', name_en: 'Security and Compliance', weight_pct: 30, p_known_mean: 0.9, skills_assessed: 4, skills_total: 4, ready: true, answers: 9, correct: 8 },
+              { domain_id: 'd3', name_es: 'Tecnología y servicios de la nube', name_en: 'Cloud Technology and Services', weight_pct: 34, p_known_mean: 0.3, skills_assessed: 2, skills_total: 8, ready: false, answers: 4, correct: 1 },
+              { domain_id: 'd4', name_es: 'Facturación, precios y soporte', name_en: 'Billing, Pricing, and Support', weight_pct: 12, p_known_mean: 0.3, skills_assessed: 1, skills_total: 3, ready: false, answers: 0, correct: 0 },
+            ]}
+          />
         </div>
       </Section>
 

@@ -49,7 +49,7 @@ beforeEach(async () => {
 afterEach(cleanup);
 
 describe('ReadinessScreen v2', () => {
-  it('47.4: una barra cuenta los dominios por estado, sin porcentajes del modelo', async () => {
+  it('ADR-80: el mapa del examen dice cada dominio con su peso oficial y su estado, sin porcentajes del modelo', async () => {
     readiness.mockResolvedValue({
       track_id: 'track09', overall_p_known: 0.42,
       domains: [
@@ -60,9 +60,14 @@ describe('ReadinessScreen v2', () => {
       ],
     });
     render(<ReadinessScreen trackId="track09" onExit={() => {}} />);
-    const bar = await screen.findByRole('img', { name: 'Fuerte 1 · En desarrollo 2 · Evidencia insuficiente 1' });
-    expect(bar.closest('section')).toHaveTextContent(i18n.t('producto:readiness.domainsByBand'));
+    // Ordenados por peso, como la lista: el mapa y las filas dicen lo mismo.
+    const map = await screen.findByRole('img', {
+      name: 'Uno 35 % del examen · Fuerte · Dos 30 % del examen · En desarrollo · Tres 25 % del examen · En desarrollo · Cuatro 10 % del examen · Evidencia insuficiente',
+    });
+    expect(map.closest('section')).toHaveTextContent(i18n.t('producto:readiness.domainsByBand'));
     expect(screen.queryByText(/\b(90|50|40) ?%/)).toBeNull();
+    // Faltan 5 respuestas en «Cuatro» (2 de 7) para que todos tengan banda.
+    expect(screen.getByTestId('readiness-unlock')).toHaveTextContent('5 respuestas más en los dominios sin banda');
   });
 
   it('ordena por peso y elige como palanca el dominio con más peso × lo que falta', async () => {

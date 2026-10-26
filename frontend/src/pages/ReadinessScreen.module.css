@@ -168,3 +168,74 @@
   width: min(100%, 24rem);
   margin-inline: auto;
 }
+
+/* ── ADR-80: mapa del examen, anillo y marcas ──────────────────────────── */
+
+.map { width: 100%; }
+
+/* «Desbloquea tu banda»: cuántas respuestas faltan, entre todos los dominios,
+   para que cada uno tenga banda. El anillo se llena con las que ya hay. */
+.unlock {
+  display: flex;
+  align-items: center;
+  gap: var(--le-space-md);
+  padding: var(--le-space-md) var(--le-space-lg);
+  border: 1px solid var(--le-border);
+  border-radius: var(--le-radius-lg);
+  background: var(--le-surface);
+}
+
+.ring {
+  --p: 0;
+  position: relative;
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 72px;
+  height: 72px;
+  border-radius: var(--le-radius-full);
+  background: conic-gradient(var(--le-brand) calc(var(--p) * 1%), var(--le-bg-elevated) 0);
+}
+
+.ring::before {
+  content: "";
+  position: absolute;
+  inset: 7px;
+  border-radius: var(--le-radius-full);
+  background: var(--le-surface);
+}
+
+.ringValue {
+  position: relative;
+  font-family: var(--le-font-mono);
+  font-size: var(--le-fs-xl);
+  font-weight: var(--le-fw-bold);
+  font-variant-numeric: tabular-nums;
+}
+
+.unlockTitle {
+  font-size: var(--le-fs-md);
+  font-weight: var(--le-fw-bold);
+}
+
+.unlockSub {
+  color: var(--le-text-muted);
+  font-size: var(--le-fs-sm);
+}
+
+.domainMarks {
+  display: flex;
+  align-items: center;
+  gap: var(--le-space-sm);
+}
+
+.leverTag {
+  padding: 1px var(--le-space-xs);
+  border-radius: var(--le-radius-sm);
+  background: var(--le-brand-light);
+  color: var(--le-brand-text);
+  font-size: var(--le-fs-xs);
+  font-weight: var(--le-fw-bold);
+  letter-spacing: var(--le-ls-caps);
+  text-transform: uppercase;
+}

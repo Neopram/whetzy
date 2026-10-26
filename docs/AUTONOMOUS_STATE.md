@@ -41,6 +41,7 @@
 
 | Serie | Nombre | DONE/Total | % | Abiertas |
 |---|---|---|---|---|
+| 49 | Sistema Evidencia | 0/3 | 0 % | 49.1, 49.2, 49.3 |
 | 48 | Hoy, tipografía y proyectos | 3/3 | 100 % | — |
 | 43 | Flujo del alumno listo para pruebas | 7/8 | 88 % | 43.6 |
 | 42 | Ultracode: código tras la sincronización | 7/13 | 54 % | 42.1, 42.3, 42.7, 42.8, 42.10, 42.13 |
@@ -585,6 +586,16 @@ uno. Sin H.11 y H.SEED, nada de esta serie existe para un usuario.
 | 48.2 | **2** | Tipografía sin rediseño: tokens de interlineado y tracking, suelo de 11 px, ningún literal en `font-size`/`line-height`/`letter-spacing` | DONE — ADR-79 (`ca5ff5d2`); §7 CONFIRMADA, ronda 3 (1 REFUTADA: excepción de Monaco; 2 NO REPRODUCIBLE: `tokenPx` lanzaba): excepciones `[]`, M1-M11 en rojo, vitest 1648, visual 64/64, e2e entera 241 (+2 de Apple arreglados) | guarda `tipografia.tokens` verde con excepciones `[]` y roja con 5 mutaciones; visual 64/64 sin `-u` |
 | 48.3 | **1** | ADR de Proyectos (PROPUESTA): verificación de Python/JS, contenido curado, tutor por paso, creadores, entradas y créditos | DONE — ADR-78 (`c5b9c421`); §7 CONFIRMADA (dos citas corregidas: guarda de D1 y modos del tutor) | ADR con hechos citados `fichero:línea`; firma del dueño en la cola humana (H.64) |
 
+### 49. Sistema Evidencia (prototipos del 2026-10-26; ADR-80 PROPUESTA)
+
+> **Estado:** `ABIERTA` (0/3). **PRI:** 1. Un PR por fila (ADR-45). Firma de A/B/C y preguntas abiertas: H.65.
+
+| ID | PRI | Tarea | Estado | Criterio de aceptación |
+|---|---|---|---|---|
+| 49.1 | **1** | Oleada 1: `EvidenceMarks` y `ExamMap`; Hoy con pila, recompensa, llama y «Después»; Preparación con mapa, anillo y marcas; UiKit | DOING — 4 tests nuevos, M1-M3 en rojo; `tsc`, `oxlint`, i18n en verde | suite entera verde; visual de Hoy regenerada y 64/64 sin `-u`; e2e de Hoy en verde |
+| 49.2 | **2** | Oleada 2: recibo del quiz con marcas, Rutas y Yo con marcas, catálogo por áreas y nivel por ruta (C) | TODO | — |
+| 49.3 | **2** | Oleada 3: landing sobre Evidencia (prototipo `whetzy-landing-evidencia`), sin comparativa | TODO | hero prerenderizado; i18n; baselines |
+
 ## 3. Cola HUMAN-BLOCKED
 
 > → `docs/archive/LEDGER_HISTORY.md` §J
@@ -630,6 +641,7 @@ uno. Sin H.11 y H.SEED, nada de esta serie existe para un usuario.
 | H.58 | Las 119 preguntas del barrido de la Oleada 0 (`docs/archive/verificacion/claims-2026-10-16.md`, «Escalados»), con la opción recomendada primero | Dueño |
 | H.62 | **Hecha** 2026-10-17 — verificación en dos pasos activa en la cuenta del dueño (requisito B7 de 44.1; `PLAN_BACKOFFICE.md` §4) | Dueño |
 | H.64 | Firmar ADR-78 (Proyectos): D1–D6 con la opción recomendada primero; hasta la firma no se construye nada | Dueño |
+| H.65 | Firmar ADR-80 (A/B/C); decidir marcas en duelos, `skills_assessed` y `band_unlocked` | Dueño |
 
 ## 5. Bitácora de decisiones
 

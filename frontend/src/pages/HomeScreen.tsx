@@ -12,6 +12,10 @@ import { listVariants, listItemVariants } from '../lib/motion';
 import { bandForDomain, bandForSkill, overallBand, MIN_EVIDENCE_ANSWERS, type EvidenceBand } from '../lib/evidenceBand';
 import { bandMoments, missionMoments } from '../lib/homeMoments';
 import { todayAction } from '../lib/todayAction';
+import { biggestLever } from '../lib/readinessLever';
+import { nextLessonSkillId } from '../lib/nextStep';
+import { EvidenceMarks } from '../components/common/EvidenceMarks';
+import { GameIcon } from '../components/common/AppIcon';
 import { CountUp } from '../components/quiz/CountUp';
 import { emit as emitFx } from '../lib/feedbackFx';
 import styles from './HomeScreen.module.css';
@@ -100,6 +104,35 @@ export function HomeScreen() {
   // y la práctica esperan a reintentar. El repaso y la palanca no dependen de él
   // (verificador §7 de 48.1).
   const blockedByCurriculum = curFailed && (action.kind === 'lesson' || action.kind === 'study');
+  // ADR-80 (decisión A): con repasos vencidos, la pila dice cuáles son
+  // (`GET /progress/decaying`: skill, due_at, days_until_due; no devuelve
+  // cuándo se repasó por última vez, y por eso no se dice) y cada uno lleva
+  // su marca de evidencia, que sale de las skills ya cargadas. Solo se pide
+  // cuando toca repasar; una respuesta vacía deja la pila sin pintar.
+  const wantDue = decided && action.kind === 'review';
+  const due = useApi(
+    () => (wantDue
+      ? Promise.resolve(progressApi.decaying(0, 10, activeTrackId ?? undefined)).then((list) => list ?? [])
+      : Promise.resolve(null)),
+    [wantDue, activeTrackId],
+  );
+  const dueList = (due.data ?? []).filter((s) => s.days_until_due <= 0);
+  const skillById = new Map((skills.data ?? []).map((s) => [s.skill_id, s]));
+  // «Después» (ADR-80): lo que sigue a la acción de hoy, en el mismo orden que
+  // la decide `todayAction`. Solo se nombra: Hoy sigue con un solo botón (ADR-75).
+  const leverNext = readiness.data && readiness.data.domains.some((d) => (d.answers ?? 0) > 0)
+    ? biggestLever(readiness.data.domains) : undefined;
+  const lessonNextId = cur.data ? nextLessonSkillId(cur.data) : null;
+  const lessonNext = lessonNextId ? cur.data?.modules.flatMap((m) => m.skills).find((s) => s.skill_id === lessonNextId) : undefined;
+  const after: string[] = [
+    ...(action.kind !== 'lever' && leverNext ? [t('home.afterLever', { name: name(leverNext) })] : []),
+    ...(action.kind !== 'lesson' && lessonNext ? [t('home.nextLesson', { name: name(lessonNext) })] : []),
+    ...(action.kind !== 'study' ? [t('home.nextStudy')] : []),
+  ];
+  // La llama (ADR-80): encendida si la actividad de hoy ya cuenta para la racha
+  // (`last_active` del panel, en fecha UTC, como el día del servidor).
+  const todayUtc = new Date().toISOString().slice(0, 10);
+  const lit = (dash.data?.last_active ?? '').slice(0, 10) === todayUtc;
   const today = (() => {
     switch (action.kind) {
       case 'review':
@@ -267,6 +300,29 @@ export function HomeScreen() {
           <p className={styles.nextLabel}>{t('home.today')}</p>
           <p className={styles.nextName} data-testid="home-next">{today.title}</p>
           <p className={styles.nextHint}>{blockedByCurriculum ? t('home.curriculumError') : today.why}</p>
+          {action.kind === 'review' && (
+            <div className={styles.reviewStack} data-testid="home-review-stack">
+              <p className={styles.reward}><GameIcon name="rayo" size={16} /> {t('home.reviewReward')}</p>
+              {dueList.length > 0 && (
+                <ul className={styles.stackList} aria-label={t('home.reviewStack')}>
+                  {dueList.map((s) => {
+                    const sk = skillById.get(s.skill_id);
+                    return (
+                      <li key={s.skill_id} className={styles.stackItem} data-overdue={s.days_until_due < 0 || undefined}>
+                        <span className={styles.stackName}>{name(s)}</span>
+                        <span className={styles.stackDue}>
+                          {s.days_until_due < 0 ? t('home.overdueDays', { count: -s.days_until_due }) : t('home.dueToday')}
+                        </span>
+                        {sk && sk.attempts > 0 && (
+                          <EvidenceMarks attempts={sk.attempts} correct={sk.correct_count} band={bandForSkill(sk)} size="sm" className={styles.stackMarks} />
+                        )}
+                      </li>
+                    );
+                  })}
+                </ul>
+              )}
+            </div>
+          )}
           {blockedByCurriculum ? (
             // Segundo §7 de 43.5: si el currículo no carga no hay forma de saber
             // la siguiente lección; lanzar un quiz entonces es lo mismo que
@@ -278,6 +334,11 @@ export function HomeScreen() {
             <Button className={styles.study} variant="success" disabled={!decided} onClick={today.run}>
               {today.label}
             </Button>
+          )}
+          {after.length > 0 && (
+            <p className={styles.after} data-testid="home-after">
+              <span className={styles.afterLabel}>{t('home.after')}:</span> {after.join(' · ')}
+            </p>
           )}
         </div>
       </motion.section>
@@ -364,10 +425,15 @@ export function HomeScreen() {
 
       {/* Racha y misiones en una tira; la lista de misiones se despliega. */}
       <motion.section className={styles.strip} variants={listItemVariants} aria-label={t('home.stripTitle')}>
-        <p className={styles.streakLine}>
-          <strong>{t('home.yourStreak')}: {streak} {t('home.days', { count: streak })}</strong>
-          <span className={styles.muted}>
-            {' · '}{t('home.best')}: {bestStreak}{' · '}{t('home.freezeLabel')}: {user.streakFreezeAvailable}
+        <p className={styles.streakLine} data-testid="home-flame" data-lit={lit || undefined}>
+          {/* La llama (ADR-80): apagada hasta la primera respuesta del día, encendida después. */}
+          <GameIcon name="racha" size={28} className={styles.flame} />
+          <span>
+            <strong>{t('home.yourStreak')}: {streak} {t('home.days', { count: streak })}</strong>
+            <span className={styles.muted}>
+              {' · '}{t('home.best')}: {bestStreak}{' · '}{t('home.freezeLabel')}: {user.streakFreezeAvailable}
+            </span>
+            <span className={styles.flameState}>{dash.data ? (lit ? t('home.streakOn') : t('home.streakOff')) : ''}</span>
           </span>
         </p>
         {missionList && (

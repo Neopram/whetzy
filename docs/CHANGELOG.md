@@ -5,6 +5,20 @@ Versioning: [Semantic Versioning](https://semver.org/)
 
 ---
 
+## [Unreleased] — 2026-10-26 (marcas de evidencia en Hoy y Preparación; ADR-80, oleada 1)
+
+**ES**
+
+- Cada habilidad y cada dominio del examen enseñan su marca de evidencia: siete celdas, una por respuesta; un acierto la llena, un fallo la deja en anillo, y con la séptima aparece la banda.
+- En Hoy, cuando toca repasar, ves qué habilidades vencen y desde cuándo, lo que ganas por acierto, si tu racha ya cuenta hoy y qué viene después.
+- En Preparación, un mapa del examen: cada dominio ocupa su peso oficial, se rellena con tus respuestas y toma el color de su estado; un anillo dice cuántas respuestas faltan para que todos tengan banda.
+
+**EN**
+
+- Every skill and every exam domain shows its evidence mark: seven cells, one per answer; a correct one fills it, a miss leaves a ring, and the seventh brings the band.
+- On Today, when reviews are due, you see which skills are due and since when, what you earn per correct answer, whether your streak already counts today and what comes next.
+- On Readiness, an exam map: each domain takes its official weight, fills with your answers and takes the colour of its state; a ring says how many answers are left before every domain has a band.
+
 ## [Unreleased] — 2026-10-26 (tipografía más ordenada; ADR-79)
 
 **ES**

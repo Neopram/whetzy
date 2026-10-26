@@ -2027,3 +2027,38 @@ del enunciado cabe ahora en una línea a 390 px. Antes y después en `docs/ui-sn
 Hay un `5xl` para que el titular de la portada no baje de 60 a 48 px. El código en línea lleva su propio token
 relativo en vez de `inherit`, que lo habría agrandado. El comentario de la época Nunito en `global.css` se queda,
 porque su razonamiento de privacidad sigue vigente.
+
+## ADR-80 — Sistema Evidencia: una gramática visual para toda la app y la landing (PROPUESTA de la sesión, 2026-10-26; el dueño pidió proceder; firma de A/B/C en H.65)
+
+**Origen.** El dueño pidió, sobre dos capturas de Hoy y de Preparación (2026-10-26), detalles «realmente útiles,
+interactivos y parte de la gamificación» para la tarjeta de repasos y una alternativa al detalle por dominio, que
+«ocupa mucho espacio y es poco creativo». Dos prototipos (el de la sesión y el de una IA externa sin acceso al repo)
+se cruzaron contra el código; el resultado es este sistema, que el dueño pidió montar y propagar «a todas las páginas
+y esquinas». Prototipos: `whetzy-evidencia.html` (app) y `whetzy-landing-evidencia.html` (landing), fuera del repo.
+
+**La idea.** La firma visual de Whetzy es la **marca de evidencia**: siete celdas, una por respuesta hasta las
+`MIN_EVIDENCE_ANSWERS = 7` de las bandas (`frontend/src/lib/evidenceBand.ts:9`). Un acierto llena una celda, un
+fallo la deja en anillo, la séptima es la puerta a la banda. Solo pinta lo observable (respuestas y aciertos), así que
+cumple ADR-60 y a la vez enseña progreso en cada pantalla. Siete piezas, cada una con su fuente de datos declarada:
+marca (`EvidenceMarks`), banda (`BandChip`, en palabras), llama (racha), nodo (ruta), mapa híbrido del examen
+(`ExamMap`), recibo de sesión y ceremonia.
+
+| # | Asunto | Decisión | Hechos que la sostienen |
+|---|---|---|---|
+| A | Tarjeta «Hoy toca» con repasos | Pila con cada skill que vence, cuándo (vencido hace N días / hoy) y su marca; recompensa «+10 XP por acierto · ×2 desde 3 seguidos»; llama apagada hasta la primera respuesta del día y encendida después; «Después» nombra lo que sigue en el orden de `todayAction`. Sin «40–55» ni «lo repasaste hace N días». Hoy sigue con **un solo botón** (ADR-75). | `GET /progress/decaying` devuelve `skill_id, name_*, track_id, p_known, due_at, days_until_due` y nada más (`services/api.ts:755`); la marca sale de `SkillMasteryDetail.attempts/correct_count`. XP: fallo 3, acierto 10 × multiplicador (×2 desde combo 3, ×3 desde 7, ×5 desde 15), +5 con `grade == 4`; el combo cuenta la respuesta actual (`backend/app/services/quiz.py:663,752`). Racha: `_update_streak` (`quiz.py:725`); «hoy cuenta» = `last_active` del panel en la fecha UTC de hoy. |
+| B | Preparación y detalle por dominio | El **mapa híbrido** sustituye a la barra de recuentos (47.4): un tramo por dominio, ancho = peso oficial (dato del proveedor, permitido por ADR-60), relleno = respuestas hacia 7, color = banda, rayado sin evidencia. Es un resumen (`role="img"`), no un control: la lista de dominios es lo que se toca (un tramo del 12 % no llega a 44 px a 360 px). Anillo «Desbloquea tu banda» con las respuestas que faltan entre todos los dominios. Cada fila lleva su marca y la palanca su etiqueta. En Hoy, el mapa en miniatura (oleada 2). «Desbloquea tu banda» es un anillo en pantalla, no una misión (las misiones las define el servidor). | `DomainReadiness.{weight_pct, answers, correct, ready}` (`api.ts:1476`); palanca = peso × (0,75 − `p_known_mean`) sin enseñar el porcentaje (`lib/readinessLever.ts:5`). |
+| C | Catálogo | Tres pestañas: Aprender (8 áreas que cubren las 24 rutas: Programación, Desarrollo web, Ingeniería de software, Datos, IA, Cloud, DevOps e infraestructura, Seguridad y redes), Certificarse (por proveedor, con código y formato) y Rutas profesionales (ruta → certificación). Nivel por ruta (Fundamentos / Intermedio / Avanzado) como **campo nuevo** `level` por track en `tracks.json` con `content_loader`: el `level` que existe hoy es por módulo (1–3 dentro de cada ruta; `tracks.json:43`) y las rutas 18+ no lo tienen. «Prepárala con» y las rutas profesionales, como datos, no como pantalla. Oleada 2. | 24 rutas y 11 certificaciones en `content/curriculum/tracks.json`; Microsoft sin número oficial de preguntas (ADR-61 §4). |
+| D | Efectos | Cada pieza declara qué hace en cada nivel del dial 0–4 que ya existe (`lib/fxLevel.ts`; `global.css:115` apaga `[data-fx]` en 0 y la animación en 1; «reducir movimiento» lo deja en 1). Marca: `mark-in` en 2, chispas al llenar la séptima en 3. Llama: cambio de icono/color en 0–1, respira en 2, chispas al encenderse en 3, confeti solo en hito de racha en 4. Mapa: el relleno sube en 2. Recibo: recuento en 2, chispas en XP en 3. Ceremonia «banda desbloqueada»: **solo con un evento del servidor** (`Ceremony.tsx:4`: el cliente no inventa recompensas); mientras no exista `band_unlocked` en `events[]`, el recibo lo dice como tarjeta quieta y suena `unlock`. | — |
+| E | Landing | La landing es la portada del sistema: en el hero, una pregunta real pinta **la primera marca** del visitante (prerenderizada; la interacción se hidrata después del LCP); «Cómo funciona» = marca → banda → recibo; el mapa híbrido vacío con «Ver cómo se llena»; práctica real con recibo mini; «Lo que ves es lo que sabes» (sin porcentajes inventados + las cuatro pruebas actuales) **sustituye a la comparativa: ningún competidor se nombra**; planes y FAQ con las cadenas actuales de `landing.*`; un solo «Empieza gratis» por pantalla. Oleada 3. | Cifras de la landing desde el repo: 35 rutas, 12.037 preguntas, Pro 14,99 $ y Pro Max 19,99 $ (ADR-41), tutor Pro 20/día (`lib/plans.ts:7`). |
+| F | Propagación | Oleada 1: `EvidenceMarks`, `ExamMap`, Hoy, Preparación, `GroupSummary`, UiKit (esta sesión). Oleada 2: recibo del quiz con marcas antes → después, Rutas (nodos con marcas), Yo (calendario de racha, bandas por ruta), Evidencia, catálogo (C). Oleada 3: landing (E), capturas de tienda, OG. Oleada 4: Lección, Práctica, Simulacro, Informe, Estadísticas, Liga, Duelos, Perfil público, Certificado, Cartera, Onboarding, Prueba de nivel, correo y push. | Mapa completo en el panel «Sistema» del prototipo. |
+
+**Guardas.** `evidenceMarks.test.ts` (celdas, +N, recortes), `examMap.test.tsx` (ancho = peso, relleno = respuestas/7,
+color = banda, nombre accesible con peso y estado, leyenda sin `listitem`), `homeScreen.evidencia.test.tsx` (pila con
+marcas desde las skills, un solo botón, nada de «repasaste hace», llama apagada/encendida, «Después» sin botones),
+`readinessScreen.evidencia.test.tsx` (mapa por peso, anillo, marcas y una sola etiqueta de palanca).
+Mutaciones vistas en rojo y restauradas: fallos pintados como aciertos, ancho sin peso, llama siempre apagada.
+
+**Abierto, para el dueño (H.65).** 1) Firma formal de A, B y C. 2) ¿Las respuestas de un duelo suman marcas? 3)
+`skills_assessed` cuenta skills con estimación del modelo, no practicadas (`backend/app/services/domain_mastery.py:71,77`):
+¿se muestra o se retira el texto «N de M skills practicadas»? 4) ¿`band_unlocked` como `FxEvent` del servidor para la
+ceremonia de nivel 4?
