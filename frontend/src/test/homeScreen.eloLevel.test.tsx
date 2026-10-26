@@ -50,7 +50,7 @@ beforeEach(async () => {
 });
 afterEach(cleanup);
 
-describe('HomeScreen — Elo medio visible en Territorio (24.4)', () => {
+describe('HomeScreen — Elo medio visible en «Tu estado» (24.4; antes en Territorio)', () => {
   it('con skills practicadas, muestra la media real de su elo_rating', async () => {
     skills.mockResolvedValue([
       skill({ skill_id: 'a', elo_rating: 1600, attempts: 5 }),
@@ -73,7 +73,7 @@ describe('HomeScreen — Elo medio visible en Territorio (24.4)', () => {
   it('sin ninguna skill con intentos, no se muestra ningún Elo (dato inventado)', async () => {
     skills.mockResolvedValue([skill({ skill_id: 'a', elo_rating: 1500, attempts: 0 })]);
     render(<HomeScreen />);
-    await screen.findByText('Tu territorio');
+    await screen.findByText('Tu estado');
     expect(screen.queryByText(/Elo: /)).not.toBeInTheDocument();
   });
 

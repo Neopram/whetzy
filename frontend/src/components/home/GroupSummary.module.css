@@ -1,0 +1,94 @@
+.section { display: grid; gap: var(--le-space-sm); }
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--le-space-sm);
+}
+
+.title {
+  font-size: var(--le-fs-md);
+  font-weight: var(--le-fw-bold);
+}
+
+.list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--le-space-xs);
+}
+
+.row {
+  display: grid;
+  gap: var(--le-space-xs);
+  padding: var(--le-space-md);
+  border: 1px solid var(--le-border);
+  border-left: 4px solid var(--le-border);
+  border-radius: var(--le-radius-md);
+  background: var(--le-surface);
+  min-width: 0;
+}
+
+/* La banda, en el canto y en la insignia: los mismos tokens que Rutas y la
+   BandBar (47.1), para que signifiquen lo mismo en toda la app. */
+.row[data-band="strong"] { border-left-color: var(--le-band-strong); }
+.row[data-band="developing"] { border-left-color: var(--le-band-developing); }
+.row[data-band="insufficient"] { border-left-color: var(--le-band-insufficient); }
+/* Bloqueado: borde discontinuo, sin atenuar. Con `opacity` axe medía el texto
+   atenuado sobre la superficie (4,05:1 < 4,5; CI e2e `primer-minuto`). */
+.row[data-locked] { border-style: dashed; }
+
+.top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--le-space-sm);
+}
+
+.name {
+  font-size: var(--le-fs-sm);
+  font-weight: var(--le-fw-semibold);
+  overflow-wrap: anywhere;
+}
+
+.badge {
+  flex: none;
+  padding: 2px var(--le-space-xs);
+  border: 1px solid var(--le-border);
+  border-radius: var(--le-radius-sm);
+  color: var(--le-text-muted);
+  font-size: var(--le-fs-xs);
+  white-space: nowrap;
+}
+.badge[data-band="strong"] { border-color: var(--le-band-strong); color: var(--le-success-text); background: var(--le-band-strong-tint); }
+.badge[data-band="developing"] { border-color: var(--le-band-developing); color: var(--le-text); background: var(--le-band-developing-tint); }
+.badge[data-band="insufficient"] { border-color: var(--le-band-insufficient); color: var(--le-text); background: var(--le-band-insufficient-tint); }
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--le-space-xs) var(--le-space-md);
+  color: var(--le-text-muted);
+  font-size: var(--le-fs-xs);
+}
+
+.meta b {
+  margin-left: auto;
+  color: var(--le-text);
+  font-variant-numeric: tabular-nums;
+  font-weight: var(--le-fw-semibold);
+}
+
+.action { justify-self: start; }
+
+/* 46.3b, ahora por grupo: la fila que subió de banda late una vez. */
+.row[data-band-up] { border-color: var(--le-brand); }
+@media (prefers-reduced-motion: no-preference) {
+  .row[data-fx="pulse"] { animation: groupUp 600ms ease-out 1; }
+}
+@keyframes groupUp {
+  0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--le-brand) 45%, transparent); }
+  100% { box-shadow: 0 0 0 8px transparent; }
+}

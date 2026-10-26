@@ -233,9 +233,9 @@ en web, `@capacitor/haptics` en nativo (D4).
   `localStorage` (`whetzy_fx_missions_<userId>_<fecha>`): las barras que avanzaron se llenan con
   `springs.gentle`; la que se completó dibuja un check (`motion.path`, 300 ms) y suena **una vez**;
   el `2/3` del encabezado cuenta hacia arriba. Sin foto previa, nada se celebra.
-- **Home — territorio (nivel 2).** Celda que subió de banda desde la última foto: borde pulsa en
-  el color de la banda nueva, la mascota asoma por la esquina 600 ms, etiqueta de banda cambia con
-  `AnimatePresence`. «Not enough evidence» no se anima: no hay logro.
+- **Home — por dominio o módulo (nivel 2; hasta el 2026-10-26, «territorio» por skill).** Fila cuyo
+  grupo subió de banda desde la última foto: el borde late una vez (`data-fx="pulse"`). Con efectos
+  ≤ 1 o «reducir movimiento», quieta. «Evidencia insuficiente» no se anima: no hay logro.
 - **Home — rutas.** `skills_mastered` que cambió: el número cuenta hacia arriba y el icono de la
   ruta hace un `tapScale`. El resto, quieto.
 - **Racha (nivel 2 y 4).** Llama del TopBar con 3 tamaños (1–6, 7–29, ≥ 30 días) y brillo

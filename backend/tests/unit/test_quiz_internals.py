@@ -17,7 +17,7 @@ import pytest
 from sqlalchemy import event
 
 from app.core.config import settings
-from app.models.content import Module, Question, Skill, Track
+from app.models.content import Domain, Module, Question, Skill, Track
 from app.models.lesson_completion import LessonCompletion
 from app.models.user import User, UserSkillState
 from app.schemas.session import FxEvent
@@ -495,6 +495,81 @@ class TestCandidateSkillIds:
         assert reason == "needs_lesson"
 
     @pytest.mark.asyncio
+    async def test_module_id_limits_to_that_module_and_respects_unlock(
+        self, db_session, user: User
+    ) -> None:
+        """Hoy por módulos (2026-10-26): «Practicar» en la fila de un módulo pide
+        solo sus skills. Un módulo bloqueado no da nada, igual que sin acotar."""
+        await build_track(db_session)
+        await mark_lesson_seen(
+            db_session, user.id, "trkA_m0_s0", "trkA_m0_s1", "trkA_m1_s0", "trkA_m1_s1"
+        )
+        got, reason = await _candidate_skill_ids(
+            db_session, user, "study", "trkA", None, module_id="trkA_m0"
+        )
+        assert set(got) == {"trkA_m0_s0", "trkA_m0_s1"}
+        assert reason == "low_mastery"
+        got, reason = await _candidate_skill_ids(
+            db_session, user, "study", "trkA", None, module_id="trkA_m1"
+        )
+        assert (got, reason) == ([], "no_skills")
+
+    @pytest.mark.asyncio
+    async def test_domain_id_limits_to_skills_of_that_exam_domain(
+        self, db_session, user: User
+    ) -> None:
+        """Hoy por dominios (2026-10-26): la fila de un dominio del examen practica
+        solo las skills que puntúan en él; un dominio sin skills desbloqueadas, nada."""
+        await build_track(db_session)
+        db_session.add(Domain(id="domX", track_id="trkA", name_es="X", name_en="X", weight_pct=60, order=1))
+        db_session.add(Domain(id="domY", track_id="trkA", name_es="Y", name_en="Y", weight_pct=40, order=2))
+        skill = await db_session.get(Skill, "trkA_m0_s0")
+        skill.domain_id = "domX"
+        other = await db_session.get(Skill, "trkA_m1_s0")  # módulo 1: bloqueado
+        other.domain_id = "domY"
+        await db_session.commit()
+        await mark_lesson_seen(db_session, user.id, "trkA_m0_s0", "trkA_m0_s1", "trkA_m1_s0")
+        got, reason = await _candidate_skill_ids(
+            db_session, user, "study", "trkA", None, domain_id="domX"
+        )
+        assert (got, reason) == (["trkA_m0_s0"], "low_mastery")
+        got, reason = await _candidate_skill_ids(
+            db_session, user, "study", "trkA", None, domain_id="domY"
+        )
+        assert (got, reason) == ([], "no_skills")
+
+    @pytest.mark.asyncio
+    async def test_review_mode_keeps_the_module_and_domain_scope(
+        self, db_session, user: User
+    ) -> None:
+        """Verificador §7 de 47.10: en modo review los repasos vencidos salían antes
+        del filtro de módulo/dominio, así que `module_id` devolvía skills de otros
+        módulos. El alcance manda también sobre los vencidos."""
+        from datetime import UTC, datetime, timedelta
+
+        await build_track(db_session)
+        db_session.add(Domain(id="domX", track_id="trkA", name_es="X", name_en="X", weight_pct=100, order=1))
+        (await db_session.get(Skill, "trkA_m0_s0")).domain_id = "domX"
+        past = datetime.now(UTC) - timedelta(days=1)
+        db_session.add_all([
+            UserSkillState(user_id=user.id, skill_id="trkA_m0_s0", attempts=3, fsrs_due=past),
+            UserSkillState(user_id=user.id, skill_id="trkA_m1_s0", attempts=3, fsrs_due=past),
+        ])
+        await db_session.commit()
+        await mark_lesson_seen(db_session, user.id, "trkA_m0_s0", "trkA_m1_s0")
+
+        got, reason = await _candidate_skill_ids(db_session, user, "review", "trkA", None)
+        assert (set(got), reason) == ({"trkA_m0_s0", "trkA_m1_s0"}, "spaced_repetition_due")
+        got, reason = await _candidate_skill_ids(
+            db_session, user, "review", "trkA", None, module_id="trkA_m1"
+        )
+        assert (got, reason) == (["trkA_m1_s0"], "spaced_repetition_due")
+        got, reason = await _candidate_skill_ids(
+            db_session, user, "review", "trkA", None, domain_id="domX"
+        )
+        assert (got, reason) == (["trkA_m0_s0"], "spaced_repetition_due")
+
+    @pytest.mark.asyncio
     async def test_no_content_returns_empty(self, db_session, user: User) -> None:
         got, reason = await _candidate_skill_ids(db_session, user, "study", None, None)
         assert got == []
@@ -838,3 +913,148 @@ class TestStreakFreezeUsed:
             FxEvent(type="streak_freeze_used", payload={"days": 10})
         ]
         assert _fx_events(**common, freeze_used=False) == []  # type: ignore[arg-type]
+
+
+# ── /quiz/start acotado por módulo o dominio (Hoy por dominios, 2026-10-26) ───
+
+
+@pytest.mark.asyncio
+async def test_quiz_start_rejects_more_than_one_scope(client, auth_headers) -> None:
+    """`skill_id`, `module_id` y `domain_id` se excluyen: dos a la vez es un error
+    del cliente, no una elección del servidor."""
+    for body in (
+        {"skill_id": "s", "module_id": "m"},
+        {"skill_id": "s", "domain_id": "d"},
+        {"module_id": "m", "domain_id": "d"},
+    ):
+        res = await client.post("/api/v1/quiz/start", json=body, headers=auth_headers)
+        assert res.status_code == 422, body
+
+
+async def _seed_scoped_track(db) -> None:
+    """`trkA` con módulo 0 dominado (desbloquea el 1), lecciones vistas en los
+    cuatro skills, dos preguntas por skill y un dominio `dom_a` que cubre solo
+    los skills del módulo 0.
+
+    Con el módulo 0 dominado, sin alcance el candidato son los skills NO
+    dominados (módulo 1): una sesión que pierda el alcance se sale de él de
+    forma determinista, sin depender del azar de `_select_skill`.
+    """
+    await build_track(db)
+    db.add(Domain(id="dom_a", track_id="trkA", name_es="D", name_en="D", weight_pct=100.0, order=0))
+    await db.flush()
+    for sid in ("trkA_m0_s0", "trkA_m0_s1"):
+        skill = await db.get(Skill, sid)
+        assert skill is not None
+        skill.domain_id = "dom_a"
+    for m in (0, 1):
+        for s in (0, 1):
+            for i in (1, 2):
+                db.add(Question(
+                    id=f"q_scope_m{m}s{s}_{i}",
+                    skill_id=f"trkA_m{m}_s{s}",
+                    type="mcq",
+                    difficulty_tier="easy",
+                    question_es=f"P{m}{s}{i}", question_en=f"Q{m}{s}{i}",
+                    options_es=["a", "b"], options_en=["a", "b"],
+                    correct_index=0,
+                    explanation_es="e", explanation_en="e",
+                    source="test",
+                    elo_rating=1200.0,
+                ))
+    await db.commit()
+
+
+async def _answer_chain(client, auth_headers, db, user, body: dict, rounds: int = 4) -> tuple[str, list[str]]:
+    """Abre una sesión con `body`, responde `rounds` preguntas encadenando cada
+    `next_question` y devuelve (session_id, skill de cada pregunta servida)."""
+    await _seed_scoped_track(db)
+    await mark_lesson_seen(db, user.id, "trkA_m0_s0", "trkA_m0_s1", "trkA_m1_s0", "trkA_m1_s1")
+    await set_mastery(db, user.id, "trkA_m0_s0", 1.0)
+    await set_mastery(db, user.id, "trkA_m0_s1", 1.0)
+    res = await client.post("/api/v1/quiz/start", json=body, headers=auth_headers)
+    assert res.status_code == 200, res.text
+    data = res.json()
+    served = [data["question"]["skill_id"]]
+    for _ in range(rounds):
+        res = await client.post(
+            "/api/v1/quiz/answer",
+            json={
+                "session_id": data["session_id"],
+                "question_id": data["question"]["id"],
+                "selected_index": 0,
+                "response_time_ms": 1000,
+            },
+            headers=auth_headers,
+        )
+        assert res.status_code == 200, res.text
+        nxt = res.json()["next_question"]
+        assert nxt is not None
+        served.append(nxt["skill_id"])
+        data["question"] = nxt
+    return data["session_id"], served
+
+
+async def test_quiz_module_scope_holds_after_the_first_answer(
+    client, auth_headers, user, db_session
+) -> None:
+    """`module_id` rige TODAS las preguntas de la sesión, no solo la primera:
+    `submit_answer` reconstruía los candidatos sin él y desde la segunda
+    pregunta salía de cualquier módulo desbloqueado."""
+    sid, served = await _answer_chain(
+        client, auth_headers, db_session, user, {"mode": "study", "module_id": "trkA_m0"}
+    )
+    assert set(served) <= {"trkA_m0_s0", "trkA_m0_s1"}, served
+
+    from sqlalchemy import select
+
+    from app.models.session import StudySession
+
+    row = (await db_session.scalars(select(StudySession).where(StudySession.id == uuid.UUID(sid)))).one()
+    assert (row.module_id, row.domain_id) == ("trkA_m0", None)
+
+
+async def test_quiz_domain_scope_holds_after_the_first_answer(
+    client, auth_headers, user, db_session
+) -> None:
+    sid, served = await _answer_chain(
+        client, auth_headers, db_session, user, {"mode": "study", "domain_id": "dom_a"}
+    )
+    assert set(served) <= {"trkA_m0_s0", "trkA_m0_s1"}, served
+
+    from sqlalchemy import select
+
+    from app.models.session import StudySession
+
+    row = (await db_session.scalars(select(StudySession).where(StudySession.id == uuid.UUID(sid)))).one()
+    assert (row.module_id, row.domain_id) == (None, "dom_a")
+
+
+async def test_quiz_without_scope_does_leave_the_mastered_module(
+    client, auth_headers, user, db_session
+) -> None:
+    """Control de los dos de arriba: sin alcance, la misma siembra sirve el
+    módulo 1. Si esto dejara de cumplirse, los tests de alcance no vigilarían nada."""
+    _, served = await _answer_chain(client, auth_headers, db_session, user, {"mode": "study"})
+    assert set(served) <= {"trkA_m1_s0", "trkA_m1_s1"}, served
+
+
+def test_quiz_start_request_treats_empty_strings_as_no_scope() -> None:
+    from app.schemas.session import QuizStartRequest
+
+    req = QuizStartRequest(module_id="", skill_id="s")
+    assert (req.skill_id, req.module_id, req.domain_id) == ("s", None, None)
+    req = QuizStartRequest(module_id="", domain_id="", skill_id="")
+    assert (req.skill_id, req.module_id, req.domain_id) == (None, None, None)
+
+
+async def test_quiz_start_accepts_empty_scope_strings(client, auth_headers) -> None:
+    """Un cliente que manda `""` por «sin alcance» no es un 422, y `""` no cuenta
+    como alcance al contar la exclusión mutua."""
+    for body in (
+        {"module_id": "", "skill_id": "s"},
+        {"module_id": "", "domain_id": ""},
+        {"module_id": "", "domain_id": "", "skill_id": ""},
+    ):
+        res = await client.post("/api/v1/quiz/start", json=body, headers=auth_headers)
+        assert res.status_code == 200, (body, res.text)

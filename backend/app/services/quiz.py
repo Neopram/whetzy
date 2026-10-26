@@ -303,6 +303,9 @@ async def _candidate_skill_ids(
     mode: str,
     track_id: str | None,
     skill_id: str | None,
+    *,
+    module_id: str | None = None,
+    domain_id: str | None = None,
 ) -> tuple[list[str], str]:
     if skill_id:
         if mode in _LESSON_GATED_MODES and not await lesson_gate.practice_unlocked_skill_ids(
@@ -312,6 +315,19 @@ async def _candidate_skill_ids(
         return [skill_id], "skill_pinned"
 
     now = _now()
+
+    # Hoy por dominios (2026-10-26): la fila de un módulo o de un dominio del
+    # examen practica solo sus skills. El alcance se fija aquí, una vez, y manda
+    # tanto sobre los repasos vencidos como sobre el estudio (verificador §7 de
+    # 47.10: en review los vencidos salían antes del filtro).
+    allowed: set[str] | None = None
+    if module_id is not None or domain_id is not None:
+        scope_query = select(Skill.id)
+        if module_id is not None:
+            scope_query = scope_query.where(Skill.module_id == module_id)
+        if domain_id is not None:
+            scope_query = scope_query.where(Skill.domain_id == domain_id)
+        allowed = set((await db.scalars(scope_query)).all())
 
     if mode == "review":
         query = select(UserSkillState.skill_id).where(
@@ -325,6 +341,8 @@ async def _candidate_skill_ids(
             ).where(Module.track_id == track_id)
         result = await db.execute(query)
         due = [row[0] for row in result.all()]
+        if allowed is not None:
+            due = [sid for sid in due if sid in allowed]
         if due:
             # Un repaso vencido no basta: su lección tiene que estar vista
             # (§7 de 43.5; el repaso pudo programarlo un simulacro).
@@ -380,6 +398,11 @@ async def _candidate_skill_ids(
             unlock_p_known_by_skill,
         ):
             unlocked_skill_ids.extend(s.id for s in module.skills)
+
+    # El alcance se aplica DESPUÉS del desbloqueo, que necesita el módulo
+    # anterior del mismo track en `modules`.
+    if allowed is not None:
+        unlocked_skill_ids = [sid for sid in unlocked_skill_ids if sid in allowed]
 
     if not unlocked_skill_ids:
         return [], "no_skills"
@@ -565,7 +588,12 @@ async def start_session(
     db: AsyncSession, user: User, req: QuizStartRequest
 ) -> QuizStartResponse:
     session = StudySession(
-        user_id=user.id, mode=req.mode, track_id=req.track_id, skill_id=req.skill_id
+        user_id=user.id,
+        mode=req.mode,
+        track_id=req.track_id,
+        skill_id=req.skill_id,
+        module_id=req.module_id,
+        domain_id=req.domain_id,
     )
     db.add(session)
     await db.flush()
@@ -585,7 +613,10 @@ async def start_session(
         question_public = await _to_question_public(question)
         reason = SelectionReason(pool="forced")
     else:
-        candidate_skill_ids, pool = await _candidate_skill_ids(db, user, req.mode, req.track_id, req.skill_id)
+        candidate_skill_ids, pool = await _candidate_skill_ids(
+            db, user, req.mode, req.track_id, req.skill_id,
+            module_id=req.module_id, domain_id=req.domain_id,
+        )
         # 32.4: el frontend necesita distinguir "sin preguntas por lo que sea"
         # de "faltó abrir la lección" para poder mandar a la lección en vez de
         # a un error genérico; sin esto `pool` se perdía en cuanto no había
@@ -909,7 +940,8 @@ async def submit_answer(
     pool = None
     if not quota_reached:
         candidate_skill_ids, pool = await _candidate_skill_ids(
-            db, user, session.mode, session.track_id, session.skill_id
+            db, user, session.mode, session.track_id, session.skill_id,
+            module_id=session.module_id, domain_id=session.domain_id,
         )
     # Con la puerta de lección cerrada no hay siguiente pregunta: el respaldo
     # de abajo (`or question.skill_id`) servía otra de la skill recién

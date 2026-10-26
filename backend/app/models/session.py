@@ -36,6 +36,12 @@ class StudySession(Base):
     # demás salían de cualquier sitio.
     track_id: Mapped[str | None] = mapped_column(String(64), nullable=True)
     skill_id: Mapped[str | None] = mapped_column(String(64), nullable=True)
+    # Hoy por dominios (2026-10-26): «Practicar» en un módulo o en un dominio del
+    # examen. Sin guardarlos aquí pasaba lo mismo que con track_id: la primera
+    # pregunta respetaba el alcance y `submit_answer` lo perdía desde la segunda.
+    # Sin FK, como las dos columnas de arriba: es el alcance pedido, no una relación.
+    module_id: Mapped[str | None] = mapped_column(String(64), nullable=True)
+    domain_id: Mapped[str | None] = mapped_column(String(64), nullable=True)
 
     # La pregunta que /quiz/start o el `next_question` de /quiz/answer acaban
     # de servir — la única que /quiz/answer debe aceptar ahora (S.4, 2026-10-04).

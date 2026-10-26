@@ -55,7 +55,7 @@ Mientras la cuenta no tenga el correo verificado, todas las pantallas con sesió
 
 | `Screen` | Pantalla | Se llega desde | Subvistas | Especificación |
 |---|---|---|---|---|
-| `home` | `HomeScreen` | pestaña Hoy | «Tu ruta» con «Cambiar» (43.4: preparación, siguiente paso, repaso FSRS y territorio solo de la ruta activa), racha, otras rutas en curso, misiones, herramientas | E2: `design/v2/brief-msg1.md` |
+| `home` | `HomeScreen` | pestaña Hoy | «Tu ruta» con «Cambiar» (43.4: preparación, siguiente paso, repaso FSRS y resumen por dominio o módulo solo de la ruta activa; sustituye a «Tu territorio» el 2026-10-26), racha, otras rutas en curso, misiones, herramientas | E2: `design/v2/brief-msg1.md` |
 | `tracks` | `TracksScreen` | pestaña Rutas, filas de «Tus rutas» | catálogo (filtros Todas / Aprender / Certificaciones) y detalle (vistas Camino por skill —la de entrada desde 47.4— / Currículo / Glosario; en cada módulo disponible, la prueba para saltarlo si el backend puede montarla, O1.4) | E2: `design/v2/brief-msg2.md` §A–B |
 | `lesson` | `LessonScreen` | «Aprender», una habilidad en Rutas | pasos de texto + paso de ejemplo | E2: `design/v2/brief-msg2.md` §C |
 | `practice` | `PracticeScreen` | pestaña Practicar (47.5) | práctica adaptativa, repaso, simulacro (solo ruta de certificación), duelo | E0: `docs/PLAN_UI_AVANZADA.md` §8 |

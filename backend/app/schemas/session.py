@@ -5,7 +5,14 @@ import uuid
 from datetime import datetime
 from typing import Any, Literal
 
-from pydantic import BaseModel, ConfigDict, Field, JsonValue, field_validator
+from pydantic import (
+    BaseModel,
+    ConfigDict,
+    Field,
+    JsonValue,
+    field_validator,
+    model_validator,
+)
 
 from app.schemas.content import QuestionPublic
 
@@ -41,6 +48,11 @@ class ResponseRead(BaseModel):
 class QuizStartRequest(BaseModel):
     track_id: str | None = None
     skill_id: str | None = None
+    # Hoy por dominios (2026-10-26): «Practicar» en la fila de un módulo o de un
+    # dominio del examen acota el quiz a sus skills. Como mucho uno de los tres
+    # (skill, módulo, dominio): dos a la vez es un error del cliente.
+    module_id: str | None = None
+    domain_id: str | None = None
     # Sin "placement": la prueba de nivel va por /placement/* (§7 de 43.5,
     # 2026-10-17). Un quiz «placement» abierto aquí no pasaba la puerta de
     # lección y, terminado, contaba como prueba para H.60.
@@ -48,6 +60,20 @@ class QuizStartRequest(BaseModel):
     # Dev/E2E only: serve this exact question instead of running selection.
     # Rejected outside ENVIRONMENT != "production" (see quiz.py start_session).
     force_question_id: str | None = None
+
+    # Un cliente que manda "" por «sin alcance» no tiene alcance: se normaliza a
+    # None antes de contar, o `{"module_id": "", "skill_id": "s"}` sería un 422.
+    @field_validator("skill_id", "module_id", "domain_id", mode="after")
+    @classmethod
+    def _empty_scope_is_none(cls, value: str | None) -> str | None:
+        return value if value is not None and value.strip() else None
+
+    @model_validator(mode="after")
+    def _one_scope_at_most(self) -> QuizStartRequest:
+        scopes = [s for s in (self.skill_id, self.module_id, self.domain_id) if s is not None]
+        if len(scopes) > 1:
+            raise ValueError("skill_id, module_id and domain_id are mutually exclusive")
+        return self
 
 
 class SelectionReason(BaseModel):

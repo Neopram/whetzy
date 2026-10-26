@@ -1,17 +1,18 @@
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { AnimatePresence, motion } from 'framer-motion';
+import { motion } from 'framer-motion';
 import { useAppStore } from '../stores/useAppStore';
 import { ProgressBar } from '../components/common/ProgressBar';
 import { Card } from '../components/common/Card';
 import { StreakFreezeShop } from '../components/home/StreakFreezeShop';
 import { StreakMilestones } from '../components/home/StreakMilestones';
 import { MissionList } from '../components/home/MissionList';
+import { GroupSummary, type GroupRow } from '../components/home/GroupSummary';
 import { BandBar } from '../components/common/BandBar';
 import { useApi } from '../hooks/useApi';
-import { content as contentApi, exams, progress as progressApi, gamification, type SkillMasteryDetail } from '../services/api';
+import { content as contentApi, exams, progress as progressApi, gamification } from '../services/api';
 import { listVariants, listItemVariants } from '../lib/motion';
-import { bandForSkill, overallBand, MIN_EVIDENCE_ANSWERS, type EvidenceBand } from '../lib/evidenceBand';
+import { bandForDomain, bandForSkill, overallBand, MIN_EVIDENCE_ANSWERS, type EvidenceBand } from '../lib/evidenceBand';
 import { nextLessonSkillId } from '../lib/nextStep';
 import { bandMoments, missionMoments, trackMoments } from '../lib/homeMoments';
 import { CountUp } from '../components/quiz/CountUp';
@@ -45,7 +46,8 @@ export function HomeScreen() {
   const openProjects = useAppStore((s) => s.openProjects);
   const openTrack = useAppStore((s) => s.openTrack);
   // 43.4 (ADR-65 D6): Hoy es de la ruta activa. La banda, el siguiente paso,
-  // los repasos y el territorio salen solo de ella; antes mezclaban todas.
+  // los repasos y el resumen por dominio o módulo salen solo de ella; antes
+  // mezclaban todas.
   const activeTrackId = useAppStore((s) => s.activeTrackId);
   const browseTracks = useAppStore((s) => s.browseTracks);
   const startLesson = useAppStore((s) => s.startLesson);
@@ -107,7 +109,54 @@ export function HomeScreen() {
   // localStorage, lib/homeMoments.ts). Sin foto previa no se celebra nada.
   const reduceMotion = useStillMotion();
   const [missionsJustDone, setMissionsJustDone] = useState<string[]>([]);
-  const [skillsJustUp, setSkillsJustUp] = useState<string[]>([]);
+  const [groupsJustUp, setGroupsJustUp] = useState<string[]>([]);
+
+  // Hoy por dominios (2026-10-26): una fila por dominio del examen (si la ruta
+  // activa es una certificación) o por módulo (aprendizaje), con su banda, su
+  // evidencia y una acción. Sustituye a «Tu territorio» (8 skills sueltas).
+  const groupKind: 'domain' | 'module' = certTrackId !== null && certTrackId === activeTrackId ? 'domain' : 'module';
+  const name = (o: { name_es: string; name_en: string }) => (lang === 'es' ? o.name_es : o.name_en);
+  const groupRows: GroupRow[] = groupKind === 'domain'
+    ? [...(readiness.data?.domains ?? [])]
+      .sort((a, b) => b.weight_pct - a.weight_pct)
+      .map((d) => ({
+        id: d.domain_id,
+        name: name(d),
+        band: (d.answers ?? 0) > 0 ? bandForDomain(d) : null,
+        answers: d.answers ?? 0,
+        correct: d.correct ?? 0,
+        weight: d.weight_pct,
+        assessed: d.skills_assessed,
+        total: d.skills_total,
+        action: 'practice',
+      }))
+    : (cur.data?.modules ?? []).map((m) => {
+      const practiced = m.skills.filter((s) => s.attempts > 0);
+      const locked = m.status === 'locked';
+      const prerequisite = cur.data?.modules.find((p) => p.id === m.prerequisite_id);
+      return {
+        id: m.id,
+        name: name(m),
+        band: practiced.length > 0 ? overallBand(practiced.map(bandForSkill)) : null,
+        answers: practiced.reduce((sum, s) => sum + s.attempts, 0),
+        correct: practiced.reduce((sum, s) => sum + s.correct_count, 0),
+        locked,
+        lockReason: locked ? (prerequisite ? t('tracks.unlockWith', { name: name(prerequisite) }) : t('tracks.lockNote')) : undefined,
+        // Sin ninguna lección vista en el módulo, lo primero sigue siendo la lección (43.5).
+        action: locked ? null : m.skills.some((s) => s.lesson_seen) ? 'practice' : 'lesson',
+      };
+    });
+  const groupKey = groupRows.map((r) => `${r.id}:${r.band ?? '-'}`).join('|');
+  const onGroupAction = (row: GroupRow) => {
+    if (!activeTrackId) return;
+    if (row.action === 'lesson') {
+      const m = cur.data?.modules.find((x) => x.id === row.id);
+      const first = m?.skills.find((s) => !s.lesson_seen) ?? m?.skills[0];
+      if (first) startLesson(first.skill_id);
+      return;
+    }
+    startQuiz('study', 10, groupKind === 'domain' ? { trackId: activeTrackId, domainId: row.id } : { trackId: activeTrackId, moduleId: row.id });
+  };
   // 46.12: rutas con más skills dominadas que en la foto, con su valor anterior.
   const [tracksFrom, setTracksFrom] = useState<Record<string, number>>({});
   useEffect(() => {
@@ -124,12 +173,17 @@ export function HomeScreen() {
     if (done.length > 0) emitFx({ type: 'mission' });
   }, [missions.data, user.id]);
   useEffect(() => {
-    if (!skills.data) return;
-    const up = bandMoments(user.id, skills.data.filter((s) => s.attempts > 0).map((s) => ({ id: s.skill_id, band: bandForSkill(s) })));
-    setSkillsJustUp(up);
-    // 47.3 (ADR-72): una skill que subió de banda desde la última visita suena una vez.
+    // La foto es por grupo (dominio o módulo); solo los que tienen banda, como
+    // antes solo las skills con respuestas. La foto antigua por skill no cuenta.
+    const withBand = groupRows.filter((r) => r.band !== null).map((r) => ({ id: r.id, band: r.band as EvidenceBand }));
+    if (withBand.length === 0) return;
+    const up = bandMoments(user.id, withBand);
+    setGroupsJustUp(up);
+    // 47.3 (ADR-72): un grupo que subió de banda desde la última visita suena una vez.
     if (up.length > 0) emitFx({ type: 'unlock' });
-  }, [skills.data, user.id]);
+    // `groupKey` resume ids y bandas: las filas se recalculan en cada render.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [groupKey, user.id]);
 
   const avgElo = practicedSkills.length > 0
     ? Math.round(practicedSkills.reduce((sum, s) => sum + s.elo_rating, 0) / practicedSkills.length)
@@ -162,7 +216,15 @@ export function HomeScreen() {
       {/* Preparación + siguiente paso: lo único que hay que hacer, arriba. */}
       <div className={styles.topGrid}>
         <motion.section className={styles.readiness} variants={listItemVariants} aria-label={t('home.bandTitle')}>
-          <p className={styles.bandLabel}>{t('home.bandTitle')}</p>
+          <div className={styles.bandHeader}>
+            <p className={styles.bandLabel}>{t('home.bandTitle')}</p>
+            {/* ADR-60: el Elo es un número crudo del modelo; solo para depurar. */}
+            {import.meta.env.DEV && avgElo !== undefined && (
+              <span className={`${styles.badge} ${styles.eloBadge}`} title={t('home.eloHint')}>
+                {t('home.eloLabel')}: {avgElo}
+              </span>
+            )}
+          </div>
           {/* Revisión de UI del 2026-10-23: sin skills cargadas, `overallBand([])`
               es «Evidencia insuficiente»; mientras cargaban o si fallaban, un
               fallo de red se leía como un diagnóstico del alumno. Mientras carga,
@@ -396,55 +458,15 @@ export function HomeScreen() {
         </motion.div>
       )}
 
-      {/* Territorio: cada skill practicada con su dominio real (BKT, 24.4). */}
-      {(skills.data?.length ?? 0) > 0 && (
-        <motion.section className={styles.section} variants={listItemVariants}>
-          <div className={styles.cardHeader}>
-            <h2 className={styles.sectionTitle}>{t('home.territory')}</h2>
-            {/* ADR-60: el Elo es un número crudo del modelo; solo para depurar. */}
-            {import.meta.env.DEV && avgElo !== undefined && (
-              <span className={styles.badge} title={t('home.eloHint')}>
-                {t('home.eloLabel')}: {avgElo}
-              </span>
-            )}
-          </div>
-          <div className={styles.territoryGrid}>
-            {skills.data!
-              .slice()
-              .sort((a: SkillMasteryDetail, b: SkillMasteryDetail) => b.p_known - a.p_known)
-              .slice(0, 8)
-              .map((s: SkillMasteryDetail) => {
-                const skillBand = bandForSkill(s);
-                const name = lang === 'es' ? s.name_es : s.name_en;
-                const evidence = t('bands.evidence', { answers: s.attempts, correct: s.correct_count });
-                return (
-                  <div
-                    key={s.skill_id}
-                    className={`${styles.node} ${styles[BAND_CLASS[skillBand]]} ${skillsJustUp.includes(s.skill_id) ? styles.bandUp : ''}`}
-                    data-band-up={skillsJustUp.includes(s.skill_id) || undefined}
-                    role="group"
-                    aria-label={`${name}: ${t(`bands.${skillBand}`)} (${evidence})`}
-                  >
-                    <span className={styles.nodeName}>{name}</span>
-                    {/* 46.12: la banda nueva entra con AnimatePresence si subió desde la foto. */}
-                    <AnimatePresence initial={false} mode="popLayout">
-                      <motion.span
-                        key={skillBand}
-                        className={styles.nodeMastery}
-                        data-band-enter={skillsJustUp.includes(s.skill_id) || undefined}
-                        initial={skillsJustUp.includes(s.skill_id) && !reduceMotion ? { opacity: 0, y: 6 } : false}
-                        animate={{ opacity: 1, y: 0 }}
-                        transition={{ duration: 0.3, delay: 0.2 }}
-                      >
-                        {t(`bands.${skillBand}`)}
-                      </motion.span>
-                    </AnimatePresence>
-                    <span className={styles.nodeEvidence}>{evidence}</span>
-                  </div>
-                );
-              })}
-          </div>
-        </motion.section>
+      {/* Por dominio o por módulo (2026-10-26): la altura a la que se decide qué practicar. */}
+      {groupRows.length > 0 && (
+        <motion.div variants={listItemVariants}>
+          <GroupSummary
+            kind={groupKind}
+            rows={groupRows.map((r) => ({ ...r, justUp: groupsJustUp.includes(r.id) }))}
+            onAction={onGroupAction}
+          />
+        </motion.div>
       )}
 
       <motion.section className={styles.section} variants={listItemVariants}>
