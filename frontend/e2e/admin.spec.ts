@@ -2,7 +2,7 @@ import { test, expect, type Route } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { formatViolations, registerUser, uniqueUsername } from './helpers';
+import { formatViolations, registerUser, uniqueUsername, waitForAnimations } from './helpers';
 
 // 47.9: respuestas con la forma real de cada endpoint (src/test/fixtures/adminBodies.json,
 // comprobadas contra el contrato compartido en adminContract.test.ts). El mock viejo
@@ -82,6 +82,9 @@ for (const width of [390, 1280]) {
     await expect(page.getByText(/Entrada fallida · Falló/)).toBeVisible();
     await expect(page.getByText('Exportación')).toBeVisible();
 
+    // Las pestañas pasan de color en 150 ms: axe a mitad de la transición mide
+    // contrastes que no existen (CI de #335: 3,32:1 y 3,22:1 en Resumen/Crecimiento).
+    await waitForAnimations(page);
     const axeFicha = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa']).analyze();
     expect(axeFicha.violations, formatViolations(axeFicha.violations)).toHaveLength(0);
     // Sin desbordamiento horizontal a 390 px.
@@ -129,6 +132,7 @@ for (const width of [390, 1280]) {
       await expect(page.getByRole('tab', { name: tab, exact: true })).toHaveAttribute('aria-selected', 'true');
       await expect(page.getByRole('heading', { level: 2 }).first()).toBeVisible();
       await expect(page.getByText(/undefined|NaN/)).toHaveCount(0);
+      await waitForAnimations(page);
       const axe = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa']).analyze();
       expect(axe.violations, `${tab}: ${formatViolations(axe.violations)}`).toHaveLength(0);
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), tab).toBe(true);
