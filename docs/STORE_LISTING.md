@@ -181,6 +181,7 @@ Lo que no lleva URL y fecha aquí es memoria y no vale (regla de la tarea D).
 - [ ] Cuenta del Apple Developer Program (H.2, 99 USD al año)
 - [ ] Sign in with Apple live (19.2) si existe otro OAuth
 - [x] `PrivacyInfo.xcprivacy` en el target de Xcode (`frontend/ios/App/App/`, ADR-77)
+- [x] Capturas de iPhone, iPad y Google Play, y gráfico destacado: `docs/store/screenshots/` (ADR-77)
 - [ ] Build firmado subido a App Store Connect
 
 ### Android adicional
