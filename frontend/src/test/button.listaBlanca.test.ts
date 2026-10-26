@@ -27,11 +27,7 @@ const PROPIOS: Record<string, Record<string, string>> = {
     langBtn: 'interruptor de idioma (aria-pressed)',
   },
   'pages/DuelScreen.tsx': { option: 'opción de respuesta' },
-  'pages/HomeScreen.tsx': {
-    decayName: 'fila de skill que decae (nombre + repasar)',
-    trackRow: 'fila de ruta',
-    tool: 'tarjeta de Proyectos',
-  },
+  'pages/HomeScreen.tsx': { missionsToggle: 'desplegable de misiones de la tira (aria-expanded, ADR-75)' },
   'pages/LandingScreen.tsx': { langBtn: 'bandera de idioma (aria-pressed)' },
   'pages/LessonScreen.tsx': { btnClose: 'icono de cerrar' },
   'pages/MarketplaceScreen.tsx': { mktTab: 'pestaña del catálogo' },

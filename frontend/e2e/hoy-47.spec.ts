@@ -7,7 +7,7 @@ import { formatViolations, registerAndCompleteAQuiz, registerUser, uniqueUsernam
  * §7 cazó que ningún e2e medía el CLS de Hoy (esqueletos-pantallas mide Perfil,
  * Liga, Duelos y Cartera) ni pasaba axe con los Ajustes abiertos. Contra el
  * backend real; cada llamada a la API llega 800 ms tarde, para que misiones,
- * hitos de racha y bandas entren después de pintar. El alumno ha hecho antes un
+ * «Hoy toca» y bandas entren después de pintar (ADR-75). El alumno ha hecho antes un
  * quiz de 10 preguntas: sin skills practicadas la barra de bandas no se pinta y
  * el CLS no la mediría (verificador §7 de 47.3, segunda ronda).
  */
@@ -45,19 +45,27 @@ for (const width of [390, 1280]) {
     await page.reload();
     await expect(page.getByTestId('home-active-track')).toBeVisible({ timeout: 20_000 });
     await expect(page.getByTestId('missions-count')).toBeVisible({ timeout: 20_000 });
-    // La barra de bandas entra cuando llegan las skills: es la inserción tardía que medir.
-    await expect(page.locator('[class*="bandBar_"]')).toBeVisible({ timeout: 20_000 });
+    // ADR-75: «Hoy toca» y la banda de «Tu estado» entran cuando llega su API:
+    // son las inserciones tardías que medir.
+    await expect(page.getByTestId('home-today')).toBeVisible({ timeout: 20_000 });
+    await expect(page.getByTestId('home-band')).toBeVisible({ timeout: 20_000 });
     await expect(page.locator('[aria-busy="true"]:visible')).toHaveCount(0, { timeout: 20_000 });
     await page.waitForLoadState('networkidle', { timeout: 15_000 }).catch(() => {});
     await page.waitForTimeout(800);
     const cls = await page.evaluate(() => (window as unknown as { __cls: number }).__cls);
     const sources = await page.evaluate(() => (window as unknown as { __clsSources: string[] }).__clsSources);
     expect(cls, `desplazamientos:\n${sources.join('\n')}`).toBeLessThan(0.01);
-    // Y axe sobre esta misma Hoy, con la barra de bandas pintada (verificador §7
-    // de 47.3, tercera ronda: los tests de axe de abajo usan un alumno sin skills).
+    // Y axe sobre esta misma Hoy, plegada y con el detalle abierto (barra de
+    // bandas pintada; verificador §7 de 47.3, tercera ronda: los tests de axe de
+    // abajo usan un alumno sin skills).
     await waitForAnimations(page);
-    const r = await new AxeBuilder({ page }).withTags(TAGS).analyze();
-    expect(r.violations, formatViolations(r.violations)).toHaveLength(0);
+    const folded = await new AxeBuilder({ page }).withTags(TAGS).analyze();
+    expect(folded.violations, formatViolations(folded.violations)).toHaveLength(0);
+    await page.getByRole('button', { name: 'Ver detalle' }).click();
+    await expect(page.locator('[class*="bandBar_"]')).toBeVisible();
+    await waitForAnimations(page);
+    const open = await new AxeBuilder({ page }).withTags(TAGS).analyze();
+    expect(open.violations, formatViolations(open.violations)).toHaveLength(0);
   });
 }
 

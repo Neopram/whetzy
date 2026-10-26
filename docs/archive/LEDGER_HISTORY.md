@@ -263,6 +263,24 @@
 | 46.15 | **2** | Movimiento en las 27 pantallas sin él | DONE — verificador 2026-10-24 (4.ª vuelta): §7.5 rehecha contra el código, con CountUp y checkout nuevos (`928a069`) | plan §7.5 |
 | 46.16 | **2** | Tokens de movimiento y guarda | DONE — #294, §7 10-21 | plan §7.6 |
 
+### 47. Lenguaje visual «estilo Duo» (prototipo aprobado por el dueño 2026-10-25; ADR-72)
+
+> **Estado:** `HECHA` (11/11, 2026-10-26; retirada de §2 el 2026-10-26, fila 48.1, guarda de tamaño). **PRI:** 1. Un solo PR (#330), un commit por fila; plan en `PLAN_UI_AVANZADA.md` §8. 47.9 la pidió el dueño el 2026-10-25; 47.10 (PR #334) la pidió el 2026-10-26 tras ver «Tu territorio».
+
+| ID | PRI | Tarea | Estado | Criterio de aceptación |
+|---|---|---|---|---|
+| 47.0 | **0** | Dieta (46 → archivo), ADR-72, GUIA.md, #327–#329 cerrados | DONE — verificador 2026-10-25: `check_docs` PASSED, 20/20 filas 46 idénticas en §B, #327–#329 cerrados (`9ea928c`, `7a01076`) | `check_docs` verde; `series 47` = 9 filas |
+| 47.1 | **1** | Tokens de relieve, `Button`, `Pressable`, `BandBar`, `SkillNode`, `/_ui` | DONE — §7 CR (#330): `tokens.duo`, `button.duo`, `uiKit` verdes; 0 `shadow-btn`; táctiles 3/3 | `tokens.duo`, `button.duo`, `uiKit` verdes; 0 `shadow-btn`; touchTargets 3/3 |
+| 47.2 | **1** | Bus: `fxLevel` 0–4, canvas, `purchase`/`unlock`/`league_move`, `tap` | DONE — §7 CONFIRMADA (#330): contrato fx ↔ `client_events.py` verde; nivel 0 fuera de analítica | contrato fx ↔ `client_events.py` verde; sin `fx_emitted` de nivel 0 |
+| 47.3 | **1** | Hoy y TopBar: ajustes, bandas, misiones, hitos de racha | DONE — §7 CR (#330); `hoy-47` (CLS < 0,01 y axe) verde en `178f73e` | tests nuevos verdes; axe sin violaciones nuevas; CLS Hoy < 0,01 |
+| 47.4 | **1** | Rutas: camino por skill; Preparación con bandas | DONE — §7 CR (#330); e2e de Aprender verdes (nivel 2 de `cc0d1de`) | `progressMap.skills` y e2e de Aprender verdes |
+| 47.5 | **1** | Practicar (4 modos) y opciones con relieve | DONE — §7 CR salvo el e2e, que corrí aparte: 100/100 en `178f73e` (#330) | `practiceScreen` y e2e de quiz y duelo verdes |
+| 47.6 | **2** | Ranking (zonas, ascenso) y Yo (cartera con precios reales) | DONE — §7 CR, ronda 2 (#330): zonas, canje y `adr60` verdes | zonas, canje y `adr60` verdes |
+| 47.7 | **2** | Resto: Marketplace, Onboarding, Auth, Landing, Checkout | DONE — §7 CR (#330): las tres guardas verdes y sin diff desde `b826980` | `button.adopcion`, `landing.structure`, `publicCopy.honesty` sin tocar |
+| 47.8 | **1** | Baselines, capturas, docs y PR | DONE — nivel 2 VERDE en `653afba` (e2e 240, visual 64/64 sin `-u`); antes/después en el repo (#330) | visual 64/64 sin `-u`; antes/después; nivel 2 VERDE |
+| 47.9 | **1** | Panel del dueño: clientes tipados y contrato con el backend; Resumen, Crecimiento, Ingresos, Economía, Contenido, Operaciones, Seguridad, RGPD e Instructores con gráficos | DONE — §7 CR, ronda 13 (#330): contrato de 26 lecturas; axe y táctiles en `/admin` | 0 casillas vacías por campo ausente (test de contrato); mock del e2e con la forma real; axe y táctiles en `/admin` |
+| 47.10 | **1** | Hoy por dominios: resumen por dominio (certificación) o módulo (aprendizaje) en lugar de «Tu territorio»; «Practicar» acota el quiz por `module_id`/`domain_id` (uno como mucho; persiste en `StudySession`, migración `20261026_quiz_scope`) | DONE — §7 CONFIRMADA, ronda 3 (#334, `1adde3fe`; rondas 1–2 REFUTADAS y corregidas: repasos y primera respuesta fuera del alcance): quiz 100/100, mutación 2 rojos, sonda 5/5; vitest 1565; `check_docs` PASSED. `force_question_id` (solo dev) ignora el alcance | `homeGroupSummary` 6/6; dos alcances → 422; el alcance manda en repasos y tras la primera respuesta; `home.territory` fuera de ES/EN; antes/después en `ui-snapshots/hoy-por-dominios` |
+
 ## C. Bloques de descripción de series activas
 
 ### 11 — Superioridad medible (cerrar las brechas honestas)

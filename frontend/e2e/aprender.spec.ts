@@ -2,7 +2,7 @@ import { execFileSync } from 'node:child_process';
 import path from 'node:path';
 import { test, expect, type Page } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
-import { completeOnboarding, formatViolations, registerUser, uniqueUsername } from './helpers';
+import { completeOnboarding, formatViolations, registerUser, uniqueUsername, openTrackProjects } from './helpers';
 
 /**
  * 46.15 bloque B (docs/PLAN_UI_AVANZADA.md §7.5), contra el backend real:
@@ -157,7 +157,7 @@ test('rutas con movimiento reducido: nada late aunque haya subido', async ({ pag
 test('proyecto: el servidor acepta el paso y el aviso entra con efecto (es, 390 px)', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 900 });
   await registerUser(page, { username: uniqueUsername('e2e_pasa_'), displayName: 'Pasa' });
-  await page.getByRole('button', { name: /Proyectos/ }).first().click();
+  await openTrackProjects(page);
   await page.getByText('Mascotas (E2E)').click();
   await expect(page.getByText('Paso 1: Crea la tabla')).toBeVisible();
   const editor = page.locator('.monaco-editor').first();

@@ -25,7 +25,6 @@ const missionsKey = (userId: string, day: string) => `whetzy_fx_missions_${userI
 export type BandScope = 'home' | 'tracks';
 const bandsKey = (userId: string, scope: BandScope) =>
   scope === 'home' ? `whetzy_fx_bands_${userId}` : `whetzy_fx_bands_${scope}_${userId}`;
-const tracksKey = (userId: string) => `whetzy_fx_tracks_${userId}`;
 
 function read<T>(key: string): T | null {
   try {
@@ -64,20 +63,6 @@ export function bandMoments(
   write(bandsKey(userId, scope), { ...before, ...Object.fromEntries(skills.map((s) => [s.id, s.band])) });
   if (!before) return [];
   return skills.filter((s) => s.id in before && RANK[s.band] > RANK[before[s.id]]).map((s) => s.id);
-}
-
-/** 46.12: rutas cuyas skills dominadas subieron desde la última foto, con el
- *  valor anterior (desde donde cuenta el número). Sin foto, nada. */
-export function trackMoments(
-  userId: string,
-  tracks: { id: string; mastered: number }[],
-): Record<string, number> {
-  const before = read<Record<string, number>>(tracksKey(userId));
-  write(tracksKey(userId), { ...before, ...Object.fromEntries(tracks.map((t) => [t.id, t.mastered])) });
-  if (!before) return {};
-  return Object.fromEntries(
-    tracks.filter((t) => t.id in before && t.mastered > before[t.id]).map((t) => [t.id, before[t.id]]),
-  );
 }
 
 /**

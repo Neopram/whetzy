@@ -3031,3 +3031,21 @@ Rama `claude/youthful-allen-i8k7zb-auditoria-tracks`, desde `origin/master` (no 
 - ADR-74: el dueño elige RevenueCat + StoreKit/Play Billing para 3.1.1 (fila 17.14); el SDK y la pantalla, sin escribir.
 - CI de GitHub sin runner por la facturación de la cuenta: lo arregla el dueño (Settings → Billing & plans).
 - Siguiente: el punto de la revisión de lanzamiento que elija el dueño.
+
+## 2026-10-26 — Hoy por dominios fusionado; Hoy «una sola acción» (ADR-75)
+
+- #334 (Hoy por dominios, quiz acotado por módulo o dominio, migración `20261026_quiz_scope`) fusionado por el
+  dueño; `check-deployed.mjs` PASS en producción tras el despliegue.
+- El dueño vio Hoy sobrecargado y pidió una sola acción. ADR-75: «Hoy toca» (repaso → palanca → lección →
+  práctica, `lib/todayAction.ts`), «Tu estado» en una línea con el detalle plegado, tira de racha y misiones;
+  fuera «Otras rutas», «Herramientas» y «Repaso pendiente»; hitos y comodines a Cartera; Proyectos solo por Rutas.
+- Un parpadeo cazado al escribir los tests: `useApi` pinta un render con `loading: false` y los datos de antes al
+  cambiar de dependencias; «Hoy toca» se decidía con la preparación de antes. La decisión exige ahora que la
+  preparación sea de la certificación que toca (test que registra cada `data-kind` pintado; la mutación lo pone
+  en rojo).
+- Verificador §7 de 48.1, ronda 1: REFUTADA. Con el currículo caído, «Reintentar» sustituía también al repaso y
+  a la palanca, que no dependen de él (regresión: antes «Repasar» iba aparte). Arreglado con dos tests en rojo
+  antes. Además, la misma comprobación de ruta aplicada al currículo no la mordía ningún test (la ruta activa
+  sale del store, no de una petición de Hoy): fuera.
+- Serie 47 (11/11) retirada de §2 a `LEDGER_HISTORY` §B por la guarda de tamaño; serie 48 abierta (48.1 Hoy,
+  48.2 tipografía, 48.3 ADR de Proyectos).

@@ -1705,6 +1705,10 @@ transcriben sin cambios. Las filas son la serie 43. El número 64 queda libre: l
 | D9 | **Playground** contextual: «Probar este código» en cada lección (las 730 tienen `example_code`), fragmentos guardados por skill y acceso secundario desde Rutas. Sale de Hoy. |
 | D10 | Registro sin fricción: errores 409/422 traducidos y por campo; email normalizado a minúsculas (antes, comprobar colisiones en la base); filtro de palabras por palabra completa para los términos cortos; «onboarding hecho» en servidor. |
 
+> **Enmendado por ADR-75 (2026-10-26):** Hoy sigue siendo de la ruta activa, pero «Otras rutas en
+> curso» y el repaso como tarjeta salen de Hoy: el repaso vencido es una de las ramas de «Hoy toca» y
+> las rutas se ven en Rutas. Proyectos (D8) se abre solo desde el detalle de la ruta.
+
 > **Nota de la Oleada 0 a D1 (comprobado en el código, 2026-10-17):** Safari también bloquea como de terceros la
 > cookie de *refresh*. Con «el refresh sigue por cookie», la sesión en iPhone duraría 30 min
 > (`ACCESS_TOKEN_EXPIRE_MINUTES`, `config.py:68`), no «lo que dura la pestaña». El backend ya acepta el refresh en
@@ -1888,3 +1892,16 @@ tiendas = RevenueCat).
 | 2 | Descartadas | B, app gratuita «acompañante» sin compras (3.1.3(f)): depende del revisor y obliga a esconder Pro, créditos y certificaciones. C, enlace a pago externo: solo vale en la tienda de EE. UU. y su estado judicial no está cerrado. |
 | 3 | Orden | Primero el SDK `@revenuecat/purchases-capacitor`, la pantalla de compra nativa y «restaurar compras», probados con la *Test Store* en el APK de depuración, sin gastar nada. Dentro de la app nunca se muestra `/checkout`. El cobro real se enciende cuando el dueño pague H.2 y H.3 y se den de alta los productos. |
 | 4 | Límite | La clave de API de la Test Store nunca va en una build de tienda (`STORE_LISTING.md` §4). |
+
+## ADR-75 — Hoy: una sola acción, el detalle plegado (DUEÑO, 2026-10-26)
+
+**Origen.** El dueño vio Hoy sobrecargado («la información debería estar disponible al sombrear», «la sección de herramienta no tiene sentido») y eligió, tras la investigación del 2026-10-26, «Hoy: una sola acción». Hoy pintaba 10 bloques con cuatro llamadas a la acción que competían («Practicar esta certificación», «ESTUDIAR AHORA», «Repasar» y una por dominio), y «Herramientas» era un título con un único botón a Proyectos, que abre una lista vacía (0 proyectos en `content/`).
+
+| # | Asunto | Decisión | Guarda |
+|---|---|---|---|
+| 1 | Regla | **«Hoy toca» enseña una sola acción**, con un orden total: repasos vencidos → palanca de la certificación (la de `readinessLever.ts`, solo con alguna respuesta, 46.3c) → siguiente lección pendiente (43.5) → práctica adaptativa. La palanca practica **solo ese dominio** (alcance de 47.10). Se decide con todas las entradas cargadas y con la preparación de la certificación que toca: no salta de una acción a otra al llegar los datos. Si falla el currículo, solo la lección y la práctica esperan a «Reintentar»: el repaso y la palanca no dependen de él. | `todayAction.test.ts`; `homeScreen.unaAccion.test.tsx` (incluido «la primera acción que se pinta ya es la palanca») |
+| 2 | Tu estado | **Una línea** (banda en palabras y evidencia, ADR-60) con «Ver detalle»: el detalle (recuentos, `BandBar` y las filas por dominio o módulo de `GroupSummary`) va plegado. Sin `Tooltip`: el patrón es el de plegar con `aria-expanded`, que funciona igual con el dedo. | `homeScreen.unaAccion`; `hoy-47` (CLS < 0,01; axe plegado y desplegado) |
+| 3 | Racha y misiones | En una **tira**: «Tu racha: N días · Mejor · Comodines» y «Misiones del día n/m», que despliega la lista; se abre sola cuando hay una misión recién completada (su check, 46.3b). Sin misiones o si fallan, no se pinta nada (antes, una tarjeta vacía). | `homeScreen.unaAccion`; `hoy-contadores` |
+| 4 | Fuera de Hoy | «Tu mayor palanca» como tarjeta (sigue en Preparación), «Repaso pendiente» y la lista de lo que se olvida, «Otras rutas en curso» (con su contador de 46.12) y «Herramientas». | `homeScreen.unaAccion` («no quedan…») |
+| 5 | Cartera | Los **hitos de racha** y la **compra de comodines** pasan a Yo → Cartera, junto a lo que se gana y se gasta con créditos. | `walletScreen.v2` |
+| 6 | Proyectos | Se abren **solo desde el detalle de la ruta** (ADR-65 D8), que solo enseña la tarjeta si la ruta tiene proyectos. | `proyectos`, `aprender`, `editor-contraste` (helper `openTrackProjects`) |

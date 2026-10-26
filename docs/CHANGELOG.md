@@ -23,6 +23,24 @@ Versioning: [Semantic Versioning](https://semver.org/)
 - A rejected duel challenge is explained in your language.
 - Owner panel: a Reports tab with open and resolved reports; resolving asks for a reason and is logged. Every report emails the owner.
 
+## [Unreleased] — 2026-10-26 (Hoy con una sola acción, ADR-75)
+
+**ES**
+
+- Hoy te dice una sola cosa que hacer: repasar lo que vence, practicar el dominio que más te acerca al aprobado, la siguiente lección o una sesión adaptativa.
+- «Tu estado» va en una línea; el detalle (recuentos, barra de bandas y cada dominio o módulo con su acción) se abre con «Ver detalle».
+- La racha y las misiones del día van en una tira; las misiones se despliegan y se abren solas cuando completas una.
+- Los hitos de racha y la compra de comodines están ahora en Yo → Cartera. Los proyectos se abren desde su ruta.
+- Hoy por dominios: cada dominio del examen o módulo con su banda y un «Practicar» que acota el quiz a él.
+
+**EN**
+
+- Today tells you one thing to do: review what is due, practise the domain that brings you closest to passing, the next lesson or an adaptive session.
+- “Your status” fits on one line; the detail (counts, band bar and each domain or module with its action) opens with “Show detail”.
+- Your streak and today's missions sit in one strip; missions expand, and open by themselves when you complete one.
+- Streak milestones and buying streak freezes now live in Me → Wallet. Projects open from their track.
+- Today by domain: each exam domain or module with its band and a “Practise” that scopes the quiz to it.
+
 ## [Unreleased] — 2026-10-25 (serie 47: toda la app en el formato «estilo Duo», ADR-72; panel del dueño rehecho)
 
 **ES**

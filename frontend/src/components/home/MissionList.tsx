@@ -12,11 +12,13 @@ interface MissionListProps {
   lang: 'es' | 'en';
   /** Ids completadas desde la última visita (lib/homeMoments.ts, 46.3b). */
   justDone: string[];
+  /** ADR-75: bajo la tira de Hoy el título y el recuento ya están en el botón que la despliega. */
+  header?: boolean;
 }
 
 /** 47.3 (ADR-72): las misiones de hoy, cada una con su avance en cifras. Sale
  *  de Hoy con los `data-testid` de 46.12 intactos. */
-export function MissionList({ missions, lang, justDone }: MissionListProps) {
+export function MissionList({ missions, lang, justDone, header = true }: MissionListProps) {
   const { t } = useTranslation();
   const reduce = useStillMotion();
   const done = missions.filter((m) => m.completed).length;
@@ -25,15 +27,17 @@ export function MissionList({ missions, lang, justDone }: MissionListProps) {
 
   return (
     <>
-      <div className={styles.header}>
-        <h2 className={styles.title}>
-          <GameIcon name="diana" size={20} />
-          {t('home.missions')}
-        </h2>
-        <span className={styles.badge} data-testid="missions-count" data-from={from}>
-          {from === undefined ? done : <CountUp value={done} from={from} state="run" durationMs={600} />}/{missions.length}
-        </span>
-      </div>
+      {header && (
+        <div className={styles.header}>
+          <h2 className={styles.title}>
+            <GameIcon name="diana" size={20} />
+            {t('home.missions')}
+          </h2>
+          <span className={styles.badge} data-testid="missions-count" data-from={from}>
+            {from === undefined ? done : <CountUp value={done} from={from} state="run" durationMs={600} />}/{missions.length}
+          </span>
+        </div>
+      )}
       <ul className={styles.list}>
         {missions.map((m) => {
           const name = lang === 'es' ? m.mission.name_es : m.mission.name_en;

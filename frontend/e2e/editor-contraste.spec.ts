@@ -2,7 +2,7 @@ import { execFileSync } from 'node:child_process';
 import path from 'node:path';
 import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
-import { formatViolations, registerUser, uniqueUsername } from './helpers';
+import { formatViolations, registerUser, uniqueUsername, openTrackProjects } from './helpers';
 
 /**
  * El editor de código con el tema propio (`lib/monacoTheme.ts`), contra el
@@ -27,7 +27,7 @@ test.beforeAll(() => {
 test('editor SQL: cada token llega a 4,5:1 y axe lo revisa entero (es, 390 px)', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 900 });
   await registerUser(page, { username: uniqueUsername('e2e_mon_'), displayName: 'Editor' });
-  await page.getByRole('button', { name: /Proyectos/ }).first().click();
+  await openTrackProjects(page);
   await page.getByText('Mascotas (E2E)').click();
   const editor = page.locator('.monaco-editor');
   await expect(editor).toBeVisible({ timeout: 15_000 });

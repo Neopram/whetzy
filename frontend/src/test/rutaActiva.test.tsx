@@ -50,7 +50,8 @@ beforeEach(async () => {
   });
   m(progressApi.decaying).mockResolvedValue([]);
   m(progressApi.skills).mockResolvedValue([]);
-  m(progressApi.curriculum).mockResolvedValue({ track_id: 'track01', modules: [] });
+  // El backend devuelve el currículo de la ruta pedida (progress.py, get_curriculum).
+  m(progressApi.curriculum).mockResolvedValue({ track_id: 'track13', modules: [] });
   m(gamification.missions).mockReturnValue(new Promise(() => {}));
   m(exams.trackBlueprint).mockReturnValue(new Promise(() => {}));
   m(content.tracks).mockResolvedValue([track('track01', 'Python Básico'), track('track13', 'Ciberseguridad')]);
@@ -59,15 +60,15 @@ beforeEach(async () => {
 afterEach(cleanup);
 
 describe('Hoy de la ruta activa (D6)', () => {
-  it('pide skills y repasos solo de la ruta activa y la nombra arriba', async () => {
+  it('pide las skills solo de la ruta activa y la nombra arriba', async () => {
     render(<HomeScreen />);
     await waitFor(() => expect(progressApi.skills).toHaveBeenCalledWith('track13'));
-    expect(progressApi.decaying).toHaveBeenCalledWith(7, 5, 'track13');
     expect(await screen.findByTestId('home-active-track')).toHaveTextContent('Tu ruta: Ciberseguridad');
-    // La activa no se repite en «Otras rutas en curso».
-    expect(await screen.findByText('Otras rutas en curso')).toBeTruthy();
-    expect(screen.getByText('Python Básico')).toBeTruthy();
-    expect(screen.queryAllByText('Ciberseguridad')).toHaveLength(0);
+    // ADR-75: sin «Otras rutas en curso» ni la lista de lo que se olvida; las rutas están en Rutas.
+    await screen.findByTestId('home-today');
+    expect(progressApi.decaying).not.toHaveBeenCalled();
+    expect(screen.queryByText('Otras rutas en curso')).toBeNull();
+    expect(screen.queryByText('Python Básico')).toBeNull();
   });
 
   it('«Repasar» arranca el repaso de la ruta activa (§7 de 43.4)', async () => {
@@ -78,7 +79,7 @@ describe('Hoy de la ruta activa (D6)', () => {
     const startQuiz = vi.fn();
     useAppStore.setState({ startQuiz });
     render(<HomeScreen />);
-    fireEvent.click(await screen.findByRole('button', { name: i18n.t('home.review') }));
+    fireEvent.click(await screen.findByRole('button', { name: 'Repasar 3' }));
     expect(startQuiz).toHaveBeenCalledWith('review', 3, { trackId: 'track13' });
   });
 
