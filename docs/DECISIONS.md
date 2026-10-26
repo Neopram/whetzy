@@ -1612,7 +1612,7 @@ del 2026-10-04/05 que el texto original le atribuía.
 
 **Seguridad, dinero y cumplimiento**
 1. Edad mínima en el alta por OAuth: pantalla de confirmación en el primer inicio con Google o GitHub. Edad mínima: 13 años, sujeta a la revisión de S4 y del abogado (H.20). **Corrección del dueño del 2026-10-22: 16 años (ADR-70).**
-2. Analítica: los eventos individuales se borran a los 30 días y se conservan solo agregados. Así se cumple lo publicado en el DPA.
+2. Analítica: los eventos individuales se borran a los 30 días y se conservan solo agregados. Así se cumple lo publicado en el DPA. **Enmendado por el dueño el 2026-10-26 (ADR-76 #2):** no hay purga a 30 días; los tres hitos con `user_id` duran lo que la cuenta.
 3. Paddle sigue en producción a propósito. La certificación no se cobra hasta cumplir el punto 4 y 37.24. Los flags `CERTIFICATION_PAYWALL`, `CREATOR_PLAN_REQUIRED`, `FREE_DAILY_QUOTA_ENABLED` y `ANNUAL_PLAN_ENABLED` siguen **apagados** durante el piloto.
 4. AZ-900, AI-901 y DP-900: simulacro gratuito con «formato Whetzy» declarado y la duración oficial. Su examen certificador **no se vende** hasta tener la cifra oficial de preguntas.
 5. Marketplace de pago: `enroll` bloqueado ya (41.6) y se envían a Paddle las 13 preguntas de 44.18 antes de diseñar los payouts.
@@ -1830,7 +1830,7 @@ decisión de esta tabla reabre una ADR del dueño.
 | 7 | H.35 (5) | Cupo del tutor en Pro: 20 al día (valor de ADR-47). | Delegación |
 | 8 | H.35 (6) | Certificación a 39,99 $ con los valores de ADR-49. | Delegación |
 | 9 | H.13 | **Cerrada:** Actions vuelve a tener runner desde el 2026-10-21. El CI del PR unificado salió verde (run 39763272777). | Delegación |
-| 10 | H.20 | La revisión legal profesional se aplaza hasta tener ingresos; los textos siguen marcados como borrador. | Delegación |
+| 10 | H.20 | La revisión legal profesional se aplaza hasta tener ingresos; los textos siguen marcados como borrador. **Corregido por ADR-76 #4:** lo publicado nunca llevó esa marca; está vigente, sin revisión profesional. | Delegación |
 | 11 | H.25 | Los pagos a instructores se aplazan hasta su primera venta; la venta del marketplace sigue cerrada. | Delegación |
 | 12 | H.27 | Certificados solo como Open Badges, sin cNFT. | Delegación |
 | 13 | H.48 | No hace falta clave de API de Anthropic: ningún código la usa. | Delegación |
@@ -1905,3 +1905,21 @@ tiendas = RevenueCat).
 | 4 | Fuera de Hoy | «Tu mayor palanca» como tarjeta (sigue en Preparación), «Repaso pendiente» y la lista de lo que se olvida, «Otras rutas en curso» (con su contador de 46.12) y «Herramientas». | `homeScreen.unaAccion` («no quedan…») |
 | 5 | Cartera | Los **hitos de racha** y la **compra de comodines** pasan a Yo → Cartera, junto a lo que se gana y se gasta con créditos. | `walletScreen.v2` |
 | 6 | Proyectos | Se abren **solo desde el detalle de la ruta** (ADR-65 D8), que solo enseña la tarjeta si la ruta tiene proyectos. | `proyectos`, `aprender`, `editor-contraste` (helper `openTrackProjects`) |
+
+## ADR-76 — Huecos legales del 2026-10-26: ley griega, analítica, normas y marcas (DUEÑO)
+
+**Origen.** Revisión de lanzamiento del 2026-10-26, punto «huecos legales». La sesión contrastó lo
+publicado (`legal.*`, ADR-55) con el código y con fuentes externas, y el dueño respondió a tres
+preguntas. Contexto que dio: es ciudadano venezolano e italiano, vive y trabaja en Grecia (la
+residencia griega, sin tramitar todavía), y quiere lanzar en Europa, Estados Unidos y Latinoamérica.
+
+| # | Asunto | Decisión | Guarda |
+|---|---|---|---|
+| 1 | Ley aplicable | **Ley y tribunales de Grecia**, donde opera el titular, sin perjuicio de las normas imperativas del país del consumidor. Sale la remisión a la plataforma ODR de la UE, cerrada el 20-07-2025 (Reglamento 2024/3228; fuentes secundarias, no EUR-Lex). Precisa ADR-61 §22: la empresa irá a Chipre o Estonia y, si no, a Grecia; al constituirla cambian titular, ley y tribunales. Se descartó Venezuela: Paddle no admite vendedores que operan desde allí (su página de países no admitidos) y no es donde trabaja el titular. | `legal.huecos.test.tsx` |
+| 2 | Analítica | **Enmienda ADR-61 §2.** Los tres hitos con `user_id` (`user_registered`, `first_quiz_answer`, `subscription_started`) se guardan mientras exista la cuenta; al borrarla quedan sin `user_id` (`account_deletion.py`, `_DETACHED_TABLES`). Los eventos del cliente ya se guardan sin `user_id` ni IP. Una purga a 30 días habría borrado los `subscription_started` que necesita la conversión a 35 días (`analytics.py`). La privacidad lo dice así. | `legal.huecos.test.tsx` |
+| 3 | Textos | Términos §7: acoso, nombres ofensivos o de suplantación y spam, y qué pasa con un reporte (pedir el cambio de nombre o suspender, y cómo pedir revisión); App Store 1.2 remite a «your terms of service, or your community standards». §8: Whetzy no está afiliada a los titulares de las marcas ni emite sus certificaciones; también en el pie de la landing y en Preparación, con el proveedor de la ruta. Privacidad: los hitos de analítica y los reportes entre alumnos, para qué y cuánto duran. | `legal.huecos.test.tsx`, `readinessScreen.v2.test.tsx` |
+| 4 | Estado | Lo publicado está **vigente, sin revisión profesional** (H.20 sigue aplazada). Corrige ADR-70 #10: las páginas nunca llevaron marca de borrador y no se les pone. | — |
+
+**Sigue en manos del dueño.** Su nombre legal y una dirección postal en Grecia para firmar los
+textos (directiva 2000/31/CE art. 5.1, leída en copias secundarias). La verificación de su cuenta de
+Paddle como vendedor desde Grecia. La revisión profesional (H.20).

@@ -3,7 +3,7 @@ title: "IP Disclaimers"
 last_updated: "2026-09-19"
 effective_date: "2026-10-01"
 language: "en"
-status: "DRAFT — pending professional legal review (H.20)"
+status: "DRAFT — pending professional legal review (H.20). The non-affiliation notice is published in Terms §8, the landing footer and Readiness (ADR-76)"
 version: "1.0.0"
 ---
 

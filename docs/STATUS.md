@@ -3049,3 +3049,12 @@ Rama `claude/youthful-allen-i8k7zb-auditoria-tracks`, desde `origin/master` (no 
   sale del store, no de una petición de Hoy): fuera.
 - Serie 47 (11/11) retirada de §2 a `LEDGER_HISTORY` §B por la guarda de tamaño; serie 48 abierta (48.1 Hoy,
   48.2 tipografía, 48.3 ADR de Proyectos).
+
+## 2026-10-26 (tarde) — Huecos legales (ADR-76)
+
+- #337 fusionado por el dueño (`a50e102`); `check-deployed.mjs` PASS y `/admin/moderation/reports` en el OpenAPI de producción.
+- ADR-76: Términos con ley y tribunales griegos (sale la plataforma ODR, cerrada en 2025), normas de la comunidad y
+  qué pasa con un reporte (§7), aviso de no afiliación a las marcas (§8, pie de la landing y Preparación) y privacidad
+  con los hitos de analítica y los reportes. Enmienda ADR-61 §2 (sin purga a 30 días: rompía la conversión D35) y
+  corrige ADR-70 #10 (lo publicado nunca llevó marca de borrador).
+- Falta del dueño: nombre y dirección postal en Grecia para firmar los textos.

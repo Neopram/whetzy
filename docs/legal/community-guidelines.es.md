@@ -3,7 +3,7 @@ title: "Normas de la comunidad y cómo reportar"
 last_updated: "2026-10-02"
 effective_date: "pendiente de publicar"
 language: "es"
-status: "BORRADOR — pendiente de revisión profesional (H.20) y de que el dueño confirme el contacto de soporte"
+status: "BORRADOR — pendiente de revisión profesional (H.20) y de que el dueño confirme el contacto de soporte. Lo esencial (§7 de los Términos: normas y qué pasa con un reporte) está publicado desde ADR-76"
 version: "1.0.0"
 ---
 

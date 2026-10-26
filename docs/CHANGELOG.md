@@ -5,6 +5,22 @@ Versioning: [Semantic Versioning](https://semver.org/)
 
 ---
 
+## [Unreleased] — 2026-10-26 (textos legales: ley griega, normas de la comunidad y marcas; ADR-76)
+
+**ES**
+
+- Términos: se rigen por la ley griega, sin quitarte la protección de consumidor de tu país; ya no remiten a la plataforma ODR de la UE, que cerró.
+- Términos: normas de la comunidad (sin acoso, sin nombres ofensivos o de suplantación, sin spam) y qué hacemos con un reporte.
+- Whetzy no está afiliada a AWS, Microsoft, CompTIA, Python Institute ni a otros titulares de marcas, ni emite sus certificaciones: lo dicen los Términos, el pie de la web y la pantalla de Preparación.
+- Privacidad: qué hitos de tu cuenta medimos, qué guardamos de los reportes entre alumnos y cuánto dura.
+
+**EN**
+
+- Terms: governed by Greek law, without taking away your consumer protection at home; they no longer point to the EU ODR platform, which has closed.
+- Terms: community rules (no harassment, no offensive or impersonating names, no spam) and what we do with a report.
+- Whetzy is not affiliated with AWS, Microsoft, CompTIA, Python Institute or other trademark owners, and does not issue their certifications: the Terms, the website footer and the Readiness screen say so.
+- Privacy: which account milestones we measure, what we keep from reports between learners and for how long.
+
 ## [Unreleased] — 2026-10-26 (App Store: botón de Apple según la HIG y moderación entre alumnos; ADR-74)
 
 **ES**

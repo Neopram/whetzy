@@ -150,6 +150,12 @@ export function ReadinessScreen({ trackId, onExit }: Props) {
       </Button>
 
       <p className={styles.explainer}>{t('readiness.explainer')}</p>
+      {/* ADR-76: el nombre de la certificación es de su titular; Whetzy no la emite. */}
+      <p className={styles.explainer}>
+        {track?.cert_provider
+          ? t('producto:readiness.trademarksProvider', { cert: lang === 'en' ? track.name_en : track.name_es, provider: track.cert_provider })
+          : t('producto:readiness.trademarks')}
+      </p>
     </div>
   );
 }

@@ -3,7 +3,7 @@ title: "Community guidelines and how to report"
 last_updated: "2026-10-02"
 effective_date: "pending publication"
 language: "en"
-status: "DRAFT — pending professional review (H.20) and owner confirmation of the support contact"
+status: "DRAFT — pending professional review (H.20) and owner confirmation of the support contact. The essentials (Terms §7: rules and what happens to a report) are published since ADR-76"
 version: "1.0.0"
 ---
 
