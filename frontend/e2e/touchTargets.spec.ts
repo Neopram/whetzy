@@ -227,6 +227,42 @@ test.describe('34.3: objetivos tactiles >= 44x44px en el resto de la app', () =>
   });
 });
 
+// App Store 1.2 (2026-10-26): el «⋯» de reportar o bloquear solo sale junto a
+// otros alumnos, y un alta nueva está sola en su liga y sin duelos. Liga y
+// duelos simulados con gente, y la hoja abierta, para medir de verdad.
+test.describe('App Store 1.2: «⋯» de reportar o bloquear >= 44x44px', () => {
+  test.use({ viewport: VIEWPORT });
+
+  test('liga, duelos y la hoja abierta', async ({ page }) => {
+    test.setTimeout(180_000);
+    const people = Array.from({ length: 6 }, (_, i) => ({
+      rank: i + 1, user_id: `00000000-0000-4000-8000-00000000000${i}`, username: `rival${i}`, display_name: `Rival ${i}`,
+      avatar_emoji: '🦊', xp_earned: 300 - i * 10, is_current_user: false,
+    }));
+    await page.route('**/api/v1/league/current', (r) => r.fulfill({ json: {
+      league: { id: 'l1', name: 'Plata', tier: 'silver', min_xp: 0 }, week_start: '2026-10-19', standings: people,
+      promotion_zone: 0, demotion_zone: 0, total_members: 6, participating: true, last_week_movement: null,
+    } }));
+    await page.route('**/api/v1/duels/my', (r) => r.fulfill({ json: people.slice(0, 2).map((p, i) => ({
+      duel_id: `d${i}`, status: 'completed', skill_id: 'sk010101', opponent_username: p.username, opponent_id: p.user_id,
+      opponent_avatar: '🦊', your_correct: 3, opponent_correct: 2, winner_id: null, is_your_turn: false, created_at: '2026-10-26T09:00:00Z',
+    })) }));
+    await registerUser(page, { username: uniqueUsername('e2e_touch_mod_'), displayName: 'Touch Mod' });
+    const allFindings: Finding[] = [];
+    for (const screen of ['league', 'duels']) {
+      await page.evaluate((s) => (window as unknown as StoreW).__whetzyStore.setState({ currentScreen: s }), screen);
+      await expect(page.getByRole('button', { name: /^Reportar o bloquear a / }).first()).toBeVisible({ timeout: 15_000 });
+      await waitForAnimations(page);
+      allFindings.push(...await auditTargets(page, screen));
+    }
+    await page.getByRole('button', { name: /^Reportar o bloquear a / }).first().click();
+    await expect(page.getByRole('dialog')).toBeVisible();
+    await waitForAnimations(page);
+    allFindings.push(...await auditTargets(page, 'hoja reportar/bloquear'));
+    report(allFindings);
+  });
+});
+
 function report(allFindings: Finding[]) {
   const summary = allFindings
     .map((f) => `  ${f.where}: <${f.role}> "${f.name}" — ${f.width}x${f.height}px (maquetación ${f.layout})`)
