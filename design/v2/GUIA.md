@@ -33,7 +33,8 @@ mismo sistema.
 - **Tipografía:** Bricolage Grotesque (títulos), Inter (interfaz) y JetBrains Mono (toda
   cifra, porcentaje, temporizador y código). Las tres se autoalojan con
   `@fontsource-variable/*`, versión 5.3.0 comprobada en npm. Ninguna CDN, así que
-  `check-no-third-party.mjs` sigue en verde.
+  `check-no-third-party.mjs` sigue en verde. Tamaños, interlineado y tracking solo con tokens
+  (`--le-fs-*`, `--le-lh-*`, `--le-ls-*`), con suelo de 11 px (ADR-79, 2026-10-26).
 - **Navegación:** 5 pestañas en vez de 7: Hoy · Rutas · Practicar · Ranking (liga y duelos)
   · Yo (perfil, estadísticas, cartera y ajustes).
 

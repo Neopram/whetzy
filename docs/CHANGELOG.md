@@ -5,6 +5,18 @@ Versioning: [Semantic Versioning](https://semver.org/)
 
 ---
 
+## [Unreleased] — 2026-10-26 (tipografía más ordenada; ADR-79)
+
+**ES**
+
+- Los tamaños de letra siguen una sola escala en toda la app: nada por debajo de 11 px, y en el móvil el texto normal pasa de 14 a 15 px.
+- El código dentro de un enunciado cabe mejor en pantallas pequeñas.
+
+**EN**
+
+- Font sizes follow a single scale across the app: nothing below 11 px, and on phones regular text goes from 14 to 15 px.
+- Code inside a question fits better on small screens.
+
 ## [Unreleased] — 2026-10-26 (la app de las tiendas entra con email y no enlaza al pago de la web; ADR-77)
 
 **ES**

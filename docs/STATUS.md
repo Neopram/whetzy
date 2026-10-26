@@ -3082,3 +3082,16 @@ Rama `claude/youthful-allen-i8k7zb-auditoria-tracks`, desde `origin/master` (no 
   `proyectos.test.tsx:136-141` (el ADR decía que solo el backend) y los modos del tutor están en `services/ai/tutor.py:52`.
 - Contradicciones anotadas para la firma: el perfil público devuelve racha y dominio medio contra ADR-61 §6; la
   fila 28.5 dice 70/30 y ADR-41 dice 80 %; la puerta de instructores exige 15 preguntas por skill y H.58 decidió 10.
+
+## 2026-10-26 (noche, 3) — Tipografía disciplinada (48.2, ADR-79)
+
+- #340 (ADR-78) fusionado por el dueño (`3dbaa90e`); `check-deployed.mjs` PASS (la primera pasada falló porque el
+  deploy aún no había llegado; las dos siguientes sirven `3dbaa90e`).
+- Guarda `tipografia.tokens.test.ts`: roja con ~209 `font-size`, ~94 `line-height` y ~59 `letter-spacing` literales;
+  verde con una excepción (Monaco pide px numéricos). Mutaciones M1-M7 (literal en cada propiedad, excepción muerta,
+  `xs` a 10 px, Monaco cambiado, estilo en línea numérico) en rojo y restauradas.
+- Tokens `--le-fs-4xl/5xl/input/code`, `--le-lh-*`, `--le-ls-*`; suelo de 11 px; el cuerpo ya no baja a 14 px en el móvil.
+- Vitest 1642/1642, `tsc` y `oxlint` a 0, i18n PASS. Visual: 52 de 64 cambian, las 64 pasan sin `-u` tras regenerar.
+  En este entorno, `master` ya fallaba 9 baselines a 390 (landing, rutas, quiz-resumen). E2E dirigidos: 87 passed.
+- Corrección del plan: el cuerpo en el móvil era de 14 px, no de 15. Se añadió `5xl` para no bajar el titular de la
+  portada de 60 a 48 px.

@@ -2001,3 +2001,29 @@ GitHub, revisión por pares (40.8), grupos de estudio (40.7), vídeo y la app na
 `PLAN_FLUJO_ALUMNO.md:35-36,114`; `ECONOMIA.md:81,100`; `MARKETPLACE.md` (plantillas de proyecto, si D4);
 notas bajo ADR-61 §6 y ADR-62; ledger 37.11 (desbloqueo solo de proyectos), 40.8, 43.6 y 28.5, y una fila nueva
 por cada decisión firmada.
+
+## ADR-79 — Tipografía disciplinada sin rediseño (DUEÑO, 2026-10-26)
+
+**Origen.** El dueño juzgó las letras de la app «1/10 frente a la competencia» y eligió, tras la investigación del
+2026-10-26, «Pasada de tipografía»: poner orden en la escala sin cambiar familias, pesos, colores ni maquetación.
+El inventario de partida: ~209 `font-size`, ~94 `line-height` y ~59 `letter-spacing` literales en el CSS
+(0.875rem ×24, 0.75rem ×19, 0.95rem ×14…), mínimos de 9 y 10 px y un cuerpo que en el móvil bajaba a 14 px.
+
+| # | Asunto | Decisión | Guarda |
+|---|---|---|---|
+| 1 | Escala | Los tamaños salen solo de `--le-fs-*`: `xs` 11 · `sm` 13 · `base` 15 · `md` 17 · `lg` 20 · `xl` 24 · `2xl` 28 · `3xl` 40 · **`4xl` 48** · **`5xl` 60** (solo el titular de la portada y los iconos de resultado), **`input` 16** (campos en el móvil, por el zoom de iOS) y **`code` 0.9em** (código dentro de un párrafo). Sin paso de 14 px: ese empate va a `base` en texto de lectura y a `sm` en etiquetas, pestañas y meta. | `tipografia.tokens.test.ts` R1 y R4 |
+| 2 | Interlineado y tracking | `--le-lh-none/tight/snug/normal/relaxed` (1 · 1,15 · 1,3 · 1,5 · 1,6) y `--le-ls-heading/normal/caps/wide` (−0,02em · 0 · 0,06em · 0,15em). | R2 y R3 |
+| 3 | Suelo | **11 px**: fuera los 9 y 10 px (`ProgressBar` 9 px, Liga 10 px, `Badge`, `DistributionBanner` y `TracksScreen` ~10 px). | R4 (ningún `--le-fs-*` < 0.6875rem) |
+| 4 | Cuerpo en el móvil | **15 px**, como en el escritorio: sale el `body { font-size: 14px }` de `≤ 480px`. | visual a 390, `primer-minuto` |
+| 5 | Estilos en línea | También con tokens. Única excepción: el tamaño de Monaco, que es una opción numérica en px. | R5 y `tipografia.excepciones.json` (una excepción que no casa también falla) |
+| 6 | Fuera | Familias (Inter, Bricolage Grotesque, JetBrains Mono), pesos, colores y maquetación. Hacer el texto más grande en general sería otra decisión. | — |
+
+**Qué cambia a la vista.** De las 190 conversiones automáticas de `font-size`, 185 son tamaños absolutos: 50 quedan igual, 52 suben y 83 bajan, casi todas
+±1 px (14 → 13, 16 → 15, 18 → 17). Además, 16 textos de lectura pasan de 14 a 15 px. Los saltos de 2 a 6 px
+son pocos: 2rem/32 px → 28, 2,125rem → 28, 2,25rem → 40 y el icono de resultado de 64 → 60. El código dentro
+del enunciado cabe ahora en una línea a 390 px. Antes y después en `docs/ui-snapshots/tipografia/`.
+
+**Desviaciones del plan de la sesión.** El cuerpo en el móvil no era de 15 px sino de 14 (`global.css`, `≤ 480px`).
+Hay un `5xl` para que el titular de la portada no baje de 60 a 48 px. El código en línea lleva su propio token
+relativo en vez de `inherit`, que lo habría agrandado. El comentario de la época Nunito en `global.css` se queda,
+porque su razonamiento de privacidad sigue vigente.
