@@ -16,8 +16,8 @@
   padding: 0.875rem 1.25rem;
   border-bottom: 1px solid var(--le-border);
 }
-.windowBrand { display: inline-flex; align-items: center; gap: 0.5rem; font-weight: 800; font-size: 0.9375rem; }
-.windowMeta { font-family: var(--le-font-mono); font-size: 0.75rem; color: var(--le-text-muted); }
+.windowBrand { display: inline-flex; align-items: center; gap: 0.5rem; font-weight: 800; font-size: var(--le-fs-base); }
+.windowMeta { font-family: var(--le-font-mono); font-size: var(--le-fs-sm); color: var(--le-text-muted); }
 .windowBody { padding: 1.25rem; }
 
 .progressTrack { height: 4px; border-radius: 9999px; background: var(--le-border); overflow: hidden; margin-bottom: 1rem; }
@@ -26,7 +26,7 @@
 .levelTag {
   display: inline-block; margin-bottom: 0.75rem;
   border-radius: 0.375rem; padding: 0.125rem 0.625rem;
-  font-size: 0.75rem; font-weight: 700;
+  font-size: var(--le-fs-sm); font-weight: 700;
   color: var(--le-success-text); background: var(--le-green-bg);
 }
 .mockQuestion { margin: 0 0 0.75rem; font-weight: 600; color: var(--le-text); }
@@ -34,7 +34,7 @@
   margin: 0 0 1.25rem; padding: 0.875rem 1rem;
   border-radius: 0.625rem; border: 1px solid var(--le-border);
   background: var(--le-code-bg); color: var(--le-code-text);
-  font-family: var(--le-font-mono); font-size: 0.875rem;
+  font-family: var(--le-font-mono); font-size: var(--le-fs-sm);
   white-space: pre-wrap;
 }
 .mockOptions { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.5rem; }
@@ -42,19 +42,19 @@
   display: flex; align-items: center; gap: 0.75rem;
   border-radius: 0.625rem; padding: 0.625rem 0.875rem;
   border: 1px solid var(--le-border); background: var(--le-bg);
-  font-size: 0.875rem;
+  font-size: var(--le-fs-sm);
 }
 .mockOptionCorrect { border-color: var(--le-success-text); }
 .mockLetter {
   display: grid; place-items: center; width: 1.625rem; height: 1.625rem; flex-shrink: 0;
   border-radius: 0.375rem; background: var(--le-bg-elevated);
-  font-size: 0.75rem; font-weight: 700; color: var(--le-text-secondary);
+  font-size: var(--le-fs-sm); font-weight: 700; color: var(--le-text-secondary);
 }
 .mockOptionCorrect .mockLetter { background: var(--le-green-bg); color: var(--le-success-text); }
-.mockVerdict { margin-left: auto; font-size: 0.75rem; font-weight: 700; color: var(--le-success-text); }
+.mockVerdict { margin-left: auto; font-size: var(--le-fs-sm); font-weight: 700; color: var(--le-success-text); }
 .mockCaption {
   padding: 0.75rem 1.25rem 1rem;
-  font-size: 0.75rem; line-height: 1.5; color: var(--le-text-muted);
+  font-size: var(--le-fs-sm); line-height: var(--le-lh-normal); color: var(--le-text-muted);
 }
 
 .domainList { list-style: none; margin: 0; padding: 0.5rem 1.25rem 0; }
@@ -62,11 +62,11 @@
   display: flex; align-items: center; justify-content: space-between; gap: 1rem;
   padding: 0.875rem 0; border-bottom: 1px solid var(--le-border);
 }
-.domainName { display: grid; gap: 0.125rem; font-size: 0.875rem; font-weight: 600; color: var(--le-text); }
-.domainWeight { font-size: 0.75rem; font-weight: 500; color: var(--le-text-muted); }
+.domainName { display: grid; gap: 0.125rem; font-size: var(--le-fs-sm); font-weight: 600; color: var(--le-text); }
+.domainWeight { font-size: var(--le-fs-sm); font-weight: 500; color: var(--le-text-muted); }
 .bandChip {
   flex-shrink: 0; border-radius: 9999px; padding: 0.25rem 0.75rem;
-  font-size: 0.75rem; font-weight: 700; border: 1px solid var(--le-border);
+  font-size: var(--le-fs-sm); font-weight: 700; border: 1px solid var(--le-border);
 }
 .bandStrong { color: var(--le-success-text); background: var(--le-green-bg); }
 .bandDeveloping { color: var(--le-warning-text); }

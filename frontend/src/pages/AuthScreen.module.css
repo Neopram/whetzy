@@ -41,7 +41,7 @@
   font-size: var(--le-fs-3xl);
   font-weight: var(--le-fw-black);
   color: var(--le-text);
-  letter-spacing: -0.5px;
+  letter-spacing: var(--le-ls-heading);
 }
 
 .brandAccent {
@@ -117,7 +117,7 @@
   font-weight: var(--le-fw-black);
   color: var(--le-text-secondary);
   text-transform: uppercase;
-  letter-spacing: 0.5px;
+  letter-spacing: var(--le-ls-caps);
 }
 
 .input {
@@ -254,8 +254,8 @@
 .socialApple {
   height: 44px;
   padding-block: 0;
-  font-size: 1.1875rem;
-  line-height: 1;
+  font-size: var(--le-fs-apple);
+  line-height: var(--le-lh-none);
   background: var(--le-oauth-apple-bg);
   border-color: var(--le-oauth-apple-bg);
   color: var(--le-oauth-apple-text);

@@ -4,7 +4,7 @@
 
 .container h2 {
   margin-bottom: 2rem;
-  font-size: 1.5rem;
+  font-size: var(--le-fs-xl);
   color: var(--le-text);
 }
 
@@ -18,25 +18,25 @@
 }
 
 .placeholderIcon {
-  font-size: 3rem;
+  font-size: var(--le-fs-4xl);
   margin-bottom: 1rem;
 }
 
 .placeholderBox h3 {
   margin-top: 0;
   margin-bottom: 0.5rem;
-  font-size: 1.3rem;
+  font-size: var(--le-fs-lg);
   color: var(--le-text);
 }
 
 .placeholderBox p {
   margin: 0.5rem 0;
   color: var(--le-text-secondary);
-  font-size: 0.95rem;
+  font-size: var(--le-fs-base);
 }
 
 .techNote {
-  font-size: 0.85rem;
+  font-size: var(--le-fs-sm);
   color: var(--le-text-secondary);
   font-style: italic;
   margin-top: 1rem;
@@ -53,7 +53,7 @@
 .section h3 {
   margin-top: 0;
   margin-bottom: 1.5rem;
-  font-size: 1.25rem;
+  font-size: var(--le-fs-lg);
   color: var(--le-text);
 }
 
@@ -79,7 +79,7 @@
   background-color: var(--le-brand);
   color: var(--le-text-inverse);
   font-weight: 700;
-  font-size: 1.1rem;
+  font-size: var(--le-fs-md);
   flex-shrink: 0;
 }
 
@@ -87,14 +87,14 @@
   display: block;
   margin-bottom: 0.5rem;
   color: var(--le-text);
-  font-size: 0.95rem;
+  font-size: var(--le-fs-base);
 }
 
 .stepContent p {
   margin: 0;
   color: var(--le-text-secondary);
-  font-size: 0.9rem;
-  line-height: 1.5;
+  font-size: var(--le-fs-base);
+  line-height: var(--le-lh-normal);
 }
 
 .requirementsList {
@@ -110,8 +110,8 @@
   padding-left: 2rem;
   position: relative;
   color: var(--le-text-secondary);
-  font-size: 0.95rem;
-  line-height: 1.5;
+  font-size: var(--le-fs-base);
+  line-height: var(--le-lh-normal);
 }
 
 .requirementsList li:before {
@@ -120,7 +120,7 @@
   left: 0;
   color: var(--le-green);
   font-weight: 700;
-  font-size: 1.1rem;
+  font-size: var(--le-fs-md);
 }
 
 @media (max-width: 640px) {
@@ -147,6 +147,6 @@
   .stepNumber {
     width: 35px;
     height: 35px;
-    font-size: 1rem;
+    font-size: var(--le-fs-base);
   }
 }

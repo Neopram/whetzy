@@ -27,7 +27,7 @@
   border: 1px solid var(--le-border);
   border-radius: var(--le-radius-full);
   background: var(--le-bg-elevated);
-  font-size: 2.25rem;
+  font-size: var(--le-fs-3xl);
 }
 
 .name {
@@ -88,7 +88,7 @@
   font-variant-numeric: tabular-nums;
   font-size: var(--le-fs-xl);
   font-weight: var(--le-fw-semibold);
-  line-height: 1;
+  line-height: var(--le-lh-none);
 }
 
 .statLabel {
@@ -175,12 +175,12 @@
   to { box-shadow: 0 0 0 8px transparent; }
 }
 
-.achIcon { font-size: 1.5rem; }
+.achIcon { font-size: var(--le-fs-xl); }
 
 .achName {
   color: var(--le-text-secondary);
   font-size: var(--le-fs-xs);
-  line-height: 1.2;
+  line-height: var(--le-lh-tight);
   overflow-wrap: anywhere;
 }
 
@@ -219,7 +219,7 @@ a.setting:hover .settingLabel { color: var(--le-brand-text); }
   font-size: var(--le-fs-xs);
   font-weight: var(--le-fw-normal, 400);
   color: var(--le-text-muted, var(--le-text));
-  line-height: 1.4;
+  line-height: var(--le-lh-snug);
 }
 
 .langToggle {

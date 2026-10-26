@@ -27,7 +27,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 2.25rem;
+  font-size: var(--le-fs-3xl);
   box-shadow: var(--le-shadow-lg);
 }
 
@@ -35,14 +35,14 @@
   font-size: var(--le-fs-xl);
   font-weight: var(--le-fw-black);
   color: var(--le-brand-text);   /* sobre --le-surface; -deep da 2.75:1 en oscuro */
-  letter-spacing: -0.5px;
+  letter-spacing: var(--le-ls-heading);
 }
 
 .headline {
   font-size: var(--le-fs-2xl);
   font-weight: var(--le-fw-black);
   color: var(--le-text);
-  line-height: 1.2;
+  line-height: var(--le-lh-tight);
   max-width: 340px;
 }
 
@@ -50,7 +50,7 @@
   font-size: var(--le-fs-base);
   color: var(--le-text-secondary);
   max-width: 320px;
-  line-height: 1.6;
+  line-height: var(--le-lh-relaxed);
 }
 
 .features {
@@ -73,9 +73,9 @@
 }
 
 .featureIcon {
-  font-size: 1.75rem;
+  font-size: var(--le-fs-2xl);
   flex-shrink: 0;
-  line-height: 1;
+  line-height: var(--le-lh-none);
 }
 
 .featureTitle {
@@ -100,7 +100,7 @@
   color: var(--le-text-inverse);
   font-size: var(--le-fs-md);
   font-weight: var(--le-fw-black);
-  letter-spacing: 1px;
+  letter-spacing: var(--le-ls-caps);
   cursor: pointer;
   /* 47.1 (ADR-72 #1): el mismo relieve que el botón común. */
   box-shadow: 0 var(--le-depth) 0 color-mix(in srgb, var(--le-brand-dark) 55%, var(--le-shadow-mix));

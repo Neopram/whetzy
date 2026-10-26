@@ -17,7 +17,7 @@
 .title {
   font-size: var(--le-fs-xl);
   font-weight: var(--le-fw-bold);
-  line-height: 1.2;
+  line-height: var(--le-lh-tight);
 }
 
 .muted,
@@ -54,7 +54,7 @@
   background: var(--le-surface);
 }
 
-.avatar { flex: none; font-size: 1.5rem; }
+.avatar { flex: none; font-size: var(--le-fs-xl); }
 
 .cardBody { flex: 1; display: grid; gap: 2px; min-width: 0; }
 
@@ -156,7 +156,7 @@
 .questionText {
   font-size: var(--le-fs-md);
   font-weight: var(--le-fw-semibold);
-  line-height: 1.45;
+  line-height: var(--le-lh-normal);
   white-space: pre-wrap;
 }
 
@@ -170,7 +170,7 @@
   color: var(--le-code-text);
   font-family: var(--le-font-mono);
   font-size: var(--le-fs-sm);
-  line-height: 1.6;
+  line-height: var(--le-lh-relaxed);
 }
 
 .options { display: grid; gap: var(--le-space-xs); }

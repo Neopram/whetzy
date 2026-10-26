@@ -52,9 +52,20 @@ describe('tema del editor de código', () => {
   });
 
   it('el editor registra el tema antes de montar y lo usa', async () => {
+    // En la app el token llega con design-tokens.css (global.css), antes del chunk de Monaco; jsdom no carga CSS.
+    document.documentElement.style.setProperty('--le-fs-sm', '0.8125rem');
     const { MonacoCodeEditor } = await import('../components/quiz/MonacoCodeEditor');
     render(<MonacoCodeEditor value="SELECT 'x'" language="sql" />);
     expect(props.theme).toBe(WHETZY_DARK);
+    // ADR-79: el tamaño sale de --le-fs-sm (13 px), no de un literal.
+    expect((props.options as { fontSize: number }).fontSize).toBe(13);
+    document.documentElement.style.removeProperty('--le-fs-sm');
+  });
+
+  it('sin el token (CSS sin cargar) el editor se pinta igual con el tamaño por defecto de Monaco', async () => {
+    const { MonacoCodeEditor } = await import('../components/quiz/MonacoCodeEditor');
+    expect(() => render(<MonacoCodeEditor value="x" language="sql" />)).not.toThrow();
+    expect((props.options as { fontSize?: number }).fontSize).toBeUndefined();
     const defineTheme = vi.fn();
     (props.beforeMount as (m: unknown) => void)({ editor: { defineTheme } });
     expect(defineTheme).toHaveBeenCalledWith(WHETZY_DARK, whetzyDarkTheme);

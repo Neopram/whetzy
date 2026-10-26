@@ -66,8 +66,9 @@ Viven en el bloque `:root` de `design-tokens.css` sin redefinirse en
 
 Inter para la interfaz (`--le-font`), Bricolage Grotesque para títulos
 (`--le-font-display`) y JetBrains Mono para cifras y código (`--le-font-mono`),
-autoalojadas en `global.css`. Escala en `--le-fs-*`
-(`xs`→`xl`), peso en `--le-fw-*` (`bold`, `black`).
+autoalojadas en `global.css`. Escala en `--le-fs-*` (`xs` 11 px → `5xl` 60 px,
+más `input` y `code`), interlineado en `--le-lh-*`, tracking en `--le-ls-*` y peso
+en `--le-fw-*`. Ningún literal: lo vigila `tipografia.tokens.test.ts` (ADR-79).
 
 ## Espaciado y radios
 

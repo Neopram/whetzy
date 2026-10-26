@@ -129,6 +129,25 @@
   --le-fs-xl: 1.5rem;       /* 24px */
   --le-fs-2xl: 1.75rem;     /* 28px */
   --le-fs-3xl: 2.5rem;      /* 40px */
+  --le-fs-4xl: 3rem;        /* 48px */
+  --le-fs-5xl: 3.75rem;     /* 60px: solo el titular de la portada y los iconos de resultado */
+  /* Botón propio de Apple: la HIG fija el título en el 43 % del alto (44px → 19px). */
+  --le-fs-apple: 1.1875rem; /* 19px */
+  /* Campos en móvil: por debajo de 16px iOS hace zoom al enfocar. */
+  --le-fs-input: 1rem;      /* 16px */
+  /* Código en línea dentro de un párrafo: relativo al texto que lo rodea. */
+  --le-fs-code: 0.9em;
+
+  /* Interlineado y tracking (48.2, ADR-79): sin literales en los módulos. */
+  --le-lh-none: 1;
+  --le-lh-tight: 1.15;
+  --le-lh-snug: 1.3;
+  --le-lh-normal: 1.5;
+  --le-lh-relaxed: 1.6;
+  --le-ls-heading: -0.02em;
+  --le-ls-normal: 0;
+  --le-ls-caps: 0.06em;
+  --le-ls-wide: 0.15em;
 
   --le-fw-regular: 400;
   --le-fw-semibold: 600;

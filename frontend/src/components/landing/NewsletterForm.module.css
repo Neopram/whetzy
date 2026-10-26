@@ -1,17 +1,17 @@
 /* Alta al newsletter en el pie de la landing. Solo tokens --le-*. */
 .form { display: grid; gap: 0.5rem; align-content: start; max-width: 24rem; }
-.title { margin: 0 0 0.25rem; font-size: 0.75rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; color: var(--le-text); }
-.body { margin: 0; font-size: 0.875rem; line-height: 1.6; color: var(--le-text-secondary); }
-.label { font-size: 0.8125rem; font-weight: 600; color: var(--le-text); }
+.title { margin: 0 0 0.25rem; font-size: var(--le-fs-sm); font-weight: 800; text-transform: uppercase; letter-spacing: var(--le-ls-caps); color: var(--le-text); }
+.body { margin: 0; font-size: var(--le-fs-base); line-height: var(--le-lh-relaxed); color: var(--le-text-secondary); }
+.label { font-size: var(--le-fs-sm); font-weight: 600; color: var(--le-text); }
 .row { display: flex; gap: 0.5rem; flex-wrap: wrap; }
 .input {
   flex: 1 1 12rem; min-width: 0; min-height: 2.75rem; /* 44 px (34.3) */ padding: 0 0.75rem;
-  font: inherit; font-size: 0.875rem; color: var(--le-text);
+  font: inherit; font-size: var(--le-fs-base); color: var(--le-text);
   background: var(--le-surface); border: 1px solid var(--le-border); border-radius: var(--le-radius-md);
 }
 .input:focus-visible { outline: 2px solid var(--le-brand); outline-offset: 2px; }
 .input[aria-invalid='true'] { border-color: var(--le-danger); }
 
-.sent, .error { margin: 0; font-size: 0.875rem; line-height: 1.5; }
+.sent, .error { margin: 0; font-size: var(--le-fs-sm); line-height: var(--le-lh-normal); }
 .sent { color: var(--le-text); }
 .error { color: var(--le-danger-text); }

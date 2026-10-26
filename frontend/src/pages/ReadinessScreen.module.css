@@ -33,14 +33,14 @@
   color: var(--le-brand-text);
   font-size: var(--le-fs-xs);
   font-weight: var(--le-fw-bold);
-  letter-spacing: 0.08em;
+  letter-spacing: var(--le-ls-caps);
   text-transform: uppercase;
 }
 
 .title {
   font-size: var(--le-fs-xl);
   font-weight: var(--le-fw-bold);
-  line-height: 1.2;
+  line-height: var(--le-lh-tight);
 }
 
 .muted {
@@ -160,7 +160,7 @@
 .explainer {
   color: var(--le-text-muted);
   font-size: var(--le-fs-xs);
-  line-height: 1.5;
+  line-height: var(--le-lh-normal);
 }
 
 /* 47.4: dominios por estado, bajo la explicación de la banda. */

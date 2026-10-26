@@ -11,6 +11,7 @@ import type { editor } from 'monaco-editor';
 import { useRef } from 'react';
 import styles from './MonacoCodeEditor.module.css';
 import { WHETZY_DARK, whetzyDarkTheme } from '../../lib/monacoTheme';
+import { tokenPx } from '../../lib/tokenPx';
 
 // `defineTheme` es global e idempotente: volver a llamarlo en cada montaje no cuesta nada.
 const defineTheme: BeforeMount = (monaco) => {
@@ -70,7 +71,8 @@ export function MonacoCodeEditor({
           minimap: { enabled: false },
           scrollBeyondLastLine: false,
           lineNumbers: 'on',
-          fontSize: 14,
+          // Monaco pide px numéricos: el tamaño sale del token del código (ADR-79).
+          fontSize: tokenPx('--le-fs-sm'),
           tabSize: 4,
           wordWrap: 'on',
           automaticLayout: true,

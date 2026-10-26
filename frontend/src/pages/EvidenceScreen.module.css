@@ -7,8 +7,8 @@
   background: var(--le-bg);
   color: var(--le-text);
   font-family: system-ui, -apple-system, sans-serif;
-  font-size: 15px;
-  line-height: 1.6;
+  font-size: var(--le-fs-base);
+  line-height: var(--le-lh-relaxed);
 }
 
 /* ── Hero ── */
@@ -34,24 +34,24 @@
   opacity: 0.92;
 }
 .heroLogoName {
-  font-size: 1.2rem;
+  font-size: var(--le-fs-lg);
   font-weight: 800;
-  letter-spacing: -0.01em;
+  letter-spacing: var(--le-ls-heading);
 }
 .heroTitle {
-  font-size: clamp(1.8rem, 5vw, 3rem);
+  font-size: clamp(var(--le-fs-2xl), 5vw, var(--le-fs-4xl));
   font-weight: 900;
   margin: 0 0 14px;
-  letter-spacing: -0.02em;
+  letter-spacing: var(--le-ls-heading);
 }
 .heroSub {
-  font-size: 1.05rem;
+  font-size: var(--le-fs-md);
   opacity: 0.88;
   max-width: 620px;
   margin: 0 0 16px;
 }
 .captureDate {
-  font-size: 0.8rem;
+  font-size: var(--le-fs-sm);
   opacity: 0.7;
 }
 /* .link es --le-purple-dark, casi invisible sobre el propio degradado morado
@@ -73,11 +73,11 @@
   margin-bottom: 56px;
 }
 .h2 {
-  font-size: 1.35rem;
+  font-size: var(--le-fs-lg);
   font-weight: 800;
   margin: 0 0 10px;
   color: var(--le-purple-dark);
-  letter-spacing: -0.01em;
+  letter-spacing: var(--le-ls-heading);
 }
 .lead {
   color: var(--le-text-muted);
@@ -100,23 +100,23 @@
 .engineName {
   display: block;
   font-weight: 700;
-  font-size: 0.95rem;
+  font-size: var(--le-fs-base);
   /* --le-purple-dark en oscuro (#7B68EE) daba 4,34:1 sobre la tarjeta (axe, 34.8). */
   color: var(--le-purple);
   margin-bottom: 6px;
 }
 .engineDesc {
   margin: 0;
-  font-size: 0.88rem;
+  font-size: var(--le-fs-sm);
   color: var(--le-text-muted);
-  line-height: 1.5;
+  line-height: var(--le-lh-normal);
 }
 
 /* ── Tables ── */
 .table {
   width: 100%;
   border-collapse: collapse;
-  font-size: 0.88rem;
+  font-size: var(--le-fs-sm);
   table-layout: fixed;
 }
 /* Solo queda la tabla de parámetros de BKT (parámetro · valor · significado):
@@ -161,20 +161,20 @@
 }
 .resultCardWin { border-color: var(--le-green); }
 .resultLabel {
-  font-size: 0.78rem;
+  font-size: var(--le-fs-sm);
   color: var(--le-text-muted);
   text-transform: uppercase;
-  letter-spacing: 0.04em;
+  letter-spacing: var(--le-ls-caps);
   font-weight: 700;
 }
 .resultValue {
-  font-size: 1.9rem;
+  font-size: var(--le-fs-2xl);
   font-weight: 800;
   font-variant-numeric: tabular-nums;
-  letter-spacing: -0.02em;
+  letter-spacing: var(--le-ls-heading);
 }
 .resultSub {
-  font-size: 0.76rem;
+  font-size: var(--le-fs-sm);
   color: var(--le-text-muted);
 }
 
@@ -185,7 +185,7 @@
   background: color-mix(in srgb, var(--le-purple-dark) 8%, var(--le-surface));
   border-left: 3px solid var(--le-purple-dark);
   border-radius: 0 8px 8px 0;
-  font-size: 0.88rem;
+  font-size: var(--le-fs-sm);
   color: var(--le-text-muted);
 }
 .benchmarkNote strong { color: var(--le-text); }
@@ -205,7 +205,7 @@
 
 .inlineCode {
   font-family: 'JetBrains Mono', 'Fira Code', monospace;
-  font-size: 0.85em;
+  font-size: var(--le-fs-code);
   background: var(--le-border);
   padding: 1px 5px;
   border-radius: 4px;
@@ -213,7 +213,7 @@
 
 .disclaimer {
   margin-top: 12px;
-  font-size: 0.78rem;
+  font-size: var(--le-fs-sm);
   color: var(--le-text-muted);
 }
 
@@ -222,6 +222,6 @@
   border-top: 1px solid var(--le-border);
   padding: 20px;
   text-align: center;
-  font-size: 0.82rem;
+  font-size: var(--le-fs-sm);
   color: var(--le-text-muted);
 }

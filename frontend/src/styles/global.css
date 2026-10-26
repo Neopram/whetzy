@@ -82,7 +82,7 @@
 /* Headings use the display family; figures that must align use tabular nums. */
 h1, h2, h3 {
   font-family: var(--le-font-display);
-  letter-spacing: -0.01em;
+  letter-spacing: var(--le-ls-heading);
 }
 
 *, *::before, *::after {
@@ -128,7 +128,7 @@ body {
   font-weight: var(--le-fw-regular);
   color: var(--le-text);
   background-color: var(--le-bg);
-  line-height: 1.5;
+  line-height: var(--le-lh-normal);
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -222,10 +222,7 @@ input, textarea, select { font-family: inherit; font-size: inherit; }
 }
 
 @media (max-width: 480px) {
-  body {
-    font-size: 14px;
-  }
-
+  /* 48.2 (ADR-79): el cuerpo ya no baja a 14px en el móvil; sigue en --le-fs-base. */
   .app-content {
     padding-bottom: calc(var(--le-nav-height) + env(safe-area-inset-bottom, 0px));
   }
@@ -236,7 +233,7 @@ input, textarea, select { font-family: inherit; font-size: inherit; }
 
   input, select, textarea {
     min-height: 44px;
-    font-size: 16px;
+    font-size: var(--le-fs-input);
   }
 }
 
