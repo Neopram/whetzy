@@ -309,15 +309,14 @@ function EconomyTab({ range, segment, guard }: TabProps) {
       </Section>
       <Section
         title={t('producto:adminPanel.economy.referrals')}
-        note={segment === 'all' ? t('producto:adminPanel.economy.referralsNote')
-          : `${t('producto:adminPanel.economy.referralsNote')} ${t('producto:adminPanel.economy.referralsAllLanguages')}`}
+        note={t('producto:adminPanel.economy.referralsNote')}
       >
         <Grid>
           <Stat label={t('admin.metrics.kFactor')} value={num(kf.k_factor)} />
           <Stat label={t('producto:adminPanel.economy.credited')} value={num(kf.successful_referrals)} />
           <Stat label={t('admin.metrics.totalUsers')} value={num(kf.total_users)} />
         </Grid>
-        <ReferralClawback />
+        <ReferralClawback segment={segment} />
       </Section>
       <Section title={t('producto:adminPanel.economy.credits', { count: range })}>
         <Grid>

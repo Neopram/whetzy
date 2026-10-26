@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { adminEconomy, type AdminReferral, type ClawbackReason } from '../../services/api';
+import { adminEconomy, type AdminReferral, type ClawbackReason, type AdminSegment } from '../../services/api';
 import styles from './ReferralClawback.module.css';
 import { Button } from '../common/Button';
 import { useAdminForbidden } from './forbidden';
@@ -18,7 +18,7 @@ const PAGE_SIZE = 20;
  * endpoint ni pantalla. El clawback recupera lo que quede de los 300 créditos
  * (nunca deja saldo negativo) y retira el premio del hito si se baja de él.
  */
-export function ReferralClawback() {
+export function ReferralClawback({ segment = 'all' }: { segment?: AdminSegment } = {}) {
   const { t } = useTranslation();
   const forbid = useAdminForbidden();
   const [rows, setRows] = useState<AdminReferral[] | null>(null);
@@ -32,7 +32,7 @@ export function ReferralClawback() {
 
   async function load(at: number) {
     try {
-      const res = await adminEconomy.referrals(CLAWBACKABLE, { limit: PAGE_SIZE, offset: (at - 1) * PAGE_SIZE });
+      const res = await adminEconomy.referrals(CLAWBACKABLE, { limit: PAGE_SIZE, offset: (at - 1) * PAGE_SIZE, segment });
       // Un clawback saca su fila del filtro: si la última página se queda vacía, a la anterior.
       if (res.referrals.length === 0 && at > 1) return load(at - 1);
       setRows(res.referrals);
@@ -43,7 +43,8 @@ export function ReferralClawback() {
       setError(t('admin.referrals.loadError'));
     }
   }
-  useEffect(() => { void load(1); }, []); // eslint-disable-line react-hooks/exhaustive-deps
+  // Otro idioma es otra lista: vuelve a la página 1.
+  useEffect(() => { void load(1); }, [segment]); // eslint-disable-line react-hooks/exhaustive-deps
 
   async function run(id: string) {
     setBusy(true);
