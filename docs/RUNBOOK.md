@@ -617,7 +617,26 @@ con claves de test, nunca contra Apple. Para encenderlo, tras H.2: crear un Serv
 with Apple (.p8), y en Railway `APPLE_CLIENT_ID` (el Services ID), `APPLE_TEAM_ID`, `APPLE_KEY_ID` y
 `APPLE_PRIVATE_KEY` (el PEM en una línea, con `\n`). Con las cuatro, el botón aparece solo. ADR-13 lo exige antes
 de enviar a App Store porque Google está encendido en producción desde el 2026-10-21 (GitHub tiene el código pero
-no credenciales). La forma del botón no sigue aún las guías de Apple al píxel: revisarla antes del envío.
+no credenciales).
+
+- **Botón (2026-10-26).** Sigue la HIG para botones propios (*Creating a custom Sign in with Apple button*): título
+  «Continue with Apple» al 43 % del alto (19 px en 44 px), solo blanco o negro según el tema, sin cambiar el color
+  al pasar el ratón, ≥ 140 × 30 y ≥ 8 % de margen a la derecha. Lo vigila `frontend/e2e/apple-boton.spec.ts`. El
+  logo es un trazado propio con las proporciones del oficial (manzana de 19 px en 44 px, medido en el SVG
+  «Medium» de Apple Design Resources); el archivo oficial no está en el repo porque la licencia que lo acompaña
+  dice «*solely for creating mock-ups*» y «*You may not embed the Apple Design Resources in any software*», aunque
+  la HIG pide usarlo. Pendiente del dueño (H.2).
+- **Correo oculto de Apple (*Hide My Email*), el mismo día de H.2.** Quien entra con Apple puede dar una dirección
+  `…@privaterelay.appleid.com`; Apple rebota todo lo que llegue de un remitente no registrado, así que sin este paso
+  no llegan ni la verificación ni los avisos. En Certificates, Identifiers & Profiles → Services → *Sign in with
+  Apple for Email Communication* → Configure, registrar: el dominio `whetzy.com`; el subdominio de retorno de
+  Resend (`send.whetzy.com` según su guía: comprobar el real en el panel de Resend); y cada dirección que envía:
+  la de `EMAIL_FROM_ADDRESS` en Railway (por defecto `noreply@whetzy.com`) y cualquier otra que se use para
+  escribir a alumnos. Resend ya firma con SPF y DKIM, que es lo que Apple comprueba; la tabla del portal dice si
+  pasa el SPF. Límites: 32 fuentes con cuenta individual, 100 con organización. Los recibos de Paddle salen de su
+  dominio, no del nuestro: [Suposición] puede hacer falta registrarlo también; comprobarlo con una compra de prueba
+  desde una cuenta con correo oculto. Fuentes: <https://developer.apple.com/help/account/capabilities/configure-private-email-relay-service>
+  y <https://resend.com/docs/knowledge-base/sending-apple-private-relay>, leídas el 2026-10-26.
 
 ## Inicio de sesión con Google (encendido el 2026-10-21)
 
