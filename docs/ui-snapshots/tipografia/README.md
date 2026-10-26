@@ -9,3 +9,8 @@ cuenta real). Los recuadros magenta son zonas que el spec tapa porque cambian so
 
 Las 64 baselines completas están en `frontend/e2e/__screenshots__/linux/`. El color del engranaje de la barra
 superior depende de dónde queda el puntero en el spec, no de la tipografía.
+
+Capturas de tienda (`docs/store/screenshots/`): regeneradas con la tipografía nueva (`playwright.store.config.ts`).
+Cambian 48 de 50; el gráfico destacado de Google Play (ES y EN) sale igual. `tienda-antes.jpg` y `tienda-despues.jpg`
+son la pregunta en iPhone 6,1" en español: el cambio es pequeño (interlineado del enunciado de 1,4 a 1,3 y código en
+línea a 0,9em). Las 50 siguen en JPEG RGB sin canal alfa y con los tamaños de su README.
