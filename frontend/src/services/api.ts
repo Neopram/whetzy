@@ -1051,10 +1051,15 @@ export interface AdminReferral {
 /** Admin → Economía: referidos y su clawback (ECONOMIA §3.5). */
 export const adminEconomy = {
   /** Filtra el servidor, no el cliente (44.3): `total` es el del filtro, para paginar. */
-  async referrals(statuses: AdminReferral['status'][] | 'all' = 'all', { limit = 20, offset = 0 } = {}) {
+  async referrals(
+    statuses: AdminReferral['status'][] | 'all' = 'all',
+    { limit = 20, offset = 0, segment = 'all' }: { limit?: number; offset?: number; segment?: AdminSegment } = {},
+  ) {
     const status = statuses === 'all' ? 'all' : statuses.join(',');
+    // El segmento solo viaja si filtra: con «todos», la URL es la del contrato compartido.
+    const seg = segment === 'all' ? '' : `&segment=${segment}`;
     return request<{ referrals: AdminReferral[]; total: number; limit: number; offset: number }>(
-      `/admin/economy/referrals?status=${status}&limit=${limit}&offset=${offset}`,
+      `/admin/economy/referrals?status=${status}&limit=${limit}&offset=${offset}${seg}`,
     );
   },
   async clawback(referralId: string, reason: ClawbackReason) {

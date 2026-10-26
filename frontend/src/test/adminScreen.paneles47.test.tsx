@@ -5,7 +5,7 @@
  * y ninguna pestaña enseña `undefined` ni `NaN`.
  */
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { cleanup, fireEvent, render, screen, within } from '@testing-library/react';
+import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import i18n from '../i18n';
 import { AdminScreen } from '../pages/AdminScreen';
 import adminBodies from './fixtures/adminBodies.json';
@@ -232,15 +232,18 @@ describe('Panel del dueño (47.9)', () => {
     expect(table).not.toHaveTextContent(/Sin plan|Free/);
   });
 
-  it('Economía con un idioma elegido: la lista de referidos dice que es de todos (ronda 11)', async () => {
+  it('Economía con un idioma elegido: la lista de referidos es la de ese idioma (seguimiento de 47.9)', async () => {
+    // La ronda 11 lo tapó con una nota («la lista es de todos los idiomas»); ahora
+    // la petición lleva el segmento y la nota sobra.
+    const fetchMock = globalThis.fetch as unknown as ReturnType<typeof vi.fn>;
     render(<AdminScreen />);
     await screen.findAllByTestId(/^kpi-/);
     openTab('economy');
     await screen.findByText(i18n.t('producto:adminPanel.economy.referralsNote'));
-    expect(screen.queryByText(i18n.t('producto:adminPanel.economy.referralsAllLanguages'), { exact: false })).toBeNull();
     const seg = screen.getByRole('group', { name: i18n.t('producto:adminPanel.filters.segment') });
     fireEvent.click(within(seg).getByText(i18n.t('producto:adminPanel.filters.es')));
-    expect(await screen.findByText(i18n.t('producto:adminPanel.economy.referralsAllLanguages'), { exact: false })).toBeInTheDocument();
+    await waitFor(() => expect(fetchMock.mock.calls.some(([u]) => String(u).includes('/admin/economy/referrals') && String(u).includes('segment=es'))).toBe(true));
+    expect(screen.queryByText(/todos los idiomas/)).toBeNull();
   });
 
   it('Operación: el tutor por día pinta todo el periodo, con los días sin uso a cero (ronda 11)', async () => {
