@@ -577,7 +577,7 @@ uno. Sin H.11 y H.SEED, nada de esta serie existe para un usuario.
 
 ### 48. Hoy, tipografía y proyectos (decisiones del dueño del 2026-10-26; ADR-75)
 
-> **Estado:** `CERRADA` (3/3). **PRI:** 1. Un PR por fila desde `master` (ADR-45); 48.2 tras fusionarse 48.1 (las dos regeneran baselines de Hoy).
+> **Estado:** `HECHA` (3/3). **PRI:** 1. Un PR por fila desde `master` (ADR-45); 48.2 tras fusionarse 48.1 (las dos regeneran baselines de Hoy).
 
 | ID | PRI | Tarea | Estado | Criterio de aceptación |
 |---|---|---|---|---|
