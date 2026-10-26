@@ -1940,3 +1940,64 @@ en la app».
 | 4 | Manifiesto de privacidad iOS | `PrivacyInfo.xcprivacy` pasa del borrador de `docs/store/ios/` al target de Xcode (`frontend/ios/App/App/`, fase Resources). Fuera «datos de errores» (no hay SDK de Sentry en la app); dentro «nombre» y «otro contenido del usuario» (mensajes al tutor y reportes). | `iosPrivacyManifest.test.ts` |
 | 5 | Lo que no resuelve | La guía 3.1.3(b) solo deja usar en la app lo comprado en la web si también se puede comprar dentro ("provided those items are also available as in-app purchases within the app"). **iOS no se envía hasta tener el cliente de RevenueCat** (17.14, B1 de la checklist). | checklist de App Store |
 
+## ADR-78 — Proyectos: verificación, contenido, tutor, creadores, entradas y créditos (PROPUESTA de la sesión, 2026-10-26; pendiente de firma, H.64)
+
+**Origen.** El 2026-10-26 el dueño pidió quitar «Herramientas» de Hoy (hecho en ADR-75) e investigar dónde
+crea el usuario proyectos: plantillas, pasos tipo cuestionario y huecos, subir PDF, la guía de la IA de
+Whetzy, un panel del proyecto tipo GitHub (público o privado) y el segmento de creadores. Eligió «ADR de
+Proyectos» para decidirlo él. Esta ADR no cambia código: propone, y nada se construye hasta la firma.
+
+**Hechos** (leídos en `master` `cadcffe5` el 2026-10-26):
+
+- **Modelo.** `Project` (`backend/app/models/project.py:15-43`) tiene ruta, runtime `python|sql|js`, textos
+  ES/EN, dificultad y `source_url`/`source_license`; sus pasos llevan `starter_code`, `test_code` y
+  `solution_code` (`:46-62`). No tiene dueño, estado, visibilidad ni plantilla.
+- **API.** Listar, ver, empezar, progreso y entregar un paso (`endpoints/project.py:35,50,63,94,117`).
+  Ningún endpoint crea ni edita proyectos.
+- **Verificación.** SQL se ejecuta en el servidor (`project.py:155`); Python y JS los da por buenos el
+  navegador si el código cambió (`:161`), y solo SQL termina `verified` (`:168`; nota D8 de ADR-65). La
+  respuesta ya expone `verified` (`schemas/project.py:57`) y la pantalla ya lo dice al terminar
+  (`ProjectScreen.tsx:299`, `project.unverified`): lo que el plan de la sesión proponía como D1 ya existe (43.6).
+- **Contenido.** 0 proyectos (`CATALOGO_MAESTRO.md:60`). `services/content_loader.py` no carga proyectos (no
+  contiene «project»); solo hay la semilla de e2e `backend/scripts/seed_e2e_project.py`. 37.11 (10 por track
+  ejecutable) está BLOCKED por 37.6, y ADR-62, firmada el 2026-10-22 (ADR-70), mantiene la pausa de contenido.
+  De Exercism solo `exercism/python` (MIT) está dado de alta (`content/sources/index.json:128-136`).
+- **Tutor.** Explica una pregunta: `explain(questionId, mode)` (`services/api.ts:954`), modos `why|how|deep`
+  (`endpoints/tutor.py:46,57`). No conoce los proyectos.
+- **Creadores.** Los cursos de instructor van por `draft|published|archived|rejected` y solo el admin cambia el
+  estado (`endpoints/admin.py:1478-1492`); flujo de aprobación en `MARKETPLACE.md:79-84`. **No hay subida de
+  ficheros** en la app: en `backend/app` no hay `UploadFile` y `multipart` solo sale en el MIME del correo
+  (`services/email.py:33`); en `frontend/src` no hay `type="file"`.
+- **Entradas.** Solo el detalle de la ruta (ADR-65 D8, ADR-75 #6). El perfil público enseña los proyectos
+  `verified` (`endpoints/profiles.py:81-99`), además de racha y dominio medio (`:108-109`), tras la bandera
+  `PUBLIC_PROFILES_ENABLED` y el opt-in (`:6-8`).
+- **Créditos.** `ECONOMIA.md:81` lista 200 por proyecto entregado; la misma sección dice que no se paga
+  (`:100`) y `services/learning_rewards.py:25-28` lo deja sin cablear hasta que el backend verifique los tests.
+
+| # | Asunto | Recomendado | Alternativas | Guarda al firmar |
+|---|---|---|---|---|
+| D1 | Python y JS sin verificar | **Dejarlo como está** (43.6): terminan sin `verified`, no salen en el perfil, no cobran créditos y la pantalla lo dice. Un sandbox en servidor, solo si la demanda lo pide y con otra ADR. | (b) sandbox de servidor ya (infraestructura y superficie de ataque nuevas); (c) solo proyectos SQL hasta tener sandbox. | Test de `ProjectScreen`: pinta `project.unverified` con `verified=false` y no con `true` (hoy solo lo cubre el backend, `test_proyectos_43_6.py:136,189`) |
+| D2 | Contenido | Levantar la pausa de ADR-62 **solo para proyectos**: 10 curados por track ejecutable (37.11), con semilla Exercism (MIT), `source_url` y `source_license` en cada uno y cada repositorio dado de alta en `content/sources/index.json` (ADR-11, ADR-61 §25). Cargador de proyectos en `content_loader`; autoría según ADR-59 con la puerta de `CATALOGO_MAESTRO.md` §7. **Primero SQL**, el único runtime verificado. | (b) mantener la pausa: Proyectos sigue vacío y la tarjeta no sale en ninguna ruta; (c) proyectos originales, sin semilla. | `check_source_licenses.py` verde; cargador idempotente; e2e de un proyecto por runtime |
+| D3 | Tutor por paso | Sí, después de D2: el tutor actual con un contexto `project_step` (instrucciones, código del alumno y salida de los tests; **nunca** `solution_code`) y los mismos límites del plan. | (b) sin tutor en proyectos; (c) pistas fijas por paso, escritas con el contenido. | Test de backend: el prompt no contiene `solution_code`; el límite diario es el mismo |
+| D4 | Creadores | **Plantillas curadas**: el instructor propone un proyecto con la forma de `ProjectStep` y pasa por el flujo de aprobación de los cursos (`MARKETPLACE.md:79-84`). Backend mínimo: `owner_id` nulo para los de Whetzy, `status draft\|review\|published`, `visibility public\|unlisted`, `list` solo con `published` y `PATCH /admin/projects/{id}/status`. Los pasos de cuestionario o de huecos reutilizan los tipos de pregunta que ya existen. **No ahora:** subir PDF u otros ficheros, panel tipo GitHub (ramas, issues, colaboradores), precio o reparto por proyecto. | (b) proyectos de alumnos públicos tipo GitHub (moderación, almacenamiento y abuso que hoy no existen); (c) sin creadores hasta tener instructores fundadores (28.9). | Test: un proyecto `draft` no sale en `list` ni se puede empezar; solo el admin publica |
+| D5 | Entradas y perfil | Solo desde el detalle de la ruta (ADR-65 D8, ADR-75 #6). Perfil público: solo los `verified`, **enmendando ADR-61 §6** (`DECISIONS.md:1619`: «no muestra … proyectos»). | (b) quitar los proyectos de `profiles.py` para cumplir ADR-61 §6 tal como está. | `test_public_profile.py` con la opción firmada |
+| D6 | Créditos | 200 solo con `verified=true`, por `learning_rewards.py`, una vez por proyecto y dentro del tope de 1.500 al mes. | (b) no pagar proyectos. | Test: un proyecto Python/JS terminado no paga; uno SQL paga una sola vez |
+
+**Fuera de alcance.** Sandbox de Python/JS, subida de ficheros (PDF incluido), paneles de proyecto tipo
+GitHub, revisión por pares (40.8), grupos de estudio (40.7), vídeo y la app nativa.
+
+**Contradicciones que la firma resuelve.**
+1. ADR-61 §6 (`DECISIONS.md:1619`) dice que el perfil público no muestra dominio medio, racha ni proyectos;
+   `profiles.py:81-109` devuelve los tres y `PublicProfileScreen.tsx:85` pinta la racha. D5 decide los proyectos;
+   racha y dominio medio quedan anotados para la misma firma.
+2. La fila 28.5 dice «split 70/30»; ADR-41 y `MARKETPLACE.md:22,44` dicen 80 %. D4 hereda el reparto del
+   marketplace: la fila se corrige al firmar.
+3. `MARKETPLACE.md:71`: 10 preguntas por skill decididas (H.58), pero `instructor_quality_gate.py` aún exige 15.
+   D4 hereda esa puerta.
+4. `CATALOGO_MAESTRO.md:434` pide «e2e 1 proyecto por runtime», y solo SQL se verifica en el servidor (D1, D2).
+5. `ECONOMIA.md:81` lista 200 créditos que la misma sección (`:100`) no paga (D6).
+
+**Qué cambia al firmar.** `CATALOGO_MAESTRO.md:60,434`; `MAPA_PRODUCTO.md:75,109`;
+`PLAN_FLUJO_ALUMNO.md:35-36,114`; `ECONOMIA.md:81,100`; `MARKETPLACE.md` (plantillas de proyecto, si D4);
+notas bajo ADR-61 §6 y ADR-62; ledger 37.11 (desbloqueo solo de proyectos), 40.8, 43.6 y 28.5, y una fila nueva
+por cada decisión firmada.

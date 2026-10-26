@@ -583,7 +583,7 @@ uno. Sin H.11 y H.SEED, nada de esta serie existe para un usuario.
 |---|---|---|---|---|
 | 48.1 | **1** | Hoy «una sola acción» (ADR-75): «Hoy toca» (`lib/todayAction.ts`), «Tu estado» plegado, tira de racha y misiones; fuera «Otras rutas», «Herramientas» y «Repaso pendiente»; hitos y comodines a Cartera | DONE — §7 CONFIRMADA, ronda 2 (#338, `0b104f6a`; ronda 1 REFUTADA: con el currículo caído no se podía repasar): vitest 1584, mutaciones en rojo, e2e entera 236 (+2 omitidos) y de Hoy 31/31 | `todayAction` 7/7 y `homeScreen.unaAccion` 10/10; mutaciones en rojo; `primer-minuto` (palanca sin scroll a 390), `hoy-47` (CLS < 0,01; axe plegado y abierto), proyectos por Rutas; visual 64/64 sin `-u`; antes/después en `ui-snapshots/hoy-una-accion` |
 | 48.2 | **2** | Tipografía sin rediseño: tokens de interlineado y tracking, suelo de 11 px, ningún literal en `font-size`/`line-height`/`letter-spacing` | TODO | guarda `tipografia.tokens` verde con excepciones `[]` y roja con 5 mutaciones; visual 64/64 sin `-u` |
-| 48.3 | **1** | ADR de Proyectos (PROPUESTA): verificación de Python/JS, contenido curado, tutor por paso, creadores, entradas y créditos | TODO | ADR con hechos citados `fichero:línea`; firma del dueño en la cola humana |
+| 48.3 | **1** | ADR de Proyectos (PROPUESTA): verificación de Python/JS, contenido curado, tutor por paso, creadores, entradas y créditos | PARCIAL — ADR-78 escrita (D1–D6, 5 contradicciones); §7 pendiente | ADR con hechos citados `fichero:línea`; firma del dueño en la cola humana (H.64) |
 
 ## 3. Cola HUMAN-BLOCKED
 
@@ -629,6 +629,7 @@ uno. Sin H.11 y H.SEED, nada de esta serie existe para un usuario.
 | H.57 | Modelos: CLAUDE.md dice Haiku 4.5 y prohíbe Fable; el entorno ofrece otros. La tabla no se cambia hasta que decidas | Dueño |
 | H.58 | Las 119 preguntas del barrido de la Oleada 0 (`docs/archive/verificacion/claims-2026-10-16.md`, «Escalados»), con la opción recomendada primero | Dueño |
 | H.62 | **Hecha** 2026-10-17 — verificación en dos pasos activa en la cuenta del dueño (requisito B7 de 44.1; `PLAN_BACKOFFICE.md` §4) | Dueño |
+| H.64 | Firmar ADR-78 (Proyectos): D1–D6 con la opción recomendada primero; hasta la firma no se construye nada | Dueño |
 
 ## 5. Bitácora de decisiones
 

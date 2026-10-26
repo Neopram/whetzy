@@ -3069,3 +3069,14 @@ Rama `claude/youthful-allen-i8k7zb-auditoria-tracks`, desde `origin/master` (no 
 - Corrección: 3.1.3(b) exige compra integrada para desbloquear en la app lo comprado en la web; iOS sigue
   bloqueado hasta el cliente de RevenueCat (17.14).
 
+
+## 2026-10-26 (noche, 2) — ADR-78: Proyectos, propuesta para firmar (48.3)
+
+- #338 (48.1) llegó a `master` dentro de #339 (`cadcffe5`); `check-deployed.mjs` PASS a las 14:12 UTC.
+- ADR-78 (PROPUESTA, firma en H.64): D1 Python/JS siguen sin verificar y ya se dice en pantalla (43.6); D2 levantar
+  la pausa solo para proyectos, primero SQL, con semilla Exercism MIT; D3 tutor por paso sin `solution_code`;
+  D4 plantillas curadas de creadores por el flujo de aprobación de cursos, sin subidas ni panel tipo GitHub;
+  D5 solo desde la ruta y, en el perfil, solo los verificados (enmienda ADR-61 §6); D6 200 créditos solo verificados.
+- Corrección del plan: lo que proponía como D1 («exponer `verified` y decirlo en la UI») ya estaba hecho.
+- Contradicciones anotadas para la firma: el perfil público devuelve racha y dominio medio contra ADR-61 §6; la
+  fila 28.5 dice 70/30 y ADR-41 dice 80 %; la puerta de instructores exige 15 preguntas por skill y H.58 decidió 10.
