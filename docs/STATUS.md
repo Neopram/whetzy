@@ -3088,8 +3088,9 @@ Rama `claude/youthful-allen-i8k7zb-auditoria-tracks`, desde `origin/master` (no 
 - #340 (ADR-78) fusionado por el dueño (`3dbaa90e`); `check-deployed.mjs` PASS (la primera pasada falló porque el
   deploy aún no había llegado; las dos siguientes sirven `3dbaa90e`).
 - Guarda `tipografia.tokens.test.ts`: roja con ~209 `font-size`, ~94 `line-height` y ~59 `letter-spacing` literales;
-  verde con una excepción (Monaco pide px numéricos). Mutaciones M1-M7 (literal en cada propiedad, excepción muerta,
-  `xs` a 10 px, Monaco cambiado, estilo en línea numérico) en rojo y restauradas.
+  verde sin excepciones. El verificador §7 (ronda 1) la REFUTÓ con una excepción para Monaco (14 px, fuera de la
+  escala): ahora Monaco lee `--le-fs-sm` con `lib/tokenPx.ts` y la lista queda `[]`. Mutaciones M1-M8 (literal en cada propiedad, excepción muerta,
+  `xs` a 10 px, Monaco cambiado, estilo en línea numérico, Monaco con literal otra vez) en rojo y restauradas.
 - Tokens `--le-fs-4xl/5xl/input/code`, `--le-lh-*`, `--le-ls-*`; suelo de 11 px; el cuerpo ya no baja a 14 px en el móvil.
 - Vitest 1642/1642, `tsc` y `oxlint` a 0, i18n PASS. Visual: 52 de 64 cambian, las 64 pasan sin `-u` tras regenerar.
   En este entorno, `master` ya fallaba 9 baselines a 390 (landing, rutas, quiz-resumen). E2E dirigidos: 87 passed.

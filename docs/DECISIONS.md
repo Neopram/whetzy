@@ -2015,10 +2015,10 @@ El inventario de partida: ~209 `font-size`, ~94 `line-height` y ~59 `letter-spac
 | 2 | Interlineado y tracking | `--le-lh-none/tight/snug/normal/relaxed` (1 · 1,15 · 1,3 · 1,5 · 1,6) y `--le-ls-heading/normal/caps/wide` (−0,02em · 0 · 0,06em · 0,15em). | R2 y R3 |
 | 3 | Suelo | **11 px**: fuera los 9 y 10 px (`ProgressBar` 9 px, Liga 10 px, `Badge`, `DistributionBanner` y `TracksScreen` ~10 px). | R4 (ningún `--le-fs-*` < 0.6875rem) |
 | 4 | Cuerpo en el móvil | **15 px**, como en el escritorio: sale el `body { font-size: 14px }` de `≤ 480px`. | visual a 390, `primer-minuto` |
-| 5 | Estilos en línea | También con tokens. Única excepción: el tamaño de Monaco, que es una opción numérica en px. | R5 y `tipografia.excepciones.json` (una excepción que no casa también falla) |
+| 5 | Estilos en línea | También con tokens. Monaco, que pide el tamaño como número en px, lo lee del token con `lib/tokenPx.ts` (`--le-fs-sm`, 13 px; antes, 14 px fuera de la escala). Sin excepciones. | R5; `tokenPx.test.ts`; `monacoTheme.contraste` (el editor recibe 13); `tipografia.excepciones.json` = `[]` (una excepción que no casa también falla) |
 | 6 | Fuera | Familias (Inter, Bricolage Grotesque, JetBrains Mono), pesos, colores y maquetación. Hacer el texto más grande en general sería otra decisión. | — |
 
-**Qué cambia a la vista.** De las 190 conversiones automáticas de `font-size`, 185 son tamaños absolutos: 50 quedan igual, 52 suben y 83 bajan, casi todas
+**Qué cambia a la vista.** Según el registro del conversor, de las 190 conversiones automáticas de `font-size`, 185 son tamaños absolutos: 50 quedan igual, 52 suben y 83 bajan, casi todas
 ±1 px (14 → 13, 16 → 15, 18 → 17). Además, 16 textos de lectura pasan de 14 a 15 px. Los saltos de 2 a 6 px
 son pocos: 2rem/32 px → 28, 2,125rem → 28, 2,25rem → 40 y el icono de resultado de 64 → 60. El código dentro
 del enunciado cabe ahora en una línea a 390 px. Antes y después en `docs/ui-snapshots/tipografia/`.

@@ -12,7 +12,8 @@
  * R4 todo token citado existe en `design-tokens.css`, y ningún `--le-fs-*`
  *    baja de 11 px (0.6875rem).
  * R5 lo mismo en los `style={{…}}` de los `.tsx`: `fontSize`, `lineHeight` y
- *    `letterSpacing` llevan `'var(--le-…)'`, no un número.
+ *    `letterSpacing` llevan `'var(--le-…)'`, no un número; donde la API pide
+ *    px (Monaco), `tokenPx('--le-fs-…')`.
  *
  * Las excepciones van en `tipografia.excepciones.json` con su motivo; una
  * entrada que ya no casa con nada también es un fallo, para que no se pudran.
@@ -71,7 +72,8 @@ const PERMITIDO: Record<string, RegExp> = {
 }
 
 const INLINE = /\b(fontSize|lineHeight|letterSpacing)\s*:\s*([^,}\n]+)/g
-const INLINE_OK = /^'(inherit|var\(--le-(fs|lh|ls)-[a-z0-9]+\))'$/
+// `tokenPx('--le-fs-*')` para las APIs que piden px numéricos (Monaco).
+const INLINE_OK = /^('(inherit|var\(--le-(fs|lh|ls)-[a-z0-9]+\))'|tokenPx\('--le-fs-[a-z0-9]+'\))$/
 
 function inline(file: string): Declaracion[] {
   const tsx = readFileSync(file, 'utf8')
