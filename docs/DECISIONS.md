@@ -1923,3 +1923,20 @@ residencia griega, sin tramitar todavía), y quiere lanzar en Europa, Estados Un
 **Sigue en manos del dueño.** Su nombre legal y una dirección postal en Grecia para firmar los
 textos (directiva 2000/31/CE art. 5.1, leída en copias secundarias). La verificación de su cuenta de
 Paddle como vendedor desde Grecia. La revisión profesional (H.20).
+
+## ADR-77 — Paddle solo en la web y la app nativa solo con email, 2026-10-26 (DUEÑO)
+
+**Origen.** Revisión de los bloqueos de tienda del 2026-10-26. La app de Capacitor seguía enlazando al pago
+de Paddle (Perfil y Simulacro llamaban a `checkoutHref` sin mirar la plataforma; la portada, con precios,
+era la pantalla sin sesión) y su login abría Google dentro del WebView. El dueño preguntó cómo mantener
+Paddle solo para la web y diferenciarlo de App Store y Google Play en el repositorio, y eligió «solo email
+en la app».
+
+| # | Asunto | Decisión | Guarda |
+|---|---|---|---|
+| 1 | Un código, dos vías | Un solo `frontend/src` para la web y las apps. **`lib/billing`** decide la vía con `Capacitor.isNativePlatform()`: `web` = Paddle por `/checkout` (H.29); `store` = la compra de la tienda vía RevenueCat (ADR-74), que **no vende nada hasta que exista su cliente**. Ninguna pantalla llama a `checkoutHref` por su cuenta. Nada de ramas ni repositorios separados por plataforma. | `billing.appNativa.test.tsx` (incluye la guarda de `checkoutHref`) |
+| 2 | Qué deja de verse en la app | Las tarjetas Pro y Pro Max del Perfil, el precio y la compra de la certificación en el Simulacro, el botón «Mejora a Pro» del tutor (el texto que dice que es de Pro se queda), la portada de marketing (sin sesión va al login) y la ruta `/checkout`. La Cartera ya ocultaba el canje (24.6). | ídem |
+| 3 | Login en la app | **Solo email** en la primera versión de las tiendas. Google, GitHub y Apple siguen en la web. Google bloquea su OAuth en WebView (`disallowed_useragent`, anuncio de Google de 2021) y la guía 4.8 solo se aplica a apps con login de terceros (texto leído el 2026-10-26), así que no exige Sign in with Apple. El login social nativo es 19.3. | ídem |
+| 4 | Manifiesto de privacidad iOS | `PrivacyInfo.xcprivacy` pasa del borrador de `docs/store/ios/` al target de Xcode (`frontend/ios/App/App/`, fase Resources). Fuera «datos de errores» (no hay SDK de Sentry en la app); dentro «nombre» y «otro contenido del usuario» (mensajes al tutor y reportes). | `iosPrivacyManifest.test.ts` |
+| 5 | Lo que no resuelve | La guía 3.1.3(b) solo deja usar en la app lo comprado en la web si también se puede comprar dentro ("provided those items are also available as in-app purchases within the app"). **iOS no se envía hasta tener el cliente de RevenueCat** (17.14, B1 de la checklist). | checklist de App Store |
+

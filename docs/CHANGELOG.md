@@ -5,6 +5,18 @@ Versioning: [Semantic Versioning](https://semver.org/)
 
 ---
 
+## [Unreleased] — 2026-10-26 (la app de las tiendas entra con email y no enlaza al pago de la web; ADR-77)
+
+**ES**
+
+- En la app de iPhone y Android se entra con email y contraseña. Google, GitHub y Apple siguen en la web.
+- La app no muestra precios ni enlaces al pago de la web: los planes se compran en whetzy.com hasta que llegue la compra de la tienda.
+
+**EN**
+
+- In the iPhone and Android app you sign in with email and password. Google, GitHub and Apple stay on the web.
+- The app shows no prices or links to the web checkout: plans are bought on whetzy.com until the store purchase arrives.
+
 ## [Unreleased] — 2026-10-26 (textos legales: ley griega, normas de la comunidad y marcas; ADR-76)
 
 **ES**

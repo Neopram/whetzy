@@ -14,7 +14,7 @@ import { useApi } from '../hooks/useApi';
 import { usePushNotifications } from '../hooks/usePushNotifications';
 import { API_BASE_URL, auth, billing, content, gamification } from '../services/api';
 import { getStoredTheme, toggleTheme, type Theme } from '../theme';
-import { checkoutHref } from '../lib/paddle';
+import { canSell, purchaseHref } from '../lib/billing';
 import { preview } from '../lib/feedbackFx';
 import { badgeMoments } from '../lib/homeMoments';
 import { StaggerItem, StaggerList } from '../components/common/Stagger';
@@ -184,19 +184,20 @@ export function ProfileScreen() {
         <div className={styles.statBox}><span className={styles.statVal}>{user.totalXp.toLocaleString()}</span><span className={styles.statLabel}>{t('profile.totalXp')}</span></div>
       </div>
 
-      {!user.isPremium && (
+      {/* ADR-77: en la app nativa no se vende hasta tener el pago de la tienda. */}
+      {!user.isPremium && canSell() && (
         <Card className={styles.proCard}>
           <h2 className={styles.proTitle}>Whetzy Pro</h2>
           <p className={styles.proDesc}>{t('profile.proDesc')}</p>
           <div className={styles.proActions}>
-            <a className={LINK_PRIMARY} href={checkoutHref('plus')}>{t('profile.proBuy')}</a>
-            <a className={LINK_SECONDARY} href={checkoutHref('pro')}>{t('profile.proMaxBuy')}</a>
+            <a className={LINK_PRIMARY} href={purchaseHref('plus') ?? undefined}>{t('profile.proBuy')}</a>
+            <a className={LINK_SECONDARY} href={purchaseHref('pro') ?? undefined}>{t('profile.proMaxBuy')}</a>
           </div>
           {paddleCfg.data?.prices.plus_annual && (
             <div className={styles.proActions}>
-              <a className={LINK_PRIMARY} href={checkoutHref('plus_annual')}>{t('profile.proBuyAnnual')}</a>
+              <a className={LINK_PRIMARY} href={purchaseHref('plus_annual') ?? undefined}>{t('profile.proBuyAnnual')}</a>
               {paddleCfg.data.prices.pro_annual && (
-                <a className={LINK_SECONDARY} href={checkoutHref('pro_annual')}>{t('profile.proMaxBuyAnnual')}</a>
+                <a className={LINK_SECONDARY} href={purchaseHref('pro_annual') ?? undefined}>{t('profile.proMaxBuyAnnual')}</a>
               )}
             </div>
           )}

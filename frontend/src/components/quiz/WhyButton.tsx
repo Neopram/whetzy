@@ -15,8 +15,9 @@ interface WhyButtonProps {
   questionId: string;
   /** Whether the signed-in user is entitled to AI tutor explanations (Plus/Pro). */
   isPremium: boolean;
-  /** Called when a free user taps the upsell CTA — navigate to the upgrade screen. */
-  onUpgrade: () => void;
+  /** Called when a free user taps the upsell CTA — navigate to the upgrade screen.
+   *  Without it there is no CTA: in the native app nothing is sold yet (ADR-77). */
+  onUpgrade?: () => void;
 }
 
 /**
@@ -151,9 +152,11 @@ export function WhyButton({ questionId, isPremium, onUpgrade }: WhyButtonProps) 
               <span className={styles.upsellBadge}>{t('quiz.why.proMaxTag')}</span>
               <p className={styles.upsellTitle}>{t('quiz.why.deepUpsellTitle')}</p>
               <p className={styles.upsellBody}>{t('quiz.why.deepUpsellBody')}</p>
-              <Button type="button" className={styles.wide} onClick={onUpgrade}>
-                {t('quiz.why.limitCta')}
-              </Button>
+              {onUpgrade && (
+                <Button type="button" className={styles.wide} onClick={onUpgrade}>
+                  {t('quiz.why.limitCta')}
+                </Button>
+              )}
             </div>
           )}
 
@@ -162,9 +165,11 @@ export function WhyButton({ questionId, isPremium, onUpgrade }: WhyButtonProps) 
               <span className={styles.upsellBadge}>{t('quiz.why.upsellBadge')}</span>
               <p className={styles.upsellTitle}>{t('quiz.why.upsellTitle')}</p>
               <p className={styles.upsellBody}>{t('quiz.why.upsellBody')}</p>
-              <Button type="button" className={styles.wide} onClick={onUpgrade}>
-                {t('quiz.why.upsellCta')}
-              </Button>
+              {onUpgrade && (
+                <Button type="button" className={styles.wide} onClick={onUpgrade}>
+                  {t('quiz.why.upsellCta')}
+                </Button>
+              )}
             </div>
           )}
 
@@ -172,9 +177,11 @@ export function WhyButton({ questionId, isPremium, onUpgrade }: WhyButtonProps) 
             <div className={styles.upsell} role="status">
               <p className={styles.upsellTitle}>{t('quiz.why.limitTitle')}</p>
               <p className={styles.upsellBody}>{t('quiz.why.limitBody', { limit: TUTOR_DAILY_LIMIT_PRO })}</p>
-              <Button type="button" className={styles.wide} onClick={onUpgrade}>
-                {t('quiz.why.limitCta')}
-              </Button>
+              {onUpgrade && (
+                <Button type="button" className={styles.wide} onClick={onUpgrade}>
+                  {t('quiz.why.limitCta')}
+                </Button>
+              )}
             </div>
           )}
 

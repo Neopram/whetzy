@@ -115,7 +115,7 @@
 | 17.6 | **2** | **UI de clase mundial, medida** | TODO | → LEDGER_HISTORY.md §E |
 | 17.7 | **4** | **Vídeos explicativos generados desde código** | TODO | → LEDGER_HISTORY.md §E |
 | 17.10 | **3** | **Re-puntuar frente a la competencia con lo anterior hecho** | TODO | → LEDGER_HISTORY.md §E |
-| 17.14 | **1** | Compras dentro de la app (la antigua 7.6, sin fila desde hace mese… | **PARCIAL** | backend hecho (webhook RevenueCat); raíl decidido (ADR-74); falta SDK/UI con Test Store, cobro tras H.2/H.3 → §T |
+| 17.14 | **1** | Compras dentro de la app (la antigua 7.6, sin fila desde hace mese… | **PARCIAL** | backend hecho (webhook RevenueCat); raíl decidido (ADR-74); la app ya no vende con Paddle (`lib/billing`, ADR-77); falta SDK/UI con Test Store (bloquea iOS: 3.1.3(b)), cobro tras H.2/H.3 → §T |
 | 17.15 | **1** | APK de depuración instalable sin Play Console (D.1) | PARCIAL (preparado, no verificado: smoke en dispositivo) | RUNBOOK «App Android de depuración» |
 | 17.16 | **2** | Avisos nativos (FCM/APNs): la app solo tiene Web Push | TODO | RUNBOOK «App Android de depuración» |
 
@@ -173,7 +173,7 @@ uno. Sin H.11 y H.SEED, nada de esta serie existe para un usuario.
 ### 19. Lo que Educative y las tiendas exigen — social login, bootcamps, proyectos, autoría con fuentes libres (abierta 2026-09-18, sesión…
 | ID | PRI | Tarea | Estado | Criterio de aceptación |
 |---|---|---|---|---|
-| 19.2 | **1** | Sign in with Apple — obligatoria: Google en vivo (21-10)… | PARCIAL (preparado, no verificado: H.2) | Código y tests con claves propias; RUNBOOK «App iOS» |
+| 19.2 | **2** | Sign in with Apple — obligatoria: Google en vivo (21-10)… | PARCIAL (preparado, no verificado: H.2) | Código y tests con claves propias; RUNBOOK «App iOS». No la exige 4.8 mientras la app sea solo email (ADR-77) |
 | 19.3 | **2** | Android: Google Sign-In nativo + Google Play Billing vía RevenueCa… |  | → §I (criterio archivado por 20.10) |
 | 19.7 | **2** | **Biblioteca de autoría con fuentes libres + RAG local** | TODO | → LEDGER_HISTORY.md §E |
 | 19.8 | **3** | **Landing y SEO de whetzy.com al nivel de Educative** | TODO | → LEDGER_HISTORY.md §E |

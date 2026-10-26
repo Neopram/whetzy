@@ -1,4 +1,5 @@
-﻿import { useEffect, useState } from 'react';
+﻿import { Capacitor } from '@capacitor/core';
+import { useEffect, useState } from 'react';
 import { Trans, useTranslation } from 'react-i18next';
 import { ApiError, auth, type OAuthProvider, type RegisterPayload } from '../services/api';
 import { ForgotPasswordPage } from './ForgotPasswordPage';
@@ -138,6 +139,9 @@ export function AuthScreen({ onAuthed }: Props) {
   // salían los dos siempre y en producción respondían 503 al pulsarlos.
   const [providers, setProviders] = useState<OAuthProvider[]>([]);
   useEffect(() => {
+    // ADR-77: la app nativa entra solo con email. Google bloquea su login en un
+    // WebView y, sin login de terceros, Apple no exige Sign in with Apple (4.8).
+    if (Capacitor.isNativePlatform()) return;
     let vivo = true;
     auth
       .oauthProviders()

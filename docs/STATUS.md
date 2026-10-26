@@ -3058,3 +3058,14 @@ Rama `claude/youthful-allen-i8k7zb-auditoria-tracks`, desde `origin/master` (no 
   con los hitos de analítica y los reportes. Enmienda ADR-61 §2 (sin purga a 30 días: rompía la conversión D35) y
   corrige ADR-70 #10 (lo publicado nunca llevó marca de borrador).
 - Falta del dueño: nombre y dirección postal en Grecia para firmar los textos.
+
+## 2026-10-26 (noche) — Paddle solo en la web y app solo con email (ADR-77)
+
+- #338 unificado en la rama de esta sesión (merge sin reescribir su rama) junto a ADR-76; e2e de la unión en curso.
+- ADR-77: `lib/billing` (web = Paddle; tienda = RevenueCat, que aún no vende). En la app nativa no hay
+  Pro en Perfil, ni precio ni compra de la certificación, ni «Mejora a Pro» del tutor, ni portada, ni
+  `/checkout`, ni login social. Guarda: ninguna pantalla llama a `checkoutHref` fuera de `lib/billing`.
+- `PrivacyInfo.xcprivacy` en el target de Xcode, con los datos que la app envía de verdad.
+- Corrección: 3.1.3(b) exige compra integrada para desbloquear en la app lo comprado en la web; iOS sigue
+  bloqueado hasta el cliente de RevenueCat (17.14).
+

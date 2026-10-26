@@ -4,14 +4,18 @@
   PrivacyInfo.xcprivacy — required in all iOS apps since Spring 2024.
   Apple: https://developer.apple.com/documentation/bundleresources/privacy_manifest_files
 
-  Whetzy collects:
-    - User ID (our own generated ID, not from a third-party SDK)
-    - Email address (for login and transactional email)
-    - Quiz responses (for adaptive learning engine)
-    - Crash data via Sentry (NSPrivacyCollectedDataTypeCrashData)
+  Lives in the Xcode target (App/App, Resources phase) since ADR-77 (2026-10-26);
+  it used to be only a draft in docs/store/ios/. Guard: billing.appNativa.test.tsx.
 
-  No tracking. No advertising. No third-party analytics SDKs in the iOS bundle.
-  No use of required-reason APIs beyond file timestamps (NSFileSystemFreeSize).
+  What the app sends to our server (and must match the App Store Connect labels
+  and /privacy): email, the name the learner picks, our own user ID, quiz answers
+  and progress, and what the learner writes to the tutor or puts in a report.
+  No crash SDK in the app (Sentry runs on the server only), no tracking, no ads,
+  no third-party analytics SDKs.
+
+  Required-reason APIs: our own code (AppDelegate, SceneDelegate) calls none.
+  The two entries below are kept for Capacitor and its plugins; if an upload
+  warns ITMS-91053 about a missing reason, add it here.
 -->
 <plist version="1.0">
 <dict>
@@ -65,12 +69,25 @@
         <string>NSPrivacyCollectedDataTypePurposeAppFunctionality</string>
       </array>
     </dict>
-    <!-- Crash data: Sentry error reports -->
+    <!-- Name: username and display name, shown in leagues and duels -->
     <dict>
       <key>NSPrivacyCollectedDataType</key>
-      <string>NSPrivacyCollectedDataTypeCrashData</string>
+      <string>NSPrivacyCollectedDataTypeName</string>
       <key>NSPrivacyCollectedDataTypeLinked</key>
+      <true/>
+      <key>NSPrivacyCollectedDataTypeTracking</key>
       <false/>
+      <key>NSPrivacyCollectedDataTypePurposes</key>
+      <array>
+        <string>NSPrivacyCollectedDataTypePurposeAppFunctionality</string>
+      </array>
+    </dict>
+    <!-- Other user content: messages to the AI tutor and reports about other learners -->
+    <dict>
+      <key>NSPrivacyCollectedDataType</key>
+      <string>NSPrivacyCollectedDataTypeOtherUserContent</string>
+      <key>NSPrivacyCollectedDataTypeLinked</key>
+      <true/>
       <key>NSPrivacyCollectedDataTypeTracking</key>
       <false/>
       <key>NSPrivacyCollectedDataTypePurposes</key>
@@ -83,7 +100,7 @@
   <!-- Required reason APIs used by our code or SDKs -->
   <key>NSPrivacyAccessedAPITypes</key>
   <array>
-    <!-- File timestamp API — used by Capacitor filesystem plugin -->
+    <!-- File timestamp API: kept for Capacitor (see header) -->
     <dict>
       <key>NSPrivacyAccessedAPIType</key>
       <string>NSPrivacyAccessedAPICategoryFileTimestamp</string>
@@ -92,7 +109,7 @@
         <string>C617.1</string>
       </array>
     </dict>
-    <!-- User defaults — used by Capacitor preferences plugin -->
+    <!-- User defaults: kept for Capacitor (see header) -->
     <dict>
       <key>NSPrivacyAccessedAPIType</key>
       <string>NSPrivacyAccessedAPICategoryUserDefaults</string>
