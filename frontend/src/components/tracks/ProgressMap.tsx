@@ -5,6 +5,7 @@ import { bandForSkill } from '../../lib/evidenceBand';
 import { canPractice } from '../../lib/nextStep';
 import { BandChip } from '../common/BandChip';
 import { Button } from '../common/Button';
+import { EvidenceMarks } from '../common/EvidenceMarks';
 import { SkillNode } from './SkillNode';
 import styles from './ProgressMap.module.css';
 
@@ -132,6 +133,8 @@ function SkillDetail({ skill: s, name, due, onLesson, onPractice, onReview }: {
         {s.attempts > 0 && <BandChip band={bandForSkill(s)} />}
       </p>
       <p className={styles.evidence}>
+        {/* ADR-80: la marca de evidencia, la misma pieza que en Hoy y Preparación. */}
+        {s.attempts > 0 && <EvidenceMarks attempts={s.attempts} correct={s.correct_count} band={bandForSkill(s)} />}
         {s.attempts > 0
           ? t('bands.evidence', { answers: s.attempts, correct: s.correct_count })
           : t('producto:path.noAnswers')}

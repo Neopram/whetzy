@@ -5,6 +5,18 @@ Versioning: [Semantic Versioning](https://semver.org/)
 
 ---
 
+## [Unreleased] — 2026-10-26 (marcas de evidencia en el resumen y en Rutas; ADR-80, oleada 2a)
+
+**ES**
+
+- Al terminar una sesión, cada habilidad practicada enseña su marca de evidencia y las celdas que acabas de ganar entran animadas.
+- En Rutas, el detalle de cada habilidad y la lista del currículo llevan la misma marca junto a su estado.
+
+**EN**
+
+- When a session ends, every skill you practised shows its evidence mark, and the cells you just earned animate in.
+- In Paths, each skill's detail and the curriculum list carry the same mark next to its state.
+
 ## [Unreleased] — 2026-10-26 (marcas de evidencia en Hoy y Preparación; ADR-80, oleada 1)
 
 **ES**

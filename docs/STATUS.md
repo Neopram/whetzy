@@ -3137,3 +3137,18 @@ Rama `claude/youthful-allen-i8k7zb-auditoria-tracks`, desde `origin/master` (no 
   Whetzy *no* emite la certificación oficial. La guarda acepta ahora solo esa negación con su verbo, y un test nuevo
   comprueba que «certificación oficial Whetzy» sigue en rojo (mutación vista en rojo y restaurada). Los textos legales no
   se tocan (ADR-55). El e2e del nivel 2 se cortó por el `timeout` de 3.500 s (102 pasados hasta ahí, ningún fallo).
+
+## 2026-10-26 (noche, 5) — Sistema Evidencia, oleada 2a (49.2)
+
+- #342 fusionado por el dueño (`9f5f397c`); `check-deployed.mjs` PASS sirviendo `9f5f397c`. 49.1 queda DOING hasta el
+  verificador §7 (corregido: la marqué DONE antes de tiempo y la devolví).
+- Resumen del quiz: cada skill de «Habilidades de esta sesión» lleva su marca; las celdas nuevas son la diferencia de
+  intentos entre el «antes» y el «después» que la pantalla ya leía de `/progress/skills`. Rutas: marca en el detalle de
+  skill del camino y en la fila de «Currículo», junto a la banda.
+- Corrección de ADR-80 §F: `EvidenceScreen` es la página del motor, no una lista de skills; y el calendario de racha de
+  Yo necesita un endpoint de actividad por día que no existe. Catálogo (C) y Yo pasan a 49.4.
+- Guardas: tests nuevos en `progressMap.skills` y `aprender46`; `quizScreen.v2` ampliado (su selector de bandas ya no
+  cuenta la marca). Mutaciones M1 (sin celdas nuevas), M2 (fila sin marca) y M3 (aciertos como fallos) en rojo y
+  restauradas con `cp`. Vitest 1671/1671; `tsc` y `oxlint` a 0; visual: cambian las 8 de `quiz-resumen`, 64/64 sin `-u`.
+- E2E de quiz, resumen, reacción, progreso, ruta activa, aprender, axe, toques, scroll y lección: 81/81. Antes, una
+  pasada con Postgres caído (21 rojos, `ConnectionRefusedError`) y otra con el log pisado por la primera: no cuentan.

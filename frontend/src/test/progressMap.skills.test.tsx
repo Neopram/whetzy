@@ -45,6 +45,18 @@ function renderMap(over: Partial<React.ComponentProps<typeof ProgressMap>> = {})
 beforeEach(async () => { await i18n.changeLanguage('es'); });
 afterEach(cleanup);
 
+describe('ProgressMap: marca de evidencia en el detalle (ADR-80, oleada 2)', () => {
+  it('la skill con respuestas lleva su marca; la que no tiene ninguna, no', () => {
+    renderMap();
+    fireEvent.click(screen.getByRole('button', { name: /^Skill b ·/ }));
+    const detail = screen.getByTestId('path-detail');
+    const marks = within(detail).getByRole('img', { name: '4 respuestas · 2 aciertos · 3 más y recibe banda' });
+    expect([...marks.querySelectorAll('i')].map((c) => (c as HTMLElement).dataset.cell)).toEqual(['ok', 'ok', 'ko', 'ko', 'empty', 'empty', 'empty']);
+    fireEvent.click(screen.getByRole('button', { name: /^Skill c ·/ }));
+    expect(within(screen.getByTestId('path-detail')).queryByTestId('evidence-marks')).toBeNull();
+  });
+});
+
 describe('ProgressMap por skill (47.4)', () => {
   it('un tramo por módulo, con un nodo por skill', () => {
     renderMap();
