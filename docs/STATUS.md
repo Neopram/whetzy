@@ -3021,3 +3021,17 @@ Rama `claude/youthful-allen-i8k7zb-auditoria-tracks`, desde `origin/master` (no 
   `comodin`, `informe` y `ajustes` generados en Canva (tres desde una hoja de 200 px: la cuota de Canva se agotó).
 - Nivel 2 VERDE en `653afba` (e2e 240, visual 64/64) y CI de GitHub en verde: 47.8 DONE, serie 47 10/10.
 - Siguiente: lo decide el dueño al fusionar #330.
+
+## 2026-10-26 — Hoy por dominios fusionado; Hoy «una sola acción» (ADR-74)
+
+- #334 (Hoy por dominios, quiz acotado por módulo o dominio, migración `20261026_quiz_scope`) fusionado por el
+  dueño; `check-deployed.mjs` PASS en producción tras el despliegue.
+- El dueño vio Hoy sobrecargado y pidió una sola acción. ADR-74: «Hoy toca» (repaso → palanca → lección →
+  práctica, `lib/todayAction.ts`), «Tu estado» en una línea con el detalle plegado, tira de racha y misiones;
+  fuera «Otras rutas», «Herramientas» y «Repaso pendiente»; hitos y comodines a Cartera; Proyectos solo por Rutas.
+- Un parpadeo cazado al escribir los tests: `useApi` pinta un render con `loading: false` y los datos de antes al
+  cambiar de dependencias; «Hoy toca» se decidía con la preparación de antes. La decisión exige ahora que cada
+  respuesta sea de la ruta que toca (test que registra cada `data-kind` pintado; la mutación lo pone en rojo).
+- Serie 47 (11/11) retirada de §2 a `LEDGER_HISTORY` §B por la guarda de tamaño; serie 48 abierta (48.1 Hoy,
+  48.2 tipografía, 48.3 ADR de Proyectos).
+

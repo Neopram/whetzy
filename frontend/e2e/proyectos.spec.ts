@@ -1,7 +1,7 @@
 import { execFileSync } from 'node:child_process';
 import path from 'node:path';
 import { test, expect, type Page } from '@playwright/test';
-import { registerUser, uniqueUsername } from './helpers';
+import { registerUser, uniqueUsername, openTrackProjects } from './helpers';
 
 /**
  * 43.6 (ADR-65 D8), contra el backend real: el progreso de un proyecto vive en
@@ -42,7 +42,7 @@ async function submit(page: Page, n: number, code: string, passed: boolean) {
 }
 
 async function openProject(page: Page) {
-  await page.getByRole('button', { name: /Proyectos/ }).first().click();
+  await openTrackProjects(page);
   await page.getByText('Mascotas (E2E)').click();
 }
 

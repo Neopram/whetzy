@@ -1,11 +1,11 @@
 /**
  * 47.3 (ADR-72): Hoy en el lenguaje «estilo Duo». La banda trae su barra de
  * recuentos (sin porcentajes, ADR-60); un módulo o dominio que subió de banda
- * desde la última visita suena una vez (`unlock`; por skill hasta el 2026-10-26); las misiones salen por `MissionList`
- * y la racha enseña sus hitos.
+ * desde la última visita suena una vez (`unlock`; por skill hasta el 2026-10-26); las misiones salen por `MissionList`.
+ * Los hitos de racha y la tienda de comodines se fueron a Cartera (ADR-74).
  */
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { cleanup, render, screen, waitFor } from '@testing-library/react';
+import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import i18n from '../i18n';
 import { HomeScreen } from '../pages/HomeScreen';
 import { useAppStore } from '../stores/useAppStore';
@@ -65,6 +65,8 @@ describe('Hoy — estilo Duo (47.3)', () => {
       skill({ skill_id: 'b', attempts: 2, correct_count: 1, p_known: 0.4 }),
     ]);
     render(<HomeScreen />);
+    // La barra va en el detalle plegado de «Tu estado» (ADR-74).
+    fireEvent.click(await screen.findByRole('button', { name: 'Ver detalle' }));
     const bar = await screen.findByRole('img', { name: /Fuerte 1 · .* · .*1/ });
     expect(bar).toBeInTheDocument();
     expect(document.body.textContent).not.toMatch(/\d ?%/);
@@ -73,6 +75,7 @@ describe('Hoy — estilo Duo (47.3)', () => {
   it('sin skills practicadas no hay barra', async () => {
     render(<HomeScreen />);
     await screen.findByTestId('home-band');
+    fireEvent.click(screen.getByRole('button', { name: 'Ver detalle' }));
     expect(screen.queryByRole('img', { name: /Fuerte/ })).toBeNull();
   });
 
@@ -101,9 +104,12 @@ describe('Hoy — estilo Duo (47.3)', () => {
     expect(emit.mock.calls.some(([e]) => e.type === 'unlock')).toBe(false);
   });
 
-  it('la tarjeta de racha enseña sus hitos con la cifra del backend', async () => {
+  it('los hitos de racha y la compra de comodines ya no están en Hoy (ADR-74: van en Cartera)', async () => {
     render(<HomeScreen />);
-    expect(await screen.findByTestId('streak-milestone-7')).toHaveTextContent('Te faltan 2 días');
-    expect(screen.getByTestId('streak-milestone-30')).toHaveTextContent('+300 créditos al mes');
+    await screen.findByTestId('home-band');
+    expect(screen.getByText(/Tu racha: 5 días/)).toBeInTheDocument();
+    expect(screen.queryByTestId('streak-milestone-7')).toBeNull();
+    expect(prices).not.toHaveBeenCalled();
+    expect(streakFreeze).not.toHaveBeenCalled();
   });
 });

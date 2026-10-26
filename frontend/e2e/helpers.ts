@@ -50,6 +50,22 @@ export async function registerUser(page: Page, opts: { username: string; display
 }
 
 /**
+ * ADR-74 (2026-10-26): Proyectos ya no se abre desde Hoy («Herramientas» salió);
+ * se entra por el detalle de la ruta (ADR-65 D8), que solo enseña la tarjeta si
+ * la ruta tiene proyectos. El proyecto sembrado para e2e es de track01.
+ */
+export async function openTrackProjects(page: Page, trackId = 'track01') {
+  await page.evaluate((id) => {
+    const w = window as unknown as {
+      __whetzyStore: { getState: () => { openTrack: (t: string) => void }; setState: (s: object) => void };
+    };
+    w.__whetzyStore.setState({ tracksBrowse: false });
+    w.__whetzyStore.getState().openTrack(id);
+  }, trackId);
+  await page.getByTestId('track-projects').click();
+}
+
+/**
  * Clears the first-run onboarding gate for whoever just signed in on this page.
  *
  * The gate is a `whetzy_onboarded_<uid>` key in localStorage, so it is per

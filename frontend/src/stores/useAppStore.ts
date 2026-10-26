@@ -151,7 +151,7 @@ interface AppState {
   browseTracks: () => void;
   tracksBrowse: boolean;
   /** 43.6 (ADR-65 D8): Proyectos abierto desde el detalle de una ruta enseña
-   *  solo los de esa ruta; desde Hoy, todos (null). */
+   *  solo los de esa ruta; sin ruta (null), todos. Hoy ya no lo abre (ADR-74). */
   projectsTrackId: string | null;
   openProjects: (trackId: string | null) => void;
   /** 43.7 (ADR-65 D9): ejemplo con el que se abre el playground desde una

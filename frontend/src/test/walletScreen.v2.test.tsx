@@ -9,17 +9,19 @@ import { cleanup, render, screen } from '@testing-library/react';
 import i18n from '../i18n';
 import WalletScreen from '../pages/WalletScreen';
 import { economy } from '../services/api';
+import { useAppStore } from '../stores/useAppStore';
 
 vi.mock('../services/api', async (importOriginal) => {
   const actual = await importOriginal<typeof import('../services/api')>();
   return {
     ...actual,
-    economy: { ...actual.economy, balance: vi.fn(), prices: vi.fn(), referralCode: vi.fn() },
+    economy: { ...actual.economy, balance: vi.fn(), prices: vi.fn(), referralCode: vi.fn(), streakFreeze: vi.fn() },
   };
 });
 
 beforeEach(async () => {
   await i18n.changeLanguage('es');
+  (economy.streakFreeze as unknown as ReturnType<typeof vi.fn>).mockReturnValue(new Promise(() => {}));
   (economy.balance as unknown as ReturnType<typeof vi.fn>).mockResolvedValue({ balance: 0, currency: 'credits', expires_in_days: 90 });
   (economy.referralCode as unknown as ReturnType<typeof vi.fn>).mockResolvedValue({ code: 'PM4HE2EG', share_url: 'https://whetzy.com/r/PM4HE2EG' });
   (economy.prices as unknown as ReturnType<typeof vi.fn>).mockResolvedValue({
@@ -88,5 +90,23 @@ describe('WalletScreen v2', () => {
     render(<WalletScreen />);
     expect(await screen.findByText('Invitar amigos')).toBeInTheDocument();
     expect(screen.getByText('PM4HE2EG')).toBeInTheDocument();
+  });
+
+  it('la racha vive aquí (ADR-74): sus hitos con la cifra del backend y la compra de comodines', async () => {
+    useAppStore.setState((st) => ({ user: { ...st.user, currentStreak: 5, streakFreezeAvailable: 1 } }));
+    (economy.prices as unknown as ReturnType<typeof vi.fn>).mockResolvedValue({
+      credit_value_usd: 0.01,
+      grifos: [{ event: 'streak_7', credits: 70, cap: 'per_week' }, { event: 'streak_30', credits: 300, cap: 'per_month' }],
+      sumideros: [{ item: 'freeze_streak_1day', cost: 150 }],
+    });
+    (economy.streakFreeze as unknown as ReturnType<typeof vi.fn>).mockResolvedValue({
+      held: 1, max_held: 2, price: 150, balance: 0, can_buy: false, blocked_by: 'insufficient_credits', max_per_week: 2,
+    });
+    render(<WalletScreen />);
+    expect(await screen.findByText('Tu racha: 5 días')).toBeInTheDocument();
+    expect(await screen.findByTestId('streak-milestone-7')).toHaveTextContent('Te faltan 2 días');
+    expect(screen.getByTestId('streak-milestone-30')).toHaveTextContent('+300 créditos al mes');
+    expect(await screen.findByRole('button', { name: /Comprar un comodín/ })).toBeDisabled();
+    expect(screen.getByText(/perder la racha no borra lo que ya dominas/)).toBeInTheDocument();
   });
 });

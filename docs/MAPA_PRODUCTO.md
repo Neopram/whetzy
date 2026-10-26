@@ -55,7 +55,7 @@ Mientras la cuenta no tenga el correo verificado, todas las pantallas con sesió
 
 | `Screen` | Pantalla | Se llega desde | Subvistas | Especificación |
 |---|---|---|---|---|
-| `home` | `HomeScreen` | pestaña Hoy | «Tu ruta» con «Cambiar» (43.4: preparación, siguiente paso, repaso FSRS y resumen por dominio o módulo solo de la ruta activa; sustituye a «Tu territorio» el 2026-10-26), racha, otras rutas en curso, misiones, herramientas | E2: `design/v2/brief-msg1.md` |
+| `home` | `HomeScreen` | pestaña Hoy | «Tu ruta» con «Cambiar»; «Hoy toca»: una sola acción (repaso vencido → palanca de la certificación → siguiente lección → práctica, `lib/todayAction.ts`); «Tu estado» en una línea con el detalle plegado (recuentos, barra y resumen por dominio o módulo); tira de racha y misiones. Todo de la ruta activa (43.4). ADR-74, 2026-10-26 | E2: `design/v2/brief-msg1.md` |
 | `tracks` | `TracksScreen` | pestaña Rutas, filas de «Tus rutas» | catálogo (filtros Todas / Aprender / Certificaciones) y detalle (vistas Camino por skill —la de entrada desde 47.4— / Currículo / Glosario; en cada módulo disponible, la prueba para saltarlo si el backend puede montarla, O1.4) | E2: `design/v2/brief-msg2.md` §A–B |
 | `lesson` | `LessonScreen` | «Aprender», una habilidad en Rutas | pasos de texto + paso de ejemplo | E2: `design/v2/brief-msg2.md` §C |
 | `practice` | `PracticeScreen` | pestaña Practicar (47.5) | práctica adaptativa, repaso, simulacro (solo ruta de certificación), duelo | E0: `docs/PLAN_UI_AVANZADA.md` §8 |
@@ -72,7 +72,7 @@ Mientras la cuenta no tenga el correo verificado, todas las pantallas con sesió
 | `instructor` | `InstructorScreen` | Yo → Instructor (solo con `can_create_courses`; la venta sigue cerrada con `INSTRUCTOR_MARKETPLACE_ENABLED=False`) | panel del instructor | E1: `docs/MARKETPLACE.md` §4 |
 | `marketplace` | `MarketplaceScreen` | Yo → Marketplace; deslizar a la izquierda en móvil | catálogo con filtros Todos / Aprender / Certificación | E1: `docs/MARKETPLACE.md` |
 | `playground` | `PlaygroundScreen` | «Probar este código» en la lección; libre, desde Rutas (43.7: ya no sale de Hoy) | editor Python / SQL / JS | E0: CHANGELOG (serie 19) |
-| `projects` | `ProjectScreen` | Hoy → Herramientas | proyecto multi-paso, pasa / falla | E0: CHANGELOG |
+| `projects` | `ProjectScreen` | Rutas → detalle de la ruta → «Proyectos de esta ruta», solo si la ruta tiene proyectos (ADR-65 D8; Hoy ya no lo abre, ADR-74; 0 en `content/`) | proyecto multi-paso, pasa / falla | E0: CHANGELOG |
 | `admin` | `AdminScreen` | Yo → Admin (solo owner) | las 9 pestañas de `/admin`: buscar usuarios, su ficha y las acciones de soporte con motivo (44.3) | E2: `docs/design/admin-spec.md` |
 
 Total: las **filas de la tabla §1** (agrupadas; contadas el 2026-10-23, `App()` resuelve 21 rutas exactas, los

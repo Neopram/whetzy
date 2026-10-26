@@ -1,9 +1,11 @@
 /**
  * 46.3c (docs/PLAN_UI_AVANZADA.md §2, ola 1): «Tu mayor palanca», que hasta
- * ahora solo salía en Preparación, sube a la primera tarjeta de Hoy cuando la
- * ruta activa es una certificación. Es el mismo cálculo que Preparación
- * (peso × lo que le falta al dominio), no uno nuevo. En una ruta que no es de
- * certificación no hay dominios de examen y no se pide la preparación.
+ * entonces solo salía en Preparación, sube a lo primero de Hoy cuando hay una
+ * certificación. Es el mismo cálculo que Preparación (peso × lo que le falta al
+ * dominio), no uno nuevo. Desde ADR-74 (2026-10-26) no es una tarjeta aparte:
+ * es la acción de «Hoy toca» cuando no hay repasos vencidos, y practica solo
+ * ese dominio. En una ruta que no es de certificación no hay dominios de examen
+ * y no se pide la preparación.
  */
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { cleanup, render, screen, within } from '@testing-library/react';
@@ -44,6 +46,9 @@ const dom = (id: string, name: string, weight: number, mean: number | null, read
     skills_assessed: 1, skills_total: 3, answers: 0, correct: 0,
   }) as unknown as DomainReadiness;
 
+const curriculumOf = (trackId: string) => ({ track_id: trackId, modules: [] });
+const today = () => screen.findByTestId('home-today');
+
 const track = (id: string, isCert: boolean) =>
   ({ id, name_es: id, name_en: id, is_certification: isCert, icon: 'x', color: '#000', order: 1 });
 
@@ -73,61 +78,62 @@ beforeEach(async () => {
 });
 afterEach(() => cleanup());
 
-describe('Hoy — «Tu mayor palanca» arriba (46.3c)', () => {
-  it('con una certificación activa, la palanca es la primera tarjeta y es la misma que en Preparación', async () => {
+describe('Hoy — «Tu mayor palanca» arriba (46.3c, dentro de «Hoy toca» desde ADR-74)', () => {
+  it('con una certificación activa, la palanca es la acción de Hoy y es la misma que en Preparación', async () => {
     render(<HomeScreen />);
-    const lever = await screen.findByRole('region', { name: 'Tu mayor palanca' });
-    expect(within(lever).getByText(/Medio a cero: vale el 20 % del examen/)).toBeInTheDocument();
-    expect(within(lever).getByRole('button', { name: 'Practicar esta certificación' })).toBeInTheDocument();
-    // Antes que el estado y que «Siguiente paso»: es lo primero tras el saludo.
+    const block = await today();
+    expect(block).toHaveAttribute('data-kind', 'lever');
+    expect(within(block).getByText(/Medio a cero: vale el 20 % del examen/)).toBeInTheDocument();
+    expect(within(block).getByRole('button', { name: 'Practicar Medio a cero' })).toBeInTheDocument();
+    // Antes que el estado: es lo primero tras el saludo.
     const band = await screen.findByTestId('home-band');
-    expect(lever.compareDocumentPosition(band) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(block.compareDocumentPosition(band) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
     expect(readiness).toHaveBeenCalledWith('track_cert');
   });
 
-  it('practicar desde Hoy arranca el estudio de esa certificación', async () => {
+  it('practicar desde Hoy arranca el estudio de ese dominio de la certificación', async () => {
     const startQuiz = vi.fn();
     useAppStore.setState({ startQuiz } as never);
     render(<HomeScreen />);
-    const lever = await screen.findByRole('region', { name: 'Tu mayor palanca' });
-    within(lever).getByRole('button', { name: 'Practicar esta certificación' }).click();
-    expect(startQuiz).toHaveBeenCalledWith('study', 10, { trackId: 'track_cert' });
+    const block = await today();
+    within(block).getByRole('button', { name: 'Practicar Medio a cero' }).click();
+    expect(startQuiz).toHaveBeenCalledWith('study', 10, { trackId: 'track_cert', domainId: 'd2' });
   });
 
   it('con la ruta de aprendizaje activa, sale la palanca de la certificación elegida en el onboarding', async () => {
     const startQuiz = vi.fn();
+    curriculum.mockResolvedValue(curriculumOf('track_py'));
     useAppStore.setState((s) => ({
       activeTrackId: 'track_py', startQuiz, user: { ...s.user, targetCertificationId: 'track_cert' },
     }) as never);
     render(<HomeScreen />);
-    const lever = await screen.findByRole('region', { name: 'Tu mayor palanca' });
-    // La certificación no es la ruta activa: la tarjeta dice cuál es.
-    expect(within(lever).getByText(/· track_cert/)).toBeInTheDocument();
-    within(lever).getByRole('button', { name: 'Practicar esta certificación' }).click();
+    const block = await today();
+    expect(block).toHaveAttribute('data-kind', 'lever');
+    // La certificación no es la ruta activa: la acción dice cuál es.
+    expect(within(block).getByTestId('home-next')).toHaveTextContent('Medio a cero · track_cert');
+    within(block).getByRole('button', { name: 'Practicar Medio a cero' }).click();
     expect(readiness).toHaveBeenCalledWith('track_cert');
-    expect(startQuiz).toHaveBeenCalledWith('study', 10, { trackId: 'track_cert' });
+    expect(startQuiz).toHaveBeenCalledWith('study', 10, { trackId: 'track_cert', domainId: 'd2' });
   });
 
   it('en una ruta que no es de certificación y sin certificación elegida no se pide la preparación ni hay palanca', async () => {
+    curriculum.mockResolvedValue(curriculumOf('track_py'));
     useAppStore.setState((s) => ({ activeTrackId: 'track_py', user: { ...s.user, targetCertificationId: null } }));
     render(<HomeScreen />);
-    await screen.findByTestId('home-band');
-    await vi.waitFor(() => expect(tracks).toHaveBeenCalled());
-    await new Promise((r) => setTimeout(r, 0));
+    const block = await today();
+    expect(block).toHaveAttribute('data-kind', 'study');
     expect(readiness).not.toHaveBeenCalled();
     expect(screen.queryByRole('region', { name: 'Tu mayor palanca' })).toBeNull();
   });
 
-  it('sin ninguna respuesta en la certificación no hay palanca: lo primero sigue siendo la lección', async () => {
+  it('sin ninguna respuesta en la certificación no hay palanca: lo primero sigue siendo la lección (o practicar)', async () => {
     readiness.mockResolvedValue({
       track_id: 'track_cert', domains: [dom('d1', 'A', 60, null), dom('d2', 'B', 40, null)],
       ready_for_simulacro: false,
     } as unknown as CertificationReadiness);
     render(<HomeScreen />);
-    await screen.findByTestId('home-band');
-    await vi.waitFor(() => expect(readiness).toHaveBeenCalled());
-    await new Promise((r) => setTimeout(r, 0));
-    expect(screen.queryByRole('region', { name: 'Tu mayor palanca' })).toBeNull();
+    const block = await today();
+    expect(block).not.toHaveAttribute('data-kind', 'lever');
   });
 
   it('con todos los dominios listos no hay palanca que enseñar', async () => {
@@ -136,8 +142,7 @@ describe('Hoy — «Tu mayor palanca» arriba (46.3c)', () => {
       ready_for_simulacro: true,
     } as unknown as CertificationReadiness);
     render(<HomeScreen />);
-    await screen.findByTestId('home-band');
-    await vi.waitFor(() => expect(readiness).toHaveBeenCalled());
-    expect(screen.queryByRole('region', { name: 'Tu mayor palanca' })).toBeNull();
+    const block = await today();
+    expect(block).not.toHaveAttribute('data-kind', 'lever');
   });
 });

@@ -1,7 +1,9 @@
 /**
  * 34.12: `t('home.days')` se llamaba sin `{ count }`, así que i18next nunca
  * elegía la forma singular — «Tu racha: 1 días» en vez de «Tu racha: 1 día».
- * `home.decayInDays` tenía el mismo hueco (`{{count}} días` para 1 día).
+ * `home.decayInDays` tenía el mismo hueco (`{{count}} días` para 1 día); salió
+ * de Hoy con la lista de lo que se olvida (ADR-74), y su lugar lo ocupa
+ * `home.todayReviewTitle` («1 repaso vencido»), que tiene que pluralizar igual.
  */
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { cleanup, render, screen } from '@testing-library/react';
@@ -60,7 +62,7 @@ describe('HomeScreen — pluralización de la racha (34.12)', () => {
   });
 });
 
-describe('i18n — home.days y home.decayInDays pluralizan en los dos idiomas (34.12)', () => {
+describe('i18n — home.days y home.todayReviewTitle pluralizan en los dos idiomas (34.12, ADR-74)', () => {
   it('home.days: singular/plural correctos en ES y EN', async () => {
     await i18n.changeLanguage('es');
     expect(i18n.t('home.days', { count: 1 })).toBe('día');
@@ -70,12 +72,12 @@ describe('i18n — home.days y home.decayInDays pluralizan en los dos idiomas (3
     expect(i18n.t('home.days', { count: 2 })).toBe('days');
   });
 
-  it('home.decayInDays: singular/plural correctos en ES y EN', async () => {
+  it('home.todayReviewTitle: singular/plural correctos en ES y EN', async () => {
     await i18n.changeLanguage('es');
-    expect(i18n.t('home.decayInDays', { count: 1 })).toBe('en 1 día');
-    expect(i18n.t('home.decayInDays', { count: 3 })).toBe('en 3 días');
+    expect(i18n.t('home.todayReviewTitle', { count: 1 })).toBe('1 repaso vencido');
+    expect(i18n.t('home.todayReviewTitle', { count: 3 })).toBe('3 repasos vencidos');
     await i18n.changeLanguage('en');
-    expect(i18n.t('home.decayInDays', { count: 1 })).toBe('in 1 day');
-    expect(i18n.t('home.decayInDays', { count: 3 })).toBe('in 3 days');
+    expect(i18n.t('home.todayReviewTitle', { count: 1 })).toBe('1 review due');
+    expect(i18n.t('home.todayReviewTitle', { count: 3 })).toBe('3 reviews due');
   });
 });

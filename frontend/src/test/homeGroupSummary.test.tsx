@@ -3,7 +3,8 @@
  * dominio en tarjetas iguales: no distinguía bandas, no decía cuánto quedaba y
  * repetía Rutas. En su lugar, un resumen a la altura a la que el alumno decide:
  * los dominios del examen (certificación) o los módulos (aprendizaje), cada uno
- * con su banda en palabras (ADR-60), su evidencia y una sola acción.
+ * con su banda en palabras (ADR-60), su evidencia y una sola acción. Desde
+ * ADR-74 van en el detalle plegado de «Tu estado»: se despliega antes de mirar.
  */
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
@@ -54,6 +55,7 @@ const mod = (over: Partial<CurriculumModule>): CurriculumModule => ({
 
 const startQuiz = vi.fn();
 const startLesson = vi.fn();
+const openDetail = async (name = 'Ver detalle') => fireEvent.click(await screen.findByRole('button', { name }));
 
 beforeEach(async () => {
   vi.clearAllMocks();
@@ -84,6 +86,7 @@ describe('Hoy — por dominio (certificación activa)', () => {
 
   it('una fila por dominio, ordenada por peso, con banda, evidencia y peso; sin «Tu territorio»', async () => {
     render(<HomeScreen />);
+    await openDetail();
     const section = await screen.findByRole('region', { name: 'Por dominio' });
     const rows = within(section).getAllByRole('listitem');
     expect(rows.map((r) => within(r).getByTestId('group-name').textContent)).toEqual(['Tecnología', 'Facturación']);
@@ -98,6 +101,7 @@ describe('Hoy — por dominio (certificación activa)', () => {
 
   it('«Practicar» acota el quiz a ese dominio', async () => {
     render(<HomeScreen />);
+    await openDetail();
     const section = await screen.findByRole('region', { name: 'Por dominio' });
     const heavy = within(section).getAllByRole('listitem')[0];
     fireEvent.click(within(heavy).getByRole('button', { name: 'Practicar' }));
@@ -108,6 +112,7 @@ describe('Hoy — por dominio (certificación activa)', () => {
     const userId = useAppStore.getState().user.id;
     localStorage.setItem(`whetzy_fx_bands_${userId}`, JSON.stringify({ 'd-light': 'insufficient' }));
     render(<HomeScreen />);
+    await openDetail();
     let section = await screen.findByRole('region', { name: 'Por dominio' });
     let light = within(section).getAllByRole('listitem')[1];
     // La foto se compara en un efecto tras pintar las filas: se espera a él.
@@ -118,6 +123,7 @@ describe('Hoy — por dominio (certificación activa)', () => {
     localStorage.setItem(`whetzy_fx_bands_${userId}`, JSON.stringify({ 'd-light': 'insufficient' }));
     useAppStore.setState({ fxLevel: 0 });
     render(<HomeScreen />);
+    await openDetail();
     section = await screen.findByRole('region', { name: 'Por dominio' });
     light = within(section).getAllByRole('listitem')[1];
     await waitFor(() => expect(light).toHaveAttribute('data-band-up', 'true'));
@@ -128,6 +134,7 @@ describe('Hoy — por dominio (certificación activa)', () => {
     await i18n.changeLanguage('en');
     useAppStore.setState((s) => ({ user: { ...s.user, language: 'en' } }));
     render(<HomeScreen />);
+    await openDetail('Show detail');
     const section = await screen.findByRole('region', { name: 'By domain' });
     expect(within(section).getAllByRole('listitem')[0]).toHaveTextContent('Technology');
     expect(within(section).getAllByRole('button', { name: 'Practise' })).toHaveLength(2);
@@ -153,6 +160,7 @@ describe('Hoy — por módulo (ruta de aprendizaje activa)', () => {
 
   it('una fila por módulo en su orden; el bloqueado dice su requisito y no tiene botón', async () => {
     render(<HomeScreen />);
+    await openDetail();
     const section = await screen.findByRole('region', { name: 'Por módulo' });
     const rows = within(section).getAllByRole('listitem');
     expect(rows.map((r) => within(r).getByTestId('group-name').textContent)).toEqual(['Variables', 'Bucles', 'Funciones']);
@@ -165,6 +173,7 @@ describe('Hoy — por módulo (ruta de aprendizaje activa)', () => {
 
   it('«Practicar» acota al módulo; sin ninguna lección vista, «Empezar por la lección» abre la primera', async () => {
     render(<HomeScreen />);
+    await openDetail();
     const section = await screen.findByRole('region', { name: 'Por módulo' });
     const rows = within(section).getAllByRole('listitem');
     fireEvent.click(within(rows[0]).getByRole('button', { name: 'Practicar' }));

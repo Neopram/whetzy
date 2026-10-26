@@ -19,12 +19,16 @@ import { DUR } from '../lib/motion';
 import { Button } from '../components/common/Button';
 import { useStillMotion } from '../lib/useStillMotion';
 import { GameIcon, type GameIconName } from '../components/common/AppIcon';
+import { StreakMilestones } from '../components/home/StreakMilestones';
+import { StreakFreezeShop } from '../components/home/StreakFreezeShop';
+import { useAppStore } from '../stores/useAppStore';
 
 /** 47: los gastos con icono propio (el resto, sin icono). */
 const SPEND_ICON: Record<string, GameIconName> = { freeze_streak_1day: 'comodin', mastery_report: 'informe' };
 
 export default function WalletScreen() {
   const { t, i18n } = useTranslation();
+  const user = useAppStore((s) => s.user);
   // Las tiendas (App Store / Google Play) no permiten comprar ni canjear valor
   // fuera de su propio pago: en la app nativa no se enseña el canje (24.6).
   const native = Capacitor.isNativePlatform();
@@ -243,6 +247,19 @@ export default function WalletScreen() {
           {reportError && <p className={styles.muted} role="alert">{t('wallet.reportError')}</p>}
         </section>
       )}
+
+      {/* ADR-74 (2026-10-26): los hitos de racha y la compra de comodines salen
+          de Hoy; aquí están junto a lo que se gana y se gasta con créditos. */}
+      <section className={styles.section} aria-label={t('home.yourStreak')}>
+        <h2 className={styles.sectionTitle}>
+          {t('home.yourStreak')}: {user.currentStreak} {t('home.days', { count: user.currentStreak })}
+        </h2>
+        <p className={styles.muted}>
+          {t('home.freeze', { count: user.streakFreezeAvailable })} {t('home.streakKind')}
+        </p>
+        <StreakMilestones streak={user.currentStreak} />
+        <StreakFreezeShop />
+      </section>
 
       {referral && referralPays && (
         <section className={styles.section}>

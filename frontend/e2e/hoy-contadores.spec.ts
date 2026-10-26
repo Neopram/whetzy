@@ -13,7 +13,7 @@ const json = (route: Route, body: unknown) => route.fulfill({ status: 200, conte
 
 for (const lang of ['es', 'en'] as const) {
   for (const width of [390, 1280]) {
-    test(`misiones, rutas y banda cuentan desde la foto (${lang}, ${width} px)`, async ({ page }) => {
+    test(`misiones y banda cuentan desde la foto (${lang}, ${width} px)`, async ({ page }) => {
       await page.setViewportSize({ width, height: 1000 });
       await registerUser(page, { username: uniqueUsername('e2e_hoy_'), displayName: 'Hoy' });
       const userId = await page.evaluate(() =>
@@ -34,8 +34,8 @@ for (const lang of ['es', 'en'] as const) {
         { skill_id: 'sk010101', name_es: 'Variables', name_en: 'Variables', module_id: 'mod0101', p_known: 0.95, elo_rating: 1500, attempts: 14, correct_count: 13, accuracy: 0.93, mastered: true, fsrs_due: null },
       ]));
       // Hoy por módulos (2026-10-26): la banda que sube es la del módulo, no la de
-      // una skill suelta; la fila sale del currículo de la ruta activa. La activa es
-      // track03: track01 y track02 tienen que seguir en «Otras rutas en curso».
+      // una skill suelta; la fila sale del currículo de la ruta activa (track03).
+      // Las rutas (skills dominadas por ruta) salieron de Hoy con ADR-74.
       await page.route('**/api/v1/progress/curriculum*', (r) => json(r, {
         track_id: 'track03', name_es: 'SQL', name_en: 'SQL', icon: '🗄️', color: '#000', mastery_threshold: 0.7,
         modules: [{
@@ -62,19 +62,19 @@ for (const lang of ['es', 'en'] as const) {
       // con m1 completa: en CI, solo en inglés, `data-from` salía vacío.
       await page.addInitScript(([id, day]) => {
         localStorage.setItem(`whetzy_fx_missions_${id}_${day}`, JSON.stringify({ m1: false, m2: false }));
-        localStorage.setItem(`whetzy_fx_tracks_${id}`, JSON.stringify({ track01: 3, track02: 2 }));
         localStorage.setItem(`whetzy_fx_bands_${id}`, JSON.stringify({ mod0301: 'developing' }));
       }, [userId, today] as const);
       await page.reload();
       await expect(page.getByTestId('missions-count')).toHaveAttribute('data-from', '0');
-      await expect(page.getByTestId('track-mastered-track01')).toHaveAttribute('data-from', '3');
-      await expect(page.getByTestId('track-icon-track01')).toHaveAttribute('data-fx', 'tap');
-      await expect(page.getByTestId('track-mastered-track02')).not.toHaveAttribute('data-from');
+      // La misión recién completada abre la lista sola para que se vea el check.
+      await expect(page.getByTestId('mission-check')).toBeVisible();
+      // Las filas por módulo van en el detalle plegado de «Tu estado» (ADR-74).
+      await page.getByRole('button', { name: lang === 'es' ? 'Ver detalle' : 'Show detail' }).click();
       await expect(page.locator('[data-band-up="true"]')).toHaveAttribute('data-fx', 'pulse');
       await expect(page.locator('[data-band-up="true"]')).toContainText(lang === 'es' ? 'Fuerte' : 'Strong');
       // El recuento dura 600 ms; aquí se captura el final, y el punto de partida
       // lo fija `data-from` arriba.
-      await expect(page.getByTestId('track-mastered-track01')).toContainText('6/32');
+      await expect(page.getByTestId('missions-count')).toContainText('1/2');
       await page.waitForTimeout(800);
       await page.screenshot({ path: `../docs/ui-snapshots/46.12/final-${lang}-${width}.png`, fullPage: true });
 

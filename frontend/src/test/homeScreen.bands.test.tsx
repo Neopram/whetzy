@@ -4,7 +4,7 @@
  * cualitativo con las respuestas y aciertos que lo sostienen.
  */
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { cleanup, render, screen } from '@testing-library/react';
+import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import i18n from '../i18n';
 import { HomeScreen } from '../pages/HomeScreen';
 import { useAppStore } from '../stores/useAppStore';
@@ -67,8 +67,9 @@ describe('Hoy — estados con evidencia, sin % del modelo (ADR-60)', () => {
       skill({ skill_id: 'b', attempts: 2, correct_count: 1, p_known: 0.42 }),
     ]);
     render(<HomeScreen />);
-    await screen.findByText('Python');
     await screen.findAllByText(/respuestas · /);
+    // También con el detalle de «Tu estado» abierto (ADR-74).
+    fireEvent.click(screen.getByRole('button', { name: 'Ver detalle' }));
     expect(document.body.textContent).not.toMatch(/84 ?%|42 ?%/);
   });
 });
@@ -81,6 +82,8 @@ describe('Hoy — pasada del 2026-10-15 (PR 1b)', () => {
     render(<HomeScreen />);
     expect(await screen.findByTestId('home-band')).toHaveTextContent('Evidencia insuficiente');
     expect(screen.getByText(/40 respuestas · 8 aciertos/)).toBeInTheDocument();
+    // El porqué va en el detalle plegado de «Tu estado» (ADR-74).
+    fireEvent.click(screen.getByRole('button', { name: 'Ver detalle' }));
     expect(screen.getByText(/Ninguna habilidad tiene aún 7 respuestas/)).toBeInTheDocument();
     expect(screen.queryByText(/Menos de 7 respuestas/)).toBeNull();
   });
@@ -93,38 +96,22 @@ describe('Hoy — pasada del 2026-10-15 (PR 1b)', () => {
     expect(screen.queryByText(/Elo/)).toBeNull();
   });
 
-  it('sin repasos vencidos pero con skills que se olvidan hoy, no dice «Vuelve mañana»', async () => {
-    decaying.mockResolvedValue([
-      { skill_id: 'a', name_es: 'Bucles', name_en: 'Loops', days_until_due: 0 },
-    ]);
+  it('Hoy ya no pide la lista de skills que se olvidan: el repaso vencido lo decide «Hoy toca» (ADR-74)', async () => {
     skills.mockResolvedValue([]);
     render(<HomeScreen />);
-    expect(await screen.findByText('Nada vencido en tu calendario de repaso.')).toBeInTheDocument();
-    expect(screen.queryByText(/Vuelve mañana/)).toBeNull();
+    await screen.findByTestId('home-band');
+    expect(decaying).not.toHaveBeenCalled();
+    expect(screen.queryByText(/Vuelve mañana|Lo que olvidarás/)).toBeNull();
   });
 
   it('sin misiones de hoy no pinta una tarjeta «0/0»', async () => {
     missions.mockResolvedValue([]);
     skills.mockResolvedValue([]);
     render(<HomeScreen />);
-    await screen.findByText('Python');
+    await screen.findByTestId('home-band');
+    await waitFor(() => expect(missions).toHaveBeenCalled());
+    await new Promise((r) => setTimeout(r, 0));
     expect(screen.queryByText(i18n.t('home.missions'))).toBeNull();
-  });
-
-  it('una ruta sin skills dominadas no lleva barra vacía; Proyectos dice «Paso a paso»', async () => {
-    dashboard.mockResolvedValue({
-      level: 1, total_xp: 0, current_streak: 0, max_streak: 0, streak_freeze_available: 0,
-      last_active: null, reviews_due: 0, total_sessions: 3,
-      tracks: [{
-        track_id: 'track01', name_es: 'Python', name_en: 'Python', icon: '🐍', color: '#000',
-        average_mastery: 0.2, skills_mastered: 0, total_skills: 10,
-      }],
-    });
-    skills.mockResolvedValue([]);
-    render(<HomeScreen />);
-    await screen.findByText('Python');
-    expect(screen.queryByRole('progressbar', { name: 'Python' })).toBeNull();
-    expect(screen.getByText('Paso a paso')).toBeInTheDocument();
-    expect(document.body.textContent).not.toMatch(/-by-/);
+    expect(screen.queryByTestId('missions-count')).toBeNull();
   });
 });

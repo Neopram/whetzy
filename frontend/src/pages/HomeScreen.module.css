@@ -1,6 +1,6 @@
-/* Hoy (design/v2): preparación y siguiente paso arriba; repaso y racha
-   debajo; rutas, misiones, territorio y herramientas al final. El acento
-   «chispa» solo marca la acción principal y el relleno del arco. */
+/* Hoy (ADR-74, 2026-10-26): una sola acción arriba («Hoy toca»), «Tu estado»
+   en una línea con el detalle plegado, y una tira con la racha y las misiones.
+   El acento «chispa» solo marca la acción principal. */
 
 .screen {
   display: flex;
@@ -25,113 +25,46 @@
   line-height: 1.15;
 }
 
-.topGrid { display: grid; gap: var(--le-space-md); }
-
-.readiness {
-  position: relative;
-  display: grid;
-  justify-items: center;
-  gap: var(--le-space-sm);
-  padding: var(--le-space-xl) var(--le-space-lg);
-  border: 1px solid var(--le-border);
-  border-radius: var(--le-radius-lg);
-  background: var(--le-surface);
-}
-
-/* La banda va en un envoltorio sin caja propia: sus párrafos siguen en la
-   rejilla de .readiness, con el mismo hueco que antes. Mientras cargan las
-   skills ocupa su sitio oculta y el esqueleto se pinta encima (2026-10-23). */
-.bandBody,
-.bandPending {
-  display: contents;
-}
-
-.bandPending {
-  visibility: hidden;
-}
-
-.bandLoading {
-  position: absolute;
-  inset: 0;
-  display: grid;
-  place-items: center;
-  padding: var(--le-space-xl) var(--le-space-lg);
-}
-
-.gaugeMeta {
+/* 43.4: «Tu ruta: …» con «Cambiar», bajo el título. */
+.activeTrack {
   display: flex;
-  align-items: center;
-  gap: var(--le-space-xs);
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--le-space-sm);
+  margin: 0;
   color: var(--le-text-muted);
-  font-size: var(--le-fs-sm);
 }
 
-.gaugeMeta strong {
-  color: var(--le-text);
-  font-family: var(--le-font-mono);
-  font-variant-numeric: tabular-nums;
-}
+/* ── Hoy toca ──────────────────────────────────────────────────────────── */
 
-/* El Elo de desarrollo (solo DEV) entra con las skills. La cabecera ocupa todo
-   el ancho y reserva su alto, y la insignia va en absoluto: al aparecer no
-   mueve ni ensancha nada (hoy-47 mide CLS < 0,01; la cabecera centrada que se
-   ensanchaba doblaba la distancia del desplazamiento). */
-.bandHeader {
+/* Mientras se decide, el bloque reserva su alto y el contenido (la rama de
+   práctica, la más larga) espera oculto: al llegar los datos nada se mueve
+   (hoy-47 mide CLS < 0,01 con la red lenta). */
+.today {
   position: relative;
-  width: 100%;
-  min-height: 24px;
-  display: grid;
-  align-items: center;
-  justify-items: center;
-}
-
-.eloBadge {
-  position: absolute;
-  top: 0;
-  right: 0;
-}
-
-.bandLabel {
-  color: var(--le-text-muted);
-  font-size: var(--le-fs-xs);
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-}
-
-.bandName {
-  font-size: var(--le-fs-xl);
-  font-weight: var(--le-fw-bold);
-}
-
-.bandName.dominated { color: var(--le-success-text); }
-
-.readyDot {
-  width: 8px;
-  height: 8px;
-  border-radius: var(--le-radius-full);
-  background: var(--le-green);
-}
-
-/* 47.3: los recuentos por banda, en barra, bajo la frase que los dice. */
-.bandBar {
-  width: min(100%, 24rem);
-}
-
-.threshold {
-  max-width: 24rem;
-  text-align: center;
-  color: var(--le-text-muted);
-  font-size: var(--le-fs-xs);
-}
-
-.next {
   display: grid;
   gap: var(--le-space-xs);
   align-content: start;
+  min-height: 11rem;
   padding: var(--le-space-lg);
   border: 1px solid var(--le-border);
   border-radius: var(--le-radius-md);
   background: var(--le-bg-elevated);
+}
+
+.todayBody,
+.todayPending {
+  display: contents;
+}
+
+.todayPending { visibility: hidden; }
+
+.todayLoading {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: var(--le-space-lg);
 }
 
 .nextLabel {
@@ -159,112 +92,97 @@
   margin-top: var(--le-space-xs);
 }
 
-.split { display: grid; gap: var(--le-space-md); }
+/* ── Tu estado ─────────────────────────────────────────────────────────── */
 
-.panel {
-  display: flex;
-  flex-direction: column;
+.state {
+  display: grid;
   gap: var(--le-space-sm);
-  height: 100%;
+  padding: var(--le-space-md) var(--le-space-lg);
+  border: 1px solid var(--le-border);
+  border-radius: var(--le-radius-lg);
+  background: var(--le-surface);
 }
 
-.cardHeader {
+/* Una línea: rótulo, banda, evidencia y el botón de desplegar. Reserva su alto
+   para que la banda, que entra con las skills, no mueva nada. */
+.stateLine {
+  position: relative;
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  justify-content: space-between;
-  gap: var(--le-space-sm);
+  gap: var(--le-space-xs) var(--le-space-md);
+  min-height: 44px;
 }
 
-.cardTitle {
-  font-size: var(--le-fs-md);
+/* La banda y su evidencia siguen en la línea; mientras cargan las skills
+   ocupan su sitio ocultas y el esqueleto se pinta encima (2026-10-23). */
+.bandBody,
+.bandPending {
+  display: contents;
+}
+
+.bandPending { visibility: hidden; }
+
+.bandLoading {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+}
+
+.bandLabel {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--le-space-xs);
+  color: var(--le-text-muted);
+  font-size: var(--le-fs-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.bandName {
+  font-size: var(--le-fs-lg);
   font-weight: var(--le-fw-bold);
 }
 
-.muted {
-  color: var(--le-text-muted);
-  font-size: var(--le-fs-sm);
-}
+.bandName.dominated { color: var(--le-success-text); }
 
-.reviewCount {
+.gaugeMeta {
   display: flex;
-  align-items: baseline;
+  align-items: center;
   gap: var(--le-space-xs);
   color: var(--le-text-muted);
   font-size: var(--le-fs-sm);
 }
 
-.reviewCount strong {
-  color: var(--le-warning-text);
-  font-family: var(--le-font-mono);
-  font-size: var(--le-fs-2xl);
-  line-height: 1;
+.readyDot {
+  width: 8px;
+  height: 8px;
+  border-radius: var(--le-radius-full);
+  background: var(--le-green);
 }
 
-.alignStart { align-self: flex-start; }
+.stateToggle {
+  margin-left: auto;
+  min-height: 44px;
+}
 
-.decay {
+.stateDetail {
   display: grid;
-  gap: var(--le-space-2xs);
+  gap: var(--le-space-sm);
   padding-top: var(--le-space-sm);
   border-top: 1px solid var(--le-border);
 }
 
-.decayTitle {
-  font-size: var(--le-fs-sm);
-  font-weight: var(--le-fw-semibold);
+/* 47.3: los recuentos por banda, en barra, bajo la frase que los dice. */
+.bandBar {
+  width: min(100%, 24rem);
 }
 
-.decayList { list-style: none; display: grid; }
-
-.decayItem {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--le-space-sm);
-  border-top: 1px solid var(--le-border-light);
-}
-
-.decayName {
-  min-height: 44px;
-  text-align: left;
-  color: var(--le-text);
-  font-size: var(--le-fs-sm);
-  font-weight: var(--le-fw-semibold);
-}
-
-.decayName:hover { color: var(--le-brand-text); }
-
-.decayWhen {
-  flex: none;
+.threshold {
+  max-width: 24rem;
   color: var(--le-text-muted);
   font-size: var(--le-fs-xs);
-}
-
-.streakStats {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: var(--le-space-xs);
-}
-
-.streakItem { display: grid; gap: var(--le-space-2xs); }
-
-.streakItem strong {
-  font-family: var(--le-font-mono);
-  font-variant-numeric: tabular-nums;
-  font-size: var(--le-fs-lg);
-  line-height: 1;
-}
-
-.streakItem span {
-  color: var(--le-text-muted);
-  font-size: var(--le-fs-xs);
-}
-
-.section { display: grid; gap: var(--le-space-sm); }
-
-.sectionTitle {
-  font-size: var(--le-fs-md);
-  font-weight: var(--le-fw-bold);
 }
 
 .badge {
@@ -275,122 +193,49 @@
   color: var(--le-text-muted);
   font-family: var(--le-font-mono);
   font-size: var(--le-fs-xs);
+  text-transform: none;
+  letter-spacing: 0;
 }
 
-.trackList { display: grid; border-top: 1px solid var(--le-border); }
+/* ── Racha y misiones ──────────────────────────────────────────────────── */
 
-.trackRow {
-  display: grid;
-  grid-template-columns: 2.5rem minmax(0, 1fr);
-  align-items: center;
-  gap: var(--le-space-sm);
-  width: 100%;
-  padding: var(--le-space-sm) 0;
-  border-bottom: 1px solid var(--le-border);
-  text-align: left;
-  color: var(--le-text);
-}
-
-.trackRow:hover .trackName { color: var(--le-brand-text); }
-
-.trackIcon {
-  display: grid;
-  place-items: center;
-  width: 2.5rem;
-  height: 2.5rem;
-  border: 1px solid var(--le-border);
-  border-radius: var(--le-radius-sm);
-  background: var(--le-bg-elevated);
-  font-size: var(--le-fs-md);
-}
-
-.trackBody { display: grid; gap: var(--le-space-2xs); min-width: 0; }
-
-.trackName {
-  font-size: var(--le-fs-sm);
-  font-weight: var(--le-fw-semibold);
-  overflow-wrap: anywhere;
-}
-
-.trackNumbers {
-  display: flex;
-  justify-content: space-between;
-  gap: var(--le-space-xs);
-  color: var(--le-text-muted);
-  font-size: var(--le-fs-xs);
-}
-
-.trackNumbers b {
-  color: var(--le-text);
-  font-family: var(--le-font-mono);
-  font-weight: var(--le-fw-semibold);
-}
-
-.mission {
-  display: flex;
-  align-items: center;
-  gap: var(--le-space-sm);
-  padding-top: var(--le-space-xs);
-}
-
-.missionInfo { flex: 1; display: grid; gap: var(--le-space-2xs); min-width: 0; }
-
-.missionTitle { font-size: var(--le-fs-sm); font-weight: var(--le-fw-semibold); }
-
-.missionXp,
-.missionDone {
-  flex: none;
-  font-family: var(--le-font-mono);
-  font-size: var(--le-fs-xs);
-  font-weight: var(--le-fw-semibold);
-}
-
-.missionXp { color: var(--le-text-muted); }
-.missionDone { color: var(--le-success-text); }
-
-/* 46.3b: misión completada desde la última visita: check que se dibuja. */
-.check {
-  margin-right: 4px;
-  vertical-align: -2px;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 2.5;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
-.tools { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--le-space-xs); }
-
-.tool {
-  display: grid;
-  gap: var(--le-space-2xs);
-  min-height: 44px;
-  padding: var(--le-space-md);
-  border: 1px solid var(--le-border);
-  border-radius: var(--le-radius-md);
-  background: var(--le-surface);
-  text-align: left;
-  color: var(--le-text);
-}
-
-.tool:hover { border-color: var(--le-text-muted); }
-
-.toolName { font-size: var(--le-fs-sm); font-weight: var(--le-fw-semibold); }
-
-.toolMeta { color: var(--le-text-muted); font-size: var(--le-fs-xs); }
-
-@media (min-width: 700px) {
-  .topGrid { grid-template-columns: minmax(0, 1.4fr) minmax(16rem, 1fr); align-items: stretch; }
-  .next { align-content: center; }
-  .split { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-}
-
-/* 43.4: «Tu ruta: …» con «Cambiar», bajo el título. */
-.activeTrack {
+.strip {
   display: flex;
   flex-wrap: wrap;
-  align-items: baseline;
-  gap: var(--le-space-sm);
-  margin: 0;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--le-space-xs) var(--le-space-md);
+  min-height: 44px;
+}
+
+.streakLine {
+  font-size: var(--le-fs-sm);
+}
+
+.streakLine strong {
+  font-weight: var(--le-fw-bold);
+}
+
+.muted {
   color: var(--le-text-muted);
+  font-size: var(--le-fs-sm);
+}
+
+.missionsToggle {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--le-space-xs);
+  min-height: 44px;
+  padding: 0 var(--le-space-xs);
+  color: var(--le-text);
+  font-size: var(--le-fs-sm);
+  font-weight: var(--le-fw-semibold);
+}
+
+.missionsToggle:hover { color: var(--le-brand-text); }
+
+.panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--le-space-sm);
 }
