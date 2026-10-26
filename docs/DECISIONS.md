@@ -1705,7 +1705,7 @@ transcriben sin cambios. Las filas son la serie 43. El número 64 queda libre: l
 | D9 | **Playground** contextual: «Probar este código» en cada lección (las 730 tienen `example_code`), fragmentos guardados por skill y acceso secundario desde Rutas. Sale de Hoy. |
 | D10 | Registro sin fricción: errores 409/422 traducidos y por campo; email normalizado a minúsculas (antes, comprobar colisiones en la base); filtro de palabras por palabra completa para los términos cortos; «onboarding hecho» en servidor. |
 
-> **Enmendado por ADR-74 (2026-10-26):** Hoy sigue siendo de la ruta activa, pero «Otras rutas en
+> **Enmendado por ADR-75 (2026-10-26):** Hoy sigue siendo de la ruta activa, pero «Otras rutas en
 > curso» y el repaso como tarjeta salen de Hoy: el repaso vencido es una de las ramas de «Hoy toca» y
 > las rutas se ven en Rutas. Proyectos (D8) se abre solo desde el detalle de la ruta.
 
@@ -1879,7 +1879,7 @@ decisión de esta tabla reabre una ADR del dueño.
 
 > **Enmienda 2026-10-26:** `comodin` (`MAHZEhTYnjs`) e `informe` (`MAHZErbhN1I`) se regeneraron como imágenes sueltas de 200×200, como `creditos`, `duelo` y `simulacro`. `ajustes` sigue saliendo de la hoja reescalada: la cuota de Canva volvió a agotarse tras dos imágenes. Para cambiarlo, otra generación cuando haya cuota o el original de la hoja. **Cerrado el mismo día:** `ajustes` (`MAHZF4orFPI`) también se regeneró como imagen suelta de 200×200; ya no queda ningún icono de la hoja reescalada.
 
-## ADR-74 — Hoy: una sola acción, el detalle plegado (DUEÑO, 2026-10-26)
+## ADR-75 — Hoy: una sola acción, el detalle plegado (DUEÑO, 2026-10-26)
 
 **Origen.** El dueño vio Hoy sobrecargado («la información debería estar disponible al sombrear», «la sección de herramienta no tiene sentido») y eligió, tras la investigación del 2026-10-26, «Hoy: una sola acción». Hoy pintaba 10 bloques con cuatro llamadas a la acción que competían («Practicar esta certificación», «ESTUDIAR AHORA», «Repasar» y una por dominio), y «Herramientas» era un título con un único botón a Proyectos, que abre una lista vacía (0 proyectos en `content/`).
 

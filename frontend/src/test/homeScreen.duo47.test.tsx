@@ -2,7 +2,7 @@
  * 47.3 (ADR-72): Hoy en el lenguaje «estilo Duo». La banda trae su barra de
  * recuentos (sin porcentajes, ADR-60); un módulo o dominio que subió de banda
  * desde la última visita suena una vez (`unlock`; por skill hasta el 2026-10-26); las misiones salen por `MissionList`.
- * Los hitos de racha y la tienda de comodines se fueron a Cartera (ADR-74).
+ * Los hitos de racha y la tienda de comodines se fueron a Cartera (ADR-75).
  */
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
@@ -65,7 +65,7 @@ describe('Hoy — estilo Duo (47.3)', () => {
       skill({ skill_id: 'b', attempts: 2, correct_count: 1, p_known: 0.4 }),
     ]);
     render(<HomeScreen />);
-    // La barra va en el detalle plegado de «Tu estado» (ADR-74).
+    // La barra va en el detalle plegado de «Tu estado» (ADR-75).
     fireEvent.click(await screen.findByRole('button', { name: 'Ver detalle' }));
     const bar = await screen.findByRole('img', { name: /Fuerte 1 · .* · .*1/ });
     expect(bar).toBeInTheDocument();
@@ -104,7 +104,7 @@ describe('Hoy — estilo Duo (47.3)', () => {
     expect(emit.mock.calls.some(([e]) => e.type === 'unlock')).toBe(false);
   });
 
-  it('los hitos de racha y la compra de comodines ya no están en Hoy (ADR-74: van en Cartera)', async () => {
+  it('los hitos de racha y la compra de comodines ya no están en Hoy (ADR-75: van en Cartera)', async () => {
     render(<HomeScreen />);
     await screen.findByTestId('home-band');
     expect(screen.getByText(/Tu racha: 5 días/)).toBeInTheDocument();

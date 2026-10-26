@@ -92,7 +92,7 @@ describe('WalletScreen v2', () => {
     expect(screen.getByText('PM4HE2EG')).toBeInTheDocument();
   });
 
-  it('la racha vive aquí (ADR-74): sus hitos con la cifra del backend y la compra de comodines', async () => {
+  it('la racha vive aquí (ADR-75): sus hitos con la cifra del backend y la compra de comodines', async () => {
     useAppStore.setState((st) => ({ user: { ...st.user, currentStreak: 5, streakFreezeAvailable: 1 } }));
     (economy.prices as unknown as ReturnType<typeof vi.fn>).mockResolvedValue({
       credit_value_usd: 0.01,

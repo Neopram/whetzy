@@ -236,8 +236,8 @@ en web, `@capacitor/haptics` en nativo (D4).
 - **Home — por dominio o módulo (nivel 2; hasta el 2026-10-26, «territorio» por skill).** Fila cuyo
   grupo subió de banda desde la última foto: el borde late una vez (`data-fx="pulse"`). Con efectos
   ≤ 1 o «reducir movimiento», quieta. «Evidencia insuficiente» no se anima: no hay logro. Desde
-  ADR-74 las filas van en el detalle plegado de «Tu estado».
-- **Home — rutas** (retirado con «Otras rutas en curso», ADR-74, 2026-10-26). Era: `skills_mastered`
+  ADR-75 las filas van en el detalle plegado de «Tu estado».
+- **Home — rutas** (retirado con «Otras rutas en curso», ADR-75, 2026-10-26). Era: `skills_mastered`
   que cambió contaba hacia arriba y el icono de la ruta hacía un `tapScale`.
 - **Racha (nivel 2 y 4).** Llama del TopBar con 3 tamaños (1–6, 7–29, ≥ 30 días) y brillo
   proporcional; hitos 7/30/100 son ceremonia; comodín usado → escudo que absorbe la llama.
@@ -338,7 +338,7 @@ Rigen las mismas líneas rojas de §6.0. El orden de cada fila es siempre el mis
 |---|---|---|---|
 | 46.10 | Opción acertada: `correctVariants` (pulso de 1,04, 300 ms). Fallada: `wrongVariants` (sacudida de ±6 px, 3 ciclos, 300 ms). «+XP» vuela de la tarjeta al marcador (`layoutId` compartido, `springs.bouncy`) y el marcador hace `pulseVariants` al llegar | `feedback.correct`, `res.xp_earned` | test: con reduced-motion no hay `x` ni `scale` y solo cambia la opacidad; e2e: «+N XP» acaba dentro de `xpBadge` |
 | 46.11 | Llama de la TopBar en 3 tamaños: 1–6 días a 16 px, 7–29 a 20 px con brillo, ≥ 30 a 24 px con brillo y halo. Escudo que la cubre 600 ms el día que se gasta un comodín | `currentStreak`, `streak_freeze_used` del servidor | test de los tres umbrales; sin comodín no hay escudo |
-| 46.12 | Hoy: el «2/3» de misiones y `skills_mastered` cuentan desde la última foto con el `CountUp` de #273 (`skills_mastered` por ruta salió de Hoy con ADR-74). La etiqueta de banda cambia con `AnimatePresence` y el icono de la ruta hace `tapScale` | la foto de `homeMoments` | sin foto previa, nada cuenta ni late (test) |
+| 46.12 | Hoy: el «2/3» de misiones y `skills_mastered` cuentan desde la última foto con el `CountUp` de #273 (`skills_mastered` por ruta salió de Hoy con ADR-75). La etiqueta de banda cambia con `AnimatePresence` y el icono de la ruta hace `tapScale` | la foto de `homeMoments` | sin foto previa, nada cuenta ni late (test) |
 | 46.13 | Liga: podio y filas entran escalonados (`listVariants`) y la ▲ de zona de ascenso late una vez. Preparación: las bandas por dominio entran escalonadas | datos de la pantalla | ninguna ceremonia de ascenso (test, §6.2) |
 
 ### 7.4 Transiciones y carga (46.14)

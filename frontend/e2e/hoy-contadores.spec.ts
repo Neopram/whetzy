@@ -35,7 +35,7 @@ for (const lang of ['es', 'en'] as const) {
       ]));
       // Hoy por módulos (2026-10-26): la banda que sube es la del módulo, no la de
       // una skill suelta; la fila sale del currículo de la ruta activa (track03).
-      // Las rutas (skills dominadas por ruta) salieron de Hoy con ADR-74.
+      // Las rutas (skills dominadas por ruta) salieron de Hoy con ADR-75.
       await page.route('**/api/v1/progress/curriculum*', (r) => json(r, {
         track_id: 'track03', name_es: 'SQL', name_en: 'SQL', icon: '🗄️', color: '#000', mastery_threshold: 0.7,
         modules: [{
@@ -68,7 +68,7 @@ for (const lang of ['es', 'en'] as const) {
       await expect(page.getByTestId('missions-count')).toHaveAttribute('data-from', '0');
       // La misión recién completada abre la lista sola para que se vea el check.
       await expect(page.getByTestId('mission-check')).toBeVisible();
-      // Las filas por módulo van en el detalle plegado de «Tu estado» (ADR-74).
+      // Las filas por módulo van en el detalle plegado de «Tu estado» (ADR-75).
       await page.getByRole('button', { name: lang === 'es' ? 'Ver detalle' : 'Show detail' }).click();
       await expect(page.locator('[data-band-up="true"]')).toHaveAttribute('data-fx', 'pulse');
       await expect(page.locator('[data-band-up="true"]')).toContainText(lang === 'es' ? 'Fuerte' : 'Strong');

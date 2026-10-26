@@ -34,7 +34,7 @@ const BAND_CLASS: Record<EvidenceBand, string> = {
 };
 
 /**
- * Hoy (ADR-74, 2026-10-26): una sola acción. «Hoy toca» decide entre repaso,
+ * Hoy (ADR-75, 2026-10-26): una sola acción. «Hoy toca» decide entre repaso,
  * palanca de la certificación, siguiente lección y práctica (`lib/todayAction.ts`);
  * «Tu estado» va en una línea con el detalle plegado (recuentos, barra de
  * bandas y filas por dominio o módulo); racha y misiones en una tira. Lo que
@@ -152,7 +152,7 @@ export function HomeScreen() {
 
   // Hoy por dominios (2026-10-26): una fila por dominio del examen (si la ruta
   // activa es una certificación) o por módulo (aprendizaje), con su banda, su
-  // evidencia y una acción. Desde ADR-74 van dentro del detalle de «Tu estado».
+  // evidencia y una acción. Desde ADR-75 van dentro del detalle de «Tu estado».
   const groupKind: 'domain' | 'module' = certTrackId !== null && certTrackId === activeTrackId ? 'domain' : 'module';
   const groupRows: GroupRow[] = groupKind === 'domain'
     ? [...(readiness.data?.domains ?? [])]

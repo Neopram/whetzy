@@ -2,7 +2,7 @@
  * 34.12: `t('home.days')` se llamaba sin `{ count }`, así que i18next nunca
  * elegía la forma singular — «Tu racha: 1 días» en vez de «Tu racha: 1 día».
  * `home.decayInDays` tenía el mismo hueco (`{{count}} días` para 1 día); salió
- * de Hoy con la lista de lo que se olvida (ADR-74), y su lugar lo ocupa
+ * de Hoy con la lista de lo que se olvida (ADR-75), y su lugar lo ocupa
  * `home.todayReviewTitle` («1 repaso vencido»), que tiene que pluralizar igual.
  */
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
@@ -62,7 +62,7 @@ describe('HomeScreen — pluralización de la racha (34.12)', () => {
   });
 });
 
-describe('i18n — home.days y home.todayReviewTitle pluralizan en los dos idiomas (34.12, ADR-74)', () => {
+describe('i18n — home.days y home.todayReviewTitle pluralizan en los dos idiomas (34.12, ADR-75)', () => {
   it('home.days: singular/plural correctos en ES y EN', async () => {
     await i18n.changeLanguage('es');
     expect(i18n.t('home.days', { count: 1 })).toBe('día');

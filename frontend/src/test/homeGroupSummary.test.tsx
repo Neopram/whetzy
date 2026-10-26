@@ -4,7 +4,7 @@
  * repetía Rutas. En su lugar, un resumen a la altura a la que el alumno decide:
  * los dominios del examen (certificación) o los módulos (aprendizaje), cada uno
  * con su banda en palabras (ADR-60), su evidencia y una sola acción. Desde
- * ADR-74 van en el detalle plegado de «Tu estado»: se despliega antes de mirar.
+ * ADR-75 van en el detalle plegado de «Tu estado»: se despliega antes de mirar.
  */
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';

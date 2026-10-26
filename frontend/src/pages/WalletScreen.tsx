@@ -248,7 +248,7 @@ export default function WalletScreen() {
         </section>
       )}
 
-      {/* ADR-74 (2026-10-26): los hitos de racha y la compra de comodines salen
+      {/* ADR-75 (2026-10-26): los hitos de racha y la compra de comodines salen
           de Hoy; aquí están junto a lo que se gana y se gasta con créditos. */}
       <section className={styles.section} aria-label={t('home.yourStreak')}>
         <h2 className={styles.sectionTitle}>

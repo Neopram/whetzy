@@ -2,7 +2,7 @@
  * 46.3c (docs/PLAN_UI_AVANZADA.md §2, ola 1): «Tu mayor palanca», que hasta
  * entonces solo salía en Preparación, sube a lo primero de Hoy cuando hay una
  * certificación. Es el mismo cálculo que Preparación (peso × lo que le falta al
- * dominio), no uno nuevo. Desde ADR-74 (2026-10-26) no es una tarjeta aparte:
+ * dominio), no uno nuevo. Desde ADR-75 (2026-10-26) no es una tarjeta aparte:
  * es la acción de «Hoy toca» cuando no hay repasos vencidos, y practica solo
  * ese dominio. En una ruta que no es de certificación no hay dominios de examen
  * y no se pide la preparación.
@@ -78,7 +78,7 @@ beforeEach(async () => {
 });
 afterEach(() => cleanup());
 
-describe('Hoy — «Tu mayor palanca» arriba (46.3c, dentro de «Hoy toca» desde ADR-74)', () => {
+describe('Hoy — «Tu mayor palanca» arriba (46.3c, dentro de «Hoy toca» desde ADR-75)', () => {
   it('con una certificación activa, la palanca es la acción de Hoy y es la misma que en Preparación', async () => {
     render(<HomeScreen />);
     const block = await today();

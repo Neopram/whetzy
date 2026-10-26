@@ -5,7 +5,7 @@ Versioning: [Semantic Versioning](https://semver.org/)
 
 ---
 
-## [Unreleased] — 2026-10-26 (Hoy con una sola acción, ADR-74)
+## [Unreleased] — 2026-10-26 (Hoy con una sola acción, ADR-75)
 
 **ES**
 

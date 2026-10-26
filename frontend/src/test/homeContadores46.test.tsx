@@ -4,7 +4,7 @@
  * del módulo (o dominio) que subió de banda late una vez (hasta el 2026-10-26,
  * la etiqueta del nodo del territorio). Sin foto previa nada cuenta ni late.
  * Las rutas (skills dominadas por ruta, con su toque) salieron de Hoy con
- * «Otras rutas en curso» (ADR-74).
+ * «Otras rutas en curso» (ADR-75).
  */
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
@@ -97,7 +97,7 @@ describe('Hoy — contadores (46.12)', () => {
     });
     useAppStore.setState({ activeTrackId: 'track01' });
     render(<HomeScreen />);
-    // Las filas van en el detalle de «Tu estado» (ADR-74).
+    // Las filas van en el detalle de «Tu estado» (ADR-75).
     fireEvent.click(await screen.findByRole('button', { name: 'Ver detalle' }));
     await waitFor(() => expect(document.querySelector('[data-band-up]')).not.toBeNull());
     expect(document.querySelector('[data-band-up]')).toHaveTextContent('Fuerte');

@@ -12,7 +12,7 @@ interface MissionListProps {
   lang: 'es' | 'en';
   /** Ids completadas desde la última visita (lib/homeMoments.ts, 46.3b). */
   justDone: string[];
-  /** ADR-74: bajo la tira de Hoy el título y el recuento ya están en el botón que la despliega. */
+  /** ADR-75: bajo la tira de Hoy el título y el recuento ya están en el botón que la despliega. */
   header?: boolean;
 }
 

@@ -1,5 +1,5 @@
 /**
- * ADR-74 (2026-10-26): Hoy enseña una sola acción. La regla es una función
+ * ADR-75 (2026-10-26): Hoy enseña una sola acción. La regla es una función
  * pura con orden total: repaso vencido → palanca de la certificación →
  * siguiente lección → práctica adaptativa. No hay empates ni azar.
  */
@@ -37,7 +37,7 @@ const curriculumAllSeen: CurriculumResponse = {
   modules: [{ ...curriculumWithLesson.modules[0], skills: [skill('s1', 1, true), skill('s2', 2, true)] }],
 };
 
-describe('todayAction (ADR-74): una sola acción, en orden', () => {
+describe('todayAction (ADR-75): una sola acción, en orden', () => {
   it('con repasos vencidos gana el repaso aunque haya palanca y lección', () => {
     expect(todayAction({ reviewsDue: 3, certTrackId: 'track_cert', readiness: readinessWithLever, curriculum: curriculumWithLesson }))
       .toEqual({ kind: 'review', count: 3 });

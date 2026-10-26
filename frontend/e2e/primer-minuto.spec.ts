@@ -5,7 +5,7 @@ import { formatViolations, markLessonSeen, uniqueUsername } from './helpers';
 /**
  * 46.3 (docs/PLAN_UI_AVANZADA.md §2, ola 1): un usuario recién registrado ve la
  * prueba de nivel o su mayor palanca sin hacer scroll a 390 px, con axe 0 en
- * Onboarding y Hoy. Desde ADR-74 (2026-10-26) la palanca es la acción de
+ * Onboarding y Hoy. Desde ADR-75 (2026-10-26) la palanca es la acción de
  * «Hoy toca», no una tarjeta aparte.
  *
  * Elige «Certificarme», Seguridad y redes (track13) e ISC2 CC (track40): el

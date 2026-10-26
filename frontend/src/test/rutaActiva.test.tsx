@@ -64,7 +64,7 @@ describe('Hoy de la ruta activa (D6)', () => {
     render(<HomeScreen />);
     await waitFor(() => expect(progressApi.skills).toHaveBeenCalledWith('track13'));
     expect(await screen.findByTestId('home-active-track')).toHaveTextContent('Tu ruta: Ciberseguridad');
-    // ADR-74: sin «Otras rutas en curso» ni la lista de lo que se olvida; las rutas están en Rutas.
+    // ADR-75: sin «Otras rutas en curso» ni la lista de lo que se olvida; las rutas están en Rutas.
     await screen.findByTestId('home-today');
     expect(progressApi.decaying).not.toHaveBeenCalled();
     expect(screen.queryByText('Otras rutas en curso')).toBeNull();

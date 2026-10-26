@@ -7,7 +7,7 @@ import { formatViolations, registerAndCompleteAQuiz, registerUser, uniqueUsernam
  * §7 cazó que ningún e2e medía el CLS de Hoy (esqueletos-pantallas mide Perfil,
  * Liga, Duelos y Cartera) ni pasaba axe con los Ajustes abiertos. Contra el
  * backend real; cada llamada a la API llega 800 ms tarde, para que misiones,
- * «Hoy toca» y bandas entren después de pintar (ADR-74). El alumno ha hecho antes un
+ * «Hoy toca» y bandas entren después de pintar (ADR-75). El alumno ha hecho antes un
  * quiz de 10 preguntas: sin skills practicadas la barra de bandas no se pinta y
  * el CLS no la mediría (verificador §7 de 47.3, segunda ronda).
  */
@@ -45,7 +45,7 @@ for (const width of [390, 1280]) {
     await page.reload();
     await expect(page.getByTestId('home-active-track')).toBeVisible({ timeout: 20_000 });
     await expect(page.getByTestId('missions-count')).toBeVisible({ timeout: 20_000 });
-    // ADR-74: «Hoy toca» y la banda de «Tu estado» entran cuando llega su API:
+    // ADR-75: «Hoy toca» y la banda de «Tu estado» entran cuando llega su API:
     // son las inserciones tardías que medir.
     await expect(page.getByTestId('home-today')).toBeVisible({ timeout: 20_000 });
     await expect(page.getByTestId('home-band')).toBeVisible({ timeout: 20_000 });

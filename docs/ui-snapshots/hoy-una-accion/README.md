@@ -1,4 +1,4 @@
-# Hoy con una sola acción (2026-10-26, ADR-74): antes y después
+# Hoy con una sola acción (2026-10-26, ADR-75): antes y después
 
 Las 8 capturas de Hoy de la regresión visual (`e2e/visual.spec.ts`, caso `hoy`), ES/EN × oscuro/claro ×
 390/1280 px. Son la primera pantalla, no la página entera, con los datos simulados de ese spec (una cuenta

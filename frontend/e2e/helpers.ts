@@ -50,7 +50,7 @@ export async function registerUser(page: Page, opts: { username: string; display
 }
 
 /**
- * ADR-74 (2026-10-26): Proyectos ya no se abre desde Hoy («Herramientas» salió);
+ * ADR-75 (2026-10-26): Proyectos ya no se abre desde Hoy («Herramientas» salió);
  * se entra por el detalle de la ruta (ADR-65 D8), que solo enseña la tarjeta si
  * la ruta tiene proyectos. El proyecto sembrado para e2e es de track01.
  */

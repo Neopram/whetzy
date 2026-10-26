@@ -3,7 +3,7 @@ import { biggestLever } from './readinessLever';
 import { nextLessonSkillId } from './nextStep';
 
 /**
- * ADR-74 (2026-10-26): Hoy enseña una sola acción. El orden es total y no
+ * ADR-75 (2026-10-26): Hoy enseña una sola acción. El orden es total y no
  * depende de nada más que de lo que Hoy ya pide:
  *
  *  1. repasos vencidos (FSRS): lo que no se repasa hoy se olvida;

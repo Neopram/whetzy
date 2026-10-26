@@ -93,7 +93,7 @@ describe('Hoy — momentos (46.3b)', () => {
     cleanup();
     emit.mockClear();
     render(<HomeScreen />);
-    // Sin nada recién completado la lista de misiones sigue plegada (ADR-74).
+    // Sin nada recién completado la lista de misiones sigue plegada (ADR-75).
     await screen.findByTestId('missions-count');
     expect(screen.queryByTestId('mission-check')).toBeNull();
     expect(emit).not.toHaveBeenCalled();
@@ -112,7 +112,7 @@ describe('Hoy — momentos (46.3b)', () => {
     });
     useAppStore.setState({ activeTrackId: 'track01' });
     render(<HomeScreen />);
-    // Las filas van en el detalle de «Tu estado» (ADR-74).
+    // Las filas van en el detalle de «Tu estado» (ADR-75).
     fireEvent.click(await screen.findByRole('button', { name: 'Ver detalle' }));
     await waitFor(() => expect(document.querySelector('[data-band-up]')).not.toBeNull());
   });

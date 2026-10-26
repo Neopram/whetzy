@@ -1,5 +1,5 @@
 /**
- * ADR-74 (2026-10-26): Hoy con una sola acción. «Hoy toca» decide (repaso →
+ * ADR-75 (2026-10-26): Hoy con una sola acción. «Hoy toca» decide (repaso →
  * palanca → lección → práctica), «Tu estado» sale plegado en una línea y el
  * detalle (barra de bandas y filas por dominio) se despliega; racha y misiones
  * van en una tira. Fuera: «Tu mayor palanca» como tarjeta, «Repaso pendiente»,
@@ -100,7 +100,7 @@ afterEach(() => cleanup());
 
 const today = () => screen.findByTestId('home-today');
 
-describe('Hoy — una sola acción (ADR-74)', () => {
+describe('Hoy — una sola acción (ADR-75)', () => {
   it('Hoy tiene un solo botón de acción, el de «Hoy toca», y ya no hay palanca ni repaso como tarjetas', async () => {
     render(<HomeScreen />);
     const block = await today();
