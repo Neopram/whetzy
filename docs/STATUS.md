@@ -3137,3 +3137,23 @@ Rama `claude/youthful-allen-i8k7zb-auditoria-tracks`, desde `origin/master` (no 
   Whetzy *no* emite la certificación oficial. La guarda acepta ahora solo esa negación con su verbo, y un test nuevo
   comprueba que «certificación oficial Whetzy» sigue en rojo (mutación vista en rojo y restaurada). Los textos legales no
   se tocan (ADR-55). El e2e del nivel 2 se cortó por el `timeout` de 3.500 s (102 pasados hasta ahí, ningún fallo).
+
+## 2026-10-26 (noche, 4) — Landing sobre Evidencia (49.3, ADR-80 §E)
+
+- #341 (ADR-79) y #342 (ADR-80) fusionados por el dueño; la landing entera pasa a esta sesión (fila 49.3).
+- Hero «Prepárate para tu certificación. Sabrás cuándo estás listo.» con «Crea tu cuenta y haz la prueba de
+  nivel» (la prueba pide cuenta, `placement.py:28`, y la ofrece el onboarding). Un «Empieza gratis» como mucho
+  por sección y ninguno en la barra; la franja beta lleva al boletín.
+- Demo con la pregunta real `q080102004`. Se descartó `q080102002`: le faltan tildes y una opción trae relleno.
+  Al responder pinta la primera marca (`EvidenceMarks`) y el mapa (`ExamMap`), y dice que no se guarda.
+- Bloque por dominio con `ExamMap` y pesos de `tracks.json` (`lib/certCatalog.ts`), comprobados contra el PDF
+  oficial de AWS (24/30/34/12). Franja con las 10 certificaciones vigentes y su formato con fuente.
+- Comparativa fuera: `lib/comparison.ts`, su test, la sección 04 de `/evidence` (la 05 pasa a ser la 04) y
+  las claves. La guarda de marcas queda sin excepciones.
+- Hallazgo sin tocar: en `tracks.json`, AZ-900 y DP-900 traen `min_questions`/`max_questions` 40–60 mientras
+  su `format_source` dice «question count not published». La landing no publica ese rango.
+- Evidencia: tests nuevos vistos en rojo (17 de comportamiento y 2 de la guarda de marcas); mutaciones M1–M7 en rojo.
+  M2 no salía al principio: la guarda comparaba el `href` con su `?lang`. Corregida.
+  Vitest 1700/1700, `tsc` y `oxlint` a 0, `check_docs` y `check_legal_facts` PASSED, `check-prerender` PASS.
+  e2e: `landing-movil` (con la demo respondida), `perf-budget`, `axe-rutas`, `correoAlta` y `auth`, 65 passed.
+  Visual 64/64 sin `-u`; solo cambian las 8 `landing-*`.
