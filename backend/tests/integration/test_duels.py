@@ -170,6 +170,8 @@ async def test_challenge_success(
     assert "question_ids" not in data
     assert len(data["questions"]) == _DUEL_Q_COUNT
     assert data["opponent_username"] == duel_seed["opponent"].username
+    # 1.2.1: el cliente necesita el id para reportar o bloquear al rival.
+    assert data["opponent_id"] == str(duel_seed["opponent"].id)
 
 
 async def test_challenge_blocked_opponent_rejected(
@@ -191,6 +193,9 @@ async def test_challenge_blocked_opponent_rejected(
         headers=auth_headers,
     )
     assert resp.status_code == 403
+    # Un código, no una frase en inglés: el cliente lo traduce. El mismo que la
+    # baja de ligas del rival, para no decir cuál de las dos es.
+    assert resp.json()["detail"] == {"code": "challenge_not_allowed"}
 
 
 async def test_challenge_returns_question_objects(
@@ -363,6 +368,7 @@ async def test_my_duels_after_challenge(
     assert len(duels) == 1
     assert duels[0]["skill_id"] == _SKILL_ID
     assert duels[0]["is_your_turn"] is True
+    assert duels[0]["opponent_id"] == str(duel_seed["opponent"].id)
 
 
 async def test_my_duels_hides_a_duel_with_a_blocked_user(
@@ -559,6 +565,7 @@ async def test_answer_rejected_after_a_block(
         headers=auth_headers,
     )
     assert resp.status_code == 403
+    assert resp.json()["detail"] == {"code": "duel_unavailable"}
 
     resp_opponent = await client.post(
         f"{BASE}/{duel_id}/answer",
@@ -1012,6 +1019,7 @@ async def test_opted_out_of_leagues_cannot_challenge_nor_be_challenged(
         headers=auth_headers,
     )
     assert resp.status_code == 403
+    assert resp.json()["detail"] == {"code": "challenge_not_allowed"}
 
     opponent.leagues_opt_out = False
     user.leagues_opt_out = True

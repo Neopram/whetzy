@@ -167,7 +167,7 @@ async def _get_duel_or_404(db: AsyncSession, duel_id: str, user: User) -> Duel:
     # pendientes (19.11): cubre /join, /answer y /result de un solo golpe,
     # ya que las tres llaman a este helper.
     if await is_blocked_pair(db, duel.challenger_id, duel.opponent_id):
-        raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail="This duel isn't available")
+        raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail={"code": "duel_unavailable"})
     return duel
 
 
@@ -200,14 +200,16 @@ async def challenge(
     opponent = await _load_user_by_username(db, payload.opponent_username)
     if opponent.id == current_user.id:
         raise HTTPException(status_code=422, detail="You cannot challenge yourself")
+    # Un código que el cliente traduce; el mismo para un bloqueo y para la baja de
+    # ligas del rival, así nadie deduce cuál de las dos es (1.2.1).
     if await is_blocked_pair(db, current_user.id, opponent.id):
-        raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail="This challenge isn't allowed")
+        raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail={"code": "challenge_not_allowed"})
     # H.52: quien salió de las ligas no reta ni es retado. Del rival no se dice
     # el motivo, igual que con un bloqueo.
     if current_user.leagues_opt_out:
         raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail={"code": "duels_opt_out"})
     if opponent.leagues_opt_out:
-        raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail="This challenge isn't allowed")
+        raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail={"code": "challenge_not_allowed"})
 
     skill_id = await _pick_skill(db, current_user, opponent, payload.skill_id)
     questions = await _pick_questions(db, skill_id)
@@ -245,6 +247,7 @@ async def challenge(
         skill_id=skill_id,
         questions=[QuestionPublic.model_validate(q) for q in questions],
         opponent_username=opponent.username,
+        opponent_id=str(opponent.id),
     )
 
 
@@ -300,6 +303,7 @@ async def my_duels(
                 status=duel.status,
                 skill_id=duel.skill_id,
                 opponent_username=other_user.username,
+                opponent_id=str(other_user.id),
                 opponent_avatar=other_user.avatar_emoji,
                 your_correct=_count_correct(my_answers) if my_completed_at else None,
                 opponent_correct=_count_correct(their_answers) if (
@@ -354,6 +358,7 @@ async def join_duel(
         skill_id=duel.skill_id,
         questions=[QuestionPublic.model_validate(q) for q in questions],
         opponent_username=other.username,
+        opponent_id=str(other.id),
         answered_question_ids=[str(a["question_id"]) for a in mine],
     )
 

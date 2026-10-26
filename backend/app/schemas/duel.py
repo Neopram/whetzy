@@ -19,6 +19,8 @@ class DuelChallengeResponse(BaseModel):
     skill_id: str
     questions: list[QuestionPublic]
     opponent_username: str
+    # 1.2.1: reportar o bloquear al rival necesita su id, no su nombre.
+    opponent_id: str
     # 42.5: quien vuelve a un duelo a medias sigue por la siguiente pregunta.
     answered_question_ids: list[str] = []
 
@@ -81,6 +83,7 @@ class DuelSummary(BaseModel):
     status: str
     skill_id: str
     opponent_username: str
+    opponent_id: str
     opponent_avatar: str
     your_correct: int | None
     opponent_correct: int | None
