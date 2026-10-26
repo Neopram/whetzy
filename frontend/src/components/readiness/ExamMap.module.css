@@ -53,6 +53,14 @@
   inset: 0;
   display: grid;
   place-items: center;
+}
+
+/* El peso va en una pastilla con fondo de superficie: sobre el relleno ámbar o
+   verde, el texto claro se quedaba en 1,86:1 (axe, e2e liga-preparacion). */
+.weight b {
+  padding: 1px 5px;
+  border-radius: var(--le-radius-sm);
+  background: var(--le-surface);
   color: var(--le-text);
   font-family: var(--le-font-mono);
   font-size: var(--le-fs-xs);

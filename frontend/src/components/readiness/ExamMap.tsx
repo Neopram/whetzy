@@ -44,7 +44,7 @@ export function ExamMap({
               data-selected={selectedId === d.domain_id ? '' : undefined}
             >
               <span className={styles.fill} style={{ height: `${(Math.min(answers, MIN_EVIDENCE_ANSWERS) / MIN_EVIDENCE_ANSWERS) * 100}%` }} />
-              <span className={styles.weight}>{d.weight_pct}%</span>
+              <span className={styles.weight}><b>{d.weight_pct}%</b></span>
             </span>
           );
         })}

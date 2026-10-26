@@ -3126,5 +3126,9 @@ Rama `claude/youthful-allen-i8k7zb-auditoria-tracks`, desde `origin/master` (no 
   cambios y se repitió todo. Lección: copia de seguridad con `cp`, nunca `git checkout`, para mutar ficheros nuevos.
 - Vitest 1669/1669 (237 ficheros), `tsc -b` y `oxlint --deny-warnings` a 0, `ledger.py check` OK (ledger a 61.096 de
   61.440 bytes: la serie 49 va en tres filas cortas).
-- Entorno: este contenedor no tenía las dependencias del backend (`fastapi`, `alembic`) y `scipy==1.18.1` pide
-  Python ≥ 3.12; para `check_docs` y los e2e se instalaron en local con scipy 1.17.1 (desviación solo de este entorno).
+- Entorno: el `python3` del contenedor es 3.11 y el backend necesita 3.12 (f-strings con `\`, `scipy==1.18.1`); las
+  puertas se corrieron con el venv 3.12 de `~/.cache/whetzy/venv312` y los requisitos exactos. `check_docs` PASSED.
+- Visual: solo «hoy» cambia (8 capturas: recompensa, «Después» y llama); regeneradas, 64/64 sin `-u`.
+- E2E de Hoy, Preparación, liga, toques, axe y progreso: 76 passed, **6 failed** en la primera pasada. axe vio el peso
+  dentro del tramo del mapa (texto claro sobre el relleno ámbar o verde) a 1,86:1. Arreglado con una pastilla sobre
+  `--le-surface`; `liga-preparacion` y `axe-rutas` repetidas: 54 passed.

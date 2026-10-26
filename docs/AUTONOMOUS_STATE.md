@@ -592,7 +592,7 @@ uno. Sin H.11 y H.SEED, nada de esta serie existe para un usuario.
 
 | ID | PRI | Tarea | Estado | Criterio de aceptación |
 |---|---|---|---|---|
-| 49.1 | **1** | Oleada 1: `EvidenceMarks` y `ExamMap`; Hoy con pila, recompensa, llama y «Después»; Preparación con mapa, anillo y marcas; UiKit | DOING — 4 tests nuevos, M1-M3 en rojo; `tsc`, `oxlint`, i18n en verde | suite entera verde; visual de Hoy regenerada y 64/64 sin `-u`; e2e de Hoy en verde |
+| 49.1 | **1** | Oleada 1: `EvidenceMarks` y `ExamMap`; Hoy con pila, recompensa, llama y «Después»; Preparación con mapa, anillo y marcas; UiKit | DOING — vitest 1669, M1-M3 en rojo, visual 64/64, e2e dirigidos verdes tras arreglar el contraste del mapa | suite entera verde; visual de Hoy regenerada y 64/64 sin `-u`; e2e de Hoy en verde |
 | 49.2 | **2** | Oleada 2: recibo del quiz con marcas, Rutas y Yo con marcas, catálogo por áreas y nivel por ruta (C) | TODO | — |
 | 49.3 | **2** | Oleada 3: landing sobre Evidencia (prototipo `whetzy-landing-evidencia`), sin comparativa | TODO | hero prerenderizado; i18n; baselines |
 
