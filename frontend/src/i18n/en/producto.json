@@ -135,7 +135,8 @@
       "security": "Security",
       "gdpr": "GDPR",
       "users": "Users",
-      "log": "Log"
+      "log": "Log",
+      "reports": "Reports"
     },
     "filters": {
       "segment": "Segment",
@@ -380,6 +381,73 @@
         "export": "Export",
         "deletion": "Deletion"
       }
+    },
+    "reports": {
+      "title": "User reports",
+      "stateLabel": "Status",
+      "state": {
+        "open": "Open",
+        "resolved": "Resolved"
+      },
+      "openCount_one": "{{count}} open",
+      "openCount_other": "{{count}} open",
+      "empty": "No open reports.",
+      "emptyResolved": "No resolved reports.",
+      "contexts": {
+        "duel": "Duel",
+        "league": "League",
+        "profile": "Profile",
+        "other": "Other"
+      },
+      "openReports_one": "{{count}} open report",
+      "openReports_other": "{{count}} open reports",
+      "suspended": "Suspended",
+      "resolve": "Resolve",
+      "reasonLabel": "Reason",
+      "confirm": "Mark resolved",
+      "cancel": "Cancel",
+      "openUser": "Open {{username}}'s profile",
+      "openUserText": "Open profile",
+      "resolvedAt": "Resolved on {{date}}",
+      "error": "Couldn't load the reports.",
+      "resolveError": "Couldn't resolve it. Please try again."
+    },
+    "logActions": {
+      "resolve_report": "Report resolved"
+    }
+  },
+  "moderation": {
+    "title": "Report or block {{name}}",
+    "menuFor": "Report or block {{name}}",
+    "reasonsLegend": "What's wrong?",
+    "reasons": {
+      "inappropriate_name": "Inappropriate name",
+      "harassment": "Harassment",
+      "spam": "Spam",
+      "other": "Something else"
+    },
+    "send": "Send report",
+    "sent": "Thanks: we'll review it.",
+    "error": "Couldn't send it. Please try again.",
+    "block": "Block {{name}}",
+    "blockHint": "They won't be able to challenge you to duels, and you won't see each other in the league. You can undo this from your profile.",
+    "blocked": "You blocked {{name}}.",
+    "blockError": "Couldn't block. Please try again.",
+    "close": "Close",
+    "blockedList": {
+      "title": "Blocked users",
+      "empty": "You haven't blocked anyone.",
+      "unblock": "Unblock",
+      "unblockLabel": "Unblock {{name}}",
+      "error": "Couldn't load the list."
+    },
+    "contact": {
+      "title": "Help and contact",
+      "body": "A problem with another user or with the app? Write to us at"
+    },
+    "errors": {
+      "challenge_not_allowed": "You can't challenge this user.",
+      "duel_unavailable": "This duel is no longer available."
     }
   }
 }

@@ -17,7 +17,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import i18n from '../i18n';
 import { AdminScreen } from '../pages/AdminScreen';
-import { adminData, adminEconomy, adminUsers } from '../services/api';
+import { adminData, adminEconomy, adminModeration, adminUsers } from '../services/api';
 import adminBodies from './fixtures/adminBodies.json';
 
 const CONTRACT: Record<string, Record<string, string>> = JSON.parse(
@@ -83,14 +83,16 @@ describe('contrato del panel del dueño (47.9)', () => {
       adminData.database(), adminData.tutorUsage(30), adminData.deployInfo(),
       adminData.authEvents(), adminData.lockouts(), adminData.deletions(),
       adminEconomy.referrals(['activated', 'credited']), adminUsers.search('test'), adminUsers.detail(USER_ID), adminUsers.log(),
+      adminModeration.reports(),
     ]);
     expect(urls.sort()).toEqual(Object.keys(CONTRACT).sort());
   });
 
   it('el cliente no expone lecturas sin contrato', () => {
     const reads = Object.keys(adminData).filter((k) => k !== 'cancelDeletion');
-    // + referidos (adminEconomy.referrals) y búsqueda, ficha y registro (adminUsers).
-    expect(reads.length + 4).toBe(Object.keys(CONTRACT).length);
+    // + referidos (adminEconomy.referrals), búsqueda, ficha y registro (adminUsers) y
+    // la bandeja de reportes (adminModeration.reports; `resolve` escribe, no lee).
+    expect(reads.length + 5).toBe(Object.keys(CONTRACT).length);
   });
 
   it('las respuestas simuladas (vitest y e2e) cumplen cada campo, en cada elemento, y ninguna lista viene vacía', () => {
@@ -113,7 +115,7 @@ describe('contrato del panel del dueño (47.9)', () => {
     stubFetch(urls, true);
     render(createElement(AdminScreen));
     await screen.findAllByTestId(/^kpi-/);
-    for (const tab of ['growth', 'revenue', 'economy', 'content', 'ops', 'security', 'gdpr', 'log', 'users']) {
+    for (const tab of ['growth', 'revenue', 'economy', 'content', 'ops', 'security', 'gdpr', 'reports', 'log', 'users']) {
       fireEvent.click(screen.getByRole('tab', { name: i18n.t(`producto:adminPanel.tabs.${tab}`) }));
       await screen.findAllByRole('heading', { level: 2 });
       await new Promise((r) => setTimeout(r, 30));

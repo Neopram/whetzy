@@ -31,24 +31,21 @@ guidelines cover only the chosen name.
 - Explicit sexual, violent, or illegal content.
 - A third party's contact information without their permission.
 
-## 3. How to report a username
+## 3. How to report another user
 
-If you see a username or display name that violates the above, email
-**[SUPPORT CONTACT PENDING CONFIRMATION — `support@whetzy.com` appears today in
-`docs/legal/dpa.en.md` §12, but no one has confirmed it is the mailbox that will be published
-for this purpose]** with the exact username and, if possible, a screenshot. We review it and,
-if warranted, change or remove the name.
-
-**This is a manual process today.** There is no in-app "report" button or automated endpoint
-yet — that is pending engineering work (ledger 19.11, outside my territory:
-`backend/app/api/v1/endpoints/duels.py` and `admin.py`). This text does not claim that button
-exists.
+In the league and in your duels, next to each person's name there is a "⋯" button: **Report
+or block**. Pick the reason (inappropriate name, harassment, spam or something else) and send
+it; it reaches us right away and we review it. You can also email
+**[SUPPORT CONTACT PENDING CONFIRMATION — `support@whetzy.com`, which the app already shows in
+Profile → Settings → Help and contact; the domain has Cloudflare email routing active, but no
+one has confirmed the rule for that mailbox exists]** with the exact username and, if
+possible, a screenshot.
 
 ## 4. Blocking another user
 
-The app **does not** have a block-user feature today. If you want to avoid being challenged
-by a specific person, email the same support contact from point 3 and we will handle it
-manually until the feature exists in the app.
+From the same "⋯" button, **Block**: that person can no longer challenge you to duels, any
+pending duels between you can't be played, and you won't see each other in the league. You can
+undo it in Profile → Settings → Blocked users.
 
 ## 5. What we do with a report
 
@@ -59,6 +56,7 @@ lead to account suspension.
 ---
 
 **Status**: DRAFT, not published. Pending: (a) owner confirmation of the contact mailbox;
-(b) professional review (H.20); (c) engineering's (S1) decision on whether this lives in
-`frontend/src/i18n/{es,en}/legal.json` as its own page or inside the published Terms, and
-whether it builds the report/block endpoint that would replace the manual process in point 3.
+(b) professional review (H.20); (c) deciding whether this lives in
+`frontend/src/i18n/{es,en}/legal.json` as its own page or inside the published Terms.
+Reporting and blocking are now in the app (App Store 1.2, 2026-10-26): reports email the owner
+and wait in Admin → Reports until resolved.

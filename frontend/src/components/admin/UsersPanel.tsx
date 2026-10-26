@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import {
   ApiError,
@@ -29,7 +29,7 @@ function errorKey(err: unknown): string {
   return 'admin.users.errors.generic';
 }
 
-export function UsersPanel() {
+export function UsersPanel({ initialUserId }: { initialUserId?: string } = {}) {
   const { t, i18n } = useTranslation();
   const forbid = useAdminForbidden();
   const [q, setQ] = useState('');
@@ -93,6 +93,11 @@ export function UsersPanel() {
       setBusy(false);
     }
   }
+
+  // «Ver ficha» desde Reportes (App Store 1.2): se abre la del reportado al montar.
+  useEffect(() => {
+    if (initialUserId) void open(initialUserId);
+  }, [initialUserId]); // eslint-disable-line react-hooks/exhaustive-deps
 
   async function confirm() {
     if (!detail || !pending || !reason.trim()) return;

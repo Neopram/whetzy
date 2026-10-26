@@ -8,6 +8,7 @@ import { useAppStore } from '../stores/useAppStore';
 import { useApi } from '../hooks/useApi';
 import { Button } from '../components/common/Button';
 import {
+  ApiError,
   duels as duelsApi,
   progress as progressApi,
   type DuelSummary,
@@ -23,6 +24,17 @@ import { RankingTabs } from '../components/layout/RankingTabs';
 import styles from './DuelScreen.module.css';
 import { Loading } from '../components/common/Loading';
 import { ErrorState } from '../components/common/ErrorState';
+import { ReportUserSheet } from '../components/social/ReportUserSheet';
+import { ModerationButton } from '../components/social/ModerationButton';
+import i18n from '../i18n';
+
+/** Los rechazos con código (bloqueo, baja de ligas del rival) en el idioma del alumno (App Store 1.2). */
+function duelErrorMessage(e: unknown): string {
+  if (e instanceof ApiError && i18n.exists(`producto:moderation.errors.${e.message}`)) {
+    return i18n.t(`producto:moderation.errors.${e.message}`);
+  }
+  return e instanceof Error ? e.message : 'Error';
+}
 
 type View = 'list' | 'challenge-modal' | 'playing' | 'result';
 
@@ -33,6 +45,9 @@ export function DuelScreen() {
 
   const [view, setView] = useState<View>('list');
   const [myDuels, setMyDuels] = useState<DuelSummary[]>([]);
+  // App Store 1.2: a quién se reporta o bloquea, y a quién ya no se muestra.
+  const [target, setTarget] = useState<{ id: string; name: string } | null>(null);
+  const [hidden, setHidden] = useState<ReadonlySet<string>>(new Set());
   const [loading, setLoading] = useState(true);
   // Revisión de UI del 2026-10-23: un fallo de red salía como «no tienes duelos».
   const [loadFailed, setLoadFailed] = useState(false);
@@ -109,7 +124,7 @@ export function DuelScreen() {
       startPlaying(res);
       showToast(t('duel.challengeSent', { username: res.opponent_username }), 'success');
     } catch (e) {
-      showToast(e instanceof Error ? e.message : 'Error', 'error');
+      showToast(duelErrorMessage(e), 'error');
     } finally {
       setChallenging(false);
     }
@@ -120,7 +135,7 @@ export function DuelScreen() {
     try {
       startPlaying(await duelsApi.join(duel.duel_id));
     } catch (e) {
-      showToast(e instanceof Error ? e.message : 'Error', 'error');
+      showToast(duelErrorMessage(e), 'error');
     }
   };
 
@@ -349,17 +364,26 @@ export function DuelScreen() {
         <p className={styles.empty}>{t('duel.noDuels')}</p>
       ) : (
         <ul className={styles.list}>
-          {myDuels.map((duel) => (
+          {myDuels.filter((duel) => !hidden.has(duel.opponent_id)).map((duel) => (
             <DuelCard
               key={duel.duel_id}
               duel={duel}
               skill={skillName(duel.skill_id)}
               currentUserId={currentUser.id}
               onPlay={duel.is_your_turn ? () => { void joinDuel(duel); } : undefined}
+              onModerate={() => setTarget({ id: duel.opponent_id, name: duel.opponent_username })}
             />
           ))}
         </ul>
       )}
+      <ReportUserSheet
+        key={target?.id ?? 'none'}
+        open={target !== null}
+        user={target ?? { id: '', name: '' }}
+        context="duel"
+        onClose={() => setTarget(null)}
+        onBlocked={(id) => setHidden((h) => new Set(h).add(id))}
+      />
     </div>
   );
 }
@@ -369,11 +393,13 @@ function DuelCard({
   skill,
   currentUserId,
   onPlay,
+  onModerate,
 }: {
   duel: DuelSummary;
   skill: string | null;
   currentUserId: string;
   onPlay?: () => void;
+  onModerate: () => void;
 }) {
   const { t } = useTranslation();
   const isWinner = duel.winner_id === currentUserId;
@@ -402,6 +428,7 @@ function DuelCard({
       ) : (
         <span className={styles.cardMeta}>{t('duel.waiting')}</span>
       )}
+      <ModerationButton name={duel.opponent_username} onClick={onModerate} />
     </li>
   );
 }

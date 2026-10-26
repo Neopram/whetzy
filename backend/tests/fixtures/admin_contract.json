@@ -199,6 +199,23 @@
       "items[].actor_username": "string|null",
       "items[].target_username": "string|null",
       "total": "number"
+    },
+    "/admin/moderation/reports?state=open&page=1": {
+      "items[].id": "string",
+      "items[].reason": "string",
+      "items[].context": "string",
+      "items[].created_at": "string",
+      "items[].resolved_at": "string|null",
+      "items[].reporter.id": "string",
+      "items[].reporter.username": "string",
+      "items[].reported.id": "string",
+      "items[].reported.username": "string",
+      "items[].reported.display_name": "string",
+      "items[].reported.status": "string",
+      "items[].reported.open_reports": "number",
+      "open_count": "number",
+      "total": "number",
+      "page_size": "number"
     }
   }
 }
