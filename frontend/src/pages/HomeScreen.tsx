@@ -82,11 +82,13 @@ export function HomeScreen() {
   // «Hoy toca» se decide con todas las entradas en la mano: sin las rutas no se
   // sabe cuál es la certificación y la pantalla saltaría de «lección» a «palanca».
   // `useApi` pinta un render con `loading: false` y los datos de antes cuando
-  // cambian sus dependencias: cada respuesta tiene que ser de la ruta que toca.
+  // cambian sus dependencias, y la certificación cambia justo cuando llegan las
+  // rutas (el render que pasa a «decidido»): la preparación tiene que ser la suya.
+  // La ruta activa sale del store, no de una petición de Hoy, así que el
+  // currículo no necesita esa comprobación (verificador §7 de 48.1).
   const readinessReady = !readiness.loading
     && (certTrackId === null || readiness.error !== null || readiness.data?.track_id === certTrackId);
-  const curReady = !cur.loading
-    && (activeTrackId === null || cur.error !== null || cur.data?.track_id === activeTrackId);
+  const curReady = !cur.loading;
   const decided = !dash.loading && !trackList.loading && readinessReady && curReady;
   const action = todayAction({
     reviewsDue: dash.data?.reviews_due ?? 0,
@@ -94,6 +96,10 @@ export function HomeScreen() {
     readiness: readiness.data ?? null,
     curriculum: cur.data ?? null,
   });
+  // Sin currículo no se sabe cuál es la siguiente lección (43.5): solo la lección
+  // y la práctica esperan a reintentar. El repaso y la palanca no dependen de él
+  // (verificador §7 de 48.1).
+  const blockedByCurriculum = curFailed && (action.kind === 'lesson' || action.kind === 'study');
   const today = (() => {
     switch (action.kind) {
       case 'review':
@@ -260,8 +266,8 @@ export function HomeScreen() {
         <div className={decided ? styles.todayBody : styles.todayPending} aria-hidden={!decided || undefined}>
           <p className={styles.nextLabel}>{t('home.today')}</p>
           <p className={styles.nextName} data-testid="home-next">{today.title}</p>
-          <p className={styles.nextHint}>{curFailed ? t('home.curriculumError') : today.why}</p>
-          {curFailed ? (
+          <p className={styles.nextHint}>{blockedByCurriculum ? t('home.curriculumError') : today.why}</p>
+          {blockedByCurriculum ? (
             // Segundo §7 de 43.5: si el currículo no carga no hay forma de saber
             // la siguiente lección; lanzar un quiz entonces es lo mismo que
             // pulsar mientras carga. Se ofrece reintentar.

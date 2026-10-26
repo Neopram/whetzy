@@ -222,4 +222,42 @@ describe('Hoy — una sola acción (ADR-75)', () => {
     observer.disconnect();
     expect(seen).toEqual(['lever']);
   });
+
+  it('si falla el currículo, el repaso y la palanca siguen pudiéndose empezar: no dependen de él', async () => {
+    // Verificador §7 de 48.1: «Reintentar» sustituía a cualquier acción, y con
+    // repasos vencidos o palanca no había forma de empezar. Solo la lección y la
+    // práctica necesitan el currículo (43.5).
+    curriculum.mockRejectedValue(new Error('500'));
+    dashboard.mockResolvedValue(dash(3));
+    const startQuiz = vi.fn();
+    useAppStore.setState({ startQuiz } as never);
+    const { unmount } = render(<HomeScreen />);
+    let block = await today();
+    expect(block).toHaveAttribute('data-kind', 'review');
+    fireEvent.click(within(block).getByRole('button', { name: 'Repasar 3' }));
+    expect(startQuiz).toHaveBeenCalledWith('review', 3, { trackId: 'track_cert' });
+    expect(within(block).queryByRole('button', { name: 'Reintentar' })).toBeNull();
+    unmount();
+
+    dashboard.mockResolvedValue(dash(0));
+    render(<HomeScreen />);
+    block = await today();
+    expect(block).toHaveAttribute('data-kind', 'lever');
+    fireEvent.click(within(block).getByRole('button', { name: 'Practicar Medio a cero' }));
+    expect(startQuiz).toHaveBeenCalledWith('study', 10, { trackId: 'track_cert', domainId: 'd2' });
+  });
+
+  it('si falla el currículo y tocaba practicar, ofrece reintentar en vez de lanzar un quiz a ciegas (43.5)', async () => {
+    curriculum.mockRejectedValue(new Error('500'));
+    readiness.mockResolvedValue({ ...readinessWithLever, domains: [dom('d1', 'A', 60, null), dom('d2', 'B', 40, null)] });
+    const startQuiz = vi.fn();
+    useAppStore.setState({ startQuiz } as never);
+    render(<HomeScreen />);
+    const block = await today();
+    expect(block).toHaveAttribute('data-kind', 'study');
+    expect(within(block).getByText('No se pudo cargar tu ruta.')).toBeInTheDocument();
+    expect(within(block).getByRole('button', { name: 'Reintentar' })).toBeInTheDocument();
+    expect(within(block).queryByRole('button', { name: 'ESTUDIAR AHORA' })).toBeNull();
+  });
 });
+
