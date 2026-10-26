@@ -1,19 +1,21 @@
 """Reportar y bloquear a otro usuario (19.11, App Store 1.2/1.2.1).
 
-Mínimo a propósito: un reporte es un registro para que el dueño lo revise,
-sin cola ni acción automática. Un bloqueo es bidireccional para quien lo
+Mínimo a propósito: un reporte avisa al dueño por correo y espera en su
+bandeja (`admin_moderation.py`) hasta que lo resuelve; sin acción automática. Un bloqueo es bidireccional para quien lo
 sufre — `duels.py` y `social.py` lo consultan para no volver a emparejar ni
 mostrar a ninguna de las dos partes en las ligas del otro.
 """
 
 from __future__ import annotations
 
+import logging
 import uuid
 
 from fastapi import APIRouter, Depends, HTTPException, status
 from sqlalchemy import delete, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from app.core.config import settings
 from app.core.db import get_db
 from app.core.security import get_current_user
 from app.models.moderation import UserBlock, UserReport
@@ -26,6 +28,7 @@ from app.schemas.moderation import (
 )
 
 router = APIRouter()
+logger = logging.getLogger(__name__)
 
 
 @router.post("/report", response_model=UserReportRead, status_code=status.HTTP_201_CREATED)
@@ -37,8 +40,8 @@ async def report_user(
     if payload.reported_user_id == current_user.id:
         raise HTTPException(status.HTTP_400_BAD_REQUEST, "You can't report yourself")
 
-    exists = await db.execute(select(User.id).where(User.id == payload.reported_user_id))
-    if exists.scalar_one_or_none() is None:
+    reported = await db.get(User, payload.reported_user_id)
+    if reported is None:
         raise HTTPException(status.HTTP_404_NOT_FOUND, "User not found")
 
     report = UserReport(
@@ -50,6 +53,17 @@ async def report_user(
     db.add(report)
     await db.commit()
     await db.refresh(report)
+
+    # App Store 1.2 pide responder a tiempo: el dueño se entera por correo.
+    if settings.OWNER_EMAIL:
+        from app.services import email as email_svc
+
+        email_svc.send_report_alert(
+            settings.OWNER_EMAIL, reporter=current_user.username, reported=reported.username,
+            reason=report.reason, context=report.context,
+        )
+    else:
+        logger.warning("user_report sin OWNER_EMAIL: el reporte %s queda solo en la bandeja", report.id)
     return report
 
 

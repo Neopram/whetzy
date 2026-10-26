@@ -6,6 +6,7 @@ from fastapi import APIRouter
 
 from app.api.v1.endpoints import (
     admin,
+    admin_moderation,
     admin_users,
     analytics,
     auth,
@@ -66,6 +67,7 @@ api_router.include_router(push.router, prefix="/push", tags=["push"])
 api_router.include_router(admin.router, prefix="/admin", tags=["admin"])
 api_router.include_router(admin_users.router, prefix="/admin/users", tags=["admin"])
 api_router.include_router(admin_users.log_router, prefix="/admin/action-log", tags=["admin"])
+api_router.include_router(admin_moderation.router, prefix="/admin/moderation", tags=["admin"])
 api_router.include_router(instructor_marketplace.router, prefix="/instructor", tags=["instructor"])
 api_router.include_router(economy.router, prefix="/economy", tags=["economy"])
 api_router.include_router(experiments.router, prefix="/experiments", tags=["experiments"])

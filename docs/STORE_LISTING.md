@@ -64,7 +64,7 @@ para ambas tiendas, ajustando la mención de IAP al proveedor correspondiente
 > En iOS: StoreKit vía RevenueCat (17.14, H.2). En Android: Google Play Billing vía RevenueCat (19.3, H.3).
 > Free tier: sin límite de tiempo, quiz limitados a cupo diario.
 
-**RevenueCat: lo comprobado el 2026-10-20 (D.3; pendiente de decisión del dueño, sin código).**
+**RevenueCat: lo comprobado el 2026-10-20 (D.3). Decidido por el dueño el 2026-10-26 (ADR-74); el SDK y la pantalla, sin escribir.**
 
 - **Precio.** Plan Pro gratis hasta 2.500 $ de ingresos mensuales registrados (MTR); por encima, el 1 % de lo
   registrado. Fuentes: <https://www.revenuecat.com/plans/> («Pay nothing for up to $2,500 in monthly tracked

@@ -1,0 +1,41 @@
+/* Reportar o bloquear a otro alumno (App Store 1.2): una hoja con dos bloques. */
+
+.body { display: grid; gap: var(--le-space-md); }
+
+.form { display: grid; gap: var(--le-space-sm); }
+
+.fieldset { display: grid; gap: var(--le-space-2xs); margin: 0; padding: 0; border: 0; }
+
+.legend {
+  margin-bottom: var(--le-space-xs);
+  font-size: var(--le-fs-sm);
+  font-weight: var(--le-fw-semibold);
+}
+
+.option {
+  display: flex;
+  align-items: center;
+  gap: var(--le-space-xs);
+  min-height: 44px;
+  font-size: var(--le-fs-sm);
+}
+
+.option input { width: 18px; height: 18px; accent-color: var(--le-brand); }
+
+.blockBox {
+  display: grid;
+  gap: var(--le-space-sm);
+  padding-top: var(--le-space-md);
+  border-top: 1px solid var(--le-border);
+}
+
+.hint { margin: 0; color: var(--le-text-secondary); font-size: var(--le-fs-xs); }
+
+.done,
+.error { margin: 0; font-size: var(--le-fs-sm); }
+
+.done { color: var(--le-success-text); }
+.error { color: var(--le-danger-text); }
+
+/* El «⋯» que abre la hoja (ModerationButton), al final de una fila. */
+.moderate { flex-shrink: 0; margin-left: auto; color: var(--le-text-secondary); }

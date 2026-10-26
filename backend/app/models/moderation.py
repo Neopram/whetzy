@@ -1,8 +1,9 @@
 """UGC moderation between users: reporting and blocking (19.11, App Store 1.2/1.2.1).
 
-Minimal on purpose: no moderation queue, no automatic action on a report —
-just a record for the owner to review, and a block that the social surfaces
-(duels, leagues) read to hide each other from blocked pairs.
+Minimal on purpose: no automatic action on a report — a record that mails the
+owner and waits in the owner's inbox (`/admin/moderation/reports`) until it is
+resolved, and a block that the social surfaces (duels, leagues) read to hide
+each other from blocked pairs.
 """
 
 from __future__ import annotations
@@ -39,6 +40,12 @@ class UserReport(Base):
     context: Mapped[str] = mapped_column(String(16), nullable=False)
     created_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), server_default=func.now(), nullable=False
+    )
+    # Abierto mientras `resolved_at` sea nulo (App Store 1.2: «timely responses»).
+    # El motivo de la resolución va en `admin_action_log`, como el resto de acciones.
+    resolved_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+    resolved_by_id: Mapped[uuid.UUID | None] = mapped_column(
+        ForeignKey("users.id", ondelete="SET NULL"), nullable=True
     )
 
     reporter: Mapped[User] = relationship("User", foreign_keys=[reporter_id])

@@ -7,6 +7,8 @@ import { Button } from '../components/common/Button';
 import btn from '../components/common/Button.module.css';
 import { Card } from '../components/common/Card';
 import { TwoFactorSettings } from '../components/profile/TwoFactorSettings';
+import { BlockedUsers } from '../components/profile/BlockedUsers';
+import { HelpContact } from '../components/profile/HelpContact';
 import { ProgressBar } from '../components/common/ProgressBar';
 import { useApi } from '../hooks/useApi';
 import { usePushNotifications } from '../hooks/usePushNotifications';
@@ -454,6 +456,9 @@ export function ProfileScreen() {
             </div>
           )}
           <TwoFactorSettings />
+          {/* App Store 1.2: deshacer un bloqueo y escribir al soporte, sin salir de la app. */}
+          <BlockedUsers />
+          <HelpContact />
         </div>
       </Card>
 

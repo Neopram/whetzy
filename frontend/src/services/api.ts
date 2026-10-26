@@ -298,6 +298,9 @@ async function request<T>(path: string, options: RequestInit = {}, retry = true)
     throw new ApiError(message, res.status, detail);
   }
 
+  // 204 sin cuerpo (desbloquear, App Store 1.2): `res.json()` rechazaba y una
+  // acción que había salido bien en el servidor se pintaba como fallo.
+  if (res.status === 204) return undefined as T;
   return res.json();
 }
 
@@ -1148,6 +1151,8 @@ export interface DuelChallengeResponse {
   skill_id: string;
   questions: QuestionPublic[];
   opponent_username: string;
+  /** App Store 1.2: para reportar o bloquear al rival. */
+  opponent_id: string;
   /** 42.5: al volver a un duelo a medias, las ya contestadas. */
   answered_question_ids?: string[];
 }
@@ -1203,6 +1208,7 @@ export interface DuelSummary {
   status: string;
   skill_id: string;
   opponent_username: string;
+  opponent_id: string;
   opponent_avatar: string;
   your_correct: number | null;
   opponent_correct: number | null;
@@ -1738,6 +1744,29 @@ export const clientEvents = {
   },
 };
 
+/** App Store 1.2 (19.11): reportar y bloquear a otro alumno. */
+export type UserReportReason = 'inappropriate_name' | 'harassment' | 'spam' | 'other';
+export type UserReportContext = 'duel' | 'league' | 'profile' | 'other';
+
+export interface BlockedUser {
+  user_id: string;
+  username: string;
+  display_name: string;
+  blocked_at: string;
+}
+
+export const moderation = {
+  report: (userId: string, reason: UserReportReason, context: UserReportContext) =>
+    request<{ id: string }>('/moderation/report', {
+      method: 'POST',
+      body: JSON.stringify({ reported_user_id: userId, reason, context }),
+    }),
+  block: (userId: string) =>
+    request<BlockedUser>('/moderation/block', { method: 'POST', body: JSON.stringify({ user_id: userId }) }),
+  unblock: (userId: string) => request<void>(`/moderation/block/${userId}`, { method: 'DELETE' }),
+  blocked: () => request<BlockedUser[]>('/moderation/blocked'),
+};
+
 export const privacy = {
   ccpaOptOut: () => request<CcpaOptOutResponse>('/privacy/ccpa-opt-out', { method: 'POST' }),
   ccpaOptIn: () => request<CcpaOptOutResponse>('/privacy/ccpa-opt-out', { method: 'DELETE' }),
@@ -1965,6 +1994,33 @@ export const adminData = {
   deletions: () => request<AdminDeletions>('/admin/gdpr/deletions?status=pending'),
   cancelDeletion: (userId: string) =>
     request<{ id: string; status: string }>(`/admin/gdpr/deletions/${userId}/cancel`, { method: 'POST' }),
+};
+
+/** Bandeja de reportes entre alumnos (App Store 1.2): solo el dueño, con 2FA. */
+export interface AdminReportItem {
+  id: string;
+  reason: UserReportReason;
+  context: UserReportContext;
+  created_at: string;
+  resolved_at: string | null;
+  reporter: { id: string; username: string };
+  reported: { id: string; username: string; display_name: string; status: 'active' | 'suspended'; open_reports: number };
+}
+
+export type AdminReportState = 'open' | 'resolved';
+
+export const adminModeration = {
+  reports(state: AdminReportState = 'open', page = 1) {
+    return request<{ items: AdminReportItem[]; open_count: number; total: number; page: number; page_size: number }>(
+      `/admin/moderation/reports?state=${state}&page=${page}`,
+    );
+  },
+  resolve(id: string, reason: string) {
+    return request<{ ok: boolean; id: string; resolved_at: string }>(
+      `/admin/moderation/reports/${id}/resolve`,
+      { method: 'POST', body: JSON.stringify({ reason }) },
+    );
+  },
 };
 
 export const adminUsers = {

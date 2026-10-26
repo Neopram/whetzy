@@ -23,6 +23,24 @@ Versioning: [Semantic Versioning](https://semver.org/)
 - Streak milestones and buying streak freezes now live in Me → Wallet. Projects open from their track.
 - Today by domain: each exam domain or module with its band and a “Practise” that scopes the quiz to it.
 
+## [Unreleased] — 2026-10-26 (App Store: botón de Apple según la HIG y moderación entre alumnos; ADR-74)
+
+**ES**
+
+- «Continuar con Apple» con el tamaño de letra que pide Apple; al pasar el ratón solo gana sombra.
+- Liga y duelos: «⋯» en cada alumno para reportarlo (nombre inapropiado, acoso, spam u otro) o bloquearlo. Al bloquear desaparece de la pantalla al momento.
+- Perfil: lista de usuarios bloqueados con desbloquear, y «Ayuda y contacto» con el correo de soporte.
+- Un reto de duelo rechazado se explica en tu idioma.
+- Panel del dueño: pestaña Reportes, con los abiertos y los resueltos; resolver pide un motivo y queda en el registro. Cada reporte avisa al dueño por correo.
+
+**EN**
+
+- "Continue with Apple" uses the type size Apple asks for; on hover it only gains a shadow.
+- League and duels: "⋯" on every learner to report them (inappropriate name, harassment, spam or other) or block them. Blocking removes them from the screen at once.
+- Profile: a list of blocked users with unblock, and "Help and contact" with the support address.
+- A rejected duel challenge is explained in your language.
+- Owner panel: a Reports tab with open and resolved reports; resolving asks for a reason and is logged. Every report emails the owner.
+
 ## [Unreleased] — 2026-10-25 (serie 47: toda la app en el formato «estilo Duo», ADR-72; panel del dueño rehecho)
 
 **ES**

@@ -248,7 +248,14 @@
   border-color: var(--le-brand-2);
 }
 
+/* HIG de Apple, botón propio (19.2): el título mide el 43 % del alto (44 px →
+   19 px) y fondo, logo y título siguen en blanco o negro también al pasar el
+   ratón; lo que sí se puede cambiar es la sombra. Lo vigila e2e/apple-boton. */
 .socialApple {
+  height: 44px;
+  padding-block: 0;
+  font-size: 1.1875rem;
+  line-height: 1;
   background: var(--le-oauth-apple-bg);
   border-color: var(--le-oauth-apple-bg);
   color: var(--le-oauth-apple-text);
@@ -261,7 +268,6 @@
 }
 
 /* Las guías de marca piden el mismo botón al pasar el ratón: solo se aclara. */
-.socialApple:hover,
 .socialGoogle:hover {
   filter: brightness(0.92);
 }
@@ -269,6 +275,7 @@
 .socialApple:hover {
   background: var(--le-oauth-apple-bg);
   border-color: var(--le-oauth-apple-bg);
+  box-shadow: var(--le-shadow-md);
 }
 
 .socialGoogle:hover {

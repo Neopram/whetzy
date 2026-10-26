@@ -14,6 +14,8 @@ import { Button } from '../components/common/Button';
 import { emit as emitFx } from '../lib/feedbackFx';
 import { useAppStore } from '../stores/useAppStore';
 import { useStillMotion } from '../lib/useStillMotion';
+import { ReportUserSheet } from '../components/social/ReportUserSheet';
+import { ModerationButton } from '../components/social/ModerationButton';
 
 const TIER_META: Record<string, { icon: GameIconName }> = {
   bronze: { icon: 'bronce' }, silver: { icon: 'plata' }, gold: { icon: 'oro' },
@@ -37,6 +39,10 @@ export function LeagueScreen() {
   const [override, setOverride] = useState<LeagueStandingsResponse | null>(null);
   const [saving, setSaving] = useState(false);
   const [saveError, setSaveError] = useState(false);
+  // App Store 1.2: a quién se reporta o bloquea, y quién ya no se ve tras
+  // bloquearlo (el servidor deja de mandarlo en la próxima carga).
+  const [target, setTarget] = useState<{ id: string; name: string } | null>(null);
+  const [hidden, setHidden] = useState<ReadonlySet<string>>(new Set());
   const data = override ?? fetched.data;
   const { loading, error } = fetched;
   const userId = useAppStore((s) => s.user.id);
@@ -90,13 +96,14 @@ export function LeagueScreen() {
   const leagueName = i18n.exists(`league.tiers.${data.league.tier}`)
     ? t(`league.tiers.${data.league.tier}`)
     : data.league.name;
-  const top3 = data.standings.slice(0, 3);
+  const standings = data.standings.filter((p) => !hidden.has(p.user_id));
+  const top3 = standings.slice(0, 3);
   // 46.13: podio y filas entran escalonados; la ▲ late una vez. El ascenso lo
   // aplica el servidor al abrir la semana (2026-10-21) y se anuncia arriba (47.6).
   const stagger = reduce
     ? {}
     : { 'data-enter': 'stagger', variants: listVariants, initial: 'initial', animate: 'animate' } as const;
-  const rest = data.standings.slice(3);
+  const rest = standings.slice(3);
   // 47.6: una liga no tiene tope de miembros; con 0,055 s fijos entre filas, la
   // 260.ª aparecía a los 14 s. Las filas recortan el total, como el catálogo.
   const rowsStagger = reduce
@@ -158,6 +165,7 @@ export function LeagueScreen() {
                 <span className={styles.podiumAvatar}>{p.avatar_emoji}</span>
                 <span className={styles.podiumName}>{p.display_name.split(' ')[0]}</span>
                 <span className={styles.podiumXp}>{p.xp_earned.toLocaleString()} XP</span>
+                {!p.is_current_user && <ModerationButton name={p.display_name} onClick={() => setTarget({ id: p.user_id, name: p.display_name })} />}
                 <div className={styles.podiumBar} style={{ height: heights[i] }}><span className={styles.podiumMedal}><GameIcon name={medals[i]} size={28} /></span></div>
               </motion.div>
             );
@@ -210,12 +218,21 @@ export function LeagueScreen() {
             {data.demotion_zone > 0 && p.rank > data.total_members - data.demotion_zone && (
               <span className={styles.rowDemote} role="img" aria-label={t('league.demotionZone')}>▼</span>
             )}
+            {!p.is_current_user && <ModerationButton name={p.display_name} onClick={() => setTarget({ id: p.user_id, name: p.display_name })} />}
           </motion.div>
           </Fragment>
           );
         })}
         </motion.div>
       </Card>}
+      <ReportUserSheet
+        key={target?.id ?? 'none'}
+        open={target !== null}
+        user={target ?? { id: '', name: '' }}
+        context="league"
+        onClose={() => setTarget(null)}
+        onBlocked={(id) => setHidden((h) => new Set(h).add(id))}
+      />
     </div>
   );
 }

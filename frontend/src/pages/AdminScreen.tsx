@@ -6,6 +6,7 @@ import { Button } from '../components/common/Button';
 import { ReferralClawback } from '../components/admin/ReferralClawback';
 import { UsersPanel } from '../components/admin/UsersPanel';
 import { ActionLogPanel } from '../components/admin/ActionLogPanel';
+import { ReportsPanel } from '../components/admin/ReportsPanel';
 import { BarList, Chip, DataTable, DayBars, Empty, Grid, KpiCard, Section, Stat, useFmt } from '../components/admin/AdminWidgets';
 import { useApi } from '../hooks/useApi';
 import { adminData, type AdminRange, type AdminSegment } from '../services/api';
@@ -13,13 +14,13 @@ import { AdminForbiddenContext, isForbidden, useAdminForbidden } from '../compon
 import styles from './AdminScreen.module.css';
 
 // 47.9: pestañas por la decisión que ayudan a tomar, no por tabla del backend.
-type Tab = 'summary' | 'growth' | 'revenue' | 'economy' | 'content' | 'ops' | 'security' | 'gdpr' | 'users' | 'log';
-const TABS: Tab[] = ['summary', 'growth', 'revenue', 'economy', 'content', 'ops', 'security', 'gdpr', 'users', 'log'];
+type Tab = 'summary' | 'growth' | 'revenue' | 'economy' | 'content' | 'ops' | 'security' | 'gdpr' | 'users' | 'reports' | 'log';
+const TABS: Tab[] = ['summary', 'growth', 'revenue', 'economy', 'content', 'ops', 'security', 'gdpr', 'users', 'reports', 'log'];
 const RANGES: AdminRange[] = [7, 30, 90];
 const SEGMENTS: AdminSegment[] = ['all', 'es', 'en'];
 const FILTERS: Record<Tab, ('segment' | 'range')[]> = {
   summary: ['segment'], growth: ['segment', 'range'], revenue: ['segment', 'range'], economy: ['segment', 'range'],
-  content: ['segment', 'range'], ops: ['range'], security: [], gdpr: [], users: [], log: [],
+  content: ['segment', 'range'], ops: ['range'], security: [], gdpr: [], users: [], reports: [], log: [],
 };
 
 interface TabProps { range: AdminRange; segment: AdminSegment; guard: <T>(p: Promise<T>) => Promise<T> }
@@ -29,6 +30,8 @@ export function AdminScreen() {
   const [tab, setTab] = useState<Tab>('summary');
   const [range, setRange] = useState<AdminRange>(30);
   const [segment, setSegment] = useState<AdminSegment>('all');
+  // «Ver ficha» desde Reportes (App Store 1.2): la pestaña Usuarios la abre al montarse.
+  const [userToOpen, setUserToOpen] = useState<string | null>(null);
   // Un 401/403 no es un fallo de red: el panel es solo del dueño (#202), y
   // «Reintentar» no lo arregla (axe por ruta, 34.8, 2026-10-24).
   const [forbidden, setForbidden] = useState(false);
@@ -107,7 +110,13 @@ export function AdminScreen() {
         {tab === 'users' && (
           <div className={styles.panel}>
             <h2>{t('admin.panel.users')}</h2>
-            <UsersPanel />
+            <UsersPanel initialUserId={userToOpen ?? undefined} />
+          </div>
+        )}
+        {tab === 'reports' && (
+          <div className={styles.panel}>
+            <h2>{t('producto:adminPanel.reports.title')}</h2>
+            <ReportsPanel onOpenUser={(id) => { setUserToOpen(id); setTab('users'); }} />
           </div>
         )}
         {tab === 'log' && (

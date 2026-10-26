@@ -3022,6 +3022,16 @@ Rama `claude/youthful-allen-i8k7zb-auditoria-tracks`, desde `origin/master` (no 
 - Nivel 2 VERDE en `653afba` (e2e 240, visual 64/64) y CI de GitHub en verde: 47.8 DONE, serie 47 10/10.
 - Siguiente: lo decide el dueño al fusionar #330.
 
+## 2026-10-26 — Revisión de App Store: Apple (19.2), moderación (1.2) y raíl de compras (ADR-74)
+
+- Fusionados por el dueño #335, #336 y #334; `check-deployed` PASS, health 200 y `domain_id` en el OpenAPI de producción.
+- #337: botón de Apple según la HIG con guarda e2e en los dos temas, y moderación entre alumnos (reportar y bloquear
+  en liga y duelos, bloqueados y contacto en el perfil, bandeja del dueño con correo; migración
+  `20261026_report_resolved`). Suite entera del backend en local: 2422 en verde, 0 fallos.
+- ADR-74: el dueño elige RevenueCat + StoreKit/Play Billing para 3.1.1 (fila 17.14); el SDK y la pantalla, sin escribir.
+- CI de GitHub sin runner por la facturación de la cuenta: lo arregla el dueño (Settings → Billing & plans).
+- Siguiente: el punto de la revisión de lanzamiento que elija el dueño.
+
 ## 2026-10-26 — Hoy por dominios fusionado; Hoy «una sola acción» (ADR-75)
 
 - #334 (Hoy por dominios, quiz acotado por módulo o dominio, migración `20261026_quiz_scope`) fusionado por el
@@ -3039,4 +3049,3 @@ Rama `claude/youthful-allen-i8k7zb-auditoria-tracks`, desde `origin/master` (no 
   sale del store, no de una petición de Hoy): fuera.
 - Serie 47 (11/11) retirada de §2 a `LEDGER_HISTORY` §B por la guarda de tamaño; serie 48 abierta (48.1 Hoy,
   48.2 tipografía, 48.3 ADR de Proyectos).
-

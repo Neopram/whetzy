@@ -103,7 +103,7 @@ cualquiera de las dos direcciones, y las ligas ocultan a cada bloqueado de la
 liga del otro (19.11).
 
 ```
-POST   /moderation/report            → {id, reported_id, reason, context, created_at} 🔒 — reason: inappropriate_name|harassment|spam|other
+POST   /moderation/report            → {id, reported_id, reason, context, created_at} 🔒 — reason: inappropriate_name|harassment|spam|other; context: duel|league|profile|other. Avisa al dueño por correo (`OWNER_EMAIL`; sin él, solo queda en la bandeja)
 POST   /moderation/block             → {user_id, username, display_name, blocked_at} 🔒 — idempotente
 DELETE /moderation/block/{user_id}   → 204 🔒
 GET    /moderation/blocked           → [{user_id, username, display_name, blocked_at}] 🔒
@@ -395,6 +395,8 @@ GET  /admin/users ?q&page                → {items[], page, page_size: 20, tota
 GET  /admin/users/{user_id}              → {account, plan, progress, security, gdpr} 🔒 owner con 2FA — la ficha (PLAN_BACKOFFICE B3), con el email completo y sin contraseñas; abrirla escribe una fila `view` en `admin_action_log`; 404 si no existe (44.1)
 POST /admin/users/{user_id}/actions/{action} → {ok, action, data} 🔒 owner con 2FA — B4 (44.2): `resend_verification` (409 si ya está verificado; 503 sin proveedor de correo en producción), `close_sessions` (`jwt_version` + refrescos revocados), `unlock` (borra sus intentos fallidos; `data.cleared`), `grant_plan` (`tier` plus|pro, `days` 1–90), `suspend` (cierra también las sesiones; 409 contra uno mismo) y `reactivate`. Body `{reason}` obligatorio (422 vacío o en blanco); cada una deja fila en `admin_action_log` con motivo y datos; acción desconocida o usuario inexistente 404
 GET  /admin/action-log ?page              → {items[], page, page_size: 20, total} 🔒 owner con 2FA — el registro de administración (pestaña «Registro», 44.3), del más nuevo al más viejo: id, created_at, action, reason, data, actor_username, target_user_id, target_username
+GET  /admin/moderation/reports ?state=open|resolved&page → {items[], open_count, total, page, page_size: 20} 🔒 owner con 2FA — bandeja de reportes entre usuarios (App Store 1.2), del más nuevo al más viejo; `total` del estado pedido, `open_count` de abiertos; cada item: id, reason, context, created_at, resolved_at, reporter {id, username}, reported {id, username, display_name, status, open_reports}
+POST /admin/moderation/reports/{report_id}/resolve → {ok, id, resolved_at} 🔒 owner con 2FA — body `{reason}` obligatorio (422 en blanco); fila `resolve_report` en `admin_action_log` con `data.report_id`; 404 si no existe, 409 `already_resolved`
 ```
 
 ### Metrics & analytics

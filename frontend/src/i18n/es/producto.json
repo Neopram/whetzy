@@ -135,7 +135,8 @@
       "security": "Seguridad",
       "gdpr": "RGPD",
       "users": "Usuarios",
-      "log": "Registro"
+      "log": "Registro",
+      "reports": "Reportes"
     },
     "filters": {
       "segment": "Segmento",
@@ -380,6 +381,73 @@
         "export": "Exportación",
         "deletion": "Borrado"
       }
+    },
+    "reports": {
+      "title": "Reportes de usuarios",
+      "stateLabel": "Estado",
+      "state": {
+        "open": "Abiertos",
+        "resolved": "Resueltos"
+      },
+      "openCount_one": "{{count}} abierto",
+      "openCount_other": "{{count}} abiertos",
+      "empty": "No hay reportes abiertos.",
+      "emptyResolved": "No hay reportes resueltos.",
+      "contexts": {
+        "duel": "Duelo",
+        "league": "Liga",
+        "profile": "Perfil",
+        "other": "Otro"
+      },
+      "openReports_one": "{{count}} reporte abierto",
+      "openReports_other": "{{count}} reportes abiertos",
+      "suspended": "Suspendido",
+      "resolve": "Resolver",
+      "reasonLabel": "Motivo",
+      "confirm": "Marcar resuelto",
+      "cancel": "Cancelar",
+      "openUser": "Ver ficha de {{username}}",
+      "openUserText": "Ver ficha",
+      "resolvedAt": "Resuelto el {{date}}",
+      "error": "No se pudieron cargar los reportes.",
+      "resolveError": "No se pudo resolver. Inténtalo de nuevo."
+    },
+    "logActions": {
+      "resolve_report": "Reporte resuelto"
+    }
+  },
+  "moderation": {
+    "title": "Reportar o bloquear a {{name}}",
+    "menuFor": "Reportar o bloquear a {{name}}",
+    "reasonsLegend": "¿Qué ocurre?",
+    "reasons": {
+      "inappropriate_name": "Nombre inapropiado",
+      "harassment": "Acoso",
+      "spam": "Spam",
+      "other": "Otra cosa"
+    },
+    "send": "Enviar reporte",
+    "sent": "Gracias: lo revisaremos.",
+    "error": "No se pudo enviar. Inténtalo de nuevo.",
+    "block": "Bloquear a {{name}}",
+    "blockHint": "No podrá retarte a duelos ni os veréis en la liga. Puedes deshacerlo desde tu perfil.",
+    "blocked": "Has bloqueado a {{name}}.",
+    "blockError": "No se pudo bloquear. Inténtalo de nuevo.",
+    "close": "Cerrar",
+    "blockedList": {
+      "title": "Usuarios bloqueados",
+      "empty": "No has bloqueado a nadie.",
+      "unblock": "Desbloquear",
+      "unblockLabel": "Desbloquear a {{name}}",
+      "error": "No se pudo cargar la lista."
+    },
+    "contact": {
+      "title": "Ayuda y contacto",
+      "body": "¿Algún problema con otro usuario o con la app? Escríbenos a"
+    },
+    "errors": {
+      "challenge_not_allowed": "No puedes retar a este usuario.",
+      "duel_unavailable": "Este duelo ya no está disponible."
     }
   }
 }

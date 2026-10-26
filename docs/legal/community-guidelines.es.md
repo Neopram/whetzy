@@ -31,24 +31,21 @@ publique para que otros lo lean — estas normas cubren solo el nombre elegido.
 - Contenido sexual explícito, violento o ilegal.
 - Información de contacto de terceros sin su permiso.
 
-## 3. Cómo reportar un nombre de usuario
+## 3. Cómo reportar a otro usuario
 
-Si ves un nombre de usuario o nombre visible que incumple lo anterior, escribe a
-**[CONTACTO DE SOPORTE PENDIENTE DE CONFIRMAR — hoy `support@whetzy.com` aparece en
-`docs/legal/dpa.es.md` §12, pero nadie ha confirmado que sea el buzón que se publicará para
-esto]** con el nombre de usuario exacto y, si puedes, una captura. Lo revisamos y, si
-corresponde, cambiamos o retiramos el nombre.
-
-**Esto es hoy un proceso manual.** No existe todavía un botón de "reportar" dentro de la app
-ni un endpoint que lo automatice — es trabajo de ingeniería pendiente (ledger 19.11, fuera de
-mi terreno: `backend/app/api/v1/endpoints/duels.py` y `admin.py`). Este texto no afirma que
-ese botón exista.
+En la liga y en tus duelos, junto al nombre de cada persona hay un botón «⋯»: **Reportar o
+bloquear**. Eliges el motivo (nombre inapropiado, acoso, spam u otra cosa) y lo envías; nos
+llega al momento y lo revisamos. También puedes escribirnos a
+**[CONTACTO DE SOPORTE PENDIENTE DE CONFIRMAR — `support@whetzy.com`, que la app ya muestra en
+Perfil → Ajustes → Ayuda y contacto; el dominio tiene el enrutado de correo de Cloudflare
+activo, pero nadie ha confirmado que exista la regla de ese buzón]** con el nombre de usuario
+exacto y, si puedes, una captura.
 
 ## 4. Bloquear a otro usuario
 
-Hoy la app **no tiene** una función para bloquear a otro usuario. Si quieres evitar que
-alguien concreto te rete a un duelo, escribe al mismo contacto de soporte del punto 3 y lo
-gestionamos manualmente mientras no exista la función en la app.
+En el mismo botón «⋯», **Bloquear**: esa persona no podrá retarte a duelos, no podréis jugar los
+duelos que teníais pendientes y no os veréis en la liga. Lo deshaces en Perfil → Ajustes →
+Usuarios bloqueados.
 
 ## 5. Qué hacemos con un reporte
 
@@ -59,7 +56,7 @@ repetida puede llevar a la suspensión de la cuenta.
 ---
 
 **Estado**: BORRADOR, no publicado. Pendiente: (a) que el dueño confirme el buzón de
-contacto; (b) revisión profesional (H.20); (c) que ingeniería (S1) decida si esto vive en
-`frontend/src/i18n/{es,en}/legal.json` como página propia o dentro de los Términos
-publicados, y si construye el endpoint de reportar/bloquear que sustituiría el proceso manual
-del punto 3.
+contacto; (b) revisión profesional (H.20); (c) decidir si esto vive en
+`frontend/src/i18n/{es,en}/legal.json` como página propia o dentro de los Términos publicados.
+Reportar y bloquear ya están en la app (App Store 1.2, 2026-10-26): los reportes avisan al dueño
+por correo y esperan en Admin → Reportes hasta que los resuelve.

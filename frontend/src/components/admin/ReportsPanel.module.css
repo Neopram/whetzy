@@ -1,0 +1,33 @@
+/* Admin → Reportes (App Store 1.2): lo común viene de UsersPanel.module.css. */
+
+.states {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--le-space-xs) var(--le-space-md);
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.legend { margin-bottom: var(--le-space-xs); font-size: var(--le-fs-sm); font-weight: var(--le-fw-bold); }
+
+.state {
+  display: flex;
+  align-items: center;
+  gap: var(--le-space-xs);
+  min-height: 44px;
+  font-size: var(--le-fs-sm);
+}
+
+.state input { width: 18px; height: 18px; accent-color: var(--le-brand); }
+
+.item {
+  display: grid;
+  gap: var(--le-space-2xs);
+  padding: var(--le-space-sm);
+  border: 1px solid var(--le-border);
+  border-radius: var(--le-radius-sm);
+  background: var(--le-surface);
+  overflow-wrap: anywhere;
+}
