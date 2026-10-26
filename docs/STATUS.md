@@ -3104,3 +3104,4 @@ Rama `claude/youthful-allen-i8k7zb-auditoria-tracks`, desde `origin/master` (no 
   y su especificidad gana al `--le-fs-input` móvil de `global.css`, así que iOS hace zoom al enfocarlos. Ya pasaba en `master`.
 - Corrección del plan: el cuerpo en el móvil era de 14 px, no de 15. Se añadió `5xl` para no bajar el titular de la
   portada de 60 a 48 px.
+- Verificador §7, ronda 3: CONFIRMADA (visual 64/64 sin `-u` reproducido, vitest 1648/1648, excepciones `[]`). 48.2 DONE.
