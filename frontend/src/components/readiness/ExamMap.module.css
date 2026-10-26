@@ -1,0 +1,94 @@
+/* El mapa del examen (ADR-80). Solo tokens: los tests prohíben literales de color. */
+.wrap {
+  display: grid;
+  gap: var(--le-space-xs);
+  min-width: 0;
+}
+
+.map {
+  display: flex;
+  gap: 3px;
+  height: 52px;
+}
+
+.seg {
+  position: relative;
+  flex-basis: 0;
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--le-border);
+  border-radius: var(--le-radius-sm);
+  background: var(--le-bg-elevated);
+}
+
+.seg[data-selected] { outline: 2px solid var(--le-brand); outline-offset: 1px; }
+
+/* El relleno sube con las respuestas hasta siete; el color, la banda (47.1:
+   los mismos tokens que BandBar). Mientras falte evidencia, el acento de marca
+   y un rayado que se distingue sin depender del color. */
+.fill {
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 0;
+  background: var(--le-brand);
+  opacity: 0.55;
+  transition: height 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.seg[data-band="developing"] .fill { background: var(--le-band-developing); opacity: 0.85; }
+.seg[data-band="strong"] .fill { background: var(--le-band-strong); opacity: 0.9; }
+.seg[data-band="insufficient"]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    135deg,
+    transparent 0 5px,
+    color-mix(in srgb, var(--le-band-insufficient) 22%, transparent) 5px 7px
+  );
+}
+
+.weight {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+}
+
+/* El peso va en una pastilla con fondo de superficie: sobre el relleno ámbar o
+   verde, el texto claro se quedaba en 1,86:1 (axe, e2e liga-preparacion). */
+.weight b {
+  padding: 1px 5px;
+  border-radius: var(--le-radius-sm);
+  background: var(--le-surface);
+  color: var(--le-text);
+  font-family: var(--le-font-mono);
+  font-size: var(--le-fs-xs);
+  font-weight: var(--le-fw-semibold);
+  font-variant-numeric: tabular-nums;
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--le-space-xs) var(--le-space-md);
+  margin: 0;
+  color: var(--le-text-muted);
+  font-size: var(--le-fs-xs);
+}
+
+.swatch {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  margin-right: 4px;
+  border-radius: 3px;
+  vertical-align: -1px;
+}
+.swatch[data-band="strong"] { background: var(--le-band-strong); }
+.swatch[data-band="developing"] { background: var(--le-band-developing); }
+.swatch[data-band="insufficient"] {
+  background: repeating-linear-gradient(135deg, var(--le-band-insufficient) 0 2px, transparent 2px 4px);
+}
+
+.note { flex-basis: 100%; }

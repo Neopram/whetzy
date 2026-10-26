@@ -3105,3 +3105,35 @@ Rama `claude/youthful-allen-i8k7zb-auditoria-tracks`, desde `origin/master` (no 
 - Corrección del plan: el cuerpo en el móvil era de 14 px, no de 15. Se añadió `5xl` para no bajar el titular de la
   portada de 60 a 48 px.
 - Verificador §7, ronda 3: CONFIRMADA (visual 64/64 sin `-u` reproducido, vitest 1648/1648, excepciones `[]`). 48.2 DONE.
+
+## 2026-10-26 (noche, 4) — Sistema Evidencia, oleada 1 (49.1, ADR-80 propuesta)
+
+- Origen: dos capturas del dueño (Hoy con repasos; «Tu estado por dominio») y la petición de detalles útiles e
+  interactivos. Dos prototipos fuera del repo (`whetzy-evidencia.html`, app; `whetzy-landing-evidencia.html`,
+  landing sin comparativa) contrastados contra el código; de ahí ADR-80 (propuesta; firma de A/B/C en H.65).
+- Piezas nuevas: `lib/evidenceMarks.ts` + `components/common/EvidenceMarks` (siete celdas: acierto llena, fallo
+  anillo, la séptima es la puerta; por encima de siete, proporcional y «+N») y `components/readiness/ExamMap`
+  (ancho = peso oficial, relleno = respuestas hacia 7, color = banda; `role="img"`, la lista es el control).
+- Hoy: con repasos vencidos, la pila (`GET /progress/decaying`, solo cuando toca; marcas desde las skills ya
+  cargadas), «+10 XP por acierto · ×2 desde 3 seguidos», llama apagada/encendida según `last_active` (fecha UTC) y
+  «Después» como texto. Sigue con un solo botón (ADR-75; el test lo exige). `GroupSummary` con marcas.
+- Preparación: el mapa sustituye a la `BandBar` de 47.4 (test v2 ajustado), anillo «Desbloquea tu banda» (respuestas
+  que faltan entre todos los dominios), marca en cada fila y etiqueta «Palanca». UiKit con las dos piezas.
+- i18n: 10 claves en `home.*`, 2 en `bands.*`, 6 en `readiness.*`, ES y EN (paridad PASS, 1429/1429).
+- Guardas: `evidenceMarks`, `examMap`, `homeScreen.evidencia`, `readinessScreen.evidencia`. Mutaciones M1 (fallos
+  como aciertos), M2 (ancho sin peso) y M3 (llama siempre apagada) en rojo y restauradas. **Tropiezo:** restaurar
+  con `git checkout` no toca ficheros sin seguimiento y sí devolvió `HomeScreen.tsx` a `master`; se reaplicaron los
+  cambios y se repitió todo. Lección: copia de seguridad con `cp`, nunca `git checkout`, para mutar ficheros nuevos.
+- Vitest 1669/1669 (237 ficheros), `tsc -b` y `oxlint --deny-warnings` a 0, `ledger.py check` OK (ledger a 61.096 de
+  61.440 bytes: la serie 49 va en tres filas cortas).
+- Entorno: el `python3` del contenedor es 3.11 y el backend necesita 3.12 (f-strings con `\`, `scipy==1.18.1`); las
+  puertas se corrieron con el venv 3.12 de `~/.cache/whetzy/venv312` y los requisitos exactos. `check_docs` PASSED.
+- Visual: solo «hoy» cambia (8 capturas: recompensa, «Después» y llama); regeneradas, 64/64 sin `-u`.
+- E2E de Hoy, Preparación, liga, toques, axe y progreso: 76 passed, **6 failed** en la primera pasada. axe vio el peso
+  dentro del tramo del mapa (texto claro sobre el relleno ámbar o verde) a 1,86:1. Arreglado con una pastilla sobre
+  `--le-surface`; `liga-preparacion` y `axe-rutas` repetidas: 54 passed.
+- Nivel 2 sobre `b98c3a08`: todo verde salvo **un test del backend**, `test_ningun_texto_llama_oficial_al_certificado_de_whetzy`,
+  en rojo también en `master`. Lo rompió el aviso de marcas de ADR-76 (`d863c07d`, de esta misma sesión), que dice que
+  Whetzy *no* emite la certificación oficial. La guarda acepta ahora solo esa negación con su verbo, y un test nuevo
+  comprueba que «certificación oficial Whetzy» sigue en rojo (mutación vista en rojo y restaurada). Los textos legales no
+  se tocan (ADR-55). El e2e del nivel 2 se cortó por el `timeout` de 3.500 s (102 pasados hasta ahí, ningún fallo).

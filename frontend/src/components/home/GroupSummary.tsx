@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import type { EvidenceBand } from '../../lib/evidenceBand';
 import { useStillMotion } from '../../lib/useStillMotion';
 import { Button } from '../common/Button';
+import { EvidenceMarks } from '../common/EvidenceMarks';
 import styles from './GroupSummary.module.css';
 
 export interface GroupRow {
@@ -74,6 +75,8 @@ export function GroupSummary({ kind, rows, onAction, children }: {
               {row.lockReason && <span>{row.lockReason}</span>}
               {row.answers > 0 && <b>{t('bands.evidence', { answers: row.answers, correct: row.correct })}</b>}
             </p>
+            {/* ADR-80: la marca de evidencia, la misma pieza que en Preparación y Rutas. */}
+            {row.answers > 0 && <EvidenceMarks attempts={row.answers} correct={row.correct} band={row.band} size="sm" />}
             {row.action && (
               <Button type="button" variant="ghost" size="sm" className={styles.action} onClick={() => onAction(row)}>
                 {t(row.action === 'practice' ? 'home.practiceGroup' : 'home.lessonFirst')}

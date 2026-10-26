@@ -73,6 +73,15 @@ def test_precios_adr41_unica_fuente() -> None:
 
 
 FORBIDDEN = re.compile(r"certificaci[oó]n oficial|official certification", re.IGNORECASE)
+# ADR-76: el aviso de marcas dice justo lo contrario, que Whetzy NO emite la
+# certificación oficial. Esa negación, con su verbo delante, es la única forma
+# permitida; se quita de la línea antes de buscar. «Certificación oficial
+# Whetzy» sigue fallando.
+DISCLAIMER = re.compile(
+    r"(?:ni|no) emite (?:la|las|sus) certificaci[oó]n(?:es)? oficial(?:es)?"
+    r"|(?:does not|doesn't|do not) issue (?:the |their )?official certifications?",
+    re.IGNORECASE,
+)
 ROOT = Path(__file__).resolve().parents[2]
 
 
@@ -86,6 +95,16 @@ def test_ningun_texto_llama_oficial_al_certificado_de_whetzy() -> None:
         for p in base.rglob("*")
         if p.suffix in {".json", ".ts", ".tsx", ".py"} and ".test." not in p.name
         for n, line in enumerate(p.read_text(encoding="utf-8").splitlines(), 1)
-        if FORBIDDEN.search(line)
+        if FORBIDDEN.search(DISCLAIMER.sub("", line))
     ]
     assert hits == []
+
+
+def test_el_aviso_de_marcas_no_abre_la_puerta_a_llamar_oficial_al_certificado() -> None:
+    """La excepción de ADR-76 cubre solo la negación con su verbo."""
+    assert not FORBIDDEN.search(DISCLAIMER.sub("", "Whetzy no está afiliada ni emite la certificación oficial."))
+    assert not FORBIDDEN.search(DISCLAIMER.sub("", "Whetzy does not issue the official certification."))
+    assert FORBIDDEN.search(DISCLAIMER.sub("", "Tu certificación oficial Whetzy"))
+    assert FORBIDDEN.search(DISCLAIMER.sub("", "Get your official certification with Whetzy"))
+    # La negación no blanquea una afirmación en la misma línea.
+    assert FORBIDDEN.search(DISCLAIMER.sub("", "No emite la certificación oficial del proveedor, pero sí su certificación oficial Whetzy"))

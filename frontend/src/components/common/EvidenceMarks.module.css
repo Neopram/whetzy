@@ -1,0 +1,52 @@
+/* La marca de evidencia (ADR-80). Solo tokens: los tests prohíben literales de color. */
+.marks {
+  --mark: var(--le-brand);
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+
+.sm { --cell: 8px; }
+.md { --cell: 10px; gap: 4px; }
+.lg { --cell: 14px; gap: 5px; }
+
+/* El color es la banda que sostienen las respuestas (47.1: los mismos tokens
+   que BandBar y Rutas). Sin banda, el acento de marca. */
+.marks[data-band="strong"] { --mark: var(--le-band-strong); }
+.marks[data-band="developing"] { --mark: var(--le-band-developing); }
+.marks[data-band="insufficient"] { --mark: var(--le-brand); }
+
+.cell {
+  display: block;
+  width: var(--cell);
+  height: var(--cell);
+  border-radius: 30%;
+  border: 1.5px solid var(--le-text-muted);
+  transition: background 160ms, border-color 160ms;
+}
+
+/* Acierto: llena. Fallo: anillo del mismo color. La séptima, mientras falte,
+   es la puerta a la banda: borde discontinuo. */
+.cell[data-cell="ok"] { background: var(--mark); border-color: var(--mark); }
+.cell[data-cell="ko"] { border-color: var(--mark); border-width: 2.5px; }
+.cell[data-gate] { border-style: dashed; }
+
+/* Las celdas de ahora mismo entran creciendo (nivel 2 del dial); con
+   `data-fx` en 0 o 1, global.css las deja quietas. */
+.cell[data-new] { animation: mark-in 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+
+@keyframes mark-in {
+  0% { transform: scale(0.3); }
+  60% { transform: scale(1.35); }
+  100% { transform: scale(1); }
+}
+
+.extra {
+  margin-left: 2px;
+  color: var(--le-text-muted);
+  font-family: var(--le-font-mono);
+  font-size: var(--le-fs-xs);
+  font-variant-numeric: tabular-nums;
+}

@@ -5,7 +5,8 @@ import { listItemVariants, listVariants } from '../lib/motion';
 import { useAppStore } from '../stores/useAppStore';
 import { useApi } from '../hooks/useApi';
 import { bandForDomain, examBand, MIN_EVIDENCE_ANSWERS } from '../lib/evidenceBand';
-import { BandBar } from '../components/common/BandBar';
+import { ExamMap } from '../components/readiness/ExamMap';
+import { EvidenceMarks } from '../components/common/EvidenceMarks';
 import { content as contentApi, exams, type CertificationReadiness, type DomainReadiness, type TrackRead } from '../services/api';
 import { RetiredCertNotice } from '../components/common/RetiredCertNotice';
 import { LeverCard } from '../components/readiness/LeverCard';
@@ -71,6 +72,10 @@ export function ReadinessScreen({ trackId, onExit }: Props) {
   const domains = [...data.domains].sort((a, b) => b.weight_pct - a.weight_pct);
   const lever = biggestLever(data.domains);
   const name = (d: DomainReadiness) => (lang === 'en' ? d.name_en : d.name_es);
+  // ADR-80: lo que falta, entre todos los dominios, para que cada uno tenga
+  // banda (siete respuestas); el anillo se llena con las que ya hay.
+  const toBand = domains.reduce((sum, d) => sum + Math.max(0, MIN_EVIDENCE_ANSWERS - (d.answers ?? 0)), 0);
+  const toBandMax = MIN_EVIDENCE_ANSWERS * domains.length;
 
   return (
     <div className={styles.screen}>
@@ -98,15 +103,22 @@ export function ReadinessScreen({ trackId, onExit }: Props) {
             ? t('readiness.whyInsufficient', { n: MIN_EVIDENCE_ANSWERS })
             : t(`bands.why.${band}`)}
         </p>
-        {/* 47.4 (ADR-72): cuántos dominios hay en cada estado, a la vista; los
-            recuentos salen de la misma banda que cada dominio lleva abajo. */}
+        {/* ADR-80 (decisión B): el mapa del examen sustituye a la barra de
+            recuentos de 47.4: un tramo por dominio, ancho = peso oficial,
+            relleno = respuestas hacia la banda, color = la misma banda que
+            cada dominio lleva abajo. La lista de abajo es el control. */}
         <p className={styles.eyebrow}>{t('producto:readiness.domainsByBand')}</p>
-        <BandBar
-          className={styles.bandBar}
-          strong={domainBands.filter((b) => b === 'strong').length}
-          developing={domainBands.filter((b) => b === 'developing').length}
-          insufficient={domainBands.filter((b) => b === 'insufficient').length}
-        />
+        <ExamMap className={styles.map} domains={domains} lang={lang === 'en' ? 'en' : 'es'} />
+      </section>
+
+      <section className={styles.unlock} aria-label={t('readiness.unlockBand')} data-testid="readiness-unlock">
+        <div className={styles.ring} style={{ '--p': toBandMax > 0 ? Math.round(((toBandMax - toBand) / toBandMax) * 100) : 0 } as React.CSSProperties} aria-hidden="true">
+          <span className={styles.ringValue}>{toBand}</span>
+        </div>
+        <div>
+          <p className={styles.unlockTitle}>{t('readiness.unlockBand')}</p>
+          <p className={styles.unlockSub}>{toBand > 0 ? t('readiness.unlockSub', { count: toBand }) : t('readiness.unlockDone')}</p>
+        </div>
       </section>
 
       {lever && <LeverCard lever={lever} name={name(lever)} onPractice={() => startQuiz('study', 10, { trackId })} />}
@@ -129,6 +141,13 @@ export function ReadinessScreen({ trackId, onExit }: Props) {
               <span>{t('readiness.skillsAssessed', { assessed: d.skills_assessed, total: d.skills_total })}</span>
               <b>{(d.answers ?? 0) > 0 ? t('bands.evidence', { answers: d.answers, correct: d.correct }) : t('readiness.notPractised')}</b>
             </p>
+            {/* ADR-80: la marca de evidencia y, en la palanca, su etiqueta. */}
+            {((d.answers ?? 0) > 0 || lever?.domain_id === d.domain_id) && (
+              <div className={styles.domainMarks}>
+                {(d.answers ?? 0) > 0 && <EvidenceMarks attempts={d.answers ?? 0} correct={d.correct ?? 0} band={bandForDomain(d)} />}
+                {lever?.domain_id === d.domain_id && <span className={styles.leverTag} data-testid="lever-tag">{t('readiness.leverTag')}</span>}
+              </div>
+            )}
           </motion.li>
         ))}
       </motion.ul>

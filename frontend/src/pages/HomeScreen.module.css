@@ -239,3 +239,99 @@
   flex-direction: column;
   gap: var(--le-space-sm);
 }
+
+/* ── ADR-80: pila de repasos, «Después» y llama ────────────────────────── */
+
+.reviewStack {
+  display: grid;
+  gap: var(--le-space-xs);
+}
+
+.reward {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--le-space-2xs);
+  color: var(--le-text-secondary);
+  font-size: var(--le-fs-sm);
+  font-weight: var(--le-fw-semibold);
+}
+
+.stackList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--le-space-2xs);
+}
+
+/* Un repaso por fila: nombre, cuándo vence y su marca de evidencia. No es un
+   control: Hoy sigue con un solo botón (ADR-75). */
+.stackItem {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 2px var(--le-space-sm);
+  align-items: center;
+  padding: var(--le-space-xs) var(--le-space-sm);
+  border: 1px solid var(--le-border);
+  border-radius: var(--le-radius-sm);
+  background: var(--le-surface);
+}
+
+.stackName {
+  font-size: var(--le-fs-sm);
+  font-weight: var(--le-fw-semibold);
+  overflow-wrap: anywhere;
+}
+
+.stackDue {
+  grid-row: 2;
+  color: var(--le-text-muted);
+  font-size: var(--le-fs-xs);
+}
+
+.stackItem[data-overdue] .stackDue { color: var(--le-danger-text); font-weight: var(--le-fw-semibold); }
+
+.stackMarks { grid-column: 2; grid-row: 1 / 3; }
+
+.after {
+  color: var(--le-text-muted);
+  font-size: var(--le-fs-xs);
+}
+
+.afterLabel {
+  color: var(--le-text-secondary);
+  font-weight: var(--le-fw-bold);
+  letter-spacing: var(--le-ls-caps);
+  text-transform: uppercase;
+}
+
+.streakLine {
+  display: flex;
+  align-items: center;
+  gap: var(--le-space-xs);
+}
+
+/* La llama: apagada (gris) hasta que la actividad de hoy cuenta; encendida,
+   respira (nivel 2 del dial; con data-fx a 0 o 1, quieta). */
+.flame {
+  flex: none;
+  filter: grayscale(1) opacity(0.45);
+  transition: filter 220ms;
+}
+
+.streakLine[data-lit] .flame {
+  filter: none;
+  animation: flame-breathe 2.4s ease-in-out infinite;
+}
+
+@keyframes flame-breathe {
+  50% { transform: translateY(-2px) scale(1.04); }
+}
+
+.flameState {
+  display: block;
+  color: var(--le-text-muted);
+  font-size: var(--le-fs-xs);
+}
+
+.streakLine[data-lit] .flameState { color: var(--le-success-text); }
