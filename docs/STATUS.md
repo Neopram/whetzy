@@ -3132,3 +3132,8 @@ Rama `claude/youthful-allen-i8k7zb-auditoria-tracks`, desde `origin/master` (no 
 - E2E de Hoy, Preparación, liga, toques, axe y progreso: 76 passed, **6 failed** en la primera pasada. axe vio el peso
   dentro del tramo del mapa (texto claro sobre el relleno ámbar o verde) a 1,86:1. Arreglado con una pastilla sobre
   `--le-surface`; `liga-preparacion` y `axe-rutas` repetidas: 54 passed.
+- Nivel 2 sobre `b98c3a08`: todo verde salvo **un test del backend**, `test_ningun_texto_llama_oficial_al_certificado_de_whetzy`,
+  en rojo también en `master`. Lo rompió el aviso de marcas de ADR-76 (`d863c07d`, de esta misma sesión), que dice que
+  Whetzy *no* emite la certificación oficial. La guarda acepta ahora solo esa negación con su verbo, y un test nuevo
+  comprueba que «certificación oficial Whetzy» sigue en rojo (mutación vista en rojo y restaurada). Los textos legales no
+  se tocan (ADR-55). El e2e del nivel 2 se cortó por el `timeout` de 3.500 s (102 pasados hasta ahí, ningún fallo).
