@@ -114,6 +114,7 @@ async def test_with_data_every_field_and_every_list_element_has_its_type(
     from app.models.admin import AdminActionLog, GDPRRequest
     from app.models.auth import AuditLog, LoginAttempt
     from app.models.economy import CreditLedger, Referral
+    from app.models.moderation import UserReport
     from app.models.question_report import QuestionReport
     from app.models.session import Response, StudySession
     from app.models.tutor_usage import TutorUsage
@@ -150,6 +151,9 @@ async def test_with_data_every_field_and_every_list_element_has_its_type(
             target_user_id=user.id,
             action="grant_plan",
             reason="prueba",
+        ),
+        UserReport(
+            reporter_id=plus_user.id, reported_id=user.id, reason="harassment", context="league"
         ),
     ]
     seeded += [

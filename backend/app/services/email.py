@@ -284,6 +284,27 @@ border-radius:6px;text-decoration:none;">Go to Whetzy</a></p>
 <p>Thank you for your patience.</p>""",
         },
     },
+    # 1.2 (App Store): aviso al dueño de cada reporte entre usuarios, para
+    # responder a tiempo. Va a `OWNER_EMAIL`; los nombres los eligen alumnos y
+    # `_render` los escapa.
+    "user_report_alert": {
+        "es": {
+            "subject": "Nuevo reporte en Whetzy: {reported}",
+            "html": """\
+<h2>Nuevo reporte</h2>
+<p><strong>{reporter}</strong> reportó a <strong>{reported}</strong>.</p>
+<p><strong>Motivo:</strong> {reason} · <strong>Dónde:</strong> {context}</p>
+<p>Revísalo en la bandeja de reportes del panel: <a href="{reports_url}">{reports_url}</a></p>""",
+        },
+        "en": {
+            "subject": "New report on Whetzy: {reported}",
+            "html": """\
+<h2>New report</h2>
+<p><strong>{reporter}</strong> reported <strong>{reported}</strong>.</p>
+<p><strong>Reason:</strong> {reason} · <strong>Where:</strong> {context}</p>
+<p>Review it in the panel's reports inbox: <a href="{reports_url}">{reports_url}</a></p>""",
+        },
+    },
 }
 
 
@@ -543,6 +564,17 @@ def send_support_ticket(to: str, name: str, ticket_id: str, subject: str, lang: 
     """Send support ticket acknowledgment email."""
     subject_line, html = _render("support_ticket", lang, name=name, ticket_id=ticket_id, subject=subject)
     _dispatch(to, subject_line, html)
+
+
+def send_report_alert(to: str, *, reporter: str, reported: str, reason: str, context: str, lang: str = "es") -> None:
+    """Avisa al dueño de un reporte nuevo (App Store 1.2: «timely responses to concerns»)."""
+    from app.core.config import settings
+
+    subject, html = _render(
+        "user_report_alert", lang, reporter=reporter, reported=reported, reason=reason, context=context,
+        reports_url=f"{settings.FRONTEND_BASE_URL}/admin",
+    )
+    _dispatch(to, subject, html)
 
 
 def send_support_resolved(to: str, name: str, ticket_id: str, resolution: str, lang: str = "es") -> None:

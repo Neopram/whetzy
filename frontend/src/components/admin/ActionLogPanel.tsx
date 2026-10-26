@@ -47,7 +47,7 @@ export function ActionLogPanel() {
         {items.map((it) => (
           <li key={it.id} className={`${styles.row} ${styles.static}`}>
             <span className={styles.muted}>{when(it.created_at)}</span>
-            <span className={styles.username}>{t(`admin.log.actions.${it.action}`, { defaultValue: it.action })}</span>
+            <span className={styles.username}>{t([`admin.log.actions.${it.action}`, `producto:adminPanel.logActions.${it.action}`], { defaultValue: it.action })}</span>
             <span>{it.actor_username ?? '—'} → {it.target_username ?? '—'}</span>
             <span className={styles.muted}>{it.reason ?? '—'}</span>
           </li>

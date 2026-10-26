@@ -127,7 +127,7 @@ for (const width of [390, 1280]) {
     await serveAdminBodies(page);
     await page.goto('/admin');
     await expect(page.getByTestId(/^kpi-/).first()).toBeVisible();
-    for (const tab of ['Resumen', 'Crecimiento', 'Ingresos', 'Economía', 'Contenido', 'Operación', 'Seguridad', 'RGPD']) {
+    for (const tab of ['Resumen', 'Crecimiento', 'Ingresos', 'Economía', 'Contenido', 'Operación', 'Seguridad', 'RGPD', 'Reportes']) {
       await page.getByRole('tab', { name: tab, exact: true }).click();
       await expect(page.getByRole('tab', { name: tab, exact: true })).toHaveAttribute('aria-selected', 'true');
       await expect(page.getByRole('heading', { level: 2 }).first()).toBeVisible();
