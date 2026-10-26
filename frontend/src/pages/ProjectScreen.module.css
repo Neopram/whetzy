@@ -17,7 +17,7 @@
 .backBtn {
   background: none;
   border: none;
-  font-size: 1.25rem;
+  font-size: var(--le-fs-lg);
   cursor: pointer;
   color: var(--le-text);
   padding: var(--le-space-xs);
@@ -110,7 +110,7 @@
 .stepInstructions {
   font-size: var(--le-fs-sm);
   color: var(--le-text-secondary);
-  line-height: 1.6;
+  line-height: var(--le-lh-relaxed);
   white-space: pre-wrap;
 }
 
@@ -145,7 +145,7 @@
   max-height: 25vh;
   overflow-y: auto;
   font-family: 'JetBrains Mono', monospace;
-  font-size: 13px;
+  font-size: var(--le-fs-sm);
   border-top: 1px solid var(--le-border);
   background: var(--le-bg);
 }

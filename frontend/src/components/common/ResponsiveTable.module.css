@@ -11,7 +11,7 @@
 
 .scrollHint {
   display: none;
-  font-size: 0.72rem;
+  font-size: var(--le-fs-xs);
   color: var(--le-text-muted);
   text-align: right;
   padding: 0.35rem 0.75rem;
@@ -39,7 +39,7 @@
   padding: 0.85rem 1rem;
   text-align: left;
   border-bottom: 1px solid var(--le-border);
-  font-size: 0.88rem;
+  font-size: var(--le-fs-sm);
 }
 
 .tableWrapper th {
@@ -47,8 +47,8 @@
   color: var(--le-text-secondary);
   font-weight: 600;
   text-transform: uppercase;
-  font-size: 0.75rem;
-  letter-spacing: 0.05em;
+  font-size: var(--le-fs-sm);
+  letter-spacing: var(--le-ls-caps);
   position: sticky;
   top: 0;
   z-index: 2;

@@ -37,9 +37,9 @@ export function TopBar() {
       <div className={styles.right}>
         {!isOnline && (
           <div style={{
-            fontSize: 11, fontWeight: 700, color: 'var(--le-text-inverse)',
+            fontSize: 'var(--le-fs-xs)', fontWeight: 700, color: 'var(--le-text-inverse)',
             background: isSyncing ? 'var(--le-brand)' : 'var(--le-orange)',
-            borderRadius: 8, padding: '3px 8px', lineHeight: 1.4,
+            borderRadius: 8, padding: '3px 8px', lineHeight: 'var(--le-lh-snug)',
           }}>
             {isSyncing ? t('offline.syncing') : pendingAnswers > 0 ? t('offline.noConnectionWithCount', { count: pendingAnswers }) : t('offline.noConnection')}
           </div>

@@ -7,21 +7,21 @@
 }
 
 .title {
-  font-size: 1.5rem;
+  font-size: var(--le-fs-xl);
   font-weight: 800;
   margin: 0 0 var(--le-space-sm);
 }
 
 .body {
-  font-size: 0.95rem;
-  line-height: 1.6;
+  font-size: var(--le-fs-base);
+  line-height: var(--le-lh-relaxed);
   color: var(--le-text-secondary);
   margin: 0 0 var(--le-space-md);
 }
 
 .error {
-  font-size: 0.95rem;
-  line-height: 1.6;
+  font-size: var(--le-fs-base);
+  line-height: var(--le-lh-relaxed);
   color: var(--le-danger);
   margin: 0 0 var(--le-space-md);
 }
@@ -34,8 +34,8 @@
 
 .legal {
   margin-top: var(--le-space-lg);
-  font-size: 0.8rem;
-  line-height: 1.5;
+  font-size: var(--le-fs-sm);
+  line-height: var(--le-lh-normal);
   color: var(--le-text-secondary);
 }
 
@@ -47,8 +47,8 @@
   display: flex;
   gap: var(--le-space-sm);
   align-items: flex-start;
-  font-size: 0.9rem;
-  line-height: 1.5;
+  font-size: var(--le-fs-base);
+  line-height: var(--le-lh-normal);
   margin: 0 0 var(--le-space-md);
   cursor: pointer;
 }
@@ -104,7 +104,7 @@
 }
 
 .price strong {
-  font-size: 1.75rem;
+  font-size: var(--le-fs-2xl);
   font-weight: 800;
   color: var(--le-text);
 }
@@ -113,8 +113,8 @@
   list-style: disc;
   margin: 0;
   padding-left: 1.2rem;
-  font-size: 0.9rem;
-  line-height: 1.6;
+  font-size: var(--le-fs-base);
+  line-height: var(--le-lh-relaxed);
 }
 
 .trust {
@@ -123,8 +123,8 @@
   list-style: none;
   margin: var(--le-space-md) 0 0;
   padding: 0;
-  font-size: 0.85rem;
-  line-height: 1.5;
+  font-size: var(--le-fs-sm);
+  line-height: var(--le-lh-normal);
   color: var(--le-text-secondary);
 }
 
@@ -135,6 +135,6 @@
 
 .details {
   margin: 0 0 var(--le-space-md);
-  font-size: 0.8rem;
+  font-size: var(--le-fs-sm);
   color: var(--le-text-secondary);
 }

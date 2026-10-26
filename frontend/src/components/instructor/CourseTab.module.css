@@ -13,7 +13,7 @@
 
 .header h2 {
   margin: 0;
-  font-size: 1.5rem;
+  font-size: var(--le-fs-xl);
   color: var(--le-text);
 }
 
@@ -42,7 +42,7 @@
 .formGroup label {
   font-weight: 500;
   color: var(--le-text);
-  font-size: 0.95rem;
+  font-size: var(--le-fs-base);
 }
 
 .formGroup input,
@@ -50,7 +50,7 @@
   padding: 0.75rem;
   border: 1px solid var(--le-border);
   border-radius: 4px;
-  font-size: 1rem;
+  font-size: var(--le-fs-base);
   font-family: inherit;
   background-color: var(--le-bg);
   color: var(--le-text);
@@ -91,14 +91,14 @@
 
 .courseHeader h3 {
   margin: 0;
-  font-size: 1.25rem;
+  font-size: var(--le-fs-lg);
   color: var(--le-text);
 }
 
 .status {
   padding: 0.4rem 0.8rem;
   border-radius: 20px;
-  font-size: 0.85rem;
+  font-size: var(--le-fs-sm);
   font-weight: 600;
   text-transform: uppercase;
   white-space: nowrap;
@@ -122,7 +122,7 @@
 .description {
   margin: 0 0 1.5rem 0;
   color: var(--le-text-secondary);
-  font-size: 0.95rem;
+  font-size: var(--le-fs-base);
 }
 
 .stats {
@@ -138,14 +138,14 @@
 }
 
 .stats strong {
-  font-size: 0.85rem;
+  font-size: var(--le-fs-sm);
   color: var(--le-text-secondary);
   text-transform: uppercase;
   font-weight: 600;
 }
 
 .stats span {
-  font-size: 1.25rem;
+  font-size: var(--le-fs-lg);
   font-weight: 700;
   color: var(--le-text);
 }

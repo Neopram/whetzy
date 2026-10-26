@@ -4,7 +4,7 @@
 
 .container h2 {
   margin-bottom: 2rem;
-  font-size: 1.5rem;
+  font-size: var(--le-fs-xl);
   color: var(--le-text);
 }
 
@@ -12,7 +12,7 @@
   text-align: center;
   padding: 2rem;
   color: var(--le-text-secondary);
-  font-size: 1rem;
+  font-size: var(--le-fs-base);
 }
 
 .metricsGrid {
@@ -41,23 +41,23 @@
 }
 
 .metricLabel {
-  font-size: 0.85rem;
+  font-size: var(--le-fs-sm);
   color: var(--le-text-secondary);
   text-transform: uppercase;
   font-weight: 600;
-  letter-spacing: 0.5px;
+  letter-spacing: var(--le-ls-caps);
   margin-bottom: 0.5rem;
 }
 
 .metricValue {
-  font-size: 2rem;
+  font-size: var(--le-fs-2xl);
   font-weight: 700;
   color: var(--le-text);
   margin-bottom: 0.5rem;
 }
 
 .metricDescription {
-  font-size: 0.85rem;
+  font-size: var(--le-fs-sm);
   color: var(--le-text-secondary);
 }
 
@@ -71,7 +71,7 @@
 .section h3 {
   margin-top: 0;
   margin-bottom: 1.5rem;
-  font-size: 1.25rem;
+  font-size: var(--le-fs-lg);
   color: var(--le-text);
 }
 
@@ -96,13 +96,13 @@
 }
 
 .splitRow strong {
-  font-size: 1.1rem;
+  font-size: var(--le-fs-md);
   color: var(--le-brand);
   font-weight: 700;
 }
 
 .example {
-  font-size: 0.9rem;
+  font-size: var(--le-fs-base);
   color: var(--le-text-secondary);
 }
 
@@ -121,7 +121,7 @@
   }
 
   .metricValue {
-    font-size: 1.5rem;
+    font-size: var(--le-fs-xl);
   }
 
   .section {

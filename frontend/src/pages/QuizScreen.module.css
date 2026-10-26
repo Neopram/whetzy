@@ -156,14 +156,14 @@
   color: var(--le-brand-text);
   font-size: var(--le-fs-xs);
   font-weight: var(--le-fw-bold);
-  letter-spacing: 0.06em;
+  letter-spacing: var(--le-ls-caps);
   text-transform: uppercase;
 }
 
 .selectionReason {
   color: var(--le-text-muted);
   font-weight: var(--le-fw-regular);
-  letter-spacing: 0;
+  letter-spacing: var(--le-ls-normal);
   text-transform: none;
 }
 
@@ -183,7 +183,7 @@
 .questionText {
   font-size: var(--le-fs-lg);
   font-weight: var(--le-fw-semibold);
-  line-height: 1.4;
+  line-height: var(--le-lh-snug);
   white-space: pre-wrap;
 }
 
@@ -193,7 +193,7 @@
   overflow-x: auto;
   font-family: var(--le-font-mono);
   font-size: var(--le-fs-sm);
-  line-height: 1.6;
+  line-height: var(--le-lh-relaxed);
   white-space: pre;
 }
 
@@ -334,7 +334,7 @@
 .outputLabel {
   font-size: var(--le-fs-xs);
   font-weight: var(--le-fw-bold);
-  letter-spacing: 0.06em;
+  letter-spacing: var(--le-ls-caps);
   text-transform: uppercase;
   color: var(--le-text-secondary);
 }
@@ -370,7 +370,7 @@
 .explanationHeader {
   font-size: var(--le-fs-xs);
   font-weight: var(--le-fw-bold);
-  letter-spacing: 0.06em;
+  letter-spacing: var(--le-ls-caps);
   text-transform: uppercase;
   color: var(--le-danger-text);
 }
@@ -379,7 +379,7 @@
 
 .explanationText {
   font-size: var(--le-fs-sm);
-  line-height: 1.6;
+  line-height: var(--le-lh-relaxed);
   color: var(--le-text);
 }
 

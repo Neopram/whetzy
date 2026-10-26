@@ -28,7 +28,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 40px;
+  font-size: var(--le-fs-3xl);
   font-weight: 700;
   color: var(--le-text-inverse);
 }
@@ -42,26 +42,26 @@
 
 .profileInfo h1 {
   margin: 0 0 var(--le-space-2xs) 0;
-  font-size: 24px;
+  font-size: var(--le-fs-xl);
   font-weight: 700;
 }
 
 .handle {
   margin: 0 0 var(--le-space-xs) 0;
   color: var(--le-brand);
-  font-size: 14px;
+  font-size: var(--le-fs-sm);
 }
 
 .bio {
   margin: 0 0 var(--le-space-xs) 0;
   color: var(--le-text-secondary);
-  font-size: 14px;
-  line-height: 1.5;
+  font-size: var(--le-fs-base);
+  line-height: var(--le-lh-normal);
 }
 
 .joined {
   margin: 0;
-  font-size: 12px;
+  font-size: var(--le-fs-sm);
   color: var(--le-text-muted);
 }
 
@@ -84,14 +84,14 @@
 }
 
 .statValue {
-  font-size: 24px;
+  font-size: var(--le-fs-xl);
   font-weight: 700;
   color: var(--le-brand);
-  line-height: 1;
+  line-height: var(--le-lh-none);
 }
 
 .statLabel {
-  font-size: 12px;
+  font-size: var(--le-fs-sm);
   color: var(--le-text-secondary);
   margin-top: var(--le-space-xs);
   text-align: center;
@@ -107,7 +107,7 @@
 .certificatesSection h2,
 .projectsSection h2 {
   margin: 0;
-  font-size: 18px;
+  font-size: var(--le-fs-md);
   font-weight: 600;
 }
 
@@ -128,7 +128,7 @@
 }
 
 .certIcon {
-  font-size: 32px;
+  font-size: var(--le-fs-2xl);
 }
 
 .certInfo {
@@ -137,13 +137,13 @@
 
 .certName {
   margin: 0 0 var(--le-space-2xs) 0;
-  font-size: 14px;
+  font-size: var(--le-fs-base);
   font-weight: 600;
 }
 
 .certDate {
   margin: 0;
-  font-size: 12px;
+  font-size: var(--le-fs-sm);
   color: var(--le-text-secondary);
 }
 
@@ -175,9 +175,9 @@
 
 .projectCard h3 {
   margin: 0 0 var(--le-space-xs) 0;
-  font-size: 14px;
+  font-size: var(--le-fs-base);
   font-weight: 600;
-  line-height: 1.3;
+  line-height: var(--le-lh-snug);
 }
 
 .arrow {
@@ -189,7 +189,7 @@
   padding: var(--le-space-md);
   text-align: center;
   color: var(--le-text-secondary);
-  font-size: 14px;
+  font-size: var(--le-fs-base);
   background: var(--le-surface-2);
   border-radius: var(--le-radius-md);
   margin: 0;
@@ -204,7 +204,7 @@
 
 /* «No existe ese perfil» es el h1 de la página (34.8), con aspecto de texto. */
 .notFound {
-  font-size: 1rem;
+  font-size: var(--le-fs-base);
   font-weight: 600;
   margin: 0;
 }
@@ -224,7 +224,7 @@
   .avatarPlaceholder {
     width: 80px;
     height: 80px;
-    font-size: 32px;
+    font-size: var(--le-fs-2xl);
   }
 
   .profileStats {

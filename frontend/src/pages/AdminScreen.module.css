@@ -20,15 +20,15 @@
 }
 
 .header h1 {
-  font-size: 2rem;
+  font-size: var(--le-fs-2xl);
   font-weight: 900;
-  letter-spacing: -0.025em;
+  letter-spacing: var(--le-ls-heading);
   color: var(--le-text);
   margin: 0 0 8px;
 }
 
 .subtitle {
-  font-size: 0.875rem;
+  font-size: var(--le-fs-base);
   color: var(--le-text-secondary);
   margin: 0;
 }
@@ -58,7 +58,7 @@
   border: none;
   background: transparent;
   color: var(--le-text-secondary);
-  font-size: 14px;
+  font-size: var(--le-fs-sm);
   font-weight: 700;
   cursor: pointer;
   white-space: nowrap;
@@ -87,15 +87,15 @@
 }
 
 .panel h2 {
-  font-size: 1.25rem;
+  font-size: var(--le-fs-lg);
   font-weight: 800;
   color: var(--le-text);
   margin: 0 0 16px;
-  letter-spacing: -0.02em;
+  letter-spacing: var(--le-ls-heading);
 }
 
 .panel h3 {
-  font-size: 1rem;
+  font-size: var(--le-fs-base);
   font-weight: 700;
   color: var(--le-brand);
   margin: 20px 0 12px;
@@ -121,7 +121,7 @@
   font-size: var(--le-fs-xs);
   font-weight: var(--le-fw-bold);
   text-transform: uppercase;
-  letter-spacing: 0.06em;
+  letter-spacing: var(--le-ls-caps);
   color: var(--le-text-muted);
 }
 
@@ -163,10 +163,10 @@
 
 @media (max-width: 768px) {
   .admin { padding: 16px; gap: 16px; }
-  .header h1 { font-size: 1.5rem; }
+  .header h1 { font-size: var(--le-fs-xl); }
   .grid { grid-template-columns: repeat(2, 1fr); }
   .tabs { gap: 4px; }
-  .tab { padding: 8px 12px; font-size: 12px; }
+  .tab { padding: 8px 12px; font-size: var(--le-fs-sm); }
 }
 
 /* Responsive Mobile & Tablet Optimizations */

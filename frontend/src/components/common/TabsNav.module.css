@@ -33,7 +33,7 @@
   background: var(--le-surface);
   border: 1px solid var(--le-border);
   color: var(--le-text-secondary);
-  font-size: 0.88rem;
+  font-size: var(--le-fs-sm);
   font-weight: 500;
   white-space: nowrap;
   cursor: pointer;
@@ -58,11 +58,11 @@
 }
 
 .icon {
-  font-size: 1rem;
+  font-size: var(--le-fs-base);
 }
 
 .badge {
-  font-size: 0.75rem;
+  font-size: var(--le-fs-sm);
   padding: 0.1rem 0.45rem;
   border-radius: 9999px;
   background: color-mix(in srgb, var(--le-text) 8%, transparent);

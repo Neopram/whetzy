@@ -32,7 +32,7 @@ export function OfflineIndicator() {
       backgroundColor: '#ef4444',
       color: 'white',
       borderRadius: 8,
-      fontSize: 12,
+      fontSize: 'var(--le-fs-sm)',
       fontWeight: 600,
       zIndex: 9999,
       display: 'flex',

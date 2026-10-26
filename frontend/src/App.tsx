@@ -630,7 +630,7 @@ function BootSplash() {
         display: 'flex', alignItems: 'center', justifyContent: 'center',
         animation: 'pulse 1.2s ease-in-out infinite',
       }}><BrandMark height={34} /></div>
-      <span style={{ color: 'var(--le-text-muted)', fontWeight: 700, fontSize: 13 }}>Whetzy</span>
+      <span style={{ color: 'var(--le-text-muted)', fontWeight: 700, fontSize: 'var(--le-fs-sm)' }}>Whetzy</span>
     </div>
   );
 }

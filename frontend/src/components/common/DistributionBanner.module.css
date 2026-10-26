@@ -42,17 +42,17 @@
 }
 
 .title {
-  font-size: 1.125rem;
+  font-size: var(--le-fs-md);
   font-weight: 600;
   margin: 0 0 0.25rem 0;
-  letter-spacing: -0.01em;
+  letter-spacing: var(--le-ls-heading);
 }
 
 .description {
-  font-size: 0.875rem;
+  font-size: var(--le-fs-base);
   opacity: 0.95;
   margin: 0;
-  line-height: 1.4;
+  line-height: var(--le-lh-snug);
 }
 
 .actions {
@@ -73,7 +73,7 @@
   background: color-mix(in srgb, currentColor 20%, transparent);
   border: none;
   color: white;
-  font-size: 1.5rem;
+  font-size: var(--le-fs-xl);
   cursor: pointer;
   padding: 0;
   width: 2rem;
@@ -93,7 +93,7 @@
   position: absolute;
   bottom: 0.25rem;
   right: 0.5rem;
-  font-size: 0.65rem;
+  font-size: var(--le-fs-xs);
   opacity: 0.5;
   font-family: monospace;
 }

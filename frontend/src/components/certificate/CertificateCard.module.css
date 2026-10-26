@@ -17,7 +17,7 @@
 .kicker {
   font-size: var(--le-fs-xs);
   font-weight: var(--le-fw-bold);
-  letter-spacing: 0.08em;
+  letter-spacing: var(--le-ls-caps);
   text-transform: uppercase;
   /* Green is reserved for success, and a certificate is the success state. */
   color: var(--le-green-dark);
@@ -27,14 +27,14 @@
   font-size: var(--le-fs-2xl);
   font-weight: var(--le-fw-black);
   color: var(--le-text);
-  line-height: 1.2;
+  line-height: var(--le-lh-tight);
 }
 
 .holderLabel {
   font-size: var(--le-fs-xs);
   color: var(--le-text-muted);
   text-transform: uppercase;
-  letter-spacing: 0.06em;
+  letter-spacing: var(--le-ls-caps);
 }
 
 .holder {
@@ -98,7 +98,7 @@
 .hint {
   font-size: var(--le-fs-xs);
   color: var(--le-text-muted);
-  line-height: 1.5;
+  line-height: var(--le-lh-normal);
 }
 
 .revoked {

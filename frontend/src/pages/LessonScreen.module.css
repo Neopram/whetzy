@@ -72,7 +72,7 @@
   color: var(--le-brand-text);
   font-size: var(--le-fs-xs);
   font-weight: var(--le-fw-bold);
-  letter-spacing: 0.08em;
+  letter-spacing: var(--le-ls-caps);
   text-transform: uppercase;
 }
 
@@ -80,7 +80,7 @@
   margin-top: calc(-1 * var(--le-space-sm));
   font-size: var(--le-fs-2xl);
   font-weight: var(--le-fw-bold);
-  line-height: 1.15;
+  line-height: var(--le-lh-tight);
 }
 
 .card {
@@ -95,7 +95,7 @@
 
 .body {
   font-size: var(--le-fs-md);
-  line-height: 1.7;
+  line-height: var(--le-lh-relaxed);
   color: var(--le-text);
 }
 
@@ -105,7 +105,7 @@
   overflow-x: auto;
   font-family: var(--le-font-mono);
   font-size: var(--le-fs-sm);
-  line-height: 1.6;
+  line-height: var(--le-lh-relaxed);
   white-space: pre;
 }
 
@@ -143,7 +143,7 @@
   color: var(--le-success-text);
   font-size: var(--le-fs-xs);
   font-weight: var(--le-fw-bold);
-  letter-spacing: 0.06em;
+  letter-spacing: var(--le-ls-caps);
   text-transform: uppercase;
 }
 

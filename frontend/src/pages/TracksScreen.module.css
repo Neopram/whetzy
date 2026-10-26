@@ -14,7 +14,7 @@
 .title {
   font-size: var(--le-fs-2xl);
   font-weight: var(--le-fw-bold);
-  line-height: 1.15;
+  line-height: var(--le-lh-tight);
 }
 
 .subtitle,
@@ -190,14 +190,14 @@
   color: var(--le-brand-text);
   font-size: var(--le-fs-xs);
   font-weight: var(--le-fw-bold);
-  letter-spacing: 0.08em;
+  letter-spacing: var(--le-ls-caps);
   text-transform: uppercase;
 }
 
 .heroName {
   font-size: var(--le-fs-xl);
   font-weight: var(--le-fw-bold);
-  line-height: 1.15;
+  line-height: var(--le-lh-tight);
   overflow-wrap: anywhere;
 }
 
@@ -209,7 +209,7 @@
 .heroPct {
   display: grid;
   justify-items: end;
-  line-height: 1;
+  line-height: var(--le-lh-none);
 }
 
 /* ADR-60: la banda de la ruta, en palabras y con el color de su banda. */
@@ -453,7 +453,7 @@ button.skill:hover .skillName { color: var(--le-brand-text); }
   height: 1rem;
   border: 1px solid var(--le-border);
   border-radius: var(--le-radius-full);
-  font-size: 0.625rem;
+  font-size: var(--le-fs-xs);
 }
 
 .skillMastered {
@@ -494,7 +494,7 @@ button.skill:hover .skillName { color: var(--le-brand-text); }
 .footnote {
   color: var(--le-text-muted);
   font-size: var(--le-fs-xs);
-  line-height: 1.5;
+  line-height: var(--le-lh-normal);
 }
 
 /* ── Glosario ─────────────────────────────────────────────────────────── */
@@ -543,7 +543,7 @@ button.skill:hover .skillName { color: var(--le-brand-text); }
 .termDef {
   color: var(--le-text-secondary);
   font-size: var(--le-fs-sm);
-  line-height: 1.5;
+  line-height: var(--le-lh-normal);
 }
 
 .termSource {
