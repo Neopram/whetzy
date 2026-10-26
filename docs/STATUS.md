@@ -3031,3 +3031,41 @@ Rama `claude/youthful-allen-i8k7zb-auditoria-tracks`, desde `origin/master` (no 
 - ADR-74: el dueño elige RevenueCat + StoreKit/Play Billing para 3.1.1 (fila 17.14); el SDK y la pantalla, sin escribir.
 - CI de GitHub sin runner por la facturación de la cuenta: lo arregla el dueño (Settings → Billing & plans).
 - Siguiente: el punto de la revisión de lanzamiento que elija el dueño.
+
+## 2026-10-26 — Hoy por dominios fusionado; Hoy «una sola acción» (ADR-75)
+
+- #334 (Hoy por dominios, quiz acotado por módulo o dominio, migración `20261026_quiz_scope`) fusionado por el
+  dueño; `check-deployed.mjs` PASS en producción tras el despliegue.
+- El dueño vio Hoy sobrecargado y pidió una sola acción. ADR-75: «Hoy toca» (repaso → palanca → lección →
+  práctica, `lib/todayAction.ts`), «Tu estado» en una línea con el detalle plegado, tira de racha y misiones;
+  fuera «Otras rutas», «Herramientas» y «Repaso pendiente»; hitos y comodines a Cartera; Proyectos solo por Rutas.
+- Un parpadeo cazado al escribir los tests: `useApi` pinta un render con `loading: false` y los datos de antes al
+  cambiar de dependencias; «Hoy toca» se decidía con la preparación de antes. La decisión exige ahora que la
+  preparación sea de la certificación que toca (test que registra cada `data-kind` pintado; la mutación lo pone
+  en rojo).
+- Verificador §7 de 48.1, ronda 1: REFUTADA. Con el currículo caído, «Reintentar» sustituía también al repaso y
+  a la palanca, que no dependen de él (regresión: antes «Repasar» iba aparte). Arreglado con dos tests en rojo
+  antes. Además, la misma comprobación de ruta aplicada al currículo no la mordía ningún test (la ruta activa
+  sale del store, no de una petición de Hoy): fuera.
+- Serie 47 (11/11) retirada de §2 a `LEDGER_HISTORY` §B por la guarda de tamaño; serie 48 abierta (48.1 Hoy,
+  48.2 tipografía, 48.3 ADR de Proyectos).
+
+## 2026-10-26 (tarde) — Huecos legales (ADR-76)
+
+- #337 fusionado por el dueño (`a50e102`); `check-deployed.mjs` PASS y `/admin/moderation/reports` en el OpenAPI de producción.
+- ADR-76: Términos con ley y tribunales griegos (sale la plataforma ODR, cerrada en 2025), normas de la comunidad y
+  qué pasa con un reporte (§7), aviso de no afiliación a las marcas (§8, pie de la landing y Preparación) y privacidad
+  con los hitos de analítica y los reportes. Enmienda ADR-61 §2 (sin purga a 30 días: rompía la conversión D35) y
+  corrige ADR-70 #10 (lo publicado nunca llevó marca de borrador).
+- Falta del dueño: nombre y dirección postal en Grecia para firmar los textos.
+
+## 2026-10-26 (noche) — Paddle solo en la web y app solo con email (ADR-77)
+
+- #338 unificado en la rama de esta sesión (merge sin reescribir su rama) junto a ADR-76; e2e de la unión en curso.
+- ADR-77: `lib/billing` (web = Paddle; tienda = RevenueCat, que aún no vende). En la app nativa no hay
+  Pro en Perfil, ni precio ni compra de la certificación, ni «Mejora a Pro» del tutor, ni portada, ni
+  `/checkout`, ni login social. Guarda: ninguna pantalla llama a `checkoutHref` fuera de `lib/billing`.
+- `PrivacyInfo.xcprivacy` en el target de Xcode, con los datos que la app envía de verdad.
+- Corrección: 3.1.3(b) exige compra integrada para desbloquear en la app lo comprado en la web; iOS sigue
+  bloqueado hasta el cliente de RevenueCat (17.14).
+

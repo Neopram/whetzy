@@ -2,7 +2,7 @@
 
 > Actualizado: 2026-09-18 (sesión bc — H.11 cerrado, deploy web con wrangler; requisito 4.8 de Apple añadido). Serie 17.9 — DONE.
 > Changelog completo: [docs/CHANGELOG.md](CHANGELOG.md)
-> iOS listing y PrivacyInfo: [docs/store/ios/](store/ios/)
+> iOS listing: [docs/store/ios/](store/ios/) · PrivacyInfo: `frontend/ios/App/App/PrivacyInfo.xcprivacy`
 > Play Store Data Safety: [docs/store/play-store-data-safety.md](store/play-store-data-safety.md)
 
 ---
@@ -155,7 +155,7 @@ npx cap open ios    # abre Xcode
 4. Product → Archive → Distribute App → App Store Connect
 
 ### Pre-submission checklist
-- [ ] `PrivacyInfo.xcprivacy` en el bundle (ya preparado en `docs/store/`)
+- [x] `PrivacyInfo.xcprivacy` en el bundle (en el target desde ADR-77)
 - [ ] `Info.plist`: NSCameraUsageDescription, NSPhotoLibraryUsageDescription (si aplica)
 - [ ] Iconos iOS 1024px (se generarán en `frontend/ios/App/App/Assets.xcassets/AppIcon.appiconset/`; `frontend/ios/` aún no existe)
 - [ ] Screenshots 6.5" (iPhone 15 Pro Max) y 12.9" (iPad Pro) — H.9
@@ -244,7 +244,7 @@ Descripción larga: usar el texto de [docs/store/ios/listing.md](store/ios/listi
 
 Ver [docs/store/ios/listing.md](store/ios/listing.md) para el listing completo ES/EN, notas del revisor, IAP y screenshots.
 
-`PrivacyInfo.xcprivacy` preparado en [docs/store/ios/PrivacyInfo.xcprivacy](store/ios/PrivacyInfo.xcprivacy) — copiar a `ios/App/App/PrivacyInfo.xcprivacy` al generar el proyecto iOS.
+`PrivacyInfo.xcprivacy` está en `frontend/ios/App/App/` y en la fase Resources del target (ADR-77; lo vigila `iosPrivacyManifest.test.ts`).
 
 ---
 

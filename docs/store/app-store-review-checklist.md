@@ -13,7 +13,7 @@ Legend: ✅ Compliant · ⚠️ Action needed · ❌ Blocker · N/A Not applicab
 | 1.1 | Objectionable Content | ✅ | Educational quiz app; no offensive material; content is AI-generated and QA-reviewed |
 | 1.1.1 | Realistic portrayals of harm | ✅ | No violence, weapons, drug content |
 | 1.2 | User Generated Content | ✅ | Las preguntas son admin-curadas (sin UGC); lo que un alumno ve de otro es su `username`/`display_name` (duelos, ligas, aviso push del reto). Las cuatro medidas de 1.2 están (2026-10-26): filtro de palabras en los nombres (`username_filter.py`); «⋯ Reportar o bloquear» en cada fila de la liga y cada duelo (`ReportUserSheet`), con correo al dueño (`OWNER_EMAIL`) y bandeja Admin → Reportes para resolverlos (`admin_moderation.py`, motivo en `admin_action_log`); bloqueo bidireccional en duelos y ligas con lista para deshacerlo (Perfil → Ajustes); contacto `support@whetzy.com` visible en Perfil → Ajustes → Ayuda y contacto (buzón sin confirmar: ver `docs/legal/community-guidelines.es.md`) |
-| 1.2.1 | Creator Content | ⚠️ | Hoy ningún alumno ve cursos de otro instructor (el marketplace no es público: `MARKETPLACE_PUBLIC` apagado), así que no hay contenido de creadores a la vista. Cuando se abra, aplica 1.2 a esos cursos (reportar un curso, retirarlo) y 1.2.1(a): marcar el contenido que supere la clasificación por edad |
+| 1.2.1 | Creator Content | ⚠️ | Hoy ningún alumno ve cursos de otro instructor: la API del marketplace de instructores solo lista los propios (`GET /instructor/courses`, filtrado por `instructor_id`) y el catálogo público (28.8, #183) no está en `master`. Así que no hay contenido de creadores a la vista. (Corrige la versión anterior de esta fila, que citaba un `MARKETPLACE_PUBLIC` que no existe en `master`.) Cuando se abra, aplica 1.2 a esos cursos (reportar un curso, retirarlo) y 1.2.1(a): marcar el contenido que supere la clasificación por edad |
 | 1.3 | Kids Category | ✅ | App not targeting under-13; not submitted to Kids category; no COPPA obligation |
 | 1.4 | Physical Harm | N/A | No health/medical advice beyond quiz content |
 | 1.4.1 | Medical / Dangerous content | N/A | — |
@@ -30,7 +30,7 @@ Legend: ✅ Compliant · ⚠️ Action needed · ❌ Blocker · N/A Not applicab
 | 2.2 | Beta Testing | N/A | Not using TestFlight before final submission |
 | 2.3.1 | Accurate Metadata — Screenshots | ⚠️ | Screenshots must show actual app UI, not mockups (task 9.3 pending) |
 | 2.3.2 | Accurate Metadata — Description | ⚠️ | App description must match actual features; no mention of features not yet live |
-| 2.3.3 | Accurate Metadata — Rating | ✅ | 4+ (no mature content) |
+| 2.3.3 | Accurate Metadata — Rating | ⚠️ | **No es 4+**: el registro exige 16 años (ADR-70) y hay contenido entre alumnos (nombres en ligas y duelos). El valor sale del cuestionario de App Store Connect; ver la nota de `store/ios/listing.md` |
 | 2.3.4 | Previews | ⚠️ | Optional but recommended; must use device recording (task 9.3) |
 | 2.3.7 | Localized metadata | ⚠️ | App is bilingual (ES/EN); App Store listing should have both EN and ES localizations |
 | 2.4 | Hardware Compatibility | ✅ | No hardware peripherals used |
@@ -44,9 +44,9 @@ Legend: ✅ Compliant · ⚠️ Action needed · ❌ Blocker · N/A Not applicab
 
 | # | Guideline | Status | Evidence / Notes |
 |---|---|---|---|
-| **3.1.1** | **In-App Purchase (IAP)** | **❌ BLOCKER** | Whetzy currently uses Paddle (web checkout) for subscriptions. Apple requires all digital goods and subscriptions that unlock features *within the app* to use StoreKit/IAP. **Paddle web checkout = App Store rejection.** Fix: implement RevenueCat IAP (task 17.14) before iOS submission. **2026-09-27:** backend half done — `POST /billing/revenuecat/webhook` (RevenueCat → entitlements, sandbox-only, `REVENUECAT_WEBHOOK_AUTHORIZATION` unset in prod) writes the same `subscription_tier`/`is_premium`/`subscription_expires_at` Stripe already gates on. Still blocking: no client-side purchase UI/SDK (StoreKit + `@revenuecat/purchases-capacitor` on Android) — nothing to trigger the webhook from a real device yet, and live keys are H.2/H.3 (owner). |
+| **3.1.1** | **In-App Purchase (IAP)** | **❌ BLOCKER** | **2026-10-26 (ADR-77):** la app nativa ya no vende con Paddle ni enlaza a `/checkout` (Perfil, Simulacro, aviso del tutor, portada y la ruta `/checkout` dependen de `lib/billing`, que en nativo no vende; guarda `billing.appNativa.test.tsx`). **Sigue bloqueando el envío:** 3.1.3(b) solo deja usar en la app lo comprado en la web si también se puede comprar dentro ("provided those items are also available as in-app purchases within the app", leído el 2026-10-26). Falta el cliente de RevenueCat (ADR-74, fila 17.14): SDK, pantalla de compra y restaurar. Backend hecho desde el 2026-09-27: `POST /billing/revenuecat/webhook` escribe los mismos permisos que Paddle (`subscription_provider`). |
 | 3.1.1.a | Reader app exception | ⚠️ | If Whetzy qualifies as a "reader app" (consuming previously purchased content), external payment link may be allowed via [StoreKit External Purchase](https://developer.apple.com/documentation/storekit/appstore/externalpurchaselinkconfiguration). Evaluate post-17.14. |
-| 3.1.2 | Subscriptions | ❌ | Same as 3.1.1 — must use IAP for in-app subscription upsell |
+| 3.1.2 | Subscriptions | ❌ | Igual que 3.1.1: hasta RevenueCat la app no vende, pero Pro comprado en la web no se puede desbloquear en iOS sin compra integrada (3.1.3(b)) |
 | 3.1.3 | Loot Boxes | N/A | No loot boxes; XP/badges earned through gameplay, not purchased |
 | 3.2.1 | Acceptable Business Models | ✅ | Freemium with subscription; no advertising; no data monetization |
 | 3.2.2 | Other App Variations | N/A | — |
@@ -63,7 +63,7 @@ Legend: ✅ Compliant · ⚠️ Action needed · ❌ Blocker · N/A Not applicab
 | 4.3 | Spam | N/A | — |
 | 4.5.6 | Apple Pay | N/A | Not using Apple Pay currently |
 | 4.7 | HTML5 Games / Bots | ✅ | Not primarily a game; educational app with native shell |
-| 4.8 | Sign in with Apple | ❌ | GitHub + Google OAuth ya están en vivo (`backend/app/api/v1/endpoints/oauth.py`, sin flag; botones en `AuthScreen.tsx`), confirmado el 2026-09-30 — 19.1 está hecho. Con OAuth de terceros ya activo, 4.8 **exige** Sign in with Apple **ahora**, no «desde que exista 19.1». No compilar iOS con este login social sin 19.2 (HUMAN-BLOCKED, H.2: Services ID + clave `.p8`, ADR-13) |
+| 4.8 | Login Services | ✅ | **2026-10-26 (ADR-77):** la app nativa entra **solo con email**; Google, GitHub y Apple quedan en la web. 4.8 solo se aplica a las apps que usan un login de terceros para la cuenta principal (texto leído el 2026-10-26), así que no exige otro servicio. Además Google bloquea su OAuth en WebView (`disallowed_useragent`). Si se añade login social nativo (19.3), 4.8 vuelve a aplicar (19.2, H.2) |
 
 ---
 
@@ -93,7 +93,7 @@ Legend: ✅ Compliant · ⚠️ Action needed · ❌ Blocker · N/A Not applicab
 
 | ID | Issue | Fix |
 |---|---|---|
-| B1 | Paddle web checkout used for in-app subscription upsell (3.1.1) | Implement RevenueCat StoreKit IAP (task 17.14). Do not submit to App Store until 17.14 is DONE. |
+| B1 | Sin compra integrada (3.1.1 / 3.1.3(b)) | Paddle ya no aparece en la app (ADR-77). Falta el cliente de RevenueCat (17.14, ADR-74). No enviar a App Store hasta 17.14 DONE. |
 
 ### ⚠️ Required Before Submission
 
@@ -105,7 +105,7 @@ Legend: ✅ Compliant · ⚠️ Action needed · ❌ Blocker · N/A Not applicab
 | A4 | Source coverage for all questions | 100% of questions must have non-empty `source` field (se comprueba con `python scripts/check_question_bank.py`) |
 | A5 | Privacy policy URL in App Store Connect | Enter `https://whetzy.com/privacy` in the ASC app record |
 | A6 | Support URL and email in App Store Connect | Enter `https://whetzy.com` and support email |
-| A7 | Sign in with Apple (4.8) once any other social login exists | Ship 19.2 together with (or before) 19.1 in the iOS build; requires H.2 |
+| ~~A7~~ | ~~Sign in with Apple (4.8)~~ | ✅ No aplica mientras la app sea solo email (ADR-77); vuelve si entra el login social nativo (19.3) |
 
 ### ✅ Already Compliant
 
@@ -114,7 +114,7 @@ Legend: ✅ Compliant · ⚠️ Action needed · ❌ Blocker · N/A Not applicab
 - GDPR data export and deletion (P.7, 9.4)
 - Push notifications opt-in (user-initiated, P.13)
 - No IDFA / ATT not required
-- No social login *today* → SIWA not required *yet* (see A7: changes with 19.1)
+- La app nativa no usa login de terceros (ADR-77) → 4.8 no aplica
 - No loot boxes or gambling mechanics
 - Accessibility WCAG 2.2 AA (9.2)
 - Prefers-reduced-motion support (9.1)
@@ -125,7 +125,7 @@ Legend: ✅ Compliant · ⚠️ Action needed · ❌ Blocker · N/A Not applicab
 
 ## 7. iOS Capacitor Submission Checklist
 
-When the human runs `npx cap add ios` on a Mac:
+El proyecto iOS ya existe (`frontend/ios`); en un Mac o en Codemagic:
 
 - [ ] Set `Bundle Identifier` = `app.whetzy` in Xcode → Signing & Capabilities
 - [ ] Set `Version` = `1.0` and `Build` = `1` (or use fastlane)
@@ -134,5 +134,5 @@ When the human runs `npx cap add ios` on a Mac:
 - [ ] Add `NSUserNotificationUsageDescription` to Info.plist: `"Whetzy sends you duel challenges and streak reminders."`
 - [ ] Enable Associated Domains for App Links (`applinks:whetzy.com`)
 - [ ] Archive → Validate → Upload to App Store Connect
-- [ ] Set correct age rating (4+)
+- [ ] Clasificación por edad según el cuestionario de App Store Connect (no 4+: ver 2.3.3)
 - [ ] Submit for review **only after** task 17.14 (RevenueCat IAP) is DONE

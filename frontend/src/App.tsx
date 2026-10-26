@@ -1,6 +1,8 @@
 import { useEffect, useState, lazy, Suspense, useRef } from 'react';
 import { AnimatePresence, motion, MotionConfig } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
+import { Capacitor } from '@capacitor/core';
+import { canSell } from './lib/billing';
 import i18n from './i18n';
 import { useAppStore, DEFAULT_USER_ID } from './stores/useAppStore';
 import { ApiError, auth, logout, setOnSessionExpired } from './services/api';
@@ -242,10 +244,13 @@ function AuthRoute() {
 function App() {
   // Standalone pages routed by URL path
   const path = normalizePath(window.location.pathname);
+  // ADR-77: la app de App Store y Google Play no enseña la portada de marketing
+  // (precios y pago de la web) ni el pago con Paddle; sin sesión va al login.
+  const native = Capacitor.isNativePlatform();
   // Public marketing + auth sit above every hook: a visitor on /landing must
   // never enter the session machine, and Cloudflare's 308 to /landing/ used
   // to miss the exact-match and hydrate the register form instead.
-  if (path === '/landing') return <Screen><LandingPage /></Screen>;
+  if (path === '/landing' && !native) return <Screen><LandingPage /></Screen>;
 
   if (path === '/admin') {
     return (
@@ -260,7 +265,7 @@ function App() {
   // Pago con Paddle (H.29): página aparte con sus propias cabeceras
   // (public/_headers), porque el iframe de Paddle no carga bajo el COEP que el
   // resto de la app necesita para Pyodide. Pide sesión por su cuenta.
-  if (path === '/checkout') return <Screen><CheckoutScreen /></Screen>;
+  if (path === '/checkout' && canSell()) return <Screen><CheckoutScreen /></Screen>;
 
   // Public status page: no auth, no store, reachable even if the backend
   // that the rest of the app depends on is the very thing that's down.
@@ -306,7 +311,7 @@ function App() {
       </Screen>
     );
   }
-  if (path in STANDALONE_DOC) return <StandalonePage path={path} />;
+  if (path in STANDALONE_DOC && !(native && path === '/landing')) return <StandalonePage path={path} />;
   // Both returns sit above every hook in this component, which is the only
   // arrangement React allows: an early return *between* hooks is what blanked
   // the screen for every signed-in user in 16.8.
@@ -479,7 +484,7 @@ function App() {
     // `/` is the public home. Login/register live at `/auth` so the marketing
     // page is what an anonymous visitor actually sees. OAuth error returns
     // still land on `/` with a query flag and must show the form.
-    if (path === '/' && !oauthError) {
+    if (path === '/' && !oauthError && !native) {
       return <Screen><LandingPage /></Screen>;
     }
     return (

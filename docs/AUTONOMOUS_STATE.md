@@ -41,7 +41,7 @@
 
 | Serie | Nombre | DONE/Total | % | Abiertas |
 |---|---|---|---|---|
-| 47 | Lenguaje visual «estilo Duo» | 11/11 | 100 % | — |
+| 48 | Hoy, tipografía y proyectos | 1/3 | 33 % | 48.2, 48.3 |
 | 43 | Flujo del alumno listo para pruebas | 7/8 | 88 % | 43.6 |
 | 42 | Ultracode: código tras la sincronización | 7/13 | 54 % | 42.1, 42.3, 42.7, 42.8, 42.10, 42.13 |
 | 41 | Documentación al día con el código | 5/6 | 83 % | 41.3 |
@@ -115,7 +115,7 @@
 | 17.6 | **2** | **UI de clase mundial, medida** | TODO | → LEDGER_HISTORY.md §E |
 | 17.7 | **4** | **Vídeos explicativos generados desde código** | TODO | → LEDGER_HISTORY.md §E |
 | 17.10 | **3** | **Re-puntuar frente a la competencia con lo anterior hecho** | TODO | → LEDGER_HISTORY.md §E |
-| 17.14 | **1** | Compras dentro de la app (la antigua 7.6, sin fila desde hace mese… | **PARCIAL** | backend hecho (webhook RevenueCat); raíl decidido (ADR-74); falta SDK/UI con Test Store, cobro tras H.2/H.3 → §T |
+| 17.14 | **1** | Compras dentro de la app (la antigua 7.6, sin fila desde hace mese… | **PARCIAL** | backend hecho (webhook RevenueCat); raíl decidido (ADR-74); la app ya no vende con Paddle (`lib/billing`, ADR-77); falta SDK/UI con Test Store (bloquea iOS: 3.1.3(b)), cobro tras H.2/H.3 → §T |
 | 17.15 | **1** | APK de depuración instalable sin Play Console (D.1) | PARCIAL (preparado, no verificado: smoke en dispositivo) | RUNBOOK «App Android de depuración» |
 | 17.16 | **2** | Avisos nativos (FCM/APNs): la app solo tiene Web Push | TODO | RUNBOOK «App Android de depuración» |
 
@@ -173,7 +173,7 @@ uno. Sin H.11 y H.SEED, nada de esta serie existe para un usuario.
 ### 19. Lo que Educative y las tiendas exigen — social login, bootcamps, proyectos, autoría con fuentes libres (abierta 2026-09-18, sesión…
 | ID | PRI | Tarea | Estado | Criterio de aceptación |
 |---|---|---|---|---|
-| 19.2 | **1** | Sign in with Apple — obligatoria: Google en vivo (21-10)… | PARCIAL (preparado, no verificado: H.2) | Código y tests con claves propias; RUNBOOK «App iOS» |
+| 19.2 | **2** | Sign in with Apple — obligatoria: Google en vivo (21-10)… | PARCIAL (preparado, no verificado: H.2) | Código y tests con claves propias; RUNBOOK «App iOS». No la exige 4.8 mientras la app sea solo email (ADR-77) |
 | 19.3 | **2** | Android: Google Sign-In nativo + Google Play Billing vía RevenueCa… |  | → §I (criterio archivado por 20.10) |
 | 19.7 | **2** | **Biblioteca de autoría con fuentes libres + RAG local** | TODO | → LEDGER_HISTORY.md §E |
 | 19.8 | **3** | **Landing y SEO de whetzy.com al nivel de Educative** | TODO | → LEDGER_HISTORY.md §E |
@@ -573,23 +573,17 @@ uno. Sin H.11 y H.SEED, nada de esta serie existe para un usuario.
 
 ### Serie 46 — Experiencia avanzada (20/20 DONE; detalle en LEDGER_HISTORY §B)
 
-### 47. Lenguaje visual «estilo Duo» (prototipo aprobado por el dueño 2026-10-25; ADR-72)
+### Serie 47 — Lenguaje visual «estilo Duo» (11/11 DONE; detalle en LEDGER_HISTORY §B)
 
-> **Estado:** `HECHA` (11/11, 2026-10-26). **PRI:** 1. Un solo PR (#330), un commit por fila; plan en `PLAN_UI_AVANZADA.md` §8. 47.9 la pidió el dueño el 2026-10-25; 47.10 (PR #334) la pidió el 2026-10-26 tras ver «Tu territorio».
+### 48. Hoy, tipografía y proyectos (decisiones del dueño del 2026-10-26; ADR-75)
+
+> **Estado:** `ABIERTA` (1/3). **PRI:** 1. Un PR por fila desde `master` (ADR-45); 48.2 tras fusionarse 48.1 (las dos regeneran baselines de Hoy).
 
 | ID | PRI | Tarea | Estado | Criterio de aceptación |
 |---|---|---|---|---|
-| 47.0 | **0** | Dieta (46 → archivo), ADR-72, GUIA.md, #327–#329 cerrados | DONE — verificador 2026-10-25: `check_docs` PASSED, 20/20 filas 46 idénticas en §B, #327–#329 cerrados (`9ea928c`, `7a01076`) | `check_docs` verde; `series 47` = 9 filas |
-| 47.1 | **1** | Tokens de relieve, `Button`, `Pressable`, `BandBar`, `SkillNode`, `/_ui` | DONE — §7 CR (#330): `tokens.duo`, `button.duo`, `uiKit` verdes; 0 `shadow-btn`; táctiles 3/3 | `tokens.duo`, `button.duo`, `uiKit` verdes; 0 `shadow-btn`; touchTargets 3/3 |
-| 47.2 | **1** | Bus: `fxLevel` 0–4, canvas, `purchase`/`unlock`/`league_move`, `tap` | DONE — §7 CONFIRMADA (#330): contrato fx ↔ `client_events.py` verde; nivel 0 fuera de analítica | contrato fx ↔ `client_events.py` verde; sin `fx_emitted` de nivel 0 |
-| 47.3 | **1** | Hoy y TopBar: ajustes, bandas, misiones, hitos de racha | DONE — §7 CR (#330); `hoy-47` (CLS < 0,01 y axe) verde en `178f73e` | tests nuevos verdes; axe sin violaciones nuevas; CLS Hoy < 0,01 |
-| 47.4 | **1** | Rutas: camino por skill; Preparación con bandas | DONE — §7 CR (#330); e2e de Aprender verdes (nivel 2 de `cc0d1de`) | `progressMap.skills` y e2e de Aprender verdes |
-| 47.5 | **1** | Practicar (4 modos) y opciones con relieve | DONE — §7 CR salvo el e2e, que corrí aparte: 100/100 en `178f73e` (#330) | `practiceScreen` y e2e de quiz y duelo verdes |
-| 47.6 | **2** | Ranking (zonas, ascenso) y Yo (cartera con precios reales) | DONE — §7 CR, ronda 2 (#330): zonas, canje y `adr60` verdes | zonas, canje y `adr60` verdes |
-| 47.7 | **2** | Resto: Marketplace, Onboarding, Auth, Landing, Checkout | DONE — §7 CR (#330): las tres guardas verdes y sin diff desde `b826980` | `button.adopcion`, `landing.structure`, `publicCopy.honesty` sin tocar |
-| 47.8 | **1** | Baselines, capturas, docs y PR | DONE — nivel 2 VERDE en `653afba` (e2e 240, visual 64/64 sin `-u`); antes/después en el repo (#330) | visual 64/64 sin `-u`; antes/después; nivel 2 VERDE |
-| 47.9 | **1** | Panel del dueño: clientes tipados y contrato con el backend; Resumen, Crecimiento, Ingresos, Economía, Contenido, Operaciones, Seguridad, RGPD e Instructores con gráficos | DONE — §7 CR, ronda 13 (#330): contrato de 26 lecturas; axe y táctiles en `/admin` | 0 casillas vacías por campo ausente (test de contrato); mock del e2e con la forma real; axe y táctiles en `/admin` |
-| 47.10 | **1** | Hoy por dominios: resumen por dominio (certificación) o módulo (aprendizaje) en lugar de «Tu territorio»; «Practicar» acota el quiz por `module_id`/`domain_id` (uno como mucho; persiste en `StudySession`, migración `20261026_quiz_scope`) | DONE — §7 CONFIRMADA, ronda 3 (#334, `1adde3fe`; rondas 1–2 REFUTADAS y corregidas: repasos y primera respuesta fuera del alcance): quiz 100/100, mutación 2 rojos, sonda 5/5; vitest 1565; `check_docs` PASSED. `force_question_id` (solo dev) ignora el alcance | `homeGroupSummary` 6/6; dos alcances → 422; el alcance manda en repasos y tras la primera respuesta; `home.territory` fuera de ES/EN; antes/después en `ui-snapshots/hoy-por-dominios` |
+| 48.1 | **1** | Hoy «una sola acción» (ADR-75): «Hoy toca» (`lib/todayAction.ts`), «Tu estado» plegado, tira de racha y misiones; fuera «Otras rutas», «Herramientas» y «Repaso pendiente»; hitos y comodines a Cartera | DONE — §7 CONFIRMADA, ronda 2 (#338, `0b104f6a`; ronda 1 REFUTADA: con el currículo caído no se podía repasar): vitest 1584, mutaciones en rojo, e2e entera 236 (+2 omitidos) y de Hoy 31/31 | `todayAction` 7/7 y `homeScreen.unaAccion` 10/10; mutaciones en rojo; `primer-minuto` (palanca sin scroll a 390), `hoy-47` (CLS < 0,01; axe plegado y abierto), proyectos por Rutas; visual 64/64 sin `-u`; antes/después en `ui-snapshots/hoy-una-accion` |
+| 48.2 | **2** | Tipografía sin rediseño: tokens de interlineado y tracking, suelo de 11 px, ningún literal en `font-size`/`line-height`/`letter-spacing` | TODO | guarda `tipografia.tokens` verde con excepciones `[]` y roja con 5 mutaciones; visual 64/64 sin `-u` |
+| 48.3 | **1** | ADR de Proyectos (PROPUESTA): verificación de Python/JS, contenido curado, tutor por paso, creadores, entradas y créditos | TODO | ADR con hechos citados `fichero:línea`; firma del dueño en la cola humana |
 
 ## 3. Cola HUMAN-BLOCKED
 
@@ -608,12 +602,12 @@ uno. Sin H.11 y H.SEED, nada de esta serie existe para un usuario.
 | H.10 | Cohorte beta ≥ 30 usuarios reales (11.8) |
 | H.17 | Ver H.13 |
 | H.18 | La cadena solo corre con la app Claude abierta y el PC despi… |
-| H.20 | DECIDIDO (ADR-70): se aplaza hasta tener ingresos; textos con marca de borrador |
+| H.20 | DECIDIDO (ADR-70): aplazada hasta tener ingresos; textos publicados sin revisión ni marca de borrador (ADR-76) |
 | H.23 | Abrir la Serie 26 (distribución ES) cuando 24.14 esté DONE |
 | H.25 | DECIDIDO (ADR-70): se aplaza a la primera venta de un instructor (28.7) |
 | H.27 | DECIDIDO (ADR-70): solo Open Badges, sin cNFT (29.10) |
 | H.28 | Grant / bounty de la Solana Foundation o Superteam para trac… |
-| H.29 | DECIDIDO 2026-10-01 (web = Paddle, tiendas = RevenueCat, sin Stripe). Web: `/checkout` hecho; falta alta Paddle y dominio. Entidad: ADR-61 §22 (2026-10-09) pasa de Grecia a Chipre como destino, sin entidad constituida; el código sigue en Grecia → H.54. T1: persona física (ADR-70); falta el nombre legal | Dueño |
+| H.29 | DECIDIDO 2026-10-01 (web = Paddle, tiendas = RevenueCat, sin Stripe). Web: `/checkout` hecho; falta alta Paddle y dominio. Entidad sin constituir: Chipre o Estonia, si no Grecia; Términos con ley griega (ADR-76) → H.54. T1: persona física (ADR-70); falta nombre y dirección | Dueño |
 | H.35 | **DECIDIDO** (ADR-70): anual Pro 149,99 $ y Pro Max 199,99 $ (apagado en piloto); LatAm −40 % en Paddle, España pleno; 80 % tras comisión; Pro 20/día; cert 39,99 $ |
 | H.38 | Afiliación con Python Institute y CompTIA (38.3) |
 | H.39 | 3 pilotos B2B gratuitos (38.2, ADR-22) |

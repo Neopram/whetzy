@@ -2,10 +2,7 @@ import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { motion } from 'framer-motion';
 import { useAppStore } from '../stores/useAppStore';
-import { ProgressBar } from '../components/common/ProgressBar';
 import { Card } from '../components/common/Card';
-import { StreakFreezeShop } from '../components/home/StreakFreezeShop';
-import { StreakMilestones } from '../components/home/StreakMilestones';
 import { MissionList } from '../components/home/MissionList';
 import { GroupSummary, type GroupRow } from '../components/home/GroupSummary';
 import { BandBar } from '../components/common/BandBar';
@@ -13,14 +10,11 @@ import { useApi } from '../hooks/useApi';
 import { content as contentApi, exams, progress as progressApi, gamification } from '../services/api';
 import { listVariants, listItemVariants } from '../lib/motion';
 import { bandForDomain, bandForSkill, overallBand, MIN_EVIDENCE_ANSWERS, type EvidenceBand } from '../lib/evidenceBand';
-import { nextLessonSkillId } from '../lib/nextStep';
-import { bandMoments, missionMoments, trackMoments } from '../lib/homeMoments';
+import { bandMoments, missionMoments } from '../lib/homeMoments';
+import { todayAction } from '../lib/todayAction';
 import { CountUp } from '../components/quiz/CountUp';
 import { emit as emitFx } from '../lib/feedbackFx';
-import { biggestLever } from '../lib/readinessLever';
-import { LeverCard } from '../components/readiness/LeverCard';
 import styles from './HomeScreen.module.css';
-import { TrackIcon } from '../components/common/AppIcon';
 import { Loading } from '../components/common/Loading';
 import { Button } from '../components/common/Button';
 import { useStillMotion } from '../lib/useStillMotion';
@@ -39,15 +33,20 @@ const BAND_CLASS: Record<EvidenceBand, string> = {
   insufficient: 'frontier',
 };
 
+/**
+ * Hoy (ADR-75, 2026-10-26): una sola acción. «Hoy toca» decide entre repaso,
+ * palanca de la certificación, siguiente lección y práctica (`lib/todayAction.ts`);
+ * «Tu estado» va en una línea con el detalle plegado (recuentos, barra de
+ * bandas y filas por dominio o módulo); racha y misiones en una tira. Lo que
+ * se fue: la palanca como tarjeta, «Repaso pendiente», «Otras rutas en curso»
+ * y «Herramientas» (Proyectos se abre desde Rutas, ADR-65 D8); hitos y
+ * comodines de racha viven en Cartera.
+ */
 export function HomeScreen() {
   const user = useAppStore((s) => s.user);
   const startQuiz = useAppStore((s) => s.startQuiz);
-  const setScreen = useAppStore((s) => s.setScreen);
-  const openProjects = useAppStore((s) => s.openProjects);
-  const openTrack = useAppStore((s) => s.openTrack);
-  // 43.4 (ADR-65 D6): Hoy es de la ruta activa. La banda, el siguiente paso,
-  // los repasos y el resumen por dominio o módulo salen solo de ella; antes
-  // mezclaban todas.
+  // 43.4 (ADR-65 D6): Hoy es de la ruta activa. La banda, la acción y el
+  // resumen por dominio o módulo salen solo de ella.
   const activeTrackId = useAppStore((s) => s.activeTrackId);
   const browseTracks = useAppStore((s) => s.browseTracks);
   const startLesson = useAppStore((s) => s.startLesson);
@@ -56,19 +55,16 @@ export function HomeScreen() {
 
   const dash = useApi(() => progressApi.dashboard(), []);
   const missions = useApi(() => gamification.missions(), []);
-  const decaying = useApi(() => progressApi.decaying(7, 5, activeTrackId ?? undefined), [activeTrackId]);
   const skills = useApi(() => progressApi.skills(activeTrackId ?? undefined), [activeTrackId]);
-  // 43.5 (ADR-65 D7): «Estudiar» abre la siguiente lección pendiente de la
-  // ruta activa; solo cuando no queda ninguna, practica.
+  // 43.5 (ADR-65 D7): la siguiente lección pendiente sale del currículo de la ruta activa.
   const cur = useApi(
     () => (activeTrackId ? progressApi.curriculum(activeTrackId) : Promise.resolve(null)),
     [activeTrackId],
   );
   const curFailed = Boolean(activeTrackId) && !cur.loading && cur.error !== null;
-  // 46.3c: «Tu mayor palanca» sube aquí desde Preparación. Solo hay dominios
-  // de examen en una certificación: la ruta activa si lo es y, si no, la
-  // certificación elegida en el onboarding (que deja activa la ruta de
-  // aprendizaje). Sin ninguna de las dos no se pide nada.
+  // 46.3c: solo hay dominios de examen en una certificación: la ruta activa si
+  // lo es y, si no, la certificación elegida en el onboarding (que deja activa
+  // la ruta de aprendizaje). Sin ninguna de las dos no se pide nada.
   const trackList = useApi(() => contentApi.tracks(), []);
   const isCertTrack = (id: string | null) => Boolean(id && trackList.data?.find((tr) => tr.id === id)?.is_certification);
   const certTrackId = isCertTrack(activeTrackId) ? activeTrackId : isCertTrack(user.targetCertificationId) ? user.targetCertificationId : null;
@@ -77,25 +73,69 @@ export function HomeScreen() {
     () => (certTrackId ? exams.certificationReadiness(certTrackId) : Promise.resolve(null)),
     [certTrackId],
   );
-  // Sin ninguna respuesta en esa certificación la palanca solo sería «el
-  // dominio que más pesa», y practicar llevaría a «Empieza por la lección»
-  // (needs_lesson, medido en local): lo primero sigue siendo la lección.
-  const certAnswers = readiness.data?.domains.reduce((sum, d) => sum + (d.answers ?? 0), 0) ?? 0;
-  const lever = readiness.data && certAnswers > 0 ? biggestLever(readiness.data.domains) : undefined;
-  const nextLessonId = cur.data ? nextLessonSkillId(cur.data) : null;
-  const nextLesson = cur.data?.modules.flatMap((m) => m.skills).find((s) => s.skill_id === nextLessonId);
 
+  const name = (o: { name_es: string; name_en: string }) => (lang === 'es' ? o.name_es : o.name_en);
   const activeTrack = (dash.data?.tracks ?? []).find((tr) => tr.track_id === activeTrackId);
-  // Solo las rutas con algo practicado: el panel devuelve las 35, y promediar
-  // sobre las que nunca se abrieron hundía el dominio a 0 % con progreso real.
-  // La activa va en la cabecera, no aquí: esto son «otras rutas en curso».
-  const tracks = (dash.data?.tracks ?? [])
-    .filter((tr) => tr.track_id !== activeTrackId)
-    .filter((tr) => tr.average_mastery > 0 || tr.skills_mastered > 0)
-    .sort((a, b) => b.average_mastery - a.average_mastery);
-  const shownTracks = tracks.slice(0, 5);
-  const reviewsDue = dash.data?.reviews_due ?? 0;
   const streak = dash.data?.current_streak ?? user.currentStreak;
+  const bestStreak = dash.data?.max_streak ?? user.maxStreak;
+
+  // «Hoy toca» se decide con todas las entradas en la mano: sin las rutas no se
+  // sabe cuál es la certificación y la pantalla saltaría de «lección» a «palanca».
+  // `useApi` pinta un render con `loading: false` y los datos de antes cuando
+  // cambian sus dependencias, y la certificación cambia justo cuando llegan las
+  // rutas (el render que pasa a «decidido»): la preparación tiene que ser la suya.
+  // La ruta activa sale del store, no de una petición de Hoy, así que el
+  // currículo no necesita esa comprobación (verificador §7 de 48.1).
+  const readinessReady = !readiness.loading
+    && (certTrackId === null || readiness.error !== null || readiness.data?.track_id === certTrackId);
+  const curReady = !cur.loading;
+  const decided = !dash.loading && !trackList.loading && readinessReady && curReady;
+  const action = todayAction({
+    reviewsDue: dash.data?.reviews_due ?? 0,
+    certTrackId,
+    readiness: readiness.data ?? null,
+    curriculum: cur.data ?? null,
+  });
+  // Sin currículo no se sabe cuál es la siguiente lección (43.5): solo la lección
+  // y la práctica esperan a reintentar. El repaso y la palanca no dependen de él
+  // (verificador §7 de 48.1).
+  const blockedByCurriculum = curFailed && (action.kind === 'lesson' || action.kind === 'study');
+  const today = (() => {
+    switch (action.kind) {
+      case 'review':
+        return {
+          title: t('home.todayReviewTitle', { count: action.count }),
+          why: t('home.todayReviewWhy'),
+          label: t('home.todayReview', { count: action.count }),
+          run: () => startQuiz('review', action.count, activeTrackId ? { trackId: activeTrackId } : undefined),
+        };
+      case 'lever': {
+        const domainName = name(action.domain);
+        // La certificación no es la ruta activa: la acción dice cuál es.
+        const examName = certTrack && certTrackId !== activeTrackId ? ` · ${name(certTrack)}` : '';
+        return {
+          title: `${domainName}${examName}`,
+          why: t('readiness.leverBody', { name: domainName, weight: action.domain.weight_pct, band: t(`bands.${bandForDomain(action.domain)}`) }),
+          label: t('home.todayPractice', { name: domainName }),
+          run: () => startQuiz('study', 10, { trackId: action.trackId, domainId: action.domain.domain_id }),
+        };
+      }
+      case 'lesson':
+        return {
+          title: t('home.nextLesson', { name: name(action.skill) }),
+          why: t('home.nextLessonHint'),
+          label: t('home.studyNow'),
+          run: () => startLesson(action.skillId),
+        };
+      default:
+        return {
+          title: t('home.nextStudy'),
+          why: t('home.nextHint'),
+          label: t('home.studyNow'),
+          run: () => startQuiz('study', 10, activeTrackId ? { trackId: activeTrackId } : undefined),
+        };
+    }
+  })();
 
   // Elo medio real de las skills con al menos un intento (24.4). undefined
   // mientras no haya ninguna: mostrar 1500 (el arranque) sería inventarlo.
@@ -105,17 +145,21 @@ export function HomeScreen() {
   const bandCount = (b: EvidenceBand) => skillBands.filter((x) => x === b).length;
   const answers = practicedSkills.reduce((sum, s) => sum + s.attempts, 0);
   const correct = practicedSkills.reduce((sum, s) => sum + s.correct_count, 0);
+  const avgElo = practicedSkills.length > 0
+    ? Math.round(practicedSkills.reduce((sum, s) => sum + s.elo_rating, 0) / practicedSkills.length)
+    : undefined;
   // 46.3b: lo que cambió desde la última visita se celebra una vez (foto en
   // localStorage, lib/homeMoments.ts). Sin foto previa no se celebra nada.
   const reduceMotion = useStillMotion();
   const [missionsJustDone, setMissionsJustDone] = useState<string[]>([]);
   const [groupsJustUp, setGroupsJustUp] = useState<string[]>([]);
+  const [stateOpen, setStateOpen] = useState(false);
+  const [missionsOpen, setMissionsOpen] = useState(false);
 
   // Hoy por dominios (2026-10-26): una fila por dominio del examen (si la ruta
   // activa es una certificación) o por módulo (aprendizaje), con su banda, su
-  // evidencia y una acción. Sustituye a «Tu territorio» (8 skills sueltas).
+  // evidencia y una acción. Desde ADR-75 van dentro del detalle de «Tu estado».
   const groupKind: 'domain' | 'module' = certTrackId !== null && certTrackId === activeTrackId ? 'domain' : 'module';
-  const name = (o: { name_es: string; name_en: string }) => (lang === 'es' ? o.name_es : o.name_en);
   const groupRows: GroupRow[] = groupKind === 'domain'
     ? [...(readiness.data?.domains ?? [])]
       .sort((a, b) => b.weight_pct - a.weight_pct)
@@ -157,12 +201,6 @@ export function HomeScreen() {
     }
     startQuiz('study', 10, groupKind === 'domain' ? { trackId: activeTrackId, domainId: row.id } : { trackId: activeTrackId, moduleId: row.id });
   };
-  // 46.12: rutas con más skills dominadas que en la foto, con su valor anterior.
-  const [tracksFrom, setTracksFrom] = useState<Record<string, number>>({});
-  useEffect(() => {
-    if (!dash.data) return;
-    setTracksFrom(trackMoments(user.id, dash.data.tracks.map((tr) => ({ id: tr.track_id, mastered: tr.skills_mastered }))));
-  }, [dash.data, user.id]);
   useEffect(() => {
     if (!missions.data) return;
     const today = new Date().toISOString().slice(0, 10);
@@ -170,7 +208,11 @@ export function HomeScreen() {
       user.id, today, missions.data.map((m) => ({ id: m.mission.id, completed: m.completed })),
     );
     setMissionsJustDone(done);
-    if (done.length > 0) emitFx({ type: 'mission' });
+    if (done.length > 0) {
+      emitFx({ type: 'mission' });
+      // El check que se dibuja (46.3b) tiene que verse: la lista se abre sola esa vez.
+      setMissionsOpen(true);
+    }
   }, [missions.data, user.id]);
   useEffect(() => {
     // La foto es por grupo (dominio o módulo); solo los que tienen banda, como
@@ -185,9 +227,11 @@ export function HomeScreen() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [groupKey, user.id]);
 
-  const avgElo = practicedSkills.length > 0
-    ? Math.round(practicedSkills.reduce((sum, s) => sum + s.elo_rating, 0) / practicedSkills.length)
-    : undefined;
+  // Sin misiones de hoy (o sin respuesta) no hay nada que enseñar: ni tarjeta vacía ni «0/0».
+  const missionList = missions.data && missions.data.length > 0 ? missions.data : null;
+  const missionsDone = missionList ? missionList.filter((m) => m.completed).length : 0;
+  // 46.12: cuenta desde las que ya estaban completas en la foto.
+  const missionsFrom = missionsJustDone.length > 0 && !reduceMotion ? missionsDone - missionsJustDone.length : undefined;
 
   return (
     <motion.div className={styles.screen} variants={listVariants} initial="initial" animate="animate">
@@ -196,7 +240,7 @@ export function HomeScreen() {
         <h1 className={styles.title}>{t('home.heroTitle')}</h1>
         <p className={styles.activeTrack} data-testid="home-active-track">
           {activeTrackId
-            ? <span>{t('home.activeTrack', { name: activeTrack ? (lang === 'es' ? activeTrack.name_es : activeTrack.name_en) : activeTrackId })}</span>
+            ? <span>{t('home.activeTrack', { name: activeTrack ? name(activeTrack) : activeTrackId })}</span>
             : <span>{t('home.noActiveTrack')}</span>}
           <Button type="button" variant="text" onClick={browseTracks}>
             {activeTrackId ? t('home.changeTrack') : t('home.chooseTrack')}
@@ -204,33 +248,55 @@ export function HomeScreen() {
         </p>
       </motion.header>
 
-      {lever && certTrackId && (
-        <LeverCard
-          lever={lever}
-          name={lang === 'es' ? lever.name_es : lever.name_en}
-          examName={certTrack ? (lang === 'es' ? certTrack.name_es : certTrack.name_en) : undefined}
-          onPractice={() => startQuiz('study', 10, { trackId: certTrackId })}
-        />
-      )}
+      {/* Una sola acción. Mientras se decide, el bloque guarda su sitio oculto
+          (patrón de la banda, 2026-10-23: sin ello el contenido empujaba lo de
+          abajo al llegar; hoy-47 mide CLS < 0,01) y el esqueleto va encima. */}
+      <motion.section
+        className={styles.today}
+        variants={listItemVariants}
+        aria-label={t('home.today')}
+        data-testid={decided ? 'home-today' : undefined}
+        data-kind={decided ? action.kind : undefined}
+      >
+        {!decided && (
+          <div className={styles.todayLoading} data-testid="home-today-loading">
+            <Loading label={t('home.loading')} shape="line" />
+          </div>
+        )}
+        <div className={decided ? styles.todayBody : styles.todayPending} aria-hidden={!decided || undefined}>
+          <p className={styles.nextLabel}>{t('home.today')}</p>
+          <p className={styles.nextName} data-testid="home-next">{today.title}</p>
+          <p className={styles.nextHint}>{blockedByCurriculum ? t('home.curriculumError') : today.why}</p>
+          {blockedByCurriculum ? (
+            // Segundo §7 de 43.5: si el currículo no carga no hay forma de saber
+            // la siguiente lección; lanzar un quiz entonces es lo mismo que
+            // pulsar mientras carga. Se ofrece reintentar.
+            <Button className={styles.study} onClick={cur.reload}>
+              {t('home.retry')}
+            </Button>
+          ) : (
+            <Button className={styles.study} variant="success" disabled={!decided} onClick={today.run}>
+              {today.label}
+            </Button>
+          )}
+        </div>
+      </motion.section>
 
-      {/* Preparación + siguiente paso: lo único que hay que hacer, arriba. */}
-      <div className={styles.topGrid}>
-        <motion.section className={styles.readiness} variants={listItemVariants} aria-label={t('home.bandTitle')}>
-          <div className={styles.bandHeader}>
-            <p className={styles.bandLabel}>{t('home.bandTitle')}</p>
+      {/* Tu estado: una línea; el detalle (recuentos, barra y filas por dominio o módulo) se despliega. */}
+      <motion.section className={styles.state} variants={listItemVariants} aria-label={t('home.bandTitle')} data-testid="home-state">
+        <div className={styles.stateLine}>
+          <p className={styles.bandLabel}>
+            {t('home.bandTitle')}
             {/* ADR-60: el Elo es un número crudo del modelo; solo para depurar. */}
             {import.meta.env.DEV && avgElo !== undefined && (
-              <span className={`${styles.badge} ${styles.eloBadge}`} title={t('home.eloHint')}>
+              <span className={styles.badge} title={t('home.eloHint')}>
                 {t('home.eloLabel')}: {avgElo}
               </span>
             )}
-          </div>
+          </p>
           {/* Revisión de UI del 2026-10-23: sin skills cargadas, `overallBand([])`
               es «Evidencia insuficiente»; mientras cargaban o si fallaban, un
-              fallo de red se leía como un diagnóstico del alumno. Mientras carga,
-              la banda guarda su sitio oculta (sin ella, al llegar los datos
-              empujaba «Siguiente paso»: CLS 0,043 en esqueletos.spec) y el
-              esqueleto va encima. */}
+              fallo de red se leía como un diagnóstico del alumno. */}
           {skills.loading && (
             <div className={styles.bandLoading} data-testid="home-band-loading">
               <Loading label={t('home.loading')} shape="line" />
@@ -239,9 +305,7 @@ export function HomeScreen() {
           {skills.error !== null ? (
             <>
               <p className={styles.threshold} role="alert">{t('home.bandError')}</p>
-              <Button className={styles.study} onClick={skills.reload}>
-                {t('home.retryBand')}
-              </Button>
+              <Button onClick={skills.reload}>{t('home.retryBand')}</Button>
             </>
           ) : (
             <div className={skills.loading ? styles.bandPending : styles.bandBody} aria-hidden={skills.loading || undefined}>
@@ -252,235 +316,86 @@ export function HomeScreen() {
                 <span className={styles.readyDot} aria-hidden="true" />
                 {t('bands.evidence', { answers, correct })}
               </p>
-              <p className={styles.threshold}>
-                {band === 'insufficient'
-                  // Aquí se suman las respuestas de todas las skills: «menos de 7
-                  // respuestas» contradecía un total de 40. Lo que falta es por skill.
-                  ? t('bands.why.insufficientPerSkill', { n: MIN_EVIDENCE_ANSWERS })
-                  : t('home.bandCounts', {
-                    strong: bandCount('strong'),
-                    developing: bandCount('developing'),
-                    insufficient: bandCount('insufficient'),
-                  })}
-              </p>
-              {/* 47.3: los mismos recuentos, a la vista (ADR-60: sin porcentajes). */}
-              {skillBands.length > 0 && (
-                <BandBar
-                  className={styles.bandBar}
-                  strong={bandCount('strong')}
-                  developing={bandCount('developing')}
-                  insufficient={bandCount('insufficient')}
-                />
-              )}
             </div>
           )}
-        </motion.section>
-
-        <motion.section className={styles.next} variants={listItemVariants} aria-label={t('home.nextStep')}>
-          <p className={styles.nextLabel}>{t('home.nextStep')}</p>
-          <p className={styles.nextName} data-testid="home-next">
-            {nextLesson
-              ? t('home.nextLesson', { name: lang === 'es' ? nextLesson.name_es : nextLesson.name_en })
-              : t('home.nextStudy')}
-          </p>
-          <p className={styles.nextHint}>
-            {curFailed ? t('home.curriculumError') : nextLesson ? t('home.nextLessonHint') : t('home.nextHint')}
-          </p>
-          {curFailed ? (
-            // Segundo §7 de 43.5: si el currículo no carga no hay forma de
-            // saber la siguiente lección; lanzar un quiz entonces es lo mismo
-            // que pulsar mientras carga. Se ofrece reintentar.
-            <Button className={styles.study} onClick={cur.reload}>
-              {t('home.retry')}
-            </Button>
-          ) : (
           <Button
-            className={styles.study}
-            // §7 de 43.5: mientras carga el currículo de la ruta activa no se
-            // sabe cuál es la siguiente lección; pulsar entonces lanzaba un quiz
-            // y el backend respondía `needs_lesson`. Sin ruta activa no hay
-            // «siguiente lección»: decide el backend (practica si hay lección
-            // vista; si no, «Empieza por la lección» → «Ir a las lecciones»).
-            disabled={Boolean(activeTrackId) && cur.loading}
-            onClick={() => {
-              if (nextLessonId) startLesson(nextLessonId);
-              else startQuiz('study', 10, activeTrackId ? { trackId: activeTrackId } : undefined);
-            }}
+            type="button"
+            variant="text"
+            className={styles.stateToggle}
+            aria-expanded={stateOpen}
+            aria-controls="home-state-detail"
+            onClick={() => setStateOpen((o) => !o)}
           >
-            {t('home.studyNow')}
+            {stateOpen ? t('home.stateLess') : t('home.stateMore')}
           </Button>
-          )}
-        </motion.section>
-      </div>
-
-      <div className={styles.split}>
-        {/* Repaso: FSRS a la vista, con el estado tranquilo cuando no toca. */}
-        <motion.div variants={listItemVariants}>
-          <Card className={styles.panel}>
-            <h2 className={styles.cardTitle}>{t('home.reviewTitle')}</h2>
-            {reviewsDue > 0 ? (
-              <>
-                <p className={styles.reviewCount}>
-                  <strong>{reviewsDue}</strong> {t('home.reviewsPending')}
-                </p>
-                <Button type="button" variant="ghost" className={styles.alignStart} onClick={() => startQuiz('review', reviewsDue, activeTrackId ? { trackId: activeTrackId } : undefined)}>
-                  {t('home.review')}
-                </Button>
-              </>
-            ) : (
-              // «Vuelve mañana» no casa con una lista de skills que se olvidan hoy.
-              <p className={styles.muted}>
-                {decaying.data && decaying.data.length > 0 ? t('home.reviewCalmDecaying') : t('home.reviewCalm')}
-              </p>
-            )}
-            {decaying.data && decaying.data.length > 0 && (
-              <div className={styles.decay}>
-                <p className={styles.decayTitle}>{t('home.decayTitle')}</p>
-                <p className={styles.muted}>{t('home.decaySubtitle')}</p>
-                <ul className={styles.decayList}>
-                  {decaying.data.map((s) => (
-                    <li key={s.skill_id} className={styles.decayItem}>
-                      <button
-                        type="button"
-                        className={styles.decayName}
-                        onClick={() => startQuiz('review', 10, { skillId: s.skill_id })}
-                      >
-                        {lang === 'es' ? s.name_es : s.name_en}
-                      </button>
-                      <span className={styles.decayWhen}>
-                        {s.days_until_due <= 0
-                          ? t('home.decayNow')
-                          : s.days_until_due === 1
-                            ? t('home.decayTomorrow')
-                            : t('home.decayInDays', { count: s.days_until_due })}
-                      </span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            )}
-          </Card>
-        </motion.div>
-
-        {/* Racha compacta: tres cifras con su nombre, sin cuadrícula vacía. */}
-        <motion.div variants={listItemVariants}>
-          <Card className={styles.panel}>
-            <h2 className={styles.cardTitle}>
-              {t('home.yourStreak')}: {streak} {t('home.days', { count: streak })}
-            </h2>
-            <div className={styles.streakStats}>
-              <div className={styles.streakItem}>
-                <strong>{streak}</strong>
-                <span>{t('home.currentStreak')}</span>
-              </div>
-              <div className={styles.streakItem}>
-                <strong>{dash.data?.max_streak ?? user.maxStreak}</strong>
-                <span>{t('home.best')}</span>
-              </div>
-              <div className={styles.streakItem}>
-                <strong>{user.streakFreezeAvailable}</strong>
-                <span>{t('home.freezeLabel')}</span>
-              </div>
-            </div>
-            <p className={styles.muted}>
-              {t('home.freeze', { count: user.streakFreezeAvailable })} {t('home.streakKind')}
-            </p>
-            <StreakMilestones streak={streak} />
-            <StreakFreezeShop />
-          </Card>
-        </motion.div>
-      </div>
-
-      {shownTracks.length > 0 && (
-        <motion.section className={styles.section} variants={listItemVariants}>
-          <div className={styles.cardHeader}>
-            <h2 className={styles.sectionTitle}>{activeTrackId ? t('home.otherTracks') : t('home.yourTracks')}</h2>
-            <Button type="button" variant="text" onClick={() => setScreen('tracks')}>
-              {t('home.allTracks')} →
-            </Button>
-          </div>
-          <div className={styles.trackList}>
-            {shownTracks.map((tr) => (
-              <button key={tr.track_id} type="button" className={styles.trackRow} onClick={() => openTrack(tr.track_id)}>
-                <motion.span
-                  className={styles.trackIcon}
-                  aria-hidden="true"
-                  data-testid={`track-icon-${tr.track_id}`}
-                  // 46.12: un toque (tapScale) cuando la ruta sumó skills dominadas.
-                  data-fx={tr.track_id in tracksFrom && !reduceMotion ? 'tap' : undefined}
-                  animate={tr.track_id in tracksFrom && !reduceMotion ? { scale: [1, 0.94, 1] } : undefined}
-                  transition={{ duration: 0.12, delay: 0.6 }}
-                >
-                  <TrackIcon trackId={tr.track_id} fallback={tr.icon} size={28} />
-                </motion.span>
-                <span className={styles.trackBody}>
-                  <span className={styles.trackName}>{lang === 'es' ? tr.name_es : tr.name_en}</span>
-                  {/* Sin ninguna dominada, una barra vacía no dice nada: basta el recuento. */}
-                  {tr.skills_mastered > 0 && (
-                    <ProgressBar
-                      value={tr.skills_mastered}
-                      max={Math.max(tr.total_skills, 1)}
-                      label={lang === 'es' ? tr.name_es : tr.name_en}
-                      color="var(--le-blue)"
-                      height={6}
-                    />
-                  )}
-                  <span className={styles.trackNumbers}>
-                    <span
-                      data-testid={`track-mastered-${tr.track_id}`}
-                      data-from={tr.track_id in tracksFrom && !reduceMotion ? tracksFrom[tr.track_id] : undefined}
-                    >
-                      {tr.track_id in tracksFrom && !reduceMotion
-                        ? <CountUp value={tr.skills_mastered} from={tracksFrom[tr.track_id]} state="run" durationMs={600} />
-                        : tr.skills_mastered}
-                      /{tr.total_skills} {t('home.skillsMastered')}
-                    </span>
-                  </span>
-                </span>
-              </button>
-            ))}
-          </div>
-        </motion.section>
-      )}
-
-      {/* Sin misiones de hoy no hay nada que enseñar: una tarjeta «0/0» vacía, no. */}
-      {missions.data?.length !== 0 && (
-        <motion.div variants={listItemVariants}>
-          <Card className={styles.panel}>
-            {missions.loading && (
-              <>
-                <h2 className={styles.cardTitle}>{t('home.missions')}</h2>
-                <Loading label={t('home.loading')} shape="line" />
-              </>
-            )}
-            {missions.data && <MissionList missions={missions.data} lang={lang} justDone={missionsJustDone} />}
-          </Card>
-        </motion.div>
-      )}
-
-      {/* Por dominio o por módulo (2026-10-26): la altura a la que se decide qué practicar. */}
-      {groupRows.length > 0 && (
-        <motion.div variants={listItemVariants}>
-          <GroupSummary
-            kind={groupKind}
-            rows={groupRows.map((r) => ({ ...r, justUp: groupsJustUp.includes(r.id) }))}
-            onAction={onGroupAction}
-          />
-        </motion.div>
-      )}
-
-      <motion.section className={styles.section} variants={listItemVariants}>
-        <h2 className={styles.sectionTitle}>{t('home.tools')}</h2>
-        <div className={styles.tools}>
-          {/* 43.7 (ADR-65 D9): el playground sale de Hoy; se abre desde la lección
-              («Probar este código») y, libre, desde Rutas. */}
-          <button type="button" className={styles.tool} onClick={() => openProjects(null)}>
-            <span aria-hidden="true">🏗️</span>
-            <span className={styles.toolName}>{t('project.title')}</span>
-            <span className={styles.toolMeta}>{t('home.projectsMeta')}</span>
-          </button>
         </div>
+        {stateOpen && (
+          <div id="home-state-detail" className={styles.stateDetail}>
+            <p className={styles.threshold}>
+              {band === 'insufficient'
+                // Aquí se suman las respuestas de todas las skills: «menos de 7
+                // respuestas» contradecía un total de 40. Lo que falta es por skill.
+                ? t('bands.why.insufficientPerSkill', { n: MIN_EVIDENCE_ANSWERS })
+                : t('home.bandCounts', {
+                  strong: bandCount('strong'),
+                  developing: bandCount('developing'),
+                  insufficient: bandCount('insufficient'),
+                })}
+            </p>
+            {/* 47.3: los mismos recuentos, a la vista (ADR-60: sin porcentajes). */}
+            {skillBands.length > 0 && (
+              <BandBar
+                className={styles.bandBar}
+                strong={bandCount('strong')}
+                developing={bandCount('developing')}
+                insufficient={bandCount('insufficient')}
+              />
+            )}
+            {groupRows.length > 0 && (
+              <GroupSummary
+                kind={groupKind}
+                rows={groupRows.map((r) => ({ ...r, justUp: groupsJustUp.includes(r.id) }))}
+                onAction={onGroupAction}
+              />
+            )}
+          </div>
+        )}
       </motion.section>
+
+      {/* Racha y misiones en una tira; la lista de misiones se despliega. */}
+      <motion.section className={styles.strip} variants={listItemVariants} aria-label={t('home.stripTitle')}>
+        <p className={styles.streakLine}>
+          <strong>{t('home.yourStreak')}: {streak} {t('home.days', { count: streak })}</strong>
+          <span className={styles.muted}>
+            {' · '}{t('home.best')}: {bestStreak}{' · '}{t('home.freezeLabel')}: {user.streakFreezeAvailable}
+          </span>
+        </p>
+        {missionList && (
+          <button
+            type="button"
+            className={styles.missionsToggle}
+            aria-expanded={missionsOpen}
+            aria-controls="home-missions"
+            onClick={() => setMissionsOpen((o) => !o)}
+          >
+            {t('home.missions')}
+            <span className={styles.badge} data-testid="missions-count" data-from={missionsFrom}>
+              {missionsFrom === undefined
+                ? missionsDone
+                : <CountUp value={missionsDone} from={missionsFrom} state="run" durationMs={600} />}
+              /{missionList.length}
+            </span>
+          </button>
+        )}
+      </motion.section>
+
+      {missionList && missionsOpen && (
+        <motion.div variants={listItemVariants} id="home-missions">
+          <Card className={styles.panel}>
+            <MissionList missions={missionList} lang={lang} justDone={missionsJustDone} header={false} />
+          </Card>
+        </motion.div>
+      )}
     </motion.div>
   );
 }

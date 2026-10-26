@@ -473,6 +473,7 @@ export default function LandingScreen() {
           <NewsletterForm />
         </div>
         <p className={styles.footerCopyright}>{t('landing.footer')}</p>
+        <p className={styles.footerCopyright}>{t('landing.footerMarks')}</p>
       </footer>
     </div>
   );

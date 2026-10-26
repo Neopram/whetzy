@@ -4,8 +4,9 @@ import { formatViolations, markLessonSeen, uniqueUsername } from './helpers';
 
 /**
  * 46.3 (docs/PLAN_UI_AVANZADA.md §2, ola 1): un usuario recién registrado ve la
- * prueba de nivel o «Tu mayor palanca» sin hacer scroll a 390 px, con axe 0 en
- * Onboarding y Hoy.
+ * prueba de nivel o su mayor palanca sin hacer scroll a 390 px, con axe 0 en
+ * Onboarding y Hoy. Desde ADR-75 (2026-10-26) la palanca es la acción de
+ * «Hoy toca», no una tarjeta aparte.
  *
  * Elige «Certificarme», Seguridad y redes (track13) e ISC2 CC (track40): el
  * onboarding deja activa la ruta de aprendizaje y guarda la certificación
@@ -49,9 +50,10 @@ test('primer minuto a 390 px: prueba de nivel en el onboarding y mayor palanca e
   await expect(onboarding).toHaveCount(0);
 
   // Recién llegado, sin respuestas: lo primero es la siguiente lección.
-  await expect(page.getByTestId('home-next')).toBeInViewport({ timeout: 15_000 });
-  const lever = page.getByRole('region', { name: 'Tu mayor palanca' });
-  await expect(lever).toHaveCount(0);
+  const today = page.getByRole('region', { name: 'Hoy toca' });
+  await expect(today).toBeInViewport({ timeout: 15_000 });
+  await expect(today).toHaveAttribute('data-kind', 'lesson', { timeout: 15_000 });
+  await expect(page.getByTestId('home-next')).toBeInViewport();
 
   // Una respuesta en ISC2 CC (lección vista + «No lo sé» por la API, que vale
   // para cualquier tipo de pregunta) y Hoy ya tiene palanca que enseñar.
@@ -69,9 +71,9 @@ test('primer minuto a 390 px: prueba de nivel en el onboarding y mayor palanca e
   expect(answer.ok(), await answer.text()).toBeTruthy();
   await page.reload();
 
-  // Hoy: la palanca de la certificación elegida es lo primero tras el saludo.
-  await expect(lever).toBeVisible({ timeout: 15_000 });
-  await expect(lever).toContainText('ISC2 CC');
-  await expect(lever.getByRole('button', { name: 'Practicar esta certificación' })).toBeInViewport();
-  await expectNoAxeViolations(page, 'Hoy — mayor palanca');
+  // Hoy: la palanca de la certificación elegida es la acción de «Hoy toca», lo primero tras el saludo.
+  await expect(today).toHaveAttribute('data-kind', 'lever', { timeout: 15_000 });
+  await expect(today).toContainText('ISC2 CC');
+  await expect(today.getByRole('button', { name: /^Practicar / })).toBeInViewport();
+  await expectNoAxeViolations(page, 'Hoy — Hoy toca: la mayor palanca');
 });

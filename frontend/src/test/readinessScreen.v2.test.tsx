@@ -121,4 +121,12 @@ describe('ReadinessScreen v2', () => {
     fireEvent.click(btn);
     expect(startMockExam).toHaveBeenCalledWith('track09', 30, 40);
   });
+
+  // ADR-76: el nombre de la certificación es de su titular y Whetzy no la emite.
+  it('dice que PCEP es marca de su titular y que Whetzy no está afiliada a Python Institute', async () => {
+    render(<ReadinessScreen trackId="track09" onExit={() => {}} />);
+    expect(await screen.findByText(
+      'PCEP es una marca de su titular. Whetzy no está afiliada a Python Institute ni emite la certificación oficial: solo la emite Python Institute, con su propio examen.',
+    )).toBeInTheDocument();
+  });
 });

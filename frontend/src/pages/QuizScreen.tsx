@@ -20,6 +20,7 @@ import { correctVariants, wrongVariants, XP_FLIGHT } from '../lib/motion';
 import type { Variants } from 'framer-motion';
 import { bandForSkill } from '../lib/evidenceBand';
 import { WhyButton } from '../components/quiz/WhyButton';
+import { canSell } from '../lib/billing';
 import { GlossaryText } from '../components/quiz/GlossaryText';
 import { TermCard } from '../components/quiz/TermCard';
 import { SourceLine } from '../components/quiz/SourceLine';
@@ -693,7 +694,7 @@ export function QuizScreen() {
       </p>
       {feedback.source && <SourceLine source={feedback.source} />}
 
-      {aiExplanations && <WhyButton questionId={question.id} isPremium={isPremium} onUpgrade={handleUpgrade} />}
+      {aiExplanations && <WhyButton questionId={question.id} isPremium={isPremium} onUpgrade={canSell() ? handleUpgrade : undefined} />}
       <ReportQuestion key={question.id} questionId={question.id} />
 
       <Button type="button" full onClick={handleNext}>

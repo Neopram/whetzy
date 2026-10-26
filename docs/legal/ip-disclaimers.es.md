@@ -3,7 +3,7 @@ title: "Descargos de Responsabilidad de PI"
 last_updated: "2026-09-19"
 effective_date: "2026-10-01"
 language: "es"
-status: "BORRADOR — pendiente de revisión profesional (H.20)"
+status: "BORRADOR — pendiente de revisión profesional (H.20). El aviso de no afiliación está publicado en los Términos §8, el pie de la landing y Preparación (ADR-76)"
 version: "1.0.0"
 ---
 

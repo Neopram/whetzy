@@ -15,7 +15,7 @@ import {
 import { CertificateCard } from '../components/certificate/CertificateCard';
 import { ExamSitting } from '../components/exam/ExamSitting';
 import { CERTIFICATION_PRICE_USD } from '../lib/plans';
-import { checkoutHref } from '../lib/paddle';
+import { canSell, purchaseHref } from '../lib/billing';
 import { RetiredCertNotice } from '../components/common/RetiredCertNotice';
 import { showToast } from '../components/common/Toast';
 import { useBackGuard } from '../lib/screenHistory';
@@ -173,14 +173,17 @@ export function MockExamScreen({ trackId, questionCount, durationMinutes, onExit
           <section className={styles.certifying} aria-labelledby="certifying-title" data-testid="certifying">
             <h2 id="certifying-title" className={styles.subtitle}>{t('mockExam.certTitle')}</h2>
             <p className={styles.intro}>{t('mockExam.certIntro')}</p>
-            <p className={styles.format}>
-              {t('mockExam.certPrice', { price: isSpanish ? String(CERTIFICATION_PRICE_USD).replace('.', ',') : CERTIFICATION_PRICE_USD })}
-            </p>
+            {/* ADR-77: en la app nativa ni precio ni compra hasta el pago de la tienda. */}
+            {canSell() && (
+              <p className={styles.format}>
+                {t('mockExam.certPrice', { price: isSpanish ? String(CERTIFICATION_PRICE_USD).replace('.', ',') : CERTIFICATION_PRICE_USD })}
+              </p>
+            )}
             {!access.available && (
               <p className={styles.intro} role="note">{t('mockExam.certUnavailable')}</p>
             )}
-            {access.available && !access.can_start && (
-              <a className={`${btn.btn} ${btn.primary} ${btn.md} ${btn.full}`} href={checkoutHref('certification', trackId)}>
+            {access.available && !access.can_start && canSell() && (
+              <a className={`${btn.btn} ${btn.primary} ${btn.md} ${btn.full}`} href={purchaseHref('certification', trackId) ?? undefined}>
                 {t('mockExam.certBuy')}
               </a>
             )}

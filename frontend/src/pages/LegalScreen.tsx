@@ -32,6 +32,8 @@ function PrivacyContent() {
         <li>{t('legal.privacyL4')}</li>
         <li>{t('legal.privacyL5')}</li>
         <li>{t('legal.privacyL13')}</li>
+        <li>{t('legal.privacyL15')}</li>
+        <li>{t('legal.privacyL16')}</li>
         <li>{t('legal.privacyPayments')}</li>
       </ul>
 
@@ -42,6 +44,8 @@ function PrivacyContent() {
         <li>{t('legal.privacyL8')}</li>
         <li>{t('legal.privacyL9')}</li>
         <li>{t('legal.privacyL14')}</li>
+        <li>{t('legal.privacyL17')}</li>
+        <li>{t('legal.privacyL18')}</li>
         <li>{t('legal.privacySupportAccess')}</li>
       </ul>
 
@@ -51,6 +55,7 @@ function PrivacyContent() {
       <h2>{t('legal.privacyH4')}</h2>
       <p><Trans i18nKey="legal.privacyP4" components={{ 1: <strong /> }} /></p>
       <p>{t('legal.privacyRetentionSecurity')}</p>
+      <p>{t('legal.privacyRetentionMilestones')}</p>
 
       <h2>{t('legal.privacyH5')}</h2>
       <ul>
@@ -105,10 +110,15 @@ function TermsContent() {
         <li>{t('legal.termsL1')}</li>
         <li>{t('legal.termsL2')}</li>
         <li>{t('legal.termsL3')}</li>
+        <li>{t('legal.termsL4')}</li>
+        <li>{t('legal.termsL5')}</li>
+        <li>{t('legal.termsL6')}</li>
       </ul>
+      <p>{t('legal.termsP7moderation')}</p>
 
       <h2>{t('legal.termsH8')}</h2>
       <p>{t('legal.termsP8')}</p>
+      <p>{t('legal.termsP8marks')}</p>
 
       <h2>{t('legal.termsH9')}</h2>
       <p>{t('legal.termsP9')}</p>

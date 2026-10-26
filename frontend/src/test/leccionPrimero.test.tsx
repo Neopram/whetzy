@@ -102,7 +102,10 @@ describe('Hoy: lección primero', () => {
     useAppStore.setState({ startLesson, startQuiz });
     m(progressApi.curriculum).mockReturnValue(new Promise(() => {}));
     render(<HomeScreen />);
-    const btn = await screen.findByRole('button', { name: 'ESTUDIAR AHORA' });
+    // ADR-75: mientras «Hoy toca» no se decide, la acción espera oculta y desactivada.
+    expect(await screen.findByTestId('home-today-loading')).toBeInTheDocument();
+    expect(screen.queryByTestId('home-today')).toBeNull();
+    const btn = screen.getByRole('button', { name: 'ESTUDIAR AHORA', hidden: true });
     expect(btn).toBeDisabled();
     fireEvent.click(btn);
     expect(startQuiz).not.toHaveBeenCalled();

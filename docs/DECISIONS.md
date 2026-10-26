@@ -1612,7 +1612,7 @@ del 2026-10-04/05 que el texto original le atribuía.
 
 **Seguridad, dinero y cumplimiento**
 1. Edad mínima en el alta por OAuth: pantalla de confirmación en el primer inicio con Google o GitHub. Edad mínima: 13 años, sujeta a la revisión de S4 y del abogado (H.20). **Corrección del dueño del 2026-10-22: 16 años (ADR-70).**
-2. Analítica: los eventos individuales se borran a los 30 días y se conservan solo agregados. Así se cumple lo publicado en el DPA.
+2. Analítica: los eventos individuales se borran a los 30 días y se conservan solo agregados. Así se cumple lo publicado en el DPA. **Enmendado por el dueño el 2026-10-26 (ADR-76 #2):** no hay purga a 30 días; los tres hitos con `user_id` duran lo que la cuenta.
 3. Paddle sigue en producción a propósito. La certificación no se cobra hasta cumplir el punto 4 y 37.24. Los flags `CERTIFICATION_PAYWALL`, `CREATOR_PLAN_REQUIRED`, `FREE_DAILY_QUOTA_ENABLED` y `ANNUAL_PLAN_ENABLED` siguen **apagados** durante el piloto.
 4. AZ-900, AI-901 y DP-900: simulacro gratuito con «formato Whetzy» declarado y la duración oficial. Su examen certificador **no se vende** hasta tener la cifra oficial de preguntas.
 5. Marketplace de pago: `enroll` bloqueado ya (41.6) y se envían a Paddle las 13 preguntas de 44.18 antes de diseñar los payouts.
@@ -1704,6 +1704,10 @@ transcriben sin cambios. Las filas son la serie 43. El número 64 queda libre: l
 | D8 | **Proyectos** dentro de cada track, como cierre de módulo (tras sus lecciones), visibles solo si el track tiene proyectos. El progreso se guarda en servidor, y los pasos con tests deterministas se validan en servidor. |
 | D9 | **Playground** contextual: «Probar este código» en cada lección (las 730 tienen `example_code`), fragmentos guardados por skill y acceso secundario desde Rutas. Sale de Hoy. |
 | D10 | Registro sin fricción: errores 409/422 traducidos y por campo; email normalizado a minúsculas (antes, comprobar colisiones en la base); filtro de palabras por palabra completa para los términos cortos; «onboarding hecho» en servidor. |
+
+> **Enmendado por ADR-75 (2026-10-26):** Hoy sigue siendo de la ruta activa, pero «Otras rutas en
+> curso» y el repaso como tarjeta salen de Hoy: el repaso vencido es una de las ramas de «Hoy toca» y
+> las rutas se ven en Rutas. Proyectos (D8) se abre solo desde el detalle de la ruta.
 
 > **Nota de la Oleada 0 a D1 (comprobado en el código, 2026-10-17):** Safari también bloquea como de terceros la
 > cookie de *refresh*. Con «el refresh sigue por cookie», la sesión en iPhone duraría 30 min
@@ -1826,7 +1830,7 @@ decisión de esta tabla reabre una ADR del dueño.
 | 7 | H.35 (5) | Cupo del tutor en Pro: 20 al día (valor de ADR-47). | Delegación |
 | 8 | H.35 (6) | Certificación a 39,99 $ con los valores de ADR-49. | Delegación |
 | 9 | H.13 | **Cerrada:** Actions vuelve a tener runner desde el 2026-10-21. El CI del PR unificado salió verde (run 39763272777). | Delegación |
-| 10 | H.20 | La revisión legal profesional se aplaza hasta tener ingresos; los textos siguen marcados como borrador. | Delegación |
+| 10 | H.20 | La revisión legal profesional se aplaza hasta tener ingresos; los textos siguen marcados como borrador. **Corregido por ADR-76 #4:** lo publicado nunca llevó esa marca; está vigente, sin revisión profesional. | Delegación |
 | 11 | H.25 | Los pagos a instructores se aplazan hasta su primera venta; la venta del marketplace sigue cerrada. | Delegación |
 | 12 | H.27 | Certificados solo como Open Badges, sin cNFT. | Delegación |
 | 13 | H.48 | No hace falta clave de API de Anthropic: ningún código la usa. | Delegación |
@@ -1888,3 +1892,51 @@ tiendas = RevenueCat).
 | 2 | Descartadas | B, app gratuita «acompañante» sin compras (3.1.3(f)): depende del revisor y obliga a esconder Pro, créditos y certificaciones. C, enlace a pago externo: solo vale en la tienda de EE. UU. y su estado judicial no está cerrado. |
 | 3 | Orden | Primero el SDK `@revenuecat/purchases-capacitor`, la pantalla de compra nativa y «restaurar compras», probados con la *Test Store* en el APK de depuración, sin gastar nada. Dentro de la app nunca se muestra `/checkout`. El cobro real se enciende cuando el dueño pague H.2 y H.3 y se den de alta los productos. |
 | 4 | Límite | La clave de API de la Test Store nunca va en una build de tienda (`STORE_LISTING.md` §4). |
+
+## ADR-75 — Hoy: una sola acción, el detalle plegado (DUEÑO, 2026-10-26)
+
+**Origen.** El dueño vio Hoy sobrecargado («la información debería estar disponible al sombrear», «la sección de herramienta no tiene sentido») y eligió, tras la investigación del 2026-10-26, «Hoy: una sola acción». Hoy pintaba 10 bloques con cuatro llamadas a la acción que competían («Practicar esta certificación», «ESTUDIAR AHORA», «Repasar» y una por dominio), y «Herramientas» era un título con un único botón a Proyectos, que abre una lista vacía (0 proyectos en `content/`).
+
+| # | Asunto | Decisión | Guarda |
+|---|---|---|---|
+| 1 | Regla | **«Hoy toca» enseña una sola acción**, con un orden total: repasos vencidos → palanca de la certificación (la de `readinessLever.ts`, solo con alguna respuesta, 46.3c) → siguiente lección pendiente (43.5) → práctica adaptativa. La palanca practica **solo ese dominio** (alcance de 47.10). Se decide con todas las entradas cargadas y con la preparación de la certificación que toca: no salta de una acción a otra al llegar los datos. Si falla el currículo, solo la lección y la práctica esperan a «Reintentar»: el repaso y la palanca no dependen de él. | `todayAction.test.ts`; `homeScreen.unaAccion.test.tsx` (incluido «la primera acción que se pinta ya es la palanca») |
+| 2 | Tu estado | **Una línea** (banda en palabras y evidencia, ADR-60) con «Ver detalle»: el detalle (recuentos, `BandBar` y las filas por dominio o módulo de `GroupSummary`) va plegado. Sin `Tooltip`: el patrón es el de plegar con `aria-expanded`, que funciona igual con el dedo. | `homeScreen.unaAccion`; `hoy-47` (CLS < 0,01; axe plegado y desplegado) |
+| 3 | Racha y misiones | En una **tira**: «Tu racha: N días · Mejor · Comodines» y «Misiones del día n/m», que despliega la lista; se abre sola cuando hay una misión recién completada (su check, 46.3b). Sin misiones o si fallan, no se pinta nada (antes, una tarjeta vacía). | `homeScreen.unaAccion`; `hoy-contadores` |
+| 4 | Fuera de Hoy | «Tu mayor palanca» como tarjeta (sigue en Preparación), «Repaso pendiente» y la lista de lo que se olvida, «Otras rutas en curso» (con su contador de 46.12) y «Herramientas». | `homeScreen.unaAccion` («no quedan…») |
+| 5 | Cartera | Los **hitos de racha** y la **compra de comodines** pasan a Yo → Cartera, junto a lo que se gana y se gasta con créditos. | `walletScreen.v2` |
+| 6 | Proyectos | Se abren **solo desde el detalle de la ruta** (ADR-65 D8), que solo enseña la tarjeta si la ruta tiene proyectos. | `proyectos`, `aprender`, `editor-contraste` (helper `openTrackProjects`) |
+
+## ADR-76 — Huecos legales del 2026-10-26: ley griega, analítica, normas y marcas (DUEÑO)
+
+**Origen.** Revisión de lanzamiento del 2026-10-26, punto «huecos legales». La sesión contrastó lo
+publicado (`legal.*`, ADR-55) con el código y con fuentes externas, y el dueño respondió a tres
+preguntas. Contexto que dio: es ciudadano venezolano e italiano, vive y trabaja en Grecia (la
+residencia griega, sin tramitar todavía), y quiere lanzar en Europa, Estados Unidos y Latinoamérica.
+
+| # | Asunto | Decisión | Guarda |
+|---|---|---|---|
+| 1 | Ley aplicable | **Ley y tribunales de Grecia**, donde opera el titular, sin perjuicio de las normas imperativas del país del consumidor. Sale la remisión a la plataforma ODR de la UE, cerrada el 20-07-2025 (Reglamento 2024/3228; fuentes secundarias, no EUR-Lex). Precisa ADR-61 §22: la empresa irá a Chipre o Estonia y, si no, a Grecia; al constituirla cambian titular, ley y tribunales. Se descartó Venezuela: Paddle no admite vendedores que operan desde allí (su página de países no admitidos) y no es donde trabaja el titular. | `legal.huecos.test.tsx` |
+| 2 | Analítica | **Enmienda ADR-61 §2.** Los tres hitos con `user_id` (`user_registered`, `first_quiz_answer`, `subscription_started`) se guardan mientras exista la cuenta; al borrarla quedan sin `user_id` (`account_deletion.py`, `_DETACHED_TABLES`). Los eventos del cliente ya se guardan sin `user_id` ni IP. Una purga a 30 días habría borrado los `subscription_started` que necesita la conversión a 35 días (`analytics.py`). La privacidad lo dice así. | `legal.huecos.test.tsx` |
+| 3 | Textos | Términos §7: acoso, nombres ofensivos o de suplantación y spam, y qué pasa con un reporte (pedir el cambio de nombre o suspender, y cómo pedir revisión); App Store 1.2 remite a «your terms of service, or your community standards». §8: Whetzy no está afiliada a los titulares de las marcas ni emite sus certificaciones; también en el pie de la landing y en Preparación, con el proveedor de la ruta. Privacidad: los hitos de analítica y los reportes entre alumnos, para qué y cuánto duran. | `legal.huecos.test.tsx`, `readinessScreen.v2.test.tsx` |
+| 4 | Estado | Lo publicado está **vigente, sin revisión profesional** (H.20 sigue aplazada). Corrige ADR-70 #10: las páginas nunca llevaron marca de borrador y no se les pone. | — |
+
+**Sigue en manos del dueño.** Su nombre legal y una dirección postal en Grecia para firmar los
+textos (directiva 2000/31/CE art. 5.1, leída en copias secundarias). La verificación de su cuenta de
+Paddle como vendedor desde Grecia. La revisión profesional (H.20).
+
+## ADR-77 — Paddle solo en la web y la app nativa solo con email, 2026-10-26 (DUEÑO)
+
+**Origen.** Revisión de los bloqueos de tienda del 2026-10-26. La app de Capacitor seguía enlazando al pago
+de Paddle (Perfil y Simulacro llamaban a `checkoutHref` sin mirar la plataforma; la portada, con precios,
+era la pantalla sin sesión) y su login abría Google dentro del WebView. El dueño preguntó cómo mantener
+Paddle solo para la web y diferenciarlo de App Store y Google Play en el repositorio, y eligió «solo email
+en la app».
+
+| # | Asunto | Decisión | Guarda |
+|---|---|---|---|
+| 1 | Un código, dos vías | Un solo `frontend/src` para la web y las apps. **`lib/billing`** decide la vía con `Capacitor.isNativePlatform()`: `web` = Paddle por `/checkout` (H.29); `store` = la compra de la tienda vía RevenueCat (ADR-74), que **no vende nada hasta que exista su cliente**. Ninguna pantalla llama a `checkoutHref` por su cuenta. Nada de ramas ni repositorios separados por plataforma. | `billing.appNativa.test.tsx` (incluye la guarda de `checkoutHref`) |
+| 2 | Qué deja de verse en la app | Las tarjetas Pro y Pro Max del Perfil, el precio y la compra de la certificación en el Simulacro, el botón «Mejora a Pro» del tutor (el texto que dice que es de Pro se queda), la portada de marketing (sin sesión va al login) y la ruta `/checkout`. La Cartera ya ocultaba el canje (24.6). | ídem |
+| 3 | Login en la app | **Solo email** en la primera versión de las tiendas. Google, GitHub y Apple siguen en la web. Google bloquea su OAuth en WebView (`disallowed_useragent`, anuncio de Google de 2021) y la guía 4.8 solo se aplica a apps con login de terceros (texto leído el 2026-10-26), así que no exige Sign in with Apple. El login social nativo es 19.3. | ídem |
+| 4 | Manifiesto de privacidad iOS | `PrivacyInfo.xcprivacy` pasa del borrador de `docs/store/ios/` al target de Xcode (`frontend/ios/App/App/`, fase Resources). Fuera «datos de errores» (no hay SDK de Sentry en la app); dentro «nombre» y «otro contenido del usuario» (mensajes al tutor y reportes). | `iosPrivacyManifest.test.ts` |
+| 5 | Lo que no resuelve | La guía 3.1.3(b) solo deja usar en la app lo comprado en la web si también se puede comprar dentro ("provided those items are also available as in-app purchases within the app"). **iOS no se envía hasta tener el cliente de RevenueCat** (17.14, B1 de la checklist). | checklist de App Store |
+

@@ -1,16 +1,15 @@
 /**
  * 46.12 (docs/PLAN_UI_AVANZADA.md §7.3): Hoy cuenta lo que cambió desde la
- * última foto. El «n/m» de misiones y las skills dominadas de cada ruta cuentan
- * desde su valor anterior, el icono de la ruta que subió hace un toque, y la
- * fila del módulo (o dominio) que subió de banda late una vez (hasta el
- * 2026-10-26, la etiqueta del nodo del territorio). Sin foto previa nada cuenta
- * ni late.
+ * última foto. El «n/m» de misiones cuenta desde su valor anterior y la fila
+ * del módulo (o dominio) que subió de banda late una vez (hasta el 2026-10-26,
+ * la etiqueta del nodo del territorio). Sin foto previa nada cuenta ni late.
+ * Las rutas (skills dominadas por ruta, con su toque) salieron de Hoy con
+ * «Otras rutas en curso» (ADR-75).
  */
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { cleanup, render, screen, waitFor } from '@testing-library/react';
+import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import i18n from '../i18n';
 import { HomeScreen } from '../pages/HomeScreen';
-import { trackMoments } from '../lib/homeMoments';
 import { useAppStore } from '../stores/useAppStore';
 import { progress as progressApi, gamification } from '../services/api';
 
@@ -60,14 +59,6 @@ beforeEach(async () => {
 });
 afterEach(() => { cleanup(); vi.restoreAllMocks(); });
 
-describe('homeMoments — rutas (46.12)', () => {
-  it('sin foto, nada; si sube, el valor anterior; si no, nada', () => {
-    expect(trackMoments('u1', [{ id: 't1', mastered: 2 }])).toEqual({});
-    expect(trackMoments('u1', [{ id: 't1', mastered: 4 }])).toEqual({ t1: 2 });
-    expect(trackMoments('u1', [{ id: 't1', mastered: 4 }])).toEqual({});
-  });
-});
-
 describe('Hoy — contadores (46.12)', () => {
   it('misiones: el «n/m» cuenta desde las que había completas', async () => {
     localStorage.setItem(`whetzy_fx_missions_u1_${today}`, JSON.stringify({ m1: false, m2: false }));
@@ -77,32 +68,21 @@ describe('Hoy — contadores (46.12)', () => {
     expect(screen.getByTestId('missions-count')).toHaveTextContent('1/2');
   });
 
-  it('rutas: lo dominado cuenta desde la foto y el icono hace un toque', async () => {
-    localStorage.setItem('whetzy_fx_tracks_u1', JSON.stringify({ track01: 1 }));
-    render(<HomeScreen />);
-    await waitFor(() => expect(screen.getByTestId('track-mastered-track01')).toHaveAttribute('data-from', '1'));
-    expect(screen.getByTestId('track-mastered-track01')).toHaveTextContent('3/10');
-    expect(screen.getByTestId('track-icon-track01')).toHaveAttribute('data-fx', 'tap');
-  });
-
   it('sin foto previa, nada cuenta ni late', async () => {
     render(<HomeScreen />);
-    await screen.findByText('Misión m1');
+    await screen.findByTestId('missions-count');
+    await waitFor(() => expect(localStorage.getItem(`whetzy_fx_missions_u1_${today}`)).not.toBeNull());
     expect(screen.getByTestId('missions-count')).not.toHaveAttribute('data-from');
-    expect(screen.getByTestId('track-mastered-track01')).not.toHaveAttribute('data-from');
-    expect(screen.getByTestId('track-icon-track01')).not.toHaveAttribute('data-fx');
   });
 
   it('con movimiento reducido no cuenta ni late, aunque haya foto', async () => {
     reduce = true;
-    localStorage.setItem('whetzy_fx_tracks_u1', JSON.stringify({ track01: 1 }));
     localStorage.setItem(`whetzy_fx_missions_u1_${today}`, JSON.stringify({ m1: false, m2: false }));
     render(<HomeScreen />);
-    await screen.findByText('Misión m1');
-    await waitFor(() => expect(localStorage.getItem('whetzy_fx_tracks_u1')).toContain('"track01":3'));
+    // La foto se lee y se reescribe: m1 pasa a completa. Aun así no cuenta.
+    await waitFor(() => expect(localStorage.getItem(`whetzy_fx_missions_u1_${today}`)).toContain('"m1":true'));
     expect(screen.getByTestId('missions-count')).not.toHaveAttribute('data-from');
-    expect(screen.getByTestId('track-mastered-track01')).not.toHaveAttribute('data-from');
-    expect(screen.getByTestId('track-icon-track01')).not.toHaveAttribute('data-fx');
+    expect(screen.getByTestId('missions-count')).toHaveTextContent('1/2');
   });
 
   it('módulo que sube de banda: su fila late una vez con la banda nueva', async () => {
@@ -117,6 +97,8 @@ describe('Hoy — contadores (46.12)', () => {
     });
     useAppStore.setState({ activeTrackId: 'track01' });
     render(<HomeScreen />);
+    // Las filas van en el detalle de «Tu estado» (ADR-75).
+    fireEvent.click(await screen.findByRole('button', { name: 'Ver detalle' }));
     await waitFor(() => expect(document.querySelector('[data-band-up]')).not.toBeNull());
     expect(document.querySelector('[data-band-up]')).toHaveTextContent('Fuerte');
     expect(document.querySelector('[data-band-up]')).toHaveAttribute('data-fx', 'pulse');
