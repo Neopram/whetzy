@@ -38,7 +38,9 @@ su IA **no se puede registrar como marca** por no ser exclusiva: por eso la masc
 | `MAHZBQWWMdU-creditos.png` | MAHZBQWWMdU | `creditos` (2026-10-25, ADR-73) |
 | `MAHZBTOEQQA-duelo.png` | MAHZBTOEQQA | `duelo` |
 | `MAHZBdYteYU-simulacro.png` | MAHZBdYteYU | `simulacro` |
-| `MAHZBYEq8aU-hoja-47.png` | MAHZBYEq8aU | hoja 3×2 de los seis; de ella salen `comodin`, `informe` y `ajustes` (vectorizados desde `MAHZBYEq8aU-hoja-47-x4.png`, la misma reescalada ×4) |
+| `MAHZBYEq8aU-hoja-47.png` | MAHZBYEq8aU | hoja 3×2 de los seis; de ella sale hoy solo `ajustes` (vectorizado desde `MAHZBYEq8aU-hoja-47-x4.png`, la misma reescalada ×4) |
+| `MAHZEhTYnjs-comodin.png` | MAHZEhTYnjs | `comodin` (2026-10-26: sustituye al de la hoja reescalada) |
+| `MAHZErbhN1I-informe.png` | MAHZErbhN1I | `informe` (2026-10-26: ídem) |
 
 Las de 2026-10-25 (ADR-73) son las vistas previas de 200 px que devuelve el conector de Canva a la sesión (no deja descargar el original de 1536 px), con la hoja de 2026-10-18 como referencia de estilo. Las anteriores son los JPG que el dueño descargó de Canva y adjuntó en el chat: llegaron
 recomprimidos (800 px de ancho, 550 la de gamificación) y **sin metadatos C2PA**; no se sabe
