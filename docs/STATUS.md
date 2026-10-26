@@ -3078,5 +3078,7 @@ Rama `claude/youthful-allen-i8k7zb-auditoria-tracks`, desde `origin/master` (no 
   D4 plantillas curadas de creadores por el flujo de aprobación de cursos, sin subidas ni panel tipo GitHub;
   D5 solo desde la ruta y, en el perfil, solo los verificados (enmienda ADR-61 §6); D6 200 créditos solo verificados.
 - Corrección del plan: lo que proponía como D1 («exponer `verified` y decirlo en la UI») ya estaba hecho.
+- Verificador §7: CONFIRMADA. Corregidas dos citas: el aviso de «no verificado» ya lo cubría
+  `proyectos.test.tsx:136-141` (el ADR decía que solo el backend) y los modos del tutor están en `services/ai/tutor.py:52`.
 - Contradicciones anotadas para la firma: el perfil público devuelve racha y dominio medio contra ADR-61 §6; la
   fila 28.5 dice 70/30 y ADR-41 dice 80 %; la puerta de instructores exige 15 preguntas por skill y H.58 decidió 10.
