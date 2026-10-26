@@ -38,7 +38,7 @@ describe('ReferralClawback', () => {
     // un abonado con 100 referidos más nuevos detrás no salía nunca.
     render(<ReferralClawback />);
     expect(await screen.findAllByRole('button', { name: 'Clawback' })).toHaveLength(2);
-    expect(referrals).toHaveBeenCalledWith(ASKED, { limit: 20, offset: 0 });
+    expect(referrals).toHaveBeenCalledWith(ASKED, { limit: 20, offset: 0, segment: 'all' });
     const items = screen.getAllByRole('listitem').map((li) => li.textContent);
     expect(items[0]).toContain('· abonado');
     expect(items[1]).toContain('· activado');
@@ -52,7 +52,26 @@ describe('ReferralClawback', () => {
     referrals.mockResolvedValue(page([row('21', 'activated')], 45, 20));
     fireEvent.click(screen.getByRole('button', { name: 'Siguiente' }));
     expect(await screen.findByText('Página 2 de 3')).toBeInTheDocument();
-    expect(referrals).toHaveBeenLastCalledWith(ASKED, { limit: 20, offset: 20 });
+    expect(referrals).toHaveBeenLastCalledWith(ASKED, { limit: 20, offset: 20, segment: 'all' });
+  });
+
+  // Seguimiento de 47.9: la lista ignoraba el idioma elegido en el panel y una
+  // nota lo avisaba; ahora lo respeta (el backend ya filtraba por segmento).
+  it('con un idioma elegido, pide solo los referidos de ese idioma', async () => {
+    render(<ReferralClawback segment="es" />);
+    await screen.findAllByRole('button', { name: 'Clawback' });
+    expect(referrals).toHaveBeenCalledWith(ASKED, { limit: 20, offset: 0, segment: 'es' });
+  });
+
+  it('al cambiar de idioma recarga desde la página 1 con el idioma nuevo', async () => {
+    referrals.mockResolvedValue(page([row('1', 'credited')], 21));
+    const { rerender } = render(<ReferralClawback segment="es" />);
+    await screen.findByText('Página 1 de 2');
+    fireEvent.click(screen.getByRole('button', { name: 'Siguiente' }));
+    await waitFor(() => expect(referrals).toHaveBeenLastCalledWith(ASKED, { limit: 20, offset: 20, segment: 'es' }));
+
+    rerender(<ReferralClawback segment="en" />);
+    await waitFor(() => expect(referrals).toHaveBeenLastCalledWith(ASKED, { limit: 20, offset: 0, segment: 'en' }));
   });
 
   it('sin más de una página no hay controles', async () => {
@@ -74,7 +93,7 @@ describe('ReferralClawback', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Clawback' }));
     fireEvent.click(screen.getByRole('button', { name: 'Confirmar clawback' }));
     expect(await screen.findByRole('status')).toHaveTextContent('Hecho: 300 créditos recuperados');
-    await waitFor(() => expect(referrals).toHaveBeenLastCalledWith(ASKED, { limit: 20, offset: 0 }));
+    await waitFor(() => expect(referrals).toHaveBeenLastCalledWith(ASKED, { limit: 20, offset: 0, segment: 'all' }));
     expect(await screen.findAllByRole('button', { name: 'Clawback' })).toHaveLength(1);
     expect(screen.queryByText(/Página/)).toBeNull();
   });
