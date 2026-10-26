@@ -1874,3 +1874,17 @@ decisión de esta tabla reabre una ADR del dueño.
 **Límite conocido.** El conector de Canva solo deja descargar una vista previa de 200 px: tres iconos salen de imágenes sueltas (200×200) y tres (`comodin`, `informe`, `ajustes`) de una hoja de 200×133 reescalada antes de vectorizar, porque la cuota de créditos de Canva se agotó. Se ven bien a 20–96 px; para más nitidez, regenerarlos desde el original de 1536×1024 (`MAHZBYEq8aU`).
 
 > **Enmienda 2026-10-26:** `comodin` (`MAHZEhTYnjs`) e `informe` (`MAHZErbhN1I`) se regeneraron como imágenes sueltas de 200×200, como `creditos`, `duelo` y `simulacro`. `ajustes` sigue saliendo de la hoja reescalada: la cuota de Canva volvió a agotarse tras dos imágenes. Para cambiarlo, otra generación cuando haya cuota o el original de la hoja. **Cerrado el mismo día:** `ajustes` (`MAHZF4orFPI`) también se regeneró como imagen suelta de 200×200; ya no queda ningún icono de la hoja reescalada.
+
+## ADR-74 — Compras dentro de la app: RevenueCat con StoreKit y Google Play Billing, 2026-10-26 (DUEÑO)
+
+**Origen.** Revisión de App Store del 2026-10-26, guía 3.1.1: un plan de pago que se desbloquea dentro de la app
+tiene que venderse con la compra de la tienda, no con `/checkout` de Paddle. La sesión propuso tres salidas y el
+dueño eligió la A («sí, opción A»). Cierra la decisión que esperaba la fila 17.14 y completa H.29 (web = Paddle,
+tiendas = RevenueCat).
+
+| # | Asunto | Decisión |
+|---|---|---|
+| 1 | Raíl en las apps | **RevenueCat** sobre StoreKit (iOS) y Google Play Billing (Android), con los productos de `STORE_LISTING.md` §4. La web sigue con Paddle (H.29); el backend ya distingue el raíl (`subscription_provider`) y ya tiene el webhook de RevenueCat. |
+| 2 | Descartadas | B, app gratuita «acompañante» sin compras (3.1.3(f)): depende del revisor y obliga a esconder Pro, créditos y certificaciones. C, enlace a pago externo: solo vale en la tienda de EE. UU. y su estado judicial no está cerrado. |
+| 3 | Orden | Primero el SDK `@revenuecat/purchases-capacitor`, la pantalla de compra nativa y «restaurar compras», probados con la *Test Store* en el APK de depuración, sin gastar nada. Dentro de la app nunca se muestra `/checkout`. El cobro real se enciende cuando el dueño pague H.2 y H.3 y se den de alta los productos. |
+| 4 | Límite | La clave de API de la Test Store nunca va en una build de tienda (`STORE_LISTING.md` §4). |
