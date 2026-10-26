@@ -2011,7 +2011,7 @@ El inventario de partida: ~209 `font-size`, ~94 `line-height` y ~59 `letter-spac
 
 | # | Asunto | Decisión | Guarda |
 |---|---|---|---|
-| 1 | Escala | Los tamaños salen solo de `--le-fs-*`: `xs` 11 · `sm` 13 · `base` 15 · `md` 17 · `lg` 20 · `xl` 24 · `2xl` 28 · `3xl` 40 · **`4xl` 48** · **`5xl` 60** (solo el titular de la portada y los iconos de resultado), **`input` 16** (campos en el móvil, por el zoom de iOS) y **`code` 0.9em** (código dentro de un párrafo). Sin paso de 14 px: ese empate va a `base` en texto de lectura y a `sm` en etiquetas, pestañas y meta. | `tipografia.tokens.test.ts` R1 y R4 |
+| 1 | Escala | Los tamaños salen solo de `--le-fs-*`: `xs` 11 · `sm` 13 · `base` 15 · `md` 17 · `lg` 20 · `xl` 24 · `2xl` 28 · `3xl` 40 · **`4xl` 48** · **`5xl` 60** (solo el titular de la portada y los iconos de resultado), **`input` 16** (campos en el móvil, por el zoom de iOS), **`apple` 19** (botón propio de Apple: la HIG fija el título en el 43 % de 44 px) y **`code` 0.9em** (código dentro de un párrafo). Sin paso de 14 px: ese empate va a `base` en texto de lectura y a `sm` en etiquetas, pestañas y meta. | `tipografia.tokens.test.ts` R1 y R4; `e2e/apple-boton` |
 | 2 | Interlineado y tracking | `--le-lh-none/tight/snug/normal/relaxed` (1 · 1,15 · 1,3 · 1,5 · 1,6) y `--le-ls-heading/normal/caps/wide` (−0,02em · 0 · 0,06em · 0,15em). | R2 y R3 |
 | 3 | Suelo | **11 px**: fuera los 9 y 10 px (`ProgressBar` 9 px, Liga 10 px, `Badge`, `DistributionBanner` y `TracksScreen` ~10 px). | R4 (ningún `--le-fs-*` < 0.6875rem) |
 | 4 | Cuerpo en el móvil | **15 px**, como en el escritorio: sale el `body { font-size: 14px }` de `≤ 480px`. | visual a 390, `primer-minuto` |

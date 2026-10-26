@@ -3094,5 +3094,8 @@ Rama `claude/youthful-allen-i8k7zb-auditoria-tracks`, desde `origin/master` (no 
 - Tokens `--le-fs-4xl/5xl/input/code`, `--le-lh-*`, `--le-ls-*`; suelo de 11 px; el cuerpo ya no baja a 14 px en el móvil.
 - Vitest 1642/1642, `tsc` y `oxlint` a 0, i18n PASS. Visual: 52 de 64 cambian, las 64 pasan sin `-u` tras regenerar.
   En este entorno, `master` ya fallaba 9 baselines a 390 (landing, rutas, quiz-resumen). E2E dirigidos: 87 passed.
+- E2E entera: 241 passed, 2 skipped, **2 failed**: `apple-boton` (dark y light). El conversor llevó el título del botón
+  de Apple de 19 a 20 px y la HIG lo fija en el 43 % de 44 px. Arreglado con `--le-fs-apple` (19 px); `apple-boton`,
+  `auth`, `oauth`, editores y proyectos: 15 passed. Vitest 1646/1646; visual 64/64 sin `-u`.
 - Corrección del plan: el cuerpo en el móvil era de 14 px, no de 15. Se añadió `5xl` para no bajar el titular de la
   portada de 60 a 48 px.
