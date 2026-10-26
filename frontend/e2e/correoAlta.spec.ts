@@ -52,7 +52,8 @@ test.describe('puerta 45: alta en español con el navegador en inglés', () => {
     await page.goto('/landing');
     await expect(page.getByRole('button', { name: 'English' })).toBeVisible();
     await page.getByRole('button', { name: 'Español' }).click();
-    await page.getByRole('link', { name: 'Empieza gratis' }).first().click();
+    // 49.3: la puerta principal es el botón del hero (ADR-80 §E).
+    await page.getByRole('link', { name: 'Crea tu cuenta y haz la prueba de nivel' }).first().click();
     await expect(page).toHaveURL(/\/auth\?lang=es/);
 
     await page.getByLabel('Nombre').fill('Puerta');

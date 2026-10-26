@@ -77,3 +77,28 @@
   .progressFill { animation: mockProgress 6s ease-in-out infinite alternate; }
 }
 @keyframes mockProgress { from { width: 10%; } to { width: 60%; } }
+
+/* 49.3: la demo del hero (ADR-80 §E). Opciones que se pueden pulsar, de 44 px
+   como mínimo (34.3), y el resultado con la primera marca y el mapa. */
+.demoOption {
+  display: flex; align-items: center; gap: 0.75rem; width: 100%; min-height: 44px;
+  border-radius: 0.625rem; padding: 0.5rem 0.875rem;
+  border: 1px solid var(--le-border); background: var(--le-bg);
+  font: inherit; font-size: var(--le-fs-sm); color: var(--le-text); text-align: left;
+  cursor: pointer;
+}
+.demoOption:hover:not(:disabled) { border-color: var(--le-brand); }
+.demoOption:disabled { cursor: default; }
+.demoOption[data-state="correct"] { border-color: var(--le-success-text); }
+.demoOption[data-state="correct"] .mockLetter { background: var(--le-green-bg); color: var(--le-success-text); }
+.demoOption[data-state="wrong"] { border-color: var(--le-danger-text); }
+.demoOption[data-state="idle"] { color: var(--le-text-muted); }
+.demoResult { display: grid; gap: 0.625rem; margin-top: 1rem; }
+.demoHint { margin: 0; font-size: var(--le-fs-sm); color: var(--le-text-muted); }
+.demoVerdictOk, .demoVerdictKo { margin: 0; font-weight: 700; font-size: var(--le-fs-base); }
+.demoVerdictOk { color: var(--le-success-text); }
+.demoVerdictKo { color: var(--le-danger-text); }
+.demoExplanation { margin: 0; font-size: var(--le-fs-sm); line-height: var(--le-lh-normal); color: var(--le-text-secondary); }
+.demoSource { font-size: var(--le-fs-sm); color: var(--le-brand-text); text-decoration: underline; overflow-wrap: anywhere; }
+.demoEvidence { display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap; }
+.demoEvidenceText { margin: 0; font-size: var(--le-fs-sm); color: var(--le-text); }

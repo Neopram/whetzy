@@ -4,16 +4,16 @@
  * auditar y sin fuente fechada, y daba una cifra de catálogo ajena («500+ de
  * Platzi») que nadie había comprobado. Es publicidad comparativa sin respaldo.
  *
- * La única comparativa pública es la de la portada (`lib/comparison.ts`), con
- * lo comprobado en la web de cada plataforma y la fecha de comprobación. Esta
- * guarda falla si una marca aparece en cualquier otro fichero de `src/`.
+ * La comparativa de la portada (`lib/comparison.ts`) también salió el
+ * 2026-10-26 (ADR-80 §E, decisión del dueño): ningún competidor se nombra en
+ * ningún fichero de `src/`. La guarda ya no tiene excepciones.
  */
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { join, relative } from 'node:path';
 import { describe, expect, it } from 'vitest';
 
 const SRC = join(__dirname, '..');
-const ALLOWED = new Set(['lib/comparison.ts']);
+const ALLOWED = new Set<string>();
 const SKIP_DIRS = new Set(['test']);
 
 const BRANDS = [
@@ -30,12 +30,13 @@ function files(dir: string): string[] {
   });
 }
 
-describe('las marcas de la competencia solo viven en la comparativa con fuente', () => {
+describe('ningún competidor se nombra en src/ (ADR-80 §E)', () => {
   const all = files(SRC).map((f) => relative(SRC, f).split('\\').join('/'));
 
-  it('ve la comparativa y la página de evidencia', () => {
-    expect(all).toContain('lib/comparison.ts');
+  it('ve la página de evidencia y la landing, y la comparativa ya no existe', () => {
     expect(all).toContain('pages/EvidenceScreen.tsx');
+    expect(all).toContain('pages/LandingScreen.tsx');
+    expect(all).not.toContain('lib/comparison.ts');
   });
 
   it('ningún otro fichero de src/ nombra a un competidor', () => {
