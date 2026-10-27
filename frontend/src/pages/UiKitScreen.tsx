@@ -180,7 +180,7 @@ export function UiKitScreen() {
         </div>
         <div className={styles.row}>
           <span className={styles.rowLabel}>sm / md / lg</span>
-          <EvidenceMarks attempts={4} correct={3} size="sm" /><EvidenceMarks attempts={4} correct={3} /><EvidenceMarks attempts={4} correct={3} size="lg" fresh={1} />
+          <EvidenceMarks attempts={4} correct={3} size="sm" /><EvidenceMarks attempts={4} correct={3} /><EvidenceMarks attempts={4} correct={3} size="lg" since={{ attempts: 3, correct: 2 }} />
         </div>
       </Section>
 

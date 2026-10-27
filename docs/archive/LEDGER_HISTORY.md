@@ -281,6 +281,16 @@
 | 47.9 | **1** | Panel del dueño: clientes tipados y contrato con el backend; Resumen, Crecimiento, Ingresos, Economía, Contenido, Operaciones, Seguridad, RGPD e Instructores con gráficos | DONE — §7 CR, ronda 13 (#330): contrato de 26 lecturas; axe y táctiles en `/admin` | 0 casillas vacías por campo ausente (test de contrato); mock del e2e con la forma real; axe y táctiles en `/admin` |
 | 47.10 | **1** | Hoy por dominios: resumen por dominio (certificación) o módulo (aprendizaje) en lugar de «Tu territorio»; «Practicar» acota el quiz por `module_id`/`domain_id` (uno como mucho; persiste en `StudySession`, migración `20261026_quiz_scope`) | DONE — §7 CONFIRMADA, ronda 3 (#334, `1adde3fe`; rondas 1–2 REFUTADAS y corregidas: repasos y primera respuesta fuera del alcance): quiz 100/100, mutación 2 rojos, sonda 5/5; vitest 1565; `check_docs` PASSED. `force_question_id` (solo dev) ignora el alcance | `homeGroupSummary` 6/6; dos alcances → 422; el alcance manda en repasos y tras la primera respuesta; `home.territory` fuera de ES/EN; antes/después en `ui-snapshots/hoy-por-dominios` |
 
+### 48. Hoy, tipografía y proyectos (decisiones del dueño del 2026-10-26; ADR-75)
+
+> **Estado:** `HECHA` (3/3; retirada de §2 el 2026-10-27, firmas de H.64/H.65, guarda de tamaño). **PRI:** 1. Un PR por fila desde `master` (ADR-45); 48.2 tras fusionarse 48.1 (las dos regeneran baselines de Hoy).
+
+| ID | PRI | Tarea | Estado | Criterio de aceptación |
+|---|---|---|---|---|
+| 48.1 | **1** | Hoy «una sola acción» (ADR-75): «Hoy toca» (`lib/todayAction.ts`), «Tu estado» plegado, tira de racha y misiones; fuera «Otras rutas», «Herramientas» y «Repaso pendiente»; hitos y comodines a Cartera | DONE — §7 CONFIRMADA, ronda 2 (#338, `0b104f6a`; ronda 1 REFUTADA: con el currículo caído no se podía repasar): vitest 1584, mutaciones en rojo, e2e entera 236 (+2 omitidos) y de Hoy 31/31 | `todayAction` 7/7 y `homeScreen.unaAccion` 10/10; mutaciones en rojo; `primer-minuto` (palanca sin scroll a 390), `hoy-47` (CLS < 0,01; axe plegado y abierto), proyectos por Rutas; visual 64/64 sin `-u`; antes/después en `ui-snapshots/hoy-una-accion` |
+| 48.2 | **2** | Tipografía sin rediseño: tokens de interlineado y tracking, suelo de 11 px, ningún literal en `font-size`/`line-height`/`letter-spacing` | DONE — ADR-79 (`ca5ff5d2`); §7 CONFIRMADA, ronda 3 (1 REFUTADA: excepción de Monaco; 2 NO REPRODUCIBLE: `tokenPx` lanzaba): excepciones `[]`, M1-M11 en rojo, vitest 1648, visual 64/64, e2e entera 241 (+2 de Apple arreglados) | guarda `tipografia.tokens` verde con excepciones `[]` y roja con 5 mutaciones; visual 64/64 sin `-u` |
+| 48.3 | **1** | ADR de Proyectos (PROPUESTA): verificación de Python/JS, contenido curado, tutor por paso, creadores, entradas y créditos | DONE — ADR-78 (`c5b9c421`); §7 CONFIRMADA (dos citas corregidas: guarda de D1 y modos del tutor) | ADR con hechos citados `fichero:línea`; firma del dueño en la cola humana (H.64) |
+
 ## C. Bloques de descripción de series activas
 
 ### 11 — Superioridad medible (cerrar las brechas honestas)
