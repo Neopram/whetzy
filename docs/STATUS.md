@@ -3177,3 +3177,21 @@ Rama `claude/youthful-allen-i8k7zb-auditoria-tracks`, desde `origin/master` (no 
   - «Así empieza tu evidencia en…» sugería que la respuesta de la demo es del visitante; ahora la frase describe la marca.
   La e2e `landing-movil` no se reproduce con la configuración por defecto (graba vídeo y falta `ffmpeg-1013` en el
   contenedor); sin vídeo, 65 passed. Visual 64/64 sin `-u`.
+
+## 2026-10-27 — §7 de 49.1 y 49.2; firmas de ADR-78 y ADR-80 (ADR-81)
+
+- #343 y #344 fusionados por el dueño (`master` `5d7cf44d`); `check-deployed` PASS. #345 (carrera de
+  `start_project` y lección `l030104`), de la sesión `keen-maxwell`: revisado aquí, lo fusiona el dueño.
+- Verificador §7 de 49.2: NO REPRODUCIBLE (el agente de solo lectura no ejecutó nada), con un fallo real que
+  confirmé leyendo el código: `fresh` animaba «las últimas N» celdas, pero los fallos van al final, así que un
+  acierto nuevo con fallos previos animaba un anillo; sin «antes» se animaba el historial entero. Arreglo en
+  `cea1f427`: `freshCells` y la prop `since`, también en la demo de la landing. Mutaciones: la lógica vieja,
+  4 en rojo; animar sin «antes», 1. Vitest 1709/1709, visual 64/64.
+- Verificador §7 de 49.1: CONFIRMADA (vitest, visual 64/64, `check-deployed`, i18n; e2e de 6 specs, 74
+  tests). Dos hallazgos, arreglados en `edd23d20`: `marksFor` con NaN pintaba una marca llena (latente), y
+  `accessibility.spec.ts` esperaba la tabla que #344 quitó de la landing (rojo en `master`).
+- Corrección: los jobs rojos de GitHub no eran H.13 (cerrada el 2026-10-22). Es una caída nueva, sin causa
+  comprobada: H.66.
+- El dueño firmó ADR-78 (D2 mantiene la pausa; D3 tutor por paso sin esperar contenido; D4 preparado entero)
+  y ADR-80 (C completa), y decidió el orden y B1–B7 (ADR-81). Serie 48 al histórico §B (guarda de tamaño);
+  serie 50 nueva.

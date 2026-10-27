@@ -71,12 +71,27 @@ describe('EvidenceMarks', () => {
     expect(el.querySelector('[data-gate]')).toBeNull();
   });
 
-  it('`fresh` marca las últimas celdas llenas como nuevas, y lleva data-fx para el dial', () => {
-    render(<EvidenceMarks attempts={3} correct={3} fresh={1} />);
+  it('`since` marca como nuevas las celdas de después, y lleva data-fx para el dial', () => {
+    // Antes 2 y 1 ([ok, ko]); ahora 3 y 2: entra el segundo lleno, no el anillo.
+    render(<EvidenceMarks attempts={3} correct={2} since={{ attempts: 2, correct: 1 }} />);
     const el = screen.getByTestId('evidence-marks');
     expect(el).toHaveAttribute('data-fx', 'mark-in');
-    const fresh = [...el.querySelectorAll('[data-new]')];
+    const fresh = [...el.querySelectorAll('i')].filter((c) => c.hasAttribute('data-new'));
     expect(fresh).toHaveLength(1);
     expect((fresh[0] as HTMLElement).dataset.cell).toBe('ok');
+    expect([...el.querySelectorAll('i')].indexOf(fresh[0])).toBe(1);
+  });
+
+  it('por encima de siete, con la proporción quieta, entra el «+N»', () => {
+    render(<EvidenceMarks attempts={50} correct={30} since={{ attempts: 40, correct: 24 }} />);
+    const el = screen.getByTestId('evidence-marks');
+    expect([...el.querySelectorAll('i')].filter((c) => c.hasAttribute('data-new'))).toHaveLength(0);
+    const extra = screen.getByText('+43');
+    expect(extra).toHaveAttribute('data-new');
+  });
+
+  it('sin `since` no entra ninguna', () => {
+    render(<EvidenceMarks attempts={3} correct={2} />);
+    expect(screen.getByTestId('evidence-marks').querySelectorAll('[data-new]')).toHaveLength(0);
   });
 });

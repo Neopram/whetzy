@@ -20,10 +20,12 @@ test.describe('WCAG 2.2 AA — axe-core', () => {
   });
 
   // La landing es la página pública: la tabla comparativa llevaba aria-label
-  // en <span> sin rol (axe aria-prohibited-attr, 5 nodos, 2026-10-01).
+  // en <span> sin rol (axe aria-prohibited-attr, 5 nodos, 2026-10-01). 49.3
+  // quitó la tabla (ADR-80 §E): se espera al titular del hero, que es lo que
+  // la landing pinta primero (`data-lcp`).
   test('landing has zero violations', async ({ page }) => {
     await page.goto('/landing');
-    await expect(page.locator('table').first()).toBeAttached({ timeout: 10_000 });
+    await expect(page.locator('[data-lcp="hero"]')).toBeVisible({ timeout: 10_000 });
 
     await waitForAnimations(page);
     const results = await new AxeBuilder({ page })

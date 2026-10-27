@@ -99,6 +99,7 @@
 .demoVerdictOk { color: var(--le-success-text); }
 .demoVerdictKo { color: var(--le-danger-text); }
 .demoExplanation { margin: 0; font-size: var(--le-fs-sm); line-height: var(--le-lh-normal); color: var(--le-text-secondary); }
-.demoSource { font-size: var(--le-fs-sm); color: var(--le-brand-text); text-decoration: underline; overflow-wrap: anywhere; }
+/* Un enlace suelto, no dentro de una frase: objetivo de 44 px de alto como `.certGuide` (touchTargets, 34.3). */
+.demoSource { display: inline-flex; align-items: center; min-height: 44px; font-size: var(--le-fs-sm); color: var(--le-brand-text); text-decoration: underline; overflow-wrap: anywhere; }
 .demoEvidence { display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap; }
 .demoEvidenceText { margin: 0; font-size: var(--le-fs-sm); color: var(--le-text); }
