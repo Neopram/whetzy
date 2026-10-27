@@ -188,8 +188,8 @@ alembic current
 alembic downgrade -1
 ```
 
-Current Alembic HEAD: `20261026_report_resolved` (72 migrations, single head —
-verified 2026-10-25 with `alembic heads` and `ls backend/alembic/versions/*.py | wc -l`; chains
+Current Alembic HEAD: `20261027_project_sub_unique` (73 migrations, single head —
+verified 2026-10-27 with `alembic heads` and `ls backend/alembic/versions/*.py | wc -l`; chains
 after `20261012_question_elo_updates` (59), then `20261012_paddle_events` (58), which chains
 after `20261010_tutor_tokens`, which chains after `20261010_oauth_pkce` (#177: both were
 born from the same parent and their merges left two heads, which took production down on

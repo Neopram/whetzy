@@ -4,9 +4,11 @@ import uuid
 
 import pytest
 from httpx import AsyncClient
+from sqlalchemy.exc import IntegrityError
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.models.project import Project, ProjectStep
+from app.models.project import Project, ProjectStep, ProjectSubmission
+from app.models.user import User
 
 
 @pytest.mark.asyncio
@@ -96,3 +98,21 @@ async def test_project_crud(client: AsyncClient, db_session: AsyncSession, auth_
     r = await client.get("/api/v1/projects?runtime=python")
     assert r.status_code == 200
     assert any(p["slug"] == "test-hello-world" for p in r.json())
+
+
+@pytest.mark.asyncio
+async def test_una_entrega_por_alumno_y_proyecto(db_session: AsyncSession, user: User) -> None:
+    """Dos `start` a la vez pasaban los dos el «¿ya existe?» y dejaban dos filas;
+    `submit-step` daba 500 desde ahí (e2e intermitente, 2026-10-27). Lo para el índice."""
+    project = Project(
+        id=uuid.uuid4(), slug="test-una-entrega", track_id="track01", runtime="sql",
+        name_es="Una", name_en="One", difficulty=1, order=1,
+    )
+    db_session.add(project)
+    db_session.add(ProjectSubmission(id=uuid.uuid4(), project_id=project.id, user_id=user.id))
+    await db_session.commit()
+
+    db_session.add(ProjectSubmission(id=uuid.uuid4(), project_id=project.id, user_id=user.id))
+    with pytest.raises(IntegrityError):
+        await db_session.commit()
+    await db_session.rollback()

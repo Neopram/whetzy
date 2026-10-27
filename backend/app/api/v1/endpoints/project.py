@@ -13,6 +13,7 @@ from datetime import UTC, datetime
 
 from fastapi import APIRouter, Depends, HTTPException, status
 from sqlalchemy import select
+from sqlalchemy.exc import IntegrityError
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.orm import selectinload
 
@@ -71,21 +72,22 @@ async def start_project(
     if project is None:
         raise HTTPException(status.HTTP_404_NOT_FOUND, "project not found")
 
-    existing = await db.execute(
-        select(ProjectSubmission).where(
-            ProjectSubmission.project_id == project.id,
-            ProjectSubmission.user_id == current_user.id,
-        )
-    )
-    if existing.scalar_one_or_none() is not None:
-        raise HTTPException(status.HTTP_409_CONFLICT, "already started")
-
+    # Sin SELECT previo: «mirar y luego insertar» dejaba pasar a las dos
+    # peticiones que llegan a la vez (el efecto de ProjectRunner corre dos veces
+    # en StrictMode; dos pestañas). Las dos daban 201, quedaban dos filas y
+    # `submit-step` reventaba con 500 en `scalar_one_or_none` (e2e intermitente
+    # de aprender.spec.ts, 2026-10-27). Decide el índice único.
     submission = ProjectSubmission(
         id=uuid.uuid4(),
         project_id=project.id,
         user_id=current_user.id,
     )
     db.add(submission)
+    try:
+        await db.flush()
+    except IntegrityError:
+        await db.rollback()
+        raise HTTPException(status.HTTP_409_CONFLICT, "already started") from None
     await db.commit()
     await db.refresh(submission)
     return submission
