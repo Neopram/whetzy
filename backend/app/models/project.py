@@ -5,7 +5,17 @@ from __future__ import annotations
 import uuid
 from datetime import datetime
 
-from sqlalchemy import JSON, Boolean, DateTime, Enum, ForeignKey, Integer, String, Text
+from sqlalchemy import (
+    JSON,
+    Boolean,
+    DateTime,
+    Enum,
+    ForeignKey,
+    Integer,
+    String,
+    Text,
+    UniqueConstraint,
+)
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 from sqlalchemy.sql import func
 
@@ -64,6 +74,11 @@ class ProjectStep(Base):
 
 class ProjectSubmission(Base):
     __tablename__ = "project_submissions"
+    # Una entrega por alumno y proyecto: sin esto, dos `start` a la vez creaban
+    # dos filas (20261027_project_sub_unique).
+    __table_args__ = (
+        UniqueConstraint("user_id", "project_id", name="uq_project_submissions_user_project"),
+    )
 
     id: Mapped[uuid.UUID] = mapped_column(primary_key=True, default=uuid.uuid4)
     project_id: Mapped[uuid.UUID] = mapped_column(
