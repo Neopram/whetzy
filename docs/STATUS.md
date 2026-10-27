@@ -3212,3 +3212,17 @@ Rama `claude/youthful-allen-i8k7zb-auditoria-tracks`, desde `origin/master` (no 
 - `tracks.json`: AZ-900 y DP-900 sin `min_questions`/`max_questions` (40–60 sin fuente; nadie los lee) y
   «Arquitectura y Servicios de Azure» (`dom4402`).
 - Postgres del contenedor caído otra vez a media sesión (`ConnectionRefusedError` en el registro del e2e).
+
+## 2026-10-27 (tarde, 2) — 50.1: el verificador §7 encuentra campos a 15 px fuera de la guarda
+
+- Ronda 1 del §7: REFUTADA. La guarda e2e excluía Instructor con una razón falsa («sus campos no llevan clase con
+  tamaño»): `.formGroup input, .formGroup textarea` en `CourseTab` y `ProfileTab` los dejaba en 15 px (9 campos,
+  medidos por el verificador). El análisis estático de esta sesión solo miraba la clase puesta en el campo, no los
+  selectores descendientes, y el CHANGELOG del 2026-10-27 afirmaba algo que no era cierto todavía.
+- Guarda estática nueva `src/test/campos16.css.test.ts`: lee todo el CSS y falla si una regla de un campo (por elemento,
+  descendiente o clase usada en uno) deja un tamaño que no sea `--le-fs-field*`, `--le-fs-input` o ≥ 16 px. En rojo
+  con 5 reglas: las dos de instructor, dos del panel del dueño (`font: inherit`) y `.referral-section input` (13 px; hoy
+  ningún `.tsx` usa esa clase). Arregladas las 5; mutación por clase (AuthScreen) en rojo y restaurada.
+- El e2e `campos-16px` mide ya Instructor con la API simulada; mutado `ProfileTab` → 4 campos a 15 px en rojo.
+- Vitest 1717/1717, `tsc` y `oxlint` a 0, visual 64/64. Límite anotado: la regla es ≤ 480 px; a 481 px o más vuelven
+  a 15 px (iPad), sin medir si iOS en iPad también acerca.

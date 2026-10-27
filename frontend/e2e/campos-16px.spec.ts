@@ -49,7 +49,7 @@ test('sin sesión: /auth, /login, /register, /landing, /delete-account y /reset-
 
 type StoreW = { __whetzyStore: { setState: (s: object) => void } };
 
-test('con sesión: Rutas (glosario), Cartera, Duelos y Marketplace', async ({ page }) => {
+test('con sesión: Rutas (glosario), Cartera, Duelos, Marketplace e Instructor', async ({ page }) => {
   test.setTimeout(120_000);
   await registerUser(page, { username: uniqueUsername('e2e_campos_'), displayName: 'Campos 16' });
   const findings: Finding[] = [];
@@ -69,8 +69,6 @@ test('con sesión: Rutas (glosario), Cartera, Duelos y Marketplace', async ({ pa
     // El formulario del reto sale al pulsar «Retar».
     { screen: 'duels', field: page.getByPlaceholder('Nombre de usuario'), open: () => page.getByRole('button', { name: 'Retar' }).click() },
     { screen: 'marketplace', field: page.getByPlaceholder('Buscar cursos...') },
-    // Fuera: Instructor (un alumno no ve su formulario; sus campos no llevan
-    // clase con tamaño) y el panel del dueño (otra cuenta, `admin.spec`).
   ];
   for (const { screen, field, open } of screens) {
     await page.evaluate((s) => (window as unknown as StoreW).__whetzyStore.setState({ currentScreen: s }), screen);
@@ -79,5 +77,23 @@ test('con sesión: Rutas (glosario), Cartera, Duelos y Marketplace', async ({ pa
     seen += await page.locator(FIELDS).count();
     findings.push(...await measure(page, screen));
   }
+
+  // Instructor (verificador §7 de 50.1: se había dejado fuera con una razón
+  // falsa; `.formGroup input` los ponía a 15 px). Un alumno no ve el panel, así
+  // que se abre como instructor con la API de instructor simulada.
+  await page.route('**/api/v1/instructor/profile', (r) => r.fulfill({ json: { display_name: 'Campos 16', bio: null, avatar_url: null, website: null } }));
+  await page.route('**/api/v1/instructor/courses', (r) => r.fulfill({ json: [] }));
+  await page.evaluate(() => {
+    const w = window as unknown as { __whetzyStore: { getState: () => { user: object }; setState: (s: object) => void } };
+    w.__whetzyStore.setState({ user: { ...w.__whetzyStore.getState().user, canCreateCourses: true }, currentScreen: 'instructor' });
+  });
+  await expect(page.locator('#display_name')).toBeVisible({ timeout: 20_000 });
+  seen += await page.locator(FIELDS).count();
+  findings.push(...await measure(page, 'instructor (perfil)'));
+  await page.getByRole('button', { name: 'Cursos', exact: true }).click();
+  await page.getByRole('button', { name: 'Publicar curso' }).click();
+  await expect(page.locator('#ic-title')).toBeVisible({ timeout: 20_000 });
+  seen += await page.locator(FIELDS).count();
+  findings.push(...await measure(page, 'instructor (curso nuevo)'));
   report(findings, seen);
 });
