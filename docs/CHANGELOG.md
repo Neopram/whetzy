@@ -5,6 +5,18 @@ Versioning: [Semantic Versioning](https://semver.org/)
 
 ---
 
+## [Unreleased] — 2026-10-27 (campos sin zoom en el iPhone y vista previa al compartir)
+
+**ES**
+
+- En el móvil, los campos de texto (registro, entrada, buscadores, Cartera, Duelos…) miden 16 px: el iPhone ya no acerca la pantalla al tocarlos.
+- Al compartir whetzy.com, la vista previa dice lo mismo que la portada: «Prepárate para tu certificación. Sabrás cuándo estás listo.»
+
+**EN**
+
+- On mobile, text fields (sign-up, log-in, search boxes, Wallet, Duels…) are 16 px: the iPhone no longer zooms in when you tap them.
+- When you share whetzy.com, the preview says the same as the home page: "Prepare for your certification. Know when you're ready."
+
 ## [Unreleased] — 2026-10-27 (la marca de evidencia anima solo lo de tu sesión)
 
 **ES**

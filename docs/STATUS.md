@@ -3195,3 +3195,20 @@ Rama `claude/youthful-allen-i8k7zb-auditoria-tracks`, desde `origin/master` (no 
 - El dueño firmó ADR-78 (D2 mantiene la pausa; D3 tutor por paso sin esperar contenido; D4 preparado entero)
   y ADR-80 (C completa), y decidió el orden y B1–B7 (ADR-81). Serie 48 al histórico §B (guarda de tamaño);
   serie 50 nueva.
+
+## 2026-10-27 (tarde) — #347 fusionado; 50.1: campos de 16 px en el móvil, vista previa al compartir y datos
+
+- #347 fusionado por el dueño (`f2a89a9e`); `check-deployed` PASS sirviendo ese commit. 49.2 a DONE.
+- Zoom de iOS: medido con Chromium a 390 px, los 4 campos de `/auth` salían a 15 px (la clase `.input` del
+  módulo pisa el `input` de `global.css`). La guarda nueva `e2e/campos-16px.spec.ts` encontró 20 campos a
+  13–15 px (auth, login, registro, boletín, borrar cuenta, nueva contraseña, glosario, Cartera, Duelos y
+  Marketplace). Arreglo: tokens `--le-fs-field` y `--le-fs-fieldsm`, que en escritorio son 15 y 13 px y en el
+  móvil (≤ 480 px) 16 px; 9 módulos los usan. Guarda en rojo antes y verde después; visual: cambian solo las 4
+  `auth-*-390`. Fuera: Instructor (un alumno no ve su formulario) y el panel del dueño.
+- Vista previa al compartir: `index.html` (título, `description`, `og:*`, `twitter:*`), `landing.metaTitle`,
+  `docTitle.landing` y la imagen OG pasan al titular del hero. Guarda `metaCompartir.test.ts` en rojo (3/3)
+  antes y verde después. `generate-icons.mjs` reescribe todos los binarios de marca; se restauraron todos menos
+  `og-image.png` (difieren por la versión de Chromium, no por el dibujo).
+- `tracks.json`: AZ-900 y DP-900 sin `min_questions`/`max_questions` (40–60 sin fuente; nadie los lee) y
+  «Arquitectura y Servicios de Azure» (`dom4402`).
+- Postgres del contenedor caído otra vez a media sesión (`ConnectionRefusedError` en el registro del e2e).
