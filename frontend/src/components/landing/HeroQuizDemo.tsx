@@ -87,7 +87,7 @@ export function HeroQuizDemo({ lang }: { lang: Lang }) {
                 {t('landing.demo.source')}: {q.sourceTitle}
               </a>
               <div className={styles.demoEvidence}>
-                <EvidenceMarks attempts={1} correct={correct ? 1 : 0} size="md" fresh={1} />
+                <EvidenceMarks attempts={1} correct={correct ? 1 : 0} size="md" since={{ attempts: 0, correct: 0 }} />
                 <p className={styles.demoEvidenceText}>{t('landing.demo.firstMark', { domain: domainName })}</p>
               </div>
               <ExamMap domains={demoDomains(correct)} lang={lang} selectedId={q.domainId} legend={false} />

@@ -29,3 +29,25 @@ export function marksFor(attempts: number, correct: number): Marks {
     i >= shown ? 'empty' : i >= shown - wrongShown ? 'ko' : 'ok');
   return { cells, extra: Math.max(0, a - MIN_EVIDENCE_ANSWERS), missing: Math.max(0, MIN_EVIDENCE_ANSWERS - a) };
 }
+
+/**
+ * Qué celdas son de ahora (resumen del quiz): las respuestas entre `since` y
+ * ahora. Como los fallos van al final, no son «las últimas N»: los aciertos
+ * nuevos son los últimos llenos y los fallos nuevos, los últimos anillos (un
+ * acierto nuevo con fallos previos animaba un anillo; verificador §7 de 49.2).
+ * Por encima de siete las celdas son proporción, no respuestas: entran las que
+ * cambiaron respecto a la marca de antes.
+ */
+export function freshCells(attempts: number, correct: number, since: { attempts: number; correct: number }): boolean[] {
+  const now = marksFor(attempts, correct);
+  const a = now.cells.filter((x) => x !== 'empty').length;
+  if (now.extra > 0) {
+    const before = marksFor(since.attempts, since.correct).cells;
+    return now.cells.map((x, i) => x !== 'empty' && x !== before[i]);
+  }
+  const c = now.cells.filter((x) => x === 'ok').length;
+  const newAnswers = Math.max(0, Math.min(a, attempts - since.attempts));
+  const newOk = Math.max(0, Math.min(c, correct - Math.min(since.correct, since.attempts), newAnswers));
+  const newKo = Math.min(a - c, newAnswers - newOk);
+  return now.cells.map((x, i) => (x === 'ok' ? i >= c - newOk : x === 'ko' ? i >= a - newKo : false));
+}
