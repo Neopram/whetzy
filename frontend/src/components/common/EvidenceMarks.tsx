@@ -1,6 +1,6 @@
 import { useTranslation } from 'react-i18next';
 import type { EvidenceBand } from '../../lib/evidenceBand';
-import { freshCells, marksFor } from '../../lib/evidenceMarks';
+import { freshCells, freshExtra, marksFor } from '../../lib/evidenceMarks';
 import styles from './EvidenceMarks.module.css';
 
 /**
@@ -31,6 +31,7 @@ export function EvidenceMarks({
   const { t } = useTranslation();
   const m = marksFor(attempts, correct);
   const fresh = since ? freshCells(attempts, correct, since) : [];
+  const extraNew = since ? freshExtra(attempts, since) : false;
   const label = m.missing > 0
     ? `${t('bands.evidence', { answers: attempts, correct })} · ${t('bands.toBand', { count: m.missing })}`
     : t('bands.evidence', { answers: attempts, correct });
@@ -52,7 +53,7 @@ export function EvidenceMarks({
           data-new={fresh[i] ? '' : undefined}
         />
       ))}
-      {m.extra > 0 && <span className={styles.extra}>+{m.extra}</span>}
+      {m.extra > 0 && <span className={styles.extra} data-new={extraNew ? '' : undefined}>+{m.extra}</span>}
     </span>
   );
 }

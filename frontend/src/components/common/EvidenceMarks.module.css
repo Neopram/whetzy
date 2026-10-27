@@ -35,7 +35,8 @@
 
 /* Las celdas de ahora mismo entran creciendo (nivel 2 del dial); con
    `data-fx` en 0 o 1, global.css las deja quietas. */
-.cell[data-new] { animation: mark-in 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+.cell[data-new],
+.extra[data-new] { animation: mark-in 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
 
 @keyframes mark-in {
   0% { transform: scale(0.3); }
@@ -44,6 +45,7 @@
 }
 
 .extra {
+  display: inline-block;
   margin-left: 2px;
   color: var(--le-text-muted);
   font-family: var(--le-font-mono);

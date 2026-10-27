@@ -1,6 +1,6 @@
 /** ADR-80: la marca de evidencia resume las respuestas hacia la banda (ADR-60). */
 import { describe, expect, it } from 'vitest';
-import { freshCells, marksFor } from '../lib/evidenceMarks';
+import { freshCells, freshExtra, marksFor } from '../lib/evidenceMarks';
 import { MIN_EVIDENCE_ANSWERS } from '../lib/evidenceBand';
 
 describe('marcas de evidencia (ADR-80)', () => {
@@ -65,6 +65,18 @@ describe('celdas de ahora (resumen del quiz)', () => {
     expect(at(freshCells(8, 6, { attempts: 7, correct: 6 }))).toEqual([5]);
     // 43 y 17 frente a 42 y 17: la proporción no se mueve, nada entra.
     expect(at(freshCells(43, 17, { attempts: 42, correct: 17 }))).toEqual([]);
+  });
+
+  it('por encima de siete, si la proporción no se mueve, crece el «+N» (§7 de 49.2, ronda 2)', () => {
+    // Los dos casos del verificador: 40/24 → 50/30 y 29/15 → 30/15, sin celdas que cambien.
+    expect(at(freshCells(50, 30, { attempts: 40, correct: 24 }))).toEqual([]);
+    expect(freshExtra(50, { attempts: 40 })).toBe(true);
+    expect(at(freshCells(30, 15, { attempts: 29, correct: 15 }))).toEqual([]);
+    expect(freshExtra(30, { attempts: 29 })).toBe(true);
+    // De 6 a 9: el «+2» aparece. Hasta siete no hay «+N». Sin respuestas nuevas, nada.
+    expect(freshExtra(9, { attempts: 6 })).toBe(true);
+    expect(freshExtra(7, { attempts: 5 })).toBe(false);
+    expect(freshExtra(43, { attempts: 43 })).toBe(false);
   });
 
   it('un «antes» que no cuadra (más que ahora) no anima nada', () => {

@@ -39,7 +39,8 @@ export function marksFor(attempts: number, correct: number): Marks {
  * nuevos son los últimos llenos y los fallos nuevos, los últimos anillos (un
  * acierto nuevo con fallos previos animaba un anillo; verificador §7 de 49.2).
  * Por encima de siete las celdas son proporción, no respuestas: entran las que
- * cambiaron respecto a la marca de antes.
+ * cambiaron respecto a la marca de antes, que pueden ser ninguna; lo que crece
+ * seguro es el «+N» (`freshExtra`).
  */
 export function freshCells(attempts: number, correct: number, since: { attempts: number; correct: number }): boolean[] {
   const now = marksFor(attempts, correct);
@@ -53,4 +54,13 @@ export function freshCells(attempts: number, correct: number, since: { attempts:
   const newOk = Math.max(0, Math.min(c, correct - Math.min(since.correct, since.attempts), newAnswers));
   const newKo = Math.min(a - c, newAnswers - newOk);
   return now.cells.map((x, i) => (x === 'ok' ? i >= c - newOk : x === 'ko' ? i >= a - newKo : false));
+}
+
+/**
+ * ¿Creció el «+N» desde `since`? Por encima de siete, las respuestas de la
+ * sesión no siempre mueven la proporción de las celdas (40 y 24 → 50 y 30 son
+ * las mismas siete), y sin esto no entraba nada (verificador §7 de 49.2, ronda 2).
+ */
+export function freshExtra(attempts: number, since: { attempts: number }): boolean {
+  return marksFor(attempts, 0).extra > marksFor(since.attempts, 0).extra;
 }
