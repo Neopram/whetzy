@@ -3226,3 +3226,15 @@ Rama `claude/youthful-allen-i8k7zb-auditoria-tracks`, desde `origin/master` (no 
 - El e2e `campos-16px` mide ya Instructor con la API simulada; mutado `ProfileTab` → 4 campos a 15 px en rojo.
 - Vitest 1717/1717, `tsc` y `oxlint` a 0, visual 64/64. Límite anotado: la regla es ≤ 480 px; a 481 px o más vuelven
   a 15 px (iPad), sin medir si iOS en iPad también acerca.
+
+## 2026-10-27 (tarde, 3) — 50.1: ronda 2 del §7, campos a 15 px en horizontal y en tableta
+
+- Ronda 2: REFUTADA. Con el iPhone en horizontal (844 px) y en un iPad (768 px), `/auth` seguía a 15 px: los 16 px solo
+  valían hasta 480 px de ancho, y el zoom de iOS no depende del ancho. El CHANGELOG decía «en el móvil».
+- Tres puntos ciegos de la guarda estática: cortaba la etiqueta en el `=>` de un `onChange` (los campos de DeleteAccount
+  no se veían), no miraba `fontSize` en línea y excluía `global.css` entero.
+- Arreglo: `@media (pointer: coarse)` lleva campos y tokens a 16 px en cualquier pantalla táctil; el escritorio no
+  cambia. La guarda lee la etiqueta JSX entera, prohíbe `fontSize` en línea en un campo y revisa `global.css` salvo su
+  regla base. El e2e mide `/auth`, `/login`, `/landing` y `/delete-account` a 844 × 390 y 768 × 1024 táctiles.
+- Mutaciones en rojo: DeleteAccount a 15 px, `fontSize` en línea, `input[type=search]` a 13 px en `global.css` y sin el
+  bloque táctil (estática y los dos e2e táctiles). Vitest 1720/1720, `tsc` y `oxlint` a 0, visual 64/64.

@@ -582,7 +582,7 @@ uno. Sin H.11 y H.SEED, nada de esta serie existe para un usuario.
 
 | ID | PRI | Tarea | Estado | Criterio de aceptación |
 |---|---|---|---|---|
-| 50.1 | **1** | OG con el titular nuevo; zoom de iOS (ningún `<input>` < 16 px); `tracks.json`: rango de AZ-900/DP-900 y «Arquitectura e Servicios» | DOING — §7 r1 REFUTADA: instructor y panel a 15 px; arreglo y guarda estática `campos16.css`; falta r2 | guarda de 16 px en rojo mutada; OG regenerada; `check-deployed` PASS |
+| 50.1 | **1** | OG con el titular nuevo; zoom de iOS (ningún `<input>` < 16 px); `tracks.json`: rango de AZ-900/DP-900 y «Arquitectura e Servicios» | DOING — §7 r1 y r2 REFUTADAS (instructor y panel; horizontal e iPad a 15 px): arregladas; falta r3 | guarda de 16 px en rojo mutada; OG regenerada; `check-deployed` PASS |
 | 50.2 | **1** | Landing PR 2: `/certificaciones/clf-c02` ES/EN prerenderizada y lo que falta de ADR-80 §E | TODO | prerender ES/EN; i18n; baselines |
 | 50.3 | **1** | ADR-78 D4–D6: proyectos con dueño, estado y visibilidad, publica el admin; perfil solo `verified`; 200 créditos una vez con `verified` | TODO | `draft` fuera de `list`; Python/JS no pagan, SQL una vez |
 | 50.4 | **2** | ADR-78 D3: tutor por paso con `project_step` (nunca `solution_code`) | TODO | test: el prompt sin `solution_code`; mismo límite diario |

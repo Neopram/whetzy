@@ -97,3 +97,28 @@ test('con sesión: Rutas (glosario), Cartera, Duelos, Marketplace e Instructor',
   findings.push(...await measure(page, 'instructor (curso nuevo)'));
   report(findings, seen);
 });
+
+// Verificador §7 de 50.1, ronda 2: con el iPhone en horizontal (844 px) y en un
+// iPad (768 px) los campos medían 15 px, porque los 16 px solo valían hasta 480
+// px de ancho. En una pantalla táctil (`hasTouch` → `pointer: coarse`) da igual
+// el ancho.
+for (const { name, viewport } of [
+  { name: 'móvil en horizontal', viewport: { width: 844, height: 390 } },
+  { name: 'iPad en vertical', viewport: { width: 768, height: 1024 } },
+]) {
+  test.describe(`pantalla táctil: ${name}`, () => {
+    test.use({ viewport, hasTouch: true });
+
+    test(`/auth, /login, /landing y /delete-account a 16 px (${viewport.width}×${viewport.height})`, async ({ page }) => {
+      const findings: Finding[] = [];
+      let seen = 0;
+      for (const path of ['/auth', '/login', '/landing', '/delete-account']) {
+        await page.goto(path);
+        await expect(page.locator('h1, h2').first()).toBeVisible({ timeout: 15_000 });
+        seen += await page.locator(FIELDS).count();
+        findings.push(...await measure(page, `${path} @${viewport.width}`));
+      }
+      report(findings, seen);
+    });
+  });
+}

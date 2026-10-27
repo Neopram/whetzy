@@ -244,6 +244,20 @@ input, textarea, select { font-family: inherit; font-size: inherit; }
   }
 }
 
+/* 50.1 (verificador §7, ronda 2): el zoom de iOS no depende del ancho. Con el
+   iPhone en horizontal (844px) o en un iPad (768px) los campos seguían en 15px.
+   Cualquier pantalla táctil lleva los campos a 16px; el escritorio, no. */
+@media (pointer: coarse) {
+  input, select, textarea {
+    font-size: var(--le-fs-input);
+  }
+
+  :root {
+    --le-fs-field: var(--le-fs-input);
+    --le-fs-fieldsm: var(--le-fs-input);
+  }
+}
+
 @media (max-width: 768px) {
   main {
     -webkit-user-select: none;
