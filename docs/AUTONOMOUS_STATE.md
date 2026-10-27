@@ -41,8 +41,8 @@
 
 | Serie | Nombre | DONE/Total | % | Abiertas |
 |---|---|---|---|---|
+| 50 | Decisiones del dueño del 2026-10-27 | 0/6 | 0 % | 50.1, 50.2, 50.3, 50.4, 50.5, 50.6 |
 | 49 | Sistema Evidencia | 1/4 | 25 % | 49.1, 49.2, 49.4 |
-| 48 | Hoy, tipografía y proyectos | 3/3 | 100 % | — |
 | 43 | Flujo del alumno listo para pruebas | 7/8 | 88 % | 43.6 |
 | 42 | Ultracode: código tras la sincronización | 7/13 | 54 % | 42.1, 42.3, 42.7, 42.8, 42.10, 42.13 |
 | 41 | Documentación al día con el código | 5/6 | 83 % | 41.3 |
@@ -576,26 +576,31 @@ uno. Sin H.11 y H.SEED, nada de esta serie existe para un usuario.
 
 ### Serie 47 — Lenguaje visual «estilo Duo» (11/11 DONE; detalle en LEDGER_HISTORY §B)
 
-### 48. Hoy, tipografía y proyectos (decisiones del dueño del 2026-10-26; ADR-75)
-
-> **Estado:** `HECHA` (3/3). **PRI:** 1. Un PR por fila desde `master` (ADR-45); 48.2 tras fusionarse 48.1 (las dos regeneran baselines de Hoy).
-
-| ID | PRI | Tarea | Estado | Criterio de aceptación |
-|---|---|---|---|---|
-| 48.1 | **1** | Hoy «una sola acción» (ADR-75): «Hoy toca» (`lib/todayAction.ts`), «Tu estado» plegado, tira de racha y misiones; fuera «Otras rutas», «Herramientas» y «Repaso pendiente»; hitos y comodines a Cartera | DONE — §7 CONFIRMADA, ronda 2 (#338, `0b104f6a`; ronda 1 REFUTADA: con el currículo caído no se podía repasar): vitest 1584, mutaciones en rojo, e2e entera 236 (+2 omitidos) y de Hoy 31/31 | `todayAction` 7/7 y `homeScreen.unaAccion` 10/10; mutaciones en rojo; `primer-minuto` (palanca sin scroll a 390), `hoy-47` (CLS < 0,01; axe plegado y abierto), proyectos por Rutas; visual 64/64 sin `-u`; antes/después en `ui-snapshots/hoy-una-accion` |
-| 48.2 | **2** | Tipografía sin rediseño: tokens de interlineado y tracking, suelo de 11 px, ningún literal en `font-size`/`line-height`/`letter-spacing` | DONE — ADR-79 (`ca5ff5d2`); §7 CONFIRMADA, ronda 3 (1 REFUTADA: excepción de Monaco; 2 NO REPRODUCIBLE: `tokenPx` lanzaba): excepciones `[]`, M1-M11 en rojo, vitest 1648, visual 64/64, e2e entera 241 (+2 de Apple arreglados) | guarda `tipografia.tokens` verde con excepciones `[]` y roja con 5 mutaciones; visual 64/64 sin `-u` |
-| 48.3 | **1** | ADR de Proyectos (PROPUESTA): verificación de Python/JS, contenido curado, tutor por paso, creadores, entradas y créditos | DONE — ADR-78 (`c5b9c421`); §7 CONFIRMADA (dos citas corregidas: guarda de D1 y modos del tutor) | ADR con hechos citados `fichero:línea`; firma del dueño en la cola humana (H.64) |
+### Serie 48 — Hoy, tipografía y proyectos (3/3 DONE; detalle en LEDGER_HISTORY §B)
 
 ### 49. Sistema Evidencia (prototipos del 2026-10-26; ADR-80 PROPUESTA)
 
-> **Estado:** `ABIERTA` (1/4). **PRI:** 1. Un PR por fila (ADR-45). Firma de A/B/C y preguntas abiertas: H.65.
+> **Estado:** `ABIERTA` (1/4). **PRI:** 1. Un PR por fila (ADR-45). ADR-80 firmada el 2026-10-27 (H.65).
 
 | ID | PRI | Tarea | Estado | Criterio de aceptación |
 |---|---|---|---|---|
 | 49.1 | **1** | Oleada 1: marcas y mapa; Hoy, Preparación, UiKit | DOING — fusionada (#342, `9f5f397c`): vitest 1669, visual 64/64, e2e 243, `check-deployed` PASS; falta §7 | verificador §7 |
 | 49.2 | **2** | Oleada 2a: marcas en el resumen del quiz (celdas de la sesión) y en Rutas (detalle y fila) | DOING — vitest 1671, M1-M3 en rojo, visual 64/64, e2e 81/81 | §7 y fusión |
-| 49.4 | **2** | Oleada 2b: catálogo por áreas y `level` por ruta (C); Yo con racha por días (falta endpoint) | TODO | firma de C (H.65) |
+| 49.4 | **2** | Oleada 2b: catálogo C completo (3 pestañas, 8 áreas, `level` por ruta; H.65); Yo con racha por días tras 50.5 | TODO | C firmada; endpoint de actividad |
 | 49.3 | **2** | Oleada 3: landing sobre Evidencia y sin comparativa; la lleva la sesión `eager-turing` (dueño, 2026-10-26), tras #342 | DONE — `bbf1255b`; §7 CONFIRMADA (corregidos dos «Empieza gratis» y «tu evidencia») | hero prerenderizado; i18n; baselines |
+
+### 50. Decisiones del dueño del 2026-10-27 (ADR-78 y ADR-80 firmadas; ADR-81)
+
+> **Estado:** `ABIERTA` (0/6). **PRI:** 1. En serie, un PR por fila (ADR-45), tras 49.1–49.2.
+
+| ID | PRI | Tarea | Estado | Criterio de aceptación |
+|---|---|---|---|---|
+| 50.1 | **1** | OG con el titular nuevo; zoom de iOS (ningún `<input>` < 16 px); `tracks.json`: rango de AZ-900/DP-900 y «Arquitectura e Servicios» | TODO | guarda de 16 px en rojo mutada; OG regenerada; `check-deployed` PASS |
+| 50.2 | **1** | Landing PR 2: `/certificaciones/clf-c02` ES/EN prerenderizada y lo que falta de ADR-80 §E | TODO | prerender ES/EN; i18n; baselines |
+| 50.3 | **1** | ADR-78 D4–D6: proyectos con dueño, estado y visibilidad, publica el admin; perfil solo `verified`; 200 créditos una vez con `verified` | TODO | `draft` fuera de `list`; Python/JS no pagan, SQL una vez |
+| 50.4 | **2** | ADR-78 D3: tutor por paso con `project_step` (nunca `solution_code`) | TODO | test: el prompt sin `solution_code`; mismo límite diario |
+| 50.5 | **2** | ADR-80: «N de M con respuestas»; `band_unlocked` del servidor; endpoint de actividad por día; banda del cliente frente a la puerta de práctica | TODO | evento en `events[]`; contrato fx; decisión de la banda |
+| 50.6 | **2** | ADR-81 B1: `Figure` con `source` y guarda sin cifras literales en JSX; B5 con desglose de XP del servidor; B2–B3 | TODO | guarda en rojo mutada |
 
 ## 3. Cola HUMAN-BLOCKED
 
@@ -641,8 +646,9 @@ uno. Sin H.11 y H.SEED, nada de esta serie existe para un usuario.
 | H.57 | Modelos: CLAUDE.md dice Haiku 4.5 y prohíbe Fable; el entorno ofrece otros. La tabla no se cambia hasta que decidas | Dueño |
 | H.58 | Las 119 preguntas del barrido de la Oleada 0 (`docs/archive/verificacion/claims-2026-10-16.md`, «Escalados»), con la opción recomendada primero | Dueño |
 | H.62 | **Hecha** 2026-10-17 — verificación en dos pasos activa en la cuenta del dueño (requisito B7 de 44.1; `PLAN_BACKOFFICE.md` §4) | Dueño |
-| H.64 | Firmar ADR-78 (Proyectos): D1–D6 con la opción recomendada primero; hasta la firma no se construye nada | Dueño |
-| H.65 | Firmar ADR-80 (A/B/C); decidir marcas en duelos, `skills_assessed` y `band_unlocked` | Dueño |
+| H.64 | **DECIDIDA** 2026-10-27: ADR-78 firmada (D2 mantiene la pausa; racha y dominio del perfil, abiertos) → 50.3–50.4 | Dueño |
+| H.65 | **DECIDIDA** 2026-10-27: ADR-80 firmada (C completa) → 49.4, 50.5 |
+| H.66 | CI sin runner otra vez (`runner_id: 0`, 2 s; serie 49 y #345): revisar Actions (ADR-81 #4) | Dueño |
 
 ## 5. Bitácora de decisiones
 

@@ -5,6 +5,16 @@ Versioning: [Semantic Versioning](https://semver.org/)
 
 ---
 
+## [Unreleased] — 2026-10-27 (la marca de evidencia anima solo lo de tu sesión)
+
+**ES**
+
+- En el resumen de la sesión, las celdas que entran animadas son las de tus respuestas de ahora: un acierto ya no anima un anillo de un fallo anterior, y si no se pudo leer tu evidencia de antes no se anima nada.
+
+**EN**
+
+- In the session summary, the cells that animate in are the ones from this session's answers: a correct answer no longer animates the ring of an earlier miss, and if your earlier evidence could not be read, nothing animates.
+
 ## [Unreleased] — 2026-10-26 (portada nueva: una pregunta real y el mapa del examen; ADR-80)
 
 **ES**
