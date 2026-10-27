@@ -3157,3 +3157,8 @@ Rama `claude/youthful-allen-i8k7zb-auditoria-tracks`, desde `origin/master` (no 
   Vitest 1700/1700, `tsc` y `oxlint` a 0, `check_docs` y `check_legal_facts` PASSED, `check-prerender` PASS.
   e2e: `landing-movil` (con la demo respondida), `perf-budget`, `axe-rutas`, `correoAlta` y `auth`, 65 passed.
   Visual 64/64 sin `-u`; solo cambian las 8 `landing-*`.
+- Verificador §7 (relanzado tras reiniciarse el contenedor): CONFIRMADA, con dos hallazgos que se corrigieron en `bbf1255b`:
+  - el cierre repetía «Empieza gratis»; ahora lleva el botón principal y queda un solo «Empieza gratis» en toda la página;
+  - «Así empieza tu evidencia en…» sugería que la respuesta de la demo es del visitante; ahora la frase describe la marca.
+  La e2e `landing-movil` no se reproduce con la configuración por defecto (graba vídeo y falta `ffmpeg-1013` en el
+  contenedor); sin vídeo, 65 passed. Visual 64/64 sin `-u`.
