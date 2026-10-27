@@ -42,7 +42,7 @@
 | Serie | Nombre | DONE/Total | % | Abiertas |
 |---|---|---|---|---|
 | 50 | Decisiones del dueño del 2026-10-27 | 0/6 | 0 % | 50.1, 50.2, 50.3, 50.4, 50.5, 50.6 |
-| 49 | Sistema Evidencia | 1/4 | 25 % | 49.1, 49.2, 49.4 |
+| 49 | Sistema Evidencia | 2/4 | 50 % | 49.2, 49.4 |
 | 43 | Flujo del alumno listo para pruebas | 7/8 | 88 % | 43.6 |
 | 42 | Ultracode: código tras la sincronización | 7/13 | 54 % | 42.1, 42.3, 42.7, 42.8, 42.10, 42.13 |
 | 41 | Documentación al día con el código | 5/6 | 83 % | 41.3 |
@@ -578,14 +578,14 @@ uno. Sin H.11 y H.SEED, nada de esta serie existe para un usuario.
 
 ### Serie 48 — Hoy, tipografía y proyectos (3/3 DONE; detalle en LEDGER_HISTORY §B)
 
-### 49. Sistema Evidencia (prototipos del 2026-10-26; ADR-80 PROPUESTA)
+### 49. Sistema Evidencia (prototipos del 2026-10-26; ADR-80 firmada)
 
-> **Estado:** `ABIERTA` (1/4). **PRI:** 1. Un PR por fila (ADR-45). ADR-80 firmada el 2026-10-27 (H.65).
+> **Estado:** `ABIERTA` (2/4). **PRI:** 1. Un PR por fila (ADR-45). ADR-80 firmada el 2026-10-27 (H.65).
 
 | ID | PRI | Tarea | Estado | Criterio de aceptación |
 |---|---|---|---|---|
-| 49.1 | **1** | Oleada 1: marcas y mapa; Hoy, Preparación, UiKit | DOING — fusionada (#342, `9f5f397c`): vitest 1669, visual 64/64, e2e 243, `check-deployed` PASS; falta §7 | verificador §7 |
-| 49.2 | **2** | Oleada 2a: marcas en el resumen del quiz (celdas de la sesión) y en Rutas (detalle y fila) | DOING — vitest 1671, M1-M3 en rojo, visual 64/64, e2e 81/81 | §7 y fusión |
+| 49.1 | **1** | Oleada 1: marcas y mapa; Hoy, Preparación, UiKit | DONE — §7 CONFIRMADA 10-27 (#342): vitest 1702, visual 64/64, `check-deployed` PASS, i18n; hallazgos (NaN, axe de la landing) en `edd23d20` | verificador §7 |
+| 49.2 | **2** | Oleada 2a: marcas en el resumen del quiz (celdas de la sesión) y en Rutas (detalle y fila) | TODO — §7 10-27: ronda 1 «últimas N» (`cea1f427`), ronda 2 REFUTADA: > 7 no animaba (`609a66ab`); falta ronda 3 | §7 y fusión |
 | 49.4 | **2** | Oleada 2b: catálogo C completo (3 pestañas, 8 áreas, `level` por ruta; H.65); Yo con racha por días tras 50.5 | TODO | C firmada; endpoint de actividad |
 | 49.3 | **2** | Oleada 3: landing sobre Evidencia y sin comparativa; la lleva la sesión `eager-turing` (dueño, 2026-10-26), tras #342 | DONE — `bbf1255b`; §7 CONFIRMADA (corregidos dos «Empieza gratis» y «tu evidencia») | hero prerenderizado; i18n; baselines |
 
