@@ -3152,3 +3152,28 @@ Rama `claude/youthful-allen-i8k7zb-auditoria-tracks`, desde `origin/master` (no 
   restauradas con `cp`. Vitest 1671/1671; `tsc` y `oxlint` a 0; visual: cambian las 8 de `quiz-resumen`, 64/64 sin `-u`.
 - E2E de quiz, resumen, reacción, progreso, ruta activa, aprender, axe, toques, scroll y lección: 81/81. Antes, una
   pasada con Postgres caído (21 rojos, `ConnectionRefusedError`) y otra con el log pisado por la primera: no cuentan.
+
+## 2026-10-26 (noche, 6) — Landing sobre Evidencia (49.3, ADR-80 §E)
+
+- #341 (ADR-79) y #342 (ADR-80) fusionados por el dueño; la landing entera pasa a esta sesión (fila 49.3).
+- Hero «Prepárate para tu certificación. Sabrás cuándo estás listo.» con «Crea tu cuenta y haz la prueba de
+  nivel» (la prueba pide cuenta, `placement.py:28`, y la ofrece el onboarding). Un «Empieza gratis» como mucho
+  por sección y ninguno en la barra; la franja beta lleva al boletín.
+- Demo con la pregunta real `q080102004`. Se descartó `q080101002`: le faltan tildes y una opción trae relleno.
+  Al responder pinta la primera marca (`EvidenceMarks`) y el mapa (`ExamMap`), y dice que no se guarda.
+- Bloque por dominio con `ExamMap` y pesos de `tracks.json` (`lib/certCatalog.ts`), comprobados contra el PDF
+  oficial de AWS (24/30/34/12). Franja con las 10 certificaciones vigentes y su formato con fuente.
+- Comparativa fuera: `lib/comparison.ts`, su test, la sección 04 de `/evidence` (la 05 pasa a ser la 04) y
+  las claves. La guarda de marcas queda sin excepciones.
+- Hallazgo sin tocar: en `tracks.json`, AZ-900 y DP-900 traen `min_questions`/`max_questions` 40–60 mientras
+  su `format_source` dice «question count not published». La landing no publica ese rango.
+- Evidencia: tests nuevos vistos en rojo (17 de comportamiento y 2 de la guarda de marcas); mutaciones M1–M7 en rojo.
+  M2 no salía al principio: la guarda comparaba el `href` con su `?lang`. Corregida.
+  Vitest 1700/1700, `tsc` y `oxlint` a 0, `check_docs` y `check_legal_facts` PASSED, `check-prerender` PASS.
+  e2e: `landing-movil` (con la demo respondida), `perf-budget`, `axe-rutas`, `correoAlta` y `auth`, 65 passed.
+  Visual 64/64 sin `-u`; solo cambian las 8 `landing-*`.
+- Verificador §7 (relanzado tras reiniciarse el contenedor): CONFIRMADA, con dos hallazgos que se corrigieron en `bbf1255b`:
+  - el cierre repetía «Empieza gratis»; ahora lleva el botón principal y queda un solo «Empieza gratis» en toda la página;
+  - «Así empieza tu evidencia en…» sugería que la respuesta de la demo es del visitante; ahora la frase describe la marca.
+  La e2e `landing-movil` no se reproduce con la configuración por defecto (graba vídeo y falta `ffmpeg-1013` en el
+  contenedor); sin vídeo, 65 passed. Visual 64/64 sin `-u`.

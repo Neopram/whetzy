@@ -14,6 +14,7 @@ const SRC = join(__dirname, '..');
 
 /** fichero → clase del `<button>` → por qué no es el `Button` común. */
 const PROPIOS: Record<string, Record<string, string>> = {
+  'components/landing/HeroQuizDemo.tsx': { demoOption: 'opción de respuesta de la demo del hero (data-state según acierto, ADR-80 §E)' },
   'components/layout/SettingsPopover.tsx': {
     segBtn: 'segmento de tema, idioma o efectos (aria-pressed)',
     toggle: 'interruptor de sonido o vibración (role=switch)',

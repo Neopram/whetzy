@@ -152,7 +152,13 @@
 .heroActions {
   margin-top: 2rem; display: flex; flex-direction: column; gap: 0.75rem;
 }
-@media (min-width: 640px) { .heroActions { flex-direction: row; } }
+/* 49.3: la prueba de nivel pide cuenta; la nota lo dice antes del clic. */
+.heroNote { margin: 0.75rem 0 0; max-width: 36rem; font-size: var(--le-fs-sm); color: var(--le-text-muted); }
+@media (min-width: 640px) {
+  /* 49.3: el botón principal es largo; cada botón en una línea y, si no caben, la fila salta. */
+  .heroActions { flex-direction: row; flex-wrap: wrap; }
+  .heroActions > a { white-space: nowrap; }
+}
 
 
 /* Maqueta de la app en HTML (components/landing): quieta, sin flotado. */
@@ -183,11 +189,11 @@
 
 
 /* ============ SECTIONS ============ */
-.featuresSection, .compareSection, .testimonialsSection, .faqSection, .finalCtaSection {
+.featuresSection, .certsSection, .testimonialsSection, .faqSection, .finalCtaSection {
   max-width: 80rem; margin: 0 auto; padding: 5rem 1.25rem;
 }
 @media (min-width: 640px) {
-  .featuresSection, .compareSection, .testimonialsSection, .faqSection, .finalCtaSection { padding: 6rem 1.25rem; }
+  .featuresSection, .certsSection, .testimonialsSection, .faqSection, .finalCtaSection { padding: 6rem 1.25rem; }
 }
 
 /* FAQ con <details>: funciona sin JS y queda en el HTML pre-renderizado. */
@@ -269,31 +275,23 @@
 }
 .stepIconWrapper { display: grid; place-items: center; color: var(--le-text-secondary); }
 
-/* Comparison */
-.tableWrapper {
-  margin-top: 2rem; overflow-x: auto;
-  border-radius: 1.5rem;
-  border: 1px solid var(--le-border);
+/* Franja de certificaciones (49.3, ADR-80 §E): nombres y códigos en texto, sin
+   logos (las marcas son de sus titulares, ADR-76 #3). */
+.certsGrid { display: grid; gap: 1.25rem; }
+@media (min-width: 768px) { .certsGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1100px) { .certsGrid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.certsGroup {
+  border-radius: 1.25rem; border: 1px solid var(--le-border); background: var(--le-surface);
+  padding: 1.25rem 1.5rem;
 }
-.compareTable { width: 100%; min-width: 640px; border-collapse: collapse; font-size: var(--le-fs-base); }
-.compareTable thead tr { background: var(--le-surface); }
-.thCapability, .tdLabel { padding: 1rem 1.25rem; text-align: left; }
-.thCapability { font-weight: 800; }
-.thWhetzy { padding: 1rem 1.25rem; text-align: center; font-weight: 900; color: var(--le-text); }
-.thOther { padding: 1rem 1.25rem; text-align: center; font-weight: 600; color: var(--le-text-secondary); }
-.tableRow { border-top: 1px solid var(--le-border); }
-.tdLabel { font-weight: 500; }
-.tdWhetzy { padding: 1rem 1.25rem; text-align: center; background: var(--le-surface); }
-.tdOther { padding: 1rem 1.25rem; text-align: center; }
-.cellCheck, .cellMinus {
-  display: inline-flex; width: 1.75rem; height: 1.75rem;
-  align-items: center; justify-content: center;
-  border-radius: 9999px;
-}
-.cellCheck { background: var(--le-bg-elevated); color: var(--le-text); }
-.cellMinus { color: var(--le-text-muted); }
-.cellIcon { width: 1rem; height: 1rem; }
-.cellText { font-size: var(--le-fs-sm); font-weight: 700; color: var(--le-text-secondary); }
+.certsProvider { margin: 0 0 0.75rem; font-size: var(--le-fs-sm); font-weight: 800; text-transform: uppercase; letter-spacing: var(--le-ls-caps); color: var(--le-text-muted); }
+.certsList { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.75rem; }
+.certItem { display: grid; gap: 0.125rem; }
+.certCode { font-family: var(--le-font-mono); font-size: var(--le-fs-sm); font-weight: 700; color: var(--le-brand-text); }
+.certName { font-size: var(--le-fs-base); font-weight: 700; color: var(--le-text); }
+.certFormat { font-size: var(--le-fs-sm); color: var(--le-text-secondary); }
+.certGuide { justify-self: start; display: inline-flex; align-items: center; min-height: 44px; font-size: var(--le-fs-sm); color: var(--le-brand-text); text-decoration: underline; }
+.certsNote { margin: 1.5rem 0 0; max-width: 46rem; font-size: var(--le-fs-sm); line-height: var(--le-lh-normal); color: var(--le-text-muted); }
 
 /* Pricing */
 .pricingSection { background: var(--le-surface); padding: 5rem 1.25rem; }

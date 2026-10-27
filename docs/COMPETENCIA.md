@@ -30,11 +30,11 @@ reportó un agente**.
 | Platzi | Basic **$49/mes**; Expert **$249/año** (se anuncia como $21/mes, 4 cuotas de $63); hay cursos gratis | `"planPrice":"249"`, `"priceMonth":"49"`, FAQ «¿Hay cursos gratis…?» | platzi.com/precios/ |
 | EDteam | Premium **$30** mensual, **$180** semestral, **$240** anual (tachado $360, «el mes te sale a $20»); plan gratuito de **9 cursos** con certificado | `"premiumPricing":{"monthly":{"price":30…},"annual":{"price":240,"basePrice":360}}` | ed.team/premium |
 
-Estas cifras, salvo las de Boot.dev, son las que muestra la comparativa de la landing
-(`frontend/src/lib/comparison.ts`, fecha `COMPARISON_CHECKED_ON`; compara con
-Codecademy, Platzi y EDteam). Un test
-(`src/test/comparison.contract.test.ts`) exige fecha y una celda por competidor.
-Si cambias una cifra, re-descarga la página y cambia la fecha.
+Estas cifras, salvo las de Boot.dev, las mostraba la comparativa de la landing hasta el
+2026-10-26. Ese día salió (ADR-80 §E, decisión del dueño, fila 49.3): se borraron
+`frontend/src/lib/comparison.ts` y su test, y la guarda `competidores.soloComparativa`
+ya no admite ninguna marca de la competencia en `frontend/src/`. Esta tabla queda como
+estudio de mercado interno; no se publica.
 
 ### A.2 Reportado por agentes, no reproducido (tratar como «probable»)
 

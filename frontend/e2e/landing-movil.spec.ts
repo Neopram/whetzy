@@ -6,11 +6,16 @@ import { formatViolations, waitForAnimations } from './helpers';
  * Landing en móvil (COMPETENCIA.md §A.2e, 2026-10-24): Brilliant y Duolingo
  * enseñan el producto en la primera pantalla del móvil; Whetzy lo dejaba debajo
  * de las cifras, fuera de los 844 px de un iPhone. La vista previa del quiz
- * (`HeroQuizMock`) tiene que empezar dentro de la primera pantalla, sin mover nada
- * al cargar, y en escritorio sigue a la derecha del titular.
+ * tiene que empezar dentro de la primera pantalla, sin mover nada al cargar, y
+ * en escritorio sigue a la derecha del titular. 49.3 (ADR-80 §E): la vista previa
+ * es la demo con una pregunta real (`HeroQuizDemo`), y el botón principal crea la
+ * cuenta y anuncia la prueba de nivel.
  */
-const MOCK = { es: 'Ejemplo de pregunta en Whetzy', en: 'Example of a Whetzy question' };
-const CTA = { es: 'Empieza gratis', en: 'Start free' };
+const MOCK = {
+  es: 'Pregunta real del catálogo de AWS Cloud Practitioner (CLF-C02)',
+  en: 'A real question from the AWS Cloud Practitioner (CLF-C02) catalogue',
+};
+const CTA = { es: 'Crea tu cuenta y haz la prueba de nivel', en: 'Create your account and take the placement test' };
 
 for (const lang of ['es', 'en'] as const) test(`390 px (${lang}): la vista previa del producto empieza en la primera pantalla`, async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
@@ -37,7 +42,7 @@ for (const lang of ['es', 'en'] as const) test(`390 px (${lang}): la vista previ
   // Lo que ya había arriba sigue arriba: titular y CTA antes que la vista previa.
   const h1 = await page.locator('[data-lcp="hero"]').boundingBox();
   expect(h1!.y).toBeLessThan(box!.y);
-  const cta = await page.getByRole('link', { name: CTA[lang] }).nth(1).boundingBox();
+  const cta = await page.getByRole('link', { name: CTA[lang] }).first().boundingBox();
   expect(cta!.y + cta!.height).toBeLessThanOrEqual(844);
 
   // Las cifras del hero siguen ahí, debajo de la vista previa.
@@ -58,4 +63,27 @@ test('1280 px: la vista previa sigue a la derecha del titular', async ({ page })
   const mock = await page.getByRole('figure', { name: MOCK.es }).boundingBox();
   const h1 = await page.locator('[data-lcp="hero"]').boundingBox();
   expect(mock!.x).toBeGreaterThan(h1!.x + h1!.width - 1);
+});
+
+// 49.3 (ADR-80 §E): la pregunta llega en el HTML pre-renderizado y el clic funciona en cuanto
+// carga el JS. Al responder pinta la primera marca y el mapa, sin prometer que se guarde.
+for (const lang of ['es', 'en'] as const) test(`390 px (${lang}): la demo se responde y pinta la primera marca`, async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.addInitScript((l) => {
+    try { localStorage.setItem('whetzy_lang', l); } catch { /* sin almacenamiento */ }
+  }, lang);
+  await page.goto('/landing');
+  const demo = page.getByRole('figure', { name: MOCK[lang] });
+  await expect(demo.getByTestId('evidence-marks')).toHaveCount(0);
+  await demo.getByRole('button', { name: lang === 'es' ? 'Fiabilidad' : 'Reliability' }).click();
+  const marks = demo.getByTestId('evidence-marks');
+  await expect(marks).toBeVisible();
+  await expect(marks.locator('[data-cell="ok"]')).toHaveCount(1);
+  await expect(demo.getByTestId('exam-map')).toBeVisible();
+  await expect(demo.getByRole('link', { name: /Well-Architected/ })).toHaveAttribute('href', /docs\.aws\.amazon\.com/);
+  await expect(demo).toContainText(lang === 'es' ? 'no se guarda' : 'not saved');
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+  await waitForAnimations(page);
+  const axe = await new AxeBuilder({ page }).include('figure').withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa']).analyze();
+  expect(axe.violations, formatViolations(axe.violations)).toHaveLength(0);
 });

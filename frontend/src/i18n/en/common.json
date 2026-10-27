@@ -1268,22 +1268,18 @@
     "questions_count_other": "{{count}} questions"
   },
   "landing": {
-    "cellYes": "Yes",
-    "cellNo": "No",
     "metaTitle": "Whetzy — Python, AI and cybersecurity with an adaptive engine",
     "nav": {
       "features": "What it does",
       "how": "How it works",
-      "compare": "Compare",
       "pricing": "Plans",
       "login": "Log in",
-      "start": "Start free",
       "dashboard": "Go to my dashboard"
     },
     "badge": "{{tracks}} tracks · {{questions}} questions · EN / ES",
-    "heroTitle": "Learn Python, AI and cybersecurity right at the edge of what you already know.",
-    "heroBody": "An adaptive engine (BKT + FSRS + Elo) picks every question from your real mastery, you code in the browser with nothing to install, and you prepare for certifications with readiness measured per exam domain. In English and in Spanish.",
-    "heroCta": "Start free",
+    "heroTitle": "Prepare for your certification. Know when you're ready.",
+    "heroBody": "Adaptive questions, mistakes explained with their source, and an exam map that tells you which areas you are missing. Python, SQL and JavaScript run in your browser. In English and in Spanish.",
+    "heroCta": "Create your account and take the placement test",
     "heroSecondary": "How it works",
     "featuresTitle": "What Whetzy does differently.",
     "f1": {
@@ -1315,8 +1311,6 @@
       "title": "Prove what you know",
       "body": "Pass a course's final exam and get a certificate with a public address anyone can verify."
     },
-    "compareTitle": "How it compares.",
-    "compareNote": "Based on each platform's public pages, checked on {{date}}. Without signing up: anything not visible in the open is marked as not checked.",
     "pricingTitle": "Plans.",
     "pricingNote": "Payments are processed by Paddle. Everything in the free plan works with no card needed.",
     "planFree": {
@@ -1371,48 +1365,32 @@
     },
     "finalTitle": "Your first question in under a minute.",
     "finalBody": "No card. Nothing to install. In English or in Spanish.",
-    "finalCta": "Start free",
     "footer": "© 2026 Whetzy. Learn in two languages.",
     "footerMarks": "AWS, Microsoft Azure, CompTIA, Python and other marks mentioned belong to their owners. Whetzy is not affiliated with them and does not issue their official certifications.",
     "privacy": "Privacy",
     "refund": "Refunds",
     "terms": "Terms",
     "readiness": {
-      "eyebrow": "Certifications",
-      "title": "You'll know when you're ready for the exam.",
+      "eyebrow": "Per-domain readiness",
+      "title": "Finishing a course is not the same as being ready.",
       "body": "On certification tracks such as AWS Cloud Practitioner (CLF-C02), Whetzy measures your mastery in each official exam area, weighted as the exam guide weights it, and tells you what's missing.",
       "p1": "A band per area (Strong, Developing or Not enough evidence) with the answers behind it",
       "p2": "No percentages until the model is calibrated with real learners",
       "p3": "A mock exam in the real format, from the same screen",
-      "p4": "In Spanish and in English"
+      "p4": "In Spanish and in English",
+      "figure": "Example of per-domain readiness for AWS Cloud Practitioner (CLF-C02)",
+      "example": "Illustrative example: this is no learner’s data.",
+      "guide": "Official exam guide"
     },
     "stats": {
       "questions": "questions",
       "tracks": "tracks",
       "target": "target success rate per question"
     },
-    "mock": {
-      "label": "Example of a Whetzy question",
-      "progress": "1 / 10",
-      "level": "Easy",
-      "question": "What does this code print?",
-      "error": "It raises an error",
-      "correct": "Correct"
-    },
     "beta": {
       "title": "Whetzy is in beta.",
       "body": "We don’t have learner reviews to show yet, and we won’t make them up. Start now and your experience shapes what comes next.",
-      "cta": "Be one of the first"
-    },
-    "bandsMock": {
-      "title": "AWS Cloud Practitioner (CLF-C02)",
-      "label": "Example of per-domain readiness",
-      "note": "Illustrative example. Each domain weighs what the official exam guide says; no overall percentage until the model is calibrated with real learners.",
-      "weight": "{{w}}% of the exam",
-      "d1": "Cloud Concepts",
-      "d2": "Security and Compliance",
-      "d3": "Cloud Technology and Services",
-      "d4": "Billing, Pricing, and Support"
+      "cta": "Get the updates"
     },
     "proof3": {
       "title": "Published algorithms",
@@ -1464,6 +1442,27 @@
       "sent": "Check your inbox: we sent you a link to confirm your subscription.",
       "invalid": "Enter a valid email address.",
       "error": "We couldn't register your subscription. Please try again in a moment."
+    },
+    "heroNote": "Free, no card. The placement test is 20 questions and you take it when you create your account.",
+    "demo": {
+      "label": "A real question from the AWS Cloud Practitioner (CLF-C02) catalogue",
+      "domain": "Domain 1 · {{name}}",
+      "hint": "Pick an answer.",
+      "correct": "Correct.",
+      "wrong": "Not that one. The right answer is “{{answer}}”.",
+      "source": "Source",
+      "firstMark": "This is what an evidence mark looks like. In the app, every answer in {{domain}} adds one, and seven give a band.",
+      "notSaved": "This is a sample: this answer is not saved."
+    },
+    "certs": {
+      "eyebrow": "Certifications",
+      "title": "Prepare for the exam you need.",
+      "body": "Each track follows the official exam domains. The format is what each provider publishes.",
+      "questions_one": "{{count}} question",
+      "questions_other": "{{count}} questions",
+      "minutes": "{{n}} min",
+      "guide": "Official guide",
+      "marks": "Exam names and marks belong to their owners. Whetzy is not affiliated with them: it prepares you for the exam and does not issue it."
     }
   },
   "lesson": {
@@ -1642,10 +1641,7 @@
     "readNoteStrong": "Read this before quoting the numbers.",
     "readNoteText": "Responses are keyed by <1>concept id</1> (0–4), not question id — the representation our production engine actually uses, but <1>not</1> the paper's setup. Handing the model ground-truth concept labels removes within-concept difficulty and makes the task strictly easier for <1>both</1> models, which is why both score above the paper's 0.75 / 0.62. These numbers must never be reported as beating Piech et al. The margin is what transfers, and ours (+0.031) is far smaller than the paper's (+0.13): a well-fit BKT is a strong baseline over only 5 concepts. The one defensible claim here is narrow — <1>on concept-level synthetic-5, our DKT beats our grid-fit BKT by about 0.03 AUC.</1> Nothing stronger.",
     "s3Disclaimer": "BKT baseline uses <1>app/services/engine/bkt.py</1> unchanged; parameters were grid-searched on the train split only (coarse grid, not full Baum-Welch — the production model has no EM). Full methodology, the exact fitted parameters, and the ASSISTments failure log live in <1>docs/ml/kt-benchmark.json</1>. Reproduce with <1>python -m app.ml.benchmark_kt</1>. Generated 2026-09-13.",
-    "s4Title": "04 — Comparison",
-    "s4Lead": "We don't give our own scores to other platforms. The comparison on the home page only lists features checked on each one's website, with the date they were checked ({{date}}).",
-    "s4Link": "See the comparison",
-    "s5Title": "05 — Where we're behind",
+    "s5Title": "04 — Where we're behind",
     "behind": {
       "catalogBreadth": { "label": "Catalog breadth:", "text": "{{tracks}} tracks / {{courses}} courses. Breadth is our weakest dimension and we are not claiming a delivery rate we cannot show." },
       "videoContent": { "label": "Video content:", "text": "We have none. We use code examples and worked examples instead." },

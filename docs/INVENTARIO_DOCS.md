@@ -24,10 +24,10 @@ lo exige: el resumen cuadra con las filas y todo `.md` vivo tiene la suya. Antes
 |---|---|
 | normativo-vivo | 25 |
 | referencia-viva | 68 |
-| histórico | 81 |
+| histórico | 82 |
 | legal | 39 |
 | obsoleto | 6 |
-| **Total** | **219** |
+| **Total** | **220** |
 
 ## Raíz del repo y otras carpetas
 
@@ -175,6 +175,7 @@ lo exige: el resumen cuadra con las filas y todo `.md` vivo tiene la suya. Antes
 | `docs/ui-snapshots/hoy-por-dominios/README.md` | histórico | antes y después del bloque de Hoy que sustituye a «Tu territorio» por el resumen por dominio o módulo (2026-10-26) | se queda (junto a sus PNG) | 2026-10-26 |
 | `docs/ui-snapshots/hoy-una-accion/README.md` | histórico | antes y después de Hoy con una sola acción, «Tu estado» plegado y la tira de racha y misiones (ADR-75, 2026-10-26) | se queda (junto a sus PNG) | 2026-10-26 |
 | `docs/ui-snapshots/tipografia/README.md` | histórico | antes y después de la pasada de tipografía: escala de tokens, suelo de 11 px y cuerpo a 15 px en el móvil (ADR-79, 2026-10-26) | se queda (junto a sus PNG) | 2026-10-26 |
+| `docs/ui-snapshots/landing-evidencia/README.md` | histórico | antes y después de la landing sobre Evidencia: titular, botón principal con la prueba de nivel y demo con una pregunta real (ADR-80 §E, 2026-10-26) | se queda (junto a sus PNG) | 2026-10-26 |
 | `docs/ui-snapshots/46.7b/README.md` | histórico | evidencia de capturas de la fila 46.7b (recuento del resumen de sesión, saltable, y la versión con movimiento reducido) | se queda (junto a sus PNG) | 2026-10-19 |
 | `docs/ui-snapshots/landing-ola2/README.md` | histórico | evidencia de la landing de la ola 2: banderas en SVG, contenedor de 80rem, JSON-LD y tabla comparativa con foco; axe 0 | se queda (junto a sus PNG) | 2026-10-21 |
 | `docs/ui-snapshots/auth-ola2/README.md` | histórico | evidencia de /auth en la ola 2: Apple y Google antes del formulario con colores de marca, enlaces legales y tuteo; axe 0 | se queda (junto a sus PNG) | 2026-10-21 |

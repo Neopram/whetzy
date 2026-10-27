@@ -2062,3 +2062,25 @@ Mutaciones vistas en rojo y restauradas: fallos pintados como aciertos, ancho si
 `skills_assessed` cuenta skills con estimación del modelo, no practicadas (`backend/app/services/domain_mastery.py:71,77`):
 ¿se muestra o se retira el texto «N de M skills practicadas»? 4) ¿`band_unlocked` como `FxEvent` del servidor para la
 ceremonia de nivel 4?
+
+> **Ejecución de §E (49.3, sesión eager-turing, 2026-10-26).** La lleva esta sesión por decisión del dueño, en
+> la rama `claude/eager-turing-we9rna`:
+> - **Hecho:**
+>   - hero con «Prepárate para tu certificación. Sabrás cuándo estás listo.»;
+>   - botón principal «Crea tu cuenta y haz la prueba de nivel», que va al registro y luego al onboarding, donde
+>     se ofrece la prueba;
+>   - la barra solo con «Entrar»: un «Empieza gratis» como mucho por sección;
+>   - demo con la pregunta real `q080102004`, pre-renderizada sin responder, que al responder pinta la primera
+>     marca y el mapa y dice que la respuesta no se guarda (no hay traspaso a la cuenta);
+>   - bloque por dominio con `ExamMap` y los pesos de `tracks.json`, rotulado como ejemplo;
+>   - franja con las 10 certificaciones vigentes (MLA-C01 fuera);
+>   - comparativa borrada (`lib/comparison.ts`, su test, la sección 04 de `/evidence`); la guarda de marcas ya no
+>     tiene excepciones.
+> - **Datos:** `lib/certCatalog.ts` y `lib/landingDemo.ts` se comparan con `content/` en
+>   `certCatalog.datos.test.ts`.
+> - **Formato publicado:** solo el que tiene fuente. AZ-900 y DP-900 traen un rango 40–60 que su
+>   `format_source` dice que no está publicado, así que no se muestra; AI-901 enlaza a su guía.
+> - **Queda de §E:** «Cómo funciona» como marca → banda → recibo, el mapa vacío con «Ver cómo se llena», la
+>   práctica con recibo mini, el título «Lo que ves es lo que sabes» y la imagen OG
+>   (`scripts/generate-icons.mjs:118` aún tiene el titular viejo). Van en otro PR, con la página
+>   `/certificaciones/clf-c02` y el pre-render ES/EN.

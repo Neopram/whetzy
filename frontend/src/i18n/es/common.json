@@ -1268,22 +1268,18 @@
     "questions_count_other": "{{count}} preguntas"
   },
   "landing": {
-    "cellYes": "Sí",
-    "cellNo": "No",
     "metaTitle": "Whetzy — Python, IA y ciberseguridad con un motor adaptativo",
     "nav": {
       "features": "Qué hace",
       "how": "Cómo funciona",
-      "compare": "Comparativa",
       "pricing": "Planes",
       "login": "Entrar",
-      "start": "Empieza gratis",
       "dashboard": "Ir a mi panel"
     },
     "badge": "{{tracks}} rutas · {{questions}} preguntas · ES / EN",
-    "heroTitle": "Aprende Python, IA y ciberseguridad justo en el borde de lo que ya sabes.",
-    "heroBody": "Un motor adaptativo (BKT + FSRS + Elo) elige cada pregunta según tu dominio real, programas en el navegador sin instalar nada y preparas certificaciones con una preparación medida por dominio. En español y en inglés.",
-    "heroCta": "Empieza gratis",
+    "heroTitle": "Prepárate para tu certificación. Sabrás cuándo estás listo.",
+    "heroBody": "Preguntas adaptativas, errores explicados con su fuente y un mapa del examen que te dice qué áreas te faltan. Python, SQL y JavaScript se ejecutan en tu navegador. En español y en inglés.",
+    "heroCta": "Crea tu cuenta y haz la prueba de nivel",
     "heroSecondary": "Cómo funciona",
     "featuresTitle": "Lo que Whetzy hace distinto.",
     "f1": {
@@ -1315,8 +1311,6 @@
       "title": "Demuestra lo que sabes",
       "body": "Aprueba el examen final de un curso y obtén un certificado con dirección pública que cualquiera puede comprobar."
     },
-    "compareTitle": "Cómo se compara.",
-    "compareNote": "Según las páginas públicas de cada plataforma, consultadas el {{date}}. Sin registrarnos: si algo no se ve en abierto, lo marcamos como no comprobado.",
     "pricingTitle": "Planes.",
     "pricingNote": "El pago lo procesa Paddle. Todo lo del plan gratis funciona sin tarjeta.",
     "planFree": {
@@ -1371,48 +1365,32 @@
     },
     "finalTitle": "Tu primera pregunta, en menos de un minuto.",
     "finalBody": "Sin tarjeta. Sin instalar nada. En español o en inglés.",
-    "finalCta": "Empieza gratis",
     "footer": "© 2026 Whetzy. Aprende en dos idiomas.",
     "footerMarks": "AWS, Microsoft Azure, CompTIA, Python y demás marcas citadas pertenecen a sus titulares. Whetzy no está afiliada a ellos ni emite sus certificaciones oficiales.",
     "privacy": "Privacidad",
     "refund": "Reembolsos",
     "terms": "Términos",
     "readiness": {
-      "eyebrow": "Certificaciones",
-      "title": "Sabrás cuándo estás listo para el examen.",
+      "eyebrow": "Preparación por dominio",
+      "title": "No confundimos completar un curso con estar preparado.",
       "body": "En las rutas de certificación, como AWS Cloud Practitioner (CLF-C02), Whetzy mide tu dominio en cada área oficial del examen, ponderada con el peso que le da la guía del examen, y te dice qué falta.",
       "p1": "Una banda por área (Fuerte, En desarrollo o Evidencia insuficiente) con las respuestas que la sostienen",
       "p2": "Sin porcentajes hasta que el modelo esté calibrado con alumnos reales",
       "p3": "Simulacro con el formato del examen desde la misma pantalla",
-      "p4": "En español y en inglés"
+      "p4": "En español y en inglés",
+      "figure": "Ejemplo de preparación por dominio en AWS Cloud Practitioner (CLF-C02)",
+      "example": "Ejemplo ilustrativo: no son datos de ningún alumno.",
+      "guide": "Guía oficial del examen"
     },
     "stats": {
       "questions": "preguntas",
       "tracks": "rutas",
       "target": "de acierto objetivo por pregunta"
     },
-    "mock": {
-      "label": "Ejemplo de pregunta en Whetzy",
-      "progress": "1 / 10",
-      "level": "Fácil",
-      "question": "¿Qué imprime este código?",
-      "error": "Lanza un error",
-      "correct": "Correcta"
-    },
     "beta": {
       "title": "Whetzy está en beta.",
       "body": "Todavía no tenemos opiniones de alumnos que publicar, y no vamos a inventarlas. Si empiezas ahora, tu experiencia es la que decide lo que viene.",
-      "cta": "Sé de los primeros"
-    },
-    "bandsMock": {
-      "title": "AWS Cloud Practitioner (CLF-C02)",
-      "label": "Ejemplo de preparación por dominio",
-      "note": "Ejemplo ilustrativo. Cada dominio pesa lo que dice la guía oficial del examen; sin porcentaje global hasta que el modelo esté calibrado con alumnos reales.",
-      "weight": "{{w}} % del examen",
-      "d1": "Conceptos de la nube",
-      "d2": "Seguridad y cumplimiento",
-      "d3": "Tecnología y servicios de la nube",
-      "d4": "Facturación, precios y soporte"
+      "cta": "Recibe las novedades"
     },
     "proof3": {
       "title": "Algoritmos publicados",
@@ -1464,6 +1442,27 @@
       "sent": "Revisa tu bandeja de entrada: te hemos enviado un enlace para confirmar la suscripción.",
       "invalid": "Escribe un correo electrónico válido.",
       "error": "No hemos podido registrar la suscripción. Inténtalo de nuevo en un momento."
+    },
+    "heroNote": "Gratis y sin tarjeta. La prueba de nivel son 20 preguntas y la haces al crear tu cuenta.",
+    "demo": {
+      "label": "Pregunta real del catálogo de AWS Cloud Practitioner (CLF-C02)",
+      "domain": "Dominio 1 · {{name}}",
+      "hint": "Elige una respuesta.",
+      "correct": "Correcto.",
+      "wrong": "No es esa. La correcta es «{{answer}}».",
+      "source": "Fuente",
+      "firstMark": "Así se ve una marca de evidencia. En la app, cada respuesta en {{domain}} suma una, y siete dan una banda.",
+      "notSaved": "Es una muestra: esta respuesta no se guarda."
+    },
+    "certs": {
+      "eyebrow": "Certificaciones",
+      "title": "Prepara el examen que necesitas.",
+      "body": "Cada ruta sigue los dominios del examen oficial. El formato es el que publica cada proveedor.",
+      "questions_one": "{{count}} pregunta",
+      "questions_other": "{{count}} preguntas",
+      "minutes": "{{n}} min",
+      "guide": "Guía oficial",
+      "marks": "Los nombres de los exámenes y las marcas pertenecen a sus titulares. Whetzy no está afiliada a ellos: prepara para el examen, no lo emite."
     }
   },
   "lesson": {
@@ -1642,10 +1641,7 @@
     "readNoteStrong": "Lee esto antes de citar estos números.",
     "readNoteText": "Las respuestas están indexadas por <1>id de concepto</1> (0–4), no por id de pregunta — la representación que de verdad usa nuestro motor en producción, pero <1>no</1> el montaje del paper. Darle al modelo las etiquetas de concepto reales elimina la dificultad dentro de cada concepto y hace la tarea estrictamente más fácil para <1>ambos</1> modelos, que es por qué los dos puntúan por encima del 0,75 / 0,62 del paper. Estos números nunca deben reportarse como si superasen a Piech et al. Lo que sí se transfiere es el margen, y el nuestro (+0,031) es mucho menor que el del paper (+0,13): un BKT bien ajustado es una base sólida sobre solo 5 conceptos. La única afirmación defendible aquí es estrecha — <1>sobre synthetic-5 a nivel de concepto, nuestro DKT supera a nuestro BKT ajustado por grid en unos 0,03 de AUC.</1> Nada más fuerte.",
     "s3Disclaimer": "La base BKT usa <1>app/services/engine/bkt.py</1> sin cambios; los parámetros se buscaron por grid solo sobre el split de train (grid grueso, no Baum-Welch completo — el modelo de producción no tiene EM). La metodología completa, los parámetros exactos ajustados y el registro del fallo de ASSISTments viven en <1>docs/ml/kt-benchmark.json</1>. Reproducible con <1>python -m app.ml.benchmark_kt</1>. Generado el 2026-09-13.",
-    "s4Title": "04 — Comparativa",
-    "s4Lead": "No ponemos notas propias a otras plataformas. La comparativa de la portada solo recoge funciones comprobadas en la web de cada una, con su fecha de comprobación ({{date}}).",
-    "s4Link": "Ver la comparativa",
-    "s5Title": "05 — Dónde vamos por detrás",
+    "s5Title": "04 — Dónde vamos por detrás",
     "behind": {
       "catalogBreadth": { "label": "Amplitud del catálogo:", "text": "{{tracks}} rutas / {{courses}} cursos. Es nuestra dimensión más débil y no afirmamos un ritmo de entrega que no podemos mostrar." },
       "videoContent": { "label": "Contenido en vídeo:", "text": "No tenemos ninguno. Usamos ejemplos de código y ejercicios resueltos en su lugar." },

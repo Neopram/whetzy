@@ -15,7 +15,6 @@ const CAPTURE_DATE = '2026-09-15';
 // nadie se entere. Si cambias uno a mano sin que el contenido lo respalde,
 // CI se pone en rojo — que es la idea.
 import { CATALOG_COURSES, CATALOG_TRACKS } from '../lib/catalog';
-import { COMPARISON_CHECKED_ON, COMPARISON_ROWS } from '../lib/comparison';
 import { BrandMark } from '../components/common/BrandMark';
 
 const ENGINE_KEYS = ['bkt', 'fsrs', 'elo', 'bandit', 'dkt', 'irt'] as const;
@@ -126,19 +125,6 @@ export function EvidenceScreen() {
           </p>
         </section>
 
-        {/* Section 4: comparativa. Aquí estaba una tabla con notas propias a nueve
-            plataformas con nombre (auditoría de pantallas, 2026-10-15): era
-            nuestro juicio, sin auditar. La única comparativa pública es la de
-            la portada, con lo comprobado en la web de cada una y su fecha. */}
-        {COMPARISON_ROWS.length > 0 && (
-          <section className={styles.section}>
-            <h2 className={styles.h2}>{t('evidence.s4Title')}</h2>
-            <p className={styles.lead}>
-              {t('evidence.s4Lead', { date: COMPARISON_CHECKED_ON })}{' '}
-              <a href="/landing#compare" className={styles.link}>{t('evidence.s4Link')}</a>
-            </p>
-          </section>
-        )}
 
         {/* Section 5: What we're not */}
         <section className={styles.section}>

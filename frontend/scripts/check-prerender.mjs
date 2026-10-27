@@ -28,6 +28,13 @@ import { resolve } from 'node:path';
 
 const LANDING = resolve(process.cwd(), 'dist', 'landing', 'index.html');
 
+// 49.3 (ADR-80 §E): el titular y la pregunta de la demo salen de la fuente de verdad (la copia
+// en español, que es lo que pre-renderiza el script, y `lib/landingDemo.ts`), no de un literal
+// aquí: cambiar el titular no puede dejar esta guarda buscando el viejo.
+const ES = JSON.parse(readFileSync(resolve(process.cwd(), 'src', 'i18n', 'es', 'common.json'), 'utf-8'));
+const DEMO_SRC = readFileSync(resolve(process.cwd(), 'src', 'lib', 'landingDemo.ts'), 'utf-8');
+const DEMO_QUESTION_ES = /question: \{\s*es: '([^']+)'/.exec(DEMO_SRC)?.[1] ?? '(no se encontró la pregunta en lib/landingDemo.ts)';
+
 /** Each check names what breaks in the product if it fails, not just what is missing. */
 const REQUIRED = [
   {
@@ -35,8 +42,12 @@ const REQUIRED = [
     why: 'the prerendered hero <h1> — without it the LCP element waits for the JS bundle, which is the whole point of 11.11',
   },
   {
-    needle: 'Aprende Python, IA y ciberseguridad',
+    needle: ES.landing.heroTitle,
     why: 'the real hero copy — a rendered-but-empty shell would pass a class-name check while painting nothing',
+  },
+  {
+    needle: DEMO_QUESTION_ES,
+    why: 'the hero demo question (49.3) — the visitor reads it before the JS loads; only the click waits for the bundle',
   },
   {
     needle: '¿Cuesta algo empezar?',
