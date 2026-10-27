@@ -291,6 +291,21 @@
 | 48.2 | **2** | Tipografía sin rediseño: tokens de interlineado y tracking, suelo de 11 px, ningún literal en `font-size`/`line-height`/`letter-spacing` | DONE — ADR-79 (`ca5ff5d2`); §7 CONFIRMADA, ronda 3 (1 REFUTADA: excepción de Monaco; 2 NO REPRODUCIBLE: `tokenPx` lanzaba): excepciones `[]`, M1-M11 en rojo, vitest 1648, visual 64/64, e2e entera 241 (+2 de Apple arreglados) | guarda `tipografia.tokens` verde con excepciones `[]` y roja con 5 mutaciones; visual 64/64 sin `-u` |
 | 48.3 | **1** | ADR de Proyectos (PROPUESTA): verificación de Python/JS, contenido curado, tutor por paso, creadores, entradas y créditos | DONE — ADR-78 (`c5b9c421`); §7 CONFIRMADA (dos citas corregidas: guarda de D1 y modos del tutor) | ADR con hechos citados `fichero:línea`; firma del dueño en la cola humana (H.64) |
 
+### 16 — CI en rojo (PRI 0 · sesión ao). Las 3 jobs fallan desde el lote F15–F22
+| ID | PRI | Tarea | Estado | Criterio de aceptación |
+|---|---|---|---|---|
+
+
+| 16.17 | **2** | 16.17 | **RESUELTA** | **RESUELTA** (2026-09-24) → §I |
+
+| 22x | ~~0~~ | **Sesiones y 2FA estaban escritos, probados y sin registrar** | **RESUELTA 2026-09-19 (sesión bj)** —… |
+| 28x | **0** | **El webhook de Paddle aceptaba firmas falsas, y esta publicado en produccion** | **CORREGIDA 2026-09-19 (sesión bj)** —… |
+| 25x | ~~0~~ | **`check_docs.py` da 12 fallos y arreglarlos por el camino corto publicaría cifras falsas** | **RESUELTA 2026-09-24** —… | |
+| 24.5x | **2** | 24.5x | **RESUELTA** | **RESUELTA** `ed680ef` (2026-09-19) → §I |
+| 17.1x | **2** | 17.1x | **RESUELTA** | **RESUELTA** `17dc7b7` (2026-09-24) → §I |
+
+> Retirada de §2 el 2026-10-27 (todas sus filas resueltas; guarda de tamaño, para que quepan 50.1 y #349).
+
 ## C. Bloques de descripción de series activas
 
 ### 11 — Superioridad medible (cerrar las brechas honestas)
