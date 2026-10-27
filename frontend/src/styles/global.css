@@ -235,6 +235,13 @@ input, textarea, select { font-family: inherit; font-size: inherit; }
     min-height: 44px;
     font-size: var(--le-fs-input);
   }
+
+  /* 50.1: los campos con clase propia (AuthScreen, Duelos, buscadores…) usan
+     estos tokens; sin esto la clase gana al selector `input` y quedan en 13–15px. */
+  :root {
+    --le-fs-field: var(--le-fs-input);
+    --le-fs-fieldsm: var(--le-fs-input);
+  }
 }
 
 @media (max-width: 768px) {
