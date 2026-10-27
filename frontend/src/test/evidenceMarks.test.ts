@@ -30,6 +30,13 @@ describe('marcas de evidencia (ADR-80)', () => {
     expect(marksFor(-4, -1)).toEqual(marksFor(0, 0));
     expect(marksFor(2.9, 1.2)).toEqual(marksFor(2, 1));
   });
+
+  it('un recuento que falta o no es número no pinta una marca llena (§7 de 49.1)', () => {
+    expect(marksFor(undefined as unknown as number, 0)).toEqual(marksFor(0, 0));
+    expect(marksFor(Number.NaN, Number.NaN)).toEqual(marksFor(0, 0));
+    expect(marksFor(4, Number.NaN)).toEqual(marksFor(4, 0));
+    expect(marksFor(Infinity, 3)).toEqual(marksFor(0, 0));
+  });
 });
 
 describe('celdas de ahora (resumen del quiz)', () => {

@@ -20,9 +20,12 @@ export interface Marks {
   missing: number;
 }
 
+/** Un recuento que no es un número (un campo que falta, NaN) cuenta como 0. */
+const count = (n: number) => (Number.isFinite(n) ? Math.max(0, Math.floor(n)) : 0);
+
 export function marksFor(attempts: number, correct: number): Marks {
-  const a = Math.max(0, Math.floor(attempts));
-  const c = Math.min(Math.max(0, Math.floor(correct)), a);
+  const a = count(attempts);
+  const c = Math.min(count(correct), a);
   const shown = Math.min(a, MIN_EVIDENCE_ANSWERS);
   const wrongShown = a <= MIN_EVIDENCE_ANSWERS ? a - c : MIN_EVIDENCE_ANSWERS - Math.round((MIN_EVIDENCE_ANSWERS * c) / a);
   const cells: MarkCell[] = Array.from({ length: MIN_EVIDENCE_ANSWERS }, (_, i) =>
