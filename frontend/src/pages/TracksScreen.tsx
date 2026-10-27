@@ -6,6 +6,7 @@ import { useAppStore } from '../stores/useAppStore';
 import { Badge } from '../components/common/Badge';
 import { ProgressBar } from '../components/common/ProgressBar';
 import { BandChip } from '../components/common/BandChip';
+import { EvidenceMarks } from '../components/common/EvidenceMarks';
 import { ProgressMap } from '../components/tracks/ProgressMap';
 import { useApi } from '../hooks/useApi';
 import { DUR, pageVariants } from '../lib/motion';
@@ -683,6 +684,8 @@ function SkillRow({
           animate={rose ? { scale: [1, 1.15, 1] } : undefined}
           transition={{ duration: DUR.response }}
         >
+          {/* ADR-80: la marca de evidencia junto a su banda. */}
+          <EvidenceMarks attempts={s.attempts} correct={s.correct_count} band={bandForSkill(s)} size="sm" />
           <BandChip band={bandForSkill(s)} />
         </motion.span>
       )}

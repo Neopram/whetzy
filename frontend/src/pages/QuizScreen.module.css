@@ -561,6 +561,9 @@
 .creditCoin { display: inline-block; vertical-align: middle; }
 
 /* Skill que cambió de banda en esta sesión: brilla una vez. */
+/* ADR-80: la marca de evidencia de la skill, a la derecha, tras las bandas. */
+.movedMarks { flex-basis: 100%; justify-content: flex-end; }
+
 .movedChanged { animation: movedGlow 900ms ease-out 1; border-radius: var(--le-radius-sm); }
 
 @keyframes movedGlow {

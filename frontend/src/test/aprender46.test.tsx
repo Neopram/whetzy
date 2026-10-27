@@ -113,6 +113,17 @@ describe('Rutas — la skill que subió (46.15 B)', () => {
     expect(up[0].closest('li')).toHaveTextContent('Skill a');
   });
 
+  it('ADR-80 (oleada 2): cada skill con respuestas lleva su marca junto a la banda', async () => {
+    const header = await openTracks();
+    fireEvent.click(header);
+    const chips = await screen.findAllByTestId('skill-band');
+    for (const chip of chips) {
+      const marks = chip.querySelector('[data-testid="evidence-marks"]');
+      expect(marks).not.toBeNull();
+      expect(marks?.getAttribute('aria-label')).toMatch(/respuestas? · \d+ aciertos?/);
+    }
+  });
+
   it('sin foto previa no late nada', async () => {
     const header = await openTracks();
     await waitFor(() => expect(localStorage.getItem('whetzy_fx_bands_tracks_u1')).not.toBeNull());

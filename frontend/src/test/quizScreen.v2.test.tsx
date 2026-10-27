@@ -90,9 +90,14 @@ describe('QuizScreen v2', () => {
     expect(await screen.findByText('Habilidades de esta sesión')).toBeInTheDocument();
     // ADR-60: antes → después en bandas, no «20% → 45%».
     const moved = await screen.findByRole('region', { name: i18n.t('quiz.skillsMoved') });
-    expect([...moved.querySelectorAll('[data-band]')].map((e) => e.getAttribute('data-band'))).toEqual(['insufficient', 'insufficient']);
+    // Las dos insignias de banda (antes y después); la marca de ADR-80 lleva su propio `data-band`.
+    expect([...moved.querySelectorAll('[data-band]:not([data-testid="evidence-marks"])')].map((e) => e.getAttribute('data-band'))).toEqual(['insufficient', 'insufficient']);
     expect(moved.textContent).not.toMatch(/%/);
     expect(screen.getByText(accuracyText('100% de precisión'))).toBeInTheDocument();
+    // ADR-80 (oleada 2): la marca de la skill tras la sesión; con un intento
+    // antes y uno después no hay respuesta nueva que animar.
+    const marks = within(moved).getByRole('img', { name: '1 respuesta · 1 acierto · 6 más y recibe banda' });
+    expect(marks.querySelectorAll('[data-new]')).toHaveLength(0);
   });
 
   it('el resumen dice los créditos ganados en la sesión, y nada si no hay', async () => {
@@ -131,6 +136,11 @@ describe('QuizScreen v2', () => {
     const moved = await screen.findByRole('region', { name: i18n.t('quiz.skillsMoved') });
     expect(moved.textContent).toMatch(/nueva →/);
     expect(moved.textContent).not.toMatch(/%/);
+    // ADR-80 (oleada 2): de 0 a 1 intento, la celda de esta sesión entra animada.
+    const marks = within(moved).getByRole('img', { name: '1 respuesta · 1 acierto · 6 más y recibe banda' });
+    const fresh = [...marks.querySelectorAll('[data-new]')];
+    expect(fresh).toHaveLength(1);
+    expect((fresh[0] as HTMLElement).dataset.cell).toBe('ok');
   });
 
   it('las letras también eligen opción (c = tercera)', async () => {
