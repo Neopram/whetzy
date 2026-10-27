@@ -81,14 +81,19 @@ test.describe('WCAG 2.2 AA — axe-core', () => {
     await registerUser(page, { username, displayName: 'A11y League' });
 
     await page.getByRole('button', { name: 'Ranking', exact: true }).click();
-    // A brand-new user has no XP this week, so the league renders its empty
-    // state (a <p>, no heading) rather than the podium — which is exactly the
-    // screen most first-time users see, and the one worth auditing.
-    await expect(
-      page.locator('[class*="loading_"], [class*="leagueName_"]').first()
-    ).toBeVisible({ timeout: 20_000 });
-
+    // Se espera a la clasificación, no al esqueleto. La espera era
+    // `[class*="loading_"]`, que casa con <Loading> (Loading.module.css): pasaba
+    // con la API aún en vuelo, `waitForAnimations` no veía nada que esperar y
+    // axe medía las filas a media entrada (opacidad 0,66-0,77: color-contrast en
+    // la Liga de 200+ miembros de la BD e2e compartida, nivel 2 de 678abd7c).
+    const entering = page.locator('[data-testid="league-podium"] > *, [data-testid="league-rows"] > *');
+    await expect(page.getByTestId('league-rows')).toBeAttached({ timeout: 20_000 });
     await waitForAnimations(page);
+    // Y lo que axe mide: que podio y filas ya han entrado del todo.
+    // `waitForAnimations` solo ve animaciones que ya existen.
+    await expect
+      .poll(() => entering.evaluateAll((els) => els.filter((e) => getComputedStyle(e).opacity !== '1').length))
+      .toBe(0);
     const results = await new AxeBuilder({ page })
       .withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa'])
       .analyze();
