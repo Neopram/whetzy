@@ -378,7 +378,8 @@ export default function LandingScreen() {
         <div className={styles.finalCtaBox}>
           <h2 className={styles.finalCtaHeading}>{t('landing.finalTitle')}</h2>
           <p className={styles.finalCtaSubheading}>{t('landing.finalBody')}</p>
-          <a className={`${btn.btn} ${btn.primary} ${btn.lg} ${styles.finalCtaBtn}`} href={ctaHref}>{t('landing.finalCta')}</a>
+          {/* §7 (49.3): el cierre lleva el botón principal; «Empieza gratis» queda solo en los planes. */}
+          <a className={`${btn.btn} ${btn.primary} ${btn.lg} ${styles.finalCtaBtn}`} href={ctaHref}>{hasSession ? t('landing.nav.dashboard') : t('landing.heroCta')}</a>
         </div>
       </section>
 

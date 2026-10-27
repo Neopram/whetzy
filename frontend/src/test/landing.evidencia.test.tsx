@@ -40,6 +40,8 @@ describe.each(['es', 'en'] as const)('landing sobre Evidencia (%s)', (lang) => {
       [...root.querySelectorAll('a, button')].filter((el) => el.textContent?.trim() === label).length;
     expect(count(container.querySelector('header')!)).toBe(0);
     container.querySelectorAll('section').forEach((s) => expect(count(s)).toBeLessThanOrEqual(1));
+    // §7 (49.3): ni siquiera dos en pantallas distintas. El cierre lleva el botón principal.
+    expect(count(container)).toBe(1);
   });
 
   it('dentro de una sección, cada botón lleva a un sitio distinto', async () => {
@@ -111,6 +113,8 @@ describe.each(['es', 'en'] as const)('landing sobre Evidencia (%s)', (lang) => {
     expect(map.querySelector('[data-selected]')).not.toBeNull();
     // Honesta: dice que es una muestra y no promete que se guarde ni que cuente al registrarse.
     expect(demo.textContent).toContain(i18n.t('landing.demo.notSaved'));
+    // §7 (49.3): «tu evidencia» sugería que esta respuesta ya es del visitante; se describe la marca.
+    expect(demo.textContent).not.toMatch(lang === 'es' ? /\btu evidencia\b/i : /\byour evidence\b/i);
   });
 
   it('al fallar: la marca es un anillo y se dice cuál era la correcta', async () => {
