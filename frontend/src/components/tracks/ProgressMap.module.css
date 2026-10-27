@@ -92,6 +92,14 @@
 
 .detailName { font-size: var(--le-fs-md); color: var(--le-text); }
 
+/* ADR-80: la marca de evidencia delante de las cifras. */
+.evidence {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--le-space-xs);
+}
+
 .evidence,
 .note {
   margin: 0;

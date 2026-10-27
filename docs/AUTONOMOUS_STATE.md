@@ -41,7 +41,7 @@
 
 | Serie | Nombre | DONE/Total | % | Abiertas |
 |---|---|---|---|---|
-| 49 | Sistema Evidencia | 1/3 | 33 % | 49.1, 49.2 |
+| 49 | Sistema Evidencia | 1/4 | 25 % | 49.1, 49.2, 49.4 |
 | 48 | Hoy, tipografía y proyectos | 3/3 | 100 % | — |
 | 43 | Flujo del alumno listo para pruebas | 7/8 | 88 % | 43.6 |
 | 42 | Ultracode: código tras la sincronización | 7/13 | 54 % | 42.1, 42.3, 42.7, 42.8, 42.10, 42.13 |
@@ -588,12 +588,13 @@ uno. Sin H.11 y H.SEED, nada de esta serie existe para un usuario.
 
 ### 49. Sistema Evidencia (prototipos del 2026-10-26; ADR-80 PROPUESTA)
 
-> **Estado:** `ABIERTA` (0/3). **PRI:** 1. Un PR por fila (ADR-45). Firma de A/B/C y preguntas abiertas: H.65.
+> **Estado:** `ABIERTA` (1/4). **PRI:** 1. Un PR por fila (ADR-45). Firma de A/B/C y preguntas abiertas: H.65.
 
 | ID | PRI | Tarea | Estado | Criterio de aceptación |
 |---|---|---|---|---|
-| 49.1 | **1** | Oleada 1: `EvidenceMarks` y `ExamMap`; Hoy con pila, recompensa, llama y «Después»; Preparación con mapa, anillo y marcas; UiKit | DOING — vitest 1669, M1-M3 en rojo, visual 64/64, e2e dirigidos verdes tras arreglar el contraste del mapa | suite entera verde; visual de Hoy regenerada y 64/64 sin `-u`; e2e de Hoy en verde |
-| 49.2 | **2** | Oleada 2: recibo del quiz con marcas, Rutas y Yo con marcas, catálogo por áreas y nivel por ruta (C) | TODO | — |
+| 49.1 | **1** | Oleada 1: marcas y mapa; Hoy, Preparación, UiKit | DOING — fusionada (#342, `9f5f397c`): vitest 1669, visual 64/64, e2e 243, `check-deployed` PASS; falta §7 | verificador §7 |
+| 49.2 | **2** | Oleada 2a: marcas en el resumen del quiz (celdas de la sesión) y en Rutas (detalle y fila) | DOING — vitest 1671, M1-M3 en rojo, visual 64/64, e2e 81/81 | §7 y fusión |
+| 49.4 | **2** | Oleada 2b: catálogo por áreas y `level` por ruta (C); Yo con racha por días (falta endpoint) | TODO | firma de C (H.65) |
 | 49.3 | **2** | Oleada 3: landing sobre Evidencia y sin comparativa; la lleva la sesión `eager-turing` (dueño, 2026-10-26), tras #342 | DONE — `bbf1255b`; §7 CONFIRMADA (corregidos dos «Empieza gratis» y «tu evidencia») | hero prerenderizado; i18n; baselines |
 
 ## 3. Cola HUMAN-BLOCKED

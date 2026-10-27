@@ -9,15 +9,27 @@ Versioning: [Semantic Versioning](https://semver.org/)
 
 **ES**
 
-- La portada te deja responder una pregunta real de AWS Cloud Practitioner sin crear cuenta, con su explicación y su fuente, y te enseña cómo empieza tu evidencia en el mapa del examen.
+- La portada te deja responder una pregunta real de AWS Cloud Practitioner sin crear cuenta, con su explicación y su fuente, y te enseña cómo se ve la primera marca de evidencia en el mapa del examen. Es una muestra: no se guarda.
 - Ves qué certificaciones preparamos, con su código y el formato del examen.
 - Ya no comparamos Whetzy con otras plataformas en la portada.
 
 **EN**
 
-- The home page lets you answer a real AWS Cloud Practitioner question without an account, with its explanation and source, and shows how your evidence starts on the exam map.
+- The home page lets you answer a real AWS Cloud Practitioner question without an account, with its explanation and source, and shows what the first evidence mark looks like on the exam map. It is a sample: it isn't saved.
 - You can see which certifications we prepare, with their code and exam format.
 - The home page no longer compares Whetzy with other platforms.
+
+## [Unreleased] — 2026-10-26 (marcas de evidencia en el resumen y en Rutas; ADR-80, oleada 2a)
+
+**ES**
+
+- Al terminar una sesión, cada habilidad practicada enseña su marca de evidencia y las celdas que acabas de ganar entran animadas.
+- En Rutas, el detalle de cada habilidad y la lista del currículo llevan la misma marca junto a su estado.
+
+**EN**
+
+- When a session ends, every skill you practised shows its evidence mark, and the cells you just earned animate in.
+- In Paths, each skill's detail and the curriculum list carry the same mark next to its state.
 
 ## [Unreleased] — 2026-10-26 (marcas de evidencia en Hoy y Preparación; ADR-80, oleada 1)
 

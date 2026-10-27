@@ -3138,13 +3138,28 @@ Rama `claude/youthful-allen-i8k7zb-auditoria-tracks`, desde `origin/master` (no 
   comprueba que «certificación oficial Whetzy» sigue en rojo (mutación vista en rojo y restaurada). Los textos legales no
   se tocan (ADR-55). El e2e del nivel 2 se cortó por el `timeout` de 3.500 s (102 pasados hasta ahí, ningún fallo).
 
-## 2026-10-26 (noche, 4) — Landing sobre Evidencia (49.3, ADR-80 §E)
+## 2026-10-26 (noche, 5) — Sistema Evidencia, oleada 2a (49.2)
+
+- #342 fusionado por el dueño (`9f5f397c`); `check-deployed.mjs` PASS sirviendo `9f5f397c`. 49.1 queda DOING hasta el
+  verificador §7 (corregido: la marqué DONE antes de tiempo y la devolví).
+- Resumen del quiz: cada skill de «Habilidades de esta sesión» lleva su marca; las celdas nuevas son la diferencia de
+  intentos entre el «antes» y el «después» que la pantalla ya leía de `/progress/skills`. Rutas: marca en el detalle de
+  skill del camino y en la fila de «Currículo», junto a la banda.
+- Corrección de ADR-80 §F: `EvidenceScreen` es la página del motor, no una lista de skills; y el calendario de racha de
+  Yo necesita un endpoint de actividad por día que no existe. Catálogo (C) y Yo pasan a 49.4.
+- Guardas: tests nuevos en `progressMap.skills` y `aprender46`; `quizScreen.v2` ampliado (su selector de bandas ya no
+  cuenta la marca). Mutaciones M1 (sin celdas nuevas), M2 (fila sin marca) y M3 (aciertos como fallos) en rojo y
+  restauradas con `cp`. Vitest 1671/1671; `tsc` y `oxlint` a 0; visual: cambian las 8 de `quiz-resumen`, 64/64 sin `-u`.
+- E2E de quiz, resumen, reacción, progreso, ruta activa, aprender, axe, toques, scroll y lección: 81/81. Antes, una
+  pasada con Postgres caído (21 rojos, `ConnectionRefusedError`) y otra con el log pisado por la primera: no cuentan.
+
+## 2026-10-26 (noche, 6) — Landing sobre Evidencia (49.3, ADR-80 §E)
 
 - #341 (ADR-79) y #342 (ADR-80) fusionados por el dueño; la landing entera pasa a esta sesión (fila 49.3).
 - Hero «Prepárate para tu certificación. Sabrás cuándo estás listo.» con «Crea tu cuenta y haz la prueba de
   nivel» (la prueba pide cuenta, `placement.py:28`, y la ofrece el onboarding). Un «Empieza gratis» como mucho
   por sección y ninguno en la barra; la franja beta lleva al boletín.
-- Demo con la pregunta real `q080102004`. Se descartó `q080102002`: le faltan tildes y una opción trae relleno.
+- Demo con la pregunta real `q080102004`. Se descartó `q080101002`: le faltan tildes y una opción trae relleno.
   Al responder pinta la primera marca (`EvidenceMarks`) y el mapa (`ExamMap`), y dice que no se guarda.
 - Bloque por dominio con `ExamMap` y pesos de `tracks.json` (`lib/certCatalog.ts`), comprobados contra el PDF
   oficial de AWS (24/30/34/12). Franja con las 10 certificaciones vigentes y su formato con fuente.

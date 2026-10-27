@@ -16,6 +16,7 @@ import { CountUp } from '../components/quiz/CountUp';
 import { GameIcon } from '../components/common/AppIcon';
 import { listItemVariants, listVariants } from '../lib/motion';
 import { BandChip } from '../components/common/BandChip';
+import { EvidenceMarks } from '../components/common/EvidenceMarks';
 import { correctVariants, wrongVariants, XP_FLIGHT } from '../lib/motion';
 import type { Variants } from 'framer-motion';
 import { bandForSkill } from '../lib/evidenceBand';
@@ -1193,6 +1194,17 @@ function SessionSummary({
                     {' → '}
                     <BandChip band={bandForSkill(s)} />
                   </span>
+                  {/* ADR-80 (oleada 2): la marca después de la sesión; las celdas
+                      que entran animadas son las respuestas de esta sesión (la
+                      diferencia de intentos entre el «antes» y el «después»). */}
+                  <EvidenceMarks
+                    attempts={s.attempts}
+                    correct={s.correct_count}
+                    band={bandForSkill(s)}
+                    size="sm"
+                    fresh={Math.max(0, s.attempts - (prev?.attempts ?? 0))}
+                    className={styles.movedMarks}
+                  />
                 </motion.li>
               );
             })}
