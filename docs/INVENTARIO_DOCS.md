@@ -23,11 +23,11 @@ lo exige: el resumen cuadra con las filas y todo `.md` vivo tiene la suya. Antes
 | Clase | Ficheros |
 |---|---|
 | normativo-vivo | 25 |
-| referencia-viva | 68 |
+| referencia-viva | 69 |
 | histórico | 82 |
 | legal | 39 |
 | obsoleto | 6 |
-| **Total** | **220** |
+| **Total** | **221** |
 
 ## Raíz del repo y otras carpetas
 
@@ -205,6 +205,7 @@ lo exige: el resumen cuadra con las filas y todo `.md` vivo tiene la suya. Antes
 | `docs/ml/beta_binomial_calibration_14_8.md` | referencia-viva | 14.8: validación por simulación (recuperación de parámetros + curva de calibración + Brier score) del predictor beta-binomial de aprobado, con datos simulados mientras H.10 bloquea los reales | se queda | 2026-10-02 |
 | `docs/ml/irt_calibration_14_10.md` | referencia-viva | 14.10: calibración JMLE de dificultad/discriminación de ítems IRT validada por simulación (recuperación de parámetros), el bug de `OverflowError` en `fisher_information` que encontró, y por qué `update_ability` no sirve para recalcular una historia completa | se queda | 2026-10-02 |
 | `docs/ml/ab_bkt_vs_dkt_32_2.md` | referencia-viva | 32.2: diseño del experimento A/B BKT vs DKT (framework 24.14, regla de adopción literal del ledger) y análisis de potencia (D7 y AUC, fórmula cerrada cruzada con Monte Carlo) — preparado, sin activar, bloqueado por H.10 | se queda | 2026-10-02 |
+| `docs/ml/engine_sim_51_3.md` | referencia-viva | 51.2–51.3: el motor entero (Elo, BKT, FSRS, banda y prueba de nivel de producción) frente a alumnos simulados; cifras con 5 semillas, la puerta lenta y los hallazgos para 51.4 | se queda | 2026-10-28 |
 | `docs/ml/domain_report_14_9.md` | referencia-viva | 14.9: la aritmética del informe de dominio verificable (N de M skills, respuestas/semanas, % a la primera) lista y probada; por qué la URL pública en sí (token + migración + endpoint) queda fuera de mi terreno, con un NECESITO a S1 | se queda | 2026-10-02 |
 | `docs/ui-snapshots/34.1/README.md` | histórico | capturas aprobadas de la serie 34.1, fechadas | se queda; no se reescribe | 2026-09-28 |
 | `docs/ui-snapshots/design-v2/README.md` | histórico | capturas del diseño v2, fechadas | se queda; no se reescribe | 2026-10-01 |
