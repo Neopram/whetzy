@@ -97,6 +97,26 @@ describe('52.1: superficies s0–s3', () => {
     })
   })
 
+  // 52.2b: IconTile pinta el glifo del color del campo sobre ese mismo color
+  // mezclado con s2. Cuanto más tinte, menos contraste: el % sale del CSS.
+  it('el glifo de cada campo da 3:1 sobre su baldosa de IconTile, en los dos temas', () => {
+    const css = readFileSync(join(SRC, 'components/common/IconTile.module.css'), 'utf8')
+    const m = css.match(/color-mix\(in srgb, var\(--c\) (\d+)%, var\(--le-s2\)\)/)
+    expect(m, 'IconTile ya no mezcla --c con s2').not.toBeNull()
+    const p = Number(m![1]) / 100
+    const mezcla = (a: string, b: string) => {
+      const [x, y] = [parseInt(a.slice(1), 16), parseInt(b.slice(1), 16)]
+      const c = [16, 8, 0].map((s) => Math.round(((x >> s) & 255) * p + ((y >> s) & 255) * (1 - p)))
+      return '#' + c.map((v) => v.toString(16).padStart(2, '0')).join('')
+    }
+    for (const [tema, t] of TEMAS) {
+      for (const { id } of TRACK_GROUPS) {
+        const glifo = hex(t, `--le-field-${id}`)
+        expect(ratio(glifo, mezcla(glifo, hex(t, '--le-s2'))), `${tema} ${id}`).toBeGreaterThanOrEqual(3)
+      }
+    }
+  })
+
   it('el texto de marca se lee sobre s3 en oscuro, y en claro NO: por eso no va ahí', () => {
     expect(ratio(hex(OSCURO, '--le-brand-text'), hex(OSCURO, '--le-s3'))).toBeGreaterThanOrEqual(4.5)
     expect(ratio(hex(CLARO, '--le-brand-text'), hex(CLARO, '--le-s3'))).toBeLessThan(4.5)

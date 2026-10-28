@@ -1,12 +1,16 @@
 import { useState } from 'react';
-import { GameIcon } from '../components/common/AppIcon';
+import { GameIcon, TrackIcon } from '../components/common/AppIcon';
 import { Badge } from '../components/common/Badge';
 import { BandBar } from '../components/common/BandBar';
 import { EvidenceMarks } from '../components/common/EvidenceMarks';
 import { ExamMap } from '../components/readiness/ExamMap';
 import { Button } from '../components/common/Button';
 import { Card } from '../components/common/Card';
+import { fieldColorVar } from '../lib/trackGroups';
+import { Avatar } from '../components/common/Avatar';
 import { FocusCard } from '../components/common/FocusCard';
+import { IconTile } from '../components/common/IconTile';
+import { StatTile } from '../components/common/StatTile';
 import { QuestionCard } from '../components/common/QuestionCard';
 import { SectionHeader } from '../components/common/SectionHeader';
 import { Surface } from '../components/common/Surface';
@@ -121,6 +125,27 @@ export function UiKitScreen() {
         </div>
         <FocusCard aria-label="Pieza de foco"><p>FocusCard: la única pieza de foco de una pantalla.</p></FocusCard>
         <FocusCard tone="success"><p>FocusCard success: solo para un veredicto o un acierto.</p></FocusCard>
+      </Section>
+
+      {/* 52.2b (ADR-82): icono con el color de su campo, dato y avatar. */}
+      <Section title="IconTile / StatTile / Avatar">
+        <div className={styles.row}>
+          {['track01', 'track06', 'track08', 'track13', 'track04'].map((id) => (
+            <IconTile key={id} color={fieldColorVar(id)}><TrackIcon trackId={id} size={26} /></IconTile>
+          ))}
+          <IconTile color={fieldColorVar('track01')} size="sm">{'{ }'}</IconTile>
+          <IconTile size="lg"><GameIcon name="trofeo" size={32} /></IconTile>
+        </div>
+        <div className={styles.row}>
+          <StatTile value="12.037" label="preguntas" />
+          <StatTile value="14 de 20" label="aciertos en Seguridad" sub="esta semana" icon={<GameIcon name="diana" size={20} />} />
+        </div>
+        <div className={styles.row}>
+          <Avatar name="Ana García" />
+          <Avatar name="Ana" emoji="🦊" highlight />
+          <Avatar name="Bo" size="sm" />
+          <Avatar name="Ana García" emoji="🦊" size="lg" />
+        </div>
       </Section>
 
       {/* 52.2a (ADR-82, patrón A): una pregunta por pantalla con baldosas. */}
