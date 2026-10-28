@@ -61,8 +61,9 @@ intervalo.
    adivinadores, entre −0,28 y 0,63. Lo rompen sobre todo las respuestas que no
    dependen de la pregunta (adivinar) y, en menor medida, el aprendizaje rápido.
    Que la pregunta solo aprenda de usuarios con ≥ 10 respuestas lo empeora
-   (ρ −0,20 a 0,10). Subir la K está sin medir: el primer intento cambió el
-   atributo de clase y `EloEntity` (dataclass) no lo lee, así que no se aplicó.
+   (ρ −0,20 a 0,10). Subir la K estable de 12 a 24 apenas cambia nada
+   (ρ 0,06–0,17); a 40, algo (0,24–0,33), sin tocar las demás cifras. La K sola
+   no lo arregla.
 2. **BKT está descalibrado** (ECE ≈ 0,11): lo que cree que va a pasar se aleja
    once puntos de lo que pasa. Es el salto 0,23 → 0,97 de ADR-60 visto en cifras.
 3. **El adivinador roza «Fuerte» por suerte**: en algunas semillas, una
