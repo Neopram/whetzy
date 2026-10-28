@@ -56,6 +56,13 @@ intervalo.
    (ρ −0,77): las difíciles solo se sirven a quien ya sabe. En producción la
    prueba de nivel saca la dificultad de ese Elo, así que su error real será
    mayor que el RMSE de arriba, medido con dificultades ya conocidas [Likely].
+   Diagnóstico (3 semillas): con alumnos que no aprenden, el mismo Elo ordena
+   bien las preguntas (ρ 0,91–0,97); sin el adivinador, 0,40–0,56; solo con
+   adivinadores, entre −0,28 y 0,63. Lo rompen sobre todo las respuestas que no
+   dependen de la pregunta (adivinar) y, en menor medida, el aprendizaje rápido.
+   Subir la K del Elo no sirve si no se hace por instancia (`EloEntity` copia sus
+   valores por defecto al crearse); que la pregunta solo aprenda de usuarios con
+   ≥ 10 respuestas lo empeora (ρ −0,20 a 0,10).
 2. **BKT está descalibrado** (ECE ≈ 0,11): lo que cree que va a pasar se aleja
    once puntos de lo que pasa. Es el salto 0,23 → 0,97 de ADR-60 visto en cifras.
 3. **El adivinador roza «Fuerte» por suerte**: en algunas semillas, una
