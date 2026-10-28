@@ -32,23 +32,36 @@
 .mktSearch {
   flex: 1 1 220px;
   min-width: 0;
-  padding: 10px 14px;
-  border: 1px solid var(--le-border);
-  border-radius: 10px;
-  background: var(--le-surface);
+  min-height: 48px;
+  padding: 10px 16px;
+  border: 1px solid transparent;
+  border-radius: var(--le-radius-md);
+  background: var(--le-s1);
+  box-shadow: var(--le-shadow-inset);
   color: var(--le-text);
   font: inherit;
   font-size: var(--le-fs-fieldsm);
 }
 
-.mktTabs { display: flex; gap: 4px; }
+/* 52.3.8: pestañas como control segmentado en tono 1; la activa, en tono 3. */
+.mktTabs {
+  display: flex;
+  flex: 1 1 320px;
+  gap: 4px;
+  padding: 4px;
+  border-radius: var(--le-radius-md);
+  background: var(--le-s1);
+  box-shadow: var(--le-shadow-inset);
+}
 
 .mktTab {
+  flex: 1;
+  min-height: 40px;
   padding: 8px 14px;
-  border: 1px solid var(--le-border);
-  border-radius: 999px;
-  background: var(--le-surface);
-  color: var(--le-text-muted);
+  border: 1px solid transparent;
+  border-radius: var(--le-radius-sm);
+  background: transparent;
+  color: var(--le-text-secondary);
   font: inherit;
   font-size: var(--le-fs-sm);
   font-weight: var(--le-fw-bold);
@@ -56,9 +69,8 @@
 }
 
 .mktTab.isActive {
-  background: var(--le-brand);
-  border-color: var(--le-brand);
-  color: var(--le-text-inverse);
+  background: var(--le-s3);
+  color: var(--le-text);
 }
 
 .mktGrid {
@@ -75,32 +87,48 @@
   flex-direction: column;
   gap: 8px;
   padding: 16px;
-  border: 1px solid var(--le-border);
-  /* El color del track entra por variable desde el componente: es un dato del
-     catálogo, no una decisión de esta hoja. */
-  border-top: 3px solid var(--mkt-accent, var(--le-brand));
+  /* 52.3.8 (ADR-82): tono 1 sin borde ni franja de color; el relieve de 47.7 se
+     queda solo en el botón principal (ADR-82 #5) y el color, en la baldosa. */
   border-radius: var(--le-radius-card);
-  background: var(--le-surface);
-  /* 47.7 (ADR-72): el canto en relieve de las tarjetas; quieta, no se pulsa entera. */
-  box-shadow: 0 var(--le-depth) 0 var(--le-border);
+  background: var(--le-s1);
+  box-shadow: var(--le-shadow-inset);
+}
+
+/* La única pieza de foco: el curso que ya empezaste. */
+.mktFocus {
+  background: var(--le-gradient-focus);
+  box-shadow: var(--le-shadow-inset), var(--le-glow-brand);
 }
 
 .mktCardTop {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 8px;
+  gap: var(--le-space-sm);
 }
 
-.mktIcon { font-size: var(--le-fs-xl); line-height: var(--le-lh-none); }
+.mktHeading {
+  display: grid;
+  gap: 2px;
+  flex: 1;
+  min-width: 0;
+}
+
+.mktField {
+  font-family: var(--le-font-mono);
+  font-size: var(--le-fs-xs);
+  font-weight: var(--le-fw-bold);
+  letter-spacing: var(--le-ls-caps);
+  text-transform: uppercase;
+  color: var(--le-text-secondary);
+}
 
 .mktBadge {
   font-size: var(--le-fs-xs);
   font-weight: var(--le-fw-bold);
   padding: 2px 8px;
   border-radius: 999px;
-  background: var(--le-surface-2, var(--le-border));
-  color: var(--le-text-muted);
+  background: var(--le-s3);
+  color: var(--le-text-secondary);
 }
 
 .mktCardTitle {
@@ -121,14 +149,14 @@
   flex: 1;
   height: 6px;
   border-radius: 999px;
-  background: var(--le-border);
+  background: var(--le-s2);
   overflow: hidden;
 }
 
 .mktProgressFill {
   height: 100%;
   border-radius: 999px;
-  background: var(--mkt-accent, var(--le-brand));
+  background: var(--le-brand);
   transition: width 420ms cubic-bezier(0.4, 0, 0.2, 1);
 }
 

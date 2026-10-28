@@ -14,8 +14,13 @@ const rule = (src: string, sel: string) =>
   src.match(new RegExp(`\\n${sel.replace('.', '\\.')} \\{\\n([\\s\\S]*?)\\n\\}`))?.[1] ?? '';
 
 describe('relieve en el resto (47.7)', () => {
-  it('Marketplace: la tarjeta lleva canto con --le-depth', () => {
-    expect(rule(css('pages/MarketplaceScreen.module.css'), '.mktCard')).toMatch(/box-shadow: 0 var\(--le-depth\) 0 /);
+  // 52.3.8 (ADR-82 #5, dueño 2026-10-28): el relieve se queda en los botones
+  // primarios y los nodos de ruta. La tarjeta del catálogo pasa a tono 1 sin
+  // canto; el único relieve de la pantalla es el «Continuar» de la pieza de foco.
+  it('Marketplace: la tarjeta ya no lleva canto (ADR-82 #5)', () => {
+    const card = rule(css('pages/MarketplaceScreen.module.css'), '.mktCard');
+    expect(card).toMatch(/background: var\(--le-s1\)/);
+    expect(card).not.toMatch(/--le-depth/);
   });
 
   it('Auth: la pestaña activa lleva canto y ningún transform', () => {
