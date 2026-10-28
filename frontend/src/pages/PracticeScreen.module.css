@@ -27,19 +27,28 @@
 /* 47.5: cada modo, una tarjeta en relieve que se hunde al pulsarla. */
 .mode {
   composes: pressable from '../components/common/Pressable.module.css';
+  --pressable-edge: var(--le-s3);
   width: 100%;
   min-height: 88px;
   display: flex;
   align-items: center;
   gap: var(--le-space-md);
   padding: var(--le-space-md);
-  border: 1px solid var(--le-border);
+  /* 52.3.5: s1 sin borde a la vista; el borde transparente lo usa el hover. */
+  border: 1px solid transparent;
   border-radius: var(--le-radius-card);
-  background: var(--le-surface);
+  background: var(--le-s1);
   color: var(--le-text);
   font: inherit;
   text-align: left;
   cursor: pointer;
+}
+
+/* La práctica adaptativa, la pieza de foco: degradado, canto de marca y resplandor. */
+.mode[data-mode='adaptive'] {
+  --pressable-edge: var(--le-brand-deep);
+  background: var(--le-gradient-focus);
+  box-shadow: 0 var(--le-depth) 0 var(--pressable-edge), var(--le-glow-brand);
 }
 
 .mode:hover:not(:disabled) { border-color: var(--le-brand); }
@@ -47,7 +56,7 @@
 .mode:disabled {
   cursor: default;
   box-shadow: none;
-  background: var(--le-surface-2);
+  background: var(--le-s2);
 }
 
 .icon {
@@ -57,7 +66,8 @@
   width: 56px;
   height: 56px;
   border-radius: var(--le-radius-lg);
-  background: var(--le-surface-2);
+  background: var(--le-s2);
+  box-shadow: var(--le-shadow-inset);
 }
 
 .text { flex: 1; display: grid; gap: 2px; min-width: 0; }
