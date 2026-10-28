@@ -17,12 +17,12 @@ const BASE = [
   // 47.1 (ADR-72): las piezas del lenguaje «estilo Duo».
   'BandBar', 'SkillNode',
   // 52.2a (ADR-82): las superficies de la dirección 52.0.
-  'Surface', 'FocusCard', 'SectionHeader',
+  'Surface', 'FocusCard', 'SectionHeader', 'QuestionCard',
 ];
 
 afterEach(cleanup);
 
-describe('/_ui enseña los 19 componentes base', () => {
+describe('/_ui enseña los 20 componentes base', () => {
   it('cada uno aparece en el JSX de la página', () => {
     const src = readFileSync(join(__dirname, '../pages/UiKitScreen.tsx'), 'utf8');
     for (const name of BASE) expect(src, name).toMatch(new RegExp(`<${name}\\b`));

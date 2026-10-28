@@ -7,6 +7,7 @@ import { ExamMap } from '../components/readiness/ExamMap';
 import { Button } from '../components/common/Button';
 import { Card } from '../components/common/Card';
 import { FocusCard } from '../components/common/FocusCard';
+import { QuestionCard } from '../components/common/QuestionCard';
 import { SectionHeader } from '../components/common/SectionHeader';
 import { Surface } from '../components/common/Surface';
 import { EmptyState } from '../components/common/EmptyState';
@@ -57,6 +58,7 @@ export function UiKitScreen() {
   const [sheetOpen, setSheetOpen] = useState(false);
   const [tab, setTab] = useState<'a' | 'b' | 'c'>('a');
   const [node, setNode] = useState<'a' | 'b' | 'c' | null>(null);
+  const [goal, setGoal] = useState<string | undefined>(undefined);
 
   return (
     <div className={styles.page}>
@@ -119,6 +121,26 @@ export function UiKitScreen() {
         </div>
         <FocusCard aria-label="Pieza de foco"><p>FocusCard: la única pieza de foco de una pantalla.</p></FocusCard>
         <FocusCard tone="success"><p>FocusCard success: solo para un veredicto o un acierto.</p></FocusCard>
+      </Section>
+
+      {/* 52.2a (ADR-82, patrón A): una pregunta por pantalla con baldosas. */}
+      <Section title="QuestionCard">
+        <QuestionCard
+          index={0}
+          total={goal === 'both' ? 5 : 4}
+          grownAt={goal === 'both' ? 1 : undefined}
+          counter={`Paso 1 de ${goal === 'both' ? 5 : 4}`}
+          title="¿Qué quieres conseguir?"
+          options={[
+            { value: 'learn', label: 'Aprender', icon: '📘' },
+            { value: 'certify', label: 'Certificarme', icon: '🎓' },
+            { value: 'both', label: 'Las dos cosas', sub: 'Añade el paso de certificación', icon: '✨' },
+          ]}
+          value={goal}
+          onSelect={setGoal}
+          hint="Elige con 1–3 · ← vuelve"
+          footer={<EvidenceMarks attempts={0} correct={0} practice={0} />}
+        />
       </Section>
 
       <Section title="Modal / Sheet">
