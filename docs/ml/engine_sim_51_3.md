@@ -64,6 +64,15 @@ intervalo.
    (ρ −0,20 a 0,10). Subir la K estable de 12 a 24 apenas cambia nada
    (ρ 0,06–0,17); a 40, algo (0,24–0,33), sin tocar las demás cifras. La K sola
    no lo arregla.
+   **Filtro de adivinación medido (51.4, 2026-10-28; decisión del dueño):** que
+   una respuesta en menos de una fracción del tiempo esperado no mueva el Elo de
+   la pregunta. Media de ρ en 5 semillas: sin filtro 0,18; con 0,2 (3 s) 0,21;
+   con 0,3 0,20; con 0,5 0,59. Solo funciona con un corte de 0,5, que también
+   deja fuera la mayoría de las respuestas rápidas y correctas del experto, y su
+   efecto depende del tiempo que mi simulador le pone al adivinador (25 % del
+   esperado), que es un supuesto. **No se aplica**: el corte se elige con la
+   distribución real de `response_time_ms` de producción, que está en la base de
+   datos y no he podido leer (el conector de Railway pide autorización).
 2. **BKT está descalibrado** (ECE ≈ 0,11): lo que cree que va a pasar se aleja
    once puntos de lo que pasa. Es el salto 0,23 → 0,97 de ADR-60 visto en cifras.
 3. **El adivinador roza «Fuerte» por suerte**: en algunas semillas, una
