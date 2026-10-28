@@ -63,6 +63,15 @@ describe('52.1: el color va por campo, no por ruta', () => {
     expect(hallados).toEqual([])
   })
 
+  // 52.3.2: el catálogo pintaba un punto con `tr.color` (el hex de tracks.json):
+  // un color por ruta que la guarda de arriba no veía por venir de la API.
+  it('ningún estilo toma el color de una ruta de la API (`.color`)', () => {
+    const delApi = /(background|color|borderColor|fill|stroke)\s*:\s*[\w.?]*\.color\b/g
+    const hallados = FICHEROS.filter((f) => f.rel.endsWith('.tsx'))
+      .flatMap((f) => [...f.texto.matchAll(delApi)].map((m) => `${f.rel}: ${m[0]}`))
+    expect(hallados).toEqual([])
+  })
+
   it('fieldColorVar da el color del campo de cada ruta, y el de marca si no tiene', () => {
     for (const { id, tracks } of TRACK_GROUPS) {
       for (const t of tracks) expect(fieldColorVar(t)).toBe(`var(--le-field-${id})`)
