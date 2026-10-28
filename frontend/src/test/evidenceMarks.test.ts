@@ -83,3 +83,17 @@ describe('celdas de ahora (resumen del quiz)', () => {
     expect(at(freshCells(2, 1, { attempts: 5, correct: 4 }))).toEqual([]);
   });
 });
+
+describe('lo que falta para la banda cuenta solo la práctica (51.1)', () => {
+  it('nueve respuestas de duelo sin práctica: siete celdas llenas y aún faltan siete', () => {
+    const m = marksFor(9, 9, 0);
+    expect(m.cells.every((c) => c === 'ok')).toBe(true);
+    expect(m.missing).toBe(7);
+  });
+
+  it('con siete de práctica ya no falta nada; sin el dato, cuenta todas como antes', () => {
+    expect(marksFor(9, 9, 7).missing).toBe(0);
+    expect(marksFor(9, 9, 3).missing).toBe(4);
+    expect(marksFor(5, 3)).toEqual(marksFor(5, 3, 5));
+  });
+});

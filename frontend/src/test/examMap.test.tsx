@@ -95,3 +95,10 @@ describe('EvidenceMarks', () => {
     expect(screen.getByTestId('evidence-marks').querySelectorAll('[data-new]')).toHaveLength(0);
   });
 });
+
+describe('EvidenceMarks con práctica (51.1)', () => {
+  it('el lector oye lo que falta de práctica, no de respuestas', () => {
+    render(<EvidenceMarks attempts={9} correct={9} practice={3} />);
+    expect(screen.getByRole('img', { name: '9 respuestas · 9 aciertos · 4 más y recibe banda' })).toBeInTheDocument();
+  });
+});

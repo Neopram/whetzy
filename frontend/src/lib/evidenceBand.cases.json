@@ -1,0 +1,16 @@
+{
+  "_doc": "51.1 (ADR-60, ADR-63; dueño 2026-10-28: solo cuenta la práctica). Casos de la banda de una skill que leen a la vez backend/tests/unit/test_evidence_band.py y frontend/src/test/evidenceBand.paridad.test.ts: la regla vive en app/core/mastery.py y la app la repite solo si el servidor no la manda.",
+  "cases": [
+    { "why": "sin respuestas", "p_known": 0.1, "practice_attempts": 0, "attempts": 0, "correct_count": 0, "band": "insufficient" },
+    { "why": "6 de práctica, aunque todo bien", "p_known": 0.99, "practice_attempts": 6, "attempts": 6, "correct_count": 6, "band": "insufficient" },
+    { "why": "7 de práctica, todo bien", "p_known": 0.99, "practice_attempts": 7, "attempts": 7, "correct_count": 7, "band": "strong" },
+    { "why": "9 de duelo y ninguna de práctica: los duelos no dan banda", "p_known": 0.99, "practice_attempts": 0, "attempts": 9, "correct_count": 9, "band": "insufficient" },
+    { "why": "3 de práctica y 9 de duelo", "p_known": 0.99, "practice_attempts": 3, "attempts": 12, "correct_count": 12, "band": "insufficient" },
+    { "why": "BKT alto con 4 aciertos de 10 (el salto que documenta evidenceBand.ts)", "p_known": 0.97, "practice_attempts": 10, "attempts": 10, "correct_count": 4, "band": "developing" },
+    { "why": "acierto justo en 0,7", "p_known": 0.97, "practice_attempts": 10, "attempts": 10, "correct_count": 7, "band": "strong" },
+    { "why": "acierto por debajo de 0,7", "p_known": 0.97, "practice_attempts": 10, "attempts": 10, "correct_count": 6, "band": "developing" },
+    { "why": "p_known justo en el umbral", "p_known": 0.95, "practice_attempts": 8, "attempts": 8, "correct_count": 6, "band": "strong" },
+    { "why": "p_known por debajo del umbral", "p_known": 0.94, "practice_attempts": 7, "attempts": 7, "correct_count": 7, "band": "developing" },
+    { "why": "práctica suficiente y algún duelo fallado: el acierto cuenta todas las respuestas", "p_known": 0.96, "practice_attempts": 7, "attempts": 12, "correct_count": 8, "band": "developing" }
+  ]
+}

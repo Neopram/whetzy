@@ -17,6 +17,7 @@ export function EvidenceMarks({
   band,
   size = 'md',
   since,
+  practice,
   className = '',
 }: {
   attempts: number;
@@ -26,10 +27,12 @@ export function EvidenceMarks({
   size?: 'sm' | 'md' | 'lg';
   /** La evidencia de antes (resumen del quiz): lo que hay de más, entra animado. */
   since?: { attempts: number; correct: number };
+  /** 51.1: las de práctica, si llegan; solo ellas acercan la banda. */
+  practice?: number;
   className?: string;
 }) {
   const { t } = useTranslation();
-  const m = marksFor(attempts, correct);
+  const m = marksFor(attempts, correct, practice);
   const fresh = since ? freshCells(attempts, correct, since) : [];
   const extraNew = since ? freshExtra(attempts, since) : false;
   const label = m.missing > 0
