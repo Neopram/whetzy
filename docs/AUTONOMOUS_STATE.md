@@ -41,6 +41,7 @@
 
 | Serie | Nombre | DONE/Total | % | Abiertas |
 |---|---|---|---|---|
+| 52 | La interfaz al nivel gráfico de las referencias | 0/8 | 0 % | 52.0, 52.1, 52.2, 52.3, 52.4, 52.5 +2 |
 | 51 | El motor medido y mejorado, solo con código | 0/7 | 0 % | 51.1, 51.2, 51.3, 51.4, 51.5, 51.6 +1 |
 | 50 | Decisiones del dueño del 2026-10-27 | 1/6 | 17 % | 50.2, 50.3, 50.4, 50.5, 50.6 |
 | 49 | Sistema Evidencia | 3/4 | 75 % | 49.4 |
@@ -360,13 +361,13 @@ uno. Sin H.11 y H.SEED, nada de esta serie existe para un usuario.
 | 34.11 | **1** | Hallazgos de comportamiento vistos al rediseñar (no son es… | **DONE** | `be2e83b` → §T |
 | 34.12 | **2** | Plural e idioma en la UI: `HomeScreen.tsx` sin `count`… | **DONE** | `772fe5d` → §T |
 | 34.1 | **0** | Devolver el estilo a las 13 pantallas rotas: por fichero,… | **DONE** | `e58b6b2` → §T |
-| 34.2 | **1** | **Un solo juego de tokens**: una sola fuente (`src/theme/tokens.css` o… | **DONE** | 2026-10-24 verificador: 0 `var(--x, #`, sin `src/theme/`, contraste 79/79, claro mantenido (DECISIONS «Marca») → §T |
-| 34.3 | **1** | Componentes base al estilo de la landing: `Button`, `Card`… | **DONE** | 2026-10-25 verificador (6.º; `general-purpose` haiku, no Explore: debe ejecutar, desviación del §7): vitest 1363/1363, touchTargets 3/3, CI verde en `87f4525`, check-dev-only PASS. 3 refutaciones atendidas (`b4fee6e`, `94d6956`, #330) → §T |
+| 34.2 | **1** | **Un solo juego de tokens**: una sola fuente… | **DONE** | → §V |
+| 34.3 | **1** | Componentes base al estilo de la landing: `Button`, `Card`… | **DONE** | → §V |
 | 34.4 | **1** | **Primer uso**: Auth (login, registro, OAuth, olvido/reset), Onboarding,… | **PARCIAL** | 2026-10-16: Auth y olvido/reset con `Button` (#214, #216); «atrás» y `replace` en la entrada (#215). Falta `ttfq-prod.spec.ts` contra producción (dueño) → §T |
 | 34.5 | **1** | Aprendizaje: Home, Tracks, Lesson y Quiz (con Monaco, WhyB… | **DONE** | → §T |
-| 34.6 | **2** | **Progreso y social**: Profile, Stats, League, Duel, Readiness, MockExam,… | **DONE** | 2026-10-25 verificador (2.ª vuelta) en `5fc199b`: vitest 1368/1368, guarda `examenes.cifrasReales` muerde, 30·40 y 50·75·70 de la fuente. 1.ª: cifras por defecto del store. Límites: Liga con cuentas e2e; Certificado y Perfil público solo «no existe» → §T |
-| 34.7 | **2** | **Resto**: Admin, Instructor, Marketplace, Legal, Evidence, DeleteAccount | **DONE** | 2026-10-25 verificador (2.ª vuelta) en `21fce53`: admin.spec 3/3, owner-only 3/3, i18n 1407=1407, 35 rutas · 12.037 = base, guarda `marketplace.resumen` muerde. 1.ª: procedencia de la cifra (`6136cf5`) → §T |
-| 34.8 | **2** | Regresión visual: Playwright con capturas por ruta (ES/EN × móvil/… | **DONE** | 2026-10-24 verificador (2.ª vuelta): `e2e/axe-rutas.spec.ts` 50 casos, ES/EN × oscuro/claro; huecos: `/admin` del dueño, Quiz solo es/oscuro. Visual: 20/64 baselines no casan aquí, igual en la base → §T |
+| 34.6 | **2** | **Progreso y social**: Profile, Stats, League, Duel, Readine… | **DONE** | → §V |
+| 34.7 | **2** | **Resto**: Admin, Instructor, Marketplace, Legal, Evidence,… | **DONE** | → §V |
+| 34.8 | **2** | Regresión visual: Playwright con capturas por ruta (ES/EN ×… | **DONE** | → §V |
 | 34.9 | **2** | Verificación y re-puntuación: verificador adversario (protocolo §7… | **PARCIAL** | 2026-10-25: verificadores CONFIRMADOS en 34.2, 34.3, 34.6, 34.7 y 34.8; teardown §15 fechado. Su criterio cubre 34.0–34.8: espera a 34.4 (dueño) → §I |
 
 ### 35. Lo que el mercado enseña: competencia verificada → producto (abierta 2026-09-24, a petición del dueño)
@@ -473,7 +474,7 @@ uno. Sin H.11 y H.SEED, nada de esta serie existe para un usuario.
 
 | ID | PRI | Tarea | Estado | Criterio de aceptación |
 |---|---|---|---|---|
-| 40.1 | **2** | Tipo `interactive`: `{widget, params, target, checker}`; checker e… | DONE — #278 `2409729`, §7 10-20 | esquema en `check_question_bank.py`; test de discrepancia cliente↔servidor en rojo al mutar |
+| 40.1 | **2** | Tipo `interactive`: `{widget, params, target, checker}`; che… | **DONE** | → §V |
 | 40.2 | **2** | **Piloto 3 widgets** (búsqueda binaria, CIDR, JOIN) × 10 ítems ES/EN | PARCIAL — 3 widgets con demostración `5923d5a` (ADR-67 D1: sin los 30 ítems); sin medir peso ni LCP | e2e móvil+escritorio, axe 0, ≤ 30 KB gz/widget, LCP < 2,5 s 4G; sin piloto verde no hay 40.3 |
 | 40.3 | **3** | Biblioteca de 15 widgets mapeados a dominios de cert (IAM, Git DAG… | TODO (tras 40.2) | contrato `render/serialize/check` testeado por widget; cada uno suma al readiness |
 | 40.4 | **3** | **Widget ↔ código** en los dos sentidos (Pyodide, sql.js, Worker JS) | TODO (tras 40.2) | e2e: editar el widget cambia el código y ejecutar el código anima el widget |
@@ -529,8 +530,8 @@ uno. Sin H.11 y H.SEED, nada de esta serie existe para un usuario.
 | 43.1 | **0** | Sesión en iPhone: token en memoria +… | DONE — #226 → §T (6) | → §T (6) |
 | 43.2 | **0** | Registro sin fricción: errores por cam… | DONE — #227 → §T (6) | → §T (6) |
 | 43.3 | **0** | Onboarding D2, prueba de 20 (D3), siem… | DONE — #230 → §T (6) | → §T (6) |
-| 43.4 | **0** | Ruta activa (D5) y Hoy filtrado por ella (D6); readiness de 42.6 | DONE — `9bb58d8`, `5a3c2a6`; §7 arreglada en #248 `eefe971` (revisión 10-23) | cambio de ruta persiste; Hoy solo de la ruta activa |
-| 43.5 | **0** | Lección primero (D7) | DONE — §7 arreglada en #249 `526f826`; salvo H.60 (prueba de nivel sin lección) (revisión 10-23) | «Estudiar» abre la lección; sin lección vista no hay práctica |
+| 43.4 | **0** | Ruta activa (D5) y Hoy filtrado por ella (D6); readiness de… | **DONE** | → §V |
+| 43.5 | **0** | Lección primero (D7) | **DONE** | → §V |
 | 43.6 | **1** | Proyectos dentro del track, con progreso y validación en servidor (D8; dueño 2026-10-17: SQL en servidor, Python/JS en navegador sin verificar) | PARCIAL — SQL en servidor (#247 `1fe864d`); Python/JS completan con `passed` del cliente si el código cambia (D8) | progreso sobrevive a salir; `passed=true` sin tests no completa |
 | 43.7 | **1** | Playground contextual desde la lección… | DONE — #238 → §T (6) | → §T (6) |
 | 43.8 | **0** | Puerta «lista para pruebas»:… | DONE — #239 → §T (6) | → §T (6) |
@@ -551,10 +552,10 @@ uno. Sin H.11 y H.SEED, nada de esta serie existe para un usuario.
 
 | ID | PRI | Tarea | Estado | Criterio de aceptación |
 |---|---|---|---|---|
-| 49.1 | **1** | Oleada 1: marcas y mapa; Hoy, Preparación, UiKit | DONE — §7 CONFIRMADA 10-27 (#342): vitest 1702, visual 64/64, `check-deployed` PASS, i18n; hallazgos (NaN, axe de la landing) en `edd23d20` | verificador §7 |
-| 49.2 | **2** | Oleada 2a: marcas en el resumen del quiz (celdas de la sesión) y en Rutas (detalle y fila) | DONE — §7 10-27: r1 (`cea1f427`) y r2 (`609a66ab`) arregladas, r3 sin fallo de código (45.136 casos); fusionada en #347 (`f2a89a9e`), `check-deployed` PASS | §7 y fusión |
+| 49.1 | **1** | Oleada 1: marcas y mapa; Hoy, Preparación, UiKit | **DONE** | → §V |
+| 49.2 | **2** | Oleada 2a: marcas en el resumen del quiz (celdas de la sesió… | **DONE** | → §V |
 | 49.4 | **2** | Oleada 2b: catálogo C completo (3 pestañas, 8 áreas, `level` por ruta; H.65); Yo con racha por días tras 50.5 | TODO | C firmada; endpoint de actividad |
-| 49.3 | **2** | Oleada 3: landing sobre Evidencia y sin comparativa; la lleva la sesión `eager-turing` (dueño, 2026-10-26), tras #342 | DONE — `bbf1255b`; §7 CONFIRMADA (corregidos dos «Empieza gratis» y «tu evidencia») | hero prerenderizado; i18n; baselines |
+| 49.3 | **2** | Oleada 3: landing sobre Evidencia y sin comparativa; la llev… | **DONE** | → §V |
 
 ### 50. Decisiones del dueño del 2026-10-27 (ADR-78 y ADR-80 firmadas; ADR-81)
 
@@ -562,7 +563,7 @@ uno. Sin H.11 y H.SEED, nada de esta serie existe para un usuario.
 
 | ID | PRI | Tarea | Estado | Criterio de aceptación |
 |---|---|---|---|---|
-| 50.1 | **1** | OG con el titular nuevo; zoom de iOS (ningún `<input>` < 16 px); `tracks.json`: rango de AZ-900/DP-900 y «Arquitectura e Servicios» | DONE — #350 (`47aacf06`); §7 r3 CONFIRMADA; `check-deployed` PASS 10-28 | guarda de 16 px en rojo mutada; OG regenerada; `check-deployed` PASS |
+| 50.1 | **1** | OG con el titular nuevo; zoom de iOS (ningún `<input>` < 16… | **DONE** | → §V |
 | 50.2 | **1** | Landing PR 2: `/certificaciones/clf-c02` ES/EN prerenderizada y lo que falta de ADR-80 §E | TODO | prerender ES/EN; i18n; baselines |
 | 50.3 | **1** | ADR-78 D4–D6: proyectos con dueño, estado y visibilidad, publica el admin; perfil solo `verified`; 200 créditos una vez con `verified` | TODO | `draft` fuera de `list`; Python/JS no pagan, SQL una vez |
 | 50.4 | **2** | ADR-78 D3: tutor por paso con `project_step` (nunca `solution_code`) | TODO | test: el prompt sin `solution_code`; mismo límite diario |
@@ -582,6 +583,21 @@ uno. Sin H.11 y H.SEED, nada de esta serie existe para un usuario.
 | 51.5 | **2** | Registrar política y R de FSRS por respuesta; evaluación fuera de línea | TODO | migración por `alembic revision` |
 | 51.6 | **2** | Retirar la rama DKT heurística del A/B (dueño: opción B) | TODO | A/B entre cosas reales |
 | 51.7 | **3** | `/evidence` con el informe del simulador | TODO | «alumnos simulados» |
+
+### 52. La interfaz al nivel gráfico de las referencias (dueño 2026-10-28; ADR-82; maquetas en `docs/ui-snapshots/52.0-direccion/`)
+
+> **Estado:** `ABIERTA` (0/8). **PRI:** 1. Tras la 51. Un PR por fila (las de varios números, un PR por número). Capturas ES/EN a 390 y 1280 en `docs/ui-snapshots/52.x/`.
+
+| ID | PRI | Tarea | Estado | Criterio de aceptación |
+|---|---|---|---|---|
+| 52.0 | **1** | Dirección: 10 pantallas, las 27 restantes y la landing | DOING — aprobada por el dueño 10-28 (ADR-82 #4); falta fusión | maquetas y README en el repo |
+| 52.1 | **1** | Tokens: superficies 0–3, cristal tras `data-fx` y `prefers-reduced-transparency`, brillo, degradados, color por campo y foco; `fieldColorVar` | TODO | `tokens.superficies` y `tokens.sinColorDeTracks` en rojo mutadas |
+| 52.2 | **1** | a Surface, FocusCard, SectionHeader, QuestionCard · b Icon, IconTile, StatTile, Avatar · c RingGauge, Podium, Illustration | TODO | `uiKit.completo`; `RingGauge` nunca recibe `p_known` |
+| 52.3 | **1** | 0 marco común (las 64 capturas, una vez) · 1–8 Hoy, Rutas, Quiz y Resumen, Preparación, Práctica, Yo, Liga, Catálogo | TODO | regeneración declarada con antes y después |
+| 52.4 | **2** | 1–5 Lección, Prueba de nivel y Onboarding (patrón A), Simulacro y Examen, Duelo, Playground | TODO | contención en estudio |
+| 52.5 | **2** | 1–5 Estadísticas y Cartera, Auth (patrón B), Perfil público, Certificado e Informe, Checkout, Legal y Borrar cuenta, Admin e Instructor | TODO | 8 capturas `auth-*` regeneradas |
+| 52.6 | **2** | a anillos y barras observables (Wilson) · b probabilidad de aprobar en rango tras calibración (enmienda ADR-60) · c «tiempo activo» | TODO | b: `calibrated_display` siempre `false` hoy |
+| 52.7 | **2** | Landing en la dirección 52.0 | TODO | prerender ES/EN; textos de `landing.*` |
 
 ## 3. Cola HUMAN-BLOCKED
 

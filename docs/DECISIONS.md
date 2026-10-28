@@ -2128,3 +2128,21 @@ recomendaciones». Las firmas de ADR-78 y ADR-80 van en sus propias ADR.
 | 6 | Serie 51 (el motor medido con un simulador, solo código) va **tras 50.1 y antes de 50.2** (dueño, 2026-10-27). 51.1 absorbe la parte de la banda de 50.5. | Plan contrastado con el código el 2026-10-27 (filas 51.1–51.7 del ledger). |
 | 7 | La rama «DKT» del A/B se retira ahora (opción B, dueño 2026-10-27): sin torch en producción es una media móvil (`services/dkt.py`) y el A/B no compara lo que dice; el LSTM vuelve con datos del piloto (H.10). | `requirements.txt` sin torch. |
 | 8 | **La banda de una skill cuenta solo la práctica** (dueño, 2026-10-28), como la puerta de `is_mastered` (ADR-63): un duelo mueve el dominio pero no da banda por sí solo. Las marcas siguen contando todas las respuestas (H.65); lo que falta para la banda, solo práctica. La regla vive en `core/mastery.evidence_band` y la app la recibe en `/progress`. | Antes, 7 respuestas de duelo pintaban banda en la app y el servidor decía que faltaba evidencia (`lib/evidenceBand.ts` contaba `attempts`; `quiz.py:188-191`). |
+
+## ADR-82 — Serie 52: la interfaz al nivel gráfico de las referencias; dirección 52.0 aprobada (DUEÑO, 2026-10-28)
+
+**Origen.** La sesión `f95cda43` comparó Whetzy con cinco maquetas de referencia que adjuntó el dueño y propuso una
+serie de 22–30 PR en 6 oleadas. La llamó «serie 50», pero ese número ya estaba usado. Esta sesión (`youthful-allen`)
+la contrastó con el repo, montó las maquetas de 52.0 y se las enseñó al dueño en PNG. Las referencias son de terceros
+y no entran al repo.
+
+| # | Decisión | Hechos |
+|---|---|---|
+| 1 | Es la **serie 52** y va **tras la 51** (dueño: «Serie 52 tras la 51»). | `ledger.py series 50` ya existía: 50.1 = #350 |
+| 2 | Los patrones A (onboarding, una pregunta por pantalla) y B (acceso con cuatro botones de la misma forma y el correo en una subvista) van **dentro de la serie**, en 52.4.2 y 52.5.2. | Prototipo: `whetzy-patrones.html`, artifact `QFzXehavZ31DMTjBP6t2Sg` |
+| 3 | La serie la ejecuta esta sesión; la otra queda en solo lectura. | — |
+| 4 | **Dirección 52.0 aprobada.** El dueño vio las 10 pantallas de dirección, las 27 restantes y la landing, y respondió «me gusta absolutamente todo» (2026-10-28). La sesión lo lee como un sí a las tres preguntas de 52.0, porque las maquetas ya las aplican: el cristal solo en la barra superior, el color de campo solo en iconos y nodos, y el brillo solo en la pieza de foco. También lo lee como un sí a lo que las maquetas cambian: el botón primario en cian de marca (hoy verde), la lección sin barra superior, el logotipo en texto y el selector «ES / EN» en la landing, y una pieza de foco por tramo visible en la landing. **Si alguno de esos puntos no era la intención, se cambia aquí antes de su fila.** | `docs/ui-snapshots/52.0-direccion/` |
+| 5 | Se mantienen: ADR-60 (sin porcentajes del modelo; las maquetas sustituyen «dominada desde el 95 %» del informe por un umbral de respuestas), ADR-72 (el relieve solo en botones primarios y nodos de ruta), la paleta Obsidian y no la de Duolingo, y el arte en este orden: CSS/SVG propio → conectores → Adobe Stock con un sí del dueño por lote. La mascota queda fuera (ADR-67 D2). | — |
+| 6 | **52.6**, el pedido del dueño de anillos, porcentajes y tiempo «a lo avanzado»: (a) anillos y barras solo con datos observables, el acierto por dominio con su n y el intervalo de Wilson; (b) la «probabilidad de aprobar» como rango, tras una bandera `calibrated_display` que hoy vale siempre `false` (H.10). Esto **enmienda ADR-60** y se propone aparte, para que el dueño lo firme antes de su PR; (c) el «tiempo activo» (la suma de `response_time_ms` con tope por respuesta), solo en Estadísticas y nunca como pieza principal. | `exam_pass_predictor.py` sin API; `Response.response_time_ms` |
+| 7 | El cristal **reutiliza el dial de efectos que ya existe**, `<html data-fx>` (47.2, ADR-72 #3; `lib/fxLevel.ts`, `global.css`): se apaga con `data-fx="0"` y con `prefers-reduced-transparency: reduce`. El plan pegado proponía un `data-fx` nuevo, que habría chocado con este. | Visto en código el 2026-10-28 |
+| 8 | La landing entra en la serie como **52.7**: el plan pegado la dejaba fuera, pero el dueño aprobó su maqueta. | `landing.html`, `landing-390-*.png` |

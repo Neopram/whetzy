@@ -23,11 +23,11 @@ lo exige: el resumen cuadra con las filas y todo `.md` vivo tiene la suya. Antes
 | Clase | Ficheros |
 |---|---|
 | normativo-vivo | 25 |
-| referencia-viva | 68 |
+| referencia-viva | 69 |
 | histórico | 82 |
 | legal | 39 |
 | obsoleto | 6 |
-| **Total** | **220** |
+| **Total** | **221** |
 
 ## Raíz del repo y otras carpetas
 
@@ -165,6 +165,7 @@ lo exige: el resumen cuadra con las filas y todo `.md` vivo tiene la suya. Antes
 | `docs/support/response-templates-es.md` | referencia-viva | plantillas de respuesta de soporte ES/EN | se queda | 2026-09-23 |
 | `docs/ui-snapshots/34.1/README.md` | histórico | evidencia de capturas de 34.1 | se queda (junto a sus PNG) | 2026-09-28 |
 | `docs/ui-snapshots/34-cierre/README.md` | histórico | evidencia de capturas de 34.3 (`/_ui`), 34.6 y 34.7 (ES/EN, 390 y 1280 px, backend real) y de la auditoría de datos inventados | se queda (junto a sus PNG) | 2026-10-24 |
+| `docs/ui-snapshots/52.0-direccion/README.md` | referencia-viva | maquetas de la dirección 52.0 (10 pantallas, las 27 restantes y la landing), aprobadas por el dueño (ADR-82): mandan sobre las filas 52.1–52.7 | se queda hasta cerrar la serie 52 | 2026-10-28 |
 | `docs/ui-snapshots/46.1/README.md` | histórico | evidencia de capturas de la fila 46.1 (respuesta del quiz con la animación dentro de la tarjeta) | se queda (junto a sus PNG) | 2026-10-18 |
 | `docs/ui-snapshots/46.2/README.md` | histórico | evidencia de capturas de la fila 46.2 (interruptores de sonido y vibración en Perfil) | se queda (junto a sus PNG) | 2026-10-18 |
 | `docs/ui-snapshots/46.3b/README.md` | histórico | evidencia de capturas de la fila 46.3b (misión completada en Hoy, celebrada una vez) | se queda (junto a sus PNG) | 2026-10-18 |
