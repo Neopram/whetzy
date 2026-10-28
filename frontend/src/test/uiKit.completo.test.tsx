@@ -20,11 +20,13 @@ const BASE = [
   'Surface', 'FocusCard', 'SectionHeader', 'QuestionCard',
   // 52.2b: icono de campo, dato y avatar.
   'IconTile', 'StatTile', 'Avatar',
+  // 52.2c: anillo de cuentas y podio.
+  'RingGauge', 'Podium',
 ];
 
 afterEach(cleanup);
 
-describe('/_ui enseña los 23 componentes base', () => {
+describe('/_ui enseña los 25 componentes base', () => {
   it('cada uno aparece en el JSX de la página', () => {
     const src = readFileSync(join(__dirname, '../pages/UiKitScreen.tsx'), 'utf8');
     for (const name of BASE) expect(src, name).toMatch(new RegExp(`<${name}\\b`));

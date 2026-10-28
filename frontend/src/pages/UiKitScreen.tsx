@@ -10,6 +10,8 @@ import { fieldColorVar } from '../lib/trackGroups';
 import { Avatar } from '../components/common/Avatar';
 import { FocusCard } from '../components/common/FocusCard';
 import { IconTile } from '../components/common/IconTile';
+import { Podium } from '../components/common/Podium';
+import { RingGauge } from '../components/common/RingGauge';
 import { StatTile } from '../components/common/StatTile';
 import { QuestionCard } from '../components/common/QuestionCard';
 import { SectionHeader } from '../components/common/SectionHeader';
@@ -146,6 +148,24 @@ export function UiKitScreen() {
           <Avatar name="Bo" size="sm" />
           <Avatar name="Ana García" emoji="🦊" size="lg" />
         </div>
+      </Section>
+
+      {/* 52.2c (ADR-82): anillo de cuentas (nunca del modelo, ADR-60) y podio. */}
+      <Section title="RingGauge / Podium">
+        <div className={styles.row}>
+          <RingGauge value={2} max={7} band="insufficient" label="2 de 7 respuestas">2/7</RingGauge>
+          <RingGauge value={5} max={7} band="developing" label="5 de 7 respuestas">5/7</RingGauge>
+          <RingGauge value={7} max={7} band="strong" label="7 de 7 respuestas">7/7</RingGauge>
+          <RingGauge value={54} max={100} label="54 de 100 del peso oficial del examen con evidencia" size={120}>54</RingGauge>
+        </div>
+        <Podium
+          label="Podio de la semana"
+          entries={[
+            { id: 1, name: 'Ana', emoji: '🦊', value: '1.240 XP', you: true },
+            { id: 2, name: 'Bo', value: '980 XP' },
+            { id: 3, name: 'Cy', emoji: '🐼', value: '700 XP' },
+          ]}
+        />
       </Section>
 
       {/* 52.2a (ADR-82, patrón A): una pregunta por pantalla con baldosas. */}
