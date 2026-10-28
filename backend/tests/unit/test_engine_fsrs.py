@@ -129,3 +129,139 @@ class TestFSRSScheduler:
         i1 = s1.next_interval(10.0)
         i2 = s2.next_interval(10.0)
         assert i1 < i2
+
+
+# ── Reference vectors from py-fsrs ────────────────────────────────────────────
+# Produced by running the official implementation, open-spaced-repetition/py-fsrs
+# 6.3.2 (branch `main`, fsrs/scheduler.py sha256 dd04d86b…), on 2026-10-27 with
+# `Scheduler(learning_steps=(), relearning_steps=(), enable_fuzzing=False)`:
+# no minute-level learning steps (every answer here is a day-granular review of
+# a skill) and no random fuzz. Not hand-derived: if FSRS changes, regenerate
+# them from py-fsrs, never by editing the numbers to match our output.
+
+FSRS6_DEFAULTS = [
+    0.212, 1.2931, 2.3065, 8.2956, 6.4133, 0.8334, 3.0194, 0.001, 1.8722, 0.1666,
+    0.796, 1.4835, 0.0614, 0.2629, 1.6483, 0.6014, 1.8729, 0.5425, 0.0912, 0.0658,
+    0.1542,
+]
+
+_H = 3600
+_D = 86400
+
+# (seconds after T0, grade) -> (R before the review, S, D, interval in days)
+REFERENCE_SEQUENCES: dict[str, list[tuple[int, int, float, float, float, int]]] = {
+    "first_again": [(0, 1, 0.0, 0.212, 6.4133, 1)],
+    "first_hard": [(0, 2, 0.0, 1.2931, 5.112170705601056, 1)],
+    "first_good": [(0, 3, 0.0, 2.3065, 2.118103970459016, 2)],
+    "first_easy": [(0, 4, 0.0, 8.2956, 1.0, 8)],
+    # On their due dates, a lapse, and the recovery after it.
+    "spaced": [
+        (0, 3, 0.0, 2.3065, 2.118103970459016, 2),
+        (2 * _D, 3, 0.9094932559773545, 10.964332335820698, 2.111214235785395, 11),
+        (10 * _D, 3, 0.9201630965992216, 38.86658721242465, 2.1043313908464483, 39),
+        (40 * _D, 1, 0.9167851763828763, 2.658071511480155, 7.389975788014609, 3),
+        (43 * _D, 3, 0.8914730476000101, 7.441889050431058, 7.377814181523433, 7),
+        (50 * _D, 4, 0.904150087907641, 26.07176297294734, 6.486830244144543, 26),
+        (80 * _D, 2, 0.8900717763224532, 50.51335334319546, 7.653022571649363, 51),
+    ],
+    # Several answers on one skill in one session: the case quiz.py hits.
+    "same_day": [
+        (0, 3, 0.0, 2.3065, 2.118103970459016, 2),
+        (1 * _H, 3, 1.0, 2.3065, 2.111214235785395, 2),
+        (2 * _H, 3, 1.0, 2.3065, 2.1043313908464483, 2),
+        (3 * _H, 1, 1.0, 0.7750839828558984, 7.389975788014609, 1),
+        (4 * _H, 3, 1.0, 0.8281648000472626, 7.377814181523433, 1),
+        (5 * _H, 3, 1.0, 0.8810323149596583, 7.365664736638748, 1),
+    ],
+    # Far past due, a lapse on a large S, then a same-day Hard.
+    "late": [
+        (0, 4, 0.0, 8.2956, 1.0, 8),
+        (30 * _D, 3, 0.7917787593364196, 76.65210566119335, 1.0, 77),
+        (400 * _D, 1, 0.7639546799475967, 4.684481507444739, 7.0269895692968385, 5),
+        (400 * _D + 2 * _H, 2, 1.0, 4.684481507444739, 8.011605503110008, 5),
+        (402 * _D, 3, 0.9711238368125837, 6.320946474826093, 7.998822266903736, 6),
+    ],
+    # A lapse on a tiny S after ten years: the long-term formula gives 0.247,
+    # so the post-lapse cap S / e^(w17 · w18) = 0.2018 is what decides here.
+    "lapse_cap": [
+        (0, 1, 0.0, 0.212, 6.4133, 1),
+        (3650 * _D, 1, 0.22291573653275867, 0.20176633585888237, 8.806304468856837, 1),
+    ],
+}
+
+# (elapsed days, stability) -> py-fsrs `get_card_retrievability`
+REFERENCE_RETRIEVABILITY = [
+    (10, 1.0, 0.6928266345726217),
+    (1, 10.0, 0.9856824087775146),
+    (10, 10.0, 0.9),
+    (100, 10.0, 0.6928266345726217),
+    (3, 2.3065, 0.8809479557659419),
+]
+
+# desired_retention -> py-fsrs `_next_interval` for S in (0.212, 2.3065, 10, 100, 50000)
+REFERENCE_INTERVALS = {
+    0.9: [1, 2, 10, 100, 36500],
+    0.8: [1, 8, 33, 332, 36500],
+    0.95: [1, 1, 4, 40, 20128],
+}
+
+
+class TestFSRS6Reference:
+    def test_default_weights_are_fsrs6(self) -> None:
+        assert FSRSScheduler().w == pytest.approx(FSRS6_DEFAULTS, abs=0.0)
+
+    @pytest.mark.parametrize(("elapsed", "stability", "expected"), REFERENCE_RETRIEVABILITY)
+    def test_retrievability_matches_py_fsrs(
+        self, elapsed: int, stability: float, expected: float
+    ) -> None:
+        assert FSRSScheduler().retrievability(elapsed, stability) == pytest.approx(
+            expected, rel=1e-9
+        )
+
+    @pytest.mark.parametrize(("retention", "expected"), list(REFERENCE_INTERVALS.items()))
+    def test_next_interval_matches_py_fsrs(
+        self, retention: float, expected: list[int]
+    ) -> None:
+        sch = FSRSScheduler(desired_retention=retention)
+        got = [sch.next_interval(s) for s in (0.212, 2.3065, 10.0, 100.0, 50000.0)]
+        assert got == expected
+
+    @pytest.mark.parametrize("name", list(REFERENCE_SEQUENCES))
+    def test_review_sequence_matches_py_fsrs(self, name: str) -> None:
+        sch = FSRSScheduler()
+        card = Card()
+        for offset, grade, r, s, d, interval in REFERENCE_SEQUENCES[name]:
+            now = NOW + timedelta(seconds=offset)
+            card, log = sch.review(card, grade, now)
+            step = f"{name} @ {offset}s grade={grade}"
+            assert log.retrievability == pytest.approx(r, rel=1e-9), step
+            assert card.stability == pytest.approx(s, rel=1e-9), step
+            assert card.difficulty == pytest.approx(d, rel=1e-9), step
+            assert card.scheduled_days == interval, step
+            assert card.due == now + timedelta(days=interval), step
+
+    def test_same_day_correct_answer_does_not_lose_to_a_lapse(self) -> None:
+        # The bug of 2026-10-27: with R = 1 the long-term recall formula
+        # multiplies by e^0 - 1 = 0, so later correct answers on the same day
+        # never lifted S after a same-day lapse. FSRS-6 uses the short-term
+        # formula there, and each correct answer raises a small S again.
+        sch = FSRSScheduler()
+        card, _ = sch.review(Card(), 3, NOW)
+        card, _ = sch.review(card, 1, NOW + timedelta(hours=1))
+        after_lapse = card.stability
+        card, _ = sch.review(card, 3, NOW + timedelta(hours=2))
+        assert card.stability > after_lapse
+
+    def test_zero_stability_review_card_does_not_raise(self) -> None:
+        # quiz.py can hand over a skill that the placement test touched
+        # (attempts > 0) without ever giving it an FSRS stability.
+        sch = FSRSScheduler()
+        card = Card(stability=0.0, difficulty=0.0, reps=3, state="review",
+                    last_review=NOW - timedelta(days=2))
+        card, _ = sch.review(card, 3, NOW)
+        assert card.stability == pytest.approx(2.3065)
+        assert card.scheduled_days == 2
+
+    def test_rejects_wrong_parameter_count(self) -> None:
+        with pytest.raises(ValueError, match="21"):
+            FSRSScheduler(params=FSRS6_DEFAULTS[:19])

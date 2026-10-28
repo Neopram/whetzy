@@ -13,14 +13,15 @@ de facilidad" por tarjeta, y poco más. Whetzy usa **FSRS** en su lugar — un
 modelo que cambia el único número de SM-2 por tres, actualizados con datos
 reales en vez de una curva ajustada a mano.
 
-Nuestra implementación (`app/services/engine/fsrs.py`) tiene 21 posiciones de
-peso y se llama a sí misma FSRS-6 en su propio docstring, pero las dos
-últimas (w19, w20 — los parámetros que FSRS-6 añadió sobre FSRS-5 para el
-repaso a corto plazo/mismo día) están fijas a `0.0` en nuestros valores por
-defecto. Con esas dos apagadas, lo que corre de verdad son los 19 pesos
-activos de FSRS-5, rellenados hasta 21 posiciones — no el modelo FSRS-6
-completo que dice su propio docstring. Lo corregimos acá en vez de en el
-comentario del código, que todavía necesita el arreglo.
+Nuestra implementación (`app/services/engine/fsrs.py`) corre FSRS-6: los 21
+pesos por defecto de la implementación oficial, py-fsrs, incluidos w20 (qué
+tan rápido cae la curva del olvido) y w17–w19 (cómo mueve la estabilidad un
+repaso el mismo día que el anterior). Hasta el 2026-10-27 no era así: el
+docstring decía FSRS-6, pero los valores por defecto eran un juego anterior
+de 19 pesos rellenado con dos ceros, así que no corrían ni el decaimiento de
+FSRS-6 ni la fórmula del mismo día. Portamos la matemática desde py-fsrs, y
+los tests comparan ahora nuestro planificador con valores obtenidos
+ejecutando el propio py-fsrs.
 
 ## Qué sigue FSRS de verdad, por habilidad
 
