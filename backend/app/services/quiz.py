@@ -446,11 +446,12 @@ async def _candidate_skill_ids(
     return unlocked_skill_ids, "all_mastered"
 
 
-def _weighted_choice(items: list[str], weights: list[float]) -> str:
+def _weighted_choice(items: list[str], weights: list[float], rng: Any = random) -> str:
     total = sum(weights)
     if total <= 0:
-        return random.choice(items)
-    r = random.random() * total
+        picked: str = rng.choice(items)
+        return picked
+    r = rng.random() * total
     cumulative = 0.0
     for item, weight in zip(items, weights):
         cumulative += weight
@@ -500,9 +501,15 @@ async def _select_skill(
         )
     )
     mastery_by_skill = {row[0]: row[1] for row in states_result.all()}
+    return pick_skill_by_mastery(candidate_skill_ids, mastery_by_skill), "mastery_weighting"
 
+
+def pick_skill_by_mastery(candidate_skill_ids: list[str], mastery_by_skill: dict[str, float], rng: Any = random) -> str:
+    """La política de `_select_skill` sin la base de datos: pesa cada skill por
+    lo que le falta (`1,1 − p_known`; 0,1 si aún no hay estado). La usa también
+    el simulador del motor (51.2), para medir la misma regla que sirve la app."""
     weights = [1.1 - mastery_by_skill.get(sid, 0.1) for sid in candidate_skill_ids]
-    return _weighted_choice(candidate_skill_ids, weights), "mastery_weighting"
+    return _weighted_choice(candidate_skill_ids, weights, rng)
 
 
 async def _select_question(
@@ -549,17 +556,22 @@ async def _select_question(
         return None, None
 
     state = await _get_or_create_skill_state(db, user.id, skill_id)
-    user_entity = EloEntity(rating=state.elo_rating, interactions=state.attempts)
+    return pick_question_by_elo(list(questions), state.elo_rating)
 
+
+def pick_question_by_elo(questions: list[Question], user_rating: float, rng: Any = random) -> tuple[Question, float]:
+    """La política de `_select_question` sin la base de datos: ordena por la
+    distancia entre el acierto esperado por Elo y `TARGET_SUCCESS_PROBABILITY`
+    y sortea entre las `CANDIDATE_POOL_SIZE` más cercanas. Devuelve la pregunta
+    y su acierto esperado. La usa también el simulador del motor (51.2)."""
     scored = []
     for q in questions:
-        item_entity = EloEntity(rating=q.elo_rating, interactions=30)
-        p = elo.expected_score(user_entity.rating, item_entity.rating)
+        p = elo.expected_score(user_rating, q.elo_rating)
         scored.append((q, abs(p - TARGET_SUCCESS_PROBABILITY), p))
 
     scored.sort(key=lambda x: x[1])
     top_n = scored[:CANDIDATE_POOL_SIZE]
-    chosen = random.choice(top_n)
+    chosen = rng.choice(top_n)
     return chosen[0], round(chosen[2], 3)
 
 
