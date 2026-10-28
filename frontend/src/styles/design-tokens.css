@@ -102,6 +102,37 @@
   --le-border: #233050;
   --le-border-light: #1A243B;
 
+  /* 52.1 (ADR-82): superficies escalonadas de la dirección 52.0. Cuatro tonos
+     sin bordes: s0 es el fondo, s1 una superficie, s2 un mini o un dato, s3 un
+     chip o una tecla. s0–s2 son alias de los de siempre; s3 es nuevo. En claro
+     el texto de marca NO va sobre s3 (4.0:1; tokens.contraste.test.ts). */
+  --le-s0: var(--le-bg);
+  --le-s1: var(--le-surface);
+  --le-s2: var(--le-surface-2);
+  --le-s3: #1E2A47;
+  /* Brillo superior: una línea de luz en el borde de arriba, en vez de borde. */
+  --le-inner-light: color-mix(in srgb, var(--le-text) 6%, transparent);
+  --le-shadow-inset: inset 0 1px 0 var(--le-inner-light);
+  /* Cristal: solo la barra superior. Lo apagan el dial de efectos a 0
+     (`<html data-fx="0">`, 47.2) y `prefers-reduced-transparency` (al final
+     del fichero): quien lo usa pone `background: var(--le-glass-bg)` y
+     `backdrop-filter: var(--le-glass-filter)` y no tiene que acordarse. */
+  --le-glass-bg: color-mix(in srgb, var(--le-s1) 72%, transparent);
+  --le-glass-filter: blur(16px);
+  /* La pieza de foco (una por pantalla): degradado de marca y resplandor. */
+  --le-gradient-focus: linear-gradient(160deg, color-mix(in srgb, var(--le-brand) 20%, var(--le-s2)) 0%, var(--le-s2) 62%);
+  --le-glow-brand: 0 0 0 1px color-mix(in srgb, var(--le-brand) 35%, transparent), 0 18px 44px -16px color-mix(in srgb, var(--le-brand) 55%, transparent);
+  --le-glow-success: 0 0 0 1px color-mix(in srgb, var(--le-green) 40%, transparent), 0 14px 36px -14px color-mix(in srgb, var(--le-green) 55%, transparent);
+  /* Color por campo del catálogo (los cinco de lib/trackGroups.ts), solo en
+     iconos y nodos: nunca por ruta, nunca en texto largo. Se piden con
+     `fieldColorVar()`; tokens.sinColorDeTracks.test.ts lo vigila. Software y
+     datos e IA son el magenta y el violeta del logo. */
+  --le-field-programming: #FF9F43;
+  --le-field-software: var(--le-pink);
+  --le-field-dataAi: var(--le-purple);
+  --le-field-cloudInfra: #6EA8FE;
+  --le-field-security: #45C9B8;
+
   --le-text: #E8ECF1;
   --le-text-secondary: #A9B4C2;
   /* Was #AFAFAF with a comment saying "decorative/placeholder only". It was not
@@ -306,6 +337,11 @@
   --le-surface-2: #E9EDF5;
   --le-border: #CBD3E1;
   --le-border-light: #E2E7F0;
+  --le-s3: #DCE3F0;
+  --le-inner-light: color-mix(in srgb, #FFFFFF 60%, transparent);
+  --le-field-programming: #B35A00;
+  --le-field-cloudInfra: #2457B5;
+  --le-field-security: #0F7C6E;
   --le-text: #1A1A2E;
   --le-text-secondary: #3A4256;
   --le-text-muted: #4F5872;
@@ -320,4 +356,17 @@
   --le-oauth-google-text: #1F1F1F;
   --le-oauth-apple-bg: #000000;
   --le-oauth-apple-text: #FFFFFF;
+}
+
+/* 52.1: la puerta del cristal. Sin efectos o con menos transparencia pedida,
+   la barra es la superficie sólida s1. */
+:root[data-fx="0"] {
+  --le-glass-bg: var(--le-s1);
+  --le-glass-filter: none;
+}
+@media (prefers-reduced-transparency: reduce) {
+  :root {
+    --le-glass-bg: var(--le-s1);
+    --le-glass-filter: none;
+  }
 }

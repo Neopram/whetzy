@@ -591,7 +591,7 @@ uno. Sin H.11 y H.SEED, nada de esta serie existe para un usuario.
 | ID | PRI | Tarea | Estado | Criterio de aceptación |
 |---|---|---|---|---|
 | 52.0 | **1** | Dirección: 10 pantallas, las 27 restantes y la landing | DOING — aprobada por el dueño 10-28 (ADR-82 #4); falta fusión | maquetas y README en el repo |
-| 52.1 | **1** | Tokens: superficies 0–3, cristal tras `data-fx` y `prefers-reduced-transparency`, brillo, degradados, color por campo y foco; `fieldColorVar` | TODO | `tokens.superficies` y `tokens.sinColorDeTracks` en rojo mutadas |
+| 52.1 | **1** | Tokens: superficies 0–3, cristal tras `data-fx` y `prefers-reduced-transparency`, brillo, degradados, color por campo y foco; `fieldColorVar` | DOING — tokens y 2 guardas, 10 mutaciones en rojo; falta nivel 2, §7 y PR | `tokens.superficies` y `tokens.sinColorDeTracks` en rojo mutadas |
 | 52.2 | **1** | a Surface, FocusCard, SectionHeader, QuestionCard · b Icon, IconTile, StatTile, Avatar · c RingGauge, Podium, Illustration | TODO | `uiKit.completo`; `RingGauge` nunca recibe `p_known` |
 | 52.3 | **1** | 0 marco común (las 64 capturas, una vez) · 1–8 Hoy, Rutas, Quiz y Resumen, Preparación, Práctica, Yo, Liga, Catálogo | TODO | regeneración declarada con antes y después |
 | 52.4 | **2** | 1–5 Lección, Prueba de nivel y Onboarding (patrón A), Simulacro y Examen, Duelo, Playground | TODO | contención en estudio |
