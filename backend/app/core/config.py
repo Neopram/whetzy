@@ -392,7 +392,9 @@ class Settings(BaseSettings):
     # --- A/B experiments -----------------------------------------------------
     # Fraction of users assigned to the DKT skill-selection cohort (0.0–1.0).
     # Assignment is deterministic: hash(user_id) % 1000 < DKT_AB_RATIO * 1000.
-    DKT_AB_RATIO: float = 0.5
+    # 51.6: 0. La selección ya no consulta la cohorte (no hay DKT en producción);
+    # el reparto queda para el próximo A/B con dos brazos reales.
+    DKT_AB_RATIO: float = 0.0
 
     # --- Gamification tuning -------------------------------------------------
     MASTERY_THRESHOLD: float = 0.95

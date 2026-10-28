@@ -1,8 +1,7 @@
 """Motor conectado como dice que está (plan 2026-10-13, fase 2).
 
-- C3: la cohorte DKT no lee respuestas de la prueba de nivel; el brazo BKT
-  tampoco las procesa (`_seed_by_module` siembra una vez), así que el A/B
-  comparaba dos historias distintas.
+- C3, superado por 51.6: ya no hay brazo DKT. Con todos los alumnos en la
+  cohorte DKT, la selección sigue siendo la de BKT y no llama a `dkt.predict`.
 - D3: P(G) sale del formato del ítem: verdadero/falso es 0,5 y n opciones 1/n;
   con 0,25 para todo, un acierto de verdadero/falso subía el dominio como uno de
   cuatro opciones.
@@ -18,12 +17,13 @@ import pytest
 from httpx import AsyncClient
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from app.core.config import settings
 from app.core.security import get_password_hash
 from app.models.content import Module, Question, Skill, Track
 from app.models.duel import Duel
 from app.models.session import Response, StudySession
 from app.models.user import User
-from app.services import quiz
+from app.services import dkt
 from app.services.engine.bkt import BKTModel, SkillState
 from app.services.quiz import _select_skill, guess_rate
 
@@ -94,36 +94,23 @@ async def _answer_in(db: AsyncSession, user: User, mode: str, q: Question) -> No
     await db.commit()
 
 
-class TestDktHistoryIgnoresPlacement:
+class TestNoDktArm:
     @pytest.mark.asyncio
-    async def test_only_placement_answers_means_no_dkt_history(
+    async def test_selection_never_asks_dkt_even_for_the_dkt_cohort(
         self, db_session: AsyncSession, user: User, monkeypatch: pytest.MonkeyPatch
     ) -> None:
         skills, q = await _skills_with_question(db_session)
-        await _answer_in(db_session, user, "placement", q)
-        seen: list[list[dict[str, object]]] = []
-        monkeypatch.setattr(quiz, "get_cohort", lambda _uid: "dkt")
-        monkeypatch.setattr(quiz._dkt, "predict", lambda h: seen.append(h) or {})
+        await _answer_in(db_session, user, "study", q)
+        monkeypatch.setattr(settings, "DKT_AB_RATIO", 1.0)
+
+        def boom(*_a: object, **_k: object) -> dict[str, float]:
+            raise AssertionError("la selección no debe consultar DKT (51.6)")
+
+        monkeypatch.setattr(dkt, "predict", boom)
 
         _, reason = await _select_skill(db_session, user, skills)
 
-        assert seen == []
         assert reason == "mastery_weighting"
-
-    @pytest.mark.asyncio
-    async def test_study_answers_still_feed_dkt(
-        self, db_session: AsyncSession, user: User, monkeypatch: pytest.MonkeyPatch
-    ) -> None:
-        skills, q = await _skills_with_question(db_session)
-        await _answer_in(db_session, user, "placement", q)
-        await _answer_in(db_session, user, "study", q)
-        seen: list[list[dict[str, object]]] = []
-        monkeypatch.setattr(quiz, "get_cohort", lambda _uid: "dkt")
-        monkeypatch.setattr(quiz._dkt, "predict", lambda h: seen.append(h) or {})
-
-        await _select_skill(db_session, user, skills)
-
-        assert seen == [[{"skill_id": "skC3_0", "correct": True}]]
 
 
 # ── Duelo ─────────────────────────────────────────────────────────────────────
