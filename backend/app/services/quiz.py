@@ -444,6 +444,19 @@ async def _candidate_skill_ids(
     return unlocked_skill_ids, "all_mastered"
 
 
+def selection_label(reason: SelectionReason) -> str:
+    """Lo que se guarda de por qué se sirvió una pregunta (51.5)."""
+    return f"{reason.pool}/{reason.skill_strategy}" if reason.skill_strategy else reason.pool
+
+
+def retrievability_before(state: UserSkillState, now: datetime) -> float | None:
+    """La R de FSRS de la skill antes de esta respuesta (51.5); None sin repaso previo."""
+    last = _ensure_aware(state.updated_at)
+    if state.fsrs_stability <= 0 or last is None:
+        return None
+    return round(fsrs.retrievability(max(0, (now - last).days), state.fsrs_stability), 4)
+
+
 def _weighted_choice(items: list[str], weights: list[float], rng: Any = random) -> str:
     total = sum(weights)
     if total <= 0:
@@ -630,6 +643,7 @@ async def start_session(
                 )
 
     session.current_question_id = question_public.id if question_public else None
+    session.current_selection = selection_label(reason) if question_public and reason else None
     reviews_due = await count_due_reviews(db, user)
     await db.commit()
 
@@ -869,6 +883,7 @@ async def submit_answer(
 
     p_known_before = state.p_known
     elo_before = state.elo_rating
+    fsrs_r_before = retrievability_before(state, now)
     grade, expected_p = _apply_engines(
         state, question, correct, req.response_time_ms, question.expected_time_ms, now,
         source="practice", declared_unknown=declared_unknown,
@@ -889,6 +904,8 @@ async def submit_answer(
         elo_before=elo_before,
         elo_after=state.elo_rating,
         expected_p=expected_p,
+        selection_policy=session.current_selection,
+        fsrs_r_before=fsrs_r_before,
     )
     db.add(response)
     await db.flush()
@@ -969,6 +986,7 @@ async def submit_answer(
     session_accuracy = session.correct_count / max(1, session.questions_answered)
 
     session.current_question_id = next_question.id if next_question else None
+    session.current_selection = selection_label(next_reason) if next_reason else None
     missions_done, badges_new = await apply_quiz_event(db, user, correct, xp, combo)
     events = _fx_events(
         combo=combo,
