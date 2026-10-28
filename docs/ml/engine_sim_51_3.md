@@ -60,9 +60,9 @@ intervalo.
    bien las preguntas (ρ 0,91–0,97); sin el adivinador, 0,40–0,56; solo con
    adivinadores, entre −0,28 y 0,63. Lo rompen sobre todo las respuestas que no
    dependen de la pregunta (adivinar) y, en menor medida, el aprendizaje rápido.
-   Subir la K del Elo no sirve si no se hace por instancia (`EloEntity` copia sus
-   valores por defecto al crearse); que la pregunta solo aprenda de usuarios con
-   ≥ 10 respuestas lo empeora (ρ −0,20 a 0,10).
+   Que la pregunta solo aprenda de usuarios con ≥ 10 respuestas lo empeora
+   (ρ −0,20 a 0,10). Subir la K está sin medir: el primer intento cambió el
+   atributo de clase y `EloEntity` (dataclass) no lo lee, así que no se aplicó.
 2. **BKT está descalibrado** (ECE ≈ 0,11): lo que cree que va a pasar se aleja
    once puntos de lo que pasa. Es el salto 0,23 → 0,97 de ADR-60 visto en cifras.
 3. **El adivinador roza «Fuerte» por suerte**: en algunas semillas, una
