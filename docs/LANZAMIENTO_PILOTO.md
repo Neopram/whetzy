@@ -17,8 +17,11 @@ sin probar contra producción.
    - #47: la primera sesión repetía preguntas.
    - #48: el primer «ESTUDIAR AHORA» decía «Sin preguntas disponibles».
    - #49: botón «Enviar comentario» en Perfil.
-2. **Elige la dirección de correo** que vas a leer y ponla en `frontend/.env.production` como
-   `VITE_FEEDBACK_EMAIL=…`. Sin ella el botón de #49 no aparece [V: `ProfileScreen.tsx`].
+2. **Correo de comentarios**: elegido el 2026-10-27, `VITE_FEEDBACK_EMAIL=support@whetzy.com`
+   en `frontend/.env.production`. Sin él el botón de #49 no aparece [V: `ProfileScreen.tsx`].
+   Falta comprobar en Cloudflare → Email Routing que `support@` reenvía a tu bandeja: los MX
+   de `whetzy.com` son de Cloudflare [V, DNS del 2026-10-27], la regla no la he visto [P].
+   Prueba: manda un correo a `support@whetzy.com` y mira que llega.
 3. **Apunta el recuento base de usuarios** el mismo día que invitas (§4): hoy la base incluye
    tu cuenta y las de pruebas automáticas, que no son pilotos.
 
