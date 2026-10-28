@@ -113,6 +113,9 @@ class Step:
     practice_attempts: int
     elo_rating: float
     expected_p: float  # acierto que esperaba Elo al elegir la pregunta
+    p_known_before: float  # lo que creía BKT antes de ver la respuesta
+    b_true: float  # dificultad real de la pregunta (el motor no la ve)
+    item_elo: float  # Elo de la pregunta después de la respuesta
     fsrs_stability: float
     fsrs_due: datetime | None
 
@@ -186,49 +189,50 @@ def _learn(learner: Learner, skill_id: str, now: datetime) -> None:
     sk.last_seen = now
 
 
-def run_learner(
+def run_day(
     learner: Learner,
     module: dict[str, list[Question]],
     difficulty: dict[str, float],
-    days: int,
+    day: int,
     rng: random.Random,
 ) -> list[Step]:
-    """Un alumno durante `days` días: cada día que estudia hace una sesión de
-    repaso si hay skills vencidas (como el modo `review`) o una de estudio."""
+    """Un día de un alumno: si estudia, una sesión de repaso si hay skills
+    vencidas (como el modo `review`) o una de estudio."""
     trace: list[Step] = []
     skill_ids = list(module)
-    for day in range(days):
-        if rng.random() >= learner.profile.study_prob:
-            continue
-        start = T0 + timedelta(days=day, minutes=rng.randint(0, 600))
-        due = [
-            sid for sid, st in learner.states.items()
-            if st.fsrs_due is not None and st.fsrs_due <= start
-        ]
-        mode, candidates = ("review", due) if due else ("study", skill_ids)
-        seen: set[str] = set()
-        for i in range(SESSION_ANSWERS):
-            now = start + timedelta(seconds=40 * i)
-            mastery = {sid: st.p_known for sid, st in learner.states.items()}
-            sid = candidates[0] if len(candidates) == 1 else pick_skill_by_mastery(candidates, mastery, rng)
-            state = learner.states.get(sid) or _new_state(sid, now)
-            learner.states[sid] = state
-            pool = [q for q in module[sid] if q.id not in seen] or module[sid]
-            question, expected_p = pick_question_by_elo(pool, state.elo_rating, rng)
-            seen.add(question.id)
-            correct, ms, p_true = _answer(learner, question, difficulty[question.id], now, rng)
-            grade, _ = _apply_engines(state, question, correct, ms, EXPECTED_TIME_MS, now, source="practice")
-            state.updated_at = now  # lo que hace `onupdate` en la base de datos
-            _learn(learner, sid, now)
-            recall = 0.0 if learner.profile.guesser else _sigmoid(1.7 * learner.theta(sid, now))
-            trace.append(Step(
-                learner=learner.id, profile=learner.profile.name, day=day, mode=mode,
-                skill_id=sid, question_id=question.id, p_true=p_true, recall_true=recall,
-                correct=correct, grade=grade, p_known=state.p_known,
-                band=evidence_band(state.p_known, state.practice_attempts, state.attempts, state.correct_count),
-                practice_attempts=state.practice_attempts, elo_rating=state.elo_rating,
-                expected_p=expected_p, fsrs_stability=state.fsrs_stability, fsrs_due=state.fsrs_due,
-            ))
+    if rng.random() >= learner.profile.study_prob:
+        return trace
+    start = T0 + timedelta(days=day, minutes=rng.randint(0, 600))
+    due = [
+        sid for sid, st in learner.states.items()
+        if st.fsrs_due is not None and st.fsrs_due <= start
+    ]
+    mode, candidates = ("review", due) if due else ("study", skill_ids)
+    seen: set[str] = set()
+    for i in range(SESSION_ANSWERS):
+        now = start + timedelta(seconds=40 * i)
+        mastery = {sid: st.p_known for sid, st in learner.states.items()}
+        sid = candidates[0] if len(candidates) == 1 else pick_skill_by_mastery(candidates, mastery, rng)
+        state = learner.states.get(sid) or _new_state(sid, now)
+        learner.states[sid] = state
+        pool = [q for q in module[sid] if q.id not in seen] or module[sid]
+        question, expected_p = pick_question_by_elo(pool, state.elo_rating, rng)
+        seen.add(question.id)
+        p_known_before = state.p_known
+        correct, ms, p_true = _answer(learner, question, difficulty[question.id], now, rng)
+        grade, _ = _apply_engines(state, question, correct, ms, EXPECTED_TIME_MS, now, source="practice")
+        state.updated_at = now  # lo que hace `onupdate` en la base de datos
+        _learn(learner, sid, now)
+        recall = 0.0 if learner.profile.guesser else _sigmoid(1.7 * learner.theta(sid, now))
+        trace.append(Step(
+            learner=learner.id, profile=learner.profile.name, day=day, mode=mode,
+            skill_id=sid, question_id=question.id, p_true=p_true, recall_true=recall,
+            correct=correct, grade=grade, p_known=state.p_known,
+            band=evidence_band(state.p_known, state.practice_attempts, state.attempts, state.correct_count),
+            practice_attempts=state.practice_attempts, elo_rating=state.elo_rating,
+            expected_p=expected_p, p_known_before=p_known_before,
+            b_true=difficulty[question.id], item_elo=question.elo_rating, fsrs_stability=state.fsrs_stability, fsrs_due=state.fsrs_due,
+        ))
     return trace
 
 
@@ -242,16 +246,17 @@ def simulate(
 ) -> list[Step]:
     """La cohorte entera con una semilla fija: mismo `seed`, misma traza.
 
-    Cada alumno tiene su propio banco de preguntas: el Elo de las preguntas
-    también aprende, y compartirlo mezclaría a unos alumnos con otros."""
+    Como en producción, todos comparten el banco de preguntas (su Elo aprende
+    de todos) y estudian intercalados: cada día, en un orden sorteado."""
     rng = random.Random(seed)
+    module = build_module(n_skills)
+    difficulty = _difficulties(module, rng)
+    learners = [
+        make_learner(lid, PROFILES[name], list(module), rng)
+        for lid, name in enumerate(n for n in profiles for _ in range(learners_per_profile))
+    ]
     trace: list[Step] = []
-    lid = 0
-    for name in profiles:
-        for _ in range(learners_per_profile):
-            module = build_module(n_skills)
-            difficulty = _difficulties(module, rng)
-            learner = make_learner(lid, PROFILES[name], list(module), rng)
-            trace.extend(run_learner(learner, module, difficulty, days, rng))
-            lid += 1
+    for day in range(days):
+        for learner in rng.sample(learners, len(learners)):
+            trace.extend(run_day(learner, module, difficulty, day, rng))
     return trace

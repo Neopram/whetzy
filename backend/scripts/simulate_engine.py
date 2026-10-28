@@ -7,7 +7,10 @@ respuestas, y cuántas veces el motor dijo «Fuerte» cuando el alumno, de
 verdad, no recordaba (`recall_true < 0,6`). Son alumnos simulados: miden la
 coherencia del motor, no a personas (las métricas con puerta son de 51.3).
 
-Usage: python scripts/simulate_engine.py [--seed N] [--learners N] [--days N] [--json PATH]
+Usage: python scripts/simulate_engine.py [--seed N] [--learners N] [--days N] [--json PATH] [--report PATH]
+
+`--report` escribe las métricas de 51.3 (`app.ml.engine_metrics.report`) con
+sus supuestos: así se genera `docs/ml/engine-sim.json`.
 """
 
 from __future__ import annotations
@@ -22,6 +25,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
+from app.ml.engine_metrics import report
 from app.ml.simulator import PROFILES, Step, simulate
 
 FALSE_STRONG_RECALL = 0.6
@@ -61,11 +65,28 @@ def main() -> None:
     ap.add_argument("--learners", type=int, default=20, help="alumnos por perfil")
     ap.add_argument("--days", type=int, default=30)
     ap.add_argument("--json", type=Path, help="escribe la traza entera en este fichero")
+    ap.add_argument("--report", type=Path, help="escribe el informe de métricas (51.3) en este fichero")
     args = ap.parse_args()
 
     trace = simulate(seed=args.seed, learners_per_profile=args.learners, days=args.days)
     print(f"Alumnos simulados — semilla {args.seed}, {args.learners} por perfil, {args.days} días")
     print(json.dumps(summarize(trace), ensure_ascii=False, indent=2))
+    if args.report:
+        doc = {
+            "que_es": "Métricas del motor con alumnos SIMULADOS (51.3): coherencia interna, no calibración con personas (H.10).",
+            "comando": f"python scripts/simulate_engine.py --seed {args.seed} --learners {args.learners} --days {args.days} --report <ruta>",
+            "supuestos": {
+                "acierto": "IRT 3PL con c = 1/4; el motor no ve la dificultad real",
+                "aprendizaje": "rendimientos decrecientes por respuesta (η, L_max por perfil)",
+                "olvido": "exponencial, con vida media que crece con cada repaso espaciado",
+                "banco": "4 skills × 10 preguntas compartidas por toda la cohorte, Elo de partida 1500",
+                "perfiles": {name: vars(p) for name, p in PROFILES.items()},
+            },
+            "no_cubre": ["desbloqueo de módulos", "lecciones previas", "duelos", "contenido real"],
+            "metricas": report(trace, placement_seed=args.seed),
+        }
+        args.report.write_text(json.dumps(doc, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        print(f"informe: {args.report}")
     if args.json:
         args.json.write_text(json.dumps([asdict(s) for s in trace], default=str), encoding="utf-8")
         print(f"traza: {args.json} ({len(trace)} respuestas)")
