@@ -12,7 +12,7 @@ from typing import Any
 
 import pytest
 
-from app.ml.engine_metrics import report
+from app.ml.engine_metrics import elo_spearman, report
 from app.ml.simulator import simulate
 
 SEEDS = (1, 2, 3)
@@ -62,3 +62,12 @@ def test_la_prueba_de_nivel_son_20_preguntas_y_acota_theta(reports: list[dict[st
         pn = r["prueba_de_nivel"]
         assert pn["preguntas_max"] == 20
         assert pn["theta_rmse"] <= 0.75, pn
+
+
+@pytest.mark.parametrize("seed", SEEDS)
+def test_el_elo_de_las_preguntas_aprende_su_dificultad_con_el_grupo_de_control(seed: int) -> None:
+    """Verificador §7: con la cohorte normal el Elo de las preguntas apenas
+    ordena (es de 51.4), así que la puerta no lo veía. Con alumnos que no
+    aprenden, sí: medido 0,91–0,97. Un Elo inerte lo deja cerca de 0."""
+    rho = elo_spearman(simulate(seed=seed, learners_per_profile=80, days=45, profiles=("control",)))
+    assert rho is not None and rho >= 0.8, rho

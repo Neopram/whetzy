@@ -69,6 +69,13 @@ PROFILES: dict[str, Profile] = {
     "olvidadizo": Profile("olvidadizo", -0.5, 0.35, 3.0, 1.0, 0.5),
 }
 
+# Grupo de control (fuera de la cohorte por defecto): no aprende ni olvida ni
+# adivina. Con él, lo único que mueve el Elo de las preguntas es su dificultad,
+# así que debe ordenarlas bien (ρ 0,91–0,97 medido); la puerta de 51.3 lo usa
+# para vigilar que el Elo aprende algo (verificador §7, 2026-10-28).
+CONTROL = Profile("control", 0.0, 0.0, 1.0, 5.0, 0.9)
+_ALL_PROFILES: dict[str, Profile] = {**PROFILES, "control": CONTROL}
+
 
 @dataclass
 class _Skill:
@@ -252,7 +259,7 @@ def simulate(
     module = build_module(n_skills)
     difficulty = _difficulties(module, rng)
     learners = [
-        make_learner(lid, PROFILES[name], list(module), rng)
+        make_learner(lid, _ALL_PROFILES[name], list(module), rng)
         for lid, name in enumerate(n for n in profiles for _ in range(learners_per_profile))
     ]
     trace: list[Step] = []

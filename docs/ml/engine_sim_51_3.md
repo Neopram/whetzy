@@ -29,22 +29,27 @@ python -m pytest -m slow tests/unit/test_engine_sim_gate.py
 - **No cubre:** el desbloqueo de módulos, las lecciones previas, los duelos ni
   el contenido real.
 
-## Cifras (5 semillas, 20 alumnos por perfil, 45 días; 2026-10-28)
+## Cifras (semillas 1–5, 20 alumnos por perfil, 45 días; 2026-10-28)
+
+Los rangos son los de esas cinco semillas, no cotas: el verificador §7 midió
+las semillas 11 y 12 y algunas cifras caen fuera (anotado entre paréntesis).
+Por eso las puertas dejan margen.
 
 | Métrica | Medido | Puerta (`test_engine_sim_gate.py`) |
 |---|---|---|
-| «Fuerte» a quien no recuerda (`recall < 0,6`) | 0,4–0,8 % | ≤ 3 % |
+| «Fuerte» a quien no recuerda (`recall < 0,6`) | 0,4–0,8 % (semilla 12: 0,28 %) | ≤ 3 % |
 | Skills del adivinador en «Fuerte» estable (5 seguidas) | 0 | 0 |
 | Respuestas hasta «Fuerte» estable: experto / principiante | 7 / 10–20 | experto ≤ principiante |
 | Acierto cuando FSRS manda repasar (principiante, olvidadizo) | 0,86–0,91 | 0,80–0,97 |
-| ECE de `predict_correct` de BKT | 0,107–0,112 | ≤ 0,15 |
+| ECE de `predict_correct` de BKT | 0,107–0,112 (semilla 11: 0,105) | ≤ 0,15 |
 | Prueba de nivel: preguntas / RMSE de θ | 20 / 0,53–0,60 | 20 / ≤ 0,75 |
-| Elo de las preguntas frente a su dificultad real (Spearman) | 0,02–0,26 | sin puerta: es de 51.4 |
+| Elo de las preguntas frente a su dificultad real (Spearman) | 0,02–0,26 (semillas 11 y 12: −0,07 y −0,03) | sin puerta con esta cohorte: es de 51.4 |
+| El mismo Elo con el grupo de control (alumnos que no aprenden) | 0,91–0,97 | ≥ 0,8 |
 
 Mutaciones vistas en rojo: quitar el tope de acierto de la banda (51.1) tumba
 dos pruebas de la puerta; quitar el tope de nota de FSRS del mismo día (32.7)
 tumba la del adivinador y la de `test_engine_simulator.py` que mide el primer
-intervalo.
+intervalo; dejar el Elo inerte tumba las tres del grupo de control.
 
 ## Hallazgos para 51.4 (con estos supuestos; se miden antes y después de tocar nada)
 
