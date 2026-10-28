@@ -406,6 +406,14 @@ class Settings(BaseSettings):
     MIN_EVIDENCE_ANSWERS: int = 7
     NON_PRACTICE_MASTERY_CAP: float = 0.94
 
+    # --- Calibración del motor (51.5) ----------------------------------------
+    # Mínimos para que una evaluación fuera de línea (`app/ml/offline_eval.py`)
+    # cuente: los 30 alumnos de la cohorte de H.10 y bastantes respuestas para
+    # que cada uno de los 10 tramos del ECE tenga cientos. Valores de partida;
+    # la puerta que enseñe porcentajes del modelo (52.6b) los fija el dueño.
+    CALIBRATION_MIN_RESPONSES: int = 3000
+    CALIBRATION_MIN_USERS: int = 30
+
 
 @lru_cache
 def get_settings() -> Settings:

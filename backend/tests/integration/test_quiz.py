@@ -1304,3 +1304,37 @@ async def test_quiz_start_rejects_placement_mode(client, auth_headers, content_s
         headers=_h(auth_headers),
     )
     assert r.status_code == 422, r.text
+
+
+async def test_51_5_cada_respuesta_guarda_su_politica_y_la_r_de_fsrs(
+    client, auth_headers, user, db_session, content_seed
+):
+    """51.5: por qué se sirvió la pregunta y la R de FSRS de su skill antes de
+    responderla. La primera respuesta de una skill no tiene R (sin repaso)."""
+    from sqlalchemy import select as _select
+
+    from app.models.content import Question
+    from app.models.session import Response
+
+    db_session.add(Question(
+        id="q010101002", skill_id="sk010101", type="mcq", difficulty_tier="easy",
+        question_es="¿2 + 2?", question_en="2 + 2?", options_es=["4", "5"], options_en=["4", "5"],
+        correct_index=0, explanation_es="4.", explanation_en="4.", source="aritmética", elo_rating=1200.0,
+    ))
+    await db_session.commit()
+    session_id, first = await _start_quiz(client, auth_headers, content_seed["skill_id"], db_session, user)
+    r1 = await client.post(f"{QUIZ}/answer", json={
+        "session_id": session_id, "question_id": first, "selected_index": 0, "response_time_ms": 6000,
+    }, headers=_h(auth_headers))
+    second = r1.json()["next_question"]["id"]
+    await client.post(f"{QUIZ}/answer", json={
+        "session_id": session_id, "question_id": second, "selected_index": 0, "response_time_ms": 6000,
+    }, headers=_h(auth_headers))
+
+    rows = (await db_session.execute(
+        _select(Response).where(Response.session_id == uuid.UUID(session_id)).order_by(Response.created_at)
+    )).scalars().all()
+    assert len(rows) == 2
+    assert all(r.selection_policy and r.selection_policy != "" for r in rows), [r.selection_policy for r in rows]
+    assert rows[0].fsrs_r_before is None
+    assert rows[1].fsrs_r_before is not None and 0.0 < rows[1].fsrs_r_before <= 1.0
