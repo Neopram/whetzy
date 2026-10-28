@@ -49,20 +49,18 @@ _TEMPLATES: dict[str, dict[str, dict[str, str]]] = {
             "subject": "Bienvenido/a a Whetzy, {name}!",
             "html": """\
 <h2>Hola, {name}!</h2>
-<p>Tu cuenta en <strong>Whetzy</strong> está lista.
-Empieza a aprender Python para ingeniería de datos ahora.</p>
-<p><a href="{base_url}" style="background:#6366f1;color:#fff;padding:10px 20px;
-border-radius:6px;text-decoration:none;">Ir a Whetzy</a></p>
+<p>Tu cuenta en <strong>Whetzy</strong> está lista. Elige una ruta y responde tus
+primeras preguntas: el motor aprende cómo estudias desde la primera.</p>
+<p><a class="btn" href="{base_url}" style="{btn}">Ir a Whetzy</a></p>
 <p>Si no creaste esta cuenta, ignora este correo.</p>""",
         },
         "en": {
             "subject": "Welcome to Whetzy, {name}!",
             "html": """\
 <h2>Hi, {name}!</h2>
-<p>Your <strong>Whetzy</strong> account is ready.
-Start learning Python for data engineering right now.</p>
-<p><a href="{base_url}" style="background:#6366f1;color:#fff;padding:10px 20px;
-border-radius:6px;text-decoration:none;">Go to Whetzy</a></p>
+<p>Your <strong>Whetzy</strong> account is ready. Pick a track and answer your
+first questions: the engine learns how you study from the very first one.</p>
+<p><a class="btn" href="{base_url}" style="{btn}">Go to Whetzy</a></p>
 <p>If you didn't create this account, ignore this email.</p>""",
         },
     },
@@ -73,8 +71,7 @@ border-radius:6px;text-decoration:none;">Go to Whetzy</a></p>
 <h2>Hola, {name}!</h2>
 <p>Verifica tu dirección de email haciendo clic en el botón de abajo.
 El enlace expira en <strong>24 horas</strong>.</p>
-<p><a href="{verify_url}" style="background:#6366f1;color:#fff;padding:10px 20px;
-border-radius:6px;text-decoration:none;">Verificar email</a></p>
+<p><a class="btn" href="{verify_url}" style="{btn}">Verificar email</a></p>
 <p>O copia este enlace en tu navegador:<br>{verify_url}</p>
 <p>Si no creaste esta cuenta, ignora este correo.</p>""",
         },
@@ -84,8 +81,7 @@ border-radius:6px;text-decoration:none;">Verificar email</a></p>
 <h2>Hi, {name}!</h2>
 <p>Verify your email address by clicking the button below.
 The link expires in <strong>24 hours</strong>.</p>
-<p><a href="{verify_url}" style="background:#6366f1;color:#fff;padding:10px 20px;
-border-radius:6px;text-decoration:none;">Verify email</a></p>
+<p><a class="btn" href="{verify_url}" style="{btn}">Verify email</a></p>
 <p>Or copy this link into your browser:<br>{verify_url}</p>
 <p>If you didn't create this account, ignore this email.</p>""",
         },
@@ -97,8 +93,7 @@ border-radius:6px;text-decoration:none;">Verify email</a></p>
 <h2>Hola, {name}!</h2>
 <p>Recibimos una solicitud para restablecer tu contraseña.
 El enlace expira en <strong>1 hora</strong> y solo puede usarse una vez.</p>
-<p><a href="{reset_url}" style="background:#6366f1;color:#fff;padding:10px 20px;
-border-radius:6px;text-decoration:none;">Restablecer contraseña</a></p>
+<p><a class="btn" href="{reset_url}" style="{btn}">Restablecer contraseña</a></p>
 <p>O copia este enlace en tu navegador:<br>{reset_url}</p>
 <p>Si no solicitaste este cambio, ignora este correo. Tu contraseña no cambiará.</p>""",
         },
@@ -108,8 +103,7 @@ border-radius:6px;text-decoration:none;">Restablecer contraseña</a></p>
 <h2>Hi, {name}!</h2>
 <p>We received a request to reset your password.
 The link expires in <strong>1 hour</strong> and can only be used once.</p>
-<p><a href="{reset_url}" style="background:#6366f1;color:#fff;padding:10px 20px;
-border-radius:6px;text-decoration:none;">Reset password</a></p>
+<p><a class="btn" href="{reset_url}" style="{btn}">Reset password</a></p>
 <p>Or copy this link into your browser:<br>{reset_url}</p>
 <p>If you didn't request this, ignore this email. Your password won't change.</p>""",
         },
@@ -143,11 +137,9 @@ border-radius:6px;text-decoration:none;">Reset password</a></p>
 constancia es lo más difícil, así que te dejamos un código con créditos gratis
 para que retomes sin excusas:</p>
 <p style="text-align:center;font-size:24px;font-weight:bold;
-letter-spacing:2px;color:#6366f1;">{code}</p>
+letter-spacing:2px;color:#0072B5;">{code}</p>
 <p>El código vale <strong>{credits} créditos</strong> y expira en <strong>72 horas</strong>. Canjéalo en Yo → Cartera → Código promocional.</p>
-<p><a href="{base_url}" style="background:#6366f1;color:#fff;padding:10px 20px;
-border-radius:6px;text-decoration:none;">Volver a Whetzy</a></p>
-<p style="font-size:12px;color:#888;">¿No quieres más correos como este? <a href="{unsubscribe_url}">Darte de baja</a> con un clic.</p>""",
+<p><a class="btn" href="{base_url}" style="{btn}">Volver a Whetzy</a></p>""",
         },
         "en": {
             "subject": "We miss you at Whetzy, {name} — here's a gift",
@@ -157,11 +149,9 @@ border-radius:6px;text-decoration:none;">Volver a Whetzy</a></p>
 consistency is the hardest part, so here's a free credit code to help you
 get back on track:</p>
 <p style="text-align:center;font-size:24px;font-weight:bold;
-letter-spacing:2px;color:#6366f1;">{code}</p>
+letter-spacing:2px;color:#0072B5;">{code}</p>
 <p>The code is worth <strong>{credits} credits</strong> and expires in <strong>72 hours</strong>. Redeem it in You → Wallet → Promo code.</p>
-<p><a href="{base_url}" style="background:#6366f1;color:#fff;padding:10px 20px;
-border-radius:6px;text-decoration:none;">Back to Whetzy</a></p>
-<p style="font-size:12px;color:#888;">Don't want emails like this? <a href="{unsubscribe_url}">Unsubscribe</a> in one click.</p>""",
+<p><a class="btn" href="{base_url}" style="{btn}">Back to Whetzy</a></p>""",
         },
     },
     "credit_expiry": {
@@ -172,9 +162,7 @@ border-radius:6px;text-decoration:none;">Back to Whetzy</a></p>
 <p>El <strong>{expiry_date}</strong> caducan <strong>{credits} créditos</strong> de tu
 cartera de Whetzy. Los créditos caducan a los 90 días de ganarlos.</p>
 <p>Puedes gastarlos antes en Yo → Cartera.</p>
-<p><a href="{base_url}" style="background:#6366f1;color:#fff;padding:10px 20px;
-border-radius:6px;text-decoration:none;">Ir a Whetzy</a></p>
-<p style="font-size:12px;color:#888;">¿No quieres más correos como este? <a href="{unsubscribe_url}">Darte de baja</a> con un clic.</p>""",
+<p><a class="btn" href="{base_url}" style="{btn}">Ir a Whetzy</a></p>""",
         },
         "en": {
             "subject": "{name}, {credits} Whetzy credits expire on {expiry_date}",
@@ -183,9 +171,7 @@ border-radius:6px;text-decoration:none;">Ir a Whetzy</a></p>
 <p>On <strong>{expiry_date}</strong>, <strong>{credits} credits</strong> in your Whetzy
 wallet expire. Credits expire 90 days after you earn them.</p>
 <p>You can spend them before then in You → Wallet.</p>
-<p><a href="{base_url}" style="background:#6366f1;color:#fff;padding:10px 20px;
-border-radius:6px;text-decoration:none;">Go to Whetzy</a></p>
-<p style="font-size:12px;color:#888;">Don't want emails like this? <a href="{unsubscribe_url}">Unsubscribe</a> in one click.</p>""",
+<p><a class="btn" href="{base_url}" style="{btn}">Go to Whetzy</a></p>""",
         },
     },
     "renewal_reminder": {
@@ -223,8 +209,7 @@ contact support@whetzy.com</p>""",
 <h2>¡Casi listo!</h2>
 <p>Confirma que quieres recibir el newsletter de <strong>Whetzy</strong> —
 novedades del motor, nuevos tracks y certificaciones— haciendo clic abajo.</p>
-<p><a href="{confirm_url}" style="background:#6366f1;color:#fff;padding:10px 20px;
-border-radius:6px;text-decoration:none;">Confirmar suscripción</a></p>
+<p><a class="btn" href="{confirm_url}" style="{btn}">Confirmar suscripción</a></p>
 <p>O copia este enlace en tu navegador:<br>{confirm_url}</p>
 <p>Si no pediste esto, ignora este correo: no se suscribe nadie sin confirmar.</p>""",
         },
@@ -234,8 +219,7 @@ border-radius:6px;text-decoration:none;">Confirmar suscripción</a></p>
 <h2>Almost there!</h2>
 <p>Confirm you want the <strong>Whetzy</strong> newsletter — engine updates,
 new tracks and certifications — by clicking below.</p>
-<p><a href="{confirm_url}" style="background:#6366f1;color:#fff;padding:10px 20px;
-border-radius:6px;text-decoration:none;">Confirm subscription</a></p>
+<p><a class="btn" href="{confirm_url}" style="{btn}">Confirm subscription</a></p>
 <p>Or copy this link into your browser:<br>{confirm_url}</p>
 <p>If you didn't ask for this, ignore this email: nobody gets subscribed without confirming.</p>""",
         },
@@ -247,9 +231,7 @@ border-radius:6px;text-decoration:none;">Confirm subscription</a></p>
 <h2>Hola:</h2>
 <p>Gracias por seguir <strong>Whetzy</strong>. Aquí tienes tu enlace para seguir
 practicando cuando quieras.</p>
-<p><a href="{base_url}" style="background:#6366f1;color:#fff;padding:10px 20px;
-border-radius:6px;text-decoration:none;">Ir a Whetzy</a></p>
-<p style="font-size:12px;color:#888;">Recibes este correo porque confirmaste tu suscripción al newsletter. <a href="{unsubscribe_url}">Darte de baja</a> con un clic.</p>""",
+<p><a class="btn" href="{base_url}" style="{btn}">Ir a Whetzy</a></p>""",
         },
         "en": {
             "subject": "Whetzy — your monthly newsletter",
@@ -257,9 +239,7 @@ border-radius:6px;text-decoration:none;">Ir a Whetzy</a></p>
 <h2>Hello,</h2>
 <p>Thanks for following <strong>Whetzy</strong>. Here is your link to keep
 practicing whenever you like.</p>
-<p><a href="{base_url}" style="background:#6366f1;color:#fff;padding:10px 20px;
-border-radius:6px;text-decoration:none;">Go to Whetzy</a></p>
-<p style="font-size:12px;color:#888;">You get this email because you confirmed your newsletter subscription. <a href="{unsubscribe_url}">Unsubscribe</a> in one click.</p>""",
+<p><a class="btn" href="{base_url}" style="{btn}">Go to Whetzy</a></p>""",
         },
     },
     "support_resolved": {
@@ -323,8 +303,89 @@ def _render(template_name: str, lang: str, **kwargs: str) -> tuple[str, str]:
     tpl = _TEMPLATES[template_name][lang_key]
     subject = tpl["subject"].format(**kwargs)
     safe_kwargs = {key: _escape_html(str(value)) for key, value in kwargs.items()}
-    html_body = tpl["html"].format(**safe_kwargs)
-    return subject, html_body
+    body = tpl["html"].format(**{**safe_kwargs, "btn": _BUTTON})
+    unsubscribe_url = kwargs.get("unsubscribe_url")
+    return subject, _wrap(body, lang_key, str(unsubscribe_url) if unsubscribe_url else None)
+
+
+# ── Plantilla común (dueño, 2026-10-28) ───────────────────────────────────────
+# Valores literales: los clientes de correo no entienden variables CSS. Mismos
+# colores que design-tokens.css: el cian de marca con texto oscuro en el botón
+# (el blanco sobre #00BFFF da 2,12:1, design/brand/README.md) y el cian del tema
+# claro (#0072B5) para el texto de marca sobre blanco.
+_BUTTON = (
+    "display:inline-block;background:#00BFFF;color:#0A0E1A;font-weight:700;"
+    "padding:12px 24px;border-radius:10px;text-decoration:none;"
+)
+_LINK = "color:#0072B5;"
+
+_FOOTER = {
+    "es": {
+        "why": "Recibes este correo por tu cuenta en Whetzy o porque lo pediste.",
+        "unsub": '¿No quieres más correos como este? <a href="{url}" style="{link}">Darte de baja</a> con un clic.',
+        "terms": "Términos",
+        "privacy": "Privacidad",
+    },
+    "en": {
+        "why": "You get this email because of your Whetzy account or because you asked for it.",
+        "unsub": 'Don\'t want emails like this? <a href="{url}" style="{link}">Unsubscribe</a> in one click.',
+        "terms": "Terms",
+        "privacy": "Privacy",
+    },
+}
+
+
+def _wrap(body: str, lang: str, unsubscribe_url: str | None) -> str:
+    """El marco de todos los correos: el logotipo en texto (una imagen la
+    bloquean muchos clientes), el cuerpo, y un pie con quién escribe (Whetzy, sin
+    nombre de persona: decisión del dueño del 2026-10-28), adónde responder, por
+    qué llega y los Términos y la Privacidad. Solo el marketing lleva la baja."""
+    from app.core.config import settings
+
+    base = settings.FRONTEND_BASE_URL.rstrip("/")
+    f = _FOOTER[lang]
+    unsub = (
+        f'<p style="margin:8px 0 0;">{f["unsub"].format(url=_escape_html(unsubscribe_url), link=_LINK)}</p>'
+        if unsubscribe_url
+        else ""
+    )
+    return f"""\
+<!doctype html>
+<html lang="{lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"></head>
+<body style="margin:0;padding:24px 12px;background:#F5F7FB;color:#1A1A2E;font-family:-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;font-size:16px;line-height:1.5;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;margin:0 auto;">
+<tr><td style="padding:0 8px 16px;font-size:22px;font-weight:800;letter-spacing:-0.02em;">Whet<span style="color:#0072B5;">zy</span></td></tr>
+<tr><td style="background:#FFFFFF;border-radius:16px;padding:28px 24px;">
+{body}
+</td></tr>
+<tr><td style="padding:16px 8px 0;font-size:13px;color:#5B6478;">
+<p style="margin:0;">Whetzy · <a href="mailto:support@whetzy.com" style="{_LINK}">support@whetzy.com</a></p>
+<p style="margin:8px 0 0;">{f["why"]}</p>{unsub}
+<p style="margin:8px 0 0;"><a href="{base}/terms" style="{_LINK}">{f["terms"]}</a> · <a href="{base}/privacy" style="{_LINK}">{f["privacy"]}</a></p>
+</td></tr>
+</table>
+</body></html>"""
+
+
+def _to_text(html: str) -> str:
+    """La versión en texto plano de un cuerpo HTML: la ven los clientes sin HTML
+    y la usan los filtros de spam. Un enlace queda como «texto (url)»."""
+    import re
+    from html import unescape
+
+    text = re.sub(r"(?is)<head.*?</head>", "", html)
+
+    def _enlace(m: re.Match[str]) -> str:
+        url, label = m.group(1), re.sub(r"<[^>]+>", "", m.group(2)).strip()
+        url = url.removeprefix("mailto:")
+        return url if not label or label == url else f"{label} ({url})"
+
+    text = re.sub(r'(?is)<a\b[^>]*href="([^"]+)"[^>]*>(.*?)</a>', _enlace, text)
+    text = re.sub(r"(?i)<br\s*/?>", "\n", text)
+    text = re.sub(r"(?i)</(p|h[1-6]|tr|div|li)>", "\n\n", text)
+    text = unescape(re.sub(r"<[^>]+>", "", text))
+    lines = [" ".join(line.split()) for line in text.splitlines()]
+    return re.sub(r"\n{3,}", "\n\n", "\n".join(lines)).strip()
 
 
 # ── Providers ─────────────────────────────────────────────────────────────────
@@ -357,6 +418,7 @@ def _send_smtp(to: str, subject: str, html: str, unsubscribe_url: str | None = N
     msg["Reply-To"] = settings.EMAIL_REPLY_TO
     for name, value in _unsubscribe_headers(unsubscribe_url).items():
         msg[name] = value
+    msg.attach(MIMEText(_to_text(html), "plain", "utf-8"))
     msg.attach(MIMEText(html, "html", "utf-8"))
 
     context = ssl.create_default_context()
@@ -387,6 +449,7 @@ def _send_resend(to: str, subject: str, html: str, unsubscribe_url: str | None =
             "reply_to": settings.EMAIL_REPLY_TO,
             "subject": subject,
             "html": html,
+            "text": _to_text(html),
             "headers": _unsubscribe_headers(unsubscribe_url),
         },
         headers={"Authorization": f"Bearer {settings.RESEND_API_KEY}"},
