@@ -575,7 +575,7 @@ uno. Sin H.11 y H.SEED, nada de esta serie existe para un usuario.
 
 | ID | PRI | Tarea | Estado | Criterio de aceptación |
 |---|---|---|---|---|
-| 51.1 | **1** | Banda en el servidor (`core/mastery.evidence_band`), solo con práctica; la app la consume | DOING | tabla compartida en rojo mutada en las dos suites |
+| 51.1 | **1** | Banda en el servidor (`core/mastery.evidence_band`), solo con práctica; la app la consume | DOING — §7 CONFIRMADA 10-28 (su hueco, `practice` sin vigilar en las marcas, cerrado con guarda); falta fusión | tabla compartida en rojo mutada en las dos suites |
 | 51.2 | **1** | Simulador del motor entero con alumnos sintéticos de modelos distintos | TODO | reproducible con semilla |
 | 51.3 | **1** | Métricas (falso «Fuerte», θ, FSRS, Elo) y puerta `slow` | TODO | puerta en rojo al mutar el motor |
 | 51.4 | **2** | Arreglos medidos: BKT con olvido o tope, selector, repaso/nuevo, prueba de nivel, K | TODO | informe antes/después |
