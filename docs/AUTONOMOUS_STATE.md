@@ -53,7 +53,7 @@
 | 35 | Lo que el mercado enseña: competencia verificada → producto | 4/5 | 80 % | 35.6 |
 | 34 | Una sola interfaz: todas las pantallas al lenguaje visual de la landi… | 9/11 | 82 % | 34.4, 34.9 |
 | 33 | Operación medible — SLO, restauración y offline idempotente | 1/1 | 100 % | — |
-| 32 | Motor demostrable — calibración y evidencia de aprendizaje | 2/6 | 33 % | 32.2, 32.5, 32.6, 32.7 |
+| 32 | Motor demostrable — calibración y evidencia de aprendizaje | 3/6 | 50 % | 32.2, 32.5, 32.6 |
 | 31 | Fuente única de cifras, staging y migraciones con datos | 3/7 | 50 % | 31.1, 31.5, 31.6, 31.8 |
 | 30 | Integridad del despliegue — incidente de login del 2026-09-24 | 3/4 | 75 % | 30.2 |
 | 29 | Economía cerrada y rails — créditos, referidos, códigos, USDC, creden… | 7/8 | 88 % | 29.9 |
@@ -349,7 +349,7 @@ uno. Sin H.11 y H.SEED, nada de esta serie existe para un usuario.
 | 32.4 | **2** | La lección bloquea el quiz (decisión del dueño 2026-09-27) | **DONE** | `b860e83` → §T |
 | 32.5 | **1** | `fsrs.py` → FSRS-6 (py-fsrs) | **PARCIAL** (PR) | → §U |
 | 32.6 | **2** | FSRS lee `updated_at` | TODO | → §U |
-| 32.7 | **1** | FSRS no se infla el mismo día (nota ≤ Good) | DOING (PR de 50.1) | 10 Easy: S 193,9 → 8,3 |
+| 32.7 | **1** | FSRS no se infla el mismo día (nota ≤ Good) | DONE — §7 CONFIRMADA 10-28 (`b04f6a5f`) | 10 Easy: S 193,9 → 8,3 |
 
 ### 33. Operación medible — SLO, restauración y offline idempotente (del plan del 2026-09-24; ídem)
 

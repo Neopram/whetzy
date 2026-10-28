@@ -3262,4 +3262,8 @@ Rama `claude/youthful-allen-i8k7zb-auditoria-tracks`, desde `origin/master` (no 
   como 32.6; limitar la nota evita la inflación sin migración.
 - `tests/unit/test_fsrs_misma_sesion.py`: 10 Easy el mismo día (rojo: 193,93; verde: ≤ 8,30), fallo y recuperación el
   mismo día, Easy con días de por medio sí bonifica, nota devuelta 4. Mutación (sin el límite) en rojo y restaurada.
-  42 tests de FSRS y 185 de quiz/progreso/duelos en verde; ruff limpio.
+  185 en verde (42 de FSRS más 143 de quiz/progreso/duelos, 1 omitido); ruff limpio.
+- Verificador §7: CONFIRMADA. Todos los caminos (quiz y duelos por `apply_evidence`) pasan por `_apply_engines`;
+  un fallo y 300 Easy el mismo día convergen en S = 2,12; el primer repaso no se limita; `updated_at` sin zona horaria
+  funciona; a menos de 24 h (23:00 → 00:30) cuenta como mismo día, la misma regla que py-fsrs. Corrigió el recuento
+  «185 de quiz»: eran 143 más los 42 de FSRS.
