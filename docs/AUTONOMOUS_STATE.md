@@ -42,7 +42,7 @@
 | Serie | Nombre | DONE/Total | % | Abiertas |
 |---|---|---|---|---|
 | 51 | El motor medido y mejorado, solo con código | 0/7 | 0 % | 51.1, 51.2, 51.3, 51.4, 51.5, 51.6 +1 |
-| 50 | Decisiones del dueño del 2026-10-27 | 0/6 | 0 % | 50.1, 50.2, 50.3, 50.4, 50.5, 50.6 |
+| 50 | Decisiones del dueño del 2026-10-27 | 1/6 | 17 % | 50.2, 50.3, 50.4, 50.5, 50.6 |
 | 49 | Sistema Evidencia | 3/4 | 75 % | 49.4 |
 | 43 | Flujo del alumno listo para pruebas | 7/8 | 88 % | 43.6 |
 | 42 | Ultracode: código tras la sincronización | 7/13 | 54 % | 42.1, 42.3, 42.7, 42.8, 42.10, 42.13 |
@@ -562,7 +562,7 @@ uno. Sin H.11 y H.SEED, nada de esta serie existe para un usuario.
 
 | ID | PRI | Tarea | Estado | Criterio de aceptación |
 |---|---|---|---|---|
-| 50.1 | **1** | OG con el titular nuevo; zoom de iOS (ningún `<input>` < 16 px); `tracks.json`: rango de AZ-900/DP-900 y «Arquitectura e Servicios» | DOING — §7: r1 y r2 REFUTADAS y arregladas; r3 CONFIRMADA (10-27); falta fusión y `check-deployed` | guarda de 16 px en rojo mutada; OG regenerada; `check-deployed` PASS |
+| 50.1 | **1** | OG con el titular nuevo; zoom de iOS (ningún `<input>` < 16 px); `tracks.json`: rango de AZ-900/DP-900 y «Arquitectura e Servicios» | DONE — #350 (`47aacf06`); §7 r3 CONFIRMADA; `check-deployed` PASS 10-28 | guarda de 16 px en rojo mutada; OG regenerada; `check-deployed` PASS |
 | 50.2 | **1** | Landing PR 2: `/certificaciones/clf-c02` ES/EN prerenderizada y lo que falta de ADR-80 §E | TODO | prerender ES/EN; i18n; baselines |
 | 50.3 | **1** | ADR-78 D4–D6: proyectos con dueño, estado y visibilidad, publica el admin; perfil solo `verified`; 200 créditos una vez con `verified` | TODO | `draft` fuera de `list`; Python/JS no pagan, SQL una vez |
 | 50.4 | **2** | ADR-78 D3: tutor por paso con `project_step` (nunca `solution_code`) | TODO | test: el prompt sin `solution_code`; mismo límite diario |
