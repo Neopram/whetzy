@@ -25,7 +25,6 @@ from sqlalchemy.exc import IntegrityError
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.orm import selectinload
 
-import app.services.dkt as _dkt
 from app.core.config import settings
 from app.models.content import Module, Question, Skill, Track
 from app.models.session import Response, StudySession
@@ -42,7 +41,6 @@ from app.schemas.session import (
     SelectionReason,
 )
 from app.services import content_quota, lesson_gate
-from app.services.ab_harness import get_cohort
 from app.services.engine import (
     BKTModel,
     Card,
@@ -468,32 +466,9 @@ async def _select_skill(
     if len(candidate_skill_ids) == 1:
         return candidate_skill_ids[0], "single_candidate"
 
-    # A/B experiment (4.6): DKT cohort uses deep knowledge tracing predictions
-    if get_cohort(user.id) == "dkt":
-        history_result = await db.execute(
-            select(Question.skill_id, Response.correct)
-            .select_from(Response)
-            .join(Question, Response.question_id == Question.id)
-            .join(StudySession, Response.session_id == StudySession.id)
-            .where(
-                StudySession.user_id == user.id,
-                # Same evidence as the BKT arm (C3): placement answers seed
-                # UserSkillState once (`_seed_by_module`) and never go
-                # through `bkt.update`, so the DKT arm must not read them either
-                # or the A/B compares two different histories.
-                StudySession.mode != "placement",
-            )
-            .order_by(Response.created_at.desc())
-            .limit(100)
-        )
-        history_rows = history_result.all()
-        if history_rows:
-            history = [{"skill_id": r[0], "correct": bool(r[1])} for r in reversed(history_rows)]
-            predictions = _dkt.predict(history)
-            if predictions:
-                weights = [1.1 - predictions.get(sid, 0.5) for sid in candidate_skill_ids]
-                return _weighted_choice(candidate_skill_ids, weights), "dkt_prediction"
-
+    # 51.6 (dueño, 2026-10-27): sin brazo DKT. En producción no hay torch y
+    # la mitad de los alumnos elegía skill con una media móvil (`services/dkt.py`
+    # sin LSTM), no con DKT; el A/B comparaba BKT con esa heurística.
     states_result = await db.execute(
         select(UserSkillState.skill_id, UserSkillState.p_known).where(
             UserSkillState.user_id == user.id,
