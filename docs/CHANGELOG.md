@@ -5,6 +5,16 @@ Versioning: [Semantic Versioning](https://semver.org/)
 
 ---
 
+## [Unreleased] — 2026-10-28 (los repasos no se alejan meses por una sesión rápida)
+
+**ES**
+
+- Si respondes muy rápido y bien varias preguntas de la misma habilidad en una sesión, su próximo repaso ya no se va a meses vista: el mismo día, las respuestas siguientes cuentan como «bien», no como «fácil».
+
+**EN**
+
+- If you answer several questions on the same skill quickly and correctly in one session, its next review no longer jumps months ahead: on the same day, later answers count as "good", not "easy".
+
 ## [Unreleased] — 2026-10-27 (campos sin zoom en el iPhone y vista previa al compartir)
 
 **ES**

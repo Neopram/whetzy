@@ -3249,3 +3249,17 @@ Rama `claude/youthful-allen-i8k7zb-auditoria-tracks`, desde `origin/master` (no 
 - Dos notas sin bloquear, para seguimiento: en táctil, el foco de Monaco cae en `div.native-edit-context` de 13 px
   (posible zoom de iOS en el editor de código, sin dispositivo para comprobarlo); y los PNG de marca que reescribe
   `generate-icons.mjs` no coinciden con los del repo (deriva anterior a 50.1).
+
+## 2026-10-28 (2) — 32.7: FSRS-6 se inflaba el mismo día (en producción desde #349)
+
+- #349 (FSRS-6, port de py-fsrs) se fusionó sin limitar la rama de corto plazo. Nuestro FSRS va por skill y se actualiza
+  con cada respuesta, así que una sesión da a la misma skill varios repasos el mismo día; cada Easy (acierto en < 30 %
+  del tiempo esperado) multiplicaba S por ~1,7. Reproducido por el camino real (`_apply_engines`): 10 aciertos rápidos
+  dejaban S = 193,93 y el repaso a 194 días.
+- Arreglo (dueño: «arreglo ya, en el PR de 50.1»): el mismo día que el último repaso de la skill, FSRS recibe como
+  mucho Good (`min(grade, 3)` en `quiz.py`); la nota devuelta para la XP no cambia y el port de `engine/fsrs.py` no se
+  toca. Variante de lo aprobado («una actualización de corto plazo por skill y día»): saberlo exige una columna nueva,
+  como 32.6; limitar la nota evita la inflación sin migración.
+- `tests/unit/test_fsrs_misma_sesion.py`: 10 Easy el mismo día (rojo: 193,93; verde: ≤ 8,30), fallo y recuperación el
+  mismo día, Easy con días de por medio sí bonifica, nota devuelta 4. Mutación (sin el límite) en rojo y restaurada.
+  42 tests de FSRS y 185 de quiz/progreso/duelos en verde; ruff limpio.
