@@ -23,7 +23,11 @@ from app.schemas.progress import (
 )
 from app.services import dkt as dkt_service
 from app.services import lesson_gate
-from app.services.engine.domain_thresholds import MASTERY_THRESHOLD, is_mastered
+from app.services.engine.domain_thresholds import (
+    MASTERY_THRESHOLD,
+    evidence_band,
+    is_mastered,
+)
 from app.services.quiz import count_due_reviews
 
 
@@ -143,6 +147,7 @@ async def get_skill_breakdown(
         p_known = state.p_known if state else 0.0
         attempts = state.attempts if state else 0
         correct_count = state.correct_count if state else 0
+        practice = state.practice_attempts if state else 0
         breakdown.append(
             SkillMasteryDetail(
                 skill_id=skill.id,
@@ -154,7 +159,9 @@ async def get_skill_breakdown(
                 attempts=attempts,
                 correct_count=correct_count,
                 accuracy=round(correct_count / attempts, 4) if attempts else 0.0,
-                mastered=is_mastered(p_known, state.practice_attempts if state else 0),
+                mastered=is_mastered(p_known, practice),
+                practice_attempts=practice,
+                band=evidence_band(p_known, practice, attempts, correct_count),
                 fsrs_due=state.fsrs_due if state else None,
                 dkt_probability=dkt_probs.get(skill.id),
             )
@@ -250,6 +257,11 @@ async def get_curriculum(db: AsyncSession, user: User, track_id: str) -> Curricu
                 mastered=is_mastered(mastery_by_skill.get(s.id, 0.0), practice_by_skill.get(s.id, 0)),
                 attempts=attempts_by_skill.get(s.id, 0),
                 correct_count=correct_by_skill.get(s.id, 0),
+                practice_attempts=practice_by_skill.get(s.id, 0),
+                band=evidence_band(
+                    mastery_by_skill.get(s.id, 0.0), practice_by_skill.get(s.id, 0),
+                    attempts_by_skill.get(s.id, 0), correct_by_skill.get(s.id, 0),
+                ),
                 lesson_seen=s.id in seen_skill_ids,
                 practice_unlocked=s.id in unlocked_skill_ids,
             )

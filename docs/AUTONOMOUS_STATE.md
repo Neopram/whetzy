@@ -25,7 +25,7 @@
 | Modelo LLM | `qwen/qwen3.8-27b` en Groq (llama-3.3-70b NO disponible) |
 | Fuentes de contenido | **Solo gratuitas y legales** (ADR-11): reutilizable = MIT / Apache-2 / BSD / CC BY / CC0 / PSF / dominio público;… |
 | Railway deploy | **AUTOMÁTICO DESDE `master` — el invariante anterior («MANUAL, sin webhook GitHub») es FALSO y llevaba meses ahí.**… |
-| Alembic HEAD | `20261026_report_resolved` (72 migraciones) |
+| Alembic HEAD | `20261027_project_sub_unique` (73 migraciones) |
 | Contenido | **12.037 preguntas** / 35 tracks / 730 skills / **730 lecciones (100 %)** / **1.058 términos glosario**. Tracks 09/10/11 =… |
 
 ### Gotchas verificados
@@ -41,19 +41,18 @@
 
 | Serie | Nombre | DONE/Total | % | Abiertas |
 |---|---|---|---|---|
-| 49 | Sistema Evidencia | 1/4 | 25 % | 49.1, 49.2, 49.4 |
-| 48 | Hoy, tipografía y proyectos | 3/3 | 100 % | — |
+| 51 | El motor medido y mejorado, solo con código | 0/7 | 0 % | 51.1, 51.2, 51.3, 51.4, 51.5, 51.6 +1 |
+| 50 | Decisiones del dueño del 2026-10-27 | 1/6 | 17 % | 50.2, 50.3, 50.4, 50.5, 50.6 |
+| 49 | Sistema Evidencia | 3/4 | 75 % | 49.4 |
 | 43 | Flujo del alumno listo para pruebas | 7/8 | 88 % | 43.6 |
 | 42 | Ultracode: código tras la sincronización | 7/13 | 54 % | 42.1, 42.3, 42.7, 42.8, 42.10, 42.13 |
 | 41 | Documentación al día con el código | 5/6 | 83 % | 41.3 |
 | 40 | Superar a Brilliant y Kodree donde hoy ganan | 1/13 | 8 % | 40.2, 40.3, 40.4, 40.5, 40.6, 40.7 +6 |
 | 39 | Noche 2026-09-26 — incidente de arranque, deuda de calidad y aprobaci… | 32/41 | 78 % | 39.8, 39.9, 39.10, 39.26, 39.27, 39.33 +1 |
-| 38 | Negocio medible — KPIs, pilotos B2B, instructores, afiliados | 6/6 | 100 % | — |
 | 37 | Catálogo uniforme 32 × 10, simulacros reservados y prioridad por dema… | 7/23 | 30 % | 37.1, 37.4, 37.5, 37.6, 37.7, 37.8 +10 |
 | 35 | Lo que el mercado enseña: competencia verificada → producto | 4/5 | 80 % | 35.6 |
 | 34 | Una sola interfaz: todas las pantallas al lenguaje visual de la landi… | 9/11 | 82 % | 34.4, 34.9 |
-| 33 | Operación medible — SLO, restauración y offline idempotente | 1/1 | 100 % | — |
-| 32 | Motor demostrable — calibración y evidencia de aprendizaje | 2/3 | 67 % | 32.2 |
+| 32 | Motor demostrable — calibración y evidencia de aprendizaje | 3/6 | 50 % | 32.2, 32.5, 32.6 |
 | 31 | Fuente única de cifras, staging y migraciones con datos | 3/7 | 50 % | 31.1, 31.5, 31.6, 31.8 |
 | 30 | Integridad del despliegue — incidente de login del 2026-09-24 | 3/4 | 75 % | 30.2 |
 | 29 | Economía cerrada y rails — créditos, referidos, códigos, USDC, creden… | 7/8 | 88 % | 29.9 |
@@ -64,11 +63,9 @@
 | 23 | Dos segmentos, un producto — ES y EN sin mezclar | 3/5 | 60 % | 23.2, 23.3 |
 | 22 | Blindaje, admin y preparación para un millón — todo a coste cero | 0/1 | 0 % | 22.5 |
 | 21 | Legal y fiscal a coste cero — investigación, borradores, gates humanos | 0/4 | 0 % | 21.1, 21.2, 21.5, 21.6 |
-| 20 | Verificación masiva código ↔ docs ↔ prod | 1/1 | 100 % | — |
 | 19 | Lo que Educative y las tiendas exigen — social login, bootcamps, proy… | 2/9 | 22 % | 19.2, 19.3, 19.7, 19.8, 19.9, 19.10 +1 |
 | 18 | Techo de código — todo el catálogo, sin racionar | 1/5 | 20 % | 18.9, 18.10, 18.11, 18.12 |
 | 17 | De quiz a escuela + release definitivo | 0/7 | 0 % | 17.5, 17.6, 17.7, 17.10, 17.14, 17.15 +1 |
-| 16 | CI en rojo | 0/3 | 0 % | — |
 | 14 | La cuña | 0/6 | 0 % | 14.7, 14.8, 14.9, 14.10, 14.13, 14.14 |
 | 11 | Superioridad medible | 1/3 | 50 % | 11.8, 11.9 |
 
@@ -95,19 +92,7 @@
 | 14.10 | 5 | **IRT (θ) — el modelo de Vicks** | BLOCKED (datos) | → LEDGER_HISTORY.md §E · JMLE simulado `b43424c` (#97) → §R |
 | 14.13 | 2 | Cuatro tracks nuevos: Linux/CLI · SQL y bases de datos · Framework… | TODO | →… |
 | 14.14 | 3 | **~50 animaciones Manim para los conceptos que un texto no explica** | TODO | → LEDGER_HISTORY.md §E |
-### 16 — CI en rojo (PRI 0 · sesión ao). Las 3 jobs fallan desde el lote F15–F22
-| ID | PRI | Tarea | Estado | Criterio de aceptación |
-|---|---|---|---|---|
-
-
-| 16.17 | **2** | 16.17 | **RESUELTA** | **RESUELTA** (2026-09-24) → §I |
-
-| 22x | ~~0~~ | **Sesiones y 2FA estaban escritos, probados y sin registrar** | **RESUELTA 2026-09-19 (sesión bj)** —… |
-| 28x | **0** | **El webhook de Paddle aceptaba firmas falsas, y esta publicado en produccion** | **CORREGIDA 2026-09-19 (sesión bj)** —… |
-| 25x | ~~0~~ | **`check_docs.py` da 12 fallos y arreglarlos por el camino corto publicaría cifras falsas** | **RESUELTA 2026-09-24** —… | |
-| 24.5x | **2** | 24.5x | **RESUELTA** | **RESUELTA** `ed680ef` (2026-09-19) → §I |
-| 17.1x | **2** | 17.1x | **RESUELTA** | **RESUELTA** `17dc7b7` (2026-09-24) → §I |
-
+### Serie 16 — CI en rojo (cerrada; detalle en LEDGER_HISTORY §B)
 
 ### 17. De quiz a escuela + release definitivo (web · App Store · Play Store)
 | ID | PRI | Tarea | Estado | Criterio de aceptación |
@@ -184,10 +169,7 @@ uno. Sin H.11 y H.SEED, nada de esta serie existe para un usuario.
 | 19.12 | **2** | Borrado de cuenta con purga real a los 30 días (textos leg… | **DONE** | `b2e3159` → §T |
 | 19.13 | **1** | Proyecto de Xcode en git (`frontend/ios/`), iconos y splash de Whetzy | PARCIAL (preparado, no verificado: H.2, sin Mac) | RUNBOOK «App iOS» |
 
-### 20. Verificación masiva código ↔ docs ↔ prod (abierta 2026-09-18, sesión bf — **ABIERTA 2026-09-18 (H.21 ejecutada)**)
-| ID | PRI | Tarea | Estado | Criterio de aceptación |
-|---|---|---|---|---|
-| 20.7 | **1** | CI ciego: `verify_ci_local.ps1` replica `ci.yml` paso a paso | **DONE** | `d4de5d2` → §T |
+### Serie 20 — Verificación masiva código ↔ docs ↔ prod (cerrada; detalle en LEDGER_HISTORY §B)
 
 ### 21. Legal y fiscal a coste cero — investigación, borradores, gates humanos (abierta 2026-09-18, sesión bf — **H.20 SIGUE ABIERTO** — el…
 | ID | PRI | Tarea | Estado | Criterio de aceptación |
@@ -360,15 +342,11 @@ uno. Sin H.11 y H.SEED, nada de esta serie existe para un usuario.
 | 32.2 | **3** | A/B BKT contra DKT con el framework 24.14 (asignación estable por… | BLOCKED (H.10) | DKT se adopta solo si AUC ≥… · potencia `e7ebd9a` (#97) → §R |
 | 32.3 | **2** | «¿Por qué esta pregunta?»: el scheduler devuelve sus razon… | **DONE** | `d92e164` → §T |
 | 32.4 | **2** | La lección bloquea el quiz (decisión del dueño 2026-09-27) | **DONE** | `b860e83` → §T |
+| 32.5 | **1** | `fsrs.py` → FSRS-6 (py-fsrs) | **PARCIAL** (PR) | → §U |
+| 32.6 | **2** | FSRS lee `updated_at` | TODO | → §U |
+| 32.7 | **1** | FSRS no se infla el mismo día (nota ≤ Good) | DONE — §7 CONFIRMADA 10-28 (`b04f6a5f`) | 10 Easy: S 193,9 → 8,3 |
 
-### 33. Operación medible — SLO, restauración y offline idempotente (del plan del 2026-09-24; ídem)
-
-> **Estado:** `HECHA` (1/1). **PRI:** 2.
-
-| ID | PRI | Tarea | Estado | Criterio de aceptación |
-|---|---|---|---|---|
-| 33.1 | **2** | Ensayo de restauración mensual con… | **DONE** | `5cd5ed8` → §T |
-
+### Serie 33 — Operación medible — SLO, restauración y offline idempotente (cerrada; detalle en LEDGER_HISTORY §B)
 
 ### 34. Una sola interfaz: todas las pantallas al lenguaje visual de la landing (abierta 2026-09-24, a petición del dueño)
 
@@ -439,18 +417,7 @@ uno. Sin H.11 y H.SEED, nada de esta serie existe para un usuario.
 | 37.24 | **1** | Poblar el banco de simulacro reservado (2× la longitud del examen… | PARCIAL — 219/1.040 (2026-10-13); flag en `False`; cómo retomar en `scripts/content_qa/reservadas_37_24/README.md` | reservadas ≥ 2 × `exam_question_count` en las 8 con L publicada y flag en `True` → §T |
 | 37.25 | **1** | Piloto de autoría (ADR-59): 10 ítems de una skill de track… | **DONE** | → §T |
 
-### 38. Negocio medible — KPIs, pilotos B2B, instructores, afiliados (ADR-47; abierta 2026-09-24)
-
-> **Estado:** `HECHA` (6/6). **PRI:** 2.
-
-| ID | PRI | Tarea | Estado | Criterio de aceptación |
-|---|---|---|---|---|
-| 38.1 | **2** | Precios: una sola fuente = ADR-41 (dueño): Pro 14,99 $ · P… | **DONE** | `cf2fc58` → §T |
-| 38.2 | **2** | Oferta de 3 pilotos B2B gratuitos (ADR-22): documento ES/EN (qué dam… | DONE | → §O |
-| 38.3 | **2** | Dossier de afiliación Python Institute y CompTIA (archive/whetzy_es… | DONE | → §O |
-| 38.5 | **3** | Página `/evidence` como única prueba social (19.8, 30.1)… | **DONE** | → §T |
-| 38.6 | **2** | Pro Max = tutor IA ilimitado; Pro con cupo diario (ADR-49)… | **DONE** | `843015e` → §T |
-| 38.7 | **2** | Certificación a 39,99 $ de pago único (ADR-49). Hoy los tr… | **DONE** | `843015e` → §T |
+### Serie 38 — Negocio medible — KPIs, pilotos B2B, instructores, afiliados (cerrada; detalle en LEDGER_HISTORY §B)
 
 ### 39. Noche 2026-09-26 — incidente de arranque, deuda de calidad y aprobación en bloque (ADR-50)
 
@@ -576,26 +543,45 @@ uno. Sin H.11 y H.SEED, nada de esta serie existe para un usuario.
 
 ### Serie 47 — Lenguaje visual «estilo Duo» (11/11 DONE; detalle en LEDGER_HISTORY §B)
 
-### 48. Hoy, tipografía y proyectos (decisiones del dueño del 2026-10-26; ADR-75)
+### Serie 48 — Hoy, tipografía y proyectos (3/3 DONE; detalle en LEDGER_HISTORY §B)
 
-> **Estado:** `HECHA` (3/3). **PRI:** 1. Un PR por fila desde `master` (ADR-45); 48.2 tras fusionarse 48.1 (las dos regeneran baselines de Hoy).
+### 49. Sistema Evidencia (prototipos del 2026-10-26; ADR-80 firmada)
 
-| ID | PRI | Tarea | Estado | Criterio de aceptación |
-|---|---|---|---|---|
-| 48.1 | **1** | Hoy «una sola acción» (ADR-75): «Hoy toca» (`lib/todayAction.ts`), «Tu estado» plegado, tira de racha y misiones; fuera «Otras rutas», «Herramientas» y «Repaso pendiente»; hitos y comodines a Cartera | DONE — §7 CONFIRMADA, ronda 2 (#338, `0b104f6a`; ronda 1 REFUTADA: con el currículo caído no se podía repasar): vitest 1584, mutaciones en rojo, e2e entera 236 (+2 omitidos) y de Hoy 31/31 | `todayAction` 7/7 y `homeScreen.unaAccion` 10/10; mutaciones en rojo; `primer-minuto` (palanca sin scroll a 390), `hoy-47` (CLS < 0,01; axe plegado y abierto), proyectos por Rutas; visual 64/64 sin `-u`; antes/después en `ui-snapshots/hoy-una-accion` |
-| 48.2 | **2** | Tipografía sin rediseño: tokens de interlineado y tracking, suelo de 11 px, ningún literal en `font-size`/`line-height`/`letter-spacing` | DONE — ADR-79 (`ca5ff5d2`); §7 CONFIRMADA, ronda 3 (1 REFUTADA: excepción de Monaco; 2 NO REPRODUCIBLE: `tokenPx` lanzaba): excepciones `[]`, M1-M11 en rojo, vitest 1648, visual 64/64, e2e entera 241 (+2 de Apple arreglados) | guarda `tipografia.tokens` verde con excepciones `[]` y roja con 5 mutaciones; visual 64/64 sin `-u` |
-| 48.3 | **1** | ADR de Proyectos (PROPUESTA): verificación de Python/JS, contenido curado, tutor por paso, creadores, entradas y créditos | DONE — ADR-78 (`c5b9c421`); §7 CONFIRMADA (dos citas corregidas: guarda de D1 y modos del tutor) | ADR con hechos citados `fichero:línea`; firma del dueño en la cola humana (H.64) |
-
-### 49. Sistema Evidencia (prototipos del 2026-10-26; ADR-80 PROPUESTA)
-
-> **Estado:** `ABIERTA` (1/4). **PRI:** 1. Un PR por fila (ADR-45). Firma de A/B/C y preguntas abiertas: H.65.
+> **Estado:** `ABIERTA` (3/4). **PRI:** 1. Un PR por fila (ADR-45). ADR-80 firmada el 2026-10-27 (H.65).
 
 | ID | PRI | Tarea | Estado | Criterio de aceptación |
 |---|---|---|---|---|
-| 49.1 | **1** | Oleada 1: marcas y mapa; Hoy, Preparación, UiKit | DOING — fusionada (#342, `9f5f397c`): vitest 1669, visual 64/64, e2e 243, `check-deployed` PASS; falta §7 | verificador §7 |
-| 49.2 | **2** | Oleada 2a: marcas en el resumen del quiz (celdas de la sesión) y en Rutas (detalle y fila) | DOING — vitest 1671, M1-M3 en rojo, visual 64/64, e2e 81/81 | §7 y fusión |
-| 49.4 | **2** | Oleada 2b: catálogo por áreas y `level` por ruta (C); Yo con racha por días (falta endpoint) | TODO | firma de C (H.65) |
+| 49.1 | **1** | Oleada 1: marcas y mapa; Hoy, Preparación, UiKit | DONE — §7 CONFIRMADA 10-27 (#342): vitest 1702, visual 64/64, `check-deployed` PASS, i18n; hallazgos (NaN, axe de la landing) en `edd23d20` | verificador §7 |
+| 49.2 | **2** | Oleada 2a: marcas en el resumen del quiz (celdas de la sesión) y en Rutas (detalle y fila) | DONE — §7 10-27: r1 (`cea1f427`) y r2 (`609a66ab`) arregladas, r3 sin fallo de código (45.136 casos); fusionada en #347 (`f2a89a9e`), `check-deployed` PASS | §7 y fusión |
+| 49.4 | **2** | Oleada 2b: catálogo C completo (3 pestañas, 8 áreas, `level` por ruta; H.65); Yo con racha por días tras 50.5 | TODO | C firmada; endpoint de actividad |
 | 49.3 | **2** | Oleada 3: landing sobre Evidencia y sin comparativa; la lleva la sesión `eager-turing` (dueño, 2026-10-26), tras #342 | DONE — `bbf1255b`; §7 CONFIRMADA (corregidos dos «Empieza gratis» y «tu evidencia») | hero prerenderizado; i18n; baselines |
+
+### 50. Decisiones del dueño del 2026-10-27 (ADR-78 y ADR-80 firmadas; ADR-81)
+
+> **Estado:** `ABIERTA` (0/6). **PRI:** 1. En serie, un PR por fila (ADR-45), tras 49.1–49.2.
+
+| ID | PRI | Tarea | Estado | Criterio de aceptación |
+|---|---|---|---|---|
+| 50.1 | **1** | OG con el titular nuevo; zoom de iOS (ningún `<input>` < 16 px); `tracks.json`: rango de AZ-900/DP-900 y «Arquitectura e Servicios» | DONE — #350 (`47aacf06`); §7 r3 CONFIRMADA; `check-deployed` PASS 10-28 | guarda de 16 px en rojo mutada; OG regenerada; `check-deployed` PASS |
+| 50.2 | **1** | Landing PR 2: `/certificaciones/clf-c02` ES/EN prerenderizada y lo que falta de ADR-80 §E | TODO | prerender ES/EN; i18n; baselines |
+| 50.3 | **1** | ADR-78 D4–D6: proyectos con dueño, estado y visibilidad, publica el admin; perfil solo `verified`; 200 créditos una vez con `verified` | TODO | `draft` fuera de `list`; Python/JS no pagan, SQL una vez |
+| 50.4 | **2** | ADR-78 D3: tutor por paso con `project_step` (nunca `solution_code`) | TODO | test: el prompt sin `solution_code`; mismo límite diario |
+| 50.5 | **2** | ADR-80: «N de M con respuestas»; `band_unlocked` del servidor; endpoint de actividad por día (la banda pasó a 51.1) | TODO | evento en `events[]`; contrato fx |
+| 50.6 | **2** | ADR-81 B1: `Figure` con `source` y guarda sin cifras literales en JSX; B5 con desglose de XP del servidor; B2–B3 | TODO | guarda en rojo mutada |
+
+### 51. El motor medido y mejorado, solo con código (dueño 2026-10-27/28; ADR-81 #6-#8)
+
+> **Estado:** `ABIERTA` (0/7). **PRI:** 1. Antes de 50.2 (dueño). Un PR por fila. Las filas son el plan.
+
+| ID | PRI | Tarea | Estado | Criterio de aceptación |
+|---|---|---|---|---|
+| 51.1 | **1** | Banda en el servidor (`core/mastery.evidence_band`), solo con práctica; la app la consume | DOING — §7 CONFIRMADA 10-28 (su hueco, `practice` sin vigilar en las marcas, cerrado con guarda); falta fusión | tabla compartida en rojo mutada en las dos suites |
+| 51.2 | **1** | Simulador del motor entero con alumnos sintéticos de modelos distintos | TODO | reproducible con semilla |
+| 51.3 | **1** | Métricas (falso «Fuerte», θ, FSRS, Elo) y puerta `slow` | TODO | puerta en rojo al mutar el motor |
+| 51.4 | **2** | Arreglos medidos: BKT con olvido o tope, selector, repaso/nuevo, prueba de nivel, K | TODO | informe antes/después |
+| 51.5 | **2** | Registrar política y R de FSRS por respuesta; evaluación fuera de línea | TODO | migración por `alembic revision` |
+| 51.6 | **2** | Retirar la rama DKT heurística del A/B (dueño: opción B) | TODO | A/B entre cosas reales |
+| 51.7 | **3** | `/evidence` con el informe del simulador | TODO | «alumnos simulados» |
 
 ## 3. Cola HUMAN-BLOCKED
 
@@ -641,8 +627,9 @@ uno. Sin H.11 y H.SEED, nada de esta serie existe para un usuario.
 | H.57 | Modelos: CLAUDE.md dice Haiku 4.5 y prohíbe Fable; el entorno ofrece otros. La tabla no se cambia hasta que decidas | Dueño |
 | H.58 | Las 119 preguntas del barrido de la Oleada 0 (`docs/archive/verificacion/claims-2026-10-16.md`, «Escalados»), con la opción recomendada primero | Dueño |
 | H.62 | **Hecha** 2026-10-17 — verificación en dos pasos activa en la cuenta del dueño (requisito B7 de 44.1; `PLAN_BACKOFFICE.md` §4) | Dueño |
-| H.64 | Firmar ADR-78 (Proyectos): D1–D6 con la opción recomendada primero; hasta la firma no se construye nada | Dueño |
-| H.65 | Firmar ADR-80 (A/B/C); decidir marcas en duelos, `skills_assessed` y `band_unlocked` | Dueño |
+| H.64 | **DECIDIDA** 2026-10-27: ADR-78 firmada (D2 mantiene la pausa; racha y dominio del perfil, abiertos) → 50.3–50.4 | Dueño |
+| H.65 | **DECIDIDA** 2026-10-27: ADR-80 firmada (C completa) → 49.4, 50.5 |
+| H.66 | CI sin runner otra vez (`runner_id: 0`, 2 s; serie 49 y #345): revisar Actions (ADR-81 #4) | Dueño |
 
 ## 5. Bitácora de decisiones
 

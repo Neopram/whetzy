@@ -135,6 +135,10 @@
   --le-fs-apple: 1.1875rem; /* 19px */
   /* Campos en móvil: por debajo de 16px iOS hace zoom al enfocar. */
   --le-fs-input: 1rem;      /* 16px */
+  /* Un campo de texto: su tamaño de escritorio, y en el móvil (≤ 480px, global.css)
+     sube a --le-fs-input. Lo usan los módulos: su clase pisa al `input` de global.css (50.1). */
+  --le-fs-field: var(--le-fs-base);
+  --le-fs-fieldsm: var(--le-fs-sm);
   /* Código en línea dentro de un párrafo: relativo al texto que lo rodea. */
   --le-fs-code: 0.9em;
 

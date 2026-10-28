@@ -55,6 +55,12 @@ describe('ProgressMap: marca de evidencia en el detalle (ADR-80, oleada 2)', () 
     fireEvent.click(screen.getByRole('button', { name: /^Skill c ·/ }));
     expect(within(screen.getByTestId('path-detail')).queryByTestId('evidence-marks')).toBeNull();
   });
+
+  it('51.1: lo que falta para la banda lo cuenta la práctica, no todas las respuestas', () => {
+    renderMap({ modules: [mod('m1', 1, [sk('d', { attempts: 9, correct_count: 6, practice_attempts: 3, lesson_seen: true })])] });
+    fireEvent.click(screen.getByRole('button', { name: /^Skill d ·/ }));
+    expect(within(screen.getByTestId('path-detail')).getByRole('img', { name: '9 respuestas · 6 aciertos · 4 más y recibe banda' })).toBeTruthy();
+  });
 });
 
 describe('ProgressMap por skill (47.4)', () => {

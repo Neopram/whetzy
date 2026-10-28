@@ -1195,14 +1195,17 @@ function SessionSummary({
                     <BandChip band={bandForSkill(s)} />
                   </span>
                   {/* ADR-80 (oleada 2): la marca después de la sesión; las celdas
-                      que entran animadas son las respuestas de esta sesión (la
-                      diferencia de intentos entre el «antes» y el «después»). */}
+                      que entran animadas son las respuestas de esta sesión (lo
+                      que hay de más entre el «antes» y el «después»). Sin
+                      «antes» (falló /progress/skills) no se sabe cuáles son: no
+                      se anima ninguna, en vez de todo el historial. */}
                   <EvidenceMarks
                     attempts={s.attempts}
                     correct={s.correct_count}
+                    practice={s.practice_attempts}
                     band={bandForSkill(s)}
                     size="sm"
-                    fresh={Math.max(0, s.attempts - (prev?.attempts ?? 0))}
+                    since={before ? { attempts: prev?.attempts ?? 0, correct: prev?.correct_count ?? 0 } : undefined}
                     className={styles.movedMarks}
                   />
                 </motion.li>

@@ -143,6 +143,38 @@ describe('QuizScreen v2', () => {
     expect((fresh[0] as HTMLElement).dataset.cell).toBe('ok');
   });
 
+  it('ADR-80: con un fallo previo, el acierto de la sesión anima un lleno, no el anillo (§7 de 49.2)', async () => {
+    skills.mockReset();
+    skills
+      .mockResolvedValueOnce([{ ...skill(0.2), attempts: 2, correct_count: 1 }])
+      .mockResolvedValueOnce([{ ...skill(0.45), attempts: 3, correct_count: 2 }]);
+    render(<QuizScreen />);
+    await screen.findByText('¿Cuánto es 1 + 1?');
+    await effectsRun();
+    fireEvent.keyDown(window, { key: '2' });
+    await screen.findByText('Uno más uno es dos.');
+    fireEvent.keyDown(window, { key: 'Enter' });
+    const moved = await screen.findByRole('region', { name: i18n.t('quiz.skillsMoved') });
+    const marks = within(moved).getByRole('img', { name: '3 respuestas · 2 aciertos · 4 más y recibe banda' });
+    const cells = [...marks.querySelectorAll('i')];
+    expect(cells.map((c) => c.hasAttribute('data-new'))).toEqual([false, true, false, false, false, false, false]);
+    expect(cells[1].dataset.cell).toBe('ok');
+  });
+
+  it('ADR-80: sin «antes» (falló /progress/skills) no se anima el historial entero', async () => {
+    skills.mockReset();
+    skills.mockRejectedValueOnce(new Error('red')).mockResolvedValueOnce([{ ...skill(0.45), attempts: 3, correct_count: 2 }]);
+    render(<QuizScreen />);
+    await screen.findByText('¿Cuánto es 1 + 1?');
+    await effectsRun();
+    fireEvent.keyDown(window, { key: '2' });
+    await screen.findByText('Uno más uno es dos.');
+    fireEvent.keyDown(window, { key: 'Enter' });
+    const moved = await screen.findByRole('region', { name: i18n.t('quiz.skillsMoved') });
+    const marks = within(moved).getByRole('img', { name: '3 respuestas · 2 aciertos · 4 más y recibe banda' });
+    expect(marks.querySelectorAll('[data-new]')).toHaveLength(0);
+  });
+
   it('las letras también eligen opción (c = tercera)', async () => {
     render(<QuizScreen />);
     await screen.findByText('¿Cuánto es 1 + 1?');

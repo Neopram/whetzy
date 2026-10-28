@@ -1940,7 +1940,7 @@ en la app».
 | 4 | Manifiesto de privacidad iOS | `PrivacyInfo.xcprivacy` pasa del borrador de `docs/store/ios/` al target de Xcode (`frontend/ios/App/App/`, fase Resources). Fuera «datos de errores» (no hay SDK de Sentry en la app); dentro «nombre» y «otro contenido del usuario» (mensajes al tutor y reportes). | `iosPrivacyManifest.test.ts` |
 | 5 | Lo que no resuelve | La guía 3.1.3(b) solo deja usar en la app lo comprado en la web si también se puede comprar dentro ("provided those items are also available as in-app purchases within the app"). **iOS no se envía hasta tener el cliente de RevenueCat** (17.14, B1 de la checklist). | checklist de App Store |
 
-## ADR-78 — Proyectos: verificación, contenido, tutor, creadores, entradas y créditos (PROPUESTA de la sesión, 2026-10-26; pendiente de firma, H.64)
+## ADR-78 — Proyectos: verificación, contenido, tutor, creadores, entradas y créditos (PROPUESTA de la sesión, 2026-10-26; FIRMADA por el dueño el 2026-10-27, H.64: ver «Firma» al final)
 
 **Origen.** El 2026-10-26 el dueño pidió quitar «Herramientas» de Hoy (hecho en ADR-75) e investigar dónde
 crea el usuario proyectos: plantillas, pasos tipo cuestionario y huecos, subir PDF, la guía de la IA de
@@ -2002,6 +2002,21 @@ GitHub, revisión por pares (40.8), grupos de estudio (40.7), vídeo y la app na
 notas bajo ADR-61 §6 y ADR-62; ledger 37.11 (desbloqueo solo de proyectos), 40.8, 43.6 y 28.5, y una fila nueva
 por cada decisión firmada.
 
+**Firma (dueño, 2026-10-27, H.64).** Transcrita de su mensaje: «d1- dejarlo como esta d2- mantener pausa d3- si
+activarlo de manera avanzada d4- procede a dejarlo todo perfectamente preparado d5- recomendacion d6- procede», y
+«todo el resto todas las recomendaciones».
+
+| # | Firmado |
+|---|---|
+| D1 | La recomendada: Python y JS siguen sin `verified`; sin sandbox de servidor. |
+| D2 | **La alternativa (b): se mantiene la pausa de ADR-62 también para proyectos.** No se carga contenido de proyectos; 37.11 sigue BLOCKED. |
+| D3 | Sí, «de manera avanzada»: el tutor con el contexto `project_step` completo (instrucciones, código del alumno y salida de los tests; **nunca** `solution_code`) y los límites del plan. Se construye **sin esperar a D2**; hasta que haya contenido solo lo usa la semilla de e2e (`seed_e2e_project.py`). |
+| D4 | La recomendada, «todo perfectamente preparado»: `owner_id`, `status draft\|review\|published`, `visibility public\|unlisted`, `list` solo con `published`, `PATCH /admin/projects/{id}/status` y la propuesta del instructor por el flujo de aprobación de los cursos. Sin subida de ficheros ni panel tipo GitHub. |
+| D5 | La recomendada: el perfil público enseña solo los `verified`, enmendando ADR-61 §6 en lo que toca a proyectos. Racha y dominio medio del perfil (contradicción 1) **no** se decidieron: siguen abiertos. |
+| D6 | La recomendada: 200 créditos solo con `verified=true`, una vez por proyecto y dentro del tope de 1.500 al mes. |
+
+Las contradicciones 2 a 5 se corrigen como dice «Qué cambia al firmar», en el PR que construya D3–D6 (serie 50).
+
 ## ADR-79 — Tipografía disciplinada sin rediseño (DUEÑO, 2026-10-26)
 
 **Origen.** El dueño juzgó las letras de la app «1/10 frente a la competencia» y eligió, tras la investigación del
@@ -2028,7 +2043,7 @@ Hay un `5xl` para que el titular de la portada no baje de 60 a 48 px. El código
 relativo en vez de `inherit`, que lo habría agrandado. El comentario de la época Nunito en `global.css` se queda,
 porque su razonamiento de privacidad sigue vigente.
 
-## ADR-80 — Sistema Evidencia: una gramática visual para toda la app y la landing (PROPUESTA de la sesión, 2026-10-26; el dueño pidió proceder; firma de A/B/C en H.65)
+## ADR-80 — Sistema Evidencia: una gramática visual para toda la app y la landing (PROPUESTA de la sesión, 2026-10-26; el dueño pidió proceder; FIRMADA el 2026-10-27, H.65: ver «Firma» al final)
 
 **Origen.** El dueño pidió, sobre dos capturas de Hoy y de Preparación (2026-10-26), detalles «realmente útiles,
 interactivos y parte de la gamificación» para la tarjeta de repasos y una alternativa al detalle por dominio, que
@@ -2084,3 +2099,32 @@ ceremonia de nivel 4?
 >   práctica con recibo mini, el título «Lo que ves es lo que sabes» y la imagen OG
 >   (`scripts/generate-icons.mjs:118` aún tiene el titular viejo). Van en otro PR, con la página
 >   `/certificaciones/clf-c02` y el pre-render ES/EN.
+
+**Firma (dueño, 2026-10-27, H.65).** Transcrita de su mensaje: «3.1 alternativa, 3.2 recomendacion, 3.3
+recomendacion, 3.4 recomenzacion, 3.5 recomendacion».
+
+| # | Firmado |
+|---|---|
+| A y B | Como están construidas (49.1, 49.2; la alternativa de 3.1 solo cambia C). |
+| C | **La completa**: tres pestañas (Aprender con las 8 áreas, Certificarse por proveedor, Rutas profesionales) y `level` por ruta en `tracks.json` con `content_loader` (49.4). |
+| Duelos | Suman marcas si el servidor ya los cuenta como intentos, y los cuenta: `quiz.py:188-189` copia `attempts` y `correct_count` del BKT para todas las fuentes. Nada que construir. Hallazgo: la puerta del servidor solo cuenta práctica (`practice_attempts`, `evidence_policy.py:39`) y la banda del cliente cuenta `attempts` (`lib/evidenceBand.ts:21-22`), así que 7 respuestas de duelo pintan banda en el cliente sin pasar la puerta del servidor. Va como fila aparte (50.5). |
+| `skills_assessed` | «N de M con respuestas», contado con `attempts > 0`, en vez de «N de M skills practicadas». |
+| `band_unlocked` | Sí: `FxEvent` del servidor en `events[]` para la ceremonia de nivel 4. |
+| Racha en Yo | Endpoint de actividad por día después de `band_unlocked`, y el calendario en Yo. |
+
+## ADR-81 — Decisiones del dueño del 2026-10-27: orden de trabajo, B1–B7, datos y CI (DUEÑO, 2026-10-27)
+
+**Origen.** Las preguntas que dejaron las sesiones `eager-turing` y `keen-maxwell` al cerrarse, juntadas en
+`youthful-allen`. El dueño contestó «1.a», «5. 345 lo fusiono yo», «6 recomendacion» y «todo el resto todas las
+recomendaciones». Las firmas de ADR-78 y ADR-80 van en sus propias ADR.
+
+| # | Decisión | Hechos |
+|---|---|---|
+| 1 | Orden: después de cerrar 49.1 y 49.2, un PR pequeño con la imagen OG y el zoom de iOS en los campos; luego el PR 2 de la landing (`/certificaciones/clf-c02` en ES y EN y lo que falta de ADR-80 §E). | OG: `frontend/scripts/generate-icons.mjs:118` aún tiene el titular viejo. Zoom: `--le-fs-input` (`global.css:236`) lo rebajan `NewsletterForm.module.css:9`, `DeleteAccountScreen.module.css:54`, `widget.module.css:19` (`fs-base`) y `ReportQuestion.module.css:34` (`fs-xs`); falta medir qué cae sobre un `<input>` real. |
+| 2 | B1–B7 (propuesta de `eager-turing` sobre el prototipo «Next Level», nunca en el repo): **B1** sí, `Figure` con `source` y una guarda contra cifras literales en JSX. **B4, B6, B7** ya existen: `ExamMap` usa `weight_pct` como ancho (`ExamMap.tsx:41`), Hoy apaga la llama hasta la primera respuesta (`HomeScreen.tsx:428`) y el camino marca los repasos vencidos (`ProgressMap.tsx:91`). **B5** necesita el desglose en el servidor: `QuizAnswerResponse` lleva `xp_earned`, `combo` y `grade`, no el desglose (`schemas/session.py:141-149`). **B2 y B3** tras la serie 49, en esta sesión. | Comprobado el 2026-10-27 en `master` `5d7cf44d`. |
+| 3 | Datos de `tracks.json`: quitar el rango 40–60 de AZ-900 y DP-900 que su `format_source` dice no publicado, y corregir «Arquitectura e Servicios de Azure» (`dom4402`). No es contenido nuevo (ADR-62). | — |
+| 4 | CI: los jobs vuelven a quedarse sin runner (`runner_id: 0`, 2 s), visto en los PR de la serie 49 y #345. H.13 está cerrada desde el 2026-10-22: es una caída nueva, H.66. Causa sin comprobar. | — |
+| 5 | #345 lo fusiona el dueño. | — |
+| 6 | Serie 51 (el motor medido con un simulador, solo código) va **tras 50.1 y antes de 50.2** (dueño, 2026-10-27). 51.1 absorbe la parte de la banda de 50.5. | Plan contrastado con el código el 2026-10-27 (filas 51.1–51.7 del ledger). |
+| 7 | La rama «DKT» del A/B se retira ahora (opción B, dueño 2026-10-27): sin torch en producción es una media móvil (`services/dkt.py`) y el A/B no compara lo que dice; el LSTM vuelve con datos del piloto (H.10). | `requirements.txt` sin torch. |
+| 8 | **La banda de una skill cuenta solo la práctica** (dueño, 2026-10-28), como la puerta de `is_mastered` (ADR-63): un duelo mueve el dominio pero no da banda por sí solo. Las marcas siguen contando todas las respuestas (H.65); lo que falta para la banda, solo práctica. La regla vive en `core/mastery.evidence_band` y la app la recibe en `/progress`. | Antes, 7 respuestas de duelo pintaban banda en la app y el servidor decía que faltaba evidencia (`lib/evidenceBand.ts` contaba `attempts`; `quiz.py:188-191`). |

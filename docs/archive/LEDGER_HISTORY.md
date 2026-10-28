@@ -281,6 +281,63 @@
 | 47.9 | **1** | Panel del dueño: clientes tipados y contrato con el backend; Resumen, Crecimiento, Ingresos, Economía, Contenido, Operaciones, Seguridad, RGPD e Instructores con gráficos | DONE — §7 CR, ronda 13 (#330): contrato de 26 lecturas; axe y táctiles en `/admin` | 0 casillas vacías por campo ausente (test de contrato); mock del e2e con la forma real; axe y táctiles en `/admin` |
 | 47.10 | **1** | Hoy por dominios: resumen por dominio (certificación) o módulo (aprendizaje) en lugar de «Tu territorio»; «Practicar» acota el quiz por `module_id`/`domain_id` (uno como mucho; persiste en `StudySession`, migración `20261026_quiz_scope`) | DONE — §7 CONFIRMADA, ronda 3 (#334, `1adde3fe`; rondas 1–2 REFUTADAS y corregidas: repasos y primera respuesta fuera del alcance): quiz 100/100, mutación 2 rojos, sonda 5/5; vitest 1565; `check_docs` PASSED. `force_question_id` (solo dev) ignora el alcance | `homeGroupSummary` 6/6; dos alcances → 422; el alcance manda en repasos y tras la primera respuesta; `home.territory` fuera de ES/EN; antes/después en `ui-snapshots/hoy-por-dominios` |
 
+### 48. Hoy, tipografía y proyectos (decisiones del dueño del 2026-10-26; ADR-75)
+
+> **Estado:** `HECHA` (3/3; retirada de §2 el 2026-10-27, firmas de H.64/H.65, guarda de tamaño). **PRI:** 1. Un PR por fila desde `master` (ADR-45); 48.2 tras fusionarse 48.1 (las dos regeneran baselines de Hoy).
+
+| ID | PRI | Tarea | Estado | Criterio de aceptación |
+|---|---|---|---|---|
+| 48.1 | **1** | Hoy «una sola acción» (ADR-75): «Hoy toca» (`lib/todayAction.ts`), «Tu estado» plegado, tira de racha y misiones; fuera «Otras rutas», «Herramientas» y «Repaso pendiente»; hitos y comodines a Cartera | DONE — §7 CONFIRMADA, ronda 2 (#338, `0b104f6a`; ronda 1 REFUTADA: con el currículo caído no se podía repasar): vitest 1584, mutaciones en rojo, e2e entera 236 (+2 omitidos) y de Hoy 31/31 | `todayAction` 7/7 y `homeScreen.unaAccion` 10/10; mutaciones en rojo; `primer-minuto` (palanca sin scroll a 390), `hoy-47` (CLS < 0,01; axe plegado y abierto), proyectos por Rutas; visual 64/64 sin `-u`; antes/después en `ui-snapshots/hoy-una-accion` |
+| 48.2 | **2** | Tipografía sin rediseño: tokens de interlineado y tracking, suelo de 11 px, ningún literal en `font-size`/`line-height`/`letter-spacing` | DONE — ADR-79 (`ca5ff5d2`); §7 CONFIRMADA, ronda 3 (1 REFUTADA: excepción de Monaco; 2 NO REPRODUCIBLE: `tokenPx` lanzaba): excepciones `[]`, M1-M11 en rojo, vitest 1648, visual 64/64, e2e entera 241 (+2 de Apple arreglados) | guarda `tipografia.tokens` verde con excepciones `[]` y roja con 5 mutaciones; visual 64/64 sin `-u` |
+| 48.3 | **1** | ADR de Proyectos (PROPUESTA): verificación de Python/JS, contenido curado, tutor por paso, creadores, entradas y créditos | DONE — ADR-78 (`c5b9c421`); §7 CONFIRMADA (dos citas corregidas: guarda de D1 y modos del tutor) | ADR con hechos citados `fichero:línea`; firma del dueño en la cola humana (H.64) |
+
+### 16 — CI en rojo (PRI 0 · sesión ao). Las 3 jobs fallan desde el lote F15–F22
+| ID | PRI | Tarea | Estado | Criterio de aceptación |
+|---|---|---|---|---|
+
+
+| 16.17 | **2** | 16.17 | **RESUELTA** | **RESUELTA** (2026-09-24) → §I |
+
+| 22x | ~~0~~ | **Sesiones y 2FA estaban escritos, probados y sin registrar** | **RESUELTA 2026-09-19 (sesión bj)** —… |
+| 28x | **0** | **El webhook de Paddle aceptaba firmas falsas, y esta publicado en produccion** | **CORREGIDA 2026-09-19 (sesión bj)** —… |
+| 25x | ~~0~~ | **`check_docs.py` da 12 fallos y arreglarlos por el camino corto publicaría cifras falsas** | **RESUELTA 2026-09-24** —… | |
+| 24.5x | **2** | 24.5x | **RESUELTA** | **RESUELTA** `ed680ef` (2026-09-19) → §I |
+| 17.1x | **2** | 17.1x | **RESUELTA** | **RESUELTA** `17dc7b7` (2026-09-24) → §I |
+
+> Retirada de §2 el 2026-10-27 (todas sus filas resueltas; guarda de tamaño, para que quepan 50.1 y #349).
+
+### 20. Verificación masiva código ↔ docs ↔ prod (abierta 2026-09-18, sesión bf — **ABIERTA 2026-09-18 (H.21 ejecutada)**)
+| ID | PRI | Tarea | Estado | Criterio de aceptación |
+|---|---|---|---|---|
+| 20.7 | **1** | CI ciego: `verify_ci_local.ps1` replica `ci.yml` paso a paso | **DONE** | `d4de5d2` → §T |
+
+> Retirada de §2 el 2026-10-28 (cerrada; guarda de tamaño, para abrir la serie 51).
+
+### 33. Operación medible — SLO, restauración y offline idempotente (del plan del 2026-09-24; ídem)
+
+> **Estado:** `HECHA` (1/1). **PRI:** 2.
+
+| ID | PRI | Tarea | Estado | Criterio de aceptación |
+|---|---|---|---|---|
+| 33.1 | **2** | Ensayo de restauración mensual con… | **DONE** | `5cd5ed8` → §T |
+
+> Retirada de §2 el 2026-10-28 (cerrada; guarda de tamaño, para abrir la serie 51).
+
+### 38. Negocio medible — KPIs, pilotos B2B, instructores, afiliados (ADR-47; abierta 2026-09-24)
+
+> **Estado:** `HECHA` (6/6). **PRI:** 2.
+
+| ID | PRI | Tarea | Estado | Criterio de aceptación |
+|---|---|---|---|---|
+| 38.1 | **2** | Precios: una sola fuente = ADR-41 (dueño): Pro 14,99 $ · P… | **DONE** | `cf2fc58` → §T |
+| 38.2 | **2** | Oferta de 3 pilotos B2B gratuitos (ADR-22): documento ES/EN (qué dam… | DONE | → §O |
+| 38.3 | **2** | Dossier de afiliación Python Institute y CompTIA (archive/whetzy_es… | DONE | → §O |
+| 38.5 | **3** | Página `/evidence` como única prueba social (19.8, 30.1)… | **DONE** | → §T |
+| 38.6 | **2** | Pro Max = tutor IA ilimitado; Pro con cupo diario (ADR-49)… | **DONE** | `843015e` → §T |
+| 38.7 | **2** | Certificación a 39,99 $ de pago único (ADR-49). Hoy los tr… | **DONE** | `843015e` → §T |
+
+> Retirada de §2 el 2026-10-28 (cerrada; guarda de tamaño, para abrir la serie 51).
+
 ## C. Bloques de descripción de series activas
 
 ### 11 — Superioridad medible (cerrar las brechas honestas)
@@ -2567,3 +2624,10 @@ tenía), con un puntero «→ §T» aquí.
 | H.61 | **Hecha** 2026-10-17 (dueño) — en Railway: `COOKIE_DOMAIN=.whetzy.com`, `API_PUBLIC_BASE_URL` y `OAUTH_REDIRECT_BASE_URL` = `https://api.whetzy.com` (tras desplegar #228). Dicho por el dueño; esta sesión no lee variables de producción | Dueño |
 | H.63 | **Resuelta** 2026-10-17 en #229 — la política publicada dice para qué abre el titular una cuenta (`legal.privacySupportAccess`, ES/EN); «y queda registrado» llega con 44.4 | Dueño |
 | H.60 | **Decidida** 2026-10-17 (dueño): test-out aprobado o ≥ 70 % en la prueba desbloquea la práctica del módulo sin abrir sus lecciones, que no se marcan vistas (ADR-65, nota H.60) | Dueño |
+
+## §U — Texto completo de 32.5 y 32.6 (2026-10-27, guarda de tamaño)
+
+| ID | PRI | Tarea | Estado | Criterio de aceptación |
+|---|---|---|---|---|
+| 32.5 | **1** | `engine/fsrs.py` a FSRS-6 de verdad, portado de py-fsrs 6.3.2 (`main`): los 21 pesos, decaimiento desde w20, estabilidad a corto plazo si el repaso cae a < 1 día del anterior, tope tras fallo `S / e^(w17·w18)`, reversión de D hacia D0(Easy) sin acotar. Revisión del 2026-10-27: los pesos eran un juego de 19 + dos ceros y un fallo el mismo día bajaba S sin que los aciertos siguientes la subieran. Sin migración. Fuera: ajustar pesos con datos propios (H.10) | **PARCIAL** (PR en borrador; `DONE` tras verificador §7 y fusión del dueño) | `tests/unit/test_engine_fsrs.py::TestFSRS6Reference` reproduce vectores de py-fsrs (S, D, R, intervalo); rojo con el código anterior (19 fallos) y verde después; 4 mutaciones (w20, rama de corto plazo, tope tras fallo, D0 acotado) en rojo |
+| 32.6 | **2** | FSRS lee el último repaso de `user_skill_states.updated_at` (`quiz.py`, `last_review=state.updated_at`), y la prueba de nivel (`placement._seed_by_module`) actualiza esa fila sin repaso FSRS: medido el 2026-10-27, una skill con S = 10 repasada hace 5 días pasa a «repasada ahora» tras la prueba, y con 32.5 su siguiente respuesta ese día cae en la rama de corto plazo en vez de en la de largo plazo con 5 días. Necesita columna propia (`fsrs_last_review`) y migración | TODO | test: una prueba de nivel no cambia el `last_review` que ve FSRS; migración por `alembic revision` con relleno desde `updated_at` |

@@ -314,7 +314,7 @@ export function HomeScreen() {
                           {s.days_until_due < 0 ? t('home.overdueDays', { count: -s.days_until_due }) : t('home.dueToday')}
                         </span>
                         {sk && sk.attempts > 0 && (
-                          <EvidenceMarks attempts={sk.attempts} correct={sk.correct_count} band={bandForSkill(sk)} size="sm" className={styles.stackMarks} />
+                          <EvidenceMarks attempts={sk.attempts} correct={sk.correct_count} practice={sk.practice_attempts} band={bandForSkill(sk)} size="sm" className={styles.stackMarks} />
                         )}
                       </li>
                     );
