@@ -1,8 +1,21 @@
 """FSRS-6 (Free Spaced Repetition Scheduler) — 21-parameter DSR model.
 
-Implements the full Difficulty-Stability-Retrievability model from
-open-spaced-repetition. Trained on ~700M Anki reviews; needs 20-30%
-fewer reviews than SM-2 for equal retention.
+Port of the scheduling maths of the official implementation,
+open-spaced-repetition/py-fsrs 6.3.2 (`fsrs/scheduler.py`, branch `main`,
+read on 2026-10-27), without its minute-level learning steps or interval
+fuzz: here every answer is a day-granular review of a whole skill.
+
+- Default weights are py-fsrs's `DEFAULT_PARAMETERS`; w20 is the decay of
+  the forgetting curve, R(t) = (1 + FACTOR · t / S) ^ -w20, where FACTOR is
+  chosen so that R(S) = 0.9.
+- A review less than one day after the previous one (`timedelta.days < 1`,
+  py-fsrs's rule) uses the short-term stability formula (w17-w19). The
+  long-term formulas would see R = 1 there, and the recall update multiplies
+  by e^(w10 · (1 - R)) - 1 = 0: a lapse dropped S but no correct answer on
+  the same day could lift it back up.
+- After a lapse S is capped by S / e^(w17 · w18).
+
+Tests replay py-fsrs reference vectors (`tests/unit/test_engine_fsrs.py`).
 
 Grades: 1=Again, 2=Hard, 3=Good, 4=Easy
 """
@@ -14,14 +27,17 @@ from dataclasses import dataclass
 from datetime import datetime, timedelta
 
 DEFAULTS: list[float] = [
-    0.40255, 1.18385, 3.173, 15.69105,      # w0-w3: initial stability per grade
-    7.1949, 0.5345, 1.4604, 0.0046,          # w4-w7: difficulty params
-    1.54575, 0.1192, 1.01925, 1.9395,        # w8-w11: recall stability update
-    0.11, 0.29605, 2.2698,                   # w12-w14: lapse stability update
-    0.2315, 2.9898,                          # w15-w16: hard penalty, easy bonus
-    0.51655, 0.6621,                         # w17-w18: short-term stability
-    0.0, 0.0,                                # w19-w20: reserved
+    0.212, 1.2931, 2.3065, 8.2956,           # w0-w3: initial stability per grade
+    6.4133, 0.8334, 3.0194, 0.001,           # w4-w7: difficulty params
+    1.8722, 0.1666, 0.796,                   # w8-w10: recall stability update
+    1.4835, 0.0614, 0.2629, 1.6483,          # w11-w14: lapse stability update
+    0.6014, 1.8729,                          # w15-w16: hard penalty, easy bonus
+    0.5425, 0.0912, 0.0658,                  # w17-w19: short-term stability
+    0.1542,                                  # w20: forgetting-curve decay
 ]
+
+STABILITY_MIN = 0.001
+MAXIMUM_INTERVAL = 36500
 
 
 @dataclass
@@ -54,12 +70,15 @@ class FSRSScheduler:
         self,
         params: list[float] | None = None,
         desired_retention: float = 0.9,
+        maximum_interval: int = MAXIMUM_INTERVAL,
     ):
         self.w = list(params or DEFAULTS)
-        assert len(self.w) >= 17
-        while len(self.w) < 21:
-            self.w.append(0.0)
+        if len(self.w) != 21:
+            raise ValueError(f"FSRS-6 expects 21 parameters, got {len(self.w)}")
         self.desired_retention = desired_retention
+        self.maximum_interval = maximum_interval
+        self._decay = -self.w[20]
+        self._factor = 0.9 ** (1.0 / self._decay) - 1.0
 
     def _clamp(self, v: float, lo: float, hi: float) -> float:
         return max(lo, min(hi, v))
@@ -67,23 +86,24 @@ class FSRSScheduler:
     def retrievability(self, elapsed_days: int, stability: float) -> float:
         if stability <= 0:
             return 0.0
-        w20 = self.w[20] if abs(self.w[20]) > 1e-9 else 1.0
-        factor = pow(0.9, -1.0 / w20) - 1.0
-        return pow(1.0 + factor * elapsed_days / stability, -w20)  # type: ignore[no-any-return]
+        return (1.0 + self._factor * elapsed_days / stability) ** self._decay  # type: ignore[no-any-return]
 
     def initial_stability(self, grade: int) -> float:
-        return max(0.01, self.w[grade - 1])
+        return max(STABILITY_MIN, self.w[grade - 1])
+
+    def _raw_initial_difficulty(self, grade: int) -> float:
+        return self.w[4] - math.exp(self.w[5] * (grade - 1)) + 1
 
     def initial_difficulty(self, grade: int) -> float:
-        return self._clamp(
-            self.w[4] - math.exp(self.w[5] * (grade - 1)) + 1,
-            1.0, 10.0,
-        )
+        return self._clamp(self._raw_initial_difficulty(grade), 1.0, 10.0)
 
     def next_difficulty(self, d: float, grade: int) -> float:
         delta = -self.w[6] * (grade - 3)
         d_prime = d + delta * (10.0 - d) / 9.0
-        d_out = self.w[7] * self.initial_difficulty(4) + (1 - self.w[7]) * d_prime
+        # Mean reversion targets the *unclamped* D0(Easy), as py-fsrs does;
+        # with the FSRS-6 weights it is negative, and clamping it to 1 first
+        # pulls every card's difficulty towards a different point.
+        d_out = self.w[7] * self._raw_initial_difficulty(4) + (1 - self.w[7]) * d_prime
         return self._clamp(d_out, 1.0, 10.0)
 
     def next_recall_stability(
@@ -104,23 +124,27 @@ class FSRSScheduler:
     def next_forget_stability(
         self, d: float, s: float, r: float,
     ) -> float:
-        new_s = (
+        long_term = (
             self.w[11]
             * pow(d, -self.w[12])
             * (pow(s + 1.0, self.w[13]) - 1.0)
             * math.exp(self.w[14] * (1.0 - r))
         )
-        return min(new_s, s)  # type: ignore[no-any-return]
+        return min(long_term, s / math.exp(self.w[17] * self.w[18]))  # type: ignore[no-any-return]
+
+    def short_term_stability(self, s: float, grade: int) -> float:
+        """Stability after a review less than a day after the previous one."""
+        increase: float = math.exp(self.w[17] * (grade - 3 + self.w[18])) * pow(s, -self.w[19])
+        if grade >= 2:
+            # A pass on the same day never lowers S.
+            increase = max(increase, 1.0)
+        return s * increase
 
     def next_interval(self, stability: float) -> int:
-        w20 = self.w[20] if abs(self.w[20]) > 1e-9 else 1.0
-        factor = pow(0.9, -1.0 / w20) - 1.0
-        if factor <= 0:
-            return max(1, round(stability * 0.9))
-        interval = (stability / factor) * (
-            pow(self.desired_retention, -1.0 / w20) - 1.0
+        interval: float = (stability / self._factor) * (
+            self.desired_retention ** (1.0 / self._decay) - 1.0
         )
-        return max(1, round(interval))  # type: ignore[no-any-return]
+        return min(max(1, round(interval)), self.maximum_interval)
 
     def review(
         self, card: Card, grade: int, now: datetime | None = None,
@@ -130,17 +154,26 @@ class FSRSScheduler:
         if card.last_review:
             elapsed = max(0, (now - card.last_review).days)
 
-        r = self.retrievability(elapsed, card.stability) if card.reps > 0 else 0.0
+        # No stability means nothing to update (the placement test adds
+        # `attempts` without touching FSRS): treat it as a first review.
+        first = card.state == "new" or card.reps == 0 or card.stability <= 0
+        # py-fsrs reads R as 0 when there is no previous review to measure from.
+        r = 0.0 if first or card.last_review is None else self.retrievability(
+            elapsed, card.stability,
+        )
 
-        if card.state == "new" or card.reps == 0:
+        if first:
             new_s = self.initial_stability(grade)
             new_d = self.initial_difficulty(grade)
         else:
             new_d = self.next_difficulty(card.difficulty, grade)
-            if grade == 1:
+            if card.last_review is not None and elapsed < 1:
+                new_s = self.short_term_stability(card.stability, grade)
+            elif grade == 1:
                 new_s = self.next_forget_stability(card.difficulty, card.stability, r)
             else:
                 new_s = self.next_recall_stability(card.difficulty, card.stability, r, grade)
+            new_s = max(STABILITY_MIN, new_s)
 
         interval = self.next_interval(new_s)
 

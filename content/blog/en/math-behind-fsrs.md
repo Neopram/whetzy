@@ -12,13 +12,14 @@ in 2006: fixed intervals, one "ease factor" per card, and not much else. Whetzy
 runs **FSRS** instead — a model that replaces SM-2's one number with three,
 updated from real data instead of a hand-tuned curve.
 
-Our implementation (`app/services/engine/fsrs.py`) carries 21 weight slots
-and labels itself FSRS-6 in its own docstring, but the last two (w19, w20 —
-the parameters FSRS-6 added on top of FSRS-5 for short-term/same-day review
-behavior) are hardcoded to `0.0` in our defaults. With those switched off,
-what's actually running is FSRS-5's 19 active weights, padded to 21 slots —
-not the full FSRS-6 model its own docstring claims. We're correcting that
-here rather than in the code comment, which still needs fixing.
+Our implementation (`app/services/engine/fsrs.py`) runs FSRS-6: the 21
+default weights of the official implementation, py-fsrs, including w20 (how
+fast the forgetting curve decays) and w17–w19 (how a review on the same day
+as the previous one moves stability). Until 2026-10-27 it didn't: the
+docstring said FSRS-6, but the defaults were an older 19-weight set padded
+with two zeros, so neither the FSRS-6 decay nor the same-day formula was
+running. We ported the maths from py-fsrs, and the tests now check our
+scheduler against values produced by running py-fsrs itself.
 
 ## What FSRS actually tracks, per skill
 
