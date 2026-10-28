@@ -3195,3 +3195,75 @@ Rama `claude/youthful-allen-i8k7zb-auditoria-tracks`, desde `origin/master` (no 
 - El dueño firmó ADR-78 (D2 mantiene la pausa; D3 tutor por paso sin esperar contenido; D4 preparado entero)
   y ADR-80 (C completa), y decidió el orden y B1–B7 (ADR-81). Serie 48 al histórico §B (guarda de tamaño);
   serie 50 nueva.
+
+## 2026-10-27 (tarde) — #347 fusionado; 50.1: campos de 16 px en el móvil, vista previa al compartir y datos
+
+- #347 fusionado por el dueño (`f2a89a9e`); `check-deployed` PASS sirviendo ese commit. 49.2 a DONE.
+- Zoom de iOS: medido con Chromium a 390 px, los 4 campos de `/auth` salían a 15 px (la clase `.input` del
+  módulo pisa el `input` de `global.css`). La guarda nueva `e2e/campos-16px.spec.ts` encontró 20 campos a
+  13–15 px (auth, login, registro, boletín, borrar cuenta, nueva contraseña, glosario, Cartera, Duelos y
+  Marketplace). Arreglo: tokens `--le-fs-field` y `--le-fs-fieldsm`, que en escritorio son 15 y 13 px y en el
+  móvil (≤ 480 px) 16 px; 9 módulos los usan. Guarda en rojo antes y verde después; visual: cambian solo las 4
+  `auth-*-390`. Fuera: Instructor (un alumno no ve su formulario) y el panel del dueño.
+- Vista previa al compartir: `index.html` (título, `description`, `og:*`, `twitter:*`), `landing.metaTitle`,
+  `docTitle.landing` y la imagen OG pasan al titular del hero. Guarda `metaCompartir.test.ts` en rojo (3/3)
+  antes y verde después. `generate-icons.mjs` reescribe todos los binarios de marca; se restauraron todos menos
+  `og-image.png` (difieren por la versión de Chromium, no por el dibujo).
+- `tracks.json`: AZ-900 y DP-900 sin `min_questions`/`max_questions` (40–60 sin fuente; nadie los lee) y
+  «Arquitectura y Servicios de Azure» (`dom4402`).
+- Postgres del contenedor caído otra vez a media sesión (`ConnectionRefusedError` en el registro del e2e).
+
+## 2026-10-27 (tarde, 2) — 50.1: el verificador §7 encuentra campos a 15 px fuera de la guarda
+
+- Ronda 1 del §7: REFUTADA. La guarda e2e excluía Instructor con una razón falsa («sus campos no llevan clase con
+  tamaño»): `.formGroup input, .formGroup textarea` en `CourseTab` y `ProfileTab` los dejaba en 15 px (9 campos,
+  medidos por el verificador). El análisis estático de esta sesión solo miraba la clase puesta en el campo, no los
+  selectores descendientes, y el CHANGELOG del 2026-10-27 afirmaba algo que no era cierto todavía.
+- Guarda estática nueva `src/test/campos16.css.test.ts`: lee todo el CSS y falla si una regla de un campo (por elemento,
+  descendiente o clase usada en uno) deja un tamaño que no sea `--le-fs-field*`, `--le-fs-input` o ≥ 16 px. En rojo
+  con 5 reglas: las dos de instructor, dos del panel del dueño (`font: inherit`) y `.referral-section input` (13 px; hoy
+  ningún `.tsx` usa esa clase). Arregladas las 5; mutación por clase (AuthScreen) en rojo y restaurada.
+- El e2e `campos-16px` mide ya Instructor con la API simulada; mutado `ProfileTab` → 4 campos a 15 px en rojo.
+- Vitest 1717/1717, `tsc` y `oxlint` a 0, visual 64/64. Límite anotado: la regla es ≤ 480 px; a 481 px o más vuelven
+  a 15 px (iPad), sin medir si iOS en iPad también acerca.
+
+## 2026-10-27 (tarde, 3) — 50.1: ronda 2 del §7, campos a 15 px en horizontal y en tableta
+
+- Ronda 2: REFUTADA. Con el iPhone en horizontal (844 px) y en un iPad (768 px), `/auth` seguía a 15 px: los 16 px solo
+  valían hasta 480 px de ancho, y el zoom de iOS no depende del ancho. El CHANGELOG decía «en el móvil».
+- Tres puntos ciegos de la guarda estática: cortaba la etiqueta en el `=>` de un `onChange` (los campos de DeleteAccount
+  no se veían), no miraba `fontSize` en línea y excluía `global.css` entero.
+- Arreglo: `@media (pointer: coarse)` lleva campos y tokens a 16 px en cualquier pantalla táctil; el escritorio no
+  cambia. La guarda lee la etiqueta JSX entera, prohíbe `fontSize` en línea en un campo y revisa `global.css` salvo su
+  regla base. El e2e mide `/auth`, `/login`, `/landing` y `/delete-account` a 844 × 390 y 768 × 1024 táctiles.
+- Mutaciones en rojo: DeleteAccount a 15 px, `fontSize` en línea, `input[type=search]` a 13 px en `global.css` y sin el
+  bloque táctil (estática y los dos e2e táctiles). Vitest 1720/1720, `tsc` y `oxlint` a 0, visual 64/64.
+
+## 2026-10-28 — 50.1: ronda 3 del §7 CONFIRMADA
+
+- La sesión se reinició el 2026-10-27 tras las 18:51; el informe de la ronda 3 no llegó a entregarse y se leyó de su
+  registro. CONFIRMADA sobre `597b4c69`: vitest 1720/1720, visual 64/64, e2e `campos-16px` 4/4 (con 844×390 y
+  768×1024 táctiles), `og-image.png` idéntica byte a byte al regenerarla, `tests/content` 76.738 verdes, mutación del
+  bloque `pointer: coarse` en rojo en la guarda estática y en los dos e2e táctiles. Medido también: escritorio 1280 a
+  15 px, iPad Pro 1366×1024 táctil a 16 px. Único «fallo»: `check-deployed` solo puede dar PASS de 50.1 tras fusionar.
+- Dos notas sin bloquear, para seguimiento: en táctil, el foco de Monaco cae en `div.native-edit-context` de 13 px
+  (posible zoom de iOS en el editor de código, sin dispositivo para comprobarlo); y los PNG de marca que reescribe
+  `generate-icons.mjs` no coinciden con los del repo (deriva anterior a 50.1).
+
+## 2026-10-28 (2) — 32.7: FSRS-6 se inflaba el mismo día (en producción desde #349)
+
+- #349 (FSRS-6, port de py-fsrs) se fusionó sin limitar la rama de corto plazo. Nuestro FSRS va por skill y se actualiza
+  con cada respuesta, así que una sesión da a la misma skill varios repasos el mismo día; cada Easy (acierto en < 30 %
+  del tiempo esperado) multiplicaba S por ~1,7. Reproducido por el camino real (`_apply_engines`): 10 aciertos rápidos
+  dejaban S = 193,93 y el repaso a 194 días.
+- Arreglo (dueño: «arreglo ya, en el PR de 50.1»): el mismo día que el último repaso de la skill, FSRS recibe como
+  mucho Good (`min(grade, 3)` en `quiz.py`); la nota devuelta para la XP no cambia y el port de `engine/fsrs.py` no se
+  toca. Variante de lo aprobado («una actualización de corto plazo por skill y día»): saberlo exige una columna nueva,
+  como 32.6; limitar la nota evita la inflación sin migración.
+- `tests/unit/test_fsrs_misma_sesion.py`: 10 Easy el mismo día (rojo: 193,93; verde: ≤ 8,30), fallo y recuperación el
+  mismo día, Easy con días de por medio sí bonifica, nota devuelta 4. Mutación (sin el límite) en rojo y restaurada.
+  185 en verde (42 de FSRS más 143 de quiz/progreso/duelos, 1 omitido); ruff limpio.
+- Verificador §7: CONFIRMADA. Todos los caminos (quiz y duelos por `apply_evidence`) pasan por `_apply_engines`;
+  un fallo y 300 Easy el mismo día convergen en S = 2,12; el primer repaso no se limita; `updated_at` sin zona horaria
+  funciona; a menos de 24 h (23:00 → 00:30) cuenta como mismo día, la misma regla que py-fsrs. Corrigió el recuento
+  «185 de quiz»: eran 143 más los 42 de FSRS.

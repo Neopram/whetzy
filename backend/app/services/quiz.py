@@ -202,7 +202,15 @@ def _apply_engines(
         # nivel suma `attempts` sin tocar FSRS, y `pow(0, -w)` tumbaba la respuesta.
         state="new" if bkt_state.attempts <= 1 or state.fsrs_stability <= 0 else "review",
     )
-    card, _log = fsrs.review(card, grade, now)
+    # 32.7: FSRS va por skill y se actualiza con cada respuesta, así que una
+    # sesión le da a la misma skill varios repasos el mismo día. En la rama de
+    # corto plazo de FSRS-6 cada Easy multiplica S por ~1,7: 10 aciertos rápidos
+    # la llevaban de 8,3 a 193,9 (repaso a 194 días). El mismo día, FSRS recibe
+    # como mucho Good; la nota devuelta (XP, `Response.grade`) no cambia.
+    fsrs_grade = grade
+    if card.state == "review" and card.last_review is not None and (now - card.last_review).days < 1:
+        fsrs_grade = min(grade, 3)
+    card, _log = fsrs.review(card, fsrs_grade, now)
     state.fsrs_stability = card.stability
     state.fsrs_difficulty = card.difficulty
     state.fsrs_due = card.due

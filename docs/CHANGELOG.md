@@ -5,6 +5,28 @@ Versioning: [Semantic Versioning](https://semver.org/)
 
 ---
 
+## [Unreleased] — 2026-10-28 (los repasos no se alejan meses por una sesión rápida)
+
+**ES**
+
+- Si respondes muy rápido y bien varias preguntas de la misma habilidad en una sesión, su próximo repaso ya no se va a meses vista: el mismo día, las respuestas siguientes cuentan como «bien», no como «fácil».
+
+**EN**
+
+- If you answer several questions on the same skill quickly and correctly in one session, its next review no longer jumps months ahead: on the same day, later answers count as "good", not "easy".
+
+## [Unreleased] — 2026-10-27 (campos sin zoom en el iPhone y vista previa al compartir)
+
+**ES**
+
+- En pantallas táctiles (móvil en vertical u horizontal y tableta), los campos de texto miden 16 px: registro, entrada, buscadores, Cartera, Duelos, Instructor… El iPhone ya no acerca la pantalla al tocarlos.
+- Al compartir whetzy.com, la vista previa dice lo mismo que la portada: «Prepárate para tu certificación. Sabrás cuándo estás listo.»
+
+**EN**
+
+- On touch screens (phone in portrait or landscape, and tablets), text fields are 16 px: sign-up, log-in, search boxes, Wallet, Duels, Instructor… The iPhone no longer zooms in when you tap them.
+- When you share whetzy.com, the preview says the same as the home page: "Prepare for your certification. Know when you're ready."
+
 ## [Unreleased] — 2026-10-27 (la marca de evidencia anima solo lo de tu sesión)
 
 **ES**
