@@ -134,7 +134,7 @@ function SkillDetail({ skill: s, name, due, onLesson, onPractice, onReview }: {
       </p>
       <p className={styles.evidence}>
         {/* ADR-80: la marca de evidencia, la misma pieza que en Hoy y Preparación. */}
-        {s.attempts > 0 && <EvidenceMarks attempts={s.attempts} correct={s.correct_count} band={bandForSkill(s)} />}
+        {s.attempts > 0 && <EvidenceMarks attempts={s.attempts} correct={s.correct_count} practice={s.practice_attempts} band={bandForSkill(s)} />}
         {s.attempts > 0
           ? t('bands.evidence', { answers: s.attempts, correct: s.correct_count })
           : t('producto:path.noAnswers')}

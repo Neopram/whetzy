@@ -1202,6 +1202,7 @@ function SessionSummary({
                   <EvidenceMarks
                     attempts={s.attempts}
                     correct={s.correct_count}
+                    practice={s.practice_attempts}
                     band={bandForSkill(s)}
                     size="sm"
                     since={before ? { attempts: prev?.attempts ?? 0, correct: prev?.correct_count ?? 0 } : undefined}

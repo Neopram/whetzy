@@ -685,7 +685,7 @@ function SkillRow({
           transition={{ duration: DUR.response }}
         >
           {/* ADR-80: la marca de evidencia junto a su banda. */}
-          <EvidenceMarks attempts={s.attempts} correct={s.correct_count} band={bandForSkill(s)} size="sm" />
+          <EvidenceMarks attempts={s.attempts} correct={s.correct_count} practice={s.practice_attempts} band={bandForSkill(s)} size="sm" />
           <BandChip band={bandForSkill(s)} />
         </motion.span>
       )}

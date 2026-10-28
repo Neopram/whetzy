@@ -306,6 +306,38 @@
 
 > Retirada de §2 el 2026-10-27 (todas sus filas resueltas; guarda de tamaño, para que quepan 50.1 y #349).
 
+### 20. Verificación masiva código ↔ docs ↔ prod (abierta 2026-09-18, sesión bf — **ABIERTA 2026-09-18 (H.21 ejecutada)**)
+| ID | PRI | Tarea | Estado | Criterio de aceptación |
+|---|---|---|---|---|
+| 20.7 | **1** | CI ciego: `verify_ci_local.ps1` replica `ci.yml` paso a paso | **DONE** | `d4de5d2` → §T |
+
+> Retirada de §2 el 2026-10-28 (cerrada; guarda de tamaño, para abrir la serie 51).
+
+### 33. Operación medible — SLO, restauración y offline idempotente (del plan del 2026-09-24; ídem)
+
+> **Estado:** `HECHA` (1/1). **PRI:** 2.
+
+| ID | PRI | Tarea | Estado | Criterio de aceptación |
+|---|---|---|---|---|
+| 33.1 | **2** | Ensayo de restauración mensual con… | **DONE** | `5cd5ed8` → §T |
+
+> Retirada de §2 el 2026-10-28 (cerrada; guarda de tamaño, para abrir la serie 51).
+
+### 38. Negocio medible — KPIs, pilotos B2B, instructores, afiliados (ADR-47; abierta 2026-09-24)
+
+> **Estado:** `HECHA` (6/6). **PRI:** 2.
+
+| ID | PRI | Tarea | Estado | Criterio de aceptación |
+|---|---|---|---|---|
+| 38.1 | **2** | Precios: una sola fuente = ADR-41 (dueño): Pro 14,99 $ · P… | **DONE** | `cf2fc58` → §T |
+| 38.2 | **2** | Oferta de 3 pilotos B2B gratuitos (ADR-22): documento ES/EN (qué dam… | DONE | → §O |
+| 38.3 | **2** | Dossier de afiliación Python Institute y CompTIA (archive/whetzy_es… | DONE | → §O |
+| 38.5 | **3** | Página `/evidence` como única prueba social (19.8, 30.1)… | **DONE** | → §T |
+| 38.6 | **2** | Pro Max = tutor IA ilimitado; Pro con cupo diario (ADR-49)… | **DONE** | `843015e` → §T |
+| 38.7 | **2** | Certificación a 39,99 $ de pago único (ADR-49). Hoy los tr… | **DONE** | `843015e` → §T |
+
+> Retirada de §2 el 2026-10-28 (cerrada; guarda de tamaño, para abrir la serie 51).
+
 ## C. Bloques de descripción de series activas
 
 ### 11 — Superioridad medible (cerrar las brechas honestas)

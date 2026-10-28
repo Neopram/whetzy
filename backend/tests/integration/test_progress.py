@@ -368,3 +368,28 @@ async def test_decaying_respects_the_limit(client, user, auth_headers, db_sessio
 
     capped = await client.get(f"{BASE}/decaying?limit=2", headers=auth_headers)
     assert len(capped.json()) == 2
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize(
+    ("practice", "attempts", "correct", "band"),
+    [(0, 9, 9, "insufficient"), (7, 9, 9, "strong"), (7, 10, 4, "developing")],
+)
+async def test_skills_y_curriculum_traen_la_banda_del_servidor(
+    client, user, auth_headers, db_session, content_seed, practice, attempts, correct, band,
+):
+    """51.1: la banda la decide el servidor (`core/mastery.evidence_band`) y solo cuenta
+    la práctica (dueño, 2026-10-28): 9 aciertos de duelo sin práctica no dan banda."""
+    from app.models.user import UserSkillState
+
+    db_session.add(UserSkillState(
+        user_id=user.id, skill_id=content_seed["skill_id"], p_known=0.99,
+        attempts=attempts, correct_count=correct, practice_attempts=practice,
+    ))
+    await db_session.commit()
+
+    item = (await client.get(f"{BASE}/skills", headers=auth_headers)).json()[0]
+    assert (item["band"], item["practice_attempts"]) == (band, practice)
+    cur = await client.get(f"{BASE}/curriculum", params={"track_id": content_seed["track_id"]}, headers=auth_headers)
+    skill = cur.json()["modules"][0]["skills"][0]
+    assert (skill["band"], skill["practice_attempts"]) == (band, practice)

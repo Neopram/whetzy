@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from datetime import datetime
+from typing import Literal
 
 from pydantic import BaseModel
 
@@ -57,6 +58,10 @@ class SkillMasteryDetail(BaseModel):
     correct_count: int
     accuracy: float
     mastered: bool
+    # 51.1: la banda la decide el servidor (`core/mastery.evidence_band`) y solo
+    # cuenta la práctica (dueño, 2026-10-28); `attempts` incluye duelos y pruebas.
+    practice_attempts: int = 0
+    band: Literal["strong", "developing", "insufficient"] = "insufficient"
     fsrs_due: datetime | None = None
     dkt_probability: float | None = None
 
@@ -72,6 +77,9 @@ class CurriculumSkill(BaseModel):
     # La banda «Fuerte» del frontend exige además precisión (evidenceBand.ts):
     # BKT puede dar 0,97 con 4 aciertos de 10 si los últimos van seguidos.
     correct_count: int = 0
+    # 51.1: como en `SkillMasteryDetail`.
+    practice_attempts: int = 0
+    band: Literal["strong", "developing", "insufficient"] = "insufficient"
     # 32.4: si el frontend debe dejar practicar este skill sin haber abierto
     # su lección primero (el backend igual lo exige en /quiz/start).
     lesson_seen: bool

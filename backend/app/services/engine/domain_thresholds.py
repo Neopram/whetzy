@@ -36,6 +36,7 @@ from app.core.config import settings
 from app.core.mastery import (  # re-exported: the motor's names for the shared definition
     MASTERY_THRESHOLD,
     MIN_EVIDENCE_ANSWERS,
+    evidence_band,
     is_mastered,
     mastered_clause,
 )
@@ -46,6 +47,7 @@ __all__ = [
     "DEFAULT_MODULE_UNLOCK_MASTERY",
     "MASTERY_THRESHOLD",
     "MIN_EVIDENCE_ANSWERS",
+    "evidence_band",
     "is_mastered",
     "mastered_clause",
 ]

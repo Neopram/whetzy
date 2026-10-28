@@ -67,7 +67,9 @@ for (const [lang, width] of [['es', 390], ['en', 1280]] as const) {
   });
 }
 
-/** La primera skill del primer módulo pasa a tener 8 respuestas (60 % bien): «En desarrollo». */
+/** La primera skill del primer módulo pasa a tener 8 respuestas de práctica (5 bien): «En desarrollo».
+ *  51.1: la banda la decide el servidor (`band`) y solo cuenta la práctica, así que el
+ *  simulacro de la respuesta trae las tres cosas, como las traería el servidor. */
 async function raiseFirstSkill(page: Page): Promise<string> {
   let raised = '';
   await page.route('**/progress/curriculum?**', async (route) => {
@@ -76,6 +78,8 @@ async function raiseFirstSkill(page: Page): Promise<string> {
     const s = body.modules[0].skills[0];
     s.attempts = 8;
     s.correct_count = 5;
+    s.practice_attempts = 8;
+    s.band = 'developing';
     raised = s.skill_id;
     await route.fulfill({ response: res, json: body });
   });

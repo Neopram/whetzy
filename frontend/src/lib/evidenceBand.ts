@@ -18,9 +18,25 @@ const STRONG_P_KNOWN = 0.95;
  *  banda no contradiga la evidencia que se muestra a su lado. */
 const STRONG_MIN_ACCURACY = 0.7;
 
-export function bandForSkill(s: { attempts: number; p_known: number; correct_count: number }): EvidenceBand {
-  if (s.attempts < MIN_EVIDENCE_ANSWERS) return 'insufficient';
-  const accurate = s.correct_count / s.attempts >= STRONG_MIN_ACCURACY;
+/** La skill tal como llega de `/progress/skills` o `/progress/curriculum`. */
+export interface BandInput {
+  attempts: number;
+  p_known: number;
+  correct_count: number;
+  /** 51.1: solo la práctica cuenta para la banda (dueño, 2026-10-28). */
+  practice_attempts?: number;
+  /** 51.1: la banda del servidor (`core/mastery.evidence_band`), que manda. */
+  band?: EvidenceBand;
+}
+
+/** 51.1: la banda la decide el servidor. Esta regla es la misma (la tabla de
+ *  `evidenceBand.cases.json` la comprueban las dos suites) y solo se usa si la
+ *  respuesta no trae `band`: una caché vieja o un test que no la simula. */
+export function bandForSkill(s: BandInput): EvidenceBand {
+  if (s.band) return s.band;
+  const practice = s.practice_attempts ?? s.attempts;
+  if (practice < MIN_EVIDENCE_ANSWERS) return 'insufficient';
+  const accurate = s.attempts > 0 && s.correct_count / s.attempts >= STRONG_MIN_ACCURACY;
   return s.p_known >= STRONG_P_KNOWN && accurate ? 'strong' : 'developing';
 }
 

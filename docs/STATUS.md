@@ -3267,3 +3267,19 @@ Rama `claude/youthful-allen-i8k7zb-auditoria-tracks`, desde `origin/master` (no 
   un fallo y 300 Easy el mismo día convergen en S = 2,12; el primer repaso no se limita; `updated_at` sin zona horaria
   funciona; a menos de 24 h (23:00 → 00:30) cuenta como mismo día, la misma regla que py-fsrs. Corrigió el recuento
   «185 de quiz»: eran 143 más los 42 de FSRS.
+
+## 2026-10-28 (3) — 51.1: la banda de una skill la decide el servidor, solo con práctica
+
+- Serie 51 abierta (ADR-81 #6-#8; plan contrastado con el código: elegir pregunta por dificultad ya existía en
+  `_select_question`, y `Response` ya guarda `p_known`/Elo antes y después). Series 20, 33 y 38 (cerradas) al
+  histórico §B para hacerle sitio.
+- Dueño (2026-10-28): para la banda solo cuenta la práctica, como en `is_mastered` (ADR-63). Antes, 7 respuestas de
+  duelo pintaban banda en la app (`evidenceBand.ts` contaba `attempts`) y el servidor decía que faltaba evidencia.
+- `core/mastery.evidence_band(p_known, practice_attempts, attempts, correct_count)`; `/progress/skills` y
+  `/progress/curriculum` devuelven `band` y `practice_attempts`; la app usa la del servidor y solo la calcula si no
+  llega. La marca cuenta todas las respuestas, pero lo que falta para la banda es solo práctica (prop `practice`).
+- Tabla de casos compartida `frontend/src/lib/evidenceBand.cases.json` (11 casos), leída por
+  `test_evidence_band.py` y `evidenceBand.paridad.test.ts`. Tests en rojo antes (importación y 3 de integración).
+  Mutaciones en rojo: backend contando todas (3), frontend contando todas (3), la tabla con un caso cambiado (backend
+  2 y frontend 1 a la vez), la marca ignorando la práctica (3). Vitest 1736/1736, tests de progreso 42, ruff limpio,
+  contrato frontend 7/7. Sin migración: `practice_attempts` ya existía.

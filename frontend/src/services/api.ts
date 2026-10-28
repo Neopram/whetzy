@@ -1,4 +1,5 @@
 import type { SignupAttribution } from '../lib/attribution';
+import type { EvidenceBand } from '../lib/evidenceBand';
 // Same-origin by default: in dev, Vite proxies /api → backend (see vite.config.ts);
 // in production set VITE_API_URL to the deployed backend origin + /api/v1.
 /** Error de API que conserva el código HTTP.
@@ -707,6 +708,10 @@ export interface SkillMasteryDetail {
   correct_count: number;
   accuracy: number;
   mastered: boolean;
+  /** 51.1: respuestas de práctica (las de `attempts` incluyen duelos y pruebas). */
+  practice_attempts?: number;
+  /** 51.1: la banda la decide el servidor (`core/mastery.evidence_band`). */
+  band?: EvidenceBand;
   fsrs_due: string | null;
 }
 
@@ -724,6 +729,9 @@ export interface CurriculumSkill {
   lesson_seen: boolean;
   /** 43.5 (H.60): se puede practicar sin abrir la lección. */
   practice_unlocked?: boolean;
+  /** 51.1: como en `SkillMasteryDetail`. */
+  practice_attempts?: number;
+  band?: EvidenceBand;
 }
 
 export interface CurriculumModule {
