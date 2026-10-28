@@ -136,13 +136,14 @@
 /* ── Pregunta ─────────────────────────────────────────────────────────── */
 
 .questionCard {
+  /* 52.3.3 (ADR-82): contención — la pregunta en s1, sin borde ni degradado. */
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: var(--le-space-md);
   padding: var(--le-space-lg);
-  border: 1px solid var(--le-border);
-  border-radius: var(--le-radius-lg);
-  background: var(--le-surface);
+  border-radius: var(--le-radius-card);
+  background: var(--le-s1);
+  box-shadow: var(--le-shadow-inset);
 }
 
 .questionTop {
@@ -218,9 +219,11 @@
   width: 100%;
   min-height: 56px;
   padding: var(--le-space-sm) var(--le-space-md);
-  border: 1px solid var(--le-border);
+  /* 52.3.3: opción en s2. El borde queda transparente en reposo (sin borde a la
+     vista) y lo usan los estados: elegida, acierto y fallo. */
+  border: 1px solid transparent;
   border-radius: var(--le-radius-lg);
-  background: var(--le-surface);
+  background: var(--le-s2);
   color: var(--le-text);
   text-align: left;
   transition: border-color var(--le-transition-base), background var(--le-transition-base),
@@ -230,13 +233,15 @@
 .option:hover:not(:disabled) { border-color: var(--le-text-muted); }
 
 .optionLetter {
+  /* La letra se ve como una tecla (s3), sin borde. */
   display: grid;
   place-items: center;
   flex: none;
   width: 2rem;
   height: 2rem;
-  border: 1px solid var(--le-border);
+  border: 1px solid transparent;
   border-radius: var(--le-radius-sm);
+  background: var(--le-s3);
   color: var(--le-text-muted);
   font-family: var(--le-font-mono);
   font-size: var(--le-fs-xs);
@@ -256,8 +261,10 @@
 .selected { border-color: var(--le-blue); background: var(--le-blue-light); }
 
 .correct {
+  /* El brillo, solo para el acierto (ADR-82). */
   border-color: var(--le-green);
   background: var(--le-green-light);
+  box-shadow: var(--le-glow-success);
 }
 
 .correct .optionLetter,
@@ -359,13 +366,15 @@
   grid-template-columns: minmax(0, 1fr);
   gap: var(--le-space-sm);
   padding: var(--le-space-lg);
-  border: 1px solid var(--le-border);
+  border: 0;
   border-left: 2px solid var(--le-red);
   border-radius: var(--le-radius-md);
-  background: var(--le-surface);
+  background: var(--le-s1);
+  box-shadow: var(--le-shadow-inset);
 }
 
-.explanationOk { border-left-color: var(--le-green); }
+/* Tras un acierto, su explicación comparte el brillo verde. */
+.explanationOk { border-left-color: var(--le-green); box-shadow: var(--le-shadow-inset), var(--le-glow-success); }
 
 .explanationHeader {
   font-size: var(--le-fs-xs);
@@ -451,6 +460,18 @@
 .summaryGrade[data-grade='C'] { border-color: var(--le-orange); color: var(--le-warning-text); }
 .summaryGrade[data-grade='F'] { border-color: var(--le-red); color: var(--le-danger-text); }
 
+/* 52.3.3: la nota, el título y el acierto en la pieza de foco (el veredicto). */
+.summaryFocus {
+  display: grid;
+  justify-items: center;
+  gap: var(--le-space-sm);
+  width: 100%;
+  padding: var(--le-space-lg);
+  border-radius: var(--le-radius-card);
+  background: var(--le-gradient-focus);
+  box-shadow: var(--le-shadow-inset), var(--le-glow-brand);
+}
+
 .summaryTitle {
   font-size: var(--le-fs-2xl);
   font-weight: var(--le-fw-bold);
@@ -473,9 +494,9 @@
   display: grid;
   gap: var(--le-space-2xs);
   padding: var(--le-space-sm);
-  border: 1px solid var(--le-border);
-  border-radius: var(--le-radius-md);
-  background: var(--le-surface);
+  border-radius: var(--le-radius-card);
+  background: var(--le-s2);
+  box-shadow: var(--le-shadow-inset);
 }
 
 .summaryStatVal {
@@ -500,7 +521,7 @@
 
 .movedTitle { font-size: var(--le-fs-sm); font-weight: var(--le-fw-bold); }
 
-.movedList { list-style: none; display: grid; border-top: 1px solid var(--le-border-light); }
+.movedList { list-style: none; display: grid; gap: var(--le-space-xs); }
 
 .movedItem {
   display: flex;
@@ -508,8 +529,10 @@
   align-items: center;
   gap: var(--le-space-2xs) var(--le-space-sm);
   min-height: 44px;
-  padding-block: var(--le-space-2xs);
-  border-bottom: 1px solid var(--le-border-light);
+  padding: var(--le-space-xs) var(--le-space-md);
+  border-radius: var(--le-radius-card);
+  background: var(--le-s1);
+  box-shadow: var(--le-shadow-inset);
 }
 
 /* Base de 9rem: si las bandas no caben al lado, bajan debajo del nombre en
