@@ -3238,3 +3238,14 @@ Rama `claude/youthful-allen-i8k7zb-auditoria-tracks`, desde `origin/master` (no 
   regla base. El e2e mide `/auth`, `/login`, `/landing` y `/delete-account` a 844 × 390 y 768 × 1024 táctiles.
 - Mutaciones en rojo: DeleteAccount a 15 px, `fontSize` en línea, `input[type=search]` a 13 px en `global.css` y sin el
   bloque táctil (estática y los dos e2e táctiles). Vitest 1720/1720, `tsc` y `oxlint` a 0, visual 64/64.
+
+## 2026-10-28 — 50.1: ronda 3 del §7 CONFIRMADA
+
+- La sesión se reinició el 2026-10-27 tras las 18:51; el informe de la ronda 3 no llegó a entregarse y se leyó de su
+  registro. CONFIRMADA sobre `597b4c69`: vitest 1720/1720, visual 64/64, e2e `campos-16px` 4/4 (con 844×390 y
+  768×1024 táctiles), `og-image.png` idéntica byte a byte al regenerarla, `tests/content` 76.738 verdes, mutación del
+  bloque `pointer: coarse` en rojo en la guarda estática y en los dos e2e táctiles. Medido también: escritorio 1280 a
+  15 px, iPad Pro 1366×1024 táctil a 16 px. Único «fallo»: `check-deployed` solo puede dar PASS de 50.1 tras fusionar.
+- Dos notas sin bloquear, para seguimiento: en táctil, el foco de Monaco cae en `div.native-edit-context` de 13 px
+  (posible zoom de iOS en el editor de código, sin dispositivo para comprobarlo); y los PNG de marca que reescribe
+  `generate-icons.mjs` no coinciden con los del repo (deriva anterior a 50.1).
