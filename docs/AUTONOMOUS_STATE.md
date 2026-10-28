@@ -568,7 +568,7 @@ uno. Sin H.11 y H.SEED, nada de esta serie existe para un usuario.
 | 50.4 | **2** | ADR-78 D3: tutor por paso con `project_step` (nunca `solution_code`) | TODO | test: el prompt sin `solution_code`; mismo límite diario |
 | 50.5 | **2** | ADR-80: «N de M con respuestas»; `band_unlocked` del servidor; endpoint de actividad por día (la banda pasó a 51.1) | TODO | evento en `events[]`; contrato fx |
 | 50.6 | **2** | ADR-81 B1: `Figure` con `source` y guarda sin cifras literales en JSX; B5 con desglose de XP del servidor; B2–B3 | TODO | guarda en rojo mutada |
-| 50.7 | **1** | ADR-83: examen certificador desbloqueable con 3.000 créditos (endpoint, botón, sin migración) | DOING — en PR; falta §7 y fusión | 11 tests y 5 mutaciones en rojo |
+| 50.7 | **1** | ADR-83: examen certificador desbloqueable con 3.000 créditos (endpoint, botón, sin migración) | DOING — en PR; falta §7 y fusión; no se vende sin banco reservado | 11 tests y 5 mutaciones en rojo |
 
 ### 51. El motor medido y mejorado, solo con código (dueño 2026-10-27/28; ADR-81 #6-#8)
 
@@ -606,7 +606,7 @@ uno. Sin H.11 y H.SEED, nada de esta serie existe para un usuario.
 | H.25 | DECIDIDO (ADR-70): se aplaza a la primera venta de un instructor (28.7) |
 | H.27 | DECIDIDO (ADR-70): solo Open Badges, sin cNFT (29.10) |
 | H.28 | Grant / bounty de la Solana Foundation o Superteam para trac… |
-| H.29 | DECIDIDO 2026-10-01 (web = Paddle, tiendas = RevenueCat, sin Stripe). Web: `/checkout` hecho; falta alta Paddle y dominio. Entidad sin constituir: Chipre o Estonia, si no Grecia; Términos con ley griega (ADR-76) → H.54. T1: persona física (ADR-70); falta nombre y dirección | Dueño |
+| H.29 | DECIDIDO 2026-10-01 (web = Paddle, tiendas = RevenueCat, sin Stripe). Web: `/checkout` hecho; Paddle en live (`/billing/paddle/config`, 10-28). Entidad sin constituir: Chipre o Estonia, si no Grecia; Términos con ley griega (ADR-76) → H.54. T1: persona física (ADR-70); falta nombre y dirección | Dueño |
 | H.35 | **DECIDIDO** (ADR-70): anual Pro 149,99 $ y Pro Max 199,99 $ (apagado en piloto); LatAm −40 % en Paddle, España pleno; 80 % tras comisión; Pro 20/día; cert 39,99 $ |
 | H.38 | Afiliación con Python Institute y CompTIA (38.3) |
 | H.39 | 3 pilotos B2B gratuitos (38.2, ADR-22) |
