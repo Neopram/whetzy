@@ -41,6 +41,7 @@
 
 | Serie | Nombre | DONE/Total | % | Abiertas |
 |---|---|---|---|---|
+| 51 | El motor medido y mejorado, solo con código | 0/7 | 0 % | 51.1, 51.2, 51.3, 51.4, 51.5, 51.6 +1 |
 | 50 | Decisiones del dueño del 2026-10-27 | 0/6 | 0 % | 50.1, 50.2, 50.3, 50.4, 50.5, 50.6 |
 | 49 | Sistema Evidencia | 3/4 | 75 % | 49.4 |
 | 43 | Flujo del alumno listo para pruebas | 7/8 | 88 % | 43.6 |
@@ -48,11 +49,9 @@
 | 41 | Documentación al día con el código | 5/6 | 83 % | 41.3 |
 | 40 | Superar a Brilliant y Kodree donde hoy ganan | 1/13 | 8 % | 40.2, 40.3, 40.4, 40.5, 40.6, 40.7 +6 |
 | 39 | Noche 2026-09-26 — incidente de arranque, deuda de calidad y aprobaci… | 32/41 | 78 % | 39.8, 39.9, 39.10, 39.26, 39.27, 39.33 +1 |
-| 38 | Negocio medible — KPIs, pilotos B2B, instructores, afiliados | 6/6 | 100 % | — |
 | 37 | Catálogo uniforme 32 × 10, simulacros reservados y prioridad por dema… | 7/23 | 30 % | 37.1, 37.4, 37.5, 37.6, 37.7, 37.8 +10 |
 | 35 | Lo que el mercado enseña: competencia verificada → producto | 4/5 | 80 % | 35.6 |
 | 34 | Una sola interfaz: todas las pantallas al lenguaje visual de la landi… | 9/11 | 82 % | 34.4, 34.9 |
-| 33 | Operación medible — SLO, restauración y offline idempotente | 1/1 | 100 % | — |
 | 32 | Motor demostrable — calibración y evidencia de aprendizaje | 3/6 | 50 % | 32.2, 32.5, 32.6 |
 | 31 | Fuente única de cifras, staging y migraciones con datos | 3/7 | 50 % | 31.1, 31.5, 31.6, 31.8 |
 | 30 | Integridad del despliegue — incidente de login del 2026-09-24 | 3/4 | 75 % | 30.2 |
@@ -64,7 +63,6 @@
 | 23 | Dos segmentos, un producto — ES y EN sin mezclar | 3/5 | 60 % | 23.2, 23.3 |
 | 22 | Blindaje, admin y preparación para un millón — todo a coste cero | 0/1 | 0 % | 22.5 |
 | 21 | Legal y fiscal a coste cero — investigación, borradores, gates humanos | 0/4 | 0 % | 21.1, 21.2, 21.5, 21.6 |
-| 20 | Verificación masiva código ↔ docs ↔ prod | 1/1 | 100 % | — |
 | 19 | Lo que Educative y las tiendas exigen — social login, bootcamps, proy… | 2/9 | 22 % | 19.2, 19.3, 19.7, 19.8, 19.9, 19.10 +1 |
 | 18 | Techo de código — todo el catálogo, sin racionar | 1/5 | 20 % | 18.9, 18.10, 18.11, 18.12 |
 | 17 | De quiz a escuela + release definitivo | 0/7 | 0 % | 17.5, 17.6, 17.7, 17.10, 17.14, 17.15 +1 |
@@ -171,10 +169,7 @@ uno. Sin H.11 y H.SEED, nada de esta serie existe para un usuario.
 | 19.12 | **2** | Borrado de cuenta con purga real a los 30 días (textos leg… | **DONE** | `b2e3159` → §T |
 | 19.13 | **1** | Proyecto de Xcode en git (`frontend/ios/`), iconos y splash de Whetzy | PARCIAL (preparado, no verificado: H.2, sin Mac) | RUNBOOK «App iOS» |
 
-### 20. Verificación masiva código ↔ docs ↔ prod (abierta 2026-09-18, sesión bf — **ABIERTA 2026-09-18 (H.21 ejecutada)**)
-| ID | PRI | Tarea | Estado | Criterio de aceptación |
-|---|---|---|---|---|
-| 20.7 | **1** | CI ciego: `verify_ci_local.ps1` replica `ci.yml` paso a paso | **DONE** | `d4de5d2` → §T |
+### Serie 20 — Verificación masiva código ↔ docs ↔ prod (cerrada; detalle en LEDGER_HISTORY §B)
 
 ### 21. Legal y fiscal a coste cero — investigación, borradores, gates humanos (abierta 2026-09-18, sesión bf — **H.20 SIGUE ABIERTO** — el…
 | ID | PRI | Tarea | Estado | Criterio de aceptación |
@@ -351,14 +346,7 @@ uno. Sin H.11 y H.SEED, nada de esta serie existe para un usuario.
 | 32.6 | **2** | FSRS lee `updated_at` | TODO | → §U |
 | 32.7 | **1** | FSRS no se infla el mismo día (nota ≤ Good) | DONE — §7 CONFIRMADA 10-28 (`b04f6a5f`) | 10 Easy: S 193,9 → 8,3 |
 
-### 33. Operación medible — SLO, restauración y offline idempotente (del plan del 2026-09-24; ídem)
-
-> **Estado:** `HECHA` (1/1). **PRI:** 2.
-
-| ID | PRI | Tarea | Estado | Criterio de aceptación |
-|---|---|---|---|---|
-| 33.1 | **2** | Ensayo de restauración mensual con… | **DONE** | `5cd5ed8` → §T |
-
+### Serie 33 — Operación medible — SLO, restauración y offline idempotente (cerrada; detalle en LEDGER_HISTORY §B)
 
 ### 34. Una sola interfaz: todas las pantallas al lenguaje visual de la landing (abierta 2026-09-24, a petición del dueño)
 
@@ -429,18 +417,7 @@ uno. Sin H.11 y H.SEED, nada de esta serie existe para un usuario.
 | 37.24 | **1** | Poblar el banco de simulacro reservado (2× la longitud del examen… | PARCIAL — 219/1.040 (2026-10-13); flag en `False`; cómo retomar en `scripts/content_qa/reservadas_37_24/README.md` | reservadas ≥ 2 × `exam_question_count` en las 8 con L publicada y flag en `True` → §T |
 | 37.25 | **1** | Piloto de autoría (ADR-59): 10 ítems de una skill de track… | **DONE** | → §T |
 
-### 38. Negocio medible — KPIs, pilotos B2B, instructores, afiliados (ADR-47; abierta 2026-09-24)
-
-> **Estado:** `HECHA` (6/6). **PRI:** 2.
-
-| ID | PRI | Tarea | Estado | Criterio de aceptación |
-|---|---|---|---|---|
-| 38.1 | **2** | Precios: una sola fuente = ADR-41 (dueño): Pro 14,99 $ · P… | **DONE** | `cf2fc58` → §T |
-| 38.2 | **2** | Oferta de 3 pilotos B2B gratuitos (ADR-22): documento ES/EN (qué dam… | DONE | → §O |
-| 38.3 | **2** | Dossier de afiliación Python Institute y CompTIA (archive/whetzy_es… | DONE | → §O |
-| 38.5 | **3** | Página `/evidence` como única prueba social (19.8, 30.1)… | **DONE** | → §T |
-| 38.6 | **2** | Pro Max = tutor IA ilimitado; Pro con cupo diario (ADR-49)… | **DONE** | `843015e` → §T |
-| 38.7 | **2** | Certificación a 39,99 $ de pago único (ADR-49). Hoy los tr… | **DONE** | `843015e` → §T |
+### Serie 38 — Negocio medible — KPIs, pilotos B2B, instructores, afiliados (cerrada; detalle en LEDGER_HISTORY §B)
 
 ### 39. Noche 2026-09-26 — incidente de arranque, deuda de calidad y aprobación en bloque (ADR-50)
 
@@ -589,8 +566,22 @@ uno. Sin H.11 y H.SEED, nada de esta serie existe para un usuario.
 | 50.2 | **1** | Landing PR 2: `/certificaciones/clf-c02` ES/EN prerenderizada y lo que falta de ADR-80 §E | TODO | prerender ES/EN; i18n; baselines |
 | 50.3 | **1** | ADR-78 D4–D6: proyectos con dueño, estado y visibilidad, publica el admin; perfil solo `verified`; 200 créditos una vez con `verified` | TODO | `draft` fuera de `list`; Python/JS no pagan, SQL una vez |
 | 50.4 | **2** | ADR-78 D3: tutor por paso con `project_step` (nunca `solution_code`) | TODO | test: el prompt sin `solution_code`; mismo límite diario |
-| 50.5 | **2** | ADR-80: «N de M con respuestas»; `band_unlocked` del servidor; endpoint de actividad por día; banda del cliente frente a la puerta de práctica | TODO | evento en `events[]`; contrato fx; decisión de la banda |
+| 50.5 | **2** | ADR-80: «N de M con respuestas»; `band_unlocked` del servidor; endpoint de actividad por día (la banda pasó a 51.1) | TODO | evento en `events[]`; contrato fx |
 | 50.6 | **2** | ADR-81 B1: `Figure` con `source` y guarda sin cifras literales en JSX; B5 con desglose de XP del servidor; B2–B3 | TODO | guarda en rojo mutada |
+
+### 51. El motor medido y mejorado, solo con código (dueño 2026-10-27/28; ADR-81 #6-#8)
+
+> **Estado:** `ABIERTA` (0/7). **PRI:** 1. Antes de 50.2 (dueño). Un PR por fila. Las filas son el plan.
+
+| ID | PRI | Tarea | Estado | Criterio de aceptación |
+|---|---|---|---|---|
+| 51.1 | **1** | Banda en el servidor (`core/mastery.evidence_band`), solo con práctica; la app la consume | DOING | tabla compartida en rojo mutada en las dos suites |
+| 51.2 | **1** | Simulador del motor entero con alumnos sintéticos de modelos distintos | TODO | reproducible con semilla |
+| 51.3 | **1** | Métricas (falso «Fuerte», θ, FSRS, Elo) y puerta `slow` | TODO | puerta en rojo al mutar el motor |
+| 51.4 | **2** | Arreglos medidos: BKT con olvido o tope, selector, repaso/nuevo, prueba de nivel, K | TODO | informe antes/después |
+| 51.5 | **2** | Registrar política y R de FSRS por respuesta; evaluación fuera de línea | TODO | migración por `alembic revision` |
+| 51.6 | **2** | Retirar la rama DKT heurística del A/B (dueño: opción B) | TODO | A/B entre cosas reales |
+| 51.7 | **3** | `/evidence` con el informe del simulador | TODO | «alumnos simulados» |
 
 ## 3. Cola HUMAN-BLOCKED
 

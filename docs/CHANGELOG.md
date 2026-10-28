@@ -5,6 +5,16 @@ Versioning: [Semantic Versioning](https://semver.org/)
 
 ---
 
+## [Unreleased] — 2026-10-28 (la banda de una habilidad solo cuenta la práctica)
+
+**ES**
+
+- «Fuerte», «En desarrollo» y «Evidencia insuficiente» cuentan solo las respuestas de práctica: los duelos siguen moviendo tu dominio y llenando tu marca, pero no te dan banda por sí solos. La app y el servidor usan ya la misma regla.
+
+**EN**
+
+- "Strong", "Developing" and "Not enough evidence" count only practice answers: duels still move your mastery and fill your mark, but don't earn a band on their own. The app and the server now use the same rule.
+
 ## [Unreleased] — 2026-10-28 (los repasos no se alejan meses por una sesión rápida)
 
 **ES**
