@@ -4,6 +4,9 @@
  * el icono y el avatar son decorativos porque el texto de al lado ya lo dice;
  * el avatar enseña el emoji del servidor o, si no hay, hasta dos iniciales.
  */
+import { readdirSync, readFileSync, statSync } from 'node:fs';
+import { dirname, join, relative } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { cleanup, render, screen } from '@testing-library/react';
 import { afterEach, describe, expect, it } from 'vitest';
 import { Avatar, initialsOf } from '../components/common/Avatar';
@@ -24,6 +27,22 @@ describe('52.2b: IconTile', () => {
   it('sin color, la marca', () => {
     const { container } = render(<IconTile>x</IconTile>);
     expect((container.firstElementChild as HTMLElement).style.getPropertyValue('--c')).toBe('var(--le-brand)');
+  });
+  // Nivel 2 de 0f119a48: axe marcó «{ }» en /_ui claro (3.32:1). El tinte da 3:1
+  // a un icono, no 4.5:1 a un texto: dentro de una baldosa solo va un SVG.
+  it('en la app nadie mete texto en una baldosa: solo GameIcon o TrackIcon', () => {
+    const src = join(dirname(fileURLToPath(import.meta.url)), '..');
+    const tsx = (d: string): string[] => readdirSync(d).flatMap((e) => {
+      const f = join(d, e);
+      if (statSync(f).isDirectory()) return e === 'test' ? [] : tsx(f);
+      return e.endsWith('.tsx') ? [f] : [];
+    });
+    const conTexto = tsx(src).flatMap((f) =>
+      [...readFileSync(f, 'utf8').matchAll(/<IconTile\b[^>]*>(?!\s*<)([^<]*?)<\/IconTile>/g)]
+        .filter((m) => m[1].trim())
+        .map((m) => `${relative(src, f)}: ${m[1].trim()}`),
+    );
+    expect(conTexto).toEqual([]);
   });
 });
 
