@@ -6,6 +6,9 @@ import { EvidenceMarks } from '../components/common/EvidenceMarks';
 import { ExamMap } from '../components/readiness/ExamMap';
 import { Button } from '../components/common/Button';
 import { Card } from '../components/common/Card';
+import { FocusCard } from '../components/common/FocusCard';
+import { SectionHeader } from '../components/common/SectionHeader';
+import { Surface } from '../components/common/Surface';
 import { EmptyState } from '../components/common/EmptyState';
 import { ErrorState } from '../components/common/ErrorState';
 import { LoadingState } from '../components/common/LoadingState';
@@ -103,6 +106,19 @@ export function UiKitScreen() {
           <Card><p>Card simple, sin onClick.</p></Card>
           <Card onClick={() => showToast('Card pulsada')}><p>Card con onClick (pulsable).</p></Card>
         </div>
+      </Section>
+
+      {/* 52.2a (ADR-82): las superficies de la dirección 52.0. */}
+      <Section title="Surface / FocusCard / SectionHeader">
+        <SectionHeader eyebrow="52.2a" title="Superficies sin borde" action={<Button variant="text" size="sm">Ver todo</Button>} />
+        <div className={styles.row}>
+          <Surface tone={1}><p>Surface tono 1: tarjeta.</p></Surface>
+          <Surface tone={2}><p>Surface tono 2: mini o dato.</p></Surface>
+          <Surface tone={3} pad="sm"><p>Surface tono 3: chip.</p></Surface>
+          <Surface onClick={() => showToast('Surface pulsada')}><p>Surface con onClick (pulsable).</p></Surface>
+        </div>
+        <FocusCard aria-label="Pieza de foco"><p>FocusCard: la única pieza de foco de una pantalla.</p></FocusCard>
+        <FocusCard tone="success"><p>FocusCard success: solo para un veredicto o un acierto.</p></FocusCard>
       </Section>
 
       <Section title="Modal / Sheet">

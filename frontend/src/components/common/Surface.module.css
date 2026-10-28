@@ -1,0 +1,27 @@
+.surface {
+  border: 0;
+  border-radius: var(--le-radius-card);
+  box-shadow: var(--le-shadow-inset);
+  color: var(--le-text);
+  width: 100%;
+  text-align: left;
+}
+
+.t1 { background: var(--le-s1); }
+.t2 { background: var(--le-s2); }
+.t3 { background: var(--le-s3); }
+
+.sm { padding: var(--le-space-sm); }
+.md { padding: var(--le-space-md); }
+.lg { padding: var(--le-space-lg); }
+
+button.surface {
+  /* Un <button> no hereda color ni fuente (el mismo caso que Card en 34.8). */
+  font: inherit;
+  cursor: pointer;
+  transition: transform var(--le-transition-base);
+}
+
+button.surface:active {
+  transform: scale(0.98);
+}
