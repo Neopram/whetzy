@@ -42,7 +42,7 @@
 | Serie | Nombre | DONE/Total | % | Abiertas |
 |---|---|---|---|---|
 | 52 | La interfaz al nivel gráfico de las referencias | 0/8 | 0 % | 52.0, 52.1, 52.2, 52.3, 52.4, 52.5 +2 |
-| 51 | El motor medido y mejorado, solo con código | 0/7 | 0 % | 51.1, 51.2, 51.3, 51.4, 51.5, 51.6 +1 |
+| 51 | El motor medido y mejorado, solo con código | 1/7 | 14 % | 51.2, 51.3, 51.4, 51.5, 51.6, 51.7 |
 | 50 | Decisiones del dueño del 2026-10-27 | 1/6 | 17 % | 50.2, 50.3, 50.4, 50.5, 50.6 |
 | 49 | Sistema Evidencia | 3/4 | 75 % | 49.4 |
 | 43 | Flujo del alumno listo para pruebas | 7/8 | 88 % | 43.6 |
@@ -576,10 +576,10 @@ uno. Sin H.11 y H.SEED, nada de esta serie existe para un usuario.
 
 | ID | PRI | Tarea | Estado | Criterio de aceptación |
 |---|---|---|---|---|
-| 51.1 | **1** | Banda en el servidor (`core/mastery.evidence_band`), solo con práctica; la app la consume | DOING — §7 CONFIRMADA 10-28 (su hueco, `practice` sin vigilar en las marcas, cerrado con guarda); falta fusión | tabla compartida en rojo mutada en las dos suites |
-| 51.2 | **1** | Simulador del motor entero con alumnos sintéticos de modelos distintos | TODO | reproducible con semilla |
-| 51.3 | **1** | Métricas (falso «Fuerte», θ, FSRS, Elo) y puerta `slow` | TODO | puerta en rojo al mutar el motor |
-| 51.4 | **2** | Arreglos medidos: BKT con olvido o tope, selector, repaso/nuevo, prueba de nivel, K | TODO | informe antes/después |
+| 51.1 | **1** | Banda en el servidor (`core/mastery.evidence_band`), solo con práctica; la app la consume | DONE — #351 (`7c9df8c7`); §7 CONFIRMADA; `check-deployed` PASS 10-28 | tabla compartida en rojo mutada en las dos suites |
+| 51.2 | **1** | Simulador del motor entero con alumnos sintéticos de modelos distintos | DOING — en PR; falta §7 y fusión | reproducible con semilla |
+| 51.3 | **1** | Métricas (falso «Fuerte», θ, FSRS, Elo) y puerta `slow` | DOING — en PR con 51.2; hallazgos en `docs/ml/engine_sim_51_3.md` | puerta en rojo al mutar el motor |
+| 51.4 | **2** | Arreglos medidos: BKT con olvido o tope, selector, repaso/nuevo, prueba de nivel, K | DOING — K y filtro de adivinación medidos, sin aplicar: el corte necesita los tiempos reales (Railway) | informe antes/después |
 | 51.5 | **2** | Registrar política y R de FSRS por respuesta; evaluación fuera de línea | TODO | migración por `alembic revision` |
 | 51.6 | **2** | Retirar la rama DKT heurística del A/B (dueño: opción B) | TODO | A/B entre cosas reales |
 | 51.7 | **3** | `/evidence` con el informe del simulador | TODO | «alumnos simulados» |
