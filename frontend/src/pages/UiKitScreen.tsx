@@ -135,7 +135,7 @@ export function UiKitScreen() {
           {['track01', 'track06', 'track08', 'track13', 'track04'].map((id) => (
             <IconTile key={id} color={fieldColorVar(id)}><TrackIcon trackId={id} size={26} /></IconTile>
           ))}
-          <IconTile color={fieldColorVar('track01')} size="sm">{'{ }'}</IconTile>
+          <IconTile color={fieldColorVar('track01')} size="sm"><TrackIcon trackId="track01" size={20} /></IconTile>
           <IconTile size="lg"><GameIcon name="trofeo" size={32} /></IconTile>
         </div>
         <div className={styles.row}>

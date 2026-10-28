@@ -2,7 +2,11 @@ import type { CSSProperties, ReactNode } from 'react';
 import styles from './IconTile.module.css';
 
 interface Props {
-  /** El icono: un `GameIcon`, un `TrackIcon` o un glifo. Decorativo. */
+  /**
+   * El icono: un `GameIcon` o un `TrackIcon` (SVG). Decorativo. Nunca un glifo
+   * de texto: el tinte da 3:1, que basta a un icono (WCAG 1.4.11) pero no a un
+   * texto (4.5:1); axe lo marcó en /_ui claro con «{ }» (nivel 2 de 0f119a48).
+   */
   children: ReactNode;
   /** Color del rótulo: el del campo (`fieldColorVar`), una banda o la marca. */
   color?: string;
