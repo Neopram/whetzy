@@ -606,7 +606,7 @@ uno. Sin H.11 y H.SEED, nada de esta serie existe para un usuario.
 | H.25 | DECIDIDO (ADR-70): se aplaza a la primera venta de un instructor (28.7) |
 | H.27 | DECIDIDO (ADR-70): solo Open Badges, sin cNFT (29.10) |
 | H.28 | Grant / bounty de la Solana Foundation o Superteam para trac… |
-| H.29 | DECIDIDO 2026-10-01 (web = Paddle, tiendas = RevenueCat, sin Stripe). Web: `/checkout` hecho; Paddle en live (`/billing/paddle/config`, 10-28). Entidad sin constituir: Chipre o Estonia, si no Grecia; Términos con ley griega (ADR-76) → H.54. T1: persona física (ADR-70); falta nombre y dirección | Dueño |
+| H.29 | DECIDIDO 2026-10-01 (web = Paddle, tiendas = RevenueCat, sin Stripe). Web: `/checkout` hecho; Paddle con token, precios y webhook live (10-28), pero el checkout aún no: alta de Paddle sin terminar (`transaction_checkout_not_enabled`); la cuenta dice «Galtar LLC». Entidad sin constituir: Chipre o Estonia, si no Grecia; Términos con ley griega (ADR-76) → H.54. T1: persona física (ADR-70); falta nombre y dirección | Dueño |
 | H.35 | **DECIDIDO** (ADR-70): anual Pro 149,99 $ y Pro Max 199,99 $ (apagado en piloto); LatAm −40 % en Paddle, España pleno; 80 % tras comisión; Pro 20/día; cert 39,99 $ |
 | H.38 | Afiliación con Python Institute y CompTIA (38.3) |
 | H.39 | 3 pilotos B2B gratuitos (38.2, ADR-22) |
