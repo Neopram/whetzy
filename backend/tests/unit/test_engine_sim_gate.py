@@ -44,7 +44,7 @@ def test_el_experto_no_tarda_mas_que_el_principiante(reports: list[dict[str, Any
 
 
 def test_el_repaso_llega_cuando_aun_se_recuerda(reports: list[dict[str, Any]]) -> None:
-    """FSRS apunta a recordar el 90 %; medido 0,86–0,91 en quien aprende y olvida."""
+    """FSRS apunta a recordar el 90 %; medido 0,87–0,91 en quien aprende y olvida (semilla 12: 0,85)."""
     for r in reports:
         for name in ("principiante", "olvidadizo"):
             assert 0.8 <= r["perfiles"][name]["acierto_en_repaso"] <= 0.97, (name, r["perfiles"][name])
@@ -68,6 +68,6 @@ def test_la_prueba_de_nivel_son_20_preguntas_y_acota_theta(reports: list[dict[st
 def test_el_elo_de_las_preguntas_aprende_su_dificultad_con_el_grupo_de_control(seed: int) -> None:
     """Verificador §7: con la cohorte normal el Elo de las preguntas apenas
     ordena (es de 51.4), así que la puerta no lo veía. Con alumnos que no
-    aprenden, sí: medido 0,91–0,97. Un Elo inerte lo deja cerca de 0."""
+    aprenden, sí: medido 0,91–0,98. Un Elo inerte lo deja cerca de 0."""
     rho = elo_spearman(simulate(seed=seed, learners_per_profile=80, days=45, profiles=("control",)))
     assert rho is not None and rho >= 0.8, rho

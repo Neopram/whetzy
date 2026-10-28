@@ -71,7 +71,7 @@ PROFILES: dict[str, Profile] = {
 
 # Grupo de control (fuera de la cohorte por defecto): no aprende ni olvida ni
 # adivina. Con él, lo único que mueve el Elo de las preguntas es su dificultad,
-# así que debe ordenarlas bien (ρ 0,91–0,97 medido); la puerta de 51.3 lo usa
+# así que debe ordenarlas bien (ρ 0,91–0,98 medido); la puerta de 51.3 lo usa
 # para vigilar que el Elo aprende algo (verificador §7, 2026-10-28).
 CONTROL = Profile("control", 0.0, 0.0, 1.0, 5.0, 0.9)
 _ALL_PROFILES: dict[str, Profile] = {**PROFILES, "control": CONTROL}
