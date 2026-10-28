@@ -26,7 +26,7 @@ describe('EvidenceScreen — ES y EN nativos (34.12)', () => {
     expect(screen.getByRole('heading', { name: 'Página de evidencia' })).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: /Motor de aprendizaje/ })).toBeInTheDocument();
     expect(screen.queryByRole('link', { name: /comparativa/i })).not.toBeInTheDocument();
-    expect(screen.getByRole('heading', { name: '04 — Dónde vamos por detrás' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: '05 — Dónde vamos por detrás' })).toBeInTheDocument();
     expect(document.title).toBe('Whetzy — Evidencia');
   });
 
@@ -45,5 +45,15 @@ describe('EvidenceScreen — ES y EN nativos (34.12)', () => {
     expect(screen.queryByRole('columnheader', { name: /Total/ })).not.toBeInTheDocument();
     // The live catalog number still reaches the page, in «Dónde vamos por detrás».
     expect(screen.getByText(new RegExp(`${CATALOG_TRACKS} rutas`))).toBeInTheDocument();
+  });
+
+  it('51.7: el motor con alumnos simulados, dicho como tal y con las cifras del informe', () => {
+    render(<EvidenceScreen />);
+    const sim = screen.getByTestId('evidence-sim');
+    expect(screen.getByRole('heading', { name: '04 — El motor, con alumnos simulados' })).toBeInTheDocument();
+    expect(sim.textContent).toContain('Alumnos simulados · semilla 20261028');
+    expect(sim.textContent).toContain('0,7');
+    expect(sim.textContent).toContain('20 preguntas');
+    expect(sim.textContent).toContain('ECE 0,11');
   });
 });
