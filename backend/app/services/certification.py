@@ -10,7 +10,9 @@ Whetzy de preparación», que no sustituye al examen oficial del proveedor.
 
 El acceso cuesta un pago único por track; los reintentos van incluidos. Con
 `CERTIFICATION_PAYWALL` apagado (hasta que abra el cobro, H.19) está abierto a
-todos, igual que hoy el final de un track de aprendizaje.
+todos, igual que hoy el final de un track de aprendizaje. Con el cobro encendido
+también se desbloquea con `CERTIFICATION_PRICE_CREDITS` créditos (dueño,
+2026-10-28; ADR-83).
 """
 
 from __future__ import annotations
@@ -25,9 +27,11 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.config import settings
 from app.models.content import Track
+from app.models.economy import CreditReasonEnum
 from app.models.exam import CertificationPurchase, MockExamAttempt
 from app.models.user import User
 from app.services import mock_exam
+from app.services.economy import CreditsService
 from app.services.track_exam import DEFAULT_PASS_PCT, KIND_CERTIFYING
 
 __all__ = ["KIND_CERTIFYING"]
@@ -54,6 +58,18 @@ NOT_AVAILABLE = "certification_not_available"
 
 class NotAvailable(Exception):
     """Todavía no hay banco reservado: el examen saldría del banco de práctica."""
+
+
+INSUFFICIENT_CREDITS = "insufficient_credits"
+UNLOCK_NOT_REQUIRED = "certification_unlock_not_required"
+
+
+class InsufficientCredits(Exception):
+    """El saldo no llega a `CERTIFICATION_PRICE_CREDITS`; no se cobra nada."""
+
+
+class UnlockNotRequired(Exception):
+    """Con el cobro apagado el examen ya es gratis: no se cobra por nada."""
 
 
 def _certification_available() -> bool:
@@ -95,6 +111,8 @@ async def access(db: AsyncSession, user: User, track_id: str) -> dict[str, Any]:
     return {
         "track_id": track_id,
         "price_usd": settings.CERTIFICATION_PRICE_USD,
+        "price_credits": settings.CERTIFICATION_PRICE_CREDITS,
+        "credits_balance": await CreditsService.get_balance(db, user.id),
         "paywall_enabled": settings.CERTIFICATION_PAYWALL,
         "purchased": purchased,
         "available": available,
@@ -140,6 +158,43 @@ async def grant(
             return existing
         raise
     return purchase
+
+
+async def unlock_with_credits(
+    db: AsyncSession, user: User, track_id: str, request_id: str
+) -> dict[str, Any]:
+    """Concede el examen certificador a cambio de `CERTIFICATION_PRICE_CREDITS`.
+
+    Idempotente sin columna nueva: el derecho es único por (user_id, track_id),
+    así que si ya existe (pagado con Paddle, con créditos o con esta misma
+    petición repetida) se devuelve el acceso sin cobrar. El asiento del gasto
+    lleva `track_id:request_id` y la compra `external_ref="credits:<request_id>"`,
+    que nunca coincide con un id de transacción de Paddle: un reembolso de
+    Paddle no puede retirar un derecho pagado con créditos.
+    """
+    await _certification_track(db, track_id)
+    if not settings.CERTIFICATION_PAYWALL:
+        raise UnlockNotRequired(track_id)
+    if not _certification_available():
+        raise NotAvailable(track_id)
+    if db.get_bind().dialect.name == "postgresql":
+        # Como el informe de dominio: dos peticiones a la vez verían «sin
+        # compra» las dos y cobrarían dos veces.
+        await db.execute(select(User.id).where(User.id == user.id).with_for_update())
+    if await purchase_for(db, user.id, track_id) is None:
+        paid = await CreditsService.spend_fifo(
+            db,
+            user.id,
+            settings.CERTIFICATION_PRICE_CREDITS,
+            CreditReasonEnum.SPEND_CERTIFICATION.value,
+            ref_type="certification",
+            ref_id=f"{track_id}:{request_id}",
+        )
+        if not paid:
+            raise InsufficientCredits(track_id)
+        # price_usd = 0: guarda lo que se pagó en dinero ese día (models/exam.py), y aquí no hubo dinero.
+        await grant(db, user.id, track_id, source="credits", price_usd=0.0, external_ref=f"credits:{request_id}")
+    return await access(db, user, track_id)
 
 
 async def revoke_purchase_by_external_ref(db: AsyncSession, external_ref: str) -> bool:

@@ -41,6 +41,8 @@ interface Props {
 export function MockExamScreen({ trackId, questionCount, durationMinutes, onExit }: Props) {
   const { t, i18n } = useTranslation();
   const isSpanish = i18n.language.startsWith('es');
+  // «3.000» y no «3000»: es-ES no agrupa los números de cuatro cifras por defecto.
+  const credits = (n: number) => new Intl.NumberFormat(isSpanish ? 'es-ES' : 'en-US', { useGrouping: 'always' }).format(n);
 
   const [phase, setPhase] = useState<Phase>('intro');
   const [exam, setExam] = useState<MockExamStartResponse | null>(null);
@@ -58,6 +60,10 @@ export function MockExamScreen({ trackId, questionCount, durationMinutes, onExit
   const [secondsLeft, setSecondsLeft] = useState<number | null>(null);
   const [mode, setMode] = useState<Mode>('mock');
   const [access, setAccess] = useState<CertificationAccess | null>(null);
+  // ADR-83: desbloquear con créditos. Un id por intento: reintentar no cobra dos veces.
+  const [unlockRequest, setUnlockRequest] = useState(() => crypto.randomUUID());
+  const [unlocking, setUnlocking] = useState(false);
+  const [unlockError, setUnlockError] = useState(false);
   const [certificate, setCertificate] = useState<CertificatePublic | null>(null);
 
   useEffect(() => {
@@ -186,6 +192,37 @@ export function MockExamScreen({ trackId, questionCount, durationMinutes, onExit
               <a className={`${btn.btn} ${btn.primary} ${btn.md} ${btn.full}`} href={purchaseHref('certification', trackId) ?? undefined}>
                 {t('mockExam.certBuy')}
               </a>
+            )}
+            {/* ADR-83: el mismo derecho, con créditos. Solo con el cobro encendido
+                (si no, ya es gratis) y donde se vende (ADR-77). */}
+            {access.available && !access.can_start && access.paywall_enabled && canSell()
+              && typeof access.price_credits === 'number' && typeof access.credits_balance === 'number' && (
+              <>
+                <Button
+                  variant="secondary" className={styles.wide}
+                  disabled={unlocking || access.credits_balance < access.price_credits}
+                  onClick={async () => {
+                    setUnlocking(true);
+                    setUnlockError(false);
+                    try {
+                      setAccess(await exams.unlockCertificationWithCredits(trackId, unlockRequest));
+                      setUnlockRequest(crypto.randomUUID()); // el siguiente sería otra compra
+                    } catch {
+                      setUnlockError(true);
+                    } finally {
+                      setUnlocking(false);
+                    }
+                  }}
+                >
+                  {t('producto:certification.unlockCredits', { credits: credits(access.price_credits) })}
+                </Button>
+                <p className={styles.intro}>
+                  {access.credits_balance < access.price_credits
+                    ? t('producto:certification.creditsMissing', { missing: credits(access.price_credits - access.credits_balance) })
+                    : t('producto:certification.creditsBalance', { balance: credits(access.credits_balance) })}
+                </p>
+                {unlockError && <p className={styles.error} role="alert">{t('producto:certification.unlockError')}</p>}
+              </>
             )}
             <Button
               variant="ghost" className={styles.wide}

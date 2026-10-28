@@ -45,6 +45,7 @@ class CreditReasonEnum(str, Enum):
     SPEND_BOOTCAMP = "spend_bootcamp"
     SPEND_MARKETPLACE = "spend_marketplace"
     SPEND_COMPANY_SEAT = "spend_company_seat"
+    SPEND_CERTIFICATION = "spend_certification"  # examen certificador (ADR-83)
     
     # Special
     EXPIRE = "expire"

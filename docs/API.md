@@ -133,7 +133,8 @@ POST /exams/module/{module_id}/test-out/start → module test-out (17.2)
 POST /exams/track/{attempt_id}/submit       → per-skill report + verdict + certificate
 
 GET  /exams/certification/{track_id}/readiness → readiness score + domain gaps (domain mean over every skill, unassessed = 0; 43.4) 🔒
-GET  /exams/certification/{track_id}/access    → price, paywall on/off, purchased, can_start (38.7) 🔒
+GET  /exams/certification/{track_id}/access    → price (USD and credits), credit balance, paywall on/off, purchased, can_start (38.7, ADR-83) 🔒
+POST /exams/certification/{track_id}/unlock-with-credits → spends CERTIFICATION_PRICE_CREDITS once per track; same request_id = one charge (ADR-83) 🔒
 POST /exams/certification/{track_id}/start     → certifying exam: mock blueprint + Whetzy pass mark (38.7) 🔒
 GET  /exams/certificates/{code}             → PUBLIC, no auth
 GET  /exams/certificates/{code}/badge      → Open Badges 3.0 JSON-LD (29.10), PUBLIC
@@ -146,6 +147,7 @@ GET  /exams/certificates/{code}/qr         → QR code PNG for verification URL 
 | `POST /exams/track/{track_id}/start` | 400 on a certification track — use `/exams/mock/start` instead |
 | `POST /exams/mock/{...}/submit` | Never a scaled score. A plain mock has no pass; a certifying sitting (`kind=certifying`) adds `passed`, `pass_pct`, `pass_note_*` and, if passed on time, `certificate` |
 | `POST /exams/certification/{track_id}/start` | 402 `certification_purchase_required` only with `CERTIFICATION_PAYWALL=true` and no purchase; one purchase covers every retake (ADR-49) |
+| `POST /exams/certification/{track_id}/unlock-with-credits` | 409 `insufficient_credits` (nothing charged), 409 `certification_unlock_not_required` with the paywall off, 409 `certification_not_available` without the reserved bank; already bought → 200 without charging (ADR-83) |
 | Certification mock `pass_pct` | `null` — only `track_final` and `test_out` carry a pass mark |
 | Late submission | Still graded but `status` becomes `expired` and earns **no** certificate |
 | `GET /exams/certificates/{code}` | **Unauthenticated**: the 128-bit code is the only key |
