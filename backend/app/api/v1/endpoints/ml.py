@@ -28,7 +28,7 @@ async def get_ml_version(
 
 @router.get(
     "/ab-stats",
-    summary="A/B experiment: BKT vs DKT skill-selection cohort stats",
+    summary="Cohort stats (BKT vs DKT); since 51.6 selection is BKT for every cohort",
     dependencies=[Depends(require_admin)],
 )
 async def get_ab_stats(

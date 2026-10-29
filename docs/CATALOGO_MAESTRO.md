@@ -710,7 +710,7 @@ Los pesos fijos del `competitive-teardown.md` §7.1 no cambian. Lo que cambia es
 
 | | Platzi | DataCamp | Boot.dev | Educative | **Whetzy (ADR-53 en el ideal + usuarios)** |
 |---|---|---|---|---|---|
-| Motor adaptativo | ❌ video/cohort | ✅ Optima (EN/AR) | ❌ lineal | Parcial | **✅ BKT+FSRS+Elo (DKT en A/B)** |
+| Motor adaptativo | ❌ video/cohort | ✅ Optima (EN/AR) | ❌ lineal | Parcial | **✅ BKT+FSRS+Elo (DKT fuera de línea)** |
 | Español nativo | ✅ | ❌ | ❌ | ❌ | **✅ + EN separado** |
 | Cursos/contenido (§8, 2026-09-30) | +2.000 cursos [A] | 776 cursos [A] | 51 cursos [S] | 2.200+ cursos | **(histórico, sustituido por ADR-54) 45 tracks al suelo (50 skills · 800 Q) y al ideal por temario (4.819 skills · 96.380 Q)** |
 | Certificaciones | ❌ | ❌ | ❌ | ❌ | **✅ 11 hoy + las que se examinan en español (§3)** |

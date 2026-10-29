@@ -26,7 +26,7 @@ Ratings: ✅ Strong · ⚠️ Gap · ❌ Missing
 
 | Dimension | Whetzy | Duolingo | Brilliant | DataCamp |
 |---|---|---|---|---|
-| **Adaptive learning (BKT/DKT)** | ✅ BKT + DKT A/B | ⚠️ Rule-based streak | ⚠️ Light mastery gates | ⚠️ Skill tree |
+| **Adaptive learning (BKT/DKT)** | ✅ BKT (DKT offline) | ⚠️ Rule-based streak | ⚠️ Light mastery gates | ⚠️ Skill tree |
 | **Spaced repetition (FSRS)** | ✅ Full FSRS | ✅ Hearts/Super Duolingo | ❌ | ❌ |
 | **Bilingual content** | ✅ ES/EN full | ✅ 40+ langs | ❌ EN only | ❌ EN only |
 | **PWA / offline** | ✅ IDB queue | ✅ (limited) | ❌ | ❌ |
@@ -48,7 +48,7 @@ Ratings: ✅ Strong · ⚠️ Gap · ❌ Missing
 ## 2. Where Whetzy Leads
 
 ### 2.1 Adaptive Engine Depth
-Whetzy is the only platform in this set that runs a **full three-model stack** (BKT mastery + FSRS scheduling + Elo item difficulty) with a live A/B experiment comparing BKT to a DKT LSTM. Duolingo's hearts/streak system is motivational, not diagnostic; Brilliant's mastery gates are binary; DataCamp uses a static skill tree. Whetzy's approach is closer to what research (Piech 2015, Settles & Meeder 2016) shows maximises long-term retention.
+Whetzy is the only platform in this set that runs a **full three-model stack** (BKT mastery + FSRS scheduling + Elo item difficulty) with a DKT LSTM kept for offline evaluation (its A/B arm was retired on 2026-10-29: without PyTorch in production it ran a moving average). Duolingo's hearts/streak system is motivational, not diagnostic; Brilliant's mastery gates are binary; DataCamp uses a static skill tree. Whetzy's approach is closer to what research (Piech 2015, Settles & Meeder 2016) shows maximises long-term retention.
 
 ### 2.2 Bilingual-First Architecture
 Full ES/EN content with i18n-capable React frontend. None of the competitors serve Spanish as a *source* language for technical content — they are EN-first with EN-only explanations. This is a defensible wedge for the Spanish-speaking professional market (LATAM + Spain ≈ 500 M people).

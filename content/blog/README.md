@@ -69,8 +69,8 @@ idioma:
   "Building a Knowledge Tracing system with PyTorch from scratch":** sería
   falso tal como está planeado — `backend/requirements.txt` excluye torch a
   propósito (no entra en el plan gratuito de Railway), así que en producción
-  `app/services/dkt.py` nunca corre la LSTM, solo su respaldo heurístico
-  (EWMA). Un artículo titulado así describiría código que no corre en
+  `app/services/dkt.py` nunca corrió la LSTM, solo su respaldo heurístico
+  (EWMA), y desde 51.6 (2026-10-29) la selección no lo usa. Un artículo titulado así describiría código que no corre en
   producción.
 
 Los títulos de los 3 artículos planeados que sí se escribieron ya estaban

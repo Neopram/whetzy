@@ -72,6 +72,12 @@ describe('EvidenceScreen — ES y EN nativos (34.12)', () => {
     for (const [path, text] of Object.entries(posts)) {
       expect(text as string, path).not.toMatch(/`DKT_AB_RATIO`[^)]*\)\s+(is|es)\s+0[.,]5/);
     }
+    // Ningún post habla de «el experimento de DKT» como si siguiera en marcha.
+    const all = import.meta.glob('../../../content/blog/*/*.md', { query: '?raw', import: 'default', eager: true });
+    expect(Object.keys(all).length).toBeGreaterThan(2);
+    for (const [path, text] of Object.entries(all)) {
+      expect(text as string, path).not.toMatch(/the DKT experiment|al experimento de DKT|DKT en (una celda de )?A\/B|live A\/B/);
+    }
   });
 
   it('51.7: el comando para reproducir el informe es el del informe', async () => {

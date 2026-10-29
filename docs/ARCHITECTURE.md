@@ -62,7 +62,7 @@ app/
 │   ├── content_loader.py # idempotent ingest from content/*.json
 │   ├── analytics.py      # event tracking + funnel/retention aggregation
 │   ├── churn.py          # logistic churn scorer (AUC > 0.7 en 100 usuarios sintéticos)
-│   ├── ab_harness.py     # deterministic cohort split, BKT vs DKT
+│   ├── ab_harness.py     # deterministic cohort split; selection no longer reads it (51.6)
 │   ├── stripe_service.py # checkout sessions + webhook handling
 │   ├── push_service.py   # pywebpush sender, 410 Gone cleanup
 │   ├── email.py          # Transactional email (SMTP / Resend / log fallback)

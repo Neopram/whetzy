@@ -241,7 +241,7 @@ POST   /push/streak-reminder      → trigger a streak reminder (debug/admin) �
 
 ```
 GET  /ml/version           → {version, accuracy, deployed_at} — current model info
-GET  /ml/ab-stats          → A/B cohort stats (BKT vs DKT) (admin)
+GET  /ml/ab-stats          → cohort stats (BKT vs DKT); since 51.6 selection is BKT for every cohort (admin)
 POST /ml/rollback          → roll back to previous model version (admin)
 ```
 
