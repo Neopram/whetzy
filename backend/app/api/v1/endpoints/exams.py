@@ -19,6 +19,7 @@ from app.schemas.exam import (
     CertificatePublic,
     CertificationAccess,
     CertificationReadiness,
+    CertificationUnlockRequest,
     DomainReadiness,
     MockExamStartRequest,
     MockExamStartResponse,
@@ -544,6 +545,29 @@ async def get_certification_access(
         data = await certification_service.access(db, current_user, track_id)
     except mock_exam_service.MockExamError as err:
         raise HTTPException(status.HTTP_404_NOT_FOUND, str(err)) from err
+    return CertificationAccess(**data)
+
+
+@router.post("/certification/{track_id}/unlock-with-credits", response_model=CertificationAccess)
+async def unlock_certification_with_credits(
+    track_id: str,
+    body: CertificationUnlockRequest,
+    current_user: User = Depends(get_current_user),
+    db: AsyncSession = Depends(get_db),
+) -> CertificationAccess:
+    """Desbloquea el examen certificador con créditos (ADR-83); 409 si no llegan."""
+    try:
+        data = await certification_service.unlock_with_credits(db, current_user, track_id, str(body.request_id))
+    except mock_exam_service.MockExamError as err:
+        raise HTTPException(status.HTTP_404_NOT_FOUND, str(err)) from err
+    except certification_service.InsufficientCredits as err:
+        await db.rollback()
+        raise HTTPException(status.HTTP_409_CONFLICT, certification_service.INSUFFICIENT_CREDITS) from err
+    except certification_service.UnlockNotRequired as err:
+        raise HTTPException(status.HTTP_409_CONFLICT, certification_service.UNLOCK_NOT_REQUIRED) from err
+    except certification_service.NotAvailable as err:
+        raise HTTPException(status.HTTP_409_CONFLICT, certification_service.NOT_AVAILABLE) from err
+    await db.commit()
     return CertificationAccess(**data)
 
 

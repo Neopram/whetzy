@@ -102,6 +102,9 @@ async def test_con_el_flag_apagado_cualquiera_se_presenta(
     assert access == {
         "track_id": cert_seed["track_id"],
         "price_usd": 39.99,
+        # ADR-83: el precio en créditos y el saldo (sin créditos, 0).
+        "price_credits": settings.CERTIFICATION_PRICE_CREDITS,
+        "credits_balance": 0,
         "paywall_enabled": False,
         "purchased": False,
         "available": True,
