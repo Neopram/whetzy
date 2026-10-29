@@ -5,6 +5,16 @@ Versioning: [Semantic Versioning](https://semver.org/)
 
 ---
 
+## [Unreleased] — 2026-10-29 (90 preguntas nuevas de AWS AI Practitioner)
+
+**ES**
+
+- AWS Certified AI Practitioner (AIF-C01) suma 90 preguntas de práctica, 6 por cada una de sus 15 habilidades: ahora hay 315. Cada una está escrita con palabras propias a partir de la documentación oficial de AWS, que se enlaza como fuente.
+
+**EN**
+
+- AWS Certified AI Practitioner (AIF-C01) gains 90 practice questions, 6 for each of its 15 skills, for 315 in total. Each one is written in original wording from the official AWS documentation, which is linked as its source.
+
 ## [Unreleased] — 2026-10-28 (la banda de una habilidad solo cuenta la práctica)
 
 **ES**

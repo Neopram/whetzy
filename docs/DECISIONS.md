@@ -2145,3 +2145,18 @@ lo confirmó aquí el 2026-10-28: «Sí, ahora» y un precio de 3.000 créditos.
 | 6 | La app nativa no lo ofrece, como no ofrece el pago (ADR-77). Si una tienda lo permitiera con créditos ganados, lo decide el dueño. | `MockExamScreen.tsx`, `canSell()` |
 | 7 | **Pendiente de S4 y del dueño:** las condiciones de los créditos (`docs/legal/credits_terms_*`, `legal.*`) dicen en qué se gastan y no nombran este sumidero. Su redacción publicada es de S4 (ADR-55). | — |
 
+---
+
+## ADR-85 — Vuelve el contenido nuevo, por lotes y empezando por la práctica de certificación (DUEÑO, 2026-10-29)
+
+**Origen.** El dueño, en el chat del 2026-10-29: «toma el control total. procede con contenido».
+Sus respuestas a la pregunta de la sesión, ese mismo día: primero la práctica de certificación,
+y por Workflow «por lotes», con la sesión parando antes de cada lote nuevo para dar el coste real.
+
+| # | Decisión | Dónde |
+|---|---|---|
+| 1 | **Termina la pausa de ADR-62** (contenido nuevo en espera por consumo de tokens, firmada el 10-22). Se vuelve a escribir contenido con el método de ADR-59: escribe Sonnet desde un fragmento de la fuente, revisa Sonnet en adversario y corrige Sonnet | `PLAN_CONTENIDO.md` |
+| 2 | **Enmienda ADR-84 #4** («el contenido que producen las sesiones va el último»): ahora va en paralelo a los PR de producto | — |
+| 3 | **Orden:** primero las 113 preguntas de práctica que faltaban en las certificaciones (AIF-C01 +75, PCEP +33, AZ-900 +5). Después, los tracks a 32 × 10. Las 821 reservadas siguen siendo del dueño (ADR-84 #3) | `catalog_coverage.py` |
+| 4 | **Un lote = un track = un PR.** La sesión para e informa antes de cada lote nuevo: aceptadas, descartadas, defectos por etiqueta, tokens reales y coste por pregunta. El lote siguiente espera al «sí» del dueño | `PLAN_CONTENIDO.md` §7 |
+

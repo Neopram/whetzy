@@ -3283,3 +3283,13 @@ Rama `claude/youthful-allen-i8k7zb-auditoria-tracks`, desde `origin/master` (no 
   Mutaciones en rojo: backend contando todas (3), frontend contando todas (3), la tabla con un caso cambiado (backend
   2 y frontend 1 a la vez), la marca ignorando la práctica (3). Vitest 1736/1736, tests de progreso 42, ruff limpio,
   contrato frontend 7/7. Sin migración: `practice_attempts` ya existía.
+
+## 2026-10-29 — Contenido: vuelve por lotes (ADR-85); lote 1, AIF-C01 +90
+
+- El dueño levanta la pausa de ADR-62 («procede con contenido»): por lotes y empezando por la práctica de
+  certificación. Las 821 reservadas siguen siendo suyas.
+- Lote 1, track11 AIF-C01: 90 preguntas nuevas en `practica_37_10.json`, escritas por Sonnet desde 197
+  fragmentos de `docs.aws.amazon.com` con la variante `cita` (redacción propia). Revisión: 0 blocker y
+  5 major, todos corregidos; 0 descartadas. Práctica de AIF-C01: 225 → 315. Banco: 12.037 → 12.127.
+- Coste: 4,7 M de tokens de subagente, ≈ 52 k por pregunta (PLAN_CONTENIDO §7).
+
