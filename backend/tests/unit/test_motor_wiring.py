@@ -112,6 +112,27 @@ class TestNoDktArm:
 
         assert reason == "mastery_weighting"
 
+    @pytest.mark.asyncio
+    async def test_progress_skills_never_asks_dkt(
+        self, db_session: AsyncSession, user: User, monkeypatch: pytest.MonkeyPatch
+    ) -> None:
+        """§7 de 51.6: /progress/skills dejó de calcular dkt_probability; nada
+        protegía que no volviera."""
+        from app.services.progress import get_skill_breakdown
+
+        _, q = await _skills_with_question(db_session)
+        await _answer_in(db_session, user, "study", q)
+
+        def boom(*_a: object, **_k: object) -> dict[str, float]:
+            raise AssertionError("/progress/skills no debe consultar DKT (51.6)")
+
+        monkeypatch.setattr(dkt, "predict", boom)
+
+        rows = await get_skill_breakdown(db_session, user, track_id="trkC3")
+
+        assert [r.skill_id for r in rows] == ["skC3_0", "skC3_1"]
+        assert all(not hasattr(r, "dkt_probability") for r in rows)
+
 
 # ── Duelo ─────────────────────────────────────────────────────────────────────
 

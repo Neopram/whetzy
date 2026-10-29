@@ -67,6 +67,9 @@ describe('EvidenceScreen — ES y EN nativos (34.12)', () => {
     };
     expect(dktDesc('es')).not.toMatch(/A\/B activo|selecciona la siguiente/i);
     expect(dktDesc('en')).not.toMatch(/live A\/B|selects the next/i);
+    // Cuarto §7: la entradilla contaba DKT en «una pila de seis componentes».
+    expect(i18n.getFixedT('es')('evidence.s1Lead')).toMatch(/cinco componentes adaptativos en vivo; un sexto, DKT/);
+    expect(i18n.getFixedT('en')('evidence.s1Lead')).toMatch(/five live adaptive components; a sixth, DKT/);
     const posts = import.meta.glob('../../../content/blog/*/*-dkt.md', { query: '?raw', import: 'default', eager: true });
     expect(Object.keys(posts)).toHaveLength(2);
     for (const [path, text] of Object.entries(posts)) {
