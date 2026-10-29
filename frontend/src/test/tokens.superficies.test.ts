@@ -163,10 +163,25 @@ describe('52.1: la puerta del cristal', () => {
       const rel = relative(SRC, f).split('\\').join('/')
       if (VELOS.includes(rel)) continue
       const css = readFileSync(f, 'utf8').replace(/\/\*[\s\S]*?\*\//g, '')
-      for (const m of css.matchAll(/(?:-webkit-)?backdrop-filter:\s*([^;]+);/g)) {
+      // §7 de 52.1: también con espacio antes de «:» y como última declaración sin «;».
+      for (const m of css.matchAll(/(?:-webkit-)?backdrop-filter\s*:\s*([^;}]+)/g)) {
         if (m[1].trim() !== 'var(--le-glass-filter)') fuera.push(`${rel}: ${m[0]}`)
       }
     }
+    expect(fuera).toEqual([])
+  })
+
+  it('ningún componente pone backdropFilter en línea (salvo los velos)', () => {
+    const tsx = (dir: string): string[] =>
+      readdirSync(dir).flatMap((e) => {
+        const full = join(dir, e)
+        if (statSync(full).isDirectory()) return e === 'test' ? [] : tsx(full)
+        return /\.tsx?$/.test(e) && !/\.test\.tsx?$/.test(e) ? [full] : []
+      })
+    const fuera = tsx(SRC)
+      .map((f) => relative(SRC, f).split('\\').join('/'))
+      .filter((rel) => !/components\/common\/(Modal|Sheet)\.tsx$/.test(rel))
+      .filter((rel) => /backdropFilter|WebkitBackdropFilter/.test(readFileSync(join(SRC, rel), 'utf8')))
     expect(fuera).toEqual([])
   })
 })
