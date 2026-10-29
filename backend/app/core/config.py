@@ -199,6 +199,9 @@ class Settings(BaseSettings):
     RESEND_API_KEY: str = ""
     EMAIL_FROM_ADDRESS: str = "noreply@whetzy.com"
     EMAIL_FROM_NAME: str = "Whetzy"
+    # Dueño, 2026-10-28: las respuestas van a un buzón que sí llega. `noreply@` no
+    # tiene regla en Cloudflare Email Routing y el catch-all está en «Drop».
+    EMAIL_REPLY_TO: str = "support@whetzy.com"
     # 45.4: buzón de prueba. Con el proveedor `log`, cada correo se guarda como JSON
     # en esta carpeta para que el e2e lea el enlace. Vacío = apagado; en producción
     # no escribe nunca (`email._send_log`).
