@@ -20,7 +20,13 @@ function tsx(dir: string): string[] {
   });
 }
 
-/** Cada apertura `<RingGauge …>` hasta su `>` o `/>`, contando llaves. */
+// §7 de 52.2: además del modelo por su nombre, ni un porcentaje: el anillo
+// cuenta enteros, y `* 100` o `%` es la forma de colar `p_known` con un alias.
+const PORCENTAJE = /\*\s*100\b|%|toFixed|Math\.round/;
+
+/** Cada `<RingGauge …>` entero: la apertura (contando llaves) y, si no se
+ *  cierra sola, sus hijos hasta `</RingGauge>`, que son el centro del anillo:
+ *  la cifra que se ve. El §7 de 52.2 la coló leyendo solo la apertura. */
 function usos(src: string): string[] {
   const out: string[] = [];
   let i = src.indexOf('<RingGauge');
@@ -32,6 +38,10 @@ function usos(src: string): string[] {
       if (c === '{') depth++;
       else if (c === '}') depth--;
       else if (c === '>' && depth === 0) break;
+    }
+    if (src[j - 1] !== '/') {
+      const cierre = src.indexOf('</RingGauge>', j);
+      j = cierre >= 0 ? cierre + '</RingGauge>'.length - 1 : src.length - 1;
     }
     out.push(src.slice(i, j + 1));
     i = src.indexOf('<RingGauge', j);
@@ -48,6 +58,18 @@ describe('52.6a: RingGauge solo con cuentas', () => {
 
   it('ningún uso recibe algo del modelo', () => {
     expect(todos.filter(({ u }) => DEL_MODELO.test(u)).map(({ f, u }) => `${f}: ${u}`)).toEqual([]);
+  });
+
+  it('ningún uso enseña un porcentaje, ni en el valor ni en el centro', () => {
+    expect(todos.filter(({ u }) => PORCENTAJE.test(u)).map(({ f, u }) => `${f}: ${u}`)).toEqual([]);
+  });
+
+  it('la lectura incluye el centro del anillo (§7 de 52.2)', () => {
+    const [u] = usos('<RingGauge value={3} max={7} label="x">{Math.round(skill.p_known * 100)}%</RingGauge>');
+    expect(DEL_MODELO.test(u)).toBe(true);
+    expect(PORCENTAJE.test(u)).toBe(true);
+    const [alias] = usos('<RingGauge value={Math.round(pk * 100)} max={100} label="x" />');
+    expect(PORCENTAJE.test(alias)).toBe(true);
   });
 
   it('cada uso dice en palabras lo que cuenta (label)', () => {

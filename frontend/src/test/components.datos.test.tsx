@@ -16,6 +16,9 @@ import { fieldColorVar } from '../lib/trackGroups';
 
 afterEach(cleanup);
 
+/** Lo único que cabe en una baldosa: un icono SVG propio que se cierra solo. */
+const SOLO_UN_ICONO = /^<(TrackIcon|GameIcon|AppIcon)\b[^<>]*\/>$/;
+
 describe('52.2b: IconTile', () => {
   it('lleva el color de su campo en --c y es decorativa', () => {
     const { container } = render(<IconTile color={fieldColorVar('track13')}>x</IconTile>);
@@ -37,12 +40,23 @@ describe('52.2b: IconTile', () => {
       if (statSync(f).isDirectory()) return e === 'test' ? [] : tsx(f);
       return e.endsWith('.tsx') ? [f] : [];
     });
-    const conTexto = tsx(src).flatMap((f) =>
-      [...readFileSync(f, 'utf8').matchAll(/<IconTile\b[^>]*>(?!\s*<)([^<]*?)<\/IconTile>/g)]
-        .filter((m) => m[1].trim())
+    // §7 de 52.2: la versión anterior saltaba todo lo que empezara por `<`, así
+    // que `<IconTile><span>{ }</span></IconTile>` pasaba. Ahora el contenido
+    // entero tiene que ser un solo icono que se cierra solo.
+    const ajenos = tsx(src).flatMap((f) =>
+      [...readFileSync(f, 'utf8').matchAll(/<IconTile\b[^>]*>([\s\S]*?)<\/IconTile>/g)]
+        .filter((m) => !SOLO_UN_ICONO.test(m[1].trim()))
         .map((m) => `${relative(src, f)}: ${m[1].trim()}`),
     );
-    expect(conTexto).toEqual([]);
+    expect(ajenos).toEqual([]);
+  });
+
+  it('la guarda de la baldosa caza texto envuelto en un elemento (§7 de 52.2)', () => {
+    expect(SOLO_UN_ICONO.test('<span>{ }</span>')).toBe(false);
+    expect(SOLO_UN_ICONO.test('{ }')).toBe(false);
+    expect(SOLO_UN_ICONO.test('<TrackIcon trackId="track01" size={20} />x')).toBe(false);
+    expect(SOLO_UN_ICONO.test('<TrackIcon trackId={tr.id} fallback={tr.icon || ICON_FALLBACK} size={28} />')).toBe(true);
+    expect(SOLO_UN_ICONO.test('<GameIcon name="trofeo" size={32} />')).toBe(true);
   });
 });
 
