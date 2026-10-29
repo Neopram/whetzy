@@ -77,11 +77,20 @@ class MockExamSubmitResponse(BaseModel):
     certificate: CertificatePublic | None = None
 
 
+class CertificationUnlockRequest(BaseModel):
+    """Lo genera el cliente por intento: reintentar no cobra dos veces (ADR-83)."""
+
+    request_id: uuid.UUID
+
+
 class CertificationAccess(BaseModel):
     """Whether the learner can sit a track's certifying exam (38.7, ADR-49)."""
 
     track_id: str
     price_usd: float
+    # ADR-83: el mismo derecho, pagado con créditos, y lo que tiene el alumno.
+    price_credits: int
+    credits_balance: int
     paywall_enabled: bool
     purchased: bool
     # False hasta que exista el banco reservado de simulacro (no se vende ni se presenta).
