@@ -1,0 +1,106 @@
+{
+  "que_es": "Métricas del motor con alumnos SIMULADOS (51.3): coherencia interna, no calibración con personas (H.10).",
+  "comando": "python scripts/simulate_engine.py --seed 20261028 --learners 20 --days 45 --report <ruta>",
+  "supuestos": {
+    "acierto": "IRT 3PL con c = 1/4; el motor no ve la dificultad real",
+    "aprendizaje": "rendimientos decrecientes por respuesta (η, L_max por perfil)",
+    "olvido": "exponencial, con vida media que crece con cada repaso espaciado",
+    "banco": "4 skills × 10 preguntas compartidas por toda la cohorte, Elo de partida 1500",
+    "perfiles": {
+      "principiante": {
+        "name": "principiante",
+        "theta_mean": -1.2,
+        "learn_rate": 0.35,
+        "learn_max": 3.0,
+        "half_life_days": 4.0,
+        "study_prob": 0.8,
+        "guesser": false
+      },
+      "experto": {
+        "name": "experto",
+        "theta_mean": 1.5,
+        "learn_rate": 0.15,
+        "learn_max": 1.5,
+        "half_life_days": 20.0,
+        "study_prob": 0.7,
+        "guesser": false
+      },
+      "adivinador": {
+        "name": "adivinador",
+        "theta_mean": -2.0,
+        "learn_rate": 0.0,
+        "learn_max": 0.0,
+        "half_life_days": 1.0,
+        "study_prob": 0.9,
+        "guesser": true
+      },
+      "olvidadizo": {
+        "name": "olvidadizo",
+        "theta_mean": -0.5,
+        "learn_rate": 0.35,
+        "learn_max": 3.0,
+        "half_life_days": 1.0,
+        "study_prob": 0.5,
+        "guesser": false
+      }
+    }
+  },
+  "no_cubre": [
+    "desbloqueo de módulos",
+    "lecciones previas",
+    "duelos",
+    "contenido real"
+  ],
+  "metricas": {
+    "perfiles": {
+      "principiante": {
+        "respuestas": 7170,
+        "skills": 80,
+        "skills_fuertes_estables": 80,
+        "respuestas_hasta_banda_estable": 14.0,
+        "fuerte_falso": 0.01,
+        "fuerte_total": 5918,
+        "acierto_en_repaso": 0.892,
+        "repasos": 3720
+      },
+      "experto": {
+        "respuestas": 6290,
+        "skills": 80,
+        "skills_fuertes_estables": 80,
+        "respuestas_hasta_banda_estable": 7.0,
+        "fuerte_falso": 0.0,
+        "fuerte_total": 5806,
+        "acierto_en_repaso": 0.978,
+        "repasos": 690
+      },
+      "adivinador": {
+        "respuestas": 8180,
+        "skills": 80,
+        "skills_fuertes_estables": 0,
+        "respuestas_hasta_banda_estable": null,
+        "fuerte_falso": 1.0,
+        "fuerte_total": 1,
+        "acierto_en_repaso": 0.255,
+        "repasos": 5990
+      },
+      "olvidadizo": {
+        "respuestas": 4680,
+        "skills": 80,
+        "skills_fuertes_estables": 80,
+        "respuestas_hasta_banda_estable": 10.0,
+        "fuerte_falso": 0.0136,
+        "fuerte_total": 3686,
+        "acierto_en_repaso": 0.884,
+        "repasos": 2980
+      }
+    },
+    "fuerte_falso_total": 0.0071,
+    "elo_spearman": 0.116,
+    "ece_bkt": 0.1116,
+    "prueba_de_nivel": {
+      "theta_rmse": 0.582,
+      "preguntas_media": 20.0,
+      "preguntas_max": 20
+    }
+  }
+}
