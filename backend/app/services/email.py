@@ -264,6 +264,88 @@ practicing whenever you like.</p>
 <p>Thank you for your patience.</p>""",
         },
     },
+    # Dueño, 2026-10-28: avisos de seguridad. Solo salen cuando el cambio se hizo
+    # (un código o una contraseña equivocados no avisan) y son de servicio: sin baja.
+    "security_2fa_on": {
+        "es": {
+            "subject": "Activaste la verificación en dos pasos en Whetzy",
+            "html": """\
+<h2>Hola, {name}!</h2>
+<p>La verificación en dos pasos ya está activada en tu cuenta. Desde ahora, al
+iniciar sesión te pediremos también un código de tu app de autenticación.</p>
+<p>Guarda los códigos de respaldo en un lugar seguro: te dejan entrar si pierdes el teléfono.</p>
+<p><strong>¿No fuiste tú?</strong> Escríbenos ya a support@whetzy.com y protegemos tu cuenta.</p>""",
+        },
+        "en": {
+            "subject": "You turned on two-step verification on Whetzy",
+            "html": """\
+<h2>Hi, {name}!</h2>
+<p>Two-step verification is now on for your account. From now on, signing in
+will also ask for a code from your authenticator app.</p>
+<p>Keep your backup codes somewhere safe: they let you in if you lose your phone.</p>
+<p><strong>Wasn't you?</strong> Email support@whetzy.com right away and we'll secure your account.</p>""",
+        },
+    },
+    "security_2fa_off": {
+        "es": {
+            "subject": "Desactivaste la verificación en dos pasos en Whetzy",
+            "html": """\
+<h2>Hola, {name}!</h2>
+<p>La verificación en dos pasos está desactivada: tu cuenta vuelve a pedir solo la
+contraseña. Puedes activarla de nuevo desde tu perfil.</p>
+<p><strong>¿No fuiste tú?</strong> Escríbenos ya a support@whetzy.com y protegemos tu cuenta.</p>""",
+        },
+        "en": {
+            "subject": "You turned off two-step verification on Whetzy",
+            "html": """\
+<h2>Hi, {name}!</h2>
+<p>Two-step verification is off: your account asks for your password only again.
+You can turn it back on from your profile.</p>
+<p><strong>Wasn't you?</strong> Email support@whetzy.com right away and we'll secure your account.</p>""",
+        },
+    },
+    "security_password": {
+        "es": {
+            "subject": "Tu contraseña de Whetzy cambió",
+            "html": """\
+<h2>Hola, {name}!</h2>
+<p>La contraseña de tu cuenta se acaba de cambiar y cerramos las demás sesiones abiertas.</p>
+<p>Si no fuiste tú, restablécela ya desde «¿Olvidaste tu contraseña?» al iniciar sesión.</p>
+<p><a class="btn" href="{base_url}" style="{btn}">Ir a Whetzy</a></p>
+<p><strong>¿No fuiste tú?</strong> Escríbenos ya a support@whetzy.com y protegemos tu cuenta.</p>""",
+        },
+        "en": {
+            "subject": "Your Whetzy password changed",
+            "html": """\
+<h2>Hi, {name}!</h2>
+<p>Your account password was just changed and we signed out your other sessions.</p>
+<p>If it wasn't you, reset it now from "Forgot your password?" when signing in.</p>
+<p><a class="btn" href="{base_url}" style="{btn}">Go to Whetzy</a></p>
+<p><strong>Wasn't you?</strong> Email support@whetzy.com right away and we'll secure your account.</p>""",
+        },
+    },
+    "account_deletion": {
+        "es": {
+            "subject": "Tu cuenta de Whetzy se borrará el {purge_date}",
+            "html": """\
+<h2>Hola, {name}!</h2>
+<p>Pediste borrar tu cuenta. Ya está desactivada, y el <strong>{purge_date}</strong>
+la borraremos para siempre junto con tu progreso.</p>
+<p>Si cambias de idea, inicia sesión antes de esa fecha y la recuperas tal como estaba.</p>
+<p><a class="btn" href="{base_url}" style="{btn}">Recuperar mi cuenta</a></p>
+<p><strong>¿No fuiste tú?</strong> Escríbenos ya a support@whetzy.com y protegemos tu cuenta.</p>""",
+        },
+        "en": {
+            "subject": "Your Whetzy account will be deleted on {purge_date}",
+            "html": """\
+<h2>Hi, {name}!</h2>
+<p>You asked to delete your account. It is already deactivated, and on
+<strong>{purge_date}</strong> we will delete it for good, along with your progress.</p>
+<p>If you change your mind, sign in before that date and you get it back as it was.</p>
+<p><a class="btn" href="{base_url}" style="{btn}">Recover my account</a></p>
+<p><strong>Wasn't you?</strong> Email support@whetzy.com right away and we'll secure your account.</p>""",
+        },
+    },
     # 1.2 (App Store): aviso al dueño de cada reporte entre usuarios, para
     # responder a tiempo. Va a `OWNER_EMAIL`; los nombres los eligen alumnos y
     # `_render` los escapa.
@@ -704,3 +786,27 @@ def send_renewal_reminder(
     )
     _dispatch(to, subject, html)
 
+
+SECURITY_EVENTS = {
+    "2fa_enabled": "security_2fa_on",
+    "2fa_disabled": "security_2fa_off",
+    "password_changed": "security_password",
+}
+
+
+def send_security_notice(to: str, name: str, event: str, lang: str = "es") -> None:
+    """Aviso de un cambio de seguridad ya hecho (`SECURITY_EVENTS`)."""
+    from app.core.config import settings
+
+    subject, html = _render(SECURITY_EVENTS[event], lang, name=name, base_url=settings.FRONTEND_BASE_URL)
+    _dispatch(to, subject, html)
+
+
+def send_account_deletion(to: str, name: str, purge_date: str, lang: str = "es") -> None:
+    """Confirma la petición de borrado, con la fecha y cómo recuperar la cuenta."""
+    from app.core.config import settings
+
+    subject, html = _render(
+        "account_deletion", lang, name=name, purge_date=purge_date, base_url=settings.FRONTEND_BASE_URL
+    )
+    _dispatch(to, subject, html)

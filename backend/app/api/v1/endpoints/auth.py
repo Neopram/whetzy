@@ -416,7 +416,11 @@ async def delete_account(
     Volver a iniciar sesión dentro de la gracia recupera la cuenta
     (`account_deletion.restore_if_pending`).
     """
+    email, name, lang = current_user.email, current_user.display_name, current_user.language
     purge_at = await account_deletion.request_deletion(db, current_user)
+    from app.services import email as email_svc
+
+    email_svc.send_account_deletion(email, name, purge_at.date().isoformat(), lang)
     # La cuenta ya no vale (403), pero sin esto el navegador seguía guardando
     # la sesión: «atrás» volvía a Hoy (iPhone del dueño, 2026-10-17).
     clear_auth_cookies(response)
@@ -490,6 +494,11 @@ async def change_password(
     await db.commit()
     await log_audit_event(
         current_user.id, "password_change", db=db,
+    )
+    from app.services import email as email_svc
+
+    email_svc.send_security_notice(
+        current_user.email, current_user.display_name, "password_changed", current_user.language
     )
     return {"message": "Password changed successfully. Please log in again with your new password."}
 
@@ -687,6 +696,9 @@ async def reset_password(
     user.jwt_version = user.jwt_version + 1
     prt.used = True
     await db.commit()
+    from app.services import email as email_svc
+
+    email_svc.send_security_notice(user.email, user.display_name, "password_changed", user.language)
 
     return {"message": "Password updated. You can now log in with your new password."}
 
