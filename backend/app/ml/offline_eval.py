@@ -38,9 +38,19 @@ class Evaluation:
     enough: bool
 
 
+def _check_probabilities(pairs: list[tuple[float, bool]]) -> None:
+    """Una p fuera de [0, 1] o NaN es un fallo de quien la calculó: mejor
+    pararse que dar una cifra. Con NaN, `auc` no terminaba (§7 de 51.5) y
+    `ece` metía una p negativa en el último tramo."""
+    bad = next((p for p, _ in pairs if not 0.0 <= p <= 1.0), None)
+    if bad is not None:
+        raise ValueError(f"probabilidad fuera de [0, 1]: {bad!r}")
+
+
 def ece(pairs: list[tuple[float, bool]], bins: int = ECE_BINS) -> float | None:
     """Error de calibración esperado: la distancia media, pesada por tramo,
     entre lo que se predijo y la frecuencia real de aciertos."""
+    _check_probabilities(pairs)
     buckets: list[list[tuple[float, bool]]] = [[] for _ in range(bins)]
     for p, c in pairs:
         buckets[min(bins - 1, int(p * bins))].append((p, c))
@@ -58,6 +68,7 @@ def ece(pairs: list[tuple[float, bool]], bins: int = ECE_BINS) -> float | None:
 def auc(pairs: list[tuple[float, bool]]) -> float | None:
     """Área bajo la curva ROC (Mann-Whitney, empates a medias). None si solo
     hay aciertos o solo fallos: entonces no hay nada que ordenar."""
+    _check_probabilities(pairs)
     ranked = sorted(pairs, key=lambda x: x[0])
     pos = sum(1 for _, c in ranked if c)
     neg = len(ranked) - pos

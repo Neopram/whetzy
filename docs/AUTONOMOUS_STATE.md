@@ -579,9 +579,9 @@ uno. Sin H.11 y H.SEED, nada de esta serie existe para un usuario.
 | 51.2 | **1** | Simulador del motor entero con alumnos sintéticos de modelos distintos | DOING — en PR; falta §7 y fusión | reproducible con semilla |
 | 51.3 | **1** | Métricas (falso «Fuerte», θ, FSRS, Elo) y puerta `slow` | DOING — en PR con 51.2; hallazgos en `docs/ml/engine_sim_51_3.md` | puerta en rojo al mutar el motor |
 | 51.4 | **2** | Arreglos medidos: BKT con olvido o tope, selector, repaso/nuevo, prueba de nivel, K | DOING — K y filtro de adivinación medidos, sin aplicar: el corte necesita los tiempos reales (Railway) | informe antes/después |
-| 51.5 | **2** | Registrar política y R de FSRS por respuesta; evaluación fuera de línea | TODO | migración por `alembic revision` |
-| 51.6 | **2** | Retirar la rama DKT heurística del A/B (dueño: opción B) | TODO | A/B entre cosas reales |
-| 51.7 | **3** | `/evidence` con el informe del simulador | TODO | «alumnos simulados» |
+| 51.5 | **2** | Registrar política y R de FSRS por respuesta; evaluación fuera de línea | DOING — §7 CONFIRMADA (`cd3a549a`); `auc` con NaN se colgaba: ahora para; falta nivel 2 y fusión | migración por `alembic revision` |
+| 51.6 | **2** | Retirar la rama DKT heurística del A/B (dueño: opción B) | DOING — §7 REFUTADA: /evidence y el blog anunciaban el A/B; arreglado; falta §7 nuevo, nivel 2 y fusión | A/B entre cosas reales |
+| 51.7 | **3** | `/evidence` con el informe del simulador | DOING — §7 CONFIRMADA (`90c39070`); falta nivel 2 y fusión | «alumnos simulados» |
 
 ## 3. Cola HUMAN-BLOCKED
 

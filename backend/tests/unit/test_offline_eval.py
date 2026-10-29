@@ -27,6 +27,15 @@ def test_ece_es_cero_si_lo_predicho_es_lo_que_pasa() -> None:
     assert ece([]) is None
 
 
+@pytest.mark.parametrize("bad", [float("nan"), -0.1, 1.5, float("inf")])
+def test_una_probabilidad_imposible_para_en_vez_de_colgarse(bad: float) -> None:
+    """§7 de 51.5: con NaN, `auc` no terminaba nunca."""
+    pairs = [(bad, True), (0.5, False)]
+    for metric in (auc, ece):
+        with pytest.raises(ValueError, match="fuera de"):
+            metric(pairs)
+
+
 def test_sin_los_minimos_la_evaluacion_no_cuenta(monkeypatch: pytest.MonkeyPatch) -> None:
     pairs = [(0.6, True), (0.4, False)] * 10
     assert evaluate(pairs, users=3).enough is False
