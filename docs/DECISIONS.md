@@ -2128,3 +2128,17 @@ recomendaciones». Las firmas de ADR-78 y ADR-80 van en sus propias ADR.
 | 6 | Serie 51 (el motor medido con un simulador, solo código) va **tras 50.1 y antes de 50.2** (dueño, 2026-10-27). 51.1 absorbe la parte de la banda de 50.5. | Plan contrastado con el código el 2026-10-27 (filas 51.1–51.7 del ledger). |
 | 7 | La rama «DKT» del A/B se retira ahora (opción B, dueño 2026-10-27): sin torch en producción es una media móvil (`services/dkt.py`) y el A/B no compara lo que dice; el LSTM vuelve con datos del piloto (H.10). | `requirements.txt` sin torch. |
 | 8 | **La banda de una skill cuenta solo la práctica** (dueño, 2026-10-28), como la puerta de `is_mastered` (ADR-63): un duelo mueve el dominio pero no da banda por sí solo. Las marcas siguen contando todas las respuestas (H.65); lo que falta para la banda, solo práctica. La regla vive en `core/mastery.evidence_band` y la app la recibe en `/progress`. | Antes, 7 respuestas de duelo pintaban banda en la app y el servidor decía que faltaba evidencia (`lib/evidenceBand.ts` contaba `attempts`; `quiz.py:188-191`). |
+
+## ADR-84 — Titular en los textos legales, qué se cobra en noviembre y banco reservado (DUEÑO, 2026-10-29)
+
+**Origen.** El plan maestro del 2026-10-29 («de producto en producción a primeros ingresos»), revisado en
+`youthful-allen` contra el repo. El dueño eligió entre opciones: «Nombre solo donde la ley obliga», «Las dos»,
+«Esperar a las 821», y después: «las 800 y pico reservadas las voy a agregar inmediatamente», «el contenido de
+último» y su nombre legal.
+
+| # | Decisión | Hechos |
+|---|---|---|
+| 1 | **El nombre legal del dueño sale solo en el bloque «Responsable y vendedor»** de Privacidad, Términos y Reembolso: «Federico Galindez Tarricone, persona física». El resto de los textos sigue diciendo «el equipo de Whetzy». Enmienda la decisión del 2026-10-28 (textos sin titular) solo en ese bloque. | El RGPD, art. 13.1.a, pide «la identidad y los datos de contacto del responsable», y `/privacy` no nombraba a nadie (búsqueda de «responsable» y «controller» en `frontend/src/i18n`, 2026-10-29). Paddle revisa que el vendedor de los Términos coincida con el de la cuenta (página de socios de Paddle y un rechazo publicado; no está en su página pública de verificación, que confirma que particulares y autónomos no pasan verificación de empresa). Una sola constante: `frontend/src/lib/legalOperator.ts`. Cuando haya empresa (ADR-61 §22), cambia ahí. Sin dirección postal todavía (CAN-SPAM, ADR-58: el correo comercial sigue apagado). |
+| 2 | **En noviembre se venden las dos cosas**: Pro (14,99 $/mes, ADR-41), con el cupo de Free encendido al abrir el cobro (`FREE_DAILY_QUOTA_ENABLED`, 30 preguntas nuevas y 5 lecciones al día), y la certificación (39,99 $ o 3.000 créditos, ADR-49/83) cuando su banco reservado esté completo (#3). | Los simulacros y los repasos quedan fuera del cupo (`content_quota.py`). Nada se cobra hasta que Paddle tenga el checkout activo (H.29). |
+| 3 | **La certificación espera a las 821 reservadas**; ADR-54 no cambia. Las añade el dueño de inmediato. | `catalog_coverage.py` (2026-10-29): CLF-C02 96/130 reservadas y 348/300 de práctica; AIF-C01 116/130 y 225/300. El examen certificador se abre con `MOCK_EXAM_RESERVED_POOL_ENABLED` (global, `certification.py:78`). |
+| 4 | **El contenido nuevo hecho por las sesiones va el último**: la espera sigue (ADR-62 propuesto). | — |

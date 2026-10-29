@@ -3283,3 +3283,15 @@ Rama `claude/youthful-allen-i8k7zb-auditoria-tracks`, desde `origin/master` (no 
   Mutaciones en rojo: backend contando todas (3), frontend contando todas (3), la tabla con un caso cambiado (backend
   2 y frontend 1 a la vez), la marca ignorando la práctica (3). Vitest 1736/1736, tests de progreso 42, ruff limpio,
   contrato frontend 7/7. Sin migración: `practice_attempts` ya existía.
+
+## 2026-10-29 — ADR-84: el responsable y vendedor en los textos legales
+
+- Revisión del plan maestro del 2026-10-29 contra el repo. Tres decisiones del dueño (ADR-84): su nombre legal solo
+  en el bloque «Responsable y vendedor»; en noviembre, Pro y la certificación; la certificación espera a las 821
+  reservadas, que añade el dueño; el contenido de las sesiones, el último.
+- Hallazgo: `/privacy` no identificaba al responsable del tratamiento (RGPD art. 13.1.a): búsqueda de «responsable» y
+  «controller» en `frontend/src/i18n` sin resultados. Paddle, además, revisa que el vendedor de los Términos sea el de
+  la cuenta.
+- `frontend/src/lib/legalOperator.ts` (una constante) y `Operator` en `LegalScreen.tsx`: un bloque en Privacidad
+  (con privacy@), Términos y Reembolso (con support@), ES y EN. Guarda `legal.responsable.test.tsx`: 6 de 7 en rojo
+  antes; mutaciones en rojo (sin el bloque de Términos, 2; con otro nombre, 7).
