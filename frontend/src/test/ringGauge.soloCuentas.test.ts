@@ -4,13 +4,19 @@
  * puede llevar nada que venga del modelo: `p_known`, `mastery`, una
  * probabilidad, una habilidad estimada. Lo que sí: respuestas, aciertos,
  * dominios con evidencia o pesos oficiales.
+ *
+ * Es un AVISO, no una prueba (cuatro §7 de 52.2, 2026-10-29): ve el nombre del
+ * modelo y la aritmética de porcentaje dentro del anillo y en las `const`/`let`
+ * de una línea del mismo fichero. NO ve un valor que llega por props, de otro
+ * fichero, de una `function` o de un inicializador de varias líneas. Que la app
+ * cumpla ADR-60 lo confirma la revisión; esta guarda caza el descuido barato.
  */
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { join, relative } from 'node:path';
 import { describe, expect, it } from 'vitest';
 
 const SRC = join(__dirname, '..');
-const DEL_MODELO = /p_known|mastery|probabilit|\bability|expected_p|predict|reliability|calibrat/i;
+const DEL_MODELO = /p_?known|mastery|probabilit|\bability|expected_p|predict|reliability|calibrat/i;
 
 function tsx(dir: string): string[] {
   return readdirSync(dir).flatMap((n) => {
@@ -65,6 +71,18 @@ function conConstantes(u: string, src: string): string {
 describe('52.6a: RingGauge solo con cuentas', () => {
   const ficheros = tsx(SRC).map((f) => ({ f: relative(SRC, f), src: readFileSync(f, 'utf8') }));
   const todos = ficheros.flatMap(({ f, src }) => usos(src).map((u) => ({ f, u: conConstantes(u, src) })));
+
+  it('RingGauge solo se nombra como etiqueta JSX o en su import (si no, la guarda no lo vería)', () => {
+    // `const R = RingGauge`, `createElement(RingGauge, …)`, `<C.RingGauge …>`.
+    const raros = ficheros.filter(({ f }) => !f.endsWith('RingGauge.tsx')).flatMap(({ f, src }) =>
+      src.split('\n')
+        .map((l) => l.replace(/(["'`])(?:(?!\1).)*\1/g, '""'))
+        .filter((l) => /\bRingGauge\b/.test(l) && !/^\s*import\b/.test(l) && !/^\s*(\*|\/\/)/.test(l))
+        .filter((l) => l.replace(/<\/?RingGauge\b/g, '').match(/\bRingGauge\b/))
+        .map((l) => `${f}: ${l.trim()}`),
+    );
+    expect(raros).toEqual([]);
+  });
 
   it('nadie importa RingGauge con otro nombre (la guarda no lo vería)', () => {
     expect(ficheros.filter(({ src }) => /\bRingGauge\s+as\b/.test(src)).map(({ f }) => f)).toEqual([]);
