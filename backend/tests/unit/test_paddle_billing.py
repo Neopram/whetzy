@@ -847,3 +847,31 @@ async def test_paddle_racing_a_credits_unlock_still_returns_the_credits(
         select(CertificationPurchase).where(CertificationPurchase.user_id == user.id)
     )).scalars().all()
     assert [(p.source, p.external_ref) for p in rows] == [("paddle", "txn_01race")]
+
+
+@pytest.mark.asyncio
+async def test_the_paddle_grant_locks_the_user_before_looking(client, db_session, user, monkeypatch) -> None:
+    """§7 de 50.7 (quinta vuelta, reproducido en Postgres): dos cobros distintos
+    de Paddle a la vez sobre un derecho de créditos devolvían los créditos dos
+    veces. El webhook toma el mismo bloqueo del usuario que el desbloqueo con
+    créditos, y antes de mirar: así se ordenan. En SQLite el bloqueo no existe,
+    de modo que aquí se comprueba el orden de las llamadas."""
+    from app.services import certification
+
+    await _cert_track(db_session, "trkLOCK")
+    order: list[str] = []
+    real_lock, real_lookup = certification._lock_user, certification.purchase_for
+
+    async def lock(db, user_id):
+        order.append(f"lock:{user_id}")
+        await real_lock(db, user_id)
+
+    async def lookup(db, user_id, track_id):
+        order.append("lookup")
+        return await real_lookup(db, user_id, track_id)
+
+    monkeypatch.setattr(certification, "_lock_user", lock)
+    monkeypatch.setattr(certification, "purchase_for", lookup)
+    body = _event("transaction.completed", _cert_txn(user, "trkLOCK", "txn_01lock"))
+    assert (await _post(client, body)).status_code == 200
+    assert order[:2] == [f"lock:{user.id}", "lookup"]

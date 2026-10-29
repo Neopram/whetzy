@@ -163,6 +163,17 @@ async def grant(
     return purchase
 
 
+async def _lock_user(db: AsyncSession, user_id: uuid.UUID) -> None:
+    """Ordena los cambios de un mismo alumno: el desbloqueo con créditos y la
+    compra de Paddle toman este bloqueo antes de mirar si ya hay derecho. Sin
+    él, dos peticiones a la vez verían «sin compra» y cobrarían dos veces, y dos
+    cobros de Paddle a la vez devolvían los créditos dos veces (§7 de 50.7).
+    Mismo orden en los dos caminos: primero el usuario, luego la compra. En
+    SQLite (los tests) no hay `FOR UPDATE`."""
+    if db.get_bind().dialect.name == "postgresql":
+        await db.execute(select(User.id).where(User.id == user_id).with_for_update())
+
+
 async def unlock_with_credits(
     db: AsyncSession, user: User, track_id: str, request_id: str
 ) -> dict[str, Any]:
@@ -180,10 +191,7 @@ async def unlock_with_credits(
         raise UnlockNotRequired(track_id)
     if not _certification_available():
         raise NotAvailable(track_id)
-    if db.get_bind().dialect.name == "postgresql":
-        # Como el informe de dominio: dos peticiones a la vez verían «sin
-        # compra» las dos y cobrarían dos veces.
-        await db.execute(select(User.id).where(User.id == user.id).with_for_update())
+    await _lock_user(db, user.id)
     if await purchase_for(db, user.id, track_id) is None:
         ours = f"credits:{request_id}"
         # Gasto y derecho en un savepoint: el webhook de Paddle no toma el
@@ -220,6 +228,7 @@ async def grant_paddle(
     pagado con otra transacción de Paddle no hay créditos que devolver: queda
     `certification_double_payment` en el log para reembolsarla en Paddle.
     """
+    await _lock_user(db, user_id)
     existing = await purchase_for(db, user_id, track_id)
     if existing is None:
         # Si un desbloqueo con créditos confirma antes de este INSERT, `grant()`
