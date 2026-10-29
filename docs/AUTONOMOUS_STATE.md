@@ -45,19 +45,19 @@
 | 51 | El motor medido y mejorado, solo con código | 3/7 | 43 % | 51.4, 51.5, 51.6, 51.7 |
 | 50 | Decisiones del dueño del 2026-10-27 | 1/7 | 14 % | 50.2, 50.3, 50.4, 50.5, 50.6, 50.7 |
 | 49 | Sistema Evidencia | 3/4 | 75 % | 49.4 |
-| 43 | Flujo del alumno listo para pruebas | 7/8 | 88 % | 43.6 |
-| 42 | Ultracode: código tras la sincronización | 7/13 | 54 % | 42.1, 42.3, 42.7, 42.8, 42.10, 42.13 |
-| 41 | Documentación al día con el código | 5/6 | 83 % | 41.3 |
-| 40 | Superar a Brilliant y Kodree donde hoy ganan | 1/13 | 8 % | 40.2, 40.3, 40.4, 40.5, 40.6, 40.7 +6 |
-| 39 | Noche 2026-09-26 — incidente de arranque, deuda de calidad y aprobaci… | 32/41 | 78 % | 39.8, 39.9, 39.10, 39.26, 39.27, 39.33 +1 |
+| 43 | Flujo del alumno listo para pruebas | 0/1 | 0 % | 43.6 |
+| 42 | Ultracode: código tras la sincronización | 0/6 | 0 % | 42.1, 42.3, 42.7, 42.8, 42.10, 42.13 |
+| 41 | Documentación al día con el código | 0/1 | 0 % | 41.3 |
+| 40 | Superar a Brilliant y Kodree donde hoy ganan | 0/12 | 0 % | 40.2, 40.3, 40.4, 40.5, 40.6, 40.7 +6 |
+| 39 | Noche 2026-09-26 — incidente de arranque, deuda de calidad y aprobaci… | 15/24 | 62 % | 39.8, 39.9, 39.10, 39.26, 39.27, 39.33 +1 |
 | 37 | Catálogo uniforme 32 × 10, simulacros reservados y prioridad por dema… | 7/23 | 30 % | 37.1, 37.4, 37.5, 37.6, 37.7, 37.8 +10 |
 | 35 | Lo que el mercado enseña: competencia verificada → producto | 4/5 | 80 % | 35.6 |
 | 34 | Una sola interfaz: todas las pantallas al lenguaje visual de la landi… | 9/11 | 82 % | 34.4, 34.9 |
-| 32 | Motor demostrable — calibración y evidencia de aprendizaje | 3/6 | 50 % | 32.2, 32.5, 32.6 |
+| 32 | Motor demostrable — calibración y evidencia de aprendizaje | 2/5 | 40 % | 32.2, 32.5, 32.6 |
 | 31 | Fuente única de cifras, staging y migraciones con datos | 3/7 | 50 % | 31.1, 31.5, 31.6, 31.8 |
 | 30 | Integridad del despliegue — incidente de login del 2026-09-24 | 3/4 | 75 % | 30.2 |
 | 29 | Economía cerrada y rails — créditos, referidos, códigos, USDC, creden… | 7/8 | 88 % | 29.9 |
-| 28 | Marketplace de instructores | 4/9 | 44 % | 28.1, 28.4, 28.5, 28.7, 28.8 |
+| 28 | Marketplace de instructores | 2/7 | 29 % | 28.1, 28.4, 28.5, 28.7, 28.8 |
 | 27 | Distribución masiva EN | 0/11 | 0 % | 27.0, 27.1, 27.2, 27.3, 27.4, 27.5 +5 |
 | 26 | Distribución masiva ES | 0/11 | 0 % | 26.0, 26.1, 26.2, 26.3, 26.4, 26.5 +5 |
 | 24 | Interfaz que venda al verse — UI/UX + competencia en vivo + vídeo | 1/9 | 11 % | 24.0, 24.1, 24.2, 24.3, 24.4, 24.6 +2 |
@@ -65,7 +65,7 @@
 | 22 | Blindaje, admin y preparación para un millón — todo a coste cero | 0/1 | 0 % | 22.5 |
 | 21 | Legal y fiscal a coste cero — investigación, borradores, gates humanos | 0/4 | 0 % | 21.1, 21.2, 21.5, 21.6 |
 | 19 | Lo que Educative y las tiendas exigen — social login, bootcamps, proy… | 2/9 | 22 % | 19.2, 19.3, 19.7, 19.8, 19.9, 19.10 +1 |
-| 18 | Techo de código — todo el catálogo, sin racionar | 1/5 | 20 % | 18.9, 18.10, 18.11, 18.12 |
+| 18 | Techo de código — todo el catálogo, sin racionar | 0/4 | 0 % | 18.9, 18.10, 18.11, 18.12 |
 | 17 | De quiz a escuela + release definitivo | 0/7 | 0 % | 17.5, 17.6, 17.7, 17.10, 17.14, 17.15 +1 |
 | 14 | La cuña | 0/6 | 0 % | 14.7, 14.8, 14.9, 14.10, 14.13, 14.14 |
 | 11 | Superioridad medible | 1/3 | 50 % | 11.8, 11.9 |
@@ -151,7 +151,6 @@ uno. Sin H.11 y H.SEED, nada de esta serie existe para un usuario.
 ### 18. Techo de código — todo el catálogo, sin racionar (abierta 2026-09-16, sesión au)
 | ID | PRI | Tarea | Estado | Criterio de aceptación |
 |---|---|---|---|---|
-| 18.4 | **2** | … | DONE — `bec734c` → §T (6) | → §T (6) |
 | 18.9 | **4** | **Vídeo explicativo — piloto que decide** | TODO | → LEDGER_HISTORY.md §E |
 | 18.10 | **4** | **Resto del catálogo: tracks 24-26, 28-31 y certs P2-P3** | **PARCIAL** | 26/28/29/30 en `1d76762`+`6e2778a` (1.200 Q, 80 lecciones); faltan 24, 25, 31 y relleno a 300 → §E |
 | 18.11 | **2** | **Store-ready sin cuenta** | **PARCIAL** | listing, borrado de cuenta y textos hechos; faltan capturas y build iOS (H.14) → §T |
@@ -278,10 +277,8 @@ uno. Sin H.11 y H.SEED, nada de esta serie existe para un usuario.
 
 | ID | PRI | Tarea | Estado | Criterio de aceptación |
 |---|---|---|---|---|
-| 28.0 | **4** | Schema DB: `instructor_profiles`, `marketplace_courses`,… | DONE `2975cb2` | `test_esquema_instructor.py` 18 passed |
 | 28.1 | **4** | API: CRUD cursos instructor, upload contenido JSON, preview; códig… | **PARCIAL** | **PARCIAL** (2026-09-25) → §I |
 | 28.2 | **4** | Quality gate pipeline para instructores… | **DONE** | → §T |
-| 28.3 | **4** | Panel instructor — React: dashboard revenue, cursos, métricas por… | DONE `8435112` (guarda backend y frontend, mutada) | 403 sin `can_create_courses` |
 | 28.4 | **4** | Marketplace público: catálogo con filtros, ratings, preview de pri… | **PARCIAL** — Verificado 2026-09-25… | → §I (criterio archivado por 20.10) |
 | 28.5 | **4** | Checkout cursos de instructor: Stripe/Paddle, split automático 70/30 | **PARCIAL** — Verificado 2026-09-25 contra el… | → §I (criterio archivado por 20.10) |
 | 28.7 | **4** | Payouts mensuales: job día 15 de cada mes, mínimo $50; rail elegid… | **PARCIAL** | **PARCIAL** (2026-09-25) → §I |
@@ -345,7 +342,6 @@ uno. Sin H.11 y H.SEED, nada de esta serie existe para un usuario.
 | 32.4 | **2** | La lección bloquea el quiz (decisión del dueño 2026-09-27) | **DONE** | `b860e83` → §T |
 | 32.5 | **1** | `fsrs.py` → FSRS-6 (py-fsrs) | **PARCIAL** (PR) | → §U |
 | 32.6 | **2** | FSRS lee `updated_at` | TODO | → §U |
-| 32.7 | **1** | FSRS no se infla el mismo día (nota ≤ Good) | DONE — §7 CONFIRMADA 10-28 (`b04f6a5f`) | 10 Easy: S 193,9 → 8,3 |
 
 ### Serie 33 — Operación medible — SLO, restauración y offline idempotente (cerrada; detalle en LEDGER_HISTORY §B)
 
@@ -427,16 +423,8 @@ uno. Sin H.11 y H.SEED, nada de esta serie existe para un usuario.
 | ID | PRI | Tarea | Estado | Criterio de aceptación |
 |---|---|---|---|---|
 | 39.0 | **0** | Producción caída 09:35–10:48 UTC tras `ec97405`… | **DONE** | → §T |
-| 39.1 | **0** | Coletillas de relleno en opciones incorrectas de tracks 26/28/29/30… | DONE | → §O |
-| 39.2 | **1** | Fuentes inferidas en 146 lecciones normalizadas en #28 | DONE | → §O |
-| 39.3 | **1** | `tests/content` en verde (1.254 fallos en master, 792 tras #28) | DONE | → §O |
-| 39.4 | **2** | `content_quota` detrás de flag (ADR-50a) | DONE | → §O |
-| 39.5 | **2** | Gamification auditada de punta a punta | DONE | → §O |
-| 39.6 | **2** | `audit_ai_traces.py` | DONE | → §M |
-| 39.7 | **2** | Detector de originalidad / casi-duplicados | DONE | → §M |
 | 39.27 | **2** | Reescribir las 12 parejas casi-duplicadas anotadas en `KNOWN` (tra… | **PARCIAL** | 10/12 reescritas (2026-09-29); las 2 restantes son el ciego de 39.40 → §T |
 | 39.28 | **0** | Segunda familia de coletillas («como concepto principal» 9… | **DONE** | → §T |
-| 39.29 | **0** | 1.404 explicaciones de plantilla vistas por el alumno en track41 (59… | DONE | → §O |
 | 39.30 | **1** | Datos personales en el contenido: `l260101` enseñaba el no… | **DONE** | → §T |
 | 39.31 | **2** | `user_meets_tier` no mira `subscription_expires_at` | **DONE** | `749e07f` → §T |
 | 39.32 | **3** | `test_rag_self_retrieval` tarda ~28 min (cuadrático en el… | **DONE** | `8934dd2` → §T |
@@ -444,8 +432,6 @@ uno. Sin H.11 y H.SEED, nada de esta serie existe para un usuario.
 | 39.34 | **2** | Texto de UI del cupo Free (ES/EN) antes de encender… | **DONE** | `e754b50` → §T |
 | 39.35 | **0** | El limitador de peticiones de producción fallaba en abiert… | **DONE** | `95cdfbf` → §T |
 | 39.36 | **1** | `options_en` escritas en español en track21 (194 preguntas… | **DONE** | → §T |
-| 39.37 | **0** | Relleno de generador en producción: 180 preguntas de track20 mod200… | DONE | → §O |
-| 39.38 | **0** | Dos claves falsas de Bicep en track22 (`q220503008`: «using» no… | DONE | → §M |
 | 39.39 | **1** | Lección/quiz desalineados: 90 casos en 7 tracks… | **DONE** | (2026-09-29) → §N |
 | 39.40 | **2** | `check_originality.py` ciego a `code` (39.27) | **DONE** | (2026-09-29) → §N |
 | 39.41 | **1** | 19 `sql_exec` que un alumno con SQL correcto no podía aprobar | **DONE** | → §N |
@@ -454,19 +440,12 @@ uno. Sin H.11 y H.SEED, nada de esta serie existe para un usuario.
 | 39.8 | **1** | Cerrar el índice de fuentes (37.15) | TODO | 0 % sin indexar o lista exacta de las imposibles |
 | 39.9 | **2** | Explicaciones de < 2 frases en tracks 13, 15, 16, 17 | **PARCIAL** | track13 4/4; track15/16/17: 11 reescritas y `q160303005` corregida (`687426f`, #104); sin muestreo de los ~113 «falsos positivos» → §R |
 | 39.10 | **3** | Mapa de tracks con rutas y recomendación | TODO | vitest + e2e, ES/EN, a11y |
-| 39.11 | **2** | Límite de gasto de Groq por usuario y global | DONE | → §M |
-| 39.12 | **3** | LLM de respaldo (ADR-50f) | DONE | → §M |
-| 39.13 | **3** | Emails de re-enganche (ADR-50g) | DONE `2975cb2` | flag apagado, baja en un clic, tests |
 | 39.14 | **3** | Plantilla de lección con formato (ADR-50d) | **DONE** | `4e8d941` → §T |
-| 39.15 | **1** | Fichero `LICENSE` (ADR-50e) | DONE | → §M |
 | 39.25 | **1** | MLA-C01 retirado: ampliar track43 sin reestructurar | **DONE** | `a6fe453` → §T |
 | 39.26 | **2** | **Security+ V8 hacia el 17-11-2026** (comptia.org, leído 2026-09-26) | TODO | track42 revisado contra el temario V8 al publicarse |
 | 39.24 | **1** | AI-900 retirado: track45 a AI-901 | **DONE** | `7522e23` → §T |
-| 39.18 | **1** | vitest: 4 fallos (`StatusPage` `/api/v1` relativo, `common.back`,… | DONE | → §M |
 | 39.20 | **2** | PostHog en el frontend (ADR-50j) | **DECIDIDO: no** | La analítica ya es propia (`analytics_events` + embudo admin); PostHog en el navegador rompería la promesa de la landing y la CSP (ADR-50j revisada) |
 | 39.21 | **2** | Sentry en el frontend (ADR-50k) | **DECIDIDO: no** | Solo backend; privacidad y DPA ES/EN actualizados: Sentry activo desde 2026-09-26, UE, sin PII |
-| 39.22 | **2** | Backups: `backup_db.sh` + `restore_check.sh` + runbook | DONE | → §M |
-| 39.23 | **1** | H.30 honesto: sin proveedor, 503 `email_not_configured` | DONE | → §M |
 
 ### 40. Superar a Brilliant y Kodree donde hoy ganan (abierta 2026-09-28, a petición del dueño; spec `PLAN_EXPERIENCIA.md`)
 
@@ -474,7 +453,6 @@ uno. Sin H.11 y H.SEED, nada de esta serie existe para un usuario.
 
 | ID | PRI | Tarea | Estado | Criterio de aceptación |
 |---|---|---|---|---|
-| 40.1 | **2** | Tipo `interactive`: `{widget, params, target, checker}`; che… | **DONE** | → §V |
 | 40.2 | **2** | **Piloto 3 widgets** (búsqueda binaria, CIDR, JOIN) × 10 ítems ES/EN | PARCIAL — 3 widgets con demostración `5923d5a` (ADR-67 D1: sin los 30 ítems); sin medir peso ni LCP | e2e móvil+escritorio, axe 0, ≤ 30 KB gz/widget, LCP < 2,5 s 4G; sin piloto verde no hay 40.3 |
 | 40.3 | **3** | Biblioteca de 15 widgets mapeados a dominios de cert (IAM, Git DAG… | TODO (tras 40.2) | contrato `render/serialize/check` testeado por widget; cada uno suma al readiness |
 | 40.4 | **3** | **Widget ↔ código** en los dos sentidos (Pyodide, sql.js, Worker JS) | TODO (tras 40.2) | e2e: editar el widget cambia el código y ejecutar el código anima el widget |
@@ -494,12 +472,7 @@ uno. Sin H.11 y H.SEED, nada de esta serie existe para un usuario.
 
 | ID | PRI | Tarea | Estado | Criterio de aceptación |
 |---|---|---|---|---|
-| 41.1 | **0** | Liberar ≥ 6 KB del ledger (evidencias… | DONE — `643ab4c` → §T (6) | → §T (6) |
-| 41.2 | **0** | Inventario y contraste doc ↔ código ↔… | DONE — `643ab4c` → §T (6) | → §T (6) |
 | 41.3 | **0** | Corregir en sitio las contradicciones conocidas y las nuevas | PARCIAL (325/441; 116 abiertas en el claims file) | antes/después/`file:line` por cambio; `check_docs.py` verde |
-| 41.4 | **0** | Una guarda en `check_docs.py` por cont… | DONE — → §T (6) | → §T (6) |
-| 41.5 | **0** | STATUS y CHANGELOG al día; ADR-61/62/6… | DONE — → §T (6) | → §T (6) |
-| 41.6 | **0** | Escalar decisiones (H.51…H.57) y archi… | DONE — → §T (6) | → §T (6) |
 
 ### 42. Ultracode: código tras la sincronización (oleadas 1-9; dueño 2026-10-16; `PLAN_ULTRACODE.md` §5-§6)
 
@@ -508,17 +481,10 @@ uno. Sin H.11 y H.SEED, nada de esta serie existe para un usuario.
 | ID | PRI | Tarea | Estado | Criterio de aceptación |
 |---|---|---|---|---|
 | 42.1 | **0** | Prueba de nivel: estimador EAP con prior | PARCIAL (EAP hecho, #219; la siembra pasa a 43.3) | test rojo antes y verde después; simulación de la parada por SE adjunta |
-| 42.2 | **0** | Puerta E2E: origen 5199, paso e2e en `ci_local.sh`, guarda de contrato | DONE `b00bb2e`, `8435112` (e2e verde en CI) | `test_e2e_cors_contract.py` 2 passed; CI e2e success |
 | 42.3 | **1** | E2E: specs desfasados y `/auth` colgado | PARCIAL: 0 saltados en CI `8435112` | traza de los colgados (no probada) |
-| 42.4 | **1** | Duelos 3a: 202 ≠ «Perdiste», feedback, opt-out, cotas, desempate, copy | DONE `fd82efc`, `8435112` | `test_duels.py` 42 passed; 11 rojos con el código anterior |
-| 42.5 | **1** | Duelos 3b: el retador reanuda; caducidad | DONE `fd82efc`, `8435112` (H.52 decidido, ADR-69 #6) | reanudación y tercero rechazado con test |
-| 42.6 | **1** | Readiness sobre todas las skills del dominio; una definición de do… | DONE `fd82efc` (`app/core/mastery.py`) | guarda de literales en `app/` (mutada) |
 | 42.7 | **1** | `exam_pass_predictor`: retirar o conectar tras bandera | TODO (tras H.53) | sin importadores en `backend/app`, o endpoint con test |
 | 42.8 | **1** | Prior del onboarding y siembra con encogimiento | BLOCKED (sustituida por 43.3: siembra por módulo, ADR-65 D4) | 1/1 deja de dar 0,94; prior por experiencia con test |
-| 42.9 | **1** | Evidencia por fuente: función única y contadores | DONE `fd82efc` | `test_evidence_policy.py`; migración probada en Postgres con datos |
 | 42.10 | **2** | Historial de pantallas; atrás de Android | PARCIAL (`pushState`, #218; Android sin probar) | prueba en dispositivo Android (cola humana) |
-| 42.11 | **1** | Offline: la cola no se vacía hasta confirmar; `declaredUnknown` | DONE `9e8f018`, `64c721b` | red caída en `flush` conserva la cola; test rojo antes |
-| 42.12 | **2** | Blueprint mínimo en `Track` (`code`, `exam_guide`, versión) | DONE `fd82efc` | loader persiste; migración con datos; `content/` sin cambios |
 | 42.13 | **2** | Higiene: retirar `getPricingPlans`; jurisdicción según H.54 | TODO (tras H.54) | sin usos; test de precios visibles |
 
 ### 43. Flujo del alumno listo para pruebas (anexo del dueño 2026-10-17; `PLAN_FLUJO_ALUMNO.md`; ADR-65)
@@ -527,14 +493,7 @@ uno. Sin H.11 y H.SEED, nada de esta serie existe para un usuario.
 
 | ID | PRI | Tarea | Estado | Criterio de aceptación |
 |---|---|---|---|---|
-| 43.1 | **0** | Sesión en iPhone: token en memoria +… | DONE — #226 → §T (6) | → §T (6) |
-| 43.2 | **0** | Registro sin fricción: errores por cam… | DONE — #227 → §T (6) | → §T (6) |
-| 43.3 | **0** | Onboarding D2, prueba de 20 (D3), siem… | DONE — #230 → §T (6) | → §T (6) |
-| 43.4 | **0** | Ruta activa (D5) y Hoy filtrado por ella (D6); readiness de… | **DONE** | → §V |
-| 43.5 | **0** | Lección primero (D7) | **DONE** | → §V |
 | 43.6 | **1** | Proyectos dentro del track, con progreso y validación en servidor (D8; dueño 2026-10-17: SQL en servidor, Python/JS en navegador sin verificar) | PARCIAL — SQL en servidor (#247 `1fe864d`); Python/JS completan con `passed` del cliente si el código cambia (D8) | progreso sobrevive a salir; `passed=true` sin tests no completa |
-| 43.7 | **1** | Playground contextual desde la lección… | DONE — #238 → §T (6) | → §T (6) |
-| 43.8 | **0** | Puerta «lista para pruebas»:… | DONE — #239 → §T (6) | → §T (6) |
 
 ### Serie 44 — Back-office de soporte (4/4 DONE; detalle en LEDGER_HISTORY §B)
 
