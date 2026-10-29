@@ -112,9 +112,11 @@ mes son 1.500 créditos (antes, tres simulacros; sumidero descartado por ADR-58)
 | Bootcamp async (1 secuencia) | 3.000 | Solo Career-switcher/Senior lo alcanzan |
 | ~~Curso del marketplace (instructor)~~ | ~~según instructor, mínimo 1.000~~ | **Descartado (ADR-58):** los cursos no se pagan con créditos |
 | Seat extra 1 mes (solo empresa, desde la bolsa de empresa) | 2.000 | Retención B2B |
+| Examen certificador de Whetzy (un track, pago único) | 3.000 | **ADR-83 (dueño, 2026-10-28):** el mismo derecho que el pago de 39,99 $; solo con el cobro encendido y el banco reservado abierto (hasta entonces el examen no está disponible y no se vende, ni con dinero ni con créditos). Si después se paga también con Paddle, se devuelven los créditos (`refund_certification`) y el derecho pasa a ser de Paddle (dueño, 2026-10-29); dos pagos de Paddle dejan `certification_double_payment` en el log para reembolsar uno a mano. `spend_certification`; constante `CERTIFICATION_PRICE_CREDITS` |
 
 **Lo que los créditos NO compran:** meses de Pro/Pro Max (eso es premio de escalera,
-§3.3, no de goteo), certificaciones oficiales de terceros (dinero real del proveedor),
+§3.3, no de goteo), certificaciones oficiales de terceros (dinero real del proveedor; el
+examen certificador **de Whetzy** sí, ADR-83),
 nada fuera de la app.
 
 ### 2.4 Caducidad y contabilidad

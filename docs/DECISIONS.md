@@ -2129,6 +2129,22 @@ recomendaciones». Las firmas de ADR-78 y ADR-80 van en sus propias ADR.
 | 7 | La rama «DKT» del A/B se retira ahora (opción B, dueño 2026-10-27): sin torch en producción es una media móvil (`services/dkt.py`) y el A/B no compara lo que dice; el LSTM vuelve con datos del piloto (H.10). | `requirements.txt` sin torch. |
 | 8 | **La banda de una skill cuenta solo la práctica** (dueño, 2026-10-28), como la puerta de `is_mastered` (ADR-63): un duelo mueve el dominio pero no da banda por sí solo. Las marcas siguen contando todas las respuestas (H.65); lo que falta para la banda, solo práctica. La regla vive en `core/mastery.evidence_band` y la app la recibe en `/progress`. | Antes, 7 respuestas de duelo pintaban banda en la app y el servidor decía que faltaba evidencia (`lib/evidenceBand.ts` contaba `attempts`; `quiz.py:188-191`). |
 
+## ADR-83 — El examen certificador se cobra ya y también se desbloquea con créditos (DUEÑO, 2026-10-28; aclara ADR-58)
+
+**Origen.** La sesión de lanzamiento (`dreamy-faraday`) recogió la decisión del dueño de cobrar la
+certificación y de abrirla también a los créditos, y pasó la parte de código a esta sesión. El dueño
+lo confirmó aquí el 2026-10-28: «Sí, ahora» y un precio de 3.000 créditos.
+
+| # | Decisión | Hechos |
+|---|---|---|
+| 1 | La certificación **se cobra ya**: precio único de 39,99 $ en Paddle, `PADDLE_PRICE_CERTIFICATION` y `CERTIFICATION_PAYWALL=true` en Railway. Es configuración y la hace el dueño. | `config.py`: `CERTIFICATION_PAYWALL` vale `False` por defecto; `certification.access()` |
+| 2 | **ADR-58 se aclara:** los créditos siguen sin comprar simulacros ni cursos, pero **sí el examen certificador de Whetzy** de un track. Son créditos ganados estudiando y con referidos; un examen oficial de un tercero no se compra nunca. | `POST /exams/certification/{track_id}/unlock-with-credits` |
+| 3 | El precio es **3.000 créditos** por track (`CERTIFICATION_PRICE_CREDITS`), una constante que se cambia en un solo sitio. 1 crédito ≈ 0,01 $ nominal (ECONOMIA §2.1), así que 39,99 $ serían unos 4.000, pero con el tope de 1.500 al mes y la caducidad a 90 días esa cifra es casi inalcanzable. Con 1.500 basta un mes y se canibaliza el pago. 3.000 equivalen a unos dos meses de estudio constante o a referidos. Es criterio sin datos de usuarios. | ECONOMIA §2.2–2.4 |
+| 4 | **Sin migración.** El derecho es la misma fila `certification_purchases` (`source="credits"`, `price_usd=0`, `external_ref="credits:<request_id>"`). Es único por usuario y track, así que repetir la petición o haber pagado ya con Paddle no cobra dos veces. Un reembolso de Paddle no lo toca: busca por id de transacción. El gasto queda en el ledger como `spend_certification`. | `test_certification_credits.py` (11 tests, 5 mutaciones en rojo) |
+| 5 | Con el cobro apagado, desbloquear responde 409 `certification_unlock_not_required` sin cobrar, porque el examen ya es gratis. Sin banco reservado responde 409 `certification_not_available`, también sin cobrar. | idem |
+| 6 | La app nativa no lo ofrece, como no ofrece el pago (ADR-77). Si una tienda lo permitiera con créditos ganados, lo decide el dueño. | `MockExamScreen.tsx`, `canSell()` |
+| 7 | **Pendiente de S4 y del dueño:** las condiciones de los créditos (`docs/legal/credits_terms_*`, `legal.*`) dicen en qué se gastan y no nombran este sumidero. Su redacción publicada es de S4 (ADR-55). | — |
+
 ## ADR-84 — Titular en los textos legales, qué se cobra en noviembre y banco reservado (DUEÑO, 2026-10-29)
 
 **Origen.** El plan maestro del 2026-10-29 («de producto en producción a primeros ingresos»), revisado en
