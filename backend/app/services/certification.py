@@ -182,18 +182,26 @@ async def unlock_with_credits(
         # compra» las dos y cobrarían dos veces.
         await db.execute(select(User.id).where(User.id == user.id).with_for_update())
     if await purchase_for(db, user.id, track_id) is None:
-        paid = await CreditsService.spend_fifo(
-            db,
-            user.id,
-            settings.CERTIFICATION_PRICE_CREDITS,
-            CreditReasonEnum.SPEND_CERTIFICATION.value,
-            ref_type="certification",
-            ref_id=f"{track_id}:{request_id}",
-        )
-        if not paid:
-            raise InsufficientCredits(track_id)
-        # price_usd = 0: guarda lo que se pagó en dinero ese día (models/exam.py), y aquí no hubo dinero.
-        await grant(db, user.id, track_id, source="credits", price_usd=0.0, external_ref=f"credits:{request_id}")
+        ours = f"credits:{request_id}"
+        # Gasto y derecho en un savepoint: el webhook de Paddle no toma el
+        # bloqueo de arriba, y si su compra se confirma entre el chequeo y
+        # `grant()`, este devuelve la de Paddle. Entonces se deshace el gasto:
+        # cobrar sin conceder perdía los créditos (§7 de 50.7, 2026-10-28).
+        async with db.begin_nested() as sp:
+            paid = await CreditsService.spend_fifo(
+                db,
+                user.id,
+                settings.CERTIFICATION_PRICE_CREDITS,
+                CreditReasonEnum.SPEND_CERTIFICATION.value,
+                ref_type="certification",
+                ref_id=f"{track_id}:{request_id}",
+            )
+            if not paid:
+                raise InsufficientCredits(track_id)
+            # price_usd = 0: guarda lo que se pagó en dinero ese día (models/exam.py), y aquí no hubo dinero.
+            purchase = await grant(db, user.id, track_id, source="credits", price_usd=0.0, external_ref=ours)
+            if purchase.external_ref != ours:
+                await sp.rollback()
     return await access(db, user, track_id)
 
 

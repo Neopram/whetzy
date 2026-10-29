@@ -126,6 +126,34 @@ async def test_ya_comprado_no_vuelve_a_cobrar(client, db_session, cert_seed, pay
     assert await _spends(db_session, u.id) == 0
 
 
+async def test_una_compra_de_paddle_en_medio_no_cobra_creditos(
+    client, db_session, cert_seed, paywall, monkeypatch
+) -> None:
+    """§7 de 50.7 (REFUTADA, 2026-10-28): el webhook de Paddle no toma el
+    bloqueo del usuario, así que su compra puede confirmarse entre el chequeo y
+    `grant()`. Entonces `grant()` devuelve la de Paddle y los 3.000 créditos ya
+    gastados se perdían. Aquí la compra de Paddle ya está confirmada (en otra
+    transacción) y el primer chequeo no la ve, que es lo que deja la carrera."""
+    u = await _with_credits(db_session, PRICE)
+    uid, track_id = u.id, cert_seed["track_id"]
+    await certification.grant(db_session, uid, track_id, source="paddle", external_ref="txn_en_medio")
+    await db_session.commit()
+    real = certification.purchase_for
+    llamadas = {"n": 0}
+
+    async def chequeo_que_llega_tarde(db, user_id, tid):
+        llamadas["n"] += 1
+        return None if llamadas["n"] == 1 else await real(db, user_id, tid)
+
+    monkeypatch.setattr(certification, "purchase_for", chequeo_que_llega_tarde)
+    res = await _unlock(client, u, track_id)
+    assert res.status_code == 200, res.text
+    assert res.json()["purchased"] is True
+    assert await CreditsService.get_balance(db_session, uid) == PRICE
+    assert await _spends(db_session, uid) == 0
+    assert [p.source for p in await _purchases(db_session, uid)] == ["paddle"]
+
+
 async def test_con_el_cobro_apagado_no_hay_nada_que_desbloquear(client, db_session, cert_seed) -> None:
     """Con `CERTIFICATION_PAYWALL=false` el examen ya es gratis: cobrar créditos
     sería cobrar por nada."""
