@@ -222,7 +222,9 @@ async def grant_paddle(
     """
     existing = await purchase_for(db, user_id, track_id)
     if existing is None:
-        return await grant(db, user_id, track_id, source="paddle", external_ref=txn_id)
+        # Si un desbloqueo con créditos confirma antes de este INSERT, `grant()`
+        # devuelve su compra: se sigue igual que si ya estuviera (§7 de 50.7).
+        existing = await grant(db, user_id, track_id, source="paddle", external_ref=txn_id)
     if existing.external_ref == txn_id:
         return existing  # el mismo cargo, reenviado por Paddle
     if existing.source == "credits":

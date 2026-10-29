@@ -810,3 +810,40 @@ async def test_paddle_after_credits_returns_every_lot_spent(client, db_session, 
     body = _event("transaction.completed", _cert_txn(user, "trkLOTS", "txn_01lots"))
     assert (await _post(client, body)).status_code == 200
     assert await CreditsService.get_balance(db_session, user.id) == 3500
+
+
+@pytest.mark.asyncio
+async def test_paddle_racing_a_credits_unlock_still_returns_the_credits(
+    client, db_session, user, monkeypatch
+) -> None:
+    """§7 de 50.7 (cuarta vuelta): la carrera inversa. El webhook mira y no hay
+    compra; antes de su INSERT confirma el desbloqueo con créditos, y `grant()`
+    devuelve la compra de créditos. Esa rama tiene que acabar igual que si el
+    derecho ya estuviera: créditos devueltos y derecho de Paddle."""
+    from app.services import certification
+    from app.services.economy import CreditsService
+
+    price = settings.CERTIFICATION_PRICE_CREDITS
+    await _cert_track(db_session, "trkRACE")
+    monkeypatch.setattr(settings, "CERTIFICATION_PAYWALL", True)
+    monkeypatch.setattr(certification, "_certification_available", lambda: True)
+    await CreditsService.grant_credits(db_session, user.id, price, "promo_code", ref_id="seed")
+    await db_session.commit()
+    await certification.unlock_with_credits(db_session, user, "trkRACE", "rid-race")
+    await db_session.commit()
+
+    real = certification.purchase_for
+    calls = {"n": 0}
+
+    async def first_look_misses(db, user_id, track_id):
+        calls["n"] += 1
+        return None if calls["n"] == 1 else await real(db, user_id, track_id)
+
+    monkeypatch.setattr(certification, "purchase_for", first_look_misses)
+    body = _event("transaction.completed", _cert_txn(user, "trkRACE", "txn_01race"))
+    assert (await _post(client, body)).status_code == 200
+    assert await CreditsService.get_balance(db_session, user.id) == price
+    rows = (await db_session.execute(
+        select(CertificationPurchase).where(CertificationPurchase.user_id == user.id)
+    )).scalars().all()
+    assert [(p.source, p.external_ref) for p in rows] == [("paddle", "txn_01race")]
