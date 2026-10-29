@@ -479,3 +479,98 @@ class TestRespuestasYBaja:
             "List-Unsubscribe": "<https://api.example/u?token=t>",
             "List-Unsubscribe-Post": "List-Unsubscribe=One-Click",
         }
+
+
+# ── plantilla común (dueño, 2026-10-28, PR 2 del correo) ───────────────────────
+
+MARKETING = ("reactivation", "credit_expiry", "newsletter_monthly")
+
+
+def _muestra(name: str, lang: str) -> tuple[str, str]:
+    """Rinde una plantilla con un valor de prueba en cada hueco (las URLs, URLs)."""
+    import string
+
+    tpl = _TEMPLATES[name][lang]
+    campos = {f for part in ("subject", "html") for _, f, _, _ in string.Formatter().parse(tpl[part]) if f} - {"btn"}
+    kwargs = {f: (f"https://example.test/{f}" if f.endswith("url") else f"v-{f}") for f in campos}
+    if name in MARKETING:  # sus `send_*` pasan siempre la baja; la pinta el pie común
+        kwargs["unsubscribe_url"] = "https://example.test/unsubscribe_url"
+    return _render(name, lang, **kwargs)
+
+
+class TestPlantillaComun:
+    """Una cabecera, un botón y un pie para todos: antes cada plantilla traía su
+    HTML suelto, con botones índigo (#6366f1) y texto blanco que sobre el cian
+    de la marca daría 2,12:1 (design/brand/README.md)."""
+
+    @pytest.mark.parametrize("name", TEMPLATE_NAMES)
+    @pytest.mark.parametrize("lang", ["es", "en"])
+    def test_cada_correo_lleva_la_marca_y_el_pie(self, name: str, lang: str) -> None:
+        _subject, html = _muestra(name, lang)
+        assert "Whet" in html and "#0072B5" in html  # el logotipo de texto, «zy» en marca
+        assert "support@whetzy.com" in html
+        assert "https://whetzy.com/terms" in html and "https://whetzy.com/privacy" in html
+        assert "#6366f1" not in html.lower()
+        for prohibido in ("titular", "owner", "LLC", "Galtar"):
+            assert prohibido not in html, prohibido
+
+    @pytest.mark.parametrize("name", TEMPLATE_NAMES)
+    def test_el_boton_es_cian_con_texto_oscuro(self, name: str) -> None:
+        _subject, html = _muestra(name, "es")
+        if "<a class=\"btn\"" not in html:
+            return  # sin botón (la alerta de reportes lleva un enlace)
+        assert "background:#00BFFF" in html and "color:#0A0E1A" in html
+        assert "color:#fff" not in html.replace(" ", "")
+
+    @pytest.mark.parametrize("name", TEMPLATE_NAMES)
+    @pytest.mark.parametrize("lang", ["es", "en"])
+    def test_solo_el_marketing_lleva_baja_y_una_sola_vez(self, name: str, lang: str) -> None:
+        _subject, html = _muestra(name, lang)
+        enlaces = html.count('href="https://example.test/unsubscribe_url"')
+        assert enlaces == (1 if name in MARKETING else 0)
+
+    def test_los_send_de_marketing_llevan_la_baja_al_pie(self, sent: list[tuple[str, str, str]]) -> None:
+        url = "https://api.example/u?token=t"
+        email_service.send_reactivation("a@b.test", "Ana", "CODE", 200, url, "es")
+        email_service.send_credit_expiry_warning("a@b.test", "Ana", 300, "1 nov", url, "en")
+        email_service.send_newsletter_monthly("a@b.test", url, "es")
+        email_service.send_welcome("a@b.test", "Ana", "es")
+        bajas = [html.count('href="https://api.example/u?token=t"') for _to, _s, html in sent]
+        assert bajas == [1, 1, 1, 0]
+
+    def test_la_bienvenida_no_promete_solo_python_para_datos(self) -> None:
+        for lang in ("es", "en"):
+            _subject, html = _muestra("welcome", lang)
+            assert "ingeniería de datos" not in html and "data engineering" not in html
+
+
+class TestTextoPlano:
+    def test_el_texto_plano_no_lleva_etiquetas_y_conserva_los_enlaces(self) -> None:
+        _subject, html = _muestra("password_reset", "es")
+        texto = email_service._to_text(html)
+        assert "<" not in texto and "&lt;" not in texto
+        assert "https://example.test/reset_url" in texto
+        assert "support@whetzy.com" in texto
+        assert "contraseña" in texto
+
+    def test_smtp_manda_texto_y_html(
+        self, fake_smtp: type[_FakeSMTP], monkeypatch: pytest.MonkeyPatch
+    ) -> None:
+        from email import message_from_string
+
+        from app.core.config import settings
+
+        monkeypatch.setattr(settings, "SMTP_USER", "", raising=False)
+        email_service._send_smtp("dest@b.test", "S", "<p>hola <a href=\"https://x.test\">aquí</a></p>")
+        raw = fake_smtp.instances[0].sent
+        assert raw is not None
+        tipos = [p.get_content_type() for p in message_from_string(raw[2]).walk()]
+        assert tipos == ["multipart/alternative", "text/plain", "text/html"]
+
+    def test_resend_manda_texto(self, monkeypatch: pytest.MonkeyPatch) -> None:
+        from app.core.config import settings
+
+        monkeypatch.setattr(settings, "RESEND_API_KEY", "re_x", raising=False)
+        visto = TestSendResend._captura(monkeypatch)
+        email_service._send_resend("dest@b.test", "S", "<p>hola</p>")
+        assert visto["json"]["text"] == "hola"
