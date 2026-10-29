@@ -42,8 +42,8 @@
 | Serie | Nombre | DONE/Total | % | Abiertas |
 |---|---|---|---|---|
 | 52 | La interfaz al nivel gráfico de las referencias | 0/8 | 0 % | 52.0, 52.1, 52.2, 52.3, 52.4, 52.5 +2 |
-| 51 | El motor medido y mejorado, solo con código | 1/7 | 14 % | 51.2, 51.3, 51.4, 51.5, 51.6, 51.7 |
-| 50 | Decisiones del dueño del 2026-10-27 | 1/6 | 17 % | 50.2, 50.3, 50.4, 50.5, 50.6 |
+| 51 | El motor medido y mejorado, solo con código | 3/7 | 43 % | 51.4, 51.5, 51.6, 51.7 |
+| 50 | Decisiones del dueño del 2026-10-27 | 1/7 | 14 % | 50.2, 50.3, 50.4, 50.5, 50.6, 50.7 |
 | 49 | Sistema Evidencia | 3/4 | 75 % | 49.4 |
 | 43 | Flujo del alumno listo para pruebas | 7/8 | 88 % | 43.6 |
 | 42 | Ultracode: código tras la sincronización | 7/13 | 54 % | 42.1, 42.3, 42.7, 42.8, 42.10, 42.13 |
@@ -569,6 +569,7 @@ uno. Sin H.11 y H.SEED, nada de esta serie existe para un usuario.
 | 50.4 | **2** | ADR-78 D3: tutor por paso con `project_step` (nunca `solution_code`) | TODO | test: el prompt sin `solution_code`; mismo límite diario |
 | 50.5 | **2** | ADR-80: «N de M con respuestas»; `band_unlocked` del servidor; endpoint de actividad por día (la banda pasó a 51.1) | TODO | evento en `events[]`; contrato fx |
 | 50.6 | **2** | ADR-81 B1: `Figure` con `source` y guarda sin cifras literales en JSX; B5 con desglose de XP del servidor; B2–B3 | TODO | guarda en rojo mutada |
+| 50.7 | **1** | ADR-83: examen certificador desbloqueable con 3.000 créditos (endpoint, botón, sin migración) | DOING — nivel 2 VERDE y §7 CONFIRMADA en `219a4868` (Paddle en medio; doble pago devuelve créditos, dueño 10-29); falta fusión | 17 tests; mutaciones en rojo |
 
 ### 51. El motor medido y mejorado, solo con código (dueño 2026-10-27/28; ADR-81 #6-#8)
 
@@ -577,8 +578,8 @@ uno. Sin H.11 y H.SEED, nada de esta serie existe para un usuario.
 | ID | PRI | Tarea | Estado | Criterio de aceptación |
 |---|---|---|---|---|
 | 51.1 | **1** | Banda en el servidor (`core/mastery.evidence_band`), solo con práctica; la app la consume | DONE — #351 (`7c9df8c7`); §7 CONFIRMADA; `check-deployed` PASS 10-28 | tabla compartida en rojo mutada en las dos suites |
-| 51.2 | **1** | Simulador del motor entero con alumnos sintéticos de modelos distintos | DOING — en PR; falta §7 y fusión | reproducible con semilla |
-| 51.3 | **1** | Métricas (falso «Fuerte», θ, FSRS, Elo) y puerta `slow` | DOING — en PR con 51.2; hallazgos en `docs/ml/engine_sim_51_3.md` | puerta en rojo al mutar el motor |
+| 51.2 | **1** | Simulador del motor entero con alumnos sintéticos de modelos distintos | DONE — #352 (`6edc26d6`); §7 2.ª vuelta, reservas de doc corregidas; `check-deployed` PASS 10-28 | reproducible con semilla |
+| 51.3 | **1** | Métricas (falso «Fuerte», θ, FSRS, Elo) y puerta `slow` | DONE — #352 (`6edc26d6`); §7 2.ª vuelta, reservas de doc corregidas; `check-deployed` PASS 10-28 | puerta en rojo al mutar el motor |
 | 51.4 | **2** | Arreglos medidos: BKT con olvido o tope, selector, repaso/nuevo, prueba de nivel, K | DOING — K y filtro de adivinación medidos, sin aplicar: el corte necesita los tiempos reales (Railway) | informe antes/después |
 | 51.5 | **2** | Registrar política y R de FSRS por respuesta; evaluación fuera de línea | TODO | migración por `alembic revision` |
 | 51.6 | **2** | Retirar la rama DKT heurística del A/B (dueño: opción B) | TODO | A/B entre cosas reales |
@@ -591,9 +592,9 @@ uno. Sin H.11 y H.SEED, nada de esta serie existe para un usuario.
 | ID | PRI | Tarea | Estado | Criterio de aceptación |
 |---|---|---|---|---|
 | 52.0 | **1** | Dirección: 10 pantallas, las 27 restantes y la landing | DOING — aprobada por el dueño 10-28 (ADR-82 #4); falta fusión | maquetas y README en el repo |
-| 52.1 | **1** | Tokens: superficies 0–3, cristal tras `data-fx` y `prefers-reduced-transparency`, brillo, degradados, color por campo y foco; `fieldColorVar` | DOING — §7 CONFIRMADA; guarda del cristal ampliada; falta nivel 2 y fusión (#358) | `tokens.superficies` y `tokens.sinColorDeTracks` en rojo mutadas |
-| 52.2 | **1** | a Surface, FocusCard, SectionHeader, QuestionCard · b Icon, IconTile, StatTile, Avatar · c RingGauge, Podium, Illustration | DOING — a, b y RingGauge/Podium en `/_ui` (19 mutaciones en rojo); falta Illustration y su lote 1 | `uiKit.completo`; `RingGauge` nunca recibe `p_known` |
-| 52.3 | **1** | 0 marco común (las 64 capturas, una vez) · 1–8 Hoy, Rutas, Quiz y Resumen, Preparación, Práctica, Yo, Liga, Catálogo | DOING — 0 (marco) y 1–8 hechos; §7 CONFIRMADA en `8ab58070` (al tercero: antes/después por fila; Preparación, Práctica y Catálogo en `visual.spec`, 88); falta nivel 2 y fusión; «Max Combo», «CONTINUAR» y «SIGUIENTE» esperan a S1 | regeneración declarada con antes y después |
+| 52.1 | **1** | Tokens: superficies 0–3, cristal tras `data-fx` y `prefers-reduced-transparency`, brillo, degradados, color por campo y foco; `fieldColorVar` | DOING — §7 CONFIRMADA; falta nivel 2 y fusión (#358) | `tokens.superficies` y `tokens.sinColorDeTracks` en rojo mutadas |
+| 52.2 | **1** | a Surface, FocusCard, SectionHeader, QuestionCard · b Icon, IconTile, StatTile, Avatar · c RingGauge, Podium, Illustration | DOING — a, b, RingGauge y Podium (19 mutaciones); falta Illustration y su lote 1 | `uiKit.completo`; `RingGauge` nunca recibe `p_known` |
+| 52.3 | **1** | 0 marco común (las 64 capturas, una vez) · 1–8 Hoy, Rutas, Quiz y Resumen, Preparación, Práctica, Yo, Liga, Catálogo | DOING — §7 CONFIRMADA en `8ab58070` (al tercero); falta nivel 2 y fusión; textos de `common.json`, a S1 | regeneración declarada con antes y después |
 | 52.4 | **2** | 1–5 Lección, Prueba de nivel y Onboarding (patrón A), Simulacro y Examen, Duelo, Playground | TODO | contención en estudio |
 | 52.5 | **2** | 1–5 Estadísticas y Cartera, Auth (patrón B), Perfil público, Certificado e Informe, Checkout, Legal y Borrar cuenta, Admin e Instructor | TODO | 8 capturas `auth-*` regeneradas |
 | 52.6 | **2** | a anillos y barras observables (Wilson) · b probabilidad de aprobar en rango tras calibración (enmienda ADR-60) · c «tiempo activo» | TODO | b: `calibrated_display` siempre `false` hoy |
@@ -621,7 +622,7 @@ uno. Sin H.11 y H.SEED, nada de esta serie existe para un usuario.
 | H.25 | DECIDIDO (ADR-70): se aplaza a la primera venta de un instructor (28.7) |
 | H.27 | DECIDIDO (ADR-70): solo Open Badges, sin cNFT (29.10) |
 | H.28 | Grant / bounty de la Solana Foundation o Superteam para trac… |
-| H.29 | DECIDIDO 2026-10-01 (web = Paddle, tiendas = RevenueCat, sin Stripe). Web: `/checkout` hecho; falta alta Paddle y dominio. Entidad sin constituir: Chipre o Estonia, si no Grecia; Términos con ley griega (ADR-76) → H.54. T1: persona física (ADR-70); falta nombre y dirección | Dueño |
+| H.29 | DECIDIDO 2026-10-01 (web = Paddle, tiendas = RevenueCat, sin Stripe). Web: `/checkout` hecho; Paddle con token, precios y webhook live (10-28), pero el checkout aún no: alta de Paddle sin terminar (`transaction_checkout_not_enabled`); la cuenta dice «Galtar LLC». Entidad sin constituir: Chipre o Estonia, si no Grecia; Términos con ley griega (ADR-76) → H.54. T1: persona física (ADR-70); falta nombre y dirección | Dueño |
 | H.35 | **DECIDIDO** (ADR-70): anual Pro 149,99 $ y Pro Max 199,99 $ (apagado en piloto); LatAm −40 % en Paddle, España pleno; 80 % tras comisión; Pro 20/día; cert 39,99 $ |
 | H.38 | Afiliación con Python Institute y CompTIA (38.3) |
 | H.39 | 3 pilotos B2B gratuitos (38.2, ADR-22) |

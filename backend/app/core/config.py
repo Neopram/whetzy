@@ -312,6 +312,12 @@ class Settings(BaseSettings):
     # razón que CREATOR_PLAN_REQUIRED: exigir un pago imposible cierra el producto.
     CERTIFICATION_PAYWALL: bool = False
     CERTIFICATION_PRICE_USD: float = 39.99
+    # El mismo derecho, pagado con créditos (dueño, 2026-10-28; ADR-83, que aclara
+    # ADR-58). 1 crédito ≈ 0,01 $ nominal: 39,99 $ serían ~4.000, pero con el tope
+    # de 1.500/mes y la caducidad a 90 días eso es casi inalcanzable; 1.500 sería
+    # un mes y canibalizaría el pago. 3.000 ≈ dos meses de estudio constante o
+    # referidos. Es criterio sin datos de usuarios: se ajusta aquí.
+    CERTIFICATION_PRICE_CREDITS: int = 3000
     # Plan Free (ADR-50a, 39.4): preguntas nuevas y lecciones por día UTC. Apagado
     # hasta que abra el cobro (H.19/H.29), igual que los dos flags de arriba. El
     # frontend muestra las cifras desde `src/lib/plans.ts` y un test exige que coincidan.

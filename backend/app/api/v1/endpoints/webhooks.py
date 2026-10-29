@@ -186,7 +186,7 @@ async def _apply_transaction(db: AsyncSession, data: dict[str, Any]) -> None:
     if user is None:
         logger.warning("Paddle certificación de usuario inexistente %s (txn=%s)", user_id, txn_id)
         return
-    await certification_service.grant(db, user_id, track_id, source="paddle", external_ref=txn_id)
+    await certification_service.grant_paddle(db, user_id, track_id, txn_id)
     paddle_billing.record_withdrawal_waiver(user, data)
     await db.commit()
 

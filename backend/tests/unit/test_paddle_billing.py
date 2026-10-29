@@ -716,3 +716,162 @@ async def test_a_redelivered_purchase_after_its_refund_does_not_grant_again(
         select(CertificationPurchase).where(CertificationPurchase.external_ref == "txn_01redo")
     )).scalars().all()
     assert rows == []
+
+
+# ── Doble pago de la certificación (dueño, 2026-10-29) ─────────────────────────
+# Un alumno desbloquea con créditos (ADR-83) y luego paga también con Paddle (una
+# pestaña de pago vieja, o la carrera del §7 de 50.7). Antes el webhook no hacía
+# nada: un solo derecho, el dinero perdido y ningún rastro. Decisión del dueño:
+# manda el dinero; se devuelven los créditos y el derecho pasa a ser de Paddle.
+
+
+async def _cert_track(db_session, track_id: str) -> None:
+    db_session.add(Track(id=track_id, name_es="C", name_en="C", order=97, is_certification=True))
+    await db_session.commit()
+
+
+def _cert_txn(user, track_id: str, txn_id: str) -> dict:
+    return {
+        "id": txn_id, "status": "completed", "subscription_id": None,
+        "items": [{"price": {"id": CERT}}],
+        "custom_data": {"user_id": str(user.id), "track_id": track_id},
+    }
+
+
+@pytest.mark.asyncio
+async def test_paddle_after_credits_returns_the_credits_once(client, db_session, user, monkeypatch) -> None:
+    from app.models.economy import CreditLedger, CreditReasonEnum
+    from app.services import certification
+    from app.services.economy import CreditsService
+
+    price = settings.CERTIFICATION_PRICE_CREDITS
+    await _cert_track(db_session, "trkBOTH")
+    monkeypatch.setattr(settings, "CERTIFICATION_PAYWALL", True)
+    monkeypatch.setattr(certification, "_certification_available", lambda: True)
+    await CreditsService.grant_credits(db_session, user.id, price, "promo_code", ref_id="seed")
+    await db_session.commit()
+    await certification.unlock_with_credits(db_session, user, "trkBOTH", "rid-both")
+    await db_session.commit()
+    assert await CreditsService.get_balance(db_session, user.id) == 0
+
+    for event_id in ("evt_both_1", "evt_both_2"):  # Paddle puede reenviar con otro event_id
+        body = _event("transaction.completed", _cert_txn(user, "trkBOTH", "txn_01both"), event_id=event_id)
+        assert (await _post(client, body)).status_code == 200
+
+    assert await CreditsService.get_balance(db_session, user.id) == price
+    refunds = (await db_session.execute(select(CreditLedger).where(
+        CreditLedger.user_id == user.id,
+        CreditLedger.reason == CreditReasonEnum.REFUND_CERTIFICATION.value,
+    ))).scalars().all()
+    assert [r.amount for r in refunds] == [price]
+    rows = (await db_session.execute(
+        select(CertificationPurchase).where(CertificationPurchase.user_id == user.id)
+    )).scalars().all()
+    assert [(p.source, p.external_ref) for p in rows] == [("paddle", "txn_01both")]
+
+
+@pytest.mark.asyncio
+async def test_paddle_twice_leaves_a_trace_to_refund(client, db_session, user, caplog) -> None:
+    """Dos pagos de Paddle por el mismo derecho: no hay créditos que devolver, el
+    dinero se devuelve a mano en Paddle, y para eso el log tiene que decirlo."""
+    from app.services import certification
+
+    await _cert_track(db_session, "trkTWICE")
+    await certification.grant(db_session, user.id, "trkTWICE", source="paddle", external_ref="txn_first")
+    await db_session.commit()
+    with caplog.at_level("WARNING"):
+        body = _event("transaction.completed", _cert_txn(user, "trkTWICE", "txn_second"))
+        assert (await _post(client, body)).status_code == 200
+    assert "certification_double_payment" in caplog.text and "txn_second" in caplog.text
+    rows = (await db_session.execute(
+        select(CertificationPurchase).where(CertificationPurchase.user_id == user.id)
+    )).scalars().all()
+    assert [p.external_ref for p in rows] == ["txn_first"]
+
+
+@pytest.mark.asyncio
+async def test_paddle_after_credits_returns_every_lot_spent(client, db_session, user, monkeypatch) -> None:
+    """§7 de 50.7 (tercera vuelta): `spend_fifo` escribe un asiento por lote, así
+    que el examen pagado con dos lotes deja dos filas con el mismo `ref_id`. La
+    devolución leía solo la última y el alumno perdía la diferencia."""
+    from app.services import certification
+    from app.services.economy import CreditsService
+
+    await _cert_track(db_session, "trkLOTS")
+    monkeypatch.setattr(settings, "CERTIFICATION_PAYWALL", True)
+    monkeypatch.setattr(certification, "_certification_available", lambda: True)
+    await CreditsService.grant_credits(db_session, user.id, 1000, "promo_code", ref_id="lot-a")
+    await CreditsService.grant_credits(db_session, user.id, 2500, "promo_code", ref_id="lot-b")
+    await db_session.commit()
+    await certification.unlock_with_credits(db_session, user, "trkLOTS", "rid-lots")
+    await db_session.commit()
+    assert await CreditsService.get_balance(db_session, user.id) == 500
+
+    body = _event("transaction.completed", _cert_txn(user, "trkLOTS", "txn_01lots"))
+    assert (await _post(client, body)).status_code == 200
+    assert await CreditsService.get_balance(db_session, user.id) == 3500
+
+
+@pytest.mark.asyncio
+async def test_paddle_racing_a_credits_unlock_still_returns_the_credits(
+    client, db_session, user, monkeypatch
+) -> None:
+    """§7 de 50.7 (cuarta vuelta): la carrera inversa. El webhook mira y no hay
+    compra; antes de su INSERT confirma el desbloqueo con créditos, y `grant()`
+    devuelve la compra de créditos. Esa rama tiene que acabar igual que si el
+    derecho ya estuviera: créditos devueltos y derecho de Paddle."""
+    from app.services import certification
+    from app.services.economy import CreditsService
+
+    price = settings.CERTIFICATION_PRICE_CREDITS
+    await _cert_track(db_session, "trkRACE")
+    monkeypatch.setattr(settings, "CERTIFICATION_PAYWALL", True)
+    monkeypatch.setattr(certification, "_certification_available", lambda: True)
+    await CreditsService.grant_credits(db_session, user.id, price, "promo_code", ref_id="seed")
+    await db_session.commit()
+    await certification.unlock_with_credits(db_session, user, "trkRACE", "rid-race")
+    await db_session.commit()
+
+    real = certification.purchase_for
+    calls = {"n": 0}
+
+    async def first_look_misses(db, user_id, track_id):
+        calls["n"] += 1
+        return None if calls["n"] == 1 else await real(db, user_id, track_id)
+
+    monkeypatch.setattr(certification, "purchase_for", first_look_misses)
+    body = _event("transaction.completed", _cert_txn(user, "trkRACE", "txn_01race"))
+    assert (await _post(client, body)).status_code == 200
+    assert await CreditsService.get_balance(db_session, user.id) == price
+    rows = (await db_session.execute(
+        select(CertificationPurchase).where(CertificationPurchase.user_id == user.id)
+    )).scalars().all()
+    assert [(p.source, p.external_ref) for p in rows] == [("paddle", "txn_01race")]
+
+
+@pytest.mark.asyncio
+async def test_the_paddle_grant_locks_the_user_before_looking(client, db_session, user, monkeypatch) -> None:
+    """§7 de 50.7 (quinta vuelta, reproducido en Postgres): dos cobros distintos
+    de Paddle a la vez sobre un derecho de créditos devolvían los créditos dos
+    veces. El webhook toma el mismo bloqueo del usuario que el desbloqueo con
+    créditos, y antes de mirar: así se ordenan. En SQLite el bloqueo no existe,
+    de modo que aquí se comprueba el orden de las llamadas."""
+    from app.services import certification
+
+    await _cert_track(db_session, "trkLOCK")
+    order: list[str] = []
+    real_lock, real_lookup = certification._lock_user, certification.purchase_for
+
+    async def lock(db, user_id):
+        order.append(f"lock:{user_id}")
+        await real_lock(db, user_id)
+
+    async def lookup(db, user_id, track_id):
+        order.append("lookup")
+        return await real_lookup(db, user_id, track_id)
+
+    monkeypatch.setattr(certification, "_lock_user", lock)
+    monkeypatch.setattr(certification, "purchase_for", lookup)
+    body = _event("transaction.completed", _cert_txn(user, "trkLOCK", "txn_01lock"))
+    assert (await _post(client, body)).status_code == 200
+    assert order[:2] == [f"lock:{user.id}", "lookup"]

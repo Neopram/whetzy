@@ -16,6 +16,7 @@ vi.mock('../services/api', async (importOriginal) => {
     exams: {
       ...actual.exams,
       certificationAccess: vi.fn(),
+      unlockCertificationWithCredits: vi.fn(),
       startCertifying: vi.fn(),
       startMock: vi.fn(),
       submitMock: vi.fn(),
@@ -124,5 +125,48 @@ describe('MockExamScreen — examen certificador', () => {
     renderScreen();
     fireEvent.click(await screen.findByRole('button', { name: /PRESENTAR EXAMEN CERTIFICADOR/ }));
     expect(await screen.findByRole('alert')).toHaveTextContent(/requiere el pago único/);
+  });
+
+  // ADR-83 (dueño, 2026-10-28): también se desbloquea con créditos.
+  const locked = (balance: number) => ({
+    track_id: 'track08', price_usd: 39.99, price_credits: 3000, credits_balance: balance,
+    paywall_enabled: true, purchased: false, available: true, can_start: false,
+  });
+
+  it('con créditos de sobra: los gasta, desbloquea y deja presentarlo', async () => {
+    m.certificationAccess.mockResolvedValue(locked(3500));
+    m.unlockCertificationWithCredits.mockResolvedValue({ ...locked(500), purchased: true, can_start: true });
+    renderScreen();
+    const section = await screen.findByTestId('certifying');
+    expect(within(section).getByText('Tienes 3.500 créditos.')).toBeInTheDocument();
+    fireEvent.click(within(section).getByRole('button', { name: 'Desbloquear con 3.000 créditos' }));
+    expect(m.unlockCertificationWithCredits).toHaveBeenCalledWith('track08', expect.stringMatching(/^[0-9a-f-]{36}$/));
+    expect(await within(section).findByRole('button', { name: /PRESENTAR EXAMEN CERTIFICADOR/ })).toBeEnabled();
+    expect(within(section).queryByRole('button', { name: /Desbloquear con/ })).toBeNull();
+  });
+
+  it('sin créditos suficientes: el botón está cerrado y dice cuántos faltan', async () => {
+    m.certificationAccess.mockResolvedValue(locked(1200));
+    renderScreen();
+    const section = await screen.findByTestId('certifying');
+    expect(within(section).getByRole('button', { name: 'Desbloquear con 3.000 créditos' })).toBeDisabled();
+    expect(within(section).getByText(/Te faltan 1\.800 créditos/)).toBeInTheDocument();
+  });
+
+  it('si el desbloqueo falla, lo dice y no abre el examen', async () => {
+    m.certificationAccess.mockResolvedValue(locked(3500));
+    m.unlockCertificationWithCredits.mockRejectedValue(new ApiError('insufficient_credits', 409));
+    renderScreen();
+    const section = await screen.findByTestId('certifying');
+    fireEvent.click(within(section).getByRole('button', { name: 'Desbloquear con 3.000 créditos' }));
+    expect(await within(section).findByRole('alert')).toHaveTextContent('No se ha podido desbloquear');
+    expect(within(section).getByRole('button', { name: /PRESENTAR EXAMEN CERTIFICADOR/ })).toBeDisabled();
+  });
+
+  it('con el cobro apagado no se ofrece gastar créditos', async () => {
+    m.certificationAccess.mockResolvedValue({ ...locked(9000), paywall_enabled: false, can_start: true });
+    renderScreen();
+    const section = await screen.findByTestId('certifying');
+    expect(within(section).queryByRole('button', { name: /Desbloquear con/ })).toBeNull();
   });
 });

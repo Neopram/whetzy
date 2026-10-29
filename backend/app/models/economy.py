@@ -45,11 +45,14 @@ class CreditReasonEnum(str, Enum):
     SPEND_BOOTCAMP = "spend_bootcamp"
     SPEND_MARKETPLACE = "spend_marketplace"
     SPEND_COMPANY_SEAT = "spend_company_seat"
+    SPEND_CERTIFICATION = "spend_certification"  # examen certificador (ADR-83)
     
     # Special
     EXPIRE = "expire"
     CLAWBACK = "clawback"
     ADMIN_ADJUST = "admin_adjust"
+    # Paddle cobró un examen ya pagado con créditos: vuelven los créditos (dueño, 2026-10-29)
+    REFUND_CERTIFICATION = "refund_certification"
 
 
 class PromoCodeTypeEnum(str, Enum):
