@@ -551,8 +551,8 @@ uno. Sin H.11 y H.SEED, nada de esta serie existe para un usuario.
 
 | ID | PRI | Tarea | Estado | Criterio de aceptación |
 |---|---|---|---|---|
-| 49.1 | **1** | Oleada 1: marcas y mapa; Hoy, Preparación, UiKit | DONE — §7 CONFIRMADA 10-27 (#342): vitest 1702, visual 64/64, `check-deployed` PASS, i18n; hallazgos (NaN, axe de la landing) en `edd23d20` | verificador §7 |
-| 49.2 | **2** | Oleada 2a: marcas en el resumen del quiz (celdas de la sesión) y en Rutas (detalle y fila) | DONE — §7 10-27: r1 (`cea1f427`) y r2 (`609a66ab`) arregladas, r3 sin fallo de código (45.136 casos); fusionada en #347 (`f2a89a9e`), `check-deployed` PASS | §7 y fusión |
+| 49.1 | **1** | Oleada 1: marcas y mapa; Hoy, Preparación, UiKit | DONE — #342; §7 CONFIRMADA 10-27; `check-deployed` PASS | verificador §7 |
+| 49.2 | **2** | Oleada 2a: marcas en el resumen del quiz (celdas de la sesión) y en Rutas (detalle y fila) | DONE — #347 (`f2a89a9e`); §7 r3 CONFIRMADA; `check-deployed` PASS | §7 y fusión |
 | 49.4 | **2** | Oleada 2b: catálogo C completo (3 pestañas, 8 áreas, `level` por ruta; H.65); Yo con racha por días tras 50.5 | TODO | C firmada; endpoint de actividad |
 | 49.3 | **2** | Oleada 3: landing sobre Evidencia y sin comparativa; la lleva la sesión `eager-turing` (dueño, 2026-10-26), tras #342 | DONE — `bbf1255b`; §7 CONFIRMADA (corregidos dos «Empieza gratis» y «tu evidencia») | hero prerenderizado; i18n; baselines |
 
@@ -577,12 +577,12 @@ uno. Sin H.11 y H.SEED, nada de esta serie existe para un usuario.
 | ID | PRI | Tarea | Estado | Criterio de aceptación |
 |---|---|---|---|---|
 | 51.1 | **1** | Banda en el servidor (`core/mastery.evidence_band`), solo con práctica; la app la consume | DONE — #351 (`7c9df8c7`); §7 CONFIRMADA; `check-deployed` PASS 10-28 | tabla compartida en rojo mutada en las dos suites |
-| 51.2 | **1** | Simulador del motor entero con alumnos sintéticos de modelos distintos | DONE — #352 (`6edc26d6`); §7 2.ª vuelta, reservas de doc corregidas; `check-deployed` PASS 10-28 | reproducible con semilla |
-| 51.3 | **1** | Métricas (falso «Fuerte», θ, FSRS, Elo) y puerta `slow` | DONE — #352 (`6edc26d6`); §7 2.ª vuelta, reservas de doc corregidas; `check-deployed` PASS 10-28 | puerta en rojo al mutar el motor |
+| 51.2 | **1** | Simulador del motor entero con alumnos sintéticos de modelos distintos | DONE — #352 (`6edc26d6`); §7 2.ª vuelta; `check-deployed` PASS 10-28 | reproducible con semilla |
+| 51.3 | **1** | Métricas (falso «Fuerte», θ, FSRS, Elo) y puerta `slow` | DONE — #352 (`6edc26d6`); §7 2.ª vuelta; `check-deployed` PASS 10-28 | puerta en rojo al mutar el motor |
 | 51.4 | **2** | Arreglos medidos: BKT con olvido o tope, selector, repaso/nuevo, prueba de nivel, K | DOING — K y filtro de adivinación medidos, sin aplicar: el corte necesita los tiempos reales (Railway) | informe antes/después |
-| 51.5 | **2** | Registrar política y R de FSRS por respuesta; evaluación fuera de línea | DOING — §7 CONFIRMADA (`cd3a549a`); `auc` con NaN se colgaba: ahora para; falta nivel 2 y fusión | migración por `alembic revision` |
-| 51.6 | **2** | Retirar la rama DKT heurística del A/B (dueño: opción B) | DOING — §7 CONFIRMADA en `f6bd665e` (al quinto: /evidence, blog, docs y /ml/ab-stats); falta nivel 2 y fusión | A/B entre cosas reales |
-| 51.7 | **3** | `/evidence` con el informe del simulador | DOING — §7 CONFIRMADA (`90c39070`); falta nivel 2 y fusión | «alumnos simulados» |
+| 51.5 | **2** | Registrar política y R de FSRS por respuesta; evaluación fuera de línea | DOING — §7 CONFIRMADA; falta nivel 2 y fusión (#360) | migración por `alembic revision` |
+| 51.6 | **2** | Retirar la rama DKT heurística del A/B (dueño: opción B) | DOING — §7 CONFIRMADA al quinto; falta nivel 2 y fusión (#360) | A/B entre cosas reales |
+| 51.7 | **3** | `/evidence` con el informe del simulador | DOING — §7 CONFIRMADA; falta nivel 2 y fusión (#360) | «alumnos simulados» |
 
 ## 3. Cola HUMAN-BLOCKED
 
