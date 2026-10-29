@@ -1611,7 +1611,7 @@
       "fsrs": { "name": "FSRS", "desc": "Free Spaced Repetition Scheduler (SM-17 successor). Computes optimal review interval from stability and difficulty." },
       "elo": { "name": "Elo", "desc": "Question difficulty calibration. Adjusts question ratings based on answer outcomes across all users." },
       "bandit": { "name": "Bandit (Thompson Sampling)", "desc": "Item selection in the adaptive placement test (BanditCAT). Live at /placement. Not connected to the main quiz loop — question selection there is handled directly by Elo." },
-      "dkt": { "name": "DKT (LSTM)", "desc": "Deep Knowledge Tracing. LSTM trained on answer sequences; selects the next skill in a live A/B experiment. Not a P(L) signal — BKT remains the sole mastery estimate." },
+      "dkt": { "name": "DKT (LSTM)", "desc": "Deep Knowledge Tracing. LSTM trained on answer sequences. It no longer chooses anything: without PyTorch in production its A/B arm ran a moving average, so it was retired; the training and offline-evaluation code stays for real pilot data. Not a P(L) signal — BKT remains the sole mastery estimate." },
       "irt": { "name": "IRT (2-PL)", "desc": "Item Response Theory. 2-PL model live in the adaptive placement test (/placement). Estimates initial skill level (θ) and selects items by discriminating difficulty." }
     },
     "s2Title": "02 — BKT parameters & calibration",
@@ -1655,7 +1655,7 @@
       "placementSub": "level error (RMSE): {{rmse}}",
       "pendingStrong": "What it found and isn’t fixed yet:",
       "pendingText": "question Elo barely learns how hard each question is (correlation {{rho}}) and BKT is miscalibrated (ECE {{ece}}). Details in <1>docs/ml/engine_sim_51_3.md</1>.",
-      "disclaimer": "Simulated learners · seed {{seed}} · reproduce with <1>python scripts/simulate_engine.py --report</1>."
+      "disclaimer": "Simulated learners · seed {{seed}} · reproduce with <1>cd backend && python scripts/simulate_engine.py --seed {{seed}} --learners 20 --days 45 --report engine-sim.json</1>."
     },
     "s5Title": "05 — Where we're behind",
     "behind": {

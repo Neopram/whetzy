@@ -56,4 +56,32 @@ describe('EvidenceScreen — ES y EN nativos (34.12)', () => {
     expect(sim.textContent).toContain('20 preguntas');
     expect(sim.textContent).toContain('ECE 0,11');
   });
+
+  // §7 de 51.6: el brazo DKT se retiró de la selección y la página seguía
+  // anunciando un A/B activo. Ni la página ni el blog del motor lo afirman.
+  it('51.6: nadie dice que DKT elija la habilidad en un A/B activo', () => {
+    const dktDesc = (lng: string) => {
+      const key = 'evidence.engineStack.dkt.desc';
+      expect(i18n.exists(key, { lng }), `${key} (${lng})`).toBe(true);
+      return i18n.getFixedT(lng)(key);
+    };
+    expect(dktDesc('es')).not.toMatch(/A\/B activo|selecciona la siguiente/i);
+    expect(dktDesc('en')).not.toMatch(/live A\/B|selects the next/i);
+    const posts = import.meta.glob('../../../content/blog/*/*-dkt.md', { query: '?raw', import: 'default', eager: true });
+    expect(Object.keys(posts)).toHaveLength(2);
+    for (const [path, text] of Object.entries(posts)) {
+      expect(text as string, path).not.toMatch(/`DKT_AB_RATIO`[^)]*\)\s+(is|es)\s+0[.,]5/);
+    }
+  });
+
+  it('51.7: el comando para reproducir el informe es el del informe', async () => {
+    for (const lng of ['es', 'en']) {
+      await i18n.changeLanguage(lng);
+      render(<EvidenceScreen />);
+      expect(screen.getByTestId('evidence-sim').textContent).toContain(
+        'cd backend && python scripts/simulate_engine.py --seed 20261028 --learners 20 --days 45 --report',
+      );
+      cleanup();
+    }
+  });
 });

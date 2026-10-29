@@ -5,8 +5,10 @@ always lands in the same cohort across sessions, with no DB column required.
 
     get_cohort(user_id) -> "bkt" | "dkt"
 
-The split ratio is controlled by ``DKT_AB_RATIO`` in settings (default 0.5).
-Users with hash(user_id) % 1000 < DKT_AB_RATIO * 1000 are assigned to DKT.
+The split ratio is controlled by ``DKT_AB_RATIO`` in settings (default 0 since
+51.6: skill selection no longer reads the cohort, so a "dkt" cohort would get
+BKT's selection). Users with hash(user_id) % 1000 < DKT_AB_RATIO * 1000 are
+assigned to DKT.
 """
 
 from __future__ import annotations

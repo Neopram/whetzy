@@ -1611,7 +1611,7 @@
       "fsrs": { "name": "FSRS", "desc": "Free Spaced Repetition Scheduler (sucesor de SM-17). Calcula el intervalo de repaso óptimo a partir de estabilidad y dificultad." },
       "elo": { "name": "Elo", "desc": "Calibración de dificultad de preguntas. Ajusta la puntuación de cada pregunta según los resultados de todos los usuarios." },
       "bandit": { "name": "Bandit (Thompson Sampling)", "desc": "Selección de ítems en la prueba de nivel adaptativa (BanditCAT). Activo en /placement. No está conectado al bucle principal del cuestionario — la selección de preguntas allí la gestiona directamente Elo." },
-      "dkt": { "name": "DKT (LSTM)", "desc": "Deep Knowledge Tracing. LSTM entrenada sobre secuencias de respuestas; selecciona la siguiente habilidad en un experimento A/B activo. No es una señal de P(L) — BKT sigue siendo la única estimación de dominio." },
+      "dkt": { "name": "DKT (LSTM)", "desc": "Deep Knowledge Tracing. LSTM entrenada sobre secuencias de respuestas. Ya no elige nada: sin PyTorch en producción, su brazo del A/B corría una media móvil y se retiró; el código de entrenamiento y de evaluación fuera de línea se queda para los datos reales del piloto. No es una señal de P(L) — BKT sigue siendo la única estimación de dominio." },
       "irt": { "name": "IRT (2-PL)", "desc": "Item Response Theory. Modelo 2-PL activo en la prueba de nivel adaptativa (/placement). Estima la habilidad inicial (θ) y selecciona ítems por dificultad discriminante." }
     },
     "s2Title": "02 — Parámetros de BKT y calibración",
@@ -1655,7 +1655,7 @@
       "placementSub": "error de nivel (RMSE): {{rmse}}",
       "pendingStrong": "Lo que encontró y aún no está arreglado:",
       "pendingText": "el Elo de las preguntas apenas aprende su dificultad (correlación {{rho}}) y BKT está descalibrado (ECE {{ece}}). Los detalles, en <1>docs/ml/engine_sim_51_3.md</1>.",
-      "disclaimer": "Alumnos simulados · semilla {{seed}} · se reproduce con <1>python scripts/simulate_engine.py --report</1>."
+      "disclaimer": "Alumnos simulados · semilla {{seed}} · se reproduce con <1>cd backend && python scripts/simulate_engine.py --seed {{seed}} --learners 20 --days 45 --report engine-sim.json</1>."
     },
     "s5Title": "05 — Dónde vamos por detrás",
     "behind": {
