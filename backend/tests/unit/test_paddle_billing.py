@@ -787,3 +787,26 @@ async def test_paddle_twice_leaves_a_trace_to_refund(client, db_session, user, c
         select(CertificationPurchase).where(CertificationPurchase.user_id == user.id)
     )).scalars().all()
     assert [p.external_ref for p in rows] == ["txn_first"]
+
+
+@pytest.mark.asyncio
+async def test_paddle_after_credits_returns_every_lot_spent(client, db_session, user, monkeypatch) -> None:
+    """§7 de 50.7 (tercera vuelta): `spend_fifo` escribe un asiento por lote, así
+    que el examen pagado con dos lotes deja dos filas con el mismo `ref_id`. La
+    devolución leía solo la última y el alumno perdía la diferencia."""
+    from app.services import certification
+    from app.services.economy import CreditsService
+
+    await _cert_track(db_session, "trkLOTS")
+    monkeypatch.setattr(settings, "CERTIFICATION_PAYWALL", True)
+    monkeypatch.setattr(certification, "_certification_available", lambda: True)
+    await CreditsService.grant_credits(db_session, user.id, 1000, "promo_code", ref_id="lot-a")
+    await CreditsService.grant_credits(db_session, user.id, 2500, "promo_code", ref_id="lot-b")
+    await db_session.commit()
+    await certification.unlock_with_credits(db_session, user, "trkLOTS", "rid-lots")
+    await db_session.commit()
+    assert await CreditsService.get_balance(db_session, user.id) == 500
+
+    body = _event("transaction.completed", _cert_txn(user, "trkLOTS", "txn_01lots"))
+    assert (await _post(client, body)).status_code == 200
+    assert await CreditsService.get_balance(db_session, user.id) == 3500

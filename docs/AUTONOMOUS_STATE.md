@@ -568,7 +568,7 @@ uno. Sin H.11 y H.SEED, nada de esta serie existe para un usuario.
 | 50.4 | **2** | ADR-78 D3: tutor por paso con `project_step` (nunca `solution_code`) | TODO | test: el prompt sin `solution_code`; mismo límite diario |
 | 50.5 | **2** | ADR-80: «N de M con respuestas»; `band_unlocked` del servidor; endpoint de actividad por día (la banda pasó a 51.1) | TODO | evento en `events[]`; contrato fx |
 | 50.6 | **2** | ADR-81 B1: `Figure` con `source` y guarda sin cifras literales en JSX; B5 con desglose de XP del servidor; B2–B3 | TODO | guarda en rojo mutada |
-| 50.7 | **1** | ADR-83: examen certificador desbloqueable con 3.000 créditos (endpoint, botón, sin migración) | DOING — §7 REFUTADA (Paddle en medio) arreglada y doble pago devuelve créditos (dueño 10-29); falta nivel 2, §7 y fusión | 14 tests; mutaciones en rojo |
+| 50.7 | **1** | ADR-83: examen certificador desbloqueable con 3.000 créditos (endpoint, botón, sin migración) | DOING — §7 REFUTADA (Paddle en medio) arreglada y doble pago devuelve créditos (dueño 10-29), todos los lotes; falta nivel 2, §7 y fusión | 15 tests; mutaciones en rojo |
 
 ### 51. El motor medido y mejorado, solo con código (dueño 2026-10-27/28; ADR-81 #6-#8)
 

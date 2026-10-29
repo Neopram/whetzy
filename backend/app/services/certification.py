@@ -229,7 +229,7 @@ async def grant_paddle(
         await CreditsService.grant_credits(
             db,
             user_id,
-            await _credits_spent_on(db, user_id, track_id),
+            await _credits_spent_on(db, user_id, track_id, existing.external_ref or ""),
             CreditReasonEnum.REFUND_CERTIFICATION.value,
             ref_type="certification",
             ref_id=f"{track_id}:{txn_id}",
@@ -247,21 +247,28 @@ async def grant_paddle(
     return existing
 
 
-async def _credits_spent_on(db: AsyncSession, user_id: uuid.UUID, track_id: str) -> int:
-    """Lo que costó de verdad (el precio pudo cambiar después); si no aparece, el de hoy."""
+async def _credits_spent_on(
+    db: AsyncSession, user_id: uuid.UUID, track_id: str, credits_ref: str
+) -> int:
+    """Lo que costó de verdad (el precio pudo cambiar después); si no aparece, el de hoy.
+
+    Suma todos los asientos de esa compra: `spend_fifo` escribe uno por lote
+    gastado con el mismo `ref_id`, y leer solo uno devolvía de menos (§7 de
+    50.7, tercera vuelta). `credits_ref` es el `external_ref` de la compra,
+    `credits:<request_id>`, que fija el `ref_id` `<track_id>:<request_id>`."""
+    from sqlalchemy import func
+
     from app.models.economy import CreditLedger
 
+    request_id = credits_ref.removeprefix("credits:")
     spent = await db.scalar(
-        select(CreditLedger.amount)
-        .where(
+        select(func.coalesce(func.sum(CreditLedger.amount), 0)).where(
             CreditLedger.user_id == user_id,
             CreditLedger.reason == CreditReasonEnum.SPEND_CERTIFICATION.value,
-            CreditLedger.ref_id.startswith(f"{track_id}:"),
+            CreditLedger.ref_id == f"{track_id}:{request_id}",
         )
-        .order_by(CreditLedger.id.desc())
-        .limit(1)
     )
-    return abs(spent) if spent else settings.CERTIFICATION_PRICE_CREDITS
+    return abs(int(spent)) if spent else settings.CERTIFICATION_PRICE_CREDITS
 
 
 async def revoke_purchase_by_external_ref(db: AsyncSession, external_ref: str) -> bool:
