@@ -12,7 +12,9 @@ import { afterEach, describe, expect, it } from 'vitest';
 import { Avatar, initialsOf } from '../components/common/Avatar';
 import { IconTile } from '../components/common/IconTile';
 import { StatTile } from '../components/common/StatTile';
+import { TrackIcon } from '../components/common/AppIcon';
 import { fieldColorVar } from '../lib/trackGroups';
+import tracksJson from '../../../content/curriculum/tracks.json';
 
 afterEach(cleanup);
 
@@ -49,6 +51,26 @@ describe('52.2b: IconTile', () => {
         .map((m) => `${relative(src, f)}: ${m[1].trim()}`),
     );
     expect(ajenos).toEqual([]);
+    // Tercer §7: una baldosa autocerrada con `children=` no la ve la regex.
+    const autocerradas = tsx(src).flatMap((f) =>
+      [...readFileSync(f, 'utf8').matchAll(/<IconTile\b[^>]*\bchildren=/g)].map(() => relative(src, f)),
+    );
+    expect(autocerradas).toEqual([]);
+  });
+
+  // Tercer §7 de 52.2: `TrackIcon` pinta su `fallback` como texto si la ruta no
+  // tiene SVG, y para la regex eso «es un icono». Lo que se ve, renderizado:
+  // cada ruta del catálogo pone en su baldosa una imagen y ni un carácter.
+  it('cada ruta de tracks.json se pinta en su baldosa como imagen, sin texto', () => {
+    const ids = (tracksJson as { tracks: { id: string }[] }).tracks.map((t) => t.id);
+    expect(ids.length).toBeGreaterThan(30);
+    const conTexto = ids.filter((id) => {
+      const { container } = render(<IconTile><TrackIcon trackId={id} fallback="🎓" size={26} /></IconTile>);
+      const malo = !container.querySelector('img') || (container.textContent ?? '').trim() !== '';
+      cleanup();
+      return malo;
+    });
+    expect(conTexto).toEqual([]);
   });
 
   it('la guarda de la baldosa caza texto envuelto en un elemento (§7 de 52.2)', () => {

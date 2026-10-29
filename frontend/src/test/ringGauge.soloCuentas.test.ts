@@ -22,7 +22,7 @@ function tsx(dir: string): string[] {
 
 // §7 de 52.2: además del modelo por su nombre, ni un porcentaje: el anillo
 // cuenta enteros, y `* 100` o `%` es la forma de colar `p_known` con un alias.
-const PORCENTAJE = /\*\s*100\b|%|toFixed|Math\.round/;
+const PORCENTAJE = /\*\s*(100\b|1e2\b)|\|\s*0\b|%|toFixed|Math\.(round|floor|ceil|trunc)/;
 
 /** Cada `<RingGauge …>` entero: la apertura (contando llaves) y, si no se
  *  cierra sola, sus hijos hasta `</RingGauge>`, que son el centro del anillo:
@@ -49,8 +49,26 @@ function usos(src: string): string[] {
   return out;
 }
 
+/** Tercer §7 de 52.2: el valor se calculaba en una constante fuera del
+ *  elemento. Cada identificador que el anillo usa se sustituye por el
+ *  inicializador de su `const`/`let` en el mismo fichero (un nivel). Lo que
+ *  NO hace esta guarda: seguir un valor que llega por props o de otro fichero;
+ *  para eso está la revisión, no una regex. */
+function conConstantes(u: string, src: string): string {
+  const ids = new Set(u.match(/\b[A-Za-z_]\w*\b/g) ?? []);
+  const inits = [...src.matchAll(/\b(?:const|let)\s+([A-Za-z_]\w*)\s*=\s*([^;\n]+)/g)]
+    .filter((m) => ids.has(m[1]))
+    .map((m) => m[2]);
+  return [u, ...inits].join('\n');
+}
+
 describe('52.6a: RingGauge solo con cuentas', () => {
-  const todos = tsx(SRC).flatMap((f) => usos(readFileSync(f, 'utf8')).map((u) => ({ f: relative(SRC, f), u })));
+  const ficheros = tsx(SRC).map((f) => ({ f: relative(SRC, f), src: readFileSync(f, 'utf8') }));
+  const todos = ficheros.flatMap(({ f, src }) => usos(src).map((u) => ({ f, u: conConstantes(u, src) })));
+
+  it('nadie importa RingGauge con otro nombre (la guarda no lo vería)', () => {
+    expect(ficheros.filter(({ src }) => /\bRingGauge\s+as\b/.test(src)).map(({ f }) => f)).toEqual([]);
+  });
 
   it('existe al menos un uso (si no, esta guarda no vigila nada)', () => {
     expect(todos.length).toBeGreaterThan(0);
@@ -70,6 +88,10 @@ describe('52.6a: RingGauge solo con cuentas', () => {
     expect(PORCENTAJE.test(u)).toBe(true);
     const [alias] = usos('<RingGauge value={Math.round(pk * 100)} max={100} label="x" />');
     expect(PORCENTAJE.test(alias)).toBe(true);
+    // Tercer §7: la cifra calculada fuera del elemento, y `*1e2|0`.
+    const fuera = 'const pct = skill.p_known*100|0;\n<RingGauge value={pct} max={100} label="x">{pct}</RingGauge>';
+    expect(DEL_MODELO.test(conConstantes(usos(fuera)[0], fuera))).toBe(true);
+    expect(PORCENTAJE.test('<RingGauge value={s.k*1e2|0} max={100} label="x" />')).toBe(true);
   });
 
   it('cada uso dice en palabras lo que cuenta (label)', () => {
