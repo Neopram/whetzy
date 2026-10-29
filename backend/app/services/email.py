@@ -331,16 +331,18 @@ def _render(template_name: str, lang: str, **kwargs: str) -> tuple[str, str]:
 
 
 def _unsubscribe_headers(unsubscribe_url: str | None) -> dict[str, str]:
-    """Cabeceras de baja. Solo un correo de marketing lleva enlace https y
-    «One-Click» (RFC 8058, el que piden Gmail y Yahoo); el resto, el mailto de
-    siempre. Antes todos anunciaban One-Click con un mailto, que el RFC no admite."""
-    from app.core.config import settings
+    """Cabeceras de baja. Solo el marketing (boletín, reactivación, caducidad de
+    créditos) se da de baja, y lo hace con un clic: enlace https y «One-Click»
+    (RFC 8058, el que piden Gmail y Yahoo), que no depende de que nadie lea un
+    buzón. El correo de servicio no anuncia baja.
 
-    mailto = f"<mailto:{settings.EMAIL_FROM_ADDRESS}?subject=unsubscribe>"
+    Hasta el 2026-10-28 todos llevaban además `mailto:noreply@whetzy.com`, que no
+    tiene regla en Cloudflare Email Routing y caía en el catch-all en «Drop»: una
+    baja por correo se perdía sin aviso."""
     if unsubscribe_url is None:
-        return {"List-Unsubscribe": mailto}
+        return {}
     return {
-        "List-Unsubscribe": f"<{unsubscribe_url}>, {mailto}",
+        "List-Unsubscribe": f"<{unsubscribe_url}>",
         "List-Unsubscribe-Post": "List-Unsubscribe=One-Click",
     }
 
@@ -352,6 +354,7 @@ def _send_smtp(to: str, subject: str, html: str, unsubscribe_url: str | None = N
     msg["Subject"] = subject
     msg["From"] = f"{settings.EMAIL_FROM_NAME} <{settings.EMAIL_FROM_ADDRESS}>"
     msg["To"] = to
+    msg["Reply-To"] = settings.EMAIL_REPLY_TO
     for name, value in _unsubscribe_headers(unsubscribe_url).items():
         msg[name] = value
     msg.attach(MIMEText(html, "html", "utf-8"))
@@ -381,6 +384,7 @@ def _send_resend(to: str, subject: str, html: str, unsubscribe_url: str | None =
         json={
             "from": f"{settings.EMAIL_FROM_NAME} <{settings.EMAIL_FROM_ADDRESS}>",
             "to": [to],
+            "reply_to": settings.EMAIL_REPLY_TO,
             "subject": subject,
             "html": html,
             "headers": _unsubscribe_headers(unsubscribe_url),

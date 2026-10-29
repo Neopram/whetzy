@@ -359,10 +359,9 @@ async def test_settings_switch_turns_offers_on_and_off(client: AsyncClient, db_s
 
 def test_only_marketing_mail_claims_one_click():
     """RFC 8058: One-Click exige una URL https; antes todos los correos lo
-    anunciaban con un mailto."""
-    plain = email_service._unsubscribe_headers(None)
-    assert plain == {"List-Unsubscribe": plain["List-Unsubscribe"]}
-    assert plain["List-Unsubscribe"].startswith("<mailto:")
+    anunciaban con un mailto. Desde el 2026-10-28 el correo de servicio no lleva
+    cabecera de baja: el mailto iba a noreply@, que se descartaba (test_email)."""
+    assert email_service._unsubscribe_headers(None) == {}
     marketing = email_service._unsubscribe_headers("https://api.example/u?token=t")
     assert marketing["List-Unsubscribe"].startswith("<https://api.example/u?token=t>")
     assert marketing["List-Unsubscribe-Post"] == "List-Unsubscribe=One-Click"

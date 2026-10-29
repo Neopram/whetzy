@@ -252,6 +252,7 @@ ENVIRONMENT=production
 DEBUG=false
 RESEND_API_KEY=<key>         # basta esta para que el correo salga
 EMAIL_FROM_ADDRESS=noreply@whetzy.com
+EMAIL_REPLY_TO=support@whetzy.com   # por defecto; las respuestas van aquí (noreply@ no tiene regla: se descarta)
 FRONTEND_BASE_URL=https://whetzy.com
 OWNER_EMAIL=<tu email>        # cuenta de dueño (rol owner); ver «Cuenta de dueño»
 OWNER_PASSWORD=<≥ 12 caracteres, solo aquí>

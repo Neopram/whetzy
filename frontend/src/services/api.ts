@@ -1433,6 +1433,14 @@ export const exams = {
     return request<CertificationAccess>(`/exams/certification/${trackId}/access`);
   },
 
+  /** ADR-83: desbloquea con créditos. Mismo `requestId` = un solo cobro; 409 `insufficient_credits`. */
+  async unlockCertificationWithCredits(trackId: string, requestId: string) {
+    return request<CertificationAccess>(`/exams/certification/${trackId}/unlock-with-credits`, {
+      method: 'POST',
+      body: JSON.stringify({ request_id: requestId }),
+    });
+  },
+
   /** Same draw and clock as the mock; submit it with `submitMock`. 402 = not bought. */
   async startCertifying(trackId: string) {
     return request<MockExamStartResponse>(`/exams/certification/${trackId}/start`, {
@@ -1520,6 +1528,9 @@ export interface CertificatePublic {
 export interface CertificationAccess {
   track_id: string;
   price_usd: number;
+  /** ADR-83: el mismo derecho, pagado con créditos, y lo que tiene el alumno. */
+  price_credits: number;
+  credits_balance: number;
   paywall_enabled: boolean;
   purchased: boolean;
   /** False hasta que exista el banco reservado: ni se presenta ni se vende. */

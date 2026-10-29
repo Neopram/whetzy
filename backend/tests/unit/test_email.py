@@ -437,3 +437,45 @@ class TestSendResend:
         assert "re_secret" not in _json.dumps(visto["json"])
 
 
+class TestRespuestasYBaja:
+    """Dueño, 2026-10-28: nada se pierde. Se envía desde `noreply@`, que no tiene
+    regla en Email Routing y cuyo catch-all está en «Drop»: una respuesta o una
+    baja por mailto a esa dirección se descartaba sin aviso."""
+
+    def test_smtp_lleva_reply_to_al_buzon_que_si_llega(
+        self, fake_smtp: type[_FakeSMTP], monkeypatch: pytest.MonkeyPatch
+    ) -> None:
+        from email import message_from_string
+
+        from app.core.config import settings
+
+        monkeypatch.setattr(settings, "SMTP_USER", "", raising=False)
+        email_service._send_smtp("dest@b.test", "S", "<p>h</p>")
+        raw = fake_smtp.instances[0].sent
+        assert raw is not None
+        assert message_from_string(raw[2])["Reply-To"] == "support@whetzy.com"
+
+    def test_resend_lleva_reply_to(self, monkeypatch: pytest.MonkeyPatch) -> None:
+        from app.core.config import settings
+
+        monkeypatch.setattr(settings, "RESEND_API_KEY", "re_x", raising=False)
+        visto = TestSendResend._captura(monkeypatch)
+        email_service._send_resend("dest@b.test", "S", "<p>h</p>")
+        assert visto["json"]["reply_to"] == "support@whetzy.com"
+
+    def test_ninguna_cabecera_apunta_a_noreply(self) -> None:
+        for url in (None, "https://api.example/u?token=t"):
+            cabeceras = email_service._unsubscribe_headers(url)
+            assert "noreply@" not in " ".join(cabeceras.values()), url
+
+    def test_el_correo_de_servicio_no_anuncia_una_baja(self) -> None:
+        """Verificación, contraseña, pagos: no son suscripciones. Anunciar una baja
+        por mailto que nadie procesa era prometer algo que no ocurría."""
+        assert email_service._unsubscribe_headers(None) == {}
+
+    def test_el_marketing_se_da_de_baja_con_un_clic(self) -> None:
+        cabeceras = email_service._unsubscribe_headers("https://api.example/u?token=t")
+        assert cabeceras == {
+            "List-Unsubscribe": "<https://api.example/u?token=t>",
+            "List-Unsubscribe-Post": "List-Unsubscribe=One-Click",
+        }
