@@ -76,6 +76,9 @@ async def get_ab_stats(
             "questions_answered": q,
             "accuracy": round(s["correct"] / q, 4) if q > 0 else None,
         }
+    # 51.6: la selección ya no lee la cohorte, así que una cohorte «dkt» (con
+    # DKT_AB_RATIO > 0 en el entorno) recibe la selección de BKT: no hay A/B.
+    result["selection_arm_active"] = False
     return result
 
 
