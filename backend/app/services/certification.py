@@ -17,6 +17,7 @@ también se desbloquea con `CERTIFICATION_PRICE_CREDITS` créditos (dueño,
 
 from __future__ import annotations
 
+import logging
 import random
 import uuid
 from typing import Any
@@ -33,6 +34,8 @@ from app.models.user import User
 from app.services import mock_exam
 from app.services.economy import CreditsService
 from app.services.track_exam import DEFAULT_PASS_PCT, KIND_CERTIFYING
+
+logger = logging.getLogger(__name__)
 
 __all__ = ["KIND_CERTIFYING"]
 PURCHASE_REQUIRED = "certification_purchase_required"
@@ -203,6 +206,62 @@ async def unlock_with_credits(
             if purchase.external_ref != ours:
                 await sp.rollback()
     return await access(db, user, track_id)
+
+
+async def grant_paddle(
+    db: AsyncSession, user_id: uuid.UUID, track_id: str, txn_id: str
+) -> CertificationPurchase:
+    """La compra de un `transaction.completed` de Paddle, sin cobrar dos veces.
+
+    Si el derecho ya estaba pagado con créditos (una pestaña de pago vieja, o
+    la carrera del §7 de 50.7), manda el dinero: se devuelven los créditos que
+    costó y el derecho pasa a ser de esa transacción, así un reembolso de
+    Paddle lo retira como a cualquier otro (dueño, 2026-10-29). Si ya estaba
+    pagado con otra transacción de Paddle no hay créditos que devolver: queda
+    `certification_double_payment` en el log para reembolsarla en Paddle.
+    """
+    existing = await purchase_for(db, user_id, track_id)
+    if existing is None:
+        return await grant(db, user_id, track_id, source="paddle", external_ref=txn_id)
+    if existing.external_ref == txn_id:
+        return existing  # el mismo cargo, reenviado por Paddle
+    if existing.source == "credits":
+        await CreditsService.grant_credits(
+            db,
+            user_id,
+            await _credits_spent_on(db, user_id, track_id),
+            CreditReasonEnum.REFUND_CERTIFICATION.value,
+            ref_type="certification",
+            ref_id=f"{track_id}:{txn_id}",
+        )
+        existing.source = "paddle"
+        existing.external_ref = txn_id
+        existing.price_usd = settings.CERTIFICATION_PRICE_USD
+        await db.flush()
+        logger.info("certification_credits_refunded user=%s track=%s txn=%s", user_id, track_id, txn_id)
+        return existing
+    logger.warning(
+        "certification_double_payment user=%s track=%s txn=%s ya_pagado_con=%s",
+        user_id, track_id, txn_id, existing.external_ref,
+    )
+    return existing
+
+
+async def _credits_spent_on(db: AsyncSession, user_id: uuid.UUID, track_id: str) -> int:
+    """Lo que costó de verdad (el precio pudo cambiar después); si no aparece, el de hoy."""
+    from app.models.economy import CreditLedger
+
+    spent = await db.scalar(
+        select(CreditLedger.amount)
+        .where(
+            CreditLedger.user_id == user_id,
+            CreditLedger.reason == CreditReasonEnum.SPEND_CERTIFICATION.value,
+            CreditLedger.ref_id.startswith(f"{track_id}:"),
+        )
+        .order_by(CreditLedger.id.desc())
+        .limit(1)
+    )
+    return abs(spent) if spent else settings.CERTIFICATION_PRICE_CREDITS
 
 
 async def revoke_purchase_by_external_ref(db: AsyncSession, external_ref: str) -> bool:

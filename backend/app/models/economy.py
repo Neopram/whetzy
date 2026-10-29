@@ -51,6 +51,8 @@ class CreditReasonEnum(str, Enum):
     EXPIRE = "expire"
     CLAWBACK = "clawback"
     ADMIN_ADJUST = "admin_adjust"
+    # Paddle cobró un examen ya pagado con créditos: vuelven los créditos (dueño, 2026-10-29)
+    REFUND_CERTIFICATION = "refund_certification"
 
 
 class PromoCodeTypeEnum(str, Enum):

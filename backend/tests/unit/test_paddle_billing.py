@@ -716,3 +716,74 @@ async def test_a_redelivered_purchase_after_its_refund_does_not_grant_again(
         select(CertificationPurchase).where(CertificationPurchase.external_ref == "txn_01redo")
     )).scalars().all()
     assert rows == []
+
+
+# ── Doble pago de la certificación (dueño, 2026-10-29) ─────────────────────────
+# Un alumno desbloquea con créditos (ADR-83) y luego paga también con Paddle (una
+# pestaña de pago vieja, o la carrera del §7 de 50.7). Antes el webhook no hacía
+# nada: un solo derecho, el dinero perdido y ningún rastro. Decisión del dueño:
+# manda el dinero; se devuelven los créditos y el derecho pasa a ser de Paddle.
+
+
+async def _cert_track(db_session, track_id: str) -> None:
+    db_session.add(Track(id=track_id, name_es="C", name_en="C", order=97, is_certification=True))
+    await db_session.commit()
+
+
+def _cert_txn(user, track_id: str, txn_id: str) -> dict:
+    return {
+        "id": txn_id, "status": "completed", "subscription_id": None,
+        "items": [{"price": {"id": CERT}}],
+        "custom_data": {"user_id": str(user.id), "track_id": track_id},
+    }
+
+
+@pytest.mark.asyncio
+async def test_paddle_after_credits_returns_the_credits_once(client, db_session, user, monkeypatch) -> None:
+    from app.models.economy import CreditLedger, CreditReasonEnum
+    from app.services import certification
+    from app.services.economy import CreditsService
+
+    price = settings.CERTIFICATION_PRICE_CREDITS
+    await _cert_track(db_session, "trkBOTH")
+    monkeypatch.setattr(settings, "CERTIFICATION_PAYWALL", True)
+    monkeypatch.setattr(certification, "_certification_available", lambda: True)
+    await CreditsService.grant_credits(db_session, user.id, price, "promo_code", ref_id="seed")
+    await db_session.commit()
+    await certification.unlock_with_credits(db_session, user, "trkBOTH", "rid-both")
+    await db_session.commit()
+    assert await CreditsService.get_balance(db_session, user.id) == 0
+
+    for event_id in ("evt_both_1", "evt_both_2"):  # Paddle puede reenviar con otro event_id
+        body = _event("transaction.completed", _cert_txn(user, "trkBOTH", "txn_01both"), event_id=event_id)
+        assert (await _post(client, body)).status_code == 200
+
+    assert await CreditsService.get_balance(db_session, user.id) == price
+    refunds = (await db_session.execute(select(CreditLedger).where(
+        CreditLedger.user_id == user.id,
+        CreditLedger.reason == CreditReasonEnum.REFUND_CERTIFICATION.value,
+    ))).scalars().all()
+    assert [r.amount for r in refunds] == [price]
+    rows = (await db_session.execute(
+        select(CertificationPurchase).where(CertificationPurchase.user_id == user.id)
+    )).scalars().all()
+    assert [(p.source, p.external_ref) for p in rows] == [("paddle", "txn_01both")]
+
+
+@pytest.mark.asyncio
+async def test_paddle_twice_leaves_a_trace_to_refund(client, db_session, user, caplog) -> None:
+    """Dos pagos de Paddle por el mismo derecho: no hay créditos que devolver, el
+    dinero se devuelve a mano en Paddle, y para eso el log tiene que decirlo."""
+    from app.services import certification
+
+    await _cert_track(db_session, "trkTWICE")
+    await certification.grant(db_session, user.id, "trkTWICE", source="paddle", external_ref="txn_first")
+    await db_session.commit()
+    with caplog.at_level("WARNING"):
+        body = _event("transaction.completed", _cert_txn(user, "trkTWICE", "txn_second"))
+        assert (await _post(client, body)).status_code == 200
+    assert "certification_double_payment" in caplog.text and "txn_second" in caplog.text
+    rows = (await db_session.execute(
+        select(CertificationPurchase).where(CertificationPurchase.user_id == user.id)
+    )).scalars().all()
+    assert [p.external_ref for p in rows] == ["txn_first"]
