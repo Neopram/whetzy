@@ -156,6 +156,11 @@ async def enable_2fa_endpoint(
                 status_code=status.HTTP_400_BAD_REQUEST,
                 detail="Invalid TOTP code; please try again",
             )
+        from app.services import email as email_svc
+
+        email_svc.send_security_notice(
+            current_user.email, current_user.display_name, "2fa_enabled", current_user.language
+        )
         return {"message": "2FA enabled successfully"}
     except RuntimeError as e:
         raise HTTPException(status_code=status.HTTP_500_INTERNAL_SERVER_ERROR, detail=str(e))
@@ -221,6 +226,11 @@ async def disable_2fa_endpoint(
     """Desactivar exige un código (TOTP o de respaldo): una sesión robada no basta."""
     if not await disable_2fa(current_user.id, payload.code, db=db):
         raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="invalid_code")
+    from app.services import email as email_svc
+
+    email_svc.send_security_notice(
+        current_user.email, current_user.display_name, "2fa_disabled", current_user.language
+    )
     return {"enabled": False}
 
 

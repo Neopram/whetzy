@@ -604,6 +604,91 @@ Archivos disjuntos garantizados. Pueden correr como workers simultáneos
 | 19.11 | **1** | **Documentación unificada y `check_docs.py` verde** | DONE | Sesión bc: `whetzy_estrategia_definitiva_v3.md` y `runbook_db_backup_restore.md` movidos a `docs/archive/` (catálogo y RUNBOOK los absorben); `ARCHITECTURE.md`, `README.md`, `docs/README.md`, `RELEASE.md`, `CHANGELOG.md`, `ORCHESTRATOR.md`, `CLAUDE.md` sincronizados con HEAD; ISC2 CC ✅ en catálogo §3; teardown §11; catálogo §2.1 (biblioteca libre) y §5b (herramientas); ADR-11/12/13; tabla `## 0` del ledger restaurada. Evidencia: `python scripts/check_docs.py` → All checks PASSED (pegado en la cadena de sesiones) |
 
 ---
+
+### Archivadas el 2026-10-29 (sitio en el ledger para las series 50–52)
+
+| 18.4 | **2** | … | DONE — `bec734c` → §T (6) | → §T (6) |
+
+| 28.0 | **4** | Schema DB: `instructor_profiles`, `marketplace_courses`,… | DONE `2975cb2` | `test_esquema_instructor.py` 18 passed |
+
+| 28.3 | **4** | Panel instructor — React: dashboard revenue, cursos, métricas por… | DONE `8435112` (guarda backend y frontend, mutada) | 403 sin `can_create_courses` |
+
+| 32.7 | **1** | FSRS no se infla el mismo día (nota ≤ Good) | DONE — §7 CONFIRMADA 10-28 (`b04f6a5f`) | 10 Easy: S 193,9 → 8,3 |
+
+| 39.1 | **0** | Coletillas de relleno en opciones incorrectas de tracks 26/28/29/30… | DONE | → §O |
+
+| 39.2 | **1** | Fuentes inferidas en 146 lecciones normalizadas en #28 | DONE | → §O |
+
+| 39.3 | **1** | `tests/content` en verde (1.254 fallos en master, 792 tras #28) | DONE | → §O |
+
+| 39.4 | **2** | `content_quota` detrás de flag (ADR-50a) | DONE | → §O |
+
+| 39.5 | **2** | Gamification auditada de punta a punta | DONE | → §O |
+
+| 39.6 | **2** | `audit_ai_traces.py` | DONE | → §M |
+
+| 39.7 | **2** | Detector de originalidad / casi-duplicados | DONE | → §M |
+
+| 39.29 | **0** | 1.404 explicaciones de plantilla vistas por el alumno en track41 (59… | DONE | → §O |
+
+| 39.37 | **0** | Relleno de generador en producción: 180 preguntas de track20 mod200… | DONE | → §O |
+
+| 39.38 | **0** | Dos claves falsas de Bicep en track22 (`q220503008`: «using» no… | DONE | → §M |
+
+| 39.11 | **2** | Límite de gasto de Groq por usuario y global | DONE | → §M |
+
+| 39.12 | **3** | LLM de respaldo (ADR-50f) | DONE | → §M |
+
+| 39.13 | **3** | Emails de re-enganche (ADR-50g) | DONE `2975cb2` | flag apagado, baja en un clic, tests |
+
+| 39.15 | **1** | Fichero `LICENSE` (ADR-50e) | DONE | → §M |
+
+| 39.18 | **1** | vitest: 4 fallos (`StatusPage` `/api/v1` relativo, `common.back`,… | DONE | → §M |
+
+| 39.22 | **2** | Backups: `backup_db.sh` + `restore_check.sh` + runbook | DONE | → §M |
+
+| 39.23 | **1** | H.30 honesto: sin proveedor, 503 `email_not_configured` | DONE | → §M |
+
+| 40.1 | **2** | Tipo `interactive`: `{widget, params, target, checker}`; checker e… | DONE — #278 `2409729`, §7 10-20 | esquema en `check_question_bank.py`; test de discrepancia cliente↔servidor en rojo al mutar |
+
+| 41.1 | **0** | Liberar ≥ 6 KB del ledger (evidencias… | DONE — `643ab4c` → §T (6) | → §T (6) |
+
+| 41.2 | **0** | Inventario y contraste doc ↔ código ↔… | DONE — `643ab4c` → §T (6) | → §T (6) |
+
+| 41.4 | **0** | Una guarda en `check_docs.py` por cont… | DONE — → §T (6) | → §T (6) |
+
+| 41.5 | **0** | STATUS y CHANGELOG al día; ADR-61/62/6… | DONE — → §T (6) | → §T (6) |
+
+| 41.6 | **0** | Escalar decisiones (H.51…H.57) y archi… | DONE — → §T (6) | → §T (6) |
+
+| 42.2 | **0** | Puerta E2E: origen 5199, paso e2e en `ci_local.sh`, guarda de contrato | DONE `b00bb2e`, `8435112` (e2e verde en CI) | `test_e2e_cors_contract.py` 2 passed; CI e2e success |
+
+| 42.4 | **1** | Duelos 3a: 202 ≠ «Perdiste», feedback, opt-out, cotas, desempate, copy | DONE `fd82efc`, `8435112` | `test_duels.py` 42 passed; 11 rojos con el código anterior |
+
+| 42.5 | **1** | Duelos 3b: el retador reanuda; caducidad | DONE `fd82efc`, `8435112` (H.52 decidido, ADR-69 #6) | reanudación y tercero rechazado con test |
+
+| 42.6 | **1** | Readiness sobre todas las skills del dominio; una definición de do… | DONE `fd82efc` (`app/core/mastery.py`) | guarda de literales en `app/` (mutada) |
+
+| 42.9 | **1** | Evidencia por fuente: función única y contadores | DONE `fd82efc` | `test_evidence_policy.py`; migración probada en Postgres con datos |
+
+| 42.11 | **1** | Offline: la cola no se vacía hasta confirmar; `declaredUnknown` | DONE `9e8f018`, `64c721b` | red caída en `flush` conserva la cola; test rojo antes |
+
+| 42.12 | **2** | Blueprint mínimo en `Track` (`code`, `exam_guide`, versión) | DONE `fd82efc` | loader persiste; migración con datos; `content/` sin cambios |
+
+| 43.1 | **0** | Sesión en iPhone: token en memoria +… | DONE — #226 → §T (6) | → §T (6) |
+
+| 43.2 | **0** | Registro sin fricción: errores por cam… | DONE — #227 → §T (6) | → §T (6) |
+
+| 43.3 | **0** | Onboarding D2, prueba de 20 (D3), siem… | DONE — #230 → §T (6) | → §T (6) |
+
+| 43.4 | **0** | Ruta activa (D5) y Hoy filtrado por ella (D6); readiness de 42.6 | DONE — `9bb58d8`, `5a3c2a6`; §7 arreglada en #248 `eefe971` (revisión 10-23) | cambio de ruta persiste; Hoy solo de la ruta activa |
+
+| 43.5 | **0** | Lección primero (D7) | DONE — §7 arreglada en #249 `526f826`; salvo H.60 (prueba de nivel sin lección) (revisión 10-23) | «Estudiar» abre la lección; sin lección vista no hay práctica |
+
+| 43.7 | **1** | Playground contextual desde la lección… | DONE — #238 → §T (6) | → §T (6) |
+
+| 43.8 | **0** | Puerta «lista para pruebas»:… | DONE — #239 → §T (6) | → §T (6) |
+
 ## E. Criterio completo de filas TODO/BLOCKED
 
 **11.9** (PARCIAL — **no lanzo 100 VUs contra prod sin un humano delante**): El script ya estaba listo y parametrizado (`backend/load-tests/k6-smoke.js`, `--env BASE_URL=... --env P95_BUDGET_MS=500`); lo que falta es solo ejecutarlo. **Decision de dueno: no se ejecuta en una sesion desatendida.** El backend corre en el free tier de Railway, **el deploy es manual** y este mismo backend acabo de estar caido 3 dias (H.1) esperando a un humano; tumbarlo con 100 VUs sin nadie que pueda redesplegar es un riesgo asimetrico, y la metrica no la consume nadie todavia (0 usuarios reales, H.10). **Lo que si se midio, que ademas cambia el diagnostico:** una sonda ligera y secuencial desde este PC daba p50 334-401 ms y p95 720-1.312 ms, con un outlier de **11,8 s** en `/glossary/track01` — parecia incumplir el presupuesto. Pero `GET /metrics` (la instrumentacion de 6.3) **responde en prod**, y el histograma del servidor dice otra cosa: `/glossary/track01` 10 req **todas <= 50 ms** (sum 0,313 s, media 31 ms) - `/progress/dashboard` 13 req, 12 <= 100 ms y **p95 <= 250 ms** (sum 0,827 s, media 64 ms) - `/auth/me` 15 req, 8 <= 25 ms, **p95 <= 50 ms**. O sea: **el tiempo de servidor no es el problema**; lo que medi desde aqui es RTT + TLS sin reutilizar conexion (TCP connect a Railway: 72-82 ms, x5 medidas) mas el edge. **Dos salvedades que impiden cantar victoria:** (1) esto es con ~1 usuario concurrente, y el criterio es **con 100 VUs**, que sigue sin demostrarse; (2) los contadores de `/metrics` ven menos peticiones de las que envie (10 de 30, 13 de 30, 15 de 30), asi que **hay mas de una instancia detras del dominio** y el histograma es una muestra de la que respondio al scrape, no el total. Para cerrarla: correr el k6 desde un host cercano a la region de Railway (o desde la propia Railway) con un humano mirando, y leer el p95 de `/metrics` despues, no el del cliente
