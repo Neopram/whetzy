@@ -16,8 +16,6 @@ const SRC = join(__dirname, '..');
 const PERMITIDAS: Record<string, string> = {
   // La base de toda la app: reset, tokens y tipografía.
   'App.tsx': 'global.css',
-  // Pendiente: los E2E buscan sus clases planas (`button.option`).
-  'pages/OnboardingScreen.tsx': 'onboarding.css',
 };
 
 function fuentes(dir: string): string[] {

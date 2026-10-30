@@ -10,7 +10,7 @@ import {
 } from '../services/api';
 import { parseQuestion, splitInlineCode } from '../lib/question';
 import styles from './PlacementScreen.module.css';
-import { GameIcon } from '../components/common/AppIcon';
+import { GameIcon, StateIcon } from '../components/common/AppIcon';
 import { Loading } from '../components/common/Loading';
 import { Button } from '../components/common/Button';
 import { useStillMotion } from '../lib/useStillMotion';
@@ -148,7 +148,7 @@ export function PlacementScreen({ trackId }: Props) {
             <span>{t('placement.algorithm')}</span>
           </div>
           <div className={styles.introFeature}>
-            <span>⏱️</span>
+            <StateIcon name="reloj" size={22} />
             <span>{t('placement.timeEst')}</span>
           </div>
           <div className={styles.introFeature}>

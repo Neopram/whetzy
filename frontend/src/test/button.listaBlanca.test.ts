@@ -14,7 +14,7 @@ const SRC = join(__dirname, '..');
 
 /** fichero → clase del `<button>` → por qué no es el `Button` común. */
 const PROPIOS: Record<string, Record<string, string>> = {
-  'components/common/QuestionCard.tsx': { tile: 'baldosa de opción del patrón A (role=radio, teclas 1–9; 52.2a)' },
+  'components/common/QuestionCard.tsx': { tile: 'baldosa de opción del patrón A (aria-pressed, teclas 1–9; 52.2a, 53.4)' },
   'components/landing/HeroQuizDemo.tsx': { demoOption: 'opción de respuesta de la demo del hero (data-state según acierto, ADR-80 §E)' },
   'components/layout/SettingsPopover.tsx': {
     segBtn: 'segmento de tema, idioma o efectos (aria-pressed)',
@@ -33,7 +33,6 @@ const PROPIOS: Record<string, Record<string, string>> = {
   'pages/LandingScreen.tsx': { langBtn: 'bandera de idioma (aria-pressed)' },
   'pages/LessonScreen.tsx': { btnClose: 'icono de cerrar' },
   'pages/MarketplaceScreen.tsx': { mktTab: 'pestaña del catálogo' },
-  'pages/OnboardingScreen.tsx': { option: 'opción de objetivo, ruta o nivel' },
   'pages/PlacementScreen.tsx': { cls: 'opción de respuesta (clase según acierto)' },
   'pages/PlaygroundScreen.tsx': {
     backBtn: 'icono de volver',

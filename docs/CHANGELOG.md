@@ -33,6 +33,46 @@ Versioning: [Semantic Versioning](https://semver.org/)
   documentation, which is linked as their source; almost all of them show code whose output was checked by running
   it, and 5 are exercises you complete and run in the browser.
 
+## [Unreleased] — 2026-10-30 (primer día en neón)
+
+**ES**
+
+- Al empezar, cada pregunta va en su tarjeta: una barra por pasos y opciones grandes con su icono. Puedes volver
+  atrás sin perder lo que elegiste, y con teclado eliges con 1–9.
+- Las rutas salen agrupadas por campo, cada una con su icono neón.
+- La prueba de nivel estrena el acabado neón: la pregunta en su tarjeta y cada opción con su letra en un círculo.
+- Hoy lleva su pieza 3D junto al título.
+
+**EN**
+
+- When you start, each question sits on its own card: a progress bar by steps and large options with their icon.
+  You can go back without losing what you chose, and with a keyboard you pick with 1–9.
+- Tracks are grouped by field, each with its neon icon.
+- The placement test gets the neon finish: the question on its card and each option with its letter in a circle.
+- Today shows its 3D piece next to the title.
+
+## [Unreleased] — 2026-10-30 (portada y acceso en neón)
+
+**ES**
+
+- La portada de whetzy.com estrena el acabado neón:
+  - la cabecera lleva el nombre;
+  - las cifras van en una sola línea;
+  - el titular resalta su segunda frase;
+  - la demo de la pregunta brilla.
+- En crear cuenta e iniciar sesión, los campos se iluminan al escribir.
+- Entrar es más rápido: primero eliges cómo (Apple, Google o tu correo) y, si eliges el correo, ves solo sus campos.
+
+**EN**
+
+- The whetzy.com home page gets the neon finish:
+  - the header shows the name;
+  - the figures fit on one line;
+  - the headline highlights its second sentence;
+  - the question demo glows.
+- On sign-up and sign-in, the fields light up as you type.
+- Signing in is quicker: first pick how (Apple, Google or your email) and, if you pick email, you only see its fields.
+
 ## [Unreleased] — 2026-10-30 (iconos neón)
 
 **ES**
