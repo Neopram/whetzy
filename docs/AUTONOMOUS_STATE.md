@@ -42,7 +42,7 @@
 | Serie | Nombre | DONE/Total | % | Abiertas |
 |---|---|---|---|---|
 | 51 | El motor medido y mejorado, solo con código | 3/7 | 43 % | 51.4, 51.5, 51.6, 51.7 |
-| 50 | Decisiones del dueño del 2026-10-27 | 1/7 | 14 % | 50.2, 50.3, 50.4, 50.5, 50.6, 50.7 |
+| 50 | Decisiones del dueño del 2026-10-27 | 2/7 | 29 % | 50.2, 50.3, 50.4, 50.5, 50.6 |
 | 49 | Sistema Evidencia | 3/4 | 75 % | 49.4 |
 | 43 | Flujo del alumno listo para pruebas | 0/1 | 0 % | 43.6 |
 | 42 | Ultracode: código tras la sincronización | 0/6 | 0 % | 42.1, 42.3, 42.7, 42.8, 42.10, 42.13 |
@@ -527,7 +527,7 @@ uno. Sin H.11 y H.SEED, nada de esta serie existe para un usuario.
 | 50.4 | **2** | ADR-78 D3: tutor por paso con `project_step` (nunca `solution_code`) | TODO | test: el prompt sin `solution_code`; mismo límite diario |
 | 50.5 | **2** | ADR-80: «N de M con respuestas»; `band_unlocked` del servidor; endpoint de actividad por día (la banda pasó a 51.1) | TODO | evento en `events[]`; contrato fx |
 | 50.6 | **2** | ADR-81 B1: `Figure` con `source` y guarda sin cifras literales en JSX; B5 con desglose de XP del servidor; B2–B3 | TODO | guarda en rojo mutada |
-| 50.7 | **1** | ADR-83: examen certificador desbloqueable con 3.000 créditos (endpoint, botón, sin migración) | DOING — nivel 2 VERDE y §7 CONFIRMADA en `219a4868` (Paddle en medio; doble pago devuelve créditos, dueño 10-29); falta fusión | 17 tests; mutaciones en rojo |
+| 50.7 | **1** | ADR-83: examen certificador desbloqueable con 3.000 créditos (endpoint, botón, sin migración) | DONE — #353 (`5d8e5602`): §7 CONFIRMADA en `219a4868`; check-deployed PASS y ruta en el OpenAPI de prod (10-29) | 17 tests; mutaciones en rojo |
 
 ### 51. El motor medido y mejorado, solo con código (dueño 2026-10-27/28; ADR-81 #6-#8)
 

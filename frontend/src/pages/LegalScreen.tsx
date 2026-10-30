@@ -1,6 +1,7 @@
 import { Trans, useTranslation } from 'react-i18next';
 import styles from './LegalScreen.module.css';
 import { Button } from '../components/common/Button';
+import { LEGAL_OPERATOR_NAME } from '../lib/legalOperator';
 
 interface Props {
   doc: 'privacy' | 'terms' | 'refund';
@@ -14,6 +15,16 @@ export function LegalScreen({ doc }: Props) {
       <Button variant="text" className={styles.back} onClick={() => history.back()}>← {t('legal.back')}</Button>
       {doc === 'privacy' ? <PrivacyContent /> : doc === 'refund' ? <RefundContent /> : <TermsContent />}
     </main>
+  );
+}
+
+/** ADR-84: quién presta Whetzy (RGPD art. 13.1.a; el vendedor que revisa Paddle). */
+function Operator({ textKey, mail }: { textKey: 'operatorPrivacy' | 'operatorTerms'; mail: string }) {
+  const { t } = useTranslation();
+  return (
+    <p data-testid="legal-operator">
+      {t(`legal.${textKey}`, { name: LEGAL_OPERATOR_NAME })} <a href={`mailto:${mail}`}>{mail}</a>
+    </p>
   );
 }
 
@@ -75,7 +86,7 @@ function PrivacyContent() {
       <p>{t('legal.privacyCoppaDesc')}</p>
 
       <h2>{t('legal.privacyH6')}</h2>
-      <p>Whetzy · <a href="mailto:privacy@whetzy.com">privacy@whetzy.com</a></p>
+      <Operator textKey="operatorPrivacy" mail="privacy@whetzy.com" />
     </article>
   );
 }
@@ -133,7 +144,7 @@ function TermsContent() {
       <p>{t('legal.termsP12')}</p>
 
       <h2>{t('legal.termsH13')}</h2>
-      <p>Whetzy · <a href="mailto:support@whetzy.com">support@whetzy.com</a></p>
+      <Operator textKey="operatorTerms" mail="support@whetzy.com" />
     </article>
   );
 }
@@ -162,7 +173,7 @@ function RefundContent() {
       <h2>{t('legal.refundH5')}</h2>
       <p>{t('legal.refundP5')}</p>
 
-      <p>Whetzy · <a href="mailto:support@whetzy.com">support@whetzy.com</a></p>
+      <Operator textKey="operatorTerms" mail="support@whetzy.com" />
     </article>
   );
 }
