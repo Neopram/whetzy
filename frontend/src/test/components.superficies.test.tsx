@@ -19,11 +19,13 @@ const css = (f: string) =>
   readFileSync(join(__dirname, '../components/common', f), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
 
 describe('52.2a: Surface', () => {
-  it('sin borde, con el brillo superior y un tono por cada nivel', () => {
+  // 53.1 (ADR-86 #3 sustituye a ADR-82 #4): la superficie lleva la línea neón y su
+  // halo, los dos por tokens; el tono sigue decidiendo el fondo.
+  it('línea neón, brillo superior y halo por tokens, y un tono por cada nivel', () => {
     const c = css('Surface.module.css');
-    expect(c).toMatch(/\.surface\s*{[^}]*border:\s*0;/);
-    expect(c).toMatch(/\.surface\s*{[^}]*box-shadow:\s*var\(--le-shadow-inset\);/);
-    expect(c).not.toMatch(/border:\s*\d+px\s+solid/);
+    expect(c).toMatch(/\.surface\s*{[^}]*border:\s*1px solid var\(--le-neon-line\);/);
+    expect(c).toMatch(/\.surface\s*{[^}]*box-shadow:\s*var\(--le-shadow-inset\), var\(--le-neon-glow\);/);
+    expect(c).not.toMatch(/border:\s*\d+px\s+solid\s+#/);
     for (const n of [1, 2, 3]) expect(c).toContain(`.t${n} { background: var(--le-s${n}); }`);
   });
 

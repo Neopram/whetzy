@@ -1,0 +1,52 @@
+/* 53.2 (ADR-86 #6): portada de ruta. Con arte, la imagen a sangre; sin arte, la
+   misma gramática en CSS: cuadrícula neón, halo del color del campo (--c, que pone
+   el componente con fieldColorVar) y el icono de la ruta sobre un pedestal. */
+.cover {
+  position: relative;
+  aspect-ratio: 1;
+  width: 100%;
+  overflow: hidden;
+  border-radius: var(--le-radius-card);
+  border: 1px solid var(--le-neon-line);
+  box-shadow: var(--le-shadow-inset), var(--le-neon-glow);
+  background: var(--le-art-bg);
+}
+
+.art {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.css {
+  background:
+    radial-gradient(60% 50% at 50% 62%, color-mix(in srgb, var(--c) 38%, transparent) 0%, transparent 70%),
+    repeating-linear-gradient(0deg, color-mix(in srgb, var(--le-neon) 14%, transparent) 0 1px, transparent 1px 28px),
+    repeating-linear-gradient(90deg, color-mix(in srgb, var(--le-neon) 14%, transparent) 0 1px, transparent 1px 28px),
+    var(--le-art-bg);
+}
+
+.pedestal {
+  position: absolute;
+  left: 50%;
+  bottom: 6%;
+  width: 78%;
+  height: auto;
+  translate: -50% 0;
+}
+
+.icon {
+  position: absolute;
+  left: 50%;
+  top: 40%;
+  width: 66%;
+  translate: -50% -50%;
+  display: grid;
+  place-items: center;
+}
+
+.icon img {
+  width: 100%;
+  height: auto;
+}

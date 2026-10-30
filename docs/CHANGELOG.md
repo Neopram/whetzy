@@ -19,6 +19,46 @@ Versioning: [Semantic Versioning](https://semver.org/)
   documentation, which is linked as their source; almost all of them show code whose output was checked by running
   it, and 5 are exercises you complete and run in the browser.
 
+## [Unreleased] — 2026-10-30 (iconos neón)
+
+**ES**
+
+- Los iconos de rutas, racha, ligas, misiones y logros son los nuevos neón: con volumen y brillo, en los dos
+  temas.
+- Cada ruta de certificación tiene el suyo. AWS Solutions Architect ya no comparte icono con Cloud
+  Practitioner.
+
+**EN**
+
+- Track, streak, league, mission and achievement icons are the new neon ones, with depth and glow, in both
+  themes.
+- Each certification track has its own. AWS Solutions Architect no longer shares its icon with Cloud
+  Practitioner.
+
+## [Unreleased] — 2026-10-30 (primer paso del acabado neón)
+
+**ES**
+
+- Nuevo acabado «neón» en lo que comparten todas las pantallas:
+  - la barra inferior flota, con la pestaña activa iluminada en cian;
+  - el botón principal es una píldora cian con brillo;
+  - la cabecera lleva la racha y la experiencia en píldoras con borde;
+  - las tarjetas comunes llevan una línea azul fina con un halo suave.
+- En tema claro, lo mismo en tonos más suaves.
+- Si apagas los efectos o tu sistema pide menos transparencia, los halos se apagan.
+- Cada pantalla irá tomando el acabado completo en las próximas versiones.
+
+**EN**
+
+- New "neon" finish on what every screen shares:
+  - the bottom bar floats, with the active tab lit in cyan;
+  - the main button is a glowing cyan pill;
+  - the header shows your streak and XP in outlined pills;
+  - shared cards have a thin blue line with a soft glow.
+- The light theme gets the same in softer tones.
+- If you turn effects off, or your system asks for less transparency, the glows go away.
+- Each screen will get the full finish in upcoming releases.
+
 ## [Unreleased] — 2026-10-30 (decisión de diseño; la app no cambia todavía)
 
 **ES**

@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { GameIcon, TrackIcon } from '../components/common/AppIcon';
+import { GameIcon, StateIcon, TrackIcon } from '../components/common/AppIcon';
 import { Badge } from '../components/common/Badge';
 import { BandBar } from '../components/common/BandBar';
 import { EvidenceMarks } from '../components/common/EvidenceMarks';
@@ -10,6 +10,7 @@ import { fieldColorVar } from '../lib/trackGroups';
 import { Avatar } from '../components/common/Avatar';
 import { FocusCard } from '../components/common/FocusCard';
 import { IconTile } from '../components/common/IconTile';
+import { DecorPiece, TrackCover } from '../components/common/NeonArt';
 import { Podium } from '../components/common/Podium';
 import { RingGauge } from '../components/common/RingGauge';
 import { StatTile } from '../components/common/StatTile';
@@ -130,6 +131,20 @@ export function UiKitScreen() {
       </Section>
 
       {/* 52.2b (ADR-82): icono con el color de su campo, dato y avatar. */}
+      {/* 53.2 (ADR-86 #6): portadas de ruta (arte en 3 campos, CSS en los otros 2) y piezas 3D. */}
+      <Section title="TrackCover / DecorPiece">
+        <div className={styles.row}>
+          {['track01', 'track08', 'track13', 'track04', 'track06'].map((id) => (
+            <div key={id} style={{ width: 120 }}><TrackCover trackId={id} /></div>
+          ))}
+        </div>
+        <div className={styles.row}>
+          {(['cubo', 'cristal', 'trio_cubos', 'pedestal_redondo', 'pedestal_cuadrado', 'bloque_cubos', 'escudo', 'calendario', 'halo'] as const).map((n) => (
+            <DecorPiece key={n} name={n} size={56} />
+          ))}
+        </div>
+      </Section>
+
       <Section title="IconTile / StatTile / Avatar">
         <div className={styles.row}>
           {['track01', 'track06', 'track08', 'track13', 'track04'].map((id) => (
@@ -137,6 +152,9 @@ export function UiKitScreen() {
           ))}
           <IconTile color={fieldColorVar('track01')} size="sm"><TrackIcon trackId="track01" size={20} /></IconTile>
           <IconTile size="lg"><GameIcon name="trofeo" size={32} /></IconTile>
+          {(['acierto', 'fallo', 'reloj', 'empezar', 'salir', 'entregado', 'grafico', 'bandera', 'calendario', 'escudo', 'lupa', 'etiqueta'] as const).map((n) => (
+            <StateIcon key={n} name={n} size={28} />
+          ))}
         </div>
         <div className={styles.row}>
           <StatTile value="12.037" label="preguntas" />

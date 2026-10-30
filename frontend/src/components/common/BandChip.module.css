@@ -4,12 +4,13 @@
   align-items: center;
   flex-shrink: 0;
   border-radius: 9999px;
-  border: 1px solid var(--le-border);
+  /* 53.1: la píldora con borde del color de su banda (hoja de estados neón). */
+  border: 1px solid color-mix(in srgb, currentColor 55%, transparent);
   padding: 0.125rem 0.625rem;
   font-size: var(--le-fs-sm);
   font-weight: 700;
   white-space: nowrap;
 }
 .strong { color: var(--le-success-text); background: var(--le-green-bg); }
-.developing { color: var(--le-warning-text); }
-.insufficient { color: var(--le-text-muted); }
+.developing { color: var(--le-warning-text); background: color-mix(in srgb, var(--le-warning-text) 10%, transparent); }
+.insufficient { color: var(--le-text-muted); background: color-mix(in srgb, var(--le-text-muted) 10%, transparent); }

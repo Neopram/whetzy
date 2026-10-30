@@ -22,11 +22,13 @@ const BASE = [
   'IconTile', 'StatTile', 'Avatar',
   // 52.2c: anillo de cuentas y podio.
   'RingGauge', 'Podium',
+  // 53.2 (ADR-86 #6): el arte neón que no es icono.
+  'TrackCover', 'DecorPiece',
 ];
 
 afterEach(cleanup);
 
-describe('/_ui enseña los 25 componentes base', () => {
+describe('/_ui enseña los 27 componentes base', () => {
   it('cada uno aparece en el JSX de la página', () => {
     const src = readFileSync(join(__dirname, '../pages/UiKitScreen.tsx'), 'utf8');
     for (const name of BASE) expect(src, name).toMatch(new RegExp(`<${name}\\b`));

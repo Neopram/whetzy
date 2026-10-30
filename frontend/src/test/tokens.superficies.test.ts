@@ -130,7 +130,14 @@ describe('52.1: superficies s0–s3', () => {
 })
 
 describe('52.1: la puerta del cristal', () => {
-  const SOLIDO = { '--le-glass-bg': 'var(--le-s1)', '--le-glass-filter': 'none' }
+  // 53.1 (ADR-86 #3): la misma puerta apaga los halos neón.
+  const SOLIDO = {
+    '--le-glass-bg': 'var(--le-s1)',
+    '--le-glass-filter': 'none',
+    '--le-neon-glow': 'none',
+    '--le-neon-glow-strong': 'none',
+    '--le-cta-glow': 'none',
+  }
 
   it('con el dial de efectos a 0 la barra es sólida', () => {
     expect(bloque(TOKENS, ':root[data-fx="0"]')).toEqual(SOLIDO)
@@ -140,6 +147,10 @@ describe('52.1: la puerta del cristal', () => {
     const i = TOKENS.indexOf('@media (prefers-reduced-transparency: reduce) {')
     expect(i).toBeGreaterThan(-1)
     expect(bloque(TOKENS.slice(i), '  :root')).toEqual(SOLIDO)
+    // El claro redefine los halos con más especificidad que `:root`: la puerta
+    // tiene que repetirse para él dentro de la misma media query.
+    const claro = bloque(TOKENS.slice(i), '  :root[data-theme="light"]')
+    for (const k of ['--le-neon-glow', '--le-neon-glow-strong', '--le-cta-glow']) expect(claro[k], k).toBe('none')
   })
 
   it('sin puerta, el cristal es translúcido y desenfoca', () => {

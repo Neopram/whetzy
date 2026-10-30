@@ -3339,6 +3339,75 @@ Rama `claude/youthful-allen-i8k7zb-auditoria-tracks`, desde `origin/master` (no 
     que fallan. Su primera versión no veía el audio retrasado; se corrigió.
   - Segundo render idéntico byte a byte.
 
+## 2026-10-30 — 53.1: reacabado global neón (ADR-86)
+
+- Rama `claude/dreamy-faraday-ujauvq` reiniciada desde `master` (`2f988d7`, con #371 fusionado).
+- Tokens nuevos en `design-tokens.css`, en oscuro y claro: `--le-neon`, la línea fina y la fuerte, los halos,
+  `--le-card-bg`, la píldora cian `--le-cta-top/bottom/bg/glow` y el halo del fondo `--le-bg-aura`. El dial de
+  efectos a 0 y `prefers-reduced-transparency` apagan los halos. En claro, la regla se repite con
+  `:root[data-theme="light"]`, porque `:root` pierde por especificidad; la guarda lo comprueba.
+- Componentes comunes:
+  - Card, Surface, FocusCard y StatTile llevan la línea neón y el halo.
+  - Button primary es una píldora cian; secondary y ghost llevan la línea neón.
+  - QuestionCard: la opción elegida, en cian.
+  - BandChip lleva un borde de su color; IconTile, un halo del color del campo.
+  - La barra inferior flota, de cristal, con la pestaña activa en cian; la cabecera lleva la línea y píldoras con borde.
+- Guardas:
+  - `marco.52`, `components.superficies` y `tokens.superficies` pasan de la regla de ADR-82 #4 (sin borde, sin
+    cristal abajo) a la de ADR-86 #3.
+  - `tokens.contraste` mide el texto inverso sobre la píldora en los dos temas.
+  - Guarda nueva `tokens.neon`.
+  - 10 mutaciones a propósito, todas en rojo.
+- Vitest 1885/1885 (257 ficheros), `tsc -b` y oxlint limpios.
+- Visual: en `master` 88 de 88 en verde; con el cambio, 82 rojas, y las 6 que no cambian son de Acceso. Las 88 capturas
+  se regeneraron.
+- axe (WCAG 2.2 AA) en `/_ui`: 0 violaciones en oscuro y claro, a 390 y 1280. Las e2e con backend no corren aquí,
+  porque no hay Docker, y quedan para el nivel 2.
+- Comparativas `antes | después | maqueta` en `docs/ui-snapshots/53.1/`. Las tarjetas propias de cada pantalla (Hoy,
+  Practicar, Quiz, Liga) aún no llevan la línea neón: es el trabajo de sus oleadas.
+
+## 2026-10-30 — 53.2 (iconos): los iconos neón de ChatGPT, en WebP con su procedencia
+
+- 53.1 fusionada (#372, `d449c3e`) y `check-deployed` PASS 9/9 en whetzy.com. 53.0 y 53.1 pasan a DONE.
+- `scripts/iconos/hoja_a_webp.py`:
+  - detecta las celdas de cada hoja neón;
+  - quita el fondo con «color a alfa», sin la sombra oscura que en claro hacía un halo sucio;
+  - saca WebP de 160 px con la procedencia en XMP: IA, `proveedor: openai`, hoja, SHA-256 y celda.
+- 69 iconos: 22 de juego, 35 de rutas y 12 de estado nuevos (`StateIcon`, visibles en `/_ui`). SAA-C03 sale
+  de la variante 25, porque en la hoja 2 repetía el de CLF-C02. Los 57 SVG de Canva se retiran.
+- Las hojas originales conservan el C2PA de OpenAI (`caBX`, `c2pa` y `OpenAI` en el fichero). Los
+  términos de OpenAI dan 403 desde la sesión: se consultaron por búsqueda (Output del usuario; prohibido
+  presentarlo como hecho por una persona). Queda escrito en `design/iconos/PROCEDENCIA.md`.
+- `iconosPropios`:
+  - pasa a WebP;
+  - comprueba la procedencia en XMP y que el SHA-256 coincida con la hoja del repo;
+  - comprueba que no quede ningún SVG y que cada `StateIcon` tenga su icono;
+  - 5 mutaciones en rojo. Las dos primeras no se habían aplicado por un patrón mal escrito: rehechas, en
+    rojo.
+- Pendiente en 53.2: las piezas 3D (hoja 20) y las portadas.
+
+## 2026-10-30 — 53.2 (piezas 3D y portadas): cierre del arte neón
+
+- 53.2 (iconos) fusionada: #373 (`fae7a60`). `check-deployed` PASS 9/9, y `racha.webp` y `track10.webp` se sirven
+  como `image/webp`.
+- `hoja_a_webp.py --cajas` recorta cajas fijas sin quitar el fondo, para el arte a sangre.
+- 12 piezas 3D de la hoja 20 (320 px con alfa) y 3 portadas de la lámina maestra (programación, nube y seguridad)
+  en `frontend/public/arte/`, con la misma procedencia en XMP.
+- `components/common/NeonArt.tsx`:
+  - `DecorPiece`, la pieza decorativa;
+  - `TrackCover`, la portada de ruta. Usa arte si su campo lo tiene; si no, CSS con cuadrícula, halo del campo,
+    pedestal e icono. Fondo `--le-art-bg`, navy fijo en los dos temas.
+  - Visibles en `/_ui`. Ninguna pantalla los usa todavía: entran con 53.4 (Hoy) y 53.5 (Rutas).
+- Guardas:
+  - `iconosPropios` cubre también `public/arte` y los nombres de `DecorPiece`/`COVER_ART`;
+  - `neonArt.test.tsx` es nuevo;
+  - `uiKit.completo` pasa a 27 componentes;
+  - 4 mutaciones en rojo: falta una pieza, portada sin XMP, un campo sin arte en `COVER_ART` y el kit sin
+    `TrackCover`.
+- Vitest 1899/1899 (258 ficheros); `tsc` y oxlint limpios.
+- Visual 88/88 sin regenerar: no cambia ninguna pantalla.
+- axe 0 en `/_ui`, en oscuro y claro, y 0 imágenes rotas.
+
 ## 2026-10-30 — Contenido: lote 2 de ADR-85, PCEP +38
 
 - El dueño dio el «sí» al lote 2. track09 PCEP: 33 preguntas nuevas en `practica_37_10.json`, de la documentación

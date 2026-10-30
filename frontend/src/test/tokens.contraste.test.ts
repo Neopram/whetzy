@@ -137,6 +137,11 @@ describe('rellenos que llevan texto encima', () => {
     expect(ratio(t['--le-text-inverse'], t[fondo])).toBeGreaterThanOrEqual(4.5)
   })
 
+  // 53.1: la píldora del botón principal y de la pestaña activa (degradado cian).
+  it.each(['--le-cta-top', '--le-cta-bottom'])('--le-text-inverse sobre %s (píldora neón) cumple AA', (fondo) => {
+    expect(ratio(t['--le-text-inverse'], t[fondo])).toBeGreaterThanOrEqual(4.5)
+  })
+
   it('el blanco NO sirve sobre el cian de marca: por eso ningún botón lo usa', () => {
     expect(ratio('#FFFFFF', t['--le-brand'])).toBeLessThan(4.5)
   })
@@ -165,7 +170,7 @@ describe('tema claro (Perfil → tema claro)', () => {
   })
 
   // En claro --le-text-inverse es blanco: los rellenos tienen que oscurecerse.
-  it.each(['--le-brand', '--le-brand-2', '--le-brand-dark', '--le-green', '--le-danger', '--le-purple'])('--le-text-inverse sobre %s cumple AA', (fondo) => {
+  it.each(['--le-brand', '--le-brand-2', '--le-brand-dark', '--le-green', '--le-danger', '--le-purple', '--le-cta-top', '--le-cta-bottom'])('--le-text-inverse sobre %s cumple AA', (fondo) => {
     expect(ratio(t['--le-text-inverse'], t[fondo])).toBeGreaterThanOrEqual(4.5)
   })
 
