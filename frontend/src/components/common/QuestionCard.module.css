@@ -90,7 +90,8 @@
   gap: var(--le-space-xs);
   min-height: 88px;
   padding: var(--le-space-md);
-  border: 0;
+  /* 53.1: la opción de la hoja de estados neón — línea fina; elegida, cian con halo. */
+  border: 1px solid var(--le-neon-line);
   border-radius: var(--le-radius-card);
   background: var(--le-s2);
   box-shadow: var(--le-shadow-inset);
@@ -105,7 +106,8 @@
 
 .tile[aria-checked='true'] {
   background: var(--le-brand-light);
-  box-shadow: inset 0 0 0 2px var(--le-brand);
+  border-color: var(--le-brand);
+  box-shadow: inset 0 0 0 1px var(--le-brand), var(--le-neon-glow-strong);
 }
 
 .icon {

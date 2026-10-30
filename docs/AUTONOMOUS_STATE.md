@@ -567,7 +567,7 @@ uno. Sin H.11 y H.SEED, nada de esta serie existe para un usuario.
 | ID | PRI | Tarea | Estado | Criterio de aceptación |
 |---|---|---|---|---|
 | 53.0 | **1** | Maquetas en `docs/design/neon/` con guía, ADR-86 y esta serie | DOING — #371: PNG y README en `22c1974`; ADR-86 y filas en este PR | `check_docs` PASS |
-| 53.1 | **1** | Reacabado global: tokens neón en oscuro y claro, los componentes de 52.2, barra inferior flotante con píldora y cabecera 🔥/⚡/⚙ | TODO | guardas `tokens.*` y `uiKit.completo` verdes; cristal y brillo apagados con `data-fx="0"` |
+| 53.1 | **1** | Reacabado global: tokens neón en oscuro y claro, los componentes de 52.2, barra inferior flotante con píldora y cabecera 🔥/⚡/⚙ | DOING — PR en borrador: tokens `--le-neon-*`/`--le-cta-*`, Card, Surface, FocusCard, Button, QuestionCard, BandChip, IconTile, StatTile, barras; 3 guardas de ADR-82 #4 actualizadas a ADR-86 #3 y `tokens.neon` nueva (10 mutaciones en rojo); 88 capturas visuales regeneradas; axe 0 en `/_ui`. Los campos de texto no tienen componente común: van con su pantalla (53.3) | guardas `tokens.*` y `uiKit.completo` verdes; cristal y brillo apagados con `data-fx="0"` |
 | 53.2 | **1** | Arte: hojas de iconos 1–4 a SVG/WebP, guarda `iconosPropios` ampliada a OpenAI, piezas 3D en WebP y portadas | TODO | guarda mutada en rojo; ningún logo de marca |
 | 53.3 | **1** | Primer contacto: Landing (52.7), Registro/Acceso (patrón B), Verificar correo, Restablecer | TODO | prerender ES/EN; axe 0 |
 | 53.4 | **1** | Primer día: Onboarding (patrón A), Prueba de nivel, Alta paso 2, Hoy de alumno nuevo | TODO | lámina maestra |

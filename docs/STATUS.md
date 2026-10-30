@@ -3313,3 +3313,30 @@ Rama `claude/youthful-allen-i8k7zb-auditoria-tracks`, desde `origin/master` (no 
   - `verify4.py`: 0,0 ms de desfase en las 9 tomas de voz. Probado con MP4 mutados (audio +100 ms, vídeo +300 ms),
     que fallan. Su primera versión no veía el audio retrasado; se corrigió.
   - Segundo render idéntico byte a byte.
+
+## 2026-10-30 — 53.1: reacabado global neón (ADR-86)
+
+- Rama `claude/dreamy-faraday-ujauvq` reiniciada desde `master` (`2f988d7`, con #371 fusionado).
+- Tokens nuevos en `design-tokens.css`, en oscuro y claro: `--le-neon`, la línea fina y la fuerte, los halos,
+  `--le-card-bg`, la píldora cian `--le-cta-top/bottom/bg/glow` y el halo del fondo `--le-bg-aura`. El dial de
+  efectos a 0 y `prefers-reduced-transparency` apagan los halos. En claro, la regla se repite con
+  `:root[data-theme="light"]`, porque `:root` pierde por especificidad; la guarda lo comprueba.
+- Componentes comunes:
+  - Card, Surface, FocusCard y StatTile llevan la línea neón y el halo.
+  - Button primary es una píldora cian; secondary y ghost llevan la línea neón.
+  - QuestionCard: la opción elegida, en cian.
+  - BandChip lleva un borde de su color; IconTile, un halo del color del campo.
+  - La barra inferior flota, de cristal, con la pestaña activa en cian; la cabecera lleva la línea y píldoras con borde.
+- Guardas:
+  - `marco.52`, `components.superficies` y `tokens.superficies` pasan de la regla de ADR-82 #4 (sin borde, sin
+    cristal abajo) a la de ADR-86 #3.
+  - `tokens.contraste` mide el texto inverso sobre la píldora en los dos temas.
+  - Guarda nueva `tokens.neon`.
+  - 10 mutaciones a propósito, todas en rojo.
+- Vitest 1885/1885 (257 ficheros), `tsc -b` y oxlint limpios.
+- Visual: en `master` 88 de 88 en verde; con el cambio, 82 rojas, y las 6 que no cambian son de Acceso. Las 88 capturas
+  se regeneraron.
+- axe (WCAG 2.2 AA) en `/_ui`: 0 violaciones en oscuro y claro, a 390 y 1280. Las e2e con backend no corren aquí,
+  porque no hay Docker, y quedan para el nivel 2.
+- Comparativas `antes | después | maqueta` en `docs/ui-snapshots/53.1/`. Las tarjetas propias de cada pantalla (Hoy,
+  Practicar, Quiz, Liga) aún no llevan la línea neón: es el trabajo de sus oleadas.

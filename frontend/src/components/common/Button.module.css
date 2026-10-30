@@ -66,15 +66,18 @@
    `depth - depth-pressed` y la sombra queda en 1 px. */
 
 /* ── Primary ────────────────────────────────────────────────────────────────── */
+/* 53.1 (ADR-86): la píldora cian con halo de la hoja de estados neón. El relieve
+   de ADR-72 sigue debajo, del mismo color que el pie del degradado. */
 .primary {
-  background: var(--le-brand);
+  background: var(--le-cta-bg);
   color: var(--le-text-inverse);
-  box-shadow: 0 var(--le-depth) 0 color-mix(in srgb, var(--le-brand) 55%, var(--le-shadow-mix));
+  border-radius: var(--le-radius-full);
+  box-shadow: 0 var(--le-depth) 0 color-mix(in srgb, var(--le-cta-bottom) 55%, var(--le-shadow-mix)), var(--le-cta-glow);
 }
-.primary:hover:not(:disabled) { background: var(--le-brand-dark); }
+.primary:hover:not(:disabled) { box-shadow: 0 var(--le-depth) 0 color-mix(in srgb, var(--le-cta-bottom) 55%, var(--le-shadow-mix)), var(--le-neon-glow-strong); }
 .primary:active:not(:disabled) {
   translate: 0 calc(var(--le-depth) - var(--le-depth-pressed));
-  box-shadow: 0 var(--le-depth-pressed) 0 color-mix(in srgb, var(--le-brand) 55%, var(--le-shadow-mix));
+  box-shadow: 0 var(--le-depth-pressed) 0 color-mix(in srgb, var(--le-cta-bottom) 55%, var(--le-shadow-mix));
 }
 
 /* ── Success ────────────────────────────────────────────────────────────────── */
@@ -102,23 +105,25 @@
 }
 
 /* ── Secondary («quieto»: sin color de acento de fondo, con relieve de borde) ── */
+/* 53.1: fondo de tarjeta con la línea neón, como «Cómo funciona» en la hoja de estados. */
 .secondary {
-  background: var(--le-bg-elevated);
-  color: var(--le-brand-text);
-  border: 2px solid var(--le-border);
-  box-shadow: 0 var(--le-depth) 0 var(--le-border);
+  background: var(--le-s1);
+  color: var(--le-text);
+  border: 1.5px solid var(--le-neon-line);
+  box-shadow: 0 var(--le-depth) 0 color-mix(in srgb, var(--le-neon) 30%, var(--le-s0)), var(--le-neon-glow);
 }
-.secondary:hover:not(:disabled) { border-color: var(--le-brand); }
+.secondary:hover:not(:disabled) { border-color: var(--le-neon-line-strong); }
 .secondary:active:not(:disabled) {
   translate: 0 calc(var(--le-depth) - var(--le-depth-pressed));
-  box-shadow: 0 var(--le-depth-pressed) 0 var(--le-border);
+  box-shadow: 0 var(--le-depth-pressed) 0 color-mix(in srgb, var(--le-neon) 30%, var(--le-s0));
 }
 
 /* ── Ghost ──────────────────────────────────────────────────────────────────── */
+/* 53.1: el engranaje de la cabecera y los botones de icono: círculo con línea neón. */
 .ghost {
   background: transparent;
   color: var(--le-text-secondary);
-  border: 2px solid var(--le-border);
+  border: 1.5px solid var(--le-neon-line);
 }
 .ghost:hover:not(:disabled)  { background: var(--le-border-light); color: var(--le-text); border-color: var(--le-border); }
 .ghost:active:not(:disabled) { background: var(--le-border); }
