@@ -2177,3 +2177,21 @@ lo confirmó aquí el 2026-10-28: «Sí, ahora» y un precio de 3.000 créditos.
 | 2 | **En noviembre se venden las dos cosas**: Pro (14,99 $/mes, ADR-41), con el cupo de Free encendido al abrir el cobro (`FREE_DAILY_QUOTA_ENABLED`, 30 preguntas nuevas y 5 lecciones al día), y la certificación (39,99 $ o 3.000 créditos, ADR-49/83) cuando su banco reservado esté completo (#3). | Los simulacros y los repasos quedan fuera del cupo (`content_quota.py`). Nada se cobra hasta que Paddle tenga el checkout activo (H.29). |
 | 3 | **La certificación espera a las 821 reservadas**; ADR-54 no cambia. Las añade el dueño de inmediato. | `catalog_coverage.py` (2026-10-29): CLF-C02 96/130 reservadas y 348/300 de práctica; AIF-C01 116/130 y 225/300. El examen certificador se abre con `MOCK_EXAM_RESERVED_POOL_ENABLED` (global, `certification.py:78`). |
 | 4 | **El contenido nuevo hecho por las sesiones va el último**: la espera sigue (ADR-62 propuesto). | — |
+
+## ADR-86 — Serie 53: Whetzy idéntico a las maquetas neón; la ejecuta `dreamy-faraday` (DUEÑO, 2026-10-30; sustituye ADR-82 #3 y #4 en lo visual)
+
+**Origen.** El dueño aprobó con ChatGPT un acabado «neón» (navy `#0A0E1A`, azul eléctrico, cristal, brillos,
+iconos y piezas 3D) y lo quiere idéntico en toda la app, como máxima prioridad y sin conflictos con la serie 52.
+Subió los 25 PNG a `master` (`75b8ba8`); esta sesión los ordenó en `docs/design/neon/` (#371). Pidió que la otra
+sesión autorizara el trabajo. Esa sesión no dijo ni sí ni no: estaba ocupada con el CI de #367. Al preguntarle
+cómo seguir, el dueño eligió «Autorizo yo» (2026-10-30).
+
+| # | Decisión | Hechos |
+|---|---|---|
+| 1 | **La serie 53 la ejecuta la sesión `dreamy-faraday`.** `youthful-allen` deja la UI de pantallas, hace el §7 adversario de cada PR de la serie y sigue con contenido y con 52.2 y 52.6. **Sustituye ADR-82 #3** («la serie la ejecuta esta sesión; la otra queda en solo lectura») para lo visual. | Autorización del dueño en el chat de `dreamy-faraday`, 2026-10-30 |
+| 2 | **52.4, 52.5 y 52.7 pasan a la serie 53.** Quedan en TODO con un puntero a su fila nueva y se cierran cuando se fusione esa fila. **52.6 se queda en la serie 52**: no es acabado visual, sino datos (Wilson, rango calibrado) y una enmienda de ADR-60 que firma el dueño. **52.2 también se queda**: falta `Illustration`, un componente nuevo, y N1 solo cambia el estilo de los que ya existen. | `ledger.py series 52` |
+| 3 | **Brillo y cristal.** Las maquetas neón los ponen en casi todas las tarjetas. **Sustituye ADR-82 #4** (cristal solo en la barra superior, brillo solo en la pieza de foco): ahora mandan las maquetas. Sigue valiendo el dial de efectos (ADR-82 #7): `data-fx="0"` y `prefers-reduced-transparency: reduce` apagan cristal y brillos. El relieve de ADR-72 se mantiene donde la maqueta lo muestra. | `lib/fxLevel.ts`, `global.css` |
+| 4 | **Lo que no se copia, aunque salga en una maqueta.** El comportamiento y los textos son los de la app: ADR-60 (sin porcentajes del modelo), datos reales del examen (CLF-C02: 65 preguntas y 90 minutos, sus 4 dominios), `publicCopy.honesty`, contraste AA (axe en e2e), sin logos de marca, cabecera con 🔥, ⚡ y ⚙ (sin campana) y el icono y el logo oficiales sin tocar (decisión del dueño). | `docs/design/neon/README.md` |
+| 5 | **Tema oscuro y claro**, los dos (dueño, 2026-10-30). Las maquetas solo existen en oscuro; la versión clara se deriva en código del mismo sistema y se enseña al dueño en capturas antes de pedir la fusión. | — |
+| 6 | **Arte de ChatGPT.** Iconos y piezas salen de las hojas aprobadas. La guarda `iconosPropios` exige hoy una procedencia de Canva; la oleada de arte (53.2) la amplía a OpenAI tras leer sus términos, en un PR pequeño y propio. | `frontend/src/test/iconosPropios.test.tsx` |
+| 7 | **Orden por el recorrido del alumno**, un PR por oleada con preview de Cloudflare Pages y capturas antes, después y maqueta a 390 px: 53.0 maquetas y ADR → 53.1 reacabado global → 53.2 arte → 53.3–53.12 pantallas. 53.0–53.2 van en serie; las de pantallas, en paralelo y con ficheros disjuntos. | Plan de la sesión, aprobado por el dueño el 2026-10-30 |

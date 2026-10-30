@@ -5,6 +5,18 @@ Versioning: [Semantic Versioning](https://semver.org/)
 
 ---
 
+## [Unreleased] — 2026-10-30 (decisión de diseño; la app no cambia todavía)
+
+**ES**
+
+- Todavía no cambia nada en la app. Queda decidido y ordenado el nuevo acabado visual («neón»), que llegará pantalla
+  por pantalla en próximas versiones.
+
+**EN**
+
+- Nothing changes in the app yet. The new visual finish ("neon") is decided and planned, and it will arrive screen
+  by screen in upcoming releases.
+
 ## [Unreleased] — 2026-10-29 (quién presta Whetzy, en los textos legales)
 
 **ES**
