@@ -1,5 +1,5 @@
 ﻿import { Capacitor } from '@capacitor/core';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Trans, useTranslation } from 'react-i18next';
 import { ApiError, auth, type OAuthProvider, type RegisterPayload } from '../services/api';
 import { ForgotPasswordPage } from './ForgotPasswordPage';
@@ -138,6 +138,14 @@ export function AuthScreen({ onAuthed }: Props) {
   // Solo se pintan los proveedores que el servidor tiene configurados. Antes
   // salían los dos siempre y en producción respondían 503 al pulsarlos.
   const [providers, setProviders] = useState<OAuthProvider[]>([]);
+  // 53.3 (ADR-82 #2, patrón B): con proveedores, la primera vista son solo los
+  // botones de método (el correo es uno más) y el formulario vive en su propia
+  // vista. Sin proveedores (app nativa, CI, /providers caído) no hay nada que
+  // elegir y el formulario sale directo, como siempre.
+  const [vista, setVista] = useState<'metodos' | 'correo'>('metodos');
+  // Mientras /providers carga, el formulario está a la vista. Si la persona ya
+  // ha entrado en él, no se lo quitamos de debajo cuando lleguen los botones.
+  const enFormulario = useRef(false);
   useEffect(() => {
     // ADR-77: la app nativa entra solo con email. Google bloquea su login en un
     // WebView y, sin login de terceros, Apple no exige Sign in with Apple (4.8).
@@ -145,7 +153,11 @@ export function AuthScreen({ onAuthed }: Props) {
     let vivo = true;
     auth
       .oauthProviders()
-      .then((r) => { if (vivo) setProviders(r.providers); })
+      .then((r) => {
+        if (!vivo) return;
+        setProviders(r.providers);
+        if (enFormulario.current) setVista('correo');
+      })
       .catch(() => { /* sin respuesta, sin botones */ });
     return () => { vivo = false; };
   }, []);
@@ -238,6 +250,9 @@ export function AuthScreen({ onAuthed }: Props) {
       </div>
     );
   }
+  const conMetodos = providers.length > 0;
+  const verCorreo = !conMetodos || vista === 'correo';
+
   return (
     <div className={styles.screen}>
       <div className={styles.brand}>
@@ -268,9 +283,10 @@ export function AuthScreen({ onAuthed }: Props) {
         </button>
       </div>
 
-      {/* Ola 2 (2026-10-21): Apple y Google van antes del formulario, que es
-          el camino corto; con sus colores de marca, no con los de la app. */}
-      {providers.length > 0 && (<>
+      {/* Ola 2 (2026-10-21): Apple y Google, con sus colores de marca. 53.3
+          (patrón B): son la primera vista, con el correo como un botón más de la
+          misma forma; las pestañas de arriba no reinician la vista. */}
+      {conMetodos && vista === 'metodos' && (<>
 
       <div className={styles.socialButtons}>
         {/* 19.2 (ADR-13): Sign in with Apple, primero, como piden las guías de
@@ -291,21 +307,6 @@ export function AuthScreen({ onAuthed }: Props) {
         </button>
         )}
 
-        {providers.includes('github') && (
-        <button
-          type="button"
-          className={styles.socialBtn}
-          onClick={() => auth.startOAuth('github', language)}
-          disabled={loading}
-          aria-label={t('auth.continueWithGitHub')}
-        >
-          <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
-            <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z" />
-          </svg>
-          {t('auth.continueWithGitHub')}
-        </button>
-        )}
-
         {providers.includes('google') && (
         <button
           type="button"
@@ -323,15 +324,45 @@ export function AuthScreen({ onAuthed }: Props) {
           {t('auth.continueWithGoogle')}
         </button>
         )}
+        {providers.includes('github') && (
+        <button
+          type="button"
+          className={styles.socialBtn}
+          onClick={() => auth.startOAuth('github', language)}
+          disabled={loading}
+          aria-label={t('auth.continueWithGitHub')}
+        >
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
+            <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z" />
+          </svg>
+          {t('auth.continueWithGitHub')}
+        </button>
+        )}
+
+        <button
+          type="button"
+          className={`${styles.socialBtn} ${styles.socialEmail}`}
+          onClick={() => { setVista('correo'); setError(null); }}
+          disabled={loading}
+        >
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <rect x="3" y="5" width="18" height="14" rx="2.5" />
+            <path d="m4 7 8 6 8-6" />
+          </svg>
+          {t('auth.continueWithEmail')}
+        </button>
       </div>
-      <div className={styles.orDivider}>
-        <span className={styles.orLine} />
-        <span className={styles.orText}>{t('auth.orWithEmail')}</span>
-        <span className={styles.orLine} />
-      </div>
+      {/* El error de un OAuth que vuelve (?oauth_error) se ve aquí: el formulario no está. */}
+      {error && <FormError className={styles.error} message={error}>⚠️ {error}</FormError>}
       </>)}
 
-      <form className={styles.form} onSubmit={handleSubmit}>
+      {verCorreo && (
+      <form className={styles.form} onSubmit={handleSubmit} onFocusCapture={() => { enFormulario.current = true; }}>
+        {conMetodos && (
+          <Button type="button" variant="text" className={styles.otherOptions} onClick={() => { setVista('metodos'); setError(null); }}>
+            ← {t('auth.otherOptions')}
+          </Button>
+        )}
         {mode === 'register' && (
           <>
             <label className={styles.field}>
@@ -426,6 +457,7 @@ export function AuthScreen({ onAuthed }: Props) {
           {loading ? t('auth.loading') : mode === 'register' ? t('auth.registerCta') : t('auth.loginCta')}
         </Button>
       </form>
+      )}
 
 
       <p className={styles.legal}>

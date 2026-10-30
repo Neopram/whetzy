@@ -6,12 +6,28 @@ import { CATALOG_QUESTIONS, CATALOG_TRACKS } from '../lib/catalog';
 import { TUTOR_DAILY_LIMIT_PRO } from '../lib/plans';
 import { checkoutHref } from '../lib/paddle';
 import { BrandMark } from '../components/common/BrandMark';
+import { StateIcon } from '../components/common/AppIcon';
 import { LangFlag } from '../components/common/LangFlag';
 import { landingJsonLd, serializeJsonLd } from '../lib/structuredData';
 import { HeroQuizDemo } from '../components/landing/HeroQuizDemo';
 import { ReadinessExample } from '../components/landing/ReadinessExample';
 import { CertStrip } from '../components/landing/CertStrip';
 import { NewsletterForm } from '../components/landing/NewsletterForm';
+
+/**
+ * 53.3 (ADR-86): el titular de la maqueta neón resalta en cian parte de la frase.
+ * El texto es el de la app (ADR-86 #4), así que se resalta lo que hay: la segunda
+ * frase, desde el primer «. ». Sin punto, va entero y sin resaltar.
+ */
+export function HeroTitle({ text, accentClass }: { text: string; accentClass: string }) {
+  const corte = text.indexOf('. ');
+  if (corte < 0) return <>{text}</>;
+  return (
+    <>
+      {text.slice(0, corte + 1)} <span className={accentClass}>{text.slice(corte + 2)}</span>
+    </>
+  );
+}
 
 /* La landing (30.1, 2026-09-24) solo afirma lo que el producto hace hoy:
    cifras de lib/catalog.ts (vigiladas por scripts/check_docs.py), maquetas de
@@ -213,7 +229,7 @@ export default function LandingScreen() {
             {/* data-lcp: marcador estable para el prerender y sus guardas; la clase
                 de CSS module lleva hash y no sirve de aguja. */}
             <h1 className={styles.heroHeading} data-lcp="hero">
-              {t('landing.heroTitle')}
+              <HeroTitle text={t('landing.heroTitle')} accentClass={styles.heroAccent} />
             </h1>
 
             <p className={styles.heroDescription}>{t('landing.heroBody')}</p>
@@ -222,7 +238,10 @@ export default function LandingScreen() {
                 onboarding: el botón no promete hacerla sin registrarse. */}
             <div className={styles.heroActions}>
               <a className={`${btn.btn} ${btn.primary} ${btn.lg}`} href={ctaHref}>{hasSession ? t('landing.nav.dashboard') : t('landing.heroCta')}</a>
-              <a href="#how" className={`${btn.btn} ${btn.ghost} ${btn.lg}`}>{t('landing.heroSecondary')}</a>
+              <a href="#how" className={`${btn.btn} ${btn.ghost} ${btn.lg}`}>
+                <StateIcon name="empezar" size={30} />
+                {t('landing.heroSecondary')}
+              </a>
             </div>
             {!hasSession && <p className={styles.heroNote}>{t('landing.heroNote')}</p>}
 

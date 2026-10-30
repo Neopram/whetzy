@@ -9,7 +9,21 @@
   padding: var(--le-space-lg) var(--le-space-md) var(--le-space-2xl);
 }
 
-.head { display: grid; gap: var(--le-space-2xs); }
+.head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: var(--le-space-sm);
+  row-gap: var(--le-space-2xs);
+}
+
+.head > * { grid-column: 1; }
+
+/* 53.4: la pieza 3D de la lámina maestra a la derecha del saludo y el título. */
+.head > .decor {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  align-self: center;
+}
 
 .eyebrow {
   color: var(--le-brand-text);
@@ -69,6 +83,9 @@
 }
 
 .nextLabel {
+  display: flex;
+  align-items: center;
+  gap: var(--le-space-xs);
   color: var(--le-text-muted);
   font-size: var(--le-fs-xs);
   font-weight: var(--le-fw-bold);

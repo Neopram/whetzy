@@ -76,7 +76,7 @@ export async function openTrackProjects(page: Page, trackId = 'track01') {
  *
  * It waits for the onboarding screen's own `data-testid="onboarding"` (the
  * redesigned onboarding of 24.3 has no CSS-module headline to key on; the old
- * `[class*="headline_"]` wait is what turned 27 e2e tests red).
+ * wait on the module's `headline` class is what turned 27 e2e tests red).
  *
  * 43.3 (D2): once the flag is set here, the app also saves it on the server
  * (`onboarding_completed_at`), so the same account logging in from another

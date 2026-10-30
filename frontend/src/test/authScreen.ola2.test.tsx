@@ -1,7 +1,8 @@
 /**
  * /auth, ola 2 (2026-10-21):
- * - Apple y Google van antes del formulario (el camino corto primero) y el
- *   separador dice qué viene después: «o con tu correo»;
+ * - Apple y Google van primero (el camino corto). Desde 53.3 (ADR-82 #2,
+ *   patrón B) el correo es un botón más y el formulario vive en su vista:
+ *   authScreen.patronB.test.tsx;
  * - cada botón lleva su variante de marca (colores de sus guías, como tokens);
  * - «Términos» y «Política de privacidad» son enlaces de verdad;
  * - en español se tutea también en «¿Olvidaste tu contraseña?».
@@ -30,12 +31,12 @@ beforeEach(async () => {
 afterEach(cleanup);
 
 describe('/auth (ola 2)', () => {
-  it('Apple y Google antes del primer campo del formulario', async () => {
+  it('Apple y Google antes que el correo, que es un botón más (patrón B)', async () => {
     render(<AuthScreen onAuthed={vi.fn()} />);
     const google = await screen.findByRole('button', { name: 'Continuar con Google' });
-    const firstField = screen.getByLabelText('Correo electrónico');
-    expect(google.compareDocumentPosition(firstField) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
-    expect(screen.getByText('o con tu correo')).toBeInTheDocument();
+    const correo = screen.getByRole('button', { name: 'Continuar con correo' });
+    expect(google.compareDocumentPosition(correo) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(screen.queryByText('o con tu correo')).toBeNull();
   });
 
   it('cada botón con su variante de marca', async () => {
@@ -69,6 +70,8 @@ describe('/auth (ola 2)', () => {
   it('tutea: «¿Olvidaste tu contraseña?»', async () => {
     window.history.replaceState(null, '', '/login');
     render(<AuthScreen onAuthed={vi.fn()} />);
+    // Con proveedores, el formulario (y su enlace) está en la vista del correo.
+    (await screen.findByRole('button', { name: 'Continuar con correo' })).click();
     expect(await screen.findByRole('button', { name: '¿Olvidaste tu contraseña?' })).toBeInTheDocument();
     expect(screen.queryByText('¿Olvidó su contraseña?')).toBeNull();
   });

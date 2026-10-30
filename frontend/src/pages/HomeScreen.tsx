@@ -15,7 +15,8 @@ import { todayAction } from '../lib/todayAction';
 import { biggestLever } from '../lib/readinessLever';
 import { nextLessonSkillId } from '../lib/nextStep';
 import { EvidenceMarks } from '../components/common/EvidenceMarks';
-import { GameIcon } from '../components/common/AppIcon';
+import { GameIcon, StateIcon } from '../components/common/AppIcon';
+import { DecorPiece } from '../components/common/NeonArt';
 import { CountUp } from '../components/quiz/CountUp';
 import { emit as emitFx } from '../lib/feedbackFx';
 import styles from './HomeScreen.module.css';
@@ -269,6 +270,8 @@ export function HomeScreen() {
   return (
     <motion.div className={styles.screen} variants={listVariants} initial="initial" animate="animate">
       <motion.header className={styles.head} variants={listItemVariants}>
+        {/* 53.4 (ADR-86 #6): la pieza 3D de la lámina maestra junto al título. Decorativa. */}
+        <DecorPiece name="bloque_cubos" size={88} className={styles.decor} />
         <p className={styles.eyebrow}>{t(greetingKey())}, {user.displayName.split(' ')[0]}</p>
         <h1 className={styles.title}>{t('home.heroTitle')}</h1>
         <p className={styles.activeTrack} data-testid="home-active-track">
@@ -298,7 +301,7 @@ export function HomeScreen() {
           </div>
         )}
         <div className={decided ? styles.todayBody : styles.todayPending} aria-hidden={!decided || undefined}>
-          <p className={styles.nextLabel}>{t('home.today')}</p>
+          <p className={styles.nextLabel}><StateIcon name="calendario" size={20} />{t('home.today')}</p>
           <p className={styles.nextName} data-testid="home-next">{today.title}</p>
           <p className={styles.nextHint}>{blockedByCurriculum ? t('home.curriculumError') : today.why}</p>
           {action.kind === 'review' && (

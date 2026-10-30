@@ -66,6 +66,30 @@
   text-wrap: balance;
 }
 
+.desc {
+  margin: 0;
+  font-size: var(--le-fs-base);
+  line-height: var(--le-lh-relaxed);
+  color: var(--le-text-secondary);
+  max-width: 60ch;
+}
+
+/* 53.4: baldosas por grupo (las rutas, por campo). */
+.group {
+  display: grid;
+  gap: var(--le-space-xs);
+}
+
+.groupTitle {
+  margin: 0;
+  font-family: var(--le-font-mono);
+  font-size: var(--le-fs-xs);
+  font-weight: var(--le-fw-bold);
+  letter-spacing: var(--le-ls-wide);
+  text-transform: uppercase;
+  color: var(--le-brand-text);
+}
+
 .tiles {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -102,9 +126,16 @@
   transition: transform var(--le-transition-fast);
 }
 
+.tile:hover { border-color: var(--le-neon-line-strong); }
+
 .tile:active { transform: scale(0.98); }
 
-.tile[aria-checked='true'] {
+.tile:focus-visible {
+  outline: 2px solid var(--le-brand);
+  outline-offset: 2px;
+}
+
+.tile[aria-pressed='true'] {
   background: var(--le-brand-light);
   border-color: var(--le-brand);
   box-shadow: inset 0 0 0 1px var(--le-brand), var(--le-neon-glow-strong);
@@ -123,7 +154,7 @@
   overflow-wrap: anywhere;
 }
 
-.tile[aria-checked='true'] .label { color: var(--le-brand-on-tint); }
+.tile[aria-pressed='true'] .label { color: var(--le-brand-on-tint); }
 
 .sub {
   display: block;
@@ -147,6 +178,18 @@
   font-variant-numeric: tabular-nums;
 }
 
+.foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--le-space-sm);
+  flex-wrap: wrap;
+}
+
+.back {
+  min-height: 44px;
+}
+
 .hint {
   margin: 0;
   font-size: var(--le-fs-sm);
@@ -156,4 +199,9 @@
 /* En táctil no hay teclado: ni las teclas ni la pista. */
 @media (pointer: coarse) {
   .key, .hint { display: none; }
+}
+
+/* 53.4: con efectos 0 («apaga el movimiento») la baldosa encoge sin animarse. */
+:global(:root[data-fx="0"]) .tile {
+  transition: none;
 }
