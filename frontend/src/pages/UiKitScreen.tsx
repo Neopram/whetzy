@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { GameIcon, TrackIcon } from '../components/common/AppIcon';
+import { GameIcon, StateIcon, TrackIcon } from '../components/common/AppIcon';
 import { Badge } from '../components/common/Badge';
 import { BandBar } from '../components/common/BandBar';
 import { EvidenceMarks } from '../components/common/EvidenceMarks';
@@ -137,6 +137,9 @@ export function UiKitScreen() {
           ))}
           <IconTile color={fieldColorVar('track01')} size="sm"><TrackIcon trackId="track01" size={20} /></IconTile>
           <IconTile size="lg"><GameIcon name="trofeo" size={32} /></IconTile>
+          {(['acierto', 'fallo', 'reloj', 'empezar', 'salir', 'entregado', 'grafico', 'bandera', 'calendario', 'escudo', 'lupa', 'etiqueta'] as const).map((n) => (
+            <StateIcon key={n} name={n} size={28} />
+          ))}
         </div>
         <div className={styles.row}>
           <StatTile value="12.037" label="preguntas" />
