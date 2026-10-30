@@ -3382,3 +3382,27 @@ Rama `claude/youthful-allen-i8k7zb-auditoria-tracks`, desde `origin/master` (no 
 - Vitest 1899/1899 (258 ficheros); `tsc` y oxlint limpios.
 - Visual 88/88 sin regenerar: no cambia ninguna pantalla.
 - axe 0 en `/_ui`, en oscuro y claro, y 0 imágenes rotas.
+
+## 2026-10-30 — 53.3 (primera parte): primer contacto en neón
+
+- 53.2 fusionada entera (#373, #374) con check-deployed PASS: pasa a DONE.
+- Landing:
+  - cabecera con la línea neón y la palabra «Whetzy» desde 380 px. La «Empieza gratis» de la maqueta en la
+    cabecera no se copia (ADR-80 §E: una por pantalla);
+  - cápsula de cifras en una línea;
+  - segunda frase del titular en cian (`HeroTitle`, sin tocar el texto);
+  - «Cómo funciona» con el icono de empezar;
+  - demo con línea cian y halo;
+  - selector de idioma neón.
+- Acceso, y por la hoja compartida Olvidé, Restablecer y Verificar:
+  - campos con la línea neón;
+  - foco cian con halo;
+  - error rojo con `aria-invalid`. Ningún campo lo pone aún: el error sigue siendo el aviso general;
+  - pestañas en píldora cian, conservando su canto (47.7);
+  - idioma y baldosa del logo con línea y halo.
+- Guarda nueva `neon.entrada.test.tsx` (9 tests; 4 mutaciones en rojo).
+- Vitest 1908/1908; `tsc` y oxlint limpios.
+- Visual: 16 en rojo, que son justo landing y Acceso en sus 16 combinaciones; las otras 72 en verde. Regeneradas.
+- Comparativa en `docs/ui-snapshots/53.3/`.
+- Pendiente de 53.3: el patrón B (ADR-82 #2, acceso con cuatro botones iguales y el correo en una subvista). Va
+  en un PR aparte porque cambia el flujo de acceso, no solo su aspecto.
