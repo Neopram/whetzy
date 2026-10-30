@@ -212,24 +212,18 @@
 }
 
 /* ===== Social login ===== */
-.orDivider {
-  display: flex;
-  align-items: center;
-  gap: var(--le-space-sm);
-  width: 100%;
-  margin-top: var(--le-space-sm);
+/* 53.3 (patrón B): «Continuar con correo», con la forma de los de marca y en
+   los colores de la app: tono 2 con la línea neón. */
+.socialEmail {
+  background: var(--le-s2);
+  border-color: var(--le-neon-line);
+  color: var(--le-text);
+  box-shadow: var(--le-neon-glow);
 }
 
-.orLine {
-  flex: 1;
-  height: 1px;
-  background: var(--le-border);
-}
-
-.orText {
-  font-size: var(--le-fs-xs);
-  color: var(--le-text-secondary);
-  white-space: nowrap;
+/* «← Otras opciones»: vuelve a la vista de métodos sin perder lo escrito. */
+.otherOptions {
+  align-self: flex-start;
 }
 
 .socialButtons {

@@ -15,6 +15,7 @@ Versioning: [Semantic Versioning](https://semver.org/)
   - el titular resalta su segunda frase;
   - la demo de la pregunta brilla.
 - En crear cuenta e iniciar sesión, los campos se iluminan al escribir.
+- Entrar es más rápido: primero eliges cómo (Apple, Google o tu correo) y, si eliges el correo, ves solo sus campos.
 
 **EN**
 
@@ -24,6 +25,7 @@ Versioning: [Semantic Versioning](https://semver.org/)
   - the headline highlights its second sentence;
   - the question demo glows.
 - On sign-up and sign-in, the fields light up as you type.
+- Signing in is quicker: first pick how (Apple, Google or your email) and, if you pick email, you only see its fields.
 
 ## [Unreleased] — 2026-10-30 (iconos neón)
 

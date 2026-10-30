@@ -3406,3 +3406,24 @@ Rama `claude/youthful-allen-i8k7zb-auditoria-tracks`, desde `origin/master` (no 
 - Comparativa en `docs/ui-snapshots/53.3/`.
 - Pendiente de 53.3: el patrón B (ADR-82 #2, acceso con cuatro botones iguales y el correo en una subvista). Va
   en un PR aparte porque cambia el flujo de acceso, no solo su aspecto.
+
+## 2026-10-30 — 53.3 (segunda parte): patrón B en Acceso
+
+- ADR-82 #2, prototipo `QFzXehavZ31DMTjBP6t2Sg`.
+- Con proveedores, la primera vista son solo botones de la misma forma: Apple (ADR-13, primero), Google, GitHub y
+  «Continuar con correo».
+- El correo abre su vista con «← Otras opciones», que vuelve sin perder lo escrito. Las pestañas no reinician la vista.
+  El error de un OAuth que vuelve (`?oauth_error`) se ve en la vista de métodos.
+- **Sin proveedores, el formulario sale directo, como siempre.** Es el caso de la app nativa (ADR-77), de
+  `/providers` caído y de CI y las e2e: `/providers` solo lista GitHub, Google y Apple con `client_id`
+  (`oauth.py:91`), y `registerUser` (44 ficheros) rellena el formulario.
+- Si la persona entró en el formulario mientras cargaban los proveedores, se queda en él: no se le quita de debajo.
+- i18n: `auth.continueWithEmail` y `auth.otherOptions`; sale `auth.orWithEmail`. Paridad ES/EN PASS.
+- Tests:
+  - `authScreen.ola2` cambia su regla («o con tu correo» → el correo es un botón más);
+  - `authScreen.patronB.test.tsx` es nuevo (7 tests; 5 mutaciones en rojo);
+  - `e2e-prod/ttfq.spec.ts` pulsa «Continuar con correo» cuando hay proveedores.
+- Vitest 1915/1915; `tsc` y oxlint limpios.
+- Visual 88/88 sin regenerar: simula `providers: []`, que es justo el caso del formulario directo.
+- axe 0 en las vistas de métodos y de correo, en oscuro y claro, con proveedores simulados.
+- Las e2e con backend no corren aquí (no hay Docker).
