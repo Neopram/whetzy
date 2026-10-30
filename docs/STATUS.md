@@ -3338,3 +3338,19 @@ Rama `claude/youthful-allen-i8k7zb-auditoria-tracks`, desde `origin/master` (no 
   - `verify4.py`: 0,0 ms de desfase en las 9 tomas de voz. Probado con MP4 mutados (audio +100 ms, vídeo +300 ms),
     que fallan. Su primera versión no veía el audio retrasado; se corrigió.
   - Segundo render idéntico byte a byte.
+
+## 2026-10-30 — Contenido: lote 2 de ADR-85, PCEP +38
+
+- El dueño dio el «sí» al lote 2. track09 PCEP: 33 preguntas nuevas en `practica_37_10.json`, de la documentación
+  de Python 3.15 (PSF, variante `reusar`: cada pregunta trae una cita literal de su fragmento, comprobada a máquina).
+- Método con lo aprendido en el lote 1: el escritor ve la práctica y las reservadas de su skill y 25 vecinas de otros
+  tracks; un juez de gemelas antes del revisor; la correcta nunca la más larga; los absolutos que hacen falso un
+  distractor se quedan. Lo nuevo: el código de 53 de las 59 preguntas escritas se ejecutó y su salida coincidió con
+  la opción correcta.
+- Aun así, un juez de gemelas contra TODO el banco (8 vecinas TF-IDF por pregunta) quitó 21 de las 45 primeras y
+  5 de las 14 repuestas: el track01 (Python básico) ya cubre casi todos los hechos de PCEP. 59 de opción múltiple
+  escritas → 33 integradas. Las 33 bajaban la práctica ejecutable de PCEP a 13,9 %, por debajo de su suelo de 15 %
+  (`check_question_bank`, que solo sube): se escribieron 7 ejecutables `fill_blank_exec` (escritor, revisor y
+  corrector Sonnet, cada relleno ejecutado), y el juez de gemelas quitó 2. Ejecutable 47/307 = 15,3 %.
+  Práctica 267 → 305; banco 12.123 → 12.161.
+- Coste: 12,8 M de tokens de subagente, ≈ 338 k por pregunta integrada (PLAN_CONTENIDO §7).

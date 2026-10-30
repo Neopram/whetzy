@@ -79,7 +79,7 @@ in the Railway dashboard.
    unknown skill_id — check the deploy log for the traceback.
 
 **Note on question count:** the bank grows over time. Verify the loaded count
-matches `check_question_bank.py` output (currently 12037), not a hardcoded
+matches `check_question_bank.py` output (currently 12161), not a hardcoded
 number. Any non-zero `skipped` count means a question references a skill_id
 that does not exist in `curriculum/tracks.json`.
 

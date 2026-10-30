@@ -1,0 +1,893 @@
+[
+  {
+    "id": "q090101mc012",
+    "skill_id": "sk090101",
+    "type": "multiple_choice",
+    "difficulty_tier": "easy",
+    "question_es": "¿Qué imprime este código?\n\n```python\nprint(9 // 4, 9 % 4)\n```",
+    "question_en": "What does this code print?\n\n```python\nprint(9 // 4, 9 % 4)\n```",
+    "options_es": [
+      "2 1",
+      "2.25 1",
+      "2.0 1.0",
+      "2.25 0.25"
+    ],
+    "options_en": [
+      "2 1",
+      "2.25 1",
+      "2.0 1.0",
+      "2.25 0.25"
+    ],
+    "correct_index": 0,
+    "correct_answer_es": null,
+    "correct_answer_en": null,
+    "explanation_es": "El operador // hace la división entera: descarta la parte fraccionaria y 9 // 4 da el entero 2. El operador % devuelve el resto de la división, que es 1 (porque 2 * 4 + 1 = 9). Por eso se imprime 2 1. «2.25 1» confunde // con la división normal /, que sí daría 2.25. «2.0 1.0» supone resultados float, pero // entre enteros devuelve un entero. «2.25 0.25» confunde ambos operadores: % no devuelve una fracción sino el resto entero.",
+    "explanation_en": "The // operator performs floor division: it discards the fractional part, so 9 // 4 gives the integer 2. The % operator returns the remainder of the division, which is 1 (because 2 * 4 + 1 = 9). So the output is 2 1. \"2.25 1\" mixes up // with regular division /, which would give 2.25. \"2.0 1.0\" assumes float results, but // on two integers returns an integer. \"2.25 0.25\" confuses both operators: % does not return a fraction but the integer remainder.",
+    "source": "Python Docs — Numbers (https://docs.python.org/3/tutorial/introduction.html#numbers)",
+    "expected_time_ms": 20000
+  },
+  {
+    "id": "q090101mc013",
+    "skill_id": "sk090101",
+    "type": "multiple_choice",
+    "difficulty_tier": "medium",
+    "question_es": "¿Qué imprime este código?\n\n```python\nword = 'Python'\nprint(word[4:42])\n```",
+    "question_en": "What does this code print?\n\n```python\nword = 'Python'\nprint(word[4:42])\n```",
+    "options_es": [
+      "n",
+      "on",
+      "error: IndexError",
+      "una línea vacía"
+    ],
+    "options_en": [
+      "n",
+      "on",
+      "error: IndexError",
+      "an empty line"
+    ],
+    "correct_index": 1,
+    "correct_answer_es": null,
+    "correct_answer_en": null,
+    "explanation_es": "Al usar rebanadas (slicing), los índices fuera de rango se manejan sin error: el límite 42 se recorta al tamaño de la cadena, así que se obtienen los caracteres desde la posición 4 hasta el final, es decir, 'on'. «n» sería el resultado de word[5:], no de empezar en la posición 4. «error: IndexError» ocurriría con un índice simple como word[42], pero no con una rebanada. «una línea vacía» se obtendría, por ejemplo, si el inicio estuviera fuera de rango, como en word[42:], y aquí el inicio 4 sí es válido.",
+    "explanation_en": "When slicing, out-of-range indexes are handled without an error: the bound 42 is clipped to the size of the string, so the result is the characters from position 4 to the end, that is, 'on'. \"n\" would be the result of word[5:], not of starting at position 4. \"error: IndexError\" would happen with a plain index such as word[42], but not with a slice. \"an empty line\" would appear, for example, if the start were out of range, as in word[42:], and here the start 4 is valid.",
+    "source": "Python Docs — Text (https://docs.python.org/3/tutorial/introduction.html#text)",
+    "expected_time_ms": 25000
+  },
+  {
+    "id": "q090103mc013",
+    "skill_id": "sk090103",
+    "type": "multiple_choice",
+    "difficulty_tier": "hard",
+    "question_es": "¿Qué imprime este código?\n\n```python\nprint('banana'.lstrip('ab'))\n```",
+    "question_en": "What does this code print?\n\n```python\nprint('banana'.lstrip('ab'))\n```",
+    "options_es": [
+      "anana",
+      "banana",
+      "nan",
+      "nana"
+    ],
+    "options_en": [
+      "anana",
+      "banana",
+      "nan",
+      "nana"
+    ],
+    "correct_index": 3,
+    "correct_answer_es": null,
+    "correct_answer_en": null,
+    "explanation_es": "El argumento de lstrip no es un prefijo, sino un conjunto de caracteres: se quitan por la izquierda todos los que estén en 'ab' hasta llegar a uno que no lo esté. Se eliminan la 'b' y la 'a' iniciales y el proceso se detiene en la 'n', así que queda 'nana'. 'anana' supone que solo se quita la 'b', pero la 'a' siguiente también pertenece al conjunto. 'banana' supone que 'ab' debe aparecer completo como prefijo, y eso no es lo que hace lstrip. 'nan' supone que también se recorta por la derecha, pero lstrip solo actúa por el lado izquierdo.",
+    "explanation_en": "The argument of lstrip is not a prefix but a set of characters: every leading character found in 'ab' is removed until one outside the set is reached. The leading 'b' and 'a' are removed and the process stops at 'n', leaving 'nana'. 'anana' assumes only the 'b' is removed, but the next 'a' also belongs to the set. 'banana' assumes 'ab' must appear whole as a prefix, which is not how lstrip works. 'nan' assumes the right end is trimmed too, but lstrip only works on the left side.",
+    "source": "Python Docs — String Methods (https://docs.python.org/3/builtins/stdtypes.html#string-methods)",
+    "expected_time_ms": 30000
+  },
+  {
+    "id": "q090103mc014",
+    "skill_id": "sk090103",
+    "type": "multiple_choice",
+    "difficulty_tier": "easy",
+    "question_es": "¿Qué imprime este código?\n\n```python\nprint(''.isalpha())\n```",
+    "question_en": "What does this code print?\n\n```python\nprint(''.isalpha())\n```",
+    "options_es": [
+      "False",
+      "True",
+      "error: IndexError",
+      "error: ValueError"
+    ],
+    "options_en": [
+      "False",
+      "True",
+      "error: IndexError",
+      "error: ValueError"
+    ],
+    "correct_index": 0,
+    "correct_answer_es": null,
+    "correct_answer_en": null,
+    "explanation_es": "isalpha devuelve True solo si todos los caracteres son alfabéticos y además hay al menos un carácter. La cadena vacía no tiene ningún carácter, así que el resultado es False. True sería lo esperable si se razona que «todos» los caracteres de una cadena vacía cumplen la condición, pero la regla exige al menos uno. error: IndexError es falso porque el método no accede al primer carácter por índice y, sobre una cadena vacía, no falla. error: ValueError es falso porque llamar al método sobre una cadena vacía es válido y no lanza ninguna excepción.",
+    "explanation_en": "isalpha returns True only if all characters are alphabetic and there is at least one character. The empty string has no characters, so the result is False. True would be the expected answer if you reason that all of the characters of an empty string meet the condition, but the rule requires at least one. error: IndexError is false because the method does not read the first character by index and does not fail on an empty string. error: ValueError is false because calling the method on an empty string is valid and raises no exception.",
+    "source": "Python Docs — String Methods (https://docs.python.org/3/builtins/stdtypes.html#string-methods)",
+    "expected_time_ms": 20000
+  },
+  {
+    "id": "q090104mc012",
+    "skill_id": "sk090104",
+    "type": "multiple_choice",
+    "difficulty_tier": "medium",
+    "question_es": "¿Qué imprime este código?\n\n```python\nprint([1, 2] == (1, 2))\n```",
+    "question_en": "What does this code print?\n\n```python\nprint([1, 2] == (1, 2))\n```",
+    "options_es": [
+      "True",
+      "False",
+      "error: TypeError",
+      "[True, True]"
+    ],
+    "options_en": [
+      "True",
+      "False",
+      "error: TypeError",
+      "[True, True]"
+    ],
+    "correct_index": 1,
+    "correct_answer_es": null,
+    "correct_answer_en": null,
+    "explanation_es": "Imprime False porque, para que dos colecciones sean iguales, deben ser del mismo tipo, y una lista y una tupla son tipos distintos aunque tengan los mismos elementos. No imprime True porque los elementos iguales no bastan. No lanza TypeError porque la comparación de igualdad con `==` es válida entre tipos distintos (solo las comparaciones de orden entre ellos lanzan TypeError). Tampoco imprime [True, True], porque `==` compara las dos colecciones completas y produce un único booleano, no uno por elemento.",
+    "explanation_en": "It prints False because, for two collections to compare equal, they must be of the same type, and a list and a tuple are different types even when their elements match. It does not print True because equal elements are not enough. It does not raise TypeError because equality comparison with `==` is valid across types (only ordering comparisons across these types raise TypeError). It does not print [True, True], because `==` compares the two collections as a whole and yields a single boolean, not one per element.",
+    "source": "Python Docs — Value comparisons (https://docs.python.org/3/reference/expressions.html#value-comparisons)",
+    "expected_time_ms": 25000
+  },
+  {
+    "id": "q090104mc013",
+    "skill_id": "sk090104",
+    "type": "multiple_choice",
+    "difficulty_tier": "hard",
+    "question_es": "¿Qué imprime este código?\n\n```python\nprint([1, 2, 5] < [1, 3])\n```",
+    "question_en": "What does this code print?\n\n```python\nprint([1, 2, 5] < [1, 3])\n```",
+    "options_es": [
+      "False",
+      "error: TypeError",
+      "True",
+      "[1, 3]"
+    ],
+    "options_en": [
+      "False",
+      "error: TypeError",
+      "True",
+      "[1, 3]"
+    ],
+    "correct_index": 2,
+    "correct_answer_es": null,
+    "correct_answer_en": null,
+    "explanation_es": "Imprime True porque las secuencias se comparan lexicográficamente, elemento a elemento: los dos primeros elementos son 1 y 1 (iguales), y en el primer par distinto 2 < 3, de modo que la primera lista es menor aunque tenga más elementos. No imprime False, que saldría si se comparara la longitud (3 frente a 2). No lanza TypeError porque dos listas sí admiten comparación de orden entre sí. Tampoco imprime [1, 3], porque `<` produce un booleano y no uno de sus operandos.",
+    "explanation_en": "It prints True because sequences are compared lexicographically, element by element: the first elements are 1 and 1 (equal), and at the first differing pair 2 < 3, so the first list is smaller even though it has more elements. It does not print False, which would result from comparing lengths (3 versus 2). It does not raise TypeError because two lists do support ordering comparison with each other. It does not print [1, 3], because `<` yields a boolean and not one of its operands.",
+    "source": "Python Docs — Value comparisons (https://docs.python.org/3/reference/expressions.html#value-comparisons)",
+    "expected_time_ms": 30000
+  },
+  {
+    "id": "q090105mc012",
+    "skill_id": "sk090105",
+    "type": "multiple_choice",
+    "difficulty_tier": "easy",
+    "question_es": "¿Qué imprime este código?\n\n```python\nprint(ord(\"a\") * 2)\n```",
+    "question_en": "What does this code print?\n\n```python\nprint(ord(\"a\") * 2)\n```",
+    "options_es": [
+      "194",
+      "97",
+      "aa",
+      "9797"
+    ],
+    "options_en": [
+      "194",
+      "97",
+      "aa",
+      "9797"
+    ],
+    "correct_index": 0,
+    "correct_answer_es": null,
+    "correct_answer_en": null,
+    "explanation_es": "ord(\"a\") devuelve el punto de código Unicode del carácter, el entero 97, y 97 * 2 es 194. 97 es solo el valor de ord(\"a\") sin multiplicar. \"aa\" sería repetir el carácter, pero ord ya lo convirtió en un número. 9797 sería repetir el texto \"97\", pero ord devuelve un entero, no una cadena, así que el * multiplica.",
+    "explanation_en": "ord(\"a\") returns the Unicode code point of the character, the integer 97, and 97 * 2 is 194. 97 is just the value of ord(\"a\") without the multiplication. \"aa\" would be repeating the character, but ord has already turned it into a number. 9797 would be repeating the text \"97\", but ord returns an integer, not a string, so the * multiplies.",
+    "source": "Python Docs — ord (https://docs.python.org/3/builtins/functions.html#ord)",
+    "expected_time_ms": 20000
+  },
+  {
+    "id": "q090105mc013",
+    "skill_id": "sk090105",
+    "type": "multiple_choice",
+    "difficulty_tier": "medium",
+    "question_es": "¿Qué imprime este código?\n\n```python\nprint(float(\"  7  \"))\n```",
+    "question_en": "What does this code print?\n\n```python\nprint(float(\"  7  \"))\n```",
+    "options_es": [
+      "7",
+      "7.0",
+      "error: ValueError",
+      "7.00"
+    ],
+    "options_en": [
+      "7",
+      "7.0",
+      "error: ValueError",
+      "7.00"
+    ],
+    "correct_index": 1,
+    "correct_answer_es": null,
+    "correct_answer_en": null,
+    "explanation_es": "float acepta una cadena con un número decimal que puede ir rodeado de espacios en blanco, y siempre devuelve un número de coma flotante, así que el resultado es 7.0. Imprimir 7 sería un entero, pero float nunca devuelve un int. No hay ValueError porque los espacios al principio y al final se ignoran. 7.00 no es lo que imprime Python: un float se muestra con la representación más corta, 7.0, sin ceros de relleno.",
+    "explanation_en": "float accepts a string holding a decimal number that may be surrounded by whitespace, and it always returns a floating-point number, so the result is 7.0. Printing 7 would be an integer, but float never returns an int. There is no ValueError because the leading and trailing spaces are ignored. 7.00 is not what Python prints: a float is shown with its shortest representation, 7.0, with no padding zeros.",
+    "source": "Python Docs — float (https://docs.python.org/3/builtins/functions.html#float)",
+    "expected_time_ms": 25000
+  },
+  {
+    "id": "q090105mc014",
+    "skill_id": "sk090105",
+    "type": "multiple_choice",
+    "difficulty_tier": "medium",
+    "question_es": "¿Qué imprime este código?\n\n```python\nprint(int(\"1_000\") - 1)\n```",
+    "question_en": "What does this code print?\n\n```python\nprint(int(\"1_000\") - 1)\n```",
+    "options_es": [
+      "error: ValueError",
+      "1000",
+      "999",
+      "999.0"
+    ],
+    "options_en": [
+      "error: ValueError",
+      "1000",
+      "999",
+      "999.0"
+    ],
+    "correct_index": 2,
+    "correct_answer_es": null,
+    "correct_answer_en": null,
+    "explanation_es": "int admite una cadena con guiones bajos sueltos entre los dígitos, así que \"1_000\" se convierte en el entero 1000 y al restar 1 queda 999. 1000 olvida la resta. No hay ValueError porque un guion bajo entre dígitos está permitido. 999.0 sería un float, pero int devuelve un entero y restarle 1 mantiene el tipo int.",
+    "explanation_en": "int accepts a string with single underscores between the digits, so \"1_000\" becomes the integer 1000 and subtracting 1 leaves 999. 1000 forgets the subtraction. There is no ValueError because an underscore between digits is allowed. 999.0 would be a float, but int returns an integer and subtracting 1 keeps the int type.",
+    "source": "Python Docs — int (https://docs.python.org/3/builtins/functions.html#int)",
+    "expected_time_ms": 25000
+  },
+  {
+    "id": "q090201mc013",
+    "skill_id": "sk090201",
+    "type": "multiple_choice",
+    "difficulty_tier": "easy",
+    "question_es": "¿Qué ocurre cuando ninguna condición de una cadena if/elif es verdadera y la cadena no tiene parte else?",
+    "question_en": "What happens when none of the conditions in an if/elif chain is true and the chain has no else part?",
+    "options_es": [
+      "Se omiten todas las suites y la ejecución continúa",
+      "Se ejecuta la suite del último elif como alternativa",
+      "Python lanza un SyntaxError porque falta el else",
+      "Solo se ejecuta la suite de la parte if"
+    ],
+    "options_en": [
+      "Every suite is skipped and execution continues",
+      "The suite of the last elif part runs as a fallback",
+      "Python raises a SyntaxError because else is missing",
+      "Only the suite of the if part runs"
+    ],
+    "correct_index": 0,
+    "correct_answer_es": null,
+    "correct_answer_en": null,
+    "explanation_es": "Según la documentación, si todas las expresiones son falsas se ejecuta la suite de la cláusula else, si está presente. Como el else es opcional y aquí no existe, no se ejecuta ninguna suite y el programa sigue con lo que viene después de la instrucción. El último elif no actúa como alternativa: su suite solo corre si su propia condición es verdadera. Tampoco hay SyntaxError, porque omitir el else es válido. Y la suite del if no se ejecuta, ya que su condición también es falsa.",
+    "explanation_en": "According to the documentation, if all expressions are false, the suite of the else clause is executed, if present. Since else is optional and absent here, no suite runs and the program carries on with whatever follows the statement. The last elif does not act as a fallback: its suite only runs when its own condition is true. There is no SyntaxError either, because leaving out else is valid. And the suite of the if part does not run, since its condition is false as well.",
+    "source": "Python Docs — The if statement (https://docs.python.org/3/reference/compound_stmts.html#the-if-statement)",
+    "expected_time_ms": 20000
+  },
+  {
+    "id": "q090202mc012",
+    "skill_id": "sk090202",
+    "type": "multiple_choice",
+    "difficulty_tier": "medium",
+    "question_es": "¿Qué imprime este código?\n\n```python\nword = \"abc\"\ncount = 0\nwhile word:\n    word = word[1:]\n    count += 5\nprint(count)\n```",
+    "question_en": "What does this code print?\n\n```python\nword = \"abc\"\ncount = 0\nwhile word:\n    word = word[1:]\n    count += 5\nprint(count)\n```",
+    "options_es": [
+      "0",
+      "10",
+      "15",
+      "bucle infinito"
+    ],
+    "options_en": [
+      "0",
+      "10",
+      "15",
+      "infinite loop"
+    ],
+    "correct_index": 2,
+    "correct_answer_es": null,
+    "correct_answer_en": null,
+    "explanation_es": "La condición de un while puede ser una cadena: cualquier secuencia con longitud distinta de cero es verdadera y las secuencias vacías son falsas. El bucle quita un carácter por vuelta (\"abc\", \"bc\", \"c\", \"\") y se detiene cuando la cadena queda vacía, tras 3 vueltas que suman 5 cada una, es decir, 15. El 0 sería cierto solo si una cadena no vacía fuera falsa y el cuerpo nunca se ejecutara. El 10 corresponde a solo dos vueltas, pero la cadena sigue sin estar vacía hasta la tercera eliminación. El bucle infinito no ocurre porque cada vuelta acorta la cadena y al quedar vacía la condición pasa a ser falsa.",
+    "explanation_en": "The condition of a while can be a string: any sequence with a non-zero length is true and empty sequences are false. The loop removes one character per pass (\"abc\", \"bc\", \"c\", \"\") and stops when the string becomes empty, after 3 passes that add 5 each, which is 15. A result of 0 would only be right if a non-empty string counted as false and the body never ran. A result of 10 matches only two passes, but the string is still non-empty until the third removal. An infinite loop does not happen because each pass shortens the string, and once it is empty the condition becomes false.",
+    "source": "Python Docs — First Steps Towards Programming (https://docs.python.org/3/tutorial/introduction.html#first-steps-towards-programming)",
+    "expected_time_ms": 25000
+  },
+  {
+    "id": "q090202mc013",
+    "skill_id": "sk090202",
+    "type": "multiple_choice",
+    "difficulty_tier": "hard",
+    "question_es": "¿Qué imprime este código?\n\n```python\ntext = \"\"\ni = 0\nwhile i < 3:\n    i += 1\n    while True:\n        text += \"a\"\n        break\n    text += \"b\"\nprint(text)\n```",
+    "question_en": "What does this code print?\n\n```python\ntext = \"\"\ni = 0\nwhile i < 3:\n    i += 1\n    while True:\n        text += \"a\"\n        break\n    text += \"b\"\nprint(text)\n```",
+    "options_es": [
+      "aaa",
+      "a",
+      "abababab",
+      "ababab"
+    ],
+    "options_en": [
+      "aaa",
+      "a",
+      "abababab",
+      "ababab"
+    ],
+    "correct_index": 3,
+    "correct_answer_es": null,
+    "correct_answer_en": null,
+    "explanation_es": "break termina solo el bucle envolvente más cercano, que aquí es el while True interno. Tras cada break el programa sigue en el while externo: añade \"b\" y vuelve a comprobar i < 3. Con i valiendo 1, 2 y 3 hay tres vueltas, y cada una añade \"a\" y \"b\": \"ababab\". \"aaa\" supondría que break salta también el resto de la vuelta externa y no se añade \"b\". \"a\" supondría que break sale de los dos bucles a la vez. \"abababab\" supondría cuatro vueltas, pero la condición i < 3 deja de cumplirse cuando i llega a 3.",
+    "explanation_en": "break terminates only the nearest enclosing loop, which here is the inner while True. After each break the program continues in the outer while: it appends \"b\" and tests i < 3 again. With i becoming 1, 2 and 3 there are three passes, each appending \"a\" and \"b\": \"ababab\". \"aaa\" would mean break also skips the rest of the outer pass so no \"b\" is added. \"a\" would mean break leaves both loops at once. \"abababab\" would mean four passes, but the condition i < 3 stops being true once i reaches 3.",
+    "source": "Python Docs — The break statement (https://docs.python.org/3/reference/simple_stmts.html#the-break-statement)",
+    "expected_time_ms": 30000
+  },
+  {
+    "id": "q090203mc012",
+    "skill_id": "sk090203",
+    "type": "multiple_choice",
+    "difficulty_tier": "easy",
+    "question_es": "¿Qué imprime el siguiente código?\n\n```python\nprint(list(enumerate(\"ab\", 1))[-1])\n```",
+    "question_en": "What does the following code print?\n\n```python\nprint(list(enumerate(\"ab\", 1))[-1])\n```",
+    "options_es": [
+      "(1, 'b')",
+      "(2, 'b')",
+      "[(2, 'b')]",
+      "'b'"
+    ],
+    "options_en": [
+      "(1, 'b')",
+      "(2, 'b')",
+      "[(2, 'b')]",
+      "'b'"
+    ],
+    "correct_index": 1,
+    "correct_answer_es": null,
+    "correct_answer_en": null,
+    "explanation_es": "enumerate entrega pares (contador, valor) y el contador empieza en el valor de start, aquí 1, como en el ejemplo del fragmento con start=1. Con \"ab\" los pares son (1, 'a') y (2, 'b'); el índice -1 toma el último, que es (2, 'b'). (1, 'b') es lo que saldría sin start: ignora el start y usa la posición normal, que empieza en 0, así que 'b' quedaría con 1. [(2, 'b')] sería una lista, pero el índice -1 devuelve un único elemento, no una lista. 'b' olvida que cada elemento es una tupla con el contador.",
+    "explanation_en": "enumerate yields (count, value) pairs and the count begins at the value of start, here 1, as in the start=1 example of the fragment. With \"ab\" the pairs are (1, 'a') and (2, 'b'); index -1 picks the last one, (2, 'b'). (1, 'b') is what you would get without start: it ignores start and uses the plain position, which begins at 0, so 'b' would get 1. [(2, 'b')] would be a list, but index -1 returns a single element, not a list. 'b' forgets that every element is a tuple carrying the count.",
+    "source": "Python Docs — enumerate (https://docs.python.org/3/builtins/functions.html#enumerate)",
+    "expected_time_ms": 20000
+  },
+  {
+    "id": "q090203mc013",
+    "skill_id": "sk090203",
+    "type": "multiple_choice",
+    "difficulty_tier": "medium",
+    "question_es": "¿Qué ocurre al ejecutar el siguiente código en un programa donde `i` no se había definido antes?\n\n```python\nfor i in []:\n    pass\nprint(i)\n```",
+    "question_en": "What happens when the following code runs in a program where `i` was not defined before?\n\n```python\nfor i in []:\n    pass\nprint(i)\n```",
+    "options_es": [
+      "error: IndexError",
+      "error: KeyError",
+      "error: NameError",
+      "error: ValueError"
+    ],
+    "options_en": [
+      "error: IndexError",
+      "error: KeyError",
+      "error: NameError",
+      "error: ValueError"
+    ],
+    "correct_index": 2,
+    "correct_answer_es": null,
+    "correct_answer_en": null,
+    "explanation_es": "Si la secuencia está vacía, el bucle nunca asigna nada a la variable objetivo, así que `i` no existe cuando se ejecuta print(i) y Python lanza NameError. IndexError aparece al acceder a una posición inexistente de una secuencia, y aquí no se indexa nada. KeyError se da al buscar en un diccionario una clave que no está, y aquí no hay ningún diccionario. ValueError se da con un valor de tipo correcto pero inadecuado, y tampoco ocurre.",
+    "explanation_en": "If the sequence is empty, the loop never assigns anything to the target variable, so `i` does not exist when print(i) runs and Python raises NameError. IndexError appears when accessing a nonexistent position in a sequence, and nothing is indexed here. KeyError is raised when a missing key is looked up in a dictionary, and there is no dictionary here. ValueError is raised for a right-typed but inappropriate value, which does not happen either.",
+    "source": "Python Docs — The for statement (https://docs.python.org/3/reference/compound_stmts.html#the-for-statement)",
+    "expected_time_ms": 25000
+  },
+  {
+    "id": "q090203mc014",
+    "skill_id": "sk090203",
+    "type": "multiple_choice",
+    "difficulty_tier": "hard",
+    "question_es": "¿Qué imprime el siguiente código?\n\n```python\nusers = {'a': 'active', 'b': 'inactive'}\nfor user, status in users.copy().items():\n    if status == 'inactive':\n        del users[user]\nprint(users)\n```",
+    "question_en": "What does the following code print?\n\n```python\nusers = {'a': 'active', 'b': 'inactive'}\nfor user, status in users.copy().items():\n    if status == 'inactive':\n        del users[user]\nprint(users)\n```",
+    "options_es": [
+      "{}",
+      "error: RuntimeError",
+      "{'a': 'active', 'b': 'inactive'}",
+      "{'a': 'active'}"
+    ],
+    "options_en": [
+      "{}",
+      "error: RuntimeError",
+      "{'a': 'active', 'b': 'inactive'}",
+      "{'a': 'active'}"
+    ],
+    "correct_index": 3,
+    "correct_answer_es": null,
+    "correct_answer_en": null,
+    "explanation_es": "El bucle recorre una copia del diccionario, así que borrar claves de `users` dentro del bucle no altera lo que se está iterando. Solo 'b' tiene el estado 'inactive', se elimina y queda {'a': 'active'}. {} supondría borrar también 'a', cuyo estado es 'active'. error: RuntimeError ocurriría si se recorriera users directamente mientras se modifica, pero aquí se recorre la copia. El diccionario completo sin cambios sería cierto solo si `del` nunca se ejecutara, y 'b' sí cumple la condición.",
+    "explanation_en": "The loop walks over a copy of the dictionary, so deleting keys from `users` inside the loop does not disturb what is being iterated. Only 'b' has the status 'inactive', so it is deleted and {'a': 'active'} remains. {} would mean 'a' was deleted too, but its status is 'active'. error: RuntimeError would happen if users itself were iterated while being modified, but here the copy is iterated. The unchanged full dictionary would only be right if `del` never ran, and 'b' does meet the condition.",
+    "source": "Python Docs — for Statements (https://docs.python.org/3/tutorial/controlflow.html#for-statements)",
+    "expected_time_ms": 30000
+  },
+  {
+    "id": "q090301mc014",
+    "skill_id": "sk090301",
+    "type": "multiple_choice",
+    "difficulty_tier": "medium",
+    "question_es": "¿Qué imprime este código?\n\n```python\na = [1, 2, 3, 4, 5]\ndel a[1:3]\nprint(a)\n```",
+    "question_en": "What does this code print?\n\n```python\na = [1, 2, 3, 4, 5]\ndel a[1:3]\nprint(a)\n```",
+    "options_es": [
+      "[1, 5]",
+      "[1, 3, 4, 5]",
+      "[1, 4, 5]",
+      "[1, 2, 5]"
+    ],
+    "options_en": [
+      "[1, 5]",
+      "[1, 3, 4, 5]",
+      "[1, 4, 5]",
+      "[1, 2, 5]"
+    ],
+    "correct_index": 2,
+    "correct_answer_es": null,
+    "correct_answer_en": null,
+    "explanation_es": "`del` puede eliminar un trozo (slice) de una lista. El slice `a[1:3]` incluye los índices 1 y 2 (valores 2 y 3) y excluye el 3, así que quedan `[1, 4, 5]`. `[1, 5]` supone que el límite final también se elimina, pero el índice 3 no entra en el slice. `[1, 3, 4, 5]` elimina un solo elemento, como si fuera `del a[1]`, y no todo el trozo. `[1, 2, 5]` borra los valores 3 y 4 en lugar de los índices 1 y 2.",
+    "explanation_en": "`del` can remove a slice from a list. The slice `a[1:3]` covers indices 1 and 2 (values 2 and 3) and excludes index 3, so `[1, 4, 5]` remains. `[1, 5]` assumes the end bound is also removed, but index 3 is not part of the slice. `[1, 3, 4, 5]` removes only one element, as if it were `del a[1]`, not the whole slice. `[1, 2, 5]` deletes the values 3 and 4 instead of the items at indices 1 and 2.",
+    "source": "Python Docs — The del statement (https://docs.python.org/3/tutorial/datastructures.html#the-del-statement)",
+    "expected_time_ms": 25000
+  },
+  {
+    "id": "q090302mc014",
+    "skill_id": "sk090302",
+    "type": "multiple_choice",
+    "difficulty_tier": "hard",
+    "question_es": "¿Qué imprime este código?\n\n```python\nd = {(1, [2]): \"a\"}\nprint(d)\n```",
+    "question_en": "What does this code print?\n\n```python\nd = {(1, [2]): \"a\"}\nprint(d)\n```",
+    "options_es": [
+      "{(1, [2]): 'a'}",
+      "error: TypeError",
+      "error: ValueError",
+      "error: KeyError"
+    ],
+    "options_en": [
+      "{(1, [2]): 'a'}",
+      "error: TypeError",
+      "error: ValueError",
+      "error: KeyError"
+    ],
+    "correct_index": 1,
+    "correct_answer_es": null,
+    "correct_answer_en": null,
+    "explanation_es": "Usar una tupla como clave de diccionario exige calcular su hash, y intentar obtener el hash de una secuencia inmutable que contiene valores no hashables (aquí la lista `[2]`) produce TypeError, así que el diccionario nunca se crea. No se imprime el diccionario porque falla antes de llegar a `print`. No es ValueError, que se usa para valores de tipo correcto pero inadecuado, ni KeyError, que aparece al consultar una clave inexistente y aquí no se consulta ninguna.",
+    "explanation_en": "Using a tuple as a dictionary key requires computing its hash, and trying to hash an immutable sequence that contains unhashable values (here the list `[2]`) results in TypeError, so the dictionary is never created. The dictionary is not printed because the code fails before reaching `print`. It is not ValueError, which is for a value of the right type but unsuitable content, nor KeyError, which appears when looking up a missing key and no lookup happens here.",
+    "source": "Python Docs — Immutable Sequence Types (https://docs.python.org/3/builtins/stdtypes.html#immutable-sequence-types)",
+    "expected_time_ms": 30000
+  },
+  {
+    "id": "q090303mc014",
+    "skill_id": "sk090303",
+    "type": "multiple_choice",
+    "difficulty_tier": "easy",
+    "question_es": "¿Qué imprime este código?\n\n```python\nd = dict(a=1, b=2)\nprint(d)\n```",
+    "question_en": "What does this code print?\n\n```python\nd = dict(a=1, b=2)\nprint(d)\n```",
+    "options_es": [
+      "{'a': 1, 'b': 2}",
+      "{a: 1, b: 2}",
+      "[('a', 1), ('b', 2)]",
+      "error: SyntaxError"
+    ],
+    "options_en": [
+      "{'a': 1, 'b': 2}",
+      "{a: 1, b: 2}",
+      "[('a', 1), ('b', 2)]",
+      "error: SyntaxError"
+    ],
+    "correct_index": 0,
+    "correct_answer_es": null,
+    "correct_answer_en": null,
+    "explanation_es": "Cuando las claves son cadenas simples, el constructor dict permite dar los pares como argumentos con nombre, y los nombres se convierten en claves de tipo cadena, de modo que se imprime {'a': 1, 'b': 2}. {a: 1, b: 2} mostraría las claves sin comillas, pero son cadenas. La lista de tuplas no es lo que construye dict: devuelve un diccionario, no una lista. 'error: SyntaxError' es falso porque dict(a=1, b=2) es una llamada válida.",
+    "explanation_en": "When keys are simple strings, the dict constructor lets you give the pairs as keyword arguments, and the argument names become string keys, so {'a': 1, 'b': 2} is printed. {a: 1, b: 2} would show the keys without quotes, but they are strings. The list of tuples is not what dict builds: it returns a dictionary, not a list. 'error: SyntaxError' is false because dict(a=1, b=2) is a valid call.",
+    "source": "Python Docs — Dictionaries (https://docs.python.org/3/tutorial/datastructures.html#dictionaries)",
+    "expected_time_ms": 20000
+  },
+  {
+    "id": "q090304mc012",
+    "skill_id": "sk090304",
+    "type": "multiple_choice",
+    "difficulty_tier": "medium",
+    "question_es": "¿Qué imprime este código al ejecutarse como script?\n\n```python\nimport math\nx = 1\nprint([n for n in dir() if not n.startswith('__')])\n```",
+    "question_en": "What does this code print when run as a script?\n\n```python\nimport math\nx = 1\nprint([n for n in dir() if not n.startswith('__')])\n```",
+    "options_es": [
+      "['x']",
+      "['math', 'x']",
+      "['dir', 'math', 'print', 'x']",
+      "['math']"
+    ],
+    "options_en": [
+      "['x']",
+      "['math', 'x']",
+      "['dir', 'math', 'print', 'x']",
+      "['math']"
+    ],
+    "correct_index": 1,
+    "correct_answer_es": null,
+    "correct_answer_en": null,
+    "explanation_es": "Sin argumentos, dir() lista los nombres definidos en el ámbito actual, y la fuente aclara que incluye todo tipo de nombres: variables, módulos, funciones, etc. Por eso aparecen tanto 'math' (un módulo importado) como 'x' (una variable), en orden alfabético. ['x'] es falsa porque dir() no se limita a variables y también lista módulos. ['math'] es falsa porque omite la variable x, que también es un nombre definido. La lista con 'dir' y 'print' es falsa porque dir() no lista los nombres de las funciones y variables incorporadas; para eso existe el módulo builtins.",
+    "explanation_en": "With no arguments, dir() lists the names defined in the current scope, and the source states that it covers all types of names: variables, modules, functions, etc. That is why both 'math' (an imported module) and 'x' (a variable) appear, in alphabetical order. ['x'] is wrong because dir() is not limited to variables and also lists modules. ['math'] is wrong because it leaves out the variable x, which is also a defined name. The list with 'dir' and 'print' is wrong because dir() does not list built-in functions and variables; those live in the builtins module.",
+    "source": "Python Docs — The dir Function (https://docs.python.org/3/tutorial/modules.html#the-dir-function)",
+    "expected_time_ms": 25000
+  },
+  {
+    "id": "q090304mc013",
+    "skill_id": "sk090304",
+    "type": "multiple_choice",
+    "difficulty_tier": "medium",
+    "question_es": "En la carpeta de tu script has creado un archivo propio llamado `random.py`. El script ejecuta `import random`. ¿Qué módulo carga Python?",
+    "question_en": "You created your own file called `random.py` in your script's folder. The script runs `import random`. Which module does Python load?",
+    "options_es": [
+      "La `random` de la biblioteca estándar, porque los módulos estándar siempre tienen prioridad",
+      "Ninguno; Python lanza ImportError porque los dos nombres chocan",
+      "Tu `random.py`, porque el directorio del script se busca primero",
+      "Ambos, fusionados en un módulo que reúne los nombres de cada uno"
+    ],
+    "options_en": [
+      "The standard library `random`, since standard modules always have priority",
+      "Neither one; Python raises an ImportError because the two names collide",
+      "Your `random.py`, since the script's directory comes first",
+      "Both, merged into one module that holds the names of each"
+    ],
+    "correct_index": 2,
+    "correct_answer_es": null,
+    "correct_answer_en": null,
+    "explanation_es": "El directorio que contiene el script se coloca al principio de sys.path, antes de la ruta de la biblioteca estándar, así que el archivo local con el mismo nombre se carga en lugar del módulo de la biblioteca. Esto ocurre porque `random` no es un módulo incorporado al intérprete: si lo fuera, Python lo encontraría antes de mirar sys.path. Es falso que los módulos estándar siempre tengan prioridad: la fuente dice justo lo contrario para este caso. No hay ImportError, porque Python simplemente toma la primera coincidencia que encuentra en la ruta. Tampoco se fusionan dos módulos: se importa solo uno, el primero encontrado.",
+    "explanation_en": "The directory containing the script is placed at the beginning of sys.path, ahead of the standard library path, so the local file with the same name is loaded instead of the library module. This happens because `random` is not a module built into the interpreter: if it were, Python would find it before looking at sys.path. It is false that standard modules always have priority: the source says the opposite for this case. There is no ImportError, because Python simply takes the first match it finds on the path. Two modules are not merged either: only one is imported, the first one found.",
+    "source": "Python Docs — The Module Search Path (https://docs.python.org/3/tutorial/modules.html#the-module-search-path)",
+    "expected_time_ms": 25000
+  },
+  {
+    "id": "q090304mc014",
+    "skill_id": "sk090304",
+    "type": "multiple_choice",
+    "difficulty_tier": "easy",
+    "question_es": "Un módulo `tools.py` no define `__all__` y contiene los nombres `_helper`, `calc` y `PI`. ¿Qué nombres enlaza `from tools import *` en el módulo que lo importa?",
+    "question_en": "A module `tools.py` has no `__all__` and defines the names `_helper`, `calc` and `PI`. Which names does `from tools import *` bind in the importing module?",
+    "options_es": [
+      "Los tres nombres, incluido `_helper`, porque el asterisco trae todo",
+      "Solo `_helper`, porque el guion bajo marca los nombres que se exportan",
+      "Ninguno, porque el asterisco exige `__all__`",
+      "`calc` y `PI`, ya que `_helper` empieza por un guion bajo"
+    ],
+    "options_en": [
+      "All three names, including `_helper`, because star imports bring everything",
+      "Only `_helper`, because the underscore marks the names that get exported",
+      "None, because a star import requires `__all__`",
+      "`calc` and `PI`, since `_helper` starts with an underscore character"
+    ],
+    "correct_index": 3,
+    "correct_answer_es": null,
+    "correct_answer_en": null,
+    "explanation_es": "Si `__all__` no está definido, los nombres públicos son todos los que hay en el espacio de nombres del módulo y no empiezan por un guion bajo. Por eso se enlazan `calc` y `PI`, pero no `_helper`. Traer los tres nombres es falso porque `_helper` queda excluido por su guion bajo inicial. Traer solo `_helper` invierte la regla: el guion bajo inicial excluye un nombre, no lo marca como exportable, y `calc` y `PI` sí se importan. Exigir `__all__` es falso: es opcional y, cuando falta, se aplica la regla del guion bajo.",
+    "explanation_en": "If `__all__` is not defined, the public names are all the names in the module's namespace that do not begin with an underscore. So `calc` and `PI` are bound, but `_helper` is not. Binding all three names is wrong because `_helper` is excluded by its leading underscore. Binding only `_helper` inverts the rule: a leading underscore excludes a name instead of marking it as exported, and `calc` and `PI` are imported. Requiring `__all__` is wrong: it is optional, and when it is missing the underscore rule applies.",
+    "source": "Python Docs — The import statement (https://docs.python.org/3/reference/simple_stmts.html#the-import-statement)",
+    "expected_time_ms": 20000
+  },
+  {
+    "id": "q090204mc012",
+    "skill_id": "sk090204",
+    "type": "multiple_choice",
+    "difficulty_tier": "hard",
+    "question_es": "¿Qué imprime este código?\n\n```python\nname = \"Ana\"\n\ndef hi(who=name):\n    print(who)\n\nname = \"Luis\"\nhi()\n```",
+    "question_en": "What does this code print?\n\n```python\nname = \"Ana\"\n\ndef hi(who=name):\n    print(who)\n\nname = \"Luis\"\nhi()\n```",
+    "options_es": [
+      "Luis",
+      "None",
+      "error: NameError",
+      "Ana"
+    ],
+    "options_en": [
+      "Luis",
+      "None",
+      "error: NameError",
+      "Ana"
+    ],
+    "correct_index": 3,
+    "correct_answer_es": null,
+    "correct_answer_en": null,
+    "explanation_es": "El valor por defecto se evalúa en el momento de definir la función, cuando `name` valía \"Ana\", y ese valor queda guardado. Reasignar `name` después no cambia el parámetro, así que `hi()` imprime Ana. \"Luis\" sería cierto solo si el valor por defecto se evaluara en cada llamada, lo cual no ocurre. \"None\" no aparece: `print(who)` imprime el valor guardado, que es una cadena, no None. No hay NameError: `name` existía cuando se ejecutó el `def`.",
+    "explanation_en": "The default value is evaluated at the point of function definition, when `name` was \"Ana\", and that value is kept. Reassigning `name` later does not change the parameter, so `hi()` prints Ana. \"Luis\" would only be right if the default were re-evaluated on every call, which does not happen. \"None\" does not appear: `print(who)` prints the stored value, which is a string, not None. There is no NameError: `name` existed when the `def` ran.",
+    "source": "Python Docs — Default Argument Values (https://docs.python.org/3/tutorial/controlflow.html#default-argument-values)",
+    "expected_time_ms": 30000
+  },
+  {
+    "id": "q090204mc013",
+    "skill_id": "sk090204",
+    "type": "multiple_choice",
+    "difficulty_tier": "easy",
+    "question_es": "¿Qué imprime este código?\n\n```python\ndef join(a, b):\n    return a + \"-\" + b\n\nprint(join(b=\"x\", a=\"y\"))\n```",
+    "question_en": "What does this code print?\n\n```python\ndef join(a, b):\n    return a + \"-\" + b\n\nprint(join(b=\"x\", a=\"y\"))\n```",
+    "options_es": [
+      "y-x",
+      "x-y",
+      "yx",
+      "error: TypeError"
+    ],
+    "options_en": [
+      "y-x",
+      "x-y",
+      "yx",
+      "error: TypeError"
+    ],
+    "correct_index": 0,
+    "correct_answer_es": null,
+    "correct_answer_en": null,
+    "explanation_es": "Los argumentos por palabra clave se asignan por nombre, y su orden en la llamada no importa: `a` recibe \"y\" y `b` recibe \"x\", así que el resultado es \"y-x\". \"x-y\" supondría que los valores se asignan según el orden en que se escriben, y no por nombre. \"yx\" olvida que la función inserta el guion entre ambos valores. No hay TypeError: llamar solo con argumentos por palabra clave, en cualquier orden, es válido.",
+    "explanation_en": "Keyword arguments are assigned by name, and their order in the call does not matter: `a` receives \"y\" and `b` receives \"x\", so the result is \"y-x\". \"x-y\" would assume the values are assigned by the order they are written, not by name. \"yx\" forgets that the function inserts the hyphen between the two values. There is no TypeError: calling with only keyword arguments, in any order, is valid.",
+    "source": "Python Docs — Keyword Arguments (https://docs.python.org/3/tutorial/controlflow.html#keyword-arguments)",
+    "expected_time_ms": 20000
+  },
+  {
+    "id": "q090205mc014",
+    "skill_id": "sk090205",
+    "type": "multiple_choice",
+    "difficulty_tier": "medium",
+    "question_es": "En una instrucción try con varias cláusulas except, ¿dónde debe ir la cláusula sin tipo de excepción (`except:`)?",
+    "question_en": "In a try statement with several except clauses, where must the clause with no exception type (`except:`) go?",
+    "options_es": [
+      "Al final, después de las demás cláusulas except",
+      "Al principio de todas las cláusulas except",
+      "En cualquier posición, porque Python elige la más específica",
+      "Debe ser la única cláusula except de la instrucción"
+    ],
+    "options_en": [
+      "At the end, after all the other except clauses",
+      "At the start of all the except clauses",
+      "In any position, since Python picks the most specific one",
+      "It must be the only except clause in the statement"
+    ],
+    "correct_index": 0,
+    "correct_answer_es": null,
+    "correct_answer_en": null,
+    "explanation_es": "Python recorre las cláusulas except por orden hasta encontrar una que coincida, y una cláusula sin expresión coincide con cualquier excepción, así que la documentación exige que sea la última; colocarla antes de otra cláusula except es de hecho un SyntaxError. Por eso no puede ir al principio. Tampoco puede ir en cualquier posición, porque Python no elige la más específica: usa la primera que coincide. Y no tiene que ser la única: una instrucción try puede tener varias cláusulas except junto con la general.",
+    "explanation_en": "Python goes through the except clauses in order until one matches, and a clause with no expression matches any exception, so the documentation requires it to be the last one; placing it before another except clause is in fact a SyntaxError. That is why it cannot go first. It cannot go in just any position either, because Python does not pick the most specific one: it uses the first that matches. And it does not have to be the only one: a try statement can have several except clauses together with the general one.",
+    "source": "Python Docs — except clause (https://docs.python.org/3/reference/compound_stmts.html#except-clause)",
+    "expected_time_ms": 25000
+  },
+  {
+    "id": "q090101mc014",
+    "skill_id": "sk090101",
+    "type": "multiple_choice",
+    "difficulty_tier": "hard",
+    "question_es": "¿Qué imprime este código?\n\n```python\nx = [0, 1]\ni = 0\ni, x[i] = 1, 2\nprint(x)\n```",
+    "question_en": "What does this code print?\n\n```python\nx = [0, 1]\ni = 0\ni, x[i] = 1, 2\nprint(x)\n```",
+    "options_es": [
+      "[0, 2]",
+      "[2, 1]",
+      "[1, 2]",
+      "error: IndexError"
+    ],
+    "options_en": [
+      "[0, 2]",
+      "[2, 1]",
+      "[1, 2]",
+      "error: IndexError"
+    ],
+    "correct_index": 0,
+    "correct_answer_es": null,
+    "correct_answer_en": null,
+    "explanation_es": "Los destinos de una asignación múltiple se asignan de izquierda a derecha: primero `i` pasa a valer 1 y después se evalúa `x[i]`, que ya es `x[1]`, y recibe el 2. La lista queda `[0, 2]`. `[2, 1]` supondría que `x[i]` usa el valor antiguo de `i` (0), pero `i` ya se ha actualizado antes de escribir en la lista. `[1, 2]` exigiría que el 1 se guardara en `x[0]`, pero el 1 se asigna a `i`, no a la lista; en la lista solo se escribe el 2, en la posición `x[1]`. No hay `IndexError` porque el índice 1 existe en una lista de dos elementos.",
+    "explanation_en": "The targets of a multiple assignment are assigned from left to right: first `i` becomes 1, then `x[i]` is evaluated, which is already `x[1]`, and receives 2. The list ends up as `[0, 2]`. `[2, 1]` would assume that `x[i]` uses the old value of `i` (0), but `i` has already been updated before the list is written. `[1, 2]` would require the 1 to be stored in `x[0]`, but the 1 is assigned to `i`, not to the list; only the 2 is written into the list, at position `x[1]`. There is no `IndexError` because index 1 exists in a two-element list.",
+    "source": "Python Docs — Assignment statements (https://docs.python.org/3/reference/simple_stmts.html#assignment-statements)",
+    "expected_time_ms": 30000
+  },
+  {
+    "id": "q090102mc012",
+    "skill_id": "sk090102",
+    "type": "multiple_choice",
+    "difficulty_tier": "medium",
+    "question_es": "¿Qué imprime este código?\n\n```python\nprint(pow(2, -1))\n```",
+    "question_en": "What does this code print?\n\n```python\nprint(pow(2, -1))\n```",
+    "options_es": [
+      "0",
+      "0.5",
+      "error: ValueError",
+      "2"
+    ],
+    "options_en": [
+      "0",
+      "0.5",
+      "error: ValueError",
+      "2"
+    ],
+    "correct_index": 1,
+    "correct_answer_es": null,
+    "correct_answer_en": null,
+    "explanation_es": "Con operandos enteros, pow devuelve un entero salvo que el segundo argumento sea negativo; en ese caso todos los argumentos se convierten a float y el resultado es float, así que pow(2, -1) es 0.5. El resultado no es 0, porque no se trunca a entero. No lanza ValueError: un exponente negativo con base entera es válido y solo la base negativa con exponente fraccionario daría un complejo. Tampoco da 2: ese sería el valor de la base sin elevarla a ningún exponente negativo, mientras que pow(2, -1) equivale a 1/2.",
+    "explanation_en": "With integer operands, pow returns an integer unless the second argument is negative; in that case all arguments are converted to float and a float result is delivered, so pow(2, -1) is 0.5. The result is not 0, because it is not truncated to an integer. It does not raise ValueError: a negative exponent with an integer base is valid. It is not 2 either: that would be the base left unchanged, whereas pow(2, -1) is equivalent to 1/2.",
+    "source": "Python Docs — The power operator (https://docs.python.org/3/reference/expressions.html#the-power-operator)",
+    "expected_time_ms": 25000
+  },
+  {
+    "id": "q090102mc013",
+    "skill_id": "sk090102",
+    "type": "multiple_choice",
+    "difficulty_tier": "medium",
+    "question_es": "¿Qué imprime este código?\n\n```python\nprint(0 ** 0)\n```",
+    "question_en": "What does this code print?\n\n```python\nprint(0 ** 0)\n```",
+    "options_es": [
+      "0",
+      "error: ZeroDivisionError",
+      "1",
+      "error: ValueError"
+    ],
+    "options_en": [
+      "0",
+      "error: ZeroDivisionError",
+      "1",
+      "error: ValueError"
+    ],
+    "correct_index": 2,
+    "correct_answer_es": null,
+    "correct_answer_en": null,
+    "explanation_es": "Python define explícitamente pow(0, 0) y 0 ** 0 como 1, como es habitual en los lenguajes de programación, así que imprime 1. No imprime 0, aunque la base sea cero. No lanza ZeroDivisionError: esa excepción aparece al elevar 0.0 a una potencia negativa, no con exponente cero. Tampoco lanza ValueError, porque la operación está definida y devuelve un valor.",
+    "explanation_en": "Python explicitly defines pow(0, 0) and 0 ** 0 to be 1, as is common for programming languages, so it prints 1. It does not print 0, even though the base is zero. It does not raise ZeroDivisionError: that exception appears when raising 0.0 to a negative power, not with a zero exponent. It does not raise ValueError either, because the operation is defined and returns a value.",
+    "source": "Python Docs — Numeric Types --- int, float, complex (https://docs.python.org/3/builtins/stdtypes.html#numeric-types-int-float-complex)",
+    "expected_time_ms": 25000
+  },
+  {
+    "id": "q090103mc015",
+    "skill_id": "sk090103",
+    "type": "multiple_choice",
+    "difficulty_tier": "medium",
+    "question_es": "¿Qué imprime este código?\n\n```python\nprint(\"+5\".zfill(4))\n```",
+    "question_en": "What does this code print?\n\n```python\nprint(\"+5\".zfill(4))\n```",
+    "options_es": [
+      "00+5",
+      "+5",
+      "+0005",
+      "+005"
+    ],
+    "options_en": [
+      "00+5",
+      "+5",
+      "+0005",
+      "+005"
+    ],
+    "correct_index": 3,
+    "correct_answer_es": null,
+    "correct_answer_en": null,
+    "explanation_es": "`zfill(4)` rellena con ceros a la izquierda hasta una longitud total de 4, pero si la cadena empieza con un signo ('+' o '-') inserta los ceros después del signo, no antes. Por eso '+5' pasa a '+005'. '00+5' es incorrecto porque el relleno no va delante del signo. '+5' no es el resultado: la cadena tiene longitud 2, menor que 4, así que sí se rellena. '+0005' tiene longitud 5, y zfill produce exactamente la longitud pedida (4).",
+    "explanation_en": "`zfill(4)` pads with zeros on the left up to a total length of 4, but when the string starts with a sign ('+' or '-') it inserts the zeros after the sign, not before it. So '+5' becomes '+005'. '00+5' is wrong because the padding does not go in front of the sign. '+5' is not the result: the string has length 2, which is less than 4, so it does get padded. '+0005' has length 5, while zfill produces exactly the requested length (4).",
+    "source": "Python Docs — String Methods (https://docs.python.org/3/builtins/stdtypes.html#string-methods)",
+    "expected_time_ms": 25000
+  },
+  {
+    "id": "q090104mc014",
+    "skill_id": "sk090104",
+    "type": "multiple_choice",
+    "difficulty_tier": "medium",
+    "question_es": "¿Qué imprime este código?\n\n```python\nprint(\"\" in \"abc\")\n```",
+    "question_en": "What does this code print?\n\n```python\nprint(\"\" in \"abc\")\n```",
+    "options_es": [
+      "True",
+      "False",
+      "error: TypeError",
+      "0"
+    ],
+    "options_en": [
+      "True",
+      "False",
+      "error: TypeError",
+      "0"
+    ],
+    "correct_index": 0,
+    "correct_answer_es": null,
+    "correct_answer_en": null,
+    "explanation_es": "Imprime True porque, según la documentación, la cadena vacía se considera siempre una subcadena de cualquier otra cadena, así que `\"\" in \"abc\"` es True. False sería lo esperable si se creyera que una cadena vacía «no está» en ningún sitio, pero la regla dice lo contrario. No hay TypeError: `in` entre dos cadenas es una prueba de subcadena válida. 0 tampoco es posible: `in` evalúa a True o a False, nunca a un entero.",
+    "explanation_en": "It prints True because, per the documentation, the empty string is always considered a substring of any other string, so `\"\" in \"abc\"` is True. False would only make sense if an empty string were thought to be absent everywhere, but the rule says the opposite. There is no TypeError: `in` between two strings is a valid substring test. 0 is impossible too: `in` evaluates to True or False, never to an integer.",
+    "source": "Python Docs — Membership test operations (https://docs.python.org/3/reference/expressions.html#membership-test-operations)",
+    "expected_time_ms": 25000
+  },
+  {
+    "id": "q090301mc015",
+    "skill_id": "sk090301",
+    "type": "multiple_choice",
+    "difficulty_tier": "medium",
+    "question_es": "¿Qué imprime este código?\n\n```python\nx = ['a', 'b', 'c', 'b', 'a', 'b']\nprint(x.index('b', 2))\n```",
+    "question_en": "What does this code print?\n\n```python\nx = ['a', 'b', 'c', 'b', 'a', 'b']\nprint(x.index('b', 2))\n```",
+    "options_es": [
+      "1",
+      "3",
+      "2",
+      "error: ValueError"
+    ],
+    "options_en": [
+      "1",
+      "3",
+      "2",
+      "error: ValueError"
+    ],
+    "correct_index": 1,
+    "correct_answer_es": null,
+    "correct_answer_en": null,
+    "explanation_es": "El segundo argumento de index es la posición desde la que empieza la búsqueda, y el índice devuelto se calcula respecto al comienzo de la lista completa, no respecto a start. Desde la posición 2 el primer 'b' está en la posición 3, así que imprime 3. El 1 sería el desplazamiento relativo a start (el 'b' está una posición después de start), o bien la posición del primer 'b' de toda la lista; en ambos casos no es el índice en la lista completa que devuelve index a partir de start. El 2 es la propia posición de inicio, que contiene 'c'. No se lanza ValueError porque sí existe un 'b' a partir de la posición 2.",
+    "explanation_en": "The second argument of index is the position where the search starts, and the returned index is computed relative to the beginning of the full list, not relative to start. From position 2 the first 'b' is at position 3, so it prints 3. The value 1 would be the offset relative to start (the 'b' is one position after start), or else the position of the first 'b' in the whole list; either way it is not the index in the full list that index returns when searching from start. The value 2 is the starting position itself, which holds 'c'. No ValueError is raised because a 'b' does exist from position 2 onward.",
+    "source": "Python Docs — More on Lists (https://docs.python.org/3/tutorial/datastructures.html#more-on-lists)",
+    "expected_time_ms": 25000
+  },
+  {
+    "id": "q090302mc015",
+    "skill_id": "sk090302",
+    "type": "multiple_choice",
+    "difficulty_tier": "medium",
+    "question_es": "¿Qué imprime este código?\n\n```python\nt = (4, 7, 4, 7)\nprint(t.index(7))\n```",
+    "question_en": "What does this code print?\n\n```python\nt = (4, 7, 4, 7)\nprint(t.index(7))\n```",
+    "options_es": [
+      "3",
+      "0",
+      "1",
+      "error: ValueError"
+    ],
+    "options_en": [
+      "3",
+      "0",
+      "1",
+      "error: ValueError"
+    ],
+    "correct_index": 2,
+    "correct_answer_es": null,
+    "correct_answer_en": null,
+    "explanation_es": "index() devuelve el índice de la primera aparición del valor en la tupla. El 7 aparece por primera vez en el índice 1, así que imprime 1. El 3 es la posición de la última aparición del 7, pero index() no busca la última. El 0 es el índice del primer elemento (un 4), que no es el valor buscado. ValueError solo se lanza cuando el valor no está en la tupla, y aquí el 7 sí está.",
+    "explanation_en": "index() returns the index of the first occurrence of the value in the tuple. The 7 first appears at index 1, so it prints 1. The 3 is the position of the last 7, but index() does not look for the last one. The 0 is the index of the first element (a 4), which is not the value being searched. ValueError is raised only when the value is not in the tuple, and here the 7 is present.",
+    "source": "Python Docs — Common Sequence Operations (https://docs.python.org/3/builtins/stdtypes.html#common-sequence-operations)",
+    "expected_time_ms": 25000
+  },
+  {
+    "id": "q090303mc015",
+    "skill_id": "sk090303",
+    "type": "multiple_choice",
+    "difficulty_tier": "medium",
+    "question_es": "¿Qué imprime este código?\n\n```python\nd = {\"a\": 1, \"b\": 2}\nprint((\"a\", 1) in d.items(), (\"b\", 1) in d.items(), 2 in d.values())\n```",
+    "question_en": "What does this code print?\n\n```python\nd = {\"a\": 1, \"b\": 2}\nprint((\"a\", 1) in d.items(), (\"b\", 1) in d.items(), 2 in d.values())\n```",
+    "options_es": [
+      "True True True",
+      "False False True",
+      "True False False",
+      "True False True"
+    ],
+    "options_en": [
+      "True True True",
+      "False False True",
+      "True False False",
+      "True False True"
+    ],
+    "correct_index": 3,
+    "correct_answer_es": null,
+    "correct_answer_en": null,
+    "explanation_es": "En una vista de items, la pertenencia se comprueba con una tupla (clave, valor): ('a', 1) es un par existente, así que da True; ('b', 1) no lo es, porque la clave 'b' tiene el valor 2, así que da False; y 2 sí está entre los valores, así que da True. Por eso la salida es True False True. 'True True True' supone que basta con que la clave exista; 'False False True' supone que la tupla no funciona con items(); 'True False False' ignora que 2 es un valor del diccionario.",
+    "explanation_en": "In an items view, membership is tested with a (key, value) tuple: ('a', 1) is an existing pair, so it gives True; ('b', 1) is not, because key 'b' holds 2, so it gives False; and 2 is among the values, so it gives True. The output is therefore True False True. 'True True True' assumes it is enough for the key to exist; 'False False True' assumes a tuple cannot be tested against items(); 'True False False' overlooks that 2 is one of the dictionary's values.",
+    "source": "Python Docs — Dictionary view objects (https://docs.python.org/3/builtins/stdtypes.html#dictionary-view-objects)",
+    "expected_time_ms": 25000
+  },
+  {
+    "id": "q090305mc012",
+    "skill_id": "sk090305",
+    "type": "multiple_choice",
+    "difficulty_tier": "medium",
+    "question_es": "¿Cuál de estas list comprehensions construye correctamente una lista de pares `(x, x al cuadrado)` para `x` en `range(4)` sin lanzar `SyntaxError`?",
+    "question_en": "Which of these list comprehensions correctly builds a list of `(x, x squared)` pairs for `x` in `range(4)` without raising a `SyntaxError`?",
+    "options_es": [
+      "`[(x, x*x) for x in range(4)]`",
+      "`[x, x ** 2 for x in range(4)]`",
+      "`[x for x in range(4), x ** 2]`",
+      "`[x: x ** 2 for x in range(4)]`"
+    ],
+    "options_en": [
+      "`[(x, x*x) for x in range(4)]`",
+      "`[x, x ** 2 for x in range(4)]`",
+      "`[x for x in range(4), x ** 2]`",
+      "`[x: x ** 2 for x in range(4)]`"
+    ],
+    "correct_index": 0,
+    "correct_answer_es": null,
+    "correct_answer_en": null,
+    "explanation_es": "Cuando la expresión de una list comprehension es una tupla, debe ir entre paréntesis: `(x, x*x)` produce [(0, 0), (1, 1), (2, 4), (3, 9)]. `[x, x ** 2 for ...]` escribe la tupla sin paréntesis y provoca SyntaxError. `[x for x in range(4), x ** 2]` coloca la coma después de la cláusula for, donde una comprehension no admite una segunda expresión, y también lanza SyntaxError. `[x: x ** 2 for ...]` usa dos puntos, que es sintaxis de diccionario y no es válida dentro de corchetes de lista.",
+    "explanation_en": "When the expression of a list comprehension is a tuple, it must be parenthesized: `(x, x*x)` produces [(0, 0), (1, 1), (2, 4), (3, 9)]. `[x, x ** 2 for ...]` writes the tuple without parentheses and raises a SyntaxError. `[x for x in range(4), x ** 2]` puts the comma after the for clause, where a comprehension does not accept a second expression, and also raises a SyntaxError. `[x: x ** 2 for ...]` uses a colon, which is dictionary syntax and is not valid inside list brackets.",
+    "source": "Python Docs — List Comprehensions (https://docs.python.org/3/tutorial/datastructures.html#list-comprehensions)",
+    "expected_time_ms": 25000
+  }
+]

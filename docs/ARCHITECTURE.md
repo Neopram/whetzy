@@ -115,7 +115,7 @@ were removed on 2026-10-13: nothing in the API used them.
 ## Content
 
 Live numbers come from `python scripts/check_docs.py` (they are also the `Contenido`
-row of `docs/AUTONOMOUS_STATE.md`); as of 2026-10-30: **12,123 questions / 35 tracks /
+row of `docs/AUTONOMOUS_STATE.md`); as of 2026-10-30: **12,161 questions / 35 tracks /
 730 skills / 730 lessons / 1,058 glossary terms**, every question with a canonical
 `source`. Eleven certification tracks (AWS CLF-C02, SAA-C03, AIF-C01, MLA-C01, PCEP, PCAP, ISC2 CC, Security+, AZ-900, AI-901, DP-900)
 carry official domains with verified weights (`exam_domain` + `exam_weight_pct`).
