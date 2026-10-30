@@ -11,11 +11,15 @@
 /* ── Cabecera ─────────────────────────────────────────────────────────── */
 
 .profileHeader {
+  /* 52.3.6 (ADR-82): la pieza de foco del perfil. */
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: var(--le-space-2xs);
-  padding: var(--le-space-lg) 0 var(--le-space-sm);
+  padding: var(--le-space-lg);
+  border-radius: var(--le-radius-card);
+  background: var(--le-gradient-focus);
+  box-shadow: var(--le-shadow-inset), var(--le-glow-brand);
 }
 
 .avatar {
@@ -24,9 +28,9 @@
   width: 72px;
   height: 72px;
   margin-bottom: var(--le-space-xs);
-  border: 1px solid var(--le-border);
   border-radius: var(--le-radius-full);
-  background: var(--le-bg-elevated);
+  background: var(--le-s3);
+  box-shadow: var(--le-shadow-inset);
   font-size: var(--le-fs-3xl);
 }
 
@@ -52,8 +56,8 @@
 
 .levelBadge {
   padding: 2px var(--le-space-sm);
-  border: 1px solid var(--le-border);
   border-radius: var(--le-radius-sm);
+  background: var(--le-s3);
   color: var(--le-text-secondary);
   font-size: var(--le-fs-xs);
   font-weight: var(--le-fw-semibold);
@@ -78,9 +82,9 @@
   display: grid;
   gap: var(--le-space-2xs);
   padding: var(--le-space-md) var(--le-space-sm);
-  border: 1px solid var(--le-border);
-  border-radius: var(--le-radius-md);
-  background: var(--le-surface);
+  border-radius: var(--le-radius-card);
+  background: var(--le-s2);
+  box-shadow: var(--le-shadow-inset);
 }
 
 .statVal {
@@ -140,8 +144,8 @@
 
 .badgeCount {
   padding: 2px var(--le-space-xs);
-  border: 1px solid var(--le-border);
   border-radius: var(--le-radius-sm);
+  background: var(--le-s3);
   color: var(--le-text-secondary);
   font-family: var(--le-font-mono);
   font-size: var(--le-fs-xs);
@@ -159,8 +163,10 @@
   justify-items: center;
   gap: var(--le-space-2xs);
   padding: var(--le-space-sm) var(--le-space-2xs);
-  border: 1px solid var(--le-border);
+  /* 52.3.6: s2 sin borde a la vista; el borde lo usa la insignia nueva. */
+  border: 1px solid transparent;
   border-radius: var(--le-radius-sm);
+  background: var(--le-s2);
   text-align: center;
 }
 
@@ -189,7 +195,6 @@
 .settings {
   display: grid;
   margin-top: var(--le-space-xs);
-  border-top: 1px solid var(--le-border-light);
 }
 
 .setting {
@@ -199,7 +204,8 @@
   gap: var(--le-space-sm);
   width: 100%;
   min-height: 52px;
-  border-bottom: 1px solid var(--le-border-light);
+  /* 52.3.6: separador de tono (s2), no una línea de borde. */
+  box-shadow: inset 0 -1px 0 var(--le-s2);
   color: var(--le-text);
   text-align: left;
   text-decoration: none;
@@ -225,8 +231,8 @@ a.setting:hover .settingLabel { color: var(--le-brand-text); }
 .langToggle {
   display: flex;
   padding: 2px;
-  border: 1px solid var(--le-border);
   border-radius: var(--le-radius-sm);
+  background: var(--le-s2);
 }
 
 .langBtn {
@@ -239,7 +245,7 @@ a.setting:hover .settingLabel { color: var(--le-brand-text); }
   font-weight: var(--le-fw-semibold);
 }
 
-.langActive { background: var(--le-bg-elevated); color: var(--le-text); }
+.langActive { background: var(--le-s3); color: var(--le-text); box-shadow: var(--le-shadow-inset); }
 
 .toggle {
   display: grid;

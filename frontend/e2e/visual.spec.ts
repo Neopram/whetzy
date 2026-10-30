@@ -1,8 +1,8 @@
 import { test, expect, type Page, type Route } from '@playwright/test';
 
 /**
- * 46.5 (docs/PLAN_UI_AVANZADA.md §7): regresión visual. 8 pantallas × 390/1280 ×
- * ES/EN × oscuro/claro = 64 capturas contra baselines en `e2e/__screenshots__/`.
+ * 46.5 (docs/PLAN_UI_AVANZADA.md §7): regresión visual. 11 pantallas × 390/1280 ×
+ * ES/EN × oscuro/claro = 88 capturas contra baselines en `e2e/__screenshots__/`.
  *
  * Sin backend: toda la API se simula aquí con `page.route`, con cifras fijas y el
  * reloj congelado, así que el resultado depende solo del CSS y del JSX. Se corre
@@ -17,6 +17,9 @@ import { test, expect, type Page, type Route } from '@playwright/test';
  * (formularios, interruptores, insignias) y Liga (lista y podio). Se capta el
  * viewport (no la página entera): el pliegue es donde un cambio de token se ve
  * y mantiene las imágenes pequeñas.
+ *
+ * 52.3 (§7) añade Preparación, Práctica y Catálogo, que la serie 52 rediseñó
+ * sin baseline: 11 pantallas, 88 capturas.
  */
 
 const json = (route: Route, body: unknown, status = 200) =>
@@ -111,7 +114,27 @@ async function mockApi(page: Page, opts: { signedIn: boolean; lang: 'es' | 'en' 
 const goto = (page: Page, screen: string) =>
   page.evaluate((s) => (window as unknown as { __whetzyStore: { getState: () => { setScreen: (x: string) => void } } }).__whetzyStore.getState().setScreen(s), screen);
 
-type Pantalla = { id: string; signedIn: boolean; url: string; abre: (page: Page) => Promise<void>; listo: RegExp | string };
+type Pantalla = {
+  id: string; signedIn: boolean; url: string; abre: (page: Page) => Promise<void>; listo: RegExp | string;
+  /** Rutas de API propias de esta pantalla, encima de `mockApi` (las últimas mandan). */
+  extra?: (page: Page) => Promise<void>;
+};
+
+// 52.3 (§7): Preparación necesita una certificación con formato de examen y su
+// preparación por dominios. Solo para esa pantalla: con la certificación en
+// TRACKS cambiarían Rutas y Hoy.
+const CERT = { id: 'track90', name_es: 'PCEP', name_en: 'PCEP', order: 90, icon: '🎓', color: '#3776AB', total_questions: 400, is_certification: true, cert_provider: 'Python Institute', exam_question_count: 30, exam_duration_minutes: 40 };
+const READINESS = {
+  track_id: 'track90', overall_p_known: 0.4,
+  domains: [
+    { domain_id: 'd1', name_es: 'Fundamentos', name_en: 'Fundamentals', weight_pct: 18, p_known_mean: 0.6, skills_assessed: 4, skills_total: 6, ready: true, answers: 22, correct: 18 },
+    { domain_id: 'd2', name_es: 'Control de flujo', name_en: 'Control flow', weight_pct: 29, p_known_mean: 0.4, skills_assessed: 3, skills_total: 7, ready: false, answers: 12, correct: 7 },
+    { domain_id: 'd3', name_es: 'Colecciones', name_en: 'Collections', weight_pct: 25, p_known_mean: 0.2, skills_assessed: 1, skills_total: 6, ready: false, answers: 4, correct: 2 },
+    { domain_id: 'd4', name_es: 'Funciones y excepciones', name_en: 'Functions and exceptions', weight_pct: 28, p_known_mean: 0, skills_assessed: 0, skills_total: 8, ready: false, answers: 0, correct: 0 },
+  ],
+};
+const startReadiness = (page: Page, trackId: string) =>
+  page.evaluate((id) => (window as unknown as { __whetzyStore: { getState: () => { startReadiness: (x: string) => void } } }).__whetzyStore.getState().startReadiness(id), trackId);
 
 const PANTALLAS: Pantalla[] = [
   { id: 'landing', signedIn: false, url: '/landing', abre: async () => {}, listo: 'h1' },
@@ -137,6 +160,18 @@ const PANTALLAS: Pantalla[] = [
   { id: 'rutas', signedIn: true, url: '/', abre: async (p) => { await goto(p, 'tracks'); }, listo: '[role="progressbar"]' },
   { id: 'perfil', signedIn: true, url: '/', abre: async (p) => { await goto(p, 'profile'); }, listo: 'h1:has-text("Ana")' },
   { id: 'liga', signedIn: true, url: '/', abre: async (p) => { await goto(p, 'league'); }, listo: '[data-testid="league-rows"]' },
+  // 52.3 (§7): las tres pantallas de la serie que no tenían baseline.
+  {
+    id: 'preparacion', signedIn: true, url: '/',
+    extra: async (p) => {
+      await p.route('**/api/v1/content/tracks', (r) => json(r, [...TRACKS, CERT]));
+      await p.route('**/api/v1/exams/certification/*/readiness', (r) => json(r, READINESS));
+    },
+    abre: async (p) => { await expect(p.getByTestId('home-next')).toBeVisible(); await startReadiness(p, 'track90'); },
+    listo: 'text=PCEP',
+  },
+  { id: 'practica', signedIn: true, url: '/', abre: async (p) => { await expect(p.getByTestId('home-next')).toBeVisible(); await goto(p, 'practice'); }, listo: 'text=/Práctica adaptativa|Adaptive practice/' },
+  { id: 'catalogo', signedIn: true, url: '/', abre: async (p) => { await expect(p.getByTestId('home-next')).toBeVisible(); await goto(p, 'marketplace'); }, listo: 'text=/Ver temario|View syllabus|See syllabus/' },
 ];
 
 for (const lang of ['es', 'en'] as const) {
@@ -156,6 +191,7 @@ for (const lang of ['es', 'en'] as const) {
             const errores: string[] = [];
             page.on('pageerror', (e) => errores.push(e.message));
             await mockApi(page, { signedIn: s.signedIn, lang });
+            await s.extra?.(page);
             await page.goto(s.url);
             await s.abre(page);
             await expect(page.locator(String(s.listo)).first()).toBeVisible({ timeout: 15_000 });

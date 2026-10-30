@@ -261,3 +261,21 @@ describe('Hoy — una sola acción (ADR-75)', () => {
   });
 });
 
+
+describe('52.3.1 (ADR-82): Hoy en la dirección 52.0', () => {
+  it('«Hoy toca» es la pieza de foco, y la única de la pantalla', async () => {
+    render(<HomeScreen />);
+    const block = await today();
+    const focos = document.querySelectorAll('[data-focus]');
+    expect(focos).toHaveLength(1);
+    expect(focos[0]).toBe(block);
+  });
+
+  it('su acción va en el botón primario de marca, no en el verde de acierto', async () => {
+    render(<HomeScreen />);
+    const block = await today();
+    const btn = await within(block).findByRole('button', { name: /^Practicar / });
+    expect(btn.className).toMatch(/primary/);
+    expect(btn.className).not.toMatch(/success/);
+  });
+});

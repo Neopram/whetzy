@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { motion } from 'framer-motion';
 import { useAppStore } from '../stores/useAppStore';
-import { Card } from '../components/common/Card';
+import { Surface } from '../components/common/Surface';
 import { MissionList } from '../components/home/MissionList';
 import { GroupSummary, type GroupRow } from '../components/home/GroupSummary';
 import { BandBar } from '../components/common/BandBar';
@@ -290,6 +290,7 @@ export function HomeScreen() {
         aria-label={t('home.today')}
         data-testid={decided ? 'home-today' : undefined}
         data-kind={decided ? action.kind : undefined}
+        data-focus="brand"
       >
         {!decided && (
           <div className={styles.todayLoading} data-testid="home-today-loading">
@@ -331,7 +332,7 @@ export function HomeScreen() {
               {t('home.retry')}
             </Button>
           ) : (
-            <Button className={styles.study} variant="success" disabled={!decided} onClick={today.run}>
+            <Button className={styles.study} disabled={!decided} onClick={today.run}>
               {today.label}
             </Button>
           )}
@@ -457,9 +458,9 @@ export function HomeScreen() {
 
       {missionList && missionsOpen && (
         <motion.div variants={listItemVariants} id="home-missions">
-          <Card className={styles.panel}>
+          <Surface className={styles.panel}>
             <MissionList missions={missionList} lang={lang} justDone={missionsJustDone} header={false} />
-          </Card>
+          </Surface>
         </motion.div>
       )}
     </motion.div>

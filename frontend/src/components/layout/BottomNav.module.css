@@ -4,11 +4,15 @@
   left: 0;
   right: 0;
   height: var(--le-nav-height);
-  background: var(--le-surface);
-  border-top: 1px solid var(--le-border);
+  /* 52.3.0 (ADR-82): sólida, sin borde; se separa del contenido por tono. */
+  background: var(--le-s1);
+  box-shadow: var(--le-shadow-inset);
   display: flex;
+  gap: var(--le-space-2xs);
+  padding-inline: var(--le-space-xs);
+  padding-block: var(--le-space-2xs);
   z-index: var(--le-z-sticky);
-  padding-bottom: env(safe-area-inset-bottom, 0);
+  padding-bottom: calc(var(--le-space-2xs) + env(safe-area-inset-bottom, 0px));
   transition: transform var(--le-transition-base);
 }
 
@@ -36,6 +40,7 @@
   -webkit-tap-highlight-color: transparent;
   padding: 0;
   min-height: 44px;
+  border-radius: var(--le-radius-md);
 }
 
 .icon {
@@ -44,7 +49,9 @@
 }
 
 .item.active {
-  color: var(--le-brand-text);
+  /* 52.3.0: la pestaña actual, una píldora s3 con el texto de siempre. */
+  background: var(--le-s3);
+  color: var(--le-text);
 }
 
 .label {

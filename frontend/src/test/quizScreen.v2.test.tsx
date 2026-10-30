@@ -71,6 +71,28 @@ afterEach(cleanup);
 const effectsRun = () => act(async () => {});
 
 describe('QuizScreen v2', () => {
+  it('52.3.3: si la banda cambió en la sesión, antes → después con dos chips', async () => {
+    skills.mockReset();
+    skills
+      .mockResolvedValueOnce([{ ...skill(0.2), band: 'insufficient' }])
+      .mockResolvedValueOnce([{ ...skill(0.6), band: 'developing' }]);
+    render(<QuizScreen />);
+    await screen.findByText('¿Cuánto es 1 + 1?');
+    // Contención (ADR-82): mientras se responde, ninguna pieza de foco.
+    expect(document.querySelectorAll('[data-focus]')).toHaveLength(0);
+    await effectsRun();
+    fireEvent.keyDown(window, { key: '2' });
+    await screen.findByText('Uno más uno es dos.');
+    fireEvent.keyDown(window, { key: 'Enter' });
+    const moved = await screen.findByRole('region', { name: i18n.t('quiz.skillsMoved') });
+    expect([...moved.querySelectorAll('[data-band]:not([data-testid="evidence-marks"])')].map((e) => e.getAttribute('data-band')))
+      .toEqual(['insufficient', 'developing']);
+    expect(moved.textContent).toContain('→');
+    // El veredicto sí: la nota es la única pieza de foco del resumen.
+    expect(document.querySelectorAll('[data-focus]')).toHaveLength(1);
+    expect(document.querySelector('[data-focus]')).toContainElement(screen.getByTestId('summary-grade'));
+  });
+
   it('responde con la tecla «2», pide confirmación al salir y resume antes → después', async () => {
     render(<QuizScreen />);
     await screen.findByText('¿Cuánto es 1 + 1?');
@@ -90,8 +112,10 @@ describe('QuizScreen v2', () => {
     expect(await screen.findByText('Habilidades de esta sesión')).toBeInTheDocument();
     // ADR-60: antes → después en bandas, no «20% → 45%».
     const moved = await screen.findByRole('region', { name: i18n.t('quiz.skillsMoved') });
-    // Las dos insignias de banda (antes y después); la marca de ADR-80 lleva su propio `data-band`.
-    expect([...moved.querySelectorAll('[data-band]:not([data-testid="evidence-marks"])')].map((e) => e.getAttribute('data-band'))).toEqual(['insufficient', 'insufficient']);
+    // 52.3.3: la banda no cambió (insuficiente antes y después) → un solo chip, sin
+    // «X → X». La marca de ADR-80 lleva su propio `data-band`.
+    expect([...moved.querySelectorAll('[data-band]:not([data-testid="evidence-marks"])')].map((e) => e.getAttribute('data-band'))).toEqual(['insufficient']);
+    expect(moved.textContent).not.toContain('→');
     expect(moved.textContent).not.toMatch(/%/);
     expect(screen.getByText(accuracyText('100% de precisión'))).toBeInTheDocument();
     // ADR-80 (oleada 2): la marca de la skill tras la sesión; con un intento

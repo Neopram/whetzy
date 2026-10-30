@@ -1,7 +1,11 @@
+/* 52.3.0 (ADR-82): Card toma el aspecto de Surface tono 1 — sin borde, con el
+   brillo superior — mientras las pantallas pasan a Surface en 52.3.x. */
 .card {
-  background: var(--le-surface);
-  border: 2px solid var(--le-border);
-  border-radius: var(--le-radius-lg);
+  background: var(--le-s1);
+  border: 0;
+  box-shadow: var(--le-shadow-inset);
+  border-radius: var(--le-radius-card);
+  color: var(--le-text);
   padding: var(--le-space-lg);
   width: 100%;
   text-align: left;
