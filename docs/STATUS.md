@@ -3427,3 +3427,45 @@ Rama `claude/youthful-allen-i8k7zb-auditoria-tracks`, desde `origin/master` (no 
 - Visual 88/88 sin regenerar: simula `providers: []`, que es justo el caso del formulario directo.
 - axe 0 en las vistas de métodos y de correo, en oscuro y claro, con proveedores simulados.
 - Las e2e con backend no corren aquí (no hay Docker).
+
+## 2026-10-30 — 53.3 cerrada y 53.4: primer día en neón
+
+- **53.3 DONE.** El dueño fusionó el #376 (`92b0309`). `check-deployed` 9/9 PASS, y el bundle servido
+  (`index-BE639VmI.js`) lleva «Continuar con correo».
+- «Alta paso 2» de la fila 53.4 es la n.º 47 del inventario (`docs/design/neon/inventario-pantallas-actuales.png`):
+  el paso de elegir ruta del onboarding.
+- **Onboarding en patrón A** (ADR-82 #2, ADR-86). Los cinco pasos son `QuestionCard`, el componente de la 52.2a
+  que hasta hoy solo enseñaba `/_ui`:
+  - barra por segmentos; el de la certificación entra creciendo cuando aparece;
+  - baldosas con icono propio (libro, birrete, estrella; el de cada ruta; barras de nivel; diana y empezar);
+  - las rutas por campo, cada campo un grupo con nombre;
+  - las teclas 1–9 eligen y ← vuelve;
+  - «Volver» a la vista no pierde lo elegido.
+- Volver y cambiar de ruta, o volver a «Aprender», suelta la certificación que ya no vale. Antes no había vuelta
+  atrás y no podía pasar.
+- **Las baldosas pasan de radios a botones con `aria-pressed`.** Elegir avanza, así que es una acción. En un grupo de
+  radios las flechas mueven la selección, y aquí ← vuelve. Además, las e2e siguen eligiendo por el nombre del botón.
+- Sale `styles/onboarding.css`, la última hoja global de componente. Se ajustan tres guardas, declarado:
+  - `css.soloModulos`: la quita de la lista;
+  - `pressable.opciones`: el onboarding ya no tiene opciones de respuesta;
+  - `fxLevel.pulsar`: su caso pasa a la baldosa de `QuestionCard`, que ahora también se queda quieta con efectos 0.
+- **Prueba de nivel:**
+  - la pregunta va en la tarjeta neón y las opciones llevan la línea fina;
+  - la letra va en su círculo, como en el quiz de la maestra;
+  - el reloj de la intro es el icono de estados;
+  - el contador va en mono.
+- **Hoy:** la pieza 3D (`bloque_cubos`) junto al título y el calendario en «Hoy toca», como en la lámina maestra.
+- **Tests:**
+  - `onboarding.patronA` es nuevo (6 tests) y `neon.primerDia` también (5);
+  - `components.questionCard` cambia de radios a botones y suma grupos, texto y volver;
+  - en total, 14 mutaciones en rojo.
+- **Visual:** 4 pantallas nuevas (onboarding, onboarding-rutas, prueba-nivel y hoy-nuevo): 32 capturas nuevas y 8 de
+  Hoy regeneradas, 120 en total.
+- **axe:** `visual.spec` gana `WHETZY_VISUAL_AXE=1`, que pasa axe sobre la API simulada, sin base de datos. Da 0 en
+  las 40 del primer día. Se comprobó que vigila: con el texto de las baldosas sin contraste, las 4 en oscuro fallan
+  por `color-contrast`.
+- `e2e/helpers.ts`: un comentario citaba la clase `headline` de la hoja vieja y `e2e.selectoresVivos` lo leía como
+  selector vivo. Se reescribe sin el selector.
+- Las e2e con backend no corren aquí, porque no hay Docker: `alumno`, `onboarding*`, `mobileNoScroll` y `entrada`.
+  Eligen por nombre de botón y por `data-testid`, y los dos se conservan.
+
