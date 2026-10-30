@@ -50,6 +50,9 @@ class StudySession(Base):
     # `question_id` ya respondido deja de coincidir sin una columna aparte
     # para "una vez": sirve para las dos partes del mismo hueco.
     current_question_id: Mapped[str | None] = mapped_column(String(64), nullable=True)
+    # 51.5: por qué se sirvió esa pregunta («review/mastery_weighting»,
+    # «forced»…); pasa a `Response.selection_policy` al responderla.
+    current_selection: Mapped[str | None] = mapped_column(String(48), nullable=True)
 
     responses: Mapped[list[Response]] = relationship(
         back_populates="session", cascade="all, delete-orphan", order_by="Response.created_at"
@@ -98,5 +101,10 @@ class Response(Base):
     elo_before: Mapped[float | None] = mapped_column(Float, nullable=True)
     elo_after: Mapped[float | None] = mapped_column(Float, nullable=True)
     expected_p: Mapped[float | None] = mapped_column(Float, nullable=True)
+    # 51.5: lo que hará falta el día que haya datos para evaluar el motor
+    # fuera de línea: la política que eligió la pregunta y la R de FSRS de la
+    # skill justo antes de responder (None si aún no tenía repaso).
+    selection_policy: Mapped[str | None] = mapped_column(String(48), nullable=True)
+    fsrs_r_before: Mapped[float | None] = mapped_column(Float, nullable=True)
 
     session: Mapped[StudySession] = relationship(back_populates="responses")

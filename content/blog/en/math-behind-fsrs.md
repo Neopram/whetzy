@@ -71,8 +71,8 @@ model each question as its own independent memory.
 
 We haven't published Whetzy-specific retention numbers comparing our FSRS
 scheduling against a naive fixed-interval baseline — that would need a proper
-A/B test with enough users to say something real, the same bar we're holding
-the DKT experiment to. The 20-30% figure above is FSRS's own published
+A/B test with enough users to say something real, the same bar any future
+DKT comparison will have to meet. The 20-30% figure above is FSRS's own published
 result from Anki data, not a Whetzy result, and we're saying so rather than
 letting the citation blur into a claim about us.
 

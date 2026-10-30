@@ -25,7 +25,6 @@ from sqlalchemy.exc import IntegrityError
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.orm import selectinload
 
-import app.services.dkt as _dkt
 from app.core.config import settings
 from app.models.content import Module, Question, Skill, Track
 from app.models.session import Response, StudySession
@@ -42,7 +41,6 @@ from app.schemas.session import (
     SelectionReason,
 )
 from app.services import content_quota, lesson_gate
-from app.services.ab_harness import get_cohort
 from app.services.engine import (
     BKTModel,
     Card,
@@ -446,6 +444,19 @@ async def _candidate_skill_ids(
     return unlocked_skill_ids, "all_mastered"
 
 
+def selection_label(reason: SelectionReason) -> str:
+    """Lo que se guarda de por qué se sirvió una pregunta (51.5)."""
+    return f"{reason.pool}/{reason.skill_strategy}" if reason.skill_strategy else reason.pool
+
+
+def retrievability_before(state: UserSkillState, now: datetime) -> float | None:
+    """La R de FSRS de la skill antes de esta respuesta (51.5); None sin repaso previo."""
+    last = _ensure_aware(state.updated_at)
+    if state.fsrs_stability <= 0 or last is None:
+        return None
+    return round(fsrs.retrievability(max(0, (now - last).days), state.fsrs_stability), 4)
+
+
 def _weighted_choice(items: list[str], weights: list[float], rng: Any = random) -> str:
     total = sum(weights)
     if total <= 0:
@@ -468,32 +479,9 @@ async def _select_skill(
     if len(candidate_skill_ids) == 1:
         return candidate_skill_ids[0], "single_candidate"
 
-    # A/B experiment (4.6): DKT cohort uses deep knowledge tracing predictions
-    if get_cohort(user.id) == "dkt":
-        history_result = await db.execute(
-            select(Question.skill_id, Response.correct)
-            .select_from(Response)
-            .join(Question, Response.question_id == Question.id)
-            .join(StudySession, Response.session_id == StudySession.id)
-            .where(
-                StudySession.user_id == user.id,
-                # Same evidence as the BKT arm (C3): placement answers seed
-                # UserSkillState once (`_seed_by_module`) and never go
-                # through `bkt.update`, so the DKT arm must not read them either
-                # or the A/B compares two different histories.
-                StudySession.mode != "placement",
-            )
-            .order_by(Response.created_at.desc())
-            .limit(100)
-        )
-        history_rows = history_result.all()
-        if history_rows:
-            history = [{"skill_id": r[0], "correct": bool(r[1])} for r in reversed(history_rows)]
-            predictions = _dkt.predict(history)
-            if predictions:
-                weights = [1.1 - predictions.get(sid, 0.5) for sid in candidate_skill_ids]
-                return _weighted_choice(candidate_skill_ids, weights), "dkt_prediction"
-
+    # 51.6 (dueño, 2026-10-27): sin brazo DKT. En producción no hay torch y
+    # la mitad de los alumnos elegía skill con una media móvil (`services/dkt.py`
+    # sin LSTM), no con DKT; el A/B comparaba BKT con esa heurística.
     states_result = await db.execute(
         select(UserSkillState.skill_id, UserSkillState.p_known).where(
             UserSkillState.user_id == user.id,
@@ -655,6 +643,7 @@ async def start_session(
                 )
 
     session.current_question_id = question_public.id if question_public else None
+    session.current_selection = selection_label(reason) if question_public and reason else None
     reviews_due = await count_due_reviews(db, user)
     await db.commit()
 
@@ -894,6 +883,7 @@ async def submit_answer(
 
     p_known_before = state.p_known
     elo_before = state.elo_rating
+    fsrs_r_before = retrievability_before(state, now)
     grade, expected_p = _apply_engines(
         state, question, correct, req.response_time_ms, question.expected_time_ms, now,
         source="practice", declared_unknown=declared_unknown,
@@ -914,6 +904,8 @@ async def submit_answer(
         elo_before=elo_before,
         elo_after=state.elo_rating,
         expected_p=expected_p,
+        selection_policy=session.current_selection,
+        fsrs_r_before=fsrs_r_before,
     )
     db.add(response)
     await db.flush()
@@ -994,6 +986,7 @@ async def submit_answer(
     session_accuracy = session.correct_count / max(1, session.questions_answered)
 
     session.current_question_id = next_question.id if next_question else None
+    session.current_selection = selection_label(next_reason) if next_reason else None
     missions_done, badges_new = await apply_quiz_event(db, user, correct, xp, combo)
     events = _fx_events(
         combo=combo,
