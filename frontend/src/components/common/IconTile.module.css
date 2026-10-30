@@ -1,0 +1,13 @@
+.tile {
+  display: inline-grid;
+  place-items: center;
+  flex-shrink: 0;
+  border-radius: var(--le-radius-md);
+  background: color-mix(in srgb, var(--c) 16%, var(--le-s2));
+  color: var(--c);
+  box-shadow: var(--le-shadow-inset);
+}
+
+.sm { width: 32px; height: 32px; font-size: var(--le-fs-base); }
+.md { width: 44px; height: 44px; font-size: var(--le-fs-lg); }
+.lg { width: 56px; height: 56px; font-size: var(--le-fs-xl); border-radius: var(--le-radius-lg); }

@@ -12,13 +12,14 @@
 
 /* ============ NAV ============ */
 .header {
-  /* Fija al hacer scroll, con desenfoque (2026-10-15). */
+  /* Fija al hacer scroll, con desenfoque (2026-10-15) tras la puerta del
+     cristal (52.1): sin efectos o con menos transparencia, sin desenfoque. */
   position: sticky;
   top: 0;
   z-index: 20;
   background: color-mix(in srgb, var(--le-bg) 85%, transparent);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: var(--le-glass-filter);
+  -webkit-backdrop-filter: var(--le-glass-filter);
   border-bottom: 1px solid var(--le-border);
 }
 .navContainer {
