@@ -18,13 +18,17 @@
 
 .header {
   position: sticky;
-  top: 0;
+  /* 53.6: bajo la barra superior (fija), como la lección; con `top: 0` quedaba
+     debajo de ella al bajar. En cristal, que no corta el halo del fondo. */
+  top: calc(var(--le-topbar-height) + env(safe-area-inset-top, 0px));
   z-index: 2;
   display: flex;
   align-items: center;
   gap: var(--le-space-sm);
   padding: var(--le-space-xs) 0;
-  background: var(--le-bg);
+  background: var(--le-glass-bg);
+  backdrop-filter: var(--le-glass-filter);
+  -webkit-backdrop-filter: var(--le-glass-filter);
 }
 
 .closeBtn {
@@ -33,11 +37,14 @@
   flex: none;
   min-width: 44px;
   min-height: 44px;
-  border-radius: var(--le-radius-sm);
-  color: var(--le-text-muted);
+  /* 53.6 (lámina 2): la ✕ en su círculo con la línea neón. */
+  border: 1px solid var(--le-neon-line);
+  border-radius: var(--le-radius-full);
+  background: var(--le-s1);
+  color: var(--le-text-secondary);
 }
 
-.closeBtn:hover { color: var(--le-text); background: var(--le-surface); }
+.closeBtn:hover { color: var(--le-text); border-color: var(--le-neon-line-strong); }
 
 .progressWrap { flex: 1; min-width: 0; }
 
@@ -51,6 +58,9 @@
 }
 
 .timer {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--le-space-2xs);
   min-width: 3ch;
   text-align: right;
 }
@@ -58,16 +68,20 @@
 .timerDanger { color: var(--le-danger-text); font-weight: var(--le-fw-bold); }
 
 .exitConfirm {
+  /* 53.6 (lámina 2 «Quiz · salir»): tarjeta neón centrada con su icono. */
   display: grid;
+  justify-items: center;
   gap: var(--le-space-sm);
-  padding: var(--le-space-md);
-  border: 1px solid var(--le-border);
-  border-radius: var(--le-radius-md);
-  background: var(--le-bg-elevated);
-  font-size: var(--le-fs-sm);
+  padding: var(--le-space-lg);
+  border: 1px solid var(--le-neon-line-strong);
+  border-radius: var(--le-radius-card);
+  background: var(--le-card-bg);
+  box-shadow: var(--le-shadow-inset), var(--le-neon-glow-strong);
+  font-size: var(--le-fs-md);
+  text-align: center;
 }
 
-.exitActions { display: flex; gap: var(--le-space-xs); }
+.exitActions { display: grid; gap: var(--le-space-xs); width: 100%; }
 
 .exitBtn { flex: 1; }
 
@@ -83,9 +97,11 @@
 
 .diffBadge,
 .xpBadge {
-  padding: 2px var(--le-space-xs);
-  border: 1px solid var(--le-border);
-  border-radius: var(--le-radius-sm);
+  /* 53.6: píldoras con la línea neón, como «0 XP» de la lámina. */
+  padding: 2px var(--le-space-sm);
+  border: 1px solid var(--le-neon-line);
+  border-radius: var(--le-radius-full);
+  background: var(--le-s1);
   font-size: var(--le-fs-xs);
   font-weight: var(--le-fw-semibold);
 }
@@ -136,14 +152,15 @@
 /* ── Pregunta ─────────────────────────────────────────────────────────── */
 
 .questionCard {
-  /* 52.3.3 (ADR-82): contención — la pregunta en s1, sin borde ni degradado. */
+  /* 53.6 (ADR-86 #3, lámina 2): la pregunta en la tarjeta neón con su halo. */
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: var(--le-space-md);
   padding: var(--le-space-lg);
+  border: 1px solid var(--le-neon-line);
   border-radius: var(--le-radius-card);
-  background: var(--le-s1);
-  box-shadow: var(--le-shadow-inset);
+  background: var(--le-card-bg);
+  box-shadow: var(--le-shadow-inset), var(--le-neon-glow);
 }
 
 .questionTop {
@@ -172,8 +189,8 @@
   flex: none;
   min-width: 44px;
   min-height: 44px;
-  border: 1px solid var(--le-border);
-  border-radius: var(--le-radius-sm);
+  border: 1px solid var(--le-neon-line);
+  border-radius: var(--le-radius-full);
   color: var(--le-text-muted);
   font-family: var(--le-font-mono);
   font-size: var(--le-fs-xs);
@@ -219,9 +236,9 @@
   width: 100%;
   min-height: 56px;
   padding: var(--le-space-sm) var(--le-space-md);
-  /* 52.3.3: opción en s2. El borde queda transparente en reposo (sin borde a la
-     vista) y lo usan los estados: elegida, acierto y fallo. */
-  border: 1px solid transparent;
+  /* 53.6 (hoja de estados y lámina 2): opción en s2 con la línea neón en reposo;
+     los estados (elegida, acierto, fallo) la cambian de color. */
+  border: 1px solid var(--le-neon-line);
   border-radius: var(--le-radius-lg);
   background: var(--le-s2);
   color: var(--le-text);
@@ -230,19 +247,19 @@
               transform var(--le-transition-press), box-shadow var(--le-transition-press);
 }
 
-.option:hover:not(:disabled) { border-color: var(--le-text-muted); }
+.option:hover:not(:disabled) { border-color: var(--le-neon-line-strong); }
 
 .optionLetter {
-  /* La letra se ve como una tecla (s3), sin borde. */
+  /* 53.6: la letra en un círculo con la línea neón, como el quiz de la maestra. */
   display: grid;
   place-items: center;
   flex: none;
   width: 2rem;
   height: 2rem;
-  border: 1px solid transparent;
-  border-radius: var(--le-radius-sm);
-  background: var(--le-s3);
-  color: var(--le-text-muted);
+  border: 1px solid var(--le-neon-line-strong);
+  border-radius: var(--le-radius-full);
+  background: var(--le-s1);
+  color: var(--le-brand-text);
   font-family: var(--le-font-mono);
   font-size: var(--le-fs-xs);
   font-weight: var(--le-fw-semibold);
@@ -258,7 +275,7 @@
 
 .optionIcon { flex: none; font-weight: var(--le-fw-bold); }
 
-.selected { border-color: var(--le-blue); background: var(--le-blue-light); }
+.selected { border-color: var(--le-brand); background: var(--le-brand-light); box-shadow: var(--le-neon-glow-strong); }
 
 .correct {
   /* El brillo, solo para el acierto (ADR-82). */
@@ -272,7 +289,7 @@
 
 .wrong {
   border-color: var(--le-red);
-  background: var(--le-surface);
+  background: var(--le-red-light);
 }
 
 .wrong .optionLetter,
@@ -361,20 +378,30 @@
 /* ── Explicación ──────────────────────────────────────────────────────── */
 
 .explanation {
+  /* 53.6 (lámina 2 «acierto» y «fallo»): la tarjeta entera en verde o en rojo. */
   position: relative;
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: var(--le-space-sm);
   padding: var(--le-space-lg);
-  border: 0;
-  border-left: 2px solid var(--le-red);
-  border-radius: var(--le-radius-md);
+  border: 1px solid var(--le-neon-line);
+  border-radius: var(--le-radius-card);
   background: var(--le-s1);
   box-shadow: var(--le-shadow-inset);
 }
 
 /* Tras un acierto, su explicación comparte el brillo verde. */
-.explanationOk { border-left-color: var(--le-green); box-shadow: var(--le-shadow-inset), var(--le-glow-success); }
+.explanationOk {
+  border-color: var(--le-green);
+  /* 6 %: con más, el botón de texto (brand-text) baja de 4,5:1 en claro (axe). */
+  background: color-mix(in srgb, var(--le-green) 6%, var(--le-s1));
+  box-shadow: var(--le-shadow-inset), var(--le-glow-success);
+}
+
+.explanationKo {
+  border-color: var(--le-red);
+  background: color-mix(in srgb, var(--le-red) 6%, var(--le-s1));
+}
 
 .explanationHeader {
   font-size: var(--le-fs-xs);
@@ -491,12 +518,15 @@
 }
 
 .summaryStat {
+  /* 53.6 (lámina 2 «Recuento»): tres fichas neón, cada una con su icono. */
   display: grid;
+  justify-items: center;
   gap: var(--le-space-2xs);
   padding: var(--le-space-sm);
+  border: 1px solid var(--le-neon-line);
   border-radius: var(--le-radius-card);
-  background: var(--le-s2);
-  box-shadow: var(--le-shadow-inset);
+  background: var(--le-card-bg);
+  box-shadow: var(--le-shadow-inset), var(--le-neon-glow);
 }
 
 .summaryStatVal {
@@ -530,6 +560,7 @@
   gap: var(--le-space-2xs) var(--le-space-sm);
   min-height: 44px;
   padding: var(--le-space-xs) var(--le-space-md);
+  border: 1px solid var(--le-neon-line);
   border-radius: var(--le-radius-card);
   background: var(--le-s1);
   box-shadow: var(--le-shadow-inset);
@@ -601,5 +632,7 @@
 
 /* 47.5: el canto en relieve toma el color del estado. */
 .option.selected { --pressable-edge: color-mix(in srgb, var(--le-blue) 55%, var(--le-shadow-mix)); }
+
+.exitIcon { display: block; }
 .option.correct { --pressable-edge: color-mix(in srgb, var(--le-green) 55%, var(--le-shadow-mix)); }
 .option.wrong { --pressable-edge: color-mix(in srgb, var(--le-red) 55%, var(--le-shadow-mix)); }
