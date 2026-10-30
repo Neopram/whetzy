@@ -2192,6 +2192,7 @@ y por Workflow «por lotes», con la sesión parando antes de cada lote nuevo pa
 | 2 | **Enmienda ADR-84 #4** («el contenido que producen las sesiones va el último»): ahora va en paralelo a los PR de producto | — |
 | 3 | **Orden:** primero las 113 preguntas de práctica que faltaban en las certificaciones (AIF-C01 +75, PCEP +33, AZ-900 +5). Después, los tracks a 32 × 10. Las 821 reservadas siguen siendo del dueño (ADR-84 #3) | `catalog_coverage.py` |
 | 4 | **Un lote = un track = un PR.** La sesión para e informa antes de cada lote nuevo: aceptadas, descartadas, defectos por etiqueta, tokens reales y coste por pregunta. El lote siguiente espera al «sí» del dueño | `PLAN_CONTENIDO.md` §7 |
+| 5 | **Qué es una gemela** (dueño, 2026-10-30, en el chat tras el §7 de #375): una pregunta que evalúa el mismo hecho, con la misma respuesta o trampa, que otra de la **misma certificación** (práctica o simulacro reservado) o de **otra certificación**. Repetir un hecho de un track de aprendizaje (p. ej. el track01 en PCEP) es refuerzo, no gemela. Lo que se evita es filtrar el simulacro y duplicar la práctica de un examen | `docs/PLAN_CONTENIDO.md` §7 (lote 2) |
 
 ---
 
