@@ -31,6 +31,8 @@ import { AxeBuilder } from '@axe-core/playwright';
  * 53.6 añade el acierto, el fallo y el «¿Salir?» del quiz: 20 pantallas, 160
  * capturas.
  *
+ * 53.7 añade Hoy con las misiones del día desplegadas: 21 pantallas, 168 capturas.
+ *
  * Con `WHETZY_VISUAL_AXE=1` cada pantalla pasa además axe (WCAG 2.2 AA) sobre la
  * misma API simulada: `e2e/accessibility.spec.ts` necesita backend y base de
  * datos, y así se puede comprobar una oleada de UI sin ellos.
@@ -208,6 +210,20 @@ const PANTALLAS: Pantalla[] = [
   },
   { id: 'practica', signedIn: true, url: '/', abre: async (p) => { await expect(p.getByTestId('home-next')).toBeVisible(); await goto(p, 'practice'); }, listo: 'text=/Práctica adaptativa|Adaptive practice/' },
   { id: 'catalogo', signedIn: true, url: '/', abre: async (p) => { await expect(p.getByTestId('home-next')).toBeVisible(); await goto(p, 'marketplace'); }, listo: 'text=/Ver temario|View syllabus|See syllabus/' },
+  // 53.7: volver mañana.
+  {
+    id: 'hoy-misiones', signedIn: true, url: '/',
+    abre: async (p) => {
+      await expect(p.getByTestId('home-next')).toBeVisible();
+      // A 390 px la barra inferior (fija) tapa el botón y el clic no llega: se pulsa con el teclado.
+      await p.getByRole('button', { name: /^(Misiones del día|Daily missions)/ }).focus();
+      await p.keyboard.press('Enter');
+      // Sin el anillo de foco del teclado en la captura.
+      await p.evaluate(() => (document.activeElement as HTMLElement | null)?.blur());
+      await p.locator('#home-missions').scrollIntoViewIfNeeded();
+    },
+    listo: '#home-missions',
+  },
   // 53.6: practicar.
   {
     id: 'quiz-acierto', signedIn: true, url: '/',

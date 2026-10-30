@@ -3568,3 +3568,26 @@ Rama `claude/youthful-allen-i8k7zb-auditoria-tracks`, desde `origin/master` (no 
 - **Visual:** pantallas nuevas `quiz-acierto`, `quiz-fallo` y `quiz-salir`, y `quiz-pregunta` y `quiz-resumen`
   regeneradas: 160 en total. axe 0 en las 40 variantes del quiz.
 
+## 2026-10-30 — 53.5 y 53.6 cerradas; 53.7: volver mañana en neón
+
+- **53.5 y 53.6 DONE.** El dueño fusionó el #379 (`fd8f20f`). `check-deployed` 9/9 PASS, con el bundle
+  `index-1cB29Kkn.js`. Hubo una primera pasada en FAIL porque esperé al bundle equivocado: el anterior ya era el del
+  `master` previo (`ba343a2`). Sus filas completas van a `LEDGER_HISTORY` §W.
+- **Practicar** (maestra):
+  - cada modo es una tarjeta neón;
+  - el icono va en su círculo con la línea neón;
+  - la adaptativa lleva la diana de la maestra (antes, el cerebro) y línea y halo fuertes.
+- **Misiones** (lámina 1, «Hoy · misiones del día»):
+  - cada fila es neón, con un icono por tipo en su círculo. Los tipos son los de `gamification/service.py`:
+    `questions_answered` libro, `correct_answers` diana, `xp_earned` estrella y `perfect_combo` rayo;
+  - la completada va en verde, con el icono de acierto;
+  - la barra pasa a cian (antes, oro).
+- **Hoy:** la racha y el botón de las misiones son baldosas neón, y la llama va en su círculo.
+- **Tests:** `neon.volverManana` nuevo (5 tests), con 7 mutaciones, todas en rojo.
+- **Visual:**
+  - pantalla nueva `hoy-misiones` (las misiones desplegadas): 168 en total;
+  - `hoy`, `hoy-nuevo` y `practica` regeneradas;
+  - axe 0 en las 32 de Hoy y Practicar.
+  - A 390 px la barra inferior fija tapa el botón de las misiones: la prueba lo pulsa con el teclado y le quita el
+    foco antes de capturar.
+

@@ -41,7 +41,7 @@
 
 | Serie | Nombre | DONE/Total | % | Abiertas |
 |---|---|---|---|---|
-| 53 | Whetzy idéntico a las maquetas neón | 5/13 | 38 % | 53.5, 53.6, 53.7, 53.8, 53.9, 53.10 +2 |
+| 53 | Whetzy idéntico a las maquetas neón | 7/13 | 54 % | 53.7, 53.8, 53.9, 53.10, 53.11, 53.12 |
 | 52 | La interfaz al nivel gráfico de las referencias | 3/8 | 38 % | 52.2, 52.4, 52.5, 52.6, 52.7 |
 | 51 | El motor medido y mejorado, solo con código | 6/7 | 86 % | 51.4 |
 | 50 | Decisiones del dueño del 2026-10-27 | 2/7 | 29 % | 50.2, 50.3, 50.4, 50.5, 50.6 |
@@ -571,9 +571,9 @@ uno. Sin H.11 y H.SEED, nada de esta serie existe para un usuario.
 | 53.2 | **1** | Arte: hojas de iconos 1–4 a SVG/WebP, guarda… | **DONE** — #373 y #374 | → §W |
 | 53.3 | **1** | Primer contacto: Landing (52.7), Registro/Acceso (patrón… | **DONE** — #376 | → §W |
 | 53.4 | **1** | Primer día: Onboarding (patrón A), Prueba de nivel, Alta paso 2… | **DONE** — #378 | → §W |
-| 53.5 | **1** | Elegir y aprender: Rutas, Catálogo, Camino, Detalle de habilidad, Lección | DOING — DONE al fusionar su PR: camino en lista (dueño: fuera el zigzag), buscador del catálogo, detalle de habilidad y lección neón; 10 mutaciones en rojo; visual 136; axe 0 | lámina 1 y 2 |
-| 53.6 | **1** | Practicar: Quiz (pregunta, acierto, fallo, salir), Resumen, Recuento, Fin de sesión, Ceremonia | DOING — DONE al fusionar su PR: quiz, salir, recuento y ceremonia neón; 7 mutaciones en rojo; visual 160; axe 0 | lámina 2 |
-| 53.7 | **2** | Volver mañana: Hoy con misiones y racha, Practicar (adaptativa y repaso) | TODO | láminas 1 y 2 |
+| 53.5 | **1** | Elegir y aprender: Rutas, Catálogo, Camino, Detalle de… | **DONE** — #379 | → §W |
+| 53.6 | **1** | Practicar: Quiz (pregunta, acierto, fallo, salir)… | **DONE** — #379 | → §W |
+| 53.7 | **2** | Volver mañana: Hoy con misiones y racha, Practicar (adaptativa y repaso) | DOING — DONE al fusionar su PR: Practicar, misiones y tira de Hoy neón; 7 mutaciones en rojo; visual 168; axe 0 | láminas 1 y 2 |
 | 53.8 | **1** | Certificarse: Hoy por dominios, Preparación, Evidencia, Simulacro (intro, en curso, confirmar, resultado), Examen certificador, Checkout, Certificado | TODO | lámina 3; 65/90 y los 4 dominios reales |
 | 53.9 | **2** | Social: Liga, Duelo (reto, en curso, desenlace), Perfil público | TODO | hoja de estados |
 | 53.10 | **2** | Lo mío: Yo, Estadísticas, Cartera, Ajustes, Tutor | TODO | hoja de estados; sin porcentajes del modelo |

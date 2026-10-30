@@ -5,6 +5,20 @@ Versioning: [Semantic Versioning](https://semver.org/)
 
 ---
 
+## [Unreleased] — 2026-10-30 (volver mañana en neón)
+
+**ES**
+
+- Practicar estrena el acabado neón: cada modo con su icono en un círculo, y la práctica adaptativa destacada.
+- Las misiones del día llevan un icono según lo que piden, una barra cian y, al completarlas, el check verde.
+- En Hoy, la racha y las misiones van en tarjetas neón, y la llama en su círculo.
+
+**EN**
+
+- Practice gets the neon finish: each mode with its icon in a circle, and adaptive practice highlighted.
+- Daily missions show an icon for what they ask, a cyan bar and, once done, the green check.
+- On Today, the streak and the missions sit on neon cards, with the flame in its circle.
+
 ## [Unreleased] — 2026-10-30 (práctica en neón)
 
 **ES**
