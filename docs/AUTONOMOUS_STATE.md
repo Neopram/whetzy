@@ -41,7 +41,7 @@
 
 | Serie | Nombre | DONE/Total | % | Abiertas |
 |---|---|---|---|---|
-| 53 | Whetzy idéntico a las maquetas neón | 0/13 | 0 % | 53.0, 53.1, 53.2, 53.3, 53.4, 53.5 +7 |
+| 53 | Whetzy idéntico a las maquetas neón | 2/13 | 15 % | 53.2, 53.3, 53.4, 53.5, 53.6, 53.7 +5 |
 | 52 | La interfaz al nivel gráfico de las referencias | 3/8 | 38 % | 52.2, 52.4, 52.5, 52.6, 52.7 |
 | 51 | El motor medido y mejorado, solo con código | 6/7 | 86 % | 51.4 |
 | 50 | Decisiones del dueño del 2026-10-27 | 2/7 | 29 % | 50.2, 50.3, 50.4, 50.5, 50.6 |
@@ -566,9 +566,9 @@ uno. Sin H.11 y H.SEED, nada de esta serie existe para un usuario.
 
 | ID | PRI | Tarea | Estado | Criterio de aceptación |
 |---|---|---|---|---|
-| 53.0 | **1** | Maquetas en `docs/design/neon/` con guía, ADR-86 y esta serie | DOING — #371: PNG y README en `22c1974`; ADR-86 y filas en este PR | `check_docs` PASS |
-| 53.1 | **1** | Reacabado global: tokens neón en oscuro y claro, los componentes de 52.2, barra inferior flotante con píldora y cabecera 🔥/⚡/⚙ | DOING — PR en borrador: tokens `--le-neon-*`/`--le-cta-*`, Card, Surface, FocusCard, Button, QuestionCard, BandChip, IconTile, StatTile, barras; 3 guardas de ADR-82 #4 actualizadas a ADR-86 #3 y `tokens.neon` nueva (10 mutaciones en rojo); 88 capturas visuales regeneradas; axe 0 en `/_ui`. Los campos de texto no tienen componente común: van con su pantalla (53.3) | guardas `tokens.*` y `uiKit.completo` verdes; cristal y brillo apagados con `data-fx="0"` |
-| 53.2 | **1** | Arte: hojas de iconos 1–4 a SVG/WebP, guarda `iconosPropios` ampliada a OpenAI, piezas 3D en WebP y portadas | TODO | guarda mutada en rojo; ningún logo de marca |
+| 53.0 | **1** | Maquetas en `docs/design/neon/` con guía, ADR-86 y esta serie | DONE — #371 (`2f988d7`): PNG y README (`22c1974`), ADR-86 y filas 53.x (`aac16de`); check_docs PASS | `check_docs` PASS |
+| 53.1 | **1** | Reacabado global: tokens neón en oscuro y claro, los componentes de 52.2, barra inferior flotante con píldora y cabecera 🔥/⚡/⚙ | DONE — #372 (`d449c3e`): tokens neón, componentes comunes y barras; 3 guardas pasadas a ADR-86 #3 y `tokens.neon` nueva (10 mutaciones en rojo); vitest 1885/1885; 88 capturas visuales regeneradas; axe 0 en `/_ui`; check-deployed PASS 9/9 (10-30). Los campos de texto van con su pantalla (53.3) | guardas `tokens.*` y `uiKit.completo` verdes; cristal y brillo apagados con `data-fx="0"` |
+| 53.2 | **1** | Arte: hojas de iconos 1–4 a SVG/WebP, guarda `iconosPropios` ampliada a OpenAI, piezas 3D en WebP y portadas | DOING — iconos: 69 WebP neón (22 de juego, 35 de rutas, 12 de estado) con procedencia OpenAI en XMP; `hoja_a_webp.py`; guarda `iconosPropios` sobre WebP con el SHA de la hoja (5 mutaciones en rojo). Faltan piezas 3D y portadas | guarda mutada en rojo; ningún logo de marca |
 | 53.3 | **1** | Primer contacto: Landing (52.7), Registro/Acceso (patrón B), Verificar correo, Restablecer | TODO | prerender ES/EN; axe 0 |
 | 53.4 | **1** | Primer día: Onboarding (patrón A), Prueba de nivel, Alta paso 2, Hoy de alumno nuevo | TODO | lámina maestra |
 | 53.5 | **1** | Elegir y aprender: Rutas, Catálogo, Camino, Detalle de habilidad, Lección | TODO | lámina 1 y 2 |

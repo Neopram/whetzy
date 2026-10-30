@@ -5,6 +5,22 @@ Versioning: [Semantic Versioning](https://semver.org/)
 
 ---
 
+## [Unreleased] — 2026-10-30 (iconos neón)
+
+**ES**
+
+- Los iconos de rutas, racha, ligas, misiones y logros son los nuevos neón: con volumen y brillo, en los dos
+  temas.
+- Cada ruta de certificación tiene el suyo. AWS Solutions Architect ya no comparte icono con Cloud
+  Practitioner.
+
+**EN**
+
+- Track, streak, league, mission and achievement icons are the new neon ones, with depth and glow, in both
+  themes.
+- Each certification track has its own. AWS Solutions Architect no longer shares its icon with Cloud
+  Practitioner.
+
 ## [Unreleased] — 2026-10-30 (primer paso del acabado neón)
 
 **ES**
