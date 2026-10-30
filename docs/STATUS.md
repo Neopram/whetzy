@@ -3315,4 +3315,9 @@ Rama `claude/youthful-allen-i8k7zb-auditoria-tracks`, desde `origin/master` (no 
   un Workflow Sonnet (escritor, revisor, corrector) reescribió solo opciones de 26 de práctica y 53 reservadas,
   sin tocar clave ni enunciado. Queda en 22 % / 28 % (práctica) y 28 % / 28 % (reservadas), a propósito no en 0:
   «nunca la más corta ni la más larga» sería otra pista. Coste: 3,2 M + 4,3 M de tokens.
+- El cuarto §7 lo refutó: al reescribir, el prompt pedía quitar absolutos de los distractores, y algunos pasaron a
+  ser defendibles («Both models can receive the same risk rating…»). Un juez Sonnet repasó los 130 distractores
+  cambiados contra la fuente y su versión anterior: 33 debilitados, reparados en 28 preguntas (casi todos vuelven
+  al sentido original, con su «only»); la revisión de lo reparado dio 0 blocker, 0 major, 9 minor. 3,1 M de tokens.
+  Lección: en la variante de longitud, el absoluto que hace falso un distractor se conserva.
 

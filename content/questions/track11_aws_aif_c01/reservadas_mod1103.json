@@ -303,7 +303,7 @@
       ],
       "options_en": [
         "The agent discards the observation and returns the model's first answer.",
-        "The observation is saved in a vector index and the agent ends the session with no further steps.",
+        "The observation is saved in a vector index and the agent ends the session.",
         "The agent restarts the conversation and wipes the history so that the observation has no influence.",
         "The agent adds the observation to the base prompt and decides whether to iterate again."
       ],
@@ -393,15 +393,15 @@
       "question_en": "A team notices that its Amazon Bedrock agent gave an unexpected answer. They want to review, step by step, which prompts the foundation model received, what it returned, how the called APIs responded, and which knowledge bases were queried. What should they do?",
       "options_es": [
         "Activar la traza al invocar el agente y revisar su razonamiento, acciones y observaciones",
-        "Habilitar el preprocesamiento, que revisa la entrada del usuario antes de orquestar",
+        "Habilitar el preprocesamiento, que revisa cada entrada del usuario antes de orquestar",
         "Leer el historial de conversación conservado entre solicitudes, que se usa para mejorar la precisión del agente",
-        "Esperar a que el bucle de orquestación termine y examinar la respuesta final entregada al usuario final"
+        "Esperar a que el bucle de orquestación termine y analizar únicamente la respuesta final entregada al usuario"
       ],
       "options_en": [
         "Turn on the trace when invoking the agent and review its rationale, actions, and observations",
         "Enable preprocessing, which checks each user input before orchestration begins",
         "Read the conversation history kept across requests, which is used to improve the agent's accuracy",
-        "Wait for the orchestration loop to finish and examine the final response delivered to the end user"
+        "Wait for the orchestration loop to finish and analyze only the final response delivered to the user"
       ],
       "correct_index": 0,
       "explanation_es": "La traza del agente reúne, en cada paso, el prompt enviado al modelo fundacional, lo que este devuelve, las respuestas de las API y las consultas a bases de conocimiento, y sirve para entender el razonamiento del agente. El preprocesamiento sirve para validar la entrada del usuario, no para registrar los pasos internos. El historial de conversación se usa para enriquecer el prompt de orquestación y mejorar la precisión, y la respuesta final no muestra lo ocurrido en cada paso del bucle.",
@@ -489,15 +489,15 @@
       "question_en": "A team fine-tunes a model in Amazon Bedrock using images stored in Amazon S3, but the service cannot access them. What should they configure?",
       "options_es": [
         "Añadir al rol de servicio de personalización una política IAM que cubra las carpetas de S3 usadas",
-        "Hacer públicas las imágenes del bucket de S3 para que Bedrock pueda leerlas sin necesitar una política",
+        "Hacer públicas las imágenes del bucket de S3 para que Bedrock pueda leerlas sin necesitar ninguna política",
         "Asignar la política IAM al usuario que lanza el trabajo, no al rol de servicio",
-        "Dar acceso al bucket en general y colocar las rutas del conjunto de datos en la carpeta que resulte cómoda"
+        "Dar acceso a otra parte del bucket y colocar las rutas del conjunto de datos en carpetas que la política no menciona"
       ],
       "options_en": [
         "Add an IAM policy to the model customization service role that covers the S3 folders in use",
-        "Make the images in the S3 bucket public so Bedrock can read them without needing a policy",
+        "Make the images in the S3 bucket public so Bedrock can read them without any policy",
         "Attach the IAM policy to the user who starts the job instead of the service role",
-        "Grant access to the bucket in general, and keep the dataset paths in the S3 folder that is convenient"
+        "Grant access to another part of the bucket and keep the dataset paths in folders that the policy does not name"
       ],
       "correct_index": 0,
       "explanation_es": "Bedrock accede a las imágenes mediante el rol de servicio de personalización de modelos, así que ese rol necesita una política IAM que cubra las carpetas de S3 donde están los archivos. Además, las rutas del conjunto de entrenamiento deben estar dentro de las carpetas que la política indica, no en cualquier carpeta del bucket. Hacer públicas las imágenes o asignar la política a un usuario no es lo indicado.",
@@ -561,13 +561,13 @@
       "question_en": "A team runs a steady, high-volume workload on a model in Amazon Bedrock with Provisioned Throughput and wants a lower hourly price. Which purchasing decision achieves that?",
       "options_es": [
         "Elegir la modalidad sin compromiso, porque cuanto menor es el plazo, mayor es el descuento",
-        "Renovar cada mes un plazo corto, porque los compromisos breves se descuentan más",
+        "Renovar un plazo corto una y otra vez, porque cuanto más breve es, mayor es el descuento",
         "Firmar un compromiso más largo, como el de seis meses, que rebaja la tarifa abonada",
         "Pactar un plazo intermedio, porque el máximo descuento está a mitad de escala"
       ],
       "options_en": [
-        "Choose the no-commitment option, since a shorter term earns the bigger discount per hour",
-        "Renew a one-month term every month, since brief commitments are discounted more",
+        "Choose the no-commitment option, since a shorter term earns a bigger discount",
+        "Renew a short term over and over, because the shorter it is, the bigger the discount",
         "Sign a longer commitment, like the six-month one, which cuts the rate you pay",
         "Agree to a mid-length term, since the biggest discount sits mid-range"
       ],
@@ -824,14 +824,14 @@
       "question_es": "Una empresa lanza un asistente basado en RAG y necesita decidir con precisión qué usuarios pueden acceder a la aplicación. ¿Qué enfoque es el habitual en AWS?",
       "question_en": "A company is launching a RAG-based assistant and must decide precisely which users can access the application. Which approach is typical on AWS?",
       "options_es": [
-        "Configurar barreras de protección para que el modelo rechace las peticiones de usuarios no autorizados",
+        "Configurar barreras de protección para que el modelo rechace las peticiones de usuarios no autorizados de la aplicación",
         "Definir políticas, roles y permisos con AWS Identity and Access Management (IAM)",
         "Ajustar el recuperador para que clasifique peor los resultados de usuarios no autorizados",
         "Añadir conectores que clonen la base vectorial para cada usuario"
       ],
       "options_en": [
-        "Configure guardrails so the model refuses prompts from unauthorized users of the app",
-        "Define policies, roles, and permissions with AWS Identity and Access Management",
+        "Configure guardrails so the model refuses prompts from unauthorized users of the application",
+        "Define policies, roles, and permissions with AWS Identity and Access Management (IAM)",
         "Tune the retriever to rank unauthorized users' results lower",
         "Add connectors that give each user their own copy of the vector database"
       ],
@@ -850,13 +850,13 @@
       "options_es": [
         "El modelo recortó el prompt; el recuento refleja solo la parte que llegó a procesar",
         "Refleja únicamente lo leído de la caché; los tokens nuevos no se informan en ningún campo",
-        "Es un fallo de medición; ese campo debe mostrar el total enviado",
+        "Es un fallo de medición; ese campo debería mostrar siempre el total enviado",
         "Cuenta solo los tokens no cacheados; el total suma lo leído y lo escrito en caché"
       ],
       "options_en": [
         "The model cut the prompt short; the count reflects only the part it got to process",
         "It reflects only what was read from the cache; newly processed tokens are reported in no field",
-        "It is a metering bug; that field should show the full input total sent",
+        "It is a metering bug; that field should always show the full input total sent",
         "It counts only uncached tokens; the full total adds cache reads and cache writes"
       ],
       "correct_index": 3,

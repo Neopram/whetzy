@@ -10,13 +10,13 @@
       "options_es": [
         "Es la etiqueta observada, es decir, el resultado que el modelo aprende a predecir en el entrenamiento",
         "Es la etiqueta predicha, es decir, el resultado que el modelo asigna a cada muestra",
-        "Es la columna categórica que forma subgrupos para calcular la disparidad demográfica condicional",
+        "Es la columna categórica que forma subgrupos solo para calcular una métrica concreta del conjunto de datos",
         "Es la faceta, es decir, la columna con los atributos respecto a los cuales se mide el sesgo"
       ],
       "options_en": [
         "It is the observed label, meaning the outcome the model is trained to learn to predict",
         "It is the predicted label, meaning the outcome the model assigns to each sample",
-        "It is the categorical column that forms subgroups to calculate conditional demographic disparity",
+        "It is the categorical column that forms subgroups only to compute one specific metric on the whole dataset",
         "It is the facet, meaning the column holding the attributes against which bias is measured"
       ],
       "correct_index": 3,
@@ -129,13 +129,13 @@
       "question_en": "A team believes that checking for bias is a one-time gate performed before training. According to the SageMaker Clarify approach, at which points of the ML lifecycle can bias be assessed?",
       "options_es": [
         "Una vez, sobre los datos sin procesar, porque tras el entrenamiento ya no se pueden calcular métricas",
-        "Tras el despliegue, porque los datos previos al entrenamiento ya están libres de sesgo",
+        "Solo tras el despliegue, porque los datos previos al entrenamiento ya están libres de sesgo",
         "Solo durante el entrenamiento, mientras el optimizador actualiza los pesos",
         "Antes y después de entrenar, y con vigilancia frente a líneas base tras el despliegue"
       ],
       "options_en": [
         "Once, on the raw data, because metrics can no longer be computed after training",
-        "After deployment, because the data is already free of bias before training takes place",
+        "Only after deployment, because the data is already free of bias before training takes place",
         "Only during training, while the optimizer updates the weights",
         "Pre-training, post-training, and ongoing comparison with baselines once deployed"
       ],
@@ -345,15 +345,15 @@
       "question_en": "A team documents two models in SageMaker Model Cards: one that approves loan applications and one that sorts emails by category. Which statement about the risk rating field is consistent with the documentation?",
       "options_es": [
         "El modelo de préstamos puede recibir un nivel de riesgo mayor, porque el riesgo varía según el caso de uso",
-        "Ambos modelos pueden recibir el mismo nivel de riesgo, porque este depende del formato de la tarjeta",
-        "El nivel puede derivarse automáticamente de las métricas de precisión, así que nadie lo asigna a mano en la tarjeta",
-        "Cada modelo puede tener un nivel de riesgo fijado por su tipo de algoritmo, sin importar el caso de uso concreto al que sirva"
+        "Ambos modelos reciben el mismo nivel de riesgo, porque este depende solo del formato de la tarjeta",
+        "El nivel se deriva automáticamente de las métricas de precisión, así que nadie lo asigna a mano en la tarjeta",
+        "Cada modelo tiene un nivel de riesgo fijado por su tipo de algoritmo, sin importar el caso de uso al que sirva"
       ],
       "options_en": [
         "The loan model can be rated as higher risk, since risk varies with the use case that each model serves",
-        "Both models can receive the same risk rating, because the value depends on the format of the model card",
-        "The rating can be derived automatically from the model's accuracy metrics, so no one sets it by hand on the card",
-        "Each model can have a risk rating set by its algorithm type, whatever use case it serves"
+        "Both models receive the same risk rating, because the value depends only on the format of the model card",
+        "The rating is derived automatically from the model's accuracy metrics, so no one has to set it by hand on the card",
+        "Each model has a risk rating fixed by its algorithm type, regardless of the use case it serves"
       ],
       "correct_index": 0,
       "explanation_es": "La tarjeta ofrece un campo para clasificar el riesgo porque los modelos se crean para casos de uso con niveles de riesgo distintos, y aprobar préstamos puede implicar más riesgo que clasificar correos. Por eso no encajan un mismo valor para todos, un nivel fijado por el algoritmo ni uno calculado sin intervención, ya que el campo lo categoriza el equipo según el caso de uso.",

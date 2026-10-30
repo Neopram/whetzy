@@ -385,13 +385,13 @@
     "question_es": "Un equipo nuevo en Amazon Bedrock quiere usar un modelo de Anthropic. ¿Qué puede tener que hacer una persona que lo usa por primera vez antes de acceder a él?",
     "question_en": "A team new to Amazon Bedrock wants to use an Anthropic model. What may a first-time user need to do before getting access to it?",
     "options_es": [
-      "Pedir a AWS Support que active el acceso, porque los modelos vienen desactivados",
+      "Pedir a AWS Support que active el acceso, porque todos los modelos vienen desactivados",
       "Comprar Provisioned Throughput para el modelo antes de poder probarlo",
       "Enviar la descripción del caso de uso antes de acceder por primera vez",
       "Entrenar el modelo con sus propios datos para activar la licencia"
     ],
     "options_en": [
-      "Ask AWS Support to turn on access, because models are disabled until requested",
+      "Ask AWS Support to turn on access, because by default every model is disabled",
       "Buy Provisioned Throughput for the model before trying it",
       "Submit a description of the use case before first accessing it",
       "Train the model on its own data to activate the license"
@@ -418,7 +418,7 @@
       "Cambiar a un modelo de texto, porque el playground solo admite modelos de texto"
     ],
     "options_en": [
-      "Ask AWS Support to enable access first, since embeddings models ship disabled",
+      "Ask AWS Support to enable access, since embeddings models ship disabled",
       "Call the model via the API, since the playground can't run embeddings",
       "Fine-tune the model first so it shows up in the chat playground",
       "Switch to a text model, because the playground only supports text models"
@@ -925,13 +925,13 @@
     "question_es": "Tras el cambio de nombre de Amazon SageMaker a Amazon SageMaker AI, un equipo se pregunta qué hacer con sus recursos de CloudFormation AWS::SageMaker y sus políticas administradas con prefijo AmazonSageMaker. ¿Qué ocurre?",
     "question_en": "After Amazon SageMaker was renamed Amazon SageMaker AI, a team wonders what to do with its AWS::SageMaker CloudFormation resources and its AmazonSageMaker-prefixed managed policies. What applies?",
     "options_es": [
-      "Se conserva el espacio de nombres de la API, pero lo demás pasa a llevar la nueva marca SageMaker AI",
+      "Solo se conserva el espacio de nombres de la API; CloudFormation y las políticas administradas se renombran",
       "Los recursos de CloudFormation pasan a un prefijo nuevo con la marca SageMaker AI, mientras que las políticas administradas conservan el suyo",
       "Ambos siguen con sus nombres actuales, porque esos espacios heredados no se tocan para no romper lo ya existente",
       "Las políticas administradas pasan a un prefijo nuevo con la marca SageMaker AI, mientras que los recursos de CloudFormation conservan el suyo"
     ],
     "options_en": [
-      "The API namespace is kept, but everything else moves to the new SageMaker AI branding",
+      "Only the API namespace is kept; CloudFormation and the managed policies are renamed",
       "The CloudFormation resources move to a new prefix with the SageMaker AI branding, while the managed policies keep theirs",
       "Both keep their current names, because these legacy namespaces are left alone so that existing setups do not break",
       "The managed policies move to a new prefix with the SageMaker AI branding, while the CloudFormation resources keep theirs"
@@ -1252,13 +1252,13 @@
       "Publicar una nueva versión y actualizar el alias para que apunte a ella",
       "Eliminar el bot anterior y recrearlo con el mismo nombre para que los clientes se reconecten solos",
       "Lanzar una nueva compilación de cada aplicación cliente con el número de versión fijado en el código",
-      "Crear un alias por cliente y copiar los cambios a mano"
+      "Crear un bot por cliente y copiar los cambios a mano en cada uno"
     ],
     "options_en": [
       "Publish a new version and update the alias so it points to that version",
       "Delete the old bot and recreate it with the same name so clients reconnect automatically",
       "Release a new build of every client application with the version number hard-coded",
-      "Create one alias per client and copy the changes by hand"
+      "Create a bot per client and copy the changes manually to each one"
     ],
     "correct_index": 0,
     "correct_answer_es": null,
@@ -1304,13 +1304,13 @@
     "question_en": "A developer wants an Amazon Lex V2 conversation to follow different paths depending on the user's answers, but the team does not want to write and maintain Lambda code for that logic. What can they use?",
     "options_es": [
       "Activar Assisted NLU para que un modelo de lenguaje grande elija el camino de toda la conversación",
-      "Añadir más frases de ejemplo a la intención",
+      "Ampliar las frases de ejemplo de la intención con cada respuesta posible",
       "Crear un idioma independiente para cada camino que pueda tomar el bot",
       "Usar bifurcación condicional para ramificar conversaciones complejas del bot"
     ],
     "options_en": [
       "Enable Assisted NLU so that a large language model chooses the path of the whole conversation",
-      "Add more sample phrases to the intent",
+      "Extend the intent's sample phrases with every possible answer",
       "Create a separate language for each path the bot might take",
       "Use conditional branching to split complex conversations into several paths"
     ],
@@ -1468,13 +1468,13 @@
       "Añadir la política administrada AmazonQDeveloperAccess y definir guardrails de canal",
       "Descargar la extensión de Amazon Q e iniciar sesión con un AWS Builder ID dentro de la aplicación de chat",
       "Instalar el plugin de Amazon Q en Visual Studio Code y vincularlo al espacio de trabajo del canal",
-      "Elegir el icono de Amazon Q en la consola e invitar a la app al canal"
+      "Usar el icono de Amazon Q de la consola e invitar al canal a la sesión"
     ],
     "options_en": [
       "Add the AmazonQDeveloperAccess managed policy and set up channel guardrails",
       "Download the Amazon Q extension and sign in with an AWS Builder ID inside the chat application",
       "Install the Amazon Q plugin in Visual Studio Code and link it to the channel workspace",
-      "Choose the Amazon Q console icon and invite the app to the channel"
+      "Use the Amazon Q console icon and invite the channel to the session"
     ],
     "correct_index": 0,
     "correct_answer_es": null,
@@ -1636,7 +1636,7 @@
       "Turning on document-level permission filtering so that it ranks the passages by their relevance",
       "Adding a reranking model so that it shapes the results retrieved from the data source",
       "Turning on Smart Parsing so that it reorders the retrieved passages",
-      "Enabling image extraction from the documents so that results come out better ordered"
+      "Enabling image extraction from the documents so that results come out better ordered at query time"
     ],
     "correct_index": 1,
     "correct_answer_es": null,
@@ -1654,14 +1654,14 @@
     "question_es": "Una auditora quiere comprobar las respuestas de una aplicación basada en una base de conocimiento de Bedrock frente a los documentos originales. ¿Qué capacidad de Knowledge Bases le sirve?",
     "question_en": "An auditor wants to check the answers of an application built on a Bedrock knowledge base against the original documents. Which Knowledge Bases capability helps?",
     "options_es": [
-      "Cambiar el almacén vectorial por Aurora para que cada respuesta indique su origen",
-      "Aumentar el número de pasajes recuperados para que quien lea los compare",
+      "Cambiar el almacén vectorial a Aurora para que cada respuesta indique su origen",
+      "Aumentar los pasajes recuperados para que cada respuesta enlace a su documento de origen",
       "Incluir citas en la respuesta para que se pueda contrastar con los datos de origen",
       "Activar el análisis de imágenes de los documentos para que el modelo explique su procedencia"
     ],
     "options_en": [
       "Switching the vector store to Aurora so that each answer states where it came from",
-      "Increasing the number of retrieved passages so readers can compare them",
+      "Increasing the retrieved passages so each answer links to its source document",
       "Including citations in the response so it can be checked against the source data",
       "Turning on image analysis of the documents so that the model explains their provenance"
     ],
@@ -1765,13 +1765,13 @@
       "Subir la temperatura del modelo para que sea más coherente entre una llamada y otra",
       "Incluir los intercambios previos dentro del prompt de cada nueva solicitud",
       "Enviar solo la última pregunta, pero redactada con muchos más detalles cada vez",
-      "Ajustar el modelo con las conversaciones anteriores"
+      "Ajustar el modelo con chats anteriores antes de cada nueva pregunta"
     ],
     "options_en": [
       "Raise the model's temperature so it is more consistent from one call to the next",
       "Include the previous exchanges in the prompt of every new request",
       "Send only the latest question, but worded with much more detail every time",
-      "Fine-tune the model on the earlier conversations"
+      "Fine-tune the model on past chats before every new question"
     ],
     "correct_index": 1,
     "correct_answer_es": null,
@@ -2060,13 +2060,13 @@
     "question_en": "An MLOps team wants a single, unified view to track the performance of every model in its account, fed with data from Model Monitor, endpoints and CloudWatch. Which SageMaker AI governance tool fits?",
     "options_es": [
       "Amazon SageMaker Role Manager, para definir roles de mínimo privilegio",
-      "Amazon SageMaker Model Cards, para documentar cada modelo",
+      "Amazon SageMaker Model Cards, para documentar cada modelo por separado",
       "Amazon SageMaker Assets, para compartir grupos de características entre equipos de la cuenta",
       "Amazon SageMaker Model Dashboard, con un resumen visual del conjunto de modelos"
     ],
     "options_en": [
       "Amazon SageMaker Role Manager, to define least-privilege roles",
-      "Amazon SageMaker Model Cards, to document each model",
+      "Amazon SageMaker Model Cards, to document each model individually",
       "Amazon SageMaker Assets, to share feature groups between teams across the account",
       "Amazon SageMaker Model Dashboard, with a visual overview of all models"
     ],
@@ -2249,13 +2249,13 @@
     "question_en": "A team uses the Converse API with cache checkpoints in the tools, system and messages fields, and edits the text of the system prompt. What happens to the tools and messages caches?",
     "options_es": [
       "Se invalida la de messages, pero la de tools sigue vigente, porque las secciones se encadenan en orden",
-      "Se invalidan ambas, porque un cambio en system arrastra a las secciones de tools y de messages",
+      "Se invalidan ambas, porque cualquier cambio afecta a todas las secciones por igual",
       "No se invalida ninguna, porque cada sección se evalúa por separado y no depende de otra",
       "Se invalida la de tools, pero la de messages sigue vigente, porque el orden de evaluación va de messages a tools"
     ],
     "options_en": [
       "The messages cache is invalidated but the tools cache stays valid, as the sections are chained in order",
-      "Both caches are invalidated, because an edit to system affects the tools and messages sections too",
+      "Both caches are invalidated, because any edit affects every section equally",
       "Neither is invalidated, because each section is evaluated separately and none depends on another",
       "The tools cache is invalidated but the messages cache stays valid, as evaluation runs from messages to tools"
     ],
@@ -2305,13 +2305,13 @@
       "Historial (5 min) primero, luego guía (1 h) y perfil (1 h), para evaluar antes lo que más cambia",
       "Guía (1 h), historial (5 min) y después perfil (1 h), porque el perfil se actualiza a partir del historial",
       "Guía (1 h), perfil (1 h) y, al final, historial (5 min), porque el TTL largo va antes del corto",
-      "Perfil (1 h), historial (5 min) y después guía (1 h), porque la guía se usa al final"
+      "Perfil (1 h), historial (5 min) y después guía (1 h), pues la guía solo se lee al final"
     ],
     "options_en": [
       "History (5 min) first, then guide (1 h) and profile (1 h), so the part that changes most is checked first",
       "Guide (1 h), history (5 min) and then profile (1 h), because the profile is updated from the history",
       "Guide (1 h), profile (1 h) and, last, history (5 min), because longer TTLs go before shorter ones",
-      "Profile (1 h), history (5 min) and then guide (1 h), because the guide is used last"
+      "Profile (1 h), history (5 min) and then guide (1 h), since the guide is read only at the end"
     ],
     "correct_index": 2,
     "correct_answer_es": null,

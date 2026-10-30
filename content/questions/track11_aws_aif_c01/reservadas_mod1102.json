@@ -81,14 +81,14 @@
       "question_en": "A customer support team wants to extract insights with Amazon Comprehend from a repository of millions of historical tickets and, at the same time, from each short message an agent types during an active session. Which analysis mode suits each workload?",
       "options_es": [
         "Análisis en tiempo real para el repositorio y trabajos asíncronos para los mensajes del agente",
-        "Trabajos asíncronos tanto para el repositorio como para los mensajes en vivo, sin usar el modo en tiempo real",
-        "Análisis en tiempo real tanto para el repositorio como para los mensajes en vivo, sin usar el modo por trabajos",
+        "Trabajos asíncronos tanto para el repositorio como para los mensajes en vivo, sin ningún modo en tiempo real",
+        "Análisis en tiempo real tanto para el repositorio como para los mensajes en vivo, sin ningún modo por trabajos",
         "Trabajos asíncronos para procesar el repositorio completo y análisis en tiempo real para los mensajes"
       ],
       "options_en": [
         "Real-time analysis for the repository and asynchronous jobs for the agent's messages",
-        "Asynchronous jobs for both the repository and the live messages, without using the real-time mode",
-        "Real-time analysis for both the repository and the live messages, without using the job-based mode",
+        "Asynchronous jobs for both the repository and the live messages, with no real-time mode at all",
+        "Real-time analysis for both the repository and the live messages, with no job-based mode at all",
         "Asynchronous jobs to process the whole repository and real-time analysis for the messages"
       ],
       "correct_index": 3,
@@ -129,13 +129,13 @@
       "question_en": "A team needs to train models at large scale with the greatest flexibility. Which SageMaker Training approach fits best?",
       "options_es": [
         "Construir el modelo en SageMaker Canvas, que elige el algoritmo según los datos",
-        "Usar un algoritmo integrado como XGBoost con el SDK de SageMaker",
+        "Usar un algoritmo integrado como XGBoost con el SDK de Python",
         "Entrenar un modelo de JumpStart para una tarea concreta con el SDK de Python",
         "Aportar código propio en modo script o contenedor Docker personalizado"
       ],
       "options_en": [
         "Build the model in SageMaker Canvas, which selects the algorithm from the data",
-        "Use a built-in algorithm such as XGBoost through the SageMaker Python SDK",
+        "Use a built-in algorithm such as XGBoost through the Python SDK",
         "Train a JumpStart task-specific model via the Python SDK",
         "Bring their own code in script mode or a custom Docker container"
       ],
@@ -416,13 +416,13 @@
       "question_es": "Un bot de Amazon Lex V2 interpreta mal peticiones redactadas de formas que sus creadores no previeron, y solo hay unos pocos ejemplos para entrenarlo. ¿Qué capacidad conviene activar para que un modelo de lenguaje apoye el reconocimiento sin ampliar el alcance del bot?",
       "question_en": "An Amazon Lex V2 bot misreads requests worded in ways its builders did not foresee, and only a handful of training examples are available. Which capability should the team turn on so a language model supports recognition without widening the bot's scope?",
       "options_es": [
-        "Ampliar a mano los tipos de slot con las formulaciones que se vayan detectando en las peticiones",
+        "Ampliar a mano los tipos de slot con cada variante posible de formulación de los usuarios",
         "Integrar el bot con un servicio de búsqueda empresarial para que conteste desde documentos",
         "Activar Assisted NLU, que apoya la interpretación con un LLM dentro de los intents y slots ya configurados",
         "Delegar la conversación a un modelo generativo que decida qué intents y slots nuevos crear sobre la marcha para cada usuario"
       ],
       "options_en": [
-        "Manually expand the slot types to cover the phrasings that turn up in requests",
+        "Manually expand the slot types to cover every possible way users might phrase a request",
         "Integrate the bot with an enterprise search service so it replies from company documents",
         "Enable Assisted NLU, an LLM-backed aid that works within the intents and slots already configured",
         "Hand the conversation to a generative model that decides on brand-new intents and slots for each user on the fly"
