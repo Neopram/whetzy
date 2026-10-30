@@ -29,11 +29,12 @@
   border-radius: var(--le-radius-xl);
   /* La baldosa del icono de app (design/brand), igual en los dos temas. */
   background: var(--le-icon-bg);
-  border: 1px solid var(--le-border);
+  /* 53.3 (ADR-86): la baldosa con la línea neón y su halo. */
+  border: 1px solid var(--le-neon-line);
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: var(--le-shadow-lg);
+  box-shadow: var(--le-shadow-lg), var(--le-neon-glow);
   margin-bottom: var(--le-space-xs);
 }
 
@@ -67,8 +68,10 @@
 .tabs {
   display: flex;
   width: 100%;
-  background: var(--le-surface);
-  border: 2px solid var(--le-border);
+  /* 53.3: el selector de la hoja de estados neón — cápsula con línea neón. */
+  background: var(--le-s1);
+  border: 1px solid var(--le-neon-line);
+  box-shadow: var(--le-neon-glow);
   border-radius: var(--le-radius-md);
   padding: 4px;
   gap: 4px;
@@ -92,10 +95,11 @@
 }
 
 .tabActive {
-  background: var(--le-brand);
+  /* 53.3: la píldora cian del botón principal, con su halo. */
+  background: var(--le-cta-bg);
   color: var(--le-text-inverse);
   /* 47.7: canto corto y sin desplazarse (ver el comentario de .tab). */
-  box-shadow: 0 var(--le-depth-pressed) 0 color-mix(in srgb, var(--le-brand) 55%, var(--le-shadow-mix));
+  box-shadow: 0 var(--le-depth-pressed) 0 color-mix(in srgb, var(--le-cta-bottom) 55%, var(--le-shadow-mix)), var(--le-cta-glow);
 }
 
 /* ===== Form ===== */
@@ -123,19 +127,27 @@
 .input {
   width: 100%;
   padding: var(--le-space-md);
-  border: 2px solid var(--le-border);
+  /* 53.3 (ADR-86): el campo de la hoja de estados neón. Vacío, línea neón; con
+     foco, cian con halo; con error (aria-invalid), rojo con halo. */
+  border: 1px solid var(--le-neon-line);
   border-radius: var(--le-radius-md);
-  background: var(--le-surface);
+  background: var(--le-s1);
+  box-shadow: var(--le-shadow-inset);
   color: var(--le-text);
   font-size: var(--le-fs-field);
   font-weight: var(--le-fw-semibold);
-  transition: border-color var(--le-transition-base);
+  transition: border-color var(--le-transition-base), box-shadow var(--le-transition-base);
 }
 
 .input:focus-visible {
   outline: none;
   border-color: var(--le-brand);
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--le-brand) 35%, transparent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--le-brand) 35%, transparent), var(--le-neon-glow-strong);
+}
+
+.input[aria-invalid='true'] {
+  border-color: var(--le-danger);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--le-danger) 30%, transparent);
 }
 
 .input::placeholder {
@@ -152,9 +164,9 @@
 .langBtn {
   flex: 1;
   padding: var(--le-space-sm);
-  border: 2px solid var(--le-border);
+  border: 1px solid var(--le-neon-line);
   border-radius: var(--le-radius-md);
-  background: var(--le-surface);
+  background: var(--le-s1);
   color: var(--le-text);
   font-size: var(--le-fs-sm);
   font-weight: var(--le-fw-bold);
@@ -169,6 +181,7 @@
      oscuro --le-text la dejaba en 1.08:1: el idioma elegido —el que trae
      marcado cualquier hispanohablante— era invisible. */
   color: var(--le-brand-on-tint);   /* 4.56:1 */
+  box-shadow: var(--le-neon-glow-strong);
 }
 
 /* ===== Error ===== */
@@ -179,6 +192,7 @@
      contraste AA); --le-danger-text da 6,88:1 en oscuro y 5,34:1 en claro. */
   color: var(--le-danger-text);
   background: var(--le-red-light);
+  border: 1px solid color-mix(in srgb, var(--le-danger) 55%, transparent);
   padding: var(--le-space-sm) var(--le-space-md);
   border-radius: var(--le-radius-md);
 }
@@ -198,24 +212,18 @@
 }
 
 /* ===== Social login ===== */
-.orDivider {
-  display: flex;
-  align-items: center;
-  gap: var(--le-space-sm);
-  width: 100%;
-  margin-top: var(--le-space-sm);
+/* 53.3 (patrón B): «Continuar con correo», con la forma de los de marca y en
+   los colores de la app: tono 2 con la línea neón. */
+.socialEmail {
+  background: var(--le-s2);
+  border-color: var(--le-neon-line);
+  color: var(--le-text);
+  box-shadow: var(--le-neon-glow);
 }
 
-.orLine {
-  flex: 1;
-  height: 1px;
-  background: var(--le-border);
-}
-
-.orText {
-  font-size: var(--le-fs-xs);
-  color: var(--le-text-secondary);
-  white-space: nowrap;
+/* «← Otras opciones»: vuelve a la vista de métodos sin perder lo escrito. */
+.otherOptions {
+  align-self: flex-start;
 }
 
 .socialButtons {
