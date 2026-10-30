@@ -5,6 +5,24 @@ Versioning: [Semantic Versioning](https://semver.org/)
 
 ---
 
+## [Unreleased] — 2026-10-30 (práctica en neón)
+
+**ES**
+
+- Las preguntas estrenan el acabado neón: cada opción con su letra en un círculo, y el acierto en verde y el fallo
+  en rojo, con su icono.
+- Al salir de una práctica, una tarjeta clara te deja «Seguir» o «Salir».
+- El resumen de la sesión enseña aciertos, combo y XP con su icono.
+- La barra de arriba de la práctica (cerrar, progreso y tiempo) ya no se esconde al bajar.
+
+**EN**
+
+- Questions get the neon finish: each option with its letter in a circle, and right answers in green and wrong ones
+  in red, with their icon.
+- When you leave a practice session, a clear card lets you «Keep going» or «Leave».
+- The session summary shows correct answers, combo and XP with their icon.
+- The practice top bar (close, progress and time) no longer hides when you scroll.
+
 ## [Unreleased] — 2026-10-30 (rutas y lecciones en neón)
 
 **ES**

@@ -3540,3 +3540,31 @@ Rama `claude/youthful-allen-i8k7zb-auditoria-tracks`, desde `origin/master` (no 
 - **Sin correr aquí** (no hay Docker): las e2e con backend `aprender`, `accessibility`, `touchTargets`, `campos-16px`
   y `capturas-47`. Usan `path-detail`, las pestañas por rol y el nombre de los botones, y todo eso se conserva.
 
+## 2026-10-30 — 53.6: practicar en neón
+
+- La rama sigue con el #379 (53.5) abierto. El dueño fusionó el #368 (dependabot npm) en `master` y el #379 pasó a
+  tener conflicto en el ledger: otra sesión había compactado las filas DONE en §W. Se fusionó `master` en la rama
+  (`e82c8a3`) con su formato: la 53.4 queda como DONE corta y su fila completa va a `LEDGER_HISTORY` §W. Antes del
+  push se corrieron `npm ci`, Vitest 1938/1938, `tsc`, oxlint y la suite visual (136/136).
+- **Quiz** (lámina 2):
+  - la cabecera se pega bajo la barra superior, en cristal. Con `top: 0` quedaba debajo de ella al bajar, el mismo
+    fallo que arregló la 53.5 en la lección;
+  - la ✕ va en su círculo y la barra en cian; el tiempo lleva el icono del reloj;
+  - las fichas de dificultad y XP son píldoras, y la pregunta va en la tarjeta neón;
+  - cada opción lleva la línea neón en reposo y la letra en un círculo; la elegida, cian con halo; el fallo, rojo con
+    su tinte.
+- **Acierto y fallo:** la explicación va entera en verde o en rojo, con el icono de acierto o de fallo. El tinte es
+  del 6 %: con el 10 %, axe dio `color-contrast` en el botón «Reportar un problema» en claro (4,47:1). Se arregló
+  antes del commit.
+- **«¿Salir?»:** tarjeta neón con el icono de salir. «Seguir» es la acción principal y «Salir» la secundaria. Antes
+  eran «ghost» y «danger»; la lámina pone Salir en contorno.
+- **Recuento:** las tres fichas son neón y llevan icono (acierto, racha y rayo).
+- **Ceremonia:** la tarjeta destacada, con el icono sobre el pedestal neón. No tiene captura visual: salta con
+  eventos de la sesión que `visual.spec` no simula.
+- **Tests:**
+  - `neon.practicar` nuevo (6 tests);
+  - 7 mutaciones, todas en rojo;
+  - Vitest 1944/1944.
+- **Visual:** pantallas nuevas `quiz-acierto`, `quiz-fallo` y `quiz-salir`, y `quiz-pregunta` y `quiz-resumen`
+  regeneradas: 160 en total. axe 0 en las 40 variantes del quiz.
+

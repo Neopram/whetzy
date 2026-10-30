@@ -28,6 +28,9 @@ import { AxeBuilder } from '@axe-core/playwright';
  * 53.5 añade el catálogo de rutas (con su buscador) y el ejemplo de una lección
  * con la salida a la vista: 17 pantallas, 136 capturas.
  *
+ * 53.6 añade el acierto, el fallo y el «¿Salir?» del quiz: 20 pantallas, 160
+ * capturas.
+ *
  * Con `WHETZY_VISUAL_AXE=1` cada pantalla pasa además axe (WCAG 2.2 AA) sobre la
  * misma API simulada: `e2e/accessibility.spec.ts` necesita backend y base de
  * datos, y así se puede comprobar una oleada de UI sin ellos.
@@ -142,6 +145,10 @@ const LECCION = {
   code_runtime: 'python', source: 'Python Docs — https://docs.python.org/3/tutorial/', order: 1,
 };
 
+// 53.6: abre el quiz de una pregunta (el mismo de «quiz-pregunta»).
+const startQuiz1 = (page: Page) =>
+  page.evaluate(() => (window as unknown as { __whetzyStore: { getState: () => { startQuiz: (m: string, n: number) => void } } }).__whetzyStore.getState().startQuiz('study', 1));
+
 // 53.4: el alumno del primer día. Sin onboarding hecho, o recién terminado: sin
 // racha, sin XP y sin ninguna respuesta; la primera lección sin ver.
 const NUEVO = { level: 1, total_xp: 0, current_streak: 0, max_streak: 0, streak_freeze_available: 0, onboarding_completed_at: '2026-10-21T09:55:00Z' };
@@ -201,6 +208,34 @@ const PANTALLAS: Pantalla[] = [
   },
   { id: 'practica', signedIn: true, url: '/', abre: async (p) => { await expect(p.getByTestId('home-next')).toBeVisible(); await goto(p, 'practice'); }, listo: 'text=/Práctica adaptativa|Adaptive practice/' },
   { id: 'catalogo', signedIn: true, url: '/', abre: async (p) => { await expect(p.getByTestId('home-next')).toBeVisible(); await goto(p, 'marketplace'); }, listo: 'text=/Ver temario|View syllabus|See syllabus/' },
+  // 53.6: practicar.
+  {
+    id: 'quiz-acierto', signedIn: true, url: '/',
+    abre: async (p) => { await startQuiz1(p); await p.locator('[class*="options_"] button').first().click(); },
+    listo: '[data-testid="feedback-panel"]',
+  },
+  {
+    id: 'quiz-fallo', signedIn: true, url: '/',
+    extra: async (p) => {
+      await p.route('**/api/v1/quiz/answer', (r) => json(r, {
+        correct: false, correct_index: 0, explanation_es: 'La suma se evalúa antes de imprimir.', explanation_en: 'The sum is evaluated before printing.',
+        source: null, grade: 1, xp_earned: 0, combo: 0, user_elo: 1200, next_review: null, skill_mastery: {}, session_accuracy: 0,
+        next_question: null, next_selection_reason: null,
+      }));
+    },
+    abre: async (p) => { await startQuiz1(p); await p.locator('[class*="options_"] button').nth(1).click(); },
+    listo: '[data-testid="feedback-panel"]',
+  },
+  {
+    id: 'quiz-salir', signedIn: true, url: '/',
+    abre: async (p) => {
+      await startQuiz1(p);
+      await p.locator('[class*="options_"] button').first().click();
+      await expect(p.getByTestId('feedback-panel')).toBeVisible();
+      await p.getByRole('button', { name: /^(Cerrar|Close)$/ }).click();
+    },
+    listo: '[role="alertdialog"]',
+  },
   // 53.5: elegir y aprender.
   {
     id: 'catalogo-rutas', signedIn: true, url: '/',
