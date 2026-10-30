@@ -41,8 +41,9 @@
 
 | Serie | Nombre | DONE/Total | % | Abiertas |
 |---|---|---|---|---|
-| 52 | La interfaz al nivel gráfico de las referencias | 0/8 | 0 % | 52.0, 52.1, 52.2, 52.3, 52.4, 52.5 +2 |
-| 51 | El motor medido y mejorado, solo con código | 3/7 | 43 % | 51.4, 51.5, 51.6, 51.7 |
+| 53 | Whetzy idéntico a las maquetas neón | 0/13 | 0 % | 53.0, 53.1, 53.2, 53.3, 53.4, 53.5 +7 |
+| 52 | La interfaz al nivel gráfico de las referencias | 3/8 | 38 % | 52.2, 52.4, 52.5, 52.6, 52.7 |
+| 51 | El motor medido y mejorado, solo con código | 6/7 | 86 % | 51.4 |
 | 50 | Decisiones del dueño del 2026-10-27 | 2/7 | 29 % | 50.2, 50.3, 50.4, 50.5, 50.6 |
 | 49 | Sistema Evidencia | 3/4 | 75 % | 49.4 |
 | 43 | Flujo del alumno listo para pruebas | 0/1 | 0 % | 43.6 |
@@ -540,9 +541,9 @@ uno. Sin H.11 y H.SEED, nada de esta serie existe para un usuario.
 | 51.2 | **1** | Simulador del motor entero con alumnos sintéticos de modelos distintos | DONE — #352 (`6edc26d6`); §7 2.ª vuelta; `check-deployed` PASS 10-28 | reproducible con semilla |
 | 51.3 | **1** | Métricas (falso «Fuerte», θ, FSRS, Elo) y puerta `slow` | DONE — #352 (`6edc26d6`); §7 2.ª vuelta; `check-deployed` PASS 10-28 | puerta en rojo al mutar el motor |
 | 51.4 | **2** | Arreglos medidos: BKT con olvido o tope, selector, repaso/nuevo, prueba de nivel, K | DOING — K y filtro de adivinación medidos, sin aplicar: el corte necesita los tiempos reales (Railway) | informe antes/después |
-| 51.5 | **2** | Registrar política y R de FSRS por respuesta; evaluación fuera de línea | DOING — §7 CONFIRMADA; falta nivel 2 y fusión (#360) | migración por `alembic revision` |
-| 51.6 | **2** | Retirar la rama DKT heurística del A/B (dueño: opción B) | DOING — §7 CONFIRMADA al quinto; falta nivel 2 y fusión (#360) | A/B entre cosas reales |
-| 51.7 | **3** | `/evidence` con el informe del simulador | DOING — §7 CONFIRMADA; falta nivel 2 y fusión (#360) | «alumnos simulados» |
+| 51.5 | **2** | Registrar política y R de FSRS por respuesta; evaluación fuera de línea | DONE — #360 (`f4c595fb`): §7 CONFIRMADA; migración aplicada en prod 10-30, check-deployed PASS | migración por `alembic revision` |
+| 51.6 | **2** | Retirar la rama DKT heurística del A/B (dueño: opción B) | DONE — #360 (`f4c595fb`): §7 CONFIRMADA al quinto; `/evidence` en prod sin «A/B activo» (ES/EN, 10-30) | A/B entre cosas reales |
+| 51.7 | **3** | `/evidence` con el informe del simulador | DONE — #360 (`f4c595fb`): §7 CONFIRMADA; sección «alumnos simulados» en prod ES/EN (10-30) | «alumnos simulados» |
 
 ### 52. La interfaz al nivel gráfico de las referencias (dueño 2026-10-28; ADR-82; maquetas en `docs/ui-snapshots/52.0-direccion/`)
 
@@ -550,14 +551,34 @@ uno. Sin H.11 y H.SEED, nada de esta serie existe para un usuario.
 
 | ID | PRI | Tarea | Estado | Criterio de aceptación |
 |---|---|---|---|---|
-| 52.0 | **1** | Dirección: 10 pantallas, las 27 restantes y la landing | DOING — aprobada por el dueño 10-28 (ADR-82 #4); falta fusión | maquetas y README en el repo |
-| 52.1 | **1** | Tokens: superficies 0–3, cristal tras `data-fx` y `prefers-reduced-transparency`, brillo, degradados, color por campo y foco; `fieldColorVar` | DOING — §7 CONFIRMADA; falta nivel 2 y fusión (#358) | `tokens.superficies` y `tokens.sinColorDeTracks` en rojo mutadas |
+| 52.0 | **1** | Dirección: 10 pantallas, las 27 restantes y la landing | DONE — #358 (`9f295e2e`): aprobada por el dueño 10-28 (ADR-82 #4) | maquetas y README en el repo |
+| 52.1 | **1** | Tokens: superficies 0–3, cristal tras `data-fx` y `prefers-reduced-transparency`, brillo, degradados, color por campo y foco; `fieldColorVar` | DONE — #358 (`9f295e2e`): §7 CONFIRMADA; nivel 2 VERDE (`47e2ab40`); check-deployed PASS | `tokens.superficies` y `tokens.sinColorDeTracks` en rojo mutadas |
 | 52.2 | **1** | a Surface, FocusCard, SectionHeader, QuestionCard · b Icon, IconTile, StatTile, Avatar · c RingGauge, Podium, Illustration | DOING — a, b (sin `Icon` propio: `AppIcon` previo), RingGauge y Podium. §7 10-29 ×4 REFUTADA, siempre por el alcance de las guardas (la app cumple); reforzadas, 9 mutaciones en rojo, y declaradas aviso, no prueba: no siguen props, otros ficheros, `function` ni inicializadores multilínea. Falta Illustration, su lote 1 y §7 al cerrarla | `uiKit.completo`; `RingGauge` nunca recibe `p_known` |
-| 52.3 | **1** | 0 marco común (las 64 capturas, una vez) · 1–8 Hoy, Rutas, Quiz y Resumen, Preparación, Práctica, Yo, Liga, Catálogo | DOING — §7 CONFIRMADA en `8ab58070` (al tercero); falta nivel 2 y fusión; textos de `common.json`, a S1 | regeneración declarada con antes y después |
-| 52.4 | **2** | 1–5 Lección, Prueba de nivel y Onboarding (patrón A), Simulacro y Examen, Duelo, Playground | TODO | contención en estudio |
-| 52.5 | **2** | 1–5 Estadísticas y Cartera, Auth (patrón B), Perfil público, Certificado e Informe, Checkout, Legal y Borrar cuenta, Admin e Instructor | TODO | 8 capturas `auth-*` regeneradas |
+| 52.3 | **1** | 0 marco común (las 64 capturas, una vez) · 1–8 Hoy, Rutas, Quiz y Resumen, Preparación, Práctica, Yo, Liga, Catálogo | DONE — #359 (`82fbfe62`): §7 CONFIRMADA en `8ab58070`; el 44 px posterior (`915edfdd`) lo cazó el nivel 2; check-deployed PASS; textos de `common.json`, a S1 | regeneración declarada con antes y después |
+| 52.4 | **2** | 1–5 Lección, Prueba de nivel y Onboarding (patrón A), Simulacro y Examen, Duelo, Playground | TODO — pasa a la serie 53 (ADR-86 #2): 53.4, 53.5, 53.8, 53.9 y 53.11; se cierra con ellas | contención en estudio |
+| 52.5 | **2** | 1–5 Estadísticas y Cartera, Auth (patrón B), Perfil público, Certificado e Informe, Checkout, Legal y Borrar cuenta, Admin e Instructor | TODO — pasa a la serie 53 (ADR-86 #2): 53.3, 53.8, 53.9, 53.10 y 53.12; se cierra con ellas | 8 capturas `auth-*` regeneradas |
 | 52.6 | **2** | a anillos y barras observables (Wilson) · b probabilidad de aprobar en rango tras calibración (enmienda ADR-60) · c «tiempo activo» | TODO | b: `calibrated_display` siempre `false` hoy |
-| 52.7 | **2** | Landing en la dirección 52.0 | TODO | prerender ES/EN; textos de `landing.*` |
+| 52.7 | **2** | Landing en la dirección 52.0 | TODO — pasa a la serie 53 (ADR-86 #2): 53.3; se cierra con ella | prerender ES/EN; textos de `landing.*` |
+
+### 53. Whetzy idéntico a las maquetas neón (dueño 2026-10-30; ADR-86; maquetas en `docs/design/neon/`)
+
+> **Estado:** `ABIERTA` (0/13). **PRI:** 1. La ejecuta `dreamy-faraday`; el §7, `youthful-allen`. Un PR por fila, con preview de Cloudflare Pages y capturas `antes | después | maqueta` a 390 px, en oscuro y claro, en `docs/ui-snapshots/53.x/`. 53.0 → 53.1 → 53.2 en serie; 53.3–53.12 en paralelo, con ficheros disjuntos.
+
+| ID | PRI | Tarea | Estado | Criterio de aceptación |
+|---|---|---|---|---|
+| 53.0 | **1** | Maquetas en `docs/design/neon/` con guía, ADR-86 y esta serie | DOING — #371: PNG y README en `22c1974`; ADR-86 y filas en este PR | `check_docs` PASS |
+| 53.1 | **1** | Reacabado global: tokens neón en oscuro y claro, los componentes de 52.2, barra inferior flotante con píldora y cabecera 🔥/⚡/⚙ | TODO | guardas `tokens.*` y `uiKit.completo` verdes; cristal y brillo apagados con `data-fx="0"` |
+| 53.2 | **1** | Arte: hojas de iconos 1–4 a SVG/WebP, guarda `iconosPropios` ampliada a OpenAI, piezas 3D en WebP y portadas | TODO | guarda mutada en rojo; ningún logo de marca |
+| 53.3 | **1** | Primer contacto: Landing (52.7), Registro/Acceso (patrón B), Verificar correo, Restablecer | TODO | prerender ES/EN; axe 0 |
+| 53.4 | **1** | Primer día: Onboarding (patrón A), Prueba de nivel, Alta paso 2, Hoy de alumno nuevo | TODO | lámina maestra |
+| 53.5 | **1** | Elegir y aprender: Rutas, Catálogo, Camino, Detalle de habilidad, Lección | TODO | lámina 1 y 2 |
+| 53.6 | **1** | Practicar: Quiz (pregunta, acierto, fallo, salir), Resumen, Recuento, Fin de sesión, Ceremonia | TODO | lámina 2 |
+| 53.7 | **2** | Volver mañana: Hoy con misiones y racha, Practicar (adaptativa y repaso) | TODO | láminas 1 y 2 |
+| 53.8 | **1** | Certificarse: Hoy por dominios, Preparación, Evidencia, Simulacro (intro, en curso, confirmar, resultado), Examen certificador, Checkout, Certificado | TODO | lámina 3; 65/90 y los 4 dominios reales |
+| 53.9 | **2** | Social: Liga, Duelo (reto, en curso, desenlace), Perfil público | TODO | hoja de estados |
+| 53.10 | **2** | Lo mío: Yo, Estadísticas, Cartera, Ajustes, Tutor | TODO | hoja de estados; sin porcentajes del modelo |
+| 53.11 | **3** | Herramientas: Playground, Editor SQL, Proyecto | TODO | hoja de estados |
+| 53.12 | **3** | Resto: Legal, Estado, Encuesta, Comentario, Borrar cuenta, Marketplace, Instructor, Admin | TODO | textos legales sin cambiar (ADR-55) |
 
 ## 3. Cola HUMAN-BLOCKED
 

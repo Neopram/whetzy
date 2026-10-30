@@ -3296,7 +3296,7 @@ Rama `claude/youthful-allen-i8k7zb-auditoria-tracks`, desde `origin/master` (no 
   (con privacy@), Términos y Reembolso (con support@), ES y EN. Guarda `legal.responsable.test.tsx`: 6 de 7 en rojo
   antes; mutaciones en rojo (sin el bloque de Términos, 2; con otro nombre, 7).
 
-## 2026-10-29 — Contenido: vuelve por lotes (ADR-85); lote 1, AIF-C01 +90
+## 2026-10-29 — Contenido: vuelve por lotes (ADR-85); lote 1, AIF-C01 +86
 
 - El dueño levanta la pausa de ADR-62 («procede con contenido»): por lotes y empezando por la práctica de
   certificación. Las 821 reservadas siguen siendo suyas.
@@ -3321,3 +3321,20 @@ Rama `claude/youthful-allen-i8k7zb-auditoria-tracks`, desde `origin/master` (no 
   al sentido original, con su «only»); la revisión de lo reparado dio 0 blocker, 0 major, 9 minor. 3,1 M de tokens.
   Lección: en la variante de longitud, el absoluto que hace falso un distractor se conserva.
 
+## 2026-10-30 — ADR-86: serie 53 (Whetzy idéntico a las maquetas neón) y reels v3 y v4
+
+- Sesión `dreamy-faraday`, PR #371, que no toca código de la app.
+- Los 25 PNG neón del dueño pasan de la raíz de `frontend/` a `docs/design/neon/` con nombre por función y una guía
+  (`22c1974`).
+- ADR-86: el dueño autorizó directamente que esta sesión ejecute la serie 53, porque la otra estaba ocupada con #367.
+  Sustituye ADR-82 #3 y #4 en lo visual. 52.4, 52.5 y 52.7 pasan a la serie 53; 52.2 y 52.6 se quedan en la 52.
+- Ledger: serie 53 con 13 filas (53.0 DOING).
+- `marketing/reel-v3/`: el reel de certificación, regenerable con `build.sh`. Se comprobó byte a byte: el audio da
+  `1dc479cc…` y el MP4 `488a6310…`.
+- `marketing/reel-v4/`: reel «El requisito», de 40 s más un corte de 15 s.
+  - Voz: Kokoro, elegida por el dueño tras comparar edge-tts, Kokoro y XTTS-v2. La licencia CPML de XTTS solo la
+    acepta el dueño.
+  - Valeria: la foto del dueño, recortada con rembg.
+  - `verify4.py`: 0,0 ms de desfase en las 9 tomas de voz. Probado con MP4 mutados (audio +100 ms, vídeo +300 ms),
+    que fallan. Su primera versión no veía el audio retrasado; se corrigió.
+  - Segundo render idéntico byte a byte.

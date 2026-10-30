@@ -5,7 +5,19 @@ Versioning: [Semantic Versioning](https://semver.org/)
 
 ---
 
-## [Unreleased] — 2026-10-29 (76 preguntas nuevas de AWS AI Practitioner)
+## [Unreleased] — 2026-10-30 (decisión de diseño; la app no cambia todavía)
+
+**ES**
+
+- Todavía no cambia nada en la app. Queda decidido y ordenado el nuevo acabado visual («neón»), que llegará pantalla
+  por pantalla en próximas versiones.
+
+**EN**
+
+- Nothing changes in the app yet. The new visual finish ("neon") is decided and planned, and it will arrive screen
+  by screen in upcoming releases.
+
+## [Unreleased] — 2026-10-29 (86 preguntas nuevas de AWS AI Practitioner)
 
 **ES**
 
@@ -16,6 +28,7 @@ Versioning: [Semantic Versioning](https://semver.org/)
 
 - AWS Certified AI Practitioner (AIF-C01) gains 86 new practice questions across its 15 skills, for 311 in total. Each one is written in original wording from the official AWS documentation, which is linked as its source.
 - In the AIF-C01 questions, both practice and mock exam, the correct answer no longer gives itself away by being the shortest option.
+
 ## [Unreleased] — 2026-10-29 (quién presta Whetzy, en los textos legales)
 
 **ES**
