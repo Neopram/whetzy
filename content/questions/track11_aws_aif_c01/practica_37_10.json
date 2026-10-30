@@ -1,0 +1,2324 @@
+[
+  {
+    "id": "q110101mc016",
+    "skill_id": "sk110101",
+    "type": "multiple_choice",
+    "difficulty_tier": "easy",
+    "question_es": "¿Qué hacen los algoritmos de machine learning con los datos históricos de una empresa?",
+    "question_en": "What do machine learning algorithms do with a company's historical data?",
+    "options_es": [
+      "Los usan solo para generar informes de negocio, sin construir ningún modelo con ellos",
+      "Encuentran patrones y crean modelos para anticipar resultados con datos nuevos",
+      "Los transforman en reglas fijas que un programador redacta a mano uno por uno",
+      "Los ordenan por fecha y los archivan para auditorías futuras de la empresa"
+    ],
+    "options_en": [
+      "They use it only to produce business reports, without building any model from it",
+      "They find patterns and build models to anticipate results on new data",
+      "They turn it into fixed rules that a programmer writes by hand, one at a time",
+      "They sort it by date and archive it for the company's future audits"
+    ],
+    "correct_index": 1,
+    "correct_answer_es": null,
+    "correct_answer_en": null,
+    "explanation_es": "Los algoritmos de ML examinan datos pasados, descubren patrones y con ellos construyen modelos matemáticos, que luego se usan para predecir. Quedarse en informes, escribir reglas a mano o archivar los datos no es aprender de ellos: el valor está en el modelo que generaliza a datos nuevos.",
+    "explanation_en": "ML algorithms study past data, uncover patterns and use them to build mathematical models, which are later used to make predictions. Producing reports, hand-writing rules or archiving the data is not learning from it: the value lies in a model that applies to new data.",
+    "source": "https://docs.aws.amazon.com/machine-learning/latest/dg/machine-learning-concepts.html",
+    "expected_time_ms": 45000
+  },
+  {
+    "id": "q110101mc017",
+    "skill_id": "sk110101",
+    "type": "multiple_choice",
+    "difficulty_tier": "medium",
+    "question_es": "Un científico de datos revisa un conjunto de datos de clientes y descubre que el atributo de país contiene tanto «Estados Unidos» como «EE. UU.» para el mismo país. ¿Qué debería hacer para mejorar el entrenamiento del modelo?",
+    "question_en": "A data scientist reviews a customer dataset and finds that the country attribute contains both \"United States\" and \"US\" for the same country. What should they do to improve model training?",
+    "options_es": [
+      "Ignorar la inconsistencia, porque el algoritmo la corregirá solo durante el entrenamiento",
+      "Aumentar los recursos de cómputo del entrenamiento para que el modelo compense la diferencia",
+      "Limpiar los datos y editar los valores para que sean consistentes entre sí",
+      "Reentrenar el modelo cada día con exactamente los mismos datos, sin tocarlos"
+    ],
+    "options_en": [
+      "Ignore the inconsistency, because the algorithm will fix it on its own during training",
+      "Increase the training compute resources so the model compensates for the difference",
+      "Clean the data and edit the values so that they are consistent with each other",
+      "Retrain the model every day on exactly the same data, without touching it"
+    ],
+    "correct_index": 2,
+    "correct_answer_es": null,
+    "correct_answer_en": null,
+    "explanation_es": "Al preparar los datos, el paso de limpieza consiste en inspeccionarlos y corregir incoherencias como esta, unificando los valores. Ignorar el problema, añadir cómputo o reentrenar con los mismos datos inconsistentes no resuelve la causa: el modelo seguiría aprendiendo de valores desiguales.",
+    "explanation_en": "When preparing data, the cleaning step means inspecting it and fixing inconsistencies like this one by unifying the values. Ignoring the problem, adding compute or retraining on the same inconsistent data does not address the cause: the model would keep learning from mismatched values.",
+    "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/how-it-works-mlconcepts.html",
+    "expected_time_ms": 60000
+  },
+  {
+    "id": "q110101mc018",
+    "skill_id": "sk110101",
+    "type": "multiple_choice",
+    "difficulty_tier": "medium",
+    "question_es": "Un analista de negocio sin experiencia en programación quiere crear un modelo de ML a partir de sus propios datos usando una interfaz visual y experimentando con rapidez. ¿Qué opción de entrenamiento en SageMaker AI es la más adecuada?",
+    "question_en": "A business analyst with no programming experience wants to create an ML model from their own data using a visual interface and experimenting quickly. Which SageMaker AI training option is the best fit?",
+    "options_es": [
+      "Escribir scripts propios y ejecutarlos en contenedores Docker personalizados a gran escala",
+      "Trabajar en SageMaker JupyterLab dentro de Studio, escribiendo código propio",
+      "Elegir un algoritmo integrado como XGBoost y configurarlo con el SDK de Python",
+      "Crear el modelo con Amazon SageMaker Canvas desde su interfaz sin código"
+    ],
+    "options_en": [
+      "Write custom scripts and run them in custom Docker containers at large scale",
+      "Work in SageMaker JupyterLab inside Studio, writing their own code",
+      "Choose a built-in algorithm such as XGBoost and configure it with the Python SDK",
+      "Create the model with Amazon SageMaker Canvas from its no-code interface"
+    ],
+    "correct_index": 3,
+    "correct_answer_es": null,
+    "correct_answer_en": null,
+    "explanation_es": "SageMaker Canvas está pensado para desarrollar modelos con poco o ningún código desde una interfaz, y es lo que encaja con alguien que no programa. Los scripts con contenedores propios, el SDK de Python con algoritmos integrados y el trabajo en JupyterLab exigen escribir código.",
+    "explanation_en": "SageMaker Canvas is designed for building models with little or no code from a visual interface, which suits someone who does not program. Custom scripts in containers, the Python SDK with built-in algorithms and working in JupyterLab all require writing code.",
+    "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/how-it-works-training.html",
+    "expected_time_ms": 60000
+  },
+  {
+    "id": "q110101mc019",
+    "skill_id": "sk110101",
+    "type": "multiple_choice",
+    "difficulty_tier": "medium",
+    "question_es": "Un equipo desplegó un modelo hace varios meses y, al supervisar sus inferencias, sospecha que ha perdido precisión por drift. Según el ciclo de vida del ML, ¿qué debe hacer para recuperar esa precisión?",
+    "question_en": "A team deployed a model several months ago and, while monitoring its inferences, suspects it has lost accuracy because of drift. According to the ML lifecycle, what should it do to recover that accuracy?",
+    "options_es": [
+      "Reunir nuevos datos de calidad, incorporarlos al entrenamiento y reentrenar el modelo",
+      "Dejar el modelo como está, porque tras el despliegue el ciclo de ML ya ha terminado por completo",
+      "Reducir el volumen de datos de entrenamiento para que el modelo resulte más sencillo de mantener",
+      "Volver a desplegar la misma versión del modelo en un host más grande para recuperar la precisión"
+    ],
+    "options_en": [
+      "Collect new high-quality data, add it to the training data and retrain the model",
+      "Leave the model as it is, because the ML cycle is completely over once it is deployed",
+      "Reduce the amount of training data so the model is simpler to keep up and running",
+      "Redeploy the same version of the model on a larger host to bring its accuracy back"
+    ],
+    "correct_index": 0,
+    "correct_answer_es": null,
+    "correct_answer_en": null,
+    "explanation_es": "El ML es un ciclo continuo: tras desplegar se vigilan las inferencias, se recogen más datos de calidad, se evalúa el modelo para detectar drift y se reentrena con esos datos. Dejarlo igual o moverlo a un host mayor no cambia lo que el modelo aprendió, y quitar datos no devuelve precisión.",
+    "explanation_en": "ML is a continuous cycle: after deployment you watch the inferences, gather more quality data, evaluate the model to spot drift and retrain with that data. Leaving it alone or moving it to a bigger host does not change what the model learned, and removing data does not restore accuracy.",
+    "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/how-it-works-mlconcepts.html",
+    "expected_time_ms": 60000
+  },
+  {
+    "id": "q110101mc020",
+    "skill_id": "sk110101",
+    "type": "multiple_choice",
+    "difficulty_tier": "medium",
+    "question_es": "Un equipo ya entrenó un modelo y quiere integrarlo con su aplicación. Si lo despliega con los servicios de hospedaje de Amazon SageMaker AI, ¿qué obtiene en cuanto al despliegue?",
+    "question_en": "A team has already trained a model and wants to integrate it with its application. If it deploys the model with the Amazon SageMaker AI hosting services, what does it gain regarding deployment?",
+    "options_es": [
+      "Incorporar el modelo al código de la aplicación para publicar ambos como una sola pieza",
+      "Desplegar el modelo con independencia del código de la aplicación",
+      "Reescribir el modelo para cada aplicación distinta que quiera consumirlo",
+      "Atar el modelo al ciclo de despliegue de la aplicación para actualizarlos siempre a la vez"
+    ],
+    "options_en": [
+      "Bundling the model into the application code so both ship as a single piece",
+      "Deploying the model independently of the application code",
+      "Rewriting the model for each different application that wants to consume it",
+      "Tying the model to the application's release cycle so both are always updated together"
+    ],
+    "correct_index": 1,
+    "correct_answer_es": null,
+    "correct_answer_en": null,
+    "explanation_es": "Antes era habitual tener que adaptar el modelo para integrarlo con la aplicación. Con el hospedaje de SageMaker AI el modelo se publica por su cuenta y queda desacoplado del código de la aplicación, así que cada parte puede cambiar sin arrastrar a la otra.",
+    "explanation_en": "It used to be common to rework a model before integrating it with an application. With SageMaker AI hosting, the model is published on its own and stays decoupled from the application code, so either side can change without dragging the other along.",
+    "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/how-it-works-mlconcepts.html",
+    "expected_time_ms": 60000
+  },
+  {
+    "id": "q110101mc021",
+    "skill_id": "sk110101",
+    "type": "multiple_choice",
+    "difficulty_tier": "medium",
+    "question_es": "Un equipo entrena modelos con SageMaker Training y quiere conocer el desempeño del modelo y el uso de recursos de sus cargas de entrenamiento. ¿Qué debería usar?",
+    "question_en": "A team trains models with SageMaker Training and wants to learn about model performance and resource use in its training workloads. What should it use?",
+    "options_es": [
+      "Heterogeneous Cluster, una opción de instancias para optimizar el costo del entrenamiento",
+      "SageMaker JumpStart, un centro de modelos fundacionales que se pueden ajustar y evaluar",
+      "Observability features, para perfilar y depurar el entrenamiento",
+      "Managed Spot instances, otra opción de instancias para optimizar el costo del cómputo"
+    ],
+    "options_en": [
+      "Heterogeneous Cluster, an instance option to optimize the cost of training",
+      "SageMaker JumpStart, a hub of foundation models that can be fine-tuned and evaluated",
+      "Observability features, to profile and debug the training",
+      "Managed Spot instances, another instance option to optimize compute cost"
+    ],
+    "correct_index": 2,
+    "correct_answer_es": null,
+    "correct_answer_en": null,
+    "explanation_es": "Las funciones de observabilidad de SageMaker Training ofrecen perfilado y depuración para entender el desempeño del modelo y el uso de recursos. Heterogeneous Cluster y Managed Spot son opciones para optimizar costos, y JumpStart sirve para trabajar con modelos fundacionales.",
+    "explanation_en": "The observability features of SageMaker Training offer profiling and debugging to understand model performance and resource use. Heterogeneous Cluster and Managed Spot are options for optimizing costs, and JumpStart is for working with foundation models.",
+    "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/how-it-works-training.html",
+    "expected_time_ms": 60000
+  },
+  {
+    "id": "q110102mc016",
+    "skill_id": "sk110102",
+    "type": "multiple_choice",
+    "difficulty_tier": "medium",
+    "question_es": "Un equipo quiere entrenar el algoritmo de clasificación de imágenes de SageMaker en modo Pipe con las imágenes .jpg que ya tiene en Amazon S3, sin convertirlas antes a RecordIO. ¿Qué debe hacer?",
+    "question_en": "A team wants to train the SageMaker image classification algorithm in Pipe mode with the .jpg images it already has in Amazon S3, without converting them to RecordIO first. What should it do?",
+    "options_es": [
+      "Apuntar el canal de entrenamiento a la carpeta de .jpg y fijar el tipo de contenido application/x-recordio",
+      "Declarar los canales con el tipo de contenido image/jpeg, que es el que admite el modo Pipe",
+      "Generar un manifiesto aumentado en S3 que liste cada imagen con su anotación",
+      "Omitir el canal de validación y dejar que el algoritmo reserve parte de las imágenes"
+    ],
+    "options_en": [
+      "Point the training channel at the .jpg folder and set the content type to application/x-recordio",
+      "Declare the channels with the image/jpeg content type, which is the one Pipe mode accepts",
+      "Generate an augmented manifest in S3 that lists each image with its annotation",
+      "Omit the validation channel and let the algorithm set aside some of the images"
+    ],
+    "correct_index": 2,
+    "correct_answer_es": null,
+    "correct_answer_en": null,
+    "explanation_es": "Con un manifiesto aumentado, el modo Pipe puede leer las imágenes originales: el archivo de manifiesto en S3 enumera cada imagen junto a su anotación. En modo Pipe, el tipo application/x-recordio exige archivos RecordIO de verdad, los tipos de imagen se admiten en modo File y hacen falta tanto el canal de entrenamiento como el de validación.",
+    "explanation_en": "With an augmented manifest, Pipe mode can read the original images: the manifest file in S3 lists each image alongside its annotation. In Pipe mode, application/x-recordio requires genuine RecordIO files, the image content types are supported in File mode, and both the training and the validation channel are needed.",
+    "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/image-classification.html",
+    "expected_time_ms": 60000
+  },
+  {
+    "id": "q110102mc017",
+    "skill_id": "sk110102",
+    "type": "multiple_choice",
+    "difficulty_tier": "medium",
+    "question_es": "Un equipo entrena el algoritmo de clasificación de imágenes con un manifiesto aumentado para un problema de tres clases y no cambia el formato de etiqueta predeterminado. Una imagen pertenece a las clases 0 y 2. ¿Cómo debe codificarse su etiqueta?",
+    "question_en": "A team trains the image classification algorithm with an augmented manifest for a three-class problem and does not change the default label format. One image belongs to classes 0 and 2. How must its label be encoded?",
+    "options_es": [
+      "La lista de ids de clase que aplican: [0, 2]",
+      "Un vector multi-hot que marca las clases 0 y 2: [1, 0, 1]",
+      "Un vector multi-hot que solo marca la última clase: [0, 0, 1]",
+      "Un vector multi-hot que marca las clases 0 y 1: [1, 1, 0]"
+    ],
+    "options_en": [
+      "The list of class ids that apply: [0, 2]",
+      "A multi-hot vector marking classes 0 and 2: [1, 0, 1]",
+      "A multi-hot vector marking only the last class: [0, 0, 1]",
+      "A multi-hot vector marking classes 0 and 1: [1, 1, 0]"
+    ],
+    "correct_index": 1,
+    "correct_answer_es": null,
+    "correct_answer_en": null,
+    "explanation_es": "El formato predeterminado es multi-hot: un vector con una posición por clase, con 1 si la clase aplica y 0 si no, así que las clases 0 y 2 dan [1, 0, 1]. La lista de ids [0, 2] corresponde al formato class-id, que solo se usa si se indica de forma explícita en el tipo de contenido. Los otros dos vectores marcan clases que no son las de la imagen.",
+    "explanation_en": "The default format is multi-hot: a vector with one position per class, holding 1 when the class applies and 0 otherwise, so classes 0 and 2 give [1, 0, 1]. The id list [0, 2] belongs to the class-id format, which is used only when it is set explicitly in the content type. The other two vectors mark classes that do not match the image.",
+    "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/image-classification.html",
+    "expected_time_ms": 60000
+  },
+  {
+    "id": "q110102mc018",
+    "skill_id": "sk110102",
+    "type": "multiple_choice",
+    "difficulty_tier": "medium",
+    "question_es": "Una startup del sector automotriz construye un sistema de percepción y necesita que el modelo asigne una categoría a cada píxel de una imagen de cámara. ¿Qué algoritmo integrado de SageMaker cumple este requisito?",
+    "question_en": "An automotive startup is building a perception system and needs the model to assign a category to every individual pixel of a camera frame. Which SageMaker built-in algorithm meets this requirement?",
+    "options_es": [
+      "Object Detection - TensorFlow, que devuelve cuadros delimitadores y etiquetas",
+      "Image Classification - MXNet, que etiqueta cada imagen en conjunto",
+      "Image Classification - TensorFlow, que ajusta modelos preentrenados de TensorFlow Hub",
+      "Semantic Segmentation Algorithm, con un enfoque detallado y de grano fino"
+    ],
+    "options_en": [
+      "Object Detection - TensorFlow, which outputs bounding boxes and labels",
+      "Image Classification - MXNet, which labels each image as a whole",
+      "Image Classification - TensorFlow, which fine-tunes pretrained TensorFlow Hub models",
+      "Semantic Segmentation Algorithm, with a very fine-grained, detailed approach"
+    ],
+    "correct_index": 3,
+    "correct_answer_es": null,
+    "correct_answer_en": null,
+    "explanation_es": "Semantic Segmentation ofrece un enfoque detallado a nivel de píxel, que es lo que exige el escenario. Object Detection se queda en cuadros delimitadores con etiquetas, y las dos variantes de Image Classification asignan una etiqueta a la imagen completa en vez de a cada píxel.",
+    "explanation_en": "Semantic Segmentation provides a detailed approach at the pixel level, which is what the scenario demands. Object Detection stops at bounding boxes with labels, and both Image Classification variants assign a label to the whole image rather than to each pixel.",
+    "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/algos.html",
+    "expected_time_ms": 60000
+  },
+  {
+    "id": "q110102mc019",
+    "skill_id": "sk110102",
+    "type": "multiple_choice",
+    "difficulty_tier": "easy",
+    "question_es": "Un equipo necesita obtener incrustaciones de palabras con Word2vec sobre un corpus de texto enorme y, con esa misma herramienta, clasificar texto. ¿Qué algoritmo integrado de Amazon SageMaker AI está pensado para ambas tareas?",
+    "question_en": "A team needs to produce word embeddings with Word2vec over a huge text corpus and, with that same tool, classify text. Which built-in Amazon SageMaker AI algorithm is meant for both tasks?",
+    "options_es": [
+      "BlazingText, una implementación altamente optimizada, pensada para escalar con facilidad a conjuntos de datos enormes",
+      "Neural Topic Model (NTM), una técnica no supervisada de temas basada en una red neuronal",
+      "Sequence-to-Sequence, un algoritmo supervisado usado habitualmente en traducción automática neuronal",
+      "Text Classification - TensorFlow, un algoritmo supervisado que aprovecha modelos preentrenados mediante transferencia de aprendizaje"
+    ],
+    "options_en": [
+      "BlazingText, a highly optimized implementation that was built to scale easily to very large datasets",
+      "Neural Topic Model (NTM), an unsupervised topic technique based on a neural network",
+      "Sequence-to-Sequence, a supervised algorithm typically applied to neural machine translation",
+      "Text Classification - TensorFlow, a supervised classifier that reuses pretrained models via transfer learning"
+    ],
+    "correct_index": 0,
+    "correct_answer_es": null,
+    "correct_answer_en": null,
+    "explanation_es": "BlazingText es una implementación muy optimizada de Word2vec y de clasificación de texto que escala bien a conjuntos de datos grandes. NTM determina temas de forma no supervisada, Sequence-to-Sequence se usa en traducción automática neuronal y Text Classification - TensorFlow es un algoritmo supervisado de clasificación de texto con modelos preentrenados, pero no ofrece Word2vec.",
+    "explanation_en": "BlazingText is a highly optimized implementation of Word2vec and text classification that scales well to large datasets. NTM determines topics in an unsupervised way, Sequence-to-Sequence is used for neural machine translation, and Text Classification - TensorFlow is a supervised text classification algorithm with pretrained models, but it does not offer Word2vec.",
+    "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/algos.html",
+    "expected_time_ms": 45000
+  },
+  {
+    "id": "q110102mc020",
+    "skill_id": "sk110102",
+    "type": "multiple_choice",
+    "difficulty_tier": "hard",
+    "question_es": "Un equipo entrena el algoritmo de clasificación de imágenes de SageMaker AI en modo File con archivos .jpg y .png individuales, y con archivos .lst que indican el índice de clase de cada imagen. ¿Cómo debe declarar los canales de entrada en CreateTrainingJob?",
+    "question_en": "A team trains the SageMaker AI image classification algorithm in File mode using individual .jpg and .png files, plus .lst files that give each image's class index. How must it declare the input channels in CreateTrainingJob?",
+    "options_es": [
+      "Solo train y validation, con application/x-recordio, y los .lst dentro de cada carpeta de imágenes",
+      "Los canales train y validation con application/x-image, y un único canal lst compartido por los dos conjuntos",
+      "Un solo canal train con todas las imágenes, porque el algoritmo separa por su cuenta la parte de validación",
+      "Cuatro canales (train, validation, train_lst y validation_lst), todos con application/x-image"
+    ],
+    "options_en": [
+      "Only train and validation, with application/x-recordio, and the .lst files inside each image folder",
+      "The train and validation channels with application/x-image, and one lst channel shared by both datasets",
+      "A single train channel holding every image, because the algorithm splits off the validation portion by itself",
+      "Four channels (train, validation, train_lst and validation_lst), all with application/x-image"
+    ],
+    "correct_index": 3,
+    "correct_answer_es": null,
+    "correct_answer_en": null,
+    "explanation_es": "Con el formato de imagen hay que declarar cuatro canales: train y validation para los archivos de imagen, y train_lst y validation_lst con un .lst cada uno, todos con application/x-image. El tipo application/x-recordio corresponde a los archivos RecordIO, no a este formato. Además, SageMaker AI toma cada conjunto de su propio canal, por lo que entrenamiento y validación no comparten carpeta, y cada uno lleva su propio .lst.",
+    "explanation_en": "The image format needs four channels: train and validation for the image files, and train_lst and validation_lst with one .lst file each, all using application/x-image. The application/x-recordio type belongs to RecordIO files, not to this format. SageMaker AI also takes each dataset from its own channel, so training and validation never share a folder, and each one has its own .lst file.",
+    "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/image-classification.html",
+    "expected_time_ms": 75000
+  },
+  {
+    "id": "q110102mc021",
+    "skill_id": "sk110102",
+    "type": "multiple_choice",
+    "difficulty_tier": "medium",
+    "question_es": "Una empresa quiere proteger su aplicación de usuarios sospechosos detectando si una dirección IP que accede al servicio podría proceder de un actor malicioso. ¿Qué algoritmo integrado de SageMaker AI encaja mejor?",
+    "question_en": "A company wants to protect its application from suspicious users by detecting whether an IP address accessing the service might come from a bad actor. Which built-in SageMaker AI algorithm fits best?",
+    "options_es": [
+      "IP Insights, que relaciona direcciones IPv4 con entidades como los usuarios",
+      "K-Means, que agrupa a los clientes según su gasto en transacciones anteriores",
+      "Principal Component Analysis (PCA), que reduce el número de variables del conjunto de datos",
+      "Object2Vec, que genera incrustaciones de baja dimensión para objetos de alta dimensión"
+    ],
+    "options_en": [
+      "IP Insights, which links IPv4 addresses to entities such as users",
+      "K-Means, which groups customers according to their past transaction spending",
+      "Principal Component Analysis (PCA), which reduces the number of features in a dataset",
+      "Object2Vec, which produces low-dimensional embeddings for high-dimensional objects"
+    ],
+    "correct_index": 0,
+    "correct_answer_es": null,
+    "correct_answer_en": null,
+    "explanation_es": "IP Insights está pensado para la detección de anomalías en IP: aprende los patrones de uso de las direcciones IPv4 y las vincula con elementos como identificadores de usuario o números de cuenta, lo que permite sospechar de una IP concreta. K-Means agrupa, PCA reduce dimensiones y Object2Vec crea incrustaciones; ninguno está pensado para este caso.",
+    "explanation_en": "IP Insights is built for IP anomaly detection: it learns the usage patterns of IPv4 addresses and links them with things like user IDs or account numbers, which lets it flag a suspicious IP. K-Means clusters, PCA reduces dimensions and Object2Vec builds embeddings; none of them targets this case.",
+    "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/algos.html",
+    "expected_time_ms": 60000
+  },
+  {
+    "id": "q110103mc016",
+    "skill_id": "sk110103",
+    "type": "multiple_choice",
+    "difficulty_tier": "easy",
+    "question_es": "En Amazon Bedrock, ¿qué significa «inferencia de un modelo»?",
+    "question_en": "In Amazon Bedrock, what does model inference mean?",
+    "options_es": [
+      "La generación de una respuesta por el modelo a partir de una entrada dada",
+      "El ajuste de los valores internos del modelo con datos de entrenamiento etiquetados",
+      "La comparación de las salidas de varios modelos para elegir el mejor",
+      "La compra de capacidad de procesamiento reservada para un modelo"
+    ],
+    "options_en": [
+      "Generating a response from a given input",
+      "Adjusting the model's internal values using labeled training data",
+      "Comparing the outputs of several models to pick the best one",
+      "Buying reserved processing capacity for a model"
+    ],
+    "correct_index": 0,
+    "correct_answer_es": null,
+    "correct_answer_en": null,
+    "explanation_es": "La inferencia es el momento en que un modelo fundacional produce una salida (la respuesta) a partir de una entrada (el prompt). Ajustar valores con datos etiquetados es personalización, comparar salidas es evaluación y la capacidad reservada es Provisioned Throughput.",
+    "explanation_en": "Inference is when a foundation model produces an output, the response, from an input, the prompt. Changing values with labeled data is customization, comparing outputs is evaluation, and reserved capacity is Provisioned Throughput.",
+    "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/key-definitions.html",
+    "expected_time_ms": 45000
+  },
+  {
+    "id": "q110103mc017",
+    "skill_id": "sk110103",
+    "type": "multiple_choice",
+    "difficulty_tier": "medium",
+    "question_es": "Un equipo usa un modelo fundacional en Amazon Bedrock para redactar descripciones de producto y nota que el texto repite una y otra vez las mismas palabras. ¿Qué tipo de parámetro de inferencia puede aplicar para desalentar esa repetición?",
+    "question_en": "A team uses a foundation model in Amazon Bedrock to write product descriptions and notices that the text keeps repeating the same words. Which kind of inference parameter can it apply to discourage that repetition?",
+    "options_es": [
+      "Una secuencia de parada que corte la respuesta cuando aparezca una palabra repetida",
+      "Una penalización que castigue los tokens repetidos dentro de la respuesta",
+      "Una longitud mínima de respuesta, para que el texto sea más largo",
+      "Una temperatura más baja, para que el modelo elija siempre los tokens más probables"
+    ],
+    "options_en": [
+      "A stop sequence that cuts the response off when a word repeats",
+      "A penalty that discourages repeated tokens within the response",
+      "A minimum response length, so the text turns out longer",
+      "A lower temperature, so the model always picks the highest-probability tokens"
+    ],
+    "correct_index": 1,
+    "correct_answer_es": null,
+    "correct_answer_en": null,
+    "explanation_es": "Las penalizaciones permiten castigar ciertos rasgos de la respuesta, y entre ellos están los tokens repetidos. La secuencia de parada solo detiene la generación, la longitud mínima fija un tamaño y la temperatura cambia la aleatoriedad, pero ninguna actúa directamente sobre la repetición.",
+    "explanation_en": "Penalties let you discourage certain traits of a response, and repeated tokens are one of them. A stop sequence only halts generation, a minimum length sets a size and temperature changes randomness, but none of them acts directly on repetition.",
+    "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/inference-parameters.html",
+    "expected_time_ms": 60000
+  },
+  {
+    "id": "q110103mc018",
+    "skill_id": "sk110103",
+    "type": "multiple_choice",
+    "difficulty_tier": "easy",
+    "question_es": "Un equipo nuevo en Amazon Bedrock quiere usar un modelo de Anthropic. ¿Qué puede tener que hacer una persona que lo usa por primera vez antes de acceder a él?",
+    "question_en": "A team new to Amazon Bedrock wants to use an Anthropic model. What may a first-time user need to do before getting access to it?",
+    "options_es": [
+      "Pedir a AWS Support que active el acceso, porque todos los modelos vienen desactivados",
+      "Comprar Provisioned Throughput para el modelo antes de poder probarlo",
+      "Enviar la descripción del caso de uso antes de acceder por primera vez",
+      "Entrenar el modelo con sus propios datos para activar la licencia"
+    ],
+    "options_en": [
+      "Ask AWS Support to turn on access, because by default every model is disabled",
+      "Buy Provisioned Throughput for the model before trying it",
+      "Submit a description of the use case before first accessing it",
+      "Train the model on its own data to activate the license"
+    ],
+    "correct_index": 2,
+    "correct_answer_es": null,
+    "correct_answer_en": null,
+    "explanation_es": "Los modelos fundacionales de Bedrock están habilitados de forma predeterminada; en los de Anthropic, quien los usa por primera vez puede tener que enviar la descripción de su caso de uso. Comprar capacidad o entrenar el modelo no forma parte de ese requisito.",
+    "explanation_en": "Bedrock foundation models are enabled by default, but people using an Anthropic model for the first time may have to send in details of how they plan to use it. Buying capacity or training the model is not part of that requirement.",
+    "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/foundation-models-reference.html",
+    "expected_time_ms": 45000
+  },
+  {
+    "id": "q110103mc019",
+    "skill_id": "sk110103",
+    "type": "multiple_choice",
+    "difficulty_tier": "medium",
+    "question_es": "Un desarrollador quiere probar un modelo de embeddings de Amazon Bedrock y abre el playground de la consola de AWS. ¿Cómo debe ejecutar la inferencia con ese modelo?",
+    "question_en": "A developer wants to try an Amazon Bedrock embeddings model and opens the playground in the AWS console. How should the developer run inference on that model?",
+    "options_es": [
+      "Pedir a AWS Support que habilite el acceso, porque los modelos de embeddings vienen desactivados",
+      "Invocar el modelo mediante la API, ya que el playground no admite embeddings",
+      "Ajustar el modelo primero, para que aparezca en el playground de chat",
+      "Cambiar a un modelo de texto, porque el playground solo admite modelos de texto"
+    ],
+    "options_en": [
+      "Ask AWS Support to enable access, since embeddings models ship disabled",
+      "Call the model via the API, since the playground can't run embeddings",
+      "Fine-tune the model first so it shows up in the chat playground",
+      "Switch to a text model, because the playground only supports text models"
+    ],
+    "correct_index": 1,
+    "correct_answer_es": null,
+    "correct_answer_en": null,
+    "explanation_es": "El playground de la consola no permite ejecutar inferencia con modelos de embeddings, así que hay que usar la API. Además, el acceso a los modelos fundacionales de Bedrock viene habilitado por defecto, y el playground ofrece texto, imágenes o chats, no solo texto.",
+    "explanation_en": "The console playground cannot run inference on embeddings models, so the API is the way to do it. Access to Bedrock foundation models is on by default, and the playground covers text, images or chats, not only text.",
+    "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/foundation-models-reference.html",
+    "expected_time_ms": 60000
+  },
+  {
+    "id": "q110103mc020",
+    "skill_id": "sk110103",
+    "type": "multiple_choice",
+    "difficulty_tier": "hard",
+    "question_es": "Un equipo usa un modelo base en Amazon Bedrock y quiere que sus respuestas varíen menos, sin crear un modelo nuevo. ¿Qué palanca debe usar?",
+    "question_en": "A team uses a base model in Amazon Bedrock and wants its responses to vary less, without creating a new model. Which lever is the right one?",
+    "options_es": [
+      "Editar los parámetros del modelo, que controla el proveedor",
+      "Lanzar un trabajo de personalización para ajustar los parámetros del modelo",
+      "Ajustar los parámetros de inferencia al ejecutar la inferencia",
+      "Crear un nuevo modelo base empaquetado por un proveedor"
+    ],
+    "options_en": [
+      "Edit the model parameters, which the provider controls",
+      "Launch a customization job to adjust the model parameters",
+      "Adjust the inference parameters when running inference",
+      "Create a new base model packaged by a provider"
+    ],
+    "correct_index": 2,
+    "correct_answer_es": null,
+    "correct_answer_en": null,
+    "explanation_es": "Los parámetros de inferencia se ajustan durante la inferencia e influyen, por ejemplo, en cuánta variedad tienen las respuestas. Los parámetros del modelo los controla y actualiza el proveedor, y el cliente solo puede cambiarlos mediante personalización, lo que da lugar a un modelo nuevo, justo lo que el equipo quiere evitar.",
+    "explanation_en": "Inference parameters are adjusted while the model runs and shape, for example, how much the responses vary. Model parameters are controlled and updated by the provider, and the customer can only change them through customization, which yields a new model, exactly what the team wants to avoid.",
+    "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/key-definitions.html",
+    "expected_time_ms": 75000
+  },
+  {
+    "id": "q110103mc021",
+    "skill_id": "sk110103",
+    "type": "multiple_choice",
+    "difficulty_tier": "easy",
+    "question_es": "Un equipo trabaja en Amazon Bedrock con imágenes y sus pies de foto, y quiere un único vector de embeddings que represente ambas entradas a la vez. ¿Qué puede hacer?",
+    "question_en": "A team works in Amazon Bedrock with images and their captions, and wants a single embeddings vector that represents both inputs at once. What can it do?",
+    "options_es": [
+      "Entrenar un modelo base nuevo que fusione imagen y texto en un solo token",
+      "Descartar el texto, porque los embeddings solo representan imágenes",
+      "Pedir al proveedor que cambie los parámetros del modelo para unir ambas entradas",
+      "Promediar los vectores del texto y de la imagen en un único embedding"
+    ],
+    "options_en": [
+      "Train a new base model that merges image and text into a single token",
+      "Drop the text, because embeddings can only represent images",
+      "Ask the provider to change the model parameters so both inputs are joined",
+      "Average the vectors of the text and the image into a single embedding"
+    ],
+    "correct_index": 3,
+    "correct_answer_es": null,
+    "correct_answer_en": null,
+    "explanation_es": "En la terminología de Bedrock, las entradas de texto e imagen pueden combinarse en un único vector de embeddings promediado cuando el caso de uso lo justifica. No hace falta crear un modelo nuevo ni descartar el texto.",
+    "explanation_en": "In Bedrock terminology, text and image inputs can be merged into one averaged embeddings vector when the use case calls for it. There is no need to create a new model or to drop the text.",
+    "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/key-definitions.html",
+    "expected_time_ms": 45000
+  },
+  {
+    "id": "q110104mc016",
+    "skill_id": "sk110104",
+    "type": "multiple_choice",
+    "difficulty_tier": "medium",
+    "question_es": "Un equipo de ML debe desplegar un modelo que analiza archivos de gran tamaño, con un procesamiento que se prolonga bastante, y cuyos resultados se necesitan con muy poca demora después de cada envío. ¿Qué opción de despliegue de SageMaker AI encaja mejor?",
+    "question_en": "An ML team must deploy a model that analyzes very large files, with processing that runs for quite a while, and whose results are needed with very little delay after each submission. Which SageMaker AI deployment option fits best?",
+    "options_es": [
+      "Alojamiento en tiempo real con un endpoint persistente",
+      "SageMaker Serverless Inference",
+      "Transformación por lotes sobre todo el conjunto de datos",
+      "SageMaker Asynchronous Inference"
+    ],
+    "options_en": [
+      "Real-time hosting with a persistent endpoint",
+      "SageMaker Serverless Inference",
+      "Batch transform over the whole dataset",
+      "SageMaker Asynchronous Inference"
+    ],
+    "correct_index": 3,
+    "correct_answer_es": null,
+    "correct_answer_en": null,
+    "explanation_es": "La inferencia asíncrona está pensada para cargas grandes, procesamiento largo y latencia casi en tiempo real. El alojamiento en tiempo real atiende endpoints persistentes que devuelven una sola predicción por solicitud, Serverless Inference sirve para tráfico con periodos inactivos y arranques en frío, y la transformación por lotes puntúa un conjunto de datos completo en lugar de cada envío.",
+    "explanation_en": "Asynchronous inference is designed for large payloads, long processing, and near-real-time latency. Real-time hosting uses persistent endpoints that return a single prediction per request, Serverless Inference suits traffic with idle periods and cold starts, and batch transform scores a complete dataset rather than each submission.",
+    "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/how-it-works-deployment.html",
+    "expected_time_ms": 60000
+  },
+  {
+    "id": "q110104mc017",
+    "skill_id": "sk110104",
+    "type": "multiple_choice",
+    "difficulty_tier": "medium",
+    "question_es": "Un equipo de ML quiere poder consultar cómo ha cambiado su flujo automatizado con el tiempo y qué ejecuciones se han realizado, además de saber de dónde vienen los datos y quién los utiliza a lo largo de todo el desarrollo. ¿Qué capacidades de SageMaker AI cubren esa necesidad?",
+    "question_en": "An ML team wants to be able to check how its automated workflow has changed over time and which executions have run, as well as know where the data comes from and who uses it throughout development. Which SageMaker AI capabilities cover this need?",
+    "options_es": [
+      "Model Monitor con captura de datos, línea base y alertas en Amazon CloudWatch",
+      "SageMaker Neo para optimizar modelos para dispositivos concretos",
+      "Asynchronous Inference para cargas grandes de procesamiento largo",
+      "El versionado integrado de Pipelines junto con ML Lineage Tracking"
+    ],
+    "options_en": [
+      "Model Monitor with data capture, a baseline, and Amazon CloudWatch alerts",
+      "SageMaker Neo to optimize models for specific devices",
+      "Asynchronous Inference for large payloads with long processing",
+      "Pipelines built-in versioning together with ML Lineage Tracking"
+    ],
+    "correct_index": 3,
+    "correct_answer_es": null,
+    "correct_answer_en": null,
+    "explanation_es": "El versionado integrado de Pipelines permite seguir el historial de cambios y ejecuciones, y ML Lineage Tracking ayuda a analizar los orígenes y consumidores de datos de extremo a extremo. Las demás opciones sirven para monitorear la calidad, optimizar modelos o atender inferencia, no para auditar el desarrollo.",
+    "explanation_en": "Pipelines' built-in versioning lets you follow the history of changes and executions, and ML Lineage Tracking helps analyze data sources and consumers end to end. The other options serve quality monitoring, model optimization, or inference, not auditing development.",
+    "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/pipelines.html",
+    "expected_time_ms": 60000
+  },
+  {
+    "id": "q110104mc018",
+    "skill_id": "sk110104",
+    "type": "multiple_choice",
+    "difficulty_tier": "medium",
+    "question_es": "Un equipo despliega un modelo como tubería de inferencia, con varios contenedores encadenados, y quiere vigilarla con Model Monitor. ¿Sobre qué se capturan y analizan los datos?",
+    "question_en": "A team deploys a model as an inference pipeline made of several chained containers and wants to watch it with Model Monitor. What are the data captured and analyzed on?",
+    "options_es": [
+      "La tubería completa, no cada contenedor individual",
+      "Solo el primer contenedor de la cadena, que es el que recibe las solicitudes",
+      "Cada contenedor por separado, con una línea base independiente para cada uno",
+      "Ninguno: Model Monitor no admite modelos que usen más de un contenedor"
+    ],
+    "options_en": [
+      "The pipeline as a whole, not each individual container",
+      "Only the first container in the chain, the one that receives the requests",
+      "Each container separately, with an independent baseline for each one",
+      "None: Model Monitor does not support models that use more than one container"
+    ],
+    "correct_index": 0,
+    "correct_answer_es": null,
+    "correct_answer_en": null,
+    "explanation_es": "Model Monitor admite la monitorización de tuberías de inferencia, pero la captura y el análisis de datos se hacen para la tubería completa, no para cada contenedor individual de la cadena.",
+    "explanation_en": "Model Monitor does support inference pipelines, but data is captured and analyzed for the pipeline as a whole rather than for each individual container in the chain.",
+    "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/model-monitor.html",
+    "expected_time_ms": 60000
+  },
+  {
+    "id": "q110104mc019",
+    "skill_id": "sk110104",
+    "type": "multiple_choice",
+    "difficulty_tier": "hard",
+    "question_es": "Un equipo aloja varios modelos detrás de un único endpoint multimodelo de SageMaker AI y quiere vigilarlos con Model Monitor. ¿Qué afirmación es correcta?",
+    "question_en": "A team hosts several models behind one SageMaker AI multi-model endpoint and wants to watch them with Model Monitor. Which statement is correct?",
+    "options_es": [
+      "Se admite si se crea una programación de monitorización distinta para cada modelo alojado",
+      "No se admite: Model Monitor solo vigila endpoints que alojan un único modelo",
+      "Se admite si se combinan los conjuntos de entrenamiento de todos los modelos en una sola línea base",
+      "Se admite solo para la monitorización de calidad de datos, no para calidad del modelo ni sesgo"
+    ],
+    "options_en": [
+      "It is supported if a separate monitoring schedule is created for each hosted model",
+      "It is not supported: Model Monitor only watches endpoints that host a single model",
+      "It is supported if the training sets of all the models are merged into one single baseline",
+      "It is supported only for data quality monitoring, not for model quality or bias"
+    ],
+    "correct_index": 1,
+    "correct_answer_es": null,
+    "correct_answer_en": null,
+    "explanation_es": "Model Monitor admite hoy solo endpoints con un único modelo; los endpoints multimodelo quedan fuera de su soporte. Las demás opciones inventan condiciones (una programación por modelo, una línea base combinada, un soporte limitado a un tipo de monitorización) que la documentación no describe.",
+    "explanation_en": "Model Monitor currently supports only single-model endpoints; multi-model endpoints fall outside its support. The other options invent conditions (one schedule per model, a combined baseline, support limited to one monitoring type) that the documentation does not describe.",
+    "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/model-monitor.html",
+    "expected_time_ms": 75000
+  },
+  {
+    "id": "q110104mc020",
+    "skill_id": "sk110104",
+    "type": "multiple_choice",
+    "difficulty_tier": "easy",
+    "question_es": "Según la documentación de AWS, ¿qué se paga al usar SageMaker Pipelines?",
+    "question_en": "According to the AWS documentation, what do you pay for when you use SageMaker Pipelines?",
+    "options_es": [
+      "Una cuota mensual fija por el servicio de orquestación más un cargo por cada paso ejecutado",
+      "El entorno de Studio y los trabajos que orquesta, como entrenamiento o procesamiento",
+      "Un cargo por cada usuario que crea o edita pipelines en el editor visual de Studio",
+      "Una licencia por ejecución de cada pipeline, cobrada además de los trabajos que este lanza"
+    ],
+    "options_en": [
+      "A fixed monthly fee for the orchestration service plus a charge for each step executed",
+      "The Studio environment and the jobs it orchestrates, such as training or processing",
+      "A charge for each user who creates or edits pipelines in the Studio visual editor",
+      "A per-execution license for each pipeline, charged on top of the jobs that it launches"
+    ],
+    "correct_index": 1,
+    "correct_answer_es": null,
+    "correct_answer_en": null,
+    "explanation_es": "Pipelines reduce costes porque solo pagas el entorno de SageMaker Studio y los trabajos subyacentes que se orquestan (entrenamiento, procesamiento, inferencia y almacenamiento en S3). No hay que gestionar ni pagar aparte la infraestructura de orquestación.",
+    "explanation_en": "Pipelines keeps costs down because the bill covers just the SageMaker Studio environment plus the jobs it orchestrates under the hood (training, processing, inference, and S3 storage). There is no orchestration infrastructure to manage or pay for separately.",
+    "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/pipelines.html",
+    "expected_time_ms": 45000
+  },
+  {
+    "id": "q110104mc021",
+    "skill_id": "sk110104",
+    "type": "multiple_choice",
+    "difficulty_tier": "medium",
+    "question_es": "Un equipo vigila con Model Monitor un endpoint en tiempo real con captura de datos activada. Para que la captura no deje de registrar solicitudes, ¿por debajo de qué nivel de uso de disco recomienda AWS mantenerse?",
+    "question_en": "A team watches a real-time endpoint with Model Monitor and has data capture turned on. To keep capture from stopping, below which level of disk utilization does AWS recommend staying?",
+    "options_es": [
+      "50 % de uso",
+      "75 % de uso",
+      "90 % de uso",
+      "100 % de uso"
+    ],
+    "options_en": [
+      "50% utilization",
+      "75% utilization",
+      "90% utilization",
+      "100% utilization"
+    ],
+    "correct_index": 1,
+    "correct_answer_es": null,
+    "correct_answer_en": null,
+    "explanation_es": "La captura de datos deja de registrar solicitudes cuando el disco está muy ocupado, para no perjudicar las inferencias. AWS recomienda mantener el uso de disco por debajo del 75 % para que la captura continúe.",
+    "explanation_en": "Data capture stops recording requests when the disk is heavily used, so that inference requests are not affected. AWS recommends keeping disk utilization under 75% so that capture keeps going.",
+    "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/model-monitor.html",
+    "expected_time_ms": 60000
+  },
+  {
+    "id": "q110105mc016",
+    "skill_id": "sk110105",
+    "type": "multiple_choice",
+    "difficulty_tier": "medium",
+    "question_es": "Un banco usa un modelo de clasificación binaria para marcar transacciones sospechosas y quiere saber qué proporción de las transacciones legítimas genera alertas innecesarias. ¿Qué métrica refleja eso y cómo debe interpretarse?",
+    "question_en": "A bank uses a binary classification model to flag suspicious transactions and wants to know what share of legitimate transactions trigger unnecessary alerts. Which metric reflects this, and how should it be read?",
+    "options_es": [
+      "Recall: mide qué parte de los positivos reales se detecta; cuanto mayor sea, mejor",
+      "Accuracy: mide la proporción de aciertos en general; cuanto mayor sea, mejor",
+      "Tasa de falsos positivos: negativos reales marcados como positivos; cuanto menor, mejor",
+      "Precision: mide los aciertos entre las predicciones positivas; cuanto más cerca de cero, mejor"
+    ],
+    "options_en": [
+      "Recall: it measures how many real positives get detected; the higher, the better",
+      "Accuracy: it measures the overall share of correct predictions; the higher, the better",
+      "False positive rate: real negatives marked as positive; the lower, the better",
+      "Precision: it measures hits among positive predictions; the closer to zero, the better"
+    ],
+    "correct_index": 2,
+    "correct_answer_es": null,
+    "correct_answer_en": null,
+    "explanation_es": "La tasa de falsos positivos es la parte de los negativos reales (aquí, las transacciones legítimas) que el modelo marca como positivos, así que cuanto menor, mejor. El recall solo mira a los positivos reales, la accuracy mezcla todos los aciertos sin aislar las falsas alarmas, y la precision mejora al acercarse a uno, no a cero.",
+    "explanation_en": "The false positive rate is the share of real negatives (here, legitimate transactions) that the model marks as positive, so lower is better. Recall only looks at real positives, accuracy blends all correct predictions without isolating false alarms, and precision improves as it approaches one, not zero.",
+    "source": "https://docs.aws.amazon.com/machine-learning/latest/dg/binary-model-insights.html",
+    "expected_time_ms": 60000
+  },
+  {
+    "id": "q110105mc017",
+    "skill_id": "sk110105",
+    "type": "multiple_choice",
+    "difficulty_tier": "medium",
+    "question_es": "En la página de evaluación de un modelo binario, un equipo ve dos histogramas de puntuaciones, uno para los positivos reales y otro para los negativos reales, que se solapan casi por completo. ¿Qué indica esto?",
+    "question_en": "On the evaluation page of a binary model, a team sees two histograms of scores, one for actual positives and one for actual negatives, that overlap almost completely. What does this indicate?",
+    "options_es": [
+      "El modelo es casi perfecto, porque ambas clases reciben puntuaciones muy parecidas",
+      "El modelo acierta con los positivos reales, pero falla casi siempre con los negativos",
+      "El modelo casi no distingue entre ambas clases, así que su rendimiento es muy pobre",
+      "Hay que bajar la puntuación de corte para que las dos clases queden bien separadas"
+    ],
+    "options_en": [
+      "The model is nearly perfect, since both classes get very similar scores",
+      "The model gets real positives right, but almost always fails on the real negatives",
+      "The model barely tells the two classes apart, so its performance is very poor",
+      "The cut-off score must be lowered so the two classes end up well separated"
+    ],
+    "correct_index": 2,
+    "correct_answer_es": null,
+    "correct_answer_en": null,
+    "explanation_es": "Un buen modelo da puntuaciones altas a los positivos reales y bajas a los negativos reales, de modo que los dos histogramas quedan separados. Si se solapan casi del todo, la puntuación no dice nada sobre la clase: el modelo no logra separar positivos de negativos, ni siquiera en uno de los dos grupos. Puntuaciones parecidas en ambas clases son lo contrario de un modelo casi perfecto, y el solapamiento está en las puntuaciones, no en el umbral que se elija después.",
+    "explanation_en": "A good model gives high scores to real positives and low scores to real negatives, so the two histograms end up far apart. When they overlap almost entirely, the score says nothing about the class: the model cannot separate positives from negatives, not even for one of the two groups. Similar scores for both classes are the opposite of a near-perfect model, and the overlap lives in the scores themselves, not in the cut-off chosen afterwards.",
+    "source": "https://docs.aws.amazon.com/machine-learning/latest/dg/binary-model-insights.html",
+    "expected_time_ms": 60000
+  },
+  {
+    "id": "q110105mc018",
+    "skill_id": "sk110105",
+    "type": "multiple_choice",
+    "difficulty_tier": "medium",
+    "question_es": "Una aseguradora entrena un clasificador binario con Amazon SageMaker Autopilot y usará las probabilidades que devuelve para fijar el precio de sus pólizas. Quiere una métrica que penalice con especial dureza al modelo cuando asigna probabilidades muy altas a la clase equivocada. ¿Cuál debe elegir?",
+    "question_en": "An insurer trains a binary classifier with Amazon SageMaker Autopilot and will use the probabilities it returns to price its policies. It wants a metric that penalizes the model especially hard when it assigns very high probabilities to the wrong class. Which should it choose?",
+    "options_es": [
+      "Log loss (entropía cruzada), que puntúa las probabilidades que emite el modelo",
+      "Accuracy, que cuenta la proporción de elementos bien clasificados",
+      "Precision, que mide los verdaderos positivos entre las predicciones positivas que emite",
+      "Recall, que mide cuántos de los positivos reales logra encontrar el modelo"
+    ],
+    "options_en": [
+      "Log loss (cross-entropy), which scores the probabilities the model outputs",
+      "Accuracy, which counts the share of items classified correctly",
+      "Precision, which measures true positives among the positive predictions it makes",
+      "Recall, which measures how many of the real positives the model manages to find"
+    ],
+    "correct_index": 0,
+    "correct_answer_es": null,
+    "correct_answer_en": null,
+    "explanation_es": "Log loss evalúa las probabilidades de salida en lugar de las etiquetas y deja en evidencia a los modelos que fallan con probabilidad alta. La accuracy, la precision y el recall solo juzgan las etiquetas ya decididas e ignoran la confianza con la que el modelo se equivoca.",
+    "explanation_en": "Log loss evaluates the probability outputs rather than the labels, and it exposes models that get things wrong with a high probability. Accuracy, precision and recall only judge labels that have already been decided and ignore how confidently the model is mistaken.",
+    "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/autopilot-metrics-validation.html",
+    "expected_time_ms": 60000
+  },
+  {
+    "id": "q110105mc019",
+    "skill_id": "sk110105",
+    "type": "multiple_choice",
+    "difficulty_tier": "medium",
+    "question_es": "Tras evaluar un modelo de clasificación binaria, un equipo obtiene un AUC de aproximadamente 0,05 con los datos de evaluación. ¿Qué interpretación es la más adecuada?",
+    "question_en": "After evaluating a binary classification model, a team gets an AUC of about 0.05 on the evaluation data. Which interpretation is most appropriate?",
+    "options_es": [
+      "Es un modelo de excelente calidad predictiva, porque un valor cercano a cero significa que casi no se equivoca",
+      "El modelo aprendió los patrones correctos, pero predice al revés; suele indicar un problema de datos",
+      "Equivale a un modelo que predice al azar, porque su AUC ronda 0,5",
+      "El umbral de corte es demasiado alto y bajarlo haría subir el AUC"
+    ],
+    "options_en": [
+      "It is a model of excellent predictive quality, since a value near zero means it almost never makes any errors",
+      "The model learned the right patterns but predicts them flipped; it usually signals a data problem",
+      "It is equivalent to a model that predicts at random, because its AUC is around 0.5",
+      "The cut-off is set too high, and lowering it would raise the AUC"
+    ],
+    "correct_index": 1,
+    "correct_answer_es": null,
+    "correct_answer_en": null,
+    "explanation_es": "Un AUC cercano a cero es poco habitual y suele apuntar a un problema en los datos: el modelo aprendió los patrones correctos pero los usa al revés, prediciendo 0 donde la realidad es 1 y viceversa. No es señal de buena calidad, que se vería con un valor cercano a 1, ni de azar, que ronda 0,5. Además, el AUC no depende del umbral de corte, así que moverlo no lo arreglaría.",
+    "explanation_en": "An AUC near zero is unusual and usually points to a problem with the data: the model picked up the correct patterns but uses them backwards, predicting 0 where the truth is 1 and vice versa. It is not a sign of good quality, which would show up as a value near 1, nor of random guessing, which sits around 0.5. AUC also does not depend on the cut-off, so moving the threshold would not fix it.",
+    "source": "https://docs.aws.amazon.com/machine-learning/latest/dg/binary-model-insights.html",
+    "expected_time_ms": 60000
+  },
+  {
+    "id": "q110105mc020",
+    "skill_id": "sk110105",
+    "type": "multiple_choice",
+    "difficulty_tier": "medium",
+    "question_es": "Un equipo tiene todos sus datos etiquetados en un único archivo y crea un modelo en la consola de Amazon ML con la ruta predeterminada del asistente, sin personalizar nada. ¿Cómo reparte la consola esos datos entre entrenamiento y evaluación?",
+    "question_en": "A team keeps all its labeled data in a single file and creates a model in the Amazon ML console using the wizard's default path, with no customization. How does the console divide that data between training and evaluation?",
+    "options_es": [
+      "Reserva un 60 % para entrenar, un 20 % para evaluar y otro 20 % para validar",
+      "Elige al azar la mitad de los registros para entrenar y deja el resto para evaluar",
+      "Usa el primer 70 % de los datos para entrenar y el 30 % restante para evaluar",
+      "Entrena con todos los registros y evalúa con una muestra tomada de esos mismos datos"
+    ],
+    "options_en": [
+      "It reserves 60% for training, 20% for evaluation and another 20% for validation",
+      "It randomly picks half of the records for training and leaves the rest for evaluation",
+      "It uses the first 70% of the data for training and the remaining 30% for evaluation",
+      "It trains on every record and evaluates on a sample drawn from that same data"
+    ],
+    "correct_index": 2,
+    "correct_answer_es": null,
+    "correct_answer_en": null,
+    "explanation_es": "Con la ruta predeterminada, el asistente de creación del modelo parte la fuente de datos de forma secuencial: el 70 % inicial sirve para entrenar y el 30 % restante para evaluar. La opción de personalizar permite, por ejemplo, tomar una muestra aleatoria del 70 % para entrenar. Evaluar con los mismos datos del entrenamiento no aporta información útil, y la división en tres partes es solo un ejemplo para validar.",
+    "explanation_en": "With the default path, the model-creation wizard splits the datasource sequentially: the initial 70% serves for training and the remaining 30% for evaluation. The customize option allows, for instance, a random 70% sample for training. Evaluating on the same data used for training gives no useful information, and a three-way split is only an example for validation.",
+    "source": "https://docs.aws.amazon.com/machine-learning/latest/dg/evaluating_models.html",
+    "expected_time_ms": 60000
+  },
+  {
+    "id": "q110105mc021",
+    "skill_id": "sk110105",
+    "type": "multiple_choice",
+    "difficulty_tier": "medium",
+    "question_es": "En la página de evaluación de Amazon ML, un equipo selecciona un umbral de puntuación que corresponde a una precisión alta en su modelo binario, pero no llega a guardarlo. ¿Qué efecto tiene ese umbral sobre las clasificaciones futuras?",
+    "question_en": "On the Amazon ML evaluation page, a team selects a score cut-off that corresponds to high precision for its binary model, but never saves it. What effect does that cut-off have on future classifications?",
+    "options_es": [
+      "La consola lo aplica automáticamente a todas las predicciones futuras",
+      "Ninguno: mientras no se guarde, no influye en las clasificaciones futuras",
+      "El umbral se guarda solo al abandonar la página de evaluación",
+      "Ninguno, porque una vez entrenado el modelo el umbral ya no se puede cambiar"
+    ],
+    "options_en": [
+      "The console automatically applies it to every future prediction",
+      "None: until it is saved, it does not influence future classifications",
+      "The cut-off is saved on its own when the evaluation page is left",
+      "None, because the cut-off can no longer be changed once the model is trained"
+    ],
+    "correct_index": 1,
+    "correct_answer_es": null,
+    "correct_answer_en": null,
+    "explanation_es": "En Amazon ML se puede explorar el efecto de distintos umbrales en la consola, pero el elegido debe guardarse para que se use al clasificar predicciones futuras. Explorarlo no basta. Además, el umbral sí puede actualizarse para ajustarse a las necesidades del negocio.",
+    "explanation_en": "In Amazon ML you can explore the effect of different cut-offs in the console, but the chosen cut-off has to be saved before it is used to classify future predictions. Just browsing it is not enough. The cut-off can indeed be updated to fit business needs.",
+    "source": "https://docs.aws.amazon.com/machine-learning/latest/dg/binary-model-insights.html",
+    "expected_time_ms": 60000
+  },
+  {
+    "id": "q110201mc016",
+    "skill_id": "sk110201",
+    "type": "multiple_choice",
+    "difficulty_tier": "easy",
+    "question_es": "En SageMaker Canvas, ¿qué opción permite empezar a generar predicciones con solo importar los datos?",
+    "question_en": "In SageMaker Canvas, which option lets a user start generating predictions just by importing their data?",
+    "options_es": [
+      "Un modelo listo para usar, respaldado por servicios de IA de Amazon como Rekognition",
+      "Un modelo personalizado de predicción numérica, creado con los datos propios",
+      "Un modelo personalizado de pronóstico de series temporales, ajustado a los datos propios",
+      "Un modelo personalizado de predicción de imágenes de una sola etiqueta, entrenado con los datos propios"
+    ],
+    "options_en": [
+      "A Ready-to-use model, powered by Amazon AI services such as Rekognition",
+      "A custom numeric prediction model, built from the team's own data",
+      "A custom time series forecasting model, tuned to the team's own data",
+      "A custom single-label image prediction model, trained on the team's own data"
+    ],
+    "correct_index": 0,
+    "correct_answer_es": null,
+    "correct_answer_en": null,
+    "explanation_es": "Los modelos listos para usar de Canvas se apoyan en servicios de IA de Amazon como Rekognition, Textract y Comprehend, así que no hay que construir nada: basta con importar los datos y obtener predicciones. Los otros tres son tipos de modelo personalizado, que se crean y entrenan con los datos de cada equipo.",
+    "explanation_en": "Canvas Ready-to-use models are backed by Amazon AI services such as Rekognition, Textract and Comprehend, so nothing has to be built: the user imports data and gets predictions. The other three are types of custom model, which are created and trained on each team's own data.",
+    "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/canvas.html",
+    "expected_time_ms": 45000
+  },
+  {
+    "id": "q110201mc017",
+    "skill_id": "sk110201",
+    "type": "multiple_choice",
+    "difficulty_tier": "medium",
+    "question_es": "Una empresa tiene datos repartidos entre lagos de datos en Amazon S3 y Amazon Redshift, y quiere que sus equipos de analítica e IA trabajen con todos ellos desde un mismo punto. ¿Qué capacidad de Amazon SageMaker le sirve?",
+    "question_en": "A company has data spread across Amazon S3 data lakes and Amazon Redshift, and wants its analytics and AI teams to work with all of it from one place. Which Amazon SageMaker capability fits?",
+    "options_es": [
+      "Amazon SageMaker AI, para construir, entrenar y desplegar modelos",
+      "Amazon Bedrock, para crear y escalar aplicaciones de IA generativa",
+      "Amazon SageMaker Lakehouse, para dar acceso unificado a esas fuentes",
+      "Amazon SageMaker Catalog, para descubrir y gobernar datos y activos de IA"
+    ],
+    "options_en": [
+      "Amazon SageMaker AI, for building, training and deploying models",
+      "Amazon Bedrock, for creating and scaling generative AI applications",
+      "Amazon SageMaker Lakehouse, for unified access to those sources",
+      "Amazon SageMaker Catalog, for discovering and governing data and AI assets"
+    ],
+    "correct_index": 2,
+    "correct_answer_es": null,
+    "correct_answer_en": null,
+    "explanation_es": "SageMaker Lakehouse es la capacidad de la nueva generación de SageMaker que unifica el acceso a datos de lagos en S3, Redshift y otras fuentes. SageMaker AI se ocupa de los modelos de ML, Bedrock de las aplicaciones de IA generativa y Catalog de descubrir y gobernar los datos, no de unificar el acceso a ellos.",
+    "explanation_en": "SageMaker Lakehouse is the capability of next-generation SageMaker that unifies access to data in S3 lakes, Redshift and other sources. SageMaker AI deals with ML models, Bedrock with generative AI applications, and Catalog with discovering and governing data rather than unifying access to it.",
+    "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/whatis.html",
+    "expected_time_ms": 60000
+  },
+  {
+    "id": "q110201mc018",
+    "skill_id": "sk110201",
+    "type": "multiple_choice",
+    "difficulty_tier": "medium",
+    "question_es": "Un equipo desplegó un endpoint a partir de un modelo de JumpStart. Meses después, AWS retira ese modelo del catálogo. ¿Qué pasa con el endpoint existente del equipo?",
+    "question_en": "A team deployed an endpoint from a JumpStart model. Months later, AWS delists that model from the catalog. What happens to the team's existing endpoint?",
+    "options_es": [
+      "El endpoint queda en modo de solo lectura hasta que el equipo confirme la licencia del modelo",
+      "El endpoint existente sigue funcionando y no se ve afectado por la retirada del modelo",
+      "AWS apaga el endpoint automáticamente al retirar el modelo del catálogo",
+      "El endpoint se traslada a un hub privado y hay que volver a desplegarlo a mano"
+    ],
+    "options_en": [
+      "The endpoint goes read-only until the license is confirmed",
+      "The existing endpoint keeps running, unaffected by the model's removal",
+      "AWS automatically shuts the endpoint down when the model leaves the catalog",
+      "The endpoint is moved to a private hub and has to be redeployed by hand"
+    ],
+    "correct_index": 1,
+    "correct_answer_es": null,
+    "correct_answer_en": null,
+    "explanation_es": "El texto indica que los endpoints ya creados con modelos retirados siguen funcionando: retirar un modelo del catálogo no los desactiva. Las otras opciones describen un modo de solo lectura, un apagado o un traslado que el texto no menciona. Quien use contenido de terceros debe revisar por su cuenta las condiciones de licencia.",
+    "explanation_en": "The text says that endpoints already created with delisted models keep working: removing a model from the catalog does not deactivate them. The other options describe a read-only mode, a shutdown or a move that the text never mentions. Anyone using third-party content must review the license terms on their own.",
+    "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/studio-jumpstart.html",
+    "expected_time_ms": 60000
+  },
+  {
+    "id": "q110201mc019",
+    "skill_id": "sk110201",
+    "type": "multiple_choice",
+    "difficulty_tier": "medium",
+    "question_es": "Una empresa mantiene cargas de trabajo en Amazon SageMaker Studio Classic y quiere sumar un nuevo equipo de ciencia de datos. ¿Qué curso de acción encaja?",
+    "question_en": "A company runs workloads in Amazon SageMaker Studio Classic and wants to add a new data science team. Which course of action fits?",
+    "options_es": [
+      "Crear una aplicación nueva de Studio Classic para el equipo desde la consola",
+      "Pedir a AWS que reactive la incorporación de nuevos usuarios en Studio Classic",
+      "Eliminar las aplicaciones existentes de Studio Classic para volver a abrir la incorporación",
+      "Migrar la carga de trabajo al Studio actualizado e incorporar allí al equipo"
+    ],
+    "options_en": [
+      "Create a new Studio Classic application for the team from the console",
+      "Ask AWS to reactivate the onboarding of new users in Studio Classic",
+      "Delete the existing Studio Classic applications to reopen onboarding",
+      "Migrate the workload to the updated Studio and onboard the team there"
+    ],
+    "correct_index": 3,
+    "correct_answer_es": null,
+    "correct_answer_en": null,
+    "explanation_es": "Studio Classic se mantiene para cargas de trabajo existentes, pero ya no admite nuevas incorporaciones y solo permite detener o eliminar aplicaciones, no crear otras. Por eso lo recomendable es migrar al Studio actualizado y sumar allí al equipo. Eliminar aplicaciones no reabre la incorporación, y crearlas o pedir su reactivación no son opciones disponibles.",
+    "explanation_en": "Studio Classic is kept for existing workloads but no longer accepts onboarding, and it only lets you stop or delete applications, not create new ones. The recommended path is therefore to migrate to the updated Studio and add the team there. Deleting applications does not reopen onboarding, and creating them or requesting reactivation are not available options.",
+    "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/studio-jumpstart.html",
+    "expected_time_ms": 60000
+  },
+  {
+    "id": "q110201mc020",
+    "skill_id": "sk110201",
+    "type": "multiple_choice",
+    "difficulty_tier": "medium",
+    "question_es": "Tras el cambio de nombre de Amazon SageMaker a Amazon SageMaker AI, un equipo se pregunta qué hacer con sus recursos de CloudFormation AWS::SageMaker y sus políticas administradas con prefijo AmazonSageMaker. ¿Qué ocurre?",
+    "question_en": "After Amazon SageMaker was renamed Amazon SageMaker AI, a team wonders what to do with its AWS::SageMaker CloudFormation resources and its AmazonSageMaker-prefixed managed policies. What applies?",
+    "options_es": [
+      "Solo se conserva el espacio de nombres de la API; CloudFormation y las políticas administradas se renombran",
+      "Los recursos de CloudFormation pasan a un prefijo nuevo con la marca SageMaker AI, mientras que las políticas administradas conservan el suyo",
+      "Ambos siguen con sus nombres actuales, porque esos espacios heredados no se tocan para no romper lo ya existente",
+      "Las políticas administradas pasan a un prefijo nuevo con la marca SageMaker AI, mientras que los recursos de CloudFormation conservan el suyo"
+    ],
+    "options_en": [
+      "Only the API namespace is kept; CloudFormation and the managed policies are renamed",
+      "The CloudFormation resources move to a new prefix with the SageMaker AI branding, while the managed policies keep theirs",
+      "Both keep their current names, because these legacy namespaces are left alone so that existing setups do not break",
+      "The managed policies move to a new prefix with the SageMaker AI branding, while the CloudFormation resources keep theirs"
+    ],
+    "correct_index": 2,
+    "correct_answer_es": null,
+    "correct_answer_en": null,
+    "explanation_es": "Aunque el servicio cambió de nombre, los espacios de nombres heredados se mantienen: tanto los recursos AWS::SageMaker de CloudFormation como las políticas administradas con prefijo AmazonSageMaker siguen igual, para no romper las configuraciones existentes. Las demás opciones plantean renombrados parciales o totales que no se producen.",
+    "explanation_en": "Even though the service was renamed, the legacy namespaces stay as they were: both the AWS::SageMaker CloudFormation resources and the AmazonSageMaker-prefixed managed policies are unchanged, so existing configurations keep working. The other options describe full or partial renames that do not happen.",
+    "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/whatis.html",
+    "expected_time_ms": 60000
+  },
+  {
+    "id": "q110201mc021",
+    "skill_id": "sk110201",
+    "type": "multiple_choice",
+    "difficulty_tier": "medium",
+    "question_es": "Un equipo sin experiencia en ML quiere hacer preguntas y obtener resúmenes de documentos dentro de Amazon SageMaker Canvas. ¿Qué funcionalidad encaja?",
+    "question_en": "A team with no ML background wants to ask questions and get document summaries inside Amazon SageMaker Canvas. Which feature fits?",
+    "options_es": [
+      "Un modelo personalizado de predicción numérica entrenado con el historial de ventas del equipo",
+      "Un modelo personalizado de clasificación de texto en categorías múltiples, entrenado con documentos propios etiquetados",
+      "Canvas chat, que aprovecha modelos de lenguaje de código abierto y de Amazon mediante indicaciones",
+      "Un modelo personalizado de previsión de series temporales con cifras mensuales pasadas"
+    ],
+    "options_en": [
+      "A custom numeric prediction model trained on the team's sales history",
+      "A custom multi-category text classification model trained on the team's own labeled documents",
+      "Canvas chat, which uses open-source and Amazon large language models via prompts",
+      "A custom time series forecasting model trained on past monthly figures"
+    ],
+    "correct_index": 2,
+    "correct_answer_es": null,
+    "correct_answer_en": null,
+    "explanation_es": "Canvas chat deja que personas sin perfil técnico escriban indicaciones a modelos de lenguaje de código abierto y de Amazon para redactar contenido, condensar o clasificar documentos y responder preguntas, sin entrenar nada. Las otras tres opciones son tipos de modelo personalizado, que hay que construir con datos propios.",
+    "explanation_en": "Canvas chat lets non-experts prompt open-source and Amazon language models to draft text, condense or sort documents and answer questions, with no model training. The other three options are custom model types, which have to be built from the team's own data.",
+    "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/canvas.html",
+    "expected_time_ms": 60000
+  },
+  {
+    "id": "q110202mc016",
+    "skill_id": "sk110202",
+    "type": "multiple_choice",
+    "difficulty_tier": "easy",
+    "question_es": "Un equipo empieza una aplicación nueva que usará las API Converse e Invoke para llamar a modelos de Amazon Bedrock. ¿Qué endpoint recomienda la documentación para aplicaciones nuevas?",
+    "question_en": "A team is starting a new application that will call Amazon Bedrock models through the Converse and Invoke APIs. Which endpoint does the documentation recommend for new applications?",
+    "options_es": [
+      "El endpoint bedrock-mantle",
+      "El endpoint bedrock-management",
+      "El endpoint bedrock-inference",
+      "El endpoint bedrock-runtime"
+    ],
+    "options_en": [
+      "The bedrock-mantle endpoint",
+      "The bedrock-management endpoint",
+      "The bedrock-inference endpoint",
+      "The bedrock-runtime endpoint"
+    ],
+    "correct_index": 3,
+    "correct_answer_es": null,
+    "correct_answer_en": null,
+    "explanation_es": "La documentación recomienda bedrock-runtime para las aplicaciones nuevas, y es el endpoint por el que se usan Converse e Invoke. bedrock-mantle aparece asociado a otras API (Responses, Chat Completions y Messages), no a Converse ni a Invoke, y los otros dos nombres no figuran como endpoints de inferencia en esta documentación.",
+    "explanation_en": "The documentation recommends bedrock-runtime for new applications, and it is the endpoint used with Converse and Invoke. bedrock-mantle is tied to other APIs (Responses, Chat Completions, and Messages), not to Converse or Invoke, and the other two names do not appear as inference endpoints in this documentation.",
+    "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/inference-how.html",
+    "expected_time_ms": 45000
+  },
+  {
+    "id": "q110202mc017",
+    "skill_id": "sk110202",
+    "type": "multiple_choice",
+    "difficulty_tier": "medium",
+    "question_es": "Un equipo crea una aplicación RAG y quiere que su guardrail evalúe solo la pregunta del usuario, sin las instrucciones del sistema ni los resultados de búsqueda del prompt. En el Playground de Bedrock no encuentran cómo hacerlo. Según la documentación, ¿qué lo explica?",
+    "question_en": "A team builds a RAG application and wants its guardrail to evaluate only the user's question, leaving out the system instructions and search results in the prompt. In the Bedrock Playground they cannot find how to do it. According to the documentation, what explains this?",
+    "options_es": [
+      "Evaluar solo una sección del prompt se puede hacer con el AWS SDK, pero no en la consola",
+      "No es posible: un guardrail siempre evalúa el prompt completo, incluidas las instrucciones del sistema",
+      "Solo se admite en guardrails configurados con el nivel Standard de salvaguardas",
+      "Solo se admite en el borrador de trabajo del guardrail, no en una versión ya creada"
+    ],
+    "options_en": [
+      "Evaluating just one prompt section can be done through the AWS SDK, but not in the console",
+      "It is not possible: a guardrail always evaluates the whole prompt, including system instructions",
+      "It is only supported on guardrails configured with the Standard safeguard tier",
+      "It is only supported on the guardrail's working draft, not on a version that was already created"
+    ],
+    "correct_index": 0,
+    "correct_answer_es": null,
+    "correct_answer_en": null,
+    "explanation_es": "La evaluación selectiva de una parte del prompt, mediante etiquetas sobre la entrada del usuario, se puede hacer desde el AWS SDK, pero la consola, Playground incluido, no la ofrece; por eso el equipo no la encuentra. La documentación no la limita a un nivel ni al borrador de trabajo, y tampoco niega que exista.",
+    "explanation_en": "Selectively evaluating part of the prompt, by tagging the user input, can be done from the AWS SDK, but the console, Playground included, does not offer it, which is why the team cannot find it. The documentation neither limits it to a tier or to the working draft nor denies that it exists.",
+    "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails.html",
+    "expected_time_ms": 60000
+  },
+  {
+    "id": "q110202mc018",
+    "skill_id": "sk110202",
+    "type": "multiple_choice",
+    "difficulty_tier": "medium",
+    "question_es": "Un equipo despliega un asistente de programación con Amazon Bedrock Guardrails y teme que se cuele contenido dañino en comentarios de código, nombres de variables o cadenas literales. ¿Qué debería usar para los filtros de contenido?",
+    "question_en": "A team deploys a coding assistant with Amazon Bedrock Guardrails and worries that harmful content could slip into code comments, variable names, or string literals. What should it use for its content filters?",
+    "options_es": [
+      "El nivel de salvaguarda Standard",
+      "El nivel de salvaguarda Classic",
+      "Los filtros de información sensible",
+      "Las comprobaciones de fundamentación contextual"
+    ],
+    "options_en": [
+      "The Standard safeguard tier",
+      "The Classic safeguard tier",
+      "Sensitive information filters",
+      "Contextual grounding checks"
+    ],
+    "correct_index": 0,
+    "correct_answer_es": null,
+    "correct_answer_en": null,
+    "explanation_es": "Con el nivel Standard, la detección de contenido indeseable se extiende al que aparece dentro de elementos de código, como comentarios, nombres de variables y funciones y cadenas literales. El nivel Classic cubre las categorías, pero no esa extensión.",
+    "explanation_en": "With the Standard tier, detection reaches harmful material placed inside code elements such as remarks, identifiers, and literal strings. The Classic tier covers the categories but not that extension.",
+    "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails.html",
+    "expected_time_ms": 60000
+  },
+  {
+    "id": "q110203mc016",
+    "skill_id": "sk110203",
+    "type": "multiple_choice",
+    "difficulty_tier": "easy",
+    "question_es": "En Amazon Comprehend, ¿para qué sirve un flywheel?",
+    "question_en": "In Amazon Comprehend, what is a flywheel used for?",
+    "options_es": [
+      "Orquestar el reentrenamiento y la prueba de versiones de un modelo propio",
+      "Detectar cuál es el idioma dominante de cada uno de los documentos analizados",
+      "Extraer datos personales identificables del texto de un documento",
+      "Calcular el sentimiento dominante de cada documento que se analiza"
+    ],
+    "options_en": [
+      "Orchestrating the retraining and testing of versions of a custom model",
+      "Detecting which language dominates in each of the analyzed documents",
+      "Extracting personally identifiable information from a document's text",
+      "Calculating the dominant sentiment of every document that gets analyzed"
+    ],
+    "correct_index": 0,
+    "correct_answer_es": null,
+    "correct_answer_en": null,
+    "explanation_es": "Un flywheel simplifica el manejo de un modelo personalizado a lo largo del tiempo, porque coordina el reentrenamiento y la evaluación de cada versión nueva, ya sea de clasificación o de reconocimiento de entidades. Detectar el idioma, extraer datos personales y medir el sentimiento son análisis que hace el modelo preentrenado, no tareas de gestión de versiones de un modelo propio.",
+    "explanation_en": "A flywheel makes it easier to look after a custom model over time, because it coordinates the retraining and evaluation of each fresh version, whether for classification or entity recognition. Detecting the language, extracting personal data and measuring sentiment are analyses done by the pre-trained model, not version management for a model of your own.",
+    "source": "https://docs.aws.amazon.com/comprehend/latest/dg/what-is.html",
+    "expected_time_ms": 45000
+  },
+  {
+    "id": "q110203mc017",
+    "skill_id": "sk110203",
+    "type": "multiple_choice",
+    "difficulty_tier": "medium",
+    "question_es": "Una app móvil de un banco, además de comparar los rostros del selfie y de una foto de referencia, quiere evitar que alguien muestre una foto impresa o reproduzca un video grabado ante la cámara para suplantar a otra persona. ¿Qué capacidad de Amazon Rekognition cubre este riesgo?",
+    "question_en": "Besides comparing the faces in a selfie and a reference photo, a bank's mobile app wants to stop someone from holding up a printed photo or replaying a pre-recorded video in front of the camera to impersonate another person. Which Amazon Rekognition capability addresses this risk?",
+    "options_es": [
+      "Face Liveness, que confirma que hay una persona real presente",
+      "Custom Labels, entrenado para reconocer el logotipo del banco",
+      "Reconocimiento de celebridades, que identifica figuras públicas conocidas",
+      "Análisis facial de atributos, que estima edad y emociones del rostro"
+    ],
+    "options_en": [
+      "Face Liveness, which confirms a live person is present",
+      "Custom Labels, trained to recognize the bank's logo",
+      "Celebrity recognition, which identifies well-known public figures",
+      "Facial attribute analysis, which estimates age and emotions of a face"
+    ],
+    "correct_index": 0,
+    "correct_answer_es": null,
+    "correct_answer_en": null,
+    "explanation_es": "Face Liveness está pensado para frenar el fraude en la verificación facial: comprueba que quien está ante la cámara es una persona real y detecta suplantaciones con fotos impresas o videos. Custom Labels sirve para detectar objetos propios como logotipos, el reconocimiento de celebridades identifica personajes públicos y el análisis de atributos describe rasgos del rostro, pero ninguno distingue a una persona real de una suplantación.",
+    "explanation_en": "Face Liveness is designed to deter fraud in face-based verification: it checks that the person at the camera is really there and flags spoofing with printed photos or videos. Custom Labels detects business-specific objects such as logos, celebrity recognition names public figures, and attribute analysis describes features of a face, so none of them can tell a real person from a spoof.",
+    "source": "https://docs.aws.amazon.com/rekognition/latest/dg/what-is.html",
+    "expected_time_ms": 60000
+  },
+  {
+    "id": "q110203mc018",
+    "skill_id": "sk110203",
+    "type": "multiple_choice",
+    "difficulty_tier": "medium",
+    "question_es": "Un equipo de soporte analiza comentarios de un foro en los que un mismo mensaje menciona varios productos. Necesita saber si la opinión sobre cada producto citado es positiva, negativa, neutra o mixta. ¿Qué insight de Amazon Comprehend encaja mejor?",
+    "question_en": "A support team analyzes forum comments in which a single message mentions several products. It needs to know whether the opinion about each product named is positive, negative, neutral or mixed. Which Amazon Comprehend insight fits best?",
+    "options_es": [
+      "Entidades, que localizan nombres de personas, lugares y objetos",
+      "Sentimiento dirigido, que puntúa la opinión ligada a cada entidad",
+      "Frases clave, que extraen las expresiones importantes del comentario",
+      "Sintaxis, que etiqueta cada palabra con su categoría gramatical"
+    ],
+    "options_en": [
+      "Entities, which locate names of people, places and items",
+      "Targeted sentiment, which scores the opinion tied to each entity",
+      "Key phrases, which extract the important expressions in the comment",
+      "Syntax, which labels each word with its part of speech"
+    ],
+    "correct_index": 1,
+    "correct_answer_es": null,
+    "correct_answer_en": null,
+    "explanation_es": "El sentimiento dirigido asocia un sentimiento a cada entidad concreta del texto, así que permite valorar por separado cada producto citado en el mismo mensaje. Las entidades solo identifican qué se menciona, sin medir la opinión, las frases clave solo listan expresiones y la sintaxis se limita a las categorías gramaticales.",
+    "explanation_en": "Targeted sentiment attaches a feeling to each specific entity in the text, so every product named in the same message can be judged separately. Entities only identify what is mentioned without measuring the opinion, key phrases merely list expressions, and syntax analysis is limited to parts of speech.",
+    "source": "https://docs.aws.amazon.com/comprehend/latest/dg/what-is.html",
+    "expected_time_ms": 60000
+  },
+  {
+    "id": "q110203mc019",
+    "skill_id": "sk110203",
+    "type": "multiple_choice",
+    "difficulty_tier": "medium",
+    "question_es": "Una empresa de medios guarda millones de fotos en Amazon S3 y quiere etiquetarlas con Amazon Rekognition sin mover los datos de su ubicación. ¿Qué integración de Rekognition le permite hacerlo?",
+    "question_en": "A media company keeps millions of photos in Amazon S3 and wants to label them with Amazon Rekognition without moving the data from where it sits. Which Rekognition integration lets it do that?",
+    "options_es": [
+      "Lanzar una instancia de EC2 propia con un modelo de visión instalado a mano",
+      "Usar Amazon Comprehend para detectar las etiquetas de cada imagen",
+      "Copiar las fotos a un servidor local y subirlas de nuevo a Rekognition",
+      "Invocar las API de Rekognition desde Lambda sobre las imágenes ya en S3"
+    ],
+    "options_en": [
+      "Launch your own EC2 instance with a hand-installed vision model",
+      "Use Amazon Comprehend to detect the labels in every image",
+      "Copy the photos to a local server and upload them to Rekognition again",
+      "Call Rekognition APIs from Lambda on the images already in S3"
+    ],
+    "correct_index": 3,
+    "correct_answer_es": null,
+    "correct_answer_en": null,
+    "explanation_es": "Rekognition se integra de forma nativa con S3 y Lambda: una función puede invocar su API y procesar las imágenes directamente en el bucket, sin mover los datos. Montar un modelo de visión propio en EC2 no usa el servicio, copiar y resubir las fotos implica moverlas, y Comprehend es un servicio de análisis de texto, no de imágenes.",
+    "explanation_en": "Rekognition integrates natively with S3 and Lambda, so a function can call its API and work on the images directly in the bucket without moving the data. Building your own vision model on EC2 does not use the service, copying and re-uploading the photos means moving them, and Comprehend is a text analysis service, not an image one.",
+    "source": "https://docs.aws.amazon.com/rekognition/latest/dg/what-is.html",
+    "expected_time_ms": 60000
+  },
+  {
+    "id": "q110203mc020",
+    "skill_id": "sk110203",
+    "type": "multiple_choice",
+    "difficulty_tier": "medium",
+    "question_es": "Una firma de investigación tiene un enorme archivo de informes sin etiquetar y sin categorías predefinidas. Quiere que Amazon Comprehend agrupe los informes en conjuntos con vocabulario parecido para que los analistas naveguen por temas. ¿Qué funcionalidad debe usar?",
+    "question_en": "A research firm has a huge archive of unlabeled reports and no predefined categories. It wants Amazon Comprehend to group the reports into sets with similar vocabulary so analysts can browse by theme. Which feature should it use?",
+    "options_es": [
+      "Idioma dominante, que identifica en qué lengua está escrito cada informe",
+      "Clasificación personalizada, que ordena documentos en categorías que tú defines",
+      "Modelado de temas, que agrupa documentos según la frecuencia de palabras",
+      "Detección de datos personales, que localiza direcciones y números de cuenta"
+    ],
+    "options_en": [
+      "Dominant language, which identifies the language each report is written in",
+      "Custom classification, which sorts documents into categories you define",
+      "Topic modeling, which clusters documents by word frequency",
+      "Personal data detection, which finds addresses and account numbers"
+    ],
+    "correct_index": 2,
+    "correct_answer_es": null,
+    "correct_answer_en": null,
+    "explanation_es": "El modelado de temas (agrupamiento de documentos) organiza un corpus grande en grupos afines según la frecuencia de las palabras, sin necesidad de categorías previas. La clasificación personalizada exige que definas tú las categorías, mientras que el idioma dominante y la detección de datos personales analizan otros aspectos de cada documento y no los agrupan por tema.",
+    "explanation_en": "Topic modeling (document clustering) organizes a large corpus into related groups based on how frequently words occur, with no need for categories up front. Custom classification requires you to define the categories yourself, while dominant language and personal data detection examine other aspects of each document rather than grouping them by theme.",
+    "source": "https://docs.aws.amazon.com/comprehend/latest/dg/what-is.html",
+    "expected_time_ms": 60000
+  },
+  {
+    "id": "q110203mc021",
+    "skill_id": "sk110203",
+    "type": "multiple_choice",
+    "difficulty_tier": "medium",
+    "question_es": "Un despacho jurídico tiene sus contratos en PDF y en documentos de Word, y quiere enviarlos a Amazon Comprehend tal cual, sin convertirlos antes a texto UTF-8. ¿Qué pareja de funciones de Comprehend admite esos tipos de archivo como entrada?",
+    "question_en": "A law firm keeps its contracts as PDF and Word files and wants to send them to Amazon Comprehend as they are, without first converting them to UTF-8 text. Which pair of Comprehend features accepts those file types as input?",
+    "options_es": [
+      "Clasificación personalizada y reconocimiento personalizado de entidades",
+      "Extracción de frases clave y análisis de sentimiento",
+      "Detección del idioma dominante y modelado de temas del archivo",
+      "Detección de entidades con el modelo preentrenado y extracción de frases clave"
+    ],
+    "options_en": [
+      "Custom classification and custom entity recognition",
+      "Key phrase extraction and sentiment analysis",
+      "Dominant language detection and topic modeling of the archive",
+      "Entity detection with the pre-trained model plus key phrase extraction"
+    ],
+    "correct_index": 0,
+    "correct_answer_es": null,
+    "correct_answer_en": null,
+    "explanation_es": "Todas las funciones de Comprehend leen texto UTF-8, pero solo las dos que se entrenan con datos propios, la clasificación y el reconocimiento de entidades personalizados, aceptan además imágenes, PDF y Word. Las demás parejas incluyen funciones que exigen texto plano.",
+    "explanation_en": "Every Comprehend feature reads UTF-8 text, but only the two trained on your own data, custom classification and custom entity recognition, also take images, PDFs and Word files. The other pairs include features that need plain text.",
+    "source": "https://docs.aws.amazon.com/comprehend/latest/dg/what-is.html",
+    "expected_time_ms": 60000
+  },
+  {
+    "id": "q110204mc016",
+    "skill_id": "sk110204",
+    "type": "multiple_choice",
+    "difficulty_tier": "easy",
+    "question_es": "¿Cómo cobra Amazon Lex V2 por su uso?",
+    "question_en": "How does Amazon Lex V2 charge for its usage?",
+    "options_es": [
+      "Una cuota mensual fija por bot, sin importar cuántas conversaciones haya",
+      "Por cada solicitud atendida, sin inversión inicial ni cargo mínimo",
+      "Una licencia inicial cuyo importe depende del número de idiomas configurados",
+      "Una tarifa por cada minuto que el usuario permanece conectado al bot"
+    ],
+    "options_en": [
+      "A fixed monthly fee per bot, regardless of how many conversations occur",
+      "Per request handled, with no initial investment and no minimum charge",
+      "An upfront license fee that depends on the number of languages configured",
+      "A rate for every minute that the user stays connected to the bot"
+    ],
+    "correct_index": 1,
+    "correct_answer_es": null,
+    "correct_answer_en": null,
+    "explanation_es": "Lex V2 sigue un modelo de pago por uso: solo pagas por las solicitudes de texto o voz que procesa tu bot, sin desembolso previo ni mínimo. Una cuota mensual fija o una licencia inicial serían compromisos que este modelo no tiene. Tampoco se factura por el tiempo de conexión, porque el cobro depende del número de solicitudes.",
+    "explanation_en": "Lex V2 follows a pay-per-use model: you pay only for the text or voice requests your bot processes, with nothing due beforehand and no minimum. A fixed monthly fee or an initial license would be commitments that this model does not have. Connection time is not billed either, because the charge depends on the number of requests.",
+    "source": "https://docs.aws.amazon.com/lexv2/latest/dg/what-is.html",
+    "expected_time_ms": 45000
+  },
+  {
+    "id": "q110204mc017",
+    "skill_id": "sk110204",
+    "type": "multiple_choice",
+    "difficulty_tier": "medium",
+    "question_es": "Las aplicaciones web y móviles de una empresa llaman a un bot de Amazon Lex V2 a través de un alias. El equipo quiere que todas reciban una versión mejorada del bot sin modificar ni volver a desplegar los clientes. ¿Qué debe hacer?",
+    "question_en": "A company's web and mobile applications call an Amazon Lex V2 bot through an alias. The team wants all of them to receive an improved version of the bot without modifying or redeploying the clients. What should they do?",
+    "options_es": [
+      "Publicar una nueva versión y actualizar el alias para que apunte a ella",
+      "Eliminar el bot anterior y recrearlo con el mismo nombre para que los clientes se reconecten solos",
+      "Lanzar una nueva compilación de cada aplicación cliente con el número de versión fijado en el código",
+      "Crear un bot por cliente y copiar los cambios a mano en cada uno"
+    ],
+    "options_en": [
+      "Publish a new version and update the alias so it points to that version",
+      "Delete the old bot and recreate it with the same name so clients reconnect automatically",
+      "Release a new build of every client application with the version number hard-coded",
+      "Create a bot per client and copy the changes manually to each one"
+    ],
+    "correct_index": 0,
+    "correct_answer_es": null,
+    "correct_answer_en": null,
+    "explanation_es": "Como los clientes invocan el bot mediante el alias, basta con publicar la versión nueva y redirigir el alias hacia ella: todas las aplicaciones obtienen la mejora sin cambios propios. Las demás opciones obligan a tocar los clientes, a duplicar trabajo o a destruir el bot, y ninguna aprovecha el alias.",
+    "explanation_en": "Since the clients invoke the bot through the alias, it is enough to publish the new version and redirect the alias to it, so every application gets the improvement untouched. The other options force you to change the clients, duplicate work or destroy the bot, and none of them makes use of the alias.",
+    "source": "https://docs.aws.amazon.com/lexv2/latest/dg/how-it-works.html",
+    "expected_time_ms": 60000
+  },
+  {
+    "id": "q110204mc018",
+    "skill_id": "sk110204",
+    "type": "multiple_choice",
+    "difficulty_tier": "medium",
+    "question_es": "Los usuarios de un bot de Amazon Lex V2 para reservar citas a veces escriben mensajes que el bot no logra asociar a ninguna de sus intenciones. ¿Qué elemento integrado de Amazon Lex V2 se usa en esos casos?",
+    "question_en": "Users of an Amazon Lex V2 appointment-booking bot sometimes type messages that the bot cannot match to any of its intents. Which built-in element of Amazon Lex V2 is used in those cases?",
+    "options_es": [
+      "Un slot obligatorio que pide al usuario que vuelva a escribir su petición completa",
+      "Un idioma adicional configurado para que el bot interprete otras formas de hablar",
+      "Una frase de ejemplo que el desarrollador define para cada intención del bot",
+      "La intención de respaldo (fallback) presente en todo bot"
+    ],
+    "options_en": [
+      "A required slot that asks the user to retype the entire request",
+      "An extra language configured so the bot interprets other ways of speaking",
+      "A sample phrase that the developer defines for each intent of the bot",
+      "The built-in fallback intent present in every bot"
+    ],
+    "correct_index": 3,
+    "correct_answer_es": null,
+    "correct_answer_en": null,
+    "explanation_es": "Todo bot de Lex V2 trae una intención de respaldo, que entra en juego cuando el servicio no consigue deducir lo que quiere el usuario. Un slot es un parámetro que se pide dentro de una intención ya reconocida, un idioma adicional amplía las lenguas del bot y una frase de ejemplo sirve para entrenar una intención concreta; ninguno atiende mensajes sin intención reconocida.",
+    "explanation_en": "Every Lex V2 bot ships with a fallback intent, which steps in when the service cannot work out what the user wants. A slot is a parameter requested inside an intent that was already recognized, an extra language simply adds another language to the bot, and a sample phrase trains one specific intent; none of them handles messages with no recognized intent.",
+    "source": "https://docs.aws.amazon.com/lexv2/latest/dg/how-it-works.html",
+    "expected_time_ms": 60000
+  },
+  {
+    "id": "q110204mc019",
+    "skill_id": "sk110204",
+    "type": "multiple_choice",
+    "difficulty_tier": "medium",
+    "question_es": "Un desarrollador quiere que una conversación de Amazon Lex V2 siga caminos distintos según las respuestas del usuario, pero el equipo no quiere escribir ni mantener código Lambda para esa lógica. ¿Qué puede usar?",
+    "question_en": "A developer wants an Amazon Lex V2 conversation to follow different paths depending on the user's answers, but the team does not want to write and maintain Lambda code for that logic. What can they use?",
+    "options_es": [
+      "Activar Assisted NLU para que un modelo de lenguaje grande elija el camino de toda la conversación",
+      "Ampliar las frases de ejemplo de la intención con cada respuesta posible",
+      "Crear un idioma independiente para cada camino que pueda tomar el bot",
+      "Usar bifurcación condicional para ramificar conversaciones complejas del bot"
+    ],
+    "options_en": [
+      "Enable Assisted NLU so that a large language model chooses the path of the whole conversation",
+      "Extend the intent's sample phrases with every possible answer",
+      "Create a separate language for each path the bot might take",
+      "Use conditional branching to split complex conversations into several paths"
+    ],
+    "correct_index": 3,
+    "correct_answer_es": null,
+    "correct_answer_en": null,
+    "explanation_es": "La bifurcación condicional permite dirigir la conversación según lo que responda el usuario sin escribir código Lambda. Assisted NLU solo ayuda a clasificar intenciones y resolver slots, las frases de ejemplo sirven para reconocer una intención y los idiomas son independientes entre sí; ninguno decide el flujo del diálogo.",
+    "explanation_en": "Conditional branching lets you steer the conversation according to what the user answers without writing Lambda code. Assisted NLU only helps classify intents and resolve slots, sample phrases serve to recognize an intent, and languages are independent from one another; none of them decides the dialog flow.",
+    "source": "https://docs.aws.amazon.com/lexv2/latest/dg/what-is.html",
+    "expected_time_ms": 60000
+  },
+  {
+    "id": "q110204mc020",
+    "skill_id": "sk110204",
+    "type": "multiple_choice",
+    "difficulty_tier": "medium",
+    "question_es": "Un desarrollador acaba de crear un bot de Amazon Lex V2 y añadir un idioma. ¿En qué orden debe continuar para ponerlo a funcionar en una plataforma de mensajería como Slack?",
+    "question_en": "A developer has just created an Amazon Lex V2 bot and added a language. In what order should they continue to get it running on a messaging platform such as Slack?",
+    "options_es": [
+      "Publicar una versión y crear su alias, configurar las intenciones, desplegar y por último probar en la consola",
+      "Configurar las intenciones, probar en la consola, publicar una versión con su alias y luego desplegar",
+      "Desplegar en la plataforma, probar con usuarios reales y por último configurar las intenciones y publicar",
+      "Crear el alias, desplegar y solo después configurar las intenciones y probar en la consola"
+    ],
+    "options_en": [
+      "Release a version with its own alias, configure the intents, deploy, then test in the console",
+      "Configure the intents, test in the console, release a version with its own alias, then deploy",
+      "Deploy to the platform, test with real users, then configure the intents and publish a version",
+      "Create the alias, deploy, and only then configure the intents and test in the console"
+    ],
+    "correct_index": 1,
+    "correct_answer_es": null,
+    "correct_answer_en": null,
+    "explanation_es": "El flujo lógico es configurar el bot para que entienda el objetivo del usuario, probarlo en la consola, publicar una versión con su alias y desplegarlo en la aplicación o plataforma. Publicar o desplegar antes de configurar y probar dejaría en producción un bot sin terminar.",
+    "explanation_en": "The logical flow is to configure the bot so it understands the user's goal, test it in the console, publish a version with its alias and then deploy it to the application or platform. Publishing or deploying before configuring and testing would put an unfinished bot in production.",
+    "source": "https://docs.aws.amazon.com/lexv2/latest/dg/how-it-works.html",
+    "expected_time_ms": 60000
+  },
+  {
+    "id": "q110204mc021",
+    "skill_id": "sk110204",
+    "type": "multiple_choice",
+    "difficulty_tier": "medium",
+    "question_es": "Un bot de Amazon Lex V2 para pedir pizzas tiene una intención con tres slots obligatorios: tamaño, tipo de masa y cantidad. El usuario escribe un mensaje que Lex V2 reconoce como esa intención, pero solo indica el tamaño. ¿Qué hace Lex V2?",
+    "question_en": "An Amazon Lex V2 pizza-ordering bot has an intent with three required slots: size, crust type, and quantity. The user sends a message that matches the intent but only states the size. What does Lex V2 do?",
+    "options_es": [
+      "Pide los valores que faltan y cumple la intención solo cuando están todos",
+      "Cumple la intención con lo recibido y pide el resto después",
+      "Trata el mensaje como no reconocido y reinicia la conversación desde cero",
+      "Pide al usuario que repita el mensaje completo con una frase de ejemplo exacta"
+    ],
+    "options_en": [
+      "It asks for the missing values and fulfills the intent only once all are given",
+      "It fulfills the intent with what it has and asks for the rest afterward",
+      "It treats the message as unrecognized and restarts the conversation from scratch",
+      "It asks the user to repeat the whole message using an exact sample utterance"
+    ],
+    "correct_index": 0,
+    "correct_answer_es": null,
+    "correct_answer_en": null,
+    "explanation_es": "Cada slot obligatorio tiene indicaciones con las que Lex V2 solicita su valor durante la conversación. La intención no se cumple hasta que el usuario ha dado todos los slots requeridos. La intención de reserva se usa cuando Lex V2 no logra deducir qué quiere el usuario, y aquí sí lo dedujo, así que la conversación continúa con la misma intención.",
+    "explanation_en": "Each required slot has prompts that Lex V2 uses to ask for its value during the conversation. The intent is not carried out until the user has supplied every required slot. The fallback intent is used when Lex V2 cannot work out what the user wants, and here it did, so the conversation continues with the same intent.",
+    "source": "https://docs.aws.amazon.com/lexv2/latest/dg/how-it-works.html",
+    "expected_time_ms": 60000
+  },
+  {
+    "id": "q110205mc016",
+    "skill_id": "sk110205",
+    "type": "multiple_choice",
+    "difficulty_tier": "medium",
+    "question_es": "El equipo financiero de una empresa estima el coste de desplegar Amazon Q Business. ¿Qué dos conceptos le factura el servicio?",
+    "question_en": "A company's finance team is estimating the cost of rolling out Amazon Q Business. Which two items does the service bill for?",
+    "options_es": [
+      "Las suscripciones de usuarios y los tokens de inferencia consumidos",
+      "La capacidad del índice y el número de conectores configurados",
+      "Las suscripciones de usuarios y la capacidad del índice",
+      "Las solicitudes a la API y el almacenamiento de objetos en S3"
+    ],
+    "options_en": [
+      "User subscriptions and the inference tokens consumed",
+      "Index capacity and the number of configured connectors",
+      "User subscriptions and index capacity",
+      "API requests and object storage in S3"
+    ],
+    "correct_index": 2,
+    "correct_answer_es": null,
+    "correct_answer_en": null,
+    "explanation_es": "El fragmento indica que Amazon Q Business cobra por dos conceptos: las suscripciones de los usuarios a las aplicaciones y la capacidad del índice. Las otras opciones mezclan solo uno de esos conceptos con otro que la documentación no menciona como parte de la factura, o no incluyen ninguno de los dos.",
+    "explanation_en": "The text says Amazon Q Business bills for two things: the users' subscriptions to applications and the capacity of the index. The other options pair only one of those items with something the documentation does not list as part of the bill, or include neither of them.",
+    "source": "https://docs.aws.amazon.com/amazonq/latest/qbusiness-ug/what-is.html",
+    "expected_time_ms": 60000
+  },
+  {
+    "id": "q110205mc017",
+    "skill_id": "sk110205",
+    "type": "multiple_choice",
+    "difficulty_tier": "medium",
+    "question_es": "Una empresa ya tiene un índice de Amazon Kendra con su documentación técnica y quiere ofrecer a sus empleados un asistente de Amazon Q Business sin rehacer la búsqueda. ¿Qué integración encaja?",
+    "question_en": "A company already has an Amazon Kendra index with its technical documentation and wants to give employees an Amazon Q Business assistant without rebuilding the search. Which integration fits?",
+    "options_es": [
+      "Usar Amazon Q Business como motor interno de Kendra y apagar el índice actual",
+      "Copiar los documentos de Kendra a paneles de Quick y consultarlos desde allí",
+      "Sustituir el índice de Kendra por plugins de terceros que consulten cada aplicación",
+      "Conectar Kendra como recuperador de los documentos del asistente web de Q Business"
+    ],
+    "options_en": [
+      "Use Amazon Q Business as Kendra's internal engine and shut down the current index",
+      "Copy the Kendra documents into Quick dashboards and query them from there",
+      "Replace the Kendra index with third-party plugins that query each application",
+      "Connect Kendra as the document retriever of the Q Business web assistant"
+    ],
+    "correct_index": 3,
+    "correct_answer_es": null,
+    "correct_answer_en": null,
+    "explanation_es": "Quien ya utiliza Amazon Kendra puede conectarlo como recuperador de documentos de la aplicación web de Amazon Q Business y así aprovechar el índice existente. Q Business no funciona dentro de Kendra, Quick se orienta a paneles e informes de inteligencia de negocio y los plugins sirven para consultar y actuar sobre aplicaciones, no para reemplazar un índice.",
+    "explanation_en": "Anyone who already uses Amazon Kendra can connect it as the document retriever of the Amazon Q Business web application and so take advantage of the existing index. Q Business does not run inside Kendra, Quick is oriented toward business intelligence dashboards and reports, and plugins serve to query and act on applications, not to replace an index.",
+    "source": "https://docs.aws.amazon.com/amazonq/latest/qbusiness-ug/what-is.html",
+    "expected_time_ms": 60000
+  },
+  {
+    "id": "q110205mc018",
+    "skill_id": "sk110205",
+    "type": "multiple_choice",
+    "difficulty_tier": "medium",
+    "question_es": "Una empresa quiere que un proveedor de software independiente (ISV) pueda recuperar contenido relevante de su índice de Amazon Q. ¿Qué capacidad de Amazon Q Business está pensada para eso?",
+    "question_en": "A company wants an independent software vendor (ISV) to be able to retrieve relevant content from its Amazon Q index. Which Amazon Q Business capability is designed for that?",
+    "options_es": [
+      "Un plugin que consulta aplicaciones de terceros y ejecuta acciones en ellas",
+      "Una aplicación anónima que no exige autenticarse a quienes preguntan",
+      "Una extensión de navegador para el trabajo diario",
+      "Un data accessor, que comparte datos corporativos con ISV verificados"
+    ],
+    "options_en": [
+      "A plugin that queries third-party applications and performs actions in them",
+      "An anonymous application that does not require users to authenticate",
+      "A browser extension for daily workflows",
+      "A data accessor, which shares enterprise data with verified ISVs"
+    ],
+    "correct_index": 3,
+    "correct_answer_es": null,
+    "correct_answer_en": null,
+    "explanation_es": "Los data accessors permiten compartir de forma segura los datos corporativos con ISV verificados, que así pueden obtener contenido relevante del índice de Amazon Q. Los plugins sirven para consultar y operar aplicaciones externas, las aplicaciones anónimas eliminan la autenticación y las extensiones de navegador solo acercan el asistente al flujo de trabajo.",
+    "explanation_en": "Data accessors let you securely share enterprise data with verified ISVs, which can then fetch pertinent material from the Amazon Q index. Plugins are for querying and acting on external applications, anonymous applications remove authentication, and browser extensions only bring the assistant into the daily workflow.",
+    "source": "https://docs.aws.amazon.com/amazonq/latest/qbusiness-ug/what-is.html",
+    "expected_time_ms": 60000
+  },
+  {
+    "id": "q110205mc019",
+    "skill_id": "sk110205",
+    "type": "multiple_choice",
+    "difficulty_tier": "medium",
+    "question_es": "Un equipo quiere que sus desarrolladores conversen con Amazon Q Developer desde Slack o Microsoft Teams. ¿Qué configuración describe la documentación?",
+    "question_en": "A team wants its developers to chat with Amazon Q Developer from Slack or Microsoft Teams. Which setup does the documentation describe?",
+    "options_es": [
+      "Añadir la política administrada AmazonQDeveloperAccess y definir guardrails de canal",
+      "Descargar la extensión de Amazon Q e iniciar sesión con un AWS Builder ID dentro de la aplicación de chat",
+      "Instalar el plugin de Amazon Q en Visual Studio Code y vincularlo al espacio de trabajo del canal",
+      "Usar el icono de Amazon Q de la consola e invitar al canal a la sesión"
+    ],
+    "options_en": [
+      "Add the AmazonQDeveloperAccess managed policy and set up channel guardrails",
+      "Download the Amazon Q extension and sign in with an AWS Builder ID inside the chat application",
+      "Install the Amazon Q plugin in Visual Studio Code and link it to the channel workspace",
+      "Use the Amazon Q console icon and invite the channel to the session"
+    ],
+    "correct_index": 0,
+    "correct_answer_es": null,
+    "correct_answer_en": null,
+    "explanation_es": "Para usar Amazon Q Developer en aplicaciones de chat hay que añadir la política administrada AmazonQDeveloperAccess a la identidad de IAM y configurar guardrails de canal para Teams o Slack. La extensión con Builder ID y el icono de la consola son vías de acceso distintas, para IDE y para la consola de AWS.",
+    "explanation_en": "To use Amazon Q Developer in chat applications, you add the AmazonQDeveloperAccess managed policy to the IAM identity and configure channel guardrails for Teams or Slack. The Builder ID extension and the console icon are different access paths, meant for IDEs and the AWS console.",
+    "source": "https://docs.aws.amazon.com/amazonq/latest/qdeveloper-ug/what-is.html",
+    "expected_time_ms": 60000
+  },
+  {
+    "id": "q110205mc020",
+    "skill_id": "sk110205",
+    "type": "multiple_choice",
+    "difficulty_tier": "medium",
+    "question_es": "Un equipo quiere que sus empleados hagan preguntas en lenguaje natural sobre sus datos y reciban resultados generados por IA directamente dentro de paneles interactivos. ¿Con qué servicio se integra Amazon Q Business para lograrlo?",
+    "question_en": "A team wants staff to query company data by typing plain-language questions and to see AI-generated insights right inside interactive dashboards. Which service does Amazon Q Business integrate with for that?",
+    "options_es": [
+      "Quick, el servicio de inteligencia de negocio para compartir informes",
+      "Amazon Kendra, el servicio de búsqueda inteligente que devuelve respuestas concretas",
+      "Amazon S3, el servicio de almacenamiento de objetos usado como origen de datos",
+      "Una extensión de navegador para el trabajo diario"
+    ],
+    "options_en": [
+      "Quick, the business intelligence service for sharing reports",
+      "Amazon Kendra, the intelligent search service that returns specific answers",
+      "Amazon S3, the object storage service used as a data source",
+      "A browser extension for daily workflows"
+    ],
+    "correct_index": 0,
+    "correct_answer_es": null,
+    "correct_answer_en": null,
+    "explanation_es": "Quick es el servicio de inteligencia de negocio para crear y compartir paneles e informes interactivos, y Amazon Q Business se integra con él para que los usuarios consulten sus datos en lenguaje natural dentro de los paneles. Kendra actúa como recuperador de datos y Amazon S3 como origen de datos, y las extensiones de navegador acercan el asistente al flujo de trabajo, pero ninguno aporta paneles.",
+    "explanation_en": "Quick is the business intelligence service for building and sharing interactive dashboards and reports, and Amazon Q Business integrates with it so users can query their data in natural language within the dashboards. Kendra serves as a data retriever, Amazon S3 as a data source, and browser extensions bring the assistant into the workflow, but none of them provides dashboards.",
+    "source": "https://docs.aws.amazon.com/amazonq/latest/qbusiness-ug/what-is.html",
+    "expected_time_ms": 60000
+  },
+  {
+    "id": "q110205mc021",
+    "skill_id": "sk110205",
+    "type": "multiple_choice",
+    "difficulty_tier": "easy",
+    "question_es": "Además de responder preguntas, ¿qué tipo de acciones puede realizar Amazon Q Business para los usuarios?",
+    "question_en": "Besides answering questions, what kind of actions can Amazon Q Business carry out for users?",
+    "options_es": [
+      "Entrenar un modelo fundacional propio para cada departamento a partir de los datos en bruto",
+      "Crear cuentas de AWS nuevas y cambiar los permisos de otros empleados de la empresa",
+      "Reescribir automáticamente las políticas de IAM cada vez que cambia un documento",
+      "Tareas rutinarias, como pedir vacaciones o enviar una invitación a una reunión"
+    ],
+    "options_en": [
+      "Training a dedicated foundation model for each department from the raw company data",
+      "Creating new AWS accounts and changing the permissions of other employees",
+      "Automatically rewriting the IAM policies every time a document changes",
+      "Routine tasks, such as filing a vacation request or sending a meeting invitation"
+    ],
+    "correct_index": 3,
+    "correct_answer_es": null,
+    "correct_answer_en": null,
+    "explanation_es": "Amazon Q Business no solo responde y resume, también puede ayudar a completar tareas rutinarias de trabajo, como solicitar tiempo libre o enviar invitaciones a reuniones, y permite crear aplicaciones de automatización de tareas. No entrena modelos por departamento ni administra cuentas o políticas de IAM.",
+    "explanation_en": "Amazon Q Business does more than answer and summarize: it can help complete routine work tasks, such as requesting time off or sending meeting invitations, and it lets you build task automation applications. It does not train per-department models or administer accounts or IAM policies.",
+    "source": "https://docs.aws.amazon.com/amazonq/latest/qbusiness-ug/what-is.html",
+    "expected_time_ms": 45000
+  },
+  {
+    "id": "q110301mc016",
+    "skill_id": "sk110301",
+    "type": "multiple_choice",
+    "difficulty_tier": "medium",
+    "question_es": "Un equipo ya probó su agente de Amazon Bedrock y quiere desplegarlo en su aplicación mientras sigue iterando con nuevas versiones. ¿Qué debe hacer?",
+    "question_en": "A team has already tested its Amazon Bedrock agent and wants to deploy it in its application while it keeps iterating on new versions. What should the team do?",
+    "options_es": [
+      "Copiar las plantillas de prompt del agente dentro del código de la aplicación en cada versión",
+      "Crear un alias que apunte a una versión del agente y llamar a ese alias desde la aplicación",
+      "Crear un agente distinto para cada cambio y actualizar la aplicación para que llame al nuevo",
+      "Hacer que la aplicación llame siempre a TSTALIASID, el destino que se usa para las pruebas"
+    ],
+    "options_en": [
+      "Copy the agent's prompt templates into the application code with every new version",
+      "Create an alias that points to an agent version and call that alias from the application",
+      "Create a different agent for each change and update the application to call the new agent",
+      "Have the application always call TSTALIASID, the target used for testing"
+    ],
+    "correct_index": 1,
+    "correct_answer_es": null,
+    "correct_answer_en": null,
+    "explanation_es": "Cuando el agente está listo se crea un alias que apunta a una versión concreta y la aplicación hace sus llamadas a ese alias; luego se pueden añadir más versiones y alias. TSTALIASID es el destino de las pruebas, y copiar plantillas al código o duplicar agentes no es el mecanismo previsto para desplegar.",
+    "explanation_en": "Once the agent is ready, an alias is created that points to a specific version and the application sends its calls to that alias; more versions and aliases can be added afterwards. TSTALIASID is the testing target, and copying templates into code or duplicating agents is not the intended deployment mechanism.",
+    "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/agents.html",
+    "expected_time_ms": 60000
+  },
+  {
+    "id": "q110301mc017",
+    "skill_id": "sk110301",
+    "type": "multiple_choice",
+    "difficulty_tier": "easy",
+    "question_es": "Una empresa que nunca ha usado Amazon Bedrock Agents quiere capacidades similares a las de Bedrock Agents Classic. ¿Qué recomienda la documentación de AWS?",
+    "question_en": "A company that has never used Amazon Bedrock Agents wants capabilities similar to Bedrock Agents Classic. What does the AWS documentation recommend?",
+    "options_es": [
+      "Registrarse en Bedrock Agents Classic, que sigue abierto a todos los clientes nuevos",
+      "Evaluar Amazon Bedrock AgentCore para obtener capacidades similares",
+      "Pedir a soporte de AWS una excepción para poder registrarse como cliente nuevo",
+      "Usar solo Amazon Bedrock Knowledge Bases, que reemplazó por completo a los agentes"
+    ],
+    "options_en": [
+      "Sign up for Bedrock Agents Classic, which remains open to every new customer",
+      "Evaluate Amazon Bedrock AgentCore for similar capabilities",
+      "Ask AWS support for an exception so that it can sign up as a new customer",
+      "Use only Amazon Bedrock Knowledge Bases, which fully replaced agents"
+    ],
+    "correct_index": 1,
+    "correct_answer_es": null,
+    "correct_answer_en": null,
+    "explanation_es": "Bedrock Agents Classic ya no admite clientes nuevos, aunque los clientes existentes pueden seguir usándolo con normalidad. Para capacidades parecidas, AWS orienta a quien empieza hacia Amazon Bedrock AgentCore. Las bases de conocimiento no sustituyen a los agentes: son un componente que un agente puede consultar.",
+    "explanation_en": "Bedrock Agents Classic no longer accepts new customers, although existing customers can keep using it as usual. For similar capabilities, AWS points newcomers to Amazon Bedrock AgentCore. Knowledge bases do not replace agents: they are a component an agent can query.",
+    "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/agents.html",
+    "expected_time_ms": 45000
+  },
+  {
+    "id": "q110301mc018",
+    "skill_id": "sk110301",
+    "type": "multiple_choice",
+    "difficulty_tier": "medium",
+    "question_es": "Un equipo construye agentes con un framework compatible con MCP y quiere que encuentren una base de conocimiento de Bedrock y la llamen como cualquier otra herramienta, sin código de enlace propio que mantener. ¿Qué opción lo permite?",
+    "question_en": "A team builds agents with an MCP-compatible framework and wants them to find a Bedrock knowledge base and call it like any other tool, with no glue code to maintain. Which option makes this possible?",
+    "options_es": [
+      "Una base de conocimiento administrada por el cliente, porque expone su almacén vectorial directamente a los clientes MCP",
+      "Una base de conocimiento envuelta en una función Lambda escrita a medida para cada framework de agentes",
+      "Una base de conocimiento administrada, mediante su integración nativa con AgentCore Gateway",
+      "Un agente de Bedrock Agents Classic con un grupo de acciones que consulte el almacén vectorial"
+    ],
+    "options_en": [
+      "A customer-managed knowledge base, because it exposes its vector store directly to MCP clients",
+      "A knowledge base wrapped in a Lambda function written specifically for each agent framework",
+      "A managed knowledge base, through its native integration with AgentCore Gateway",
+      "A Bedrock Agents Classic agent with an action group that queries the vector store"
+    ],
+    "correct_index": 2,
+    "correct_answer_es": null,
+    "correct_answer_en": null,
+    "explanation_es": "La base de conocimiento administrada se conecta a AgentCore Gateway de fábrica, así que los frameworks de agentes que hablan MCP pueden encontrarla y llamarla como herramienta sin código propio. Esa integración solo existe en las bases administradas, no en las administradas por el cliente.",
+    "explanation_en": "A managed knowledge base plugs into AgentCore Gateway out of the box, so agent frameworks that speak MCP can find it and call it as a tool with no code of your own. That integration exists only for managed knowledge bases, not for customer-managed ones.",
+    "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base.html",
+    "expected_time_ms": 60000
+  },
+  {
+    "id": "q110301mc019",
+    "skill_id": "sk110301",
+    "type": "multiple_choice",
+    "difficulty_tier": "easy",
+    "question_es": "La base de conocimiento de Amazon Bedrock de un equipo devuelve pasajes candidatos, pero el equipo quiere afinar qué resultados se entregan. ¿Qué función de Knowledge Bases ayuda con eso?",
+    "question_en": "A team's Amazon Bedrock knowledge base returns candidate passages, but the team wants to refine which results are delivered. Which Knowledge Bases feature helps with that?",
+    "options_es": [
+      "Activar el filtrado por permisos de documento para que ordene los pasajes por relevancia",
+      "Añadir un modelo de reordenación para que module los resultados recuperados de la fuente de datos",
+      "Activar el análisis inteligente (Smart Parsing) para que reordene los pasajes tras recuperarlos",
+      "Habilitar la extracción de imágenes de los documentos para que los resultados salgan mejor ordenados al consultar"
+    ],
+    "options_en": [
+      "Turning on document-level permission filtering so that it ranks the passages by their relevance",
+      "Adding a reranking model so that it shapes the results retrieved from the data source",
+      "Turning on Smart Parsing so that it reorders the retrieved passages",
+      "Enabling image extraction from the documents so that results come out better ordered at query time"
+    ],
+    "correct_index": 1,
+    "correct_answer_es": null,
+    "correct_answer_en": null,
+    "explanation_es": "Knowledge Bases admite modelos de reordenación (reranking), que modulan los resultados recuperados de la fuente de datos. El filtrado por permisos controla quién puede ver cada documento, el análisis inteligente decide cómo se leen los archivos al ingerirlos y la extracción de imágenes solo añade contenido visual: ninguno ordena los pasajes por relevancia.",
+    "explanation_en": "Knowledge Bases supports reranking models, which let you reshape what comes back from the data source. Permission filtering controls who may see each document, Smart Parsing decides how files are read during ingestion, and image extraction only adds visual content: none of them ranks passages by relevance.",
+    "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base.html",
+    "expected_time_ms": 45000
+  },
+  {
+    "id": "q110301mc020",
+    "skill_id": "sk110301",
+    "type": "multiple_choice",
+    "difficulty_tier": "easy",
+    "question_es": "Una auditora quiere comprobar las respuestas de una aplicación basada en una base de conocimiento de Bedrock frente a los documentos originales. ¿Qué capacidad de Knowledge Bases le sirve?",
+    "question_en": "An auditor wants to check the answers of an application built on a Bedrock knowledge base against the original documents. Which Knowledge Bases capability helps?",
+    "options_es": [
+      "Cambiar el almacén vectorial a Aurora para que cada respuesta indique su origen",
+      "Aumentar los pasajes recuperados para que cada respuesta enlace a su documento de origen",
+      "Incluir citas en la respuesta para que se pueda contrastar con los datos de origen",
+      "Activar el análisis de imágenes de los documentos para que el modelo explique su procedencia"
+    ],
+    "options_en": [
+      "Switching the vector store to Aurora so that each answer states where it came from",
+      "Increasing the retrieved passages so each answer links to its source document",
+      "Including citations in the response so it can be checked against the source data",
+      "Turning on image analysis of the documents so that the model explains their provenance"
+    ],
+    "correct_index": 2,
+    "correct_answer_es": null,
+    "correct_answer_en": null,
+    "explanation_es": "Knowledge Bases puede añadir citas a lo que genera el modelo, de modo que quien lee vuelva a los datos originales y compruebe la exactitud. Cambiar de almacén vectorial, recuperar más pasajes o analizar imágenes no dejan un rastro hacia el documento de origen.",
+    "explanation_en": "Knowledge Bases can add citations to what the model generates, letting readers go back to the original data and check its accuracy. Changing the vector store, retrieving more passages, or analyzing images leaves no trail back to the source document.",
+    "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base.html",
+    "expected_time_ms": 45000
+  },
+  {
+    "id": "q110301mc021",
+    "skill_id": "sk110301",
+    "type": "multiple_choice",
+    "difficulty_tier": "medium",
+    "question_es": "Una aseguradora crea un agente para tramitar siniestros con Amazon Bedrock Agents. ¿De qué se encarga Amazon Bedrock en ese caso?",
+    "question_en": "An insurer builds a claims-processing agent with Amazon Bedrock Agents. What does Amazon Bedrock take care of in that case?",
+    "options_es": [
+      "La ingeniería de prompts, la memoria, la supervisión, el cifrado y la invocación de API",
+      "Entrenar un modelo fundacional nuevo, afinarlo y alojarlo con los registros de siniestros de la empresa",
+      "La elección de qué grupos de acciones y qué bases de conocimiento tendrá el agente",
+      "Escribir a mano el código de cada llamada, los reintentos y los conectores hacia las API de la empresa"
+    ],
+    "options_en": [
+      "Prompt engineering, memory, monitoring, encryption, and the invocation of your APIs",
+      "Training a brand-new foundation model, tuning it, and hosting it on the company's own claims records",
+      "Deciding which action groups and which knowledge bases the agent will have",
+      "Hand-writing the code for every call, the retries, and the connectors to the company's APIs"
+    ],
+    "correct_index": 0,
+    "correct_answer_es": null,
+    "correct_answer_en": null,
+    "explanation_es": "Con Bedrock Agents no hay que aprovisionar capacidad, administrar infraestructura ni escribir código a medida: el servicio gestiona la ingeniería de prompts, la memoria, la supervisión, el cifrado, los permisos de usuario y la invocación de API. Al equipo le toca configurar el agente, por ejemplo decidiendo qué grupos de acciones y bases de conocimiento incluye.",
+    "explanation_en": "Bedrock Agents spares the team from provisioning capacity, running infrastructure, or writing custom code. The service itself covers prompt engineering and memory, monitoring and encryption, user permissions, and the calls to the APIs. The team's part is configuring the agent, for example by deciding which action groups and knowledge bases it includes.",
+    "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/agents.html",
+    "expected_time_ms": 60000
+  },
+  {
+    "id": "q110302mc016",
+    "skill_id": "sk110302",
+    "type": "multiple_choice",
+    "difficulty_tier": "easy",
+    "question_es": "¿Qué es una plantilla de prompt (prompt template) al trabajar con LLM en Amazon Bedrock?",
+    "question_en": "What is a prompt template when working with LLMs on Amazon Bedrock?",
+    "options_es": [
+      "Un catálogo de los modelos fundacionales disponibles en Amazon Bedrock y de sus proveedores",
+      "Un registro de las solicitudes anteriores que cada usuario ha enviado al modelo",
+      "Un conjunto de datos etiquetados que se usa para ajustar los parámetros de un modelo",
+      "Un formato de prompt reutilizable con huecos donde se inserta el contenido variable"
+    ],
+    "options_en": [
+      "A catalog of the foundation models available in Amazon Bedrock and of their providers",
+      "A log of the earlier requests that each user has sent to the model",
+      "A labeled dataset used to adjust the parameters of a model",
+      "A reusable prompt format with slots where the changing content is inserted"
+    ],
+    "correct_index": 3,
+    "correct_answer_es": null,
+    "correct_answer_en": null,
+    "explanation_es": "Una plantilla de prompt funciona como una receta reutilizable: fija la estructura (instrucciones, ejemplos, contexto) y deja huecos que se rellenan con los datos de cada caso. No es un catálogo de modelos, ni un historial de solicitudes, ni un conjunto de datos de entrenamiento; todas esas opciones describen cosas distintas.",
+    "explanation_en": "A prompt template works like a reusable recipe: it fixes the structure (instructions, examples, context) and leaves slots to be filled with the data of each case. It is not a catalog of models, a history of requests or a training dataset; all of those options describe different things.",
+    "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-engineering-guidelines.html",
+    "expected_time_ms": 45000
+  },
+  {
+    "id": "q110302mc017",
+    "skill_id": "sk110302",
+    "type": "multiple_choice",
+    "difficulty_tier": "easy",
+    "question_es": "Un desarrollador quiere obtener un resumen de una reseña de cliente con un LLM de Amazon Bedrock, pero solo pega el texto de la reseña en el prompt. ¿Qué elemento del prompt falta para que el modelo sepa qué tarea realizar?",
+    "question_en": "A developer wants a summary of a customer review from an LLM on Amazon Bedrock, but only pastes the review text into the prompt. Which prompt element is missing for the model to know what task to perform?",
+    "options_es": [
+      "Una plantilla con llaves dobles, porque sin ella el modelo no acepta el texto de la reseña",
+      "Ejemplos de demostración, porque sin ellos el modelo no puede resumir ningún texto",
+      "El contexto del dominio, porque por sí solo basta para que el modelo deduzca la tarea",
+      "La instrucción, porque le dice al modelo qué hacer con el texto de la reseña"
+    ],
+    "options_en": [
+      "A template with double curly braces, because without it the model does not accept the review text",
+      "Demonstration examples, because without them the model cannot summarize any text",
+      "The domain context, because by itself it is enough for the model to infer the task",
+      "The instruction, because it tells the model what to do with the review text"
+    ],
+    "correct_index": 3,
+    "correct_answer_es": null,
+    "correct_answer_en": null,
+    "explanation_es": "Para obtener un resumen hacen falta la instrucción y el texto de entrada: el texto ya está, así que lo que falta es la instrucción, que indica la tarea. El contexto solo aporta información adicional que orienta al modelo, y ni la plantilla ni los ejemplos son imprescindibles para que el modelo sepa qué hacer.",
+    "explanation_en": "To get a summary, both the instruction and the input text are needed: the text is already there, so the instruction, which states the task, is what is missing. Context only adds extra information that guides the model, and neither a template nor examples are indispensable for the model to know what to do.",
+    "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-engineering-guidelines.html",
+    "expected_time_ms": 45000
+  },
+  {
+    "id": "q110302mc018",
+    "skill_id": "sk110302",
+    "type": "multiple_choice",
+    "difficulty_tier": "medium",
+    "question_es": "Un equipo construye un chatbot que llama a un modelo de Amazon Bedrock mediante la API. Cada pregunta de seguimiento recibe una respuesta que ignora lo dicho antes. ¿Cómo deberían corregirlo?",
+    "question_en": "A team builds a chatbot that calls an Amazon Bedrock model through the API. Each follow-up question gets an answer that ignores what was said earlier. How should they fix it?",
+    "options_es": [
+      "Subir la temperatura del modelo para que sea más coherente entre una llamada y otra",
+      "Incluir los intercambios previos dentro del prompt de cada nueva solicitud",
+      "Enviar solo la última pregunta, pero redactada con muchos más detalles cada vez",
+      "Ajustar el modelo con chats anteriores antes de cada nueva pregunta"
+    ],
+    "options_en": [
+      "Raise the model's temperature so it is more consistent from one call to the next",
+      "Include the previous exchanges in the prompt of every new request",
+      "Send only the latest question, but worded with much more detail every time",
+      "Fine-tune the model on past chats before every new question"
+    ],
+    "correct_index": 1,
+    "correct_answer_es": null,
+    "correct_answer_en": null,
+    "explanation_es": "Cuando se usa la API, el modelo no recuerda solicitudes anteriores por sí mismo, así que el historial relevante debe viajar dentro de cada prompt nuevo. Cambiar la temperatura, enviar solo la última pregunta o ajustar el modelo con las conversaciones no hace que recuerde lo anterior, porque cada llamada llega sin memoria.",
+    "explanation_en": "When using the API, the model does not remember earlier requests on its own, so the relevant history has to travel inside each new prompt. Changing the temperature, sending only the latest question or fine-tuning on the conversations does not make it remember, because each call arrives without memory.",
+    "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-engineering-guidelines.html",
+    "expected_time_ms": 60000
+  },
+  {
+    "id": "q110302mc019",
+    "skill_id": "sk110302",
+    "type": "multiple_choice",
+    "difficulty_tier": "medium",
+    "question_es": "Una aseguradora entrega a un LLM de Amazon Bedrock el texto de una póliza junto con la pregunta de un cliente, y exige que la respuesta se base solo en la información de ese texto. ¿A qué tipo de tarea de las que admiten los LLM corresponde este caso?",
+    "question_en": "An insurer gives an LLM on Amazon Bedrock the text of a policy together with a customer's question, and requires that the answer rely only on the information in that text. Which type of LLM task does this case match?",
+    "options_es": [
+      "Pregunta-respuesta sin contexto, porque el modelo responde con su conocimiento interno",
+      "Resumen, porque el modelo debe devolver un pasaje más corto con los puntos principales",
+      "Pregunta-respuesta con contexto, porque la respuesta sale del texto aportado",
+      "Generación creativa, porque el modelo produce un texto nuevo sin partir de un documento"
+    ],
+    "options_en": [
+      "Question answering without context, because the model relies on its internal knowledge",
+      "Summarization, because the model must return a shorter passage with the main points",
+      "Question answering with context, because the answer comes from the supplied text",
+      "Creative generation, because the model produces new text without starting from a document"
+    ],
+    "correct_index": 2,
+    "correct_answer_es": null,
+    "correct_answer_en": null,
+    "explanation_es": "El modelo recibe un texto y una pregunta y debe contestar a partir de lo que dice ese texto, que es la tarea de pregunta-respuesta con contexto. Sin contexto, el modelo usaría su conocimiento interno; en un resumen no hay pregunta concreta que responder, y en la generación creativa se crea texto nuevo sin documento de apoyo.",
+    "explanation_en": "The model receives a text and a question and must answer from what that text says, which is the question-answering-with-context task. Without context the model would use its internal knowledge; a summary has no specific question to answer, and creative generation produces new text with no supporting document.",
+    "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/what-is-prompt-engineering.html",
+    "expected_time_ms": 60000
+  },
+  {
+    "id": "q110302mc020",
+    "skill_id": "sk110302",
+    "type": "multiple_choice",
+    "difficulty_tier": "medium",
+    "question_es": "Una empresa planea personalizar un modelo base en Amazon Bedrock con sus propios datos de entrenamiento. ¿Qué factores determinan el cargo por este trabajo?",
+    "question_en": "A company plans to customize a foundation model in Amazon Bedrock with its own training data. Which factors determine the charge for this work?",
+    "options_es": [
+      "Las horas que el trabajo ocupa una instancia de cómputo dedicada, más un cargo fijo por cada inferencia posterior",
+      "Solo el tamaño en gigabytes del conjunto de datos guardado en Amazon S3, sin importar cuántas épocas ni cuántos modelos se conserven",
+      "Los tokens procesados durante el entrenamiento (los del corpus por las épocas) y el almacenamiento mensual de cada modelo",
+      "Un precio único por trabajo de personalización, igual para cualquier volumen de datos, sin cargo alguno por conservar el modelo resultante"
+    ],
+    "options_en": [
+      "The hours the job occupies a dedicated compute instance, plus a flat charge for every later inference call",
+      "Only the size in gigabytes of the dataset kept in Amazon S3, regardless of how many epochs are run or how many models are kept",
+      "Tokens processed during training (corpus tokens times the number of epochs) and the monthly storage of each model",
+      "A single fixed price per customization job, the same for any data volume, with no charge at all for keeping the resulting model"
+    ],
+    "correct_index": 2,
+    "correct_answer_es": null,
+    "correct_answer_en": null,
+    "explanation_es": "El entrenamiento de personalización se cobra según los tokens que procesa el modelo, es decir, los tokens del corpus multiplicados por el número de épocas. Además se paga cada mes por almacenar cada modelo personalizado. Por eso un corpus más grande o más épocas encarecen el trabajo.",
+    "explanation_en": "Customization training is billed by the tokens the model processes, which means the corpus tokens multiplied by the number of epochs. On top of that, each customized model carries a monthly storage fee. So a bigger corpus or more epochs raises the cost of the job.",
+    "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/custom-models.html",
+    "expected_time_ms": 60000
+  },
+  {
+    "id": "q110302mc021",
+    "skill_id": "sk110302",
+    "type": "multiple_choice",
+    "difficulty_tier": "hard",
+    "question_es": "Un desarrollador arma un prompt de pocos ejemplos para un modelo Anthropic Claude en Amazon Bedrock que clasifica correos como «Personal» o «Commercial». El prompt completo abre con Human: y cierra con Assistant:. Al marcar cada ejemplo también con Human: y Assistant:, el modelo confunde dónde termina la demostración y dónde empieza la solicitud real. ¿Qué cambio corrige el diseño?",
+    "question_en": "A developer builds a few-shot prompt for an Anthropic Claude model on Amazon Bedrock that classifies emails as \"Personal\" or \"Commercial\". The whole prompt opens with Human: and ends with Assistant:. Because each example is also marked with Human: and Assistant:, the model confuses where a demonstration ends and the real request begins. Which change fixes the design?",
+    "options_es": [
+      "Mantener Human: y Assistant: en cada ejemplo y añadir otro Human: antes de la consulta real para señalar dónde empieza",
+      "Quitar todos los ejemplos y dejar solo la instrucción, porque el modelo no admite demostraciones dentro del propio prompt",
+      "Encerrar cada ejemplo en etiquetas <example> y marcar sus partes con H: y A:, distintas de las del prompt completo",
+      "Escribir los ejemplos sin ningún delimitador, seguidos en una sola línea, para ahorrar tokens y evitar cualquier confusión"
+    ],
+    "options_en": [
+      "Keep Human: and Assistant: in every example and add another Human: before the real query to show where it starts",
+      "Remove all the examples and keep only the instruction, because the model does not accept demonstrations inside the prompt itself",
+      "Wrap each example in <example> tags and mark its parts with H: and A:, which differ from the delimiters of the whole prompt",
+      "Write the examples with no delimiters at all, run together on a single line, to save tokens and avoid any confusion"
+    ],
+    "correct_index": 2,
+    "correct_answer_es": null,
+    "correct_answer_en": null,
+    "explanation_es": "Con los modelos Anthropic Claude se recomienda encerrar cada ejemplo en etiquetas de ejemplo y usar marcas distintas, como H: y A:, para no confundirlas con los delimitadores Human: y Assistant: del prompt completo. El cierre debe dejar Assistant: sin respuesta para que el modelo genere la clasificación.",
+    "explanation_en": "With Anthropic Claude models it is recommended to enclose each example in example tags and to use different markers, such as H: and A:, so they are not mistaken for the Human: and Assistant: delimiters of the whole prompt. The ending should leave Assistant: without an answer so the model produces the classification itself.",
+    "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-engineering-guidelines.html",
+    "expected_time_ms": 75000
+  },
+  {
+    "id": "q110303mc016",
+    "skill_id": "sk110303",
+    "type": "multiple_choice",
+    "difficulty_tier": "easy",
+    "question_es": "Un equipo va a publicar la ficha de un modelo construido bajo ciertas suposiciones y quiere que los futuros usuarios sepan en qué situaciones no conviene utilizarlo. ¿Qué sección de la ficha sirve para eso?",
+    "question_en": "A team is publishing the card of a model built under certain assumptions and wants future users to know in which situations it should not be used. Which section of the card serves this purpose?",
+    "options_es": [
+      "El campo de calificación de riesgo",
+      "El esquema JSON de la ficha",
+      "Los detalles de entrenamiento y las métricas",
+      "La sección de usos previstos"
+    ],
+    "options_en": [
+      "The risk rating field",
+      "The model card JSON schema",
+      "The training details and metrics",
+      "The intended uses section"
+    ],
+    "correct_index": 3,
+    "correct_answer_es": null,
+    "correct_answer_en": null,
+    "explanation_es": "La sección de usos previstos recoge para qué casos se diseñó el modelo, para cuáles no, y las suposiciones hechas al desarrollarlo; es la guía de uso para quienes lo desplegarán. La calificación de riesgo solo clasifica el nivel de riesgo, el esquema JSON define la estructura de la ficha y los detalles de entrenamiento y métricas describen cómo se construyó y rindió el modelo.",
+    "explanation_en": "The intended uses section records the cases the model was designed for, the ones it was not, and the assumptions made while developing it; it is the usage guidance for whoever will deploy it. The risk rating only classifies the level of risk, the JSON schema defines the structure of the card, and the training details and metrics describe how the model was built and performed.",
+    "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/model-cards.html",
+    "expected_time_ms": 45000
+  },
+  {
+    "id": "q110303mc017",
+    "skill_id": "sk110303",
+    "type": "multiple_choice",
+    "difficulty_tier": "medium",
+    "question_es": "Una aseguradora que ya es clienta de Amazon Augmented AI usa Amazon Textract para leer formularios de siniestros escaneados. Algunos tienen mala letra y una extracción errónea podría perjudicar a los clientes. La empresa quiere que personas intervengan solo cuando el modelo tenga dudas y, además, auditar una muestra del resto. ¿Qué solución encaja mejor?",
+    "question_en": "An insurance company that is already a customer of Amazon Augmented AI uses Amazon Textract to read scanned claim forms. Some have poor handwriting, and a wrong extraction could harm customers. The company wants people to step in only when the model is unsure and also to audit a sample of the remaining results. Which solution fits best?",
+    "options_es": [
+      "Subir el umbral de confianza de Textract para aceptar solo extracciones muy seguras, sin ninguna intervención humana",
+      "Un flujo de revisión humana de Amazon Augmented AI para predicciones de baja confianza y muestras aleatorias",
+      "Usar Amazon Comprehend para validar automáticamente cada extracción de Textract y evitar la intervención de personas",
+      "Que un equipo interno revise a mano todos los formularios con mala letra y deje el resto sin auditar"
+    ],
+    "options_en": [
+      "Raise Textract's confidence threshold to accept only very confident extractions, with no human involvement at all",
+      "An Amazon Augmented AI human review workflow for low-confidence predictions and random samples",
+      "Use Amazon Comprehend to automatically validate every Textract extraction and avoid involving people",
+      "Have an internal team manually review all forms with poor handwriting and leave the rest unaudited"
+    ],
+    "correct_index": 1,
+    "correct_answer_es": null,
+    "correct_answer_en": null,
+    "explanation_es": "Amazon Augmented AI permite que revisores humanos intervengan cuando el modelo no alcanza una predicción segura y también que auditen muestras aleatorias, justo lo que pide la empresa. Subir un umbral o validar con otro servicio deja a las personas fuera, y revisar solo los formularios con mala letra no cubre la auditoría del resto.",
+    "explanation_en": "Amazon Augmented AI lets human reviewers step in when the model cannot reach a confident prediction and also audit random samples, which is exactly what the company asks for. Raising a threshold or validating with another service leaves people out, and reviewing only poorly handwritten forms does not cover auditing the rest.",
+    "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/a2i-use-augmented-ai-a2i-human-review-loops.html",
+    "expected_time_ms": 60000
+  },
+  {
+    "id": "q110303mc018",
+    "skill_id": "sk110303",
+    "type": "multiple_choice",
+    "difficulty_tier": "medium",
+    "question_es": "Un analista calcula la disparidad demográfica condicional (CDD) sobre un conjunto de datos de contratación. Esa métrica exige indicar además la columna de departamento, para no llegar a una conclusión engañosa por la paradoja de Simpson. En la terminología de SageMaker Clarify, ¿qué es la columna de departamento?",
+    "question_en": "An analyst computes Conditional Demographic Disparity (CDD) on a hiring dataset. That metric also requires naming the department column, so the result is not misleading because of Simpson's paradox. In SageMaker Clarify terminology, what is the department column?",
+    "options_es": [
+      "Una variable de grupo, la columna categórica con la que se forman subgrupos de muestras",
+      "Una faceta, el atributo sobre el que se mide el sesgo",
+      "Una etiqueta predicha, el resultado que estima el modelo para cada muestra",
+      "Un valor de etiqueta positiva, que marca un resultado favorable para un grupo demográfico concreto"
+    ],
+    "options_en": [
+      "A group variable, the categorical column used to split samples into subgroups",
+      "A facet, the attribute that bias is measured on",
+      "A predicted label, the outcome the model estimates for each sample",
+      "A positive label value, marking a favorable outcome for a specific demographic group"
+    ],
+    "correct_index": 0,
+    "correct_answer_es": null,
+    "correct_answer_en": null,
+    "explanation_es": "La variable de grupo es una columna categórica que divide las muestras en subgrupos al calcular la CDD, y solo esta métrica la necesita, por la paradoja de Simpson. La faceta es el atributo sobre el que se mide el sesgo, la etiqueta predicha la calcula el modelo y el valor de etiqueta positiva indica un resultado favorable.",
+    "explanation_en": "A group variable is a categorical column that splits the samples into subgroups when CDD is computed, and only this metric needs it because of Simpson's paradox. The facet is the attribute bias is measured on, the predicted label is calculated by the model, and a positive label value signals a favorable outcome.",
+    "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/clarify-detect-data-bias.html",
+    "expected_time_ms": 60000
+  },
+  {
+    "id": "q110303mc019",
+    "skill_id": "sk110303",
+    "type": "multiple_choice",
+    "difficulty_tier": "medium",
+    "question_es": "El conjunto histórico de solicitudes de préstamo de un equipo tiene una columna con el resultado real de cada solicitud, y el valor «aprobado» es el que desean los solicitantes. En la terminología de SageMaker Clarify, ¿qué es ese valor «aprobado»?",
+    "question_en": "A team's historical loan dataset has a column with the actual outcome of each application, and the value \"approved\" is the one applicants want. In SageMaker Clarify terminology, what is that \"approved\" value?",
+    "options_es": [
+      "Un valor de faceta, un valor del atributo respecto al que se mide el sesgo",
+      "Un valor de etiqueta positiva, favorable para un grupo observado en la muestra",
+      "Una etiqueta predicha, el resultado que calcula el modelo para una muestra",
+      "Una variable de grupo, una columna categórica usada para formar subgrupos en una métrica"
+    ],
+    "options_en": [
+      "A facet value, a value of the attribute against which bias is measured",
+      "A positive label value, favorable for a group seen in the sample",
+      "A predicted label, the outcome the model computes for a sample",
+      "A group variable, a categorical column used to form subgroups for a metric"
+    ],
+    "correct_index": 1,
+    "correct_answer_es": null,
+    "correct_answer_en": null,
+    "explanation_es": "Los valores de etiqueta positiva son aquellos de la etiqueta que resultan favorables para un grupo; señalan el resultado que cuenta como bueno para esa muestra. Aquí «aprobado» es un resultado observado, no uno predicho, y tampoco es un atributo sobre el que se mida el sesgo ni una columna para formar subgrupos.",
+    "explanation_en": "Positive label values are the values of the label that are favorable for a group; they flag the outcome that counts as good for that sample. Here \"approved\" is an observed outcome, not a predicted one, and it is neither an attribute bias is measured on nor a column for forming subgroups.",
+    "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/clarify-detect-data-bias.html",
+    "expected_time_ms": 60000
+  },
+  {
+    "id": "q110303mc020",
+    "skill_id": "sk110303",
+    "type": "multiple_choice",
+    "difficulty_tier": "easy",
+    "question_es": "Durante una auditoría, un equipo de gobernanza ya creó la tarjeta de modelo de SageMaker de un modelo y debe hacerla llegar a otras partes interesadas. ¿Qué puede hacer el equipo con la tarjeta?",
+    "question_en": "During an audit, a governance team has already created the SageMaker model card of a model and has to get it to other stakeholders. What can the team do with the card?",
+    "options_es": [
+      "Transformarla en un informe de sesgo de SageMaker Clarify que las partes interesadas abren desde Studio",
+      "Generar una copia en PDF de la tarjeta o descargarla para entregarla",
+      "Publicarla como un flujo de revisión humana de Amazon Augmented AI para revisores externos",
+      "Enviarla a Amazon CloudWatch como una alarma de sesgo que avisa a las partes interesadas"
+    ],
+    "options_en": [
+      "Turn it into a SageMaker Clarify bias report that stakeholders open from Studio",
+      "Generate a PDF copy of the card or download it to hand to others",
+      "Publish it as an Amazon Augmented AI human review workflow for outside reviewers",
+      "Send it to Amazon CloudWatch as a bias alarm that notifies the stakeholders"
+    ],
+    "correct_index": 1,
+    "correct_answer_es": null,
+    "correct_answer_en": null,
+    "explanation_es": "Una vez creada la tarjeta de modelo, se puede exportar a PDF o descargar para compartirla con las partes interesadas. Un informe de sesgo de Clarify es otro tipo de documento, Augmented AI sirve para la revisión humana de predicciones y CloudWatch no distribuye tarjetas de modelo.",
+    "explanation_en": "Once a model card exists, it can be exported as a PDF or downloaded and shared with stakeholders. A Clarify bias report is a different kind of document, Augmented AI is for human review of predictions, and CloudWatch does not distribute model cards.",
+    "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/model-cards.html",
+    "expected_time_ms": 45000
+  },
+  {
+    "id": "q110303mc021",
+    "skill_id": "sk110303",
+    "type": "multiple_choice",
+    "difficulty_tier": "medium",
+    "question_es": "Una empresa de medios, que ya es clienta de Amazon Augmented AI, transcribe entrevistas grabadas con Amazon Transcribe. Quiere que personas revisen las transcripciones y que ese trabajo sirva para obtener mejores resultados en futuras grabaciones similares. ¿Qué enfoque encaja?",
+    "question_en": "A media company that is already a customer of Amazon Augmented AI transcribes recorded interviews with Amazon Transcribe. It wants people to check the transcripts and to use that work to get better results on similar future recordings. Which approach fits?",
+    "options_es": [
+      "Revisión humana con Amazon Augmented AI (A2I), cuyos resultados sirven para crear un vocabulario personalizado en Transcribe",
+      "Revisión humana con Amazon Augmented AI (A2I), cuyos resultados reentrenan el modelo base de Transcribe",
+      "Revisión humana con Amazon Augmented AI (A2I), cuyos resultados generan un modelo de lenguaje propio alojado en un endpoint de SageMaker",
+      "Revisión humana con Amazon Augmented AI (A2I), cuyos resultados traducen las transcripciones a otros idiomas"
+    ],
+    "options_en": [
+      "Human review with Amazon Augmented AI (A2I), whose results serve to create a custom vocabulary in Transcribe",
+      "Human review with Amazon Augmented AI (A2I), whose results retrain the base Transcribe model",
+      "Human review with Amazon Augmented AI (A2I), whose results build a language model of your own hosted on a SageMaker endpoint",
+      "Human review with Amazon Augmented AI (A2I), whose results translate the transcripts into other languages"
+    ],
+    "correct_index": 0,
+    "correct_answer_es": null,
+    "correct_answer_en": null,
+    "explanation_es": "Amazon Augmented AI permite que revisores humanos comprueben las transcripciones de Amazon Transcribe, y los resultados de esa revisión se pueden aprovechar para crear un vocabulario personalizado que mejore las transcripciones futuras de audio o vídeo similar. Las demás opciones atribuyen a los resultados de la revisión usos que el servicio no describe.",
+    "explanation_en": "Amazon Augmented AI lets human reviewers check Amazon Transcribe transcriptions, and the outcome of that review can be put to work in a custom vocabulary that improves later transcriptions of similar audio or video. The other options give the review results uses that the service does not describe.",
+    "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/a2i-use-augmented-ai-a2i-human-review-loops.html",
+    "expected_time_ms": 60000
+  },
+  {
+    "id": "q110304mc016",
+    "skill_id": "sk110304",
+    "type": "multiple_choice",
+    "difficulty_tier": "medium",
+    "question_es": "Varios equipos de ciencia de datos quieren publicar grupos de características y tablas de Amazon Redshift para que otros equipos se suscriban a ellos, sin que cada intercambio dependa de la intervención de un administrador. ¿Qué solución encaja mejor?",
+    "question_en": "Several data science teams want to publish feature groups and Amazon Redshift tables so that other teams can subscribe to them, without every exchange depending on an administrator's intervention. Which solution fits best?",
+    "options_es": [
+      "SageMaker Assets, que permite publicar y suscribirse a activos de datos y de ML con DataZone",
+      "SageMaker Model Cards, que guarda una ficha de cada modelo para que otros equipos la consulten",
+      "SageMaker Role Manager, que crea roles de IAM por perfil con permisos mínimos para cada equipo",
+      "SageMaker Model Dashboard, que muestra en una vista única el rendimiento de los modelos"
+    ],
+    "options_en": [
+      "SageMaker Assets, which lets teams publish and subscribe to data and ML assets via DataZone",
+      "SageMaker Model Cards, which keeps a record of each model for other teams to look up",
+      "SageMaker Role Manager, which builds persona-based IAM roles with least privilege for each team",
+      "SageMaker Model Dashboard, which shows the performance of the models in a single view"
+    ],
+    "correct_index": 0,
+    "correct_answer_es": null,
+    "correct_answer_en": null,
+    "explanation_es": "SageMaker Assets permite publicar y suscribirse a activos de ML y de datos; el administrador prepara la infraestructura una vez con Amazon DataZone y después los equipos comparten entre sí sin más intervención. Las otras tres herramientas atienden otras necesidades de gobernanza y ninguna ofrece un flujo de publicación y suscripción.",
+    "explanation_en": "SageMaker Assets lets teams publish and subscribe to ML and data assets; the administrator prepares the infrastructure once with Amazon DataZone and teams then share among themselves without further intervention. The other three tools address other governance needs and none of them offers a publish-and-subscribe workflow.",
+    "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/governance.html",
+    "expected_time_ms": 60000
+  },
+  {
+    "id": "q110304mc017",
+    "skill_id": "sk110304",
+    "type": "multiple_choice",
+    "difficulty_tier": "easy",
+    "question_es": "Un equipo de MLOps quiere una vista única y unificada para seguir el rendimiento de todos los modelos de su cuenta, alimentada con datos de Model Monitor, los endpoints y CloudWatch. ¿Qué herramienta de gobernanza de SageMaker AI le conviene?",
+    "question_en": "An MLOps team wants a single, unified view to track the performance of every model in its account, fed with data from Model Monitor, endpoints and CloudWatch. Which SageMaker AI governance tool fits?",
+    "options_es": [
+      "Amazon SageMaker Role Manager, para definir roles de mínimo privilegio",
+      "Amazon SageMaker Model Cards, para documentar cada modelo por separado",
+      "Amazon SageMaker Assets, para compartir grupos de características entre equipos de la cuenta",
+      "Amazon SageMaker Model Dashboard, con un resumen visual del conjunto de modelos"
+    ],
+    "options_en": [
+      "Amazon SageMaker Role Manager, to define least-privilege roles",
+      "Amazon SageMaker Model Cards, to document each model individually",
+      "Amazon SageMaker Assets, to share feature groups between teams across the account",
+      "Amazon SageMaker Model Dashboard, with a visual overview of all models"
+    ],
+    "correct_index": 3,
+    "correct_answer_es": null,
+    "correct_answer_en": null,
+    "explanation_es": "Model Dashboard ofrece un resumen visual ya construido de todos los modelos de la cuenta y reúne datos de varias fuentes, como Model Monitor, los endpoints y CloudWatch. Las otras herramientas no ofrecen una vista unificada del rendimiento de todos los modelos.",
+    "explanation_en": "Model Dashboard is a prebuilt visual overview of every model in the account, combining data from several sources such as Model Monitor, endpoints and CloudWatch. The other tools do not offer a unified view of the performance of all models.",
+    "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/governance.html",
+    "expected_time_ms": 45000
+  },
+  {
+    "id": "q110304mc018",
+    "skill_id": "sk110304",
+    "type": "multiple_choice",
+    "difficulty_tier": "medium",
+    "question_es": "Una empresa con varias cuentas en su organización de AWS quiere revisar, aceptar y consultar el estado de sus acuerdos con AWS desde un único servicio. ¿Cuál debe usar?",
+    "question_en": "A company with several accounts in its AWS organization wants to review, accept and check the status of its agreements with AWS from a single service. Which one should it use?",
+    "options_es": [
+      "AWS Artifact, que ofrece informes y gestiona acuerdos con AWS",
+      "AWS CloudTrail, que registra la actividad de la API de cada cuenta",
+      "Amazon Macie, que revisa la seguridad de los datos guardados en S3",
+      "AWS Config, que evalúa la configuración de los recursos de la cuenta"
+    ],
+    "options_en": [
+      "AWS Artifact, which offers reports and manages agreements",
+      "AWS CloudTrail, which records the API activity of every account",
+      "Amazon Macie, which reviews the security of data stored in S3",
+      "AWS Config, which evaluates the configuration of account resources"
+    ],
+    "correct_index": 0,
+    "correct_answer_es": null,
+    "correct_answer_en": null,
+    "explanation_es": "Además de ofrecer descargas de documentos de cumplimiento, AWS Artifact permite revisar, aceptar y hacer seguimiento de los acuerdos con AWS, tanto de una cuenta como de varias cuentas de una organización. Los otros servicios no gestionan acuerdos.",
+    "explanation_en": "Besides offering compliance document downloads, AWS Artifact lets you review, accept and track agreements with AWS, for a single account or for several accounts in an organization. The other services do not manage agreements.",
+    "source": "https://docs.aws.amazon.com/artifact/latest/ug/what-is-aws-artifact.html",
+    "expected_time_ms": 60000
+  },
+  {
+    "id": "q110304mc019",
+    "skill_id": "sk110304",
+    "type": "multiple_choice",
+    "difficulty_tier": "hard",
+    "question_es": "El equipo de seguridad de una empresa quiere que Amazon Macie haga un análisis más profundo y dirigido de unos pocos buckets de S3 que ellos mismos eligen, definiendo la profundidad del muestreo y criterios basados en propiedades de los objetos, y lanzándolo cuando lo decidan. ¿Qué capacidad de Macie debe usar?",
+    "question_en": "A company's security team wants Amazon Macie to run a deeper, targeted analysis of a few S3 buckets that the team itself picks, defining the sampling depth and criteria based on object properties, and launching it whenever the team decides. Which Macie capability should it use?",
+    "options_es": [
+      "El descubrimiento automático de datos sensibles, que muestrea objetos de todo el conjunto de datos de S3",
+      "El panel de estadísticas, que resume cuántos buckets son públicos o se comparten con otras cuentas",
+      "La publicación de hallazgos en Amazon EventBridge para procesarlos casi en tiempo real",
+      "Un trabajo de descubrimiento de datos sensibles, con buckets y criterios propios"
+    ],
+    "options_en": [
+      "Automated sensitive data discovery, which samples objects across the whole S3 data estate",
+      "The statistics dashboard, which summarizes how many buckets are public or shared with other accounts",
+      "Publishing findings to Amazon EventBridge for near real-time processing",
+      "A sensitive data discovery job, with the buckets and criteria defined by the team"
+    ],
+    "correct_index": 3,
+    "correct_answer_es": null,
+    "correct_answer_en": null,
+    "explanation_es": "Los trabajos de descubrimiento de datos sensibles dan un análisis más profundo y dirigido: tú defines los buckets, la profundidad del muestreo y los criterios, y puedes ejecutarlos una vez o de forma periódica. El descubrimiento automático, en cambio, ofrece visibilidad amplia con muestreo continuo.",
+    "explanation_en": "Sensitive data discovery jobs give a deeper, targeted analysis: you define the buckets, the sampling depth and the criteria, and you can run them once or on a recurring basis. Automated discovery, by contrast, gives broad visibility through continuous sampling.",
+    "source": "https://docs.aws.amazon.com/macie/latest/user/what-is-macie.html",
+    "expected_time_ms": 75000
+  },
+  {
+    "id": "q110304mc020",
+    "skill_id": "sk110304",
+    "type": "multiple_choice",
+    "difficulty_tier": "medium",
+    "question_es": "La política de un contratista exige módulos criptográficos con validación FIPS 140-3 cuando llama a Amazon Bedrock desde la AWS CLI. ¿Qué indica la documentación de protección de datos?",
+    "question_en": "A contractor's policy demands cryptographic modules validated to FIPS 140-3 when it calls Amazon Bedrock from the AWS CLI. What does the data protection documentation indicate?",
+    "options_es": [
+      "Activar la autenticación multifactor en cada cuenta de AWS",
+      "Activar el registro de la actividad con AWS CloudTrail",
+      "Usar el endpoint regional estándar, que ya cumple FIPS 140-3",
+      "Acceder mediante un endpoint FIPS, pensado para eso"
+    ],
+    "options_en": [
+      "Turn on multi-factor authentication for every account",
+      "Turn on activity logging with AWS CloudTrail",
+      "Use the standard Regional endpoint, which already meets FIPS 140-3",
+      "Access AWS through a FIPS endpoint built for that requirement"
+    ],
+    "correct_index": 3,
+    "correct_answer_es": null,
+    "correct_answer_en": null,
+    "explanation_es": "Si se exigen módulos criptográficos validados según FIPS 140-3 al acceder a AWS por línea de comandos o API, la documentación indica usar un endpoint FIPS. La autenticación multifactor y CloudTrail son otras recomendaciones de protección de datos, pero no cubren ese requisito.",
+    "explanation_en": "When FIPS 140-3 validated cryptographic modules are required for command line or API access to AWS, the documentation says to use a FIPS endpoint. Multi-factor authentication and CloudTrail are other data protection recommendations, but they do not cover that requirement.",
+    "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/data-protection.html",
+    "expected_time_ms": 60000
+  },
+  {
+    "id": "q110304mc021",
+    "skill_id": "sk110304",
+    "type": "multiple_choice",
+    "difficulty_tier": "medium",
+    "question_es": "Amazon Macie marca como datos sensibles los teléfonos públicos de atención al cliente de una empresa. El equipo quiere que Macie los ignore en los objetos de S3 sin dejar de detectar el resto de datos sensibles. ¿Qué debe configurar?",
+    "question_en": "Amazon Macie flags a company's public customer-service phone numbers as sensitive data. The team wants Macie to ignore them in S3 objects while still detecting all other sensitive data. What should it configure?",
+    "options_es": [
+      "Un identificador personalizado que detecte cualquier teléfono",
+      "Más profundidad de muestreo en los trabajos de descubrimiento",
+      "Una lista de permitidos que incluya esos números de teléfono",
+      "Desactivar todos los identificadores administrados de Macie"
+    ],
+    "options_en": [
+      "A custom data identifier that detects any phone number",
+      "A greater sampling depth in the discovery jobs",
+      "An allow list that includes those phone numbers",
+      "Turning off all of Macie's managed data identifiers"
+    ],
+    "correct_index": 2,
+    "correct_answer_es": null,
+    "correct_answer_en": null,
+    "explanation_es": "Las listas de permitidos definen texto y patrones que Macie debe ignorar, normalmente excepciones como teléfonos públicos o datos de prueba. Un identificador personalizado sirve para detectar más datos, no para ignorarlos.",
+    "explanation_en": "Allow lists define text and text patterns that Macie should ignore, typically exceptions such as public phone numbers or test data. A custom data identifier is for detecting more data, not for ignoring it.",
+    "source": "https://docs.aws.amazon.com/macie/latest/user/what-is-macie.html",
+    "expected_time_ms": 60000
+  },
+  {
+    "id": "q110305mc016",
+    "skill_id": "sk110305",
+    "type": "multiple_choice",
+    "difficulty_tier": "easy",
+    "question_es": "Una empresa va a procesar muchos documentos con la API de inferencia por lotes de Amazon Bedrock y cuenta con la caché de prompts para reducir el coste de tokens de entrada. ¿Qué debe tener en cuenta?",
+    "question_en": "A company will process many documents with the Amazon Bedrock batch inference API and is counting on prompt caching to cut input-token costs. What should it keep in mind?",
+    "options_es": [
+      "La caché sí funciona en lotes si se activa la inferencia entre regiones",
+      "La caché se aplica a los lotes de forma automática, sin necesidad de configurarla",
+      "La caché funciona en lotes, pero solo se guarda la primera solicitud de cada trabajo",
+      "La caché solo está disponible en endpoints bajo demanda, no en la API por lotes"
+    ],
+    "options_en": [
+      "Caching works in batch jobs if cross-region inference is turned on",
+      "Caching applies to batch jobs automatically, with no need to configure it",
+      "Caching works in batch jobs, but only the first request of each job is stored",
+      "Caching is available only for on-demand endpoints, not for the batch API"
+    ],
+    "correct_index": 3,
+    "correct_answer_es": null,
+    "correct_answer_en": null,
+    "explanation_es": "La documentación indica que la caché de prompts se admite únicamente con endpoints de inferencia bajo demanda y que la API por lotes queda fuera. Por eso el ahorro esperado no llegará a ese trabajo, y ni la inferencia entre regiones ni una activación automática cambian esa limitación.",
+    "explanation_en": "The documentation states that prompt caching is supported only with on-demand inference endpoints and that the batch API is left out. The expected saving therefore will not reach that job, and neither cross-region inference nor automatic activation changes that limitation.",
+    "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-caching.html",
+    "expected_time_ms": 45000
+  },
+  {
+    "id": "q110305mc017",
+    "skill_id": "sk110305",
+    "type": "multiple_choice",
+    "difficulty_tier": "medium",
+    "question_es": "Un equipo envía un prompt de sistema largo a un modelo de Anthropic en Amazon Bedrock aproximadamente cada dos minutos. ¿Qué configuración de caché es la más adecuada?",
+    "question_en": "A team sends a long system prompt to an Anthropic model on Amazon Bedrock roughly every two minutes. Which cache setup fits best?",
+    "options_es": [
+      "Desactivar la caché, porque un prompt tan frecuente no obtiene ningún ahorro de ella",
+      "Pasar a la caché de 1 hora, porque la de 5 minutos caduca antes de la siguiente solicitud",
+      "Mantener la caché de 5 minutos, porque se renueva sin cargo adicional en cada uso",
+      "Crear una caché nueva en cada solicitud, porque las entradas existentes no se pueden reutilizar"
+    ],
+    "options_en": [
+      "Turn caching off, because a prompt used this often gains no saving from it",
+      "Move to the 1-hour cache, because the 5-minute one expires before the next request",
+      "Keep the 5-minute cache, because it keeps being refreshed at no extra charge",
+      "Create a new cache for every request, because existing entries cannot be reused"
+    ],
+    "correct_index": 2,
+    "correct_answer_es": null,
+    "correct_answer_en": null,
+    "explanation_es": "Si el prompt se usa con más frecuencia que cada 5 minutos, la caché de 5 minutos se sigue renovando sin cargo adicional, así que no hace falta cambiar. Con una solicitud cada dos minutos nunca llega a caducar; la caché de 1 hora resulta más adecuada para prompts que se reutilizan con menos frecuencia, y desactivar la caché o crear una nueva cada vez desperdicia el ahorro.",
+    "explanation_en": "When a prompt is used more often than every 5 minutes, the 5-minute cache keeps being refreshed at no additional charge, so there is no need to switch. With a request every two minutes it never expires; the 1-hour cache is better suited to prompts reused less often, and turning caching off or building a new cache each time wastes the saving.",
+    "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-caching.html",
+    "expected_time_ms": 60000
+  },
+  {
+    "id": "q110305mc018",
+    "skill_id": "sk110305",
+    "type": "multiple_choice",
+    "difficulty_tier": "hard",
+    "question_es": "Un equipo usa la API Converse con puntos de control de caché en los campos tools, system y messages, y modifica el texto del prompt de system. ¿Qué ocurre con las cachés de tools y de messages?",
+    "question_en": "A team uses the Converse API with cache checkpoints in the tools, system and messages fields, and edits the text of the system prompt. What happens to the tools and messages caches?",
+    "options_es": [
+      "Se invalida la de messages, pero la de tools sigue vigente, porque las secciones se encadenan en orden",
+      "Se invalidan ambas, porque cualquier cambio afecta a todas las secciones por igual",
+      "No se invalida ninguna, porque cada sección se evalúa por separado y no depende de otra",
+      "Se invalida la de tools, pero la de messages sigue vigente, porque el orden de evaluación va de messages a tools"
+    ],
+    "options_en": [
+      "The messages cache is invalidated but the tools cache stays valid, as the sections are chained in order",
+      "Both caches are invalidated, because any edit affects every section equally",
+      "Neither is invalidated, because each section is evaluated separately and none depends on another",
+      "The tools cache is invalidated but the messages cache stays valid, as evaluation runs from messages to tools"
+    ],
+    "correct_index": 0,
+    "correct_answer_es": null,
+    "correct_answer_en": null,
+    "explanation_es": "Los puntos de control se procesan en el orden tools, system, messages y las secciones forman una cadena: un cambio solo afecta a lo que viene después. Al modificar system se invalida messages, mientras que tools, que va antes, no se ve afectada. Las demás opciones suponen secciones independientes, un efecto indiscriminado o un orden inverso.",
+    "explanation_en": "Checkpoints are processed in the order tools, system, messages, and the sections form a chain: a change only affects what comes after it. Editing system invalidates messages, while tools, which comes earlier, is unaffected. The other options assume independent sections, an indiscriminate effect or a reversed order.",
+    "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-caching.html",
+    "expected_time_ms": 75000
+  },
+  {
+    "id": "q110305mc019",
+    "skill_id": "sk110305",
+    "type": "multiple_choice",
+    "difficulty_tier": "hard",
+    "question_es": "Un modelo exige un mínimo de 1.024 tokens de prefijo por cada punto de control de caché explícita. Un equipo ya tiene un punto de control tras 1.100 tokens y quiere añadir otro con 1.400 tokens de prefijo total, es decir, 300 tokens después del primero. ¿Se puede crear el segundo punto de control?",
+    "question_en": "A model requires a minimum of 1,024 prefix tokens for each explicit cache checkpoint. A team already has a checkpoint after 1,100 tokens and wants to add another with 1,400 tokens of total prefix, that is, 300 tokens after the first. Can the second checkpoint be created?",
+    "options_es": [
+      "No, porque la distancia entre dos puntos de control también debe alcanzar los 1.024 tokens",
+      "Sí, porque el mínimo se mide sobre el prefijo total anterior, no sobre la distancia entre puntos",
+      "Solo después de que caduque el TTL del primer punto de control, momento en que se reinicia el conteo",
+      "No, porque el prefijo anterior tendría que duplicar el mínimo para admitir un segundo punto de control"
+    ],
+    "options_en": [
+      "No, because the distance between two checkpoints must also reach 1,024 tokens",
+      "Yes, because the minimum applies to the whole prefix before the point, not to the gap",
+      "Only after the TTL of the first checkpoint has expired, when the count starts over",
+      "No, because the earlier prefix would have to double the minimum to allow a second checkpoint"
+    ],
+    "correct_index": 1,
+    "correct_answer_es": null,
+    "correct_answer_en": null,
+    "explanation_es": "El mínimo de tokens se calcula sobre todo el prefijo que precede a cada punto de control, no sobre la separación entre ellos. Como el prefijo previo al segundo punto ya supera los 1.024 tokens, es válido aunque solo lo separen 300 tokens del primero. No hace falta esperar al TTL ni duplicar el mínimo.",
+    "explanation_en": "The token minimum is measured over the whole prefix that precedes each checkpoint, not over the gap between them. Because the prefix before the second checkpoint already exceeds 1,024 tokens, it is valid even though only 300 tokens separate it from the first. There is no need to wait for the TTL or to double the minimum.",
+    "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-caching.html",
+    "expected_time_ms": 75000
+  },
+  {
+    "id": "q110305mc020",
+    "skill_id": "sk110305",
+    "type": "multiple_choice",
+    "difficulty_tier": "hard",
+    "question_es": "Un equipo con un modelo de Claude en Amazon Bedrock arma una petición con tres puntos de control de caché: una guía de políticas casi inmutable (TTL de 1 hora), el perfil del cliente, que se reutiliza durante la hora pero no cada pocos minutos (TTL de 1 hora), y el historial reciente de la conversación (TTL de 5 minutos). ¿Qué orden de los puntos de control es válido?",
+    "question_en": "A team using a Claude model on Amazon Bedrock builds a request with three cache checkpoints: an almost unchanging policy guide (1-hour TTL), the customer profile, which is reused during the hour but not every few minutes (1-hour TTL), and the recent conversation history (5-minute TTL). Which checkpoint order is valid?",
+    "options_es": [
+      "Historial (5 min) primero, luego guía (1 h) y perfil (1 h), para evaluar antes lo que más cambia",
+      "Guía (1 h), historial (5 min) y después perfil (1 h), porque el perfil se actualiza a partir del historial",
+      "Guía (1 h), perfil (1 h) y, al final, historial (5 min), porque el TTL largo va antes del corto",
+      "Perfil (1 h), historial (5 min) y después guía (1 h), pues la guía solo se lee al final"
+    ],
+    "options_en": [
+      "History (5 min) first, then guide (1 h) and profile (1 h), so the part that changes most is checked first",
+      "Guide (1 h), history (5 min) and then profile (1 h), because the profile is updated from the history",
+      "Guide (1 h), profile (1 h) and, last, history (5 min), because longer TTLs go before shorter ones",
+      "Profile (1 h), history (5 min) and then guide (1 h), since the guide is read only at the end"
+    ],
+    "correct_index": 2,
+    "correct_answer_es": null,
+    "correct_answer_en": null,
+    "explanation_es": "Se pueden combinar TTL de 1 hora y de 5 minutos en una misma petición, pero los de TTL más largo deben ir antes que cualquiera de TTL más corto. Por eso la guía y el perfil (1 h) preceden al historial (5 min); en las otras ordenaciones aparece un punto de 1 hora después de uno de 5 minutos.",
+    "explanation_en": "One-hour and five-minute TTLs can be combined in a single request, but the longer-TTL entries must come before any shorter-TTL one. So the guide and the profile (1 h) precede the history (5 min); in the other orders a 1-hour checkpoint appears after a 5-minute one.",
+    "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-caching.html",
+    "expected_time_ms": 75000
+  }
+]
