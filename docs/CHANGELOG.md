@@ -5,6 +5,20 @@ Versioning: [Semantic Versioning](https://semver.org/)
 
 ---
 
+## [Unreleased] — 2026-10-30 (9 preguntas nuevas de AZ-900)
+
+**ES**
+
+- Microsoft Azure Fundamentals (AZ-900) suma 9 preguntas de práctica nuevas (almacenamiento, costes, gobierno,
+  Resource Manager y Resource Graph): ahora hay 304. Salen de la documentación oficial de Azure, que se enlaza como
+  fuente. Con esto, las 11 certificaciones tienen al menos 300 preguntas de práctica.
+
+**EN**
+
+- Microsoft Azure Fundamentals (AZ-900) gains 9 new practice questions (storage, costs, governance, Resource Manager
+  and Resource Graph), for 304 in total. They come from the official Azure documentation, which is linked as their
+  source. With this, all 11 certifications have at least 300 practice questions.
+
 ## [Unreleased] — 2026-10-30 (34 preguntas nuevas de PCEP)
 
 **ES**

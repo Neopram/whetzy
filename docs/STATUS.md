@@ -3425,3 +3425,14 @@ Rama `claude/youthful-allen-i8k7zb-auditoria-tracks`, desde `origin/master` (no 
   anidados, `//` y `%`, tupla con una lista como clave): fuera. Ejecutable 47/303 = 15,5 %.
   Práctica 267 → 301; banco 12.123 → 12.157.
 - Coste: 12,8 M de tokens de subagente, ≈ 338 k por pregunta integrada (PLAN_CONTENIDO §7).
+
+## 2026-10-30 — Contenido: lote 3 de ADR-85, AZ-900 +9 (práctica de certificación completa)
+
+- track44 AZ-900: 9 preguntas en `practica_37_10.json`, de 13 artículos de `azure-docs` (CC BY 4.0, `reusar`, cita
+  literal comprobada). Las skills de conceptos de nube (mod4401, 6 preguntas cada una) se dejan: su fuente es la ruta
+  de formación de Learn, que no está en el índice de fuentes.
+- Método nuevo: el juez de gemelas contra todo el banco va ANTES de la revisión (10 escritas → 1 gemela fuera), y solo
+  se revisan las supervivientes (0 blocker, 1 major). Volvió la pista de longitud (la correcta, la más corta en 7/9 y
+  8/9): se alargó solo la correcta de 4, sin tocar distractores; queda en 3/9 y 4/9.
+- AZ-900 295 → 304; banco 12.157 → 12.166. `catalog_coverage.py`: práctica de certificación pendiente 0.
+- Coste: 1,8 M de tokens de subagente, ≈ 199 k por pregunta integrada (PLAN_CONTENIDO §7).
