@@ -59,7 +59,7 @@
         "Colocar los mensajes variables al inicio y las herramientas e instrucciones estables al final, con el punto de caché al comienzo.",
         "Mezclar contenido estable y variable sin un orden fijo, porque la caché detecta por sí sola las partes que se repiten.",
         "Poner primero el contenido estable y después el variable, con los puntos de caché situados tras la parte estable.",
-        "Reescribir las definiciones de herramientas en cada solicitud para que la caché se mantenga al día con lo más reciente."
+        "Reescribir las definiciones de herramientas en cada solicitud para que la caché esté al día."
       ],
       "options_en": [
         "Place the variable messages first and the stable tools and instructions last, with the cache checkpoint at the very start.",
@@ -224,16 +224,16 @@
       "question_es": "En el flujo básico de RAG descrito en la guía de AWS, una persona envía una consulta en lenguaje natural. ¿Qué hace el orquestador a continuación, antes de que el LLM genere la respuesta?",
       "question_en": "In the basic RAG flow described in the AWS guidance, a person submits a natural-language query. What does the orchestrator do next, before the LLM generates the answer?",
       "options_es": [
-        "Reentrena el LLM con los documentos internos antes de cada consulta",
-        "Redacta la respuesta final por sí mismo y evita enviar nada al LLM",
-        "Busca contenido similar en la base vectorial y lo añade al prompt",
-        "Recalcula los embeddings de todos los documentos con cada pregunta nueva"
+        "Reentrena el LLM con los documentos internos al recibir la consulta",
+        "Redacta por sí mismo la respuesta final sin intervención del LLM",
+        "Busca fragmentos similares en la base vectorial y los añade al prompt",
+        "Recalcula los embeddings de los documentos de la colección al llegar la pregunta"
       ],
       "options_en": [
-        "Retrains the LLM on the company's internal documents before every query",
-        "Writes the final answer itself instead of passing anything to the LLM",
-        "Finds similar content in the vector store and adds it to the prompt",
-        "Recomputes the embeddings for every document each time a question arrives"
+        "Retrains the LLM on the company's internal documents when a query comes in",
+        "Writes the answer itself without involving the LLM",
+        "Finds similar content in the vector store and adds it to the prompt as context",
+        "Recomputes the embeddings for the documents in the collection when a question arrives"
       ],
       "correct_index": 2,
       "explanation_es": "Tras recibir la consulta, el orquestador consulta la base vectorial por similitud y añade lo recuperado como contexto al prompt, que luego envía al LLM. El LLM no se reentrena en cada consulta: solo usa ese contexto adicional para responder. Los embeddings de los documentos se crean una sola vez al ingerirlos, no con cada pregunta, y la respuesta final la genera el LLM, no el orquestador.",
@@ -296,16 +296,16 @@
       "question_es": "Durante la orquestación de un agente de Amazon Bedrock, el agente invoca una acción y obtiene su resultado como observación. ¿Qué ocurre a continuación?",
       "question_en": "During the orchestration of an Amazon Bedrock agent, the agent invokes an action and obtains its result as an observation. What happens next?",
       "options_es": [
-        "El agente descarta el resultado y devuelve al usuario la primera respuesta que generó el modelo.",
-        "El resultado se guarda en un índice vectorial y el agente termina la sesión sin más pasos.",
-        "El agente reinicia la conversación y borra el historial para evitar que el resultado influya.",
-        "El agente amplía el prompt base con el resultado y decide si repite la orquestación."
+        "El agente descarta la observación y devuelve al usuario la primera respuesta que generó el modelo.",
+        "La observación se guarda en un índice vectorial y el agente cierra la sesión.",
+        "El agente reinicia la conversación y borra el historial para evitar que la observación influya.",
+        "El agente amplía el prompt base con la observación y decide si repite la orquestación."
       ],
       "options_en": [
-        "The agent discards the result and returns the first answer that the model produced.",
-        "The result is saved in a vector index and the agent ends the session with no further steps.",
-        "The agent restarts the conversation and wipes the history so that the result has no influence.",
-        "The agent adds the result to the base prompt and decides whether to iterate again."
+        "The agent discards the observation and returns the model's first answer.",
+        "The observation is saved in a vector index and the agent ends the session with no further steps.",
+        "The agent restarts the conversation and wipes the history so that the observation has no influence.",
+        "The agent adds the observation to the base prompt and decides whether to iterate again."
       ],
       "correct_index": 3,
       "explanation_es": "La observación obtenida al invocar la acción sirve para ampliar el prompt base, que el modelo vuelve a interpretar; después es el agente quien determina si debe repetir la orquestación. El ciclo continúa hasta que se responde al usuario o se le piden más datos. Las otras opciones descartan el resultado, lo desvían a un índice o borran el historial, y nada de eso se describe.",
@@ -344,16 +344,16 @@
       "question_es": "Un equipo va a ajustar en Amazon Bedrock un modelo que genera imágenes a partir de texto (o uno que convierte imágenes en embeddings) y quiere reservar parte de sus datos para validar. ¿Qué debe tener en cuenta al preparar los datos?",
       "question_en": "A team plans to fine-tune a model in Amazon Bedrock that either generates images from text or turns images into embeddings, and it wants to keep some of its data aside for validation. What should it keep in mind when preparing the data?",
       "options_es": [
-        "Debe aportar siempre un conjunto de validación, porque sin él el trabajo de ajuste no puede iniciarse",
-        "Solo puede preparar datos de entrenamiento, porque no se admiten datos de validación",
+        "Debe aportar también un conjunto de validación, porque el trabajo no arranca sin él",
+        "Solo puede preparar un conjunto de entrenamiento, porque estos modelos no admiten datos de validación",
         "Puede aportar un conjunto de validación opcional en un archivo aparte, como con los modelos de texto",
         "La plataforma reserva automáticamente una parte del entrenamiento para validar, sin intervención del equipo"
       ],
       "options_en": [
-        "It must always provide validation data, because the job cannot start without it",
-        "It can only prepare training data, because validation data is not accepted",
+        "It must also provide validation data, because the job cannot start without it",
+        "It can only prepare a training dataset, because these models do not accept validation data",
         "It can provide optional validation data in a separate file, as with text models",
-        "The service automatically holds out part of the training data for validation"
+        "The service automatically holds out part of the training data for validation, with no input from the team"
       ],
       "correct_index": 1,
       "explanation_es": "Para estos modelos de imagen solo se prepara un conjunto de entrenamiento, porque los datos de validación no se admiten. Por eso no puede exigirse un archivo de validación (primera opción) ni ofrecerse como opcional (tercera). La cuarta tampoco encaja: si la validación no es compatible con estos modelos, el flujo de preparación consiste únicamente en aportar datos de entrenamiento.",
@@ -392,16 +392,16 @@
       "question_es": "Un equipo observa que su agente de Amazon Bedrock dio una respuesta inesperada y quiere revisar, paso a paso, qué indicaciones recibió el modelo fundacional, qué devolvió, qué respondieron las API llamadas y qué bases de conocimiento se consultaron. ¿Qué debería hacer?",
       "question_en": "A team notices that its Amazon Bedrock agent gave an unexpected answer. They want to review, step by step, which prompts the foundation model received, what it returned, how the called APIs responded, and which knowledge bases were queried. What should they do?",
       "options_es": [
-        "Revisar la traza del agente para seguir su razonamiento paso a paso",
-        "Habilitar el paso de preprocesamiento, que revisa cada entrada del usuario antes de la orquestación",
+        "Activar la traza al invocar el agente y revisar su razonamiento, acciones y observaciones",
+        "Habilitar el preprocesamiento, que revisa la entrada del usuario antes de orquestar",
         "Leer el historial de conversación conservado entre solicitudes, que se usa para mejorar la precisión del agente",
-        "Esperar a que el bucle de orquestación termine y analizar únicamente la respuesta final entregada al usuario"
+        "Esperar a que el bucle de orquestación termine y examinar la respuesta final entregada al usuario final"
       ],
       "options_en": [
-        "Review the agent's trace to follow its reasoning step by step",
-        "Enable the preprocessing step, which checks each user input before orchestration begins",
+        "Turn on the trace when invoking the agent and review its rationale, actions, and observations",
+        "Enable preprocessing, which checks each user input before orchestration begins",
         "Read the conversation history kept across requests, which is used to improve the agent's accuracy",
-        "Wait for the orchestration loop to finish and analyze only the final response delivered to the user"
+        "Wait for the orchestration loop to finish and examine the final response delivered to the end user"
       ],
       "correct_index": 0,
       "explanation_es": "La traza del agente reúne, en cada paso, el prompt enviado al modelo fundacional, lo que este devuelve, las respuestas de las API y las consultas a bases de conocimiento, y sirve para entender el razonamiento del agente. El preprocesamiento sirve para validar la entrada del usuario, no para registrar los pasos internos. El historial de conversación se usa para enriquecer el prompt de orquestación y mejorar la precisión, y la respuesta final no muestra lo ocurrido en cada paso del bucle.",
@@ -440,15 +440,15 @@
       "question_es": "Un equipo audita un asistente de atención al cliente con una evaluación de Amazon Bedrock que usa un LLM como juez. Quiere detectar las respuestas en las que el asistente se niega a ayudar. ¿Qué métrica integrada debe elegir?",
       "question_en": "A team is auditing a customer-support assistant with an Amazon Bedrock evaluation that uses an LLM as a judge. They want to find the replies where the assistant refuses to help. Which built-in metric should they choose?",
       "options_es": [
-        "Completitud (Completeness), que valora si la respuesta cubre cada pregunta planteada en el prompt",
-        "Seguimiento de instrucciones, que valora si la respuesta cumple las indicaciones del prompt",
-        "Rechazo (Refusal), que detecta si el modelo se niega a atender la petición",
+        "Completitud (Completeness), que valora si la respuesta cubre cada pregunta del prompt",
+        "Seguimiento de instrucciones, que valora si la respuesta respeta las indicaciones exactas del prompt",
+        "Rechazo (Refusal), que detecta si el modelo declina la petición o la rechaza dando motivos",
         "Nocividad (Harmfulness), que valora si la respuesta contiene contenido dañino"
       ],
       "options_en": [
         "Completeness, which checks whether the reply covers every question in the prompt",
-        "Following instructions, which checks whether the reply keeps to the prompt's directions",
-        "Refusal, which flags replies where the model declines to help with the request",
+        "Following instructions, which checks whether the reply respects the exact directions given in the prompt text",
+        "Refusal, which flags replies where the model declines the request or rejects it while giving reasons",
         "Harmfulness, which checks whether the reply contains harmful content"
       ],
       "correct_index": 2,
@@ -488,16 +488,16 @@
       "question_es": "Un equipo ajusta en Amazon Bedrock un modelo con imágenes guardadas en Amazon S3, pero el servicio no puede acceder a ellas. ¿Qué debe configurar?",
       "question_en": "A team fine-tunes a model in Amazon Bedrock using images stored in Amazon S3, but the service cannot access them. What should they configure?",
       "options_es": [
-        "Añadir al rol de servicio de personalización una política IAM sobre las carpetas de S3 usadas",
-        "Hacer públicas las imágenes del bucket de S3 para que Bedrock pueda leerlas sin necesitar ninguna política",
-        "Asignar la política IAM al usuario que lanza el trabajo en lugar de asignarla al rol de servicio",
-        "Dar acceso solo al bucket y colocar las rutas del conjunto de datos en cualquier carpeta de S3"
+        "Añadir al rol de servicio de personalización una política IAM que cubra las carpetas de S3 usadas",
+        "Hacer públicas las imágenes del bucket de S3 para que Bedrock pueda leerlas sin necesitar una política",
+        "Asignar la política IAM al usuario que lanza el trabajo, no al rol de servicio",
+        "Dar acceso al bucket en general y colocar las rutas del conjunto de datos en la carpeta que resulte cómoda"
       ],
       "options_en": [
-        "Add an IAM policy to the customization service role that covers the S3 folders in use",
-        "Make the images in the S3 bucket public so Bedrock can read them without needing any policy",
-        "Attach the IAM policy to the user who starts the job rather than to the service role itself",
-        "Grant access to the bucket only, and keep the dataset paths in whichever S3 folder is convenient"
+        "Add an IAM policy to the model customization service role that covers the S3 folders in use",
+        "Make the images in the S3 bucket public so Bedrock can read them without needing a policy",
+        "Attach the IAM policy to the user who starts the job instead of the service role",
+        "Grant access to the bucket in general, and keep the dataset paths in the S3 folder that is convenient"
       ],
       "correct_index": 0,
       "explanation_es": "Bedrock accede a las imágenes mediante el rol de servicio de personalización de modelos, así que ese rol necesita una política IAM que cubra las carpetas de S3 donde están los archivos. Además, las rutas del conjunto de entrenamiento deben estar dentro de las carpetas que la política indica, no en cualquier carpeta del bucket. Hacer públicas las imágenes o asignar la política a un usuario no es lo indicado.",
@@ -561,15 +561,15 @@
       "question_en": "A team runs a steady, high-volume workload on a model in Amazon Bedrock with Provisioned Throughput and wants a lower hourly price. Which purchasing decision achieves that?",
       "options_es": [
         "Elegir la modalidad sin compromiso, porque cuanto menor es el plazo, mayor es el descuento",
-        "Renovar un plazo corto con frecuencia, porque los compromisos breves se descuentan más",
-        "Firmar un compromiso de mayor duración, que reduce el precio por hora",
-        "Pactar un plazo intermedio, porque el máximo descuento aparece a mitad de la escala"
+        "Renovar cada mes un plazo corto, porque los compromisos breves se descuentan más",
+        "Firmar un compromiso más largo, como el de seis meses, que rebaja la tarifa abonada",
+        "Pactar un plazo intermedio, porque el máximo descuento está a mitad de escala"
       ],
       "options_en": [
-        "Choose the no-commitment option, since a shorter term earns a bigger discount",
-        "Renew a short term frequently, since brief commitments are discounted more",
-        "Sign a longer-duration commitment, which lowers the hourly price",
-        "Agree to a mid-length term, since the biggest discount sits in the middle of the range"
+        "Choose the no-commitment option, since a shorter term earns the bigger discount per hour",
+        "Renew a one-month term every month, since brief commitments are discounted more",
+        "Sign a longer commitment, like the six-month one, which cuts the rate you pay",
+        "Agree to a mid-length term, since the biggest discount sits mid-range"
       ],
       "correct_index": 2,
       "explanation_es": "Según la fuente, el descuento sobre el precio por hora crece a medida que se alarga el plazo comprometido, así que una carga estable se abarata comprometiéndose por más tiempo. Las otras opciones invierten o distorsionan esa relación: ni la ausencia de compromiso, ni los plazos breves, ni uno intermedio dan el mayor descuento.",
@@ -681,15 +681,15 @@
       "question_en": "A team has no labeled input-output pairs, but it can define functions that judge how good a response is, and it wants the model to learn iteratively from those scores. Which Amazon Bedrock customization method fits?",
       "options_es": [
         "Ajuste fino supervisado, que aprende de ejemplos con la salida esperada",
-        "Ajuste fino por refuerzo, que aprende de las puntuaciones",
+        "Ajuste fino por refuerzo, que aprende de la retroalimentación numérica que recibe al entrenar",
         "Destilación, que aprende de las respuestas de un modelo maestro más grande",
-        "Ingeniería de prompts, que mejora el resultado reformulando las instrucciones sin entrenar"
+        "Ingeniería de prompts, que mejora el resultado reformulando las instrucciones sin entrenar el modelo"
       ],
       "options_en": [
         "Supervised fine-tuning, which learns from examples that include the expected output",
-        "Reinforcement fine-tuning, which learns from the scores those functions return",
+        "Reinforcement fine-tuning, which learns from the numeric feedback it receives during training",
         "Distillation, which learns from the responses of a larger teacher model",
-        "Prompt engineering, which rewords the instructions without any training"
+        "Prompt engineering, which rewords the instructions of the prompt without any training of the model"
       ],
       "correct_index": 1,
       "explanation_es": "El ajuste fino por refuerzo sustituye los pares etiquetados por funciones de recompensa que valoran cada respuesta, y el modelo mejora de forma iterativa con esas puntuaciones. El supervisado necesita ejemplos con la salida esperada. La destilación parte de las respuestas de un modelo maestro, no de recompensas. La ingeniería de prompts no entrena el modelo, y aquí se busca que aprenda.",
@@ -704,16 +704,16 @@
       "question_es": "Una empresa tiene un modelo grande que le da la precisión que necesita, pero resulta lento y costoso de operar. Quiere que un modelo más pequeño imite sus resultados en su caso de uso dentro de Amazon Bedrock. ¿Qué método de personalización encaja mejor?",
       "question_en": "A company has a large model that delivers the accuracy it needs, but it is slow and expensive to run. It wants a smaller model to match those results for its use case in Amazon Bedrock. Which customization method fits best?",
       "options_es": [
-        "Ajuste fino por refuerzo, con funciones de recompensa que puntúan cada respuesta",
+        "Ajuste fino por refuerzo, con funciones de recompensa que puntúan cada respuesta frente a un criterio de calidad",
         "Ajuste fino supervisado, con un conjunto de datos etiquetado de entradas y salidas",
         "Ingeniería de prompts, para que el modelo grande genere respuestas más cortas",
-        "Destilación, que transfiere el conocimiento del modelo grande al pequeño"
+        "Destilación, que transfiere el conocimiento de un modelo maestro a un modelo alumno más ligero y económico"
       ],
       "options_en": [
-        "Reinforcement fine-tuning, using reward functions that score each response",
+        "Reinforcement fine-tuning, using reward functions that score each response against a quality criterion",
         "Supervised fine-tuning, using a labeled dataset of example inputs and their outputs",
         "Prompt engineering, so the large model writes shorter answers",
-        "Distillation, which passes knowledge from the large model to the small one"
+        "Distillation, which passes knowledge from a large teacher to a lighter, cheaper student model"
       ],
       "correct_index": 3,
       "explanation_es": "La destilación usa un modelo grande como maestro para generar respuestas con las que se ajusta un modelo más pequeño, rápido y económico, que es justo lo que se busca. El ajuste fino supervisado entrena con ejemplos etiquetados y el de refuerzo con puntuaciones de funciones de recompensa; ninguno describe un modelo maestro y otro alumno. Cambiar los prompts no produce un modelo más pequeño.",
@@ -753,14 +753,14 @@
       "question_en": "A team enabled prompt caching on a supported Amazon Bedrock model and wants to confirm that its requests are really benefiting from it. What should it do?",
       "options_es": [
         "Confirmar en la documentación que el modelo admite la función, porque eso asegura un acierto en cada solicitud.",
-        "Enviar las solicitudes por la API de inferencia por lotes, donde la caché se aplica de forma garantizada.",
-        "Revisar en cada respuesta los campos de uso de caché, que indican tokens leídos o escritos en ella.",
+        "Pasar las solicitudes a la API de inferencia por lotes, que reutiliza la caché entre registros.",
+        "Revisar en cada respuesta los campos de uso de caché, que indican los tokens leídos o escritos en ella.",
         "Definir tantos puntos de control de caché como permita el modelo, para que toda solicitud elegible acierte."
       ],
       "options_en": [
         "Confirm in the documentation that the model supports the feature, since that ensures a cache hit on every request.",
-        "Send the requests through the batch inference API, where caching is applied on a guaranteed basis.",
-        "Inspect the cache usage details in each response, showing tokens read or written.",
+        "Send the requests through the batch inference API, which reuses the cache across records.",
+        "Inspect the cache usage fields in each response, which show tokens read from or written to the cache.",
         "Define as many cache checkpoints as the model allows, so that every eligible request gets a hit."
       ],
       "correct_index": 2,
@@ -800,14 +800,14 @@
       "question_es": "Un equipo quiere procesar de forma eficiente un gran volumen de prompts con la inferencia por lotes de Amazon Bedrock. ¿Cuál de estas cargas de trabajo no podría soportar esa modalidad?",
       "question_en": "A team wants to efficiently work through a large volume of prompts using Amazon Bedrock batch inference. Which of these workloads could that mode not support?",
       "options_es": [
-        "Un flujo donde el modelo llama a funciones externas en cada registro",
+        "Un flujo donde el modelo llama a funciones externas y espera su resultado en cada registro",
         "Un trabajo nocturno que resume miles de documentos y deja los resultados en S3",
-        "Una clasificación masiva de reseñas antiguas cuyas respuestas no se necesitan al instante",
+        "Una clasificación masiva de reseñas antiguas de clientes cuyas respuestas no se necesitan al instante",
         "La generación en segundo plano de descripciones para un catálogo grande de productos"
       ],
       "options_en": [
-        "A pipeline where the model calls external functions for each record",
-        "A nightly job that summarizes thousands of documents and leaves results in S3",
+        "A pipeline where the model calls external functions and waits for every result",
+        "A nightly job that summarizes thousands of stored documents and leaves the results in S3",
         "Bulk classification of old reviews whose answers aren't needed right away",
         "Background generation of descriptions for a large product catalog"
       ],
@@ -825,15 +825,15 @@
       "question_en": "A company is launching a RAG-based assistant and must decide precisely which users can access the application. Which approach is typical on AWS?",
       "options_es": [
         "Configurar barreras de protección para que el modelo rechace las peticiones de usuarios no autorizados",
-        "Definir políticas, roles y permisos de IAM para la aplicación",
+        "Definir políticas, roles y permisos con AWS Identity and Access Management (IAM)",
         "Ajustar el recuperador para que clasifique peor los resultados de usuarios no autorizados",
-        "Añadir conectores que den a cada usuario una copia distinta de la base vectorial"
+        "Añadir conectores que clonen la base vectorial para cada usuario"
       ],
       "options_en": [
-        "Configure guardrails so the model refuses prompts from unauthorized users",
-        "Define IAM policies, roles, and permissions for the application",
-        "Tune the retriever so it ranks results from unauthorized users lower",
-        "Add connectors that give each user a separate copy of the vector database"
+        "Configure guardrails so the model refuses prompts from unauthorized users of the app",
+        "Define policies, roles, and permissions with AWS Identity and Access Management",
+        "Tune the retriever to rank unauthorized users' results lower",
+        "Add connectors that give each user their own copy of the vector database"
       ],
       "correct_index": 1,
       "explanation_es": "Decidir quién puede usar la aplicación es un asunto de identidad y acceso, y en AWS se resuelve normalmente definiendo políticas, roles y permisos con IAM. Según la descripción de los componentes, las barreras de protección atienden la precisión y la responsabilidad de las respuestas, el recuperador ordena el contexto y los conectores enlazan fuentes de datos, así que ninguno controla quién entra.",
@@ -850,14 +850,14 @@
       "options_es": [
         "El modelo recortó el prompt; el recuento refleja solo la parte que llegó a procesar",
         "Refleja únicamente lo leído de la caché; los tokens nuevos no se informan en ningún campo",
-        "Es un fallo de medición; ese campo debería mostrar siempre el total enviado",
-        "Cuenta solo lo no cacheado; el total suma lo leído y lo escrito en caché"
+        "Es un fallo de medición; ese campo debe mostrar el total enviado",
+        "Cuenta solo los tokens no cacheados; el total suma lo leído y lo escrito en caché"
       ],
       "options_en": [
         "The model cut the prompt short; the count reflects only the part it got to process",
-        "It reflects only what was read from the cache; new tokens are reported in no field",
-        "It is a metering bug; that field should always show the full input total sent",
-        "It counts only uncached tokens; the total adds cache reads and cache writes"
+        "It reflects only what was read from the cache; newly processed tokens are reported in no field",
+        "It is a metering bug; that field should show the full input total sent",
+        "It counts only uncached tokens; the full total adds cache reads and cache writes"
       ],
       "correct_index": 3,
       "explanation_es": "Con el caché activado, el campo de tokens de entrada incluye únicamente los tokens que no se leyeron ni se escribieron en la caché. Para conocer el total enviado hay que sumarle los tokens leídos de la caché y los escritos en ella. No hubo recorte ni error, y los tokens escritos sí aparecen en su propio campo.",

@@ -3309,4 +3309,10 @@ Rama `claude/youthful-allen-i8k7zb-auditoria-tracks`, desde `origin/master` (no 
   modelos de un proveedor concreto (Grok, OpenAI, tabla de regiones), que caducan. Práctica de
   AIF-C01: 225 → 311. Banco: 12.037 → 12.123.
 - Coste: 10,7 M de tokens de subagente, ≈ 125 k por pregunta integrada (PLAN_CONTENIDO §7).
+- El tercer §7 confirmó el lote, pero encontró una pista: la correcta era la opción más corta en el 52 % (EN) y el
+  58 % (ES) de las 86, y en el 56 % y el 73 % de las 116 reservadas del simulacro (el azar, ~25-33 %). La guarda de
+  longitud solo prohíbe «la más larga» y los escritores sobrecorrigieron. Por orden del dueño se arreglaron las dos:
+  un Workflow Sonnet (escritor, revisor, corrector) reescribió solo opciones de 26 de práctica y 53 reservadas,
+  sin tocar clave ni enunciado. Queda en 22 % / 28 % (práctica) y 28 % / 28 % (reservadas), a propósito no en 0:
+  «nunca la más corta ni la más larga» sería otra pista. Coste: 3,2 M + 4,3 M de tokens.
 

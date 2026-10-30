@@ -80,16 +80,16 @@
       "question_es": "Un equipo de atención al cliente quiere extraer insights con Amazon Comprehend de un repositorio con millones de tickets históricos y, a la vez, de cada mensaje breve que un agente escribe durante una sesión activa. ¿Qué modo de análisis conviene a cada carga?",
       "question_en": "A customer support team wants to extract insights with Amazon Comprehend from a repository of millions of historical tickets and, at the same time, from each short message an agent types during an active session. Which analysis mode suits each workload?",
       "options_es": [
-        "Análisis en tiempo real para el repositorio y trabajos asíncronos para los mensajes en vivo del agente",
-        "Trabajos asíncronos tanto para el repositorio como para los mensajes en vivo, sin ningún modo en tiempo real",
-        "Análisis en tiempo real tanto para el repositorio como para los mensajes en vivo, sin ningún modo por trabajos",
-        "Trabajos asíncronos para el repositorio y análisis en tiempo real para los mensajes"
+        "Análisis en tiempo real para el repositorio y trabajos asíncronos para los mensajes del agente",
+        "Trabajos asíncronos tanto para el repositorio como para los mensajes en vivo, sin usar el modo en tiempo real",
+        "Análisis en tiempo real tanto para el repositorio como para los mensajes en vivo, sin usar el modo por trabajos",
+        "Trabajos asíncronos para procesar el repositorio completo y análisis en tiempo real para los mensajes"
       ],
       "options_en": [
-        "Real-time analysis for the repository and asynchronous jobs for the agent's live messages",
-        "Asynchronous jobs for both the repository and the live messages, with no real-time mode at all",
-        "Real-time analysis for both the repository and the live messages, with no job-based mode at all",
-        "Asynchronous jobs for the repository and real-time analysis for the messages"
+        "Real-time analysis for the repository and asynchronous jobs for the agent's messages",
+        "Asynchronous jobs for both the repository and the live messages, without using the real-time mode",
+        "Real-time analysis for both the repository and the live messages, without using the job-based mode",
+        "Asynchronous jobs to process the whole repository and real-time analysis for the messages"
       ],
       "correct_index": 3,
       "explanation_es": "El fragmento asocia el análisis en tiempo real con cargas pequeñas y los trabajos asíncronos con conjuntos grandes de documentos. Un repositorio de millones de tickets es la carga grande, así que va a un trabajo asíncrono; los mensajes breves del agente son la carga pequeña y van a tiempo real. Invertir los modos es incorrecto, y negar que exista uno de los dos contradice el fragmento, que describe ambos.",
@@ -129,15 +129,15 @@
       "question_en": "A team needs to train models at large scale with the greatest flexibility. Which SageMaker Training approach fits best?",
       "options_es": [
         "Construir el modelo en SageMaker Canvas, que elige el algoritmo según los datos",
-        "Usar un algoritmo integrado como XGBoost con el SDK de Python de SageMaker",
+        "Usar un algoritmo integrado como XGBoost con el SDK de SageMaker",
         "Entrenar un modelo de JumpStart para una tarea concreta con el SDK de Python",
-        "Llevar su propio código con modo script o contenedores personalizados"
+        "Aportar código propio en modo script o contenedor Docker personalizado"
       ],
       "options_en": [
         "Build the model in SageMaker Canvas, which selects the algorithm from the data",
         "Use a built-in algorithm such as XGBoost through the SageMaker Python SDK",
-        "Train a task-specific JumpStart model through the SageMaker Python SDK",
-        "Bring its own code using script mode or custom containers"
+        "Train a JumpStart task-specific model via the Python SDK",
+        "Bring their own code in script mode or a custom Docker container"
       ],
       "correct_index": 3,
       "explanation_es": "La fuente asocia el entrenamiento a gran escala con máxima flexibilidad al modo script o a los contenedores personalizados, donde el equipo aporta su propio código. Las demás opciones corresponden a otros escenarios: Canvas sirve para construir modelos con poco o ningún código, y los algoritmos integrados o los modelos de JumpStart se emplean con el SDK de Python en casos distintos al de gran escala con máxima flexibilidad.",
@@ -153,14 +153,14 @@
       "question_en": "A team uses Amazon Rekognition, but its general label detection performs poorly on images from their specialized domain. They have some sample images and no machine learning specialists. What does the service offer to improve accuracy?",
       "options_es": [
         "Contratar especialistas en ML para reentrenar desde cero los modelos de aprendizaje profundo del propio servicio",
-        "Esperar a que el servicio incorpore etiquetas nuevas, porque los clientes no pueden ajustar su precisión",
-        "Entrenar adaptadores con sus propias imágenes de muestra para afinar la detección en su dominio",
+        "Esperar a que el servicio añada etiquetas nuevas, porque el cliente no puede ajustar su precisión",
+        "Entrenar adaptadores con sus propias imágenes de muestra para mejorar la detección de objetos en su dominio",
         "Enviar las imágenes por una función Lambda, que ajusta sola la precisión de las etiquetas en cada dominio"
       ],
       "options_en": [
-        "Hire ML specialists to retrain the service's own deep learning models from scratch",
-        "Wait for the service to add new labels, because customers cannot tune its accuracy",
-        "Train adapters on their own sample images to tune detection for their domain",
+        "Hire ML specialists to retrain the service's deep learning models from scratch",
+        "Wait for new labels from the service, since customers cannot tune its accuracy",
+        "Train adapters on their own sample images to improve object detection for their domain",
         "Route the images through a Lambda function, which tunes label accuracy automatically for each domain"
       ],
       "correct_index": 2,
@@ -176,14 +176,14 @@
       "question_es": "Un equipo quiere poder rastrear cada respuesta individual que devuelve su aplicación de Amazon Q Business. ¿Qué mecanismo aplica el servicio con ese fin?",
       "question_en": "A team wants to be able to trace each individual answer returned by its Amazon Q Business application. What mechanism does the service apply for that purpose?",
       "options_es": [
-        "El administrador debe etiquetar manualmente cada respuesta antes de que llegue al usuario",
-        "Cada respuesta recibe un identificador de mensaje único",
+        "El administrador etiqueta manualmente cada respuesta antes de enviarla",
+        "Cada respuesta recibe un identificador de mensaje único, asignado por el servicio",
         "El servicio reutiliza el mismo identificador para todas las respuestas de una conversación",
         "Las respuestas se identifican por el nombre del documento fuente más citado, sin otro identificador"
       ],
       "options_en": [
-        "The administrator must manually tag each answer before it reaches the user",
-        "Each answer receives a unique message identifier",
+        "The administrator manually tags each answer before it is delivered",
+        "Each answer receives a unique message identifier, assigned by the service",
         "The service reuses the same identifier for all answers within a conversation",
         "Answers are identified by the name of the most cited source document, with no other identifier"
       ],
@@ -200,15 +200,15 @@
       "question_es": "Mientras prueba un agente de Amazon Bedrock, un desarrollador quiere entender por qué eligió sus acciones en cada etapa de la orquestación. ¿Qué debe usar?",
       "question_en": "While testing an Amazon Bedrock agent, a developer wants to see why it chose its actions at each stage of orchestration. What should the developer use?",
       "options_es": [
-        "Reducir la cantidad de grupos de acción asociados al agente",
+        "Reducir la cantidad de grupos de acción y bases de conocimiento asociados al agente",
         "Editar la plantilla de prompt de posprocesamiento",
-        "Revisar las trazas del razonamiento del agente",
+        "Examinar las trazas que muestran el razonamiento del agente",
         "Crear un alias nuevo que apunte a otra versión del agente"
       ],
       "options_en": [
-        "Reduce the number of action groups tied to the agent",
+        "Reduce the number of action groups and knowledge bases tied to the agent",
         "Edit the post-processing prompt template",
-        "Review the traces of the agent's reasoning",
+        "Examine the traces that show the agent's reasoning",
         "Create a new alias that points to another agent version"
       ],
       "correct_index": 2,
@@ -274,13 +274,13 @@
       "options_es": [
         "Emplea el contenido que el equipo de IA haya etiquetado como relevante para el tema, sin considerar los permisos de cada persona.",
         "Limita las respuestas al contenido que el administrador marcó como público, sin importar quién pregunte.",
-        "Basa la respuesta únicamente en contenidos a los que quien pregunta tiene acceso autorizado.",
+        "Basa la respuesta únicamente en contenidos a los que quien pregunta tiene acceso autorizado según sus propios permisos.",
         "Aplica los permisos solo al configurar la aplicación; después, cualquier usuario autenticado recibe respuestas con todo lo indexado."
       ],
       "options_en": [
         "It uses content the AI team has tagged as relevant to the topic, without considering each person's permissions.",
-        "It limits answers to content that the admin has labeled as public, regardless of who is asking.",
-        "It grounds the answer only in content that the person asking is authorized to access.",
+        "It limits answers to content the admin labeled public, regardless of who asks.",
+        "It grounds the answer only in content that the person asking is authorized to access under their own permissions.",
         "It applies permissions only during application setup; afterward, any signed-in user gets answers drawn from everything indexed."
       ],
       "correct_index": 2,
@@ -297,15 +297,15 @@
       "question_en": "A developer works with Amazon Q Developer inside their IDE. Which set of help best describes what it can do there?",
       "options_es": [
         "Resuelve dudas sobre AWS y sugiere código mientras se escribe, pero no puede analizar el código en busca de problemas de seguridad.",
-        "Genera y actualiza código, pero deja fuera las consultas sobre cómo construir en AWS y la refactorización del código existente.",
-        "Analiza la seguridad y refactoriza código, pero no genera código nuevo ni orienta sobre cómo construir en AWS.",
-        "Responde dudas sobre AWS, genera código, revisa su seguridad y lo refactoriza."
+        "Genera y actualiza código, pero deja fuera las consultas sobre cómo construir en AWS y la refactorización del código existente en el editor.",
+        "Analiza la seguridad y refactoriza código, pero no genera código nuevo ni orienta sobre AWS.",
+        "Responde dudas sobre cómo construir en AWS, genera y actualiza código, revisa su seguridad y lo refactoriza."
       ],
       "options_en": [
         "It answers AWS questions and suggests code as you type, but cannot scan the code for security issues.",
-        "It generates and updates code, but leaves out questions about building on AWS and refactoring existing code.",
-        "It scans for security issues and refactors code, but does not generate new code or advise on building on AWS.",
-        "It answers AWS questions, writes code, checks its security, and refactors it."
+        "It generates and updates code, but leaves out questions about building on AWS and refactoring existing code in the editor.",
+        "It scans for security issues and refactors code, but does not generate new code or advise on AWS.",
+        "It answers questions about building on AWS, writes and updates code, scans it for security, and refactors it."
       ],
       "correct_index": 3,
       "explanation_es": "En el IDE, Amazon Q funciona como asistente de desarrollo amplio: resuelve dudas de AWS, escribe y modifica código, lo revisa por seguridad y ayuda a mejorarlo. Cada una de las otras opciones excluye alguna de esas capacidades que la fuente sí incluye.",
@@ -416,16 +416,16 @@
       "question_es": "Un bot de Amazon Lex V2 interpreta mal peticiones redactadas de formas que sus creadores no previeron, y solo hay unos pocos ejemplos para entrenarlo. ¿Qué capacidad conviene activar para que un modelo de lenguaje apoye el reconocimiento sin ampliar el alcance del bot?",
       "question_en": "An Amazon Lex V2 bot misreads requests worded in ways its builders did not foresee, and only a handful of training examples are available. Which capability should the team turn on so a language model supports recognition without widening the bot's scope?",
       "options_es": [
-        "Ampliar a mano los tipos de slot con cada variante posible de formulación de los usuarios",
+        "Ampliar a mano los tipos de slot con las formulaciones que se vayan detectando en las peticiones",
         "Integrar el bot con un servicio de búsqueda empresarial para que conteste desde documentos",
-        "Activar Assisted NLU, que apoya la interpretación con un LLM dentro de lo ya configurado",
-        "Delegar la conversación a un modelo generativo que decida libremente intents y slots nuevos"
+        "Activar Assisted NLU, que apoya la interpretación con un LLM dentro de los intents y slots ya configurados",
+        "Delegar la conversación a un modelo generativo que decida qué intents y slots nuevos crear sobre la marcha para cada usuario"
       ],
       "options_en": [
-        "Manually expand the slot types to cover every possible way users might phrase a request",
+        "Manually expand the slot types to cover the phrasings that turn up in requests",
         "Integrate the bot with an enterprise search service so it replies from company documents",
-        "Enable Assisted NLU, an LLM-backed aid that works within what is already configured",
-        "Hand the conversation to a generative model that freely decides on new intents and slots"
+        "Enable Assisted NLU, an LLM-backed aid that works within the intents and slots already configured",
+        "Hand the conversation to a generative model that decides on brand-new intents and slots for each user on the fly"
       ],
       "correct_index": 2,
       "explanation_es": "Assisted NLU pone un LLM a ayudar al bot a reconocer qué quiere el usuario y a rellenar slots, siempre sobre los intents y slots ya definidos, y por eso requiere menos datos de entrenamiento. Dejar que un modelo generativo decida intents y slots nuevos rompe esa limitación de alcance. Enumerar a mano las variantes de cada frase es un esfuerzo manual que no aprovecha un LLM, y un servicio de búsqueda empresarial responde desde documentos, no refuerza la comprensión de los intents del bot.",
@@ -440,15 +440,15 @@
       "question_es": "Una empresa ejecuta trabajos de análisis de Amazon Comprehend sobre documentos sensibles que ya están cifrados en Amazon S3. Quiere proteger además los resultados del trabajo y los datos del volumen de almacenamiento del equipo que procesa el análisis, con una clave que ella controle. ¿Qué debe hacer?",
       "question_en": "A company runs Amazon Comprehend analysis jobs on sensitive documents that are already encrypted in Amazon S3. It also wants to protect the job results and the data on the storage volume of the compute that runs the analysis, using a key it controls. What should it do?",
       "options_es": [
-        "Aplicar TLS al tráfico hacia el servicio, lo que cifra también los resultados guardados del trabajo",
-        "Indicar su propia clave de KMS para cifrar los resultados del trabajo y los datos del volumen",
-        "Ejecutar el análisis dentro de una VPC, que cifra los resultados y el volumen sin necesidad de claves",
+        "Aplicar TLS al tráfico que viaja hacia el servicio, lo que cifra también los resultados guardados del trabajo",
+        "Indicar una clave de KMS propia para cifrar los resultados del trabajo y los datos del volumen asociado",
+        "Ejecutar el análisis dentro de una VPC, que cifra los resultados y el volumen sin que haga falta clave",
         "Mantener el cifrado de S3 en los documentos de entrada, que ya cubre los resultados y el volumen"
       ],
       "options_en": [
-        "Apply TLS to traffic going to the service, which also encrypts the stored job results",
-        "Specify its own KMS key to encrypt the job results and the data on the volume",
-        "Run the analysis inside a VPC, which encrypts the results and the volume without any keys",
+        "Apply TLS to traffic sent to the service, which also encrypts stored job results",
+        "Specify its own KMS key to encrypt the job results and the data on the attached volume",
+        "Run the analysis inside a VPC, which encrypts the results and the volume without needing a key",
         "Keep the S3 encryption on the input documents, which already covers the results and the volume"
       ],
       "correct_index": 1,
@@ -488,13 +488,13 @@
       "question_es": "Un equipo usa modelos de OpenAI en Amazon Bedrock y necesita que las respuestas se apoyen en información actual de la web, sin incorporar un proveedor de búsqueda de terceros. ¿Qué debería hacer?",
       "question_en": "A team uses OpenAI models on Amazon Bedrock and needs responses grounded in current web information without onboarding a third-party search provider. What should the team do?",
       "options_es": [
-        "Activar la búsqueda web integrada de Bedrock, ejecutada en el servidor",
+        "Activar la herramienta de búsqueda web integrada mediante un solo parámetro de uso de herramientas",
         "Contratar un proveedor de búsqueda externo y conectarlo mediante una función Lambda personalizada del equipo",
-        "Reentrenar el modelo cada día con las páginas web nuevas que se publiquen en internet",
+        "Reentrenar el modelo cada día con las páginas web nuevas de internet",
         "Ajustar el modelo una sola vez con un conjunto estático de páginas web guardadas el año pasado"
       ],
       "options_en": [
-        "Turn on Bedrock's built-in web search tool, which runs server-side",
+        "Turn on the built-in web search tool by setting a single tool-use parameter",
         "Sign up with an external search provider and wire it in through a custom Lambda function",
         "Retrain the model every day on the new web pages published across the internet",
         "Fine-tune the model once on a static set of web pages saved last year"
@@ -512,14 +512,14 @@
       "question_es": "Una persona quiere usar gratis el asistente Amazon Q Developer dentro de su editor de código, sin tener ni crear una cuenta de AWS. ¿Qué método de inicio de sesión le corresponde?",
       "question_en": "Someone wants to use the Amazon Q Developer assistant inside their code editor for free, without having or creating an AWS account. Which sign-in method applies to them?",
       "options_es": [
-        "Un AWS Builder ID",
-        "Una identidad de IAM con los permisos de Amazon Q añadidos",
+        "Un AWS Builder ID, con la extensión de Amazon Q descargada para el IDE",
+        "Una identidad de IAM con permisos de Amazon Q",
         "Una identidad de IAM con la política AmazonQDeveloperAccess y barreras de canal",
         "Una identidad de IAM usada desde la aplicación móvil de la consola"
       ],
       "options_en": [
-        "An AWS Builder ID",
-        "An IAM identity with Amazon Q permissions added to it",
+        "An AWS Builder ID, with the Amazon Q extension downloaded for the IDE",
+        "An IAM identity with Amazon Q permissions",
         "An IAM identity with the AmazonQDeveloperAccess policy and channel guardrails",
         "An IAM identity used from the AWS Console Mobile Application"
       ],
@@ -536,14 +536,14 @@
       "question_es": "Una empresa no puede adoptar IAM Identity Center en ninguna de sus modalidades para Amazon Q Business. ¿Qué alternativa le queda y qué contrapartida implica?",
       "question_en": "A company cannot adopt IAM Identity Center in any form for Amazon Q Business. What alternative remains, and what trade-off comes with it?",
       "options_es": [
-        "Usar federación de IAM, con menos margen para escalar mediante otras aplicaciones de AWS.",
-        "Crear cuentas de usuario locales dentro del propio Amazon Q Business, conservando la integración completa con otras aplicaciones de AWS.",
+        "Usar federación de IAM con OIDC o SAML, aceptando menos margen para escalar mediante la integración con otras aplicaciones de AWS.",
+        "Crear cuentas de usuario locales dentro del propio Amazon Q Business, con integración completa con otras aplicaciones de AWS.",
         "Usar federación de IAM, que ofrece exactamente la misma capacidad de escalar entre aplicaciones que una instancia de organización de IAM Identity Center.",
         "Posponer el proyecto hasta poder habilitar una instancia de organización, porque no existe ninguna otra forma de dar acceso a los usuarios."
       ],
       "options_en": [
-        "Use IAM federation, accepting less room to scale through other AWS applications.",
-        "Create local user accounts inside Amazon Q Business itself, keeping full integration with other AWS applications.",
+        "Use IAM federation with OIDC or SAML, accepting less room to scale through integrations with other AWS applications.",
+        "Create local user accounts inside Amazon Q Business itself, with full integration with other AWS applications.",
         "Use IAM federation, which unlocks exactly the same multi-application scaling as an organization instance of IAM Identity Center.",
         "Postpone the project until an organization instance can be enabled, since no other way of giving users access exists."
       ],

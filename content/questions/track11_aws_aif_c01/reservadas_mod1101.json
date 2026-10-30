@@ -10,14 +10,14 @@
       "options_es": [
         "Reúne únicamente modelos de acceso público; los propietarios de terceros quedan fuera del servicio",
         "Ofrece modelos propietarios de proveedores externos, pero no mantiene ningún modelo de acceso público",
-        "Mantiene modelos públicos y propietarios, aunque estos últimos los desarrolla solo Amazon",
-        "Mantiene modelos públicos y añade propietarios de proveedores externos"
+        "Incluye modelos públicos y propietarios, pero los propietarios son solo de Amazon",
+        "Mantiene modelos de acceso público y añade modelos propietarios de proveedores externos"
       ],
       "options_en": [
         "It gathers only publicly available models; third-party proprietary models are kept out of the service",
-        "It offers proprietary models from outside providers but maintains no publicly available model",
-        "It maintains public and proprietary models, though the proprietary ones are developed solely by Amazon",
-        "It maintains public models and adds proprietary ones from outside providers"
+        "It offers proprietary outside-vendor models but keeps no publicly available model",
+        "It includes public and proprietary models, though the proprietary ones are developed solely by Amazon",
+        "It maintains publicly available models and also adds proprietary models from outside providers"
       ],
       "correct_index": 3,
       "explanation_es": "Según el fragmento, JumpStart se encarga de modelos fundacionales de acceso público para que los equipos los usen, adapten e integren en sus flujos de aprendizaje automático, y además incorpora modelos propietarios de proveedores externos. Por eso fallan las opciones que excluyen una de las dos categorías o que atribuyen los modelos propietarios únicamente a Amazon.",
@@ -32,16 +32,16 @@
       "question_es": "Un equipo está desarrollando un asistente de atención al cliente y quiere comparar varios modelos fundacionales de distintos proveedores, sin reescribir en cada prueba la integración de su aplicación. ¿Qué característica de Amazon Bedrock lo facilita?",
       "question_en": "A team is building a customer support assistant and wants to compare several foundation models from different providers, without rewriting the application's integration for each trial. Which Amazon Bedrock characteristic makes this easier?",
       "options_es": [
-        "Una API única, independiente del modelo, con cambios mínimos de código",
+        "Un acceso único por API, independiente del modelo, con cambios mínimos de código",
         "Un formato de petición propio por proveedor, con una integración separada por modelo",
         "Un reentrenamiento obligatorio de cada modelo con datos de la empresa antes de usarlo",
-        "Una versión fija de cada modelo, ligada a la primera aplicación que la utilice"
+        "Una versión fija de cada modelo, ligada a la primera aplicación que la use"
       ],
       "options_en": [
-        "A single API that is independent of the model, needing minimal code changes",
-        "A separate request format per provider, with its own integration for every model",
+        "A single API that is independent of the model, with minimal code changes",
+        "A separate request format per provider, with its own integration to maintain for every model",
         "A mandatory retraining of each model on company data before it can be used",
-        "A fixed version of each model, tied to the first application that uses it"
+        "A fixed version of each model, tied to the first app that uses it"
       ],
       "correct_index": 0,
       "explanation_es": "Según el fragmento, Amazon Bedrock ofrece un acceso por API único e independiente del modelo, de modo que se pueden probar distintos modelos fundacionales con cambios mínimos de código. Las demás opciones plantean integraciones separadas por proveedor, reentrenamientos obligatorios o versiones fijas: el fragmento no atribuye nada de eso a Bedrock y contradice la flexibilidad que describe.",
@@ -80,16 +80,16 @@
       "question_es": "Un equipo entrena un modelo de regresión para estimar la edad de quienes compran una vivienda. Para comprobar que aporta más valor que un enfoque trivial, ¿con qué referencia debe comparar su error?",
       "question_en": "A team trains a regression model to estimate the age of house buyers. To check that it adds more value than a trivial approach, which reference should they compare its error against?",
       "options_es": [
-        "Un modelo constante que siempre predice el promedio del objetivo",
-        "Un modelo constante que siempre predice el valor más frecuente del objetivo",
+        "Un modelo constante que siempre predice el promedio del objetivo en los datos de entrenamiento",
+        "Un modelo constante que siempre predice el valor más frecuente del objetivo en entrenamiento",
         "Un modelo constante que siempre predice cero para cualquier registro",
-        "Un modelo constante que siempre predice el menor valor visto en el entrenamiento"
+        "Un modelo constante que siempre predice el menor valor observado en el conjunto de datos de entrenamiento"
       ],
       "options_en": [
-        "A constant model that always predicts the average of the target",
-        "A constant model that always predicts the most frequent target value",
+        "A constant model that always predicts the average of the target in the training data",
+        "A constant model that always predicts the most frequent target value seen in training",
         "A constant model that always predicts zero for every record",
-        "A constant model that always predicts the smallest value seen in training"
+        "A constant model that always predicts the smallest value observed in the dataset used for training"
       ],
       "correct_index": 0,
       "explanation_es": "La comparación útil es contra un modelo ingenuo que da la misma respuesta para todos los registros: el promedio del objetivo en los datos de entrenamiento. Si el modelo real no mejora el error de esa referencia, no demuestra aportar valor. El valor más frecuente, el cero y el mínimo observado también son respuestas constantes, pero no son la referencia que describe la fuente.",
@@ -104,16 +104,16 @@
       "question_es": "Un equipo mantiene un modelo de clasificación y otro de regresión, y debe decidir cómo medir la exactitud predictiva de cada uno. ¿Qué enfoque es el adecuado?",
       "question_en": "A team maintains one classification model and one regression model and must decide how to measure each one's predictive accuracy. Which approach is appropriate?",
       "options_es": [
-        "Aplicar una misma métrica a todos los modelos para que los resultados sean comparables entre ellos",
+        "Aplicar una misma métrica a todos los modelos del equipo para que los resultados sean comparables entre ellos",
         "Escoger la métrica que dé el valor más alto al calcularse sobre los datos usados para entrenar",
-        "Ajustar la métrica a lo que predice el modelo, sea una categoría o un valor numérico",
-        "Fijar la métrica según el número de registros del conjunto de datos, sin mirar qué se predice"
+        "Elegir la métrica según la tarea de ML del modelo, ya prediga una categoría o un valor numérico",
+        "Fijar la métrica según el número de registros del conjunto, sin mirar qué se predice"
       ],
       "options_en": [
-        "Apply the same metric to every model so that results remain comparable across all of them",
+        "Apply the same metric to every model so that results remain comparable across all of the team's models",
         "Choose whichever metric gives the highest value when computed on the data used for training",
-        "Fit the metric to what the model predicts, whether a category or a numeric value",
-        "Set the metric by the number of records in the dataset, without looking at what is predicted"
+        "Pick the metric by the ML task the model addresses, whether it predicts a category or a number",
+        "Set the metric by the number of records in the dataset, ignoring what is predicted"
       ],
       "correct_index": 2,
       "explanation_es": "Hay varias métricas de exactitud predictiva y la adecuada depende de la tarea de ML, de modo que un modelo que predice categorías y otro que predice valores numéricos necesitan métricas distintas. Una métrica única para todos, elegida por su resultado sobre los datos de entrenamiento o por el tamaño del conjunto, no tiene en cuenta ese criterio.",
@@ -154,13 +154,13 @@
       "options_es": [
         "AWS Inferentia, orientado a ejecutar inferencia de aprendizaje profundo con alto rendimiento y bajo coste",
         "Amazon Nova, modelos de Amazon que reciben una instrucción de texto y generan texto o imágenes",
-        "AWS Trainium, un acelerador de AWS pensado para entrenar aprendizaje profundo",
-        "Amazon Titan, modelos fundacionales de Amazon para respaldar diversos casos de uso"
+        "AWS Trainium, un acelerador de AWS diseñado para el entrenamiento de modelos de aprendizaje profundo",
+        "Amazon Titan, modelos fundacionales de Amazon para diversos casos de uso"
       ],
       "options_en": [
-        "AWS Inferentia, designed to run deep learning inference at high performance and the lowest cost",
+        "AWS Inferentia, designed to run deep learning inference at high performance and low cost",
         "Amazon Nova, Amazon models that take a text prompt and return text or image output",
-        "AWS Trainium, an AWS accelerator built for training deep learning models",
+        "AWS Trainium, an AWS accelerator designed for the training of deep learning models",
         "Amazon Titan, foundation models from Amazon that support various use cases"
       ],
       "correct_index": 2,
@@ -177,14 +177,14 @@
       "question_en": "In Amazon SageMaker Model Registry, what is a Model Group?",
       "options_es": [
         "Una categoría superior que agrupa varias colecciones para organizarlas por equipo",
-        "Un contenedor que sigue los modelos entrenados para un mismo problema",
-        "Un endpoint que atiende varios modelos distintos detrás de una misma dirección",
-        "Un paso de pipeline que entrena un modelo nuevo por cada versión registrada"
+        "Un contenedor que registra los modelos entrenados para un problema concreto",
+        "Un endpoint que atiende varios modelos detrás de una misma dirección",
+        "Un paso de pipeline que entrena un modelo por cada versión registrada"
       ],
       "options_en": [
         "A higher-level category that bundles several Collections together by team",
-        "A container that tracks the models trained to solve one problem",
-        "An endpoint that serves several different models behind one address",
+        "A container that tracks the models trained for one specific problem",
+        "An endpoint serving several models behind one address",
         "A pipeline step that trains a new model for every registered version"
       ],
       "correct_index": 1,
@@ -200,16 +200,16 @@
       "question_es": "Una empresa quiere un asistente que atienda llamadas y chats web, y que entienda lo que pide cada cliente. ¿Qué describe mejor lo que aporta Amazon Lex en ese caso?",
       "question_en": "A company wants an assistant that handles phone calls and web chats and understands what each customer is asking for. Which statement best describes what Amazon Lex contributes here?",
       "options_es": [
-        "Se limita al chat de texto, así que la parte de voz exige contratar otro servicio distinto.",
+        "Está pensado para el chat de texto, así que la voz exige contratar otro servicio.",
         "Analiza imágenes y videos para encontrar objetos, escenas y personas, no conversaciones con usuarios.",
         "Transcribe la voz, pero deja a otras herramientas la tarea de averiguar qué quiere la persona usuaria.",
-        "Convierte voz en texto y reconoce la intención, en bots de voz y de texto."
+        "Convierte voz en texto y reconoce la intención mediante NLU, en bots de voz y de texto."
       ],
       "options_en": [
-        "It handles text chat only, so voice interfaces call for a different service.",
+        "It is built for text chat, so voice interfaces call for a different service.",
         "It analyzes images and videos to find objects, scenes, and people rather than conversations.",
         "It transcribes speech, but leaves working out what the user wants to other tools.",
-        "It converts speech to text and recognizes intent, for both voice and text bots."
+        "It converts speech to text and recognizes intent via NLU, for both voice and text bots."
       ],
       "correct_index": 3,
       "explanation_es": "Amazon Lex sirve para crear interfaces conversacionales tanto de voz como de texto. Une el reconocimiento automático del habla, que pasa la voz a texto, con la comprensión del lenguaje natural, que identifica la intención. Por eso cubre llamadas y chats, no se centra en imágenes y no deja la intención en manos de otras herramientas.",
@@ -392,16 +392,16 @@
       "question_es": "Una aplicación de chat creada sobre Amazon Bedrock debe responder preguntas que dependen de datos en vivo guardados en un sistema de la empresa, como el nivel actual de existencias. ¿Qué capacidad de Bedrock permite al modelo llegar a esos datos para elaborar su respuesta?",
       "question_en": "A chat application built on Amazon Bedrock must answer questions that depend on live data held in a company system, such as current stock levels. Which Bedrock capability lets the model reach that data to build its answer?",
       "options_es": [
-        "Uso de herramientas (function calling), para consultar el sistema de la empresa",
-        "Prompt management, para guardar un prompt reutilizable con variables y aplicarlo en distintos flujos de trabajo",
+        "Uso de herramientas (function calling), para llamar a una herramienta que consulta la fuente y devuelve el valor",
+        "Prompt management, para guardar un prompt reutilizable con variables y aplicarlo en distintos flujos de trabajo de IA",
         "La Converse API, para mantener una conversación de varios turnos con un tono y un rol definidos",
-        "Las contextual grounding checks, para filtrar respuestas alucinadas en cargas de trabajo con RAG"
+        "Las contextual grounding checks, para detectar respuestas alucinadas en flujos con RAG"
       ],
       "options_en": [
-        "Tool use (function calling), so the model can query the company system",
-        "Prompt management, to store a reusable prompt with variables for different workflows",
+        "Tool use (function calling), to call a tool that looks up the source and returns the value",
+        "Prompt management, to store a reusable prompt with variables and apply it across different workflows",
         "The Converse API, to keep a multi-turn conversation going with a defined tone and role",
-        "Contextual grounding checks, to filter out hallucinated answers in RAG workloads"
+        "Contextual grounding checks, to flag hallucinated answers in RAG workloads"
       ],
       "correct_index": 0,
       "explanation_es": "El uso de herramientas (function calling) permite que el modelo se apoye en una herramienta externa para elaborar su respuesta; con datos en vivo, esa herramienta consulta el sistema y devuelve el dato. Prompt management solo guarda prompts reutilizables, la Converse API se ocupa de la conversación y las comprobaciones de fundamentación detectan alucinaciones, pero ninguna da acceso al sistema de datos.",
@@ -440,15 +440,15 @@
       "question_es": "Una empresa revisa la oferta de IA de AWS. ¿Cómo se describe correctamente Amazon Nova?",
       "question_en": "A company is reviewing the AWS AI portfolio. Which statement correctly describes Amazon Nova?",
       "options_es": [
-        "Un servicio administrado para construir, entrenar y desplegar modelos de ML propios",
-        "Un entorno unificado para orquestar y supervisar flujos de trabajo de datos e IA",
-        "Una familia de modelos fundacionales que se ofrece mediante Amazon Bedrock",
+        "Un servicio administrado para construir, entrenar y desplegar modelos de ML propios a escala",
+        "Un entorno unificado para orquestar flujos de trabajo de datos e IA",
+        "Una nueva generación de modelos fundacionales que se ofrece mediante Amazon Bedrock",
         "Un catálogo de plantillas y cuadernos de ejemplo para escenarios de ML habituales"
       ],
       "options_en": [
-        "A managed service for building, training and deploying your own ML models",
-        "A unified environment for orchestrating and monitoring data and AI workflows",
-        "A family of foundation models that you access through Amazon Bedrock",
+        "A managed service for building, training and deploying your own ML models at scale",
+        "A unified environment for orchestrating data and AI workflows",
+        "A new generation of foundation models that you access through Amazon Bedrock",
         "A catalog of templates and sample notebooks for typical ML scenarios"
       ],
       "correct_index": 2,
@@ -489,14 +489,14 @@
       "question_en": "A team wants to assign multiple category labels to product images and has few labeled examples available. Which statement about the Amazon SageMaker AI built-in image classification algorithm justifies choosing it for this scenario?",
       "options_es": [
         "Detecta objetos en la imagen, delimita su posición con cuadros delimitadores y clasifica cada instancia encontrada por separado.",
-        "Es un algoritmo no supervisado que agrupa imágenes similares sin requerir ningún ejemplo etiquetado de entrenamiento.",
-        "Es supervisado, usa una red convolucional y admite varias etiquetas por imagen y transferencia de aprendizaje.",
+        "Es un algoritmo no supervisado que agrupa imágenes similares sin requerir ejemplos etiquetados de entrenamiento.",
+        "Es supervisado, usa una red convolucional, puede dar más de una categoría por imagen y admite transferencia de aprendizaje.",
         "Clasifica cada píxel individualmente para ofrecer una segmentación detallada a nivel de píxel en lugar de etiquetar la imagen entera."
       ],
       "options_en": [
         "It detects objects in an image and uses bounding boxes to indicate the position and class of each instance found, rather than assigning global labels.",
-        "It is an unsupervised algorithm that groups similar images together without requiring any labeled training examples at all.",
-        "It is supervised, uses a convolutional network, supports multiple labels per image, and allows transfer learning when few training images exist.",
+        "It is an unsupervised algorithm that groups similar images together without requiring labeled training examples.",
+        "It is supervised, is built on a convolutional network, can return more than one class for a single image, and supports transfer learning.",
         "It classifies each pixel of the image individually into a category, providing detailed pixel-level segmentation instead of labeling the whole image."
       ],
       "correct_index": 2,
@@ -537,15 +537,15 @@
       "question_en": "Which statement best describes generative AI and where it sits among AI approaches?",
       "options_es": [
         "Es un tipo de IA de clasificación cuyo propósito es reconocer patrones para etiquetar cosas que ya existen.",
-        "Es un tipo de IA de aprendizaje profundo que crea contenido nuevo con modelos preentrenados enormes.",
-        "Es un tipo de IA predictiva que pronostica tendencias futuras a partir de patrones estadísticos de datos históricos.",
-        "Es un tipo de IA basada en reglas que busca respuestas almacenadas, así que no produce nada que no se haya guardado antes."
+        "Es un tipo de IA de aprendizaje profundo que crea contenido nuevo, como imágenes, con modelos preentrenados enormes.",
+        "Es un tipo de IA predictiva que pronostica tendencias futuras a partir de patrones estadísticos extraídos de los datos históricos.",
+        "Es un tipo de IA basada en reglas que busca respuestas almacenadas y las devuelve tal cual, sin generar contenido propio."
       ],
       "options_en": [
         "It is a kind of classification AI whose purpose is to recognize patterns in order to label things that already exist.",
-        "It is a kind of deep learning AI that creates new content, such as text or images, using large pretrained models.",
-        "It is a kind of predictive AI that forecasts future trends from statistical patterns found in historical data.",
-        "It is a kind of rule-based AI that looks up stored answers, so it cannot produce anything that was not already saved."
+        "It is a kind of deep learning AI that creates new content, such as images, with large pretrained models.",
+        "It is a kind of predictive AI that forecasts future trends from statistical patterns in past data.",
+        "It is a kind of rule-based AI that looks up stored answers and returns them as they are, without generating any content of its own."
       ],
       "correct_index": 1,
       "explanation_es": "La fuente sitúa la IA generativa dentro del aprendizaje profundo y señala que puede producir material nuevo, como conversaciones, imágenes o música, apoyándose en modelos fundacionales entrenados de antemano con enormes volúmenes de datos. La IA de clasificación identifica algo y la predictiva anticipa tendencias, así que son categorías distintas. Un sistema que solo recupera respuestas guardadas contradice que pueda crear contenido nuevo.",

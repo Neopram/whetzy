@@ -10,14 +10,14 @@
       "options_es": [
         "Es la etiqueta observada, es decir, el resultado que el modelo aprende a predecir en el entrenamiento",
         "Es la etiqueta predicha, es decir, el resultado que el modelo asigna a cada muestra",
-        "Es la columna categórica que forma subgrupos solo para calcular una métrica concreta",
-        "Es la columna con los atributos respecto a los cuales se mide el sesgo"
+        "Es la columna categórica que forma subgrupos para calcular la disparidad demográfica condicional",
+        "Es la faceta, es decir, la columna con los atributos respecto a los cuales se mide el sesgo"
       ],
       "options_en": [
         "It is the observed label, meaning the outcome the model is trained to learn to predict",
         "It is the predicted label, meaning the outcome the model assigns to each sample",
-        "It is the categorical column that forms subgroups only for one specific metric",
-        "It is the column holding the attributes against which bias is measured"
+        "It is the categorical column that forms subgroups to calculate conditional demographic disparity",
+        "It is the facet, meaning the column holding the attributes against which bias is measured"
       ],
       "correct_index": 3,
       "explanation_es": "La columna de edad es la faceta: la característica que contiene los atributos respecto a los cuales se mide el sesgo, y sus valores son los que el sesgo podría favorecer o perjudicar. La etiqueta observada y la predicha son resultados, no el atributo analizado, y la variable de grupo es una columna distinta que solo se usa para una métrica concreta.",
@@ -33,14 +33,14 @@
       "question_en": "After creating a model card in Amazon SageMaker Model Cards, an analyst corrects the evaluation observations without touching the approval status. What happens to the card?",
       "options_es": [
         "La tarjeta existente se sobrescribe y se pierde el contenido anterior sin dejar rastro del cambio",
-        "Se crea una versión nueva de la tarjeta que deja un registro inmutable de los cambios",
-        "El cambio se rechaza hasta que la tarjeta se exporte a PDF y se vuelva a crear desde cero",
+        "Se crea una versión nueva de la tarjeta que conserva un registro inmutable de los cambios",
+        "El cambio se rechaza hasta que la tarjeta se exporte a PDF y se rehaga desde cero",
         "Solo se crea una versión nueva cuando el cambio afecta al estado de aprobación de la tarjeta"
       ],
       "options_en": [
-        "The existing card is overwritten and the earlier content is lost with no trace of the change",
-        "A new version of the card is created, leaving an immutable record of the changes",
-        "The change is rejected until the card is exported to PDF and recreated from scratch",
+        "The existing card is overwritten and the earlier content is lost without leaving any trace of the change",
+        "A new version of the card is created, leaving an immutable record of the model's changes",
+        "The change is rejected until the card is exported to PDF and rebuilt",
         "A new version is created only when the change affects the approval status of the card"
       ],
       "correct_index": 1,
@@ -56,14 +56,14 @@
       "question_es": "Una aplicación de atención al cliente basada en IA generativa debe impedir que se mencionen nombres de empresas competidoras en las conversaciones. ¿Qué salvaguarda de Amazon Bedrock Guardrails permite definir esos términos concretos para bloquearlos?",
       "question_en": "A generative AI customer-support application must stop conversations from mentioning rival companies by name. Which Amazon Bedrock Guardrails safeguard lets you define those specific terms so they are blocked?",
       "options_es": [
-        "Filtros de palabras con términos o frases personalizados",
+        "Filtros de palabras que vetan palabras o frases propias, con coincidencia de palabra completa",
         "Comprobaciones de fundamentación contextual sobre las fuentes recuperadas y la pregunta del usuario",
         "Comprobaciones de razonamiento automatizado que validan las respuestas con reglas lógicas",
         "Filtros de información confidencial que enmascaran datos personales en las respuestas"
       ],
       "options_en": [
-        "Word filters configured with custom words or phrases",
-        "Contextual grounding checks applied to retrieved sources and the user's question",
+        "Word filters that prohibit custom words or phrases with whole-word matching",
+        "Contextual grounding checks applied to the retrieved sources and the user's question",
         "Automated Reasoning checks that validate answers against logical rules",
         "Sensitive information filters that mask personally identifiable data in responses"
       ],
@@ -83,13 +83,13 @@
         "El valor atípico más extremo del conjunto de datos, elegido para maximizar el contraste con el ejemplo explicado",
         "La etiqueta que el modelo predijo para el ejemplo que se está explicando, usada como referencia",
         "El ejemplo de entrenamiento con menor error, elegido para representar el comportamiento ideal del modelo",
-        "Un ejemplo de referencia neutro o típico con el que se compara la predicción explicada"
+        "Un ejemplo de referencia neutro o promedio del conjunto, con el que se contrasta la predicción explicada"
       ],
       "options_en": [
         "The most extreme outlier in the dataset, chosen to maximize contrast with the explained example",
-        "The label the model predicted for the example currently being explained, used as a reference",
+        "The label the model predicted for the example being explained, used as a reference",
         "The training example with the lowest error, chosen to represent ideal model behavior",
-        "A neutral or typical reference example that the explained prediction is compared against"
+        "A neutral or average example from the dataset, used to contrast the explained prediction"
       ],
       "correct_index": 3,
       "explanation_es": "X es el ejemplo que se explica e Y la línea base, que normalmente se elige como un ejemplo poco informativo o promedio del conjunto de datos, de modo que la explicación contrasta X con esa referencia. Un atípico extremo, la propia predicción del ejemplo o el mejor caso de entrenamiento no cumplen ese papel de referencia neutra.",
@@ -104,16 +104,16 @@
       "question_es": "Un equipo de gobernanza quiere reunir en un solo lugar el uso previsto, la calificación de riesgo, los detalles de entrenamiento y los resultados de evaluación de cada modelo de ML, para facilitar las auditorías. ¿Qué capacidad de AWS encaja mejor?",
       "question_en": "A governance team wants one place to record each ML model's intended use, risk rating, training details, and evaluation results so that audits are easier. Which AWS capability fits best?",
       "options_es": [
-        "Amazon SageMaker Model Cards, para documentar cada modelo",
+        "Amazon SageMaker Model Cards, para documentar los detalles clave de cada modelo a lo largo de su ciclo de vida",
         "Amazon Bedrock Guardrails, para registrar los detalles de cada modelo en sus filtros",
         "Los gráficos de dependencia parcial de SageMaker Clarify, para catalogar el uso previsto de cada modelo",
-        "Las métricas de sesgo previas al entrenamiento de SageMaker Clarify, para guardar el riesgo de cada modelo"
+        "Las métricas de sesgo previas al entrenamiento de SageMaker Clarify, para guardar en un registro el riesgo de cada modelo"
       ],
       "options_en": [
-        "Amazon SageMaker Model Cards, to document each model",
+        "Amazon SageMaker Model Cards, to document key details of each model across its lifecycle",
         "Amazon Bedrock Guardrails, to record each model's details in its filters",
-        "SageMaker Clarify partial dependence plots, to catalog each model's intended use",
-        "SageMaker Clarify pre-training bias metrics, to store each model's risk level"
+        "SageMaker Clarify partial dependence plots, to catalog the intended use of each model",
+        "SageMaker Clarify pre-training bias metrics, to store the risk level of each model in a registry"
       ],
       "correct_index": 0,
       "explanation_es": "SageMaker Model Cards sirve para catalogar en un único sitio el uso previsto, el riesgo, los datos de entrenamiento y las evaluaciones de un modelo, y así apoyar la gobernanza y las auditorías. Guardrails filtra contenido y protege información sensible en entradas y respuestas, no documenta modelos. Los gráficos de dependencia parcial y las métricas de sesgo de Clarify explican o miden el comportamiento, pero no son un registro de gobernanza.",
@@ -128,15 +128,15 @@
       "question_es": "Un equipo cree que la revisión de sesgo es un control que se hace una sola vez antes de entrenar. Según el enfoque de SageMaker Clarify, ¿en qué momentos del ciclo de vida del ML se puede evaluar el sesgo?",
       "question_en": "A team believes that checking for bias is a one-time gate performed before training. According to the SageMaker Clarify approach, at which points of the ML lifecycle can bias be assessed?",
       "options_es": [
-        "Solo una vez, sobre los datos sin procesar, porque tras el entrenamiento ya no se pueden calcular métricas",
-        "Solo tras el despliegue, porque antes del entrenamiento los datos no pueden contener ningún sesgo",
-        "Solo durante el entrenamiento, mientras el optimizador sigue actualizando los pesos del modelo",
+        "Una vez, sobre los datos sin procesar, porque tras el entrenamiento ya no se pueden calcular métricas",
+        "Tras el despliegue, porque los datos previos al entrenamiento ya están libres de sesgo",
+        "Solo durante el entrenamiento, mientras el optimizador actualiza los pesos",
         "Antes y después de entrenar, y con vigilancia frente a líneas base tras el despliegue"
       ],
       "options_en": [
-        "Only once, on the raw data, because metrics can no longer be computed after training",
-        "Only after deployment, because the data cannot contain any bias before training takes place",
-        "Only during training, while the optimizer is still updating the model's weights",
+        "Once, on the raw data, because metrics can no longer be computed after training",
+        "After deployment, because the data is already free of bias before training takes place",
+        "Only during training, while the optimizer updates the weights",
         "Pre-training, post-training, and ongoing comparison with baselines once deployed"
       ],
       "correct_index": 3,
@@ -178,13 +178,13 @@
       "options_es": [
         "La métrica devuelve números que señalan un posible sesgo; el informe reúne métricas de un conjunto de datos, o de datos más modelo",
         "La métrica es la etiqueta que el modelo predice para cada muestra de los datos; el informe es el conjunto completo de muestras de entrenamiento",
-        "La métrica es la columna respecto a la cual se mide el sesgo; el informe es la lista de todos los valores que toma esa columna en el conjunto",
+        "La métrica es la columna respecto a la cual se mide el sesgo; el informe es la lista de valores que toma esa columna",
         "La métrica marca cada muestra como resultado positivo o negativo para su grupo; el informe es la probabilidad que predice el modelo por muestra"
       ],
       "options_en": [
         "A metric returns numbers signaling potential bias; a report gathers metrics for a dataset, or for a dataset plus a model",
         "A metric is the label the model predicts for each sample in the data; a report is the full set of samples used to train the model",
-        "A metric is the column against which bias is measured; a report is the list of all the values that column takes in the dataset",
+        "A metric is the column against which bias is measured; a report is the list of values that column takes",
         "A metric marks each sample as a positive or negative result for its group; a report is the probability the model predicts per sample"
       ],
       "correct_index": 0,
@@ -272,16 +272,16 @@
       "question_es": "Una analista quiere ver cómo influye una característica de entrada en el resultado que predice un modelo de ML. ¿Qué salida de SageMaker Clarify le sirve para ese propósito?",
       "question_en": "An analyst wants to see how an input feature influences the outcome that an ML model predicts. Which SageMaker Clarify output serves that purpose?",
       "options_es": [
-        "Informes de sesgo que cuantifican el desequilibrio entre grupos en los datos de entrenamiento",
+        "Informes de sesgo que cuantifican el desequilibrio entre grupos demográficos en los datos de entrenamiento",
         "Tarjetas de modelo que documentan los usos previstos y la clasificación de riesgo del modelo",
-        "Gráficas de dependencia parcial del efecto marginal de cada característica",
-        "Barreras de protección que filtran el contenido indeseado en las respuestas generativas"
+        "Gráficas de dependencia parcial que muestran el efecto marginal de cada variable sobre la salida",
+        "Barreras de protección que filtran contenido indeseado en las respuestas"
       ],
       "options_en": [
-        "Bias reports that quantify the imbalance between groups in the model's training data",
+        "Bias reports that quantify the imbalance between demographic groups in the model's training data",
         "Model cards that document the intended uses and the risk rating of that model",
-        "Partial dependence plots of each feature's marginal effect on predictions",
-        "Guardrails that filter undesirable content in generative model responses"
+        "Partial dependence plots showing the marginal effect of each variable on the output",
+        "Guardrails that filter undesirable content in responses"
       ],
       "correct_index": 2,
       "explanation_es": "Clarify genera gráficas de dependencia parcial, que reflejan el efecto marginal de las características sobre el resultado predicho, justo lo que busca la analista. Los informes de sesgo, las tarjetas de modelo y las barreras de protección cumplen otras funciones: medir desequilibrios, documentar el modelo y filtrar contenido, respectivamente.",
@@ -296,15 +296,15 @@
       "question_es": "Una tienda en línea usa un modelo de visión por computadora que clasifica fotos de productos y quiere entender cómo llega a cada clasificación. ¿Qué herramienta de AWS le da esa visibilidad?",
       "question_en": "An online store uses a computer vision model that classifies product photos and wants to understand how it reaches each classification. Which AWS tool gives it that visibility?",
       "options_es": [
-        "Los filtros de contenido de Amazon Bedrock Guardrails, para revisar las imágenes de entrada",
-        "SageMaker Clarify, para obtener explicaciones de cómo clasifica el modelo",
-        "Las tarjetas de modelo de SageMaker, para asignar la calificación de riesgo del clasificador",
+        "Los filtros de contenido de Amazon Bedrock Guardrails, para revisar las imágenes de productos entrantes en busca de contenido dañino",
+        "SageMaker Clarify, para explicar con atribuciones de características cómo clasifica el modelo cada imagen",
+        "Las tarjetas de modelo de SageMaker, para asignar la calificación de riesgo del clasificador de fotos",
         "Las métricas de sesgo previas al entrenamiento de Clarify, para medir las salidas del modelo"
       ],
       "options_en": [
-        "Amazon Bedrock Guardrails content filters, to screen the incoming images",
-        "SageMaker Clarify, to explain how the model classifies each image",
-        "SageMaker model cards, to assign a risk rating to the classifier",
+        "Amazon Bedrock Guardrails content filters, to screen the incoming product images for harmful content",
+        "SageMaker Clarify, to explain how the model classifies each image using feature attributions",
+        "SageMaker model cards, to assign a risk rating to the photo classifier",
         "Clarify pre-training bias metrics, to measure the model's outputs"
       ],
       "correct_index": 1,
@@ -320,15 +320,15 @@
       "question_es": "Un equipo ya tiene informes de evaluación en formato JSON generados por SageMaker Clarify y quiere incluirlos en una tarjeta de modelo. ¿Qué enfoque describe la documentación?",
       "question_en": "A team already has JSON evaluation reports produced by SageMaker Clarify and wants to include them in a model card. Which approach does the documentation describe?",
       "options_es": [
-        "Convertir los informes a PDF y adjuntarlos, porque la tarjeta solo admite documentos como evaluación",
-        "Subirlos a S3 e indicar su URI en la tarjeta para que las métricas se extraigan solas",
-        "Pegar las cifras como texto libre, ya que la evaluación no puede ser datos estructurados",
+        "Convertir los informes a PDF y adjuntarlos, porque la tarjeta exige documentos en ese formato para la evaluación",
+        "Subirlos a Amazon S3 e indicar su URI en la tarjeta para que las métricas se analicen automáticamente",
+        "Pegar las cifras como texto libre, porque la evaluación no admite datos estructurados",
         "Repetir la evaluación dentro del editor de la tarjeta, que descarta cualquier informe generado fuera"
       ],
       "options_en": [
-        "Convert the reports to PDF and attach them, because the card accepts only documents as evaluation",
-        "Store the reports in S3 and point the card to their URI so metrics are parsed automatically",
-        "Paste the numbers as free-form prose, since evaluation details cannot be structured data",
+        "Convert the reports to PDF and attach them, because the card requires PDF documents as evaluation input",
+        "Upload the reports to Amazon S3 and give the card their URI so metrics are parsed automatically",
+        "Paste the numbers as free-form prose, since evaluation does not allow structured data",
         "Re-run the evaluation inside the card editor, which discards any report generated elsewhere"
       ],
       "correct_index": 1,
@@ -345,15 +345,15 @@
       "question_en": "A team documents two models in SageMaker Model Cards: one that approves loan applications and one that sorts emails by category. Which statement about the risk rating field is consistent with the documentation?",
       "options_es": [
         "El modelo de préstamos puede recibir un nivel de riesgo mayor, porque el riesgo varía según el caso de uso",
-        "Ambos modelos reciben el mismo nivel de riesgo, porque el valor depende solo del formato de la tarjeta del modelo",
-        "El nivel se deriva automáticamente de las métricas de precisión, así que nadie lo asigna a mano en la tarjeta",
-        "Cada modelo tiene un nivel de riesgo fijado por su tipo de algoritmo, sin importar el caso de uso al que sirva"
+        "Ambos modelos pueden recibir el mismo nivel de riesgo, porque este depende del formato de la tarjeta",
+        "El nivel puede derivarse automáticamente de las métricas de precisión, así que nadie lo asigna a mano en la tarjeta",
+        "Cada modelo puede tener un nivel de riesgo fijado por su tipo de algoritmo, sin importar el caso de uso concreto al que sirva"
       ],
       "options_en": [
-        "The loan model can be rated higher risk, since risk varies with the use case a model serves",
-        "Both models receive the same risk rating, because the value depends only on the format of the model card",
-        "The rating is derived automatically from the model's accuracy metrics, so no one has to set it by hand on the card",
-        "Each model has a risk rating fixed by its algorithm type, regardless of the use case it serves"
+        "The loan model can be rated as higher risk, since risk varies with the use case that each model serves",
+        "Both models can receive the same risk rating, because the value depends on the format of the model card",
+        "The rating can be derived automatically from the model's accuracy metrics, so no one sets it by hand on the card",
+        "Each model can have a risk rating set by its algorithm type, whatever use case it serves"
       ],
       "correct_index": 0,
       "explanation_es": "La tarjeta ofrece un campo para clasificar el riesgo porque los modelos se crean para casos de uso con niveles de riesgo distintos, y aprobar préstamos puede implicar más riesgo que clasificar correos. Por eso no encajan un mismo valor para todos, un nivel fijado por el algoritmo ni uno calculado sin intervención, ya que el campo lo categoriza el equipo según el caso de uso.",
