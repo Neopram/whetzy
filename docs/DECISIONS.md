@@ -2176,7 +2176,24 @@ lo confirmó aquí el 2026-10-28: «Sí, ahora» y un precio de 3.000 créditos.
 | 1 | **El nombre legal del dueño sale solo en el bloque «Responsable y vendedor»** de Privacidad, Términos y Reembolso: «Federico Galindez Tarricone, persona física». El resto de los textos sigue diciendo «el equipo de Whetzy». Enmienda la decisión del 2026-10-28 (textos sin titular) solo en ese bloque. | El RGPD, art. 13.1.a, pide «la identidad y los datos de contacto del responsable», y `/privacy` no nombraba a nadie (búsqueda de «responsable» y «controller» en `frontend/src/i18n`, 2026-10-29). Paddle revisa que el vendedor de los Términos coincida con el de la cuenta (página de socios de Paddle y un rechazo publicado; no está en su página pública de verificación, que confirma que particulares y autónomos no pasan verificación de empresa). Una sola constante: `frontend/src/lib/legalOperator.ts`. Cuando haya empresa (ADR-61 §22), cambia ahí. Sin dirección postal todavía (CAN-SPAM, ADR-58: el correo comercial sigue apagado). |
 | 2 | **En noviembre se venden las dos cosas**: Pro (14,99 $/mes, ADR-41), con el cupo de Free encendido al abrir el cobro (`FREE_DAILY_QUOTA_ENABLED`, 30 preguntas nuevas y 5 lecciones al día), y la certificación (39,99 $ o 3.000 créditos, ADR-49/83) cuando su banco reservado esté completo (#3). | Los simulacros y los repasos quedan fuera del cupo (`content_quota.py`). Nada se cobra hasta que Paddle tenga el checkout activo (H.29). |
 | 3 | **La certificación espera a las 821 reservadas**; ADR-54 no cambia. Las añade el dueño de inmediato. | `catalog_coverage.py` (2026-10-29): CLF-C02 96/130 reservadas y 348/300 de práctica; AIF-C01 116/130 y 225/300. El examen certificador se abre con `MOCK_EXAM_RESERVED_POOL_ENABLED` (global, `certification.py:78`). |
-| 4 | **El contenido nuevo hecho por las sesiones va el último**: la espera sigue (ADR-62 propuesto). | — |
+| 4 | **El contenido nuevo hecho por las sesiones va el último**: la espera sigue (ADR-62 propuesto). **Enmendada el mismo día por ADR-85.** | — |
+
+---
+
+## ADR-85 — Vuelve el contenido nuevo, por lotes y empezando por la práctica de certificación (DUEÑO, 2026-10-29)
+
+**Origen.** El dueño, en el chat del 2026-10-29: «toma el control total. procede con contenido».
+Sus respuestas a la pregunta de la sesión, ese mismo día: primero la práctica de certificación,
+y por Workflow «por lotes», con la sesión parando antes de cada lote nuevo para dar el coste real.
+
+| # | Decisión | Dónde |
+|---|---|---|
+| 1 | **Termina la pausa de ADR-62** (contenido nuevo en espera por consumo de tokens, firmada el 10-22). Se vuelve a escribir contenido con el método de ADR-59: escribe Sonnet desde un fragmento de la fuente, revisa Sonnet en adversario y corrige Sonnet | `PLAN_CONTENIDO.md` |
+| 2 | **Enmienda ADR-84 #4** («el contenido que producen las sesiones va el último»): ahora va en paralelo a los PR de producto | — |
+| 3 | **Orden:** primero las 113 preguntas de práctica que faltaban en las certificaciones (AIF-C01 +75, PCEP +33, AZ-900 +5). Después, los tracks a 32 × 10. Las 821 reservadas siguen siendo del dueño (ADR-84 #3) | `catalog_coverage.py` |
+| 4 | **Un lote = un track = un PR.** La sesión para e informa antes de cada lote nuevo: aceptadas, descartadas, defectos por etiqueta, tokens reales y coste por pregunta. El lote siguiente espera al «sí» del dueño | `PLAN_CONTENIDO.md` §7 |
+
+---
 
 ## ADR-86 — Serie 53: Whetzy idéntico a las maquetas neón; la ejecuta `dreamy-faraday` (DUEÑO, 2026-10-30; sustituye ADR-82 #3 y #4 en lo visual)
 

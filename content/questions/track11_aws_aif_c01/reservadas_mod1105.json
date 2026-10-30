@@ -32,15 +32,15 @@
       "question_es": "Un equipo de seguridad quiere comprobar si un texto infringe las salvaguardas configuradas en una guardrail, sin llamar a ningún modelo fundacional. ¿Qué opción permite hacerlo?",
       "question_en": "A security team wants to check whether a piece of text violates the safeguards configured in a guardrail, without calling any foundation model. Which option works?",
       "options_es": [
-        "Enviar primero el texto a un modelo fundacional, porque las guardrails solo evalúan las respuestas que un modelo ha generado",
+        "Enviar primero el texto a un modelo, porque las guardrails solo evalúan respuestas ya generadas",
         "Publicar una versión nueva de la guardrail por cada texto, porque son las versiones las que activan la evaluación del contenido",
-        "Invocar la API ApplyGuardrail, que evalúa el texto con la guardrail sin necesidad de ningún modelo",
+        "Invocar la API ApplyGuardrail, que evalúa el texto con la guardrail sin pasar por la inferencia de un modelo",
         "Usar únicamente la ventana de pruebas de la consola, ya que las guardrails no pueden invocarse desde el código de una aplicación"
       ],
       "options_en": [
-        "Send the text through a foundation model first, because guardrails only evaluate completions that a model has generated",
-        "Publish a new guardrail version for every text, because versions are what trigger the evaluation of content",
-        "Call the ApplyGuardrail API, which checks the text against the guardrail with no foundation model involved",
+        "Send the text through a model first, because guardrails only check completions",
+        "Publish a new guardrail version for every text, because new versions are what trigger the evaluation of the content",
+        "Call the ApplyGuardrail API, which checks the text against the guardrail with no model inference involved",
         "Use only the console test window, since guardrails cannot be invoked from application code at all"
       ],
       "correct_index": 2,
@@ -200,15 +200,15 @@
       "question_es": "Una empleada ya inició sesión en AWS, pero recibe un error de acceso denegado al intentar usar un recurso de Amazon Bedrock. En términos de IAM, ¿qué ocurrió?",
       "question_en": "An employee is already signed in to AWS, but she gets an access denied error when she tries to use an Amazon Bedrock resource. In IAM terms, what happened?",
       "options_es": [
-        "La autenticación falló y la autorización tuvo éxito, porque iniciar sesión es el paso que concede los permisos",
+        "La autenticación falló y la autorización tuvo éxito, porque iniciar sesión concede los permisos",
         "Fallaron la autenticación y la autorización, porque una solicitud denegada implica que la identidad nunca se verificó",
-        "La autorización tuvo éxito y la autenticación falló, porque los permisos se evalúan antes de que alguien inicie sesión",
+        "La autorización tuvo éxito y la autenticación falló, porque los permisos se evalúan antes de que alguien inicie sesión en AWS",
         "La autenticación tuvo éxito y la autorización falló, porque la identidad carece de permisos para ese recurso"
       ],
       "options_en": [
-        "Authentication failed and authorization succeeded, because signing in is the step that grants permissions",
+        "Authentication failed and authorization succeeded, because signing in grants permissions",
         "Both authentication and authorization failed, because a denied request means the identity was never verified",
-        "Authorization succeeded and authentication failed, because permissions are evaluated before anyone signs in",
+        "Authorization succeeded and authentication failed, because permissions are evaluated before anyone signs in to AWS",
         "Authentication succeeded and authorization failed, because the identity lacks permissions for that resource"
       ],
       "correct_index": 3,
@@ -225,14 +225,14 @@
       "question_en": "Creating an AWS account gives you a sign-in identity with complete access to every service and resource, the root user. What practice does the documentation recommend for it?",
       "options_es": [
         "Usarlo a diario porque tiene los permisos más amplios",
-        "Limitarlo a las tareas que exigen sus credenciales",
-        "Compartir sus credenciales con los administradores que necesiten más privilegios",
+        "Evitarlo en el día a día y reservarlo a tareas que exigen sus credenciales",
+        "Compartir sus credenciales con todo el equipo para que lo usen en las tareas del día a día",
         "Usarlo solo para las cargas de trabajo de IA generativa"
       ],
       "options_en": [
         "Use it daily because it has the broadest permissions",
-        "Limit it to tasks that need its credentials",
-        "Share its credentials with administrators who need more privileges",
+        "Keep it for tasks that need its credentials, not for everyday work",
+        "Share its credentials with the whole team so everyone can use it for everyday tasks",
         "Use it only for generative AI workloads"
       ],
       "correct_index": 1,
@@ -248,16 +248,16 @@
       "question_es": "Un equipo asegura el acceso a los recursos de una aplicación que usa Amazon Bedrock y quiere distinguir entre políticas basadas en identidad y políticas basadas en recursos. ¿Qué describe correctamente una política basada en recursos?",
       "question_en": "A team is securing access to the resources behind an application that uses Amazon Bedrock and wants to tell identity-based policies apart from resource-based ones. Which statement correctly describes a resource-based policy?",
       "options_es": [
-        "Se asocia a un usuario, grupo o rol para definir qué acciones puede realizar esa identidad",
+        "Se asocia a un usuario, grupo o rol para fijar las acciones de esa identidad",
         "Es una política administrada independiente que se reutiliza en varias identidades a la vez",
-        "Se define en AWS Organizations para fijar el máximo de permisos de una unidad organizativa",
-        "Se asocia al propio recurso, como ocurre con una política de bucket de S3"
+        "Se define en AWS Organizations para fijar el máximo de permisos de una unidad organizativa entera",
+        "Es un documento JSON que se adjunta al propio recurso, como una política de bucket de S3"
       ],
       "options_en": [
-        "It is attached to a user, group or role to define which actions that identity can perform",
+        "It is attached to a user, group or role to set that identity's actions",
         "It is a standalone managed policy that gets reused across several identities at once",
-        "It is defined in AWS Organizations to set the maximum permissions for an organizational unit",
-        "It is attached to the resource itself, as happens with an S3 bucket policy"
+        "It is defined in AWS Organizations to set the maximum permissions for an entire organizational unit",
+        "It is a JSON document attached to the resource itself, such as an S3 bucket policy"
       ],
       "correct_index": 3,
       "explanation_es": "Una política basada en recursos es un documento JSON que se adjunta directamente al recurso, y las políticas de bucket de S3 son un ejemplo. Las otras opciones describen cosas distintas: la primera es una política basada en identidad, la segunda se parece a una política administrada de identidad y la tercera corresponde a las políticas de control de servicio de Organizations.",
@@ -298,14 +298,14 @@
       "options_es": [
         "El proveedor recibe una copia de cada prompt para revisar la calidad de su modelo",
         "El proveedor consulta los prompts solo cuando el cliente abre una solicitud de soporte",
-        "El proveedor aloja el modelo en su propia cuenta y atiende desde ahí las solicitudes del cliente",
-        "El proveedor no puede acceder a las cuentas donde Bedrock ejecuta el modelo"
+        "El proveedor aloja el modelo en su propia cuenta de AWS y atiende desde ahí las solicitudes del cliente",
+        "El proveedor carece de acceso a las cuentas de despliegue que administra el equipo de Bedrock"
       ],
       "options_en": [
         "The provider receives a copy of each prompt to review its model's quality",
         "The provider reaches prompts only when the customer opens a support case",
-        "The provider hosts the model in its own account and serves customer requests from there",
-        "The provider has no access to the accounts where Bedrock runs the model"
+        "The provider hosts the model in its own AWS account and serves customer requests from there",
+        "The provider lacks access to the deployment accounts that the Bedrock team administers"
       ],
       "correct_index": 3,
       "explanation_es": "Bedrock despliega una copia del software del modelo en cuentas dedicadas a cada proveedor que administra el equipo del servicio, y el proveedor no tiene acceso a ellas. Por eso no puede observar el uso que hacen los clientes. Las otras opciones describen accesos del proveedor o un alojamiento en su propia cuenta, algo que la documentación no respalda.",

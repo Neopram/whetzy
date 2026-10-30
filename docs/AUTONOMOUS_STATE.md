@@ -26,7 +26,7 @@
 | Fuentes de contenido | **Solo gratuitas y legales** (ADR-11): reutilizable = MIT / Apache-2 / BSD / CC BY / CC0 / PSF / dominio público;… |
 | Railway deploy | **AUTOMÁTICO DESDE `master` — el invariante anterior («MANUAL, sin webhook GitHub») es FALSO y llevaba meses ahí.**… |
 | Alembic HEAD | `20261028_response_selection` (74 migraciones) |
-| Contenido | **12.037 preguntas** / 35 tracks / 730 skills / **730 lecciones (100 %)** / **1.058 términos glosario**. Tracks 09/10/11 =… |
+| Contenido | **12.123 preguntas** / 35 tracks / 730 skills / **730 lecciones (100 %)** / **1.058 términos glosario**. Tracks 09/10/11 =… |
 
 ### Gotchas verificados
 
@@ -398,7 +398,7 @@ uno. Sin H.11 y H.SEED, nada de esta serie existe para un usuario.
 | 37.7 | **2** | track24 y track25 reconstruidos con la forma 32 × 10 desde la cuar… | TODO | ídem, fuera de `_quarantine` y `question_diversity.py` sin línea base |
 | 37.8 | **2** | Tracks nuevos por demanda (`CATALOGO_MAESTRO.md` §2.0): A (38, 33… | TODO | ídem por track; `metas_catalogo.json` lo pasa a «construido» en el mismo commit |
 | 37.9 | **2** | **Glosario ≥ 1 término por skill**, ES y EN nativos (absorbe 25.12) | TODO | `catalog_coverage.py`: términos ≥ skills en cada track |
-| 37.10 | **1** | Certificaciones a la regla de ADR-54: 100 % de objetivos, práctica… | PARCIAL (2026-10-16, `catalog_coverage.py` sobre `0de27ad`: faltan +113 de práctica y +821 reservadas) | `catalog_coverage.py`: práctica y reserva al 100 % por certificación; `test_certification_blueprints.py` |
+| 37.10 | **1** | Certificaciones a la regla de ADR-54: 100 % de objetivos, práctica… | PARCIAL (10-29, ADR-85 lote 1: track11 AIF-C01 225 → 311, tras sustituir 45 gemelas (14 del primer §7, 31 de un juez por skill) y corregir 8 más entre las sustitutas, y quitar 4 de modelos de un proveedor; faltan +38 de práctica, PCEP y AZ-900, y +821 reservadas, del dueño) | `catalog_coverage.py`: práctica y reserva al 100 % por certificación; `test_certification_blueprints.py` |
 | 37.11 | **3** | **Proyectos multi-paso**: 10 por track ejecutable (hoy 0; catálogo §1) | BLOCKED (37.6) | Cada proyecto con tests de… |
 | 37.12 | **3** | Monitoreo trimestral de competencia (`CATALOGO_MAESTRO.md` §11.4 a… |  | → §I (criterio archivado por 20.10) |
 | 37.13 | **3** | Scorecard ADR-54 (absorbe 25.13): `scripts/catalog_coverage.py` +… | **PARCIAL** | Hecho 2026-10-01 para ADR-54 (script, metas, 21 tests con mutación). Falta: cifras en `/evidence` y re-puntuar Contenido en el teardown al cambiar de tramo |
@@ -529,7 +529,7 @@ uno. Sin H.11 y H.SEED, nada de esta serie existe para un usuario.
 | 50.4 | **2** | ADR-78 D3: tutor por paso con `project_step` (nunca `solution_code`) | TODO | test: el prompt sin `solution_code`; mismo límite diario |
 | 50.5 | **2** | ADR-80: «N de M con respuestas»; `band_unlocked` del servidor; endpoint de actividad por día (la banda pasó a 51.1) | TODO | evento en `events[]`; contrato fx |
 | 50.6 | **2** | ADR-81 B1: `Figure` con `source` y guarda sin cifras literales en JSX; B5 con desglose de XP del servidor; B2–B3 | TODO | guarda en rojo mutada |
-| 50.7 | **1** | ADR-83: examen certificador desbloqueable con 3.000 créditos (endpoint, botón, sin migración) | DONE — #353 (`5d8e5602`): §7 CONFIRMADA en `219a4868`; check-deployed PASS y ruta en el OpenAPI de prod (10-29) | 17 tests; mutaciones en rojo |
+| 50.7 | **1** | ADR-83: examen certificador desbloqueable con 3.000… | **DONE** — #353 | → §W |
 
 ### 51. El motor medido y mejorado, solo con código (dueño 2026-10-27/28; ADR-81 #6-#8)
 
@@ -537,13 +537,13 @@ uno. Sin H.11 y H.SEED, nada de esta serie existe para un usuario.
 
 | ID | PRI | Tarea | Estado | Criterio de aceptación |
 |---|---|---|---|---|
-| 51.1 | **1** | Banda en el servidor (`core/mastery.evidence_band`), solo con práctica; la app la consume | DONE — #351 (`7c9df8c7`); §7 CONFIRMADA; `check-deployed` PASS 10-28 | tabla compartida en rojo mutada en las dos suites |
-| 51.2 | **1** | Simulador del motor entero con alumnos sintéticos de modelos distintos | DONE — #352 (`6edc26d6`); §7 2.ª vuelta; `check-deployed` PASS 10-28 | reproducible con semilla |
-| 51.3 | **1** | Métricas (falso «Fuerte», θ, FSRS, Elo) y puerta `slow` | DONE — #352 (`6edc26d6`); §7 2.ª vuelta; `check-deployed` PASS 10-28 | puerta en rojo al mutar el motor |
+| 51.1 | **1** | Banda en el servidor (`core/mastery.evidence_band`), solo… | **DONE** — #351 | → §W |
+| 51.2 | **1** | Simulador del motor entero con alumnos sintéticos de… | **DONE** — #352 | → §W |
+| 51.3 | **1** | Métricas (falso «Fuerte», θ, FSRS, Elo) y puerta `slow` | **DONE** — #352 | → §W |
 | 51.4 | **2** | Arreglos medidos: BKT con olvido o tope, selector, repaso/nuevo, prueba de nivel, K | DOING — K y filtro de adivinación medidos, sin aplicar: el corte necesita los tiempos reales (Railway) | informe antes/después |
-| 51.5 | **2** | Registrar política y R de FSRS por respuesta; evaluación fuera de línea | DONE — #360 (`f4c595fb`): §7 CONFIRMADA; migración aplicada en prod 10-30, check-deployed PASS | migración por `alembic revision` |
-| 51.6 | **2** | Retirar la rama DKT heurística del A/B (dueño: opción B) | DONE — #360 (`f4c595fb`): §7 CONFIRMADA al quinto; `/evidence` en prod sin «A/B activo» (ES/EN, 10-30) | A/B entre cosas reales |
-| 51.7 | **3** | `/evidence` con el informe del simulador | DONE — #360 (`f4c595fb`): §7 CONFIRMADA; sección «alumnos simulados» en prod ES/EN (10-30) | «alumnos simulados» |
+| 51.5 | **2** | Registrar política y R de FSRS por respuesta; evaluación… | **DONE** — #360 | → §W |
+| 51.6 | **2** | Retirar la rama DKT heurística del A/B (dueño: opción B) | **DONE** — #360 | → §W |
+| 51.7 | **3** | `/evidence` con el informe del simulador | **DONE** — #360 | → §W |
 
 ### 52. La interfaz al nivel gráfico de las referencias (dueño 2026-10-28; ADR-82; maquetas en `docs/ui-snapshots/52.0-direccion/`)
 
@@ -551,10 +551,10 @@ uno. Sin H.11 y H.SEED, nada de esta serie existe para un usuario.
 
 | ID | PRI | Tarea | Estado | Criterio de aceptación |
 |---|---|---|---|---|
-| 52.0 | **1** | Dirección: 10 pantallas, las 27 restantes y la landing | DONE — #358 (`9f295e2e`): aprobada por el dueño 10-28 (ADR-82 #4) | maquetas y README en el repo |
-| 52.1 | **1** | Tokens: superficies 0–3, cristal tras `data-fx` y `prefers-reduced-transparency`, brillo, degradados, color por campo y foco; `fieldColorVar` | DONE — #358 (`9f295e2e`): §7 CONFIRMADA; nivel 2 VERDE (`47e2ab40`); check-deployed PASS | `tokens.superficies` y `tokens.sinColorDeTracks` en rojo mutadas |
+| 52.0 | **1** | Dirección: 10 pantallas, las 27 restantes y la landing | **DONE** — #358 | → §W |
+| 52.1 | **1** | Tokens: superficies 0–3, cristal tras `data-fx` y… | **DONE** — #358 | → §W |
 | 52.2 | **1** | a Surface, FocusCard, SectionHeader, QuestionCard · b Icon, IconTile, StatTile, Avatar · c RingGauge, Podium, Illustration | DOING — a, b (sin `Icon` propio: `AppIcon` previo), RingGauge y Podium. §7 10-29 ×4 REFUTADA, siempre por el alcance de las guardas (la app cumple); reforzadas, 9 mutaciones en rojo, y declaradas aviso, no prueba: no siguen props, otros ficheros, `function` ni inicializadores multilínea. Falta Illustration, su lote 1 y §7 al cerrarla | `uiKit.completo`; `RingGauge` nunca recibe `p_known` |
-| 52.3 | **1** | 0 marco común (las 64 capturas, una vez) · 1–8 Hoy, Rutas, Quiz y Resumen, Preparación, Práctica, Yo, Liga, Catálogo | DONE — #359 (`82fbfe62`): §7 CONFIRMADA en `8ab58070`; el 44 px posterior (`915edfdd`) lo cazó el nivel 2; check-deployed PASS; textos de `common.json`, a S1 | regeneración declarada con antes y después |
+| 52.3 | **1** | 0 marco común (las 64 capturas, una vez) · 1–8 Hoy, Rutas… | **DONE** — #359 | → §W |
 | 52.4 | **2** | 1–5 Lección, Prueba de nivel y Onboarding (patrón A), Simulacro y Examen, Duelo, Playground | TODO — pasa a la serie 53 (ADR-86 #2): 53.4, 53.5, 53.8, 53.9 y 53.11; se cierra con ellas | contención en estudio |
 | 52.5 | **2** | 1–5 Estadísticas y Cartera, Auth (patrón B), Perfil público, Certificado e Informe, Checkout, Legal y Borrar cuenta, Admin e Instructor | TODO — pasa a la serie 53 (ADR-86 #2): 53.3, 53.8, 53.9, 53.10 y 53.12; se cierra con ellas | 8 capturas `auth-*` regeneradas |
 | 52.6 | **2** | a anillos y barras observables (Wilson) · b probabilidad de aprobar en rango tras calibración (enmienda ADR-60) · c «tiempo activo» | TODO | b: `calibrated_display` siempre `false` hoy |
@@ -566,11 +566,11 @@ uno. Sin H.11 y H.SEED, nada de esta serie existe para un usuario.
 
 | ID | PRI | Tarea | Estado | Criterio de aceptación |
 |---|---|---|---|---|
-| 53.0 | **1** | Maquetas en `docs/design/neon/` con guía, ADR-86 y esta serie | DONE — #371 (`2f988d7`): PNG y README (`22c1974`), ADR-86 y filas 53.x (`aac16de`); check_docs PASS | `check_docs` PASS |
-| 53.1 | **1** | Reacabado global: tokens neón en oscuro y claro, los componentes de 52.2, barra inferior flotante con píldora y cabecera 🔥/⚡/⚙ | DONE — #372 (`d449c3e`): tokens neón, componentes comunes y barras; 3 guardas pasadas a ADR-86 #3 y `tokens.neon` nueva (10 mutaciones en rojo); vitest 1885/1885; 88 capturas visuales regeneradas; axe 0 en `/_ui`; check-deployed PASS 9/9 (10-30). Los campos de texto van con su pantalla (53.3) | guardas `tokens.*` y `uiKit.completo` verdes; cristal y brillo apagados con `data-fx="0"` |
-| 53.2 | **1** | Arte: hojas de iconos 1–4 a SVG/WebP, guarda `iconosPropios` ampliada a OpenAI, piezas 3D en WebP y portadas | DONE — iconos #373 (`fae7a60`) y piezas 3D y portadas #374 (`f28995f`); check-deployed PASS 9/9 tras cada fusión (10-30); 69 iconos y 15 piezas WebP con procedencia OpenAI en XMP; `TrackCover`/`DecorPiece` | guarda mutada en rojo; ningún logo de marca |
-| 53.3 | **1** | Primer contacto: Landing (52.7), Registro/Acceso (patrón B), Verificar correo, Restablecer | DONE — #376 (`92b0309`; `check-deployed` 9/9): neón de landing y Acceso; patrón B con proveedores, formulario directo sin ellos | prerender ES/EN; axe 0 |
-| 53.4 | **1** | Primer día: Onboarding (patrón A), Prueba de nivel, Alta paso 2, Hoy de alumno nuevo | DONE — #378 (`db27d32`; `check-deployed` 9/9): onboarding en `QuestionCard`, prueba de nivel y Hoy neón | lámina maestra |
+| 53.0 | **1** | Maquetas en `docs/design/neon/` con guía, ADR-86 y esta… | **DONE** — #371 | → §W |
+| 53.1 | **1** | Reacabado global: tokens neón en oscuro y claro, los… | **DONE** — #372 | → §W |
+| 53.2 | **1** | Arte: hojas de iconos 1–4 a SVG/WebP, guarda… | **DONE** — #373 y #374 | → §W |
+| 53.3 | **1** | Primer contacto: Landing (52.7), Registro/Acceso (patrón… | **DONE** — #376 | → §W |
+| 53.4 | **1** | Primer día: Onboarding (patrón A), Prueba de nivel, Alta paso 2… | **DONE** — #378 | → §W |
 | 53.5 | **1** | Elegir y aprender: Rutas, Catálogo, Camino, Detalle de habilidad, Lección | DOING — DONE al fusionar su PR: camino en lista (dueño: fuera el zigzag), buscador del catálogo, detalle de habilidad y lección neón; 10 mutaciones en rojo; visual 136; axe 0 | lámina 1 y 2 |
 | 53.6 | **1** | Practicar: Quiz (pregunta, acierto, fallo, salir), Resumen, Recuento, Fin de sesión, Ceremonia | TODO | lámina 2 |
 | 53.7 | **2** | Volver mañana: Hoy con misiones y racha, Practicar (adaptativa y repaso) | TODO | láminas 1 y 2 |
@@ -619,7 +619,7 @@ uno. Sin H.11 y H.SEED, nada de esta serie existe para un usuario.
 | H.52 | Duelos: opt-out de ligas ⇒ no retar ni ser retado; caducidad a 7 días; sin XP; desempate por tiempo de servidor. El copy ya dice «por turnos» | DECIDIDO por delegación (ADR-69 #6, 2026-10-22) |
 | H.53 | `exam_pass_predictor` (sin importadores en `backend/app`): retirarlo a `ml/` (recomendado) o conectarlo tras una bandera | Dueño |
 | H.54 | DECIDIDO (ADR-70): ADR-61 fiel, edad mínima 16; titular persona física; Chipre y el código al constituir la entidad | Dueño |
-| H.55 | Deuda de contenido de estudio: 12.037 preguntas frente a 730 lecciones y 1.058 términos. Opciones: lecciones largas, ejemplos resueltos, laboratorios guiados; reabre «1 lección por skill» (ADR-54). Sin diseño. Pausa mantenida por el dueño (ADR-70) | Dueño |
+| H.55 | Deuda de contenido de estudio: 12.123 preguntas frente a 730 lecciones y 1.058 términos. Opciones: lecciones largas, ejemplos resueltos, laboratorios guiados; reabre «1 lección por skill» (ADR-54). Sin diseño. Pausa mantenida por el dueño (ADR-70) | Dueño |
 | H.56 | «Panel de equipo» prometido en `docs/legal/b2b_pilot_offer_*.md` sin producto. Recomendado: retirar la promesa (S4) | Dueño |
 | H.57 | Modelos: CLAUDE.md dice Haiku 4.5 y prohíbe Fable; el entorno ofrece otros. La tabla no se cambia hasta que decidas | Dueño |
 | H.58 | Las 119 preguntas del barrido de la Oleada 0 (`docs/archive/verificacion/claims-2026-10-16.md`, «Escalados»), con la opción recomendada primero | Dueño |
