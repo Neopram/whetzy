@@ -28,7 +28,7 @@ import {
 import { canPractice } from '../lib/nextStep';
 import { TRACK_GROUPS, fieldColorVar, fieldOf, type TrackGroupId } from '../lib/trackGroups';
 import styles from './TracksScreen.module.css';
-import { TrackIcon } from '../components/common/AppIcon';
+import { GameIcon, TrackIcon } from '../components/common/AppIcon';
 import { IconTile } from '../components/common/IconTile';
 import { Loading } from '../components/common/Loading';
 import { Button } from '../components/common/Button';
@@ -43,6 +43,11 @@ type StartQuiz = (mode: 'study', total: number, opts?: { trackId?: string; skill
 // copy here is how the AWS certification track stayed invisible in the app for
 // a whole session while being loaded, stored and served correctly.
 const ICON_FALLBACK = '📘';
+
+/** 53.5: el buscador compara sin mayúsculas ni tildes («programacion» encuentra «Programación»). */
+export function normalizeSearch(text: string): string {
+  return text.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
+}
 
 // Habilidad más floja sin dominar: la que abre «Aprender» y la del mapa.
 function weakestSkill(skills: CurriculumSkill[]): string {
@@ -119,7 +124,12 @@ function Catalogue({
     cert: tracks.filter((tr) => inField(tr) && ofType(tr, 'cert')).length,
   };
   const fieldCount = (id: TrackGroupId) => tracks.filter((tr) => fieldOf(tr.id) === id && ofType(tr, filter)).length;
-  const shown = tracks.filter((tr) => inField(tr) && ofType(tr, filter));
+  // 53.5 (lámina 1 «Catálogo de rutas»): buscar por nombre, en los dos idiomas,
+  // sobre la lista ya cargada; los filtros siguen aplicándose.
+  const [query, setQuery] = useState('');
+  const needle = normalizeSearch(query);
+  const matches = (tr: TrackRead) => !needle || normalizeSearch(`${tr.name_es} ${tr.name_en}`).includes(needle);
+  const shown = tracks.filter((tr) => inField(tr) && ofType(tr, filter) && matches(tr));
 
   return (
     <div className={styles.screen}>
@@ -127,6 +137,18 @@ function Catalogue({
         <h1 className={styles.title}>{t('tracks.title')}</h1>
         <p className={styles.subtitle}>{t('tracks.subtitle')}</p>
       </header>
+
+      <label className={styles.searchBox}>
+        <span aria-hidden="true">⌕</span>
+        <input
+          type="search"
+          value={query}
+          onChange={(e) => setQuery(e.target.value)}
+          placeholder={t('tracks.searchPlaceholder')}
+          aria-label={t('tracks.searchPlaceholder')}
+          data-testid="tracks-search"
+        />
+      </label>
 
       <div className={styles.filters} role="tablist" aria-label={t('tracks.title')}>
         {(['all', 'learn', 'cert'] as Filter[]).map((f) => (
@@ -163,7 +185,11 @@ function Catalogue({
       </div>
 
       {loading && <Loading label={t('tracks.loading')} shape="line" />}
-      {!loading && shown.length === 0 && <p className={styles.subtitle}>{t('tracks.fieldEmpty')}</p>}
+      {!loading && shown.length === 0 && (
+        <p className={styles.subtitle} role="status">
+          {needle ? t('tracks.searchEmpty', { q: query.trim() }) : t('tracks.fieldEmpty')}
+        </p>
+      )}
 
       <ul className={styles.catalogue}>
         {shown.map((tr) => {
@@ -178,7 +204,7 @@ function Catalogue({
                 onClick={() => onPick(tr.id)}
               >
                 <IconTile color={fieldColorVar(tr.id)} className={styles.trackIcon}>
-                  <TrackIcon trackId={tr.id} fallback={tr.icon || ICON_FALLBACK} size={28} />
+                  <TrackIcon trackId={tr.id} fallback={tr.icon || ICON_FALLBACK} size={34} />
                 </IconTile>
                 <span className={styles.trackBody}>
                   <span className={styles.trackName}>
@@ -200,9 +226,10 @@ function Catalogue({
                     <ProgressBar value={prog.mastered} max={Math.max(prog.total, 1)} label={name} color="var(--le-blue)" height={4} />
                   )}
                 </span>
-                {prog !== undefined && prog.mastered > 0 && (
+                {prog !== undefined && prog.mastered > 0 ? (
                   <span className={styles.trackPct}>{prog.mastered}/{prog.total}</span>
-                )}
+                ) : <span />}
+                <span className={styles.trackChev} aria-hidden="true">›</span>
               </button>
             </li>
           );
@@ -347,6 +374,7 @@ function TrackDetail({ track, lang, onBrowse }: { track: TrackRead; lang: 'es' |
           ruta, así que vive aquí, la primera. */}
       <div className={styles.exams}>
         <button type="button" className={styles.placement} onClick={() => startPlacement(track.id)}>
+          <span className={styles.placementIcon} aria-hidden="true"><GameIcon name="diana" size={26} /></span>
           <span className={styles.placementText}>
             <strong>{t('tracks.placementCta')}</strong>
             <span>{t('tracks.placementSub')}</span>

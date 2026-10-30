@@ -41,7 +41,7 @@
 
 | Serie | Nombre | DONE/Total | % | Abiertas |
 |---|---|---|---|---|
-| 53 | Whetzy idéntico a las maquetas neón | 4/13 | 31 % | 53.4, 53.5, 53.6, 53.7, 53.8, 53.9 +3 |
+| 53 | Whetzy idéntico a las maquetas neón | 5/13 | 38 % | 53.5, 53.6, 53.7, 53.8, 53.9, 53.10 +2 |
 | 52 | La interfaz al nivel gráfico de las referencias | 3/8 | 38 % | 52.2, 52.4, 52.5, 52.6, 52.7 |
 | 51 | El motor medido y mejorado, solo con código | 6/7 | 86 % | 51.4 |
 | 50 | Decisiones del dueño del 2026-10-27 | 2/7 | 29 % | 50.2, 50.3, 50.4, 50.5, 50.6 |
@@ -570,8 +570,8 @@ uno. Sin H.11 y H.SEED, nada de esta serie existe para un usuario.
 | 53.1 | **1** | Reacabado global: tokens neón en oscuro y claro, los componentes de 52.2, barra inferior flotante con píldora y cabecera 🔥/⚡/⚙ | DONE — #372 (`d449c3e`): tokens neón, componentes comunes y barras; 3 guardas pasadas a ADR-86 #3 y `tokens.neon` nueva (10 mutaciones en rojo); vitest 1885/1885; 88 capturas visuales regeneradas; axe 0 en `/_ui`; check-deployed PASS 9/9 (10-30). Los campos de texto van con su pantalla (53.3) | guardas `tokens.*` y `uiKit.completo` verdes; cristal y brillo apagados con `data-fx="0"` |
 | 53.2 | **1** | Arte: hojas de iconos 1–4 a SVG/WebP, guarda `iconosPropios` ampliada a OpenAI, piezas 3D en WebP y portadas | DONE — iconos #373 (`fae7a60`) y piezas 3D y portadas #374 (`f28995f`); check-deployed PASS 9/9 tras cada fusión (10-30); 69 iconos y 15 piezas WebP con procedencia OpenAI en XMP; `TrackCover`/`DecorPiece` | guarda mutada en rojo; ningún logo de marca |
 | 53.3 | **1** | Primer contacto: Landing (52.7), Registro/Acceso (patrón B), Verificar correo, Restablecer | DONE — #376 (`92b0309`; `check-deployed` 9/9): neón de landing y Acceso; patrón B con proveedores, formulario directo sin ellos | prerender ES/EN; axe 0 |
-| 53.4 | **1** | Primer día: Onboarding (patrón A), Prueba de nivel, Alta paso 2, Hoy de alumno nuevo | DOING — DONE al fusionar su PR: onboarding en `QuestionCard` (baldosas con `aria-pressed`, volver sin perder lo elegido), prueba de nivel y Hoy neón; 14 mutaciones en rojo; visual 120; axe 0 | lámina maestra |
-| 53.5 | **1** | Elegir y aprender: Rutas, Catálogo, Camino, Detalle de habilidad, Lección | TODO | lámina 1 y 2 |
+| 53.4 | **1** | Primer día: Onboarding (patrón A), Prueba de nivel, Alta paso 2, Hoy de alumno nuevo | DONE — #378 (`db27d32`; `check-deployed` 9/9): onboarding en `QuestionCard`, prueba de nivel y Hoy neón | lámina maestra |
+| 53.5 | **1** | Elegir y aprender: Rutas, Catálogo, Camino, Detalle de habilidad, Lección | DOING — DONE al fusionar su PR: camino en lista (dueño: fuera el zigzag), buscador del catálogo, detalle de habilidad y lección neón; 10 mutaciones en rojo; visual 136; axe 0 | lámina 1 y 2 |
 | 53.6 | **1** | Practicar: Quiz (pregunta, acierto, fallo, salir), Resumen, Recuento, Fin de sesión, Ceremonia | TODO | lámina 2 |
 | 53.7 | **2** | Volver mañana: Hoy con misiones y racha, Practicar (adaptativa y repaso) | TODO | láminas 1 y 2 |
 | 53.8 | **1** | Certificarse: Hoy por dominios, Preparación, Evidencia, Simulacro (intro, en curso, confirmar, resultado), Examen certificador, Checkout, Certificado | TODO | lámina 3; 65/90 y los 4 dominios reales |

@@ -5,6 +5,26 @@ Versioning: [Semantic Versioning](https://semver.org/)
 
 ---
 
+## [Unreleased] — 2026-10-30 (rutas y lecciones en neón)
+
+**ES**
+
+- Rutas tiene buscador: escribe parte del nombre, con o sin tildes y en español o en inglés.
+- El camino de cada ruta es una lista: cada habilidad en su fila con su estado, unidas por una línea. Al tocar una,
+  ves su tarjeta con «Lección» y «Practicar».
+- Los filtros y las pestañas de Rutas son píldoras, y la elegida brilla en cian.
+- En las lecciones, el código lleva números de línea (no se copian) y la salida va en su tarjeta verde.
+- La barra de arriba de la lección (cerrar y progreso) ya no se esconde al bajar.
+
+**EN**
+
+- Tracks has a search box: type part of the name, with or without accents, in Spanish or English.
+- Each track's path is a list: every skill on its own row with its status, joined by a line. Tap one to see its card
+  with «Lesson» and «Practice».
+- The Tracks filters and tabs are pills, and the chosen one glows cyan.
+- In lessons, code has line numbers (they are not copied) and the output sits on its green card.
+- The lesson's top bar (close and progress) no longer hides when you scroll.
+
 ## [Unreleased] — 2026-10-30 (primer día en neón)
 
 **ES**
