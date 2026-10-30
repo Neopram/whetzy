@@ -5,6 +5,16 @@ Versioning: [Semantic Versioning](https://semver.org/)
 
 ---
 
+## [Unreleased] — 2026-10-29 (quién presta Whetzy, en los textos legales)
+
+**ES**
+
+- Privacidad, Términos y Reembolso dicen quién presta Whetzy y quién es el responsable de tus datos: Federico Galindez Tarricone, persona física, con su correo de contacto. Las compras las sigue vendiendo Paddle.com como comerciante registrado.
+
+**EN**
+
+- Privacy, Terms and Refund now say who provides Whetzy and who controls your data: Federico Galindez Tarricone, an individual, with a contact address. Purchases are still sold by Paddle.com as merchant of record.
+
 ## [Unreleased] — 2026-10-28 (la banda de una habilidad solo cuenta la práctica)
 
 **ES**

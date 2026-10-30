@@ -1,0 +1,36 @@
+.head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--le-space-sm);
+}
+
+.text {
+  display: grid;
+  gap: var(--le-space-2xs);
+  min-width: 0;
+}
+
+.eyebrow {
+  font-family: var(--le-font-mono);
+  font-size: var(--le-fs-xs);
+  font-weight: var(--le-fw-bold);
+  letter-spacing: var(--le-ls-wide);
+  text-transform: uppercase;
+  color: var(--le-brand-text);
+}
+
+.title {
+  margin: 0;
+  font-family: var(--le-font-display);
+  font-size: var(--le-fs-lg);
+  font-weight: var(--le-fw-extrabold);
+  line-height: var(--le-lh-tight);
+  letter-spacing: var(--le-ls-heading);
+  color: var(--le-text);
+  text-wrap: balance;
+}
+
+.action {
+  flex-shrink: 0;
+}

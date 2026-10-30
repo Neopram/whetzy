@@ -1,0 +1,440 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Whetzy 52.0 — landing</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Inter:wght@400..800&family=JetBrains+Mono:wght@500;700&display=swap"><style>
+/* Delta de tokens propuesto para 52.1 sobre frontend/src/styles/design-tokens.css.
+   Oscuro por defecto, como la app; claro en [data-theme="light"]. */
+:root {
+  --s0: #0A0E1A; --s1: #0F1626; --s2: #172038; --s3: #1E2A47;
+  --line: #233050;
+  --text: #E8ECF1; --text-2: #A9B4C2; --muted: #93A0B0; --on-brand: #0A0E1A;
+  --brand: #00BFFF; --brand-text: #33CCFF; --brand-tint: #0A2A40; --brand-on-tint: #8FE1FF; --brand-deep: #00759E;
+  --strong: #3DD68C; --strong-tint: #0E2A1F; --dev: #F5C04A; --dev-tint: #2B2310; --insuf: #F2545B; --insuf-tint: #2E1215;
+  --cat-programming: #FF9F43; --cat-software: #FF6EB4; --cat-dataAi: #9D8CFF; --cat-cloudInfra: #6EA8FE; --cat-security: #45C9B8;
+  --inner-light: color-mix(in srgb, var(--text) 6%, transparent);
+  --shadow-inset: inset 0 1px 0 var(--inner-light);
+  --glass-bg: color-mix(in srgb, var(--s1) 72%, transparent);
+  --glow-brand: 0 0 0 1px color-mix(in srgb, var(--brand) 35%, transparent), 0 18px 44px -16px color-mix(in srgb, var(--brand) 55%, transparent);
+  --glow-success: 0 0 0 1px color-mix(in srgb, var(--strong) 40%, transparent), 0 14px 36px -14px color-mix(in srgb, var(--strong) 55%, transparent);
+  --gradient-focus: linear-gradient(160deg, color-mix(in srgb, var(--brand) 20%, var(--s2)) 0%, var(--s2) 62%);
+  --page: #070A13; --page-text: var(--text); --page-muted: var(--muted); --frame: #000;
+  --font: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  --display: 'Bricolage Grotesque', 'Inter', system-ui, sans-serif;
+  --mono: 'JetBrains Mono', 'SF Mono', ui-monospace, monospace;
+  color-scheme: dark;
+}
+@media (prefers-color-scheme: light) { :root:not([data-theme="dark"]) {
+  --s0: #F5F7FB; --s1: #FFFFFF; --s2: #E9EDF5; --s3: #DCE3F0; --line: #CBD3E1;
+  --text: #1A1A2E; --text-2: #3A4256; --muted: #4F5872; --on-brand: #FFFFFF;
+  --brand: #0072B5; --brand-text: #0072B5; --brand-tint: #E0F3FF; --brand-on-tint: #005A8F; --brand-deep: #005A8F;
+  --strong: #137649; --strong-tint: #DDF3E8; --dev: #8A5A00; --dev-tint: #FBF1DC; --insuf: #B42332; --insuf-tint: #FBE3E5;
+  --cat-programming: #B35A00; --cat-software: #C2127A; --cat-dataAi: #5B48D9; --cat-cloudInfra: #2457B5; --cat-security: #0F7C6E;
+  --inner-light: color-mix(in srgb, #FFFFFF 60%, transparent);
+  --page: #E6EAF2; --frame: #1A1A2E;
+  color-scheme: light;
+} }
+:root[data-theme="light"] {
+  --s0: #F5F7FB; --s1: #FFFFFF; --s2: #E9EDF5; --s3: #DCE3F0; --line: #CBD3E1;
+  --text: #1A1A2E; --text-2: #3A4256; --muted: #4F5872; --on-brand: #FFFFFF;
+  --brand: #0072B5; --brand-text: #0072B5; --brand-tint: #E0F3FF; --brand-on-tint: #005A8F; --brand-deep: #005A8F;
+  --strong: #137649; --strong-tint: #DDF3E8; --dev: #8A5A00; --dev-tint: #FBF1DC; --insuf: #B42332; --insuf-tint: #FBE3E5;
+  --cat-programming: #B35A00; --cat-software: #C2127A; --cat-dataAi: #5B48D9; --cat-cloudInfra: #2457B5; --cat-security: #0F7C6E;
+  --inner-light: color-mix(in srgb, #FFFFFF 60%, transparent);
+  --page: #E6EAF2; --frame: #1A1A2E;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+.before .lt { display: none; }
+:root[data-theme="light"] .before .dk { display: none; } :root[data-theme="light"] .before .lt { display: block; }
+@media (prefers-color-scheme: light) { :root:not([data-theme="dark"]) .before .dk { display: none; } :root:not([data-theme="dark"]) .before .lt { display: block; } }
+body {
+  margin: 0; background: var(--page); color: var(--page-text); font: 15px/1.5 var(--font); -webkit-font-smoothing: antialiased;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 0 56px;
+}
+button { font: inherit; color: inherit; cursor: pointer; }
+h1, h2, h3 { font-family: var(--display); margin: 0; letter-spacing: -0.01em; text-wrap: balance; }
+:focus-visible { outline: 3px solid var(--brand); outline-offset: 2px; border-radius: 8px; }
+.wrap { max-width: 1120px; margin: 0 auto; }
+.top { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 9; background: var(--page); display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; padding-block: 14px; }
+.brandmark { font-family: var(--display); font-weight: 800; font-size: 20px; }
+.brandmark i { font-style: normal; color: var(--brand-text); }
+.brandmark span { font: 500 12px var(--mono); color: var(--page-muted); margin-left: 8px; letter-spacing: .06em; }
+.tabs { display: flex; flex-wrap: wrap; gap: 4px; background: var(--s1); border-radius: 999px; padding: 4px; box-shadow: var(--shadow-inset); }
+.tabs button { border: 0; background: none; padding: 7px 12px; border-radius: 999px; font-size: 13px; font-weight: 600; color: var(--text-2); }
+.tabs button[aria-selected="true"] { background: var(--s3); color: var(--text); }
+.chip { border: 0; background: var(--s1); color: var(--text-2); border-radius: 999px; padding: 7px 12px; font-size: 12px; font-weight: 700; box-shadow: var(--shadow-inset); }
+.intro { max-width: 70ch; padding-block: 18px 22px; display: grid; gap: 6px; }
+.intro h1 { font-size: clamp(24px, 3.6vw, 32px); }
+.intro p { margin: 0; color: var(--page-muted); }
+.kicker { font: 700 11px/1 var(--mono); letter-spacing: .14em; color: var(--brand-text); text-transform: uppercase; }
+.compare { display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 390px) minmax(0, 1fr); gap: 28px; align-items: start; }
+@media (max-width: 1000px) { .compare { grid-template-columns: minmax(0, 1fr); justify-items: center; } .compare .why { justify-self: stretch; } }
+.label { font: 700 11px/1 var(--mono); letter-spacing: .12em; color: var(--page-muted); margin-bottom: 8px; text-transform: uppercase; }
+.before img { width: 100%; max-width: 300px; border-radius: 28px; display: block; opacity: .92; border: 6px solid var(--frame); }
+.why { display: grid; gap: 12px; font-size: 13.5px; color: var(--text-2); }
+.why h3 { font-size: 15px; color: var(--text); }
+.why ul { margin: 0; padding-left: 18px; display: grid; gap: 6px; }
+.why code { font: 12px var(--mono); color: var(--brand-on-tint); background: var(--brand-tint); padding: 1px 5px; border-radius: 5px; }
+.q { background: var(--s1); border-radius: 16px; padding: 14px 16px; box-shadow: var(--shadow-inset); display: grid; gap: 8px; }
+
+/* ── El teléfono y sus piezas (lo que serían Surface, FocusCard, IconTile…) ── */
+.phone { width: 100%; max-width: 390px; height: 820px; border-radius: 40px; border: 8px solid var(--frame); background: var(--s0); color: var(--text); overflow: hidden; position: relative; display: flex; flex-direction: column; }
+.screen { flex: 1; overflow-y: auto; padding: 0 16px 96px; display: grid; gap: 16px; align-content: start; scrollbar-width: none; }
+.screen::-webkit-scrollbar { display: none; }
+.appbar { position: sticky; top: 0; z-index: 3; margin: 0 -16px; padding: 12px 16px; display: flex; align-items: center; justify-content: space-between; background: var(--glass-bg); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); }
+.appbar .logo { font-family: var(--display); font-weight: 800; font-size: 19px; }
+.appbar .logo i { font-style: normal; color: var(--brand-text); }
+.appbar .stats { display: flex; gap: 6px; }
+.pill { display: inline-flex; align-items: center; gap: 5px; background: var(--s2); border-radius: 999px; padding: 5px 10px; font: 700 12px var(--mono); color: var(--text); font-variant-numeric: tabular-nums; }
+.hello { display: grid; gap: 2px; padding-top: 4px; }
+.eyebrow { font: 700 11px/1.2 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--brand-text); }
+.h1 { font-family: var(--display); font-size: 30px; font-weight: 750; line-height: 1.1; }
+.routechip { display: inline-flex; align-items: center; gap: 8px; background: var(--s1); border-radius: 999px; padding: 4px 12px 4px 4px; width: fit-content; font-size: 13px; font-weight: 600; box-shadow: var(--shadow-inset); }
+.routechip b { color: var(--brand-text); font-weight: 700; }
+.icontile { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 10px; font-size: 17px; background: color-mix(in srgb, var(--c, var(--brand)) 18%, var(--s1)); color: var(--c, var(--brand)); flex: none; }
+.icontile.lg { width: 48px; height: 48px; border-radius: 14px; font-size: 24px; }
+.focus { background: var(--gradient-focus); border-radius: 24px; padding: 20px; box-shadow: var(--glow-brand), var(--shadow-inset); display: grid; gap: 12px; }
+.focus .head { display: flex; align-items: center; gap: 10px; }
+.focus h2 { font-size: 24px; line-height: 1.15; }
+.focus p { margin: 0; color: var(--text-2); font-size: 14px; }
+.reward { display: inline-flex; gap: 6px; align-items: center; font-size: 13px; font-weight: 650; color: var(--dev); }
+.btn { border: 0; width: 100%; min-height: 50px; border-radius: 16px; background: var(--brand); color: var(--on-brand); font-weight: 800; font-size: 16px; box-shadow: 0 5px 0 var(--brand-deep); transform: translateY(0); transition: transform .08s, box-shadow .08s; }
+.btn:active { transform: translateY(4px); box-shadow: 0 1px 0 var(--brand-deep); }
+.btn.ok { background: var(--strong); box-shadow: 0 5px 0 color-mix(in srgb, var(--strong) 60%, #000); }
+.btn.ghost { background: var(--s2); color: var(--text); box-shadow: none; font-weight: 700; }
+.after { font-size: 12px; color: var(--muted); }
+.after b { font: 700 11px var(--mono); letter-spacing: .1em; color: var(--text-2); margin-right: 6px; }
+.surface { background: var(--s1); border-radius: 20px; padding: 16px; box-shadow: var(--shadow-inset); display: grid; gap: 10px; }
+.surface.t2 { background: var(--s2); }
+.sechead { display: flex; justify-content: space-between; align-items: baseline; }
+.sechead h3 { font-size: 17px; }
+.sechead a { color: var(--brand-text); font-size: 13px; font-weight: 650; text-decoration: none; }
+.state { display: flex; align-items: center; gap: 14px; }
+.ring { --v: .5; --col: var(--dev); width: 56px; height: 56px; border-radius: 50%; background: conic-gradient(var(--col) calc(var(--v) * 360deg), var(--s3) 0); display: grid; place-items: center; flex: none; }
+.ring::after { content: attr(data-n); width: 44px; height: 44px; border-radius: 50%; background: var(--s1); display: grid; place-items: center; font: 700 13px var(--mono); color: var(--text); font-variant-numeric: tabular-nums; }
+.band { font-family: var(--display); font-size: 20px; font-weight: 700; }
+.band.dev { color: var(--dev); } .band.strong { color: var(--strong); } .band.insuf { color: var(--insuf); }
+.bandchip { display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; width: fit-content; }
+.bandchip.dev { background: var(--dev-tint); color: var(--dev); } .bandchip.strong { background: var(--strong-tint); color: var(--strong); } .bandchip.insuf { background: var(--insuf-tint); color: var(--insuf); }
+.marks { display: inline-flex; gap: 3px; vertical-align: middle; }
+.marks i { width: 9px; height: 13px; border-radius: 3px; background: var(--s3); }
+.marks i.ok { background: var(--strong); } .marks i.ko { background: var(--insuf); }
+.sub { font-size: 13px; color: var(--muted); }
+.duo { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.mini { background: var(--s2); border-radius: 18px; padding: 14px; display: grid; gap: 6px; box-shadow: var(--shadow-inset); }
+.mini .big { font-family: var(--display); font-size: 22px; font-weight: 750; font-variant-numeric: tabular-nums; }
+.mini .lab { font-size: 12px; color: var(--muted); }
+.bar { height: 6px; border-radius: 999px; background: var(--s3); overflow: hidden; }
+.bar i { display: block; height: 100%; background: var(--strong); border-radius: inherit; }
+.nav { position: absolute; left: 0; right: 0; bottom: 0; padding: 8px 10px 14px; background: var(--s1); display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; }
+.nav span { display: grid; justify-items: center; gap: 2px; font-size: 11px; font-weight: 650; color: var(--muted); padding: 6px 0; border-radius: 14px; }
+.nav span em { font-style: normal; font-size: 18px; line-height: 1; }
+.nav span.on { background: var(--s3); color: var(--text); }
+.back { color: var(--brand-text); font-weight: 650; font-size: 14px; }
+.meta { font-size: 13px; color: var(--muted); }
+.evaluar { display: flex; gap: 8px; overflow-x: auto; margin: 0 -16px; padding: 0 16px; scrollbar-width: none; }
+.evaluar::-webkit-scrollbar { display: none; }
+.evaluar span { flex: none; background: var(--s1); border-radius: 999px; padding: 8px 14px; font-size: 13px; font-weight: 650; box-shadow: var(--shadow-inset); }
+.seg3 { display: grid; grid-template-columns: repeat(3, 1fr); background: var(--s1); border-radius: 14px; padding: 4px; }
+.seg3 span { text-align: center; padding: 9px 0; border-radius: 10px; font-size: 14px; font-weight: 650; color: var(--muted); }
+.seg3 span.on { background: var(--s3); color: var(--text); }
+.modhead { background: var(--s1); border-radius: 18px; padding: 14px; display: flex; gap: 12px; align-items: center; box-shadow: inset 4px 0 0 var(--c, var(--brand)), var(--shadow-inset); }
+.modhead b { display: block; font-size: 16px; }
+.path { display: grid; gap: 18px; justify-items: center; padding: 6px 0 10px; }
+.node { width: 64px; height: 64px; border-radius: 50%; display: grid; place-items: center; font-size: 24px; background: var(--s2); box-shadow: 0 5px 0 var(--s3); position: relative; }
+.node.strong { background: var(--strong); box-shadow: 0 5px 0 color-mix(in srgb, var(--strong) 55%, #000); }
+.node.dev { background: var(--dev); box-shadow: 0 5px 0 color-mix(in srgb, var(--dev) 55%, #000); }
+.node.next { outline: 3px solid var(--brand); outline-offset: 4px; }
+.node + small { font-size: 12px; font-weight: 650; color: var(--text-2); margin-top: -12px; }
+.node.l { justify-self: center; transform: translateX(-60px); } .node.r { transform: translateX(60px); }
+.catalog { display: grid; gap: 10px; }
+.fields { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; margin: 0 -16px; padding: 0 16px; }
+.fields span { flex: none; display: inline-flex; gap: 6px; align-items: center; padding: 7px 12px; border-radius: 999px; background: var(--s1); font-size: 13px; font-weight: 650; box-shadow: var(--shadow-inset); }
+.fields span i { width: 8px; height: 8px; border-radius: 50%; background: var(--c); }
+.fields span.on { background: var(--s3); }
+.track { display: flex; gap: 12px; align-items: center; background: var(--s1); border-radius: 18px; padding: 12px; box-shadow: var(--shadow-inset); }
+.track .t { flex: 1; min-width: 0; }
+.track .t b { display: block; font-size: 15px; }
+.track .t span { font-size: 12.5px; color: var(--muted); }
+.qprog { display: flex; align-items: center; gap: 10px; padding-top: 6px; }
+.qprog .bar { flex: 1; height: 8px; } .qprog .bar i { background: var(--brand); }
+.qcard { background: var(--s1); border-radius: 22px; padding: 18px; box-shadow: var(--shadow-inset); display: grid; gap: 12px; }
+.qcard .skill { display: flex; gap: 8px; align-items: center; font-size: 12.5px; color: var(--muted); }
+.qcard h2 { font-family: var(--font); font-size: 18px; font-weight: 650; line-height: 1.4; letter-spacing: 0; }
+.qcard pre { margin: 0; background: var(--s0); border-radius: 12px; padding: 12px; font: 13px/1.5 var(--mono); color: var(--text); overflow-x: auto; }
+.opts { display: grid; gap: 10px; }
+.opt { display: flex; gap: 12px; align-items: center; background: var(--s2); border-radius: 16px; padding: 12px 14px; font-size: 15px; font-weight: 550; min-height: 52px; }
+.opt kbd { font: 700 12px var(--mono); width: 26px; height: 26px; border-radius: 8px; display: grid; place-items: center; background: var(--s3); color: var(--text-2); flex: none; }
+.opt.right { background: var(--strong-tint); box-shadow: var(--glow-success); color: var(--text); }
+.opt.right kbd { background: var(--strong); color: var(--on-brand); }
+.opt.dim { opacity: .55; }
+.feedback { background: var(--s2); border-radius: 20px; padding: 16px; display: grid; gap: 8px; box-shadow: var(--glow-success); }
+.feedback b { color: var(--strong); font-family: var(--display); font-size: 18px; }
+.feedback p { margin: 0; font-size: 14px; color: var(--text-2); }
+.stats3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.stat { background: var(--s2); border-radius: 16px; padding: 12px 10px; text-align: center; box-shadow: var(--shadow-inset); }
+.stat b { display: block; font-family: var(--display); font-size: 22px; font-variant-numeric: tabular-nums; }
+.stat span { font-size: 12px; color: var(--muted); }
+.moved { display: grid; gap: 8px; }
+.moved div { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 10px; align-items: center; background: var(--s1); border-radius: 14px; padding: 10px 12px; box-shadow: var(--shadow-inset); }
+.moved div b { font-size: 14px; } .moved div .marks { grid-column: 1; }
+.tilesA { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.tileA { background: var(--s2); border-radius: 18px; padding: 14px; min-height: 108px; display: grid; align-content: space-between; box-shadow: var(--shadow-inset); position: relative; }
+.tileA b { font-size: 14.5px; line-height: 1.25; } .tileA small { display: block; font-size: 12px; color: var(--muted); font-weight: 500; }
+.tileA.sel { background: var(--brand-tint); box-shadow: 0 0 0 2px var(--brand), var(--shadow-inset); }
+.segs { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 6px; }
+.segs i { height: 6px; border-radius: 999px; background: var(--s3); } .segs i.d { background: var(--brand); }
+.mbtn { display: grid; grid-template-columns: 22px 1fr 22px; align-items: center; min-height: 50px; border-radius: 16px; padding: 0 16px; font-weight: 650; font-size: 15px; text-align: center; }
+.mbtn svg { width: 20px; height: 20px; }
+.m-apple { background: #FFFFFF; color: #000; } .m-google { background: #131314; color: #E3E3E3; box-shadow: inset 0 0 0 1px #8E918F; } .m-github { background: #F0F6FC; color: #0D1117; } .m-mail { background: var(--s2); color: var(--text); box-shadow: var(--shadow-inset); }
+:root[data-theme="light"] .m-apple { background: #000; color: #fff; } :root[data-theme="light"] .m-google { background: #fff; color: #1F1F1F; box-shadow: inset 0 0 0 1px #747775; } :root[data-theme="light"] .m-github { background: #24292F; color: #fff; }
+@media (prefers-color-scheme: light) { :root:not([data-theme="dark"]) .m-apple { background: #000; color: #fff; } :root:not([data-theme="dark"]) .m-google { background: #fff; color: #1F1F1F; box-shadow: inset 0 0 0 1px #747775; } :root:not([data-theme="dark"]) .m-github { background: #24292F; color: #fff; } }
+.seg2 { display: grid; grid-template-columns: 1fr 1fr; background: var(--s1); border-radius: 14px; padding: 4px; }
+.seg2 span { text-align: center; padding: 9px 0; border-radius: 10px; font-weight: 650; font-size: 14px; color: var(--muted); }
+.seg2 span.on { background: var(--s3); color: var(--text); }
+.questions { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 14px; padding-top: 32px; }
+.questions h3 { font-size: 15px; } .questions p { margin: 0; font-size: 13.5px; color: var(--text-2); }
+.modes { display: grid; gap: 10px; }
+.mode { display: flex; gap: 12px; align-items: center; background: var(--s1); border-radius: 18px; padding: 14px; box-shadow: var(--shadow-inset); }
+.mode .t { flex: 1; min-width: 0; } .mode .t b { display: block; font-size: 15px; } .mode .t span { font-size: 12.5px; color: var(--muted); }
+.mode .go { color: var(--muted); font-size: 18px; }
+.exammap { display: flex; gap: 3px; height: 34px; border-radius: 10px; overflow: hidden; }
+.exammap span { position: relative; background: var(--s3); }
+.exammap span i { position: absolute; left: 0; top: 0; bottom: 0; background: var(--col); }
+.legend { font-size: 11.5px; color: var(--muted); }
+.domains { display: grid; gap: 8px; }
+.domain { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 10px; align-items: center; background: var(--s1); border-radius: 14px; padding: 10px 12px; box-shadow: var(--shadow-inset); }
+.domain b { font-size: 14px; } .domain .w { font: 600 12px var(--mono); color: var(--muted); }
+.lever { display: flex; gap: 12px; align-items: flex-start; background: var(--s2); border-radius: 18px; padding: 14px; box-shadow: var(--shadow-inset); }
+.lever p { margin: 0; font-size: 13.5px; color: var(--text-2); }
+.profilehead { display: flex; gap: 14px; align-items: center; }
+.avatar { width: 64px; height: 64px; border-radius: 50%; display: grid; place-items: center; font-size: 32px; background: var(--s3); box-shadow: 0 0 0 3px var(--brand); flex: none; }
+.lvl { display: grid; gap: 6px; flex: 1; min-width: 0; }
+.lvl .bar i { background: var(--brand); }
+.badges { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.badge { aspect-ratio: 1; border-radius: 16px; background: var(--s2); display: grid; place-items: center; font-size: 24px; box-shadow: var(--shadow-inset); }
+.badge.off { opacity: .35; filter: grayscale(1); }
+.pro { background: var(--s1); border-radius: 18px; padding: 14px; display: flex; gap: 12px; align-items: center; box-shadow: var(--shadow-inset); }
+.pro .t { flex: 1; } .pro .t b { display: block; } .pro .t span { font-size: 12.5px; color: var(--muted); }
+.settings { background: var(--s1); border-radius: 18px; box-shadow: var(--shadow-inset); }
+.settings div { display: flex; justify-content: space-between; padding: 13px 14px; font-size: 14px; }
+.settings div + div { box-shadow: inset 0 1px 0 var(--s2); }
+.settings span { color: var(--muted); }
+.podium { display: grid; grid-template-columns: 1fr 1.15fr 1fr; align-items: end; gap: 8px; }
+.podium div { display: grid; justify-items: center; gap: 4px; }
+.podium .av { width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; font-size: 22px; background: var(--s3); }
+.podium .first .av { width: 58px; height: 58px; font-size: 28px; box-shadow: 0 0 0 3px var(--dev), 0 10px 30px -10px color-mix(in srgb, var(--dev) 70%, transparent); }
+.podium b { font-size: 13px; } .podium small { font: 700 11px var(--mono); color: var(--muted); }
+.podium .step { width: 100%; border-radius: 12px 12px 4px 4px; background: color-mix(in srgb, var(--dev) 22%, var(--s2)); display: grid; place-items: center; font-family: var(--display); font-weight: 800; color: var(--dev); }
+.rows { display: grid; gap: 6px; }
+.row { display: grid; grid-template-columns: 28px 34px minmax(0, 1fr) auto 44px; gap: 8px; align-items: center; background: var(--s1); border-radius: 14px; padding: 8px 6px 8px 12px; font-size: 14px; }
+.row .n { font: 700 13px var(--mono); color: var(--muted); }
+.row .av { width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; background: var(--s2); }
+.row .xp { font: 700 13px var(--mono); font-variant-numeric: tabular-nums; }
+.row .more { width: 44px; height: 44px; display: grid; place-items: center; color: var(--muted); border-radius: 12px; }
+.row.me { background: var(--s3); }
+.zone { font: 700 10.5px var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--strong); display: flex; align-items: center; gap: 8px; }
+.zone::after { content: ''; flex: 1; height: 1px; background: color-mix(in srgb, var(--strong) 40%, transparent); }
+.foot { color: var(--page-muted); font-size: 12.5px; padding-top: 24px; max-width: 76ch; }
+</style><style>body{padding:20px;background:var(--page)}</style></head><body><div class="land"><style>
+.land .screen > * { min-width: 0; }
+.land .demo .sechead { flex-wrap: wrap; gap: 8px; }
+.land .demo .eyebrow { white-space: normal; }
+.land .fields { flex-wrap: wrap; overflow: visible; }
+.land .evi { display: flex; gap: 10px; align-items: center; }
+.land .screen { padding-bottom: 32px; gap: 22px; }
+.land .phone { height: auto; }
+.land h2.sec { font-family: var(--display); font-size: 26px; line-height: 1.15; }
+.land .lead { margin: 0; color: var(--text-2); font-size: 15px; }
+.land .hero h1 { font-family: var(--display); font-size: 33px; line-height: 1.08; letter-spacing: -0.02em; }
+.land .hbadge { display: inline-flex; gap: 8px; align-items: center; width: fit-content; background: var(--s1); border-radius: 999px; padding: 6px 12px; font: 700 11px/1 var(--mono); letter-spacing: .08em; color: var(--text-2); box-shadow: var(--shadow-inset); }
+.land .hbadge i { width: 7px; height: 7px; border-radius: 50%; background: var(--strong); }
+.land .lang { display: flex; gap: 4px; background: var(--s2); border-radius: 999px; padding: 3px; }
+.land .lang span { padding: 4px 9px; border-radius: 999px; font-size: 12px; font-weight: 700; color: var(--muted); }
+.land .lang span.on { background: var(--s3); color: var(--text); }
+.land .note { font-size: 12.5px; color: var(--muted); }
+.land .demo .segs i { height: 5px; }
+.land .provider { display: grid; gap: 10px; }
+.land .provider .exam { display: grid; gap: 2px; }
+.land .provider .code { font: 700 12px var(--mono); color: var(--brand-text); }
+.land .provider b { font-size: 15px; }
+.land .provider small { font-size: 12.5px; color: var(--muted); }
+.land .feature { display: grid; gap: 8px; }
+.land .feature .fhead { display: flex; justify-content: space-between; align-items: center; }
+.land .chipm { font: 700 10.5px var(--mono); letter-spacing: .08em; color: var(--text-2); background: var(--s2); border-radius: 999px; padding: 4px 9px; }
+.land .step { display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 12px; align-items: start; }
+.land .step .n { width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; font: 800 16px var(--display); background: var(--s3); color: var(--brand-text); }
+.land .checks { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; font-size: 14px; color: var(--text-2); }
+.land .checks li { display: grid; grid-template-columns: 18px minmax(0, 1fr); gap: 8px; }
+.land .checks li::before { content: '✓'; color: var(--strong); font-weight: 800; }
+.land .plan { display: grid; gap: 10px; }
+.land .plan .price { font: 800 34px/1 var(--mono); font-variant-numeric: tabular-nums; }
+.land .plan .price small { font: 500 13px var(--font); color: var(--muted); margin-left: 6px; }
+.land .faq { display: grid; }
+.land .faq div { display: flex; justify-content: space-between; gap: 12px; padding: 14px 0; font-weight: 650; font-size: 15px; box-shadow: inset 0 -1px 0 var(--s2); }
+.land .faq div span { color: var(--muted); font-weight: 400; }
+.land .foot { display: grid; gap: 14px; font-size: 13px; color: var(--muted); }
+.land .foot b { color: var(--text); font: 700 11px var(--mono); letter-spacing: .12em; }
+.land .foot .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.land .foot .cols div { display: grid; gap: 6px; align-content: start; }
+.land .field { background: var(--s2); border-radius: 12px; min-height: 46px; padding: 12px; font-size: 16px; color: var(--muted); }
+</style>
+<div class="land">
+<div class="phone"><div class="screen">
+  <div class="appbar"><span class="logo">whet<i>zy</i></span><span style="display: flex; gap: 8px; align-items: center"><span class="lang"><span class="on">ES</span><span>EN</span></span><span style="font-weight: 700; font-size: 14px">Entrar</span></span></div>
+
+  <div class="hero" style="display: grid; gap: 14px">
+    <span class="hbadge"><i></i>35 rutas · 12.037 preguntas · ES / EN</span>
+    <h1>Prepárate para tu certificación. Sabrás cuándo estás listo.</h1>
+    <p class="lead">Preguntas adaptativas, errores explicados con su fuente y un mapa del examen que te dice qué áreas te faltan. Python, SQL y JavaScript se ejecutan en tu navegador. En español y en inglés.</p>
+    <button class="btn">Crea tu cuenta y haz la prueba de nivel</button>
+    <button class="btn ghost">Cómo funciona</button>
+    <span class="note">Gratis y sin tarjeta. La prueba de nivel son 20 preguntas y la haces al crear tu cuenta.</span>
+  </div>
+
+  <div class="focus demo">
+    <div class="sechead"><span class="eyebrow" style="color: var(--muted)">Pregunta real del catálogo</span><span class="chipm">CLF-C02</span></div>
+    <span class="bandchip strong" style="font-size: 11.5px">Dominio 1 · Conceptos de la nube</span>
+    <h2 style="font-family: var(--font); font-size: 17px; font-weight: 650; line-height: 1.4; letter-spacing: 0">¿Qué pilar del Well-Architected Framework se ocupa de que un sistema se recupere de fallos y siga cumpliendo su función?</h2>
+    <div class="opts">
+      <div class="opt"><kbd>A</kbd>Excelencia operativa</div>
+      <div class="opt"><kbd>B</kbd>Seguridad</div>
+      <div class="opt"><kbd>C</kbd>Fiabilidad</div>
+      <div class="opt"><kbd>D</kbd>Eficiencia del rendimiento</div>
+    </div>
+    <div class="evi"><span class="marks"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="sub">Elige una respuesta.</span></div>
+  </div>
+
+  <div class="stats3">
+    <div class="stat"><b>12.037</b><span>preguntas</span></div>
+    <div class="stat"><b>35</b><span>rutas</span></div>
+    <div class="stat"><b>75 %</b><span>acierto objetivo por pregunta</span></div>
+  </div>
+
+  <div style="display: grid; gap: 8px"><span class="eyebrow">Certificaciones</span><h2 class="sec">Prepara el examen que necesitas.</h2><p class="lead">Cada ruta sigue los dominios del examen oficial. El formato es el que publica cada proveedor.</p></div>
+  <div class="fields"><span class="on">Todas</span><span style="--c: var(--cat-cloudInfra)"><i></i>Cloud</span><span style="--c: var(--cat-security)"><i></i>Seguridad</span><span style="--c: var(--cat-programming)"><i></i>Programación</span><span style="--c: var(--cat-dataAi)"><i></i>Datos e IA</span></div>
+  <div class="surface provider">
+    <div class="sechead"><span style="display: flex; gap: 10px; align-items: center"><span class="icontile" style="--c: var(--cat-cloudInfra)">☁️</span><b>AWS</b></span><span class="sub">4 exámenes</span></div>
+    <div class="exam"><span class="code">CLF-C02</span><b>AWS Certified Cloud Practitioner</b><small>65 preguntas · 90 min</small></div>
+    <div class="exam"><span class="code">SAA-C03</span><b>AWS Solutions Architect Associate</b><small>65 preguntas · 130 min</small></div>
+    <div class="exam"><span class="code">AIF-C01</span><b>AWS AI Practitioner</b><small>65 preguntas · 90 min</small></div>
+  </div>
+  <div class="surface provider">
+    <div class="sechead"><span style="display: flex; gap: 10px; align-items: center"><span class="icontile" style="--c: var(--cat-cloudInfra)">🔷</span><b>Microsoft</b></span><span class="sub">3 exámenes</span></div>
+    <div class="exam"><span class="code">AZ-900</span><b>Microsoft Azure Fundamentals</b><small>45 min</small></div>
+    <div class="exam"><span class="code">AI-901</span><b>Microsoft Azure AI Fundamentals</b><small>Guía oficial</small></div>
+    <div class="exam"><span class="code">DP-900</span><b>Microsoft Azure Data Fundamentals</b><small>45 min</small></div>
+  </div>
+  <div class="duo">
+    <div class="mini"><span class="icontile" style="--c: var(--cat-security)">🔐</span><b>CompTIA Security+</b><span class="lab">SY0-701 · 90 preguntas · 90 min</span></div>
+    <div class="mini"><span class="icontile" style="--c: var(--cat-security)">🛡️</span><b>ISC2 CC</b><span class="lab">100 preguntas · 120 min</span></div>
+  </div>
+  <div class="surface provider">
+    <div class="sechead"><span style="display: flex; gap: 10px; align-items: center"><span class="icontile" style="--c: var(--cat-programming)">🐍</span><b>Python Institute</b></span><span class="sub">2 exámenes</span></div>
+    <div class="exam"><span class="code">PCEP-30-02</span><b>PCEP – Python Entry-Level Programmer</b><small>30 preguntas · 40 min</small></div>
+    <div class="exam"><span class="code">PCAP-31-03</span><b>PCAP — Python Certified Associate Programmer</b><small>40 preguntas · 65 min</small></div>
+  </div>
+  <span class="note">Los nombres de los exámenes y las marcas pertenecen a sus titulares. Whetzy no está afiliada a ellos: prepara para el examen, no lo emite.</span>
+
+  <div class="surface t2"><b>Whetzy está en beta.</b><p class="lead" style="font-size: 14px">Todavía no tenemos opiniones de alumnos que publicar, y no vamos a inventarlas. Si empiezas ahora, tu experiencia es la que decide lo que viene.</p><button class="btn ghost" style="background: var(--s3)">Recibe las novedades</button></div>
+
+  <h2 class="sec">Lo que Whetzy hace distinto.</h2>
+  <div class="surface feature"><div class="fhead"><span class="icontile" style="--c: var(--brand)">⚡</span><span class="chipm">BKT · FSRS · ELO</span></div><b style="font-size: 16px">Motor adaptativo de verdad</b><p class="lead" style="font-size: 14px">Cada respuesta actualiza tu probabilidad de dominio por habilidad. La siguiente pregunta apunta a un 75 % de acierto: ni tan fácil que aburra ni tan difícil que frustre. Los repasos llegan cuando la memoria empieza a caer.</p></div>
+  <div class="surface feature"><div class="fhead"><span class="icontile" style="--c: var(--cat-programming)">{ }</span><span class="chipm">PYTHON · SQL · JS</span></div><b style="font-size: 16px">Código que se ejecuta</b><p class="lead" style="font-size: 14px">Python, SQL y JavaScript corren en tu navegador, sin instalar nada. Rellenas el hueco, ejecutas y ves la salida real.</p></div>
+  <div class="surface feature"><div class="fhead"><span class="icontile" style="--c: var(--cat-cloudInfra)">🎓</span><span class="chipm">AWS · PCEP · ISC2 CC</span></div><b style="font-size: 16px">Certificaciones con preparación medida</b><p class="lead" style="font-size: 14px">Simulacros cronometrados con la mezcla de dominios del examen oficial y una preparación por dominio que te dice qué te falta antes de pagar la tasa.</p></div>
+
+  <div style="display: grid; gap: 8px"><span class="eyebrow">Cómo funciona</span><h2 class="sec">De cero a demostrarlo, en tres pasos.</h2></div>
+  <div class="surface" style="gap: 18px">
+    <div class="step"><span class="n">1</span><div><b>Diagnóstico</b><p class="lead" style="font-size: 14px">Una prueba de nivel de 20 preguntas ve lo que ya sabes, y los módulos que aciertas bien empiezan con ventaja.</p></div></div>
+    <div class="step"><span class="n">2</span><div><b>Sesiones cortas y adaptativas</b><p class="lead" style="font-size: 14px">Sesiones de diez preguntas que combinan lo nuevo con los repasos que tocan. Cada error trae explicación y la fuente citada.</p></div></div>
+    <div class="step"><span class="n">3</span><div><b>Demuestra lo que sabes</b><p class="lead" style="font-size: 14px">Aprueba el examen final de un curso y obtén un certificado con dirección pública que cualquiera puede comprobar.</p></div></div>
+  </div>
+
+  <div style="display: grid; gap: 8px"><span class="eyebrow">Preparación por dominio</span><h2 class="sec">No confundimos completar un curso con estar preparado.</h2><p class="lead">En las rutas de certificación, como AWS Cloud Practitioner (CLF-C02), Whetzy mide tu dominio en cada área oficial del examen, ponderada con el peso que le da la guía del examen, y te dice qué falta.</p></div>
+  <ul class="checks">
+    <li>Una banda por área (Fuerte, En desarrollo o Evidencia insuficiente) con las respuestas que la sostienen</li>
+    <li>Sin porcentajes hasta que el modelo esté calibrado con alumnos reales</li>
+    <li>Simulacro con el formato del examen desde la misma pantalla</li>
+    <li>En español y en inglés</li>
+  </ul>
+  <div class="surface">
+    <b>AWS Certified Cloud Practitioner (CLF-C02)</b>
+    <div class="exammap" style="display: flex; gap: 3px; height: 34px; border-radius: 10px; overflow: hidden">
+      <span style="flex: 24; position: relative; background: var(--s3)"><i style="position: absolute; inset: 0; background: var(--strong)"></i><b style="position: absolute; inset: 0; display: grid; place-items: center; font: 700 11px var(--mono); color: var(--text)">24 %</b></span>
+      <span style="flex: 30; position: relative; background: var(--s3)"><i style="position: absolute; inset: 0; background: var(--dev)"></i><b style="position: absolute; inset: 0; display: grid; place-items: center; font: 700 11px var(--mono); color: var(--text)">30 %</b></span>
+      <span style="flex: 34; position: relative; background: var(--s3)"><i style="position: absolute; left: 0; top: 0; bottom: 0; width: 43%; background: var(--insuf)"></i><b style="position: absolute; inset: 0; display: grid; place-items: center; font: 700 11px var(--mono); color: var(--text)">34 %</b></span>
+      <span style="flex: 12; position: relative; background: var(--s3)"><b style="position: absolute; inset: 0; display: grid; place-items: center; font: 700 11px var(--mono); color: var(--text)">12 %</b></span>
+    </div>
+    <div class="legend" style="display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 12px; color: var(--text-2)"><span><i style="display: inline-block; width: 9px; height: 9px; border-radius: 3px; background: var(--strong)"></i> Fuerte</span><span><i style="display: inline-block; width: 9px; height: 9px; border-radius: 3px; background: var(--dev)"></i> En desarrollo</span><span><i style="display: inline-block; width: 9px; height: 9px; border-radius: 3px; background: var(--insuf)"></i> Evidencia insuficiente</span></div>
+    <span class="note">Ancho = peso oficial · relleno = respuestas hacia 7 · color = estado</span>
+    <div class="moved">
+      <div><b>Conceptos de la nube <span class="sub">· 24 % del examen</span></b><span class="bandchip strong">Fuerte</span><span class="marks"><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i></span></div>
+      <div><b>Seguridad y cumplimiento <span class="sub">· 30 %</span></b><span class="bandchip dev">En desarrollo</span><span class="marks"><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ko"></i><i class="ok"></i><i class="ok"></i></span></div>
+      <div><b>Tecnología y servicios de la nube <span class="sub">· 34 %</span></b><span class="bandchip insuf">Evidencia insuficiente</span><span class="marks"><i class="ok"></i><i class="ok"></i><i class="ko"></i><i></i><i></i><i></i><i></i></span></div>
+      <div><b>Facturación, precios y soporte <span class="sub">· 12 %</span></b><span class="bandchip insuf">Evidencia insuficiente</span><span class="marks"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div>
+    </div>
+    <span class="note">Ejemplo ilustrativo: no son datos de ningún alumno. Guía oficial del examen.</span>
+  </div>
+
+  <div style="display: grid; gap: 8px"><h2 class="sec">Planes.</h2><p class="lead">El pago lo procesa Paddle. Todo lo del plan gratis funciona sin tarjeta.</p></div>
+  <div class="focus plan">
+    <span class="eyebrow">Gratis</span>
+    <div class="price">0 $<small>sin tarjeta</small></div>
+    <p>Motor adaptativo completo, examen final del track y certificado incluidos.</p>
+    <ul class="checks"><li>Las 35 rutas y sus lecciones</li><li>Sesiones adaptativas y repasos programados (sin límite)</li><li>Ejercicios de Python, SQL y JavaScript en el navegador</li><li>Prueba de nivel y simulacros cronometrados</li><li>Preparación por dominio, examen final del track y certificado Whetzy verificable</li><li>Rachas, ligas y duelos</li></ul>
+    <button class="btn">Empieza gratis</button>
+  </div>
+  <div class="surface plan">
+    <span class="eyebrow" style="color: var(--muted)">Pro</span>
+    <div class="price">14,99 $<small>al mes</small></div>
+    <p class="lead" style="font-size: 14px">Con tutor que explica desde las fuentes.</p>
+    <ul class="checks"><li>Tutor con IA apoyado en las fuentes del curso: 20 explicaciones al día</li><li>Las 35 rutas y todas sus lecciones</li><li>Sesiones adaptativas, simulacros cronometrados y preparación por dominio</li><li>Ejercicios de Python, SQL y JavaScript en el navegador</li><li>Rachas, ligas y duelos</li></ul>
+    <button class="btn ghost">Empieza Pro</button>
+  </div>
+  <div class="surface plan">
+    <span class="eyebrow" style="color: var(--muted)">Pro Max</span>
+    <div class="price">19,99 $<small>al mes</small></div>
+    <p class="lead" style="font-size: 14px">Todo Pro, con tutor ilimitado.</p>
+    <ul class="checks"><li>Tutor con IA ilimitado (sin límite diario)</li><li>Acceso a las fuentes del curso</li><li>Las 35 rutas, lecciones, simulacros, ejercicios y ligas</li></ul>
+    <button class="btn ghost">Empieza Pro Max</button>
+  </div>
+
+  <h2 class="sec">Lo que puedes comprobar.</h2>
+  <div class="duo">
+    <div class="mini"><span class="icontile" style="--c: var(--brand)">📎</span><b>Cada pregunta cita su fuente</b><span class="lab">Documentación oficial y material con licencia abierta. Si una respuesta está mal, sabes a qué texto acudir.</span></div>
+    <div class="mini"><span class="icontile" style="--c: var(--cat-security)">🛡</span><b>Sin anuncios ni analítica de terceros</b><span class="lab">No hay píxeles publicitarios ni rastreadores. La tipografía y el motor de Python se sirven desde nuestros propios servidores.</span></div>
+    <div class="mini"><span class="icontile" style="--c: var(--cat-dataAi)">∑</span><b>Algoritmos publicados</b><span class="lab">BKT, FSRS y Elo son modelos descritos en artículos públicos. No hay caja negra: puedes leer cómo se estima tu dominio.</span></div>
+    <div class="mini"><span class="icontile" style="--c: var(--strong)">✓</span><b>Certificados verificables</b><span class="lab">Cada certificado de ruta tiene una dirección pública. Cualquiera puede comprobarlo sin crear una cuenta.</span></div>
+  </div>
+
+  <h2 class="sec">Preguntas frecuentes</h2>
+  <div class="faq">
+    <div>¿Cuesta algo empezar?<span>+</span></div>
+    <div>¿Puedo cancelar cuando quiera?<span>+</span></div>
+    <div>¿El certificado de Whetzy sustituye a la certificación del proveedor?<span>+</span></div>
+    <div>¿Tengo que instalar algo para programar?<span>+</span></div>
+    <div>¿Está en español?<span>+</span></div>
+    <div>¿Qué datos ve la IA del tutor?<span>+</span></div>
+  </div>
+
+  <div class="focus" style="text-align: center; justify-items: center">
+    <h2 style="font-size: 26px">Tu primera pregunta, en menos de un minuto.</h2>
+    <p>Sin tarjeta. Sin instalar nada. En español o en inglés.</p>
+    <button class="btn" style="font-size: 15px; padding-inline: 12px; white-space: nowrap">Crea tu cuenta y haz la prueba de nivel</button>
+  </div>
+
+  <div class="foot">
+    <span class="logo" style="font-family: var(--display); font-weight: 800; font-size: 19px; color: var(--text)">whet<i style="font-style: normal; color: var(--brand-text)">zy</i></span>
+    <span>Entrenamiento adaptativo para Python, IA y ciberseguridad, en español y en inglés.</span>
+    <div class="cols">
+      <div><b>PRODUCTO</b><span>Qué hace</span><span>Cómo funciona</span><span>Planes</span><span>Preguntas frecuentes</span></div>
+      <div><b>LEGAL</b><span>Privacidad</span><span>Términos</span><span>Reembolsos</span></div>
+    </div>
+    <b>NEWSLETTER</b>
+    <span>Recibe el newsletter de Whetzy. Confirmas tu correo antes de empezar y te das de baja con un clic.</span>
+    <div class="field">Tu correo electrónico</div>
+    <button class="btn ghost" style="width: fit-content; padding: 0 22px">Suscribirme</button>
+    <span>© 2026 Whetzy. Aprende en dos idiomas.</span>
+    <span style="font-size: 12px">AWS, Microsoft Azure, CompTIA, Python y demás marcas citadas pertenecen a sus titulares. Whetzy no está afiliada a ellos ni emite sus certificaciones oficiales.</span>
+  </div>
+</div></div>
+</div>
+</div></body></html>
