@@ -25,6 +25,12 @@ import { AxeBuilder } from '@axe-core/playwright';
  * 53.4 añade el primer día: el onboarding (objetivo y rutas), una pregunta de la
  * prueba de nivel y Hoy de un alumno nuevo. 15 pantallas, 120 capturas.
  *
+ * 53.5 añade el catálogo de rutas (con su buscador) y el ejemplo de una lección
+ * con la salida a la vista: 17 pantallas, 136 capturas.
+ *
+ * 53.6 añade el acierto, el fallo y el «¿Salir?» del quiz: 20 pantallas, 160
+ * capturas.
+ *
  * Con `WHETZY_VISUAL_AXE=1` cada pantalla pasa además axe (WCAG 2.2 AA) sobre la
  * misma API simulada: `e2e/accessibility.spec.ts` necesita backend y base de
  * datos, y así se puede comprobar una oleada de UI sin ellos.
@@ -130,6 +136,19 @@ type Pantalla = {
   user?: Partial<typeof USER>;
 };
 
+// 53.5: la lección de la habilidad 1, con su ejemplo y su salida.
+const LECCION = {
+  id: 'l1', skill_id: 'sk010101', title_es: 'Variables', title_en: 'Variables',
+  body_es: 'Una variable es un nombre que apunta a un valor guardado en memoria.',
+  body_en: 'A variable is a name that points to a value stored in memory.',
+  example_code: 'age = 25\nname = "Alice"\nprint(age)\nprint(name)', example_output: '25\nAlice',
+  code_runtime: 'python', source: 'Python Docs — https://docs.python.org/3/tutorial/', order: 1,
+};
+
+// 53.6: abre el quiz de una pregunta (el mismo de «quiz-pregunta»).
+const startQuiz1 = (page: Page) =>
+  page.evaluate(() => (window as unknown as { __whetzyStore: { getState: () => { startQuiz: (m: string, n: number) => void } } }).__whetzyStore.getState().startQuiz('study', 1));
+
 // 53.4: el alumno del primer día. Sin onboarding hecho, o recién terminado: sin
 // racha, sin XP y sin ninguna respuesta; la primera lección sin ver.
 const NUEVO = { level: 1, total_xp: 0, current_streak: 0, max_streak: 0, streak_freeze_available: 0, onboarding_completed_at: '2026-10-21T09:55:00Z' };
@@ -189,6 +208,56 @@ const PANTALLAS: Pantalla[] = [
   },
   { id: 'practica', signedIn: true, url: '/', abre: async (p) => { await expect(p.getByTestId('home-next')).toBeVisible(); await goto(p, 'practice'); }, listo: 'text=/Práctica adaptativa|Adaptive practice/' },
   { id: 'catalogo', signedIn: true, url: '/', abre: async (p) => { await expect(p.getByTestId('home-next')).toBeVisible(); await goto(p, 'marketplace'); }, listo: 'text=/Ver temario|View syllabus|See syllabus/' },
+  // 53.6: practicar.
+  {
+    id: 'quiz-acierto', signedIn: true, url: '/',
+    abre: async (p) => { await startQuiz1(p); await p.locator('[class*="options_"] button').first().click(); },
+    listo: '[data-testid="feedback-panel"]',
+  },
+  {
+    id: 'quiz-fallo', signedIn: true, url: '/',
+    extra: async (p) => {
+      await p.route('**/api/v1/quiz/answer', (r) => json(r, {
+        correct: false, correct_index: 0, explanation_es: 'La suma se evalúa antes de imprimir.', explanation_en: 'The sum is evaluated before printing.',
+        source: null, grade: 1, xp_earned: 0, combo: 0, user_elo: 1200, next_review: null, skill_mastery: {}, session_accuracy: 0,
+        next_question: null, next_selection_reason: null,
+      }));
+    },
+    abre: async (p) => { await startQuiz1(p); await p.locator('[class*="options_"] button').nth(1).click(); },
+    listo: '[data-testid="feedback-panel"]',
+  },
+  {
+    id: 'quiz-salir', signedIn: true, url: '/',
+    abre: async (p) => {
+      await startQuiz1(p);
+      await p.locator('[class*="options_"] button').first().click();
+      await expect(p.getByTestId('feedback-panel')).toBeVisible();
+      await p.getByRole('button', { name: /^(Cerrar|Close)$/ }).click();
+    },
+    listo: '[role="alertdialog"]',
+  },
+  // 53.5: elegir y aprender.
+  {
+    id: 'catalogo-rutas', signedIn: true, url: '/',
+    abre: async (p) => {
+      await expect(p.getByTestId('home-next')).toBeVisible();
+      await p.evaluate(() => (window as unknown as { __whetzyStore: { setState: (s: object) => void } }).__whetzyStore.setState({ tracksBrowse: true }));
+      await goto(p, 'tracks');
+    },
+    listo: '[data-testid="tracks-search"]',
+  },
+  {
+    id: 'leccion', signedIn: true, url: '/',
+    extra: async (p) => { await p.route('**/api/v1/lessons/**', (r) => json(r, [LECCION])); },
+    abre: async (p) => {
+      await expect(p.getByTestId('home-next')).toBeVisible();
+      await p.evaluate(() => (window as unknown as { __whetzyStore: { getState: () => { startLesson: (x: string) => void } } }).__whetzyStore.getState().startLesson('sk010101'));
+      await expect(p.getByRole('progressbar')).toBeVisible();
+      for (let i = 0; i < 6; i++) await p.keyboard.press('ArrowRight');
+      await p.getByRole('button', { name: /Ver la salida|Show the output/ }).click();
+    },
+    listo: 'text=Alice',
+  },
   // 53.4: el primer día.
   { id: 'onboarding', signedIn: true, url: '/', user: { ...NUEVO, onboarding_completed_at: null }, abre: async () => {}, listo: '[data-testid="onboarding-step"]' },
   {

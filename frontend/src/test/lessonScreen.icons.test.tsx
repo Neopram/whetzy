@@ -61,7 +61,8 @@ describe('LessonScreen — icono accesible por sección (39.14)', () => {
 
     fireEvent.click(await screen.findByRole('button', { name: /Ver la salida|Show the output/ }));
     expect(screen.getByText('25', { selector: 'pre' })).toBeInTheDocument();
-    expect([...decorativeIcons()].map((n) => n.textContent)).toContain('📤');
+    // 53.5: el 📤 de la salida pasa al icono neón de acierto (lámina 2); sigue siendo decorativo.
+    expect([...decorativeIcons()].map((n) => n.getAttribute('src'))).toContain('/iconos/estados/acierto.webp');
   });
 
   it('el icono de la fuente no cambia el nombre accesible del enlace', async () => {

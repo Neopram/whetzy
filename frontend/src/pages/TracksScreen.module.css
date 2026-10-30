@@ -44,25 +44,30 @@
   gap: var(--le-space-xs);
 }
 
+/* 53.5 (ADR-86, lámina 1 «Catálogo de rutas»): los filtros son píldoras con la
+   línea neón; la elegida, la píldora cian del botón principal. */
 .filter {
   flex: none;
   min-height: 44px;
   padding: 0 var(--le-space-md);
-  border: 1px solid var(--le-border);
+  border: 1px solid var(--le-neon-line);
   border-radius: var(--le-radius-full);
-  background: var(--le-surface);
+  background: var(--le-s1);
   color: var(--le-text-secondary);
   font-size: var(--le-fs-sm);
   font-weight: var(--le-fw-semibold);
 }
 
-.filter:hover { border-color: var(--le-text-muted); }
+.filter:hover { border-color: var(--le-neon-line-strong); }
 
 .filterActive {
-  border-color: var(--le-text);
-  background: var(--le-bg-elevated);
-  color: var(--le-text);
+  border-color: transparent;
+  background: var(--le-cta-bg);
+  color: var(--le-text-inverse);
+  box-shadow: var(--le-cta-glow);
 }
+
+.filterActive .filterCount { color: inherit; }
 
 .fields {
   display: flex;
@@ -75,18 +80,46 @@
   flex: none;
   min-height: 44px;
   padding: 0 var(--le-space-sm);
-  border: 1px dashed var(--le-border);
+  border: 1px solid var(--le-neon-line);
   border-radius: var(--le-radius-full);
-  background: transparent;
+  background: var(--le-s1);
   color: var(--le-text-secondary);
   font: inherit;
   font-size: var(--le-fs-sm);
   cursor: pointer;
 }
 
-.fieldChip:hover { border-color: var(--le-text-muted); }
+.fieldChip:hover { border-color: var(--le-neon-line-strong); }
 
-.fieldChip.filterActive { border-style: solid; }
+/* 53.5: el buscador de la lámina, encima de los filtros. */
+.searchBox {
+  display: flex;
+  align-items: center;
+  gap: var(--le-space-xs);
+  min-height: 48px;
+  padding: 0 var(--le-space-md);
+  border: 1px solid var(--le-neon-line);
+  border-radius: var(--le-radius-full);
+  background: var(--le-s1);
+  color: var(--le-text-muted);
+}
+
+.searchBox:focus-within {
+  border-color: var(--le-brand);
+  box-shadow: var(--le-neon-glow-strong);
+}
+
+.searchBox input {
+  flex: 1;
+  min-width: 0;
+  min-height: 46px;
+  border: 0;
+  background: transparent;
+  color: var(--le-text);
+  font: inherit;
+  font-size: var(--le-fs-field);
+  outline: none;
+}
 
 .filterCount {
   margin-left: var(--le-space-2xs);
@@ -102,24 +135,37 @@
 }
 
 .trackItem {
-  /* 52.3.2 (ADR-82): cada ruta en su superficie s1, sin la línea de separación. */
+  /* 52.3.2 (ADR-82): cada ruta en su superficie. 53.5 (ADR-86): tarjeta neón con
+     su halo y la flecha de la lámina. */
   display: grid;
-  grid-template-columns: 2.75rem minmax(0, 1fr) auto;
+  grid-template-columns: 3.25rem minmax(0, 1fr) auto auto;
   align-items: center;
   gap: var(--le-space-sm);
   width: 100%;
   min-height: 44px;
   padding: var(--le-space-sm) var(--le-space-md);
+  border: 1px solid var(--le-neon-line);
   border-radius: var(--le-radius-card);
-  background: var(--le-s1);
-  box-shadow: var(--le-shadow-inset);
+  background: var(--le-card-bg);
+  box-shadow: var(--le-shadow-inset), var(--le-neon-glow);
   text-align: left;
   color: var(--le-text);
 }
 
+.trackItem:hover { border-color: var(--le-neon-line-strong); }
+
 .trackItem:hover .trackName { color: var(--le-brand-text); }
 
-.trackItem[aria-current='true'] { box-shadow: var(--le-shadow-inset), inset 0 0 0 2px var(--le-brand); }
+.trackItem[aria-current='true'] {
+  border-color: var(--le-brand);
+  box-shadow: var(--le-shadow-inset), var(--le-neon-glow-strong);
+}
+
+.trackChev {
+  font-size: var(--le-fs-xl);
+  line-height: var(--le-lh-none);
+  color: var(--le-text-muted);
+}
 
 .trackIcon,
 .heroIcon {
@@ -128,8 +174,8 @@
 }
 
 .trackIcon {
-  width: 2.75rem;
-  height: 2.75rem;
+  width: 3.25rem;
+  height: 3.25rem;
 }
 
 /* 52.3.2: la pieza de foco del detalle (cabecera, avance, «es tu ruta»). */
@@ -149,8 +195,9 @@
   align-items: center;
   gap: var(--le-space-2xs);
   flex-wrap: wrap;
-  font-size: var(--le-fs-sm);
-  font-weight: var(--le-fw-semibold);
+  font-family: var(--le-font-display);
+  font-size: var(--le-fs-md);
+  font-weight: var(--le-fw-bold);
   overflow-wrap: anywhere;
 }
 
@@ -231,14 +278,27 @@
   width: 100%;
   min-height: 44px;
   padding: var(--le-space-sm) var(--le-space-md);
+  /* 53.5: «¿Ya sabes algo de esto?» como en la lámina: tarjeta neón con icono. */
+  border: 1px solid var(--le-neon-line);
   border-radius: var(--le-radius-card);
-  background: var(--le-s2);
-  box-shadow: var(--le-shadow-inset);
+  background: var(--le-card-bg);
+  box-shadow: var(--le-shadow-inset), var(--le-neon-glow);
   text-align: left;
   color: var(--le-text);
 }
 
-.placement:hover { box-shadow: var(--le-shadow-inset), inset 0 0 0 1px var(--le-text-muted); }
+.placement:hover { border-color: var(--le-neon-line-strong); }
+
+.placementIcon {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--le-radius-md);
+  border: 1px solid var(--le-neon-line);
+  background: var(--le-s2);
+}
 
 .placementText { flex: 1; display: grid; gap: 2px; }
 
@@ -265,6 +325,9 @@
 
 .exams > * { flex: 0 0 13rem; scroll-snap-align: start; }
 
+/* 53.5: con su icono, la prueba de nivel necesita más ancho que las otras tarjetas. */
+.exams > .placement { flex-basis: 18rem; }
+
 .exams:empty { display: none; }
 
 .examCard {
@@ -273,14 +336,15 @@
   gap: var(--le-space-2xs);
   min-height: 44px;
   padding: var(--le-space-md);
+  border: 1px solid var(--le-neon-line);
   border-radius: var(--le-radius-card);
-  background: var(--le-s2);
+  background: var(--le-s1);
   box-shadow: var(--le-shadow-inset);
   text-align: left;
   color: var(--le-text);
 }
 
-.examCard:hover { box-shadow: var(--le-shadow-inset), inset 0 0 0 1px var(--le-text-muted); }
+.examCard:hover { border-color: var(--le-neon-line-strong); }
 
 .examTitle {
   font-family: var(--le-font-display);
@@ -293,27 +357,31 @@
   font-size: var(--le-fs-xs);
 }
 
+/* 53.5 (lámina 1 «Camino»): Camino, Currículo y Glosario como tres píldoras; la
+   abierta, cian. */
 .viewToggle {
   display: flex;
-  gap: var(--le-space-2xs);
-  padding: var(--le-space-2xs);
-  border: 1px solid var(--le-border);
-  border-radius: var(--le-radius-md);
-  background: var(--le-surface);
+  gap: var(--le-space-xs);
 }
 
 .viewBtn {
   flex: 1;
   min-height: 44px;
-  border-radius: var(--le-radius-sm);
-  color: var(--le-text-muted);
+  border: 1px solid var(--le-neon-line);
+  border-radius: var(--le-radius-full);
+  background: var(--le-s1);
+  color: var(--le-text-secondary);
   font-size: var(--le-fs-sm);
   font-weight: var(--le-fw-semibold);
 }
 
+.viewBtn:hover { border-color: var(--le-neon-line-strong); }
+
 .viewBtnActive {
-  background: var(--le-bg-elevated);
-  color: var(--le-text);
+  border-color: transparent;
+  background: var(--le-cta-bg);
+  color: var(--le-text-inverse);
+  box-shadow: var(--le-cta-glow);
 }
 
 /* Niveles y módulos: una columna con la espina a la izquierda. */
