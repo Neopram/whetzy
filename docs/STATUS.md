@@ -3305,7 +3305,7 @@ Rama `claude/youthful-allen-i8k7zb-auditoria-tracks`, desde `origin/master` (no 
   5 major); dos §7 (10-30) cazaron gemelas que la revisión no vio: misma situación y misma clave que
   reservadas del simulacro o práctica de otra certificación, con otras palabras (Jaccard 0,15–0,47, que
   una guarda léxica no ve). Un juez Sonnet por skill, con vecinas TF-IDF de todo el banco, marcó 31;
-  se reescribieron y la revisión de las nuevas cazó 8 gemelas más, corregidas. Se quitaron 4 sobre
+  con las 14 ya quitadas se escribieron 45 nuevas, y su revisión cazó 8 gemelas más, corregidas. Se quitaron 4 sobre
   modelos de un proveedor concreto (Grok, OpenAI, tabla de regiones), que caducan. Práctica de
   AIF-C01: 225 → 311. Banco: 12.037 → 12.123.
 - Coste: 10,7 M de tokens de subagente, ≈ 125 k por pregunta integrada (PLAN_CONTENIDO §7).
