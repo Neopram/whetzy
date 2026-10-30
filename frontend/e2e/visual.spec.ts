@@ -1,4 +1,5 @@
 import { test, expect, type Page, type Route } from '@playwright/test';
+import { AxeBuilder } from '@axe-core/playwright';
 
 /**
  * 46.5 (docs/PLAN_UI_AVANZADA.md §7): regresión visual. 11 pantallas × 390/1280 ×
@@ -20,6 +21,13 @@ import { test, expect, type Page, type Route } from '@playwright/test';
  *
  * 52.3 (§7) añade Preparación, Práctica y Catálogo, que la serie 52 rediseñó
  * sin baseline: 11 pantallas, 88 capturas.
+ *
+ * 53.4 añade el primer día: el onboarding (objetivo y rutas), una pregunta de la
+ * prueba de nivel y Hoy de un alumno nuevo. 15 pantallas, 120 capturas.
+ *
+ * Con `WHETZY_VISUAL_AXE=1` cada pantalla pasa además axe (WCAG 2.2 AA) sobre la
+ * misma API simulada: `e2e/accessibility.spec.ts` necesita backend y base de
+ * datos, y así se puede comprobar una oleada de UI sin ellos.
  */
 
 const json = (route: Route, body: unknown, status = 200) =>
@@ -29,7 +37,7 @@ const USER = {
   id: 'u-visual', email: 'ana@example.com', username: 'ana', display_name: 'Ana',
   language: 'es', avatar_emoji: '🦊', level: 3, total_xp: 1240, current_streak: 4, max_streak: 9,
   streak_freeze_available: 1, last_active: null, created_at: '2026-01-01T00:00:00Z',
-  is_premium: false, email_verified: true, onboarding_completed_at: '2026-01-02T00:00:00Z',
+  is_premium: false, email_verified: true, onboarding_completed_at: '2026-01-02T00:00:00Z' as string | null,
   target_track_id: 'track01',
 };
 
@@ -67,8 +75,8 @@ const LEAGUE = {
 };
 
 /** Toda la API que tocan estas pantallas; lo que no esté aquí devuelve 404. */
-async function mockApi(page: Page, opts: { signedIn: boolean; lang: 'es' | 'en' }) {
-  const user = { ...USER, language: opts.lang };
+async function mockApi(page: Page, opts: { signedIn: boolean; lang: 'es' | 'en'; user?: Partial<typeof USER> }) {
+  const user = { ...USER, ...opts.user, language: opts.lang };
   await page.route('**/api/v1/**', (route) => {
     const { pathname: p } = new URL(route.request().url());
     const m = route.request().method();
@@ -118,7 +126,16 @@ type Pantalla = {
   id: string; signedIn: boolean; url: string; abre: (page: Page) => Promise<void>; listo: RegExp | string;
   /** Rutas de API propias de esta pantalla, encima de `mockApi` (las últimas mandan). */
   extra?: (page: Page) => Promise<void>;
+  /** Campos de `/auth/me` propios de esta pantalla (un alumno sin onboarding, uno nuevo). */
+  user?: Partial<typeof USER>;
 };
+
+// 53.4: el alumno del primer día. Sin onboarding hecho, o recién terminado: sin
+// racha, sin XP y sin ninguna respuesta; la primera lección sin ver.
+const NUEVO = { level: 1, total_xp: 0, current_streak: 0, max_streak: 0, streak_freeze_available: 0, onboarding_completed_at: '2026-10-21T09:55:00Z' };
+const sinVer = (n: number) => ({ ...skill(n, 0), attempts: 0, correct_count: 0, lesson_seen: false, practice_unlocked: false });
+const startPlacement = (page: Page, trackId: string) =>
+  page.evaluate((id) => (window as unknown as { __whetzyStore: { getState: () => { startPlacement: (x: string) => void } } }).__whetzyStore.getState().startPlacement(id), trackId);
 
 // 52.3 (§7): Preparación necesita una certificación con formato de examen y su
 // preparación por dominios. Solo para esa pantalla: con la certificación en
@@ -172,6 +189,45 @@ const PANTALLAS: Pantalla[] = [
   },
   { id: 'practica', signedIn: true, url: '/', abre: async (p) => { await expect(p.getByTestId('home-next')).toBeVisible(); await goto(p, 'practice'); }, listo: 'text=/Práctica adaptativa|Adaptive practice/' },
   { id: 'catalogo', signedIn: true, url: '/', abre: async (p) => { await expect(p.getByTestId('home-next')).toBeVisible(); await goto(p, 'marketplace'); }, listo: 'text=/Ver temario|View syllabus|See syllabus/' },
+  // 53.4: el primer día.
+  { id: 'onboarding', signedIn: true, url: '/', user: { ...NUEVO, onboarding_completed_at: null }, abre: async () => {}, listo: '[data-testid="onboarding-step"]' },
+  {
+    id: 'onboarding-rutas', signedIn: true, url: '/', user: { ...NUEVO, onboarding_completed_at: null },
+    abre: async (p) => { await p.getByRole('button', { name: /^(Aprender|Learn)$/ }).click(); },
+    listo: '[data-testid="track-track01"]',
+  },
+  {
+    id: 'prueba-nivel', signedIn: true, url: '/',
+    extra: async (p) => {
+      await p.route('**/api/v1/placement/start', (r) => json(r, { session_id: 'p1', track_id: 'track01', question: QUESTION, questions_answered: 3 }));
+    },
+    abre: async (p) => {
+      await expect(p.getByTestId('home-next')).toBeVisible();
+      await startPlacement(p, 'track01');
+      await p.getByRole('button', { name: /^(COMENZAR EXAMEN|START EXAM)$/ }).click();
+    },
+    listo: '[data-testid="placement-option"]',
+  },
+  {
+    id: 'hoy-nuevo', signedIn: true, url: '/', user: NUEVO,
+    extra: async (p) => {
+      await p.route('**/api/v1/progress/dashboard', (r) => json(r, { level: 1, total_xp: 0, current_streak: 0, max_streak: 0, streak_freeze_available: 0, last_active: null, reviews_due: 0, tracks: MASTERY.map((m) => ({ ...m, average_mastery: 0, skills_mastered: 0 })), total_sessions: 0, total_questions_answered: 0, overall_accuracy: 0 }));
+      await p.route('**/api/v1/progress/skills**', (r) => json(r, []));
+      await p.route('**/api/v1/missions', (r) => json(r, [
+        { mission: { id: 'm1', type: 'questions_answered', target_value: 10, xp_reward: 20, name_es: 'Responde 10 preguntas', name_en: 'Answer 10 questions' }, progress: 0, completed: false, date: '2026-10-21' },
+      ]));
+      await p.route('**/api/v1/progress/curriculum**', (r) => json(r, {
+        track_id: 'track01', name_es: 'Python', name_en: 'Python', icon: '🐍', color: '#3776AB', mastery_threshold: 0.8,
+        modules: [{
+          id: 'mod0101', name_es: 'Fundamentos', name_en: 'Basics', order: 1, description_es: 'Variables y tipos', description_en: 'Variables and types',
+          min_mastery_to_unlock: 0, level: 1, average_mastery: 0, status: 'available', prerequisite_id: null, prerequisite_met: true,
+          skills: [sinVer(1), sinVer(2), sinVer(3)],
+        }],
+      }));
+    },
+    abre: async (p) => { await expect(p.getByTestId('home-next')).toBeVisible(); },
+    listo: '[data-testid="home-next"]',
+  },
 ];
 
 for (const lang of ['es', 'en'] as const) {
@@ -190,7 +246,7 @@ for (const lang of ['es', 'en'] as const) {
             // con una baseline en blanco: los errores de página fallan el test.
             const errores: string[] = [];
             page.on('pageerror', (e) => errores.push(e.message));
-            await mockApi(page, { signedIn: s.signedIn, lang });
+            await mockApi(page, { signedIn: s.signedIn, lang, user: s.user });
             await s.extra?.(page);
             await page.goto(s.url);
             await s.abre(page);
@@ -206,6 +262,10 @@ for (const lang of ['es', 'en'] as const) {
             ];
             expect(errores, 'la pantalla lanzó una excepción').toEqual([]);
             await expect(page).toHaveScreenshot(`${s.id}-${lang}-${theme}-${width}.png`, { mask });
+            if (process.env.WHETZY_VISUAL_AXE) {
+              const r = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa']).analyze();
+              expect(r.violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(' ')).join(', ')}`)).toEqual([]);
+            }
           });
         }
       });

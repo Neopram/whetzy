@@ -1,9 +1,15 @@
 /**
  * 52.2a (ADR-82, patrón A): QuestionCard, una pregunta por pantalla con
  * baldosas. Fija las decisiones del prototipo: la barra tiene un segmento por
- * paso y el que aparece entra bajo el dial de efectos; las baldosas son un
- * grupo de radios; las teclas 1–9 eligen y ← o Retroceso vuelven, pero no
- * mientras se escribe en un campo; sin `onBack` las flechas no hacen nada.
+ * paso y el que aparece entra bajo el dial de efectos; las teclas 1–9 eligen
+ * y ← o Retroceso vuelven, pero no mientras se escribe en un campo; sin
+ * `onBack` las flechas no hacen nada.
+ *
+ * 53.4: las baldosas pasan de radios a botones con `aria-pressed`. Elegir
+ * avanza (es una acción) y ← vuelve: en un grupo de radios las flechas mueven
+ * la selección. Así las e2e del onboarding siguen eligiendo por el nombre del
+ * botón. Se añaden los grupos (las rutas por campo), el texto bajo el título y
+ * el botón de volver a la vista.
  */
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
@@ -42,18 +48,55 @@ describe('52.2a: QuestionCard', () => {
     expect(Array.from(container.querySelectorAll('[data-s]')).indexOf(nuevos[0])).toBe(2);
   });
 
-  it('las baldosas son un grupo de radios con el título como nombre', () => {
+  it('las baldosas son botones en un grupo con el título como nombre; la elegida, pulsada', () => {
     card({ value: 'certify' });
-    const grupo = screen.getByRole('radiogroup', { name: '¿Qué quieres conseguir?' });
+    const grupo = screen.getByRole('group', { name: '¿Qué quieres conseguir?' });
     expect(grupo).toBeInTheDocument();
-    expect(screen.getByRole('radio', { name: /Certificarme/ })).toHaveAttribute('aria-checked', 'true');
-    expect(screen.getByRole('radio', { name: /Aprender/ })).toHaveAttribute('aria-checked', 'false');
+    expect(screen.getByRole('button', { name: 'Certificarme' })).toHaveAttribute('aria-pressed', 'true');
+    expect(screen.getByRole('button', { name: 'Aprender' })).toHaveAttribute('aria-pressed', 'false');
+    expect(screen.queryByRole('radio')).toBeNull();
+  });
+
+  it('el nombre de la baldosa es su texto: el número de tecla y el icono no cuentan', () => {
+    card({ options: [{ value: 'learn', label: 'Aprender', icon: '📘' }] });
+    expect(screen.getByRole('button', { name: 'Aprender' })).toBeInTheDocument();
   });
 
   it('pulsar una baldosa la elige', () => {
     const { onSelect } = card();
-    fireEvent.click(screen.getByRole('radio', { name: /Las dos cosas/ }));
+    fireEvent.click(screen.getByRole('button', { name: /Las dos cosas/ }));
     expect(onSelect).toHaveBeenCalledWith('both');
+  });
+
+  it('con backLabel, volver también es un botón a la vista; en el primer paso, no', () => {
+    const { onBack, unmount } = card({ backLabel: 'Volver' });
+    fireEvent.click(screen.getByRole('button', { name: /Volver/ }));
+    expect(onBack).toHaveBeenCalledTimes(1);
+    unmount();
+    card({ backLabel: 'Volver', onBack: undefined });
+    expect(screen.queryByRole('button', { name: /Volver/ })).toBeNull();
+  });
+
+  it('el texto bajo el título se lee', () => {
+    card({ desc: '20 preguntas, unos 10 minutos' });
+    expect(screen.getByText('20 preguntas, unos 10 minutos')).toBeInTheDocument();
+  });
+
+  it('por grupos: un grupo con nombre por campo, su testid, y sin teclas numéricas', () => {
+    const { onSelect, container } = card({
+      options: undefined,
+      groups: [
+        { id: 'prog', title: 'Programación', options: [{ value: 'track01', label: 'Python', testId: 'track-track01' }] },
+        { id: 'sec', title: 'Seguridad', options: [{ value: 'track13', label: 'Ciberseguridad', testId: 'track-track13' }] },
+      ],
+    });
+    expect(screen.getByRole('group', { name: 'Programación' })).toContainElement(screen.getByTestId('track-track01'));
+    expect(screen.getByRole('group', { name: 'Seguridad' })).toContainElement(screen.getByTestId('track-track13'));
+    expect(container.querySelector('[class*="key"]')).toBeNull();
+    expect(fireEvent.keyDown(window, { key: '1' })).toBe(true);
+    expect(onSelect).not.toHaveBeenCalled();
+    fireEvent.click(screen.getByTestId('track-track13'));
+    expect(onSelect).toHaveBeenCalledWith('track13');
   });
 
   it('las teclas 1–N eligen; una de más no hace nada ni se la queda', () => {

@@ -5,6 +5,24 @@ Versioning: [Semantic Versioning](https://semver.org/)
 
 ---
 
+## [Unreleased] — 2026-10-30 (primer día en neón)
+
+**ES**
+
+- Al empezar, cada pregunta va en su tarjeta: una barra por pasos y opciones grandes con su icono. Puedes volver
+  atrás sin perder lo que elegiste, y con teclado eliges con 1–9.
+- Las rutas salen agrupadas por campo, cada una con su icono neón.
+- La prueba de nivel estrena el acabado neón: la pregunta en su tarjeta y cada opción con su letra en un círculo.
+- Hoy lleva su pieza 3D junto al título.
+
+**EN**
+
+- When you start, each question sits on its own card: a progress bar by steps and large options with their icon.
+  You can go back without losing what you chose, and with a keyboard you pick with 1–9.
+- Tracks are grouped by field, each with its neon icon.
+- The placement test gets the neon finish: the question on its card and each option with its letter in a circle.
+- Today shows its 3D piece next to the title.
+
 ## [Unreleased] — 2026-10-30 (portada y acceso en neón)
 
 **ES**

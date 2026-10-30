@@ -1,8 +1,11 @@
 /**
- * 47.5 (ADR-72): las opciones de respuesta van en relieve en las cinco hojas
- * que las tienen (Quiz, Duelo, examen, prueba de nivel y onboarding) y su canto
- * toma el color del estado. Si una vuelve a ser plana, el lenguaje deja de ser
- * uno solo.
+ * 47.5 (ADR-72): las opciones de respuesta van en relieve en las cuatro hojas
+ * que las tienen (Quiz, Duelo, examen y prueba de nivel) y su canto toma el
+ * color del estado. Si una vuelve a ser plana, el lenguaje deja de ser uno solo.
+ *
+ * 53.4: el onboarding ya no tiene opciones de respuesta propias: sus pasos son
+ * baldosas del patrón A (QuestionCard), que no responden a una pregunta con
+ * acierto o fallo. Su caso, que leía `styles/onboarding.css`, sale con esa hoja.
  */
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -43,11 +46,5 @@ describe('opciones en relieve (47.5)', () => {
     const tsx = src('pages/DuelScreen.tsx');
     expect(tsx).toMatch(/styles\.optionWrong/);
     expect(src('pages/DuelScreen.module.css')).toMatch(/\n\.optionWrong \{[^}]*--le-red/);
-  });
-
-  it('onboarding (CSS global): la misma regla, copiada', () => {
-    const css = src('styles/onboarding.css');
-    expect(optionBlock(css)).toMatch(/box-shadow: 0 var\(--le-depth\) 0 var\(--pressable-edge/);
-    expect(css).toMatch(/\.option:active:not\(:disabled\) \{[\s\S]*?--le-depth-pressed/);
   });
 });

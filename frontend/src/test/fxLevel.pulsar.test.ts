@@ -20,7 +20,8 @@ describe('efectos 0: lo que se pulsa se hunde sin animarse', () => {
     expect(src(file)).toMatch(new RegExp(`:global\\(:root\\[data-fx="0"\\]\\) \\.${cls} \\{\\s*transition: none;`));
   });
 
-  it('onboarding (CSS global): la misma regla para su opción', () => {
-    expect(src('styles/onboarding.css')).toMatch(/:root\[data-fx="0"\] \.option \{\s*transition: none;/);
+  // 53.4: el onboarding pasa a las baldosas de QuestionCard, que encogen al pulsarlas.
+  it('las baldosas del patrón A (QuestionCard) tampoco se animan', () => {
+    expect(src('components/common/QuestionCard.module.css')).toMatch(/:global\(:root\[data-fx="0"\]\) \.tile \{\s*transition: none;/);
   });
 });
