@@ -5,17 +5,17 @@ Versioning: [Semantic Versioning](https://semver.org/)
 
 ---
 
-## [Unreleased] — 2026-10-30 (38 preguntas nuevas de PCEP)
+## [Unreleased] — 2026-10-30 (34 preguntas nuevas de PCEP)
 
 **ES**
 
-- PCEP (Python Institute) suma 38 preguntas de práctica nuevas: ahora hay 305. Salen de la documentación oficial de
+- PCEP (Python Institute) suma 34 preguntas de práctica nuevas: ahora hay 301. Salen de la documentación oficial de
   Python, que se enlaza como fuente; casi todas muestran código cuya salida se comprobó ejecutándolo, y 5 son
   ejercicios para completar y ejecutar en el navegador.
 
 **EN**
 
-- PCEP (Python Institute) gains 38 new practice questions, for 305 in total. They come from the official Python
+- PCEP (Python Institute) gains 34 new practice questions, for 301 in total. They come from the official Python
   documentation, which is linked as their source; almost all of them show code whose output was checked by running
   it, and 5 are exercises you complete and run in the browser.
 

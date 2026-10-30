@@ -1,32 +1,5 @@
 [
   {
-    "id": "q090101mc012",
-    "skill_id": "sk090101",
-    "type": "multiple_choice",
-    "difficulty_tier": "easy",
-    "question_es": "¿Qué imprime este código?\n\n```python\nprint(9 // 4, 9 % 4)\n```",
-    "question_en": "What does this code print?\n\n```python\nprint(9 // 4, 9 % 4)\n```",
-    "options_es": [
-      "2 1",
-      "2.25 1",
-      "2.0 1.0",
-      "2.25 0.25"
-    ],
-    "options_en": [
-      "2 1",
-      "2.25 1",
-      "2.0 1.0",
-      "2.25 0.25"
-    ],
-    "correct_index": 0,
-    "correct_answer_es": null,
-    "correct_answer_en": null,
-    "explanation_es": "El operador // hace la división entera: descarta la parte fraccionaria y 9 // 4 da el entero 2. El operador % devuelve el resto de la división, que es 1 (porque 2 * 4 + 1 = 9). Por eso se imprime 2 1. «2.25 1» confunde // con la división normal /, que sí daría 2.25. «2.0 1.0» supone resultados float, pero // entre enteros devuelve un entero. «2.25 0.25» confunde ambos operadores: % no devuelve una fracción sino el resto entero.",
-    "explanation_en": "The // operator performs floor division: it discards the fractional part, so 9 // 4 gives the integer 2. The % operator returns the remainder of the division, which is 1 (because 2 * 4 + 1 = 9). So the output is 2 1. \"2.25 1\" mixes up // with regular division /, which would give 2.25. \"2.0 1.0\" assumes float results, but // on two integers returns an integer. \"2.25 0.25\" confuses both operators: % does not return a fraction but the integer remainder.",
-    "source": "Python Docs — Numbers (https://docs.python.org/3/tutorial/introduction.html#numbers)",
-    "expected_time_ms": 20000
-  },
-  {
     "id": "q090101mc013",
     "skill_id": "sk090101",
     "type": "multiple_choice",
@@ -297,33 +270,6 @@
     "expected_time_ms": 25000
   },
   {
-    "id": "q090202mc013",
-    "skill_id": "sk090202",
-    "type": "multiple_choice",
-    "difficulty_tier": "hard",
-    "question_es": "¿Qué imprime este código?\n\n```python\ntext = \"\"\ni = 0\nwhile i < 3:\n    i += 1\n    while True:\n        text += \"a\"\n        break\n    text += \"b\"\nprint(text)\n```",
-    "question_en": "What does this code print?\n\n```python\ntext = \"\"\ni = 0\nwhile i < 3:\n    i += 1\n    while True:\n        text += \"a\"\n        break\n    text += \"b\"\nprint(text)\n```",
-    "options_es": [
-      "aaa",
-      "a",
-      "abababab",
-      "ababab"
-    ],
-    "options_en": [
-      "aaa",
-      "a",
-      "abababab",
-      "ababab"
-    ],
-    "correct_index": 3,
-    "correct_answer_es": null,
-    "correct_answer_en": null,
-    "explanation_es": "break termina solo el bucle envolvente más cercano, que aquí es el while True interno. Tras cada break el programa sigue en el while externo: añade \"b\" y vuelve a comprobar i < 3. Con i valiendo 1, 2 y 3 hay tres vueltas, y cada una añade \"a\" y \"b\": \"ababab\". \"aaa\" supondría que break salta también el resto de la vuelta externa y no se añade \"b\". \"a\" supondría que break sale de los dos bucles a la vez. \"abababab\" supondría cuatro vueltas, pero la condición i < 3 deja de cumplirse cuando i llega a 3.",
-    "explanation_en": "break terminates only the nearest enclosing loop, which here is the inner while True. After each break the program continues in the outer while: it appends \"b\" and tests i < 3 again. With i becoming 1, 2 and 3 there are three passes, each appending \"a\" and \"b\": \"ababab\". \"aaa\" would mean break also skips the rest of the outer pass so no \"b\" is added. \"a\" would mean break leaves both loops at once. \"abababab\" would mean four passes, but the condition i < 3 stops being true once i reaches 3.",
-    "source": "Python Docs — The break statement (https://docs.python.org/3/reference/simple_stmts.html#the-break-statement)",
-    "expected_time_ms": 30000
-  },
-  {
     "id": "q090203mc012",
     "skill_id": "sk090203",
     "type": "multiple_choice",
@@ -432,33 +378,6 @@
     "expected_time_ms": 25000
   },
   {
-    "id": "q090302mc014",
-    "skill_id": "sk090302",
-    "type": "multiple_choice",
-    "difficulty_tier": "hard",
-    "question_es": "¿Qué imprime este código?\n\n```python\nd = {(1, [2]): \"a\"}\nprint(d)\n```",
-    "question_en": "What does this code print?\n\n```python\nd = {(1, [2]): \"a\"}\nprint(d)\n```",
-    "options_es": [
-      "{(1, [2]): 'a'}",
-      "error: TypeError",
-      "error: ValueError",
-      "error: KeyError"
-    ],
-    "options_en": [
-      "{(1, [2]): 'a'}",
-      "error: TypeError",
-      "error: ValueError",
-      "error: KeyError"
-    ],
-    "correct_index": 1,
-    "correct_answer_es": null,
-    "correct_answer_en": null,
-    "explanation_es": "Usar una tupla como clave de diccionario exige calcular su hash, y intentar obtener el hash de una secuencia inmutable que contiene valores no hashables (aquí la lista `[2]`) produce TypeError, así que el diccionario nunca se crea. No se imprime el diccionario porque falla antes de llegar a `print`. No es ValueError, que se usa para valores de tipo correcto pero inadecuado, ni KeyError, que aparece al consultar una clave inexistente y aquí no se consulta ninguna.",
-    "explanation_en": "Using a tuple as a dictionary key requires computing its hash, and trying to hash an immutable sequence that contains unhashable values (here the list `[2]`) results in TypeError, so the dictionary is never created. The dictionary is not printed because the code fails before reaching `print`. It is not ValueError, which is for a value of the right type but unsuitable content, nor KeyError, which appears when looking up a missing key and no lookup happens here.",
-    "source": "Python Docs — Immutable Sequence Types (https://docs.python.org/3/builtins/stdtypes.html#immutable-sequence-types)",
-    "expected_time_ms": 30000
-  },
-  {
     "id": "q090303mc014",
     "skill_id": "sk090303",
     "type": "multiple_choice",
@@ -565,33 +484,6 @@
     "explanation_en": "If `__all__` is not defined, the public names are all the names in the module's namespace that do not begin with an underscore. So `calc` and `PI` are bound, but `_helper` is not. Binding all three names is wrong because `_helper` is excluded by its leading underscore. Binding only `_helper` inverts the rule: a leading underscore excludes a name instead of marking it as exported, and `calc` and `PI` are imported. Requiring `__all__` is wrong: it is optional, and when it is missing the underscore rule applies.",
     "source": "Python Docs — The import statement (https://docs.python.org/3/reference/simple_stmts.html#the-import-statement)",
     "expected_time_ms": 20000
-  },
-  {
-    "id": "q090204mc012",
-    "skill_id": "sk090204",
-    "type": "multiple_choice",
-    "difficulty_tier": "hard",
-    "question_es": "¿Qué imprime este código?\n\n```python\nname = \"Ana\"\n\ndef hi(who=name):\n    print(who)\n\nname = \"Luis\"\nhi()\n```",
-    "question_en": "What does this code print?\n\n```python\nname = \"Ana\"\n\ndef hi(who=name):\n    print(who)\n\nname = \"Luis\"\nhi()\n```",
-    "options_es": [
-      "Luis",
-      "None",
-      "error: NameError",
-      "Ana"
-    ],
-    "options_en": [
-      "Luis",
-      "None",
-      "error: NameError",
-      "Ana"
-    ],
-    "correct_index": 3,
-    "correct_answer_es": null,
-    "correct_answer_en": null,
-    "explanation_es": "El valor por defecto se evalúa en el momento de definir la función, cuando `name` valía \"Ana\", y ese valor queda guardado. Reasignar `name` después no cambia el parámetro, así que `hi()` imprime Ana. \"Luis\" sería cierto solo si el valor por defecto se evaluara en cada llamada, lo cual no ocurre. \"None\" no aparece: `print(who)` imprime el valor guardado, que es una cadena, no None. No hay NameError: `name` existía cuando se ejecutó el `def`.",
-    "explanation_en": "The default value is evaluated at the point of function definition, when `name` was \"Ana\", and that value is kept. Reassigning `name` later does not change the parameter, so `hi()` prints Ana. \"Luis\" would only be right if the default were re-evaluated on every call, which does not happen. \"None\" does not appear: `print(who)` prints the stored value, which is a string, not None. There is no NameError: `name` existed when the `def` ran.",
-    "source": "Python Docs — Default Argument Values (https://docs.python.org/3/tutorial/controlflow.html#default-argument-values)",
-    "expected_time_ms": 30000
   },
   {
     "id": "q090204mc013",

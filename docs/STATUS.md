@@ -3408,7 +3408,7 @@ Rama `claude/youthful-allen-i8k7zb-auditoria-tracks`, desde `origin/master` (no 
 - Visual 88/88 sin regenerar: no cambia ninguna pantalla.
 - axe 0 en `/_ui`, en oscuro y claro, y 0 imágenes rotas.
 
-## 2026-10-30 — Contenido: lote 2 de ADR-85, PCEP +38
+## 2026-10-30 — Contenido: lote 2 de ADR-85, PCEP +34
 
 - El dueño dio el «sí» al lote 2. track09 PCEP: 33 preguntas nuevas en `practica_37_10.json`, de la documentación
   de Python 3.15 (PSF, variante `reusar`: cada pregunta trae una cita literal de su fragmento, comprobada a máquina).
@@ -3421,5 +3421,7 @@ Rama `claude/youthful-allen-i8k7zb-auditoria-tracks`, desde `origin/master` (no 
   escritas → 33 integradas. Las 33 bajaban la práctica ejecutable de PCEP a 13,9 %, por debajo de su suelo de 15 %
   (`check_question_bank`, que solo sube): se escribieron 7 ejecutables `fill_blank_exec` (escritor, revisor y
   corrector Sonnet, cada relleno ejecutado), y el juez de gemelas quitó 2. Ejecutable 47/307 = 15,3 %.
-  Práctica 267 → 305; banco 12.123 → 12.161.
+  El §7 refutó 4 de las 33 por gemelas del track01 (valor por defecto evaluado al definir, `break` en bucles
+  anidados, `//` y `%`, tupla con una lista como clave): fuera. Ejecutable 47/303 = 15,5 %.
+  Práctica 267 → 301; banco 12.123 → 12.157.
 - Coste: 12,8 M de tokens de subagente, ≈ 338 k por pregunta integrada (PLAN_CONTENIDO §7).
