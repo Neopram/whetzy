@@ -3300,8 +3300,9 @@ Rama `claude/youthful-allen-i8k7zb-auditoria-tracks`, desde `origin/master` (no 
 
 - El dueño levanta la pausa de ADR-62 («procede con contenido»): por lotes y empezando por la práctica de
   certificación. Las 821 reservadas siguen siendo suyas.
-- Lote 1, track11 AIF-C01: 90 preguntas nuevas en `practica_37_10.json`, escritas por Sonnet desde 197
+- Lote 1, track11 AIF-C01: 76 preguntas nuevas (90 escritas; el §7 y una guarda de similitud cazaron 14
+  gemelas: 5 de reservadas del simulacro y 9 de la práctica de MLA-C01, quitadas el 10-30) en `practica_37_10.json`, escritas por Sonnet desde 197
   fragmentos de `docs.aws.amazon.com` con la variante `cita` (redacción propia). Revisión: 0 blocker y
-  5 major, todos corregidos; 0 descartadas. Práctica de AIF-C01: 225 → 315. Banco: 12.037 → 12.127.
+  5 major, todos corregidos; 0 descartadas. Práctica de AIF-C01: 225 → 301. Banco: 12.037 → 12.113.
 - Coste: 4,7 M de tokens de subagente, ≈ 52 k por pregunta (PLAN_CONTENIDO §7).
 

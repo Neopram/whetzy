@@ -216,33 +216,6 @@
     "expected_time_ms": 60000
   },
   {
-    "id": "q110102mc018",
-    "skill_id": "sk110102",
-    "type": "multiple_choice",
-    "difficulty_tier": "medium",
-    "question_es": "Un equipo de ciencia de datos trabaja con datos tabulares y quiere usar un algoritmo integrado de SageMaker basado en una arquitectura de deep learning. ¿Cuál encaja mejor?",
-    "question_en": "A data science team works with tabular data and wants to use a SageMaker built-in algorithm based on a deep learning architecture. Which one fits best?",
-    "options_es": [
-      "XGBoost, que combina un conjunto de modelos de árboles más débiles",
-      "Linear Learner, que ajusta una función lineal a los datos",
-      "TabTransformer, construido sobre Transformers con autoatención",
-      "K-Nearest Neighbors, que promedia los puntos etiquetados más cercanos"
-    ],
-    "options_en": [
-      "XGBoost, which combines an ensemble of weaker tree models",
-      "Linear Learner, which fits a linear function to the data",
-      "TabTransformer, which is built on self-attention Transformers",
-      "K-Nearest Neighbors, which averages the nearest labeled points"
-    ],
-    "correct_index": 2,
-    "correct_answer_es": null,
-    "correct_answer_en": null,
-    "explanation_es": "TabTransformer es una arquitectura profunda para datos tabulares basada en Transformers con autoatención, por lo que es la opción de deep learning. XGBoost se apoya en árboles, Linear Learner en una función lineal y k-NN en los puntos vecinos, y ninguno es una red neuronal profunda.",
-    "explanation_en": "TabTransformer is a deep architecture for tabular data built on Transformers with self-attention, which makes it the deep learning choice. XGBoost relies on trees, Linear Learner on a linear function and k-NN on neighboring points, and none of them is a deep neural network.",
-    "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/algos.html",
-    "expected_time_ms": 60000
-  },
-  {
     "id": "q110102mc019",
     "skill_id": "sk110102",
     "type": "multiple_choice",
@@ -349,87 +322,6 @@
     "explanation_en": "Inference is when a foundation model produces an output, the response, from an input, the prompt. Changing values with labeled data is customization, comparing outputs is evaluation, and reserved capacity is Provisioned Throughput.",
     "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/key-definitions.html",
     "expected_time_ms": 45000
-  },
-  {
-    "id": "q110103mc017",
-    "skill_id": "sk110103",
-    "type": "multiple_choice",
-    "difficulty_tier": "medium",
-    "question_es": "Un equipo usa un modelo fundacional para clasificar tickets de soporte y necesita respuestas lo más deterministas y repetibles posible. ¿Qué ajuste de parámetros de inferencia es el más adecuado?",
-    "question_en": "A team uses a foundation model to classify support tickets and needs responses to be as deterministic and repeatable as possible. Which inference parameter adjustment fits best?",
-    "options_es": [
-      "Subir la temperatura para aplanar la distribución de probabilidad",
-      "Aumentar Top K para que el modelo considere más candidatos",
-      "Bajar la temperatura para favorecer los tokens más probables",
-      "Subir Top P para abarcar una parte mayor de la distribución"
-    ],
-    "options_en": [
-      "Raise the temperature to flatten the probability distribution",
-      "Increase Top K so the model considers more candidates",
-      "Lower the temperature to favor the most probable tokens",
-      "Raise Top P to cover a larger share of the distribution"
-    ],
-    "correct_index": 2,
-    "correct_answer_es": null,
-    "correct_answer_en": null,
-    "explanation_es": "Una temperatura baja hace más pronunciada la distribución y el modelo tiende a elegir los tokens más probables, lo que da respuestas más deterministas. Subir la temperatura, Top K o Top P amplía el abanico de tokens posibles y aumenta la variación.",
-    "explanation_en": "A low temperature sharpens the distribution, so the model leans toward the likeliest tokens and answers become more deterministic. Raising the temperature, Top K or Top P widens the set of possible tokens and adds variation.",
-    "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/inference-parameters.html",
-    "expected_time_ms": 60000
-  },
-  {
-    "id": "q110103mc018",
-    "skill_id": "sk110103",
-    "type": "multiple_choice",
-    "difficulty_tier": "medium",
-    "question_es": "Una aplicación pide a un modelo que redacte un resumen y debe cortar la generación en cuanto aparezca una marca de fin definida por el desarrollador. ¿Qué parámetro de inferencia debe configurar?",
-    "question_en": "An application asks a model to write a summary and must cut generation off as soon as a developer-defined end marker appears. Which inference parameter should it configure?",
-    "options_es": [
-      "Una penalización por tokens repetidos",
-      "Un valor máximo de tokens en la respuesta",
-      "Un valor mínimo de tokens en la respuesta",
-      "Una secuencia de parada con esa marca"
-    ],
-    "options_en": [
-      "A penalty for repeated tokens",
-      "A maximum token count for the response",
-      "A minimum token count for the response",
-      "A stop sequence containing that marker"
-    ],
-    "correct_index": 3,
-    "correct_answer_es": null,
-    "correct_answer_en": null,
-    "explanation_es": "Una secuencia de parada indica al modelo que deje de generar justo después de producir esa cadena concreta. El máximo de tokens corta por longitud, no por contenido; el mínimo obliga a generar más, y la penalización solo desalienta repeticiones.",
-    "explanation_en": "A stop sequence tells the model to stop generating right after it produces that specific string. A maximum token count cuts by length rather than content, a minimum forces longer output, and a penalty only discourages repetition.",
-    "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/inference-parameters.html",
-    "expected_time_ms": 60000
-  },
-  {
-    "id": "q110103mc019",
-    "skill_id": "sk110103",
-    "type": "multiple_choice",
-    "difficulty_tier": "medium",
-    "question_es": "Una empresa personalizó un modelo en Amazon Bedrock con sus propios datos de entrenamiento y validación y ahora quiere usarlo para inferencia. ¿Qué debe hacer?",
-    "question_en": "A company customized a model in Amazon Bedrock with its own training and validation data and now wants to use it for inference. What must it do?",
-    "options_es": [
-      "Enviar los detalles del caso de uso antes de poder invocarlo",
-      "Crear una base de conocimiento con un modelo de embeddings",
-      "Comprar Provisioned Throughput para el modelo personalizado",
-      "Ejecutarlo desde la consola usando solo el ID del modelo base"
-    ],
-    "options_en": [
-      "Submit use case details before it can be invoked",
-      "Create a knowledge base with an embeddings model",
-      "Buy Provisioned Throughput for the custom model",
-      "Run it from the console using only the base model's ID"
-    ],
-    "correct_index": 2,
-    "correct_answer_es": null,
-    "correct_answer_en": null,
-    "explanation_es": "Para usar un modelo personalizado hay que comprar Provisioned Throughput; el ARN del modelo aprovisionado resultante sirve como ID del modelo. Enviar los detalles del caso de uso es un requisito que puede aplicar a quienes usan por primera vez modelos de Anthropic, y la base de conocimiento es otra función distinta.",
-    "explanation_en": "A customized model can only be used after buying Provisioned Throughput for it, and the resulting provisioned model ARN serves as the model ID. Submitting use case details is a requirement that may apply to first-time users of Anthropic models, and a knowledge base is a separate feature.",
-    "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/foundation-models-reference.html",
-    "expected_time_ms": 60000
   },
   {
     "id": "q110103mc020",
@@ -563,60 +455,6 @@
     "correct_answer_en": null,
     "explanation_es": "La línea base se calcula con el conjunto de datos de entrenamiento y de ella salen métricas y restricciones sugeridas. Las predicciones posteriores, en tiempo real o por lotes, se comparan con esas restricciones y las que quedan fuera se informan como infracciones. Las solicitudes en producción son lo que se compara, no la referencia, y ni el conjunto de validación ni los registros de CloudWatch la originan.",
     "explanation_en": "The baseline is computed from the training dataset and yields metrics and suggested constraints. Later predictions, real-time or batch, are compared against those constraints, and any that fall outside are reported as violations. Production requests are what gets compared, not the reference, and neither a validation set nor CloudWatch logs produce it.",
-    "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/model-monitor.html",
-    "expected_time_ms": 60000
-  },
-  {
-    "id": "q110104mc019",
-    "skill_id": "sk110104",
-    "type": "multiple_choice",
-    "difficulty_tier": "medium",
-    "question_es": "Un equipo que ya usa SageMaker Model Monitor observa que el porcentaje de predicciones correctas de su modelo en producción baja respecto a semanas anteriores, y quiere recibir alertas cuando eso ocurra. ¿Qué tipo de monitoreo debe configurar?",
-    "question_en": "A team that already uses SageMaker Model Monitor notices that the share of correct predictions from its production model is dropping compared with previous weeks, and wants alerts when that happens. Which type of monitoring should it set up?",
-    "options_es": [
-      "Monitoreo de deriva de sesgo",
-      "Monitoreo de calidad de datos",
-      "Monitoreo de calidad del modelo",
-      "Monitoreo de deriva de atribución de características"
-    ],
-    "options_en": [
-      "Bias drift monitoring",
-      "Data quality monitoring",
-      "Model quality monitoring",
-      "Feature attribution drift monitoring"
-    ],
-    "correct_index": 2,
-    "correct_answer_es": null,
-    "correct_answer_en": null,
-    "explanation_es": "El monitoreo de calidad del modelo vigila la deriva en métricas de calidad como la exactitud, que mide el porcentaje de aciertos. El de calidad de datos vigila la deriva en los datos, el de deriva de sesgo observa el sesgo en las predicciones y el de atribución de características vigila la deriva de dicha atribución.",
-    "explanation_en": "Model quality monitoring tracks drift in quality metrics such as accuracy, which measures the share of correct predictions. Data quality monitoring tracks drift in the data, bias drift monitoring watches bias in predictions, and feature attribution drift monitoring tracks drift in that attribution.",
-    "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/model-monitor.html",
-    "expected_time_ms": 60000
-  },
-  {
-    "id": "q110104mc020",
-    "skill_id": "sk110104",
-    "type": "multiple_choice",
-    "difficulty_tier": "medium",
-    "question_es": "Un equipo que ya usa Amazon SageMaker Model Monitor tiene un modelo de clasificación de imágenes en un endpoint en tiempo real: recibe fotos y devuelve una etiqueta. ¿Qué podrá hacer el servicio con este modelo?",
-    "question_en": "A team that already uses Amazon SageMaker Model Monitor has an image classification model on a real-time endpoint: it receives photos and returns a label. What will the service be able to do with this model?",
-    "options_es": [
-      "Calcular métricas de las etiquetas de salida, pero no de las imágenes de entrada",
-      "Calcular métricas de las imágenes de entrada, pero no de las etiquetas de salida",
-      "Rechazar el modelo porque solo admite entradas tabulares",
-      "Calcular métricas de entrada y salida por igual"
-    ],
-    "options_en": [
-      "Compute metrics for the output labels, but not for the input images",
-      "Compute metrics for the input images, but not for the output labels",
-      "Reject the model because it only accepts tabular inputs",
-      "Compute metrics for input and output alike"
-    ],
-    "correct_index": 0,
-    "correct_answer_es": null,
-    "correct_answer_en": null,
-    "explanation_es": "Model Monitor solo calcula métricas y estadísticas sobre datos tabulares. Por eso un modelo de imágenes sí puede monitorearse, pero únicamente a partir de su salida, ya que la imagen de entrada queda fuera del cálculo. No se rechaza el modelo y tampoco se miden ambos lados por igual.",
-    "explanation_en": "Model Monitor only computes metrics and statistics on tabular data. That is why an image model can still be monitored, but only through its output, because the input image falls outside the computation. The model is not rejected, and both sides are not measured alike.",
     "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/model-monitor.html",
     "expected_time_ms": 60000
   },
@@ -1647,60 +1485,6 @@
     "expected_time_ms": 45000
   },
   {
-    "id": "q110301mc017",
-    "skill_id": "sk110301",
-    "type": "multiple_choice",
-    "difficulty_tier": "medium",
-    "question_es": "Un desarrollador quiere entender qué ocurre en tiempo de ejecución cuando un usuario envía una pregunta a una aplicación que usa una base de conocimiento. ¿Qué secuencia es la correcta?",
-    "question_en": "A developer wants to understand what happens at runtime when a user sends a question to an application that uses a knowledge base. Which sequence is correct?",
-    "options_es": [
-      "La pregunta se convierte en vector, se buscan fragmentos similares en el índice y se añaden al prompt del modelo",
-      "El modelo responde primero por su cuenta y después se buscan fragmentos en el índice para comprobar su respuesta",
-      "El modelo se reentrena con la pregunta del usuario y después consulta el índice vectorial para poder responderla",
-      "Los fragmentos se comparan solo por palabras exactas, sin convertir la pregunta en vector, y se envían aparte al usuario"
-    ],
-    "options_en": [
-      "The question is turned into a vector, similar chunks are found in the index, and they are added to the model's prompt",
-      "The model answers first on its own and then chunks are looked up in the index to check its answer",
-      "The model is retrained with the user's question and then queries the vector index in order to answer it",
-      "Chunks are compared by exact words only, without turning the question into a vector, and are sent separately to the user"
-    ],
-    "correct_index": 0,
-    "correct_answer_es": null,
-    "correct_answer_en": null,
-    "explanation_es": "En ejecución un modelo de embeddings convierte la pregunta en un vector, se consulta el índice para hallar fragmentos semánticamente cercanos y estos se suman al prompt antes de que el modelo genere la respuesta. Las otras secuencias verifican después de responder, reentrenan el modelo o saltan la comparación de vectores, y nada de eso es como funciona la recuperación.",
-    "explanation_en": "At runtime an embedding model turns the question into a vector, the index is queried for semantically close chunks, and these are added to the prompt before the model generates the response. The other sequences check after answering, retrain the model or skip vector comparison, and none of that is how retrieval works.",
-    "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-how-it-works.html",
-    "expected_time_ms": 60000
-  },
-  {
-    "id": "q110301mc018",
-    "skill_id": "sk110301",
-    "type": "multiple_choice",
-    "difficulty_tier": "medium",
-    "question_es": "Una empresa necesita elegir y operar el almacén vectorial y decidir cómo se parsean e indexan los datos en Amazon Bedrock. ¿Qué tipo de base de conocimiento encaja?",
-    "question_en": "A company needs to choose and operate the vector store and decide how data is parsed and indexed in Amazon Bedrock. Which type of knowledge base fits?",
-    "options_es": [
-      "Una base administrada, porque el servicio se encarga de la ingesta, la indexación y el almacenamiento",
-      "Una base administrada integrada con AgentCore Gateway, pensada para exponer la base como herramienta",
-      "Ninguna, porque Bedrock no permite controlar la ingesta ni elegir el almacén vectorial",
-      "Una base administrada por el cliente, donde la empresa gestiona el flujo RAG y su infraestructura"
-    ],
-    "options_en": [
-      "A managed one, because the service takes care of ingestion, indexing and storage",
-      "A managed one integrated with AgentCore Gateway, designed to expose the knowledge base as a tool",
-      "None, because Bedrock does not let you control ingestion or pick the vector store",
-      "A customer-managed one, where the company runs the RAG pipeline and its infrastructure"
-    ],
-    "correct_index": 3,
-    "correct_answer_es": null,
-    "correct_answer_en": null,
-    "explanation_es": "En la base administrada por el cliente, la empresa monta y opera su flujo RAG, incluido el almacén vectorial, y controla la ingesta, el parseo y la indexación. En la administrada, Bedrock asume esas tareas, y su integración con AgentCore Gateway sirve para otra cosa. Tampoco es cierto que Bedrock no ofrezca ese control.",
-    "explanation_en": "In a customer-managed knowledge base the company builds and operates its RAG pipeline, vector store included, and controls ingestion, parsing and indexing. In a managed one Bedrock takes over those tasks, and its AgentCore Gateway integration serves another purpose. It is also untrue that Bedrock offers no such control.",
-    "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base.html",
-    "expected_time_ms": 60000
-  },
-  {
     "id": "q110301mc019",
     "skill_id": "sk110301",
     "type": "multiple_choice",
@@ -1917,87 +1701,6 @@
     "expected_time_ms": 60000
   },
   {
-    "id": "q110302mc021",
-    "skill_id": "sk110302",
-    "type": "multiple_choice",
-    "difficulty_tier": "medium",
-    "question_es": "Un equipo quiere alinear un modelo fundacional de Amazon Bedrock con su caso de uso. No dispone de pares de entrada y salida etiquetados, pero puede medir automáticamente si cada respuesta cumple su criterio de calidad. ¿Qué método de personalización encaja mejor?",
-    "question_en": "A team wants to align an Amazon Bedrock foundation model with its use case. It has no labeled input-output pairs, but it can automatically measure whether each response meets its quality criterion. Which customization method fits best?",
-    "options_es": [
-      "Ajuste fino supervisado, porque aprende de ejemplos etiquetados de las salidas esperadas",
-      "Ajuste fino por refuerzo, porque aprende de las puntuaciones de funciones de recompensa",
-      "Destilación, porque transfiere conocimiento de un modelo grande a otro más pequeño y barato",
-      "Entrenar desde cero un modelo nuevo, en lugar de personalizar un modelo fundacional de Bedrock"
-    ],
-    "options_en": [
-      "Supervised fine-tuning, because it learns from labeled examples of expected outputs",
-      "Reinforcement fine-tuning, because it learns from scores given by reward functions",
-      "Distillation, because it transfers knowledge from a large model to a smaller cheaper one",
-      "Training a brand-new model from scratch, instead of customizing a Bedrock foundation model"
-    ],
-    "correct_index": 1,
-    "correct_answer_es": null,
-    "correct_answer_en": null,
-    "explanation_es": "El ajuste fino por refuerzo no necesita pares etiquetados: el modelo mejora de forma iterativa con las puntuaciones que le dan las funciones de recompensa. El supervisado sí exige ejemplos etiquetados, la destilación sirve para obtener un modelo estudiante más pequeño a partir de uno maestro, y entrenar desde cero ni siquiera personaliza un modelo fundacional.",
-    "explanation_en": "Reinforcement fine-tuning does not need labeled pairs: the model improves iteratively from the scores that reward functions give it. The supervised kind does require labeled examples, distillation is meant to produce a smaller student model from a teacher, and training from scratch does not customize a foundation model at all.",
-    "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/custom-models.html",
-    "expected_time_ms": 60000
-  },
-  {
-    "id": "q110303mc016",
-    "skill_id": "sk110303",
-    "type": "multiple_choice",
-    "difficulty_tier": "easy",
-    "question_es": "En la terminología de Amazon SageMaker Clarify, ¿qué es una faceta (facet)?",
-    "question_en": "In Amazon SageMaker Clarify terminology, what is a facet?",
-    "options_es": [
-      "La puntuación numérica que resume qué tan grande es un posible sesgo",
-      "Una columna con los atributos respecto a los cuales se evalúa el sesgo",
-      "El valor de etiqueta que el modelo predice para cada muestra",
-      "Un conjunto de métricas agrupadas en un informe para un dataset y un modelo"
-    ],
-    "options_en": [
-      "The numeric score that summarizes how large a potential bias is",
-      "A column holding the attributes against which bias is evaluated",
-      "The label value the model predicts for each sample",
-      "A set of metrics bundled into a report for a dataset and a model"
-    ],
-    "correct_index": 1,
-    "correct_answer_es": null,
-    "correct_answer_en": null,
-    "explanation_es": "Una faceta es la columna que contiene los atributos (por ejemplo, la edad o el tramo de ingresos) sobre los que se comprueba si hay sesgo. La puntuación numérica es una métrica de sesgo, lo que el modelo predice para cada muestra es la etiqueta predicha, y el conjunto de métricas agrupadas es un informe de sesgo.",
-    "explanation_en": "A facet is the column that contains the attributes (for example age or income bracket) for which bias is checked. The numeric score is a bias metric, what the model predicts for each sample is the predicted label, and the bundle of metrics is a bias report.",
-    "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/clarify-detect-data-bias.html",
-    "expected_time_ms": 45000
-  },
-  {
-    "id": "q110303mc017",
-    "skill_id": "sk110303",
-    "type": "multiple_choice",
-    "difficulty_tier": "medium",
-    "question_es": "Un equipo de ciencia de datos acaba de reunir un conjunto de entrenamiento y quiere comprobar si tiene sesgo antes de entrenar ningún modelo. ¿Qué enfoque de Amazon SageMaker Clarify encaja?",
-    "question_en": "A data science team has just assembled a training dataset and wants to check it for bias before training any model. Which Amazon SageMaker Clarify approach fits?",
-    "options_es": [
-      "Métricas de sesgo previas al entrenamiento, calculadas sobre los datos sin procesar",
-      "Métricas de sesgo posteriores al entrenamiento, que comparan entre grupos las etiquetas que predice el modelo ya entrenado",
-      "Monitorización del sesgo frente a líneas base en un endpoint que ya atiende predicciones en producción",
-      "Una comparación entre facetas de la probabilidad predicha para cada muestra por un modelo ya entrenado"
-    ],
-    "options_en": [
-      "Pre-training bias metrics, computed on the raw data",
-      "Post-training bias metrics, which compare the labels the trained model predicts across groups",
-      "Bias monitoring against baselines on an endpoint that is already serving predictions in production",
-      "A comparison across facets of the probability that an already trained model predicts for each sample"
-    ],
-    "correct_index": 0,
-    "correct_answer_es": null,
-    "correct_answer_en": null,
-    "explanation_es": "Las métricas previas al entrenamiento se calculan sobre los datos sin procesar y no necesitan ninguna salida de un modelo, así que sirven antes de entrenar. Las métricas posteriores, la monitorización de un endpoint y las probabilidades predichas exigen un modelo entrenado o desplegado, que aún no existe en este caso.",
-    "explanation_en": "Pre-training metrics are computed on the raw data and need no model output, so they work before any training happens. Post-training metrics, endpoint monitoring and predicted probabilities all require a trained or deployed model, which does not exist yet in this case.",
-    "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/clarify-detect-data-bias.html",
-    "expected_time_ms": 60000
-  },
-  {
     "id": "q110303mc018",
     "skill_id": "sk110303",
     "type": "multiple_choice",
@@ -2079,60 +1782,6 @@
     "expected_time_ms": 60000
   },
   {
-    "id": "q110303mc021",
-    "skill_id": "sk110303",
-    "type": "multiple_choice",
-    "difficulty_tier": "medium",
-    "question_es": "Un equipo de cumplimiento necesita un historial fiable de cómo ha cambiado la ficha de un modelo. Un desarrollador edita el texto de usos previstos de una ficha existente y, más tarde, un aprobador solo cambia su estado de aprobación. ¿Qué ocurre en Amazon SageMaker Model Cards?",
-    "question_en": "A compliance team needs a trustworthy history of how a model card has changed. A developer edits the intended uses text of an existing card, and later an approver only changes its approval status. What happens in Amazon SageMaker Model Cards?",
-    "options_es": [
-      "Ambos cambios sobrescriben la ficha en el mismo sitio, de modo que solo se conserva el contenido más reciente",
-      "Ambos cambios crean una versión nueva de la ficha, igual que cualquier otra modificación",
-      "La edición del contenido crea una versión nueva, pero el cambio del estado de aprobación no",
-      "Solo el cambio del estado de aprobación crea una versión nueva; las ediciones de contenido se guardan en el mismo sitio"
-    ],
-    "options_en": [
-      "Both changes overwrite the card in place, so only the latest content is kept",
-      "Both changes create a new version of the card, like any other modification",
-      "The content edit creates a new version, but the approval status change does not",
-      "Only the approval status change creates a new version; content edits are saved in place"
-    ],
-    "correct_index": 2,
-    "correct_answer_es": null,
-    "correct_answer_en": null,
-    "explanation_es": "Cada edición del contenido de una ficha genera una versión adicional, lo que deja un registro inmutable de los cambios del modelo; el cambio del estado de aprobación es la excepción y no crea versión. Por eso no se sobrescribe en el mismo sitio, no todo cambio se trata igual, y la exportación a PDF no tiene que ver con el versionado.",
-    "explanation_en": "Each edit to a card's content produces an additional version, leaving an immutable record of the model's changes; changing the approval status is the exception and creates no version. So nothing is overwritten in place, not every change is treated the same, and exporting to PDF has nothing to do with versioning.",
-    "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/model-cards.html",
-    "expected_time_ms": 60000
-  },
-  {
-    "id": "q110304mc016",
-    "skill_id": "sk110304",
-    "type": "multiple_choice",
-    "difficulty_tier": "easy",
-    "question_es": "Según el modelo de responsabilidad compartida de AWS, ¿qué le corresponde al cliente que usa Amazon Bedrock?",
-    "question_en": "Under the AWS shared responsibility model, what is the customer's job when using Amazon Bedrock?",
-    "options_es": [
-      "Proteger la infraestructura física y de red que ejecuta los servicios de AWS",
-      "Contratar a los auditores externos que comprueban la seguridad de AWS",
-      "Aplicar los parches de seguridad en los centros de datos de AWS",
-      "Evaluar la sensibilidad de sus datos y cumplir la normativa aplicable"
-    ],
-    "options_en": [
-      "Protect the physical and network infrastructure that runs AWS services",
-      "Hire the outside auditors who check the security of AWS itself",
-      "Apply security patches in the data centers operated by AWS",
-      "Assess how sensitive its data is and follow the laws that apply"
-    ],
-    "correct_index": 3,
-    "correct_answer_es": null,
-    "correct_answer_en": null,
-    "explanation_es": "AWS se encarga de la seguridad de la nube: la infraestructura y las auditorías de terceros sobre sus propios controles. La seguridad en la nube depende del cliente: la sensibilidad de sus datos, sus requisitos internos y las leyes y reglamentos que le afecten. Las otras opciones tratan de la infraestructura y de las auditorías de AWS, que no son tareas del cliente.",
-    "explanation_en": "AWS handles security of the cloud: the infrastructure and the third-party audits of its own controls. Security in the cloud falls to the customer: how sensitive the data is, internal requirements and the laws and regulations that apply. The other options deal with AWS infrastructure and AWS audits, which are not customer tasks.",
-    "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/security.html",
-    "expected_time_ms": 45000
-  },
-  {
     "id": "q110304mc017",
     "skill_id": "sk110304",
     "type": "multiple_choice",
@@ -2212,33 +1861,6 @@
     "explanation_en": "Amazon Macie analyzes S3 objects to find sensitive data and creates a finding when it detects any. AWS Artifact delivers compliance reports and manages agreements, but it does not examine data; the other two options deal with permissions and model tracking, not with bucket contents.",
     "source": "https://docs.aws.amazon.com/macie/latest/user/what-is-macie.html",
     "expected_time_ms": 45000
-  },
-  {
-    "id": "q110304mc020",
-    "skill_id": "sk110304",
-    "type": "multiple_choice",
-    "difficulty_tier": "medium",
-    "question_es": "Una empresa de salud quiere usar en Amazon Bedrock un modelo de un proveedor externo, pero su equipo legal teme que ese proveedor pueda leer los prompts y las respuestas de los clientes. ¿Cuál de estas afirmaciones sobre Bedrock responde a esa preocupación?",
-    "question_en": "A healthcare company wants to use a third-party provider's model in Amazon Bedrock, but its legal team fears that the provider could read customers' prompts and responses. Which of these statements about Bedrock addresses that concern?",
-    "options_es": [
-      "El proveedor recibe un registro cifrado de cada prompt para auditar el uso de su modelo",
-      "El proveedor entra en las cuentas de despliegue, pero solo con permisos temporales de lectura",
-      "El proveedor aloja el modelo en su propia cuenta y Bedrock solo reenvía las solicitudes",
-      "Bedrock despliega el modelo en cuentas que opera él y a las que el proveedor no accede"
-    ],
-    "options_en": [
-      "The provider receives an encrypted log of every prompt to audit how its model is used",
-      "The provider enters the deployment accounts, but only with temporary read-only permissions",
-      "The provider hosts the model in its own account and Bedrock only forwards the requests",
-      "Bedrock deploys the model in accounts it operates and the provider cannot access"
-    ],
-    "correct_index": 3,
-    "correct_answer_es": null,
-    "correct_answer_en": null,
-    "explanation_es": "Los modelos se despliegan en cuentas que opera el equipo de Bedrock, y el proveedor no tiene acceso a ellas. Por eso no ve los registros de Bedrock ni los prompts o respuestas de los clientes. Las otras opciones describen accesos o alojamientos que el proveedor no tiene.",
-    "explanation_en": "Models are deployed into accounts that the Bedrock team operates, and the provider cannot get into them. As a result it sees neither Bedrock logs nor customers' prompts and completions. The other options describe access or hosting arrangements that the provider does not have.",
-    "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/data-protection.html",
-    "expected_time_ms": 60000
   },
   {
     "id": "q110304mc021",
