@@ -128,6 +128,10 @@ body {
   font-weight: var(--le-fw-regular);
   color: var(--le-text);
   background-color: var(--le-bg);
+  /* 53.1 (ADR-86): el halo azul de arriba de las maquetas neón; queda quieto al bajar. */
+  background-image: var(--le-bg-aura);
+  background-attachment: fixed;
+  background-repeat: no-repeat;
   line-height: var(--le-lh-normal);
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
@@ -224,7 +228,8 @@ input, textarea, select { font-family: inherit; font-size: inherit; }
 @media (max-width: 480px) {
   /* 48.2 (ADR-79): el cuerpo ya no baja a 14px en el móvil; sigue en --le-fs-base. */
   .app-content {
-    padding-bottom: calc(var(--le-nav-height) + env(safe-area-inset-bottom, 0px));
+    /* 53.1: + el margen de la barra flotante. */
+    padding-bottom: calc(var(--le-nav-height) + var(--le-space-xs) + env(safe-area-inset-bottom, 0px));
   }
 
   button {

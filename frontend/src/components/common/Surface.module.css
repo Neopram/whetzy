@@ -1,7 +1,8 @@
+/* 53.1 (ADR-86 #3): la línea neón fina y su halo; el tono decide el fondo. */
 .surface {
-  border: 0;
+  border: 1px solid var(--le-neon-line);
   border-radius: var(--le-radius-card);
-  box-shadow: var(--le-shadow-inset);
+  box-shadow: var(--le-shadow-inset), var(--le-neon-glow);
   color: var(--le-text);
   width: 100%;
   text-align: left;
@@ -24,4 +25,11 @@ button.surface {
 
 button.surface:active {
   transform: scale(0.98);
+}
+
+@media (hover: hover) {
+  button.surface:hover {
+    border-color: var(--le-neon-line-strong);
+    box-shadow: var(--le-shadow-inset), var(--le-neon-glow-strong);
+  }
 }

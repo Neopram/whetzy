@@ -124,6 +124,23 @@
   --le-gradient-success: linear-gradient(160deg, color-mix(in srgb, var(--le-green) 20%, var(--le-s2)) 0%, var(--le-s2) 62%);
   --le-glow-brand: 0 0 0 1px color-mix(in srgb, var(--le-brand) 35%, transparent), 0 18px 44px -16px color-mix(in srgb, var(--le-brand) 55%, transparent);
   --le-glow-success: 0 0 0 1px color-mix(in srgb, var(--le-green) 40%, transparent), 0 14px 36px -14px color-mix(in srgb, var(--le-green) 55%, transparent);
+  /* 53.1 (ADR-86): el acabado neón de docs/design/neon/. Una línea azul
+     eléctrica fina en tarjetas, barras y campos, con su halo; la pieza
+     destacada, en cian y más fuerte. El botón principal es una píldora con
+     degradado cian (`--le-cta-top` → `--le-cta-bottom`, los dos en hex para que
+     tokens.contraste mida el texto inverso encima). El dial de efectos a 0 y
+     `prefers-reduced-transparency` apagan los halos (al final del fichero). */
+  --le-neon: #2D7BFF;
+  --le-neon-line: color-mix(in srgb, var(--le-neon) 55%, transparent);
+  --le-neon-line-strong: color-mix(in srgb, var(--le-brand) 85%, transparent);
+  --le-neon-glow: 0 0 20px -6px color-mix(in srgb, var(--le-neon) 55%, transparent);
+  --le-neon-glow-strong: 0 0 0 1px color-mix(in srgb, var(--le-brand) 35%, transparent), 0 0 30px -4px color-mix(in srgb, var(--le-brand) 60%, transparent);
+  --le-card-bg: linear-gradient(180deg, color-mix(in srgb, var(--le-neon) 9%, var(--le-s1)) 0%, var(--le-s1) 100%);
+  --le-cta-top: #5BE4FF;
+  --le-cta-bottom: #00B2F0;
+  --le-cta-bg: linear-gradient(180deg, var(--le-cta-top) 0%, var(--le-cta-bottom) 100%);
+  --le-cta-glow: 0 0 24px -4px color-mix(in srgb, var(--le-brand) 65%, transparent);
+  --le-bg-aura: radial-gradient(120% 55% at 50% 0%, color-mix(in srgb, var(--le-neon) 16%, transparent) 0%, transparent 70%);
   /* Color por campo del catálogo (los cinco de lib/trackGroups.ts), solo en
      iconos y nodos: nunca por ruta, nunca en texto largo. Se piden con
      `fieldColorVar()`; tokens.sinColorDeTracks.test.ts lo vigila. Software y
@@ -352,6 +369,18 @@
   --le-shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.10);
   --le-shadow-up: 0 -8px 32px rgba(0, 0, 0, 0.10);
   --le-shadow-mix: #1A1A2E;
+  /* 53.1: el neón en claro. La línea es el mismo azul eléctrico, más oscuro y
+     con menos opacidad; los halos, suaves; la píldora, el cian AA de este tema
+     (el blanco encima da ≥ 4.5:1). */
+  --le-neon: #1F5FD6;
+  --le-neon-line: color-mix(in srgb, var(--le-neon) 35%, transparent);
+  --le-neon-glow: 0 6px 20px -10px color-mix(in srgb, var(--le-neon) 45%, transparent);
+  --le-neon-glow-strong: 0 0 0 1px color-mix(in srgb, var(--le-brand) 30%, transparent), 0 10px 28px -10px color-mix(in srgb, var(--le-brand) 50%, transparent);
+  --le-card-bg: linear-gradient(180deg, color-mix(in srgb, var(--le-neon) 5%, var(--le-s1)) 0%, var(--le-s1) 100%);
+  --le-cta-top: #0072B5;
+  --le-cta-bottom: #005A8F;
+  --le-cta-glow: 0 8px 22px -10px color-mix(in srgb, var(--le-brand) 60%, transparent);
+  --le-bg-aura: radial-gradient(120% 55% at 50% 0%, color-mix(in srgb, var(--le-neon) 8%, transparent) 0%, transparent 70%);
   --le-oauth-google-bg: #FFFFFF;
   --le-oauth-google-border: #747775;
   --le-oauth-google-text: #1F1F1F;
@@ -360,14 +389,27 @@
 }
 
 /* 52.1: la puerta del cristal. Sin efectos o con menos transparencia pedida,
-   la barra es la superficie sólida s1. */
+   la barra es la superficie sólida s1. 53.1 (ADR-86 #3): la misma puerta apaga
+   los halos neón; la línea fina se queda, que es la que separa. */
 :root[data-fx="0"] {
   --le-glass-bg: var(--le-s1);
   --le-glass-filter: none;
+  --le-neon-glow: none;
+  --le-neon-glow-strong: none;
+  --le-cta-glow: none;
 }
 @media (prefers-reduced-transparency: reduce) {
   :root {
     --le-glass-bg: var(--le-s1);
     --le-glass-filter: none;
+    --le-neon-glow: none;
+    --le-neon-glow-strong: none;
+    --le-cta-glow: none;
+  }
+  /* El tema claro redefine los halos con más especificidad que `:root`. */
+  :root[data-theme="light"] {
+    --le-neon-glow: none;
+    --le-neon-glow-strong: none;
+    --le-cta-glow: none;
   }
 }

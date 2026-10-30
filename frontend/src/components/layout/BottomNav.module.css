@@ -1,12 +1,19 @@
 .nav {
   position: fixed;
-  bottom: 0;
-  left: 0;
-  right: 0;
+  /* 53.1 (ADR-86): la barra flotante de las maquetas neón — cápsula de cristal con
+     la línea neón, separada de los bordes. El margen de abajo se suma a la zona
+     segura; la altura sigue siendo --le-nav-height. */
+  bottom: var(--le-space-xs);
+  /* En pantalla ancha, una cápsula de 560 px centrada (sin transform: lo usa .hidden). */
+  left: max(var(--le-space-xs), calc(50% - 280px));
+  right: max(var(--le-space-xs), calc(50% - 280px));
   height: var(--le-nav-height);
-  /* 52.3.0 (ADR-82): sólida, sin borde; se separa del contenido por tono. */
-  background: var(--le-s1);
-  box-shadow: var(--le-shadow-inset);
+  border-radius: var(--le-radius-xl);
+  background: var(--le-glass-bg);
+  backdrop-filter: var(--le-glass-filter);
+  -webkit-backdrop-filter: var(--le-glass-filter);
+  border: 1px solid var(--le-neon-line);
+  box-shadow: var(--le-shadow-inset), var(--le-neon-glow), var(--le-shadow-lg);
   display: flex;
   gap: var(--le-space-2xs);
   padding-inline: var(--le-space-xs);
@@ -19,7 +26,7 @@
 /* Al bajar por la página la barra se aparta (useHideOnScroll) y deja ver lo que
    tapaba; vuelve al subir, arriba del todo, al final o con el foco del teclado. */
 .hidden {
-  transform: translateY(100%);
+  transform: translateY(calc(100% + var(--le-space-xs)));
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -49,9 +56,10 @@
 }
 
 .item.active {
-  /* 52.3.0: la pestaña actual, una píldora s3 con el texto de siempre. */
-  background: var(--le-s3);
-  color: var(--le-text);
+  /* 53.1: la pestaña actual, el cuadrado cian con halo de la hoja de estados. */
+  background: var(--le-cta-bg);
+  color: var(--le-text-inverse);
+  box-shadow: var(--le-cta-glow);
 }
 
 .label {
