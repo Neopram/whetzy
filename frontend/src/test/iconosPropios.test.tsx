@@ -16,6 +16,9 @@ import { GameIcon, TrackIcon } from '../components/common/AppIcon';
 const ICONOS = join(process.cwd(), 'public', 'iconos');
 const RAIZ = join(process.cwd(), '..');
 const DIRS = ['tracks', 'gamificacion', 'estados'];
+// 53.2: el arte que no es icono (portadas y piezas 3D), con la misma regla de procedencia.
+const ARTE = join(process.cwd(), 'public', 'arte');
+const DIRS_ARTE = ['portadas', 'piezas'];
 
 /** El JSON de procedencia que hoja_a_webp.py guarda en el XMP del WebP. */
 function procedencia(ruta: string): Record<string, unknown> | null {
@@ -43,11 +46,16 @@ describe('iconos propios', () => {
     }
   });
 
-  it('cada icono lleva su procedencia en XMP y su hoja sigue en el repo con el mismo SHA-256', () => {
+  it('cada icono y cada pieza de arte lleva su procedencia en XMP y su hoja sigue en el repo con el mismo SHA-256', () => {
     const hojas = new Map<string, string>();
-    for (const dir of DIRS) {
-      for (const f of readdirSync(join(ICONOS, dir))) {
-        const p = procedencia(join(ICONOS, dir, f));
+    const todos = [
+      ...DIRS.map((d) => [ICONOS, d] as const),
+      ...DIRS_ARTE.map((d) => [ARTE, d] as const),
+    ];
+    for (const [base, dir] of todos) {
+      for (const f of readdirSync(join(base, dir))) {
+        expect(f, `${dir}/${f}`).toMatch(/\.webp$/);
+        const p = procedencia(join(base, dir, f));
         expect(p, `${dir}/${f}`).not.toBeNull();
         expect(p?.generado_con_ia, `${dir}/${f}`).toBe(true);
         expect(p?.proveedor, `${dir}/${f}`).toBe('openai');
@@ -66,6 +74,18 @@ describe('iconos propios', () => {
     expect(nombres).toEqual(expect.arrayContaining(['creditos', 'duelo', 'simulacro', 'comodin', 'informe', 'ajustes']));
     const iconos = new Set(readdirSync(join(ICONOS, 'gamificacion')));
     expect(nombres.filter((n) => !iconos.has(`${n}.webp`))).toEqual([]);
+  });
+
+  it('cada pieza de DecorPiece y cada campo de COVER_ART (53.2) tiene su WebP', () => {
+    const src = readFileSync(join(process.cwd(), 'src', 'components', 'common', 'NeonArt.tsx'), 'utf-8');
+    const tipo = src.slice(src.indexOf('export type DecorPieceName'), src.indexOf(';', src.indexOf('export type DecorPieceName')));
+    const piezas = [...tipo.matchAll(/'([a-z_]+)'/g)].map((m) => m[1]);
+    expect(piezas).toHaveLength(12);
+    const enDisco = new Set(readdirSync(join(ARTE, 'piezas')));
+    expect(piezas.filter((n) => !enDisco.has(`${n}.webp`))).toEqual([]);
+    const campos = [...src.slice(src.indexOf('COVER_ART')).matchAll(/'([a-zA-Z]+)'/g)].slice(0, 3).map((m) => m[1]);
+    const portadas = new Set(readdirSync(join(ARTE, 'portadas')));
+    expect(campos.filter((c) => !portadas.has(`${c}.webp`))).toEqual([]);
   });
 
   it('cada nombre de StateIcon (53.2) tiene su icono', () => {

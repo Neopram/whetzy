@@ -1,0 +1,62 @@
+/**
+ * 53.2 (ADR-86 #6): el arte neón de docs/design/neon/ que no es un icono.
+ *
+ * - `TrackCover`: la portada de una ruta. Los campos con portada propia en la
+ *   lámina maestra (programación, nube, seguridad) usan su arte; los demás, una
+ *   portada en CSS con la misma gramática (cuadrícula, halo del color del campo,
+ *   pedestal y el icono de la ruta encima). Nunca un color por ruta: el del campo.
+ * - `DecorPiece`: una pieza 3D suelta (cubos, pedestales, escudo…) para
+ *   acompañar un título o un estado vacío.
+ *
+ * Todo es decorativo (aria-hidden): el texto de al lado dice lo que es. Los WebP
+ * llevan su procedencia en XMP (design/iconos/PROCEDENCIA.md).
+ */
+import type { CSSProperties } from 'react';
+import { TrackIcon } from './AppIcon';
+import { fieldColorVar, fieldOf, type TrackGroupId } from '../../lib/trackGroups';
+import styles from './NeonArt.module.css';
+
+export type DecorPieceName =
+  | 'cubo' | 'cristal' | 'cubo_frontal' | 'cristal_chico' | 'trio_cubos' | 'lluvia_cubos'
+  | 'pedestal_redondo' | 'pedestal_cuadrado' | 'bloque_cubos' | 'escudo' | 'calendario' | 'halo';
+
+/** Campos con portada dibujada en la lámina maestra; el resto la compone en CSS. */
+export const COVER_ART: ReadonlySet<TrackGroupId> = new Set(['programming', 'cloudInfra', 'security']);
+
+export function DecorPiece({ name, size = 96, className }: { name: DecorPieceName; size?: number; className?: string }) {
+  return (
+    <img
+      src={`/arte/piezas/${name}.webp`}
+      width={size}
+      height={size}
+      alt=""
+      aria-hidden="true"
+      draggable={false}
+      loading="lazy"
+      className={className}
+    />
+  );
+}
+
+export function TrackCover({ trackId, className }: { trackId: string; className?: string }) {
+  const field = fieldOf(trackId);
+  const conArte = field !== undefined && COVER_ART.has(field);
+  const style = { '--c': fieldColorVar(trackId) } as CSSProperties;
+  return (
+    <div
+      className={`${styles.cover} ${conArte ? '' : styles.css} ${className ?? ''}`}
+      style={style}
+      data-cover={conArte ? field : 'css'}
+      aria-hidden="true"
+    >
+      {conArte ? (
+        <img src={`/arte/portadas/${field}.webp`} alt="" draggable={false} loading="lazy" className={styles.art} />
+      ) : (
+        <>
+          <DecorPiece name="pedestal_redondo" className={styles.pedestal} />
+          <span className={styles.icon}><TrackIcon trackId={trackId} size={96} /></span>
+        </>
+      )}
+    </div>
+  );
+}

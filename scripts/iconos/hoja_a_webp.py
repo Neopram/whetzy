@@ -1,7 +1,10 @@
 """Recorta una hoja de iconos neón (ChatGPT, 2026-10-30) en celdas y guarda cada una como WebP con alfa.
 
 Uso: python scripts/iconos/hoja_a_webp.py HOJA SALIDA nombre1,nombre2,... [--px=160]
-     [--generada=AAAA-MM-DD]
+     [--generada=AAAA-MM-DD] [--cajas="x0,y0,x1,y1;…"]
+
+Con --cajas no se detectan celdas ni se quita el fondo: se recorta cada caja tal cual, a su
+tamaño (portadas de la lámina maestra, arte a sangre que va dentro de una tarjeta).
 
 Por qué WebP y no SVG (53.2, ADR-86 #6): los iconos neón son volumen, cristal y brillo. Vectorizados
 con vtracer (hoja_a_svg.py) se posterizan. Aquí el fondo navy se convierte en transparencia con
@@ -134,11 +137,13 @@ def main() -> None:
     ap.add_argument("nombres")
     ap.add_argument("--px", type=int, default=160)
     ap.add_argument("--generada", default="2026-10-30")
+    ap.add_argument("--cajas", help="x0,y0,x1,y1;… — recorte fijo, sin quitar el fondo")
     args = ap.parse_args()
 
     img = np.asarray(Image.open(args.hoja).convert("RGB")).astype(float)
     nombres = args.nombres.split(",")
-    ventanas = celdas(img)
+    cajas = [tuple(int(v) for v in c.split(",")) for c in args.cajas.split(";")] if args.cajas else None
+    ventanas = cajas or celdas(img)
     if len(ventanas) != len(nombres):
         raise SystemExit(f"{args.hoja}: {len(ventanas)} celdas y {len(nombres)} nombres")
     sha = hashlib.sha256(args.hoja.read_bytes()).hexdigest()
@@ -147,7 +152,10 @@ def main() -> None:
     for i, ((x0, y0, x1, y1), nombre) in enumerate(zip(ventanas, nombres, strict=True)):
         if nombre == "-":
             continue
-        icono = cuadrado(color_a_alfa(img[y0:y1, x0:x1]), args.px)
+        if cajas:
+            icono = Image.fromarray(img[y0:y1, x0:x1].astype(np.uint8), "RGB")
+        else:
+            icono = cuadrado(color_a_alfa(img[y0:y1, x0:x1]), args.px)
         meta = {
             "generado_con_ia": True,
             "herramienta": "ChatGPT (OpenAI), generación de imágenes",
@@ -158,7 +166,7 @@ def main() -> None:
             "celda": i + 1,
             "c2pa": "la hoja original conserva el manifiesto C2PA de OpenAI",
             "terminos": TERMINOS,
-            "procesado": "scripts/iconos/hoja_a_webp.py (color a alfa, recorte, WebP)",
+            "procesado": "scripts/iconos/hoja_a_webp.py (" + ("recorte fijo" if cajas else "color a alfa, recorte") + ", WebP)",
         }
         destino = args.salida / f"{nombre}.webp"
         icono.save(destino, "WEBP", quality=88, method=6, xmp=xmp(meta))

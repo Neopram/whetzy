@@ -63,6 +63,32 @@ salta; si la lista empieza por `-`, va detrás de `--`.
 
 El pendiente de `track15` (un pingüino parecido a Tux) desaparece: el icono neón es una terminal.
 
+### Arte que no es icono: piezas 3D y portadas (`frontend/public/arte/`)
+
+Misma procedencia, mismo XMP y misma guarda. El componente es `NeonArt.tsx`, visible en `/_ui`.
+
+| Origen | Salida | Uso |
+|---|---|---|
+| `docs/design/neon/20-piezas-decorativas.png`, 12 celdas | `piezas/`, 320 px con alfa: cubo, cristal, cubo_frontal, cristal_chico, trio_cubos, lluvia_cubos, pedestal_redondo, pedestal_cuadrado, bloque_cubos, escudo, calendario, halo | `DecorPiece` |
+| `docs/design/neon/00-maestra-hoy-rutas-practicar-quiz.png`, las 3 portadas de abajo | `portadas/programming`, `cloudInfra`, `security`: recorte fijo dentro del borde, sin quitar el fondo, ~405×422 | `TrackCover` de los campos con arte |
+
+Los otros dos campos, `software` y `dataAi`, no tienen portada dibujada. `TrackCover` la compone en CSS con
+la misma gramática:
+- cuadrícula neón;
+- halo del color del campo;
+- pedestal;
+- el icono de la ruta encima.
+
+El fondo es `--le-art-bg`, navy en los dos temas como el arte, para que todas las portadas parezcan de la
+misma serie.
+
+```bash
+python scripts/iconos/hoja_a_webp.py docs/design/neon/20-piezas-decorativas.png frontend/public/arte/piezas \
+  cubo,cristal,cubo_frontal,cristal_chico,trio_cubos,lluvia_cubos,pedestal_redondo,pedestal_cuadrado,bloque_cubos,escudo,calendario,halo --px=320
+python scripts/iconos/hoja_a_webp.py docs/design/neon/00-maestra-hoy-rutas-practicar-quiz.png frontend/public/arte/portadas \
+  programming,cloudInfra,security --cajas="24,751,429,1173;449,751,846,1173;866,751,1271,1173"
+```
+
 ---
 
 ## Hasta 2026-10-30: iconos de Canva (histórico)

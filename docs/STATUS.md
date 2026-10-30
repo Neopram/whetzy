@@ -3360,3 +3360,25 @@ Rama `claude/youthful-allen-i8k7zb-auditoria-tracks`, desde `origin/master` (no 
   - 5 mutaciones en rojo. Las dos primeras no se habían aplicado por un patrón mal escrito: rehechas, en
     rojo.
 - Pendiente en 53.2: las piezas 3D (hoja 20) y las portadas.
+
+## 2026-10-30 — 53.2 (piezas 3D y portadas): cierre del arte neón
+
+- 53.2 (iconos) fusionada: #373 (`fae7a60`). `check-deployed` PASS 9/9, y `racha.webp` y `track10.webp` se sirven
+  como `image/webp`.
+- `hoja_a_webp.py --cajas` recorta cajas fijas sin quitar el fondo, para el arte a sangre.
+- 12 piezas 3D de la hoja 20 (320 px con alfa) y 3 portadas de la lámina maestra (programación, nube y seguridad)
+  en `frontend/public/arte/`, con la misma procedencia en XMP.
+- `components/common/NeonArt.tsx`:
+  - `DecorPiece`, la pieza decorativa;
+  - `TrackCover`, la portada de ruta. Usa arte si su campo lo tiene; si no, CSS con cuadrícula, halo del campo,
+    pedestal e icono. Fondo `--le-art-bg`, navy fijo en los dos temas.
+  - Visibles en `/_ui`. Ninguna pantalla los usa todavía: entran con 53.4 (Hoy) y 53.5 (Rutas).
+- Guardas:
+  - `iconosPropios` cubre también `public/arte` y los nombres de `DecorPiece`/`COVER_ART`;
+  - `neonArt.test.tsx` es nuevo;
+  - `uiKit.completo` pasa a 27 componentes;
+  - 4 mutaciones en rojo: falta una pieza, portada sin XMP, un campo sin arte en `COVER_ART` y el kit sin
+    `TrackCover`.
+- Vitest 1899/1899 (258 ficheros); `tsc` y oxlint limpios.
+- Visual 88/88 sin regenerar: no cambia ninguna pantalla.
+- axe 0 en `/_ui`, en oscuro y claro, y 0 imágenes rotas.
