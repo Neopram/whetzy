@@ -50,12 +50,14 @@ def test_get_cohort_clamps_ratio_above_one(monkeypatch: pytest.MonkeyPatch) -> N
         assert get_cohort(uuid.uuid4()) == "dkt"
 
 
-def test_get_cohort_distribution_roughly_50_50() -> None:
-    # Default ratio=0.5 → roughly half DKT over a large sample
+def test_get_cohort_distribution_roughly_50_50(monkeypatch: pytest.MonkeyPatch) -> None:
+    # Ratio 0.5 → roughly half DKT over a large sample (51.6: the default is 0)
+    monkeypatch.setattr("app.core.config.settings.DKT_AB_RATIO", 0.5)
     dkt_count = sum(1 for _ in range(2000) if get_cohort(uuid.uuid4()) == "dkt")
     assert 700 <= dkt_count <= 1300, f"Expected ~1000 DKT, got {dkt_count}"
 
 
-def test_get_cohort_different_users_can_differ() -> None:
+def test_get_cohort_different_users_can_differ(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setattr("app.core.config.settings.DKT_AB_RATIO", 0.5)
     cohorts = {get_cohort(uuid.uuid4()) for _ in range(50)}
     assert len(cohorts) == 2, "Expected both cohorts to appear in 50 random users"

@@ -39,8 +39,8 @@ sí son preguntas de "cuántos usuarios/respuestas hacen falta".
 
 **Asignación**: estable por usuario, vía el framework genérico ya existente
 `app.services.experiments.get_user_variant` (24.14) — no el atajo
-`ab_harness.get_cohort` que ya usa `quiz.py` en producción para una decisión
-más simple (qué modelo usar para seleccionar la siguiente skill). La fila
+`ab_harness.get_cohort`, que `quiz.py` usó para elegir el modelo de selección
+de la siguiente skill hasta 51.6 (2026-10-29), cuando se retiró ese brazo. La fila
 32.2 pide explícitamente "con el framework 24.14": usar el genérico permite
 registrar la asignación en `ExperimentAssignment` y analizarla después por
 cohorte sin tener que reconstruirla a partir de hashes.

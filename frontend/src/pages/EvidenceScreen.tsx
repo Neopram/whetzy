@@ -16,6 +16,7 @@ const CAPTURE_DATE = '2026-09-15';
 // CI se pone en rojo — que es la idea.
 import { CATALOG_COURSES, CATALOG_TRACKS } from '../lib/catalog';
 import { BrandMark } from '../components/common/BrandMark';
+import { ENGINE_SIM } from '../lib/engineSim';
 
 const ENGINE_KEYS = ['bkt', 'fsrs', 'elo', 'bandit', 'dkt', 'irt'] as const;
 const BKT_PARAM_KEYS = ['pl0', 'pt', 'pg', 'ps', 'masteryThreshold', 'idkPrior'] as const;
@@ -25,7 +26,9 @@ const BEHIND_KEYS = [
 ] as const;
 
 export function EvidenceScreen() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
+  const pct = new Intl.NumberFormat(i18n.language, { style: 'percent', maximumFractionDigits: 1 });
+  const num = new Intl.NumberFormat(i18n.language, { maximumFractionDigits: 2 });
 
   useEffect(() => {
     document.title = t('evidence.pageTitle');
@@ -125,6 +128,44 @@ export function EvidenceScreen() {
           </p>
         </section>
 
+        {/* Section 4 (51.7): el motor con alumnos simulados (docs/ml/engine-sim.json) */}
+        <section className={styles.section} data-testid="evidence-sim">
+          <h2 className={styles.h2}>{t('evidence.s4SimTitle')}</h2>
+          <p className={styles.lead}>{t('evidence.s4SimLead')}</p>
+          <div className={styles.resultGrid}>
+            <div className={styles.resultCard}>
+              <span className={styles.resultLabel}>{t('evidence.sim.falseStrongLabel')}</span>
+              <span className={styles.resultValue}>{pct.format(ENGINE_SIM.falseStrong)}</span>
+              <span className={styles.resultSub}>{t('evidence.sim.falseStrongSub')}</span>
+            </div>
+            <div className={styles.resultCard}>
+              <span className={styles.resultLabel}>{t('evidence.sim.guesserLabel')}</span>
+              <span className={styles.resultValue}>{ENGINE_SIM.guesserStableStrong}</span>
+              <span className={styles.resultSub}>{t('evidence.sim.guesserSub')}</span>
+            </div>
+            <div className={styles.resultCard}>
+              <span className={styles.resultLabel}>{t('evidence.sim.reviewLabel')}</span>
+              <span className={styles.resultValue}>{pct.format(ENGINE_SIM.reviewAccuracy)}</span>
+              <span className={styles.resultSub}>{t('evidence.sim.reviewSub')}</span>
+            </div>
+            <div className={styles.resultCard}>
+              <span className={styles.resultLabel}>{t('evidence.sim.placementLabel')}</span>
+              <span className={styles.resultValue}>{t('evidence.sim.placementValue', { n: ENGINE_SIM.placementQuestions })}</span>
+              <span className={styles.resultSub}>{t('evidence.sim.placementSub', { rmse: num.format(ENGINE_SIM.placementRmse) })}</span>
+            </div>
+          </div>
+          <div className={styles.benchmarkNote}>
+            <strong>{t('evidence.sim.pendingStrong')}</strong>{' '}
+            <Trans
+              i18nKey="evidence.sim.pendingText"
+              values={{ rho: num.format(ENGINE_SIM.eloSpearman), ece: num.format(ENGINE_SIM.bktEce) }}
+              components={{ 1: <code className={styles.inlineCode} /> }}
+            />
+          </div>
+          <p className={styles.disclaimer}>
+            <Trans i18nKey="evidence.sim.disclaimer" values={{ seed: ENGINE_SIM.seed }} components={{ 1: <code className={styles.inlineCode} /> }} />
+          </p>
+        </section>
 
         {/* Section 5: What we're not */}
         <section className={styles.section}>

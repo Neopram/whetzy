@@ -1,17 +1,17 @@
 ---
-title: "How we built an adaptive Python learning engine: BKT, FSRS, Elo — and DKT in an A/B cell"
+title: "How we built an adaptive Python learning engine: BKT, FSRS, Elo — and why we retired DKT's A/B cell"
 slug: "adaptive-engine-bkt-fsrs-elo-dkt"
 date: "2026-10-02"
 lang: en
 author: "Whetzy"
-summary: "Four models, three of them live for everyone and one still running as an experiment — and why we're telling you which is which."
+summary: "Four models, three of them live for everyone and one that ran as an experiment until we retired it — and why we're telling you which is which."
 ---
 
 "Adaptive learning" gets used as a marketing word more often than an
 engineering one. Here's what it actually means in Whetzy's backend, model by
 model, and — because this matters for honesty, not just for engineering taste
 — which of these are the default experience for every learner and which one
-is still a live experiment we haven't rolled out to everyone.
+was an experiment that never reached everyone, and that we have since retired.
 
 ## The three that run for every learner
 
@@ -36,27 +36,34 @@ Together, these three decide two things every time you open a lesson: which
 skill you're ready to practice next, and which specific question — out of
 however many exist for that skill — is the right difficulty for you right now.
 
-## The one that's still an experiment: DKT
+## The one we retired from selection: DKT
+
+> **Update, 2026-10-29.** We retired DKT's A/B arm. Skill selection is BKT's
+> for every learner (`DKT_AB_RATIO` now defaults to 0), and `/progress/skills`
+> no longer computes a DKT probability. The reason is the one below: without
+> PyTorch in production, the "dkt" arm was testing a moving average, not DKT.
+> The training and offline-evaluation code stays, for when real pilot data
+> exists. What follows is how it worked until then.
 
 **DKT (Deep Knowledge Tracing)** — `app/services/dkt.py` — is designed as an
 LSTM model that predicts per-skill mastery from your last 100 answers. It's
-real code and it's wired into the quiz endpoint, gated behind the `"dkt"` A/B
+real code and it was wired into the quiz endpoint, gated behind the `"dkt"` A/B
 cohort (`app/services/quiz.py`: `if get_cohort(user.id) == "dkt": predictions
 = _dkt.predict(history)`). But the LSTM path only runs when PyTorch is
 importable, and `backend/requirements.txt` deliberately excludes torch — it's
 too large for our Railway tier. So in production, every "dkt" cohort member
-actually gets `dkt.py`'s fallback: an exponential-weighted moving average
+actually got `dkt.py`'s fallback: an exponential-weighted moving average
 (`_ALPHA = 0.3`) over each skill's own recent correct/incorrect history, not
-a trained neural network. The A/B split is still real and deterministic per
+a trained neural network. The A/B split was real and deterministic per
 user (`hash(user_id) % 1000 < ratio * 1000`), and the default ratio
-(`DKT_AB_RATIO` in `app/core/config.py`) is 0.5 — but what that cohort is
-actually being tested against the baseline with, today, is the EWMA
-heuristic, not the LSTM its own name implies. We're not claiming DKT "powers
-Whetzy" — it powers one experiment arm, running as a simpler model than its
-docstring suggests, and whether it beats the baseline is exactly what the
-A/B test is there to answer. (A power analysis for that comparison — how many
+(`DKT_AB_RATIO` in `app/core/config.py`) was 0.5 — but what that cohort was
+actually being tested against the baseline with was the EWMA
+heuristic, not the LSTM its own name implies. We never claimed DKT "powers
+Whetzy" — it powered one experiment arm, running as a simpler model than its
+docstring suggests, and an A/B between BKT and a moving average could not
+answer whether DKT beats the baseline. That is why we retired it. (A power analysis for that comparison — how many
 users you need before the result means anything — now exists as a design-only
-document, `docs/ml/ab_bkt_vs_dkt_32_2.md`; the experiment itself stays blocked.)
+document, `docs/ml/ab_bkt_vs_dkt_32_2.md`; a real A/B needs two real arms and real users.)
 
 ## Why this split matters more than the model names
 

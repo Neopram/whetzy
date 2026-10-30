@@ -63,7 +63,6 @@ class SkillMasteryDetail(BaseModel):
     practice_attempts: int = 0
     band: Literal["strong", "developing", "insufficient"] = "insufficient"
     fsrs_due: datetime | None = None
-    dkt_probability: float | None = None
 
 
 class CurriculumSkill(BaseModel):

@@ -30,7 +30,7 @@ app/
 ├── api/v1/endpoints/     # HTTP layer — thin, delegates to services. 170 routes (+4 root: /, /health, /health/live, /health/ready) = 174 total.
 │   ├── auth.py           # register, login, refresh, me, password reset, email verify, delete
 │   ├── quiz.py           # start, answer, end, review-due
-│   ├── progress.py       # dashboard, skills, curriculum, DKT predictions, churn risk
+│   ├── progress.py       # dashboard, skills, curriculum, completion estimate, churn risk
 │   ├── placement.py      # adaptive placement test
 │   ├── glossary.py       # bilingual glossary by track
 │   ├── duels.py          # async 1v1 duels (challenge, join, answer, result)
@@ -62,7 +62,7 @@ app/
 │   ├── content_loader.py # idempotent ingest from content/*.json
 │   ├── analytics.py      # event tracking + funnel/retention aggregation
 │   ├── churn.py          # logistic churn scorer (AUC > 0.7 en 100 usuarios sintéticos)
-│   ├── ab_harness.py     # deterministic cohort split, BKT vs DKT
+│   ├── ab_harness.py     # deterministic cohort split; selection no longer reads it (51.6)
 │   ├── stripe_service.py # checkout sessions + webhook handling
 │   ├── push_service.py   # pywebpush sender, 410 Gone cleanup
 │   ├── email.py          # Transactional email (SMTP / Resend / log fallback)
@@ -158,7 +158,7 @@ never rewrites history.
 - Alembic migrations via `alembic revision --autogenerate`, **never** `Base.metadata.create_all` in production.
 - JWT secret lives in `SECRET_KEY` env var. Access tokens expire in 30 min; refresh tokens in 30 days.
 - Raw password reset / email verification tokens never stored — only SHA-256 hash.
-- DKT (PyTorch) is optional — falls back to exponential moving average if torch is unavailable.
+- DKT (PyTorch) is optional — falls back to exponential moving average if torch is unavailable. Since 51.6 (2026-10-29) skill selection does not use it: it is kept for offline training and evaluation.
 
 ## Threat model (STRIDE)
 

@@ -622,7 +622,7 @@ La frase literal del estudio:
 
 Whetzy es exactamente eso. El estudio confirma que el gap existe y que los incumbentes (Platzi, EDteam, Desafío Latam, KeepCoding) están agregando "chatbot/AI-tutor overlays on top of video/cohort content — not genuine adaptive engines."
 
-**Lo que esto significa para el catálogo:** El motor BKT+FSRS+Elo+DKT no es una ventaja técnica abstracta — es la diferenciación que el mercado de $350B no tiene en español. Llevar el catálogo a la forma 32 × 10 de ADR-54 (antes el suelo y el ideal de ADR-53, sustituidos, y la meta histórica de ADR-46 y «2,700 cursos», ADR-25) refuerza esa diferenciación; el plan vigente no promete superar a nadie en volumen (límites escritos en ADR-54).
+**Lo que esto significa para el catálogo:** El motor BKT+FSRS+Elo no es una ventaja técnica abstracta — es la diferenciación que el mercado de $350B no tiene en español. Llevar el catálogo a la forma 32 × 10 de ADR-54 (antes el suelo y el ideal de ADR-53, sustituidos, y la meta histórica de ADR-46 y «2,700 cursos», ADR-25) refuerza esa diferenciación; el plan vigente no promete superar a nadie en volumen (límites escritos en ADR-54).
 
 ### 11.2 Benchmarks del mercado (según el estudio; no reproducidos)
 
@@ -710,7 +710,7 @@ Los pesos fijos del `competitive-teardown.md` §7.1 no cambian. Lo que cambia es
 
 | | Platzi | DataCamp | Boot.dev | Educative | **Whetzy (ADR-53 en el ideal + usuarios)** |
 |---|---|---|---|---|---|
-| Motor adaptativo | ❌ video/cohort | ✅ Optima (EN/AR) | ❌ lineal | Parcial | **✅ BKT+FSRS+Elo (DKT en A/B)** |
+| Motor adaptativo | ❌ video/cohort | ✅ Optima (EN/AR) | ❌ lineal | Parcial | **✅ BKT+FSRS+Elo (DKT fuera de línea)** |
 | Español nativo | ✅ | ❌ | ❌ | ❌ | **✅ + EN separado** |
 | Cursos/contenido (§8, 2026-09-30) | +2.000 cursos [A] | 776 cursos [A] | 51 cursos [S] | 2.200+ cursos | **(histórico, sustituido por ADR-54) 45 tracks al suelo (50 skills · 800 Q) y al ideal por temario (4.819 skills · 96.380 Q)** |
 | Certificaciones | ❌ | ❌ | ❌ | ❌ | **✅ 11 hoy + las que se examinan en español (§3)** |

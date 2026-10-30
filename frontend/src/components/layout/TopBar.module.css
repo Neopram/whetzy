@@ -8,8 +8,11 @@
   padding-top: env(safe-area-inset-top, 0px);
   padding-left: calc(var(--le-space-md) + env(safe-area-inset-left, 0px));
   padding-right: calc(var(--le-space-md) + env(safe-area-inset-right, 0px));
-  background: var(--le-bg);
-  border-bottom: 1px solid var(--le-border);
+  /* 52.3.0 (ADR-82): cristal, la única pieza translúcida de la app. Su puerta
+     (data-fx="0", prefers-reduced-transparency) vive en los tokens. */
+  background: var(--le-glass-bg);
+  backdrop-filter: var(--le-glass-filter);
+  -webkit-backdrop-filter: var(--le-glass-filter);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -43,14 +46,15 @@
   gap: var(--le-space-xs);
 }
 
-/* Cápsula con borde: cifra en mono + unidad en gris (design/v2, .topStreak). */
+/* Cápsula sin borde (52.3.0): cifra en mono + unidad en gris sobre s2. */
 .stat {
   display: flex;
   align-items: center;
   gap: var(--le-space-2xs);
   padding: var(--le-space-2xs) var(--le-space-xs);
-  border: 1px solid var(--le-border);
-  border-radius: var(--le-radius-sm);
+  border-radius: var(--le-radius-full);
+  background: var(--le-s2);
+  box-shadow: var(--le-shadow-inset);
   font-size: var(--le-fs-xs);
 }
 

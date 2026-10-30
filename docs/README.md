@@ -1,7 +1,7 @@
 # Whetzy — Índice de documentación
 
 Whetzy es una escuela bilingüe (ES/EN) de informática con motor adaptativo
-(BKT · FSRS · Elo · bandit · DKT), ejecución de código en el navegador (Python,
+(BKT · FSRS · Elo · bandit; DKT solo fuera de línea), ejecución de código en el navegador (Python,
 SQL, JavaScript) y preparación de certificaciones. Backend: monolito FastAPI + PostgreSQL.
 Frontend: React + Capacitor.
 

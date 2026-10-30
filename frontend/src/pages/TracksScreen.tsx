@@ -26,9 +26,10 @@ import {
   type TrackRead,
 } from '../services/api';
 import { canPractice } from '../lib/nextStep';
-import { TRACK_GROUPS, fieldOf, type TrackGroupId } from '../lib/trackGroups';
+import { TRACK_GROUPS, fieldColorVar, fieldOf, type TrackGroupId } from '../lib/trackGroups';
 import styles from './TracksScreen.module.css';
 import { TrackIcon } from '../components/common/AppIcon';
+import { IconTile } from '../components/common/IconTile';
 import { Loading } from '../components/common/Loading';
 import { Button } from '../components/common/Button';
 
@@ -176,10 +177,9 @@ function Catalogue({
                 aria-current={tr.id === selectedId ? 'true' : undefined}
                 onClick={() => onPick(tr.id)}
               >
-                <span className={styles.trackIcon} aria-hidden="true">
+                <IconTile color={fieldColorVar(tr.id)} className={styles.trackIcon}>
                   <TrackIcon trackId={tr.id} fallback={tr.icon || ICON_FALLBACK} size={28} />
-                  <span className={styles.hue} style={{ background: tr.color }} />
-                </span>
+                </IconTile>
                 <span className={styles.trackBody}>
                   <span className={styles.trackName}>
                     {name}
@@ -276,8 +276,12 @@ function TrackDetail({ track, lang, onBrowse }: { track: TrackRead; lang: 'es' |
         </p>
       )}
 
+      {/* 52.3.2 (ADR-82): la ruta, su banda, el avance y «es tu ruta» en la pieza de foco. */}
+      <section className={styles.focus} data-focus="brand" aria-label={name}>
       <header className={styles.hero}>
-        <span className={styles.heroIcon} aria-hidden="true"><TrackIcon trackId={track.id} fallback={track.icon || ICON_FALLBACK} size={56} /></span>
+        <IconTile color={fieldColorVar(track.id)} size="lg" className={styles.heroIcon}>
+          <TrackIcon trackId={track.id} fallback={track.icon || ICON_FALLBACK} size={40} />
+        </IconTile>
         <div className={styles.heroBody}>
           <p className={styles.eyebrow}>
             {track.is_certification
@@ -293,8 +297,8 @@ function TrackDetail({ track, lang, onBrowse }: { track: TrackRead; lang: 'es' |
         </div>
         {cur.data && (
           <p className={styles.heroPct}>
+            {/* 52.3.2: la banda sola, sin el «dominio» suelto de debajo. */}
             <strong data-band={trackBand}>{t(`bands.${trackBand}`)}</strong>
-            <span>{t('tracks.mastery')}</span>
           </p>
         )}
       </header>
@@ -315,7 +319,6 @@ function TrackDetail({ track, lang, onBrowse }: { track: TrackRead; lang: 'es' |
         ) : (
           <Button
             type="button"
-            variant="success"
             onClick={() => {
               setActiveTrack(track.id);
               setOfferPlacement(practised.length === 0);
@@ -329,7 +332,7 @@ function TrackDetail({ track, lang, onBrowse }: { track: TrackRead; lang: 'es' |
         <div className={styles.placementOffer} role="status">
           <p>{t('tracks.offerPlacement')}</p>
           <div className={styles.placementOfferActions}>
-            <Button type="button" variant="success" onClick={() => startPlacement(track.id)}>
+            <Button type="button" onClick={() => startPlacement(track.id)}>
               {t('tracks.offerPlacementYes')}
             </Button>
             <Button type="button" variant="text" className={styles.back} onClick={() => setOfferPlacement(false)}>
@@ -338,17 +341,18 @@ function TrackDetail({ track, lang, onBrowse }: { track: TrackRead; lang: 'es' |
           </div>
         </div>
       )}
+      </section>
 
-      {/* La prueba de nivel es por ruta, así que vive en su detalle. */}
-      <button type="button" className={styles.placement} onClick={() => startPlacement(track.id)}>
-        <span className={styles.placementText}>
-          <strong>{t('tracks.placementCta')}</strong>
-          <span>{t('tracks.placementSub')}</span>
-        </span>
-        <span className={styles.placementGo} aria-hidden="true">→</span>
-      </button>
-
+      {/* 52.3.2: «Evaluar» en una fila que se desliza. La prueba de nivel es por
+          ruta, así que vive aquí, la primera. */}
       <div className={styles.exams}>
+        <button type="button" className={styles.placement} onClick={() => startPlacement(track.id)}>
+          <span className={styles.placementText}>
+            <strong>{t('tracks.placementCta')}</strong>
+            <span>{t('tracks.placementSub')}</span>
+          </span>
+          <span className={styles.placementGo} aria-hidden="true">→</span>
+        </button>
         {certReady && (
           <>
             <button

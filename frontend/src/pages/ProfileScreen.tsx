@@ -165,7 +165,8 @@ export function ProfileScreen() {
 
   return (
     <div className={styles.screen}>
-      <div className={styles.profileHeader}>
+      {/* 52.3.6: avatar, nombre y nivel, la pieza de foco del perfil. */}
+      <div className={styles.profileHeader} data-focus="brand">
         <div className={styles.avatar}>{user.avatarEmoji}</div>
         <h1 className={styles.name}>{user.displayName}</h1>
         <p className={styles.username}>@{user.username}</p>
@@ -183,6 +184,34 @@ export function ProfileScreen() {
         <div className={styles.statBox}><span className={styles.statVal}>{user.maxStreak}</span><span className={styles.statLabel}>{t('profile.best')}</span></div>
         <div className={styles.statBox}><span className={styles.statVal}>{user.totalXp.toLocaleString()}</span><span className={styles.statLabel}>{t('profile.totalXp')}</span></div>
       </div>
+
+      {/* 52.3.6 (ADR-82): los logros, antes que la venta de Pro. */}
+      <Card>
+        <div className={styles.cardHeader}>
+          <h2 className={styles.cardTitle}>{t('profile.badges')}</h2>
+          <span className={styles.badgeCount}>{earnedIds.size}</span>
+        </div>
+        {badges.loading && <Loading label={t('profile.loading')} shape="line" />}
+        {/* Revisión de UI del 2026-10-23: un fallo de red salía como «sin insignias». */}
+        {badges.error !== null && <ErrorState message={t('common.loadError')} onRetry={badges.reload} />}
+        {!badges.loading && badges.error === null && allBadges.length === 0 && <p className={styles.muted}>{t('profile.noBadges')}</p>}
+        <StaggerList as="div" className={styles.achievements} data-testid="badges-grid">
+          {allBadges.map((b) => {
+            const fresh = newBadges.has(b.badge.id) && !reduceMotion;
+            return (
+              <StaggerItem
+                as="div"
+                key={b.badge.id}
+                className={fresh ? `${styles.achievement} ${styles.achievementNew}` : styles.achievement}
+                data-fx={fresh ? 'new' : undefined}
+              >
+                <span className={styles.achIcon}>{b.badge.icon}</span>
+                <span className={styles.achName}>{language === 'es' ? b.badge.name_es : b.badge.name_en}</span>
+              </StaggerItem>
+            );
+          })}
+        </StaggerList>
+      </Card>
 
       {/* ADR-77: en la app nativa no se vende hasta tener el pago de la tienda. */}
       {!user.isPremium && canSell() && (
@@ -242,33 +271,6 @@ export function ProfileScreen() {
           )}
         </Card>
       )}
-
-      <Card>
-        <div className={styles.cardHeader}>
-          <h2 className={styles.cardTitle}>{t('profile.badges')}</h2>
-          <span className={styles.badgeCount}>{earnedIds.size}</span>
-        </div>
-        {badges.loading && <Loading label={t('profile.loading')} shape="line" />}
-        {/* Revisión de UI del 2026-10-23: un fallo de red salía como «sin insignias». */}
-        {badges.error !== null && <ErrorState message={t('common.loadError')} onRetry={badges.reload} />}
-        {!badges.loading && badges.error === null && allBadges.length === 0 && <p className={styles.muted}>{t('profile.noBadges')}</p>}
-        <StaggerList as="div" className={styles.achievements} data-testid="badges-grid">
-          {allBadges.map((b) => {
-            const fresh = newBadges.has(b.badge.id) && !reduceMotion;
-            return (
-              <StaggerItem
-                as="div"
-                key={b.badge.id}
-                className={fresh ? `${styles.achievement} ${styles.achievementNew}` : styles.achievement}
-                data-fx={fresh ? 'new' : undefined}
-              >
-                <span className={styles.achIcon}>{b.badge.icon}</span>
-                <span className={styles.achName}>{language === 'es' ? b.badge.name_es : b.badge.name_en}</span>
-              </StaggerItem>
-            );
-          })}
-        </StaggerList>
-      </Card>
 
       <Card>
         <h2 className={styles.cardTitle}>{t('profile.explore')}</h2>

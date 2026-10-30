@@ -1,0 +1,56 @@
+.podium {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: end;
+  gap: var(--le-space-xs);
+}
+
+.slot {
+  display: grid;
+  justify-items: center;
+  gap: var(--le-space-2xs);
+  min-width: 0;
+}
+
+.name {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: var(--le-fs-sm);
+  font-weight: var(--le-fw-semibold);
+  color: var(--le-text);
+}
+
+.value {
+  font-family: var(--le-font-mono);
+  font-size: var(--le-fs-xs);
+  color: var(--le-text-secondary);
+  font-variant-numeric: tabular-nums;
+}
+
+.bar {
+  display: grid;
+  place-items: start center;
+  width: 100%;
+  padding-top: var(--le-space-xs);
+  border-radius: var(--le-radius-md) var(--le-radius-md) 0 0;
+  /* 52.3.7: escalones en oro apagado, que se ven también sobre la tarjeta de foco. */
+  background: color-mix(in srgb, var(--le-gold) 16%, var(--le-s2));
+  box-shadow: var(--le-shadow-inset);
+}
+
+/* El brillo dorado, solo en el primero (maqueta 52.0, Liga). */
+.slot[data-rank='1'] .bar {
+  height: 96px;
+  background: color-mix(in srgb, var(--le-gold) 30%, var(--le-s2));
+  box-shadow: var(--le-shadow-inset), 0 0 24px color-mix(in srgb, var(--le-gold) 30%, transparent);
+}
+.slot[data-rank='2'] .bar { height: 72px; }
+.slot[data-rank='3'] .bar { height: 56px; }
+
+/* 52.3.7: la altura del «⋯» (44 px, App Store 1.2) en el escalón que no lo lleva. */
+.actionGap { height: 44px; }

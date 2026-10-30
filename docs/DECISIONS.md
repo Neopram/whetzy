@@ -2129,6 +2129,25 @@ recomendaciones». Las firmas de ADR-78 y ADR-80 van en sus propias ADR.
 | 7 | La rama «DKT» del A/B se retira ahora (opción B, dueño 2026-10-27): sin torch en producción es una media móvil (`services/dkt.py`) y el A/B no compara lo que dice; el LSTM vuelve con datos del piloto (H.10). | `requirements.txt` sin torch. |
 | 8 | **La banda de una skill cuenta solo la práctica** (dueño, 2026-10-28), como la puerta de `is_mastered` (ADR-63): un duelo mueve el dominio pero no da banda por sí solo. Las marcas siguen contando todas las respuestas (H.65); lo que falta para la banda, solo práctica. La regla vive en `core/mastery.evidence_band` y la app la recibe en `/progress`. | Antes, 7 respuestas de duelo pintaban banda en la app y el servidor decía que faltaba evidencia (`lib/evidenceBand.ts` contaba `attempts`; `quiz.py:188-191`). |
 
+## ADR-82 — Serie 52: la interfaz al nivel gráfico de las referencias; dirección 52.0 aprobada (DUEÑO, 2026-10-28)
+
+**Origen.** La sesión `f95cda43` comparó Whetzy con cinco maquetas de referencia que adjuntó el dueño y propuso una
+serie de 22–30 PR en 6 oleadas. La llamó «serie 50», pero ese número ya estaba usado. Esta sesión (`youthful-allen`)
+la contrastó con el repo, montó las maquetas de 52.0 y se las enseñó al dueño en PNG. Las referencias son de terceros
+y no entran al repo.
+
+| # | Decisión | Hechos |
+|---|---|---|
+| 1 | Es la **serie 52** y va **tras la 51** (dueño: «Serie 52 tras la 51»). | `ledger.py series 50` ya existía: 50.1 = #350 |
+| 2 | Los patrones A (onboarding, una pregunta por pantalla) y B (acceso con cuatro botones de la misma forma y el correo en una subvista) van **dentro de la serie**, en 52.4.2 y 52.5.2. | Prototipo: `whetzy-patrones.html`, artifact `QFzXehavZ31DMTjBP6t2Sg` |
+| 3 | La serie la ejecuta esta sesión; la otra queda en solo lectura. | — |
+| 4 | **Dirección 52.0 aprobada.** El dueño vio las 10 pantallas de dirección, las 27 restantes y la landing, y respondió «me gusta absolutamente todo» (2026-10-28). La sesión lo lee como un sí a las tres preguntas de 52.0, porque las maquetas ya las aplican: el cristal solo en la barra superior, el color de campo solo en iconos y nodos, y el brillo solo en la pieza de foco. También lo lee como un sí a lo que las maquetas cambian: el botón primario en cian de marca (hoy verde), la lección sin barra superior, el logotipo en texto y el selector «ES / EN» en la landing, y una pieza de foco por tramo visible en la landing. **Si alguno de esos puntos no era la intención, se cambia aquí antes de su fila.** | `docs/ui-snapshots/52.0-direccion/` |
+| 5 | Se mantienen: ADR-60 (sin porcentajes del modelo; las maquetas sustituyen «dominada desde el 95 %» del informe por un umbral de respuestas), ADR-72 (el relieve solo en botones primarios y nodos de ruta), la paleta Obsidian y no la de Duolingo, y el arte en este orden: CSS/SVG propio → conectores → Adobe Stock con un sí del dueño por lote. La mascota queda fuera (ADR-67 D2). | — |
+| 6 | **52.6**, el pedido del dueño de anillos, porcentajes y tiempo «a lo avanzado»: (a) anillos y barras solo con datos observables, el acierto por dominio con su n y el intervalo de Wilson; (b) la «probabilidad de aprobar» como rango, tras una bandera `calibrated_display` que hoy vale siempre `false` (H.10). Esto **enmienda ADR-60** y se propone aparte, para que el dueño lo firme antes de su PR; (c) el «tiempo activo» (la suma de `response_time_ms` con tope por respuesta), solo en Estadísticas y nunca como pieza principal. | `exam_pass_predictor.py` sin API; `Response.response_time_ms` |
+| 7 | El cristal **reutiliza el dial de efectos que ya existe**, `<html data-fx>` (47.2, ADR-72 #3; `lib/fxLevel.ts`, `global.css`): se apaga con `data-fx="0"` y con `prefers-reduced-transparency: reduce`. El plan pegado proponía un `data-fx` nuevo, que habría chocado con este. | Visto en código el 2026-10-28 |
+| 8 | La landing entra en la serie como **52.7**: el plan pegado la dejaba fuera, pero el dueño aprobó su maqueta. | `landing.html`, `landing-390-*.png` |
+| 9 | **Coordinación con la sesión de lanzamiento** (`dreamy-faraday`, 2026-10-28, a petición del dueño: «que no existan conflictos»):<br>• Su anexo «serie 50 — interfaz al nivel gráfico de las referencias» queda **sustituido por esta serie 52**. La numeración 50.x es la del ledger (50.1 = #350), y los nombres del anexo no se usan: aquí van `--le-s0..3`, `--le-field-*` y `--le-glass-bg/filter`.<br>• La ADR siguiente, la del examen certificador desbloqueable con créditos (aclara ADR-58), es la **ADR-83**.<br>• Su PR de créditos no necesita migración: `CertificationPurchase` ya tiene `source` y `external_ref`. Si alguna sesión abre una, la que se fusione en segundo lugar reapunta su `down_revision`. La 51.5 (`20261028_response_selection`) cuelga de `20261027_project_sub_unique`.<br>• Ficheros: la pantalla de acceso al examen certificador es de esa sesión hasta que se fusione su PR; 52.4.3 la rediseña después, desde `master`. El ledger y DECISIONS los toca esta serie; esa sesión los cambia por «Delta» en su PR. | Verificado en `master` el 2026-10-28: `models/exam.py` (`source` String 20, `external_ref` String 128) y `services/mastery_report.py:89` (`spend_fifo`) |
+
 ## ADR-83 — El examen certificador se cobra ya y también se desbloquea con créditos (DUEÑO, 2026-10-28; aclara ADR-58)
 
 **Origen.** La sesión de lanzamiento (`dreamy-faraday`) recogió la decisión del dueño de cobrar la
@@ -2144,6 +2163,20 @@ lo confirmó aquí el 2026-10-28: «Sí, ahora» y un precio de 3.000 créditos.
 | 5 | Con el cobro apagado, desbloquear responde 409 `certification_unlock_not_required` sin cobrar, porque el examen ya es gratis. Sin banco reservado responde 409 `certification_not_available`, también sin cobrar. | idem |
 | 6 | La app nativa no lo ofrece, como no ofrece el pago (ADR-77). Si una tienda lo permitiera con créditos ganados, lo decide el dueño. | `MockExamScreen.tsx`, `canSell()` |
 | 7 | **Pendiente de S4 y del dueño:** las condiciones de los créditos (`docs/legal/credits_terms_*`, `legal.*`) dicen en qué se gastan y no nombran este sumidero. Su redacción publicada es de S4 (ADR-55). | — |
+
+## ADR-84 — Titular en los textos legales, qué se cobra en noviembre y banco reservado (DUEÑO, 2026-10-29)
+
+**Origen.** El plan maestro del 2026-10-29 («de producto en producción a primeros ingresos»), revisado en
+`youthful-allen` contra el repo. El dueño eligió entre opciones: «Nombre solo donde la ley obliga», «Las dos»,
+«Esperar a las 821», y después: «las 800 y pico reservadas las voy a agregar inmediatamente», «el contenido de
+último» y su nombre legal.
+
+| # | Decisión | Hechos |
+|---|---|---|
+| 1 | **El nombre legal del dueño sale solo en el bloque «Responsable y vendedor»** de Privacidad, Términos y Reembolso: «Federico Galindez Tarricone, persona física». El resto de los textos sigue diciendo «el equipo de Whetzy». Enmienda la decisión del 2026-10-28 (textos sin titular) solo en ese bloque. | El RGPD, art. 13.1.a, pide «la identidad y los datos de contacto del responsable», y `/privacy` no nombraba a nadie (búsqueda de «responsable» y «controller» en `frontend/src/i18n`, 2026-10-29). Paddle revisa que el vendedor de los Términos coincida con el de la cuenta (página de socios de Paddle y un rechazo publicado; no está en su página pública de verificación, que confirma que particulares y autónomos no pasan verificación de empresa). Una sola constante: `frontend/src/lib/legalOperator.ts`. Cuando haya empresa (ADR-61 §22), cambia ahí. Sin dirección postal todavía (CAN-SPAM, ADR-58: el correo comercial sigue apagado). |
+| 2 | **En noviembre se venden las dos cosas**: Pro (14,99 $/mes, ADR-41), con el cupo de Free encendido al abrir el cobro (`FREE_DAILY_QUOTA_ENABLED`, 30 preguntas nuevas y 5 lecciones al día), y la certificación (39,99 $ o 3.000 créditos, ADR-49/83) cuando su banco reservado esté completo (#3). | Los simulacros y los repasos quedan fuera del cupo (`content_quota.py`). Nada se cobra hasta que Paddle tenga el checkout activo (H.29). |
+| 3 | **La certificación espera a las 821 reservadas**; ADR-54 no cambia. Las añade el dueño de inmediato. | `catalog_coverage.py` (2026-10-29): CLF-C02 96/130 reservadas y 348/300 de práctica; AIF-C01 116/130 y 225/300. El examen certificador se abre con `MOCK_EXAM_RESERVED_POOL_ENABLED` (global, `certification.py:78`). |
+| 4 | **El contenido nuevo hecho por las sesiones va el último**: la espera sigue (ADR-62 propuesto). **Enmendada el mismo día por ADR-85.** | — |
 
 ---
 

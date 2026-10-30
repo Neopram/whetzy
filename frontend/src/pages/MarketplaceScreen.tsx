@@ -7,6 +7,8 @@ import { nextLessonSkillId } from '../lib/nextStep';
 import { StaggerItem, StaggerList } from '../components/common/Stagger';
 import styles from './MarketplaceScreen.module.css';
 import { TrackIcon } from '../components/common/AppIcon';
+import { IconTile } from '../components/common/IconTile';
+import { fieldColorVar, fieldOf } from '../lib/trackGroups';
 import { Loading } from '../components/common/Loading';
 import { Button } from '../components/common/Button';
 
@@ -75,6 +77,8 @@ export function MarketplaceScreen() {
   }
 
   const totalPreguntas = (tracks.data ?? []).reduce((s, tr) => s + tr.total_questions, 0);
+  // 52.3.8 (ADR-82 #3): una sola pieza de foco, el primer curso ya empezado.
+  const enCurso = visibles.find((tr) => (masteryPorTrack.get(tr.id)?.mastered ?? 0) > 0)?.id;
 
   return (
     <div className={styles.mkt}>
@@ -122,16 +126,21 @@ export function MarketplaceScreen() {
             // ADR-60: progreso por skills dominadas, no por un % del modelo.
             const empezado = (m?.total ?? 0) > 0 && (m?.mastered ?? 0) > 0;
             const pct = m && m.total > 0 ? Math.round((m.mastered / m.total) * 100) : 0;
+            const foco = tr.id === enCurso;
+            const campo = fieldOf(tr.id);
             return (
-              <StaggerItem key={tr.id} className={styles.mktCard} style={{ ['--mkt-accent' as string]: tr.color }}>
+              <StaggerItem key={tr.id} className={`${styles.mktCard} ${foco ? styles.mktFocus : ''}`} data-focus={foco ? 'brand' : undefined}>
+                {/* 52.3.8: el color del campo, solo en la baldosa (tokens.sinColorDeTracks). */}
                 <div className={styles.mktCardTop}>
-                  <span className={styles.mktIcon} aria-hidden="true"><TrackIcon trackId={tr.id} fallback={tr.icon} size={32} /></span>
+                  <IconTile color={fieldColorVar(tr.id)}><TrackIcon trackId={tr.id} fallback={tr.icon} size={26} /></IconTile>
+                  <div className={styles.mktHeading}>
+                    {campo && <span className={styles.mktField}>{t(`onboarding.groups.${campo}`)}</span>}
+                    <h2 className={styles.mktCardTitle}>{lang === 'es' ? tr.name_es : tr.name_en}</h2>
+                  </div>
                   {tr.is_certification && (
                     <span className={styles.mktBadge}>{tr.cert_provider ?? t('marketplace.certification')}</span>
                   )}
                 </div>
-
-                <h2 className={styles.mktCardTitle}>{lang === 'es' ? tr.name_es : tr.name_en}</h2>
 
                 <p className={styles.mktCardMeta}>
                   {t('marketplace.questions_count', {
@@ -162,8 +171,10 @@ export function MarketplaceScreen() {
                 )}
 
                 <div className={styles.mktCardActions}>
+                  {/* ADR-82 #5: el relieve, solo en el «Continuar» de la pieza de foco. */}
                   <Button
                     type="button"
+                    variant={foco ? 'primary' : 'secondary'}
                     className={styles.grow}
                     onClick={() => void study(tr.id)}
                   >

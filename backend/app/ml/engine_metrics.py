@@ -27,14 +27,13 @@ import statistics
 from collections import defaultdict
 from typing import Any
 
+from app.ml.offline_eval import bkt_prediction, ece
 from app.ml.simulator import PROFILES, Step
-from app.services.engine.bkt import BKTModel, SkillState
 from app.services.engine.placement import IRTItem, PlacementEngine, PlacementState
 from app.services.placement import PoolItem, _next_item
 
 FALSE_STRONG_RECALL = 0.6
 STABLE_WINDOW = 5
-ECE_BINS = 10
 
 
 def _per_skill(trace: list[Step]) -> dict[tuple[int, str], list[Step]]:
@@ -85,21 +84,9 @@ def elo_spearman(trace: list[Step], min_updates: int = 20) -> float | None:
 
 def ece_bkt(trace: list[Step]) -> float | None:
     """ECE de `BKTModel.predict_correct` antes de cada respuesta: lo que BKT
-    creía que iba a pasar frente a lo que pasó, en 10 tramos."""
-    model = BKTModel()
-    bins: list[list[tuple[float, bool]]] = [[] for _ in range(ECE_BINS)]
-    for s in trace:
-        p = model.predict_correct(SkillState(skill_id=s.skill_id, p_known=s.p_known_before))
-        bins[min(ECE_BINS - 1, int(p * ECE_BINS))].append((p, s.correct))
-    total = sum(len(b) for b in bins)
-    if not total:
-        return None
-    err = sum(
-        len(b) / total * abs(statistics.fmean(p for p, _ in b) - statistics.fmean(c for _, c in b))
-        for b in bins
-        if b
-    )
-    return round(err, 4)
+    creía que iba a pasar frente a lo que pasó, en 10 tramos. La misma cuenta
+    que se hará con las respuestas reales (`offline_eval`)."""
+    return ece([(bkt_prediction(s.skill_id, s.p_known_before), s.correct) for s in trace])
 
 
 def placement_error(seed: int, n_tests: int = 200, bank_size: int = 90) -> dict[str, float]:

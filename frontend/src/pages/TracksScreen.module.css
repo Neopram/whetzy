@@ -98,50 +98,48 @@
 .catalogue {
   list-style: none;
   display: grid;
-  border-top: 1px solid var(--le-border);
+  gap: var(--le-space-xs);
 }
 
 .trackItem {
+  /* 52.3.2 (ADR-82): cada ruta en su superficie s1, sin la línea de separación. */
   display: grid;
   grid-template-columns: 2.75rem minmax(0, 1fr) auto;
   align-items: center;
   gap: var(--le-space-sm);
   width: 100%;
   min-height: 44px;
-  padding: var(--le-space-sm) 0;
-  border-bottom: 1px solid var(--le-border);
+  padding: var(--le-space-sm) var(--le-space-md);
+  border-radius: var(--le-radius-card);
+  background: var(--le-s1);
+  box-shadow: var(--le-shadow-inset);
   text-align: left;
   color: var(--le-text);
 }
 
 .trackItem:hover .trackName { color: var(--le-brand-text); }
 
-.trackItem[aria-current='true'] .trackIcon { border-color: var(--le-text-muted); }
+.trackItem[aria-current='true'] { box-shadow: var(--le-shadow-inset), inset 0 0 0 2px var(--le-brand); }
 
 .trackIcon,
 .heroIcon {
+  /* El fondo y el color los pone IconTile (el de su campo, 52.1). */
   position: relative;
-  display: grid;
-  place-items: center;
-  border: 1px solid var(--le-border);
-  border-radius: var(--le-radius-sm);
-  background: var(--le-bg-elevated);
 }
 
 .trackIcon {
   width: 2.75rem;
   height: 2.75rem;
-  font-size: var(--le-fs-lg);
 }
 
-.hue {
-  position: absolute;
-  right: -3px;
-  bottom: -3px;
-  width: 9px;
-  height: 9px;
-  border: 2px solid var(--le-bg);
-  border-radius: var(--le-radius-full);
+/* 52.3.2: la pieza de foco del detalle (cabecera, avance, «es tu ruta»). */
+.focus {
+  display: grid;
+  gap: var(--le-space-md);
+  padding: var(--le-space-lg);
+  border-radius: var(--le-radius-card);
+  background: var(--le-gradient-focus);
+  box-shadow: var(--le-shadow-inset), var(--le-glow-brand);
 }
 
 .trackBody { display: grid; gap: var(--le-space-2xs); min-width: 0; }
@@ -181,7 +179,6 @@
 .heroIcon {
   width: 3.5rem;
   height: 3.5rem;
-  font-size: var(--le-fs-2xl);
 }
 
 .heroBody { display: grid; gap: var(--le-space-2xs); min-width: 0; }
@@ -227,12 +224,6 @@
   .heroPct { grid-column: 1 / -1; justify-items: start; }
 }
 
-.heroPct span {
-  margin-top: var(--le-space-2xs);
-  color: var(--le-text-muted);
-  font-size: var(--le-fs-xs);
-}
-
 .placement {
   display: flex;
   align-items: center;
@@ -240,13 +231,14 @@
   width: 100%;
   min-height: 44px;
   padding: var(--le-space-sm) var(--le-space-md);
-  border: 1px dashed var(--le-border);
-  border-radius: var(--le-radius-md);
+  border-radius: var(--le-radius-card);
+  background: var(--le-s2);
+  box-shadow: var(--le-shadow-inset);
   text-align: left;
   color: var(--le-text);
 }
 
-.placement:hover { border-color: var(--le-text-muted); }
+.placement:hover { box-shadow: var(--le-shadow-inset), inset 0 0 0 1px var(--le-text-muted); }
 
 .placementText { flex: 1; display: grid; gap: 2px; }
 
@@ -259,26 +251,36 @@
 }
 
 .exams {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+  /* 52.3.2: «Evaluar» en una fila que se desliza, de borde a borde. */
+  display: flex;
   gap: var(--le-space-xs);
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  scrollbar-width: none;
+  margin-inline: calc(-1 * var(--le-space-md));
+  padding-inline: var(--le-space-md);
 }
+
+.exams::-webkit-scrollbar { display: none; }
+
+.exams > * { flex: 0 0 13rem; scroll-snap-align: start; }
 
 .exams:empty { display: none; }
 
 .examCard {
   display: grid;
+  align-content: start;
   gap: var(--le-space-2xs);
   min-height: 44px;
   padding: var(--le-space-md);
-  border: 1px solid var(--le-border);
-  border-radius: var(--le-radius-md);
-  background: var(--le-surface);
+  border-radius: var(--le-radius-card);
+  background: var(--le-s2);
+  box-shadow: var(--le-shadow-inset);
   text-align: left;
   color: var(--le-text);
 }
 
-.examCard:hover { border-color: var(--le-text-muted); }
+.examCard:hover { box-shadow: var(--le-shadow-inset), inset 0 0 0 1px var(--le-text-muted); }
 
 .examTitle {
   font-family: var(--le-font-display);

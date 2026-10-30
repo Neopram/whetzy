@@ -68,6 +68,15 @@ describe('ReadinessScreen v2', () => {
     expect(screen.queryByText(/\b(90|50|40) ?%/)).toBeNull();
     // Faltan 5 respuestas en «Cuatro» (2 de 7) para que todos tengan banda.
     expect(screen.getByTestId('readiness-unlock')).toHaveTextContent('5 respuestas más en los dominios sin banda');
+    // 52.6a: el anillo es una cuenta (23 de 28 respuestas hacia banda), con su nombre.
+    const ring = screen.getByRole('img', { name: 'Desbloquea tu banda: 5 respuestas más en los dominios sin banda' });
+    const [hecho, total] = ring.querySelectorAll('circle')[1].getAttribute('stroke-dasharray')!.split(' ').map(Number);
+    expect(hecho / total).toBeCloseTo(23 / 28, 5);
+    // 52.3.4: el veredicto es la única pieza de foco; el mapa queda fuera de ella.
+    const focos = document.querySelectorAll('[data-focus]');
+    expect(focos).toHaveLength(1);
+    expect(focos[0]).toContainElement(screen.getByTestId('readiness-band'));
+    expect(focos[0]).not.toContainElement(map);
   });
 
   it('ordena por peso y elige como palanca el dominio con más peso × lo que falta', async () => {

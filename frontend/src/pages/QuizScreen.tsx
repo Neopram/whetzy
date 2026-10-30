@@ -1121,6 +1121,7 @@ function SessionSummary({
           {t('producto:fx.summary.skip')}
         </Button>
       )}
+      <section className={styles.summaryFocus} data-focus="brand">
       <motion.div
         className={styles.summaryGrade}
         data-grade={grade}
@@ -1136,6 +1137,7 @@ function SessionSummary({
       </motion.div>
       <h1 className={styles.summaryTitle}>{accuracy >= 80 ? t('quiz.excellent') : accuracy >= 60 ? t('quiz.goodJob') : t('quiz.keepGoing')}</h1>
       <p className={styles.summaryAccuracy}>{count(accuracy, 'count-accuracy', (n) => `${n}%`)} {t('quiz.accuracyLabel')}</p>
+      </section>
       <div className={styles.summaryStats}>
         <div className={styles.summaryStat}>
           <span className={styles.summaryStatVal}>{count(summary.correct, 'count-correct', (n) => `${n}/${summary.total_questions}`)}</span>
@@ -1190,8 +1192,13 @@ function SessionSummary({
                 >
                   <span className={styles.movedName}>{name}</span>
                   <span className={styles.movedPct}>
-                    {bBand === undefined ? t('quiz.skillNew') : <BandChip band={bBand} />}
-                    {' → '}
+                    {/* 52.3.3: si la banda no cambió, un solo chip (no «X → X»). */}
+                    {bBand !== undefined && !changed ? null : (
+                      <>
+                        {bBand === undefined ? t('quiz.skillNew') : <BandChip band={bBand} />}
+                        {' → '}
+                      </>
+                    )}
                     <BandChip band={bandForSkill(s)} />
                   </span>
                   {/* ADR-80 (oleada 2): la marca después de la sesión; las celdas

@@ -113,3 +113,25 @@ describe('Hacer esta mi ruta (D5)', () => {
     expect(startPlacement).toHaveBeenCalledWith('track01');
   });
 });
+
+describe('52.3.2 (ADR-82): el detalle de una ruta en la dirección 52.0', () => {
+  it('la ruta, su banda y «Hacer esta mi ruta» van en la única pieza de foco', async () => {
+    useAppStore.setState({ selectedTrackId: 'track01', tracksBrowse: false });
+    render(<TracksScreen />);
+    const make = await screen.findByRole('button', { name: 'Hacer esta mi ruta' });
+    const focos = document.querySelectorAll('[data-focus]');
+    expect(focos).toHaveLength(1);
+    expect(focos[0]).toContainElement(make);
+    expect(make.className).toMatch(/primary/);
+  });
+
+  it('la prueba de nivel abre la fila «Evaluar», fuera de la pieza de foco', async () => {
+    useAppStore.setState({ selectedTrackId: 'track01', tracksBrowse: false });
+    render(<TracksScreen />);
+    await screen.findByRole('button', { name: 'Hacer esta mi ruta' });
+    const prueba = screen.getAllByRole('button').find((b) => b.className.includes('placement'))!;
+    expect(prueba.parentElement?.className).toMatch(/exams/);
+    expect(prueba.parentElement?.firstElementChild).toBe(prueba);
+    expect(document.querySelector('[data-focus]')).not.toContainElement(prueba);
+  });
+});
