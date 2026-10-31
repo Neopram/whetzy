@@ -71,3 +71,9 @@ Cada pantalla de `frontend/src/pages/` con la maqueta que la define:
 - legal, estado, borrar cuenta y admin.
 
 **Sin maqueta en ninguna pantalla:** el tema claro y el escritorio de la app.
+
+### Láminas derivadas (ADR-88 #4, opción B)
+
+| Lámina | Pantallas | Estado |
+|---|---|---|
+| `derivadas/d1-primer-contacto.png` | Acceso (métodos y correo), correo verificado, ¿olvidaste tu contraseña?, revisa tu correo, contraseña nueva | pendiente de aprobación |
