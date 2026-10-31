@@ -3591,3 +3591,54 @@ Rama `claude/youthful-allen-i8k7zb-auditoria-tracks`, desde `origin/master` (no 
   - A 390 px la barra inferior fija tapa el botón de las misiones: la prueba lo pulsa con el teclado y le quita el
     foco antes de capturar.
 
+## 2026-10-31 — 53.8: certificarse en neón, y ampliación v2 del plan (ADR-86 #8)
+
+- **Ampliación v2.** El dueño mandó tres imágenes en el chat: la landing actual, dos hojas de iconos nuevas con una
+  guía de estilo y una maqueta nueva de la landing. Pidió llevar a toda la app lo que no tenemos. Contestó tres
+  preguntas:
+  - de la landing, el diseño sí y los datos de la app;
+  - los PNG originales los sube él;
+  - orden: cerrar la 53.8 y luego el sistema v2.
+
+  Va a ADR-86 #8 y a las filas 53.13 a 53.16. Las imágenes no están en el repo: llegan con los PNG del dueño.
+- **Examen en curso** (`ExamSitting`, lámina 3):
+  - la barra del reloj se pega bajo la barra superior y va en cristal. Con `top: 0` quedaba debajo, el mismo fallo que
+    el quiz en la 53.6;
+  - el reloj lleva el icono de estados;
+  - la opción, con la línea neón y la letra en un círculo; la elegida, cian con halo;
+  - la cuadrícula, con la línea neón, y la casilla actual en cian.
+- **Confirmar la entrega:** tarjeta destacada con el icono de entregar.
+- **Intro y resultado** (`MockExamScreen`, que comparte hoja con `TrackExamScreen`):
+  - el formato con la línea neón;
+  - el examen certificador, en tarjeta destacada;
+  - cada dominio, en tarjeta neón con la barra en cian;
+  - el porcentaje de aciertos, en cian.
+- **Preparación, Hoy por dominios (`GroupSummary`) y Checkout:** tarjetas con la línea neón. La opción elegida del
+  checkout suma el halo a su sombra de token, porque la guarda `checkout.eleccion` exige `--le-shadow-*`.
+- **Fuera de esta oleada:** `EvidenceScreen` es la página pública «Evidencia del motor», no la evidencia del alumno, y
+  queda para la 53.12. `CertificateScreen` ya hereda el neón de `Card` (53.1).
+- **Tests:** `neon.certificarse` nuevo (5 tests), con 7 mutaciones, todas en rojo.
+- **Visual:** cuatro pantallas nuevas del simulacro (`simulacro-intro`, `simulacro-curso`, `simulacro-confirmar` y
+  `simulacro-resultado`), 200 en total; `preparacion` regenerada.
+- **ADR-87, sistema de diseño global v2.** El dueño subió los tres PNG a la raíz de `frontend/` (`a22b08f`, con su
+  C2PA de OpenAI). Pasan a `docs/design/neon/v2/`, con el README. Después mandó una especificación de sistema de diseño
+  y pidió tomar lo coherente. Se adopta:
+  - dos bibliotecas, iconos y arte;
+  - la paleta v2, comprobando el contraste;
+  - Inter como única tipografía, lo que enmienda ADR-79 #6;
+  - espaciado de 8 px y radios, con el botón principal en píldora;
+  - halo solo en foco («si todo brilla, nada destaca»), en el token;
+  - movimiento en tokens;
+  - componentes globales, entre ellos un `QuestionOption` que unifica las 4 opciones duplicadas;
+  - efectos por flujo.
+
+  No se copian el logotipo ⚡, el chip «Beta», los testimonios, las cifras de uso, las etiquetas de popularidad ni los
+  precios distintos. Filas 53.13 a 53.17.
+- **`visual.spec`, `leccion`:** fallaba al azar (2 de 8) porque pulsar «Ver la salida» a veces desplaza la página. Ahora
+  se vuelve arriba antes de capturar, y pasa 8/8 en dos pasadas seguidas. El fallo venía de la 53.5 y ya estaba en
+  `master`.
+- **axe en Preparación:** era la primera vez que se pasaba, y encontró que la chapa «listo» (`.badgeReady`) daba 4,38:1
+  en claro, verde `#137649` sobre `--le-s3`. Ya estaba en `master` y no lo trajo esta oleada. Pasa a `--le-s2`, que da
+  4,82:1, y lo vigila `neon.certificarse`.
+- **Visual:** 200/200, con axe 0 en todas.
+

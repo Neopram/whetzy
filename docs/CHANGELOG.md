@@ -5,6 +5,24 @@ Versioning: [Semantic Versioning](https://semver.org/)
 
 ---
 
+## [Unreleased] — 2026-10-31 (certificarse en neón)
+
+**ES**
+
+- El simulacro estrena el acabado neón: opciones con su letra en un círculo, el reloj con su icono, la cuadrícula de
+  preguntas y una tarjeta clara para confirmar la entrega.
+- El resultado enseña cada dominio en su tarjeta con la barra en cian.
+- Preparación, Hoy por dominios y el pago van en tarjetas neón.
+- La barra del reloj del examen ya no se esconde al bajar.
+
+**EN**
+
+- The mock exam gets the neon finish: options with their letter in a circle, the clock with its icon, the question
+  grid and a clear card to confirm submission.
+- The result shows each domain on its card with a cyan bar.
+- Readiness, Today by domain and checkout sit on neon cards.
+- The exam clock bar no longer hides when you scroll.
+
 ## [Unreleased] — 2026-10-30 (volver mañana en neón)
 
 **ES**
