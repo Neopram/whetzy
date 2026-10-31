@@ -510,24 +510,24 @@
       "id": "q440202_008",
       "skill_id": "sk440202",
       "type": "multiple_choice",
-      "question_es": "Un administrador necesita que una máquina virtual funcione en una red virtual distinta de la actual. ¿Qué debe hacerse?",
-      "question_en": "An administrator needs a virtual machine to run in a different virtual network from the one it is in now. What must be done?",
+      "question_es": "La red virtual A tiene peering con la red virtual B, y la B tiene peering con la C. ¿Qué hace falta para que los recursos de A lleguen a los de C a través de B?",
+      "question_en": "Virtual network A is peered with virtual network B, and B is peered with virtual network C. What is needed for resources in A to reach resources in C through B?",
       "options_es": [
-        "Cambiar su ajuste de red virtual mientras sigue en marcha, sin reconstruirla",
-        "Eliminarla y recrearla en la nueva red virtual, conservando sus discos si se desea",
-        "Emparejar las dos redes virtuales para que la máquina se traslade sola",
-        "Eliminarla junto con sus discos, porque los discos nunca se reutilizan en otra red virtual"
+        "Nada más, porque el peering es transitivo por diseño entre todas las redes virtuales enlazadas",
+        "Rutas definidas por el usuario y una aplicación virtual de red en B que reenvíe el tráfico",
+        "Un grupo de seguridad de red en B que permita el tráfico de A hacia C",
+        "Un plan de Azure DDoS Protection compartido por las tres redes virtuales"
       ],
       "options_en": [
-        "Change its virtual network setting while it keeps running, with no rebuild",
-        "Delete and recreate it in the new virtual network, keeping its disks if wanted",
-        "Peer the two virtual networks so that the machine moves across automatically",
-        "Delete it together with its disks, because disks are never reused in another network"
+        "Nothing more, because peering is transitive by design across all the linked virtual networks",
+        "User-defined routes and a network virtual appliance in B that forwards the traffic",
+        "A network security group on B that allows the traffic from A to C",
+        "An Azure DDoS Protection plan shared by the three virtual networks"
       ],
       "correct_index": 1,
-      "explanation_es": "Una máquina virtual no se puede trasladar directamente entre redes virtuales: hay que eliminarla y recrearla en la nueva red virtual, y sus discos pueden conservarse para la nueva máquina. Cambiar el ajuste con la máquina en marcha no es posible, porque el traslado exige eliminarla y recrearla. El emparejamiento solo conecta dos redes virtuales para que sus recursos se comuniquen, pero no reubica ninguna máquina. Eliminar los discos es innecesario, ya que los discos pueden conservarse y reutilizarse en la nueva máquina virtual.",
-      "explanation_en": "A virtual machine can't be moved directly between virtual networks: it has to be deleted and recreated in the new virtual network, and its disks can be retained for the new machine. Changing the setting on a running machine isn't possible, because moving requires deleting and recreating it. Peering only connects two virtual networks so their resources can communicate; it doesn't relocate any machine. Deleting the disks is unnecessary, since the disks can be kept and reused by the new virtual machine.",
-      "source": "Microsoft Learn — What is Azure Virtual Network? (https://learn.microsoft.com/en-us/azure/virtual-network/virtual-networks-overview#communicate-between-azure-resources)"
+      "explanation_es": "Correcta: el peering de redes virtuales, incluido el global, no es transitivo, así que para convertir B en una red de tránsito se necesitan rutas definidas por el usuario (UDR) y aplicaciones virtuales de red (NVA). Incorrecta (transitivo por diseño): es justo lo contrario de lo que indica la fuente, pues A y C no se alcanzan solo por estar ambas enlazadas con B. Incorrecta (grupo de seguridad de red): un NSG filtra tráfico, pero no crea una ruta de tránsito entre redes con peering. Incorrecta (plan de DDoS Protection): protege recursos con direcciones IP públicas y no influye en el enrutamiento entre redes virtuales.",
+      "explanation_en": "Correct: virtual network peering, global peering included, is not transitive, so turning B into a transit network requires user-defined routes (UDRs) and network virtual appliances (NVAs). Incorrect (transitive by design): this is the opposite of what the source says, since A and C cannot reach each other merely because both are linked to B. Incorrect (network security group): an NSG filters traffic but does not create a transit path between peered networks. Incorrect (DDoS Protection plan): it protects resources that have public IP addresses and has no effect on routing between virtual networks.",
+      "source": "Microsoft Learn — Traditional Azure networking topology (https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/ready/azure-best-practices/traditional-azure-networking-topology#design-considerations)"
     },
     {
       "id": "q440203_009",

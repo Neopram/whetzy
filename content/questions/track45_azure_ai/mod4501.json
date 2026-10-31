@@ -372,23 +372,23 @@
       "id": "q450103_009",
       "skill_id": "sk450103",
       "type": "multiple_choice",
-      "question_es": "Un equipo necesita un modelo clásico de aprendizaje automático con su propia arquitectura y sus propios datos de entrenamiento, más allá de lo que permiten las opciones de personalización de Foundry Tools. ¿A qué servicio apunta la fuente para esta necesidad?",
-      "question_en": "A team needs a classical machine learning model with its own architecture and training data, beyond what the customization options of Foundry Tools support. Which service does the source point to for this need?",
+      "question_es": "Muchos servicios de Foundry Tools comparten con Microsoft Foundry el tipo de recurso de Azure Microsoft.CognitiveServices/accounts. ¿Qué indica la fuente sobre la relación entre ambos?",
+      "question_en": "Many Foundry Tools services share the Azure resource type Microsoft.CognitiveServices/accounts with Microsoft Foundry. What does the source say about the relationship between them?",
       "options_es": [
-        "Azure Machine Learning, pensado para modelos clásicos y de aprendizaje profundo que el equipo diseña y entrena",
-        "Microsoft Foundry, la plataforma que la fuente asigna a los modelos clásicos con arquitectura propia",
-        "Foundry Local, que entrena arquitecturas de modelo personalizadas en el propio dispositivo del usuario",
-        "Azure Translator en Foundry Tools, que aloja cualquier arquitectura y datos de entrenamiento que aporte el equipo"
+        "Son productos distintos, aunque compartan el mismo tipo de recurso",
+        "Son el mismo producto con dos nombres comerciales",
+        "Foundry Tools solo funciona como una función dentro del portal de Foundry, nunca por sí solo",
+        "Microsoft Foundry sustituyó a Foundry Tools, así que los servicios anteriores ya no existen"
       ],
       "options_en": [
-        "Azure Machine Learning, meant for classical and deep learning models the team designs and trains itself",
-        "Microsoft Foundry, the platform the source assigns to classical models built on a custom architecture",
-        "Foundry Local, which trains custom model architectures directly on the user's own device",
-        "Azure Translator in Foundry Tools, which hosts any custom architecture and training data a team brings along"
+        "They are distinct products, even though they share the resource type",
+        "They are the same product under two commercial names",
+        "Foundry Tools only works as a feature inside the Foundry portal, never on its own",
+        "Microsoft Foundry replaced Foundry Tools, so the older services no longer exist"
       ],
       "correct_index": 0,
-      "explanation_es": "Foundry Tools no encaja cuando el escenario exige arquitecturas de modelo personalizadas o datos de entrenamiento más allá de la personalización admitida, y la fuente indica usar Azure Machine Learning para modelos clásicos o de aprendizaje profundo. Microsoft Foundry es la plataforma para IA generativa, agentes y ajuste fino de modelos fundacionales, no la que la fuente asigna a los modelos clásicos con arquitectura propia. Foundry Local sirve para inferencia en el dispositivo en escenarios de borde y sin conexión, no para entrenar arquitecturas personalizadas. Azure Translator es una API preentrenada que se consume sin crear ni entrenar un modelo, así que no aloja la arquitectura ni los datos de entrenamiento del equipo.",
-      "explanation_en": "Foundry Tools is not the best fit when a scenario requires custom model architectures or training data beyond its supported customization, and the source says to use Azure Machine Learning for classical or deep learning models. Microsoft Foundry is the platform for generative AI, agents and fine-tuning of foundation models, not the one the source assigns to classical models with a custom architecture. Foundry Local is for on-device inference in edge and offline scenarios, not for training custom architectures. Azure Translator is a pretrained API consumed without building or training a model, so it does not host a team's own architecture or training data.",
+      "explanation_es": "La fuente aclara que muchos servicios de Foundry Tools usan el mismo tipo de recurso subyacente que Microsoft Foundry, pero son productos distintos: Foundry Tools ofrece capacidades de IA preentrenadas por API y Microsoft Foundry es la plataforma para IA generativa y agentes. Compartir el tipo de recurso no convierte ambos en un mismo producto con dos nombres comerciales: cada uno tiene su propio propósito. Tampoco es cierto que Foundry Tools sea solo una función interna del portal de Foundry, ni que Microsoft Foundry lo haya sustituido: los servicios de Foundry Tools siguen existiendo y se consumen por REST y SDK.",
+      "explanation_en": "The source clarifies that many Foundry Tools services use the same underlying resource type as Microsoft Foundry, yet they are distinct products: Foundry Tools offers pretrained AI capabilities through APIs, while Microsoft Foundry is the platform for generative AI and agents. Sharing a resource type does not make them the same product under two commercial names: each one has its own purpose. It is also untrue that Foundry Tools is merely an internal feature of the Foundry portal, or that Microsoft Foundry replaced it: the Foundry Tools services still exist and are consumed through REST and SDKs.",
       "source": "Microsoft Learn — Microsoft AI and machine learning products (https://learn.microsoft.com/en-us/azure/architecture/ai-ml/guide/data-science-and-machine-learning#foundry-tools)"
     },
     {
@@ -740,24 +740,24 @@
       "id": "q450401_034",
       "skill_id": "sk450401",
       "type": "multiple_choice",
-      "question_es": "Según la guía de arquitectura de Azure, ¿qué implica que un modelo de lenguaje tenga más parámetros (pesos)?",
-      "question_en": "According to the Azure architecture guidance, what does it mean for a language model to have more parameters (weights)?",
+      "question_es": "Un equipo ya transcribe llamadas grabadas con Azure Speech y ahora necesita moderar ese contenido por seguridad. ¿Qué servicio indica la guía de Azure Speech para esa moderación?",
+      "question_en": "A team already transcribes recorded calls with Azure Speech and now needs to moderate that content for safety. Which service does the Azure Speech guidance point to for that moderation?",
       "options_es": [
-        "Es más barato de entrenar y de usar, pero expresa menos matices",
-        "Es más complejo y expresivo, pero también más costoso de entrenar y de usar",
-        "Sus pesos permanecen fijos durante el entrenamiento, sin ajustarse a los datos",
-        "Su coste de cómputo no cambia, y solo aumenta la memoria que ocupa el modelo"
+        "Azure Language en Foundry Tools, que analiza el sentimiento y extrae entidades del texto",
+        "Content Safety en Foundry Control Plane, un servicio aparte de Azure Speech y Language",
+        "Azure Translator en Foundry Tools, que traduce documentos conservando su formato",
+        "Azure Speech con biometría de voz, que identifica a los hablantes de una conversación"
       ],
       "options_en": [
-        "It is cheaper to train and to use, but it expresses fewer nuances",
-        "It is more complex and expressive, but also more costly to train and to use",
-        "Its weights stay fixed during training, without adjusting to the training data",
-        "Its compute cost does not change, and only the memory the model needs grows"
+        "Azure Language in Foundry Tools, which analyzes sentiment and extracts entities from text",
+        "Content Safety in Foundry Control Plane, a service separate from Azure Speech and Language",
+        "Azure Translator in Foundry Tools, which translates documents while preserving their formatting",
+        "Azure Speech with voice biometry, which identifies the speakers in a conversation"
       ],
       "correct_index": 1,
-      "explanation_es": "La guía explica que cuantos más parámetros tiene un modelo, más complejo y expresivo es, pero también más caro computacionalmente de entrenar y de usar; por eso el número de parámetros determina su tamaño. No es más barato ni menos expresivo: el aumento de parámetros trae justo lo contrario. Tampoco quedan fijos los pesos, porque durante el entrenamiento el modelo los ajusta para minimizar la diferencia entre sus predicciones y los datos reales. Y el coste de cómputo sí cambia: la fuente indica que más parámetros implican un modelo computacionalmente más costoso, no solo más memoria.",
-      "explanation_en": "The guidance explains that the more parameters a model has, the more complex and expressive it is, but also the more computationally expensive to train and use; that is why the number of parameters determines its size. It is not cheaper or less expressive: more parameters bring exactly the opposite. The weights are not fixed either, because during training the model adjusts them to minimize the difference between its predictions and the actual data. And the compute cost does change: the source states that more parameters make a model computationally more expensive, not just larger in memory.",
-      "source": "Microsoft Learn — AI technology overview (https://learn.microsoft.com/en-us/azure/architecture/ai-ml/ai-overview#language-models)"
+      "explanation_es": "La guía de Azure Speech aclara que este servicio no sirve para moderar contenido por seguridad y que para esa tarea se usa Content Safety en Foundry Control Plane. Azure Language es el servicio que la guía reserva para analizar el sentimiento o extraer entidades del texto, no para moderar contenido. Azure Translator es el servicio indicado para traducir documentos conservando su formato, algo ajeno a la moderación. Azure Speech con biometría de voz sirve para identificar hablantes en una conversación, pero la propia guía lo excluye de la moderación de contenido por seguridad.",
+      "explanation_en": "The Azure Speech guidance makes clear that this service is not meant to moderate content for safety, and that Content Safety in Foundry Control Plane is the one to use for that task. Azure Language is what the guidance reserves for analyzing sentiment or extracting entities from text, not for moderating content. Azure Translator is the service meant for translating documents while preserving their formatting, which has nothing to do with moderation. Azure Speech with voice biometry is for identifying speakers in a conversation, but the guidance itself rules it out for moderating content for safety.",
+      "source": "Microsoft Learn — Choose an Azure speech recognition and generation technology (https://learn.microsoft.com/en-us/azure/architecture/data-guide/ai-services/speech-recognition-generation#azure-speech)"
     },
     {
       "id": "q450402_035",
@@ -809,23 +809,23 @@
       "id": "q450402_037",
       "skill_id": "sk450402",
       "type": "multiple_choice",
-      "question_es": "Una empresa construye un asistente virtual y necesita un modelo personalizado que prediga qué quiere conseguir el usuario con cada mensaje y extraiga los datos importantes. ¿Qué característica de Azure Language encaja?",
-      "question_en": "A company is building a virtual assistant and needs a custom model that predicts what the user wants to achieve with each message and extracts the important details. Which Azure Language feature fits?",
+      "question_es": "Una empresa usa la vinculación de entidades de Azure Language en sus aplicaciones. La documentación indica que esta característica se retirará el 1 de septiembre de 2028. ¿Qué recomienda hacer con las cargas de trabajo existentes?",
+      "question_en": "A company uses the entity linking feature of Azure Language in its applications. The documentation says this feature retires on September 1, 2028. What does it recommend for the existing workloads?",
       "options_es": [
-        "Respuesta a preguntas, que solo devuelve la respuesta más adecuada a cada entrada",
-        "Flujo de orquestación, que solo conecta tus aplicaciones de CLU y de respuesta a preguntas",
-        "Resumen, que condensa cada conversación en una versión más breve",
-        "Comprensión del lenguaje conversacional, que predice la intención y extrae datos clave"
+        "Migrar a la extracción de frases clave, que devuelve los conceptos principales del texto",
+        "Migrar a NER personalizado, que extrae las categorías de entidades que tú defines",
+        "Migrar a la detección de idioma, que reconoce el idioma de cada documento",
+        "Migrar a NER, que identifica y categoriza las entidades que aparecen en el texto"
       ],
       "options_en": [
-        "Question answering, which only returns the most suitable answer to each input",
-        "Orchestration workflow, which only connects your CLU and question answering applications",
-        "Summarization, which condenses each conversation into a shorter recap",
-        "Conversational language understanding, which predicts intent and extracts key details"
+        "Migrate to key phrase extraction, which returns the main concepts of the text",
+        "Migrate to custom NER, which extracts entity categories that you define",
+        "Migrate to language detection, which recognizes the language of each document",
+        "Migrate to NER, which identifies and categorizes the entities found in text"
       ],
       "correct_index": 3,
-      "explanation_es": "La comprensión del lenguaje conversacional (CLU) crea modelos de procesamiento del lenguaje natural personalizados que predicen la intención del usuario en cada entrada y extraen información importante de ella. La respuesta a preguntas solo identifica la respuesta más adecuada a la entrada, sin predecir la intención. El flujo de orquestación solo conecta aplicaciones de CLU y de respuesta a preguntas; no es el modelo que predice la intención y extrae los datos de cada mensaje. El resumen condensa texto y conversaciones, pero no deduce la intención ni extrae datos de cada mensaje.",
-      "explanation_en": "Conversational language understanding (CLU) builds custom natural language processing models that predict the user's intent from each input and extract important information from it. Question answering only identifies the most suitable answer for an input and does not predict intent. Orchestration workflow only connects CLU and question answering applications; it is not the model that predicts intent and extracts details from each message. Summarization condenses text and conversations but does not infer intent or extract details from each message.",
+      "explanation_es": "La documentación de Azure Language indica que la vinculación de entidades se retira el 1 de septiembre de 2028 y recomienda migrar las cargas de trabajo existentes a NER, que identifica entidades en el texto y las clasifica en tipos predefinidos como personas, lugares o fechas. La extracción de frases clave solo devuelve una lista de los conceptos principales y no es la alternativa que recomienda la documentación. NER personalizado exige entrenar un modelo con tus propios datos para extraer categorías de entidades definidas por ti, y tampoco es la migración indicada. La detección de idioma solo evalúa en qué idioma está escrito el texto, no identifica entidades.",
+      "explanation_en": "The Azure Language documentation states that entity linking retires on September 1, 2028 and recommends migrating existing workloads to NER, which identifies entities in text and categorizes them into predefined types such as people, places or dates. Key phrase extraction only returns a list of the main concepts and is not the alternative the documentation recommends. Custom NER requires training a model with your own data to extract entity categories that you define, and it is not the indicated migration either. Language detection only evaluates which language the text is written in and does not identify entities.",
       "source": "Microsoft Learn — Choose an Azure AI targeted language processing technology (https://learn.microsoft.com/en-us/azure/architecture/data-guide/ai-services/targeted-language-processing#available-azure-language-features)"
     },
     {

@@ -211,24 +211,24 @@
       "id": "q430112_040",
       "skill_id": "sk430112",
       "type": "multiple_choice",
-      "question_es": "Un equipo usa SageMaker Model Monitor en un pipeline de inferencia formado por varios contenedores encadenados. ¿A qué nivel se capturan y analizan los datos?",
-      "question_en": "A team uses SageMaker Model Monitor on an inference pipeline made of several chained containers. At what level are data captured and analyzed?",
+      "question_es": "Un equipo reutiliza la imagen de contenedor de su endpoint en tiempo real para un endpoint sin servidor de SageMaker AI. ¿Qué hace el servicio con la copia de esa imagen?",
+      "question_en": "A team reuses the container image of its real-time endpoint for a SageMaker AI serverless endpoint. What does the service do with the copy of that image?",
       "options_es": [
-        "Por separado en cada contenedor, con su propia línea base y restricciones",
-        "Solo en el primer contenedor, que recibe la solicitud original",
-        "Para el pipeline en conjunto, no para cada contenedor de forma aislada",
-        "Solo en el último contenedor, porque genera la predicción final"
+        "La elimina en cuanto termina de crearse el endpoint sin servidor",
+        "La conserva solo 30 días tras el despliegue y la cifra con una clave KMS de SageMaker",
+        "La conserva hasta borrar los endpoints que la usan y la cifra en reposo con una clave KMS de SageMaker",
+        "La cifra con una clave KMS administrada por el cliente que el equipo debe crear antes de desplegar el endpoint"
       ],
       "options_en": [
-        "Separately for each container, with its own baseline and constraints",
-        "Only for the first container, which receives the original request",
-        "For the pipeline as a whole, not for each individual container in it",
-        "Only for the last container, because it produces the final prediction"
+        "It deletes it as soon as the serverless endpoint has been created",
+        "It keeps it for only 30 days after deployment and encrypts it with a SageMaker-owned KMS key",
+        "It keeps it until its endpoints are deleted and encrypts it at rest with a SageMaker-owned KMS key",
+        "It encrypts it with a customer managed KMS key that the team must create beforehand for the new endpoint"
       ],
       "correct_index": 2,
-      "explanation_es": "Model Monitor admite pipelines de inferencia, pero la captura y el análisis de datos se hacen sobre el pipeline completo. No hay una vigilancia independiente por contenedor, y tampoco se limita al primer contenedor ni al último.",
-      "explanation_en": "Model Monitor supports inference pipelines, but data capture and analysis are done on the entire pipeline. There is no independent monitoring per container, and it is not restricted to the first container or the last one.",
-      "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/model-monitor.html"
+      "explanation_es": "Al reutilizar el contenedor, SageMaker AI conserva una copia de la imagen mientras exista algún endpoint que la use y la cifra en reposo con una clave KMS de su propiedad. No la borra al terminar el despliegue, porque necesita mantenerla mientras haya endpoints que dependan de ella. Tampoco fija un plazo de 30 días: la retención dura hasta que se eliminan todos esos endpoints. Y no exige una clave administrada por el cliente: la clave es del propio servicio, así que el equipo no crea nada previo.",
+      "explanation_en": "When the container is reused, SageMaker AI retains a copy of the image while any endpoint still depends on it and encrypts that copy at rest with a KMS key that the service owns. It does not delete the copy once deployment finishes, because it must keep it while dependent endpoints exist. Nor does it apply a 30-day limit: retention lasts until all of those endpoints are deleted. And no customer managed key is required: the key belongs to the service, so the team creates nothing beforehand.",
+      "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/serverless-endpoints.html"
     },
     {
       "id": "q430112_041",
@@ -326,24 +326,24 @@
       "id": "q430113_045",
       "skill_id": "sk430113",
       "type": "multiple_choice",
-      "question_es": "Una empresa se compromete con un importe horario constante de uso de SageMaker AI mediante un Savings Plan. Más tarde traslada una carga de inferencia de una instancia de CPU en una Región a una instancia AWS Inferentia en otra Región. ¿Qué pasa con el descuento?",
-      "question_en": "A company commits to a steady hourly amount of SageMaker AI usage through a Savings Plan. Later it moves an inference workload from a CPU instance in one Region to an AWS Inferentia instance in another Region. What happens to the discount?",
+      "question_es": "Un equipo despliega un endpoint de inferencia en tiempo real de SageMaker AI que devuelve la salida del modelo en streaming, y algunas llamadas tardan unos 5 minutos. ¿Qué límite de tiempo de procesamiento se aplica a ese endpoint?",
+      "question_en": "A team deploys a SageMaker AI real-time endpoint that returns the model output as a stream, and some calls take about 5 minutes. What processing-time limit applies to that endpoint?",
       "options_es": [
-        "Deja de aplicarse, porque el plan está vinculado al tipo de instancia original",
-        "Se mantiene solo si la nueva instancia es de la misma familia y Región que la anterior",
-        "Cubre solo los trabajos de entrenamiento, así que el uso de inferencia nunca fue elegible",
-        "Sigue aplicándose, porque el plan no depende de la familia, el tamaño ni la Región"
+        "Toda respuesta, con o sin streaming, se corta a los 60 segundos",
+        "No hay un límite fijo mientras el cliente mantenga la conexión abierta",
+        "Las respuestas en streaming admiten hasta una hora, igual que la inferencia asíncrona",
+        "Hasta 8 minutos con streaming, frente a 60 segundos en las respuestas normales"
       ],
       "options_en": [
-        "It no longer applies, because the plan is bound to the original instance type",
-        "It is kept only if the new instance stays in the same family and the same Region as before",
-        "It covers training jobs only, so inference usage was never eligible",
-        "It continues to apply, since the plan is not tied to instance family, size, or Region"
+        "Every response, streamed or not, is cut off at 60 seconds",
+        "No fixed limit applies as long as the client keeps the connection open",
+        "Streaming responses may run up to one hour, the same limit as asynchronous inference",
+        "Up to 8 minutes for streaming, compared with 60 seconds for regular responses"
       ],
       "correct_index": 3,
-      "explanation_es": "Un Savings Plan de SageMaker AI es un compromiso de uso constante por hora que se aplica automáticamente al uso elegible, incluida la inferencia en tiempo real y la transformación por lotes, sin importar la familia, el tamaño ni la Región de la instancia; por eso el descuento sigue al pasar de CPU a Inferentia en otra Región. No está atado al tipo de instancia original, no exige conservar la misma familia y Región, y no se limita al entrenamiento: la inferencia también es elegible.",
-      "explanation_en": "A SageMaker AI Savings Plan is a commitment to a steady hourly usage level that applies automatically to eligible usage, including real-time inference and batch transform, whatever the instance family, size, or Region. That is why the discount follows the workload from a CPU instance to Inferentia in another Region. The plan is not bound to the original instance type, it does not require keeping the same family and Region, and it is not limited to training: inference usage is eligible too.",
-      "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/inference-cost-optimization.html"
+      "explanation_es": "La inferencia en tiempo real admite tiempos de procesamiento de 60 segundos en respuestas normales y de 8 minutos en respuestas en streaming, así que una llamada de unos 5 minutos cabe si el endpoint devuelve la salida en streaming. Decir que todo se corta a los 60 segundos ignora la excepción del streaming. Un tiempo ilimitado mientras la conexión siga abierta no existe: el endpoint tiene límites documentados. La hora de procesamiento es el tope de la inferencia asíncrona, no el del streaming en tiempo real.",
+      "explanation_en": "On a real-time endpoint a regular response may take up to 60 seconds and a streamed one up to 8 minutes, so a call of about 5 minutes fits when the endpoint streams its output. Saying everything is cut off at 60 seconds overlooks the streaming exception. An unlimited time while the connection stays open does not exist: the endpoint has documented limits. The one-hour processing time is the ceiling of asynchronous inference, not of real-time streaming.",
+      "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/deploy-model-options.html"
     },
     {
       "id": "q430113_046",
@@ -372,24 +372,24 @@
       "id": "q430113_047",
       "skill_id": "sk430113",
       "type": "multiple_choice",
-      "question_es": "Los endpoints en tiempo real de un equipo están muy cargados en horario laboral y casi inactivos por la noche. El equipo quiere que la capacidad de cómputo siga al tráfico entrante para dejar de pagar recursos sin usar. ¿Qué función encaja?",
-      "question_en": "A team's real-time endpoints are busy during business hours and nearly idle at night. It wants compute to follow incoming traffic so it stops paying for unused capacity. Which feature fits?",
+      "question_es": "Un equipo quiere servir un modelo de aprendizaje profundo que necesita aceleración por GPU y valora un endpoint serverless para no gestionar la capacidad. ¿Qué indica la documentación?",
+      "question_en": "A team wants to serve a deep learning model that needs GPU acceleration and is weighing a serverless endpoint to avoid managing capacity. What does the documentation indicate?",
       "options_es": [
-        "SageMaker Neo, que compila el modelo para ejecutarlo más rápido en su hardware de destino",
-        "Escalado automático, que añade o quita capacidad del endpoint según varía el tráfico",
-        "Inference Recommender, que redimensiona el endpoint de forma continua según el tráfico",
-        "Un Savings Plan, que sube y baja el número de instancias según la demanda"
+        "Los endpoints serverless asignan GPU automáticamente cuando el modelo las necesita",
+        "Los endpoints serverless no admiten GPU, así que el modelo necesita uno basado en instancias",
+        "Las GPU funcionan en endpoints serverless, pero solo con modelos de AWS Marketplace",
+        "Los endpoints serverless usan GPU únicamente si antes se les configura Provisioned Concurrency"
       ],
       "options_en": [
-        "SageMaker Neo, which compiles the model for faster execution on its target hardware",
-        "Automatic scaling, which adds or removes endpoint compute as traffic changes",
-        "Inference Recommender, which resizes the endpoint continuously as traffic changes",
-        "A Savings Plan, which moves the instance count up and down with demand"
+        "Serverless endpoints attach GPUs automatically whenever the model requires them",
+        "Serverless endpoints lack GPU support, so the model needs an instance-based endpoint",
+        "GPUs work on serverless endpoints, but only for models from AWS Marketplace",
+        "Serverless endpoints use GPUs only once Provisioned Concurrency is set up for the endpoint"
       ],
       "correct_index": 1,
-      "explanation_es": "El escalado automático ajusta dinámicamente los recursos de cómputo de un endpoint según los patrones de tráfico entrante, de modo que solo se paga lo que se usa en cada momento. SageMaker Neo optimiza el propio modelo para su hardware, pero no cambia la capacidad con el tráfico. Inference Recommender ejecuta pruebas de carga para recomendar una configuración, no redimensiona un endpoint en marcha. Un Savings Plan es un compromiso de precio y no modifica el número de instancias.",
-      "explanation_en": "Automatic scaling dynamically adjusts an endpoint's compute resources to the incoming traffic pattern, so the team pays only for what it uses at any moment. SageMaker Neo optimizes the model itself for its hardware but does not change capacity with traffic. Inference Recommender runs load tests to suggest a configuration; it does not resize a running endpoint. A Savings Plan is a pricing commitment and does not change the number of instances.",
-      "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/deploy-model.html"
+      "explanation_es": "La documentación enumera las GPU entre las capacidades de los endpoints de inferencia en tiempo real que Serverless Inference no soporta, de modo que un modelo que exige GPU debe desplegarse en un endpoint basado en instancias. Serverless no asigna GPU por su cuenta, no las habilita limitándolas a modelos de AWS Marketplace (los paquetes de Marketplace también figuran entre las exclusiones) y tampoco las activa al configurar Provisioned Concurrency, que solo controla la concurrencia aprovisionada.",
+      "explanation_en": "The documentation lists GPUs among the real-time inference capabilities that Serverless Inference does not support, so a model that demands GPUs has to be deployed on an instance-based endpoint. Serverless does not allocate GPUs by itself, does not enable them for Marketplace-only models (Marketplace packages are also among the exclusions), and does not turn them on once Provisioned Concurrency is configured, which only governs provisioned concurrency.",
+      "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/serverless-endpoints.html"
     },
     {
       "id": "q430113_048",

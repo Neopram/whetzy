@@ -464,24 +464,24 @@
       "id": "q460404_041",
       "skill_id": "sk460404",
       "type": "multiple_choice",
-      "question_es": "Una empresa debe conservar conjuntos de datos históricos y sin procesar para su retención a largo plazo, su auditoría y el cumplimiento normativo. ¿Qué caso de uso habitual de un data lake describe esto?",
-      "question_en": "A company must keep historical and raw datasets for long-term retention, auditability, and regulatory compliance. Which common data lake use case does this describe?",
+      "question_es": "¿Para qué escala de datos y rendimiento afirma Microsoft que se diseñó Azure Data Lake Storage desde el principio?",
+      "question_en": "For what scale of data and throughput does Microsoft say Azure Data Lake Storage was designed from the start?",
       "options_es": [
-        "Archivado y cumplimiento, conservando los conjuntos de datos a largo plazo",
-        "Inteligencia empresarial e informes, alimentando herramientas de BI con subconjuntos depurados",
-        "Procesamiento de macrodatos, gestionando datos de alta velocidad con marcos distribuidos",
-        "Análisis y aprendizaje automático, entrenando modelos de IA"
+        "Varios petabytes de información con cientos de gigabits de rendimiento",
+        "Unos pocos gigabytes de datos con apenas unos gigabits de rendimiento sostenido",
+        "Varios terabytes de datos con decenas de megabits de rendimiento",
+        "Cientos de terabytes de datos con un único gigabit de rendimiento"
       ],
       "options_en": [
-        "Data archiving and compliance, storing datasets for long-term retention",
-        "Business intelligence and reporting, feeding curated subsets to BI tools",
-        "Big data processing, handling high-velocity data with distributed frameworks",
-        "Analytics and machine learning, training AI models on large datasets"
+        "Multiple petabytes of information with hundreds of gigabits of throughput",
+        "A few gigabytes of data with barely a few gigabits of sustained throughput",
+        "Several terabytes of data with tens of megabits of throughput",
+        "Hundreds of terabytes of data with a single gigabit of throughput"
       ],
       "correct_index": 0,
-      "explanation_es": "El archivado y cumplimiento consiste en almacenar conjuntos de datos históricos o sin procesar para su retención a largo plazo, su auditoría y el cumplimiento normativo, que es justo lo que se plantea. La inteligencia empresarial usa subconjuntos depurados para paneles e informes, no para conservar datos sin procesar. El procesamiento de macrodatos trata datos de gran volumen y velocidad con marcos distribuidos, no busca la retención. El análisis y el aprendizaje automático sirven para explorar datos y entrenar modelos, no para cumplir requisitos de auditoría.",
-      "explanation_en": "Data archiving and compliance means storing historical or raw datasets for long-term retention, auditability, and regulatory compliance, which is exactly the scenario. Business intelligence and reporting relies on curated subsets for dashboards and reports, not on keeping raw data. Big data processing handles high-volume, high-velocity data with distributed frameworks and is not about retention. Analytics and machine learning support exploration and model training, not audit or regulatory requirements.",
-      "source": "Microsoft Learn — What is a data lake? (https://learn.microsoft.com/en-us/azure/architecture/data-guide/scenarios/data-lake)"
+      "explanation_es": "Correcta: la documentación indica que Data Lake Storage se diseñó desde el principio para atender varios petabytes de información manteniendo cientos de gigabits de rendimiento, lo que permite gestionar con facilidad cantidades masivas de datos. Unos pocos gigabytes con apenas unos gigabits de rendimiento sostenido es falso: el servicio está pensado para lagos de datos empresariales de enorme tamaño, no para volúmenes tan pequeños. Varios terabytes con decenas de megabits de rendimiento es falso: la fuente habla de cientos de gigabits sostenidos, muy por encima de esa cifra. Cientos de terabytes con un único gigabit de rendimiento también es falso: la escala descrita es de petabytes y el rendimiento es de cientos de gigabits.",
+      "explanation_en": "Correct: the documentation says Data Lake Storage was designed from the start to serve multiple petabytes of information while sustaining hundreds of gigabits of throughput, so it can manage massive amounts of data with ease. A few gigabytes with barely a few gigabits of sustained throughput is false: the service is meant for very large enterprise data lakes, not for such small volumes. Several terabytes with tens of megabits of throughput is false: the source describes hundreds of gigabits sustained, far above that figure. Hundreds of terabytes with a single gigabit of throughput is also false: the scale described is petabytes and the throughput is hundreds of gigabits.",
+      "source": "Microsoft Learn — Introduction to Azure Data Lake Storage (https://learn.microsoft.com/en-us/azure/storage/blobs/data-lake-storage-introduction)"
     },
     {
       "id": "q460404_042",

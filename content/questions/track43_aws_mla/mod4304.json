@@ -96,23 +96,23 @@
       "id": "q430116_065",
       "skill_id": "sk430116",
       "type": "multiple_choice",
-      "question_es": "Un equipo despliega en un único endpoint un pipeline de inferencia formado por varios contenedores en serie y quiere vigilarlo con Model Monitor. ¿Sobre qué se capturan y analizan los datos?",
-      "question_en": "A team deploys a serial inference pipeline made of several containers on a single endpoint and wants to watch it with Model Monitor. What do the captured and analyzed data cover?",
+      "question_es": "Un equipo quiere aplicar Model Monitor a un trabajo de batch transform y no a un endpoint en tiempo real. ¿Qué vigila en ese caso?",
+      "question_en": "A team wants to apply Model Monitor to a batch transform job rather than to a real-time endpoint. What does it watch in that case?",
       "options_es": [
-        "Solo el primer contenedor, que recibe las solicitudes",
-        "Cada contenedor se analiza de forma independiente con su propia línea base",
-        "Sobre el pipeline completo, y no sobre cada contenedor por separado",
-        "Solo el último contenedor, que produce la predicción final"
+        "Solo las predicciones finales, sin las entradas que las generaron",
+        "Las solicitudes HTTP que llegan a un endpoint persistente, igual que en tiempo real",
+        "Las entradas y salidas de la inferencia por lotes, con la captura de datos activada",
+        "El conjunto de entrenamiento completo, que se vuelve a analizar en cada ejecución del trabajo por lotes"
       ],
       "options_en": [
-        "Only the first container, which receives the requests",
-        "Each container is analyzed independently with its own baseline",
-        "The pipeline as a whole, and not each container separately",
-        "Only the last container, which produces the final prediction"
+        "Only the final predictions, without the inputs that produced them",
+        "The HTTP requests reaching a persistent endpoint, as in a real-time deployment",
+        "The inputs and outputs of the batch inference, with data capture enabled",
+        "The complete training set, which is analyzed again on every run of the batch job"
       ],
       "correct_index": 2,
-      "explanation_es": "Model Monitor sí admite pipelines de inferencia, pero trata el conjunto como una sola unidad: lo que entra y sale del pipeline completo. No se limita al primer contenedor ni al último, no se obtiene un análisis independiente por contenedor con su propia línea base y tampoco se rechaza este tipo de endpoint.",
-      "explanation_en": "Model Monitor does support inference pipelines, but it treats the whole set as a single unit: what enters and leaves the pipeline as a whole. It is not limited to the first container or to the last one, it does not produce an independent per-container analysis with its own baseline, and it does not reject this kind of endpoint.",
+      "explanation_es": "En un trabajo de batch transform no hay un endpoint que reciba solicitudes: Model Monitor supervisa lo que entra y sale de la inferencia por lotes, para lo cual se activa la captura de datos de esas entradas y salidas. Vigilar solo las predicciones finales dejaría fuera las entradas, y la fuente indica que se examinan entradas y salidas. Las solicitudes a un endpoint persistente corresponden al despliegue en tiempo real, no a este trabajo. El conjunto de entrenamiento sirve para crear la línea base, no se reanaliza en cada ejecución.",
+      "explanation_en": "A batch transform job has no endpoint receiving requests: Model Monitor supervises what goes into and comes out of the batch inference, which requires turning on data capture for those inputs and outputs. Watching only the final predictions would leave out the inputs, and the source says both inputs and outputs are examined. Requests to a persistent endpoint belong to the real-time deployment, not to this job. The training set is used to build the baseline and is not re-analyzed on every run.",
       "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/model-monitor.html"
     },
     {
@@ -142,23 +142,23 @@
       "id": "q430117_067",
       "skill_id": "sk430117",
       "type": "multiple_choice",
-      "question_es": "Un endpoint en tiempo real vigilado con Model Monitor está llegando a un nivel muy alto de uso de disco. ¿Qué comportamiento documentado tendrá la captura de datos?",
-      "question_en": "A real-time endpoint watched with Model Monitor is reaching a very high level of disk utilization. What documented behavior will data capture show?",
+      "question_es": "Un equipo ya usa SageMaker Model Monitor en producción y lee el aviso sobre la disponibilidad del servicio. ¿Qué indica la documentación sobre su futuro?",
+      "question_en": "A team already uses SageMaker Model Monitor in production and reads the notice about the service's availability. What does the documentation say about its future?",
       "options_es": [
-        "Deja de registrar solicitudes para no afectar las inferencias",
-        "Sigue registrando y descarta las predicciones más antiguas",
-        "Redirige las solicitudes a otro endpoint para liberar espacio en disco",
-        "Detiene el endpoint hasta que se libere espacio en disco"
+        "Quienes ya lo usan pueden seguir con normalidad, pero no se prevén funciones nuevas",
+        "Deja de funcionar para todos, incluidos quienes ya lo tienen en producción",
+        "Sigue abierto a todo el mundo y gana nuevos tipos de monitorización cada año",
+        "Solo se mantiene la monitorización por lotes, y los endpoints en tiempo real pierden soporte"
       ],
       "options_en": [
-        "It stops capturing requests so inference is not affected",
-        "It keeps capturing and discards the oldest predictions",
-        "It redirects requests to another endpoint to free up disk space",
-        "It halts the endpoint until disk space has been freed"
+        "Current users can keep running it normally, but no new features are planned",
+        "It stops working for everyone, including teams that already run it in production",
+        "It stays open to all and keeps gaining new monitoring types each year",
+        "Only batch transform monitoring stays available, and real-time endpoints lose support"
       ],
       "correct_index": 0,
-      "explanation_es": "Con un uso de disco muy alto, la captura de datos de Model Monitor deja de registrar solicitudes para proteger las inferencias en vivo; por eso se aconseja mantener el uso de disco por debajo del 75 %. No sigue registrando mientras descarta datos antiguos, no redirige el tráfico a otro endpoint y tampoco detiene el endpoint: este sigue atendiendo solicitudes.",
-      "explanation_en": "When disk utilization is very high, Model Monitor data capture stops recording requests to protect live inference, which is why keeping disk usage below 75% is advised. It does not keep recording while dropping old data, it does not reroute traffic to another endpoint, and it does not halt the endpoint, which keeps serving requests.",
+      "explanation_es": "El aviso de la documentación dice que Model Monitor ya no acepta clientes nuevos, que quienes ya lo usan pueden continuar con normalidad y que AWS sigue mejorando su seguridad y disponibilidad, pero no prevé añadirle funciones nuevas. Por eso no deja de funcionar para los clientes actuales: el servicio sigue operativo para ellos. Tampoco sigue abierto a todo el mundo ni suma tipos de monitorización cada año, justo lo contrario de lo que indica el aviso. Y no se recorta el soporte de los endpoints en tiempo real: la documentación sigue presentando la monitorización continua sobre un endpoint de este tipo como una opción válida junto a las de lotes.",
+      "explanation_en": "The documentation notice says Model Monitor no longer accepts new customers, that those already using it can carry on as usual, and that AWS keeps improving its security and availability but has no plan to add features. So it does not stop working for current customers: the service stays operational for them. It also does not stay open to everyone or gain monitoring types every year, which is the opposite of what the notice states. And support for real-time endpoints is not cut: the documentation still presents ongoing monitoring of that kind of endpoint as a valid option alongside the batch ones.",
       "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/model-monitor.html"
     },
     {
@@ -188,23 +188,23 @@
       "id": "q430117_069",
       "skill_id": "sk430117",
       "type": "multiple_choice",
-      "question_es": "Un equipo despliega un pipeline de inferencia con varios contenedores y quiere vigilarlo con Model Monitor. ¿Cómo se capturan y analizan los datos?",
-      "question_en": "A team deploys an inference pipeline made of several containers and wants to watch it with Model Monitor. How are the data captured and analyzed?",
+      "question_es": "Un equipo ejecuta con regularidad trabajos de transformación por lotes, sin endpoint en tiempo real, y quiere vigilar la calidad del modelo con Model Monitor. ¿Es posible?",
+      "question_en": "A team regularly runs batch transform jobs, with no real-time endpoint, and wants to watch the model's quality with Model Monitor. Is that possible?",
       "options_es": [
-        "Cada contenedor se monitorea por separado, con su propia línea base",
-        "Se capturan y analizan para el pipeline completo como una unidad",
-        "Solo se monitorea el último contenedor, el que genera la predicción final",
-        "No es posible: Model Monitor no admite pipelines de inferencia"
+        "No: Model Monitor solo puede vigilar un modelo desplegado en un endpoint en tiempo real",
+        "Sí, examina las entradas y las salidas del trabajo de transformación por lotes",
+        "Sí, pero solo examina las predicciones que devuelve el trabajo",
+        "Sí, pero solo examina la configuración del trabajo, no sus datos"
       ],
       "options_en": [
-        "Each container is monitored separately, with its own baseline",
-        "They are captured and analyzed for the pipeline as one single unit",
-        "Only the last container, the one producing the final prediction, is monitored",
-        "Model Monitor does not support inference pipelines at all"
+        "No, because Model Monitor can only watch a model deployed to a real-time endpoint",
+        "Yes, it examines the inputs and outputs of the batch transform job",
+        "Yes, but it only examines the predictions the job returns",
+        "Yes, but it only examines the job's configuration, not its data"
       ],
       "correct_index": 1,
-      "explanation_es": "Model Monitor sí admite pipelines de inferencia, pero trata el pipeline como una unidad: captura y analiza los datos del conjunto, sin desglosarlos por contenedor. No hay monitoreo independiente por contenedor con línea base propia, no se limita al último contenedor y tampoco es cierto que los pipelines no estén soportados.",
-      "explanation_en": "Model Monitor does support inference pipelines, but it treats the pipeline as a single unit: data is captured and analyzed for the whole thing, not broken down per container. There is no independent per-container monitoring with its own baseline, it is not limited to the last container, and it is false that pipelines are unsupported.",
+      "explanation_es": "Model Monitor no se limita a los endpoints en tiempo real: también puede vigilar un trabajo de transformación por lotes, y en ese caso lo que analiza son las entradas y las salidas de la inferencia, que se comparan con las restricciones de la línea base. Es falso que solo sirva para endpoints en tiempo real, porque la fuente describe expresamente el caso del trabajo por lotes. Tampoco se queda en las predicciones: en lugar de seguir las predicciones de un endpoint, el servicio revisa lo que entra y lo que sale. Y no se limita a la configuración del trabajo: se activa la captura de datos de las entradas y las salidas, y los informes comparan los datos más recientes con la línea base.",
+      "explanation_en": "Model Monitor is not restricted to real-time endpoints: it can also watch a batch transform job, and in that case what it analyzes are the inputs and outputs of the inference, which are compared against the constraints of the baseline. It is false that it only serves real-time endpoints, because the source explicitly describes the batch job case. It does not stop at the predictions either: instead of tracking the predictions of an endpoint, the service reviews what goes in and what comes out. And it is not limited to the job's configuration: data capture is enabled for the inputs and outputs, and the reports compare the latest data with the baseline.",
       "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/model-monitor.html"
     },
     {
@@ -349,23 +349,23 @@
       "id": "q430118_076",
       "skill_id": "sk430118",
       "type": "multiple_choice",
-      "question_es": "Un equipo detecta con SageMaker Clarify que una clase minoritaria está poco representada en su conjunto de datos y quiere mitigar el sesgo reequilibrando esa clase sin eliminar datos. ¿Qué técnica aparece en la documentación de Clarify con ese fin?",
-      "question_en": "A team uses SageMaker Clarify and finds that a minority class is under-represented in its dataset, and it wants to mitigate the bias by rebalancing that class without removing data. Which technique does the Clarify documentation show for this purpose?",
+      "question_es": "Un equipo acaba de ejecutar un trabajo de procesamiento de SageMaker Clarify que analiza sesgo y explicabilidad. ¿Qué contiene la ubicación de salida que indicó cuando el trabajo termina?",
+      "question_en": "A team has just run a SageMaker Clarify processing job that analyzes bias and explainability. What does the output location it specified contain when the job completes?",
       "options_es": [
-        "Duplicar al azar las muestras de la clase mayoritaria",
-        "SMOTE, que sintetiza ejemplos nuevos de la clase minoritaria",
-        "Análisis de componentes principales para quitar la columna del facet de los datos",
-        "Ajuste bayesiano de hiperparámetros para igualar las métricas de sesgo"
+        "Solo un informe visual del sesgo; las métricas numéricas van a Amazon CloudWatch y no a la ubicación de salida indicada",
+        "Un archivo JSON con métricas de sesgo y atribuciones globales, un informe visual y archivos de atribución local",
+        "Un modelo reentrenado con el sesgo detectado ya eliminado",
+        "Una copia depurada del conjunto de datos sin las filas sesgadas"
       ],
       "options_en": [
-        "Randomly duplicating the samples of the majority class",
-        "SMOTE, which synthesizes new examples of the minority class",
-        "Principal component analysis to remove the facet column from the data",
-        "Bayesian hyperparameter tuning to equalize the bias metrics"
+        "Only a visual report of the bias; the numeric metrics go to Amazon CloudWatch and not to the output location",
+        "A JSON report of bias metrics and global attributions, a visual report, and local attribution files",
+        "A retrained model with the detected bias already removed",
+        "A cleaned copy of the input dataset without the biased rows"
       ],
       "correct_index": 1,
-      "explanation_es": "El cuaderno de ejemplo de Clarify para mitigar el sesgo combina SMOTE (Synthetic Minority Over-sampling Technique) con Clarify, entrena otro modelo y lo registra; SMOTE sintetiza ejemplos nuevos de la clase minoritaria. Duplicar la clase mayoritaria agrandaría el desequilibrio en lugar de corregirlo. Quitar la columna del facet con PCA impediría medir el sesgo respecto a ese atributo, y ajustar hiperparámetros no cambia la composición de los datos que causa el desequilibrio.",
-      "explanation_en": "The Clarify sample notebook on bias mitigation combines SMOTE (Synthetic Minority Over-sampling Technique) with Clarify, trains another model and registers it; SMOTE synthesizes new examples of the minority class. Duplicating the majority class would enlarge the imbalance instead of correcting it. Removing the facet column with PCA would prevent measuring bias against that attribute, and tuning hyperparameters does not change the data composition that causes the imbalance.",
+      "explanation_es": "Al terminar, el contenedor de Clarify guarda los resultados en la ubicación de salida del trabajo: un archivo JSON con métricas de sesgo y atribuciones globales de características, un informe visual y archivos adicionales para las atribuciones locales. No es cierto que solo se genere un informe visual ni que las métricas se envíen a CloudWatch en lugar de guardarse allí. Clarify mide y explica, pero no reentrena ningún modelo ni elimina el sesgo por sí mismo, y tampoco devuelve una copia del conjunto de datos con filas eliminadas.",
+      "explanation_en": "When it finishes, the Clarify container writes its results to the output location of the job: a JSON report holding the bias metrics and the global feature attributions, alongside a visual report and separate files with the per-record (local) attributions. It is not true that only a visual report is produced or that the metrics go to CloudWatch instead of being saved there. Clarify measures and explains but does not retrain a model or remove the bias by itself, and it does not return a copy of the dataset with rows dropped.",
       "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/clarify-configure-processing-jobs.html"
     },
     {
@@ -395,93 +395,93 @@
       "id": "q430118_078",
       "skill_id": "sk430118",
       "type": "multiple_choice",
-      "question_es": "Un científico de datos va a calcular con SageMaker Clarify la disparidad demográfica condicional (CDD). ¿Qué elemento, exigido solo por esa métrica, debe designarse para formar subgrupos?",
-      "question_en": "A data scientist is going to compute Conditional Demographic Disparity (CDD) with SageMaker Clarify. Which element, required only by that metric, must be designated to form subgroups?",
+      "question_es": "Un trabajo de procesamiento de SageMaker Clarify que analiza sesgo y atribuciones de variables ha terminado. ¿Qué contiene la ubicación de salida de S3 que se configuró para él?",
+      "question_en": "A SageMaker Clarify processing job that analyzes bias and feature attributions has finished. What does the S3 output location configured for it contain?",
       "options_es": [
-        "Un segundo modelo entrenado como referencia de la comparación",
-        "Los valores de Shapley de cada característica, calculados de antemano",
-        "Una columna categórica que reparte las muestras en grupos distintos",
-        "Un conjunto de datos de referencia tomado del tráfico real del endpoint"
+        "Solo el artefacto de un modelo reentrenado, ya corregido del sesgo que el análisis encontró en los datos",
+        "La configuración de una alarma en CloudWatch y las restricciones de línea base para vigilar la deriva",
+        "Un JSON con métricas de sesgo y atribuciones globales, un informe visual y ficheros de atribuciones locales",
+        "Una copia del conjunto de datos de entrada ya reequilibrada con ejemplos sintéticos del grupo minoritario detectado"
       ],
       "options_en": [
-        "A second trained model that serves as the reference in the comparison",
-        "The Shapley values of each feature, computed in advance",
-        "A categorical column that splits the samples into separate groups",
-        "A baseline dataset taken from the real traffic of the endpoint"
+        "Only the artifact of a retrained model, already corrected for the bias that the analysis found in the data",
+        "A CloudWatch alarm configuration and the baseline constraints that a monitor uses to watch for drift",
+        "A JSON of bias metrics and global attributions, a visual report, and files with local attributions",
+        "A copy of the input dataset already rebalanced with synthetic examples of the minority group"
       ],
       "correct_index": 2,
-      "explanation_es": "La documentación define para CDD una variable de grupo: una columna categórica del conjunto de datos que reparte las muestras en subgrupos, y la señala como necesaria solo para esta métrica, por la paradoja de Simpson. Un segundo modelo de referencia y un conjunto de referencia del tráfico real no son la entrada propia de CDD, y los valores de Shapley pertenecen a la explicabilidad de las predicciones, no a esta métrica de sesgo.",
-      "explanation_en": "The documentation defines a group variable for CDD: a categorical column of the dataset that splits the samples into subgroups, and marks it as needed only for this metric, because of Simpson's paradox. A second reference model and a baseline dataset from real traffic are not CDD's own element, and Shapley values belong to prediction explainability, not to this bias metric.",
-      "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/clarify-detect-data-bias.html"
+      "explanation_es": "Clarify guarda sus resultados en la ubicación de salida indicada en el parámetro de salida del trabajo: un JSON con las métricas de sesgo y las atribuciones globales, un informe visual y ficheros extra para las atribuciones locales. Clarify mide y reporta el sesgo, pero no reentrena ni entrega un modelo corregido. Las alarmas de CloudWatch y las restricciones de línea base pertenecen a la monitorización del modelo en producción, no al resultado de este trabajo. Reequilibrar el conjunto con ejemplos sintéticos es una técnica de mitigación que el equipo aplica aparte, no algo que el trabajo de análisis genere.",
+      "explanation_en": "Clarify saves its results in the output location named in the job's processing output parameter: a JSON with the bias metrics and global attributions, a visual report, and extra files for the local attributions. Clarify measures and reports bias, but it does not retrain or hand back a corrected model. CloudWatch alarms and baseline constraints belong to monitoring a model in production, not to the output of this job. Rebalancing the data with synthetic examples is a mitigation technique the team applies separately, not something the analysis job produces.",
+      "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/clarify-configure-processing-jobs.html"
     },
     {
       "id": "q430119_079",
       "skill_id": "sk430119",
       "type": "multiple_choice",
-      "question_es": "Una empresa mantiene un uso estable de varios servicios de SageMaker AI, como entrenamiento, notebooks e inferencia en tiempo real, y acepta comprometerse a cambio de pagar menos. ¿Cómo funciona un Savings Plan de SageMaker AI?",
-      "question_en": "A company has steady usage across several SageMaker AI services, such as training, notebooks and real-time inference, and is willing to commit in return for paying less. How does a SageMaker AI Savings Plan work?",
+      "question_es": "Un equipo de ML despliega un endpoint de inferencia en varias instancias grandes porque su modelo es lento, y la factura no deja de subir. ¿Qué acción puede reducir el coste sin renunciar al rendimiento?",
+      "question_en": "An ML team runs its inference endpoint on several large instances because its model is slow, and the bill keeps growing. Which action can lower the cost without giving up performance?",
       "options_es": [
-        "Reserva un tipo de instancia concreto en una sola Región, y el descuento se pierde en cuanto cambia la familia o el tamaño",
-        "Obliga a contratar un número mensual de solicitudes de inferencia, que se factura aunque nunca se utilice",
-        "Descuenta únicamente los trabajos de entrenamiento y deja fuera los notebooks y la inferencia en tiempo real",
-        "Se compromete un uso por hora constante durante uno o tres años, y el descuento sigue si cambia familia, tamaño o Región"
+        "Añadir más instancias detrás del endpoint para que cada una atienda una parte menor de las solicitudes",
+        "Pasar a una familia de instancias mayor, porque una instancia más grande siempre cuesta menos por predicción",
+        "Conservar el modelo sin cambios y pasar a instancias menores, ya que el tamaño no influye en el rendimiento",
+        "Optimizar el modelo con SageMaker Neo para que basten menos instancias, o menores, con el mismo trabajo"
       ],
       "options_en": [
-        "It reserves one specific instance type in a single Region, and the discount is lost as soon as the family or size changes",
-        "It requires contracting a monthly number of inference requests, which is billed even when never used",
-        "It discounts only training jobs and leaves out both notebooks and real-time inference usage",
-        "A steady hourly usage is committed for one or three years, and the discount follows family, size or Region changes"
+        "Add more instances behind the endpoint so each one handles a smaller share of the requests",
+        "Move to a bigger instance family, since a larger instance always costs less per prediction",
+        "Keep the model unchanged and move to smaller instances, since size has no effect on performance",
+        "Optimize the model with SageMaker Neo so that fewer or smaller instances can do the same work"
       ],
       "correct_index": 3,
-      "explanation_es": "Correcta: el Savings Plan intercambia un compromiso de uso constante, medido por hora y a uno o tres años, por una tarifa menor, y se aplica de forma flexible aunque cambien la familia de instancia, el tamaño o la Región. No es una reserva de un tipo de instancia fijo en una Región: precisamente la flexibilidad es su punto fuerte. Tampoco se compromete un número de solicitudes de inferencia, sino un importe de uso por hora. Y no se limita al entrenamiento: también cubre notebooks, procesamiento, transformación por lotes e inferencia en tiempo real.",
-      "explanation_en": "Correct: a Savings Plan trades a commitment to steady usage, measured per hour over one or three years, for a lower rate, and it applies flexibly even when the instance family, size or Region changes. It is not a reservation of a fixed instance type in one Region; flexibility is its strength. It does not commit a number of inference requests either, but an amount of hourly usage. And it is not limited to training: it also covers notebooks, processing, batch transform and real-time inference.",
+      "explanation_es": "Correcta: un modelo sin optimizar tarda más y empuja a usar más instancias o más grandes; si se optimiza con SageMaker Neo, el modelo rinde mejor y se pueden emplear menos instancias o más pequeñas manteniendo el rendimiento, lo que baja el coste. Añadir instancias reparte la carga pero multiplica lo que se paga, sin tocar la causa que es la lentitud del modelo. Pasar a una instancia mayor no garantiza un menor coste por predicción: el precio sube con el tamaño y el modelo sigue sin optimizar. Reducir el tamaño de las instancias sin tocar el modelo es falso que no afecte al rendimiento: se eligieron instancias grandes precisamente para compensar un modelo lento, así que bajar de tamaño lo empeoraría.",
+      "explanation_en": "Correct: an unoptimized model runs longer and pushes a team toward more or bigger instances; optimizing it with SageMaker Neo makes it more performant, so fewer or smaller instances can be used while keeping performance, which lowers the cost. Adding instances spreads the load but multiplies what is paid, without touching the cause, which is the slow model. Moving to a bigger instance does not guarantee a lower cost per prediction: the price grows with the size and the model stays unoptimized. Shrinking the instances while leaving the model alone rests on a false claim that size does not affect performance: large instances were chosen precisely to compensate for a slow model, so going smaller would make performance worse.",
       "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/inference-cost-optimization.html"
     },
     {
       "id": "q430119_080",
       "skill_id": "sk430119",
       "type": "multiple_choice",
-      "question_es": "Un equipo ejecuta un endpoint de inferencia asíncrona para trabajos que no son sensibles a la latencia y llegan en oleadas, con largos periodos sin actividad. ¿Qué puede hacer para reducir el coste de ese endpoint?",
-      "question_en": "A team runs an asynchronous inference endpoint for latency-insensitive jobs that arrive in waves, with long stretches of no activity. What can it do to reduce the cost of that endpoint?",
+      "question_es": "Un equipo comprueba que su endpoint necesita muchas instancias grandes porque el modelo sin optimizar tarda mucho en ejecutarse. ¿Qué puede hacer para reducir el coste manteniendo el rendimiento?",
+      "question_en": "A team finds that its endpoint needs many large instances because the unoptimized model runs slowly. What can it do to lower the cost while keeping performance?",
       "options_es": [
-        "Fijar un número de instancias acorde con la velocidad de proceso y reducirlo a cero cuando no haya trabajo pendiente",
-        "Dimensionar el endpoint para la carga máxima, de modo que ninguna solicitud en cola espere capacidad",
-        "Mantener siempre al menos una instancia encendida, porque un endpoint asíncrono nunca admite cero instancias",
-        "Pasar a un endpoint en tiempo real, ya que la inferencia asíncrona no ofrece ninguna forma de controlar el coste de las instancias"
+        "Optimizar el modelo para que use menos instancias o más pequeñas, por ejemplo con SageMaker Neo",
+        "Pasar a instancias más grandes, porque la mayor potencia de cada una abarata el coste por predicción",
+        "Añadir más instancias al endpoint, ya que la capacidad extra acorta los tiempos sin subir la factura",
+        "Dejar el modelo como está, porque optimizarlo no cambia los recursos de instancia que necesita"
       ],
       "options_en": [
-        "Set a fixed instance count suited to the processing rate, and scale down to zero when no work is waiting",
-        "Size the endpoint for the peak load, so that no queued request ever waits for capacity to free up",
-        "Keep at least one instance running at all times, because an asynchronous endpoint never allows zero instances",
-        "Move to a real-time endpoint, since asynchronous inference offers no way at all to control the cost"
+        "Optimize the model so it runs well on fewer or smaller instances, for example with SageMaker Neo",
+        "Move to larger instances, because the extra power of each one lowers the cost per prediction",
+        "Add more instances to the endpoint, since extra capacity shortens run times without raising the bill",
+        "Leave the model as it is, because optimizing it does not change the instance resources it needs"
       ],
       "correct_index": 0,
-      "explanation_es": "Correcta: con inferencia asíncrona se controla el coste fijando un número de instancias que dé la velocidad de proceso adecuada, en lugar de aprovisionar para el pico, y además se puede escalar a cero para ahorrar más cuando no hay solicitudes. Dimensionar para la carga máxima es justo lo que la documentación recomienda evitar. Es falso que siempre deba haber una instancia encendida, porque escalar a cero es posible. Y pasar a tiempo real no ayuda: esa modalidad está pensada para tráfico predecible con latencia baja y paga la instancia continuamente.",
-      "explanation_en": "Correct: with asynchronous inference you control cost by fixing an instance count that gives the right processing rate, rather than sizing capacity for the peak, and you can also scale to zero to save more when there are no requests. Sizing for the peak is exactly what the documentation advises against. It is false that an instance must always run, since scaling to zero is possible. And moving to real-time does not help: that mode targets predictable traffic with low latency and pays for the instance continuously.",
+      "explanation_es": "Correcta: un modelo sin optimizar alarga los tiempos de ejecución y consume más recursos; al optimizarlo, por ejemplo con SageMaker Neo, se puede usar menos instancias o más pequeñas con el mismo rendimiento o mejor, y por tanto pagar menos. Pasar a instancias mayores es lo que sube el coste, no lo baja, así que no abarata la predicción. Añadir instancias tampoco es gratis: cada una se factura, de modo que la factura crece. Y es falso que optimizar no cambie los recursos necesarios, porque justamente esa es su ventaja.",
+      "explanation_en": "Correct: an unoptimized model lengthens run times and uses more resources; optimizing it, for example with SageMaker Neo, allows fewer or smaller instances at the same or better performance, so the bill drops. Moving to bigger instances is what raises the cost rather than lowering it, so it does not make each prediction cheaper. Adding instances is not free either: each one is billed, so the bill grows. And it is false that optimizing does not change the resources needed, since that is precisely its benefit.",
       "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/inference-cost-optimization.html"
     },
     {
       "id": "q430119_081",
       "skill_id": "sk430119",
       "type": "multiple_choice",
-      "question_es": "El tráfico de un endpoint en tiempo real sube durante el día y cae por la noche, pero el equipo paga una capacidad fija dimensionada para el pico diurno. ¿Qué funcionalidad acerca el coste al uso real?",
-      "question_en": "A real-time endpoint sees traffic that climbs during the day and drops at night, yet the team pays for fixed capacity sized for the daytime peak. Which feature brings the cost closer to actual use?",
+      "question_es": "Un modelo de un equipo no está optimizado, así que lo ejecutan en más instancias y más grandes para lograr un rendimiento aceptable, y la factura de inferencia no deja de subir. ¿Qué sugiere la documentación de SageMaker AI?",
+      "question_en": "A team's model is unoptimized, so it has been running on more and larger instances to reach acceptable performance, and its inference bill keeps rising. What does the SageMaker AI documentation suggest?",
       "options_es": [
-        "SageMaker Neo, que redimensiona la flota de instancias minuto a minuto según cambia el tráfico",
-        "El escalado automático, que ajusta los recursos de cómputo del endpoint al tráfico que va llegando",
-        "Un Savings Plan, que modifica solo el número de instancias del endpoint según la demanda que se recibe",
-        "Los endpoints serverless, que obligan a fijar de antemano el número de instancias que se usarán"
+        "Añadir aún más instancias y más grandes, porque la capacidad extra siempre abarata cada solicitud",
+        "Optimizar el modelo para que menos instancias, o más pequeñas, den el mismo rendimiento o incluso mejor",
+        "Mantener las instancias actuales, porque recortar el coste mediante la optimización siempre sacrifica rendimiento",
+        "Pasar todas las cargas a inferencia por lotes, que elimina por completo el coste de las instancias"
       ],
       "options_en": [
-        "SageMaker Neo, which resizes the instance fleet minute by minute as the traffic changes",
-        "Automatic scaling, which adjusts the endpoint's compute resources to the traffic as it arrives",
-        "A Savings Plan, which changes only the number of endpoint instances according to the demand received",
-        "Serverless endpoints, which force you to fix in advance the number of instances that will be used"
+        "Add still more and larger instances, because extra capacity always lowers the cost per request",
+        "Optimize the model so that fewer or smaller instances give the same or better performance",
+        "Keep the current instances, since cutting cost through optimization always sacrifices performance",
+        "Move every workload to batch inference, which removes the cost of the instances entirely"
       ],
       "correct_index": 1,
-      "explanation_es": "Correcta: el escalado automático añade o quita cómputo del endpoint según el patrón de tráfico, de modo que solo se paga por los recursos usados en cada momento. Neo optimiza el modelo para que rinda mejor, pero no cambia el tamaño de la flota según el tráfico. Un Savings Plan es un modelo de precios a cambio de un compromiso de uso, no modifica el número de instancias. Y la inferencia serverless es otra modalidad de despliegue que no exige fijar instancias de antemano, así que esa descripción es falsa y tampoco ajusta un endpoint en tiempo real ya existente.",
-      "explanation_en": "Correct: automatic scaling adds or removes endpoint compute following the traffic pattern, so you pay only for the resources in use at each moment. Neo optimizes the model to perform better, but it does not resize the fleet with traffic. A Savings Plan is a pricing model in exchange for a usage commitment; it does not change the number of instances. And serverless inference is a different deployment mode that does not require fixing instances in advance, so that description is false and it does not adjust an existing real-time endpoint either.",
-      "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/deploy-model.html"
+      "explanation_es": "La documentación explica que un modelo sin optimizar alarga los tiempos de ejecución y consume más recursos, y que optimizarlo permite bajar costes con menos instancias o instancias más pequeñas sin perder rendimiento. Añadir más instancias y más grandes mejora el rendimiento a base de gasto, de modo que el coste sube en lugar de bajar. Mantener las instancias actuales por miedo a perder rendimiento es falso: el objetivo de optimizar es conservar el mismo rendimiento o mejorarlo con menos recursos. Pasar todo a inferencia por lotes es inválido, porque esa opción solo sirve para procesos sin conexión que no necesitan un endpoint persistente y también se paga por las instancias durante el trabajo.",
+      "explanation_en": "The documentation explains that an unoptimized model leads to longer run times and uses more resources, and that optimizing it lets you lower costs with fewer or smaller instances while keeping performance. Adding more and larger instances buys performance with spending, so the cost goes up instead of down. Keeping the current instances for fear of losing performance is false: the point of optimizing is to keep the same performance or improve it with fewer resources. Moving everything to batch inference is invalid, because that option only suits offline processes that need no persistent endpoint, and the instances are still paid for while the job runs.",
+      "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/inference-cost-optimization.html"
     },
     {
       "id": "q430119_082",
@@ -602,24 +602,24 @@
       "id": "q430120_087",
       "skill_id": "sk430120",
       "type": "multiple_choice",
-      "question_es": "Un ingeniero junior propone medir la calidad predictiva de un modelo puntuándolo con los mismos registros con los que se entrenó. ¿Por qué la documentación considera inútil este enfoque?",
-      "question_en": "A junior engineer proposes measuring a model's predictive quality by scoring it on the same records used to train it. Why does the documentation consider this approach unhelpful?",
+      "question_es": "Un equipo ya entrenó un modelo y ahora dispone de un conjunto de datos más grande. Quiere cargar el modelo existente y actualizarlo con esos datos en lugar de empezar de cero. ¿Qué funcionalidad de SageMaker AI señala la documentación para esta acción posterior al entrenamiento?",
+      "question_en": "A team has already trained a model and now has a larger dataset. It wants to load the existing model and update it with that data instead of starting over. Which SageMaker AI functionality does the documentation point to for this after-training action?",
       "options_es": [
-        "Solo es válido para modelos de regresión y no para los de clasificación",
-        "Exige reentrenar el modelo desde cero antes de poder puntuarlo",
-        "Genera métricas que no se pueden comparar entre distintos tipos de modelos o algoritmos",
-        "Favorece a los modelos que memorizan los datos en lugar de generalizar a datos nuevos"
+        "Registrar el entrenamiento como un paso de un flujo de SageMaker AI Pipelines",
+        "Fijar el artefacto como modelo de referencia para comparar después",
+        "Ejecutar el análisis de sesgo posterior al entrenamiento de SageMaker Clarify sobre los datos entrantes",
+        "El entrenamiento incremental de SageMaker AI, que retoma el modelo con un conjunto ampliado"
       ],
       "options_en": [
-        "It is valid only for regression models, not for classification models",
-        "It requires retraining the model from scratch before it can be scored",
-        "It yields metrics that cannot be compared across different model types or algorithms",
-        "It favors models that memorize training data instead of generalizing to new data"
+        "Registering the training as a step in a SageMaker AI Pipeline workflow",
+        "Setting the model artifact as a baseline for later comparison",
+        "Running SageMaker Clarify post-training bias analysis on the incoming data and model",
+        "SageMaker AI Incremental Training, which resumes the model on an expanded dataset"
       ],
       "correct_index": 3,
-      "explanation_es": "Evaluar con los datos de entrenamiento premia a los modelos que memorizan esos datos en lugar de generalizar, así que no dice nada sobre el desempeño con datos futuros; por eso se reserva una muestra con el objetivo conocido. La evaluación vale para cualquier tipo de modelo, no exige reentrenar antes de puntuar, y la comparabilidad entre tipos de modelos no es la razón del rechazo.",
-      "explanation_en": "Scoring on the training data rewards models that memorize it instead of generalizing, so it says nothing about performance on future data; that is why a held-out sample with known targets is reserved. Evaluation applies to any kind of model, it does not require retraining before scoring, and comparability across model types is not the reason it is rejected.",
-      "source": "https://docs.aws.amazon.com/machine-learning/latest/dg/evaluating_models.html"
+      "explanation_es": "La documentación indica que la funcionalidad de Incremental Training permite cargar el modelo y actualizarlo (o afinarlo) con un conjunto de datos ampliado. Registrar el entrenamiento como paso de un pipeline sirve para orquestar el ciclo de vida, no para actualizar el modelo con datos nuevos. Fijar el artefacto como modelo de referencia solo da un punto de comparación posterior. El análisis de sesgo de Clarify detecta sesgo en los datos y el modelo, pero no lo reentrena.",
+      "explanation_en": "The documentation states that the Incremental Training functionality lets you load the model and update it (or fine-tune it) with an expanded dataset. Registering training as a pipeline step serves to orchestrate the lifecycle, not to update the model with new data. Setting the artifact as a baseline model only provides a later point of comparison. Clarify bias analysis detects bias in the data and model but does not retrain it.",
+      "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/train-model.html"
     },
     {
       "id": "q430120_088",
@@ -648,24 +648,24 @@
       "id": "q430120_089",
       "skill_id": "sk430120",
       "type": "multiple_choice",
-      "question_es": "Un equipo activa la captura de datos de Model Monitor en un endpoint en tiempo real con mucho tráfico. Si el uso del disco de la instancia llega a niveles muy altos, ¿qué hace la captura de datos?",
-      "question_en": "A team enables Model Monitor data capture on a busy real-time endpoint. If the instance's disk usage reaches very high levels, what does data capture do?",
+      "question_es": "Un equipo quiere que cada versión de modelo registrada lleve constancia de si está autorizada para avanzar en su ciclo de vida hacia producción. ¿Qué capacidad de SageMaker Model Registry cubre esa necesidad?",
+      "question_en": "A team wants every registered model version to carry a record of whether it is cleared to move forward in its lifecycle toward production. Which SageMaker Model Registry capability covers that need?",
       "options_es": [
-        "El endpoint rechaza nuevas solicitudes de inferencia hasta que se limpie el disco",
-        "La captura de datos deja de registrar solicitudes y la inferencia sigue sin verse afectada",
-        "Model Monitor borra las restricciones de la línea base para liberar espacio a los datos capturados",
-        "La captura sigue registrando y sobrescribe las solicitudes más antiguas para reutilizar el espacio"
+        "El linaje del modelo, que rastrea las fuentes de datos de cada versión",
+        "El estado de aprobación, que el registro gestiona en cada versión de modelo",
+        "Las Collections de modelos, que clasifican los Model Groups en categorías",
+        "Las métricas de entrenamiento, que la versión lleva solo como metadatos adjuntos"
       ],
       "options_en": [
-        "The endpoint rejects new inference requests until the disk has been cleaned up",
-        "Data capture stops recording requests, and inference traffic carries on unaffected",
-        "Model Monitor deletes the baseline constraints to free up space for the captured data",
-        "Capture keeps recording and overwrites the oldest requests to reuse the space"
+        "Model lineage, which traces the data sources behind each version",
+        "Approval status, which the registry manages per model version",
+        "Model Collections, which sort Model Groups into categories",
+        "Training metrics, which a version carries only as plain metadata"
       ],
       "correct_index": 1,
-      "explanation_es": "Con un uso de disco muy alto, la captura de datos deja de registrar y las inferencias no se ven afectadas; por eso conviene mantener el disco con holgura. El endpoint no rechaza solicitudes por esto, Model Monitor no borra la línea base ni sus restricciones, y la captura no sobrescribe datos antiguos para seguir registrando.",
-      "explanation_en": "At very high disk usage, data capture stops recording and inference is not affected; that is why disk utilization should be kept with headroom. The endpoint does not reject requests because of this, Model Monitor does not delete the baseline or its constraints, and capture does not overwrite older data to keep recording.",
-      "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/model-monitor.html"
+      "explanation_es": "Model Registry permite gestionar el estado de aprobación de un modelo, y ese estado es lo que indica si una versión puede avanzar hacia el despliegue. El linaje sirve para la trazabilidad y la reproducibilidad, pero no registra ninguna decisión de autorización. Las Collections solo agrupan Model Groups en categorías y no tocan el estado de cada versión. Las métricas de entrenamiento son metadatos que se asocian a un modelo y describen su rendimiento, no su autorización.",
+      "explanation_en": "Model Registry lets you manage the approval status of a model, and that status is what tells whether a version may move on toward deployment. Lineage serves traceability and reproducibility, but it records no clearance decision. Collections only group Model Groups into categories and do not touch the status of each version. Training metrics are metadata associated with a model and describe its performance, not its clearance.",
+      "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/model-registry.html"
     },
     {
       "id": "q430120_090",

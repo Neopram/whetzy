@@ -464,46 +464,46 @@
       "id": "q460204_018",
       "skill_id": "sk460204",
       "type": "multiple_choice",
-      "question_es": "Una empresa compara sus sistemas OLTP con sus almacenes de datos OLAP. ¿Qué diferencia existe en la frecuencia con la que se actualizan los datos?",
-      "question_en": "A company compares its OLTP systems with its OLAP data stores. What is the difference in how often the data is updated?",
+      "question_es": "Un trabajo de Azure Stream Analytics escribe en una tabla Delta que ya existe. Un registro entrante no trae una de las columnas del esquema de la tabla, pero comparte las demás con ella. ¿Cómo se trata ese registro?",
+      "question_en": "An Azure Stream Analytics job writes to a Delta table that already exists. An incoming record lacks one of the columns in the table schema but shares the remaining columns with it. How is that record handled?",
       "options_es": [
-        "Los almacenes OLAP se actualizan en tiempo real con cada transacción, igual que los OLTP",
-        "Los almacenes OLAP se refrescan a intervalos mucho más lentos que los sistemas OLTP",
-        "Los almacenes OLAP nunca se actualizan tras la carga inicial",
-        "Los sistemas OLTP se refrescan a intervalos más lentos que los almacenes OLAP"
+        "Se rechaza el registro, porque todo registro debe incluir todas las columnas de la tabla",
+        "Se escribe el registro en la tabla, con un valor nulo en la columna que falta",
+        "Se modifica el esquema de la tabla para eliminar la columna que el registro no trae",
+        "Se retiene el registro en un búfer hasta que otro registro aporte la columna"
       ],
       "options_en": [
-        "OLAP stores refresh in real time with every transaction, just like OLTP systems do",
-        "OLAP data stores refresh at much slower intervals than OLTP systems do",
-        "OLAP data stores are never updated after the initial load",
-        "OLTP systems refresh at slower intervals than OLAP data stores do"
+        "The record is rejected, because every record must contain all the table columns",
+        "The record is written, with null stored in the column that is missing",
+        "The table schema is altered to drop the column that the record lacks",
+        "The record is held in a buffer until a later record supplies the column"
       ],
       "correct_index": 1,
-      "explanation_es": "Las transacciones actualizan constantemente los datos de los sistemas OLTP, mientras que los almacenes OLAP se refrescan a intervalos mucho más lentos, según las necesidades del negocio; por eso sirven para decisiones estratégicas y no para respuestas inmediatas. Es falso que se actualicen en tiempo real como OLTP, que nunca se actualicen tras la carga inicial (hay que planificar limpieza y orquestación para mantenerlos al día) o que la relación sea la inversa.",
-      "explanation_en": "Transactions constantly update data in OLTP systems, whereas OLAP data stores refresh at much slower intervals depending on business needs, so they suit strategic decisions rather than immediate responses. It is false that they update in real time like OLTP, that they are never updated after the initial load (cleansing and orchestration must be planned to keep them current), or that the relationship is the other way around.",
-      "source": "Microsoft Learn — Online analytical processing (https://learn.microsoft.com/en-us/azure/architecture/data-guide/relational-data/online-analytical-processing#challenges)"
+      "explanation_es": "Todos los registros de salida se proyectan al esquema de la tabla existente, y si al registro entrante le falta una columna, se escribe en la tabla con esa columna en nulo. No se rechaza por ello: el fallo de conversión de esquema se da, por ejemplo, cuando no hay ninguna intersección entre el esquema de la tabla y el del registro. Tampoco se modifica el esquema de la tabla, pues es el registro el que se proyecta al esquema de la tabla y no al revés. Y la fuente no contempla que el registro quede retenido esperando a otro que aporte la columna: lo que describe es que se escribe con esa columna en nulo.",
+      "explanation_en": "All output records are projected to the schema of the existing table, and if the incoming record is missing a column, it is written to the table with that column set to null. It is not rejected for that reason: a schema conversion failure happens, for example, when there is no intersection between the table schema and the record schema. The table schema is not altered either, because the record is projected to the table schema and not the other way around. And the source does not describe the record being held back while waiting for another record to supply the column: what it describes is that the record is written with that column set to null.",
+      "source": "Microsoft Learn — Azure Stream Analytics: Write to a Delta Lake table (https://learn.microsoft.com/en-us/azure/stream-analytics/write-to-delta-lake#schema-enforcement)"
     },
     {
       "id": "q460204_019",
       "skill_id": "sk460204",
       "type": "multiple_choice",
-      "question_es": "Una tienda guarda indefinidamente el historial de todas sus transacciones en una misma tabla de su sistema OLTP y las consultas se vuelven lentas. ¿Qué solución común describe la documentación?",
-      "question_en": "A shop stores the history of all its transactions indefinitely in one table of its OLTP system and queries become slow. What common solution does the documentation describe?",
+      "question_es": "Una empresa ejecuta cálculos de agregación sobre millones de transacciones individuales directamente en su base de datos OLTP. ¿Qué problema indica la documentación que puede causar?",
+      "question_en": "A company runs aggregate calculations over millions of individual transactions directly on its OLTP database. What problem does the documentation say this can cause?",
       "options_es": [
-        "Mover el historial a tablas adicionales del mismo sistema OLTP",
-        "Dejar en el sistema OLTP solo el historial antiguo y trasladar a otros sistemas los datos del ejercicio fiscal actual",
-        "Mantener en el OLTP una ventana de tiempo relevante y trasladar el historial a un almacén de datos",
-        "Eliminar de forma permanente las transacciones antiguas"
+        "Los resultados son aproximados porque los datos OLTP se refrescan a intervalos largos",
+        "El sistema convierte los agregados en trabajos por lotes programados que se ejecutan solo de noche",
+        "Las consultas consumen muchos recursos, van lentas y pueden bloquear otras transacciones",
+        "Las tablas pierden su normalización y se convierten en un esquema de estrella"
       ],
       "options_en": [
-        "Move the history to additional tables in the same OLTP system",
-        "Leave only the old history in the OLTP system and move the current fiscal year's data to other systems",
-        "Keep a relevant window of time in the OLTP system and offload the history to a data warehouse",
-        "Permanently delete the old transactions"
+        "The results are approximate because OLTP data refreshes at long intervals",
+        "The system turns the aggregates into scheduled batch jobs that run only overnight",
+        "The queries are resource-intensive, run slowly and can block other transactions",
+        "The tables lose their normalization and are converted into a star schema"
       ],
       "correct_index": 2,
-      "explanation_es": "Almacenar el historial indefinidamente o demasiados datos en una tabla puede ralentizar las consultas, y la solución común es mantener en el OLTP una ventana de tiempo relevante (como el ejercicio fiscal actual) y trasladar el historial a otros sistemas, como un data mart o un almacén de datos. Mover el historial a tablas adicionales del mismo OLTP no lo saca del sistema transaccional, que sigue cargado con todos los datos. Dejar solo lo antiguo en el OLTP y sacar el ejercicio actual invierte la ventana: lo reciente es lo que el sistema transaccional debe conservar. Eliminar las transacciones antiguas las destruye en lugar de trasladarlas a otro sistema donde puedan analizarse.",
-      "explanation_en": "Storing the history indefinitely or too much data in one table can slow queries, and the common solution is to keep a relevant window of time (such as the current fiscal year) in the OLTP system and offload historical data to other systems such as a data mart or data warehouse. Moving the history to additional tables in the same OLTP system does not take it out of the transactional system, which stays loaded with all the data. Leaving only the old data in OLTP and moving the current year out reverses the window: the recent data is what the transactional system should keep. Deleting the old transactions destroys them instead of moving them to another system where they can be analyzed.",
+      "explanation_es": "La fuente explica que ejecutar analítica basada en agregados sobre millones de transacciones es muy costoso para un sistema OLTP: las consultas pueden ser lentas y ralentizar el sistema al bloquear otras transacciones de la base de datos. Los datos OLTP no se refrescan a intervalos largos; eso describe a los almacenes OLAP, así que los resultados no se vuelven aproximados por ese motivo. El sistema no transforma los agregados en trabajos por lotes nocturnos: los ejecuta en el momento, con un coste alto que afecta al resto de las transacciones. Y las tablas no cambian de modelo por sí solas: el esquema de estrella es un diseño propio de los sistemas OLAP, no algo que el OLTP aplique automáticamente.",
+      "explanation_en": "The source explains that running analytics based on aggregates over millions of individual transactions is very resource-intensive for an OLTP system: the queries can be slow and slow the system down by blocking other transactions in the database. OLTP data is not refreshed at long intervals; that describes OLAP stores, so the results do not become approximate for that reason. The system does not turn the aggregates into overnight batch jobs: it runs them on the spot, at a high cost that affects the other transactions. And the tables do not change model on their own: the star schema is a design used by OLAP systems, not something OLTP applies automatically.",
       "source": "Microsoft Learn — Online transaction processing (OLTP) (https://learn.microsoft.com/en-us/azure/architecture/data-guide/relational-data/online-transaction-processing#challenges)"
     },
     {

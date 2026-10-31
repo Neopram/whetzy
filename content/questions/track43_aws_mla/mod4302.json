@@ -579,23 +579,23 @@
       "id": "q430110_026",
       "skill_id": "sk430110",
       "type": "multiple_choice",
-      "question_es": "Un equipo de marketing tiene el historial de transacciones de sus clientes, sin etiquetas, y quiere separarlos en segmentos de gasto descubiertos a partir de los datos. ¿Qué algoritmo integrado de SageMaker encaja?",
-      "question_en": "A marketing team has its customers' transaction histories, with no labels, and wants to split them into spending segments discovered from the data. Which built-in SageMaker algorithm fits?",
+      "question_es": "Un equipo de seguridad quiere saber si la dirección IP que entra a su servicio web podría pertenecer a un atacante. ¿Qué algoritmo integrado de SageMaker está pensado para ese caso?",
+      "question_en": "A security team wants to know whether the IP address reaching its web service could belong to a malicious user. Which built-in SageMaker algorithm is meant for that case?",
       "options_es": [
-        "Random Cut Forest, que marca compras inusuales como anomalías",
-        "K-Means, que agrupa clientes similares según su comportamiento sin etiquetas",
-        "DeepAR, que pronostica las compras futuras de cada cliente",
-        "Linear Learner, que predice un valor continuo de gasto a partir de ejemplos etiquetados"
+        "Principal Component Analysis (PCA), que reduce la dimensionalidad de las variables tabulares",
+        "IP Insights, que detecta si una dirección IP podría venir de un actor malicioso",
+        "Object2Vec, que convierte objetos de muchas dimensiones en incrustaciones compactas",
+        "Sequence-to-Sequence, que traduce texto de un idioma a otro"
       ],
       "options_en": [
-        "Random Cut Forest, which flags unusual purchases as anomalies",
-        "K-Means, which groups similar customers by behavior without labels",
-        "DeepAR, which forecasts each customer's future purchases",
-        "Linear Learner, which predicts a continuous spending value from labeled examples"
+        "Principal Component Analysis (PCA), which reduces the dimensionality of tabular features",
+        "IP Insights, which detects whether an IP address could come from a malicious actor",
+        "Object2Vec, which converts high-dimensional objects into compact embeddings",
+        "Sequence-to-Sequence, which translates text from one language to another"
       ],
       "correct_index": 1,
-      "explanation_es": "K-Means es el algoritmo de agrupamiento no supervisado que reúne registros similares, como clientes con un gasto parecido, sin necesitar etiquetas. Random Cut Forest detecta anomalías en lugar de formar segmentos, DeepAR pronostica series temporales y Linear Learner es supervisado y requiere ejemplos etiquetados.",
-      "explanation_en": "K-Means is the unsupervised clustering algorithm that groups similar records, such as customers with similar spending, without needing labels. Random Cut Forest detects anomalies rather than forming segments, DeepAR forecasts time series, and Linear Learner is a supervised algorithm that needs labeled examples.",
+      "explanation_es": "IP Insights es el algoritmo integrado que sirve para proteger una aplicación de usuarios sospechosos: señala si la IP que accede a un servicio podría proceder de un actor malicioso. PCA solo reduce columnas para la ingeniería de características, Object2Vec genera incrustaciones de objetos y Sequence-to-Sequence se ocupa de traducción y resumen de texto, así que ninguno analiza direcciones IP.",
+      "explanation_en": "IP Insights is the built-in algorithm for protecting an application from suspicious users: it flags whether the IP address accessing a service could come from a malicious actor. PCA only reduces columns for feature engineering, Object2Vec produces embeddings of objects, and Sequence-to-Sequence handles text translation and summarization, so none of them analyzes IP addresses.",
       "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/algos.html"
     },
     {
@@ -671,23 +671,23 @@
       "id": "q430110_030",
       "skill_id": "sk430110",
       "type": "multiple_choice",
-      "question_es": "Un equipo ya eligió su algoritmo, pero no sabe qué tasa de aprendizaje y profundidad de árbol funcionan mejor. Quiere que SageMaker pruebe rangos de valores en varios trabajos de entrenamiento sobre el mismo conjunto de datos y devuelva la mejor combinación. ¿Qué capacidad encaja?",
-      "question_en": "A team has chosen its algorithm but does not know which learning rate and tree depth work best. It wants SageMaker to try ranges of values across several training jobs on the same dataset and return the best combination. Which capability fits?",
+      "question_es": "Un equipo quiere entrenar con XGBoost tal como lo suministra SageMaker y ajustar él mismo, desde código, los hiperparámetros, las métricas de salida y la configuración básica de infraestructura, mientras la plataforma aprovisiona la infraestructura de entrenamiento. ¿Qué opción recomendada encaja?",
+      "question_en": "A team wants to train with XGBoost as SageMaker supplies it and tune, from code, the hyperparameters, the output metrics and the basic infrastructure configuration itself, while the platform provisions the training infrastructure. Which recommended option fits?",
       "options_es": [
-        "SageMaker Clarify, que analiza el conjunto de datos en busca de sesgos antes de entrenar",
-        "Managed Warm Pools, una opción de ahorro en el aprovisionamiento de instancias",
-        "Las bibliotecas de entrenamiento distribuido, que reparten un modelo entre varias GPU",
-        "El ajuste de hiperparámetros, que lanza varios trabajos y devuelve el mejor conjunto"
+        "Amazon SageMaker Canvas, que elige el algoritmo automáticamente a partir de los datos",
+        "Script mode con scripts de entrenamiento propios, o un contenedor Docker personalizado",
+        "SageMaker HyperPod, un clúster persistente pensado para cargas masivas de modelos fundacionales",
+        "Elegir un algoritmo que ya incluye SageMaker y configurarlo por código con su SDK de Python"
       ],
       "options_en": [
-        "SageMaker Clarify, which analyzes the dataset for bias before any model training starts",
-        "Managed Warm Pools, an option to save cost on instance provisioning",
-        "Distributed training libraries, which split one model across several GPUs",
-        "Hyperparameter Tuning, which launches many training jobs and returns the best set"
+        "Amazon SageMaker Canvas, which picks the algorithm automatically from the dataset",
+        "Script mode with the team's own training scripts, or a custom Docker container",
+        "SageMaker HyperPod, a persistent cluster set up for massive foundation model workloads",
+        "Choose an algorithm that ships with SageMaker and configure it through its Python SDK"
       ],
       "correct_index": 3,
-      "explanation_es": "El ajuste de hiperparámetros lanza muchos trabajos de entrenamiento sobre los rangos definidos y devuelve el conjunto de hiperparámetros con mejor rendimiento. Clarify busca sesgos en datos y modelos y no explora hiperparámetros, Managed Warm Pools es una opción de ahorro en el aprovisionamiento de instancias y no una forma de comparar valores de hiperparámetros, y las bibliotecas de entrenamiento distribuido reparten el trabajo entre GPU sin comparar valores de hiperparámetros.",
-      "explanation_en": "Hyperparameter Tuning launches many training jobs over the ranges you define and returns the best-performing set of hyperparameters. Clarify looks for bias in data and models and does not search hyperparameters, Managed Warm Pools is a cost-saving option for instance provisioning rather than a way to compare hyperparameter values, and the distributed training libraries parallelize work across GPUs without comparing hyperparameter values.",
+      "explanation_es": "La documentación presenta como segundo caso de uso entrenar con uno de los algoritmos que SageMaker ya incluye, como XGBoost, a través de su SDK de Python: el equipo define los hiperparámetros, las métricas de salida y los ajustes básicos de infraestructura, y la plataforma aprovisiona la infraestructura. Canvas es el caso de poco código o sin código, donde el algoritmo se elige solo según los datos, así que el equipo no controla esos ajustes. Script mode y los contenedores propios son el tercer caso: el equipo aporta su propio código en lugar de un algoritmo ya incluido. HyperPod es un servicio de clústeres persistentes para cargas masivas de modelos fundacionales, no la vía para este escenario.",
+      "explanation_en": "The documentation presents, as its second use case, training with one of the algorithms SageMaker already ships, such as XGBoost, through its Python SDK: the team defines the hyperparameters, output metrics and basic infrastructure settings, and the platform provisions the infrastructure. Canvas is the low-code or no-code case, where the algorithm is chosen automatically from the data, so the team does not control those settings. Script mode and custom containers are the third case: the team brings its own code instead of a ready-made algorithm. HyperPod is a persistent cluster service for massive foundation model workloads, not the route for this scenario.",
       "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/how-it-works-training.html"
     },
     {

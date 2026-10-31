@@ -441,24 +441,24 @@
       "id": "q460303_029",
       "skill_id": "sk460303",
       "type": "multiple_choice",
-      "question_es": "Una empresa quiere migrar a un servicio clave-valor las cargas de trabajo que ya tiene en el servicio de almacenamiento NoSQL estructurado de Azure, y necesita que el nuevo servicio sea compatible con la API del anterior. ¿Qué servicio indica la documentación?",
-      "question_en": "A company wants to move the workloads it already runs on Azure's structured NoSQL storage service to a key-value service, and the new service must be compatible with the API of the old one. Which service does the documentation point to?",
+      "question_es": "Una aplicación necesita una base de datos NoSQL sin esquema, con lecturas y escrituras de baja latencia, gestión simplificada y analítica de Fabric integrada. ¿Qué servicio encaja?",
+      "question_en": "An application needs a schema-less NoSQL database with low-latency reads and writes, simplified management, and built-in Fabric analytics. Which service fits?",
       "options_es": [
-        "Azure Managed Redis, un almacén en memoria con protocolo Redis",
-        "Azure DocumentDB, compatible con el protocolo de MongoDB",
-        "Azure Cosmos DB for Table, un almacén clave-valor administrado",
-        "Azure Cosmos DB for NoSQL, un almacén de documentos multirregión"
+        "Azure Managed Redis, un almacén en memoria basado en Redis Enterprise",
+        "Azure DocumentDB, una base de datos distribuida con compatibilidad con MongoDB",
+        "Azure Cosmos DB in Fabric, una base de datos NoSQL con analítica de Fabric",
+        "Azure Cosmos DB for Table, un almacén clave-valor para datos NoSQL estructurados"
       ],
       "options_en": [
-        "Azure Managed Redis, an in-memory store with the Redis protocol",
-        "Azure DocumentDB, compatible with the MongoDB wire protocol",
-        "Azure Cosmos DB for Table, a managed key-value data store",
-        "Azure Cosmos DB for NoSQL, a multi-region document store"
+        "Azure Managed Redis, an in-memory store based on Redis Enterprise",
+        "Azure DocumentDB, a distributed database with MongoDB compatibility",
+        "Azure Cosmos DB in Fabric, a NoSQL database with integrated analytics",
+        "Azure Cosmos DB for Table, a key-value store for structured NoSQL data"
       ],
       "correct_index": 2,
-      "explanation_es": "Azure Cosmos DB for Table figura como la opción para migrar cargas de trabajo existentes de Azure Table Storage, gracias a su compatibilidad con la API de Table Storage, y la fuente lo clasifica como almacén clave-valor. Azure Managed Redis es un almacén en memoria pensado para caché y estado de sesión con el protocolo de Redis, no con la API de Table Storage. Azure DocumentDB sirve a aplicaciones con controladores y protocolo de MongoDB. Azure Cosmos DB for NoSQL es un almacén de documentos sin esquema, no clave-valor, y su caso de uso es otro. Ninguno de los tres ofrece esa compatibilidad de API.",
-      "explanation_en": "Azure Cosmos DB for Table is listed as the choice for migrating existing Azure Table Storage workloads, thanks to its Table Storage API compatibility, and the source classifies it as a key-value store. Azure Managed Redis is an in-memory store meant for caching and session state using the Redis protocol, not the Table Storage API. Azure DocumentDB serves apps that use MongoDB drivers and wire protocol. Azure Cosmos DB for NoSQL is a schema-less document store, not a key-value one, and targets a different use case. None of the three offers that API compatibility.",
-      "source": "Microsoft Learn — Understand data models (https://learn.microsoft.com/en-us/azure/architecture/data-guide/technology-choices/understand-data-store-models#key-value-data-stores-a-id-key-value-data-stores-a)"
+      "explanation_es": "La guía de modelos de almacén describe Azure Cosmos DB in Fabric como una base de datos NoSQL sin esquema, con lecturas y escrituras de baja latencia, gestión simplificada y analítica de Fabric integrada, así que cubre toda la descripción. Azure Managed Redis es un almacén de datos en memoria gestionado, basado en Redis Enterprise, que ofrece baja latencia y alto rendimiento, pero no es una base de datos NoSQL sin esquema con analítica de Fabric. Azure DocumentDB es una base de datos distribuida globalmente con compatibilidad con el protocolo de conexión de MongoDB y autoescalado, no con analítica de Fabric integrada. Azure Cosmos DB for Table es un almacén clave-valor optimizado para acceder rápido a datos NoSQL estructurados, y no se describe con analítica de Fabric integrada.",
+      "explanation_en": "The data store models guide describes Azure Cosmos DB in Fabric as a schema-less NoSQL database with low-latency reads and writes, simplified management, and built-in Fabric analytics, so it covers the whole description. Azure Managed Redis is a managed in-memory data store based on Redis Enterprise that offers low latency and high throughput, but it is not a schema-less NoSQL database with Fabric analytics. Azure DocumentDB is a globally distributed database with MongoDB wire protocol compatibility and autoscaling, not one with built-in Fabric analytics. Azure Cosmos DB for Table is a key-value store optimized for fast access to structured NoSQL data, and it is not described as having built-in Fabric analytics.",
+      "source": "Microsoft Learn — Understand data models (https://learn.microsoft.com/en-us/azure/architecture/data-guide/technology-choices/understand-data-store-models#document-data-stores-a-id-document-data-stores-a)"
     },
     {
       "id": "q460304_030",
