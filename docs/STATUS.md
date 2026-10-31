@@ -3713,7 +3713,18 @@ Rama `claude/youthful-allen-i8k7zb-auditoria-tracks`, desde `origin/master` (no 
   produce el baseline; qué compromete un Savings Plan frente a si el de SageMaker sigue al cambiar de familia y
   Región). La más dudosa es `q430111_033` frente a `q080401009` (CLF-C02): mismo principio, otro servicio y otra
   respuesta; se deja anotada.
-- Coste total del lote 4 (199 preguntas): 48,0 M + 4,2 M + 0,6 M = **52,8 M** de tokens de subagente, ≈ 265 k por
+- **El dueño acota el criterio (AskUserQuestion, 10-31):** 39.44 se cierra con las tres familias y la explicación
+  de plantilla fuera; las 113 con coletilla y las explicaciones con «según el fragmento» pasan a la fila 39.47.
+- **§7 n.º 6 REFUTADA:** las 2 de MLA-C01 recién escritas eran **gemelas de AIF-C01** (`q110301mc016`, alias del
+  agente; `q110302_r002`, Faithfulness), porque salían del mismo corpus de Bedrock y su lista de prohibidas se
+  armó con los fragmentos de SageMaker; y 5 preguntas de una línea del generador viejo llevaban **español en
+  `options_en`** («BD relacional», «Ley salud portabilidad»), que la guarda no veía y el CHANGELOG negaba.
+  Reescritas las 7 con las preguntas de Bedrock de AIF-C01, CLF-C02 y MLA-C01 como prohibidas; 4 necesitaron otra
+  vuelta (una gemela de Model Monitor en pipelines, otra de topic modeling y 3 por encima del nivel de
+  fundamentos). La guarda de español en EN suma vocabulario sin tildes y baja a 0 en 21/44/45/46 (marcaba
+  exactamente las 5); la de coletillas, a 49/42/126. Hueco anotado: `check_originality` no ve gemelas entre
+  certificaciones; el juez de gemelas tiene que mirar los tracks 08–11 y 40–46 enteros.
+- Coste total del lote 4 (204 preguntas): 48,0 M + 4,2 M + 0,6 M + 3,7 M = **56,5 M** de tokens de subagente, ≈ 277 k por
   pregunta. MLA-C01 concentra casi todas las gemelas: su fuente (60 páginas de SageMaker) da pocos hechos distintos.
 - **Deuda vista y no arreglada aquí:** explicaciones que dicen «según el fragmento» / «the source states», algo
   que el alumno no ve (un filtro léxico marca 119 preguntas, con falsos positivos de código; las más, en AI-901,

@@ -234,24 +234,24 @@
       "id": "q4401055",
       "skill_id": "sk440303",
       "type": "multiple_choice",
-      "question_es": "¿Qué es HIPAA?",
-      "question_en": "What is HIPAA?",
+      "question_es": "Un equipo desplegó su entorno con una plantilla ARM el mes pasado y un auditor pregunta qué plantilla y qué valores de parámetros se usaron. ¿Qué puede hacer el equipo en Azure Portal?",
+      "question_en": "A team deployed its environment with an ARM template last month, and an auditor now asks which template and parameter values were used. What can the team do in the Azure portal?",
       "options_es": [
-        "VM en general",
-        "Ley salud portabilidad",
-        "Almacenamiento según la especificación",
-        "Protocolo"
+        "Repetir what-if, que enumera los despliegues anteriores",
+        "Nada, porque el portal no guarda registro de los despliegues de plantillas",
+        "Leer las etiquetas del grupo de recursos, que guardan la plantilla y sus valores",
+        "Revisar el historial de despliegues, que muestra plantilla y parámetros"
       ],
       "options_en": [
-        "VM in general",
-        "Ley salud portabilidad",
-        "Almacenamiento according to the specification",
-        "Protocolo"
+        "Re-run what-if, which lists past deployments",
+        "Nothing, because the portal keeps no record of template deployments",
+        "Read the resource group tags, which store the template and its parameter values",
+        "Review the deployment history, which shows the template and parameters"
       ],
-      "correct_index": 1,
-      "explanation_es": "HIPAA (Health Insurance Portability and Accountability Act) es una ley estadounidense que regula la protección de la información de salud y su portabilidad entre planes de seguro. No es una máquina virtual, un servicio de almacenamiento ni un protocolo de red: es legislación sanitaria, no infraestructura técnica.",
-      "explanation_en": "HIPAA (Health Insurance Portability and Accountability Act) is a U.S. law that regulates the protection of health information and its portability across insurance plans. It is not a virtual machine, a storage service, or a network protocol: it is health legislation, not technical infrastructure.",
-      "source": "Microsoft Learn: https://learn.microsoft.com/en-us/training/paths/azure-fundamentals/"
+      "correct_index": 3,
+      "explanation_es": "Los despliegues con plantillas ARM quedan rastreados en Azure Portal: el historial de despliegues permite ver la plantilla que se desplegó, los valores de parámetros que se pasaron y las salidas. La operación what-if no sirve para esto, porque no hace cambios ni lista despliegues pasados: solo predice qué cambiaría al desplegar una plantilla. Decir que el portal no guarda registro es falso, justo por eso es útil desplegar con plantillas. Las etiquetas del grupo de recursos son metadatos que define la organización y no almacenan la plantilla ni sus parámetros.",
+      "explanation_en": "Deployments made with ARM templates are tracked in the Azure portal: the deployment history lets you see the template that was deployed, the parameter values passed in, and the outputs. The what-if operation does not help here, because it makes no changes and does not list past deployments; it only predicts what would change if a template were deployed. Saying the portal keeps no record is false, which is one of the advantages of deploying with templates. Resource group tags are metadata defined by the organization and do not store the template or its parameters.",
+      "source": "Microsoft Learn — What are ARM templates? (https://learn.microsoft.com/en-us/azure/azure-resource-manager/templates/overview#why-choose-arm-templates)"
     },
     {
       "id": "q4401056",

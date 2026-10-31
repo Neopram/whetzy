@@ -901,24 +901,24 @@
       "id": "q430125003",
       "skill_id": "sk430125",
       "type": "multiple_choice",
-      "question_es": "Un equipo ha terminado de probar su agente de Bedrock en la consola y quiere que su aplicación lo use en producción. ¿Qué debe hacer?",
-      "question_en": "A team has finished testing its Bedrock agent in the console and wants its application to use the agent in production. What should it do?",
+      "question_es": "Un equipo construye un pipeline de SageMaker AI en el que un paso de evaluación recibe como entrada el conjunto de prueba generado por un paso de procesamiento anterior. ¿Qué efecto tiene esta conexión en el pipeline?",
+      "question_en": "A team builds a SageMaker AI pipeline in which an evaluation step receives, as its input, the test dataset produced by an earlier processing step. What does this connection do to the pipeline?",
       "options_es": [
-        "Que la aplicación siga llamando a TSTALIASID, el alias de pruebas, sin más configuración",
-        "Crear un alias que apunte a una versión del agente y llamar a ese alias desde la aplicación",
-        "Preparar de nuevo el agente, ya que preparar es lo que lo publica en producción",
-        "Copiar el grupo de acciones dentro de la aplicación y llamar directamente a sus operaciones de API"
+        "Crea una dependencia de datos que define el orden de los dos pasos",
+        "Fusiona ambos pasos en uno solo que se ejecuta en un contenedor",
+        "Obliga a insertar un paso Condition entre los dos pasos",
+        "No cambia nada, porque los pasos siempre corren en el orden en que se declararon en el SDK"
       ],
       "options_en": [
-        "Have the application keep calling TSTALIASID, the alias used for testing, with no further setup",
-        "Create an alias that targets a chosen agent version, then make the application call that alias",
-        "Prepare the agent again, since preparing is what publishes it to production",
-        "Copy the action group into the application and call its API operations directly"
+        "It creates a data dependency that defines the order of the two steps",
+        "It merges both steps into a single step running in one container",
+        "It forces a Condition step to be inserted between the two steps",
+        "Nothing changes, since steps always run in the order they were declared in the SDK"
       ],
-      "correct_index": 1,
-      "explanation_es": "Cuando terminan las pruebas, el camino documentado es crear un alias que apunte a una versión concreta del agente y configurar la aplicación para que haga sus llamadas a ese alias; se pueden añadir más versiones y alias a medida que el agente evolucione. TSTALIASID es el alias pensado para probar el agente, no la vía para atender a la aplicación. Preparar el agente solo deja su configuración actual lista para las pruebas y no publica nada en producción. Un grupo de acciones es un recurso que el propio agente invoca durante la orquestación, así que la aplicación ni lo incorpora ni se salta al agente para llegar a sus operaciones.",
-      "explanation_en": "Once testing is done, the documented path is to create an alias that points to a particular version of the agent and set the application up to make its calls to that alias; further versions and aliases can be added as the agent evolves. TSTALIASID is the alias meant for trying the agent out, not the route for serving the application. Preparing the agent only makes its current configuration ready for trials and does not publish anything to production. An action group is a resource the agent itself invokes during orchestration, so the application neither embeds it nor bypasses the agent to reach its operations.",
-      "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/agents.html"
+      "correct_index": 0,
+      "explanation_es": "En SageMaker Pipelines, pasar una propiedad de la salida de un paso como entrada de otro crea una dependencia de datos, y esas dependencias son las que dan forma al grafo acíclico dirigido del pipeline, de modo que el paso de evaluación solo se ejecuta cuando el de procesamiento ya ha producido sus datos. Los pasos no se fusionan: cada uno sigue siendo un paso independiente. Un paso Condition es una compuerta opcional que comprueba un resultado, como una métrica de error, y no hace falta para mover datos entre pasos. El orden de declaración en el SDK no decide el orden de ejecución; el grafo se deduce de las dependencias.",
+      "explanation_en": "In SageMaker Pipelines, passing a property of one step's output as the input of another creates a data dependency, and those dependencies are what shape the pipeline's directed acyclic graph, so the evaluation step runs only after the processing step has produced its data. The two steps are not merged: each remains its own step. A Condition step is an optional gate that checks a result, such as an error metric, and is not needed to move data between steps. The declaration order in the SDK does not decide execution order; the graph is derived from the dependencies.",
+      "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/pipelines-overview.html"
     },
     {
       "id": "q430125004",

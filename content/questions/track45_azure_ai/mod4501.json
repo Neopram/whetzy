@@ -648,24 +648,24 @@
       "id": "q4501028",
       "skill_id": "sk450402",
       "type": "multiple_choice",
-      "question_es": "¿Qué es Word2Vec?",
-      "question_en": "What is Word2Vec?",
+      "question_es": "Un formulario de opiniones recoge comentarios escritos en muchos idiomas. La empresa quiere etiquetar cada comentario con el idioma en que está escrito, sin entrenar ningún modelo. ¿Qué característica de Azure Language encaja?",
+      "question_en": "A feedback form collects written comments in many languages. The company wants to tag each comment with the language it is written in, without training any model. Which Azure Language feature fits?",
       "options_es": [
-        "BD en la mayoría de los casos",
-        "Algoritmo incrustaciones",
-        "Servidor web",
-        "Editor texto"
+        "Custom text classification, que entrena modelos con clases que defines",
+        "Detección de idioma, una función preconfigurada que no requiere entrenar",
+        "Question answering, que halla la respuesta más adecuada a cada entrada",
+        "Orchestration workflow, que conecta aplicaciones de CLU y de question answering"
       ],
       "options_en": [
-        "BD in most cases",
-        "Algoritmo incrustaciones",
-        "Servidor web",
-        "Editor texto"
+        "Custom text classification, which trains models on classes you define",
+        "Language detection, a prebuilt feature that needs no model training",
+        "Question answering, which finds the best answer to each user input",
+        "Orchestration workflow, which connects CLU and question answering apps"
       ],
       "correct_index": 1,
-      "explanation_es": "Word2Vec es un algoritmo que aprende incrustaciones de palabras a partir de grandes corpus de texto, usando arquitecturas como CBOW y skip-gram para predecir palabras a partir de su contexto. \"Servidor web\" es incorrecta porque Word2Vec no es infraestructura de red, sino un modelo de aprendizaje automático para representar palabras.",
-      "explanation_en": "Word2Vec is an algorithm that learns word embeddings from large text corpora using architectures like CBOW and skip-gram to predict words from their context. \"Web server\" is wrong because Word2Vec is not network infrastructure but a machine learning model for representing words.",
-      "source": "Microsoft Learn: https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/ai-900"
+      "explanation_es": "La detección de idioma es una función prediseñada que no requiere entrenar ningún modelo y detecta el idioma de un documento entre una amplia gama de idiomas y dialectos, así que puede etiquetar cada comentario con su idioma. Custom text classification crea modelos propios que clasifican documentos en clases que defines tú, lo que exige entrenamiento y no identifica el idioma de un texto. Question answering busca la respuesta más adecuada a una entrada del usuario; no indica el idioma de un texto. Orchestration workflow solo conecta aplicaciones de CLU y de question answering.",
+      "explanation_en": "Language detection is a prebuilt feature that requires no model training and detects the language of a document across a wide range of languages and dialects, so it can tag each comment with its language. Custom text classification builds custom models that sort documents into classes you define, which needs training and does not identify the language of a text. Question answering looks for the most suitable answer to a user input; it does not report the language of a text. Orchestration workflow only connects CLU and question answering applications.",
+      "source": "Microsoft Learn — Choose a natural language processing technology (https://learn.microsoft.com/en-us/azure/architecture/data-guide/technology-choices/natural-language-processing#prebuilt-features)"
     },
     {
       "id": "q4501029",

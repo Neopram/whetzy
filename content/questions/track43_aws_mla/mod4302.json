@@ -763,23 +763,23 @@
       "id": "q430122004",
       "skill_id": "sk430122",
       "type": "multiple_choice",
-      "question_es": "Un equipo ejecuta en Amazon Bedrock un trabajo de evaluación con modelo juez sobre un modelo de resumen y quiere detectar resúmenes que añaden afirmaciones no respaldadas por el texto fuente incluido en el prompt. ¿Qué métrica integrada apunta a esto?",
-      "question_en": "A team runs a judge-based model evaluation job in Amazon Bedrock on a summarization model and wants to catch summaries that add claims not backed by the source text supplied in the prompt. Which built-in metric targets this?",
+      "question_es": "Un equipo compara modelos fundacionales candidatos en Amazon Bedrock con un trabajo de evaluación que usa un LLM como juez. Su conjunto de prompts asocia cada prompt con una respuesta redactada por expertos del dominio. ¿Qué métricas integradas puntúa el juez teniendo en cuenta esa respuesta de los expertos?",
+      "question_en": "A team compares candidate foundation models in Amazon Bedrock with an evaluation job that uses an LLM as a judge. Its prompt dataset pairs every prompt with an answer written by domain experts. Which built-in metrics does the judge score while taking that expert answer into account?",
       "options_es": [
-        "Completitud, que comprueba si se respondió cada pregunta del prompt",
-        "Relevancia, que valora cuánto se ajusta la respuesta al prompt",
-        "Fidelidad, que detecta contenido de la respuesta ausente del contexto aportado",
-        "Coherencia lógica, que busca huecos y contradicciones dentro del texto de la respuesta"
+        "Harmfulness y Refusal",
+        "Helpfulness y Logical coherence",
+        "Relevance, Following instructions y Professional style and tone",
+        "Correctness y Completeness"
       ],
       "options_en": [
-        "Completeness, which checks whether every question in the prompt got an answer",
-        "Relevance, which rates how closely the answer fits the prompt",
-        "Faithfulness, which flags response content missing from the provided context",
-        "Logical coherence, which looks for gaps and contradictions within the response"
+        "Harmfulness and Refusal",
+        "Helpfulness and Logical coherence",
+        "Relevance, Following instructions and Professional style and tone",
+        "Correctness and Completeness"
       ],
-      "correct_index": 2,
-      "explanation_es": "Fidelidad (Faithfulness, Builtin.Faithfulness) detecta si la respuesta incluye información que no está en el contexto que recibió el modelo, que es justo el problema de un resumen que inventa afirmaciones sin respaldo. Las demás métricas miden otra propiedad: Completitud valora si se contesta cada pregunta del prompt, Relevancia valora cuánto encaja la respuesta con el prompt y Coherencia lógica revisa huecos, inconsistencias y contradicciones internas de la propia respuesta. Ninguna de ellas se centra en la presencia de información ajena al contexto aportado.",
-      "explanation_en": "Faithfulness (Builtin.Faithfulness) flags response content that is absent from the context the model was given, which is exactly the problem of a summary adding unsupported claims. The other metrics each measure a different property: Completeness rates whether every question in the prompt is answered, Relevance rates how well the answer fits the prompt, and Logical coherence reviews gaps, inconsistencies and contradictions inside the response itself. None of them focuses on the presence of information foreign to the provided context.",
+      "correct_index": 3,
+      "explanation_es": "Cuando el conjunto de prompts incluye una respuesta de referencia (ground truth), el modelo juez la tiene en cuenta en las métricas integradas Correctness y Completeness, así que esas dos permiten comparar a los candidatos con las respuestas de los expertos. Harmfulness y Refusal solo comprueban si la respuesta contiene contenido dañino o rechaza la petición, algo que no necesita referencia. Helpfulness y Logical coherence valoran lo útil y coherente que es la respuesta. Relevance, Following instructions y Professional style and tone revisan la pertinencia, el cumplimiento de las indicaciones y el registro; ninguna depende de una respuesta de referencia.",
+      "explanation_en": "When the prompt dataset includes a reference response (ground truth), the judge model factors it in for the Correctness and Completeness built-in metrics, so those two let you compare candidates against the experts' answers. Harmfulness and Refusal only check whether the response contains harmful content or declines the request, which needs no reference. Helpfulness and Logical coherence judge how useful and internally consistent the response is. Relevance, Following instructions and Professional style and tone check topical fit, adherence to the prompt's directions and register; none of them depends on a reference answer.",
       "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-evaluation-metrics.html"
     },
     {

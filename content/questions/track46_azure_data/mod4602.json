@@ -4,24 +4,24 @@
       "id": "q4601015",
       "skill_id": "sk460201",
       "type": "multiple_choice",
-      "question_es": "¿Qué es SQL?",
-      "question_en": "What is SQL?",
+      "question_es": "Los valores de una columna son únicos por naturaleza y el equipo quiere además garantizarlo. ¿Qué ventaja aporta un índice único frente a uno no único sobre la misma columna?",
+      "question_en": "The values in a column are unique by nature and the team also wants to enforce it. What advantage does a unique index offer over a nonunique index on the same column?",
       "options_es": [
-        "Protocolo red según la especificación",
-        "Lenguaje consultar BD",
-        "Servidor web",
-        "Lenguaje marcado"
+        "Permite repetir valores en la columna sin perder velocidad en las búsquedas",
+        "Solo mejora el rendimiento cuando la columna ya es la clave principal",
+        "Da al optimizador de consultas más datos para planes más eficientes",
+        "Impide crear otros índices no agrupados en la misma tabla"
       ],
       "options_en": [
-        "Protocolo red according to the specification",
-        "Lenguaje consultar BD",
-        "Servidor web",
-        "Lenguaje marcado"
+        "Lets the column repeat values without slowing down lookups",
+        "Improves performance only when the column is already the primary key",
+        "Gives the query optimizer extra data for more efficient plans",
+        "Prevents creating other nonclustered indexes on the same table"
       ],
-      "correct_index": 1,
-      "explanation_es": "SQL (Structured Query Language) es un lenguaje declarativo diseñado específicamente para consultar y manipular datos en bases de datos relacionales, por lo que 'lenguaje para consultar BD' es correcto. No es un protocolo de red ni un servidor web: esos son componentes de infraestructura, mientras que SQL es el lenguaje que se envía a un motor de base de datos para pedirle u operar sobre los datos.",
-      "explanation_en": "SQL (Structured Query Language) is a declarative language designed specifically to query and manipulate data in relational databases, so 'language to query a DB' is correct. It is not a network protocol or a web server: those are infrastructure components, while SQL is the language sent to a database engine to request or operate on data.",
-      "source": "Microsoft Learn: https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/dp-900"
+      "correct_index": 2,
+      "explanation_es": "Según la documentación de Microsoft, si los datos son únicos y se quiere imponer la unicidad, crear un índice único en lugar de uno no único proporciona información adicional al optimizador de consultas, lo que puede producir planes de ejecución más eficientes. Un índice único no admite valores repetidos, así que no sirve para repetirlos. Tampoco exige que la columna sea la clave principal: sirve en cualquier columna cuyos datos sean únicos. Y no impide otros índices: una tabla puede tener un índice agrupado único y varios no agrupados únicos.",
+      "explanation_en": "According to the Microsoft documentation, when the data is unique and uniqueness should be enforced, creating a unique index instead of a nonunique one gives the query optimizer additional information, which can produce more efficient execution plans. A unique index rejects duplicate values, so it cannot be used to repeat them. It does not require the column to be the primary key either: it applies to any column whose data is unique. And it does not block other indexes: a table can have a unique clustered index and several unique nonclustered indexes.",
+      "source": "Microsoft Learn — Index architecture and design guide (https://learn.microsoft.com/en-us/sql/relational-databases/sql-server-index-design-guide#unique-index-considerations)"
     },
     {
       "id": "q4601016",

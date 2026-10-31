@@ -211,47 +211,47 @@
       "id": "q4401034",
       "skill_id": "sk440203",
       "type": "multiple_choice",
-      "question_es": "¿Qué es Azure Cosmos DB?",
-      "question_en": "What is Cosmos DB?",
+      "question_es": "Una empresa va a crear recursos compartidos de archivos SSD en Azure Files y debe elegir la redundancia de su cuenta de almacenamiento. ¿Qué opciones de redundancia admiten esos recursos compartidos?",
+      "question_en": "A company is going to create SSD file shares in Azure Files and must choose the redundancy of its storage account. Which redundancy options do those file shares support?",
       "options_es": [
-        "BD relacional",
-        "Red",
-        "BD NoSQL distribuida",
-        "Almacenamiento en bloque"
+        "Solo GRS y GZRS, con una copia en otra región",
+        "Las cuatro: LRS, ZRS, GRS y GZRS",
+        "Solo LRS o ZRS, sin copia en una región secundaria",
+        "Solo GZRS, porque los recursos SSD exigen zonas de disponibilidad"
       ],
       "options_en": [
-        "BD relacional",
-        "Red",
-        "BD NoSQL distribuida",
-        "Almacenamiento en bloque"
+        "Only GRS and GZRS, with a copy in another region",
+        "All four: LRS, ZRS, GRS, and GZRS",
+        "Only LRS or ZRS, with no copy in a secondary region",
+        "Only GZRS, because SSD shares require availability zones"
       ],
       "correct_index": 2,
-      "explanation_es": "Azure Cosmos DB es una base de datos NoSQL distribuida globalmente, con baja latencia y varios modelos de consistencia y de datos (documentos, clave-valor, grafos). No es relacional ni un servicio de red, y tampoco es almacenamiento en bloque, que corresponde a los discos administrados.",
-      "explanation_en": "Azure Cosmos DB is a globally distributed NoSQL database offering low latency and multiple consistency and data models (document, key-value, graph). It is not relational and not a networking service, nor is it block storage, which corresponds to managed disks.",
-      "source": "Microsoft Learn: https://learn.microsoft.com/en-us/training/paths/azure-fundamentals/"
+      "explanation_es": "Azure Files solo admite redundancia geográfica (GRS o GZRS) en los recursos compartidos HDD, de modo que los recursos compartidos SSD deben usar LRS o ZRS y no se copian a una región secundaria. Por eso no sirve elegir solo GRS y GZRS, ni tampoco las cuatro opciones, pues dos de ellas implican replicación geográfica. Tampoco existe un requisito de usar solo GZRS: esa opción también es geográfica y los recursos SSD no la admiten.",
+      "explanation_en": "Azure Files only supports geo-redundancy (GRS or GZRS) for HDD file shares, so SSD file shares must use LRS or ZRS and are not copied to a secondary region. That rules out choosing only GRS and GZRS, and also all four options, because two of them involve geo-replication. There is no requirement to use only GZRS either: that option is also geo-redundant, and SSD shares do not support it.",
+      "source": "Microsoft Learn — Azure Files data redundancy (https://learn.microsoft.com/en-us/azure/storage/files/files-redundancy#redundancy-in-a-secondary-region)"
     },
     {
       "id": "q4401035",
       "skill_id": "sk440203",
       "type": "multiple_choice",
-      "question_es": "¿Qué es Azure Blob Storage?",
-      "question_en": "What is Blob Storage?",
+      "question_es": "Un equipo quiere trasladar los datos de su cuenta de almacenamiento GRS a otra región de Azure y planea hacerlo iniciando una conmutación por error administrada por el cliente. ¿Qué indica Microsoft sobre este plan?",
+      "question_en": "A team wants to move the data of its GRS storage account to another Azure region and plans to do it by initiating a customer-managed failover. What does Microsoft say about this plan?",
       "options_es": [
-        "BD relacional según la especificación",
-        "VMs",
-        "Almacenamiento masivo",
-        "Contenedores"
+        "Sí, es el método recomendado, porque la región secundaria pasa a ser la nueva principal",
+        "No, la conmutación es una solución temporal ante una caída, no una estrategia de migración",
+        "Sí, pero solo en cuentas GZRS, porque las cuentas GRS no se pueden migrar de esa forma",
+        "Sí, siempre que la copia de la región principal original se conserve como respaldo tras la conmutación"
       ],
       "options_en": [
-        "BD relacional according to the specification",
-        "VMs",
-        "Almacenamiento masivo",
-        "Contenedores"
+        "Yes, it is the recommended method, since the secondary region becomes the new primary",
+        "No, failover is a temporary fix for a service outage, not a data migration strategy",
+        "Yes, but only for GZRS accounts, since GRS accounts cannot be migrated that way",
+        "Yes, as long as the copy in the original primary region is kept as a backup afterwards"
       ],
-      "correct_index": 2,
-      "explanation_es": "Azure Blob Storage está diseñado para almacenamiento masivo de datos no estructurados, como imágenes, vídeos o copias de seguridad, accesible vía HTTP/HTTPS. No es una base de datos relacional ni un servicio de contenedores; esas funciones las cubren Azure SQL Database y ACI/AKS.",
-      "explanation_en": "Azure Blob Storage is designed for massive-scale storage of unstructured data such as images, video or backups, accessible over HTTP/HTTPS. It is not a relational database or a container service; those roles belong to Azure SQL Database and ACI/AKS.",
-      "source": "Microsoft Learn: https://learn.microsoft.com/en-us/training/paths/azure-fundamentals/"
+      "correct_index": 1,
+      "explanation_es": "La documentación de Microsoft señala que la conmutación de la cuenta de almacenamiento es una solución temporal ante una interrupción del servicio y no debe usarse como parte de la estrategia de migración de datos; para migrar existe una guía de migración específica. No es el método recomendado: que la secundaria pase a ser la principal es solo el efecto de la conmutación, no su finalidad. Tampoco depende de GZRS: la advertencia vale para cualquier cuenta con redundancia geográfica. Y la copia de la región principal original no se conserva como respaldo: tras la conmutación se elimina y la cuenta queda como LRS en la nueva región principal.",
+      "explanation_en": "Microsoft's documentation says that storage account failover is a temporary solution to a service outage and should not be used as part of a data migration strategy; a dedicated migration guide exists for moving accounts. It is not the recommended method: the secondary becoming the primary is only a side effect of failover, not its purpose. Nor does it depend on GZRS: the warning applies to any geo-redundant account. And the copy in the original primary region is not kept as a backup: after failover it is deleted and the account becomes LRS in the new primary region.",
+      "source": "Microsoft Learn — Initiate a storage account failover (https://learn.microsoft.com/en-us/azure/storage/common/storage-initiate-account-failover#important-implications-of-unplanned-failover)"
     },
     {
       "id": "q4401036",

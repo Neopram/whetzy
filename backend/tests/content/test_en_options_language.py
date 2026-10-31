@@ -19,7 +19,10 @@ from collections import Counter
 from app.services.content_loader import _content_root
 
 SPANISH = re.compile(
-    r"[áéíóúñ¿¡]|\b(de|del|con|los|las|para|una|sin|según|cuando|datos|solo|entre)\b",
+    r"[áéíóúñ¿¡]|\b(de|del|con|los|las|para|una|sin|según|cuando|datos|solo|entre)\b"
+    # 2026-10-31 (§7 n.º 6 de 39.44): opciones a medio traducir sin tildes ni palabras función, como
+    # «BD relacional», «Almacenamiento masivo» o «Algoritmo incrustaciones».
+    r"|\b(bd|almacenamiento|servidor|lenguaje|protocolo|algoritmo|incrustaciones|contenedores|consultar|portabilidad)\b",
     re.IGNORECASE,
 )
 
@@ -28,13 +31,9 @@ BASELINE = {
     "track03_python_advanced": 1,
     "track04_software_engineering": 2,
     "track13_cybersecurity": 1,
-    "track21_data_science": 194,
     "track29_qa_testing": 1,
     "track40_isc2_cc": 1,
     "track41_pcap": 2,
-    "track44_azure_fundamentals": 46,
-    "track45_azure_ai": 33,
-    "track46_azure_data": 49,
 }
 
 
