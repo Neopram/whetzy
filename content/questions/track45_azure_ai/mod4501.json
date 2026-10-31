@@ -326,24 +326,24 @@
       "id": "q450102_007",
       "skill_id": "sk450102",
       "type": "multiple_choice",
-      "question_es": "¿Cuál de las siguientes opciones describe mejor la función principal de IA responsable de Microsoft?",
-      "question_en": "Which of the following best describes the primary function of Microsoft Responsible AI?",
+      "question_es": "Un equipo redacta el plan de implementación de una solución de IA generativa y quiere seguir sus despliegues y vigilar su rendimiento durante todo el ciclo de vida. Según la guía de planificación del Cloud Adoption Framework, ¿qué debe implementar?",
+      "question_en": "A team is writing the implementation plan for a generative AI solution and wants to track its deployments and monitor its performance throughout the lifecycle. According to the Cloud Adoption Framework planning guidance, what should it implement?",
       "options_es": [
-        "Es un servicio de almacenamiento temporal que no persiste los datos entre sesiones",
-        "Funciona únicamente en entornos locales sin conexión a la nube",
-        "Se enfoca exclusivamente en la visualización de datos y métricas de rendimiento",
-        "Proporciona herramientas para la implementación de soluciones de inteligencia artificial de forma automatizada y escalable"
+        "Un marco de operaciones de IA, como GenAIOps o MLOps",
+        "Microsoft Entra ID en lugar de claves de API",
+        "Una evaluación única con el Modelo de Madurez de IA Responsable antes del lanzamiento",
+        "Un marco de gobernanza que define roles, responsabilidades y requisitos de cumplimiento"
       ],
       "options_en": [
-        "Is a temporary storage service that does not persist data between sessions",
-        "Works only in local environments without cloud connectivity",
-        "Focuses exclusively on data visualization and performance metrics",
-        "Provides tools for the implementation of artificial intelligence solutions in an automated and scalable way"
+        "An AI operations framework such as GenAIOps or MLOps",
+        "Microsoft Entra ID instead of API keys",
+        "A one-time Responsible AI Maturity Model assessment before launch",
+        "A governance framework that sets roles, responsibilities, and compliance requirements"
       ],
-      "correct_index": 3,
-      "explanation_es": "\"Proporciona herramientas para la implementación de soluciones de IA de forma automatizada y escalable\" es correcta porque describe con precisión el propósito de los principios y herramientas de IA responsable de Microsoft: guiar el desarrollo de IA a gran escala. \"Se enfoca exclusivamente en la visualización de datos\" es la opción más tentadora por sonar a una funcionalidad real de otras herramientas de Microsoft, pero no es lo que define a la IA responsable.",
-      "explanation_en": "\"Provides tools for implementing AI solutions in an automated and scalable way\" is correct because it accurately describes the purpose of Microsoft's Responsible AI principles and tooling: guiding AI development at scale. \"Focuses exclusively on data visualization and performance metrics\" is the most tempting option because it sounds like a real feature of other Microsoft tools, but it is not what defines Responsible AI.",
-      "source": "Microsoft Learn (https://learn.microsoft.com)"
+      "correct_index": 0,
+      "explanation_es": "La documentación de Microsoft recomienda aplicar buenas prácticas de seguridad y operaciones durante todo el ciclo de implementación, e implementar marcos de operaciones de IA como GenAIOps o MLOps para el seguimiento de despliegues y la monitorización del rendimiento. Microsoft Entra ID en lugar de claves de API controla quién accede a los recursos de IA, pero no sigue despliegues ni mide el rendimiento. El Modelo de Madurez de IA Responsable es una herramienta de planificación, y una evaluación única antes del lanzamiento no vigila el sistema mientras opera. Un marco de gobernanza fija roles, responsabilidades y requisitos de cumplimiento, pero no sustituye al seguimiento operativo de los despliegues.",
+      "explanation_en": "Microsoft's documentation recommends applying security and operations best practices throughout the implementation lifecycle, and implementing AI operations frameworks like GenAIOps or MLOps for deployment tracking and performance monitoring. Microsoft Entra ID instead of API keys controls who can access AI resources, but it does not track deployments or measure performance. The Responsible AI Maturity Model is a planning tool, and a one-time assessment before launch does not watch the system while it runs. A governance framework sets roles, responsibilities, and compliance requirements, but it does not replace operational tracking of deployments.",
+      "source": "Microsoft Learn — Plan for AI adoption (https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/ai/plan#implement-responsible-ai)"
     },
     {
       "id": "q450103_008",
@@ -487,24 +487,24 @@
       "id": "q450301_021",
       "skill_id": "sk450301",
       "type": "multiple_choice",
-      "question_es": "¿Cuál de las siguientes opciones describe mejor la función principal de Visión por computadora y Azure Computer Vision?",
-      "question_en": "Which of the following best describes the primary function of Computer Vision and Azure Computer Vision?",
+      "question_es": "Una fábrica tiene un conjunto de fotos de productos etiquetadas y necesita un modelo determinista y desplegable para detectar defectos de fabricación en un dominio acotado donde los enfoques generativos no encajan. ¿Qué opción encaja?",
+      "question_en": "A factory has a labeled dataset of product photos and needs a deterministic, deployable model to detect manufacturing defects in a narrow domain where generative approaches don't fit. Which option fits?",
       "options_es": [
-        "Funciona únicamente en entornos locales sin conexión a la nube",
-        "Se enfoca exclusivamente en la visualización de datos y métricas de rendimiento",
-        "Proporciona herramientas para la implementación de soluciones de inteligencia artificial de forma automatizada y escalable",
-        "Es un servicio de almacenamiento temporal que no persiste los datos entre sesiones"
+        "DALL-E en Azure OpenAI, que genera imágenes a partir de texto",
+        "Un modelo GPT con visión, que responde preguntas sobre imágenes en un chat",
+        "AutoML de Azure Machine Learning, que entrena modelos de imagen propios",
+        "OCR de Azure Vision, que extrae texto impreso y manuscrito de imágenes"
       ],
       "options_en": [
-        "Works only in local environments without cloud connectivity",
-        "Focuses exclusively on data visualization and performance metrics",
-        "Provides tools for the implementation of artificial intelligence solutions in an automated and scalable way",
-        "Is a temporary storage service that does not persist data between sessions"
+        "DALL-E in Azure OpenAI, which generates images from text prompts",
+        "A vision-enabled GPT model, which answers questions about images in chat",
+        "AutoML in Azure Machine Learning, which trains custom image models",
+        "Azure Vision OCR, which extracts printed and handwritten text from images"
       ],
       "correct_index": 2,
-      "explanation_es": "Azure Computer Vision es un servicio cognitivo en la nube que expone APIs para analizar imágenes (etiquetado, OCR, detección de objetos, etc.), permitiendo desplegar soluciones de IA de forma automatizada y escalable sin gestionar infraestructura propia. Al ser un servicio en la nube, no funciona 'solo en entornos locales sin conexión'; y su función central es el análisis visual, no la visualización de métricas de rendimiento.",
-      "explanation_en": "Azure Computer Vision is a cloud cognitive service that exposes APIs to analyze images (tagging, OCR, object detection, etc.), letting teams deploy AI solutions in an automated, scalable way without managing their own infrastructure. Being a cloud service, it does not 'work only in local environments without connectivity', and its core purpose is visual analysis, not performance-metric visualization.",
-      "source": "Microsoft Learn (https://learn.microsoft.com)"
+      "explanation_es": "AutoML de Azure Machine Learning entrena modelos personalizados de clasificación de imágenes y detección de objetos a partir de datos etiquetados, con técnicas clásicas de aprendizaje automático. Eso da un modelo determinista y desplegable, que es lo que Microsoft recomienda para dominios acotados como la detección de defectos de fabricación o las imágenes médicas donde los enfoques generativos no encajan. DALL-E genera imágenes nuevas a partir de texto y no detecta defectos en tus propias fotos. Un modelo GPT con visión es un enfoque generativo pensado para preguntas visuales y chat basado en imágenes, justo lo que este escenario descarta. El OCR de Azure Vision solo extrae texto impreso y manuscrito, así que no se puede entrenar para detectar defectos de producto.",
+      "explanation_en": "AutoML in Azure Machine Learning trains custom image classification and object detection models from labeled data, using classic machine learning techniques. That yields a deterministic, deployable model, which is what Microsoft recommends for narrow domains such as manufacturing defect detection or medical imaging where generative approaches don't fit. DALL-E generates new images from text and does not detect defects in your own photos. A vision-enabled GPT model is a generative approach aimed at visual question answering and image-grounded chat, which is exactly what this scenario rules out. Azure Vision OCR only extracts printed and handwritten text, so it cannot be trained to spot product defects.",
+      "source": "Microsoft Learn — ai-ml/idea/intelligent-apps-image-processing (https://learn.microsoft.com/en-us/azure/architecture/ai-ml/idea/intelligent-apps-image-processing#alternatives)"
     },
     {
       "id": "q450301_022",
@@ -993,24 +993,24 @@
       "id": "q450501_045",
       "skill_id": "sk450501",
       "type": "multiple_choice",
-      "question_es": "¿Cuál de las siguientes opciones describe mejor la función principal de IA generativa y Azure OpenAI Service?",
-      "question_en": "Which of the following best describes the primary function of Generative AI and Azure OpenAI Service?",
+      "question_es": "Un equipo monitoriza sus implementaciones de Foundry Models con diagnósticos y paneles integrados, pero ahora necesita registrar el uso por cliente y modelo para repartir costes. ¿Qué debe sopesar al decidir si añade un gateway?",
+      "question_en": "A team monitors its Foundry Models deployments with diagnostics and built-in dashboards, but now needs to track usage by client and model for chargeback. What should it weigh when deciding whether to add a gateway?",
       "options_es": [
-        "Se enfoca exclusivamente en la visualización de datos y métricas de rendimiento",
-        "Proporciona herramientas para la implementación de soluciones de inteligencia artificial de forma automatizada y escalable",
-        "Funciona únicamente en entornos locales sin conexión a la nube",
-        "Es un servicio de almacenamiento temporal que no persiste los datos entre sesiones"
+        "Nada, porque los paneles integrados ya registran el uso por cliente y modelo",
+        "Solo si sus clientes llaman a implementaciones de más de un recurso de Foundry",
+        "Nada, porque un gateway es obligatorio para cualquier monitorización de Foundry Models",
+        "Si la observabilidad adicional justifica la complejidad añadida de un gateway"
       ],
       "options_en": [
-        "Focuses exclusively on data visualization and performance metrics",
-        "Provides tools for the implementation of artificial intelligence solutions in an automated and scalable way",
-        "Works only in local environments without cloud connectivity",
-        "Is a temporary storage service that does not persist data between sessions"
+        "Nothing, because the built-in dashboards already track usage by client and model",
+        "Only whether clients call deployments in more than one Foundry resource",
+        "Nothing, because a gateway is required for any monitoring of Foundry Models",
+        "Whether the extra observability justifies the added complexity of a gateway"
       ],
-      "correct_index": 1,
-      "explanation_es": "La función principal de Azure OpenAI Service es proporcionar herramientas para implementar soluciones de inteligencia artificial de forma automatizada y escalable, aprovechando la infraestructura en la nube de Azure. No se limita a la visualización de datos, no es un servicio exclusivamente local sin conexión a la nube, y sí persiste los datos según la configuración del servicio, por lo que las demás opciones son incorrectas.",
-      "explanation_en": "The main function of Azure OpenAI Service is to provide tools for implementing AI solutions in an automated and scalable way, leveraging Azure's cloud infrastructure. It is not limited to data visualization, it is not an exclusively local service without cloud connectivity, and it does persist data according to the service configuration, which makes the other options incorrect.",
-      "source": "Microsoft Learn (https://learn.microsoft.com)"
+      "correct_index": 3,
+      "explanation_es": "Los diagnósticos y los paneles integrados no cubren algunas necesidades habituales de monitorización de cargas de IA generativa, como registrar el uso por cliente y modelo para cuotas y reparto de costes, guardar las entradas y salidas del modelo para auditoría o monitorizar casi en tiempo real. Un gateway puede aportar esa visibilidad, pero también añade complejidad, así que la documentación de Microsoft indica que la decisión depende de si la observabilidad adicional justifica la complejidad añadida. No es cierto que los paneles ya registren el uso por cliente y modelo, porque esa es justo la carencia del enfoque integrado. Un gateway tampoco es obligatorio para monitorizar: una topología en la que los clientes llaman directamente a las implementaciones y envían métricas y registros a Azure Monitor es válida sin él. Y el número de recursos de Foundry no es el criterio: el equilibrio está entre el valor de la observabilidad extra y la complejidad añadida.",
+      "explanation_en": "Diagnostics and built-in dashboards do not cover some common monitoring needs for generative AI workloads, such as tracking usage by client and model for quotas and chargeback, logging model inputs and outputs for auditing, or near real-time monitoring. A gateway can add that visibility, but it also adds complexity, so Microsoft's documentation says the decision depends on whether the extra observability justifies the added complexity. It is not true that the dashboards already track usage by client and model, because that is exactly the gap the built-in approach leaves. A gateway is not required for monitoring: a topology where clients call the deployments directly and send metrics and logs to Azure Monitor is valid without one. And the number of Foundry resources is not the criterion: the trade-off is the value of the extra observability against the added complexity.",
+      "source": "Microsoft Learn — Implement advanced monitoring for Foundry Models through a gateway (https://learn.microsoft.com/en-us/azure/architecture/ai-ml/guide/generative-ai-gateway-monitoring)"
     },
     {
       "id": "q450501_046",

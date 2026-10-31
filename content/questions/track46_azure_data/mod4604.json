@@ -326,24 +326,24 @@
       "id": "q460401_035",
       "skill_id": "sk460401",
       "type": "multiple_choice",
-      "question_es": "¿Cuál de las siguientes opciones describe mejor la función principal de Analítica de datos y Azure Synapse Analytics?",
-      "question_en": "Which of the following best describes the primary function of Data Analytics and Azure Synapse Analytics?",
+      "question_es": "Un científico de datos quiere razonar con rapidez sobre el contenido y la estructura de los archivos de un data lake usando el grupo de SQL sin servidor de Synapse. ¿Qué características se lo permiten?",
+      "question_en": "A data scientist wants to quickly reason about the contents and structure of files in a data lake by using the Synapse serverless SQL pool. Which features make this possible?",
       "options_es": [
-        "Es un servicio de almacenamiento temporal que no persiste los datos entre sesiones",
-        "Proporciona herramientas para el almacenamiento, procesamiento y análisis de datos de forma automatizada y escalable",
-        "Se enfoca exclusivamente en la visualización de datos y métricas de rendimiento",
-        "Funciona únicamente en entornos locales sin conexión a la nube"
+        "Claves de distribución hash y el Data Movement Service",
+        "Actividades de flujo de datos sin código en una canalización",
+        "OPENROWSET junto con la inferencia automática de esquemas",
+        "Carga con PolyBase mediante un blob de preparación"
       ],
       "options_en": [
-        "Is a temporary storage service that does not persist data between sessions",
-        "Provides tools for the storage, processing, and analysis of data in an automated and scalable way",
-        "Focuses exclusively on data visualization and performance metrics",
-        "Works only in local environments without cloud connectivity"
+        "Hash distribution keys and the Data Movement Service",
+        "Code-free data flow activities in a pipeline",
+        "OPENROWSET together with automatic schema inference",
+        "PolyBase loading through a staging blob"
       ],
-      "correct_index": 1,
-      "explanation_es": "La función principal de Azure Synapse Analytics es proporcionar herramientas para almacenar, procesar y analizar datos de forma automatizada y escalable, combinando motores SQL y Spark en un mismo entorno. 'Servicio de almacenamiento temporal que no persiste los datos' es incorrecto porque Synapse está diseñado justamente para persistir y consultar datos de forma duradera, no para descartarlos entre sesiones.",
-      "explanation_en": "The primary function of Azure Synapse Analytics is to provide tools for storing, processing and analyzing data in an automated, scalable way, combining SQL and Spark engines in one environment. 'Temporary storage service that does not persist data' is wrong because Synapse is designed precisely to persist and query data durably, not to discard it between sessions.",
-      "source": "Microsoft Learn (https://learn.microsoft.com)"
+      "correct_index": 2,
+      "explanation_es": "La documentación de Microsoft indica que los científicos de datos pueden razonar con rapidez sobre el contenido y la estructura de los datos del lago gracias a características como OPENROWSET y la inferencia automática de esquemas del grupo de SQL sin servidor. Las claves de distribución hash y el Data Movement Service pertenecen a la arquitectura de reparto de datos entre nodos, las actividades de flujo de datos sin código sirven para construir ETL en canalizaciones y PolyBase con un blob de preparación sirve para cargar datos en Synapse, no para explorar archivos del lago.",
+      "explanation_en": "Microsoft's documentation says data scientists can quickly reason about the contents and structure of the data in the lake thanks to features such as OPENROWSET and automatic schema inference in the serverless SQL pool. Hash distribution keys and the Data Movement Service belong to how data is spread and moved across nodes, code-free data flow activities are for building ETL in pipelines, and PolyBase with a staging blob is for loading data into Synapse, not for exploring files in the lake.",
+      "source": "Microsoft Learn — Serverless SQL pool in Azure Synapse Analytics (https://learn.microsoft.com/en-us/azure/synapse-analytics/sql/on-demand-workspace-overview#serverless-sql-pool-benefits)"
     },
     {
       "id": "q460402_036",
@@ -418,24 +418,24 @@
       "id": "q460403_039",
       "skill_id": "sk460403",
       "type": "multiple_choice",
-      "question_es": "¿Cuál de las siguientes opciones describe mejor la función principal de Power BI y visualización de datos?",
-      "question_en": "Which of the following best describes the primary function of Power BI and Data Visualization?",
+      "question_es": "Un equipo quiere una sola herramienta para explorar datos de muchos sistemas distintos sin tener que planificar los informes de antemano. Según la guía de arquitectura de Azure de Microsoft, ¿qué ofrece Power BI para ello?",
+      "question_en": "A team wants one tool to explore data from many different systems without having to plan the reports in advance. According to Microsoft's Azure architecture guidance, what does Power BI offer for this?",
       "options_es": [
-        "Proporciona herramientas para el almacenamiento, procesamiento y análisis de datos de forma automatizada y escalable",
-        "Se enfoca exclusivamente en la visualización de datos y métricas de rendimiento",
-        "Funciona únicamente en entornos locales sin conexión a la nube",
-        "Es un servicio de almacenamiento temporal que no persiste los datos entre sesiones"
+        "Conectarse solo a datos de servicios de Azure para informes fijos",
+        "Ejecutar únicamente informes programados sobre un solo almacén de datos",
+        "Sustituir los orígenes de datos copiando todo en un repositorio propio",
+        "Conectarse a cientos de orígenes y permitir análisis no planificado"
       ],
       "options_en": [
-        "Provides tools for the storage, processing, and analysis of data in an automated and scalable way",
-        "Focuses exclusively on data visualization and performance metrics",
-        "Works only in local environments without cloud connectivity",
-        "Is a temporary storage service that does not persist data between sessions"
+        "Connect only to data in Azure services, for fixed reports",
+        "Run only scheduled reports against a single data warehouse",
+        "Replace the data sources by copying everything into its own store",
+        "Connect to hundreds of data sources and allow unplanned analysis"
       ],
-      "correct_index": 0,
-      "explanation_es": "Power BI ofrece herramientas de preparación (Power Query), modelado y almacenamiento de datos (el motor de conjuntos de datos) además de análisis con DAX, por lo que puede describirse como una solución automatizada y escalable de almacenamiento, procesamiento y análisis, no solo de visualización. La opción que dice que se enfoca 'exclusivamente' en visualización es demasiado restrictiva, porque ignora sus capacidades de transformación y modelado de datos.",
-      "explanation_en": "Power BI provides data preparation tools (Power Query), a modeling and storage engine for datasets, plus DAX-based analysis, so it can fairly be described as an automated, scalable solution for storage, processing and analysis, not just visualization. The option claiming it focuses 'exclusively' on visualization is too restrictive, since it ignores its data transformation and modeling capabilities.",
-      "source": "Microsoft Learn (https://learn.microsoft.com)"
+      "correct_index": 3,
+      "explanation_es": "La documentación de Microsoft indica que Power BI puede conectarse a cientos de orígenes de datos y que se puede usar para el análisis no planificado, es decir, para explorar sin un informe diseñado de antemano. No se limita a datos de servicios de Azure ni a informes fijos. Tampoco se restringe a informes programados sobre un único almacén de datos. Y no sustituye los orígenes copiándolo todo a un repositorio propio: se conecta a ellos donde están.",
+      "explanation_en": "Microsoft's documentation says Power BI can connect to hundreds of data sources and can be used for unplanned analysis, meaning exploration without a report designed in advance. It is not limited to data in Azure services or to fixed reports. It is not restricted to scheduled reports over a single data warehouse either. And it does not replace the data sources by copying everything into its own store: it connects to them where they are.",
+      "source": "Microsoft Learn — Choose a data analytics and reporting technology in Azure (https://learn.microsoft.com/en-us/azure/architecture/data-guide/technology-choices/analysis-visualizations-reporting#power-bi)"
     },
     {
       "id": "q460403_040",
@@ -556,24 +556,24 @@
       "id": "q460401_036",
       "skill_id": "sk460401",
       "type": "multiple_choice",
-      "question_es": "Una empresa ejecuta consultas impredecibles y con picos sobre sus datos en Azure Synapse. ¿Qué enfoque de Synapse SQL recomienda la documentación para esa carga?",
-      "question_en": "A company runs unplanned, bursty queries against its data in Azure Synapse. Which Synapse SQL approach does the documentation recommend for that workload?",
+      "question_es": "Un equipo quiere que el punto de conexión del grupo de SQL sin servidor de su área de trabajo de Azure Synapse Analytics sea accesible desde la red virtual administrada del área de trabajo. ¿Qué debe usar?",
+      "question_en": "A team wants the serverless SQL pool endpoint of its Azure Synapse Analytics workspace to be reachable from inside the managed workspace virtual network. What should it use?",
       "options_es": [
-        "Usar el punto de conexión SQL sin servidor, siempre disponible",
-        "Reservar capacidad de procesamiento con un grupo de SQL dedicado",
-        "Puntuar los datos con aprendizaje automático mediante PREDICT",
-        "Cargar datos de la nube en tablas SQL con streaming integrado"
+        "Private Link, que sirve para llevar el punto de conexión a la red",
+        "PolyBase, que sirve para almacenar los datos en un contenedor de blobs antes de cargarlos",
+        "El servicio Data Movement Service, que sirve para mover datos entre nodos",
+        "ExpressRoute, que sirve para transferencias dedicadas"
       ],
       "options_en": [
-        "Use the always-available serverless SQL endpoint",
-        "Reserve processing power by creating a dedicated SQL pool",
-        "Score the data with machine learning through the PREDICT function",
-        "Land cloud data in SQL tables with built-in streaming"
+        "Private Link, used to bring the endpoint into the network",
+        "PolyBase, used to stage the data in a blob container before loading it",
+        "The Data Movement Service, used to move data between nodes",
+        "ExpressRoute, used for dedicated transfers"
       ],
       "correct_index": 0,
-      "explanation_es": "El fragmento indica que para cargas no planificadas o con picos se usa el punto de conexión SQL sin servidor, siempre disponible. Los grupos dedicados reservan capacidad de procesamiento para un rendimiento y un costo predecibles, así que no encajan aquí. PREDICT y el streaming integrado son otras capacidades de Synapse SQL, no el enfoque para cargas con picos.",
-      "explanation_en": "The fragment says that for unplanned or bursty workloads you use the always-available, serverless SQL endpoint. Dedicated SQL pools instead reserve processing power for predictable performance and cost, so they do not fit here. The PREDICT function and built-in streaming are other Synapse SQL capabilities, not the approach for bursty workloads.",
-      "source": "Microsoft Learn — What is Azure Synapse Analytics? (https://learn.microsoft.com/en-us/azure/synapse-analytics/overview-what-is) — CC BY 4.0"
+      "explanation_es": "La documentación de Microsoft indica que Private Link permite llevar el punto de conexión del grupo de SQL sin servidor a la red virtual administrada del área de trabajo. PolyBase es la vía eficiente para cargar datos en Azure Synapse mediante un blob de almacenamiento provisional, pero no tiene que ver con el acceso de red al punto de conexión. El Data Movement Service es un servicio interno que mueve datos entre los nodos de cómputo para ejecutar consultas en paralelo, no un mecanismo de conectividad de red. ExpressRoute sirve para transferir datos por una conexión privada, no para colocar el punto de conexión dentro de la red virtual administrada.",
+      "explanation_en": "Microsoft's documentation states that Private Link is used to bring the serverless SQL pool endpoint into the managed workspace virtual network. PolyBase is the efficient way to load data into Azure Synapse through a staging blob, but it has nothing to do with network access to the endpoint. The Data Movement Service is an internal service that moves data between compute nodes so queries run in parallel, not a network connectivity mechanism. ExpressRoute is used to transfer data over a private connection, not to place the endpoint inside the managed virtual network.",
+      "source": "Microsoft Learn — Serverless SQL pool in Azure Synapse Analytics (https://learn.microsoft.com/en-us/azure/synapse-analytics/sql/on-demand-workspace-overview)"
     },
     {
       "id": "q460401_037",

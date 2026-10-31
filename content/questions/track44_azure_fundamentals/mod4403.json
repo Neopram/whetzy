@@ -441,24 +441,24 @@
       "id": "q440302_019",
       "skill_id": "sk440302",
       "type": "multiple_choice",
-      "question_es": "¿Cuál de las siguientes opciones describe mejor la función principal de Gobernanza: Azure Policy y Blueprints?",
-      "question_en": "Which of the following best describes the primary function of Governance: Azure Policy and Blueprints?",
+      "question_es": "Una empresa quiere impedir que los usuarios desplieguen máquinas virtuales fuera de un conjunto aprobado de tamaños. ¿Qué definición integrada de Azure Policy encaja con este requisito?",
+      "question_en": "A company wants to stop users from deploying virtual machines outside an approved set of sizes. Which built-in Azure Policy definition fits this requirement?",
       "options_es": [
-        "Proporciona herramientas para la gestión de recursos y servicios en la nube de Azure de forma automatizada y escalable",
-        "Funciona únicamente en entornos locales sin conexión a la nube",
-        "Es un servicio de almacenamiento temporal que no persiste los datos entre sesiones",
-        "Se enfoca exclusivamente en la visualización de datos y métricas de rendimiento"
+        "Allowed Locations, que restringe las regiones de los recursos nuevos",
+        "Allowed Virtual Machine SKUs, que fija los tamaños de máquina virtual permitidos",
+        "Allowed Storage Account SKUs, que fija los SKU de las cuentas de almacenamiento nuevas",
+        "Add a tag to resources, que aplica una etiqueta obligatoria con su valor predeterminado"
       ],
       "options_en": [
-        "Provides tools for the management of cloud resources and services in Azure in an automated and scalable way",
-        "Works only in local environments without cloud connectivity",
-        "Is a temporary storage service that does not persist data between sessions",
-        "Focuses exclusively on data visualization and performance metrics"
+        "Allowed Locations, which restricts the regions for new resources",
+        "Allowed Virtual Machine SKUs, which sets the VM sizes allowed for deployment",
+        "Allowed Storage Account SKUs, which sets the SKUs for storage accounts being deployed",
+        "Add a tag to resources, which applies a required tag with its default value"
       ],
-      "correct_index": 0,
-      "explanation_es": "Azure Policy y Blueprints proporcionan herramientas para gestionar recursos y servicios en la nube de Azure de forma automatizada y escalable, aplicando reglas de cumplimiento (Policy) e implementando entornos estandarizados (Blueprints). No funcionan solo en local, no son almacenamiento temporal y no se limitan a visualizar métricas: su función es de gobernanza y aprovisionamiento consistente.",
-      "explanation_en": "Azure Policy and Blueprints provide tools to manage Azure cloud resources and services in an automated and scalable way, enforcing compliance rules (Policy) and deploying standardized environments (Blueprints). They do not work only locally, are not temporary storage, and are not limited to visualizing metrics: their function is governance and consistent provisioning.",
-      "source": "Microsoft Learn (https://learn.microsoft.com)"
+      "correct_index": 1,
+      "explanation_es": "Allowed Virtual Machine SKUs es la definición integrada que especifica el conjunto de SKU de máquina virtual que se pueden desplegar, con efecto Deny para cualquier otro tamaño. Allowed Locations restringe regiones, no tamaños de máquina virtual. Allowed Storage Account SKUs aplica la misma idea a las cuentas de almacenamiento, así que no controla las máquinas virtuales. Add a tag to resources usa el efecto Modify para añadir una etiqueta obligatoria y no tiene relación con los tamaños de las máquinas virtuales.",
+      "explanation_en": "Allowed Virtual Machine SKUs is the built-in definition that specifies the set of virtual machine SKUs that may be deployed, with a Deny effect for any other size. Allowed Locations restricts regions, not VM sizes. Allowed Storage Account SKUs applies the same idea to storage accounts, so it does not control virtual machines. Add a tag to resources uses the Modify effect to add a required tag and has nothing to do with VM sizes.",
+      "source": "Microsoft Learn — What is Azure Policy? (https://learn.microsoft.com/en-us/azure/governance/policy/overview#policy-definition)"
     },
     {
       "id": "q440302_020",
@@ -487,24 +487,24 @@
       "id": "q440303_021",
       "skill_id": "sk440303",
       "type": "multiple_choice",
-      "question_es": "¿Cuál de las siguientes opciones describe mejor la función principal de Azure Resource Manager y plantillas ARM?",
-      "question_en": "Which of the following best describes the primary function of Azure Resource Manager and ARM Templates?",
+      "question_es": "Un equipo considera que la sintaxis JSON de las plantillas ARM es difícil de usar y quiere un lenguaje con las mismas capacidades pero más sencillo. ¿Qué recomienda Microsoft?",
+      "question_en": "A team finds the JSON syntax of ARM templates hard to use and wants a language with the same capabilities but easier syntax. What does Microsoft recommend?",
       "options_es": [
-        "Funciona únicamente en entornos locales sin conexión a la nube",
-        "Se enfoca exclusivamente en la visualización de datos y métricas de rendimiento",
-        "Es un servicio de almacenamiento temporal que no persiste los datos entre sesiones",
-        "Proporciona herramientas para la gestión de recursos y servicios en la nube de Azure de forma automatizada y escalable"
+        "El portal de Azure, que despliega recursos mediante un asistente gráfico",
+        "Scripts de Azure PowerShell, que crean cada recurso con comandos imperativos",
+        "La API REST de Resource Manager, que recibe la plantilla en el cuerpo de la solicitud HTTP",
+        "Bicep, que ofrece las mismas capacidades que las plantillas ARM con sintaxis más sencilla"
       ],
       "options_en": [
-        "Works only in local environments without cloud connectivity",
-        "Focuses exclusively on data visualization and performance metrics",
-        "Is a temporary storage service that does not persist data between sessions",
-        "Provides tools for the management of cloud resources and services in Azure in an automated and scalable way"
+        "The Azure portal, which deploys resources through a graphical wizard",
+        "Azure PowerShell scripts, which create each resource with imperative commands",
+        "The Resource Manager REST API, which receives the template in the body of the request",
+        "Bicep, which offers the same capabilities as ARM templates with simpler syntax"
       ],
       "correct_index": 3,
-      "explanation_es": "Azure Resource Manager (ARM) y las plantillas ARM proporcionan la capa de gestión que permite aprovisionar, organizar y desplegar recursos y servicios de Azure de forma automatizada y escalable mediante definiciones declarativas en JSON. No funcionan solo en local, no son almacenamiento temporal y no se limitan a la visualización de datos: gestionan el ciclo de vida completo de los recursos.",
-      "explanation_en": "Azure Resource Manager (ARM) and ARM templates provide the management layer that provisions, organizes, and deploys Azure resources and services in an automated and scalable way through declarative JSON definitions. They do not work only locally, are not temporary storage, and are not limited to data visualization: they manage the full resource lifecycle.",
-      "source": "Microsoft Learn (https://learn.microsoft.com)"
+      "explanation_es": "La documentación de Microsoft recomienda Bicep porque ofrece las mismas capacidades que las plantillas ARM y su sintaxis es más fácil de usar. El portal de Azure es una interfaz para desplegar recursos, no un lenguaje de plantillas con sintaxis propia. Los scripts de PowerShell son imperativos: describen los pasos para crear cada recurso en lugar de declarar el resultado deseado. La API REST de Resource Manager es un mecanismo para enviar despliegues, no un lenguaje alternativo para escribir la infraestructura.",
+      "explanation_en": "Microsoft documentation recommends Bicep because it offers the same capabilities as ARM templates and its syntax is easier to use. The Azure portal is an interface for deploying resources, not a template language with its own syntax. PowerShell scripts are imperative: they describe the steps to create each resource instead of declaring the desired outcome. The Resource Manager REST API is a way to submit deployments, not an alternative language for writing infrastructure.",
+      "source": "Microsoft Learn — Use Azure Resource Manager templates to deploy resources to resource groups (https://learn.microsoft.com/en-us/azure/azure-resource-manager/templates/deploy-to-resource-group)"
     },
     {
       "id": "q440303_022",

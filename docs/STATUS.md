@@ -3698,6 +3698,16 @@ Rama `claude/youthful-allen-i8k7zb-auditoria-tracks`, desde `origin/master` (no 
   «borrar los registros») más 12 explicaciones de plantilla en MLA-C01: 56 más (MLA 36, AZ-900 5, AI-901 6,
   DP-900 9), reescritas en sitio con juez de gemelas sobre el lote entero y 16 + 4 reescritas en serie. La guarda
   cubre ya las dos familias y la explicación de plantilla (antes de reescribir marcaba exactamente las 56).
-- Coste total del lote 4 (183 preguntas): 31,8 M + 16,2 M = **48,0 M** de tokens de subagente, ≈ 262 k por
+- **§7 n.º 4 REFUTADA:** una **tercera familia** («Which of the following best describes the primary function
+  of <skill>?», correcta genérica «Provides tools for the … in an automated and scalable way» y tres distractores
+  repetidos en 10 preguntas: DP-900 5, AI-901 3, AZ-900 2; sin ellas DP-900 bajaba a 299) y 4 parejas de gemelas
+  antiguas (Model Monitor con imágenes, contenedor HTAP, escritura desde Spark, SQL sin servidor a ráfagas).
+  Reproducido aquí con un script propio antes de tocar nada. Reescritas en sitio las 10 y una de cada pareja,
+  en serie dentro de cada certificación (0 blocker, 6 major, corregidas; 4,2 M); la guarda cubre la 3.ª familia
+  (marcaba exactamente las 10; mutada en rojo y restaurada) y la de coletillas baja a 53/44/127 en 44/45/46.
+- Coste total del lote 4 (197 preguntas): 48,0 M + 4,2 M = **52,2 M** de tokens de subagente, ≈ 265 k por
   pregunta. MLA-C01 concentra casi todas las gemelas: su fuente (60 páginas de SageMaker) da pocos hechos distintos.
+- **Deuda vista y no arreglada aquí:** explicaciones que dicen «según el fragmento» / «the source states», algo
+  que el alumno no ve (un filtro léxico marca 119 preguntas, con falsos positivos de código; las más, en AI-901,
+  DP-900, AIF-C01 y CLF-C02). Es un lote aparte; las 14 de esta tanda ya no lo tienen (lo comprueba el integrador).
 

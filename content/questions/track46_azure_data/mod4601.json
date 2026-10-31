@@ -326,24 +326,24 @@
       "id": "q460101_001",
       "skill_id": "sk460101",
       "type": "multiple_choice",
-      "question_es": "¿Cuál de las siguientes opciones describe mejor la función principal de Conceptos de datos fundamentales?",
-      "question_en": "Which of the following best describes the primary function of Core Data Concepts?",
+      "question_es": "Un equipo de operaciones quiere análisis en tiempo real y paneles de informes sobre los resultados de un sistema de procesamiento de flujos. ¿Qué herramienta recomienda la guía de arquitectura de Azure de Microsoft para esto?",
+      "question_en": "An operations team wants real-time analytics and reporting dashboards built on the results of a stream-processing system. Which tool does Microsoft's Azure architecture guidance recommend for this?",
       "options_es": [
-        "Se enfoca exclusivamente en la visualización de datos y métricas de rendimiento",
-        "Es un servicio de almacenamiento temporal que no persiste los datos entre sesiones",
-        "Proporciona herramientas para el almacenamiento, procesamiento y análisis de datos de forma automatizada y escalable",
-        "Funciona únicamente en entornos locales sin conexión a la nube"
+        "Azure Cosmos DB, una base de datos NoSQL de baja latencia y distribución global",
+        "Power BI, que se integra con los servicios de Azure y muestra visualizaciones en vivo",
+        "Azure Data Lake Storage, un almacén escalable para datos no estructurados y semiestructurados",
+        "SQL Database, un servicio relacional administrado basado en el motor de SQL Server"
       ],
       "options_en": [
-        "Focuses exclusively on data visualization and performance metrics",
-        "Is a temporary storage service that does not persist data between sessions",
-        "Provides tools for the storage, processing, and analysis of data in an automated and scalable way",
-        "Works only in local environments without cloud connectivity"
+        "Azure Cosmos DB, a NoSQL database for low-latency, globally distributed storage",
+        "Power BI, which integrates with Azure services to show live visualizations",
+        "Azure Data Lake Storage, a scalable store for unstructured and semi-structured data",
+        "SQL Database, a managed relational service built on the SQL Server engine"
       ],
-      "correct_index": 2,
-      "explanation_es": "Los conceptos fundamentales de datos abarcan todo el ciclo de vida: almacenamiento, procesamiento y análisis de datos de forma automatizada y escalable, típicamente en servicios en la nube. La opción \"se enfoca exclusivamente en la visualización\" es incorrecta porque reduce el alcance del tema a una sola etapa (mostrar resultados), ignorando el almacenamiento y procesamiento que la preceden.",
-      "explanation_en": "Core data concepts cover the full lifecycle: the automated, scalable storage, processing, and analysis of data, typically in cloud services. The option \"focuses exclusively on data visualization\" is incorrect because it narrows the scope to a single stage (displaying results), ignoring the storage and processing that precede it.",
-      "source": "Microsoft Learn (https://learn.microsoft.com)"
+      "correct_index": 1,
+      "explanation_es": "La guía de procesamiento de flujos de Azure recomienda Power BI para el análisis en tiempo real o los paneles de informes, porque se integra bien con los servicios de Azure y ofrece visualizaciones en vivo de los flujos de datos. Azure Cosmos DB es un destino de almacenamiento para datos distribuidos globalmente y de baja latencia, no una herramienta de visualización. Azure Data Lake Storage es un destino para grandes volúmenes de datos no estructurados y semiestructurados, no una herramienta de paneles. SQL Database es un almacén relacional administrado que puede guardar los resultados, pero no crea las visualizaciones en vivo.",
+      "explanation_en": "The Azure stream-processing guidance recommends Power BI for real-time analytics or reporting dashboards, because it integrates well with Azure services and provides live visualizations of data streams. Azure Cosmos DB is a storage destination for low-latency, globally distributed data, not a visualization tool. Azure Data Lake Storage is a destination for large volumes of unstructured and semi-structured data, not a dashboard tool. SQL Database is a managed relational store that can hold the results, but it does not build the live visualizations.",
+      "source": "Microsoft Learn — Choose a stream processing technology in Azure (https://learn.microsoft.com/en-us/azure/architecture/data-guide/technology-choices/stream-processing#streaming-sinks)"
     },
     {
       "id": "q460101_002",

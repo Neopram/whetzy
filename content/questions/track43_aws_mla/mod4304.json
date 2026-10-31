@@ -1257,24 +1257,24 @@
       "id": "q430117_078",
       "skill_id": "sk430117",
       "type": "multiple_choice",
-      "question_es": "Un equipo despliega un clasificador de imágenes que recibe imágenes y devuelve una etiqueta, y quiere vigilarlo con Model Monitor. ¿Qué podrá obtener?",
-      "question_en": "A team deploys an image classifier that takes images and returns a label, and it wants to watch it with Model Monitor. What will it be able to get?",
+      "question_es": "Un equipo configura alertas en SageMaker Model Monitor para enterarse de las desviaciones en la calidad de un modelo en producción. Según AWS, ¿qué permite hacer esta detección temprana?",
+      "question_en": "A team sets up alerts in SageMaker Model Monitor so it hears about deviations in the quality of a production model. According to AWS, what does this early detection allow the team to do?",
       "options_es": [
-        "Solo métricas sobre la etiqueta de salida del modelo",
-        "Solo estadísticas sobre los píxeles de las imágenes de entrada",
-        "Métricas sobre las imágenes de entrada y también sobre las etiquetas de salida",
-        "Ninguna métrica, pues el servicio no admite modelos de visión"
+        "Confiar en que Model Monitor devuelva el endpoint a una versión anterior del modelo",
+        "Dejar que Model Monitor adopte los datos recientes como nueva línea base para que la alerta desaparezca",
+        "Reentrenar el modelo, auditar los sistemas previos o corregir los problemas de calidad que revela",
+        "Montar herramientas adicionales y revisar los modelos a mano, porque la alerta no orienta ninguna acción"
       ],
       "options_en": [
-        "Only metrics on the label the model outputs",
-        "Only statistics on the pixels of the input images",
-        "Metrics on both the input images and the output labels",
-        "No metrics, since the service rejects vision models"
+        "Rely on Model Monitor to roll the endpoint back to an earlier model version",
+        "Let Model Monitor adopt the latest data as the new baseline so the alert clears",
+        "Retrain the model, audit upstream systems, or fix the quality issues it reveals",
+        "Build extra tooling and review models manually, since alerts cannot guide any action"
       ],
-      "correct_index": 0,
-      "explanation_es": "Model Monitor calcula métricas y estadísticas solo sobre datos tabulares. Un modelo de clasificación de imágenes sí puede monitorearse, pero solo se calculan métricas de la salida (la etiqueta), no de la entrada (las imágenes). Por eso fallan las opciones que prometen estadísticas de imagen o rechazan por completo estos modelos.",
-      "explanation_en": "Model Monitor computes metrics and statistics only on tabular data. An image classification model can still be monitored, but metrics are calculated for the output (the label), not for the input (the images). That rules out the options promising image statistics or rejecting such models altogether.",
-      "source": "AWS — Data quality (https://docs.aws.amazon.com/sagemaker/latest/dg/model-monitor-data-quality.html)"
+      "correct_index": 2,
+      "explanation_es": "Model Monitor avisa al equipo cuando la calidad del modelo se desvía, y detectarlo pronto permite responder con acciones correctivas como reentrenar el modelo, auditar los sistemas previos que lo alimentan o corregir los problemas de calidad encontrados. Model Monitor solo detecta y alerta: no devuelve el endpoint a una versión anterior ni sustituye la línea base por datos recientes para que la alerta desaparezca. El objetivo de las alertas es justamente evitar la revisión manual de los modelos y la construcción de herramientas adicionales, así que afirmar que la alerta no orienta ninguna acción es incorrecto.",
+      "explanation_en": "Model Monitor notifies the team when model quality deviates, and catching that early lets the team respond with corrective actions such as retraining the model, auditing the upstream systems that feed it, or fixing the quality problems found. Model Monitor only detects and alerts: it does not roll the endpoint back to a previous version, and it does not replace the baseline with live data to make the alert disappear. The point of the alerts is precisely to avoid reviewing models by hand or building additional tooling, so saying the alert cannot guide any action is wrong.",
+      "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/model-monitor.html"
     },
     {
       "id": "q430118_079",

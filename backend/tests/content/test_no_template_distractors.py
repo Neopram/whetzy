@@ -42,6 +42,16 @@ TEMPLATE_DISTRACTORS = (
     "conexión a internet de al menos 10 gbps", "solo funciona con el sistema operativo windows",
     "no tiene ninguna limitación conocida", "eliminación de todos los registros de actividad",
     "uso exclusivo de contraseñas simples", "configuración manual de cada componente sin utilizar plantillas",
+    # Tercera familia, hallada por el §7 n.º 4 (2026-10-31): «…best describes the primary function of <skill>?»,
+    # con una correcta genérica («Provides tools for the … in an automated and scalable way») y tres de saco.
+    "works only in local environments without cloud connectivity",
+    "temporary storage service that does not persist data between sessions",
+    "focuses exclusively on data visualization and performance metrics",
+    "in an automated and scalable way",
+    "funciona únicamente en entornos locales sin conexión a la nube",
+    "almacenamiento temporal que no persiste los datos entre sesiones",
+    "se enfoca exclusivamente en la visualización de datos y métricas de rendimiento",
+    "de forma automatizada y escalable",
 )
 
 # La explicación de la misma plantilla: «<skill>: la respuesta correcta es la opción…».

@@ -418,24 +418,24 @@
       "id": "q460203_016",
       "skill_id": "sk460203",
       "type": "multiple_choice",
-      "question_es": "¿Cuál de las siguientes opciones describe mejor la función principal de Azure Database for MySQL y PostgreSQL?",
-      "question_en": "Which of the following best describes the primary function of Azure Database for MySQL and PostgreSQL?",
+      "question_es": "Un trabajo de Azure Stream Analytics genera datos de naturaleza relacional y la aplicación exige que el contenido esté alojado en una base de datos relacional. ¿Qué salida encaja con ese requisito?",
+      "question_en": "An Azure Stream Analytics job produces data that is relational in nature, and the application requires the content to be hosted in a relational database. Which output fits that requirement?",
       "options_es": [
-        "Funciona únicamente en entornos locales sin conexión a la nube",
-        "Es un servicio de almacenamiento temporal que no persiste los datos entre sesiones",
-        "Se enfoca exclusivamente en la visualización de datos y métricas de rendimiento",
-        "Proporciona herramientas para el almacenamiento, procesamiento y análisis de datos de forma automatizada y escalable"
+        "Azure Blob Storage, que guarda la salida como archivos no estructurados",
+        "Azure Event Hubs, que retransmite los eventos a otros consumidores",
+        "Azure Database for PostgreSQL, una base de datos relacional gestionada",
+        "Azure Cosmos DB, que almacena la salida como documentos JSON"
       ],
       "options_en": [
-        "Works only in local environments without cloud connectivity",
-        "Is a temporary storage service that does not persist data between sessions",
-        "Focuses exclusively on data visualization and performance metrics",
-        "Provides tools for the storage, processing, and analysis of data in an automated and scalable way"
+        "Azure Blob storage, which keeps the output as unstructured files",
+        "Azure Event Hubs, which relays the events on to other consumers",
+        "Azure Database for PostgreSQL, a managed relational database",
+        "Azure Cosmos DB, which stores the output as JSON documents"
       ],
-      "correct_index": 3,
-      "explanation_es": "La función principal de Azure Database for MySQL y PostgreSQL es ofrecer almacenamiento, procesamiento y análisis de datos de forma automatizada y escalable, como servicios PaaS totalmente administrados. Las demás opciones son incorrectas: no están limitados a entornos locales, sí persisten los datos entre sesiones (son bases de datos, no caché temporal) y no se limitan a la visualización de métricas.",
-      "explanation_en": "The primary function of Azure Database for MySQL and PostgreSQL is to provide automated, scalable data storage, processing, and analysis as fully managed PaaS services. The other options are wrong: they are not limited to local environments, they do persist data between sessions (they are databases, not temporary caches), and they are not limited to visualizing metrics.",
-      "source": "Microsoft Learn (https://learn.microsoft.com)"
+      "correct_index": 2,
+      "explanation_es": "La documentación de Microsoft indica que Azure Database for PostgreSQL se usa como salida de Stream Analytics para datos de naturaleza relacional o para aplicaciones que necesitan el contenido en una base de datos relacional. Blob Storage guarda archivos sin esquema relacional, Event Hubs es un servicio de mensajería de eventos que no aloja los datos en tablas y Azure Cosmos DB almacena documentos JSON en un modelo no relacional, por lo que ninguno cumple el requisito de una base de datos relacional.",
+      "explanation_en": "Microsoft's documentation says Azure Database for PostgreSQL is used as a Stream Analytics output for data that is relational in nature or for applications that need the content hosted in a relational database. Blob storage keeps files with no relational schema, Event Hubs is an event messaging service that does not host the data in tables, and Azure Cosmos DB stores JSON documents in a nonrelational model, so none of them meets the requirement of a relational database.",
+      "source": "Microsoft Learn — Azure Database for PostgreSQL output from Azure Stream Analytics (https://learn.microsoft.com/en-us/azure/stream-analytics/postgresql-database-output)"
     },
     {
       "id": "q460203_017",

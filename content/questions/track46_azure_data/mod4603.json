@@ -533,24 +533,24 @@
       "id": "q460304_033",
       "skill_id": "sk460304",
       "type": "multiple_choice",
-      "question_es": "¿Cuál de las siguientes opciones describe mejor la función principal de APIs de Azure Cosmos DB?",
-      "question_en": "Which of the following best describes the primary function of Azure Cosmos DB APIs?",
+      "question_es": "Un equipo consulta el almacén analítico de Azure Cosmos DB con un grupo de SQL sin servidor de Azure Synapse y quiere guardar el resultado con CREATE EXTERNAL TABLE AS SELECT (CETAS). ¿Dónde puede guardarlo?",
+      "question_en": "A team queries the Azure Cosmos DB analytical store with an Azure Synapse serverless SQL pool and wants to save the result with create external table as select (CETAS). Where can it store it?",
       "options_es": [
-        "Funciona únicamente en entornos locales sin conexión a la nube",
-        "Es un servicio de almacenamiento temporal que no persiste los datos entre sesiones",
-        "Proporciona herramientas para el almacenamiento, procesamiento y análisis de datos de forma automatizada y escalable",
-        "Se enfoca exclusivamente en la visualización de datos y métricas de rendimiento"
+        "Otro contenedor distinto dentro de la misma cuenta de Azure Cosmos DB",
+        "Un contenedor de otra cuenta de Azure Cosmos DB",
+        "El almacén transaccional del contenedor de origen",
+        "Una ubicación en Azure Blob Storage o Azure Data Lake Storage"
       ],
       "options_en": [
-        "Works only in local environments without cloud connectivity",
-        "Is a temporary storage service that does not persist data between sessions",
-        "Provides tools for the storage, processing, and analysis of data in an automated and scalable way",
-        "Focuses exclusively on data visualization and performance metrics"
+        "A different container in the same Azure Cosmos DB account",
+        "A container in another Azure Cosmos DB account",
+        "The transactional store of the source Azure Cosmos DB container",
+        "A location in Azure Blob Storage or Azure Data Lake Storage"
       ],
-      "correct_index": 2,
-      "explanation_es": "La función principal de las APIs de Azure Cosmos DB es proporcionar herramientas para el almacenamiento, procesamiento y análisis de datos de forma automatizada y escalable, adaptándose a distintos modelos de datos según la API elegida. La opción de que es 'un servicio de almacenamiento temporal que no persiste los datos entre sesiones' es incorrecta porque Cosmos DB es precisamente una base de datos persistente y duradera, no una caché volátil.",
-      "explanation_en": "The primary function of Azure Cosmos DB's APIs is to provide tools for storing, processing, and analyzing data in an automated and scalable way, adapting to different data models depending on the chosen API. The option that it is 'a temporary storage service that does not persist data between sessions' is wrong because Cosmos DB is precisely a persistent, durable database, not a volatile cache.",
-      "source": "Microsoft Learn (https://learn.microsoft.com)"
+      "correct_index": 3,
+      "explanation_es": "Con CETAS, un grupo de SQL sin servidor puede guardar el resultado de una consulta sobre Azure Cosmos DB en Azure Blob Storage o en Azure Data Lake Storage. Las demás opciones son destinos de Azure Cosmos DB, y la documentación de Microsoft indica que no se pueden guardar los resultados de una consulta de un grupo de SQL sin servidor en Azure Cosmos DB con CETAS: ni en otro contenedor de la misma cuenta, ni en otra cuenta, ni en el almacén transaccional del contenedor de origen.",
+      "explanation_en": "With CETAS, a serverless SQL pool can store the result of a query over Azure Cosmos DB in Azure Blob Storage or Azure Data Lake Storage. The other options are all Azure Cosmos DB destinations, and Microsoft documentation says serverless SQL pool query results cannot be stored in Azure Cosmos DB by using CETAS: not in another container of the same account, not in another account, and not in the transactional store of the source container.",
+      "source": "Microsoft Learn — Query Azure Cosmos DB data using a serverless SQL pool (https://learn.microsoft.com/en-us/azure/synapse-analytics/sql/query-cosmos-db-analytical-store)"
     },
     {
       "id": "q460301_024",
@@ -1660,47 +1660,47 @@
       "id": "q460304_037",
       "skill_id": "sk460304",
       "type": "multiple_choice",
-      "question_es": "En Azure Cosmos DB, ¿qué característica tiene un contenedor con Azure Synapse Link habilitado (contenedor HTAP)?",
-      "question_en": "In Azure Cosmos DB, what characterizes a container that has Azure Synapse Link enabled (an HTAP container)?",
+      "question_es": "Un equipo usa canalizaciones de Azure Data Factory para escribir grandes volúmenes de datos en Azure Cosmos DB. ¿Con qué se integran las canalizaciones para obtener el mejor rendimiento de escritura?",
+      "question_en": "A team uses Azure Data Factory pipelines to write large volumes of data to Azure Cosmos DB. What do the pipelines integrate with to get the best write performance?",
       "options_es": [
-        "Tiene solo almacén transaccional",
-        "Tiene un almacén analítico que sustituye al transaccional",
-        "Tiene almacén transaccional y almacén analítico",
-        "Tiene dos almacenes transaccionales replicados entre regiones"
+        "La biblioteca bulk executor de Azure Cosmos DB",
+        "El procesador del feed de cambios de Azure Cosmos DB",
+        "La caché integrada de Azure Cosmos DB para lecturas repetidas",
+        "La vida útil (TTL) de Azure Cosmos DB"
       ],
       "options_en": [
-        "It has a transactional store only",
-        "It has an analytical store that replaces the transactional one",
-        "It has a transactional store and an analytical store",
-        "It has two transactional stores replicated across regions"
+        "The Azure Cosmos DB bulk executor library",
+        "The Azure Cosmos DB change feed processor library",
+        "The Azure Cosmos DB integrated cache for repeated reads",
+        "The Azure Cosmos DB time to live setting"
       ],
-      "correct_index": 2,
-      "explanation_es": "Según la fuente, un contenedor HTAP es el que tiene Synapse Link habilitado y cuenta con almacén transaccional y almacén analítico. El contenedor sin Synapse Link (OLTP) es el que tiene solo almacén transaccional, lo que descarta la primera opción. La fuente no menciona un almacén analítico que sustituya al transaccional ni dos almacenes transaccionales replicados.",
-      "explanation_en": "According to the source, an HTAP container is one with Synapse Link enabled and it has both a transactional store and an analytical store. The container without Synapse Link (OLTP) is the one with only a transactional store, which rules out the first option. The source mentions no analytical store that replaces the transactional one and no container with two replicated transactional stores.",
-      "source": "Microsoft Learn — Azure Synapse Link for Azure Cosmos DB supported features (https://learn.microsoft.com/en-us/azure/synapse-analytics/synapse-link/concept-synapse-link-cosmos-db-support) — CC BY 4.0"
+      "correct_index": 0,
+      "explanation_es": "La documentación de Microsoft indica que las canalizaciones de Data Factory y Synapse se integran con la biblioteca bulk executor de Azure Cosmos DB para lograr el mejor rendimiento al escribir en Azure Cosmos DB. El procesador del feed de cambios sirve para leer el flujo de cambios de un contenedor, no para acelerar las escrituras. La caché integrada atiende lecturas repetidas, así que no mejora la velocidad de escritura de las canalizaciones. La vida útil solo hace caducar elementos pasado un tiempo y no influye en el rendimiento de escritura.",
+      "explanation_en": "The Microsoft documentation says Data Factory and Synapse pipelines integrate with the Azure Cosmos DB bulk executor library to get the best performance when writing to Azure Cosmos DB. The change feed processor library is used to read the stream of changes made to a container, not to speed up writes. The integrated cache serves repeated reads, so it does not improve how fast pipelines write. Time to live only expires items after a set period and has no effect on write throughput.",
+      "source": "Microsoft Learn — Copy and transform data in Azure Cosmos DB for NoSQL by using Azure Data Factory (https://learn.microsoft.com/en-us/azure/data-factory/connector-azure-cosmos-db#supported-capabilities)"
     },
     {
       "id": "q460304_038",
       "skill_id": "sk460304",
       "type": "multiple_choice",
-      "question_es": "Un equipo escribe datos desde un grupo de Apache Spark de Synapse en un contenedor de Azure Cosmos DB. ¿Qué ocurre con esa escritura en Azure Cosmos DB?",
-      "question_en": "A team writes data from a Synapse Apache Spark pool into an Azure Cosmos DB container. What happens with that write in Azure Cosmos DB?",
+      "question_es": "Un equipo tiene una cuenta de Azure Cosmos DB creada con la API para MongoDB y quiere que una actividad Copy de Azure Data Factory lea sus datos. ¿Qué conector debe usar?",
+      "question_en": "A team has an Azure Cosmos DB account created with the API for MongoDB and wants an Azure Data Factory Copy activity to read its data. Which connector should it use?",
       "options_es": [
-        "Se escribe en el almacén analítico sin afectar a las cargas transaccionales",
-        "Se rechaza, porque los grupos de Spark solo pueden leer datos de Cosmos DB",
-        "Se pone en cola hasta que el contenedor pase a ser un contenedor HTAP",
-        "Se escribe en el almacén transaccional y afecta a su rendimiento"
+        "El conector de Azure Cosmos DB for NoSQL, que acepta cualquier tipo de API",
+        "El conector específico de Azure Cosmos DB for MongoDB para esa API",
+        "Un conector REST genérico, porque ninguno de Cosmos DB la cubre",
+        "El conector del almacén analítico, que lee los datos de cualquier API"
       ],
       "options_en": [
-        "It is written to the analytical store, with no effect on transactional workloads",
-        "It is rejected, because Spark pools can only read Cosmos DB data",
-        "It waits in a queue until the container becomes an HTAP container",
-        "It is written to the transactional store and affects its performance"
+        "The Azure Cosmos DB for NoSQL connector, which accepts every API type",
+        "The dedicated Azure Cosmos DB for MongoDB connector for that API",
+        "A generic REST connector, since no Cosmos DB connector covers it",
+        "The analytical store connector, which reads data from every API"
       ],
-      "correct_index": 3,
-      "explanation_es": "La fuente indica que la escritura desde Spark pasa por el almacén transaccional de Azure Cosmos DB y repercute en su rendimiento transaccional. No va al almacén analítico, y la tabla de funciones admitidas indica que el grupo de Spark sí puede escribir. Tampoco se menciona ninguna espera en cola: la fuente señala que, incluso sin Synapse Link, se puede leer y escribir en el almacén transaccional.",
-      "explanation_en": "The source states that a write from Spark goes through the transactional store of Azure Cosmos DB and impacts its transactional performance. It does not go to the analytical store, and the supported-features table shows that the Spark pool can write. The source also mentions no waiting in a queue: it notes that, even without Synapse Link, you can read and write to the transactional store.",
-      "source": "Microsoft Learn — Azure Synapse Link for Azure Cosmos DB supported features (https://learn.microsoft.com/en-us/azure/synapse-analytics/synapse-link/concept-synapse-link-cosmos-db-support) — CC BY 4.0"
+      "correct_index": 1,
+      "explanation_es": "La documentación de Microsoft indica que el conector de Azure Cosmos DB for NoSQL solo admite esa API y que, para Azure Cosmos DB for MongoDB, hay que usar el conector propio de esa API, que permite copiar datos desde y hacia ella. Por eso el conector de NoSQL no sirve para otros tipos de API, no hace falta recurrir a un conector REST genérico porque sí existe un conector específico, y el conector del almacén analítico está pensado para transformar datos en ese almacén, no para leer los de cualquier API.",
+      "explanation_en": "Microsoft's documentation states that the Azure Cosmos DB for NoSQL connector supports only that API and that, for Azure Cosmos DB for MongoDB, you use the connector built for that API, which copies data to and from it. So the NoSQL connector does not work for other API types, there is no need for a generic REST connector because a dedicated connector exists, and the analytical store connector is meant for transforming data in that store, not for reading data from every API.",
+      "source": "Microsoft Learn — Copy and transform data in Azure Cosmos DB for NoSQL by using Azure Data Factory (https://learn.microsoft.com/en-us/azure/data-factory/connector-azure-cosmos-db)"
     }
   ]
 }
