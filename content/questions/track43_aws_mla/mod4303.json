@@ -96,47 +96,47 @@
       "id": "q430111_035",
       "skill_id": "sk430111",
       "type": "multiple_choice",
-      "question_es": "Un equipo ya desplegó un modelo en un endpoint de SageMaker AI y quiere revisar su estado, consultar métricas y registros de rendimiento y actualizar el modelo desplegado. ¿Dónde puede hacerlo de forma interactiva?",
-      "question_en": "A team has already deployed a model to a SageMaker AI endpoint and wants to check its status, review performance metrics and logs, and update the deployed model. Where can it do this interactively?",
+      "question_es": "Un equipo ya tiene un contenedor funcionando en su endpoint en tiempo real de SageMaker AI y quiere reutilizarlo sin cambios detrás de un endpoint sin servidor. ¿Qué debe tener presente según la documentación?",
+      "question_en": "A team already has a container running on its SageMaker AI real-time endpoint and wants to reuse it unchanged behind a serverless endpoint. What should it keep in mind according to the documentation?",
       "options_es": [
-        "Únicamente con la CLI de AWS, porque ninguna interfaz gráfica muestra el estado de un endpoint",
-        "Eliminando el endpoint y creándolo de nuevo, porque un modelo desplegado nunca admite actualizaciones",
-        "Solo en SageMaker Canvas, que es la única herramienta de gestión de endpoints",
-        "En SageMaker Studio o en la consola de SageMaker AI, donde se ven su estado, métricas y registros"
+        "Puede usarlo con las mismas funciones que en tiempo real, pues ambos endpoints aceptan lo mismo del contenedor",
+        "Debe reconstruir la imagen desde cero sobre una base propia de la inferencia sin servidor",
+        "Puede usarlo, pero antes debe reducirla por debajo de 1 GB, el máximo de imagen permitido",
+        "Puede usarlo, pero algunas funciones del contenedor no están disponibles en la inferencia sin servidor"
       ],
       "options_en": [
-        "Only with the AWS CLI, because no graphical interface shows the status of an endpoint",
-        "By deleting the endpoint and creating it again, because a deployed model never accepts any updates",
-        "Only in SageMaker Canvas, which is the sole tool for managing endpoints",
-        "In SageMaker Studio or the SageMaker AI console, where its status, metrics and logs are shown"
+        "It keeps the same features it had in real time, since both endpoint types accept the same container capabilities",
+        "It must rebuild the image from scratch on a base made for serverless inference",
+        "It can reuse it, but first it must shrink it below 1 GB, the maximum image size allowed",
+        "It can reuse it, but some container features are not available with serverless inference"
       ],
       "correct_index": 3,
-      "explanation_es": "Correcta: una vez desplegado el modelo, el endpoint se gestiona de forma interactiva desde SageMaker Studio o desde la consola de SageMaker AI, donde se consultan su estado y detalles, las métricas y los registros de rendimiento y se actualizan los modelos desplegados. La CLI no es la única vía y sí existen interfaces gráficas, un modelo desplegado sí se puede actualizar sin borrar el endpoint, y Canvas es una herramienta de creación de modelos sin código, no la única para gestionar endpoints.",
-      "explanation_en": "Correct: once the model is deployed, the endpoint is managed interactively from SageMaker Studio or the SageMaker AI console, where you see its status and details, check performance metrics and logs, and update the deployed models. The CLI is not the only route and graphical interfaces do exist, a deployed model can be updated without deleting the endpoint, and Canvas is a no-code model-building tool, not the sole way to manage endpoints.",
-      "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/realtime-endpoints-manage.html"
+      "explanation_es": "Correcta: la documentación permite reaprovechar el contenedor de un endpoint en tiempo real en uno sin servidor, pero advierte de que ciertas capacidades quedan excluidas en la inferencia sin servidor, por lo que conviene revisar la lista de funciones no admitidas antes de migrar. No es cierto que ambos endpoints soporten lo mismo, ni hace falta rehacer la imagen desde cero con una base especial, ni el límite de imagen es 1 GB: el máximo es de 10 GB.",
+      "explanation_en": "Correct: the documentation allows a real-time endpoint's container to be carried over to a serverless one, but it warns that certain capabilities are excluded from serverless inference, so the list of unsupported features should be reviewed before migrating. It is not true that both endpoint types support the same things, nor is a rebuild from scratch on a special base needed, nor is the image limit 1 GB: the maximum is 10 GB.",
+      "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/serverless-endpoints.html"
     },
     {
       "id": "q430111_036",
       "skill_id": "sk430111",
       "type": "multiple_choice",
-      "question_es": "Un equipo compara un endpoint de inferencia en tiempo real, siempre activo, con un trabajo mensual de batch transform en SageMaker AI. ¿Cómo se factura la instancia en cada caso?",
-      "question_en": "A team compares an always-on real-time inference endpoint with a monthly SageMaker AI batch transform job. How is the instance billed in each case?",
+      "question_es": "Un equipo adapta su propio contenedor de inferencia de PyTorch para SageMaker AI y ve tanto un kit general de inferencia como una biblioteca de servicio específica de PyTorch. ¿Qué relación describe la documentación entre ambos?",
+      "question_en": "A team adapts its own PyTorch inference container for SageMaker AI and sees both a general inference toolkit and a PyTorch-specific serving library. What relationship does the documentation describe between them?",
       "options_es": [
-        "El endpoint cobra mientras su instancia siga activa; el lote, solo mientras dura el trabajo",
-        "Ambos cobran la instancia durante todo el mes, aunque el trabajo por lotes termine en pocas horas",
-        "El trabajo por lotes cobra todo el mes y el endpoint solo mientras recibe solicitudes",
-        "Ambos cobran únicamente por cada predicción, sin contar el tiempo de la instancia"
+        "El kit general ya incluye todo lo que ofrecen las bibliotecas específicas de cada framework",
+        "La biblioteca del framework sustituye al kit general, pensado solo para frameworks personalizados",
+        "Hay que instalar ambos a la vez, pues el kit general no contiene código de servicio alguno",
+        "Las bibliotecas por framework sirven solo para entrenar y el kit general solo para alojar"
       ],
       "options_en": [
-        "The endpoint is billed while its instance is up; the batch job only while it is running",
-        "Both bill the instance all month long, even if the batch job finishes within just a few hours",
-        "The batch job bills all month long, and the endpoint only while it receives requests",
-        "Both bill only per individual prediction, regardless of how long the instance runs"
+        "The general toolkit already includes everything that the framework-specific libraries offer",
+        "The framework library replaces the general toolkit, which is meant only for custom frameworks",
+        "Both must be installed together, since the general toolkit contains no serving code at all",
+        "The per-framework libraries serve only for training, and the general toolkit only for hosting"
       ],
       "correct_index": 0,
-      "explanation_es": "Correcta: el endpoint en tiempo real es persistente y su instancia se paga mientras siga activa, mientras que en la inferencia por lotes se paga la instancia solo durante la duración del trabajo, sin coste entre ejecuciones. No es cierto que ambos cobren todo el mes, ni que el lote cobre todo el mes y el endpoint solo con solicitudes (eso se parece a la inferencia sin servidor), ni que ambos facturen únicamente por predicción ignorando el tiempo de la instancia.",
-      "explanation_en": "Correct: the real-time endpoint is persistent and its instance is paid for as long as it stays up, whereas with batch inference the instance is paid for only during the job, with no cost between runs. It is not true that both bill all month, nor that the batch job bills all month while the endpoint bills only with requests (that resembles serverless inference), nor that both bill solely per prediction while ignoring instance time.",
-      "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/inference-cost-optimization.html"
+      "explanation_es": "Correcta: la documentación indica que la funcionalidad de las bibliotecas individuales por framework ya está incluida en los kits generales de entrenamiento e inferencia de SageMaker AI, así que no hace falta añadir la específica para obtenerla. Falso que la biblioteca del framework sustituya al kit general o que este se limite a frameworks personalizados; falso que deban instalarse ambos porque el kit general carezca de código de servicio; y falso que las bibliotecas por framework sean solo de entrenamiento, pues también cubren el servicio de modelos.",
+      "explanation_en": "Correct: the documentation states that the functionality of the individual per-framework libraries is already part of the general SageMaker AI training and inference toolkits, so adding the specific one is not needed to obtain it. It is false that the framework library replaces the general toolkit or that the latter is limited to custom frameworks; false that both must be installed because the general toolkit lacks serving code; and false that the per-framework libraries are for training only, since they also cover model serving.",
+      "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/docker-containers-adapt-your-own.html"
     },
     {
       "id": "q430112_037",
@@ -280,47 +280,47 @@
       "id": "q430113_043",
       "skill_id": "sk430113",
       "type": "multiple_choice",
-      "question_es": "Un equipo cubre su uso de inferencia en SageMaker AI con un Savings Plan. Ahora quiere trasladar la carga de una instancia ml.c5.xlarge en US East (Ohio) a una instancia ml.Inf1 en US West (Oregon). ¿Qué ocurre con el precio del plan?",
-      "question_en": "A team covers its SageMaker AI inference usage with a Savings Plan. It now wants to move the workload from an ml.c5.xlarge instance in US East (Ohio) to an ml.Inf1 instance in US West (Oregon). What happens to the plan's pricing?",
+      "question_es": "Un equipo compró un paquete de modelo en AWS Marketplace y quiere servirlo desde un endpoint sin servidor de SageMaker AI para no administrar instancias. ¿Qué indica la documentación?",
+      "question_en": "A team bought a model package from AWS Marketplace and wants to serve it from a SageMaker AI serverless endpoint to avoid managing instances. What does the documentation indicate?",
       "options_es": [
-        "El plan deja de aplicarse, porque depende de la familia de instancia original",
-        "El plan solo se aplica si el equipo firma un compromiso totalmente nuevo para la instancia Inferentia",
-        "El plan sigue aplicándose únicamente dentro de la misma región, aunque la familia de instancia cambie",
-        "El precio del plan se mantiene, pues la elegibilidad no depende de familia, tamaño ni región"
+        "Funciona igual que en tiempo real, porque ambos tipos admiten los mismos paquetes de modelo",
+        "Funciona solo si el paquete se copia antes a un registro privado de Docker",
+        "Funciona únicamente tras activar la concurrencia aprovisionada en el endpoint",
+        "No se admite: los paquetes de AWS Marketplace no pueden usarse en endpoints sin servidor"
       ],
       "options_en": [
-        "The plan stops applying, as it is tied to the original instance family",
-        "The plan applies only if the team signs a brand-new commitment for the Inferentia instance",
-        "The plan keeps applying only within the same Region, although the instance family may change",
-        "The plan price still applies, because eligibility ignores family, size and Region"
+        "It works the same as in real-time, since both endpoint types accept the same model packages",
+        "It works only if the package is first copied to a private Docker registry",
+        "It works only after Provisioned Concurrency is turned on for the endpoint",
+        "It is not supported: AWS Marketplace model packages cannot run on serverless endpoints"
       ],
       "correct_index": 3,
-      "explanation_es": "Un Savings Plan de SageMaker AI es un compromiso de uso horario constante y cubre el uso elegible de instancias de ML sea cual sea la familia, el tamaño o la región, así que pasar de una instancia de CPU en Ohio a una Inferentia en Oregón mantiene el precio del plan. No deja de aplicarse por el cambio de familia, no exige un compromiso nuevo para la instancia nueva y no se limita a una sola región.",
-      "explanation_en": "A SageMaker AI Savings Plan is a commitment to a steady amount of hourly usage, and it covers eligible ML instance usage whatever the instance family, size or Region, so moving from a CPU instance in Ohio to an Inferentia instance in Oregon keeps the plan price. It does not stop applying because of the family change, it does not need a new commitment for the new instance, and it is not restricted to a single Region.",
-      "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/inference-cost-optimization.html"
+      "explanation_es": "Varias funciones de la inferencia en tiempo real quedan fuera de la inferencia sin servidor, y entre ellas están los paquetes de modelo de AWS Marketplace; para usar uno, el equipo necesita un endpoint basado en instancias. No funciona igual que en tiempo real, porque los dos tipos no admiten los mismos paquetes. Copiar el paquete a un registro privado de Docker no ayuda, ya que esos registros tampoco se admiten en endpoints sin servidor. Y la concurrencia aprovisionada sirve para reducir arranques en frío, no habilita funciones excluidas.",
+      "explanation_en": "Several features of real-time inference are left out of serverless inference, and AWS Marketplace model packages are among them; to use one, the team needs an instance-based endpoint. It does not work like real-time, because the two endpoint types do not accept the same packages. Copying the package to a private Docker registry does not help, since those registries are not supported on serverless endpoints either. And Provisioned Concurrency is meant to cut cold starts, it does not enable excluded features.",
+      "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/serverless-endpoints.html"
     },
     {
       "id": "q430113_044",
       "skill_id": "sk430113",
       "type": "multiple_choice",
-      "question_es": "El endpoint de SageMaker AI de un equipo recibe un tráfico que sube y baja a lo largo del día, y su conjunto fijo de instancias queda casi ocioso por la noche. ¿Qué capacidad hace que el cómputo siga la demanda para pagar solo lo que se usa en cada momento?",
-      "question_en": "A team's SageMaker AI endpoint receives traffic that rises and falls through the day, and its fixed set of instances stays mostly idle at night. Which capability lets compute follow demand so the team pays only for what is in use at each moment?",
+      "question_es": "Un equipo analiza archivos de audio y vídeo de hasta 1 GB cada uno, que llegan de uno en uno a lo largo del día. Nadie espera el resultado de inmediato y el coste es una prioridad. ¿Qué opción de inferencia de SageMaker AI encaja mejor según la guía de buenas prácticas de costes?",
+      "question_en": "A team analyzes audio and video files of up to 1 GB each, which arrive one at a time throughout the day. Nobody is waiting for the result right away and cost is a priority. Which SageMaker AI inference option fits best according to the cost best-practices guidance?",
       "options_es": [
-        "El escalado automático del endpoint, que ajusta el cómputo al tráfico entrante",
-        "SageMaker Neo, que añade y quita instancias cuando cambia el tráfico",
-        "Inference Recommender, que redimensiona la flota de instancias en ejecución según la demanda",
-        "Un Savings Plan, que reduce la flota automáticamente a cambio de un compromiso de uso"
+        "Inferencia asíncrona, pensada para archivos grandes que toleran la espera y en los que el coste pesa mucho",
+        "Inferencia en tiempo real, que mantiene una instancia siempre disponible con latencia baja y constante",
+        "Inferencia serverless, que absorbe tráfico síncrono irregular y cobra solo la duración de cada solicitud",
+        "Inferencia por lotes, que procesa un conjunto de datos completo en un trabajo offline sin endpoint persistente"
       ],
       "options_en": [
-        "Automatic scaling of the endpoint, which adjusts its compute to incoming traffic",
-        "SageMaker Neo, which adds and removes instances as traffic changes",
-        "Inference Recommender, which resizes the running instance fleet as demand moves",
-        "A Savings Plan, which shrinks the fleet automatically in return for a usage commitment"
+        "Asynchronous inference, meant for large workloads that tolerate waiting and put cost first",
+        "Real-time inference, which keeps an instance always available for low, consistent latency",
+        "Serverless inference, which absorbs irregular synchronous traffic and bills only for each request's duration",
+        "Batch inference, which scores an entire dataset in an offline job with no persistent endpoint"
       ],
       "correct_index": 0,
-      "explanation_es": "El escalado automático cambia el cómputo detrás de un endpoint según el tráfico que recibe, lo que ayuda a controlar el coste porque el equipo solo paga los recursos en uso en cada momento. Neo optimiza el propio modelo para su hardware de destino y no gestiona el número de instancias. Inference Recommender ejecuta trabajos de evaluación para sugerir un tipo de instancia y una configuración, pero no redimensiona una flota en marcha. Un Savings Plan es un compromiso de precio que baja la tarifa, no un mecanismo que cambie la capacidad.",
-      "explanation_en": "Autoscaling changes the compute behind an endpoint according to the traffic it receives, which helps control cost because the team only pays for the resources in use at a given time. Neo optimizes the model itself for its target hardware and does not manage the number of instances. Inference Recommender runs benchmarking jobs to suggest an instance type and configuration, but it does not resize a live fleet. A Savings Plan is a pricing commitment that lowers the rate, not a mechanism that changes capacity.",
-      "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/deploy-model.html"
+      "explanation_es": "La guía de costes reserva la inferencia asíncrona para trabajos que manejan hasta 1 GB por elemento (texto, imagen, vídeo o audio), no necesitan baja latencia y son sensibles al coste; los archivos del equipo cumplen las tres condiciones. La inferencia en tiempo real se destina a cargas de latencia baja y constante con tráfico predecible, y se paga la instancia mientras está activa, justo lo que este equipo no necesita. La inferencia serverless se recomienda para cargas síncronas con tráfico irregular que admiten variaciones de latencia, no para tareas asíncronas con ficheros grandes. La inferencia por lotes es para procesar sin endpoint persistente un gran conjunto de datos de forma offline, y aquí los archivos llegan sueltos durante el día.",
+      "explanation_en": "The cost guidance reserves asynchronous inference for jobs that handle up to 1 GB per item (text, image, video or audio), do not need low latency and are sensitive to cost; the team's files meet all three conditions. Real-time inference is meant for low, consistent latency with predictable traffic, and the instance is paid for while it is running, which is exactly what this team does not need. Serverless inference is recommended for synchronous workloads with spiky traffic that can accept latency variation, not for asynchronous jobs with large files. Batch inference is for working through a large dataset offline without a persistent endpoint, whereas here the files trickle in one by one during the day.",
+      "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/inference-cost-optimization.html"
     },
     {
       "id": "q430113_045",

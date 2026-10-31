@@ -487,24 +487,24 @@
       "id": "q460404_042",
       "skill_id": "sk460404",
       "type": "multiple_choice",
-      "question_es": "Una empresa debe conservar durante años conjuntos de datos históricos y brutos para cumplir requisitos de auditoría y normativa. ¿Qué caso de uso habitual de un data lake describe esto?",
-      "question_en": "A company must keep historical and raw datasets for years so it can meet auditability and regulatory requirements. Which common data lake use case does this describe?",
+      "question_es": "Un equipo descubre que cada inquilino de Microsoft Fabric recibe automáticamente un único repositorio lógico de datos llamado OneLake. ¿Sobre qué servicio de almacenamiento de Azure dice la guía de arquitectura que está construido OneLake?",
+      "question_en": "A team learns that every Microsoft Fabric tenant is automatically provisioned with a single logical data repository called OneLake. On which Azure storage service does the Azure architecture guide say OneLake is built?",
       "options_es": [
-        "Inteligencia de negocio, que descarta los datos brutos al crear paneles",
-        "Procesamiento de big data, que maneja solo conjuntos pequeños y de baja velocidad",
-        "Archivado y cumplimiento, guardando datos brutos para retención a largo plazo",
-        "Ingesta de datos, que acepta datos solo de fuentes de streaming y nada más"
+        "Azure Databricks, una plataforma de análisis de datos y aprendizaje automático basada en Spark",
+        "Azure Data Factory, un servicio de integración de datos y ETL en la nube",
+        "Azure Data Lake Storage, el servicio de almacenamiento para analítica de big data",
+        "Azure SQL Database, un servicio de base de datos relacional administrado"
       ],
       "options_en": [
-        "Business intelligence, which discards raw data once dashboards exist",
-        "Big data processing, which handles only small, low-velocity datasets",
-        "Data archiving and compliance, storing raw datasets for long-term retention",
-        "Data ingestion, which accepts data only from streaming sources and nothing else"
+        "Azure Databricks, a Spark-based data analytics and machine learning platform",
+        "Azure Data Factory, a cloud-based data integration and ETL service",
+        "Azure Data Lake Storage, the storage service for big data analytics",
+        "Azure SQL Database, a managed relational database service"
       ],
       "correct_index": 2,
-      "explanation_es": "El archivado y cumplimiento es el caso de uso que guarda conjuntos de datos históricos o brutos para retención a largo plazo, auditoría y cumplimiento normativo. La inteligencia de negocio y los informes integran subconjuntos depurados del lake en almacenes o herramientas de BI; no es el caso de uso para conservar datos históricos o brutos con fines de retención. El procesamiento de big data se dirige a datos de gran volumen y alta velocidad a escala, no a conjuntos pequeños y lentos. La ingesta consolida datos de servicios en la nube, dispositivos IoT, sistemas locales y fuentes de streaming, así que no se limita al streaming.",
-      "explanation_en": "Data archiving and compliance is the use case that stores historical or raw datasets for long-term retention, auditability, and regulatory compliance. Business intelligence and reporting integrates curated subsets of lake data into warehouses or BI tools; it is not the use case for keeping historical or raw data for retention. Big data processing targets high-volume, high-velocity data at scale, not small, low-velocity sets. Data ingestion consolidates data from cloud services, IoT devices, on-premises systems, and streaming sources, so it is not limited to streaming.",
-      "source": "Microsoft Learn — What is a data lake? (https://learn.microsoft.com/en-us/azure/architecture/data-guide/scenarios/data-lake)"
+      "explanation_es": "La guía de arquitectura indica que OneLake está construido sobre Data Lake Storage y ofrece una capa de almacenamiento unificada para datos estructurados y no estructurados. Azure Databricks es una plataforma de análisis y aprendizaje automático que se usa para procesar datos, no el almacenamiento sobre el que se asienta OneLake. Azure Data Factory es un servicio de integración y ETL que mueve y orquesta datos, no los almacena como base de OneLake. Azure SQL Database es un servicio relacional administrado, no una capa de almacenamiento de lago de datos.",
+      "explanation_en": "The architecture guide states that OneLake is built on Data Lake Storage and provides a unified storage layer for structured and unstructured data. Azure Databricks is an analytics and machine learning platform used to process data, not the storage that OneLake sits on. Azure Data Factory is an integration and ETL service that moves and orchestrates data, not the storage foundation of OneLake. Azure SQL Database is a managed relational service, not a data lake storage layer.",
+      "source": "Microsoft Learn — What is a data lake? (https://learn.microsoft.com/en-us/azure/architecture/data-guide/scenarios/data-lake#technology-choices)"
     },
     {
       "id": "q460404_043",

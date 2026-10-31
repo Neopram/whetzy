@@ -510,24 +510,24 @@
       "id": "q460104_009",
       "skill_id": "sk460104",
       "type": "multiple_choice",
-      "question_es": "En una arquitectura Lambda, ¿qué debe admitir el almacenamiento de datos de la capa de servicio de velocidad (speed serving) y por qué?",
-      "question_en": "In a Lambda architecture, what should the data storage for the speed serving layer support, and why?",
+      "question_es": "Un equipo quiere usar las bases de datos reflejadas (mirrored databases) de Microsoft Fabric como almacén de datos de propósito general donde escribir sus propios datos. ¿Qué indica la guía de Azure sobre esta idea?",
+      "question_en": "A team wants to use Microsoft Fabric mirrored databases as a general-purpose data store where it can write its own data. What does the Azure guide indicate about this idea?",
       "options_es": [
-        "Escrituras aleatorias, porque la carga por lotes introduciría retrasos no deseados",
-        "Solo escrituras por lotes, porque la capa nunca recibe datos procesados incrementalmente",
-        "Solo salida por lotes, porque nunca hacen falta escrituras aleatorias",
-        "Solo lecturas secuenciales, porque la capa de velocidad nunca atiende consultas"
+        "No es adecuado, porque solo ofrecen acceso de lectura a los datos reflejados",
+        "Sí es adecuado, porque admiten lectura y escritura sobre los datos replicados",
+        "Sí es adecuado, pero únicamente para cargas transaccionales y no analíticas",
+        "No es adecuado, porque solo guardan los metadatos y no los datos reflejados"
       ],
       "options_en": [
-        "Random writes, because batch loading would introduce undesired delays",
-        "Only batch writes, because the layer never receives incrementally processed data",
-        "Batch output only, because random writes are never needed",
-        "Sequential reads only, because the speed layer never serves queries"
+        "No, because they only offer read access to the data that they mirror",
+        "Yes, because they support reads and writes on the replicated data",
+        "Yes, but only for transactional workloads and not for analytical ones",
+        "No, because they only keep the metadata and not the mirrored data"
       ],
       "correct_index": 0,
-      "explanation_es": "La capa de velocidad contiene datos procesados de forma incremental, así que su almacenamiento debe admitir también escrituras aleatorias: cargar por lotes en ese almacén introduce retrasos no deseados. Es falso que solo admita escrituras por lotes (eso corresponde a la capa de lotes) y que nunca reciba datos incrementales, pues justamente los contiene. También es falso que baste con la salida por lotes o que nunca hagan falta escrituras aleatorias. Y no se limita a lecturas secuenciales ni queda fuera de las consultas: la capa de servicio en conjunto exige lecturas aleatorias de baja latencia sobre los datos de ambas capas.",
-      "explanation_en": "The speed layer holds incrementally processed data, so its storage should also support random writes: batch loading data into that store introduces undesired delays. It is false that it supports only batch writes (that is the batch layer's need) or that it never receives incremental data, since that is exactly what it contains. It is also false that batch output alone is enough or that random writes are never needed. Nor is it limited to sequential reads or kept out of query serving: the serving layer as a whole requires strong low-latency random reads over the data of both layers.",
-      "source": "Microsoft Learn — Choose an analytical data store in Azure (https://learn.microsoft.com/en-us/azure/architecture/data-guide/technology-choices/analytical-data-stores)"
+      "explanation_es": "Las bases de datos reflejadas replican de forma continua datos y metadatos para apoyar cargas analíticas, pero solo ofrecen acceso de lectura a los datos reflejados y no sirven como almacén de datos de propósito general; por eso la guía las excluye de la comparación. Es falso que admitan escrituras sobre los datos replicados: solo permiten leerlos. Tampoco están limitadas a cargas transaccionales; su finalidad es apoyar cargas analíticas con consultas, recuperación y uso compartido. Y no guardan solo metadatos: replican tanto los datos como sus metadatos, aunque aun así no valen como almacén de uso general.",
+      "explanation_en": "Mirrored databases continuously replicate data and metadata to support analytical workloads, but they only offer read access to the mirrored data and cannot be used as a general-purpose data store, which is why the guide excludes them from the comparison. It is false that they accept writes on the replicated data: they only allow reading it. They are also not limited to transactional workloads; their purpose is to support analytical workloads with query, retrieval, and sharing capabilities. And they do not keep only metadata: they replicate both the data and its metadata, yet they still do not work as a general-purpose store.",
+      "source": "Microsoft Learn — Choose an analytical data store in Microsoft Fabric (https://learn.microsoft.com/en-us/azure/architecture/data-guide/technology-choices/fabric-analytical-data-stores#overview-of-primary-analytical-data-stores-in-microsoft-fabric)"
     },
     {
       "id": "q460104_010",
