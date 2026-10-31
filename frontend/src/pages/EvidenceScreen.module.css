@@ -1,7 +1,9 @@
 /* Idioma visual de la app entera (24.1): sin paleta propia — las mismas
    --le-* de src/styles/design-tokens.css, que ya cambian solas con el tema
    (data-theme / prefers-color-scheme), así que esta página no necesita
-   duplicar esa lógica con su propio bloque --ev-*. */
+   duplicar esa lógica con su propio bloque --ev-*.
+   53.18 (lenguaje neón): cabecera de página con píldora y pieza 3D, tarjetas
+   con línea y halo neón, cifras grandes de marca. */
 .page {
   min-height: 100dvh;
   background: var(--le-bg);
@@ -13,109 +15,119 @@
 
 /* ── Hero ── */
 .hero {
-  background: linear-gradient(
-    135deg,
-    color-mix(in srgb, var(--le-purple-dark) 65%, black) 0%,
-    var(--le-purple-dark) 60%,
-    var(--le-purple) 100%
-  );
-  color: white;
-  padding: 60px 20px 48px;
+  padding: var(--le-space-3xl) var(--le-space-lg) var(--le-space-2xl);
 }
 .heroInner {
+  position: relative;
   max-width: 760px;
   margin: 0 auto;
+}
+.heroPiece {
+  position: absolute;
+  top: 0;
+  right: 0;
+  opacity: 0.95;
 }
 .heroLogo {
   display: flex;
   align-items: center;
-  gap: 10px;
-  margin-bottom: 20px;
-  opacity: 0.92;
+  gap: var(--le-space-xs);
+  margin-bottom: var(--le-space-lg);
 }
 .heroLogoName {
   font-size: var(--le-fs-lg);
-  font-weight: 800;
+  font-weight: var(--le-fw-black);
   letter-spacing: var(--le-ls-heading);
 }
 .heroTitle {
-  font-size: clamp(var(--le-fs-2xl), 5vw, var(--le-fs-4xl));
-  font-weight: 900;
-  margin: 0 0 14px;
+  max-width: 560px;
+  margin: 0 0 var(--le-space-sm);
+  font-size: clamp(var(--le-fs-2xl), 5vw, var(--le-fs-3xl));
+  font-weight: var(--le-fw-black);
+  line-height: var(--le-lh-tight);
   letter-spacing: var(--le-ls-heading);
+  text-wrap: balance;
 }
 .heroSub {
-  font-size: var(--le-fs-md);
-  opacity: 0.88;
   max-width: 620px;
-  margin: 0 0 16px;
+  margin: 0 0 var(--le-space-md);
+  color: var(--le-text);
+  font-size: var(--le-fs-md);
 }
+/* La fecha de captura, en píldora neón. */
 .captureDate {
-  font-size: var(--le-fs-sm);
-  opacity: 0.7;
+  display: inline-block;
+  padding: var(--le-space-2xs) var(--le-space-sm);
+  border: 1px solid var(--le-neon-line);
+  border-radius: var(--le-radius-full);
+  color: var(--le-brand-text);
+  font-size: var(--le-fs-xs);
+  font-weight: var(--le-fw-bold);
+  letter-spacing: var(--le-ls-caps);
 }
-/* .link es --le-purple-dark, casi invisible sobre el propio degradado morado
-   del héroe (bug preexistente, visto al revisar la captura de 24.1: era el
-   mismo morado ya en el --ev-brand literal de antes, no algo que tokenizar
-   haya causado). Blanco subrayado aquí, sin tocar los demás usos de .link. */
 .captureDate .link {
-  color: white;
-  text-decoration: underline;
+  color: var(--le-brand-text);
 }
 
 /* ── Layout ── */
 .main {
   max-width: 960px;
   margin: 0 auto;
-  padding: 48px 20px 64px;
+  padding: var(--le-space-xl) var(--le-space-lg) var(--le-space-3xl);
 }
 .section {
-  margin-bottom: 56px;
+  margin-bottom: var(--le-space-3xl);
 }
 .h2 {
-  font-size: var(--le-fs-lg);
-  font-weight: 800;
-  margin: 0 0 10px;
-  color: var(--le-purple-dark);
+  margin: 0 0 var(--le-space-xs);
+  color: var(--le-text);
+  font-size: var(--le-fs-xl);
+  font-weight: var(--le-fw-bold);
+  line-height: var(--le-lh-tight);
   letter-spacing: var(--le-ls-heading);
 }
 .lead {
-  color: var(--le-text-muted);
-  margin: 0 0 20px;
   max-width: 680px;
+  margin: 0 0 var(--le-space-lg);
+  color: var(--le-text-secondary);
 }
 
 /* ── Engine grid ── */
 .engineGrid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-  gap: 12px;
+  gap: var(--le-space-sm);
 }
 .engineCard {
-  background: var(--le-surface);
-  border: 1px solid var(--le-border);
-  border-radius: 10px;
-  padding: 16px;
+  padding: var(--le-space-md);
+  border: 1px solid var(--le-neon-line);
+  border-radius: var(--le-radius-card);
+  background: var(--le-card-bg);
+  box-shadow: var(--le-shadow-inset), var(--le-neon-glow);
 }
 .engineName {
   display: block;
-  font-weight: 700;
+  margin-bottom: var(--le-space-2xs);
+  color: var(--le-brand-text);
+  font-weight: var(--le-fw-bold);
   font-size: var(--le-fs-base);
-  /* --le-purple-dark en oscuro (#7B68EE) daba 4,34:1 sobre la tarjeta (axe, 34.8). */
-  color: var(--le-purple);
-  margin-bottom: 6px;
 }
 .engineDesc {
   margin: 0;
   font-size: var(--le-fs-sm);
-  color: var(--le-text-muted);
+  color: var(--le-text-secondary);
   line-height: var(--le-lh-normal);
 }
 
 /* ── Tables ── */
 .table {
   width: 100%;
-  border-collapse: collapse;
+  border-collapse: separate;
+  border-spacing: 0;
+  overflow: hidden;
+  border: 1px solid var(--le-neon-line);
+  border-radius: var(--le-radius-card);
+  background: var(--le-card-bg);
   font-size: var(--le-fs-sm);
   table-layout: fixed;
 }
@@ -126,102 +138,124 @@
 .table th:nth-child(2),
 .table td:nth-child(2) { width: 5.5rem; }
 .table th {
-  background: var(--le-surface);
+  padding: var(--le-space-sm);
+  border-bottom: 1px solid var(--le-neon-line);
+  background: var(--le-s1);
+  font-weight: var(--le-fw-bold);
   text-align: left;
-  padding: 10px 12px;
-  font-weight: 700;
-  border-bottom: 1px solid var(--le-border);
   white-space: nowrap;
 }
 .table td {
-  padding: 10px 12px;
+  padding: var(--le-space-sm);
   border-bottom: 1px solid var(--le-border);
   vertical-align: middle;
 }
 .table tr:last-child td { border-bottom: none; }
-.table tr:hover td { background: var(--le-purple-light); }
+.table tr:hover td { background: var(--le-s2); }
 
-.tdValue { font-family: 'JetBrains Mono', 'Fira Code', monospace; font-weight: 700; }
+.tdValue { font-family: var(--le-font-mono); font-weight: var(--le-fw-bold); }
 
 /* ── Benchmark results ── */
 .resultGrid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
-  gap: 12px;
-  margin-bottom: 16px;
+  gap: var(--le-space-sm);
+  margin-bottom: var(--le-space-md);
 }
 .resultCard {
-  background: var(--le-surface);
-  border: 1px solid var(--le-border);
-  border-radius: 10px;
-  padding: 16px;
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: var(--le-space-2xs);
+  padding: var(--le-space-md);
+  border: 1px solid var(--le-neon-line);
+  border-radius: var(--le-radius-card);
+  background: var(--le-card-bg);
+  box-shadow: var(--le-shadow-inset), var(--le-neon-glow);
 }
-.resultCardWin { border-color: var(--le-green); }
+/* La cifra que gana, la pieza de foco de su fila. */
+.resultCardWin {
+  border-color: var(--le-neon-line-strong);
+  background: var(--le-gradient-focus);
+  box-shadow: var(--le-shadow-inset), var(--le-neon-glow-strong), var(--le-cta-glow);
+}
 .resultLabel {
-  font-size: var(--le-fs-sm);
-  color: var(--le-text-muted);
+  color: var(--le-text-secondary);
+  font-size: var(--le-fs-xs);
   text-transform: uppercase;
   letter-spacing: var(--le-ls-caps);
-  font-weight: 700;
+  font-weight: var(--le-fw-bold);
 }
 .resultValue {
-  font-size: var(--le-fs-2xl);
-  font-weight: 800;
+  color: var(--le-brand-text);
+  font-size: var(--le-fs-3xl);
+  font-weight: var(--le-fw-black);
+  line-height: var(--le-lh-tight);
   font-variant-numeric: tabular-nums;
   letter-spacing: var(--le-ls-heading);
 }
 .resultSub {
   font-size: var(--le-fs-sm);
-  color: var(--le-text-muted);
+  color: var(--le-text-secondary);
 }
 
 /* ── BKT note ── */
 .benchmarkNote {
-  margin-top: 16px;
-  padding: 14px 16px;
-  background: color-mix(in srgb, var(--le-purple-dark) 8%, var(--le-surface));
-  border-left: 3px solid var(--le-purple-dark);
-  border-radius: 0 8px 8px 0;
+  margin-top: var(--le-space-md);
+  padding: var(--le-space-sm) var(--le-space-md);
+  border: 1px solid var(--le-neon-line);
+  border-radius: var(--le-radius-lg);
+  background: var(--le-s1);
   font-size: var(--le-fs-sm);
-  color: var(--le-text-muted);
+  color: var(--le-text-secondary);
 }
 .benchmarkNote strong { color: var(--le-text); }
 
 /* ── Behind list ── */
 .behindList {
-  padding-left: 20px;
-  color: var(--le-text-muted);
+  display: grid;
+  gap: var(--le-space-xs);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--le-text-secondary);
 }
-.behindList li { margin-bottom: 8px; }
+.behindList li {
+  padding: var(--le-space-sm) var(--le-space-md);
+  border: 1px solid var(--le-neon-line);
+  border-radius: var(--le-radius-lg);
+  background: var(--le-card-bg);
+}
 .behindList strong { color: var(--le-text); }
 
 /* ── Links ── */
 /* Subrayado siempre: dentro de un párrafo, el color solo no basta para
    distinguir un enlace (axe link-in-text-block, WCAG 1.4.1; 34.8). */
-.link { color: var(--le-purple); text-decoration: underline; text-underline-offset: 2px; }
+.link { color: var(--le-brand-text); text-decoration: underline; text-underline-offset: 2px; }
 
 .inlineCode {
-  font-family: 'JetBrains Mono', 'Fira Code', monospace;
+  font-family: var(--le-font-mono);
   font-size: var(--le-fs-code);
-  background: var(--le-border);
-  padding: 1px 5px;
-  border-radius: 4px;
+  background: var(--le-s2);
+  padding: 1px var(--le-space-2xs);
+  border-radius: var(--le-radius-sm);
 }
 
 .disclaimer {
-  margin-top: 12px;
+  margin-top: var(--le-space-sm);
   font-size: var(--le-fs-sm);
-  color: var(--le-text-muted);
+  color: var(--le-text-secondary);
 }
 
 /* ── Footer ── */
 .footer {
-  border-top: 1px solid var(--le-border);
-  padding: 20px;
+  border-top: 1px solid var(--le-neon-line);
+  padding: var(--le-space-lg);
   text-align: center;
   font-size: var(--le-fs-sm);
-  color: var(--le-text-muted);
+  color: var(--le-text-secondary);
+}
+
+@media (max-width: 560px) {
+  /* En pantalla estrecha la pieza no compite con el título: baja y se achica. */
+  .heroPiece { position: static; display: block; width: 96px; height: 96px; margin: 0 0 var(--le-space-sm) auto; }
 }

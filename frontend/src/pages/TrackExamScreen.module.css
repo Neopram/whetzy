@@ -1,12 +1,25 @@
 /* What the track exam adds on top of MockExamScreen.module.css (17.2).
    Only the bits the certification mock has no equivalent for: a pass/fail
-   verdict, the pass mark next to the score, and the honesty notes. */
+   verdict, the pass mark next to the score, and the honesty notes.
+   53.18 (lenguaje neón): tarjeta de foco con su pieza 3D y veredicto con icono. */
+
+/* La pieza 3D a la derecha de la tarjeta de foco. */
+.focusCard { align-items: center; }
+.piece { flex: none; }
+
+.verdictHero {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--le-space-md);
+}
 
 .verdictPass,
 .verdictFail {
-  font-size: var(--le-fs-2xl);
-  font-weight: var(--le-fw-bold);
+  font-size: var(--le-fs-3xl);
+  font-weight: var(--le-fw-black);
   line-height: var(--le-lh-tight);
+  letter-spacing: var(--le-ls-heading);
 }
 
 /* Green only for success, per the brand rule. The verdict is also the heading
@@ -21,12 +34,21 @@
   color: var(--le-text);
 }
 
+/* La cifra del resultado, grande y de marca; el corte, debajo. */
+.score {
+  color: var(--le-brand-text);
+  font-size: var(--le-fs-xl);
+  font-weight: var(--le-fw-black);
+  line-height: var(--le-lh-tight);
+  text-align: center;
+}
+
 .passMark {
   display: block;
   margin-top: var(--le-space-2xs);
   font-size: var(--le-fs-sm);
   font-weight: var(--le-fw-regular);
-  color: var(--le-text-muted);
+  color: var(--le-text-secondary);
 }
 
 .honesty {

@@ -17,6 +17,7 @@ const CAPTURE_DATE = '2026-09-15';
 import { CATALOG_COURSES, CATALOG_TRACKS } from '../lib/catalog';
 import { BrandMark } from '../components/common/BrandMark';
 import { ENGINE_SIM } from '../lib/engineSim';
+import { DecorPiece } from '../components/common/NeonArt';
 
 const ENGINE_KEYS = ['bkt', 'fsrs', 'elo', 'bandit', 'dkt', 'irt'] as const;
 const BKT_PARAM_KEYS = ['pl0', 'pt', 'pg', 'ps', 'masteryThreshold', 'idkPrior'] as const;
@@ -38,6 +39,8 @@ export function EvidenceScreen() {
     <div className={styles.page}>
       <header className={styles.hero}>
         <div className={styles.heroInner}>
+          {/* 53.18 (lenguaje neón): la pieza 3D de la cabecera, arriba a la derecha. */}
+          <DecorPiece name="grafico" size={128} className={styles.heroPiece} />
           <div className={styles.heroLogo}>
             <BrandMark height={32} />
             <span className={styles.heroLogoName}>Whetzy</span>

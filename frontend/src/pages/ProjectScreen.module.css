@@ -1,3 +1,5 @@
+/* 53.18 (lenguaje neón): el proyecto en marcha lleva barra propia (‹, nombre
+   centrado, avance y ⚙); pasos en píldoras, instrucciones y salida en tarjetas. */
 .screen {
   display: flex;
   flex-direction: column;
@@ -6,42 +8,58 @@
 }
 
 .header {
-  display: flex;
+  position: sticky;
+  top: env(safe-area-inset-top, 0px);
+  z-index: 2;
+  display: grid;
+  grid-template-columns: 44px 1fr auto;
   align-items: center;
   gap: var(--le-space-sm);
-  padding: var(--le-space-sm) var(--le-space-md);
-  border-bottom: 1px solid var(--le-border);
-  background: var(--le-surface);
+  padding: var(--le-space-xs) var(--le-space-md);
+  background: var(--le-glass-bg);
+  backdrop-filter: var(--le-glass-filter);
+  -webkit-backdrop-filter: var(--le-glass-filter);
 }
 
 .backBtn {
-  background: none;
-  border: none;
-  font-size: var(--le-fs-lg);
-  cursor: pointer;
-  color: var(--le-text);
-  padding: var(--le-space-xs);
-  /* 34.3: la flecha sola medía 33 px de ancho (touchTargets, 2026-10-24). */
+  display: grid;
+  place-items: center;
   min-width: 44px;
   min-height: 44px;
+  border: 1px solid var(--le-neon-line);
+  border-radius: var(--le-radius-full);
+  background: var(--le-s1);
+  color: var(--le-brand-text);
+  font-size: var(--le-fs-xl);
+  line-height: var(--le-lh-tight);
+  cursor: pointer;
 }
 
+.backBtn:hover { border-color: var(--le-neon-line-strong); }
+
 .title {
-  flex: 1;
+  min-width: 0;
+  text-align: center;
   font-size: var(--le-fs-md);
-  font-weight: var(--le-fw-black);
+  font-weight: var(--le-fw-bold);
   color: var(--le-text);
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
+.barEnd {
+  display: flex;
+  align-items: center;
+  gap: var(--le-space-xs);
+}
+
 .badge {
   font-size: var(--le-fs-xs);
   font-weight: var(--le-fw-bold);
-  padding: 2px 8px;
-  border-radius: 100px;
-  background: var(--le-brand-light);
+  padding: var(--le-space-2xs) var(--le-space-xs);
+  border: 1px solid var(--le-neon-line);
+  border-radius: var(--le-radius-full);
   color: var(--le-brand-text);
 }
 
@@ -52,50 +70,51 @@
   overflow: hidden;
 }
 
-/* ===== Step sidebar/tabs ===== */
+/* ===== Pasos ===== */
 .stepTabs {
   display: flex;
-  gap: 4px;
-  padding: var(--le-space-sm) var(--le-space-md);
+  gap: var(--le-space-xs);
+  padding: var(--le-space-xs) var(--le-space-md);
   overflow-x: auto;
-  border-bottom: 1px solid var(--le-border);
-  background: var(--le-surface);
 }
 
 .stepTab {
   flex-shrink: 0;
-  width: 32px;
-  height: 32px;
-  border-radius: var(--le-radius-sm);
-  border: 2px solid var(--le-border);
-  background: var(--le-surface);
+  width: 44px;
+  height: 44px;
+  border-radius: var(--le-radius-full);
+  border: 1px solid var(--le-neon-line);
+  background: var(--le-s1);
   font-size: var(--le-fs-sm);
   font-weight: var(--le-fw-black);
-  color: var(--le-text-muted);
+  color: var(--le-text-secondary);
   cursor: pointer;
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: all var(--le-transition-base);
+  transition: border-color var(--le-transition-base);
 }
 
 .stepTab.active {
-  border-color: var(--le-brand);
-  color: var(--le-brand);
-  background: var(--le-brand-light);
+  border-color: transparent;
+  background: var(--le-cta-bg);
+  color: var(--le-text-inverse);
 }
 
 .stepTab.completed {
   border-color: var(--le-green);
   background: var(--le-green-light);
-  color: var(--le-green);
+  color: var(--le-success-on-tint);
 }
 
-/* ===== Instructions panel ===== */
+/* ===== Instrucciones ===== */
 .instructions {
+  margin: var(--le-space-xs) var(--le-space-md);
   padding: var(--le-space-md);
-  border-bottom: 1px solid var(--le-border);
-  background: var(--le-surface);
+  border: 1px solid var(--le-neon-line);
+  border-radius: var(--le-radius-card);
+  background: var(--le-card-bg);
+  box-shadow: var(--le-shadow-inset), var(--le-neon-glow);
   max-height: 30vh;
   overflow-y: auto;
 }
@@ -114,7 +133,7 @@
   white-space: pre-wrap;
 }
 
-/* ===== Editor area ===== */
+/* ===== Editor ===== */
 .editorArea {
   flex: 1;
   display: flex;
@@ -125,29 +144,35 @@
 .editorContainer {
   flex: 1;
   min-height: 150px;
+  margin: 0 var(--le-space-md);
+  overflow: hidden;
+  border: 1px solid var(--le-neon-line);
+  border-radius: var(--le-radius-lg);
+  box-shadow: var(--le-neon-glow);
 }
 
-/* ===== Controls ===== */
+/* ===== Controles ===== */
 .controls {
   display: flex;
   gap: var(--le-space-sm);
   padding: var(--le-space-sm) var(--le-space-md);
-  border-top: 1px solid var(--le-border);
-  background: var(--le-surface);
 }
 
 /* Ejecutar y Pasar tests son el Button común (34.3): aquí solo el reparto. */
 .grow { flex: 1; }
 
-/* ===== Output panel ===== */
+/* ===== Salida ===== */
 .outputPanel {
+  margin: 0 var(--le-space-md) var(--le-space-sm);
   padding: var(--le-space-sm) var(--le-space-md);
   max-height: 25vh;
   overflow-y: auto;
-  font-family: 'JetBrains Mono', monospace;
+  font-family: var(--le-font-mono);
   font-size: var(--le-fs-sm);
-  border-top: 1px solid var(--le-border);
-  background: var(--le-bg);
+  border: 1px solid var(--le-neon-line);
+  border-radius: var(--le-radius-card);
+  background: var(--le-card-bg);
+  box-shadow: var(--le-shadow-inset), var(--le-neon-glow);
 }
 
 .errorOutput {
@@ -161,7 +186,7 @@
 }
 
 .passOutput {
-  color: var(--le-green);
+  color: var(--le-success-text);
   font-weight: var(--le-fw-bold);
   white-space: pre-wrap;
 }
@@ -170,7 +195,10 @@
 .listScreen {
   display: flex;
   flex-direction: column;
-  gap: var(--le-space-md);
+  gap: var(--le-space-sm);
+  width: 100%;
+  max-width: 44rem;
+  margin: 0 auto;
   padding: var(--le-space-md);
   padding-bottom: calc(var(--le-nav-height) + var(--le-space-xl));
 }
@@ -182,10 +210,12 @@
   align-items: center;
   gap: var(--le-space-md);
   width: 100%;
-  padding: var(--le-space-md);
-  border: 1px solid var(--le-border);
-  border-radius: var(--le-radius-md);
-  background: var(--le-surface);
+  min-height: 44px;
+  padding: var(--le-space-sm) var(--le-space-md);
+  border: 1px solid var(--le-neon-line);
+  border-radius: var(--le-radius-card);
+  background: var(--le-card-bg);
+  box-shadow: var(--le-shadow-inset), var(--le-neon-glow);
   color: inherit;
   font: inherit;
   text-align: left;
@@ -194,8 +224,30 @@
 }
 
 .projectCard:hover {
-  border-color: var(--le-brand);
+  border-color: var(--le-neon-line-strong);
 }
+
+.go { flex: none; color: var(--le-text-secondary); font-weight: var(--le-fw-bold); }
+
+/* Cabecera de la lista: «‹ Título» y la pieza 3D a la derecha. */
+.listHead {
+  display: flex;
+  align-items: center;
+  gap: var(--le-space-xs);
+  margin-left: calc(-1 * var(--le-space-xs));
+}
+
+.listTitle {
+  flex: 1;
+  min-width: 0;
+  font-size: var(--le-fs-3xl);
+  font-weight: var(--le-fw-black);
+  line-height: var(--le-lh-tight);
+  letter-spacing: var(--le-ls-heading);
+  text-wrap: balance;
+}
+
+.listPiece { flex: none; }
 
 .projectCard:focus-visible {
   outline: 2px solid var(--le-brand);
@@ -228,9 +280,9 @@
 .runtimeBadge {
   font-size: var(--le-fs-xs);
   font-weight: var(--le-fw-black);
-  padding: 1px 7px;
+  padding: 1px var(--le-space-xs);
   border: 1px solid;
-  border-radius: 100px;
+  border-radius: var(--le-radius-full);
   color: var(--le-text);
 }
 
@@ -250,21 +302,33 @@
 }
 
 .empty {
+  display: grid;
+  justify-items: center;
+  gap: var(--le-space-xs);
   text-align: center;
   padding: var(--le-space-xl);
-  color: var(--le-text-muted);
-  font-size: var(--le-fs-sm);
+  color: var(--le-text-secondary);
+  font-size: var(--le-fs-base);
 }
 
 .loading {
   text-align: center;
   padding: var(--le-space-xl);
-  color: var(--le-text-muted);
+  color: var(--le-text-secondary);
 }
 
 .completedBanner {
-  padding: var(--le-space-md);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--le-space-sm);
+  margin: var(--le-space-xs) var(--le-space-md);
+  padding: var(--le-space-sm) var(--le-space-md);
+  border: 1px solid var(--le-green);
+  border-radius: var(--le-radius-card);
   background: var(--le-green-light);
+  box-shadow: var(--le-glow-success);
   color: var(--le-success-on-tint);
   text-align: center;
   font-weight: var(--le-fw-bold);
@@ -275,8 +339,8 @@
 .note {
   margin: var(--le-space-sm) var(--le-space-md) 0;
   font-size: var(--le-fs-sm);
-  font-weight: normal;
-  color: var(--le-text-muted);
+  font-weight: var(--le-fw-regular);
+  color: var(--le-text-secondary);
 }
 
 .stepTab:disabled {

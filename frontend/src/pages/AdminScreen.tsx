@@ -1,6 +1,7 @@
 import { useCallback, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Loading } from '../components/common/Loading';
+import { DecorPiece } from '../components/common/NeonArt';
 import { ErrorState } from '../components/common/ErrorState';
 import { Button } from '../components/common/Button';
 import { ReferralClawback } from '../components/admin/ReferralClawback';
@@ -60,8 +61,12 @@ export function AdminScreen() {
     <AdminForbiddenContext.Provider value={onForbidden}>
     <div className={styles.admin}>
       <div className={styles.header}>
-        <h1>{t('admin.title')}</h1>
-        <p className={styles.subtitle}>{t('producto:adminPanel.subtitle')}</p>
+        <div className={styles.headText}>
+          <h1>{t('admin.title')}</h1>
+          <p className={styles.subtitle}>{t('producto:adminPanel.subtitle')}</p>
+        </div>
+        {/* 53.18 (lenguaje neón): la pieza 3D de la pantalla, arriba a la derecha. */}
+        <DecorPiece name="grafico" size={110} className={styles.piece} />
       </div>
 
       <div className={styles.tabs} role="tablist" aria-label={t('admin.title')}>

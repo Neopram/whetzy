@@ -1,6 +1,7 @@
 import { Trans, useTranslation } from 'react-i18next';
 import styles from './LegalScreen.module.css';
 import { Button } from '../components/common/Button';
+import { DecorPiece } from '../components/common/NeonArt';
 import { LEGAL_OPERATOR_NAME } from '../lib/legalOperator';
 
 interface Props {
@@ -32,6 +33,7 @@ function PrivacyContent() {
   const { t } = useTranslation();
   return (
     <article className={styles.article}>
+      <DecorPiece name="candado_medalla" size={110} className={styles.piece} />
       <h1>{t('legal.privacyTitle')}</h1>
       <p className={styles.updated}>{t('legal.privacyUpdated')}</p>
 
@@ -95,6 +97,7 @@ function TermsContent() {
   const { t } = useTranslation();
   return (
     <article className={styles.article}>
+      <DecorPiece name="documentos_llaves" size={110} className={styles.piece} />
       <h1>{t('legal.termsTitle')}</h1>
       <p className={styles.updated}>{t('legal.termsUpdated')}</p>
 
@@ -155,6 +158,7 @@ function RefundContent() {
   const { t } = useTranslation();
   return (
     <article className={styles.article}>
+      <DecorPiece name="escudo_medalla" size={110} className={styles.piece} />
       <h1>{t('legal.refundTitle')}</h1>
       <p className={styles.updated}>{t('legal.updated')}</p>
 

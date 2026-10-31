@@ -5,6 +5,18 @@ Versioning: [Semantic Versioning](https://semver.org/)
 
 ---
 
+## [Unreleased] — 2026-10-31 (Toda la app con el diseño neón)
+
+**ES**
+
+- Onboarding, prueba de nivel, liga, duelos, perfiles, estadísticas, cartera, pago, certificado, examen de ruta, informe, evidencia, playground, proyectos, catálogo, instructor, páginas legales, estado, borrar cuenta, admin y preparación: el mismo diseño neón que el resto.
+- La prueba de nivel se puede dejar a mitad y volver a Hoy.
+
+**EN**
+
+- Onboarding, placement test, league, duels, profiles, stats, wallet, checkout, certificate, track exam, report, evidence, playground, projects, catalogue, instructor, legal pages, status, delete account, admin and readiness: the same neon design as the rest.
+- The placement test can be left halfway to go back to Today.
+
 ## [Unreleased] — 2026-10-31 (Certificación con el diseño aprobado)
 
 **ES**

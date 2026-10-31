@@ -28,14 +28,18 @@ const PROPIOS: Record<string, Record<string, string>> = {
     socialBtn: 'Apple y Google: botones con la guía de marca de cada uno',
     langBtn: 'interruptor de idioma (aria-pressed)',
   },
-  'pages/DuelScreen.tsx': { option: 'opción de respuesta' },
+  // 53.18 (lenguaje neón): la ✕ de la barra propia del duelo en curso.
+  'pages/DuelScreen.tsx': { option: 'opción de respuesta', closeBtn: 'icono de cerrar' },
   'pages/HomeScreen.tsx': { missionsToggle: 'desplegable de misiones de la tira (aria-expanded, ADR-75)' },
   'pages/LandingScreen.tsx': { langBtn: 'bandera de idioma (aria-pressed)' },
   'pages/LessonScreen.tsx': { btnClose: 'icono de cerrar' },
   // 53.18 (lámina 03): la flecha «‹» de la cabecera «Certificación».
   'pages/MockExamScreen.tsx': { back: 'icono de volver' },
   'pages/MarketplaceScreen.tsx': { mktTab: 'pestaña del catálogo' },
-  'pages/PlacementScreen.tsx': { cls: 'opción de respuesta (clase según acierto)' },
+  // 53.18 (lenguaje neón): la ✕ de la barra propia de la prueba de nivel.
+  'pages/PlacementScreen.tsx': { cls: 'opción de respuesta (clase según acierto)', closeBtn: 'icono de cerrar' },
+  // 53.18 (lenguaje neón): la flecha «‹» de la cabecera, como MockExamScreen.
+  'pages/TrackExamScreen.tsx': { back: 'icono de volver' },
   'pages/PlaygroundScreen.tsx': {
     backBtn: 'icono de volver',
     tab: 'pestaña de runtime',
