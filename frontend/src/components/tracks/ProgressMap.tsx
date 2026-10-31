@@ -6,6 +6,7 @@ import { canPractice } from '../../lib/nextStep';
 import { BandChip } from '../common/BandChip';
 import { Button } from '../common/Button';
 import { EvidenceMarks } from '../common/EvidenceMarks';
+import { GameIcon } from '../common/AppIcon';
 import { SkillNode } from './SkillNode';
 import styles from './ProgressMap.module.css';
 
@@ -21,9 +22,6 @@ interface ProgressMapProps {
   onReview: (skillId: string) => void;
 }
 
-/** El zigzag: el carril de cada nodo, por su posición en todo el camino. */
-const LANES = [0, 1, 2, 1, 0, -1, -2, -1];
-
 /** De entrada, la primera skill sin dominar de un módulo abierto. */
 function firstOpen(modules: CurriculumModule[]): string | null {
   for (const m of modules) {
@@ -35,13 +33,16 @@ function firstOpen(modules: CurriculumModule[]): string | null {
 }
 
 /** 47.4 (ADR-72): el camino de una ruta, skill a skill. Cada módulo es un tramo;
- *  tocar un nodo abre debajo lo que se puede hacer con esa skill. */
+ *  tocar una skill abre debajo lo que se puede hacer con ella.
+ *
+ *  53.5 (ADR-86, lámina 1, decisión del dueño del 2026-10-30): el tramo es una
+ *  lista de filas unidas por una línea, como «Camino» de la lámina, en vez del
+ *  zigzag de nodos; el detalle es la tarjeta de «Detalle de habilidad». */
 export function ProgressMap({ modules, lang, dueIds, risen, onLesson, onPractice, onReview }: ProgressMapProps) {
   const { t } = useTranslation();
   const ordered = [...modules].sort((a, b) => a.order - b.order);
   const [selected, setSelected] = useState<string | null>(() => firstOpen(ordered));
   const name = (x: { name_es: string; name_en: string }) => (lang === 'es' ? x.name_es : x.name_en);
-  let index = 0;
   const current = ordered.flatMap((m) => (m.status === 'locked' ? [] : m.skills)).find((s) => s.skill_id === selected);
 
   return (
@@ -66,7 +67,7 @@ export function ProgressMap({ modules, lang, dueIds, risen, onLesson, onPractice
         return (
           <section key={m.id} className={styles.module} data-status={m.status} aria-labelledby={headId}>
             <header className={styles.head}>
-              <span className={styles.step} aria-hidden="true">{m.status === 'completed' ? '✓' : m.order}</span>
+              <span className={styles.step} aria-hidden="true">{m.status === 'completed' ? '✓' : locked ? <LockIcon /> : m.order}</span>
               <span className={styles.headText}>
                 <h3 id={headId} className={styles.name}>{name(m)}</h3>
                 <span className={styles.sub}>{sub}</span>
@@ -75,14 +76,11 @@ export function ProgressMap({ modules, lang, dueIds, risen, onLesson, onPractice
             {!locked && (
               <ol className={styles.nodes}>
                 {m.skills.map((s) => {
-                  const lane = LANES[index++ % LANES.length];
                   return (
                     <li
                       key={s.skill_id}
                       className={styles.slot}
-                      data-lane={lane}
                       data-fx={risen.has(s.skill_id) ? 'band-up' : undefined}
-                      style={{ '--lane': lane } as React.CSSProperties}
                     >
                       <SkillNode
                         name={name(s)}
@@ -128,10 +126,15 @@ function SkillDetail({ skill: s, name, due, onLesson, onPractice, onReview }: {
   const practicable = canPractice(s);
   return (
     <div className={styles.detail} data-testid="path-detail">
-      <p className={styles.detailHead}>
-        <strong className={styles.detailName}>{name}</strong>
-        {s.attempts > 0 && <BandChip band={bandForSkill(s)} />}
-      </p>
+      <div className={styles.detailHead}>
+        <span className={styles.detailIcon} aria-hidden="true">
+          <GameIcon name={s.attempts > 0 && bandForSkill(s) === 'strong' ? 'estrella' : 'libro'} size={40} />
+        </span>
+        <p className={styles.detailTitle}>
+          <strong className={styles.detailName}>{name}</strong>
+          {s.attempts > 0 && <BandChip band={bandForSkill(s)} />}
+        </p>
+      </div>
       <p className={styles.evidence}>
         {/* ADR-80: la marca de evidencia, la misma pieza que en Hoy y Preparación. */}
         {s.attempts > 0 && <EvidenceMarks attempts={s.attempts} correct={s.correct_count} practice={s.practice_attempts} band={bandForSkill(s)} />}
@@ -141,9 +144,10 @@ function SkillDetail({ skill: s, name, due, onLesson, onPractice, onReview }: {
       </p>
       <div className={styles.actions}>
         <Button type="button" variant="secondary" onClick={() => onLesson(s.skill_id)}>
-          {t('producto:path.lesson')}
+          <span aria-hidden="true">▷ </span>{t('producto:path.lesson')}
         </Button>
-        <Button type="button" variant="success" disabled={!practicable} onClick={() => onPractice(s.skill_id)}>
+        {/* 53.5: Practicar es la píldora cian de la lámina (antes, el verde de ADR-72). */}
+        <Button type="button" disabled={!practicable} onClick={() => onPractice(s.skill_id)}>
           {t('producto:path.practice')}
         </Button>
         {due && (
@@ -154,5 +158,14 @@ function SkillDetail({ skill: s, name, due, onLesson, onPractice, onReview }: {
       </div>
       {!practicable && <p className={styles.note}>{t('producto:path.needsLesson')}</p>}
     </div>
+  );
+}
+
+function LockIcon() {
+  return (
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round">
+      <rect x="5" y="11" width="14" height="10" rx="2" />
+      <path d="M8 11V7a4 4 0 0 1 8 0v4" />
+    </svg>
   );
 }

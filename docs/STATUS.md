@@ -3494,6 +3494,80 @@ Rama `claude/youthful-allen-i8k7zb-auditoria-tracks`, desde `origin/master` (no 
 - Las e2e con backend no corren aquí, porque no hay Docker: `alumno`, `onboarding*`, `mobileNoScroll` y `entrada`.
   Eligen por nombre de botón y por `data-testid`, y los dos se conservan.
 
+## 2026-10-30 — 53.4 cerrada y 53.5: elegir y aprender en neón
+
+- **53.4 DONE.** El dueño fusionó el #378 (`db27d32`). `check-deployed` 9/9 PASS. El bundle servido es
+  `index-C5pWL1w0.js`; el onboarding va en un trozo aparte y no se comprobó su texto en producción.
+- **Dos decisiones del dueño** (2026-10-30, por pregunta en el chat):
+  - el camino es la **lista de la lámina 1**, en vez del zigzag de 47.4;
+  - el catálogo de rutas **gana el buscador** de la lámina.
+- «Catálogo» en la fila 53.5 es el catálogo de rutas (lámina 1, panel 4). `MarketplaceScreen` («Catálogo de cursos»)
+  no sale en ninguna maqueta y queda para la 53.12.
+- **Camino:**
+  - `SkillNode` es una fila neón: círculo con el icono, nombre, estado en palabras (ADR-60) y `›`. El `aria-label`,
+    `data-band`, `data-state`, `data-due` y `aria-pressed` no cambian, y se añade `data-testid="path-node"`.
+  - `ProgressMap`: sin carriles (`LANES` y `data-lane` fuera), con una línea discontinua que une los círculos. La
+    cabecera del módulo es una tarjeta neón (el bloqueado, apagado y con candado).
+  - El detalle es la tarjeta de «Detalle de habilidad»: icono, nombre en grande, «▷ Lección» y **«Practicar» en
+    cian** (`primary`; antes era el verde `success` de ADR-72).
+- **Catálogo de rutas:**
+  - buscador por nombre, en ES y EN y sin mayúsculas ni tildes (`normalizeSearch`), que se suma a los filtros. Sin
+    resultados dice «Ninguna ruta coincide con «…»» (`role="status"`). i18n: `tracks.searchPlaceholder` y
+    `tracks.searchEmpty`;
+  - filtros, campos y las pestañas Camino, Currículo y Glosario son píldoras, con la elegida en cian;
+  - las rutas, tarjetas neón con `›`;
+  - «¿Ya sabes algo de esto?» lleva la diana y más ancho.
+- **Lección:**
+  - la ✕ va en un círculo y los segmentos en cian;
+  - «EJEMPLO» y «CONCEPTO» son píldoras, y la tarjeta es neón;
+  - el código lleva números de línea por CSS (`::before`, `user-select: none`), que no se copian ni los lee el lector
+    de pantalla;
+  - la SALIDA va en una tarjeta verde con el icono de acierto, que sustituye al 📤.
+  - **Arreglado de paso:** la cabecera de la lección era `sticky` con `top: 0` y, al bajar, quedaba debajo de la
+    barra superior (fija), así que la ✕ y el progreso desaparecían. Ahora se pega bajo la barra.
+- **Tests:**
+  - cambiados, y se declara:
+    - `progressMap.skills`: «zigzag: cada nodo lleva su carril» pasa a «una fila por skill, sin carriles», y se
+      añade «candado y Practicar cian»;
+    - `skillNode`: el nombre y el estado se ven en la fila;
+    - `lessonScreen.icons`: 📤 pasa a `acierto.webp`;
+    - `e2e/capturas-47.spec.ts`: de `[data-lane]` a `path-node`;
+  - nuevos: `tracksScreen.buscador` (4 tests) y `neon.elegirAprender` (6 tests);
+  - 10 mutaciones, todas en rojo.
+- **Visual:**
+  - pantallas nuevas `catalogo-rutas` y `leccion` (16 capturas), y las 8 de `rutas` regeneradas: 136 en total;
+  - axe 0 en `rutas`, `catalogo-rutas` y `leccion`, en las 8 variantes de cada una (`WHETZY_VISUAL_AXE=1`).
+- **Sin correr aquí** (no hay Docker): las e2e con backend `aprender`, `accessibility`, `touchTargets`, `campos-16px`
+  y `capturas-47`. Usan `path-detail`, las pestañas por rol y el nombre de los botones, y todo eso se conserva.
+
+## 2026-10-30 — 53.6: practicar en neón
+
+- La rama sigue con el #379 (53.5) abierto. El dueño fusionó el #368 (dependabot npm) en `master` y el #379 pasó a
+  tener conflicto en el ledger: otra sesión había compactado las filas DONE en §W. Se fusionó `master` en la rama
+  (`e82c8a3`) con su formato: la 53.4 queda como DONE corta y su fila completa va a `LEDGER_HISTORY` §W. Antes del
+  push se corrieron `npm ci`, Vitest 1938/1938, `tsc`, oxlint y la suite visual (136/136).
+- **Quiz** (lámina 2):
+  - la cabecera se pega bajo la barra superior, en cristal. Con `top: 0` quedaba debajo de ella al bajar, el mismo
+    fallo que arregló la 53.5 en la lección;
+  - la ✕ va en su círculo y la barra en cian; el tiempo lleva el icono del reloj;
+  - las fichas de dificultad y XP son píldoras, y la pregunta va en la tarjeta neón;
+  - cada opción lleva la línea neón en reposo y la letra en un círculo; la elegida, cian con halo; el fallo, rojo con
+    su tinte.
+- **Acierto y fallo:** la explicación va entera en verde o en rojo, con el icono de acierto o de fallo. El tinte es
+  del 6 %: con el 10 %, axe dio `color-contrast` en el botón «Reportar un problema» en claro (4,47:1). Se arregló
+  antes del commit.
+- **«¿Salir?»:** tarjeta neón con el icono de salir. «Seguir» es la acción principal y «Salir» la secundaria. Antes
+  eran «ghost» y «danger»; la lámina pone Salir en contorno.
+- **Recuento:** las tres fichas son neón y llevan icono (acierto, racha y rayo).
+- **Ceremonia:** la tarjeta destacada, con el icono sobre el pedestal neón. No tiene captura visual: salta con
+  eventos de la sesión que `visual.spec` no simula.
+- **Tests:**
+  - `neon.practicar` nuevo (6 tests);
+  - 7 mutaciones, todas en rojo;
+  - Vitest 1944/1944.
+- **Visual:** pantallas nuevas `quiz-acierto`, `quiz-fallo` y `quiz-salir`, y `quiz-pregunta` y `quiz-resumen`
+  regeneradas: 160 en total. axe 0 en las 40 variantes del quiz.
+
 ## 2026-10-30 — Contenido: lote 2 de ADR-85, PCEP +34
 
 - El dueño dio el «sí» al lote 2. track09 PCEP: 33 preguntas nuevas en `practica_37_10.json`, de la documentación

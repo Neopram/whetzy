@@ -33,6 +33,44 @@ Versioning: [Semantic Versioning](https://semver.org/)
   documentation, which is linked as their source; almost all of them show code whose output was checked by running
   it, and 5 are exercises you complete and run in the browser.
 
+## [Unreleased] — 2026-10-30 (práctica en neón)
+
+**ES**
+
+- Las preguntas estrenan el acabado neón: cada opción con su letra en un círculo, y el acierto en verde y el fallo
+  en rojo, con su icono.
+- Al salir de una práctica, una tarjeta clara te deja «Seguir» o «Salir».
+- El resumen de la sesión enseña aciertos, combo y XP con su icono.
+- La barra de arriba de la práctica (cerrar, progreso y tiempo) ya no se esconde al bajar.
+
+**EN**
+
+- Questions get the neon finish: each option with its letter in a circle, and right answers in green and wrong ones
+  in red, with their icon.
+- When you leave a practice session, a clear card lets you «Keep going» or «Leave».
+- The session summary shows correct answers, combo and XP with their icon.
+- The practice top bar (close, progress and time) no longer hides when you scroll.
+
+## [Unreleased] — 2026-10-30 (rutas y lecciones en neón)
+
+**ES**
+
+- Rutas tiene buscador: escribe parte del nombre, con o sin tildes y en español o en inglés.
+- El camino de cada ruta es una lista: cada habilidad en su fila con su estado, unidas por una línea. Al tocar una,
+  ves su tarjeta con «Lección» y «Practicar».
+- Los filtros y las pestañas de Rutas son píldoras, y la elegida brilla en cian.
+- En las lecciones, el código lleva números de línea (no se copian) y la salida va en su tarjeta verde.
+- La barra de arriba de la lección (cerrar y progreso) ya no se esconde al bajar.
+
+**EN**
+
+- Tracks has a search box: type part of the name, with or without accents, in Spanish or English.
+- Each track's path is a list: every skill on its own row with its status, joined by a line. Tap one to see its card
+  with «Lesson» and «Practice».
+- The Tracks filters and tabs are pills, and the chosen one glows cyan.
+- In lessons, code has line numbers (they are not copied) and the output sits on its green card.
+- The lesson's top bar (close and progress) no longer hides when you scroll.
+
 ## [Unreleased] — 2026-10-30 (primer día en neón)
 
 **ES**

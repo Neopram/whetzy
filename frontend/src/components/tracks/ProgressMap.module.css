@@ -1,4 +1,4 @@
-/* 47.4 (ADR-72): el camino de una ruta, skill a skill, en zigzag. */
+/* 47.4 (ADR-72): el camino de una ruta, skill a skill. 53.5: en lista, como la lámina 1. */
 .path {
   display: grid;
   gap: var(--le-space-lg);
@@ -10,26 +10,24 @@
   gap: var(--le-space-md);
 }
 
+/* 53.5 (ADR-86, láminas 1): la cabecera del tramo es una tarjeta neón con su
+   número en un círculo; la bloqueada, apagada y con candado («Módulos bloqueados»). */
 .head {
   display: flex;
   align-items: center;
   gap: var(--le-space-sm);
   padding: var(--le-space-sm) var(--le-space-md);
+  border: 1px solid var(--le-neon-line);
   border-radius: var(--le-radius-card);
-  background: var(--le-brand);
-  color: var(--le-text-inverse);
-  box-shadow: 0 var(--le-depth) 0 color-mix(in srgb, var(--le-brand) 55%, var(--le-shadow-mix));
-}
-
-.module[data-status="completed"] .head {
-  background: var(--le-band-strong);
-  box-shadow: 0 var(--le-depth) 0 color-mix(in srgb, var(--le-band-strong) 55%, var(--le-shadow-mix));
+  background: var(--le-card-bg);
+  color: var(--le-text);
+  box-shadow: var(--le-shadow-inset), var(--le-neon-glow);
 }
 
 .module[data-status="locked"] .head {
-  background: var(--le-surface-2);
+  background: var(--le-s1);
   color: var(--le-text-secondary);
-  box-shadow: 0 var(--le-depth) 0 var(--le-border);
+  box-shadow: var(--le-shadow-inset);
 }
 
 .step {
@@ -39,8 +37,19 @@
   width: 32px;
   height: 32px;
   border-radius: var(--le-radius-full);
-  background: color-mix(in srgb, currentColor 18%, transparent);
+  border: 1px solid var(--le-neon-line-strong);
+  color: var(--le-brand-text);
   font-weight: var(--le-fw-bold);
+}
+
+.module[data-status="completed"] .step {
+  border-color: var(--le-band-strong);
+  color: var(--le-success-text);
+}
+
+.module[data-status="locked"] .step {
+  border-color: var(--le-neon-line);
+  color: var(--le-text-muted);
 }
 
 .headText { display: grid; gap: 2px; min-width: 0; }
@@ -54,35 +63,57 @@
 
 .sub { font-size: var(--le-fs-sm); }
 
+/* La lista del tramo, con la línea que une los círculos de las filas. */
 .nodes {
+  --dot: 36px;
+  position: relative;
   display: grid;
-  justify-items: center;
-  gap: var(--le-space-md);
+  gap: var(--le-space-xs);
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
-/* Cada nodo se aparta de la línea central según su carril (-2…2). */
-.slot {
-  translate: calc(var(--lane, 0) * 44px) 0;
+.nodes::before {
+  content: '';
+  position: absolute;
+  top: var(--le-space-md);
+  bottom: var(--le-space-md);
+  left: calc(var(--le-space-md) + var(--dot) / 2 - 1px);
+  border-left: 2px dashed var(--le-neon-line-strong);
 }
 
-@media (max-width: 360px) {
-  .slot { translate: calc(var(--lane, 0) * 28px) 0; }
-}
+.slot { position: relative; }
 
+/* 53.5: el «Detalle de habilidad» de la lámina: tarjeta neón destacada. */
 .detail {
   display: grid;
-  gap: var(--le-space-xs);
+  gap: var(--le-space-sm);
   padding: var(--le-space-md);
-  border: 1px solid var(--le-border);
+  border: 1px solid var(--le-neon-line-strong);
   border-radius: var(--le-radius-card);
-  background: var(--le-surface);
-  box-shadow: 0 3px 0 var(--le-border);
+  background: var(--le-card-bg);
+  box-shadow: var(--le-shadow-inset), var(--le-neon-glow-strong);
 }
 
 .detailHead {
+  display: flex;
+  align-items: center;
+  gap: var(--le-space-sm);
+}
+
+.detailIcon {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border-radius: var(--le-radius-lg);
+  border: 1px solid var(--le-neon-line);
+  background: var(--le-s2);
+}
+
+.detailTitle {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -90,7 +121,11 @@
   margin: 0;
 }
 
-.detailName { font-size: var(--le-fs-md); color: var(--le-text); }
+.detailName {
+  font-family: var(--le-font-display);
+  font-size: var(--le-fs-xl);
+  color: var(--le-text);
+}
 
 /* ADR-80: la marca de evidencia delante de las cifras. */
 .evidence {
