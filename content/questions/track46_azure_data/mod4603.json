@@ -4,70 +4,70 @@
       "id": "q4601028",
       "skill_id": "sk460301",
       "type": "multiple_choice",
-      "question_es": "¿Qué son datos no relacionales?",
-      "question_en": "What is non-relational?",
+      "question_es": "Un minorista consulta con un grupo de SQL sin servidor de Azure Synapse los datos de su contenedor de Azure Cosmos DB con Azure Synapse Link habilitado. El equipo de análisis quiere saber qué esperar sobre la frescura de los pedidos recién escritos en el almacén transaccional. ¿Qué debe esperar?",
+      "question_en": "A retailer uses an Azure Synapse serverless SQL pool to query its Azure Cosmos DB container that has Azure Synapse Link enabled. The analytics team wants to know what to expect about the freshness of orders just written to the transactional store. What should it expect?",
       "options_es": [
-        "Datos encriptados en general",
-        "Datos filas en este contexto",
-        "Datos numéricos según la especificación",
-        "Datos sin estructura tabla fija"
+        "Los documentos se ven al instante, porque ambos almacenes comparten una única copia física de los datos",
+        "Los documentos aparecen solo al pausar las escrituras transaccionales",
+        "Los documentos aparecen solo cuando un trabajo nocturno de exportación los copia",
+        "Los documentos nuevos pueden aparecer en el almacén analítico tras dos o tres minutos"
       ],
       "options_en": [
-        "Encrypted data, in general",
-        "Row-based data, in this context",
-        "Numeric data, per the specification",
-        "Data without a fixed table structure"
+        "Documents are visible immediately, because both stores share a single physical copy of the data",
+        "Documents appear only after the transactional writes are paused",
+        "Documents appear only after a nightly export job copies them",
+        "New documents might appear in the analytical store after two to three minutes"
       ],
       "correct_index": 3,
-      "explanation_es": "Los datos no relacionales son correctos como la opción 'sin estructura de tabla fija' porque, a diferencia de un modelo relacional, no exigen un esquema tabular predefinido con filas y columnas consistentes entre todos los registros. La opción de 'datos filas' es incorrecta porque describe precisamente el modelo relacional tradicional, que es lo opuesto de lo que caracteriza a los datos no relacionales.",
-      "explanation_en": "Non-relational data is correctly described as data 'without a fixed table structure' because, unlike the relational model, it does not require a predefined tabular schema with consistent rows and columns across every record. The 'row data' option is wrong because it describes the traditional relational model, which is the opposite of what characterizes non-relational data.",
-      "source": "Microsoft Learn: https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/dp-900"
+      "explanation_es": "Entre el almacén transaccional y el analítico de Azure Cosmos DB hay un retraso de sincronización, así que un documento nuevo puede tardar de dos a tres minutos en aparecer en el almacén analítico. Por eso no se ve al instante: ese retraso existe y no es cierto que ambos almacenes compartan una única copia visible sin demora. Tampoco hace falta pausar las escrituras transaccionales ni esperar a un trabajo nocturno de exportación, porque el retraso es de solo unos minutos.",
+      "explanation_en": "Azure Cosmos DB has a synchronization delay between the transactional store and the analytical store, so a new document might take two to three minutes to appear in the analytical store. That is why it is not visible instantly: the delay exists, and it is not true that both stores expose one shared copy without lag. Pausing transactional writes is not required, and waiting for a nightly export job is not needed either, since the delay is only a few minutes.",
+      "source": "Microsoft Learn — Troubleshoot serverless SQL pool in Azure Synapse Analytics (https://learn.microsoft.com/en-us/azure/synapse-analytics/sql/resources-self-help-sql-on-demand#missing-rows-in-azure-cosmos-db-analytical-store)"
     },
     {
       "id": "q4601029",
       "skill_id": "sk460301",
       "type": "multiple_choice",
-      "question_es": "¿Tipos principales NoSQL?",
-      "question_en": "Main NoSQL types?",
+      "question_es": "Una empresa ejecuta en Azure Data Factory canalizaciones que copian datos desde Azure Cosmos DB for NoSQL y planea trasladar esa carga de trabajo a Microsoft Fabric. ¿Qué indica la documentación sobre el conector de Cosmos DB for NoSQL en ese destino?",
+      "question_en": "A company runs pipelines in Azure Data Factory that copy data from Azure Cosmos DB for NoSQL, and plans to move that workload to Microsoft Fabric. What does the documentation say about the Cosmos DB for NoSQL connector there?",
       "options_es": [
-        "Solo texto en este contexto",
-        "Documento, Clave-valor, Gráfo, Series",
-        "Solo imágenes de forma predeterminada",
-        "Solo tablas"
+        "El mismo conector también está disponible en Data Factory en Microsoft Fabric",
+        "Exige un entorno de ejecución autohospedado instalado en local",
+        "Solo funciona en Azure Data Factory, así que las canalizaciones no pueden pasar a Fabric",
+        "Se limita a las canalizaciones de Synapse y no sirve en Fabric"
       ],
       "options_en": [
-        "Text only, in this context",
-        "Document, Key-value, Graph, Time-series",
-        "Images only, by default",
-        "Tables only"
+        "The same connector is also available in Data Factory in Microsoft Fabric",
+        "It requires a self-hosted integration runtime installed on premises",
+        "It works only in Azure Data Factory, so the pipelines cannot move to Fabric",
+        "It is limited to Synapse pipelines and cannot be used in Fabric"
       ],
-      "correct_index": 1,
-      "explanation_es": "Los cuatro tipos principales de bases NoSQL son documento, clave-valor, grafo y series de tiempo, cada uno optimizado para un patrón de acceso distinto (documentos semiestructurados, pares simples, relaciones entre entidades, y datos con marca de tiempo). La opción 'solo tablas' es incorrecta porque las tablas rígidas con esquema fijo son características del modelo relacional, no del NoSQL.",
-      "explanation_en": "The four main NoSQL types are document, key-value, graph, and time-series, each optimized for a different access pattern (semi-structured documents, simple pairs, relationships between entities, and timestamped data). The 'tables only' option is wrong because rigid, fixed-schema tables are a hallmark of the relational model, not of NoSQL.",
-      "source": "Microsoft Learn: https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/dp-900"
+      "correct_index": 0,
+      "explanation_es": "La documentación de Microsoft señala que el conector de Azure Cosmos DB for NoSQL también está disponible en Data Factory en Microsoft Fabric, de modo que la empresa puede reutilizar ese conector al trasladar sus canalizaciones. No es cierto que exija un entorno de ejecución autohospedado en local, que funcione solo en Azure Data Factory ni que se limite a las canalizaciones de Synapse.",
+      "explanation_en": "Microsoft documentation notes that the Azure Cosmos DB for NoSQL connector is also available in Data Factory in Microsoft Fabric, so the company can reuse it when moving its pipelines. It does not require a self-hosted integration runtime on premises, it is not restricted to Azure Data Factory, and it is not limited to Synapse pipelines.",
+      "source": "Microsoft Learn — Copy and transform data in Azure Cosmos DB for NoSQL by using Azure Data Factory (https://learn.microsoft.com/en-us/azure/data-factory/connector-azure-cosmos-db)"
     },
     {
       "id": "q4601030",
       "skill_id": "sk460301",
       "type": "multiple_choice",
-      "question_es": "¿Qué es BD documentos?",
-      "question_en": "What is document DB?",
+      "question_es": "Una empresa de logística usa un trabajo de Azure Stream Analytics para enviar la telemetría ya procesada de sus camiones a Azure Cosmos DB. ¿De qué forma se guardan esos resultados en la base de datos?",
+      "question_en": "A logistics company uses an Azure Stream Analytics job to send the processed telemetry from its trucks to Azure Cosmos DB. In what form are those results stored in the database?",
       "options_es": [
-        "Solo imágenes como resultado",
-        "Solo PDF",
-        "Solo texto",
-        "Almacena JSON/BSON"
+        "Como filas en tablas relacionales con un esquema predefinido",
+        "Como archivos Parquet comprimidos en una cuenta de Data Lake vinculada",
+        "Como archivos de texto separados por comas en un contenedor Blob",
+        "Como documentos JSON escritos en los contenedores de Cosmos DB"
       ],
       "options_en": [
-        "Images only, as a result",
-        "PDF only",
-        "Text only",
-        "Stores JSON/BSON"
+        "As rows in relational tables with a predefined schema",
+        "As compressed Parquet files in a linked Azure Data Lake account",
+        "As comma-separated text files in a Blob storage container",
+        "As JSON documents written into the Cosmos DB containers"
       ],
       "correct_index": 3,
-      "explanation_es": "Una base de datos de documentos almacena cada registro como un documento autocontenido en formato JSON o BSON, lo que permite campos anidados y esquemas flexibles entre documentos. La opción 'solo PDF' es incorrecta porque confunde un formato de documento ofimático con la estructura de datos semiestructurados que realmente usa este tipo de base de datos.",
-      "explanation_en": "A document database stores each record as a self-contained document in JSON or BSON format, allowing nested fields and flexible schemas across documents. The 'PDF only' option is wrong because it confuses an office document format with the semi-structured data structure this database type actually uses.",
-      "source": "Microsoft Learn: https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/dp-900"
+      "explanation_es": "La salida de Stream Analytics hacia Azure Cosmos DB escribe los resultados del procesamiento de flujo como JSON en los contenedores de Cosmos DB, que es una base de datos NoSQL orientada a documentos. No usa tablas relacionales con esquema fijo (eso es propio de Azure SQL), ni genera archivos Parquet en un lago de datos ni archivos de texto separados por comas en Blob Storage, porque esos destinos son otras salidas distintas de Stream Analytics.",
+      "explanation_en": "The Stream Analytics output for Azure Cosmos DB writes the stream processing results as JSON into Cosmos DB containers, which is a document-oriented NoSQL database. It does not use relational tables with a fixed schema (that is how Azure SQL works), and it does not produce Parquet files in a data lake or comma-separated text files in Blob Storage, because those are different Stream Analytics outputs.",
+      "source": "Microsoft Learn — Azure Stream Analytics output to Azure Cosmos DB (https://learn.microsoft.com/en-us/azure/stream-analytics/stream-analytics-documentdb-output#basics-of-azure-cosmos-db-as-an-output-target)"
     },
     {
       "id": "q4601031",
@@ -119,139 +119,139 @@
       "id": "q4601033",
       "skill_id": "sk460302",
       "type": "multiple_choice",
-      "question_es": "¿Qué es BD clave-valor?",
-      "question_en": "What is key-value DB?",
+      "question_es": "Un hospital planea mover imágenes médicas que casi nunca consulta al nivel de archivo (archive) de Azure Blob Storage para reducir el coste de almacenamiento. El personal pregunta cuánto tardará en poder abrir un archivo una vez solicitado. ¿Qué debe esperar el equipo?",
+      "question_en": "A hospital plans to move rarely used medical images to the archive tier of Azure Blob Storage to cut storage costs. Staff ask how long it will take to open a file once it is requested. What should the team expect?",
       "options_es": [
-        "Almacena pares simples",
-        "Almacena imágenes según la especificación",
-        "Almacena números",
-        "Almacena texto"
+        "En segundos, porque las lecturas de archivo son tan rápidas como las del nivel caliente",
+        "La rehidratación a un nivel en línea puede tardar hasta 15 horas, según la prioridad",
+        "Solo cuando un técnico de soporte de Microsoft restaura los datos a mano",
+        "Tras cambiar la cuenta a almacenamiento con redundancia de zona para habilitar lecturas"
       ],
       "options_en": [
-        "Stores simple pairs",
-        "Stores images, per the specification",
-        "Stores numbers",
-        "Stores text"
+        "Within seconds, because archive reads are as fast as hot-tier reads",
+        "Rehydration to an online tier can take up to 15 hours, depending on priority",
+        "Only after a Microsoft support engineer restores the data manually",
+        "After switching the account to zone-redundant storage so that archived reads are enabled"
       ],
-      "correct_index": 0,
-      "explanation_es": "Una base de datos clave-valor almacena 'pares simples', es decir, cada elemento se identifica por una clave única asociada a un valor, sin imponer una estructura interna sobre ese valor. La opción 'almacena números' es incorrecta porque es demasiado restrictiva: el valor puede ser cualquier tipo de dato (texto, binario, JSON), no solo numérico.",
-      "explanation_en": "A key-value database stores 'simple pairs', meaning each item is identified by a unique key associated with a value, without imposing any internal structure on that value. The 'stores numbers' option is wrong because it is overly restrictive: the value can be any data type (text, binary, JSON), not only numeric.",
-      "source": "Microsoft Learn: https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/dp-900"
+      "correct_index": 1,
+      "explanation_es": "Correcto: el nivel de archivo es un nivel sin conexión con el menor coste de almacenamiento, pero mayor latencia; para leer un blob hay que rehidratarlo a un nivel en línea (caliente, frío o cool), y la documentación de Microsoft indica que puede tardar hasta 15 horas según la prioridad elegida. No se lee en segundos: la baja latencia es propia de los niveles en línea. Tampoco hace falta soporte de Microsoft, porque el propio cliente inicia la rehidratación. Y la redundancia de zona no habilita lecturas; de hecho, el nivel de archivo no es compatible con las cuentas ZRS.",
+      "explanation_en": "Correct: the archive tier is an offline tier with the lowest storage cost but higher latency; to read a blob it must be rehydrated to an online tier (hot, cool or cold), and Microsoft documentation says this can take up to 15 hours depending on the priority chosen. It is not readable in seconds: low latency belongs to the online tiers. No Microsoft support engineer is needed, since the customer starts the rehydration. And zone-redundant storage does not enable reads; in fact the archive tier is not supported on ZRS accounts.",
+      "source": "Microsoft Learn — Access tiers for blob data (https://learn.microsoft.com/en-us/azure/storage/blobs/access-tiers-overview#archive-access-tier)"
     },
     {
       "id": "q4601034",
       "skill_id": "sk460302",
       "type": "multiple_choice",
-      "question_es": "¿Qué es Redis?",
-      "question_en": "What is Redis?",
+      "question_es": "Un fabricante debe conservar durante años los datos originales en bruto de sus sensores, incluso después de procesarlos en su forma final, y casi nunca los lee. Quiere el menor coste de almacenamiento posible y acepta una recuperación más lenta y cara. ¿Qué nivel de acceso de Blob Storage encaja?",
+      "question_en": "A manufacturer must keep the original raw sensor data for years, even after it has been processed into its final usable form, and almost never reads it. It wants the lowest possible storage cost and accepts slower, costlier retrieval. Which Blob Storage access tier fits?",
       "options_es": [
-        "Servidor web según la especificación",
-        "Lenguaje programación",
-        "BD relacional",
-        "Caché memoria almacén datos"
+        "Nivel de acceso frecuente, con la menor latencia para datos que se leen sin parar",
+        "Nivel de acceso esporádico, pensado para datos que las aplicaciones aún leen y modifican todos los días",
+        "Nivel de archivo, con el menor coste de almacenamiento pero mayor coste y latencia de recuperación",
+        "Nivel de acceso frío, que mantiene los datos sin conexión hasta rehidratarlos"
       ],
       "options_en": [
-        "A web server, per the specification",
-        "A programming language",
-        "A relational database",
-        "An in-memory cache and data store"
+        "Hot tier, which gives the lowest latency for data that is read constantly",
+        "Cool tier, which suits data that is still read and modified every day by the applications",
+        "Archive tier, which has the lowest storage cost but higher retrieval cost and latency",
+        "Cold tier, which keeps the data offline until it is rehydrated"
       ],
-      "correct_index": 3,
-      "explanation_es": "Redis es correcto como 'caché en memoria y almacén de datos' porque es un motor en memoria usado principalmente para acelerar aplicaciones mediante caching, aunque también soporta persistencia y estructuras de datos como listas y conjuntos. La opción 'BD relacional' es incorrecta porque Redis no usa tablas con esquema fijo ni SQL: es un almacén clave-valor en memoria, no un motor relacional.",
-      "explanation_en": "Redis is correctly described as an 'in-memory cache and data store' because it is an in-memory engine used mainly to speed up applications through caching, while also supporting persistence and data structures like lists and sets. The 'relational DB' option is wrong because Redis does not use fixed-schema tables or SQL: it is an in-memory key-value store, not a relational engine.",
-      "source": "Microsoft Learn: https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/dp-900"
+      "correct_index": 2,
+      "explanation_es": "El nivel de archivo es el indicado para datos originales en bruto que deben conservarse y casi no se leen: ofrece el menor coste de almacenamiento, a cambio de mayores costes de recuperación y más latencia. El nivel de acceso frecuente optimiza la latencia para datos de uso constante y cuesta más de almacenar. El nivel esporádico está pensado para datos con acceso ocasional, no para datos que se usan a diario, y no es el más barato. El nivel frío es un nivel en línea: sus datos no están sin conexión, ese es el comportamiento del nivel de archivo.",
+      "explanation_en": "The archive tier is the one meant for original raw data that must be preserved and is hardly ever read: it has the lowest storage cost, in exchange for higher retrieval costs and more latency. The hot tier optimizes latency for constantly used data and costs more to store. The cool tier is aimed at occasionally accessed data, not data used every day, and it is not the cheapest. The cold tier is an online tier: its data is not offline, which is the behavior of the archive tier.",
+      "source": "Microsoft Learn — Access tiers for blob data (https://learn.microsoft.com/en-us/azure/storage/blobs/access-tiers-overview#archive-access-tier)"
     },
     {
       "id": "q4601035",
       "skill_id": "sk460303",
       "type": "multiple_choice",
-      "question_es": "¿Qué es BD gráfo?",
-      "question_en": "What is graph DB?",
+      "question_es": "Una tienda en línea quiere servir desde memoria las páginas de producto más consultadas, con latencia de submilisegundos, para aliviar su base de datos principal. ¿Qué servicio de Azure encaja mejor?",
+      "question_en": "An online store wants to serve its most viewed product pages from memory with submillisecond latency, to relieve its main database. Which Azure service fits best?",
       "options_es": [
-        "Almacena gráficas de forma predeterminada",
-        "Almacena diagramas",
-        "Almacena imágenes",
-        "Almacena nodos relaciones"
+        "Azure SQL Database, un servicio relacional que también almacena documentos JSON",
+        "Azure Cosmos DB for Table, creado para migrar cargas de Azure Table Storage",
+        "Azure Cosmos DB in Fabric, para analítica en tiempo real sobre datos NoSQL",
+        "Azure Managed Redis, almacén en memoria de latencia submilisegundo para caché"
       ],
       "options_en": [
-        "Stores charts, by default",
-        "Stores diagrams",
-        "Stores images",
-        "Stores nodes and relationships"
+        "Azure SQL Database, a relational service that also stores JSON documents",
+        "Azure Cosmos DB for Table, built to migrate existing Azure Table Storage workloads",
+        "Azure Cosmos DB in Fabric, for real-time analytics over NoSQL data",
+        "Azure Managed Redis, an in-memory store with submillisecond latency for caching"
       ],
       "correct_index": 3,
-      "explanation_es": "Una base de datos de grafo almacena 'nodos y relaciones' porque su modelo representa entidades como nodos y sus conexiones como aristas con propiedades, optimizando las consultas de recorrido entre entidades relacionadas. La opción 'almacena diagramas' es incorrecta porque confunde el concepto matemático de grafo (estructura de datos) con una representación visual o imagen de un diagrama.",
-      "explanation_en": "A graph database stores 'nodes and relationships' because its model represents entities as nodes and their connections as edges with properties, optimizing traversal queries between related entities. The 'stores diagrams' option is wrong because it confuses the mathematical concept of a graph (a data structure) with a visual diagram image.",
-      "source": "Microsoft Learn: https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/dp-900"
+      "explanation_es": "La documentación de Microsoft presenta Azure Managed Redis como un almacén en memoria con latencia de submilisegundos para caché, estado de sesión y publicación-suscripción; su ejemplo de uso es precisamente el almacenamiento en caché de páginas de producto de una tienda en línea. Azure SQL Database es un servicio relacional que aunque admite JSON no es una caché en memoria. Azure Cosmos DB for Table se usa sobre todo para migrar cargas existentes de Azure Table Storage. Azure Cosmos DB in Fabric sirve para analítica en tiempo real sobre datos NoSQL, no para acelerar páginas con una caché.",
+      "explanation_en": "Microsoft documentation presents Azure Managed Redis as an in-memory store with submillisecond latency for caching, session state and publish-subscribe, and its example use case is caching product pages for an e-commerce site. Azure SQL Database is a relational service that supports JSON but is not an in-memory cache. Azure Cosmos DB for Table is mainly used to migrate existing Azure Table Storage workloads. Azure Cosmos DB in Fabric serves real-time analytics over NoSQL data, not page acceleration through a cache.",
+      "source": "Microsoft Learn — Understand data models (https://learn.microsoft.com/en-us/azure/architecture/data-guide/technology-choices/understand-data-store-models#key-value-data-stores-a-id-key-value-data-stores-a)"
     },
     {
       "id": "q4601036",
       "skill_id": "sk460303",
       "type": "multiple_choice",
-      "question_es": "¿Caso uso BD gráfo?",
-      "question_en": "Graph DB use case?",
+      "question_es": "Un organismo público guarda en una base NoSQL el censo de millones de personas. Los atributos de cada persona se agrupan en nombre, dirección postal y datos de perfil, y una aplicación de envíos necesita leer solo la dirección postal sin recorrer todos los datos de la persona. ¿Qué modelo de datos encaja mejor?",
+      "question_en": "A public agency keeps a census of millions of people in a NoSQL database. Each person's attributes are grouped into name, mailing address, and profile data, and a mailing application needs to read only the mailing address without scanning all of the person's data. Which data model fits best?",
       "options_es": [
-        "Solo hojas cálculo según la especificación",
-        "Solo almacenamiento",
-        "Solo documentos",
-        "Redes sociales, recomendaciones"
+        "Un almacén de columna ancha, con una familia de columnas por cada grupo de atributos",
+        "Un almacén clave-valor, con un objeto serializado por cada persona",
+        "Un almacén de documentos, con cada persona guardada como un documento JSON e índices secundarios sobre campos",
+        "Un almacén de grafos, con las personas como nodos unidos por aristas de relación"
       ],
       "options_en": [
-        "Spreadsheets only, per the specification",
-        "Storage only",
-        "Documents only",
-        "Social networks, recommendation systems"
+        "A wide-column store, with a separate column family for each group of attributes",
+        "A key-value store, with one serialized object per person",
+        "A document store, with each person saved as one JSON document and secondary indexes on fields",
+        "A graph store, with people as nodes linked by relationship edges"
       ],
-      "correct_index": 3,
-      "explanation_es": "Las redes sociales y los sistemas de recomendación son el caso de uso típico de una base de grafo porque ambos dependen de recorrer relaciones complejas entre entidades (amistades, seguidores, productos comprados juntos), algo que un grafo resuelve de forma nativa y eficiente. La opción 'solo documentos' es incorrecta porque ese es el caso de uso de una base de datos documental, no de una orientada a grafos.",
-      "explanation_en": "Social networks and recommendation systems are the typical graph-database use case because both rely on traversing complex relationships between entities (friendships, followers, products bought together), which a graph model handles natively and efficiently. The 'documents only' option is wrong because that is the use case for a document database, not a graph-oriented one.",
-      "source": "Microsoft Learn: https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/dp-900"
+      "correct_index": 0,
+      "explanation_es": "Un almacén de columna ancha guarda familias de columnas, no solo columnas sueltas: cada grupo de atributos de una persona (nombre, dirección, perfil) puede ir en su propia familia y partición, ligado a la misma clave, de modo que la aplicación lee una sola familia sin recorrer todos los datos de la entidad. Un almacén clave-valor guarda un único objeto serializado por clave y está pensado para recuperar por clave, sin separar grupos de atributos. Un almacén de documentos guarda cada persona como un documento completo y destaca por consultar campos no clave con índices secundarios, no por leer grupos de columnas por separado. Un almacén de grafos modela objetos y relaciones para consultas que recorren la red, algo que este escenario no necesita.",
+      "explanation_en": "A wide-column store keeps column families, not just single columns: each group of a person's attributes (name, address, profile) can live in its own family and partition, tied to the same key, so the application reads one family without scanning all the data for the entity. A key-value store holds a single serialized object per key and is meant for retrieval by key, without separating attribute groups. A document store saves each person as a whole document and shines at querying non-key fields with secondary indexes, not at reading column groups separately. A graph store models objects and relationships for queries that traverse the network, which this scenario does not need.",
+      "source": "Microsoft Learn — Choose an analytical data store in Azure (https://learn.microsoft.com/en-us/azure/architecture/data-guide/technology-choices/analytical-data-stores#choose-an-analytical-data-store)"
     },
     {
       "id": "q4601037",
       "skill_id": "sk460303",
       "type": "multiple_choice",
-      "question_es": "¿Qué es BD series tiempo?",
-      "question_en": "What is time-series DB?",
+      "question_es": "Una empresa ya ejecuta una aplicación sobre Azure Table Storage y quiere migrar esa carga de trabajo a otro servicio NoSQL de Azure conservando la compatibilidad con la API de Table Storage. ¿Qué servicio encaja mejor?",
+      "question_en": "A company already runs an application on Azure Table Storage and wants to migrate that workload to another Azure NoSQL service while keeping compatibility with the Table Storage API. Which service fits best?",
       "options_es": [
-        "Almacena fechas en este contexto",
-        "Almacena horas",
-        "Almacena números",
-        "Almacena datos marca tiempo"
+        "Azure Managed Redis, un almacén en memoria para caché",
+        "Azure DocumentDB, una base de datos compatible con el protocolo de MongoDB",
+        "Azure Cosmos DB for Table, compatible con la API de Table Storage",
+        "Azure Cosmos DB en Fabric, una base NoSQL con analítica integrada de Fabric"
       ],
       "options_en": [
-        "Stores dates, in this context",
-        "Stores hours",
-        "Stores numbers",
-        "Stores timestamped data"
+        "Azure Managed Redis, an in-memory store for caching and session state",
+        "Azure DocumentDB, a database with MongoDB wire protocol compatibility",
+        "Azure Cosmos DB for Table, which offers Table Storage API compatibility",
+        "Azure Cosmos DB in Fabric, a NoSQL database with built-in Fabric analytics"
       ],
-      "correct_index": 3,
-      "explanation_es": "Una base de datos de series de tiempo almacena 'datos con marca de tiempo' porque está optimizada para escrituras secuenciales de mediciones asociadas a un instante concreto, como sensores IoT o métricas de sistema. La opción 'almacena horas' es incorrecta porque es demasiado restrictiva: la granularidad puede ser cualquier unidad (milisegundos, días), no solo horas.",
-      "explanation_en": "A time-series database stores 'timestamped data' because it is optimized for sequential writes of measurements tied to a specific instant, such as IoT sensors or system metrics. The 'stores hours' option is wrong because it is overly restrictive: the granularity can be any unit (milliseconds, days), not only hours.",
-      "source": "Microsoft Learn: https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/dp-900"
+      "correct_index": 2,
+      "explanation_es": "Azure Cosmos DB for Table está pensado para migrar cargas de trabajo existentes de Azure Table Storage porque ofrece compatibilidad con la API de Table Storage, así que la aplicación sigue hablando el mismo protocolo. Azure Managed Redis es un almacén en memoria para caché y estado de sesión, no un destino de migración de Table Storage. Azure DocumentDB sirve para aplicaciones que usan controladores de MongoDB. Azure Cosmos DB en Fabric se orienta a analítica en tiempo real sobre datos NoSQL, no a conservar la API de Table Storage.",
+      "explanation_en": "Azure Cosmos DB for Table is meant for migrating existing Azure Table Storage workloads because it offers Table Storage API compatibility, so the application keeps speaking the same API. Azure Managed Redis is an in-memory store for caching and session state, not a migration target for Table Storage. Azure DocumentDB serves applications that use MongoDB drivers and the MongoDB wire protocol. Azure Cosmos DB in Fabric is aimed at real-time analytics over NoSQL data, not at preserving the Table Storage API.",
+      "source": "Microsoft Learn — Understand data models (https://learn.microsoft.com/en-us/azure/architecture/data-guide/technology-choices/understand-data-store-models#key-value-data-stores-a-id-key-value-data-stores-a)"
     },
     {
       "id": "q4601038",
       "skill_id": "sk460304",
       "type": "multiple_choice",
-      "question_es": "¿Qué es almacenamiento blobs?",
-      "question_en": "What is blob storage?",
+      "question_es": "Un minorista guarda los datos de sus clientes en una base de datos SQL de Azure y en un archivo CSV, y quiere que Azure Data Factory los cargue en Azure Cosmos DB for NoSQL con la actividad de copia. ¿Qué admite el conector?",
+      "question_en": "A retailer keeps its customer records in an Azure SQL database and a CSV file, and wants Azure Data Factory to load them into Azure Cosmos DB for NoSQL with the Copy activity. What does the connector support?",
       "options_es": [
-        "BD relacional según la especificación",
-        "Caché memoria de forma predeterminada",
-        "Servidor aplicaciones en la mayoría de los casos",
-        "Almacenamiento objetos binarios grandes"
+        "Solo archivos JSON como origen, por lo que no admite ningún dato tabular",
+        "Copiar únicamente entre dos colecciones de Azure Cosmos DB",
+        "Copiar desde un conjunto de datos tabular, como una base SQL o un CSV",
+        "Importar datos tabulares solo tras convertirlos a Parquet en otro servicio"
       ],
       "options_en": [
-        "A relational database, per the specification",
-        "An in-memory cache, by default",
-        "An application server, in most cases",
-        "Storage for large binary objects"
+        "Only JSON files as sources, so tabular data is not accepted",
+        "Copying only between two Azure Cosmos DB collections",
+        "Copying from a tabular dataset, such as a SQL database or a CSV file",
+        "Importing tabular data only after converting it to Parquet in another service"
       ],
-      "correct_index": 3,
-      "explanation_es": "El almacenamiento de blobs sirve para guardar 'objetos binarios grandes' como imágenes, vídeos o copias de seguridad, sin necesidad de una estructura de filas y columnas. La opción 'servidor de aplicaciones' es incorrecta porque Blob Storage es un servicio de almacenamiento pasivo, no un entorno de cómputo que ejecute lógica de aplicación.",
-      "explanation_en": "Blob storage is used to hold 'large binary objects' such as images, videos, or backups, without needing a row-and-column structure. The 'application server' option is wrong because Blob Storage is a passive storage service, not a compute environment that runs application logic.",
-      "source": "Microsoft Learn: https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/dp-900"
+      "correct_index": 2,
+      "explanation_es": "La documentación de Microsoft indica que el conector de Azure Cosmos DB for NoSQL permite importar y exportar documentos JSON tal cual, o copiar datos desde o hacia un conjunto de datos tabular, por ejemplo una base de datos SQL o un archivo CSV. No se limita a archivos JSON, no se restringe a copias entre colecciones de Cosmos DB y no exige convertir los datos a Parquet antes de cargarlos.",
+      "explanation_en": "Microsoft's documentation says the Azure Cosmos DB for NoSQL connector can import and export JSON documents as-is, or copy data from or to a tabular dataset, for example a SQL database or a CSV file. It is not limited to JSON files, it is not restricted to copies between Cosmos DB collections, and it does not require converting the data to Parquet before loading it.",
+      "source": "Microsoft Learn — Copy and transform data in Azure Cosmos DB for NoSQL by using Azure Data Factory (https://learn.microsoft.com/en-us/azure/data-factory/connector-azure-cosmos-db#supported-capabilities)"
     },
     {
       "id": "q4601039",

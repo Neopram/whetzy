@@ -27,24 +27,24 @@
       "id": "q4601002",
       "skill_id": "sk460101",
       "type": "multiple_choice",
-      "question_es": "¿Diferencia datos estructurados no estructurados?",
-      "question_en": "Structured vs unstructured?",
+      "question_es": "Una empresa construye su plataforma en Microsoft Fabric y necesita que los eventos de telemetría de miles de dispositivos lleguen a OneLake en tiempo real, mediante el centro de Real-Time Intelligence. ¿Qué característica debe usar para esa ingesta?",
+      "question_en": "A company builds its platform on Microsoft Fabric and needs telemetry events from thousands of devices to reach OneLake in real time, through the Real-Time Intelligence hub. Which feature should it use for that ingestion?",
       "options_es": [
-        "No estructurados baratos como resultado",
-        "Sin diferencia",
-        "Estructurados organizados, no no",
-        "Estructurados lentos"
+        "Canalizaciones de Data Factory para cargas ETL y ELT por lotes que se ejecutan según un horario",
+        "Procedimientos almacenados en el entorno SQL de Fabric que aplican lógica de negocio o transformaciones por lotes",
+        "Eventstreams, que ofrecen ingesta en tiempo real mediante el centro de Real-Time Intelligence",
+        "Accesos directos, que referencian datos externos sin copiarlos en OneLake"
       ],
       "options_en": [
-        "Unstructured data is cheaper, as a result",
-        "No difference",
-        "Structured data is organized, unstructured is not",
-        "Structured data is slow"
+        "Data Factory pipelines for batch ETL and ELT loads that run on a schedule",
+        "Stored procedures run in the Fabric SQL environment to apply business logic or batch transformations",
+        "Eventstreams, which provide real-time ingestion through the Real-Time Intelligence hub",
+        "Shortcuts, which reference external data without copying it into OneLake"
       ],
       "correct_index": 2,
-      "explanation_es": "Los datos estructurados siguen un esquema fijo (filas y columnas) que facilita su organización y consulta, mientras que los no estructurados (texto libre, imágenes, audio) carecen de ese modelo predefinido. La opción \"sin diferencia\" es incorrecta porque ambos tipos difieren precisamente en su nivel de organización y en cómo pueden consultarse.",
-      "explanation_en": "Structured data follows a fixed schema (rows and columns) that makes it easy to organize and query, while unstructured data (free text, images, audio) lacks that predefined model. The option \"no difference\" is incorrect because the two types differ precisely in their level of organization and how they can be queried.",
-      "source": "Microsoft Learn: https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/dp-900"
+      "explanation_es": "La documentación de Microsoft indica que los eventstreams se usan para la ingesta en tiempo real a través del centro de Real-Time Intelligence. Data Factory está pensado para canalizaciones ETL y ELT por lotes, no para flujos continuos de eventos. Los procedimientos almacenados aplican lógica de negocio o transformaciones por lotes sobre tablas que ya están en OneLake, no ingieren datos. Los accesos directos permiten acceder a datos externos sin copiarlos, por lo que no llevan los eventos a OneLake.",
+      "explanation_en": "Microsoft's documentation says eventstreams are used for real-time ingestion through the Real-Time Intelligence hub. Data Factory is meant for batch ETL and ELT pipelines, not continuous event flows. Stored procedures apply business logic or batch transformations on tables already in OneLake; they do not ingest data. Shortcuts give access to external data without copying it, so they do not bring the events into OneLake.",
+      "source": "Microsoft Learn — Disaster recovery architecture for an Azure data platform (https://learn.microsoft.com/en-us/azure/architecture/data-guide/disaster-recovery/dr-for-azure-data-platform-architecture#data-flow)"
     },
     {
       "id": "q4601003",
@@ -73,70 +73,70 @@
       "id": "q4601004",
       "skill_id": "sk460101",
       "type": "multiple_choice",
-      "question_es": "¿Qué es OLTP?",
-      "question_en": "What is OLTP?",
+      "question_es": "Un equipo de una cadena de tiendas recibe lecturas de sensores de sus neveras. Quiere ejecutar un pequeño trozo de código personalizado cada vez que llega una lectura nueva, para limpiar el dato o iniciar un aviso, sin administrar servidores. ¿Qué servicio de Azure encaja mejor?",
+      "question_en": "A retail chain team receives readings from its refrigeration sensors. It wants to run a small piece of custom code each time a new reading arrives, to clean the value or start an alert, without managing servers. Which Azure service fits best?",
       "options_es": [
-        "Protocolo como resultado",
-        "Lenguaje programación en general",
-        "Tipo red en este contexto",
-        "Procesamiento transacciones línea"
+        "Azure Synapse Analytics, un almacén de datos para análisis SQL a gran escala",
+        "Azure Functions, cómputo sin servidor que ejecuta código ante eventos",
+        "Azure Data Lake Storage, almacén escalable de archivos",
+        "Azure SQL Database, una base de datos relacional totalmente administrada sobre SQL Server"
       ],
       "options_en": [
-        "A protocol, as a result",
-        "A programming language, in general",
-        "A type of network, in this context",
-        "Online transaction processing"
+        "Azure Synapse Analytics, a data warehouse for large-scale SQL analytics",
+        "Azure Functions, serverless compute that runs code when events occur",
+        "Azure Data Lake Storage, a scalable store for raw files",
+        "Azure SQL Database, a fully managed relational database built on the SQL Server engine"
       ],
-      "correct_index": 3,
-      "explanation_es": "OLTP (Online Transaction Processing) es un modelo de procesamiento diseñado para manejar muchas transacciones cortas en tiempo real, como ventas o reservas. La opción \"protocolo\" es incorrecta porque OLTP no es un protocolo de comunicación de red, sino un tipo de carga de trabajo y arquitectura de bases de datos.",
-      "explanation_en": "OLTP (Online Transaction Processing) is a processing model designed to handle many short transactions in real time, such as sales or bookings. The option \"protocol\" is incorrect because OLTP is not a network communication protocol, but a type of workload and database architecture.",
-      "source": "Microsoft Learn: https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/dp-900"
+      "correct_index": 1,
+      "explanation_es": "Azure Functions es un servicio de cómputo sin servidor para procesamiento orientado a eventos, útil para tareas ligeras como transformar datos o desencadenar flujos de trabajo a partir de eventos en tiempo real. Azure Synapse Analytics es un servicio de almacenamiento de datos y análisis a gran escala, no ejecuta código por cada evento. Azure Data Lake Storage solo guarda archivos y no ejecuta código. Azure SQL Database es una base de datos relacional administrada que almacena y consulta datos, no una plataforma para ejecutar código ante cada lectura.",
+      "explanation_en": "Azure Functions is a serverless compute service for event-driven processing, useful for lightweight tasks such as transforming data or triggering workflows based on real-time events. Azure Synapse Analytics is a large-scale data warehousing and analytics service; it does not run code for each event. Azure Data Lake Storage only stores files and does not execute code. Azure SQL Database is a managed relational database that stores and queries data, not a platform for running code on every reading.",
+      "source": "Microsoft Learn — Choose a stream processing technology in Azure (https://learn.microsoft.com/en-us/azure/architecture/data-guide/technology-choices/stream-processing#stream-processing)"
     },
     {
       "id": "q4601005",
       "skill_id": "sk460102",
       "type": "multiple_choice",
-      "question_es": "¿Qué es data warehouse?",
-      "question_en": "What is data warehouse?",
+      "question_es": "Los analistas de una cadena de tiendas ejecutan a demanda consultas analíticas complejas sobre la misma base de datos de pedidos que usa la caja, y las ventas se ralentizan. ¿Qué enfoque resuelve el problema?",
+      "question_en": "The analysts of a retail chain run complex on-demand analytical queries against the same order-entry database the checkout uses, and sales slow down. Which approach solves the problem?",
       "options_es": [
-        "Repositorio análisis histórico",
-        "Almacén archivos de forma predeterminada",
-        "BD transaccional",
-        "Servidor aplicaciones"
+        "Dejar que los analistas ejecuten sus consultas en la propia base de datos de pedidos, programadas en horas punta",
+        "Bloquear los cálculos de agregación sobre grandes volúmenes para que solo lleguen consultas simples a la base de datos",
+        "Sustituir la base de datos de pedidos por una tabla dinámica que los analistas actualizan a mano",
+        "Copiar los datos a un sistema OLAP para que las consultas analíticas no afecten a las transacciones"
       ],
       "options_en": [
-        "A repository for historical analysis",
-        "A file store, by default",
-        "A transactional database",
-        "An application server"
+        "Let analysts run their queries on the order-entry database itself, scheduled during peak hours",
+        "Block aggregate calculations over large data volumes so only simple queries reach the database",
+        "Replace the order-entry database with a pivot table that analysts refresh by hand",
+        "Copy the data into an OLAP system so analytical queries run without affecting transactions"
       ],
-      "correct_index": 0,
-      "explanation_es": "Un data warehouse es un repositorio optimizado para el análisis histórico, que integra y agrega datos de múltiples fuentes para consultas analíticas (OLAP). La opción \"BD transaccional\" es incorrecta porque una base de datos transaccional está optimizada para operaciones frecuentes de inserción y actualización de datos operativos actuales (OLTP), no para el análisis histórico.",
-      "explanation_en": "A data warehouse is a repository optimized for historical analysis, integrating and aggregating data from multiple sources for analytical queries (OLAP). The option \"transactional DB\" is incorrect because a transactional database is optimized for frequent inserts and updates of current operational data (OLTP), not for historical analysis.",
-      "source": "Microsoft Learn: https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/dp-900"
+      "correct_index": 3,
+      "explanation_es": "La documentación de Microsoft indica que OLAP se usa cuando hay que ejecutar consultas analíticas complejas y a demanda con rapidez, sin afectar negativamente a los sistemas OLTP; por eso los datos se copian a un sistema OLAP. Lanzar las consultas sobre la base de pedidos en horas punta es justo lo que provoca la ralentización. Bloquear las agregaciones sobre grandes volúmenes elimina el análisis en lugar de resolverlo, y OLAP está pensado precisamente para esos cálculos. Una tabla dinámica actualizada a mano no sustituye a una base de datos transaccional ni ofrece un sistema analítico.",
+      "explanation_en": "Microsoft's documentation says OLAP is used when you need to run complex analytical, on-demand queries rapidly without negatively affecting OLTP systems, so the data is copied into an OLAP system. Running the queries on the order-entry database at peak hours is exactly what causes the slowdown. Blocking aggregations over large volumes removes the analysis instead of solving it, and OLAP is designed precisely for those calculations. A hand-refreshed pivot table neither replaces a transactional database nor provides an analytical system.",
+      "source": "Microsoft Learn — Online analytical processing (https://learn.microsoft.com/en-us/azure/architecture/data-guide/relational-data/online-analytical-processing#when-to-use-this-solution)"
     },
     {
       "id": "q4601006",
       "skill_id": "sk460102",
       "type": "multiple_choice",
-      "question_es": "¿OLTP vs OLAP?",
-      "question_en": "OLTP vs OLAP?",
+      "question_es": "Un administrador de nube tiene el rol integrado Contributor sobre una cuenta de almacenamiento de Azure, con el que gestiona la cuenta. El equipo ahora quiere que lea los datos de los blobs mediante Microsoft Entra ID. ¿Qué hace falta?",
+      "question_en": "A cloud administrator holds the built-in Contributor role on an Azure storage account, which lets them manage the account. The team now wants them to read the blob data through Microsoft Entra ID. What is needed?",
       "options_es": [
-        "OLTP transaccional, OLAP analítico",
-        "Ambas transaccionales en este contexto",
-        "Ambas analíticas",
-        "Sin diferencia"
+        "Asignarle un rol de acceso a datos, como Storage Blob Data Reader",
+        "Nada, porque Contributor ya abarca los datos de blobs",
+        "Ascenderlo a Owner, que incluye acceso a los datos de blobs",
+        "Añadirlo al rol Administrador global de Microsoft Entra ID, que cubre los datos"
       ],
       "options_en": [
-        "OLTP is transactional, OLAP is analytical",
-        "Both are transactional, in this context",
-        "Both are analytical",
-        "No difference"
+        "Assign a data-access role such as Storage Blob Data Reader",
+        "Nothing, since Contributor already covers blob data",
+        "Promote them to Owner, which includes access to the blob data",
+        "Add them to the Global Administrator role in Microsoft Entra ID, which covers the data"
       ],
       "correct_index": 0,
-      "explanation_es": "OLTP gestiona transacciones operativas frecuentes (inserciones y actualizaciones), mientras que OLAP procesa consultas analíticas sobre datos históricos agregados. La opción \"sin diferencia\" es incorrecta porque ambos modelos están optimizados para cargas de trabajo distintas y no son intercambiables.",
-      "explanation_en": "OLTP manages frequent operational transactions (inserts and updates), while OLAP processes analytical queries over aggregated historical data. The option \"no difference\" is incorrect because both models are optimized for different workloads and are not interchangeable.",
-      "source": "Microsoft Learn: https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/dp-900"
+      "explanation_es": "Según la documentación de Microsoft, solo los roles definidos explícitamente para acceso a datos permiten acceder a los datos de blobs mediante Microsoft Entra ID, y Storage Blob Data Reader es uno de ellos. Contributor y Owner gestionan la cuenta de almacenamiento, pero no dan acceso a los datos de blobs por Entra ID, así que ni dejarlo como está ni ascenderlo a Owner resuelve el caso. El rol Administrador global de Microsoft Entra ID administra el directorio, no concede acceso a los datos de Azure Storage.",
+      "explanation_en": "Microsoft documentation says only roles explicitly defined for data access let a security principal reach blob data through Microsoft Entra ID, and Storage Blob Data Reader is one of them. Contributor and Owner manage the storage account but do not grant access to blob data via Entra ID, so neither leaving it as is nor promoting to Owner solves the case. The Global Administrator role manages the directory and does not grant access to Azure Storage data.",
+      "source": "Microsoft Learn — Authorize access to blobs by using Microsoft Entra ID (https://learn.microsoft.com/en-us/azure/storage/blobs/authorize-access-azure-active-directory#azure-built-in-roles-for-blobs)"
     },
     {
       "id": "q4601007",
@@ -165,47 +165,47 @@
       "id": "q4601008",
       "skill_id": "sk460102",
       "type": "multiple_choice",
-      "question_es": "¿Qué es normalización?",
-      "question_en": "What is normalization?",
+      "question_es": "Los usuarios de negocio de un minorista crean informes a partir de un almacén de datos con muchas tablas relacionadas difíciles de entender. Les cuesta saber cómo se unen las tablas y quieren analizar los datos rápidamente sin dominar esas relaciones. ¿Qué debe ofrecer el equipo de datos?",
+      "question_en": "Business users at a retailer build reports from a data warehouse whose many related tables are hard to understand. They struggle with how the tables join and want to analyze the data quickly without mastering those relationships. What should the data team provide?",
       "options_es": [
-        "Encriptación en general",
-        "Organizar datos reducir redundancia",
-        "Copia seguridad según la especificación",
-        "Compresión"
+        "Dar a cada usuario acceso de lectura a las tablas OLTP sin procesar para que escriban sus propios joins",
+        "Ofrecer un modelo semántico que abstrae las relaciones entre tablas",
+        "Mover las tablas a Azure Table storage para quitar relaciones",
+        "Programar más ejecuciones de ETL que copien los datos"
       ],
       "options_en": [
-        "Encryption, in general",
-        "Organizing data to reduce redundancy",
-        "A backup, per the specification",
-        "Compression"
+        "Give every user read access to the raw OLTP tables so they write their own joins",
+        "Provide a semantic model that abstracts the relationships between tables",
+        "Move the tables into Azure Table storage to remove relationships",
+        "Schedule more frequent ETL runs that copy the data"
       ],
       "correct_index": 1,
-      "explanation_es": "La normalización es una técnica de diseño de bases de datos que organiza las tablas y sus relaciones para reducir la redundancia de datos. La opción \"copia de seguridad\" es incorrecta porque una copia de seguridad protege los datos ante pérdidas, algo sin relación con el diseño relacional que busca eliminar duplicidad.",
-      "explanation_en": "Normalization is a database design technique that organizes tables and their relationships to reduce data redundancy. The option \"backup\" is incorrect because a backup protects data against loss, which is unrelated to the relational design goal of eliminating duplication.",
-      "source": "Microsoft Learn: https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/dp-900"
+      "explanation_es": "Un modelo semántico abstrae la complejidad de las relaciones entre tablas, de modo que los usuarios de negocio analizan los datos rápidamente sin saber cómo se unen. Dar tablas OLTP sin procesar traslada la complejidad de los joins a los usuarios y carga el sistema transaccional. Mover los datos a Azure Table storage, un almacén NoSQL, no ofrece un modelo apto para negocio sobre datos relacionales. Ejecutar más ETL solo refresca las copias de los datos y no oculta las relaciones.",
+      "explanation_en": "A semantic model abstracts the complexity of the relationships between tables, so business users can analyze data quickly without knowing how the tables join. Giving users raw OLTP tables pushes the join complexity onto them and burdens the transactional system. Moving data to Azure Table storage, a NoSQL store, does not provide a business-friendly model over relational data. Running ETL more often only refreshes the copies of the data and does nothing to hide the relationships.",
+      "source": "Microsoft Learn — Online analytical processing (https://learn.microsoft.com/en-us/azure/architecture/data-guide/relational-data/online-analytical-processing#when-to-use-this-solution)"
     },
     {
       "id": "q4601009",
       "skill_id": "sk460103",
       "type": "multiple_choice",
-      "question_es": "¿Qué es esquema BD?",
-      "question_en": "What is schema?",
+      "question_es": "Los informes ejecutivos de una empresa se alimentan solo de datos estructurados y depurados, organizados en esquemas relacionales, y los paneles deben responder con baja latencia. ¿Qué almacén de datos encaja mejor?",
+      "question_en": "A company's executive reports draw only on structured, curated data organized into relational schemas, and the dashboards must respond with low latency. Which data store fits best?",
       "options_es": [
-        "Estructura tablas relaciones",
-        "Copia seguridad de forma predeterminada",
-        "Registro transacciones",
-        "Archivo configuración"
+        "Un data lake, porque su procesamiento en el momento de la consulta da la menor latencia",
+        "Azure Blob Storage, porque su espacio de nombres plano encaja con tablas relacionales de informes",
+        "Un data warehouse, porque sirve datos estructurados preprocesados con baja latencia",
+        "Un data lake, porque guarda archivos multimedia sin procesar al menor coste"
       ],
       "options_en": [
-        "The structure of tables and their relationships",
-        "A backup, by default",
-        "A transaction log",
-        "A configuration file"
+        "A data lake, because its query-time processing gives the lowest latency",
+        "Azure Blob Storage, because its flat namespace suits curated relational reporting tables",
+        "A data warehouse, because it serves preprocessed structured data with low latency",
+        "A data lake, because it keeps raw media files at the lowest storage cost"
       ],
-      "correct_index": 0,
-      "explanation_es": "Un esquema de base de datos define la estructura de las tablas, columnas y relaciones entre ellas. La opción \"archivo de configuración\" es incorrecta porque un archivo de configuración almacena parámetros de funcionamiento de una aplicación, no la definición de las estructuras de datos de una base de datos.",
-      "explanation_en": "A database schema defines the structure of tables, columns, and the relationships between them. The option \"configuration file\" is incorrect because a configuration file stores an application's operating parameters, not the definition of a database's data structures.",
-      "source": "Microsoft Learn: https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/dp-900"
+      "correct_index": 2,
+      "explanation_es": "Un data warehouse almacena datos estructurados y depurados en esquemas relacionales y los transforma al cargarlos, por lo que responde con baja latencia a consultas de informes y BI. Un data lake guarda datos en bruto de cualquier tipo y transforma al consultar, lo que implica mayor latencia. Blob Storage es un almacén de objetos de espacio plano para datos no estructurados, no un almacén de tablas relacionales para informes. Guardar multimedia sin procesar a bajo coste es una ventaja del lake, pero no responde a la necesidad de baja latencia sobre datos relacionales.",
+      "explanation_en": "A data warehouse holds structured, curated data in relational schemas and transforms it at load time, so it answers reporting and BI queries with low latency. A data lake keeps raw data of any type and transforms at query time, which means higher latency. Blob Storage is a flat-namespace object store for unstructured data, not a relational store for reporting tables. Keeping raw media cheaply is a data lake strength, but it does not address low latency over relational data.",
+      "source": "Microsoft Learn — What is a data lake? (https://learn.microsoft.com/en-us/azure/architecture/data-guide/scenarios/data-lake#event-streaming-and-iot-scenarios)"
     },
     {
       "id": "q4601010",
@@ -257,70 +257,70 @@
       "id": "q4601012",
       "skill_id": "sk460104",
       "type": "multiple_choice",
-      "question_es": "¿Qué es índice BD?",
-      "question_en": "What is index?",
+      "question_es": "Un arquitecto de datos decide dónde residirán físicamente los datos de una solución de análisis en Microsoft Fabric. ¿Qué elemento de Fabric actúa solo como capa de inteligencia sobre los datos empresariales y no se usa como almacén físico de datos?",
+      "question_en": "A data architect is deciding where the physical data of a Microsoft Fabric analytics solution will live. Which Fabric item acts only as an intelligence layer over enterprise data and is not used as a physical data store?",
       "options_es": [
-        "Estructura acelera búsquedas",
-        "Registro en la mayoría de los casos",
-        "Copia seguridad",
-        "Archivo datos"
+        "Un lakehouse, que almacena físicamente datos para cargas analíticas",
+        "Un almacén de datos, que almacena físicamente datos analíticos",
+        "Un eventhouse, que almacena físicamente datos para cargas analíticas",
+        "Un modelo semántico, que añade una capa de inteligencia sobre datos"
       ],
       "options_en": [
-        "A structure that speeds up searches",
-        "A record, in most cases",
-        "A backup",
-        "A data file"
+        "A lakehouse, which physically stores data for analytical workloads",
+        "A data warehouse, which physically stores analytical data",
+        "An eventhouse, which physically stores data for analytical workloads",
+        "A semantic model, which adds an intelligence layer over the data"
       ],
-      "correct_index": 0,
-      "explanation_es": "Un índice es una estructura auxiliar que acelera las búsquedas en una tabla al evitar recorrerla por completo. La opción \"registro\" es incorrecta porque un registro es una fila de datos almacenados, mientras que el índice es una estructura separada que apunta a esos registros para localizarlos más rápido.",
-      "explanation_en": "An index is an auxiliary structure that speeds up searches on a table by avoiding a full scan. The option \"record\" is incorrect because a record is a row of stored data, while an index is a separate structure that points to those records to locate them faster.",
-      "source": "Microsoft Learn: https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/dp-900"
+      "correct_index": 3,
+      "explanation_es": "Un modelo semántico actúa como capa de inteligencia sobre los datos empresariales, pero no se usa como almacén físico de datos, así que los datos deben residir en otro sitio. Los lakehouses, los almacenes de datos y los eventhouses son almacenes de datos analíticos principales de Microsoft Fabric que guardan los datos físicamente, por lo que ninguno es el elemento que solo se sitúa por encima de los datos.",
+      "explanation_en": "A semantic model serves as an intelligence layer over enterprise data, but it is not used as a physical data store, so the data must live elsewhere. Lakehouses, data warehouses and eventhouses are primary analytical data stores in Microsoft Fabric that hold data physically, so none of them is the item that only sits on top of the data.",
+      "source": "Microsoft Learn — Choose an analytical data store in Microsoft Fabric (https://learn.microsoft.com/en-us/azure/architecture/data-guide/technology-choices/fabric-analytical-data-stores#overview-of-primary-analytical-data-stores-in-microsoft-fabric)"
     },
     {
       "id": "q4601013",
       "skill_id": "sk460104",
       "type": "multiple_choice",
-      "question_es": "¿Ventaja índices?",
-      "question_en": "Advantage of indexes?",
+      "question_es": "Una empresa diseña un sistema OLAP tradicional para que los analistas examinen los totales de ventas por producto, región y mes. ¿Cómo organiza sus datos tradicionalmente un sistema así?",
+      "question_en": "A company designs a traditional OLAP system so that analysts can examine sales totals by product, region and month. How does such a system traditionally organize its data?",
       "options_es": [
-        "Reduce coste almacenamiento de forma predeterminada",
-        "Mejora rendimiento consultas",
-        "Facilita compresión",
-        "Aumenta seguridad"
+        "En cubos de datos multidimensionales que admiten consultas y análisis complejos",
+        "En tablas totalmente normalizadas, optimizadas para registros individuales",
+        "En pares clave-valor particionados por cliente para búsquedas puntuales",
+        "En una cola de mensajes que conserva cada evento de pedido hasta que un consumidor lo lee"
       ],
       "options_en": [
-        "Reduces storage cost, by default",
-        "Improves query performance",
-        "Makes compression easier",
-        "Increases security"
+        "In multidimensional data cubes that support complex queries and analysis",
+        "In fully normalized tables optimized for individual record entries",
+        "In key-value pairs partitioned by customer ID for point lookups",
+        "In a message queue that retains each order event until a consumer reads it"
       ],
-      "correct_index": 1,
-      "explanation_es": "La principal ventaja de los índices es que mejoran el rendimiento de las consultas, ya que permiten localizar filas sin recorrer toda la tabla. La opción \"reduce coste de almacenamiento\" es incorrecta porque, en realidad, un índice ocupa espacio adicional en disco; su beneficio es de velocidad de consulta, no de ahorro de almacenamiento.",
-      "explanation_en": "The main advantage of indexes is that they improve query performance by allowing rows to be located without scanning the entire table. The option \"reduces storage cost\" is incorrect because an index actually takes up extra disk space; its benefit is query speed, not storage savings.",
-      "source": "Microsoft Learn: https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/dp-900"
+      "correct_index": 0,
+      "explanation_es": "La documentación de Microsoft indica que los sistemas OLAP usan tradicionalmente cubos de datos multidimensionales para organizar los datos y apoyar consultas y análisis complejos, como los totales por producto, región y mes. Las tablas normalizadas y optimizadas para registros individuales describen las bases de datos OLTP, que no están pensadas para el análisis. Los pares clave-valor para búsquedas puntuales y una cola de mensajes con eventos de pedido no son la forma en que OLAP organiza los datos analíticos.",
+      "explanation_en": "Microsoft documents that OLAP systems traditionally use multidimensional data cubes to organize data so complex queries and analysis, such as totals by product, region and month, run efficiently. Fully normalized tables optimized for individual record entries describe OLTP databases, which are not designed for analysis. Key-value pairs partitioned for point lookups and a message queue holding order events are not how OLAP organizes analytical data.",
+      "source": "Microsoft Learn — Online analytical processing (https://learn.microsoft.com/en-us/azure/architecture/data-guide/relational-data/online-analytical-processing)"
     },
     {
       "id": "q4601014",
       "skill_id": "sk460104",
       "type": "multiple_choice",
-      "question_es": "¿Qué es vista BD?",
-      "question_en": "What is view?",
+      "question_es": "Una startup lanza una aplicación móvil que debe registrar los pedidos de sus clientes a medida que ocurren, y su equipo necesita un almacén de datos de Azure que cumpla los requisitos básicos de procesamiento de transacciones. ¿Qué servicio encaja?",
+      "question_en": "A startup launches a mobile app that must record customer orders as they happen, and its team needs an Azure data store that meets the core requirements for transaction processing. Which service fits?",
       "options_es": [
-        "Respaldo de forma predeterminada",
-        "Archivo configuración",
-        "Consulta guardada personalizada",
-        "Copia datos"
+        "Azure Analysis Services, que aloja modelos semánticos para consultas analíticas",
+        "Azure Cosmos DB, un almacén operativo que administra datos transaccionales",
+        "Power BI, que crea informes interactivos a partir de datos modelados",
+        "Azure Data Factory, que orquesta el movimiento de datos entre sistemas"
       ],
       "options_en": [
-        "A backup, by default",
-        "A configuration file",
-        "A saved, custom query",
-        "A data copy"
+        "Azure Analysis Services, which hosts semantic models for analytical queries",
+        "Azure Cosmos DB, an operational data store that manages transaction data",
+        "Power BI, which builds interactive reports from modeled data",
+        "Azure Data Factory, which orchestrates data movement between systems"
       ],
-      "correct_index": 2,
-      "explanation_es": "Una vista es una consulta guardada y personalizada que presenta datos de una o varias tablas como si fuera una tabla virtual. La opción \"respaldo\" es incorrecta porque un respaldo es una copia de los datos para recuperarlos ante pérdidas, no una consulta reutilizable para presentar información.",
-      "explanation_en": "A view is a saved, custom query that presents data from one or more tables as if it were a virtual table. The option \"backup\" is incorrect because a backup is a copy of the data for recovery in case of loss, not a reusable query for presenting information.",
-      "source": "Microsoft Learn: https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/dp-900"
+      "correct_index": 1,
+      "explanation_es": "Azure Cosmos DB figura entre los almacenes de datos de Azure que cumplen los requisitos básicos de OLTP y de gestión de datos transaccionales, así que sirve para registrar pedidos en tiempo real. Azure Analysis Services pertenece al lado analítico (OLAP): aloja modelos para consultas, no registra transacciones. Power BI visualiza datos ya modelados y no los almacena de forma transaccional. Azure Data Factory solo orquesta el movimiento de datos entre sistemas.",
+      "explanation_en": "Azure Cosmos DB is among the Azure data stores that meet the core requirements for OLTP and the management of transaction data, so it suits recording orders as they happen. Azure Analysis Services belongs to the analytical (OLAP) side: it hosts models for queries and does not record transactions. Power BI visualizes data that is already modeled and is not a transactional store. Azure Data Factory only orchestrates the movement of data between systems.",
+      "source": "Microsoft Learn — Online transaction processing (OLTP) (https://learn.microsoft.com/en-us/azure/architecture/data-guide/relational-data/online-transaction-processing#oltp-in-azure)"
     },
     {
       "id": "q460101_001",

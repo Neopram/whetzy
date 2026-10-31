@@ -119,24 +119,24 @@
       "id": "q4601020",
       "skill_id": "sk460202",
       "type": "multiple_choice",
-      "question_es": "¿Ventaja SQL Database?",
-      "question_en": "SQL Database advantage?",
+      "question_es": "Una empresa traslada muchas cargas de trabajo pequeñas y poco intensivas de SQL Server a Azure SQL Managed Instance. Quiere alojarlas sin consolidarlo todo en una única instancia más grande. ¿Qué opción de implementación encaja?",
+      "question_en": "A company is moving many small, low-compute SQL Server workloads to Azure SQL Managed Instance. It wants to host them without consolidating everything into one larger instance. Which deployment option fits?",
       "options_es": [
-        "No requiere SQL en este contexto",
-        "Mantenimiento automático escalabilidad",
-        "Solo bajo coste de forma predeterminada",
-        "Acceso gratuito"
+        "Una única instancia administrada más grande que consolida todas las cargas de trabajo",
+        "Un grupo elástico de Azure SQL Database con una base de datos única por carga",
+        "Un grupo de instancias con varias instancias administradas en una máquina virtual",
+        "SQL Server en Azure VM con una máquina virtual independiente por carga"
       ],
       "options_en": [
-        "It doesn't require SQL, in this context",
-        "Automatic maintenance and scalability",
-        "Only low cost, by default",
-        "Free access"
+        "A single larger managed instance that consolidates all the workloads together",
+        "An Azure SQL Database elastic pool with one single database per workload",
+        "An instance pool, running several managed instances on one virtual machine",
+        "SQL Server on Azure VMs with a separate virtual machine for each workload"
       ],
-      "correct_index": 1,
-      "explanation_es": "La principal ventaja de Azure SQL Database es que Microsoft gestiona automáticamente el mantenimiento, los parches y el escalado de recursos, sin intervención manual del cliente. Decir que 'no requiere SQL' es incorrecto porque sigue siendo un motor relacional que se consulta y administra mediante SQL estándar.",
-      "explanation_en": "The main advantage of Azure SQL Database is that Microsoft automatically handles maintenance, patching, and resource scaling without manual customer intervention. Saying it 'does not require SQL' is wrong because it is still a relational engine queried and managed with standard SQL.",
-      "source": "Microsoft Learn: https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/dp-900"
+      "correct_index": 2,
+      "explanation_es": "Un grupo de instancias permite implementar varias instancias administradas de SQL en la misma máquina virtual, de modo que las cargas pequeñas y poco intensivas pasan a la nube sin consolidarse en una única instancia más grande. Una sola instancia grande es justo la consolidación que la empresa quiere evitar. Un grupo elástico pertenece a Azure SQL Database y agrupa bases de datos únicas, no instancias administradas, así que no conserva el ámbito de instancia de cada carga. SQL Server en Azure VM es IaaS: obliga a administrar una máquina virtual por carga, y no es la opción de instancia administrada que la empresa eligió.",
+      "explanation_en": "An instance pool lets you deploy several SQL managed instances on the same virtual machine, so smaller and less compute-intensive workloads can move to the cloud without being consolidated into one larger managed instance. A single larger instance is exactly the consolidation the company wants to avoid. An elastic pool belongs to Azure SQL Database and groups single databases, not managed instances, so it does not keep instance-level scope for each workload. SQL Server on Azure VMs is IaaS: it gives one virtual machine per workload to administer, which is not the managed instance deployment option the company chose.",
+      "source": "Microsoft Learn — Azure SQL glossary of terms (https://learn.microsoft.com/en-us/azure/azure-sql/glossary-terms#azure-sql-managed-instance)"
     },
     {
       "id": "q4601021",
@@ -165,116 +165,116 @@
       "id": "q4601022",
       "skill_id": "sk460202",
       "type": "multiple_choice",
-      "question_es": "¿SQL Database vs VM?",
-      "question_en": "SQL Database vs VM?",
+      "question_es": "Un equipo ejecuta SQL Server en una máquina virtual de Azure y dedica horas a aplicar parches, actualizar versiones, configurar copias de seguridad y montar la disponibilidad. Decide pasar a Azure SQL Managed Instance para reducir esa carga de gestión. ¿Qué pasa a ofrecer el servicio por sí mismo?",
+      "question_en": "A team runs SQL Server on an Azure virtual machine and spends hours applying patches, upgrading versions, configuring backups and setting up availability. It decides to move to Azure SQL Managed Instance to reduce that management overhead. What does the service now provide on its own?",
       "options_es": [
-        "Database caro según la especificación",
-        "Database administrado, VM requiere administración",
-        "VM fácil en la mayoría de los casos",
-        "Sin diferencia como resultado"
+        "Diseñar las tablas, los índices y las consultas de la aplicación",
+        "Instalar un agente de supervisión personalizado en el sistema operativo subyacente, que el servicio expone a los clientes",
+        "Parches y actualizaciones de versión automáticos, copias de seguridad y alta disponibilidad",
+        "Convertir la aplicación a otro motor de base de datos antes del traslado"
       ],
       "options_en": [
-        "SQL Database is expensive, per the specification",
-        "SQL Database is managed, the VM requires you to manage it",
-        "The VM is easy, in most cases",
-        "No difference, as a result"
+        "Designing the tables, indexes and queries of the application",
+        "Installing a custom monitoring agent on the underlying operating system, which the service exposes to customers",
+        "Automatic patching and version updates, automated backups and high availability",
+        "Converting the application to a different database engine before moving"
       ],
-      "correct_index": 1,
-      "explanation_es": "La diferencia clave es el nivel de administración: SQL Database es un servicio totalmente administrado por Microsoft, mientras que SQL Server en una VM requiere que el cliente administre el sistema operativo y el propio motor. Decir que 'no hay diferencia' es incorrecto porque ambos modelos difieren precisamente en quién asume esa responsabilidad operativa.",
-      "explanation_en": "The key difference is the level of management: SQL Database is fully managed by Microsoft, while SQL Server on a VM requires the customer to manage the operating system and the engine itself. Saying 'there is no difference' is wrong because the two models differ exactly in who takes on that operational responsibility.",
-      "source": "Microsoft Learn: https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/dp-900"
+      "correct_index": 2,
+      "explanation_es": "Azure SQL Managed Instance es un servicio PaaS que incorpora aplicación automática de parches y actualizaciones de versión, copias de seguridad automatizadas y alta disponibilidad, lo que reduce de forma drástica la carga de administración frente a SQL Server en una máquina virtual. Diseñar tablas, índices y consultas sigue siendo trabajo del equipo de la aplicación. El acceso al sistema operativo para instalar agentes propios es una característica de SQL Server en Azure VMs, no de la instancia administrada. Convertir la aplicación a otro motor no hace falta, porque Managed Instance ofrece una compatibilidad casi total con el motor de SQL Server.",
+      "explanation_en": "Azure SQL Managed Instance is a PaaS service that includes automatic patching and version updates, automated backups and high availability, which drastically reduces management overhead compared with SQL Server on a virtual machine. Designing tables, indexes and queries remains the application team's work. Operating system access to install custom agents is a feature of SQL Server on Azure VMs, not of the managed instance. Converting the application to another engine is not needed, because Managed Instance offers near 100% compatibility with the SQL Server engine.",
+      "source": "Microsoft Learn — What is Azure SQL Managed Instance? (https://learn.microsoft.com/en-us/azure/azure-sql/managed-instance/sql-managed-instance-paas-overview#overview)"
     },
     {
       "id": "q4601023",
       "skill_id": "sk460203",
       "type": "multiple_choice",
-      "question_es": "¿Qué es Azure DB PostgreSQL?",
-      "question_en": "What is PostgreSQL?",
+      "question_es": "Una startup crea aplicaciones de IA sobre un modelo de datos relacional y operativo, y necesita búsqueda vectorial nativa dentro del ecosistema de Microsoft Fabric. ¿Qué servicio encaja?",
+      "question_en": "A startup is building AI apps on an operational, relational data model and needs native vector search inside the Microsoft Fabric ecosystem. Which service fits?",
       "options_es": [
-        "Servidor web de forma predeterminada",
-        "Almacén blobs",
-        "BD PostgreSQL administrada",
-        "Caché memoria"
+        "Azure SQL Managed Instance, pensada para migrar SQL Server tal cual",
+        "Azure Database for MySQL, un servicio para aplicaciones web ligeras",
+        "Azure SQL Database Hyperscale, para lectura distribuida global",
+        "SQL Database in Fabric, con búsqueda nativa de vectores para IA"
       ],
       "options_en": [
-        "A web server, by default",
-        "A blob store",
-        "A managed PostgreSQL database",
-        "An in-memory cache"
+        "Azure SQL Managed Instance, built for lift-and-shift of SQL Server",
+        "Azure Database for MySQL, a managed service for lightweight web apps",
+        "Azure SQL Database Hyperscale, for global read distribution",
+        "SQL Database in Fabric, with native vector search for AI apps"
       ],
-      "correct_index": 2,
-      "explanation_es": "Azure Database for PostgreSQL es un servicio PaaS que ofrece una base de datos PostgreSQL administrada, con parches, copias de seguridad y alta disponibilidad gestionados por Azure. La opción 'almacén de blobs' es incorrecta porque eso describe Azure Blob Storage, no un motor de base de datos relacional.",
-      "explanation_en": "Azure Database for PostgreSQL is a PaaS service that provides a managed PostgreSQL database, with patching, backups, and high availability handled by Azure. The 'blob storage' option is wrong because that describes Azure Blob Storage, not a relational database engine.",
-      "source": "Microsoft Learn: https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/dp-900"
+      "correct_index": 3,
+      "explanation_es": "SQL Database in Fabric es una base de datos transaccional para desarrolladores, basada en SQL Database, que permite crear una base operativa en Fabric con búsqueda vectorial nativa para aplicaciones de IA. Azure SQL Managed Instance está orientada a migrar aplicaciones SQL Server con cambios mínimos de código. Azure Database for MySQL se dirige a aplicaciones web ligeras. SQL Database Hyperscale sirve a aplicaciones distribuidas globalmente con alto rendimiento de lectura. Ninguna de las tres se presenta como la base operativa de Fabric con búsqueda vectorial nativa.",
+      "explanation_en": "SQL Database in Fabric is a developer-friendly transactional database, based on SQL Database, that creates an operational database in Fabric with native vector search for AI apps. Azure SQL Managed Instance targets migrating SQL Server apps with minimal code changes. Azure Database for MySQL targets lightweight web apps. SQL Database Hyperscale serves globally distributed apps that need high read throughput. None of the three is described as the operational Fabric database with native vector search.",
+      "source": "Microsoft Learn — Understand data models (https://learn.microsoft.com/en-us/azure/architecture/data-guide/technology-choices/understand-data-store-models#select-an-azure-service-for-relational-data-stores)"
     },
     {
       "id": "q4601024",
       "skill_id": "sk460203",
       "type": "multiple_choice",
-      "question_es": "¿Qué es Azure DB MySQL?",
-      "question_en": "What is MySQL?",
+      "question_es": "Una empresa de reservas de viajes sirve su aplicación a usuarios de varios continentes. La aplicación necesita un alto rendimiento de lectura y la empresa quiere seguir en el motor de SQL Server. ¿Qué servicio de Azure encaja mejor?",
+      "question_en": "A travel-booking company serves its application to users on several continents. The app needs high read throughput, and the company wants to stay on the SQL Server engine. Which Azure service fits best?",
       "options_es": [
-        "Servidor aplicaciones",
-        "BD MySQL administrada",
-        "Almacén datos",
-        "Motor búsqueda"
+        "SQL Database (Hyperscale), con geo-replicación y escalabilidad de lectura multirregión",
+        "Azure Database for MySQL, servicio administrado para webs ligeras",
+        "Azure SQL Managed Instance, un SQL Server casi completo para migraciones lift-and-shift",
+        "Azure Database for PostgreSQL, servicio administrado para analítica de código abierto"
       ],
       "options_en": [
-        "An application server",
-        "A managed MySQL database",
-        "A data store",
-        "A search engine"
+        "SQL Database (Hyperscale), with geo-replication and multi-region read scalability",
+        "Azure Database for MySQL, a managed service for lightweight web apps",
+        "Azure SQL Managed Instance, a near-complete SQL Server for lift-and-shift migrations",
+        "Azure Database for PostgreSQL, a managed service for open-source analytics workloads"
       ],
-      "correct_index": 1,
-      "explanation_es": "Azure Database for MySQL es un servicio de base de datos MySQL totalmente administrado por Azure, compatible con el motor MySQL estándar pero sin que el cliente gestione la infraestructura subyacente. 'Motor de búsqueda' es incorrecto porque eso describiría a un servicio como Azure Cognitive Search, no un sistema de gestión de bases de datos relacionales.",
-      "explanation_en": "Azure Database for MySQL is a fully managed MySQL database service on Azure, compatible with the standard MySQL engine but without the customer managing the underlying infrastructure. 'Search engine' is wrong because that would describe a service like Azure Cognitive Search, not a relational database management system.",
-      "source": "Microsoft Learn: https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/dp-900"
+      "correct_index": 0,
+      "explanation_es": "SQL Database (Hyperscale) es el nivel pensado para distribución global: ofrece escalabilidad de lectura multirregión, geo-replicación y autoescalado rápido, y su caso típico es una aplicación distribuida globalmente que exige alto rendimiento de lectura, sin salir del motor de SQL Server. Azure Database for MySQL es para aplicaciones web ligeras y no usa el motor de SQL Server. SQL Managed Instance es ideal para migrar aplicaciones SQL Server existentes con pocos cambios, no para distribución global. Azure Database for PostgreSQL se orienta a cargas de código abierto y analítica, y tampoco es SQL Server.",
+      "explanation_en": "SQL Database (Hyperscale) is the tier built for global distribution: it offers multi-region read scalability, geo-replication and rapid autoscaling, and its typical use case is a globally distributed app that needs high read throughput, while staying on the SQL Server engine. Azure Database for MySQL is meant for lightweight web apps and does not use the SQL Server engine. SQL Managed Instance is ideal for migrating existing SQL Server apps with minimal code changes, not for global distribution. Azure Database for PostgreSQL targets open-source and analytics workloads and is not SQL Server either.",
+      "source": "Microsoft Learn — Understand data models (https://learn.microsoft.com/en-us/azure/architecture/data-guide/technology-choices/understand-data-store-models#select-an-azure-service-for-relational-data-stores)"
     },
     {
       "id": "q4601025",
       "skill_id": "sk460203",
       "type": "multiple_choice",
-      "question_es": "¿Qué es MariaDB Azure?",
-      "question_en": "What is MariaDB?",
+      "question_es": "Una startup va a crear desde cero una aplicación SaaS moderna y quiere un back end relacional administrado, basado en el motor de SQL Server y escalable. ¿Qué servicio encaja mejor?",
+      "question_en": "A startup is building a brand-new, modern SaaS application from scratch and wants a managed, scalable relational back end based on the SQL Server engine. Which service fits best?",
       "options_es": [
-        "BD relacional código abierto",
-        "Almacén blobs según la especificación",
-        "Solo Windows",
-        "Servicio red"
+        "Azure SQL Managed Instance, pensado para migrar aplicaciones SQL Server heredadas con pocos cambios",
+        "Azure SQL Database, un servicio relacional administrado para apps nativas de la nube",
+        "Azure Database for MySQL, un servicio para aplicaciones web ligeras",
+        "Azure Database for PostgreSQL, un servicio para análisis de código abierto"
       ],
       "options_en": [
-        "An open-source relational database",
-        "A blob store, per the specification",
-        "Windows only",
-        "A network service"
+        "Azure SQL Managed Instance, built for lift-and-shift of legacy SQL Server apps",
+        "Azure SQL Database, a managed relational service for cloud-native apps",
+        "Azure Database for MySQL, a service for lightweight web apps",
+        "Azure Database for PostgreSQL, a service for open-source analytics workloads"
       ],
-      "correct_index": 0,
-      "explanation_es": "MariaDB es una base de datos relacional de código abierto, bifurcada de MySQL, y Azure Database for MariaDB ofrece ese motor como servicio administrado. La opción 'solo Windows' es incorrecta porque MariaDB es multiplataforma y, como servicio PaaS, el sistema operativo subyacente ni siquiera lo gestiona el cliente.",
-      "explanation_en": "MariaDB is an open-source relational database forked from MySQL, and Azure Database for MariaDB offers that engine as a managed service. The 'Windows only' option is wrong because MariaDB is cross-platform and, as a PaaS offering, the customer does not even manage the underlying operating system.",
-      "source": "Microsoft Learn: https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/dp-900"
+      "correct_index": 1,
+      "explanation_es": "Azure SQL Database es una base de datos relacional administrada para aplicaciones modernas nativas de la nube que usan el motor de SQL Server; su caso típico es crear una aplicación SaaS con un back end SQL escalable. Azure SQL Managed Instance está pensado para migrar aplicaciones heredadas con pocos cambios, no para crear una aplicación nueva. Azure Database for MySQL se orienta a aplicaciones web ligeras y Azure Database for PostgreSQL a cargas de código abierto y analíticas; ninguno usa el motor de SQL Server.",
+      "explanation_en": "Azure SQL Database is a managed relational database for modern cloud-native applications that use the SQL Server engine; its typical use case is building a SaaS application on a scalable SQL back end. Azure SQL Managed Instance is meant for migrating legacy applications with minimal changes, not for building a new one. Azure Database for MySQL targets lightweight web apps and Azure Database for PostgreSQL targets open-source and analytics workloads; neither uses the SQL Server engine.",
+      "source": "Microsoft Learn — Understand data models (https://learn.microsoft.com/en-us/azure/architecture/data-guide/technology-choices/understand-data-store-models#select-an-azure-service-for-relational-data-stores)"
     },
     {
       "id": "q4601026",
       "skill_id": "sk460204",
       "type": "multiple_choice",
-      "question_es": "¿Qué es replicación?",
-      "question_en": "What is replication?",
+      "question_es": "El sistema de gestión de pedidos de una tienda en línea funciona sobre una base de datos relacional y su volumen de escrituras crece más de lo que un solo servidor puede atender. Según la documentación de Microsoft, ¿qué exige escalar horizontalmente una base de datos relacional?",
+      "question_en": "An online retailer's order-management system runs on a relational database and its write volume keeps growing beyond what one server can handle. According to Microsoft guidance, what does scaling a relational database horizontally require?",
       "options_es": [
-        "Comprimir datos de forma predeterminada",
-        "Copiar datos múltiples ubicaciones",
-        "Encriptar datos",
-        "Copia única"
+        "Cambiar las tablas a esquema en lectura para que las escrituras ya no se validen",
+        "Fragmentar o particionar los datos entre varias instancias de base de datos para escalar",
+        "Renunciar a las garantías ACID, ya que los motores relacionales no pueden usar más de un nodo",
+        "Fusionar todas las tablas en una sola tabla ancha para que ya no hagan falta joins"
       ],
       "options_en": [
-        "Compressing data, by default",
-        "Copying data across multiple locations",
-        "Encrypting data",
-        "A single copy"
+        "Switching the tables to schema-on-read so that writes are no longer validated",
+        "Sharding or partitioning the data across several database instances to scale out",
+        "Dropping ACID guarantees, since relational engines cannot run on more than one node",
+        "Merging all tables into one wide table so joins are no longer needed"
       ],
       "correct_index": 1,
-      "explanation_es": "La replicación consiste en copiar y sincronizar datos entre múltiples ubicaciones o instancias para mejorar disponibilidad y tolerancia a fallos. 'Copia única' es incorrecto porque es justo lo opuesto: la replicación implica mantener varias copias sincronizadas, no una sola.",
-      "explanation_en": "Replication consists of copying and synchronizing data across multiple locations or instances to improve availability and fault tolerance. 'Single copy' is wrong because it is the exact opposite: replication means keeping several copies in sync, not just one.",
-      "source": "Microsoft Learn: https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/dp-900"
+      "explanation_es": "La documentación de Microsoft indica que el escalado horizontal de una base de datos relacional requiere fragmentación (sharding) o particionado de los datos. Cambiar a esquema en lectura es falso: las bases relacionales aplican el esquema al escribir y lo mantienen. Renunciar a ACID tampoco es necesario: las transacciones ACID son una fortaleza del modelo relacional. Fusionar todo en una tabla ancha no es el mecanismo de escalado; la normalización solo encarece los joins en vistas de lectura desnormalizadas.",
+      "explanation_en": "Microsoft documentation says that scaling a relational database horizontally requires sharding or partitioning the data. Switching to schema-on-read is wrong: relational databases apply the schema on write and keep it. Dropping ACID is not needed either, since ACID transactions are a strength of the relational model. Merging everything into one wide table is not the scaling mechanism; normalization only makes joins costlier for read-heavy denormalized views.",
+      "source": "Microsoft Learn — Understand data models (https://learn.microsoft.com/en-us/azure/architecture/data-guide/technology-choices/understand-data-store-models#relational-data-stores)"
     },
     {
       "id": "q4601027",

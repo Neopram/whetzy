@@ -188,24 +188,24 @@
       "id": "q4401033",
       "skill_id": "sk440203",
       "type": "multiple_choice",
-      "question_es": "¿SQL Database vs SQL en VM?",
-      "question_en": "SQL Database vs Server on VM?",
+      "question_es": "Una empresa ejecuta una aplicación crítica y quiere la máxima disponibilidad y durabilidad para su cuenta de almacenamiento, incluida la lectura de datos si falla la región primaria. ¿Qué opción de redundancia recomienda Microsoft?",
+      "question_en": "A company runs a business-critical application and wants the maximum availability and durability for its storage account, including reading data if the primary region fails. Which redundancy option does Microsoft recommend?",
       "options_es": [
-        "Database administrado",
-        "Database caro según la especificación",
-        "VM fácil",
-        "Sin diferencia"
+        "Almacenamiento con redundancia local (LRS), con todas las copias en un único centro de datos",
+        "Almacenamiento con redundancia de zona (ZRS), con copias en zonas de una sola región",
+        "Redundancia geográfica de zona con acceso de lectura (RA-GZRS), con zonas y secundaria legible",
+        "Almacenamiento con redundancia geográfica (GRS), con LRS en la primaria y sin lectura en la secundaria"
       ],
       "options_en": [
-        "Managed database",
-        "Expensive database",
-        "Easy VM",
-        "No difference"
+        "Locally redundant storage (LRS), with all copies kept in a single datacenter",
+        "Zone-redundant storage (ZRS), with copies across zones of one region only",
+        "Read-access geo-zone-redundant storage (RA-GZRS), with zones in the primary and a readable secondary",
+        "Geo-redundant storage (GRS), which keeps LRS in the primary region and has no read access to the secondary"
       ],
-      "correct_index": 0,
-      "explanation_es": "Frente a SQL Server en una VM, Azure SQL Database es la opción administrada: Microsoft aplica parches, backups y alta disponibilidad automáticamente, mientras que en la VM el cliente administra el sistema operativo y el motor de base de datos. Decir que 'no hay diferencia' ignora esa diferencia central de responsabilidad operativa.",
-      "explanation_en": "Compared to SQL Server on a VM, Azure SQL Database is the managed option: Microsoft handles patching, backups and high availability automatically, while on the VM the customer manages the OS and database engine. Claiming 'no difference' ignores that core difference in operational responsibility.",
-      "source": "Microsoft Learn: https://learn.microsoft.com/en-us/training/paths/azure-fundamentals/"
+      "correct_index": 2,
+      "explanation_es": "Microsoft recomienda RA-GZRS para la máxima disponibilidad y durabilidad: la región primaria es redundante entre zonas, los datos se copian a una región secundaria y esta se puede leer si la primaria sufre una interrupción. LRS guarda todas las copias en un solo centro de datos y ZRS no sale de una región, así que ninguno protege ante una caída regional. GRS replica a otra región, pero usa LRS en la primaria y no ofrece lectura en la secundaria.",
+      "explanation_en": "Microsoft recommends RA-GZRS for maximum availability and durability: the primary region is zone-redundant, data is copied to a secondary region, and that secondary can be read if the primary has an outage. LRS keeps every copy in one datacenter and ZRS stays within one region, so neither protects against a regional outage. GRS replicates to another region but uses LRS in the primary and offers no read access to the secondary.",
+      "source": "Microsoft Learn — Azure storage disaster recovery planning and failover (https://learn.microsoft.com/en-us/azure/storage/common/storage-disaster-recovery-guidance#geo-redundant-storage-and-failover)"
     },
     {
       "id": "q4401034",

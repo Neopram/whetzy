@@ -303,24 +303,24 @@
       "id": "q430113_044",
       "skill_id": "sk430113",
       "type": "multiple_choice",
-      "question_es": "Un equipo analiza archivos de audio y vídeo de hasta 1 GB cada uno, que llegan de uno en uno a lo largo del día. Nadie espera el resultado de inmediato y el coste es una prioridad. ¿Qué opción de inferencia de SageMaker AI encaja mejor según la guía de buenas prácticas de costes?",
-      "question_en": "A team analyzes audio and video files of up to 1 GB each, which arrive one at a time throughout the day. Nobody is waiting for the result right away and cost is a priority. Which SageMaker AI inference option fits best according to the cost best-practices guidance?",
+      "question_es": "Una tienda en línea sirve su modelo de recomendaciones desde un endpoint en tiempo real de SageMaker AI. El tráfico crece mucho durante el día y casi desaparece por la noche, y el equipo no quiere redimensionar el cómputo a mano ni pagar por capacidad sin usar. ¿Qué capacidad encaja?",
+      "question_en": "An online store serves its recommendation model from a SageMaker AI real-time endpoint. Traffic climbs sharply during the day and nearly vanishes at night, and the team does not want to resize compute by hand or pay for unused capacity. Which capability fits?",
       "options_es": [
-        "Inferencia asíncrona, pensada para archivos grandes que toleran la espera y en los que el coste pesa mucho",
-        "Inferencia en tiempo real, que mantiene una instancia siempre disponible con latencia baja y constante",
-        "Inferencia serverless, que absorbe tráfico síncrono irregular y cobra solo la duración de cada solicitud",
-        "Inferencia por lotes, que procesa un conjunto de datos completo en un trabajo offline sin endpoint persistente"
+        "El escalado automático del endpoint, que ajusta el cómputo según el tráfico entrante",
+        "SageMaker Neo, que recompila el modelo para procesadores de destino concretos",
+        "Inference Recommender, que compara instancias candidatas antes del despliegue",
+        "Un Savings Plan, que cambia un compromiso de uso horario constante por tarifas menores durante uno o tres años"
       ],
       "options_en": [
-        "Asynchronous inference, meant for large workloads that tolerate waiting and put cost first",
-        "Real-time inference, which keeps an instance always available for low, consistent latency",
-        "Serverless inference, which absorbs irregular synchronous traffic and bills only for each request's duration",
-        "Batch inference, which scores an entire dataset in an offline job with no persistent endpoint"
+        "Automatic scaling of the endpoint, which adjusts compute to match incoming traffic",
+        "SageMaker Neo, which recompiles the model for specific target processors",
+        "Inference Recommender, which benchmarks candidate instances before deployment",
+        "A Savings Plan, which trades a steady hourly usage commitment for lower rates over one or three years"
       ],
       "correct_index": 0,
-      "explanation_es": "La guía de costes reserva la inferencia asíncrona para trabajos que manejan hasta 1 GB por elemento (texto, imagen, vídeo o audio), no necesitan baja latencia y son sensibles al coste; los archivos del equipo cumplen las tres condiciones. La inferencia en tiempo real se destina a cargas de latencia baja y constante con tráfico predecible, y se paga la instancia mientras está activa, justo lo que este equipo no necesita. La inferencia serverless se recomienda para cargas síncronas con tráfico irregular que admiten variaciones de latencia, no para tareas asíncronas con ficheros grandes. La inferencia por lotes es para procesar sin endpoint persistente un gran conjunto de datos de forma offline, y aquí los archivos llegan sueltos durante el día.",
-      "explanation_en": "The cost guidance reserves asynchronous inference for jobs that handle up to 1 GB per item (text, image, video or audio), do not need low latency and are sensitive to cost; the team's files meet all three conditions. Real-time inference is meant for low, consistent latency with predictable traffic, and the instance is paid for while it is running, which is exactly what this team does not need. Serverless inference is recommended for synchronous workloads with spiky traffic that can accept latency variation, not for asynchronous jobs with large files. Batch inference is for working through a large dataset offline without a persistent endpoint, whereas here the files trickle in one by one during the day.",
-      "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/inference-cost-optimization.html"
+      "explanation_es": "El escalado automático de SageMaker AI ajusta de forma dinámica los recursos de cómputo del endpoint según los patrones de tráfico, de modo que solo se paga por lo que se usa en cada momento y no hay que redimensionar a mano. Neo optimiza el modelo para el hardware de destino, pero no cambia la capacidad con la demanda. Inference Recommender solo hace pruebas de carga previas para elegir instancias, no reacciona al tráfico real. Un Savings Plan reduce la tarifa a cambio de un compromiso de uso constante, así que no adapta el cómputo a las subidas y bajadas.",
+      "explanation_en": "SageMaker AI automatic scaling dynamically adjusts the endpoint's compute resources to traffic patterns, so the team pays only for what is in use at each moment and never resizes by hand. Neo optimizes the model for target hardware but does not change capacity as demand moves. Inference Recommender only runs load tests beforehand to choose instances and does not react to live traffic. A Savings Plan lowers the rate in exchange for a steady usage commitment, so it does not adapt compute to the rises and falls.",
+      "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/deploy-model.html"
     },
     {
       "id": "q430113_045",

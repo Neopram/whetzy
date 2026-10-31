@@ -64,9 +64,14 @@ TEMPLATE_EXPLANATIONS = (re.compile(r"^[^.:]{3,80}: la respuesta correcta es"), 
 # Cuarta familia (§7 n.º 7, 2026-10-31): definiciones de una línea de AZ-900, AI-901 y DP-900 cuyos distractores
 # eran una sola palabra genérica repetida en muchas preguntas («What is SOC 2?» → «Database», «VM»). En la práctica
 # de certificación de Azure y MLA un distractor así no tiene sitio; la coletilla se quita antes de comparar.
-ONE_WORD_SACK = {"database", "storage", "vm", "vms", "a web server", "web server"}
+ONE_WORD_SACK = {
+    "database", "storage", "vm", "vms", "a web server", "web server",
+    # §7 n.º 8 (2026-10-31): las mismas, con otras palabras genéricas y sufijos que la regex no quitaba.
+    "no difference", "a backup", "an application server", "images only", "storage only", "a programming language",
+    "only copying", "only storing", "tables only", "stores images", "stores numbers",
+}
 ONE_WORD_TRACKS = ("track43", "track44", "track45", "track46")
-_COLETILLA = re.compile(r"\s*\b(in general|in most cases|according to the specification|as a result|typically|in practice)\b\.?$")
+_COLETILLA = re.compile(r"\s*\b(in general|in most cases|according to the specification|as a result|typically|in practice|by default|per the specification)\b\.?$")
 
 
 def one_word_sack_hits() -> list[str]:
@@ -113,3 +118,33 @@ def template_hits() -> list[str]:
 def test_no_template_distractors() -> None:
     hits = template_hits()
     assert not hits, f"{len(hits)} preguntas con distractores de plantilla: {hits[:20]}"
+
+
+# §7 n.º 8 (2026-10-31): q4401053 llevaba options_en copiadas en español y la guarda de idioma, que busca tildes y
+# palabras función, no la vio. En AZ-900, AI-901 y DP-900 una lista de opciones EN idéntica a la ES solo es válida si
+# son nombres de producto o acrónimos; estas son todas las que hay hoy, leídas una a una.
+ALLOW_IDENTICAL = {
+    "q4401005", "q4401012", "q4401014", "q4401021", "q440204_012", "q440202_017", "q440204_014", "q460102_003",
+    "q460102_004", "q460101_005", "q460101_012", "q460101_015", "q460101_018", "q460103_022", "q460104_023",
+    "q460203_018", "q460203_023", "q4601039", "q460301_033", "q460303_035", "q460303_038", "q460304_034", "q460403_042",
+}
+
+
+def identical_option_hits() -> list[str]:
+    hits: list[str] = []
+    root = _content_root() / "questions"
+    for qfile in sorted(root.rglob("*.json")):
+        if not qfile.parent.name.startswith(("track44", "track45", "track46")):
+            continue
+        payload = json.loads(qfile.read_text(encoding="utf-8"))
+        items = payload if isinstance(payload, list) else payload.get("questions", [])
+        for q in items:
+            es, en = q.get("options_es"), q.get("options_en")
+            if es and es == en and q.get("id") not in ALLOW_IDENTICAL:
+                hits.append(str(q.get("id")))
+    return sorted(set(hits))
+
+
+def test_no_untranslated_identical_options() -> None:
+    hits = identical_option_hits()
+    assert not hits, f"{len(hits)} preguntas con options_en idénticas a options_es y fuera de la lista: {hits[:20]}"

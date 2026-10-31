@@ -1027,24 +1027,24 @@
       "id": "q430116_068",
       "skill_id": "sk430116",
       "type": "multiple_choice",
-      "question_es": "Un equipo de ML quiere saber si las predicciones de su modelo en producción siguen siendo correctas, comparándolas con los resultados reales que ya conoce. ¿Qué tipo de monitoreo de Model Monitor debe configurar?",
-      "question_en": "An ML team wants to confirm that its production model's predictions remain correct by comparing them with known real outcomes. Which Model Monitor monitoring type should it configure?",
+      "question_es": "Un equipo aloja un contenedor de preprocesamiento seguido de un contenedor de modelo como pipeline de inferencia en serie en un único endpoint de SageMaker y activa Model Monitor. ¿A qué nivel captura y analiza los datos Model Monitor?",
+      "question_en": "A team hosts a preprocessing container followed by a model container as a serial inference pipeline on one SageMaker endpoint and turns on Model Monitor. At what level does Model Monitor capture and analyze the data?",
       "options_es": [
-        "Calidad del modelo, que une predicciones capturadas con etiquetas reales almacenadas en S3",
-        "Calidad de datos, que contrasta las estadísticas de las entradas con las de un conjunto de referencia",
-        "Deriva de sesgo, que vigila el sesgo presente en las predicciones que genera el modelo",
-        "Deriva de atribución de características, que sigue los cambios en la atribución de cada característica"
+        "Se rechaza la monitorización, porque los pipelines con varios contenedores no se admiten",
+        "La captura y el análisis abarcan el pipeline como unidad, no cada contenedor",
+        "Cada contenedor se captura y analiza por separado, con su propio informe de deriva por paso",
+        "Solo se vigila la salida del último contenedor, no la entrada del pipeline"
       ],
       "options_en": [
-        "Model quality, which merges captured predictions with actual labels stored in Amazon S3",
-        "Data quality, which compares the statistics of incoming inputs against those of a reference dataset",
-        "Bias drift, which watches for bias present in the predictions the model generates",
-        "Feature attribution drift, which tracks changes in how much each feature contributes to predictions"
+        "Monitoring is refused, because pipelines with several containers are unsupported",
+        "Capture and analysis cover the pipeline as a single unit, not each container",
+        "Each container is captured and analyzed separately, with its own drift report per step",
+        "Only the last container's output is monitored, not the pipeline's input"
       ],
-      "correct_index": 0,
-      "explanation_es": "El monitoreo de calidad del modelo evalúa el rendimiento del modelo uniendo las predicciones capturadas en inferencia con las etiquetas reales (Ground Truth) que se guardan en Amazon S3, y luego las compara. Calidad de datos, deriva de sesgo y deriva de atribución de características son otros tipos de monitoreo de Model Monitor que no se centran en contrastar las predicciones con los resultados reales conocidos.",
-      "explanation_en": "Model quality monitoring evaluates a model's performance by merging the predictions captured during inference with the actual Ground Truth labels kept in Amazon S3, then comparing the two. Data quality, bias drift, and feature attribution drift are other Model Monitor monitoring types, and none of them is centered on checking predictions against known real outcomes.",
-      "source": "AWS — Model quality (https://docs.aws.amazon.com/sagemaker/latest/dg/model-monitor-model-quality.html)"
+      "correct_index": 1,
+      "explanation_es": "Model Monitor sí admite pipelines de inferencia, pero captura y analiza los datos del pipeline tomado en conjunto, así que no hay una vista por contenedor. No se rechaza por tener varios contenedores, no genera informes separados por paso y no se limita a la salida del último contenedor.",
+      "explanation_en": "Model Monitor does support inference pipelines, but it captures and analyzes data for the pipeline taken as a whole, so there is no per-container view. It is not refused for multi-container pipelines, it does not produce separate reports for each step, and it does not look only at the last container's output.",
+      "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/model-monitor.html"
     },
     {
       "id": "q430116_069",

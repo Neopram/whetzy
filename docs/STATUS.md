@@ -3736,7 +3736,7 @@ Rama `claude/youthful-allen-i8k7zb-auditoria-tracks`, desde `origin/master` (no 
   `test_no_one_word_sack_distractors` marcaba exactamente las 28, está en cero y la vi en rojo con una opción
   «VM» metida a mano (una primera mutación no se aplicó por un fichero equivocado: no la conté y la repetí).
   La de coletillas baja a 32/39/106.
-- Coste total del lote 4 (232 preguntas): 56,5 M + ≈ 9 M = **≈ 65 M** de tokens de subagente, ≈ 282 k por
+- Coste total del lote 4 (277 preguntas; las 45 últimas del §7 n.º 8: 4g 12,3 M, 4h 1,3 M, 4i 1,6 M, 4j 0,3 M, 4k 0,3 M = 15,8 M): 56,5 M + ≈ 9 M + 15,8 M ≈ 81 M; antes: 56,5 M + ≈ 9 M = **≈ 65 M** de tokens de subagente, ≈ 282 k por
   pregunta. MLA-C01 concentra casi todas las gemelas: su fuente (60 páginas de SageMaker) da pocos hechos distintos.
 - **Deuda vista y no arreglada aquí:** explicaciones que dicen «según el fragmento» / «the source states», algo
   que el alumno no ve (un filtro léxico marca 119 preguntas, con falsos positivos de código; las más, en AI-901,

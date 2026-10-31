@@ -27,24 +27,24 @@
       "id": "q4501002",
       "skill_id": "sk450101",
       "type": "multiple_choice",
-      "question_es": "¿Diferencia IA estrecha e general?",
-      "question_en": "Narrow vs general AI?",
+      "question_es": "Una consultora graba sus reuniones internas y quiere un software que averigüe qué empleado está hablando en cada momento de la grabación. El equipo prefiere un servicio ya entrenado de Foundry Tools antes que construir un modelo propio. ¿Qué servicio encaja?",
+      "question_en": "A consulting firm records its internal meetings and wants software that can work out which employee is talking at each moment of the recording. The team prefers a pretrained Foundry Tools service over building its own model. Which service fits?",
       "options_es": [
-        "Estrecha lenta en general",
-        "Estrecha especializada, general versátil",
-        "General solo datos estructurados según la especificación",
-        "Sin diferencia"
+        "Azure Speech, cuyas funciones incluyen el reconocimiento de locutores",
+        "Azure Face, que detecta y analiza rostros en fotografías",
+        "Azure Language, que encuentra entidades con nombre en texto escrito",
+        "Azure Document Intelligence, que extrae campos de formularios escaneados"
       ],
       "options_en": [
-        "Narrow AI is generally slow",
-        "Narrow AI is specialized, general AI is versatile",
-        "General AI only handles structured data, as specified",
-        "No difference"
+        "Azure Speech, whose capabilities include speaker recognition",
+        "Azure Face, which detects and analyzes faces in photos",
+        "Azure Language, which finds named entities inside written text",
+        "Azure Document Intelligence, which extracts fields from scanned forms"
       ],
-      "correct_index": 1,
-      "explanation_es": "La opción correcta acierta porque la IA estrecha (o débil) se diseña para una tarea concreta (por ejemplo, reconocer voz), mientras que la IA general aspiraría a razonar y adaptarse en cualquier dominio como un humano. \"Sin diferencia\" es la opción más tentadora pero falsa, ya que ambos conceptos representan niveles de capacidad claramente distintos reconocidos en el campo.",
-      "explanation_en": "The correct option is right because narrow (or weak) AI is built for one specific task (e.g., speech recognition), while general AI would aim to reason and adapt across any domain the way a human does. \"No difference\" is the most tempting wrong option, but it is false since these terms describe clearly distinct levels of capability recognized in the field.",
-      "source": "Microsoft Learn: https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/ai-900"
+      "correct_index": 0,
+      "explanation_es": "Azure Speech cubre la transcripción de voz a texto, la generación de voz a partir de texto y el reconocimiento de locutores, así que sirve para saber quién habla en una grabación sin entrenar un modelo propio. Azure Face trabaja con rostros en imágenes, no con audio. Azure Language analiza texto escrito, por ejemplo para extraer entidades con nombre. Azure Document Intelligence extrae campos de formularios y documentos, no identifica voces.",
+      "explanation_en": "Azure Speech covers speech-to-text transcription, text-to-speech voice generation, and speaker recognition, so it can tell who is talking in a recording without training a custom model. Azure Face works with faces in images, not with audio. Azure Language analyzes written text, for example to extract named entities. Azure Document Intelligence extracts fields from forms and documents and does not identify voices.",
+      "source": "Microsoft Learn — Microsoft AI and machine learning products (https://learn.microsoft.com/en-us/azure/architecture/ai-ml/guide/data-science-and-machine-learning#foundry-tools)"
     },
     {
       "id": "q4501003",
@@ -96,47 +96,47 @@
       "id": "q4501005",
       "skill_id": "sk450102",
       "type": "multiple_choice",
-      "question_es": "¿Aplicaciones visión por computadora?",
-      "question_en": "Computer vision applications?",
+      "question_es": "Un banco quiere un sistema que analice los datos de sus transacciones para señalar actividad inusual, una tarea con un único propósito definido. No necesita crear contenido nuevo ni perseguir objetivos con herramientas. ¿Qué categoría de IA describe esta necesidad?",
+      "question_en": "A bank wants a system that analyzes its transaction data to flag unusual activity, a task with one defined purpose. It does not need to create new content or pursue goals using tools. Which category of AI does this describe?",
       "options_es": [
-        "Solo video de forma predeterminada",
-        "Reconocimiento objetos, análisis, OCR",
-        "Solo impresión como resultado",
-        "Solo fotografía en general"
+        "IA generativa, que crea contenido nuevo a partir de una petición",
+        "IA tradicional (no generativa), que analiza datos con un propósito definido",
+        "IA agéntica, que usa herramientas para perseguir objetivos y completar tareas",
+        "IA generativa combinada con agentes que actúan en varios sistemas conectados"
       ],
       "options_en": [
-        "Video only, by default",
-        "Object recognition, analysis, OCR",
-        "Printing only",
-        "Photography only, in general"
+        "Generative AI, which drafts new content from a user's request",
+        "Traditional (nongenerative) AI, which analyzes data for a defined purpose",
+        "Agentic AI, which uses tools to pursue goals and complete tasks",
+        "Generative AI combined with agents that take actions in multiple connected systems"
       ],
       "correct_index": 1,
-      "explanation_es": "\"Reconocimiento de objetos, análisis, OCR\" es correcta porque agrupa las aplicaciones reales y más comunes de la visión por computadora, que va mucho más allá de un único formato de medio. \"Solo video\" es la opción más tentadora porque el video es un caso de uso real, pero la palabra \"solo\" la hace incorrecta al excluir imágenes fijas, texto y otros escenarios.",
-      "explanation_en": "\"Object recognition, analysis, OCR\" is correct because it groups the real and most common applications of computer vision, which goes far beyond a single media format. \"Video only\" is the most tempting option because video is indeed a real use case, but the word \"only\" makes it wrong by excluding still images, text extraction, and other scenarios.",
-      "source": "Microsoft Learn: https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/ai-900"
+      "explanation_es": "La documentación de Microsoft describe la IA tradicional (no generativa) como la que analiza datos y produce resultados para un propósito definido, por ejemplo hacer predicciones, clasificar información y detectar anomalías; señalar transacciones inusuales encaja exactamente. La IA generativa crea contenido o respuestas nuevas a partir de una petición, algo que el banco no necesita. La IA agéntica usa modelos con instrucciones y herramientas para completar tareas y tomar acciones, lo que tampoco se pide. Combinar IA generativa con agentes que actúan en varios sistemas añade capacidades innecesarias y no describe una tarea de detección de anomalías.",
+      "explanation_en": "Microsoft documentation describes traditional (nongenerative) AI as analyzing data and producing results for a defined purpose, such as making predictions, classifying information, and detecting anomalies; flagging unusual transactions fits exactly. Generative AI creates new content or responses from a request, which the bank does not need. Agentic AI uses models with instructions and tools to complete tasks and take actions, which is not asked for either. Combining generative AI with agents that act across several systems adds capabilities that are unnecessary and does not describe an anomaly detection task.",
+      "source": "Microsoft Learn — AI adoption (https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/ai/strategy#1-what-is-ai)"
     },
     {
       "id": "q4501006",
       "skill_id": "sk450103",
       "type": "multiple_choice",
-      "question_es": "¿Qué es NLP?",
-      "question_en": "What is NLP?",
+      "question_es": "Una aseguradora recibe fotos de formularios de siniestro en papel y quiere capturar los campos esperados como registros digitales estructurados sin que nadie los teclee. Prefiere un servicio preentrenado de Foundry Tools antes que entrenar su propio modelo. ¿Qué servicio encaja?",
+      "question_en": "An insurance company receives photos of paper claim forms and wants the expected fields captured as structured digital records without anyone typing them in. It prefers a pretrained Foundry Tools service over training its own model. Which service fits?",
       "options_es": [
-        "Almacenamiento texto de forma predeterminada",
-        "Procesamiento lenguaje natural",
-        "Solo corrección ortográfica",
-        "Solo traducción"
+        "Azure Translator, que ofrece traducción de texto en tiempo real",
+        "Azure Speech, que transcribe audio a texto escrito",
+        "Azure Document Intelligence, que convierte imágenes en formularios electrónicos",
+        "Content Safety, que detecta contenido dañino en material generado por usuarios y por la IA"
       ],
       "options_en": [
-        "Text storage, by default",
-        "Natural language processing",
-        "Spell checking only",
-        "Translation only"
+        "Azure Translator, which provides real-time text translation",
+        "Azure Speech, which transcribes audio into written text",
+        "Azure Document Intelligence, which converts images into electronic forms",
+        "Content Safety, which detects harmful content in user-generated and AI-generated material"
       ],
-      "correct_index": 1,
-      "explanation_es": "\"Procesamiento de lenguaje natural\" es correcta porque NLP (Natural Language Processing) es exactamente eso: la rama de la IA que permite a las máquinas entender y generar lenguaje humano. \"Solo traducción\" es la opción más tentadora porque la traducción automática es una aplicación de NLP, pero es solo una de muchas, no la definición del campo completo.",
-      "explanation_en": "\"Natural language processing\" is correct because NLP is exactly that: the branch of AI that lets machines understand and generate human language. \"Translation only\" is the most tempting option because machine translation is one application of NLP, but it is just one of many, not the definition of the whole field.",
-      "source": "Microsoft Learn: https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/ai-900"
+      "correct_index": 2,
+      "explanation_es": "Azure Document Intelligence convierte imágenes directamente en formularios electrónicos: se indican los campos esperados y los captura de las imágenes sin intervención humana, y ofrece modelos prediseñados, por lo que no hace falta entrenar nada. Azure Translator traduce texto entre idiomas, Azure Speech trabaja con audio (transcripción, generación de voz, reconocimiento de hablante) y Content Safety detecta contenido dañino, así que ninguno extrae campos de formularios a partir de imágenes.",
+      "explanation_en": "Azure Document Intelligence converts images directly into electronic forms: you specify the expected fields and it captures them from the images without human intervention, and it offers prebuilt models, so no custom training is needed. Azure Translator translates text between languages, Azure Speech works with audio (transcription, voice generation, speaker recognition), and Content Safety detects harmful content, so none of them extracts form fields from images.",
+      "source": "Microsoft Learn — Choose an Azure AI targeted language processing technology (https://learn.microsoft.com/en-us/azure/architecture/data-guide/ai-services/targeted-language-processing)"
     },
     {
       "id": "q4501007",
@@ -556,24 +556,24 @@
       "id": "q4501024",
       "skill_id": "sk450401",
       "type": "multiple_choice",
-      "question_es": "¿Qué es traducción automática?",
-      "question_en": "What is machine translation?",
+      "question_es": "Una startup quiere un modelo diseñado para ser eficiente y económico de ejecutar, con menos de 10 000 millones de parámetros, como los de la familia Phi de Microsoft. ¿Qué tipo de modelo es?",
+      "question_en": "A startup wants a model designed to be efficient and cost-effective to run, with fewer than 10 billion parameters, like those in the Microsoft Phi family. What type of model is this?",
       "options_es": [
-        "Copiar pegar de forma predeterminada",
-        "Escribir multiidioma",
-        "Memorizar vocabulario",
-        "Convertir texto automáticamente"
+        "Un modelo de lenguaje pequeño, con menos de 10 000 millones de parámetros",
+        "Un modelo de lenguaje grande, con más de 10 000 millones de parámetros",
+        "Un clasificador TF-IDF, que puntúa los términos según su frecuencia en los documentos",
+        "Un modelo de síntesis de voz, que produce audio hablado con voces neuronales"
       ],
       "options_en": [
-        "Copy-pasting by default",
-        "Writing in multiple languages",
-        "Memorizing vocabulary",
-        "Automatically converting text"
+        "A small language model, with fewer than 10 billion parameters",
+        "A large language model, with more than 10 billion parameters",
+        "A TF-IDF classifier, which scores terms by how often they appear in documents",
+        "A speech synthesis model, which produces spoken audio with neural voices"
       ],
-      "correct_index": 3,
-      "explanation_es": "La traducción automática es el proceso mediante el cual un sistema convierte texto de un idioma a otro sin intervención humana directa, usando modelos estadísticos o de aprendizaje profundo entrenados con corpus bilingües. \"Escribir multiidioma\" es incorrecta porque describe la acción humana de redactar en varios idiomas, no un proceso automatizado de conversión.",
-      "explanation_en": "Machine translation is the automated conversion of text from one language to another using statistical or deep learning models trained on bilingual corpora, without direct human intervention. \"Writing multilingual text\" is wrong because it describes a human authoring in multiple languages, not an automated conversion process.",
-      "source": "Microsoft Learn: https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/ai-900"
+      "correct_index": 0,
+      "explanation_es": "Los modelos de lenguaje pequeños tienen menos de 10 000 millones de parámetros, y la familia Phi de Microsoft es un ejemplo diseñado para la eficiencia y el bajo coste. Un modelo de lenguaje grande supera esa cifra de parámetros y es más costoso de entrenar y usar. Un clasificador TF-IDF es una técnica clásica de procesamiento de lenguaje natural que no se define por su número de parámetros. Un modelo de síntesis de voz genera audio a partir de texto y no es un modelo de lenguaje pequeño.",
+      "explanation_en": "Small language models have fewer than 10 billion parameters, and the Microsoft Phi family is an example designed for efficiency and cost-effectiveness. A large language model exceeds that parameter count and is more expensive to train and use. A TF-IDF classifier is a classic natural language processing technique that is not defined by parameter count. A speech synthesis model generates audio from text and is not a small language model.",
+      "source": "Microsoft Learn — AI technology overview (https://learn.microsoft.com/en-us/azure/architecture/ai-ml/ai-overview#language-models)"
     },
     {
       "id": "q4501025",
@@ -671,24 +671,24 @@
       "id": "q4501029",
       "skill_id": "sk450402",
       "type": "multiple_choice",
-      "question_es": "¿Caso uso NLP enterprise?",
-      "question_en": "NLP enterprise use case?",
+      "question_es": "Una empresa tiene un documento con cientos de preguntas frecuentes y quiere un chatbot que, ante cada pregunta escrita por un cliente, devuelva la respuesta más adecuada sin que nadie la redacte a mano cada vez. ¿Qué característica de Azure Language encaja?",
+      "question_en": "A company has a document with hundreds of frequently asked questions and wants a chatbot that, for each question a customer types, returns the most suitable answer without anyone writing it by hand each time. Which Azure Language feature fits?",
       "options_es": [
-        "Solo almacenamiento en la mayoría de los casos",
-        "Solo copias",
-        "Solo compresión",
-        "Análisis sentimientos redes"
+        "Question answering, que encuentra la mejor respuesta a cada pregunta del usuario",
+        "Análisis de sentimiento, que etiqueta cada texto como positivo, negativo o neutro",
+        "Resumen, que condensa documentos largos en un texto más corto",
+        "NER, que clasifica personas, lugares y fechas que aparecen en el texto"
       ],
       "options_en": [
-        "Storage only, in most cases",
-        "Copying only",
-        "Compression only",
-        "Sentiment analysis on social media"
+        "Question answering, which finds the best answer to each user question",
+        "Sentiment analysis, which labels text as positive, negative, or neutral",
+        "Summarization, which condenses long documents into shorter text",
+        "NER, which categorizes people, places, and dates found in text"
       ],
-      "correct_index": 3,
-      "explanation_es": "El análisis de sentimientos en redes sociales es un caso de uso empresarial típico de NLP, ya que permite evaluar la opinión pública sobre una marca o producto a partir de texto no estructurado. \"Solo almacenamiento\" es incorrecta porque almacenar datos no implica ningún procesamiento lingüístico ni extracción de valor del texto.",
-      "explanation_en": "Sentiment analysis on social media is a typical enterprise NLP use case, since it evaluates public opinion about a brand or product from unstructured text. \"Storage only\" is wrong because merely storing data involves no linguistic processing or extraction of value from the text.",
-      "source": "Microsoft Learn: https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/ai-900"
+      "correct_index": 0,
+      "explanation_es": "Question answering identifica la respuesta más adecuada para lo que escribe el usuario y se usa habitualmente para crear aplicaciones conversacionales como chatbots. El análisis de sentimiento solo mide si un texto es positivo, negativo o neutro. El resumen acorta documentos, pero no responde preguntas concretas. NER extrae y clasifica entidades como personas, lugares o fechas, sin buscar respuestas.",
+      "explanation_en": "Question answering identifies the most suitable answer for user inputs and is commonly used to build conversational applications such as chatbots. Sentiment analysis only measures whether text is positive, negative, or neutral. Summarization shortens documents but does not answer specific questions. NER extracts and categorizes entities such as people, places, or dates, without looking for answers.",
+      "source": "Microsoft Learn — Choose an Azure AI targeted language processing technology (https://learn.microsoft.com/en-us/azure/architecture/data-guide/ai-services/targeted-language-processing#available-azure-language-features)"
     },
     {
       "id": "q450401_032",
@@ -947,24 +947,24 @@
       "id": "q4501035",
       "skill_id": "sk450502",
       "type": "multiple_choice",
-      "question_es": "¿Qué es fine-tuning?",
-      "question_en": "What is fine-tuning?",
+      "question_es": "Un hospital elige un modelo de lenguaje para su carga de trabajo, pero sus normas prohíben enviar datos de pacientes a una API alojada externamente. ¿Qué consideración arquitectónica de selección de modelo aplica?",
+      "question_en": "A hospital is choosing a language model for its workload, but its rules prohibit sending patient data to an externally hosted API. Which architectural model selection consideration applies?",
       "options_es": [
-        "Usar tal cual de forma predeterminada",
-        "Cambiar parámetros",
-        "Ajustar modelo preentrenado",
-        "Entrenar cero"
+        "Tamaño del modelo, porque hay que evaluar si un modelo mayor cabe en el presupuesto",
+        "Privacidad de datos, porque hay que evaluar si los datos pueden enviarse a una API alojada",
+        "Precisión y sesgo, porque hay que validar las salidas con filtrado de contenido y evaluación",
+        "Ajuste fino frente a ingeniería de prompts, porque hay que decidir si el RAG basta para el caso"
       ],
       "options_en": [
-        "Using it as-is by default",
-        "Changing parameters",
-        "Adjusting a pretrained model",
-        "Training from scratch"
+        "Model size, because you must evaluate whether a larger model fits the budget",
+        "Data privacy, because you must evaluate whether patient data can be sent to a hosted API",
+        "Accuracy and bias, because you must validate outputs with content filtering and evaluation",
+        "Fine-tuning versus prompt engineering, because you must decide whether RAG suffices"
       ],
-      "correct_index": 2,
-      "explanation_es": "El fine-tuning consiste en ajustar un modelo ya preentrenado con un conjunto de datos adicional específico, en lugar de entrenarlo desde cero, lo que permite especializarlo para una tarea o dominio concreto con mucho menos coste computacional. Usarlo tal cual sin modificación no es fine-tuning, y entrenar desde cero es un proceso distinto y mucho más costoso que no aprovecha el conocimiento previo del modelo base.",
-      "explanation_en": "Fine-tuning consists of adjusting an already pretrained model with an additional specific dataset, instead of training it from scratch, which allows specializing it for a particular task or domain at much lower computational cost. Using it as-is without modification is not fine-tuning, and training from scratch is a different, far more costly process that does not leverage the base model's prior knowledge.",
-      "source": "Microsoft Learn: https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/ai-900"
+      "correct_index": 1,
+      "explanation_es": "La documentación de Microsoft incluye la privacidad de datos como factor al elegir un modelo: hay que evaluar si los datos pueden enviarse a una API alojada o si los requisitos regulatorios u organizativos exigen inferencia autoalojada, que es justo el caso del hospital. El tamaño del modelo se relaciona con coste y latencia, no con dónde se procesan los datos. Precisión y sesgo tratan de validar la calidad de las salidas, no de la ubicación del procesamiento. El ajuste fino frente a la ingeniería de prompts decide cómo adaptar el modelo, no dónde se ejecuta.",
+      "explanation_en": "Microsoft's documentation lists data privacy as a model selection factor: you evaluate whether data can be sent to a hosted API or whether regulatory or organizational requirements demand self-hosted inference, which is exactly the hospital's case. Model size relates to cost and latency, not to where data is processed. Accuracy and bias concern validating output quality, not where processing happens. Fine-tuning versus prompt engineering decides how to adapt a model, not where it runs.",
+      "source": "Microsoft Learn — AI technology overview (https://learn.microsoft.com/en-us/azure/architecture/ai-ml/ai-overview#model-selection-considerations)"
     },
     {
       "id": "q450501_044",
@@ -2051,24 +2051,24 @@
       "id": "q450103_012",
       "skill_id": "sk450103",
       "type": "multiple_choice",
-      "question_es": "Una empresa quiere un único servicio de Foundry Tools que use IA generativa para procesar distintos tipos de contenido (documentos, imágenes, vídeo y audio) y entregarlos en un formato de salida que ella defina. ¿Cuál elige?",
-      "question_en": "A company wants a single Foundry Tool that uses generative AI to process many types of content (documents, images, video, and audio) into an output format that it defines. Which one should it choose?",
+      "question_es": "Una productora de formación tiene un gran archivo de vídeos grabados y quiere analizarlos e indexarlos para que su personal localice momentos concretos dentro de las grabaciones. Prefiere un servicio preentrenado de Foundry Tools en lugar de entrenar su propio modelo. ¿Qué servicio encaja?",
+      "question_en": "A training company has a large archive of recorded videos and wants to analyze and index them so staff can locate specific moments within the footage. It prefers a pretrained Foundry Tools service over training its own model. Which service fits?",
       "options_es": [
-        "Azure Translator",
-        "Azure Content Understanding",
-        "Azure Document Intelligence",
-        "Azure Content Safety"
+        "Azure Translator, que convierte texto a otros idiomas",
+        "Content Safety, que detecta contenido dañino generado por usuarios y por la IA",
+        "Azure Language, que detecta entidades en texto escrito",
+        "Azure AI Video Indexer, que analiza e indexa grabaciones de vídeo"
       ],
       "options_en": [
-        "Azure Translator",
-        "Azure Content Understanding",
-        "Azure Document Intelligence",
-        "Azure Content Safety"
+        "Azure Translator, which converts text into other languages",
+        "Content Safety, which detects harmful content in user-generated and AI-generated material",
+        "Azure Language, which detects entities in written text",
+        "Azure AI Video Indexer, which analyzes and indexes video"
       ],
-      "correct_index": 1,
-      "explanation_es": "Según la fuente, Content Understanding usa IA generativa para procesar documentos, imágenes, vídeo y audio y convertirlos en un formato de salida definido por el usuario. Las otras opciones no encajan con ese escenario multimodal: Translator se centra en la traducción, Document Intelligence en extraer datos de documentos y formularios, y Content Safety en detectar contenido dañino. Lo que se dice de estos tres servicios es conocimiento general, no algo que afirme el fragmento.",
-      "explanation_en": "According to the source, Content Understanding uses generative AI to process documents, images, video, and audio into a user-defined output format. The other options don't fit this multimodal scenario: Translator focuses on translation, Document Intelligence on extracting data from documents and forms, and Content Safety on detecting harmful content. What is said about those three services is general knowledge, not something the fragment states.",
-      "source": "Microsoft Learn — What is Azure Content Understanding in Foundry Tools? (https://learn.microsoft.com/en-us/azure/ai-services/content-understanding/overview) — CC BY 4.0"
+      "correct_index": 3,
+      "explanation_es": "La documentación de Microsoft asigna a Azure AI Video Indexer el análisis e indexado de vídeo, que es justo lo que necesita la productora. Azure Translator traduce texto entre idiomas, no indexa vídeo. Content Safety detecta contenido dañino, no localiza momentos en grabaciones. Azure Language analiza texto escrito (entidades, sentimiento), no vídeo.",
+      "explanation_en": "Microsoft documentation assigns video analysis and indexing to Azure AI Video Indexer, which is exactly what the company needs. Azure Translator translates text between languages and does not index video. Content Safety detects harmful content rather than locating moments in recordings. Azure Language analyzes written text (entities, sentiment), not video.",
+      "source": "Microsoft Learn — Microsoft AI and machine learning products (https://learn.microsoft.com/en-us/azure/architecture/ai-ml/guide/data-science-and-machine-learning#foundry-tools)"
     },
     {
       "id": "q450103_013",

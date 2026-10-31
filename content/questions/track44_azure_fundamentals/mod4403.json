@@ -188,24 +188,24 @@
       "id": "q4401053",
       "skill_id": "sk440303",
       "type": "multiple_choice",
-      "question_es": "¿Qué es cumplimiento normativo?",
-      "question_en": "What is compliance?",
+      "question_es": "La política de control de cambios de una empresa exige que no se despliegue nada si antes no se ha comprobado la plantilla, para que un despliegue fallido no deje el entorno a medio construir. ¿Qué comportamiento integrado de los despliegues con plantillas ARM respalda este requisito?",
+      "question_en": "A company's change-control policy requires that nothing is deployed unless the template has been checked first, so a failed deployment does not leave the environment half built. Which built-in behavior of ARM template deployments supports this requirement?",
       "options_es": [
-        "Adherencia leyes",
-        "Usuarios",
-        "Rendimiento",
-        "Coste infraestructura"
+        "El portal pide a un administrador que apruebe cada recurso antes de crearlo",
+        "Resource Manager despliega los recursos primero y valida la plantilla después",
+        "Cada proveedor de recursos valida los suyos solo cuando todo el despliegue ya ha terminado de ejecutarse",
+        "Resource Manager revisa la plantilla antes y solo despliega si supera la validación"
       ],
       "options_en": [
-        "Adherencia leyes",
-        "Usuarios",
-        "Rendimiento",
-        "Coste infraestructura"
+        "The portal asks an administrator to approve each resource before it is created",
+        "Resource Manager deploys the resources first and validates the template afterward",
+        "Each resource provider validates its own resources only after the whole deployment has finished running",
+        "Resource Manager checks the template first, and deploys only if it passes validation"
       ],
-      "correct_index": 0,
-      "explanation_es": "El cumplimiento normativo es la adherencia de una organización a las leyes, regulaciones y estándares aplicables a su sector y ubicación. No tiene relación directa con la gestión de usuarios, el rendimiento del sistema o el coste de infraestructura, que son dimensiones operativas distintas de la conformidad legal.",
-      "explanation_en": "Regulatory compliance is an organization's adherence to the laws, regulations, and standards applicable to its industry and location. It has no direct relation to user management, system performance, or infrastructure cost, which are operational dimensions separate from legal conformance.",
-      "source": "Microsoft Learn: https://learn.microsoft.com/en-us/training/paths/azure-fundamentals/"
+      "correct_index": 3,
+      "explanation_es": "Las plantillas ARM incluyen validación integrada: Resource Manager comprueba la plantilla antes de iniciar el despliegue y solo la despliega tras superar la validación, lo que hace menos probable que quede a medio terminar. El portal no pide aprobación recurso por recurso. Validar después de desplegar anularía el sentido de comprobar antes. Los proveedores de recursos no esperan a que termine todo el despliegue para validar.",
+      "explanation_en": "ARM templates have built-in validation: Resource Manager checks the template before starting the deployment, and it is deployed only after passing validation, which makes a half-finished deployment less likely. The portal does not ask for per-resource approval. Validating after deploying would defeat the purpose of checking first. Resource providers do not wait for the whole deployment to finish before validating.",
+      "source": "Microsoft Learn — What are ARM templates? (https://learn.microsoft.com/en-us/azure/azure-resource-manager/templates/overview#why-choose-arm-templates)"
     },
     {
       "id": "q4401054",
