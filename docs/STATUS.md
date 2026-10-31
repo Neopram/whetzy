@@ -3877,3 +3877,37 @@ Rama `claude/youthful-allen-i8k7zb-auditoria-tracks`, desde `origin/master` (no 
   un 24 % de margen transparente, así que el dibujo visible queda en unos 58 px, como en la lámina), y la
   adaptativa suma `--le-cta-glow` a su halo, que el dial de efectos sigue apagando. La campana de la lámina no
   se pone: la app no tiene pantalla de avisos (ADR-86).
+
+## 2026-10-31 — 53.18: Quiz con la lámina 02
+
+- **Comparado contra los paneles 8 (acierto), 9 (fallo), 10 (salir) y 13 (recuento)** de `02-lamina2-quiz.png`,
+  con el script nuevo `scripts/disenio/comparar_lamina.py` (recorte de la lámina a 390 px al lado de la captura).
+- **Decisiones del dueño (las cuatro recomendadas):**
+  1. **Barra propia:** mientras hay una pregunta en pantalla, la barra del quiz (✕, el modo centrado y ⚙)
+     sustituye a la de la app. `QuizScreen` pone `data-own-bar` en `<html>` y `TopBar.module.css` la oculta.
+     En el recuento vuelve, como en el panel 13; por eso es un estado del quiz y no una lista de pantallas.
+  2. **Datos:** fuera solo queda la píldora de XP. La dificultad y la racha van en pequeño junto a
+     «PREGUNTA» (clave nueva `quiz.questionEyebrow`). El botón EN se queda.
+  3. **Respuesta:** tarjeta compacta con el icono en su círculo, «¡Correcto!» o «Respuesta incorrecta» (clave
+     nueva `quiz.wrongTitle`), la explicación y los cubos 3D (`trio_cubos`) teñidos de verde o de rojo.
+     «¿Por qué?» y «Reportar» pasan a ser dos enlaces. Sale el aviso «Incorrecto» de arriba; la tarjeta es
+     `role="status"`.
+  4. **Recuento:** sin la tarjeta grande; la nota, pequeña sobre el título. Las acciones van en fila y la
+     encuesta al final.
+- **Además:**
+  - las opciones van dentro de la tarjeta de la pregunta;
+  - «¿Salir?» sustituye a la pregunta, que se oculta sin desmontarse para no perder lo escrito ni el estado de
+    un widget, con el icono en su baldosa y el texto partido en `quiz.exitTitle` y `quiz.exitBody`;
+  - la animación Lottie del veredicto va detrás de los cubos.
+- **Tests:**
+  - guarda nueva `fidelidad.quiz` (6), con 4 mutaciones en rojo: el aviso de vuelta, la barra de la app visible,
+    las opciones fuera de la tarjeta y las acciones en columna;
+  - cambian, declarados:
+    - `neon.practicar`: la cabecera se pega arriba;
+    - `quizScreen.v2`: el recuento sin pieza de foco, y `data-own-bar` con pregunta y sin ella en el recuento;
+    - `quizScreen.feedback46`: hay dos `role="status"` y el «+XP» es uno de ellos;
+  - `ReportQuestion` pasa a `size="sm"` y `WhyButton` a enlace (`data-open` cuando se abre).
+- **Resultados:**
+  - capturas `quiz-*` regeneradas, 40 con axe 0;
+  - Vitest 1986/1986, `tsc` 0, oxlint 0;
+  - visual 240/240 sin regenerar.

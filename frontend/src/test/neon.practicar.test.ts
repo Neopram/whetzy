@@ -23,9 +23,11 @@ const q = css('pages/QuizScreen.module.css');
 const tsx = src('pages/QuizScreen.tsx');
 
 describe('53.6: quiz', () => {
-  it('la cabecera se pega bajo la barra superior, en cristal', () => {
+  // 53.18 (lámina 02): la barra del quiz es la única; la de la app se oculta con
+  // `data-own-bar`, así que la cabecera se pega arriba del todo.
+  it('la cabecera se pega arriba, en cristal', () => {
     const r = regla(q, '.header');
-    expect(r).toContain('top: calc(var(--le-topbar-height) + env(safe-area-inset-top, 0px));');
+    expect(r).toContain('top: env(safe-area-inset-top, 0px);');
     expect(r).toContain('backdrop-filter: var(--le-glass-filter);');
     expect(regla(q, '.closeBtn')).toContain('border-radius: var(--le-radius-full);');
   });

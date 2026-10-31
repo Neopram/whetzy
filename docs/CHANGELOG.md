@@ -5,6 +5,20 @@ Versioning: [Semantic Versioning](https://semver.org/)
 
 ---
 
+## [Unreleased] — 2026-10-31 (Quiz con el diseño aprobado)
+
+**ES**
+
+- Durante el quiz, su propia barra arriba y las opciones dentro de la tarjeta de la pregunta.
+- La respuesta, en una tarjeta compacta con «¿Por qué?» y «Reportar» como enlaces.
+- El recuento final, más corto, con las dos acciones en fila.
+
+**EN**
+
+- During a quiz, its own bar at the top and the options inside the question card.
+- The answer, in a compact card with "Why?" and "Report" as links.
+- The final tally, shorter, with both actions side by side.
+
 ## [Unreleased] — 2026-10-31 (Practicar con el diseño aprobado)
 
 **ES**
