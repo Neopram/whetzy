@@ -146,9 +146,10 @@
   --le-neon-glow: 0 0 0 1px color-mix(in srgb, var(--le-neon) 18%, transparent), 0 0 24px -6px color-mix(in srgb, var(--le-neon) 55%, transparent), var(--le-shadow-card);
   --le-neon-glow-strong: 0 0 0 1px color-mix(in srgb, var(--le-brand) 35%, transparent), var(--le-shadow-active);
   --le-card-bg: linear-gradient(180deg, color-mix(in srgb, var(--le-neon) 9%, var(--le-s1)) 0%, var(--le-s1) 100%);
-  --le-cta-top: #5BE4FF;
-  --le-cta-bottom: #00D5FF;
-  --le-cta-bg: linear-gradient(180deg, var(--le-cta-top) 0%, var(--le-cta-bottom) 100%);
+  /* 53.15 (maqueta v2): el botón principal va de cian a azul, de izquierda a derecha. */
+  --le-cta-top: #00D5FF;
+  --le-cta-bottom: #287BFF;
+  --le-cta-bg: linear-gradient(90deg, var(--le-cta-top) 0%, var(--le-cta-bottom) 100%);
   --le-cta-glow: 0 0 24px -4px color-mix(in srgb, var(--le-brand) 65%, transparent);
   --le-bg-aura: radial-gradient(120% 55% at 50% 0%, color-mix(in srgb, var(--le-neon) 16%, transparent) 0%, transparent 70%);
   /* Color por campo del catálogo (los cinco de lib/trackGroups.ts), solo en

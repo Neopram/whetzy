@@ -5,6 +5,20 @@ Versioning: [Semantic Versioning](https://semver.org/)
 
 ---
 
+## [Unreleased] — 2026-10-31 (la portada, a escala del diseño aprobado)
+
+**ES**
+
+- En ordenador, la portada guarda las proporciones del diseño aprobado en cualquier ancho de pantalla.
+- La portada tiene más luz: resplandores azules, el teléfono iluminado y el arte 3D a su tamaño.
+- El botón principal de toda la app pasa a un degradado de cian a azul.
+
+**EN**
+
+- On desktop, the home page keeps the proportions of the approved design at any screen width.
+- The home page has more light: blue glows, the lit phone and the 3D art at full size.
+- The main button across the app becomes a cyan-to-blue gradient.
+
 ## [Unreleased] — 2026-10-31 (portada nueva y brillo neón en todas las tarjetas)
 
 **ES**

@@ -3724,3 +3724,34 @@ Rama `claude/youthful-allen-i8k7zb-auditoria-tracks`, desde `origin/master` (no 
   - la guarda de `IconV2` nueva;
   - cambian (declarado) `landing.evidencia`, `landing.structure`, `neon.entrada`, `iconosPropios` y `tokens.neon`;
   - 7 mutaciones, todas en rojo.
+
+## 2026-10-31 — 53.15: la landing con los acabados de la maqueta («replica todos los acabados»)
+
+- **#383 fusionado** (`23efe60`). `check-deployed` 9/9 PASS. La primera pasada de producción no se parecía lo bastante a
+  la maqueta: tenía la misma organización, pero el brillo, la escala, los botones y la altura eran otros. El dueño
+  pidió todos los acabados.
+- **Escritorio a escala de la maqueta.**
+  - **Escala:** la maqueta es una página de escritorio reducida a 1024 px. Cada medida va en `--u`, un píxel de esa
+    imagen, que vale 1,4 px a 1440 de ancho y es proporcional en el resto (mínimo 1,2 px). El texto tiene suelo
+    legible: 14 px el cuerpo y 11 px lo pequeño. Medidas sacadas sobre una cuadrícula encima del PNG:
+    - contenedor de 734;
+    - titular de 27;
+    - tarjetas de área de 175 × 107, con 12 de hueco;
+    - planes de 225 × 170;
+    - teléfono de 225, cortado abajo como en la maqueta.
+  - **Acabado:**
+    - los resplandores azules del hero y del motor;
+    - el arte de la nube con rayo y de los cubos a su tamaño;
+    - el interior del teléfono a escala.
+  - **Botón principal de toda la app:** `--le-cta-bg` pasa a un degradado de `#00D5FF` a `#287BFF`, como la maqueta. El
+    texto sigue oscuro, porque el blanco sobre cian no llega a AA; `tokens.contraste` está en verde.
+  - **Pie de área:** «N rutas» en vez de «N rutas de aprendizaje».
+- **Comprobado:**
+  - a 1024, 1280, 1440 y 1920 px no hay desplazamiento horizontal;
+  - el titular mide 32, 34, 38 y 49 px en esos anchos;
+  - en móvil (390 px) no cambia nada y la vista previa sigue empezando en y = 618.
+- **Distinto de la maqueta:**
+  - lo de ADR-87 #11;
+  - las ventajas reales de los planes, más largas;
+  - el newsletter del pie;
+  - «Comprobar», que no sale con una opción marcada de antemano.

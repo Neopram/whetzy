@@ -408,3 +408,133 @@
   font-size: var(--le-fs-xs); color: var(--le-text-secondary);
 }
 .faqMain, .proofIntro { min-width: 0; }
+
+/* ============ ESCRITORIO = LA MAQUETA (53.15, decisión del dueño «replica todos los acabados») ============
+   La maqueta v2 es una página de escritorio reducida a 1024 px. Cada medida va en `--u`, un píxel de esa
+   imagen: 1,4 px a 1440 de ancho (donde la página es la maqueta a escala) y proporcional en el resto
+   (1,2 px como mínimo). Los textos llevan suelo legible: 14 px el cuerpo, 11 px lo pequeño. */
+@media (min-width: 1024px) {
+  .page { --u: clamp(1.2px, 0.09722vw, 1.8px); }
+  .navContainer, .heroContainer, .fieldsSection, .howContainer, .pricingContainer,
+  .proofContainer, .faqSection, .footerGrid, .footerNewsletter, .footerCopyright {
+    max-width: calc(734 * var(--u)); padding-inline: 0; margin-inline: auto;
+  }
+
+  /* Cabecera: 40 de alto. */
+  .navContainer { padding-block: calc(9 * var(--u)); }
+  .logoBadge { width: calc(24 * var(--u)); height: calc(24 * var(--u)); }
+  .logoBadge svg { height: calc(22 * var(--u)); width: auto; }
+  .brandTitle { font-size: clamp(var(--le-fs-card), 1.458vw, var(--le-fs-2xl)); font-weight: 800; }
+  .navMenu { gap: calc(27 * var(--u)); margin-left: calc(90 * var(--u)); }
+  .navLink { font-size: clamp(var(--le-fs-sm), 0.875vw, var(--le-fs-md)); font-weight: 500; white-space: nowrap; }
+  .loginLink, .headerCta { min-height: max(calc(22 * var(--u)), 40px); font-size: clamp(var(--le-fs-sm), 0.826vw, var(--le-fs-input)); }
+
+  /* Hero: de la línea de la cabecera a la de la sección, 315; el móvil se corta abajo, como en la maqueta. */
+  .heroSection {
+    padding: calc(35 * var(--u)) 0 0;
+    background:
+      radial-gradient(calc(260 * var(--u)) calc(200 * var(--u)) at 72% 45%, color-mix(in srgb, var(--le-neon) 38%, transparent), transparent 70%),
+      radial-gradient(calc(300 * var(--u)) calc(160 * var(--u)) at 20% 0%, color-mix(in srgb, var(--le-neon) 18%, transparent), transparent 70%);
+  }
+  .heroContainer { grid-template-columns: calc(330 * var(--u)) 1fr; gap: calc(37 * var(--u)); align-items: start; }
+  .heroContent { padding-top: calc(0 * var(--u)); padding-bottom: calc(30 * var(--u)); }
+  .streakBadge { font-size: clamp(var(--le-fs-xs), 0.632vw, var(--le-fs-label)); padding: calc(3 * var(--u)) calc(7 * var(--u)); }
+  .heroHeading { margin-top: calc(10 * var(--u)); max-width: none; font-size: clamp(var(--le-fs-h2), 2.625vw, var(--le-fs-5xl)); line-height: var(--le-lh-none); }
+  .heroDescription { margin-top: calc(14 * var(--u)); max-width: calc(320 * var(--u)); font-size: clamp(var(--le-fs-secondary), 0.972vw, var(--le-fs-card)); line-height: var(--le-lh-snug); }
+  .heroActions { margin-top: calc(16 * var(--u)); }
+  .heroCta { min-height: calc(25 * var(--u)); padding-inline: calc(18 * var(--u)); font-size: clamp(var(--le-fs-secondary), 0.924vw, var(--le-fs-card)); }
+  .heroNote { font-size: clamp(var(--le-fs-label), 0.681vw, var(--le-fs-sm)); margin-top: calc(6 * var(--u)); }
+  .heroPoints { margin-top: calc(10 * var(--u)); gap: calc(6 * var(--u)) calc(12 * var(--u)); font-size: clamp(var(--le-fs-label), 0.729vw, var(--le-fs-secondary)); flex-wrap: nowrap; }
+  .heroPoints li { line-height: var(--le-lh-tight); }
+  .heroPointIcon { width: calc(17 * var(--u)); height: calc(17 * var(--u)); border-radius: calc(5 * var(--u)); }
+  .heroStats { margin-top: calc(12 * var(--u)); padding-top: calc(10 * var(--u)); flex-wrap: nowrap; }
+  .heroStats div { padding-inline: 0 calc(30 * var(--u)); }
+  .heroStats div + div { padding-left: calc(30 * var(--u)); }
+  .heroStats dd { font-size: clamp(var(--le-fs-card), 1.458vw, var(--le-fs-2xl)); }
+  .heroStats dt { font-size: clamp(var(--le-fs-label), 0.729vw, var(--le-fs-secondary)); }
+  .heroVisual { justify-items: start; align-self: stretch; }
+  .heroVisual::before { inset: -10% -25% -20% -10%; }
+  .phone {
+    width: calc(225 * var(--u)); margin: calc(17 * var(--u)) 0 0 calc(10 * var(--u));
+    padding: calc(8 * var(--u)) calc(8 * var(--u)) calc(30 * var(--u));
+    border-radius: calc(26 * var(--u)) calc(26 * var(--u)) 0 0; border-width: calc(2.5 * var(--u)); border-bottom: 0;
+    box-shadow: 0 0 calc(18 * var(--u)) color-mix(in srgb, var(--le-brand) 55%, transparent), 0 0 calc(60 * var(--u)) calc(-6 * var(--u)) color-mix(in srgb, var(--le-neon) 80%, transparent);
+  }
+  .phone > figure { border-radius: calc(19 * var(--u)) calc(19 * var(--u)) 0 0; }
+  /* El arte lleva margen transparente dentro del WebP: la caja es mayor que el dibujo. */
+  .heroArtCloud { left: calc(250 * var(--u)); right: auto; top: calc(10 * var(--u)); width: calc(165 * var(--u)); }
+  .heroArtCubes { left: calc(200 * var(--u)); right: auto; top: calc(125 * var(--u)); width: calc(195 * var(--u)); }
+
+  /* Secciones: línea arriba y 22 de aire hasta el rótulo. */
+  .fieldsSection { padding-block: calc(22 * var(--u)) calc(15 * var(--u)); }
+  .eyebrow, .eyebrowViolet { font-size: clamp(var(--le-fs-xs), 0.632vw, var(--le-fs-label)); margin-bottom: calc(5 * var(--u)); }
+  .sectionHeading { font-size: clamp(var(--le-fs-card), 1.556vw, var(--le-fs-h2)); max-width: none; }
+  .sectionSubheading { margin-top: calc(5 * var(--u)); max-width: calc(380 * var(--u)); font-size: clamp(var(--le-fs-secondary), 0.826vw, var(--le-fs-input)); line-height: var(--le-lh-snug); }
+  .sectionHeader { margin-bottom: calc(14 * var(--u)); }
+  .fieldsGrid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: calc(11 * var(--u)) calc(12 * var(--u)); }
+  .fieldCard { min-height: calc(107 * var(--u)); padding: calc(10 * var(--u)) calc(16 * var(--u)) calc(11 * var(--u)); border-radius: calc(9 * var(--u)); }
+  .fieldIcon { width: calc(46 * var(--u)); height: calc(46 * var(--u)); margin: calc(-6 * var(--u)) 0 calc(-4 * var(--u)) calc(-8 * var(--u)); }
+  .fieldCard .cardTitle { margin-top: calc(6 * var(--u)); font-size: clamp(var(--le-fs-secondary), 0.924vw, var(--le-fs-card)); }
+  .fieldCard .cardBody { margin-top: calc(4 * var(--u)); font-size: clamp(var(--le-fs-label), 0.729vw, var(--le-fs-secondary)); line-height: var(--le-lh-snug); }
+  .fieldFoot { font-size: clamp(var(--le-fs-xs), 0.681vw, var(--le-fs-sm)); padding-top: calc(8 * var(--u)); }
+  .fieldsArtBack { left: calc(10 * var(--u)); bottom: calc(-8 * var(--u)); width: calc(120 * var(--u)); }
+  .fieldsArtFront { right: calc(0 * var(--u)); top: calc(-6 * var(--u)); width: calc(100 * var(--u)); }
+  .certsNote { margin-top: calc(10 * var(--u)); font-size: clamp(var(--le-fs-xs), 0.632vw, var(--le-fs-label)); }
+
+  /* Motor: arte a la izquierda (190 de ancho), texto desde 237 de la izquierda. */
+  .howSection { padding: calc(18 * var(--u)) 0; background: radial-gradient(calc(180 * var(--u)) calc(120 * var(--u)) at 25% 55%, color-mix(in srgb, var(--le-neon) 30%, transparent), transparent 70%); }
+  .howContainer { grid-template-columns: calc(200 * var(--u)) 1fr; gap: calc(37 * var(--u)); }
+  .howArt { width: calc(200 * var(--u)); margin-block: calc(-30 * var(--u)); }
+  .howContainer .sectionSubheading { max-width: calc(300 * var(--u)); font-size: clamp(var(--le-fs-secondary), 0.875vw, var(--le-fs-md)); }
+  .stepsGrid { margin-top: calc(18 * var(--u)); gap: calc(12 * var(--u)); }
+  .stepIconWrapper { width: calc(20 * var(--u)); height: calc(20 * var(--u)); }
+  .stepIconWrapper img { width: calc(15 * var(--u)); height: calc(15 * var(--u)); }
+  .stepTitle { font-size: clamp(var(--le-fs-label), 0.729vw, var(--le-fs-secondary)); font-weight: 500; }
+
+  /* Planes: tarjetas de 225 × 170, 16 de hueco; Pro con el halo fuerte. */
+  .pricingSection { padding: calc(20 * var(--u)) 0 calc(16 * var(--u)); }
+  .sectionHeaderRow { margin-bottom: calc(12 * var(--u)); }
+  .sectionAside { font-size: clamp(var(--le-fs-label), 0.681vw, var(--le-fs-sm)); }
+  .plansGrid { gap: calc(16 * var(--u)); }
+  .planCard, .planCardFeatured { padding: calc(17 * var(--u)) calc(20 * var(--u)) calc(20 * var(--u)); border-radius: calc(10 * var(--u)); }
+  .planArt { top: calc(14 * var(--u)); right: calc(16 * var(--u)); }
+  .planArt img { width: calc(52 * var(--u)); height: calc(52 * var(--u)); }
+  .planArt { top: calc(8 * var(--u)); right: calc(10 * var(--u)); }
+  .planName { font-size: clamp(var(--le-fs-base), 0.972vw, var(--le-fs-card)); }
+  .priceRow { margin-top: calc(6 * var(--u)); }
+  .priceAmount { font-size: clamp(var(--le-fs-lg), 1.653vw, var(--le-fs-h2)); font-weight: 600; }
+  .priceNote { font-size: clamp(var(--le-fs-label), 0.729vw, var(--le-fs-secondary)); }
+  .perksList { margin-top: calc(9 * var(--u)); gap: calc(4 * var(--u)); font-size: clamp(var(--le-fs-sm), 0.778vw, var(--le-fs-base)); }
+  .perksList + .planCta { margin-top: calc(14 * var(--u)); }
+  .planCta { min-height: calc(24 * var(--u)); font-size: clamp(var(--le-fs-sm), 0.826vw, var(--le-fs-input)); }
+
+  /* Lo que puedes comprobar: texto a la izquierda (250), tres tarjetas de 145 a la vista. */
+  .proofSection { padding: calc(14 * var(--u)) 0 calc(18 * var(--u)); }
+  .proofContainer { grid-template-columns: calc(230 * var(--u)) 1fr; gap: calc(22 * var(--u)); }
+  .proofIntro .sectionHeading { font-size: clamp(var(--le-fs-base), 1.264vw, var(--le-fs-xl)); }
+  .proofIntro .sectionSubheading { font-size: clamp(var(--le-fs-sm), 0.729vw, var(--le-fs-secondary)); }
+  .proofGrid { grid-auto-columns: calc((100% - 2 * 12 * var(--u)) / 3); gap: calc(12 * var(--u)); }
+  .proofCard { padding: calc(12 * var(--u)); border-radius: calc(8 * var(--u)); }
+  .proofCard .cardTitle { font-size: clamp(var(--le-fs-sm), 0.826vw, var(--le-fs-input)); }
+  .proofCard .cardBody { font-size: clamp(var(--le-fs-label), 0.729vw, var(--le-fs-secondary)); }
+
+  /* FAQ: dos columnas de 246 y la tarjeta de cierre de 200. */
+  .faqSection { padding-block: calc(16 * var(--u)) calc(20 * var(--u)); }
+  .faqContainer { grid-template-columns: 1fr calc(200 * var(--u)); gap: calc(24 * var(--u)); align-items: start; }
+  .finalCtaBox { margin-top: calc(28 * var(--u)); }
+  .faqColumns { margin-top: calc(12 * var(--u)); gap: calc(14 * var(--u)); }
+  .faqList { gap: calc(4 * var(--u)); }
+  .faqItem { border-radius: calc(5 * var(--u)); padding-inline: calc(10 * var(--u)); }
+  .faqQuestion { min-height: max(calc(22 * var(--u)), 40px); padding-block: 0; font-size: clamp(var(--le-fs-label), 0.729vw, var(--le-fs-secondary)); font-weight: 500; }
+  .finalCtaBox { padding: calc(14 * var(--u)) calc(18 * var(--u)); border-radius: calc(9 * var(--u)); gap: calc(6 * var(--u)); }
+  .finalCtaBox img { width: calc(36 * var(--u)); height: calc(36 * var(--u)); }
+  .finalCtaHeading { font-size: clamp(var(--le-fs-label), 1.021vw, var(--le-fs-lg)); }
+  .finalCtaSubheading { font-size: clamp(var(--le-fs-label), 0.681vw, var(--le-fs-sm)); }
+
+  /* Pie. */
+  .footer { padding: calc(20 * var(--u)) 0 calc(14 * var(--u)); }
+  .footerBrand { font-size: clamp(var(--le-fs-md), 1.264vw, var(--le-fs-xl)); }
+  .footerTagline { font-size: clamp(var(--le-fs-label), 0.681vw, var(--le-fs-sm)); }
+  .footerNav .navLink { font-size: clamp(var(--le-fs-label), 0.681vw, var(--le-fs-sm)); }
+  .legalLink { font-size: clamp(var(--le-fs-xs), 0.583vw, var(--le-fs-xs)); }
+}
