@@ -3856,3 +3856,20 @@ Rama `claude/youthful-allen-i8k7zb-auditoria-tracks`, desde `origin/master` (no 
 - **Entorno:** tras los reinicios, el servidor de desarrollo de las capturas servía código viejo; se arrancó uno
   nuevo antes de regenerar.
 - **Verificación:** Vitest 1980/1980; `tsc`, oxlint y `check_docs` dan 0; visual 240/240 con axe.
+
+## 2026-10-31 — 53.18: Practicar con la lámina 00
+
+- **Medido contra la lámina 00** (3.er teléfono, x 669–961, escalado a 390 px) y comparado lado a lado con
+  `practica-es-dark-390`:
+  - título «Practicar» a 40 px en negro (`--le-fs-3xl`) y subtítulo en el color del texto;
+  - tarjetas de 140 px de alto y 20 px entre ellas;
+  - el icono pasa del círculo a una baldosa de 80 px con esquinas redondeadas y la línea neón, con el dibujo a
+    60 px;
+  - el texto ocupa hasta la flecha, como en la lámina: el título del modo a 20 px y la línea de datos a 13 px.
+    Así los títulos caben en una línea y la de Duelo en dos, igual que en la lámina.
+- **Se queda como estaba:** la cabecera común (sin campana, ADR-86) y los datos reales de cada modo («3
+  pendientes» o «Al día»).
+- **Tests:** cambia, declarado, `neon.volverManana` «el icono, en su círculo» por «en su baldosa»
+  (`--le-radius-card`); la mutación de vuelta al círculo sale en rojo. Capturas `practica*` regeneradas: 8 con
+  axe 0.
+- Vitest 1980/1980; `tsc` 0; oxlint 0; visual 240/240 sin regenerar.

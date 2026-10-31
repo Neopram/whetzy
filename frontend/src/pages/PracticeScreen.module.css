@@ -8,17 +8,21 @@
 .head { display: grid; gap: var(--le-space-xs); }
 
 .title {
-  font-size: var(--le-fs-2xl);
-  font-weight: var(--le-fw-bold);
+  /* 53.18 (lámina 00, «Practicar»): el título a 40 px. */
+  font-size: var(--le-fs-3xl);
+  font-weight: var(--le-fw-black);
+  line-height: var(--le-lh-tight);
+  letter-spacing: var(--le-ls-heading);
   text-wrap: balance;
 }
 
-.subtitle { color: var(--le-text-secondary); }
+.subtitle { color: var(--le-text); font-size: var(--le-fs-md); }
 
 .modes {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
-  gap: var(--le-space-md);
+  /* 53.18 (lámina 00): 20 px entre tarjetas. */
+  gap: var(--le-space-lg);
   margin: 0;
   padding: 0;
   list-style: none;
@@ -29,11 +33,13 @@
   composes: pressable from '../components/common/Pressable.module.css';
   --pressable-edge: var(--le-s3);
   width: 100%;
-  min-height: 88px;
+  /* 53.18 (lámina 00): tarjetas más altas, con la baldosa del icono grande. */
+  min-height: 140px;
   display: flex;
   align-items: center;
   gap: var(--le-space-md);
-  padding: var(--le-space-md);
+  /* La lámina deja poco aire a la derecha: el texto ocupa hasta la flecha. */
+  padding: var(--le-space-md) var(--le-space-sm) var(--le-space-md) var(--le-space-md);
   /* 53.7 (ADR-86, maestra «Practicar»): tarjeta neón con su línea y su halo. */
   border: 1px solid var(--le-neon-line);
   border-radius: var(--le-radius-card);
@@ -62,13 +68,13 @@
 }
 
 .icon {
-  /* 53.7: el icono en su círculo con la línea neón, como en la maestra. */
+  /* 53.18 (lámina 00): el icono en una baldosa cuadrada redondeada con la línea neón. */
   flex: none;
   display: grid;
   place-items: center;
-  width: 64px;
-  height: 64px;
-  border-radius: var(--le-radius-full);
+  width: 80px;
+  height: 80px;
+  border-radius: var(--le-radius-card);
   border: 1px solid var(--le-neon-line-strong);
   background: var(--le-s2);
   box-shadow: var(--le-shadow-inset);
@@ -76,8 +82,8 @@
 
 .text { flex: 1; display: grid; gap: 2px; min-width: 0; }
 
-.modeTitle { font-weight: var(--le-fw-bold); font-size: var(--le-fs-md); }
+.modeTitle { font-weight: var(--le-fw-bold); font-size: var(--le-fs-lg); }
 
-.meta { font-size: var(--le-fs-sm); color: var(--le-text-secondary); }
+.meta { font-size: var(--le-fs-sm); line-height: var(--le-lh-snug); color: var(--le-text-secondary); }
 
-.go { flex: none; color: var(--le-text-muted); font-weight: var(--le-fw-bold); }
+.go { flex: none; margin-left: calc(-1 * var(--le-space-xs)); color: var(--le-text-secondary); font-weight: var(--le-fw-bold); }

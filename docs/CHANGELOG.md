@@ -5,6 +5,16 @@ Versioning: [Semantic Versioning](https://semver.org/)
 
 ---
 
+## [Unreleased] — 2026-10-31 (Practicar con el diseño aprobado)
+
+**ES**
+
+- Practicar tiene tarjetas más altas, cada modo con su icono en una baldosa y el texto a todo el ancho.
+
+**EN**
+
+- Practice has taller cards, each mode with its icon on a tile and the text across the full width.
+
 ## [Unreleased] — 2026-10-31 (Rutas con el diseño aprobado)
 
 **ES**
