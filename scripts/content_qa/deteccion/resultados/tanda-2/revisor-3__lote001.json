@@ -1,0 +1,22 @@
+{
+  "reviewer": "revisor-3",
+  "lote": 1,
+  "bids": ["d0628","d0236","d0716","d0241","d0079","d0214","d0154","d0000","d0041","d0596","d0742","d0204","d0180","d0247","d0013"],
+  "verdicts": [
+    {"bid": "d0628", "defecto": false, "severidad": "ninguna", "motivo": "Clave correcta y respaldada (reunir datos, reentrenar); distractores claramente incorrectos; la vecina q110303_r013 trata sesgo, no el mismo hecho."},
+    {"bid": "d0236", "defecto": false, "severidad": "ninguna", "motivo": "Clave correcta: el Savings Plan de SageMaker AI aplica a uso elegible sin importar familia, tamaño ni Región, incluida la inferencia. Distractores falsos y de longitud comparable."},
+    {"bid": "d0716", "defecto": true, "severidad": "minor", "motivo": "La clave es la única opción sin Microsoft como sujeto y también la más corta (51 caracteres frente a 65-82); se deduce por forma sin conocer el modelo de responsabilidad compartida."},
+    {"bid": "d0241", "defecto": true, "severidad": "major", "motivo": "Gemela de q430112_043 (auto scaling de endpoint que sigue al tráfico): comprueba el mismo hecho con enunciado casi idéntico."},
+    {"bid": "d0079", "defecto": true, "severidad": "major", "motivo": "Plantilla: la clave («permite optimizar recursos y mejorar la eficiencia mediante la automatización») es una frase genérica reutilizada en ~8 ítems del banco, sin contenido propio sobre IA responsable; la explicación no la respalda con hechos."},
+    {"bid": "d0214", "defecto": true, "severidad": "minor", "motivo": "Clave correcta (detección en tiempo real) pero el español es telegráfico y poco nativo («Corrección colores como resultado», «Detección tiempo real», «Almacenamiento»); los señuelos son triviales."},
+    {"bid": "d0154", "defecto": true, "severidad": "major", "motivo": "Plantilla y gemelas en masa: la misma pregunta («limitación importante al usar X») con los mismos 4 distractores genéricos en ~8 ítems del banco; la explicación es tautológica y no justifica la clave."},
+    {"bid": "d0000", "defecto": true, "severidad": "major", "motivo": "Plantilla: la clave es la frase genérica «allows optimizing resources and improving efficiency through automation», reutilizada en el banco y sin contenido técnico verificable; la explicación es tautológica."},
+    {"bid": "d0041", "defecto": true, "severidad": "major", "motivo": "Gemela masiva: la vecina q430119_080, q430120_087, q430116_066 y otras preguntan lo mismo («factor a considerar primero») con la misma clave; la explicación es tautológica y los señuelos son absurdos."},
+    {"bid": "d0596", "defecto": false, "severidad": "ninguna", "motivo": "Clave correcta (reentrenar, auditar sistemas de origen, corregir calidad); distractores falsos; las vecinas tratan otros aspectos de Model Monitor."},
+    {"bid": "d0742", "defecto": true, "severidad": "major", "motivo": "Correcta delatada por longitud: la clave tiene ~190 caracteres frente a 9-18 de los otros tres; además es gemela de q080204019 (PrivateLink da conectividad privada sin internet gateway ni NAT). Español sin tildes («exposicion»)."},
+    {"bid": "d0204", "defecto": true, "severidad": "major", "motivo": "Plantilla: los distractores «A network service, per the specification» y «A web server» son relleno genérico repetido en el banco; el español «Servicio red según la especificación» no es nativo."},
+    {"bid": "d0180", "defecto": true, "severidad": "major", "motivo": "Gemela de d0154 (mismo enunciado y mismos distractores en serie) y distractor defendible: Power BI Desktop solo funciona en Windows, así que «solo funciona con Windows» también es una limitación real, lo que deja más de una opción sostenible."},
+    {"bid": "d0247", "defecto": false, "severidad": "ninguna", "motivo": "Clave correcta: una VM no se traslada entre redes virtuales y hay que recrearla conservando discos; distractores falsos y de longitud comparable."},
+    {"bid": "d0013", "defecto": true, "severidad": "major", "motivo": "Plantilla: la clave «permite optimizar recursos y mejorar la eficiencia mediante la automatización» es el mismo texto genérico reutilizado en el banco, sin afirmación verificable sobre evaluación de modelos; la explicación es tautológica."}
+  ]
+}

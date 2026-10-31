@@ -24,10 +24,10 @@ lo exige: el resumen cuadra con las filas y todo `.md` vivo tiene la suya. Antes
 |---|---|
 | normativo-vivo | 25 |
 | referencia-viva | 74 |
-| histórico | 83 |
+| histórico | 84 |
 | legal | 39 |
 | obsoleto | 6 |
-| **Total** | **227** |
+| **Total** | **228** |
 
 ## Raíz del repo y otras carpetas
 
@@ -280,6 +280,7 @@ lo exige: el resumen cuadra con las filas y todo `.md` vivo tiene la suya. Antes
 | `docs/archive/runbook_db_backup_restore.md` | histórico | archivo: no manda (README) | se queda | 2026-09-23 |
 | `docs/archive/verificacion/claims-2026-09-18.md` | histórico | archivo: no manda (README) | se queda | 2026-09-23 |
 | `docs/archive/whetzy_estrategia_definitiva_v3.md` | histórico | archivo: no manda (README) | se queda | 2026-09-23 |
+| `docs/AUDITORIA_CONTENIDO_2026-10-31.md` | histórico | registro fechado de la sesión de G1 y del mandato Haiku-only; no manda | se queda; decisiones pendientes del dueño en §10 | 2026-10-31 |
 
 ## Legal: contradicciones con el código (para que decida el dueño)
 

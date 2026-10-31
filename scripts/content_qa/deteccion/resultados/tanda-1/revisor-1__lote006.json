@@ -1,0 +1,22 @@
+{
+  "reviewer": "revisor-1",
+  "lote": 6,
+  "bids": ["d0446", "d0299", "d0375", "d0210", "d0427", "d0694", "d0337", "d0186", "d0169", "d0228", "d0601", "d0076", "d0081", "d0059", "d0113"],
+  "verdicts": [
+    {"bid": "d0446", "defecto": false, "severidad": "ninguna", "motivo": "Clave correcta y respaldada por la explicación; distractores claramente falsos; ninguna vecina comprueba el mismo hecho."},
+    {"bid": "d0299", "defecto": false, "severidad": "ninguna", "motivo": "Clave correcta y respaldada por la explicación; el criterio (tener IP pública) no se solapa con ninguna vecina; distractores claramente falsos."},
+    {"bid": "d0375", "defecto": true, "severidad": "major", "motivo": "Gemela: comprueba el mismo hecho (CDD exige una variable de grupo categórica) que d0601 y que la vecina q110303mc018. Clave correcta; el defecto es de repetición en el banco."},
+    {"bid": "d0210", "defecto": true, "severidad": "major", "motivo": "Plantilla: distractores de relleno («Servidor web en general», «Almacén archivos según la especificación», «Caché distribuido») con la misma forma que las vecinas q4601031, q4601034 y q4601023; la correcta es la única con contenido conceptual. Además, «Almacén archivos» sin artículo en ES."},
+    {"bid": "d0427", "defecto": false, "severidad": "ninguna", "motivo": "Clave respaldada por la explicación; distractores falsos y específicos; ninguna vecina repite el hecho."},
+    {"bid": "d0694", "defecto": true, "severidad": "major", "motivo": "Forma delatada: la afirmación absoluta («always») con clave Falso se adivina por patrón; las vecinas (q420104_049, q420202_009, q140204011, q010104002, q160102007, q410101_061) repiten always→False. La clave en sí es correcta."},
+    {"bid": "d0337", "defecto": false, "severidad": "ninguna", "motivo": "Clave correcta; «discover and reuse» distingue Feature Store de S3 y de los demás destinos; sin gemela."},
+    {"bid": "d0186", "defecto": true, "severidad": "major", "motivo": "Plantilla: mismo enunciado y mismas cuatro opciones repetidas en ocho vecinas cambiando solo el tema. La correcta («proporciona herramientas para la implementación de IA de forma automatizada y escalable») es genérica y no dice nada de visión por computadora; la explicación añade contenido (etiquetado, OCR) que la pregunta no menciona."},
+    {"bid": "d0169", "defecto": true, "severidad": "major", "motivo": "Plantilla: la misma pregunta de limitaciones repite las mismas opciones en siete vecinas. La correcta («costos adicionales según volumen y región») es genérica y válida para cualquier servicio, no específica de IA responsable; distractores de relleno (10 Gbps, solo Windows)."},
+    {"bid": "d0228", "defecto": true, "severidad": "major", "motivo": "Opción de una sola palabra («VM») y distractores de relleno («Servicio nube en general», «Red pública»); la correcta es la única con contenido conceptual, delatada por forma."},
+    {"bid": "d0601", "defecto": true, "severidad": "major", "motivo": "Gemela de d0375 y de q110303mc018: mismo hecho (CDD exige variable de grupo categórica). Además la correcta usa la forma «X: definición», igual que las vecinas, lo que la delata."},
+    {"bid": "d0076", "defecto": true, "severidad": "major", "motivo": "Plantilla: mismo enunciado y mismas cuatro opciones repetidas en ocho vecinas. La correcta («reduce la complejidad operativa y mejora la eficiencia») es genérica, y la explicación introduce afirmaciones (modelado e infraestructura) que la pregunta no dice."},
+    {"bid": "d0081", "defecto": true, "severidad": "major", "motivo": "Plantilla y forma delatada: la correcta es la única opción que repite el nombre del tema con «permite optimizar recursos...»; los distractores son de relleno y se repiten en las vecinas."},
+    {"bid": "d0059", "defecto": true, "severidad": "major", "motivo": "Plantilla y forma delatada: la correcta es la única que repite el nombre del tema («Tipos de gasto: CapEx vs OpEx permite optimizar...»); la explicación atribuye a CapEx/OpEx una relación con la automatización que no es un hecho del tema."},
+    {"bid": "d0113", "defecto": true, "severidad": "major", "motivo": "Plantilla y forma delatada: la correcta es la única que repite el nombre del tema («Modelos de datos NoSQL... permite optimizar...»); misma familia de plantilla que d0081 y d0059."}
+  ]
+}

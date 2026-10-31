@@ -1,0 +1,22 @@
+{
+  "reviewer": "revisor-3",
+  "lote": 7,
+  "bids": ["d0242","d0178","d0224","d0566","d0447","d0734","d0732","d0698","d0370","d0455","d0723","d0243","d0019","d0173","d0003"],
+  "verdicts": [
+    {"bid": "d0242", "defecto": true, "severidad": "major", "motivo": "Gemela: d0243 y d0370 comprueban el mismo hecho (la captura de datos se detiene con disco muy alto) con la misma respuesta. La banca repite el hecho tres veces."},
+    {"bid": "d0178", "defecto": true, "severidad": "major", "motivo": "Plantilla: la misma pregunta con las mismas tres distractoras absurdas (contraseñas simples, configuración manual, eliminar logs) y la misma correcta genérica en unas ocho vecinas que solo cambian el nombre del servicio. La correcta no es específica de Cosmos DB."},
+    {"bid": "d0224", "defecto": true, "severidad": "major", "motivo": "Plantilla de definición: opciones de una palabra o categorías genéricas (Storage, Dedicated VMs, Relational database). La versión ES dice 'VMs dedicadas en este contexto' y el enunciado EN ('What is Functions?') omite 'Azure'."},
+    {"bid": "d0566", "defecto": false, "severidad": "ninguna", "motivo": "Sin fallo: la correcta (escalado automático) es única para un endpoint en tiempo real; los distractores son incorrectos o no responden a la pregunta."},
+    {"bid": "d0447", "defecto": true, "severidad": "minor", "motivo": "Correcta delatada por forma: solo 'Azure Cosmos DB for Table' comparte la palabra 'Table' con 'Table Storage'; los demás son productos de otra categoría sin relación."},
+    {"bid": "d0734", "defecto": true, "severidad": "major", "motivo": "'A data copy' es defendible para vistas materializadas, así que el distractor no es claramente incorrecto. Los distractores 'A backup, by default' siguen la plantilla repetida de la banca y el enunciado EN 'What is view?' es agramatical."},
+    {"bid": "d0732", "defecto": false, "severidad": "ninguna", "motivo": "Sin fallo: la correcta (ignorar el coste creciente del almacenamiento vectorial) es la única mala práctica; los otros tres son buenas prácticas de coste."},
+    {"bid": "d0698", "defecto": true, "severidad": "major", "motivo": "Gemela de q400102011: misma respuesta correcta (los controles estrictos protegen pero ralentizan y hay que equilibrar). Los distractores absurdos (acceso total sin aprobación, eliminar auditoría, abaratar licencias) son plantilla."},
+    {"bid": "d0370", "defecto": true, "severidad": "major", "motivo": "Gemela de d0242 y d0243: mismo hecho (la captura se suspende con disco alto para proteger la inferencia) y misma respuesta."},
+    {"bid": "d0455", "defecto": true, "severidad": "blocker", "motivo": "Ítem sin enunciado (question_es y question_en son null), sin explicación y con correct_index null. No hay clave de respuesta y no puede servirse."},
+    {"bid": "d0723", "defecto": true, "severidad": "minor", "motivo": "Correcta delatada por forma: las tres distractoras llevan restrictores absolutos ('solo', 'únicamente', 'solo si', 'independiente') y la correcta no."},
+    {"bid": "d0243", "defecto": true, "severidad": "major", "motivo": "Gemela de d0242 y d0370 (mismo hecho, misma respuesta). Además la explicación revela el umbral del 75 % que pregunta la vecina q110104mc021."},
+    {"bid": "d0019", "defecto": true, "severidad": "major", "motivo": "Plantilla: la explicación no aporta contenido ('la opción que describe con precisión la funcionalidad principal'), los distractores son absurdos (ZIP por correo interno) y la misma correcta genérica se repite en ocho vecinas."},
+    {"bid": "d0173", "defecto": true, "severidad": "major", "motivo": "Plantilla: las mismas cuatro opciones aparecen en ocho ítems con la misma correcta. Los distractores (10 Gbps, solo Windows, sin limitaciones) son absurdos y la correcta es la única plausible, así que el ítem no mide nada."},
+    {"bid": "d0003", "defecto": true, "severidad": "major", "motivo": "Plantilla: la explicación está vacía, la correcta ('alta disponibilidad y cumplimiento normativo') es genérica y vale para cualquier servicio SageMaker, y los distractores son absurdos y repetidos en las vecinas."}
+  ]
+}
