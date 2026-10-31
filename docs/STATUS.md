@@ -3873,3 +3873,7 @@ Rama `claude/youthful-allen-i8k7zb-auditoria-tracks`, desde `origin/master` (no 
   (`--le-radius-card`); la mutación de vuelta al círculo sale en rojo. Capturas `practica*` regeneradas: 8 con
   axe 0.
 - Vitest 1980/1980; `tsc` 0; oxlint 0; visual 240/240 sin regenerar.
+- **Repaso del dueño (mismo día):** el dibujo del icono crece a 76 px dentro de su baldosa de 80 (el WebP trae
+  un 24 % de margen transparente, así que el dibujo visible queda en unos 58 px, como en la lámina), y la
+  adaptativa suma `--le-cta-glow` a su halo, que el dial de efectos sigue apagando. La campana de la lámina no
+  se pone: la app no tiene pantalla de avisos (ADR-86).

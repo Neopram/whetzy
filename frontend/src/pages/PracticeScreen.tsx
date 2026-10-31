@@ -92,7 +92,7 @@ export function PracticeScreen() {
               aria-label={`${m.title}. ${m.meta}`}
               onClick={m.onClick}
             >
-              <span className={styles.icon}><GameIcon name={m.icon} size={60} /></span>
+              <span className={styles.icon}><GameIcon name={m.icon} size={76} /></span>
               <span className={styles.text}>
                 <span className={styles.modeTitle}>{m.title}</span>
                 <span className={styles.meta}>{m.meta}</span>

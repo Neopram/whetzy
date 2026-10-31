@@ -56,7 +56,8 @@
   --pressable-edge: var(--le-brand-deep);
   border-color: var(--le-neon-line-strong);
   background: var(--le-gradient-focus);
-  box-shadow: 0 var(--le-depth) 0 var(--pressable-edge), var(--le-neon-glow-strong);
+  /* 53.18 (lámina 00): el halo cian de la adaptativa, tan visible como en la lámina. */
+  box-shadow: 0 var(--le-depth) 0 var(--pressable-edge), var(--le-neon-glow-strong), var(--le-cta-glow);
 }
 
 .mode:hover:not(:disabled) { border-color: var(--le-brand); }
