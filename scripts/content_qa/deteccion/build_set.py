@@ -116,6 +116,40 @@ def vecinas(item_id: str, q: dict, banco: dict[str, dict], indice: dict[str, set
     ]
 
 
+# Las 11 certificaciones (tracks de content/questions). Controles salen de aquí.
+CERT_TRACKS = (
+    "track08", "track09", "track10", "track11", "track40", "track41",
+    "track42", "track43", "track44", "track45", "track46",
+)
+LOTE1_AIF = "track11_aws_aif_c01/practica_37_10.json"  # #367, ya en master, 86 preguntas
+
+
+def controles_certificacion(banco: dict[str, dict], excluir: set[str], n: int, seed: str) -> list[str]:
+    """Controles «casi limpios» (ver salvedad en el informe): primero el lote 1 de AIF-C01, luego el resto
+    de las 11 certificaciones en orden determinista (hash con seed). Nunca un id del banco de defectos."""
+    base = ROOT / "content" / "questions"
+    lote1, resto = [], []
+    for track in sorted(base.iterdir()):
+        if not track.is_dir() or not track.name.startswith(CERT_TRACKS):
+            continue
+        for f in sorted(track.glob("*.json")):
+            rel = f"{track.name}/{f.name}"
+            try:
+                data = json.loads(f.read_text(encoding="utf-8"))
+            except ValueError:
+                continue
+            if isinstance(data, dict):
+                data = data.get("questions", [])
+            for q in data if isinstance(data, list) else []:
+                i = q.get("id") if isinstance(q, dict) else None
+                if not i or i not in banco or i in excluir:
+                    continue
+                (lote1 if rel == LOTE1_AIF else resto).append(i)
+    lote1.sort()
+    resto.sort(key=lambda i: hashlib.sha256(f"{seed}:{i}".encode()).hexdigest())
+    return (lote1 + resto)[:n]
+
+
 def _git_show(rev: str, ruta: str) -> str | None:
     r = subprocess.run(
         ["git", "show", f"{rev}:{ruta}"], cwd=ROOT, capture_output=True, text=True, check=False
@@ -208,22 +242,29 @@ def main() -> int:
 
     todas = positivas()
     en_banco_defectuoso = {x["ref"] for x in todas}
+    # Controles: NO son limpios de verdad. Un §7 CONFIRMADA no garantiza ausencia de defectos, así que
+    # se etiquetan «control_casi_limpio» y el falso positivo que sale de ellos lleva esa salvedad.
+    excluir = en_banco_defectuoso | {x["q"].get("id") for x in todas if x["q"].get("id")}
     controles: list[dict] = []
     if a.controles:
         ids = [x.strip() for x in Path(a.controles).read_text().split() if x.strip()]
         faltan = [i for i in ids if i not in banco]
         if faltan:
             print(f"AVISO: {len(faltan)} controles no están en content/questions: {faltan[:5]}", file=sys.stderr)
-        ids = [i for i in ids if i in banco and i not in en_banco_defectuoso]
-        ids.sort(key=lambda i: hashlib.sha256(f"{a.seed}:{i}".encode()).hexdigest())
-        for i in ids[: a.n_controles]:
-            controles.append({"origen": "control", "ref": i, "tipo": "ninguno", "severidad": "ninguna", "q": banco[i]})
+    else:
+        ids = controles_certificacion(banco, excluir, a.n_controles, a.seed)
+    ids = [i for i in ids if i in banco and i not in excluir][: a.n_controles]
+    for i in ids:
+        controles.append({"origen": "control_certificacion", "ref": i, "tipo": "ninguno", "severidad": "ninguna", "q": banco[i]})
 
     items, clave = [], {}
     for n, x in enumerate(todas + controles):
         bid = f"d{n:04d}"
-        etiqueta = "limpia" if x["origen"] == "control" else ("casi_limpia" if x.get("casi_limpia") else "positiva")
-        ref_banco = x["q"].get("id", x["ref"]) if x["origen"] != "control" else x["ref"]
+        if x["origen"] == "control_certificacion":
+            etiqueta = "control_casi_limpio"
+        else:
+            etiqueta = "casi_limpia" if x.get("casi_limpia") else "positiva"
+        ref_banco = x["q"].get("id", x["ref"])
         items.append({
             "bid": bid,
             **normalizar(x["q"]),

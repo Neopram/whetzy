@@ -61,9 +61,11 @@ def puntuar(clave: dict, veredictos: dict[str, dict[str, dict]], umbrales: dict 
 
     res: dict = {"sin_veredicto": sin_veredicto, "revisores": revisores, "haiku": haiku, "sonnet": sonnet}
     positivas = [b for b, v in items.items() if v["etiqueta"] == "positiva"]
-    limpias = [b for b, v in items.items() if v["etiqueta"] == "limpia"]
+    # «control_casi_limpio»: preguntas CONFIRMADAS por §7 que no son limpias de verdad (salvedad).
+    limpias = [b for b, v in items.items() if v["etiqueta"] in ("limpia", "control_casi_limpio")]
     casi = [b for b, v in items.items() if v["etiqueta"] == "casi_limpia"]
     res["n"] = {"positivas": len(positivas), "limpias": len(limpias), "casi_limpias": len(casi)}
+    res["salvedad"] = ("Controles «casi limpios»: preguntas de las 11 certificaciones fuera del banco de defectos. No verifiqué pregunta a pregunta que cada una esté CONFIRMADA por §7, y un §7 no garantiza ausencia de defectos. Los falsos positivos son una cota, no una medida de precisión.")
 
     def tasa(conjunto: list[str], f) -> float | None:
         return round(sum(1 for b in conjunto if f(b)) / len(conjunto), 4) if conjunto else None

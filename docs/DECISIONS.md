@@ -2281,7 +2281,7 @@ Respondió: «Idéntico es todo lo que describes».
 | 5 | **Una oleada por flujo**, en el orden del alumno (plan de la serie 53), cada una con su comparación y con `check-deployed` al fusionar. | ADR-86 |
 
 
-## ADR-89 — Modelos de autoría y revisión: Haiku 5.5 escribe y revisa bajo la puerta G1 (PROPUESTA, 2026-10-31; pendiente de firma del dueño)
+## ADR-90 — Modelos de autoría y revisión: Haiku 5.5 escribe y revisa bajo la puerta G1 (PROPUESTA, 2026-10-31; pendiente de firma del dueño)
 
 **Origen.** El dueño, en el chat del 2026-10-31, pidió que Haiku 5.5 haga la autoría de contenido
 y también la revisión, con todo documentado para poder auditarlo. Sus respuestas a las preguntas de
@@ -2291,7 +2291,7 @@ clave nueva ni Batch API (H.48).
 **Decisión propuesta (transcrita, no ampliada).**
 1. **Haiku 5.5 (`claude-haiku-5-5`) escribe y revisa** contenido para el alumno. Cada línea de
    procedencia registrará el modelo que escribió y revisó: la forma de hacerlo dentro del repo está
-   abierta (ver «Pregunta abierta»).
+   abierta (ver «Procedencia»).
 2. **Condición: puerta G1.** Haiku revisa solo si, en la prueba de detección sobre el banco de
    defectos conocidos (`scripts/content_qa/known_defects/`), detecta casi lo mismo que Sonnet 5.5.
    Los umbrales de G1 los fija el dueño **antes** de correr la prueba. Si G1 no se cumple, Haiku
@@ -2305,13 +2305,14 @@ clave nueva ni Batch API (H.48).
    adversaria de otro agente (`PROTOCOLO_VERIFICACION.md` §7). Un lote nunca pasa solo por el modelo
    que lo escribió.
 
-**Pregunta abierta para el dueño.** La procedencia pide el modelo que escribió y revisó. Las reglas
-del repo prohíben identificadores de modelo en artefactos del repo. Opciones: roles («escritor»,
-«revisor 1», «auditor») con el mapeo fuera del repo, o el id real dentro del repo.
+**Procedencia (decisión provisional del dueño, 2026-10-31).** La procedencia del repo usa roles
+(«escritor», «revisor 1», «revisor 2», «auditor»), con el mapeo a modelos fuera del repo, hasta que el
+dueño diga otra cosa. Las reglas del repo prohíben identificadores de modelo en artefactos del repo;
+la alternativa de poner el id real dentro del repo queda abierta.
 
-**Fuera de esta ADR.** Tamaño por track (ADR-90) y formato de la lección larga (ADR-91).
+**Fuera de esta ADR.** Tamaño por track (ADR-91) y formato de la lección larga (ADR-92).
 
-## ADR-90 — Tamaño por track según su temario, no por la media del mercado (PROPUESTA, 2026-10-31; pendiente de firma del dueño)
+## ADR-91 — Tamaño por track según su temario, no por la media del mercado (PROPUESTA, 2026-10-31; pendiente de firma del dueño)
 
 **Origen.** El dueño, 2026-10-31: el tamaño de cada track se decide por el temario de ese track, no
 por la media del mercado. Rompe la regla de 300 preguntas de práctica por certificación.
@@ -2331,7 +2332,7 @@ por la media del mercado. Rompe la regla de 300 preguntas de práctica por certi
 `scripts/catalog_coverage.py`, `backend/tests/test_cobertura_plan.py`, `scripts/audit_tracks.py` y la
 frase de `CATALOGO_MAESTRO.md` §7. Mover la regla exige esta ADR firmada.
 
-## ADR-91 — Lección larga: formato, esquema y autoría (PROPUESTA, 2026-10-31; pendiente de firma del dueño)
+## ADR-92 — Lección larga: formato, esquema y autoría (PROPUESTA, 2026-10-31; pendiente de firma del dueño)
 
 **Origen.** El dueño, 2026-10-31: lecciones mucho más largas y ricas que las actuales, y con visuales.
 Sus respuestas a las preguntas de la sesión: el esquema es un campo nuevo en la misma fila de la
@@ -2339,7 +2340,7 @@ lección; la lección corta no se toca.
 
 **Decisión propuesta (transcrita).**
 1. **Dos versiones por lección.** La corta sigue igual. La larga es un campo nuevo en la misma fila.
-2. **Quién escribe.** Según ADR-89 (Haiku 5.5, bajo G1). Si G1 no se cumple, Sonnet 5.5.
+2. **Quién escribe.** Según ADR-90 (Haiku 5.5, bajo G1). Si G1 no se cumple, Sonnet 5.5.
 3. **Cierra la pausa de lecciones** de ADR-70 #5 y la deuda H.55 cuando el dueño firme.
 
 **Propuestas de la sesión, no decididas por el dueño** (`[Guessing]`, sujetas al piloto):

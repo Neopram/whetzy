@@ -44,8 +44,9 @@ Severidad: blocker = respuesta incorrecta o dos correctas; major = distractor de
 plantilla, idioma o ambigüedad seria; minor = estilo. Si no hay ningún fallo: defecto=false,
 severidad="ninguna". Devuelve un veredicto por cada bid de tu lote, con los mismos bid.`
 
+const LOTE = args.lote || 15
 const lotes = []
-for (let i = 0; i < args.bids.length; i += args.lote) lotes.push(args.bids.slice(i, i + args.lote))
+for (let i = 0; i < args.bids.length; i += LOTE) lotes.push(args.bids.slice(i, i + LOTE))
 log(`${args.bids.length} ítems en ${lotes.length} lotes x ${args.reviewers.length} revisores`)
 
 const tareas = []

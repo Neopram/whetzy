@@ -1,4 +1,4 @@
-"""La puntuación de la prueba de detección G1 cuenta bien y no da veredicto sin datos (ADR-89).
+"""La puntuación de la prueba de detección G1 cuenta bien y no da veredicto sin datos (ADR-90).
 
 Datos sintéticos: no hay modelos ni banco aquí. Ver scripts/content_qa/deteccion/.
 """
@@ -81,3 +81,11 @@ def test_sin_veredicto_se_cuenta_aparte():
     del v["haiku-3"]["p2"]
     res = score.puntuar(_clave(True), v, UMBRAL)
     assert res["sin_veredicto"]["haiku-3"] == 1
+
+
+def test_control_casi_limpio_cuenta_como_control_con_salvedad():
+    clave = _clave(True)
+    clave["items"]["l1"]["etiqueta"] = "control_casi_limpio"
+    res = score.puntuar(clave, _veredictos(), UMBRAL)
+    assert res["n"]["limpias"] == 1
+    assert "salvedad" in res
