@@ -5,6 +5,20 @@ Versioning: [Semantic Versioning](https://semver.org/)
 
 ---
 
+## [Unreleased] — 2026-10-31 (Certificación con el diseño aprobado)
+
+**ES**
+
+- La entrada al simulacro y al examen certificador, en dos tarjetas compactas.
+- Durante el examen, la cuadrícula de preguntas está siempre a la vista para saltar a cualquiera.
+- El resultado dice primero cuántas has acertado, con una fila por dominio.
+
+**EN**
+
+- The mock exam and certifying exam entry, in two compact cards.
+- During the exam, the question grid is always visible to jump to any question.
+- The result leads with how many you got right, with one row per domain.
+
 ## [Unreleased] — 2026-10-31 (Lección con el diseño aprobado)
 
 **ES**

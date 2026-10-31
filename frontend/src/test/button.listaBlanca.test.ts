@@ -32,6 +32,8 @@ const PROPIOS: Record<string, Record<string, string>> = {
   'pages/HomeScreen.tsx': { missionsToggle: 'desplegable de misiones de la tira (aria-expanded, ADR-75)' },
   'pages/LandingScreen.tsx': { langBtn: 'bandera de idioma (aria-pressed)' },
   'pages/LessonScreen.tsx': { btnClose: 'icono de cerrar' },
+  // 53.18 (lámina 03): la flecha «‹» de la cabecera «Certificación».
+  'pages/MockExamScreen.tsx': { back: 'icono de volver' },
   'pages/MarketplaceScreen.tsx': { mktTab: 'pestaña del catálogo' },
   'pages/PlacementScreen.tsx': { cls: 'opción de respuesta (clase según acierto)' },
   'pages/PlaygroundScreen.tsx': {
