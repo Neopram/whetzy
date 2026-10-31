@@ -579,23 +579,23 @@
       "id": "q430110_026",
       "skill_id": "sk430110",
       "type": "multiple_choice",
-      "question_es": "Un equipo de seguridad quiere saber si la dirección IP que entra a su servicio web podría pertenecer a un atacante. ¿Qué algoritmo integrado de SageMaker está pensado para ese caso?",
-      "question_en": "A security team wants to know whether the IP address reaching its web service could belong to a malicious user. Which built-in SageMaker algorithm is meant for that case?",
+      "question_es": "Un equipo de soporte quiere localizar tickets duplicados y encaminar los nuevos según lo parecido que sea su texto, convirtiendo antes cada ticket en un vector numérico. ¿Qué algoritmo integrado de SageMaker encaja?",
+      "question_en": "A support team wants to find duplicate tickets and route new ones according to how similar their text is, first converting each ticket into a numeric vector. Which built-in SageMaker algorithm fits?",
       "options_es": [
-        "Principal Component Analysis (PCA), que reduce la dimensionalidad de las variables tabulares",
-        "IP Insights, que detecta si una dirección IP podría venir de un actor malicioso",
-        "Object2Vec, que convierte objetos de muchas dimensiones en incrustaciones compactas",
-        "Sequence-to-Sequence, que traduce texto de un idioma a otro"
+        "Random Cut Forest, que señala lecturas anómalas en datos tabulares",
+        "Object2Vec, que convierte objetos de alta dimensión en incrustaciones compactas",
+        "DeepAR, que predice valores futuros a partir de series temporales históricas",
+        "Análisis de Componentes Principales (PCA), que reduce la dimensionalidad en la ingeniería de características"
       ],
       "options_en": [
-        "Principal Component Analysis (PCA), which reduces the dimensionality of tabular features",
-        "IP Insights, which detects whether an IP address could come from a malicious actor",
-        "Object2Vec, which converts high-dimensional objects into compact embeddings",
-        "Sequence-to-Sequence, which translates text from one language to another"
+        "Random Cut Forest, which flags abnormal readings in tabular data",
+        "Object2Vec, which turns high-dimensional objects into compact embeddings",
+        "DeepAR, which predicts future values from historical time series",
+        "Principal Component Analysis (PCA), which reduces dimensionality for feature engineering"
       ],
       "correct_index": 1,
-      "explanation_es": "IP Insights es el algoritmo integrado que sirve para proteger una aplicación de usuarios sospechosos: señala si la IP que accede a un servicio podría proceder de un actor malicioso. PCA solo reduce columnas para la ingeniería de características, Object2Vec genera incrustaciones de objetos y Sequence-to-Sequence se ocupa de traducción y resumen de texto, así que ninguno analiza direcciones IP.",
-      "explanation_en": "IP Insights is the built-in algorithm for protecting an application from suspicious users: it flags whether the IP address accessing a service could come from a malicious actor. PCA only reduces columns for feature engineering, Object2Vec produces embeddings of objects, and Sequence-to-Sequence handles text translation and summarization, so none of them analyzes IP addresses.",
+      "explanation_es": "Object2Vec es el algoritmo integrado para el caso de incrustaciones: transforma objetos de alta dimensión en vectores de baja dimensión, de modo que la similitud entre textos de tickets sirve para detectar duplicados o decidir el encaminamiento. Random Cut Forest se emplea para detectar comportamiento anómalo, como un sensor que envía lecturas raras, no para comparar textos. DeepAR está pensado para pronosticar el comportamiento futuro a partir de datos históricos, algo ajeno a la similitud entre tickets. PCA sirve para descartar columnas poco relacionadas con la etiqueta en la ingeniería de características y no produce incrustaciones de objetos para medir parecido.",
+      "explanation_en": "Object2Vec is the built-in algorithm for the embeddings use case: it maps high-dimensional objects into a low-dimensional space, so the similarity between ticket texts can be used to spot duplicates or decide routing. Random Cut Forest is used to detect abnormal behavior, such as a sensor sending odd readings, not to compare texts. DeepAR is meant for forecasting future behavior from historical data, which has nothing to do with ticket similarity. PCA serves to drop columns weakly related to the label during feature engineering and does not produce object embeddings for measuring likeness.",
       "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/algos.html"
     },
     {

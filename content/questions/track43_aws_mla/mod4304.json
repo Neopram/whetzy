@@ -188,23 +188,23 @@
       "id": "q430117_069",
       "skill_id": "sk430117",
       "type": "multiple_choice",
-      "question_es": "Un equipo ejecuta con regularidad trabajos de transformación por lotes, sin endpoint en tiempo real, y quiere vigilar la calidad del modelo con Model Monitor. ¿Es posible?",
-      "question_en": "A team regularly runs batch transform jobs, with no real-time endpoint, and wants to watch the model's quality with Model Monitor. Is that possible?",
+      "question_es": "Un ingeniero crea una programación de monitorización en Model Monitor para un modelo que ya está en producción. ¿Qué define esa programación?",
+      "question_en": "An engineer creates a monitoring schedule in Model Monitor for a model that is already in production. What does that schedule define?",
       "options_es": [
-        "No: Model Monitor solo puede vigilar un modelo desplegado en un endpoint en tiempo real",
-        "Sí, examina las entradas y las salidas del trabajo de transformación por lotes",
-        "Sí, pero solo examina las predicciones que devuelve el trabajo",
-        "Sí, pero solo examina la configuración del trabajo, no sus datos"
+        "Solo la frecuencia de las comprobaciones, porque los datos y los informes los fija el servicio",
+        "Qué datos recoger, con qué frecuencia, cómo analizarlos y qué informes generar",
+        "Con qué algoritmo reentrenar el modelo y qué hiperparámetros usar",
+        "Qué características eliminar del modelo cuando su precisión empieza a caer"
       ],
       "options_en": [
-        "No, because Model Monitor can only watch a model deployed to a real-time endpoint",
-        "Yes, it examines the inputs and outputs of the batch transform job",
-        "Yes, but it only examines the predictions the job returns",
-        "Yes, but it only examines the job's configuration, not its data"
+        "Only how often the checks run, because the data and the reports are fixed by the service",
+        "Which data to gather, how often, the method of analysis, and the reports to generate",
+        "Which algorithm to retrain the model with and which hyperparameters to use",
+        "Which features to remove from the model once its accuracy starts to fall"
       ],
       "correct_index": 1,
-      "explanation_es": "Model Monitor no se limita a los endpoints en tiempo real: también puede vigilar un trabajo de transformación por lotes, y en ese caso lo que analiza son las entradas y las salidas de la inferencia, que se comparan con las restricciones de la línea base. Es falso que solo sirva para endpoints en tiempo real, porque la fuente describe expresamente el caso del trabajo por lotes. Tampoco se queda en las predicciones: en lugar de seguir las predicciones de un endpoint, el servicio revisa lo que entra y lo que sale. Y no se limita a la configuración del trabajo: se activa la captura de datos de las entradas y las salidas, y los informes comparan los datos más recientes con la línea base.",
-      "explanation_en": "Model Monitor is not restricted to real-time endpoints: it can also watch a batch transform job, and in that case what it analyzes are the inputs and outputs of the inference, which are compared against the constraints of the baseline. It is false that it only serves real-time endpoints, because the source explicitly describes the batch job case. It does not stop at the predictions either: instead of tracking the predictions of an endpoint, the service reviews what goes in and what comes out. And it is not limited to the job's configuration: data capture is enabled for the inputs and outputs, and the reports compare the latest data with the baseline.",
+      "explanation_es": "La programación de monitorización es el paso donde se concreta qué datos se recogen, cada cuánto se recogen, cómo se analizan y qué informes se producen; después se revisan esos informes frente a la línea base. No se limita a la frecuencia: los datos y los informes también se especifican ahí. Tampoco elige el algoritmo ni los hiperparámetros de un reentrenamiento, ni decide qué características se quitan del modelo: Model Monitor detecta desviaciones y avisa, pero esas acciones correctivas quedan fuera de la programación.",
+      "explanation_en": "The monitoring schedule is the step that pins down which data is collected, how often it is collected, how it is analyzed and which reports are produced; those reports are then inspected against the baseline. It is not limited to frequency, since the data and the reports are also specified there. It does not choose the algorithm or the hyperparameters of a retraining, nor decide which features leave the model: Model Monitor detects deviations and raises alerts, but such corrective actions fall outside the schedule.",
       "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/model-monitor.html"
     },
     {
@@ -395,24 +395,24 @@
       "id": "q430118_078",
       "skill_id": "sk430118",
       "type": "multiple_choice",
-      "question_es": "Un trabajo de procesamiento de SageMaker Clarify que analiza sesgo y atribuciones de variables ha terminado. ¿Qué contiene la ubicación de salida de S3 que se configuró para él?",
-      "question_en": "A SageMaker Clarify processing job that analyzes bias and feature attributions has finished. What does the S3 output location configured for it contain?",
+      "question_es": "El proceso de aprobación de una entidad prestamista parece justo sobre el papel, pero un grupo demográfico, la faceta menos favorecida, acaba con peores resultados. ¿Qué afirmación sobre el análisis de sesgo posterior al entrenamiento de SageMaker Clarify aplica a esta situación?",
+      "question_en": "A lender's approval process looks fair on paper, yet one demographic group, the less favored facet, ends up with worse outcomes. Which statement about SageMaker Clarify post-training bias analysis applies to this situation?",
       "options_es": [
-        "Solo el artefacto de un modelo reentrenado, ya corregido del sesgo que el análisis encontró en los datos",
-        "La configuración de una alarma en CloudWatch y las restricciones de línea base para vigilar la deriva",
-        "Un JSON con métricas de sesgo y atribuciones globales, un informe visual y ficheros de atribuciones locales",
-        "Una copia del conjunto de datos de entrada ya reequilibrada con ejemplos sintéticos del grupo minoritario detectado"
+        "Puede revelar la disparidad solo si la originó el propio modelo entrenado, porque los datos y las etiquetas quedan fuera del análisis",
+        "No sirve de nada, porque el impacto dispar es una noción legal que ninguna métrica de sesgo logra captar",
+        "Puede revelar la disparidad incluso cuando la injusticia no se originó en el propio modelo de ML que se evalúa",
+        "Puede revelar la disparidad solo después de reentrenar el modelo con un conjunto de datos reequilibrado"
       ],
       "options_en": [
-        "Only the artifact of a retrained model, already corrected for the bias that the analysis found in the data",
-        "A CloudWatch alarm configuration and the baseline constraints that a monitor uses to watch for drift",
-        "A JSON of bias metrics and global attributions, a visual report, and files with local attributions",
-        "A copy of the input dataset already rebalanced with synthetic examples of the minority group"
+        "It can reveal the disparity only if the trained model itself produced it, because the data and labels fall outside the analysis",
+        "It is of no use, because disparate impact is a legal notion that no bias metric can capture",
+        "It can reveal the disparity even when the unfairness did not originate in the ML model itself",
+        "It can reveal the disparity only after the model is retrained on a rebalanced dataset"
       ],
       "correct_index": 2,
-      "explanation_es": "Clarify guarda sus resultados en la ubicación de salida indicada en el parámetro de salida del trabajo: un JSON con las métricas de sesgo y las atribuciones globales, un informe visual y ficheros extra para las atribuciones locales. Clarify mide y reporta el sesgo, pero no reentrena ni entrega un modelo corregido. Las alarmas de CloudWatch y las restricciones de línea base pertenecen a la monitorización del modelo en producción, no al resultado de este trabajo. Reequilibrar el conjunto con ejemplos sintéticos es una técnica de mitigación que el equipo aplica aparte, no algo que el trabajo de análisis genere.",
-      "explanation_en": "Clarify saves its results in the output location named in the job's processing output parameter: a JSON with the bias metrics and global attributions, a visual report, and extra files for the local attributions. Clarify measures and reports bias, but it does not retrain or hand back a corrected model. CloudWatch alarms and baseline constraints belong to monitoring a model in production, not to the output of this job. Rebalancing the data with synthetic examples is a mitigation technique the team applies separately, not something the analysis job produces.",
-      "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/clarify-configure-processing-jobs.html"
+      "explanation_es": "El análisis posterior al entrenamiento parte de los datos con sus etiquetas junto con las predicciones del modelo, así que puede dejar al descubierto el impacto dispar, en el que un grupo menos favorecido sufre un efecto adverso pese a un enfoque aparentemente justo, aunque el modelo no sea el origen de ese sesgo. Decir que los datos y las etiquetas quedan fuera de su alcance es falso, porque forman parte de su entrada. Decir que solo funciona si el modelo causó el problema es falso por la misma razón: el análisis mide resultados. Decir que no sirve es falso porque este caso es justo uno que sí puede detectar, aunque los conceptos legales de equidad cuesten de captar. Exigir un reentrenamiento es falso, porque mide lo que ya existe.",
+      "explanation_en": "Post-training analysis works from the data with its labels together with the model's predictions, so it can expose disparate impact, where a less favored group suffers an adverse effect despite a seemingly fair approach, even if the model is not where that bias comes from. Claiming that the data and labels are outside its scope is wrong, since they are part of its input. Claiming it only works when the model caused the problem is wrong for the same reason: the analysis measures outcomes. Saying it cannot help is wrong because this case is precisely one that it can detect, even though legal fairness concepts are hard to capture. Requiring a retrain is wrong, because it measures what already exists.",
+      "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/clarify-detect-post-training-bias.html"
     },
     {
       "id": "q430119_079",
@@ -441,46 +441,46 @@
       "id": "q430119_080",
       "skill_id": "sk430119",
       "type": "multiple_choice",
-      "question_es": "Un equipo comprueba que su endpoint necesita muchas instancias grandes porque el modelo sin optimizar tarda mucho en ejecutarse. ¿Qué puede hacer para reducir el coste manteniendo el rendimiento?",
-      "question_en": "A team finds that its endpoint needs many large instances because the unoptimized model runs slowly. What can it do to lower the cost while keeping performance?",
+      "question_es": "Un equipo aloja un modelo en un endpoint de SageMaker AI y quiere hardware pensado para aprendizaje automático, para lograr buen rendimiento al menor coste. ¿Qué ofrece SageMaker AI Inference para ello?",
+      "question_en": "A team runs a model on a SageMaker AI endpoint and wants hardware designed for machine learning, so it gets strong performance at the lowest cost. What does SageMaker AI Inference provide for this?",
       "options_es": [
-        "Optimizar el modelo para que use menos instancias o más pequeñas, por ejemplo con SageMaker Neo",
-        "Pasar a instancias más grandes, porque la mayor potencia de cada una abarata el coste por predicción",
-        "Añadir más instancias al endpoint, ya que la capacidad extra acorta los tiempos sin subir la factura",
-        "Dejar el modelo como está, porque optimizarlo no cambia los recursos de instancia que necesita"
+        "Más de 70 tipos de instancia, con chips AWS Inferentia y Graviton incluidos",
+        "Solo instancias con GPU, porque ningún otro chip puede alojar un modelo",
+        "Unas pocas familias de instancias de CPU genéricas, sin opción de hardware para ML",
+        "Un único tipo de instancia que el servicio elige para cada endpoint"
       ],
       "options_en": [
-        "Optimize the model so it runs well on fewer or smaller instances, for example with SageMaker Neo",
-        "Move to larger instances, because the extra power of each one lowers the cost per prediction",
-        "Add more instances to the endpoint, since extra capacity shortens run times without raising the bill",
-        "Leave the model as it is, because optimizing it does not change the instance resources it needs"
+        "More than 70 instance types and sizes, with AWS Inferentia and Graviton chips among them",
+        "Just GPU-based instances, since no other chipset can host a model",
+        "A handful of general-purpose CPU instance families, with no hardware choice for ML workloads",
+        "A single instance type that the service picks for every endpoint"
       ],
       "correct_index": 0,
-      "explanation_es": "Correcta: un modelo sin optimizar alarga los tiempos de ejecución y consume más recursos; al optimizarlo, por ejemplo con SageMaker Neo, se puede usar menos instancias o más pequeñas con el mismo rendimiento o mejor, y por tanto pagar menos. Pasar a instancias mayores es lo que sube el coste, no lo baja, así que no abarata la predicción. Añadir instancias tampoco es gratis: cada una se factura, de modo que la factura crece. Y es falso que optimizar no cambie los recursos necesarios, porque justamente esa es su ventaja.",
-      "explanation_en": "Correct: an unoptimized model lengthens run times and uses more resources; optimizing it, for example with SageMaker Neo, allows fewer or smaller instances at the same or better performance, so the bill drops. Moving to bigger instances is what raises the cost rather than lowering it, so it does not make each prediction cheaper. Adding instances is not free either: each one is billed, so the bill grows. And it is false that optimizing does not change the resources needed, since that is precisely its benefit.",
+      "explanation_es": "Correcta: el servicio pone a disposición un catálogo muy amplio de tipos y tamaños de instancia para alojar modelos, y ese catálogo incluye chips creados para ML como AWS Inferentia y Graviton; así el equipo puede ajustar el hardware al modelo y contener el gasto. Solo GPU es falso: Inferentia y Graviton son alternativas a la GPU dentro de la misma oferta. Unas pocas familias de CPU genéricas es falso: la oferta es mucho más amplia y sí incluye hardware orientado a ML. Un único tipo de instancia asignado por el servicio es falso: el equipo elige entre decenas de opciones y puede compararlas, por ejemplo con Inference Recommender.",
+      "explanation_en": "Correct: the service makes a very broad catalog of instance types and sizes available for hosting models, and that catalog includes chips built for ML such as AWS Inferentia and Graviton, so the team can match hardware to the model and keep spending down. GPU only is false: Inferentia and Graviton are alternatives to GPUs within the same offering. A handful of general-purpose CPU families is false: the offering is far wider and does include ML-oriented hardware. A single instance type assigned by the service is false: the team chooses among dozens of options and can compare them, for example with Inference Recommender.",
       "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/inference-cost-optimization.html"
     },
     {
       "id": "q430119_081",
       "skill_id": "sk430119",
       "type": "multiple_choice",
-      "question_es": "Un modelo de un equipo no está optimizado, así que lo ejecutan en más instancias y más grandes para lograr un rendimiento aceptable, y la factura de inferencia no deja de subir. ¿Qué sugiere la documentación de SageMaker AI?",
-      "question_en": "A team's model is unoptimized, so it has been running on more and larger instances to reach acceptable performance, and its inference bill keeps rising. What does the SageMaker AI documentation suggest?",
+      "question_es": "Una empresa puntúa de una sola vez todos los registros almacenados del mes en una ejecución programada fuera de línea y no mantiene ningún endpoint activo entre ejecuciones. Con inferencia por lotes, ¿cómo se factura el cómputo?",
+      "question_en": "A company scores all of the month's stored records in one scheduled offline run and keeps no endpoint up between runs. With batch inference, how is the compute billed?",
       "options_es": [
-        "Añadir aún más instancias y más grandes, porque la capacidad extra siempre abarata cada solicitud",
-        "Optimizar el modelo para que menos instancias, o más pequeñas, den el mismo rendimiento o incluso mejor",
-        "Mantener las instancias actuales, porque recortar el coste mediante la optimización siempre sacrifica rendimiento",
-        "Pasar todas las cargas a inferencia por lotes, que elimina por completo el coste de las instancias"
+        "Una cuota mensual por un endpoint encendido de forma permanente, reciba o no solicitudes",
+        "Solo las instancias, y solo durante el tiempo en que la ejecución por lotes está en marcha",
+        "La duración de cada solicitud individual, sin cobrar las instancias que hacen el trabajo",
+        "Una tarifa por cada predicción devuelta, ajena al tiempo que las instancias permanezcan activas"
       ],
       "options_en": [
-        "Add still more and larger instances, because extra capacity always lowers the cost per request",
-        "Optimize the model so that fewer or smaller instances give the same or better performance",
-        "Keep the current instances, since cutting cost through optimization always sacrifices performance",
-        "Move every workload to batch inference, which removes the cost of the instances entirely"
+        "A monthly fee for an always-on endpoint, whether or not it receives any requests",
+        "Only the instances, and only for the time while the batch inference run is in progress",
+        "The duration of each individual request, with no charge for the instances doing the work",
+        "A rate per prediction returned, unrelated to how long the instances stay active"
       ],
       "correct_index": 1,
-      "explanation_es": "La documentación explica que un modelo sin optimizar alarga los tiempos de ejecución y consume más recursos, y que optimizarlo permite bajar costes con menos instancias o instancias más pequeñas sin perder rendimiento. Añadir más instancias y más grandes mejora el rendimiento a base de gasto, de modo que el coste sube en lugar de bajar. Mantener las instancias actuales por miedo a perder rendimiento es falso: el objetivo de optimizar es conservar el mismo rendimiento o mejorarlo con menos recursos. Pasar todo a inferencia por lotes es inválido, porque esa opción solo sirve para procesos sin conexión que no necesitan un endpoint persistente y también se paga por las instancias durante el trabajo.",
-      "explanation_en": "The documentation explains that an unoptimized model leads to longer run times and uses more resources, and that optimizing it lets you lower costs with fewer or smaller instances while keeping performance. Adding more and larger instances buys performance with spending, so the cost goes up instead of down. Keeping the current instances for fear of losing performance is false: the point of optimizing is to keep the same performance or improve it with fewer resources. Moving everything to batch inference is invalid, because that option only suits offline processes that need no persistent endpoint, and the instances are still paid for while the job runs.",
+      "explanation_es": "En la inferencia por lotes se pagan las instancias solo durante el tiempo que dura el trabajo; como no hace falta un endpoint persistente, no hay coste cuando la ejecución termina. Una cuota por un endpoint siempre encendido describe lo contrario: aquí no existe ese endpoint, y mantenerlo desperdiciaría dinero entre ejecuciones. Cobrar por la duración de cada solicitud es el modelo de la inferencia serverless, no el de un trabajo por lotes, que factura las instancias que lo ejecutan. Una tarifa por predicción tampoco encaja: lo que se mide es el tiempo de las instancias, no el número de resultados devueltos.",
+      "explanation_en": "With batch inference, the instances are paid for only while the job is running; since no persistent endpoint is needed, nothing is charged once the run ends. A fee for an always-on endpoint describes the opposite: no such endpoint exists here, and keeping one would waste money between runs. Billing by the length of each request is the serverless model, not that of a batch job, which charges for the instances that execute it. A per-prediction rate does not fit either: what is measured is instance time, not the number of results returned.",
       "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/inference-cost-optimization.html"
     },
     {

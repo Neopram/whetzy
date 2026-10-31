@@ -3612,5 +3612,12 @@ Rama `claude/youthful-allen-i8k7zb-auditoria-tracks`, desde `origin/master` (no 
   correcta, estrictamente entre la opción más corta y la más larga en ES y EN; quote literal; sin coletillas.
 - Guardas: `test_no_template_distractors.py` nueva, a cero (vista en rojo con una opción de plantilla metida a
   mano); la de coletillas baja su línea base en track44 (106 → 61) y track45 (97 → 54).
-- Coste: 15,7 M + 6,4 M = 22,1 M de tokens de subagente, ≈ 174 k por pregunta (PLAN_CONTENIDO §7).
+- **§7 REFUTADA: gemelas entre las propias reescritas** (los escritores iban por skill, en paralelo, sin ver las de
+  otras skills). Arreglo: TF-IDF de las 127 contra todo el banco *incluidas entre sí* (`vecinas.py` las excluía) y
+  juez Sonnet → 45 parejas, 23 reescritas; un segundo juez halló que 5 de esas 23 habían convergido otra vez
+  (Neo, batch transform, Clarify) → reescritas **en serie**, cada una viendo las anteriores; una (`q430118_078`)
+  necesitó dos vueltas más (volvía a CDD y luego a SMOTE). Lección: en un lote grande el juez de gemelas va
+  sobre el lote entero, no solo contra el banco previo.
+- Coste: 15,7 M + 6,4 M + 7,8 M (juez y gemelas) + 1,9 M (en serie) = **31,8 M** de tokens de subagente,
+  ≈ 250 k por pregunta (PLAN_CONTENIDO §7).
 
