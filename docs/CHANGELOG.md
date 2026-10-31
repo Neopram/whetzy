@@ -5,6 +5,16 @@ Versioning: [Semantic Versioning](https://semver.org/)
 
 ---
 
+## [Unreleased] — 2026-10-31 (Lección con el diseño aprobado)
+
+**ES**
+
+- La lección lleva su propia barra con la racha y el XP, y el ejemplo de código va en su tarjeta con «Copiar» dentro.
+
+**EN**
+
+- Lessons have their own bar with the streak and XP, and the code example sits in its own card with "Copy" inside.
+
 ## [Unreleased] — 2026-10-31 (Quiz con el diseño aprobado)
 
 **ES**

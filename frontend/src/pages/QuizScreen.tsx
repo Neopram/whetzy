@@ -33,6 +33,7 @@ import { parseQuestion } from '../lib/question';
 import { useBackGuard } from '../lib/screenHistory';
 import styles from './QuizScreen.module.css';
 import { SettingsPopover } from '../components/layout/SettingsPopover';
+import { useOwnBar } from '../lib/ownBar';
 import { DecorPiece } from '../components/common/NeonArt';
 import { Loading } from '../components/common/Loading';
 import { FirstSessionSurvey } from '../components/quiz/FirstSessionSurvey';
@@ -486,12 +487,7 @@ export function QuizScreen() {
   // el quiz pinta su propia barra (✕, modo y ⚙) y la de la app se oculta
   // (TopBar.module.css). En el recuento vuelve, como en el panel 13.
   const ownBar = !loading && !error && !summary && Boolean(question);
-  useEffect(() => {
-    if (!ownBar) return;
-    const root = document.documentElement;
-    root.dataset.ownBar = '';
-    return () => { delete root.dataset.ownBar; };
-  }, [ownBar]);
+  useOwnBar(ownBar);
 
   // ── Early returns ──────────────────────────────────────────────────────
   if (loading) return <QuizLoader />;

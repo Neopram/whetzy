@@ -55,7 +55,7 @@ Cada pantalla de `frontend/src/pages/` con la maqueta que la define:
 | Rutas, catálogo, camino y detalle (`TracksScreen`) | `00`, `01` | 390, oscuro. **Construida con `01` (53.18, #384)** |
 | Practicar (`PracticeScreen`) | `00` | 390, oscuro. **Construida con `00` (53.18, #384)** |
 | Quiz, resumen, fin de sesión y recuento (`QuizScreen`) | `00`, `02` | 390, oscuro. **Construido con `02` (53.18, #384)** |
-| Lección (`LessonScreen`) | `02` (salida) | 390, oscuro |
+| Lección (`LessonScreen`) | `02` (salida) | 390, oscuro. **Construida con `02` (53.18, #384)** |
 | Certificación: simulacro, confirmar y resultado (`MockExamScreen`, `ReadinessScreen`) | `03` | 390, oscuro |
 | Estados comunes (botones, opción, chips, campos, barra) | `10` | 390, oscuro |
 

@@ -3911,3 +3911,23 @@ Rama `claude/youthful-allen-i8k7zb-auditoria-tracks`, desde `origin/master` (no 
   - capturas `quiz-*` regeneradas, 40 con axe 0;
   - Vitest 1986/1986, `tsc` 0, oxlint 0;
   - visual 240/240 sin regenerar.
+
+## 2026-10-31 — 53.18: Lección con la lámina 02 (panel 7)
+
+- **Barra propia, como en el quiz.** La lámina pinta ✕, 🔥, ⚡ y ⚙ en una sola barra, con el progreso debajo. La
+  lección hace lo mismo: oculta la de la app (`data-own-bar`) y pinta su barra.
+  - La racha y el XP salen de `TopBarStats`, extraído de `TopBar.tsx` para que las dos barras muestren lo mismo.
+  - El hook compartido es `lib/ownBar.ts` (`useOwnBar`); el quiz lo usa también.
+- **Ejemplo:**
+  - sin la tarjeta que lo envolvía todo;
+  - el código va en su propia tarjeta neón y «Copiar código» dentro de ella, en su fila, para no tapar ninguna
+    línea;
+  - «Probar este código» pasa a enlace;
+  - la SALIDA va más alta, con su halo verde y el texto a 15 px.
+  - No se pierde ninguna función.
+- **Sigue distinto de la lámina:**
+  - el código no lleva colores de sintaxis (la app no tiene resaltador; meter uno es otra pieza);
+  - no hay línea de resumen bajo el título, porque la lección no tiene ese dato.
+- **Tests:** guarda nueva `fidelidad.leccion` (3), con 3 mutaciones en rojo. No cambia ningún test existente.
+  Capturas `leccion*` regeneradas, 8 con axe 0.
+- **Resultados:** Vitest 1989/1989, `tsc` 0, oxlint 0 y visual 240/240 sin regenerar.
