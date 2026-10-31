@@ -5,9 +5,11 @@
   justify-content: center;
   gap: 8px;
   border: none;
-  border-radius: var(--le-radius-lg);
+  /* 53.13 (ADR-87 #4 y #6): botones de 12 px de radio y 600 de peso; el
+     principal sigue en píldora (.primary). */
+  border-radius: var(--le-radius-md);
   font-family: var(--le-font);
-  font-weight: var(--le-fw-bold);
+  font-weight: var(--le-fw-semibold);
   cursor: pointer;
   text-decoration: none;
   /* 47.1: el hundido (translate + sombra) va con la duración corta del relieve;
@@ -54,8 +56,8 @@
    línea de texto se quedaba en ~43 px según la métrica de la fuente, y
    touchTargets.spec.ts lo veía en rojo unas veces sí y otras no (43.8). */
 .md { padding: 12px 24px; font-size: var(--le-fs-base); min-height: 44px; }
-.lg { padding: 16px 32px; font-size: var(--le-fs-md);  border-radius: var(--le-radius-lg); }
-.xl { padding: 18px 40px; font-size: var(--le-fs-lg);  border-radius: var(--le-radius-lg); }
+.lg { padding: 16px 32px; font-size: var(--le-fs-md);  border-radius: var(--le-radius-md); }
+.xl { padding: 18px 40px; font-size: var(--le-fs-lg);  border-radius: var(--le-radius-md); }
 
 .full { width: 100%; }
 

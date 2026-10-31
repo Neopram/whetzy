@@ -55,6 +55,20 @@ export function GameIcon({ name, ...rest }: IconProps & { name: GameIconName }) 
   return <Img src={`/iconos/gamificacion/${name}.webp`} {...rest} />;
 }
 
+// 53.15 (ADR-87 #2): la biblioteca de iconos v2, los 33 de
+// docs/design/neon/v2/31-iconos-v2-y-guia-de-estilo.png (scripts/iconos/extraer_v2.sh).
+export type IconV2Name =
+  | 'python_lapiz' | 'python_engranaje' | 'python_doc' | 'herramientas' | 'plano' | 'red'
+  | 'chip_engranaje' | 'nube_cubos_medalla' | 'python_doc_medalla' | 'nube_cubos_estrella' | 'escudo_candado' | 'llaves_codigo'
+  | 'terminal' | 'arquitectura' | 'globo_red' | 'contenedores_sync'
+  | 'devops_ciclo' | 'tuberias' | 'analitica' | 'nube_rayo' | 'nube_hexagono' | 'ramas'
+  | 'docs_codigo' | 'servidor_rayo' | 'auditoria' | 'tablero' | 'seguridad_medalla' | 'aprendizaje_medalla'
+  | 'candado_medalla' | 'ia_red_neuronal' | 'base_conocimiento' | 'idea' | 'crecimiento';
+
+export function IconV2({ name, ...rest }: IconProps & { name: IconV2Name }) {
+  return <Img src={`/iconos/v2/${name}.webp`} {...rest} />;
+}
+
 export function StateIcon({ name, ...rest }: IconProps & { name: StateIconName }) {
   return <Img src={`/iconos/estados/${name}.webp`} {...rest} />;
 }

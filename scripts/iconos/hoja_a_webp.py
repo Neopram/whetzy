@@ -138,6 +138,7 @@ def main() -> None:
     ap.add_argument("--px", type=int, default=160)
     ap.add_argument("--generada", default="2026-10-30")
     ap.add_argument("--cajas", help="x0,y0,x1,y1;… — recorte fijo, sin quitar el fondo")
+    ap.add_argument("--alfa", action="store_true", help="con --cajas, quita el fondo igual que sin ellas (hojas con rótulo bajo cada pieza)")
     args = ap.parse_args()
 
     img = np.asarray(Image.open(args.hoja).convert("RGB")).astype(float)
@@ -152,7 +153,7 @@ def main() -> None:
     for i, ((x0, y0, x1, y1), nombre) in enumerate(zip(ventanas, nombres, strict=True)):
         if nombre == "-":
             continue
-        if cajas:
+        if cajas and not args.alfa:
             icono = Image.fromarray(img[y0:y1, x0:x1].astype(np.uint8), "RGB")
         else:
             icono = cuadrado(color_a_alfa(img[y0:y1, x0:x1]), args.px)
@@ -166,7 +167,7 @@ def main() -> None:
             "celda": i + 1,
             "c2pa": "la hoja original conserva el manifiesto C2PA de OpenAI",
             "terminos": TERMINOS,
-            "procesado": "scripts/iconos/hoja_a_webp.py (" + ("recorte fijo" if cajas else "color a alfa, recorte") + ", WebP)",
+            "procesado": "scripts/iconos/hoja_a_webp.py (" + ("recorte fijo" if cajas and not args.alfa else "color a alfa, recorte") + ", WebP)",
         }
         destino = args.salida / f"{nombre}.webp"
         icono.save(destino, "WEBP", quality=88, method=6, xmp=xmp(meta))

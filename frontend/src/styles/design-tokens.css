@@ -5,8 +5,9 @@
      Verde sigue significando solo acierto/éxito. El tema claro anterior vive
      entero en `:root[data-theme="light"]`, al final. Las parejas de
      contraste las vigila test/tokens.contraste.test.ts. */
-  --le-green: #3DD68C;
-  --le-green-dark: #2BB673;
+  /* 53.13 (ADR-87 #3): paleta v2. */
+  --le-green: #22C55E;
+  --le-green-dark: #16A34A;
   --le-green-light: #0E2A1F;
   --le-green-bg: #0E2A1F;
 
@@ -21,8 +22,8 @@
      el magenta del degradado del logo como secundarios. El texto sobre un
      relleno de marca va en --le-text-inverse (oscuro): el blanco sobre el cian
      se queda en 2.12:1. */
-  --le-brand: #00BFFF;
-  --le-brand-dark: #009FD9;
+  --le-brand: #00D5FF;
+  --le-brand-dark: #00A9D9;
   --le-brand-light: #0A2A40;
   --le-brand-2: #4DD2FF;
   --le-brand-deep: #00759E;
@@ -58,18 +59,18 @@
   --le-danger-text: #FF7A80;
   --le-warning-text: #F5C04A;
 
-  --le-orange: #F5C04A;
-  --le-orange-dark: #D9A12E;
+  --le-orange: #F59E0B;
+  --le-orange-dark: #D97706;
   --le-orange-light: #2B2310;
 
-  --le-red: #F2545B;
-  --le-red-dark: #D43C43;
+  --le-red: #EF4444;
+  --le-red-dark: #DC2626;
   --le-red-light: #2E1215;
-  --le-danger: #F2545B;
+  --le-danger: #EF4444;
 
   /* Violeta y magenta del degradado del logo (#7B68EE → #FF1493), aclarados
      para que el texto oscuro encima cumpla AA (XP, insignias). */
-  --le-purple: #9D8CFF;
+  --le-purple: #8B5CFF;
   --le-purple-dark: #7B68EE;
   --le-purple-light: #1C1A3F;
 
@@ -86,20 +87,21 @@
   --le-band-insufficient-tint: var(--le-red-light);
 
   --le-teal: #7FB8D9;
-  --le-pink: #FF6EB4;
+  /* ADR-87 #3: el magenta, solo en detalles. */
+  --le-pink: #EC4CFF;
 
   /* Neutral Palette — azul noche del fondo del logo (#0A0E1A) */
   --le-bg: #0A0E1A;
-  --le-bg-elevated: #172038;
-  --le-surface: #0F1626;
+  --le-bg-elevated: #14213B;
+  --le-surface: #101A2E;
   /* Superficie un escalón por encima de --le-surface: cabecera de tabla, pestaña
      activa, tarjeta de perfil. En claro NO es el blanco de --le-bg-elevated sino
      el gris frío #E9EDF5 (era --bg-dark-tertiary de theme/tokens.css, 46.4). */
-  --le-surface-2: #172038;
+  --le-surface-2: #14213B;
   /* El QR de la 2FA va sobre blanco en los dos temas: las cámaras leen mal un
      código invertido. No se redefine en el tema claro. */
   --le-qr-bg: #FFFFFF;
-  --le-border: #233050;
+  --le-border: #203454;
   --le-border-light: #1A243B;
 
   /* 52.1 (ADR-82): superficies escalonadas de la dirección 52.0. Cuatro tonos
@@ -130,14 +132,22 @@
      degradado cian (`--le-cta-top` → `--le-cta-bottom`, los dos en hex para que
      tokens.contraste mida el texto inverso encima). El dial de efectos a 0 y
      `prefers-reduced-transparency` apagan los halos (al final del fichero). */
-  --le-neon: #2D7BFF;
-  --le-neon-line: color-mix(in srgb, var(--le-neon) 55%, transparent);
+  --le-neon: #287BFF;
+  /* 53.15 (decisión A del dueño, 2026-10-31: «idéntico a los PNG»): línea azul
+     eléctrica viva y halo azul en todas las tarjetas, como las maquetas neón. */
+  --le-neon-line: color-mix(in srgb, var(--le-neon) 72%, transparent);
   --le-neon-line-strong: color-mix(in srgb, var(--le-brand) 85%, transparent);
-  --le-neon-glow: 0 0 20px -6px color-mix(in srgb, var(--le-neon) 55%, transparent);
-  --le-neon-glow-strong: 0 0 0 1px color-mix(in srgb, var(--le-brand) 35%, transparent), 0 0 30px -4px color-mix(in srgb, var(--le-brand) 60%, transparent);
+  /* 53.13 (ADR-87 #7): «si todo brilla, nada destaca». La tarjeta normal lleva
+     sombra (`--le-shadow-card`), sin halo de color; el halo queda para lo que
+     tiene el foco, lo elegido y lo activo (`--le-neon-glow-strong`). */
+  --le-shadow-card: 0 8px 24px rgba(0, 0, 0, 0.25);
+  --le-shadow-glow: 0 0 24px rgba(0, 213, 255, 0.18);
+  --le-shadow-active: 0 0 32px rgba(0, 100, 255, 0.28);
+  --le-neon-glow: 0 0 0 1px color-mix(in srgb, var(--le-neon) 18%, transparent), 0 0 24px -6px color-mix(in srgb, var(--le-neon) 55%, transparent), var(--le-shadow-card);
+  --le-neon-glow-strong: 0 0 0 1px color-mix(in srgb, var(--le-brand) 35%, transparent), var(--le-shadow-active);
   --le-card-bg: linear-gradient(180deg, color-mix(in srgb, var(--le-neon) 9%, var(--le-s1)) 0%, var(--le-s1) 100%);
   --le-cta-top: #5BE4FF;
-  --le-cta-bottom: #00B2F0;
+  --le-cta-bottom: #00D5FF;
   --le-cta-bg: linear-gradient(180deg, var(--le-cta-top) 0%, var(--le-cta-bottom) 100%);
   --le-cta-glow: 0 0 24px -4px color-mix(in srgb, var(--le-brand) 65%, transparent);
   --le-bg-aura: radial-gradient(120% 55% at 50% 0%, color-mix(in srgb, var(--le-neon) 16%, transparent) 0%, transparent 70%);
@@ -151,8 +161,8 @@
   --le-field-cloudInfra: #6EA8FE;
   --le-field-security: #45C9B8;
 
-  --le-text: #E8ECF1;
-  --le-text-secondary: #A9B4C2;
+  --le-text: #F5F7FF;
+  --le-text-secondary: #A4B4D0;
   /* Was #AFAFAF with a comment saying "decorative/placeholder only". It was not
      used that way: 39 rules paint real sentences with it — loading and empty
      states, league ranks, module subtitles — at 2.19:1 on white and 2.05:1 on
@@ -163,11 +173,11 @@
   --le-text-muted: #93A0B0;
   --le-text-inverse: #0A0E1A;
 
-  /* Typography (design/v2): Inter para la interfaz, Bricolage Grotesque para
-     títulos y JetBrains Mono para toda cifra, porcentaje, temporizador y
-     código. Las tres autoalojadas en global.css. */
+  /* Typography. 53.13 (ADR-87 #4): Inter es la única familia de la interfaz; los
+     títulos también (antes, Bricolage Grotesque). JetBrains Mono se queda solo
+     para el código y las cifras alineadas. Autoalojadas en global.css. */
   --le-font: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
-  --le-font-display: 'Bricolage Grotesque', 'Inter', system-ui, sans-serif;
+  --le-font-display: var(--le-font);
   --le-font-mono: 'JetBrains Mono', 'Fira Code', 'SF Mono', monospace;
 
   --le-fs-xs: 0.6875rem;    /* 11px */
@@ -190,6 +200,21 @@
   --le-fs-fieldsm: var(--le-fs-sm);
   /* Código en línea dentro de un párrafo: relativo al texto que lo rodea. */
   --le-fs-code: 0.9em;
+
+  /* 53.13 (ADR-87 #4): la escala del sistema v2, por papel. Móvil aquí; el
+     escritorio (≥ 768px) la sube al final del fichero. */
+  --le-fs-h1: 2.125rem;     /* 34px · 48 en escritorio */
+  --le-fs-h2: 1.6875rem;    /* 27px · 32 */
+  --le-fs-h3: 1.3125rem;    /* 21px · 24 */
+  --le-fs-card: 1.0625rem;  /* 17px · 18 */
+  --le-fs-body: 0.9375rem;  /* 15px · 16 */
+  --le-fs-secondary: 0.8125rem; /* 13px · 14 */
+  --le-fs-label: 0.75rem;   /* 12px */
+  --le-fs-button: 0.9375rem; /* 15px */
+  --le-fs-legal: 0.75rem;   /* 12px */
+  --le-fw-h1: 700;
+  --le-fw-h2: 650;
+  --le-fw-h3: 600;
 
   /* Interlineado y tracking (48.2, ADR-79): sin literales en los módulos. */
   --le-lh-none: 1;
@@ -217,6 +242,9 @@
   --le-space-xl: 1.5rem;    /* 24px */
   --le-space-2xl: 2rem;     /* 32px */
   --le-space-3xl: 3rem;     /* 48px */
+  /* 53.13 (ADR-87 #5): la escala de 8 px sigue hasta 96. */
+  --le-space-4xl: 4rem;     /* 64px */
+  --le-space-5xl: 6rem;     /* 96px */
 
   /* Borders */
   --le-radius-sm: 0.5rem;   /* 8px */
@@ -237,13 +265,25 @@
   --le-depth: 5px;
   --le-depth-pressed: 1px;
   --le-shadow-mix: #000000;
-  --le-transition-press: 90ms ease-out;
-  --le-radius-card: 1.25rem;  /* 20px: tarjetas; los botones siguen en radius-lg */
+  --le-transition-press: var(--le-dur-press) var(--le-ease);
+  /* 53.13 (ADR-87 #6): tarjetas 16, modales 20, contenedores 24; el botón
+     principal sigue en píldora (excepción de #6). */
+  --le-radius-card: 1rem;       /* 16px */
+  --le-radius-modal: 1.25rem;   /* 20px */
+  --le-radius-container: 1.5rem; /* 24px */
 
-  /* Transitions */
-  --le-transition-fast: 150ms ease;
-  --le-transition-base: 200ms ease;
-  --le-transition-slow: 300ms ease;
+  /* Transitions. 53.13 (ADR-87 #8): duraciones por acción y una sola curva. */
+  --le-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --le-dur-press: 100ms;
+  --le-dur-hover: 150ms;
+  --le-dur-tab: 200ms;
+  --le-dur-modal: 250ms;
+  --le-dur-page: 300ms;
+  --le-dur-card: 350ms;
+  --le-dur-float: 6s;
+  --le-transition-fast: var(--le-dur-hover) var(--le-ease);
+  --le-transition-base: var(--le-dur-tab) var(--le-ease);
+  --le-transition-slow: var(--le-dur-page) var(--le-ease);
   --le-transition-spring: 300ms cubic-bezier(0.34, 1.56, 0.64, 1);
 
   /* Layout */
@@ -378,7 +418,9 @@
      (el blanco encima da ≥ 4.5:1). */
   --le-neon: #1F5FD6;
   --le-neon-line: color-mix(in srgb, var(--le-neon) 35%, transparent);
-  --le-neon-glow: 0 6px 20px -10px color-mix(in srgb, var(--le-neon) 45%, transparent);
+  /* 53.13 (ADR-87 #7): la tarjeta normal, solo sombra; el halo, para el foco. */
+  --le-shadow-card: 0 8px 24px -12px rgba(26, 26, 46, 0.18);
+  --le-neon-glow: 0 0 0 1px color-mix(in srgb, var(--le-neon) 10%, transparent), 0 8px 24px -12px color-mix(in srgb, var(--le-neon) 40%, transparent);
   --le-neon-glow-strong: 0 0 0 1px color-mix(in srgb, var(--le-brand) 30%, transparent), 0 10px 28px -10px color-mix(in srgb, var(--le-brand) 50%, transparent);
   --le-card-bg: linear-gradient(180deg, color-mix(in srgb, var(--le-neon) 5%, var(--le-s1)) 0%, var(--le-s1) 100%);
   --le-cta-top: #0072B5;
@@ -415,5 +457,17 @@
     --le-neon-glow: none;
     --le-neon-glow-strong: none;
     --le-cta-glow: none;
+  }
+}
+
+/* 53.13 (ADR-87 #4): la escala tipográfica en escritorio. */
+@media (min-width: 768px) {
+  :root {
+    --le-fs-h1: 3rem;        /* 48px */
+    --le-fs-h2: 2rem;        /* 32px */
+    --le-fs-h3: 1.5rem;      /* 24px */
+    --le-fs-card: 1.125rem;  /* 18px */
+    --le-fs-body: 1rem;      /* 16px */
+    --le-fs-secondary: 0.875rem; /* 14px */
   }
 }

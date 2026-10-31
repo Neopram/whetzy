@@ -68,10 +68,13 @@ describe('53.3: los campos de Acceso', () => {
 });
 
 describe('53.3: la landing', () => {
-  it('«Cómo funciona» lleva el icono de empezar', () => {
+  // 53.15 (maqueta v2): el hero lleva una sola acción, con flecha; «Cómo funciona» sale.
+  it('el hero lleva una sola acción, con flecha', () => {
     const src = readFileSync(join(__dirname, '..', 'pages', 'LandingScreen.tsx'), 'utf8');
-    const cta = src.slice(src.indexOf('href="#how" className={`${btn.btn} ${btn.ghost}'), src.indexOf("t('landing.heroSecondary')"));
-    expect(cta).toContain('<StateIcon name="empezar"');
+    const acciones = src.slice(src.indexOf('<div className={styles.heroActions}>'), src.indexOf('{!hasSession && <p className={styles.heroNote}>'));
+    expect(acciones.match(/<a /g)).toHaveLength(1);
+    expect(acciones).toContain('<Arrow />');
+    expect(src).not.toContain("landing.heroSecondary");
   });
 
   it('la cabecera y la cápsula de cifras llevan la línea neón', () => {

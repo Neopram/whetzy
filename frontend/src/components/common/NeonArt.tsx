@@ -18,7 +18,12 @@ import styles from './NeonArt.module.css';
 
 export type DecorPieceName =
   | 'cubo' | 'cristal' | 'cubo_frontal' | 'cristal_chico' | 'trio_cubos' | 'lluvia_cubos'
-  | 'pedestal_redondo' | 'pedestal_cuadrado' | 'bloque_cubos' | 'escudo' | 'calendario' | 'halo';
+  | 'pedestal_redondo' | 'pedestal_cuadrado' | 'bloque_cubos' | 'escudo' | 'calendario' | 'halo'
+  // 53.15 (ADR-87 #2): los 18 objetos 3D v2 de docs/design/neon/v2/32-objetos-3d-v2.png
+  // (scripts/iconos/extraer_v2.sh).
+  | 'nube_cubos_escudo' | 'cubos_cristal' | 'nube_rayo' | 'nube_hexagono_cubos' | 'nube_red_neuronal' | 'nube_libro'
+  | 'nube_bombilla' | 'grafico' | 'servidor' | 'escudo_medalla' | 'serpiente_libro_medalla' | 'candado_medalla'
+  | 'ia_asistente' | 'documentos_llaves' | 'ramas_nodos' | 'tuberias' | 'engranaje_ciclo' | 'terminal';
 
 /** Campos con portada dibujada en la lámina maestra; el resto la compone en CSS. */
 export const COVER_ART: ReadonlySet<TrackGroupId> = new Set(['programming', 'cloudInfra', 'security']);
