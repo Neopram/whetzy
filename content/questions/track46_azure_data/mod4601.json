@@ -372,24 +372,24 @@
       "id": "q460102_003",
       "skill_id": "sk460102",
       "type": "multiple_choice",
-      "question_es": "¿Qué aspecto de Roles y servicios de datos es fundamental para garantizar la seguridad y el cumplimiento?",
-      "question_en": "What aspect of Data Roles and Services is fundamental for ensuring security and compliance?",
+      "question_es": "Un equipo debe administrar el control de acceso POSIX de los datos en Azure Data Lake Storage mediante Microsoft Entra ID. ¿Qué rol integrado de Azure RBAC está pensado para esto?",
+      "question_en": "A team must manage POSIX access control for data in Azure Data Lake Storage by using Microsoft Entra ID. Which built-in Azure RBAC role is intended for this?",
       "options_es": [
-        "La configuración manual de cada componente sin utilizar plantillas ni automatización",
-        "La eliminación de todos los registros de actividad para mejorar el rendimiento del sistema",
-        "El uso exclusivo de contraseñas simples para facilitar el acceso de los usuarios",
-        "La capacidad de auditar, monitorear y controlar el acceso a los recursos de forma granular"
+        "Storage Blob Data Reader",
+        "Storage Blob Delegator",
+        "Storage Blob Data Contributor",
+        "Storage Blob Data Owner"
       ],
       "options_en": [
-        "The manual configuration of each component without using templates or automation",
-        "The elimination of all activity logs to improve system performance",
-        "The exclusive use of simple passwords to facilitate user access",
-        "The ability to audit, monitor, and control access to resources in a granular way"
+        "Storage Blob Data Reader",
+        "Storage Blob Delegator",
+        "Storage Blob Data Contributor",
+        "Storage Blob Data Owner"
       ],
       "correct_index": 3,
-      "explanation_es": "La seguridad y el cumplimiento normativo dependen de poder auditar, monitorear y controlar el acceso a los recursos de forma granular, es decir, saber quién accede a qué y cuándo. La opción \"configuración manual sin plantillas ni automatización\" es incorrecta porque la configuración manual, al no ser reproducible ni auditable de forma sistemática, aumenta el riesgo de errores y brechas de seguridad.",
-      "explanation_en": "Security and regulatory compliance depend on being able to audit, monitor, and control access to resources granularly, i.e., knowing who accesses what and when. The option \"manual configuration without templates or automation\" is incorrect because manual configuration, being neither reproducible nor systematically auditable, increases the risk of errors and security gaps.",
-      "source": "Microsoft Learn (https://learn.microsoft.com)"
+      "explanation_es": "Storage Blob Data Owner es el rol integrado que se usa para establecer la propiedad y administrar el control de acceso POSIX en Azure Data Lake Storage. Storage Blob Data Reader solo concede permisos de solo lectura sobre los recursos de Blob Storage. Storage Blob Delegator sirve para obtener una clave de delegación de usuario con la que crear una firma de acceso compartido firmada con credenciales de Microsoft Entra, no para administrar el acceso POSIX. Storage Blob Data Contributor se destina a conceder permisos de lectura, escritura y eliminación sobre los recursos de Blob Storage, no a administrar el control de acceso POSIX.",
+      "explanation_en": "Storage Blob Data Owner is the built-in role used to set ownership and manage POSIX access control for Azure Data Lake Storage. Storage Blob Data Reader only grants read-only permissions on Blob storage resources. Storage Blob Delegator is used to get a user delegation key for creating a shared access signature signed with Microsoft Entra credentials, not to manage POSIX access. Storage Blob Data Contributor is meant to grant read, write, and delete permissions on Blob storage resources, not to manage POSIX access control.",
+      "source": "Microsoft Learn — Authorize access to blobs by using Microsoft Entra ID (https://learn.microsoft.com/en-us/azure/storage/blobs/authorize-access-azure-active-directory#azure-built-in-roles-for-blobs)"
     },
     {
       "id": "q460102_004",
@@ -510,24 +510,24 @@
       "id": "q460104_009",
       "skill_id": "sk460104",
       "type": "multiple_choice",
-      "question_es": "¿Cuál es una limitación importante a considerar al utilizar Almacenes de datos analíticos y transaccionales?",
-      "question_en": "What is an important limitation to consider when using Analytical and Transactional Data Stores?",
+      "question_es": "En una arquitectura Lambda, ¿qué debe admitir el almacenamiento de datos de la capa de servicio de velocidad (speed serving) y por qué?",
+      "question_en": "In a Lambda architecture, what should the data storage for the speed serving layer support, and why?",
       "options_es": [
-        "Solo funciona con el sistema operativo Windows y no es compatible con Linux",
-        "Puede haber costos adicionales según el volumen de uso y la región seleccionada",
-        "No tiene ninguna limitación conocida y funciona perfectamente en todos los escenarios",
-        "Requiere una conexión a internet de al menos 10 Gbps para funcionar correctamente"
+        "Escrituras aleatorias, porque la carga por lotes introduciría retrasos no deseados",
+        "Solo escrituras por lotes, porque la capa nunca recibe datos procesados incrementalmente",
+        "Solo salida por lotes, porque nunca hacen falta escrituras aleatorias",
+        "Solo lecturas secuenciales, porque la capa de velocidad nunca atiende consultas"
       ],
       "options_en": [
-        "It only works with the Windows operating system and is not compatible with Linux",
-        "There may be additional costs depending on usage volume and selected region",
-        "It has no known limitations and works perfectly in all scenarios",
-        "It requires an internet connection of at least 10 Gbps to function properly"
+        "Random writes, because batch loading would introduce undesired delays",
+        "Only batch writes, because the layer never receives incrementally processed data",
+        "Batch output only, because random writes are never needed",
+        "Sequential reads only, because the speed layer never serves queries"
       ],
-      "correct_index": 1,
-      "explanation_es": "Una limitación real a considerar es que puede haber costos adicionales según el volumen de uso y la región seleccionada, ya que los servicios de datos en la nube se facturan por consumo y ubicación. La opción \"no tiene ninguna limitación conocida y funciona perfectamente en todos los escenarios\" es incorrecta porque ningún servicio de datos está libre de restricciones de costo, rendimiento o disponibilidad regional.",
-      "explanation_en": "A real limitation to consider is that there may be additional costs depending on usage volume and the selected region, since cloud data services are billed by consumption and location. The option \"it has no known limitations and works perfectly in all scenarios\" is incorrect because no data service is free of cost, performance, or regional availability constraints.",
-      "source": "Microsoft Learn (https://learn.microsoft.com)"
+      "correct_index": 0,
+      "explanation_es": "La capa de velocidad contiene datos procesados de forma incremental, así que su almacenamiento debe admitir también escrituras aleatorias: cargar por lotes en ese almacén introduce retrasos no deseados. Es falso que solo admita escrituras por lotes (eso corresponde a la capa de lotes) y que nunca reciba datos incrementales, pues justamente los contiene. También es falso que baste con la salida por lotes o que nunca hagan falta escrituras aleatorias. Y no se limita a lecturas secuenciales ni queda fuera de las consultas: la capa de servicio en conjunto exige lecturas aleatorias de baja latencia sobre los datos de ambas capas.",
+      "explanation_en": "The speed layer holds incrementally processed data, so its storage should also support random writes: batch loading data into that store introduces undesired delays. It is false that it supports only batch writes (that is the batch layer's need) or that it never receives incremental data, since that is exactly what it contains. It is also false that batch output alone is enough or that random writes are never needed. Nor is it limited to sequential reads or kept out of query serving: the serving layer as a whole requires strong low-latency random reads over the data of both layers.",
+      "source": "Microsoft Learn — Choose an analytical data store in Azure (https://learn.microsoft.com/en-us/azure/architecture/data-guide/technology-choices/analytical-data-stores)"
     },
     {
       "id": "q460104_010",

@@ -556,47 +556,47 @@
       "id": "q440203_010",
       "skill_id": "sk440203",
       "type": "multiple_choice",
-      "question_es": "¿Cuál es una limitación importante a considerar al utilizar Servicios de almacenamiento de Azure?",
-      "question_en": "What is an important limitation to consider when using Azure Storage Services?",
+      "question_es": "Antes de iniciar una conmutación por error no planificada en una cuenta de almacenamiento con redundancia geográfica, ¿qué propiedad debe consultar el administrador para estimar cuántos datos podrían perderse?",
+      "question_en": "Before initiating an unplanned failover of a geo-redundant storage account, which property should an administrator check to estimate how much data might be lost?",
       "options_es": [
-        "Puede haber costos adicionales según el volumen de uso y la región seleccionada",
-        "Solo funciona con el sistema operativo Windows y no es compatible con Linux",
-        "No tiene ninguna limitación conocida y funciona perfectamente en todos los escenarios",
-        "Requiere una conexión a internet de al menos 10 Gbps para funcionar correctamente"
+        "La propiedad Last Sync Time de la cuenta de almacenamiento",
+        "La región emparejada que muestra el portal de Azure",
+        "El nivel de acceso asignado a los blobs de la cuenta",
+        "El tiempo de vida (TTL) de DNS de los registros del extremo secundario"
       ],
       "options_en": [
-        "There may be additional costs depending on usage volume and selected region",
-        "It only works with the Windows operating system and is not compatible with Linux",
-        "It has no known limitations and works perfectly in all scenarios",
-        "It requires an internet connection of at least 10 Gbps to function properly"
+        "The Last Sync Time property of the storage account",
+        "The paired region shown in the Azure portal",
+        "The access tier assigned to the account's blobs",
+        "The DNS time-to-live of the records for the secondary endpoint"
       ],
       "correct_index": 0,
-      "explanation_es": "Una limitación real de los servicios de almacenamiento de Azure es que el costo varía según el volumen de datos, las operaciones realizadas y la región seleccionada. No es exclusivo de Windows (es multiplataforma), no carece de limitaciones y no exige un ancho de banda mínimo como 10 Gbps para funcionar.",
-      "explanation_en": "A real limitation of Azure Storage Services is that cost varies with data volume, operations performed and the selected region. It is not Windows-only (it is cross-platform), it is not free of limitations, and it does not require a minimum bandwidth like 10 Gbps to function.",
-      "source": "Microsoft Learn (https://learn.microsoft.com)"
+      "explanation_es": "Last Sync Time indica hasta qué momento se replicaron los datos de la región primaria a la secundaria; comparándola con la última escritura se estima la pérdida probable, y la documentación indica consultarla antes de iniciar la conmutación. La región emparejada mostrada en el portal solo dice dónde está la copia secundaria, no hasta qué punto se ha replicado, y además no se puede cambiar. El nivel de acceso de los blobs afecta al coste y la latencia de lectura, no al desfase de replicación. El TTL de DNS no mide cuánto se ha replicado; los registros DNS se actualizan durante la conmutación, pero eso no revela la pérdida de datos.",
+      "explanation_en": "Last Sync Time shows up to which point data was replicated from the primary region to the secondary; comparing it with the last write lets you estimate the likely loss, and the documentation says to check it before initiating the failover. The paired region shown in the portal only tells you where the secondary copy lives, not how far replication has progressed, and it cannot be changed anyway. The blobs' access tier affects cost and read latency, not replication lag. The DNS time-to-live does not measure how much has been replicated; DNS records are updated during the failover, but that reveals nothing about data loss.",
+      "source": "Microsoft Learn — Initiate a storage account failover (https://learn.microsoft.com/en-us/azure/storage/common/storage-initiate-account-failover#important-implications-of-unplanned-failover)"
     },
     {
       "id": "q440204_011",
       "skill_id": "sk440204",
       "type": "multiple_choice",
-      "question_es": "¿Cuál es una limitación importante a considerar al utilizar Azure Active Directory e identidad?",
-      "question_en": "What is an important limitation to consider when using Azure Active Directory and Identity?",
+      "question_es": "Una empresa mantiene aplicaciones locales que controlan el acceso con Kerberos o autenticación basada en encabezados y quiere que sus usuarios entren con Microsoft Entra ID mientras migra. ¿Cómo puede Microsoft Entra ID dar acceso a esas aplicaciones?",
+      "question_en": "A company keeps on-premises apps that control access with Kerberos or header-based authentication, and it wants users to sign in through Microsoft Entra ID while it migrates. How can Microsoft Entra ID provide access to those apps?",
       "options_es": [
-        "Solo funciona con el sistema operativo Windows y no es compatible con Linux",
-        "No tiene ninguna limitación conocida y funciona perfectamente en todos los escenarios",
-        "Requiere una conexión a internet de al menos 10 Gbps para funcionar correctamente",
-        "Puede haber costos adicionales según el volumen de uso y la región seleccionada"
+        "Exigiendo que cada aplicación se reescriba para OAuth2 antes de que ningún usuario inicie sesión",
+        "Mediante agentes de proxy de aplicación de Microsoft Entra que se ejecutan en el entorno local",
+        "Inscribiendo los servidores de las aplicaciones en la administración móvil de Intune",
+        "Solo mediante un servidor de federación AD FS instalado en el entorno local"
       ],
       "options_en": [
-        "It only works with the Windows operating system and is not compatible with Linux",
-        "It has no known limitations and works perfectly in all scenarios",
-        "It requires an internet connection of at least 10 Gbps to function properly",
-        "There may be additional costs depending on usage volume and selected region"
+        "By requiring every app to be rewritten for OAuth2 before any user signs in",
+        "Through Microsoft Entra application proxy agents running on-premises",
+        "By enrolling the app servers in Microsoft Intune mobile management",
+        "Only through an AD FS federation server installed on-premises"
       ],
-      "correct_index": 3,
-      "explanation_es": "Una limitación real de Azure Active Directory es que su uso puede generar costos adicionales según el volumen de usuarios/licencias y la región, especialmente en niveles Premium. No está restringido a Windows (funciona con clientes multiplataforma vía protocolos estándar), no carece de limitaciones y no exige una conexión de 10 Gbps.",
-      "explanation_en": "A real limitation of Azure Active Directory is that usage can add costs depending on user/license volume and region, especially at Premium tiers. It is not restricted to Windows (it works with cross-platform clients via standard protocols), it is not free of limitations, and it does not require a 10 Gbps connection.",
-      "source": "Microsoft Learn (https://learn.microsoft.com)"
+      "correct_index": 1,
+      "explanation_es": "Es correcta la opción de los agentes de proxy de aplicación de Microsoft Entra: la documentación indica que Entra ID da acceso a las aplicaciones locales heredadas con esos agentes, que se ejecutan en el entorno local, y así pueden convivir con ellas durante la migración. No hace falta reescribir cada aplicación para OAuth2: precisamente se trata de coexistir con las aplicaciones heredadas mientras se migra. Intune administra dispositivos móviles y aporta su estado a la autenticación, pero no publica aplicaciones locales. AD FS se asocia a aplicaciones SaaS y de línea de negocio con autenticación moderna, y afirmar que es el único medio es falso.",
+      "explanation_en": "The correct choice is Microsoft Entra application proxy agents: the documentation says Entra ID can provide access to legacy on-premises apps using these agents, which run on-premises, so the company can coexist with those apps while it migrates. Rewriting every app for OAuth2 is not required, since the point is to coexist with legacy apps during migration. Intune manages mobile devices and supplies device state to authentication, but it does not publish on-premises apps. AD FS is tied to SaaS and line-of-business apps with modern authentication, and calling it the only way is false.",
+      "source": "Microsoft Learn — Compare Active Directory to Microsoft Entra ID (https://learn.microsoft.com/en-us/entra/fundamentals/compare)"
     },
     {
       "id": "q440204_012",
@@ -763,24 +763,24 @@
       "id": "q440205_015",
       "skill_id": "sk440205",
       "type": "multiple_choice",
-      "question_es": "¿Cuál es una limitación importante a considerar al utilizar Regiones y zonas de disponibilidad?",
-      "question_en": "What is an important limitation to consider when using Regions and Availability Zones?",
+      "question_es": "Una empresa tiene una red virtual creada en una región, dentro de una de sus suscripciones de Azure. ¿Dónde debe crear un recurso para que quede dentro de esa red virtual?",
+      "question_en": "A company has a virtual network created in one region, within one of its Azure subscriptions. Where must it create a resource for that resource to be placed in that virtual network?",
       "options_es": [
-        "Requiere una conexión a internet de al menos 10 Gbps para funcionar correctamente",
-        "Puede haber costos adicionales según el volumen de uso y la región seleccionada",
-        "Solo funciona con el sistema operativo Windows y no es compatible con Linux",
-        "No tiene ninguna limitación conocida y funciona perfectamente en todos los escenarios"
+        "En cualquier región de la misma geografía que la red virtual",
+        "En cualquier región, porque todas las regiones están unidas por una red dedicada",
+        "En la misma región y en la misma suscripción que la red virtual",
+        "En la región emparejada de la región que aloja la red virtual"
       ],
       "options_en": [
-        "It requires an internet connection of at least 10 Gbps to function properly",
-        "There may be additional costs depending on usage volume and selected region",
-        "It only works with the Windows operating system and is not compatible with Linux",
-        "It has no known limitations and works perfectly in all scenarios"
+        "In any region of the same geography as the virtual network",
+        "In any region at all, because all regions are linked by a dedicated network",
+        "In the same region and in the same subscription as the virtual network",
+        "In the paired region of the region that hosts the virtual network"
       ],
-      "correct_index": 1,
-      "explanation_es": "Una limitación real de Regiones y zonas de disponibilidad es que pueden generar costos adicionales según el volumen de uso y la región seleccionada, ya que no todas las regiones tienen el mismo precio ni las mismas zonas disponibles. No requieren una conexión de 10 Gbps, no están limitadas a Windows y sí tienen limitaciones (por ejemplo, no todas las regiones ofrecen zonas de disponibilidad).",
-      "explanation_en": "A real limitation of Regions and Availability Zones is that they can add costs depending on usage volume and the selected region, since not every region has the same pricing or the same zones available. They do not require a 10 Gbps connection, are not limited to Windows, and they do have limitations (for example, not every region offers availability zones).",
-      "source": "Microsoft Learn (https://learn.microsoft.com)"
+      "correct_index": 2,
+      "explanation_es": "La correcta es crear el recurso en la misma región y suscripción que la red virtual, porque un recurso solo puede crearse en una red virtual que exista en la misma región y suscripción que el propio recurso. Estar en la misma geografía no basta: la red virtual pertenece a una única región. Que las regiones estén conectadas por una red dedicada no elimina esa condición: se pueden conectar redes virtuales de distintas regiones, pero el recurso en sí no se crea en una red de otra región. La región emparejada tampoco sirve: es otra región distinta y no cumple el requisito de la misma región.",
+      "explanation_en": "The correct choice is the same region and subscription as the virtual network, because a resource can be created only in a virtual network that exists in the same region and subscription as the resource itself. Being in the same geography is not enough, because a virtual network belongs to a single region. The dedicated network linking regions does not remove that condition: virtual networks in different regions can be connected, but the resource itself is not created in a network of another region. The paired region does not qualify either, because it is a different region and fails the same-region requirement.",
+      "source": "Microsoft Learn — Plan virtual networks (https://learn.microsoft.com/en-us/azure/virtual-network/virtual-network-vnet-plan-design-arm#regions)"
     },
     {
       "id": "q440205_016",

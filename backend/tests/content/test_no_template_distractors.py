@@ -12,6 +12,7 @@ no tienen sitio en ninguna opción del banco, así que la guarda es a cero.
 from __future__ import annotations
 
 import json
+import re
 
 from app.services.content_loader import _content_root
 
@@ -33,7 +34,18 @@ TEMPLATE_DISTRACTORS = (
     "migración completa de todos los sistemas existentes",
     "costos de infraestructura sin beneficios claros",
     "compatible con un único proveedor de servicios en la nube",
+    # Segunda familia, hallada por el §7 n.º 3 del lote 4 (2026-10-31): «What is an important limitation…?»
+    # y «…fundamental for ensuring security and compliance», con estos distractores de saco.
+    "requires an internet connection of at least 10 gbps", "only works with the windows operating system",
+    "has no known limitations and works perfectly", "elimination of all activity logs",
+    "exclusive use of simple passwords", "manual configuration of each component without using templates",
+    "conexión a internet de al menos 10 gbps", "solo funciona con el sistema operativo windows",
+    "no tiene ninguna limitación conocida", "eliminación de todos los registros de actividad",
+    "uso exclusivo de contraseñas simples", "configuración manual de cada componente sin utilizar plantillas",
 )
+
+# La explicación de la misma plantilla: «<skill>: la respuesta correcta es la opción…».
+TEMPLATE_EXPLANATIONS = (re.compile(r"^[^.:]{3,80}: la respuesta correcta es"), re.compile(r"^[^.:]{3,80}: the correct answer is"))
 
 
 def template_hits() -> list[str]:
@@ -49,6 +61,9 @@ def template_hits() -> list[str]:
                     if any(p in low for p in TEMPLATE_DISTRACTORS):
                         hits.append(f"{q.get('id')} ({qfile.parent.name})")
                         break
+            for key, rx in zip(("explanation_es", "explanation_en"), TEMPLATE_EXPLANATIONS):
+                if rx.search(str(q.get(key) or "")):
+                    hits.append(f"{q.get('id')} ({qfile.parent.name})")
     return sorted(set(hits))
 
 

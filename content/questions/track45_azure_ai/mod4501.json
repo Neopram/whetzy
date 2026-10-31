@@ -188,24 +188,24 @@
       "id": "q450101_001",
       "skill_id": "sk450101",
       "type": "multiple_choice",
-      "question_es": "¿Cuál es una limitación importante a considerar al utilizar Cargas de trabajo de IA y consideraciones éticas?",
-      "question_en": "What is an important limitation to consider when using AI Workloads and Ethical Considerations?",
+      "question_es": "Un equipo de negocio quiere usar una plataforma de poco código para crear agentes conversacionales de IA para empleados y clientes, y ampliar Microsoft 365 Copilot con datos de la empresa. ¿Qué plataforma encaja?",
+      "question_en": "A business team wants to use a low-code platform to build conversational AI agents for employees and customers and to extend Microsoft 365 Copilot with enterprise data. Which platform fits?",
       "options_es": [
-        "Solo funciona con el sistema operativo Windows y no es compatible con Linux",
-        "Puede haber costos adicionales según el volumen de uso y la región seleccionada",
-        "Requiere una conexión a internet de al menos 10 Gbps para funcionar correctamente",
-        "No tiene ninguna limitación conocida y funciona perfectamente en todos los escenarios"
+        "Azure Machine Learning, que entrena modelos con PyTorch y TensorFlow",
+        "Microsoft Copilot Studio, que personaliza e implementa sus soluciones",
+        "Azure Translator, que traduce texto entre idiomas",
+        "Azure Document Intelligence, que extrae campos de formularios e imágenes"
       ],
       "options_en": [
-        "It only works with the Windows operating system and is not compatible with Linux",
-        "There may be additional costs depending on usage volume and selected region",
-        "It requires an internet connection of at least 10 Gbps to function properly",
-        "It has no known limitations and works perfectly in all scenarios"
+        "Azure Machine Learning, which trains models with PyTorch and TensorFlow",
+        "Microsoft Copilot Studio, which customizes and deploys its solutions",
+        "Azure Translator, which translates text between languages",
+        "Azure Document Intelligence, which extracts fields from forms and images"
       ],
       "correct_index": 1,
-      "explanation_es": "La opción correcta es la única realista: el uso de cargas de trabajo de IA en la nube se factura según el consumo, por lo que el volumen de uso y la región elegida sí afectan el costo. \"No tiene ninguna limitación conocida\" es la opción más tentadora porque suena positiva, pero es falsa: todo servicio en la nube tiene restricciones prácticas, de costo o de disponibilidad regional.",
-      "explanation_en": "The correct option is the only realistic one: cloud-based AI workloads are billed by consumption, so usage volume and the selected region do affect cost. \"It has no known limitations\" is the most tempting option because it sounds positive, but it is false: every cloud service has practical constraints around cost or regional availability.",
-      "source": "Microsoft Learn (https://learn.microsoft.com)"
+      "explanation_es": "Microsoft Copilot Studio es la plataforma de poco código para crear, personalizar e implementar agentes de IA conversacionales, tanto internos como externos, y para ampliar Microsoft 365 Copilot con datos y flujos de trabajo de la empresa. Azure Machine Learning sirve para construir, entrenar e implementar modelos de aprendizaje automático a escala, no es una plataforma de poco código para agentes. Azure Translator es un servicio de traducción automática, y Azure Document Intelligence extrae campos de formularios e imágenes: ninguno crea agentes conversacionales ni amplía Microsoft 365 Copilot.",
+      "explanation_en": "Microsoft Copilot Studio is the low-code platform for building, customizing, and deploying conversational AI agents for internal and external scenarios, and for extending Microsoft 365 Copilot with enterprise data and custom workflows. Azure Machine Learning is for building, training, and deploying machine learning models at scale, not a low-code agent platform. Azure Translator is a machine translation service, and Azure Document Intelligence extracts fields from forms and images: neither creates conversational agents or extends Microsoft 365 Copilot.",
+      "source": "Microsoft Learn — Get started with AI architecture design (https://learn.microsoft.com/en-us/azure/architecture/ai-ml/ai-get-started#ai-development-platforms)"
     },
     {
       "id": "q450101_002",
@@ -257,24 +257,24 @@
       "id": "q450102_004",
       "skill_id": "sk450102",
       "type": "multiple_choice",
-      "question_es": "¿Cuál es una limitación importante a considerar al utilizar IA responsable de Microsoft?",
-      "question_en": "What is an important limitation to consider when using Microsoft Responsible AI?",
+      "question_es": "Un equipo evalúa los riesgos de una carga de trabajo de IA con los principios de IA responsable de la guía de gobernanza de Cloud Adoption Framework. Quiere averiguar si la carga podría provocar un trato desigual o un sesgo no intencionado en las decisiones. ¿Qué principio guía esa evaluación?",
+      "question_en": "A team assesses the risks of an AI workload using the responsible AI principles in the Cloud Adoption Framework governance guidance. It wants to find out whether the workload could lead to unequal treatment or unintended bias in decisions. Which principle guides that assessment?",
       "options_es": [
-        "Requiere una conexión a internet de al menos 10 Gbps para funcionar correctamente",
-        "No tiene ninguna limitación conocida y funciona perfectamente en todos los escenarios",
-        "Puede haber costos adicionales según el volumen de uso y la región seleccionada",
-        "Solo funciona con el sistema operativo Windows y no es compatible con Linux"
+        "Transparencia, para que los usuarios entiendan cómo se toman las decisiones",
+        "Responsabilidad, para que las personas respondan de los resultados de la carga",
+        "Equidad, para que la carga de trabajo trate a todas las personas de forma equitativa",
+        "Fiabilidad y seguridad, para que la carga de trabajo funcione de forma segura y fiable"
       ],
       "options_en": [
-        "It requires an internet connection of at least 10 Gbps to function properly",
-        "It has no known limitations and works perfectly in all scenarios",
-        "There may be additional costs depending on usage volume and selected region",
-        "It only works with the Windows operating system and is not compatible with Linux"
+        "Transparency, so that users understand how decisions are made",
+        "Accountability, so that people answer for the workload's outcomes",
+        "Fairness, so that the workload treats all people in an equitable way",
+        "Reliability and Safety, so that the workload performs safely and dependably"
       ],
       "correct_index": 2,
-      "explanation_es": "La opción correcta es la única realista: los servicios de IA responsable de Microsoft, al ejecutarse en la nube, generan costos que dependen del volumen de uso y de la región. \"No tiene ninguna limitación conocida\" es la opción más tentadora por sonar halagüeña, pero ningún servicio en la nube carece de restricciones de costo, capacidad o disponibilidad regional.",
-      "explanation_en": "The correct option is the only realistic one: Microsoft Responsible AI services, running in the cloud, incur costs that depend on usage volume and region. \"It has no known limitations\" is the most tempting option because it sounds flattering, but no cloud service is free of cost, capacity, or regional-availability constraints.",
-      "source": "Microsoft Learn (https://learn.microsoft.com)"
+      "explanation_es": "La guía asocia la pregunta sobre trato desigual y sesgo no intencionado en las decisiones con el principio de equidad, que establece que las cargas de IA deben tratar a las personas de forma equitativa. La transparencia se ocupa de que las decisiones de la IA sean comprensibles y explicables, no de si tratan a todos por igual. La responsabilidad exige que haya personas que respondan de la carga, y no mide el sesgo. La fiabilidad y seguridad trata de que la carga funcione de forma segura y sin resultados poco fiables, que es un riesgo distinto del trato desigual.",
+      "explanation_en": "The guidance ties the question about unequal treatment and unintended bias in decision-making to the fairness principle, which states that AI workloads should treat people equitably. Transparency is about making AI decisions understandable and explainable, not about whether everyone is treated alike. Accountability requires that people answer for the workload and does not measure bias. Reliability and safety concerns operating safely and without unreliable outcomes, which is a different risk from unequal treatment.",
+      "source": "Microsoft Learn — Guidance to set up your organization's AI governance process (https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/ai/govern#1-assess-ai-organizational-risks)"
     },
     {
       "id": "q450102_005",
@@ -349,24 +349,24 @@
       "id": "q450103_008",
       "skill_id": "sk450103",
       "type": "multiple_choice",
-      "question_es": "¿Cuál es una limitación importante a considerar al utilizar Servicios de Azure AI?",
-      "question_en": "What is an important limitation to consider when using Azure AI Services?",
+      "question_es": "Un minorista quiere analizar reseñas de clientes para detectar el sentimiento y extraer entidades con nombre, como productos y lugares, sin entrenar su propio modelo. ¿Qué herramienta de Foundry encaja?",
+      "question_en": "A retailer wants to analyze customer reviews to detect sentiment and to pull out named entities such as product names and places, without training its own model. Which Foundry Tool fits?",
       "options_es": [
-        "Requiere una conexión a internet de al menos 10 Gbps para funcionar correctamente",
-        "Solo funciona con el sistema operativo Windows y no es compatible con Linux",
-        "Puede haber costos adicionales según el volumen de uso y la región seleccionada",
-        "No tiene ninguna limitación conocida y funciona perfectamente en todos los escenarios"
+        "Azure Translator, el servicio de traducción automática en tiempo real",
+        "Azure Document Intelligence, que convierte imágenes en formularios electrónicos",
+        "Azure Content Safety, que detecta contenido dañino",
+        "Azure Language, el servicio de procesamiento de lenguaje natural para texto"
       ],
       "options_en": [
-        "It requires an internet connection of at least 10 Gbps to function properly",
-        "It only works with the Windows operating system and is not compatible with Linux",
-        "There may be additional costs depending on usage volume and selected region",
-        "It has no known limitations and works perfectly in all scenarios"
+        "Azure Translator, the real-time machine translation service",
+        "Azure Document Intelligence, which converts images into electronic forms",
+        "Azure Content Safety, which detects harmful content",
+        "Azure Language, the natural language processing service for text"
       ],
-      "correct_index": 2,
-      "explanation_es": "La opción correcta es la única realista: los servicios de Azure AI se cobran por consumo, así que el volumen de uso y la región seleccionada sí influyen en el costo final. \"No tiene ninguna limitación conocida\" es la opción más tentadora por sonar positiva, pero es falsa porque todo servicio en la nube tiene restricciones prácticas de costo o disponibilidad.",
-      "explanation_en": "The correct option is the only realistic one: Azure AI Services are billed by consumption, so usage volume and the selected region do influence the final cost. \"It has no known limitations\" is the most tempting option because it sounds positive, but it is false since every cloud service has practical cost or availability constraints.",
-      "source": "Microsoft Learn (https://learn.microsoft.com)"
+      "correct_index": 3,
+      "explanation_es": "Azure Language en Foundry Tools ofrece funciones de procesamiento de lenguaje natural para comprender y analizar texto, entre ellas el reconocimiento de entidades con nombre y el análisis de sentimiento, como API prediseñadas. Azure Translator es un servicio de traducción automática: convierte texto entre idiomas, no analiza sentimiento ni entidades. Azure Document Intelligence convierte imágenes en formularios electrónicos y captura campos esperados, lo que no es analítica de texto. Content Safety se orienta a detectar contenido dañino, no a extraer sentimiento o entidades.",
+      "explanation_en": "Azure Language in Foundry Tools provides natural language processing features for understanding and analyzing text, including named entity recognition and sentiment analysis, as prebuilt APIs. Azure Translator is a machine translation service, so it converts text between languages rather than analyzing sentiment or entities. Azure Document Intelligence turns images into electronic forms and captures expected fields, which is not text analytics. Content Safety targets harmful-content detection, not sentiment or entity extraction.",
+      "source": "Microsoft Learn — Choose an Azure AI targeted language processing technology (https://learn.microsoft.com/en-us/azure/architecture/data-guide/ai-services/targeted-language-processing)"
     },
     {
       "id": "q450103_009",
@@ -395,24 +395,24 @@
       "id": "q450103_010",
       "skill_id": "sk450103",
       "type": "multiple_choice",
-      "question_es": "¿Qué aspecto de Servicios de Azure AI es fundamental para garantizar la seguridad y el cumplimiento?",
-      "question_en": "What aspect of Azure AI Services is fundamental for ensuring security and compliance?",
+      "question_es": "Una empresa debe extraer campos de un tipo de documento para el que Azure Document Intelligence no tiene un modelo prediseñado, y quiere describir los campos en lenguaje natural. ¿Qué herramienta de Foundry se describe para esta situación?",
+      "question_en": "A company must extract fields from a document type for which Azure Document Intelligence has no prebuilt model, and it wants to describe the fields in natural language. Which Foundry Tool is described for this situation?",
       "options_es": [
-        "La eliminación de todos los registros de actividad para mejorar el rendimiento del sistema",
-        "El uso exclusivo de contraseñas simples para facilitar el acceso de los usuarios",
-        "La configuración manual de cada componente sin utilizar plantillas ni automatización",
-        "La capacidad de auditar, monitorear y controlar el acceso a los recursos de forma granular"
+        "Azure Content Understanding, que usa IA generativa para extraer campos",
+        "Azure Translator, un servicio de traducción automática",
+        "Azure Speech, que transcribe audio hablado a texto",
+        "Azure Language, que analiza texto escrito para detectar entidades con nombre y sentimiento"
       ],
       "options_en": [
-        "The elimination of all activity logs to improve system performance",
-        "The exclusive use of simple passwords to facilitate user access",
-        "The manual configuration of each component without using templates or automation",
-        "The ability to audit, monitor, and control access to resources in a granular way"
+        "Azure Content Understanding, which uses generative AI to extract fields",
+        "Azure Translator, a machine translation service",
+        "Azure Speech, which transcribes spoken audio into text",
+        "Azure Language, which analyzes written text for named entities and sentiment"
       ],
-      "correct_index": 3,
-      "explanation_es": "\"La capacidad de auditar, monitorear y controlar el acceso a los recursos de forma granular\" es correcta porque el control de acceso granular y la auditoría son la base de la seguridad y el cumplimiento normativo en Azure. \"El uso exclusivo de contraseñas simples\" es la opción más tentadora al mencionar un control de acceso real, pero contraseñas simples debilitan la seguridad en lugar de garantizarla.",
-      "explanation_en": "\"The ability to audit, monitor, and control access to resources in a granular way\" is correct because granular access control and auditing are the foundation of security and regulatory compliance in Azure. \"The exclusive use of simple passwords\" is the most tempting option because it mentions a real access-control mechanism, but simple passwords weaken security rather than ensuring it.",
-      "source": "Microsoft Learn (https://learn.microsoft.com)"
+      "correct_index": 0,
+      "explanation_es": "Azure Content Understanding usa IA generativa para extraer campos definidos por un esquema de los documentos a partir de descripciones en lenguaje natural, y es la herramienta indicada cuando el tipo de documento no tiene un modelo prediseñado de Document Intelligence. Azure Translator solo traduce texto y no extrae campos de documentos. Azure Speech se ocupa de voz a texto, texto a voz y reconocimiento de hablante, no de documentos. Azure Language analiza texto en busca de entidades y sentimiento, pero no extrae campos definidos por un esquema de los documentos.",
+      "explanation_en": "Azure Content Understanding uses generative AI to extract schema-defined fields from documents by using natural language descriptions, and it is the tool recommended when the document type has no prebuilt Document Intelligence model. Azure Translator only translates text and does not extract document fields. Azure Speech handles speech-to-text, text-to-speech and speaker recognition, not documents. Azure Language analyzes text for entities and sentiment, but it does not extract schema-defined fields from documents.",
+      "source": "Microsoft Learn — Choose an Azure AI targeted language processing technology (https://learn.microsoft.com/en-us/azure/architecture/data-guide/ai-services/targeted-language-processing)"
     },
     {
       "id": "q4501017",
@@ -763,24 +763,24 @@
       "id": "q450402_035",
       "skill_id": "sk450402",
       "type": "multiple_choice",
-      "question_es": "¿Cuál es una limitación importante a considerar al utilizar Azure Language Service y análisis de texto?",
-      "question_en": "What is an important limitation to consider when using Azure Language Service and Text Analytics?",
+      "question_es": "Una empresa crea un chatbot y necesita un modelo propio que interprete qué quiere hacer el usuario con cada mensaje (por ejemplo, reservar un vuelo) y recoja los datos relevantes (destino, fecha). ¿Qué característica de Azure Language encaja?",
+      "question_en": "A company builds a chatbot and needs a model of its own that works out what the user wants to do with each message (for example, book a flight) and picks out the relevant details (destination, date). Which Azure Language feature fits?",
       "options_es": [
-        "No tiene ninguna limitación conocida y funciona perfectamente en todos los escenarios",
-        "Requiere una conexión a internet de al menos 10 Gbps para funcionar correctamente",
-        "Puede haber costos adicionales según el volumen de uso y la región seleccionada",
-        "Solo funciona con el sistema operativo Windows y no es compatible con Linux"
+        "Clasificación de texto personalizada, que asigna documentos completos a clases que defines",
+        "Comprensión del lenguaje conversacional (CLU), que crea modelos personalizados de lenguaje natural",
+        "Respuesta a preguntas, que identifica la respuesta más adecuada para cada entrada del usuario en un chatbot",
+        "Extracción de frases clave, que devuelve una lista de los conceptos principales"
       ],
       "options_en": [
-        "It has no known limitations and works perfectly in all scenarios",
-        "It requires an internet connection of at least 10 Gbps to function properly",
-        "There may be additional costs depending on usage volume and selected region",
-        "It only works with the Windows operating system and is not compatible with Linux"
+        "Custom text classification, which assigns whole documents to classes you define",
+        "Conversational language understanding (CLU), which builds custom natural language models",
+        "Question answering, which identifies the most suitable answer for each user input in a chatbot",
+        "Key phrase extraction, which returns a list of the main concepts"
       ],
-      "correct_index": 2,
-      "explanation_es": "Una limitación real de Azure Language Service y análisis de texto es que puede generar costos adicionales según el volumen de uso y la región seleccionada, ya que se factura por transacción o carácter procesado. La opción de que \"no tiene ninguna limitación conocida\" es incorrecta porque todo servicio en la nube tiene restricciones de cuota, latencia o coste que deben planificarse.",
-      "explanation_en": "A real limitation of Azure Language Service and Text Analytics is that it can incur additional costs depending on usage volume and selected region, since it is billed per transaction or character processed. The option that it \"has no known limitations\" is wrong because every cloud service has quota, latency, or cost constraints that must be planned for.",
-      "source": "Microsoft Learn (https://learn.microsoft.com)"
+      "correct_index": 1,
+      "explanation_es": "La comprensión del lenguaje conversacional (CLU) crea modelos personalizados de procesamiento del lenguaje natural que predicen la intención del usuario en cada entrada y extraen la información importante, justo lo que pide el escenario. La clasificación de texto personalizada asigna documentos completos a clases, pero no predice intenciones ni extrae datos de cada mensaje. La respuesta a preguntas busca la respuesta más adecuada a una entrada, no clasifica la intención ni extrae información. La extracción de frases clave solo devuelve los conceptos principales de un texto, sin modelo entrenado ni intención.",
+      "explanation_en": "Conversational language understanding (CLU) builds custom natural language processing models that predict the user's intent from each input and extract important information from it, which is exactly what the scenario asks for. Custom text classification assigns whole documents to classes, but it does not predict intent or extract details from each message. Question answering looks for the most suitable answer to an input; it does not classify intent or extract information. Key phrase extraction only returns the main concepts of a text, with no trained model and no intent.",
+      "source": "Microsoft Learn — Choose an Azure AI targeted language processing technology (https://learn.microsoft.com/en-us/azure/architecture/data-guide/ai-services/targeted-language-processing#available-azure-language-features)"
     },
     {
       "id": "q450402_036",
@@ -1039,24 +1039,24 @@
       "id": "q450502_047",
       "skill_id": "sk450502",
       "type": "multiple_choice",
-      "question_es": "¿Cuál es una limitación importante a considerar al utilizar Fundamentos de modelos de lenguaje grande?",
-      "question_en": "What is an important limitation to consider when using Large Language Model Fundamentals?",
+      "question_es": "Un equipo elige un modelo de lenguaje para una tarea acotada y concreta, y quiere limitar el coste de cómputo y la latencia. ¿Qué afirmación sobre el tamaño del modelo coincide con la guía de arquitectura de Azure?",
+      "question_en": "A team is choosing a language model for a narrow, focused task and wants to limit compute cost and latency. Which statement about model size matches Azure architecture guidance?",
       "options_es": [
-        "No tiene ninguna limitación conocida y funciona perfectamente en todos los escenarios",
-        "Requiere una conexión a internet de al menos 10 Gbps para funcionar correctamente",
-        "Puede haber costos adicionales según el volumen de uso y la región seleccionada",
-        "Solo funciona con el sistema operativo Windows y no es compatible con Linux"
+        "Un modelo más grande siempre es más eficiente en una tarea concreta, y uno menor ofrece capacidades más amplias",
+        "El tamaño del modelo no influye en el cómputo ni en el coste, solo en la latencia de cada solicitud",
+        "Un modelo más pequeño puede ser más eficiente en una tarea concreta, y uno mayor ofrece más capacidades",
+        "Los modelos más grandes exigen menos cómputo y cuestan menos, aunque ofrecen capacidades más limitadas"
       ],
       "options_en": [
-        "It has no known limitations and works perfectly in all scenarios",
-        "It requires an internet connection of at least 10 Gbps to function properly",
-        "There may be additional costs depending on usage volume and selected region",
-        "It only works with the Windows operating system and is not compatible with Linux"
+        "A larger model is always more efficient on a focused task, while a smaller one offers broader capabilities",
+        "Model size has no bearing on compute or cost, and only changes the latency of each request",
+        "A smaller model can be more efficient on a focused task, while larger ones offer broader capabilities",
+        "Larger models need less compute and cost less, although they offer narrower capabilities"
       ],
       "correct_index": 2,
-      "explanation_es": "Una limitación real de los modelos de lenguaje grande es que su uso puede generar costos adicionales según el volumen de peticiones y la región donde se despliegan, ya que se facturan por consumo (tokens procesados). No es cierto que carezcan de limitaciones, que exijan una conexión de 10 Gbps, ni que dependan de un sistema operativo concreto, ya que se consumen normalmente a través de APIs independientes de la plataforma cliente.",
-      "explanation_en": "A real limitation of large language models is that their use can incur additional costs depending on request volume and the deployment region, since they are billed by consumption (tokens processed). It is not true that they have no limitations, that they require a 10 Gbps connection, or that they depend on a specific operating system, since they are typically consumed through APIs independent of the client platform.",
-      "source": "Microsoft Learn (https://learn.microsoft.com)"
+      "explanation_es": "La guía indica que los modelos más grandes suelen ofrecer capacidades más amplias pero exigen más cómputo y cuestan más, mientras que los más pequeños pueden ser más eficientes en tareas concretas. Por eso es correcta la opción que contrapone ambos extremos. Es falso que el grande sea siempre más eficiente en una tarea concreta: esa ventaja es del pequeño, y las capacidades más amplias son del grande. Es falso que el tamaño no influya en el cómputo ni en el coste, porque sí lo hace. Y es falso que los grandes exijan menos cómputo y cuesten menos: requieren más cómputo e incurren en mayores costes, a cambio de capacidades más amplias, no más limitadas.",
+      "explanation_en": "The guidance says larger models typically provide broader capabilities but require more compute and cost more, while smaller models can be more efficient for focused tasks. That is why the option contrasting both ends is correct. It is false that a larger model is always more efficient on a focused task: that advantage belongs to the smaller model, and the broader capabilities belong to the larger one. It is false that size has no bearing on compute or cost, because it does. And it is false that larger models need less compute and cost less: they need more compute and incur higher costs, in exchange for broader capabilities, not narrower ones.",
+      "source": "Microsoft Learn — AI technology overview (https://learn.microsoft.com/en-us/azure/architecture/ai-ml/ai-overview#model-selection-considerations)"
     },
     {
       "id": "q450502_048",

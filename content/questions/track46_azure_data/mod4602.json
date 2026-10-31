@@ -533,24 +533,24 @@
       "id": "q460204_021",
       "skill_id": "sk460204",
       "type": "multiple_choice",
-      "question_es": "¿Qué aspecto de Normalización y diseño de esquemas es fundamental para garantizar la seguridad y el cumplimiento?",
-      "question_en": "What aspect of Normalization and Schema Design is fundamental for ensuring security and compliance?",
+      "question_es": "Un equipo compara los almacenes de datos OLAP con los sistemas OLTP que los alimentan. ¿Cómo se comportan los almacenes OLAP respecto a los cambios que llegan de las transacciones?",
+      "question_en": "A team compares OLAP data stores with the OLTP systems that feed them. How do the OLAP stores behave with respect to the changes flowing in from transactions?",
       "options_es": [
-        "La configuración manual de cada componente sin utilizar plantillas ni automatización",
-        "La eliminación de todos los registros de actividad para mejorar el rendimiento del sistema",
-        "La capacidad de auditar, monitorear y controlar el acceso a los recursos de forma granular",
-        "El uso exclusivo de contraseñas simples para facilitar el acceso de los usuarios"
+        "Se actualizan con cada transacción, por lo que siempre reflejan exactamente el estado del origen OLTP",
+        "Se refrescan con menos frecuencia y sirven a decisiones estratégicas, no a reacciones inmediatas",
+        "No necesitan limpieza ni orquestación de datos, porque los datos llegan ya preparados",
+        "Se asignan directamente a modelos entidad-relación con un atributo por cada columna"
       ],
       "options_en": [
-        "The manual configuration of each component without using templates or automation",
-        "The elimination of all activity logs to improve system performance",
-        "The ability to audit, monitor, and control access to resources in a granular way",
-        "The exclusive use of simple passwords to facilitate user access"
+        "They update with every transaction, so they always mirror the OLTP source exactly",
+        "They refresh less often, which suits strategic decisions rather than immediate responses",
+        "They need no cleansing or orchestration, because the data arrives already prepared",
+        "They map directly to entity-relationship models, with each attribute corresponding to one column"
       ],
-      "correct_index": 2,
-      "explanation_es": "Para la seguridad y el cumplimiento, un buen diseño de esquemas debe permitir auditar, monitorear y controlar el acceso a los recursos de forma granular (a nivel de tabla, columna o fila), lo que facilita trazabilidad y control de permisos. Las demás opciones son contrarias a la seguridad: eliminar registros de auditoría, usar contraseñas simples o configurar todo manualmente sin plantillas aumentan el riesgo en lugar de reducirlo.",
-      "explanation_en": "For security and compliance, a good schema design must allow auditing, monitoring, and controlling access to resources in a granular way (at the table, column, or row level), which enables traceability and permission control. The other options work against security: deleting audit logs, using simple passwords, or manually configuring everything without templates increase risk instead of reducing it.",
-      "source": "Microsoft Learn (https://learn.microsoft.com)"
+      "correct_index": 1,
+      "explanation_es": "Los almacenes OLAP se refrescan a intervalos más lentos, según las necesidades del negocio, de modo que sirven a decisiones estratégicas y no a respuestas inmediatas a los cambios. No reflejan siempre el estado del origen OLTP al instante, porque las transacciones lo actualizan constantemente y OLAP va por detrás. Tampoco prescinden de limpieza ni orquestación: hay que planificar cierto nivel de ambas para mantenerlos al día. Y no se asignan directamente a modelos entidad-relación, porque sus modelos son multidimensionales y esa correspondencia directa es difícil o imposible.",
+      "explanation_en": "OLAP data stores refresh at slower intervals, depending on business needs, so they suit strategic decisions rather than immediate responses to changes. They do not always mirror the OLTP source instantly, because transactions update the source constantly while OLAP lags behind. They also do not skip cleansing or orchestration: some level of both must be planned to keep them up to date. And they do not map directly to entity-relationship models, because their data models are multidimensional and such a direct mapping is difficult or impossible.",
+      "source": "Microsoft Learn — Online analytical processing (https://learn.microsoft.com/en-us/azure/architecture/data-guide/relational-data/online-analytical-processing#challenges)"
     },
     {
       "id": "q460201_013",

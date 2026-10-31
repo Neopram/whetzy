@@ -372,47 +372,47 @@
       "id": "q460402_037",
       "skill_id": "sk460402",
       "type": "multiple_choice",
-      "question_es": "¿Qué aspecto de Azure Data Factory y procesos ETL es fundamental para garantizar la seguridad y el cumplimiento?",
-      "question_en": "What aspect of Azure Data Factory and ETL Processes is fundamental for ensuring security and compliance?",
+      "question_es": "Al diseñar una canalización en Azure Data Factory, ¿qué tres tipos de actividades admite el servicio?",
+      "question_en": "When designing a pipeline in Azure Data Factory, which three types of activities does the service support?",
       "options_es": [
-        "La capacidad de auditar, monitorear y controlar el acceso a los recursos de forma granular",
-        "La eliminación de todos los registros de actividad para mejorar el rendimiento del sistema",
-        "La configuración manual de cada componente sin utilizar plantillas ni automatización",
-        "El uso exclusivo de contraseñas simples para facilitar el acceso de los usuarios"
+        "Actividades de movimiento de datos, de transformación de datos y de control",
+        "Actividades de ingesta, de modelado y de informes",
+        "Actividades de copia, de mapeo y de publicación",
+        "Actividades de procesamiento por lotes, de streaming y de consultas interactivas"
       ],
       "options_en": [
-        "The ability to audit, monitor, and control access to resources in a granular way",
-        "The elimination of all activity logs to improve system performance",
-        "The manual configuration of each component without using templates or automation",
-        "The exclusive use of simple passwords to facilitate user access"
+        "Data movement, data transformation, and control activities",
+        "Ingestion, modeling, and reporting activities",
+        "Copy, mapping, and publishing activities",
+        "Batch processing, stream processing, and interactive query activities"
       ],
       "correct_index": 0,
-      "explanation_es": "La capacidad de auditar, monitorear y controlar el acceso de forma granular (mediante Azure Monitor, el registro de actividad y RBAC) es fundamental para la seguridad y el cumplimiento en Azure Data Factory. Eliminar los registros de actividad, como propone la opción incorrecta, elimina precisamente la trazabilidad que exige cualquier auditoría, en vez de mejorarla.",
-      "explanation_en": "The ability to audit, monitor and control access granularly (via Azure Monitor, the activity log and RBAC) is fundamental to security and compliance in Azure Data Factory. Deleting activity logs, as the wrong option suggests, removes exactly the traceability that any audit requires, rather than improving anything.",
-      "source": "Microsoft Learn (https://learn.microsoft.com)"
+      "explanation_es": "Data Factory agrupa sus actividades en movimiento de datos (por ejemplo, la actividad de copia), transformación de datos (por ejemplo, Hive en HDInsight) y control, que es lo que dice la documentación. Ingesta, modelado e informes no son categorías de actividades del servicio. Copia, mapeo y publicación no son los tres tipos: la copia es solo un ejemplo de actividad de movimiento de datos, y mapeo y publicación no son categorías de actividad. Procesamiento por lotes, streaming y consultas interactivas describen modos de procesamiento, no los tres tipos de actividades de Data Factory.",
+      "explanation_en": "Data Factory groups its activities into data movement (for example, the copy activity), data transformation (for example, Hive on HDInsight), and control, which is what the documentation states. Ingestion, modeling, and reporting are not activity categories of the service. Copy, mapping, and publishing are not the three types: copy is just one example of a data movement activity, and mapping and publishing are not activity categories. Batch processing, stream processing, and interactive query describe processing modes, not the three activity types of Data Factory.",
+      "source": "Microsoft Learn — What is Azure Data Factory? (https://learn.microsoft.com/en-us/azure/data-factory/introduction#activity)"
     },
     {
       "id": "q460403_038",
       "skill_id": "sk460403",
       "type": "multiple_choice",
-      "question_es": "¿Cuál es una limitación importante a considerar al utilizar Power BI y visualización de datos?",
-      "question_en": "What is an important limitation to consider when using Power BI and Data Visualization?",
+      "question_es": "Los informes de Power BI de una empresa leen datos de Azure SQL Database. Cada responsable de ventas debe ver solo las filas de su propia región. ¿Qué mecanismo restringe el acceso a los datos para usuarios concretos?",
+      "question_en": "A company's Power BI reports read data from Azure SQL Database. Each sales manager must see only the rows for their own region. Which mechanism restricts data access for specific users?",
       "options_es": [
-        "Puede haber costos adicionales según el volumen de uso y la región seleccionada",
-        "Solo funciona con el sistema operativo Windows y no es compatible con Linux",
-        "Requiere una conexión a internet de al menos 10 Gbps para funcionar correctamente",
-        "No tiene ninguna limitación conocida y funciona perfectamente en todos los escenarios"
+        "Una puerta de enlace local para el servicio de Power BI",
+        "Seguridad a nivel de fila (RLS) aplicada con Power BI",
+        "Una ruta de datos privada usada por Power BI Desktop",
+        "Una clave de registro de TLS 1.2 en el equipo cliente"
       ],
       "options_en": [
-        "There may be additional costs depending on usage volume and selected region",
-        "It only works with the Windows operating system and is not compatible with Linux",
-        "It requires an internet connection of at least 10 Gbps to function properly",
-        "It has no known limitations and works perfectly in all scenarios"
+        "An on-premises data gateway for the Power BI service",
+        "Row-level security (RLS) applied with Power BI",
+        "A private data path used by Power BI Desktop",
+        "A TLS 1.2 registry key set on the client machine"
       ],
-      "correct_index": 0,
-      "explanation_es": "Power BI puede generar costos adicionales según el volumen de uso y la región seleccionada, por ejemplo al pasar de licencias Pro a capacidad Premium o al escalar el consumo de datos. Afirmar que 'no tiene ninguna limitación conocida' es una exageración poco realista: todo servicio en la nube tiene restricciones de costo, cuota o rendimiento.",
-      "explanation_en": "Power BI can incur additional costs depending on usage volume and the selected region, for example when moving from Pro licenses to Premium capacity or scaling up data consumption. Claiming it 'has no known limitations' is an unrealistic overstatement: every cloud service has some cost, quota or performance constraint.",
-      "source": "Microsoft Learn (https://learn.microsoft.com)"
+      "correct_index": 1,
+      "explanation_es": "La seguridad a nivel de fila (RLS) con Power BI es la práctica recomendada para restringir el acceso a los datos de usuarios concretos, de modo que cada responsable vea solo sus filas. La puerta de enlace local solo permite que el servicio de Power BI llegue a orígenes locales, pero no filtra filas por usuario. La ruta de datos privada protege el camino de red de Power BI Desktop y no decide qué datos ve cada persona. La clave de registro de TLS 1.2 asegura el cifrado de la conexión del cliente, no el alcance de los datos por usuario.",
+      "explanation_en": "Row-level security (RLS) with Power BI is the recommended practice to restrict data access for specific users, so each manager sees only their own rows. The on-premises data gateway only lets the Power BI service reach on-premises sources and does not filter rows per user. The private data path protects the network route used by Power BI Desktop and does not decide what data each person sees. The TLS 1.2 registry key secures the encryption of the client connection, not the scope of data per user.",
+      "source": "Microsoft Learn — Playbook for addressing common security requirements with Azure SQL Database and Azure SQL Managed Instance (https://learn.microsoft.com/en-us/azure/azure-sql/database/security-best-practice#configure-power-bi-for-secure-connections-to-sql-database-sql-managed-instance)"
     },
     {
       "id": "q460403_039",
@@ -487,24 +487,24 @@
       "id": "q460404_042",
       "skill_id": "sk460404",
       "type": "multiple_choice",
-      "question_es": "¿Cuál es una limitación importante a considerar al utilizar Azure Data Lake y almacenamiento analítico?",
-      "question_en": "What is an important limitation to consider when using Azure Data Lake and Analytical Storage?",
+      "question_es": "Una empresa debe conservar durante años conjuntos de datos históricos y brutos para cumplir requisitos de auditoría y normativa. ¿Qué caso de uso habitual de un data lake describe esto?",
+      "question_en": "A company must keep historical and raw datasets for years so it can meet auditability and regulatory requirements. Which common data lake use case does this describe?",
       "options_es": [
-        "No tiene ninguna limitación conocida y funciona perfectamente en todos los escenarios",
-        "Puede haber costos adicionales según el volumen de uso y la región seleccionada",
-        "Requiere una conexión a internet de al menos 10 Gbps para funcionar correctamente",
-        "Solo funciona con el sistema operativo Windows y no es compatible con Linux"
+        "Inteligencia de negocio, que descarta los datos brutos al crear paneles",
+        "Procesamiento de big data, que maneja solo conjuntos pequeños y de baja velocidad",
+        "Archivado y cumplimiento, guardando datos brutos para retención a largo plazo",
+        "Ingesta de datos, que acepta datos solo de fuentes de streaming y nada más"
       ],
       "options_en": [
-        "It has no known limitations and works perfectly in all scenarios",
-        "There may be additional costs depending on usage volume and selected region",
-        "It requires an internet connection of at least 10 Gbps to function properly",
-        "It only works with the Windows operating system and is not compatible with Linux"
+        "Business intelligence, which discards raw data once dashboards exist",
+        "Big data processing, which handles only small, low-velocity datasets",
+        "Data archiving and compliance, storing raw datasets for long-term retention",
+        "Data ingestion, which accepts data only from streaming sources and nothing else"
       ],
-      "correct_index": 1,
-      "explanation_es": "Una limitación real de Azure Data Lake es que puede generar costos adicionales según el volumen de datos almacenados, las transacciones realizadas y la región seleccionada, ya que el precio se calcula por esos factores. Decir que 'no tiene ninguna limitación conocida' es una afirmación poco creíble, porque todo servicio de almacenamiento en la nube factura según el uso.",
-      "explanation_en": "A real limitation of Azure Data Lake is that it can incur additional costs depending on the volume of data stored, the transactions performed and the selected region, since pricing is calculated on those factors. Saying it 'has no known limitations' is not credible, because every cloud storage service bills based on usage.",
-      "source": "Microsoft Learn (https://learn.microsoft.com)"
+      "correct_index": 2,
+      "explanation_es": "El archivado y cumplimiento es el caso de uso que guarda conjuntos de datos históricos o brutos para retención a largo plazo, auditoría y cumplimiento normativo. La inteligencia de negocio y los informes integran subconjuntos depurados del lake en almacenes o herramientas de BI; no es el caso de uso para conservar datos históricos o brutos con fines de retención. El procesamiento de big data se dirige a datos de gran volumen y alta velocidad a escala, no a conjuntos pequeños y lentos. La ingesta consolida datos de servicios en la nube, dispositivos IoT, sistemas locales y fuentes de streaming, así que no se limita al streaming.",
+      "explanation_en": "Data archiving and compliance is the use case that stores historical or raw datasets for long-term retention, auditability, and regulatory compliance. Business intelligence and reporting integrates curated subsets of lake data into warehouses or BI tools; it is not the use case for keeping historical or raw data for retention. Big data processing targets high-volume, high-velocity data at scale, not small, low-velocity sets. Data ingestion consolidates data from cloud services, IoT devices, on-premises systems, and streaming sources, so it is not limited to streaming.",
+      "source": "Microsoft Learn — What is a data lake? (https://learn.microsoft.com/en-us/azure/architecture/data-guide/scenarios/data-lake)"
     },
     {
       "id": "q460404_043",
@@ -533,24 +533,24 @@
       "id": "q460404_044",
       "skill_id": "sk460404",
       "type": "multiple_choice",
-      "question_es": "¿Qué aspecto de Azure Data Lake y almacenamiento analítico es fundamental para garantizar la seguridad y el cumplimiento?",
-      "question_en": "What aspect of Azure Data Lake and Analytical Storage is fundamental for ensuring security and compliance?",
+      "question_es": "Un equipo usa Azure Data Factory para llenar un data lake desde muchos almacenes de datos locales y en la nube. ¿Qué característica de arquitectura permite al servicio ingerir datos con un alto rendimiento?",
+      "question_en": "A team uses Azure Data Factory to populate a data lake from many on-premises and cloud data stores. What architectural feature lets the service ingest data at a high throughput?",
       "options_es": [
-        "El uso exclusivo de contraseñas simples para facilitar el acceso de los usuarios",
-        "La capacidad de auditar, monitorear y controlar el acceso a los recursos de forma granular",
-        "La eliminación de todos los registros de actividad para mejorar el rendimiento del sistema",
-        "La configuración manual de cada componente sin utilizar plantillas ni automatización"
+        "Un límite fijo de un solo hilo por cada ejecución de copia",
+        "Un clúster propio del cliente que este debe dimensionar y mantener",
+        "Una restricción que limita cada carga a un único tipo de almacén de datos de origen",
+        "Una arquitectura de escalado horizontal con movimiento de datos administrado"
       ],
       "options_en": [
-        "The exclusive use of simple passwords to facilitate user access",
-        "The ability to audit, monitor, and control access to resources in a granular way",
-        "The elimination of all activity logs to improve system performance",
-        "The manual configuration of each component without using templates or automation"
+        "A fixed limit of one thread for every copy run",
+        "A customer-managed cluster the user must size and maintain",
+        "A restriction limiting each load to a single type of data store",
+        "A scale-out architecture that provides managed data movement"
       ],
-      "correct_index": 1,
-      "explanation_es": "La capacidad de auditar, monitorear y controlar el acceso a los recursos de forma granular (mediante Azure AD, listas de control de acceso y registros de diagnóstico) es fundamental para la seguridad y el cumplimiento en Azure Data Lake. Usar 'contraseñas simples', como propone la opción incorrecta, debilita la seguridad en lugar de garantizarla.",
-      "explanation_en": "The ability to audit, monitor and control access to resources granularly (via Azure AD, access control lists and diagnostic logs) is fundamental to security and compliance in Azure Data Lake. Using 'simple passwords', as the wrong option suggests, weakens security rather than ensuring it.",
-      "source": "Microsoft Learn (https://learn.microsoft.com)"
+      "correct_index": 3,
+      "explanation_es": "Data Factory ofrece una solución de movimiento de datos administrada y de escalado horizontal, y esa arquitectura es la que le permite ingerir datos con alto rendimiento. Un límite fijo de un solo hilo por ejecución de copia sería lo contrario del escalado horizontal. Data Factory es un servicio en la nube totalmente administrado, así que el usuario no tiene que dimensionar ni mantener un clúster para él. Llena el lake desde un amplio conjunto de almacenes de datos locales y en la nube, por lo que las cargas no se restringen a un único tipo de almacén.",
+      "explanation_en": "Data Factory offers a scale-out, managed data movement solution, and that scale-out architecture is what lets it ingest data at a high throughput. A fixed limit of one thread per copy run would be the opposite of scale-out. Data Factory is a fully managed cloud-based service, so the user does not have to size and maintain a cluster for it. It populates the lake from a rich set of on-premises and cloud-based data stores, so loads are not restricted to a single type of store.",
+      "source": "Microsoft Learn — Load data into Azure Data Lake Storage Gen2 with Azure Data Factory (https://learn.microsoft.com/en-us/azure/data-factory/load-azure-data-lake-storage-gen2)"
     },
     {
       "id": "q460401_036",

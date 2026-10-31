@@ -50,24 +50,24 @@
       "id": "q430111_033",
       "skill_id": "sk430111",
       "type": "multiple_choice",
-      "question_es": "¿Cuál es una limitación importante a considerar al utilizar Despliegue de modelos en SageMaker?",
-      "question_en": "What is an important limitation to consider when using SageMaker Model Deployment?",
+      "question_es": "Una empresa ejecuta endpoints de inferencia en SageMaker AI y prevé pasar de instancias de CPU en una región a instancias Inf1 en otra. Quiere comprometer un gasto constante por hora para reducir costes. ¿Qué ocurre con un SageMaker AI Savings Plan?",
+      "question_en": "A company runs inference endpoints on SageMaker AI and plans to move from CPU instances in one Region to Inf1 instances in another. It wants to commit to a steady hourly spend to cut costs. What happens with a SageMaker AI Savings Plan?",
       "options_es": [
-        "Requiere una conexión a internet de al menos 10 Gbps para funcionar correctamente",
-        "Puede haber costos adicionales según el volumen de uso y la región seleccionada",
-        "Solo funciona con el sistema operativo Windows y no es compatible con Linux",
-        "No tiene ninguna limitación conocida y admite un número ilimitado de solicitudes por segundo"
+        "El descuento solo se aplica a la familia de instancias y a la región contratadas, así que un cambio obliga a renovar el plan",
+        "El plan cubre solo el entrenamiento y deja fuera por completo los endpoints de inferencia en tiempo real",
+        "El compromiso sigue aplicándose a la nueva instancia, porque no depende de la familia, del tamaño ni de la región",
+        "El plan se anula al mover la carga a otra región y vuelve a facturarse la tarifa bajo demanda"
       ],
       "options_en": [
-        "It requires an internet connection of at least 10 Gbps to function properly",
-        "There may be additional costs depending on usage volume and selected region",
-        "It only works with the Windows operating system and is not compatible with Linux",
-        "It has no known limitations and supports an unlimited number of requests per second"
+        "The discount applies only to the instance family and Region originally purchased, so a change forces the plan to be renewed",
+        "The plan covers only training and leaves real-time inference endpoints out entirely",
+        "The commitment keeps applying to the new instance, because it does not depend on the family, the size or the Region",
+        "The plan is voided when the workload moves to another Region, and the on-demand rate is billed again"
       ],
-      "correct_index": 1,
-      "explanation_es": "Despliegue de modelos en SageMaker: la respuesta correcta es la opción que describe con precisión la funcionalidad principal y las mejores prácticas asociadas.",
-      "explanation_en": "SageMaker Model Deployment: the correct answer is the option that accurately describes the main functionality and associated best practices.",
-      "source": "AWS Documentation (https://docs.aws.amazon.com)"
+      "correct_index": 2,
+      "explanation_es": "Correcta: el Savings Plan es un compromiso flexible de uso por hora que se aplica automáticamente a las instancias elegibles sin importar familia, tamaño o región, así que pasar de CPU a Inf1 en otra región mantiene el precio del plan. No está atado a la familia ni a la región contratadas, no excluye la inferencia en tiempo real (la cubre junto con entrenamiento, procesamiento y batch transform) y no se anula por cambiar de región.",
+      "explanation_en": "Correct: a Savings Plan is a flexible hourly usage commitment that applies automatically to eligible instances whatever their family, size or Region, so moving from CPU to Inf1 in another Region keeps the plan price. It is not tied to the purchased family or Region, it does not exclude real-time inference (it covers it along with training, processing and batch transform), and it is not voided by changing Region.",
+      "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/inference-cost-optimization.html"
     },
     {
       "id": "q430111_034",
@@ -96,47 +96,47 @@
       "id": "q430111_035",
       "skill_id": "sk430111",
       "type": "multiple_choice",
-      "question_es": "¿Cuál de las siguientes opciones describe mejor la función principal de Despliegue de modelos en SageMaker?",
-      "question_en": "Which of the following best describes the primary function of SageMaker Model Deployment?",
+      "question_es": "Un equipo ya desplegó un modelo en un endpoint de SageMaker AI y quiere revisar su estado, consultar métricas y registros de rendimiento y actualizar el modelo desplegado. ¿Dónde puede hacerlo de forma interactiva?",
+      "question_en": "A team has already deployed a model to a SageMaker AI endpoint and wants to check its status, review performance metrics and logs, and update the deployed model. Where can it do this interactively?",
       "options_es": [
-        "Funciona únicamente en entornos locales sin conexión a la nube y sin posibilidad de sincronizar datos remotos",
-        "Es un servicio de almacenamiento temporal que no persiste los datos entre sesiones",
-        "Se enfoca exclusivamente en la visualización de datos y métricas de rendimiento mediante paneles de control interactivos y personalizables por usuario",
-        "Proporciona herramientas para el desarrollo y despliegue de modelos de aprendizaje automático de forma automatizada y escalable"
+        "Únicamente con la CLI de AWS, porque ninguna interfaz gráfica muestra el estado de un endpoint",
+        "Eliminando el endpoint y creándolo de nuevo, porque un modelo desplegado nunca admite actualizaciones",
+        "Solo en SageMaker Canvas, que es la única herramienta de gestión de endpoints",
+        "En SageMaker Studio o en la consola de SageMaker AI, donde se ven su estado, métricas y registros"
       ],
       "options_en": [
-        "Works only in local environments without cloud connectivity and cannot synchronize remote data",
-        "Is a temporary storage service that does not persist data between sessions",
-        "Focuses exclusively on data visualization and performance metrics through interactive dashboards customizable per individual user",
-        "Provides tools for the development and deployment of machine learning models in an automated and scalable way"
+        "Only with the AWS CLI, because no graphical interface shows the status of an endpoint",
+        "By deleting the endpoint and creating it again, because a deployed model never accepts any updates",
+        "Only in SageMaker Canvas, which is the sole tool for managing endpoints",
+        "In SageMaker Studio or the SageMaker AI console, where its status, metrics and logs are shown"
       ],
       "correct_index": 3,
-      "explanation_es": "Despliegue de modelos en SageMaker: la respuesta correcta es la opción que describe con precisión la funcionalidad principal y las mejores prácticas asociadas.",
-      "explanation_en": "SageMaker Model Deployment: the correct answer is the option that accurately describes the main functionality and associated best practices.",
-      "source": "AWS Documentation (https://docs.aws.amazon.com)"
+      "explanation_es": "Correcta: una vez desplegado el modelo, el endpoint se gestiona de forma interactiva desde SageMaker Studio o desde la consola de SageMaker AI, donde se consultan su estado y detalles, las métricas y los registros de rendimiento y se actualizan los modelos desplegados. La CLI no es la única vía y sí existen interfaces gráficas, un modelo desplegado sí se puede actualizar sin borrar el endpoint, y Canvas es una herramienta de creación de modelos sin código, no la única para gestionar endpoints.",
+      "explanation_en": "Correct: once the model is deployed, the endpoint is managed interactively from SageMaker Studio or the SageMaker AI console, where you see its status and details, check performance metrics and logs, and update the deployed models. The CLI is not the only route and graphical interfaces do exist, a deployed model can be updated without deleting the endpoint, and Canvas is a no-code model-building tool, not the sole way to manage endpoints.",
+      "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/realtime-endpoints-manage.html"
     },
     {
       "id": "q430111_036",
       "skill_id": "sk430111",
       "type": "multiple_choice",
-      "question_es": "¿Qué aspecto de Despliegue de modelos en SageMaker es fundamental para garantizar la seguridad y el cumplimiento?",
-      "question_en": "What aspect of SageMaker Model Deployment is fundamental for ensuring security and compliance?",
+      "question_es": "Un equipo compara un endpoint de inferencia en tiempo real, siempre activo, con un trabajo mensual de batch transform en SageMaker AI. ¿Cómo se factura la instancia en cada caso?",
+      "question_en": "A team compares an always-on real-time inference endpoint with a monthly SageMaker AI batch transform job. How is the instance billed in each case?",
       "options_es": [
-        "El uso exclusivo de contraseñas simples para facilitar el acceso de los usuarios",
-        "La configuración manual de cada componente sin utilizar plantillas ni automatización",
-        "La capacidad de auditar, monitorear y controlar el acceso a los recursos de forma granular",
-        "La eliminación de todos los registros de actividad para mejorar el rendimiento del sistema"
+        "El endpoint cobra mientras su instancia siga activa; el lote, solo mientras dura el trabajo",
+        "Ambos cobran la instancia durante todo el mes, aunque el trabajo por lotes termine en pocas horas",
+        "El trabajo por lotes cobra todo el mes y el endpoint solo mientras recibe solicitudes",
+        "Ambos cobran únicamente por cada predicción, sin contar el tiempo de la instancia"
       ],
       "options_en": [
-        "The exclusive use of simple passwords to facilitate user access",
-        "The manual configuration of each component without using templates or automation",
-        "The ability to audit, monitor, and control access to resources in a granular way",
-        "The elimination of all activity logs to improve system performance"
+        "The endpoint is billed while its instance is up; the batch job only while it is running",
+        "Both bill the instance all month long, even if the batch job finishes within just a few hours",
+        "The batch job bills all month long, and the endpoint only while it receives requests",
+        "Both bill only per individual prediction, regardless of how long the instance runs"
       ],
-      "correct_index": 2,
-      "explanation_es": "Despliegue de modelos en SageMaker: la respuesta correcta es la opción que describe con precisión la funcionalidad principal y las mejores prácticas asociadas.",
-      "explanation_en": "SageMaker Model Deployment: the correct answer is the option that accurately describes the main functionality and associated best practices.",
-      "source": "AWS Documentation (https://docs.aws.amazon.com)"
+      "correct_index": 0,
+      "explanation_es": "Correcta: el endpoint en tiempo real es persistente y su instancia se paga mientras siga activa, mientras que en la inferencia por lotes se paga la instancia solo durante la duración del trabajo, sin coste entre ejecuciones. No es cierto que ambos cobren todo el mes, ni que el lote cobre todo el mes y el endpoint solo con solicitudes (eso se parece a la inferencia sin servidor), ni que ambos facturen únicamente por predicción ignorando el tiempo de la instancia.",
+      "explanation_en": "Correct: the real-time endpoint is persistent and its instance is paid for as long as it stays up, whereas with batch inference the instance is paid for only during the job, with no cost between runs. It is not true that both bill all month, nor that the batch job bills all month while the endpoint bills only with requests (that resembles serverless inference), nor that both bill solely per prediction while ignoring instance time.",
+      "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/inference-cost-optimization.html"
     },
     {
       "id": "q430112_037",
@@ -234,93 +234,93 @@
       "id": "q430112_041",
       "skill_id": "sk430112",
       "type": "multiple_choice",
-      "question_es": "¿Qué aspecto de Configuración y gestión de endpoints es fundamental para garantizar la seguridad y el cumplimiento?",
-      "question_en": "What aspect of Endpoint Configuration and Management is fundamental for ensuring security and compliance?",
+      "question_es": "Un endpoint multimodelo de SageMaker AI funciona con varias instancias y un modelo ya está cargado en la instancia A. Llega una nueva solicitud para ese modelo con tráfico normal. ¿A dónde la envía SageMaker AI?",
+      "question_en": "A SageMaker AI multi-model endpoint runs on several instances, and one model is already loaded on instance A. A new request arrives for that model under normal traffic. Where does SageMaker AI send it?",
       "options_es": [
-        "La capacidad de auditar, monitorear y controlar el acceso a los recursos de forma granular",
-        "La eliminación de todos los registros de actividad para mejorar el rendimiento del sistema",
-        "La configuración manual de cada componente sin utilizar plantillas ni automatización",
-        "El uso exclusivo de contraseñas simples para facilitar el acceso de los usuarios"
+        "A una instancia elegida al azar, porque cada instancia debe tener una copia de todos los modelos",
+        "A la instancia A, donde el modelo ya está cargado, evitando descargarlo otra vez",
+        "A la instancia con más almacenamiento libre, sin importar qué modelos tenga cargados",
+        "A todas las instancias a la vez, quedándose con la primera respuesta que llegue"
       ],
       "options_en": [
-        "The ability to audit, monitor, and control access to resources in a granular way",
-        "The elimination of all activity logs to improve system performance",
-        "The manual configuration of each component without using templates or automation",
-        "The exclusive use of simple passwords to facilitate user access"
+        "To a randomly chosen instance, because every instance must hold a copy of each model",
+        "To instance A, where the model is already loaded, so no new download is needed",
+        "To the instance with the most free storage, regardless of what is loaded",
+        "To every instance at once, keeping the first response that comes back"
       ],
-      "correct_index": 0,
-      "explanation_es": "Configuración y gestión de endpoints: la respuesta correcta es la opción que describe con precisión la funcionalidad principal y las mejores prácticas asociadas.",
-      "explanation_en": "Endpoint Configuration and Management: the correct answer is the option that accurately describes the main functionality and associated best practices.",
-      "source": "AWS Documentation (https://docs.aws.amazon.com)"
+      "correct_index": 1,
+      "explanation_es": "SageMaker AI sigue dirigiendo las solicitudes de un modelo a la instancia que ya lo tiene en memoria, lo que evita otra descarga y otra carga. No exige que cada instancia tenga todos los modelos, no elige según el almacenamiento libre ni duplica cada solicitud en toda la flota; las demás instancias solo participan cuando ese modelo recibe mucho tráfico.",
+      "explanation_en": "SageMaker AI keeps sending a model's requests to the instance that already holds it in memory, which avoids another download and load. It does not require every instance to hold every model, it does not choose by free storage, and it does not duplicate each request across the fleet; other instances only join in when that model receives heavy traffic.",
+      "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/multi-model-endpoints.html"
     },
     {
       "id": "q430112_042",
       "skill_id": "sk430112",
       "type": "multiple_choice",
-      "question_es": "¿Cuál es una limitación importante a considerar al utilizar Configuración y gestión de endpoints?",
-      "question_en": "What is an important limitation to consider when using Endpoint Configuration and Management?",
+      "question_es": "Un equipo ya no necesita uno de los modelos de su endpoint multimodelo de SageMaker AI y quiere retirarlo. ¿Qué debe hacer?",
+      "question_en": "A team no longer needs one of the models on its SageMaker AI multi-model endpoint and wants to retire it. What should it do?",
       "options_es": [
-        "No tiene ninguna limitación conocida y admite un número ilimitado de solicitudes por segundo",
-        "Solo funciona con el sistema operativo Windows y no es compatible con Linux",
-        "Requiere una conexión a internet de al menos 10 Gbps para funcionar correctamente",
-        "Puede haber costos adicionales según el volumen de uso y la región seleccionada"
+        "Descargarlo a mano de la memoria del contenedor de cada instancia, sin tocar S3",
+        "Eliminar el endpoint y crear otro que contenga solo los modelos restantes",
+        "Dejar de enviarle solicitudes y quitarlo de la ubicación de S3 donde está guardado",
+        "Reiniciar cada instancia para que su volumen de almacenamiento quede limpio de ese modelo"
       ],
       "options_en": [
-        "It has no known limitations and supports an unlimited number of requests per second",
-        "It only works with the Windows operating system and is not compatible with Linux",
-        "It requires an internet connection of at least 10 Gbps to function properly",
-        "There may be additional costs depending on usage volume and selected region"
+        "Unload it by hand from each instance's container memory, leaving S3 untouched",
+        "Delete the endpoint and create a new one that contains only the remaining models",
+        "Stop sending requests for that model and then remove it from the S3 location",
+        "Restart every instance so that its storage volume is cleared of the model"
       ],
-      "correct_index": 3,
-      "explanation_es": "Configuración y gestión de endpoints: la respuesta correcta es la opción que describe con precisión la funcionalidad principal y las mejores prácticas asociadas.",
-      "explanation_en": "Endpoint Configuration and Management: the correct answer is the option that accurately describes the main functionality and associated best practices.",
-      "source": "AWS Documentation (https://docs.aws.amazon.com)"
+      "correct_index": 2,
+      "explanation_es": "Retirar un modelo consiste en dejar de invocarlo y quitarlo de su ubicación en S3, porque añadir o quitar modelos no exige actualizar el propio endpoint. Descargarlo a mano de la memoria sin tocar S3 no lo retira, ya que el modelo almacenado podría volver a cargarse; reconstruir el endpoint entero y reiniciar todas las instancias son pasos innecesarios.",
+      "explanation_en": "Retiring a model means no longer invoking it and removing it from its S3 location, because adding or removing models does not require updating the endpoint itself. Unloading it by hand while leaving S3 untouched does not retire it, since the stored model could still be loaded again; rebuilding the whole endpoint and restarting every instance are unnecessary steps.",
+      "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/multi-model-endpoints.html"
     },
     {
       "id": "q430113_043",
       "skill_id": "sk430113",
       "type": "multiple_choice",
-      "question_es": "¿Qué aspecto de Optimización de inferencia de modelos es fundamental para garantizar la seguridad y el cumplimiento?",
-      "question_en": "What aspect of Model Inference Optimization is fundamental for ensuring security and compliance?",
+      "question_es": "Un equipo cubre su uso de inferencia en SageMaker AI con un Savings Plan. Ahora quiere trasladar la carga de una instancia ml.c5.xlarge en US East (Ohio) a una instancia ml.Inf1 en US West (Oregon). ¿Qué ocurre con el precio del plan?",
+      "question_en": "A team covers its SageMaker AI inference usage with a Savings Plan. It now wants to move the workload from an ml.c5.xlarge instance in US East (Ohio) to an ml.Inf1 instance in US West (Oregon). What happens to the plan's pricing?",
       "options_es": [
-        "La eliminación de todos los registros de actividad para mejorar el rendimiento del sistema",
-        "La configuración manual de cada componente sin utilizar plantillas ni automatización",
-        "El uso exclusivo de contraseñas simples para facilitar el acceso de los usuarios",
-        "La capacidad de auditar, monitorear y controlar el acceso a los recursos de forma granular"
+        "El plan deja de aplicarse, porque depende de la familia de instancia original",
+        "El plan solo se aplica si el equipo firma un compromiso totalmente nuevo para la instancia Inferentia",
+        "El plan sigue aplicándose únicamente dentro de la misma región, aunque la familia de instancia cambie",
+        "El precio del plan se mantiene, pues la elegibilidad no depende de familia, tamaño ni región"
       ],
       "options_en": [
-        "The elimination of all activity logs to improve system performance",
-        "The manual configuration of each component without using templates or automation",
-        "The exclusive use of simple passwords to facilitate user access",
-        "The ability to audit, monitor, and control access to resources in a granular way"
+        "The plan stops applying, as it is tied to the original instance family",
+        "The plan applies only if the team signs a brand-new commitment for the Inferentia instance",
+        "The plan keeps applying only within the same Region, although the instance family may change",
+        "The plan price still applies, because eligibility ignores family, size and Region"
       ],
       "correct_index": 3,
-      "explanation_es": "Optimización de inferencia de modelos: la respuesta correcta es la opción que describe con precisión la funcionalidad principal y las mejores prácticas asociadas.",
-      "explanation_en": "Model Inference Optimization: the correct answer is the option that accurately describes the main functionality and associated best practices.",
-      "source": "AWS Documentation (https://docs.aws.amazon.com)"
+      "explanation_es": "Un Savings Plan de SageMaker AI es un compromiso de uso horario constante y cubre el uso elegible de instancias de ML sea cual sea la familia, el tamaño o la región, así que pasar de una instancia de CPU en Ohio a una Inferentia en Oregón mantiene el precio del plan. No deja de aplicarse por el cambio de familia, no exige un compromiso nuevo para la instancia nueva y no se limita a una sola región.",
+      "explanation_en": "A SageMaker AI Savings Plan is a commitment to a steady amount of hourly usage, and it covers eligible ML instance usage whatever the instance family, size or Region, so moving from a CPU instance in Ohio to an Inferentia instance in Oregon keeps the plan price. It does not stop applying because of the family change, it does not need a new commitment for the new instance, and it is not restricted to a single Region.",
+      "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/inference-cost-optimization.html"
     },
     {
       "id": "q430113_044",
       "skill_id": "sk430113",
       "type": "multiple_choice",
-      "question_es": "¿Cuál es una limitación importante a considerar al utilizar Optimización de inferencia de modelos?",
-      "question_en": "What is an important limitation to consider when using Model Inference Optimization?",
+      "question_es": "El endpoint de SageMaker AI de un equipo recibe un tráfico que sube y baja a lo largo del día, y su conjunto fijo de instancias queda casi ocioso por la noche. ¿Qué capacidad hace que el cómputo siga la demanda para pagar solo lo que se usa en cada momento?",
+      "question_en": "A team's SageMaker AI endpoint receives traffic that rises and falls through the day, and its fixed set of instances stays mostly idle at night. Which capability lets compute follow demand so the team pays only for what is in use at each moment?",
       "options_es": [
-        "Requiere una conexión a internet de al menos 10 Gbps para funcionar correctamente",
-        "Solo funciona con el sistema operativo Windows y no es compatible con Linux",
-        "Puede haber costos adicionales según el volumen de uso y la región seleccionada",
-        "No tiene ninguna limitación conocida y admite un número ilimitado de solicitudes por segundo"
+        "El escalado automático del endpoint, que ajusta el cómputo al tráfico entrante",
+        "SageMaker Neo, que añade y quita instancias cuando cambia el tráfico",
+        "Inference Recommender, que redimensiona la flota de instancias en ejecución según la demanda",
+        "Un Savings Plan, que reduce la flota automáticamente a cambio de un compromiso de uso"
       ],
       "options_en": [
-        "It requires an internet connection of at least 10 Gbps to function properly",
-        "It only works with the Windows operating system and is not compatible with Linux",
-        "There may be additional costs depending on usage volume and selected region",
-        "It has no known limitations and supports an unlimited number of requests per second"
+        "Automatic scaling of the endpoint, which adjusts its compute to incoming traffic",
+        "SageMaker Neo, which adds and removes instances as traffic changes",
+        "Inference Recommender, which resizes the running instance fleet as demand moves",
+        "A Savings Plan, which shrinks the fleet automatically in return for a usage commitment"
       ],
-      "correct_index": 2,
-      "explanation_es": "Optimización de inferencia de modelos: la respuesta correcta es la opción que describe con precisión la funcionalidad principal y las mejores prácticas asociadas.",
-      "explanation_en": "Model Inference Optimization: the correct answer is the option that accurately describes the main functionality and associated best practices.",
-      "source": "AWS Documentation (https://docs.aws.amazon.com)"
+      "correct_index": 0,
+      "explanation_es": "El escalado automático cambia el cómputo detrás de un endpoint según el tráfico que recibe, lo que ayuda a controlar el coste porque el equipo solo paga los recursos en uso en cada momento. Neo optimiza el propio modelo para su hardware de destino y no gestiona el número de instancias. Inference Recommender ejecuta trabajos de evaluación para sugerir un tipo de instancia y una configuración, pero no redimensiona una flota en marcha. Un Savings Plan es un compromiso de precio que baja la tarifa, no un mecanismo que cambie la capacidad.",
+      "explanation_en": "Autoscaling changes the compute behind an endpoint according to the traffic it receives, which helps control cost because the team only pays for the resources in use at a given time. Neo optimizes the model itself for its target hardware and does not manage the number of instances. Inference Recommender runs benchmarking jobs to suggest an instance type and configuration, but it does not resize a live fleet. A Savings Plan is a pricing commitment that lowers the rate, not a mechanism that changes capacity.",
+      "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/deploy-model.html"
     },
     {
       "id": "q430113_045",
@@ -395,24 +395,24 @@
       "id": "q430113_048",
       "skill_id": "sk430113",
       "type": "multiple_choice",
-      "question_es": "¿Cuál de las siguientes opciones describe mejor la función principal de Optimización de inferencia de modelos?",
-      "question_en": "Which of the following best describes the primary function of Model Inference Optimization?",
+      "question_es": "Un equipo planea alojar un modelo síncrono en un endpoint serverless de SageMaker AI, pero cada solicitud lleva una carga de unos 10 MB. ¿Qué indica la documentación sobre este plan?",
+      "question_en": "A team plans to host a synchronous model on a SageMaker AI serverless endpoint, but each request carries a payload of about 10 MB. What does the documentation indicate about this plan?",
       "options_es": [
-        "Es un servicio de almacenamiento temporal que no persiste los datos entre sesiones",
-        "Se enfoca exclusivamente en la visualización de datos y métricas de rendimiento mediante paneles de control interactivos y personalizables por usuario",
-        "Proporciona herramientas para el desarrollo y despliegue de modelos de aprendizaje automático de forma automatizada y escalable",
-        "Funciona únicamente en entornos locales sin conexión a la nube y sin posibilidad de sincronizar datos remotos"
+        "Encaja, porque los endpoints serverless aceptan cargas de hasta 1 GB por solicitud",
+        "Supera el límite de carga de 4 MB de serverless, así que hace falta otra opción",
+        "Encaja siempre que cada solicitud termine de procesarse en menos de 8 minutos",
+        "Encaja, porque los endpoints serverless comparten el límite de carga de 25 MB de los de tiempo real"
       ],
       "options_en": [
-        "Is a temporary storage service that does not persist data between sessions",
-        "Focuses exclusively on data visualization and performance metrics through interactive dashboards customizable per individual user",
-        "Provides tools for the development and deployment of machine learning models in an automated and scalable way",
-        "Works only in local environments without cloud connectivity and cannot synchronize remote data"
+        "It fits, because serverless endpoints accept payloads of up to 1 GB per request",
+        "It exceeds the 4 MB payload limit of serverless endpoints, so another option is needed",
+        "It fits as long as every request finishes processing within 8 minutes",
+        "It fits, because serverless endpoints share the 25 MB payload limit of real-time endpoints"
       ],
-      "correct_index": 2,
-      "explanation_es": "Optimización de inferencia de modelos: la respuesta correcta es la opción que describe con precisión la funcionalidad principal y las mejores prácticas asociadas.",
-      "explanation_en": "Model Inference Optimization: the correct answer is the option that accurately describes the main functionality and associated best practices.",
-      "source": "AWS Documentation (https://docs.aws.amazon.com)"
+      "correct_index": 1,
+      "explanation_es": "La inferencia serverless admite cargas de hasta 4 MB, así que una solicitud de 10 MB supera el límite y el equipo debe valorar otra opción, como un endpoint en tiempo real, cuyo límite de carga es mayor. La cifra de 1 GB corresponde a la inferencia asíncrona, no a serverless. Los 8 minutos se aplican a las respuestas en streaming de los endpoints en tiempo real, y el procesamiento serverless se limita a 60 segundos. Serverless no comparte el límite de 25 MB de los endpoints en tiempo real.",
+      "explanation_en": "Serverless inference supports payloads of up to 4 MB, so a 10 MB request is over the limit and the team should consider another option, such as a real-time endpoint, whose payload limit is higher. The 1 GB figure belongs to asynchronous inference, not serverless. The 8-minute figure applies to streaming responses on real-time endpoints, and serverless processing is capped at 60 seconds. Serverless does not share the 25 MB limit of real-time endpoints.",
+      "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/deploy-model-options.html"
     },
     {
       "id": "q430114_049",
@@ -487,70 +487,70 @@
       "id": "q430114_052",
       "skill_id": "sk430114",
       "type": "multiple_choice",
-      "question_es": "¿Qué aspecto de Pruebas A/B y despliegues canary es fundamental para garantizar la seguridad y el cumplimiento?",
-      "question_en": "What aspect of A/B Testing and Canary Deployments is fundamental for ensuring security and compliance?",
+      "question_es": "Un equipo configura el cambio de tráfico canario en una actualización azul/verde de un endpoint de SageMaker AI y define el canario como porcentaje de capacidad. ¿Qué tamaño máximo recomienda la documentación para el canario?",
+      "question_en": "A team configures canary traffic shifting for a SageMaker AI blue/green endpoint update and sizes the canary as a percentage of capacity. What maximum canary size does the documentation recommend?",
       "options_es": [
-        "La configuración manual de cada componente sin utilizar plantillas ni automatización",
-        "El uso exclusivo de contraseñas simples para facilitar el acceso de los usuarios",
-        "La capacidad de auditar, monitorear y controlar el acceso a los recursos de forma granular",
-        "La eliminación de todos los registros de actividad para mejorar el rendimiento del sistema"
+        "Al menos la mitad de la capacidad de la flota azul",
+        "Igual a toda la capacidad de la flota verde",
+        "Como máximo la mitad de la capacidad de la flota verde",
+        "Exactamente una décima parte del tráfico total del endpoint"
       ],
       "options_en": [
-        "The manual configuration of each component without using templates or automation",
-        "The exclusive use of simple passwords to facilitate user access",
-        "The ability to audit, monitor, and control access to resources in a granular way",
-        "The elimination of all activity logs to improve system performance"
+        "At least half of the blue fleet's capacity",
+        "The same as the full capacity of the green fleet",
+        "No more than half of the green fleet's capacity",
+        "Exactly one tenth of the traffic the endpoint receives"
       ],
       "correct_index": 2,
-      "explanation_es": "Pruebas A/B y despliegues canary: la respuesta correcta es la opción que describe con precisión la funcionalidad principal y las mejores prácticas asociadas.",
-      "explanation_en": "A/B Testing and Canary Deployments: the correct answer is the option that accurately describes the main functionality and associated best practices.",
-      "source": "AWS Documentation (https://docs.aws.amazon.com)"
+      "explanation_es": "La documentación recomienda que el canario no supere la mitad de la capacidad de la flota nueva (verde), porque es solo una porción de ella. Igualarlo a toda la flota verde anularía el sentido de probar con una parte pequeña. La flota azul es la antigua, así que el tamaño no se mide contra su capacidad. Tampoco se establece un porcentaje exacto del 10 % del tráfico.",
+      "explanation_en": "The documentation recommends keeping the canary at no more than half of the new (green) fleet's capacity, since it is only a slice of that fleet. Making it equal to the whole green fleet would defeat the purpose of testing with a small portion. The blue fleet is the old one, so the size is not measured against its capacity. No exact share of 10% of the traffic is set either.",
+      "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/deployment-guardrails-blue-green-canary.html"
     },
     {
       "id": "q430114_053",
       "skill_id": "sk430114",
       "type": "multiple_choice",
-      "question_es": "¿Cuál es una limitación importante a considerar al utilizar Pruebas A/B y despliegues canary?",
-      "question_en": "What is an important limitation to consider when using A/B Testing and Canary Deployments?",
+      "question_es": "Un equipo actualiza un endpoint de SageMaker AI con un despliegue azul/verde que usa el cambio total de tráfico. ¿Qué ocurre una vez que el tráfico ha pasado a la flota verde?",
+      "question_en": "A team updates a SageMaker AI endpoint with a blue/green deployment that uses all at once traffic shifting. What happens after the traffic has moved to the green fleet?",
       "options_es": [
-        "Solo funciona con el sistema operativo Windows y no es compatible con Linux",
-        "Puede haber costos adicionales según el volumen de uso y la región seleccionada",
-        "Requiere una conexión a internet de al menos 10 Gbps para funcionar correctamente",
-        "No tiene ninguna limitación conocida y admite un número ilimitado de solicitudes por segundo"
+        "La flota azul se mantiene activa indefinidamente como respaldo hasta que alguien la elimina",
+        "Un pequeño canario sigue en la flota azul hasta que una persona aprueba a mano el cambio final",
+        "El tráfico se reparte a partes iguales entre ambas flotas desde entonces",
+        "Las alarmas vigilan la flota verde durante la observación y, si no saltan, se retira la azul"
       ],
       "options_en": [
-        "It only works with the Windows operating system and is not compatible with Linux",
-        "There may be additional costs depending on usage volume and selected region",
-        "It requires an internet connection of at least 10 Gbps to function properly",
-        "It has no known limitations and supports an unlimited number of requests per second"
+        "The blue fleet stays active indefinitely as a backup until someone deletes it",
+        "A small canary stays on the blue fleet until a person manually approves the final switch",
+        "Traffic is split evenly between both fleets from then onward",
+        "Alarms watch the green fleet during baking, and if none trip, the blue fleet is removed"
       ],
-      "correct_index": 1,
-      "explanation_es": "Pruebas A/B y despliegues canary: la respuesta correcta es la opción que describe con precisión la funcionalidad principal y las mejores prácticas asociadas.",
-      "explanation_en": "A/B Testing and Canary Deployments: the correct answer is the option that accurately describes the main functionality and associated best practices.",
-      "source": "AWS Documentation (https://docs.aws.amazon.com)"
+      "correct_index": 3,
+      "explanation_es": "Con el cambio total, todo el tráfico pasa a la flota verde en un solo paso; las alarmas definidas por el equipo la vigilan durante el periodo de observación y, si ninguna salta, el servicio termina la flota azul. La azul no se queda indefinidamente como respaldo, porque el propio servicio la retira. No hay ningún canario esperando una aprobación manual, ya que eso pertenece a otro modo de cambio, y tampoco se reparte el tráfico entre ambas flotas.",
+      "explanation_en": "With all at once shifting, all traffic moves to the green fleet in a single step; the alarms the team defined watch it during the baking period and, if none trip, the service terminates the blue fleet. The blue fleet does not stay forever as a backup, because the service itself removes it. No canary is left waiting for manual approval, since that belongs to a different shifting mode, and traffic is not split between both fleets afterwards.",
+      "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/deployment-guardrails.html"
     },
     {
       "id": "q430114_054",
       "skill_id": "sk430114",
       "type": "multiple_choice",
-      "question_es": "¿Cuál de las siguientes opciones describe mejor la función principal de Pruebas A/B y despliegues canary?",
-      "question_en": "Which of the following best describes the primary function of A/B Testing and Canary Deployments?",
+      "question_es": "Un equipo quiere actualizar un endpoint de SageMaker AI añadiendo capacidad paso a paso, en lotes cuyo tamaño fija él, sin hacer un cambio global de todo el tráfico de una vez. ¿Qué tipo de despliegue encaja?",
+      "question_en": "A team wants to update a SageMaker AI endpoint by adding capacity step by step, in batches whose size it sets, without shifting all traffic in one global move. Which deployment type fits?",
       "options_es": [
-        "Funciona únicamente en entornos locales sin conexión a la nube y sin posibilidad de sincronizar datos remotos",
-        "Proporciona herramientas para el desarrollo y despliegue de modelos de aprendizaje automático de forma automatizada y escalable",
-        "Se enfoca exclusivamente en la visualización de datos y métricas de rendimiento mediante paneles de control interactivos y personalizables por usuario",
-        "Es un servicio de almacenamiento temporal que no persiste los datos entre sesiones"
+        "Un despliegue gradual, que actualiza la capacidad en lotes de tamaño elegido",
+        "Una actualización azul/verde con cambio total, que mueve todo a la vez",
+        "Una prueba en la sombra, que envía una copia de las peticiones a la variante nueva",
+        "Una actualización canario, que siempre completa el cambio en tres pasos exactos"
       ],
       "options_en": [
-        "Works only in local environments without cloud connectivity and cannot synchronize remote data",
-        "Provides tools for the development and deployment of machine learning models in an automated and scalable way",
-        "Focuses exclusively on data visualization and performance metrics through interactive dashboards customizable per individual user",
-        "Is a temporary storage service that does not persist data between sessions"
+        "A rolling deployment, which updates capacity in batches of a chosen size",
+        "A blue/green update with all at once shifting, which moves everything together",
+        "A shadow test, which routes a copy of requests to the new variant",
+        "A canary update, which always completes the switch in exactly three steps"
       ],
-      "correct_index": 1,
-      "explanation_es": "Pruebas A/B y despliegues canary: la respuesta correcta es la opción que describe con precisión la funcionalidad principal y las mejores prácticas asociadas.",
-      "explanation_en": "A/B Testing and Canary Deployments: the correct answer is the option that accurately describes the main functionality and associated best practices.",
-      "source": "AWS Documentation (https://docs.aws.amazon.com)"
+      "correct_index": 0,
+      "explanation_es": "Un despliegue gradual aprovisiona capacidad de forma incremental y deja al equipo elegir el tamaño del lote por número de instancias o porcentaje de capacidad. El cambio total mueve toda la carga junta, la prueba en la sombra solo replica peticiones sin actualizar nada para los usuarios, y el canario se limita a dos pasos de tráfico en lugar de un lote configurable.",
+      "explanation_en": "A rolling deployment provisions capacity incrementally and lets the team choose the batch size by instance count or capacity percentage. All at once shifting moves the whole load together, a shadow test only mirrors requests without updating anything for users, and canary shifting is limited to two traffic steps rather than a configurable batch.",
+      "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/deployment-guardrails.html"
     },
     {
       "id": "q430115_055",
@@ -625,47 +625,47 @@
       "id": "q430115_058",
       "skill_id": "sk430115",
       "type": "multiple_choice",
-      "question_es": "¿Cuál es una limitación importante a considerar al utilizar Containerización e integración con ECR?",
-      "question_en": "What is an important limitation to consider when using Containerization and ECR Integration?",
+      "question_es": "Un equipo entrena un modelo personalizado de PyTorch y todas las bibliotecas que necesita su script ya vienen incluidas en la imagen preconstruida de PyTorch de SageMaker AI. ¿Qué debe hacer?",
+      "question_en": "A team trains a custom PyTorch model, and every library its script needs is already included in the SageMaker AI pre-built PyTorch image. What should it do?",
       "options_es": [
-        "Solo funciona con el sistema operativo Windows y no es compatible con Linux",
-        "Puede haber costos adicionales según el volumen de uso y la región seleccionada",
-        "Requiere una conexión a internet de al menos 10 Gbps para funcionar correctamente",
-        "No tiene ninguna limitación conocida y admite un número ilimitado de solicitudes por segundo"
+        "Extender la imagen preconstruida con capas nuevas, algo obligatorio en todos los casos",
+        "Usar directamente la imagen preconstruida de ese framework, sin modificarla ni ampliarla",
+        "Crear un contenedor desde cero, porque las imágenes preconstruidas no ejecutan modelos propios",
+        "Adaptar la imagen con el Inference Toolkit antes de poder lanzar un entrenamiento"
       ],
       "options_en": [
-        "It only works with the Windows operating system and is not compatible with Linux",
-        "There may be additional costs depending on usage volume and selected region",
-        "It requires an internet connection of at least 10 Gbps to function properly",
-        "It has no known limitations and supports an unlimited number of requests per second"
+        "Extend the pre-built image with new layers first, which is required in every case",
+        "Use the pre-built image for that framework directly, without modifying it first",
+        "Write a container from scratch, since pre-built images cannot run custom models",
+        "Adapt the image with the Inference Toolkit before any training job can start"
       ],
       "correct_index": 1,
-      "explanation_es": "Containerización e integración con ECR: la respuesta correcta es la opción que describe con precisión la funcionalidad principal y las mejores prácticas asociadas.",
-      "explanation_en": "Containerization and ECR Integration: the correct answer is the option that accurately describes the main functionality and associated best practices.",
-      "source": "AWS Documentation (https://docs.aws.amazon.com)"
+      "explanation_es": "Cuando se entrena un modelo propio con un framework que tiene contenedor preconstruido y la imagen ya trae todos los paquetes necesarios, basta con usar esa imagen tal cual. Extenderla solo hace falta si se necesita un paquete adicional, así que no es obligatorio siempre. Crear un contenedor desde cero está pensado para frameworks sin imagen preconstruida, y las imágenes preconstruidas sí admiten modelos personalizados. El Inference Toolkit sirve para adaptar imágenes externas ajenas a SageMaker AI, no para usar una imagen preconstruida.",
+      "explanation_en": "When a custom model is trained with a framework that has a pre-built container and the image already holds every required package, that image is simply used as it comes. Extending it is only needed when an extra package is missing, so it is not required in every case. Building a container from scratch is meant for frameworks without a pre-built image, and pre-built images do support custom models. The Inference Toolkit serves to adapt external images that were not made for SageMaker AI, not to use a pre-built one.",
+      "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/your-algorithms.html"
     },
     {
       "id": "q430115_059",
       "skill_id": "sk430115",
       "type": "multiple_choice",
-      "question_es": "¿Cuál de las siguientes opciones describe mejor la función principal de Containerización e integración con ECR?",
-      "question_en": "Which of the following best describes the primary function of Containerization and ECR Integration?",
+      "question_es": "Un desarrollador usa el SDK de Python de SageMaker y quiere entrenar con una imagen Docker preconstruida de scikit-learn. ¿Qué entrega a la clase de entrenamiento del SDK para indicar esa imagen?",
+      "question_en": "A developer uses the SageMaker Python SDK and wants to train with a pre-built scikit-learn Docker image. What does it give the SDK's training class to indicate that image?",
       "options_es": [
-        "Proporciona herramientas para el desarrollo y despliegue de modelos de aprendizaje automático de forma automatizada y escalable",
-        "Es un servicio de almacenamiento temporal que no persiste los datos entre sesiones",
-        "Se enfoca exclusivamente en la visualización de datos y métricas de rendimiento mediante paneles de control interactivos y personalizables por usuario",
-        "Funciona únicamente en entornos locales sin conexión a la nube y sin posibilidad de sincronizar datos remotos"
+        "El texto de un Dockerfile, que el SDK compila como imagen al iniciar el trabajo",
+        "El nombre del repositorio de la biblioteca en GitHub, de donde el SDK descarga el código",
+        "El URI completo del contenedor que identifica la imagen que debe ejecutar el trabajo",
+        "El ARN del rol de ejecución, a partir del cual el SDK deduce la imagen del framework"
       ],
       "options_en": [
-        "Provides tools for the development and deployment of machine learning models in an automated and scalable way",
-        "Is a temporary storage service that does not persist data between sessions",
-        "Focuses exclusively on data visualization and performance metrics through interactive dashboards customizable per individual user",
-        "Works only in local environments without cloud connectivity and cannot synchronize remote data"
+        "The text of a Dockerfile, which the SDK builds into an image at job start",
+        "The name of the library's GitHub repository, from which the SDK downloads the code",
+        "The full container URI that identifies the image the training job should run",
+        "The execution role ARN, from which the SDK derives the matching framework image"
       ],
-      "correct_index": 0,
-      "explanation_es": "Containerización e integración con ECR: la respuesta correcta es la opción que describe con precisión la funcionalidad principal y las mejores prácticas asociadas.",
-      "explanation_en": "Containerization and ECR Integration: the correct answer is the option that accurately describes the main functionality and associated best practices.",
-      "source": "AWS Documentation (https://docs.aws.amazon.com)"
+      "correct_index": 2,
+      "explanation_es": "Con el SDK de Python de SageMaker, las imágenes preconstruidas se usan pasando a la clase de entrenamiento el URI completo del contenedor, que identifica la imagen exacta. Un Dockerfile describe cómo construir una imagen propia, no cómo elegir una ya publicada. Un repositorio de GitHub no es una imagen de contenedor, y el SDK no descarga código de allí para esto. El rol de ejecución concede permisos, pero no determina qué imagen se ejecuta.",
+      "explanation_en": "With the SageMaker Python SDK, pre-built images are used by passing the full container URI to the training class, which identifies the exact image. A Dockerfile describes how to build an image of your own, not how to pick one already published. A GitHub repository is not a container image, and the SDK does not download code from there for this purpose. The execution role grants permissions, but it does not decide which image runs.",
+      "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/your-algorithms.html"
     },
     {
       "id": "q430115_060",

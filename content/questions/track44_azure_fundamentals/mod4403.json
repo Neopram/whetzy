@@ -556,24 +556,24 @@
       "id": "q440304_024",
       "skill_id": "sk440304",
       "type": "multiple_choice",
-      "question_es": "¿Qué aspecto de Monitoreo: Azure Monitor y Service Health es fundamental para garantizar la seguridad y el cumplimiento?",
-      "question_en": "What aspect of Monitoring: Azure Monitor and Service Health is fundamental for ensuring security and compliance?",
+      "question_es": "Una empresa tiene una aplicación personalizada y quiere enviar sus datos a un área de trabajo de Log Analytics mediante una llamada a una API REST. ¿Qué componente de Azure Monitor debe usar?",
+      "question_en": "A company has a custom application and wants to send its data to a Log Analytics workspace by using a REST API call. Which Azure Monitor component should it use?",
       "options_es": [
-        "El uso exclusivo de contraseñas simples para facilitar el acceso de los usuarios",
-        "La configuración manual de cada componente sin utilizar plantillas ni automatización",
-        "La eliminación de todos los registros de actividad para mejorar el rendimiento del sistema",
-        "La capacidad de auditar, monitorear y controlar el acceso a los recursos de forma granular"
+        "Workbooks de Azure Monitor, que envían al área de trabajo los datos de la aplicación",
+        "Azure Managed Grafana, que ingiere en el área de trabajo los datos de aplicaciones personalizadas",
+        "Azure Monitor managed service for Prometheus, que guarda en Log Analytics los registros de cualquier aplicación personalizada",
+        "La API de ingesta de registros, que envía datos al área de trabajo con una llamada REST o bibliotecas cliente"
       ],
       "options_en": [
-        "The exclusive use of simple passwords to facilitate user access",
-        "The manual configuration of each component without using templates or automation",
-        "The elimination of all activity logs to improve system performance",
-        "The ability to audit, monitor, and control access to resources in a granular way"
+        "Azure Monitor Workbooks, which send the application's data to the workspace",
+        "Azure Managed Grafana, which ingests data from custom applications into the workspace",
+        "Azure Monitor managed service for Prometheus, which stores logs from any custom application in Log Analytics",
+        "The Logs ingestion API, which sends data to the workspace through a REST API call or client libraries"
       ],
       "correct_index": 3,
-      "explanation_es": "Para la seguridad y el cumplimiento, lo fundamental de Azure Monitor y Service Health es la capacidad de auditar, monitorizar y controlar el acceso a los recursos de forma granular mediante registros y métricas detalladas. Usar contraseñas simples, configurar todo manualmente sin automatización o eliminar los registros de actividad son prácticas que debilitan la seguridad, no la refuerzan.",
-      "explanation_en": "For security and compliance, what is fundamental about Azure Monitor and Service Health is the ability to audit, monitor, and control access to resources granularly through detailed logs and metrics. Using simple passwords, configuring everything manually without automation, or deleting activity logs are practices that weaken security rather than strengthen it.",
-      "source": "Microsoft Learn (https://learn.microsoft.com)"
+      "explanation_es": "La API de ingesta de registros permite enviar datos a un área de trabajo de Log Analytics mediante una llamada REST o bibliotecas cliente, por lo que sirve para aplicaciones personalizadas u otras soluciones. Los workbooks son un lienzo para analizar datos y crear informes visuales: acceden a datos de la plataforma de datos de Azure Monitor, no los envían al área de trabajo. Azure Managed Grafana es una plataforma de visualización de datos, no un mecanismo de ingesta. El servicio administrado de Prometheus ingiere métricas de Prometheus y las almacena en un área de trabajo de Azure Monitor, no registros de cualquier aplicación en Log Analytics.",
+      "explanation_en": "The Logs ingestion API lets you send data to a Log Analytics workspace through a REST API call or client libraries, which makes it suitable for custom applications and other solutions. Workbooks are a canvas for data analysis and rich visual reports: they read data from the Azure Monitor data platform rather than sending it to the workspace. Azure Managed Grafana is a data visualization platform, not an ingestion mechanism. The managed service for Prometheus ingests Prometheus metrics and stores them in an Azure Monitor workspace, not logs from any application in Log Analytics.",
+      "source": "Microsoft Learn — Azure Monitor enterprise monitoring architecture (https://learn.microsoft.com/en-us/azure/azure-monitor/fundamentals/enterprise-monitoring-architecture#components)"
     },
     {
       "id": "q440304_025",
@@ -602,24 +602,24 @@
       "id": "q440305_026",
       "skill_id": "sk440305",
       "type": "multiple_choice",
-      "question_es": "¿Cuál es una limitación importante a considerar al utilizar Herramientas de gestión de Azure?",
-      "question_en": "What is an important limitation to consider when using Azure Management Tools?",
+      "question_es": "Un ingeniero quiere ejecutar consultas de Azure Resource Graph desde scripts y automatizaciones, sin usar el portal. ¿Qué afirmación sobre Resource Graph es correcta?",
+      "question_en": "An engineer wants to run Azure Resource Graph queries from scripts and automation instead of using the portal. Which statement about Resource Graph is correct?",
       "options_es": [
-        "Solo funciona con el sistema operativo Windows y no es compatible con Linux",
-        "Puede haber costos adicionales según el volumen de uso y la región seleccionada",
-        "No tiene ninguna limitación conocida y funciona perfectamente en todos los escenarios",
-        "Requiere una conexión a internet de al menos 10 Gbps para funcionar correctamente"
+        "Admite Azure CLI, Azure PowerShell y la API REST, con la misma estructura de consulta en todas",
+        "Solo puede ejecutarse en Azure Portal, porque no admite línea de comandos ni API REST",
+        "Solo admite la API REST, por lo que Azure CLI y Azure PowerShell no pueden lanzar consultas",
+        "Admite Azure CLI y PowerShell, pero cada uno exige reescribir la consulta en un lenguaje distinto"
       ],
       "options_en": [
-        "It only works with the Windows operating system and is not compatible with Linux",
-        "There may be additional costs depending on usage volume and selected region",
-        "It has no known limitations and works perfectly in all scenarios",
-        "It requires an internet connection of at least 10 Gbps to function properly"
+        "It supports Azure CLI, Azure PowerShell and the REST API, with the query structured the same in each",
+        "It runs only in the Azure portal, because it has no command-line or REST API support",
+        "It supports only the REST API, so Azure CLI and Azure PowerShell cannot run queries",
+        "It supports Azure CLI and PowerShell, but each one requires rewriting the query in a different language"
       ],
-      "correct_index": 1,
-      "explanation_es": "Una limitación real de las herramientas de gestión de Azure es que pueden generar costes adicionales según el volumen de uso y la región seleccionada, algo que hay que planificar en el presupuesto. Afirmar que no tienen ninguna limitación, que solo funcionan en Windows o que exigen 10 Gbps de conexión son afirmaciones falsas sobre estas herramientas.",
-      "explanation_en": "A real limitation of Azure management tools is that they can generate additional costs depending on usage volume and the selected region, which must be planned for in the budget. Claiming they have no limitations at all, that they only work on Windows, or that they require a 10 Gbps connection are false statements about these tools.",
-      "source": "Microsoft Learn (https://learn.microsoft.com)"
+      "correct_index": 0,
+      "explanation_es": "Resource Graph admite Azure CLI, Azure PowerShell y la API REST, además del Explorador del portal, y la consulta se estructura igual en cada lenguaje, así que sirve para scripts y automatización. Limitarlo al portal es falso, porque sí tiene soporte de línea de comandos y de API REST. Decir que solo admite la API REST es falso, porque Azure CLI y Azure PowerShell también están admitidos. Exigir reescribir la consulta para cada herramienta es falso, porque la estructura de la consulta es la misma en todas.",
+      "explanation_en": "Resource Graph supports Azure CLI, Azure PowerShell and the REST API in addition to the portal Explorer, and the query is structured the same in each language, so it suits scripts and automation. Limiting it to the portal is false, because it does have command-line and REST API support. Saying it supports only the REST API is false, because Azure CLI and Azure PowerShell are supported too. Requiring the query to be rewritten for each tool is false, because the query structure is the same in all of them.",
+      "source": "Microsoft Learn — What is Azure Resource Graph? (https://learn.microsoft.com/en-us/azure/governance/resource-graph/overview#running-your-first-query)"
     },
     {
       "id": "q440305_027",
