@@ -73,24 +73,24 @@
       "id": "q430111_034",
       "skill_id": "sk430111",
       "type": "multiple_choice",
-      "question_es": "Una empresa mantiene un uso constante de varios servicios de SageMaker AI y prevé cambiar sus cargas de inferencia a otra familia de instancias y otra región. ¿Cómo puede reducir costes sin perder flexibilidad?",
-      "question_en": "A company keeps steady usage across several SageMaker AI services and expects to move its inference workloads to another instance family and Region. How can it cut costs without losing flexibility?",
+      "question_es": "Un equipo empaqueta su modelo y sus dependencias en una imagen de contenedor propia de 14 GB y quiere alojarla en un endpoint sin servidor de SageMaker AI. ¿Qué debe tener en cuenta?",
+      "question_en": "A team packages its model and dependencies into a 14 GB custom container image and wants to host it on a SageMaker AI serverless endpoint. What should it keep in mind?",
       "options_es": [
-        "Comprar un Savings Plan ligado a una familia de instancias y una región, que se pierde al cambiar",
-        "Contratar un Savings Plan que solo cubre instancias de notebook y deja fuera el entrenamiento y la inferencia",
-        "Comprometer un uso constante por hora en un Savings Plan, que sigue cambios de familia, tamaño y región",
-        "Comprometer un número fijo de peticiones al mes, aplicable únicamente a endpoints sin servidor"
+        "El límite es de 50 GB, así que la imagen de 14 GB cabe sin cambios",
+        "El tamaño de la imagen no se restringe en estos endpoints, pues solo cuentan los datos del modelo",
+        "La imagen no puede pasar de 10 GB, de modo que esta supera el límite y debe reducirse",
+        "Estos endpoints rechazan cualquier imagen propia y solo admiten los contenedores que ofrece SageMaker AI"
       ],
       "options_en": [
-        "Buying a Savings Plan tied to one instance family and Region, lost when either changes",
-        "Buying a Savings Plan that covers only notebook instances and leaves out both training and inference jobs",
-        "Committing to steady hourly usage in a Savings Plan, which follows family, size and Region changes",
-        "Committing to a fixed number of requests per month, applicable only to serverless endpoints"
+        "The cap is 50 GB, so the 14 GB image fits as it is",
+        "Image size is unrestricted on serverless endpoints, as only the model data counts toward limits",
+        "The image is capped at 10 GB, so this one exceeds the limit and has to be slimmed down",
+        "Serverless endpoints reject custom images altogether and accept only SageMaker-provided containers"
       ],
       "correct_index": 2,
-      "explanation_es": "Un Savings Plan de SageMaker AI es un compromiso de uso constante medido por hora, a 1 o 3 años, y su descuento se aplica de forma automática al uso elegible sin importar la familia, el tamaño ni la región, de modo que mover la inferencia no lo pierde. Por eso no sirve un plan atado a una familia y una región, que perdería el descuento al cambiar; tampoco se limita a notebooks (cubre también entrenamiento e inferencia en tiempo real), ni se mide en número de peticiones sino en uso por hora.",
-      "explanation_en": "A SageMaker AI Savings Plan is a commitment to steady usage measured per hour, for one or three years, and its discount applies automatically to eligible usage whatever the family, size or Region, so moving inference does not lose it. That rules out a plan tied to one family and Region, which would lose the discount on a change; it is also not limited to notebooks (it also covers training and real-time inference), and it is measured in hourly usage, not request counts.",
-      "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/inference-cost-optimization.html"
+      "explanation_es": "Para los endpoints sin servidor, la imagen del contenedor tiene un tamaño máximo de 10 GB, de modo que una imagen de 14 GB queda fuera y habría que adelgazarla antes de desplegarla. Un tope de 50 GB no figura en la documentación. Tampoco es cierto que el tamaño no importe: el límite se aplica a la imagen, no solo a los datos del modelo. Y se puede traer un contenedor propio (adaptado para SageMaker AI), así que no se rechazan las imágenes personalizadas.",
+      "explanation_en": "For serverless endpoints, the container image has a maximum size of 10 GB, so a 14 GB image is out of range and would need to be slimmed down before deployment. A 50 GB ceiling appears nowhere in the documentation. Size is also not irrelevant: the limit applies to the image itself, not just to the model data. And bringing your own container (adapted for SageMaker AI) is allowed, so custom images are not turned away.",
+      "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/serverless-endpoints.html"
     },
     {
       "id": "q430111_035",
