@@ -1,0 +1,113 @@
+{
+ "reviewer": "auditor",
+ "lote": 3,
+ "bids": [
+  "d0327",
+  "d0230",
+  "d0177",
+  "d0682",
+  "d0660",
+  "d0153",
+  "d0309",
+  "d0047",
+  "d0641",
+  "d0527",
+  "d0731",
+  "d0245",
+  "d0240",
+  "d0708",
+  "d0544"
+ ],
+ "verdicts": [
+  {
+   "bid": "d0327",
+   "defecto": false,
+   "severidad": "ninguna",
+   "motivo": "Correcta respaldada; distractores claramente falsos."
+  },
+  {
+   "bid": "d0230",
+   "defecto": true,
+   "severidad": "major",
+   "motivo": "Opciones de una o dos palabras genéricas (Storage, Database, VMs) sin contenido propio; plantilla de definición trivial."
+  },
+  {
+   "bid": "d0177",
+   "defecto": true,
+   "severidad": "major",
+   "motivo": "Plantilla: misma pregunta y mismos distractores absurdos que q440203_010, q450103_008, etc.; solo cambia el servicio."
+  },
+  {
+   "bid": "d0682",
+   "defecto": false,
+   "severidad": "ninguna",
+   "motivo": "Lista de permitidos es la respuesta correcta y está respaldada."
+  },
+  {
+   "bid": "d0660",
+   "defecto": false,
+   "severidad": "ninguna",
+   "motivo": "Intención de respaldo correcta; distractores válidos."
+  },
+  {
+   "bid": "d0153",
+   "defecto": true,
+   "severidad": "blocker",
+   "motivo": "Plantilla: la opción correcta (desarrollo y despliegue de modelos) no describe la detección de data drift y la explicación es vacía; gemela de q430118_073 y otras."
+  },
+  {
+   "bid": "d0309",
+   "defecto": false,
+   "severidad": "ninguna",
+   "motivo": "Model Monitor admite transformación por lotes; respuesta respaldada."
+  },
+  {
+   "bid": "d0047",
+   "defecto": true,
+   "severidad": "major",
+   "motivo": "Plantilla genérica con explicación vacía; la correcta es una frase comodín idéntica a otras vecinas."
+  },
+  {
+   "bid": "d0641",
+   "defecto": false,
+   "severidad": "ninguna",
+   "motivo": "Model Monitor no admite endpoints multimodelo según la documentación; correcta respaldada."
+  },
+  {
+   "bid": "d0527",
+   "defecto": true,
+   "severidad": "major",
+   "motivo": "Ítem sin enunciado, sin correct_index y sin explicación: no verificable; la opción 'esas funciones' depende de un contexto ausente."
+  },
+  {
+   "bid": "d0731",
+   "defecto": false,
+   "severidad": "ninguna",
+   "motivo": "Correcta respaldada por la fuente; distractores falsos."
+  },
+  {
+   "bid": "d0245",
+   "defecto": false,
+   "severidad": "ninguna",
+   "motivo": "Variable de grupo exclusiva de CDD; correcta respaldada."
+  },
+  {
+   "bid": "d0240",
+   "defecto": false,
+   "severidad": "ninguna",
+   "motivo": "Escalado automático es la respuesta; distractores falsos."
+  },
+  {
+   "bid": "d0708",
+   "defecto": true,
+   "severidad": "major",
+   "motivo": "Gemela: varias vecinas repiten 'First incident phase' con las mismas opciones; además el enunciado es ambiguo (la preparación es la primera fase en NIST)."
+  },
+  {
+   "bid": "d0544",
+   "defecto": true,
+   "severidad": "major",
+   "motivo": "Ítem sin enunciado, sin correct_index y sin explicación: no verificable."
+  }
+ ]
+}

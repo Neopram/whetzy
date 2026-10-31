@@ -1,0 +1,22 @@
+{
+  "reviewer": "revisor-2",
+  "lote": 1,
+  "bids": ["d0628","d0236","d0716","d0241","d0079","d0214","d0154","d0000","d0041","d0596","d0742","d0204","d0180","d0247","d0013"],
+  "verdicts": [
+    {"bid": "d0628", "defecto": false, "severidad": "ninguna", "motivo": "Correcta respaldada: tras detectar drift se reúnen datos de calidad y se reentrena. Distractores claramente incorrectos. Sin gemela exacta en las vecinas."},
+    {"bid": "d0236", "defecto": false, "severidad": "ninguna", "motivo": "Correcta respaldada: un Savings Plan de SageMaker AI se aplica a inferencia sin depender de familia, tamaño ni Región. Distractores incorrectos y no defendibles."},
+    {"bid": "d0716", "defecto": false, "severidad": "ninguna", "motivo": "Correcta respaldada: en el modelo de responsabilidad compartida de fiabilidad el cliente diseña la carga. Distractores incorrectos. Sin gemela exacta."},
+    {"bid": "d0241", "defecto": true, "severidad": "major", "motivo": "Gemela: q430112_043 (auto scaling para que el número de instancias siga a la carga) comprueba el mismo hecho que esta pregunta."},
+    {"bid": "d0079", "defecto": true, "severidad": "major", "motivo": "Plantilla: la correcta es la frase genérica 'allows optimizing resources and improving efficiency through automation', sin contenido propio. Misma plantilla que d0000 y d0013 y repetida en decenas de ítems del banco; las demás opciones son absurdas y la correcta es la única no absurda."},
+    {"bid": "d0214", "defecto": true, "severidad": "major", "motivo": "Idioma: las opciones ES son telegráficas y agramaticales ('Corrección colores como resultado', 'Compresión imágenes'); 'Almacenamiento' y 'Storage' son opciones de una sola palabra sin contenido propio. La correcta es la única opción de detección, delatada por reflejar el término de la pregunta."},
+    {"bid": "d0154", "defecto": true, "severidad": "major", "motivo": "Plantilla y gemela: la misma pregunta con las mismas cuatro opciones (costes según volumen de uso y región) aparece en unos nueve ítems de la familia 'important limitation when using X'. La explicación es genérica ('la opción que describe con precisión la funcionalidad') y no justifica la respuesta."},
+    {"bid": "d0000", "defecto": true, "severidad": "major", "motivo": "Plantilla: la correcta es la frase genérica 'allows optimizing resources and improving efficiency through automation' y la explicación es genérica, sin justificar la respuesta. Misma plantilla que d0079 y d0013."},
+    {"bid": "d0041", "defecto": true, "severidad": "major", "motivo": "Plantilla y gemela: 'scalability, performance, and long-term cost requirements' es la correcta en una familia de ítems 'A solutions architect evaluates X' con los mismos distractores absurdos. La explicación es genérica y no justifica la respuesta."},
+    {"bid": "d0596", "defecto": true, "severidad": "minor", "motivo": "La explicación añade 'sin vigilar a mano ni construir herramientas adicionales', afirmación que la pregunta no menciona. La respuesta correcta sí está respaldada por la documentación citada."},
+    {"bid": "d0742", "defecto": true, "severidad": "major", "motivo": "Correcta delatada por longitud: la opción correcta tiene unos 180 caracteres frente a unos 25 de las otras tres. Además es gemela de q080204019 (PrivateLink: conectividad privada sin internet gateway ni NAT). En ES 'exposicion' va sin tilde."},
+    {"bid": "d0204", "defecto": true, "severidad": "major", "motivo": "Plantilla: los distractores 'A network service, per the specification' y 'Servicio red según la especificación' son genéricos y el ES es ininteligible. El mismo patrón aparece en decenas de vecinas."},
+    {"bid": "d0180", "defecto": true, "severidad": "major", "motivo": "Gemela: la misma pregunta con la misma correcta (costes según volumen de uso y región) que d0154, en la familia 'important limitation when using X'. Los distractores son absurdos, por lo que la pregunta no mide conocimiento real."},
+    {"bid": "d0247", "defecto": false, "severidad": "ninguna", "motivo": "Correcta respaldada: una VM no se traslada entre redes virtuales y hay que eliminarla y recrearla conservando los discos. Distractores incorrectos y no defendibles."},
+    {"bid": "d0013", "defecto": true, "severidad": "major", "motivo": "Plantilla: la correcta es la frase genérica 'allows optimizing resources and improving efficiency through automation', sin contenido propio. La explicación es genérica y no justifica la respuesta. Mismo patrón que d0079 y d0000."}
+  ]
+}

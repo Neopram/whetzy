@@ -1,0 +1,17 @@
+{"reviewer": "auditor", "lote": 9, "bids": ["d0217","d0244","d0071","d0649","d0702","d0738","d0656","d0082","d0142","d0681","d0028","d0557","d0252","d0637","d0046"], "verdicts": [
+{"bid":"d0217","defecto":true,"severidad":"major","motivo":"Opciones de una o dos palabras ('VM'), plantilla de definicion generica; la correcta es la unica con forma distinta y las vecinas repiten los mismos distractores."},
+{"bid":"d0244","defecto":false,"severidad":"ninguna","motivo":"Correcta (SMOTE) respaldada; distractores claramente erroneos; sin gemela."},
+{"bid":"d0071","defecto":true,"severidad":"major","motivo":"Plantilla: mismas 4 opciones genericas que decenas de vecinas, la correcta es intercambiable entre servicios y no es especifica de Monitor/Service Health; gemela de las vecinas."},
+{"bid":"d0649","defecto":false,"severidad":"ninguna","motivo":"Lakehouse es la respuesta; Catalog y los demas son distractores razonables pero no resuelven acceso unificado."},
+{"bid":"d0702","defecto":true,"severidad":"major","motivo":"Plantilla: opciones True/False/Error/None identicas a las vecinas, opciones de una palabra; el ejercicio no tiene contenido propio en distractores."},
+{"bid":"d0738","defecto":false,"severidad":"ninguna","motivo":"Respuesta coherente con la explicacion; distractores falsos. La explicacion anade el 409 pero es consistente."},
+{"bid":"d0656","defecto":false,"severidad":"ninguna","motivo":"Targeted sentiment es la correcta; distractores no miden opinion por entidad."},
+{"bid":"d0082","defecto":true,"severidad":"major","motivo":"Plantilla: pregunta y cuatro opciones identicas a gemelas para otros servicios; distractores absurdos y la correcta se delata sola."},
+{"bid":"d0142","defecto":true,"severidad":"major","motivo":"Plantilla con distractores absurdos intercambiables entre temas; la explicacion es relleno que no justifica nada y no hay relacion con Model Inference Optimization."},
+{"bid":"d0681","defecto":false,"severidad":"ninguna","motivo":"FIPS endpoint es la respuesta documentada; MFA y CloudTrail no cubren el requisito."},
+{"bid":"d0028","defecto":true,"severidad":"major","motivo":"Plantilla: distractores absurdos (logo, CEO) identicos a las vecinas; explicacion de relleno sin contenido."},
+{"bid":"d0557","defecto":false,"severidad":"ninguna","motivo":"Correcta respaldada por la documentacion; distractores razonables pero erroneos."},
+{"bid":"d0252","defecto":false,"severidad":"ninguna","motivo":"Respuesta correcta; la vecina sobre OLAP trata el mismo hecho desde otro angulo (porque suit decisiones estrategicas) pero no es gemela exacta."},
+{"bid":"d0637","defecto":false,"severidad":"ninguna","motivo":"Promediar embeddings es lo que indica la terminologia de Bedrock; distractores claramente erroneos."},
+{"bid":"d0046","defecto":true,"severidad":"major","motivo":"Plantilla con distractores absurdos intercambiables; un distractor alargado con coletilla; explicacion de relleno."}
+]}
