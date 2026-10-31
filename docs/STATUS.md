@@ -3684,3 +3684,86 @@ Rama `claude/youthful-allen-i8k7zb-auditoria-tracks`, desde `origin/master` (no 
 - **Se deja como está, por histórico y con fecha:** los 64 y 88 de `docs/ui-snapshots/34-cierre`, `52.3.0` y
   `tipografia`, de ADR-71 y ADR-72 (firmadas) y de `STATUS.md`; y la cabecera de `frontend/e2e/visual.spec.ts`, que el
   #381 modifica y que ya cuenta la cadena 88 → 120 → 136 → 160 como historia.
+
+## 2026-10-31 — 53.7 y 53.8 cerradas; 53.13 a): tokens del sistema v2 (ADR-87)
+
+- **53.7 y 53.8 DONE.** El dueño fusionó el #381 (`48f4d9e`). `check-deployed` 9/9 PASS. Sus filas completas van a
+  §W.
+- **53.13 a), los tokens.** Cambian a la vez todas las pantallas:
+  - **Paleta v2 en oscuro (ADR-87 #3):** superficie `#101A2E`, superficie elevada `#14213B`, primario `#00D5FF`,
+    neón `#287BFF`, violeta `#8B5CFF`, magenta `#EC4CFF`, texto `#F5F7FF` y `#A4B4D0`, borde `#203454`, éxito
+    `#22C55E`, error `#EF4444` y aviso `#F59E0B`. `tokens.contraste` pasa entero sin tocar los tokens `*-text`. El
+    tema claro no cambia de colores.
+  - **Inter única (#4):** `--le-font-display` pasa a `--le-font`, salen los `@font-face` de Bricolage y la
+    dependencia `@fontsource-variable/bricolage-grotesque` (una fuente web menos). JetBrains Mono se queda para el
+    código y las cifras.
+  - **Escala por papel:** `--le-fs-h1` a `--le-fs-legal`, con valores de móvil y de escritorio desde 768 px. Los
+    títulos usan un interlineado `tight`. Las pantallas que aún usan la escala antigua se pasan a la nueva en la 53.16.
+  - **Espaciado (#5):** `--le-space-4xl` (64) y `--le-space-5xl` (96). El margen lateral sube de 16 a 20 px.
+  - **Radios (#6):** tarjeta 16 (antes 20), modal 20 y contenedor 24. Los botones pasan a 12 px y peso 600; el
+    principal sigue en píldora.
+  - **Halo solo en el foco (#7):** `--le-neon-glow` pasa a ser la sombra de tarjeta, sin color, en los dos temas.
+    `--le-neon-glow-strong` sigue con el halo de marca. Con eso, el halo desaparece de todas las tarjetas normales de
+    golpe.
+  - **Movimiento (#8):** `--le-ease` es `cubic-bezier(0.2, 0.8, 0.2, 1)`, con duraciones de 100 (pulsar), 150
+    (pasar el ratón), 200 (pestaña), 250 (modal), 300 (página), 350 (tarjeta) y 6 s (flotar). Las transiciones de
+    siempre usan esas duraciones.
+- **Tests:**
+  - `tokens.v2` nuevo (18 tests);
+  - `tokens.neon` cambia «el halo va por color-mix» por «la tarjeta normal no lleva halo de color; el foco, sí»
+    (declarado);
+  - 8 mutaciones, todas en rojo.
+- **Visual:** antes de regenerar salía en rojo (comprobado con `hoy-nuevo`). Se regeneran las 200 capturas, con axe en
+  todas.
+
+## 2026-10-31 — 53.15 piloto: landing v2 y brillo A; 53.14: bibliotecas v2 extraídas
+
+- **El dueño decidió dos cosas en el chat:**
+  - «A, idéntico a los PNG»: el halo vuelve a todas las tarjetas.
+  - Empezar el piloto por la landing.
+- **Halo, opción A (ADR-87 #7, enmendado):**
+  - `--le-neon-glow` lleva otra vez la línea y el halo azul, en los dos temas.
+  - La línea neón sube del 55 al 72 %.
+  - `tokens.neon` cambia a «toda tarjeta lleva halo azul (decisión A)». Declarado.
+- **Bibliotecas v2 completas** (`scripts/iconos/extraer_v2.sh`, con la opción nueva `--alfa` de `hoja_a_webp.py`):
+  - los 18 objetos 3D de la hoja 32, en `arte/piezas/` (`DecorPiece`);
+  - los 33 iconos de la hoja 31 (16 «Básicos» y 17 «Avanzados»), en `iconos/v2/` (`IconV2`);
+  - los 51 se revisaron a ojo en hojas de contacto;
+  - `iconosPropios` comprueba que los nombres del tipo y los ficheros en disco coinciden;
+  - la guía de estilo y los avatares de la hoja 31 no se recortan: la guía va en tokens y los avatares son caras.
+- **Landing con la organización de `30-landing-v2.png`:**
+  - **Cabecera:** Inicio, Certificaciones, Planes y Preguntas frecuentes, «Entrar» en píldora y «Empieza gratis»
+    (antes no estaba en la barra; `landing.evidencia` cambia y se declara).
+  - **Hero:** una sola acción con flecha; la demo real de CLF-C02 dentro de un móvil con la nube del rayo y los
+    cubos de cristal; tres puntos con icono; las cifras en Inter.
+  - **«Prepara el examen que necesitas»:** las 7 áreas de la maqueta, rellenas con las 24 rutas reales y los
+    códigos de las 10 certificaciones vigentes (`lib/landingAreas.ts`, vigilado por `landingAreas.test.ts`). Rejilla
+    de 4 columnas con el arte en la octava celda.
+  - **Motor de aprendizaje:** el objeto nube, cubos y escudo, y 4 pasos con icono v2.
+  - **Planes:** el icono de cada plan, Pro destacado y los precios de `plans.ts`.
+  - **«Lo que puedes comprobar»:** ocupa el hueco de los testimonios, que no se inventan.
+  - **FAQ a dos columnas** con la tarjeta de cierre, y el pie.
+  - **Salen** la franja beta, «Lo que Whetzy hace distinto», el bloque de bandas de ejemplo (el mapa del examen
+    sigue en la demo al responder), `CertStrip.tsx` y `ReadinessExample.tsx`.
+- **No es idéntico, a propósito (ADR-87 #11):**
+  - el logo ⚡ y el chip «Beta»;
+  - 12.153 estudiantes, «65 exámenes» y «75 % mejora»;
+  - 9,99 $ (Pro cuesta 14,99 $);
+  - los testimonios y las estrellas;
+  - las redes del pie (no hay cuentas);
+  - el reloj y el «Pregunta 12 de 65» del móvil (la demo es una sola pregunta real, sin tiempo).
+- **El móvil del hero, con la forma de la maqueta** (lo pidió el dueño):
+  - arriba, «‹ CLF-C02 · Dominio 1» y «⏱ 90 min», la duración real del examen (sin cuenta atrás inventada);
+  - opciones con radio y «A. …»;
+  - «Marcar para revisar» funciona, con la clave `mockExam.flag` del simulacro;
+  - «Anterior» va desactivado, porque es la única pregunta;
+  - «Comprobar» (el `Button` común): se elige y luego se comprueba, como en el examen;
+  - `landing.evidencia` y `e2e/landing-movil` cambian al nuevo paso. Declarado.
+- **Lo que sigue distinto:**
+  - los planes tienen sus ventajas reales, más largas que las de la maqueta;
+  - el newsletter se queda en el pie.
+- **Tests:**
+  - `landingAreas` nuevo;
+  - la guarda de `IconV2` nueva;
+  - cambian (declarado) `landing.evidencia`, `landing.structure`, `neon.entrada`, `iconosPropios` y `tokens.neon`;
+  - 7 mutaciones, todas en rojo.

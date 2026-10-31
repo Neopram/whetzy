@@ -18,6 +18,46 @@ Versioning: [Semantic Versioning](https://semver.org/)
   screen, how it is checked and what is missing), and the decision to show the Tracks path as a list is written
   down for the owner to sign.
 
+## [Unreleased] — 2026-10-31 (portada nueva y brillo neón en todas las tarjetas)
+
+**ES**
+
+- La portada se rehace con el diseño nuevo:
+  - una pregunta real dentro de un móvil;
+  - siete áreas con sus rutas y los códigos de examen;
+  - el motor de aprendizaje en cuatro pasos;
+  - los planes con su icono;
+  - preguntas frecuentes a dos columnas.
+- Todas las tarjetas vuelven a llevar la línea azul y el halo, como en el diseño aprobado.
+- Nuevos iconos y objetos 3D propios para toda la app.
+
+**EN**
+
+- The home page is rebuilt with the new design:
+  - a real question inside a phone;
+  - seven areas with their tracks and exam codes;
+  - the learning engine in four steps;
+  - plans with their icon;
+  - a two-column FAQ.
+- Every card gets the blue line and glow back, as in the approved design.
+- New icons and 3D objects of our own for the whole app.
+
+## [Unreleased] — 2026-10-31 (sistema de diseño v2: colores, letra y espaciado)
+
+**ES**
+
+- Whetzy usa una sola tipografía, Inter, también en los títulos, y carga una fuente menos.
+- Colores afinados: un cian más vivo, texto más claro y superficies con más contraste entre sí.
+- Solo brilla lo importante: la tarjeta destacada, lo que eliges y lo activo. El resto de tarjetas va más limpio.
+- Más margen en el móvil, tarjetas algo menos redondeadas y botones con un trazo más ligero.
+
+**EN**
+
+- Whetzy uses a single typeface, Inter, headings included, and loads one font fewer.
+- Refined colours: a brighter cyan, lighter text and surfaces with more contrast between them.
+- Only what matters glows: the featured card, your choice and whatever is active. The other cards look cleaner.
+- More margin on mobile, slightly less rounded cards and buttons with a lighter weight.
+
 ## [Unreleased] — 2026-10-31 (certificarse en neón)
 
 **ES**
