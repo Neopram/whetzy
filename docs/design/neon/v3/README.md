@@ -46,7 +46,7 @@ tocan la UI de la serie 53, que lleva dreamy-faraday: se coordinan en #89 antes 
    qué existe, qué contradice una ADR, qué es nuevo. Decide el dueño qué contradicciones ganan.
 2. **Decisión del dueño, por escrito.** Cuatro cosas que condicionan todo lo demás:
    - ¿Barra inferior de 5 o de 7 elementos? ¿Entra «Tienda»?
-   - ¿Existe un diseño de escritorio con barra superior, o se mantiene la columna única?
+   - Diseño de escritorio con barra superior: **el dueño lo confirmó (2026-10-31): `40` es cómo se ve Inicio en ordenador, distinto del móvil.** Queda por decidir si la barra de 7 elementos y «Tienda» valen para escritorio o solo para móvil.
    - ¿Manrope o la fuente actual? La app no usa Manrope hoy [Verified]; cambiarla toca las 160 capturas.
    - ¿Qué color lleva «en desarrollo», el ámbar de la imagen o el azul del texto?
 3. **Inicio: tarjeta «Tu preparación» y «Tu progreso por dominio».** Estados con etiqueta de texto además
@@ -60,3 +60,39 @@ tocan la UI de la serie 53, que lleva dreamy-faraday: se coordinan en #89 antes 
 Criterio común de cierre (el del documento del dueño): mismos tokens en todas las pantallas, tarjetas
 equivalentes con las mismas medidas, botones con las mismas alturas y estados, navegación sin contenido
 tapado, y ninguna promesa de aprobado.
+
+## Distribución de objetos e iconos por pantalla (propuesta)
+
+El dueño entregó las hojas `41` y `42` «para distribuirlas con sabiduría». Regla de reparto: **cada pieza
+aparece donde explica algo, una vez por pantalla**; los objetos 3D son decoración (ADR-87 #2), los
+iconos de línea son interfaz, y nada de esto cubre texto (ADR-88: manda la función). La columna «en el
+repo» sale de los nombres de `frontend/public/arte` e `iconos` en `5c5ce473` [Verified el nombre del
+fichero; no he abierto cada imagen para confirmar que es la de la hoja].
+
+| Pantalla | Pieza | En el repo |
+|---|---|---|
+| Inicio, cabecera «Tu preparación» | Nube con cubos y escudo | `arte/piezas/nube_cubos_escudo` |
+| Inicio, «Tu siguiente paso» | Diana 3D | `iconos/gamificacion/diana` |
+| Inicio, dominios (4 tarjetas) | Cubos de cristal · escudo · ramas y nodos · código y llaves | `cubos_cristal`, `escudo`, `ramas_nodos`, `documentos_llaves` |
+| Inicio, racha | Calendario con llama | `arte/piezas/calendario`, `gamificacion/racha` |
+| Inicio, recompensas | Gema y cubo | `gamificacion/gema`, `arte/piezas/cubo` |
+| Inicio, cierre | Serpiente Whetzy | `serpiente_libro_medalla` |
+| Rutas | Los 35 iconos de track (uno por ruta, ya asignados) | `iconos/tracks/track01…46` |
+| Rutas, habilidad bloqueada / abierta / maestría | Candado, llave y medalla | `candado_medalla`, `iconos/v2/llaves_codigo` |
+| Practicar | Diana, duelo, simulacro, comodín, lupa | `gamificacion/*`, `estados/lupa` |
+| Quiz | Acierto, fallo, reloj, bandera (marcar) | `iconos/estados/*` |
+| Lección | Libro, bombilla, terminal | `gamificacion/libro`, `bombilla`, `arte/piezas/terminal` |
+| Certificaciones | Escudo con medalla, insignia, trofeo, graduación | `escudo_medalla`, `gamificacion/trofeo`, `graduacion` |
+| Perfil y logros | Oro, plata y bronce, corona | `gamificacion/oro|plata|bronce|corona` |
+| Planes y pagos | Créditos, gema | `gamificacion/creditos`, `gema` |
+| Landing de escritorio | Halo, lluvia de cubos, pedestales, portadas | `arte/piezas/halo|lluvia_cubos|pedestal_*`, `arte/portadas/*` |
+| Informes y estadísticas | Gráfico, analítica, informe | `arte/piezas/grafico`, `iconos/v2/analitica`, `gamificacion/informe` |
+| Administración e instructor | Tablero, auditoría | `iconos/v2/tablero`, `auditoria` |
+
+Los 33 iconos de la hoja `41` (Básicos 16 y Avanzados 17) ya existen en `iconos/v2` por nombre. Lo que
+**puede** faltar son las familias de interfaz de la hoja `42`: navegación, estados, certificaciones,
+quiz, contenido, plan y pagos, social y administración. No he comprobado cuáles existen ya como
+componentes (`AppIcon`, `GameIcon`, `StateIcon`): es el primer trabajo de la fase 4.
+
+Sin sitio asignado a propósito: la campana de notificaciones (ADR-86 la quitó de la cabecera) y
+«Tienda» (la venta del marketplace sigue cerrada, ADR-70 #11).
