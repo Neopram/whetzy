@@ -1275,35 +1275,19 @@
   "landing": {
     "metaTitle": "Whetzy — Prepárate para tu certificación",
     "nav": {
-      "features": "Qué hace",
-      "how": "Cómo funciona",
       "pricing": "Planes",
       "login": "Entrar",
-      "dashboard": "Ir a mi panel"
+      "dashboard": "Ir a mi panel",
+      "home": "Inicio",
+      "certs": "Certificaciones",
+      "start": "Empieza gratis"
     },
     "badge": "{{tracks}} rutas · {{questions}} preguntas · ES / EN",
     "heroTitle": "Prepárate para tu certificación. Sabrás cuándo estás listo.",
     "heroBody": "Preguntas adaptativas, errores explicados con su fuente y un mapa del examen que te dice qué áreas te faltan. Python, SQL y JavaScript se ejecutan en tu navegador. En español y en inglés.",
     "heroCta": "Crea tu cuenta y haz la prueba de nivel",
-    "heroSecondary": "Cómo funciona",
-    "featuresTitle": "Lo que Whetzy hace distinto.",
-    "f1": {
-      "title": "Motor adaptativo de verdad",
-      "body": "Cada respuesta actualiza tu probabilidad de dominio por habilidad. La siguiente pregunta apunta a un 75 % de acierto: ni tan fácil que aburra ni tan difícil que frustre. Los repasos llegan cuando la memoria empieza a caer.",
-      "tag": "BKT · FSRS · Elo"
-    },
-    "f2": {
-      "title": "Código que se ejecuta",
-      "body": "Python, SQL y JavaScript corren en tu navegador, sin instalar nada. Rellenas el hueco, ejecutas y ves la salida real.",
-      "tag": "Python · SQL · JS"
-    },
-    "f3": {
-      "title": "Certificaciones con preparación medida",
-      "body": "Simulacros cronometrados con la mezcla de dominios del examen oficial y una preparación por dominio que te dice qué te falta antes de pagar la tasa.",
-      "tag": "AWS · PCEP · ISC2 CC"
-    },
-    "howEyebrow": "Cómo funciona",
-    "howTitle": "De cero a demostrarlo, en tres pasos.",
+    "howEyebrow": "Motor de aprendizaje",
+    "howTitle": "La tecnología que se adapta a ti.",
     "s1": {
       "title": "Diagnóstico",
       "body": "Una prueba de nivel de 20 preguntas ve lo que ya sabes, y los módulos que aciertas bien empiezan con ventaja."
@@ -1316,7 +1300,7 @@
       "title": "Demuestra lo que sabes",
       "body": "Aprueba el examen final de un curso y obtén un certificado con dirección pública que cualquiera puede comprobar."
     },
-    "pricingTitle": "Planes.",
+    "pricingTitle": "Elige el plan que se adapta a ti.",
     "pricingNote": "El pago lo procesa Paddle. Todo lo del plan gratis funciona sin tarjeta.",
     "planFree": {
       "name": "Gratis",
@@ -1375,18 +1359,6 @@
     "privacy": "Privacidad",
     "refund": "Reembolsos",
     "terms": "Términos",
-    "readiness": {
-      "eyebrow": "Preparación por dominio",
-      "title": "No confundimos completar un curso con estar preparado.",
-      "body": "En las rutas de certificación, como AWS Cloud Practitioner (CLF-C02), Whetzy mide tu dominio en cada área oficial del examen, ponderada con el peso que le da la guía del examen, y te dice qué falta.",
-      "p1": "Una banda por área (Fuerte, En desarrollo o Evidencia insuficiente) con las respuestas que la sostienen",
-      "p2": "Sin porcentajes hasta que el modelo esté calibrado con alumnos reales",
-      "p3": "Simulacro con el formato del examen desde la misma pantalla",
-      "p4": "En español y en inglés",
-      "figure": "Ejemplo de preparación por dominio en AWS Cloud Practitioner (CLF-C02)",
-      "example": "Ejemplo ilustrativo: no son datos de ningún alumno.",
-      "guide": "Guía oficial del examen"
-    },
     "stats": {
       "questions": "preguntas",
       "tracks": "rutas",
@@ -1452,7 +1424,11 @@
     "demo": {
       "label": "Pregunta real del catálogo de AWS Cloud Practitioner (CLF-C02)",
       "domain": "Dominio 1 · {{name}}",
-      "hint": "Elige una respuesta.",
+      "domainShort": "Dominio 1",
+      "hint": "Elige una respuesta y compruébala.",
+      "check": "Comprobar",
+      "previous": "Anterior",
+      "durationLabel": "Duración del examen oficial:",
       "correct": "Correcto.",
       "wrong": "No es esa. La correcta es «{{answer}}».",
       "source": "Fuente",
@@ -1460,15 +1436,36 @@
       "notSaved": "Es una muestra: esta respuesta no se guarda."
     },
     "certs": {
-      "eyebrow": "Certificaciones",
+      "eyebrow": "Un solo motor. Todas tus certificaciones",
       "title": "Prepara el examen que necesitas.",
       "body": "Cada ruta sigue los dominios del examen oficial. El formato es el que publica cada proveedor.",
-      "questions_one": "{{count}} pregunta",
-      "questions_other": "{{count}} preguntas",
-      "minutes": "{{n}} min",
-      "guide": "Guía oficial",
-      "marks": "Los nombres de los exámenes y las marcas pertenecen a sus titulares. Whetzy no está afiliada a ellos: prepara para el examen, no lo emite."
-    }
+      "marks": "Los nombres de los exámenes y las marcas pertenecen a sus titulares. Whetzy no está afiliada a ellos: prepara para el examen, no lo emite.",
+      "eyebrowShort": "Certificaciones",
+      "routes_one": "{{count}} ruta de aprendizaje",
+      "routes_other": "{{count}} rutas de aprendizaje"
+    },
+    "areas": {
+      "dev": { "name": "Desarrollo y programación", "desc": "Python, JavaScript, algoritmos, backend y Git." },
+      "cloud": { "name": "Infraestructura en la nube", "desc": "AWS, Azure, Google Cloud, Docker, Kubernetes e infraestructura como código." },
+      "security": { "name": "Ciberseguridad", "desc": "Ciberseguridad desde los fundamentos." },
+      "aiData": { "name": "IA y datos", "desc": "Fundamentos e ingeniería de IA, ingeniería y ciencia de datos." },
+      "management": { "name": "Gestión y metodologías", "desc": "Ingeniería y arquitectura de software, QA y Agile." },
+      "databases": { "name": "Bases de datos", "desc": "SQL y bases de datos NoSQL." },
+      "systems": { "name": "Sistemas y redes", "desc": "Linux, shell, redes y protocolos." }
+    },
+    "heroPoints": {
+      "p1": "Simulacros con el formato oficial",
+      "p2": "Cada error, con su fuente",
+      "p3": "Repasos cuando tocan"
+    },
+    "howBody": "Cada respuesta actualiza lo que sabes de cada habilidad y la siguiente pregunta apunta a un 75 % de acierto: ni tan fácil que aburra ni tan difícil que frustre. Tú decides el ritmo; el motor te dice qué toca.",
+    "s4": {
+      "title": "Mapa del examen por dominio",
+      "body": "Ves, dominio a dominio del examen oficial, qué tienes cubierto y qué te falta."
+    },
+    "pricingEyebrow": "Planes",
+    "proofEyebrow": "Sin opiniones inventadas",
+    "faqHeading": "Resuelve tus dudas."
   },
   "lesson": {
     "tryCode": "Probar este código",
@@ -1664,7 +1661,10 @@
     },
     "s5Title": "05 — Dónde vamos por detrás",
     "behind": {
-      "catalogBreadth": { "label": "Amplitud del catálogo:", "text": "{{tracks}} rutas / {{courses}} cursos. Es nuestra dimensión más débil y no afirmamos un ritmo de entrega que no podemos mostrar." },
+      "catalogBreadth": {
+        "label": "Amplitud del catálogo:",
+        "text": "{{tracks}} rutas / {{courses}} cursos. Es nuestra dimensión más débil y no afirmamos un ritmo de entrega que no podemos mostrar."
+      },
       "videoContent": { "label": "Contenido en vídeo:", "text": "No tenemos ninguno. Usamos ejemplos de código y ejercicios resueltos en su lugar." },
       "community": { "label": "Comunidad:", "text": "Cero usuarios hoy (H.10). Foros, revisión entre pares y clasificaciones necesitan gente." },
       "mobileNative": { "label": "Móvil nativo:", "text": "Solo PWA. Todavía sin ficha en App Store / Play Store (H.2/H.3)." },

@@ -6,12 +6,13 @@ import { CATALOG_QUESTIONS, CATALOG_TRACKS } from '../lib/catalog';
 import { TUTOR_DAILY_LIMIT_PRO } from '../lib/plans';
 import { checkoutHref } from '../lib/paddle';
 import { BrandMark } from '../components/common/BrandMark';
-import { StateIcon } from '../components/common/AppIcon';
+import { GameIcon, IconV2, StateIcon } from '../components/common/AppIcon';
+import { DecorPiece } from '../components/common/NeonArt';
+import { LANDING_AREAS } from '../lib/landingAreas';
+import { LANDING_CERTS } from '../lib/certCatalog';
 import { LangFlag } from '../components/common/LangFlag';
 import { landingJsonLd, serializeJsonLd } from '../lib/structuredData';
 import { HeroQuizDemo } from '../components/landing/HeroQuizDemo';
-import { ReadinessExample } from '../components/landing/ReadinessExample';
-import { CertStrip } from '../components/landing/CertStrip';
 import { NewsletterForm } from '../components/landing/NewsletterForm';
 
 /**
@@ -53,58 +54,72 @@ function resolveLandingLang(current: string): Lang {
   return current.startsWith('en') ? 'en' : 'es';
 }
 
-const featureIcons = [
-  (
-      <svg className={styles.featureSvg} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-        <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
-      </svg>
-  ),
-  (
-      <svg className={styles.featureSvg} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-        <path d="m5 8 6 6" />
-        <path d="m4 14 6-6 2-3" />
-        <path d="M2 5h12" />
-        <path d="M7 2h1" />
-        <path d="m22 22-5-10-5 10" />
-        <path d="M14 18h6" />
-      </svg>
-  ),
-  (
-      <svg className={styles.featureSvg} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M12 8V4H8" />
-        <rect width="16" height="12" x="4" y="8" rx="2" />
-        <path d="M2 14h2" />
-        <path d="M20 14h2" />
-        <path d="M15 13v2" />
-        <path d="M9 13v2" />
-      </svg>
-  ),
-];
+const ENGINE_STEPS = [
+  { key: 's1', icon: 'analitica' },
+  { key: 's2', icon: 'tablero' },
+  { key: 's4', icon: 'auditoria' },
+  { key: 's3', icon: 'crecimiento' },
+] as const;
+const PLAN_ART = { planFree: 'cubo', planPro: 'nube_rayo' } as const;
+const CERT_BY_TRACK = new Map(LANDING_CERTS.map((c) => [c.trackId, c]));
 
-const stepIcons = [
-  (
-      <svg className={styles.stepSvg} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-        <circle cx="12" cy="12" r="10" />
-        <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76" />
-      </svg>
-  ),
-  (
-      <svg className={styles.stepSvg} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-        <path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z" />
-      </svg>
-  ),
-  (
-      <svg className={styles.stepSvg} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6" />
-        <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18" />
-        <path d="M4 22h16" />
-        <path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22" />
-        <path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22" />
-        <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z" />
-      </svg>
-  ),
-];
+/** 53.15 (maqueta v2, «Prepara el examen que necesitas»): las siete áreas de la maqueta,
+ *  cada una con sus rutas reales y los códigos de sus certificaciones vigentes (sin logos
+ *  ni MLA-C01). La octava celda es el arte, como en la maqueta. */
+function CertFields({ lang }: { lang: Lang }) {
+  const { t } = useTranslation();
+  return (
+    <section id="certs" className={styles.fieldsSection} aria-labelledby="certs-title">
+      <div className={styles.sectionHeader}>
+        <p className={styles.eyebrow}>{t('landing.certs.eyebrow')}</p>
+        <h2 id="certs-title" className={styles.sectionHeading}>{t('landing.certs.title')}</h2>
+        <p className={styles.sectionSubheading}>{t('landing.certs.body')}</p>
+      </div>
+      <div className={styles.fieldsGrid}>
+        {LANDING_AREAS.map((a) => {
+          const certs = a.certs.map((id) => CERT_BY_TRACK.get(id)!);
+          return (
+            <article key={a.id} className={styles.fieldCard} data-area={a.id}>
+              <IconV2 name={a.icon} size={48} className={styles.fieldIcon} />
+              <h3 className={styles.cardTitle}>{t(`landing.areas.${a.id}.name`)}</h3>
+              <p className={styles.cardBody}>{t(`landing.areas.${a.id}.desc`)}</p>
+              <p className={styles.fieldFoot}>
+                {t('landing.certs.routes', { count: a.tracks.length })}
+                {certs.map((c) => (
+                  <span key={c.code} className={styles.certCode}>
+                    {' · '}{c.code}
+                    <span className="visually-hidden"> ({lang === 'en' ? c.name_en : c.name_es})</span>
+                  </span>
+                ))}
+              </p>
+            </article>
+          );
+        })}
+        <div className={styles.fieldsArt} aria-hidden="true">
+          <DecorPiece name="cubos_cristal" size={170} className={styles.fieldsArtBack} />
+          <DecorPiece name="grafico" size={150} className={styles.fieldsArtFront} />
+        </div>
+      </div>
+      <p className={styles.certsNote}>{t('landing.certs.marks')}</p>
+    </section>
+  );
+}
 
+function Check() {
+  return (
+    <svg className={styles.perkCheck} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" aria-hidden="true">
+      <polyline points="20 6 9 17 4 12" />
+    </svg>
+  );
+}
+
+function Arrow() {
+  return (
+    <svg className={styles.arrow} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M5 12h14" /><path d="m13 6 6 6-6 6" />
+    </svg>
+  );
+}
 
 export default function LandingScreen() {
   const { t, i18n } = useTranslation();
@@ -144,17 +159,6 @@ export default function LandingScreen() {
   const loginHref = `/login?lang=${lang}`;
   const nf = new Intl.NumberFormat(lang === 'es' ? 'es-ES' : 'en-US');
   const counts = { tracks: CATALOG_TRACKS, questions: nf.format(CATALOG_QUESTIONS) };
-  const features = (['f1', 'f2', 'f3'] as const).map((k, i) => ({
-    icon: featureIcons[i],
-    title: t(`landing.${k}.title`),
-    body: t(`landing.${k}.body`),
-    tag: t(`landing.${k}.tag`),
-  }));
-  const steps = (['s1', 's2', 's3'] as const).map((k, i) => ({
-    icon: stepIcons[i],
-    title: t(`landing.${k}.title`),
-    body: t(`landing.${k}.body`),
-  }));
   const plans = (['planFree', 'planPro', 'planProMax'] as const).map((k) => ({
     key: k,
     name: t(`landing.${k}.name`),
@@ -163,25 +167,29 @@ export default function LandingScreen() {
     blurb: t(`landing.${k}.blurb`),
     perks: t(`landing.${k}.perks`, { returnObjects: true, ...counts, tutorLimit: TUTOR_DAILY_LIMIT_PRO }) as string[],
     cta: t(`landing.${k}.cta`),
-    featured: k === 'planFree',
+    // 53.15: la maqueta v2 destaca Pro.
+    featured: k === 'planPro',
     // Pro y Pro Max van al pago (H.29); /checkout pide sesión si no la hay.
     // Creador no se muestra: el marketplace está congelado (D-25) y su plan, oculto (D-7).
     href: k === 'planPro' ? checkoutHref('plus') : k === 'planProMax' ? checkoutHref('pro') : ctaHref,
   }));
 
+  const ctaLabel = hasSession ? t('landing.nav.dashboard') : t('landing.heroCta');
+  const half = Math.ceil(FAQ_KEYS.length / 2);
+
   return (
-    <div className={styles.page}>
+    <div className={styles.page} id="top">
       {/* schema.org para buscadores; va en el HTML pre-renderizado. */}
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(landingJsonLd(lang)) }} />
       <header className={styles.header}>
         <nav className={styles.navContainer}>
-          <div className={styles.brandGroup}>
-            <span className={styles.logoBadge}><BrandMark height={22} /></span>
+          <a className={styles.brandGroup} href="#top">
+            <span className={styles.logoBadge}><BrandMark height={24} /></span>
             <span className={styles.brandTitle}>Whetzy</span>
-          </div>
+          </a>
           <div className={styles.navMenu}>
-            <a href="#features" className={styles.navLink}>{t('landing.nav.features')}</a>
-            <a href="#how" className={styles.navLink}>{t('landing.nav.how')}</a>
+            <a href="#top" className={styles.navLink}>{t('landing.nav.home')}</a>
+            <a href="#certs" className={styles.navLink}>{t('landing.nav.certs')}</a>
             <a href="#pricing" className={styles.navLink}>{t('landing.nav.pricing')}</a>
             <a href="#faq" className={styles.navLink}>{t('landing.footerCols.faq')}</a>
           </div>
@@ -206,13 +214,14 @@ export default function LandingScreen() {
                 <LangFlag lang="en" />
               </button>
             </div>
-            {/* La barra solo abre la puerta de quien ya tiene cuenta (2026-10-16) o
-                lleva al panel: el registro lo piden el hero, los planes y el cierre,
-                un «Empieza gratis» como mucho por pantalla (ADR-80 §E). */}
+            {/* 53.15 (maqueta v2): «Entrar» en píldora con borde y «Empieza gratis» en la barra. */}
             {hasSession ? (
               <a className={`${btn.btn} ${btn.primary} ${btn.md} ${styles.headerCta}`} href="/">{t('landing.nav.dashboard')}</a>
             ) : (
-              <a className={styles.loginLink} href={loginHref}>{t('landing.nav.login')}</a>
+              <>
+                <a className={styles.loginLink} href={loginHref}>{t('landing.nav.login')}</a>
+                <a className={`${btn.btn} ${btn.primary} ${btn.md} ${styles.headerCta}`} href={ctaHref}>{t('landing.nav.start')}</a>
+              </>
             )}
           </div>
         </nav>
@@ -237,13 +246,18 @@ export default function LandingScreen() {
             {/* La prueba de nivel pide cuenta (placement.py:28) y la ofrece el
                 onboarding: el botón no promete hacerla sin registrarse. */}
             <div className={styles.heroActions}>
-              <a className={`${btn.btn} ${btn.primary} ${btn.lg}`} href={ctaHref}>{hasSession ? t('landing.nav.dashboard') : t('landing.heroCta')}</a>
-              <a href="#how" className={`${btn.btn} ${btn.ghost} ${btn.lg}`}>
-                <StateIcon name="empezar" size={30} />
-                {t('landing.heroSecondary')}
-              </a>
+              <a className={`${btn.btn} ${btn.primary} ${btn.lg} ${styles.heroCta}`} href={ctaHref}>{ctaLabel}<Arrow /></a>
             </div>
             {!hasSession && <p className={styles.heroNote}>{t('landing.heroNote')}</p>}
+
+            <ul className={styles.heroPoints}>
+              {([['p1', 'reloj'], ['p2', 'acierto'], ['p3', 'calendario']] as const).map(([k, icon]) => (
+                <li key={k}>
+                  <span className={styles.heroPointIcon}><StateIcon name={icon} size={22} /></span>
+                  {t(`landing.heroPoints.${k}`)}
+                </li>
+              ))}
+            </ul>
 
             {/* Cifras de lib/catalog.ts y el objetivo de acierto del selector
                 (TARGET_SUCCESS_PROBABILITY = 0.75 en backend/app/services/quiz.py). */}
@@ -255,150 +269,124 @@ export default function LandingScreen() {
           </div>
 
           <div className={styles.heroVisual}>
-            <HeroQuizDemo lang={lang} />
+            <div className={styles.phone}>
+              <HeroQuizDemo lang={lang} />
+            </div>
+            <div className={styles.heroArt} aria-hidden="true">
+              <DecorPiece name="nube_rayo" size={190} className={styles.heroArtCloud} />
+              <DecorPiece name="cubos_cristal" size={210} className={styles.heroArtCubes} />
+            </div>
           </div>
         </div>
       </section>
 
-      <CertStrip lang={lang} />
-
-      {/* Sin testimonios hasta que haya alumnos reales que los den (H.10). */}
-      <section className={styles.betaStrip}>
-        <div className={styles.betaInner}>
-          <p className={styles.betaText}><strong>{t('landing.beta.title')}</strong> {t('landing.beta.body')}</p>
-          <a className={`${btn.btn} ${btn.ghost} ${btn.lg}`} href="#newsletter">{t('landing.beta.cta')}</a>
-        </div>
-      </section>
-
-      <section id="features" className={styles.featuresSection}>
-        <div className={styles.sectionHeader}>
-          <h2 className={styles.sectionHeading}>{t('landing.featuresTitle')}</h2>
-        </div>
-        <div className={styles.featuresGrid}>
-          {features.map((f) => (
-            <article key={f.title} className={styles.featureCard}>
-              <div className={styles.cardHeader}>
-                <span className={styles.featureIconWrapper}>{f.icon}</span>
-                <span className={styles.tagBadge}>{f.tag}</span>
-              </div>
-              <h3 className={styles.cardTitle}>{f.title}</h3>
-              <p className={styles.cardBody}>{f.body}</p>
-            </article>
-          ))}
-        </div>
-      </section>
+      <CertFields lang={lang} />
 
       <section id="how" className={styles.howSection}>
         <div className={styles.howContainer}>
-          <p className={styles.eyebrow}>{t('landing.howEyebrow')}</p>
-          <h2 className={styles.sectionHeading}>{t('landing.howTitle')}</h2>
-          <ol className={styles.stepsGrid}>
-            {steps.map((s, i) => (
-              <li key={s.title} className={styles.stepCard}>
-                <div className={styles.stepHeader}>
-                  <span className={styles.stepNumber}>{i + 1}</span>
-                  <span className={styles.stepIconWrapper}>{s.icon}</span>
-                </div>
-                <h3 className={styles.cardTitle}>{s.title}</h3>
-                <p className={styles.cardBody}>{s.body}</p>
-              </li>
-            ))}
-          </ol>
-        </div>
-      </section>
-
-      {/* 35.5: la preparación por dominio, con las bandas de ADR-60 (ejemplo
-          rotulado, sin porcentaje global). 49.3: el mapa del examen de ADR-80. */}
-      <section id="readiness" className={styles.readinessSection}>
-        <div className={styles.readinessGrid}>
+          <DecorPiece name="nube_cubos_escudo" size={300} className={styles.howArt} />
           <div>
-            <p className={styles.eyebrow}>{t('landing.readiness.eyebrow')}</p>
-            <h2 className={styles.sectionHeading}>{t('landing.readiness.title')}</h2>
-            <p className={styles.sectionSubheading}>{t('landing.readiness.body')}</p>
-            <ul className={styles.perksList}>
-              {[t('landing.readiness.p1'), t('landing.readiness.p2'), t('landing.readiness.p3'), t('landing.readiness.p4')].map((pt) => (
-                <li key={pt} className={styles.perkItem}>
-                  <svg className={styles.perkCheck} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" aria-hidden="true">
-                    <polyline points="20 6 9 17 4 12" />
-                  </svg>
-                  <span>{pt}</span>
+            <p className={styles.eyebrowViolet}>{t('landing.howEyebrow')}</p>
+            <h2 className={styles.sectionHeading}>{t('landing.howTitle')}</h2>
+            <p className={styles.sectionSubheading}>{t('landing.howBody')}</p>
+            <ol className={styles.stepsGrid}>
+              {ENGINE_STEPS.map((s) => (
+                <li key={s.key} className={styles.stepItem}>
+                  <span className={styles.stepIconWrapper}><IconV2 name={s.icon} size={30} /></span>
+                  <span className={styles.stepTitle}>{t(`landing.${s.key}.title`)}</span>
                 </li>
               ))}
-            </ul>
+            </ol>
           </div>
-          <ReadinessExample lang={lang} />
         </div>
       </section>
-
 
       <section id="pricing" className={styles.pricingSection}>
         <div className={styles.pricingContainer}>
-          <div className={styles.sectionHeader}>
-            <h2 className={styles.sectionHeading}>{t('landing.pricingTitle')}</h2>
-            <p className={styles.sectionSubheading}>{t('landing.pricingNote')}</p>
+          <div className={styles.sectionHeaderRow}>
+            <div>
+              <p className={styles.eyebrow}>{t('landing.pricingEyebrow')}</p>
+              <h2 className={styles.sectionHeading}>{t('landing.pricingTitle')}</h2>
+            </div>
+            <p className={styles.sectionAside}>{t('landing.pricingNote')}</p>
           </div>
-          <div className={`${styles.plansGrid}`}>
+          <div className={styles.plansGrid}>
             {plans.map((p) => (
               <article key={p.key} className={p.featured ? styles.planCardFeatured : styles.planCard}>
+                <span className={styles.planArt} aria-hidden="true">
+                  {p.key === 'planProMax'
+                    ? <GameIcon name="corona" size={56} />
+                    : <DecorPiece name={PLAN_ART[p.key]} size={64} />}
+                </span>
                 <h3 className={styles.planName}>{p.name}</h3>
                 <p className={styles.priceRow}>
                   <span className={styles.priceAmount}>{p.price}</span>
-                  {p.note && <span className={styles.priceNote}>{p.note}</span>}
+                  {p.note && <span className={styles.priceNote}>/ {p.note}</span>}
                 </p>
-                <p className={styles.planBlurb}>{p.blurb}</p>
                 <ul className={styles.perksList}>
                   {p.perks.map((perk) => (
                     <li key={perk} className={styles.perkItem}>
-                      <svg className={styles.perkCheck} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" aria-hidden="true">
-                        <polyline points="20 6 9 17 4 12" />
-                      </svg>
+                      <Check />
                       <span>{perk}</span>
                     </li>
                   ))}
                 </ul>
-                <a className={`${btn.btn} ${p.featured ? btn.primary : btn.ghost} ${btn.md} ${btn.full} ${styles.planCta}`} href={p.href}>{p.cta}</a>
+                <a className={`${btn.btn} ${btn.primary} ${btn.md} ${btn.full} ${styles.planCta}`} href={p.href}>{p.cta}</a>
               </article>
             ))}
           </div>
         </div>
       </section>
 
-      <section className={styles.testimonialsSection}>
-        <div className={styles.sectionHeader}>
-          <h2 className={styles.sectionHeading}>{t('landing.proofTitle')}</h2>
-        </div>
-        <div className={styles.testimonialsGrid}>
-          {(['proof1', 'proof2', 'proof3', 'proof4'] as const).map((k) => (
-            <article key={k} className={styles.testimonialCard}>
-              <h3 className={styles.cardTitle}>{t(`landing.${k}.title`)}</h3>
-              <p className={styles.cardBody}>{t(`landing.${k}.body`)}</p>
-            </article>
-          ))}
+      {/* Sin testimonios hasta que haya alumnos reales que los den (H.10): su hueco en
+          la maqueta v2 lo ocupa lo que cualquiera puede comprobar hoy. */}
+      <section className={styles.proofSection}>
+        <div className={styles.proofContainer}>
+          <div className={styles.proofIntro}>
+            <p className={styles.eyebrow}>{t('landing.proofEyebrow')}</p>
+            <h2 className={styles.sectionHeading}>{t('landing.proofTitle')}</h2>
+            <p className={styles.sectionSubheading}>{t('landing.beta.body')}</p>
+            <a className={styles.textLink} href="#newsletter">{t('landing.beta.cta')}<Arrow /></a>
+          </div>
+          {/* Se desliza en horizontal: región con nombre y alcanzable con el teclado (axe). */}
+          <div className={styles.proofGrid} role="region" tabIndex={0} aria-label={t('landing.proofTitle')}>
+            {(['proof1', 'proof2', 'proof3', 'proof4'] as const).map((k) => (
+              <article key={k} className={styles.proofCard}>
+                <h3 className={styles.cardTitle}>{t(`landing.${k}.title`)}</h3>
+                <p className={styles.cardBody}>{t(`landing.${k}.body`)}</p>
+              </article>
+            ))}
+          </div>
         </div>
       </section>
 
       <section id="faq" className={styles.faqSection}>
-        <div className={styles.sectionHeader}>
-          <h2 className={styles.sectionHeading}>{t('landing.faqTitle')}</h2>
-        </div>
-        {/* <details>: abre y cierra sin JS y su texto ya está en el HTML
-            pre-renderizado, que es lo que leen los buscadores. */}
-        <div className={styles.faqList}>
-          {FAQ_KEYS.map((k) => (
-            <details key={k} className={styles.faqItem}>
-              <summary className={styles.faqQuestion}>{t(`landing.faq.${k}.q`)}</summary>
-              <p className={styles.faqAnswer}>{t(`landing.faq.${k}.a`)}</p>
-            </details>
-          ))}
-        </div>
-      </section>
-
-      <section className={styles.finalCtaSection}>
-        <div className={styles.finalCtaBox}>
-          <h2 className={styles.finalCtaHeading}>{t('landing.finalTitle')}</h2>
-          <p className={styles.finalCtaSubheading}>{t('landing.finalBody')}</p>
-          {/* §7 (49.3): el cierre lleva el botón principal; «Empieza gratis» queda solo en los planes. */}
-          <a className={`${btn.btn} ${btn.primary} ${btn.lg} ${styles.finalCtaBtn}`} href={ctaHref}>{hasSession ? t('landing.nav.dashboard') : t('landing.heroCta')}</a>
+        <div className={styles.faqContainer}>
+          <div className={styles.faqMain}>
+            <p className={styles.eyebrow}>{t('landing.faqTitle')}</p>
+            <h2 className={styles.sectionHeading}>{t('landing.faqHeading')}</h2>
+            {/* <details>: abre y cierra sin JS y su texto ya está en el HTML
+                pre-renderizado, que es lo que leen los buscadores. */}
+            <div className={styles.faqColumns}>
+              {[FAQ_KEYS.slice(0, half), FAQ_KEYS.slice(half)].map((col, i) => (
+                <div key={i} className={styles.faqList}>
+                  {col.map((k) => (
+                    <details key={k} className={styles.faqItem}>
+                      <summary className={styles.faqQuestion}>{t(`landing.faq.${k}.q`)}</summary>
+                      <p className={styles.faqAnswer}>{t(`landing.faq.${k}.a`)}</p>
+                    </details>
+                  ))}
+                </div>
+              ))}
+            </div>
+          </div>
+          {/* El cierre de la página, en la tarjeta de la maqueta v2. */}
+          <div className={styles.finalCtaBox}>
+            <GameIcon name="diana" size={64} />
+            <h2 className={styles.finalCtaHeading}>{t('landing.finalTitle')}</h2>
+            <p className={styles.finalCtaSubheading}>{t('landing.finalBody')}</p>
+            <a className={`${btn.btn} ${btn.primary} ${btn.md} ${styles.finalCtaBtn}`} href={ctaHref}>{ctaLabel}</a>
+          </div>
         </div>
       </section>
 
@@ -406,23 +394,21 @@ export default function LandingScreen() {
         <div className={styles.footerGrid}>
           <div className={styles.footerBrandCol}>
             <span className={styles.brandGroup}>
-              <span className={styles.logoBadge}><BrandMark height={20} /></span>
+              <span className={styles.logoBadge}><BrandMark height={22} /></span>
               <span className={styles.footerBrand}>Whetzy</span>
             </span>
             <p className={styles.footerTagline}>{t('landing.footerCols.tagline')}</p>
           </div>
-          <nav className={styles.footerCol} aria-label={t('landing.footerCols.product')}>
-            <h3 className={styles.footerColTitle}>{t('landing.footerCols.product')}</h3>
-            <a href="#features" className={styles.navLink}>{t('landing.nav.features')}</a>
-            <a href="#how" className={styles.navLink}>{t('landing.nav.how')}</a>
+          <nav className={styles.footerNav} aria-label={t('landing.footerCols.product')}>
+            <a href="#top" className={styles.navLink}>{t('landing.nav.home')}</a>
+            <a href="#certs" className={styles.navLink}>{t('landing.nav.certs')}</a>
             <a href="#pricing" className={styles.navLink}>{t('landing.nav.pricing')}</a>
             <a href="#faq" className={styles.navLink}>{t('landing.footerCols.faq')}</a>
           </nav>
-          <nav className={styles.footerCol} aria-label={t('landing.footerCols.legal')}>
-            <h3 className={styles.footerColTitle}>{t('landing.footerCols.legal')}</h3>
-            <a href="/privacy" className={styles.navLink}>{t('landing.privacy')}</a>
-            <a href="/terms" className={styles.navLink}>{t('landing.terms')}</a>
-            <a href="/refund" className={styles.navLink}>{t('landing.refund')}</a>
+          <nav className={styles.footerLegal} aria-label={t('landing.footerCols.legal')}>
+            <a href="/terms" className={styles.legalLink}>{t('landing.terms')}</a>
+            <a href="/privacy" className={styles.legalLink}>{t('landing.privacy')}</a>
+            <a href="/refund" className={styles.legalLink}>{t('landing.refund')}</a>
           </nav>
         </div>
         <div id="newsletter" className={styles.footerNewsletter}>
