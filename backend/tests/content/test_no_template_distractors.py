@@ -61,6 +61,36 @@ TEMPLATE_DISTRACTORS = (
 TEMPLATE_EXPLANATIONS = (re.compile(r"^[^.:]{3,80}: la respuesta correcta es"), re.compile(r"^[^.:]{3,80}: the correct answer is"))
 
 
+# Cuarta familia (§7 n.º 7, 2026-10-31): definiciones de una línea de AZ-900, AI-901 y DP-900 cuyos distractores
+# eran una sola palabra genérica repetida en muchas preguntas («What is SOC 2?» → «Database», «VM»). En la práctica
+# de certificación de Azure y MLA un distractor así no tiene sitio; la coletilla se quita antes de comparar.
+ONE_WORD_SACK = {"database", "storage", "vm", "vms", "a web server", "web server"}
+ONE_WORD_TRACKS = ("track43", "track44", "track45", "track46")
+_COLETILLA = re.compile(r"\s*\b(in general|in most cases|according to the specification|as a result|typically|in practice)\b\.?$")
+
+
+def one_word_sack_hits() -> list[str]:
+    hits: list[str] = []
+    root = _content_root() / "questions"
+    for qfile in sorted(root.rglob("*.json")):
+        if not qfile.parent.name.startswith(ONE_WORD_TRACKS):
+            continue
+        payload = json.loads(qfile.read_text(encoding="utf-8"))
+        items = payload if isinstance(payload, list) else payload.get("questions", [])
+        for q in items:
+            ci = q.get("correct_index")
+            for j, opt in enumerate(q.get("options_en") or []):
+                if j != ci and _COLETILLA.sub("", str(opt).lower()).strip(" .,") in ONE_WORD_SACK:
+                    hits.append(f"{q.get('id')} ({qfile.parent.name})")
+                    break
+    return sorted(set(hits))
+
+
+def test_no_one_word_sack_distractors() -> None:
+    hits = one_word_sack_hits()
+    assert not hits, f"{len(hits)} preguntas con distractores de una palabra genérica: {hits[:20]}"
+
+
 def template_hits() -> list[str]:
     hits: list[str] = []
     root = _content_root() / "questions"

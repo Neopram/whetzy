@@ -73,47 +73,47 @@
       "id": "q4601031",
       "skill_id": "sk460301",
       "type": "multiple_choice",
-      "question_es": "¿Qué es Azure Cosmos DB?",
-      "question_en": "What is Cosmos DB?",
+      "question_es": "Una tienda en línea guarda sus pedidos en un contenedor de Azure Cosmos DB. El equipo de análisis quiere estudiar esos datos operativos casi en tiempo real, pero los informes no deben ralentizar la carga transaccional de la aplicación. ¿Qué enfoque encaja mejor?",
+      "question_en": "An online store keeps its orders in an Azure Cosmos DB container. The analytics team wants to study that operational data in near real time, but the reports must not slow down the application's transactional workload. Which approach fits best?",
       "options_es": [
-        "Servicio red según la especificación",
-        "Almacén archivos",
-        "BD NoSQL distribuida globalmente",
-        "Servidor web"
+        "Habilitar Azure Synapse Link y consultar el almacén analítico con un grupo de SQL sin servidor",
+        "Ejecutar los informes directamente sobre el almacén transaccional del contenedor, compartiendo su rendimiento con la aplicación",
+        "Exportar el contenedor cada noche a archivos CSV en Blob Storage y analizar esos archivos",
+        "Copiar los documentos a mano a Azure SQL Database cada pocas horas con un script"
       ],
       "options_en": [
-        "A network service, per the specification",
-        "A file store",
-        "A globally distributed NoSQL database",
-        "A web server"
+        "Enable Azure Synapse Link and query the analytical store with a serverless SQL pool",
+        "Run the reports directly against the container's transactional store, sharing its throughput with the app",
+        "Export the container to CSV files in Blob Storage each night and analyze those files",
+        "Copy the documents by hand into Azure SQL Database every few hours with a script"
       ],
-      "correct_index": 2,
-      "explanation_es": "Azure Cosmos DB es correcto como 'BD NoSQL distribuida globalmente' porque es el servicio multi-modelo de Microsoft diseñado para replicar datos automáticamente entre regiones con baja latencia y alta disponibilidad. La opción 'almacén de archivos' es incorrecta porque ese rol lo cumple Azure Blob Storage, no Cosmos DB, que es una base de datos y no un repositorio de ficheros.",
-      "explanation_en": "Azure Cosmos DB is correctly described as a 'globally distributed NoSQL database' because it is Microsoft's multi-model service designed to automatically replicate data across regions with low latency and high availability. The 'file store' option is wrong because that role belongs to Azure Blob Storage, not Cosmos DB, which is a database rather than a file repository.",
-      "source": "Microsoft Learn: https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/dp-900"
+      "correct_index": 0,
+      "explanation_es": "Un grupo de SQL sin servidor de Azure Synapse permite analizar los datos de contenedores de Azure Cosmos DB con Azure Synapse Link habilitado casi en tiempo real y sin afectar al rendimiento de las cargas transaccionales, porque lee del almacén analítico y no del transaccional. Ejecutar los informes sobre el almacén transaccional compite con la aplicación por el mismo rendimiento, justo lo que se quiere evitar. Exportar a CSV cada noche y copiar los documentos a mano cada pocas horas son procesos por lotes que no ofrecen datos casi en tiempo real y añaden trabajo manual.",
+      "explanation_en": "An Azure Synapse serverless SQL pool lets you analyze data in Azure Cosmos DB containers that have Azure Synapse Link enabled in near real time without affecting the performance of transactional workloads, because it reads from the analytical store instead of the transactional one. Running the reports against the transactional store competes with the application for the same throughput, which is exactly what must be avoided. A nightly CSV export and a hand copy every few hours are batch processes that do not give near-real-time data and add manual work.",
+      "source": "Microsoft Learn — Query Azure Cosmos DB data using a serverless SQL pool (https://learn.microsoft.com/en-us/azure/synapse-analytics/sql/query-cosmos-db-analytical-store)"
     },
     {
       "id": "q4601032",
       "skill_id": "sk460302",
       "type": "multiple_choice",
-      "question_es": "¿Qué es MongoDB?",
-      "question_en": "What is MongoDB?",
+      "question_es": "Una cuenta de almacenamiento usa el nivel hot como nivel de acceso predeterminado. La mayoría de sus blobs se cargaron sin elegir nivel y unos pocos se cargaron explícitamente en el nivel de archivo. Un administrador cambia el valor predeterminado de la cuenta a cool. ¿Qué ocurre con los blobs existentes?",
+      "question_en": "A storage account uses the hot tier as its default access tier. Most of its blobs were uploaded without choosing a tier, and a few were uploaded explicitly to the archive tier. An administrator changes the account's default access tier setting to cool. What happens to the existing blobs?",
       "options_es": [
-        "BD documentos NoSQL popular",
-        "Lenguaje programación en general",
-        "Servicio almacenamiento",
-        "Servidor web"
+        "Todos los blobs, incluidos los archivados, pasan al nivel cool y vuelven a poder leerse",
+        "Los blobs sin nivel explícito pasan a inferir el nivel cool; los archivados conservan el suyo",
+        "Solo los blobs cargados después del cambio usan el nivel cool; todos los anteriores siguen en hot",
+        "El cambio se rechaza mientras la cuenta ya contenga blobs"
       ],
       "options_en": [
-        "A popular NoSQL document database",
-        "A programming language, in general",
-        "A storage service",
-        "A web server"
+        "Every blob, including the archived ones, is moved to the cool tier and becomes readable",
+        "Blobs without an explicit tier now infer the cool tier; archived blobs keep their tier",
+        "Only blobs uploaded after the change use the cool tier; every earlier blob stays in the hot tier",
+        "The setting is rejected while the account already contains blobs"
       ],
-      "correct_index": 0,
-      "explanation_es": "MongoDB es correcto como 'BD de documentos NoSQL popular' porque es la base de datos orientada a documentos de código abierto más usada, almacenando datos en formato BSON similar a JSON. La opción 'servicio de almacenamiento' es incorrecta porque MongoDB es un motor de base de datos con capacidad de consulta e indexación, no un simple servicio de almacenamiento de ficheros sin lógica de datos.",
-      "explanation_en": "MongoDB is correctly described as a 'popular NoSQL document database' because it is the most widely used open-source document-oriented database, storing data in a BSON format similar to JSON. The 'storage service' option is wrong because MongoDB is a database engine with query and indexing capabilities, not a plain file storage service without data logic.",
-      "source": "Microsoft Learn: https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/dp-900"
+      "correct_index": 1,
+      "explanation_es": "El valor de nivel de acceso predeterminado se aplica a todos los blobs de la cuenta que no tienen un nivel asignado de forma explícita, por lo que esos blobs pasan a inferir el nivel cool. Los blobs cargados explícitamente en el nivel de archivo lo conservan, porque un nivel explícito prevalece sobre el predeterminado de la cuenta. Es incorrecto que todos los blobs pasen a cool, archivados incluidos: el valor nunca afecta a los blobs con nivel explícito, y los datos archivados siguen sin conexión hasta que se rehidratan. Limitar el cambio a las cargas futuras es incorrecto: también afecta a los blobs existentes cuyo nivel se infiere. Rechazar el cambio es incorrecto: el nivel de acceso predeterminado se puede cambiar después de crear la cuenta, aunque ya contenga blobs.",
+      "explanation_en": "The default access tier setting applies to every blob in the account that has no explicitly assigned tier, so those blobs now infer the cool tier. The blobs uploaded explicitly to the archive tier keep it, because an explicit tier overrides the account default. Moving every blob to cool, archived ones included, is wrong: the setting never touches blobs with an explicit tier, and archived data stays offline until it is rehydrated. Limiting the change to future uploads is wrong: it also affects existing blobs whose tier is inferred. Rejecting the change is wrong: the default access tier can be changed after the account is created, even when it already holds blobs.",
+      "source": "Microsoft Learn — Access tiers for blob data (https://learn.microsoft.com/en-us/azure/storage/blobs/access-tiers-overview#default-account-access-tier-setting)"
     },
     {
       "id": "q4601033",

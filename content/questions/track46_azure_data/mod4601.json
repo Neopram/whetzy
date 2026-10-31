@@ -50,24 +50,24 @@
       "id": "q4601003",
       "skill_id": "sk460101",
       "type": "multiple_choice",
-      "question_es": "¿Qué es BD?",
-      "question_en": "What is database?",
+      "question_es": "Una empresa usa herramientas separadas para mover datos, para ciencia de datos, para análisis en tiempo real y para paneles de BI. Quiere reemplazarlas por una sola plataforma de análisis de extremo a extremo, entregada como software como servicio (SaaS). ¿Qué opción encaja mejor?",
+      "question_en": "A company uses separate tools for moving data, data science, real-time analytics, and BI dashboards. It wants to replace them with a single end-to-end analytics platform delivered as software as a service (SaaS). Which option fits best?",
       "options_es": [
-        "Archivo texto en este contexto",
-        "Servidor web",
-        "Carpeta",
-        "Colección organizada datos"
+        "Azure Data Lake Storage, un repositorio escalable de archivos de big data sin procesar",
+        "Azure Data Factory, un servicio en la nube de integración de datos",
+        "Microsoft Fabric, una plataforma de análisis integral entregada como SaaS",
+        "Azure Databricks, una plataforma basada en Spark para análisis de datos y aprendizaje automático"
       ],
       "options_en": [
-        "A text file, in this context",
-        "A web server",
-        "A folder",
-        "An organized collection of data"
+        "Azure Data Lake Storage, a scalable repository for raw big data files",
+        "Azure Data Factory, a cloud service for orchestrating ETL pipelines",
+        "Microsoft Fabric, an end-to-end analytics platform delivered as SaaS",
+        "Azure Databricks, a Spark-based platform for data analytics and machine learning"
       ],
-      "correct_index": 3,
-      "explanation_es": "Una base de datos es una colección organizada de datos, normalmente gestionada por un sistema (DBMS) que permite almacenarlos, relacionarlos y consultarlos de forma eficiente. La opción \"archivo de texto\" es incorrecta porque un simple archivo de texto no ofrece estructura, indexación ni capacidad de consulta como una base de datos.",
-      "explanation_en": "A database is an organized collection of data, typically managed by a system (DBMS) that lets you store, relate, and query it efficiently. The option \"text file\" is incorrect because a plain text file offers no structure, indexing, or query capability the way a database does.",
-      "source": "Microsoft Learn: https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/dp-900"
+      "correct_index": 2,
+      "explanation_es": "Según la documentación de Microsoft, Fabric es una plataforma de análisis de extremo a extremo que unifica el movimiento de datos, la ciencia de datos, el análisis en tiempo real y la BI en una única experiencia SaaS. Azure Data Lake Storage es una capa de almacenamiento para datos en bruto, no una plataforma que cubra todas esas cargas. Azure Data Factory se centra en la integración de datos y la orquestación de ETL, sin cubrir la BI ni la ciencia de datos. Azure Databricks es una plataforma de análisis y aprendizaje automático basada en Spark, pero no unifica el movimiento de datos y la BI en una experiencia SaaS única.",
+      "explanation_en": "Microsoft's documentation describes Fabric as an end-to-end analytics platform that unifies data movement, data science, real-time analytics, and BI in a single SaaS experience. Azure Data Lake Storage is a storage layer for raw data, not a platform covering all those workloads. Azure Data Factory focuses on data integration and ETL orchestration and does not cover BI or data science. Azure Databricks is a Spark-based analytics and machine learning platform, but it does not unify data movement and BI in one SaaS experience.",
+      "source": "Microsoft Learn — What is a data lake? (https://learn.microsoft.com/en-us/azure/architecture/data-guide/scenarios/data-lake#technology-choices)"
     },
     {
       "id": "q4601004",
@@ -142,24 +142,24 @@
       "id": "q4601007",
       "skill_id": "sk460102",
       "type": "multiple_choice",
-      "question_es": "¿Qué es ETL?",
-      "question_en": "What is ETL?",
+      "question_es": "Una cadena de tiendas guarda datos de ventas repartidos en varias fuentes. Los usuarios de negocio quieren explorar esa información desde distintos ángulos, por ejemplo ventas por región y trimestre, y filtrarla por valores concretos, sin conocer los detalles del análisis de datos tradicional. ¿Qué tecnología encaja mejor?",
+      "question_en": "A retail chain keeps its sales data spread across several sources. Business users want to explore that information from different angles, for example sales by region and quarter, and filter it by specific values, without knowing the details of traditional data analysis. Which technology fits best?",
       "options_es": [
-        "Servidor web como resultado",
-        "Protocolo red en general",
-        "Extracción, Transformación, Carga",
-        "Lenguaje programación según la especificación"
+        "OLTP, que registra cada interacción de negocio a medida que ocurre",
+        "Una base de datos operativa muy normalizada que los usuarios consultan con joins",
+        "Azure Data Factory, que orquesta el movimiento de datos entre sistemas",
+        "OLAP, que permite segmentar datos multidimensionales en cortes para explorarlos"
       ],
       "options_en": [
-        "A web server, as a result",
-        "A network protocol, in general",
-        "Extract, Transform, Load",
-        "A programming language, per the specification"
+        "OLTP, which records each business interaction as it occurs",
+        "A highly normalized operational database that users query with joins",
+        "Azure Data Factory, which orchestrates the movement of data between systems",
+        "OLAP, which lets users slice multidimensional data to explore it"
       ],
-      "correct_index": 2,
-      "explanation_es": "ETL significa Extracción, Transformación y Carga: un proceso de integración de datos que los extrae de un origen, los transforma y los carga en un destino como un data warehouse. La opción \"servidor web\" es incorrecta porque un servidor web sirve contenido a través de HTTP y no tiene relación con el movimiento o transformación de datos entre sistemas.",
-      "explanation_en": "ETL stands for Extract, Transform, Load: a data integration process that pulls data from a source, transforms it, and loads it into a destination such as a data warehouse. The option \"web server\" is incorrect because a web server serves content over HTTP and has nothing to do with moving or transforming data between systems.",
-      "source": "Microsoft Learn: https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/dp-900"
+      "correct_index": 3,
+      "explanation_es": "OLAP permite segmentar datos multidimensionales en cortes que se ven en dos dimensiones, como una tabla dinámica, o filtrarlos por valores concretos (slicing and dicing), aunque los datos estén repartidos en varias fuentes y sin que el usuario conozca el análisis de datos tradicional. OLTP está pensado para registrar cada interacción de negocio a medida que ocurre, no para explorar datos desde varios ángulos. Una base de datos operativa muy normalizada obliga a combinar tablas con joins, lo que dificulta las consultas a los usuarios de negocio sin ayuda de un administrador o desarrollador. Azure Data Factory orquesta y mueve datos entre sistemas, pero no ofrece por sí mismo la exploración multidimensional.",
+      "explanation_en": "OLAP lets users segment multidimensional data into slices they can view in two dimensions, such as a pivot table, or filter it by specific values (slicing and dicing), even when the data is partitioned across several sources and without knowing the details of traditional data analysis. OLTP is designed to record each business interaction as it occurs, not to explore data from several angles. A highly normalized operational database forces joins, which makes queries hard for business users without the help of a database administrator or data developer. Azure Data Factory orchestrates and moves data between systems, but it does not provide multidimensional exploration by itself.",
+      "source": "Microsoft Learn — Online analytical processing (https://learn.microsoft.com/en-us/azure/architecture/data-guide/relational-data/online-analytical-processing#when-to-use-this-solution)"
     },
     {
       "id": "q4601008",

@@ -4,24 +4,24 @@
       "id": "q4501001",
       "skill_id": "sk450101",
       "type": "multiple_choice",
-      "question_es": "¿Qué es inteligencia artificial?",
-      "question_en": "What is artificial intelligence?",
+      "question_es": "Un equipo de desarrollo añade una función de generación de texto a su aplicación. Sus desarrolladores solo necesitan enviar peticiones a un modelo de lenguaje grande mediante una API. No necesitan crear agentes, ajustar modelos ni adoptar una plataforma completa de IA generativa. ¿Qué opción de Microsoft encaja con esta necesidad?",
+      "question_en": "A development team is adding a text-generation feature to its application. Its developers only need to send prompts to a large language model over an API. They do not need to build agents, fine-tune models, or adopt a full generative AI platform. Which Microsoft option fits this need?",
       "options_es": [
-        "Lenguaje programación de forma predeterminada",
-        "Servidor web",
-        "Simulación inteligencia humana",
-        "BD"
+        "Foundry Agent Service con el SDK de Microsoft Agent Framework, para alojar soluciones multiagente",
+        "Azure Machine Learning, para entrenar e implementar modelos de aprendizaje automático personalizados",
+        "Azure Language en Foundry Tools, para análisis de opiniones y reconocimiento de entidades",
+        "Azure OpenAI en Microsoft Foundry, para acceso directo a modelos de lenguaje grandes mediante API"
       ],
       "options_en": [
-        "A default programming language",
-        "A web server",
-        "Simulation of human intelligence",
-        "A database"
+        "Foundry Agent Service with the Microsoft Agent Framework SDK, for hosting multi-agent solutions",
+        "Azure Machine Learning, for training and deploying custom machine learning models",
+        "Azure Language in Foundry Tools, for sentiment analysis and entity recognition",
+        "Azure OpenAI in Microsoft Foundry, for direct access to large language models through APIs"
       ],
-      "correct_index": 2,
-      "explanation_es": "La IA es correcta porque el objetivo del campo es que un sistema informático imite capacidades cognitivas humanas, como percibir, razonar o decidir. \"Lenguaje de programación\" y \"BD\" describen herramientas o mecanismos de almacenamiento, no la disciplina en sí, y \"servidor web\" es solo infraestructura de red, ninguno implica simular inteligencia.",
-      "explanation_en": "Artificial intelligence is correct because the field's goal is for a computer system to imitate human cognitive abilities such as perceiving, reasoning, or deciding. \"Programming language\" and \"BD\" (database) describe tools or storage mechanisms, not the discipline itself, and \"web server\" is just network infrastructure; none of them involve simulating intelligence.",
-      "source": "Microsoft Learn: https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/ai-900"
+      "correct_index": 3,
+      "explanation_es": "Azure OpenAI en Microsoft Foundry es la opción para equipos que solo necesitan acceso directo por API a un modelo de lenguaje grande, que es justo este escenario. Foundry Agent Service con el SDK de Microsoft Agent Framework sirve para desarrollar agentes y soluciones multiagente con código, algo que el equipo no necesita. Azure Machine Learning sirve para crear, entrenar e implementar modelos de aprendizaje automático personalizados, no para llamar a un modelo de lenguaje ya listo. Azure Language es un servicio prediseñado de análisis de texto (opiniones, entidades), no un modelo general de generación de texto.",
+      "explanation_en": "Azure OpenAI in Microsoft Foundry is the option for teams that only need direct API access to a large language model, which is exactly this scenario. Foundry Agent Service with the Microsoft Agent Framework SDK is for code-first agent and multi-agent development, which the team does not need. Azure Machine Learning is for building, training, and deploying custom machine learning models, not for calling a ready-made language model. Azure Language is a prebuilt text-analysis service (sentiment, entities), not a general text-generation model.",
+      "source": "Microsoft Learn — Microsoft AI and machine learning products (https://learn.microsoft.com/en-us/azure/architecture/ai-ml/guide/data-science-and-machine-learning#step-by-step-walkthrough)"
     },
     {
       "id": "q4501002",
@@ -50,24 +50,24 @@
       "id": "q4501003",
       "skill_id": "sk450101",
       "type": "multiple_choice",
-      "question_es": "¿Qué es aprendizaje automático?",
-      "question_en": "What is machine learning?",
+      "question_es": "Un despacho de abogados necesita traducción automática de sus contratos que use de forma coherente el vocabulario jurídico propio del despacho en lugar de expresiones genéricas. ¿Qué capacidad de Foundry Tools encaja con esta necesidad?",
+      "question_en": "A law firm needs machine translation of its contracts that consistently uses the firm's own legal vocabulary instead of generic wording. Which Foundry Tools capability fits this need?",
       "options_es": [
-        "Programación reglas según la especificación",
-        "Copia seguridad",
-        "Almacenamiento",
-        "Capacidad máquinas aprender"
+        "Traducciones personalizadas de Azure Translator, que incorporan terminología especializada",
+        "Resumen de Azure Language, que condensa documentos largos en resúmenes breves",
+        "Detección de idioma de Azure Language, que identifica el idioma de un texto",
+        "Modelos precompilados de Azure Document Intelligence, que extraen campos de formularios y recibos habituales"
       ],
       "options_en": [
-        "Rule-based programming, as specified",
-        "Backup",
-        "Storage",
-        "The ability of machines to learn"
+        "Azure Translator custom translations, which incorporate specialized terminology",
+        "Azure Language summarization, which condenses long documents into short summaries",
+        "Azure Language language detection, which identifies the language of a text",
+        "Azure Document Intelligence prebuilt models, which extract fields from common forms and receipts"
       ],
-      "correct_index": 3,
-      "explanation_es": "\"Capacidad de las máquinas para aprender\" es correcta porque el aprendizaje automático consiste precisamente en que un algoritmo mejore su desempeño a partir de datos, sin ser programado explícitamente para cada regla. \"Programación de reglas\" es la opción más engañosa porque describe sistemas expertos clásicos, el enfoque anterior al machine learning, no el aprendizaje a partir de datos.",
-      "explanation_en": "\"The ability of machines to learn\" is correct because machine learning is precisely about an algorithm improving its performance from data, without being explicitly programmed with every rule. \"Rule-based programming\" is the most misleading option because it describes classic expert systems, the approach that preceded machine learning, not learning from data.",
-      "source": "Microsoft Learn: https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/ai-900"
+      "correct_index": 0,
+      "explanation_es": "Azure Translator en Foundry Tools es un servicio de traducción automática que ofrece traducciones personalizadas, con las que se puede incorporar terminología especializada o lenguaje propio de un sector, justo lo que necesita el despacho. El resumen de Azure Language acorta documentos pero no los traduce, la detección de idioma solo identifica en qué idioma está escrito un texto, y los modelos precompilados de Azure Document Intelligence extraen campos de formularios y recibos en lugar de traducir texto.",
+      "explanation_en": "Azure Translator in Foundry Tools is a machine translation service that offers custom translations, which let you incorporate specialized terminology or industry-specific language, exactly what the law firm needs. Azure Language summarization shortens documents but does not translate them, language detection only identifies which language a text is written in, and Azure Document Intelligence prebuilt models extract fields from forms and receipts rather than translating text.",
+      "source": "Microsoft Learn — Choose an Azure AI targeted language processing technology (https://learn.microsoft.com/en-us/azure/architecture/data-guide/ai-services/targeted-language-processing)"
     },
     {
       "id": "q4501004",
@@ -142,24 +142,24 @@
       "id": "q4501007",
       "skill_id": "sk450103",
       "type": "multiple_choice",
-      "question_es": "¿Ejemplo de NLP?",
-      "question_en": "Example of NLP?",
+      "question_es": "Una editorial de noticias quiere que su aplicación móvil permita a quienes viajan a diario escuchar los artículos en lugar de leerlos en pantalla. El equipo quiere una API preentrenada y no desea crear ni entrenar un modelo personalizado. ¿Qué servicio de Foundry Tools encaja con esta necesidad?",
+      "question_en": "A news publisher wants its mobile app to let commuters listen to articles instead of reading them on screen. The team wants a pretrained API and does not want to build or train a custom model. Which Foundry Tools service fits this need?",
       "options_es": [
-        "BD",
-        "VMs",
-        "Almacenamiento nube",
-        "Asistentes de voz"
+        "Azure Language, que extrae entidades con nombre de un texto escrito",
+        "Azure Speech, que convierte texto escrito en voz sintética",
+        "Azure Vision en Foundry Tools, que analiza el contenido de las imágenes",
+        "Azure Content Safety, que marca contenido dañino"
       ],
       "options_en": [
-        "Databases",
-        "VMs",
-        "Cloud storage",
-        "Voice assistants"
+        "Azure Language, which extracts named entities from written text",
+        "Azure Speech, which turns written text into synthetic speech",
+        "Azure Vision in Foundry Tools, which analyzes the content of images",
+        "Azure Content Safety, which flags harmful content"
       ],
-      "correct_index": 3,
-      "explanation_es": "\"Asistentes de voz\" es correcta porque sistemas como Siri o Alexa dependen de NLP para reconocer el habla, interpretar la intención del usuario y generar una respuesta en lenguaje natural. Las demás opciones (BD, VMs, almacenamiento en la nube) son servicios de infraestructura que no procesan ni generan lenguaje humano.",
-      "explanation_en": "\"Voice assistants\" is correct because systems like Siri or Alexa rely on NLP to recognize speech, interpret user intent, and generate a natural-language response. The other options (databases, VMs, cloud storage) are infrastructure services that do not process or generate human language.",
-      "source": "Microsoft Learn: https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/ai-900"
+      "correct_index": 1,
+      "explanation_es": "La documentación de Microsoft presenta Azure Speech como el servicio de Foundry Tools que cubre la transcripción de voz a texto, la generación de voz a partir de texto y el reconocimiento de hablantes, así que su capacidad de texto a voz lee los artículos en voz alta mediante una API preentrenada. Azure Language analiza texto escrito, por ejemplo para encontrar entidades con nombre, pero no produce audio. Azure Vision en Foundry Tools trabaja con imágenes, no con salida hablada. Azure Content Safety detecta contenido dañino generado por usuarios o por IA y no genera voces.",
+      "explanation_en": "Microsoft documents Azure Speech as the Foundry Tools service that covers speech-to-text transcription, text-to-speech voice generation, and speaker recognition, so its text-to-speech capability reads articles aloud through a pretrained API. Azure Language analyzes written text, for example to find named entities, but does not produce audio. Azure Vision in Foundry Tools works with images, not with spoken output. Azure Content Safety detects harmful user-generated or AI-generated content and does not generate voices.",
+      "source": "Microsoft Learn — Microsoft AI and machine learning products (https://learn.microsoft.com/en-us/azure/architecture/ai-ml/guide/data-science-and-machine-learning#foundry-tools)"
     },
     {
       "id": "q4501008",
@@ -464,24 +464,24 @@
       "id": "q4501019",
       "skill_id": "sk450301",
       "type": "multiple_choice",
-      "question_es": "¿Propósito de YOLO?",
-      "question_en": "Purpose of YOLO?",
+      "question_es": "Una aplicación bancaria guarda una selfie de registro por cliente. Al iniciar sesión, debe comparar la foto tomada en ese momento con esa única selfie guardada para autorizar el acceso. ¿Qué capacidad facial de Azure Vision encaja con esta necesidad?",
+      "question_en": "A banking app stores one enrollment selfie for each customer. At sign-in, the app must compare the live camera photo with that single stored selfie to authorize the sign-in. Which Azure Vision face capability fits this need?",
       "options_es": [
-        "Corrección colores como resultado",
-        "Detección tiempo real",
-        "Almacenamiento",
-        "Compresión imágenes"
+        "Identificación facial, que compara un rostro con un conjunto de rostros de un repositorio seguro",
+        "Agrupación de rostros, que divide un conjunto de rostros desconocidos según su similitud",
+        "Verificación facial, que compara uno a uno para confirmar que el usuario es quien dice ser",
+        "Detección facial, que devuelve las coordenadas del recuadro que rodea cada rostro de la imagen"
       ],
       "options_en": [
-        "Color correction",
-        "Real-time detection",
-        "Storage",
-        "Image compression"
+        "Face identification, which matches one face against a set of faces in a secure repository",
+        "Group faces, which divides a set of unknown faces into smaller groups based on similarity",
+        "Face verification, which does one-to-one matching to confirm a user is who they claim to be",
+        "Face detection, which returns bounding-box coordinates that form a rectangle around each face"
       ],
-      "correct_index": 1,
-      "explanation_es": "YOLO ('You Only Look Once') es una arquitectura de detección de objetos de una sola pasada, diseñada para procesar el fotograma completo en una única inferencia y así lograr detección en tiempo real. Las opciones de corrección de color, almacenamiento o compresión no describen ninguna función de una red de detección; son tareas de procesamiento de imagen no relacionadas con localizar objetos.",
-      "explanation_en": "YOLO ('You Only Look Once') is a single-pass object detection architecture designed to process the whole frame in one inference pass, achieving real-time detection speed. Color correction, storage, and compression are not functions of a detection network at all; they are unrelated image-processing tasks that have nothing to do with locating objects.",
-      "source": "Microsoft Learn: https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/ai-900"
+      "correct_index": 2,
+      "explanation_es": "La verificación facial hace una comparación uno a uno para confirmar que un usuario es quien dice ser, que es justo lo que ocurre al comparar la foto en vivo con una única selfie guardada. La identificación facial hace una comparación de uno a muchos contra un conjunto de rostros de un repositorio, algo que aquí no hace falta porque solo hay una imagen de referencia. La agrupación de rostros reparte rostros desconocidos en grupos por similitud, pero no confirma ninguna identidad. La detección facial solo localiza las regiones de la imagen que contienen un rostro, sin compararlo con nadie.",
+      "explanation_en": "Face verification does one-to-one matching to confirm that a user is who they claim to be, which is exactly what comparing a live photo with a single stored selfie requires. Face identification does one-to-many matching against a set of faces in a repository, which is unnecessary here because there is only one reference image. Group faces splits unknown faces into groups by similarity but never confirms an identity. Face detection only locates the regions of an image that contain a face, without comparing it to anyone.",
+      "source": "Microsoft Learn — Choose an Azure AI image and video processing and generation technology (https://learn.microsoft.com/en-us/azure/architecture/data-guide/ai-services/image-video-processing#azure-vision)"
     },
     {
       "id": "q450301_021",

@@ -395,24 +395,24 @@
       "id": "q4401018",
       "skill_id": "sk440104",
       "type": "multiple_choice",
-      "question_es": "¿Qué es un grupo de recursos?",
-      "question_en": "What is a resource group?",
+      "question_es": "Una empresa traslada una aplicación web local a Azure App Service, pero su base de datos debe seguir en el centro de datos de la empresa. ¿Qué capacidad permite que la aplicación llegue a esa base de datos sin abrir un agujero de firewall de entrada?",
+      "question_en": "A company is moving an on-premises web app to Azure App Service, but its database must stay in the company datacenter. Which capability lets the app reach that database without opening an inbound firewall hole?",
       "options_es": [
-        "Máquina virtual de forma predeterminada",
-        "Base de datos",
-        "Contenedor lógico",
-        "Red virtual"
+        "Azure Hybrid Benefit, que reutiliza las licencias locales para reducir el coste de los servicios de Azure",
+        "Hybrid Connections, que permiten a la aplicación hacer llamadas salientes al host y puerto locales",
+        "Azure Local, que ejecuta infraestructura coherente con Azure en el centro de datos propio de la empresa",
+        "Las ranuras de implementación, que preparan una nueva versión junto a la de producción"
       ],
       "options_en": [
-        "Virtual machine",
-        "Database",
-        "Logical container",
-        "Virtual network"
+        "Azure Hybrid Benefit, which reuses on-premises licenses to reduce the cost of Azure services",
+        "Hybrid Connections, which let the app make outbound calls to the on-premises host and port",
+        "Azure Local, which runs Azure-consistent infrastructure in the company's own datacenter",
+        "Deployment slots, which stage a new app version beside the production one"
       ],
-      "correct_index": 2,
-      "explanation_es": "Un grupo de recursos es un contenedor lógico que agrupa recursos relacionados de Azure (VMs, redes, bases de datos, etc.) para administrarlos, desplegarlos y facturarlos juntos. \"Máquina virtual por defecto\" es la opción tentadora porque una VM puede vivir dentro de un grupo de recursos, pero el grupo en sí no es un tipo de recurso de cómputo, sino una agrupación organizativa.",
-      "explanation_en": "A resource group is a logical container that groups related Azure resources (VMs, networks, databases, etc.) so they can be managed, deployed, and billed together. \"VM by default\" is the tempting option because a VM can live inside a resource group, but the group itself is not a compute resource, it is an organizational grouping.",
-      "source": "Microsoft Learn: https://learn.microsoft.com/en-us/training/paths/azure-fundamentals/"
+      "correct_index": 1,
+      "explanation_es": "App Service Hybrid Connections permite que la aplicación haga llamadas salientes a un host y puerto TCP concretos, por ejemplo una base de datos local, sin abrir un agujero de firewall de entrada; por eso sirve para migrar aplicaciones locales a App Service sin mover las bases de datos que las apoyan. Azure Hybrid Benefit es un ahorro de licencias y no crea conectividad. Azure Local aporta infraestructura validada en las instalaciones de la empresa, no es una capacidad de App Service para llegar a la base de datos. Las ranuras de implementación sirven para preparar versiones de la aplicación y no conectan con redes locales.",
+      "explanation_en": "App Service Hybrid Connections lets the app make outbound calls to a specific TCP host and port, such as an on-premises database, without opening an inbound firewall hole; that is why it supports migrating on-premises apps to App Service without moving their supporting databases. Azure Hybrid Benefit is a licensing saving and creates no connectivity. Azure Local provides validated infrastructure in the company's own locations; it is not an App Service capability for reaching the database. Deployment slots stage app versions and do not connect to on-premises networks.",
+      "source": "Microsoft Learn — App Service networking features (https://learn.microsoft.com/en-us/azure/app-service/networking-features#hybrid-connections)"
     },
     {
       "id": "q4401019",

@@ -96,24 +96,24 @@
       "id": "q4601019",
       "skill_id": "sk460202",
       "type": "multiple_choice",
-      "question_es": "¿Qué es Azure SQL Database?",
-      "question_en": "What is SQL Database?",
+      "question_es": "Una empresa ejecuta una carga de trabajo de SQL Server que necesita compatibilidad del 100 % con SQL Server y acceso al sistema operativo subyacente, por ejemplo para instalar un agente de supervisión en el servidor. ¿Qué producto de la familia Azure SQL encaja mejor?",
+      "question_en": "A company runs a SQL Server workload that needs 100% SQL Server compatibility and access to the underlying operating system, for example to install a monitoring agent on the server. Which product in the Azure SQL family fits best?",
       "options_es": [
-        "Servidor web en general",
-        "BD relacional administrada",
-        "Almacén archivos según la especificación",
-        "Caché distribuido"
+        "Azure SQL Database, un servicio de base de datos administrado con proceso sin servidor",
+        "Azure SQL Managed Instance, una instancia totalmente administrada con casi el 100 % de paridad de funciones",
+        "SQL Server en Azure VM, con compatibilidad total y acceso a nivel de sistema operativo",
+        "Azure SQL Database Hyperscale, con niveles de almacenamiento y proceso separados"
       ],
       "options_en": [
-        "A web server, in general",
-        "A managed relational database",
-        "A file store, per the specification",
-        "A distributed cache"
+        "Azure SQL Database, a managed database service with serverless compute",
+        "Azure SQL Managed Instance, a fully managed instance with almost 100% feature parity",
+        "SQL Server on Azure VMs, with full compatibility and operating system-level access",
+        "Azure SQL Database Hyperscale, with separate storage and compute tiers"
       ],
-      "correct_index": 1,
-      "explanation_es": "Azure SQL Database es un servicio de base de datos relacional totalmente administrado (PaaS): Microsoft se encarga de parches, copias de seguridad y alta disponibilidad, dejando al usuario solo el esquema y los datos. La opción 'almacén de archivos' es incorrecta porque eso describe a Azure Blob Storage, un servicio distinto orientado a objetos no estructurados.",
-      "explanation_en": "Azure SQL Database is a fully managed relational database service (PaaS): Microsoft handles patching, backups, and high availability, leaving only the schema and data to the user. The 'file storage' option is wrong because that describes Azure Blob Storage, a different service aimed at unstructured objects.",
-      "source": "Microsoft Learn: https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/dp-900"
+      "correct_index": 2,
+      "explanation_es": "SQL Server en Azure VM es el producto de Azure SQL que mantiene el 100 % de compatibilidad con SQL Server y ofrece acceso a nivel de sistema operativo, porque SQL Server se ejecuta en una máquina virtual que controlas tú. Azure SQL Database es un servicio PaaS administrado cuya infraestructura subyacente y sistema operativo gestiona Microsoft, así que no se puede instalar software en el host. Azure SQL Managed Instance también es totalmente administrada y ofrece casi el 100 % de paridad de funciones con SQL Server, no compatibilidad total, y no da acceso al sistema operativo. Azure SQL Database Hyperscale es solo otra arquitectura de Azure SQL Database, con niveles de almacenamiento y proceso separados, y está igualmente administrada.",
+      "explanation_en": "SQL Server on Azure VMs is the Azure SQL product that keeps 100% SQL Server compatibility and gives operating system-level access, because you run SQL Server on a virtual machine you control. Azure SQL Database is a managed PaaS service whose underlying infrastructure and operating system are handled by Microsoft, so you cannot install software on the host. Azure SQL Managed Instance is also fully managed and offers almost 100% feature parity with SQL Server, not full compatibility, and it gives no access to the operating system. Azure SQL Database Hyperscale is only a different architecture of Azure SQL Database, with separate storage and compute tiers, and it is equally managed.",
+      "source": "Microsoft Learn — What is Azure SQL? (https://learn.microsoft.com/en-us/azure/azure-sql/azure-sql-iaas-vs-paas-what-is-overview)"
     },
     {
       "id": "q4601020",

@@ -3724,7 +3724,19 @@ Rama `claude/youthful-allen-i8k7zb-auditoria-tracks`, desde `origin/master` (no 
   fundamentos). La guarda de español en EN suma vocabulario sin tildes y baja a 0 en 21/44/45/46 (marcaba
   exactamente las 5); la de coletillas, a 49/42/126. Hueco anotado: `check_originality` no ve gemelas entre
   certificaciones; el juez de gemelas tiene que mirar los tracks 08–11 y 40–46 enteros.
-- Coste total del lote 4 (204 preguntas): 48,0 M + 4,2 M + 0,6 M + 3,7 M = **56,5 M** de tokens de subagente, ≈ 277 k por
+- **§7 n.º 7 REFUTADA:** una **4.ª familia**, 28 definiciones de una línea del generador viejo («What is SOC 2?»)
+  cuyos distractores eran una palabra genérica repetida en 5–12 preguntas («Database», «Storage», «VM», «A web
+  server»). Contadas con un script propio antes de tocar nada: AZ-900 17, AI-901 4, DP-900 7. Me corrijo: al
+  principio dije de las preguntas de una línea que eran simples y no plantilla, y estas sí lo eran; las otras 199
+  no llevan esos distractores. Reescritas las 28 en serie por certificación (1 blocker, 11 major y 53 minor en la
+  revisión, todos corregidos; 0 descartadas), con TF-IDF y una segunda pasada que compara las respuestas
+  correctas contra todos los tracks de certificación: una sola pareja con respuestas parecidas
+  (`q4401040`/`q440202_011`) y no es gemela (pertenencia a una categoría frente a qué servicio usar). El primer
+  intento se cortó por el límite de uso de 5 horas (16 agentes con 429) y se reanudó desde el journal. La guarda
+  `test_no_one_word_sack_distractors` marcaba exactamente las 28, está en cero y la vi en rojo con una opción
+  «VM» metida a mano (una primera mutación no se aplicó por un fichero equivocado: no la conté y la repetí).
+  La de coletillas baja a 32/39/106.
+- Coste total del lote 4 (232 preguntas): 56,5 M + ≈ 9 M = **≈ 65 M** de tokens de subagente, ≈ 282 k por
   pregunta. MLA-C01 concentra casi todas las gemelas: su fuente (60 páginas de SageMaker) da pocos hechos distintos.
 - **Deuda vista y no arreglada aquí:** explicaciones que dicen «según el fragmento» / «the source states», algo
   que el alumno no ve (un filtro léxico marca 119 preguntas, con falsos positivos de código; las más, en AI-901,

@@ -4,47 +4,47 @@
       "id": "q4401025",
       "skill_id": "sk440201",
       "type": "multiple_choice",
-      "question_es": "¿Propósito de Azure Virtual Machines?",
-      "question_en": "Purpose of Azure VMs?",
+      "question_es": "Una empresa va a crear su primera máquina virtual en Azure y quiere saber qué recursos de red necesita tener para que esa máquina pueda comunicarse. ¿Qué conjunto de recursos se crea para esto?",
+      "question_en": "A company is about to create its first virtual machine in Azure and wants to know which networking resources it needs so that the machine can communicate. Which set of resources is created for this?",
       "options_es": [
-        "Base de datos en este contexto",
-        "Máquinas virtuales configurables",
-        "Solo almacenamiento de forma predeterminada",
-        "Solo redes"
+        "Un grupo de seguridad de red y un equilibrador de carga, ambos obligatorios",
+        "Una puerta de enlace VPN y un circuito ExpressRoute hacia una red local",
+        "Una interfaz de red, una dirección IP y una red virtual con subredes",
+        "Una cuenta de almacenamiento, un Key Vault y una zona de Azure DNS"
       ],
       "options_en": [
-        "Database",
-        "Configurable virtual machines",
-        "Storage only",
-        "Networking only"
+        "A network security group and a load balancer, both mandatory",
+        "A VPN gateway plus an ExpressRoute circuit linked to an on-premises network",
+        "A network interface, an IP address, and a virtual network with subnets",
+        "A storage account, a Key Vault, and an Azure DNS zone"
       ],
-      "correct_index": 1,
-      "explanation_es": "Azure Virtual Machines proporciona máquinas virtuales bajo demanda cuyo sistema operativo, tamaño y software se pueden configurar libremente, lo que da control total tipo IaaS. No son 'solo almacenamiento' ni 'solo redes': esos son otros servicios (Storage, VNet) que las VMs pueden usar, pero no las definen.",
-      "explanation_en": "Azure Virtual Machines provisions on-demand VMs whose operating system, size and software the customer fully configures, giving IaaS-level control. It is not 'storage only' or 'networking only': those are separate services (Storage, VNet) a VM can use, but they do not define it.",
-      "source": "Microsoft Learn: https://learn.microsoft.com/en-us/training/paths/azure-fundamentals/"
+      "correct_index": 2,
+      "explanation_es": "La documentación de Microsoft indica que, para dar soporte a la comunicación con una máquina virtual, se crean interfaces de red, direcciones IP y una red virtual con sus subredes. Los grupos de seguridad de red y los equilibradores de carga son recursos opcionales, no obligatorios. Una puerta de enlace VPN o un circuito ExpressRoute sirven para conectar con redes locales, y una cuenta de almacenamiento, un Key Vault o una zona de Azure DNS no forman parte de los recursos básicos de comunicación de la máquina.",
+      "explanation_en": "Microsoft documentation states that, to support communication with a virtual machine, you create network interfaces, IP addresses, and a virtual network with its subnets. Network security groups and load balancers are optional resources, not mandatory ones. A VPN gateway or an ExpressRoute circuit serves to connect to on-premises networks, and a storage account, a Key Vault, or an Azure DNS zone are not part of the basic communication resources of the machine.",
+      "source": "Microsoft Learn — Virtual networks and virtual machines in Azure (https://learn.microsoft.com/en-us/azure/virtual-network/network-overview)"
     },
     {
       "id": "q4401026",
       "skill_id": "sk440201",
       "type": "multiple_choice",
-      "question_es": "¿Qué es Azure App Service?",
-      "question_en": "What is App Service?",
+      "question_es": "Una empresa desasigna cada noche una máquina virtual para dejar de pagar por el cómputo. Tras desasignarla, ¿qué recursos siguen generando cargos?",
+      "question_en": "A company deallocates a virtual machine every night to stop paying for compute. After the deallocation, which resources continue to incur charges?",
       "options_es": [
-        "Almacenamiento según la especificación",
-        "Análisis",
-        "Plataforma web/móvil",
-        "BD NoSQL"
+        "Los núcleos de procesador que la máquina virtual usaba al ejecutarse",
+        "La infraestructura de host que se había asignado a la máquina virtual",
+        "Ninguno, porque todos los recursos vinculados a la máquina dejan de facturarse",
+        "Los discos conectados y los recursos de red asociados a la máquina virtual"
       ],
       "options_en": [
-        "Storage",
-        "Analytics",
-        "Web/mobile platform",
-        "NoSQL database"
+        "The processor cores that the virtual machine used while running",
+        "The host infrastructure that was allocated to the virtual machine",
+        "Nothing at all, because every resource linked to the machine stops billing",
+        "The attached disks and the networking resources of the virtual machine"
       ],
-      "correct_index": 2,
-      "explanation_es": "Azure App Service es una plataforma PaaS pensada para alojar aplicaciones web, API y móviles sin gestionar servidores. No es una base de datos NoSQL ni un servicio de analítica; esas capacidades las cubren Cosmos DB o Azure Synapse, respectivamente.",
-      "explanation_en": "Azure App Service is a PaaS platform for hosting web, API and mobile apps without managing servers. It is not a NoSQL database or an analytics service; those roles belong to Cosmos DB and Azure Synapse respectively.",
-      "source": "Microsoft Learn: https://learn.microsoft.com/en-us/training/paths/azure-fundamentals/"
+      "correct_index": 3,
+      "explanation_es": "Cuando una máquina virtual se desasigna, se apaga y se libera la infraestructura de host subyacente, así que los recursos de cómputo dejan de facturarse. La documentación de Microsoft indica, sin embargo, que otros recursos como los discos y la red siguen generando cargos. Los núcleos de procesador y la infraestructura de host son justo lo que se libera, por lo que ya no se cobran. Tampoco es cierto que todo deje de facturarse, porque los discos y los recursos de red permanecen.",
+      "explanation_en": "When a virtual machine is deallocated, it is powered off and the underlying host infrastructure is released, so the compute resources stop being billed. Microsoft documents, however, that other resources such as disks and networking continue to incur charges. The processor cores and the host infrastructure are exactly what is released, so they no longer bill. It is also false that everything stops billing, because the disks and networking remain.",
+      "source": "Microsoft Learn — Cost Optimization workbook (https://learn.microsoft.com/en-us/azure/advisor/advisor-workbook-cost-optimization#compute)"
     },
     {
       "id": "q4401027",
@@ -73,24 +73,24 @@
       "id": "q4401028",
       "skill_id": "sk440201",
       "type": "multiple_choice",
-      "question_es": "¿Qué es Azure Functions?",
-      "question_en": "What is Functions?",
+      "question_es": "Una máquina virtual de Azure está alcanzando el límite de ancho de banda de red saliente de su tamaño. El equipo planea conectarle varias interfaces de red más para obtener más ancho de banda. ¿Qué debe esperar el equipo?",
+      "question_en": "An Azure virtual machine is reaching the outbound network bandwidth limit of its size. The team plans to attach several more network interfaces to it to get more bandwidth. What should the team expect?",
       "options_es": [
-        "VMs dedicadas en este contexto",
-        "Almacenamiento",
-        "Computación sin servidor",
-        "BD relacional"
+        "El límite no cambia, porque el ancho de banda se asigna por máquina virtual y no por interfaz",
+        "Cada interfaz añadida recibe su propio ancho de banda, así que el límite total crece con cada una",
+        "Solo el tráfico entrante cuenta para el límite, así que las interfaces extra no influyen",
+        "El límite solo afecta al tráfico que sale de Azure, no al enviado a otras máquinas virtuales"
       ],
       "options_en": [
-        "Dedicated VMs",
-        "Storage",
-        "Serverless computing",
-        "Relational database"
+        "The limit does not change, because bandwidth is allocated per VM and not per interface",
+        "Each added interface gets its own bandwidth, so the total limit grows with every interface",
+        "Only inbound traffic counts toward the limit, so extra interfaces make no difference",
+        "The limit applies only to traffic leaving Azure, not to traffic sent to other VMs"
       ],
-      "correct_index": 2,
-      "explanation_es": "Azure Functions es un servicio de computación sin servidor (serverless): el código se ejecuta en respuesta a eventos y Azure aprovisiona los recursos automáticamente, sin que el usuario gestione VMs. No es una base de datos relacional ni requiere VMs dedicadas, que es justamente lo que este modelo evita.",
-      "explanation_en": "Azure Functions is a serverless compute service: code runs in response to events and Azure provisions resources automatically, with no VMs for the user to manage. It is not a relational database, and it specifically avoids dedicated VMs, which is the opposite of what this option claims.",
-      "source": "Microsoft Learn: https://learn.microsoft.com/en-us/training/paths/azure-fundamentals/"
+      "correct_index": 0,
+      "explanation_es": "La documentación de Microsoft indica que el ancho de banda se asigna a cada máquina virtual como la suma del tráfico saliente de todas sus interfaces de red, por lo que añadir interfaces no lo aumenta. No es cierto que cada interfaz reciba su propio límite. El tráfico entrante no se mide ni se limita directamente, de modo que el límite se refiere al saliente. Además, todo el tráfico que sale de la máquina cuenta, sea cual sea el destino, incluso otra máquina de la misma red virtual. Para obtener más ancho de banda hay que elegir un tamaño de máquina mayor.",
+      "explanation_en": "Microsoft documentation states that bandwidth is allocated to each virtual machine as the sum of all outbound traffic across its network interfaces, so adding interfaces does not raise it. It is not true that each interface gets its own limit. Inbound traffic is not measured or limited directly, so the limit refers to outbound traffic. Also, all traffic leaving the machine counts, whatever the destination, even another VM in the same virtual network. To get more bandwidth, the team needs a larger VM size.",
+      "source": "Microsoft Learn — Virtual machine network bandwidth (https://learn.microsoft.com/en-us/azure/virtual-network/virtual-machine-network-throughput)"
     },
     {
       "id": "q4401029",
@@ -119,24 +119,24 @@
       "id": "q4401030",
       "skill_id": "sk440201",
       "type": "multiple_choice",
-      "question_es": "¿Qué es Container Instances?",
-      "question_en": "What is Container Instances?",
+      "question_es": "Una empresa ya ejecuta sus máquinas virtuales en una red virtual de Azure y quiere añadir a esa misma red un clúster de Kubernetes y grupos de máquinas virtuales con escalado automático. ¿Qué admite Azure?",
+      "question_en": "A company already runs its virtual machines in an Azure virtual network and wants to add a Kubernetes cluster and groups of automatically scaled virtual machines to that same network. What does Azure support?",
       "options_es": [
-        "Ejecución rápida",
-        "Solo VMs en general",
-        "Base de datos",
-        "Almacenamiento"
+        "Solo máquinas virtuales y los discos conectados a ellas",
+        "También otros recursos, como Azure Kubernetes Service y Virtual Machine Scale Sets",
+        "Solo recursos de red, como equilibradores de carga y grupos de seguridad de red",
+        "Cuentas de Azure Storage y bases de datos de Azure SQL, que pasan a estar dentro de la red virtual"
       ],
       "options_en": [
-        "Fast execution",
-        "VMs only",
-        "Database",
-        "Storage"
+        "Only virtual machines and the disks attached to them",
+        "Other resources too, such as Azure Kubernetes Service and Virtual Machine Scale Sets",
+        "Only networking resources, such as load balancers and network security groups",
+        "Azure Storage accounts and Azure SQL databases, which are then placed inside the virtual network"
       ],
-      "correct_index": 0,
-      "explanation_es": "Azure Container Instances (ACI) permite ejecutar contenedores de forma rápida y sin tener que aprovisionar ni administrar máquinas virtuales, ideal para cargas de trabajo aisladas y efímeras. La opción 'solo VMs en general' es incorrecta porque ACI existe precisamente para evitar la gestión de VMs.",
-      "explanation_en": "Azure Container Instances (ACI) runs containers quickly without provisioning or managing virtual machines, which suits isolated, short-lived workloads. 'Just VMs in general' is wrong because ACI exists precisely to avoid VM management.",
-      "source": "Microsoft Learn: https://learn.microsoft.com/en-us/training/paths/azure-fundamentals/"
+      "correct_index": 1,
+      "explanation_es": "Azure permite desplegar en una red virtual las máquinas virtuales y también otros tipos de recursos; la documentación de Microsoft cita como ejemplos App Service Environments, Azure Kubernetes Service y Virtual Machine Scale Sets. Por eso la red no se limita a máquinas virtuales y sus discos, ni a recursos de red como equilibradores o grupos de seguridad. Las cuentas de Azure Storage y Azure SQL Database no se despliegan dentro de la red: se accede a ellas desde la red mediante puntos de conexión de servicio.",
+      "explanation_en": "Azure lets you deploy virtual machines and other types of resources in a virtual network; Microsoft documentation gives App Service Environments, Azure Kubernetes Service and Virtual Machine Scale Sets as examples. So the network is not limited to virtual machines and their disks, nor to networking resources such as load balancers or security groups. Azure Storage accounts and Azure SQL Database are not deployed inside the network: they are reached from it through service endpoints.",
+      "source": "Microsoft Learn — What is Azure Virtual Network? (https://learn.microsoft.com/en-us/azure/virtual-network/virtual-networks-overview#communicate-between-azure-resources)"
     },
     {
       "id": "q4401031",
@@ -280,24 +280,24 @@
       "id": "q4401037",
       "skill_id": "sk440203",
       "type": "multiple_choice",
-      "question_es": "¿Qué es Azure File Shares?",
-      "question_en": "What is File Shares?",
+      "question_es": "Una empresa está creando su primera cuenta de almacenamiento en Azure Portal. Guardará blobs, recursos compartidos de archivos, colas y tablas juntos en una sola cuenta y quiere el tipo de cuenta que recomienda Microsoft. ¿Qué tipo debería elegir?",
+      "question_en": "A company is creating its first storage account in the Azure portal. It will keep blobs, file shares, queues, and tables together in a single account, and it wants the account kind that Microsoft recommends. Which kind should it choose?",
       "options_es": [
-        "Solo lectura de forma predeterminada",
-        "Almacenamiento compartido",
-        "VMs",
-        "BD"
+        "Una cuenta premium de blobs en bloques, especializada en datos de blobs en bloques sobre SSD",
+        "Una cuenta premium de recursos compartidos de archivos, especializada en esos recursos sobre SSD",
+        "Una cuenta de uso general v2, que Microsoft recomienda y admite blobs, archivos, colas y tablas",
+        "Una cuenta BlobStorage heredada, un tipo antiguo que solo guarda blobs en bloques y de anexión"
       ],
       "options_en": [
-        "Read-only",
-        "Shared storage",
-        "VMs",
-        "Database"
+        "A premium block blobs account, specialized in block blob data stored on SSDs",
+        "A premium file shares account, specialized in file shares stored on SSDs",
+        "A general-purpose v2 account, recommended for blobs, files, queues, and tables",
+        "A legacy BlobStorage account, an older kind that holds only block blobs and append blobs"
       ],
-      "correct_index": 1,
-      "explanation_es": "Azure File Shares ofrece almacenamiento de archivos compartido y accesible mediante los protocolos estándar SMB y NFS, tanto desde la nube como on-premises. No son VMs ni una base de datos, y tampoco están limitados a solo lectura por defecto, ya que admiten lectura y escritura normales.",
-      "explanation_en": "Azure File Shares provides shared file storage accessible over the standard SMB and NFS protocols, from both the cloud and on-premises. It is not VMs or a database, and it is not read-only by default, since normal read and write access is supported.",
-      "source": "Microsoft Learn: https://learn.microsoft.com/en-us/training/paths/azure-fundamentals/"
+      "correct_index": 2,
+      "explanation_es": "Microsoft recomienda una cuenta de almacenamiento de uso general v2 (StorageV2), que es el tipo con el que se guardan blobs, archivos, colas y tablas en una misma cuenta. Las cuentas premium de blobs en bloques y de recursos compartidos de archivos están especializadas en un único tipo de datos sobre SSD, así que no sirven para combinar los cuatro servicios. Una cuenta BlobStorage heredada solo guarda blobs en bloques y de anexión, por lo que no puede contener recursos compartidos de archivos, colas ni tablas, y tampoco es el tipo que Microsoft recomienda para cuentas nuevas.",
+      "explanation_en": "Microsoft recommends a general-purpose v2 (StorageV2) storage account, which is the kind used to hold blobs, files, queues, and tables in one account. The premium block blobs and premium file shares kinds are specialized accounts for a single type of data on SSDs, so they do not suit a mix of all four services. A legacy BlobStorage account only stores block blobs and append blobs, so it cannot hold file shares, queues, or tables, and it is not the kind Microsoft recommends for new accounts.",
+      "source": "Microsoft Learn — Tutorial: Build a highly available application with Blob storage (https://learn.microsoft.com/en-us/azure/storage/blobs/storage-create-geo-redundant-storage#create-a-storage-account)"
     },
     {
       "id": "q4401038",
@@ -326,47 +326,47 @@
       "id": "q4401039",
       "skill_id": "sk440202",
       "type": "multiple_choice",
-      "question_es": "¿Qué es Azure Virtual Network?",
-      "question_en": "What is Virtual Network?",
+      "question_es": "Una empresa tiene dos redes virtuales de Azure y una red local, y planea conectarlas entre sí. ¿Qué debe cumplirse respecto al espacio de direcciones de cada red que se conecta?",
+      "question_en": "A company has two Azure virtual networks and an on-premises network, and it plans to connect them to one another. What must be true of the address space of each network that is connected?",
       "options_es": [
-        "Red física de forma predeterminada",
-        "Aislamiento lógico",
-        "Base de datos",
-        "Internet pública"
+        "Todas las redes deben usar el mismo intervalo de direcciones, para que el tráfico se enrute igual",
+        "Cada red debe usar un intervalo de direcciones públicas registrado en Microsoft",
+        "Solo la red local necesita un intervalo distinto; las redes virtuales comparten uno",
+        "Cada una debe tener su propio espacio de direcciones único, sin solapamiento entre ellas"
       ],
       "options_en": [
-        "Physical network",
-        "Logical isolation",
-        "Database",
-        "Public internet"
+        "Every network must use the same address range, so that traffic is routed identically",
+        "Each network must use a public address range registered with Microsoft",
+        "Only the on-premises network needs a distinct range; the virtual networks share one",
+        "Each one must have its own unique address space, with no overlap between them"
       ],
-      "correct_index": 1,
-      "explanation_es": "Una Azure Virtual Network (VNet) proporciona aislamiento lógico dentro de la nube de Azure, permitiendo definir un espacio de direcciones privado y controlar la comunicación entre recursos. No es una red física ni una base de datos, y tampoco es simplemente Internet pública, ya que su propósito es precisamente aislar los recursos de ella.",
-      "explanation_en": "An Azure Virtual Network (VNet) provides logical isolation within Azure, letting you define a private address space and control communication between resources. It is not a physical network or a database, nor is it simply the public internet, since its whole purpose is to isolate resources from it.",
-      "source": "Microsoft Learn: https://learn.microsoft.com/en-us/training/paths/azure-fundamentals/"
+      "correct_index": 3,
+      "explanation_es": "La documentación de Microsoft indica que cada red virtual que se conecta a otra red virtual o a una red local debe tener un espacio de direcciones único, de modo que los intervalos no pueden solaparse. Usar el mismo intervalo en todas es falso porque con intervalos idénticos no se podría saber a qué red pertenece una dirección de destino. Exigir un intervalo público registrado en Microsoft es falso porque las redes virtuales suelen usar intervalos privados en formato CIDR, como 10.0.0.0/16. Eximir a las redes virtuales de la unicidad es falso porque el requisito se aplica a todas las redes que se conectan, no solo a la local.",
+      "explanation_en": "Microsoft documents that each virtual network connected to another virtual network or to an on-premises network must have a unique address space, so the ranges cannot overlap. Using the same range everywhere is wrong because identical ranges would make it impossible to tell which network a destination address belongs to. Requiring a public range registered with Microsoft is wrong because virtual networks normally use private ranges in CIDR format, such as 10.0.0.0/16. Exempting the virtual networks from uniqueness is wrong because the requirement applies to every network being connected, not only the on-premises one.",
+      "source": "Microsoft Learn — Plan virtual networks (https://learn.microsoft.com/en-us/azure/virtual-network/virtual-network-vnet-plan-design-arm#virtual-networks)"
     },
     {
       "id": "q4401040",
       "skill_id": "sk440202",
       "type": "multiple_choice",
-      "question_es": "¿Qué es una subred?",
-      "question_en": "What is a subnet?",
+      "question_es": "Un arquitecto de redes evalúa Azure ExpressRoute para conectar el centro de datos de su empresa con Azure. Sabe que ExpressRoute forma parte de la categoría Hybrid Connectivity de Azure y quiere comparar sus características con las de otros servicios de esa misma categoría. ¿Qué dos servicios completan esa categoría?",
+      "question_en": "A network architect is evaluating Azure ExpressRoute to connect the company datacenter with Azure. They know ExpressRoute is part of the Hybrid Connectivity category of Azure services and want to compare it with other services in that same category. Which two services complete that category?",
       "options_es": [
-        "Servicio nube en general",
-        "Red pública",
-        "VM",
-        "División lógica"
+        "Azure VPN Gateway y Azure Virtual WAN",
+        "Azure Firewall y Azure Web Application Firewall",
+        "Azure Load Balancer y Azure Traffic Manager",
+        "Azure DNS y Azure Network Watcher"
       ],
       "options_en": [
-        "Cloud service",
-        "Public network",
-        "VM",
-        "Logical division"
+        "Azure VPN Gateway and Azure Virtual WAN",
+        "Azure Firewall and Azure Web Application Firewall",
+        "Azure Load Balancer and Azure Traffic Manager",
+        "Azure DNS and Azure Network Watcher"
       ],
-      "correct_index": 3,
-      "explanation_es": "Una subred es una división lógica dentro del espacio de direcciones de una VNet, usada para segmentar y organizar los recursos y aplicar políticas de seguridad por grupo. No es un servicio de nube en sí, ni una red pública ni una VM: es una partición interna de la red virtual.",
-      "explanation_en": "A subnet is a logical division within a VNet's address space, used to segment and organize resources and apply security policies per group. It is not a cloud service itself, not a public network, and not a VM: it is an internal partition of the virtual network.",
-      "source": "Microsoft Learn: https://learn.microsoft.com/en-us/training/paths/azure-fundamentals/"
+      "correct_index": 0,
+      "explanation_es": "Correcta: según la documentación de Microsoft, ExpressRoute es uno de los servicios de la categoría Hybrid Connectivity de Azure, y los otros son VPN Gateway y Virtual WAN; cada uno tiene sus propias características y casos de uso. Incorrecta la opción de Azure Firewall y Web Application Firewall: son servicios de seguridad de red, no de conectividad híbrida. Incorrecta la de Load Balancer y Traffic Manager: son servicios de distribución de tráfico. Incorrecta la de Azure DNS y Network Watcher: uno resuelve nombres y el otro supervisa y diagnostica la red, y ninguno conecta redes locales con Azure.",
+      "explanation_en": "Correct: Microsoft's documentation lists ExpressRoute as one of the services that make up the Hybrid Connectivity category in Azure, and the others are VPN Gateway and Virtual WAN; each has its own features and use cases. The Azure Firewall and Web Application Firewall option is wrong: those are network security services, not hybrid connectivity. The Load Balancer and Traffic Manager option is wrong: those distribute traffic. The Azure DNS and Network Watcher option is wrong: one resolves names and the other monitors and diagnoses the network, and neither connects on-premises networks to Azure.",
+      "source": "Microsoft Learn — What is Azure ExpressRoute? (https://learn.microsoft.com/en-us/azure/expressroute/expressroute-introduction)"
     },
     {
       "id": "q4401041",
@@ -395,24 +395,24 @@
       "id": "q4401042",
       "skill_id": "sk440202",
       "type": "multiple_choice",
-      "question_es": "¿Qué es Azure Load Balancer?",
-      "question_en": "What is Load Balancer?",
+      "question_es": "Una empresa quiere extender su red local hacia la nube de Microsoft mediante una conexión privada, que no pase por la red pública de Internet, y que llegue tanto a Microsoft Azure como a Microsoft 365. ¿Qué servicio encaja?",
+      "question_en": "A company wants to extend its on-premises network into the Microsoft cloud over a private connection that does not go over the public internet, and that reaches both Microsoft Azure and Microsoft 365. Which service fits?",
       "options_es": [
-        "BD",
-        "Almacenamiento caché",
-        "Distribuir tráfico",
-        "Contenedores"
+        "Azure VPN Gateway, que cifra el tráfico a través de Internet",
+        "Azure ExpressRoute, que conecta la red con Microsoft Azure y con Microsoft 365",
+        "Emparejamiento de redes virtuales, que une dos redes virtuales de Azure entre sí",
+        "Azure Traffic Manager, que enruta solicitudes DNS entre puntos de conexión de varias regiones"
       ],
       "options_en": [
-        "Database",
-        "Cache storage",
-        "Distribute traffic",
-        "Containers"
+        "Azure VPN Gateway, which tunnels encrypted traffic over the public internet",
+        "Azure ExpressRoute, which connects the network to Microsoft Azure and Microsoft 365",
+        "Virtual network peering, which links two Azure virtual networks to each other",
+        "Azure Traffic Manager, which routes DNS requests among endpoints in different regions"
       ],
-      "correct_index": 2,
-      "explanation_es": "Azure Load Balancer distribuye el tráfico de red entrante entre varias instancias de un backend para mejorar disponibilidad y rendimiento. No es una base de datos ni un servicio de contenedores, y tampoco es 'almacenamiento caché', que es una función distinta cubierta por servicios como Azure Cache for Redis.",
-      "explanation_en": "Azure Load Balancer distributes incoming network traffic across multiple backend instances to improve availability and performance. It is not a database or a container service, and it is not 'cache storage', a distinct function covered by services like Azure Cache for Redis.",
-      "source": "Microsoft Learn: https://learn.microsoft.com/en-us/training/paths/azure-fundamentals/"
+      "correct_index": 1,
+      "explanation_es": "Azure ExpressRoute extiende las redes locales hacia la nube de Microsoft mediante una conexión privada con ayuda de un proveedor de conectividad, y permite establecer conexiones con servicios en la nube de Microsoft como Azure y Microsoft 365. VPN Gateway envía el tráfico cifrado a través de la red pública de Internet, así que no cumple el requisito de una conexión privada. El emparejamiento de redes virtuales solo conecta redes virtuales de Azure entre sí y no enlaza una red local con Microsoft 365. Traffic Manager es un equilibrador de carga basado en DNS y no ofrece conectividad de red.",
+      "explanation_en": "Azure ExpressRoute extends on-premises networks into the Microsoft cloud over a private connection with the help of a connectivity provider, and it lets you establish connections to Microsoft cloud services such as Azure and Microsoft 365. VPN Gateway sends encrypted traffic over the public internet, so it does not meet the requirement of a private connection. Virtual network peering only connects Azure virtual networks to each other and does not link an on-premises network to Microsoft 365. Traffic Manager is a DNS-based traffic load balancer and does not provide network connectivity.",
+      "source": "Microsoft Learn — What is Azure ExpressRoute? (https://learn.microsoft.com/en-us/azure/expressroute/expressroute-introduction)"
     },
     {
       "id": "q4401066",
@@ -441,47 +441,47 @@
       "id": "q4401043",
       "skill_id": "sk440205",
       "type": "multiple_choice",
-      "question_es": "¿Qué es Azure CDN?",
-      "question_en": "What is Azure CDN?",
+      "question_es": "Una empresa ejecuta clústeres de Azure Kubernetes Service e instancias de Azure Firewall en una región con zonas de disponibilidad. Quiere un servicio de Azure que analice sus despliegues existentes y le dé orientación personalizada para repartirlos entre zonas y lograr mayor tolerancia a errores. ¿Qué servicio encaja?",
+      "question_en": "A company runs Azure Kubernetes Service clusters and Azure Firewall instances in a region that has availability zones. It wants an Azure service that analyzes its existing deployments and gives personalized guidance on spreading them across zones for better fault tolerance. Which service fits?",
       "options_es": [
-        "Almacenamiento en general",
-        "Base de datos",
-        "VMs",
-        "Red de distribución"
+        "Azure Service Health, que le avisa de incidentes de Azure que afectan a sus recursos",
+        "Azure Cost Management, que analiza el gasto y sugiere presupuestos para controlarlo",
+        "Azure Advisor, que recomienda repartir los despliegues por zonas de disponibilidad",
+        "Microsoft Defender for Cloud, que puntúa la postura de seguridad de sus recursos"
       ],
       "options_en": [
-        "Storage",
-        "Database",
-        "VMs",
-        "Distribution network"
+        "Azure Service Health, which alerts it to Azure incidents that affect its resources",
+        "Azure Cost Management, which analyzes spending and suggests budgets to control it",
+        "Azure Advisor, which recommends configuring deployments to use availability zones",
+        "Microsoft Defender for Cloud, which scores the security posture of its resources"
       ],
-      "correct_index": 3,
-      "explanation_es": "Azure CDN es una red de distribución de contenido: cachea contenido estático en puntos de presencia distribuidos geográficamente para reducir la latencia de entrega a los usuarios finales. No es almacenamiento, ni base de datos, ni un servicio de VMs; su rol específico es la entrega de contenido cerca del usuario.",
-      "explanation_en": "Azure CDN is a content delivery network: it caches static content at geographically distributed points of presence to reduce latency when serving end users. It is not storage, not a database, and not a VM service; its specific role is delivering content close to the user.",
-      "source": "Microsoft Learn: https://learn.microsoft.com/en-us/training/paths/azure-fundamentals/"
+      "correct_index": 2,
+      "explanation_es": "Azure Advisor incluye recomendaciones que guían la configuración de los despliegues, como clústeres de AKS, puertas de enlace VPN y Azure Firewall, para usar zonas de disponibilidad y mejorar la tolerancia a errores y la disponibilidad. Azure Service Health informa de incidentes y mantenimientos de los servicios de Azure que afectan a sus recursos, pero no aconseja cómo diseñar los despliegues. Azure Cost Management se centra en analizar y controlar el gasto, no en la resiliencia. Microsoft Defender for Cloud evalúa la postura de seguridad de los recursos, no su configuración de zonas.",
+      "explanation_en": "Azure Advisor includes recommendations that guide you in configuring deployments, such as AKS clusters, VPN gateways, and Azure Firewall, to use availability zones for improved fault tolerance and availability. Azure Service Health informs about Azure service incidents and planned maintenance that affect your resources, but it does not advise on how to architect your deployments. Azure Cost Management focuses on analyzing and controlling spending, not on resiliency. Microsoft Defender for Cloud evaluates the security posture of resources, not their zone configuration.",
+      "source": "Microsoft Learn — New in Azure Advisor (https://learn.microsoft.com/en-us/azure/advisor/advisor-release-notes#new-recommendations-for-zone-resiliency)"
     },
     {
       "id": "q4401044",
       "skill_id": "sk440205",
       "type": "multiple_choice",
-      "question_es": "¿Beneficio de Front Door?",
-      "question_en": "Benefit of Front Door?",
+      "question_es": "Un compañero nuevo en Azure oye que la empresa desplegará su carga de trabajo en la región West Europe. Pregunta en qué consiste físicamente una región de Azure. ¿Qué descripción es correcta?",
+      "question_en": "A colleague who is new to Azure hears that the company will deploy its workload to the West Europe region. The colleague asks what an Azure region physically consists of. Which description is correct?",
       "options_es": [
-        "VMs en la mayoría de los casos",
-        "Enrutamiento global",
-        "Código",
-        "Almacenamiento"
+        "Un único edificio de datacenter que aloja todos los servicios de Azure de un país",
+        "Un límite de facturación que agrupa todas las suscripciones de una empresa",
+        "Un conjunto de datacenters repartidos entre continentes y unidos solo por internet público",
+        "Un conjunto de datacenters desplegados dentro de un perímetro definido por la latencia"
       ],
       "options_en": [
-        "VMs",
-        "Global routing",
-        "Code",
-        "Storage"
+        "A single datacenter building that hosts every Azure service in one country",
+        "A billing boundary that groups the subscriptions of a company",
+        "A set of datacenters spread across continents and linked only over the public internet",
+        "A set of datacenters deployed within a latency-defined perimeter"
       ],
-      "correct_index": 1,
-      "explanation_es": "El beneficio principal de Azure Front Door es el enrutamiento global de tráfico HTTP/HTTPS, dirigiendo a los usuarios al backend más cercano y saludable disponible. No es un servicio de VMs ni de almacenamiento, ni un lenguaje o herramienta de código; opera en la capa de aplicación como balanceador global.",
-      "explanation_en": "The main benefit of Azure Front Door is global HTTP/HTTPS traffic routing, directing users to the nearest healthy available backend. It is not a VM or storage service, nor code/tooling of any kind; it operates at the application layer as a global load balancer.",
-      "source": "Microsoft Learn: https://learn.microsoft.com/en-us/training/paths/azure-fundamentals/"
+      "correct_index": 3,
+      "explanation_es": "Una región de Azure es un conjunto de datacenters desplegados dentro de un perímetro definido por la latencia, por eso los recursos de una región se comunican con baja latencia. No es un único edificio: una región agrupa varios datacenters y Azure tiene muchas regiones en todo el mundo, no una por país. No es un límite de facturación: ese papel corresponde a las suscripciones y las cuentas de facturación, que no están ligadas a una región. No es un conjunto de datacenters dispersos entre continentes: los datacenters de una región están próximos dentro de un mismo perímetro, y las regiones se interconectan mediante una red dedicada de baja latencia, no solo por internet público.",
+      "explanation_en": "An Azure region is a set of datacenters deployed within a latency-defined perimeter, which is why resources in a region can communicate with low latency. It is not a single building: a region groups several datacenters, and Azure has many regions around the world rather than one per country. It is not a billing boundary: that role belongs to subscriptions and billing accounts, which are not tied to a region. It is not a set of datacenters scattered across continents: the datacenters of a region sit close together inside one perimeter, and the regions are interconnected through a dedicated low-latency network, not only over the public internet.",
+      "source": "Microsoft Learn — Business continuity and disaster recovery for Azure Data Factory and Azure Synapse Analytics pipelines (https://learn.microsoft.com/en-us/azure/data-factory/pipelines-disaster-recovery#workflow)"
     },
     {
       "id": "q440201_007",

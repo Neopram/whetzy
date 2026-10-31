@@ -4,24 +4,24 @@
       "id": "q4401045",
       "skill_id": "sk440301",
       "type": "multiple_choice",
-      "question_es": "¿Qué es Azure Advisor?",
-      "question_en": "What is Advisor?",
+      "question_es": "Una responsable de equipo debe crear y administrar presupuestos y exportaciones de costos de una suscripción, pero la empresa quiere concederle solo el acceso estrictamente necesario. ¿Qué rol integrado recomienda Microsoft para este caso?",
+      "question_en": "A team lead must create and manage budgets and cost exports for a subscription, but the company wants to grant only the access that is strictly necessary. Which built-in role does Microsoft recommend for this case?",
       "options_es": [
-        "Herramienta almacenamiento como resultado",
-        "Recomendaciones optimización",
-        "VM",
-        "Base de datos"
+        "Reader, que da acceso de solo lectura a todo lo del ámbito",
+        "Owner, que da acceso total a todo lo del ámbito, incluido el control de acceso",
+        "Cost Management Reader, que da acceso de solo lectura a los datos de costos y las recomendaciones",
+        "Cost Management Contributor, que permite crear y administrar presupuestos y exportaciones"
       ],
       "options_en": [
-        "Storage tool",
-        "Optimization recommendations",
-        "VM",
-        "Database"
+        "Reader, which gives view-only access to everything in the scope",
+        "Owner, which gives full access to everything in the scope, including access control",
+        "Cost Management Reader, which gives view-only access to cost data and recommendations",
+        "Cost Management Contributor, which lets users create and manage budgets and exports"
       ],
-      "correct_index": 1,
-      "explanation_es": "Azure Advisor analiza la configuración y el uso de los recursos y genera recomendaciones personalizadas para optimizar costes, seguridad, fiabilidad, rendimiento y excelencia operativa. No es una herramienta de almacenamiento ni una máquina virtual: no aprovisiona infraestructura, solo evalúa la que ya existe y sugiere mejoras.",
-      "explanation_en": "Azure Advisor analyzes resource configuration and usage and produces personalized recommendations to optimize cost, security, reliability, performance, and operational excellence. It is not a storage tool or a virtual machine: it provisions nothing, it only evaluates existing resources and suggests improvements.",
-      "source": "Microsoft Learn: https://learn.microsoft.com/en-us/training/paths/azure-fundamentals/"
+      "correct_index": 3,
+      "explanation_es": "Microsoft recomienda Cost Management Contributor como el rol de privilegio mínimo: permite crear y administrar presupuestos y exportaciones sin conceder más permisos de los necesarios. Reader y Cost Management Reader son roles de solo lectura, así que no permiten crear ni administrar presupuestos ni exportaciones. Owner sí podría hacerlo, pero concede acceso total, incluido el control de acceso, muy por encima de lo que exige el principio de privilegio mínimo.",
+      "explanation_en": "Microsoft recommends Cost Management Contributor as the least-privilege role: it lets users create and manage budgets and exports without granting more permissions than needed. Reader and Cost Management Reader are view-only roles, so they cannot create or manage budgets or exports. Owner could do it, but it grants full access, including access control, far beyond what the least-privilege principle calls for.",
+      "source": "Microsoft Learn — Understand and work with scopes (https://learn.microsoft.com/en-us/azure/cost-management-billing/costs/understand-work-scopes#roles-used-in-cost-management-on-rbac-scopes)"
     },
     {
       "id": "q4401046",
@@ -50,24 +50,24 @@
       "id": "q4401047",
       "skill_id": "sk440301",
       "type": "multiple_choice",
-      "question_es": "¿Qué es Azure Monitor?",
-      "question_en": "What is Monitor?",
+      "question_es": "Una empresa con un Contrato Enterprise prepaga un compromiso monetario de Azure y quiere que los contactos de su cuenta de facturación reciban un aviso automático cuando ese saldo prepagado se agote. ¿Qué tipo de alerta de Cost Management ofrece esto?",
+      "question_en": "A company with an Enterprise Agreement prepays an Azure monetary commitment and wants the contacts on its billing account to be warned automatically as that prepaid balance runs low. Which type of Cost Management alert provides this?",
       "options_es": [
-        "BD relacional en general",
-        "Almacenamiento en este contexto",
-        "VM",
-        "Plataforma métricas y registros"
+        "Alertas de saldo de compromiso de EA, enviadas automáticamente a los contactos de la cuenta de facturación",
+        "Alertas de anomalías, que señalan un aumento o descenso inesperado del uso diario en una suscripción",
+        "Alertas programadas, que envían por correo una vista guardada de Cost Analysis con periodicidad diaria, semanal o mensual",
+        "Alertas de presupuesto, que avisan a los destinatarios cuando el gasto supera un umbral que define el equipo"
       ],
       "options_en": [
-        "Relational database",
-        "Storage",
-        "VM",
-        "Metrics and logs platform"
+        "EA commitment balance alerts, sent automatically to the notification contacts of the billing account",
+        "Anomaly alerts, which flag an unexpected spike or dip in daily usage on a subscription",
+        "Scheduled alerts, which email a saved Cost Analysis view on a daily, weekly, or monthly basis, with a chart attached",
+        "Budget alerts, which notify recipients when spending crosses a threshold the team defines"
       ],
-      "correct_index": 3,
-      "explanation_es": "Azure Monitor es la plataforma central de observabilidad de Azure: recopila, analiza y actúa sobre métricas y registros (logs) de recursos, aplicaciones e infraestructura. No es una base de datos relacional ni un servicio de almacenamiento de blobs; esos servicios almacenan datos de negocio, no telemetría operativa.",
-      "explanation_en": "Azure Monitor is Azure's central observability platform: it collects, analyzes, and acts on metrics and logs from resources, applications, and infrastructure. It is not a relational database or a blob storage service; those services store business data, not operational telemetry.",
-      "source": "Microsoft Learn: https://learn.microsoft.com/en-us/training/paths/azure-fundamentals/"
+      "correct_index": 0,
+      "explanation_es": "Las alertas de saldo de compromiso de EA se envían automáticamente a los contactos de notificación configurados en la cuenta de facturación del Contrato Enterprise cuando el saldo prepagado se ha usado al 90 % o al 100 %, por lo que cubren esta necesidad sin que nadie tenga que crearlas. Las alertas de anomalías no sirven, porque informan de cambios inesperados en el uso diario y no del estado de un compromiso prepagado. Las alertas programadas no sirven, porque solo entregan una vista guardada de Cost Analysis con una frecuencia fija y no dicen nada del saldo restante. Las alertas de presupuesto no sirven, porque comparan el gasto con un umbral que fija el equipo y no con el saldo del compromiso prepagado.",
+      "explanation_en": "EA commitment balance alerts are sent automatically to the notification contacts configured on the Enterprise Agreement billing account when the prepaid balance is 90% or 100% used, so they fit this need without anyone building them. Anomaly alerts are wrong because they report unexpected changes in daily usage, not the state of a prepaid commitment. Scheduled alerts are wrong because they only deliver a saved Cost Analysis view at a fixed frequency and say nothing about the remaining balance. Budget alerts are wrong because they compare spending with a threshold that the team sets, not with the prepaid commitment balance.",
+      "source": "Microsoft Learn — What is Microsoft Cost Management (https://learn.microsoft.com/en-us/azure/cost-management-billing/costs/overview-cost-management#monitor-costs-with-alerts)"
     },
     {
       "id": "q4401048",
@@ -142,24 +142,24 @@
       "id": "q4401051",
       "skill_id": "sk440302",
       "type": "multiple_choice",
-      "question_es": "¿Qué es Key Vault?",
-      "question_en": "What is Key Vault?",
+      "question_es": "Una empresa asigna una definición de Azure Policy que deniega los recursos sin una etiqueta obligatoria. Cuando un despliegue es bloqueado, quiere que la persona usuaria vea un texto propio que le explique el motivo. ¿Qué configuración de la asignación ofrece esto?",
+      "question_en": "A company assigns an Azure Policy definition that denies resources missing a required tag. When a deployment is blocked, the company wants the user to see its own explanatory text about the reason. Which assignment setting provides this?",
       "options_es": [
-        "VM",
-        "Almacenamiento blobs",
-        "BD relacional",
-        "Almacén secretos"
+        "Una tarea de corrección, que modifica los recursos ya existentes para que pasen a cumplir la norma",
+        "Un mensaje de no conformidad, un texto personalizado que se muestra al denegar un recurso o no cumplirlo",
+        "El modo de aplicación Deshabilitado, que permite probar el resultado sin activar el efecto de la política",
+        "Una exclusión, que retira recursos concretos del ámbito de la asignación"
       ],
       "options_en": [
-        "VM",
-        "Blob storage",
-        "Relational database",
-        "Secrets store"
+        "A remediation task, which alters resources that already exist so they become compliant",
+        "A non-compliance message, a custom text shown when a resource is denied or not compliant",
+        "Policy enforcement mode set to Disabled, which tests the outcome without triggering the effect",
+        "An exclusion, which removes selected resources from the scope of the assignment"
       ],
-      "correct_index": 3,
-      "explanation_es": "Azure Key Vault es un almacén seguro y centralizado para secretos, claves criptográficas y certificados. No es una máquina virtual ni un servicio de almacenamiento de blobs ni una base de datos relacional: esos servicios guardan datos de aplicación, mientras que Key Vault está diseñado específicamente para material sensible que necesita controles de acceso y auditoría reforzados.",
-      "explanation_en": "Azure Key Vault is a secure, centralized store for secrets, cryptographic keys, and certificates. It is not a virtual machine, a blob storage service, or a relational database: those services hold application data, while Key Vault is specifically designed for sensitive material that needs reinforced access controls and auditing.",
-      "source": "Microsoft Learn: https://learn.microsoft.com/en-us/training/paths/azure-fundamentals/"
+      "correct_index": 1,
+      "explanation_es": "El mensaje de no conformidad es un texto personalizado que se configura en la asignación y se muestra cuando se deniega un recurso o cuando un recurso no es conforme durante la evaluación normal, así que sirve para explicar el motivo del bloqueo. Una tarea de corrección actúa sobre recursos que ya existen para alterarlos, pero no muestra ningún texto al usuario. El modo de aplicación Deshabilitado sirve para probar el resultado de la política sin activar su efecto, de modo que ni siquiera bloquearía el despliegue. Una exclusión saca recursos del ámbito de la asignación, por lo que esos recursos dejarían de evaluarse en lugar de recibir una explicación.",
+      "explanation_en": "The non-compliance message is a custom text configured on the assignment and shown when a resource is denied or when a resource is non-compliant during regular evaluation, so it is what explains the reason for the block. A remediation task alters resources that already exist, but it shows no text to the user. Enforcement mode set to Disabled is used to test the outcome of the policy without triggering its effect, so it would not even block the deployment. An exclusion takes resources out of the scope of the assignment, so those resources would stop being evaluated instead of receiving an explanation.",
+      "source": "Microsoft Learn — Tutorial: Create and manage policies to enforce compliance (https://learn.microsoft.com/en-us/azure/governance/policy/tutorials/create-and-manage#assign-a-policy)"
     },
     {
       "id": "q4401052",
@@ -211,24 +211,24 @@
       "id": "q4401054",
       "skill_id": "sk440303",
       "type": "multiple_choice",
-      "question_es": "¿Qué es GDPR?",
-      "question_en": "What is GDPR?",
+      "question_es": "Un equipo escribe plantillas ARM y quiere comprobar, antes de desplegarlas, que cada una sigue las directrices recomendadas. ¿Qué herramienta existe para ello?",
+      "question_en": "A team writes ARM templates and wants to check, before deploying them, that each one follows the recommended guidelines. Which tool exists for this purpose?",
       "options_es": [
-        "Regulación datos personales",
-        "Servicio almacenamiento en la mayoría de los casos",
-        "VM",
-        "Protocolo red"
+        "Azure Advisor, que analiza los recursos ya desplegados y sugiere mejoras",
+        "Azure Policy, que bloquea todo despliegue cuya plantilla incumpla esas directrices",
+        "El kit de pruebas ARM (arm-ttk), un script de PowerShell que se descarga desde GitHub",
+        "Azure Monitor Logs, que analiza los archivos de plantilla tras cada despliegue completado"
       ],
       "options_en": [
-        "Personal data regulation",
-        "Storage service",
-        "VM",
-        "Network protocol"
+        "Azure Advisor, which scans deployed resources and suggests improvements",
+        "Azure Policy, which blocks any deployment whose template breaks those guidelines",
+        "The ARM template test kit (arm-ttk), a PowerShell script downloaded from GitHub",
+        "Azure Monitor Logs, which analyzes the template files after every deployment finishes"
       ],
-      "correct_index": 0,
-      "explanation_es": "El RGPD (GDPR) es la regulación de la Unión Europea sobre la protección de datos personales, que establece cómo deben recopilarse, procesarse y almacenarse esos datos. No es un servicio de almacenamiento, una máquina virtual ni un protocolo de red: es un marco legal, no una tecnología.",
-      "explanation_en": "GDPR is the European Union's regulation on the protection of personal data, establishing how such data must be collected, processed, and stored. It is not a storage service, a virtual machine, or a network protocol: it is a legal framework, not a technology.",
-      "source": "Microsoft Learn: https://learn.microsoft.com/en-us/training/paths/azure-fundamentals/"
+      "correct_index": 2,
+      "explanation_es": "La documentación de Microsoft indica que, para asegurar que una plantilla sigue las directrices recomendadas, se prueba con el kit de herramientas de plantillas ARM (arm-ttk), un script de PowerShell que se descarga de GitHub. Azure Advisor revisa recursos que ya existen en Azure, no los archivos de plantilla. Azure Policy evalúa los recursos que se despliegan, no comprueba las directrices de escritura de la plantilla. Azure Monitor Logs recoge datos de telemetría de recursos y no analiza el contenido de los archivos de plantilla.",
+      "explanation_en": "Microsoft documentation states that to ensure a template follows the recommended guidelines, you test it with the ARM template tool kit (arm-ttk), a PowerShell script downloaded from GitHub. Azure Advisor reviews resources that already exist in Azure, not template files. Azure Policy evaluates the resources being deployed; it does not check the authoring guidelines of the template. Azure Monitor Logs collects telemetry from resources and does not analyze the contents of template files.",
+      "source": "Microsoft Learn — What are ARM templates? (https://learn.microsoft.com/en-us/azure/azure-resource-manager/templates/overview#why-choose-arm-templates)"
     },
     {
       "id": "q4401055",
@@ -257,47 +257,47 @@
       "id": "q4401056",
       "skill_id": "sk440303",
       "type": "multiple_choice",
-      "question_es": "¿Qué es SOC 2?",
-      "question_en": "What is SOC 2?",
+      "question_es": "Un equipo de plataforma quiere usar plantillas ARM para desplegar recursos no solo dentro de un grupo de recursos, sino también en niveles superiores de su jerarquía de Azure. ¿Qué destinos de despliegue admite una plantilla ARM?",
+      "question_en": "A platform team wants to use ARM templates to deploy resources not only inside a resource group but also at higher levels of its Azure hierarchy. Which deployment targets does an ARM template support?",
       "options_es": [
-        "Estándar auditoría",
-        "BD según la especificación",
-        "Protocolo",
-        "VM"
+        "Grupos de recursos y suscripciones, mientras que los grupos de administración y los inquilinos requieren otra herramienta de despliegue",
+        "Suscripciones, grupos de administración e inquilinos, mientras que los grupos de recursos requieren un archivo Bicep aparte",
+        "Grupos de recursos y regiones de Azure, con cada plantilla ligada a la geografía donde se ejecuta",
+        "Un grupo de recursos, una suscripción, un grupo de administración o un inquilino, según el despliegue"
       ],
       "options_en": [
-        "Auditing standard",
-        "Database",
-        "Protocol",
-        "VM"
+        "Resource groups and subscriptions, while management groups and tenants require a different deployment tool",
+        "Subscriptions, management groups, and tenants, while resource groups require a separate Bicep file instead",
+        "Resource groups and Azure regions, with each template tied to the geography where it runs",
+        "A resource group, a subscription, a management group, or a tenant, depending on the deployment"
       ],
-      "correct_index": 0,
-      "explanation_es": "SOC 2 es un estándar de auditoría (desarrollado por el AICPA) que evalúa los controles de una organización sobre seguridad, disponibilidad, integridad de procesamiento, confidencialidad y privacidad. No es una base de datos, un protocolo ni una máquina virtual: certifica prácticas y controles, no describe una pieza de infraestructura.",
-      "explanation_en": "SOC 2 is an auditing standard (developed by the AICPA) that evaluates an organization's controls over security, availability, processing integrity, confidentiality, and privacy. It is not a database, a protocol, or a virtual machine: it certifies practices and controls, not a piece of infrastructure.",
-      "source": "Microsoft Learn: https://learn.microsoft.com/en-us/training/paths/azure-fundamentals/"
+      "correct_index": 3,
+      "explanation_es": "Correcta: una plantilla ARM es un archivo JSON que define uno o más recursos para desplegar en un grupo de recursos, una suscripción, un grupo de administración o un inquilino, de modo que el mismo formato cubre tanto el nivel de grupo de recursos como los niveles superiores de la jerarquía. No se limita a grupos de recursos y suscripciones, y no hace falta otra herramienta para grupos de administración o inquilinos. Los grupos de recursos también son destinos válidos y no necesitan un archivo Bicep aparte. Las plantillas no se ligan a las regiones de Azure como límite de despliegue.",
+      "explanation_en": "Correct: an ARM template is a JSON file that defines one or more resources to deploy to a resource group, a subscription, a management group, or a tenant, so the same template format covers both the resource group level and the higher levels of the hierarchy. It is not limited to resource groups and subscriptions, and no other tool is needed for management groups or tenants. Resource groups are also valid targets and do not need a separate Bicep file. Templates are not tied to Azure regions as deployment boundaries.",
+      "source": "Microsoft Learn — What is Azure Resource Manager? (https://learn.microsoft.com/en-us/azure/azure-resource-manager/management/overview#terminology)"
     },
     {
       "id": "q4401057",
       "skill_id": "sk440304",
       "type": "multiple_choice",
-      "question_es": "¿Qué es Cumplimiento Microsoft?",
-      "question_en": "What is Microsoft Compliance?",
+      "question_es": "Un equipo de operaciones ya crea sus paneles de supervisión con Grafana. Quiere un servicio de Azure que ofrezca una plataforma de visualización de datos basada en Grafana, para no tener que instalar ni mantener sus propios servidores de Grafana. ¿Qué servicio encaja?",
+      "question_en": "An operations team already builds its monitoring dashboards with Grafana. It wants an Azure service that provides a Grafana-based data visualization platform, so it does not have to install and maintain its own Grafana servers. Which service fits?",
       "options_es": [
-        "Demuestra cumplimiento estándares",
-        "Solo empresas en la mayoría de los casos",
-        "Protocolo",
-        "VM"
+        "Azure Managed Grafana, una plataforma de visualización administrada basada en Grafana",
+        "Microsoft Defender XDR, que coordina la detección y respuesta en puntos de conexión y correo",
+        "Agente de Azure Monitor, que recopila datos del sistema operativo invitado de máquinas virtuales",
+        "Key Vault, que almacena de forma segura secretos como contraseñas y certificados"
       ],
       "options_en": [
-        "Demonstrates compliance with standards",
-        "Enterprises only",
-        "Protocol",
-        "VM"
+        "Azure Managed Grafana, a fully managed data visualization platform built on Grafana",
+        "Microsoft Defender XDR, which coordinates detection and response across endpoints and email",
+        "Azure Monitor agent, which collects data from the guest operating system of virtual machines",
+        "Key Vault, which securely stores secrets such as passwords and certificates"
       ],
       "correct_index": 0,
-      "explanation_es": "Microsoft Purview Compliance Manager (Cumplimiento Microsoft) ayuda a las organizaciones a demostrar el cumplimiento de estándares y regulaciones mediante evaluaciones, puntuaciones de cumplimiento y planes de acción. No se limita a grandes empresas ni es un protocolo o una máquina virtual: es una herramienta de gestión de cumplimiento disponible para cualquier organización con una suscripción admitida.",
-      "explanation_en": "Microsoft Purview Compliance Manager helps organizations demonstrate compliance with standards and regulations through assessments, compliance scores, and improvement action plans. It is not limited to large enterprises, nor is it a protocol or a virtual machine: it is a compliance management tool available to any organization with a supported subscription.",
-      "source": "Microsoft Learn: https://learn.microsoft.com/en-us/training/paths/azure-fundamentals/"
+      "explanation_es": "La documentación de Microsoft describe Azure Managed Grafana como un servicio de Azure totalmente administrado que ofrece una plataforma de visualización de datos basada en el software Grafana de Grafana Labs, así que el equipo no tiene que ejecutar servidores de Grafana. Microsoft Defender XDR coordina la detección, la prevención, la investigación y la respuesta en puntos de conexión, identidades, correo y aplicaciones; es un servicio de seguridad, no una plataforma de paneles. El agente de Azure Monitor recopila datos de supervisión del sistema operativo invitado y de las cargas de trabajo de las máquinas virtuales y los envía a Azure Monitor; recopila datos, pero no los visualiza. Key Vault sirve para almacenar y acceder de forma segura a secretos, no para visualizar datos de supervisión.",
+      "explanation_en": "Microsoft's documentation describes Azure Managed Grafana as a fully managed Azure service that provides a data visualization platform built on top of the Grafana software by Grafana Labs, so the team does not run Grafana servers itself. Microsoft Defender XDR coordinates detection, prevention, investigation and response across endpoints, identities, email and applications; it is a security service, not a dashboard platform. The Azure Monitor agent collects monitoring data from the guest operating system and workloads of virtual machines and sends it to Azure Monitor; it collects data but does not visualize it. Key Vault is a service for securely storing and accessing secrets, not for visualizing monitoring data.",
+      "source": "Microsoft Learn — Azure Monitor enterprise monitoring architecture (https://learn.microsoft.com/en-us/azure/azure-monitor/fundamentals/enterprise-monitoring-architecture#components)"
     },
     {
       "id": "q4401058",
