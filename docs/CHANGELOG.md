@@ -11,13 +11,11 @@ Versioning: [Semantic Versioning](https://semver.org/)
 
 - El final de cada pantalla (por ejemplo «Eliminar cuenta» en Perfil) dejaba de quedar bajo la barra inferior: ahora la página reserva su sitio a cualquier ancho.
 - «Cerrar sesión» también está en Ajustes, el engranaje de la barra superior, y no solo en Perfil.
-- La fila «Evaluar» de Rutas sale por el borde de la pantalla, en vez de cortarse en seco 20 píxeles antes.
 
 **EN**
 
 - The end of every screen (for example "Delete account" in Profile) no longer sits under the bottom bar: the page now reserves room for it at any width.
 - "Sign out" is also in Settings, the gear in the top bar, and not only in Profile.
-- The "Evaluate" row in Tracks now runs off the screen edge instead of being cut off 20 pixels short.
 
 ## [Unreleased] — 2026-10-31 (portada nueva y brillo neón en todas las tarjetas)
 

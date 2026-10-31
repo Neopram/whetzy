@@ -3725,15 +3725,15 @@ Rama `claude/youthful-allen-i8k7zb-auditoria-tracks`, desde `origin/master` (no 
   - cambian (declarado) `landing.evidencia`, `landing.structure`, `neon.entrada`, `iconosPropios` y `tokens.neon`;
   - 7 mutaciones, todas en rojo.
 
-## 2026-10-31 — auditoría de UI: cuatro hallazgos, tres arreglados (youthful-allen)
+## 2026-10-31 — auditoría de UI: cuatro hallazgos, dos arreglados aquí (youthful-allen)
 
 Pedida por el dueño a la sesión funny-clarke (solo lectura), comprobada aquí en un navegador a 390, 768 y 1280 px con la API simulada de `visual.spec.ts`. Rama aparte desde `master` (`23efe600`): no toca la rama de dreamy-faraday.
 
 - **La barra inferior tapaba el final de las páginas [medido].** `.app-content` tenía 16 px de relleno a todos los anchos: el hueco de 53.1 estaba solo en `@media (max-width: 480px)` y el bloque `@supports` de `global.css` (mismo selector, más abajo) lo pisaba. La barra se ve a todos los anchos. Antes, al final de Hoy y de Perfil, el último texto acababa en 783 y 784 px con la barra empezando en 772; ahora acaba en 727 y 728. Arreglo: `App.tsx` marca `<main data-bottom-nav>` cuando pinta la barra (no en las pantallas inmersivas) y una regla al final de `global.css` reserva 72 px (altura + margen + zona segura).
 - **«Cerrar sesión» no estaba en Ajustes [verificado].** Solo en Perfil. Ahora el panel lleva el mismo botón, con la misma acción y el texto `profile.signOut`.
-- **La fila «Evaluar» se cortaba 20 px dentro del borde [medido, y no era lo que parecía].** La última tarjeta sí se alcanza (acaba a 354 de 390 al final del recorrido). Lo que fallaba: el margen negativo de −16 px solo salía de `.screen`, y desde 53.13 (ADR-87 #5) el body deja 20 px por lado, así que la fila ocupaba 20–370 px. Ahora ocupa 0–390 y las tarjetas empiezan en 36 px, alineadas con la columna.
-- **«It's your track» medio tapado: no reproducido.** Con la API simulada se ve entero a 390 px. Si el dueño lo ve con sus datos, hay que volver a medirlo con ellos antes de tocar nada.
-- **Pruebas:** `hueco.barraYSangrado.test.ts` (7, con 4 mutaciones en rojo) y un test nuevo en `settingsPopover.test.tsx` (rojo antes del arreglo). `vitest` 270 ficheros y 1986 tests, `tsc` y `oxlint` a cero.
-- **Capturas declaradas:** cambian 8, las de `rutas` y `hoy-misiones` a 390 px (ES/EN × oscuro/claro). El resto de la pasada visual da 190 verdes; `leccion` falla también sobre master puro (3 corridas, 2 con reintento): flaky que ya existía.
+- **La fila «Evaluar» se cortaba 20 px dentro del borde [medido] — no se arregla aquí.** La causa era real (el margen negativo de −16 px solo salía de `.screen`, y desde 53.13 el body deja 20 px por lado, así que la fila ocupaba 20–370 px), pero dreamy-faraday la reemplazó en #384 (`1413d837`) por una fila compacta y regeneró `rutas`. Se retiró el arreglo de esta rama para no chocar; **conviene medir la fila nueva a 390 px** cuando #384 entre.
+- **«It's your track» medio tapado: no reproducido, y ya no existe:** #384 quita la tarjeta grande donde salía.
+- **Pruebas:** `hueco.barraYSangrado.test.ts` (4, con 2 mutaciones en rojo) y un test nuevo en `settingsPopover.test.tsx` (rojo antes del arreglo). `vitest` 270 ficheros y 1986 tests, `tsc` y `oxlint` a cero.
+- **Capturas declaradas:** cambian 4, las de `hoy-misiones` a 390 px (ES/EN × oscuro/claro); dreamy-faraday también regeneró `hoy*` en #384, así que el segundo en fusionarse las regenera. El resto de la pasada visual da 190 verdes; `leccion` falla también sobre master puro (3 corridas, 2 con reintento): flaky que ya existía.
 - **Sin fila de ledger:** `53.18` es de dreamy-faraday. Si 53.16 absorbe estos arreglos, que los nombre.
 
