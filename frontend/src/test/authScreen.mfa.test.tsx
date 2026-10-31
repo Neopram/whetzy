@@ -37,7 +37,7 @@ async function submitPassword() {
   openLogin();
   fireEvent.change(screen.getByLabelText(/correo/i), { target: { value: 'ana@example.com' } });
   fireEvent.change(screen.getByLabelText(/contraseña/i), { target: { value: 'Passw0rd!long' } });
-  fireEvent.click(screen.getByRole('button', { name: 'ENTRAR' }));
+  fireEvent.click(screen.getByRole('button', { name: i18n.t('auth.loginCta') }));
   return screen.findByRole('heading', { name: 'Verificación en dos pasos' });
 }
 
@@ -93,7 +93,7 @@ describe('AuthScreen — segundo paso de la 2FA', () => {
     openLogin();
     fireEvent.change(screen.getByLabelText(/correo/i), { target: { value: 'ana@example.com' } });
     fireEvent.change(screen.getByLabelText(/contraseña/i), { target: { value: 'Passw0rd!long' } });
-    fireEvent.click(screen.getByRole('button', { name: 'ENTRAR' }));
+    fireEvent.click(screen.getByRole('button', { name: i18n.t('auth.loginCta') }));
     await vi.waitFor(() => expect(onAuthed).toHaveBeenCalledTimes(1));
     expect(login2fa).not.toHaveBeenCalled();
   });

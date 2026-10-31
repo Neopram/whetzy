@@ -44,10 +44,11 @@ describe('53.3: el titular de la landing', () => {
 describe('53.3: los campos de Acceso', () => {
   const auth = css('pages/AuthScreen.module.css');
 
-  it('vacíos llevan la línea neón sobre s1', () => {
+  // 53.18 (lámina D1, aprobada por el dueño): el campo vacío es translúcido sobre el fondo, no s1.
+  it('vacíos llevan la línea neón sobre el fondo translúcido', () => {
     const r = regla(auth, '.input');
     expect(r).toContain('border: 1px solid var(--le-neon-line);');
-    expect(r).toContain('background: var(--le-s1);');
+    expect(r).toContain('background: color-mix(in srgb, var(--le-bg) 70%, transparent);');
   });
 
   it('con foco, cian con el halo fuerte (que apaga el dial de efectos)', () => {

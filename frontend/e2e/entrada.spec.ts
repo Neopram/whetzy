@@ -20,8 +20,8 @@ async function axe0(page: Page) {
 }
 
 const COPY = {
-  es: { login: 'ENTRAR', email: 'Correo electrónico', password: 'Contraseña', forgot: '¿Olvidaste tu contraseña?' },
-  en: { login: 'LOG IN', email: 'Email', password: 'Password', forgot: 'Forgot your password?' },
+  es: { login: 'Entrar', email: 'Correo electrónico', password: 'Contraseña', forgot: '¿Olvidaste tu contraseña?' },
+  en: { login: 'Sign in', email: 'Email', password: 'Password', forgot: 'Forgot your password?' },
 } as const;
 
 for (const lang of ['es', 'en'] as const) {

@@ -2258,7 +2258,28 @@ La paleta v2 (#3):
 | Aviso | #F59E0B | Advertencias |
 
 
----
+## ADR-88 — «Idéntico a la maqueta»: qué significa y cómo se mide (DUEÑO, 2026-10-31; amplía ADR-86 y ADR-87)
+
+**Origen.** Tras la primera landing v2 en producción (#383), el dueño preguntó si era «realmente idéntica» y si
+llevarlo a toda la app era «un reto o imposible». Señaló:
+- el espaciado;
+- los fondos de las tarjetas;
+- los tamaños;
+- los efectos;
+- la posición de los objetos;
+- los colores;
+- el fondo.
+
+Respondió: «Idéntico es todo lo que describes».
+
+| # | Decisión | Hechos |
+|---|---|---|
+| 1 | **Idéntico** quiere decir que la pantalla y su maqueta, vistas lado a lado al ancho de la maqueta, tienen la misma **composición, proporciones, espaciado, fondo, fondos de tarjeta, tamaños entre piezas, colores, efectos y posición de los objetos**. | Definición del dueño en el chat de `dreamy-faraday` |
+| 2 | **Mandan sobre la imagen:** <br>- los datos reales (ADR-86 #4 y ADR-87 #11); <br>- la legibilidad: el cuerpo nunca baja de 14 px ni lo pequeño de 11 px, y el contraste AA lo comprueba axe; <br>- la función. <br>Una maqueta generada por IA no es una especificación: sus textos inventados y su letra pequeña no se copian. | Lo medido en `30-landing-v2.png` (#384) |
+| 3 | **Método:** <br>- medir la maqueta sobre una cuadrícula; <br>- llevar cada medida a una unidad proporcional (`--u`, como en la landing); <br>- comparar lado a lado al ancho de la maqueta y a 390 px; <br>- adjuntar esa comparación en el PR, que es la prueba de cada pantalla. | #384 |
+| 4 | **Pantallas sin maqueta.** No pueden ser idénticas a nada. El dueño decide si las genera él con el mismo estilo o si se derivan y se le enseñan **antes** de construirlas. **Eligió B, derivarlas (2026-10-31).** Se hace una lámina por flujo en `docs/design/neon/derivadas/`, con su HTML y su PNG (`scripts/disenio/render_laminas.cjs`). Una lámina aprobada pasa a ser la maqueta de esas pantallas. Lo mismo vale para el tema claro y para el escritorio de las pantallas de la app: las láminas 00–03 solo existen a 390 px y en oscuro. | Inventario en `docs/design/neon/README.md` |
+| 5 | **Una oleada por flujo**, en el orden del alumno (plan de la serie 53), cada una con su comparación y con `check-deployed` al fusionar. | ADR-86 |
+
 
 ## ADR-89 — Modelos de autoría y revisión: Haiku 5.5 escribe y revisa bajo la puerta G1 (PROPUESTA, 2026-10-31; pendiente de firma del dueño)
 

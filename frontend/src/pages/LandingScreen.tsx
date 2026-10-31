@@ -84,7 +84,7 @@ function CertFields({ lang }: { lang: Lang }) {
               <h3 className={styles.cardTitle}>{t(`landing.areas.${a.id}.name`)}</h3>
               <p className={styles.cardBody}>{t(`landing.areas.${a.id}.desc`)}</p>
               <p className={styles.fieldFoot}>
-                {t('landing.certs.routes', { count: a.tracks.length })}
+                <span className={styles.certCode}>{t('landing.certs.routes', { count: a.tracks.length })}</span>
                 {certs.map((c) => (
                   <span key={c.code} className={styles.certCode}>
                     {' · '}{c.code}

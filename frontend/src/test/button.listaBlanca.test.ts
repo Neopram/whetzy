@@ -59,8 +59,7 @@ const PROPIOS: Record<string, Record<string, string>> = {
   'pages/ReadinessScreen.tsx': { btnClose: 'icono de volver' },
   'pages/StatsScreen.tsx': { row: 'fila de skill' },
   'pages/TracksScreen.tsx': {
-    filter: 'filtro Aprender/Certificación (chip)',
-    fieldChip: 'chip de campo',
+    filter: 'filtro del catálogo: Todas, Certificaciones o un campo (chip, 53.18)',
     trackItem: 'fila de ruta del catálogo',
     placement: 'tarjeta de prueba de nivel o de examen de módulo',
     examCard: 'tarjeta de examen',

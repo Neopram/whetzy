@@ -12,13 +12,12 @@
 
 .header {
   position: sticky;
-  /* 53.5: se pega bajo la barra superior (fija); con `top: 0` quedaba debajo de
-     ella al bajar y la ✕ y el progreso desaparecían. */
-  top: calc(var(--le-topbar-height) + env(safe-area-inset-top, 0px));
+  /* 53.18 (lámina 02, panel 7): la barra de la lección es la única (la de la app
+     se oculta con `data-own-bar`), así que va pegada arriba. */
+  top: env(safe-area-inset-top, 0px);
   z-index: 1;
-  display: flex;
-  align-items: center;
-  gap: var(--le-space-sm);
+  display: grid;
+  gap: var(--le-space-xs);
   padding: var(--le-space-xs) var(--le-space-md);
   border-bottom: 1px solid var(--le-border);
   background: var(--le-bg);
@@ -39,11 +38,30 @@
 
 .btnClose:hover { color: var(--le-text); border-color: var(--le-neon-line-strong); }
 
+.barTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--le-space-sm);
+}
+
+.barStats {
+  display: flex;
+  align-items: center;
+  gap: var(--le-space-xs);
+}
+
+.barProgress {
+  display: flex;
+  align-items: center;
+  gap: var(--le-space-sm);
+}
+
 .progress { flex: 1; display: flex; gap: var(--le-space-2xs); }
 
 .seg {
   flex: 1;
-  height: 4px;
+  height: 8px;
   border-radius: var(--le-radius-full);
   background: var(--le-border);
   transition: background var(--le-transition-base);
@@ -53,10 +71,10 @@
 
 .counter {
   flex: none;
-  color: var(--le-text-muted);
-  font-family: var(--le-font-mono);
+  color: var(--le-text);
   font-variant-numeric: tabular-nums;
-  font-size: var(--le-fs-xs);
+  font-size: var(--le-fs-sm);
+  font-weight: var(--le-fw-bold);
 }
 
 .main {
@@ -105,6 +123,15 @@
   box-shadow: var(--le-shadow-inset), var(--le-neon-glow);
 }
 
+/* 53.18 (panel 7): en el ejemplo, sin tarjeta envolvente; el código y la salida
+   son sus propias tarjetas. */
+.card[data-kind='example'] {
+  padding: 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
+}
+
 .body {
   font-size: var(--le-fs-md);
   line-height: var(--le-lh-relaxed);
@@ -116,16 +143,23 @@
   margin: 0;
   overflow-x: auto;
   font-family: var(--le-font-mono);
-  font-size: var(--le-fs-sm);
+  font-size: var(--le-fs-base);
   line-height: var(--le-lh-relaxed);
   white-space: pre;
 }
 
+.codeCard {
+  border: 1px solid var(--le-neon-line-strong);
+  border-radius: var(--le-radius-card);
+  background: var(--le-card-bg);
+  box-shadow: var(--le-shadow-inset), var(--le-neon-glow);
+}
+
 .code {
   padding: var(--le-space-md);
-  border: 1px solid var(--le-neon-line);
-  border-radius: var(--le-radius-md);
-  background: var(--le-code-bg);
+  border: 0;
+  border-radius: var(--le-radius-card);
+  background: transparent;
   color: var(--le-code-text);
   counter-reset: line;
 }
@@ -153,13 +187,15 @@
 }
 
 .output {
-  /* 53.5 (lámina 2): «SALIDA» en su tarjeta verde, con el borde entero. */
+  /* 53.5 (lámina 2): «SALIDA» en su tarjeta verde, con el borde entero.
+     53.18 (panel 7): más alta, con su halo verde y el texto más grande. */
   display: grid;
-  gap: var(--le-space-2xs);
-  padding: var(--le-space-sm) var(--le-space-md);
+  gap: var(--le-space-xs);
+  padding: var(--le-space-md);
   border: 1px solid var(--le-green);
-  border-radius: var(--le-radius-md);
+  border-radius: var(--le-radius-card);
   background: var(--le-green-light);
+  box-shadow: var(--le-glow-success);
 }
 
 .outputLabel {
@@ -167,7 +203,7 @@
   align-items: center;
   gap: var(--le-space-2xs);
   color: var(--le-success-text);
-  font-size: var(--le-fs-xs);
+  font-size: var(--le-fs-sm);
   font-weight: var(--le-fw-bold);
   letter-spacing: var(--le-ls-caps);
   text-transform: uppercase;
@@ -211,12 +247,18 @@
    «Siguiente» ocupe el resto del pie. */
 .grow { flex: 1; }
 
-/* 46.15 B: copiar el ejemplo. */
+/* 46.15 B: copiar el ejemplo. 53.18 (panel 7): dentro de la tarjeta del código,
+   abajo a la derecha, en su propia fila para no tapar ninguna línea. */
 .copyRow {
   display: flex;
+  flex-direction: row-reverse;
   align-items: center;
-  gap: var(--le-space-sm);
+  gap: var(--le-space-xs);
+  padding: 0 var(--le-space-xs) var(--le-space-xs);
 }
+
+/* «Probar este código», un enlace pequeño bajo el código. */
+.tryLink { justify-self: start; }
 
 .copyStatus {
   font-size: var(--le-fs-sm);
