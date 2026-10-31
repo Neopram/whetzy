@@ -349,6 +349,7 @@ Reglas de uso, por encima de la tabla:
 | DevOps / Cloud | `github.com/docker/docs` | Apache-2.0 | [reusar] | Docker |
 | DevOps / Cloud | `github.com/prometheus/docs` · `github.com/actions/*` · `github.com/github/docs` | Apache-2.0 · MIT · CC BY 4.0 | [reusar] | observabilidad, CI/CD |
 | DevOps / Cloud | `github.com/MicrosoftDocs/azure-docs` (archivado; `learn.microsoft.com` ES) | CC BY 4.0 (contenido) · MIT (código) | [reusar] (confirmar CC BY 4.0 en cada página de learn.microsoft.com antes de usar) | Azure, AZ-900/AI-901/DP-900 |
+| DevOps / Cloud | `github.com/MicrosoftDocs/architecture-center` · `sql-docs` · `cloud-adoption-framework` · `azure-monitor-docs` · `entra-docs` | CC BY 4.0 (contenido) · MIT (código); `entra-docs`, MIT (LICENSE leído el 2026-10-30) | [reusar] | AZ-900, AI-901, DP-900 (lote 4 de ADR-85; `content/sources/index.json`) |
 | DevOps / Cloud | `cloud.google.com/docs` · `github.com/GoogleCloudPlatform/*` (samples) | CC BY 4.0 · Apache-2.0 | [reusar] | GCP |
 | DevOps / Cloud | `github.com/awsdocs/*` (archivados 2023) · docs.aws.amazon.com | CC BY-SA 4.0 · propietario | [H.LIC] · (cita) | AWS |
 | DevOps / Cloud | `github.com/cncf/curriculum` · HashiCorp docs · Ansible docs · Grafana docs | CC BY (CNCF) · BSL-1.1 (HashiCorp, desde 2023) · GPL-3 · AGPL-3 | (cita) | KCNA/CKA, IaC |

@@ -50,7 +50,7 @@
 | 42 | Ultracode: código tras la sincronización | 0/6 | 0 % | 42.1, 42.3, 42.7, 42.8, 42.10, 42.13 |
 | 41 | Documentación al día con el código | 0/1 | 0 % | 41.3 |
 | 40 | Superar a Brilliant y Kodree donde hoy ganan | 0/12 | 0 % | 40.2, 40.3, 40.4, 40.5, 40.6, 40.7 +6 |
-| 39 | Noche 2026-09-26 — incidente de arranque, deuda de calidad y aprobaci… | 15/24 | 62 % | 39.8, 39.9, 39.10, 39.26, 39.27, 39.33 +1 |
+| 39 | Noche 2026-09-26 — incidente de arranque, deuda de calidad y aprobaci… | 15/27 | 56 % | 39.8, 39.9, 39.10, 39.26, 39.27, 39.33 +4 |
 | 37 | Catálogo uniforme 32 × 10, simulacros reservados y prioridad por dema… | 7/23 | 30 % | 37.1, 37.4, 37.5, 37.6, 37.7, 37.8 +10 |
 | 35 | Lo que el mercado enseña: competencia verificada → producto | 4/5 | 80 % | 35.6 |
 | 34 | Una sola interfaz: todas las pantallas al lenguaje visual de la landi… | 9/11 | 82 % | 34.4, 34.9 |
@@ -398,7 +398,7 @@ uno. Sin H.11 y H.SEED, nada de esta serie existe para un usuario.
 | 37.7 | **2** | track24 y track25 reconstruidos con la forma 32 × 10 desde la cuar… | TODO | ídem, fuera de `_quarantine` y `question_diversity.py` sin línea base |
 | 37.8 | **2** | Tracks nuevos por demanda (`CATALOGO_MAESTRO.md` §2.0): A (38, 33… | TODO | ídem por track; `metas_catalogo.json` lo pasa a «construido» en el mismo commit |
 | 37.9 | **2** | **Glosario ≥ 1 término por skill**, ES y EN nativos (absorbe 25.12) | TODO | `catalog_coverage.py`: términos ≥ skills en cada track |
-| 37.10 | **1** | Certificaciones a la regla de ADR-54: 100 % de objetivos, práctica… | PARCIAL (10-29, ADR-85 lote 1: track11 AIF-C01 225 → 311, tras sustituir 45 gemelas (14 del primer §7, 31 de un juez por skill) y corregir 8 más entre las sustitutas, y quitar 4 de modelos de un proveedor; lote 2 (10-30): track09 PCEP 267 → 301 (29 de opción múltiple y 5 ejecutables; ejecutable 15,5 %); lote 3: AZ-900 295 → 304. Práctica de las 11 certificaciones completa; faltan +821 reservadas, del dueño) | `catalog_coverage.py`: práctica y reserva al 100 % por certificación; `test_certification_blueprints.py` |
+| 37.10 | **1** | Certificaciones a la regla de ADR-54: 100 % de objetivos, práctica… | PARCIAL (10-29, ADR-85 lote 1: track11 AIF-C01 225 → 311, tras sustituir 45 gemelas (14 del primer §7, 31 de un juez por skill) y corregir 8 más entre las sustitutas, y quitar 4 de modelos de un proveedor; lote 2 (10-30): track09 PCEP 267 → 301 (29 de opción múltiple y 5 ejecutables; ejecutable 15,5 %); lote 3: AZ-900 295 → 304; lote 4 (10-31): 127 de relleno reescritas en sitio en MLA-C01, AZ-900, AI-901 y DP-900 (39.44). Práctica de las 11 certificaciones completa; faltan +821 reservadas, del dueño) | `catalog_coverage.py`: práctica y reserva al 100 % por certificación; `test_certification_blueprints.py` |
 | 37.11 | **3** | **Proyectos multi-paso**: 10 por track ejecutable (hoy 0; catálogo §1) | BLOCKED (37.6) | Cada proyecto con tests de… |
 | 37.12 | **3** | Monitoreo trimestral de competencia (`CATALOGO_MAESTRO.md` §11.4 a… |  | → §I (criterio archivado por 20.10) |
 | 37.13 | **3** | Scorecard ADR-54 (absorbe 25.13): `scripts/catalog_coverage.py` +… | **PARCIAL** | Hecho 2026-10-01 para ADR-54 (script, metas, 21 tests con mutación). Falta: cifras en `/evidence` y re-puntuar Contenido en el teardown al cambiar de tramo |
@@ -438,6 +438,9 @@ uno. Sin H.11 y H.SEED, nada de esta serie existe para un usuario.
 | 39.41 | **1** | 19 `sql_exec` que un alumno con SQL correcto no podía aprobar | **DONE** | → §N |
 | 39.42 | **2** | track43 mod4301: 45 de 75 preguntas eran relleno molde… | **DONE** | → §I |
 | 39.43 | **2** | Cuarta familia de coletillas: cláusula de marketing cloud pegada a… | **TODO** | Revisión pregunta a pregunta (no regex: ~150 candidatas, la mayoría gerundios legítimos), vía `Workflow` (ADR-52) → §Q |
+| 39.44 | **1** | Relleno de plantilla de un generador viejo en la práctica de MLA-C01 (54), AZ-900 (22+5), AI-901 (16) y DP-900 (30): distractores de saco («el color del logotipo») | DOING — #377: reescritas en sitio desde la fuente (mismos ids), guarda `test_no_template_distractors` a cero (mutada en rojo); falta nivel 2 y §7 | guarda en verde; AZ-900, MLA-C01 y DP-900 ≥ 300 sin relleno |
+| 39.45 | **2** | El cargador no retira preguntas: quitar una del JSON la deja viva en producción (`content_loader.py`, solo upsert; solo los tracks tienen `is_active`) | TODO — las 45 borradas en 39.42 siguen probablemente servidas [sin medir en prod] | migración `is_active` en Question + filtro en quiz/examen + retirada en el cargador, con test |
+| 39.46 | **2** | track43 mod4302–4304: 36 preguntas con explicación de plantilla («X: la respuesta correcta es la opción…»), las que no eran relleno de 39.44 | TODO — medido con `content_qa/check_only_fields.py` el 2026-10-31 (eran 90; las reescritas ya no la llevan) | explicación propia desde la fuente; `check_only_fields` sin «explicación repetida» |
 | 39.8 | **1** | Cerrar el índice de fuentes (37.15) | TODO | 0 % sin indexar o lista exacta de las imposibles |
 | 39.9 | **2** | Explicaciones de < 2 frases en tracks 13, 15, 16, 17 | **PARCIAL** | track13 4/4; track15/16/17: 11 reescritas y `q160303005` corregida (`687426f`, #104); sin muestreo de los ~113 «falsos positivos» → §R |
 | 39.10 | **3** | Mapa de tracks con rutas y recomendación | TODO | vitest + e2e, ES/EN, a11y |

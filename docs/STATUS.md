@@ -3596,3 +3596,21 @@ Rama `claude/youthful-allen-i8k7zb-auditoria-tracks`, desde `origin/master` (no 
   8/9): se alargó solo la correcta de 4, sin tocar distractores; queda en 3/9 y 4/9.
 - AZ-900 295 → 304; banco 12.157 → 12.166. `catalog_coverage.py`: práctica de certificación pendiente 0.
 - Coste: 1,8 M de tokens de subagente, ≈ 199 k por pregunta integrada (PLAN_CONTENIDO §7).
+
+## 2026-10-31 — Contenido: lote 4 de ADR-85, relleno de plantilla reescrito en sitio (39.44)
+
+- El §7 del lote 3 (#377) dio REFUTADA con razón: el «AZ-900 ≥ 300» se apoyaba en 22 preguntas de plantilla
+  («How does X integrate with other components of the ecosystem?», con distractores de saco como «el color del
+  logotipo del servicio»). Medido en todo el banco: 122 en la práctica de MLA-C01 (54), AZ-900 (22), AI-901 (16) y
+  DP-900 (30), más 5 de AZ-900 con español en `options_en` (y 2 de track21, arregladas a mano).
+- El dueño eligió reescribir **en sitio** (mismos ids y skill): el cargador solo hace upsert y nunca borra una
+  pregunta, así que quitarlas del JSON las habría dejado vivas en producción (fila nueva 39.45).
+- Método: paquetes por skill con fragmentos de AWS (60 páginas de SageMaker, `cita`) y de 6 repos de Microsoft
+  Learn (5 nuevos en `content/sources/index.json`, licencias leídas); escritor, revisor adversario con gemelas de
+  todo el banco y corrector Sonnet; luego una segunda revisión de las 34 que la primera marcó blocker/major
+  (0 blocker, 9 major corregidas) y una copia de 8 palabras de AWS reescrita a mano. Comprobación a máquina: la
+  correcta, estrictamente entre la opción más corta y la más larga en ES y EN; quote literal; sin coletillas.
+- Guardas: `test_no_template_distractors.py` nueva, a cero (vista en rojo con una opción de plantilla metida a
+  mano); la de coletillas baja su línea base en track44 (106 → 61) y track45 (97 → 54).
+- Coste: 15,7 M + 6,4 M = 22,1 M de tokens de subagente, ≈ 174 k por pregunta (PLAN_CONTENIDO §7).
+
