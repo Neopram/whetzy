@@ -5,6 +5,22 @@ Versioning: [Semantic Versioning](https://semver.org/)
 
 ---
 
+## [Unreleased] — 2026-10-31 (sistema de diseño v2: colores, letra y espaciado)
+
+**ES**
+
+- Whetzy usa una sola tipografía, Inter, también en los títulos, y carga una fuente menos.
+- Colores afinados: un cian más vivo, texto más claro y superficies con más contraste entre sí.
+- Solo brilla lo importante: la tarjeta destacada, lo que eliges y lo activo. El resto de tarjetas va más limpio.
+- Más margen en el móvil, tarjetas algo menos redondeadas y botones con un trazo más ligero.
+
+**EN**
+
+- Whetzy uses a single typeface, Inter, headings included, and loads one font fewer.
+- Refined colours: a brighter cyan, lighter text and surfaces with more contrast between them.
+- Only what matters glows: the featured card, your choice and whatever is active. The other cards look cleaner.
+- More margin on mobile, slightly less rounded cards and buttons with a lighter weight.
+
 ## [Unreleased] — 2026-10-31 (certificarse en neón)
 
 **ES**

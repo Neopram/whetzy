@@ -42,11 +42,17 @@ describe('53.1: los tokens neón', () => {
     },
   )
 
-  it('la línea y el halo pasan por color-mix con transparente, no por rgba', () => {
-    for (const t of ['--le-neon-line', '--le-neon-glow']) {
-      expect(OSCURO[t]).toContain('transparent')
-      expect(CLARO[t]).toContain('transparent')
-    }
+  it('la línea pasa por color-mix con transparente, no por rgba', () => {
+    expect(OSCURO['--le-neon-line']).toContain('transparent')
+    expect(CLARO['--le-neon-line']).toContain('transparent')
+  })
+
+  // 53.13 (ADR-87 #7): «si todo brilla, nada destaca». El halo de color queda para
+  // el foco (`--le-neon-glow-strong`); la tarjeta normal lleva sombra sin color.
+  it('la tarjeta normal no lleva halo de color; el foco, sí', () => {
+    expect(OSCURO['--le-neon-glow']).toBe('var(--le-shadow-card)')
+    expect(CLARO['--le-neon-glow']).not.toMatch(/--le-(neon|brand)/)
+    for (const tema of [OSCURO, CLARO]) expect(tema['--le-neon-glow-strong']).toContain('var(--le-brand)')
   })
 })
 

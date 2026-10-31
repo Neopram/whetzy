@@ -3642,3 +3642,34 @@ Rama `claude/youthful-allen-i8k7zb-auditoria-tracks`, desde `origin/master` (no 
   4,82:1, y lo vigila `neon.certificarse`.
 - **Visual:** 200/200, con axe 0 en todas.
 
+## 2026-10-31 — 53.7 y 53.8 cerradas; 53.13 a): tokens del sistema v2 (ADR-87)
+
+- **53.7 y 53.8 DONE.** El dueño fusionó el #381 (`48f4d9e`). `check-deployed` 9/9 PASS. Sus filas completas van a
+  §W.
+- **53.13 a), los tokens.** Cambian a la vez todas las pantallas:
+  - **Paleta v2 en oscuro (ADR-87 #3):** superficie `#101A2E`, superficie elevada `#14213B`, primario `#00D5FF`,
+    neón `#287BFF`, violeta `#8B5CFF`, magenta `#EC4CFF`, texto `#F5F7FF` y `#A4B4D0`, borde `#203454`, éxito
+    `#22C55E`, error `#EF4444` y aviso `#F59E0B`. `tokens.contraste` pasa entero sin tocar los tokens `*-text`. El
+    tema claro no cambia de colores.
+  - **Inter única (#4):** `--le-font-display` pasa a `--le-font`, salen los `@font-face` de Bricolage y la
+    dependencia `@fontsource-variable/bricolage-grotesque` (una fuente web menos). JetBrains Mono se queda para el
+    código y las cifras.
+  - **Escala por papel:** `--le-fs-h1` a `--le-fs-legal`, con valores de móvil y de escritorio desde 768 px. Los
+    títulos usan un interlineado `tight`. Las pantallas que aún usan la escala antigua se pasan a la nueva en la 53.16.
+  - **Espaciado (#5):** `--le-space-4xl` (64) y `--le-space-5xl` (96). El margen lateral sube de 16 a 20 px.
+  - **Radios (#6):** tarjeta 16 (antes 20), modal 20 y contenedor 24. Los botones pasan a 12 px y peso 600; el
+    principal sigue en píldora.
+  - **Halo solo en el foco (#7):** `--le-neon-glow` pasa a ser la sombra de tarjeta, sin color, en los dos temas.
+    `--le-neon-glow-strong` sigue con el halo de marca. Con eso, el halo desaparece de todas las tarjetas normales de
+    golpe.
+  - **Movimiento (#8):** `--le-ease` es `cubic-bezier(0.2, 0.8, 0.2, 1)`, con duraciones de 100 (pulsar), 150
+    (pasar el ratón), 200 (pestaña), 250 (modal), 300 (página), 350 (tarjeta) y 6 s (flotar). Las transiciones de
+    siempre usan esas duraciones.
+- **Tests:**
+  - `tokens.v2` nuevo (18 tests);
+  - `tokens.neon` cambia «el halo va por color-mix» por «la tarjeta normal no lleva halo de color; el foco, sí»
+    (declarado);
+  - 8 mutaciones, todas en rojo.
+- **Visual:** antes de regenerar salía en rojo (comprobado con `hoy-nuevo`). Se regeneran las 200 capturas, con axe en
+  todas.
+
