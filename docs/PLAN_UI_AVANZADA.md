@@ -450,7 +450,7 @@ en el código de `master` `fd8f20f`; el estado de las filas lo dice el ledger.
   con icono, nombre, estado en palabras y flecha) y una línea une los círculos de un módulo; la etiqueta accesible y el
   `data-testid="path-node"` de `SkillNode` no cambian. Fue decisión del dueño del 2026-10-30 (mensaje del commit).
   `SkillNode` dejó de componer `Pressable.module.css`: el nodo ya no lleva el relieve de ADR-72 #1. La enmienda queda
-  propuesta, sin firma, en `DECISIONS.md` (ADR-88). La fila «Rutas» de la tabla de §8 («Camino en zigzag por
+  propuesta, sin firma, en `DECISIONS.md` (ADR-89). La fila «Rutas» de la tabla de §8 («Camino en zigzag por
   skill…») describe lo que se aprobó entonces, no lo que hay hoy.
 - **Rutas: catálogo con buscador** (`normalizeSearch` en `TracksScreen.tsx`, claves `tracks.searchPlaceholder` y
   `tracks.searchEmpty`).
