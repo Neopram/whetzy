@@ -53,7 +53,7 @@ tocan la UI de la serie 53, que lleva dreamy-faraday: se coordinan en #89 antes 
    del color, datos reales y nada de porcentajes del modelo (ADR-60).
 4. **Biblioteca de iconos y objetos.** Comparar `41` y `42` con `public/arte/` y los iconos propios:
    sacar la lista de los que faltan, regenerar solo esos y no copiar el texto de las hojas.
-5. **Escritorio**, solo si la decisión 2 lo pide: cabecera superior y rejilla de varias columnas.
+5. ~~Escritorio con barra superior~~: descartado por el dueño. Queda la rejilla adaptativa de las tarjetas.
 6. **Resto de pantallas por familia** (Rutas, Practicar, Quiz, Certificaciones, Perfil), con la regla
    anterior.
 
@@ -105,9 +105,9 @@ Transcritas tal cual las dio el dueño. Responden a las cuatro preguntas de la f
    principal: si se desarrolla, va dentro de «Tú» o en una sección secundaria. Iconos de línea propios,
    sin emojis. Pestaña activa: fondo azul eléctrico con degradado cian-azul y brillo sutil. No cambia la
    estructura de navegación.
-2. **Diseño adaptativo.** Móvil: barra inferior fija con los cinco. Escritorio: barra superior horizontal
-   con logo, navegación y chips de racha y XP. Contenido con ancho máximo y centrado; las tarjetas
-   adaptan su distribución. Misma estructura y jerarquía en ambos formatos.
+2. **Diseño adaptativo.** Contenido con ancho máximo y centrado; las tarjetas adaptan su distribución. Misma
+   estructura y jerarquía en móvil y escritorio. **La barra superior de escritorio queda descartada** (el dueño,
+   2026-10-31, según dreamy-faraday): no se construye.
 3. **Tipografía global: Manrope.** H1 32 px · H2 24 · H3 de tarjeta 18 · título secundario 16 · texto 14
    · auxiliar 12 · etiquetas y chips 11-12. Pesos: 800 titulares, 700 secciones, 600 tarjetas y botones,
    500 navegación y etiquetas, 400 descriptivo. No se mezclan tipografías.
@@ -122,7 +122,7 @@ tarjetas 16 y entre secciones 32-48. Transiciones de 180-250 ms. Una sola fuente
 página inventa tamaños, colores ni sombras.
 
 ### Lo que esto cambia en el repo [Verified: `design-tokens.css`, `BottomNav.tsx`, `5c5ce473`]
-- **Navegación:** coincide con los 5 elementos actuales. Falta la barra superior de escritorio.
+- **Navegación:** coincide con los 5 elementos actuales; no hay barra superior de escritorio.
 - **Fondo `#0A0E1A`:** ya es `--le-bg`. El resto de la paleta, los radios y los tamaños de letra hay que
   compararlos con `design-tokens.css`; no lo he hecho valor por valor.
 - **Manrope:** no está en `frontend/src` ni en `index.html`. Alojarla en local (sin CDN de terceros: hay
