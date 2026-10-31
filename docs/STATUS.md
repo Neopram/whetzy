@@ -3799,3 +3799,28 @@ Rama `claude/youthful-allen-i8k7zb-auditoria-tracks`, desde `origin/master` (no 
   - `tsc` y oxlint, 0;
   - `check_docs`, 0;
   - las 5 mutaciones de `fidelidad.d1`, en rojo.
+
+## 2026-10-31 — 53.18: Hoy idéntica a la lámina 00
+
+- **Decisiones del dueño** (ADR-88: la función manda; pero estas las decidió él):
+  - «Hoy toca» va sin la línea «+10 XP por acierto…» y sin «Después» (ADR-80);
+  - «Tu estado» va compacta y sin Elo, ni siquiera en desarrollo (el Elo sigue en Estadísticas);
+  - el subtítulo sigue siendo «Tu ruta: … · Cambiar».
+- **Cabecera:**
+  - el saludo en blanco y en frase, no en rótulo;
+  - «Tu preparación» a 40 px, en una línea;
+  - la pieza 3D de 8 rem, superpuesta a la derecha a la altura del subtítulo.
+- **«Hoy toca»:** el rótulo en cian con su calendario; título de 24 px; texto de 17 px; botón de 56 px; borde neón.
+- **«Tu estado»:**
+  - tarjeta con la línea neón y el halo;
+  - el rótulo y el estado en píldora, en una fila, y la evidencia con su icono debajo;
+  - el detalle se despliega con la flecha, que tiene nombre accesible «Ver detalle» / «Ver menos» y gira al abrir.
+- **No copiado de la lámina:**
+  - el 👋 (los emoji los sustituyen iconos propios);
+  - la flecha de «Hoy toca», porque la tarjeta no es pulsable;
+  - la frase «Hoy es un gran día…» (decisión del dueño).
+  - La tira de racha y misiones sigue como estaba; la lámina solo enseña la línea de racha.
+- **Tests:**
+  - cambian, declarados, `homeScreen.evidencia` (sin XP ni «Después») y `homeScreen.eloLevel` (ahora vigila que
+    no haya Elo);
+  - capturas `hoy*` y `preparacion` regeneradas: 32 con axe 0.

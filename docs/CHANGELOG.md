@@ -5,6 +5,16 @@ Versioning: [Semantic Versioning](https://semver.org/)
 
 ---
 
+## [Unreleased] — 2026-10-31 (Hoy con el diseño aprobado)
+
+**ES**
+
+- Hoy tiene el diseño aprobado: título grande, «Hoy toca» con un solo mensaje claro y «Tu estado» compacto, con tu estado en una etiqueta y el detalle al tocar la flecha.
+
+**EN**
+
+- Today has the approved design: a large title, «Today» with one clear message and a compact «Where you stand», with your state as a label and the detail behind the arrow.
+
 ## [Unreleased] — 2026-10-31 (acceso con el diseño nuevo)
 
 **ES**
