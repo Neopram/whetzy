@@ -579,9 +579,9 @@ uno. Sin H.11 y H.SEED, nada de esta serie existe para un usuario.
 | 53.10 | **2** | Lo mío: Yo, Estadísticas, Cartera, Ajustes, Tutor | TODO | hoja de estados; sin porcentajes del modelo |
 | 53.11 | **3** | Herramientas: Playground, Editor SQL, Proyecto | TODO | hoja de estados |
 | 53.12 | **3** | Resto: Legal, Estado, Encuesta, Comentario, Borrar cuenta, Marketplace, Instructor, Admin | TODO | textos legales sin cambiar (ADR-55) |
-| 53.13 | **1** | Sistema global v2 (ADR-87 #3–#9): paleta, Inter única, escala, espaciado, radios, halo solo en foco y movimiento en tokens; StatusChip, `QuestionOption` unificado, `Pagination`, `AvatarGroup`, Input con icono, `Select`, gráficos; en `/_ui` | DOING — a) tokens en su PR; b) componentes, después | `tokens.*`, `uiKit.completo`; axe 0 |
-| 53.14 | **1** | Bibliotecas v2 (ADR-87 #2): iconos «Básicos» y «Avanzados» y los 18 objetos 3D a WebP con procedencia (`docs/design/neon/v2/`); guarda de las dos bibliotecas | TODO | `iconosPropios` |
-| 53.15 | **1** | Landing v2 (`v2/30-landing-v2.png`) con los datos de la app (ADR-87 #11) | TODO | prerender ES/EN; axe 0; `publicCopy.honesty` |
+| 53.13 | **1** | Sistema global v2 (ADR-87 #3–#9): paleta, Inter única, escala, espaciado, radios, halo en toda tarjeta (#7 enmendado: A) y movimiento en tokens; StatusChip, `QuestionOption` unificado, `Pagination`, `AvatarGroup`, Input con icono, `Select`, gráficos; en `/_ui` | DOING — a) tokens en #383; b) componentes, después | `tokens.*`, `uiKit.completo`; axe 0 |
+| 53.14 | **1** | Bibliotecas v2 (ADR-87 #2): iconos «Básicos» y «Avanzados» y los 18 objetos 3D a WebP con procedencia (`docs/design/neon/v2/`); guarda de las dos bibliotecas | DOING — extraídas enteras en #383 (18 + 33, `scripts/iconos/extraer_v2.sh`); falta llevarlas por la app | `iconosPropios` |
+| 53.15 | **1** | Landing v2 (`v2/30-landing-v2.png`) con los datos de la app (ADR-87 #11) | DOING — #383 | prerender ES/EN; axe 0; `publicCopy.honesty` |
 | 53.16 | **2** | Repaso v2 de 53.1–53.8: lo que no llegue solo por tokens y componentes | TODO | visual sin regresiones |
 | 53.17 | **2** | Efectos por flujo (ADR-87 #8 y #10) tras el dial y `prefers-reduced-motion` | TODO | `motionGuard`; axe 0 |
 

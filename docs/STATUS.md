@@ -3673,3 +3673,48 @@ Rama `claude/youthful-allen-i8k7zb-auditoria-tracks`, desde `origin/master` (no 
 - **Visual:** antes de regenerar salía en rojo (comprobado con `hoy-nuevo`). Se regeneran las 200 capturas, con axe en
   todas.
 
+## 2026-10-31 — 53.15 piloto: landing v2 y brillo A; 53.14: bibliotecas v2 extraídas
+
+- **El dueño decidió dos cosas en el chat:**
+  - «A, idéntico a los PNG»: el halo vuelve a todas las tarjetas.
+  - Empezar el piloto por la landing.
+- **Halo, opción A (ADR-87 #7, enmendado):**
+  - `--le-neon-glow` lleva otra vez la línea y el halo azul, en los dos temas.
+  - La línea neón sube del 55 al 72 %.
+  - `tokens.neon` cambia a «toda tarjeta lleva halo azul (decisión A)». Declarado.
+- **Bibliotecas v2 completas** (`scripts/iconos/extraer_v2.sh`, con la opción nueva `--alfa` de `hoja_a_webp.py`):
+  - los 18 objetos 3D de la hoja 32, en `arte/piezas/` (`DecorPiece`);
+  - los 33 iconos de la hoja 31 (16 «Básicos» y 17 «Avanzados»), en `iconos/v2/` (`IconV2`);
+  - los 51 se revisaron a ojo en hojas de contacto;
+  - `iconosPropios` comprueba que los nombres del tipo y los ficheros en disco coinciden;
+  - la guía de estilo y los avatares de la hoja 31 no se recortan: la guía va en tokens y los avatares son caras.
+- **Landing con la organización de `30-landing-v2.png`:**
+  - **Cabecera:** Inicio, Certificaciones, Planes y Preguntas frecuentes, «Entrar» en píldora y «Empieza gratis»
+    (antes no estaba en la barra; `landing.evidencia` cambia y se declara).
+  - **Hero:** una sola acción con flecha; la demo real de CLF-C02 dentro de un móvil con la nube del rayo y los
+    cubos de cristal; tres puntos con icono; las cifras en Inter.
+  - **«Prepara el examen que necesitas»:** las 7 áreas de la maqueta, rellenas con las 24 rutas reales y los
+    códigos de las 10 certificaciones vigentes (`lib/landingAreas.ts`, vigilado por `landingAreas.test.ts`). Rejilla
+    de 4 columnas con el arte en la octava celda.
+  - **Motor de aprendizaje:** el objeto nube, cubos y escudo, y 4 pasos con icono v2.
+  - **Planes:** el icono de cada plan, Pro destacado y los precios de `plans.ts`.
+  - **«Lo que puedes comprobar»:** ocupa el hueco de los testimonios, que no se inventan.
+  - **FAQ a dos columnas** con la tarjeta de cierre, y el pie.
+  - **Salen** la franja beta, «Lo que Whetzy hace distinto», el bloque de bandas de ejemplo (el mapa del examen
+    sigue en la demo al responder), `CertStrip.tsx` y `ReadinessExample.tsx`.
+- **No es idéntico, a propósito (ADR-87 #11):**
+  - el logo ⚡ y el chip «Beta»;
+  - 12.153 estudiantes, «65 exámenes» y «75 % mejora»;
+  - 9,99 $ (Pro cuesta 14,99 $);
+  - los testimonios y las estrellas;
+  - las redes del pie (no hay cuentas);
+  - el reloj y el «Pregunta 12 de 65» del móvil (la demo es una sola pregunta real, sin tiempo).
+- **Lo que queda del piloto:**
+  - la pregunta del móvil sigue con la cabecera de la demo;
+  - los planes tienen sus ventajas reales, más largas que las de la maqueta;
+  - el newsletter se queda en el pie.
+- **Tests:**
+  - `landingAreas` nuevo;
+  - la guarda de `IconV2` nueva;
+  - cambian (declarado) `landing.evidencia`, `landing.structure`, `neon.entrada`, `iconosPropios` y `tokens.neon`;
+  - 7 mutaciones, todas en rojo.

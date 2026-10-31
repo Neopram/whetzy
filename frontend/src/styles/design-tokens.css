@@ -133,7 +133,9 @@
      tokens.contraste mida el texto inverso encima). El dial de efectos a 0 y
      `prefers-reduced-transparency` apagan los halos (al final del fichero). */
   --le-neon: #287BFF;
-  --le-neon-line: color-mix(in srgb, var(--le-neon) 55%, transparent);
+  /* 53.15 (decisión A del dueño, 2026-10-31: «idéntico a los PNG»): línea azul
+     eléctrica viva y halo azul en todas las tarjetas, como las maquetas neón. */
+  --le-neon-line: color-mix(in srgb, var(--le-neon) 72%, transparent);
   --le-neon-line-strong: color-mix(in srgb, var(--le-brand) 85%, transparent);
   /* 53.13 (ADR-87 #7): «si todo brilla, nada destaca». La tarjeta normal lleva
      sombra (`--le-shadow-card`), sin halo de color; el halo queda para lo que
@@ -141,7 +143,7 @@
   --le-shadow-card: 0 8px 24px rgba(0, 0, 0, 0.25);
   --le-shadow-glow: 0 0 24px rgba(0, 213, 255, 0.18);
   --le-shadow-active: 0 0 32px rgba(0, 100, 255, 0.28);
-  --le-neon-glow: var(--le-shadow-card);
+  --le-neon-glow: 0 0 0 1px color-mix(in srgb, var(--le-neon) 18%, transparent), 0 0 24px -6px color-mix(in srgb, var(--le-neon) 55%, transparent), var(--le-shadow-card);
   --le-neon-glow-strong: 0 0 0 1px color-mix(in srgb, var(--le-brand) 35%, transparent), var(--le-shadow-active);
   --le-card-bg: linear-gradient(180deg, color-mix(in srgb, var(--le-neon) 9%, var(--le-s1)) 0%, var(--le-s1) 100%);
   --le-cta-top: #5BE4FF;
@@ -418,7 +420,7 @@
   --le-neon-line: color-mix(in srgb, var(--le-neon) 35%, transparent);
   /* 53.13 (ADR-87 #7): la tarjeta normal, solo sombra; el halo, para el foco. */
   --le-shadow-card: 0 8px 24px -12px rgba(26, 26, 46, 0.18);
-  --le-neon-glow: 0 8px 24px -12px rgba(26, 26, 46, 0.18);
+  --le-neon-glow: 0 0 0 1px color-mix(in srgb, var(--le-neon) 10%, transparent), 0 8px 24px -12px color-mix(in srgb, var(--le-neon) 40%, transparent);
   --le-neon-glow-strong: 0 0 0 1px color-mix(in srgb, var(--le-brand) 30%, transparent), 0 10px 28px -10px color-mix(in srgb, var(--le-brand) 50%, transparent);
   --le-card-bg: linear-gradient(180deg, color-mix(in srgb, var(--le-neon) 5%, var(--le-s1)) 0%, var(--le-s1) 100%);
   --le-cta-top: #0072B5;

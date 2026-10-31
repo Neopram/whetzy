@@ -47,12 +47,14 @@ describe('53.1: los tokens neón', () => {
     expect(CLARO['--le-neon-line']).toContain('transparent')
   })
 
-  // 53.13 (ADR-87 #7): «si todo brilla, nada destaca». El halo de color queda para
-  // el foco (`--le-neon-glow-strong`); la tarjeta normal lleva sombra sin color.
-  it('la tarjeta normal no lleva halo de color; el foco, sí', () => {
-    expect(OSCURO['--le-neon-glow']).toBe('var(--le-shadow-card)')
-    expect(CLARO['--le-neon-glow']).not.toMatch(/--le-(neon|brand)/)
-    for (const tema of [OSCURO, CLARO]) expect(tema['--le-neon-glow-strong']).toContain('var(--le-brand)')
+  // 53.15: el dueño eligió el 2026-10-31 la opción A, «idéntico a los PNG», frente a la
+  // regla de la guía v2 (ADR-87 #7, «halo solo en foco»): toda tarjeta lleva línea y halo
+  // azul, y el foco, el halo cian más fuerte.
+  it('toda tarjeta lleva halo azul (decisión A); el foco, el cian más fuerte', () => {
+    for (const tema of [OSCURO, CLARO]) {
+      expect(tema['--le-neon-glow']).toContain('var(--le-neon)')
+      expect(tema['--le-neon-glow-strong']).toContain('var(--le-brand)')
+    }
   })
 })
 

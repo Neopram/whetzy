@@ -5,6 +5,30 @@ Versioning: [Semantic Versioning](https://semver.org/)
 
 ---
 
+## [Unreleased] — 2026-10-31 (portada nueva y brillo neón en todas las tarjetas)
+
+**ES**
+
+- La portada se rehace con el diseño nuevo:
+  - una pregunta real dentro de un móvil;
+  - siete áreas con sus rutas y los códigos de examen;
+  - el motor de aprendizaje en cuatro pasos;
+  - los planes con su icono;
+  - preguntas frecuentes a dos columnas.
+- Todas las tarjetas vuelven a llevar la línea azul y el halo, como en el diseño aprobado.
+- Nuevos iconos y objetos 3D propios para toda la app.
+
+**EN**
+
+- The home page is rebuilt with the new design:
+  - a real question inside a phone;
+  - seven areas with their tracks and exam codes;
+  - the learning engine in four steps;
+  - plans with their icon;
+  - a two-column FAQ.
+- Every card gets the blue line and glow back, as in the approved design.
+- New icons and 3D objects of our own for the whole app.
+
 ## [Unreleased] — 2026-10-31 (sistema de diseño v2: colores, letra y espaciado)
 
 **ES**

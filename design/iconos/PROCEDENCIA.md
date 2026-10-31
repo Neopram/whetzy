@@ -166,3 +166,22 @@ no toca el borde y conserva el color del fondo.
 - `track15` es un pingüino sobre una terminal; se parece a Tux. No se ha comprobado contra
   la licencia de Tux.
 - Los emoji que no tienen icono propio (⏱️, 🧪, avatares, landing) siguen como están.
+
+### Bibliotecas v2 (53.14/53.15, 2026-10-31)
+
+Las dos hojas v2 del dueño (`docs/design/neon/v2/`, ChatGPT/OpenAI, con su manifiesto C2PA) se extraen **enteras**
+con `scripts/iconos/extraer_v2.sh`:
+
+| Origen | Salida | Uso |
+|---|---|---|
+| `32-objetos-3d-v2.png`, 18 objetos | `frontend/public/arte/piezas/`, 400 px con alfa | `DecorPiece` |
+| `31-iconos-v2-y-guia-de-estilo.png`, 16 «Básicos» + 17 «Avanzados» | `frontend/public/iconos/v2/`, 160 px con alfa | `IconV2` |
+
+Cada caja deja fuera el rótulo de la celda. `--alfa` (nuevo en `hoja_a_webp.py`) quita el fondo navy dentro de
+una caja fija. La celda 18 de «Avanzados» está vacía en la hoja («Vacío para futuro») y no se extrae.
+
+Lo que no se recorta de la hoja 31:
+- la guía de estilo (tipografía, paleta, espaciado, componentes y gráficos): va en tokens y componentes;
+- los tres avatares: son caras, y la única cara permitida es la de Valeria.
+
+`iconosPropios` comprueba que los nombres del tipo y los ficheros en disco coinciden.
