@@ -1,0 +1,22 @@
+{
+  "reviewer": "revisor-3",
+  "lote": 0,
+  "bids": ["d0102","d0700","d0703","d0162","d0207","d0428","d0066","d0277","d0418","d0196","d0674","d0050","d0135","d0329","d0443"],
+  "verdicts": [
+    {"bid": "d0102", "defecto": true, "severidad": "major", "motivo": "Plantilla y gemela: la misma pregunta «How does X integrate with other components» con las mismas cuatro opciones y la misma clave aparece en unas nueve familias del banco (q450103_009, q440203_009, q460304_031, q460202_014...). La clave se reconoce por patrón, no por contenido."},
+    {"bid": "d0700", "defecto": true, "severidad": "minor", "motivo": "Clave delatada por léxico: solo la opción correcta repite «KQL» y «registros y trazas» del enunciado. La explicación remite a «la fuente», que el alumno no ve."},
+    {"bid": "d0703", "defecto": true, "severidad": "major", "motivo": "Ambigüedad: el enunciado no fija lenguaje y la clave es sintaxis de Python; la explicación lo asume. Además es gemela de al menos cinco vecinas (q410103_003, _013, _023, _033, _053) con la misma clave."},
+    {"bid": "d0162", "defecto": true, "severidad": "major", "motivo": "Plantilla: la explicación («la respuesta correcta es la opción que describe con precisión la funcionalidad principal...») no afirma nada del tema, y la misma familia se repite con la misma clave genérica en decenas de ítems. Los distractores son de relleno absurdo."},
+    {"bid": "d0207", "defecto": true, "severidad": "major", "motivo": "Distractores de plantilla («X, as a result», «X, in general», «per the specification»), y ES no nativo: «Servidor web como resultado», «Protocolo red en general», «Lenguaje programación según la especificación»."},
+    {"bid": "d0428", "defecto": false, "severidad": "ninguna", "motivo": "Clave correcta (escrituras aleatorias en la capa de velocidad) y explicación coherente con la arquitectura Lambda; distractores falsos y no ambiguos."},
+    {"bid": "d0066", "defecto": true, "severidad": "major", "motivo": "Plantilla y gemela de la misma familia que d0102: mismas opciones y misma clave que q450103_009, q440103_002, q440203_009 y otras. La clave se responde por patrón."},
+    {"bid": "d0277", "defecto": true, "severidad": "minor", "motivo": "Solapamiento conceptual con q440303_025 (una asignación en suscripción se hereda a grupos de recursos y recursos): mismo hecho de herencia por ámbito en otro servicio. Leve, sin error en la clave."},
+    {"bid": "d0418", "defecto": false, "severidad": "ninguna", "motivo": "Clave acorde con la explicación; distractores claramente falsos. La cifra de 10.000 millones de parámetros no se puede verificar desde el ítem, pero no hay error interno."},
+    {"bid": "d0196", "defecto": true, "severidad": "major", "motivo": "Gemela de q430116_069: mismo hecho (Model Monitor calcula métricas solo sobre la salida, no sobre la entrada de imagen) con la misma clave. La explicación afirma «solo datos tabulares» y a la vez admite monitorizar un clasificador de imágenes: tensión interna."},
+    {"bid": "d0674", "defecto": false, "severidad": "ninguna", "motivo": "Clave correcta (usos previstos) y distractores que describen otras secciones de la ficha. Sin gemela del mismo hecho en las vecinas."},
+    {"bid": "d0050", "defecto": true, "severidad": "blocker", "motivo": "Respuesta incorrecta: el enunciado pregunta cuándo usar Optimización de costos y gobernanza, y la clave habla de desarrollo y despliegue de ML con alta disponibilidad y cumplimiento. Ningún distractor trata costos. La explicación es de relleno y no respalda la clave."},
+    {"bid": "d0135", "defecto": true, "severidad": "major", "motivo": "Plantilla: la clave («proporciona herramientas para el desarrollo y despliegue... automatizada y escalable») describe el servicio en general, no estrategias de selección de modelos. La explicación es de relleno y la misma clave se repite en ocho vecinas de la familia."},
+    {"bid": "d0329", "defecto": false, "severidad": "ninguna", "motivo": "Clave correcta (return control con parámetros en la respuesta de InvokeAgent); explicación coherente y distractores falsos."},
+    {"bid": "d0443", "defecto": false, "severidad": "ninguna", "motivo": "Clave correcta: Copy Blob deja el origen en su capa en línea; la explicación distingue bien de Set Blob Tier. Distractores falsos y no ambiguos."}
+  ]
+}
