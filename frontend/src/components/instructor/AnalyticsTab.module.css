@@ -23,36 +23,39 @@
 }
 
 .metricCard {
-  background-color: var(--le-surface);
+  background-color: var(--le-card-bg);
   padding: 1.5rem;
-  border-radius: 8px;
-  border: 1px solid var(--le-border);
+  border-radius: var(--le-radius-card);
+  border: 1px solid var(--le-neon-line);
+  box-shadow: var(--le-shadow-inset), var(--le-neon-glow);
   transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
 .metricCard:hover {
   transform: translateY(-2px);
-  box-shadow: var(--le-shadow-md);
+  box-shadow: var(--le-shadow-inset), var(--le-neon-glow-strong);
 }
 
 .metricCard.highlight {
-  background-color: var(--le-brand-light);
-  border-color: var(--le-brand);
+  background: var(--le-gradient-focus);
+  border-color: var(--le-neon-line-strong);
+  box-shadow: var(--le-shadow-inset), var(--le-neon-glow-strong), var(--le-cta-glow);
 }
 
 .metricLabel {
   font-size: var(--le-fs-sm);
   color: var(--le-text-secondary);
   text-transform: uppercase;
-  font-weight: 600;
+  font-weight: var(--le-fw-semibold);
   letter-spacing: var(--le-ls-caps);
   margin-bottom: 0.5rem;
 }
 
 .metricValue {
+  /* 53.18 (lenguaje neón): cifra grande en el color de marca. */
   font-size: var(--le-fs-2xl);
-  font-weight: 700;
-  color: var(--le-text);
+  font-weight: var(--le-fw-black);
+  color: var(--le-brand-text);
   margin-bottom: 0.5rem;
 }
 
@@ -62,10 +65,10 @@
 }
 
 .section {
-  background-color: var(--le-surface);
+  background-color: var(--le-card-bg);
   padding: 2rem;
-  border-radius: 8px;
-  border: 1px solid var(--le-border);
+  border-radius: var(--le-radius-card);
+  border: 1px solid var(--le-neon-line);
 }
 
 .section h3 {
@@ -86,9 +89,9 @@
   justify-content: space-between;
   align-items: center;
   padding: 1rem;
-  background-color: var(--le-bg);
-  border-radius: 4px;
-  border: 1px solid var(--le-border);
+  background-color: var(--le-s1);
+  border-radius: var(--le-radius-lg);
+  border: 1px solid var(--le-neon-line);
 }
 
 .splitRow span {
@@ -97,8 +100,8 @@
 
 .splitRow strong {
   font-size: var(--le-fs-md);
-  color: var(--le-brand);
-  font-weight: 700;
+  color: var(--le-brand-text);
+  font-weight: var(--le-fw-bold);
 }
 
 .example {

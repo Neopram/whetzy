@@ -3968,3 +3968,62 @@ Rama `claude/youthful-allen-i8k7zb-auditoria-tracks`, desde `origin/master` (no 
   - visual completa sin regenerar: 239 en verde y 1 intermitente, `en · light · 1280 › quiz-fallo`. Falló una vez
     con todo el contenido desplazado ~16 px y pasó al reintentar; repetida 32 veces (`--repeat-each 4`), 32/32.
     Causa sin encontrar; queda anotada para vigilarla.
+
+## 2026-10-31 — 53.18: el resto de la app con el lenguaje neón (ADR-89)
+
+- **Decisión del dueño (ADR-89):** «procede con todo hasta el final, deja los test para el final […] toma el
+  control total y todas las decisiones». Las 25 pantallas sin maqueta se construyen sin lámina previa, con el
+  lenguaje que fijan las láminas 00–03 y D1.
+- **Cómo se hizo:**
+  - un brief del lenguaje con sus reglas: solo tokens, el botón común, halos que apaga el dial, datos reales y no
+    quitar funciones;
+  - 4 agentes en paralelo, cada uno con sus propios ficheros;
+  - Preparación la hice yo;
+  - integración, pruebas y revisión de capturas al final.
+- **Pantallas:**
+  - Onboarding, prueba de nivel (con barra propia), liga, duelo (con barra propia en curso) y perfil público;
+  - Yo, Estadísticas, Cartera, Pago y Certificado;
+  - examen de ruta, informe de dominio, evidencia, playground y proyecto (los dos con barra propia);
+  - Marketplace, Instructor, Legal, Estado, Borrar cuenta y Admin;
+  - Preparación.
+  - En todas: pieza de foco con línea y halo fuertes, una pieza 3D por pantalla principal, fichas de cifras,
+    filas-tarjeta, píldoras con la activa en cian y barras de 8 px.
+- **Cambios de comportamiento declarados:**
+  - la prueba de nivel tiene ahora una ✕ que vuelve a Hoy mientras se responde;
+  - la ✕ del duelo en curso vuelve a la lista sin cerrar nada en el servidor;
+  - en la liga hay una sola pieza de foco: el podio si estás en él y, si no, tu fila (`data-focus` en tu fila);
+  - en el examen de ruta, el «Volver» de la entrada pasa a ser la flecha «‹» de la cabecera.
+- **Incidencia durante el trabajo:** un agente usó `git stash` y `pop` unos 2 s, fuera de lo permitido. Comprobé
+  que los ficheros de los otros tres siguen con sus cambios (`git diff --stat` por fichero).
+- **Tests:**
+  - cambian, declarados:
+    - `button.listaBlanca`: las ✕ de prueba de nivel y duelo, y la «‹» del examen de ruta;
+    - `duo.resto47`: la tarjeta del marketplace en `--le-card-bg`;
+    - `neon.certificarse`: el resumen de Pago con línea fuerte;
+    - `leagueScreen.52`: la pieza de foco única, con su mutación en rojo;
+  - `quizScreen.v2` era intermitente bajo carga y queda arreglado de raíz:
+    - `data-own-bar` se espera con `waitFor`;
+    - `skills.mockReset()` en `beforeEach`, porque `clearAllMocks` no vacía la cola de `…Once` y un test cortado
+      contaminaba al siguiente;
+    - 3 pasadas seguidas en verde.
+- **Visual:**
+  - pantallas nuevas en la suite: `estadisticas`, `cartera`, `legal`, `estado` y `borrar-cuenta` (40 capturas);
+  - regeneradas, con axe 0: las 11 pantallas cambiadas o nuevas (88);
+  - corregido en Legal: a 390 px la pieza flotante partía el título en tres líneas.
+
+## 2026-10-31 — 53.19: sistema visual v3 del dueño (ADR-93)
+
+- **Decisiones aplicadas en los tokens**, que llegan así a toda la app:
+  - Manrope en local;
+  - la escala 32/24/18/16/14/12/11 y titulares a 800;
+  - la paleta;
+  - los cinco estados;
+  - la tarjeta a 20 de radio.
+- **Descartado por el dueño:** la barra superior de escritorio.
+- **Separado `--le-card`** (`#121E35`, el fondo de las tarjetas) de `--le-surface-2`. Con el valor del dueño en
+  s2, los escalones s1→s2 dejaban de distinguirse (`tokens.superficies`, 1,05:1).
+- **Tests:**
+  - cambian, declarados: `tokens.v2` (paleta, Manrope, tarjeta 20, y ahora fija también los estados y
+    `--le-card`);
+  - poner Inter y el dorado de nuevo da 2 en rojo.
+- **Coordinación:** aviso a `youthful-allen` por mensaje de que esta sesión toca los tokens y las fuentes.

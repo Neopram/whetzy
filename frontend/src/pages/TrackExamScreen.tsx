@@ -33,6 +33,8 @@ import own from './TrackExamScreen.module.css';
 import { Loading } from '../components/common/Loading';
 import { Button } from '../components/common/Button';
 import { useStillMotion } from '../lib/useStillMotion';
+import { DecorPiece } from '../components/common/NeonArt';
+import { StateIcon } from '../components/common/AppIcon';
 
 interface Props {
   /** A track final ('track_final') or a module test-out ('test_out'). */
@@ -120,30 +122,44 @@ export function TrackExamScreen({
   if (exam.phase === 'intro' || (exam.phase === 'grading' && !exam.sitting)) {
     return (
       <div className={styles.screen}>
-        <h1 className={styles.title}>{t(`${ns}.title`)}</h1>
-        <p className={styles.intro}>{t(`${ns}.intro`)}</p>
-        {figures && <p className={styles.format}>{t(`${ns}.format`, figures)}</p>}
-        <p className={own.honesty}>
-          {kind === 'test_out' ? t('testOut.honesty') : t('trackExam.coverage')}
-        </p>
-        <p className={own.honesty}>{t('trackExam.unansweredCountsWrong')}</p>
+        {/* 53.18 (lenguaje neón): «‹ Título» y una tarjeta de foco con la pieza 3D, el
+            formato y el botón; lo largo, tras «Más información». */}
+        <header className={styles.hubHead}>
+          {onExit && (
+            <button type="button" className={styles.back} onClick={onExit} aria-label={t('back')}>
+              <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="M15 5l-7 7 7 7" /></svg>
+            </button>
+          )}
+          <h1 className={styles.hubTitle}>{t(`${ns}.title`)}</h1>
+        </header>
         {exam.error && (
           <p className={styles.error} role="alert">
             {exam.error}
           </p>
         )}
-        <Button
-          className={styles.wide}
-          onClick={() => void exam.start()}
-          disabled={exam.phase === 'grading'}
-        >
-          {exam.phase === 'grading' ? t(`${ns}.starting`) : t(`${ns}.start`)}
-        </Button>
-        {onExit && (
-          <Button variant="ghost" className={styles.wide} onClick={onExit}>
-            {t('back')}
-          </Button>
-        )}
+
+        <section className={`${styles.examCard} ${own.focusCard}`} data-focus="brand" aria-label={t(`${ns}.title`)}>
+          <div className={styles.examBody}>
+            {figures && <p className={styles.format}>{t(`${ns}.format`, figures)}</p>}
+            <Button
+              size="sm"
+              className={styles.examCta}
+              onClick={() => void exam.start()}
+              disabled={exam.phase === 'grading'}
+            >
+              {exam.phase === 'grading' ? t(`${ns}.starting`) : t(`${ns}.start`)} <span aria-hidden="true">›</span>
+            </Button>
+            <p className={styles.small}>{t('trackExam.unansweredCountsWrong')}</p>
+            <details className={styles.more}>
+              <summary>{t('mockExam.moreInfo')}</summary>
+              <p className={styles.intro}>{t(`${ns}.intro`)}</p>
+              <p className={own.honesty}>
+                {kind === 'test_out' ? t('testOut.honesty') : t('trackExam.coverage')}
+              </p>
+            </details>
+          </div>
+          <DecorPiece name={kind === 'test_out' ? 'candado_medalla' : 'escudo_medalla'} size={120} className={own.piece} />
+        </section>
       </div>
     );
   }
@@ -161,17 +177,21 @@ export function TrackExamScreen({
       <div className={styles.screen}>
         {/* The verdict is a heading, not a colour: pass/fail must survive both
             a screen reader and colour-blindness (red line 6). */}
-        <motion.h1
-          className={report.passed ? own.verdictPass : own.verdictFail}
-          data-fx={reduce ? undefined : 'reveal'}
-          initial={reduce ? false : { opacity: 0, y: 8 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: DUR.response }}
-        >
-          {report.passed ? t(`${ns}.passed`) : t(`${ns}.failed`)}
-        </motion.h1>
+        <div className={own.verdictHero}>
+          <StateIcon name={report.passed ? 'acierto' : 'fallo'} size={72} />
+          <motion.h1
+            className={report.passed ? own.verdictPass : own.verdictFail}
+            data-fx={reduce ? undefined : 'reveal'}
+            initial={reduce ? false : { opacity: 0, y: 8 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: DUR.response }}
+          >
+            {report.passed ? t(`${ns}.passed`) : t(`${ns}.failed`)}
+          </motion.h1>
+        </div>
 
-        <p className={styles.score}>
+        {/* 53.18 (lenguaje neón): la cifra grande y el corte debajo. */}
+        <p className={own.score}>
           {t('trackExam.yourScore', { score: report.raw_pct })}
           <span className={own.passMark}>{t('trackExam.passMark', { pass: report.pass_pct })}</span>
         </p>

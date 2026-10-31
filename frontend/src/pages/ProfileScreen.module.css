@@ -1,5 +1,6 @@
-/* Yo (design/v2): cabecera con nivel y XP, cifras en mono, la oferta Pro sin
-   dorado (el acento solo en el botón principal), logros, accesos y ajustes. */
+/* Yo (design/v2): cabecera con nivel y XP, cifras, la oferta Pro sin dorado
+   (el acento solo en el botón principal), logros, accesos y ajustes.
+   53.18: con el lenguaje neón (baldosa de avatar, fichas con icono, filas-tarjeta). */
 
 .screen {
   display: flex;
@@ -11,63 +12,82 @@
 /* ── Cabecera ─────────────────────────────────────────────────────────── */
 
 .profileHeader {
-  /* 52.3.6 (ADR-82): la pieza de foco del perfil. */
+  /* 52.3.6 (ADR-82): la pieza de foco del perfil. 53.18: con línea y halo fuertes. */
   display: flex;
   flex-direction: column;
-  align-items: center;
-  gap: var(--le-space-2xs);
+  gap: var(--le-space-md);
   padding: var(--le-space-lg);
+  border: 1px solid var(--le-neon-line-strong);
   border-radius: var(--le-radius-card);
   background: var(--le-gradient-focus);
-  box-shadow: var(--le-shadow-inset), var(--le-glow-brand);
+  box-shadow: var(--le-shadow-inset), var(--le-neon-glow-strong), var(--le-cta-glow);
+}
+
+.identity {
+  display: flex;
+  align-items: center;
+  gap: var(--le-space-md);
+}
+
+.who { display: grid; gap: var(--le-space-2xs); min-width: 0; flex: 1; }
+
+.headArt { flex: none; width: 104px; height: 104px; }
+
+@media (max-width: 420px) {
+  .headArt { width: 80px; height: 80px; }
 }
 
 .avatar {
+  /* Baldosa de 80 px con el emoji dentro. */
   display: grid;
   place-items: center;
-  width: 72px;
-  height: 72px;
-  margin-bottom: var(--le-space-xs);
-  border-radius: var(--le-radius-full);
-  background: var(--le-s3);
+  flex: none;
+  width: 80px;
+  height: 80px;
+  border: 1px solid var(--le-neon-line-strong);
+  border-radius: var(--le-radius-card);
+  background: var(--le-s2);
   box-shadow: var(--le-shadow-inset);
   font-size: var(--le-fs-3xl);
 }
 
 .name {
-  font-size: var(--le-fs-xl);
-  font-weight: var(--le-fw-bold);
+  font-size: clamp(var(--le-fs-xl), 7vw, var(--le-fs-3xl));
+  font-weight: var(--le-fw-black);
+  line-height: var(--le-lh-tight);
+  letter-spacing: var(--le-ls-heading);
+  overflow-wrap: anywhere;
 }
 
 .username {
-  color: var(--le-text-muted);
+  color: var(--le-text-secondary);
   font-family: var(--le-font-mono);
-  font-size: var(--le-fs-xs);
+  font-size: var(--le-fs-sm);
+  overflow-wrap: anywhere;
 }
 
 .levelWrap {
   display: grid;
-  justify-items: center;
   gap: var(--le-space-xs);
   width: 100%;
-  max-width: 260px;
-  margin-top: var(--le-space-sm);
 }
 
 .levelBadge {
-  padding: 2px var(--le-space-sm);
-  border-radius: var(--le-radius-sm);
-  background: var(--le-s3);
-  color: var(--le-text-secondary);
+  justify-self: start;
+  padding: var(--le-space-2xs) var(--le-space-sm);
+  border: 1px solid var(--le-neon-line);
+  border-radius: var(--le-radius-full);
+  color: var(--le-brand-text);
   font-size: var(--le-fs-xs);
-  font-weight: var(--le-fw-semibold);
+  font-weight: var(--le-fw-bold);
+  letter-spacing: var(--le-ls-caps);
+  text-transform: uppercase;
 }
 
-.xpBar { display: grid; gap: var(--le-space-2xs); width: 100%; }
+.xpBar { display: grid; gap: var(--le-space-xs); width: 100%; }
 
 .xpText {
-  text-align: center;
-  color: var(--le-text-muted);
+  color: var(--le-text-secondary);
   font-family: var(--le-font-mono);
   font-size: var(--le-fs-xs);
 }
@@ -79,25 +99,31 @@
 }
 
 .statBox {
+  /* Ficha con el icono arriba, la cifra grande y la etiqueta debajo. */
   display: grid;
+  justify-items: center;
   gap: var(--le-space-2xs);
-  padding: var(--le-space-md) var(--le-space-sm);
+  padding: var(--le-space-md) var(--le-space-xs);
+  border: 1px solid var(--le-neon-line);
   border-radius: var(--le-radius-card);
-  background: var(--le-s2);
-  box-shadow: var(--le-shadow-inset);
+  background: var(--le-card-bg);
+  box-shadow: var(--le-shadow-inset), var(--le-neon-glow);
+  text-align: center;
 }
 
 .statVal {
-  font-family: var(--le-font-mono);
+  max-width: 100%;
+  color: var(--le-brand-text);
   font-variant-numeric: tabular-nums;
-  font-size: var(--le-fs-xl);
-  font-weight: var(--le-fw-semibold);
-  line-height: var(--le-lh-none);
+  font-size: clamp(var(--le-fs-xl), 7vw, var(--le-fs-3xl));
+  font-weight: var(--le-fw-black);
+  line-height: var(--le-lh-tight);
+  overflow-wrap: anywhere;
 }
 
 .statLabel {
-  color: var(--le-text-muted);
-  font-size: var(--le-fs-xs);
+  color: var(--le-text-secondary);
+  font-size: var(--le-fs-sm);
 }
 
 /* ── Tarjetas ─────────────────────────────────────────────────────────── */
@@ -108,6 +134,8 @@
   justify-content: space-between;
   gap: var(--le-space-sm);
 }
+
+.group { display: grid; gap: var(--le-space-xs); }
 
 .cardTitle {
   font-size: var(--le-fs-md);
@@ -164,8 +192,8 @@
   gap: var(--le-space-2xs);
   padding: var(--le-space-sm) var(--le-space-2xs);
   /* 52.3.6: s2 sin borde a la vista; el borde lo usa la insignia nueva. */
-  border: 1px solid transparent;
-  border-radius: var(--le-radius-sm);
+  border: 1px solid var(--le-neon-line);
+  border-radius: var(--le-radius-md);
   background: var(--le-s2);
   text-align: center;
 }
@@ -194,25 +222,38 @@
 
 .settings {
   display: grid;
-  margin-top: var(--le-space-xs);
+  gap: var(--le-space-xs);
 }
 
 .setting {
+  /* 53.18: cada ajuste o enlace, una fila-tarjeta compacta. */
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: var(--le-space-sm);
   width: 100%;
   min-height: 52px;
-  /* 52.3.6: separador de tono (s2), no una línea de borde. */
-  box-shadow: inset 0 -1px 0 var(--le-s2);
+  padding: var(--le-space-sm) var(--le-space-md);
+  border: 1px solid var(--le-neon-line);
+  border-radius: var(--le-radius-card);
+  background: var(--le-card-bg);
+  box-shadow: var(--le-shadow-inset), var(--le-neon-glow);
   color: var(--le-text);
   text-align: left;
   text-decoration: none;
 }
 
+button.setting:hover,
+a.setting:hover { border-color: var(--le-neon-line-strong); }
+
 button.setting:hover .settingLabel,
 a.setting:hover .settingLabel { color: var(--le-brand-text); }
+
+.chev {
+  color: var(--le-brand-text);
+  font-size: var(--le-fs-xl);
+  line-height: var(--le-lh-none);
+}
 
 .settingLabel {
   font-size: var(--le-fs-sm);
@@ -231,21 +272,22 @@ a.setting:hover .settingLabel { color: var(--le-brand-text); }
 .langToggle {
   display: flex;
   padding: 2px;
-  border-radius: var(--le-radius-sm);
+  border: 1px solid var(--le-neon-line);
+  border-radius: var(--le-radius-full);
   background: var(--le-s2);
 }
 
 .langBtn {
   min-width: 44px;
   min-height: 44px;
-  border-radius: var(--le-radius-sm);
-  color: var(--le-text-muted);
+  border-radius: var(--le-radius-full);
+  color: var(--le-text-secondary);
   font-family: var(--le-font-mono);
   font-size: var(--le-fs-xs);
   font-weight: var(--le-fw-semibold);
 }
 
-.langActive { background: var(--le-s3); color: var(--le-text); box-shadow: var(--le-shadow-inset); }
+.langActive { background: var(--le-cta-bg); color: var(--le-text-inverse); }
 
 .toggle {
   display: grid;
@@ -260,13 +302,13 @@ a.setting:hover .settingLabel { color: var(--le-brand-text); }
   position: relative;
   width: 48px;
   height: 28px;
-  border: 1px solid var(--le-border);
+  border: 1px solid var(--le-neon-line);
   border-radius: var(--le-radius-full);
   background: var(--le-bg-elevated);
   transition: background var(--le-transition-base);
 }
 
-.toggleOn .track { background: var(--le-blue-dark); border-color: var(--le-blue); }
+.toggleOn .track { background: var(--le-cta-bg); border-color: var(--le-neon-line-strong); }
 
 .toggleThumb {
   position: absolute;
@@ -279,6 +321,7 @@ a.setting:hover .settingLabel { color: var(--le-brand-text); }
   transition: transform var(--le-transition-base);
 }
 
+button.toggleOn .toggleThumb { background: var(--le-text-inverse); }
 .toggleOn .toggleThumb { transform: translateX(20px); }
 
 

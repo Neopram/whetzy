@@ -10,6 +10,7 @@ import { retiredCertificationFor } from '../lib/retiredCertifications'
 import { TRACK_GROUPS, relatedCerts } from '../lib/trackGroups'
 import { GameIcon, StateIcon, TrackIcon } from '../components/common/AppIcon'
 import { Loading } from '../components/common/Loading'
+import { DecorPiece } from '../components/common/NeonArt'
 import { QuestionCard } from '../components/common/QuestionCard'
 import styles from './OnboardingScreen.module.css'
 
@@ -218,6 +219,8 @@ export default function OnboardingScreen({ onDone }: { onDone: () => void }) {
 
   return (
     <div className={styles.screen} data-testid="onboarding">
+      {/* 53.18 (lenguaje neón): la pieza 3D de la pantalla, sobre la tarjeta del primer paso. */}
+      {step === 'goal' && <DecorPiece name="nube_libro" size={112} className={styles.piece} />}
       <div className={styles.card}>
         {/* Solo entrada: con salida (`mode="wait"`) el paso nuevo esperaba a que
             el viejo terminase de irse y el toque parecía no responder. */}

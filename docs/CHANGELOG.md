@@ -5,6 +5,30 @@ Versioning: [Semantic Versioning](https://semver.org/)
 
 ---
 
+## [Unreleased] — 2026-10-31 (Nueva tipografía y colores de estado)
+
+**ES**
+
+- Toda la app usa la tipografía Manrope, con una escala de tamaños más contenida.
+- Los estados de tus habilidades tienen colores nuevos: «en desarrollo» en cian, «fuerte» en verde, «evidencia insuficiente» en rojo suave y «sin practicar» en gris.
+
+**EN**
+
+- The whole app now uses the Manrope typeface, with a tighter type scale.
+- Skill states have new colours: "developing" in cyan, "strong" in green, "insufficient evidence" in soft red and "not practised" in grey.
+
+## [Unreleased] — 2026-10-31 (Toda la app con el diseño neón)
+
+**ES**
+
+- Onboarding, prueba de nivel, liga, duelos, perfiles, estadísticas, cartera, pago, certificado, examen de ruta, informe, evidencia, playground, proyectos, catálogo, instructor, páginas legales, estado, borrar cuenta, admin y preparación: el mismo diseño neón que el resto.
+- La prueba de nivel se puede dejar a mitad y volver a Hoy.
+
+**EN**
+
+- Onboarding, placement test, league, duels, profiles, stats, wallet, checkout, certificate, track exam, report, evidence, playground, projects, catalogue, instructor, legal pages, status, delete account, admin and readiness: the same neon design as the rest.
+- The placement test can be left halfway to go back to Today.
+
 ## [Unreleased] — 2026-10-31 (Certificación con el diseño aprobado)
 
 **ES**

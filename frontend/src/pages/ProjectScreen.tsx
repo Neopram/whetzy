@@ -18,6 +18,9 @@ import { GameIcon } from '../components/common/AppIcon';
 import { Loading } from '../components/common/Loading';
 import { ErrorState } from '../components/common/ErrorState';
 import { Button } from '../components/common/Button';
+import { DecorPiece } from '../components/common/NeonArt';
+import { SettingsPopover } from '../components/layout/SettingsPopover';
+import { useOwnBar } from '../lib/ownBar';
 
 const MonacoCodeEditor = lazy(
   () => import('../components/quiz/MonacoCodeEditor').then((m) => ({ default: m.MonacoCodeEditor }))
@@ -55,9 +58,11 @@ function ProjectList({ onSelect }: { onSelect: (slug: string) => void }) {
 
   return (
     <div className={styles.listScreen}>
-      <div className={styles.header} style={{ border: 'none', padding: 0 }}>
-        <button className={styles.backBtn} onClick={() => setScreen('home')} aria-label={t('common.back')}><span aria-hidden="true">←</span></button>
-        <h1 className={styles.title}>{t('project.title')}</h1>
+      {/* 53.18 (lenguaje neón): «‹ Título» y la pieza 3D arriba a la derecha. */}
+      <div className={styles.listHead}>
+        <button className={styles.backBtn} onClick={() => setScreen('home')} aria-label={t('common.back')}><span aria-hidden="true">‹</span></button>
+        <h1 className={styles.listTitle}>{t('project.title')}</h1>
+        <DecorPiece name="cubos_cristal" size={96} className={styles.listPiece} />
       </div>
 
       {listing.loading && <Loading label={t('home.loading')} shape="line" />}
@@ -66,7 +71,10 @@ function ProjectList({ onSelect }: { onSelect: (slug: string) => void }) {
       {listing.error !== null && <ErrorState message={t('common.loadError')} onRetry={listing.reload} />}
 
       {listing.data && listing.data.length === 0 && (
-        <p className={styles.empty}>{t('project.noProjects')}</p>
+        <div className={styles.empty}>
+          <DecorPiece name="cubos_cristal" size={120} />
+          <p>{t('project.noProjects')}</p>
+        </div>
       )}
 
       {listing.data?.map((p) => (
@@ -96,6 +104,7 @@ function ProjectList({ onSelect }: { onSelect: (slug: string) => void }) {
           <span className={`${styles.runtimeBadge} ${runtimeClass[p.runtime] ?? ''}`}>
             {p.runtime.toUpperCase()}
           </span>
+          <span className={styles.go} aria-hidden="true">›</span>
         </motion.button>
       ))}
     </div>
@@ -105,6 +114,8 @@ function ProjectList({ onSelect }: { onSelect: (slug: string) => void }) {
 function ProjectRunner({ slug, onBack }: { slug: string; onBack: () => void }) {
   const { t } = useTranslation();
   const lang = useAppStore((s) => s.user.language);
+  // 53.18 (lenguaje neón): el proyecto en marcha es de una sola tarea: barra propia.
+  useOwnBar(true);
 
   const project = useApi(() => projectsApi.get(slug), [slug]);
   const [currentStep, setCurrentStep] = useState(0);
@@ -249,7 +260,9 @@ function ProjectRunner({ slug, onBack }: { slug: string; onBack: () => void }) {
     return (
       <div className={styles.screen}>
         <div className={styles.header}>
-          <button className={styles.backBtn} onClick={onBack} aria-label={t('common.back')}><span aria-hidden="true">←</span></button>
+          <button className={styles.backBtn} onClick={onBack} aria-label={t('common.back')}><span aria-hidden="true">‹</span></button>
+          <span className={styles.title} />
+          <SettingsPopover />
         </div>
         <Loading label={t('home.loading')} shape="card" />
       </div>
@@ -261,7 +274,9 @@ function ProjectRunner({ slug, onBack }: { slug: string; onBack: () => void }) {
     return (
       <div className={styles.screen}>
         <div className={styles.header}>
-          <button className={styles.backBtn} onClick={onBack} aria-label={t('common.back')}><span aria-hidden="true">←</span></button>
+          <button className={styles.backBtn} onClick={onBack} aria-label={t('common.back')}><span aria-hidden="true">‹</span></button>
+          <span className={styles.title} />
+          <SettingsPopover />
         </div>
         <ErrorState message={t('common.loadError')} onRetry={project.reload} />
       </div>
@@ -272,8 +287,9 @@ function ProjectRunner({ slug, onBack }: { slug: string; onBack: () => void }) {
     return (
       <div className={styles.screen}>
         <div className={styles.header}>
-          <button className={styles.backBtn} onClick={onBack} aria-label={t('common.back')}><span aria-hidden="true">←</span></button>
+          <button className={styles.backBtn} onClick={onBack} aria-label={t('common.back')}><span aria-hidden="true">‹</span></button>
           <span className={styles.title}>{t('project.notFound')}</span>
+          <SettingsPopover />
         </div>
       </div>
     );
@@ -284,18 +300,22 @@ function ProjectRunner({ slug, onBack }: { slug: string; onBack: () => void }) {
   return (
     <div className={styles.screen}>
       <div className={styles.header}>
-        <button className={styles.backBtn} onClick={onBack} aria-label={t('common.back')}><span aria-hidden="true">←</span></button>
+        <button className={styles.backBtn} onClick={onBack} aria-label={t('common.back')}><span aria-hidden="true">‹</span></button>
         <span className={styles.title}>
           {lang === 'es' ? project.data.name_es : project.data.name_en}
         </span>
-        <span className={styles.badge}>
-          {steps.filter(isDone).length}/{totalSteps}
+        <span className={styles.barEnd}>
+          <span className={styles.badge}>
+            {steps.filter(isDone).length}/{totalSteps}
+          </span>
+          <SettingsPopover />
         </span>
       </div>
 
       {projectCompleted && (
         <div className={styles.completedBanner}>
-          {t('project.completed')} <GameIcon name="confeti" size={22} />
+          <DecorPiece name="escudo_medalla" size={96} />
+          <span>{t('project.completed')} <GameIcon name="confeti" size={22} /></span>
           {!submission?.verified && <p className={styles.note}>{t('project.unverified')}</p>}
         </div>
       )}

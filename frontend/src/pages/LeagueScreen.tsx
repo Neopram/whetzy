@@ -10,6 +10,7 @@ import { ApiError, league as leagueApi, type LeagueStandingsResponse } from '../
 import styles from './LeagueScreen.module.css';
 import { listItemVariants, listVariants } from '../lib/motion';
 import { GameIcon, type GameIconName } from '../components/common/AppIcon';
+import { DecorPiece } from '../components/common/NeonArt';
 import { Loading } from '../components/common/Loading';
 import { staggerFor } from '../components/common/Stagger';
 import { Button } from '../components/common/Button';
@@ -100,6 +101,8 @@ export function LeagueScreen() {
     : data.league.name;
   const standings = data.standings.filter((p) => !hidden.has(p.user_id));
   const top3 = standings.slice(0, 3);
+  // 53.18: la pieza de foco es el podio si estás en él; si no, tu fila.
+  const youOnPodium = top3.some((p) => p.is_current_user);
   // 46.13: podio y filas entran escalonados; la ▲ late una vez. El ascenso lo
   // aplica el servidor al abrir la semana (2026-10-21) y se anuncia arriba (47.6).
   const stagger = reduce
@@ -120,7 +123,8 @@ export function LeagueScreen() {
       <RankingTabs />
       {/* 52.3.7 (ADR-82): cabecera a la izquierda; el interruptor, en su fila de tono 1. */}
       <div className={styles.leagueHeader}>
-        <span className={styles.leagueIcon}><GameIcon name={tier.icon} size={40} /></span>
+        {/* 53.18 (lenguaje neón): la liga en su baldosa de icono. */}
+        <span className={styles.leagueIcon}><GameIcon name={tier.icon} size={76} /></span>
         <div className={styles.leagueTitle}>
           <h1 className={styles.leagueName}>{t('league.league')} {leagueName}</h1>
           {/* Las zonas las pone el servidor (0 con menos de 10 miembros): las reglas dicen esas. */}
@@ -132,6 +136,8 @@ export function LeagueScreen() {
             </p>
           )}
         </div>
+        {/* 53.18: la pieza 3D de la pantalla, arriba a la derecha de la cabecera. */}
+        <DecorPiece name="escudo_medalla" size={112} className={styles.piece} />
       </div>
       <div className={styles.optBlock}>
         <label className={styles.optToggle}>
@@ -163,7 +169,7 @@ export function LeagueScreen() {
 
       {/* 52.3.7: el podio es la pieza de foco de la pantalla (ADR-82 #3). */}
       {data.participating && top3.length >= 1 && (
-        <section className={styles.focus} data-focus="brand">
+        <section className={styles.focus} data-focus={youOnPodium ? 'brand' : undefined}>
           <Podium
             testId="league-podium"
             label={t('producto:leagueMove.podium')}
@@ -205,6 +211,8 @@ export function LeagueScreen() {
           )}
           <motion.div
             className={`${styles.row} ${p.is_current_user ? styles.rowUser : ''}`}
+            // 53.18 (lenguaje neón): fuera del podio, tu fila es la pieza de foco (una sola por pantalla).
+            data-focus={p.is_current_user && !youOnPodium ? 'brand' : undefined}
             aria-current={p.is_current_user ? 'true' : undefined}
             variants={listItemVariants}
           >

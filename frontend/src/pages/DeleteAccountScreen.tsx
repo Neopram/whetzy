@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { ApiError, auth } from '../services/api';
 import { useAppStore } from '../stores/useAppStore';
 import { Button } from '../components/common/Button';
+import { DecorPiece } from '../components/common/NeonArt';
 import styles from './DeleteAccountScreen.module.css';
 
 type Phase = 'login' | 'mfa' | 'confirm' | 'done' | 'error';
@@ -102,6 +103,8 @@ export function DeleteAccountScreen() {
   return (
     <div className={styles.page}>
       <div className={styles.card}>
+        {/* 53.18 (lenguaje neón): pieza 3D centrada sobre el título; acción destructiva, borde rojo. */}
+        <DecorPiece name="candado_medalla" size={110} className={styles.piece} />
         <h1 className={styles.title}>{t('deleteAccount.title')}</h1>
 
         {phase === 'login' && (

@@ -11,6 +11,7 @@ import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { CertificateCard } from '../components/certificate/CertificateCard';
+import { DecorPiece } from '../components/common/NeonArt';
 import { DrawnCheck } from '../components/common/DrawnCheck';
 import { certificates, type CertificatePublic } from '../services/api';
 import styles from './CertificateScreen.module.css';
@@ -57,6 +58,7 @@ export function CertificateScreen({ code }: Props) {
   if (state.status === 'missing') {
     return (
       <div className={styles.screen}>
+        <DecorPiece name="candado_medalla" size={120} className={styles.art} />
         <h1 className={styles.title}>{t('certificate.verifyTitle')}</h1>
         <p className={styles.muted} role="alert">
           {t('certificate.notFound')}
@@ -67,6 +69,7 @@ export function CertificateScreen({ code }: Props) {
 
   return (
     <div className={styles.screen}>
+      <DecorPiece name="escudo_medalla" size={120} className={styles.art} />
       <h1 className={styles.title}>{t('certificate.verifyTitle')}</h1>
       {/* 46.15 D: el sello se dibuja solo si el servidor lo da por válido. */}
       {!state.certificate.revoked && <DrawnCheck />}

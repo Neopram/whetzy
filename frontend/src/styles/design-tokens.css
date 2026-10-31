@@ -70,7 +70,7 @@
 
   /* Violeta y magenta del degradado del logo (#7B68EE → #FF1493), aclarados
      para que el texto oscuro encima cumpla AA (XP, insignias). */
-  --le-purple: #8B5CFF;
+  --le-purple: #885BFF;
   --le-purple-dark: #7B68EE;
   --le-purple-light: #1C1A3F;
 
@@ -79,12 +79,15 @@
   --le-gold-light: #2B2310;
   /* 47.1: las tres bandas de evidencia (ADR-60) en un solo sitio. Son alias:
      en claro siguen al verde, oro y rojo de ese tema sin redefinirlos. */
-  --le-band-strong: var(--le-green);
-  --le-band-strong-tint: var(--le-green-light);
-  --le-band-developing: var(--le-gold);
-  --le-band-developing-tint: var(--le-gold-light);
-  --le-band-insufficient: var(--le-red);
-  --le-band-insufficient-tint: var(--le-red-light);
+  --le-band-strong: #20D99A; /* 53.19 (decisión del dueño v3, 2026-10-31) */
+  --le-band-strong-tint: color-mix(in srgb, var(--le-band-strong) 14%, transparent);
+  --le-band-developing: #20C5F5;
+  --le-band-developing-tint: color-mix(in srgb, var(--le-band-developing) 14%, transparent);
+  --le-band-insufficient: #F16B73;
+  --le-band-insufficient-tint: color-mix(in srgb, var(--le-band-insufficient) 14%, transparent);
+  /* Sin practicar y en espera: grises, nunca rojo (el rojo es error o evidencia insuficiente). */
+  --le-band-unpracticed: #8491A8;
+  --le-band-waiting: #64748B;
 
   --le-teal: #7FB8D9;
   /* ADR-87 #3: el magenta, solo en detalles. */
@@ -93,15 +96,18 @@
   /* Neutral Palette — azul noche del fondo del logo (#0A0E1A) */
   --le-bg: #0A0E1A;
   --le-bg-elevated: #14213B;
-  --le-surface: #101A2E;
+  --le-surface: #101A30; /* 53.19 (decisión del dueño v3, 2026-10-31) */
   /* Superficie un escalón por encima de --le-surface: cabecera de tabla, pestaña
      activa, tarjeta de perfil. En claro NO es el blanco de --le-bg-elevated sino
      el gris frío #E9EDF5 (era --bg-dark-tertiary de theme/tokens.css, 46.4). */
   --le-surface-2: #14213B;
+  /* 53.19 (dueño v3): el fondo de las tarjetas. Aparte de --le-surface-2 para que los
+     escalones s1→s2→s3 sigan distinguiéndose (tokens.superficies). */
+  --le-card: #121E35;
   /* El QR de la 2FA va sobre blanco en los dos temas: las cámaras leen mal un
      código invertido. No se redefine en el tema claro. */
   --le-qr-bg: #FFFFFF;
-  --le-border: #203454;
+  --le-border: #1D477A;
   --le-border-light: #1A243B;
 
   /* 52.1 (ADR-82): superficies escalonadas de la dirección 52.0. Cuatro tonos
@@ -132,7 +138,7 @@
      degradado cian (`--le-cta-top` → `--le-cta-bottom`, los dos en hex para que
      tokens.contraste mida el texto inverso encima). El dial de efectos a 0 y
      `prefers-reduced-transparency` apagan los halos (al final del fichero). */
-  --le-neon: #287BFF;
+  --le-neon: #087BFF;
   /* 53.15 (decisión A del dueño, 2026-10-31: «idéntico a los PNG»): línea azul
      eléctrica viva y halo azul en todas las tarjetas, como las maquetas neón. */
   --le-neon-line: color-mix(in srgb, var(--le-neon) 72%, transparent);
@@ -145,7 +151,7 @@
   --le-shadow-active: 0 0 32px rgba(0, 100, 255, 0.28);
   --le-neon-glow: 0 0 0 1px color-mix(in srgb, var(--le-neon) 18%, transparent), 0 0 24px -6px color-mix(in srgb, var(--le-neon) 55%, transparent), var(--le-shadow-card);
   --le-neon-glow-strong: 0 0 0 1px color-mix(in srgb, var(--le-brand) 35%, transparent), var(--le-shadow-active);
-  --le-card-bg: linear-gradient(180deg, color-mix(in srgb, var(--le-neon) 9%, var(--le-s1)) 0%, var(--le-s1) 100%);
+  --le-card-bg: linear-gradient(180deg, color-mix(in srgb, var(--le-neon) 9%, var(--le-card)) 0%, var(--le-card) 100%);
   /* 53.15 (maqueta v2): el botón principal va de cian a azul, de izquierda a derecha. */
   --le-cta-top: #00D5FF;
   --le-cta-bottom: #287BFF;
@@ -162,8 +168,8 @@
   --le-field-cloudInfra: #6EA8FE;
   --le-field-security: #45C9B8;
 
-  --le-text: #F5F7FF;
-  --le-text-secondary: #A4B4D0;
+  --le-text: #F3F6FF;
+  --le-text-secondary: #A3B2CC;
   /* Was #AFAFAF with a comment saying "decorative/placeholder only". It was not
      used that way: 39 rules paint real sentences with it — loading and empty
      states, league ranks, module subtitles — at 2.19:1 on white and 2.05:1 on
@@ -177,18 +183,21 @@
   /* Typography. 53.13 (ADR-87 #4): Inter es la única familia de la interfaz; los
      títulos también (antes, Bricolage Grotesque). JetBrains Mono se queda solo
      para el código y las cifras alineadas. Autoalojadas en global.css. */
-  --le-font: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  /* 53.19 (dueño v3): Manrope en toda la interfaz; no se mezclan familias. */
+  --le-font: 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
   --le-font-display: var(--le-font);
   --le-font-mono: 'JetBrains Mono', 'Fira Code', 'SF Mono', monospace;
 
   --le-fs-xs: 0.6875rem;    /* 11px */
-  --le-fs-sm: 0.8125rem;    /* 13px */
-  --le-fs-base: 0.9375rem;  /* 15px */
-  --le-fs-md: 1.0625rem;    /* 17px */
-  --le-fs-lg: 1.25rem;      /* 20px */
+  /* 53.19 (dueño v3): H1 32 · H2 24 · H3 de tarjeta 18 · secundario 16 · texto 14 ·
+     auxiliar 12 · etiquetas 11. */
+  --le-fs-sm: 0.75rem;      /* 12px */
+  --le-fs-base: 0.875rem;   /* 14px */
+  --le-fs-md: 1rem;         /* 16px */
+  --le-fs-lg: 1.125rem;     /* 18px */
   --le-fs-xl: 1.5rem;       /* 24px */
   --le-fs-2xl: 1.75rem;     /* 28px */
-  --le-fs-3xl: 2.5rem;      /* 40px */
+  --le-fs-3xl: 2rem;        /* 32px */
   --le-fs-4xl: 3rem;        /* 48px */
   --le-fs-5xl: 3.75rem;     /* 60px: solo el titular de la portada y los iconos de resultado */
   /* Botón propio de Apple: la HIG fija el título en el 43 % del alto (44px → 19px). */
@@ -232,7 +241,7 @@
   --le-fw-semibold: 600;
   --le-fw-bold: 700;
   --le-fw-extrabold: 800;
-  --le-fw-black: 900;
+  --le-fw-black: 800; /* 53.19: Manrope llega a 800; los titulares van a 800 (dueño v3) */
 
   /* Spacing */
   --le-space-2xs: 0.25rem;  /* 4px */
@@ -269,7 +278,7 @@
   --le-transition-press: var(--le-dur-press) var(--le-ease);
   /* 53.13 (ADR-87 #6): tarjetas 16, modales 20, contenedores 24; el botón
      principal sigue en píldora (excepción de #6). */
-  --le-radius-card: 1rem;       /* 16px */
+  --le-radius-card: 1.25rem;    /* 20px: tarjetas principales (dueño v3) */
   --le-radius-modal: 1.25rem;   /* 20px */
   --le-radius-container: 1.5rem; /* 24px */
 
@@ -355,6 +364,13 @@
 }
 
 :root[data-theme="light"] {
+  /* 53.19: las bandas del dueño (v3) son tonos para fondo oscuro; en claro, los
+     mismos papeles con tonos que pasan AA sobre blanco. */
+  --le-band-strong: var(--le-green);
+  --le-band-developing: var(--le-brand);
+  --le-band-insufficient: var(--le-red);
+  --le-band-unpracticed: #5B6578;
+  --le-band-waiting: #475569;
   /* Tema claro, solo si el usuario lo elige en Perfil: papel frío con el texto
      #1A1A2E del logo sobre blanco. El cian se oscurece a #0072B5 para que el
      blanco encima cumpla AA (5.15:1); todos los textos dan ≥ 4.5:1 sobre

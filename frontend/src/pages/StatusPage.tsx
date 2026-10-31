@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { API_BASE_URL } from '../services/api';
+import { DecorPiece } from '../components/common/NeonArt';
 import styles from './StatusPage.module.css';
 
 /** `API_BASE_URL` ends in the api/v1 path; the health check lives at the API's
@@ -102,8 +103,12 @@ export default function StatusPage() {
       <h1 className={styles.title}>Whetzy · {t('statusTitle')}</h1>
 
       <div className={styles.overallCard}>
-        <span className={`${styles.dot} ${overallDot}`} aria-hidden="true" />
-        <span className={styles.overallLabel}>{overallLabel}</span>
+        {/* 53.18 (lenguaje neón): la pieza 3D de la pantalla, en la tarjeta de foco. */}
+        <DecorPiece name="servidor" size={120} className={styles.piece} />
+        <div className={styles.overallText}>
+          <span className={`${styles.dot} ${overallDot}`} aria-hidden="true" />
+          <span className={styles.overallLabel}>{overallLabel}</span>
+        </div>
       </div>
 
       <div className={styles.section}>

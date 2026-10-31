@@ -8,21 +8,22 @@
 .tabsNav {
   display: flex;
   gap: 0.5rem;
-  border-bottom: 2px solid var(--le-border);
-  margin-bottom: 2rem;
+  margin-bottom: var(--le-space-xl);
   overflow-x: auto;
   -webkit-overflow-scrolling: touch;
 }
 
 .tabButton {
-  padding: 0.75rem 1.5rem;
-  background: transparent;
-  border: none;
+  /* 53.18 (lenguaje neón): pestañas en píldora; la activa, en el color de acción. */
+  min-height: 44px;
+  padding: var(--le-space-xs) var(--le-space-lg);
+  background: var(--le-card-bg);
+  border: 1px solid var(--le-neon-line);
+  border-radius: var(--le-radius-full);
   cursor: pointer;
   font-size: var(--le-fs-base);
-  font-weight: 500;
+  font-weight: var(--le-fw-semibold);
   color: var(--le-text-secondary);
-  border-bottom: 3px solid transparent;
   transition: all 0.2s ease;
   white-space: nowrap;
 }
@@ -32,8 +33,9 @@
 }
 
 .tabButton.active {
-  color: var(--le-brand);
-  border-bottom-color: var(--le-brand);
+  color: var(--le-text-inverse);
+  background: var(--le-cta-bg);
+  border-color: transparent;
 }
 
 .tabContent {
