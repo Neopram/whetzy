@@ -3599,7 +3599,7 @@ Rama `claude/youthful-allen-i8k7zb-auditoria-tracks`, desde `origin/master` (no 
   `--le-art-bg`), `design/v2/GUIA.md` (enmienda de ADR-86), `design/iconos/PROCEDENCIA.md` (pendientes),
   `docs/PLAN_UI_AVANZADA.md` (§8.2), `docs/MAPA_PRODUCTO.md` (Acceso, Onboarding, Rutas), el comentario de
   `scripts/ci_local.sh` (de «88 capturas» a 160) y un comentario de `AppIcon.tsx` (decía «generados en Canva»).
-  `DECISIONS.md`: ADR-87, **propuesta sin firmar**, de enmienda a ADR-72 y ADR-82 #5 (camino en lista y nodo sin
+  `DECISIONS.md`: ADR-88, **propuesta sin firmar**, de enmienda a ADR-72 y ADR-82 #5 (camino en lista y nodo sin
   relieve), con el commit `b165267` y el PR #379.
 - **Ledger:** 52.4, 52.5 y 52.7 siguen en TODO, ahora con lo que ya está en `master`. 52.7 **no se cierra** aunque 53.3
   esté fusionada (#376): su criterio dice «prerender ES/EN» y `prerender-landing.mjs` escribe un solo

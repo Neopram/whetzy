@@ -2215,7 +2215,7 @@ cómo seguir, el dueño eligió «Autorizo yo» (2026-10-30).
 
 ---
 
-## ADR-87 — Enmienda propuesta a ADR-72 y ADR-82 #5: el camino de Rutas es una lista y su nodo no lleva relieve (PROPUESTA de la sesión, 2026-10-31; **pendiente de firma del dueño**)
+## ADR-88 — Enmienda propuesta a ADR-72 y ADR-82 #5: el camino de Rutas es una lista y su nodo no lleva relieve (PROPUESTA de la sesión, 2026-10-31; **pendiente de firma del dueño**)
 
 **Origen.** Al comprobar la documentación viva contra el código de `master` (`fd8f20f`) tras la serie 53, el camino de
 Rutas que describen ADR-72 (por su plan, `PLAN_UI_AVANZADA.md` §8: «camino en zigzag por skill», fila 47.4) y ADR-82 #5
