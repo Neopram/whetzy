@@ -2,7 +2,10 @@
   display: flex;
   flex-direction: column;
   gap: var(--le-space-md);
-  padding: var(--le-space-md);
+  width: 100%;
+  max-width: 44rem;
+  margin-inline: auto;
+  padding: var(--le-space-sm) var(--le-space-md) var(--le-space-2xl);
   min-height: 100dvh;
 }
 
@@ -19,31 +22,52 @@
   gap: var(--le-space-md);
 }
 
-.introIcon,
+/* 53.18 (lenguaje neón): la pieza 3D de las pantallas de intro y error. */
+.piece { flex: none; }
+
+/* El icono del resultado, en la baldosa neón. */
 .resultIcon {
-  font-size: var(--le-fs-5xl);
+  display: grid;
+  place-items: center;
+  width: 80px;
+  height: 80px;
+  border-radius: var(--le-radius-card);
+  border: 1px solid var(--le-neon-line-strong);
+  background: var(--le-s2);
+  box-shadow: var(--le-shadow-inset);
 }
 
 .introTitle,
 .resultTitle {
-  font-size: var(--le-fs-2xl);
+  font-size: var(--le-fs-3xl);
   font-weight: var(--le-fw-black);
+  line-height: var(--le-lh-tight);
+  letter-spacing: var(--le-ls-heading);
+  text-wrap: balance;
   color: var(--le-text);
 }
 
 .introDesc,
 .resultDesc {
-  font-size: var(--le-fs-sm);
-  color: var(--le-text-secondary);
-  max-width: 320px;
+  font-size: var(--le-fs-md);
+  color: var(--le-text);
+  max-width: 420px;
   line-height: var(--le-lh-relaxed);
 }
 
+/* 53.4 (ADR-86): los tres datos de la prueba en una tarjeta neón. */
 .introFeatures {
   display: flex;
   flex-direction: column;
   gap: var(--le-space-sm);
   margin: var(--le-space-md) 0;
+  width: 100%;
+  max-width: 360px;
+  padding: var(--le-space-md);
+  border: 1px solid var(--le-neon-line);
+  border-radius: var(--le-radius-card);
+  background: var(--le-card-bg);
+  box-shadow: var(--le-shadow-inset), var(--le-neon-glow);
 }
 
 .introFeature {
@@ -62,44 +86,81 @@
 }
 
 /* ===== Header ===== */
+/* 53.18 (lenguaje neón): barra propia, pegada arriba y en cristal (la de la app
+   se oculta con `data-own-bar`). */
 .header {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  padding-top: var(--le-space-sm);
+  position: sticky;
+  top: env(safe-area-inset-top, 0px);
+  z-index: 2;
+  display: grid;
+  gap: var(--le-space-xs);
+  padding: var(--le-space-xs) 0;
+  background: var(--le-glass-bg);
+  backdrop-filter: var(--le-glass-filter);
+  -webkit-backdrop-filter: var(--le-glass-filter);
 }
+
+.barTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--le-space-sm);
+}
+
+.closeBtn {
+  display: grid;
+  place-items: center;
+  flex: none;
+  min-width: 44px;
+  min-height: 44px;
+  border: 1px solid var(--le-neon-line);
+  border-radius: var(--le-radius-full);
+  background: var(--le-s1);
+  color: var(--le-text-secondary);
+  cursor: pointer;
+}
+
+.closeBtn:hover { color: var(--le-text); border-color: var(--le-neon-line-strong); }
 
 .dots {
   display: flex;
   justify-content: center;
-  gap: 4px;
+  gap: var(--le-space-2xs);
 }
 
 .dot {
   width: 8px;
   height: 8px;
-  border-radius: 50%;
-  background: var(--le-border);
+  border-radius: var(--le-radius-full);
+  background: var(--le-s3);
 }
 
 .dotDone {
-  background: var(--le-brand);
+  background: var(--le-cta-bg);
 }
 
 .headerLabel {
-  font-size: var(--le-fs-xs);
-  font-weight: var(--le-fw-black);
-  color: var(--le-text-secondary);
+  font-family: var(--le-font-mono);
+  font-size: var(--le-fs-sm);
+  font-weight: var(--le-fw-bold);
+  letter-spacing: var(--le-ls-wide);
+  text-transform: uppercase;
+  color: var(--le-brand-text);
   text-align: center;
+  font-variant-numeric: tabular-nums;
 }
 
 
 /* ===== Question ===== */
 .questionCard {
-  background: var(--le-surface);
-  border: 2px solid var(--le-border);
-  border-radius: var(--le-radius-lg);
+  /* 53.4 (ADR-86): la tarjeta de la pregunta como la del quiz de la maestra. */
+  background: var(--le-card-bg);
+  border: 1px solid var(--le-neon-line);
+  border-radius: var(--le-radius-card);
+  box-shadow: var(--le-shadow-inset), var(--le-neon-glow);
   padding: var(--le-space-lg);
+  display: grid;
+  gap: var(--le-space-md);
 }
 
 .questionText {
@@ -110,7 +171,7 @@
 }
 
 .codeBlock {
-  margin-top: var(--le-space-md);
+  margin: 0;
   background: var(--le-surface);
   color: var(--le-text);
   padding: var(--le-space-md);
@@ -125,7 +186,7 @@
 .options {
   display: flex;
   flex-direction: column;
-  gap: var(--le-space-sm);
+  gap: var(--le-space-xs);
 }
 
 .option {
@@ -135,8 +196,9 @@
   align-items: center;
   gap: var(--le-space-md);
   padding: var(--le-space-md);
-  background: var(--le-surface);
-  border: 2px solid var(--le-border);
+  /* 53.4: la opción de la hoja de estados neón: s2 con la línea fina. */
+  background: var(--le-s2);
+  border: 1px solid var(--le-neon-line);
   border-radius: var(--le-radius-lg);
   cursor: pointer;
   text-align: left;
@@ -148,17 +210,21 @@
               transform var(--le-transition-press), box-shadow var(--le-transition-press);
 }
 
+.option:hover:not(:disabled) { border-color: var(--le-neon-line-strong); }
+
+/* La letra en un círculo con la línea neón, como en el quiz de la maestra. */
 .optLetter {
   width: 28px;
   height: 28px;
   border-radius: 50%;
-  background: var(--le-border);
+  border: 1px solid var(--le-neon-line);
+  background: var(--le-s1);
   display: flex;
   align-items: center;
   justify-content: center;
   font-size: var(--le-fs-xs);
   font-weight: var(--le-fw-black);
-  color: var(--le-text-secondary);
+  color: var(--le-brand-text);
   flex-shrink: 0;
 }
 
@@ -202,6 +268,7 @@
   justify-content: space-between;
   gap: var(--le-space-sm);
   padding: var(--le-space-sm) var(--le-space-md);
+  border: 1px solid var(--le-neon-line);
   background: var(--le-green-light);
   /* Tinta clara fija: el texto no puede seguir al tema (ver
      tokens.contraste.test.ts). */

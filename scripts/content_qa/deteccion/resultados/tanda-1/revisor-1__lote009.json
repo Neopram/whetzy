@@ -1,0 +1,22 @@
+{
+  "reviewer": "revisor-1",
+  "lote": 9,
+  "bids": ["d0619", "d0672", "d0685", "d0067", "d0032", "d0024", "d0226", "d0625", "d0098", "d0197", "d0049", "d0122", "d0390", "d0163", "d0627"],
+  "verdicts": [
+    {"bid": "d0619", "defecto": false, "severidad": "ninguna", "motivo": "Respuesta 3 (Blob Storage o Data Lake) correcta y respaldada por la explicación; distractores falsos sin gemela ni forma delatora."},
+    {"bid": "d0672", "defecto": false, "severidad": "ninguna", "motivo": "Respuesta 2 (tokens del corpus por épocas más almacenamiento mensual) correcta; distractores claramente falsos."},
+    {"bid": "d0685", "defecto": true, "severidad": "major", "motivo": "Stem malformado y clave ambigua: la opción 0 (orquestación central vs coreografía) también es una implementación válida de Saga; la clave 'Ambas son viables' es una respuesta genérica de plantilla."},
+    {"bid": "d0067", "defecto": true, "severidad": "major", "motivo": "Plantilla: las mismas cuatro opciones genéricas se reutilizan en ocho o más preguntas con la misma clave; la correcta es la única positiva y genérica. La explicación no aporta contenido verificable."},
+    {"bid": "d0032", "defecto": true, "severidad": "major", "motivo": "Plantilla: opciones repetidas en vecinas con la misma clave; la correcta es la única sensata. La explicación es tautológica ('la opción que describe con precisión...') y no respalda nada concreto."},
+    {"bid": "d0024", "defecto": true, "severidad": "major", "motivo": "Plantilla: la correcta es un enunciado genérico ('permite optimizar recursos y mejorar la eficiencia mediante la automatización') reutilizado en vecinas; explicación tautológica sin contenido propio."},
+    {"bid": "d0226", "defecto": true, "severidad": "major", "motivo": "Opciones de una sola palabra o fragmento ('VMs', 'BD', 'Read-only'); la correcta se delata por forma y por ser la única con contenido. El stem EN omite 'Azure'."},
+    {"bid": "d0625", "defecto": false, "severidad": "ninguna", "motivo": "Respuesta 1 (encuentran patrones y crean modelos) correcta y explicada; distractores claramente falsos."},
+    {"bid": "d0098", "defecto": true, "severidad": "major", "motivo": "Plantilla: el mismo juego de cuatro opciones genéricas que d0067 y sus vecinas, con la clave en la opción positiva genérica; explicación que solo descarta una opción de plantilla."},
+    {"bid": "d0197", "defecto": true, "severidad": "major", "motivo": "Gemela de q110302_r002: la misma pregunta (Faithfulness frente a información no presente en el contexto aportado) con la misma clave; comprueba el mismo hecho."},
+    {"bid": "d0049", "defecto": true, "severidad": "major", "motivo": "Plantilla: 'a través de APIs estándar, conectores nativos y servicios de mensajería' es una respuesta genérica reutilizada; distractores absurdos y explicación tautológica."},
+    {"bid": "d0122", "defecto": true, "severidad": "major", "motivo": "Idioma: options_en contiene texto en español ('Red privada by default', 'Uso exclusivo', 'Acceso compartido', 'Control total')."},
+    {"bid": "d0390", "defecto": false, "severidad": "ninguna", "motivo": "Respuesta 1 (acceso a recursos locales sin agujero de entrada) correcta y consistente con la explicación; distractores falsos."},
+    {"bid": "d0163", "defecto": true, "severidad": "major", "motivo": "Plantilla: la misma serie de cuatro opciones aparece en ocho vecinas con la misma clave; distractores absurdos (10 Gbps, solo Windows) y la correcta es la única plausible."},
+    {"bid": "d0627", "defecto": false, "severidad": "ninguna", "motivo": "Respuesta 3 (SageMaker Canvas, sin código) correcta; los distractores exigen escribir código."}
+  ]
+}

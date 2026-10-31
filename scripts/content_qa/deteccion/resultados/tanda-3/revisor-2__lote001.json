@@ -1,0 +1,22 @@
+{
+  "reviewer": "revisor-2",
+  "lote": 1,
+  "bids": ["d0561", "d0237", "d0200", "d0432", "d0394", "d0080", "d0227", "d0687", "d0038", "d0068", "d0191", "d0743", "d0141", "d0410", "d0715"],
+  "verdicts": [
+    {"bid": "d0561", "defecto": false, "severidad": "ninguna", "motivo": "Respuesta 2 correcta y única; distractores claramente falsos y explicación coherente con el modelo de pago por uso de SQL sin servidor. Sin gemela exacta en las vecinas."},
+    {"bid": "d0237", "defecto": true, "severidad": "major", "motivo": "Gemela de q110104mc018: mismo hecho (Model Monitor captura y analiza sobre el pipeline completo, no por contenedor) con las mismas opciones de fondo."},
+    {"bid": "d0200", "defecto": true, "severidad": "major", "motivo": "Idioma: options_en contiene texto en español (Almacenamiento masivo, BD relacional, VMs, Contenedores). Plantilla con 'according to the specification' y la correcta es la única opción de dos palabras."},
+    {"bid": "d0432", "defecto": false, "severidad": "ninguna", "motivo": "CREATE TABLE AS SELECT es la única opción correcta; los otros tres enunciados describen correctamente CREATE TABLE y CREATE EXTERNAL TABLE/CETAS. Explicación sin errores."},
+    {"bid": "d0394", "defecto": false, "severidad": "ninguna", "motivo": "El emparejamiento no es transitivo; la opción correcta es la única coherente con la documentación. Distractores falsos. Sin gemela exacta."},
+    {"bid": "d0080", "defecto": true, "severidad": "major", "motivo": "Plantilla: la misma pregunta y las mismas cuatro opciones con la misma respuesta aparecen en al menos ocho vecinas (q440203_009, q460304_031, q450301_023...). La correcta es la única con contenido concreto y la explicación es genérica."},
+    {"bid": "d0227", "defecto": true, "severidad": "major", "motivo": "Opciones de una sola palabra (Database) y de plantilla (Red física de forma predeterminada). La correcta es un fragmento de dos palabras ('Aislamiento lógico') que la delata frente a distractores pobres."},
+    {"bid": "d0687", "defecto": true, "severidad": "major", "motivo": "Delatada por longitud: la correcta (~150 caracteres) es mucho más larga que las otras tres (~30-60). Gemela de q080103007: mismo hecho (AWS desaconseja refactorizar como estrategia principal en migraciones grandes)."},
+    {"bid": "d0038", "defecto": true, "severidad": "major", "motivo": "Plantilla: misma pregunta y opciones que d0080 en otras vecinas con idéntica respuesta. La explicación es tautológica ('la opción que describe con precisión la funcionalidad principal') y no afirma ningún hecho verificable."},
+    {"bid": "d0068", "defecto": true, "severidad": "major", "motivo": "Plantilla: la misma pregunta con la misma correcta aparece en al menos seis vecinas (q440305_027, q440304_025, q450402_036...). Distractores absurdos (logotipo, tutoriales, opinión del CEO), así que la correcta se reconoce sin conocimiento."},
+    {"bid": "d0191", "defecto": true, "severidad": "major", "motivo": "Gemela de q460301_032: mismo hecho (contenedor HTAP = Synapse Link habilitado con almacén transaccional y analítico). La explicación remite a 'la fuente' que el ítem no muestra."},
+    {"bid": "d0743", "defecto": true, "severidad": "major", "motivo": "Gemela de q080307001: mismo hecho (SageMaker como servicio totalmente administrado para construir, entrenar y desplegar modelos de ML), con la misma correcta."},
+    {"bid": "d0141", "defecto": true, "severidad": "major", "motivo": "Plantilla: la misma pregunta y opciones, con la misma correcta genérica ('costos adicionales según volumen y región'), aparecen en varias vecinas. La explicación es tautológica y no respalda un hecho específico de Configuración y gestión de endpoints."},
+    {"bid": "d0410", "defecto": false, "severidad": "ninguna", "motivo": "Azure Machine Learning es la única opción correcta; Document Intelligence, Language y Translator son servicios de Foundry Tools como indica la explicación. Sin gemela exacta."},
+    {"bid": "d0715", "defecto": false, "severidad": "ninguna", "motivo": "La extracción determinista de documentos estructurados es la respuesta correcta dentro de Content Understanding; los distractores describen capacidades de otros servicios. Sin gemela exacta."}
+  ]
+}

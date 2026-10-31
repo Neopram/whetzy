@@ -29,7 +29,7 @@ describe('MissionList', () => {
 
   it('cada misión lleva el icono propio, decorativo', () => {
     const { container } = render(<MissionList missions={[mission('a', 1, 5)]} lang="es" justDone={[]} />);
-    const img = container.querySelector('img[src="/iconos/gamificacion/diana.svg"]');
+    const img = container.querySelector('img[src="/iconos/gamificacion/diana.webp"]');
     expect(img).not.toBeNull();
     expect(img).toHaveAttribute('alt', '');
   });

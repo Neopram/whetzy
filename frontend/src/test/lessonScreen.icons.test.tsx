@@ -39,10 +39,10 @@ describe('LessonScreen — icono accesible por sección (39.14)', () => {
     // El texto de la lección sigue verbatim — no se tocó contenido.
     expect(screen.getByText(sentence.trim(), { exact: false })).toBeInTheDocument();
 
-    // Desde 2026-10-18 el icono de concepto es un SVG propio (bombilla), no el
-    // emoji 💡: sigue siendo decorativo.
+    // Desde 2026-10-18 el icono de concepto es propio (bombilla), no el emoji 💡;
+    // desde 53.2, el WebP neón. Sigue siendo decorativo.
     const icons = [...decorativeIcons()].map((n) => n.getAttribute('src'));
-    expect(icons).toContain('/iconos/gamificacion/bombilla.svg');
+    expect(icons).toContain('/iconos/gamificacion/bombilla.webp');
   });
 
   it('el paso de ejemplo marca su icono y el de la salida como decorativos', async () => {
@@ -61,7 +61,8 @@ describe('LessonScreen — icono accesible por sección (39.14)', () => {
 
     fireEvent.click(await screen.findByRole('button', { name: /Ver la salida|Show the output/ }));
     expect(screen.getByText('25', { selector: 'pre' })).toBeInTheDocument();
-    expect([...decorativeIcons()].map((n) => n.textContent)).toContain('📤');
+    // 53.5: el 📤 de la salida pasa al icono neón de acierto (lámina 2); sigue siendo decorativo.
+    expect([...decorativeIcons()].map((n) => n.getAttribute('src'))).toContain('/iconos/estados/acierto.webp');
   });
 
   it('el icono de la fuente no cambia el nombre accesible del enlace', async () => {

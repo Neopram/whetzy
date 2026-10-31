@@ -9,25 +9,54 @@
 
 .bar {
   position: sticky;
-  top: 0;
+  /* 53.18 (lámina 03): la barra del examen es la única (`data-own-bar`), así que
+     va pegada arriba; en cristal, como el quiz. */
+  top: env(safe-area-inset-top, 0px);
   z-index: 2;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: var(--le-space-sm);
   padding: var(--le-space-xs) 0;
-  border-bottom: 1px solid var(--le-border);
-  background: var(--le-bg);
+  border-bottom: 1px solid var(--le-neon-line);
+  background: var(--le-glass-bg);
+  backdrop-filter: var(--le-glass-filter);
+  -webkit-backdrop-filter: var(--le-glass-filter);
 }
 
+.barTitle {
+  font-size: var(--le-fs-lg);
+  font-weight: var(--le-fw-bold);
+}
+
+.progressHead { display: grid; gap: var(--le-space-xs); }
+
 .counter {
-  color: var(--le-text-secondary);
-  font-size: var(--le-fs-sm);
+  color: var(--le-text);
+  font-size: var(--le-fs-base);
   font-weight: var(--le-fw-semibold);
+}
+
+.track {
+  display: block;
+  height: 8px;
+  overflow: hidden;
+  border-radius: var(--le-radius-full);
+  background: var(--le-s2);
+}
+
+.trackFill {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--le-cta-bg);
 }
 
 .clock,
 .clockUrgent {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--le-space-2xs);
   font-family: var(--le-font-mono);
   font-variant-numeric: tabular-nums;
   font-size: var(--le-fs-md);
@@ -41,6 +70,10 @@
   grid-template-columns: minmax(0, 1fr);
   gap: var(--le-space-sm);
 }
+
+/* Con la confirmación abierta solo quedan la barra y la tarjeta; lo demás se
+   oculta sin desmontarse (las respuestas y las marcas siguen ahí). */
+.sitting[data-confirming] > :not(.bar):not(.confirm) { display: none; }
 
 .prose {
   font-size: var(--le-fs-lg);
@@ -73,9 +106,10 @@
   width: 100%;
   min-height: 56px;
   padding: var(--le-space-sm) var(--le-space-md);
-  border: 1px solid var(--le-border);
+  /* 53.8 (lámina 3 «Simulacro»): la opción con la línea neón en reposo. */
+  border: 1px solid var(--le-neon-line);
   border-radius: var(--le-radius-lg);
-  background: var(--le-surface);
+  background: var(--le-s2);
   color: var(--le-text);
   font-size: var(--le-fs-sm);
   text-align: left;
@@ -84,11 +118,12 @@
               transform var(--le-transition-press), box-shadow var(--le-transition-press);
 }
 
-.option:hover { border-color: var(--le-text-muted); }
+.option:hover { border-color: var(--le-neon-line-strong); }
 
 .optionSelected {
-  border-color: var(--le-blue);
-  background: var(--le-blue-light);
+  border-color: var(--le-brand);
+  background: var(--le-brand-light);
+  box-shadow: var(--le-neon-glow-strong);
 }
 
 .letter {
@@ -97,31 +132,31 @@
   flex: none;
   width: 2rem;
   height: 2rem;
-  border: 1px solid var(--le-border);
-  border-radius: var(--le-radius-sm);
-  color: var(--le-text-muted);
+  /* La letra en un círculo, como en el quiz. */
+  border: 1px solid var(--le-neon-line-strong);
+  border-radius: var(--le-radius-full);
+  color: var(--le-brand-text);
   font-family: var(--le-font-mono);
   font-size: var(--le-fs-xs);
 }
 
-.optionSelected .letter { border-color: var(--le-blue); color: var(--le-text); }
+.optionSelected .letter { border-color: var(--le-brand); color: var(--le-text); }
 
 .flag {
+  /* 53.18 (lámina 03): «Marcar para revisar», un enlace con su marcador. */
   justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--le-space-xs);
   min-height: 44px;
-  padding: 0 var(--le-space-md);
-  border: 1px dashed var(--le-border);
-  border-radius: var(--le-radius-sm);
-  color: var(--le-text-secondary);
+  padding: 0;
+  border: 0;
+  color: var(--le-brand-text);
   font-size: var(--le-fs-sm);
   font-weight: var(--le-fw-semibold);
 }
 
-.flag[aria-pressed='true'] {
-  border-style: solid;
-  border-color: var(--le-orange);
-  color: var(--le-warning-text);
-}
+.flag[aria-pressed='true'] { color: var(--le-warning-text); }
 
 .nav { display: flex; gap: var(--le-space-xs); }
 
@@ -129,31 +164,44 @@
 .grow { flex: 1; }
 
 .confirm {
+  /* 53.8 (lámina 3 «Confirmar»): tarjeta neón destacada con su icono. */
   display: grid;
+  justify-items: center;
   gap: var(--le-space-sm);
-  padding: var(--le-space-md);
-  border: 1px solid var(--le-border);
-  border-left: 2px solid var(--le-orange);
-  border-radius: var(--le-radius-md);
-  background: var(--le-bg-elevated);
-  font-size: var(--le-fs-sm);
+  padding: var(--le-space-lg);
+  border: 1px solid var(--le-neon-line-strong);
+  border-radius: var(--le-radius-card);
+  background: var(--le-card-bg);
+  box-shadow: var(--le-shadow-inset), var(--le-neon-glow-strong);
+  font-size: var(--le-fs-md);
+  text-align: center;
 }
 
+.confirm {
+  margin-top: var(--le-space-lg);
+  padding: var(--le-space-xl) var(--le-space-lg);
+}
+
+.confirmIcon { display: grid; place-items: center; }
+
+.confirmTitle { font-size: var(--le-fs-2xl); font-weight: var(--le-fw-bold); }
+
+.confirmBody { color: var(--le-text-secondary); }
+
+.confirmActions { display: grid; gap: var(--le-space-sm); width: 100%; margin-top: var(--le-space-sm); }
+
 .navigator {
-  border: 1px solid var(--le-border);
-  border-radius: var(--le-radius-md);
-  background: var(--le-surface);
+  border: 1px solid var(--le-neon-line);
+  border-radius: var(--le-radius-card);
+  background: var(--le-card-bg);
+  box-shadow: var(--le-shadow-inset), var(--le-neon-glow);
 }
 
 .summary {
-  min-height: 44px;
-  display: flex;
-  align-items: center;
-  padding: 0 var(--le-space-md);
-  color: var(--le-text-secondary);
-  font-family: var(--le-font-mono);
-  font-size: var(--le-fs-xs);
-  cursor: pointer;
+  padding: 0 var(--le-space-md) var(--le-space-md);
+  color: var(--le-text);
+  font-size: var(--le-fs-sm);
+  font-weight: var(--le-fw-semibold);
 }
 
 .grid {
@@ -161,23 +209,27 @@
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(44px, 1fr));
   gap: var(--le-space-2xs);
-  padding: 0 var(--le-space-md) var(--le-space-md);
+  padding: var(--le-space-md) var(--le-space-md) var(--le-space-sm);
 }
 
 .cell {
   width: 100%;
   min-height: 44px;
-  border: 1px solid var(--le-border);
+  /* 53.8: la cuadrícula de la lámina: casillas con la línea neón. */
+  border: 1px solid var(--le-neon-line);
   border-radius: var(--le-radius-sm);
   color: var(--le-text-muted);
   font-family: var(--le-font-mono);
   font-size: var(--le-fs-xs);
 }
 
-.answered { border-color: var(--le-blue); color: var(--le-text); background: var(--le-blue-light); }
+.answered { border-color: var(--le-brand); color: var(--le-text); background: var(--le-brand-light); }
+
+/* La actual, en cian lleno, como la lámina. */
+.cell.cellCurrent { border-color: var(--le-brand); background: var(--le-cta-bg); color: var(--le-text-inverse); font-weight: var(--le-fw-bold); }
 .flagged { border-color: var(--le-orange); color: var(--le-warning-text); }
 .pending { background: var(--le-bg); }
-.cellCurrent { outline: 2px solid var(--le-text); outline-offset: 1px; }
+.cellCurrent { outline: 2px solid var(--le-brand); outline-offset: 1px; }
 
 .error {
   color: var(--le-danger-text);

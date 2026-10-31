@@ -9,15 +9,34 @@
 }
 
 .card {
+  /* 53.6 (ADR-86, lámina 2 «Fin de sesión»): la tarjeta neón destacada. */
   display: grid;
   justify-items: center;
   gap: var(--le-space-md);
   width: min(100%, 360px);
   padding: var(--le-space-lg);
-  border: 1px solid var(--le-border);
-  border-radius: var(--le-radius-md);
-  background: var(--le-surface);
+  border: 1px solid var(--le-neon-line-strong);
+  border-radius: var(--le-radius-card);
+  background: var(--le-card-bg);
+  box-shadow: var(--le-shadow-inset), var(--le-neon-glow-strong);
   text-align: center;
+}
+
+/* El icono encima del pedestal: el pedestal es decorativo y va detrás. */
+.hero {
+  position: relative;
+  display: grid;
+  place-items: center;
+  padding-bottom: var(--le-space-lg);
+}
+
+.hero > img:first-child { position: relative; z-index: 1; }
+
+.pedestal {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  translate: -50% 0;
 }
 
 .title {
@@ -42,8 +61,9 @@
   align-items: center;
   gap: var(--le-space-xs);
   padding: var(--le-space-xs) var(--le-space-sm);
-  border: 1px solid var(--le-border);
-  border-radius: var(--le-radius-sm);
+  border: 1px solid var(--le-neon-line);
+  border-radius: var(--le-radius-lg);
+  background: var(--le-s1);
   font-size: var(--le-fs-sm);
   color: var(--le-text);
 }

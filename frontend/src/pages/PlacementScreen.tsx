@@ -10,10 +10,13 @@ import {
 } from '../services/api';
 import { parseQuestion, splitInlineCode } from '../lib/question';
 import styles from './PlacementScreen.module.css';
-import { GameIcon } from '../components/common/AppIcon';
+import { GameIcon, StateIcon } from '../components/common/AppIcon';
 import { Loading } from '../components/common/Loading';
 import { Button } from '../components/common/Button';
 import { useStillMotion } from '../lib/useStillMotion';
+import { useOwnBar } from '../lib/ownBar';
+import { DecorPiece } from '../components/common/NeonArt';
+import { SettingsPopover } from '../components/layout/SettingsPopover';
 
 /**
  * Prueba de nivel adaptativa.
@@ -66,6 +69,10 @@ export function PlacementScreen({ trackId }: Props) {
   const [acierto, setAcierto] = useState<boolean | null>(null);
   const [enviando, setEnviando] = useState(false);
   const [resultado, setResultado] = useState<PlacementResult | null>(null);
+
+  // 53.18 (lenguaje neón): respondiendo, la prueba es una sola tarea y pinta su
+  // propia barra (✕, contador centrado, ⚙); la de la app se oculta.
+  useOwnBar(fase === 'test');
 
   // El motor guarda el tiempo de respuesta con cada item, asi que se mide desde
   // que la pregunta aparece, no desde que arranca la sesion.
@@ -139,7 +146,8 @@ export function PlacementScreen({ trackId }: Props) {
   if (fase === 'intro') {
     return (
       <div className={styles.intro}>
-        <span className={styles.introIcon}><GameIcon name="graduacion" size={64} /></span>
+        {/* 53.18 (lenguaje neón): la pieza 3D de la pantalla, sobre el título. */}
+        <DecorPiece name="grafico" size={128} className={styles.piece} />
         <h1 className={styles.introTitle}>{t('placement.title')}</h1>
         <p className={styles.introDesc}>{t('placement.introDesc')}</p>
         <div className={styles.introFeatures}>
@@ -148,7 +156,7 @@ export function PlacementScreen({ trackId }: Props) {
             <span>{t('placement.algorithm')}</span>
           </div>
           <div className={styles.introFeature}>
-            <span>⏱️</span>
+            <StateIcon name="reloj" size={22} />
             <span>{t('placement.timeEst')}</span>
           </div>
           <div className={styles.introFeature}>
@@ -171,7 +179,7 @@ export function PlacementScreen({ trackId }: Props) {
   if (fase === 'error') {
     return (
       <div className={styles.intro}>
-        <span className={styles.introIcon}>⚠️</span>
+        <DecorPiece name="nube_rayo" size={120} className={styles.piece} />
         <p className={styles.introDesc} role="alert">{fallo}</p>
         <Button variant="text" onClick={() => setScreen('home')}>
           {t('placement.skip')}
@@ -190,7 +198,7 @@ export function PlacementScreen({ trackId }: Props) {
 
     return (
       <div className={styles.result}>
-        <span className={styles.resultIcon}><GameIcon name={pct >= 70 ? 'trofeo' : pct >= 50 ? 'musculo' : 'libro'} size={64} /></span>
+        <span className={styles.resultIcon}><GameIcon name={pct >= 70 ? 'trofeo' : pct >= 50 ? 'musculo' : 'libro'} size={76} /></span>
         {/* 46.15 A: el nivel (en palabras, ADR-60) aparece; no se cuenta, no es una cifra. */}
         <motion.h1
           className={styles.resultTitle}
@@ -248,11 +256,21 @@ export function PlacementScreen({ trackId }: Props) {
   // fase === 'test'
   return (
     <div className={styles.screen}>
+      {/* 53.18 (lenguaje neón): barra propia de la prueba — ✕ a Hoy, el contador
+          centrado y ⚙; debajo, un punto por pregunta respondida. */}
       <div className={styles.header}>
-        {/* 43.3 (D3): total fijo de 20, así que ya se puede decir cuántas quedan. */}
-        <span className={styles.headerLabel}>
-          {t('placement.questionOf', { n: Math.min(respondidas + 1, PLACEMENT_LENGTH), total: PLACEMENT_LENGTH })}
-        </span>
+        <div className={styles.barTop}>
+          <button type="button" className={styles.closeBtn} onClick={() => setScreen('home')} aria-label={t('quiz.close')}>
+            <svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20" aria-hidden="true">
+              <path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z" />
+            </svg>
+          </button>
+          {/* 43.3 (D3): total fijo de 20, así que ya se puede decir cuántas quedan. */}
+          <span className={styles.headerLabel}>
+            {t('placement.questionOf', { n: Math.min(respondidas + 1, PLACEMENT_LENGTH), total: PLACEMENT_LENGTH })}
+          </span>
+          <SettingsPopover />
+        </div>
         {/* 46.15 A: un punto por pregunta respondida. Decorativo: el texto de
             arriba ya lo dice para el lector de pantalla. */}
         <div className={styles.dots} data-testid="placement-dots" aria-hidden="true">
@@ -290,9 +308,9 @@ export function PlacementScreen({ trackId }: Props) {
           )}
         </h2>
         {codigo && <pre className={styles.codeBlock} tabIndex={0}><code>{codigo}</code></pre>}
-      </div>
 
-      <div className={styles.options}>
+        {/* 53.18 (lenguaje neón): las opciones van dentro de la tarjeta de la pregunta, como en el quiz. */}
+        <div className={styles.options}>
         {opciones.map((opt, i) => {
           let cls = styles.option;
           if (seleccion !== null && i === seleccion) {
@@ -311,6 +329,7 @@ export function PlacementScreen({ trackId }: Props) {
             </button>
           );
         })}
+        </div>
       </div>
     </div>
   );

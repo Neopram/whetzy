@@ -111,7 +111,8 @@ describe('QuizScreen — respuesta sin tapar (46.1)', () => {
     expect(emit).toHaveBeenCalledWith({ type: 'correct' });
     expect(emitMany).not.toHaveBeenCalled();
     // 46.10: llega al marcador tras salir de la tarjeta (XP_FLIGHT.departMs).
-    expect(await screen.findByRole('status')).toHaveTextContent('+10 XP');
+    // 53.18: la tarjeta de la respuesta también es role="status"; el «+XP» es el otro.
+    await waitFor(() => expect(screen.getAllByRole('status').some((el) => /\+10 XP/.test(el.textContent ?? ''))).toBe(true));
     expect(toastSpy).not.toHaveBeenCalledWith(expect.stringContaining('XP'), 'success');
   });
 

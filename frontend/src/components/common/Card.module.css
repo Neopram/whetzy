@@ -1,7 +1,12 @@
+/* 52.3.0 (ADR-82): Card toma el aspecto de Surface tono 1 mientras las
+   pantallas pasan a Surface. 53.1 (ADR-86 #3): con el acabado neón, la línea
+   azul fina y su halo, sobre el degradado de tarjeta. */
 .card {
-  background: var(--le-surface);
-  border: 2px solid var(--le-border);
-  border-radius: var(--le-radius-lg);
+  background: var(--le-card-bg);
+  border: 1px solid var(--le-neon-line);
+  box-shadow: var(--le-shadow-inset), var(--le-neon-glow);
+  border-radius: var(--le-radius-card);
+  color: var(--le-text);
   padding: var(--le-space-lg);
   width: 100%;
   text-align: left;
@@ -22,6 +27,7 @@ button.card:active {
 
 @media (hover: hover) {
   button.card:hover {
-    box-shadow: var(--le-shadow-md);
+    border-color: var(--le-neon-line-strong);
+    box-shadow: var(--le-shadow-inset), var(--le-neon-glow-strong);
   }
 }

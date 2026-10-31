@@ -1,28 +1,33 @@
-/* Landing (design/v2): grafito, un solo acento (la chispa) en la acción
-   principal y en el plan destacado, y nada de degradados ni brillos turquesa
-   del diseño anterior. Los colores salen de tokens: los rgba blancos fijos
-   se rompían en el tema claro. */
+/* Landing. 53.15 (ADR-87, decisión A del dueño 2026-10-31): idéntica en forma a
+   docs/design/neon/v2/30-landing-v2.png, con los datos de la app. Los colores salen
+   de tokens: los rgba blancos fijos se rompían en el tema claro. */
 
 .page {
   min-height: 100vh;
-  background: var(--le-bg);
+  /* La cuadrícula tenue del fondo de la maqueta; la apaga el dial de efectos. */
+  background:
+    linear-gradient(color-mix(in srgb, var(--le-neon) 5%, transparent) 1px, transparent 1px) 0 0 / 48px 48px,
+    linear-gradient(90deg, color-mix(in srgb, var(--le-neon) 5%, transparent) 1px, transparent 1px) 0 0 / 48px 48px,
+    var(--le-bg);
   color: var(--le-text);
   font-family: var(--le-font);
 }
 
 /* ============ NAV ============ */
 .header {
-  /* Fija al hacer scroll, con desenfoque (2026-10-15). */
+  /* Fija al hacer scroll, con desenfoque (2026-10-15) tras la puerta del
+     cristal (52.1): sin efectos o con menos transparencia, sin desenfoque. */
   position: sticky;
   top: 0;
   z-index: 20;
   background: color-mix(in srgb, var(--le-bg) 85%, transparent);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border-bottom: 1px solid var(--le-border);
+  backdrop-filter: var(--le-glass-filter);
+  -webkit-backdrop-filter: var(--le-glass-filter);
+  /* 53.3 (ADR-86): la línea neón de la cabecera, como la barra de la app. */
+  border-bottom: 1px solid var(--le-neon-line);
 }
 .navContainer {
-  max-width: 80rem;
+  max-width: 72rem;
   margin: 0 auto;
   display: flex;
   align-items: center;
@@ -30,19 +35,20 @@
   gap: 1rem;
   padding: 1.25rem 1.25rem;
 }
-.brandGroup { display: flex; align-items: center; gap: 0.5rem; min-width: 0; }
+.brandGroup { display: flex; align-items: center; gap: 0.5rem; min-width: 0; color: inherit; text-decoration: none; }
 .logoBadge {
   /* La baldosa del icono de app con el símbolo (design/brand), en vez de la «W». */
   display: grid; place-items: center; width: 2.25rem; height: 2.25rem; flex-shrink: 0;
   border-radius: 0.75rem;
-  background: var(--le-icon-bg);
-  border: 1px solid var(--le-border);
+  /* 53.3: en la maqueta neón el símbolo va suelto, sin baldosa. */
+  background: transparent;
+  border: 0;
 }
 .brandTitle { font-size: var(--le-fs-md); font-weight: 900; letter-spacing: var(--le-ls-heading); white-space: nowrap; }
-.navMenu { display: none; align-items: center; gap: 1.5rem; }
+.navMenu { display: none; align-items: center; gap: 2.25rem; margin-right: auto; margin-left: 3.5rem; }
 @media (min-width: 768px) { .navMenu { display: flex; } }
 .navLink {
-  font-size: var(--le-fs-sm); font-weight: 600; color: var(--le-text-secondary);
+  font-size: var(--le-fs-sm); font-weight: 500; color: var(--le-text);
   text-decoration: none; transition: color var(--le-transition-fast);
 }
 .navLink:hover { color: var(--le-brand); }
@@ -51,10 +57,11 @@
 }
 .langSelector {
   display: flex; gap: 0.25rem; align-items: center;
-  background: var(--le-surface);
+  background: var(--le-s1);
   border-radius: var(--le-radius-full);
   padding: 0.25rem;
-  border: 1px solid var(--le-border);
+  border: 1px solid var(--le-neon-line);
+  box-shadow: var(--le-neon-glow);
 }
 .langBtn {
   display: inline-flex; align-items: center; justify-content: center;
@@ -67,15 +74,18 @@
 }
 .langBtn:hover { background: var(--le-bg-elevated); }
 .langBtn.active {
-  background: var(--le-bg-elevated);
-  box-shadow: inset 0 0 0 1px var(--le-border);
+  background: var(--le-s3);
+  box-shadow: inset 0 0 0 1px var(--le-neon-line-strong);
 }
 /* Las CTA de la landing usan las clases del Button común (34.3); aquí solo su sitio. */
 .headerCta { flex-shrink: 0; }
 .loginLink {
   flex-shrink: 0; white-space: nowrap;
-  font-size: var(--le-fs-sm); font-weight: 700; color: var(--le-text-secondary);
-  text-decoration: none; padding: 0.5rem 0.25rem;
+  font-size: var(--le-fs-sm); font-weight: 700; color: var(--le-text);
+  text-decoration: none; padding: 0.5rem 1.25rem;
+  /* 53.15: «Entrar» en píldora con la línea neón, como la maqueta v2. */
+  border: 1px solid var(--le-neon-line);
+  border-radius: var(--le-radius-full);
   transition: color var(--le-transition-fast);
   display: inline-flex; align-items: center; justify-content: center; min-height: 44px; min-width: 44px;
 }
@@ -86,27 +96,33 @@
    el bloque del logo no se encoge, y botones y huecos se compactan. */
 @media (max-width: 479px) {
   .brandGroup { flex-shrink: 0; }
-  .brandTitle { display: none; }
+  /* 53.3: la maqueta neón lleva la palabra «Whetzy» a 390 px; cabe sin la CTA de
+     la cabecera (ADR-80 §E). Por debajo de 380 px se sigue ocultando (ver abajo). */
+  .brandTitle { font-size: var(--le-fs-base); }
   .navContainer { gap: 0.5rem; }
   .headerActions { gap: 0.5rem; }
   .langBtn { width: 1.75rem; height: 1.75rem; min-width: 44px; min-height: 44px; }
-  .loginLink { padding-inline: 0; }
-  /* A 390 px la cabecera va justa: la CTA se compacta sin bajar de 44 px. */
-  a.headerCta { padding: 0.5rem 0.75rem; font-size: var(--le-fs-sm); }
+  /* A 390 px no cabe todo: queda «Entrar»; «Empieza gratis» está a un dedo, en el hero. */
+  a.headerCta { display: none; }
+  .loginLink { padding-inline: 1rem; }
 }
 @media (max-width: 379px) {
   .navContainer { padding-inline: 0.75rem; }
+  .brandTitle { display: none; }
 }
 
 /* ============ HERO ============ */
 .heroSection {
   position: relative; overflow: hidden;
+  border-bottom: 1px solid var(--le-neon-line);
   padding: 4rem 1.25rem 5rem;
-  background: var(--le-bg);
+  /* 53.3: el halo azul de arriba de la maqueta neón. */
+  background: var(--le-bg-aura), var(--le-bg);
 }
-@media (min-width: 640px) { .heroSection { padding-top: 5.5rem; padding-bottom: 6rem; } }
+@media (min-width: 640px) { .heroSection { padding-top: 3.5rem; padding-bottom: 3.5rem; } }
 .heroContainer {
-  max-width: 80rem; margin: 0 auto;
+  /* Mismo borde izquierdo que las secciones (72rem con su relleno). */
+  max-width: calc(72rem - 2.5rem); margin: 0 auto;
   display: grid; gap: 3rem;
 }
 @media (min-width: 1024px) {
@@ -116,7 +132,11 @@
 .streakBadge {
   display: inline-flex; align-items: center; gap: 0.5rem;
   border-radius: var(--le-radius-full);
-  border: 1px solid var(--le-border);
+  /* 53.3: la cápsula de las cifras, con la línea neón y en una sola línea. */
+  border: 1px solid var(--le-neon-line);
+  background: var(--le-s1);
+  box-shadow: var(--le-neon-glow);
+  white-space: nowrap;
   padding: 0.375rem 0.75rem;
   font-size: var(--le-fs-sm); font-weight: 800; text-transform: uppercase; letter-spacing: var(--le-ls-caps);
   color: var(--le-text-secondary);
@@ -126,31 +146,52 @@
   .badgeDot { animation: badgePulse 2s ease-in-out infinite; }
 }
 @keyframes badgePulse { 50% { opacity: 0.35; } }
+@media (max-width: 479px) { .streakBadge { font-size: var(--le-fs-xs); } }
+
+/* 53.3: la segunda frase del titular en cian, como las palabras destacadas de la
+   maqueta neón. El texto es el de la app (ADR-86 #4), no el de la maqueta. */
+.heroAccent { color: var(--le-brand-text); }
 
 /* Cifras del hero: de lib/catalog.ts y del selector (75 %). */
 .heroStats {
-  margin: 2.5rem 0 0; padding-top: 1.5rem;
-  border-top: 1px solid var(--le-border);
-  display: flex; flex-wrap: wrap; gap: 1.5rem 2.5rem;
+  margin: 2rem 0 0; padding-top: 1.25rem;
+  border-top: 1px solid var(--le-neon-line);
+  display: flex; flex-wrap: wrap; gap: 1rem 0;
 }
+.heroStats div { padding-inline: 0 2rem; }
+.heroStats div + div { padding-left: 2rem; border-left: 1px solid var(--le-neon-line); }
 .heroStats div { display: flex; flex-direction: column-reverse; }
 .heroStats dt { font-size: var(--le-fs-sm); color: var(--le-text-muted); }
-.heroStats dd { margin: 0; font-family: var(--le-font-mono); font-size: var(--le-fs-2xl); font-weight: 700; color: var(--le-text); }
+.heroStats dd { margin: 0; font-size: var(--le-fs-2xl); font-weight: 600; color: var(--le-text); }
 .heroHeading {
-  margin: 1.5rem 0 0;
+  margin: 1.25rem 0 0; max-width: 34rem;
   font-family: var(--le-font-display);
-  font-size: var(--le-fs-3xl); font-weight: 800; line-height: var(--le-lh-tight); letter-spacing: var(--le-ls-heading);
+  /* 53.15: la escala v2 (H1 48 px en escritorio), como la maqueta. */
+  font-size: var(--le-fs-h1); font-weight: 800; line-height: var(--le-lh-tight); letter-spacing: var(--le-ls-heading);
 }
-@media (min-width: 640px) { .heroHeading { font-size: var(--le-fs-4xl); } }
-@media (min-width: 1024px) { .heroHeading { font-size: var(--le-fs-5xl); } }
 .heroDescription {
-  margin: 1.25rem 0 0; max-width: 36rem;
+  margin: 1.25rem 0 0; max-width: 32rem;
   font-size: var(--le-fs-base); line-height: var(--le-lh-relaxed);
-  color: var(--le-text-secondary);
+  color: var(--le-text);
 }
-@media (min-width: 640px) { .heroDescription { font-size: var(--le-fs-md); } }
 .heroActions {
   margin-top: 2rem; display: flex; flex-direction: column; gap: 0.75rem;
+}
+.heroCta { gap: 0.625rem; }
+.arrow { width: 1.125rem; height: 1.125rem; flex-shrink: 0; }
+
+/* Tres puntos con icono bajo el botón (maqueta v2). */
+.heroPoints {
+  list-style: none; margin: 1.5rem 0 0; padding: 0;
+  display: flex; flex-wrap: wrap; gap: 0.75rem 1.25rem;
+  font-size: var(--le-fs-xs); color: var(--le-text-secondary);
+}
+.heroPoints li { display: inline-flex; align-items: center; gap: 0.5rem; }
+.heroPointIcon {
+  display: grid; place-items: center; width: 2rem; height: 2rem; flex-shrink: 0;
+  border-radius: var(--le-radius-full);
+  border: 1px solid var(--le-neon-line);
+  background: var(--le-s1);
 }
 /* 49.3: la prueba de nivel pide cuenta; la nota lo dice antes del clic. */
 .heroNote { margin: 0.75rem 0 0; max-width: 36rem; font-size: var(--le-fs-sm); color: var(--le-text-muted); }
@@ -161,8 +202,32 @@
 }
 
 
-/* Maqueta de la app en HTML (components/landing): quieta, sin flotado. */
-.heroVisual { display: grid; justify-items: center; }
+/* Maqueta de la app en HTML (components/landing) dentro del móvil de la maqueta v2,
+   con la nube y los cubos detrás; quieta, sin flotado. */
+.heroVisual { position: relative; display: grid; justify-items: center; }
+/* El resplandor azul detrás del móvil (maqueta v2); el dial de efectos lo apaga con el halo. */
+.heroVisual::before {
+  content: ''; position: absolute; inset: -10% -15%; z-index: 0; pointer-events: none;
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--le-neon) 42%, transparent), transparent);
+}
+.phone {
+  position: relative; z-index: 1;
+  width: min(100%, 26rem);
+  padding: 0.75rem 0.75rem 3rem;
+  border-radius: 2.75rem;
+  border: 2px solid var(--le-neon-line-strong);
+  background: var(--le-s0);
+  box-shadow: var(--le-neon-glow-strong), 0 0 60px -10px color-mix(in srgb, var(--le-neon) 60%, transparent);
+}
+.phone > figure { width: 100%; border: 0; box-shadow: none; border-radius: 2.25rem; }
+.heroArt { display: none; }
+@media (min-width: 1024px) {
+  .heroArt { display: block; position: absolute; inset: 0; z-index: 2; pointer-events: none; }
+  .heroArtCloud { position: absolute; right: -3.5rem; top: -1.5rem; width: 15rem; height: auto; }
+  .heroArtCubes { position: absolute; right: -6.5rem; top: 12rem; width: 19rem; height: auto; }
+  .phone { margin-right: 8rem; }
+}
+
 /* Móvil (COMPETENCIA §A.2e, 2026-10-24): la vista previa del producto subía
    debajo de las cifras y empezaba a 1066 px, fuera de la primera pantalla de un
    iPhone. Aquí el bloque de texto se deshace (display: contents) y la vista
@@ -175,214 +240,318 @@
   .heroContent { display: contents; }
   .streakBadge { justify-self: start; }
   .heroVisual { order: 1; margin-top: 2rem; }
+  /* 53.15: los tres puntos van tras la vista previa, para que esta entre en la primera pantalla. */
+  .heroPoints { order: 2; }
   .heroStats { order: 2; }
 }
 
-/* Franja beta: en lugar de testimonios, que no hay todavía (H.10). */
-.betaStrip { border-block: 1px solid var(--le-border); background: var(--le-surface); padding: 1.5rem 1.25rem; }
-.betaInner {
-  max-width: 80rem; margin: 0 auto;
-  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem;
-}
-.betaText { margin: 0; max-width: 46rem; font-size: var(--le-fs-base); line-height: var(--le-lh-relaxed); color: var(--le-text-secondary); }
-.betaText strong { color: var(--le-text); }
 
-
-/* ============ SECTIONS ============ */
-.featuresSection, .certsSection, .testimonialsSection, .faqSection, .finalCtaSection {
-  max-width: 80rem; margin: 0 auto; padding: 5rem 1.25rem;
+/* ============ SECCIONES ============ */
+.fieldsSection, .faqSection {
+  max-width: 72rem; margin: 0 auto; padding: 3.25rem 1.25rem;
 }
-@media (min-width: 640px) {
-  .featuresSection, .certsSection, .testimonialsSection, .faqSection, .finalCtaSection { padding: 6rem 1.25rem; }
+.sectionHeader { margin-bottom: 2.25rem; }
+.sectionHeaderRow {
+  display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 1rem;
+  margin-bottom: 2.25rem;
 }
-
-/* FAQ con <details>: funciona sin JS y queda en el HTML pre-renderizado. */
-.faqList { max-width: 48rem; border-top: 1px solid var(--le-border); }
-.faqItem { border-bottom: 1px solid var(--le-border); }
-.faqQuestion {
-  cursor: pointer; list-style: none;
-  display: flex; justify-content: space-between; align-items: center; gap: 1rem;
-  padding: 1.25rem 0; font-size: var(--le-fs-md); font-weight: 700; color: var(--le-text);
+.sectionAside { margin: 0; max-width: 24rem; font-size: var(--le-fs-sm); color: var(--le-brand-text); }
+.eyebrow, .eyebrowViolet {
+  margin: 0 0 0.625rem; font-size: var(--le-fs-xs); font-weight: 800; text-transform: uppercase;
+  letter-spacing: var(--le-ls-wide); color: var(--le-brand-text);
 }
-.faqQuestion::-webkit-details-marker { display: none; }
-.faqQuestion::after { content: '+'; font-size: var(--le-fs-xl); font-weight: 400; color: var(--le-text-muted); transition: transform var(--le-transition-fast); }
-.faqItem[open] .faqQuestion::after { transform: rotate(45deg); }
-.faqQuestion:hover { color: var(--le-brand); }
-.faqAnswer { margin: 0 0 1.25rem; max-width: 42rem; line-height: var(--le-lh-relaxed); color: var(--le-text-secondary); }
-.sectionHeader { margin-bottom: 2.5rem; }
+.eyebrowViolet { color: var(--le-purple); }
 .sectionHeading {
   margin: 0; max-width: 42rem;
   font-family: var(--le-font-display);
-  font-size: var(--le-fs-2xl); font-weight: 800; letter-spacing: var(--le-ls-heading);
+  font-size: var(--le-fs-h2); font-weight: var(--le-fw-h2); letter-spacing: var(--le-ls-heading);
 }
-@media (min-width: 640px) { .sectionHeading { font-size: var(--le-fs-3xl); } }
-.sectionSubheading { margin: 0.75rem 0 0; max-width: 36rem; font-size: var(--le-fs-base); color: var(--le-text-secondary); }
+/* 53.15: en escritorio la maqueta v2 pone los títulos de sección a ~28 px. */
+@media (min-width: 1024px) { .sectionHeading { font-size: var(--le-fs-2xl); } }
+.sectionSubheading { margin: 0.75rem 0 0; max-width: 38rem; font-size: var(--le-fs-base); line-height: var(--le-lh-relaxed); color: var(--le-text-secondary); }
+.cardTitle { margin: 1rem 0 0; font-size: var(--le-fs-base); font-weight: 600; letter-spacing: var(--le-ls-heading); }
+.cardBody { margin: 0.375rem 0 0; font-size: var(--le-fs-sm); line-height: var(--le-lh-normal); color: var(--le-text-secondary); }
+.textLink {
+  display: inline-flex; align-items: center; gap: 0.5rem; min-height: 44px; margin-top: 1rem;
+  font-size: var(--le-fs-sm); font-weight: 700; color: var(--le-brand-text);
+}
+.textLink:hover { text-decoration: underline; }
 
-/* Feature cards */
-.featuresGrid { display: grid; gap: 1.25rem; }
-@media (min-width: 768px) { .featuresGrid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-.featureCard {
-  border-radius: 1.5rem;
-  border: 1px solid var(--le-border);
-  background: var(--le-surface);
-  padding: 1.5rem;
-  transition: transform var(--le-transition-base);
+/* Toda tarjeta de la landing: línea neón y halo azul (decisión A). */
+.fieldCard, .planCard, .planCardFeatured, .proofCard, .finalCtaBox, .faqItem {
+  border: 1px solid var(--le-neon-line);
+  background: var(--le-card-bg);
+  box-shadow: var(--le-neon-glow);
 }
-.featureCard:hover { transform: translateY(-4px); }
-.cardHeader { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; }
-.featureIconWrapper {
-  display: grid; place-items: center; width: 2.75rem; height: 2.75rem; flex-shrink: 0;
-  border-radius: 1rem;
-  background: var(--le-bg-elevated);
-  color: var(--le-text);
-}
-.featureSvg, .stepSvg { width: 1.25rem; height: 1.25rem; }
-.tagBadge {
-  border-radius: 9999px;
-  border: 1px solid var(--le-border);
-  padding: 0.25rem 0.75rem;
-  font-size: var(--le-fs-xs); font-weight: 800; text-transform: uppercase; letter-spacing: var(--le-ls-caps);
-  color: var(--le-text-secondary);
-}
-.cardTitle { margin: 1.25rem 0 0; font-size: var(--le-fs-md); font-weight: 800; letter-spacing: var(--le-ls-heading); }
-.cardBody { margin: 0.5rem 0 0; font-size: var(--le-fs-base); line-height: var(--le-lh-relaxed); color: var(--le-text-secondary); }
 
-/* How it works */
-.howSection { background: var(--le-surface); padding: 5rem 1.25rem; }
-@media (min-width: 640px) { .howSection { padding: 6rem 1.25rem; } }
-.howContainer { max-width: 80rem; margin: 0 auto; }
-.eyebrow {
-  margin: 0; font-size: var(--le-fs-sm); font-weight: 800; text-transform: uppercase;
-  letter-spacing: var(--le-ls-wide); color: var(--le-text-muted);
-}
-.howContainer .sectionHeading { margin-top: 0.75rem; }
-.stepsGrid { list-style: none; margin: 2.5rem 0 0; padding: 0; display: grid; gap: 1.25rem; }
-@media (min-width: 768px) { .stepsGrid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-.stepCard {
-  border-radius: 1.5rem;
-  background: var(--le-bg);
-  border: 1px solid var(--le-border);
-  padding: 1.5rem;
-}
-.stepHeader { display: flex; align-items: center; gap: 0.75rem; }
-.stepNumber {
-  display: grid; place-items: center; width: 2.5rem; height: 2.5rem; flex-shrink: 0;
-  border-radius: 9999px;
-  border: 1px solid var(--le-border);
-  color: var(--le-text);
-  font-family: var(--le-font-mono);
-  font-size: var(--le-fs-sm); font-weight: 700;
-}
-.stepIconWrapper { display: grid; place-items: center; color: var(--le-text-secondary); }
-
-/* Franja de certificaciones (49.3, ADR-80 §E): nombres y códigos en texto, sin
-   logos (las marcas son de sus titulares, ADR-76 #3). */
-.certsGrid { display: grid; gap: 1.25rem; }
-@media (min-width: 768px) { .certsGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (min-width: 1100px) { .certsGrid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-.certsGroup {
-  border-radius: 1.25rem; border: 1px solid var(--le-border); background: var(--le-surface);
-  padding: 1.25rem 1.5rem;
-}
-.certsProvider { margin: 0 0 0.75rem; font-size: var(--le-fs-sm); font-weight: 800; text-transform: uppercase; letter-spacing: var(--le-ls-caps); color: var(--le-text-muted); }
-.certsList { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.75rem; }
-.certItem { display: grid; gap: 0.125rem; }
-.certCode { font-family: var(--le-font-mono); font-size: var(--le-fs-sm); font-weight: 700; color: var(--le-brand-text); }
-.certName { font-size: var(--le-fs-base); font-weight: 700; color: var(--le-text); }
-.certFormat { font-size: var(--le-fs-sm); color: var(--le-text-secondary); }
-.certGuide { justify-self: start; display: inline-flex; align-items: center; min-height: 44px; font-size: var(--le-fs-sm); color: var(--le-brand-text); text-decoration: underline; }
+/* Campos del catálogo (53.15). */
+.fieldsGrid { display: grid; gap: 1rem; }
+@media (min-width: 640px) { .fieldsGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1024px) { .fieldsGrid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.fieldCard { display: flex; flex-direction: column; border-radius: var(--le-radius-card); padding: 1.25rem 1.25rem 1rem; min-height: 11.5rem; }
+.fieldIcon { width: 56px; height: 56px; margin: -6px 0 0 -6px; }
+.fieldCard .cardTitle { margin-top: 0.75rem; }
+/* El pie de cada área: sus rutas y los códigos de examen, en cian como el «Ver exámenes →» de la maqueta. */
+.fieldFoot { margin: auto 0 0; padding-top: 0.875rem; font-size: var(--le-fs-xs); font-weight: 600; color: var(--le-brand-text); }
+.certCode { white-space: nowrap; }
+.fieldsArt { position: relative; display: none; min-height: 11rem; }
+@media (min-width: 1024px) { .fieldsArt { display: block; } }
+.fieldsArtBack { position: absolute; left: 10%; bottom: -1rem; width: 12rem; height: auto; }
+.fieldsArtFront { position: absolute; right: 8%; top: -1rem; width: 10rem; height: auto; }
 .certsNote { margin: 1.5rem 0 0; max-width: 46rem; font-size: var(--le-fs-sm); line-height: var(--le-lh-normal); color: var(--le-text-muted); }
 
-/* Pricing */
-.pricingSection { background: var(--le-surface); padding: 5rem 1.25rem; }
-@media (min-width: 640px) { .pricingSection { padding: 6rem 1.25rem; } }
-.pricingContainer { max-width: 80rem; margin: 0 auto; }
-.plansGrid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.25rem; margin-top: 2.5rem; }
+/* Motor de aprendizaje (53.15): pieza 3D a la izquierda, texto y 4 pasos. */
+.howSection { border-block: 1px solid var(--le-neon-line); padding: 3.25rem 1.25rem; background: var(--le-bg-aura); }
+.howContainer {
+  max-width: 72rem; margin: 0 auto;
+  display: grid; gap: 2rem; align-items: center;
+}
+@media (min-width: 900px) { .howContainer { grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.6fr); } }
+.howArt { justify-self: center; width: min(100%, 340px); height: auto; filter: drop-shadow(0 0 40px color-mix(in srgb, var(--le-neon) 45%, transparent)); }
+.stepsGrid {
+  list-style: none; margin: 2rem 0 0; padding: 0;
+  display: grid; gap: 1rem; grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+@media (min-width: 1024px) { .stepsGrid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.stepItem { display: flex; align-items: center; gap: 0.75rem; }
+.stepIconWrapper {
+  display: grid; place-items: center; width: 3rem; height: 3rem; flex-shrink: 0;
+  border-radius: var(--le-radius-full);
+  border: 1px solid var(--le-neon-line);
+  background: var(--le-s1);
+  box-shadow: var(--le-neon-glow);
+}
+.stepTitle { font-size: var(--le-fs-sm); font-weight: 600; line-height: var(--le-lh-snug); color: var(--le-text); }
+
+/* Planes. */
+.pricingSection { padding: 3.25rem 1.25rem; }
+.pricingContainer { max-width: 72rem; margin: 0 auto; }
+.plansGrid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.25rem; }
 @media (min-width: 1024px) { .plansGrid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 .planCard, .planCardFeatured {
-  position: relative;
-  border-radius: 1.5rem;
-  padding: 1.75rem;
+  position: relative; display: flex; flex-direction: column;
+  border-radius: var(--le-radius-container); padding: 1.75rem;
 }
-.planCard { border: 1px solid var(--le-border); background: var(--le-bg); }
-.planCardFeatured { border: 1px solid var(--le-brand); background: var(--le-bg); }
-.planName { margin: 0; font-size: var(--le-fs-sm); font-weight: 800; text-transform: uppercase; letter-spacing: var(--le-ls-wide); }
-.priceRow { margin: 1rem 0 0; display: flex; align-items: flex-end; gap: 0.25rem; }
-.priceAmount { font-family: var(--le-font-mono); font-size: var(--le-fs-3xl); font-weight: 600; letter-spacing: var(--le-ls-heading); }
-.priceNote { padding-bottom: 0.25rem; font-size: var(--le-fs-sm); color: var(--le-text-secondary); }
-.planBlurb { margin: 0.5rem 0 0; font-size: var(--le-fs-base); color: var(--le-text-secondary); }
-.perksList { list-style: none; margin: 1.5rem 0 0; padding: 0; display: grid; gap: 0.75rem; font-size: var(--le-fs-base); }
+.planCardFeatured { border-color: var(--le-neon-line-strong); box-shadow: var(--le-neon-glow-strong); }
+.planArt { position: absolute; top: 1.25rem; right: 1.25rem; }
+.planName { margin: 0; font-size: var(--le-fs-md); font-weight: 700; }
+.priceRow { margin: 0.75rem 0 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.375rem; }
+.priceAmount { font-size: var(--le-fs-3xl); font-weight: 700; letter-spacing: var(--le-ls-heading); }
+.priceNote { font-size: var(--le-fs-sm); color: var(--le-text-secondary); }
+.perksList { list-style: none; margin: 1.25rem 0 0; padding: 0; display: grid; gap: 0.625rem; font-size: var(--le-fs-sm); }
 .perkItem { display: flex; align-items: flex-start; gap: 0.625rem; }
-.perkCheck { margin-top: 0.125rem; width: 1rem; height: 1rem; flex-shrink: 0; color: var(--le-text-muted); }
-.planCta { margin-top: 2rem; }
+.perkCheck { margin-top: 0.125rem; width: 1rem; height: 1rem; flex-shrink: 0; color: var(--le-brand-text); }
+.planCta { margin-top: auto; }
+/* 53.15: los tres planes, de la misma altura y con el botón abajo, como la maqueta. */
+.perksList { margin-bottom: 1.75rem; }
 
-/* Testimonials */
-.testimonialsGrid { display: grid; gap: 1.25rem; margin-top: 0; }
-@media (min-width: 768px) { .testimonialsGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-.testimonialCard {
-  margin: 0;
-  border-radius: 1.5rem;
-  border: 1px solid var(--le-border);
-  background: var(--le-surface);
-  padding: 1.75rem;
+/* Lo que puedes comprobar (en el hueco de los testimonios de la maqueta). */
+.proofSection { border-block: 1px solid var(--le-neon-line); padding: 3.25rem 1.25rem; }
+.proofContainer {
+  max-width: 72rem; margin: 0 auto;
+  display: grid; gap: 2rem; align-items: center;
 }
+@media (min-width: 1024px) { .proofContainer { grid-template-columns: minmax(0, 0.9fr) minmax(0, 2fr); } }
+.proofGrid {
+  /* Tres a la vista y la cuarta al deslizar, como el carrusel de la maqueta. */
+  display: grid; grid-auto-flow: column; grid-auto-columns: minmax(15rem, calc((100% - 2rem) / 3)); gap: 1rem;
+  overflow-x: auto; scroll-snap-type: x mandatory; padding: 0.5rem 0.25rem 1rem;
+}
+.proofCard { scroll-snap-align: start; border-radius: var(--le-radius-card); padding: 1.25rem; }
+.proofCard .cardTitle { margin-top: 0; }
 
-/* Final CTA */
-.finalCtaSection { padding-bottom: 5rem; }
+/* FAQ a dos columnas y la tarjeta de cierre a la derecha. */
+.faqContainer { display: grid; gap: 2rem; align-items: start; }
+@media (min-width: 1024px) { .faqContainer { grid-template-columns: minmax(0, 2.3fr) minmax(0, 1fr); align-items: end; } }
+.faqColumns { margin-top: 1.75rem; display: grid; gap: 0.75rem; }
+@media (min-width: 768px) { .faqColumns { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.faqList { display: grid; gap: 0.75rem; align-content: start; }
+.faqItem { border-radius: var(--le-radius-md); padding: 0 1rem; }
+.faqQuestion {
+  cursor: pointer; list-style: none;
+  display: flex; justify-content: space-between; align-items: center; gap: 1rem;
+  min-height: 44px; padding: 0.75rem 0; font-size: var(--le-fs-sm); font-weight: 600; color: var(--le-text);
+}
+.faqQuestion::-webkit-details-marker { display: none; }
+.faqQuestion::after { content: '+'; font-size: var(--le-fs-lg); font-weight: 500; color: var(--le-brand-text); transition: transform var(--le-transition-fast); }
+.faqItem[open] .faqQuestion::after { transform: rotate(45deg); }
+.faqQuestion:hover { color: var(--le-brand-text); }
+.faqAnswer { margin: 0 0 1rem; line-height: var(--le-lh-relaxed); font-size: var(--le-fs-sm); color: var(--le-text-secondary); }
 .finalCtaBox {
-  max-width: 80rem; margin: 0 auto;
-  border-radius: 2rem;
-  background: var(--le-surface);
-  border: 1px solid var(--le-border);
-  padding: 4rem 1.5rem;
-  text-align: center;
+  display: grid; justify-items: center; gap: 0.75rem;
+  border-radius: var(--le-radius-container); padding: 2rem 1.5rem; text-align: center;
+  border-color: var(--le-neon-line-strong);
 }
-@media (min-width: 640px) { .finalCtaBox { padding: 4rem 3rem; } }
-.finalCtaHeading {
-  margin: 0 auto; max-width: 42rem;
-  font-family: var(--le-font-display);
-  font-size: var(--le-fs-2xl); font-weight: 800; line-height: var(--le-lh-snug); letter-spacing: var(--le-ls-heading);
-}
-@media (min-width: 640px) { .finalCtaHeading { font-size: var(--le-fs-4xl); } }
-.finalCtaSubheading { margin: 1rem auto 0; max-width: 32rem; color: var(--le-text-secondary); }
-.finalCtaBtn { margin-top: 2rem; }
+.finalCtaHeading { margin: 0; font-family: var(--le-font-display); font-size: var(--le-fs-h3); font-weight: var(--le-fw-h3); line-height: var(--le-lh-snug); }
+.finalCtaSubheading { margin: 0; font-size: var(--le-fs-sm); color: var(--le-text-secondary); }
+.finalCtaBtn { margin-top: 0.5rem; }
 
-/* Footer en columnas: solo enlaces que existen (sin redes ni blog). */
-.footer { border-top: 1px solid var(--le-border); padding: 3.5rem 1.25rem 2rem; }
+/* Pie: marca, enlaces, legales y el newsletter. Sin redes: no hay cuentas que enlazar. */
+.footer { border-top: 1px solid var(--le-neon-line); padding: 3rem 1.25rem 2rem; }
 .footerGrid {
-  max-width: 80rem; margin: 0 auto;
-  display: grid; gap: 2rem;
+  max-width: 72rem; margin: 0 auto;
+  display: grid; gap: 1.5rem; align-items: center;
   font-size: var(--le-fs-sm); color: var(--le-text-secondary);
 }
-@media (min-width: 768px) { .footerGrid { grid-template-columns: 2fr 1fr 1fr; } }
-.footerBrandCol { display: grid; gap: 1rem; align-content: start; }
-.footerBrand { font-weight: 800; color: var(--le-text); }
+@media (min-width: 900px) { .footerGrid { grid-template-columns: 1.2fr 2fr 1.2fr; } }
+.footerBrandCol { display: grid; gap: 0.5rem; align-content: start; }
+.footerBrand { font-weight: 800; font-size: var(--le-fs-md); color: var(--le-text); }
 .footerTagline { margin: 0; max-width: 22rem; line-height: var(--le-lh-relaxed); }
-.footerCol { display: grid; gap: 0.625rem; align-content: start; }
-.footerColTitle { margin: 0 0 0.25rem; font-size: var(--le-fs-sm); font-weight: 800; text-transform: uppercase; letter-spacing: var(--le-ls-caps); color: var(--le-text); }
-.footerNewsletter { max-width: 80rem; margin: 2rem auto 0; }
+.footerNav, .footerLegal { display: flex; flex-wrap: wrap; gap: 0 1.5rem; }
+.footerNav .navLink, .legalLink { display: inline-flex; align-items: center; min-height: 44px; }
+@media (min-width: 900px) { .footerNav { justify-content: center; } .footerLegal { justify-content: flex-end; } }
+.legalLink { font-size: var(--le-fs-xs); color: var(--le-text-secondary); }
+.legalLink:hover { color: var(--le-brand-text); }
+.footerNewsletter { max-width: 72rem; margin: 2rem auto 0; }
 .footerCopyright {
-  max-width: 80rem; margin: 2.5rem auto 0; padding-top: 1.5rem;
+  max-width: 72rem; margin: 1.5rem auto 0; padding-top: 1.25rem;
   border-top: 1px solid var(--le-border);
-  font-size: var(--le-fs-sm); color: var(--le-text-secondary);
+  font-size: var(--le-fs-xs); color: var(--le-text-secondary);
 }
+.faqMain, .proofIntro { min-width: 0; }
 
-/* «Próximamente» + nota no caben en una línea a 390 px. */
-.priceRow { flex-wrap: wrap; row-gap: 0.25rem; }
+/* ============ ESCRITORIO = LA MAQUETA (53.15, decisión del dueño «replica todos los acabados») ============
+   La maqueta v2 es una página de escritorio reducida a 1024 px. Cada medida va en `--u`, un píxel de esa
+   imagen: 1,4 px a 1440 de ancho (donde la página es la maqueta a escala) y proporcional en el resto
+   (1,2 px como mínimo). Los textos llevan suelo legible: 14 px el cuerpo, 11 px lo pequeño. */
+@media (min-width: 1024px) {
+  .page {
+    --u: clamp(1.2px, 0.09722vw, 1.8px);
+    /* La neblina azul continua de la maqueta: resplandores repartidos por la página, sobre la cuadrícula. */
+    background:
+      radial-gradient(48% 9% at 78% 6%, color-mix(in srgb, var(--le-neon) 22%, transparent), transparent 75%),
+      radial-gradient(45% 8% at 12% 24%, color-mix(in srgb, var(--le-neon) 14%, transparent), transparent 75%),
+      radial-gradient(50% 9% at 85% 42%, color-mix(in srgb, var(--le-neon) 14%, transparent), transparent 75%),
+      radial-gradient(48% 9% at 20% 62%, color-mix(in srgb, var(--le-neon) 13%, transparent), transparent 75%),
+      radial-gradient(50% 9% at 80% 82%, color-mix(in srgb, var(--le-neon) 12%, transparent), transparent 75%),
+      linear-gradient(color-mix(in srgb, var(--le-neon) 5%, transparent) 1px, transparent 1px) 0 0 / 48px 48px,
+      linear-gradient(90deg, color-mix(in srgb, var(--le-neon) 5%, transparent) 1px, transparent 1px) 0 0 / 48px 48px,
+      var(--le-bg);
+  }
+  /* Tarjetas translúcidas: dejan pasar la neblina, como en la maqueta. */
+  .fieldCard, .planCard, .planCardFeatured, .proofCard, .finalCtaBox, .faqItem {
+    background: linear-gradient(180deg, color-mix(in srgb, var(--le-neon) 12%, transparent) 0%, color-mix(in srgb, var(--le-s1) 55%, transparent) 100%);
+  }
+  .navContainer, .heroContainer, .fieldsSection, .howContainer, .pricingContainer,
+  .proofContainer, .faqSection, .footerGrid, .footerNewsletter, .footerCopyright {
+    max-width: calc(734 * var(--u)); padding-inline: 0; margin-inline: auto;
+  }
 
-/* Cuatro planes (ADR-45): 1 columna en móvil, 2 en tableta, 4 en escritorio. */
+  /* Cabecera: 40 de alto. */
+  .navContainer { padding-block: calc(9 * var(--u)); }
+  .logoBadge { width: calc(24 * var(--u)); height: calc(24 * var(--u)); }
+  .logoBadge svg { height: calc(22 * var(--u)); width: auto; }
+  .brandTitle { font-size: clamp(var(--le-fs-card), 1.458vw, var(--le-fs-2xl)); font-weight: 800; }
+  .navMenu { gap: calc(27 * var(--u)); margin-left: calc(90 * var(--u)); }
+  .navLink { font-size: clamp(var(--le-fs-sm), 0.875vw, var(--le-fs-md)); font-weight: 500; white-space: nowrap; }
+  .loginLink, .headerCta { min-height: max(calc(22 * var(--u)), 40px); font-size: clamp(var(--le-fs-sm), 0.826vw, var(--le-fs-input)); }
 
-/* Preparación por dominio (37.5): texto + maqueta de bandas (ADR-60). */
-.readinessSection { padding: 4rem 1rem; }
-.readinessGrid {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 2.5rem;
-  align-items: center;
-  max-width: 80rem;
-  margin-inline: auto;
+  /* Hero: de la línea de la cabecera a la de la sección, 315; el móvil se corta abajo, como en la maqueta. */
+  .heroSection {
+    padding: calc(35 * var(--u)) 0 0;
+    background:
+      radial-gradient(calc(260 * var(--u)) calc(200 * var(--u)) at 72% 45%, color-mix(in srgb, var(--le-neon) 38%, transparent), transparent 70%),
+      radial-gradient(calc(300 * var(--u)) calc(160 * var(--u)) at 20% 0%, color-mix(in srgb, var(--le-neon) 18%, transparent), transparent 70%);
+  }
+  .heroContainer { grid-template-columns: calc(330 * var(--u)) 1fr; gap: calc(37 * var(--u)); align-items: start; }
+  .heroContent { padding-top: calc(0 * var(--u)); padding-bottom: calc(30 * var(--u)); }
+  .streakBadge { font-size: clamp(var(--le-fs-xs), 0.632vw, var(--le-fs-label)); padding: calc(3 * var(--u)) calc(7 * var(--u)); }
+  .heroHeading { margin-top: calc(10 * var(--u)); max-width: none; font-size: clamp(var(--le-fs-h2), 2.625vw, var(--le-fs-5xl)); line-height: var(--le-lh-none); }
+  .heroDescription { margin-top: calc(14 * var(--u)); max-width: calc(320 * var(--u)); font-size: clamp(var(--le-fs-secondary), 0.972vw, var(--le-fs-card)); line-height: var(--le-lh-snug); }
+  .heroActions { margin-top: calc(16 * var(--u)); }
+  .heroCta { min-height: calc(25 * var(--u)); padding-inline: calc(18 * var(--u)); font-size: clamp(var(--le-fs-secondary), 0.924vw, var(--le-fs-card)); }
+  .heroNote { font-size: clamp(var(--le-fs-label), 0.681vw, var(--le-fs-sm)); margin-top: calc(6 * var(--u)); }
+  .heroPoints { margin-top: calc(10 * var(--u)); gap: calc(6 * var(--u)) calc(12 * var(--u)); font-size: clamp(var(--le-fs-label), 0.729vw, var(--le-fs-secondary)); flex-wrap: nowrap; }
+  .heroPoints li { line-height: var(--le-lh-tight); }
+  .heroPointIcon { width: calc(17 * var(--u)); height: calc(17 * var(--u)); border-radius: calc(5 * var(--u)); }
+  .heroStats { margin-top: calc(12 * var(--u)); padding-top: calc(10 * var(--u)); flex-wrap: nowrap; }
+  .heroStats div { padding-inline: 0 calc(30 * var(--u)); }
+  .heroStats div + div { padding-left: calc(30 * var(--u)); }
+  .heroStats dd { font-size: clamp(var(--le-fs-card), 1.458vw, var(--le-fs-2xl)); }
+  .heroStats dt { font-size: clamp(var(--le-fs-label), 0.729vw, var(--le-fs-secondary)); }
+  .heroVisual { justify-items: start; align-self: stretch; }
+  .heroVisual::before { inset: -10% -25% -20% -10%; }
+  .phone {
+    width: calc(225 * var(--u)); margin: calc(17 * var(--u)) 0 0 calc(10 * var(--u));
+    padding: calc(8 * var(--u)) calc(8 * var(--u)) calc(30 * var(--u));
+    border-radius: calc(26 * var(--u)) calc(26 * var(--u)) 0 0; border-width: calc(2.5 * var(--u)); border-bottom: 0;
+    box-shadow: 0 0 calc(18 * var(--u)) color-mix(in srgb, var(--le-brand) 55%, transparent), 0 0 calc(60 * var(--u)) calc(-6 * var(--u)) color-mix(in srgb, var(--le-neon) 80%, transparent);
+  }
+  .phone > figure { border-radius: calc(19 * var(--u)) calc(19 * var(--u)) 0 0; }
+  /* El arte lleva margen transparente dentro del WebP: la caja es mayor que el dibujo. */
+  .heroArtCloud { left: calc(250 * var(--u)); right: auto; top: calc(10 * var(--u)); width: calc(165 * var(--u)); }
+  .heroArtCubes { left: calc(200 * var(--u)); right: auto; top: calc(125 * var(--u)); width: calc(195 * var(--u)); }
+
+  /* Secciones: línea arriba y 22 de aire hasta el rótulo. */
+  .fieldsSection { padding-block: calc(22 * var(--u)) calc(15 * var(--u)); }
+  .eyebrow, .eyebrowViolet { font-size: clamp(var(--le-fs-xs), 0.632vw, var(--le-fs-label)); margin-bottom: calc(5 * var(--u)); }
+  .sectionHeading { font-size: clamp(var(--le-fs-card), 1.556vw, var(--le-fs-h2)); max-width: none; }
+  .sectionSubheading { margin-top: calc(5 * var(--u)); max-width: calc(380 * var(--u)); font-size: clamp(var(--le-fs-secondary), 0.826vw, var(--le-fs-input)); line-height: var(--le-lh-snug); }
+  .sectionHeader { margin-bottom: calc(14 * var(--u)); }
+  .fieldsGrid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: calc(11 * var(--u)) calc(12 * var(--u)); }
+  .fieldCard { min-height: calc(107 * var(--u)); padding: calc(10 * var(--u)) calc(16 * var(--u)) calc(11 * var(--u)); border-radius: calc(9 * var(--u)); }
+  .fieldIcon { width: calc(46 * var(--u)); height: calc(46 * var(--u)); margin: calc(-6 * var(--u)) 0 calc(-4 * var(--u)) calc(-8 * var(--u)); }
+  .fieldCard .cardTitle { margin-top: calc(6 * var(--u)); font-size: clamp(var(--le-fs-secondary), 0.924vw, var(--le-fs-card)); }
+  .fieldCard .cardBody { margin-top: calc(4 * var(--u)); font-size: clamp(var(--le-fs-label), 0.729vw, var(--le-fs-secondary)); line-height: var(--le-lh-snug); }
+  .fieldFoot { font-size: clamp(var(--le-fs-xs), 0.681vw, var(--le-fs-sm)); padding-top: calc(8 * var(--u)); }
+  .fieldsArtBack { left: calc(10 * var(--u)); bottom: calc(-8 * var(--u)); width: calc(120 * var(--u)); }
+  .fieldsArtFront { right: calc(0 * var(--u)); top: calc(-6 * var(--u)); width: calc(100 * var(--u)); }
+  .certsNote { margin-top: calc(10 * var(--u)); font-size: clamp(var(--le-fs-xs), 0.632vw, var(--le-fs-label)); }
+
+  /* Motor: arte a la izquierda (190 de ancho), texto desde 237 de la izquierda. */
+  .howSection { padding: calc(18 * var(--u)) 0; background: radial-gradient(calc(180 * var(--u)) calc(120 * var(--u)) at 25% 55%, color-mix(in srgb, var(--le-neon) 30%, transparent), transparent 70%); }
+  .howContainer { grid-template-columns: calc(200 * var(--u)) 1fr; gap: calc(37 * var(--u)); }
+  .howArt { width: calc(200 * var(--u)); margin-block: calc(-30 * var(--u)); }
+  .howContainer .sectionSubheading { max-width: calc(300 * var(--u)); font-size: clamp(var(--le-fs-secondary), 0.875vw, var(--le-fs-md)); }
+  .stepsGrid { margin-top: calc(18 * var(--u)); gap: calc(12 * var(--u)); }
+  .stepIconWrapper { width: calc(20 * var(--u)); height: calc(20 * var(--u)); }
+  .stepIconWrapper img { width: calc(15 * var(--u)); height: calc(15 * var(--u)); }
+  .stepTitle { font-size: clamp(var(--le-fs-label), 0.729vw, var(--le-fs-secondary)); font-weight: 500; }
+
+  /* Planes: tarjetas de 225 × 170, 16 de hueco; Pro con el halo fuerte. */
+  .pricingSection { padding: calc(20 * var(--u)) 0 calc(16 * var(--u)); }
+  .sectionHeaderRow { margin-bottom: calc(12 * var(--u)); }
+  .sectionAside { font-size: clamp(var(--le-fs-label), 0.681vw, var(--le-fs-sm)); }
+  .plansGrid { gap: calc(16 * var(--u)); }
+  .planCard, .planCardFeatured { padding: calc(17 * var(--u)) calc(20 * var(--u)) calc(20 * var(--u)); border-radius: calc(10 * var(--u)); }
+  .planArt { top: calc(14 * var(--u)); right: calc(16 * var(--u)); }
+  .planArt img { width: calc(52 * var(--u)); height: calc(52 * var(--u)); }
+  .planArt { top: calc(8 * var(--u)); right: calc(10 * var(--u)); }
+  .planName { font-size: clamp(var(--le-fs-base), 0.972vw, var(--le-fs-card)); }
+  .priceRow { margin-top: calc(6 * var(--u)); }
+  .priceAmount { font-size: clamp(var(--le-fs-lg), 1.653vw, var(--le-fs-h2)); font-weight: 600; }
+  .priceNote { font-size: clamp(var(--le-fs-label), 0.729vw, var(--le-fs-secondary)); }
+  .perksList { margin-top: calc(9 * var(--u)); gap: calc(4 * var(--u)); font-size: clamp(var(--le-fs-sm), 0.778vw, var(--le-fs-base)); }
+  .perksList { margin-bottom: calc(14 * var(--u)); }
+  .planCta { min-height: calc(24 * var(--u)); font-size: clamp(var(--le-fs-sm), 0.826vw, var(--le-fs-input)); }
+
+  /* Lo que puedes comprobar: texto a la izquierda (250), tres tarjetas de 145 a la vista. */
+  .proofSection { padding: calc(14 * var(--u)) 0 calc(18 * var(--u)); }
+  .proofContainer { grid-template-columns: calc(230 * var(--u)) 1fr; gap: calc(22 * var(--u)); }
+  .proofIntro .sectionHeading { font-size: clamp(var(--le-fs-base), 1.264vw, var(--le-fs-xl)); }
+  .proofIntro .sectionSubheading { font-size: clamp(var(--le-fs-sm), 0.729vw, var(--le-fs-secondary)); }
+  .proofGrid { grid-auto-columns: calc((100% - 2 * 12 * var(--u)) / 3); gap: calc(12 * var(--u)); }
+  .proofCard { padding: calc(12 * var(--u)); border-radius: calc(8 * var(--u)); }
+  .proofCard .cardTitle { font-size: clamp(var(--le-fs-sm), 0.826vw, var(--le-fs-input)); }
+  .proofCard .cardBody { font-size: clamp(var(--le-fs-label), 0.729vw, var(--le-fs-secondary)); }
+
+  /* FAQ: dos columnas de 246 y la tarjeta de cierre de 200. */
+  .faqSection { padding-block: calc(16 * var(--u)) calc(20 * var(--u)); }
+  .faqContainer { grid-template-columns: 1fr calc(200 * var(--u)); gap: calc(24 * var(--u)); align-items: start; }
+  .finalCtaBox { margin-top: calc(28 * var(--u)); }
+  .faqColumns { margin-top: calc(12 * var(--u)); gap: calc(14 * var(--u)); }
+  .faqList { gap: calc(4 * var(--u)); }
+  .faqItem { border-radius: calc(5 * var(--u)); padding-inline: calc(10 * var(--u)); }
+  .faqQuestion { min-height: max(calc(22 * var(--u)), 40px); padding-block: 0; font-size: clamp(var(--le-fs-label), 0.729vw, var(--le-fs-secondary)); font-weight: 500; }
+  .finalCtaBox { padding: calc(14 * var(--u)) calc(18 * var(--u)); border-radius: calc(9 * var(--u)); gap: calc(6 * var(--u)); }
+  .finalCtaBox img { width: calc(36 * var(--u)); height: calc(36 * var(--u)); }
+  .finalCtaHeading { font-size: clamp(var(--le-fs-label), 1.021vw, var(--le-fs-lg)); }
+  .finalCtaSubheading { font-size: clamp(var(--le-fs-label), 0.681vw, var(--le-fs-sm)); }
+
+  /* Pie. */
+  .footer { padding: calc(20 * var(--u)) 0 calc(14 * var(--u)); }
+  .footerBrand { font-size: clamp(var(--le-fs-md), 1.264vw, var(--le-fs-xl)); }
+  .footerTagline { font-size: clamp(var(--le-fs-label), 0.681vw, var(--le-fs-sm)); }
+  .footerNav .navLink { font-size: clamp(var(--le-fs-label), 0.681vw, var(--le-fs-sm)); }
+  .legalLink { font-size: clamp(var(--le-fs-xs), 0.583vw, var(--le-fs-xs)); }
 }
-@media (min-width: 900px) { .readinessGrid { grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); } }
-
-/* Enlaces del pie: 44 px de alto para el dedo (34.3); antes, 21 px. */
-.footerCol .navLink { display: inline-flex; align-items: center; min-height: 44px; }

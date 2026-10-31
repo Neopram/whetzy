@@ -401,7 +401,9 @@ class Settings(BaseSettings):
     # --- A/B experiments -----------------------------------------------------
     # Fraction of users assigned to the DKT skill-selection cohort (0.0–1.0).
     # Assignment is deterministic: hash(user_id) % 1000 < DKT_AB_RATIO * 1000.
-    DKT_AB_RATIO: float = 0.5
+    # 51.6: 0. La selección ya no consulta la cohorte (no hay DKT en producción);
+    # el reparto queda para el próximo A/B con dos brazos reales.
+    DKT_AB_RATIO: float = 0.0
 
     # --- Gamification tuning -------------------------------------------------
     MASTERY_THRESHOLD: float = 0.95
@@ -412,6 +414,14 @@ class Settings(BaseSettings):
     # prueba de nivel no suben `p_known` por encima de este tope por sí solos.
     MIN_EVIDENCE_ANSWERS: int = 7
     NON_PRACTICE_MASTERY_CAP: float = 0.94
+
+    # --- Calibración del motor (51.5) ----------------------------------------
+    # Mínimos para que una evaluación fuera de línea (`app/ml/offline_eval.py`)
+    # cuente: los 30 alumnos de la cohorte de H.10 y bastantes respuestas para
+    # que cada uno de los 10 tramos del ECE tenga cientos. Valores de partida;
+    # la puerta que enseñe porcentajes del modelo (52.6b) los fija el dueño.
+    CALIBRATION_MIN_RESPONSES: int = 3000
+    CALIBRATION_MIN_USERS: int = 30
 
 
 @lru_cache

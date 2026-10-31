@@ -14,24 +14,34 @@
   color: var(--le-text);
 }
 
+/* 53.18 (lenguaje neón): cabecera con el título a 40 px y la pieza 3D a la derecha. */
 .header {
-  text-align: center;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--le-space-md);
   margin-bottom: var(--le-space-md);
 }
 
+.headText { display: grid; gap: var(--le-space-xs); min-width: 0; }
+
 .header h1 {
-  font-size: var(--le-fs-2xl);
-  font-weight: 900;
+  font-size: var(--le-fs-3xl);
+  font-weight: var(--le-fw-black);
+  line-height: var(--le-lh-tight);
   letter-spacing: var(--le-ls-heading);
+  text-wrap: balance;
   color: var(--le-text);
-  margin: 0 0 8px;
+  margin: 0;
 }
 
 .subtitle {
-  font-size: var(--le-fs-base);
-  color: var(--le-text-secondary);
+  font-size: var(--le-fs-md);
+  color: var(--le-text);
   margin: 0;
 }
+
+.piece { flex: none; width: 110px; height: 110px; }
 
 .backLink {
   display: block;
@@ -44,22 +54,22 @@
 
 .tabs {
   display: flex;
-  gap: 8px;
+  gap: var(--le-space-xs);
   overflow-x: auto;
   /* Sin min-width: 0 el carrusel empujaba la página a 606 px en un móvil de 390. */
   min-width: 0;
   max-width: 100%;
-  padding: 8px 0;
-  border-bottom: 1px solid var(--le-border);
+  padding: var(--le-space-2xs) 0;
 }
 
 .tab {
-  padding: 10px 18px;
-  border: none;
-  background: transparent;
+  min-height: 44px;
+  padding: var(--le-space-xs) var(--le-space-md);
+  border: 1px solid var(--le-neon-line);
+  background: var(--le-card-bg);
   color: var(--le-text-secondary);
   font-size: var(--le-fs-sm);
-  font-weight: 700;
+  font-weight: var(--le-fw-bold);
   cursor: pointer;
   white-space: nowrap;
   border-radius: var(--le-radius-full);
@@ -73,32 +83,32 @@
 
 .tab.active {
   color: var(--le-text-inverse);
-  background: var(--le-brand);
+  border-color: transparent;
+  background: var(--le-cta-bg);
 }
 
 
 .panel {
-  background: var(--le-surface);
-  border: 1px solid var(--le-border);
-  border-radius: 28px;
-  padding: var(--le-space-2xl);
-  box-shadow: var(--le-shadow-lg);
-  backdrop-filter: blur(16px);
+  background: var(--le-card-bg);
+  border: 1px solid var(--le-neon-line);
+  border-radius: var(--le-radius-card);
+  padding: var(--le-space-xl);
+  box-shadow: var(--le-shadow-inset), var(--le-neon-glow);
 }
 
 .panel h2 {
   font-size: var(--le-fs-lg);
-  font-weight: 800;
+  font-weight: var(--le-fw-bold);
   color: var(--le-text);
-  margin: 0 0 16px;
+  margin: 0 0 var(--le-space-md);
   letter-spacing: var(--le-ls-heading);
 }
 
 .panel h3 {
   font-size: var(--le-fs-base);
-  font-weight: 700;
-  color: var(--le-brand);
-  margin: 20px 0 12px;
+  font-weight: var(--le-fw-bold);
+  color: var(--le-brand-text);
+  margin: var(--le-space-lg) 0 var(--le-space-sm);
 }
 
 /* 47.9: los filtros (segmento y periodo) y los subtítulos de cada bloque. */
@@ -115,7 +125,7 @@
   gap: var(--le-space-md);
 }
 
-.segGroup { display: grid; gap: 4px; }
+.segGroup { display: grid; gap: var(--le-space-2xs); }
 
 .segLabel {
   font-size: var(--le-fs-xs);
@@ -127,8 +137,9 @@
 
 .segRow {
   display: flex;
-  border: 1px solid var(--le-border);
-  border-radius: var(--le-radius-md);
+  border: 1px solid var(--le-neon-line);
+  border-radius: var(--le-radius-full);
+  background: var(--le-card-bg);
   overflow: hidden;
 }
 
@@ -145,8 +156,8 @@
 }
 
 .seg[aria-pressed="true"] {
-  background: var(--le-brand-light);
-  color: var(--le-brand-on-tint);
+  background: var(--le-cta-bg);
+  color: var(--le-text-inverse);
 }
 
 .subTitle {
@@ -163,7 +174,8 @@
 
 @media (max-width: 768px) {
   .admin { padding: 16px; gap: 16px; }
-  .header h1 { font-size: var(--le-fs-xl); }
+  .header h1 { font-size: var(--le-fs-2xl); }
+  .piece { width: 80px; height: 80px; }
   .grid { grid-template-columns: repeat(2, 1fr); }
   .tabs { gap: 4px; }
   .tab { padding: 8px 12px; font-size: var(--le-fs-sm); }
@@ -193,8 +205,9 @@
 
 .reportItem {
   padding: var(--le-space-sm);
-  border: 1px solid var(--le-border);
-  border-radius: var(--le-radius-sm);
+  border: 1px solid var(--le-neon-line);
+  border-radius: var(--le-radius-md);
+  background: var(--le-card-bg);
   font-size: var(--le-fs-sm);
   overflow-wrap: anywhere;
 }

@@ -22,12 +22,14 @@
   flex: none;
   min-width: 44px;
   min-height: 44px;
-  border-radius: var(--le-radius-sm);
-  color: var(--le-text-muted);
-  font-size: var(--le-fs-lg);
+  /* 53.18 (lámina 03): «‹» en cian, sin círculo, como «‹ Certificación». */
+  display: grid;
+  place-items: center;
+  margin-left: calc(-1 * var(--le-space-xs));
+  color: var(--le-brand-text);
 }
 
-.btnClose:hover { color: var(--le-text); background: var(--le-surface); }
+.btnClose:hover { color: var(--le-text); }
 
 .eyebrow {
   color: var(--le-brand-text);
@@ -49,13 +51,30 @@
 }
 
 .hero {
+  /* 52.3.4: el veredicto, la pieza de foco. 53.18: con su línea fuerte, el halo
+     cian y la pieza 3D arriba. */
   display: grid;
   justify-items: center;
   gap: var(--le-space-sm);
   padding: var(--le-space-xl) var(--le-space-lg);
-  border: 1px solid var(--le-border);
-  border-radius: var(--le-radius-lg);
-  background: var(--le-surface);
+  border: 1px solid var(--le-neon-line-strong);
+  border-radius: var(--le-radius-card);
+  background: var(--le-gradient-focus);
+  box-shadow: var(--le-shadow-inset), var(--le-glow-brand), var(--le-cta-glow);
+  text-align: center;
+}
+
+.heroArt { width: 120px; height: 120px; object-fit: contain; }
+
+/* El mapa del examen, en su superficie s1. */
+.mapCard {
+  display: grid;
+  gap: var(--le-space-sm);
+  padding: var(--le-space-md) var(--le-space-lg);
+  border: 1px solid var(--le-neon-line);
+  border-radius: var(--le-radius-card);
+  background: var(--le-card-bg);
+  box-shadow: var(--le-shadow-inset), var(--le-neon-glow);
 }
 
 .gaugeMeta {
@@ -71,8 +90,10 @@
 
 .bandName {
   margin: 0;
-  font-size: var(--le-fs-xl);
-  font-weight: var(--le-fw-bold);
+  color: var(--le-brand-text);
+  font-size: var(--le-fs-3xl);
+  font-weight: var(--le-fw-black);
+  line-height: var(--le-lh-tight);
 }
 
 .bandStrong { color: var(--le-success-text); }
@@ -105,12 +126,14 @@
 }
 
 .domain {
+  /* 53.8 (lámina 3 «Por dominio»): cada dominio, una tarjeta neón. */
   display: grid;
   gap: var(--le-space-xs);
   padding: var(--le-space-md);
-  border: 1px solid var(--le-border);
-  border-radius: var(--le-radius-md);
-  background: var(--le-surface);
+  border: 1px solid var(--le-neon-line);
+  border-radius: var(--le-radius-card);
+  background: var(--le-card-bg);
+  box-shadow: var(--le-shadow-inset), var(--le-neon-glow);
 }
 
 .domainTop {
@@ -128,17 +151,20 @@
 
 .badge {
   flex: none;
-  padding: 2px var(--le-space-xs);
-  border: 1px solid var(--le-border);
-  border-radius: var(--le-radius-sm);
+  padding: 2px var(--le-space-sm);
+  /* 53.18: la banda, en píldora con la línea neón. */
+  border: 1px solid var(--le-neon-line);
+  border-radius: var(--le-radius-full);
+  background: var(--le-s3);
   color: var(--le-text-muted);
   font-size: var(--le-fs-xs);
   font-weight: var(--le-fw-semibold);
 }
 
 .badgeReady {
-  border-color: var(--le-green);
   color: var(--le-success-text);
+  /* 53.8 (axe): en claro, este verde sobre s3 daba 4,38:1; sobre s2, 4,82. */
+  background: var(--le-s2);
 }
 
 .domainMeta {
@@ -180,37 +206,10 @@
   align-items: center;
   gap: var(--le-space-md);
   padding: var(--le-space-md) var(--le-space-lg);
-  border: 1px solid var(--le-border);
-  border-radius: var(--le-radius-lg);
-  background: var(--le-surface);
-}
-
-.ring {
-  --p: 0;
-  position: relative;
-  display: grid;
-  place-items: center;
-  flex: none;
-  width: 72px;
-  height: 72px;
-  border-radius: var(--le-radius-full);
-  background: conic-gradient(var(--le-brand) calc(var(--p) * 1%), var(--le-bg-elevated) 0);
-}
-
-.ring::before {
-  content: "";
-  position: absolute;
-  inset: 7px;
-  border-radius: var(--le-radius-full);
-  background: var(--le-surface);
-}
-
-.ringValue {
-  position: relative;
-  font-family: var(--le-font-mono);
-  font-size: var(--le-fs-xl);
-  font-weight: var(--le-fw-bold);
-  font-variant-numeric: tabular-nums;
+  border: 1px solid var(--le-neon-line-strong);
+  border-radius: var(--le-radius-card);
+  background: var(--le-card-bg);
+  box-shadow: var(--le-shadow-inset), var(--le-neon-glow-strong);
 }
 
 .unlockTitle {

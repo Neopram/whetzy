@@ -5,16 +5,17 @@
   margin: 0;
   width: min(100%, 28rem);
   border-radius: 1.25rem;
-  border: 1px solid var(--le-border);
-  background: var(--le-surface);
-  box-shadow: var(--le-shadow-lg);
+  /* 53.3 (ADR-86): el móvil iluminado de la maqueta neón — línea cian y halo fuerte. */
+  border: 1px solid var(--le-neon-line-strong);
+  background: var(--le-card-bg);
+  box-shadow: var(--le-shadow-lg), var(--le-neon-glow-strong);
   overflow: hidden;
   text-align: left;
 }
 .windowHeader {
   display: flex; align-items: center; justify-content: space-between; gap: 0.75rem;
   padding: 0.875rem 1.25rem;
-  border-bottom: 1px solid var(--le-border);
+  border-bottom: 1px solid var(--le-neon-line);
 }
 .windowBrand { display: inline-flex; align-items: center; gap: 0.5rem; font-weight: 800; font-size: var(--le-fs-base); }
 .windowMeta { font-family: var(--le-font-mono); font-size: var(--le-fs-sm); color: var(--le-text-muted); }
@@ -41,7 +42,7 @@
 .mockOption, .mockOptionCorrect {
   display: flex; align-items: center; gap: 0.75rem;
   border-radius: 0.625rem; padding: 0.625rem 0.875rem;
-  border: 1px solid var(--le-border); background: var(--le-bg);
+  border: 1px solid var(--le-neon-line); background: var(--le-bg);
   font-size: var(--le-fs-sm);
 }
 .mockOptionCorrect { border-color: var(--le-success-text); }
@@ -83,7 +84,7 @@
 .demoOption {
   display: flex; align-items: center; gap: 0.75rem; width: 100%; min-height: 44px;
   border-radius: 0.625rem; padding: 0.5rem 0.875rem;
-  border: 1px solid var(--le-border); background: var(--le-bg);
+  border: 1px solid var(--le-neon-line); background: var(--le-bg);
   font: inherit; font-size: var(--le-fs-sm); color: var(--le-text); text-align: left;
   cursor: pointer;
 }
@@ -103,3 +104,48 @@
 .demoSource { display: inline-flex; align-items: center; min-height: 44px; font-size: var(--le-fs-sm); color: var(--le-brand-text); text-decoration: underline; overflow-wrap: anywhere; }
 .demoEvidence { display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap; }
 .demoEvidenceText { margin: 0; font-size: var(--le-fs-sm); color: var(--le-text); }
+
+/* 53.15 (maqueta v2): el móvil del hero. Arriba dónde estás y la duración real del examen;
+   opciones con radio; «Marcar para revisar»; Anterior y Comprobar. */
+.phoneTop {
+  display: flex; align-items: center; justify-content: space-between; gap: 0.75rem;
+  padding: 1rem 1.25rem 0;
+  font-size: var(--le-fs-sm); font-weight: 600; color: var(--le-brand-text);
+}
+.phoneWhere { display: inline-flex; align-items: center; gap: 0.375rem; min-width: 0; }
+.phoneTime { display: inline-flex; align-items: center; gap: 0.375rem; flex-shrink: 0; font-size: var(--le-fs-md); font-weight: 700; }
+.chev { width: 1rem; height: 1rem; flex-shrink: 0; }
+.radio {
+  width: 1.125rem; height: 1.125rem; flex-shrink: 0; border-radius: 50%;
+  border: 2px solid var(--le-text-secondary);
+}
+.demoOption[data-state="selected"] {
+  border-color: var(--le-brand);
+  background: color-mix(in srgb, var(--le-brand) 10%, transparent);
+  box-shadow: var(--le-neon-glow-strong);
+}
+.demoOption[data-state="selected"] .radio { border-color: var(--le-brand); background: radial-gradient(circle, var(--le-brand) 0 40%, transparent 45%); }
+.demoOption[data-state="correct"] .radio { border-color: var(--le-success-text); background: radial-gradient(circle, var(--le-success-text) 0 40%, transparent 45%); }
+.demoOption[data-state="wrong"] .radio { border-color: var(--le-danger-text); }
+.flag {
+  display: flex; align-items: center; gap: 0.5rem; min-height: 44px; margin-top: 0.25rem;
+  font-size: var(--le-fs-sm); color: var(--le-text-secondary); cursor: pointer;
+}
+.flag input { width: 1rem; height: 1rem; min-height: 0; accent-color: var(--le-brand); }
+.phoneNav { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; margin-top: 0.25rem; }
+.navBtn { width: 100%; gap: 0.5rem; }
+.phone .demoOption, .demoOption { min-height: 48px; }
+
+/* 53.15: en escritorio, el interior del móvil a la escala de la maqueta (`--u` lo define la landing). */
+@media (min-width: 1024px) {
+  .phoneTop { padding: calc(14 * var(--u)) calc(12 * var(--u)) 0; font-size: clamp(var(--le-fs-xs), 0.729vw, var(--le-fs-secondary)); }
+  .phoneTime { font-size: clamp(var(--le-fs-base), 1.069vw, var(--le-fs-lg)); }
+  .windowBody { padding: calc(8 * var(--u)) calc(12 * var(--u)) calc(10 * var(--u)); }
+  .mockQuestion { margin-bottom: calc(8 * var(--u)); font-size: clamp(var(--le-fs-secondary), 0.924vw, var(--le-fs-card)); line-height: var(--le-lh-snug); }
+  .mockOptions { gap: calc(4 * var(--u)); }
+  .demoOption, .phone .demoOption { min-height: max(calc(26 * var(--u)), 36px); padding-block: 0; padding-inline: calc(9 * var(--u)); border-radius: calc(5 * var(--u)); font-size: clamp(var(--le-fs-label), 0.826vw, var(--le-fs-input)); }
+  .radio { width: calc(10 * var(--u)); height: calc(10 * var(--u)); }
+  .flag { min-height: max(calc(22 * var(--u)), 32px); font-size: clamp(var(--le-fs-xs), 0.681vw, var(--le-fs-sm)); }
+  .navBtn { min-height: max(calc(25 * var(--u)), 36px); font-size: clamp(var(--le-fs-label), 0.826vw, var(--le-fs-input)); }
+  .demoHint { font-size: clamp(var(--le-fs-xs), 0.681vw, var(--le-fs-sm)); }
+}

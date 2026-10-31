@@ -7,6 +7,7 @@ import { loadPaddle, parseCheckoutRequest, type PaddleEvent, type PaddlePlan } f
 import { CATALOG_TRACKS } from '../lib/catalog';
 import { TUTOR_DAILY_LIMIT_PRO } from '../lib/plans';
 import { RetiredCertNotice } from '../components/common/RetiredCertNotice';
+import { DecorPiece } from '../components/common/NeonArt';
 import { DrawnCheck } from '../components/common/DrawnCheck';
 import styles from './CheckoutScreen.module.css';
 import { Loading } from '../components/common/Loading';
@@ -242,10 +243,14 @@ export function CheckoutScreen() {
               ))}
             </div>
           )}
-          <p className={styles.price}>
-            <strong>{offer.price}</strong> {offer.note}
-          </p>
-          <p className={styles.body}>{offer.blurb}</p>
+          {/* 53.18 (lenguaje neón): precio grande a la izquierda y la pieza 3D a la derecha. */}
+          <div className={styles.summaryHead}>
+            <p className={styles.price}>
+              <strong>{offer.price}</strong> {offer.note}
+            </p>
+            <DecorPiece name="escudo_medalla" size={112} className={styles.summaryArt} />
+          </div>
+          <p className={styles.blurb}>{offer.blurb}</p>
           <ul className={styles.perks}>
             {offer.perks.map((perk) => (
               <li key={perk}>{perk}</li>

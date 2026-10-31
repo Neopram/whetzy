@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { motion } from 'framer-motion';
 import { useAppStore } from '../stores/useAppStore';
-import { Card } from '../components/common/Card';
+import { Surface } from '../components/common/Surface';
 import { MissionList } from '../components/home/MissionList';
 import { GroupSummary, type GroupRow } from '../components/home/GroupSummary';
 import { BandBar } from '../components/common/BandBar';
@@ -12,10 +12,9 @@ import { listVariants, listItemVariants } from '../lib/motion';
 import { bandForDomain, bandForSkill, overallBand, MIN_EVIDENCE_ANSWERS, type EvidenceBand } from '../lib/evidenceBand';
 import { bandMoments, missionMoments } from '../lib/homeMoments';
 import { todayAction } from '../lib/todayAction';
-import { biggestLever } from '../lib/readinessLever';
-import { nextLessonSkillId } from '../lib/nextStep';
 import { EvidenceMarks } from '../components/common/EvidenceMarks';
-import { GameIcon } from '../components/common/AppIcon';
+import { GameIcon, StateIcon } from '../components/common/AppIcon';
+import { DecorPiece } from '../components/common/NeonArt';
 import { CountUp } from '../components/quiz/CountUp';
 import { emit as emitFx } from '../lib/feedbackFx';
 import styles from './HomeScreen.module.css';
@@ -118,17 +117,7 @@ export function HomeScreen() {
   );
   const dueList = (due.data ?? []).filter((s) => s.days_until_due <= 0);
   const skillById = new Map((skills.data ?? []).map((s) => [s.skill_id, s]));
-  // «Después» (ADR-80): lo que sigue a la acción de hoy, en el mismo orden que
-  // la decide `todayAction`. Solo se nombra: Hoy sigue con un solo botón (ADR-75).
-  const leverNext = readiness.data && readiness.data.domains.some((d) => (d.answers ?? 0) > 0)
-    ? biggestLever(readiness.data.domains) : undefined;
-  const lessonNextId = cur.data ? nextLessonSkillId(cur.data) : null;
-  const lessonNext = lessonNextId ? cur.data?.modules.flatMap((m) => m.skills).find((s) => s.skill_id === lessonNextId) : undefined;
-  const after: string[] = [
-    ...(action.kind !== 'lever' && leverNext ? [t('home.afterLever', { name: name(leverNext) })] : []),
-    ...(action.kind !== 'lesson' && lessonNext ? [t('home.nextLesson', { name: name(lessonNext) })] : []),
-    ...(action.kind !== 'study' ? [t('home.nextStudy')] : []),
-  ];
+  // 53.18 (decisión del dueño, lámina 00): sin la línea «Después» de ADR-80.
   // La llama (ADR-80): encendida si la actividad de hoy ya cuenta para la racha
   // (`last_active` del panel, en fecha UTC, como el día del servidor).
   const todayUtc = new Date().toISOString().slice(0, 10);
@@ -170,17 +159,13 @@ export function HomeScreen() {
     }
   })();
 
-  // Elo medio real de las skills con al menos un intento (24.4). undefined
-  // mientras no haya ninguna: mostrar 1500 (el arranque) sería inventarlo.
+  // Skills con al menos un intento: de ahí salen la banda y la evidencia de «Tu estado».
   const practicedSkills = skills.data?.filter((s) => s.attempts > 0) ?? [];
   const skillBands = practicedSkills.map(bandForSkill);
   const band = overallBand(skillBands);
   const bandCount = (b: EvidenceBand) => skillBands.filter((x) => x === b).length;
   const answers = practicedSkills.reduce((sum, s) => sum + s.attempts, 0);
   const correct = practicedSkills.reduce((sum, s) => sum + s.correct_count, 0);
-  const avgElo = practicedSkills.length > 0
-    ? Math.round(practicedSkills.reduce((sum, s) => sum + s.elo_rating, 0) / practicedSkills.length)
-    : undefined;
   // 46.3b: lo que cambió desde la última visita se celebra una vez (foto en
   // localStorage, lib/homeMoments.ts). Sin foto previa no se celebra nada.
   const reduceMotion = useStillMotion();
@@ -269,7 +254,10 @@ export function HomeScreen() {
   return (
     <motion.div className={styles.screen} variants={listVariants} initial="initial" animate="animate">
       <motion.header className={styles.head} variants={listItemVariants}>
-        <p className={styles.eyebrow}>{t(greetingKey())}, {user.displayName.split(' ')[0]}</p>
+        {/* 53.4 (ADR-86 #6): la pieza 3D de la lámina maestra junto al título. Decorativa. */}
+        <DecorPiece name="bloque_cubos" size={120} className={styles.decor} />
+        {/* 53.18 (lámina 00, ADR-88): el saludo en blanco y en frase, no en rótulo. */}
+        <p className={styles.greeting}>{t(greetingKey())}, {user.displayName.split(' ')[0]}</p>
         <h1 className={styles.title}>{t('home.heroTitle')}</h1>
         <p className={styles.activeTrack} data-testid="home-active-track">
           {activeTrackId
@@ -290,6 +278,7 @@ export function HomeScreen() {
         aria-label={t('home.today')}
         data-testid={decided ? 'home-today' : undefined}
         data-kind={decided ? action.kind : undefined}
+        data-focus="brand"
       >
         {!decided && (
           <div className={styles.todayLoading} data-testid="home-today-loading">
@@ -297,12 +286,11 @@ export function HomeScreen() {
           </div>
         )}
         <div className={decided ? styles.todayBody : styles.todayPending} aria-hidden={!decided || undefined}>
-          <p className={styles.nextLabel}>{t('home.today')}</p>
+          <p className={styles.nextLabel}><StateIcon name="calendario" size={20} />{t('home.today')}</p>
           <p className={styles.nextName} data-testid="home-next">{today.title}</p>
           <p className={styles.nextHint}>{blockedByCurriculum ? t('home.curriculumError') : today.why}</p>
           {action.kind === 'review' && (
             <div className={styles.reviewStack} data-testid="home-review-stack">
-              <p className={styles.reward}><GameIcon name="rayo" size={16} /> {t('home.reviewReward')}</p>
               {dueList.length > 0 && (
                 <ul className={styles.stackList} aria-label={t('home.reviewStack')}>
                   {dueList.map((s) => {
@@ -331,30 +319,19 @@ export function HomeScreen() {
               {t('home.retry')}
             </Button>
           ) : (
-            <Button className={styles.study} variant="success" disabled={!decided} onClick={today.run}>
+            <Button className={styles.study} disabled={!decided} onClick={today.run}>
               {today.label}
             </Button>
-          )}
-          {after.length > 0 && (
-            <p className={styles.after} data-testid="home-after">
-              <span className={styles.afterLabel}>{t('home.after')}:</span> {after.join(' · ')}
-            </p>
           )}
         </div>
       </motion.section>
 
       {/* Tu estado: una línea; el detalle (recuentos, barra y filas por dominio o módulo) se despliega. */}
       <motion.section className={styles.state} variants={listItemVariants} aria-label={t('home.bandTitle')} data-testid="home-state">
+        {/* 53.18 (lámina 00, decisión del dueño): compacta y sin Elo. Rótulo y estado en
+            píldora en una fila; la evidencia, con su icono, debajo; la flecha despliega el detalle. */}
         <div className={styles.stateLine}>
-          <p className={styles.bandLabel}>
-            {t('home.bandTitle')}
-            {/* ADR-60: el Elo es un número crudo del modelo; solo para depurar. */}
-            {import.meta.env.DEV && avgElo !== undefined && (
-              <span className={styles.badge} title={t('home.eloHint')}>
-                {t('home.eloLabel')}: {avgElo}
-              </span>
-            )}
-          </p>
+          <p className={styles.bandLabel}>{t('home.bandTitle')}</p>
           {/* Revisión de UI del 2026-10-23: sin skills cargadas, `overallBand([])`
               es «Evidencia insuficiente»; mientras cargaban o si fallaban, un
               fallo de red se leía como un diagnóstico del alumno. */}
@@ -374,7 +351,7 @@ export function HomeScreen() {
                 {t(`bands.${band}`)}
               </p>
               <p className={styles.gaugeMeta}>
-                <span className={styles.readyDot} aria-hidden="true" />
+                <StateIcon name="calendario" size={22} />
                 {t('bands.evidence', { answers, correct })}
               </p>
             </div>
@@ -385,9 +362,11 @@ export function HomeScreen() {
             className={styles.stateToggle}
             aria-expanded={stateOpen}
             aria-controls="home-state-detail"
+            aria-label={stateOpen ? t('home.stateLess') : t('home.stateMore')}
+            data-open={stateOpen || undefined}
             onClick={() => setStateOpen((o) => !o)}
           >
-            {stateOpen ? t('home.stateLess') : t('home.stateMore')}
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6" /></svg>
           </Button>
         </div>
         {stateOpen && (
@@ -457,9 +436,9 @@ export function HomeScreen() {
 
       {missionList && missionsOpen && (
         <motion.div variants={listItemVariants} id="home-missions">
-          <Card className={styles.panel}>
+          <Surface className={styles.panel}>
             <MissionList missions={missionList} lang={lang} justDone={missionsJustDone} header={false} />
-          </Card>
+          </Surface>
         </motion.div>
       )}
     </motion.div>

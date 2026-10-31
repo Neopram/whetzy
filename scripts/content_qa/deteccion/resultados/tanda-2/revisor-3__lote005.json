@@ -1,0 +1,22 @@
+{
+  "reviewer": "revisor-3",
+  "lote": 5,
+  "bids": ["d0730", "d0112", "d0621", "d0097", "d0195", "d0116", "d0667", "d0126", "d0668", "d0139", "d0704", "d0645", "d0569", "d0124", "d0699"],
+  "verdicts": [
+    {"bid": "d0730", "defecto": true, "severidad": "major", "motivo": "Gemela: q110204mc002 pregunta lo mismo (qué es Amazon Kendra, servicio de búsqueda empresarial con ML para lenguaje natural) con la misma respuesta correcta."},
+    {"bid": "d0112", "defecto": true, "severidad": "major", "motivo": "Plantilla: el enunciado y las cuatro opciones son un patrón genérico reutilizado en decenas de preguntas (Core Data Concepts, Cloud Models, etc.). La correcta es la única afirmación positiva y genérica, y los distractores son absolutos y obviamente falsos."},
+    {"bid": "d0621", "defecto": false, "severidad": "ninguna", "motivo": "La respuesta es correcta (movimiento, transformación y control), los distractores son claramente incorrectos y los textos ES/EN son coherentes."},
+    {"bid": "d0097", "defecto": true, "severidad": "major", "motivo": "Plantilla: mismas cuatro opciones que q450103_009, q460402_036, q440203_009 y otras, con enunciado de 'How does X integrate with other components' para cualquier servicio. La correcta es la única afirmación no absoluta y delatada por forma."},
+    {"bid": "d0195", "defecto": true, "severidad": "major", "motivo": "Plantilla: la opción correcta ('Provides tools for the storage, processing, and analysis... automated and scalable way') es el relleno genérico que se repite en varias preguntas de otros servicios. Además la distractora 'focuses exclusively on data visualization' es defendible, porque la visualización es la función principal de Power BI, así que la correcta es ambigua."},
+    {"bid": "d0116", "defecto": true, "severidad": "major", "motivo": "Plantilla: mismo conjunto de cuatro opciones genéricas que d0097 y otras preguntas 'How does X integrate...'. La correcta es delatada por ser la única afirmación no absoluta."},
+    {"bid": "d0667", "defecto": false, "severidad": "ninguna", "motivo": "Correcta (AgentCore) respaldada por la explicación; los distractores son falsos (Classic cerrado a nuevos clientes, Knowledge Bases no reemplaza agentes) y no hay gemela exacta."},
+    {"bid": "d0126", "defecto": true, "severidad": "major", "motivo": "Idioma: options_en contiene texto en español ('Orquestar contenedores', 'Monitoreo', 'Crear VMs') y la primera opción es 'BD according to the specification', coletilla de plantilla. Opciones de una sola palabra o frase corta sin contenido propio."},
+    {"bid": "d0668", "defecto": false, "severidad": "ninguna", "motivo": "Correcta (base administrada con integración nativa en AgentCore Gateway) respaldada por la explicación; los distractores son claramente incorrectos para un agente MCP sin código de enlace."},
+    {"bid": "d0139", "defecto": true, "severidad": "major", "motivo": "Plantilla: 'What aspect of X is fundamental for ensuring security and compliance?' con las mismas cuatro opciones que más de siete preguntas del banco. La explicación no aporta contenido ('la respuesta correcta es la opción que describe con precisión...'). La correcta se distingue por ser la única opción no absurda."},
+    {"bid": "d0704", "defecto": true, "severidad": "major", "motivo": "Gemela: q060305002 pregunta lo mismo (diferencia entre precision y recall) con la misma definición correcta (TP/(TP+FP) frente a TP/(TP+FN))."},
+    {"bid": "d0645", "defecto": false, "severidad": "ninguna", "motivo": "Correcta (el modelo apenas distingue entre clases) respaldada por la explicación; los distractores son incorrectos y no hay gemela del mismo hecho."},
+    {"bid": "d0569", "defecto": false, "severidad": "ninguna", "motivo": "Correcta (Quick model de Data Wrangler) es exacta; los distractores (dispersión, histograma, exportación) son herramientas reales con funciones distintas."},
+    {"bid": "d0124", "defecto": true, "severidad": "major", "motivo": "Idioma: options_en contiene 'Gestionar redes', 'Crear BD' y 'Gestionar recursos' en español, y 'Monitorear VMs according to the specification' mezcla ambas lenguas. Además es gemela de q4401017 ('Purpose of Resource Manager?') y la correcta es una tautología con el nombre del servicio."},
+    {"bid": "d0699", "defecto": false, "severidad": "ninguna", "motivo": "Correcta (EBS persiste tras detener la instancia) respaldada por la explicación; los distractores son invertidos o falsos y los textos son coherentes."}
+  ]
+}

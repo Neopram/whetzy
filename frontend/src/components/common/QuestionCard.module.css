@@ -1,0 +1,207 @@
+.card {
+  display: grid;
+  gap: var(--le-space-md);
+}
+
+.head {
+  display: grid;
+  gap: var(--le-space-xs);
+}
+
+.counter {
+  font-family: var(--le-font-mono);
+  font-size: var(--le-fs-xs);
+  font-weight: var(--le-fw-bold);
+  letter-spacing: var(--le-ls-wide);
+  text-transform: uppercase;
+  color: var(--le-text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Un segmento por paso: hecho, el actual a medias, los que faltan vacíos. */
+.segs {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  gap: var(--le-space-2xs);
+}
+
+.seg {
+  display: block;
+  height: 6px;
+  border-radius: var(--le-radius-full);
+  background: var(--le-s3);
+  overflow: hidden;
+}
+
+.seg::after {
+  content: '';
+  display: block;
+  height: 100%;
+  width: 0;
+  background: var(--le-brand);
+  border-radius: inherit;
+  transition: width var(--le-transition-slow);
+}
+
+.seg[data-s='done']::after { width: 100%; }
+.seg[data-s='now']::after { width: 35%; }
+
+/* El paso que aparece entra creciendo; el dial de efectos (data-fx) lo apaga. */
+.seg[data-new] { animation: seg-in 450ms ease; }
+
+@keyframes seg-in {
+  from { transform: scaleX(0); opacity: 0; }
+  to { transform: scaleX(1); opacity: 1; }
+}
+
+.title {
+  margin: 0;
+  font-family: var(--le-font-display);
+  font-size: var(--le-fs-xl);
+  font-weight: var(--le-fw-extrabold);
+  line-height: var(--le-lh-tight);
+  letter-spacing: var(--le-ls-heading);
+  color: var(--le-text);
+  text-wrap: balance;
+}
+
+.desc {
+  margin: 0;
+  font-size: var(--le-fs-base);
+  line-height: var(--le-lh-relaxed);
+  color: var(--le-text-secondary);
+  max-width: 60ch;
+}
+
+/* 53.4: baldosas por grupo (las rutas, por campo). */
+.group {
+  display: grid;
+  gap: var(--le-space-xs);
+}
+
+.groupTitle {
+  margin: 0;
+  font-family: var(--le-font-mono);
+  font-size: var(--le-fs-xs);
+  font-weight: var(--le-fw-bold);
+  letter-spacing: var(--le-ls-wide);
+  text-transform: uppercase;
+  color: var(--le-brand-text);
+}
+
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--le-space-sm);
+}
+
+.tiles[data-cols='2'] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+@media (max-width: 560px) {
+  .tiles, .tiles[data-cols='2'] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 360px) {
+  .tiles, .tiles[data-cols='2'] { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* Baldosa: superficie s2 sin borde; elegida, tinte de marca y un anillo interior. */
+.tile {
+  position: relative;
+  display: grid;
+  align-content: start;
+  gap: var(--le-space-xs);
+  min-height: 88px;
+  padding: var(--le-space-md);
+  /* 53.1: la opción de la hoja de estados neón — línea fina; elegida, cian con halo. */
+  border: 1px solid var(--le-neon-line);
+  border-radius: var(--le-radius-card);
+  background: var(--le-s2);
+  box-shadow: var(--le-shadow-inset);
+  color: var(--le-text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: transform var(--le-transition-fast);
+}
+
+.tile:hover { border-color: var(--le-neon-line-strong); }
+
+.tile:active { transform: scale(0.98); }
+
+.tile:focus-visible {
+  outline: 2px solid var(--le-brand);
+  outline-offset: 2px;
+}
+
+.tile[aria-pressed='true'] {
+  background: var(--le-brand-light);
+  border-color: var(--le-brand);
+  box-shadow: inset 0 0 0 1px var(--le-brand), var(--le-neon-glow-strong);
+}
+
+.icon {
+  font-size: var(--le-fs-xl);
+  line-height: var(--le-lh-none);
+}
+
+.label {
+  font-size: var(--le-fs-base);
+  font-weight: var(--le-fw-semibold);
+  line-height: var(--le-lh-snug);
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.tile[aria-pressed='true'] .label { color: var(--le-brand-on-tint); }
+
+.sub {
+  display: block;
+  margin-top: var(--le-space-2xs);
+  font-size: var(--le-fs-sm);
+  font-weight: var(--le-fw-regular);
+  color: var(--le-text-muted);
+}
+
+.key {
+  position: absolute;
+  top: var(--le-space-xs);
+  right: var(--le-space-xs);
+  font-family: var(--le-font-mono);
+  font-size: var(--le-fs-xs);
+  font-weight: var(--le-fw-bold);
+  color: var(--le-text-muted);
+  background: var(--le-s3);
+  border-radius: var(--le-radius-sm);
+  padding: var(--le-space-2xs) var(--le-space-xs);
+  font-variant-numeric: tabular-nums;
+}
+
+.foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--le-space-sm);
+  flex-wrap: wrap;
+}
+
+.back {
+  min-height: 44px;
+}
+
+.hint {
+  margin: 0;
+  font-size: var(--le-fs-sm);
+  color: var(--le-text-muted);
+}
+
+/* En táctil no hay teclado: ni las teclas ni la pista. */
+@media (pointer: coarse) {
+  .key, .hint { display: none; }
+}
+
+/* 53.4: con efectos 0 («apaga el movimiento») la baldosa encoge sin animarse. */
+:global(:root[data-fx="0"]) .tile {
+  transition: none;
+}

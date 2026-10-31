@@ -19,28 +19,54 @@
 
 .retry { align-self: center; }
 
-/* ===== Header ===== */
+/* ===== Header (52.3.7, ADR-82): a la izquierda, como el resto de la serie ===== */
 .leagueHeader {
-  text-align: center;
-  padding: var(--le-space-lg) 0;
+  display: flex;
+  align-items: center;
+  gap: var(--le-space-md);
+  padding-top: var(--le-space-sm);
 }
 
+/* 53.18 (lenguaje neón): la liga en una baldosa de icono. */
 .leagueIcon {
-  font-size: var(--le-fs-4xl);
-  display: block;
-  margin-bottom: var(--le-space-sm);
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 80px;
+  height: 80px;
+  border-radius: var(--le-radius-card);
+  border: 1px solid var(--le-neon-line-strong);
+  background: var(--le-s2);
+  box-shadow: var(--le-shadow-inset);
+}
+
+.leagueTitle {
+  display: grid;
+  gap: var(--le-space-2xs);
+  min-width: 0;
+  flex: 1;
 }
 
 .leagueName {
-  font-size: var(--le-fs-2xl);
+  margin: 0;
+  font-size: clamp(var(--le-fs-xl), 7vw, var(--le-fs-3xl));
   font-weight: var(--le-fw-black);
+  line-height: var(--le-lh-tight);
+  letter-spacing: var(--le-ls-heading);
   color: var(--le-text);
+  text-wrap: balance;
 }
 
 .leagueInfo {
-  font-size: var(--le-fs-xs);
-  color: var(--le-text-secondary);
-  margin-top: 4px;
+  margin: 0;
+  font-size: var(--le-fs-md);
+  color: var(--le-text);
+}
+
+.piece { flex: none; margin-left: auto; }
+
+@media (max-width: 30rem) {
+  .piece { display: none; }
 }
 
 .timerBadge {
@@ -56,75 +82,50 @@
   border-radius: 100px;
 }
 
-/* ===== Podium ===== */
-.podium {
-  display: flex;
-  align-items: flex-end;
-  justify-content: center;
-  gap: var(--le-space-sm);
-  padding: 0 var(--le-space-md);
+/* ===== Podio: la pieza de foco (52.3.7). El componente es Podium (52.2c). ===== */
+.focus {
+  padding: var(--le-space-lg) var(--le-space-md) 0;
+  border: 1px solid var(--le-neon-line);
+  border-radius: var(--le-radius-card);
+  background: var(--le-card-bg);
+  box-shadow: var(--le-shadow-inset), var(--le-neon-glow);
+  overflow: hidden;
 }
 
-.podiumSlot {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 4px;
-  max-width: 100px;
+/* 53.18: con tu nombre en el podio, es la pieza de foco; si no, lo es tu fila. */
+.focus[data-focus='brand'] {
+  border-color: var(--le-neon-line-strong);
+  background: var(--le-gradient-focus);
+  box-shadow: var(--le-shadow-inset), var(--le-neon-glow-strong), var(--le-cta-glow);
 }
 
-.podiumAvatar {
-  font-size: var(--le-fs-2xl);
-}
-
-.podiumName {
-  font-size: var(--le-fs-xs);
-  font-weight: var(--le-fw-black);
-  color: var(--le-text);
-}
-
-.podiumXp {
-  font-size: var(--le-fs-xs);
-  color: var(--le-text-secondary);
-  font-weight: var(--le-fw-bold);
-}
-
-.podiumBar {
-  width: 100%;
-  background: linear-gradient(180deg, var(--le-gold) 0%, var(--le-orange) 100%);
-  border-radius: var(--le-radius-md) var(--le-radius-md) 0 0;
-  display: flex;
-  align-items: flex-start;
-  justify-content: center;
-  padding-top: var(--le-space-sm);
-}
-
-.podiumMedal {
-  font-size: var(--le-fs-xl);
-}
+/* El «⋯» de las filas va a la derecha (`margin-left: auto`); en el escalón, centrado. */
+.focus .podiumAction { margin-inline: auto; }
 
 /* ===== Leaderboard Rows ===== */
+.rows > div {
+  display: grid;
+  gap: var(--le-space-xs);
+}
+
+/* 52.3.7: cada fila en tono 1, sin borde; la tuya en tono 3 (ADR-82 #2). */
 .row {
   display: flex;
   align-items: center;
   gap: var(--le-space-sm);
-  padding: var(--le-space-sm) 0;
+  min-height: 56px;
+  padding: var(--le-space-2xs) var(--le-space-2xs) var(--le-space-2xs) var(--le-space-md);
+  border: 1px solid var(--le-neon-line);
+  border-radius: var(--le-radius-card);
+  background: var(--le-card-bg);
+  box-shadow: var(--le-shadow-inset), var(--le-neon-glow);
 }
 
-.row + .row {
-  border-top: 1px solid var(--le-border);
-}
-
+/* 53.18: tu fila, la pieza de foco de la lista. */
 .rowUser {
-  background: var(--le-green-light);
-  margin: 0 calc(var(--le-space-lg) * -1);
-  padding: var(--le-space-sm) var(--le-space-lg);
-  border-radius: var(--le-radius-md);
-  /* 47.6: la fila propia, con contorno y relieve, como un nodo del camino. */
-  outline: 2px solid var(--le-green);
-  outline-offset: -2px;
-  box-shadow: 0 3px 0 color-mix(in srgb, var(--le-green) 55%, var(--le-shadow-mix));
+  border-color: var(--le-neon-line-strong);
+  background: var(--le-gradient-focus);
+  box-shadow: var(--le-shadow-inset), var(--le-neon-glow-strong), var(--le-cta-glow);
 }
 
 /* 47.6: la línea entre zonas, como en Duolingo: una raya con su nombre. */
@@ -156,46 +157,52 @@
   gap: var(--le-space-sm);
   margin: 0;
   padding: var(--le-space-sm) var(--le-space-md);
-  border: 1px solid var(--le-border);
+  border: 1px solid var(--le-neon-line);
   border-radius: var(--le-radius-card);
-  background: var(--le-surface);
+  background: var(--le-card-bg);
+  box-shadow: var(--le-shadow-inset), var(--le-neon-glow);
   color: var(--le-text);
   font-weight: var(--le-fw-semibold);
 }
 
+/* 52.3.7: el oro como contorno interior, no como borde ni relieve (ADR-72). */
 .movedUp {
   border-color: var(--le-gold);
-  box-shadow: 0 3px 0 color-mix(in srgb, var(--le-gold) 55%, var(--le-shadow-mix));
 }
 
 .rowRank {
-  width: 28px;
+  width: 20px;
+  flex-shrink: 0;
   font-size: var(--le-fs-md);
   font-weight: var(--le-fw-black);
-  color: var(--le-text-muted);
+  color: var(--le-brand-text);
   text-align: center;
 }
 
-.rowAvatar {
-  font-size: var(--le-fs-xl);
-}
-
-.rowInfo {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-}
-
 .rowName {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
   font-size: var(--le-fs-sm);
   font-weight: var(--le-fw-bold);
   color: var(--le-text);
 }
 
 .rowXp {
-  font-size: var(--le-fs-xs);
-  color: var(--le-text-secondary);
+  flex-shrink: 0;
+  font-family: var(--le-font-mono);
+  font-size: var(--le-fs-sm);
+  font-weight: var(--le-fw-bold);
+  color: var(--le-text);
+  font-variant-numeric: tabular-nums;
+}
+
+/* La columna del «⋯» (44 px) en tu fila, vacía: las cifras alinean. */
+.modGap {
+  width: 44px;
+  flex-shrink: 0;
 }
 
 .rowPromo {
@@ -210,25 +217,36 @@
   font-size: var(--le-fs-sm);
 }
 
-/* Ligas opcionales (37.4): el interruptor vive en la propia pantalla. */
+/* Ligas opcionales (37.4): el interruptor vive en la propia pantalla; 52.3.7,
+   en su fila de tono 1 con la nota debajo. */
+.optBlock {
+  display: grid;
+  gap: var(--le-space-xs);
+}
+
 .optToggle {
-  display: inline-flex;
+  display: flex;
   align-items: center;
   gap: var(--le-space-sm);
-  margin-top: var(--le-space-md);
+  min-height: 52px;
+  padding: 0 var(--le-space-md);
+  border: 1px solid var(--le-neon-line);
+  border-radius: var(--le-radius-card);
+  background: var(--le-card-bg);
+  box-shadow: var(--le-shadow-inset), var(--le-neon-glow);
   font-size: var(--le-fs-sm);
+  font-weight: var(--le-fw-semibold);
   color: var(--le-text);
   cursor: pointer;
 }
 .optToggle input {
-  width: 1.1rem;
-  height: 1.1rem;
+  width: 1.25rem;
+  height: 1.25rem;
   accent-color: var(--le-brand);
 }
 .optNote {
-  margin-top: var(--le-space-xs, 0.5rem);
+  margin: 0;
+  padding-inline: var(--le-space-2xs);
   font-size: var(--le-fs-xs);
-  color: var(--le-text-muted);
-  max-width: 34rem;
-  margin-inline: auto;
+  color: var(--le-text-secondary);
 }

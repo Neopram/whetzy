@@ -21,13 +21,15 @@
 }
 
 .row {
+  /* 53.8 (lámina 1 «Hoy · certificación»): fila neón; la banda sigue en el filo izquierdo. */
   display: grid;
   gap: var(--le-space-xs);
   padding: var(--le-space-md);
-  border: 1px solid var(--le-border);
-  border-left: 4px solid var(--le-border);
-  border-radius: var(--le-radius-md);
-  background: var(--le-surface);
+  border: 1px solid var(--le-neon-line);
+  border-left: 4px solid var(--le-neon-line);
+  border-radius: var(--le-radius-card);
+  background: var(--le-card-bg);
+  box-shadow: var(--le-shadow-inset), var(--le-neon-glow);
   min-width: 0;
 }
 

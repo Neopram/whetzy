@@ -604,6 +604,91 @@ Archivos disjuntos garantizados. Pueden correr como workers simultáneos
 | 19.11 | **1** | **Documentación unificada y `check_docs.py` verde** | DONE | Sesión bc: `whetzy_estrategia_definitiva_v3.md` y `runbook_db_backup_restore.md` movidos a `docs/archive/` (catálogo y RUNBOOK los absorben); `ARCHITECTURE.md`, `README.md`, `docs/README.md`, `RELEASE.md`, `CHANGELOG.md`, `ORCHESTRATOR.md`, `CLAUDE.md` sincronizados con HEAD; ISC2 CC ✅ en catálogo §3; teardown §11; catálogo §2.1 (biblioteca libre) y §5b (herramientas); ADR-11/12/13; tabla `## 0` del ledger restaurada. Evidencia: `python scripts/check_docs.py` → All checks PASSED (pegado en la cadena de sesiones) |
 
 ---
+
+### Archivadas el 2026-10-29 (sitio en el ledger para las series 50–52)
+
+| 18.4 | **2** | … | DONE — `bec734c` → §T (6) | → §T (6) |
+
+| 28.0 | **4** | Schema DB: `instructor_profiles`, `marketplace_courses`,… | DONE `2975cb2` | `test_esquema_instructor.py` 18 passed |
+
+| 28.3 | **4** | Panel instructor — React: dashboard revenue, cursos, métricas por… | DONE `8435112` (guarda backend y frontend, mutada) | 403 sin `can_create_courses` |
+
+| 32.7 | **1** | FSRS no se infla el mismo día (nota ≤ Good) | DONE — §7 CONFIRMADA 10-28 (`b04f6a5f`) | 10 Easy: S 193,9 → 8,3 |
+
+| 39.1 | **0** | Coletillas de relleno en opciones incorrectas de tracks 26/28/29/30… | DONE | → §O |
+
+| 39.2 | **1** | Fuentes inferidas en 146 lecciones normalizadas en #28 | DONE | → §O |
+
+| 39.3 | **1** | `tests/content` en verde (1.254 fallos en master, 792 tras #28) | DONE | → §O |
+
+| 39.4 | **2** | `content_quota` detrás de flag (ADR-50a) | DONE | → §O |
+
+| 39.5 | **2** | Gamification auditada de punta a punta | DONE | → §O |
+
+| 39.6 | **2** | `audit_ai_traces.py` | DONE | → §M |
+
+| 39.7 | **2** | Detector de originalidad / casi-duplicados | DONE | → §M |
+
+| 39.29 | **0** | 1.404 explicaciones de plantilla vistas por el alumno en track41 (59… | DONE | → §O |
+
+| 39.37 | **0** | Relleno de generador en producción: 180 preguntas de track20 mod200… | DONE | → §O |
+
+| 39.38 | **0** | Dos claves falsas de Bicep en track22 (`q220503008`: «using» no… | DONE | → §M |
+
+| 39.11 | **2** | Límite de gasto de Groq por usuario y global | DONE | → §M |
+
+| 39.12 | **3** | LLM de respaldo (ADR-50f) | DONE | → §M |
+
+| 39.13 | **3** | Emails de re-enganche (ADR-50g) | DONE `2975cb2` | flag apagado, baja en un clic, tests |
+
+| 39.15 | **1** | Fichero `LICENSE` (ADR-50e) | DONE | → §M |
+
+| 39.18 | **1** | vitest: 4 fallos (`StatusPage` `/api/v1` relativo, `common.back`,… | DONE | → §M |
+
+| 39.22 | **2** | Backups: `backup_db.sh` + `restore_check.sh` + runbook | DONE | → §M |
+
+| 39.23 | **1** | H.30 honesto: sin proveedor, 503 `email_not_configured` | DONE | → §M |
+
+| 40.1 | **2** | Tipo `interactive`: `{widget, params, target, checker}`; checker e… | DONE — #278 `2409729`, §7 10-20 | esquema en `check_question_bank.py`; test de discrepancia cliente↔servidor en rojo al mutar |
+
+| 41.1 | **0** | Liberar ≥ 6 KB del ledger (evidencias… | DONE — `643ab4c` → §T (6) | → §T (6) |
+
+| 41.2 | **0** | Inventario y contraste doc ↔ código ↔… | DONE — `643ab4c` → §T (6) | → §T (6) |
+
+| 41.4 | **0** | Una guarda en `check_docs.py` por cont… | DONE — → §T (6) | → §T (6) |
+
+| 41.5 | **0** | STATUS y CHANGELOG al día; ADR-61/62/6… | DONE — → §T (6) | → §T (6) |
+
+| 41.6 | **0** | Escalar decisiones (H.51…H.57) y archi… | DONE — → §T (6) | → §T (6) |
+
+| 42.2 | **0** | Puerta E2E: origen 5199, paso e2e en `ci_local.sh`, guarda de contrato | DONE `b00bb2e`, `8435112` (e2e verde en CI) | `test_e2e_cors_contract.py` 2 passed; CI e2e success |
+
+| 42.4 | **1** | Duelos 3a: 202 ≠ «Perdiste», feedback, opt-out, cotas, desempate, copy | DONE `fd82efc`, `8435112` | `test_duels.py` 42 passed; 11 rojos con el código anterior |
+
+| 42.5 | **1** | Duelos 3b: el retador reanuda; caducidad | DONE `fd82efc`, `8435112` (H.52 decidido, ADR-69 #6) | reanudación y tercero rechazado con test |
+
+| 42.6 | **1** | Readiness sobre todas las skills del dominio; una definición de do… | DONE `fd82efc` (`app/core/mastery.py`) | guarda de literales en `app/` (mutada) |
+
+| 42.9 | **1** | Evidencia por fuente: función única y contadores | DONE `fd82efc` | `test_evidence_policy.py`; migración probada en Postgres con datos |
+
+| 42.11 | **1** | Offline: la cola no se vacía hasta confirmar; `declaredUnknown` | DONE `9e8f018`, `64c721b` | red caída en `flush` conserva la cola; test rojo antes |
+
+| 42.12 | **2** | Blueprint mínimo en `Track` (`code`, `exam_guide`, versión) | DONE `fd82efc` | loader persiste; migración con datos; `content/` sin cambios |
+
+| 43.1 | **0** | Sesión en iPhone: token en memoria +… | DONE — #226 → §T (6) | → §T (6) |
+
+| 43.2 | **0** | Registro sin fricción: errores por cam… | DONE — #227 → §T (6) | → §T (6) |
+
+| 43.3 | **0** | Onboarding D2, prueba de 20 (D3), siem… | DONE — #230 → §T (6) | → §T (6) |
+
+| 43.4 | **0** | Ruta activa (D5) y Hoy filtrado por ella (D6); readiness de 42.6 | DONE — `9bb58d8`, `5a3c2a6`; §7 arreglada en #248 `eefe971` (revisión 10-23) | cambio de ruta persiste; Hoy solo de la ruta activa |
+
+| 43.5 | **0** | Lección primero (D7) | DONE — §7 arreglada en #249 `526f826`; salvo H.60 (prueba de nivel sin lección) (revisión 10-23) | «Estudiar» abre la lección; sin lección vista no hay práctica |
+
+| 43.7 | **1** | Playground contextual desde la lección… | DONE — #238 → §T (6) | → §T (6) |
+
+| 43.8 | **0** | Puerta «lista para pruebas»:… | DONE — #239 → §T (6) | → §T (6) |
+
 ## E. Criterio completo de filas TODO/BLOCKED
 
 **11.9** (PARCIAL — **no lanzo 100 VUs contra prod sin un humano delante**): El script ya estaba listo y parametrizado (`backend/load-tests/k6-smoke.js`, `--env BASE_URL=... --env P95_BUDGET_MS=500`); lo que falta es solo ejecutarlo. **Decision de dueno: no se ejecuta en una sesion desatendida.** El backend corre en el free tier de Railway, **el deploy es manual** y este mismo backend acabo de estar caido 3 dias (H.1) esperando a un humano; tumbarlo con 100 VUs sin nadie que pueda redesplegar es un riesgo asimetrico, y la metrica no la consume nadie todavia (0 usuarios reales, H.10). **Lo que si se midio, que ademas cambia el diagnostico:** una sonda ligera y secuencial desde este PC daba p50 334-401 ms y p95 720-1.312 ms, con un outlier de **11,8 s** en `/glossary/track01` — parecia incumplir el presupuesto. Pero `GET /metrics` (la instrumentacion de 6.3) **responde en prod**, y el histograma del servidor dice otra cosa: `/glossary/track01` 10 req **todas <= 50 ms** (sum 0,313 s, media 31 ms) - `/progress/dashboard` 13 req, 12 <= 100 ms y **p95 <= 250 ms** (sum 0,827 s, media 64 ms) - `/auth/me` 15 req, 8 <= 25 ms, **p95 <= 50 ms**. O sea: **el tiempo de servidor no es el problema**; lo que medi desde aqui es RTT + TLS sin reutilizar conexion (TCP connect a Railway: 72-82 ms, x5 medidas) mas el edge. **Dos salvedades que impiden cantar victoria:** (1) esto es con ~1 usuario concurrente, y el criterio es **con 100 VUs**, que sigue sin demostrarse; (2) los contadores de `/metrics` ven menos peticiones de las que envie (10 de 30, 13 de 30, 15 de 30), asi que **hay mas de una instancia detras del dominio** y el histograma es una muestra de la que respondio al scrape, no el total. Para cerrarla: correr el k6 desde un host cercano a la region de Railway (o desde la propia Railway) con un humano mirando, y leer el p95 de `/metrics` despues, no el del cliente
@@ -2631,3 +2716,44 @@ tenía), con un puntero «→ §T» aquí.
 |---|---|---|---|---|
 | 32.5 | **1** | `engine/fsrs.py` a FSRS-6 de verdad, portado de py-fsrs 6.3.2 (`main`): los 21 pesos, decaimiento desde w20, estabilidad a corto plazo si el repaso cae a < 1 día del anterior, tope tras fallo `S / e^(w17·w18)`, reversión de D hacia D0(Easy) sin acotar. Revisión del 2026-10-27: los pesos eran un juego de 19 + dos ceros y un fallo el mismo día bajaba S sin que los aciertos siguientes la subieran. Sin migración. Fuera: ajustar pesos con datos propios (H.10) | **PARCIAL** (PR en borrador; `DONE` tras verificador §7 y fusión del dueño) | `tests/unit/test_engine_fsrs.py::TestFSRS6Reference` reproduce vectores de py-fsrs (S, D, R, intervalo); rojo con el código anterior (19 fallos) y verde después; 4 mutaciones (w20, rama de corto plazo, tope tras fallo, D0 acotado) en rojo |
 | 32.6 | **2** | FSRS lee el último repaso de `user_skill_states.updated_at` (`quiz.py`, `last_review=state.updated_at`), y la prueba de nivel (`placement._seed_by_module`) actualiza esa fila sin repaso FSRS: medido el 2026-10-27, una skill con S = 10 repasada hace 5 días pasa a «repasada ahora» tras la prueba, y con 32.5 su siguiente respuesta ese día cae en la rama de corto plazo en vez de en la de largo plazo con 5 días. Necesita columna propia (`fsrs_last_review`) y migración | TODO | test: una prueba de nivel no cambia el `last_review` que ve FSRS; migración por `alembic revision` con relleno desde `updated_at` |
+
+## §V — Filas DONE compactadas en §2 el 2026-10-28 (guarda de tamaño; apertura de la serie 52, ADR-82)
+
+| ID | PRI | Tarea | Estado | Criterio de aceptación |
+|---|---|---|---|---|
+| 34.2 | **1** | **Un solo juego de tokens**: una sola fuente (`src/theme/tokens.css` o… | **DONE** | 2026-10-24 verificador: 0 `var(--x, #`, sin `src/theme/`, contraste 79/79, claro mantenido (DECISIONS «Marca») → §T |
+| 34.3 | **1** | Componentes base al estilo de la landing: `Button`, `Card`… | **DONE** | 2026-10-25 verificador (6.º; `general-purpose` haiku, no Explore: debe ejecutar, desviación del §7): vitest 1363/1363, touchTargets 3/3, CI verde en `87f4525`, check-dev-only PASS. 3 refutaciones atendidas (`b4fee6e`, `94d6956`, #330) → §T |
+| 34.6 | **2** | **Progreso y social**: Profile, Stats, League, Duel, Readiness, MockExam,… | **DONE** | 2026-10-25 verificador (2.ª vuelta) en `5fc199b`: vitest 1368/1368, guarda `examenes.cifrasReales` muerde, 30·40 y 50·75·70 de la fuente. 1.ª: cifras por defecto del store. Límites: Liga con cuentas e2e; Certificado y Perfil público solo «no existe» → §T |
+| 34.7 | **2** | **Resto**: Admin, Instructor, Marketplace, Legal, Evidence, DeleteAccount | **DONE** | 2026-10-25 verificador (2.ª vuelta) en `21fce53`: admin.spec 3/3, owner-only 3/3, i18n 1407=1407, 35 rutas · 12.037 = base, guarda `marketplace.resumen` muerde. 1.ª: procedencia de la cifra (`6136cf5`) → §T |
+| 34.8 | **2** | Regresión visual: Playwright con capturas por ruta (ES/EN × móvil/… | **DONE** | 2026-10-24 verificador (2.ª vuelta): `e2e/axe-rutas.spec.ts` 50 casos, ES/EN × oscuro/claro; huecos: `/admin` del dueño, Quiz solo es/oscuro. Visual: 20/64 baselines no casan aquí, igual en la base → §T |
+| 40.1 | **2** | Tipo `interactive`: `{widget, params, target, checker}`; checker e… | DONE — #278 `2409729`, §7 10-20 | esquema en `check_question_bank.py`; test de discrepancia cliente↔servidor en rojo al mutar |
+| 43.4 | **0** | Ruta activa (D5) y Hoy filtrado por ella (D6); readiness de 42.6 | DONE — `9bb58d8`, `5a3c2a6`; §7 arreglada en #248 `eefe971` (revisión 10-23) | cambio de ruta persiste; Hoy solo de la ruta activa |
+| 43.5 | **0** | Lección primero (D7) | DONE — §7 arreglada en #249 `526f826`; salvo H.60 (prueba de nivel sin lección) (revisión 10-23) | «Estudiar» abre la lección; sin lección vista no hay práctica |
+| 49.1 | **1** | Oleada 1: marcas y mapa; Hoy, Preparación, UiKit | DONE — §7 CONFIRMADA 10-27 (#342): vitest 1702, visual 64/64, `check-deployed` PASS, i18n; hallazgos (NaN, axe de la landing) en `edd23d20` | verificador §7 |
+| 49.2 | **2** | Oleada 2a: marcas en el resumen del quiz (celdas de la sesión) y en Rutas (detalle y fila) | DONE — §7 10-27: r1 (`cea1f427`) y r2 (`609a66ab`) arregladas, r3 sin fallo de código (45.136 casos); fusionada en #347 (`f2a89a9e`), `check-deployed` PASS | §7 y fusión |
+| 49.3 | **2** | Oleada 3: landing sobre Evidencia y sin comparativa; la lleva la sesión `eager-turing` (dueño, 2026-10-26), tras #342 | DONE — `bbf1255b`; §7 CONFIRMADA (corregidos dos «Empieza gratis» y «tu evidencia») | hero prerenderizado; i18n; baselines |
+| 50.1 | **1** | OG con el titular nuevo; zoom de iOS (ningún `<input>` < 16 px); `tracks.json`: rango de AZ-900/DP-900 y «Arquitectura e Servicios» | DONE — #350 (`47aacf06`); §7 r3 CONFIRMADA; `check-deployed` PASS 10-28 | guarda de 16 px en rojo mutada; OG regenerada; `check-deployed` PASS |
+
+## §W — Filas DONE compactadas en §2 el 2026-10-30 (guarda de tamaño; lotes 2 y 3 de ADR-85 y serie 53)
+
+| ID | PRI | Tarea | Estado | Criterio de aceptación |
+|---|---|---|---|---|
+| 50.7 | **1** | ADR-83: examen certificador desbloqueable con 3.000 créditos (endpoint, botón, sin migración) | DONE — #353 (`5d8e5602`): §7 CONFIRMADA en `219a4868`; check-deployed PASS y ruta en el OpenAPI de prod (10-29) | 17 tests; mutaciones en rojo |
+| 51.1 | **1** | Banda en el servidor (`core/mastery.evidence_band`), solo con práctica; la app la consume | DONE — #351 (`7c9df8c7`); §7 CONFIRMADA; `check-deployed` PASS 10-28 | tabla compartida en rojo mutada en las dos suites |
+| 51.2 | **1** | Simulador del motor entero con alumnos sintéticos de modelos distintos | DONE — #352 (`6edc26d6`); §7 2.ª vuelta; `check-deployed` PASS 10-28 | reproducible con semilla |
+| 51.3 | **1** | Métricas (falso «Fuerte», θ, FSRS, Elo) y puerta `slow` | DONE — #352 (`6edc26d6`); §7 2.ª vuelta; `check-deployed` PASS 10-28 | puerta en rojo al mutar el motor |
+| 51.5 | **2** | Registrar política y R de FSRS por respuesta; evaluación fuera de línea | DONE — #360 (`f4c595fb`): §7 CONFIRMADA; migración aplicada en prod 10-30, check-deployed PASS | migración por `alembic revision` |
+| 51.6 | **2** | Retirar la rama DKT heurística del A/B (dueño: opción B) | DONE — #360 (`f4c595fb`): §7 CONFIRMADA al quinto; `/evidence` en prod sin «A/B activo» (ES/EN, 10-30) | A/B entre cosas reales |
+| 51.7 | **3** | `/evidence` con el informe del simulador | DONE — #360 (`f4c595fb`): §7 CONFIRMADA; sección «alumnos simulados» en prod ES/EN (10-30) | «alumnos simulados» |
+| 52.0 | **1** | Dirección: 10 pantallas, las 27 restantes y la landing | DONE — #358 (`9f295e2e`): aprobada por el dueño 10-28 (ADR-82 #4) | maquetas y README en el repo |
+| 52.1 | **1** | Tokens: superficies 0–3, cristal tras `data-fx` y `prefers-reduced-transparency`, brillo, degradados, color por campo y foco; `fieldColorVar` | DONE — #358 (`9f295e2e`): §7 CONFIRMADA; nivel 2 VERDE (`47e2ab40`); check-deployed PASS | `tokens.superficies` y `tokens.sinColorDeTracks` en rojo mutadas |
+| 52.3 | **1** | 0 marco común (las 64 capturas, una vez) · 1–8 Hoy, Rutas, Quiz y Resumen, Preparación, Práctica, Yo, Liga, Catálogo | DONE — #359 (`82fbfe62`): §7 CONFIRMADA en `8ab58070`; el 44 px posterior (`915edfdd`) lo cazó el nivel 2; check-deployed PASS; textos de `common.json`, a S1 | regeneración declarada con antes y después |
+| 53.0 | **1** | Maquetas en `docs/design/neon/` con guía, ADR-86 y esta serie | DONE — #371 (`2f988d7`): PNG y README (`22c1974`), ADR-86 y filas 53.x (`aac16de`); check_docs PASS | `check_docs` PASS |
+| 53.1 | **1** | Reacabado global: tokens neón en oscuro y claro, los componentes de 52.2, barra inferior flotante con píldora y cabecera 🔥/⚡/⚙ | DONE — #372 (`d449c3e`): tokens neón, componentes comunes y barras; 3 guardas pasadas a ADR-86 #3 y `tokens.neon` nueva (10 mutaciones en rojo); vitest 1885/1885; 88 capturas visuales regeneradas; axe 0 en `/_ui`; check-deployed PASS 9/9 (10-30). Los campos de texto van con su pantalla (53.3) | guardas `tokens.*` y `uiKit.completo` verdes; cristal y brillo apagados con `data-fx="0"` |
+| 53.2 | **1** | Arte: hojas de iconos 1–4 a SVG/WebP, guarda `iconosPropios` ampliada a OpenAI, piezas 3D en WebP y portadas | DONE — iconos #373 (`fae7a60`) y piezas 3D y portadas #374 (`f28995f`); check-deployed PASS 9/9 tras cada fusión (10-30); 69 iconos y 15 piezas WebP con procedencia OpenAI en XMP; `TrackCover`/`DecorPiece` | guarda mutada en rojo; ningún logo de marca |
+| 53.3 | **1** | Primer contacto: Landing (52.7), Registro/Acceso (patrón B), Verificar correo, Restablecer | DONE — #376 (`92b0309`; `check-deployed` 9/9): neón de landing y Acceso; patrón B con proveedores, formulario directo sin ellos | prerender ES/EN; axe 0 |
+| 53.4 | **1** | Primer día: Onboarding (patrón A), Prueba de nivel, Alta paso 2, Hoy de alumno nuevo | DONE — #378 (`db27d32`; `check-deployed` 9/9): onboarding en `QuestionCard`, prueba de nivel y Hoy neón | lámina maestra |
+| 53.5 | **1** | Elegir y aprender: Rutas, Catálogo, Camino, Detalle de habilidad, Lección | DONE — #379 (`fd8f20f`; `check-deployed` 9/9): camino en lista, buscador de rutas, detalle de habilidad y lección neón; 10 mutaciones en rojo; visual 136; axe 0 | lámina 1 y 2 |
+| 53.6 | **1** | Practicar: Quiz (pregunta, acierto, fallo, salir), Resumen, Recuento, Fin de sesión, Ceremonia | DONE — #379 (`fd8f20f`; `check-deployed` 9/9): quiz, salir, recuento y ceremonia neón; 7 mutaciones en rojo; visual 160; axe 0 | lámina 2 |
+| 53.7 | **2** | Volver mañana: Hoy con misiones y racha, Practicar (adaptativa y repaso) | DONE — #381 (`48f4d9e`; `check-deployed` 9/9): Practicar, misiones y tira de Hoy neón; 7 mutaciones en rojo; visual 168; axe 0 | láminas 1 y 2 |
+| 53.8 | **1** | Certificarse: Hoy por dominios, Preparación, Evidencia, Simulacro (intro, en curso, confirmar, resultado), Examen certificador, Checkout, Certificado | DONE — #381 (`48f4d9e`; `check-deployed` 9/9): simulacro (intro, en curso, confirmar, resultado), certificador, Preparación, Hoy por dominios y Checkout neón; 7 mutaciones en rojo; visual 200; axe 0 | lámina 3; 65/90 y los 4 dominios reales |

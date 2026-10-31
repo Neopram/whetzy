@@ -8,8 +8,11 @@ import { Loading } from '../components/common/Loading';
 import { EmptyState } from '../components/common/EmptyState';
 import { ErrorState } from '../components/common/ErrorState';
 import styles from './LessonScreen.module.css';
-import { GameIcon } from '../components/common/AppIcon';
+import { GameIcon, StateIcon } from '../components/common/AppIcon';
 import { Button } from '../components/common/Button';
+import { SettingsPopover } from '../components/layout/SettingsPopover';
+import { TopBarStats } from '../components/layout/TopBar';
+import { useOwnBar } from '../lib/ownBar';
 
 interface Props {
   skillId: string;
@@ -62,6 +65,9 @@ export function LessonScreen({ skillId, onExit, onStartQuiz }: Props) {
 
   const steps = useMemo(() => lessonSteps(lessons, language), [lessons, language]);
   const isLast = step === steps.length - 1;
+  // 53.18 (lámina 02, panel 7): la lección lleva su barra (✕, racha, XP y ⚙) y la
+  // de la app se oculta, como en el quiz.
+  useOwnBar(!loading && !error && steps.length > 0);
   const finish = onStartQuiz ?? onExit;
 
   // ← / → recorren los pasos, como los botones del pie. Con actualización
@@ -122,9 +128,16 @@ export function LessonScreen({ skillId, onExit, onStartQuiz }: Props) {
   return (
     <div className={styles.screen}>
       <header className={styles.header}>
-        <button type="button" className={styles.btnClose} onClick={onExit} aria-label={t('lesson.close', 'Cerrar')}>
-          ✕
-        </button>
+        <div className={styles.barTop}>
+          <button type="button" className={styles.btnClose} onClick={onExit} aria-label={t('lesson.close', 'Cerrar')}>
+            ✕
+          </button>
+          <div className={styles.barStats}>
+            <TopBarStats />
+            <SettingsPopover />
+          </div>
+        </div>
+        <div className={styles.barProgress}>
         <div
           className={styles.progress}
           role="progressbar"
@@ -140,6 +153,7 @@ export function LessonScreen({ skillId, onExit, onStartQuiz }: Props) {
         <span className={styles.counter} aria-hidden="true">
           {step + 1} / {steps.length}
         </span>
+        </div>
       </header>
 
       <main className={styles.main}>
@@ -153,6 +167,7 @@ export function LessonScreen({ skillId, onExit, onStartQuiz }: Props) {
           <motion.section
             key={step}
             className={styles.card}
+            data-kind={current.kind}
             initial={{ opacity: 0, x: 12 }}
             animate={{ opacity: 1, x: 0 }}
             exit={{ opacity: 0, x: -12 }}
@@ -163,13 +178,28 @@ export function LessonScreen({ skillId, onExit, onStartQuiz }: Props) {
               <p className={styles.body}>{current.text}</p>
             ) : (
               <>
-                <pre className={styles.code} tabIndex={0}><code>{lesson.example_code}</code></pre>
-                {lesson.example_code && <CopyCode code={lesson.example_code} />}
+                {/* 53.5 (lámina 2 «Lección · salida»): el ejemplo con números de
+                    línea. Los pone el CSS (::before), así que no se copian ni los
+                    lee el lector de pantalla. */}
+                {/* 53.18 (panel 7): el código es su propia tarjeta neón, con «Copiar»
+                    en su esquina. */}
+                <div className={styles.codeCard}>
+                  <pre className={styles.code} tabIndex={0}>
+                    <code>
+                      {(lesson.example_code ?? '').split('\n').map((line, i, all) => (
+                        <span key={i} className={styles.line}>{line}{i < all.length - 1 ? '\n' : ''}</span>
+                      ))}
+                    </code>
+                  </pre>
+                  {lesson.example_code && <CopyCode code={lesson.example_code} />}
+                </div>
                 {lesson.example_code && lesson.code_runtime && (
                   // 43.7 (ADR-65 D9): el ejemplo se abre en el playground, en su runtime.
                   <Button
                     type="button"
-                    variant="ghost"
+                    variant="text"
+                    size="sm"
+                    className={styles.tryLink}
                     onClick={() => {
                       useAppStore.setState({ lessonReturn: { skillId, step } });
                       openPlayground({
@@ -186,7 +216,7 @@ export function LessonScreen({ skillId, onExit, onStartQuiz }: Props) {
                   showOutput ? (
                     <div className={styles.output}>
                       <span className={styles.outputLabel}>
-                        <span aria-hidden="true">📤</span>
+                        <StateIcon name="acierto" size={24} />
                         {t('lesson.output')}
                       </span>
                       <pre className={styles.outputPre} tabIndex={0}>{lesson.example_output}</pre>
@@ -265,7 +295,7 @@ function CopyCode({ code }: { code: string }) {
 
   return (
     <div className={styles.copyRow}>
-      <Button type="button" variant="ghost" onClick={copy}>
+      <Button type="button" variant="ghost" size="sm" onClick={copy}>
         {t('lesson.copyCode')}
       </Button>
       <span role="status" className={styles.copyStatus}>

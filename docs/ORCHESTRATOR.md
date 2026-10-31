@@ -23,7 +23,7 @@
 ### Qué es Whetzy
 El motor que te aprende mientras aprendes. Una plataforma adaptativa que lleva a
 una persona desde Python básico hasta AI Engineer, en español e inglés nativos,
-con un motor real (FSRS · Elo · BKT · DKT) que elige la skill por dominio y la pregunta
+con un motor real (FSRS · Elo · BKT; DKT solo fuera de línea) que elige la skill por dominio y la pregunta
 por Elo, y cuándo repasar (Thompson solo en la prueba de nivel), y un tutor que explica citando fuentes. Luego, la misma máquina
 aplicada a certificaciones profesionales.
 
@@ -85,7 +85,7 @@ ADR-16 queda suspendida). Cancelar en dos toques.
   como límite de la sesión — nunca se presenta «una tarea por sesión» como plan.
 
 ### Líneas rojas — se cumplen o no se lanza
-1. **Motor honesto.** El % de dominio es BKT/DKT real. Nunca se infla, nunca se
+1. **Motor honesto.** El % de dominio es BKT real. Nunca se infla, nunca se
    redondea hacia arriba para animar.
 2. **Tutor con fuente.** Si la respuesta no está grounded, lo dice. Nunca
    inventa una cita.

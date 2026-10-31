@@ -1,14 +1,12 @@
-.wrap {
-  margin-bottom: var(--le-space-sm);
-}
+.wrap { min-width: 0; }
 
 .toggleBtn {
-  width: 100%;
-  min-height: 48px;
-  padding: 0 var(--le-space-md);
+  /* 53.18 (decisión del dueño): un enlace pequeño junto a «Reportar», no un botón ancho. */
+  min-height: 44px;
+  padding: 0;
   background: transparent;
-  color: var(--le-text);
-  border: 1px solid var(--le-border);
+  color: var(--le-brand-text);
+  border: 0;
   border-radius: var(--le-radius-sm);
   font-size: var(--le-fs-sm);
   font-weight: var(--le-fw-bold);
@@ -16,7 +14,7 @@
   transition: border-color var(--le-transition-base);
 }
 
-.toggleBtn:hover { border-color: var(--le-text-muted); }
+.toggleBtn:hover { text-decoration: underline; }
 
 .panel {
   position: relative;

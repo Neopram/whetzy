@@ -77,7 +77,8 @@ cada pregunta como su propia memoria independiente.
 No hemos publicado cifras de retención específicas de Whetzy que comparen
 nuestra programación con FSRS frente a una base de intervalo fijo sin
 adaptación — eso necesitaría un A/B test en forma, con usuarios suficientes
-para decir algo real, el mismo estándar que le exigimos al experimento de DKT.
+para decir algo real, el mismo estándar que tendrá que cumplir cualquier
+comparación futura con DKT.
 La cifra de 20-30 % de arriba es el resultado publicado del propio FSRS sobre
 datos de Anki, no un resultado de Whetzy, y lo decimos así en vez de dejar que
 la cita se confunda con una afirmación sobre nosotros.

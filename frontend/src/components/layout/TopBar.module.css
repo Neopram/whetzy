@@ -8,8 +8,12 @@
   padding-top: env(safe-area-inset-top, 0px);
   padding-left: calc(var(--le-space-md) + env(safe-area-inset-left, 0px));
   padding-right: calc(var(--le-space-md) + env(safe-area-inset-right, 0px));
-  background: var(--le-bg);
-  border-bottom: 1px solid var(--le-border);
+  /* 52.3.0 (ADR-82): cristal; su puerta (data-fx="0", prefers-reduced-transparency)
+     vive en los tokens. 53.1 (ADR-86): con la línea neón debajo. */
+  background: var(--le-glass-bg);
+  border-bottom: 1px solid var(--le-neon-line);
+  backdrop-filter: var(--le-glass-filter);
+  -webkit-backdrop-filter: var(--le-glass-filter);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -43,14 +47,17 @@
   gap: var(--le-space-xs);
 }
 
-/* Cápsula con borde: cifra en mono + unidad en gris (design/v2, .topStreak). */
+/* 53.1: la píldora de la cabecera neón — cifra en mono y unidad en gris, con la
+   línea neón y su halo («4 días», «88 XP» en la hoja de estados). */
 .stat {
   display: flex;
   align-items: center;
   gap: var(--le-space-2xs);
-  padding: var(--le-space-2xs) var(--le-space-xs);
-  border: 1px solid var(--le-border);
-  border-radius: var(--le-radius-sm);
+  padding: var(--le-space-2xs) var(--le-space-sm);
+  border-radius: var(--le-radius-full);
+  background: var(--le-s1);
+  border: 1px solid var(--le-neon-line);
+  box-shadow: var(--le-shadow-inset), var(--le-neon-glow);
   font-size: var(--le-fs-xs);
 }
 
@@ -69,3 +76,7 @@
    de marca (2026-10-13) se leía como un icono más de la app. */
 .streak svg { color: var(--le-gold); }
 .gems svg { color: var(--le-blue); }
+
+/* 53.18 (lámina 02, decisión del dueño): mientras se responde una pregunta, el
+   quiz pinta su propia barra (✕, modo y ⚙) y la de la app no se ve. */
+:global(:root[data-own-bar]) .topbar { display: none; }

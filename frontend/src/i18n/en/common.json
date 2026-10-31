@@ -34,6 +34,7 @@
       "emailUnverified": "There's already an account with that email that isn't verified. Sign in with your password and verify the email before linking it.",
       "cancelled": "You cancelled the sign-in. You can try again or sign in with your email."
     },
+    "eyebrow": "Welcome",
     "tagline": "The engine that learns you while you learn",
     "register": "Sign up",
     "login": "Log in",
@@ -46,7 +47,7 @@
     "emailPlaceholder": "you@email.com",
     "passwordPlaceholder": "At least 8 characters",
     "langLabel": "Language",
-    "registerCta": "START LEARNING",
+    "registerCta": "Start learning",
     "mfaTitle": "Two-step verification",
     "mfaBody": "Enter the 6-digit code from your authenticator app, or one of your backup codes.",
     "mfaCodeLabel": "Code",
@@ -56,7 +57,7 @@
     "mfaLocked": "Too many attempts. Wait a little and try again.",
     "mfaExpired": "More than 5 minutes have passed. Please sign in again.",
     "forgotPassword": "Forgot your password?",
-    "loginCta": "LOG IN",
+    "loginCta": "Sign in",
     "loading": "One moment…",
     "legalLinks": "By continuing you accept the <terms>Terms</terms> and the <privacy>Privacy Policy</privacy>.",
     "errName": "Enter your name",
@@ -68,14 +69,17 @@
     "errUsernameTaken": "That username is taken. Try another one.",
     "errNameNotAllowed": "That name isn't allowed. Try another one.",
     "errCredentials": "Wrong email or password.",
-    "orWithEmail": "or with your email",
     "continueWithGitHub": "Continue with GitHub",
     "continueWithGoogle": "Continue with Google",
     "continueWithApple": "Continue with Apple",
+    "continueWithEmail": "Continue with email",
+    "otherOptions": "Other options",
     "ageLabel": "I confirm I am 16 years old or older",
     "errAge": "You must confirm you are 16 or older"
   },
   "forgotPassword": {
+    "eyebrow": "Your account",
+    "sentEyebrow": "Link sent",
     "title": "Forgot your password?",
     "tagline": "We'll send you a link to reset it.",
     "emailPlaceholder": "you@email.com",
@@ -86,6 +90,7 @@
     "checkEmailBody": "If {{email}} has an account, you'll get a link to reset your password."
   },
   "resetPassword": {
+    "eyebrow": "Security",
     "title": "Choose a new password",
     "minLength": "At least 8 characters",
     "mismatch": "Don't match",
@@ -95,7 +100,9 @@
     "success": "Password changed."
   },
   "verifyEmail": {
-    "success": "Email verified. You now have full access.",
+    "eyebrow": "Email verified",
+    "successTitle": "Email verified.",
+    "successBody": "You now have full access.",
     "continue": "Continue",
     "login": "Sign in",
     "invalidOrExpired": "This verification link is invalid or has expired.",
@@ -276,6 +283,9 @@
     "fieldLabel": "Field",
     "field_all": "All fields",
     "fieldEmpty": "No tracks of that type in this field.",
+    "searchPlaceholder": "Search tracks…",
+    "searchEmpty": "No track matches “{{q}}”.",
+    "masteredOf": "{{done}}/{{total}} skills",
     "questions_one": "{{count}} question",
     "questions_other": "{{count}} questions",
     "certMeta": "{{count}} questions · {{minutes}} min · {{provider}}",
@@ -382,6 +392,8 @@
     "unknownAck": "Good call. That's how you learn faster.",
     "correct": "Correct!",
     "explanation": "Explanation",
+    "questionEyebrow": "Question",
+    "wrongTitle": "Incorrect answer",
     "next": "NEXT",
     "seeResults": "SEE RESULTS",
     "noQuestions": "No questions for this mode yet.",
@@ -496,6 +508,8 @@
       "expected": "Expected accuracy: {{val}}%"
     },
     "exitConfirm": "Leave? What you've already answered is saved.",
+    "exitTitle": "Leave?",
+    "exitBody": "What you've already answered is saved.",
     "exitStay": "Keep going",
     "exitLeave": "Leave",
     "timeLeft": "{{s}} seconds left",
@@ -712,6 +726,8 @@
     "keepAnswering": "Keep answering",
     "submitAnyway": "Submit anyway",
     "confirmTitle": "Confirm submission",
+    "hubTitle": "Certification",
+    "moreInfo": "More information",
     "overview": "Answered {{answered}}/{{total}} · Flagged {{flagged}}",
     "cellLabel": "Question {{n}}: {{state}}",
     "state_answered": "answered",
@@ -757,8 +773,8 @@
     "privacyL16": "If you report or block another learner, or are reported: who reported whom, the reason and where it happened (league or duel)",
     "privacyL14": "Protecting your account: blocking repeated sign-in attempts, showing you your open sessions so you can close them, and investigating unauthorised access",
     "privacyL17": "Measure the product with those milestones, for example how many learners subscribe in their first 35 days",
-    "privacyL18": "Review reports between learners: the owner receives an email with the usernames, the reason and the place, and decides what to do",
-    "privacySupportAccess": "Owner access for support: the Whetzy owner only opens a specific account's data to handle a request from its user (sign-in, payments, security or exercising your rights) or to stop abuse, and it is logged. The owner never sees your password or signs in to your account as you.",
+    "privacyL18": "Review reports between learners: the Whetzy team receives an email with the usernames, the reason and the place, and decides what to do",
+    "privacySupportAccess": "Access for support: the Whetzy team only opens a specific account's data to handle a request from its user (sign-in, payments, security or exercising your rights) or to stop abuse, and it is logged. The team never sees your password or signs in to your account as you.",
     "privacyRetentionSecurity": "Exception: the IP address and browser of sign-ins, the security log and inactive sessions are deleted after 90 days, even while your account remains active.",
     "privacyRetentionMilestones": "Your account milestones are kept while the account exists; if you delete it, they stop pointing to you and remain only as an anonymous count. Reports and blocks are deleted along with the account of either learner.",
     "privacyRights": "To exercise your rights:",
@@ -819,7 +835,9 @@
     "refundH4": "4. Cancelling",
     "refundP4": "You can cancel your subscription at any time from Profile. You will not be charged again and you keep access until the end of the period already paid; cancelling does not refund the current period.",
     "refundH5": "5. Charges made in error",
-    "refundP5": "If you were charged by mistake or twice, email support@whetzy.com and we will refund it."
+    "refundP5": "If you were charged by mistake or twice, email support@whetzy.com and we will refund it.",
+    "operatorPrivacy": "Data controller: {{name}}, an individual, who provides the Whetzy service. Contact:",
+    "operatorTerms": "Whetzy is provided by {{name}}, an individual: this is who you contract with for the service. Purchases are sold by Paddle.com as merchant of record. Contact:"
   },
   "checkout": {
     "euWithdrawalWaiver": "I agree that the digital service begins immediately and acknowledge that I lose my 14-day right of withdrawal once the content is supplied (Art. 16(m), Directive 2011/83/EU).",
@@ -1270,35 +1288,19 @@
   "landing": {
     "metaTitle": "Whetzy — Prepare for your certification",
     "nav": {
-      "features": "What it does",
-      "how": "How it works",
       "pricing": "Plans",
       "login": "Log in",
-      "dashboard": "Go to my dashboard"
+      "dashboard": "Go to my dashboard",
+      "home": "Home",
+      "certs": "Certifications",
+      "start": "Start free"
     },
     "badge": "{{tracks}} tracks · {{questions}} questions · EN / ES",
     "heroTitle": "Prepare for your certification. Know when you're ready.",
     "heroBody": "Adaptive questions, mistakes explained with their source, and an exam map that tells you which areas you are missing. Python, SQL and JavaScript run in your browser. In English and in Spanish.",
     "heroCta": "Create your account and take the placement test",
-    "heroSecondary": "How it works",
-    "featuresTitle": "What Whetzy does differently.",
-    "f1": {
-      "title": "A genuinely adaptive engine",
-      "body": "Every answer updates your mastery probability per skill. The next question aims at a 75 % success rate: not so easy it bores you, not so hard it makes you quit. Reviews arrive just as memory starts to fade.",
-      "tag": "BKT · FSRS · Elo"
-    },
-    "f2": {
-      "title": "Code that actually runs",
-      "body": "Python, SQL and JavaScript run in your browser with nothing to install. Fill the blank, run it and see the real output.",
-      "tag": "Python · SQL · JS"
-    },
-    "f3": {
-      "title": "Certification prep you can measure",
-      "body": "Timed mock exams with the official exam's domain mix, and per-domain readiness that tells you what is missing before you pay the exam fee.",
-      "tag": "AWS · PCEP · ISC2 CC"
-    },
-    "howEyebrow": "How it works",
-    "howTitle": "From zero to proving it, in three steps.",
+    "howEyebrow": "Learning engine",
+    "howTitle": "Technology that adapts to you.",
     "s1": {
       "title": "Placement",
       "body": "A 20-question placement test sees what you already know, and the modules you answer well get a head start."
@@ -1311,7 +1313,7 @@
       "title": "Prove what you know",
       "body": "Pass a course's final exam and get a certificate with a public address anyone can verify."
     },
-    "pricingTitle": "Plans.",
+    "pricingTitle": "Choose the plan that fits you.",
     "pricingNote": "Payments are processed by Paddle. Everything in the free plan works with no card needed.",
     "planFree": {
       "name": "Free",
@@ -1370,18 +1372,6 @@
     "privacy": "Privacy",
     "refund": "Refunds",
     "terms": "Terms",
-    "readiness": {
-      "eyebrow": "Per-domain readiness",
-      "title": "Finishing a course is not the same as being ready.",
-      "body": "On certification tracks such as AWS Cloud Practitioner (CLF-C02), Whetzy measures your mastery in each official exam area, weighted as the exam guide weights it, and tells you what's missing.",
-      "p1": "A band per area (Strong, Developing or Not enough evidence) with the answers behind it",
-      "p2": "No percentages until the model is calibrated with real learners",
-      "p3": "A mock exam in the real format, from the same screen",
-      "p4": "In Spanish and in English",
-      "figure": "Example of per-domain readiness for AWS Cloud Practitioner (CLF-C02)",
-      "example": "Illustrative example: this is no learner’s data.",
-      "guide": "Official exam guide"
-    },
     "stats": {
       "questions": "questions",
       "tracks": "tracks",
@@ -1447,7 +1437,11 @@
     "demo": {
       "label": "A real question from the AWS Cloud Practitioner (CLF-C02) catalogue",
       "domain": "Domain 1 · {{name}}",
-      "hint": "Pick an answer.",
+      "domainShort": "Domain 1",
+      "hint": "Pick an answer and check it.",
+      "check": "Check",
+      "previous": "Previous",
+      "durationLabel": "Official exam length:",
       "correct": "Correct.",
       "wrong": "Not that one. The right answer is “{{answer}}”.",
       "source": "Source",
@@ -1455,15 +1449,36 @@
       "notSaved": "This is a sample: this answer is not saved."
     },
     "certs": {
-      "eyebrow": "Certifications",
+      "eyebrow": "One engine. All your certifications",
       "title": "Prepare for the exam you need.",
       "body": "Each track follows the official exam domains. The format is what each provider publishes.",
-      "questions_one": "{{count}} question",
-      "questions_other": "{{count}} questions",
-      "minutes": "{{n}} min",
-      "guide": "Official guide",
-      "marks": "Exam names and marks belong to their owners. Whetzy is not affiliated with them: it prepares you for the exam and does not issue it."
-    }
+      "marks": "Exam names and marks belong to their owners. Whetzy is not affiliated with them: it prepares you for the exam and does not issue it.",
+      "eyebrowShort": "Certifications",
+      "routes_one": "{{count}} track",
+      "routes_other": "{{count}} tracks"
+    },
+    "areas": {
+      "dev": { "name": "Development and programming", "desc": "Python, JavaScript, algorithms, backend and Git." },
+      "cloud": { "name": "Cloud infrastructure", "desc": "AWS, Azure, Google Cloud, Docker, Kubernetes and infrastructure as code." },
+      "security": { "name": "Cybersecurity", "desc": "Cybersecurity from the fundamentals." },
+      "aiData": { "name": "AI and data", "desc": "AI fundamentals and engineering, data engineering and data science." },
+      "management": { "name": "Management and methods", "desc": "Software engineering and architecture, QA and Agile." },
+      "databases": { "name": "Databases", "desc": "SQL and NoSQL databases." },
+      "systems": { "name": "Systems and networks", "desc": "Linux, shell, networks and protocols." }
+    },
+    "heroPoints": {
+      "p1": "Mock exams in the official format",
+      "p2": "Every mistake, with its source",
+      "p3": "Reviews when they are due"
+    },
+    "howBody": "Every answer updates what you know of each skill, and the next question aims at a 75 % success rate: not so easy it bores you, not so hard it frustrates you. You set the pace; the engine tells you what is due.",
+    "s4": {
+      "title": "Exam map by domain",
+      "body": "Domain by domain of the official exam, you see what you have covered and what is missing."
+    },
+    "pricingEyebrow": "Plans",
+    "proofEyebrow": "No made-up reviews",
+    "faqHeading": "Your questions, answered."
   },
   "lesson": {
     "tryCode": "Try this code",
@@ -1605,13 +1620,13 @@
     "heroSub": "Every number on this page says where it comes from and how it is computed. If something can't be checked, we say so.",
     "capturedLabel": "Captured",
     "s1Title": "01 — Learning engine",
-    "s1Lead": "Whetzy runs a six-component adaptive stack. Every component is unit-tested. None of it is vendor-locked — the full implementation lives in",
+    "s1Lead": "Whetzy runs five live adaptive components; a sixth, DKT, is kept only for offline evaluation. Every component is unit-tested. None of it is vendor-locked — the full implementation lives in",
     "engineStack": {
       "bkt": { "name": "BKT", "desc": "HMM mastery estimation. Updates P(L) after every answer. 4-parameter model with explicit \"I don't know\" support." },
       "fsrs": { "name": "FSRS", "desc": "Free Spaced Repetition Scheduler (SM-17 successor). Computes optimal review interval from stability and difficulty." },
       "elo": { "name": "Elo", "desc": "Question difficulty calibration. Adjusts question ratings based on answer outcomes across all users." },
       "bandit": { "name": "Bandit (Thompson Sampling)", "desc": "Item selection in the adaptive placement test (BanditCAT). Live at /placement. Not connected to the main quiz loop — question selection there is handled directly by Elo." },
-      "dkt": { "name": "DKT (LSTM)", "desc": "Deep Knowledge Tracing. LSTM trained on answer sequences; selects the next skill in a live A/B experiment. Not a P(L) signal — BKT remains the sole mastery estimate." },
+      "dkt": { "name": "DKT (LSTM)", "desc": "Deep Knowledge Tracing. LSTM trained on answer sequences. It no longer chooses anything: without PyTorch in production its A/B arm ran a moving average, so it was retired; the training and offline-evaluation code stays for real pilot data. Not a P(L) signal — BKT remains the sole mastery estimate." },
       "irt": { "name": "IRT (2-PL)", "desc": "Item Response Theory. 2-PL model live in the adaptive placement test (/placement). Estimates initial skill level (θ) and selects items by discriminating difficulty." }
     },
     "s2Title": "02 — BKT parameters & calibration",
@@ -1641,9 +1656,28 @@
     "readNoteStrong": "Read this before quoting the numbers.",
     "readNoteText": "Responses are keyed by <1>concept id</1> (0–4), not question id — the representation our production engine actually uses, but <1>not</1> the paper's setup. Handing the model ground-truth concept labels removes within-concept difficulty and makes the task strictly easier for <1>both</1> models, which is why both score above the paper's 0.75 / 0.62. These numbers must never be reported as beating Piech et al. The margin is what transfers, and ours (+0.031) is far smaller than the paper's (+0.13): a well-fit BKT is a strong baseline over only 5 concepts. The one defensible claim here is narrow — <1>on concept-level synthetic-5, our DKT beats our grid-fit BKT by about 0.03 AUC.</1> Nothing stronger.",
     "s3Disclaimer": "BKT baseline uses <1>app/services/engine/bkt.py</1> unchanged; parameters were grid-searched on the train split only (coarse grid, not full Baum-Welch — the production model has no EM). Full methodology, the exact fitted parameters, and the ASSISTments failure log live in <1>docs/ml/kt-benchmark.json</1>. Reproduce with <1>python -m app.ml.benchmark_kt</1>. Generated 2026-09-13.",
-    "s5Title": "04 — Where we're behind",
+    "s4SimTitle": "04 — The engine, with simulated learners",
+    "s4SimLead": "There are no learners to measure with yet, so every change to the engine is measured with simulated learners: four profiles (beginner, expert, guesser and forgetful) that answer with a different model from the one being evaluated. They measure the engine’s consistency, not people.",
+    "sim": {
+      "falseStrongLabel": "«Strong» for someone who doesn’t remember",
+      "falseStrongSub": "of the times the engine said «Strong»",
+      "guesserLabel": "The guesser, at «Strong»",
+      "guesserSub": "skills that stay there answering at random",
+      "reviewLabel": "Accuracy when reviewing",
+      "reviewSub": "FSRS aims at 90%",
+      "placementLabel": "Placement test",
+      "placementValue": "{{n}} questions",
+      "placementSub": "level error (RMSE): {{rmse}}",
+      "pendingStrong": "What it found and isn’t fixed yet:",
+      "pendingText": "question Elo barely learns how hard each question is (correlation {{rho}}) and BKT is miscalibrated (ECE {{ece}}). Details in <1>docs/ml/engine_sim_51_3.md</1>.",
+      "disclaimer": "Simulated learners · seed {{seed}} · reproduce with <1>cd backend && python scripts/simulate_engine.py --seed {{seed}} --learners 20 --days 45 --report engine-sim.json</1>."
+    },
+    "s5Title": "05 — Where we're behind",
     "behind": {
-      "catalogBreadth": { "label": "Catalog breadth:", "text": "{{tracks}} tracks / {{courses}} courses. Breadth is our weakest dimension and we are not claiming a delivery rate we cannot show." },
+      "catalogBreadth": {
+        "label": "Catalog breadth:",
+        "text": "{{tracks}} tracks / {{courses}} courses. Breadth is our weakest dimension and we are not claiming a delivery rate we cannot show."
+      },
       "videoContent": { "label": "Video content:", "text": "We have none. We use code examples and worked examples instead." },
       "community": { "label": "Community:", "text": "Zero users today (H.10). Forums, peer review, and leaderboards need people." },
       "mobileNative": { "label": "Mobile native:", "text": "PWA only. No App Store / Play Store listing yet (H.2/H.3)." },

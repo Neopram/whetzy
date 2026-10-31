@@ -113,3 +113,27 @@ describe('Hacer esta mi ruta (D5)', () => {
     expect(startPlacement).toHaveBeenCalledWith('track01');
   });
 });
+
+describe('52.3.2 (ADR-82): el detalle de una ruta en la dirección 52.0', () => {
+  // 53.18 (lámina 01; decisión del dueño): sin la tarjeta grande. La cabecera es «← nombre» con
+  // la banda en píldora; «Hacer esta mi ruta» va en la línea de debajo.
+  it('cabecera de la lámina: nombre como h1 y la banda en píldora; «Hacer esta mi ruta» debajo', async () => {
+    useAppStore.setState({ selectedTrackId: 'track01', tracksBrowse: false });
+    render(<TracksScreen />);
+    const make = await screen.findByRole('button', { name: 'Hacer esta mi ruta' });
+    const h1 = screen.getByRole('heading', { level: 1 });
+    expect(h1.parentElement?.tagName).toBe('HEADER');
+    expect(h1.parentElement).not.toContainElement(make);
+    expect(document.querySelector('[data-focus]')).toBeNull();
+    expect(make.className).toMatch(/primary/);
+  });
+
+  it('la prueba de nivel va sola, a todo el ancho, antes de la fila «Evaluar»', async () => {
+    useAppStore.setState({ selectedTrackId: 'track01', tracksBrowse: false });
+    render(<TracksScreen />);
+    await screen.findByRole('button', { name: 'Hacer esta mi ruta' });
+    const prueba = screen.getAllByRole('button').find((b) => b.className.includes('placement'))!;
+    expect(prueba.parentElement?.className).not.toMatch(/exams/);
+    expect(prueba.nextElementSibling?.className).toMatch(/exams/);
+  });
+});

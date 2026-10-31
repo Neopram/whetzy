@@ -3283,3 +3283,747 @@ Rama `claude/youthful-allen-i8k7zb-auditoria-tracks`, desde `origin/master` (no 
   Mutaciones en rojo: backend contando todas (3), frontend contando todas (3), la tabla con un caso cambiado (backend
   2 y frontend 1 a la vez), la marca ignorando la práctica (3). Vitest 1736/1736, tests de progreso 42, ruff limpio,
   contrato frontend 7/7. Sin migración: `practice_attempts` ya existía.
+
+## 2026-10-29 — ADR-84: el responsable y vendedor en los textos legales
+
+- Revisión del plan maestro del 2026-10-29 contra el repo. Tres decisiones del dueño (ADR-84): su nombre legal solo
+  en el bloque «Responsable y vendedor»; en noviembre, Pro y la certificación; la certificación espera a las 821
+  reservadas, que añade el dueño; el contenido de las sesiones, el último.
+- Hallazgo: `/privacy` no identificaba al responsable del tratamiento (RGPD art. 13.1.a): búsqueda de «responsable» y
+  «controller» en `frontend/src/i18n` sin resultados. Paddle, además, revisa que el vendedor de los Términos sea el de
+  la cuenta.
+- `frontend/src/lib/legalOperator.ts` (una constante) y `Operator` en `LegalScreen.tsx`: un bloque en Privacidad
+  (con privacy@), Términos y Reembolso (con support@), ES y EN. Guarda `legal.responsable.test.tsx`: 6 de 7 en rojo
+  antes; mutaciones en rojo (sin el bloque de Términos, 2; con otro nombre, 7).
+
+## 2026-10-29 — Contenido: vuelve por lotes (ADR-85); lote 1, AIF-C01 +86
+
+- El dueño levanta la pausa de ADR-62 («procede con contenido»): por lotes y empezando por la práctica de
+  certificación. Las 821 reservadas siguen siendo suyas.
+- Lote 1, track11 AIF-C01: 86 preguntas nuevas en `practica_37_10.json`, escritas por Sonnet desde 197
+  fragmentos de `docs.aws.amazon.com` con la variante `cita` (redacción propia). 90 escritas (0 blocker,
+  5 major); dos §7 (10-30) cazaron gemelas que la revisión no vio: misma situación y misma clave que
+  reservadas del simulacro o práctica de otra certificación, con otras palabras (Jaccard 0,15–0,47, que
+  una guarda léxica no ve). Un juez Sonnet por skill, con vecinas TF-IDF de todo el banco, marcó 31;
+  con las 14 ya quitadas se escribieron 45 nuevas, y su revisión cazó 8 gemelas más, corregidas. Se quitaron 4 sobre
+  modelos de un proveedor concreto (Grok, OpenAI, tabla de regiones), que caducan. Práctica de
+  AIF-C01: 225 → 311. Banco: 12.037 → 12.123.
+- Coste: 10,7 M de tokens de subagente, ≈ 125 k por pregunta integrada (PLAN_CONTENIDO §7).
+- El tercer §7 confirmó el lote, pero encontró una pista: la correcta era la opción más corta en el 52 % (EN) y el
+  58 % (ES) de las 86, y en el 56 % y el 73 % de las 116 reservadas del simulacro (el azar, ~25-33 %). La guarda de
+  longitud solo prohíbe «la más larga» y los escritores sobrecorrigieron. Por orden del dueño se arreglaron las dos:
+  un Workflow Sonnet (escritor, revisor, corrector) reescribió solo opciones de 26 de práctica y 53 reservadas,
+  sin tocar clave ni enunciado. Queda en 22 % / 28 % (práctica) y 28 % / 28 % (reservadas), a propósito no en 0:
+  «nunca la más corta ni la más larga» sería otra pista. Coste: 3,2 M + 4,3 M de tokens.
+- El cuarto §7 lo refutó: al reescribir, el prompt pedía quitar absolutos de los distractores, y algunos pasaron a
+  ser defendibles («Both models can receive the same risk rating…»). Un juez Sonnet repasó los 130 distractores
+  cambiados contra la fuente y su versión anterior: 33 debilitados, reparados en 28 preguntas (casi todos vuelven
+  al sentido original, con su «only»); la revisión de lo reparado dio 0 blocker, 0 major, 9 minor. 3,1 M de tokens.
+  Lección: en la variante de longitud, el absoluto que hace falso un distractor se conserva.
+
+## 2026-10-30 — ADR-86: serie 53 (Whetzy idéntico a las maquetas neón) y reels v3 y v4
+
+- Sesión `dreamy-faraday`, PR #371, que no toca código de la app.
+- Los 25 PNG neón del dueño pasan de la raíz de `frontend/` a `docs/design/neon/` con nombre por función y una guía
+  (`22c1974`).
+- ADR-86: el dueño autorizó directamente que esta sesión ejecute la serie 53, porque la otra estaba ocupada con #367.
+  Sustituye ADR-82 #3 y #4 en lo visual. 52.4, 52.5 y 52.7 pasan a la serie 53; 52.2 y 52.6 se quedan en la 52.
+- Ledger: serie 53 con 13 filas (53.0 DOING).
+- `marketing/reel-v3/`: el reel de certificación, regenerable con `build.sh`. Se comprobó byte a byte: el audio da
+  `1dc479cc…` y el MP4 `488a6310…`.
+- `marketing/reel-v4/`: reel «El requisito», de 40 s más un corte de 15 s.
+  - Voz: Kokoro, elegida por el dueño tras comparar edge-tts, Kokoro y XTTS-v2. La licencia CPML de XTTS solo la
+    acepta el dueño.
+  - Valeria: la foto del dueño, recortada con rembg.
+  - `verify4.py`: 0,0 ms de desfase en las 9 tomas de voz. Probado con MP4 mutados (audio +100 ms, vídeo +300 ms),
+    que fallan. Su primera versión no veía el audio retrasado; se corrigió.
+  - Segundo render idéntico byte a byte.
+
+## 2026-10-30 — 53.1: reacabado global neón (ADR-86)
+
+- Rama `claude/dreamy-faraday-ujauvq` reiniciada desde `master` (`2f988d7`, con #371 fusionado).
+- Tokens nuevos en `design-tokens.css`, en oscuro y claro: `--le-neon`, la línea fina y la fuerte, los halos,
+  `--le-card-bg`, la píldora cian `--le-cta-top/bottom/bg/glow` y el halo del fondo `--le-bg-aura`. El dial de
+  efectos a 0 y `prefers-reduced-transparency` apagan los halos. En claro, la regla se repite con
+  `:root[data-theme="light"]`, porque `:root` pierde por especificidad; la guarda lo comprueba.
+- Componentes comunes:
+  - Card, Surface, FocusCard y StatTile llevan la línea neón y el halo.
+  - Button primary es una píldora cian; secondary y ghost llevan la línea neón.
+  - QuestionCard: la opción elegida, en cian.
+  - BandChip lleva un borde de su color; IconTile, un halo del color del campo.
+  - La barra inferior flota, de cristal, con la pestaña activa en cian; la cabecera lleva la línea y píldoras con borde.
+- Guardas:
+  - `marco.52`, `components.superficies` y `tokens.superficies` pasan de la regla de ADR-82 #4 (sin borde, sin
+    cristal abajo) a la de ADR-86 #3.
+  - `tokens.contraste` mide el texto inverso sobre la píldora en los dos temas.
+  - Guarda nueva `tokens.neon`.
+  - 10 mutaciones a propósito, todas en rojo.
+- Vitest 1885/1885 (257 ficheros), `tsc -b` y oxlint limpios.
+- Visual: en `master` 88 de 88 en verde; con el cambio, 82 rojas, y las 6 que no cambian son de Acceso. Las 88 capturas
+  se regeneraron.
+- axe (WCAG 2.2 AA) en `/_ui`: 0 violaciones en oscuro y claro, a 390 y 1280. Las e2e con backend no corren aquí,
+  porque no hay Docker, y quedan para el nivel 2.
+- Comparativas `antes | después | maqueta` en `docs/ui-snapshots/53.1/`. Las tarjetas propias de cada pantalla (Hoy,
+  Practicar, Quiz, Liga) aún no llevan la línea neón: es el trabajo de sus oleadas.
+
+## 2026-10-30 — 53.2 (iconos): los iconos neón de ChatGPT, en WebP con su procedencia
+
+- 53.1 fusionada (#372, `d449c3e`) y `check-deployed` PASS 9/9 en whetzy.com. 53.0 y 53.1 pasan a DONE.
+- `scripts/iconos/hoja_a_webp.py`:
+  - detecta las celdas de cada hoja neón;
+  - quita el fondo con «color a alfa», sin la sombra oscura que en claro hacía un halo sucio;
+  - saca WebP de 160 px con la procedencia en XMP: IA, `proveedor: openai`, hoja, SHA-256 y celda.
+- 69 iconos: 22 de juego, 35 de rutas y 12 de estado nuevos (`StateIcon`, visibles en `/_ui`). SAA-C03 sale
+  de la variante 25, porque en la hoja 2 repetía el de CLF-C02. Los 57 SVG de Canva se retiran.
+- Las hojas originales conservan el C2PA de OpenAI (`caBX`, `c2pa` y `OpenAI` en el fichero). Los
+  términos de OpenAI dan 403 desde la sesión: se consultaron por búsqueda (Output del usuario; prohibido
+  presentarlo como hecho por una persona). Queda escrito en `design/iconos/PROCEDENCIA.md`.
+- `iconosPropios`:
+  - pasa a WebP;
+  - comprueba la procedencia en XMP y que el SHA-256 coincida con la hoja del repo;
+  - comprueba que no quede ningún SVG y que cada `StateIcon` tenga su icono;
+  - 5 mutaciones en rojo. Las dos primeras no se habían aplicado por un patrón mal escrito: rehechas, en
+    rojo.
+- Pendiente en 53.2: las piezas 3D (hoja 20) y las portadas.
+
+## 2026-10-30 — 53.2 (piezas 3D y portadas): cierre del arte neón
+
+- 53.2 (iconos) fusionada: #373 (`fae7a60`). `check-deployed` PASS 9/9, y `racha.webp` y `track10.webp` se sirven
+  como `image/webp`.
+- `hoja_a_webp.py --cajas` recorta cajas fijas sin quitar el fondo, para el arte a sangre.
+- 12 piezas 3D de la hoja 20 (320 px con alfa) y 3 portadas de la lámina maestra (programación, nube y seguridad)
+  en `frontend/public/arte/`, con la misma procedencia en XMP.
+- `components/common/NeonArt.tsx`:
+  - `DecorPiece`, la pieza decorativa;
+  - `TrackCover`, la portada de ruta. Usa arte si su campo lo tiene; si no, CSS con cuadrícula, halo del campo,
+    pedestal e icono. Fondo `--le-art-bg`, navy fijo en los dos temas.
+  - Visibles en `/_ui`. Ninguna pantalla los usa todavía: entran con 53.4 (Hoy) y 53.5 (Rutas).
+- Guardas:
+  - `iconosPropios` cubre también `public/arte` y los nombres de `DecorPiece`/`COVER_ART`;
+  - `neonArt.test.tsx` es nuevo;
+  - `uiKit.completo` pasa a 27 componentes;
+  - 4 mutaciones en rojo: falta una pieza, portada sin XMP, un campo sin arte en `COVER_ART` y el kit sin
+    `TrackCover`.
+- Vitest 1899/1899 (258 ficheros); `tsc` y oxlint limpios.
+- Visual 88/88 sin regenerar: no cambia ninguna pantalla.
+- axe 0 en `/_ui`, en oscuro y claro, y 0 imágenes rotas.
+
+## 2026-10-30 — 53.3 (primera parte): primer contacto en neón
+
+- 53.2 fusionada entera (#373, #374) con check-deployed PASS: pasa a DONE.
+- Landing:
+  - cabecera con la línea neón y la palabra «Whetzy» desde 380 px. La «Empieza gratis» de la maqueta en la
+    cabecera no se copia (ADR-80 §E: una por pantalla);
+  - cápsula de cifras en una línea;
+  - segunda frase del titular en cian (`HeroTitle`, sin tocar el texto);
+  - «Cómo funciona» con el icono de empezar;
+  - demo con línea cian y halo;
+  - selector de idioma neón.
+- Acceso, y por la hoja compartida Olvidé, Restablecer y Verificar:
+  - campos con la línea neón;
+  - foco cian con halo;
+  - error rojo con `aria-invalid`. Ningún campo lo pone aún: el error sigue siendo el aviso general;
+  - pestañas en píldora cian, conservando su canto (47.7);
+  - idioma y baldosa del logo con línea y halo.
+- Guarda nueva `neon.entrada.test.tsx` (9 tests; 4 mutaciones en rojo).
+- Vitest 1908/1908; `tsc` y oxlint limpios.
+- Visual: 16 en rojo, que son justo landing y Acceso en sus 16 combinaciones; las otras 72 en verde. Regeneradas.
+- Comparativa en `docs/ui-snapshots/53.3/`.
+- Pendiente de 53.3: el patrón B (ADR-82 #2, acceso con cuatro botones iguales y el correo en una subvista). Va
+  en un PR aparte porque cambia el flujo de acceso, no solo su aspecto.
+
+## 2026-10-30 — 53.3 (segunda parte): patrón B en Acceso
+
+- ADR-82 #2, prototipo `QFzXehavZ31DMTjBP6t2Sg`.
+- Con proveedores, la primera vista son solo botones de la misma forma: Apple (ADR-13, primero), Google, GitHub y
+  «Continuar con correo».
+- El correo abre su vista con «← Otras opciones», que vuelve sin perder lo escrito. Las pestañas no reinician la vista.
+  El error de un OAuth que vuelve (`?oauth_error`) se ve en la vista de métodos.
+- **Sin proveedores, el formulario sale directo, como siempre.** Es el caso de la app nativa (ADR-77), de
+  `/providers` caído y de CI y las e2e: `/providers` solo lista GitHub, Google y Apple con `client_id`
+  (`oauth.py:91`), y `registerUser` (44 ficheros) rellena el formulario.
+- Si la persona entró en el formulario mientras cargaban los proveedores, se queda en él: no se le quita de debajo.
+- i18n: `auth.continueWithEmail` y `auth.otherOptions`; sale `auth.orWithEmail`. Paridad ES/EN PASS.
+- Tests:
+  - `authScreen.ola2` cambia su regla («o con tu correo» → el correo es un botón más);
+  - `authScreen.patronB.test.tsx` es nuevo (7 tests; 5 mutaciones en rojo);
+  - `e2e-prod/ttfq.spec.ts` pulsa «Continuar con correo» cuando hay proveedores.
+- Vitest 1915/1915; `tsc` y oxlint limpios.
+- Visual 88/88 sin regenerar: simula `providers: []`, que es justo el caso del formulario directo.
+- axe 0 en las vistas de métodos y de correo, en oscuro y claro, con proveedores simulados.
+- Las e2e con backend no corren aquí (no hay Docker).
+
+## 2026-10-30 — 53.3 cerrada y 53.4: primer día en neón
+
+- **53.3 DONE.** El dueño fusionó el #376 (`92b0309`). `check-deployed` 9/9 PASS, y el bundle servido
+  (`index-BE639VmI.js`) lleva «Continuar con correo».
+- «Alta paso 2» de la fila 53.4 es la n.º 47 del inventario (`docs/design/neon/inventario-pantallas-actuales.png`):
+  el paso de elegir ruta del onboarding.
+- **Onboarding en patrón A** (ADR-82 #2, ADR-86). Los cinco pasos son `QuestionCard`, el componente de la 52.2a
+  que hasta hoy solo enseñaba `/_ui`:
+  - barra por segmentos; el de la certificación entra creciendo cuando aparece;
+  - baldosas con icono propio (libro, birrete, estrella; el de cada ruta; barras de nivel; diana y empezar);
+  - las rutas por campo, cada campo un grupo con nombre;
+  - las teclas 1–9 eligen y ← vuelve;
+  - «Volver» a la vista no pierde lo elegido.
+- Volver y cambiar de ruta, o volver a «Aprender», suelta la certificación que ya no vale. Antes no había vuelta
+  atrás y no podía pasar.
+- **Las baldosas pasan de radios a botones con `aria-pressed`.** Elegir avanza, así que es una acción. En un grupo de
+  radios las flechas mueven la selección, y aquí ← vuelve. Además, las e2e siguen eligiendo por el nombre del botón.
+- Sale `styles/onboarding.css`, la última hoja global de componente. Se ajustan tres guardas, declarado:
+  - `css.soloModulos`: la quita de la lista;
+  - `pressable.opciones`: el onboarding ya no tiene opciones de respuesta;
+  - `fxLevel.pulsar`: su caso pasa a la baldosa de `QuestionCard`, que ahora también se queda quieta con efectos 0.
+- **Prueba de nivel:**
+  - la pregunta va en la tarjeta neón y las opciones llevan la línea fina;
+  - la letra va en su círculo, como en el quiz de la maestra;
+  - el reloj de la intro es el icono de estados;
+  - el contador va en mono.
+- **Hoy:** la pieza 3D (`bloque_cubos`) junto al título y el calendario en «Hoy toca», como en la lámina maestra.
+- **Tests:**
+  - `onboarding.patronA` es nuevo (6 tests) y `neon.primerDia` también (5);
+  - `components.questionCard` cambia de radios a botones y suma grupos, texto y volver;
+  - en total, 14 mutaciones en rojo.
+- **Visual:** 4 pantallas nuevas (onboarding, onboarding-rutas, prueba-nivel y hoy-nuevo): 32 capturas nuevas y 8 de
+  Hoy regeneradas, 120 en total.
+- **axe:** `visual.spec` gana `WHETZY_VISUAL_AXE=1`, que pasa axe sobre la API simulada, sin base de datos. Da 0 en
+  las 40 del primer día. Se comprobó que vigila: con el texto de las baldosas sin contraste, las 4 en oscuro fallan
+  por `color-contrast`.
+- `e2e/helpers.ts`: un comentario citaba la clase `headline` de la hoja vieja y `e2e.selectoresVivos` lo leía como
+  selector vivo. Se reescribe sin el selector.
+- Las e2e con backend no corren aquí, porque no hay Docker: `alumno`, `onboarding*`, `mobileNoScroll` y `entrada`.
+  Eligen por nombre de botón y por `data-testid`, y los dos se conservan.
+
+## 2026-10-30 — 53.4 cerrada y 53.5: elegir y aprender en neón
+
+- **53.4 DONE.** El dueño fusionó el #378 (`db27d32`). `check-deployed` 9/9 PASS. El bundle servido es
+  `index-C5pWL1w0.js`; el onboarding va en un trozo aparte y no se comprobó su texto en producción.
+- **Dos decisiones del dueño** (2026-10-30, por pregunta en el chat):
+  - el camino es la **lista de la lámina 1**, en vez del zigzag de 47.4;
+  - el catálogo de rutas **gana el buscador** de la lámina.
+- «Catálogo» en la fila 53.5 es el catálogo de rutas (lámina 1, panel 4). `MarketplaceScreen` («Catálogo de cursos»)
+  no sale en ninguna maqueta y queda para la 53.12.
+- **Camino:**
+  - `SkillNode` es una fila neón: círculo con el icono, nombre, estado en palabras (ADR-60) y `›`. El `aria-label`,
+    `data-band`, `data-state`, `data-due` y `aria-pressed` no cambian, y se añade `data-testid="path-node"`.
+  - `ProgressMap`: sin carriles (`LANES` y `data-lane` fuera), con una línea discontinua que une los círculos. La
+    cabecera del módulo es una tarjeta neón (el bloqueado, apagado y con candado).
+  - El detalle es la tarjeta de «Detalle de habilidad»: icono, nombre en grande, «▷ Lección» y **«Practicar» en
+    cian** (`primary`; antes era el verde `success` de ADR-72).
+- **Catálogo de rutas:**
+  - buscador por nombre, en ES y EN y sin mayúsculas ni tildes (`normalizeSearch`), que se suma a los filtros. Sin
+    resultados dice «Ninguna ruta coincide con «…»» (`role="status"`). i18n: `tracks.searchPlaceholder` y
+    `tracks.searchEmpty`;
+  - filtros, campos y las pestañas Camino, Currículo y Glosario son píldoras, con la elegida en cian;
+  - las rutas, tarjetas neón con `›`;
+  - «¿Ya sabes algo de esto?» lleva la diana y más ancho.
+- **Lección:**
+  - la ✕ va en un círculo y los segmentos en cian;
+  - «EJEMPLO» y «CONCEPTO» son píldoras, y la tarjeta es neón;
+  - el código lleva números de línea por CSS (`::before`, `user-select: none`), que no se copian ni los lee el lector
+    de pantalla;
+  - la SALIDA va en una tarjeta verde con el icono de acierto, que sustituye al 📤.
+  - **Arreglado de paso:** la cabecera de la lección era `sticky` con `top: 0` y, al bajar, quedaba debajo de la
+    barra superior (fija), así que la ✕ y el progreso desaparecían. Ahora se pega bajo la barra.
+- **Tests:**
+  - cambiados, y se declara:
+    - `progressMap.skills`: «zigzag: cada nodo lleva su carril» pasa a «una fila por skill, sin carriles», y se
+      añade «candado y Practicar cian»;
+    - `skillNode`: el nombre y el estado se ven en la fila;
+    - `lessonScreen.icons`: 📤 pasa a `acierto.webp`;
+    - `e2e/capturas-47.spec.ts`: de `[data-lane]` a `path-node`;
+  - nuevos: `tracksScreen.buscador` (4 tests) y `neon.elegirAprender` (6 tests);
+  - 10 mutaciones, todas en rojo.
+- **Visual:**
+  - pantallas nuevas `catalogo-rutas` y `leccion` (16 capturas), y las 8 de `rutas` regeneradas: 136 en total;
+  - axe 0 en `rutas`, `catalogo-rutas` y `leccion`, en las 8 variantes de cada una (`WHETZY_VISUAL_AXE=1`).
+- **Sin correr aquí** (no hay Docker): las e2e con backend `aprender`, `accessibility`, `touchTargets`, `campos-16px`
+  y `capturas-47`. Usan `path-detail`, las pestañas por rol y el nombre de los botones, y todo eso se conserva.
+
+## 2026-10-30 — 53.6: practicar en neón
+
+- La rama sigue con el #379 (53.5) abierto. El dueño fusionó el #368 (dependabot npm) en `master` y el #379 pasó a
+  tener conflicto en el ledger: otra sesión había compactado las filas DONE en §W. Se fusionó `master` en la rama
+  (`e82c8a3`) con su formato: la 53.4 queda como DONE corta y su fila completa va a `LEDGER_HISTORY` §W. Antes del
+  push se corrieron `npm ci`, Vitest 1938/1938, `tsc`, oxlint y la suite visual (136/136).
+- **Quiz** (lámina 2):
+  - la cabecera se pega bajo la barra superior, en cristal. Con `top: 0` quedaba debajo de ella al bajar, el mismo
+    fallo que arregló la 53.5 en la lección;
+  - la ✕ va en su círculo y la barra en cian; el tiempo lleva el icono del reloj;
+  - las fichas de dificultad y XP son píldoras, y la pregunta va en la tarjeta neón;
+  - cada opción lleva la línea neón en reposo y la letra en un círculo; la elegida, cian con halo; el fallo, rojo con
+    su tinte.
+- **Acierto y fallo:** la explicación va entera en verde o en rojo, con el icono de acierto o de fallo. El tinte es
+  del 6 %: con el 10 %, axe dio `color-contrast` en el botón «Reportar un problema» en claro (4,47:1). Se arregló
+  antes del commit.
+- **«¿Salir?»:** tarjeta neón con el icono de salir. «Seguir» es la acción principal y «Salir» la secundaria. Antes
+  eran «ghost» y «danger»; la lámina pone Salir en contorno.
+- **Recuento:** las tres fichas son neón y llevan icono (acierto, racha y rayo).
+- **Ceremonia:** la tarjeta destacada, con el icono sobre el pedestal neón. No tiene captura visual: salta con
+  eventos de la sesión que `visual.spec` no simula.
+- **Tests:**
+  - `neon.practicar` nuevo (6 tests);
+  - 7 mutaciones, todas en rojo;
+  - Vitest 1944/1944.
+- **Visual:** pantallas nuevas `quiz-acierto`, `quiz-fallo` y `quiz-salir`, y `quiz-pregunta` y `quiz-resumen`
+  regeneradas: 160 en total. axe 0 en las 40 variantes del quiz.
+
+## 2026-10-30 — 53.5 y 53.6 cerradas; 53.7: volver mañana en neón
+
+- **53.5 y 53.6 DONE.** El dueño fusionó el #379 (`fd8f20f`). `check-deployed` 9/9 PASS, con el bundle
+  `index-1cB29Kkn.js`. Hubo una primera pasada en FAIL porque esperé al bundle equivocado: el anterior ya era el del
+  `master` previo (`ba343a2`). Sus filas completas van a `LEDGER_HISTORY` §W.
+- **Practicar** (maestra):
+  - cada modo es una tarjeta neón;
+  - el icono va en su círculo con la línea neón;
+  - la adaptativa lleva la diana de la maestra (antes, el cerebro) y línea y halo fuertes.
+- **Misiones** (lámina 1, «Hoy · misiones del día»):
+  - cada fila es neón, con un icono por tipo en su círculo. Los tipos son los de `gamification/service.py`:
+    `questions_answered` libro, `correct_answers` diana, `xp_earned` estrella y `perfect_combo` rayo;
+  - la completada va en verde, con el icono de acierto;
+  - la barra pasa a cian (antes, oro).
+- **Hoy:** la racha y el botón de las misiones son baldosas neón, y la llama va en su círculo.
+- **Tests:** `neon.volverManana` nuevo (5 tests), con 7 mutaciones, todas en rojo.
+- **Visual:**
+  - pantalla nueva `hoy-misiones` (las misiones desplegadas): 168 en total;
+  - `hoy`, `hoy-nuevo` y `practica` regeneradas;
+  - axe 0 en las 32 de Hoy y Practicar.
+  - A 390 px la barra inferior fija tapa el botón de las misiones: la prueba lo pulsa con el teclado y le quita el
+    foco antes de capturar.
+
+## 2026-10-31 — 53.8: certificarse en neón, y ampliación v2 del plan (ADR-86 #8)
+
+- **Ampliación v2.** El dueño mandó tres imágenes en el chat: la landing actual, dos hojas de iconos nuevas con una
+  guía de estilo y una maqueta nueva de la landing. Pidió llevar a toda la app lo que no tenemos. Contestó tres
+  preguntas:
+  - de la landing, el diseño sí y los datos de la app;
+  - los PNG originales los sube él;
+  - orden: cerrar la 53.8 y luego el sistema v2.
+
+  Va a ADR-86 #8 y a las filas 53.13 a 53.16. Las imágenes no están en el repo: llegan con los PNG del dueño.
+- **Examen en curso** (`ExamSitting`, lámina 3):
+  - la barra del reloj se pega bajo la barra superior y va en cristal. Con `top: 0` quedaba debajo, el mismo fallo que
+    el quiz en la 53.6;
+  - el reloj lleva el icono de estados;
+  - la opción, con la línea neón y la letra en un círculo; la elegida, cian con halo;
+  - la cuadrícula, con la línea neón, y la casilla actual en cian.
+- **Confirmar la entrega:** tarjeta destacada con el icono de entregar.
+- **Intro y resultado** (`MockExamScreen`, que comparte hoja con `TrackExamScreen`):
+  - el formato con la línea neón;
+  - el examen certificador, en tarjeta destacada;
+  - cada dominio, en tarjeta neón con la barra en cian;
+  - el porcentaje de aciertos, en cian.
+- **Preparación, Hoy por dominios (`GroupSummary`) y Checkout:** tarjetas con la línea neón. La opción elegida del
+  checkout suma el halo a su sombra de token, porque la guarda `checkout.eleccion` exige `--le-shadow-*`.
+- **Fuera de esta oleada:** `EvidenceScreen` es la página pública «Evidencia del motor», no la evidencia del alumno, y
+  queda para la 53.12. `CertificateScreen` ya hereda el neón de `Card` (53.1).
+- **Tests:** `neon.certificarse` nuevo (5 tests), con 7 mutaciones, todas en rojo.
+- **Visual:** cuatro pantallas nuevas del simulacro (`simulacro-intro`, `simulacro-curso`, `simulacro-confirmar` y
+  `simulacro-resultado`), 200 en total; `preparacion` regenerada.
+- **ADR-87, sistema de diseño global v2.** El dueño subió los tres PNG a la raíz de `frontend/` (`a22b08f`, con su
+  C2PA de OpenAI). Pasan a `docs/design/neon/v2/`, con el README. Después mandó una especificación de sistema de diseño
+  y pidió tomar lo coherente. Se adopta:
+  - dos bibliotecas, iconos y arte;
+  - la paleta v2, comprobando el contraste;
+  - Inter como única tipografía, lo que enmienda ADR-79 #6;
+  - espaciado de 8 px y radios, con el botón principal en píldora;
+  - halo solo en foco («si todo brilla, nada destaca»), en el token;
+  - movimiento en tokens;
+  - componentes globales, entre ellos un `QuestionOption` que unifica las 4 opciones duplicadas;
+  - efectos por flujo.
+
+  No se copian el logotipo ⚡, el chip «Beta», los testimonios, las cifras de uso, las etiquetas de popularidad ni los
+  precios distintos. Filas 53.13 a 53.17.
+- **`visual.spec`, `leccion`:** fallaba al azar (2 de 8) porque pulsar «Ver la salida» a veces desplaza la página. Ahora
+  se vuelve arriba antes de capturar, y pasa 8/8 en dos pasadas seguidas. El fallo venía de la 53.5 y ya estaba en
+  `master`.
+- **axe en Preparación:** era la primera vez que se pasaba, y encontró que la chapa «listo» (`.badgeReady`) daba 4,38:1
+  en claro, verde `#137649` sobre `--le-s3`. Ya estaba en `master` y no lo trajo esta oleada. Pasa a `--le-s2`, que da
+  4,82:1, y lo vigila `neon.certificarse`.
+- **Visual:** 200/200, con axe 0 en todas.
+
+## 2026-10-31 — 53.7 y 53.8 cerradas; 53.13 a): tokens del sistema v2 (ADR-87)
+
+- **53.7 y 53.8 DONE.** El dueño fusionó el #381 (`48f4d9e`). `check-deployed` 9/9 PASS. Sus filas completas van a
+  §W.
+- **53.13 a), los tokens.** Cambian a la vez todas las pantallas:
+  - **Paleta v2 en oscuro (ADR-87 #3):** superficie `#101A2E`, superficie elevada `#14213B`, primario `#00D5FF`,
+    neón `#287BFF`, violeta `#8B5CFF`, magenta `#EC4CFF`, texto `#F5F7FF` y `#A4B4D0`, borde `#203454`, éxito
+    `#22C55E`, error `#EF4444` y aviso `#F59E0B`. `tokens.contraste` pasa entero sin tocar los tokens `*-text`. El
+    tema claro no cambia de colores.
+  - **Inter única (#4):** `--le-font-display` pasa a `--le-font`, salen los `@font-face` de Bricolage y la
+    dependencia `@fontsource-variable/bricolage-grotesque` (una fuente web menos). JetBrains Mono se queda para el
+    código y las cifras.
+  - **Escala por papel:** `--le-fs-h1` a `--le-fs-legal`, con valores de móvil y de escritorio desde 768 px. Los
+    títulos usan un interlineado `tight`. Las pantallas que aún usan la escala antigua se pasan a la nueva en la 53.16.
+  - **Espaciado (#5):** `--le-space-4xl` (64) y `--le-space-5xl` (96). El margen lateral sube de 16 a 20 px.
+  - **Radios (#6):** tarjeta 16 (antes 20), modal 20 y contenedor 24. Los botones pasan a 12 px y peso 600; el
+    principal sigue en píldora.
+  - **Halo solo en el foco (#7):** `--le-neon-glow` pasa a ser la sombra de tarjeta, sin color, en los dos temas.
+    `--le-neon-glow-strong` sigue con el halo de marca. Con eso, el halo desaparece de todas las tarjetas normales de
+    golpe.
+  - **Movimiento (#8):** `--le-ease` es `cubic-bezier(0.2, 0.8, 0.2, 1)`, con duraciones de 100 (pulsar), 150
+    (pasar el ratón), 200 (pestaña), 250 (modal), 300 (página), 350 (tarjeta) y 6 s (flotar). Las transiciones de
+    siempre usan esas duraciones.
+- **Tests:**
+  - `tokens.v2` nuevo (18 tests);
+  - `tokens.neon` cambia «el halo va por color-mix» por «la tarjeta normal no lleva halo de color; el foco, sí»
+    (declarado);
+  - 8 mutaciones, todas en rojo.
+- **Visual:** antes de regenerar salía en rojo (comprobado con `hoy-nuevo`). Se regeneran las 200 capturas, con axe en
+  todas.
+
+## 2026-10-31 — 53.15 piloto: landing v2 y brillo A; 53.14: bibliotecas v2 extraídas
+
+- **El dueño decidió dos cosas en el chat:**
+  - «A, idéntico a los PNG»: el halo vuelve a todas las tarjetas.
+  - Empezar el piloto por la landing.
+- **Halo, opción A (ADR-87 #7, enmendado):**
+  - `--le-neon-glow` lleva otra vez la línea y el halo azul, en los dos temas.
+  - La línea neón sube del 55 al 72 %.
+  - `tokens.neon` cambia a «toda tarjeta lleva halo azul (decisión A)». Declarado.
+- **Bibliotecas v2 completas** (`scripts/iconos/extraer_v2.sh`, con la opción nueva `--alfa` de `hoja_a_webp.py`):
+  - los 18 objetos 3D de la hoja 32, en `arte/piezas/` (`DecorPiece`);
+  - los 33 iconos de la hoja 31 (16 «Básicos» y 17 «Avanzados»), en `iconos/v2/` (`IconV2`);
+  - los 51 se revisaron a ojo en hojas de contacto;
+  - `iconosPropios` comprueba que los nombres del tipo y los ficheros en disco coinciden;
+  - la guía de estilo y los avatares de la hoja 31 no se recortan: la guía va en tokens y los avatares son caras.
+- **Landing con la organización de `30-landing-v2.png`:**
+  - **Cabecera:** Inicio, Certificaciones, Planes y Preguntas frecuentes, «Entrar» en píldora y «Empieza gratis»
+    (antes no estaba en la barra; `landing.evidencia` cambia y se declara).
+  - **Hero:** una sola acción con flecha; la demo real de CLF-C02 dentro de un móvil con la nube del rayo y los
+    cubos de cristal; tres puntos con icono; las cifras en Inter.
+  - **«Prepara el examen que necesitas»:** las 7 áreas de la maqueta, rellenas con las 24 rutas reales y los
+    códigos de las 10 certificaciones vigentes (`lib/landingAreas.ts`, vigilado por `landingAreas.test.ts`). Rejilla
+    de 4 columnas con el arte en la octava celda.
+  - **Motor de aprendizaje:** el objeto nube, cubos y escudo, y 4 pasos con icono v2.
+  - **Planes:** el icono de cada plan, Pro destacado y los precios de `plans.ts`.
+  - **«Lo que puedes comprobar»:** ocupa el hueco de los testimonios, que no se inventan.
+  - **FAQ a dos columnas** con la tarjeta de cierre, y el pie.
+  - **Salen** la franja beta, «Lo que Whetzy hace distinto», el bloque de bandas de ejemplo (el mapa del examen
+    sigue en la demo al responder), `CertStrip.tsx` y `ReadinessExample.tsx`.
+- **No es idéntico, a propósito (ADR-87 #11):**
+  - el logo ⚡ y el chip «Beta»;
+  - 12.153 estudiantes, «65 exámenes» y «75 % mejora»;
+  - 9,99 $ (Pro cuesta 14,99 $);
+  - los testimonios y las estrellas;
+  - las redes del pie (no hay cuentas);
+  - el reloj y el «Pregunta 12 de 65» del móvil (la demo es una sola pregunta real, sin tiempo).
+- **El móvil del hero, con la forma de la maqueta** (lo pidió el dueño):
+  - arriba, «‹ CLF-C02 · Dominio 1» y «⏱ 90 min», la duración real del examen (sin cuenta atrás inventada);
+  - opciones con radio y «A. …»;
+  - «Marcar para revisar» funciona, con la clave `mockExam.flag` del simulacro;
+  - «Anterior» va desactivado, porque es la única pregunta;
+  - «Comprobar» (el `Button` común): se elige y luego se comprueba, como en el examen;
+  - `landing.evidencia` y `e2e/landing-movil` cambian al nuevo paso. Declarado.
+- **Lo que sigue distinto:**
+  - los planes tienen sus ventajas reales, más largas que las de la maqueta;
+  - el newsletter se queda en el pie.
+- **Tests:**
+  - `landingAreas` nuevo;
+  - la guarda de `IconV2` nueva;
+  - cambian (declarado) `landing.evidencia`, `landing.structure`, `neon.entrada`, `iconosPropios` y `tokens.neon`;
+  - 7 mutaciones, todas en rojo.
+
+## 2026-10-31 — 53.15: la landing con los acabados de la maqueta («replica todos los acabados»)
+
+- **#383 fusionado** (`23efe60`). `check-deployed` 9/9 PASS. La primera pasada de producción no se parecía lo bastante a
+  la maqueta: tenía la misma organización, pero el brillo, la escala, los botones y la altura eran otros. El dueño
+  pidió todos los acabados.
+- **Escritorio a escala de la maqueta.**
+  - **Escala:** la maqueta es una página de escritorio reducida a 1024 px. Cada medida va en `--u`, un píxel de esa
+    imagen, que vale 1,4 px a 1440 de ancho y es proporcional en el resto (mínimo 1,2 px). El texto tiene suelo
+    legible: 14 px el cuerpo y 11 px lo pequeño. Medidas sacadas sobre una cuadrícula encima del PNG:
+    - contenedor de 734;
+    - titular de 27;
+    - tarjetas de área de 175 × 107, con 12 de hueco;
+    - planes de 225 × 170;
+    - teléfono de 225, cortado abajo como en la maqueta.
+  - **Acabado:**
+    - los resplandores azules del hero y del motor;
+    - el arte de la nube con rayo y de los cubos a su tamaño;
+    - el interior del teléfono a escala.
+  - **Botón principal de toda la app:** `--le-cta-bg` pasa a un degradado de `#00D5FF` a `#287BFF`, como la maqueta. El
+    texto sigue oscuro, porque el blanco sobre cian no llega a AA; `tokens.contraste` está en verde.
+  - **Pie de área:** «N rutas» en vez de «N rutas de aprendizaje».
+- **Comprobado:**
+  - a 1024, 1280, 1440 y 1920 px no hay desplazamiento horizontal;
+  - el titular mide 32, 34, 38 y 49 px en esos anchos;
+  - en móvil (390 px) no cambia nada y la vista previa sigue empezando en y = 618.
+- **Distinto de la maqueta:**
+  - lo de ADR-87 #11;
+  - las ventajas reales de los planes, más largas;
+  - el newsletter del pie;
+  - «Comprobar», que no sale con una opción marcada de antemano.
+
+## 2026-10-31 — 53.18: ADR-88 y el primer contacto idéntico a la lámina derivada D1
+
+- **Decisiones del dueño:**
+  - «idéntico» es todo lo descrito en ADR-88;
+  - las pantallas sin maqueta se derivan (opción B);
+  - la lámina D1 queda **aprobada tal cual**;
+  - después de D1 va Hoy.
+- **Lámina D1:** `docs/design/neon/derivadas/d1-primer-contacto.{html,png}`. Se genera con
+  `scripts/disenio/render_laminas.cjs`.
+- **Construida:**
+  - **Acceso, vista de métodos:** marca en fila; tarjeta «Bienvenida» con la tagline como título y la nube con cubos
+    y escudo; pestañas en píldora; Google en su versión clara en los dos temas (sus guías lo permiten sobre fondo
+    oscuro); correo en neón.
+  - **Acceso, subvista de correo:** «‹ Otras opciones» arriba, campos translúcidos, idioma con borde cian y la
+    casilla de edad en línea.
+  - **Correo verificado:** el escudo con medalla sobre su pedestal.
+  - **¿Olvidaste tu contraseña?:** tarjeta con el candado.
+  - **Enlace enviado:** la nube con el libro.
+  - **Contraseña nueva:** tarjeta «Seguridad» con el escudo y la pista «Mínimo 8 caracteres».
+  - **Check dibujado de la serie 46:** sigue, junto al rótulo.
+- **Textos:**
+  - rótulos nuevos en ES y EN;
+  - `registerCta`, «Empezar a aprender»;
+  - `loginCta`, «Entrar» en ES y «Sign in» en EN, para no repetir el nombre de la pestaña «Log in»;
+  - `verifyEmail.success` se parte en título y cuerpo.
+- **Tests:**
+  - `fidelidad.d1` es nuevo;
+  - cambian, declarados: `authScreen.mfa`, por el texto; `neon.entrada`, por el campo
+    translúcido; `verifyEmailPage.lang` y `encabezados.errores`, por `successTitle`; `e2e/entrada.spec`, por
+    «Entrar» y «Sign in»;
+  - `visual.spec` gana `acceso-metodos`, `correo-verificado`, `olvide`, `olvide-enviado` y `contrasena-nueva`:
+    48 capturas con axe 0.
+- **Visual: el puntero.** `leccion` (oscuro, 390) y `quiz-salir` (ES, claro, 1280) fallaban unas veces sí y otras
+  no. La causa: tras el último clic, el ratón se quedaba encima de lo que aparecía en su sitio, y la captura salía
+  con hover o sin él. Ahora `visual.spec` lleva el puntero al borde derecho, a media altura, antes de capturar.
+  - Esas 3 referencias se regeneran: se habían grabado con hover.
+  - Las dos pantallas pasan 16/16 dos veces seguidas.
+  - La suite entera: 240/240 con axe.
+- **Verificación:**
+  - Vitest 1983/1983;
+  - `tsc` y oxlint, 0;
+  - `check_docs`, 0;
+  - las 5 mutaciones de `fidelidad.d1`, en rojo.
+
+## 2026-10-31 — 53.18: Hoy idéntica a la lámina 00
+
+- **Decisiones del dueño** (ADR-88: la función manda; pero estas las decidió él):
+  - «Hoy toca» va sin la línea «+10 XP por acierto…» y sin «Después» (ADR-80);
+  - «Tu estado» va compacta y sin Elo, ni siquiera en desarrollo (el Elo sigue en Estadísticas);
+  - el subtítulo sigue siendo «Tu ruta: … · Cambiar».
+- **Cabecera:**
+  - el saludo en blanco y en frase, no en rótulo;
+  - «Tu preparación» a 40 px, en una línea;
+  - la pieza 3D de 8 rem, superpuesta a la derecha a la altura del subtítulo.
+- **«Hoy toca»:** el rótulo en cian con su calendario; título de 24 px; texto de 17 px; botón de 56 px; borde neón.
+- **«Tu estado»:**
+  - tarjeta con la línea neón y el halo;
+  - el rótulo y el estado en píldora, en una fila, y la evidencia con su icono debajo;
+  - el detalle se despliega con la flecha, que tiene nombre accesible «Ver detalle» / «Ver menos» y gira al abrir.
+- **No copiado de la lámina:**
+  - el 👋 (los emoji los sustituyen iconos propios);
+  - la flecha de «Hoy toca», porque la tarjeta no es pulsable;
+  - la frase «Hoy es un gran día…» (decisión del dueño).
+  - La tira de racha y misiones sigue como estaba; la lámina solo enseña la línea de racha.
+- **Tests:**
+  - cambian, declarados, `homeScreen.evidencia` (sin XP ni «Después») y `homeScreen.eloLevel` (ahora vigila que
+    no haya Elo);
+  - capturas `hoy*` y `preparacion` regeneradas: 32 con axe 0.
+
+## 2026-10-31 — 53.18: Rutas con las láminas 00 y 01
+
+- **Paneles y pantallas:** el panel 4 de `01-lamina1-nucleo.png` («Catálogo de rutas») es la lista de
+  `TracksScreen`, y el panel 2 («Camino») es su detalle. La captura `catalogo` es el Marketplace, que no tiene
+  maqueta.
+- **Decisiones del dueño:**
+  1. **Cabecera del detalle:** «← Python» con la banda en píldora y, debajo, una línea con el tipo, los
+     módulos, las habilidades y «Es tu ruta» o «Hacer mi ruta». Sin la tarjeta grande ni su barra.
+  2. **Prueba de nivel** («¿Ya sabes algo de esto?»): a todo el ancho, con su icono y su flecha. El simulacro,
+     la preparación, el examen final, los proyectos y el playground van debajo, en una fila compacta que se
+     desliza.
+  3. **Filtros del catálogo:** una sola fila de píldoras sin recuentos («Todas», «Certificaciones» y los
+     campos que tienen rutas), que se excluyen entre sí. Sale el filtro «Aprender».
+  4. **Tarjetas del catálogo:** con la forma de la lámina, que es el icono 3D grande y suelto con su halo, la
+     línea de datos, las etiquetas de campo y tipo y la flecha. Los datos son los de hoy: «N preguntas · x/y
+     habilidades» (clave nueva `tracks.masteredOf`).
+- **Se queda como estaba:** el camino agrupado por módulos (la lámina enseña las habilidades sin cabecera de
+  módulo); es estructura real del currículo.
+- **Tests:**
+  - cambian, declarados:
+    - `tracksScreen.campos`: una fila, sin recuentos, filtros exclusivos;
+    - `tracksScreen.buscador`: el filtro es un botón, no una pestaña;
+    - `rutaActiva`: ya no hay pieza de foco; la cabecera es «← nombre» con la banda, y la prueba de nivel va
+      antes de la fila;
+    - `button.listaBlanca`: sale `fieldChip`;
+  - en `visual.spec` y `e2e/tienda-capturas`, la señal de «lista» de Rutas pasa a `path-node`, porque la barra
+    se fue;
+  - capturas `rutas` y `catalogo-rutas` regeneradas: 24 con axe 0.
+- **Entorno:** tras los reinicios, el servidor de desarrollo de las capturas servía código viejo; se arrancó uno
+  nuevo antes de regenerar.
+- **Verificación:** Vitest 1980/1980; `tsc`, oxlint y `check_docs` dan 0; visual 240/240 con axe.
+
+## 2026-10-31 — 53.18: Practicar con la lámina 00
+
+- **Medido contra la lámina 00** (3.er teléfono, x 669–961, escalado a 390 px) y comparado lado a lado con
+  `practica-es-dark-390`:
+  - título «Practicar» a 40 px en negro (`--le-fs-3xl`) y subtítulo en el color del texto;
+  - tarjetas de 140 px de alto y 20 px entre ellas;
+  - el icono pasa del círculo a una baldosa de 80 px con esquinas redondeadas y la línea neón, con el dibujo a
+    60 px;
+  - el texto ocupa hasta la flecha, como en la lámina: el título del modo a 20 px y la línea de datos a 13 px.
+    Así los títulos caben en una línea y la de Duelo en dos, igual que en la lámina.
+- **Se queda como estaba:** la cabecera común (sin campana, ADR-86) y los datos reales de cada modo («3
+  pendientes» o «Al día»).
+- **Tests:** cambia, declarado, `neon.volverManana` «el icono, en su círculo» por «en su baldosa»
+  (`--le-radius-card`); la mutación de vuelta al círculo sale en rojo. Capturas `practica*` regeneradas: 8 con
+  axe 0.
+- Vitest 1980/1980; `tsc` 0; oxlint 0; visual 240/240 sin regenerar.
+- **Repaso del dueño (mismo día):** el dibujo del icono crece a 76 px dentro de su baldosa de 80 (el WebP trae
+  un 24 % de margen transparente, así que el dibujo visible queda en unos 58 px, como en la lámina), y la
+  adaptativa suma `--le-cta-glow` a su halo, que el dial de efectos sigue apagando. La campana de la lámina no
+  se pone: la app no tiene pantalla de avisos (ADR-86).
+
+## 2026-10-31 — 53.18: Quiz con la lámina 02
+
+- **Comparado contra los paneles 8 (acierto), 9 (fallo), 10 (salir) y 13 (recuento)** de `02-lamina2-quiz.png`,
+  con el script nuevo `scripts/disenio/comparar_lamina.py` (recorte de la lámina a 390 px al lado de la captura).
+- **Decisiones del dueño (las cuatro recomendadas):**
+  1. **Barra propia:** mientras hay una pregunta en pantalla, la barra del quiz (✕, el modo centrado y ⚙)
+     sustituye a la de la app. `QuizScreen` pone `data-own-bar` en `<html>` y `TopBar.module.css` la oculta.
+     En el recuento vuelve, como en el panel 13; por eso es un estado del quiz y no una lista de pantallas.
+  2. **Datos:** fuera solo queda la píldora de XP. La dificultad y la racha van en pequeño junto a
+     «PREGUNTA» (clave nueva `quiz.questionEyebrow`). El botón EN se queda.
+  3. **Respuesta:** tarjeta compacta con el icono en su círculo, «¡Correcto!» o «Respuesta incorrecta» (clave
+     nueva `quiz.wrongTitle`), la explicación y los cubos 3D (`trio_cubos`) teñidos de verde o de rojo.
+     «¿Por qué?» y «Reportar» pasan a ser dos enlaces. Sale el aviso «Incorrecto» de arriba; la tarjeta es
+     `role="status"`.
+  4. **Recuento:** sin la tarjeta grande; la nota, pequeña sobre el título. Las acciones van en fila y la
+     encuesta al final.
+- **Además:**
+  - las opciones van dentro de la tarjeta de la pregunta;
+  - «¿Salir?» sustituye a la pregunta, que se oculta sin desmontarse para no perder lo escrito ni el estado de
+    un widget, con el icono en su baldosa y el texto partido en `quiz.exitTitle` y `quiz.exitBody`;
+  - la animación Lottie del veredicto va detrás de los cubos.
+- **Tests:**
+  - guarda nueva `fidelidad.quiz` (6), con 4 mutaciones en rojo: el aviso de vuelta, la barra de la app visible,
+    las opciones fuera de la tarjeta y las acciones en columna;
+  - cambian, declarados:
+    - `neon.practicar`: la cabecera se pega arriba;
+    - `quizScreen.v2`: el recuento sin pieza de foco, y `data-own-bar` con pregunta y sin ella en el recuento;
+    - `quizScreen.feedback46`: hay dos `role="status"` y el «+XP» es uno de ellos;
+  - `ReportQuestion` pasa a `size="sm"` y `WhyButton` a enlace (`data-open` cuando se abre).
+- **Resultados:**
+  - capturas `quiz-*` regeneradas, 40 con axe 0;
+  - Vitest 1986/1986, `tsc` 0, oxlint 0;
+  - visual 240/240 sin regenerar.
+
+## 2026-10-31 — 53.18: Lección con la lámina 02 (panel 7)
+
+- **Barra propia, como en el quiz.** La lámina pinta ✕, 🔥, ⚡ y ⚙ en una sola barra, con el progreso debajo. La
+  lección hace lo mismo: oculta la de la app (`data-own-bar`) y pinta su barra.
+  - La racha y el XP salen de `TopBarStats`, extraído de `TopBar.tsx` para que las dos barras muestren lo mismo.
+  - El hook compartido es `lib/ownBar.ts` (`useOwnBar`); el quiz lo usa también.
+- **Ejemplo:**
+  - sin la tarjeta que lo envolvía todo;
+  - el código va en su propia tarjeta neón y «Copiar código» dentro de ella, en su fila, para no tapar ninguna
+    línea;
+  - «Probar este código» pasa a enlace;
+  - la SALIDA va más alta, con su halo verde y el texto a 15 px.
+  - No se pierde ninguna función.
+- **Sigue distinto de la lámina:**
+  - el código no lleva colores de sintaxis (la app no tiene resaltador; meter uno es otra pieza);
+  - no hay línea de resumen bajo el título, porque la lección no tiene ese dato.
+- **Tests:** guarda nueva `fidelidad.leccion` (3), con 3 mutaciones en rojo. No cambia ningún test existente.
+  Capturas `leccion*` regeneradas, 8 con axe 0.
+- **Resultados:** Vitest 1989/1989, `tsc` 0, oxlint 0 y visual 240/240 sin regenerar.
+
+## 2026-10-31 — 53.18: Certificación con la lámina 03
+
+- **Decisiones del dueño (las tres recomendadas):**
+  1. **Entrada:** «‹ Certificación» (clave nueva `mockExam.hubTitle`) y dos tarjetas compactas, sin pestañas,
+     porque la app no tiene esas tres vistas.
+     - **Simulacro**, con la línea y el halo fuertes: icono, formato real, «Empezar» y la nota de las falladas.
+     - **Examen certificador:** icono, formato, precio y los botones de comprar, créditos y presentar, en pequeño.
+     - Las dos explicaciones largas van tras «Más información» (`mockExam.moreInfo`).
+  2. **Cuadrícula:** ya existía, plegada en un `<details>`; ahora está siempre a la vista, con el recuento debajo
+     y la actual en cian lleno.
+  3. **Resultado:**
+     - «X de Y aciertos» grande con el check, y el % debajo;
+     - por dominio, una fila compacta con el %, x/y, la barra y el peso en pequeño;
+     - el aviso de pocas preguntas sale una sola vez, encima de la lista.
+- **En curso**, como el quiz y la lección:
+  - barra propia con el título y el reloj (`useOwnBar`), y debajo «Pregunta n de N» con su barra;
+  - «Marcar para revisar» como enlace con su marcador;
+  - la confirmación sustituye a la pregunta, que se oculta sin desmontarse, con el título `confirmTitle` y la
+    acción principal arriba.
+- **Sigue distinto de la lámina:**
+  - la entrada y el resultado conservan la barra de la app;
+  - no hay «‹» durante el examen, porque no existe esa salida;
+  - las opciones llevan letra, no círculo de radio;
+  - la cuadrícula, con casillas de 44 px, tiene 7 columnas a 390 y no 10;
+  - los dominios no llevan icono propio, porque no hay un icono asignado a cada uno.
+- **Tests:**
+  - guarda nueva `fidelidad.certificacion` (4), con 4 mutaciones en rojo;
+  - cambian, declarados:
+    - `neon.certificarse`: la barra va arriba, y cada examen es una `.examCard` (la fuerte, la del simulacro);
+    - `button.listaBlanca`: entra la flecha `back` de `MockExamScreen`.
+- **Resultados:**
+  - capturas `simulacro-*` regeneradas, 32 con axe 0;
+  - Vitest 1994/1994, `tsc` 0, oxlint 0;
+  - visual completa sin regenerar: 239 en verde y 1 intermitente, `en · light · 1280 › quiz-fallo`. Falló una vez
+    con todo el contenido desplazado ~16 px y pasó al reintentar; repetida 32 veces (`--repeat-each 4`), 32/32.
+    Causa sin encontrar; queda anotada para vigilarla.
+
+## 2026-10-31 — 53.18: el resto de la app con el lenguaje neón (ADR-89)
+
+- **Decisión del dueño (ADR-89):** «procede con todo hasta el final, deja los test para el final […] toma el
+  control total y todas las decisiones». Las 25 pantallas sin maqueta se construyen sin lámina previa, con el
+  lenguaje que fijan las láminas 00–03 y D1.
+- **Cómo se hizo:**
+  - un brief del lenguaje con sus reglas: solo tokens, el botón común, halos que apaga el dial, datos reales y no
+    quitar funciones;
+  - 4 agentes en paralelo, cada uno con sus propios ficheros;
+  - Preparación la hice yo;
+  - integración, pruebas y revisión de capturas al final.
+- **Pantallas:**
+  - Onboarding, prueba de nivel (con barra propia), liga, duelo (con barra propia en curso) y perfil público;
+  - Yo, Estadísticas, Cartera, Pago y Certificado;
+  - examen de ruta, informe de dominio, evidencia, playground y proyecto (los dos con barra propia);
+  - Marketplace, Instructor, Legal, Estado, Borrar cuenta y Admin;
+  - Preparación.
+  - En todas: pieza de foco con línea y halo fuertes, una pieza 3D por pantalla principal, fichas de cifras,
+    filas-tarjeta, píldoras con la activa en cian y barras de 8 px.
+- **Cambios de comportamiento declarados:**
+  - la prueba de nivel tiene ahora una ✕ que vuelve a Hoy mientras se responde;
+  - la ✕ del duelo en curso vuelve a la lista sin cerrar nada en el servidor;
+  - en la liga hay una sola pieza de foco: el podio si estás en él y, si no, tu fila (`data-focus` en tu fila);
+  - en el examen de ruta, el «Volver» de la entrada pasa a ser la flecha «‹» de la cabecera.
+- **Incidencia durante el trabajo:** un agente usó `git stash` y `pop` unos 2 s, fuera de lo permitido. Comprobé
+  que los ficheros de los otros tres siguen con sus cambios (`git diff --stat` por fichero).
+- **Tests:**
+  - cambian, declarados:
+    - `button.listaBlanca`: las ✕ de prueba de nivel y duelo, y la «‹» del examen de ruta;
+    - `duo.resto47`: la tarjeta del marketplace en `--le-card-bg`;
+    - `neon.certificarse`: el resumen de Pago con línea fuerte;
+    - `leagueScreen.52`: la pieza de foco única, con su mutación en rojo;
+  - `quizScreen.v2` era intermitente bajo carga y queda arreglado de raíz:
+    - `data-own-bar` se espera con `waitFor`;
+    - `skills.mockReset()` en `beforeEach`, porque `clearAllMocks` no vacía la cola de `…Once` y un test cortado
+      contaminaba al siguiente;
+    - 3 pasadas seguidas en verde.
+- **Visual:**
+  - pantallas nuevas en la suite: `estadisticas`, `cartera`, `legal`, `estado` y `borrar-cuenta` (40 capturas);
+  - regeneradas, con axe 0: las 11 pantallas cambiadas o nuevas (88);
+  - corregido en Legal: a 390 px la pieza flotante partía el título en tres líneas.
+
+## 2026-10-31 — 53.19: sistema visual v3 del dueño (ADR-93)
+
+- **Decisiones aplicadas en los tokens**, que llegan así a toda la app:
+  - Manrope en local;
+  - la escala 32/24/18/16/14/12/11 y titulares a 800;
+  - la paleta;
+  - los cinco estados;
+  - la tarjeta a 20 de radio.
+- **Descartado por el dueño:** la barra superior de escritorio.
+- **Separado `--le-card`** (`#121E35`, el fondo de las tarjetas) de `--le-surface-2`. Con el valor del dueño en
+  s2, los escalones s1→s2 dejaban de distinguirse (`tokens.superficies`, 1,05:1).
+- **Tests:**
+  - cambian, declarados: `tokens.v2` (paleta, Manrope, tarjeta 20, y ahora fija también los estados y
+    `--le-card`);
+  - poner Inter y el dorado de nuevo da 2 en rojo.
+- **Coordinación:** aviso a `youthful-allen` por mensaje de que esta sesión toca los tokens y las fuentes.

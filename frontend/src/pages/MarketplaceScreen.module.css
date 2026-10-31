@@ -7,19 +7,33 @@
   margin: 0 auto;
 }
 
-.mktHead { margin-bottom: var(--le-space-md); }
+.mktHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--le-space-md);
+  margin-bottom: var(--le-space-lg);
+}
 
+.mktHeadText { display: grid; gap: var(--le-space-xs); min-width: 0; }
+
+/* 53.18 (lenguaje neón): título de página a 40 px y pieza 3D arriba a la derecha. */
 .mktTitle {
-  font-size: var(--le-fs-2xl);
+  font-size: var(--le-fs-3xl);
   font-weight: var(--le-fw-black);
+  line-height: var(--le-lh-tight);
+  letter-spacing: var(--le-ls-heading);
+  text-wrap: balance;
   margin: 0;
 }
 
 .mktSub {
-  color: var(--le-text-muted);
-  font-size: var(--le-fs-sm);
-  margin: 4px 0 0;
+  color: var(--le-text);
+  font-size: var(--le-fs-md);
+  margin: 0;
 }
+
+.mktPiece { flex: none; width: 120px; height: 120px; }
 
 .mktFilters {
   display: flex;
@@ -32,23 +46,35 @@
 .mktSearch {
   flex: 1 1 220px;
   min-width: 0;
-  padding: 10px 14px;
-  border: 1px solid var(--le-border);
-  border-radius: 10px;
-  background: var(--le-surface);
+  min-height: 48px;
+  padding: 10px 16px;
+  border: 1px solid var(--le-neon-line);
+  border-radius: var(--le-radius-lg);
+  background: var(--le-card-bg);
+  box-shadow: var(--le-shadow-inset);
   color: var(--le-text);
   font: inherit;
   font-size: var(--le-fs-fieldsm);
 }
 
-.mktTabs { display: flex; gap: 4px; }
+.mktSearch:focus-visible { border-color: var(--le-neon-line-strong); }
+
+/* 53.18 (lenguaje neón): filtros en píldoras; la activa, en el color de acción. */
+.mktTabs {
+  display: flex;
+  flex: 1 1 320px;
+  flex-wrap: wrap;
+  gap: var(--le-space-xs);
+}
 
 .mktTab {
-  padding: 8px 14px;
-  border: 1px solid var(--le-border);
-  border-radius: 999px;
-  background: var(--le-surface);
-  color: var(--le-text-muted);
+  flex: 1;
+  min-height: 44px; /* objetivo táctil (34.3, touchTargets.spec) */
+  padding: var(--le-space-xs) var(--le-space-md);
+  border: 1px solid var(--le-neon-line);
+  border-radius: var(--le-radius-full);
+  background: var(--le-card-bg);
+  color: var(--le-text-secondary);
   font: inherit;
   font-size: var(--le-fs-sm);
   font-weight: var(--le-fw-bold);
@@ -56,8 +82,8 @@
 }
 
 .mktTab.isActive {
-  background: var(--le-brand);
-  border-color: var(--le-brand);
+  border-color: transparent;
+  background: var(--le-cta-bg);
   color: var(--le-text-inverse);
 }
 
@@ -67,40 +93,62 @@
   padding: 0;
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-  gap: var(--le-space-sm);
+  gap: var(--le-space-lg);
 }
 
 .mktCard {
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  padding: 16px;
-  border: 1px solid var(--le-border);
-  /* El color del track entra por variable desde el componente: es un dato del
-     catálogo, no una decisión de esta hoja. */
-  border-top: 3px solid var(--mkt-accent, var(--le-brand));
+  gap: var(--le-space-xs);
+  padding: var(--le-space-md);
+  /* 53.18 (lenguaje neón): tarjeta con su línea y su halo; el relieve de 47.7
+     se queda solo en el botón principal (ADR-82 #5). */
+  border: 1px solid var(--le-neon-line);
   border-radius: var(--le-radius-card);
-  background: var(--le-surface);
-  /* 47.7 (ADR-72): el canto en relieve de las tarjetas; quieta, no se pulsa entera. */
-  box-shadow: 0 var(--le-depth) 0 var(--le-border);
+  background: var(--le-card-bg);
+  box-shadow: var(--le-shadow-inset), var(--le-neon-glow);
+}
+
+/* La única pieza de foco: el curso que ya empezaste. */
+.mktFocus {
+  border-color: var(--le-neon-line-strong);
+  background: var(--le-gradient-focus);
+  box-shadow: var(--le-shadow-inset), var(--le-neon-glow-strong), var(--le-cta-glow);
 }
 
 .mktCardTop {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 8px;
+  gap: var(--le-space-sm);
 }
 
-.mktIcon { font-size: var(--le-fs-xl); line-height: var(--le-lh-none); }
+/* La portada de la ruta, compacta a la izquierda del título. */
+.mktCover { flex: none; width: 88px; }
+
+.mktHeading {
+  display: grid;
+  gap: 2px;
+  flex: 1;
+  min-width: 0;
+}
+
+.mktField {
+  font-family: var(--le-font-mono);
+  font-size: var(--le-fs-xs);
+  font-weight: var(--le-fw-bold);
+  letter-spacing: var(--le-ls-caps);
+  text-transform: uppercase;
+  color: var(--le-text-secondary);
+}
 
 .mktBadge {
   font-size: var(--le-fs-xs);
   font-weight: var(--le-fw-bold);
-  padding: 2px 8px;
-  border-radius: 999px;
-  background: var(--le-surface-2, var(--le-border));
-  color: var(--le-text-muted);
+  padding: var(--le-space-2xs) var(--le-space-xs);
+  border: 1px solid var(--le-neon-line);
+  border-radius: var(--le-radius-full);
+  background: var(--le-s2);
+  color: var(--le-brand-text);
 }
 
 .mktCardTitle {
@@ -110,8 +158,8 @@
 }
 
 .mktCardMeta {
-  color: var(--le-text-muted);
-  font-size: var(--le-fs-xs);
+  color: var(--le-text-secondary);
+  font-size: var(--le-fs-sm);
   margin: 0;
 }
 
@@ -119,22 +167,22 @@
 
 .mktProgressTrack {
   flex: 1;
-  height: 6px;
-  border-radius: 999px;
-  background: var(--le-border);
+  height: 8px;
+  border-radius: var(--le-radius-full);
+  background: var(--le-s2);
   overflow: hidden;
 }
 
 .mktProgressFill {
   height: 100%;
-  border-radius: 999px;
-  background: var(--mkt-accent, var(--le-brand));
+  border-radius: var(--le-radius-full);
+  background: var(--le-cta-bg);
   transition: width 420ms cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .mktProgressLabel {
   font-size: var(--le-fs-xs);
-  color: var(--le-text-muted);
+  color: var(--le-text-secondary);
   white-space: nowrap;
 }
 
@@ -142,7 +190,7 @@
   display: flex;
   gap: 8px;
   margin-top: auto;
-  padding-top: 4px;
+  padding-top: var(--le-space-xs);
 }
 
 /* Empezar y Ver temario son el Button común (34.3): aquí solo el reparto. */
@@ -158,5 +206,6 @@
 
 @media (max-width: 640px) {
   .mkt { padding: var(--le-space-sm) var(--le-space-sm) 96px; }
+  .mktPiece { width: 96px; height: 96px; }
   .mktGrid { grid-template-columns: 1fr; }
 }

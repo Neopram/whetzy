@@ -3,6 +3,8 @@ import { useTranslation } from 'react-i18next';
 import { auth } from '../services/api';
 import { Button } from '../components/common/Button';
 import styles from './AuthScreen.module.css';
+import { DecorPiece } from '../components/common/NeonArt';
+import { BrandMark } from '../components/common/BrandMark';
 import { FormError } from '../components/common/FormError';
 import { DrawnCheck } from '../components/common/DrawnCheck';
 
@@ -50,9 +52,16 @@ export function ResetPasswordPage({ token, onSuccess }: Props) {
     <div className={styles.screen}>
       {/* Sin encabezado, un lector de pantalla no sabía en qué página estaba
           (axe por ruta, 34.8). Mismo bloque que Olvidé la contraseña. */}
-      <div className={styles.brand}>
-        <h1 className={styles.brandName}>{t('resetPassword.title')}</h1>
+      {/* 53.18 (lámina D1): marca arriba y la tarjeta destacada con el escudo. */}
+      <div className={styles.head}>
+        <span className={styles.logo}><BrandMark height={36} /></span>
+        <span className={styles.brandName}>Whet<span className={styles.brandAccent}>zy</span></span>
       </div>
+      <section className={styles.hero}>
+        <DecorPiece name="escudo_medalla" size={140} className={styles.heroPiece} />
+        <p className={styles.eyebrow}>{t('resetPassword.eyebrow')}</p>
+        <h1 className={styles.heroTitle}>{t('resetPassword.title')}</h1>
+      </section>
       <form className={styles.form} onSubmit={handleSubmit}>
         <label className={styles.field}>
           <span className={styles.label}>{t('resetPassword.newPasswordPlaceholder')}</span>
@@ -76,6 +85,7 @@ export function ResetPasswordPage({ token, onSuccess }: Props) {
             autoComplete="new-password"
           />
         </label>
+        {!error && <p className={styles.hint}>{t('resetPassword.minLength')}</p>}
         {error && <FormError className={styles.error} message={error}>⚠️ {error}</FormError>}
         <Button type="submit" size="lg" full disabled={loading} className={styles.submit}>{loading ? t('auth.loading') : t('resetPassword.submit')}</Button>
       </form>

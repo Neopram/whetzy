@@ -1,113 +1,44 @@
+/* 53.4 (ADR-86, patrón A de ADR-82 #2): el onboarding sobre el fondo con halo
+   del body; la pregunta va en una tarjeta neón. Las baldosas, la barra y los
+   textos son de QuestionCard. */
 .screen {
   min-height: 100dvh;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: var(--le-space-xl);
-  padding: var(--le-space-2xl) var(--le-space-xl);
-  max-width: 440px;
-  margin: 0 auto;
-  text-align: center;
-  background: var(--le-bg);
-}
-
-.logoWrap {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: var(--le-space-xs);
-}
-
-.logo {
-  width: 80px;
-  height: 80px;
-  border-radius: var(--le-radius-xl);
-  background: linear-gradient(135deg, var(--le-brand-2) 0%, var(--le-brand-dark) 100%);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: var(--le-fs-3xl);
-  box-shadow: var(--le-shadow-lg);
-}
-
-.logoText {
-  font-size: var(--le-fs-xl);
-  font-weight: var(--le-fw-black);
-  color: var(--le-brand-text);   /* sobre --le-surface; -deep da 2.75:1 en oscuro */
-  letter-spacing: var(--le-ls-heading);
-}
-
-.headline {
-  font-size: var(--le-fs-2xl);
-  font-weight: var(--le-fw-black);
-  color: var(--le-text);
-  line-height: var(--le-lh-tight);
-  max-width: 340px;
-}
-
-.sub {
-  font-size: var(--le-fs-base);
-  color: var(--le-text-secondary);
-  max-width: 320px;
-  line-height: var(--le-lh-relaxed);
-}
-
-.features {
-  list-style: none;
-  width: 100%;
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  place-content: center;
+  justify-items: center;
   gap: var(--le-space-md);
+  padding: var(--le-space-xl) var(--le-space-md);
 }
 
-.feature {
-  display: flex;
-  align-items: flex-start;
-  gap: var(--le-space-md);
-  background: var(--le-surface);
-  border: 2px solid var(--le-border);
-  border-radius: var(--le-radius-md);
-  padding: var(--le-space-md);
-  text-align: left;
-}
+.piece { flex: none; }
 
-.featureIcon {
-  font-size: var(--le-fs-2xl);
-  flex-shrink: 0;
-  line-height: var(--le-lh-none);
-}
-
-.featureTitle {
-  display: block;
-  font-size: var(--le-fs-base);
-  font-weight: var(--le-fw-black);
-  color: var(--le-text);
-  margin-bottom: 2px;
-}
-
-.featureDesc {
-  font-size: var(--le-fs-sm);
-  color: var(--le-text-secondary);
-}
-
-.cta {
+.card {
   width: 100%;
-  padding: var(--le-space-md);
-  border: none;
-  border-radius: var(--le-radius-md);
-  background: linear-gradient(135deg, var(--le-brand-2) 0%, var(--le-brand-dark) 100%);
-  color: var(--le-text-inverse);
-  font-size: var(--le-fs-md);
-  font-weight: var(--le-fw-black);
-  letter-spacing: var(--le-ls-caps);
-  cursor: pointer;
-  /* 47.1 (ADR-72 #1): el mismo relieve que el botón común. */
-  box-shadow: 0 var(--le-depth) 0 color-mix(in srgb, var(--le-brand-dark) 55%, var(--le-shadow-mix));
-  transition: transform var(--le-transition-press), box-shadow var(--le-transition-press);
+  max-width: 680px;
+  padding: clamp(var(--le-space-md), 4vw, var(--le-space-2xl));
+  border: 1px solid var(--le-neon-line);
+  border-radius: var(--le-radius-card);
+  background: var(--le-card-bg);
+  box-shadow: var(--le-shadow-inset), var(--le-neon-glow);
 }
 
-.cta:active {
-  transform: translateY(calc(var(--le-depth) - var(--le-depth-pressed)));
-  box-shadow: 0 var(--le-depth-pressed) 0 color-mix(in srgb, var(--le-brand-dark) 55%, var(--le-shadow-mix));
+/* El nivel de experiencia en barras: una, dos o tres encendidas. */
+.meter {
+  display: flex;
+  gap: 3px;
+  padding-block: var(--le-space-2xs);
+}
+
+.meter i {
+  width: 14px;
+  height: 6px;
+  border-radius: var(--le-radius-full);
+  background: var(--le-s3);
+}
+
+.meter i[data-on] { background: var(--le-brand); }
+
+.alert {
+  margin: 0;
+  color: var(--le-danger-text);
 }

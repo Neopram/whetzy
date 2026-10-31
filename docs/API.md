@@ -68,7 +68,7 @@ GET  /progress/skills             → skill mastery list (?track_id= filter) �
 GET  /progress/curriculum         → module/skill tree with BKT gates (?track_id= filter); per skill `lesson_seen`
                                      (lesson opened) and `practice_unlocked` (lesson seen, passed test-out or a module
                                      with a head start in the placement test; 43.5, ADR-65 D7/H.60) 🔒
-GET  /progress/predictions        → DKT probability per skill (?track_id= filter) 🔒
+GET  /progress/predictions        → track completion estimate: skills remaining, XP pace, days (?track_id= required) 🔒
 GET  /progress/risk               → churn risk score 🔒
 GET  /progress/decaying           → skills whose FSRS stability is decaying (?track_id= filter, 43.4) 🔒
 GET  /progress/thresholds         → canonical domain thresholds (mastery, module unlock) 🔒
@@ -243,7 +243,7 @@ POST   /push/streak-reminder      → trigger a streak reminder (debug/admin) �
 
 ```
 GET  /ml/version           → {version, accuracy, deployed_at} — current model info
-GET  /ml/ab-stats          → A/B cohort stats (BKT vs DKT) (admin)
+GET  /ml/ab-stats          → cohort stats (BKT vs DKT); since 51.6 selection is BKT for every cohort (admin)
 POST /ml/rollback          → roll back to previous model version (admin)
 ```
 

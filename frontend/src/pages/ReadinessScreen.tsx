@@ -1,3 +1,4 @@
+import { DecorPiece } from '../components/common/NeonArt';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { motion } from 'framer-motion';
@@ -7,6 +8,7 @@ import { useApi } from '../hooks/useApi';
 import { bandForDomain, examBand, MIN_EVIDENCE_ANSWERS } from '../lib/evidenceBand';
 import { ExamMap } from '../components/readiness/ExamMap';
 import { EvidenceMarks } from '../components/common/EvidenceMarks';
+import { RingGauge } from '../components/common/RingGauge';
 import { content as contentApi, exams, type CertificationReadiness, type DomainReadiness, type TrackRead } from '../services/api';
 import { RetiredCertNotice } from '../components/common/RetiredCertNotice';
 import { LeverCard } from '../components/readiness/LeverCard';
@@ -80,7 +82,9 @@ export function ReadinessScreen({ trackId, onExit }: Props) {
   return (
     <div className={styles.screen}>
       <header className={styles.header}>
-        <button type="button" className={styles.btnClose} onClick={onExit} aria-label={t('back')}>←</button>
+        <button type="button" className={styles.btnClose} onClick={onExit} aria-label={t('back')}>
+          <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="M15 5l-7 7 7 7" /></svg>
+        </button>
         <div>
           <p className={styles.eyebrow}>{track ? (lang === 'en' ? track.name_en : track.name_es) : ''}</p>
           <h1 className={styles.title}>{t('readiness.title')}</h1>
@@ -89,7 +93,10 @@ export function ReadinessScreen({ trackId, onExit }: Props) {
 
       <RetiredCertNotice trackId={trackId} />
 
-      <section className={styles.hero} aria-label={t('readiness.title')}>
+      {/* 52.3.4 (ADR-82): el veredicto es la pieza de foco; el mapa, aparte. */}
+      <section className={styles.hero} aria-label={t('readiness.title')} data-focus="brand">
+        {/* 53.18 (lenguaje neón, lámina 03): el veredicto con su pieza 3D. */}
+        <DecorPiece name="escudo_medalla" size={120} className={styles.heroArt} />
         <p className={styles.eyebrow}>{t('readiness.gaugeLabel')}</p>
         <p className={`${styles.bandName} ${band === 'strong' ? styles.bandStrong : ''}`} data-testid="readiness-band">
           {t(`bands.${band}`)}
@@ -103,6 +110,9 @@ export function ReadinessScreen({ trackId, onExit }: Props) {
             ? t('readiness.whyInsufficient', { n: MIN_EVIDENCE_ANSWERS })
             : t(`bands.why.${band}`)}
         </p>
+      </section>
+
+      <section className={styles.mapCard}>
         {/* ADR-80 (decisión B): el mapa del examen sustituye a la barra de
             recuentos de 47.4: un tramo por dominio, ancho = peso oficial,
             relleno = respuestas hacia la banda, color = la misma banda que
@@ -112,9 +122,16 @@ export function ReadinessScreen({ trackId, onExit }: Props) {
       </section>
 
       <section className={styles.unlock} aria-label={t('readiness.unlockBand')} data-testid="readiness-unlock">
-        <div className={styles.ring} style={{ '--p': toBandMax > 0 ? Math.round(((toBandMax - toBand) / toBandMax) * 100) : 0 } as React.CSSProperties} aria-hidden="true">
-          <span className={styles.ringValue}>{toBand}</span>
-        </div>
+        {/* 52.6a: el anillo cuenta respuestas hacia la banda de cada dominio
+            (hasta 7 por dominio), nunca el modelo (ADR-60). En el centro, las que faltan. */}
+        <RingGauge
+          value={toBandMax - toBand}
+          max={toBandMax}
+          size={72}
+          label={`${t('readiness.unlockBand')}: ${toBand > 0 ? t('readiness.unlockSub', { count: toBand }) : t('readiness.unlockDone')}`}
+        >
+          {toBand}
+        </RingGauge>
         <div>
           <p className={styles.unlockTitle}>{t('readiness.unlockBand')}</p>
           <p className={styles.unlockSub}>{toBand > 0 ? t('readiness.unlockSub', { count: toBand }) : t('readiness.unlockDone')}</p>

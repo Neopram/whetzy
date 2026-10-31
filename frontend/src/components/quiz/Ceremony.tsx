@@ -14,6 +14,7 @@ import { motion } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
 import { Button } from '../common/Button';
 import { GameIcon, type GameIconName } from '../common/AppIcon';
+import { DecorPiece } from '../common/NeonArt';
 import { emit } from '../../lib/feedbackFx';
 import { trackFxSkipped } from '../../lib/fxAnalytics';
 import { springs } from '../../lib/motion';
@@ -104,7 +105,11 @@ export function Ceremony({
         animate={{ scale: 1, opacity: 1 }}
         transition={springs.bouncy}
       >
-        <GameIcon name={ICON[event.type]} size={72} />
+        {/* 53.6 (lámina 2 «Fin de sesión»): el icono sobre su pedestal neón. */}
+        <span className={styles.hero}>
+          <GameIcon name={ICON[event.type]} size={72} />
+          <DecorPiece name="pedestal_redondo" size={128} className={styles.pedestal} />
+        </span>
         <h2 id="ceremony-title" className={styles.title}>{title(event, badgeName)}</h2>
         <Button type="button" full autoFocus onClick={() => close(true)}>
           {t('fx.ceremony.skip')}

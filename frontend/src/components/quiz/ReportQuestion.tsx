@@ -37,7 +37,7 @@ export function ReportQuestion({ questionId }: { questionId: string }) {
 
   if (status === 'closed') {
     return (
-      <Button type="button" variant="text" className={styles.alignStart} onClick={() => setStatus('open')} aria-controls={formId} aria-expanded={false}>
+      <Button type="button" variant="text" size="sm" className={styles.alignStart} onClick={() => setStatus('open')} aria-controls={formId} aria-expanded={false}>
         {t('quiz.report.button')}
       </Button>
     );
