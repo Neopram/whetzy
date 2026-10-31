@@ -2364,3 +2364,16 @@ lección; la lección corta no se toca.
 
 **Bloqueos.** Cualquier cambio de esquema, migración, cargador o pantalla (Fase 5 del plan) exige
 `[S1] NECESITO` en el issue #89 y aviso a la sesión de la serie 53 (dueña de la UI de Lección).
+
+## ADR-93 — Sistema visual v3: Manrope, escala 32/24/18/16/14/12/11, paleta y estados; sin barra de escritorio (DUEÑO, 2026-10-31; enmienda ADR-87 #3, #4 y #6)
+
+Decisiones que el dueño dio en el chat de la sesión `youthful-allen` y transcribió en `docs/design/neon/v3/README.md` (rama `claude/youthful-allen-i8k7zb-neon-v3`). En `dreamy-faraday` las mandó aplicar («procede») y descartó la barra superior de escritorio («descartalo Barra superior de escritorio»).
+
+| # | Decisión | Dónde |
+|---|---|---|
+| 1 | **Navegación:** la barra inferior sigue con 5 pestañas (Hoy, Rutas, Practicar, Ranking, Tú), sin «Tienda». **Sin barra superior de escritorio:** la app sigue siendo de una columna. | `BottomNav.tsx`, sin cambios |
+| 2 | **Manrope** es la única familia de la interfaz, alojada en local (`@fontsource-variable/manrope` 5.3.0) y sin CDN. Inter queda instalada solo para `scripts/generate-icons.mjs`, porque el icono y el logo oficiales no se tocan. | `global.css`, `--le-font` |
+| 3 | **Escala:** H1 32 · H2 24 · H3 de tarjeta 18 · secundario 16 · texto 14 · auxiliar 12 · etiquetas 11 (`--le-fs-3xl … xs`). Titulares a 800, que es el máximo de Manrope (`--le-fw-black`). | `design-tokens.css` |
+| 4 | **Paleta:** <br>- superficie `#101A30` y tarjetas `#121E35` (`--le-card`, aparte de `--le-surface-2` para que los escalones s1→s3 sigan distinguiéndose); <br>- bordes `#1D477A`; <br>- azul `#087BFF` y violeta `#885BFF`; <br>- texto `#F3F6FF` y `#A3B2CC`. <br>Fondo `#0A0E1A` y cian `#00D5FF`, sin cambios. | `design-tokens.css` |
+| 5 | **Estados (oscuro):** <br>- en desarrollo `#20C5F5`; <br>- fuerte `#20D99A`; <br>- evidencia insuficiente `#F16B73`; <br>- sin practicar `#8491A8`; <br>- en espera `#64748B`. <br>El rojo no indica «no practicado». En claro, los mismos papeles con tonos que pasan AA sobre blanco. | `--le-band-*` |
+| 6 | **Radios:** tarjeta principal 20 (`--le-radius-card`); estándar 16 y botón 12, sin cambios. | `design-tokens.css` |

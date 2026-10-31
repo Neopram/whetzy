@@ -4010,3 +4010,20 @@ Rama `claude/youthful-allen-i8k7zb-auditoria-tracks`, desde `origin/master` (no 
   - pantallas nuevas en la suite: `estadisticas`, `cartera`, `legal`, `estado` y `borrar-cuenta` (40 capturas);
   - regeneradas, con axe 0: las 11 pantallas cambiadas o nuevas (88);
   - corregido en Legal: a 390 px la pieza flotante partía el título en tres líneas.
+
+## 2026-10-31 — 53.19: sistema visual v3 del dueño (ADR-93)
+
+- **Decisiones aplicadas en los tokens**, que llegan así a toda la app:
+  - Manrope en local;
+  - la escala 32/24/18/16/14/12/11 y titulares a 800;
+  - la paleta;
+  - los cinco estados;
+  - la tarjeta a 20 de radio.
+- **Descartado por el dueño:** la barra superior de escritorio.
+- **Separado `--le-card`** (`#121E35`, el fondo de las tarjetas) de `--le-surface-2`. Con el valor del dueño en
+  s2, los escalones s1→s2 dejaban de distinguirse (`tokens.superficies`, 1,05:1).
+- **Tests:**
+  - cambian, declarados: `tokens.v2` (paleta, Manrope, tarjeta 20, y ahora fija también los estados y
+    `--le-card`);
+  - poner Inter y el dorado de nuevo da 2 en rojo.
+- **Coordinación:** aviso a `youthful-allen` por mensaje de que esta sesión toca los tokens y las fuentes.

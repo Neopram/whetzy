@@ -5,6 +5,18 @@ Versioning: [Semantic Versioning](https://semver.org/)
 
 ---
 
+## [Unreleased] — 2026-10-31 (Nueva tipografía y colores de estado)
+
+**ES**
+
+- Toda la app usa la tipografía Manrope, con una escala de tamaños más contenida.
+- Los estados de tus habilidades tienen colores nuevos: «en desarrollo» en cian, «fuerte» en verde, «evidencia insuficiente» en rojo suave y «sin practicar» en gris.
+
+**EN**
+
+- The whole app now uses the Manrope typeface, with a tighter type scale.
+- Skill states have new colours: "developing" in cyan, "strong" in green, "insufficient evidence" in soft red and "not practised" in grey.
+
 ## [Unreleased] — 2026-10-31 (Toda la app con el diseño neón)
 
 **ES**
