@@ -49,6 +49,102 @@ Versioning: [Semantic Versioning](https://semver.org/)
   documentation, which is linked as their source; almost all of them show code whose output was checked by running
   it, and 5 are exercises you complete and run in the browser.
 
+## [Unreleased] — 2026-10-31 (Certificación con el diseño aprobado)
+
+**ES**
+
+- La entrada al simulacro y al examen certificador, en dos tarjetas compactas.
+- Durante el examen, la cuadrícula de preguntas está siempre a la vista para saltar a cualquiera.
+- El resultado dice primero cuántas has acertado, con una fila por dominio.
+
+**EN**
+
+- The mock exam and certifying exam entry, in two compact cards.
+- During the exam, the question grid is always visible to jump to any question.
+- The result leads with how many you got right, with one row per domain.
+
+## [Unreleased] — 2026-10-31 (Lección con el diseño aprobado)
+
+**ES**
+
+- La lección lleva su propia barra con la racha y el XP, y el ejemplo de código va en su tarjeta con «Copiar» dentro.
+
+**EN**
+
+- Lessons have their own bar with the streak and XP, and the code example sits in its own card with "Copy" inside.
+
+## [Unreleased] — 2026-10-31 (Quiz con el diseño aprobado)
+
+**ES**
+
+- Durante el quiz, su propia barra arriba y las opciones dentro de la tarjeta de la pregunta.
+- La respuesta, en una tarjeta compacta con «¿Por qué?» y «Reportar» como enlaces.
+- El recuento final, más corto, con las dos acciones en fila.
+
+**EN**
+
+- During a quiz, its own bar at the top and the options inside the question card.
+- The answer, in a compact card with "Why?" and "Report" as links.
+- The final tally, shorter, with both actions side by side.
+
+## [Unreleased] — 2026-10-31 (Practicar con el diseño aprobado)
+
+**ES**
+
+- Practicar tiene tarjetas más altas, cada modo con su icono en una baldosa y el texto a todo el ancho.
+
+**EN**
+
+- Practice has taller cards, each mode with its icon on a tile and the text across the full width.
+
+## [Unreleased] — 2026-10-31 (Rutas con el diseño aprobado)
+
+**ES**
+
+- El catálogo de rutas tiene una sola fila de filtros y tarjetas con su icono 3D, sus datos y sus etiquetas.
+- Cada ruta abre con su nombre y su estado arriba, y la prueba de nivel bien a la vista.
+
+**EN**
+
+- The track catalogue has a single row of filters and cards with their 3D icon, data and tags.
+- Each track opens with its name and state at the top, and the placement test in plain view.
+
+## [Unreleased] — 2026-10-31 (Hoy con el diseño aprobado)
+
+**ES**
+
+- Hoy tiene el diseño aprobado: título grande, «Hoy toca» con un solo mensaje claro y «Tu estado» compacto, con tu estado en una etiqueta y el detalle al tocar la flecha.
+
+**EN**
+
+- Today has the approved design: a large title, «Today» with one clear message and a compact «Where you stand», with your state as a label and the detail behind the arrow.
+
+## [Unreleased] — 2026-10-31 (acceso con el diseño nuevo)
+
+**ES**
+
+- Crear cuenta, entrar, verificar el correo y recuperar la contraseña tienen el diseño nuevo: tarjeta destacada con su objeto 3D, pestañas en píldora y campos más claros.
+- El botón de Google se ve en su versión clara.
+
+**EN**
+
+- Sign-up, sign-in, email verification and password recovery get the new design: a featured card with its 3D object, pill tabs and clearer fields.
+- The Google button uses its light version.
+
+## [Unreleased] — 2026-10-31 (la portada, a escala del diseño aprobado)
+
+**ES**
+
+- En ordenador, la portada guarda las proporciones del diseño aprobado en cualquier ancho de pantalla.
+- La portada tiene más luz: resplandores azules, el teléfono iluminado y el arte 3D a su tamaño.
+- El botón principal de toda la app pasa a un degradado de cian a azul.
+
+**EN**
+
+- On desktop, the home page keeps the proportions of the approved design at any screen width.
+- The home page has more light: blue glows, the lit phone and the 3D art at full size.
+- The main button across the app becomes a cyan-to-blue gradient.
+
 ## [Unreleased] — 2026-10-31 (portada nueva y brillo neón en todas las tarjetas)
 
 **ES**

@@ -5,6 +5,7 @@ import { ApiError, auth, type OAuthProvider, type RegisterPayload } from '../ser
 import { ForgotPasswordPage } from './ForgotPasswordPage';
 import { initialAuthMode } from '../lib/authRedirect';
 import { BrandMark } from '../components/common/BrandMark';
+import { DecorPiece } from '../components/common/NeonArt';
 import { Button } from '../components/common/Button';
 import styles from './AuthScreen.module.css';
 import { FormError } from '../components/common/FormError';
@@ -253,15 +254,32 @@ export function AuthScreen({ onAuthed }: Props) {
   const conMetodos = providers.length > 0;
   const verCorreo = !conMetodos || vista === 'correo';
 
+  // 53.18 (lámina D1, ADR-88): en la subvista de correo arriba va «‹ Otras opciones»;
+  // en el resto, la cabecera con la marca y la tarjeta de bienvenida con su pieza 3D.
+  const subvistaCorreo = conMetodos && vista === 'correo';
+
   return (
     <div className={styles.screen}>
-      <div className={styles.brand}>
-        <div className={styles.logo}>
-          <BrandMark height={40} />
-        </div>
-        <h1 className={styles.brandName}>Whet<span className={styles.brandAccent}>zy</span></h1>
-        <p className={styles.tagline}>{t('auth.tagline')}</p>
-      </div>
+      {subvistaCorreo ? (
+        <>
+          <h1 className="visually-hidden">Whetzy</h1>
+          <Button type="button" variant="text" className={styles.otherOptions} onClick={() => { setVista('metodos'); setError(null); }}>
+            <span aria-hidden="true">‹ </span>{t('auth.otherOptions')}
+          </Button>
+        </>
+      ) : (
+        <>
+          <div className={styles.head}>
+            <span className={styles.logo}><BrandMark height={36} /></span>
+            <h1 className={styles.brandName}>Whet<span className={styles.brandAccent}>zy</span></h1>
+          </div>
+          <section className={styles.hero}>
+            <DecorPiece name="nube_cubos_escudo" size={150} className={styles.heroPiece} />
+            <p className={styles.eyebrow}>{t('auth.eyebrow')}</p>
+            <p className={styles.heroTitle}>{t('auth.tagline')}</p>
+          </section>
+        </>
+      )}
 
       <div className={styles.tabs}>
         <button
@@ -358,11 +376,6 @@ export function AuthScreen({ onAuthed }: Props) {
 
       {verCorreo && (
       <form className={styles.form} onSubmit={handleSubmit} onFocusCapture={() => { enFormulario.current = true; }}>
-        {conMetodos && (
-          <Button type="button" variant="text" className={styles.otherOptions} onClick={() => { setVista('metodos'); setError(null); }}>
-            ← {t('auth.otherOptions')}
-          </Button>
-        )}
         {mode === 'register' && (
           <>
             <label className={styles.field}>
@@ -441,7 +454,7 @@ export function AuthScreen({ onAuthed }: Props) {
         )}
 
         {mode === 'register' && (
-          <label className={styles.field} style={{ flexDirection: 'row', alignItems: 'center', gap: '0.5rem' }}>
+          <label className={`${styles.field} ${styles.check}`}>
             <input
               type="checkbox"
               checked={ageConfirmed}

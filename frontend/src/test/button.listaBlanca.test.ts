@@ -32,6 +32,8 @@ const PROPIOS: Record<string, Record<string, string>> = {
   'pages/HomeScreen.tsx': { missionsToggle: 'desplegable de misiones de la tira (aria-expanded, ADR-75)' },
   'pages/LandingScreen.tsx': { langBtn: 'bandera de idioma (aria-pressed)' },
   'pages/LessonScreen.tsx': { btnClose: 'icono de cerrar' },
+  // 53.18 (lámina 03): la flecha «‹» de la cabecera «Certificación».
+  'pages/MockExamScreen.tsx': { back: 'icono de volver' },
   'pages/MarketplaceScreen.tsx': { mktTab: 'pestaña del catálogo' },
   'pages/PlacementScreen.tsx': { cls: 'opción de respuesta (clase según acierto)' },
   'pages/PlaygroundScreen.tsx': {
@@ -59,8 +61,7 @@ const PROPIOS: Record<string, Record<string, string>> = {
   'pages/ReadinessScreen.tsx': { btnClose: 'icono de volver' },
   'pages/StatsScreen.tsx': { row: 'fila de skill' },
   'pages/TracksScreen.tsx': {
-    filter: 'filtro Aprender/Certificación (chip)',
-    fieldChip: 'chip de campo',
+    filter: 'filtro del catálogo: Todas, Certificaciones o un campo (chip, 53.18)',
     trackItem: 'fila de ruta del catálogo',
     placement: 'tarjeta de prueba de nivel o de examen de módulo',
     examCard: 'tarjeta de examen',
