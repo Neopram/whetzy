@@ -1,8 +1,10 @@
 /**
  * 53.7 (ADR-86, maestra «Practicar» y lámina 1 «Hoy · misiones del día»):
  * volver mañana en neón. Fija lo que esta oleada decide y no vigila otra guarda:
- * - Practicar: cada modo, una tarjeta neón con el icono en su círculo; la
- *   adaptativa (diana, como la maestra), con la línea y el halo fuertes;
+ * - Practicar: cada modo, una tarjeta neón con el icono en su baldosa; la
+ *   adaptativa (diana, como la maestra), con la línea y el halo fuertes.
+ *   53.18 (lámina 00, ADR-88): el icono pasa del círculo a la baldosa de
+ *   esquinas redondeadas que dibuja la lámina;
  * - misiones: fila neón con un icono por tipo en su círculo; la completada,
  *   en verde con el acierto; la barra, en cian;
  * - Hoy: la racha y las misiones, baldosas neón; la llama en su círculo.
@@ -26,8 +28,8 @@ describe('53.7: Practicar', () => {
     expect(a).toContain('var(--le-neon-glow-strong)');
   });
 
-  it('el icono, en su círculo; la adaptativa lleva la diana', () => {
-    expect(regla(p, '.icon')).toContain('border-radius: var(--le-radius-full);');
+  it('el icono, en su baldosa (53.18, lámina 00); la adaptativa lleva la diana', () => {
+    expect(regla(p, '.icon')).toContain('border-radius: var(--le-radius-card);');
     expect(src('pages/PracticeScreen.tsx')).toMatch(/id: 'adaptive',[\s\S]{0,80}icon: 'diana'/);
   });
 });

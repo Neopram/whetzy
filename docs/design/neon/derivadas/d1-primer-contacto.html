@@ -1,0 +1,156 @@
+<!doctype html>
+<!-- Lámina derivada D1 · Primer contacto (ADR-88 #4, decisión B del dueño, 2026-10-31).
+     Pantallas sin maqueta propia, compuestas con la gramática de las láminas 00–03 y los tokens reales.
+     Textos: los de src/i18n/es/common.json. Se convierte en PNG con scripts/disenio/render_laminas.cjs. -->
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>D1 · Primer contacto</title>
+<link rel="stylesheet" href="../../../../frontend/src/styles/design-tokens.css">
+<style>
+@font-face { font-family: 'Inter'; font-weight: 100 900; src: url('../../../../frontend/node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2') format('woff2-variations'); }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: #050812; font-family: var(--le-font); color: var(--le-text); padding: 48px; }
+h1.titulo { font-size: 28px; font-weight: 800; margin-bottom: 6px; }
+p.sub { color: var(--le-text-secondary); font-size: 15px; margin-bottom: 32px; }
+.fila { display: flex; gap: 40px; align-items: flex-start; }
+.cap { text-align: center; color: var(--le-text-secondary); font-size: 14px; font-weight: 600; margin-top: 14px; }
+.tel {
+  width: 390px; height: 844px; border-radius: 48px; overflow: hidden; position: relative;
+  border: 2px solid color-mix(in srgb, var(--le-brand) 80%, transparent);
+  box-shadow: 0 0 24px color-mix(in srgb, var(--le-brand) 45%, transparent), 0 0 80px -10px color-mix(in srgb, var(--le-neon) 70%, transparent);
+  background:
+    radial-gradient(120% 45% at 50% 0%, color-mix(in srgb, var(--le-neon) 22%, transparent), transparent 70%),
+    linear-gradient(color-mix(in srgb, var(--le-neon) 5%, transparent) 1px, transparent 1px) 0 0 / 32px 32px,
+    linear-gradient(90deg, color-mix(in srgb, var(--le-neon) 5%, transparent) 1px, transparent 1px) 0 0 / 32px 32px,
+    var(--le-bg);
+  padding: 0 22px;
+}
+.estado { display: flex; justify-content: space-between; padding: 16px 12px 0; font-size: 15px; font-weight: 600; }
+.cab { display: flex; align-items: center; gap: 10px; margin-top: 18px; }
+.cab img { width: 40px; height: 40px; }
+.cab b { font-size: 26px; font-weight: 800; letter-spacing: -0.02em; }
+.volver { display: inline-flex; align-items: center; gap: 8px; margin-top: 22px; color: var(--le-brand-text); font-weight: 600; font-size: 16px; }
+.tarjeta {
+  position: relative; margin-top: 18px; padding: 20px; border-radius: 18px;
+  border: 1px solid var(--le-neon-line); box-shadow: var(--le-neon-glow);
+  background: linear-gradient(180deg, color-mix(in srgb, var(--le-neon) 14%, transparent), color-mix(in srgb, var(--le-s1) 70%, transparent));
+}
+.tarjeta.fuerte { border-color: var(--le-neon-line-strong); box-shadow: var(--le-neon-glow-strong); }
+.rot { font-size: 12px; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: var(--le-brand-text); }
+.grande { font-size: 27px; font-weight: 800; line-height: 1.15; margin-top: 8px; letter-spacing: -0.01em; }
+.texto { color: var(--le-text-secondary); font-size: 15px; line-height: 1.45; margin-top: 8px; }
+.pieza { position: absolute; right: -14px; top: -26px; width: 150px; filter: drop-shadow(0 0 18px color-mix(in srgb, var(--le-neon) 60%, transparent)); }
+.pestanas { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; padding: 5px; margin-top: 18px; border-radius: 999px; border: 1px solid var(--le-neon-line); background: color-mix(in srgb, var(--le-s1) 70%, transparent); }
+.pestanas span { text-align: center; padding: 11px 0; border-radius: 999px; font-weight: 700; font-size: 15px; color: var(--le-text-secondary); }
+.pestanas .on { background: var(--le-cta-bg); color: var(--le-text-inverse); box-shadow: var(--le-cta-glow); }
+.btn { display: flex; align-items: center; justify-content: center; gap: 10px; height: 54px; border-radius: 999px; font-weight: 700; font-size: 16px; margin-top: 12px; }
+.btn.cta { background: var(--le-cta-bg); color: var(--le-text-inverse); box-shadow: var(--le-cta-glow); }
+.btn.sec { border: 1px solid var(--le-neon-line-strong); color: var(--le-text); background: color-mix(in srgb, var(--le-s1) 70%, transparent); box-shadow: var(--le-neon-glow); }
+.btn.google { background: #fff; color: #1f1f1f; }
+.btn.google i { font-style: normal; font-weight: 800; font-size: 20px; background: conic-gradient(#ea4335 0 25%, #fbbc05 0 50%, #34a853 0 75%, #4285f4 0); -webkit-background-clip: text; color: transparent; }
+.campo { margin-top: 12px; }
+.campo label { display: block; font-size: 11px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: var(--le-text-secondary); margin-bottom: 6px; }
+.campo div { height: 50px; border-radius: 14px; border: 1px solid var(--le-neon-line); background: color-mix(in srgb, var(--le-bg) 70%, transparent); display: flex; align-items: center; padding: 0 16px; color: var(--le-text-muted); font-size: 16px; }
+.campo div.foco { border-color: var(--le-brand); box-shadow: var(--le-neon-glow-strong); color: var(--le-text); }
+.campo .idiomas { height: auto; border: 0; padding: 0; background: none; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.campo .idiomas span { height: 46px; border-radius: 14px; display: grid; place-items: center; font-weight: 700; border: 1px solid var(--le-neon-line); }
+.campo .idiomas .on { border-color: var(--le-brand); color: var(--le-brand-text); box-shadow: var(--le-neon-glow-strong); }
+.check { display: flex; align-items: center; gap: 10px; margin-top: 14px; font-size: 14px; color: var(--le-text-secondary); }
+.check i { width: 20px; height: 20px; border-radius: 6px; border: 2px solid var(--le-brand); background: var(--le-brand); display: grid; place-items: center; color: var(--le-text-inverse); font-style: normal; font-size: 13px; font-weight: 900; }
+.legal { margin-top: 16px; text-align: center; font-size: 12.5px; color: var(--le-text-muted); }
+.legal u { color: var(--le-brand-text); text-decoration: none; }
+.centro { display: grid; justify-items: center; text-align: center; margin-top: 90px; position: relative; z-index: 0; }
+.heroe { width: 210px; filter: drop-shadow(0 0 30px color-mix(in srgb, var(--le-neon) 70%, transparent)); }
+.pedestal { width: 240px; margin-top: -120px; position: relative; z-index: -1; }
+.enlace { text-align: center; margin-top: 18px; color: var(--le-brand-text); font-weight: 600; }
+</style>
+</head>
+<body>
+<h1 class="titulo">D1 · Primer contacto</h1>
+<p class="sub">Derivada (ADR-88 #4): sin maqueta propia, con la gramática de las láminas 00–03. Textos reales de la app; ES, oscuro, 390 px.</p>
+<div class="fila">
+
+<div><div class="tel">
+  <div class="estado"><span>9:41</span><span>●●● ▮</span></div>
+  <div class="cab"><img src="../../../../frontend/public/favicon.svg" alt=""><b>Whetzy</b></div>
+  <div class="tarjeta fuerte" style="margin-top:26px">
+    <img class="pieza" src="../../../../frontend/public/arte/piezas/nube_cubos_escudo.webp" alt="">
+    <div class="rot">Bienvenida</div>
+    <div class="grande" style="max-width:220px">El motor que te aprende mientras aprendes</div>
+  </div>
+  <div class="pestanas"><span class="on">Crear cuenta</span><span>Iniciar sesión</span></div>
+  <div style="margin-top:26px">
+    <div class="btn google"><i>G</i>Continuar con Google</div>
+    <div class="btn sec">✉&nbsp; Continuar con correo</div>
+  </div>
+  <p class="legal">Al continuar aceptas los <u>Términos</u> y la <u>Política de privacidad</u>.</p>
+</div><p class="cap">Acceso · métodos</p></div>
+
+<div><div class="tel">
+  <div class="estado"><span>9:41</span><span>●●● ▮</span></div>
+  <div class="volver">‹ Otras opciones</div>
+  <div class="pestanas"><span class="on">Crear cuenta</span><span>Iniciar sesión</span></div>
+  <div class="campo"><label>Nombre</label><div class="foco">Ana</div></div>
+  <div class="campo"><label>Usuario</label><div>tu_usuario</div></div>
+  <div class="campo"><label>Correo electrónico</label><div>tu@correo.com</div></div>
+  <div class="campo"><label>Contraseña</label><div>Mínimo 8 caracteres</div></div>
+  <div class="campo"><label>Idioma</label><div class="idiomas"><span class="on">Español</span><span>English</span></div></div>
+  <div class="check"><i>✓</i>Confirmo que tengo 16 años o más</div>
+  <div class="btn cta" style="margin-top:18px">Empezar a aprender</div>
+</div><p class="cap">Acceso · correo</p></div>
+
+<div><div class="tel">
+  <div class="estado"><span>9:41</span><span>●●● ▮</span></div>
+  <div class="cab"><img src="../../../../frontend/public/favicon.svg" alt=""><b>Whetzy</b></div>
+  <div class="centro">
+    <img class="heroe" src="../../../../frontend/public/arte/piezas/escudo_medalla.webp" alt="">
+    <img class="pedestal" src="../../../../frontend/public/arte/piezas/pedestal_redondo.webp" alt="">
+    <div class="rot" style="margin-top:8px">Correo verificado</div>
+    <div class="grande">Email verificado.</div>
+    <p class="texto">Ya tienes acceso completo.</p>
+  </div>
+  <div class="btn cta" style="margin-top:34px">Continuar</div>
+</div><p class="cap">Correo verificado</p></div>
+
+<div><div class="tel">
+  <div class="estado"><span>9:41</span><span>●●● ▮</span></div>
+  <div class="volver">‹ Volver</div>
+  <div class="tarjeta fuerte" style="margin-top:24px">
+    <img class="pieza" src="../../../../frontend/public/arte/piezas/candado_medalla.webp" alt="" style="width:140px">
+    <div class="rot">Tu cuenta</div>
+    <div class="grande" style="max-width:220px">¿Olvidaste tu contraseña?</div>
+    <p class="texto">Te mandamos un enlace para restablecerla.</p>
+  </div>
+  <div class="campo" style="margin-top:22px"><label>Correo electrónico</label><div class="foco">ana@correo.com</div></div>
+  <div class="btn cta" style="margin-top:20px">Enviar</div>
+</div><p class="cap">¿Olvidaste tu contraseña?</p></div>
+
+<div><div class="tel">
+  <div class="estado"><span>9:41</span><span>●●● ▮</span></div>
+  <div class="volver">‹ Volver</div>
+  <div class="centro" style="margin-top:70px">
+    <img class="heroe" src="../../../../frontend/public/arte/piezas/nube_libro.webp" alt="" style="width:190px">
+    <div class="rot" style="margin-top:18px">Enlace enviado</div>
+    <div class="grande">Revisa tu correo</div>
+    <p class="texto">Si ana@correo.com tiene una cuenta, te llegará un enlace para restablecer la contraseña.</p>
+  </div>
+</div><p class="cap">Revisa tu correo</p></div>
+
+<div><div class="tel">
+  <div class="estado"><span>9:41</span><span>●●● ▮</span></div>
+  <div class="cab"><img src="../../../../frontend/public/favicon.svg" alt=""><b>Whetzy</b></div>
+  <div class="tarjeta fuerte" style="margin-top:26px">
+    <img class="pieza" src="../../../../frontend/public/arte/piezas/escudo_medalla.webp" alt="" style="width:140px">
+    <div class="rot">Seguridad</div>
+    <div class="grande" style="max-width:220px">Elige una contraseña nueva</div>
+  </div>
+  <div class="campo" style="margin-top:22px"><label>Nueva contraseña</label><div class="foco">••••••••••</div></div>
+  <div class="campo"><label>Confirmar</label><div>Confirmar</div></div>
+  <p class="texto" style="font-size:13px">Mínimo 8 caracteres</p>
+  <div class="btn cta" style="margin-top:20px">Cambiar</div>
+</div><p class="cap">Contraseña nueva</p></div>
+
+</div>
+</body>
+</html>

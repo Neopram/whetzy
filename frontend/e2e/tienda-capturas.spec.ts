@@ -193,7 +193,7 @@ const PANTALLAS: Pantalla[] = [
     },
     listo: '[data-testid="readiness-band"]',
   },
-  { id: '05-rutas', abre: (p, l) => nav(p, l, l.tracks), listo: '[role="progressbar"]' },
+  { id: '05-rutas', abre: (p, l) => nav(p, l, l.tracks), listo: '[data-testid="path-node"]' }, // 53.18: sin barra en la cabecera
   { id: '06-liga', abre: (p, l) => nav(p, l, l.ranking), listo: '[data-testid="league-rows"]' },
 ];
 
