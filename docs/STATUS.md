@@ -3824,3 +3824,35 @@ Rama `claude/youthful-allen-i8k7zb-auditoria-tracks`, desde `origin/master` (no 
   - cambian, declarados, `homeScreen.evidencia` (sin XP ni «Después») y `homeScreen.eloLevel` (ahora vigila que
     no haya Elo);
   - capturas `hoy*` y `preparacion` regeneradas: 32 con axe 0.
+
+## 2026-10-31 — 53.18: Rutas con las láminas 00 y 01
+
+- **Paneles y pantallas:** el panel 4 de `01-lamina1-nucleo.png` («Catálogo de rutas») es la lista de
+  `TracksScreen`, y el panel 2 («Camino») es su detalle. La captura `catalogo` es el Marketplace, que no tiene
+  maqueta.
+- **Decisiones del dueño:**
+  1. **Cabecera del detalle:** «← Python» con la banda en píldora y, debajo, una línea con el tipo, los
+     módulos, las habilidades y «Es tu ruta» o «Hacer mi ruta». Sin la tarjeta grande ni su barra.
+  2. **Prueba de nivel** («¿Ya sabes algo de esto?»): a todo el ancho, con su icono y su flecha. El simulacro,
+     la preparación, el examen final, los proyectos y el playground van debajo, en una fila compacta que se
+     desliza.
+  3. **Filtros del catálogo:** una sola fila de píldoras sin recuentos («Todas», «Certificaciones» y los
+     campos que tienen rutas), que se excluyen entre sí. Sale el filtro «Aprender».
+  4. **Tarjetas del catálogo:** con la forma de la lámina, que es el icono 3D grande y suelto con su halo, la
+     línea de datos, las etiquetas de campo y tipo y la flecha. Los datos son los de hoy: «N preguntas · x/y
+     habilidades» (clave nueva `tracks.masteredOf`).
+- **Se queda como estaba:** el camino agrupado por módulos (la lámina enseña las habilidades sin cabecera de
+  módulo); es estructura real del currículo.
+- **Tests:**
+  - cambian, declarados:
+    - `tracksScreen.campos`: una fila, sin recuentos, filtros exclusivos;
+    - `tracksScreen.buscador`: el filtro es un botón, no una pestaña;
+    - `rutaActiva`: ya no hay pieza de foco; la cabecera es «← nombre» con la banda, y la prueba de nivel va
+      antes de la fila;
+    - `button.listaBlanca`: sale `fieldChip`;
+  - en `visual.spec` y `e2e/tienda-capturas`, la señal de «lista» de Rutas pasa a `path-node`, porque la barra
+    se fue;
+  - capturas `rutas` y `catalogo-rutas` regeneradas: 24 con axe 0.
+- **Entorno:** tras los reinicios, el servidor de desarrollo de las capturas servía código viejo; se arrancó uno
+  nuevo antes de regenerar.
+- **Verificación:** Vitest 1980/1980; `tsc`, oxlint y `check_docs` dan 0; visual 240/240 con axe.

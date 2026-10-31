@@ -52,7 +52,7 @@ Cada pantalla de `frontend/src/pages/` con la maqueta que la define:
 |---|---|---|
 | Landing | `v2/30-landing-v2.png` (y la antigua `11-landing.png` a 390 px) | escritorio, oscuro |
 | Hoy (`HomeScreen`) | `00`, `01` (Hoy de certificación y misiones) | 390, oscuro. **Construida idéntica a `00` (53.18, #384)** |
-| Rutas, catálogo, camino y detalle (`TracksScreen`) | `00`, `01` | 390, oscuro |
+| Rutas, catálogo, camino y detalle (`TracksScreen`) | `00`, `01` | 390, oscuro. **Construida con `01` (53.18, #384)** |
 | Practicar (`PracticeScreen`) | `00` | 390, oscuro |
 | Quiz, resumen, fin de sesión y recuento (`QuizScreen`) | `00`, `02` | 390, oscuro |
 | Lección (`LessonScreen`) | `02` (salida) | 390, oscuro |

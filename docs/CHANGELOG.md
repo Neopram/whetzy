@@ -5,6 +5,18 @@ Versioning: [Semantic Versioning](https://semver.org/)
 
 ---
 
+## [Unreleased] — 2026-10-31 (Rutas con el diseño aprobado)
+
+**ES**
+
+- El catálogo de rutas tiene una sola fila de filtros y tarjetas con su icono 3D, sus datos y sus etiquetas.
+- Cada ruta abre con su nombre y su estado arriba, y la prueba de nivel bien a la vista.
+
+**EN**
+
+- The track catalogue has a single row of filters and cards with their 3D icon, data and tags.
+- Each track opens with its name and state at the top, and the placement test in plain view.
+
 ## [Unreleased] — 2026-10-31 (Hoy con el diseño aprobado)
 
 **ES**

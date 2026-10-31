@@ -259,7 +259,8 @@ const PANTALLAS: Pantalla[] = [
     },
     listo: '[data-testid="summary-grade"]',
   },
-  { id: 'rutas', signedIn: true, url: '/', abre: async (p) => { await goto(p, 'tracks'); }, listo: '[role="progressbar"]' },
+  // 53.18: la cabecera de la lámina ya no lleva barra; la pantalla está lista cuando sale el camino.
+  { id: 'rutas', signedIn: true, url: '/', abre: async (p) => { await goto(p, 'tracks'); }, listo: '[data-testid="path-node"]' },
   { id: 'perfil', signedIn: true, url: '/', abre: async (p) => { await goto(p, 'profile'); }, listo: 'h1:has-text("Ana")' },
   { id: 'liga', signedIn: true, url: '/', abre: async (p) => { await goto(p, 'league'); }, listo: '[data-testid="league-rows"]' },
   // 52.3 (§7): las tres pantallas de la serie que no tenían baseline.
