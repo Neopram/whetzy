@@ -48,6 +48,22 @@ async def test_ab_stats_returns_both_cohorts(client, owner) -> None:
 
 
 @pytest.mark.asyncio
+async def test_ab_stats_never_claims_a_live_dkt_arm(client, owner, monkeypatch) -> None:
+    """§7 de 51.6: sin brazo DKT en la selección, la API no anuncia un A/B.
+    Por defecto nadie cae en «dkt»; y aunque el entorno ponga DKT_AB_RATIO,
+    la respuesta dice que el brazo no está activo."""
+    from app.core.config import settings
+
+    data = (await client.get(f"{ML}/ab-stats", headers=_h(owner))).json()
+    assert data["dkt"]["users"] == 0
+    assert data["selection_arm_active"] is False
+    monkeypatch.setattr(settings, "DKT_AB_RATIO", 1.0)
+    data = (await client.get(f"{ML}/ab-stats", headers=_h(owner))).json()
+    assert data["dkt"]["users"] >= 1
+    assert data["selection_arm_active"] is False
+
+
+@pytest.mark.asyncio
 async def test_ab_stats_shape(client, owner) -> None:
     resp = await client.get(f"{ML}/ab-stats", headers=_h(owner))
     assert resp.status_code == 200

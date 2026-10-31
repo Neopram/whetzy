@@ -200,7 +200,7 @@ Misma estrategia, orientada a CTOs y L&D managers globales.
 ### Dev.to y Hashnode (blog técnico de Whetzy)
 
 **Serie de artículos EN:**
-1. "How we built a BKT+FSRS+Elo+DKT adaptive engine for Python learning"
+1. "How we built an adaptive Python learning engine: BKT, FSRS, Elo — and why we retired DKT's A/B cell" (publicado; título actualizado el 2026-10-29)
 2. "Why Spanish-language AI education is a $30B opportunity nobody is capturing"
 3. "Building a Knowledge Tracing system with PyTorch from scratch"
 4. "The math behind FSRS: optimal spaced repetition for programming concepts"

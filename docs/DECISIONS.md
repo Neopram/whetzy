@@ -2129,6 +2129,25 @@ recomendaciones». Las firmas de ADR-78 y ADR-80 van en sus propias ADR.
 | 7 | La rama «DKT» del A/B se retira ahora (opción B, dueño 2026-10-27): sin torch en producción es una media móvil (`services/dkt.py`) y el A/B no compara lo que dice; el LSTM vuelve con datos del piloto (H.10). | `requirements.txt` sin torch. |
 | 8 | **La banda de una skill cuenta solo la práctica** (dueño, 2026-10-28), como la puerta de `is_mastered` (ADR-63): un duelo mueve el dominio pero no da banda por sí solo. Las marcas siguen contando todas las respuestas (H.65); lo que falta para la banda, solo práctica. La regla vive en `core/mastery.evidence_band` y la app la recibe en `/progress`. | Antes, 7 respuestas de duelo pintaban banda en la app y el servidor decía que faltaba evidencia (`lib/evidenceBand.ts` contaba `attempts`; `quiz.py:188-191`). |
 
+## ADR-82 — Serie 52: la interfaz al nivel gráfico de las referencias; dirección 52.0 aprobada (DUEÑO, 2026-10-28)
+
+**Origen.** La sesión `f95cda43` comparó Whetzy con cinco maquetas de referencia que adjuntó el dueño y propuso una
+serie de 22–30 PR en 6 oleadas. La llamó «serie 50», pero ese número ya estaba usado. Esta sesión (`youthful-allen`)
+la contrastó con el repo, montó las maquetas de 52.0 y se las enseñó al dueño en PNG. Las referencias son de terceros
+y no entran al repo.
+
+| # | Decisión | Hechos |
+|---|---|---|
+| 1 | Es la **serie 52** y va **tras la 51** (dueño: «Serie 52 tras la 51»). | `ledger.py series 50` ya existía: 50.1 = #350 |
+| 2 | Los patrones A (onboarding, una pregunta por pantalla) y B (acceso con cuatro botones de la misma forma y el correo en una subvista) van **dentro de la serie**, en 52.4.2 y 52.5.2. | Prototipo: `whetzy-patrones.html`, artifact `QFzXehavZ31DMTjBP6t2Sg` |
+| 3 | La serie la ejecuta esta sesión; la otra queda en solo lectura. | — |
+| 4 | **Dirección 52.0 aprobada.** El dueño vio las 10 pantallas de dirección, las 27 restantes y la landing, y respondió «me gusta absolutamente todo» (2026-10-28). La sesión lo lee como un sí a las tres preguntas de 52.0, porque las maquetas ya las aplican: el cristal solo en la barra superior, el color de campo solo en iconos y nodos, y el brillo solo en la pieza de foco. También lo lee como un sí a lo que las maquetas cambian: el botón primario en cian de marca (hoy verde), la lección sin barra superior, el logotipo en texto y el selector «ES / EN» en la landing, y una pieza de foco por tramo visible en la landing. **Si alguno de esos puntos no era la intención, se cambia aquí antes de su fila.** | `docs/ui-snapshots/52.0-direccion/` |
+| 5 | Se mantienen: ADR-60 (sin porcentajes del modelo; las maquetas sustituyen «dominada desde el 95 %» del informe por un umbral de respuestas), ADR-72 (el relieve solo en botones primarios y nodos de ruta), la paleta Obsidian y no la de Duolingo, y el arte en este orden: CSS/SVG propio → conectores → Adobe Stock con un sí del dueño por lote. La mascota queda fuera (ADR-67 D2). | — |
+| 6 | **52.6**, el pedido del dueño de anillos, porcentajes y tiempo «a lo avanzado»: (a) anillos y barras solo con datos observables, el acierto por dominio con su n y el intervalo de Wilson; (b) la «probabilidad de aprobar» como rango, tras una bandera `calibrated_display` que hoy vale siempre `false` (H.10). Esto **enmienda ADR-60** y se propone aparte, para que el dueño lo firme antes de su PR; (c) el «tiempo activo» (la suma de `response_time_ms` con tope por respuesta), solo en Estadísticas y nunca como pieza principal. | `exam_pass_predictor.py` sin API; `Response.response_time_ms` |
+| 7 | El cristal **reutiliza el dial de efectos que ya existe**, `<html data-fx>` (47.2, ADR-72 #3; `lib/fxLevel.ts`, `global.css`): se apaga con `data-fx="0"` y con `prefers-reduced-transparency: reduce`. El plan pegado proponía un `data-fx` nuevo, que habría chocado con este. | Visto en código el 2026-10-28 |
+| 8 | La landing entra en la serie como **52.7**: el plan pegado la dejaba fuera, pero el dueño aprobó su maqueta. | `landing.html`, `landing-390-*.png` |
+| 9 | **Coordinación con la sesión de lanzamiento** (`dreamy-faraday`, 2026-10-28, a petición del dueño: «que no existan conflictos»):<br>• Su anexo «serie 50 — interfaz al nivel gráfico de las referencias» queda **sustituido por esta serie 52**. La numeración 50.x es la del ledger (50.1 = #350), y los nombres del anexo no se usan: aquí van `--le-s0..3`, `--le-field-*` y `--le-glass-bg/filter`.<br>• La ADR siguiente, la del examen certificador desbloqueable con créditos (aclara ADR-58), es la **ADR-83**.<br>• Su PR de créditos no necesita migración: `CertificationPurchase` ya tiene `source` y `external_ref`. Si alguna sesión abre una, la que se fusione en segundo lugar reapunta su `down_revision`. La 51.5 (`20261028_response_selection`) cuelga de `20261027_project_sub_unique`.<br>• Ficheros: la pantalla de acceso al examen certificador es de esa sesión hasta que se fusione su PR; 52.4.3 la rediseña después, desde `master`. El ledger y DECISIONS los toca esta serie; esa sesión los cambia por «Delta» en su PR. | Verificado en `master` el 2026-10-28: `models/exam.py` (`source` String 20, `external_ref` String 128) y `services/mastery_report.py:89` (`spend_fifo`) |
+
 ## ADR-83 — El examen certificador se cobra ya y también se desbloquea con créditos (DUEÑO, 2026-10-28; aclara ADR-58)
 
 **Origen.** La sesión de lanzamiento (`dreamy-faraday`) recogió la decisión del dueño de cobrar la
@@ -2144,4 +2163,97 @@ lo confirmó aquí el 2026-10-28: «Sí, ahora» y un precio de 3.000 créditos.
 | 5 | Con el cobro apagado, desbloquear responde 409 `certification_unlock_not_required` sin cobrar, porque el examen ya es gratis. Sin banco reservado responde 409 `certification_not_available`, también sin cobrar. | idem |
 | 6 | La app nativa no lo ofrece, como no ofrece el pago (ADR-77). Si una tienda lo permitiera con créditos ganados, lo decide el dueño. | `MockExamScreen.tsx`, `canSell()` |
 | 7 | **Pendiente de S4 y del dueño:** las condiciones de los créditos (`docs/legal/credits_terms_*`, `legal.*`) dicen en qué se gastan y no nombran este sumidero. Su redacción publicada es de S4 (ADR-55). | — |
+
+## ADR-84 — Titular en los textos legales, qué se cobra en noviembre y banco reservado (DUEÑO, 2026-10-29)
+
+**Origen.** El plan maestro del 2026-10-29 («de producto en producción a primeros ingresos»), revisado en
+`youthful-allen` contra el repo. El dueño eligió entre opciones: «Nombre solo donde la ley obliga», «Las dos»,
+«Esperar a las 821», y después: «las 800 y pico reservadas las voy a agregar inmediatamente», «el contenido de
+último» y su nombre legal.
+
+| # | Decisión | Hechos |
+|---|---|---|
+| 1 | **El nombre legal del dueño sale solo en el bloque «Responsable y vendedor»** de Privacidad, Términos y Reembolso: «Federico Galindez Tarricone, persona física». El resto de los textos sigue diciendo «el equipo de Whetzy». Enmienda la decisión del 2026-10-28 (textos sin titular) solo en ese bloque. | El RGPD, art. 13.1.a, pide «la identidad y los datos de contacto del responsable», y `/privacy` no nombraba a nadie (búsqueda de «responsable» y «controller» en `frontend/src/i18n`, 2026-10-29). Paddle revisa que el vendedor de los Términos coincida con el de la cuenta (página de socios de Paddle y un rechazo publicado; no está en su página pública de verificación, que confirma que particulares y autónomos no pasan verificación de empresa). Una sola constante: `frontend/src/lib/legalOperator.ts`. Cuando haya empresa (ADR-61 §22), cambia ahí. Sin dirección postal todavía (CAN-SPAM, ADR-58: el correo comercial sigue apagado). |
+| 2 | **En noviembre se venden las dos cosas**: Pro (14,99 $/mes, ADR-41), con el cupo de Free encendido al abrir el cobro (`FREE_DAILY_QUOTA_ENABLED`, 30 preguntas nuevas y 5 lecciones al día), y la certificación (39,99 $ o 3.000 créditos, ADR-49/83) cuando su banco reservado esté completo (#3). | Los simulacros y los repasos quedan fuera del cupo (`content_quota.py`). Nada se cobra hasta que Paddle tenga el checkout activo (H.29). |
+| 3 | **La certificación espera a las 821 reservadas**; ADR-54 no cambia. Las añade el dueño de inmediato. | `catalog_coverage.py` (2026-10-29): CLF-C02 96/130 reservadas y 348/300 de práctica; AIF-C01 116/130 y 225/300. El examen certificador se abre con `MOCK_EXAM_RESERVED_POOL_ENABLED` (global, `certification.py:78`). |
+| 4 | **El contenido nuevo hecho por las sesiones va el último**: la espera sigue (ADR-62 propuesto). **Enmendada el mismo día por ADR-85.** | — |
+
+---
+
+## ADR-85 — Vuelve el contenido nuevo, por lotes y empezando por la práctica de certificación (DUEÑO, 2026-10-29)
+
+**Origen.** El dueño, en el chat del 2026-10-29: «toma el control total. procede con contenido».
+Sus respuestas a la pregunta de la sesión, ese mismo día: primero la práctica de certificación,
+y por Workflow «por lotes», con la sesión parando antes de cada lote nuevo para dar el coste real.
+
+| # | Decisión | Dónde |
+|---|---|---|
+| 1 | **Termina la pausa de ADR-62** (contenido nuevo en espera por consumo de tokens, firmada el 10-22). Se vuelve a escribir contenido con el método de ADR-59: escribe Sonnet desde un fragmento de la fuente, revisa Sonnet en adversario y corrige Sonnet | `PLAN_CONTENIDO.md` |
+| 2 | **Enmienda ADR-84 #4** («el contenido que producen las sesiones va el último»): ahora va en paralelo a los PR de producto | — |
+| 3 | **Orden:** primero las 113 preguntas de práctica que faltaban en las certificaciones (AIF-C01 +75, PCEP +33, AZ-900 +5). Después, los tracks a 32 × 10. Las 821 reservadas siguen siendo del dueño (ADR-84 #3) | `catalog_coverage.py` |
+| 4 | **Un lote = un track = un PR.** La sesión para e informa antes de cada lote nuevo: aceptadas, descartadas, defectos por etiqueta, tokens reales y coste por pregunta. El lote siguiente espera al «sí» del dueño | `PLAN_CONTENIDO.md` §7 |
+
+---
+
+## ADR-86 — Serie 53: Whetzy idéntico a las maquetas neón; la ejecuta `dreamy-faraday` (DUEÑO, 2026-10-30; sustituye ADR-82 #3 y #4 en lo visual)
+
+**Origen.** El dueño aprobó con ChatGPT un acabado «neón» (navy `#0A0E1A`, azul eléctrico, cristal, brillos,
+iconos y piezas 3D) y lo quiere idéntico en toda la app, como máxima prioridad y sin conflictos con la serie 52.
+Subió los 25 PNG a `master` (`75b8ba8`); esta sesión los ordenó en `docs/design/neon/` (#371). Pidió que la otra
+sesión autorizara el trabajo. Esa sesión no dijo ni sí ni no: estaba ocupada con el CI de #367. Al preguntarle
+cómo seguir, el dueño eligió «Autorizo yo» (2026-10-30).
+
+| # | Decisión | Hechos |
+|---|---|---|
+| 1 | **La serie 53 la ejecuta la sesión `dreamy-faraday`.** `youthful-allen` deja la UI de pantallas, hace el §7 adversario de cada PR de la serie y sigue con contenido y con 52.2 y 52.6. **Sustituye ADR-82 #3** («la serie la ejecuta esta sesión; la otra queda en solo lectura») para lo visual. | Autorización del dueño en el chat de `dreamy-faraday`, 2026-10-30 |
+| 2 | **52.4, 52.5 y 52.7 pasan a la serie 53.** Quedan en TODO con un puntero a su fila nueva y se cierran cuando se fusione esa fila. **52.6 se queda en la serie 52**: no es acabado visual, sino datos (Wilson, rango calibrado) y una enmienda de ADR-60 que firma el dueño. **52.2 también se queda**: falta `Illustration`, un componente nuevo, y N1 solo cambia el estilo de los que ya existen. | `ledger.py series 52` |
+| 3 | **Brillo y cristal.** Las maquetas neón los ponen en casi todas las tarjetas. **Sustituye ADR-82 #4** (cristal solo en la barra superior, brillo solo en la pieza de foco): ahora mandan las maquetas. Sigue valiendo el dial de efectos (ADR-82 #7): `data-fx="0"` y `prefers-reduced-transparency: reduce` apagan cristal y brillos. El relieve de ADR-72 se mantiene donde la maqueta lo muestra. | `lib/fxLevel.ts`, `global.css` |
+| 4 | **Lo que no se copia, aunque salga en una maqueta.** El comportamiento y los textos son los de la app: ADR-60 (sin porcentajes del modelo), datos reales del examen (CLF-C02: 65 preguntas y 90 minutos, sus 4 dominios), `publicCopy.honesty`, contraste AA (axe en e2e), sin logos de marca, cabecera con 🔥, ⚡ y ⚙ (sin campana) y el icono y el logo oficiales sin tocar (decisión del dueño). | `docs/design/neon/README.md` |
+| 5 | **Tema oscuro y claro**, los dos (dueño, 2026-10-30). Las maquetas solo existen en oscuro; la versión clara se deriva en código del mismo sistema y se enseña al dueño en capturas antes de pedir la fusión. | — |
+| 6 | **Arte de ChatGPT.** Iconos y piezas salen de las hojas aprobadas. La guarda `iconosPropios` exige hoy una procedencia de Canva; la oleada de arte (53.2) la amplía a OpenAI tras leer sus términos, en un PR pequeño y propio. | `frontend/src/test/iconosPropios.test.tsx` |
+| 7 | **Orden por el recorrido del alumno**, un PR por oleada con preview de Cloudflare Pages y capturas antes, después y maqueta a 390 px: 53.0 maquetas y ADR → 53.1 reacabado global → 53.2 arte → 53.3–53.12 pantallas. 53.0–53.2 van en serie; las de pantallas, en paralelo y con ficheros disjuntos. | Plan de la sesión, aprobado por el dueño el 2026-10-30 |
+| 8 | **Ampliación v2 (dueño, 2026-10-31).** El dueño mandó en el chat una guía de estilo (tipografía, paleta, espaciado, radios, sombras, componentes, estados, gráficos, avatares, efectos), dos hojas de iconos nuevas («Básicos» 16, «Avanzados» 17) y una maqueta nueva de la landing, y pidió llevar a toda la app lo que no hay. Oleadas nuevas: 53.13 sistema v2, 53.14 iconos v2, 53.15 landing v2, 53.16 repaso v2 de 53.1–53.8; 53.9–53.12 se hacen ya con v2. **De la landing se copia el diseño, no los datos**: ni testimonios inventados, ni «12.153 estudiantes», ni «75 % mejora», ni Pro a 9,99 $ (son 14,99 $, `lib/plans.ts`), ni otro reparto de funciones por plan (ADR-49); sin testimonios hasta que existan de verdad (#4, `publicCopy.honesty`). Los PNG originales los subió el dueño el mismo día (`docs/design/neon/v2/`). La norma que se aplica está en **ADR-87**. | Respuestas del dueño en el chat de `dreamy-faraday`, 2026-10-31 |
+
+## ADR-87 — Sistema de diseño global v2: una sola norma para toda la app (DUEÑO, 2026-10-31; amplía ADR-86)
+
+**Origen.** El dueño subió tres PNG de ChatGPT, con su C2PA de OpenAI, y una especificación de sistema de diseño.
+Los PNG están en `docs/design/neon/v2/`:
+- `30-landing-v2.png`;
+- `31-iconos-v2-y-guia-de-estilo.png`;
+- `32-objetos-3d-v2.png`.
+
+Pidió: «analiza esto y toma lo que veas que nos puede hacer mejorar y es coherente». Esta ADR es lo que se toma,
+contrastado con el código el 2026-10-31, y lo que no.
+
+| # | Decisión | Hechos |
+|---|---|---|
+| 1 | **Orden: tokens → componentes globales → pantallas → efectos por flujo.** Las pantallas cambian sobre todo a través de los tokens y los componentes, no una a una. Oleadas: 53.13 (tokens y componentes), 53.14 (bibliotecas de arte), 53.15 (landing v2), 53.16 (repaso de 53.1–53.8), 53.9–53.12 (pantallas que faltan) y 53.17 (efectos). | Especificación del dueño, §5 y §7 |
+| 2 | **Dos bibliotecas independientes.** `public/iconos/` es la funcional: navegación, botones, estados, rutas y campos. `public/arte/` es la decorativa: objetos 3D, piezas y portadas para la landing, los estados vacíos y las cabeceras. Un objeto 3D no se usa como icono, ni un icono como ilustración. | Ya existían las dos carpetas (53.2); la guarda llega en 53.14 |
+| 3 | **Paleta v2** en oscuro. **El azul domina, el violeta da profundidad y el magenta solo va en detalles**; nunca todos a la vez. Se adopta cada valor que pase `tokens.contraste` (AA). Donde un color crudo no llegue a 4,5:1 sobre su fondo, se quedan sus tokens `*-text`. El tema claro se deriva igual que en ADR-86 #5. | Ver la tabla de la paleta debajo |
+| 4 | **Inter como única tipografía.** Sale Bricolage Grotesque de los títulos: una fuente web menos y una sola voz. Escala, con el tamaño de escritorio / móvil y el peso: H1 48/34 (700), H2 32/27 (650), H3 24/21 (600), título de tarjeta 18/17 (600), texto 16/15 (400), secundario 14/13 (400), etiquetas 12 (600), botones 15 (600), legal 12 (400). No más de tres pesos por pantalla. Interlineado 1,5–1,6 en texto largo y 1,15–1,25 en títulos. **Enmienda ADR-79 #6** en la familia y los tamaños; su disciplina (solo tokens, sin literales) sigue. | `--le-font-display` hoy es Bricolage (`design-tokens.css`) |
+| 5 | **Espaciado de 8 px:** XS 4 · S 8 · M 16 · L 24 · XL 32 · 2XL 48 · 3XL 64 · 4XL 96. Margen de 20 px en móvil y de 40–64 px en escritorio. 64–96 px entre secciones de la landing. 16 px entre tarjetas y 20–24 px de padding dentro. 8 px entre título y descripción. 16 px entre campos. | — |
+| 6 | **Radios:** botones 12 px, chips 999, tarjetas 16, modales 20 y contenedores 24. **Excepción:** el botón principal sigue en píldora, porque así lo muestran todas las láminas aprobadas y la landing v2. | `--le-radius-card` hoy son 20 px |
+| 7 | **«Si todo brilla, nada destaca».** Sombras `card`, `glow` y `active`, y bordes `default` (#203454) y `active` (#00D5FF). El halo se reserva para la pieza de foco, lo elegido y lo activo. Las tarjetas normales llevan línea y sombra, sin halo. Corrige que 53.1–53.8 pusieran halo en casi todas las tarjetas, y se corrige en el token (`--le-neon-glow`), no pantalla a pantalla. <br>**Enmendado por el dueño el mismo día (opción A, «idéntico a los PNG»):** toda tarjeta lleva la línea azul eléctrica y un halo azul, como las maquetas; el foco, lo elegido y lo activo, el halo cian más fuerte (`--le-neon-glow-strong`). Sigue en el token y lo vigila `tokens.neon`. | Especificación §2 |
+| 8 | **Movimiento en tokens:** hover 150 ms, pulsar 100, pestaña 200, modal 250, entrada de tarjeta 350, página 300 e ilustración flotante 4–7 s. Curva `cubic-bezier(0.2, 0.8, 0.2, 1)`. Todo tras `prefers-reduced-motion` y el dial `data-fx`. Nada infinito sin `fx-budget` (46.16). Ningún efecto retrasa una acción. | `lib/motion.ts`, `motionGuard` |
+| 9 | **Componentes globales.** El mapa de la especificación a lo que ya existe: AppHeader = `TopBar`; BottomNavigation = `BottomNav`; Primary y SecondaryButton = `Button`; GlassCard = `Surface`/`Card`; ProgressBar, Modal, EmptyState y LoadingState, los existentes; StatCard = `StatTile`. **Nuevos:** StatusChip con cinco estados (éxito, en proceso, advertencia, error e info); `QuestionOption`, que unifica las cuatro opciones duplicadas de Quiz, Duelo, Prueba de nivel y Examen; `Pagination`; `AvatarGroup`; Input con icono; `Select`; y gráficos de barras, donut y línea. Todos en `/_ui`. | `components/common/`; `.option` repetida en 4 hojas |
+| 10 | **Efectos por flujo** (53.17), cada uno tras el dial. La landing puede ser espectacular; el quiz, rápido y limpio; los resultados, claros; y la administración, densa y sin efectos decorativos. <br>- **Landing:** entrada escalonada, cubos flotantes lentos, parallax suave, elevación al pasar el ratón, cifras que cuentan al aparecer y FAQ en acordeón. <br>- **Hoy:** partículas y un destello verde breve al completar una misión. <br>- **Rutas:** el camino se ilumina según el dominio; el nodo activo late. <br>- **Detalle de habilidad:** lo bloqueado, con desenfoque ligero. <br>- **Lección:** la salida aparece línea a línea. <br>- **Quiz y simulacro:** confirmación en modal con el fondo desenfocado. <br>- **Resultados:** barras que crecen al entrar. <br>- **Certificado:** borde metálico y sello verde. <br>- **Checkout:** selección en cian y éxito animado. <br>- **Perfil y ranking:** borde del avatar según el nivel y transiciones de posición. | Especificación §4 |
+| 11 | **Lo que no se copia,** además de ADR-86 #4: <br>- el logotipo ⚡ de las láminas v2: el logo oficial se queda (decisión del dueño); <br>- el chip «Beta», mientras no sea un estado declarado; <br>- testimonios; <br>- cifras de uso inventadas («12.153 estudiantes», «75 % mejora»); <br>- etiquetas de popularidad sin datos; <br>- precios y funciones distintos de `lib/plans.ts` y ADR-49. | `publicCopy.honesty`, ADR-49 |
+
+La paleta v2 (#3):
+
+| Token | Color | Uso |
+|---|---|---|
+| Fondo | #0A0E1A | Fondo general |
+| Superficie | #101A2E | Tarjetas |
+| Superficie elevada | #14213B | Modales y tarjetas destacadas |
+| Primario | #00D5FF | Botones principales |
+| Secundario | #287BFF | Bordes y selección |
+| Violeta | #8B5CFF | Acentos y gradientes |
+| Magenta | #EC4CFF | Detalles decorativos |
+| Texto | #F5F7FF | Texto principal |
+| Texto secundario | #A4B4D0 | Texto secundario |
+| Borde | #203454 | Separadores |
+| Éxito | #22C55E | Correcto |
+| Error | #EF4444 | Incorrecto |
+| Aviso | #F59E0B | Advertencias |
 

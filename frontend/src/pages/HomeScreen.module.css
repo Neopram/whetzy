@@ -9,7 +9,21 @@
   padding: var(--le-space-lg) var(--le-space-md) var(--le-space-2xl);
 }
 
-.head { display: grid; gap: var(--le-space-2xs); }
+.head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: var(--le-space-sm);
+  row-gap: var(--le-space-2xs);
+}
+
+.head > * { grid-column: 1; }
+
+/* 53.4: la pieza 3D de la lámina maestra a la derecha del saludo y el título. */
+.head > .decor {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  align-self: center;
+}
 
 .eyebrow {
   color: var(--le-brand-text);
@@ -41,15 +55,16 @@
    práctica, la más larga) espera oculto: al llegar los datos nada se mueve
    (hoy-47 mide CLS < 0,01 con la red lenta). */
 .today {
+  /* 52.3.1 (ADR-82): «Hoy toca» es la pieza de foco de la pantalla. */
   position: relative;
   display: grid;
   gap: var(--le-space-xs);
   align-content: start;
   min-height: 11rem;
   padding: var(--le-space-lg);
-  border: 1px solid var(--le-border);
-  border-radius: var(--le-radius-md);
-  background: var(--le-bg-elevated);
+  border-radius: var(--le-radius-card);
+  background: var(--le-gradient-focus);
+  box-shadow: var(--le-shadow-inset), var(--le-glow-brand);
 }
 
 .todayBody,
@@ -68,6 +83,9 @@
 }
 
 .nextLabel {
+  display: flex;
+  align-items: center;
+  gap: var(--le-space-xs);
   color: var(--le-text-muted);
   font-size: var(--le-fs-xs);
   font-weight: var(--le-fw-bold);
@@ -95,12 +113,13 @@
 /* ── Tu estado ─────────────────────────────────────────────────────────── */
 
 .state {
+  /* 52.3.1: superficie s1, sin borde. */
   display: grid;
   gap: var(--le-space-sm);
   padding: var(--le-space-md) var(--le-space-lg);
-  border: 1px solid var(--le-border);
-  border-radius: var(--le-radius-lg);
-  background: var(--le-surface);
+  border-radius: var(--le-radius-card);
+  background: var(--le-s1);
+  box-shadow: var(--le-shadow-inset);
 }
 
 /* Una línea: rótulo, banda, evidencia y el botón de desplegar. Reserva su alto
@@ -200,12 +219,28 @@
 /* ── Racha y misiones ──────────────────────────────────────────────────── */
 
 .strip {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--le-space-xs) var(--le-space-md);
-  min-height: 44px;
+  /* 52.3.1: racha y misiones en dos baldosas s2; sin misiones, la racha ocupa la fila. */
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--le-space-sm);
+}
+
+.strip > .streakLine,
+.strip > .missionsToggle {
+  /* 53.7 (ADR-86, lámina 1 «Hoy · misiones del día»): baldosas neón. */
+  margin: 0;
+  padding: var(--le-space-sm) var(--le-space-md);
+  border: 1px solid var(--le-neon-line);
+  border-radius: var(--le-radius-card);
+  background: var(--le-card-bg);
+  box-shadow: var(--le-shadow-inset), var(--le-neon-glow);
+}
+
+.strip > :only-child { grid-column: 1 / -1; }
+
+/* En móvil la racha no cabe en media fila (lleva mejor racha, comodines y su estado): una baldosa por fila. */
+@media (max-width: 480px) {
+  .strip { grid-template-columns: minmax(0, 1fr); }
 }
 
 .streakLine {
@@ -224,6 +259,7 @@
 .missionsToggle {
   display: inline-flex;
   align-items: center;
+  justify-content: space-between;
   gap: var(--le-space-xs);
   min-height: 44px;
   padding: 0 var(--le-space-xs);
@@ -232,7 +268,7 @@
   font-weight: var(--le-fw-semibold);
 }
 
-.missionsToggle:hover { color: var(--le-brand-text); }
+.missionsToggle:hover { color: var(--le-brand-text); border-color: var(--le-neon-line-strong); }
 
 .panel {
   display: flex;
@@ -315,6 +351,12 @@
    respira (nivel 2 del dial; con data-fx a 0 o 1, quieta). */
 .flame {
   flex: none;
+  /* 53.7: la llama en su círculo con la línea neón, como «Tu racha» de la lámina. */
+  box-sizing: content-box;
+  padding: 6px;
+  border: 1px solid var(--le-neon-line-strong);
+  border-radius: var(--le-radius-full);
+  background: var(--le-s2);
   filter: grayscale(1) opacity(0.45);
   transition: filter 220ms;
 }

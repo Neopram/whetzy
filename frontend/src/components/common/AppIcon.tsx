@@ -1,9 +1,11 @@
 /**
- * Iconos propios de Whetzy (2026-10-18), en lugar de los emoji, que cada
- * sistema dibuja distinto. Son SVG generados con IA en Canva y vectorizados
- * con `scripts/iconos/hoja_a_svg.py`; cada uno lleva su procedencia en
- * <metadata> (design/iconos/PROCEDENCIA.md). Son decorativos: el texto de al
- * lado dice lo que significan, así que van con alt="" y aria-hidden.
+ * Iconos propios de Whetzy, en lugar de los emoji, que cada sistema dibuja
+ * distinto. Desde 53.2 (ADR-86 #6) son los neón de docs/design/neon/, generados
+ * con IA en ChatGPT y pasados a WebP con transparencia por
+ * `scripts/iconos/hoja_a_webp.py`: vectorizados perdían el volumen y el brillo.
+ * Cada uno lleva su procedencia en XMP (design/iconos/PROCEDENCIA.md). Son
+ * decorativos: el texto de al lado dice lo que significan, así que van con
+ * alt="" y aria-hidden.
  */
 
 export type GameIconName =
@@ -12,6 +14,12 @@ export type GameIconName =
   | 'graduacion' | 'libro'
   // 47 (2026-10-25): los que faltaban, generados en Canva como el resto.
   | 'creditos' | 'duelo' | 'simulacro' | 'comodin' | 'informe' | 'ajustes';
+
+// 53.2: los iconos de estado de la hoja 4 neón, para las pantallas de las
+// oleadas 53.3–53.12 (acierto, fallo, tiempo, salir, entregado…).
+export type StateIconName =
+  | 'acierto' | 'fallo' | 'reloj' | 'empezar' | 'salir' | 'entregado'
+  | 'grafico' | 'bandera' | 'calendario' | 'escudo' | 'lupa' | 'etiqueta';
 
 // Los 35 tracks del catálogo con icono propio; uno nuevo usa su emoji hasta
 // tener el suyo (lo vigila src/test/iconosPropios.test.tsx).
@@ -44,7 +52,25 @@ function Img({ src, size = 24, className }: IconProps & { src: string }) {
 }
 
 export function GameIcon({ name, ...rest }: IconProps & { name: GameIconName }) {
-  return <Img src={`/iconos/gamificacion/${name}.svg`} {...rest} />;
+  return <Img src={`/iconos/gamificacion/${name}.webp`} {...rest} />;
+}
+
+// 53.15 (ADR-87 #2): la biblioteca de iconos v2, los 33 de
+// docs/design/neon/v2/31-iconos-v2-y-guia-de-estilo.png (scripts/iconos/extraer_v2.sh).
+export type IconV2Name =
+  | 'python_lapiz' | 'python_engranaje' | 'python_doc' | 'herramientas' | 'plano' | 'red'
+  | 'chip_engranaje' | 'nube_cubos_medalla' | 'python_doc_medalla' | 'nube_cubos_estrella' | 'escudo_candado' | 'llaves_codigo'
+  | 'terminal' | 'arquitectura' | 'globo_red' | 'contenedores_sync'
+  | 'devops_ciclo' | 'tuberias' | 'analitica' | 'nube_rayo' | 'nube_hexagono' | 'ramas'
+  | 'docs_codigo' | 'servidor_rayo' | 'auditoria' | 'tablero' | 'seguridad_medalla' | 'aprendizaje_medalla'
+  | 'candado_medalla' | 'ia_red_neuronal' | 'base_conocimiento' | 'idea' | 'crecimiento';
+
+export function IconV2({ name, ...rest }: IconProps & { name: IconV2Name }) {
+  return <Img src={`/iconos/v2/${name}.webp`} {...rest} />;
+}
+
+export function StateIcon({ name, ...rest }: IconProps & { name: StateIconName }) {
+  return <Img src={`/iconos/estados/${name}.webp`} {...rest} />;
 }
 
 export function TrackIcon({
@@ -53,5 +79,5 @@ export function TrackIcon({
   ...rest
 }: IconProps & { trackId: string; fallback?: string | null }) {
   if (!TRACKS_CON_ICONO.has(trackId)) return <>{fallback ?? ''}</>;
-  return <Img src={`/iconos/tracks/${trackId}.svg`} {...rest} />;
+  return <Img src={`/iconos/tracks/${trackId}.webp`} {...rest} />;
 }

@@ -23,11 +23,11 @@ lo exige: el resumen cuadra con las filas y todo `.md` vivo tiene la suya. Antes
 | Clase | Ficheros |
 |---|---|
 | normativo-vivo | 25 |
-| referencia-viva | 69 |
-| histórico | 82 |
+| referencia-viva | 73 |
+| histórico | 83 |
 | legal | 39 |
 | obsoleto | 6 |
-| **Total** | **221** |
+| **Total** | **226** |
 
 ## Raíz del repo y otras carpetas
 
@@ -67,7 +67,10 @@ lo exige: el resumen cuadra con las filas y todo `.md` vivo tiene la suya. Antes
 | `content/blog/es/de-0-a-10000-preguntas.md` | referencia-viva | artículo publicado del blog (26.9/27.10); dueño S6 | se queda; hechos con aviso en #89 | 2026-10-03 |
 | `content/blog/es/matematica-de-fsrs.md` | referencia-viva | artículo publicado del blog (26.9/27.10); dueño S6 | se queda; hechos con aviso en #89 | 2026-10-03 |
 | `content/blog/es/motor-adaptativo-bkt-fsrs-elo-dkt.md` | referencia-viva | artículo publicado del blog (26.9/27.10); dueño S6 | se queda; hechos con aviso en #89 | 2026-10-03 |
-| `design/iconos/PROCEDENCIA.md` | referencia-viva | procedencia de los iconos propios generados con IA (Canva) y cómo se regeneran | se queda | 2026-10-18 |
+| `design/iconos/PROCEDENCIA.md` | referencia-viva | procedencia de los iconos propios generados con IA: los neón de ChatGPT en WebP (53.2) y, como histórico, los de Canva; cómo se regeneran | se queda | 2026-10-30 |
+| `docs/design/neon/README.md` | referencia-viva | maquetas «neón» del dueño (ChatGPT, 2026-10-30): cuál manda en cada oleada de la serie 53 y qué no se copia | se queda hasta cerrar la serie 53 | 2026-10-30 |
+| `marketing/reel-v3/README.md` | referencia-viva | reel de marketing v3 (certificación, voz Piper, subtítulos): cómo regenerarlo con un comando, qué hay y licencias | se queda mientras se use el vídeo | 2026-10-30 |
+| `marketing/reel-v4/README.md` | referencia-viva | reel de marketing v4 «El requisito» (40 s y 15 s, voz Kokoro, Valeria): cómo regenerarlo, verificación, decisiones y licencias | se queda mientras se use el vídeo | 2026-10-30 |
 | `design/brand/README.md` | referencia-viva | marca: logo y colores (#197) | se queda | 2026-10-13 |
 | `design/mascota/BRIEF.md` | referencia-viva | brief de la mascota para un ilustrador (ADR-67 D2) y tres direcciones bocetadas con IA | se queda hasta que el dueño tenga el diseño final | 2026-10-19 |
 | `design/v2/GUIA.md` | referencia-viva | guía visual v2 de la app | se queda | 2026-10-13 |
@@ -165,6 +168,8 @@ lo exige: el resumen cuadra con las filas y todo `.md` vivo tiene la suya. Antes
 | `docs/support/response-templates-es.md` | referencia-viva | plantillas de respuesta de soporte ES/EN | se queda | 2026-09-23 |
 | `docs/ui-snapshots/34.1/README.md` | histórico | evidencia de capturas de 34.1 | se queda (junto a sus PNG) | 2026-09-28 |
 | `docs/ui-snapshots/34-cierre/README.md` | histórico | evidencia de capturas de 34.3 (`/_ui`), 34.6 y 34.7 (ES/EN, 390 y 1280 px, backend real) y de la auditoría de datos inventados | se queda (junto a sus PNG) | 2026-10-24 |
+| `docs/ui-snapshots/52.0-direccion/README.md` | referencia-viva | maquetas de la dirección 52.0 (10 pantallas, las 27 restantes y la landing), aprobadas por el dueño (ADR-82): mandan sobre las filas 52.1–52.7 | se queda hasta cerrar la serie 52 | 2026-10-28 |
+| `docs/ui-snapshots/52.3.0/README.md` | histórico | evidencia de 52.3.0: el marco común (barra de cristal, barra inferior sólida, Card sin borde) y la regeneración declarada de 32 de 64 capturas | se queda (junto a su PNG) | 2026-10-28 |
 | `docs/ui-snapshots/46.1/README.md` | histórico | evidencia de capturas de la fila 46.1 (respuesta del quiz con la animación dentro de la tarjeta) | se queda (junto a sus PNG) | 2026-10-18 |
 | `docs/ui-snapshots/46.2/README.md` | histórico | evidencia de capturas de la fila 46.2 (interruptores de sonido y vibración en Perfil) | se queda (junto a sus PNG) | 2026-10-18 |
 | `docs/ui-snapshots/46.3b/README.md` | histórico | evidencia de capturas de la fila 46.3b (misión completada en Hoy, celebrada una vez) | se queda (junto a sus PNG) | 2026-10-18 |

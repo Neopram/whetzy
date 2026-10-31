@@ -5,6 +5,230 @@ Versioning: [Semantic Versioning](https://semver.org/)
 
 ---
 
+## [Unreleased] — 2026-10-31 (portada nueva y brillo neón en todas las tarjetas)
+
+**ES**
+
+- La portada se rehace con el diseño nuevo:
+  - una pregunta real dentro de un móvil;
+  - siete áreas con sus rutas y los códigos de examen;
+  - el motor de aprendizaje en cuatro pasos;
+  - los planes con su icono;
+  - preguntas frecuentes a dos columnas.
+- Todas las tarjetas vuelven a llevar la línea azul y el halo, como en el diseño aprobado.
+- Nuevos iconos y objetos 3D propios para toda la app.
+
+**EN**
+
+- The home page is rebuilt with the new design:
+  - a real question inside a phone;
+  - seven areas with their tracks and exam codes;
+  - the learning engine in four steps;
+  - plans with their icon;
+  - a two-column FAQ.
+- Every card gets the blue line and glow back, as in the approved design.
+- New icons and 3D objects of our own for the whole app.
+
+## [Unreleased] — 2026-10-31 (sistema de diseño v2: colores, letra y espaciado)
+
+**ES**
+
+- Whetzy usa una sola tipografía, Inter, también en los títulos, y carga una fuente menos.
+- Colores afinados: un cian más vivo, texto más claro y superficies con más contraste entre sí.
+- Solo brilla lo importante: la tarjeta destacada, lo que eliges y lo activo. El resto de tarjetas va más limpio.
+- Más margen en el móvil, tarjetas algo menos redondeadas y botones con un trazo más ligero.
+
+**EN**
+
+- Whetzy uses a single typeface, Inter, headings included, and loads one font fewer.
+- Refined colours: a brighter cyan, lighter text and surfaces with more contrast between them.
+- Only what matters glows: the featured card, your choice and whatever is active. The other cards look cleaner.
+- More margin on mobile, slightly less rounded cards and buttons with a lighter weight.
+
+## [Unreleased] — 2026-10-31 (certificarse en neón)
+
+**ES**
+
+- El simulacro estrena el acabado neón: opciones con su letra en un círculo, el reloj con su icono, la cuadrícula de
+  preguntas y una tarjeta clara para confirmar la entrega.
+- El resultado enseña cada dominio en su tarjeta con la barra en cian.
+- Preparación, Hoy por dominios y el pago van en tarjetas neón.
+- La barra del reloj del examen ya no se esconde al bajar.
+
+**EN**
+
+- The mock exam gets the neon finish: options with their letter in a circle, the clock with its icon, the question
+  grid and a clear card to confirm submission.
+- The result shows each domain on its card with a cyan bar.
+- Readiness, Today by domain and checkout sit on neon cards.
+- The exam clock bar no longer hides when you scroll.
+
+## [Unreleased] — 2026-10-30 (volver mañana en neón)
+
+**ES**
+
+- Practicar estrena el acabado neón: cada modo con su icono en un círculo, y la práctica adaptativa destacada.
+- Las misiones del día llevan un icono según lo que piden, una barra cian y, al completarlas, el check verde.
+- En Hoy, la racha y las misiones van en tarjetas neón, y la llama en su círculo.
+
+**EN**
+
+- Practice gets the neon finish: each mode with its icon in a circle, and adaptive practice highlighted.
+- Daily missions show an icon for what they ask, a cyan bar and, once done, the green check.
+- On Today, the streak and the missions sit on neon cards, with the flame in its circle.
+
+## [Unreleased] — 2026-10-30 (práctica en neón)
+
+**ES**
+
+- Las preguntas estrenan el acabado neón: cada opción con su letra en un círculo, y el acierto en verde y el fallo
+  en rojo, con su icono.
+- Al salir de una práctica, una tarjeta clara te deja «Seguir» o «Salir».
+- El resumen de la sesión enseña aciertos, combo y XP con su icono.
+- La barra de arriba de la práctica (cerrar, progreso y tiempo) ya no se esconde al bajar.
+
+**EN**
+
+- Questions get the neon finish: each option with its letter in a circle, and right answers in green and wrong ones
+  in red, with their icon.
+- When you leave a practice session, a clear card lets you «Keep going» or «Leave».
+- The session summary shows correct answers, combo and XP with their icon.
+- The practice top bar (close, progress and time) no longer hides when you scroll.
+
+## [Unreleased] — 2026-10-30 (rutas y lecciones en neón)
+
+**ES**
+
+- Rutas tiene buscador: escribe parte del nombre, con o sin tildes y en español o en inglés.
+- El camino de cada ruta es una lista: cada habilidad en su fila con su estado, unidas por una línea. Al tocar una,
+  ves su tarjeta con «Lección» y «Practicar».
+- Los filtros y las pestañas de Rutas son píldoras, y la elegida brilla en cian.
+- En las lecciones, el código lleva números de línea (no se copian) y la salida va en su tarjeta verde.
+- La barra de arriba de la lección (cerrar y progreso) ya no se esconde al bajar.
+
+**EN**
+
+- Tracks has a search box: type part of the name, with or without accents, in Spanish or English.
+- Each track's path is a list: every skill on its own row with its status, joined by a line. Tap one to see its card
+  with «Lesson» and «Practice».
+- The Tracks filters and tabs are pills, and the chosen one glows cyan.
+- In lessons, code has line numbers (they are not copied) and the output sits on its green card.
+- The lesson's top bar (close and progress) no longer hides when you scroll.
+
+## [Unreleased] — 2026-10-30 (primer día en neón)
+
+**ES**
+
+- Al empezar, cada pregunta va en su tarjeta: una barra por pasos y opciones grandes con su icono. Puedes volver
+  atrás sin perder lo que elegiste, y con teclado eliges con 1–9.
+- Las rutas salen agrupadas por campo, cada una con su icono neón.
+- La prueba de nivel estrena el acabado neón: la pregunta en su tarjeta y cada opción con su letra en un círculo.
+- Hoy lleva su pieza 3D junto al título.
+
+**EN**
+
+- When you start, each question sits on its own card: a progress bar by steps and large options with their icon.
+  You can go back without losing what you chose, and with a keyboard you pick with 1–9.
+- Tracks are grouped by field, each with its neon icon.
+- The placement test gets the neon finish: the question on its card and each option with its letter in a circle.
+- Today shows its 3D piece next to the title.
+
+## [Unreleased] — 2026-10-30 (portada y acceso en neón)
+
+**ES**
+
+- La portada de whetzy.com estrena el acabado neón:
+  - la cabecera lleva el nombre;
+  - las cifras van en una sola línea;
+  - el titular resalta su segunda frase;
+  - la demo de la pregunta brilla.
+- En crear cuenta e iniciar sesión, los campos se iluminan al escribir.
+- Entrar es más rápido: primero eliges cómo (Apple, Google o tu correo) y, si eliges el correo, ves solo sus campos.
+
+**EN**
+
+- The whetzy.com home page gets the neon finish:
+  - the header shows the name;
+  - the figures fit on one line;
+  - the headline highlights its second sentence;
+  - the question demo glows.
+- On sign-up and sign-in, the fields light up as you type.
+- Signing in is quicker: first pick how (Apple, Google or your email) and, if you pick email, you only see its fields.
+
+## [Unreleased] — 2026-10-30 (iconos neón)
+
+**ES**
+
+- Los iconos de rutas, racha, ligas, misiones y logros son los nuevos neón: con volumen y brillo, en los dos
+  temas.
+- Cada ruta de certificación tiene el suyo. AWS Solutions Architect ya no comparte icono con Cloud
+  Practitioner.
+
+**EN**
+
+- Track, streak, league, mission and achievement icons are the new neon ones, with depth and glow, in both
+  themes.
+- Each certification track has its own. AWS Solutions Architect no longer shares its icon with Cloud
+  Practitioner.
+
+## [Unreleased] — 2026-10-30 (primer paso del acabado neón)
+
+**ES**
+
+- Nuevo acabado «neón» en lo que comparten todas las pantallas:
+  - la barra inferior flota, con la pestaña activa iluminada en cian;
+  - el botón principal es una píldora cian con brillo;
+  - la cabecera lleva la racha y la experiencia en píldoras con borde;
+  - las tarjetas comunes llevan una línea azul fina con un halo suave.
+- En tema claro, lo mismo en tonos más suaves.
+- Si apagas los efectos o tu sistema pide menos transparencia, los halos se apagan.
+- Cada pantalla irá tomando el acabado completo en las próximas versiones.
+
+**EN**
+
+- New "neon" finish on what every screen shares:
+  - the bottom bar floats, with the active tab lit in cyan;
+  - the main button is a glowing cyan pill;
+  - the header shows your streak and XP in outlined pills;
+  - shared cards have a thin blue line with a soft glow.
+- The light theme gets the same in softer tones.
+- If you turn effects off, or your system asks for less transparency, the glows go away.
+- Each screen will get the full finish in upcoming releases.
+
+## [Unreleased] — 2026-10-30 (decisión de diseño; la app no cambia todavía)
+
+**ES**
+
+- Todavía no cambia nada en la app. Queda decidido y ordenado el nuevo acabado visual («neón»), que llegará pantalla
+  por pantalla en próximas versiones.
+
+**EN**
+
+- Nothing changes in the app yet. The new visual finish ("neon") is decided and planned, and it will arrive screen
+  by screen in upcoming releases.
+
+## [Unreleased] — 2026-10-29 (86 preguntas nuevas de AWS AI Practitioner)
+
+**ES**
+
+- AWS Certified AI Practitioner (AIF-C01) suma 86 preguntas de práctica nuevas en sus 15 habilidades: ahora hay 311. Cada una está escrita con palabras propias a partir de la documentación oficial de AWS, que se enlaza como fuente.
+- En las preguntas de AIF-C01, de práctica y del simulacro, la respuesta correcta ya no se delata por ser la opción más corta.
+
+**EN**
+
+- AWS Certified AI Practitioner (AIF-C01) gains 86 new practice questions across its 15 skills, for 311 in total. Each one is written in original wording from the official AWS documentation, which is linked as its source.
+- In the AIF-C01 questions, both practice and mock exam, the correct answer no longer gives itself away by being the shortest option.
+
+## [Unreleased] — 2026-10-29 (quién presta Whetzy, en los textos legales)
+
+**ES**
+
+- Privacidad, Términos y Reembolso dicen quién presta Whetzy y quién es el responsable de tus datos: Federico Galindez Tarricone, persona física, con su correo de contacto. Las compras las sigue vendiendo Paddle.com como comerciante registrado.
+
+**EN**
+
+- Privacy, Terms and Refund now say who provides Whetzy and who controls your data: Federico Galindez Tarricone, an individual, with a contact address. Purchases are still sold by Paddle.com as merchant of record.
+
 ## [Unreleased] — 2026-10-28 (la banda de una habilidad solo cuenta la práctica)
 
 **ES**

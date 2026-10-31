@@ -1,0 +1,317 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face { font-family: 'Bricolage'; src: url('a/bricolage.woff2') format('woff2'); font-weight: 200 800; }
+@font-face { font-family: 'Inter'; src: url('a/inter.woff2') format('woff2'); font-weight: 100 900; }
+html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: #020a1c; }
+#stage { position: relative; width: 1080px; height: 1920px; overflow: hidden;
+  background: radial-gradient(900px 900px at 50% 40%, #06235a 0%, #031233 45%, #020a1c 100%); }
+#grid { position: absolute; inset: -200px; opacity: .16;
+  background-image: linear-gradient(rgba(60,140,255,.35) 1px, transparent 1px), linear-gradient(90deg, rgba(60,140,255,.35) 1px, transparent 1px);
+  background-size: 90px 90px; transform-origin: 50% 70%; }
+#glow { position: absolute; left: 50%; top: 43%; width: 1400px; height: 1400px; margin: -700px 0 0 -700px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(0,170,255,.5) 0%, rgba(0,110,255,.16) 35%, transparent 65%); }
+.fx { position: absolute; inset: 0; pointer-events: none; }
+#greenflash { background: radial-gradient(700px 700px at 50% 45%, rgba(61,214,140,.5), transparent 70%); }
+#redflash { background: radial-gradient(700px 700px at 50% 45%, rgba(255,90,110,.42), transparent 70%); }
+#dawn { background: linear-gradient(200deg, rgba(255,176,80,.5) 0%, rgba(255,120,60,.2) 30%, transparent 62%); }
+#flash { background: #fff; }
+.act { position: absolute; inset: 0; will-change: transform, opacity, filter; }
+.ph, .layer { position: absolute; left: 50%; top: 50%; will-change: transform, opacity; }
+.ph > img { display: block; width: 100%; height: 100%; border-radius: 24px;
+  box-shadow: 0 0 0 1.5px rgba(0,160,255,.6), 0 16px 60px -6px rgba(0,140,255,.7), 0 0 34px rgba(0,120,255,.35); }
+.ov { position: absolute; }
+.ripple { width: 40px; height: 40px; margin: -20px 0 0 -20px; border-radius: 50%; border: 3px solid rgba(160,230,255,.95);
+  box-shadow: 0 0 18px rgba(0,200,255,.9), inset 0 0 12px rgba(0,200,255,.6); }
+.dot { width: 22px; height: 22px; margin: -11px 0 0 -11px; border-radius: 50%; background: rgba(220,245,255,.95); box-shadow: 0 0 20px #7fe0ff; }
+.cell { width: 25px; height: 22px; border-radius: 6px; background: rgba(0,210,255,.55); mix-blend-mode: screen; box-shadow: 0 0 10px rgba(0,200,255,.9); }
+.ttl { position: absolute; left: 50px; right: 50px; top: 140px; text-align: center; color: #fff; font-family: 'Bricolage'; font-weight: 800;
+  text-transform: uppercase; font-size: 92px; line-height: 1; letter-spacing: -0.02em; text-shadow: 0 0 40px rgba(0,170,255,.6), 0 4px 30px rgba(0,0,0,.6); }
+.big { position: absolute; left: 50px; right: 50px; text-align: center; color: #fff; font-family: 'Bricolage'; font-weight: 800;
+  text-transform: uppercase; font-size: 120px; line-height: .98; letter-spacing: -0.025em; text-shadow: 0 0 44px rgba(0,170,255,.6), 0 4px 30px rgba(0,0,0,.6); }
+.cy { color: #33CCFF; text-shadow: 0 0 34px rgba(0,190,255,.75); }
+#sub { position: absolute; left: 70px; right: 70px; top: 1385px; display: flex; justify-content: center; }
+#subIn { max-width: 900px; padding: 18px 34px; border-radius: 26px; background: rgba(2,10,30,.72); border: 1px solid rgba(80,170,255,.35);
+  font-family: 'Inter'; font-weight: 800; font-size: 50px; line-height: 1.18; color: #fff; text-align: center; box-shadow: 0 10px 40px rgba(0,0,0,.4); }
+#subIn b { color: #33CCFF; }
+#meter { position: absolute; left: 50%; top: 50%; width: 120px; height: 640px; margin: -320px 0 0 -60px; }
+#meterBar { position: absolute; left: 40px; top: 60px; width: 40px; height: 520px; border-radius: 20px;
+  background: linear-gradient(0deg, rgba(61,214,140,.35), rgba(0,190,255,.35) 50%, rgba(255,90,120,.35)); border: 1.5px solid rgba(120,200,255,.6); }
+#meterMark { position: absolute; left: 22px; width: 76px; height: 76px; margin-top: -38px; border-radius: 50%;
+  background: radial-gradient(circle, #fff 0 20%, #33CCFF 21% 60%, transparent 62%); box-shadow: 0 0 40px #33CCFF; }
+.mlab { position: absolute; left: -40px; right: -40px; text-align: center; font-family: 'Inter'; font-weight: 900; font-size: 30px; color: #bfe9ff; letter-spacing: .08em; }
+#xp, #back { position: absolute; left: 50%; top: 50%; padding: 16px 30px; border-radius: 40px; font-family: 'Inter'; font-weight: 900; font-size: 46px; white-space: nowrap; }
+#xp { color: #021433; background: linear-gradient(180deg,#8ff0c2,#3DD68C); box-shadow: 0 0 40px rgba(61,214,140,.8); }
+#back { color: #fff; background: rgba(255,90,120,.25); border: 2px solid rgba(255,120,140,.9); box-shadow: 0 0 34px rgba(255,90,120,.6); }
+#strike { position: absolute; left: 50%; top: 640px; height: 14px; margin-left: -330px; background: #FF5A78; border-radius: 7px; box-shadow: 0 0 24px #FF5A78; }
+#ring { position: absolute; left: 50%; top: 700px; width: 620px; height: 620px; margin: -310px 0 0 -310px; }
+#ringNum { position: absolute; left: 0; right: 0; top: 555px; text-align: center; font-family: 'Bricolage'; font-weight: 800; font-size: 240px; line-height: 1; color: #fff; text-shadow: 0 0 50px rgba(0,190,255,.7); }
+#ringSub { position: absolute; left: 0; right: 0; top: 805px; text-align: center; font-family: 'Inter'; font-weight: 800; font-size: 46px; letter-spacing: .06em; color: #8fe1ff; }
+#pill { position: absolute; left: 50%; top: 1150px; width: 600px; margin-left: -300px; height: 116px; border-radius: 60px;
+  background: linear-gradient(180deg, #4fe0ff, #00a8f0); color: #021433; font-family: 'Inter'; font-weight: 900; font-size: 50px;
+  display: flex; align-items: center; justify-content: center; letter-spacing: .02em; box-shadow: 0 0 0 2px rgba(150,235,255,.8), 0 0 60px rgba(0,200,255,.75); }
+.xs { position: absolute; left: 40px; right: 40px; text-align: center; font-family: 'Inter'; font-weight: 800; font-size: 44px; color: #bfe9ff; text-shadow: 0 0 24px rgba(0,190,255,.5); }
+#vignette { position: absolute; inset: 0; background: radial-gradient(ellipse at center, transparent 55%, rgba(0,0,0,.65) 100%); }
+#grain { position: absolute; inset: -100px; opacity: .07; mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='300' height='300' filter='url(%23n)'/></svg>"); }
+</style></head>
+<body><div id="stage">
+  <div id="grid"></div><div id="glow"></div>
+
+  <div class="act" id="S1">
+    <div class="ph" id="dim" data-w="352" data-h="657"><img src="a/simulacro.png"></div>
+    <div class="big" id="h1">¿Te preparas</div>
+    <div class="big" id="h2">para una</div>
+    <div class="big cy" id="h3" style="font-size:108px">certificación?</div>
+  </div>
+
+  <div class="act" id="S2">
+    <div class="big" id="w1" style="color:#9fb4d6">Más horas</div>
+    <div id="strike"></div>
+    <div class="big cy" id="w2">Lo que</div>
+    <div class="big cy" id="w3">te falta.</div>
+  </div>
+
+  <div class="act" id="S3">
+    <div class="ttl" id="t3">Una prueba corta</div>
+    <div class="ph" id="camino" data-w="338" data-h="560"><img src="a/camino.png">
+      <div class="ov ripple" id="rp1" style="left:160px;top:136px"></div><div class="ov dot" id="dt1" style="left:160px;top:136px"></div>
+    </div>
+  </div>
+
+  <div class="act" id="S4">
+    <div class="ttl" id="t4">Se ajusta a ti</div>
+    <div class="ph" id="quiz" data-w="308" data-h="712"><img src="a/quiz.png">
+      <div class="ov" id="okA" style="left:28px;top:325px;width:244px;height:58px;border-radius:14px;border:2px solid #3DD68C;
+        background:rgba(61,214,140,.2);box-shadow:0 0 22px rgba(61,214,140,.85);box-sizing:border-box;color:#3DD68C;font:900 26px Inter;
+        display:flex;align-items:center;justify-content:flex-end;padding-right:14px">✓</div>
+      <div class="ov ripple" id="rp2" style="left:110px;top:354px"></div><div class="ov dot" id="dt2" style="left:110px;top:354px"></div>
+    </div>
+    <div id="xp">+15 XP</div>
+  </div>
+
+  <div class="act" id="S5">
+    <div class="ttl" id="t5">Aprendes del error</div>
+    <div class="ph" id="fallo" data-w="336" data-h="487"><img src="a/fallo.png"></div>
+    <div id="back">↻ Vuelve más adelante</div>
+  </div>
+
+  <!-- el medidor de reto vive por encima de S4 y S5 -->
+  <div id="meter"><div class="mlab" style="top:0">RETO</div><div id="meterBar"></div><div id="meterMark"></div></div>
+
+  <div class="act" id="S6">
+    <div class="ttl" id="t6">Repaso a tiempo</div>
+    <div class="ph" id="hoy" data-w="322" data-h="712"><img src="a/hoy.png">
+      <div class="ov" id="cardGlow" style="left:18px;top:272px;width:288px;height:194px;border-radius:16px;box-shadow:0 0 40px rgba(0,200,255,.95), inset 0 0 24px rgba(0,200,255,.5)"></div>
+    </div>
+  </div>
+
+  <div class="act" id="S7">
+    <div class="ttl" id="t7">Tema por tema</div>
+    <img class="layer" id="d1" src="a/dom1.png" style="border-radius:22px">
+    <img class="layer" id="d2" src="a/dom2.png" style="border-radius:22px">
+    <img class="layer" id="d3" src="a/dom3.png" style="border-radius:22px">
+    <img class="layer" id="d4" src="a/dom4.png" style="border-radius:22px">
+  </div>
+
+  <div class="act" id="S8">
+    <div class="ttl" id="t8" style="font-size:80px">65 preguntas · 90 min</div>
+    <div class="ph" id="simu" data-w="352" data-h="657"><img src="a/simulacro.png">
+      <div class="ov" style="left:276px;top:22px;width:60px;height:28px;background:rgb(0,15,54)"></div>
+      <div class="ov" id="timer" style="left:262px;top:25px;width:72px;text-align:right;font:700 16px Inter;color:#e6f2ff"></div>
+      <div id="cells"></div>
+    </div>
+  </div>
+
+  <div class="act" id="S9">
+    <div class="ttl" id="t9">Aciertos reales</div>
+    <svg id="ring" viewBox="0 0 620 620">
+      <defs><linearGradient id="rg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4fe0ff"/><stop offset="1" stop-color="#3DD68C"/></linearGradient></defs>
+      <circle cx="310" cy="310" r="262" fill="none" stroke="rgba(80,140,255,.18)" stroke-width="34"/>
+      <circle id="arc" cx="310" cy="310" r="262" fill="none" stroke="url(#rg)" stroke-width="34" stroke-linecap="round"
+        transform="rotate(-90 310 310)" style="filter:drop-shadow(0 0 18px rgba(0,210,255,.9))"/>
+    </svg>
+    <div id="ringNum">0</div><div id="ringSub">DE 65 ACIERTOS</div>
+  </div>
+
+  <div class="act" id="S10">
+    <img class="layer" id="cubos5" src="a/cubos5-alpha.png"><img class="layer" id="bloque" src="a/bloque-alpha.png">
+    <img class="layer" id="k1" src="a/cubo1-alpha.png"><img class="layer" id="k2" src="a/cubo1-alpha.png">
+    <img class="layer" id="k3" src="a/cubo1-alpha.png"><img class="layer" id="k4" src="a/cubo1-alpha.png">
+    <img class="layer" id="logo" src="a/logo-alpha.png">
+    <div class="big" id="f1" style="top:610px">Aprende al límite.</div>
+    <div class="xs" id="f2" style="top:875px">PREPARA TU CERTIFICACIÓN · ES / EN</div>
+    <div class="xs cy" id="f3" style="top:960px;font-size:58px">whetzy.com</div>
+    <div id="pill">EMPIEZA GRATIS</div>
+  </div>
+
+  <div class="fx" id="greenflash"></div><div class="fx" id="redflash"></div><div class="fx" id="dawn"></div>
+  <div id="sub"><div id="subIn"></div></div>
+  <div id="vignette"></div><div id="grain"></div><div class="fx" id="flash"></div>
+</div>
+<script>
+const TL = /*TL*/null;
+const $ = (id) => document.getElementById(id);
+const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+const lin = (t, a, b) => clamp((t - a) / (b - a));
+const eo = (x) => 1 - Math.pow(1 - x, 3);
+const eio = (x) => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+const eb = (x) => { const c = 1.7; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
+const win = (t, a, b, fi = .35, fo = .35) => Math.min(eo(lin(t, a, a + fi)), 1 - eo(lin(t, b - fo, b)));
+
+const cells = $('cells');
+for (let n = 0; n < 65; n++) {
+  const d = document.createElement('div'); d.className = 'ov cell';
+  d.style.left = (23 + (n % 10) * 31.1) + 'px'; d.style.top = (400 + Math.floor(n / 10) * 25.8) + 'px'; cells.appendChild(d);
+}
+function place(el, { x = 0, y = 0, w, s = 1, o = 1, r = 0, ry = 0 }) {
+  const nw = +el.dataset.w || el.naturalWidth, nh = +el.dataset.h || el.naturalHeight;
+  el.style.width = nw + 'px'; el.style.height = nh + 'px'; el.style.marginLeft = (-nw / 2) + 'px'; el.style.marginTop = (-nh / 2) + 'px';
+  el.style.transform = `translate(${x}px, ${y}px) perspective(1800px) rotateY(${ry}deg) rotate(${r}deg) scale(${(w / nw) * s})`;
+  el.style.opacity = o;
+}
+function slam(el, t, a, b, top) {
+  const p = lin(t, a, a + .28); el.style.top = top + 'px'; el.style.opacity = win(t, a, b, .12, .3);
+  el.style.transform = `scale(${1.5 - .5 * eo(p)})`; el.style.filter = `blur(${(1 - p) * 14}px)`;
+}
+function rise(el, t, a, b, top) {
+  el.style.top = top + 'px'; el.style.opacity = win(t, a, b, .35, .3);
+  el.style.transform = `translateY(${(1 - eo(lin(t, a, a + .5))) * 36}px)`;
+}
+function ripple(r, d, t, a) {
+  const p = lin(t, a, a + .6); r.style.opacity = t < a ? 0 : 1 - p; r.style.transform = `scale(${1 + 3.2 * eo(p)})`;
+  d.style.opacity = t < a - .15 ? 0 : 1 - lin(t, a + .1, a + .35); d.style.transform = `scale(${1 - .4 * lin(t, a - .15, a)})`;
+}
+function act(id, t, a, b) {
+  const el = $(id);
+  if (t < a - .01 || t > b + .01) { el.style.opacity = 0; return; }
+  const pin = lin(t, a, a + .32), pout = lin(t, b - .28, b);
+  el.style.opacity = 1; el.style.transform = `translateX(${(1 - eo(pin)) * 1100 - eio(pout) * 1100}px)`;
+  const blur = (1 - pin) * 18 + pout * 18; el.style.filter = blur > .5 ? `blur(${blur}px)` : 'none';
+}
+const mmss = (s) => `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
+
+// Subtítulos: cada frase de la locución en trozos de hasta 6 palabras, repartidos por su longitud.
+const SUBS = [];
+TL.segs.forEach((s) => {
+  const words = s.text.split(' '), chunks = [];
+  for (let i = 0; i < words.length; i += 6) chunks.push(words.slice(i, i + 6).join(' '));
+  const total = chunks.reduce((p, c) => p + c.length, 0); let t0 = s.start;
+  chunks.forEach((c) => { const d = s.dur * c.length / total; SUBS.push([t0, t0 + d, c]); t0 += d; });
+});
+const KEY = /(certificación|lo que te falta|prueba corta|se ajusta a ti|el reto sube|más adelante|olvides|fuerte|te falta|simulacro|sesenta y cinco|noventa minutos|aciertos reales|Aprende al límite|gratis)/gi;
+
+window.render = (t) => {
+  const S = TL.segs, at = (i) => S[i].start, end = (i) => (i + 1 < S.length ? S[i + 1].start - .05 : TL.total);
+  $('grid').style.transform = `perspective(900px) rotateX(58deg) translateY(${(t * 40) % 90}px)`;
+  $('glow').style.opacity = .5 + .2 * Math.sin(t * 1.3);
+  $('grain').style.transform = `translate(${(Math.sin(t * 91) * 40) | 0}px, ${(Math.cos(t * 77) * 40) | 0}px)`;
+
+  // 1 · gancho
+  act('S1', t, 0, end(0));
+  place($('dim'), { w: 600, y: 120, s: 1 + .06 * lin(t, 0, end(0)), o: .13 * eo(lin(t, .1, 1.5)) });
+  slam($('h1'), t, at(0) - .3, end(0), 560); slam($('h2'), t, at(0) + .45, end(0), 690); slam($('h3'), t, at(0) + 1.1, end(0), 820);
+
+  // 2 · más horas no; lo que te falta, sí
+  act('S2', t, at(1) - .2, end(1));
+  rise($('w1'), t, at(1), end(1), 570);
+  $('strike').style.width = (660 * eo(lin(t, at(1) + 1.3, at(1) + 1.8))) + 'px';
+  $('strike').style.opacity = win(t, at(1) + 1.3, end(1), .1, .3);
+  slam($('w2'), t, at(1) + 2.9, end(1), 800); slam($('w3'), t, at(1) + 3.3, end(1), 930);
+
+  // 3 · prueba corta
+  act('S3', t, at(2) - .2, end(2));
+  place($('camino'), { w: 520, y: -130, ry: 36 * (1 - eo(lin(t, at(2) - .2, at(2) + 1))), s: .95 + .05 * eo(lin(t, at(2), at(2) + 1)) });
+  ripple($('rp1'), $('dt1'), t, at(2) + 1.6);
+  rise($('t3'), t, at(2), end(2), 140);
+
+  // 4 · se ajusta: acierto → el reto sube
+  act('S4', t, at(3) - .2, end(3));
+  place($('quiz'), { w: 430, x: -90, y: -130, ry: 10 * (1 - eo(lin(t, at(3) - .2, at(3) + .8))) });
+  const hit = at(3) + 2.7;
+  ripple($('rp2'), $('dt2'), t, hit);
+  $('okA').style.opacity = lin(t, hit + .05, hit + .15);
+  $('greenflash').style.opacity = lin(t, hit + .05, hit + .2) * (1 - lin(t, hit + .2, hit + 1.1));
+  $('xp').style.opacity = t < hit + .2 ? 0 : win(t, hit + .2, end(3), .2, .3);
+  $('xp').style.transform = `translate(${-300}px, ${120 - 140 * eo(lin(t, hit + .2, hit + 1.4))}px) scale(${.6 + .4 * eb(lin(t, hit + .2, hit + .55))})`;
+  rise($('t4'), t, at(3), end(3), 140);
+
+  // 5 · fallo → te lo explica y vuelve más adelante
+  act('S5', t, at(4) - .2, end(4));
+  place($('fallo'), { w: 520, x: -90, y: -150 });
+  const miss = at(4) + .4;
+  $('redflash').style.opacity = lin(t, miss, miss + .15) * (1 - lin(t, miss + .15, miss + 1));
+  $('back').style.opacity = t < at(4) + 2.4 ? 0 : win(t, at(4) + 2.4, end(4), .2, .3);
+  $('back').style.transform = `translate(-50%, 270px) scale(${.7 + .3 * eb(lin(t, at(4) + 2.4, at(4) + 2.8))})`;
+  rise($('t5'), t, at(4), end(4), 140);
+
+  // Medidor de reto (S4–S5): sube al acertar, baja un poco al fallar.
+  const mOn = win(t, at(3) + .3, end(4), .4, .3);
+  const level = .35 + .25 * eb(lin(t, hit + .2, hit + .9)) - .18 * eo(lin(t, miss + .1, miss + .7));
+  $('meter').style.opacity = mOn;
+  $('meter').style.transform = `translate(330px, -150px)`;
+  $('meterMark').style.top = (60 + 520 * (1 - level)) + 'px';
+
+  // 6 · repaso a tiempo
+  act('S6', t, at(5) - .2, end(5));
+  place($('hoy'), { w: 440, y: -110, s: 1 + .04 * lin(t, at(5), end(5)) });
+  $('cardGlow').style.opacity = (.35 + .65 * Math.max(0, Math.sin((t - at(5)) * 4))) * win(t, at(5), end(5), .4, .3);
+  rise($('t6'), t, at(5), end(5), 140);
+
+  // 7 · tema por tema
+  act('S7', t, at(6) - .2, end(6));
+  ['d1', 'd2', 'd3', 'd4'].forEach((id, i) => {
+    const a = at(6) + i * .3, p = eb(lin(t, a, a + .55));
+    place($(id), { w: 760, y: -560 + i * 244 + 60, x: (1 - p) * 900, ry: -50 * (1 - lin(t, a, a + .55)), o: t < a ? 0 : 1 });
+  });
+  const strong = at(6) + 2.2, weak = at(6) + 3.4;
+  $('d4').style.boxShadow = t > strong ? `0 0 ${36 + 20 * Math.sin((t - strong) * 6)}px rgba(61,214,140,.85)` : 'none';
+  $('d2').style.boxShadow = t > weak ? `0 0 ${36 + 20 * Math.sin((t - weak) * 6)}px rgba(255,90,120,.85)` : 'none';
+  rise($('t7'), t, at(6), end(6), 140);
+
+  // 8 · simulacro con el formato del oficial
+  act('S8', t, at(7) - .2, end(7));
+  place($('simu'), { w: 540, y: -120, s: 1 + .06 * eio(lin(t, at(7), end(7))) });
+  const fill = eio(lin(t, at(7) + .5, end(7) - .6)) * 65;
+  [...cells.children].forEach((c, n) => { c.style.opacity = clamp(fill - n); });
+  $('timer').textContent = mmss(5400 - Math.pow(lin(t, at(7) + .3, end(7)), 1.3) * (5400 - 4354));
+  if (t > at(7) && t < end(7)) $('glow').style.opacity = .45 + .35 * Math.max(0, Math.sin(Math.pow(t - at(7), 1.4) * 3.5));
+  rise($('t8'), t, at(7) + 3.0, end(7), 140);
+
+  // 9 · aciertos reales
+  act('S9', t, at(8) - .2, end(8));
+  const k = eo(lin(t, at(8) + .3, at(8) + 2.2)), C = 2 * Math.PI * 262;
+  $('arc').setAttribute('stroke-dasharray', `${C * (38 / 65) * k} ${C}`);
+  $('ringNum').textContent = Math.round(38 * k);
+  $('dawn').style.opacity = .85 * eio(lin(t, at(8) + .8, end(8))) * (1 - lin(t, end(8) - .3, end(8) + .3));
+  rise($('t9'), t, at(8) + 1.0, end(8), 140);
+
+  // 10 · cierre
+  act('S10', t, at(9) - .2, TL.total + 1);
+  const cIn = eo(lin(t, at(9), at(9) + 1));
+  place($('logo'), { w: 860, y: -520, s: .9 + .1 * cIn, o: cIn });
+  rise($('f1'), t, at(9) + 1.2, TL.total + 1, 610);
+  rise($('f2'), t, at(9) + 2.0, TL.total + 1, 875);
+  rise($('f3'), t, at(9) + 2.6, TL.total + 1, 960);
+  const pIn = eb(lin(t, at(9) + 2.9, at(9) + 3.5));
+  $('pill').style.opacity = lin(t, at(9) + 2.9, at(9) + 3.1);
+  $('pill').style.transform = `scale(${(.7 + .3 * pIn) * (1 + .025 * Math.sin(t * 6) * (t > at(9) + 3.5 ? 1 : 0))})`;
+  place($('cubos5'), { w: 460, x: -320, y: 560 - 25 * Math.sin(t), r: 8 * Math.sin(t * .7), o: .9 * lin(t, at(9) + .2, at(9) + 1.2) });
+  place($('bloque'), { w: 380, x: 330, y: 600 + 25 * Math.sin(t * 1.1), r: -6 * Math.sin(t * .6), o: .9 * lin(t, at(9) + .4, at(9) + 1.4) });
+  [[-110, 470], [150, 430], [-450, 330], [450, 360]].forEach(([fx, fy], i) => {
+    const p = eio(lin(t, at(9) - .2 + i * .15, at(9) + 1.6 + i * .15)), ang = i * Math.PI / 2 + t * .9, R = 1100 * (1 - p);
+    place($('k' + (i + 1)), { w: 120 + 30 * (i % 2), x: fx + Math.cos(ang) * R, y: fy + Math.sin(ang) * R * .7 + 12 * Math.sin(t * 1.4 + i),
+      r: 120 * (1 - p) + 10 * Math.sin(t + i), o: .9 * lin(t, at(9) - .2, at(9) + .4) });
+  });
+
+  // Subtítulos (no en el gancho ni en el cierre, que ya son texto grande).
+  const cur = SUBS.find(([a, b]) => t >= a && t < b + .15);
+  const showSub = cur && t > end(0) && t < at(9);
+  $('subIn').innerHTML = showSub ? cur[2].replace(KEY, '<b>$1</b>') : '';
+  $('sub').style.opacity = showSub ? 1 : 0;
+
+  const cuts = S.slice(1).map((s) => s.start - .2);
+  $('flash').style.opacity = .3 * cuts.map((a) => Math.max(0, 1 - Math.abs(t - a) / .06)).reduce((p, v) => Math.max(p, v), 0);
+  $('stage').style.filter = `brightness(${1 - .85 * lin(t, TL.total - .5, TL.total)})`;
+};
+</script></body></html>

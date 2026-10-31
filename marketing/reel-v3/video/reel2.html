@@ -1,0 +1,340 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face { font-family: 'Bricolage'; src: url('a/bricolage.woff2') format('woff2'); font-weight: 200 800; }
+@font-face { font-family: 'Inter'; src: url('a/inter.woff2') format('woff2'); font-weight: 100 900; }
+html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: #020a1c; }
+#stage { position: relative; width: 1080px; height: 1920px; overflow: hidden;
+  background: radial-gradient(900px 900px at 50% 38%, #06235a 0%, #031233 45%, #020a1c 100%); }
+#grid { position: absolute; inset: -200px; opacity: .16;
+  background-image: linear-gradient(rgba(60,140,255,.35) 1px, transparent 1px), linear-gradient(90deg, rgba(60,140,255,.35) 1px, transparent 1px);
+  background-size: 90px 90px; transform-origin: 50% 70%; }
+#glow { position: absolute; left: 50%; top: 50%; width: 1400px; height: 1400px; margin: -700px 0 0 -700px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(0,170,255,.55) 0%, rgba(0,110,255,.18) 35%, transparent 65%); }
+.fx { position: absolute; inset: 0; pointer-events: none; }
+#greenflash { background: radial-gradient(700px 700px at 50% 60%, rgba(61,214,140,.55), transparent 70%); }
+#dawn { background: linear-gradient(200deg, rgba(255,176,80,.55) 0%, rgba(255,120,60,.22) 30%, transparent 62%); }
+#flash { background: #fff; }
+.act { position: absolute; inset: 0; will-change: transform, opacity, filter; }
+.ph, .layer { position: absolute; left: 50%; top: 50%; will-change: transform, opacity; }
+.ph > img { display: block; width: 100%; height: 100%; border-radius: 24px;
+  box-shadow: 0 0 0 1.5px rgba(0,160,255,.6), 0 16px 60px -6px rgba(0,140,255,.7), 0 0 34px rgba(0,120,255,.35); }
+.ov { position: absolute; }
+.ripple { width: 40px; height: 40px; margin: -20px 0 0 -20px; border-radius: 50%; border: 3px solid rgba(160,230,255,.95);
+  box-shadow: 0 0 18px rgba(0,200,255,.9), inset 0 0 12px rgba(0,200,255,.6); }
+.dot { width: 22px; height: 22px; margin: -11px 0 0 -11px; border-radius: 50%; background: rgba(220,245,255,.95); box-shadow: 0 0 20px #7fe0ff; }
+.cell { width: 25px; height: 22px; border-radius: 6px; background: rgba(0,210,255,.55); mix-blend-mode: screen;
+  box-shadow: 0 0 10px rgba(0,200,255,.9); }
+.txt { position: absolute; left: 60px; right: 60px; text-align: center; color: #fff;
+  font-family: 'Bricolage', sans-serif; font-weight: 800; text-transform: uppercase;
+  font-size: 108px; line-height: .98; letter-spacing: -0.025em;
+  text-shadow: 0 0 40px rgba(0,170,255,.55), 0 4px 30px rgba(0,0,0,.6); will-change: transform, opacity; }
+.sm { font-size: 88px; }
+.xs { font-family: 'Inter', sans-serif; font-weight: 800; font-size: 46px; letter-spacing: .01em; color: #bfe9ff; text-shadow: 0 0 24px rgba(0,190,255,.5); }
+.cy { color: #33CCFF; text-shadow: 0 0 34px rgba(0,190,255,.7); }
+#bigq { position: absolute; left: 0; right: 0; top: 260px; text-align: center; font-family: 'Bricolage'; font-weight: 800;
+  font-size: 1100px; line-height: 1; color: rgba(0,170,255,.16); text-shadow: 0 0 120px rgba(0,170,255,.6); }
+#pill { position: absolute; left: 50%; top: 1210px; width: 600px; margin-left: -300px; height: 116px; border-radius: 60px;
+  background: linear-gradient(180deg, #4fe0ff, #00a8f0); color: #021433; font-family: 'Inter'; font-weight: 900; font-size: 50px;
+  display: flex; align-items: center; justify-content: center; letter-spacing: .02em;
+  box-shadow: 0 0 0 2px rgba(150,235,255,.8), 0 0 60px rgba(0,200,255,.75); }
+#xp { position: absolute; left: 50%; top: 50%; padding: 18px 34px; margin-left: -110px; border-radius: 40px;
+  font-family: 'Inter'; font-weight: 900; font-size: 52px; color: #021433; background: linear-gradient(180deg,#8ff0c2,#3DD68C);
+  box-shadow: 0 0 40px rgba(61,214,140,.8); }
+#ring { position: absolute; left: 50%; top: 760px; width: 640px; height: 640px; margin: -320px 0 0 -320px; }
+#ringNum { position: absolute; left: 0; right: 0; top: 590px; text-align: center; font-family: 'Bricolage'; font-weight: 800;
+  font-size: 250px; line-height: 1; color: #fff; text-shadow: 0 0 50px rgba(0,190,255,.7); }
+#ringSub { position: absolute; left: 0; right: 0; top: 850px; text-align: center; font-family: 'Inter'; font-weight: 800;
+  font-size: 50px; letter-spacing: .06em; color: #8fe1ff; }
+#vignette { position: absolute; inset: 0; background: radial-gradient(ellipse at center, transparent 55%, rgba(0,0,0,.65) 100%); }
+#grain { position: absolute; inset: -100px; opacity: .07; mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='300' height='300' filter='url(%23n)'/></svg>"); }
+</style></head>
+<body><div id="stage">
+  <div id="grid"></div><div id="glow"></div>
+
+  <!-- A1–A2 gancho -->
+  <div class="act" id="A1">
+    <div class="ph" id="hoyDim" data-w="322" data-h="712"><img src="a/hoy.png"></div>
+    <div id="bigq">?</div>
+    <div class="txt" id="h1">¿Estás listo</div>
+    <div class="txt" id="h2">para tu</div>
+    <div class="txt cy" id="h3" style="font-size:100px">certificación?</div>
+    <div class="txt" id="h4">Nadie te lo</div>
+    <div class="txt" id="h5">va a decir.</div>
+  </div>
+
+  <!-- A3 prueba de nivel -->
+  <div class="act" id="A3">
+    <div class="ph" id="camino" data-w="338" data-h="560"><img src="a/camino.png">
+      <div class="ov ripple" id="rp1" style="left:160px;top:136px"></div><div class="ov dot" id="dt1" style="left:160px;top:136px"></div>
+    </div>
+    <div class="txt" id="c1">20 preguntas.</div>
+    <div class="txt sm cy" id="c2">Empiezas justo donde te toca.</div>
+  </div>
+
+  <!-- A4 lección -->
+  <div class="act" id="A4">
+    <div class="ph" id="leccion" data-w="330" data-h="487"><img src="a/leccion.png">
+      <div class="ov" id="cv0" style="top:196px;height:20px;background:rgb(2,30,72)"></div>
+      <div class="ov" id="cv1" style="top:216px;height:20px;background:rgb(2,30,72)"></div>
+      <div class="ov" id="cv2" style="top:236px;height:20px;background:rgb(2,31,76)"></div>
+      <div class="ov" id="cv3" style="top:256px;height:20px;background:rgb(2,32,80)"></div>
+      <div class="ov" id="cur" style="width:2px;height:16px;background:#7fe0ff;box-shadow:0 0 6px #7fe0ff"></div>
+      <div class="ov" id="salCover" style="left:15px;top:297px;width:298px;height:92px;border-radius:12px;background:rgb(2,26,64)"></div>
+      <div class="ov" id="salGlow" style="left:15px;top:297px;width:298px;height:92px;border-radius:12px;box-shadow:0 0 30px rgba(61,214,140,.9), inset 0 0 20px rgba(61,214,140,.5)"></div>
+    </div>
+    <div class="txt" id="l1">Programas en</div>
+    <div class="txt cy" id="l2">el navegador.</div>
+  </div>
+
+  <!-- A5 quiz -->
+  <div class="act" id="A5">
+    <div class="ph" id="quiz" data-w="308" data-h="712"><img src="a/quiz.png">
+      <div class="ov" id="okA" style="left:28px;top:325px;width:244px;height:58px;border-radius:14px;border:2px solid #3DD68C;
+        background:rgba(61,214,140,.2);box-shadow:0 0 22px rgba(61,214,140,.85);box-sizing:border-box;color:#3DD68C;font:900 26px Inter;
+        display:flex;align-items:center;justify-content:flex-end;padding-right:14px">✓</div>
+      <div class="ov ripple" id="rp2" style="left:110px;top:354px"></div><div class="ov dot" id="dt2" style="left:110px;top:354px"></div>
+    </div>
+    <div id="xp">+15 XP</div>
+    <div class="txt" id="q1">Cada pregunta,</div>
+    <div class="txt cy" id="q2">justo en tu límite.</div>
+  </div>
+
+  <!-- A6 repasos -->
+  <div class="act" id="A6">
+    <div class="ph" id="hoy" data-w="322" data-h="712"><img src="a/hoy.png">
+      <div class="ov" id="cardGlow" style="left:18px;top:272px;width:288px;height:194px;border-radius:16px;box-shadow:0 0 40px rgba(0,200,255,.95), inset 0 0 24px rgba(0,200,255,.5)"></div>
+      <div class="ov ripple" id="rp3" style="left:162px;top:425px"></div><div class="ov dot" id="dt3" style="left:162px;top:425px"></div>
+    </div>
+    <div class="txt sm" id="r1">Lo que no repasas, se olvida.</div>
+    <div class="txt sm cy" id="r2">Whetzy te lo recuerda.</div>
+  </div>
+
+  <!-- A7 dominios -->
+  <div class="act" id="A7">
+    <img class="layer" id="d1" src="a/dom1.png" style="border-radius:22px">
+    <img class="layer" id="d2" src="a/dom2.png" style="border-radius:22px">
+    <img class="layer" id="d3" src="a/dom3.png" style="border-radius:22px">
+    <img class="layer" id="d4" src="a/dom4.png" style="border-radius:22px">
+    <div class="txt" id="m1">Sabes qué</div>
+    <div class="txt cy" id="m2">dominio te falta.</div>
+  </div>
+
+  <!-- A8 simulacro -->
+  <div class="act" id="A8">
+    <div class="ph" id="simu" data-w="352" data-h="657"><img src="a/simulacro.png">
+      <div class="ov" style="left:276px;top:22px;width:60px;height:28px;background:rgb(0,15,54)"></div>
+      <div class="ov" id="timer" style="left:262px;top:25px;width:72px;text-align:right;font:700 16px Inter;color:#e6f2ff;letter-spacing:.02em"></div>
+      <div id="cells"></div>
+    </div>
+    <div class="txt" id="s1">65 preguntas.</div>
+    <div class="txt" id="s2">90 minutos.</div>
+    <div class="txt sm cy" id="s3">El formato del oficial.</div>
+  </div>
+
+  <!-- A9 resultado -->
+  <div class="act" id="A9">
+    <svg id="ring" viewBox="0 0 640 640">
+      <defs><linearGradient id="rg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4fe0ff"/><stop offset="1" stop-color="#3DD68C"/></linearGradient></defs>
+      <circle cx="320" cy="320" r="270" fill="none" stroke="rgba(80,140,255,.18)" stroke-width="34"/>
+      <circle id="arc" cx="320" cy="320" r="270" fill="none" stroke="url(#rg)" stroke-width="34" stroke-linecap="round"
+        transform="rotate(-90 320 320)" style="filter:drop-shadow(0 0 18px rgba(0,210,255,.9))"/>
+    </svg>
+    <div id="ringNum">0</div>
+    <div id="ringSub">DE 65 ACIERTOS</div>
+    <div class="txt" id="e1">Aciertos reales.</div>
+    <div class="txt cy" id="e2">No promesas.</div>
+  </div>
+
+  <!-- A10 cierre -->
+  <div class="act" id="A10">
+    <img class="layer" id="cubos5" src="a/cubos5-alpha.png">
+    <img class="layer" id="bloque" src="a/bloque-alpha.png">
+    <img class="layer" id="k1" src="a/cubo1-alpha.png"><img class="layer" id="k2" src="a/cubo1-alpha.png">
+    <img class="layer" id="k3" src="a/cubo1-alpha.png"><img class="layer" id="k4" src="a/cubo1-alpha.png">
+    <img class="layer" id="logo" src="a/logo-alpha.png">
+    <div class="txt" id="f1">Aprende al límite.</div>
+    <div class="txt xs" id="f2"></div>
+    <div class="txt xs cy" id="f3" style="font-size:58px;text-transform:none">whetzy.com</div>
+    <div id="pill">EMPIEZA GRATIS</div>
+  </div>
+
+  <div class="fx" id="greenflash"></div><div class="fx" id="dawn"></div>
+  <div id="vignette"></div><div id="grain"></div><div class="fx" id="flash"></div>
+</div>
+<script>
+const $ = (id) => document.getElementById(id);
+const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+const lin = (t, a, b) => clamp((t - a) / (b - a));
+const eo = (x) => 1 - Math.pow(1 - x, 3);
+const eio = (x) => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+const eb = (x) => { const c = 1.7; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); }; // con rebote
+const win = (t, a, b, fi = .35, fo = .35) => Math.min(eo(lin(t, a, a + fi)), 1 - eo(lin(t, b - fo, b)));
+
+// Celdas de la cuadrícula 1–65 del simulacro (coordenadas del recorte).
+const cells = $('cells');
+for (let n = 0; n < 65; n++) {
+  const d = document.createElement('div'); d.className = 'ov cell';
+  d.style.left = (23 + (n % 10) * 31.1) + 'px'; d.style.top = (400 + Math.floor(n / 10) * 25.8) + 'px';
+  cells.appendChild(d);
+}
+
+function place(el, { x = 0, y = 0, w, s = 1, o = 1, r = 0, ry = 0 }) {
+  const nw = +el.dataset.w || el.naturalWidth, nh = +el.dataset.h || el.naturalHeight;
+  el.style.width = nw + 'px'; el.style.height = nh + 'px';
+  el.style.marginLeft = (-nw / 2) + 'px'; el.style.marginTop = (-nh / 2) + 'px';
+  el.style.transform = `translate(${x}px, ${y}px) perspective(1800px) rotateY(${ry}deg) rotate(${r}deg) scale(${(w / nw) * s})`;
+  el.style.opacity = o;
+}
+function text(el, t, a, b, top, rise = 40) {
+  el.style.top = top + 'px';
+  el.style.opacity = win(t, a, b, .35, .3);
+  el.style.transform = `translateY(${(1 - eo(lin(t, a, a + .5))) * rise}px) scale(${1 + .035 * lin(t, a, b)})`;
+}
+// Palabra que golpea: entra grande y desenfocada y se asienta.
+function slam(el, t, a, b, top) {
+  const p = lin(t, a, a + .28);
+  el.style.top = top + 'px';
+  el.style.opacity = win(t, a, b, .12, .3);
+  el.style.transform = `scale(${1.5 - .5 * eo(p)})`;
+  el.style.filter = `blur(${(1 - p) * 14}px)`;
+}
+function ripple(r, d, t, a) {
+  const p = lin(t, a, a + .6);
+  r.style.opacity = t < a ? 0 : 1 - p; r.style.transform = `scale(${1 + 3.2 * eo(p)})`;
+  d.style.opacity = t < a - .15 ? 0 : 1 - lin(t, a + .1, a + .35); d.style.transform = `scale(${1 - .4 * lin(t, a - .15, a)})`;
+}
+// Barrido entre actos: entra desde la derecha y sale por la izquierda, con desenfoque de movimiento.
+function act(id, t, a, b) {
+  const el = $(id);
+  if (t < a - .01 || t > b + .01) { el.style.opacity = 0; return; }
+  const pin = lin(t, a, a + .32), pout = lin(t, b - .28, b);
+  const x = (1 - eo(pin)) * 1100 - eio(pout) * 1100;
+  const blur = (1 - pin) * 18 + pout * 18;
+  el.style.opacity = 1; el.style.transform = `translateX(${x}px)`; el.style.filter = blur > .5 ? `blur(${blur}px)` : 'none';
+}
+const mmss = (s) => `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
+const miles = (n) => Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+
+window.render = (t) => {
+  $('grid').style.transform = `perspective(900px) rotateX(58deg) translateY(${(t * 40) % 90}px)`;
+  $('glow').style.opacity = .5 + .2 * Math.sin(t * 1.3);
+  $('grain').style.transform = `translate(${(Math.sin(t * 91) * 40) | 0}px, ${(Math.cos(t * 77) * 40) | 0}px)`;
+
+  // A1–A2 · 0–7 s
+  act('A1', t, 0, 7);
+  place($('hoyDim'), { w: 640, y: 300, s: 1 + .05 * lin(t, 0, 7), o: .14 * eo(lin(t, .2, 2)) * (1 - lin(t, 3.6, 4.2)) });
+  slam($('h1'), t, .15, 3.9, 600); slam($('h2'), t, .85, 3.9, 730); slam($('h3'), t, 1.55, 3.9, 860);
+  const q = lin(t, 4, 7);
+  $('bigq').style.opacity = win(t, 4, 7, .4, .3);
+  $('bigq').style.transform = `perspective(1400px) rotateY(${-40 + 80 * eio(q)}deg) scale(${.9 + .15 * q})`;
+  text($('h4'), t, 4.3, 6.9, 700); text($('h5'), t, 4.8, 6.9, 820);
+
+  // A3 · 7–11 s: prueba de nivel
+  act('A3', t, 7, 11);
+  place($('camino'), { w: 640, y: 340, ry: 38 * (1 - eo(lin(t, 7, 8.2))), s: .94 + .06 * eo(lin(t, 7, 8.2)) + .04 * lin(t, 8.2, 11) });
+  ripple($('rp1'), $('dt1'), t, 9.0);
+  text($('c1'), t, 7.4, 10.9, 160); text($('c2'), t, 8.0, 10.9, 285);
+
+  // A4 · 11–15 s: lección; el código se escribe y aparece la salida
+  act('A4', t, 11, 15);
+  place($('leccion'), { w: 680, y: 380, ry: -10 * (1 - eo(lin(t, 11, 12))), s: 1 + .05 * lin(t, 11, 15) });
+  const lines = [[11.7, 12.15], [12.2, 12.75], [12.8, 13.25], [13.3, 13.8]];
+  let curX = -100, curY = 0;
+  lines.forEach(([a, b], i) => {
+    const p = lin(t, a, b), c = $('cv' + i);
+    c.style.left = (26 + 260 * p) + 'px'; c.style.width = Math.max(0, 274 - 260 * p) + 'px';
+    if (t >= a && t < b + .1) { curX = 26 + 160 * p; curY = 198 + 20 * i; }
+  });
+  $('cur').style.left = curX + 'px'; $('cur').style.top = curY + 'px';
+  $('cur').style.opacity = curX < 0 ? 0 : (Math.floor(t * 6) % 2 ? .3 : 1);
+  $('salCover').style.opacity = 1 - eo(lin(t, 14.0, 14.3));
+  $('salGlow').style.opacity = lin(t, 14.0, 14.2) * (1 - lin(t, 14.4, 15));
+  text($('l1'), t, 11.3, 14.9, 160); text($('l2'), t, 11.8, 14.9, 275);
+
+  // A5 · 15–20 s: quiz; toque, acierto verde y +15 XP
+  act('A5', t, 15, 20);
+  place($('quiz'), { w: 600, y: 430, ry: 10 * (1 - eo(lin(t, 15, 16))), s: 1 + .04 * lin(t, 15, 20) });
+  ripple($('rp2'), $('dt2'), t, 17.0);
+  $('okA').style.opacity = lin(t, 17.05, 17.15);
+  $('greenflash').style.opacity = lin(t, 17.05, 17.2) * (1 - lin(t, 17.2, 18.2));
+  const xp = lin(t, 17.25, 18.6);
+  $('xp').style.opacity = t < 17.25 ? 0 : win(t, 17.25, 19.6, .2, .4);
+  $('xp').style.transform = `translate(190px, ${380 - 170 * eo(xp)}px) scale(${.6 + .4 * eb(lin(t, 17.25, 17.6))})`;
+  text($('q1'), t, 15.3, 19.9, 160); text($('q2'), t, 15.8, 19.9, 275);
+
+  // A6 · 20–24 s: repasos que no se olvidan
+  act('A6', t, 20, 24);
+  place($('hoy'), { w: 600, y: 430, s: 1 + .05 * lin(t, 20, 24) });
+  $('cardGlow').style.opacity = (.35 + .65 * Math.max(0, Math.sin((t - 20) * 4))) * win(t, 20.3, 24, .4, .3);
+  ripple($('rp3'), $('dt3'), t, 22.6);
+  text($('r1'), t, 20.3, 23.9, 150); text($('r2'), t, 21.6, 23.9, 365);
+
+  // A7 · 24–29.5 s: lo que vende, el mapa por dominio
+  act('A7', t, 24, 29.5);
+  ['d1', 'd2', 'd3', 'd4'].forEach((id, i) => {
+    const a = 24.25 + i * .3, p = eb(lin(t, a, a + .55));
+    const pulse = id === 'd2' ? .06 * Math.max(0, Math.sin((t - 27) * 5)) * (t > 27 ? 1 : 0) : 0;
+    place($(id), { w: 800, y: -340 + i * 240, x: (1 - p) * 900, ry: -50 * (1 - lin(t, a, a + .55)), s: 1 + pulse, o: t < a ? 0 : 1 });
+  });
+  $('d2').style.boxShadow = t > 27 ? `0 0 ${40 + 30 * Math.sin((t - 27) * 5)}px rgba(255,90,120,.75)` : 'none';
+  text($('m1'), t, 24.15, 29.4, 150); text($('m2'), t, 24.8, 29.4, 265);
+
+  // A8 · 29.5–35 s: simulacro; la cuadrícula se llena y el reloj corre
+  act('A8', t, 29.5, 35);
+  place($('simu'), { w: 620, y: 440, s: 1 + .08 * eio(lin(t, 29.5, 35)) });
+  const fill = eio(lin(t, 30.1, 34.6)) * 65;
+  [...cells.children].forEach((c, n) => { c.style.opacity = clamp(fill - n); });
+  const secs = 5400 - Math.pow(lin(t, 30.0, 34.8), 1.3) * (5400 - 4354);
+  $('timer').textContent = mmss(secs);
+  if (t > 29.5 && t < 35) $('glow').style.opacity = .45 + .4 * Math.max(0, Math.sin(Math.pow(t - 29.5, 1.5) * 4.5));
+  text($('s1'), t, 29.8, 34.9, 140); text($('s2'), t, 30.6, 34.9, 255); text($('s3'), t, 31.6, 34.9, 375);
+
+  // A9 · 35–39 s: «38 de 65», cuenta real, sin nota inventada
+  act('A9', t, 35, 39.2);
+  const k = eo(lin(t, 35.4, 37.4));
+  const C = 2 * Math.PI * 270;
+  $('arc').setAttribute('stroke-dasharray', `${C * (38 / 65) * k} ${C}`);
+  $('ringNum').textContent = Math.round(38 * k);
+  $('dawn').style.opacity = .9 * eio(lin(t, 36, 38.8)) * (1 - lin(t, 38.8, 39.4));
+  text($('e1'), t, 36.6, 39.1, 1180); text($('e2'), t, 37.3, 39.1, 1295);
+
+  // A10 · 39–45 s: cierre con el logo oficial, cifras reales y CTA
+  act('A10', t, 39, 45.5);
+  const cIn = eo(lin(t, 39.4, 40.4));
+  place($('logo'), { w: 880, y: -470, s: .9 + .1 * cIn, o: cIn });
+  text($('f1'), t, 40.0, 45.5, 640);
+  const cnt = eo(lin(t, 40.6, 42.2));
+  $('f2').textContent = `${Math.round(35 * cnt)} RUTAS · ${miles(12037 * cnt)} PREGUNTAS · ES / EN`;
+  text($('f2'), t, 40.6, 45.5, 905, 20);
+  text($('f3'), t, 41.2, 45.5, 1010, 20);
+  const pIn = eb(lin(t, 41.8, 42.4));
+  $('pill').style.opacity = lin(t, 41.8, 42.0);
+  $('pill').style.transform = `scale(${(.7 + .3 * pIn) * (1 + .025 * Math.sin((t - 42) * 6) * (t > 42.4 ? 1 : 0))})`;
+  place($('cubos5'), { w: 480, x: -320, y: 560 - 25 * Math.sin(t), r: 8 * Math.sin(t * .7), o: .9 * lin(t, 39.6, 40.6) });
+  place($('bloque'), { w: 400, x: 330, y: 600 + 25 * Math.sin(t * 1.1), r: -6 * Math.sin(t * .6), o: .9 * lin(t, 39.8, 40.8) });
+  // Cuatro cubos entran en espiral y se posan junto a los grupos de abajo.
+  [[-110, 470], [150, 430], [-450, 330], [450, 360]].forEach(([fx, fy], i) => {
+    const id = 'k' + (i + 1), p = eio(lin(t, 39.2 + i * .15, 41 + i * .15)), ang = i * Math.PI / 2 + t * .9;
+    const R = 1100 * (1 - p);
+    place($(id), { w: 120 + 30 * (i % 2), x: fx + Math.cos(ang) * R, y: fy + Math.sin(ang) * R * .7 + 12 * Math.sin(t * 1.4 + i),
+      r: 120 * (1 - p) + 10 * Math.sin(t + i), o: .9 * lin(t, 39.2, 39.8) });
+  });
+
+  // Destellos en los cortes entre actos.
+  const cuts = [7, 11, 15, 20, 24, 29.5, 35, 39];
+  $('flash').style.opacity = .35 * cuts.map((a) => Math.max(0, 1 - Math.abs(t - a) / .06)).reduce((p, v) => Math.max(p, v), 0);
+  $('stage').style.filter = `brightness(${1 - .85 * lin(t, 44.5, 45)})`;
+};
+
+// Corte de 15 s: tramos del recorrido de 45 s, uno detrás de otro.
+const SEG = [[0, 3.3], [16.6, 19.4], [24.6, 27.6], [30.2, 32.4], [40.9, 44.6]];
+window.renderCut = (t) => {
+  let acc = 0;
+  for (const [a, b] of SEG) { const d = b - a; if (t < acc + d || b === SEG[SEG.length - 1][1]) { window.render(Math.min(b, a + (t - acc)));
+    const edge = Math.min(t - acc, acc + d - t);
+    $('flash').style.opacity = Math.max(+$('flash').style.opacity || 0, .4 * Math.max(0, 1 - edge / .06) * (acc > 0 ? 1 : 0));
+    return; } acc += d; }
+};
+</script></body></html>

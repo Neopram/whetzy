@@ -54,6 +54,17 @@ beforeEach(async () => {
 afterEach(cleanup);
 
 describe('PracticeScreen (47.5)', () => {
+  it('52.3.5: la práctica adaptativa es la única pieza de foco, y la flecha es un icono', async () => {
+    render(<PracticeScreen />);
+    const adaptive = await screen.findByRole('button', { name: /Práctica adaptativa/ });
+    const focos = document.querySelectorAll('[data-focus]');
+    expect(focos).toHaveLength(1);
+    expect(focos[0]).toBe(adaptive);
+    // Ningún «→» suelto como texto: la flecha va dibujada (svg).
+    expect(document.body.textContent).not.toContain('→');
+    expect(adaptive.querySelector('svg')).not.toBeNull();
+  });
+
   it('adaptativa: diez preguntas de la ruta activa', async () => {
     render(<PracticeScreen />);
     fireEvent.click(await screen.findByRole('button', { name: /Práctica adaptativa/ }));

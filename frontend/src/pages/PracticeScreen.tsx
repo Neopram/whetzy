@@ -40,7 +40,8 @@ export function PracticeScreen() {
   const modes: Mode[] = [
     {
       id: 'adaptive',
-      icon: 'cerebro',
+      // 53.7: la diana de la maestra (antes, el cerebro).
+      icon: 'diana',
       title: t('producto:practice.adaptive'),
       meta: t('producto:practice.adaptiveMeta'),
       onClick: () => startQuiz('study', 10, scope),
@@ -85,16 +86,20 @@ export function PracticeScreen() {
               type="button"
               className={styles.mode}
               data-mode={m.id}
+              // 52.3.5 (ADR-82): la práctica adaptativa es la pieza de foco.
+              {...(m.id === 'adaptive' ? { 'data-focus': 'brand' } : {})}
               disabled={m.disabled}
               aria-label={`${m.title}. ${m.meta}`}
               onClick={m.onClick}
             >
-              <span className={styles.icon}><GameIcon name={m.icon} size={36} /></span>
+              <span className={styles.icon}><GameIcon name={m.icon} size={40} /></span>
               <span className={styles.text}>
                 <span className={styles.modeTitle}>{m.title}</span>
                 <span className={styles.meta}>{m.meta}</span>
               </span>
-              <span className={styles.go} aria-hidden="true">→</span>
+              <svg className={styles.go} viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+                <path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
             </button>
           </motion.li>
         ))}

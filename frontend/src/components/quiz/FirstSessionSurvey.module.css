@@ -3,9 +3,10 @@
   gap: var(--le-space-sm);
   width: 100%;
   padding: var(--le-space-md);
-  border: 1px solid var(--le-border);
-  border-radius: var(--le-radius-md);
-  background: var(--le-surface);
+  border: 0;
+  border-radius: var(--le-radius-card);
+  background: var(--le-s1);
+  box-shadow: var(--le-shadow-inset);
   text-align: left;
 }
 
@@ -25,9 +26,10 @@
 .answer {
   min-height: 44px;
   padding: var(--le-space-xs) var(--le-space-md);
-  border: 1px solid var(--le-border);
+  /* 52.3.3: píldora s3; el borde transparente lo usa el foco al pasar. */
+  border: 1px solid transparent;
   border-radius: var(--le-radius-full);
-  background: var(--le-bg);
+  background: var(--le-s3);
   color: var(--le-text);
   font: inherit;
   cursor: pointer;

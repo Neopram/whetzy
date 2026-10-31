@@ -50,6 +50,18 @@ afterEach(() => {
 });
 
 describe('Perfil — planes y suscripción', () => {
+  it('52.3.6 (ADR-82): la cabecera es la única pieza de foco y los logros van antes que Pro', () => {
+    useAppStore.getState().updateUser({ isPremium: false });
+    render(<ProfileScreen />);
+    const focos = document.querySelectorAll('[data-focus]');
+    expect(focos).toHaveLength(1);
+    expect(focos[0]).toContainElement(screen.getByRole('heading', { level: 1 }));
+    const logros = screen.getByRole('heading', { name: 'Logros' });
+    const pro = screen.getByRole('heading', { name: 'Whetzy Pro' });
+    // DOCUMENT_POSITION_FOLLOWING: Pro va después de Logros en el documento.
+    expect(logros.compareDocumentPosition(pro) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+  });
+
   it('sin plan: Pro y Pro Max llevan al pago', () => {
     useAppStore.getState().updateUser({ isPremium: false });
     render(<ProfileScreen />);

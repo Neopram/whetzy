@@ -1,11 +1,22 @@
 import { useState } from 'react';
-import { GameIcon } from '../components/common/AppIcon';
+import { GameIcon, StateIcon, TrackIcon } from '../components/common/AppIcon';
 import { Badge } from '../components/common/Badge';
 import { BandBar } from '../components/common/BandBar';
 import { EvidenceMarks } from '../components/common/EvidenceMarks';
 import { ExamMap } from '../components/readiness/ExamMap';
 import { Button } from '../components/common/Button';
 import { Card } from '../components/common/Card';
+import { fieldColorVar } from '../lib/trackGroups';
+import { Avatar } from '../components/common/Avatar';
+import { FocusCard } from '../components/common/FocusCard';
+import { IconTile } from '../components/common/IconTile';
+import { DecorPiece, TrackCover } from '../components/common/NeonArt';
+import { Podium } from '../components/common/Podium';
+import { RingGauge } from '../components/common/RingGauge';
+import { StatTile } from '../components/common/StatTile';
+import { QuestionCard } from '../components/common/QuestionCard';
+import { SectionHeader } from '../components/common/SectionHeader';
+import { Surface } from '../components/common/Surface';
 import { EmptyState } from '../components/common/EmptyState';
 import { ErrorState } from '../components/common/ErrorState';
 import { LoadingState } from '../components/common/LoadingState';
@@ -54,6 +65,7 @@ export function UiKitScreen() {
   const [sheetOpen, setSheetOpen] = useState(false);
   const [tab, setTab] = useState<'a' | 'b' | 'c'>('a');
   const [node, setNode] = useState<'a' | 'b' | 'c' | null>(null);
+  const [goal, setGoal] = useState<string | undefined>(undefined);
 
   return (
     <div className={styles.page}>
@@ -103,6 +115,95 @@ export function UiKitScreen() {
           <Card><p>Card simple, sin onClick.</p></Card>
           <Card onClick={() => showToast('Card pulsada')}><p>Card con onClick (pulsable).</p></Card>
         </div>
+      </Section>
+
+      {/* 52.2a (ADR-82): las superficies de la dirección 52.0. */}
+      <Section title="Surface / FocusCard / SectionHeader">
+        <SectionHeader eyebrow="52.2a" title="Superficies sin borde" action={<Button variant="text" size="sm">Ver todo</Button>} />
+        <div className={styles.row}>
+          <Surface tone={1}><p>Surface tono 1: tarjeta.</p></Surface>
+          <Surface tone={2}><p>Surface tono 2: mini o dato.</p></Surface>
+          <Surface tone={3} pad="sm"><p>Surface tono 3: chip.</p></Surface>
+          <Surface onClick={() => showToast('Surface pulsada')}><p>Surface con onClick (pulsable).</p></Surface>
+        </div>
+        <FocusCard aria-label="Pieza de foco"><p>FocusCard: la única pieza de foco de una pantalla.</p></FocusCard>
+        <FocusCard tone="success"><p>FocusCard success: solo para un veredicto o un acierto.</p></FocusCard>
+      </Section>
+
+      {/* 52.2b (ADR-82): icono con el color de su campo, dato y avatar. */}
+      {/* 53.2 (ADR-86 #6): portadas de ruta (arte en 3 campos, CSS en los otros 2) y piezas 3D. */}
+      <Section title="TrackCover / DecorPiece">
+        <div className={styles.row}>
+          {['track01', 'track08', 'track13', 'track04', 'track06'].map((id) => (
+            <div key={id} style={{ width: 120 }}><TrackCover trackId={id} /></div>
+          ))}
+        </div>
+        <div className={styles.row}>
+          {(['cubo', 'cristal', 'trio_cubos', 'pedestal_redondo', 'pedestal_cuadrado', 'bloque_cubos', 'escudo', 'calendario', 'halo'] as const).map((n) => (
+            <DecorPiece key={n} name={n} size={56} />
+          ))}
+        </div>
+      </Section>
+
+      <Section title="IconTile / StatTile / Avatar">
+        <div className={styles.row}>
+          {['track01', 'track06', 'track08', 'track13', 'track04'].map((id) => (
+            <IconTile key={id} color={fieldColorVar(id)}><TrackIcon trackId={id} size={26} /></IconTile>
+          ))}
+          <IconTile color={fieldColorVar('track01')} size="sm"><TrackIcon trackId="track01" size={20} /></IconTile>
+          <IconTile size="lg"><GameIcon name="trofeo" size={32} /></IconTile>
+          {(['acierto', 'fallo', 'reloj', 'empezar', 'salir', 'entregado', 'grafico', 'bandera', 'calendario', 'escudo', 'lupa', 'etiqueta'] as const).map((n) => (
+            <StateIcon key={n} name={n} size={28} />
+          ))}
+        </div>
+        <div className={styles.row}>
+          <StatTile value="12.037" label="preguntas" />
+          <StatTile value="14 de 20" label="aciertos en Seguridad" sub="esta semana" icon={<GameIcon name="diana" size={20} />} />
+        </div>
+        <div className={styles.row}>
+          <Avatar name="Ana García" />
+          <Avatar name="Ana" emoji="🦊" highlight />
+          <Avatar name="Bo" size="sm" />
+          <Avatar name="Ana García" emoji="🦊" size="lg" />
+        </div>
+      </Section>
+
+      {/* 52.2c (ADR-82): anillo de cuentas (nunca del modelo, ADR-60) y podio. */}
+      <Section title="RingGauge / Podium">
+        <div className={styles.row}>
+          <RingGauge value={2} max={7} band="insufficient" label="2 de 7 respuestas">2/7</RingGauge>
+          <RingGauge value={5} max={7} band="developing" label="5 de 7 respuestas">5/7</RingGauge>
+          <RingGauge value={7} max={7} band="strong" label="7 de 7 respuestas">7/7</RingGauge>
+          <RingGauge value={54} max={100} label="54 de 100 del peso oficial del examen con evidencia" size={120}>54</RingGauge>
+        </div>
+        <Podium
+          label="Podio de la semana"
+          entries={[
+            { id: 1, name: 'Ana', emoji: '🦊', value: '1.240 XP', you: true },
+            { id: 2, name: 'Bo', value: '980 XP' },
+            { id: 3, name: 'Cy', emoji: '🐼', value: '700 XP' },
+          ]}
+        />
+      </Section>
+
+      {/* 52.2a (ADR-82, patrón A): una pregunta por pantalla con baldosas. */}
+      <Section title="QuestionCard">
+        <QuestionCard
+          index={0}
+          total={goal === 'both' ? 5 : 4}
+          grownAt={goal === 'both' ? 1 : undefined}
+          counter={`Paso 1 de ${goal === 'both' ? 5 : 4}`}
+          title="¿Qué quieres conseguir?"
+          options={[
+            { value: 'learn', label: 'Aprender', icon: '📘' },
+            { value: 'certify', label: 'Certificarme', icon: '🎓' },
+            { value: 'both', label: 'Las dos cosas', sub: 'Añade el paso de certificación', icon: '✨' },
+          ]}
+          value={goal}
+          onSelect={setGoal}
+          hint="Elige con 1–3 · ← vuelve"
+          footer={<EvidenceMarks attempts={0} correct={0} practice={0} />}
+        />
       </Section>
 
       <Section title="Modal / Sheet">

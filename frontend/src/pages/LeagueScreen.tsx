@@ -1,7 +1,9 @@
 import { Fragment, useEffect, useRef, useState } from 'react';
 import { motion } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
-import { Card } from '../components/common/Card';
+import { Surface } from '../components/common/Surface';
+import { Avatar } from '../components/common/Avatar';
+import { Podium } from '../components/common/Podium';
 import { RankingTabs } from '../components/layout/RankingTabs';
 import { useApi } from '../hooks/useApi';
 import { ApiError, league as leagueApi, type LeagueStandingsResponse } from '../services/api';
@@ -116,17 +118,22 @@ export function LeagueScreen() {
   return (
     <div className={styles.screen}>
       <RankingTabs />
+      {/* 52.3.7 (ADR-82): cabecera a la izquierda; el interruptor, en su fila de tono 1. */}
       <div className={styles.leagueHeader}>
-        <span className={styles.leagueIcon}><GameIcon name={tier.icon} size={48} /></span>
-        <h1 className={styles.leagueName}>{t('league.league')} {leagueName}</h1>
-        {/* Las zonas las pone el servidor (0 con menos de 10 miembros): las reglas dicen esas. */}
-        {data.participating && (
-          <p className={styles.leagueInfo}>
-            {data.promotion_zone > 0
-              ? t('league.rules', { up: data.promotion_zone, down: data.demotion_zone })
-              : t('league.rulesSmall')}
-          </p>
-        )}
+        <span className={styles.leagueIcon}><GameIcon name={tier.icon} size={40} /></span>
+        <div className={styles.leagueTitle}>
+          <h1 className={styles.leagueName}>{t('league.league')} {leagueName}</h1>
+          {/* Las zonas las pone el servidor (0 con menos de 10 miembros): las reglas dicen esas. */}
+          {data.participating && (
+            <p className={styles.leagueInfo}>
+              {data.promotion_zone > 0
+                ? t('league.rules', { up: data.promotion_zone, down: data.demotion_zone })
+                : t('league.rulesSmall')}
+            </p>
+          )}
+        </div>
+      </div>
+      <div className={styles.optBlock}>
         <label className={styles.optToggle}>
           <input
             type="checkbox"
@@ -149,31 +156,34 @@ export function LeagueScreen() {
       )}
 
       {!data.participating && (
-        <Card>
+        <Surface>
           <p className={styles.loading}>{t('league.optedOut')}</p>
-        </Card>
+        </Surface>
       )}
 
+      {/* 52.3.7: el podio es la pieza de foco de la pantalla (ADR-82 #3). */}
       {data.participating && top3.length >= 1 && (
-        <motion.div className={styles.podium} data-testid="league-podium" {...stagger}>
-          {[top3[1], top3[0], top3[2]].map((p, i) => {
-            if (!p) return <div key={i} className={styles.podiumSlot} />;
-            const heights = [85, 110, 70];
-            const medals: GameIconName[] = ['plata', 'oro', 'bronce'];
-            return (
-              <motion.div key={p.user_id} className={styles.podiumSlot} variants={listItemVariants}>
-                <span className={styles.podiumAvatar}>{p.avatar_emoji}</span>
-                <span className={styles.podiumName}>{p.display_name.split(' ')[0]}</span>
-                <span className={styles.podiumXp}>{p.xp_earned.toLocaleString()} XP</span>
-                {!p.is_current_user && <ModerationButton name={p.display_name} onClick={() => setTarget({ id: p.user_id, name: p.display_name })} />}
-                <div className={styles.podiumBar} style={{ height: heights[i] }}><span className={styles.podiumMedal}><GameIcon name={medals[i]} size={28} /></span></div>
-              </motion.div>
-            );
-          })}
-        </motion.div>
+        <section className={styles.focus} data-focus="brand">
+          <Podium
+            testId="league-podium"
+            label={t('producto:leagueMove.podium')}
+            motionProps={stagger}
+            itemVariants={listItemVariants}
+            entries={top3.map((p) => ({
+              id: p.user_id,
+              name: p.display_name.split(' ')[0],
+              emoji: p.avatar_emoji,
+              value: `${p.xp_earned.toLocaleString()} XP`,
+              you: p.is_current_user,
+              action: p.is_current_user
+                ? undefined
+                : <ModerationButton className={styles.podiumAction} name={p.display_name} onClick={() => setTarget({ id: p.user_id, name: p.display_name })} />,
+            }))}
+          />
+        </section>
       )}
 
-      {data.participating && <Card>
+      {data.participating && <div className={styles.rows}>
         {rest.length === 0 && top3.length <= 1 && <p className={styles.loading}>{t('league.soloWeek')}</p>}
         <motion.div data-testid="league-rows" {...rowsStagger}>
         {rest.map((p, i) => {
@@ -199,11 +209,8 @@ export function LeagueScreen() {
             variants={listItemVariants}
           >
             <span className={styles.rowRank}>{p.rank}</span>
-            <span className={styles.rowAvatar}>{p.avatar_emoji}</span>
-            <div className={styles.rowInfo}>
-              <span className={styles.rowName}>{p.display_name}{p.is_current_user ? ` (${t('league.you')})` : ''}</span>
-              <span className={styles.rowXp}>{p.xp_earned.toLocaleString()} XP</span>
-            </div>
+            <Avatar name={p.display_name} emoji={p.avatar_emoji} size="sm" />
+            <span className={styles.rowName}>{p.display_name}{p.is_current_user ? ` (${t('league.you')})` : ''}</span>
             {data.promotion_zone > 0 && p.rank <= data.promotion_zone && (
               <motion.span
                 className={styles.rowPromo}
@@ -218,13 +225,17 @@ export function LeagueScreen() {
             {data.demotion_zone > 0 && p.rank > data.total_members - data.demotion_zone && (
               <span className={styles.rowDemote} role="img" aria-label={t('league.demotionZone')}>▼</span>
             )}
-            {!p.is_current_user && <ModerationButton name={p.display_name} onClick={() => setTarget({ id: p.user_id, name: p.display_name })} />}
+            <span className={styles.rowXp}>{p.xp_earned.toLocaleString()} XP</span>
+            {/* 52.3.7: el «⋯» en una columna fija de 44 px; en tu fila, el hueco. */}
+            {p.is_current_user
+              ? <span className={styles.modGap} aria-hidden="true" />
+              : <ModerationButton name={p.display_name} onClick={() => setTarget({ id: p.user_id, name: p.display_name })} />}
           </motion.div>
           </Fragment>
           );
         })}
         </motion.div>
-      </Card>}
+      </div>}
       <ReportUserSheet
         key={target?.id ?? 'none'}
         open={target !== null}

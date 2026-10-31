@@ -123,7 +123,12 @@ test.describe('production performance on 4G', () => {
     await page.locator('button.lnd-hero__cta').click();
 
     // goToAuth does a full document navigation to '/'.
-    await expect(page.getByLabel(/nombre/i)).toBeVisible({ timeout: 60_000 });
+    // 53.3 (patrón B): con proveedores (en producción, Google) el formulario está
+    // tras «Continuar con correo»; sin ellos sale directo.
+    const conCorreo = page.getByRole('button', { name: /continuar con correo/i });
+    await expect(conCorreo.or(page.getByLabel(/nombre/i))).toBeVisible({ timeout: 60_000 });
+    if (await conCorreo.isVisible()) await conCorreo.click();
+    await expect(page.getByLabel(/nombre/i)).toBeVisible();
 
     await page.getByLabel(/nombre/i).fill('Perf Probe');
     await page.getByLabel(/usuario/i).fill(username);

@@ -60,7 +60,7 @@ for (const lang of ['es', 'en'] as const) {
       await page.keyboard.press('Escape');
 
       await setScreen(page, 'tracks');
-      const node = page.locator('main [data-lane]').first();
+      const node = page.locator('main [data-testid="path-node"]').first();
       await expect(node).toBeVisible({ timeout: 15_000 });
       await shot(page, `camino-${sfx}`);
       await node.click();

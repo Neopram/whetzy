@@ -1,9 +1,13 @@
 /**
  * 47.4 (ADR-72): el camino de Rutas va por skill, no por módulo. Cada módulo es
- * un tramo con sus skills en zigzag (SkillNode); al tocar una se abre su
+ * un tramo con sus skills (SkillNode); al tocar una se abre su
  * detalle con lo que se puede hacer de verdad: la lección, practicar (solo con
  * la lección vista o la práctica desbloqueada, como exige el backend) y
  * repasar si el FSRS dice que toca. Sin porcentajes (ADR-60).
+ *
+ * 53.5 (ADR-86, decisión del dueño del 2026-10-30): el tramo es la lista de la
+ * lámina 1 «Camino», no el zigzag. La regla «cada nodo lleva su carril» pasa a
+ * «una fila por skill, en orden, sin carriles».
  */
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { cleanup, fireEvent, render, screen, within } from '@testing-library/react';
@@ -85,10 +89,21 @@ describe('ProgressMap por skill (47.4)', () => {
     expect(screen.getByRole('button', { name: 'Skill c · Sin empezar' })).toBeInTheDocument();
   });
 
-  it('zigzag: cada nodo lleva su carril', () => {
+  it('53.5: una fila por skill, en su orden y sin carriles de zigzag', () => {
     renderMap();
-    const lanes = screen.getAllByRole('listitem').map((li) => li.getAttribute('data-lane'));
-    expect(lanes).toEqual(['0', '1', '2']);
+    const items = screen.getAllByRole('listitem');
+    expect(items.map((li) => li.querySelector('button')?.getAttribute('aria-label'))).toEqual([
+      'Skill a · Fuerte', 'Skill b · Evidencia insuficiente', 'Skill c · Sin empezar',
+    ]);
+    expect(items.every((li) => !li.hasAttribute('data-lane') && !li.getAttribute('style'))).toBe(true);
+  });
+
+  it('53.5: el módulo bloqueado lleva candado; el detalle, Lección y Practicar (cian)', () => {
+    renderMap();
+    const m2 = screen.getByRole('region', { name: /Módulo m2/ });
+    expect(m2.querySelector('svg')).not.toBeNull();
+    const practicar = within(screen.getByTestId('path-detail')).getByRole('button', { name: 'Practicar' });
+    expect(practicar.className).toMatch(/primary/);
   });
 
   it('de entrada se abre la primera skill sin dominar de un módulo abierto', () => {

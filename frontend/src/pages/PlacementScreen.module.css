@@ -39,11 +39,19 @@
   line-height: var(--le-lh-relaxed);
 }
 
+/* 53.4 (ADR-86): los tres datos de la prueba en una tarjeta neón. */
 .introFeatures {
   display: flex;
   flex-direction: column;
   gap: var(--le-space-sm);
   margin: var(--le-space-md) 0;
+  width: 100%;
+  max-width: 360px;
+  padding: var(--le-space-md);
+  border: 1px solid var(--le-neon-line);
+  border-radius: var(--le-radius-card);
+  background: var(--le-card-bg);
+  box-shadow: var(--le-shadow-inset), var(--le-neon-glow);
 }
 
 .introFeature {
@@ -79,7 +87,7 @@
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background: var(--le-border);
+  background: var(--le-s3);
 }
 
 .dotDone {
@@ -87,18 +95,24 @@
 }
 
 .headerLabel {
+  font-family: var(--le-font-mono);
   font-size: var(--le-fs-xs);
-  font-weight: var(--le-fw-black);
+  font-weight: var(--le-fw-bold);
+  letter-spacing: var(--le-ls-wide);
+  text-transform: uppercase;
   color: var(--le-text-secondary);
   text-align: center;
+  font-variant-numeric: tabular-nums;
 }
 
 
 /* ===== Question ===== */
 .questionCard {
-  background: var(--le-surface);
-  border: 2px solid var(--le-border);
-  border-radius: var(--le-radius-lg);
+  /* 53.4 (ADR-86): la tarjeta de la pregunta como la del quiz de la maestra. */
+  background: var(--le-card-bg);
+  border: 1px solid var(--le-neon-line);
+  border-radius: var(--le-radius-card);
+  box-shadow: var(--le-shadow-inset), var(--le-neon-glow);
   padding: var(--le-space-lg);
 }
 
@@ -135,8 +149,9 @@
   align-items: center;
   gap: var(--le-space-md);
   padding: var(--le-space-md);
-  background: var(--le-surface);
-  border: 2px solid var(--le-border);
+  /* 53.4: la opción de la hoja de estados neón: s2 con la línea fina. */
+  background: var(--le-s2);
+  border: 1px solid var(--le-neon-line);
   border-radius: var(--le-radius-lg);
   cursor: pointer;
   text-align: left;
@@ -148,17 +163,21 @@
               transform var(--le-transition-press), box-shadow var(--le-transition-press);
 }
 
+.option:hover:not(:disabled) { border-color: var(--le-neon-line-strong); }
+
+/* La letra en un círculo con la línea neón, como en el quiz de la maestra. */
 .optLetter {
   width: 28px;
   height: 28px;
   border-radius: 50%;
-  background: var(--le-border);
+  border: 1px solid var(--le-neon-line);
+  background: var(--le-s1);
   display: flex;
   align-items: center;
   justify-content: center;
   font-size: var(--le-fs-xs);
   font-weight: var(--le-fw-black);
-  color: var(--le-text-secondary);
+  color: var(--le-brand-text);
   flex-shrink: 0;
 }
 

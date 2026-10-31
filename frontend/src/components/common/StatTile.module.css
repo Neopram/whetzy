@@ -1,0 +1,34 @@
+.stat {
+  display: grid;
+  align-content: start;
+  gap: var(--le-space-2xs);
+  padding: var(--le-space-md);
+  border-radius: var(--le-radius-card);
+  background: var(--le-s2);
+  border: 1px solid var(--le-neon-line);
+  box-shadow: var(--le-shadow-inset), var(--le-neon-glow);
+  min-width: 0;
+}
+
+.icon { line-height: var(--le-lh-none); }
+
+.value {
+  font-family: var(--le-font-mono);
+  font-size: var(--le-fs-xl);
+  font-weight: var(--le-fw-bold);
+  line-height: var(--le-lh-tight);
+  color: var(--le-text);
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+.label {
+  font-size: var(--le-fs-sm);
+  color: var(--le-text-secondary);
+  line-height: var(--le-lh-snug);
+}
+
+.sub {
+  font-size: var(--le-fs-xs);
+  color: var(--le-text-muted);
+}

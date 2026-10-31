@@ -45,6 +45,16 @@ export function fieldOf(trackId: string): TrackGroupId | undefined {
   return FIELD_OF[trackId];
 }
 
+/**
+ * 52.1 (ADR-82): el color de una ruta es el de su campo, `var(--le-field-…)` de
+ * design-tokens.css, para iconos y nodos. Una ruta sin campo va en el color de
+ * marca: nunca se inventa un color por ruta (tokens.sinColorDeTracks.test.ts).
+ */
+export function fieldColorVar(trackId: string): string {
+  const field = fieldOf(trackId);
+  return field ? `var(--le-field-${field})` : 'var(--le-brand)';
+}
+
 const PYTHON_CERTS = ['track09', 'track41'];
 const AI_CERTS = ['track11', 'track45', 'track43'];
 const SECURITY_CERTS = ['track40', 'track42'];

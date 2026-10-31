@@ -13,7 +13,7 @@ import { Ceremony, CeremonyCards, pickCeremony, type CeremonyEvent } from '../co
 import { trackFxSkipped } from '../lib/fxAnalytics';
 import { cancelFx, COUNT_MS, emit as emitFx, emitMany as emitFxMany, GRADE_RANK } from '../lib/feedbackFx';
 import { CountUp } from '../components/quiz/CountUp';
-import { GameIcon } from '../components/common/AppIcon';
+import { GameIcon, StateIcon } from '../components/common/AppIcon';
 import { listItemVariants, listVariants } from '../lib/motion';
 import { BandChip } from '../components/common/BandChip';
 import { EvidenceMarks } from '../components/common/EvidenceMarks';
@@ -555,25 +555,28 @@ export function QuizScreen() {
             value={index + 1}
             max={TARGET_QUESTIONS}
             label={t('a11y.progressQuestion', { n: index + 1, total: TARGET_QUESTIONS })}
-            color="var(--le-blue)"
-            height={4}
+            color="var(--le-brand)"
+            height={6}
           />
         </div>
         <span className={styles.progressLabel}>{index + 1} / {TARGET_QUESTIONS}</span>
         {!isExecType && !isInteractive && (
           <span className={`${styles.timer} ${timer <= 5 ? styles.timerDanger : ''}`} aria-label={t('quiz.timeLeft', { s: timer })}>
-            {timer}s
+            <StateIcon name="reloj" size={16} />{timer}s
           </span>
         )}
       </div>
       {confirmExit && (
+        // 53.6 (lámina 2 «Quiz · salir»): tarjeta neón con su icono; «Seguir» es la
+        // acción principal y «Salir», la secundaria.
         <div className={styles.exitConfirm} role="alertdialog" aria-label={t('quiz.exitConfirm')}>
+          <StateIcon name="salir" size={56} className={styles.exitIcon} />
           <p>{t('quiz.exitConfirm')}</p>
           <div className={styles.exitActions}>
-            <Button type="button" variant="ghost" size="sm" className={styles.exitBtn} onClick={() => setConfirmExit(false)} autoFocus>
+            <Button type="button" className={styles.exitBtn} onClick={() => setConfirmExit(false)} autoFocus>
               {t('quiz.exitStay')}
             </Button>
-            <Button type="button" variant="danger" size="sm" className={styles.exitBtn} onClick={handleClose}>
+            <Button type="button" variant="secondary" className={styles.exitBtn} onClick={handleClose}>
               {t('quiz.exitLeave')}
             </Button>
           </div>
@@ -665,7 +668,7 @@ export function QuizScreen() {
   const feedbackPanel = answered && feedback && (
     <motion.div
       data-testid="feedback-panel"
-      className={`${styles.explanation} ${feedback.correct ? styles.explanationOk : ''}`}
+      className={`${styles.explanation} ${feedback.correct ? styles.explanationOk : styles.explanationKo}`}
       initial={{ opacity: 0, y: 12 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.2, ease: 'easeOut' }}
@@ -676,6 +679,8 @@ export function QuizScreen() {
             <Player src={lottieSrc} autoplay loop={false} style={{ width: 36, height: 36 }} />
           </span>
         )}
+        {/* 53.6 (lámina 2): el acierto y el fallo con su icono neón. */}
+        <StateIcon name={feedback.correct ? 'acierto' : 'fallo'} size={28} />
         <p className={styles.explanationHeader}>
           {feedback.correct ? t('quiz.correct') : t('quiz.explanation')}
         </p>
@@ -1121,6 +1126,7 @@ function SessionSummary({
           {t('producto:fx.summary.skip')}
         </Button>
       )}
+      <section className={styles.summaryFocus} data-focus="brand">
       <motion.div
         className={styles.summaryGrade}
         data-grade={grade}
@@ -1136,16 +1142,21 @@ function SessionSummary({
       </motion.div>
       <h1 className={styles.summaryTitle}>{accuracy >= 80 ? t('quiz.excellent') : accuracy >= 60 ? t('quiz.goodJob') : t('quiz.keepGoing')}</h1>
       <p className={styles.summaryAccuracy}>{count(accuracy, 'count-accuracy', (n) => `${n}%`)} {t('quiz.accuracyLabel')}</p>
+      </section>
       <div className={styles.summaryStats}>
+        {/* 53.6 (lámina 2 «Recuento»): cada cifra con su icono neón. */}
         <div className={styles.summaryStat}>
+          <StateIcon name="acierto" size={32} />
           <span className={styles.summaryStatVal}>{count(summary.correct, 'count-correct', (n) => `${n}/${summary.total_questions}`)}</span>
           <span className={styles.summaryStatLabel}>{t('quiz.correctLabel')}</span>
         </div>
         <div className={styles.summaryStat}>
+          <GameIcon name="racha" size={32} />
           <span className={styles.summaryStatVal}>{summary.max_combo}</span>
           <span className={styles.summaryStatLabel}>{t('quiz.maxCombo')}</span>
         </div>
         <div className={styles.summaryStat}>
+          <GameIcon name="rayo" size={32} />
           <span className={styles.summaryStatVal}>{count(summary.xp_earned, 'count-xp')}</span>
           <span className={styles.summaryStatLabel}>{t('quiz.xpEarned')}</span>
         </div>
@@ -1190,8 +1201,13 @@ function SessionSummary({
                 >
                   <span className={styles.movedName}>{name}</span>
                   <span className={styles.movedPct}>
-                    {bBand === undefined ? t('quiz.skillNew') : <BandChip band={bBand} />}
-                    {' → '}
+                    {/* 52.3.3: si la banda no cambió, un solo chip (no «X → X»). */}
+                    {bBand !== undefined && !changed ? null : (
+                      <>
+                        {bBand === undefined ? t('quiz.skillNew') : <BandChip band={bBand} />}
+                        {' → '}
+                      </>
+                    )}
                     <BandChip band={bandForSkill(s)} />
                   </span>
                   {/* ADR-80 (oleada 2): la marca después de la sesión; las celdas

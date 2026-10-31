@@ -30,7 +30,7 @@ app/
 ├── api/v1/endpoints/     # HTTP layer — thin, delegates to services. 170 routes (+4 root: /, /health, /health/live, /health/ready) = 174 total.
 │   ├── auth.py           # register, login, refresh, me, password reset, email verify, delete
 │   ├── quiz.py           # start, answer, end, review-due
-│   ├── progress.py       # dashboard, skills, curriculum, DKT predictions, churn risk
+│   ├── progress.py       # dashboard, skills, curriculum, completion estimate, churn risk
 │   ├── placement.py      # adaptive placement test
 │   ├── glossary.py       # bilingual glossary by track
 │   ├── duels.py          # async 1v1 duels (challenge, join, answer, result)
@@ -62,7 +62,7 @@ app/
 │   ├── content_loader.py # idempotent ingest from content/*.json
 │   ├── analytics.py      # event tracking + funnel/retention aggregation
 │   ├── churn.py          # logistic churn scorer (AUC > 0.7 en 100 usuarios sintéticos)
-│   ├── ab_harness.py     # deterministic cohort split, BKT vs DKT
+│   ├── ab_harness.py     # deterministic cohort split; selection no longer reads it (51.6)
 │   ├── stripe_service.py # checkout sessions + webhook handling
 │   ├── push_service.py   # pywebpush sender, 410 Gone cleanup
 │   ├── email.py          # Transactional email (SMTP / Resend / log fallback)
@@ -115,7 +115,7 @@ were removed on 2026-10-13: nothing in the API used them.
 ## Content
 
 Live numbers come from `python scripts/check_docs.py` (they are also the `Contenido`
-row of `docs/AUTONOMOUS_STATE.md`); as of 2026-10-13: **12,037 questions / 35 tracks /
+row of `docs/AUTONOMOUS_STATE.md`); as of 2026-10-30: **12,123 questions / 35 tracks /
 730 skills / 730 lessons / 1,058 glossary terms**, every question with a canonical
 `source`. Eleven certification tracks (AWS CLF-C02, SAA-C03, AIF-C01, MLA-C01, PCEP, PCAP, ISC2 CC, Security+, AZ-900, AI-901, DP-900)
 carry official domains with verified weights (`exam_domain` + `exam_weight_pct`).
@@ -158,7 +158,7 @@ never rewrites history.
 - Alembic migrations via `alembic revision --autogenerate`, **never** `Base.metadata.create_all` in production.
 - JWT secret lives in `SECRET_KEY` env var. Access tokens expire in 30 min; refresh tokens in 30 days.
 - Raw password reset / email verification tokens never stored — only SHA-256 hash.
-- DKT (PyTorch) is optional — falls back to exponential moving average if torch is unavailable.
+- DKT (PyTorch) is optional — falls back to exponential moving average if torch is unavailable. Since 51.6 (2026-10-29) skill selection does not use it: it is kept for offline training and evaluation.
 
 ## Threat model (STRIDE)
 
