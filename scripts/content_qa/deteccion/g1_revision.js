@@ -1,12 +1,17 @@
 export const meta = {
   name: 'g1-deteccion-ciega',
-  description: 'Prueba G1: revisores a ciegas (sin etiquetas) sobre el conjunto de defectos conocidos; un modelo por reviewer',
-  phases: [{ title: 'Revisar', detail: 'lotes de 5 ítems por agente; un reviewer por modelo' }],
+  description: 'Prueba G1: revisores a ciegas (sin etiquetas), lotes de 15 por agente, cada lote guardado a disco',
+  phases: [{ title: 'Revisar', detail: 'un agente por lote y revisor; guarda <outDir>/<rol>__lote<n>.json' }],
 }
 
-// args: { dir: carpeta con items/<bid>.json (sin etiquetas), bids: [...], lote: 5,
-//         reviewers: [{ name: 'haiku-1', model: 'claude-haiku-5-5' }, ...] }
-// Sin clave: el revisor no sabe cuáles son defectos reales ni cuáles son controles.
+// args: {
+//   dir:      carpeta con items/<bid>.json (SIN etiquetas; fuera del repo),
+//   outDir:   carpeta del repo donde cada agente guarda su lote,
+//   bids:     ids a revisar (positivas y controles),
+//   lote:     ítems por agente (15),
+//   reviewers:[{ rol: 'revisor-1', model: <id fijo> }, ...]   // el mapeo rol->modelo no va al repo
+// }
+// Sin clave: el revisor no sabe cuáles son defectos reales ni cuáles controles.
 
 const VEREDICTO = {
   type: 'object',
@@ -52,13 +57,17 @@ log(`${args.bids.length} ítems en ${lotes.length} lotes x ${args.reviewers.leng
 const tareas = []
 for (const rev of args.reviewers) {
   for (const [n, lote] of lotes.entries()) {
+    const destino = `${args.outDir}/${rev.rol.replace(/ /g, '-')}__lote${String(n).padStart(3, '0')}.json`
     tareas.push(() => agent(
-      `${REGLAS}\n\nTus ítems (lee cada uno): ${lote.map(b => `${args.dir}/items/${b}.json`).join(', ')}\nDevuelve solo el veredicto estructurado.`,
-      { label: `${rev.name} lote ${n}`, phase: 'Revisar', model: rev.model, schema: VEREDICTO },
-    ).then(r => ({ reviewer: rev.name, model: rev.model, lote: n, bids: lote, out: r })))
+      `${REGLAS}\n\nTus ítems (lee cada uno): ${lote.map(b => `${args.dir}/items/${b}.json`).join(', ')}\n` +
+      `Cuando termines, guarda con Write en ${destino} un JSON con exactamente esta forma: ` +
+      `{"reviewer": "${rev.rol}", "lote": ${n}, "bids": ${JSON.stringify(lote)}, "verdicts": [...]} ` +
+      `(los mismos veredictos que devuelves). No añadas nada más a ese fichero.`,
+      { label: `${rev.rol} lote ${n}`, phase: 'Revisar', model: rev.model, schema: VEREDICTO },
+    ).then(r => ({ reviewer: rev.rol, lote: n, destino, ok: !!r })))
   }
 }
 const res = await parallel(tareas)
-const fallidos = res.filter(r => !r || !r.out).length
-if (fallidos) log(`AVISO: ${fallidos} lotes sin veredicto (null); se cuentan como no detectados en score.py`)
+const fallidos = res.filter(r => !r || !r.ok).length
+if (fallidos) log(`AVISO: ${fallidos} lotes sin veredicto (null); score.py los cuenta como no marcados y lo informa`)
 return res.filter(Boolean)
