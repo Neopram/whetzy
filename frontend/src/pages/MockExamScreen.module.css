@@ -32,10 +32,13 @@
 }
 
 .format {
-  padding: var(--le-space-sm) var(--le-space-md);
-  border: 1px solid var(--le-border);
-  border-radius: var(--le-radius-sm);
-  background: var(--le-surface);
+  /* 53.8 (lámina 3 «Certificación»): el formato con la línea neón. Radio lg y no
+     píldora: el del certificador ocupa varias líneas. */
+  align-self: flex-start;
+  padding: var(--le-space-xs) var(--le-space-md);
+  border: 1px solid var(--le-neon-line);
+  border-radius: var(--le-radius-lg);
+  background: var(--le-s1);
   font-family: var(--le-font-mono);
   font-size: var(--le-fs-sm);
 }
@@ -49,13 +52,15 @@
 }
 
 .certifying {
+  /* 53.8: el examen certificador, en su tarjeta neón destacada. */
   display: grid;
   gap: var(--le-space-sm);
   margin-top: var(--le-space-md);
   padding: var(--le-space-lg);
-  border: 1px solid var(--le-border);
-  border-radius: var(--le-radius-md);
-  background: var(--le-surface);
+  border: 1px solid var(--le-neon-line-strong);
+  border-radius: var(--le-radius-card);
+  background: var(--le-card-bg);
+  box-shadow: var(--le-shadow-inset), var(--le-neon-glow-strong);
 }
 
 /* ── Resultado ────────────────────────────────────────────────────────── */
@@ -73,6 +78,7 @@
   font-family: var(--le-font-mono);
   font-variant-numeric: tabular-nums;
   font-size: var(--le-fs-3xl);
+  color: var(--le-brand-text);
 }
 
 .note,
@@ -92,12 +98,14 @@
 .domains { list-style: none; display: grid; gap: var(--le-space-xs); }
 
 .domain {
+  /* 53.8 (lámina 3 «Resultado»): cada dominio, una tarjeta neón. */
   display: grid;
   gap: var(--le-space-xs);
   padding: var(--le-space-md);
-  border: 1px solid var(--le-border);
-  border-radius: var(--le-radius-md);
-  background: var(--le-surface);
+  border: 1px solid var(--le-neon-line);
+  border-radius: var(--le-radius-card);
+  background: var(--le-card-bg);
+  box-shadow: var(--le-shadow-inset), var(--le-neon-glow);
 }
 
 .domainHead {
@@ -123,14 +131,14 @@
 .bar {
   height: 6px;
   border-radius: var(--le-radius-full);
-  background: var(--le-border);
+  background: var(--le-s3);
   overflow: hidden;
 }
 
 .barFill {
   height: 100%;
   border-radius: var(--le-radius-full);
-  background: var(--le-blue);
+  background: var(--le-brand);
 }
 
 .domainMeta {

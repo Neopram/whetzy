@@ -2212,6 +2212,51 @@ cómo seguir, el dueño eligió «Autorizo yo» (2026-10-30).
 | 5 | **Tema oscuro y claro**, los dos (dueño, 2026-10-30). Las maquetas solo existen en oscuro; la versión clara se deriva en código del mismo sistema y se enseña al dueño en capturas antes de pedir la fusión. | — |
 | 6 | **Arte de ChatGPT.** Iconos y piezas salen de las hojas aprobadas. La guarda `iconosPropios` exige hoy una procedencia de Canva; la oleada de arte (53.2) la amplía a OpenAI tras leer sus términos, en un PR pequeño y propio. | `frontend/src/test/iconosPropios.test.tsx` |
 | 7 | **Orden por el recorrido del alumno**, un PR por oleada con preview de Cloudflare Pages y capturas antes, después y maqueta a 390 px: 53.0 maquetas y ADR → 53.1 reacabado global → 53.2 arte → 53.3–53.12 pantallas. 53.0–53.2 van en serie; las de pantallas, en paralelo y con ficheros disjuntos. | Plan de la sesión, aprobado por el dueño el 2026-10-30 |
+| 8 | **Ampliación v2 (dueño, 2026-10-31).** El dueño mandó en el chat una guía de estilo (tipografía, paleta, espaciado, radios, sombras, componentes, estados, gráficos, avatares, efectos), dos hojas de iconos nuevas («Básicos» 16, «Avanzados» 17) y una maqueta nueva de la landing, y pidió llevar a toda la app lo que no hay. Oleadas nuevas: 53.13 sistema v2, 53.14 iconos v2, 53.15 landing v2, 53.16 repaso v2 de 53.1–53.8; 53.9–53.12 se hacen ya con v2. **De la landing se copia el diseño, no los datos**: ni testimonios inventados, ni «12.153 estudiantes», ni «75 % mejora», ni Pro a 9,99 $ (son 14,99 $, `lib/plans.ts`), ni otro reparto de funciones por plan (ADR-49); sin testimonios hasta que existan de verdad (#4, `publicCopy.honesty`). Los PNG originales los subió el dueño el mismo día (`docs/design/neon/v2/`). La norma que se aplica está en **ADR-87**. | Respuestas del dueño en el chat de `dreamy-faraday`, 2026-10-31 |
+
+## ADR-87 — Sistema de diseño global v2: una sola norma para toda la app (DUEÑO, 2026-10-31; amplía ADR-86)
+
+**Origen.** El dueño subió tres PNG de ChatGPT, con su C2PA de OpenAI, y una especificación de sistema de diseño.
+Los PNG están en `docs/design/neon/v2/`:
+- `30-landing-v2.png`;
+- `31-iconos-v2-y-guia-de-estilo.png`;
+- `32-objetos-3d-v2.png`.
+
+Pidió: «analiza esto y toma lo que veas que nos puede hacer mejorar y es coherente». Esta ADR es lo que se toma,
+contrastado con el código el 2026-10-31, y lo que no.
+
+| # | Decisión | Hechos |
+|---|---|---|
+| 1 | **Orden: tokens → componentes globales → pantallas → efectos por flujo.** Las pantallas cambian sobre todo a través de los tokens y los componentes, no una a una. Oleadas: 53.13 (tokens y componentes), 53.14 (bibliotecas de arte), 53.15 (landing v2), 53.16 (repaso de 53.1–53.8), 53.9–53.12 (pantallas que faltan) y 53.17 (efectos). | Especificación del dueño, §5 y §7 |
+| 2 | **Dos bibliotecas independientes.** `public/iconos/` es la funcional: navegación, botones, estados, rutas y campos. `public/arte/` es la decorativa: objetos 3D, piezas y portadas para la landing, los estados vacíos y las cabeceras. Un objeto 3D no se usa como icono, ni un icono como ilustración. | Ya existían las dos carpetas (53.2); la guarda llega en 53.14 |
+| 3 | **Paleta v2** en oscuro. **El azul domina, el violeta da profundidad y el magenta solo va en detalles**; nunca todos a la vez. Se adopta cada valor que pase `tokens.contraste` (AA). Donde un color crudo no llegue a 4,5:1 sobre su fondo, se quedan sus tokens `*-text`. El tema claro se deriva igual que en ADR-86 #5. | Ver la tabla de la paleta debajo |
+| 4 | **Inter como única tipografía.** Sale Bricolage Grotesque de los títulos: una fuente web menos y una sola voz. Escala, con el tamaño de escritorio / móvil y el peso: H1 48/34 (700), H2 32/27 (650), H3 24/21 (600), título de tarjeta 18/17 (600), texto 16/15 (400), secundario 14/13 (400), etiquetas 12 (600), botones 15 (600), legal 12 (400). No más de tres pesos por pantalla. Interlineado 1,5–1,6 en texto largo y 1,15–1,25 en títulos. **Enmienda ADR-79 #6** en la familia y los tamaños; su disciplina (solo tokens, sin literales) sigue. | `--le-font-display` hoy es Bricolage (`design-tokens.css`) |
+| 5 | **Espaciado de 8 px:** XS 4 · S 8 · M 16 · L 24 · XL 32 · 2XL 48 · 3XL 64 · 4XL 96. Margen de 20 px en móvil y de 40–64 px en escritorio. 64–96 px entre secciones de la landing. 16 px entre tarjetas y 20–24 px de padding dentro. 8 px entre título y descripción. 16 px entre campos. | — |
+| 6 | **Radios:** botones 12 px, chips 999, tarjetas 16, modales 20 y contenedores 24. **Excepción:** el botón principal sigue en píldora, porque así lo muestran todas las láminas aprobadas y la landing v2. | `--le-radius-card` hoy son 20 px |
+| 7 | **«Si todo brilla, nada destaca».** Sombras `card`, `glow` y `active`, y bordes `default` (#203454) y `active` (#00D5FF). El halo se reserva para la pieza de foco, lo elegido y lo activo. Las tarjetas normales llevan línea y sombra, sin halo. Corrige que 53.1–53.8 pusieran halo en casi todas las tarjetas, y se corrige en el token (`--le-neon-glow`), no pantalla a pantalla. | Especificación §2 |
+| 8 | **Movimiento en tokens:** hover 150 ms, pulsar 100, pestaña 200, modal 250, entrada de tarjeta 350, página 300 e ilustración flotante 4–7 s. Curva `cubic-bezier(0.2, 0.8, 0.2, 1)`. Todo tras `prefers-reduced-motion` y el dial `data-fx`. Nada infinito sin `fx-budget` (46.16). Ningún efecto retrasa una acción. | `lib/motion.ts`, `motionGuard` |
+| 9 | **Componentes globales.** El mapa de la especificación a lo que ya existe: AppHeader = `TopBar`; BottomNavigation = `BottomNav`; Primary y SecondaryButton = `Button`; GlassCard = `Surface`/`Card`; ProgressBar, Modal, EmptyState y LoadingState, los existentes; StatCard = `StatTile`. **Nuevos:** StatusChip con cinco estados (éxito, en proceso, advertencia, error e info); `QuestionOption`, que unifica las cuatro opciones duplicadas de Quiz, Duelo, Prueba de nivel y Examen; `Pagination`; `AvatarGroup`; Input con icono; `Select`; y gráficos de barras, donut y línea. Todos en `/_ui`. | `components/common/`; `.option` repetida en 4 hojas |
+| 10 | **Efectos por flujo** (53.17), cada uno tras el dial. La landing puede ser espectacular; el quiz, rápido y limpio; los resultados, claros; y la administración, densa y sin efectos decorativos. <br>- **Landing:** entrada escalonada, cubos flotantes lentos, parallax suave, elevación al pasar el ratón, cifras que cuentan al aparecer y FAQ en acordeón. <br>- **Hoy:** partículas y un destello verde breve al completar una misión. <br>- **Rutas:** el camino se ilumina según el dominio; el nodo activo late. <br>- **Detalle de habilidad:** lo bloqueado, con desenfoque ligero. <br>- **Lección:** la salida aparece línea a línea. <br>- **Quiz y simulacro:** confirmación en modal con el fondo desenfocado. <br>- **Resultados:** barras que crecen al entrar. <br>- **Certificado:** borde metálico y sello verde. <br>- **Checkout:** selección en cian y éxito animado. <br>- **Perfil y ranking:** borde del avatar según el nivel y transiciones de posición. | Especificación §4 |
+| 11 | **Lo que no se copia,** además de ADR-86 #4: <br>- el logotipo ⚡ de las láminas v2: el logo oficial se queda (decisión del dueño); <br>- el chip «Beta», mientras no sea un estado declarado; <br>- testimonios; <br>- cifras de uso inventadas («12.153 estudiantes», «75 % mejora»); <br>- etiquetas de popularidad sin datos; <br>- precios y funciones distintos de `lib/plans.ts` y ADR-49. | `publicCopy.honesty`, ADR-49 |
+
+La paleta v2 (#3):
+
+| Token | Color | Uso |
+|---|---|---|
+| Fondo | #0A0E1A | Fondo general |
+| Superficie | #101A2E | Tarjetas |
+| Superficie elevada | #14213B | Modales y tarjetas destacadas |
+| Primario | #00D5FF | Botones principales |
+| Secundario | #287BFF | Bordes y selección |
+| Violeta | #8B5CFF | Acentos y gradientes |
+| Magenta | #EC4CFF | Detalles decorativos |
+| Texto | #F5F7FF | Texto principal |
+| Texto secundario | #A4B4D0 | Texto secundario |
+| Borde | #203454 | Separadores |
+| Éxito | #22C55E | Correcto |
+| Error | #EF4444 | Incorrecto |
+| Aviso | #F59E0B | Advertencias |
+
 
 ---
 

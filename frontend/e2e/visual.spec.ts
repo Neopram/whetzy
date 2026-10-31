@@ -31,6 +31,11 @@ import { AxeBuilder } from '@axe-core/playwright';
  * 53.6 añade el acierto, el fallo y el «¿Salir?» del quiz: 20 pantallas, 160
  * capturas.
  *
+ * 53.7 añade Hoy con las misiones del día desplegadas: 21 pantallas, 168 capturas.
+ *
+ * 53.8 añade el simulacro: intro (con el examen certificador), en curso,
+ * confirmar la entrega y resultado por dominio. 25 pantallas, 200 capturas.
+ *
  * Con `WHETZY_VISUAL_AXE=1` cada pantalla pasa además axe (WCAG 2.2 AA) sobre la
  * misma API simulada: `e2e/accessibility.spec.ts` necesita backend y base de
  * datos, y así se puede comprobar una oleada de UI sin ellos.
@@ -169,6 +174,43 @@ const READINESS = {
     { domain_id: 'd4', name_es: 'Funciones y excepciones', name_en: 'Functions and exceptions', weight_pct: 28, p_known_mean: 0, skills_assessed: 0, skills_total: 8, ready: false, answers: 0, correct: 0 },
   ],
 };
+// 53.8: el simulacro de PCEP, con tres preguntas y el resultado de sus cuatro dominios.
+const SIM_Q = (n: number) => ({ ...QUESTION, id: `q-sim-${n}`, question_es: `Pregunta ${n} del simulacro`, question_en: `Mock question ${n}` });
+const SIM_START = {
+  attempt_id: 'a-sim', track_id: 'track90', duration_minutes: 40,
+  started_at: '2026-10-21T10:00:00Z', expires_at: '2026-10-21T10:40:00Z',
+  questions: [SIM_Q(1), SIM_Q(2), SIM_Q(3)],
+};
+const SIM_REPORT = {
+  attempt_id: 'a-sim', status: 'submitted', expired: false, certificate: null,
+  report: {
+    track_id: 'track90', questions: 3, answered: 2, unanswered: 1, correct: 2, raw_pct: 67,
+    per_domain: READINESS.domains.map((d, i) => ({
+      domain_id: d.domain_id, name_es: d.name_es, name_en: d.name_en, weight_pct: d.weight_pct,
+      correct: [1, 1, 0, 0][i], total: [1, 1, 1, 0][i], pct: [100, 100, 0, null][i], enough_questions_to_judge: false,
+    })),
+    elapsed_seconds: 312, duration_minutes: 40,
+    scoring_note_es: 'Es tu porcentaje de aciertos, no la nota oficial.', scoring_note_en: 'This is your share of correct answers, not the official score.',
+    per_domain_caveat_es: 'Con tan pocas preguntas por dominio, tómalo como orientación.', per_domain_caveat_en: 'With so few questions per domain, take it as a pointer.',
+    pass_pct: null, passed: null,
+  },
+};
+const ACCESS = { track_id: 'track90', price_usd: 39.99, price_credits: 3000, credits_balance: 120, paywall_enabled: true, purchased: false, available: true, can_start: false };
+const startMock = (page: Page) =>
+  page.evaluate(() => (window as unknown as { __whetzyStore: { getState: () => { startMockExam: (x: string, q: number, m: number) => void } } }).__whetzyStore.getState().startMockExam('track90', 30, 40));
+const simulacro = async (p: Page) => {
+  await p.route('**/api/v1/content/tracks', (r) => json(r, [...TRACKS, CERT]));
+  await p.route('**/api/v1/exams/certification/*/access', (r) => json(r, ACCESS));
+  await p.route('**/api/v1/exams/mock/start', (r) => json(r, SIM_START));
+  await p.route('**/api/v1/exams/mock/*/submit', (r) => json(r, SIM_REPORT));
+};
+const empezarSimulacro = async (p: Page) => {
+  await expect(p.getByTestId('home-next')).toBeVisible();
+  await startMock(p);
+  await p.getByRole('button', { name: /^(EMPEZAR SIMULACRO|START MOCK EXAM)$/ }).click();
+  await expect(p.getByRole('timer')).toBeVisible();
+};
+
 const startReadiness = (page: Page, trackId: string) =>
   page.evaluate((id) => (window as unknown as { __whetzyStore: { getState: () => { startReadiness: (x: string) => void } } }).__whetzyStore.getState().startReadiness(id), trackId);
 
@@ -208,6 +250,54 @@ const PANTALLAS: Pantalla[] = [
   },
   { id: 'practica', signedIn: true, url: '/', abre: async (p) => { await expect(p.getByTestId('home-next')).toBeVisible(); await goto(p, 'practice'); }, listo: 'text=/Práctica adaptativa|Adaptive practice/' },
   { id: 'catalogo', signedIn: true, url: '/', abre: async (p) => { await expect(p.getByTestId('home-next')).toBeVisible(); await goto(p, 'marketplace'); }, listo: 'text=/Ver temario|View syllabus|See syllabus/' },
+  // 53.8: certificarse.
+  {
+    id: 'simulacro-intro', signedIn: true, url: '/', extra: simulacro,
+    abre: async (p) => { await expect(p.getByTestId('home-next')).toBeVisible(); await startMock(p); },
+    listo: '[data-testid="certifying"]',
+  },
+  {
+    id: 'simulacro-curso', signedIn: true, url: '/', extra: simulacro,
+    abre: async (p) => { await empezarSimulacro(p); await p.getByRole('radio').first().click(); },
+    listo: '[role="timer"]',
+  },
+  {
+    id: 'simulacro-confirmar', signedIn: true, url: '/', extra: simulacro,
+    abre: async (p) => {
+      await empezarSimulacro(p);
+      await p.getByRole('radio').first().click();
+      await p.getByRole('button', { name: /^(Siguiente|Next)$/ }).click();
+      await p.getByRole('button', { name: /^(Siguiente|Next)$/ }).click();
+      await p.getByRole('button', { name: /^(ENTREGAR|SUBMIT)$/ }).click();
+    },
+    listo: '[role="alertdialog"]',
+  },
+  {
+    id: 'simulacro-resultado', signedIn: true, url: '/', extra: simulacro,
+    abre: async (p) => {
+      await empezarSimulacro(p);
+      await p.getByRole('radio').first().click();
+      await p.getByRole('button', { name: /^(Siguiente|Next)$/ }).click();
+      await p.getByRole('button', { name: /^(Siguiente|Next)$/ }).click();
+      await p.getByRole('button', { name: /^(ENTREGAR|SUBMIT)$/ }).click();
+      await p.getByRole('button', { name: /^(Entregar igualmente|Submit anyway)$/ }).click();
+    },
+    listo: '[class*="domains_"]',
+  },
+  // 53.7: volver mañana.
+  {
+    id: 'hoy-misiones', signedIn: true, url: '/',
+    abre: async (p) => {
+      await expect(p.getByTestId('home-next')).toBeVisible();
+      // A 390 px la barra inferior (fija) tapa el botón y el clic no llega: se pulsa con el teclado.
+      await p.getByRole('button', { name: /^(Misiones del día|Daily missions)/ }).focus();
+      await p.keyboard.press('Enter');
+      // Sin el anillo de foco del teclado en la captura.
+      await p.evaluate(() => (document.activeElement as HTMLElement | null)?.blur());
+      await p.locator('#home-missions').scrollIntoViewIfNeeded();
+    },
+    listo: '#home-missions',
+  },
   // 53.6: practicar.
   {
     id: 'quiz-acierto', signedIn: true, url: '/',
@@ -255,6 +345,9 @@ const PANTALLAS: Pantalla[] = [
       await expect(p.getByRole('progressbar')).toBeVisible();
       for (let i = 0; i < 6; i++) await p.keyboard.press('ArrowRight');
       await p.getByRole('button', { name: /Ver la salida|Show the output/ }).click();
+      // 53.8: pulsar «Ver la salida» a veces desplaza la página y a veces no, y la
+      // captura salía distinta al azar. Arriba del todo, siempre igual.
+      await p.evaluate(() => window.scrollTo(0, 0));
     },
     listo: 'text=Alice',
   },

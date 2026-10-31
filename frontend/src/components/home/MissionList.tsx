@@ -2,7 +2,7 @@ import { useTranslation } from 'react-i18next';
 import { motion } from 'framer-motion';
 import type { UserMissionRead } from '../../services/api';
 import { ProgressBar } from '../common/ProgressBar';
-import { GameIcon } from '../common/AppIcon';
+import { GameIcon, StateIcon, type GameIconName } from '../common/AppIcon';
 import { CountUp } from '../quiz/CountUp';
 import styles from './MissionList.module.css';
 import { useStillMotion } from '../../lib/useStillMotion';
@@ -15,6 +15,15 @@ interface MissionListProps {
   /** ADR-75: bajo la tira de Hoy el título y el recuento ya están en el botón que la despliega. */
   header?: boolean;
 }
+
+/** 53.7 (lámina 1 «Hoy · misiones del día»): un icono por tipo de misión
+ *  (`gamification/service.py`); el resto, la diana. */
+const MISSION_ICON: Record<string, GameIconName> = {
+  questions_answered: 'libro',
+  correct_answers: 'diana',
+  xp_earned: 'estrella',
+  perfect_combo: 'rayo',
+};
 
 /** 47.3 (ADR-72): las misiones de hoy, cada una con su avance en cifras. Sale
  *  de Hoy con los `data-testid` de 46.12 intactos. */
@@ -46,7 +55,10 @@ export function MissionList({ missions, lang, justDone, header = true }: Mission
           return (
             <li key={m.mission.id} className={styles.mission} data-done={m.completed || undefined}>
               <span className={styles.icon}>
-                <GameIcon name="diana" size={28} />
+                {/* 53.7: la completada lleva el acierto, como en la lámina. */}
+                {m.completed
+                  ? <StateIcon name="acierto" size={26} />
+                  : <GameIcon name={MISSION_ICON[m.mission.type] ?? 'diana'} size={26} />}
               </span>
               <div className={styles.info}>
                 <p className={styles.name}>{name}</p>
@@ -55,8 +67,8 @@ export function MissionList({ missions, lang, justDone, header = true }: Mission
                     value={shown}
                     max={target}
                     label={t('a11y.progressMission', { name })}
-                    color={m.completed ? 'var(--le-green)' : 'var(--le-gold)'}
-                    height={10}
+                    color={m.completed ? 'var(--le-green)' : 'var(--le-brand)'}
+                    height={8}
                   />
                   <span className={styles.count} data-testid={`mission-progress-${m.mission.id}`}>
                     {shown}/{target}

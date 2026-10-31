@@ -227,11 +227,13 @@
 
 .strip > .streakLine,
 .strip > .missionsToggle {
+  /* 53.7 (ADR-86, lámina 1 «Hoy · misiones del día»): baldosas neón. */
   margin: 0;
   padding: var(--le-space-sm) var(--le-space-md);
+  border: 1px solid var(--le-neon-line);
   border-radius: var(--le-radius-card);
-  background: var(--le-s2);
-  box-shadow: var(--le-shadow-inset);
+  background: var(--le-card-bg);
+  box-shadow: var(--le-shadow-inset), var(--le-neon-glow);
 }
 
 .strip > :only-child { grid-column: 1 / -1; }
@@ -266,7 +268,7 @@
   font-weight: var(--le-fw-semibold);
 }
 
-.missionsToggle:hover { color: var(--le-brand-text); }
+.missionsToggle:hover { color: var(--le-brand-text); border-color: var(--le-neon-line-strong); }
 
 .panel {
   display: flex;
@@ -349,6 +351,12 @@
    respira (nivel 2 del dial; con data-fx a 0 o 1, quieta). */
 .flame {
   flex: none;
+  /* 53.7: la llama en su círculo con la línea neón, como «Tu racha» de la lámina. */
+  box-sizing: content-box;
+  padding: 6px;
+  border: 1px solid var(--le-neon-line-strong);
+  border-radius: var(--le-radius-full);
+  background: var(--le-s2);
   filter: grayscale(1) opacity(0.45);
   transition: filter 220ms;
 }
