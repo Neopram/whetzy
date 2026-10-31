@@ -76,6 +76,8 @@ for (const lang of ['es', 'en'] as const) test(`390 px (${lang}): la demo se res
   const demo = page.getByRole('figure', { name: MOCK[lang] });
   await expect(demo.getByTestId('evidence-marks')).toHaveCount(0);
   await demo.getByRole('button', { name: lang === 'es' ? 'Fiabilidad' : 'Reliability' }).click();
+  // 53.15: como en el simulacro, se elige y luego se comprueba.
+  await demo.getByRole('button', { name: lang === 'es' ? 'Comprobar' : 'Check' }).click();
   const marks = demo.getByTestId('evidence-marks');
   await expect(marks).toBeVisible();
   await expect(marks.locator('[data-cell="ok"]')).toHaveCount(1);
