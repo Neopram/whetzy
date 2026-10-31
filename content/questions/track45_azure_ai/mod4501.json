@@ -211,47 +211,47 @@
       "id": "q450101_002",
       "skill_id": "sk450101",
       "type": "multiple_choice",
-      "question_es": "Un equipo necesita implementar Cargas de trabajo de IA y consideraciones éticas. ¿Cuál es la ventaja principal de este enfoque?",
-      "question_en": "A team needs to implement AI Workloads and Ethical Considerations. What is the main advantage of this approach?",
+      "question_es": "Un equipo necesita ejecutar inferencia de IA directamente en un dispositivo, en un entorno sin conexión donde la privacidad es importante. ¿Qué capacidad de Microsoft Foundry encaja?",
+      "question_en": "A team needs to run AI inference directly on a device in an offline environment where privacy is important. Which Microsoft Foundry capability fits?",
       "options_es": [
-        "Requiere migración completa de todos los sistemas existentes antes de iniciar",
-        "Solo es compatible con un único proveedor de servicios en la nube",
-        "Aumenta significativamente los costos de infraestructura sin beneficios claros",
-        "Reduce la complejidad operativa y mejora la eficiencia del proceso"
+        "Foundry Local, que ejecuta la inferencia de IA en el propio equipo",
+        "Foundry IQ, que fundamenta los agentes en conocimiento empresarial",
+        "Foundry Agent Service, que aloja y orquesta agentes para procesos de varios pasos",
+        "Foundry Control Plane, que ofrece observabilidad para los agentes"
       ],
       "options_en": [
-        "Requires complete migration of all existing systems before starting",
-        "Is only compatible with a single cloud service provider",
-        "Significantly increases infrastructure costs without clear benefits",
-        "Reduces operational complexity and improves process efficiency"
+        "Foundry Local, which runs AI inference on the machine itself",
+        "Foundry IQ, which grounds agents on enterprise knowledge",
+        "Foundry Agent Service, which hosts and orchestrates agents for multistep processes",
+        "Foundry Control Plane, which gives observability for agents"
       ],
-      "correct_index": 3,
-      "explanation_es": "\"Reduce la complejidad operativa y mejora la eficiencia\" es correcta porque ese es precisamente el objetivo de adoptar servicios de IA gestionados: delegar tareas complejas de modelado e infraestructura al proveedor. \"Requiere migración completa de todos los sistemas\" es la opción más tentadora por sonar a un requisito técnico serio, pero es falsa porque estos servicios suelen integrarse de forma incremental, sin exigir un reemplazo total de lo existente.",
-      "explanation_en": "\"Reduces operational complexity and improves efficiency\" is correct because that is precisely the goal of adopting managed AI services: offloading complex modeling and infrastructure tasks to the provider. \"Requires complete migration of all existing systems\" is the most tempting option because it sounds like a serious technical requirement, but it is false since these services are usually adopted incrementally, without forcing a full replacement of what already exists.",
-      "source": "Microsoft Learn (https://learn.microsoft.com)"
+      "correct_index": 0,
+      "explanation_es": "Foundry Local es la solución de inferencia de IA en el dispositivo para escenarios de borde y sin conexión, donde importan el rendimiento, la privacidad o el coste. Foundry IQ es una capa de conocimiento gestionada que fundamenta agentes en datos empresariales, no ejecuta modelos en el dispositivo. Foundry Agent Service aloja y orquesta agentes para procesos de varios pasos, pero no resuelve la inferencia local sin conexión. Foundry Control Plane aporta observabilidad, controles en tiempo de ejecución y gestión de flotas, no inferencia en el dispositivo.",
+      "explanation_en": "Foundry Local is the solution for on-device AI inference in edge and offline scenarios where performance, privacy, or cost matters. Foundry IQ is a managed knowledge layer that grounds agents on enterprise data; it does not run models on the device. Foundry Agent Service hosts and orchestrates agents for multistep business processes, but it does not address local offline inference. Foundry Control Plane provides observability, runtime controls, and fleet management, not on-device inference.",
+      "source": "Microsoft Learn — Microsoft AI and machine learning products (https://learn.microsoft.com/en-us/azure/architecture/ai-ml/guide/data-science-and-machine-learning#microsoft-foundry)"
     },
     {
       "id": "q450101_003",
       "skill_id": "sk450101",
       "type": "multiple_choice",
-      "question_es": "En el contexto de Cargas de trabajo de IA y consideraciones éticas, ¿cuál de las siguientes afirmaciones es correcta?",
-      "question_en": "In the context of AI Workloads and Ethical Considerations, which of the following statements is correct?",
+      "question_es": "Un escenario exige una arquitectura de modelo personalizada y datos de entrenamiento que superan la personalización que admiten las Foundry Tools. ¿Qué servicio debe usar el equipo?",
+      "question_en": "A scenario requires a custom model architecture and training data beyond the customization that Foundry Tools supports. Which service should the team use?",
       "options_es": [
-        "No ofrece integración con otros servicios ni APIs externas",
-        "Esta tecnología ha sido descontinuada y reemplazada por soluciones de código abierto",
-        "Su uso está limitado a organizaciones con menos de 50 empleados",
-        "Cargas de trabajo de IA y consideraciones éticas permite optimizar recursos y mejorar la eficiencia mediante la automatización"
+        "Azure Document Intelligence, creando otro modelo personalizado",
+        "Azure Machine Learning, entrenando un modelo clásico o de aprendizaje profundo",
+        "Azure Language, añadiendo clasificación de texto personalizada",
+        "Azure Translator en Foundry Tools, aplicando un modelo de traducción personalizado"
       ],
       "options_en": [
-        "It does not offer integration with other services or external APIs",
-        "This technology has been discontinued and replaced by open-source solutions",
-        "Its use is limited to organizations with fewer than 50 employees",
-        "AI Workloads and Ethical Considerations allows optimizing resources and improving efficiency through automation"
+        "Azure Document Intelligence, by building another custom model",
+        "Azure Machine Learning, by training a classical or deep learning model",
+        "Azure Language, by adding custom text classification",
+        "Azure Translator in Foundry Tools, by applying a custom translation model"
       ],
-      "correct_index": 3,
-      "explanation_es": "La opción correcta es la única afirmación positiva y plausible: estas soluciones de IA permiten automatizar procesos y así optimizar recursos. \"Esta tecnología ha sido descontinuada\" es la opción más tentadora al sonar a una alerta creíble, pero es falsa porque las cargas de trabajo de IA en la nube están en desarrollo activo, no discontinuadas.",
-      "explanation_en": "The correct option is the only positive and plausible statement: these AI solutions allow processes to be automated and resources optimized as a result. \"This technology has been discontinued\" is the most tempting option because it sounds like a credible warning, but it is false since cloud AI workloads are under active development, not discontinued.",
-      "source": "Microsoft Learn (https://learn.microsoft.com)"
+      "correct_index": 1,
+      "explanation_es": "Cuando el escenario requiere arquitecturas de modelo personalizadas o datos de entrenamiento más allá de la personalización admitida, Foundry Tools no es la mejor opción y se recurre a Azure Machine Learning para modelos clásicos o de aprendizaje profundo. Document Intelligence, Language y Translator son servicios de Foundry Tools: sus modelos personalizados quedan dentro de las opciones de personalización admitidas, justo lo que el escenario ya excede.",
+      "explanation_en": "When a scenario requires custom model architectures or training data beyond the supported customization options, Foundry Tools is not the best fit, and the guidance is to use Azure Machine Learning for classical or deep learning models. Document Intelligence, Language, and Translator are all Foundry Tools services: their custom models stay within the supported customization options, which is exactly what this scenario exceeds.",
+      "source": "Microsoft Learn — Microsoft AI and machine learning products (https://learn.microsoft.com/en-us/azure/architecture/ai-ml/guide/data-science-and-machine-learning#foundry-tools)"
     },
     {
       "id": "q450102_004",
@@ -280,47 +280,47 @@
       "id": "q450102_005",
       "skill_id": "sk450102",
       "type": "multiple_choice",
-      "question_es": "Un arquitecto de soluciones evalúa IA responsable de Microsoft para un nuevo proyecto. ¿Qué factor debe considerar primero?",
-      "question_en": "A solutions architect evaluates Microsoft Responsible AI for a new project. What factor should be considered first?",
+      "question_es": "Un equipo redacta el plan de implementación de una solución de IA. Según la guía del Cloud Adoption Framework, ¿por qué debe incorporar los principios de IA responsable desde el principio?",
+      "question_en": "A team is writing the implementation plan for an AI solution. According to the Cloud Adoption Framework guidance, why should it embed responsible AI principles from the beginning?",
       "options_es": [
-        "Los requisitos de escalabilidad, rendimiento y costos a largo plazo del proyecto",
-        "La cantidad de tutoriales disponibles en plataformas de video populares",
-        "El color del logotipo del servicio y su alineación con la marca corporativa",
-        "La opinión personal del CEO sobre la tecnología sin análisis técnico previo"
+        "Porque las políticas de gobernanza dejan de ser necesarias tras el despliegue",
+        "Porque permite omitir las prácticas de seguridad y operaciones durante el ciclo de vida",
+        "Porque integrarla pronto evita rediseños costosos y da confianza a los interesados",
+        "Porque los estándares éticos solo se aplican a modelos entrenados con datos regulados"
       ],
       "options_en": [
-        "The scalability, performance, and long-term cost requirements of the project",
-        "The number of tutorials available on popular video platforms",
-        "The color of the service logo and its alignment with the corporate brand",
-        "The CEO's personal opinion about the technology without prior technical analysis"
+        "Because governance policies become unnecessary once the system is deployed",
+        "Because it lets the team skip security and operations practices during the lifecycle",
+        "Because early integration prevents costly redesigns and builds stakeholder trust",
+        "Because ethical standards apply only to models trained on regulated data"
       ],
-      "correct_index": 0,
-      "explanation_es": "\"Los requisitos de escalabilidad, rendimiento y costos a largo plazo\" es correcta porque son los criterios técnicos y de negocio que determinan si una solución de IA es viable para un proyecto real. \"La cantidad de tutoriales disponibles en video\" es la opción más tentadora por sonar a un criterio práctico de adopción, pero no es un factor de arquitectura ni afecta la idoneidad técnica del servicio.",
-      "explanation_en": "\"The scalability, performance, and long-term cost requirements\" is correct because these are the technical and business criteria that determine whether an AI solution is viable for a real project. \"The number of tutorials available on video\" is the most tempting option because it sounds like a practical adoption factor, but it is not an architectural criterion and does not affect the service's technical suitability.",
-      "source": "Microsoft Learn (https://learn.microsoft.com)"
+      "correct_index": 2,
+      "explanation_es": "La guía indica que integrar pronto los principios de IA responsable evita rediseños costosos y genera confianza en las partes interesadas. Las políticas de gobernanza no dejan de hacer falta tras el despliegue: sirven para guiar decisiones y vigilar el comportamiento del sistema. La seguridad y las operaciones se aplican durante todo el ciclo de vida, no se omiten. Y los principios éticos no se limitan a modelos con datos regulados: abarcan los riesgos éticos, legales y reputacionales de la organización.",
+      "explanation_en": "The guidance states that integrating responsible AI principles early prevents costly redesigns and builds stakeholder trust. Governance policies do not stop being needed after deployment: they guide decisions and monitor system behavior. Security and operations practices apply throughout the implementation lifecycle and are not skipped. And ethical principles are not limited to models trained on regulated data: they cover the organization's ethical, legal, and reputational risks.",
+      "source": "Microsoft Learn — Plan for AI adoption (https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/ai/plan#implement-responsible-ai)"
     },
     {
       "id": "q450102_006",
       "skill_id": "sk450102",
       "type": "multiple_choice",
-      "question_es": "En el contexto de IA responsable de Microsoft, ¿cuál de las siguientes afirmaciones es correcta?",
-      "question_en": "In the context of Microsoft Responsible AI, which of the following statements is correct?",
+      "question_es": "Una empresa ejecuta varios agentes de IA que llaman a recursos de Azure posteriores. Según la guía de seguridad del Cloud Adoption Framework, ¿cómo debe controlarse su acceso?",
+      "question_en": "A company runs several AI agents that call downstream Azure resources. According to the Cloud Adoption Framework security guidance, how should their access be controlled?",
       "options_es": [
-        "IA responsable de Microsoft permite optimizar recursos y mejorar la eficiencia mediante la automatización",
-        "No ofrece integración con otros servicios ni APIs externas",
-        "Esta tecnología ha sido descontinuada y reemplazada por soluciones de código abierto",
-        "Su uso está limitado a organizaciones con menos de 50 empleados"
+        "Todos los agentes comparten una identidad de administrador para simplificar las revisiones",
+        "Cada agente guarda sus credenciales en el prompt para llegar a cualquier recurso",
+        "Cada agente recibe acceso a todas las herramientas para cualquier tarea futura",
+        "Cada agente tiene su propia identidad gobernada con permisos de mínimo privilegio"
       ],
       "options_en": [
-        "Microsoft Responsible AI allows optimizing resources and improving efficiency through automation",
-        "It does not offer integration with other services or external APIs",
-        "This technology has been discontinued and replaced by open-source solutions",
-        "Its use is limited to organizations with fewer than 50 employees"
+        "All agents share one administrator identity to simplify permission reviews",
+        "Each agent stores its credentials in the prompt so it can reach any resource",
+        "Every agent receives access to all tools so it can handle any future task",
+        "Each agent gets its own governed identity with least-privilege permissions"
       ],
-      "correct_index": 0,
-      "explanation_es": "La opción correcta es la única afirmación coherente: la IA responsable de Microsoft aporta marcos y herramientas que permiten automatizar controles y mejorar la eficiencia del desarrollo de IA. \"No ofrece integración con otros servicios ni APIs externas\" es la opción más tentadora al sonar a una limitación técnica concreta, pero es falsa porque estos marcos se integran justamente con las APIs y servicios de Azure AI.",
-      "explanation_en": "The correct option is the only coherent statement: Microsoft Responsible AI provides frameworks and tools that allow controls to be automated and AI development efficiency to improve. \"It does not offer integration with other services or external APIs\" is the most tempting option because it sounds like a concrete technical limitation, but it is false since these frameworks are meant to integrate with Azure AI's own APIs and services.",
-      "source": "Microsoft Learn (https://learn.microsoft.com)"
+      "correct_index": 3,
+      "explanation_es": "La guía pide asignar a cada agente una identidad propia y gobernada, usarla para autenticar las llamadas posteriores y concederle solo los permisos mínimos para sus tareas aprobadas. Compartir una identidad de administrador impide controlar qué accede cada agente y rompe el mínimo privilegio. Guardar credenciales en el prompt es justo lo que las identidades de agente evitan. Dar acceso a todas las herramientas contradice la restricción a lo necesario para las tareas aprobadas.",
+      "explanation_en": "The guidance asks to assign each agent its own governed identity, use it to authenticate downstream calls, and grant it only the least-privilege permissions for its approved tasks. Sharing one administrator identity prevents controlling what each agent can access and breaks least privilege. Storing credentials in the prompt is exactly what agent identities avoid. Giving access to every tool contradicts limiting each agent to the tools required for its approved tasks.",
+      "source": "Microsoft Learn — Secure Azure platform services (PaaS) for AI (https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/ai/platform/security#secure-ai-access)"
     },
     {
       "id": "q450102_007",
@@ -372,24 +372,24 @@
       "id": "q450103_009",
       "skill_id": "sk450103",
       "type": "multiple_choice",
-      "question_es": "¿Cómo se integra Servicios de Azure AI con otros componentes del ecosistema?",
-      "question_en": "How does Azure AI Services integrate with other components of the ecosystem?",
+      "question_es": "Un equipo necesita un modelo clásico de aprendizaje automático con su propia arquitectura y sus propios datos de entrenamiento, más allá de lo que permiten las opciones de personalización de Foundry Tools. ¿A qué servicio apunta la fuente para esta necesidad?",
+      "question_en": "A team needs a classical machine learning model with its own architecture and training data, beyond what the customization options of Foundry Tools support. Which service does the source point to for this need?",
       "options_es": [
-        "Solo mediante transferencia manual de archivos en formato propietario",
-        "Exclusivamente a través de correo electrónico y comunicación verbal entre equipos",
-        "A través de APIs estándar, conectores nativos y servicios de mensajería administrados",
-        "No se integra con ningún otro servicio y funciona de forma completamente aislada"
+        "Azure Machine Learning, pensado para modelos clásicos y de aprendizaje profundo que el equipo diseña y entrena",
+        "Microsoft Foundry, la plataforma que la fuente asigna a los modelos clásicos con arquitectura propia",
+        "Foundry Local, que entrena arquitecturas de modelo personalizadas en el propio dispositivo del usuario",
+        "Azure Translator en Foundry Tools, que aloja cualquier arquitectura y datos de entrenamiento que aporte el equipo"
       ],
       "options_en": [
-        "Only through manual file transfer in proprietary format",
-        "Exclusively through email and verbal communication between teams",
-        "Through standard APIs, native connectors, and managed messaging services",
-        "It does not integrate with any other service and operates in complete isolation"
+        "Azure Machine Learning, meant for classical and deep learning models the team designs and trains itself",
+        "Microsoft Foundry, the platform the source assigns to classical models built on a custom architecture",
+        "Foundry Local, which trains custom model architectures directly on the user's own device",
+        "Azure Translator in Foundry Tools, which hosts any custom architecture and training data a team brings along"
       ],
-      "correct_index": 2,
-      "explanation_es": "\"A través de APIs estándar, conectores nativos y servicios de mensajería administrados\" es correcta porque así es como los Servicios de Azure AI se conectan realmente con el resto del ecosistema de Azure y con aplicaciones externas. \"Solo mediante transferencia manual de archivos\" es la opción más tentadora al describir un mecanismo de integración real pero muy limitado, que no refleja cómo se integran estos servicios en la práctica.",
-      "explanation_en": "\"Through standard APIs, native connectors, and managed messaging services\" is correct because that is how Azure AI Services actually connect with the rest of the Azure ecosystem and with external applications. \"Only through manual file transfer\" is the most tempting option because it describes a real but very limited integration mechanism, one that does not reflect how these services are actually integrated in practice.",
-      "source": "Microsoft Learn (https://learn.microsoft.com)"
+      "correct_index": 0,
+      "explanation_es": "Foundry Tools no encaja cuando el escenario exige arquitecturas de modelo personalizadas o datos de entrenamiento más allá de la personalización admitida, y la fuente indica usar Azure Machine Learning para modelos clásicos o de aprendizaje profundo. Microsoft Foundry es la plataforma para IA generativa, agentes y ajuste fino de modelos fundacionales, no la que la fuente asigna a los modelos clásicos con arquitectura propia. Foundry Local sirve para inferencia en el dispositivo en escenarios de borde y sin conexión, no para entrenar arquitecturas personalizadas. Azure Translator es una API preentrenada que se consume sin crear ni entrenar un modelo, así que no aloja la arquitectura ni los datos de entrenamiento del equipo.",
+      "explanation_en": "Foundry Tools is not the best fit when a scenario requires custom model architectures or training data beyond its supported customization, and the source says to use Azure Machine Learning for classical or deep learning models. Microsoft Foundry is the platform for generative AI, agents and fine-tuning of foundation models, not the one the source assigns to classical models with a custom architecture. Foundry Local is for on-device inference in edge and offline scenarios, not for training custom architectures. Azure Translator is a pretrained API consumed without building or training a model, so it does not host a team's own architecture or training data.",
+      "source": "Microsoft Learn — Microsoft AI and machine learning products (https://learn.microsoft.com/en-us/azure/architecture/ai-ml/guide/data-science-and-machine-learning#foundry-tools)"
     },
     {
       "id": "q450103_010",
@@ -510,47 +510,47 @@
       "id": "q450301_022",
       "skill_id": "sk450301",
       "type": "multiple_choice",
-      "question_es": "En el contexto de Visión por computadora y Azure Computer Vision, ¿cuál de las siguientes afirmaciones es correcta?",
-      "question_en": "In the context of Computer Vision and Azure Computer Vision, which of the following statements is correct?",
+      "question_es": "Una app bancaria permite iniciar sesión con el rostro y quiere evitar que alguien engañe al sistema mostrando una foto impresa del titular. ¿Qué característica de Azure Vision encaja?",
+      "question_en": "A banking app lets users sign in with their face and wants to stop someone from tricking the system with a printed photo of the account holder. Which Azure Vision feature fits?",
       "options_es": [
-        "No ofrece integración con otros servicios ni APIs externas",
-        "Esta tecnología ha sido descontinuada y reemplazada por soluciones de código abierto",
-        "Visión por computadora y Azure Computer Vision permite optimizar recursos y mejorar la eficiencia mediante la automatización",
-        "Su uso está limitado a organizaciones con menos de 50 empleados"
+        "Identificación facial, que hace coincidencias de uno a muchos con un repositorio seguro de rostros",
+        "Detección de vida, que comprueba que el usuario está presente físicamente frente a la cámara",
+        "Agrupar rostros, que divide rostros desconocidos en grupos más pequeños por similitud",
+        "Verificación facial, que confirma una identidad declarada mediante coincidencia uno a uno"
       ],
       "options_en": [
-        "It does not offer integration with other services or external APIs",
-        "This technology has been discontinued and replaced by open-source solutions",
-        "Computer Vision and Azure Computer Vision allows optimizing resources and improving efficiency through automation",
-        "Its use is limited to organizations with fewer than 50 employees"
+        "Face identification, which does one-to-many matching against a secure repository of faces",
+        "Liveness detection, which checks that a user is physically in front of the camera",
+        "Group faces, which divides unknown faces into smaller groups by similarity",
+        "Face verification, which confirms a claimed identity through one-to-one matching"
       ],
-      "correct_index": 2,
-      "explanation_es": "Azure Computer Vision se integra con otros servicios de Azure (Logic Apps, Functions, Cognitive Search, etc.) mediante llamadas API, lo que permite automatizar flujos de trabajo, reducir el esfuerzo manual y mejorar la eficiencia. Es un servicio activo y ampliamente soportado por Microsoft, así que las afirmaciones de que 'ha sido descontinuado' o que 'no ofrece integración' son falsas.",
-      "explanation_en": "Azure Computer Vision integrates with other Azure services (Logic Apps, Functions, Cognitive Search, etc.) through API calls, enabling workflow automation that reduces manual effort and improves efficiency. It is an active, well-supported Microsoft service, so claims that it 'has been discontinued' or 'offers no integration' are false.",
-      "source": "Microsoft Learn (https://learn.microsoft.com)"
+      "correct_index": 1,
+      "explanation_es": "La detección de vida es una característica antisuplantación que comprueba si el usuario está físicamente presente frente a la cámara, así que frena ataques con una foto impresa, un vídeo grabado o una máscara 3D. La identificación facial solo busca un rostro entre los de un repositorio seguro, y la verificación facial solo confirma una identidad con una comparación uno a uno: ninguna de las dos comprueba la presencia física, de modo que una foto podría superarlas. Agrupar rostros solo reparte rostros desconocidos en grupos por similitud y no tiene función antisuplantación.",
+      "explanation_en": "Liveness detection is an anti-spoofing feature that checks whether the user is physically present in front of the camera, so it blocks attacks that use a printed photo, a recorded video, or a 3D mask. Face identification only looks up a face among those in a secure repository, and face verification only confirms an identity with a one-to-one comparison; neither checks physical presence, so a photo could still get through. Group faces only splits unknown faces into groups by similarity and has no anti-spoofing role.",
+      "source": "Microsoft Learn — Choose an Azure AI image and video processing and generation technology (https://learn.microsoft.com/en-us/azure/architecture/data-guide/ai-services/image-video-processing#azure-vision)"
     },
     {
       "id": "q450301_023",
       "skill_id": "sk450301",
       "type": "multiple_choice",
-      "question_es": "¿Cómo se integra Visión por computadora y Azure Computer Vision con otros componentes del ecosistema?",
-      "question_en": "How does Computer Vision and Azure Computer Vision integrate with other components of the ecosystem?",
+      "question_es": "Una empresa de medios quiere transcribir, traducir y resumir el contenido de su biblioteca de vídeos. ¿Qué servicio debería usar?",
+      "question_en": "A media company wants to transcribe, translate, and summarize the content of its video library. Which service should it use?",
       "options_es": [
-        "A través de APIs estándar, conectores nativos y servicios de mensajería administrados",
-        "Solo mediante transferencia manual de archivos en formato propietario",
-        "Exclusivamente a través de correo electrónico y comunicación verbal entre equipos",
-        "No se integra con ningún otro servicio y funciona de forma completamente aislada"
+        "OCR de Azure Vision, que extrae texto impreso y manuscrito de imágenes y documentos",
+        "Content Safety, que modera el contenido de imágenes y texto por motivos de seguridad",
+        "Video Indexer, el servicio al que se recurre para el análisis avanzado de contenido de vídeo",
+        "Azure Machine Learning AutoML, que entrena modelos de imagen personalizados con tus imágenes etiquetadas"
       ],
       "options_en": [
-        "Through standard APIs, native connectors, and managed messaging services",
-        "Only through manual file transfer in proprietary format",
-        "Exclusively through email and verbal communication between teams",
-        "It does not integrate with any other service and operates in complete isolation"
+        "Azure Vision OCR, which extracts printed and handwritten text from images and documents",
+        "Content Safety, which moderates image and text content for safety purposes",
+        "Video Indexer, the service to turn to for advanced analysis of video content",
+        "Azure Machine Learning AutoML, which trains custom image models from your own labeled images"
       ],
-      "correct_index": 0,
-      "explanation_es": "Azure Computer Vision, como el resto de los servicios cognitivos de Azure, se consume mediante APIs REST/SDK estándar y se conecta de forma nativa con otros servicios de Azure, incluyendo colas y servicios de mensajería administrados para procesar resultados de forma asíncrona. No requiere transferencia manual de archivos ni comunicación por correo electrónico; esas opciones describen procesos manuales incompatibles con un servicio de API en la nube.",
-      "explanation_en": "Like the rest of Azure's cognitive services, Azure Computer Vision is consumed through standard REST APIs/SDKs and connects natively with other Azure services, including managed messaging queues to process results asynchronously. It does not require manual file transfer or email communication; those options describe manual processes incompatible with a cloud API service.",
-      "source": "Microsoft Learn (https://learn.microsoft.com)"
+      "correct_index": 2,
+      "explanation_es": "La documentación de Azure Vision indica que el análisis avanzado de vídeo, como la transcripción, la traducción o el resumen de contenido, no es tarea de Azure Vision y que para ello se usa Video Indexer. El OCR de Azure Vision solo extrae texto impreso y manuscrito de imágenes y documentos, Content Safety se dedica a moderar contenido por seguridad y AutoML entrena modelos de imagen personalizados con imágenes etiquetadas; ninguno transcribe, traduce ni resume vídeo.",
+      "explanation_en": "The Azure Vision documentation says advanced video analysis such as transcription, translation, or content summarization is not a task for Azure Vision, and that Video Indexer is the service to use for it. Azure Vision OCR only extracts printed and handwritten text from images and documents, Content Safety is for moderating content for safety, and AutoML trains custom image models from labeled images; none of them transcribes, translates, or summarizes video.",
+      "source": "Microsoft Learn — Choose an Azure AI image and video processing and generation technology (https://learn.microsoft.com/en-us/azure/architecture/data-guide/ai-services/image-video-processing#azure-vision)"
     },
     {
       "id": "q4501024",
@@ -694,70 +694,70 @@
       "id": "q450401_032",
       "skill_id": "sk450401",
       "type": "multiple_choice",
-      "question_es": "En el contexto de Procesamiento de lenguaje natural, ¿cuál de las siguientes afirmaciones es correcta?",
-      "question_en": "In the context of Natural Language Processing, which of the following statements is correct?",
+      "question_es": "Una empresa quiere ordenar documentos de soporte sin estructura en categorías que ella misma define, como facturación, envíos y devoluciones. ¿Qué característica de Azure Language construye un modelo personalizado para esto?",
+      "question_en": "A company wants to sort unstructured support documents into categories it defines itself, such as billing, shipping, and returns. Which Azure Language feature builds a custom model for this?",
       "options_es": [
-        "Su uso está limitado a organizaciones con menos de 50 empleados",
-        "No ofrece integración con otros servicios ni APIs externas",
-        "Procesamiento de lenguaje natural permite optimizar recursos y mejorar la eficiencia mediante la automatización",
-        "Esta tecnología ha sido descontinuada y reemplazada por soluciones de código abierto"
+        "Reconocimiento de entidades personalizado, que extrae categorías de entidades del texto",
+        "Extracción de frases clave, que devuelve los conceptos principales en una lista",
+        "Vinculación de entidades, que devuelve enlaces de Wikipedia de las entidades halladas",
+        "Clasificación de texto personalizada, que asigna documentos a clases que defines"
       ],
       "options_en": [
-        "Its use is limited to organizations with fewer than 50 employees",
-        "It does not offer integration with other services or external APIs",
-        "Natural Language Processing allows optimizing resources and improving efficiency through automation",
-        "This technology has been discontinued and replaced by open-source solutions"
+        "Custom named entity recognition, which extracts custom entity categories from text",
+        "Key phrase extraction, which returns the main concepts as a list",
+        "Entity linking, which returns Wikipedia links for the entities found",
+        "Custom text classification, which assigns documents to classes you define"
       ],
-      "correct_index": 2,
-      "explanation_es": "La opción correcta indica que el Procesamiento de Lenguaje Natural permite optimizar recursos y mejorar la eficiencia mediante la automatización, lo cual refleja su uso real en tareas como clasificación de texto, extracción de entidades y análisis de sentimiento. La opción sobre \"organizaciones con menos de 50 empleados\" es incorrecta porque no existe tal restricción de tamaño: los servicios de NLP en la nube escalan para cualquier volumen de organización.",
-      "explanation_en": "The correct option states that Natural Language Processing allows optimizing resources and improving efficiency through automation, reflecting its real use in tasks like text classification, entity extraction, and sentiment analysis. The option about \"organizations with fewer than 50 employees\" is wrong because no such size restriction exists: cloud NLP services scale to organizations of any size.",
-      "source": "Microsoft Learn (https://learn.microsoft.com)"
+      "correct_index": 3,
+      "explanation_es": "La clasificación de texto personalizada crea modelos de IA propios para clasificar documentos de texto sin estructura en las clases personalizadas que tú defines, que es justo lo que se pide. El reconocimiento de entidades personalizado extrae palabras o frases con etiquetas de entidad dentro del texto, pero no asigna el documento completo a una categoría. La extracción de frases clave solo devuelve los conceptos principales como lista y no usa categorías definidas por la empresa. La vinculación de entidades desambigua entidades y devuelve enlaces a Wikipedia, así que no clasifica documentos.",
+      "explanation_en": "Custom text classification builds custom AI models that classify unstructured text documents into the custom classes you define, which is exactly what is asked. Custom named entity recognition extracts words or phrases labeled with entity categories inside the text, but it does not assign the whole document to a category. Key phrase extraction only returns the main concepts as a list and uses no company-defined categories. Entity linking disambiguates entities and returns links to Wikipedia, so it does not classify documents.",
+      "source": "Microsoft Learn — Choose an Azure AI targeted language processing technology (https://learn.microsoft.com/en-us/azure/architecture/data-guide/ai-services/targeted-language-processing#available-azure-language-features)"
     },
     {
       "id": "q450401_033",
       "skill_id": "sk450401",
       "type": "multiple_choice",
-      "question_es": "Un arquitecto de soluciones evalúa Procesamiento de lenguaje natural para un nuevo proyecto. ¿Qué factor debe considerar primero?",
-      "question_en": "A solutions architect evaluates Natural Language Processing for a new project. What factor should be considered first?",
+      "question_es": "¿Cómo se relacionan los modelos de lenguaje, como GPT y BERT, con el procesamiento del lenguaje natural (PLN)?",
+      "question_en": "How do language models such as GPT and BERT relate to natural language processing (NLP)?",
       "options_es": [
-        "Los requisitos de escalabilidad, rendimiento y costos a largo plazo del proyecto",
-        "El color del logotipo del servicio y su alineación con la marca corporativa",
-        "La cantidad de tutoriales disponibles en plataformas de video populares",
-        "La opinión personal del CEO sobre la tecnología sin análisis técnico previo"
+        "Son un subconjunto de aprendizaje profundo del PLN, una herramienta de este campo",
+        "Son el dominio principal, y el PLN es una técnica menor dentro de ellos",
+        "Son sinónimos del PLN, así que ambos términos abarcan las mismas técnicas",
+        "Lo sustituyen, porque dejan obsoletos los métodos basados en reglas y estadísticos"
       ],
       "options_en": [
-        "The scalability, performance, and long-term cost requirements of the project",
-        "The color of the service logo and its alignment with the corporate brand",
-        "The number of tutorials available on popular video platforms",
-        "The CEO's personal opinion about the technology without prior technical analysis"
+        "They are a deep-learning subset of NLP, a tool within the broader field",
+        "They are the parent domain, and NLP is a smaller technique inside them",
+        "They are synonymous with NLP, so both terms cover the same techniques",
+        "They replace NLP, because they make rule-based and statistical methods obsolete"
       ],
       "correct_index": 0,
-      "explanation_es": "Antes de adoptar Procesamiento de Lenguaje Natural en un proyecto, un arquitecto de soluciones debe evaluar primero los requisitos de escalabilidad, rendimiento y costos a largo plazo, ya que determinan la viabilidad técnica y económica de la solución. La opción sobre \"el color del logotipo\" es incorrecta porque es un criterio estético sin relación con la idoneidad técnica del servicio.",
-      "explanation_en": "Before adopting Natural Language Processing in a project, a solutions architect must first evaluate scalability, performance, and long-term cost requirements, since these determine the technical and economic viability of the solution. The option about \"the logo color\" is wrong because it is an aesthetic criterion unrelated to the service's technical suitability.",
-      "source": "Microsoft Learn (https://learn.microsoft.com)"
+      "explanation_es": "El PLN es el campo amplio y los modelos de lenguaje son un subconjunto de aprendizaje profundo dentro de él: una herramienta que mejora el PLN sin reemplazarlo. No son el dominio principal, porque el dominio padre es el PLN, que abarca todo el espectro de métodos de procesamiento de texto. No son sinónimos, ya que el PLN incluye también analizadores basados en reglas, clasificadores TF-IDF y reconocedores de entidades que no son modelos de lenguaje. Tampoco lo sustituyen: los métodos clásicos siguen formando parte del PLN.",
+      "explanation_en": "NLP is the broad field and language models are a deep-learning subset inside it: a tool that enhances NLP without replacing it. They are not the parent domain, because the parent domain is NLP, which covers the full spectrum of text-processing methods. They are not synonymous, since NLP also includes rule-based parsers, TF-IDF classifiers, and named entity recognizers that are not language models. They do not replace NLP either, because the classic methods remain part of it.",
+      "source": "Microsoft Learn — Choose a natural language processing technology (https://learn.microsoft.com/en-us/azure/architecture/data-guide/technology-choices/natural-language-processing#distinguish-natural-language-processing-from-language-models)"
     },
     {
       "id": "q450401_034",
       "skill_id": "sk450401",
       "type": "multiple_choice",
-      "question_es": "¿Cómo se integra Procesamiento de lenguaje natural con otros componentes del ecosistema?",
-      "question_en": "How does Natural Language Processing integrate with other components of the ecosystem?",
+      "question_es": "Según la guía de arquitectura de Azure, ¿qué implica que un modelo de lenguaje tenga más parámetros (pesos)?",
+      "question_en": "According to the Azure architecture guidance, what does it mean for a language model to have more parameters (weights)?",
       "options_es": [
-        "Solo mediante transferencia manual de archivos en formato propietario",
-        "No se integra con ningún otro servicio y funciona de forma completamente aislada",
-        "Exclusivamente a través de correo electrónico y comunicación verbal entre equipos",
-        "A través de APIs estándar, conectores nativos y servicios de mensajería administrados"
+        "Es más barato de entrenar y de usar, pero expresa menos matices",
+        "Es más complejo y expresivo, pero también más costoso de entrenar y de usar",
+        "Sus pesos permanecen fijos durante el entrenamiento, sin ajustarse a los datos",
+        "Su coste de cómputo no cambia, y solo aumenta la memoria que ocupa el modelo"
       ],
       "options_en": [
-        "Only through manual file transfer in proprietary format",
-        "It does not integrate with any other service and operates in complete isolation",
-        "Exclusively through email and verbal communication between teams",
-        "Through standard APIs, native connectors, and managed messaging services"
+        "It is cheaper to train and to use, but it expresses fewer nuances",
+        "It is more complex and expressive, but also more costly to train and to use",
+        "Its weights stay fixed during training, without adjusting to the training data",
+        "Its compute cost does not change, and only the memory the model needs grows"
       ],
-      "correct_index": 3,
-      "explanation_es": "Procesamiento de Lenguaje Natural se integra con otros componentes del ecosistema a través de APIs estándar, conectores nativos y servicios de mensajería administrados, lo que permite combinarlo con pipelines de datos y aplicaciones existentes. La opción de que \"no se integra con ningún otro servicio\" es incorrecta porque contradice el diseño de estos servicios en la nube, pensados precisamente para interoperar.",
-      "explanation_en": "Natural Language Processing integrates with other ecosystem components through standard APIs, native connectors, and managed messaging services, allowing it to be combined with existing data pipelines and applications. The option that it \"does not integrate with any other service\" is wrong because it contradicts the design of these cloud services, which are built specifically to interoperate.",
-      "source": "Microsoft Learn (https://learn.microsoft.com)"
+      "correct_index": 1,
+      "explanation_es": "La guía explica que cuantos más parámetros tiene un modelo, más complejo y expresivo es, pero también más caro computacionalmente de entrenar y de usar; por eso el número de parámetros determina su tamaño. No es más barato ni menos expresivo: el aumento de parámetros trae justo lo contrario. Tampoco quedan fijos los pesos, porque durante el entrenamiento el modelo los ajusta para minimizar la diferencia entre sus predicciones y los datos reales. Y el coste de cómputo sí cambia: la fuente indica que más parámetros implican un modelo computacionalmente más costoso, no solo más memoria.",
+      "explanation_en": "The guidance explains that the more parameters a model has, the more complex and expressive it is, but also the more computationally expensive to train and use; that is why the number of parameters determines its size. It is not cheaper or less expressive: more parameters bring exactly the opposite. The weights are not fixed either, because during training the model adjusts them to minimize the difference between its predictions and the actual data. And the compute cost does change: the source states that more parameters make a model computationally more expensive, not just larger in memory.",
+      "source": "Microsoft Learn — AI technology overview (https://learn.microsoft.com/en-us/azure/architecture/ai-ml/ai-overview#language-models)"
     },
     {
       "id": "q450402_035",
@@ -786,47 +786,47 @@
       "id": "q450402_036",
       "skill_id": "sk450402",
       "type": "multiple_choice",
-      "question_es": "Un arquitecto de soluciones evalúa Azure Language Service y análisis de texto para un nuevo proyecto. ¿Qué factor debe considerar primero?",
-      "question_en": "A solutions architect evaluates Azure Language Service and Text Analytics for a new project. What factor should be considered first?",
+      "question_es": "Un hospital quiere extraer información médica de notas de médicos y resúmenes de alta escritos en texto libre. ¿Qué característica de Azure Language encaja?",
+      "question_en": "A hospital wants to extract medical information from free-text doctor's notes and discharge summaries. Which Azure Language feature fits?",
       "options_es": [
-        "El color del logotipo del servicio y su alineación con la marca corporativa",
-        "Los requisitos de escalabilidad, rendimiento y costos a largo plazo del proyecto",
-        "La cantidad de tutoriales disponibles en plataformas de video populares",
-        "La opinión personal del CEO sobre la tecnología sin análisis técnico previo"
+        "Detección de idioma, que identifica el idioma en que está escrita cada nota",
+        "Vinculación de entidades, que solo devuelve enlaces a Wikipedia de las palabras del texto",
+        "Text analytics for health, que extrae información médica de los textos clínicos",
+        "Clasificación de texto personalizada, que ordena cada nota en las clases que defines"
       ],
       "options_en": [
-        "The color of the service logo and its alignment with the corporate brand",
-        "The scalability, performance, and long-term cost requirements of the project",
-        "The number of tutorials available on popular video platforms",
-        "The CEO's personal opinion about the technology without prior technical analysis"
+        "Language detection, which identifies the language each note is written in",
+        "Entity linking, which only returns Wikipedia links for the words found in the text",
+        "Text analytics for health, which extracts medical information from clinical text",
+        "Custom text classification, which sorts each note into classes that you define"
       ],
-      "correct_index": 1,
-      "explanation_es": "Al evaluar Azure Language Service y análisis de texto para un nuevo proyecto, el factor a considerar primero son los requisitos de escalabilidad, rendimiento y costos a largo plazo, pues condicionan si el servicio soportará la carga esperada. La opción sobre \"la cantidad de tutoriales en plataformas de video\" es incorrecta porque la disponibilidad de material didáctico no determina la adecuación técnica del servicio.",
-      "explanation_en": "When evaluating Azure Language Service and Text Analytics for a new project, the factor to consider first is scalability, performance, and long-term cost requirements, since these determine whether the service will support the expected load. The option about \"the number of tutorials on video platforms\" is wrong because the availability of learning material does not determine the service's technical fitness.",
-      "source": "Microsoft Learn (https://learn.microsoft.com)"
+      "correct_index": 2,
+      "explanation_es": "Text analytics for health extrae y etiqueta información médica relevante de textos no estructurados como notas de médicos, resúmenes de alta y registros clínicos. La detección de idioma solo determina en qué idioma está escrito el texto, no extrae datos médicos. La vinculación de entidades desambigua entidades y devuelve enlaces a Wikipedia, no etiqueta información clínica. La clasificación de texto personalizada asigna documentos a clases que defines tú, pero no extrae información de su contenido.",
+      "explanation_en": "Text analytics for health extracts and labels relevant medical information from unstructured text such as doctor's notes, discharge summaries, and clinical records. Language detection only determines which language the text is written in and does not extract medical data. Entity linking disambiguates entities and returns Wikipedia links; it does not label clinical information. Custom text classification assigns documents to classes that you define, but it does not extract information from their content.",
+      "source": "Microsoft Learn — Choose an Azure AI targeted language processing technology (https://learn.microsoft.com/en-us/azure/architecture/data-guide/ai-services/targeted-language-processing#available-azure-language-features)"
     },
     {
       "id": "q450402_037",
       "skill_id": "sk450402",
       "type": "multiple_choice",
-      "question_es": "En el contexto de Azure Language Service y análisis de texto, ¿cuál de las siguientes afirmaciones es correcta?",
-      "question_en": "In the context of Azure Language Service and Text Analytics, which of the following statements is correct?",
+      "question_es": "Una empresa construye un asistente virtual y necesita un modelo personalizado que prediga qué quiere conseguir el usuario con cada mensaje y extraiga los datos importantes. ¿Qué característica de Azure Language encaja?",
+      "question_en": "A company is building a virtual assistant and needs a custom model that predicts what the user wants to achieve with each message and extracts the important details. Which Azure Language feature fits?",
       "options_es": [
-        "Esta tecnología ha sido descontinuada y reemplazada por soluciones de código abierto",
-        "Su uso está limitado a organizaciones con menos de 50 empleados",
-        "Azure Language Service y análisis de texto permite optimizar recursos y mejorar la eficiencia mediante la automatización",
-        "No ofrece integración con otros servicios ni APIs externas"
+        "Respuesta a preguntas, que solo devuelve la respuesta más adecuada a cada entrada",
+        "Flujo de orquestación, que solo conecta tus aplicaciones de CLU y de respuesta a preguntas",
+        "Resumen, que condensa cada conversación en una versión más breve",
+        "Comprensión del lenguaje conversacional, que predice la intención y extrae datos clave"
       ],
       "options_en": [
-        "This technology has been discontinued and replaced by open-source solutions",
-        "Its use is limited to organizations with fewer than 50 employees",
-        "Azure Language Service and Text Analytics allows optimizing resources and improving efficiency through automation",
-        "It does not offer integration with other services or external APIs"
+        "Question answering, which only returns the most suitable answer to each input",
+        "Orchestration workflow, which only connects your CLU and question answering applications",
+        "Summarization, which condenses each conversation into a shorter recap",
+        "Conversational language understanding, which predicts intent and extracts key details"
       ],
-      "correct_index": 2,
-      "explanation_es": "La afirmación correcta es que Azure Language Service y análisis de texto permite optimizar recursos y mejorar la eficiencia mediante la automatización de tareas como el reconocimiento de entidades y la detección de idioma. La opción de que \"ha sido descontinuada y reemplazada por soluciones de código abierto\" es incorrecta porque el servicio sigue activo y mantenido por Microsoft dentro de Azure AI Language.",
-      "explanation_en": "The correct statement is that Azure Language Service and Text Analytics allows optimizing resources and improving efficiency by automating tasks like entity recognition and language detection. The option that it \"has been discontinued and replaced by open-source solutions\" is wrong because the service remains active and maintained by Microsoft within Azure AI Language.",
-      "source": "Microsoft Learn (https://learn.microsoft.com)"
+      "correct_index": 3,
+      "explanation_es": "La comprensión del lenguaje conversacional (CLU) crea modelos de procesamiento del lenguaje natural personalizados que predicen la intención del usuario en cada entrada y extraen información importante de ella. La respuesta a preguntas solo identifica la respuesta más adecuada a la entrada, sin predecir la intención. El flujo de orquestación solo conecta aplicaciones de CLU y de respuesta a preguntas; no es el modelo que predice la intención y extrae los datos de cada mensaje. El resumen condensa texto y conversaciones, pero no deduce la intención ni extrae datos de cada mensaje.",
+      "explanation_en": "Conversational language understanding (CLU) builds custom natural language processing models that predict the user's intent from each input and extract important information from it. Question answering only identifies the most suitable answer for an input and does not predict intent. Orchestration workflow only connects CLU and question answering applications; it is not the model that predicts intent and extracts details from each message. Summarization condenses text and conversations but does not infer intent or extract details from each message.",
+      "source": "Microsoft Learn — Choose an Azure AI targeted language processing technology (https://learn.microsoft.com/en-us/azure/architecture/data-guide/ai-services/targeted-language-processing#available-azure-language-features)"
     },
     {
       "id": "q4501030",
@@ -970,24 +970,24 @@
       "id": "q450501_044",
       "skill_id": "sk450501",
       "type": "multiple_choice",
-      "question_es": "En el contexto de IA generativa y Azure OpenAI Service, ¿cuál de las siguientes afirmaciones es correcta?",
-      "question_en": "In the context of Generative AI and Azure OpenAI Service, which of the following statements is correct?",
+      "question_es": "Un modelo del catálogo de Foundry, desplegado como API serverless (MaaS), se marca como obsoleto (deprecated) antes de su retirada. ¿Qué ocurre con él mientras tanto?",
+      "question_en": "A model from the Foundry catalog, deployed as a serverless API (MaaS), is marked as deprecated ahead of its retirement. What happens to it in the meantime?",
       "options_es": [
-        "Esta tecnología ha sido descontinuada y reemplazada por soluciones de código abierto",
-        "Su uso está limitado a organizaciones con menos de 50 empleados",
-        "No ofrece integración con otros servicios ni APIs externas",
-        "IA generativa y Azure OpenAI Service permite optimizar recursos y mejorar la eficiencia mediante la automatización"
+        "Se bloquean los despliegues nuevos del modelo, pero los existentes funcionan hasta su retirada",
+        "Los despliegues existentes devuelven errores HTTP de inmediato, mientras que aún se pueden crear nuevos",
+        "Los despliegues existentes se actualizan solos a un modelo más reciente, sin intervención",
+        "Los despliegues existentes funcionan sin fecha de fin, porque los modelos obsoletos nunca se retiran"
       ],
       "options_en": [
-        "This technology has been discontinued and replaced by open-source solutions",
-        "Its use is limited to organizations with fewer than 50 employees",
-        "It does not offer integration with other services or external APIs",
-        "Generative AI and Azure OpenAI Service allows optimizing resources and improving efficiency through automation"
+        "New deployments of it are blocked, but existing ones keep working until the model is retired",
+        "Existing deployments immediately start returning HTTP errors, while new ones can still be created",
+        "Existing deployments are upgraded automatically to a newer model, with no action needed",
+        "Existing deployments keep working with no end date, because deprecated models are never retired"
       ],
-      "correct_index": 3,
-      "explanation_es": "Azure OpenAI Service permite acceder a modelos de IA generativa integrados con el ecosistema de Azure, lo que facilita automatizar procesos y optimizar el uso de recursos mediante APIs y servicios complementarios. Las otras opciones son falsas: el servicio sigue activo y en desarrollo, no está limitado por tamaño de organización, y sí ofrece integración amplia con APIs y otros servicios de Azure.",
-      "explanation_en": "Azure OpenAI Service provides access to generative AI models integrated with the Azure ecosystem, making it possible to automate processes and optimize resource use through APIs and complementary services. The other options are false: the service remains active and under active development, it is not limited by organization size, and it does offer broad integration with APIs and other Azure services.",
-      "source": "Microsoft Learn (https://learn.microsoft.com)"
+      "correct_index": 0,
+      "explanation_es": "Según la fuente, para los servicios MaaS (modelos de Azure OpenAI y de API serverless) de un modelo obsoleto ya no se pueden crear despliegues nuevos, pero los existentes siguen funcionando hasta que el modelo se retira. Es falso que los existentes fallen de inmediato: los errores HTTP llegan con la retirada, no con la obsolescencia, y además los nuevos ya no se permiten. Tampoco se actualizan solos: si no se pasa a un modelo compatible, la aplicación deja de funcionar como se espera. Y los modelos del catálogo siguen un ciclo de vida en el que se declaran obsoletos y después se retiran, así que sí hay fecha de fin.",
+      "explanation_en": "Per the source, for MaaS services (Azure OpenAI models and serverless API models) you can't create new deployments of a deprecated model, but existing deployments continue to work until the model is retired. It is false that existing deployments fail at once: HTTP errors come with retirement, not deprecation, and new deployments are no longer allowed. They are not upgraded automatically either: if you don't move to a supported model, the application stops operating as expected. And catalog models follow a life cycle where they are deprecated and then retired, so there is an end date.",
+      "source": "Microsoft Learn — Design to support foundation model life cycles (https://learn.microsoft.com/en-us/azure/architecture/ai-ml/guide/manage-foundation-models-lifecycle#model-retirement-behavior)"
     },
     {
       "id": "q450501_045",
@@ -1016,24 +1016,24 @@
       "id": "q450501_046",
       "skill_id": "sk450501",
       "type": "multiple_choice",
-      "question_es": "Un equipo necesita implementar IA generativa y Azure OpenAI Service. ¿Cuál es la ventaja principal de este enfoque?",
-      "question_en": "A team needs to implement Generative AI and Azure OpenAI Service. What is the main advantage of this approach?",
+      "question_es": "Un equipo encuentra un modelo en el catálogo de modelos de Foundry y quiere usarlo en un agente de prompt de Foundry Agent Service. ¿Qué debe confirmar antes de comprometerse con ese modelo?",
+      "question_en": "A team finds a model in the Foundry model catalog and wants to use it in a prompt agent in Foundry Agent Service. What should it confirm before committing to that model?",
       "options_es": [
-        "Solo es compatible con un único proveedor de servicios en la nube",
-        "Requiere migración completa de todos los sistemas existentes antes de iniciar",
-        "Reduce la complejidad operativa y mejora la eficiencia del proceso",
-        "Aumenta significativamente los costos de infraestructura sin beneficios claros"
+        "Nada más que desplegarlo, porque todo modelo del catálogo funciona con Foundry Agent Service",
+        "Que Foundry Agent Service admite el modelo y que se puede desplegar en la región del equipo",
+        "Solo las herramientas, porque su disponibilidad nunca depende del modelo ni de la región usada",
+        "Que lo cree Microsoft, porque los agentes solo ejecutan modelos propios de Microsoft"
       ],
       "options_en": [
-        "Is only compatible with a single cloud service provider",
-        "Requires complete migration of all existing systems before starting",
-        "Reduces operational complexity and improves process efficiency",
-        "Significantly increases infrastructure costs without clear benefits"
+        "Nothing more than deploying it, because every model in the catalog works with Foundry Agent Service",
+        "That Foundry Agent Service supports the model and that it can be deployed in the team's region",
+        "Only the tools, because tool availability never depends on the model or the region used",
+        "That the model is built by Microsoft, because agents can only run first-party models"
       ],
-      "correct_index": 2,
-      "explanation_es": "La ventaja principal de adoptar IA generativa con Azure OpenAI Service es reducir la complejidad operativa y mejorar la eficiencia de los procesos, ya que el servicio gestiona la infraestructura subyacente y ofrece capacidades preentrenadas listas para integrarse. No es exclusivo de un único proveedor en la nube, no exige migrar todos los sistemas existentes de antemano, ni aumenta los costos sin beneficios, por lo que esas opciones no describen correctamente su valor.",
-      "explanation_en": "The main advantage of adopting generative AI with Azure OpenAI Service is reducing operational complexity and improving process efficiency, since the service manages the underlying infrastructure and offers pretrained capabilities ready to integrate. It is not exclusive to a single cloud provider, it does not require migrating all existing systems beforehand, nor does it increase costs without benefits, so those options do not correctly describe its value.",
-      "source": "Microsoft Learn (https://learn.microsoft.com)"
+      "correct_index": 1,
+      "explanation_es": "La fuente indica que el catálogo enumera los modelos que Foundry puede desplegar, pero un agente de prompt solo puede usar el subconjunto que Foundry Agent Service valida, por lo que hay que confirmar que el modelo se puede desplegar en la región y que el servicio lo admite. No es cierto que todo modelo del catálogo valga para agentes. La disponibilidad de las herramientas sí depende del modelo y de la región, de modo que no basta con mirar solo las herramientas. Y el requisito no es que el modelo sea de Microsoft: lo que cuenta es que el servicio lo valide para agentes.",
+      "explanation_en": "The source says the catalog lists models the Foundry platform can deploy, but a prompt agent can only use the subset that Foundry Agent Service validates, so you must confirm the model can be deployed in your region and that the service supports it. It is not true that every catalog model works with agents. Tool availability does depend on both the model and the region, so checking only the tools is not enough. And the requirement is not that the model be built by Microsoft: what matters is that the service validates it for agent use.",
+      "source": "Microsoft Learn — ai-ml/architecture/baseline-microsoft-foundry-chat (https://learn.microsoft.com/en-us/azure/architecture/ai-ml/architecture/baseline-microsoft-foundry-chat#model-and-tool-selection)"
     },
     {
       "id": "q450502_047",
@@ -1062,47 +1062,47 @@
       "id": "q450502_048",
       "skill_id": "sk450502",
       "type": "multiple_choice",
-      "question_es": "¿Cómo se integra Fundamentos de modelos de lenguaje grande con otros componentes del ecosistema?",
-      "question_en": "How does Large Language Model Fundamentals integrate with other components of the ecosystem?",
+      "question_es": "Un equipo envía dos veces el mismo prompt a un modelo de lenguaje y recibe respuestas distintas. ¿Qué explica este comportamiento?",
+      "question_en": "A team sends the same prompt to a language model twice and receives different responses. What explains this behavior?",
       "options_es": [
-        "A través de APIs estándar, conectores nativos y servicios de mensajería administrados",
-        "No se integra con ningún otro servicio y funciona de forma completamente aislada",
-        "Exclusivamente a través de correo electrónico y comunicación verbal entre equipos",
-        "Solo mediante transferencia manual de archivos en formato propietario"
+        "El modelo es determinista, así que la diferencia indica que una de las dos ejecuciones falló",
+        "El modelo modifica sus pesos tras cada solicitud y aprende del prompt anterior que recibió",
+        "Sus respuestas son no deterministas: el mismo prompt devuelve con frecuencia resultados distintos",
+        "Solo ocurre con prompts largos; con un prompt breve la respuesta sale siempre idéntica en cada ejecución"
       ],
       "options_en": [
-        "Through standard APIs, native connectors, and managed messaging services",
-        "It does not integrate with any other service and operates in complete isolation",
-        "Exclusively through email and verbal communication between teams",
-        "Only through manual file transfer in proprietary format"
+        "The model is deterministic, so the difference means that one of the two runs failed",
+        "The model changes its weights after every request and learns from the earlier prompt it received",
+        "Its responses are nondeterministic: the same prompt often returns different results on each run",
+        "It only happens with long prompts; with a short prompt the response is always identical on every run"
       ],
-      "correct_index": 0,
-      "explanation_es": "Los modelos de lenguaje grande se integran con otros componentes del ecosistema mediante APIs estándar, conectores nativos y servicios de mensajería administrados, lo que permite incorporarlos en flujos de trabajo existentes de forma flexible. No es correcto decir que funcionan de forma aislada, ni que la integración se limita a correo electrónico o a la transferencia manual de archivos, ya que esas vías no representan la forma habitual ni escalable de conectarlos con otros sistemas.",
-      "explanation_en": "Large language models integrate with other ecosystem components through standard APIs, native connectors, and managed messaging services, which allows them to be incorporated into existing workflows flexibly. It is incorrect to say they work in complete isolation, or that integration is limited to email or manual file transfer, since those are not the usual or scalable ways to connect them with other systems.",
-      "source": "Microsoft Learn (https://learn.microsoft.com)"
+      "correct_index": 2,
+      "explanation_es": "Las respuestas de un modelo de lenguaje son no deterministas: el mismo prompt devuelve con frecuencia resultados distintos, y eso es una propiedad normal del modelo y no un error. Decir que el modelo es determinista contradice la fuente, y por eso una diferencia no implica que una ejecución fallara. Afirmar que el modelo cambia sus pesos tras cada solicitud es falso, porque los pesos se ajustan durante el entrenamiento y no al responder. Limitar la variación a los prompts largos también es falso, porque la no determinación afecta al mismo prompt sea cual sea su longitud.",
+      "explanation_en": "Language model responses are nondeterministic: the same prompt often returns different results, which is a normal property of the model and not a fault. Saying the model is deterministic contradicts the source, so a difference does not mean one run failed. Claiming the model changes its weights after every request is false, because weights are adjusted during training and not while answering. Restricting the variation to long prompts is also false, because nondeterminism applies to the same prompt whatever its length.",
+      "source": "Microsoft Learn — Large language model end-to-end evaluation (https://learn.microsoft.com/en-us/azure/architecture/ai-ml/guide/rag/rag-llm-evaluation-phase#language-model-evaluation-metrics)"
     },
     {
       "id": "q450502_049",
       "skill_id": "sk450502",
       "type": "multiple_choice",
-      "question_es": "¿Cuándo es más apropiado utilizar Fundamentos de modelos de lenguaje grande en un proyecto empresarial?",
-      "question_en": "When is it most appropriate to use Large Language Model Fundamentals in an enterprise project?",
+      "question_es": "Según la guía de arquitectura de Azure, ¿qué determina el tamaño de un modelo de lenguaje?",
+      "question_en": "According to Azure architecture guidance, what determines the size of a language model?",
       "options_es": [
-        "Únicamente durante la fase de pruebas y no en producción",
-        "Solo cuando el presupuesto del proyecto es ilimitado y no hay restricciones de tiempo",
-        "Cuando se necesita la implementación de soluciones de inteligencia artificial con alta disponibilidad y cumplimiento normativo",
-        "Cuando se busca reemplazar completamente al equipo de desarrollo con automatización"
+        "La longitud de la ventana de contexto que acepta en cada solicitud",
+        "El número de idiomas en los que es capaz de generar texto",
+        "La cantidad de ejemplos usados para ajustarlo a una tarea concreta",
+        "El número de parámetros, o pesos, que ajusta al entrenarse"
       ],
       "options_en": [
-        "Only during the testing phase and not in production",
-        "Only when the project budget is unlimited and there are no time constraints",
-        "When the implementation of artificial intelligence solutions is needed with high availability and regulatory compliance",
-        "When looking to completely replace the development team with automation"
+        "The length of the context window that it accepts in each request",
+        "The number of languages in which it is able to generate text",
+        "The number of examples used to adapt it to a specific task",
+        "The number of weights, or parameters, adjusted during training"
       ],
-      "correct_index": 2,
-      "explanation_es": "Es más apropiado usar modelos de lenguaje grande en un proyecto empresarial cuando se necesita implementar soluciones de IA con alta disponibilidad y cumplimiento normativo, ya que plataformas como Azure ofrecen SLAs y controles de conformidad para entornos de producción. No es correcto limitarlos a fases de prueba, condicionarlos a un presupuesto ilimitado, ni plantearlos como sustituto total del equipo de desarrollo, ya que esas afirmaciones no reflejan su uso real en producción.",
-      "explanation_en": "It is more appropriate to use large language models in an enterprise project when AI solutions with high availability and regulatory compliance are needed, since platforms like Azure offer SLAs and compliance controls for production environments. It is incorrect to limit them to a testing phase, make them conditional on an unlimited budget, or present them as a full replacement for the development team, since those claims do not reflect their real use in production.",
-      "source": "Microsoft Learn (https://learn.microsoft.com)"
+      "correct_index": 3,
+      "explanation_es": "El tamaño de un modelo de lenguaje lo determina su número de parámetros o pesos, que el modelo ajusta durante el entrenamiento; cuantos más tiene, más complejo y expresivo es, pero también más caro de entrenar y usar. La longitud de la ventana de contexto no define el tamaño según la guía, que lo atribuye a los parámetros. El número de idiomas no interviene en esa definición. La cantidad de ejemplos con que se ajusta un modelo preentrenado a una tarea tampoco define su tamaño, porque ese ajuste se hace sobre conjuntos pequeños sin cambiar la definición de tamaño por parámetros.",
+      "explanation_en": "The size of a language model is determined by its number of parameters, or weights, which the model adjusts during training; the more it has, the more complex and expressive it is, but also the more expensive to train and use. The context window length does not define size according to the guidance, which attributes it to parameters. The number of languages plays no part in that definition. The number of examples used to adapt a pretrained model to a task does not define its size either, because that adaptation uses small datasets and leaves the parameter-based definition of size unchanged.",
+      "source": "Microsoft Learn — AI technology overview (https://learn.microsoft.com/en-us/azure/architecture/ai-ml/ai-overview#language-models)"
     },
     {
       "id": "q450101_004",

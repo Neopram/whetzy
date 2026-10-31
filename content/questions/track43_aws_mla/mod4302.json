@@ -27,93 +27,93 @@
       "id": "q430106_002",
       "skill_id": "sk430106",
       "type": "multiple_choice",
-      "question_es": "En el contexto de Ingeniería de características con SageMaker, ¿cuál de las siguientes afirmaciones es correcta?",
-      "question_en": "In the context of Feature Engineering with SageMaker, which of the following statements is correct?",
+      "question_es": "En un feature group de SageMaker Feature Store, ¿qué par de valores distingue un registro concreto?",
+      "question_en": "In a SageMaker Feature Store feature group, which pair of values singles out one record?",
       "options_es": [
-        "Esta tecnología quedó descontinuada y AWS exige migrar los pipelines existentes a Apache Airflow sin conservar el historial de ejecuciones.",
-        "Su uso está limitado a organizaciones con menos de 50 empleados",
-        "Ingeniería de características con SageMaker permite optimizar recursos y mejorar la eficiencia mediante la automatización",
-        "No ofrece integración con otros servicios ni APIs externas"
+        "El valor del identificador de registro junto con la hora del evento",
+        "El nombre del feature group junto con la marca de tiempo de la ingesta",
+        "El nombre del feature junto con su tipo de dato",
+        "La ruta de Amazon S3 donde se guarda el registro"
       ],
       "options_en": [
-        "This technology has been discontinued, and AWS requires migrating existing pipelines to Airflow without keeping the run history.",
-        "Its use is limited to organizations with fewer than 50 employees",
-        "Feature Engineering with SageMaker allows optimizing resources and improving efficiency through automation",
-        "It does not offer integration with other services or external APIs"
+        "The record identifier value together with the event time",
+        "The feature group name together with the ingestion timestamp",
+        "The feature name together with its data type",
+        "The Amazon S3 path where the record is stored"
       ],
-      "correct_index": 2,
-      "explanation_es": "Ingeniería de características con SageMaker: la respuesta correcta es la opción que describe con precisión la funcionalidad principal y las mejores prácticas asociadas.",
-      "explanation_en": "Feature Engineering with SageMaker: the correct answer is the option that accurately describes the main functionality and associated best practices.",
-      "source": "AWS Documentation (https://docs.aws.amazon.com)"
+      "correct_index": 0,
+      "explanation_es": "Cada feature group declara un nombre de identificador de registro, y un registro queda determinado por el valor de ese identificador junto con su hora del evento. El nombre del feature y su tipo de dato solo describen una columna. El nombre del feature group es el mismo para todos los registros del grupo, y la marca de tiempo de ingesta no es la hora del evento que aporta quien escribe el dato. La ruta de S3 es donde el almacén offline guarda datos, no lo que identifica un registro.",
+      "explanation_en": "Every feature group declares a record identifier name, and a record is pinned down by the value of that identifier paired with its event time. The feature name and its data type only describe a column. The feature group name is the same for every record in the group, and the ingestion timestamp is not the event time supplied by whoever writes the data. The S3 path is where the offline store keeps data, not what identifies a record.",
+      "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/feature-store-concepts.html"
     },
     {
       "id": "q430106_003",
       "skill_id": "sk430106",
       "type": "multiple_choice",
-      "question_es": "¿Cómo se integra Ingeniería de características con SageMaker con otros componentes del ecosistema?",
-      "question_en": "How does Feature Engineering with SageMaker integrate with other components of the ecosystem?",
+      "question_es": "Un equipo quiere conservar su flujo de Data Wrangler como código que pueda adaptar a sus propios procesos. ¿Qué destino de exportación encaja?",
+      "question_en": "A team wants to keep its Data Wrangler flow as code it can adapt to its own processes. Which export destination fits?",
       "options_es": [
-        "No se integra con ningún otro servicio y funciona de forma completamente aislada",
-        "Copia manual de archivos CSV cifrados por FTP a un bucket privado, sin registrar el envío.",
-        "Exclusivamente a través de correo electrónico y comunicación verbal entre equipos",
-        "A través de APIs estándar, conectores nativos y servicios de mensajería administrados"
+        "Amazon SageMaker Feature Store, que concentra las features en un almacén central",
+        "Un script de Python que reúne los datos y las transformaciones",
+        "SageMaker Pipelines, que automatiza el despliegue del modelo",
+        "Un bucket de Amazon S3 que recibe los datos ya transformados"
       ],
       "options_en": [
-        "It does not integrate with any other service and operates in complete isolation",
-        "Manual transfer of encrypted CSV files via FTP to a private bucket, without logging the transfer.",
-        "Exclusively through email and verbal communication between teams",
-        "Through standard APIs, native connectors, and managed messaging services"
+        "Amazon SageMaker Feature Store, which gathers the features in a central store",
+        "A Python script that brings together the data and the transformations",
+        "SageMaker Pipelines, which automates deployment of the model",
+        "An Amazon S3 bucket that receives the already transformed data"
       ],
-      "correct_index": 3,
-      "explanation_es": "Ingeniería de características con SageMaker: la respuesta correcta es la opción que describe con precisión la funcionalidad principal y las mejores prácticas asociadas.",
-      "explanation_en": "Feature Engineering with SageMaker: the correct answer is the option that accurately describes the main functionality and associated best practices.",
-      "source": "AWS Documentation (https://docs.aws.amazon.com)"
+      "correct_index": 1,
+      "explanation_es": "Data Wrangler permite exportar el flujo a un script de Python, que reúne los datos y las transformaciones para flujos personalizados que el equipo puede modificar. Feature Store guarda las features y sus valores de forma centralizada, pero no deja el código de transformación. Pipelines sirve para automatizar el despliegue del modelo, no para conservar el flujo como código. Un bucket de S3 recibe los datos ya transformados, sin las transformaciones como código.",
+      "explanation_en": "Data Wrangler can export the flow to a Python script, which brings together the data and the transformations for custom workflows the team can edit. Feature Store holds the features and their values centrally, but leaves no transformation code behind. Pipelines is meant to automate deployment of the model, not to keep the flow as code. An S3 bucket receives the already transformed data, without the transformations as code.",
+      "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/data-wrangler.html"
     },
     {
       "id": "q430106_004",
       "skill_id": "sk430106",
       "type": "multiple_choice",
-      "question_es": "Un arquitecto de soluciones evalúa Ingeniería de características con SageMaker para un nuevo proyecto. ¿Qué factor debe considerar primero?",
-      "question_en": "A solutions architect evaluates Feature Engineering with SageMaker for a new project. What factor should be considered first?",
+      "question_es": "Un equipo de ciencia de datos ya tiene un feature group en producción y ahora necesita añadirle una nueva columna de feature. ¿Qué permite SageMaker Feature Store?",
+      "question_en": "A data science team already has a production feature group and now needs to add a new feature column to it. What does SageMaker Feature Store allow?",
       "options_es": [
-        "El color del logotipo del servicio y su alineación con la marca corporativa",
-        "Tutoriales gratuitos en YouTube sobre el tema, sin comprobar si siguen las prácticas actuales.",
-        "La opinión personal del CEO sobre la tecnología sin análisis técnico previo",
-        "Los requisitos de escalabilidad, rendimiento y costos a largo plazo del proyecto"
+        "El esquema queda fijado al crear el grupo y solo admite nuevos registros",
+        "Solo se puede cambiar el tipo de dato de las features ya definidas, sin añadir columnas",
+        "Se añade la feature al grupo existente, porque su esquema puede evolucionar tras crearlo",
+        "El esquema solo cambia si el grupo está vacío, así que antes hay que eliminar sus registros"
       ],
       "options_en": [
-        "The color of the service logo and its alignment with the corporate brand",
-        "Free YouTube tutorials on the topic, without checking whether they follow current best practices.",
-        "The CEO's personal opinion about the technology without prior technical analysis",
-        "The scalability, performance, and long-term cost requirements of the project"
+        "The schema is fixed when the group is created and only accepts new records",
+        "Only the data type of already defined features can change, with no new columns added",
+        "The feature goes into the existing group, as its schema can evolve afterwards",
+        "The schema changes only if the group is empty, so its records must be deleted first"
       ],
-      "correct_index": 3,
-      "explanation_es": "Ingeniería de características con SageMaker: la respuesta correcta es la opción que describe con precisión la funcionalidad principal y las mejores prácticas asociadas.",
-      "explanation_en": "Feature Engineering with SageMaker: the correct answer is the option that accurately describes the main functionality and associated best practices.",
-      "source": "AWS Documentation (https://docs.aws.amazon.com)"
+      "correct_index": 2,
+      "explanation_es": "Los feature groups admiten modificaciones: su esquema puede crecer después de crearlos, de modo que la nueva feature entra en el grupo existente y conserva los registros. No es cierto que el esquema quede fijado al crearse, que solo se puedan cambiar tipos de dato sin añadir columnas, ni que haga falta vaciar el grupo y borrar sus registros antes.",
+      "explanation_en": "Feature groups can be modified, so the schema grows once the group exists and the new feature goes into the existing group with its records intact. It is not true that the schema is fixed at creation, that only data types can be changed without adding columns, or that the group must be emptied and its records deleted first.",
+      "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/feature-store.html"
     },
     {
       "id": "q430106_005",
       "skill_id": "sk430106",
       "type": "multiple_choice",
-      "question_es": "¿Cuándo es más apropiado utilizar Ingeniería de características con SageMaker en un proyecto empresarial?",
-      "question_en": "When is it most appropriate to use Feature Engineering with SageMaker in an enterprise project?",
+      "question_es": "Un equipo necesita cargar en un feature group de Feature Store un gran volumen de features ya calculadas, por lotes y no registro a registro. ¿Qué enfoque describe la documentación?",
+      "question_en": "A team needs to load a large volume of already computed features into a Feature Store feature group in batches rather than record by record. What approach does the documentation describe?",
       "options_es": [
-        "Solo cuando el presupuesto del proyecto es ilimitado y no hay restricciones de tiempo",
-        "Únicamente durante la fase de pruebas en un entorno sandbox aislado, desactivándolo antes de producción.",
-        "Cuando se necesita el desarrollo y despliegue de modelos de aprendizaje automático con alta disponibilidad y cumplimiento normativo",
-        "Cuando se busca reemplazar completamente al equipo de desarrollo con automatización"
+        "Feature Store solo admite la ingesta por streaming; no existe una vía por lotes",
+        "La ingesta por lotes solo llega al online store, mientras que el offline solo recibe streaming",
+        "Repetir llamadas PutRecord desde el cliente, que Feature Store trata como ingesta por lotes",
+        "Un trabajo de SageMaker Processing que carga las features en el grupo en bloques"
       ],
       "options_en": [
-        "Only when the project budget is unlimited and there are no time constraints",
-        "Only during the testing phase in an isolated sandbox environment, disabling it before production.",
-        "When the development and deployment of machine learning models is needed with high availability and regulatory compliance",
-        "When looking to completely replace the development team with automation"
+        "Feature Store only supports streaming ingestion; there is no batch route",
+        "Batch ingestion reaches only the online store, while the offline store receives only streaming",
+        "Repeating PutRecord calls from the client, which Feature Store treats as batch ingestion",
+        "A SageMaker Processing job that loads the features into the group in bulk"
       ],
-      "correct_index": 2,
-      "explanation_es": "Ingeniería de características con SageMaker: la respuesta correcta es la opción que describe con precisión la funcionalidad principal y las mejores prácticas asociadas.",
-      "explanation_en": "Feature Engineering with SageMaker: the correct answer is the option that accurately describes the main functionality and associated best practices.",
-      "source": "AWS Documentation (https://docs.aws.amazon.com)"
+      "correct_index": 3,
+      "explanation_es": "Feature Store admite dos vías de ingesta: streaming, con la llamada síncrona PutRecord, y lotes, con un trabajo de SageMaker Processing. Es falso que solo exista streaming, que los lotes se limiten al online store (alimentan el offline y también el online si el grupo se configuró para ambos) o que repetir PutRecord sea ingesta por lotes, pues eso es streaming.",
+      "explanation_en": "Feature Store supports two ingestion paths: streaming, through the synchronous PutRecord call, and batch, through a SageMaker Processing job. It is false that only streaming exists, that batches are limited to the online store (they feed the offline one and also the online one when the group is configured for both), or that repeating PutRecord is batch ingestion, since that is streaming.",
+      "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/feature-store.html"
     },
     {
       "id": "q430106_006",
@@ -211,116 +211,116 @@
       "id": "q430107_010",
       "skill_id": "sk430107",
       "type": "multiple_choice",
-      "question_es": "En el contexto de Entrenamiento de modelos con SageMaker, ¿cuál de las siguientes afirmaciones es correcta?",
-      "question_en": "In the context of Model Training with SageMaker, which of the following statements is correct?",
+      "question_es": "Un trabajo de entrenamiento con Spot gestionado registra 800 segundos de tiempo de entrenamiento y 200 segundos facturables. ¿Qué ahorro representa frente al precio bajo demanda?",
+      "question_en": "A managed Spot training job reports 800 seconds of training time and 200 billable seconds. What savings does it represent against the on-demand price?",
       "options_es": [
-        "Su uso está limitado a organizaciones con menos de 50 empleados",
-        "No ofrece integración con otros servicios ni APIs externas",
-        "Esta funcionalidad fue retirada del SDK de SageMaker y obliga a escribir scripts de entrenamiento en PyTorch puro sin soporte oficial de AWS.",
-        "Entrenamiento de modelos con SageMaker permite optimizar recursos y mejorar la eficiencia mediante la automatización"
+        "75 %, porque solo se pagó una cuarta parte del tiempo de entrenamiento",
+        "25 %, porque el ahorro es el cociente entre el tiempo facturable y el de entrenamiento",
+        "60 %, porque el ahorro es la diferencia entre ambos tiempos dividida entre su suma",
+        "0 %, porque lo que se factura es la duración total del trabajo"
       ],
       "options_en": [
-        "Its use is limited to organizations with fewer than 50 employees",
-        "It does not offer integration with other services or external APIs",
-        "This capability was removed from the SageMaker SDK and forces you to write plain PyTorch training scripts with no official AWS support.",
-        "Model Training with SageMaker allows optimizing resources and improving efficiency through automation"
+        "75%, because only a quarter of the training time was paid for",
+        "25%, because savings equal the ratio of billable time to training time",
+        "60%, because savings are the gap between both times divided by their sum",
+        "0%, because the job's total duration is what is billed"
       ],
-      "correct_index": 3,
-      "explanation_es": "Entrenamiento de modelos con SageMaker: la respuesta correcta es la opción que describe con precisión la funcionalidad principal y las mejores prácticas asociadas.",
-      "explanation_en": "Model Training with SageMaker: the correct answer is the option that accurately describes the main functionality and associated best practices.",
-      "source": "AWS Documentation (https://docs.aws.amazon.com)"
+      "correct_index": 0,
+      "explanation_es": "Correcta: el ahorro es (1 - facturable / entrenamiento) x 100, es decir (1 - 200/800) x 100 = 75 %; se pagó solo una cuarta parte del tiempo de entrenamiento productivo. El 25 % confunde el cociente facturable/entrenamiento con el ahorro, que es su complemento. El 60 % aplica una fórmula inventada (diferencia entre ambos tiempos dividida entre su suma), cuando el ahorro compara el tiempo facturable con el de entrenamiento. El 0 % es falso porque se factura el tiempo facturable, que es menor que el de entrenamiento, y no la duración total (que incluye interrupciones y esperas de capacidad Spot).",
+      "explanation_en": "Correct: savings are (1 - billable / training) x 100, i.e. (1 - 200/800) x 100 = 75%; only a quarter of the productive training time was paid for. The 25% confuses the billable/training ratio with the savings, which is its complement. The 60% applies an invented formula (the gap between both times divided by their sum), when savings compare the billable time with the training time. The 0% is false because what is billed is the billable time, which is lower than the training time, not the total duration (which includes interruptions and Spot capacity waits).",
+      "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/model-managed-spot-training.html"
     },
     {
       "id": "q430107_011",
       "skill_id": "sk430107",
       "type": "multiple_choice",
-      "question_es": "Un equipo necesita implementar Entrenamiento de modelos con SageMaker. ¿Cuál es la ventaja principal de este enfoque?",
-      "question_en": "A team needs to implement Model Training with SageMaker. What is the main advantage of this approach?",
+      "question_es": "Un equipo entrena con paralelismo de datos usando 4 réplicas del modelo, cada una con 128 registros por paso. El conjunto de datos tiene 20.480 registros. ¿Cuántas iteraciones requiere una época?",
+      "question_en": "A team trains with data parallelism using 4 model replicas, each handling 128 records per step. The dataset has 20,480 records. How many iterations does one epoch take?",
       "options_es": [
-        "Reduce la complejidad operativa y mejora la eficiencia del proceso",
-        "Aumenta significativamente los costos de infraestructura sin beneficios claros",
-        "Solo es compatible con un único proveedor de servicios en la nube",
-        "Requiere migración completa de todos los sistemas existentes antes de iniciar"
+        "160 iteraciones, porque cada paso procesa únicamente los 128 registros de una réplica",
+        "40 iteraciones, porque cada paso procesa 512 registros entre todas las réplicas",
+        "5.120 iteraciones, porque cada paso procesa solo 4 registros",
+        "10 iteraciones, porque cada paso procesa 2.048 registros en total"
       ],
       "options_en": [
-        "Reduces operational complexity and improves process efficiency",
-        "Significantly increases infrastructure costs without clear benefits",
-        "Is only compatible with a single cloud service provider",
-        "Requires complete migration of all existing systems before starting"
+        "160 iterations, because each step processes the 128 records of one replica",
+        "40 iterations, because each step processes 512 records across replicas",
+        "5,120 iterations, because each step processes only 4 records",
+        "10 iterations, because each step processes 2,048 records in total"
       ],
-      "correct_index": 0,
-      "explanation_es": "Entrenamiento de modelos con SageMaker: la respuesta correcta es la opción que describe con precisión la funcionalidad principal y las mejores prácticas asociadas.",
-      "explanation_en": "Model Training with SageMaker: the correct answer is the option that accurately describes the main functionality and associated best practices.",
-      "source": "AWS Documentation (https://docs.aws.amazon.com)"
+      "correct_index": 1,
+      "explanation_es": "Correcta: el tamaño de lote global es réplicas x lote por réplica = 4 x 128 = 512, y una iteración usa un lote global; 20.480 / 512 = 40 iteraciones por época. Las 160 iteraciones dividen solo por el lote de una réplica, ignorando que las demás réplicas procesan registros distintos en el mismo paso. Las 5.120 dividen por el número de réplicas en lugar de por el lote global. Las 10 multiplican de más (4 x 512 = 2.048), contando dos veces las réplicas.",
+      "explanation_en": "Correct: the global batch size is replicas x per-replica batch = 4 x 128 = 512, and one iteration uses one global batch; 20,480 / 512 = 40 iterations per epoch. The 160 iterations divide only by one replica's batch, ignoring that the other replicas process different records in the same step. The 5,120 divides by the number of replicas instead of by the global batch. The 10 over-multiplies (4 x 512 = 2,048), counting the replicas twice.",
+      "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/distributed-training.html"
     },
     {
       "id": "q430107_012",
       "skill_id": "sk430107",
       "type": "multiple_choice",
-      "question_es": "Un arquitecto de soluciones evalúa Entrenamiento de modelos con SageMaker para un nuevo proyecto. ¿Qué factor debe considerar primero?",
-      "question_en": "A solutions architect evaluates Model Training with SageMaker for a new project. What factor should be considered first?",
+      "question_es": "Un equipo lanza muchos trabajos de entrenamiento iterativos y ya usa warm pools administrados, pero quiere reducir aún más la latencia de arranque y el tiempo facturable. ¿Qué puede añadir?",
+      "question_en": "A team launches many iterative training jobs and already uses managed warm pools, but wants to cut startup latency and billable time even further. What can it add?",
       "options_es": [
-        "Videos con miles de visualizaciones en YouTube, sin comprobar su fecha de publicación.",
-        "Los requisitos de escalabilidad, rendimiento y costos a largo plazo del proyecto",
-        "La opinión personal del CEO sobre la tecnología sin análisis técnico previo",
-        "El color del logotipo del servicio y su alineación con la marca corporativa"
+        "Un clúster heterogéneo, que elimina la latencia de arranque al mezclar tipos distintos de instancia",
+        "SageMaker Training Compiler, que mantiene las instancias encendidas entre trabajos",
+        "La caché persistente, que reduce latencia y tiempo facturable en entrenamientos iterativos",
+        "SageMaker Experiments, que registra y compara métricas de varios trabajos de entrenamiento"
       ],
       "options_en": [
-        "Videos with thousands of views on YouTube, without checking their publication date.",
-        "The scalability, performance, and long-term cost requirements of the project",
-        "The CEO's personal opinion about the technology without prior technical analysis",
-        "The color of the service logo and its alignment with the corporate brand"
+        "A heterogeneous cluster, which removes startup latency by mixing instance types",
+        "SageMaker Training Compiler, which keeps instances running between jobs",
+        "Persistent cache, which cuts latency and billable time across repeated runs",
+        "SageMaker Experiments, which tracks and compares metrics across training jobs"
       ],
-      "correct_index": 1,
-      "explanation_es": "Entrenamiento de modelos con SageMaker: la respuesta correcta es la opción que describe con precisión la funcionalidad principal y las mejores prácticas asociadas.",
-      "explanation_en": "Model Training with SageMaker: the correct answer is the option that accurately describes the main functionality and associated best practices.",
-      "source": "AWS Documentation (https://docs.aws.amazon.com)"
+      "correct_index": 2,
+      "explanation_es": "Correcta: la caché persistente reduce la latencia y el tiempo facturable de los trabajos iterativos más allá de lo que logran los warm pools por sí solos. El clúster heterogéneo sirve para combinar tipos de instancia en un mismo clúster, no para eliminar el arranque. Training Compiler compila y optimiza grafos de modelos en GPU, no mantiene instancias encendidas. SageMaker Experiments sirve para seguir y comparar métricas entre trabajos, no para acortar el arranque ni el tiempo facturable.",
+      "explanation_en": "Correct: persistent cache lowers latency and billable time on iterative jobs beyond what warm pools achieve alone. A heterogeneous cluster is for combining instance types in one cluster, not for removing startup time. Training Compiler compiles and optimizes model graphs on GPUs, and does not keep instances running. SageMaker Experiments is for tracking and comparing metrics across jobs, not for shortening startup or billable time.",
+      "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/train-model.html"
     },
     {
       "id": "q430108_013",
       "skill_id": "sk430108",
       "type": "multiple_choice",
-      "question_es": "¿Cómo se integra Optimización de hiperparámetros con otros componentes del ecosistema?",
-      "question_en": "How does Hyperparameter Optimization integrate with other components of the ecosystem?",
+      "question_es": "Un ingeniero de ML crea un trabajo de ajuste con arranque en caliente a partir de trabajos anteriores de SageMaker. ¿Qué elemento debe permanecer idéntico al de los trabajos padre?",
+      "question_en": "An ML engineer creates a warm start tuning job from earlier SageMaker tuning jobs. Which element must remain identical to the one used in the parent jobs?",
       "options_es": [
-        "A través de APIs estándar, conectores nativos y servicios de mensajería administrados",
-        "Copia manual de archivos binarios a un disco compartido, sin control de versiones.",
-        "No se integra con ningún otro servicio y funciona de forma completamente aislada",
-        "Exclusivamente a través de correo electrónico y comunicación verbal entre equipos"
+        "Los rangos de hiperparámetros explorados en cada trabajo de ajuste",
+        "Los valores asignados a cada hiperparámetro estático",
+        "El número máximo de trabajos de entrenamiento lanzados",
+        "La métrica objetivo que el trabajo de ajuste optimiza"
       ],
       "options_en": [
-        "Through standard APIs, native connectors, and managed messaging services",
-        "Manual copying of binary files to a shared drive, with no version control.",
-        "It does not integrate with any other service and operates in complete isolation",
-        "Exclusively through email and verbal communication between teams"
+        "The hyperparameter ranges searched in each tuning job",
+        "The values assigned to every static hyperparameter",
+        "The maximum number of training jobs launched",
+        "The objective metric that the tuning job optimizes"
       ],
-      "correct_index": 0,
-      "explanation_es": "Optimización de hiperparámetros: la respuesta correcta es la opción que describe con precisión la funcionalidad principal y las mejores prácticas asociadas.",
-      "explanation_en": "Hyperparameter Optimization: the correct answer is the option that accurately describes the main functionality and associated best practices.",
-      "source": "AWS Documentation (https://docs.aws.amazon.com)"
+      "correct_index": 3,
+      "explanation_es": "La métrica objetivo debe ser la misma que en los trabajos padre, porque los resultados heredados solo son comparables si miden lo mismo. Los rangos pueden cambiar entre trabajos, el número máximo de trabajos de entrenamiento también, y los valores estáticos admiten un número limitado de cambios, así que ninguno de ellos tiene que permanecer idéntico.",
+      "explanation_en": "The objective metric has to match the parent jobs, because inherited results are only comparable when they measure the same thing. The ranges can be modified between jobs, the maximum number of training jobs can be modified too, and static values allow a limited number of changes, so none of them has to stay identical.",
+      "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/automatic-model-tuning-warm-start.html"
     },
     {
       "id": "q430108_014",
       "skill_id": "sk430108",
       "type": "multiple_choice",
-      "question_es": "En el contexto de Optimización de hiperparámetros, ¿cuál de las siguientes afirmaciones es correcta?",
-      "question_en": "In the context of Hyperparameter Optimization, which of the following statements is correct?",
+      "question_es": "Un ingeniero de ML ajusta el hiperparámetro learning_rate en el ajuste automático de modelos de SageMaker con un rango de 0,0001 a 1,0. ¿Qué tipo de escala muestrea mejor ese rango?",
+      "question_en": "An ML engineer tunes a learning_rate hyperparameter in SageMaker automatic model tuning with a range from 0.0001 to 1.0. Which scaling type samples this range best?",
       "options_es": [
-        "No ofrece integración con otros servicios ni APIs externas",
-        "Esta tecnología quedó descontinuada y sustituida por Optuna autoalojado, sin ofrecer ruta de migración oficial.",
-        "Optimización de hiperparámetros permite optimizar recursos y mejorar la eficiencia mediante la automatización",
-        "Su uso está limitado a organizaciones con menos de 50 empleados"
+        "Logarítmica, porque el rango recorre varios órdenes de magnitud",
+        "Lineal, porque un muestreo uniforme cubre igual cada magnitud",
+        "ReverseLogarithmic, porque sirve para cualquier rango continuo entre 0 y 1",
+        "Ninguna, porque los tipos de escala solo se aplican a categóricos"
       ],
       "options_en": [
-        "It does not offer integration with other services or external APIs",
-        "This technology was discontinued and replaced by self-hosted Optuna, with no official migration path provided.",
-        "Hyperparameter Optimization allows optimizing resources and improving efficiency through automation",
-        "Its use is limited to organizations with fewer than 50 employees"
+        "Logarithmic, since the range covers several orders of magnitude",
+        "Linear, since uniform draws give every magnitude equal weight",
+        "ReverseLogarithmic, since it suits any continuous range between 0 and 1",
+        "None, since scaling types apply only to categorical hyperparameters"
       ],
-      "correct_index": 2,
-      "explanation_es": "Optimización de hiperparámetros: la respuesta correcta es la opción que describe con precisión la funcionalidad principal y las mejores prácticas asociadas.",
-      "explanation_en": "Hyperparameter Optimization: the correct answer is the option that accurately describes the main functionality and associated best practices.",
-      "source": "AWS Documentation (https://docs.aws.amazon.com)"
+      "correct_index": 0,
+      "explanation_es": "Cuando un rango abarca varios órdenes de magnitud, la escala logarítmica reparte las muestras de forma proporcionada entre todos ellos. La escala lineal dedicaría la mayor parte del presupuesto a los valores altos y apenas exploraría los pequeños. ReverseLogarithmic solo vale para rangos continuos totalmente por debajo de 1,0 y pensados para valores sensibles cerca de 1, no para cualquier rango entre 0 y 1. Y los tipos de escala se aplican a rangos enteros y continuos, no solo a categóricos.",
+      "explanation_en": "When a range spans several orders of magnitude, logarithmic scaling spreads the samples proportionally across all of them. Linear scaling would spend most of the budget on the large values and barely explore the small ones. ReverseLogarithmic only works for continuous ranges entirely below 1.0 and meant for values sensitive near 1, not for any range between 0 and 1. And scaling types apply to integer and continuous ranges, not only to categorical ones.",
+      "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/automatic-model-tuning-define-ranges.html"
     },
     {
       "id": "q430108_015",
@@ -349,70 +349,70 @@
       "id": "q430108_016",
       "skill_id": "sk430108",
       "type": "multiple_choice",
-      "question_es": "Un arquitecto de soluciones evalúa Optimización de hiperparámetros para un nuevo proyecto. ¿Qué factor debe considerar primero?",
-      "question_en": "A solutions architect evaluates Hyperparameter Optimization for a new project. What factor should be considered first?",
+      "question_es": "Un equipo que usa el ajuste automático de modelos de SageMaker quiere que el trabajo termine solo al alcanzar la calidad de modelo deseada, ahorrando recursos. ¿Qué debe configurar?",
+      "question_en": "A team running SageMaker automatic model tuning wants the job to end by itself once a target model quality is reached, saving resources. What should it configure?",
       "options_es": [
-        "El color del logotipo del servicio y su alineación con la marca corporativa",
-        "Reproducciones de tutoriales patrocinados en redes sociales, sin saber quién los produjo.",
-        "La opinión personal del CEO sobre la tecnología sin análisis técnico previo",
-        "Los requisitos de escalabilidad, rendimiento y costos a largo plazo del proyecto"
+        "Una búsqueda aleatoria, que se detiene cuando un trabajo supera la línea base",
+        "Criterios de finalización que detienen el ajuste al lograr el objetivo",
+        "Un trabajo de arranque en caliente que hereda el punto de parada previo",
+        "Un límite mayor de trabajos paralelos para terminar antes"
       ],
       "options_en": [
-        "The color of the service logo and its alignment with the corporate brand",
-        "Views racked up by sponsored tutorials on social media, without knowing who produced them.",
-        "The CEO's personal opinion about the technology without prior technical analysis",
-        "The scalability, performance, and long-term cost requirements of the project"
+        "A random search strategy, which stops when a job beats the baseline",
+        "Completion criteria that stop tuning once the target is met",
+        "A warm start job that inherits the parent jobs' stopping point",
+        "A higher limit on parallel training jobs to finish sooner"
       ],
-      "correct_index": 3,
-      "explanation_es": "Optimización de hiperparámetros: la respuesta correcta es la opción que describe con precisión la funcionalidad principal y las mejores prácticas asociadas.",
-      "explanation_en": "Hyperparameter Optimization: the correct answer is the option that accurately describes the main functionality and associated best practices.",
-      "source": "AWS Documentation (https://docs.aws.amazon.com)"
+      "correct_index": 1,
+      "explanation_es": "Los criterios de finalización permiten detener el ajuste cuando se cumple una condición, como una calidad de modelo concreta, y así conservar recursos. La búsqueda aleatoria es una estrategia para elegir valores y no incluye ninguna parada por línea base. El arranque en caliente aprovecha resultados previos para orientar la búsqueda, pero no hereda un punto de parada. Subir el límite de trabajos paralelos acelera la ejecución, pero no detiene el ajuste al alcanzar un objetivo.",
+      "explanation_en": "Completion criteria let tuning stop when a condition is met, such as a specific model quality, which conserves resources. Random search is a strategy for choosing values and has no baseline-based stop. Warm start uses earlier results to guide the search but does not inherit a stopping point. Raising the parallel job limit speeds up execution, but it does not end tuning when a target is reached.",
+      "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/automatic-model-tuning.html"
     },
     {
       "id": "q430108_017",
       "skill_id": "sk430108",
       "type": "multiple_choice",
-      "question_es": "¿Cuándo es más apropiado utilizar Optimización de hiperparámetros en un proyecto empresarial?",
-      "question_en": "When is it most appropriate to use Hyperparameter Optimization in an enterprise project?",
+      "question_es": "El trabajo A es padre del trabajo B, y B es un trabajo de ajuste con arranque en caliente. Un ingeniero crea el trabajo C, también con arranque en caliente, con B como único padre. ¿Qué ocurre con la información aprendida en A?",
+      "question_en": "Job A is the parent of job B, and job B is a warm start tuning job. An engineer creates job C, also a warm start job, with only job B as its parent. What happens to the information learned in job A?",
       "options_es": [
-        "Solo cuando el presupuesto del proyecto es ilimitado y no hay restricciones de tiempo",
-        "Cuando se busca reemplazar completamente al equipo de desarrollo con automatización",
-        "Cuando se necesita el desarrollo y despliegue de modelos de aprendizaje automático con alta disponibilidad y cumplimiento normativo",
-        "Únicamente durante la fase de pruebas con datos sintéticos, apagando el servicio antes del despliegue."
+        "La hereda automáticamente a través de la cadena de trabajos padre",
+        "La obtiene solo si el trabajo C usa los mismos datos y algoritmo",
+        "La ignora salvo que el trabajo A se añada también como padre",
+        "La aplica con peso reducido porque A es abuelo de C"
       ],
       "options_en": [
-        "Only when the project budget is unlimited and there are no time constraints",
-        "When looking to completely replace the development team with automation",
-        "When the development and deployment of machine learning models is needed with high availability and regulatory compliance",
-        "Only during the testing phase with synthetic data, shutting down the service before deployment."
+        "It inherits that knowledge automatically through the parent chain",
+        "It gets that knowledge only when job C uses the same data and algorithm",
+        "It ignores that knowledge unless job A is also added as a parent",
+        "It applies it at reduced weight because A is a grandparent"
       ],
       "correct_index": 2,
-      "explanation_es": "Optimización de hiperparámetros: la respuesta correcta es la opción que describe con precisión la funcionalidad principal y las mejores prácticas asociadas.",
-      "explanation_en": "Hyperparameter Optimization: the correct answer is the option that accurately describes the main functionality and associated best practices.",
-      "source": "AWS Documentation (https://docs.aws.amazon.com)"
+      "explanation_es": "El arranque en caliente no es recursivo: C solo aprovecha lo aprendido por sus padres directos, así que lo de A se ignora salvo que A se añada explícitamente como padre de C. No se hereda a través de la cadena, ni depende de que los datos y el algoritmo sean idénticos, ni existe un peso reducido para los abuelos: simplemente no se usa.",
+      "explanation_en": "Warm start is not recursive: job C only benefits from what its direct parents learned, so what job A learned is ignored unless A is explicitly added as a parent of C. It is not inherited along the chain, it does not depend on identical data and algorithm, and there is no reduced weight for grandparents: it is simply not used.",
+      "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/automatic-model-tuning-warm-start.html"
     },
     {
       "id": "q430108_018",
       "skill_id": "sk430108",
       "type": "multiple_choice",
-      "question_es": "Un equipo necesita implementar Optimización de hiperparámetros. ¿Cuál es la ventaja principal de este enfoque?",
-      "question_en": "A team needs to implement Hyperparameter Optimization. What is the main advantage of this approach?",
+      "question_es": "Un equipo no sabe qué rangos usar para max_depth en un trabajo de ajuste de SageMaker. Aporta un valor de ejemplo del hiperparámetro y quiere que el servicio elija el rango. ¿Qué función lo hace?",
+      "question_en": "A team is unsure which ranges to use for max_depth in a SageMaker tuning job. It supplies an example value for the hyperparameter and wants the service to pick the range. Which feature does this?",
       "options_es": [
-        "Requiere migración completa de todos los sistemas existentes antes de iniciar",
-        "Reduce la complejidad operativa y mejora la eficiencia del proceso",
-        "Aumenta significativamente los costos de infraestructura sin beneficios claros",
-        "Solo es compatible con un único proveedor de servicios en la nube"
+        "Arranque en caliente, que copia los rangos de otro trabajo",
+        "Escala logarítmica, que ensancha cualquier rango ya definido",
+        "Parada anticipada, que estrecha el rango durante el entrenamiento",
+        "Autotune, que deduce los rangos idóneos a partir de una pista"
       ],
       "options_en": [
-        "Requires complete migration of all existing systems before starting",
-        "Reduces operational complexity and improves process efficiency",
-        "Significantly increases infrastructure costs without clear benefits",
-        "Is only compatible with a single cloud service provider"
+        "Warm start, which copies the ranges of a previous tuning job",
+        "Logarithmic scaling, which widens any range already defined",
+        "Early stopping, which narrows the range during training",
+        "Autotune, which infers suitable ranges from a single hint"
       ],
-      "correct_index": 1,
-      "explanation_es": "Optimización de hiperparámetros: la respuesta correcta es la opción que describe con precisión la funcionalidad principal y las mejores prácticas asociadas.",
-      "explanation_en": "Hyperparameter Optimization: the correct answer is the option that accurately describes the main functionality and associated best practices.",
-      "source": "AWS Documentation (https://docs.aws.amazon.com)"
+      "correct_index": 3,
+      "explanation_es": "Autotune toma el hiperparámetro con un valor de ejemplo como pista y determina por sí mismo un rango adecuado, que luego se convierte en el rango real del trabajo. El arranque en caliente reutiliza resultados de trabajos previos, no copia rangos de forma automática. La escala logarítmica define cómo se muestrea un rango ya existente, no lo crea. La parada anticipada detiene entrenamientos que no mejoran y no modifica rangos.",
+      "explanation_en": "Autotune takes the hyperparameter with an example value as a hint and works out a suitable range itself, which then becomes the job's actual range. Warm start reuses results from earlier jobs and does not automatically copy ranges. Logarithmic scaling defines how an existing range is sampled and does not create one. Early stopping halts training jobs that are not improving and does not alter ranges.",
+      "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/automatic-model-tuning-define-ranges.html"
     },
     {
       "id": "q430109_019",
@@ -441,93 +441,93 @@
       "id": "q430109_020",
       "skill_id": "sk430109",
       "type": "multiple_choice",
-      "question_es": "¿Cuándo es más apropiado utilizar Evaluación y validación de modelos en un proyecto empresarial?",
-      "question_en": "When is it most appropriate to use Model Evaluation and Validation in an enterprise project?",
+      "question_es": "En el modo HPO de Autopilot, con un conjunto de datos pequeño, cada algoritmo candidato se entrena con varias particiones y se guarda un modelo por cada una. ¿Cómo obtiene Autopilot la métrica de validación única de ese candidato?",
+      "question_en": "In Autopilot's HPO mode, with a small dataset, each candidate algorithm is trained on several splits and one model is kept per split. How does Autopilot arrive at the single validation metric for that candidate?",
       "options_es": [
-        "Cuando se busca reemplazar completamente al equipo de desarrollo con automatización",
-        "Únicamente durante la fase de pruebas de integración, eliminando los recursos antes de desplegar.",
-        "Cuando se necesita el desarrollo y despliegue de modelos de aprendizaje automático con alta disponibilidad y cumplimiento normativo",
-        "Solo cuando el presupuesto del proyecto es ilimitado y no hay restricciones de tiempo"
+        "Promedia las métricas de validación de los modelos entrenados en las distintas particiones",
+        "Conserva solo la métrica del modelo que obtuvo mejor resultado en su propia partición",
+        "Informa únicamente la métrica del modelo entrenado con la última partición",
+        "Reentrena un modelo nuevo con el conjunto completo e informa solo la métrica de validación de ese modelo"
       ],
       "options_en": [
-        "When looking to completely replace the development team with automation",
-        "Only during the integration testing phase, tearing down the provisioned resources before deploying.",
-        "When the development and deployment of machine learning models is needed with high availability and regulatory compliance",
-        "Only when the project budget is unlimited and there are no time constraints"
+        "It averages the validation metrics of the models trained on the different splits",
+        "It keeps only the metric of the model that scored best on its own split",
+        "It reports only the metric of the model trained on the last split",
+        "It retrains one new model on the full dataset and reports only that new model's validation metric"
       ],
-      "correct_index": 2,
-      "explanation_es": "Evaluación y validación de modelos: la respuesta correcta es la opción que describe con precisión la funcionalidad principal y las mejores prácticas asociadas.",
-      "explanation_en": "Model Evaluation and Validation: the correct answer is the option that accurately describes the main functionality and associated best practices.",
-      "source": "AWS Documentation (https://docs.aws.amazon.com)"
+      "correct_index": 0,
+      "explanation_es": "Autopilot entrena varios modelos sobre particiones distintas, los guarda por separado y, al terminar, promedia sus métricas de validación para obtener una sola estimación. No elige solo la mejor partición, porque eso sesgaría la estimación hacia el resultado más favorable. Tampoco usa solo la última partición, ya que descartaría la información de las demás. Y no reentrena un modelo nuevo con todos los datos: los modelos de cada partición se conservan y se usan después para construir el modelo ensamblado.",
+      "explanation_en": "Autopilot trains several models on different splits, stores them separately and, once training ends, averages their validation metrics into one estimate. It does not keep only the best split, since that would bias the estimate toward the most favorable result. It does not use only the last split either, because that would discard what the other splits show. And it does not retrain a new model on all the data: the per-split models are kept and used afterwards to build the ensemble model.",
+      "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/autopilot-metrics-validation.html"
     },
     {
       "id": "q430109_021",
       "skill_id": "sk430109",
       "type": "multiple_choice",
-      "question_es": "En el contexto de Evaluación y validación de modelos, ¿cuál de las siguientes afirmaciones es correcta?",
-      "question_en": "In the context of Model Evaluation and Validation, which of the following statements is correct?",
+      "question_es": "Un equipo quiere saber qué coste tiene la validación cruzada k-fold que Autopilot aplica automáticamente en modo HPO a un conjunto de datos pequeño. ¿Qué debe esperar?",
+      "question_en": "A team wants to know the cost of the k-fold cross-validation that Autopilot applies automatically in HPO mode to a small dataset. What should it expect?",
       "options_es": [
-        "Evaluación y validación de modelos permite optimizar recursos y mejorar la eficiencia mediante la automatización",
-        "Esta tecnología fue eliminada en la última actualización mayor y sustituida por scripts caseros.",
-        "Su uso está limitado a organizaciones con menos de 50 empleados",
-        "No ofrece integración con otros servicios ni APIs externas"
+        "El entrenamiento termina antes, porque cada modelo ve solo una fracción de los datos",
+        "El entrenamiento tarda más, y el aumento puede ser considerable en conjuntos de datos complejos",
+        "El equipo debe aportar un conjunto de validación aparte, porque Autopilot no puede dividir los datos",
+        "Solo se conserva el modelo de un pliegue, así que se descartan todos los demás modelos entrenados"
       ],
       "options_en": [
-        "Model Evaluation and Validation allows optimizing resources and improving efficiency through automation",
-        "This technology was removed in the latest major update and replaced by homemade scripts.",
-        "Its use is limited to organizations with fewer than 50 employees",
-        "It does not offer integration with other services or external APIs"
+        "Training finishes sooner, because each model sees only a fraction of the data",
+        "Training takes longer, and the increase can be considerable for complex datasets",
+        "The team must supply a separate validation dataset, since Autopilot cannot split the data itself",
+        "Only one fold's model is kept, so every other trained model is discarded"
       ],
-      "correct_index": 0,
-      "explanation_es": "Evaluación y validación de modelos: la respuesta correcta es la opción que describe con precisión la funcionalidad principal y las mejores prácticas asociadas.",
-      "explanation_en": "Model Evaluation and Validation: the correct answer is the option that accurately describes the main functionality and associated best practices.",
-      "source": "AWS Documentation (https://docs.aws.amazon.com)"
+      "correct_index": 1,
+      "explanation_es": "La validación cruzada obliga a entrenar varios modelos, así que alarga el entrenamiento, y con conjuntos de datos complejos el aumento puede ser considerable. No lo acorta: entrenar un modelo por pliegue suma trabajo en lugar de restarlo. El equipo no tiene que aportar una validación aparte, porque Autopilot hace la división en pliegues por sí mismo. Y los modelos de todos los pliegues se guardan por separado, no se descartan.",
+      "explanation_en": "Cross-validation requires training several models, so it lengthens training, and with complex datasets the increase can be considerable. It does not shorten it: training one model per fold adds work instead of removing it. The team does not need to provide a separate validation set, because Autopilot performs the fold split itself. And the models from every fold are stored separately, not discarded.",
+      "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/autopilot-metrics-validation.html"
     },
     {
       "id": "q430109_022",
       "skill_id": "sk430109",
       "type": "multiple_choice",
-      "question_es": "Un arquitecto de soluciones evalúa Evaluación y validación de modelos para un nuevo proyecto. ¿Qué factor debe considerar primero?",
-      "question_en": "A solutions architect evaluates Model Evaluation and Validation for a new project. What factor should be considered first?",
+      "question_es": "Un equipo con un conjunto de datos pequeño lo divide en entrenamiento, evaluación y validación para protegerse del sobreajuste. ¿Qué inconveniente crea esto y qué se propone para resolverlo?",
+      "question_en": "A team with a small dataset splits it into training, evaluation and validation sets to guard against overfitting. What drawback does this create, and what does the documentation suggest to address it?",
       "options_es": [
-        "La opinión personal del CEO sobre la tecnología sin análisis técnico previo",
-        "Los requisitos de escalabilidad, rendimiento y costos a largo plazo del proyecto",
-        "Cursos gratuitos listados en plataformas de video, sin comprobar si cubren la versión actual.",
-        "El color del logotipo del servicio y su alineación con la marca corporativa"
+        "El modelo ya no puede ajustar hiperparámetros, así que conviene eliminar el conjunto de evaluación",
+        "El conjunto de validación se filtra al entrenamiento, así que conviene ampliar su proporción",
+        "Queda menos información para entrenar, así que la validación cruzada aprovecha mejor los datos",
+        "El entrenamiento tarda mucho más, así que conviene añadir más pasadas sobre los datos"
       ],
       "options_en": [
-        "The CEO's personal opinion about the technology without prior technical analysis",
-        "The scalability, performance, and long-term cost requirements of the project",
-        "Free courses listed on video platforms, without checking if they cover the current version.",
-        "The color of the service logo and its alignment with the corporate brand"
+        "The model can no longer have its hyperparameters tuned, so the team should drop the evaluation set",
+        "The validation set leaks into training, so the team should enlarge the validation share",
+        "Less data is left for training, so cross-validation can help use the data more fully",
+        "Training takes much longer, so the team should add more passes over the data"
       ],
-      "correct_index": 1,
-      "explanation_es": "Evaluación y validación de modelos: la respuesta correcta es la opción que describe con precisión la funcionalidad principal y las mejores prácticas asociadas.",
-      "explanation_en": "Model Evaluation and Validation: the correct answer is the option that accurately describes the main functionality and associated best practices.",
-      "source": "AWS Documentation (https://docs.aws.amazon.com)"
+      "correct_index": 2,
+      "explanation_es": "Reservar datos tanto para evaluar como para validar deja menos ejemplos para entrenar, lo que pesa sobre todo en conjuntos pequeños; la validación cruzada es la solución que propone la documentación para aprovechar mejor los datos. Ajustar hiperparámetros sigue siendo posible: la evaluación es justo lo que sirve para compararlos, y eliminarla dejaría sin guía la selección. La validación no se filtra al entrenamiento: precisamente se aparta de él. Y el problema no es la duración del entrenamiento, así que añadir pasadas no lo corrige.",
+      "explanation_en": "Reserving data for both evaluation and validation leaves fewer examples for training, which matters most for small datasets; cross-validation is the remedy the documentation offers to make fuller use of the data. Tuning hyperparameters is still possible: the evaluation set is exactly what is used to compare settings, and dropping it would leave model selection without guidance. The validation set does not leak into training: it is deliberately kept apart from it. And the issue is not how long training takes, so adding more passes does not fix it.",
+      "source": "https://docs.aws.amazon.com/machine-learning/latest/dg/evaluating_models.html"
     },
     {
       "id": "q430109_023",
       "skill_id": "sk430109",
       "type": "multiple_choice",
-      "question_es": "Un equipo necesita implementar Evaluación y validación de modelos. ¿Cuál es la ventaja principal de este enfoque?",
-      "question_en": "A team needs to implement Model Evaluation and Validation. What is the main advantage of this approach?",
+      "question_es": "Un modelo de clasificación obtiene una exhaustividad (recall) perfecta en el conjunto de prueba y un compañero propone juzgarlo solo por esa cifra. ¿Por qué es una base débil?",
+      "question_en": "A classification model scores a perfect recall on the test set, and a teammate proposes judging it by that figure alone. Why is that a weak basis?",
       "options_es": [
-        "Reduce la complejidad operativa y mejora la eficiencia del proceso",
-        "Solo es compatible con un único proveedor de servicios en la nube",
-        "Requiere migración completa de todos los sistemas existentes antes de iniciar",
-        "Aumenta significativamente los costos de infraestructura sin beneficios claros"
+        "La exhaustividad no tiene en cuenta los verdaderos positivos, solo los negativos",
+        "La exhaustividad depende de la escala, así que no permite comparar conjuntos de tamaños distintos",
+        "Una exhaustividad de 1,0 solo se alcanza si el modelo memorizó sus datos de entrenamiento en lugar de aprender patrones generales",
+        "Un modelo que etiqueta todo como positivo también logra exhaustividad perfecta y los falsos positivos pasan inadvertidos"
       ],
       "options_en": [
-        "Reduces operational complexity and improves process efficiency",
-        "Is only compatible with a single cloud service provider",
-        "Requires complete migration of all existing systems before starting",
-        "Significantly increases infrastructure costs without clear benefits"
+        "Recall ignores the true positives and only counts the negatives",
+        "Recall is scale dependent, so it cannot compare datasets of different sizes",
+        "Recall of 1.0 is reachable only when the model has memorized its training data instead of generalizing",
+        "A model that labels everything positive also gets perfect recall, so false positives go unnoticed"
       ],
-      "correct_index": 0,
-      "explanation_es": "Evaluación y validación de modelos: la respuesta correcta es la opción que describe con precisión la funcionalidad principal y las mejores prácticas asociadas.",
-      "explanation_en": "Model Evaluation and Validation: the correct answer is the option that accurately describes the main functionality and associated best practices.",
-      "source": "AWS Documentation (https://docs.aws.amazon.com)"
+      "correct_index": 3,
+      "explanation_es": "La exhaustividad solo mide cuántos positivos reales se detectan, así que un modelo que marque todo como positivo la alcanza al máximo aunque cometa muchos falsos positivos; por eso conviene mirar otras métricas a la vez. No ignora los verdaderos positivos: son justo lo que mide. La dependencia de la escala es un rasgo del RMSE, no de la exhaustividad. Y un valor perfecto no exige sobreajuste, puesto que lo produce también un modelo trivial.",
+      "explanation_en": "Recall only measures how many real positives are found, so a model that flags everything as positive reaches the maximum even while producing many false positives; that is why other metrics should be read alongside it. It does not ignore the true positives: they are exactly what it measures. Scale dependence is a trait of RMSE, not of recall. And a perfect value does not require overfitting, since even a trivial model produces it.",
+      "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/autopilot-metrics-validation.html"
     },
     {
       "id": "q430109_024",
@@ -556,47 +556,47 @@
       "id": "q430110_025",
       "skill_id": "sk430110",
       "type": "multiple_choice",
-      "question_es": "Un arquitecto de soluciones evalúa Estrategias de selección de modelos para un nuevo proyecto. ¿Qué factor debe considerar primero?",
-      "question_en": "A solutions architect evaluates Model Selection Strategies for a new project. What factor should be considered first?",
+      "question_es": "Un equipo quiere crear un trabajo de Autopilot para pronóstico de series temporales. ¿Qué afirmación sobre cómo hacerlo es correcta?",
+      "question_en": "A team wants to create an Autopilot job for time-series forecasting. Which statement about how to do it is correct?",
       "options_es": [
-        "El color del logotipo del servicio y su alineación con la marca corporativa",
-        "La opinión personal del CEO sobre la tecnología sin análisis técnico previo",
-        "Videos explicativos subidos por usuarios anónimos, sin revisar si están actualizados.",
-        "Los requisitos de escalabilidad, rendimiento y costos a largo plazo del proyecto"
+        "Usar la versión 2 de la API de AutoML, donde Autopilot expone los trabajos de pronóstico",
+        "Usar la primera versión de la API de AutoML, la única que incluye el pronóstico",
+        "Usar la interfaz de Studio Classic, porque el pronóstico solo está disponible en ella",
+        "Autopilot no tiene un tipo de problema de pronóstico, así que hay que entrenar fuera de Autopilot"
       ],
       "options_en": [
-        "The color of the service logo and its alignment with the corporate brand",
-        "The CEO's personal opinion about the technology without prior technical analysis",
-        "Explainer videos uploaded by anonymous users, without checking if they are up to date.",
-        "The scalability, performance, and long-term cost requirements of the project"
+        "Use version 2 of the AutoML API, which is where Autopilot exposes forecasting jobs",
+        "Use the first version of the AutoML API, the only one that includes forecasting",
+        "Use the Studio Classic UI, because forecasting is available exclusively through that interface",
+        "Autopilot has no forecasting problem type, so the team must train outside Autopilot"
       ],
-      "correct_index": 3,
-      "explanation_es": "Estrategias de selección de modelos: la respuesta correcta es la opción que describe con precisión la funcionalidad principal y las mejores prácticas asociadas.",
-      "explanation_en": "Model Selection Strategies: the correct answer is the option that accurately describes the main functionality and associated best practices.",
-      "source": "AWS Documentation (https://docs.aws.amazon.com)"
+      "correct_index": 0,
+      "explanation_es": "El pronóstico (igual que la clasificación de texto y el ajuste fino de LLM) se crea mediante la versión 2 de la API de AutoML, así que esa es la vía correcta. La primera versión no ofrece pronóstico, la interfaz de Studio Classic solo cubre experimentos tabulares de regresión y clasificación, y por tanto no el pronóstico, y Autopilot sí incluye el pronóstico de series temporales como tipo de problema compatible, por lo que no hace falta entrenar fuera de él.",
+      "explanation_en": "Forecasting (like text classification and LLM fine-tuning) is created through version 2 of the AutoML API, so that is the right route. The first version does not offer forecasting, the Studio Classic UI only covers tabular regression and classification experiments and therefore not forecasting, and Autopilot does list time-series forecasting as a supported problem type, so training outside it is not required.",
+      "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/autopilot-automate-model-development.html"
     },
     {
       "id": "q430110_026",
       "skill_id": "sk430110",
       "type": "multiple_choice",
-      "question_es": "¿Cuándo es más apropiado utilizar Estrategias de selección de modelos en un proyecto empresarial?",
-      "question_en": "When is it most appropriate to use Model Selection Strategies in an enterprise project?",
+      "question_es": "Un equipo de marketing tiene el historial de transacciones de sus clientes, sin etiquetas, y quiere separarlos en segmentos de gasto descubiertos a partir de los datos. ¿Qué algoritmo integrado de SageMaker encaja?",
+      "question_en": "A marketing team has its customers' transaction histories, with no labels, and wants to split them into spending segments discovered from the data. Which built-in SageMaker algorithm fits?",
       "options_es": [
-        "Únicamente durante la fase de pruebas unitarias, con un límite de ejecuciones que bloquea el servicio de forma permanente al agotarse.",
-        "Cuando se necesita el desarrollo y despliegue de modelos de aprendizaje automático con alta disponibilidad y cumplimiento normativo",
-        "Solo cuando el presupuesto del proyecto es ilimitado y no hay restricciones de tiempo",
-        "Cuando se busca reemplazar completamente al equipo de desarrollo con automatización"
+        "Random Cut Forest, que marca compras inusuales como anomalías",
+        "K-Means, que agrupa clientes similares según su comportamiento sin etiquetas",
+        "DeepAR, que pronostica las compras futuras de cada cliente",
+        "Linear Learner, que predice un valor continuo de gasto a partir de ejemplos etiquetados"
       ],
       "options_en": [
-        "Only during the unit testing phase, with a run limit that permanently locks the service once it's exhausted.",
-        "When the development and deployment of machine learning models is needed with high availability and regulatory compliance",
-        "Only when the project budget is unlimited and there are no time constraints",
-        "When looking to completely replace the development team with automation"
+        "Random Cut Forest, which flags unusual purchases as anomalies",
+        "K-Means, which groups similar customers by behavior without labels",
+        "DeepAR, which forecasts each customer's future purchases",
+        "Linear Learner, which predicts a continuous spending value from labeled examples"
       ],
       "correct_index": 1,
-      "explanation_es": "Estrategias de selección de modelos: la respuesta correcta es la opción que describe con precisión la funcionalidad principal y las mejores prácticas asociadas.",
-      "explanation_en": "Model Selection Strategies: the correct answer is the option that accurately describes the main functionality and associated best practices.",
-      "source": "AWS Documentation (https://docs.aws.amazon.com)"
+      "explanation_es": "K-Means es el algoritmo de agrupamiento no supervisado que reúne registros similares, como clientes con un gasto parecido, sin necesitar etiquetas. Random Cut Forest detecta anomalías en lugar de formar segmentos, DeepAR pronostica series temporales y Linear Learner es supervisado y requiere ejemplos etiquetados.",
+      "explanation_en": "K-Means is the unsupervised clustering algorithm that groups similar records, such as customers with similar spending, without needing labels. Random Cut Forest detects anomalies rather than forming segments, DeepAR forecasts time series, and Linear Learner is a supervised algorithm that needs labeled examples.",
+      "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/algos.html"
     },
     {
       "id": "q430110_027",
@@ -648,47 +648,47 @@
       "id": "q430110_029",
       "skill_id": "sk430110",
       "type": "multiple_choice",
-      "question_es": "En el contexto de Estrategias de selección de modelos, ¿cuál de las siguientes afirmaciones es correcta?",
-      "question_en": "In the context of Model Selection Strategies, which of the following statements is correct?",
+      "question_es": "Un equipo entrena con un conjunto de datos muy grande en Amazon S3 y quiere que el volumen de la instancia conserve solo los artefactos finales del modelo, no el conjunto completo. ¿Qué modo de entrada de datos señala la documentación?",
+      "question_en": "A team trains on a very large dataset in Amazon S3 and wants the instance volume to keep only the final model artifacts rather than the full dataset. Which data input mode does the documentation point to?",
       "options_es": [
-        "No ofrece integración con otros servicios ni APIs externas",
-        "Esta tecnología fue descontinuada el año pasado y reemplazada por MLflow autogestionado sin migrar los modelos.",
-        "Su uso está limitado a organizaciones con menos de 50 empleados",
-        "Estrategias de selección de modelos permite optimizar recursos y mejorar la eficiencia mediante la automatización"
+        "Modo File, porque transmite los datos y deja solo los artefactos del modelo en el volumen",
+        "Cualquier modo de entrada, ya que el volumen siempre guarda solo los artefactos finales",
+        "Modo Pipe, que transmite los datos desde Amazon S3 en lugar de guardarlos todos en disco",
+        "Incluir el conjunto de datos dentro de la imagen del contenedor para leerlo en local"
       ],
       "options_en": [
-        "It does not offer integration with other services or external APIs",
-        "This technology was discontinued last year and replaced by self-managed MLflow, without migrating the existing models.",
-        "Its use is limited to organizations with fewer than 50 employees",
-        "Model Selection Strategies allows optimizing resources and improving efficiency through automation"
+        "File mode, because it streams the data and leaves only model artifacts on the volume",
+        "Any input mode, since the volume always holds only the final model artifacts",
+        "Pipe mode, which streams data from Amazon S3 instead of storing it all on disk",
+        "Placing the dataset inside the container image so training reads it locally"
       ],
-      "correct_index": 3,
-      "explanation_es": "Estrategias de selección de modelos: la respuesta correcta es la opción que describe con precisión la funcionalidad principal y las mejores prácticas asociadas.",
-      "explanation_en": "Model Selection Strategies: the correct answer is the option that accurately describes the main functionality and associated best practices.",
-      "source": "AWS Documentation (https://docs.aws.amazon.com)"
+      "correct_index": 2,
+      "explanation_es": "El modo Pipe transmite los datos desde Amazon S3, de modo que el volumen solo necesita guardar los artefactos finales del modelo. El modo File, el predeterminado, carga todo el conjunto de datos al inicializar el trabajo en vez de transmitirlo. El modo sí importa, por lo que no es cierto que cualquiera dé este resultado. Incluir el conjunto de datos en la imagen del contenedor no transmite nada y solo traslada la carga de almacenamiento.",
+      "explanation_en": "Pipe mode streams the data from Amazon S3, so the volume only needs to hold the final model artifacts. File mode, the default, loads the whole dataset when the job initializes instead of streaming it. The mode does matter, so it is false that any mode gives this result. Baking the dataset into the container image does not stream anything and only moves the storage burden.",
+      "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/train-model.html"
     },
     {
       "id": "q430110_030",
       "skill_id": "sk430110",
       "type": "multiple_choice",
-      "question_es": "¿Cómo se integra Estrategias de selección de modelos con otros componentes del ecosistema?",
-      "question_en": "How does Model Selection Strategies integrate with other components of the ecosystem?",
+      "question_es": "Un equipo ya eligió su algoritmo, pero no sabe qué tasa de aprendizaje y profundidad de árbol funcionan mejor. Quiere que SageMaker pruebe rangos de valores en varios trabajos de entrenamiento sobre el mismo conjunto de datos y devuelva la mejor combinación. ¿Qué capacidad encaja?",
+      "question_en": "A team has chosen its algorithm but does not know which learning rate and tree depth work best. It wants SageMaker to try ranges of values across several training jobs on the same dataset and return the best combination. Which capability fits?",
       "options_es": [
-        "Exclusivamente a través de correo electrónico y comunicación verbal entre equipos",
-        "No se integra con ningún otro servicio y funciona de forma completamente aislada",
-        "A través de APIs estándar, conectores nativos y servicios de mensajería administrados",
-        "Envío manual de archivos ZIP por correo interno, sin cifrado ni control de versiones."
+        "SageMaker Clarify, que analiza el conjunto de datos en busca de sesgos antes de entrenar",
+        "Managed Warm Pools, una opción de ahorro en el aprovisionamiento de instancias",
+        "Las bibliotecas de entrenamiento distribuido, que reparten un modelo entre varias GPU",
+        "El ajuste de hiperparámetros, que lanza varios trabajos y devuelve el mejor conjunto"
       ],
       "options_en": [
-        "Exclusively through email and verbal communication between teams",
-        "It does not integrate with any other service and operates in complete isolation",
-        "Through standard APIs, native connectors, and managed messaging services",
-        "Manual sending of ZIP files via internal email, with no encryption or version control."
+        "SageMaker Clarify, which analyzes the dataset for bias before any model training starts",
+        "Managed Warm Pools, an option to save cost on instance provisioning",
+        "Distributed training libraries, which split one model across several GPUs",
+        "Hyperparameter Tuning, which launches many training jobs and returns the best set"
       ],
-      "correct_index": 2,
-      "explanation_es": "Estrategias de selección de modelos: la respuesta correcta es la opción que describe con precisión la funcionalidad principal y las mejores prácticas asociadas.",
-      "explanation_en": "Model Selection Strategies: the correct answer is the option that accurately describes the main functionality and associated best practices.",
-      "source": "AWS Documentation (https://docs.aws.amazon.com)"
+      "correct_index": 3,
+      "explanation_es": "El ajuste de hiperparámetros lanza muchos trabajos de entrenamiento sobre los rangos definidos y devuelve el conjunto de hiperparámetros con mejor rendimiento. Clarify busca sesgos en datos y modelos y no explora hiperparámetros, Managed Warm Pools es una opción de ahorro en el aprovisionamiento de instancias y no una forma de comparar valores de hiperparámetros, y las bibliotecas de entrenamiento distribuido reparten el trabajo entre GPU sin comparar valores de hiperparámetros.",
+      "explanation_en": "Hyperparameter Tuning launches many training jobs over the ranges you define and returns the best-performing set of hyperparameters. Clarify looks for bias in data and models and does not search hyperparameters, Managed Warm Pools is a cost-saving option for instance provisioning rather than a way to compare hyperparameter values, and the distributed training libraries parallelize work across GPUs without comparing hyperparameter values.",
+      "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/how-it-works-training.html"
     },
     {
       "id": "q430122001",

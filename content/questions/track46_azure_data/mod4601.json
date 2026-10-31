@@ -349,24 +349,24 @@
       "id": "q460101_002",
       "skill_id": "sk460101",
       "type": "multiple_choice",
-      "question_es": "Un equipo necesita implementar Conceptos de datos fundamentales. ¿Cuál es la ventaja principal de este enfoque?",
-      "question_en": "A team needs to implement Core Data Concepts. What is the main advantage of this approach?",
+      "question_es": "Un equipo de finanzas necesita informes de BI con baja latencia y consultas analíticas de alto rendimiento. ¿Qué solución encaja mejor?",
+      "question_en": "A finance team needs low-latency BI reports and high-performance analytical queries. Which solution fits best?",
       "options_es": [
-        "Reduce la complejidad operativa y mejora la eficiencia del proceso",
-        "Aumenta significativamente los costos de infraestructura sin beneficios claros",
-        "Requiere migración completa de todos los sistemas existentes antes de iniciar",
-        "Solo es compatible con un único proveedor de servicios en la nube"
+        "Un almacén de datos, que transforma los datos durante el proceso ETL o ELT",
+        "Un lago de datos, porque ofrece menor latencia que un almacén de datos",
+        "Un almacén de datos, que transforma los datos solo en el momento de cada consulta",
+        "Un lago de datos, que aplica esquema en escritura (schema-on-write)"
       ],
       "options_en": [
-        "Reduces operational complexity and improves process efficiency",
-        "Significantly increases infrastructure costs without clear benefits",
-        "Requires complete migration of all existing systems before starting",
-        "Is only compatible with a single cloud service provider"
+        "A data warehouse, which transforms data during the ETL or ELT process",
+        "A data lake, because it offers lower latency than a data warehouse",
+        "A data warehouse, which transforms the data only at the moment of each query",
+        "A data lake, which applies schema-on-write when data is stored"
       ],
       "correct_index": 0,
-      "explanation_es": "Adoptar buenas prácticas de conceptos de datos fundamentales reduce la complejidad operativa y mejora la eficiencia del proceso, al automatizar tareas como almacenamiento e integración. La opción \"aumenta significativamente los costos sin beneficios claros\" es incorrecta porque es justamente lo opuesto: estos enfoques buscan optimizar recursos y reducir gastos operativos.",
-      "explanation_en": "Adopting good core data concept practices reduces operational complexity and improves process efficiency by automating tasks such as storage and integration. The option \"significantly increases costs without clear benefits\" is incorrect because it is the opposite: these approaches aim to optimize resources and reduce operating costs.",
-      "source": "Microsoft Learn (https://learn.microsoft.com)"
+      "explanation_es": "Un almacén de datos está optimizado para consultas analíticas de alto rendimiento y ofrece baja latencia porque transforma los datos durante el proceso ETL o ELT, antes de que se consulten; por eso es ideal para BI e informes. Un lago de datos tiene mayor latencia, no menor, porque procesa los datos en el momento de la consulta. Un almacén que transformara los datos solo al consultar contradice su funcionamiento: esa transformación en la consulta (schema-on-read) es propia del lago, mientras que el almacén aplica schema-on-write. Y un lago de datos no aplica esquema en escritura, sino esquema en lectura sobre datos en bruto.",
+      "explanation_en": "A data warehouse is optimized for high-performance analytical queries and offers low latency because it transforms data during the ETL or ELT process, before anyone queries it; that makes it ideal for BI and reporting. A data lake has higher latency, not lower, because it processes data at query time. A warehouse that transformed data only when queried contradicts how it works: transformation at query time (schema-on-read) belongs to the lake, whereas the warehouse applies schema-on-write. And a data lake does not apply schema-on-write; it applies schema-on-read over raw data.",
+      "source": "Microsoft Learn — What is a data lake? (https://learn.microsoft.com/en-us/azure/architecture/data-guide/scenarios/data-lake#event-streaming-and-iot-scenarios)"
     },
     {
       "id": "q460102_003",
@@ -395,116 +395,116 @@
       "id": "q460102_004",
       "skill_id": "sk460102",
       "type": "multiple_choice",
-      "question_es": "Un arquitecto de soluciones evalúa Roles y servicios de datos para un nuevo proyecto. ¿Qué factor debe considerar primero?",
-      "question_en": "A solutions architect evaluates Data Roles and Services for a new project. What factor should be considered first?",
+      "question_es": "Un analista debe consultar datos de Azure Table storage mediante Microsoft Entra ID, pero no debe poder modificarlos ni eliminarlos. ¿Qué rol integrado de Azure RBAC corresponde asignarle?",
+      "question_en": "An analyst must query data in Azure Table storage through Microsoft Entra ID, but must not be able to modify or delete it. Which built-in Azure RBAC role should be assigned?",
       "options_es": [
-        "La opinión personal del CEO sobre la tecnología sin análisis técnico previo",
-        "Los requisitos de escalabilidad, rendimiento y costos a largo plazo del proyecto",
-        "El color del logotipo del servicio y su alineación con la marca corporativa",
-        "La cantidad de tutoriales disponibles en plataformas de video populares"
+        "Storage Table Data Contributor",
+        "Storage Table Data Reader",
+        "Storage Account Contributor",
+        "Owner"
       ],
       "options_en": [
-        "The CEO's personal opinion about the technology without prior technical analysis",
-        "The scalability, performance, and long-term cost requirements of the project",
-        "The color of the service logo and its alignment with the corporate brand",
-        "The number of tutorials available on popular video platforms"
+        "Storage Table Data Contributor",
+        "Storage Table Data Reader",
+        "Storage Account Contributor",
+        "Owner"
       ],
       "correct_index": 1,
-      "explanation_es": "Al evaluar roles y servicios de datos para un proyecto, lo primero que debe considerarse son los requisitos de escalabilidad, rendimiento y costos a largo plazo, ya que determinan qué servicio se ajusta a las necesidades reales. La opción \"la opinión personal del CEO sin análisis técnico\" es incorrecta porque una decisión de arquitectura debe basarse en criterios técnicos objetivos, no en preferencias subjetivas.",
-      "explanation_en": "When evaluating data roles and services for a project, the first thing to consider is the scalability, performance, and long-term cost requirements, since these determine which service fits the real needs. The option \"the CEO's personal opinion without prior technical analysis\" is incorrect because an architecture decision must be based on objective technical criteria, not subjective preferences.",
-      "source": "Microsoft Learn (https://learn.microsoft.com)"
+      "explanation_es": "Storage Table Data Reader concede permisos de solo lectura sobre los recursos de Table storage, que es justo lo que necesita el analista. Storage Table Data Contributor concede lectura, escritura y eliminación, así que permitiría modificar y borrar datos. Storage Account Contributor y Owner sirven para administrar la cuenta de almacenamiento, pero no dan acceso a los datos de las tablas mediante Microsoft Entra ID.",
+      "explanation_en": "Storage Table Data Reader grants read-only permissions on Table storage resources, which is exactly what the analyst needs. Storage Table Data Contributor grants read, write and delete permissions, so it would allow changing and removing data. Storage Account Contributor and Owner are for managing the storage account, but they do not provide access to the table data through Microsoft Entra ID.",
+      "source": "Microsoft Learn — Authorize access to tables using Microsoft Entra ID (https://learn.microsoft.com/en-us/azure/storage/tables/authorize-access-azure-active-directory#azure-built-in-roles-for-tables)"
     },
     {
       "id": "q460103_005",
       "skill_id": "sk460103",
       "type": "multiple_choice",
-      "question_es": "En el contexto de Tipos de datos: estructurados, semi y no estructurados, ¿cuál de las siguientes afirmaciones es correcta?",
-      "question_en": "In the context of Data Types: Structured, Semi- and Unstructured, which of the following statements is correct?",
+      "question_es": "Una empresa debe conservar durante años conjuntos de datos históricos y sin procesar para superar auditorías y cumplir la normativa. ¿Qué caso de uso común de un data lake cubre esta necesidad?",
+      "question_en": "A company must keep historical and raw datasets for years so it can pass audits and meet regulatory requirements. Which common data lake use case covers this need?",
       "options_es": [
-        "No ofrece integración con otros servicios ni APIs externas",
-        "Tipos de datos: estructurados, semi y no estructurados permite optimizar recursos y mejorar la eficiencia mediante la automatización",
-        "Esta tecnología ha sido descontinuada y reemplazada por soluciones de código abierto",
-        "Su uso está limitado a organizaciones con menos de 50 empleados"
+        "Procesamiento de big data con marcos distribuidos",
+        "Ingesta de datos desde IoT y fuentes de streaming",
+        "Archivado y cumplimiento para retención a largo plazo",
+        "Paneles de inteligencia de negocio sobre archivos sin procesar"
       ],
       "options_en": [
-        "It does not offer integration with other services or external APIs",
-        "Data Types: Structured, Semi- and Unstructured allows optimizing resources and improving efficiency through automation",
-        "This technology has been discontinued and replaced by open-source solutions",
-        "Its use is limited to organizations with fewer than 50 employees"
+        "Big data processing with distributed frameworks",
+        "Data ingestion from IoT devices and streaming sources",
+        "Archiving and compliance for long-term retention",
+        "Business intelligence dashboards built on raw files"
       ],
-      "correct_index": 1,
-      "explanation_es": "Las plataformas que manejan datos estructurados, semiestructurados y no estructurados permiten optimizar recursos y mejorar la eficiencia mediante la automatización, por ejemplo al ingerir y catalogar distintos formatos de forma unificada. La opción \"no ofrece integración con otros servicios ni APIs externas\" es incorrecta porque estas plataformas están diseñadas precisamente para integrarse con otros servicios mediante conectores y APIs estándar.",
-      "explanation_en": "Platforms that handle structured, semi-structured, and unstructured data allow resources to be optimized and efficiency improved through automation, for example by ingesting and cataloging different formats in a unified way. The option \"it does not offer integration with other services or external APIs\" is incorrect because these platforms are specifically designed to integrate with other services through standard connectors and APIs.",
-      "source": "Microsoft Learn (https://learn.microsoft.com)"
+      "correct_index": 2,
+      "explanation_es": "El archivado y cumplimiento es el caso de uso del data lake que almacena conjuntos de datos históricos o sin procesar para retención a largo plazo, auditoría y cumplimiento normativo. El procesamiento de big data trata datos de alto volumen y velocidad con marcos distribuidos, no conserva registros. La ingesta consolida datos de muchas fuentes en un único repositorio, que es otro propósito. Los paneles de inteligencia de negocio se apoyan en subconjuntos curados del lago integrados en almacenes o herramientas de BI, no en archivos sin procesar guardados para auditorías.",
+      "explanation_en": "Data archiving and compliance is the data lake use case that stores historical or raw datasets for long-term retention, auditability, and regulatory compliance. Big data processing is about handling high-volume, high-velocity data with distributed frameworks, not about retaining records. Data ingestion consolidates data from many sources into one repository, which is a different purpose. Business intelligence dashboards rely on curated subsets of lake data integrated into warehouses or BI tools, not on raw files kept for audits.",
+      "source": "Microsoft Learn — What is a data lake? (https://learn.microsoft.com/en-us/azure/architecture/data-guide/scenarios/data-lake)"
     },
     {
       "id": "q460103_006",
       "skill_id": "sk460103",
       "type": "multiple_choice",
-      "question_es": "¿Cuándo es más apropiado utilizar Tipos de datos: estructurados, semi y no estructurados en un proyecto empresarial?",
-      "question_en": "When is it most appropriate to use Data Types: Structured, Semi- and Unstructured in an enterprise project?",
+      "question_es": "Un equipo de datos necesita una sola plataforma que ofrezca la flexibilidad de un data lake con el análisis de un data warehouse sobre datos estructurados, semiestructurados y no estructurados. ¿Qué tipo de almacén analítico está diseñado para ello?",
+      "question_en": "A data team needs one platform that offers data lake flexibility with data warehouse analytics over structured, semi-structured, and unstructured data. Which type of analytical data store is designed for this?",
       "options_es": [
-        "Cuando se necesita el almacenamiento, procesamiento y análisis de datos con alta disponibilidad y cumplimiento normativo",
-        "Solo cuando el presupuesto del proyecto es ilimitado y no hay restricciones de tiempo",
-        "Cuando se busca reemplazar completamente al equipo de desarrollo con automatización",
-        "Únicamente durante la fase de pruebas y no en producción"
+        "Un data warehouse relacional que solo admite datos estructurados y curados",
+        "Un servicio de tablas clave/atributo limitado a entidades NoSQL sin esquema",
+        "Una base de datos OLTP solo para operaciones transaccionales por fila",
+        "Un lakehouse, que fusiona ambos enfoques en una única plataforma unificada"
       ],
       "options_en": [
-        "When the storage, processing, and analysis of data is needed with high availability and regulatory compliance",
-        "Only when the project budget is unlimited and there are no time constraints",
-        "When looking to completely replace the development team with automation",
-        "Only during the testing phase and not in production"
+        "A relational data warehouse that accepts only structured, curated data",
+        "A key/attribute table service limited to schemaless NoSQL entities",
+        "An OLTP database tuned only for transactional row operations",
+        "A lakehouse, which merges both approaches in one unified platform"
       ],
-      "correct_index": 0,
-      "explanation_es": "Es apropiado usar un enfoque que cubra datos estructurados, semiestructurados y no estructurados cuando el proyecto necesita almacenamiento, procesamiento y análisis con alta disponibilidad y cumplimiento normativo, requisitos habituales en entornos empresariales reales. La opción \"solo cuando el presupuesto es ilimitado\" es incorrecta porque no es un criterio técnico y ningún proyecto real opera sin restricciones de costo o tiempo.",
-      "explanation_en": "It is appropriate to use an approach covering structured, semi-structured, and unstructured data when the project needs storage, processing, and analysis with high availability and regulatory compliance, requirements typical of real enterprise environments. The option \"only when the project budget is unlimited\" is incorrect because it is not a technical criterion, and no real project operates without cost or time constraints.",
-      "source": "Microsoft Learn (https://learn.microsoft.com)"
+      "correct_index": 3,
+      "explanation_es": "Un lakehouse combina funciones de los data lakes y de los data warehouses y ofrece una plataforma unificada para datos estructurados, semiestructurados y no estructurados, por lo que fusiona ambos enfoques. Un data warehouse contiene datos estructurados y curados organizados en esquemas relacionales, por lo que no cubre los datos no estructurados. Un servicio de tablas clave/atributo es una oferta NoSQL sin esquema, no una plataforma que fusione el análisis del lago y del data warehouse. Una base de datos OLTP atiende operaciones transaccionales por fila y no es un almacén analítico para datos diversos.",
+      "explanation_en": "A lakehouse combines features of data lakes and data warehouses and provides a unified platform for structured, semi-structured, and unstructured data, so it merges both approaches. A data warehouse holds structured, curated data organized into relational schemas, so it cannot cover unstructured data. A key/attribute table service is a schemaless NoSQL offering, not a platform that merges lake and warehouse analytics. An OLTP database serves transactional row operations and is not an analytical store for diverse data.",
+      "source": "Microsoft Learn — Choose an analytical data store in Microsoft Fabric (https://learn.microsoft.com/en-us/azure/architecture/data-guide/technology-choices/fabric-analytical-data-stores#lakehouses)"
     },
     {
       "id": "q460103_007",
       "skill_id": "sk460103",
       "type": "multiple_choice",
-      "question_es": "Un equipo necesita implementar Tipos de datos: estructurados, semi y no estructurados. ¿Cuál es la ventaja principal de este enfoque?",
-      "question_en": "A team needs to implement Data Types: Structured, Semi- and Unstructured. What is the main advantage of this approach?",
+      "question_es": "Un equipo financiero compara el perfil de costes de un data lake con el de un data warehouse. ¿Qué afirmación sobre el data lake es correcta?",
+      "question_en": "A finance team compares the cost profile of a data lake with that of a data warehouse. Which statement about the data lake is correct?",
       "options_es": [
-        "Reduce la complejidad operativa y mejora la eficiencia del proceso",
-        "Requiere migración completa de todos los sistemas existentes antes de iniciar",
-        "Aumenta significativamente los costos de infraestructura sin beneficios claros",
-        "Solo es compatible con un único proveedor de servicios en la nube"
+        "Los datos sin procesar van a almacenamiento barato; el cómputo se cobra al procesarlos o consultarlos",
+        "El almacenamiento cuesta más que en un data warehouse porque cada archivo necesita su propio cómputo dedicado",
+        "Nunca se cobra cómputo porque el lago guarda los datos ya transformados de antemano",
+        "Consultar datos sin procesar es gratis y solo se cobra el almacenamiento de esos datos en el lago"
       ],
       "options_en": [
-        "Reduces operational complexity and improves process efficiency",
-        "Requires complete migration of all existing systems before starting",
-        "Significantly increases infrastructure costs without clear benefits",
-        "Is only compatible with a single cloud service provider"
+        "Raw data sits in cheap storage; compute is billed when it is processed or queried",
+        "Storage costs more than in a warehouse because each file needs its own dedicated compute",
+        "Compute is never charged because the lake stores data already transformed",
+        "Querying raw data is free of charge, and only the storage of that data is billed"
       ],
       "correct_index": 0,
-      "explanation_es": "Implementar un manejo adecuado de datos estructurados, semiestructurados y no estructurados reduce la complejidad operativa y mejora la eficiencia del proceso al estandarizar cómo se ingieren y procesan distintos formatos. La opción \"aumenta significativamente los costos de infraestructura sin beneficios claros\" es incorrecta porque contradice el objetivo principal de este enfoque, que es optimizar recursos, no encarecerlos sin motivo.",
-      "explanation_en": "Properly handling structured, semi-structured, and unstructured data reduces operational complexity and improves process efficiency by standardizing how different formats are ingested and processed. The option \"significantly increases infrastructure costs without clear benefits\" is incorrect because it contradicts the main goal of this approach, which is to optimize resources, not to raise costs without reason.",
-      "source": "Microsoft Learn (https://learn.microsoft.com)"
+      "explanation_es": "Un data lake guarda los datos sin procesar en almacenamiento de bajo coste y los costes de cómputo aparecen cuando los datos se procesan o consultan. Es el data warehouse, no el lago, el que tiene costes mayores por cómputo dedicado y optimizaciones de rendimiento, así que decir que el almacenamiento del lago es más caro es falso. El lago no guarda datos ya transformados, porque la transformación ocurre al consultar, de modo que sí se cobra cómputo. Consultar no es gratis: procesar datos sin procesar en la consulta consume cómputo que se factura.",
+      "explanation_en": "A data lake keeps raw data in low-cost storage, and compute costs are incurred only when the data is processed or queried. It is the warehouse, not the lake, that has higher costs from dedicated compute and performance optimizations, so the claim of costlier lake storage is wrong. The lake does not store transformed data, since transformation happens at query time, so compute is charged. Querying is not free: processing raw data at query time consumes compute that is billed.",
+      "source": "Microsoft Learn — What is a data lake? (https://learn.microsoft.com/en-us/azure/architecture/data-guide/scenarios/data-lake#event-streaming-and-iot-scenarios)"
     },
     {
       "id": "q460104_008",
       "skill_id": "sk460104",
       "type": "multiple_choice",
-      "question_es": "¿Cómo se integra Almacenes de datos analíticos y transaccionales con otros componentes del ecosistema?",
-      "question_en": "How does Analytical and Transactional Data Stores integrate with other components of the ecosystem?",
+      "question_es": "En Microsoft Fabric, ¿qué enfoque encaja mejor con los casos de uso complejos que combinan cargas de trabajo mixtas?",
+      "question_en": "In Microsoft Fabric, which approach best fits complex use cases that combine mixed workloads?",
       "options_es": [
-        "No se integra con ningún otro servicio y funciona de forma completamente aislada",
-        "A través de APIs estándar, conectores nativos y servicios de mensajería administrados",
-        "Solo mediante transferencia manual de archivos en formato propietario",
-        "Exclusivamente a través de correo electrónico y comunicación verbal entre equipos"
+        "Concentrar todas las cargas en un único almacén analítico",
+        "Combinar varios almacenes analíticos complementarios según la carga",
+        "Trasladar toda la carga a un almacén transaccional y prescindir del analítico",
+        "Elegir siempre el almacén con mayor volumen de datos para todo"
       ],
       "options_en": [
-        "It does not integrate with any other service and operates in complete isolation",
-        "Through standard APIs, native connectors, and managed messaging services",
-        "Only through manual file transfer in proprietary format",
-        "Exclusively through email and verbal communication between teams"
+        "Concentrate all workloads in one single analytical data store",
+        "Combine several complementary analytical data stores by workload",
+        "Move the whole workload to a transactional store exclusively",
+        "Always pick the store holding the largest data volume for everything"
       ],
       "correct_index": 1,
-      "explanation_es": "Los almacenes de datos analíticos y transaccionales se integran con el resto del ecosistema a través de APIs estándar, conectores nativos y servicios de mensajería administrados, lo que permite mover datos entre sistemas sin procesos manuales. La opción \"no se integra con ningún otro servicio y funciona de forma completamente aislada\" es incorrecta porque estos almacenes están diseñados justamente para conectarse con canalizaciones de datos y otras aplicaciones.",
-      "explanation_en": "Analytical and transactional data stores integrate with the rest of the ecosystem through standard APIs, native connectors, and managed messaging services, allowing data to move between systems without manual processes. The option \"it does not integrate with any other service and operates in complete isolation\" is incorrect because these stores are specifically designed to connect with data pipelines and other applications.",
-      "source": "Microsoft Learn (https://learn.microsoft.com)"
+      "explanation_es": "Los casos complejos con cargas mixtas se atienden mejor combinando varios almacenes analíticos complementarios, que Fabric ofrece de forma integrada como plataforma unificada. Concentrar todas las cargas en un único almacén solo sirve para algunos casos de uso sencillos, no para los complejos con cargas mixtas. Trasladar todo a un almacén transaccional y prescindir del analítico deja sin cubrir las necesidades analíticas. Y elegir siempre el almacén con más volumen de datos no atiende a las capacidades y limitaciones que deben ajustarse a la carga.",
+      "explanation_en": "Complex use cases with mixed workloads are best served by combining several complementary analytical data stores, which Fabric offers readily as a unified platform. Concentrating all workloads in one store only suits some simpler use cases, not complex ones with mixed workloads. Moving everything to a transactional store and dropping the analytical one leaves the analytical needs uncovered. And always picking the store with the largest data volume ignores the capabilities and limitations that must be matched to the workload.",
+      "source": "Microsoft Learn — Choose an analytical data store in Microsoft Fabric (https://learn.microsoft.com/en-us/azure/architecture/data-guide/technology-choices/fabric-analytical-data-stores#conclusion)"
     },
     {
       "id": "q460104_009",
@@ -533,24 +533,24 @@
       "id": "q460104_010",
       "skill_id": "sk460104",
       "type": "multiple_choice",
-      "question_es": "Un equipo necesita implementar Almacenes de datos analíticos y transaccionales. ¿Cuál es la ventaja principal de este enfoque?",
-      "question_en": "A team needs to implement Analytical and Transactional Data Stores. What is the main advantage of this approach?",
+      "question_es": "¿Cómo mejoran las tecnologías en memoria de Azure SQL el rendimiento de las cargas de trabajo transaccionales, analíticas o mixtas?",
+      "question_en": "How do the in-memory technologies in Azure SQL improve the performance of transactional, analytical, or mixed workloads?",
       "options_es": [
-        "Reduce la complejidad operativa y mejora la eficiencia del proceso",
-        "Solo es compatible con un único proveedor de servicios en la nube",
-        "Requiere migración completa de todos los sistemas existentes antes de iniciar",
-        "Aumenta significativamente los costos de infraestructura sin beneficios claros"
+        "Moviendo los datos procesados a un almacenamiento en frío más barato",
+        "Reemplazando el motor relacional por un almacén externo de clave-valor",
+        "Manteniendo en memoria los datos y compilando las consultas de forma nativa",
+        "Guardando siempre todos los datos en disco con la máxima compresión posible en cada tabla"
       ],
       "options_en": [
-        "Reduces operational complexity and improves process efficiency",
-        "Is only compatible with a single cloud service provider",
-        "Requires complete migration of all existing systems before starting",
-        "Significantly increases infrastructure costs without clear benefits"
+        "Moving the processed data to cheaper cold storage",
+        "Replacing the relational engine with an external key-value store",
+        "Keeping the data in memory and natively compiling the queries",
+        "Always keeping all of the data on disk using maximum compression levels"
       ],
-      "correct_index": 0,
-      "explanation_es": "Implementar almacenes de datos analíticos y transaccionales de forma adecuada reduce la complejidad operativa y mejora la eficiencia del proceso al separar y optimizar cargas transaccionales y analíticas. La opción \"aumenta significativamente los costos de infraestructura sin beneficios claros\" es incorrecta porque es lo contrario del objetivo de este enfoque, que busca optimizar recursos, no incrementar el gasto sin justificación.",
-      "explanation_en": "Properly implementing analytical and transactional data stores reduces operational complexity and improves process efficiency by separating and optimizing transactional and analytical workloads. The option \"significantly increases infrastructure costs without clear benefits\" is incorrect because it is the opposite of the goal of this approach, which is to optimize resources, not increase spending without justification.",
-      "source": "Microsoft Learn (https://learn.microsoft.com)"
+      "correct_index": 2,
+      "explanation_es": "Las tecnologías en memoria mejoran el rendimiento manteniendo en memoria los datos que se van a procesar y compilando las consultas de forma nativa, además de usar procesamiento avanzado como el procesamiento por lotes. Mover los datos a almacenamiento en frío los aleja de la memoria, justo lo contrario. Sustituir el motor relacional por un almacén externo de clave-valor no forma parte de estas tecnologías, que operan dentro del propio motor. Y guardar todo en disco con compresión máxima no es un mecanismo en memoria.",
+      "explanation_en": "In-memory technologies improve performance by keeping the data to be processed in memory and by natively compiling the queries, along with advanced processing such as batch processing. Moving data to cold storage takes it away from memory, which is the opposite. Replacing the relational engine with an external key-value store is not part of these technologies, which work inside the engine itself. And keeping everything on disk with maximum compression is not an in-memory mechanism.",
+      "source": "Microsoft Learn — Optimize performance by using in-memory technologies in Azure SQL Database (https://learn.microsoft.com/en-us/azure/azure-sql/database/in-memory-oltp-overview#when-to-use-in-memory-technologies)"
     },
     {
       "id": "q460101_003",

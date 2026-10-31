@@ -280,93 +280,93 @@
       "id": "q460301_022",
       "skill_id": "sk460301",
       "type": "multiple_choice",
-      "question_es": "¿Cómo se integra Azure Cosmos DB y bases de datos NoSQL con otros componentes del ecosistema?",
-      "question_en": "How does Azure Cosmos DB and NoSQL Databases integrate with other components of the ecosystem?",
+      "question_es": "Un equipo configura un trabajo de Azure Stream Analytics para enviar sus resultados a Azure Cosmos DB. ¿Qué debe cumplirse respecto al contenedor de destino?",
+      "question_en": "A team configures an Azure Stream Analytics job to send its results to Azure Cosmos DB. What must be true of the destination container?",
       "options_es": [
-        "No se integra con ningún otro servicio y funciona de forma completamente aislada",
-        "Solo mediante transferencia manual de archivos en formato propietario",
-        "A través de APIs estándar, conectores nativos y servicios de mensajería administrados",
-        "Exclusivamente a través de correo electrónico y comunicación verbal entre equipos"
+        "Debe haberse creado de antemano en la base de datos de la cuenta",
+        "El trabajo lo crea automáticamente la primera vez que escribe resultados",
+        "Stream Analytics lo aprovisiona con valores predeterminados al guardar la salida",
+        "Debe pertenecer a una cuenta creada con la API de MongoDB"
       ],
       "options_en": [
-        "It does not integrate with any other service and operates in complete isolation",
-        "Only through manual file transfer in proprietary format",
-        "Through standard APIs, native connectors, and managed messaging services",
-        "Exclusively through email and verbal communication between teams"
+        "It must have been created beforehand in the account's database",
+        "The job creates it automatically the first time it writes any results",
+        "Stream Analytics provisions it with default settings when the output is saved",
+        "It must belong to an account created with the MongoDB API"
       ],
-      "correct_index": 2,
-      "explanation_es": "Azure Cosmos DB se integra con el resto del ecosistema mediante APIs estándar (SQL, MongoDB, Cassandra, Gremlin, Table), conectores nativos con servicios como Azure Functions o Data Factory, y servicios de mensajería administrados como Event Grid, lo que permite construir soluciones sin escribir integraciones a medida. La opción de que 'funciona de forma completamente aislada' es incorrecta porque contradice el propósito mismo de un servicio en la nube, que está diseñado precisamente para conectarse con otros componentes.",
-      "explanation_en": "Azure Cosmos DB integrates with the rest of the ecosystem through standard APIs (SQL, MongoDB, Cassandra, Gremlin, Table), native connectors to services like Azure Functions or Data Factory, and managed messaging services such as Event Grid, enabling solutions without hand-rolled custom integrations. The 'operates in complete isolation' option is wrong because it contradicts the whole point of a cloud service, which is designed precisely to connect with other components.",
-      "source": "Microsoft Learn (https://learn.microsoft.com)"
+      "correct_index": 0,
+      "explanation_es": "La correcta es que el contenedor debe haberse creado de antemano: la documentación indica que Stream Analytics no crea contenedores en la base de datos y exige crearlos previamente, lo que permite al equipo controlar los costes y ajustar rendimiento, coherencia y capacidad. Es falso que el trabajo lo cree al escribir por primera vez o que lo aprovisione al guardar la salida, porque nunca crea contenedores. Tampoco sirve una cuenta creada con la API de MongoDB: Stream Analytics se conecta únicamente mediante la API de SQL y, con otras APIs, los datos podrían no almacenarse correctamente.",
+      "explanation_en": "The correct answer is that the container must have been created beforehand: the documentation states that Stream Analytics doesn't create containers in the database and requires you to create them beforehand, which lets the team control billing costs and tune performance, consistency, and capacity. It is false that the job creates it on its first write or provisions it when the output is saved, because the job never creates containers. An account created with the MongoDB API does not work either: Stream Analytics connects only through the SQL API, and with other APIs the data might not be properly stored.",
+      "source": "Microsoft Learn — Azure Stream Analytics output to Azure Cosmos DB (https://learn.microsoft.com/en-us/azure/stream-analytics/stream-analytics-documentdb-output#basics-of-azure-cosmos-db-as-an-output-target)"
     },
     {
       "id": "q460301_023",
       "skill_id": "sk460301",
       "type": "multiple_choice",
-      "question_es": "Un arquitecto de soluciones evalúa Azure Cosmos DB y bases de datos NoSQL para un nuevo proyecto. ¿Qué factor debe considerar primero?",
-      "question_en": "A solutions architect evaluates Azure Cosmos DB and NoSQL Databases for a new project. What factor should be considered first?",
+      "question_es": "Un equipo usa la actividad de copia (Copy activity) de Azure Data Factory para copiar datos desde y hacia Azure Cosmos DB for NoSQL. ¿Qué métodos de autenticación admite el conector?",
+      "question_en": "A team uses Copy activity in Azure Data Factory to copy data from and to Azure Cosmos DB for NoSQL. Which authentication methods does the connector support?",
       "options_es": [
-        "La cantidad de tutoriales disponibles en plataformas de video populares",
-        "El color del logotipo del servicio y su alineación con la marca corporativa",
-        "Los requisitos de escalabilidad, rendimiento y costos a largo plazo del proyecto",
-        "La opinión personal del CEO sobre la tecnología sin análisis técnico previo"
+        "Solo la clave de la cuenta de Azure Cosmos DB, sin otras alternativas",
+        "Clave, entidad de servicio o identidades administradas de recursos de Azure",
+        "Exclusivamente usuario y contraseña de SQL Server almacenados en el servicio vinculado",
+        "Únicamente certificados de cliente emitidos por la entidad de certificación propia"
       ],
       "options_en": [
-        "The number of tutorials available on popular video platforms",
-        "The color of the service logo and its alignment with the corporate brand",
-        "The scalability, performance, and long-term cost requirements of the project",
-        "The CEO's personal opinion about the technology without prior technical analysis"
+        "Only the Azure Cosmos DB account key, with no other alternatives",
+        "Key, service principal, or managed identities for Azure resources",
+        "Exclusively a SQL Server username and password stored in the linked service",
+        "Only client certificates issued by the company's own certificate authority"
       ],
-      "correct_index": 2,
-      "explanation_es": "Al evaluar Cosmos DB para un proyecto, el factor a considerar primero son los requisitos de escalabilidad, rendimiento y coste a largo plazo, ya que determinan el modelo de consistencia, el modo de aprovisionamiento de rendimiento (unidades de solicitud) y la estrategia de partición adecuados. La opción sobre 'la cantidad de tutoriales disponibles' es incorrecta porque es un criterio secundario de aprendizaje, no un requisito técnico o de negocio que condicione la arquitectura de la solución.",
-      "explanation_en": "When evaluating Cosmos DB for a project, the factor to consider first is the scalability, performance, and long-term cost requirements, since they determine the appropriate consistency model, throughput provisioning mode (request units), and partitioning strategy. The option about 'the number of available tutorials' is wrong because it is a secondary learning consideration, not a technical or business requirement that should drive the solution's architecture.",
-      "source": "Microsoft Learn (https://learn.microsoft.com)"
+      "correct_index": 1,
+      "explanation_es": "La correcta es clave, entidad de servicio o identidades administradas de recursos de Azure: son los tres métodos de autenticación que la documentación indica para copiar datos desde y hacia Azure Cosmos DB for NoSQL con este conector. No se limita a la clave de la cuenta, porque también admite entidad de servicio e identidades administradas. Tampoco se usa un usuario y contraseña de SQL Server, que pertenece a otro tipo de almacén. Y los certificados de cliente de una entidad de certificación propia no figuran entre los métodos admitidos.",
+      "explanation_en": "The correct answer is key, service principal, or managed identities for Azure resources: these are the three authentication methods the documentation lists for copying data from and to Azure Cosmos DB for NoSQL with this connector. It is not limited to the account key, because service principal and managed identities are also supported. A SQL Server username and password is not used either, since that belongs to a different kind of store. And client certificates from a company's own certificate authority are not among the supported methods.",
+      "source": "Microsoft Learn — Copy and transform data in Azure Cosmos DB for NoSQL by using Azure Data Factory (https://learn.microsoft.com/en-us/azure/data-factory/connector-azure-cosmos-db#supported-capabilities)"
     },
     {
       "id": "q460302_024",
       "skill_id": "sk460302",
       "type": "multiple_choice",
-      "question_es": "¿Cuándo es más apropiado utilizar Azure Table Storage y Azure Blob Storage en un proyecto empresarial?",
-      "question_en": "When is it most appropriate to use Azure Table Storage and Azure Blob Storage in an enterprise project?",
+      "question_es": "Un equipo carga un blob indicando explícitamente su nivel de acceso, y este difiere del nivel predeterminado de la cuenta. ¿Cuál se aplica al blob?",
+      "question_en": "A team uploads a blob specifying its access tier explicitly, and it differs from the account's default tier. Which one applies to the blob?",
       "options_es": [
-        "Cuando se busca reemplazar completamente al equipo de desarrollo con automatización",
-        "Solo cuando el presupuesto del proyecto es ilimitado y no hay restricciones de tiempo",
-        "Únicamente durante la fase de pruebas y no en producción",
-        "Cuando se necesita el almacenamiento, procesamiento y análisis de datos con alta disponibilidad y cumplimiento normativo"
+        "Siempre gana el nivel predeterminado de la cuenta, y no el de la carga",
+        "La carga falla hasta que ambos ajustes de nivel coinciden",
+        "El nivel indicado al cargar, que anula el predeterminado de la cuenta",
+        "Siempre se aplica el más frío de los dos niveles al blob"
       ],
       "options_en": [
-        "When looking to completely replace the development team with automation",
-        "Only when the project budget is unlimited and there are no time constraints",
-        "Only during the testing phase and not in production",
-        "When the storage, processing, and analysis of data is needed with high availability and regulatory compliance"
+        "The account default tier always wins over the tier given at upload",
+        "The upload fails until both tier settings are made equal",
+        "The tier specified at upload, which overrides the account default",
+        "The cooler of the two tiers is always applied to the blob"
       ],
-      "correct_index": 3,
-      "explanation_es": "Azure Table Storage y Azure Blob Storage son apropiados cuando un proyecto empresarial necesita almacenar, procesar y analizar datos con alta disponibilidad y cumplimiento normativo, ya que ambos ofrecen redundancia geográfica, cifrado en reposo y acuerdos de nivel de servicio empresariales. La opción de usarlos 'únicamente durante la fase de pruebas' es incorrecta porque estos son servicios de almacenamiento de producción diseñados para cargas reales, no herramientas exclusivas de entornos de prueba.",
-      "explanation_en": "Azure Table Storage and Azure Blob Storage are appropriate when an enterprise project needs to store, process, and analyze data with high availability and regulatory compliance, since both offer geo-redundancy, encryption at rest, and enterprise service-level agreements. The option of using them 'only during the testing phase' is wrong because these are production-grade storage services designed for real workloads, not tools exclusive to test environments.",
-      "source": "Microsoft Learn (https://learn.microsoft.com)"
+      "correct_index": 2,
+      "explanation_es": "Al cargar un blob se puede indicar de forma explícita el nivel en el que se crea, y ese ajuste anula el nivel de acceso predeterminado de la cuenta. El predeterminado solo se aplica cuando no se indica ningún nivel, así que no prevalece sobre el indicado. La carga no falla por diferir de la cuenta, porque ambos ajustes no tienen que coincidir. Tampoco se elige el más frío de los dos: manda siempre el nivel explícito, sea más frío o más caliente.",
+      "explanation_en": "When a blob is uploaded, the tier in which it is created can be specified explicitly, and that setting overrides the account's default access tier. The default applies only when no tier is given, so it does not win over the specified one. The upload does not fail because the two differ, since both settings do not need to match. The cooler of the two is not chosen either: the explicit tier always rules, whether it is cooler or warmer.",
+      "source": "Microsoft Learn — Set a blob's access tier (https://learn.microsoft.com/en-us/azure/storage/blobs/access-tiers-online-manage#set-a-blob-s-tier-on-upload)"
     },
     {
       "id": "q460302_025",
       "skill_id": "sk460302",
       "type": "multiple_choice",
-      "question_es": "¿Cómo se integra Azure Table Storage y Azure Blob Storage con otros componentes del ecosistema?",
-      "question_en": "How does Azure Table Storage and Azure Blob Storage integrate with other components of the ecosystem?",
+      "question_es": "¿Qué capa de acceso no se puede establecer como capa de acceso predeterminada de una cuenta de almacenamiento?",
+      "question_en": "Which access tier cannot be set as the default access tier of a storage account?",
       "options_es": [
-        "A través de APIs estándar, conectores nativos y servicios de mensajería administrados",
-        "No se integra con ningún otro servicio y funciona de forma completamente aislada",
-        "Exclusivamente a través de correo electrónico y comunicación verbal entre equipos",
-        "Solo mediante transferencia manual de archivos en formato propietario"
+        "La capa hot, para datos de acceso muy frecuente",
+        "La capa cool, para datos de acceso poco frecuente",
+        "La capa cold, para datos de acceso muy poco frecuente",
+        "La capa archive, para datos de acceso muy esporádico"
       ],
       "options_en": [
-        "Through standard APIs, native connectors, and managed messaging services",
-        "It does not integrate with any other service and operates in complete isolation",
-        "Exclusively through email and verbal communication between teams",
-        "Only through manual file transfer in proprietary format"
+        "The hot tier, for data with very frequent access",
+        "The cool tier, for data with infrequent access",
+        "The cold tier, for data with very infrequent access",
+        "The archive tier, for data with sporadic access"
       ],
-      "correct_index": 0,
-      "explanation_es": "Azure Table Storage y Blob Storage se integran con el resto del ecosistema a través de APIs REST estándar, SDKs y conectores nativos con servicios como Azure Functions, Logic Apps o Data Factory, y con servicios de mensajería administrados como Event Grid para reaccionar a cambios. La opción de que 'no se integra con ningún otro servicio' es incorrecta porque ambos exponen APIs públicas justamente para permitir esa integración con el resto de la plataforma.",
-      "explanation_en": "Azure Table Storage and Blob Storage integrate with the rest of the ecosystem through standard REST APIs, SDKs, and native connectors to services like Azure Functions, Logic Apps, or Data Factory, plus managed messaging services such as Event Grid to react to changes. The 'does not integrate with any other service' option is wrong because both expose public APIs precisely to enable that integration with the rest of the platform.",
-      "source": "Microsoft Learn (https://learn.microsoft.com)"
+      "correct_index": 3,
+      "explanation_es": "La documentación indica que la capa archive no se admite como capa de acceso predeterminada de una cuenta: el ajuste solo puede tomar el valor hot, cool o cold. Hot, cool y cold sí son valores válidos para ese ajuste, así que ninguna de ellas es la capa que no se puede elegir.",
+      "explanation_en": "The documentation states that the archive tier is not supported as the default access tier of an account: the setting can only take the value hot, cool or cold. Hot, cool and cold are all valid values for that setting, so none of them is the tier that cannot be selected.",
+      "source": "Microsoft Learn — Access tiers for blob data (https://learn.microsoft.com/en-us/azure/storage/blobs/access-tiers-overview#default-account-access-tier-setting)"
     },
     {
       "id": "q460302_026",
@@ -395,116 +395,116 @@
       "id": "q460303_027",
       "skill_id": "sk460303",
       "type": "multiple_choice",
-      "question_es": "Un equipo necesita implementar Modelos de datos NoSQL: documento, clave-valor, grafo. ¿Cuál es la ventaja principal de este enfoque?",
-      "question_en": "A team needs to implement NoSQL Data Models: Document, Key-Value, Graph. What is the main advantage of this approach?",
+      "question_es": "Según la guía de Azure sobre modelos de almacenes de datos, ¿para qué tipo de trabajo no resulta ideal un almacén de datos de grafos?",
+      "question_en": "According to the Azure guidance on data store models, which kind of work is a graph data store not ideal for?",
       "options_es": [
-        "Reduce la complejidad operativa y mejora la eficiencia del proceso",
-        "Solo es compatible con un único proveedor de servicios en la nube",
-        "Requiere migración completa de todos los sistemas existentes antes de iniciar",
-        "Aumenta significativamente los costos de infraestructura sin beneficios claros"
+        "Ejecutar escaneos analíticos masivos de grandes volúmenes",
+        "Modelar una red social",
+        "Detectar anillos de fraude entre cuentas de clientes vinculadas",
+        "Mapear dependencias de la cadena de suministro"
       ],
       "options_en": [
-        "Reduces operational complexity and improves process efficiency",
-        "Is only compatible with a single cloud service provider",
-        "Requires complete migration of all existing systems before starting",
-        "Significantly increases infrastructure costs without clear benefits"
+        "Running bulk analytical scans over large datasets",
+        "Modeling a social network",
+        "Detecting fraud rings across linked customer accounts",
+        "Mapping supply chain dependencies"
       ],
       "correct_index": 0,
-      "explanation_es": "La principal ventaja de usar modelos de datos NoSQL como documento, clave-valor o grafo es que reducen la complejidad operativa y mejoran la eficiencia del proceso al adaptar la estructura de almacenamiento al patrón de acceso real de la aplicación, evitando joins costosos y esquemas rígidos. La opción de que 'aumenta significativamente los costos sin beneficios claros' es incorrecta porque contradice la razón de ser de estos modelos, que se adoptan justamente para optimizar rendimiento y coste en cargas específicas.",
-      "explanation_en": "The main advantage of using NoSQL data models such as document, key-value, or graph is that they reduce operational complexity and improve process efficiency by matching the storage structure to the application's actual access pattern, avoiding costly joins and rigid schemas. The option that it 'significantly increases costs without clear benefits' is wrong because it contradicts the very reason these models are adopted, which is precisely to optimize performance and cost for specific workloads.",
-      "source": "Microsoft Learn (https://learn.microsoft.com)"
+      "explanation_es": "La guía señala entre las consideraciones de los almacenes de grafos que no son ideales para escaneos analíticos masivos: su fortaleza son las consultas centradas en relaciones y los recorridos de profundidad variable. Modelar una red social, detectar anillos de fraude y mapear dependencias de la cadena de suministro son precisamente cargas de trabajo que la fuente enumera como casos de uso propios de los grafos, así que no son el tipo de trabajo para el que el grafo sea poco adecuado.",
+      "explanation_en": "The guidance lists, among the considerations for graph stores, that they are not ideal for bulk analytical scans: their strength is relationship-first queries and variable-depth traversals. Modeling a social network, detecting fraud rings and mapping supply chain dependencies are exactly the workloads the source lists as graph use cases, so none of them is the kind of work a graph store is poorly suited for.",
+      "source": "Microsoft Learn — Understand data models (https://learn.microsoft.com/en-us/azure/architecture/data-guide/technology-choices/understand-data-store-models#graph-data-stores-a-id-graph-data-stores-a)"
     },
     {
       "id": "q460303_028",
       "skill_id": "sk460303",
       "type": "multiple_choice",
-      "question_es": "En el contexto de Modelos de datos NoSQL: documento, clave-valor, grafo, ¿cuál de las siguientes afirmaciones es correcta?",
-      "question_en": "In the context of NoSQL Data Models: Document, Key-Value, Graph, which of the following statements is correct?",
+      "question_es": "Un equipo migra una base de datos relacional normalizada a Azure Cosmos DB for NoSQL. ¿Qué rediseño sugiere la documentación para optimizar el modelo para casos de uso NoSQL?",
+      "question_en": "A team migrates a normalized relational database to Azure Cosmos DB for NoSQL. Which redesign does the documentation suggest to optimize the model for NoSQL use cases?",
       "options_es": [
-        "No ofrece integración con otros servicios ni APIs externas",
-        "Modelos de datos NoSQL: documento, clave-valor, grafo permite optimizar recursos y mejorar la eficiencia mediante la automatización",
-        "Su uso está limitado a organizaciones con menos de 50 empleados",
-        "Esta tecnología ha sido descontinuada y reemplazada por soluciones de código abierto"
+        "Normalizar más y unir documentos separados en tiempo de consulta",
+        "Desnormalizar incrustando los subelementos relacionados en un solo documento JSON",
+        "Mantener un contenedor por tabla con esquema relacional y claves externas",
+        "Imponer un esquema fijo y rechazar los documentos cuyos campos difieran del esquema definido"
       ],
       "options_en": [
-        "It does not offer integration with other services or external APIs",
-        "NoSQL Data Models: Document, Key-Value, Graph allows optimizing resources and improving efficiency through automation",
-        "Its use is limited to organizations with fewer than 50 employees",
-        "This technology has been discontinued and replaced by open-source solutions"
+        "Normalize further and join separate documents at query time",
+        "Denormalize by embedding related sub-items within one JSON document",
+        "Keep one container per table with an identical relational schema and foreign keys",
+        "Impose a fixed schema and reject any document whose fields differ from the defined schema"
       ],
       "correct_index": 1,
-      "explanation_es": "Los modelos de datos NoSQL de documento, clave-valor y grafo permiten optimizar recursos y mejorar la eficiencia mediante la automatización, ya que cada uno se ajusta al patrón de acceso de la aplicación sin forzar un esquema relacional único. La opción de que 'no ofrece integración con otros servicios ni APIs externas' es incorrecta porque estos modelos, implementados en servicios como Cosmos DB, exponen APIs estándar diseñadas justamente para integrarse con otros sistemas.",
-      "explanation_en": "The document, key-value, and graph NoSQL data models allow optimizing resources and improving efficiency through automation, since each one adapts to the application's access pattern instead of forcing a single relational schema. The option that they 'offer no integration with other services or external APIs' is wrong because these models, as implemented in services like Cosmos DB, expose standard APIs specifically designed to integrate with other systems.",
-      "source": "Microsoft Learn (https://learn.microsoft.com)"
+      "explanation_es": "La documentación indica que, al migrar desde una base relacional, conviene rediseñar el modelo desnormalizando los datos e incrustando todos los subelementos relacionados dentro de un único documento JSON. Normalizar más y unir documentos en la consulta va en dirección contraria a la desnormalización. Mantener un contenedor por tabla con esquema relacional y claves externas ignora el modelo de documentos. Imponer un esquema fijo que rechace documentos distintos contradice la flexibilidad de esquema propia de los almacenes de documentos, que es justo lo que se aprovecha al rediseñar.",
+      "explanation_en": "The documentation says that when migrating from a relational database the model may be redesigned by de-normalizing the data and embedding all the related sub-items within one JSON document. Normalizing further and joining documents at query time goes in the opposite direction of de-normalization. Keeping one container per table with a relational schema and foreign keys ignores the document model. Imposing a fixed schema that rejects differing documents contradicts the schema flexibility of document stores, which is exactly what the redesign takes advantage of.",
+      "source": "Microsoft Learn — Copy and transform data in Azure Cosmos DB for NoSQL by using Azure Data Factory (https://learn.microsoft.com/en-us/azure/data-factory/connector-azure-cosmos-db#migrate-from-relational-database-to-azure-cosmos-db)"
     },
     {
       "id": "q460303_029",
       "skill_id": "sk460303",
       "type": "multiple_choice",
-      "question_es": "¿Cuándo es más apropiado utilizar Modelos de datos NoSQL: documento, clave-valor, grafo en un proyecto empresarial?",
-      "question_en": "When is it most appropriate to use NoSQL Data Models: Document, Key-Value, Graph in an enterprise project?",
+      "question_es": "Una empresa ejecuta cargas de trabajo en el almacenamiento de tablas de Azure y quiere migrarlas a un servicio clave-valor que conserve la compatibilidad con su misma API. ¿Qué servicio indica la documentación?",
+      "question_en": "A company runs existing workloads on Azure Table Storage and wants to move them to a key-value service that keeps Table Storage API compatibility. Which Azure service does the documentation point to?",
       "options_es": [
-        "Únicamente durante la fase de pruebas y no en producción",
-        "Solo cuando el presupuesto del proyecto es ilimitado y no hay restricciones de tiempo",
-        "Cuando se necesita el almacenamiento, procesamiento y análisis de datos con alta disponibilidad y cumplimiento normativo",
-        "Cuando se busca reemplazar completamente al equipo de desarrollo con automatización"
+        "Azure Managed Redis",
+        "Azure DocumentDB",
+        "Azure Cosmos DB for Table",
+        "Azure Cosmos DB en Microsoft Fabric"
       ],
       "options_en": [
-        "Only during the testing phase and not in production",
-        "Only when the project budget is unlimited and there are no time constraints",
-        "When the storage, processing, and analysis of data is needed with high availability and regulatory compliance",
-        "When looking to completely replace the development team with automation"
+        "Azure Managed Redis",
+        "Azure DocumentDB",
+        "Azure Cosmos DB for Table",
+        "Azure Cosmos DB in Microsoft Fabric"
       ],
       "correct_index": 2,
-      "explanation_es": "Los modelos de datos NoSQL son más apropiados cuando un proyecto empresarial necesita almacenamiento, procesamiento y análisis de datos con alta disponibilidad y cumplimiento normativo, escenarios donde la flexibilidad de esquema y la escalabilidad horizontal aportan valor real. La opción de 'presupuesto ilimitado y sin restricciones de tiempo' es incorrecta porque plantea una condición irreal que ninguna decisión de arquitectura empresarial legítima usa como criterio.",
-      "explanation_en": "NoSQL data models are most appropriate when an enterprise project needs data storage, processing, and analysis with high availability and regulatory compliance, scenarios where schema flexibility and horizontal scalability provide real value. The 'unlimited budget and no time constraints' option is wrong because it poses an unrealistic condition that no legitimate enterprise architecture decision uses as a criterion.",
-      "source": "Microsoft Learn (https://learn.microsoft.com)"
+      "explanation_es": "Azure Cosmos DB for Table figura como la opción para migrar cargas de trabajo existentes de Azure Table Storage, gracias a su compatibilidad con la API de Table Storage. Azure Managed Redis es un almacén en memoria pensado para caché y estado de sesión con el protocolo de Redis, Azure DocumentDB sirve a aplicaciones con controladores y protocolo de MongoDB, y Azure Cosmos DB en Fabric se orienta al análisis en tiempo real sobre datos NoSQL; ninguno ofrece esa compatibilidad.",
+      "explanation_en": "Azure Cosmos DB for Table is listed as the choice for migrating existing Azure Table Storage workloads, thanks to its Table Storage API compatibility. Azure Managed Redis is an in-memory store meant for caching and session state using the Redis protocol, Azure DocumentDB serves apps that use MongoDB drivers and wire protocol, and Azure Cosmos DB in Fabric targets real-time analytics over NoSQL data; none of them offers that compatibility.",
+      "source": "Microsoft Learn — Understand data models (https://learn.microsoft.com/en-us/azure/architecture/data-guide/technology-choices/understand-data-store-models#key-value-data-stores-a-id-key-value-data-stores-a)"
     },
     {
       "id": "q460304_030",
       "skill_id": "sk460304",
       "type": "multiple_choice",
-      "question_es": "En el contexto de APIs de Azure Cosmos DB, ¿cuál de las siguientes afirmaciones es correcta?",
-      "question_en": "In the context of Azure Cosmos DB APIs, which of the following statements is correct?",
+      "question_es": "Un equipo quiere que un trabajo de Azure Stream Analytics escriba sus resultados en Azure Cosmos DB. ¿Qué API de Cosmos DB debe usar la cuenta de destino?",
+      "question_en": "A team wants an Azure Stream Analytics job to write its results to Azure Cosmos DB. Which Cosmos DB API must the target account use?",
       "options_es": [
-        "No ofrece integración con otros servicios ni APIs externas",
-        "Su uso está limitado a organizaciones con menos de 50 empleados",
-        "Esta tecnología ha sido descontinuada y reemplazada por soluciones de código abierto",
-        "APIs de Azure Cosmos DB permite optimizar recursos y mejorar la eficiencia mediante la automatización"
+        "La API para MongoDB, que Stream Analytics admite de forma nativa como destino",
+        "La API para Apache Cassandra, con sus tablas de columnas anchas",
+        "La API para Table, porque las salidas son entidades clave-valor",
+        "La API SQL, la única a través de la que se conecta Stream Analytics"
       ],
       "options_en": [
-        "It does not offer integration with other services or external APIs",
-        "Its use is limited to organizations with fewer than 50 employees",
-        "This technology has been discontinued and replaced by open-source solutions",
-        "Azure Cosmos DB APIs allows optimizing resources and improving efficiency through automation"
+        "The API for MongoDB, which Stream Analytics supports natively as a target",
+        "The API for Apache Cassandra, with its wide-column tables",
+        "The API for Table, because outputs are key-value entities",
+        "The SQL API, the only one Stream Analytics connects through"
       ],
       "correct_index": 3,
-      "explanation_es": "Las APIs de Azure Cosmos DB (SQL, MongoDB, Cassandra, Gremlin, Table) permiten optimizar recursos y mejorar la eficiencia mediante la automatización porque cada API deja reutilizar drivers y herramientas existentes de su ecosistema mientras se aprovecha la infraestructura distribuida de Cosmos DB. La opción de que 'esta tecnología ha sido descontinuada y reemplazada por soluciones de código abierto' es incorrecta porque Cosmos DB es un servicio activo y en desarrollo continuo dentro de Azure, no un producto retirado.",
-      "explanation_en": "Azure Cosmos DB's APIs (SQL, MongoDB, Cassandra, Gremlin, Table) allow optimizing resources and improving efficiency through automation because each API lets teams reuse existing drivers and tools from its ecosystem while leveraging Cosmos DB's distributed infrastructure. The option that 'this technology has been discontinued and replaced by open-source solutions' is wrong because Cosmos DB is an active, continuously developed Azure service, not a retired product.",
-      "source": "Microsoft Learn (https://learn.microsoft.com)"
+      "explanation_es": "Stream Analytics se conecta a Azure Cosmos DB únicamente a través de la API SQL; las demás API no están admitidas y, si se apunta a cuentas creadas con ellas, los datos podrían no almacenarse correctamente. Por eso la API para MongoDB, la de Apache Cassandra y la de Table no sirven como destino de esta salida, por muy natural que parezca su modelo de datos.",
+      "explanation_en": "Stream Analytics connects to Azure Cosmos DB only through the SQL API; other APIs are not supported, and pointing the job at accounts created with them may leave the data improperly stored. That is why the API for MongoDB, the one for Apache Cassandra and the one for Table do not work as the target of this output, however natural their data model may seem.",
+      "source": "Microsoft Learn — Azure Stream Analytics output to Azure Cosmos DB (https://learn.microsoft.com/en-us/azure/stream-analytics/stream-analytics-documentdb-output#basics-of-azure-cosmos-db-as-an-output-target)"
     },
     {
       "id": "q460304_031",
       "skill_id": "sk460304",
       "type": "multiple_choice",
-      "question_es": "¿Cómo se integra APIs de Azure Cosmos DB con otros componentes del ecosistema?",
-      "question_en": "How does Azure Cosmos DB APIs integrate with other components of the ecosystem?",
+      "question_es": "Un equipo consulta con un grupo de SQL sin servidor de Azure Synapse datos de contenedores de Azure Cosmos DB y quiere guardar el resultado de la consulta con CETAS. ¿Dónde puede almacenarlo?",
+      "question_en": "A team uses a serverless SQL pool in Azure Synapse to query data from Azure Cosmos DB containers and wants to save the query result with CETAS. Where can it store it?",
       "options_es": [
-        "Exclusivamente a través de correo electrónico y comunicación verbal entre equipos",
-        "A través de APIs estándar, conectores nativos y servicios de mensajería administrados",
-        "No se integra con ningún otro servicio y funciona de forma completamente aislada",
-        "Solo mediante transferencia manual de archivos en formato propietario"
+        "En Azure Blob Storage o en Azure Data Lake Storage, junto a datos de Cosmos DB",
+        "En contenedores de Azure Cosmos DB, con la misma función OPENROWSET que lee los datos",
+        "En Azure Cosmos DB o en Azure Blob Storage, los dos destinos que admite CETAS",
+        "En ninguno: CETAS no admite escribir resultados con un grupo de SQL sin servidor"
       ],
       "options_en": [
-        "Exclusively through email and verbal communication between teams",
-        "Through standard APIs, native connectors, and managed messaging services",
-        "It does not integrate with any other service and operates in complete isolation",
-        "Only through manual file transfer in proprietary format"
+        "In Azure Blob Storage or in Azure Data Lake Storage, alongside Cosmos DB data",
+        "In Azure Cosmos DB containers, through the same OPENROWSET function that reads the data",
+        "In Azure Cosmos DB or in Azure Blob Storage, the two destinations CETAS supports",
+        "In none of them: CETAS cannot write results from a serverless SQL pool"
       ],
-      "correct_index": 1,
-      "explanation_es": "Las APIs de Azure Cosmos DB se integran con el resto del ecosistema a través de APIs estándar, conectores nativos y servicios de mensajería administrados, permitiendo por ejemplo disparar Azure Functions ante cambios en los datos mediante el feed de cambios. La opción de que 'no se integra con ningún otro servicio y funciona de forma completamente aislada' es incorrecta porque el propio diseño multi-API de Cosmos DB busca precisamente facilitar la interoperabilidad con otros servicios.",
-      "explanation_en": "Azure Cosmos DB's APIs integrate with the rest of the ecosystem through standard APIs, native connectors, and managed messaging services, for example triggering Azure Functions on data changes via the change feed. The option that 'it does not integrate with any other service and operates in complete isolation' is wrong because Cosmos DB's multi-API design specifically aims to enable interoperability with other services.",
-      "source": "Microsoft Learn (https://learn.microsoft.com)"
+      "correct_index": 0,
+      "explanation_es": "Con CETAS, un grupo de SQL sin servidor guarda los resultados de una consulta sobre Azure Cosmos DB en Azure Blob Storage o en Azure Data Lake Storage. Escribir esos resultados de vuelta en contenedores de Cosmos DB no está admitido, así que ni la opción que usa OPENROWSET como destino ni la que incluye Cosmos DB entre los destinos de CETAS son ciertas. Tampoco es verdad que CETAS no admita ningún destino con este tipo de grupo.",
+      "explanation_en": "With CETAS, a serverless SQL pool stores the results of a query over Azure Cosmos DB in Azure Blob Storage or Azure Data Lake Storage. Writing those results back to Cosmos DB containers is not supported, so neither the option that uses OPENROWSET as a destination nor the one that lists Cosmos DB among the CETAS destinations is true. It is also false that CETAS supports no destination at all with this kind of pool.",
+      "source": "Microsoft Learn — Query Azure Cosmos DB data using a serverless SQL pool (https://learn.microsoft.com/en-us/azure/synapse-analytics/sql/query-cosmos-db-analytical-store)"
     },
     {
       "id": "q460304_032",

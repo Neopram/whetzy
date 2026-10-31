@@ -303,24 +303,24 @@
       "id": "q460401_034",
       "skill_id": "sk460401",
       "type": "multiple_choice",
-      "question_es": "¿Cuándo es más apropiado utilizar Analítica de datos y Azure Synapse Analytics en un proyecto empresarial?",
-      "question_en": "When is it most appropriate to use Data Analytics and Azure Synapse Analytics in an enterprise project?",
+      "question_es": "Un equipo dimensiona la capacidad de cómputo de un grupo de SQL dedicado de Azure Synapse. ¿En qué unidad se expresa esa escala?",
+      "question_en": "A team sizes the compute capacity of an Azure Synapse dedicated SQL pool. In which unit is that scale expressed?",
       "options_es": [
-        "Cuando se necesita el almacenamiento, procesamiento y análisis de datos con alta disponibilidad y cumplimiento normativo",
-        "Solo cuando el presupuesto del proyecto es ilimitado y no hay restricciones de tiempo",
-        "Cuando se busca reemplazar completamente al equipo de desarrollo con automatización",
-        "Únicamente durante la fase de pruebas y no en producción"
+        "El número de ejecutores de Apache Spark del área de trabajo",
+        "Una data warehouse unit, abstracción de la potencia de cómputo",
+        "Los gigabytes de datos que procesa cada consulta",
+        "El número de nodos de control añadidos al grupo, cada uno con más capacidad"
       ],
       "options_en": [
-        "When the storage, processing, and analysis of data is needed with high availability and regulatory compliance",
-        "Only when the project budget is unlimited and there are no time constraints",
-        "When looking to completely replace the development team with automation",
-        "Only during the testing phase and not in production"
+        "The number of Apache Spark executors in the workspace",
+        "A data warehouse unit, an abstraction of compute power",
+        "The gigabytes of data that each query processes",
+        "The number of Control nodes added to the pool, each one adding capacity"
       ],
-      "correct_index": 0,
-      "explanation_es": "Azure Synapse Analytics conviene cuando un proyecto necesita almacenar, procesar y analizar datos a gran escala con alta disponibilidad y cumplimiento normativo, ya que el servicio ofrece SLAs, cifrado y certificaciones de cumplimiento integradas. Las demás opciones son escenarios extremos e irreales (presupuesto ilimitado, sustituir al equipo de desarrollo, o uso exclusivo en pruebas) que no reflejan un criterio técnico de adopción.",
-      "explanation_en": "Azure Synapse Analytics fits when a project needs to store, process and analyze data at scale with high availability and regulatory compliance, since the service provides built-in SLAs, encryption and compliance certifications. The other options are unrealistic extremes (unlimited budget, replacing the development team, or test-only use) that do not reflect an actual technical adoption criterion.",
-      "source": "Microsoft Learn (https://learn.microsoft.com)"
+      "correct_index": 1,
+      "explanation_es": "En un grupo de SQL dedicado la unidad de escala es la data warehouse unit, una abstracción de la potencia de cómputo. Los ejecutores de Spark pertenecen al motor Spark, no son la unidad de escala del grupo de SQL dedicado. Los gigabytes procesados por consulta tampoco lo son (en el grupo sin servidor la escala es automática). La escala no se mide en nodos de control: el nodo de control es el punto de entrada único de Synapse SQL y la unidad de escala del grupo dedicado es la DWU.",
+      "explanation_en": "In a dedicated SQL pool the unit of scale is the data warehouse unit, an abstraction of compute power. Spark executors belong to the Spark engine and are not the unit of scale of the dedicated SQL pool. Gigabytes processed per query are not either (in the serverless pool scaling is automatic). Scale is not measured in Control nodes: the Control node is the single point of entry for Synapse SQL, and the unit of scale of the dedicated pool is the DWU.",
+      "source": "Microsoft Learn — What is Azure Synapse SQL architecture? (https://learn.microsoft.com/en-us/azure/synapse-analytics/sql/overview-architecture#synapse-sql-architecture-components)"
     },
     {
       "id": "q460401_035",
@@ -349,24 +349,24 @@
       "id": "q460402_036",
       "skill_id": "sk460402",
       "type": "multiple_choice",
-      "question_es": "¿Cómo se integra Azure Data Factory y procesos ETL con otros componentes del ecosistema?",
-      "question_en": "How does Azure Data Factory and ETL Processes integrate with other components of the ecosystem?",
+      "question_es": "En un proceso ETL, ¿qué puede hacer ya la fase de transformación mientras los datos aún se están extrayendo, para ahorrar tiempo?",
+      "question_en": "In an ETL process, what can the transformation phase already do while data is still being extracted, in order to save time?",
       "options_es": [
-        "A través de APIs estándar, conectores nativos y servicios de mensajería administrados",
-        "No se integra con ningún otro servicio y funciona de forma completamente aislada",
-        "Exclusivamente a través de correo electrónico y comunicación verbal entre equipos",
-        "Solo mediante transferencia manual de archivos en formato propietario"
+        "Cargar los datos sin procesar en el destino sin ninguna transformación",
+        "Nada, porque debe esperar a que termine toda la extracción",
+        "Trabajar con los datos ya recibidos y prepararlos para la carga",
+        "Ejecutarse solo después de que la fase de carga haya terminado"
       ],
       "options_en": [
-        "Through standard APIs, native connectors, and managed messaging services",
-        "It does not integrate with any other service and operates in complete isolation",
-        "Exclusively through email and verbal communication between teams",
-        "Only through manual file transfer in proprietary format"
+        "Load the raw data into the destination without any transformation",
+        "Nothing, because it must wait until the entire extraction finishes",
+        "Work on the data already received and prepare it for loading",
+        "Run only after the loading phase has finished"
       ],
-      "correct_index": 0,
-      "explanation_es": "Azure Data Factory se integra con el ecosistema mediante APIs estándar, más de 90 conectores nativos y servicios de mensajería administrados (como Event Grid), lo que le permite orquestar pipelines entre múltiples orígenes y destinos. Decir que 'no se integra con ningún otro servicio' contradice el propósito mismo de una herramienta ETL, que existe justamente para mover e integrar datos entre sistemas.",
-      "explanation_en": "Azure Data Factory integrates with the ecosystem through standard APIs, over 90 native connectors and managed messaging services (such as Event Grid), which lets it orchestrate pipelines across multiple sources and sinks. Saying it 'does not integrate with any other service' contradicts the whole purpose of an ETL tool, which exists precisely to move and integrate data between systems.",
-      "source": "Microsoft Learn (https://learn.microsoft.com)"
+      "correct_index": 2,
+      "explanation_es": "Las tres fases de ETL suelen ejecutarse en paralelo: mientras se extraen datos, la transformación trabaja con los ya recibidos y los prepara para la carga, sin esperar a que acabe toda la extracción. Cargar datos sin transformar describiría un enfoque distinto (ELT), no el papel de la fase de transformación. Esperar a que termine toda la extracción es justo lo que el paralelismo evita. Ejecutar la transformación solo después de la carga invierte el orden del proceso: los datos se transforman antes de cargarse, no después.",
+      "explanation_en": "The three ETL phases often run in parallel: while data is being extracted, the transformation works on the data already received and prepares it for loading, without waiting for the whole extraction to finish. Loading untransformed data would describe a different approach (ELT), not the role of the transformation phase. Waiting for the entire extraction is exactly what the parallelism avoids. Running the transformation only after loading reverses the order of the process: data is transformed before it is loaded, not after.",
+      "source": "Microsoft Learn — data-guide/relational-data/etl (https://learn.microsoft.com/en-us/azure/architecture/data-guide/relational-data/etl#extract-transform-load-etl-process)"
     },
     {
       "id": "q460402_037",
@@ -441,47 +441,47 @@
       "id": "q460403_040",
       "skill_id": "sk460403",
       "type": "multiple_choice",
-      "question_es": "En el contexto de Power BI y visualización de datos, ¿cuál de las siguientes afirmaciones es correcta?",
-      "question_en": "In the context of Power BI and Data Visualization, which of the following statements is correct?",
+      "question_es": "Un equipo quiere que los despliegues de sus trabajos de Azure Stream Analytics que escriben en Power BI sean totalmente automáticos, sin que nadie inicie sesión de forma interactiva en el portal de Azure. ¿Qué autenticación debe usar en la salida de Power BI?",
+      "question_en": "A team wants the deployments of its Azure Stream Analytics jobs that write to Power BI to be fully automated, with no one signing in interactively through the Azure portal. Which authentication should it use for the Power BI output?",
       "options_es": [
-        "No ofrece integración con otros servicios ni APIs externas",
-        "Esta tecnología ha sido descontinuada y reemplazada por soluciones de código abierto",
-        "Su uso está limitado a organizaciones con menos de 50 empleados",
-        "Power BI y visualización de datos permite optimizar recursos y mejorar la eficiencia mediante la automatización"
+        "Un token de usuario autorizado de forma interactiva en el portal",
+        "Una identidad administrada asignada por el usuario al trabajo",
+        "Una credencial de Power BI reautorizada periódicamente por una persona",
+        "Una identidad administrada asignada por el sistema para el trabajo"
       ],
       "options_en": [
-        "It does not offer integration with other services or external APIs",
-        "This technology has been discontinued and replaced by open-source solutions",
-        "Its use is limited to organizations with fewer than 50 employees",
-        "Power BI and Data Visualization allows optimizing resources and improving efficiency through automation"
+        "A user token authorized interactively from the Azure portal",
+        "A user-assigned managed identity attached to the job",
+        "A Power BI credential reauthorized periodically by a user",
+        "A system-assigned managed identity enabled for the job"
       ],
       "correct_index": 3,
-      "explanation_es": "Power BI y la visualización de datos permiten optimizar recursos y mejorar la eficiencia mediante la automatización de la actualización de datos, la generación de informes y la distribución de dashboards. Las demás opciones son afirmaciones falsas o absurdas (sin integraciones, tecnología descontinuada, límite de 50 empleados) que no corresponden a la realidad del producto.",
-      "explanation_en": "Power BI and data visualization allow organizations to optimize resources and improve efficiency by automating data refresh, report generation and dashboard distribution. The other options are false or absurd claims (no integrations, discontinued technology, a 50-employee limit) that do not match the product's reality.",
-      "source": "Microsoft Learn (https://learn.microsoft.com)"
+      "explanation_es": "La autenticación con identidad administrada da al trabajo acceso directo a un área de trabajo de Power BI, de modo que el despliegue se automatiza por completo y nadie tiene que iniciar sesión de forma interactiva; con la salida de Power BI solo se admiten identidades asignadas por el sistema. El token de usuario autorizado en el portal exige justamente ese inicio de sesión interactivo. La identidad asignada por el usuario no se admite con esta salida. Reautorizar periódicamente la credencial a mano es lo que la identidad administrada evita en los trabajos de larga duración.",
+      "explanation_en": "Managed identity authentication gives the job direct access to a Power BI workspace, so deployments can be fully automated and nobody has to sign in interactively; with the Power BI output only system-assigned identities are supported. A user token authorized in the portal requires exactly that interactive sign-in. A user-assigned identity is not supported with this output. Having a person periodically reauthorize the credential is precisely what managed identity avoids for long-running jobs.",
+      "source": "Microsoft Learn — Use managed identity to authenticate your Azure Stream Analytics job to Power BI (https://learn.microsoft.com/en-us/azure/stream-analytics/powerbi-output-managed-identity)"
     },
     {
       "id": "q460404_041",
       "skill_id": "sk460404",
       "type": "multiple_choice",
-      "question_es": "¿Cuándo es más apropiado utilizar Azure Data Lake y almacenamiento analítico en un proyecto empresarial?",
-      "question_en": "When is it most appropriate to use Azure Data Lake and Analytical Storage in an enterprise project?",
+      "question_es": "Una empresa debe conservar conjuntos de datos históricos y sin procesar para su retención a largo plazo, su auditoría y el cumplimiento normativo. ¿Qué caso de uso habitual de un data lake describe esto?",
+      "question_en": "A company must keep historical and raw datasets for long-term retention, auditability, and regulatory compliance. Which common data lake use case does this describe?",
       "options_es": [
-        "Únicamente durante la fase de pruebas y no en producción",
-        "Cuando se busca reemplazar completamente al equipo de desarrollo con automatización",
-        "Cuando se necesita el almacenamiento, procesamiento y análisis de datos con alta disponibilidad y cumplimiento normativo",
-        "Solo cuando el presupuesto del proyecto es ilimitado y no hay restricciones de tiempo"
+        "Archivado y cumplimiento, conservando los conjuntos de datos a largo plazo",
+        "Inteligencia empresarial e informes, alimentando herramientas de BI con subconjuntos depurados",
+        "Procesamiento de macrodatos, gestionando datos de alta velocidad con marcos distribuidos",
+        "Análisis y aprendizaje automático, entrenando modelos de IA"
       ],
       "options_en": [
-        "Only during the testing phase and not in production",
-        "When looking to completely replace the development team with automation",
-        "When the storage, processing, and analysis of data is needed with high availability and regulatory compliance",
-        "Only when the project budget is unlimited and there are no time constraints"
+        "Data archiving and compliance, storing datasets for long-term retention",
+        "Business intelligence and reporting, feeding curated subsets to BI tools",
+        "Big data processing, handling high-velocity data with distributed frameworks",
+        "Analytics and machine learning, training AI models on large datasets"
       ],
-      "correct_index": 2,
-      "explanation_es": "Azure Data Lake y el almacenamiento analítico son apropiados cuando un proyecto necesita almacenar, procesar y analizar datos a gran escala con alta disponibilidad y cumplimiento normativo, gracias a características como cifrado, control de acceso granular y certificaciones de cumplimiento. Las demás opciones plantean condiciones extremas e irrelevantes (presupuesto ilimitado, sustituir al equipo de desarrollo, o solo pruebas) que no son criterios técnicos reales de adopción.",
-      "explanation_en": "Azure Data Lake and analytical storage are appropriate when a project needs to store, process and analyze data at scale with high availability and regulatory compliance, thanks to features like encryption, granular access control and compliance certifications. The other options describe extreme, irrelevant conditions (unlimited budget, replacing the development team, or testing only) that are not real technical adoption criteria.",
-      "source": "Microsoft Learn (https://learn.microsoft.com)"
+      "correct_index": 0,
+      "explanation_es": "El archivado y cumplimiento consiste en almacenar conjuntos de datos históricos o sin procesar para su retención a largo plazo, su auditoría y el cumplimiento normativo, que es justo lo que se plantea. La inteligencia empresarial usa subconjuntos depurados para paneles e informes, no para conservar datos sin procesar. El procesamiento de macrodatos trata datos de gran volumen y velocidad con marcos distribuidos, no busca la retención. El análisis y el aprendizaje automático sirven para explorar datos y entrenar modelos, no para cumplir requisitos de auditoría.",
+      "explanation_en": "Data archiving and compliance means storing historical or raw datasets for long-term retention, auditability, and regulatory compliance, which is exactly the scenario. Business intelligence and reporting relies on curated subsets for dashboards and reports, not on keeping raw data. Big data processing handles high-volume, high-velocity data with distributed frameworks and is not about retention. Analytics and machine learning support exploration and model training, not audit or regulatory requirements.",
+      "source": "Microsoft Learn — What is a data lake? (https://learn.microsoft.com/en-us/azure/architecture/data-guide/scenarios/data-lake)"
     },
     {
       "id": "q460404_042",
@@ -510,24 +510,24 @@
       "id": "q460404_043",
       "skill_id": "sk460404",
       "type": "multiple_choice",
-      "question_es": "Un equipo necesita implementar Azure Data Lake y almacenamiento analítico. ¿Cuál es la ventaja principal de este enfoque?",
-      "question_en": "A team needs to implement Azure Data Lake and Analytical Storage. What is the main advantage of this approach?",
+      "question_es": "Un equipo de ingenieros de datos, científicos de datos y analistas necesita un entorno colaborativo donde ingerir, procesar, analizar y modelar grandes volúmenes de datos en una solución de data lake en Azure. ¿Qué tecnología cubre esa necesidad?",
+      "question_en": "A team of data engineers, data scientists, and analysts needs a collaborative environment where they can ingest, process, analyze, and model large volumes of data in a data lake solution on Azure. Which technology covers that need?",
       "options_es": [
-        "Aumenta significativamente los costos de infraestructura sin beneficios claros",
-        "Solo es compatible con un único proveedor de servicios en la nube",
-        "Requiere migración completa de todos los sistemas existentes antes de iniciar",
-        "Reduce la complejidad operativa y mejora la eficiencia del proceso"
+        "Azure Data Factory, un servicio en la nube que orquesta el movimiento de datos ETL",
+        "Azure Databricks, una plataforma de análisis y aprendizaje automático basada en Spark",
+        "Azure Data Lake Storage, la capa de almacenamiento con espacio de nombres jerárquico",
+        "Azure Data Explorer, una base de datos analítica para datos de telemetría y de registros"
       ],
       "options_en": [
-        "Significantly increases infrastructure costs without clear benefits",
-        "Is only compatible with a single cloud service provider",
-        "Requires complete migration of all existing systems before starting",
-        "Reduces operational complexity and improves process efficiency"
+        "Azure Data Factory, a cloud service that orchestrates ETL data movement",
+        "Azure Databricks, a Spark-based analytics and machine learning platform",
+        "Azure Data Lake Storage, the storage layer with a hierarchical namespace",
+        "Azure Data Explorer, an analytical database for telemetry and log data"
       ],
-      "correct_index": 3,
-      "explanation_es": "La principal ventaja de implementar Azure Data Lake y almacenamiento analítico es que reduce la complejidad operativa al centralizar datos de múltiples orígenes en un único repositorio escalable, mejorando la eficiencia de los procesos de análisis. La opción que dice que 'aumenta significativamente los costos sin beneficios claros' contradice el objetivo mismo de adoptar esta arquitectura, que es justamente ganar eficiencia.",
-      "explanation_en": "The main advantage of implementing Azure Data Lake and analytical storage is that it reduces operational complexity by centralizing data from multiple sources into a single scalable repository, improving the efficiency of analytics processes. The option claiming it 'significantly increases costs without clear benefits' contradicts the very goal of adopting this architecture, which is precisely to gain efficiency.",
-      "source": "Microsoft Learn (https://learn.microsoft.com)"
+      "correct_index": 1,
+      "explanation_es": "Azure Databricks es una plataforma de análisis de datos y aprendizaje automático basada en la nube que ofrece un entorno colaborativo donde ingenieros de datos, científicos de datos y analistas ingieren, procesan, analizan y modelan grandes volúmenes de datos. Azure Data Factory es un servicio de integración y ETL que mueve y orquesta flujos de datos, no un entorno colaborativo de análisis y modelado. Azure Data Lake Storage es la capa de almacenamiento, no una plataforma donde se procesen y modelen los datos. Azure Data Explorer es una base de datos analítica, no un entorno colaborativo para los tres perfiles del equipo.",
+      "explanation_en": "Azure Databricks is a cloud-based data analytics and machine learning platform that provides a collaborative environment where data engineers, data scientists, and analysts ingest, process, analyze, and model large volumes of data. Azure Data Factory is an integration and ETL service that moves and orchestrates data workflows, not a collaborative analysis and modeling environment. Azure Data Lake Storage is the storage layer, not a platform where data is processed and modeled. Azure Data Explorer is an analytical database, not a collaborative environment for all three roles on the team.",
+      "source": "Microsoft Learn — What is a data lake? (https://learn.microsoft.com/en-us/azure/architecture/data-guide/scenarios/data-lake#technology-choices)"
     },
     {
       "id": "q460404_044",

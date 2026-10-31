@@ -1,0 +1,57 @@
+"""Distractores de plantilla de un generador antiguo (lote 4 de ADR-85, 2026-10-30).
+
+El §7 del lote 3 encontró 122 preguntas de práctica de MLA-C01, AZ-900, AI-901 y
+DP-900 que eran una plantilla vacía: «How does <skill> integrate with other
+components of the ecosystem?» con tres distractores de saco que ningún alumno
+elige («el color del logotipo del servicio», «menos de 50 empleados»…). Se
+reescribieron en sitio (mismos ids, para que el cargador las actualice en
+producción: quitarlas del JSON no las borra de la base de datos). Estas frases
+no tienen sitio en ninguna opción del banco, así que la guarda es a cero.
+"""
+
+from __future__ import annotations
+
+import json
+
+from app.services.content_loader import _content_root
+
+TEMPLATE_DISTRACTORS = (
+    "color of the service logo", "tutorials available on popular video",
+    "exclusively through email", "operates in complete isolation",
+    "budget is unlimited", "completely replace the development team",
+    "discontinued and replaced by open-source", "fewer than 50 employees",
+    "ceo's personal opinion", "manual file transfer in proprietary format",
+    "requires complete migration of all existing systems",
+    "increases infrastructure costs without clear benefits",
+    "compatible with a single cloud service provider",
+    "color del logotipo del servicio", "tutoriales disponibles en plataformas de video",
+    "exclusivamente a través de correo electrónico", "funciona de forma completamente aislada",
+    "presupuesto del proyecto es ilimitado", "reemplazar completamente al equipo de desarrollo",
+    "descontinuada y reemplazada por soluciones de código abierto",
+    "menos de 50 empleados", "opinión personal del ceo",
+    "transferencia manual de archivos en formato propietario",
+    "migración completa de todos los sistemas existentes",
+    "costos de infraestructura sin beneficios claros",
+    "compatible con un único proveedor de servicios en la nube",
+)
+
+
+def template_hits() -> list[str]:
+    hits: list[str] = []
+    root = _content_root() / "questions"
+    for qfile in sorted(root.rglob("*.json")):
+        payload = json.loads(qfile.read_text(encoding="utf-8"))
+        items = payload if isinstance(payload, list) else payload.get("questions", [])
+        for q in items:
+            for key in ("options_es", "options_en"):
+                for opt in q.get(key) or []:
+                    low = str(opt).lower()
+                    if any(p in low for p in TEMPLATE_DISTRACTORS):
+                        hits.append(f"{q.get('id')} ({qfile.parent.name})")
+                        break
+    return sorted(set(hits))
+
+
+def test_no_template_distractors() -> None:
+    hits = template_hits()
+    assert not hits, f"{len(hits)} preguntas con distractores de plantilla: {hits[:20]}"

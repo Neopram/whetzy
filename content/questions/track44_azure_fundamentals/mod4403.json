@@ -395,47 +395,47 @@
       "id": "q440301_017",
       "skill_id": "sk440301",
       "type": "multiple_choice",
-      "question_es": "Un equipo necesita implementar Gestión de costos y Azure Cost Management. ¿Cuál es la ventaja principal de este enfoque?",
-      "question_en": "A team needs to implement Cost Management and Azure Cost Management. What is the main advantage of this approach?",
+      "question_es": "Un usuario tiene asignado el rol Cost Management Reader en una suscripción. ¿Qué puede hacer?",
+      "question_en": "A user is assigned the Cost Management Reader role on a subscription. What can this user do?",
       "options_es": [
-        "Requiere migración completa de todos los sistemas existentes antes de iniciar",
-        "Solo es compatible con un único proveedor de servicios en la nube",
-        "Aumenta significativamente los costos de infraestructura sin beneficios claros",
-        "Reduce la complejidad operativa y mejora la eficiencia del proceso"
+        "Crear y administrar presupuestos y exportaciones de la suscripción",
+        "Crear vistas compartidas y administrar alertas de umbral",
+        "Actuar directamente sobre las recomendaciones de ahorro sin acceso al recurso",
+        "Solo ver los datos de costos y las recomendaciones de ahorro"
       ],
       "options_en": [
-        "Requires complete migration of all existing systems before starting",
-        "Is only compatible with a single cloud service provider",
-        "Significantly increases infrastructure costs without clear benefits",
-        "Reduces operational complexity and improves process efficiency"
+        "Create and manage budgets and exports for the subscription",
+        "Create shared views and manage threshold alerts",
+        "Act directly on cost-saving recommendations without resource access",
+        "View only cost data and cost-saving recommendations"
       ],
       "correct_index": 3,
-      "explanation_es": "Azure Cost Management centraliza la visibilidad del gasto en la nube y automatiza presupuestos y alertas, lo que reduce la complejidad operativa de rastrear costes manualmente y mejora la eficiencia del proceso de gobierno financiero. No exige migrar todos los sistemas existentes ni está limitado a un único proveedor: es una herramienta de análisis y control de costes que se adopta de forma incremental.",
-      "explanation_en": "Azure Cost Management centralizes visibility into cloud spend and automates budgets and alerts, which reduces the operational complexity of tracking costs manually and improves the efficiency of the financial governance process. It does not require migrating every existing system, nor is it limited to a single provider: it is a cost analysis and control tool that can be adopted incrementally.",
-      "source": "Microsoft Learn (https://learn.microsoft.com)"
+      "explanation_es": "Cost Management Reader es un rol de solo lectura: da acceso de visualización a los datos de costos y a las recomendaciones de ahorro. Crear y administrar presupuestos y exportaciones es una capacidad de Cost Management Contributor, no del Reader. Crear vistas compartidas y administrar alertas de umbral también requiere el rol Contributor. Actuar sobre las recomendaciones exige acceso a los recursos en ambos roles, por lo que el Reader tampoco puede hacerlo sin ese acceso.",
+      "explanation_en": "Cost Management Reader is a view-only role: it gives view access to cost data and cost-saving recommendations. Creating and managing budgets and exports is a Cost Management Contributor capability, not a Reader one. Creating shared views and managing threshold alerts also requires the Contributor role. Acting on recommendations needs access to the resources in both roles, so the Reader cannot do it without that access either.",
+      "source": "Microsoft Learn — Understand and work with scopes (https://learn.microsoft.com/en-us/azure/cost-management-billing/costs/understand-work-scopes#roles-used-in-cost-management-on-rbac-scopes)"
     },
     {
       "id": "q440301_018",
       "skill_id": "sk440301",
       "type": "multiple_choice",
-      "question_es": "Un arquitecto de soluciones evalúa Gestión de costos y Azure Cost Management para un nuevo proyecto. ¿Qué factor debe considerar primero?",
-      "question_en": "A solutions architect evaluates Cost Management and Azure Cost Management for a new project. What factor should be considered first?",
+      "question_es": "¿Qué hace habilitar la herencia de etiquetas en Cost Management?",
+      "question_en": "What does enabling tag inheritance in Cost Management do?",
       "options_es": [
-        "Los requisitos de escalabilidad, rendimiento y costos a largo plazo del proyecto",
-        "El color del logotipo del servicio y su alineación con la marca corporativa",
-        "La opinión personal del CEO sobre la tecnología sin análisis técnico previo",
-        "La cantidad de tutoriales disponibles en plataformas de video populares"
+        "Aplica etiquetas de facturación, suscripción y grupo de recursos al uso de los recursos secundarios",
+        "Limita los informes de costos a los recursos que ya tienen etiquetas",
+        "Bloquea la creación de recursos que no tienen etiquetas",
+        "Copia las etiquetas de cada recurso hacia arriba, hasta su grupo de recursos principal, su suscripción y su cuenta de facturación"
       ],
       "options_en": [
-        "The scalability, performance, and long-term cost requirements of the project",
-        "The color of the service logo and its alignment with the corporate brand",
-        "The CEO's personal opinion about the technology without prior technical analysis",
-        "The number of tutorials available on popular video platforms"
+        "It applies billing, subscription, and resource group tags to child resource usage records",
+        "It limits cost reports to resources that already have tags",
+        "It blocks the creation of resources that have no tags",
+        "It copies each resource's tags up to its parent resource group, subscription, and billing account"
       ],
       "correct_index": 0,
-      "explanation_es": "Al evaluar Cost Management para un nuevo proyecto, el factor principal es entender los requisitos de escalabilidad, rendimiento y coste a largo plazo, porque esas necesidades determinan qué presupuestos, alertas y análisis configurar. Criterios como el color del logotipo o la opinión personal de un directivo sin análisis técnico no aportan información útil para una decisión de arquitectura.",
-      "explanation_en": "When evaluating Cost Management for a new project, the primary factor is understanding the project's scalability, performance, and long-term cost requirements, since those needs determine which budgets, alerts, and analyses to configure. Criteria like the service logo's color or a leader's personal opinion without technical analysis provide no useful input for an architecture decision.",
-      "source": "Microsoft Learn (https://learn.microsoft.com)"
+      "explanation_es": "La herencia de etiquetas en Cost Management aplica las etiquetas de facturación, de suscripción y de grupo de recursos a los registros de uso de los recursos secundarios, de modo que los costos puedan asignarse sin etiquetar cada recurso. No filtra los informes para mostrar solo recursos etiquetados. Impedir crear recursos sin etiquetas no es lo que hace esta función; es un control de gobierno distinto, propio de Azure Policy. Y la dirección es la contraria a la de copiar etiquetas hacia arriba: las etiquetas bajan desde el ámbito superior a los recursos hijos.",
+      "explanation_en": "Tag inheritance in Cost Management applies billing, subscription, and resource group tags to the usage records of child resources, so costs can be allocated without tagging every resource. It does not filter reports to show only tagged resources. Blocking the creation of untagged resources is not what this feature does; that is a separate governance control belonging to Azure Policy. And the direction is the opposite of copying tags upward: tags flow down from the higher scope to the child resources.",
+      "source": "Microsoft Learn — Governance for AI on Azure infrastructure (https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/ai/infrastructure/governance#cost-management)"
     },
     {
       "id": "q440302_019",
@@ -464,24 +464,24 @@
       "id": "q440302_020",
       "skill_id": "sk440302",
       "type": "multiple_choice",
-      "question_es": "Un equipo necesita implementar Gobernanza: Azure Policy y Blueprints. ¿Cuál es la ventaja principal de este enfoque?",
-      "question_en": "A team needs to implement Governance: Azure Policy and Blueprints. What is the main advantage of this approach?",
+      "question_es": "Una organización quiere que los recursos desplegados sin una etiqueta obligatoria la reciban automáticamente con un valor predeterminado, en lugar de ser rechazados. ¿Qué definición integrada de Azure Policy cubre este caso?",
+      "question_en": "An organization wants resources deployed without a required tag to receive it automatically with a default value, instead of being rejected. Which built-in Azure Policy definition covers this case?",
       "options_es": [
-        "Requiere migración completa de todos los sistemas existentes antes de iniciar",
-        "Reduce la complejidad operativa y mejora la eficiencia del proceso",
-        "Aumenta significativamente los costos de infraestructura sin beneficios claros",
-        "Solo es compatible con un único proveedor de servicios en la nube"
+        "Allowed Locations (Deny), que restringe las regiones donde se crean los recursos nuevos",
+        "Add a tag to resources (Modify), que añade la etiqueta requerida y su valor predeterminado",
+        "Not allowed resource types (Deny), que impide desplegar una lista de tipos de recurso",
+        "Allowed Virtual Machine SKUs (Deny), que limita las SKU de máquina virtual que se pueden desplegar"
       ],
       "options_en": [
-        "Requires complete migration of all existing systems before starting",
-        "Reduces operational complexity and improves process efficiency",
-        "Significantly increases infrastructure costs without clear benefits",
-        "Is only compatible with a single cloud service provider"
+        "Allowed Locations (Deny), which restricts the regions where new resources are created",
+        "Add a tag to resources (Modify), which applies the required tag with its default value",
+        "Not allowed resource types (Deny), which prevents a list of resource types from being deployed",
+        "Allowed Virtual Machine SKUs (Deny), which limits the VM SKUs that can be deployed"
       ],
       "correct_index": 1,
-      "explanation_es": "Implementar Azure Policy y Blueprints reduce la complejidad operativa al aplicar reglas de cumplimiento y plantillas de entorno de forma automática en lugar de manual, mejorando así la eficiencia del proceso de gobernanza. No requiere migrar todos los sistemas existentes de antemano ni está atado a un único proveedor de nube.",
-      "explanation_en": "Implementing Azure Policy and Blueprints reduces operational complexity by enforcing compliance rules and environment templates automatically instead of manually, improving the efficiency of the governance process. It does not require migrating all existing systems beforehand, nor is it tied to a single cloud provider.",
-      "source": "Microsoft Learn (https://learn.microsoft.com)"
+      "explanation_es": "Add a tag to resources usa el efecto Modify: cuando la solicitud de despliegue no especifica la etiqueta requerida, Azure Policy la aplica con su valor predeterminado y el recurso no se rechaza. Allowed Locations usa Deny, así que bloquea las solicitudes fuera de las regiones permitidas en lugar de completarlas. Not allowed resource types también usa Deny y rechaza los tipos de recurso de su lista sin alterar la solicitud. Allowed Virtual Machine SKUs usa Deny igualmente: rechaza las SKU no permitidas y no añade ninguna etiqueta.",
+      "explanation_en": "Add a tag to resources uses the Modify effect: when the deployment request doesn't specify the required tag, Azure Policy applies it with its default value and the resource isn't rejected. Allowed Locations uses Deny, so it blocks requests outside the permitted regions instead of completing them. Not allowed resource types also uses Deny and rejects the resource types on its list without altering the request. Allowed Virtual Machine SKUs likewise uses Deny: it rejects disallowed SKUs and adds no tag.",
+      "source": "Microsoft Learn — What is Azure Policy? (https://learn.microsoft.com/en-us/azure/governance/policy/overview#policy-definition)"
     },
     {
       "id": "q440303_021",
@@ -510,47 +510,47 @@
       "id": "q440303_022",
       "skill_id": "sk440303",
       "type": "multiple_choice",
-      "question_es": "¿Cuándo es más apropiado utilizar Azure Resource Manager y plantillas ARM en un proyecto empresarial?",
-      "question_en": "When is it most appropriate to use Azure Resource Manager and ARM Templates in an enterprise project?",
+      "question_es": "Un arquitecto quiere que una misma cuenta de almacenamiento pertenezca al mismo tiempo al grupo de recursos de la aplicación web y al del equipo de datos. ¿Qué permite Azure Resource Manager?",
+      "question_en": "An architect wants a single storage account to belong at the same time to the web app's resource group and the data team's resource group. What does Azure Resource Manager allow?",
       "options_es": [
-        "Cuando se necesita la gestión de recursos y servicios en la nube de Azure con alta disponibilidad y cumplimiento normativo",
-        "Solo cuando el presupuesto del proyecto es ilimitado y no hay restricciones de tiempo",
-        "Cuando se busca reemplazar completamente al equipo de desarrollo con automatización",
-        "Únicamente durante la fase de pruebas y no en producción"
+        "Pertenece a dos grupos a la vez si ambos comparten la misma ubicación",
+        "Pertenece a tantos grupos como haga falta, porque los grupos son solo etiquetas lógicas",
+        "Pertenece a un solo grupo, pero puede conectarse con recursos de otros grupos",
+        "Pertenece a un grupo por cada región en la que se implementa ese recurso"
       ],
       "options_en": [
-        "When the management of cloud resources and services in Azure is needed with high availability and regulatory compliance",
-        "Only when the project budget is unlimited and there are no time constraints",
-        "When looking to completely replace the development team with automation",
-        "Only during the testing phase and not in production"
+        "It belongs to two groups at once if both share the same location",
+        "It belongs to as many groups as needed, since groups are only logical labels",
+        "It belongs to only one group but can connect to resources in other groups",
+        "It belongs to one group per region in which that resource is deployed"
       ],
-      "correct_index": 0,
-      "explanation_es": "ARM y sus plantillas son más apropiados en proyectos empresariales que necesitan gestionar recursos en la nube con alta disponibilidad y cumplimiento normativo, ya que garantizan despliegues repetibles, auditables y coherentes entre entornos. No dependen de tener presupuesto ilimitado, no buscan sustituir al equipo de desarrollo y son igualmente útiles en producción, no solo en pruebas.",
-      "explanation_en": "ARM and its templates are most appropriate in enterprise projects that need to manage cloud resources with high availability and regulatory compliance, since they guarantee repeatable, auditable, and consistent deployments across environments. They do not depend on an unlimited budget, are not meant to replace the development team, and are just as useful in production as in testing.",
-      "source": "Microsoft Learn (https://learn.microsoft.com)"
+      "correct_index": 2,
+      "explanation_es": "Cada recurso solo puede existir en un grupo de recursos; si hace falta, se puede mover a otro grupo, y un recurso sí puede conectarse con recursos de otros grupos (por ejemplo, una aplicación web con una base de datos en otro grupo). Pertenecer a dos grupos a la vez no es posible aunque compartan ubicación, los grupos no son simples etiquetas lógicas sin restricción de pertenencia, y la pertenencia no se reparte por regiones: un recurso está en un único grupo.",
+      "explanation_en": "Each resource can exist in only one resource group; if needed it can be moved to another group, and a resource can connect to resources in other groups (for example, a web app that connects to a database in a different group). Belonging to two groups at once is not possible even if they share a location, groups are not unrestricted logical labels, and membership is not split by region: a resource sits in exactly one group.",
+      "source": "Microsoft Learn — What is Azure Resource Manager? (https://learn.microsoft.com/en-us/azure/azure-resource-manager/management/overview#a-name-resource-groups-a-what-is-a-resource-group)"
     },
     {
       "id": "q440304_023",
       "skill_id": "sk440304",
       "type": "multiple_choice",
-      "question_es": "¿Cuándo es más apropiado utilizar Monitoreo: Azure Monitor y Service Health en un proyecto empresarial?",
-      "question_en": "When is it most appropriate to use Monitoring: Azure Monitor and Service Health in an enterprise project?",
+      "question_es": "Una aplicación de la empresa necesita guardar de forma segura contraseñas, cadenas de conexión y certificados en lugar de dejarlos escritos en su código. ¿Qué servicio debe usar?",
+      "question_en": "A company application needs to securely store passwords, connection strings, and certificates instead of leaving them written in its code. Which service should it use?",
       "options_es": [
-        "Cuando se busca reemplazar completamente al equipo de desarrollo con automatización",
-        "Cuando se necesita la gestión de recursos y servicios en la nube de Azure con alta disponibilidad y cumplimiento normativo",
-        "Solo cuando el presupuesto del proyecto es ilimitado y no hay restricciones de tiempo",
-        "Únicamente durante la fase de pruebas y no en producción"
+        "Azure Arc, que extiende la plataforma de Azure para administrar recursos locales, multinube y perimetrales",
+        "Workbooks, un lienzo flexible para el análisis de datos y la creación de informes visuales",
+        "Azure Managed Grafana, una plataforma de visualización de datos totalmente administrada",
+        "Key Vault, un servicio en la nube que sirve para almacenar y acceder de forma segura a secretos"
       ],
       "options_en": [
-        "When looking to completely replace the development team with automation",
-        "When the management of cloud resources and services in Azure is needed with high availability and regulatory compliance",
-        "Only when the project budget is unlimited and there are no time constraints",
-        "Only during the testing phase and not in production"
+        "Azure Arc, which extends the Azure platform to manage on-premises, multicloud, and edge resources",
+        "Workbooks, a flexible canvas for data analysis and rich visual reports",
+        "Azure Managed Grafana, a fully managed data visualization platform",
+        "Key Vault, a cloud service for securely storing and accessing secrets"
       ],
-      "correct_index": 1,
-      "explanation_es": "Azure Monitor y Service Health son más apropiados en proyectos empresariales que necesitan gestionar recursos con alta disponibilidad y cumplimiento normativo, porque ofrecen visibilidad continua sobre el estado de la plataforma y de los recursos propios. No sirven para sustituir al equipo de desarrollo, no requieren un presupuesto ilimitado y son igual de relevantes en producción que en pruebas.",
-      "explanation_en": "Azure Monitor and Service Health are most appropriate in enterprise projects that need to manage resources with high availability and regulatory compliance, because they provide continuous visibility into both platform and resource health. They are not meant to replace the development team, do not require an unlimited budget, and are just as relevant in production as in testing.",
-      "source": "Microsoft Learn (https://learn.microsoft.com)"
+      "correct_index": 3,
+      "explanation_es": "Key Vault es un servicio en la nube para almacenar y acceder de forma segura a secretos como cadenas de conexión, contraseñas y certificados que usan las aplicaciones y los servicios. Azure Arc extiende la plataforma de Azure para administrar y gobernar recursos híbridos, locales y multinube desde un único plano de control, pero no guarda secretos. Workbooks ofrece un lienzo para analizar datos y crear informes visuales dentro de Azure Monitor. Azure Managed Grafana es una plataforma de visualización de datos, no un almacén de credenciales.",
+      "explanation_en": "Key Vault is a cloud service for securely storing and accessing secrets such as connection strings, passwords, and certificates used by applications and services. Azure Arc extends the Azure platform to manage and govern hybrid, on-premises, and multicloud resources from a single control plane, but it does not store secrets. Workbooks provides a canvas for analyzing data and building visual reports in Azure Monitor. Azure Managed Grafana is a data visualization platform, not a credential store.",
+      "source": "Microsoft Learn — Azure Monitor enterprise monitoring architecture (https://learn.microsoft.com/en-us/azure/azure-monitor/fundamentals/enterprise-monitoring-architecture#components)"
     },
     {
       "id": "q440304_024",
@@ -579,24 +579,24 @@
       "id": "q440304_025",
       "skill_id": "sk440304",
       "type": "multiple_choice",
-      "question_es": "Un arquitecto de soluciones evalúa Monitoreo: Azure Monitor y Service Health para un nuevo proyecto. ¿Qué factor debe considerar primero?",
-      "question_en": "A solutions architect evaluates Monitoring: Azure Monitor and Service Health for a new project. What factor should be considered first?",
+      "question_es": "¿Qué afirmación describe correctamente a Microsoft Sentinel?",
+      "question_en": "Which statement correctly describes Microsoft Sentinel?",
       "options_es": [
-        "Los requisitos de escalabilidad, rendimiento y costos a largo plazo del proyecto",
-        "El color del logotipo del servicio y su alineación con la marca corporativa",
-        "La cantidad de tutoriales disponibles en plataformas de video populares",
-        "La opinión personal del CEO sobre la tecnología sin análisis técnico previo"
+        "Un SIEM nativo de la nube que ingiere telemetría de servicios de Azure y de otros recursos",
+        "Un servicio de administración del rendimiento de aplicaciones que detecta anomalías de forma automática",
+        "Un servicio de Prometheus administrado con su propia área de trabajo para métricas",
+        "Un agente que recopila datos del sistema operativo invitado de máquinas virtuales y los envía a Azure Monitor"
       ],
       "options_en": [
-        "The scalability, performance, and long-term cost requirements of the project",
-        "The color of the service logo and its alignment with the corporate brand",
-        "The number of tutorials available on popular video platforms",
-        "The CEO's personal opinion about the technology without prior technical analysis"
+        "A cloud-native SIEM that ingests telemetry from Azure services and other resources",
+        "An application performance management service that automatically detects performance anomalies",
+        "A managed Prometheus service that stores metrics in an Azure Monitor workspace",
+        "An agent that collects guest operating system data from virtual machines and sends it to Azure Monitor"
       ],
       "correct_index": 0,
-      "explanation_es": "Al evaluar Azure Monitor y Service Health para un nuevo proyecto, el factor principal a considerar son los requisitos de escalabilidad, rendimiento y coste a largo plazo, que determinan qué métricas, registros y alertas configurar. El color del logotipo, el número de tutoriales disponibles o la opinión personal de un ejecutivo sin análisis técnico no son criterios de arquitectura válidos.",
-      "explanation_en": "When evaluating Azure Monitor and Service Health for a new project, the primary factor to consider is the project's scalability, performance, and long-term cost requirements, which determine which metrics, logs, and alerts to configure. The service logo's color, the number of available tutorials, or an executive's personal opinion without technical analysis are not valid architecture criteria.",
-      "source": "Microsoft Learn (https://learn.microsoft.com)"
+      "explanation_es": "Microsoft Sentinel es un SIEM (gestión de información y eventos de seguridad) nativo de la nube que ingiere telemetría de servicios de Azure y de otros recursos, y ofrece una solución para SIEM y SOAR. La descripción de un servicio de administración del rendimiento de aplicaciones que detecta anomalías corresponde a Application Insights. El servicio de Prometheus administrado es un componente de Azure Monitor para métricas, no un SIEM. El agente que recopila datos del sistema operativo invitado es Azure Monitor agent, que Sentinel usa pero que no es Sentinel.",
+      "explanation_en": "Microsoft Sentinel is a cloud-native security information and event management (SIEM) solution that ingests telemetry from Azure services and other resources, and it delivers SIEM and SOAR capabilities. The description of an application performance management service that detects anomalies matches Application Insights. The managed Prometheus service is an Azure Monitor component for metrics, not a SIEM. The agent that collects guest operating system data is Azure Monitor agent, which Sentinel uses but which is not Sentinel itself.",
+      "source": "Microsoft Learn — Azure Monitor enterprise monitoring architecture (https://learn.microsoft.com/en-us/azure/azure-monitor/fundamentals/enterprise-monitoring-architecture#components)"
     },
     {
       "id": "q440305_026",
@@ -625,70 +625,70 @@
       "id": "q440305_027",
       "skill_id": "sk440305",
       "type": "multiple_choice",
-      "question_es": "Un arquitecto de soluciones evalúa Herramientas de gestión de Azure para un nuevo proyecto. ¿Qué factor debe considerar primero?",
-      "question_en": "A solutions architect evaluates Azure Management Tools for a new project. What factor should be considered first?",
+      "question_es": "En un patrón que combina Azure Service Health y Azure Advisor, el primero indica qué está cambiando y el segundo qué hacer. ¿Qué papel cumple Azure Resource Graph?",
+      "question_en": "In a pattern that combines Azure Service Health and Azure Advisor, the first tells you what is changing and the second tells you what to do. What role does Azure Resource Graph play?",
       "options_es": [
-        "Los requisitos de escalabilidad, rendimiento y costos a largo plazo del proyecto",
-        "La cantidad de tutoriales disponibles en plataformas de video populares",
-        "El color del logotipo del servicio y su alineación con la marca corporativa",
-        "La opinión personal del CEO sobre la tecnología sin análisis técnico previo"
+        "Sustituye a Azure Advisor generando por sí mismo las recomendaciones",
+        "Conecta ambos, usando las capacidades compatibles de la plataforma para enlazarlos",
+        "Sustituye a Azure Service Health anunciando por sí mismo los cambios próximos",
+        "Aplica automáticamente las recomendaciones de Advisor a todos los recursos afectados"
       ],
       "options_en": [
-        "The scalability, performance, and long-term cost requirements of the project",
-        "The number of tutorials available on popular video platforms",
-        "The color of the service logo and its alignment with the corporate brand",
-        "The CEO's personal opinion about the technology without prior technical analysis"
+        "It replaces Azure Advisor by generating the recommendations itself",
+        "It connects the two, using supported platform capabilities to link them",
+        "It replaces Azure Service Health by announcing the upcoming changes itself",
+        "It applies the Advisor recommendations automatically to every affected resource"
       ],
-      "correct_index": 0,
-      "explanation_es": "Al evaluar las herramientas de gestión de Azure para un nuevo proyecto, lo primero a considerar son los requisitos de escalabilidad, rendimiento y coste a largo plazo del proyecto, ya que condicionan qué herramientas y configuraciones tienen sentido. El número de tutoriales disponibles, el color del logotipo o la opinión personal de un directivo sin análisis técnico no son criterios técnicos válidos.",
-      "explanation_en": "When evaluating Azure management tools for a new project, the first thing to consider is the project's scalability, performance, and long-term cost requirements, since they determine which tools and configurations make sense. The number of available tutorials, the service logo's color, or an executive's personal opinion without technical analysis are not valid technical criteria.",
-      "source": "Microsoft Learn (https://learn.microsoft.com)"
+      "correct_index": 1,
+      "explanation_es": "Resource Graph conecta Service Health (qué cambia) con Advisor (qué hacer) mediante capacidades compatibles de la plataforma. No sustituye a Advisor, porque las recomendaciones siguen siendo de Advisor; no sustituye a Service Health, que sigue anunciando los cambios; y no aplica recomendaciones automáticamente, ya que su papel es enlazar la información, no ejecutar acciones.",
+      "explanation_en": "Resource Graph connects Service Health (what is changing) with Advisor (what to do) using supported platform capabilities. It does not replace Advisor, because the recommendations still come from Advisor; it does not replace Service Health, which still announces the changes; and it does not apply recommendations automatically, since its role is to link the information, not to carry out actions.",
+      "source": "Microsoft Learn — Identify impacted resources for service retirements by using Azure Resource Graph (https://learn.microsoft.com/en-us/azure/service-health/service-retirement-unified-impact-queries#summary)"
     },
     {
       "id": "q440305_028",
       "skill_id": "sk440305",
       "type": "multiple_choice",
-      "question_es": "¿Cuándo es más apropiado utilizar Herramientas de gestión de Azure en un proyecto empresarial?",
-      "question_en": "When is it most appropriate to use Azure Management Tools in an enterprise project?",
+      "question_es": "Un equipo usa Change Analysis para averiguar qué cambios pueden haber causado una incidencia. ¿Qué eventos de un recurso identifica Resource Graph para ello?",
+      "question_en": "A team uses Change Analysis to find out which changes may have caused an issue. Which resource events does Resource Graph identify for this purpose?",
       "options_es": [
-        "Únicamente durante la fase de pruebas y no en producción",
-        "Cuando se necesita la gestión de recursos y servicios en la nube de Azure con alta disponibilidad y cumplimiento normativo",
-        "Solo cuando el presupuesto del proyecto es ilimitado y no hay restricciones de tiempo",
-        "Cuando se busca reemplazar completamente al equipo de desarrollo con automatización"
+        "Solo cuándo se elimina un recurso, sin registrar creaciones ni actualizaciones",
+        "Los cambios de datos dentro de los recursos, hechos a través del plano de datos",
+        "Cuándo se crea, actualiza o elimina un recurso a través del plano de control de Resource Manager",
+        "Solo las actualizaciones de recursos que ya existen, sin registrar nunca su creación ni su eliminación"
       ],
       "options_en": [
-        "Only during the testing phase and not in production",
-        "When the management of cloud resources and services in Azure is needed with high availability and regulatory compliance",
-        "Only when the project budget is unlimited and there are no time constraints",
-        "When looking to completely replace the development team with automation"
+        "Only when a resource is deleted, with no record of creations or updates",
+        "Changes to the data inside resources, made through the data plane",
+        "When a resource is created, updated, or deleted through the Resource Manager control plane",
+        "Only updates to resources that already exist, with no record of their creation or their deletion"
       ],
-      "correct_index": 1,
-      "explanation_es": "Las herramientas de gestión de Azure son más apropiadas en proyectos empresariales que necesitan gestionar recursos con alta disponibilidad y cumplimiento normativo, ya que centralizan el control operativo sobre esos recursos. No dependen de un presupuesto ilimitado, no buscan reemplazar al equipo de desarrollo y son útiles tanto en producción como en pruebas, no solo en una de las dos fases.",
-      "explanation_en": "Azure management tools are most appropriate in enterprise projects that need to manage resources with high availability and regulatory compliance, since they centralize operational control over those resources. They do not depend on an unlimited budget, are not meant to replace the development team, and are useful in both production and testing, not only in one phase.",
-      "source": "Microsoft Learn (https://learn.microsoft.com)"
+      "correct_index": 2,
+      "explanation_es": "Resource Graph usa la funcionalidad Change Actor para identificar cuándo se crea, actualiza o elimina un recurso a través del plano de control de Azure Resource Manager. No se limita a las eliminaciones ni a las actualizaciones: cubre los tres tipos de evento. Y los cambios de datos dentro de los recursos pertenecen al plano de datos, no al plano de control del que habla la fuente.",
+      "explanation_en": "Resource Graph uses Change Actor functionality to identify when a resource is created, updated, or deleted through the Azure Resource Manager control plane. It is not limited to deletions or to updates: it covers all three event types. And changes to the data inside resources belong to the data plane, not to the control plane the source describes.",
+      "source": "Microsoft Learn — Azure Monitor data platform (https://learn.microsoft.com/en-us/azure/azure-monitor/fundamentals/data-platform#changes-tracked-with-azure-resource-graph)"
     },
     {
       "id": "q440305_029",
       "skill_id": "sk440305",
       "type": "multiple_choice",
-      "question_es": "En el contexto de Herramientas de gestión de Azure, ¿cuál de las siguientes afirmaciones es correcta?",
-      "question_en": "In the context of Azure Management Tools, which of the following statements is correct?",
+      "question_es": "Un auditor quiere una hoja de cálculo con las asignaciones y exenciones de Azure Policy de un entorno. ¿Qué capacidad de Resource Graph le sirve?",
+      "question_en": "An auditor wants a spreadsheet with the Azure Policy assignments and exemptions of an environment. Which Resource Graph capability helps?",
       "options_es": [
-        "Su uso está limitado a organizaciones con menos de 50 empleados",
-        "Esta tecnología ha sido descontinuada y reemplazada por soluciones de código abierto",
-        "Herramientas de gestión de Azure permite optimizar recursos y mejorar la eficiencia mediante la automatización",
-        "No ofrece integración con otros servicios ni APIs externas"
+        "Consultar solo la tabla de recursos, porque las asignaciones de directiva nunca se almacenan en Resource Graph",
+        "Ejecutar la consulta en Azure Cloud Shell, porque Resource Graph Explorer no puede exportar resultados",
+        "Usar Change Analysis, que exporta automáticamente cada asignación de directiva a un archivo CSV",
+        "Consultar la tabla de recursos de directiva en Resource Graph Explorer y exportar los resultados a CSV"
       ],
       "options_en": [
-        "Its use is limited to organizations with fewer than 50 employees",
-        "This technology has been discontinued and replaced by open-source solutions",
-        "Azure Management Tools allows optimizing resources and improving efficiency through automation",
-        "It does not offer integration with other services or external APIs"
+        "Query the resources table only, because policy assignments are never stored in Resource Graph",
+        "Run the query in Azure Cloud Shell, because Resource Graph Explorer cannot export results at all",
+        "Use Change Analysis, which exports every policy assignment to a CSV file automatically",
+        "Query the policy resources table in Resource Graph Explorer and export the results to CSV"
       ],
-      "correct_index": 2,
-      "explanation_es": "Las herramientas de gestión de Azure (como Azure Portal, CLI, PowerShell y Azure Automation) permiten optimizar recursos y mejorar la eficiencia mediante la automatización de tareas repetitivas. No están limitadas a organizaciones pequeñas, no han sido descontinuadas y sí ofrecen integración amplia con otros servicios y APIs externas mediante REST y SDKs.",
-      "explanation_en": "Azure management tools (such as the Azure Portal, CLI, PowerShell, and Azure Automation) allow optimizing resources and improving efficiency by automating repetitive tasks. They are not limited to small organizations, have not been discontinued, and do offer broad integration with other services and external APIs through REST and SDKs.",
-      "source": "Microsoft Learn (https://learn.microsoft.com)"
+      "correct_index": 3,
+      "explanation_es": "Resource Graph admite la tabla de recursos de directiva (definiciones, asignaciones y exenciones) y el explorador del portal permite descargar los resultados de las consultas a CSV. Es falso que esos datos nunca se almacenen, que el explorador no pueda exportar, y Change Analysis no exporta asignaciones de directiva a CSV.",
+      "explanation_en": "Resource Graph supports the policy resources table (definitions, assignments and exemptions), and the portal explorer allows downloading query results to CSV. It is false that this data is never stored, that the explorer cannot export results, or that Change Analysis exports policy assignments to CSV.",
+      "source": "Microsoft Learn — Export Azure Policy resources (https://learn.microsoft.com/en-us/azure/governance/policy/how-to/export-resources#export-to-csv-with-resource-graph-in-azure-portal)"
     },
     {
       "id": "q440301_019",

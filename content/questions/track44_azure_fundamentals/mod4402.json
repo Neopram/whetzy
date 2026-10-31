@@ -487,70 +487,70 @@
       "id": "q440201_007",
       "skill_id": "sk440201",
       "type": "multiple_choice",
-      "question_es": "Un equipo necesita implementar Servicios de cómputo de Azure. ¿Cuál es la ventaja principal de este enfoque?",
-      "question_en": "A team needs to implement Azure Compute Services. What is the main advantage of this approach?",
+      "question_es": "Una empresa necesita mover una máquina virtual de Azure existente a otra red virtual. ¿Qué debe hacer con la máquina virtual?",
+      "question_en": "A company needs to move an existing Azure virtual machine to a different virtual network. What must it do with the virtual machine?",
       "options_es": [
-        "Reduce la complejidad operativa y mejora la eficiencia del proceso",
-        "Aumenta significativamente los costos de infraestructura sin beneficios claros",
-        "Solo es compatible con un único proveedor de servicios en la nube",
-        "Requiere migración completa de todos los sistemas existentes antes de iniciar"
+        "Eliminarla y recrearla en la red nueva, conservando sus discos",
+        "Cambiar la red en su configuración, sin necesidad de redesplegarla",
+        "Cambiar su tamaño a uno que admita la red virtual de destino",
+        "Crear un emparejamiento entre ambas redes, que la mueve sola"
       ],
       "options_en": [
-        "Reduces operational complexity and improves process efficiency",
-        "Significantly increases infrastructure costs without clear benefits",
-        "Is only compatible with a single cloud service provider",
-        "Requires complete migration of all existing systems before starting"
+        "Delete it and recreate it in the new network, keeping its disks",
+        "Switch the network in its settings, with no need to redeploy it",
+        "Resize it to a size that the target virtual network supports",
+        "Create a peering between both networks, which moves it by itself"
       ],
       "correct_index": 0,
-      "explanation_es": "Los servicios de cómputo de Azure (VMs, App Service, Functions, contenedores) reducen la complejidad operativa al delegar en Azure tareas como el aprovisionamiento, el parcheo o el escalado, mejorando la eficiencia del proceso. No aumentan costos sin beneficio ni obligan a migrar todo de golpe, y no están atados a un único proveedor, ya que interoperan con estándares abiertos.",
-      "explanation_en": "Azure Compute Services (VMs, App Service, Functions, containers) reduce operational complexity by offloading tasks like provisioning, patching or scaling to Azure, improving process efficiency. They do not raise costs without benefit or force migrating everything at once, and they are not tied to a single provider since they interoperate with open standards.",
-      "source": "Microsoft Learn (https://learn.microsoft.com)"
+      "explanation_es": "Azure no permite mover una máquina virtual entre redes virtuales con un simple cambio de configuración: hay que eliminarla y recrearla en la nueva red virtual, y sus discos se pueden conservar para la nueva máquina. Cambiar la red en su configuración sin redesplegar es incorrecto porque el traslado no es un cambio simple de configuración. Cambiar el tamaño no la reubica en otra red. El emparejamiento solo conecta dos redes para que sus recursos se comuniquen; nunca traslada una máquina de una a otra.",
+      "explanation_en": "Azure does not let you move a virtual machine between virtual networks as a simple setting change: you must delete it and recreate it in the new virtual network, and its disks can be retained for the new machine. Changing the network in its settings without redeploying is wrong because the move is not a simple configuration change. Resizing the machine does not relocate it to another network. Peering only connects two networks so their resources can communicate; it never moves a machine from one to the other.",
+      "source": "Microsoft Learn — What is Azure Virtual Network? (https://learn.microsoft.com/en-us/azure/virtual-network/virtual-networks-overview#communicate-between-azure-resources)"
     },
     {
       "id": "q440202_008",
       "skill_id": "sk440202",
       "type": "multiple_choice",
-      "question_es": "En el contexto de Servicios de red de Azure, ¿cuál de las siguientes afirmaciones es correcta?",
-      "question_en": "In the context of Azure Networking Services, which of the following statements is correct?",
+      "question_es": "Un administrador necesita que una máquina virtual funcione en una red virtual distinta de la actual. ¿Qué debe hacerse?",
+      "question_en": "An administrator needs a virtual machine to run in a different virtual network from the one it is in now. What must be done?",
       "options_es": [
-        "Esta tecnología ha sido descontinuada y reemplazada por soluciones de código abierto",
-        "Servicios de red de Azure permite optimizar recursos y mejorar la eficiencia mediante la automatización",
-        "Su uso está limitado a organizaciones con menos de 50 empleados",
-        "No ofrece integración con otros servicios ni APIs externas"
+        "Cambiar su ajuste de red virtual mientras sigue en marcha, sin reconstruirla",
+        "Eliminarla y recrearla en la nueva red virtual, conservando sus discos si se desea",
+        "Emparejar las dos redes virtuales para que la máquina se traslade sola",
+        "Eliminarla junto con sus discos, porque los discos nunca se reutilizan en otra red virtual"
       ],
       "options_en": [
-        "This technology has been discontinued and replaced by open-source solutions",
-        "Azure Networking Services allows optimizing resources and improving efficiency through automation",
-        "Its use is limited to organizations with fewer than 50 employees",
-        "It does not offer integration with other services or external APIs"
+        "Change its virtual network setting while it keeps running, with no rebuild",
+        "Delete and recreate it in the new virtual network, keeping its disks if wanted",
+        "Peer the two virtual networks so that the machine moves across automatically",
+        "Delete it together with its disks, because disks are never reused in another network"
       ],
       "correct_index": 1,
-      "explanation_es": "Los servicios de red de Azure permiten optimizar recursos y mejorar la eficiencia mediante automatización, por ejemplo con reglas de NSG, balanceo de carga o enrutamiento programables. No han sido descontinuados, no están limitados por tamaño de organización y sí ofrecen integración amplia con otros servicios y APIs.",
-      "explanation_en": "Azure Networking Services let you optimize resources and improve efficiency through automation, for example with programmable NSG rules, load balancing or routing. They have not been discontinued, are not limited by organization size, and do offer broad integration with other services and APIs.",
-      "source": "Microsoft Learn (https://learn.microsoft.com)"
+      "explanation_es": "Una máquina virtual no se puede trasladar directamente entre redes virtuales: hay que eliminarla y recrearla en la nueva red virtual, y sus discos pueden conservarse para la nueva máquina. Cambiar el ajuste con la máquina en marcha no es posible, porque el traslado exige eliminarla y recrearla. El emparejamiento solo conecta dos redes virtuales para que sus recursos se comuniquen, pero no reubica ninguna máquina. Eliminar los discos es innecesario, ya que los discos pueden conservarse y reutilizarse en la nueva máquina virtual.",
+      "explanation_en": "A virtual machine can't be moved directly between virtual networks: it has to be deleted and recreated in the new virtual network, and its disks can be retained for the new machine. Changing the setting on a running machine isn't possible, because moving requires deleting and recreating it. Peering only connects two virtual networks so their resources can communicate; it doesn't relocate any machine. Deleting the disks is unnecessary, since the disks can be kept and reused by the new virtual machine.",
+      "source": "Microsoft Learn — What is Azure Virtual Network? (https://learn.microsoft.com/en-us/azure/virtual-network/virtual-networks-overview#communicate-between-azure-resources)"
     },
     {
       "id": "q440203_009",
       "skill_id": "sk440203",
       "type": "multiple_choice",
-      "question_es": "¿Cómo se integra Servicios de almacenamiento de Azure con otros componentes del ecosistema?",
-      "question_en": "How does Azure Storage Services integrate with other components of the ecosystem?",
+      "question_es": "Una cuenta de almacenamiento configurada con GRS completa una conmutación por error no planeada administrada por el cliente. ¿Qué redundancia tiene la cuenta justo después?",
+      "question_en": "A storage account configured with GRS completes a customer-managed unplanned failover. What redundancy does the account have immediately afterwards?",
       "options_es": [
-        "A través de APIs estándar, conectores nativos y servicios de mensajería administrados",
-        "No se integra con ningún otro servicio y funciona de forma completamente aislada",
-        "Solo mediante transferencia manual de archivos en formato propietario",
-        "Exclusivamente a través de correo electrónico y comunicación verbal entre equipos"
+        "GRS, con la región primaria original como nueva secundaria",
+        "ZRS, con copias repartidas entre zonas de disponibilidad de la nueva región primaria",
+        "LRS, con tres copias guardadas dentro de la nueva región primaria",
+        "RA-GRS, con acceso de lectura a la región primaria original"
       ],
       "options_en": [
-        "Through standard APIs, native connectors, and managed messaging services",
-        "It does not integrate with any other service and operates in complete isolation",
-        "Only through manual file transfer in proprietary format",
-        "Exclusively through email and verbal communication between teams"
+        "GRS, with the original primary region acting as the new secondary",
+        "ZRS, with copies spread across availability zones in the new primary region",
+        "LRS, with three copies kept within the new primary region",
+        "RA-GRS, with read access to the original primary region"
       ],
-      "correct_index": 0,
-      "explanation_es": "Los servicios de almacenamiento de Azure se integran con el resto del ecosistema mediante APIs estándar (REST), conectores nativos de otros servicios de Azure y servicios de mensajería administrados como Event Grid o Service Bus. No funcionan de forma aislada ni dependen de transferencia manual de archivos o comunicación fuera de banda.",
-      "explanation_en": "Azure Storage Services integrate with the rest of the ecosystem through standard (REST) APIs, native connectors from other Azure services, and managed messaging services like Event Grid or Service Bus. They do not operate in isolation and do not depend on manual file transfer or out-of-band communication.",
-      "source": "Microsoft Learn (https://learn.microsoft.com)"
+      "correct_index": 2,
+      "explanation_es": "Tras la conmutación por error, la copia de la cuenta en la región primaria original se elimina y los datos se replican tres veces localmente en la nueva región primaria, así que la cuenta pasa a LRS. No sigue siendo GRS porque la región original ya no conserva una copia que haga de secundaria; para recuperar la geo-redundancia hay que reconfigurar la cuenta como GRS. Tampoco es ZRS, porque la redundancia entre zonas no se crea en la conmutación, y no es RA-GRS, porque no hay región secundaria desde la que leer.",
+      "explanation_en": "After the failover, the copy of the account in the original primary region is deleted and the data is replicated three times locally in the new primary region, so the account becomes LRS. It does not stay GRS because the original region no longer holds a copy to act as the secondary; to regain geo-redundancy the account has to be reconfigured as GRS. It is not ZRS, because zone redundancy is not created by the failover, and it is not RA-GRS, because there is no secondary region to read from.",
+      "source": "Microsoft Learn — How customer-managed unplanned failover works (https://learn.microsoft.com/en-us/azure/storage/common/storage-failover-customer-managed-unplanned#redundancy-management-during-unplanned-failover-and-failback)"
     },
     {
       "id": "q440203_010",
@@ -602,24 +602,24 @@
       "id": "q440204_012",
       "skill_id": "sk440204",
       "type": "multiple_choice",
-      "question_es": "¿Cuándo es más apropiado utilizar Azure Active Directory e identidad en un proyecto empresarial?",
-      "question_en": "When is it most appropriate to use Azure Active Directory and Identity in an enterprise project?",
+      "question_es": "Una universidad quiere entregar a sus egresados diplomas digitales que guarden en sus propios dispositivos y que los empleadores puedan verificar de forma independiente. ¿Qué producto de Microsoft Entra encaja?",
+      "question_en": "A university wants to give graduates digital diplomas that they keep on their own devices and that employers can verify independently. Which Microsoft Entra product fits?",
       "options_es": [
-        "Cuando se busca reemplazar completamente al equipo de desarrollo con automatización",
-        "Solo cuando el presupuesto del proyecto es ilimitado y no hay restricciones de tiempo",
-        "Cuando se necesita la gestión de recursos y servicios en la nube de Azure con alta disponibilidad y cumplimiento normativo",
-        "Únicamente durante la fase de pruebas y no en producción"
+        "Microsoft Entra Internet Access",
+        "Microsoft Entra ID Protection",
+        "Microsoft Entra ID",
+        "Microsoft Entra Verified ID"
       ],
       "options_en": [
-        "When looking to completely replace the development team with automation",
-        "Only when the project budget is unlimited and there are no time constraints",
-        "When the management of cloud resources and services in Azure is needed with high availability and regulatory compliance",
-        "Only during the testing phase and not in production"
+        "Microsoft Entra Internet Access",
+        "Microsoft Entra ID Protection",
+        "Microsoft Entra ID",
+        "Microsoft Entra Verified ID"
       ],
-      "correct_index": 2,
-      "explanation_es": "Azure Active Directory e Identity es más apropiado cuando un proyecto empresarial necesita gestionar recursos y servicios en la nube de Azure con alta disponibilidad y cumplimiento normativo, ya que centraliza identidad, autenticación y control de acceso. No se trata de reemplazar al equipo de desarrollo, de tener presupuesto ilimitado, ni de usarlo solo en pruebas: es un servicio central también en producción.",
-      "explanation_en": "Azure Active Directory and Identity is most appropriate when an enterprise project needs to manage Azure cloud resources and services with high availability and regulatory compliance, since it centralizes identity, authentication and access control. It is not about replacing the development team, needing an unlimited budget, or testing-only use: it is a core production service.",
-      "source": "Microsoft Learn (https://learn.microsoft.com)"
+      "correct_index": 3,
+      "explanation_es": "Microsoft Entra Verified ID es un servicio de verificación de credenciales basado en estándares abiertos de identidad descentralizada (DID): la organización emite credenciales verificables que el usuario guarda en su dispositivo y presenta cuando hace falta, y quien las recibe puede comprobar al emisor, la fecha de emisión y el estado. Microsoft Entra Internet Access protege el acceso a recursos de internet, como aplicaciones SaaS y Microsoft 365, y no emite credenciales. Microsoft Entra ID Protection detecta e informa de riesgos basados en identidad y permite remediarlos, pero no emite diplomas. Microsoft Entra ID es el servicio base de identidad y acceso (autenticación, aplicación de directivas y protección), no el que emite credenciales verificables portables.",
+      "explanation_en": "Microsoft Entra Verified ID is a credential verification service based on open decentralized identity (DID) standards: an organization issues verifiable credentials that the user stores on a personal device and presents when needed, and the recipient can check the issuer, the issuance time and the status. Microsoft Entra Internet Access secures access to internet resources, such as SaaS apps and Microsoft 365, and does not issue credentials. Microsoft Entra ID Protection detects and reports identity-based risks and helps remediate them, but it does not issue diplomas. Microsoft Entra ID is the foundational identity and access management service (authentication, policy enforcement and protection), not the one that issues portable verifiable credentials.",
+      "source": "Microsoft Learn — What is Microsoft Entra? (https://learn.microsoft.com/en-us/entra/fundamentals/what-is-entra#secure-access-for-employees)"
     },
     {
       "id": "q4401062",
@@ -717,47 +717,47 @@
       "id": "q440205_013",
       "skill_id": "sk440205",
       "type": "multiple_choice",
-      "question_es": "En el contexto de Regiones y zonas de disponibilidad, ¿cuál de las siguientes afirmaciones es correcta?",
-      "question_en": "In the context of Regions and Availability Zones, which of the following statements is correct?",
+      "question_es": "¿Cuántas zonas de disponibilidad tiene como mínimo una región de Azure habilitada para zonas de disponibilidad?",
+      "question_en": "How many availability zones does an Azure region that is enabled for availability zones have at a minimum?",
       "options_es": [
-        "Regiones y zonas de disponibilidad permite optimizar recursos y mejorar la eficiencia mediante la automatización",
-        "No ofrece integración con otros servicios ni APIs externas",
-        "Su uso está limitado a organizaciones con menos de 50 empleados",
-        "Esta tecnología ha sido descontinuada y reemplazada por soluciones de código abierto"
+        "Al menos tres zonas de disponibilidad físicamente separadas",
+        "Exactamente dos zonas, una activa y otra en espera",
+        "Una sola zona compartida con la región emparejada",
+        "Al menos dos zonas, con una tercera añadida solo si se solicita"
       ],
       "options_en": [
-        "Regions and Availability Zones allows optimizing resources and improving efficiency through automation",
-        "It does not offer integration with other services or external APIs",
-        "Its use is limited to organizations with fewer than 50 employees",
-        "This technology has been discontinued and replaced by open-source solutions"
+        "At least three physically separate availability zones",
+        "Exactly two zones, one active and one on standby",
+        "A single zone shared with the paired region",
+        "At least two zones, with a third added only on request"
       ],
       "correct_index": 0,
-      "explanation_es": "Regiones y zonas de disponibilidad permiten optimizar recursos y mejorar la eficiencia mediante automatización, distribuyendo cargas de trabajo geográficamente y entre centros de datos independientes dentro de una región. No han sido descontinuadas, no están limitadas por tamaño de organización y sí se integran con otros servicios y APIs de Azure.",
-      "explanation_en": "Regions and Availability Zones let you optimize resources and improve efficiency through automation, distributing workloads geographically and across independent datacenters within a region. They have not been discontinued, are not limited by organization size, and do integrate with other Azure services and APIs.",
-      "source": "Microsoft Learn (https://learn.microsoft.com)"
+      "explanation_es": "Las regiones que admiten zonas de disponibilidad tienen siempre al menos tres zonas separadas, de modo que si cae una siguen funcionando las demás. Exactamente dos zonas, en pareja activa y en espera, no es como se definen las zonas y no cumpliría el mínimo de tres. Una sola zona compartida con la región emparejada es falso porque las zonas son ubicaciones separadas dentro de una misma región, no algo compartido entre regiones. Una tercera zona añadida solo a petición es falso porque el mínimo de tres forma parte de toda región con zonas.",
+      "explanation_en": "Regions that support availability zones always have at least three separate zones, so the loss of one zone leaves others running. Exactly two zones, an active/standby pair, is not how zones are defined and would not meet the three-zone minimum. A single zone shared with the paired region is wrong because zones are separate locations inside one region, not something shared across a region pair. A third zone added only on request is wrong because the minimum of three is part of every zone-enabled region.",
+      "source": "Microsoft Learn — Business continuity and disaster recovery for Azure Data Factory and Azure Synapse Analytics pipelines (https://learn.microsoft.com/en-us/azure/data-factory/pipelines-disaster-recovery#workflow)"
     },
     {
       "id": "q440205_014",
       "skill_id": "sk440205",
       "type": "multiple_choice",
-      "question_es": "¿Cuándo es más apropiado utilizar Regiones y zonas de disponibilidad en un proyecto empresarial?",
-      "question_en": "When is it most appropriate to use Regions and Availability Zones in an enterprise project?",
+      "question_es": "Una empresa aplica una Azure Policy que deniega los despliegues fuera de una lista de regiones permitidas y ahora quiere desplegar en una región más. ¿Qué debe hacer?",
+      "question_en": "A company enforces an Azure Policy that denies deployments outside a list of allowed regions, and now wants to deploy to one more region. What should it do?",
       "options_es": [
-        "Solo cuando el presupuesto del proyecto es ilimitado y no hay restricciones de tiempo",
-        "Cuando se necesita la gestión de recursos y servicios en la nube de Azure con alta disponibilidad y cumplimiento normativo",
-        "Únicamente durante la fase de pruebas y no en producción",
-        "Cuando se busca reemplazar completamente al equipo de desarrollo con automatización"
+        "Crear una suscripción nueva, ya que cada una está ligada a una sola región",
+        "Actualizar la asignación de la política para incluir la región nueva en la lista",
+        "Crear un grupo de administración para la región, pues los grupos dependen de ella",
+        "Reasignar los roles de RBAC, pues las asignaciones de rol dependen de la región"
       ],
       "options_en": [
-        "Only when the project budget is unlimited and there are no time constraints",
-        "When the management of cloud resources and services in Azure is needed with high availability and regulatory compliance",
-        "Only during the testing phase and not in production",
-        "When looking to completely replace the development team with automation"
+        "Create a new subscription, since each one is tied to a single region",
+        "Update the policy assignment so the new region joins the allowed list",
+        "Create a management group for the region, since groups are bound to regions",
+        "Reassign the RBAC roles, since role assignments are tied to a region"
       ],
       "correct_index": 1,
-      "explanation_es": "Usar Regiones y zonas de disponibilidad es más apropiado cuando un proyecto empresarial necesita gestionar recursos en Azure con alta disponibilidad y cumplimiento normativo, ya que las zonas protegen contra fallos de un único centro de datos. No se trata de un presupuesto ilimitado, de un uso exclusivo en pruebas, ni de reemplazar al equipo de desarrollo con automatización.",
-      "explanation_en": "Using Regions and Availability Zones is most appropriate when an enterprise project needs to manage Azure resources with high availability and regulatory compliance, since zones protect against a single datacenter failure. It is not about an unlimited budget, testing-only use, or replacing the development team with automation.",
-      "source": "Microsoft Learn (https://learn.microsoft.com)"
+      "explanation_es": "La asignación de la política contiene la lista de regiones permitidas, así que hay que actualizarla para permitir despliegues en la región nueva. No hace falta una suscripción nueva porque las suscripciones no están ligadas a una región. Un grupo de administración por región es falso porque los grupos de administración no dependen de una región y no conviene estructurarlos por regiones. Reasignar roles de RBAC es falso porque Azure RBAC tampoco depende de una región y no requiere ninguna acción.",
+      "explanation_en": "The policy assignment lists the allowed regions, so it must be updated to permit deployments to the new one. A new subscription is not needed because subscriptions are not tied to a region. A management group per region is wrong because management groups are not tied to a region and should not be structured by region. Reassigning RBAC roles is wrong because Azure RBAC is not tied to a region either, so it needs no action.",
+      "source": "Microsoft Learn — Landing zone regions (https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/ready/considerations/regions#add-a-new-region-to-an-existing-landing-zone)"
     },
     {
       "id": "q440205_015",
@@ -786,24 +786,24 @@
       "id": "q440205_016",
       "skill_id": "sk440205",
       "type": "multiple_choice",
-      "question_es": "¿Cómo se integra Regiones y zonas de disponibilidad con otros componentes del ecosistema?",
-      "question_en": "How does Regions and Availability Zones integrate with other components of the ecosystem?",
+      "question_es": "Una empresa añade una región de Azure nueva a su zona de aterrizaje. ¿Qué es cierto de sus zonas de Azure DNS?",
+      "question_en": "A company adds a new Azure region to its landing zone. What is true of its Azure DNS zones?",
       "options_es": [
-        "Solo mediante transferencia manual de archivos en formato propietario",
-        "Exclusivamente a través de correo electrónico y comunicación verbal entre equipos",
-        "No se integra con ningún otro servicio y funciona de forma completamente aislada",
-        "A través de APIs estándar, conectores nativos y servicios de mensajería administrados"
+        "Son recursos regionales y deben recrearse en la región nueva",
+        "Quedan ligadas a la región de la primera red virtual que las usa",
+        "Son recursos globales, por lo que no están ligados a una sola región de Azure",
+        "Deben duplicarse en cada región donde se ejecutan los recursos de los usuarios"
       ],
       "options_en": [
-        "Only through manual file transfer in proprietary format",
-        "Exclusively through email and verbal communication between teams",
-        "It does not integrate with any other service and operates in complete isolation",
-        "Through standard APIs, native connectors, and managed messaging services"
+        "They are regional resources and must be recreated in the new region",
+        "They are tied to the region of the first virtual network that links to them",
+        "They are global resources, so they aren't tied to a single Azure region",
+        "They must be duplicated in every region where users' resources run"
       ],
-      "correct_index": 3,
-      "explanation_es": "Regiones y zonas de disponibilidad se integran con el resto del ecosistema mediante APIs estándar, conectores nativos de otros servicios de Azure y servicios de mensajería administrados, permitiendo desplegar recursos redundantes entre zonas de forma coordinada. No dependen de transferencia manual de archivos, correo electrónico o aislamiento total respecto a otros servicios.",
-      "explanation_en": "Regions and Availability Zones integrate with the rest of the ecosystem through standard APIs, native connectors from other Azure services, and managed messaging services, enabling coordinated deployment of redundant resources across zones. They do not depend on manual file transfer, email, or total isolation from other services.",
-      "source": "Microsoft Learn (https://learn.microsoft.com)"
+      "correct_index": 2,
+      "explanation_es": "Las zonas de Azure DNS son recursos globales, por lo que añadir una región no exige ninguna acción sobre ellas. Considerarlas recursos regionales que hay que recrear es falso por la misma razón. Tampoco quedan ligadas a la región de la primera red virtual que las usa. Y no hace falta duplicarlas por región, porque una sola zona global sirve a todas las regiones.",
+      "explanation_en": "Azure DNS zones are global resources, so adding a region requires no action on them. Treating them as regional resources that must be recreated is wrong for the same reason. They are not bound to the region of the first virtual network that links to them. They also do not need to be duplicated per region, since one global zone serves every region.",
+      "source": "Microsoft Learn — Landing zone regions (https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/ready/considerations/regions#add-a-new-region-to-an-existing-landing-zone)"
     },
     {
       "id": "q440203_011",

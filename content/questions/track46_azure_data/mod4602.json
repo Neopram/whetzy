@@ -303,116 +303,116 @@
       "id": "q460201_011",
       "skill_id": "sk460201",
       "type": "multiple_choice",
-      "question_es": "¿Cuándo es más apropiado utilizar Bases de datos relacionales y SQL en un proyecto empresarial?",
-      "question_en": "When is it most appropriate to use Relational Databases and SQL in an enterprise project?",
+      "question_es": "Un equipo necesita guardar datos de tipo clave-valor en un producto de Azure SQL. ¿Cómo se pueden representar según la documentación?",
+      "question_en": "A team needs to store key-value data in an Azure SQL product. How can it be represented according to the documentation?",
       "options_es": [
-        "Cuando se necesita el almacenamiento, procesamiento y análisis de datos con alta disponibilidad y cumplimiento normativo",
-        "Cuando se busca reemplazar completamente al equipo de desarrollo con automatización",
-        "Únicamente durante la fase de pruebas y no en producción",
-        "Solo cuando el presupuesto del proyecto es ilimitado y no hay restricciones de tiempo"
+        "Con un tipo de dato clave-valor propio que Azure SQL incluye para ello",
+        "No se pueden guardar en Azure SQL; hace falta un servicio NoSQL independiente",
+        "Solo dentro de una única columna JSON, sin más columnas en la tabla",
+        "Con una tabla relacional estándar, sin necesidad de estructuras especiales"
       ],
       "options_en": [
-        "When the storage, processing, and analysis of data is needed with high availability and regulatory compliance",
-        "When looking to completely replace the development team with automation",
-        "Only during the testing phase and not in production",
-        "Only when the project budget is unlimited and there are no time constraints"
+        "With a dedicated key-value data type that Azure SQL includes for the purpose",
+        "They can't be stored in Azure SQL; a separate NoSQL service is required",
+        "Only inside a single JSON column, with no other columns in the table",
+        "With a standard relational table, with no need for any special structures"
       ],
-      "correct_index": 0,
-      "explanation_es": "Las bases de datos relacionales y SQL son la opción adecuada cuando un proyecto empresarial necesita almacenar, procesar y analizar datos estructurados con garantías de alta disponibilidad y cumplimiento normativo (por ejemplo, transacciones ACID y auditoría). Las demás opciones no describen un caso de uso técnico real: reemplazar al equipo de desarrollo, limitarse a pruebas o exigir presupuesto ilimitado no son criterios que determinen cuándo usar SQL.",
-      "explanation_en": "Relational databases and SQL are the right choice when an enterprise project needs to store, process, and analyze structured data with guarantees of high availability and regulatory compliance (e.g., ACID transactions and auditing). The other options do not describe a real technical use case: replacing the development team, restricting use to testing, or requiring an unlimited budget are not criteria that determine when to use SQL.",
-      "source": "Microsoft Learn (https://learn.microsoft.com)"
+      "correct_index": 3,
+      "explanation_es": "Los productos de Azure SQL no tienen tipos ni estructuras especializados para pares clave-valor, porque esas estructuras se pueden representar de forma nativa como tablas relacionales estándar. Por eso no existe un tipo de dato clave-valor propio al que recurrir. Tampoco hace falta un servicio NoSQL aparte: la propia tabla relacional resuelve el caso. Y la estructura no está limitada a una sola columna JSON: se puede personalizar sin restricciones y añadir columnas adicionales con valores relacionados con la clave.",
+      "explanation_en": "Azure SQL products have no specialized types or structures for key-value pairs, because those structures can be natively represented as standard relational tables. That is why there is no dedicated key-value data type to turn to. A separate NoSQL service isn't required either: the relational table itself covers the case. And the structure isn't limited to a single JSON column: it can be customized without constraints and extra columns can hold more values related to the key.",
+      "source": "Microsoft Learn — Multi-model capabilities (https://learn.microsoft.com/en-us/azure/azure-sql/multi-model-features#key-value-pairs)"
     },
     {
       "id": "q460201_012",
       "skill_id": "sk460201",
       "type": "multiple_choice",
-      "question_es": "En el contexto de Bases de datos relacionales y SQL, ¿cuál de las siguientes afirmaciones es correcta?",
-      "question_en": "In the context of Relational Databases and SQL, which of the following statements is correct?",
+      "question_es": "Un equipo quiere añadir una restricción UNIQUE a la columna NationalIDNumber de una tabla que ya contiene filas con números de identificación repetidos. ¿Qué ocurre?",
+      "question_en": "A team wants to add a UNIQUE constraint to the NationalIDNumber column of a table that already contains rows with repeated ID numbers. What happens?",
       "options_es": [
-        "Esta tecnología ha sido descontinuada y reemplazada por soluciones de código abierto",
-        "Su uso está limitado a organizaciones con menos de 50 empleados",
-        "No ofrece integración con otros servicios ni APIs externas",
-        "Bases de datos relacionales y SQL permite optimizar recursos y mejorar la eficiencia mediante la automatización"
+        "No se puede crear mientras existan valores duplicados en la columna",
+        "Se crea y solo se aplica a las filas que se inserten después",
+        "Se crea y se eliminan automáticamente las filas con valores duplicados",
+        "Se crea, pero queda deshabilitada hasta que se eliminen los duplicados"
       ],
       "options_en": [
-        "This technology has been discontinued and replaced by open-source solutions",
-        "Its use is limited to organizations with fewer than 50 employees",
-        "It does not offer integration with other services or external APIs",
-        "Relational Databases and SQL allows optimizing resources and improving efficiency through automation"
+        "It can't be created while duplicate values exist in the column",
+        "It is created and applies only to rows inserted afterward",
+        "It is created and rows with duplicate values are deleted automatically",
+        "It is created but stays disabled until the duplicates are removed"
       ],
-      "correct_index": 3,
-      "explanation_es": "Las bases de datos relacionales y SQL siguen siendo tecnología activa y ampliamente usada, y su valor principal es permitir optimizar recursos y automatizar tareas de gestión de datos (índices, procedimientos almacenados, triggers). Las demás opciones son falsas de forma verificable: SQL no ha sido descontinuado, no está limitado por tamaño de organización y sí se integra con APIs y otros servicios mediante conectores estándar (ODBC/JDBC, drivers nativos).",
-      "explanation_en": "Relational databases and SQL remain active, widely used technology, and their main value is enabling resource optimization and automating data-management tasks (indexes, stored procedures, triggers). The other options are verifiably false: SQL has not been discontinued, it is not limited by organization size, and it does integrate with APIs and other services through standard connectors (ODBC/JDBC, native drivers).",
-      "source": "Microsoft Learn (https://learn.microsoft.com)"
+      "correct_index": 0,
+      "explanation_es": "Según la guía de diseño de índices de SQL Server, un índice único, una restricción UNIQUE o una PRIMARY KEY no se pueden crear si ya existen valores de clave duplicados en los datos, así que primero hay que resolver los duplicados. No existe una creación que solo vigile las inserciones futuras: la restricción garantiza la unicidad de toda la columna. Tampoco elimina filas por su cuenta: crear una restricción no borra datos. Y no se crea en estado deshabilitado a la espera de limpiar los datos: la creación falla mientras haya duplicados.",
+      "explanation_en": "According to the SQL Server index design guide, a unique index, a UNIQUE constraint, or a PRIMARY KEY constraint can't be created if duplicate key values exist in the data, so the duplicates must be resolved first. There is no creation that only watches future inserts: the constraint guarantees uniqueness of the whole column. Nor does it delete rows on its own: creating a constraint never removes data. And it isn't created in a disabled state while waiting for the data to be cleaned: the creation fails as long as duplicates exist.",
+      "source": "Microsoft Learn — Index architecture and design guide (https://learn.microsoft.com/en-us/sql/relational-databases/sql-server-index-design-guide#unique-index-considerations)"
     },
     {
       "id": "q460202_013",
       "skill_id": "sk460202",
       "type": "multiple_choice",
-      "question_es": "Un equipo necesita implementar Azure SQL Database y SQL Managed Instance. ¿Cuál es la ventaja principal de este enfoque?",
-      "question_en": "A team needs to implement Azure SQL Database and SQL Managed Instance. What is the main advantage of this approach?",
+      "question_es": "Según la documentación, ¿qué capacidad adicional añade Azure SQL Managed Instance a los beneficios PaaS de Azure SQL Database?",
+      "question_en": "According to the documentation, what additional capability does Azure SQL Managed Instance add on top of the PaaS benefits of Azure SQL Database?",
       "options_es": [
-        "Requiere migración completa de todos los sistemas existentes antes de iniciar",
-        "Solo es compatible con un único proveedor de servicios en la nube",
-        "Aumenta significativamente los costos de infraestructura sin beneficios claros",
-        "Reduce la complejidad operativa y mejora la eficiencia del proceso"
+        "Acceso a nivel de sistema operativo al host",
+        "Compatibilidad nativa con red virtual en la instancia",
+        "Compatibilidad limitada a una parte de las funciones de SQL Server",
+        "Una migración que exige rediseñar cada base de datos"
       ],
       "options_en": [
-        "Requires complete migration of all existing systems before starting",
-        "Is only compatible with a single cloud service provider",
-        "Significantly increases infrastructure costs without clear benefits",
-        "Reduces operational complexity and improves process efficiency"
+        "Operating system-level access to the host",
+        "Native virtual network support for the instance",
+        "Compatibility with only a small subset of SQL Server features",
+        "A migration that requires redesigning every database"
       ],
-      "correct_index": 3,
-      "explanation_es": "El principal beneficio de usar Azure SQL Database y SQL Managed Instance es que, al ser servicios PaaS, reducen la complejidad operativa (parches, copias de seguridad, alta disponibilidad los gestiona Azure) y mejoran la eficiencia del equipo. Las demás opciones describen justo lo contrario de un servicio administrado: exigir migración total, atarse a un único proveedor o aumentar costes sin beneficio no son características de estos servicios.",
-      "explanation_en": "The main benefit of using Azure SQL Database and SQL Managed Instance is that, as PaaS offerings, they reduce operational complexity (Azure handles patching, backups, and high availability) and improve team efficiency. The other options describe the opposite of a managed service: requiring full migration, locking into a single provider, or raising costs with no benefit are not traits of these services.",
-      "source": "Microsoft Learn (https://learn.microsoft.com)"
+      "correct_index": 1,
+      "explanation_es": "La documentación indica que SQL Managed Instance ofrece todos los beneficios PaaS de Azure SQL Database y añade capacidades como la red virtual nativa. El acceso a nivel de sistema operativo corresponde a SQL Server en máquinas virtuales de Azure (IaaS), no a una opción PaaS como Managed Instance. La compatibilidad limitada es falsa: Managed Instance ofrece acceso completo a SQL Server y compatibilidad total de funciones. Exigir rediseñar cada base de datos también es falso: admite la migración desde local con cambios mínimos o nulos en las bases de datos.",
+      "explanation_en": "The documentation says SQL Managed Instance provides all the PaaS benefits of Azure SQL Database and adds capabilities such as native virtual network. Operating system-level access belongs to SQL Server on Azure VMs (IaaS), not to a PaaS option like Managed Instance. Limited compatibility is false: Managed Instance provides full SQL Server access and feature compatibility. Requiring a redesign of every database is also false: it supports migration from on-premises with minimal to no database changes.",
+      "source": "Microsoft Learn — What is Azure SQL? (https://learn.microsoft.com/en-us/azure/azure-sql/azure-sql-iaas-vs-paas-what-is-overview#azure-sql-managed-instance)"
     },
     {
       "id": "q460202_014",
       "skill_id": "sk460202",
       "type": "multiple_choice",
-      "question_es": "¿Cómo se integra Azure SQL Database y SQL Managed Instance con otros componentes del ecosistema?",
-      "question_en": "How does Azure SQL Database and SQL Managed Instance integrate with other components of the ecosystem?",
+      "question_es": "¿Cómo describe la documentación cuándo llegan a Azure SQL Database las capacidades más recientes de SQL Server respecto a las versiones de SQL Server?",
+      "question_en": "How does the documentation describe when the newest SQL Server capabilities become available in Azure SQL Database relative to SQL Server versions?",
       "options_es": [
-        "A través de APIs estándar, conectores nativos y servicios de mensajería administrados",
-        "Solo mediante transferencia manual de archivos en formato propietario",
-        "Exclusivamente a través de correo electrónico y comunicación verbal entre equipos",
-        "No se integra con ningún otro servicio y funciona de forma completamente aislada"
+        "Llegan a SQL Database solo después que a SQL Server",
+        "Siempre se publican a la vez en ambos productos",
+        "A menudo se publican primero en Azure SQL Database",
+        "Solo llegan con cada nueva versión mayor de SQL Server"
       ],
       "options_en": [
-        "Through standard APIs, native connectors, and managed messaging services",
-        "Only through manual file transfer in proprietary format",
-        "Exclusively through email and verbal communication between teams",
-        "It does not integrate with any other service and operates in complete isolation"
+        "They reach SQL Database only after SQL Server",
+        "They always ship at the same time in both products",
+        "They are often released first to Azure SQL Database",
+        "They only arrive with each new major SQL Server version"
       ],
-      "correct_index": 0,
-      "explanation_es": "Azure SQL Database y SQL Managed Instance se integran con el resto del ecosistema mediante APIs estándar (REST, drivers ODBC/JDBC), conectores nativos (Azure Data Factory, Logic Apps) y servicios de mensajería administrados como Service Bus o Event Grid. Las demás opciones son incorrectas porque contradicen el propósito de un servicio en la nube: no depende de transferencias manuales de archivos ni de comunicación humana, y sí se integra activamente con otros servicios.",
-      "explanation_en": "Azure SQL Database and SQL Managed Instance integrate with the rest of the ecosystem through standard APIs (REST, ODBC/JDBC drivers), native connectors (Azure Data Factory, Logic Apps), and managed messaging services such as Service Bus or Event Grid. The other options are wrong because they contradict the purpose of a cloud service: it does not rely on manual file transfers or human communication, and it actively integrates with other services.",
-      "source": "Microsoft Learn (https://learn.microsoft.com)"
+      "correct_index": 2,
+      "explanation_es": "La documentación afirma que las capacidades más recientes de SQL Server suelen publicarse primero en Azure SQL Database y después en las versiones de SQL Server. Decir que llegan solo después a SQL Database invierte el orden documentado. Decir que siempre salen a la vez en ambos productos contradice ese orden de publicación. Y vincularlas únicamente a cada versión mayor de SQL Server también es falso: la documentación dice que llegan antes a Azure SQL Database y solo después a las versiones de SQL Server.",
+      "explanation_en": "The documentation states that the newest SQL Server capabilities are often released first to Azure SQL Database and later to SQL Server versions. Saying they reach SQL Database only after SQL Server reverses the documented order. Saying they always ship at the same time in both products contradicts that release order. Tying them only to each new major SQL Server version is also false: the documentation says they reach Azure SQL Database first and only later arrive in SQL Server versions.",
+      "source": "Microsoft Learn — What is Azure SQL Database? (https://learn.microsoft.com/en-us/azure/azure-sql/database/sql-database-paas-overview)"
     },
     {
       "id": "q460203_015",
       "skill_id": "sk460203",
       "type": "multiple_choice",
-      "question_es": "¿Cuándo es más apropiado utilizar Azure Database for MySQL y PostgreSQL en un proyecto empresarial?",
-      "question_en": "When is it most appropriate to use Azure Database for MySQL and PostgreSQL in an enterprise project?",
+      "question_es": "Un trabajo de Azure Stream Analytics usa Azure Database for PostgreSQL como salida. ¿Dónde escribe el trabajo sus resultados?",
+      "question_en": "An Azure Stream Analytics job uses Azure Database for PostgreSQL as an output. Where does the job write its results?",
       "options_es": [
-        "Únicamente durante la fase de pruebas y no en producción",
-        "Solo cuando el presupuesto del proyecto es ilimitado y no hay restricciones de tiempo",
-        "Cuando se necesita el almacenamiento, procesamiento y análisis de datos con alta disponibilidad y cumplimiento normativo",
-        "Cuando se busca reemplazar completamente al equipo de desarrollo con automatización"
+        "Crea una base de datos nueva en el servidor en cada ejecución del trabajo",
+        "Escribe en un contenedor de blobs que PostgreSQL importa después",
+        "Crea la tabla de destino automáticamente la primera vez que se ejecuta",
+        "Escribe en una tabla que ya existe en una base de datos PostgreSQL"
       ],
       "options_en": [
-        "Only during the testing phase and not in production",
-        "Only when the project budget is unlimited and there are no time constraints",
-        "When the storage, processing, and analysis of data is needed with high availability and regulatory compliance",
-        "When looking to completely replace the development team with automation"
+        "It creates a new database on the server for each job run",
+        "It writes to a blob container that PostgreSQL then imports",
+        "It creates the target table automatically on the first job run",
+        "It writes into an existing table in a PostgreSQL database"
       ],
-      "correct_index": 2,
-      "explanation_es": "Azure Database for MySQL y PostgreSQL son adecuados cuando un proyecto empresarial necesita almacenar, procesar y analizar datos con alta disponibilidad y cumplimiento normativo, igual que cualquier otro servicio de base de datos relacional gestionado. Las opciones restantes no son criterios técnicos válidos: limitarlo a pruebas, exigir presupuesto ilimitado o buscar reemplazar al equipo de desarrollo no tienen relación con cuándo conviene usar estos motores.",
-      "explanation_en": "Azure Database for MySQL and PostgreSQL are appropriate when an enterprise project needs to store, process, and analyze data with high availability and regulatory compliance, just like any other managed relational database service. The remaining options are not valid technical criteria: restricting use to testing, requiring an unlimited budget, or trying to replace the development team have nothing to do with when these engines should be used.",
-      "source": "Microsoft Learn (https://learn.microsoft.com)"
+      "correct_index": 3,
+      "explanation_es": "Según la documentación, los trabajos de Stream Analytics escriben en una tabla existente de una base de datos PostgreSQL, por lo que la tabla debe existir de antemano. No crean una base de datos nueva en cada ejecución, no pasan por un contenedor de blobs que PostgreSQL importe después y tampoco crean la tabla de destino por su cuenta en la primera ejecución.",
+      "explanation_en": "According to the documentation, Stream Analytics jobs write to an existing table in a PostgreSQL database, so the table must already exist. They do not create a new database on each run, they do not go through a blob container that PostgreSQL imports afterwards, and they do not create the target table by themselves on the first run.",
+      "source": "Microsoft Learn — Azure Database for PostgreSQL output from Azure Stream Analytics (https://learn.microsoft.com/en-us/azure/stream-analytics/postgresql-database-output)"
     },
     {
       "id": "q460203_016",
@@ -441,93 +441,93 @@
       "id": "q460203_017",
       "skill_id": "sk460203",
       "type": "multiple_choice",
-      "question_es": "Un arquitecto de soluciones evalúa Azure Database for MySQL y PostgreSQL para un nuevo proyecto. ¿Qué factor debe considerar primero?",
-      "question_en": "A solutions architect evaluates Azure Database for MySQL and PostgreSQL for a new project. What factor should be considered first?",
+      "question_es": "Un equipo usa Azure Data Factory para copiar datos de una base de datos MySQL alojada en sus propios servidores, no en Azure Database for MySQL. ¿Qué conector corresponde según la fuente?",
+      "question_en": "A team uses Azure Data Factory to copy data from a MySQL database hosted on its own servers, not in Azure Database for MySQL. Which connector does the source point to?",
       "options_es": [
-        "Los requisitos de escalabilidad, rendimiento y costos a largo plazo del proyecto",
-        "El color del logotipo del servicio y su alineación con la marca corporativa",
-        "La cantidad de tutoriales disponibles en plataformas de video populares",
-        "La opinión personal del CEO sobre la tecnología sin análisis técnico previo"
+        "El conector genérico de MySQL para bases de datos locales o en la nube",
+        "El conector de Azure Database for MySQL, porque admite cualquier base MySQL",
+        "El conector de Azure SQL Database, porque admite cualquier base relacional",
+        "Ninguno; hay que exportar los datos a mano a Blob Storage antes"
       ],
       "options_en": [
-        "The scalability, performance, and long-term cost requirements of the project",
-        "The color of the service logo and its alignment with the corporate brand",
-        "The number of tutorials available on popular video platforms",
-        "The CEO's personal opinion about the technology without prior technical analysis"
+        "The generic MySQL connector for databases on-premises or in the cloud",
+        "The Azure Database for MySQL connector, because it accepts any MySQL database",
+        "The Azure SQL Database connector, because it accepts any relational database",
+        "None; the data must first be exported by hand to Blob Storage"
       ],
       "correct_index": 0,
-      "explanation_es": "Al evaluar Azure Database for MySQL y PostgreSQL para un nuevo proyecto, el factor técnico que debe considerarse primero son los requisitos de escalabilidad, rendimiento y coste a largo plazo, ya que determinan el nivel de servicio (SKU) y la configuración adecuados. Las demás opciones son irrelevantes técnicamente: el color del logotipo, la cantidad de tutoriales en video o la opinión personal sin análisis no son criterios de arquitectura.",
-      "explanation_en": "When evaluating Azure Database for MySQL and PostgreSQL for a new project, the technical factor that should be considered first is the project's scalability, performance, and long-term cost requirements, since they determine the right service tier (SKU) and configuration. The other options are technically irrelevant: the logo color, the number of video tutorials, or a personal opinion without analysis are not architecture criteria.",
-      "source": "Microsoft Learn (https://learn.microsoft.com)"
+      "explanation_es": "El conector genérico de MySQL sirve para copiar datos de una base MySQL local o en la nube, que es el caso del equipo. El conector de Azure Database for MySQL está especializado en ese servicio de Azure y no admite cualquier base MySQL. El conector de Azure SQL Database es para otro servicio y tampoco admite cualquier base relacional. Tampoco hace falta exportar a mano a Blob Storage, porque existe un conector para este origen.",
+      "explanation_en": "The generic MySQL connector is meant for copying data from a MySQL database located on-premises or in the cloud, which is the team's case. The Azure Database for MySQL connector is specialized for that Azure service and does not accept any MySQL database. The Azure SQL Database connector targets a different service and does not accept any relational database either. A manual export to Blob Storage is not required, because a connector exists for this source.",
+      "source": "Microsoft Learn — Copy and transform data in Azure Database for MySQL using Azure Data Factory or Synapse Analytics (https://learn.microsoft.com/en-us/azure/data-factory/connector-azure-database-for-mysql)"
     },
     {
       "id": "q460204_018",
       "skill_id": "sk460204",
       "type": "multiple_choice",
-      "question_es": "En el contexto de Normalización y diseño de esquemas, ¿cuál de las siguientes afirmaciones es correcta?",
-      "question_en": "In the context of Normalization and Schema Design, which of the following statements is correct?",
+      "question_es": "Una empresa compara sus sistemas OLTP con sus almacenes de datos OLAP. ¿Qué diferencia existe en la frecuencia con la que se actualizan los datos?",
+      "question_en": "A company compares its OLTP systems with its OLAP data stores. What is the difference in how often the data is updated?",
       "options_es": [
-        "Normalización y diseño de esquemas permite optimizar recursos y mejorar la eficiencia mediante la automatización",
-        "Su uso está limitado a organizaciones con menos de 50 empleados",
-        "Esta tecnología ha sido descontinuada y reemplazada por soluciones de código abierto",
-        "No ofrece integración con otros servicios ni APIs externas"
+        "Los almacenes OLAP se actualizan en tiempo real con cada transacción, igual que los OLTP",
+        "Los almacenes OLAP se refrescan a intervalos mucho más lentos que los sistemas OLTP",
+        "Los almacenes OLAP nunca se actualizan tras la carga inicial",
+        "Los sistemas OLTP se refrescan a intervalos más lentos que los almacenes OLAP"
       ],
       "options_en": [
-        "Normalization and Schema Design allows optimizing resources and improving efficiency through automation",
-        "Its use is limited to organizations with fewer than 50 employees",
-        "This technology has been discontinued and replaced by open-source solutions",
-        "It does not offer integration with other services or external APIs"
+        "OLAP stores refresh in real time with every transaction, just like OLTP systems do",
+        "OLAP data stores refresh at much slower intervals than OLTP systems do",
+        "OLAP data stores are never updated after the initial load",
+        "OLTP systems refresh at slower intervals than OLAP data stores do"
       ],
-      "correct_index": 0,
-      "explanation_es": "La normalización y el diseño de esquemas es una práctica vigente y su valor está en permitir optimizar recursos y mejorar la eficiencia (reduciendo redundancia y anomalías de actualización) mediante reglas sistemáticas (formas normales). Las demás opciones son falsas: no ha sido descontinuada, no depende del tamaño de la organización y sí se integra con otros servicios, ya que cualquier sistema que use una base de datos relacional se apoya en un esquema normalizado.",
-      "explanation_en": "Normalization and schema design is an active practice whose value lies in optimizing resources and improving efficiency (by reducing redundancy and update anomalies) through systematic rules (normal forms). The other options are false: it has not been discontinued, it does not depend on organization size, and it does integrate with other services, since any system using a relational database relies on a normalized schema.",
-      "source": "Microsoft Learn (https://learn.microsoft.com)"
+      "correct_index": 1,
+      "explanation_es": "Las transacciones actualizan constantemente los datos de los sistemas OLTP, mientras que los almacenes OLAP se refrescan a intervalos mucho más lentos, según las necesidades del negocio; por eso sirven para decisiones estratégicas y no para respuestas inmediatas. Es falso que se actualicen en tiempo real como OLTP, que nunca se actualicen tras la carga inicial (hay que planificar limpieza y orquestación para mantenerlos al día) o que la relación sea la inversa.",
+      "explanation_en": "Transactions constantly update data in OLTP systems, whereas OLAP data stores refresh at much slower intervals depending on business needs, so they suit strategic decisions rather than immediate responses. It is false that they update in real time like OLTP, that they are never updated after the initial load (cleansing and orchestration must be planned to keep them current), or that the relationship is the other way around.",
+      "source": "Microsoft Learn — Online analytical processing (https://learn.microsoft.com/en-us/azure/architecture/data-guide/relational-data/online-analytical-processing#challenges)"
     },
     {
       "id": "q460204_019",
       "skill_id": "sk460204",
       "type": "multiple_choice",
-      "question_es": "Un equipo necesita implementar Normalización y diseño de esquemas. ¿Cuál es la ventaja principal de este enfoque?",
-      "question_en": "A team needs to implement Normalization and Schema Design. What is the main advantage of this approach?",
+      "question_es": "Una tienda guarda indefinidamente el historial de todas sus transacciones en una única base de datos OLTP y las consultas se vuelven lentas. ¿Qué solución común describe la documentación?",
+      "question_en": "A shop stores the history of all its transactions indefinitely in a single OLTP database and queries become slow. What common solution does the documentation describe?",
       "options_es": [
-        "Reduce la complejidad operativa y mejora la eficiencia del proceso",
-        "Requiere migración completa de todos los sistemas existentes antes de iniciar",
-        "Aumenta significativamente los costos de infraestructura sin beneficios claros",
-        "Solo es compatible con un único proveedor de servicios en la nube"
+        "Mover el historial a tablas adicionales del mismo sistema OLTP en lugar de a otros sistemas",
+        "Dejar en el sistema OLTP solo el historial antiguo y trasladar a otros sistemas los datos del ejercicio fiscal actual",
+        "Conservar en el OLTP una ventana de tiempo relevante y trasladar el historial a un almacén de datos",
+        "Eliminar de forma permanente las transacciones antiguas sin conservarlas en otro sistema"
       ],
       "options_en": [
-        "Reduces operational complexity and improves process efficiency",
-        "Requires complete migration of all existing systems before starting",
-        "Significantly increases infrastructure costs without clear benefits",
-        "Is only compatible with a single cloud service provider"
+        "Move the history to additional tables in the same OLTP system instead of to other systems",
+        "Leave only the old history in the OLTP system and move the current fiscal year's data to other systems",
+        "Keep a relevant window of time in the OLTP system and offload the history to a data warehouse",
+        "Permanently delete the old transactions without keeping them in any other system"
       ],
-      "correct_index": 0,
-      "explanation_es": "Implementar una normalización y un diseño de esquemas adecuados reduce la complejidad operativa y mejora la eficiencia del proceso, al eliminar redundancias y dependencias que causan errores de mantenimiento. Las demás opciones describen justo lo contrario de este beneficio: no exige migrar todo el sistema de golpe, no depende de un único proveedor y no aumenta los costes de infraestructura sin motivo.",
-      "explanation_en": "Implementing proper normalization and schema design reduces operational complexity and improves process efficiency by eliminating redundancy and dependencies that cause maintenance errors. The other options describe the opposite of this benefit: it does not require migrating the whole system at once, it does not depend on a single provider, and it does not increase infrastructure costs without reason.",
-      "source": "Microsoft Learn (https://learn.microsoft.com)"
+      "correct_index": 2,
+      "explanation_es": "Almacenar el historial indefinidamente o demasiados datos en una tabla puede ralentizar las consultas, y la solución común es mantener en el OLTP una ventana de tiempo relevante (como el ejercicio fiscal actual) y trasladar el historial a otros sistemas, como un data mart o un almacén de datos. Mover el historial a tablas del mismo OLTP no lo traslada a otros sistemas, así que el sistema transaccional sigue cargado con todos los datos; invertir la ventana deja lo antiguo en el OLTP y saca lo actual; y borrar sin conservar no es trasladar el historial a otro sistema.",
+      "explanation_en": "Storing the history indefinitely or too much data in one table can slow queries, and the common solution is to keep a relevant window of time (such as the current fiscal year) in the OLTP system and offload historical data to other systems such as a data mart or data warehouse. Moving the history to tables in the same OLTP system does not offload it to other systems, so the transactional system stays loaded with all the data; reversing the window keeps the old data in OLTP and removes the current data; and deleting without keeping anything is not offloading the history to another system.",
+      "source": "Microsoft Learn — Online transaction processing (OLTP) (https://learn.microsoft.com/en-us/azure/architecture/data-guide/relational-data/online-transaction-processing#challenges)"
     },
     {
       "id": "q460204_020",
       "skill_id": "sk460204",
       "type": "multiple_choice",
-      "question_es": "Un arquitecto de soluciones evalúa Normalización y diseño de esquemas para un nuevo proyecto. ¿Qué factor debe considerar primero?",
-      "question_en": "A solutions architect evaluates Normalization and Schema Design for a new project. What factor should be considered first?",
+      "question_es": "Un equipo diseña una solución con Azure Table storage a partir de su modelo de dominio. ¿Cómo se compara el paso del modelo lógico al modelo físico NoSQL con el diseño de una base de datos relacional?",
+      "question_en": "A team designs an Azure Table storage solution from its domain model. How does mapping the logical data model to the physical NoSQL data model compare with designing a relational database?",
       "options_es": [
-        "La cantidad de tutoriales disponibles en plataformas de video populares",
-        "Los requisitos de escalabilidad, rendimiento y costos a largo plazo del proyecto",
-        "La opinión personal del CEO sobre la tecnología sin análisis técnico previo",
-        "El color del logotipo del servicio y su alineación con la marca corporativa"
+        "Es el mismo proceso, porque ambos diseños parten de una normalización que minimiza la redundancia de los datos",
+        "Se omite el modelo lógico, porque Azure Table storage no necesita identificar entidades",
+        "Solo cambia el lenguaje de consulta; el proceso de normalización es idéntico en ambos casos",
+        "Es un proceso distinto, pues el diseño relacional asume una normalización que minimiza la redundancia"
       ],
       "options_en": [
-        "The number of tutorials available on popular video platforms",
-        "The scalability, performance, and long-term cost requirements of the project",
-        "The CEO's personal opinion about the technology without prior technical analysis",
-        "The color of the service logo and its alignment with the corporate brand"
+        "It is the same process, because both designs start from a normalization that minimizes data redundancy",
+        "The logical model is skipped, because Azure Table storage does not need to identify entities",
+        "Only the query language changes; the normalization process is identical in both cases",
+        "It is a different process, since relational design assumes a normalization that minimizes redundancy"
       ],
-      "correct_index": 1,
-      "explanation_es": "Al evaluar la normalización y el diseño de esquemas para un nuevo proyecto, el factor que debe considerarse primero son los requisitos de escalabilidad, rendimiento y coste a largo plazo, porque determinan hasta qué forma normal conviene llevar el modelo y qué desnormalizaciones son aceptables. Las demás opciones (tutoriales en video, opinión sin análisis técnico, color del logotipo) no son criterios de diseño relevantes.",
-      "explanation_en": "When evaluating normalization and schema design for a new project, the factor that should be considered first is the scalability, performance, and long-term cost requirements, because they determine how far to normalize the model and which denormalizations are acceptable. The other options (video tutorials, an opinion without technical analysis, logo color) are not relevant design criteria.",
-      "source": "Microsoft Learn (https://learn.microsoft.com)"
+      "correct_index": 3,
+      "explanation_es": "La fuente indica que el proceso de pasar de un modelo lógico a uno físico basado en NoSQL es distinto del usado al diseñar una base de datos relacional, cuyo diseño asume una normalización que minimiza la redundancia. No es el mismo proceso, ni se omite el modelado (se usa para identificar entidades y relaciones del dominio), ni la diferencia se limita al lenguaje de consulta con una normalización idéntica.",
+      "explanation_en": "The source states that mapping from a logical data model to a physical NoSQL-based model is different from the process used when designing a relational database, whose design assumes a normalization that minimizes redundancy. It is not the same process, modeling is not skipped (it identifies the domain's entities and relationships), and the difference is not limited to the query language with identical normalization.",
+      "source": "Microsoft Learn — Modeling relationships (https://learn.microsoft.com/en-us/azure/storage/tables/table-storage-design-modeling)"
     },
     {
       "id": "q460204_021",
