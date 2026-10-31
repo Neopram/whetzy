@@ -76,4 +76,4 @@ Cada pantalla de `frontend/src/pages/` con la maqueta que la define:
 
 | Lámina | Pantallas | Estado |
 |---|---|---|
-| `derivadas/d1-primer-contacto.png` | Acceso (métodos y correo), correo verificado, ¿olvidaste tu contraseña?, revisa tu correo, contraseña nueva | pendiente de aprobación |
+| `derivadas/d1-primer-contacto.png` | Acceso (métodos y correo), correo verificado, ¿olvidaste tu contraseña?, revisa tu correo, contraseña nueva | aprobada por el dueño (31-10) y construida en el #384 |

@@ -3755,3 +3755,47 @@ Rama `claude/youthful-allen-i8k7zb-auditoria-tracks`, desde `origin/master` (no 
   - las ventajas reales de los planes, más largas;
   - el newsletter del pie;
   - «Comprobar», que no sale con una opción marcada de antemano.
+
+## 2026-10-31 — 53.18: ADR-88 y el primer contacto idéntico a la lámina derivada D1
+
+- **Decisiones del dueño:**
+  - «idéntico» es todo lo descrito en ADR-88;
+  - las pantallas sin maqueta se derivan (opción B);
+  - la lámina D1 queda **aprobada tal cual**;
+  - después de D1 va Hoy.
+- **Lámina D1:** `docs/design/neon/derivadas/d1-primer-contacto.{html,png}`. Se genera con
+  `scripts/disenio/render_laminas.cjs`.
+- **Construida:**
+  - **Acceso, vista de métodos:** marca en fila; tarjeta «Bienvenida» con la tagline como título y la nube con cubos
+    y escudo; pestañas en píldora; Google en su versión clara en los dos temas (sus guías lo permiten sobre fondo
+    oscuro); correo en neón.
+  - **Acceso, subvista de correo:** «‹ Otras opciones» arriba, campos translúcidos, idioma con borde cian y la
+    casilla de edad en línea.
+  - **Correo verificado:** el escudo con medalla sobre su pedestal.
+  - **¿Olvidaste tu contraseña?:** tarjeta con el candado.
+  - **Enlace enviado:** la nube con el libro.
+  - **Contraseña nueva:** tarjeta «Seguridad» con el escudo y la pista «Mínimo 8 caracteres».
+  - **Check dibujado de la serie 46:** sigue, junto al rótulo.
+- **Textos:**
+  - rótulos nuevos en ES y EN;
+  - `registerCta`, «Empezar a aprender»;
+  - `loginCta`, «Entrar» en ES y «Sign in» en EN, para no repetir el nombre de la pestaña «Log in»;
+  - `verifyEmail.success` se parte en título y cuerpo.
+- **Tests:**
+  - `fidelidad.d1` es nuevo;
+  - cambian, declarados: `authScreen.mfa`, por el texto; `neon.entrada`, por el campo
+    translúcido; `verifyEmailPage.lang` y `encabezados.errores`, por `successTitle`; `e2e/entrada.spec`, por
+    «Entrar» y «Sign in»;
+  - `visual.spec` gana `acceso-metodos`, `correo-verificado`, `olvide`, `olvide-enviado` y `contrasena-nueva`:
+    48 capturas con axe 0.
+- **Visual: el puntero.** `leccion` (oscuro, 390) y `quiz-salir` (ES, claro, 1280) fallaban unas veces sí y otras
+  no. La causa: tras el último clic, el ratón se quedaba encima de lo que aparecía en su sitio, y la captura salía
+  con hover o sin él. Ahora `visual.spec` lleva el puntero al borde derecho, a media altura, antes de capturar.
+  - Esas 3 referencias se regeneran: se habían grabado con hover.
+  - Las dos pantallas pasan 16/16 dos veces seguidas.
+  - La suite entera: 240/240 con axe.
+- **Verificación:**
+  - Vitest 1983/1983;
+  - `tsc` y oxlint, 0;
+  - `check_docs`, 0;
+  - las 5 mutaciones de `fidelidad.d1`, en rojo.

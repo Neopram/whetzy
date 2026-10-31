@@ -5,6 +5,8 @@ import { auth } from '../services/api';
 import { Button } from '../components/common/Button';
 import btn from '../components/common/Button.module.css';
 import styles from './AuthScreen.module.css';
+import { DecorPiece } from '../components/common/NeonArt';
+import { BrandMark } from '../components/common/BrandMark';
 import { Loading } from '../components/common/Loading';
 import { DrawnCheck } from '../components/common/DrawnCheck';
 
@@ -99,9 +101,21 @@ export function VerifyEmailPage({ token, lang }: Props) {
   if (status === 'ok') {
     return (
       <div className={styles.screen}>
-        {/* 46.15 A: el servidor confirmó el correo. */}
-        <DrawnCheck />
-        <h1 className={styles.notice}>{t('verifyEmail.success')}</h1>
+        <div className={styles.head}>
+          <span className={styles.logo}><BrandMark height={36} /></span>
+          <span className={styles.brandName}>Whet<span className={styles.brandAccent}>zy</span></span>
+        </div>
+        {/* 53.18 (lámina D1): el escudo con medalla sobre su pedestal. 46.15 A: el check
+            dibujado sigue, junto al rótulo, cuando el servidor confirma el correo. */}
+        <div className={styles.center}>
+          <span className={styles.centerArt} aria-hidden="true">
+            <DecorPiece name="escudo_medalla" size={210} className={styles.centerPiece} />
+            <DecorPiece name="pedestal_redondo" size={240} className={styles.pedestal} />
+          </span>
+          <p className={styles.eyebrow}><DrawnCheck />{t('verifyEmail.eyebrow')}</p>
+          <h1 className={styles.centerTitle}>{t('verifyEmail.successTitle')}</h1>
+          <p className={styles.heroText}>{t('verifyEmail.successBody')}</p>
+        </div>
         {/* Un enlace con el aspecto del Button común: navegar es un <a>, no un <button>. */}
         {signedIn ? (
           <a className={`${btn.btn} ${btn.primary} ${btn.lg} ${btn.full} ${styles.submit}`} href="/">

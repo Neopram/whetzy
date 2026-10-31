@@ -217,6 +217,30 @@ const startReadiness = (page: Page, trackId: string) =>
 const PANTALLAS: Pantalla[] = [
   { id: 'landing', signedIn: false, url: '/landing', abre: async () => {}, listo: 'h1' },
   { id: 'auth', signedIn: false, url: '/auth', abre: async () => {}, listo: 'form' },
+  // 53.18 (lámina derivada D1, ADR-88): el resto del primer contacto.
+  {
+    id: 'acceso-metodos', signedIn: false, url: '/auth', listo: '[class*="socialEmail"]', abre: async () => {},
+    extra: async (p) => { await p.route('**/api/v1/auth/oauth/providers', (r) => json(r, { providers: ['google'] })); },
+  },
+  {
+    id: 'correo-verificado', signedIn: false, url: '/verify-email?token=demo', listo: 'h1', abre: async () => {},
+    extra: async (p) => { await p.route('**/api/v1/auth/verify-email', (r) => json(r, { message: 'ok' })); },
+  },
+  {
+    id: 'olvide', signedIn: false, url: '/login', listo: 'form input[type="email"]',
+    abre: async (p) => { await p.getByRole('button', { name: /^(¿Olvidaste tu contraseña\?|Forgot your password\?)$/ }).click(); },
+  },
+  {
+    id: 'olvide-enviado', signedIn: false, url: '/login', listo: 'h1',
+    extra: async (p) => { await p.route('**/api/v1/auth/forgot-password', (r) => json(r, { message: 'ok' })); },
+    abre: async (p) => {
+      await p.getByRole('button', { name: /^(¿Olvidaste tu contraseña\?|Forgot your password\?)$/ }).click();
+      await p.locator('form input[type="email"]').fill('ana@correo.com');
+      await p.locator('form input[type="email"]').press('Enter');
+      await expect(p.getByRole('heading', { name: /^(Revisa tu correo|Check your email)$/ })).toBeVisible();
+    },
+  },
+  { id: 'contrasena-nueva', signedIn: false, url: '/reset-password?token=demo', listo: 'form', abre: async () => {} },
   { id: 'hoy', signedIn: true, url: '/', abre: async (p) => { await expect(p.getByTestId('home-next')).toBeVisible(); }, listo: '[data-testid="home-next"]' },
   {
     id: 'quiz-pregunta', signedIn: true, url: '/',
@@ -414,6 +438,13 @@ for (const lang of ['es', 'en'] as const) {
             await s.abre(page);
             await expect(page.locator(String(s.listo)).first()).toBeVisible({ timeout: 15_000 });
             await page.evaluate(() => document.fonts.ready);
+            // 53.18: el puntero fuera de la pantalla. Tras un clic se quedaba encima de lo que
+            // apareciera en su sitio («Probar este código» en `leccion`) y la captura salía con
+            // o sin hover según el reparto: un intermitente, no un cambio de la app.
+            // Borde derecho a media altura: a 390 y a 1280 cae en el margen vacío, fuera de la
+            // barra superior y de la inferior (en (0, 0) rozaba la cabecera).
+            const vp = page.viewportSize()!;
+            await page.mouse.move(vp.width - 1, Math.round(vp.height / 2));
             await page.waitForTimeout(500);
             // Cifras vivas (racha, XP, contadores, puestos): fijas por el mock, pero
             // enmascaradas igual para que un reparto nuevo de la liga no ensucie el diff.

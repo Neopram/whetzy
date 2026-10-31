@@ -5,6 +5,18 @@ Versioning: [Semantic Versioning](https://semver.org/)
 
 ---
 
+## [Unreleased] — 2026-10-31 (acceso con el diseño nuevo)
+
+**ES**
+
+- Crear cuenta, entrar, verificar el correo y recuperar la contraseña tienen el diseño nuevo: tarjeta destacada con su objeto 3D, pestañas en píldora y campos más claros.
+- El botón de Google se ve en su versión clara.
+
+**EN**
+
+- Sign-up, sign-in, email verification and password recovery get the new design: a featured card with its 3D object, pill tabs and clearer fields.
+- The Google button uses its light version.
+
 ## [Unreleased] — 2026-10-31 (la portada, a escala del diseño aprobado)
 
 **ES**
