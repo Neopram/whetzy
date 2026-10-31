@@ -354,18 +354,18 @@
       "options_es": [
         "Un almacén de datos, que transforma los datos durante el proceso ETL o ELT",
         "Un lago de datos, porque ofrece menor latencia que un almacén de datos",
-        "Un almacén de datos, que transforma los datos solo en el momento de cada consulta",
+        "Un lago de datos, porque transforma los datos en el momento de cada consulta, lo que añade latencia",
         "Un lago de datos, que aplica esquema en escritura (schema-on-write)"
       ],
       "options_en": [
         "A data warehouse, which transforms data during the ETL or ELT process",
         "A data lake, because it offers lower latency than a data warehouse",
-        "A data warehouse, which transforms the data only at the moment of each query",
+        "A data lake, because it transforms the data at the moment of each query, which adds latency",
         "A data lake, which applies schema-on-write when data is stored"
       ],
       "correct_index": 0,
-      "explanation_es": "Un almacén de datos está optimizado para consultas analíticas de alto rendimiento y ofrece baja latencia porque transforma los datos durante el proceso ETL o ELT, antes de que se consulten; por eso es ideal para BI e informes. Un lago de datos tiene mayor latencia, no menor, porque procesa los datos en el momento de la consulta. Un almacén que transformara los datos solo al consultar contradice su funcionamiento: esa transformación en la consulta (schema-on-read) es propia del lago, mientras que el almacén aplica schema-on-write. Y un lago de datos no aplica esquema en escritura, sino esquema en lectura sobre datos en bruto.",
-      "explanation_en": "A data warehouse is optimized for high-performance analytical queries and offers low latency because it transforms data during the ETL or ELT process, before anyone queries it; that makes it ideal for BI and reporting. A data lake has higher latency, not lower, because it processes data at query time. A warehouse that transformed data only when queried contradicts how it works: transformation at query time (schema-on-read) belongs to the lake, whereas the warehouse applies schema-on-write. And a data lake does not apply schema-on-write; it applies schema-on-read over raw data.",
+      "explanation_es": "Un almacén de datos está optimizado para consultas analíticas de alto rendimiento y ofrece baja latencia porque transforma los datos durante el proceso ETL o ELT, antes de que se consulten; por eso es ideal para BI e informes. Un lago de datos tiene mayor latencia, no menor, porque procesa los datos al consultarlos. Transformar los datos en el momento de cada consulta es precisamente lo que encarece la latencia del lago y no encaja con informes de BI de baja latencia. Y un lago de datos no aplica esquema en escritura (schema-on-write), propio del almacén, sino esquema en lectura (schema-on-read) sobre datos en bruto.",
+      "explanation_en": "A data warehouse is optimized for high-performance analytical queries and offers low latency because it transforms data during the ETL or ELT process, before anyone queries it; that makes it ideal for BI and reporting. A data lake has higher latency, not lower, because it processes data when it is queried. Transforming the data at the moment of each query is exactly what raises the lake's latency, so it does not suit low-latency BI reports. And a data lake does not apply schema-on-write, which belongs to the warehouse; it applies schema-on-read over raw data.",
       "source": "Microsoft Learn — What is a data lake? (https://learn.microsoft.com/en-us/azure/architecture/data-guide/scenarios/data-lake#event-streaming-and-iot-scenarios)"
     },
     {
@@ -493,17 +493,17 @@
         "Concentrar todas las cargas en un único almacén analítico",
         "Combinar varios almacenes analíticos complementarios según la carga",
         "Trasladar toda la carga a un almacén transaccional y prescindir del analítico",
-        "Elegir siempre el almacén con mayor volumen de datos para todo"
+        "Repartir las cargas entre réplicas idénticas del mismo almacén analítico"
       ],
       "options_en": [
         "Concentrate all workloads in one single analytical data store",
         "Combine several complementary analytical data stores by workload",
         "Move the whole workload to a transactional store exclusively",
-        "Always pick the store holding the largest data volume for everything"
+        "Spread the workloads across identical replicas of the same analytical store"
       ],
       "correct_index": 1,
-      "explanation_es": "Los casos complejos con cargas mixtas se atienden mejor combinando varios almacenes analíticos complementarios, que Fabric ofrece de forma integrada como plataforma unificada. Concentrar todas las cargas en un único almacén solo sirve para algunos casos de uso sencillos, no para los complejos con cargas mixtas. Trasladar todo a un almacén transaccional y prescindir del analítico deja sin cubrir las necesidades analíticas. Y elegir siempre el almacén con más volumen de datos no atiende a las capacidades y limitaciones que deben ajustarse a la carga.",
-      "explanation_en": "Complex use cases with mixed workloads are best served by combining several complementary analytical data stores, which Fabric offers readily as a unified platform. Concentrating all workloads in one store only suits some simpler use cases, not complex ones with mixed workloads. Moving everything to a transactional store and dropping the analytical one leaves the analytical needs uncovered. And always picking the store with the largest data volume ignores the capabilities and limitations that must be matched to the workload.",
+      "explanation_es": "Los casos complejos con cargas mixtas se atienden mejor combinando varios almacenes analíticos complementarios, que Fabric ofrece de forma integrada como plataforma unificada. Concentrar todas las cargas en un único almacén solo sirve para algunos casos de uso, no para los complejos con cargas mixtas. Trasladar todo a un almacén transaccional y prescindir del analítico deja sin cubrir las necesidades analíticas. Y repartir las cargas entre réplicas idénticas del mismo almacén no aprovecha capacidades distintas, cuando cada almacén aporta una combinación propia de capacidades y limitaciones que debe ajustarse a la carga.",
+      "explanation_en": "Complex use cases with mixed workloads are best served by combining several complementary analytical data stores, which Fabric offers readily as a unified platform. Concentrating all workloads in one store only suits some use cases, not complex ones with mixed workloads. Moving everything to a transactional store and dropping the analytical one leaves the analytical needs uncovered. And spreading the workloads across identical replicas of the same store does not draw on different capabilities, whereas each store brings its own blend of capabilities and limitations that must be matched to the workload.",
       "source": "Microsoft Learn — Choose an analytical data store in Microsoft Fabric (https://learn.microsoft.com/en-us/azure/architecture/data-guide/technology-choices/fabric-analytical-data-stores#conclusion)"
     },
     {
@@ -533,24 +533,24 @@
       "id": "q460104_010",
       "skill_id": "sk460104",
       "type": "multiple_choice",
-      "question_es": "¿Cómo mejoran las tecnologías en memoria de Azure SQL el rendimiento de las cargas de trabajo transaccionales, analíticas o mixtas?",
-      "question_en": "How do the in-memory technologies in Azure SQL improve the performance of transactional, analytical, or mixed workloads?",
+      "question_es": "En Azure, ¿cómo llegan los datos de un sistema OLTP, como Azure SQL Database, a un sistema OLAP?",
+      "question_en": "In Azure, how does data from an OLTP system such as Azure SQL Database reach an OLAP system?",
       "options_es": [
-        "Moviendo los datos procesados a un almacenamiento en frío más barato",
-        "Reemplazando el motor relacional por un almacén externo de clave-valor",
-        "Manteniendo en memoria los datos y compilando las consultas de forma nativa",
-        "Guardando siempre todos los datos en disco con la máxima compresión posible en cada tabla"
+        "El sistema OLAP lee en directo las tablas del OLTP y no guarda datos propios",
+        "Los usuarios escriben en el sistema OLAP, que después alimenta al sistema OLTP",
+        "Los datos del sistema OLTP se copian al OLAP, como Fabric o Analysis Services",
+        "El sistema OLAP sustituye al OLTP y asume también el registro de transacciones"
       ],
       "options_en": [
-        "Moving the processed data to cheaper cold storage",
-        "Replacing the relational engine with an external key-value store",
-        "Keeping the data in memory and natively compiling the queries",
-        "Always keeping all of the data on disk using maximum compression levels"
+        "The OLAP system reads the OLTP tables live and keeps no data of its own",
+        "Users write into the OLAP system, which then feeds the OLTP system",
+        "OLTP data is copied to an OLAP system like Fabric or Analysis Services",
+        "The OLAP system replaces the OLTP one and also records daily transactions"
       ],
       "correct_index": 2,
-      "explanation_es": "Las tecnologías en memoria mejoran el rendimiento manteniendo en memoria los datos que se van a procesar y compilando las consultas de forma nativa, además de usar procesamiento avanzado como el procesamiento por lotes. Mover los datos a almacenamiento en frío los aleja de la memoria, justo lo contrario. Sustituir el motor relacional por un almacén externo de clave-valor no forma parte de estas tecnologías, que operan dentro del propio motor. Y guardar todo en disco con compresión máxima no es un mecanismo en memoria.",
-      "explanation_en": "In-memory technologies improve performance by keeping the data to be processed in memory and by natively compiling the queries, along with advanced processing such as batch processing. Moving data to cold storage takes it away from memory, which is the opposite. Replacing the relational engine with an external key-value store is not part of these technologies, which work inside the engine itself. And keeping everything on disk with maximum compression is not an in-memory mechanism.",
-      "source": "Microsoft Learn — Optimize performance by using in-memory technologies in Azure SQL Database (https://learn.microsoft.com/en-us/azure/azure-sql/database/in-memory-oltp-overview#when-to-use-in-memory-technologies)"
+      "explanation_es": "En Azure, los datos de los sistemas OLTP, como Azure SQL Database, se copian a sistemas OLAP como Fabric o Analysis Services, donde quedan modelados para el análisis. Que el sistema OLAP lea en directo las tablas del OLTP sin guardar datos propios contradice la fuente, que habla de copiar los datos. El flujo no va de los usuarios al OLAP y de este al OLTP: la dirección es del OLTP al OLAP. Y el OLAP no sustituye al OLTP ni registra las transacciones diarias, tarea que corresponde a los sistemas transaccionales.",
+      "explanation_en": "In Azure, data in OLTP systems such as Azure SQL Database is copied into OLAP systems like Fabric or Analysis Services, where it is modeled for analysis. An OLAP system that reads the OLTP tables live and keeps no data of its own contradicts the source, which speaks of copying the data. The flow does not run from users into the OLAP system and from there to the OLTP one: the direction is from OLTP to OLAP. And the OLAP system neither replaces the OLTP one nor records daily transactions, which is the job of transactional systems.",
+      "source": "Microsoft Learn — Online analytical processing (https://learn.microsoft.com/en-us/azure/architecture/data-guide/relational-data/online-analytical-processing#olap-in-azure)"
     },
     {
       "id": "q460101_003",

@@ -226,8 +226,8 @@
         "With Amazon QuickSight, which generates the statistics on a dashboard"
       ],
       "correct_index": 2,
-      "explanation_es": "El trabajo de línea base calcula las restricciones de esquema y las estadísticas de cada característica con Deequ, una biblioteca de código abierto que corre sobre Apache Spark y sirve para medir la calidad de datos en conjuntos grandes. Athena, DataBrew y QuickSight no son las herramientas que Model Monitor usa para esta tarea.",
-      "explanation_en": "The baseline job computes schema constraints and statistics per feature with Deequ, an open-source library that runs on Apache Spark and measures data quality in large datasets. Athena, DataBrew and QuickSight are not the tools Model Monitor relies on for this task.",
+      "explanation_es": "El trabajo de línea base calcula las restricciones de esquema y las estadísticas de cada característica con Deequ, una biblioteca de código abierto que corre sobre Apache Spark y mide la calidad de datos en conjuntos grandes. Athena consulta datos guardados en Amazon S3, pero no calcula restricciones de línea base. DataBrew perfila datos de forma visual y queda fuera de Model Monitor. QuickSight solo visualiza estadísticas ya calculadas; no las genera dentro del trabajo de línea base.",
+      "explanation_en": "The baseline job computes schema constraints and statistics per feature with Deequ, an open-source library that runs on Apache Spark and measures data quality in large datasets. Athena queries data stored in Amazon S3, but it does not compute baseline constraints. DataBrew profiles data visually and sits outside Model Monitor. QuickSight only visualizes statistics that have already been computed; it does not generate them inside the baseline job.",
       "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/model-monitor-data-quality.html"
     },
     {
@@ -237,20 +237,20 @@
       "question_es": "Un equipo quiere vigilar un modelo en producción sin escribir código, pero quizá necesite más adelante un análisis propio. ¿Qué ofrece Model Monitor?",
       "question_en": "A team wants to watch a production model without writing code, but may later need an analysis of its own. What does Model Monitor offer?",
       "options_es": [
-        "Solo capacidades listas para usar; un análisis propio exige contratar otro servicio",
-        "Únicamente análisis programados a medida, sin capacidades listas para usar",
-        "Capacidades listas para usar solo en lotes, y análisis propio solo en tiempo real",
+        "Capacidades listas para usar, más un análisis propio que exige otro servicio aparte",
+        "Análisis a medida sin código, más capacidades listas que exigen programar",
+        "Capacidades listas para usar, más un análisis propio limitado a ajustar umbrales",
         "Capacidades listas sin código, más la opción de programar un análisis propio"
       ],
       "options_en": [
-        "Only ready-made capabilities; a custom analysis needs another service",
-        "Only tailor-made scheduled analyses, with no ready-made capabilities",
-        "Ready-made capabilities for batch only, and custom analysis for real-time only",
+        "Ready-made capabilities, plus a custom analysis needing a separate service",
+        "Tailor-made analysis without code, plus ready-made capabilities that require coding",
+        "Ready-made capabilities, plus a custom analysis limited to adjusting thresholds",
         "Ready-made capabilities needing no code, plus the option of a coded analysis"
       ],
       "correct_index": 3,
-      "explanation_es": "Model Monitor incluye capacidades de monitoreo ya preparadas que no requieren programar y, además, permite escribir código para un análisis personalizado cuando hace falta. No es cierto que solo exista la parte prefabricada, ni que todo deba programarse, ni que cada modalidad quede reservada a un tipo de despliegue distinto.",
-      "explanation_en": "Model Monitor includes ready-made monitoring capabilities that require no programming and also lets you write code for a customized analysis when needed. It is false that only the prebuilt part exists, that everything must be coded, or that each mode is reserved for a different kind of deployment.",
+      "explanation_es": "Model Monitor incluye capacidades de monitoreo ya preparadas que no requieren programar y, además, deja escribir código para un análisis personalizado cuando hace falta. Por eso es falso que el análisis propio dependa de otro servicio: se programa dentro de Model Monitor. También es falso que lo prefabricado exija programar y que lo a medida se haga sin código: ocurre al revés. Y el análisis propio no se limita a ajustar umbrales, porque se define con código.",
+      "explanation_en": "Model Monitor includes ready-made monitoring capabilities that require no programming and also lets you write code for a customized analysis when needed. So it is false that the custom analysis depends on another service: it is coded within Model Monitor. It is also false that the ready-made part requires programming and the tailor-made part needs no code: it is the other way around. And the custom analysis is not limited to adjusting thresholds, because it is defined through code.",
       "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/model-monitor.html"
     },
     {
@@ -349,8 +349,8 @@
       "id": "q430118_076",
       "skill_id": "sk430118",
       "type": "multiple_choice",
-      "question_es": "Un equipo detecta con SageMaker Clarify que una clase minoritaria está poco representada en su conjunto de datos y quiere mitigar el sesgo creando ejemplos nuevos de esa clase en vez de eliminar datos. ¿Qué técnica aparece en la documentación de Clarify con ese fin?",
-      "question_en": "A team uses SageMaker Clarify and finds that a minority class is under-represented in its dataset, and it wants to mitigate the bias by creating new examples of that class instead of removing data. Which technique does the Clarify documentation show for this purpose?",
+      "question_es": "Un equipo detecta con SageMaker Clarify que una clase minoritaria está poco representada en su conjunto de datos y quiere mitigar el sesgo reequilibrando esa clase sin eliminar datos. ¿Qué técnica aparece en la documentación de Clarify con ese fin?",
+      "question_en": "A team uses SageMaker Clarify and finds that a minority class is under-represented in its dataset, and it wants to mitigate the bias by rebalancing that class without removing data. Which technique does the Clarify documentation show for this purpose?",
       "options_es": [
         "Duplicar al azar las muestras de la clase mayoritaria",
         "SMOTE, que sintetiza ejemplos nuevos de la clase minoritaria",
@@ -364,8 +364,8 @@
         "Bayesian hyperparameter tuning to equalize the bias metrics"
       ],
       "correct_index": 1,
-      "explanation_es": "SMOTE (Synthetic Minority Over-sampling Technique) crea ejemplos sintéticos nuevos de la clase minoritaria y se combina con Clarify para mitigar el sesgo antes de volver a entrenar. Duplicar la clase mayoritaria agrandaría el desequilibrio en lugar de corregirlo. Quitar la columna del facet con PCA impediría medir el sesgo respecto a ese atributo, y ajustar hiperparámetros no cambia la composición de los datos que causa el desequilibrio.",
-      "explanation_en": "SMOTE (Synthetic Minority Over-sampling Technique) creates new synthetic examples of the minority class and is combined with Clarify to mitigate bias before retraining. Duplicating the majority class would enlarge the imbalance instead of correcting it. Removing the facet column with PCA would prevent measuring bias against that attribute, and tuning hyperparameters does not change the data composition that causes the imbalance.",
+      "explanation_es": "El cuaderno de ejemplo de Clarify para mitigar el sesgo combina SMOTE (Synthetic Minority Over-sampling Technique) con Clarify, entrena otro modelo y lo registra; SMOTE sintetiza ejemplos nuevos de la clase minoritaria. Duplicar la clase mayoritaria agrandaría el desequilibrio en lugar de corregirlo. Quitar la columna del facet con PCA impediría medir el sesgo respecto a ese atributo, y ajustar hiperparámetros no cambia la composición de los datos que causa el desequilibrio.",
+      "explanation_en": "The Clarify sample notebook on bias mitigation combines SMOTE (Synthetic Minority Over-sampling Technique) with Clarify, trains another model and registers it; SMOTE synthesizes new examples of the minority class. Duplicating the majority class would enlarge the imbalance instead of correcting it. Removing the facet column with PCA would prevent measuring bias against that attribute, and tuning hyperparameters does not change the data composition that causes the imbalance.",
       "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/clarify-configure-processing-jobs.html"
     },
     {
@@ -395,8 +395,8 @@
       "id": "q430118_078",
       "skill_id": "sk430118",
       "type": "multiple_choice",
-      "question_es": "Un científico de datos va a calcular con SageMaker Clarify la disparidad demográfica condicional (CDD). ¿Qué entrada, exigida solo por esa métrica, debe proporcionar además de los datos?",
-      "question_en": "A data scientist is going to compute Conditional Demographic Disparity (CDD) with SageMaker Clarify. Which input, required only by that metric, must be provided in addition to the data?",
+      "question_es": "Un científico de datos va a calcular con SageMaker Clarify la disparidad demográfica condicional (CDD). ¿Qué elemento, exigido solo por esa métrica, debe designarse para formar subgrupos?",
+      "question_en": "A data scientist is going to compute Conditional Demographic Disparity (CDD) with SageMaker Clarify. Which element, required only by that metric, must be designated to form subgroups?",
       "options_es": [
         "Un segundo modelo entrenado como referencia de la comparación",
         "Los valores de Shapley de cada característica, calculados de antemano",
@@ -410,8 +410,8 @@
         "A baseline dataset taken from the real traffic of the endpoint"
       ],
       "correct_index": 2,
-      "explanation_es": "La documentación define para CDD una variable de grupo: una columna categórica que reparte las muestras en grupos, y la señala como necesaria solo para esta métrica, por la paradoja de Simpson. Un segundo modelo de referencia y un conjunto de referencia del tráfico real no son la entrada propia de CDD, y los valores de Shapley pertenecen a la explicabilidad de las predicciones, no a esta métrica de sesgo.",
-      "explanation_en": "The documentation defines a group variable for CDD: a categorical column that splits the samples into groups, and marks it as needed only for this metric, because of Simpson's paradox. A second reference model and a baseline dataset from real traffic are not CDD's own input, and Shapley values belong to prediction explainability, not to this bias metric.",
+      "explanation_es": "La documentación define para CDD una variable de grupo: una columna categórica del conjunto de datos que reparte las muestras en subgrupos, y la señala como necesaria solo para esta métrica, por la paradoja de Simpson. Un segundo modelo de referencia y un conjunto de referencia del tráfico real no son la entrada propia de CDD, y los valores de Shapley pertenecen a la explicabilidad de las predicciones, no a esta métrica de sesgo.",
+      "explanation_en": "The documentation defines a group variable for CDD: a categorical column of the dataset that splits the samples into subgroups, and marks it as needed only for this metric, because of Simpson's paradox. A second reference model and a baseline dataset from real traffic are not CDD's own element, and Shapley values belong to prediction explainability, not to this bias metric.",
       "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/clarify-detect-data-bias.html"
     },
     {

@@ -142,24 +142,24 @@
       "id": "q4401031",
       "skill_id": "sk440201",
       "type": "multiple_choice",
-      "question_es": "¿Propósito de AKS?",
-      "question_en": "Purpose of AKS?",
+      "question_es": "Azure Advisor revisa las máquinas virtuales de una empresa para reducir costes. ¿Cuál de estas es una recomendación que puede ofrecer?",
+      "question_en": "Azure Advisor reviews a company's virtual machines to cut costs. Which of these is a recommendation it can offer?",
       "options_es": [
-        "BD según la especificación",
-        "Orquestar contenedores",
-        "Monitoreo",
-        "Crear VMs"
+        "Comprar instancias reservadas de máquinas virtuales para ahorrar frente al pago por uso",
+        "Aumentar el tamaño de las máquinas virtuales infrautilizadas para reducir el gasto mensual total",
+        "Dejar las máquinas virtuales en estado Detenido en lugar de desasignarlas",
+        "Evitar las máquinas Spot en cargas por lotes que toleran interrupciones"
       ],
       "options_en": [
-        "BD according to the specification",
-        "Orquestar contenedores",
-        "Monitoreo",
-        "Crear VMs"
+        "Buy reserved virtual machine instances to save money over pay-as-you-go",
+        "Increase the size of underutilized virtual machines to lower overall spending",
+        "Leave virtual machines in the Stopped state instead of deallocating them",
+        "Avoid Spot virtual machines for batch jobs that tolerate interruptions"
       ],
-      "correct_index": 1,
-      "explanation_es": "Azure Kubernetes Service (AKS) orquesta contenedores: automatiza su despliegue, escalado y administración a través de Kubernetes gestionado. No es una base de datos ni un servicio de monitoreo, y tampoco sirve para crear VMs directamente, aunque internamente use nodos que son VMs.",
-      "explanation_en": "Azure Kubernetes Service (AKS) orchestrates containers: it automates their deployment, scaling and management via managed Kubernetes. It is not a database or a monitoring service, and it is not for creating VMs directly, even though its nodes are VMs under the hood.",
-      "source": "Microsoft Learn: https://learn.microsoft.com/en-us/training/paths/azure-fundamentals/"
+      "correct_index": 0,
+      "explanation_es": "Entre las recomendaciones de Advisor para proceso está comprar instancias reservadas de máquinas virtuales, que cuestan menos que el pago por uso. Aumentar el tamaño de las máquinas infrautilizadas no ahorra: Advisor propone redimensionarlas a menos o apagarlas. Dejar una máquina en estado Detenido sigue facturándose porque el hardware continúa asignado; solo desasignarla libera el host. Y las máquinas Spot se aconsejan justo para cargas que toleran interrupciones, como el procesamiento por lotes, no se evitan en ellas.",
+      "explanation_en": "Among Advisor's compute recommendations is buying reserved virtual machine instances, which cost less than pay-as-you-go. Increasing the size of underutilized machines does not save money: Advisor suggests resizing them down or shutting them down. A machine left in the Stopped state is still billed because the hardware remains allocated; only deallocating it releases the host. And Spot machines are recommended precisely for workloads that tolerate interruptions, such as batch processing, so they are not to be avoided there.",
+      "source": "Microsoft Learn — Cost Optimization workbook (https://learn.microsoft.com/en-us/azure/advisor/advisor-workbook-cost-optimization#compute)"
     },
     {
       "id": "q4401032",
@@ -786,23 +786,23 @@
       "id": "q440205_016",
       "skill_id": "sk440205",
       "type": "multiple_choice",
-      "question_es": "Una empresa añade una región de Azure nueva a su zona de aterrizaje. ¿Qué es cierto de sus zonas de Azure DNS?",
-      "question_en": "A company adds a new Azure region to its landing zone. What is true of its Azure DNS zones?",
+      "question_es": "Una empresa despliega recursos en una región de Azure nueva. ¿Qué es cierto de sus zonas de Azure DNS?",
+      "question_en": "A company starts deploying resources in a new Azure region. What is true of its Azure DNS zones?",
       "options_es": [
-        "Son recursos regionales y deben recrearse en la región nueva",
+        "Son recursos regionales, por lo que deben recrearse en la región nueva",
         "Quedan ligadas a la región de la primera red virtual que las usa",
-        "Son recursos globales, por lo que no están ligados a una sola región de Azure",
-        "Deben duplicarse en cada región donde se ejecutan los recursos de los usuarios"
+        "Son recursos globales, por lo que no están ligados a una sola región",
+        "Deben duplicarse en cada región, porque cada una resuelve solo sus propios nombres"
       ],
       "options_en": [
-        "They are regional resources and must be recreated in the new region",
+        "They are regional resources, so they must be recreated in the new region",
         "They are tied to the region of the first virtual network that links to them",
-        "They are global resources, so they aren't tied to a single Azure region",
-        "They must be duplicated in every region where users' resources run"
+        "They are global resources, so they aren't tied to any single Azure region",
+        "They must be duplicated in every region, because each one resolves only its own names"
       ],
       "correct_index": 2,
-      "explanation_es": "Las zonas de Azure DNS son recursos globales, por lo que añadir una región no exige ninguna acción sobre ellas. Considerarlas recursos regionales que hay que recrear es falso por la misma razón. Tampoco quedan ligadas a la región de la primera red virtual que las usa. Y no hace falta duplicarlas por región, porque una sola zona global sirve a todas las regiones.",
-      "explanation_en": "Azure DNS zones are global resources, so adding a region requires no action on them. Treating them as regional resources that must be recreated is wrong for the same reason. They are not bound to the region of the first virtual network that links to them. They also do not need to be duplicated per region, since one global zone serves every region.",
+      "explanation_es": "Las zonas de Azure DNS son recursos globales y no están ligadas a una sola región de Azure, así que usar una región nueva no exige ninguna acción sobre ellas. Considerarlas recursos regionales que hay que recrear es falso por la misma razón. Tampoco quedan ligadas a la región de la primera red virtual que las usa, porque su alcance no depende de ninguna región. Y no hace falta duplicarlas por región: una sola zona global sirve a todas, sin que cada región resuelva únicamente sus propios nombres.",
+      "explanation_en": "Azure DNS zones are global resources and are not tied to a single Azure region, so using a new region requires no action on them. Treating them as regional resources that must be recreated is wrong for the same reason. They are not bound to the region of the first virtual network that links to them, because their scope does not depend on any region. And they do not need to be duplicated per region: one global zone serves all of them, with no region resolving only its own names.",
       "source": "Microsoft Learn — Landing zone regions (https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/ready/considerations/regions#add-a-new-region-to-an-existing-landing-zone)"
     },
     {

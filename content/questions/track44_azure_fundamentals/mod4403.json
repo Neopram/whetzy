@@ -533,24 +533,24 @@
       "id": "q440304_023",
       "skill_id": "sk440304",
       "type": "multiple_choice",
-      "question_es": "Una aplicación de la empresa necesita guardar de forma segura contraseñas, cadenas de conexión y certificados en lugar de dejarlos escritos en su código. ¿Qué servicio debe usar?",
-      "question_en": "A company application needs to securely store passwords, connection strings, and certificates instead of leaving them written in its code. Which service should it use?",
+      "question_es": "Un equipo quiere conservar las métricas de Azure Monitor durante más tiempo que su retención predeterminada, para analizarlas junto con los datos de registro. ¿Qué debe hacer?",
+      "question_en": "A team wants to keep Azure Monitor metrics for longer than their default retention period so it can analyze them together with log data. What should it do?",
       "options_es": [
-        "Azure Arc, que extiende la plataforma de Azure para administrar recursos locales, multinube y perimetrales",
-        "Workbooks, un lienzo flexible para el análisis de datos y la creación de informes visuales",
-        "Azure Managed Grafana, una plataforma de visualización de datos totalmente administrada",
-        "Key Vault, un servicio en la nube que sirve para almacenar y acceder de forma segura a secretos"
+        "Crear una regla de alerta sobre la métrica, que hace que Azure la conserve indefinidamente",
+        "Activar Application Insights en el recurso para ampliar la retención de las métricas de plataforma",
+        "Esperar a que Azure las archive por sí solo en una cuenta de almacenamiento",
+        "Crear una configuración de diagnóstico que las almacene en un área de trabajo de Log Analytics"
       ],
       "options_en": [
-        "Azure Arc, which extends the Azure platform to manage on-premises, multicloud, and edge resources",
-        "Workbooks, a flexible canvas for data analysis and rich visual reports",
-        "Azure Managed Grafana, a fully managed data visualization platform",
-        "Key Vault, a cloud service for securely storing and accessing secrets"
+        "Create an alert rule on the metric, which makes Azure keep it indefinitely",
+        "Enable Application Insights on the resource to extend the retention of platform metrics",
+        "Wait for Azure to archive them on its own into a storage account",
+        "Create a diagnostic setting that stores them in a Log Analytics workspace"
       ],
       "correct_index": 3,
-      "explanation_es": "Key Vault es un servicio en la nube para almacenar y acceder de forma segura a secretos como cadenas de conexión, contraseñas y certificados que usan las aplicaciones y los servicios. Azure Arc extiende la plataforma de Azure para administrar y gobernar recursos híbridos, locales y multinube desde un único plano de control, pero no guarda secretos. Workbooks ofrece un lienzo para analizar datos y crear informes visuales dentro de Azure Monitor. Azure Managed Grafana es una plataforma de visualización de datos, no un almacén de credenciales.",
-      "explanation_en": "Key Vault is a cloud service for securely storing and accessing secrets such as connection strings, passwords, and certificates used by applications and services. Azure Arc extends the Azure platform to manage and govern hybrid, on-premises, and multicloud resources from a single control plane, but it does not store secrets. Workbooks provides a canvas for analyzing data and building visual reports in Azure Monitor. Azure Managed Grafana is a data visualization platform, not a credential store.",
-      "source": "Microsoft Learn — Azure Monitor enterprise monitoring architecture (https://learn.microsoft.com/en-us/azure/azure-monitor/fundamentals/enterprise-monitoring-architecture#components)"
+      "explanation_es": "Si hace falta conservar las métricas más tiempo que su retención predeterminada, se crea una configuración de diagnóstico que las almacene en un área de trabajo de Log Analytics, donde se pueden analizar y correlacionar con los datos de registro. Una regla de alerta solo avisa cuando se cumple una condición y no modifica cuánto tiempo se guardan las métricas. Application Insights monitoriza el rendimiento de las aplicaciones y no amplía la retención de las métricas de plataforma de un recurso. Y Azure no archiva las métricas por su cuenta en una cuenta de almacenamiento: hay que configurar el destino de forma explícita.",
+      "explanation_en": "When metrics must be kept longer than their default retention period, you create a diagnostic setting that stores them in a Log Analytics workspace, where they can be analyzed and correlated with log data. An alert rule only notifies when a condition is met and does not change how long metrics are kept. Application Insights monitors application performance and does not extend the retention of a resource's platform metrics. And Azure does not archive metrics on its own into a storage account: the destination has to be configured explicitly.",
+      "source": "Microsoft Learn — Monitor your Azure cloud estate (https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/manage/monitor#monitor-cloud-resources)"
     },
     {
       "id": "q440304_024",
@@ -651,20 +651,20 @@
       "question_es": "Un equipo usa Change Analysis para averiguar qué cambios pueden haber causado una incidencia. ¿Qué eventos de un recurso identifica Resource Graph para ello?",
       "question_en": "A team uses Change Analysis to find out which changes may have caused an issue. Which resource events does Resource Graph identify for this purpose?",
       "options_es": [
-        "Solo cuándo se elimina un recurso, sin registrar creaciones ni actualizaciones",
-        "Los cambios de datos dentro de los recursos, hechos a través del plano de datos",
+        "Las alertas de rendimiento que genera cada recurso mientras está en funcionamiento",
+        "Los datos almacenados dentro de los recursos, como el contenido de una cuenta de almacenamiento",
         "Cuándo se crea, actualiza o elimina un recurso a través del plano de control de Resource Manager",
-        "Solo las actualizaciones de recursos que ya existen, sin registrar nunca su creación ni su eliminación"
+        "Las veces que cada usuario inicia sesión en el portal para administrar los recursos de la suscripción"
       ],
       "options_en": [
-        "Only when a resource is deleted, with no record of creations or updates",
-        "Changes to the data inside resources, made through the data plane",
+        "Performance alerts that each resource generates while it is up and running normally",
+        "The data stored inside the resources, such as the contents of a storage account",
         "When a resource is created, updated, or deleted through the Resource Manager control plane",
-        "Only updates to resources that already exist, with no record of their creation or their deletion"
+        "How many times each user signs in to the portal to manage the resources of the subscription"
       ],
       "correct_index": 2,
-      "explanation_es": "Resource Graph usa la funcionalidad Change Actor para identificar cuándo se crea, actualiza o elimina un recurso a través del plano de control de Azure Resource Manager. No se limita a las eliminaciones ni a las actualizaciones: cubre los tres tipos de evento. Y los cambios de datos dentro de los recursos pertenecen al plano de datos, no al plano de control del que habla la fuente.",
-      "explanation_en": "Resource Graph uses Change Actor functionality to identify when a resource is created, updated, or deleted through the Azure Resource Manager control plane. It is not limited to deletions or to updates: it covers all three event types. And changes to the data inside resources belong to the data plane, not to the control plane the source describes.",
+      "explanation_es": "Resource Graph usa la funcionalidad Change Actor para identificar cuándo se crea, actualiza o elimina un recurso a través del plano de control de Azure Resource Manager, y así Change Analysis ayuda a entender qué cambios pudieron causar una incidencia. Las alertas de rendimiento describen el comportamiento del recurso en funcionamiento, no los cambios sobre él. El contenido almacenado dentro de los recursos no es un cambio del recurso que se registre de esta manera. Y los inicios de sesión de los usuarios en el portal no son eventos de creación, actualización o eliminación de recursos.",
+      "explanation_en": "Resource Graph uses Change Actor functionality to identify when a resource is created, updated, or deleted through the Azure Resource Manager control plane, which is how Change Analysis helps explain which changes may have caused an issue. Performance alerts describe how a running resource behaves, not the changes made to it. The content stored inside resources is not a change to the resource tracked this way. And users signing in to the portal are not creation, update, or deletion events of resources.",
       "source": "Microsoft Learn — Azure Monitor data platform (https://learn.microsoft.com/en-us/azure/azure-monitor/fundamentals/data-platform#changes-tracked-with-azure-resource-graph)"
     },
     {

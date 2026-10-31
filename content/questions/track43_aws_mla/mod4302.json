@@ -102,13 +102,13 @@
         "Feature Store solo admite la ingesta por streaming; no existe una vía por lotes",
         "La ingesta por lotes solo llega al online store, mientras que el offline solo recibe streaming",
         "Repetir llamadas PutRecord desde el cliente, que Feature Store trata como ingesta por lotes",
-        "Un trabajo de SageMaker Processing que carga las features en el grupo en bloques"
+        "Un trabajo de SageMaker Processing que carga esas features en el grupo en bloques"
       ],
       "options_en": [
         "Feature Store only supports streaming ingestion; there is no batch route",
         "Batch ingestion reaches only the online store, while the offline store receives only streaming",
         "Repeating PutRecord calls from the client, which Feature Store treats as batch ingestion",
-        "A SageMaker Processing job that loads the features into the group in bulk"
+        "A SageMaker Processing job that loads those features into the group in bulk"
       ],
       "correct_index": 3,
       "explanation_es": "Feature Store admite dos vías de ingesta: streaming, con la llamada síncrona PutRecord, y lotes, con un trabajo de SageMaker Processing. Es falso que solo exista streaming, que los lotes se limiten al online store (alimentan el offline y también el online si el grupo se configuró para ambos) o que repetir PutRecord sea ingesta por lotes, pues eso es streaming.",
@@ -378,17 +378,17 @@
         "La hereda automáticamente a través de la cadena de trabajos padre",
         "La obtiene solo si el trabajo C usa los mismos datos y algoritmo",
         "La ignora salvo que el trabajo A se añada también como padre",
-        "La aplica con peso reducido porque A es abuelo de C"
+        "La conserva solo si A terminó en estado Completed"
       ],
       "options_en": [
         "It inherits that knowledge automatically through the parent chain",
         "It gets that knowledge only when job C uses the same data and algorithm",
         "It ignores that knowledge unless job A is also added as a parent",
-        "It applies it at reduced weight because A is a grandparent"
+        "It keeps that knowledge only if job A ended as Completed"
       ],
       "correct_index": 2,
-      "explanation_es": "El arranque en caliente no es recursivo: C solo aprovecha lo aprendido por sus padres directos, así que lo de A se ignora salvo que A se añada explícitamente como padre de C. No se hereda a través de la cadena, ni depende de que los datos y el algoritmo sean idénticos, ni existe un peso reducido para los abuelos: simplemente no se usa.",
-      "explanation_en": "Warm start is not recursive: job C only benefits from what its direct parents learned, so what job A learned is ignored unless A is explicitly added as a parent of C. It is not inherited along the chain, it does not depend on identical data and algorithm, and there is no reduced weight for grandparents: it is simply not used.",
+      "explanation_es": "El arranque en caliente no es recursivo: C solo aprovecha lo aprendido por sus padres directos, así que lo de A se ignora salvo que A se añada explícitamente como padre de C. No se hereda a través de la cadena, ni depende de que los datos y el algoritmo sean idénticos, ni depende del estado final de A: el estado terminal solo condiciona que un trabajo pueda ser padre, pero un trabajo que no es padre directo no aporta nada, termine como termine.",
+      "explanation_en": "Warm start is not recursive: job C only benefits from what its direct parents learned, so what job A learned is ignored unless A is explicitly added as a parent of C. It is not inherited along the chain, it does not depend on identical data and algorithm, and it does not depend on how A ended: a terminal state only matters for a job to be allowed as a parent, but a job that is not a direct parent contributes nothing, however it ended.",
       "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/automatic-model-tuning-warm-start.html"
     },
     {

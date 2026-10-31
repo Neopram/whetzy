@@ -539,13 +539,13 @@
         "OCR de Azure Vision, que extrae texto impreso y manuscrito de imágenes y documentos",
         "Content Safety, que modera el contenido de imágenes y texto por motivos de seguridad",
         "Video Indexer, el servicio al que se recurre para el análisis avanzado de contenido de vídeo",
-        "Azure Machine Learning AutoML, que entrena modelos de imagen personalizados con tus imágenes etiquetadas"
+        "Azure Machine Learning AutoML, que entrena modelos de imagen personalizados con imágenes etiquetadas"
       ],
       "options_en": [
         "Azure Vision OCR, which extracts printed and handwritten text from images and documents",
         "Content Safety, which moderates image and text content for safety purposes",
         "Video Indexer, the service to turn to for advanced analysis of video content",
-        "Azure Machine Learning AutoML, which trains custom image models from your own labeled images"
+        "Azure Machine Learning AutoML, which trains custom image models from labeled images"
       ],
       "correct_index": 2,
       "explanation_es": "La documentación de Azure Vision indica que el análisis avanzado de vídeo, como la transcripción, la traducción o el resumen de contenido, no es tarea de Azure Vision y que para ello se usa Video Indexer. El OCR de Azure Vision solo extrae texto impreso y manuscrito de imágenes y documentos, Content Safety se dedica a moderar contenido por seguridad y AutoML entrena modelos de imagen personalizados con imágenes etiquetadas; ninguno transcribe, traduce ni resume vídeo.",
@@ -1073,11 +1073,11 @@
       "options_en": [
         "The model is deterministic, so the difference means that one of the two runs failed",
         "The model changes its weights after every request and learns from the earlier prompt it received",
-        "Its responses are nondeterministic: the same prompt often returns different results on each run",
+        "Its responses are nondeterministic, so the same prompt often returns different results",
         "It only happens with long prompts; with a short prompt the response is always identical on every run"
       ],
       "correct_index": 2,
-      "explanation_es": "Las respuestas de un modelo de lenguaje son no deterministas: el mismo prompt devuelve con frecuencia resultados distintos, y eso es una propiedad normal del modelo y no un error. Decir que el modelo es determinista contradice la fuente, y por eso una diferencia no implica que una ejecución fallara. Afirmar que el modelo cambia sus pesos tras cada solicitud es falso, porque los pesos se ajustan durante el entrenamiento y no al responder. Limitar la variación a los prompts largos también es falso, porque la no determinación afecta al mismo prompt sea cual sea su longitud.",
+      "explanation_es": "Las respuestas de un modelo de lenguaje son no deterministas: el mismo prompt devuelve con frecuencia resultados distintos, y eso es una propiedad normal del modelo y no un error. Decir que el modelo es determinista contradice la fuente, y por eso una diferencia no implica que una ejecución fallara. Afirmar que el modelo cambia sus pesos tras cada solicitud es falso, porque los pesos se ajustan durante el entrenamiento y no al responder. Limitar la variación a los prompts largos también es falso, porque el no determinismo afecta al mismo prompt sea cual sea su longitud.",
       "explanation_en": "Language model responses are nondeterministic: the same prompt often returns different results, which is a normal property of the model and not a fault. Saying the model is deterministic contradicts the source, so a difference does not mean one run failed. Claiming the model changes its weights after every request is false, because weights are adjusted during training and not while answering. Restricting the variation to long prompts is also false, because nondeterminism applies to the same prompt whatever its length.",
       "source": "Microsoft Learn — Large language model end-to-end evaluation (https://learn.microsoft.com/en-us/azure/architecture/ai-ml/guide/rag/rag-llm-evaluation-phase#language-model-evaluation-metrics)"
     },
@@ -1085,24 +1085,24 @@
       "id": "q450502_049",
       "skill_id": "sk450502",
       "type": "multiple_choice",
-      "question_es": "Según la guía de arquitectura de Azure, ¿qué determina el tamaño de un modelo de lenguaje?",
-      "question_en": "According to Azure architecture guidance, what determines the size of a language model?",
+      "question_es": "Un equipo cambia su modelo por uno que admite llamadas a funciones (function calling). ¿Qué cambia en su lógica de orquestación?",
+      "question_en": "A team switches its model to one that supports function calling. What changes in its orchestration logic?",
       "options_es": [
-        "La longitud de la ventana de contexto que acepta en cada solicitud",
-        "El número de idiomas en los que es capaz de generar texto",
-        "La cantidad de ejemplos usados para ajustarlo a una tarea concreta",
-        "El número de parámetros, o pesos, que ajusta al entrenarse"
+        "La llamada devuelve siempre texto final que se entrega tal cual a quien llama",
+        "No cambia nada, porque el modelo ejecuta por sí mismo las funciones que elige",
+        "Solo cambia el nombre del modelo en la configuración, sin tocar la lógica",
+        "La llamada devuelve una función que la lógica de orquestación debe invocar"
       ],
       "options_en": [
-        "The length of the context window that it accepts in each request",
-        "The number of languages in which it is able to generate text",
-        "The number of examples used to adapt it to a specific task",
-        "The number of weights, or parameters, adjusted during training"
+        "The call still returns final text that is handed back to the caller as is",
+        "Nothing changes, because the model itself executes the functions it chooses",
+        "Only the model name changes in the configuration, with no logic changes",
+        "The call returns a function that the orchestration logic must then invoke"
       ],
       "correct_index": 3,
-      "explanation_es": "El tamaño de un modelo de lenguaje lo determina su número de parámetros o pesos, que el modelo ajusta durante el entrenamiento; cuantos más tiene, más complejo y expresivo es, pero también más caro de entrenar y usar. La longitud de la ventana de contexto no define el tamaño según la guía, que lo atribuye a los parámetros. El número de idiomas no interviene en esa definición. La cantidad de ejemplos con que se ajusta un modelo preentrenado a una tarea tampoco define su tamaño, porque ese ajuste se hace sobre conjuntos pequeños sin cambiar la definición de tamaño por parámetros.",
-      "explanation_en": "The size of a language model is determined by its number of parameters, or weights, which the model adjusts during training; the more it has, the more complex and expressive it is, but also the more expensive to train and use. The context window length does not define size according to the guidance, which attributes it to parameters. The number of languages plays no part in that definition. The number of examples used to adapt a pretrained model to a task does not define its size either, because that adaptation uses small datasets and leaves the parameter-based definition of size unchanged.",
-      "source": "Microsoft Learn — AI technology overview (https://learn.microsoft.com/en-us/azure/architecture/ai-ml/ai-overview#language-models)"
+      "explanation_es": "Con function calling, la llamada al modelo devuelve una función que la lógica de orquestación debe invocar, así que esa lógica tiene que cambiar. Con el modelo anterior el resultado se podía devolver directamente al llamador, pero ya no es el caso. Tampoco es cierto que el modelo ejecute las funciones por sí mismo: quien las llama es la orquestación. Y no basta con cambiar el nombre del modelo en la configuración, porque la fuente señala que este tipo de actualización exige modificar la lógica de orquestación.",
+      "explanation_en": "With function calling, the call to the model returns a function that the orchestration logic must call, so that logic has to change. With the old model the result could be returned directly to the caller, which is no longer the case. It is also untrue that the model executes the functions itself: the orchestration is what calls them. And changing only the model name in the configuration is not enough, because the source says this kind of update requires changes to the orchestration logic.",
+      "source": "Microsoft Learn — Design to support foundation model life cycles (https://learn.microsoft.com/en-us/azure/architecture/ai-ml/guide/manage-foundation-models-lifecycle#breadth-of-change-for-model-updates)"
     },
     {
       "id": "q450101_004",

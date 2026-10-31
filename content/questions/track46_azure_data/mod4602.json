@@ -326,8 +326,8 @@
       "id": "q460201_012",
       "skill_id": "sk460201",
       "type": "multiple_choice",
-      "question_es": "Un equipo quiere añadir una restricción UNIQUE a la columna NationalIDNumber de una tabla que ya contiene filas con números de identificación repetidos. ¿Qué ocurre?",
-      "question_en": "A team wants to add a UNIQUE constraint to the NationalIDNumber column of a table that already contains rows with repeated ID numbers. What happens?",
+      "question_es": "Un equipo quiere añadir una restricción UNIQUE a una columna de una tabla que ya contiene filas con valores repetidos en esa columna. ¿Qué ocurre?",
+      "question_en": "A team wants to add a UNIQUE constraint to a column of a table that already contains rows with repeated values in that column. What happens?",
       "options_es": [
         "No se puede crear mientras existan valores duplicados en la columna",
         "Se crea y solo se aplica a las filas que se inserten después",
@@ -352,20 +352,20 @@
       "question_es": "Según la documentación, ¿qué capacidad adicional añade Azure SQL Managed Instance a los beneficios PaaS de Azure SQL Database?",
       "question_en": "According to the documentation, what additional capability does Azure SQL Managed Instance add on top of the PaaS benefits of Azure SQL Database?",
       "options_es": [
-        "Acceso a nivel de sistema operativo al host",
-        "Compatibilidad nativa con red virtual en la instancia",
-        "Compatibilidad limitada a una parte de las funciones de SQL Server",
-        "Una migración que exige rediseñar cada base de datos"
+        "Control del sistema operativo de la máquina virtual que aloja la instancia",
+        "Compatibilidad nativa con red virtual en la propia instancia",
+        "Facturación por consulta, sin recursos compartidos",
+        "Un modelo de datos solo no relacional, sin compatibilidad con T-SQL"
       ],
       "options_en": [
-        "Operating system-level access to the host",
-        "Native virtual network support for the instance",
-        "Compatibility with only a small subset of SQL Server features",
-        "A migration that requires redesigning every database"
+        "Control of the operating system of the virtual machine hosting the instance",
+        "Native virtual network support for the instance itself",
+        "Billing per executed query, with no shared resources",
+        "A non-relational-only data model, with no T-SQL compatibility"
       ],
       "correct_index": 1,
-      "explanation_es": "La documentación indica que SQL Managed Instance ofrece todos los beneficios PaaS de Azure SQL Database y añade capacidades como la red virtual nativa. El acceso a nivel de sistema operativo corresponde a SQL Server en máquinas virtuales de Azure (IaaS), no a una opción PaaS como Managed Instance. La compatibilidad limitada es falsa: Managed Instance ofrece acceso completo a SQL Server y compatibilidad total de funciones. Exigir rediseñar cada base de datos también es falso: admite la migración desde local con cambios mínimos o nulos en las bases de datos.",
-      "explanation_en": "The documentation says SQL Managed Instance provides all the PaaS benefits of Azure SQL Database and adds capabilities such as native virtual network. Operating system-level access belongs to SQL Server on Azure VMs (IaaS), not to a PaaS option like Managed Instance. Limited compatibility is false: Managed Instance provides full SQL Server access and feature compatibility. Requiring a redesign of every database is also false: it supports migration from on-premises with minimal to no database changes.",
+      "explanation_es": "La documentación indica que SQL Managed Instance ofrece todos los beneficios PaaS de Azure SQL Database y añade capacidades como la red virtual nativa. Controlar el sistema operativo de la máquina virtual corresponde a SQL Server en máquinas virtuales de Azure (IaaS), no a una opción PaaS como Managed Instance. La facturación por consulta sin recursos compartidos contradice la fuente: Managed Instance es un conjunto de bases de datos de sistema y de usuario con recursos compartidos. Un modelo solo no relacional sin T-SQL también es falso: Managed Instance ofrece las funciones y la compatibilidad de SQL Server.",
+      "explanation_en": "The documentation says SQL Managed Instance provides all the PaaS benefits of Azure SQL Database and adds capabilities such as native virtual network. Controlling the operating system of the virtual machine belongs to SQL Server on Azure VMs (IaaS), not to a PaaS option like Managed Instance. Billing per query with no shared resources contradicts the source: Managed Instance is a collection of system and user databases with a shared set of resources. A non-relational-only model without T-SQL is also false: Managed Instance provides SQL Server features and compatibility.",
       "source": "Microsoft Learn — What is Azure SQL? (https://learn.microsoft.com/en-us/azure/azure-sql/azure-sql-iaas-vs-paas-what-is-overview#azure-sql-managed-instance)"
     },
     {
@@ -444,20 +444,20 @@
       "question_es": "Un equipo usa Azure Data Factory para copiar datos de una base de datos MySQL alojada en sus propios servidores, no en Azure Database for MySQL. ¿Qué conector corresponde según la fuente?",
       "question_en": "A team uses Azure Data Factory to copy data from a MySQL database hosted on its own servers, not in Azure Database for MySQL. Which connector does the source point to?",
       "options_es": [
-        "El conector genérico de MySQL para bases de datos locales o en la nube",
-        "El conector de Azure Database for MySQL, porque admite cualquier base MySQL",
-        "El conector de Azure SQL Database, porque admite cualquier base relacional",
-        "Ninguno; hay que exportar los datos a mano a Blob Storage antes"
+        "El conector genérico de MySQL, pensado para bases locales o en la nube",
+        "El conector especializado de Azure Database for MySQL",
+        "El conector de Azure SQL Database, propio de bases relacionales",
+        "Ninguno; antes hay que migrar la base a Azure Database for MySQL Flexible Server"
       ],
       "options_en": [
-        "The generic MySQL connector for databases on-premises or in the cloud",
-        "The Azure Database for MySQL connector, because it accepts any MySQL database",
-        "The Azure SQL Database connector, because it accepts any relational database",
-        "None; the data must first be exported by hand to Blob Storage"
+        "The generic MySQL connector, meant for on-premises or cloud databases",
+        "The specialized Azure Database for MySQL connector",
+        "The Azure SQL Database connector, meant for relational databases",
+        "None; the database must first be migrated to Azure Database for MySQL Flexible Server"
       ],
       "correct_index": 0,
-      "explanation_es": "El conector genérico de MySQL sirve para copiar datos de una base MySQL local o en la nube, que es el caso del equipo. El conector de Azure Database for MySQL está especializado en ese servicio de Azure y no admite cualquier base MySQL. El conector de Azure SQL Database es para otro servicio y tampoco admite cualquier base relacional. Tampoco hace falta exportar a mano a Blob Storage, porque existe un conector para este origen.",
-      "explanation_en": "The generic MySQL connector is meant for copying data from a MySQL database located on-premises or in the cloud, which is the team's case. The Azure Database for MySQL connector is specialized for that Azure service and does not accept any MySQL database. The Azure SQL Database connector targets a different service and does not accept any relational database either. A manual export to Blob Storage is not required, because a connector exists for this source.",
+      "explanation_es": "Según la fuente, para copiar datos de una base MySQL genérica, local o en la nube, se usa el conector de MySQL, que es el caso del equipo. El conector de Azure Database for MySQL está especializado en ese servicio de Azure (Single Server y Flexible Server), así que no corresponde a un servidor propio. El conector de Azure SQL Database es para otro servicio y no sirve para un origen MySQL. Tampoco hace falta migrar la base a Azure antes, porque ya existe un conector para este origen.",
+      "explanation_en": "According to the source, to copy data from a generic MySQL database, on-premises or in the cloud, you use the MySQL connector, which is the team's case. The Azure Database for MySQL connector is specialized for that Azure service (Single Server and Flexible Server), so it does not fit a self-hosted server. The Azure SQL Database connector targets a different service and does not suit a MySQL source. Migrating the database to Azure first is not required, because a connector already exists for this source.",
       "source": "Microsoft Learn — Copy and transform data in Azure Database for MySQL using Azure Data Factory or Synapse Analytics (https://learn.microsoft.com/en-us/azure/data-factory/connector-azure-database-for-mysql)"
     },
     {
@@ -487,23 +487,23 @@
       "id": "q460204_019",
       "skill_id": "sk460204",
       "type": "multiple_choice",
-      "question_es": "Una tienda guarda indefinidamente el historial de todas sus transacciones en una única base de datos OLTP y las consultas se vuelven lentas. ¿Qué solución común describe la documentación?",
-      "question_en": "A shop stores the history of all its transactions indefinitely in a single OLTP database and queries become slow. What common solution does the documentation describe?",
+      "question_es": "Una tienda guarda indefinidamente el historial de todas sus transacciones en una misma tabla de su sistema OLTP y las consultas se vuelven lentas. ¿Qué solución común describe la documentación?",
+      "question_en": "A shop stores the history of all its transactions indefinitely in one table of its OLTP system and queries become slow. What common solution does the documentation describe?",
       "options_es": [
-        "Mover el historial a tablas adicionales del mismo sistema OLTP en lugar de a otros sistemas",
+        "Mover el historial a tablas adicionales del mismo sistema OLTP",
         "Dejar en el sistema OLTP solo el historial antiguo y trasladar a otros sistemas los datos del ejercicio fiscal actual",
-        "Conservar en el OLTP una ventana de tiempo relevante y trasladar el historial a un almacén de datos",
-        "Eliminar de forma permanente las transacciones antiguas sin conservarlas en otro sistema"
+        "Mantener en el OLTP una ventana de tiempo relevante y trasladar el historial a un almacén de datos",
+        "Eliminar de forma permanente las transacciones antiguas"
       ],
       "options_en": [
-        "Move the history to additional tables in the same OLTP system instead of to other systems",
+        "Move the history to additional tables in the same OLTP system",
         "Leave only the old history in the OLTP system and move the current fiscal year's data to other systems",
         "Keep a relevant window of time in the OLTP system and offload the history to a data warehouse",
-        "Permanently delete the old transactions without keeping them in any other system"
+        "Permanently delete the old transactions"
       ],
       "correct_index": 2,
-      "explanation_es": "Almacenar el historial indefinidamente o demasiados datos en una tabla puede ralentizar las consultas, y la solución común es mantener en el OLTP una ventana de tiempo relevante (como el ejercicio fiscal actual) y trasladar el historial a otros sistemas, como un data mart o un almacén de datos. Mover el historial a tablas del mismo OLTP no lo traslada a otros sistemas, así que el sistema transaccional sigue cargado con todos los datos; invertir la ventana deja lo antiguo en el OLTP y saca lo actual; y borrar sin conservar no es trasladar el historial a otro sistema.",
-      "explanation_en": "Storing the history indefinitely or too much data in one table can slow queries, and the common solution is to keep a relevant window of time (such as the current fiscal year) in the OLTP system and offload historical data to other systems such as a data mart or data warehouse. Moving the history to tables in the same OLTP system does not offload it to other systems, so the transactional system stays loaded with all the data; reversing the window keeps the old data in OLTP and removes the current data; and deleting without keeping anything is not offloading the history to another system.",
+      "explanation_es": "Almacenar el historial indefinidamente o demasiados datos en una tabla puede ralentizar las consultas, y la solución común es mantener en el OLTP una ventana de tiempo relevante (como el ejercicio fiscal actual) y trasladar el historial a otros sistemas, como un data mart o un almacén de datos. Mover el historial a tablas adicionales del mismo OLTP no lo saca del sistema transaccional, que sigue cargado con todos los datos. Dejar solo lo antiguo en el OLTP y sacar el ejercicio actual invierte la ventana: lo reciente es lo que el sistema transaccional debe conservar. Eliminar las transacciones antiguas las destruye en lugar de trasladarlas a otro sistema donde puedan analizarse.",
+      "explanation_en": "Storing the history indefinitely or too much data in one table can slow queries, and the common solution is to keep a relevant window of time (such as the current fiscal year) in the OLTP system and offload historical data to other systems such as a data mart or data warehouse. Moving the history to additional tables in the same OLTP system does not take it out of the transactional system, which stays loaded with all the data. Leaving only the old data in OLTP and moving the current year out reverses the window: the recent data is what the transactional system should keep. Deleting the old transactions destroys them instead of moving them to another system where they can be analyzed.",
       "source": "Microsoft Learn — Online transaction processing (OLTP) (https://learn.microsoft.com/en-us/azure/architecture/data-guide/relational-data/online-transaction-processing#challenges)"
     },
     {

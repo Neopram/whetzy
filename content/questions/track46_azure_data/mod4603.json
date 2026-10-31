@@ -306,20 +306,20 @@
       "question_es": "Un equipo usa la actividad de copia (Copy activity) de Azure Data Factory para copiar datos desde y hacia Azure Cosmos DB for NoSQL. ¿Qué métodos de autenticación admite el conector?",
       "question_en": "A team uses Copy activity in Azure Data Factory to copy data from and to Azure Cosmos DB for NoSQL. Which authentication methods does the connector support?",
       "options_es": [
-        "Solo la clave de la cuenta de Azure Cosmos DB, sin otras alternativas",
+        "Solo la clave de la cuenta de Azure Cosmos DB, sin alternativas",
         "Clave, entidad de servicio o identidades administradas de recursos de Azure",
-        "Exclusivamente usuario y contraseña de SQL Server almacenados en el servicio vinculado",
+        "Exclusivamente tokens de acceso compartido (SAS) del servicio vinculado",
         "Únicamente certificados de cliente emitidos por la entidad de certificación propia"
       ],
       "options_en": [
-        "Only the Azure Cosmos DB account key, with no other alternatives",
+        "Only the Azure Cosmos DB account key, with no alternatives",
         "Key, service principal, or managed identities for Azure resources",
-        "Exclusively a SQL Server username and password stored in the linked service",
+        "Exclusively shared access signature (SAS) tokens from the linked service",
         "Only client certificates issued by the company's own certificate authority"
       ],
       "correct_index": 1,
-      "explanation_es": "La correcta es clave, entidad de servicio o identidades administradas de recursos de Azure: son los tres métodos de autenticación que la documentación indica para copiar datos desde y hacia Azure Cosmos DB for NoSQL con este conector. No se limita a la clave de la cuenta, porque también admite entidad de servicio e identidades administradas. Tampoco se usa un usuario y contraseña de SQL Server, que pertenece a otro tipo de almacén. Y los certificados de cliente de una entidad de certificación propia no figuran entre los métodos admitidos.",
-      "explanation_en": "The correct answer is key, service principal, or managed identities for Azure resources: these are the three authentication methods the documentation lists for copying data from and to Azure Cosmos DB for NoSQL with this connector. It is not limited to the account key, because service principal and managed identities are also supported. A SQL Server username and password is not used either, since that belongs to a different kind of store. And client certificates from a company's own certificate authority are not among the supported methods.",
+      "explanation_es": "La correcta es clave, entidad de servicio o identidades administradas de recursos de Azure: son los tres métodos de autenticación que la documentación indica para copiar datos desde y hacia Azure Cosmos DB for NoSQL con este conector. No se limita a la clave de la cuenta, porque también admite entidad de servicio e identidades administradas. Los tokens de acceso compartido (SAS) existen en Azure, pero no figuran entre los métodos que admite este conector. Y los certificados de cliente de una entidad de certificación propia tampoco figuran entre los métodos admitidos.",
+      "explanation_en": "The correct answer is key, service principal, or managed identities for Azure resources: these are the three authentication methods the documentation lists for copying data from and to Azure Cosmos DB for NoSQL with this connector. It is not limited to the account key, because service principal and managed identities are also supported. Shared access signature (SAS) tokens exist in Azure, but they are not among the methods this connector supports. And client certificates from a company's own certificate authority are not among the supported methods either.",
       "source": "Microsoft Learn — Copy and transform data in Azure Cosmos DB for NoSQL by using Azure Data Factory (https://learn.microsoft.com/en-us/azure/data-factory/connector-azure-cosmos-db#supported-capabilities)"
     },
     {
@@ -429,7 +429,7 @@
       "options_en": [
         "Normalize further and join separate documents at query time",
         "Denormalize by embedding related sub-items within one JSON document",
-        "Keep one container per table with an identical relational schema and foreign keys",
+        "Keep one container per table with a relational schema and foreign keys",
         "Impose a fixed schema and reject any document whose fields differ from the defined schema"
       ],
       "correct_index": 1,
@@ -441,23 +441,23 @@
       "id": "q460303_029",
       "skill_id": "sk460303",
       "type": "multiple_choice",
-      "question_es": "Una empresa ejecuta cargas de trabajo en el almacenamiento de tablas de Azure y quiere migrarlas a un servicio clave-valor que conserve la compatibilidad con su misma API. ¿Qué servicio indica la documentación?",
-      "question_en": "A company runs existing workloads on Azure Table Storage and wants to move them to a key-value service that keeps Table Storage API compatibility. Which Azure service does the documentation point to?",
+      "question_es": "Una empresa quiere migrar a un servicio clave-valor las cargas de trabajo que ya tiene en el servicio de almacenamiento NoSQL estructurado de Azure, y necesita que el nuevo servicio sea compatible con la API del anterior. ¿Qué servicio indica la documentación?",
+      "question_en": "A company wants to move the workloads it already runs on Azure's structured NoSQL storage service to a key-value service, and the new service must be compatible with the API of the old one. Which service does the documentation point to?",
       "options_es": [
-        "Azure Managed Redis",
-        "Azure DocumentDB",
-        "Azure Cosmos DB for Table",
-        "Azure Cosmos DB en Microsoft Fabric"
+        "Azure Managed Redis, un almacén en memoria con protocolo Redis",
+        "Azure DocumentDB, compatible con el protocolo de MongoDB",
+        "Azure Cosmos DB for Table, un almacén clave-valor administrado",
+        "Azure Cosmos DB for NoSQL, un almacén de documentos multirregión"
       ],
       "options_en": [
-        "Azure Managed Redis",
-        "Azure DocumentDB",
-        "Azure Cosmos DB for Table",
-        "Azure Cosmos DB in Microsoft Fabric"
+        "Azure Managed Redis, an in-memory store with the Redis protocol",
+        "Azure DocumentDB, compatible with the MongoDB wire protocol",
+        "Azure Cosmos DB for Table, a managed key-value data store",
+        "Azure Cosmos DB for NoSQL, a multi-region document store"
       ],
       "correct_index": 2,
-      "explanation_es": "Azure Cosmos DB for Table figura como la opción para migrar cargas de trabajo existentes de Azure Table Storage, gracias a su compatibilidad con la API de Table Storage. Azure Managed Redis es un almacén en memoria pensado para caché y estado de sesión con el protocolo de Redis, Azure DocumentDB sirve a aplicaciones con controladores y protocolo de MongoDB, y Azure Cosmos DB en Fabric se orienta al análisis en tiempo real sobre datos NoSQL; ninguno ofrece esa compatibilidad.",
-      "explanation_en": "Azure Cosmos DB for Table is listed as the choice for migrating existing Azure Table Storage workloads, thanks to its Table Storage API compatibility. Azure Managed Redis is an in-memory store meant for caching and session state using the Redis protocol, Azure DocumentDB serves apps that use MongoDB drivers and wire protocol, and Azure Cosmos DB in Fabric targets real-time analytics over NoSQL data; none of them offers that compatibility.",
+      "explanation_es": "Azure Cosmos DB for Table figura como la opción para migrar cargas de trabajo existentes de Azure Table Storage, gracias a su compatibilidad con la API de Table Storage, y la fuente lo clasifica como almacén clave-valor. Azure Managed Redis es un almacén en memoria pensado para caché y estado de sesión con el protocolo de Redis, no con la API de Table Storage. Azure DocumentDB sirve a aplicaciones con controladores y protocolo de MongoDB. Azure Cosmos DB for NoSQL es un almacén de documentos sin esquema, no clave-valor, y su caso de uso es otro. Ninguno de los tres ofrece esa compatibilidad de API.",
+      "explanation_en": "Azure Cosmos DB for Table is listed as the choice for migrating existing Azure Table Storage workloads, thanks to its Table Storage API compatibility, and the source classifies it as a key-value store. Azure Managed Redis is an in-memory store meant for caching and session state using the Redis protocol, not the Table Storage API. Azure DocumentDB serves apps that use MongoDB drivers and wire protocol. Azure Cosmos DB for NoSQL is a schema-less document store, not a key-value one, and targets a different use case. None of the three offers that API compatibility.",
       "source": "Microsoft Learn — Understand data models (https://learn.microsoft.com/en-us/azure/architecture/data-guide/technology-choices/understand-data-store-models#key-value-data-stores-a-id-key-value-data-stores-a)"
     },
     {
@@ -487,23 +487,23 @@
       "id": "q460304_031",
       "skill_id": "sk460304",
       "type": "multiple_choice",
-      "question_es": "Un equipo consulta con un grupo de SQL sin servidor de Azure Synapse datos de contenedores de Azure Cosmos DB y quiere guardar el resultado de la consulta con CETAS. ¿Dónde puede almacenarlo?",
-      "question_en": "A team uses a serverless SQL pool in Azure Synapse to query data from Azure Cosmos DB containers and wants to save the query result with CETAS. Where can it store it?",
+      "question_es": "Un equipo de analistas que conoce T-SQL quiere consultar datos de contenedores de Azure Cosmos DB con Azure Synapse Link habilitado. ¿Qué ofrece un grupo de SQL sin servidor de Azure Synapse para ello?",
+      "question_en": "A team of analysts who know T-SQL wants to query data from Azure Cosmos DB containers that have Azure Synapse Link enabled. What does an Azure Synapse serverless SQL pool offer for this?",
       "options_es": [
-        "En Azure Blob Storage o en Azure Data Lake Storage, junto a datos de Cosmos DB",
-        "En contenedores de Azure Cosmos DB, con la misma función OPENROWSET que lee los datos",
-        "En Azure Cosmos DB o en Azure Blob Storage, los dos destinos que admite CETAS",
-        "En ninguno: CETAS no admite escribir resultados con un grupo de SQL sin servidor"
+        "Una sintaxis T-SQL conocida para consultar el almacén analítico, con acceso desde herramientas BI",
+        "Un lenguaje de consulta exclusivo de Cosmos DB, que obliga a aprender una sintaxis nueva y distinta",
+        "Un acceso solo mediante cuadernos de Spark, sin interfaz T-SQL para las herramientas de BI",
+        "Una copia previa de los datos en un grupo de SQL dedicado antes de poder consultarlos"
       ],
       "options_en": [
-        "In Azure Blob Storage or in Azure Data Lake Storage, alongside Cosmos DB data",
-        "In Azure Cosmos DB containers, through the same OPENROWSET function that reads the data",
-        "In Azure Cosmos DB or in Azure Blob Storage, the two destinations CETAS supports",
-        "In none of them: CETAS cannot write results from a serverless SQL pool"
+        "A familiar T-SQL syntax to query the analytical store, with access from BI tools",
+        "A query language exclusive to Cosmos DB, which forces them to learn a new and different syntax",
+        "Access only through Spark notebooks, with no T-SQL interface for BI tools",
+        "A prior copy of the data into a dedicated SQL pool before it can be queried"
       ],
       "correct_index": 0,
-      "explanation_es": "Con CETAS, un grupo de SQL sin servidor guarda los resultados de una consulta sobre Azure Cosmos DB en Azure Blob Storage o en Azure Data Lake Storage. Escribir esos resultados de vuelta en contenedores de Cosmos DB no está admitido, así que ni la opción que usa OPENROWSET como destino ni la que incluye Cosmos DB entre los destinos de CETAS son ciertas. Tampoco es verdad que CETAS no admita ningún destino con este tipo de grupo.",
-      "explanation_en": "With CETAS, a serverless SQL pool stores the results of a query over Azure Cosmos DB in Azure Blob Storage or Azure Data Lake Storage. Writing those results back to Cosmos DB containers is not supported, so neither the option that uses OPENROWSET as a destination nor the one that lists Cosmos DB among the CETAS destinations is true. It is also false that CETAS supports no destination at all with this kind of pool.",
+      "explanation_es": "Un grupo de SQL sin servidor ofrece una sintaxis Transact-SQL (T-SQL) conocida para consultar los datos del almacén analítico de Cosmos DB, además de conectividad con herramientas de inteligencia empresarial (BI) a través de esa interfaz T-SQL, de modo que un equipo que ya domina T-SQL puede empezar sin aprender nada nuevo. No exige un lenguaje de consulta exclusivo de Cosmos DB ni una sintaxis distinta. Tampoco se limita a cuadernos de Spark: la propia interfaz T-SQL es lo que conecta las herramientas de BI. Y no requiere copiar antes los datos a un grupo de SQL dedicado, porque analiza directamente los contenedores con Synapse Link habilitado.",
+      "explanation_en": "A serverless SQL pool offers a familiar Transact-SQL (T-SQL) syntax to query the data in the Cosmos DB analytical store, plus connectivity to business intelligence (BI) tools through that T-SQL interface, so a team that already knows T-SQL can start without learning anything new. It does not require a query language exclusive to Cosmos DB or a different syntax. Nor is it limited to Spark notebooks: the T-SQL interface itself is what connects BI tools. And it does not require copying the data into a dedicated SQL pool first, because it analyzes the containers with Synapse Link enabled directly.",
       "source": "Microsoft Learn — Query Azure Cosmos DB data using a serverless SQL pool (https://learn.microsoft.com/en-us/azure/synapse-analytics/sql/query-cosmos-db-analytical-store)"
     },
     {
