@@ -41,7 +41,7 @@
 
 | Serie | Nombre | DONE/Total | % | Abiertas |
 |---|---|---|---|---|
-| 53 | Whetzy idéntico a las maquetas neón | 5/13 | 38 % | 53.5, 53.6, 53.7, 53.8, 53.9, 53.10 +2 |
+| 53 | Whetzy idéntico a las maquetas neón | 7/18 | 39 % | 53.7, 53.8, 53.9, 53.10, 53.11, 53.12 +5 |
 | 52 | La interfaz al nivel gráfico de las referencias | 3/8 | 38 % | 52.2, 52.4, 52.5, 52.6, 52.7 |
 | 51 | El motor medido y mejorado, solo con código | 6/7 | 86 % | 51.4 |
 | 50 | Decisiones del dueño del 2026-10-27 | 2/7 | 29 % | 50.2, 50.3, 50.4, 50.5, 50.6 |
@@ -571,14 +571,19 @@ uno. Sin H.11 y H.SEED, nada de esta serie existe para un usuario.
 | 53.2 | **1** | Arte: hojas de iconos 1–4 a SVG/WebP, guarda… | **DONE** — #373 y #374 | → §W |
 | 53.3 | **1** | Primer contacto: Landing (52.7), Registro/Acceso (patrón… | **DONE** — #376 | → §W |
 | 53.4 | **1** | Primer día: Onboarding (patrón A), Prueba de nivel, Alta paso 2… | **DONE** — #378 | → §W |
-| 53.5 | **1** | Elegir y aprender: Rutas, Catálogo, Camino, Detalle de habilidad, Lección | DOING — DONE al fusionar su PR: camino en lista (dueño: fuera el zigzag), buscador del catálogo, detalle de habilidad y lección neón; 10 mutaciones en rojo; visual 136; axe 0 | lámina 1 y 2 |
-| 53.6 | **1** | Practicar: Quiz (pregunta, acierto, fallo, salir), Resumen, Recuento, Fin de sesión, Ceremonia | DOING — DONE al fusionar su PR: quiz, salir, recuento y ceremonia neón; 7 mutaciones en rojo; visual 160; axe 0 | lámina 2 |
-| 53.7 | **2** | Volver mañana: Hoy con misiones y racha, Practicar (adaptativa y repaso) | TODO | láminas 1 y 2 |
-| 53.8 | **1** | Certificarse: Hoy por dominios, Preparación, Evidencia, Simulacro (intro, en curso, confirmar, resultado), Examen certificador, Checkout, Certificado | TODO | lámina 3; 65/90 y los 4 dominios reales |
+| 53.5 | **1** | Elegir y aprender: Rutas, Catálogo, Camino, Detalle de… | **DONE** — #379 | → §W |
+| 53.6 | **1** | Practicar: Quiz (pregunta, acierto, fallo, salir)… | **DONE** — #379 | → §W |
+| 53.7 | **2** | Volver mañana: Hoy con misiones y racha, Practicar (adaptativa y repaso) | DOING — DONE al fusionar su PR: Practicar, misiones y tira de Hoy neón; 7 mutaciones en rojo; visual 168; axe 0 | láminas 1 y 2 |
+| 53.8 | **1** | Certificarse: Hoy por dominios, Preparación, Evidencia, Simulacro (intro, en curso, confirmar, resultado), Examen certificador, Checkout, Certificado | DOING — DONE al fusionar su PR: simulacro (intro, en curso, confirmar, resultado), certificador, Preparación, Hoy por dominios y Checkout neón; 7 mutaciones en rojo; visual 200; axe 0 | lámina 3; 65/90 y los 4 dominios reales |
 | 53.9 | **2** | Social: Liga, Duelo (reto, en curso, desenlace), Perfil público | TODO | hoja de estados |
 | 53.10 | **2** | Lo mío: Yo, Estadísticas, Cartera, Ajustes, Tutor | TODO | hoja de estados; sin porcentajes del modelo |
 | 53.11 | **3** | Herramientas: Playground, Editor SQL, Proyecto | TODO | hoja de estados |
 | 53.12 | **3** | Resto: Legal, Estado, Encuesta, Comentario, Borrar cuenta, Marketplace, Instructor, Admin | TODO | textos legales sin cambiar (ADR-55) |
+| 53.13 | **1** | Sistema global v2 (ADR-87 #3–#9): paleta, Inter única, escala, espaciado, radios, sombras y movimiento en tokens; halo solo en foco; StatusChip, `QuestionOption` unificado, `Pagination`, `AvatarGroup`, Input con icono, `Select`, gráficos; en `/_ui` | TODO | `tokens.*`, `uiKit.completo`; axe 0 |
+| 53.14 | **1** | Bibliotecas v2 (ADR-87 #2): iconos «Básicos» y «Avanzados» y los 18 objetos 3D a WebP con procedencia (`docs/design/neon/v2/`); guarda de las dos bibliotecas | TODO | `iconosPropios` |
+| 53.15 | **1** | Landing v2 (`v2/30-landing-v2.png`) con los datos de la app (ADR-87 #11) | TODO | prerender ES/EN; axe 0; `publicCopy.honesty` |
+| 53.16 | **2** | Repaso v2 de 53.1–53.8: lo que no llegue solo por tokens y componentes | TODO | visual sin regresiones |
+| 53.17 | **2** | Efectos por flujo (ADR-87 #8 y #10) tras el dial y `prefers-reduced-motion` | TODO | `motionGuard`; axe 0 |
 
 ## 3. Cola HUMAN-BLOCKED
 
