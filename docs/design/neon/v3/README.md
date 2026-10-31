@@ -96,3 +96,37 @@ componentes (`AppIcon`, `GameIcon`, `StateIcon`): es el primer trabajo de la fas
 
 Sin sitio asignado a propósito: la campana de notificaciones (ADR-86 la quitó de la cabecera) y
 «Tienda» (la venta del marketplace sigue cerrada, ADR-70 #11).
+
+## Decisiones del dueño del 2026-10-31 (chat; pendientes de transcribir a una ADR)
+
+Transcritas tal cual las dio el dueño. Responden a las cuatro preguntas de la fase 2 del plan.
+
+1. **Barra inferior: 5 elementos** (Hoy, Rutas, Practicar, Ranking, Tú). Sin «Tienda» en la navegación
+   principal: si se desarrolla, va dentro de «Tú» o en una sección secundaria. Iconos de línea propios,
+   sin emojis. Pestaña activa: fondo azul eléctrico con degradado cian-azul y brillo sutil. No cambia la
+   estructura de navegación.
+2. **Diseño adaptativo.** Móvil: barra inferior fija con los cinco. Escritorio: barra superior horizontal
+   con logo, navegación y chips de racha y XP. Contenido con ancho máximo y centrado; las tarjetas
+   adaptan su distribución. Misma estructura y jerarquía en ambos formatos.
+3. **Tipografía global: Manrope.** H1 32 px · H2 24 · H3 de tarjeta 18 · título secundario 16 · texto 14
+   · auxiliar 12 · etiquetas y chips 11-12. Pesos: 800 titulares, 700 secciones, 600 tarjetas y botones,
+   500 navegación y etiquetas, 400 descriptivo. No se mezclan tipografías.
+4. **Estados:** en desarrollo `#20C5F5` · fuerte `#20D99A` · evidencia insuficiente `#F16B73` · sin
+   practicar `#8491A8` · en espera `#64748B`. El rojo no indica «no practicado», solo error o evidencia
+   insuficiente.
+
+Sistema visual global: fondo `#0A0E1A`, secundario `#101A30`, tarjetas `#121E35`, bordes `#1D477A`,
+azul `#087BFF`, cian `#00D5FF`, violeta `#885BFF`, texto `#F3F6FF` y `#A3B2CC`. Espaciado 4, 8, 12, 16, 24,
+32 y 48. Radios: 16 estándar, 20 tarjetas principales, 12-14 botones. Padding 20; separación entre
+tarjetas 16 y entre secciones 32-48. Transiciones de 180-250 ms. Una sola fuente de tokens: ninguna
+página inventa tamaños, colores ni sombras.
+
+### Lo que esto cambia en el repo [Verified: `design-tokens.css`, `BottomNav.tsx`, `5c5ce473`]
+- **Navegación:** coincide con los 5 elementos actuales. Falta la barra superior de escritorio.
+- **Fondo `#0A0E1A`:** ya es `--le-bg`. El resto de la paleta, los radios y los tamaños de letra hay que
+  compararlos con `design-tokens.css`; no lo he hecho valor por valor.
+- **Manrope:** no está en `frontend/src` ni en `index.html`. Alojarla en local (sin CDN de terceros: hay
+  una guarda `check-no-third-party`) y regenerar las 160 capturas, declaradas.
+- **Cifras de ADR vigentes que chocan:** ADR-86 (cabecera común sin campana) y ADR-88 (idéntico a la
+  maqueta: manda la función). Quedan por reconciliar con estas decisiones en la ADR.
+- Sin sitio: la campana y «Tienda» (ver arriba).
