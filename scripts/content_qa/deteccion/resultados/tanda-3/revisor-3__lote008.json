@@ -1,0 +1,49 @@
+{
+  "reviewer": "revisor-3",
+  "lote": 8,
+  "bids": ["d0691", "d0679", "d0647", "d0629", "d0279", "d0666", "d0212"],
+  "verdicts": [
+    {
+      "bid": "d0691",
+      "defecto": false,
+      "severidad": "ninguna",
+      "motivo": "Correcta única (parcheo de software de base de datos). Los otros tres distractores son tareas de la aplicación, no de administración. Vecinas sin gemela."
+    },
+    {
+      "bid": "d0679",
+      "defecto": true,
+      "severidad": "minor",
+      "motivo": "Solapamiento leve con la vecina q080202001 (AWS Artifact para descargar informes de cumplimiento). El hecho de la pregunta (gestionar acuerdos) es distinto, pero la respuesta correcta es la misma y el banco prueba dos veces Artifact."
+    },
+    {
+      "bid": "d0647",
+      "defecto": false,
+      "severidad": "ninguna",
+      "motivo": "La división por defecto 70/30 secuencial es correcta y la explicación la respalda. Solo una correcta. La mención a validación en el distractor 0 no crea ambigüedad."
+    },
+    {
+      "bid": "d0629",
+      "defecto": true,
+      "severidad": "major",
+      "motivo": "Gemela exacta: la vecina q110101mc020 tiene el mismo enunciado y las mismas cuatro opciones en inglés. Comprueban el mismo hecho (desacoplar el modelo del código de la aplicación al desplegar con SageMaker AI hosting)."
+    },
+    {
+      "bid": "d0279",
+      "defecto": true,
+      "severidad": "major",
+      "motivo": "La respuesta correcta es la única afirmativa («Yes») entre cuatro opciones; las otras tres empiezan por «No» o por «Solo al terminar». Eso la delata por forma. Por lo demás la afirmación es correcta según la documentación de Azure."
+    },
+    {
+      "bid": "d0666",
+      "defecto": true,
+      "severidad": "major",
+      "motivo": "Gemela exacta: la vecina q110301mc016 tiene el mismo enunciado y las mismas opciones. Comprueban el mismo hecho (desplegar con un alias que apunta a una versión del agente de Bedrock)."
+    },
+    {
+      "bid": "d0212",
+      "defecto": true,
+      "severidad": "major",
+      "motivo": "Dos opciones son de una sola palabra («Backup», «Storage»). El español es agramatical en varias opciones («Capacidad máquinas aprender», «Copia seguridad»). La correcta es la única frase completa y larga, lo que la delata. El enunciado es trivial y de plantilla frente al banco de vecinas."
+    }
+  ]
+}

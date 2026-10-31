@@ -1,0 +1,17 @@
+{"reviewer":"auditor","lote":3,"bids":["d0128","d0441","d0250","d0688","d0638","d0378","d0675","d0144","d0159","d0184","d0083","d0741","d0117","d0161","d0149"],"verdicts":[
+{"bid":"d0128","defecto":true,"severidad":"major","motivo":"Plantilla generica de limitacion con explicacion de relleno; no comprueba nada especifico de SageMaker Feature Engineering."},
+{"bid":"d0441","defecto":true,"severidad":"major","motivo":"Gemela de q460102_006 y q460104_014: mismo hecho (ventana reciente en OLTP, historial al data warehouse)."},
+{"bid":"d0250","defecto":true,"severidad":"major","motivo":"Gemela de q450601_015: ambas comprueban que CLU predice intencion y extrae datos clave."},
+{"bid":"d0688","defecto":true,"severidad":"major","motivo":"Gemela de cinco vecinas con las mismas opciones (q410101_005/025/035/045/055); ademas la explicacion dice que alias = mod falla, lo cual solo ocurre si mod no esta importado."},
+{"bid":"d0638","defecto":false,"severidad":"ninguna","motivo":"Inferencia asincrona correcta; distractores claramente inferiores y explicacion coherente."},
+{"bid":"d0378","defecto":false,"severidad":"ninguna","motivo":"Deequ correcto en ES y EN, distractores no validos, explicacion respalda la respuesta."},
+{"bid":"d0675","defecto":false,"severidad":"ninguna","motivo":"Respuesta A2I correcta, distractores descartables, sin fallos de idioma ni gemela."},
+{"bid":"d0144","defecto":true,"severidad":"major","motivo":"Plantilla: mismas cuatro opciones genericas que decenas de vecinas y explicacion de relleno; la correcta es intercambiable entre temas."},
+{"bid":"d0159","defecto":true,"severidad":"major","motivo":"Plantilla: opciones genericas repetidas en muchas vecinas, explicacion de relleno sin contenido propio."},
+{"bid":"d0184","defecto":true,"severidad":"major","motivo":"Plantilla compartida con vecinas (mismos distractores genericos, correcta delatada por ser la unica con contenido concreto y mas larga)."},
+{"bid":"d0083","defecto":true,"severidad":"major","motivo":"Plantilla generica repetida en muchas vecinas; correcta delatada por la forma y sin contenido propio de NLP."},
+{"bid":"d0741","defecto":true,"severidad":"major","motivo":"Gemela de seis vecinas 'Patch risk' con las mismas opciones; atribuye al marco NIST algo que la pregunta no concreta y la explicacion habla de 'Romper' como palabra suelta."},
+{"bid":"d0117","defecto":true,"severidad":"major","motivo":"Plantilla: opciones absurdas repetidas en vecinas, correcta delatada por ser la unica razonable; sin contenido especifico de Synapse."},
+{"bid":"d0161","defecto":true,"severidad":"major","motivo":"Plantilla generica de limitacion con explicacion de relleno, identica a vecinas."},
+{"bid":"d0149","defecto":true,"severidad":"major","motivo":"Plantilla: mismas opciones genericas que vecinas, correcta intercambiable entre temas, explicacion de relleno."}
+]}
