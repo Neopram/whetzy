@@ -23,11 +23,11 @@ lo exige: el resumen cuadra con las filas y todo `.md` vivo tiene la suya. Antes
 | Clase | Ficheros |
 |---|---|
 | normativo-vivo | 25 |
-| referencia-viva | 73 |
+| referencia-viva | 74 |
 | histórico | 83 |
 | legal | 39 |
 | obsoleto | 6 |
-| **Total** | **226** |
+| **Total** | **227** |
 
 ## Raíz del repo y otras carpetas
 
@@ -77,6 +77,7 @@ lo exige: el resumen cuadra con las filas y todo `.md` vivo tiene la suya. Antes
 | `design/v2/brief-msg1.md` | histórico | brief de diseño enviado a la herramienta de diseño, fechado | se queda; no se reescribe | 2026-10-01 |
 | `design/v2/brief-msg2.md` | histórico | brief de diseño enviado a la herramienta de diseño, fechado | se queda; no se reescribe | 2026-10-01 |
 | `scripts/content_qa/reservadas_37_24/README.md` | referencia-viva | estado y cómo retomar las reservadas de 37.24 | se queda; dueño de contenido | 2026-10-13 |
+| `scripts/content_qa/known_defects/README.md` | referencia-viva | banco de defectos conocidos de los lotes 3 y 4 de ADR-85, para medir revisores | se queda; dueño de contenido | 2026-10-31 |
 
 ## `docs/` — vivos
 
