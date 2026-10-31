@@ -36,7 +36,7 @@ MARCA = ("blocker", "major")
 def cargar_veredictos(carpeta: Path) -> dict[str, dict[str, dict]]:
     """rol -> bid -> veredicto, leyendo cada lote guardado (un JSON por lote)."""
     por_rol: dict[str, dict[str, dict]] = collections.defaultdict(dict)
-    for f in sorted(carpeta.glob("*.json")):
+    for f in sorted(carpeta.rglob("*__lote*.json")):
         lote = json.loads(f.read_text(encoding="utf-8"))
         for v in lote.get("verdicts", []):
             por_rol[lote["reviewer"]][v["bid"]] = v

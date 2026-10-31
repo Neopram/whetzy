@@ -1,0 +1,393 @@
+{
+ "revisores": {
+  "voto": [
+   "revisor-1",
+   "revisor-2",
+   "revisor-3"
+  ],
+  "referencia": [
+   "auditor"
+  ]
+ },
+ "n": {
+  "positivas": 337,
+  "controles": 120,
+  "revisados": 457
+ },
+ "sin_veredicto": {
+  "revisor-1": 0,
+  "revisor-2": 0,
+  "revisor-3": 0,
+  "auditor": 0
+ },
+ "salvedad": "Controles «casi limpios»: preguntas de las 11 certificaciones fuera del banco de defectos, no confirmadas una a una. La tasa absoluta de falsos positivos sobreestima; el criterio es el relativo.",
+ "deteccion": {
+  "revisor-1": 0.7953,
+  "revisor-2": 0.7834,
+  "revisor-3": 0.7804,
+  "auditor": 0.7211,
+  "voto": 0.7864
+ },
+ "falsos_positivos": {
+  "revisor-1": 0.3,
+  "revisor-2": 0.3167,
+  "revisor-3": 0.3,
+  "auditor": 0.225,
+  "voto": 0.2917
+ },
+ "por_tipo": {
+  "clave": {
+   "n": 11,
+   "revisor-1": 0.1818,
+   "revisor-2": 0.2727,
+   "revisor-3": 0.1818,
+   "auditor": 0.0909,
+   "voto": 0.1818
+  },
+  "coletilla": {
+   "n": 8,
+   "revisor-1": 0.25,
+   "revisor-2": 0.125,
+   "revisor-3": 0.25,
+   "auditor": 0.125,
+   "voto": 0.25
+  },
+  "gemela": {
+   "n": 44,
+   "revisor-1": 0.4091,
+   "revisor-2": 0.3636,
+   "revisor-3": 0.3409,
+   "auditor": 0.1136,
+   "voto": 0.3636
+  },
+  "gemela_o_idioma": {
+   "n": 7,
+   "revisor-1": 1.0,
+   "revisor-2": 1.0,
+   "revisor-3": 1.0,
+   "auditor": 0.7143,
+   "voto": 1.0
+  },
+  "idioma": {
+   "n": 7,
+   "revisor-1": 1.0,
+   "revisor-2": 1.0,
+   "revisor-3": 0.8571,
+   "auditor": 0.8571,
+   "voto": 1.0
+  },
+  "opcion_corta": {
+   "n": 28,
+   "revisor-1": 0.9286,
+   "revisor-2": 0.9286,
+   "revisor-3": 0.8929,
+   "auditor": 0.7857,
+   "voto": 0.9286
+  },
+  "otro": {
+   "n": 40,
+   "revisor-1": 0.35,
+   "revisor-2": 0.3,
+   "revisor-3": 0.35,
+   "auditor": 0.3,
+   "voto": 0.325
+  },
+  "plantilla": {
+   "n": 192,
+   "revisor-1": 1.0,
+   "revisor-2": 1.0,
+   "revisor-3": 1.0,
+   "auditor": 0.9948,
+   "voto": 1.0
+  }
+ },
+ "otro": [
+  {
+   "bid": "d0279",
+   "ref": "q4601032",
+   "origen": "borrador:wf_40b6845b-b74:escribir",
+   "voto": false,
+   "motivo_referencia": "Blobs archivados se listan y sus propiedades/tags se leen sin rehidratar; explicación coherente."
+  },
+  {
+   "bid": "d0288",
+   "ref": "q4401057",
+   "origen": "borrador:wf_40b6845b-b74:escribir",
+   "voto": false,
+   "motivo_referencia": "Correcta respaldada; distractores claramente incorrectos y explicados."
+  },
+  {
+   "bid": "d0289",
+   "ref": "q4601052",
+   "origen": "borrador:wf_40b6845b-b74:escribir",
+   "voto": false,
+   "motivo_referencia": "ADLS Gen2 acceso por sistema de archivos y objetos; distractores plausibles pero incorrectos."
+  },
+  {
+   "bid": "d0300",
+   "ref": "q4401043",
+   "origen": "borrador:wf_40b6845b-b74:escribir",
+   "voto": false,
+   "motivo_referencia": "IP zone-redundant correcta; distractores incorrectos."
+  },
+  {
+   "bid": "d0301",
+   "ref": "q4401044",
+   "origen": "borrador:wf_40b6845b-b74:escribir",
+   "voto": false,
+   "motivo_referencia": "Correcta (IP con redundancia de zona) respaldada; distractores refutados en la explicacion."
+  },
+  {
+   "bid": "d0309",
+   "ref": "q430117_069",
+   "origen": "borrador:wf_595b9e90-33c:reescribir",
+   "voto": false,
+   "motivo_referencia": "Model Monitor admite transformación por lotes; respuesta respaldada."
+  },
+  {
+   "bid": "d0329",
+   "ref": "q430125003",
+   "origen": "borrador:wf_69a1cbd0-04c:escribir",
+   "voto": false,
+   "motivo_referencia": "Return of control correcto; distractores claramente erroneos."
+  },
+  {
+   "bid": "d0339",
+   "ref": "q430106_005",
+   "origen": "borrador:wf_92b9e9ab-e6d:escribir",
+   "voto": false,
+   "motivo_referencia": "Correcta respaldada; distractores claramente falsos."
+  },
+  {
+   "bid": "d0347",
+   "ref": "q430108_017",
+   "origen": "borrador:wf_92b9e9ab-e6d:escribir",
+   "voto": false,
+   "motivo_referencia": "Sin fallos"
+  },
+  {
+   "bid": "d0375",
+   "ref": "q430118_078",
+   "origen": "borrador:wf_92b9e9ab-e6d:escribir",
+   "voto": true,
+   "motivo_referencia": "Gemela: comprueba el mismo hecho (variable de grupo exclusiva de CDD) que q110303mc018 y d0601."
+  },
+  {
+   "bid": "d0378",
+   "ref": "q430117_070",
+   "origen": "borrador:wf_92b9e9ab-e6d:escribir",
+   "voto": false,
+   "motivo_referencia": "Deequ correcto en ES y EN, distractores no validos, explicacion respalda la respuesta."
+  },
+  {
+   "bid": "d0379",
+   "ref": "q430117_071",
+   "origen": "borrador:wf_92b9e9ab-e6d:escribir",
+   "voto": false,
+   "motivo_referencia": "Sin fallos."
+  },
+  {
+   "bid": "d0390",
+   "ref": "q440104_004",
+   "origen": "borrador:wf_92b9e9ab-e6d:escribir",
+   "voto": false,
+   "motivo_referencia": "Sin fallo real."
+  },
+  {
+   "bid": "d0394",
+   "ref": "q440202_008",
+   "origen": "borrador:wf_92b9e9ab-e6d:escribir",
+   "voto": true,
+   "motivo_referencia": "Peering no transitivo; respuesta correcta y respaldada."
+  },
+  {
+   "bid": "d0399",
+   "ref": "q440205_016",
+   "origen": "borrador:wf_92b9e9ab-e6d:escribir",
+   "voto": false,
+   "motivo_referencia": "Correcto."
+  },
+  {
+   "bid": "d0410",
+   "ref": "q450101_003",
+   "origen": "borrador:wf_92b9e9ab-e6d:escribir",
+   "voto": false,
+   "motivo_referencia": "Respuesta correcta, distractores explicados como servicios de Foundry Tools."
+  },
+  {
+   "bid": "d0415",
+   "ref": "q450301_023",
+   "origen": "borrador:wf_92b9e9ab-e6d:escribir",
+   "voto": false,
+   "motivo_referencia": "Video Indexer correcto."
+  },
+  {
+   "bid": "d0418",
+   "ref": "q450401_034",
+   "origen": "borrador:wf_92b9e9ab-e6d:escribir",
+   "voto": false,
+   "motivo_referencia": "Correcta unica, explicacion coherente."
+  },
+  {
+   "bid": "d0423",
+   "ref": "q450502_048",
+   "origen": "borrador:wf_92b9e9ab-e6d:escribir",
+   "voto": false,
+   "motivo_referencia": "Sin fallos."
+  },
+  {
+   "bid": "d0424",
+   "ref": "q450502_049",
+   "origen": "borrador:wf_92b9e9ab-e6d:escribir",
+   "voto": false,
+   "motivo_referencia": "Correcta respaldada por la guía; distractores incorrectos."
+  },
+  {
+   "bid": "d0427",
+   "ref": "q460104_008",
+   "origen": "borrador:wf_92b9e9ab-e6d:escribir",
+   "voto": false,
+   "motivo_referencia": "Correcta respaldada por la fuente; distractores refutados."
+  },
+  {
+   "bid": "d0432",
+   "ref": "q460201_011",
+   "origen": "borrador:wf_92b9e9ab-e6d:escribir",
+   "voto": false,
+   "motivo_referencia": "CTAS correcto, distractores claramente incorrectos y explicados."
+  },
+  {
+   "bid": "d0436",
+   "ref": "q460202_013",
+   "origen": "borrador:wf_92b9e9ab-e6d:escribir",
+   "voto": false,
+   "motivo_referencia": "Respuesta correcta respaldada; distractores atribuidos a otros productos."
+  },
+  {
+   "bid": "d0441",
+   "ref": "q460204_019",
+   "origen": "borrador:wf_92b9e9ab-e6d:escribir",
+   "voto": true,
+   "motivo_referencia": "Gemela de q460102_006 y q460104_014: mismo hecho (ventana reciente en OLTP, historial al data warehouse)."
+  },
+  {
+   "bid": "d0455",
+   "ref": "q110102mc019",
+   "origen": "borrador:wf_9ecd7df1-264:escribir",
+   "voto": true,
+   "motivo_referencia": "Faltan question_es/en, correct_index y explicaciones (null): el ítem no se puede responder ni validar."
+  },
+  {
+   "bid": "d0497",
+   "ref": "q110102_r002",
+   "origen": "borrador:wf_d40143b8-6d5:escribir",
+   "voto": true,
+   "motivo_referencia": "Sin enunciado (question_es/en nulos), sin correct_index y sin explicaciones: el ítem es irresoluble."
+  },
+  {
+   "bid": "d0502",
+   "ref": "q110103_r003",
+   "origen": "borrador:wf_d40143b8-6d5:escribir",
+   "voto": true,
+   "motivo_referencia": "Faltan enunciado, correct_index y explicación; no se puede determinar respuesta y varias opciones son defendibles."
+  },
+  {
+   "bid": "d0503",
+   "ref": "q110103_r009",
+   "origen": "borrador:wf_d40143b8-6d5:escribir",
+   "voto": true,
+   "motivo_referencia": "Sin enunciado, sin correct_index y sin explicaciones: ítem incompleto."
+  },
+  {
+   "bid": "d0522",
+   "ref": "q110205_r008",
+   "origen": "borrador:wf_d40143b8-6d5:escribir",
+   "voto": true,
+   "motivo_referencia": "Item roto: question_es/en, correct_index y explicaciones son null; no hay enunciado ni respuesta, y ademas la opcion 3 coincide con la correcta de la vecina q110205mc019."
+  },
+  {
+   "bid": "d0526",
+   "ref": "q110302_r001",
+   "origen": "borrador:wf_d40143b8-6d5:escribir",
+   "voto": true,
+   "motivo_referencia": "Ítem incompleto: sin enunciado, sin correct_index ni explicación; no se puede determinar la respuesta"
+  },
+  {
+   "bid": "d0527",
+   "ref": "q110302_r011",
+   "origen": "borrador:wf_d40143b8-6d5:escribir",
+   "voto": true,
+   "motivo_referencia": "Ítem sin enunciado, sin correct_index y sin explicación: no verificable; la opción 'esas funciones' depende de un contexto ausente."
+  },
+  {
+   "bid": "d0532",
+   "ref": "q110304_r012",
+   "origen": "borrador:wf_d40143b8-6d5:escribir",
+   "voto": true,
+   "motivo_referencia": "question_es/en, correct_index y explicaciones son null; además gemela de q110202_r002 y q430127_006 (ApplyGuardrail)"
+  },
+  {
+   "bid": "d0536",
+   "ref": "q110303_r008",
+   "origen": "borrador:wf_d40143b8-6d5:escribir",
+   "voto": true,
+   "motivo_referencia": "Faltan question, correct_index y explicaciones; ítem inválido."
+  },
+  {
+   "bid": "d0544",
+   "ref": "q110303_r013",
+   "origen": "borrador:wf_d40143b8-6d5:escribir",
+   "voto": true,
+   "motivo_referencia": "Ítem sin enunciado, sin correct_index y sin explicación: no verificable."
+  },
+  {
+   "bid": "d0556",
+   "ref": "q460203_016",
+   "origen": "borrador:wf_d77ddfe4-254:escribir",
+   "voto": false,
+   "motivo_referencia": "Correcta coherente con la documentacion; distractores plausibles pero falsos."
+  },
+  {
+   "bid": "d0557",
+   "ref": "q450501_045",
+   "origen": "borrador:wf_d77ddfe4-254:escribir",
+   "voto": false,
+   "motivo_referencia": "Correcta respaldada por la documentacion; distractores razonables pero erroneos."
+  },
+  {
+   "bid": "d0563",
+   "ref": "q460403_039",
+   "origen": "borrador:wf_d77ddfe4-254:escribir",
+   "voto": false,
+   "motivo_referencia": "Hecho documentado (sobrescritura); distractores claros."
+  },
+  {
+   "bid": "d0565",
+   "ref": "q430119_080",
+   "origen": "borrador:wf_d7d2baef-3f0:escribir",
+   "voto": false,
+   "motivo_referencia": "Correcta respaldada; distractores razonables."
+  },
+  {
+   "bid": "d0617",
+   "ref": "q460104_009",
+   "origen": "borrador:wf_f554cc4c-3de:escribir",
+   "voto": false,
+   "motivo_referencia": "Sin fallos."
+  },
+  {
+   "bid": "d0619",
+   "ref": "q460304_032",
+   "origen": "borrador:wf_f554cc4c-3de:escribir",
+   "voto": false,
+   "motivo_referencia": "Correcta respaldada por la explicación; distractores claramente falsos."
+  }
+ ],
+ "g1": {
+  "ratio_deteccion_voto_sobre_referencia": 1.0906,
+  "cumple_deteccion": true,
+  "delta_fp_voto_menos_referencia": 0.0667,
+  "cumple_fp": false,
+  "verde": false
+ }
+}
