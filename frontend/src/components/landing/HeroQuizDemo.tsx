@@ -1,9 +1,10 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { BrandMark } from '../common/BrandMark';
+import { StateIcon } from '../common/AppIcon';
+import { Button } from '../common/Button';
 import { EvidenceMarks } from '../common/EvidenceMarks';
 import { ExamMap } from '../readiness/ExamMap';
-import { CLF_C02_DOMAINS } from '../../lib/certCatalog';
+import { CLF_C02_DOMAINS, LANDING_CERTS } from '../../lib/certCatalog';
 import { DEMO_QUESTION } from '../../lib/landingDemo';
 import type { DomainReadiness } from '../../services/api';
 import styles from './LandingMocks.module.css';
@@ -29,33 +30,46 @@ function demoDomains(correct: boolean): DomainReadiness[] {
 
 /** Hero de la landing (49.3, ADR-80 §E): una pregunta real de CLF-C02 que se
  *  puede responder sin cuenta ni backend. Al responder pinta la primera marca de
- *  evidencia y el mapa del examen con esa respuesta. La pregunta sin responder va
+ *  evidencia y el mapa del examen con esa respuesta. 53.15: con la forma del móvil de la
+ *  maqueta v2 (opciones con radio, «Marcar para revisar», Anterior y Comprobar), pero
+ *  sin reloj ni «Pregunta 12 de 65»: es una sola pregunta y sin tiempo. La pregunta sin responder va
  *  en el HTML pre-renderizado (LCP); el clic funciona en cuanto carga el JS.
  *  No promete que la respuesta cuente al registrarse: no se traspasa a la cuenta. */
 export function HeroQuizDemo({ lang }: { lang: Lang }) {
   const { t } = useTranslation();
-  const [picked, setPicked] = useState<number | null>(null);
+  // 53.15 (maqueta v2): como en el simulacro, se elige y luego se comprueba.
+  const [selected, setSelected] = useState<number | null>(null);
+  const [answered, setAnswered] = useState(false);
+  const [flagged, setFlagged] = useState(false);
   const q = DEMO_QUESTION;
-  const answered = picked !== null;
+  const picked = answered ? selected : null;
   const correct = picked === q.correctIndex;
   const domain = CLF_C02_DOMAINS.find((d) => d.domain_id === q.domainId)!;
   const domainName = lang === 'en' ? domain.name_en : domain.name_es;
   const options = q.options[lang];
+  const minutes = LANDING_CERTS[0].minutes;
 
   return (
     <figure className={styles.window} aria-label={t('landing.demo.label')}>
-      <div className={styles.windowHeader}>
-        <span className={styles.windowBrand}>
-          <BrandMark height={18} /> Whetzy
+      <div className={styles.phoneTop}>
+        <span className={styles.phoneWhere}>
+          <svg className={styles.chev} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6" /></svg>
+          {LANDING_CERTS[0].code} · {t('landing.demo.domainShort')}
+          <span className="visually-hidden"> · {domainName}</span>
         </span>
-        <span className={styles.windowMeta}>CLF-C02</span>
+        {minutes !== null && (
+          <span className={styles.phoneTime}>
+            <StateIcon name="reloj" size={18} />
+            <span className="visually-hidden">{t('landing.demo.durationLabel')}</span>
+            {minutes} min
+          </span>
+        )}
       </div>
       <div className={styles.windowBody}>
-        <span className={styles.levelTag}>{t('landing.demo.domain', { name: domainName })}</span>
         <p className={styles.mockQuestion}>{q.question[lang]}</p>
         <ol className={styles.mockOptions}>
           {options.map((o, i) => {
-            const state = !answered ? undefined : i === q.correctIndex ? 'correct' : i === picked ? 'wrong' : 'idle';
+            const state = !answered ? (i === selected ? 'selected' : undefined) : i === q.correctIndex ? 'correct' : i === picked ? 'wrong' : 'idle';
             return (
               <li key={o}>
                 <button
@@ -63,16 +77,33 @@ export function HeroQuizDemo({ lang }: { lang: Lang }) {
                   className={styles.demoOption}
                   data-state={state}
                   disabled={answered}
-                  aria-pressed={answered ? i === picked : undefined}
-                  onClick={() => setPicked(i)}
+                  aria-pressed={i === selected}
+                  onClick={() => setSelected(i)}
                 >
-                  <span className={styles.mockLetter} aria-hidden="true">{String.fromCharCode(65 + i)}</span>
-                  <span>{o}</span>
+                  <span className={styles.radio} aria-hidden="true" />
+                  <span>{String.fromCharCode(65 + i)}. {o}</span>
                 </button>
               </li>
             );
           })}
         </ol>
+
+        <label className={styles.flag}>
+          <input type="checkbox" checked={flagged} onChange={(e) => setFlagged(e.target.checked)} />
+          {t('mockExam.flag')}
+        </label>
+
+        <div className={styles.phoneNav}>
+          {/* Es la primera y única pregunta de la muestra: no hay anterior. */}
+          <Button type="button" variant="secondary" size="md" className={styles.navBtn} disabled>
+            <svg className={styles.chev} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6" /></svg>
+            {t('landing.demo.previous')}
+          </Button>
+          <Button type="button" variant="primary" size="md" className={styles.navBtn} disabled={selected === null || answered} onClick={() => setAnswered(true)}>
+            {t('landing.demo.check')}
+            <svg className={styles.chev} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
+          </Button>
+        </div>
 
         <div className={styles.demoResult} aria-live="polite">
           {!answered ? (

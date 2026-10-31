@@ -95,6 +95,7 @@ describe.each(['es', 'en'] as const)('landing sobre Evidencia (%s)', (lang) => {
     await setup();
     const demo = screen.getByRole('figure', { name: i18n.t('landing.demo.label') });
     fireEvent.click(within(demo).getByRole('button', { name: new RegExp(DEMO_QUESTION.options[lang][DEMO_QUESTION.correctIndex]) }));
+    fireEvent.click(within(demo).getByRole('button', { name: i18n.t('landing.demo.check') }));
     const map = within(demo).getByTestId('exam-map');
     expect(map.children).toHaveLength(CLF_C02_DOMAINS.length);
     CLF_C02_DOMAINS.forEach((d) => expect(map.textContent).toContain(`${d.weight_pct}%`));
@@ -104,14 +105,30 @@ describe.each(['es', 'en'] as const)('landing sobre Evidencia (%s)', (lang) => {
     await setup();
     const demo = screen.getByRole('figure', { name: i18n.t('landing.demo.label') });
     expect(within(demo).getByText(DEMO_QUESTION.question[lang])).toBeTruthy();
-    expect(within(demo).getAllByRole('button')).toHaveLength(4);
+    // 53.15: cuatro opciones; «Comprobar» espera a que se elija una y «Anterior» no lleva a ninguna parte.
+    expect(within(demo).getAllByRole('listitem')).toHaveLength(4);
+    expect(within(demo).getByRole('button', { name: i18n.t('landing.demo.check') })).toBeDisabled();
+    expect(within(demo).getByRole('button', { name: i18n.t('landing.demo.previous') })).toBeDisabled();
     expect(within(demo).queryByTestId('evidence-marks')).toBeNull();
+  });
+
+  it('elegir no responde: la opción queda marcada hasta pulsar «Comprobar»', async () => {
+    await setup();
+    const demo = screen.getByRole('figure', { name: i18n.t('landing.demo.label') });
+    const opcion = within(demo).getByRole('button', { name: new RegExp(DEMO_QUESTION.options[lang][0]) });
+    fireEvent.click(opcion);
+    expect(opcion).toHaveAttribute('aria-pressed', 'true');
+    expect(within(demo).queryByText(DEMO_QUESTION.explanation[lang])).toBeNull();
+    expect(within(demo).getByRole('button', { name: i18n.t('landing.demo.check') })).toBeEnabled();
+    fireEvent.click(within(demo).getByRole('checkbox', { name: i18n.t('mockExam.flag') }));
+    expect(within(demo).getByRole('checkbox', { name: i18n.t('mockExam.flag') })).toBeChecked();
   });
 
   it('al acertar: explicación, fuente y la primera marca llena en el mapa', async () => {
     await setup();
     const demo = screen.getByRole('figure', { name: i18n.t('landing.demo.label') });
     fireEvent.click(within(demo).getByRole('button', { name: new RegExp(DEMO_QUESTION.options[lang][DEMO_QUESTION.correctIndex]) }));
+    fireEvent.click(within(demo).getByRole('button', { name: i18n.t('landing.demo.check') }));
     expect(within(demo).getByText(DEMO_QUESTION.explanation[lang])).toBeTruthy();
     expect(within(demo).getByRole('link', { name: new RegExp(DEMO_QUESTION.sourceTitle.split(' - ')[0]) }).getAttribute('href')).toBe(DEMO_QUESTION.sourceUrl);
     const marks = within(demo).getByTestId('evidence-marks');
@@ -130,6 +147,7 @@ describe.each(['es', 'en'] as const)('landing sobre Evidencia (%s)', (lang) => {
     const demo = screen.getByRole('figure', { name: i18n.t('landing.demo.label') });
     const wrong = (DEMO_QUESTION.correctIndex + 1) % 4;
     fireEvent.click(within(demo).getByRole('button', { name: new RegExp(DEMO_QUESTION.options[lang][wrong]) }));
+    fireEvent.click(within(demo).getByRole('button', { name: i18n.t('landing.demo.check') }));
     const marks = within(demo).getByTestId('evidence-marks');
     expect(marks.querySelectorAll('[data-cell="ko"]')).toHaveLength(1);
     expect(marks.querySelectorAll('[data-cell="ok"]')).toHaveLength(0);

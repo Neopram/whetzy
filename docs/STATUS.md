@@ -3709,8 +3709,14 @@ Rama `claude/youthful-allen-i8k7zb-auditoria-tracks`, desde `origin/master` (no 
   - los testimonios y las estrellas;
   - las redes del pie (no hay cuentas);
   - el reloj y el «Pregunta 12 de 65» del móvil (la demo es una sola pregunta real, sin tiempo).
-- **Lo que queda del piloto:**
-  - la pregunta del móvil sigue con la cabecera de la demo;
+- **El móvil del hero, con la forma de la maqueta** (lo pidió el dueño):
+  - arriba, «‹ CLF-C02 · Dominio 1» y «⏱ 90 min», la duración real del examen (sin cuenta atrás inventada);
+  - opciones con radio y «A. …»;
+  - «Marcar para revisar» funciona, con la clave `mockExam.flag` del simulacro;
+  - «Anterior» va desactivado, porque es la única pregunta;
+  - «Comprobar» (el `Button` común): se elige y luego se comprueba, como en el examen;
+  - `landing.evidencia` y `e2e/landing-movil` cambian al nuevo paso. Declarado.
+- **Lo que sigue distinto:**
   - los planes tienen sus ventajas reales, más largas que las de la maqueta;
   - el newsletter se queda en el pie.
 - **Tests:**
