@@ -3705,7 +3705,15 @@ Rama `claude/youthful-allen-i8k7zb-auditoria-tracks`, desde `origin/master` (no 
   Reproducido aquí con un script propio antes de tocar nada. Reescritas en sitio las 10 y una de cada pareja,
   en serie dentro de cada certificación (0 blocker, 6 major, corregidas; 4,2 M); la guarda cubre la 3.ª familia
   (marcaba exactamente las 10; mutada en rojo y restaurada) y la de coletillas baja a 53/44/127 en 44/45/46.
-- Coste total del lote 4 (197 preguntas): 48,0 M + 4,2 M = **52,2 M** de tokens de subagente, ≈ 265 k por
+- **§7 n.º 5 REFUTADA:** `q430122004` conservaba la 1.ª familia con otra redacción («El color del logotipo que usa
+  el proveedor…», «número total de empleados», «antigüedad en años de la empresa») y, como `q430125003`, citaba un
+  «MLA-C02 blueprint» que no existe. Reescritas las 2 desde fragmentos de Bedrock del corpus del lote 1 (el de
+  MLA-C01 solo tiene SageMaker; 0,6 M); la guarda cubre la variante (marcaba solo esa pregunta). Sus 4 «gemelas»
+  no lo son por ADR-85 #5 (respuestas distintas: el 75 % frente a por qué se para la captura; Deequ frente a qué
+  produce el baseline; qué compromete un Savings Plan frente a si el de SageMaker sigue al cambiar de familia y
+  Región). La más dudosa es `q430111_033` frente a `q080401009` (CLF-C02): mismo principio, otro servicio y otra
+  respuesta; se deja anotada.
+- Coste total del lote 4 (199 preguntas): 48,0 M + 4,2 M + 0,6 M = **52,8 M** de tokens de subagente, ≈ 265 k por
   pregunta. MLA-C01 concentra casi todas las gemelas: su fuente (60 páginas de SageMaker) da pocos hechos distintos.
 - **Deuda vista y no arreglada aquí:** explicaciones que dicen «según el fragmento» / «the source states», algo
   que el alumno no ve (un filtro léxico marca 119 preguntas, con falsos positivos de código; las más, en AI-901,

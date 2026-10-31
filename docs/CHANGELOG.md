@@ -5,18 +5,18 @@ Versioning: [Semantic Versioning](https://semver.org/)
 
 ---
 
-## [Unreleased] — 2026-10-31 (197 preguntas de certificación rehechas)
+## [Unreleased] — 2026-10-31 (199 preguntas de certificación rehechas)
 
 **ES**
 
-- 197 preguntas de práctica de MLA-C01, AZ-900, AI-901 y DP-900 eran plantillas vacías («¿Cómo se integra X con
+- 199 preguntas de práctica de MLA-C01, AZ-900, AI-901 y DP-900 eran plantillas vacías («¿Cómo se integra X con
   otros componentes del ecosistema?») con opciones que nadie elegiría, como «el color del logotipo del servicio».
   Se han reescrito desde la documentación oficial de AWS y Microsoft Learn, que se enlaza como fuente.
 - Ninguna opción en inglés de AZ-900 lleva ya palabras en español.
 
 **EN**
 
-- 197 practice questions in MLA-C01, AZ-900, AI-901 and DP-900 were empty templates ("How does X integrate with
+- 199 practice questions in MLA-C01, AZ-900, AI-901 and DP-900 were empty templates ("How does X integrate with
   other components of the ecosystem?") with options nobody would pick, such as "the color of the service logo".
   They have been rewritten from the official AWS and Microsoft Learn documentation, which is linked as their source.
 - No English option in AZ-900 carries Spanish words any more.

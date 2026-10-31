@@ -52,6 +52,9 @@ TEMPLATE_DISTRACTORS = (
     "almacenamiento temporal que no persiste los datos entre sesiones",
     "se enfoca exclusivamente en la visualización de datos y métricas de rendimiento",
     "de forma automatizada y escalable",
+    # Variante de la primera familia que el §7 n.º 5 halló en MLA-C01 (q430122004), sin «del servicio».
+    "color of the logo", "color del logotipo", "total number of employees", "número total de empleados",
+    "years old the company", "antigüedad en años de la empresa",
 )
 
 # La explicación de la misma plantilla: «<skill>: la respuesta correcta es la opción…».

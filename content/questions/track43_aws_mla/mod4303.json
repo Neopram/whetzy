@@ -901,24 +901,24 @@
       "id": "q430125003",
       "skill_id": "sk430125",
       "type": "multiple_choice",
-      "question_es": "Un flujo agente necesita recursos de cómputo que escalen según la carga. ¿Qué tipo de recurso menciona el blueprint de MLA-C02 para esto?",
-      "question_en": "An agentic workflow needs compute resources that scale with load. What kind of resource does the MLA-C02 blueprint mention for this?",
+      "question_es": "Un equipo ha terminado de probar su agente de Bedrock en la consola y quiere que su aplicación lo use en producción. ¿Qué debe hacer?",
+      "question_en": "A team has finished testing its Bedrock agent in the console and wants its application to use the agent in production. What should it do?",
       "options_es": [
-        "Recursos de GPU, con un escalado distinto al de un endpoint de inferencia simple",
-        "Exclusivamente instancias de bajo coste basadas en procesador ARM de un solo núcleo",
-        "Un único servidor físico dedicado, sin ningún tipo de escalado automático",
-        "Recursos de almacenamiento en cinta magnética para archivado a largo plazo"
+        "Que la aplicación siga llamando a TSTALIASID, el alias de pruebas, sin más configuración",
+        "Crear un alias que apunte a una versión del agente y llamar a ese alias desde la aplicación",
+        "Preparar de nuevo el agente, ya que preparar es lo que lo publica en producción",
+        "Copiar el grupo de acciones dentro de la aplicación y llamar directamente a sus operaciones de API"
       ],
       "options_en": [
-        "GPU resources, scaled differently from a plain inference endpoint",
-        "Exclusively low-cost single-core ARM-based instances",
-        "A single dedicated physical server, with no automatic scaling at all",
-        "Magnetic tape storage resources for long-term archiving"
+        "Have the application keep calling TSTALIASID, the alias used for testing, with no further setup",
+        "Create an alias that targets a chosen agent version, then make the application call that alias",
+        "Prepare the agent again, since preparing is what publishes it to production",
+        "Copy the action group into the application and call its API operations directly"
       ],
-      "correct_index": 0,
-      "explanation_es": "El blueprint cita específicamente escalado de recursos de IA para cargas de GPU, distinto del escalado habitual de un endpoint de inferencia simple; no se refiere a instancias ARM de bajo coste, a un servidor único sin escalado, ni a almacenamiento en cinta.",
-      "explanation_en": "The blueprint specifically cites AI-specific resource scaling for GPU workloads, different from the usual scaling of a plain inference endpoint; it doesn't refer to low-cost ARM instances, a single server with no scaling, or tape storage.",
-      "source": "AWS — Comparison of MLA-C01 and MLA-C02 (https://docs.aws.amazon.com/aws-certification/latest/machine-learning-engineer-associate-02/mla-02-comparison.html)"
+      "correct_index": 1,
+      "explanation_es": "Cuando terminan las pruebas, el camino documentado es crear un alias que apunte a una versión concreta del agente y configurar la aplicación para que haga sus llamadas a ese alias; se pueden añadir más versiones y alias a medida que el agente evolucione. TSTALIASID es el alias pensado para probar el agente, no la vía para atender a la aplicación. Preparar el agente solo deja su configuración actual lista para las pruebas y no publica nada en producción. Un grupo de acciones es un recurso que el propio agente invoca durante la orquestación, así que la aplicación ni lo incorpora ni se salta al agente para llegar a sus operaciones.",
+      "explanation_en": "Once testing is done, the documented path is to create an alias that points to a particular version of the agent and set the application up to make its calls to that alias; further versions and aliases can be added as the agent evolves. TSTALIASID is the alias meant for trying the agent out, not the route for serving the application. Preparing the agent only makes its current configuration ready for trials and does not publish anything to production. An action group is a resource the agent itself invokes during orchestration, so the application neither embeds it nor bypasses the agent to reach its operations.",
+      "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/agents.html"
     },
     {
       "id": "q430125004",

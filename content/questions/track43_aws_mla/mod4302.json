@@ -763,24 +763,24 @@
       "id": "q430122004",
       "skill_id": "sk430122",
       "type": "multiple_choice",
-      "question_es": "Al comparar modelos fundacionales para un caso de uso, ¿cuál de estos criterios es relevante según el blueprint de MLA-C02?",
-      "question_en": "When comparing foundation models for a use case, which of these criteria is relevant per the MLA-C02 blueprint?",
+      "question_es": "Un equipo ejecuta en Amazon Bedrock un trabajo de evaluación con modelo juez sobre un modelo de resumen y quiere detectar resúmenes que añaden afirmaciones no respaldadas por el texto fuente incluido en el prompt. ¿Qué métrica integrada apunta a esto?",
+      "question_en": "A team runs a judge-based model evaluation job in Amazon Bedrock on a summarization model and wants to catch summaries that add claims not backed by the source text supplied in the prompt. Which built-in metric targets this?",
       "options_es": [
-        "El equilibrio entre rendimiento del modelo, latencia y coste para la tarea concreta",
-        "El color del logotipo que usa el proveedor del modelo en su página de marketing que casi nunca influye en si la aplicación resuelve bien la tarea",
-        "El número total de empleados que trabajan en la empresa proveedora del modelo",
-        "La antigüedad en años de la empresa que desarrolló el modelo fundacional"
+        "Completitud, que comprueba si se respondió cada pregunta del prompt",
+        "Relevancia, que valora cuánto se ajusta la respuesta al prompt",
+        "Fidelidad, que detecta contenido de la respuesta ausente del contexto aportado",
+        "Coherencia lógica, que busca huecos y contradicciones dentro del texto de la respuesta"
       ],
       "options_en": [
-        "The tradeoff between model performance, latency, and cost for the specific task",
-        "The color of the logo the model's provider uses on its marketing page which almost never affects whether the application solves the task well",
-        "The total number of employees working at the model's provider company",
-        "How many years old the company that developed the foundation model is"
+        "Completeness, which checks whether every question in the prompt got an answer",
+        "Relevance, which rates how closely the answer fits the prompt",
+        "Faithfulness, which flags response content missing from the provided context",
+        "Logical coherence, which looks for gaps and contradictions within the response"
       ],
-      "correct_index": 0,
-      "explanation_es": "El blueprint de MLA-C02 pide explícitamente evaluar las contrapartidas (tradeoffs) entre rendimiento del modelo, latencia y coste de inferencia al elegirlo; aspectos como el logotipo, el tamaño de plantilla o la antigüedad de la empresa no son criterios técnicos del examen.",
-      "explanation_en": "The MLA-C02 blueprint explicitly asks for assessing tradeoffs between model performance, latency, and inference cost when selecting it; things like the logo, headcount, or how old the provider company is are not technical exam criteria.",
-      "source": "AWS — Comparison of MLA-C01 and MLA-C02 (https://docs.aws.amazon.com/aws-certification/latest/machine-learning-engineer-associate-02/mla-02-comparison.html)"
+      "correct_index": 2,
+      "explanation_es": "Fidelidad (Faithfulness, Builtin.Faithfulness) detecta si la respuesta incluye información que no está en el contexto que recibió el modelo, que es justo el problema de un resumen que inventa afirmaciones sin respaldo. Las demás métricas miden otra propiedad: Completitud valora si se contesta cada pregunta del prompt, Relevancia valora cuánto encaja la respuesta con el prompt y Coherencia lógica revisa huecos, inconsistencias y contradicciones internas de la propia respuesta. Ninguna de ellas se centra en la presencia de información ajena al contexto aportado.",
+      "explanation_en": "Faithfulness (Builtin.Faithfulness) flags response content that is absent from the context the model was given, which is exactly the problem of a summary adding unsupported claims. The other metrics each measure a different property: Completeness rates whether every question in the prompt is answered, Relevance rates how well the answer fits the prompt, and Logical coherence reviews gaps, inconsistencies and contradictions inside the response itself. None of them focuses on the presence of information foreign to the provided context.",
+      "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-evaluation-metrics.html"
     },
     {
       "id": "q430122005",
