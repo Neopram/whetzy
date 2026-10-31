@@ -43,3 +43,31 @@ El logo y el icono de la app son los oficiales.
 
 `inventario-*.png` son las capturas de la app antes de la serie (2026-10-25/26) y los 71 iconos que
 usaba, para comparar antes y después.
+
+## Inventario de fidelidad (ADR-88, 2026-10-31)
+
+Cada pantalla de `frontend/src/pages/` con la maqueta que la define:
+
+| Pantalla | Maqueta | Anchura y tema |
+|---|---|---|
+| Landing | `v2/30-landing-v2.png` (y la antigua `11-landing.png` a 390 px) | escritorio, oscuro |
+| Hoy (`HomeScreen`) | `00`, `01` (Hoy de certificación y misiones) | 390, oscuro |
+| Rutas, catálogo, camino y detalle (`TracksScreen`) | `00`, `01` | 390, oscuro |
+| Practicar (`PracticeScreen`) | `00` | 390, oscuro |
+| Quiz, resumen, fin de sesión y recuento (`QuizScreen`) | `00`, `02` | 390, oscuro |
+| Lección (`LessonScreen`) | `02` (salida) | 390, oscuro |
+| Certificación: simulacro, confirmar y resultado (`MockExamScreen`, `ReadinessScreen`) | `03` | 390, oscuro |
+| Estados comunes (botones, opción, chips, campos, barra) | `10` | 390, oscuro |
+
+**Sin maqueta** (25):
+- acceso, correo verificado y contraseñas;
+- onboarding y prueba de nivel;
+- liga, duelo y perfil público;
+- yo, estadísticas y cartera;
+- checkout y certificado;
+- examen del track, informe de dominio y evidencia;
+- playground y proyecto;
+- marketplace e instructor;
+- legal, estado, borrar cuenta y admin.
+
+**Sin maqueta en ninguna pantalla:** el tema claro y el escritorio de la app.

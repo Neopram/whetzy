@@ -342,7 +342,8 @@
 .perkItem { display: flex; align-items: flex-start; gap: 0.625rem; }
 .perkCheck { margin-top: 0.125rem; width: 1rem; height: 1rem; flex-shrink: 0; color: var(--le-brand-text); }
 .planCta { margin-top: auto; }
-.perksList + .planCta { margin-top: 1.75rem; }
+/* 53.15: los tres planes, de la misma altura y con el botón abajo, como la maqueta. */
+.perksList { margin-bottom: 1.75rem; }
 
 /* Lo que puedes comprobar (en el hueco de los testimonios de la maqueta). */
 .proofSection { border-block: 1px solid var(--le-neon-line); padding: 3.25rem 1.25rem; }
@@ -414,7 +415,23 @@
    imagen: 1,4 px a 1440 de ancho (donde la página es la maqueta a escala) y proporcional en el resto
    (1,2 px como mínimo). Los textos llevan suelo legible: 14 px el cuerpo, 11 px lo pequeño. */
 @media (min-width: 1024px) {
-  .page { --u: clamp(1.2px, 0.09722vw, 1.8px); }
+  .page {
+    --u: clamp(1.2px, 0.09722vw, 1.8px);
+    /* La neblina azul continua de la maqueta: resplandores repartidos por la página, sobre la cuadrícula. */
+    background:
+      radial-gradient(48% 9% at 78% 6%, color-mix(in srgb, var(--le-neon) 22%, transparent), transparent 75%),
+      radial-gradient(45% 8% at 12% 24%, color-mix(in srgb, var(--le-neon) 14%, transparent), transparent 75%),
+      radial-gradient(50% 9% at 85% 42%, color-mix(in srgb, var(--le-neon) 14%, transparent), transparent 75%),
+      radial-gradient(48% 9% at 20% 62%, color-mix(in srgb, var(--le-neon) 13%, transparent), transparent 75%),
+      radial-gradient(50% 9% at 80% 82%, color-mix(in srgb, var(--le-neon) 12%, transparent), transparent 75%),
+      linear-gradient(color-mix(in srgb, var(--le-neon) 5%, transparent) 1px, transparent 1px) 0 0 / 48px 48px,
+      linear-gradient(90deg, color-mix(in srgb, var(--le-neon) 5%, transparent) 1px, transparent 1px) 0 0 / 48px 48px,
+      var(--le-bg);
+  }
+  /* Tarjetas translúcidas: dejan pasar la neblina, como en la maqueta. */
+  .fieldCard, .planCard, .planCardFeatured, .proofCard, .finalCtaBox, .faqItem {
+    background: linear-gradient(180deg, color-mix(in srgb, var(--le-neon) 12%, transparent) 0%, color-mix(in srgb, var(--le-s1) 55%, transparent) 100%);
+  }
   .navContainer, .heroContainer, .fieldsSection, .howContainer, .pricingContainer,
   .proofContainer, .faqSection, .footerGrid, .footerNewsletter, .footerCopyright {
     max-width: calc(734 * var(--u)); padding-inline: 0; margin-inline: auto;
@@ -505,7 +522,7 @@
   .priceAmount { font-size: clamp(var(--le-fs-lg), 1.653vw, var(--le-fs-h2)); font-weight: 600; }
   .priceNote { font-size: clamp(var(--le-fs-label), 0.729vw, var(--le-fs-secondary)); }
   .perksList { margin-top: calc(9 * var(--u)); gap: calc(4 * var(--u)); font-size: clamp(var(--le-fs-sm), 0.778vw, var(--le-fs-base)); }
-  .perksList + .planCta { margin-top: calc(14 * var(--u)); }
+  .perksList { margin-bottom: calc(14 * var(--u)); }
   .planCta { min-height: calc(24 * var(--u)); font-size: clamp(var(--le-fs-sm), 0.826vw, var(--le-fs-input)); }
 
   /* Lo que puedes comprobar: texto a la izquierda (250), tres tarjetas de 145 a la vista. */
