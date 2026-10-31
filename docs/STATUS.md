@@ -3931,3 +3931,40 @@ Rama `claude/youthful-allen-i8k7zb-auditoria-tracks`, desde `origin/master` (no 
 - **Tests:** guarda nueva `fidelidad.leccion` (3), con 3 mutaciones en rojo. No cambia ningún test existente.
   Capturas `leccion*` regeneradas, 8 con axe 0.
 - **Resultados:** Vitest 1989/1989, `tsc` 0, oxlint 0 y visual 240/240 sin regenerar.
+
+## 2026-10-31 — 53.18: Certificación con la lámina 03
+
+- **Decisiones del dueño (las tres recomendadas):**
+  1. **Entrada:** «‹ Certificación» (clave nueva `mockExam.hubTitle`) y dos tarjetas compactas, sin pestañas,
+     porque la app no tiene esas tres vistas.
+     - **Simulacro**, con la línea y el halo fuertes: icono, formato real, «Empezar» y la nota de las falladas.
+     - **Examen certificador:** icono, formato, precio y los botones de comprar, créditos y presentar, en pequeño.
+     - Las dos explicaciones largas van tras «Más información» (`mockExam.moreInfo`).
+  2. **Cuadrícula:** ya existía, plegada en un `<details>`; ahora está siempre a la vista, con el recuento debajo
+     y la actual en cian lleno.
+  3. **Resultado:**
+     - «X de Y aciertos» grande con el check, y el % debajo;
+     - por dominio, una fila compacta con el %, x/y, la barra y el peso en pequeño;
+     - el aviso de pocas preguntas sale una sola vez, encima de la lista.
+- **En curso**, como el quiz y la lección:
+  - barra propia con el título y el reloj (`useOwnBar`), y debajo «Pregunta n de N» con su barra;
+  - «Marcar para revisar» como enlace con su marcador;
+  - la confirmación sustituye a la pregunta, que se oculta sin desmontarse, con el título `confirmTitle` y la
+    acción principal arriba.
+- **Sigue distinto de la lámina:**
+  - la entrada y el resultado conservan la barra de la app;
+  - no hay «‹» durante el examen, porque no existe esa salida;
+  - las opciones llevan letra, no círculo de radio;
+  - la cuadrícula, con casillas de 44 px, tiene 7 columnas a 390 y no 10;
+  - los dominios no llevan icono propio, porque no hay un icono asignado a cada uno.
+- **Tests:**
+  - guarda nueva `fidelidad.certificacion` (4), con 4 mutaciones en rojo;
+  - cambian, declarados:
+    - `neon.certificarse`: la barra va arriba, y cada examen es una `.examCard` (la fuerte, la del simulacro);
+    - `button.listaBlanca`: entra la flecha `back` de `MockExamScreen`.
+- **Resultados:**
+  - capturas `simulacro-*` regeneradas, 32 con axe 0;
+  - Vitest 1994/1994, `tsc` 0, oxlint 0;
+  - visual completa sin regenerar: 239 en verde y 1 intermitente, `en · light · 1280 › quiz-fallo`. Falló una vez
+    con todo el contenido desplazado ~16 px y pasó al reintentar; repetida 32 veces (`--repeat-each 4`), 32/32.
+    Causa sin encontrar; queda anotada para vigilarla.

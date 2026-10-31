@@ -23,9 +23,10 @@ describe('53.8: examen en curso', () => {
   const e = css('components/exam/ExamSitting.module.css');
   const tsx = src('components/exam/ExamSitting.tsx');
 
-  it('la barra del reloj, bajo la barra superior y en cristal, con el icono del reloj', () => {
+  // 53.18 (lámina 03): la barra del examen es la única (`data-own-bar`) y va arriba.
+  it('la barra del reloj, arriba y en cristal, con el icono del reloj', () => {
     const r = regla(e, '.bar');
-    expect(r).toContain('top: calc(var(--le-topbar-height) + env(safe-area-inset-top, 0px));');
+    expect(r).toContain('top: env(safe-area-inset-top, 0px);');
     expect(r).toContain('backdrop-filter: var(--le-glass-filter);');
     expect(tsx).toMatch(/<StateIcon name="reloj"/);
   });
@@ -46,7 +47,9 @@ describe('53.8: examen en curso', () => {
 describe('53.8: intro, resultado, preparación, Hoy y checkout', () => {
   it('certificador y dominios en tarjetas neón; la barra, cian', () => {
     const m = css('pages/MockExamScreen.module.css');
-    expect(regla(m, '.certifying')).toContain('border: 1px solid var(--le-neon-line-strong);');
+    // 53.18 (lámina 03): cada examen es una `.examCard` neón; la fuerte, la del simulacro.
+    expect(regla(m, '.examCard')).toContain('border: 1px solid var(--le-neon-line);');
+    expect(regla(m, ".examCard[data-focus='brand']")).toContain('border-color: var(--le-neon-line-strong);');
     expect(regla(m, '.domain')).toContain('border: 1px solid var(--le-neon-line);');
     expect(regla(m, '.barFill')).toContain('background: var(--le-brand);');
   });
