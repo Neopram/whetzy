@@ -2279,3 +2279,13 @@ Respondió: «Idéntico es todo lo que describes».
 | 3 | **Método:** <br>- medir la maqueta sobre una cuadrícula; <br>- llevar cada medida a una unidad proporcional (`--u`, como en la landing); <br>- comparar lado a lado al ancho de la maqueta y a 390 px; <br>- adjuntar esa comparación en el PR, que es la prueba de cada pantalla. | #384 |
 | 4 | **Pantallas sin maqueta.** No pueden ser idénticas a nada. El dueño decide si las genera él con el mismo estilo o si se derivan y se le enseñan **antes** de construirlas. **Eligió B, derivarlas (2026-10-31).** Se hace una lámina por flujo en `docs/design/neon/derivadas/`, con su HTML y su PNG (`scripts/disenio/render_laminas.cjs`). Una lámina aprobada pasa a ser la maqueta de esas pantallas. Lo mismo vale para el tema claro y para el escritorio de las pantallas de la app: las láminas 00–03 solo existen a 390 px y en oscuro. | Inventario en `docs/design/neon/README.md` |
 | 5 | **Una oleada por flujo**, en el orden del alumno (plan de la serie 53), cada una con su comparación y con `check-deployed` al fusionar. | ADR-86 |
+
+## ADR-89 — Control total del dueño para cerrar la serie 53: las pantallas sin maqueta se construyen con el lenguaje neón, sin lámina previa (DUEÑO, 2026-10-31; enmienda ADR-88 #4)
+
+El dueño escribió el 2026-10-31, tras fusionar el #387: «procede con todo hasta el final, deja los test para el final, hazlo lo más rápido y perfecto posible […] toma el control total y todas las decisiones».
+
+| # | Decisión | Fuente |
+|---|---|---|
+| 1 | **Sin lámina previa.** Para las 25 pantallas que no tienen maqueta, la lámina derivada que aprobaba el dueño (ADR-88 #4) la sustituye la propia pantalla, construida con el lenguaje neón que ya fijan las láminas 00–03 y D1. El brief de ese lenguaje, con sus reglas, va al PR. Las decisiones de forma las toma la sesión y quedan declaradas en el PR, pantalla por pantalla. | Mensaje del dueño del 2026-10-31 |
+| 2 | **Sigue en pie todo lo demás:** <br>- los datos reales y ADR-60; <br>- AA; <br>- no quitar información ni funciones (lo largo va tras «Más información»); <br>- `master` lo fusiona el dueño (ADR-45). | ADR-45, ADR-60, ADR-88 #2 |
+| 3 | **Pruebas al final, no fuera:** la oleada se prueba entera antes del PR. Eso incluye Vitest, `tsc`, oxlint, `check_docs`, la suite visual con axe y la comparación de capturas. | CLAUDE.md, «Evidencia ejecutable o no pasó» |
