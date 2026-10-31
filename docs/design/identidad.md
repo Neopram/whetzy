@@ -43,6 +43,30 @@ usuario lo pide — antes era al revés y la landing (oscura, cian) y la app
   aceptarlo — vigila la regresión real de 2026-09-20: cuatro combinaciones a
   1.08–2.75:1 de contraste en producción).
 
+### Superficies y acabado neón (52.1, 53.1; ADR-82, ADR-86)
+
+La app se acabó con el estilo de las maquetas de `docs/design/neon/` (serie 53). Vive en los mismos tokens,
+oscuro y claro, y los componentes lo toman de ahí, no de literales:
+
+- **Superficies 0–3:** `--le-s0` … `--le-s3` (52.1); `--le-glass-bg` y `--le-glass-filter` son el cristal (hoy en la barra
+  superior, la inferior y la cabecera del quiz); `--le-shadow-inset` es el borde de luz interior de las tarjetas.
+- **Línea y halo neón:** `--le-neon` (`#2D7BFF` en oscuro, `#1F5FD6` en claro), `--le-neon-line`,
+  `--le-neon-line-strong`, `--le-neon-glow` y `--le-neon-glow-strong`. La línea es fina y va por `color-mix` con
+  `transparent`, no por `rgba`. El tema claro redefine lo que depende del color y hereda el resto.
+- **Tarjeta y fondo:** `--le-card-bg` (degradado de `--le-neon` sobre `--le-s1`) y `--le-bg-aura`, el halo de arriba
+  que `body` pinta como `background-image` en `global.css`.
+- **Botón principal:** píldora (`--le-radius-full`) con el degradado `--le-cta-bg` (`--le-cta-top` → `--le-cta-bottom`,
+  los dos en hex para que `tokens.contraste` mida el texto inverso encima) y `--le-cta-glow`. Conserva el relieve de
+  ADR-72 (`--le-depth`).
+- **Dial de efectos:** `data-fx="0"` y `prefers-reduced-transparency: reduce` ponen a `none` los halos
+  (`--le-neon-glow*`, `--le-cta-glow`) y el cristal pasa a la superficie sólida; la línea fina se queda.
+- **Color por campo:** `--le-field-programming`, `-software`, `-dataAi`, `-cloudInfra` y `-security`, solo en iconos y
+  nodos, nunca por ruta (`tokens.sinColorDeTracks.test.ts`).
+
+Guardas: `tokens.neon.test.ts` (los tokens existen y el claro redefine los que dependen del color; el botón y el fondo
+los usan), `tokens.superficies.test.ts` (halos y su puerta), `tokens.contraste.test.ts` (texto sobre la píldora) y
+una guarda por oleada (`neon.entrada`, `neon.primerDia`, `neon.elegirAprender`, `neon.practicar`, `neonArt`).
+
 ### Colores fijos (no siguen el tema, a propósito)
 
 Un puñado de superficies deben verse igual en claro y oscuro: el logo de un
@@ -56,6 +80,8 @@ Viven en el bloque `:root` de `design-tokens.css` sin redefinirse en
   Monaco/VS Code (`LessonScreen.module.css`).
 - `--le-editor-loading-bg`/`--le-editor-loading-text`
   — placeholder de Monaco mientras carga (`PlaygroundScreen.module.css`).
+- `--le-art-bg` (`#0A0E1A`, 53.2) — fondo de las portadas de ruta de `NeonArt` (`TrackCover`): navy en los dos temas,
+  como el arte de la lámina maestra, para que una portada hecha en CSS parezca de la misma serie que una dibujada.
 - `--le-pro-card-from`/`--le-pro-card-to` — tarjeta "Pro" con `!important`
   (`ProfileScreen.module.css`).
 - La palabra clave CSS `white`/`black` (no un token) cuando el texto va

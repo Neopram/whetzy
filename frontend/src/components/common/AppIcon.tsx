@@ -12,7 +12,7 @@ export type GameIconName =
   | 'racha' | 'rayo' | 'trofeo' | 'oro' | 'plata' | 'bronce' | 'corona' | 'gema'
   | 'estrella' | 'confeti' | 'diana' | 'cerebro' | 'bombilla' | 'musculo'
   | 'graduacion' | 'libro'
-  // 47 (2026-10-25): los que faltaban, generados en Canva como el resto.
+  // 47 (2026-10-25): los que faltaban. Los de Canva se sustituyeron en 53.2 por los neón de ChatGPT.
   | 'creditos' | 'duelo' | 'simulacro' | 'comodin' | 'informe' | 'ajustes';
 
 // 53.2: los iconos de estado de la hoja 4 neón, para las pantallas de las

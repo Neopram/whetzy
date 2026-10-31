@@ -3568,3 +3568,45 @@ Rama `claude/youthful-allen-i8k7zb-auditoria-tracks`, desde `origin/master` (no 
 - **Visual:** pantallas nuevas `quiz-acierto`, `quiz-fallo` y `quiz-salir`, y `quiz-pregunta` y `quiz-resumen`
   regeneradas: 160 en total. axe 0 en las 40 variantes del quiz.
 
+
+## 2026-10-31 — Documentación al día con la serie 53 (hasta 53.6)
+
+- Encargo del dueño: comprobar contra el código de `master` (`fd8f20f`) lo que `dreamy-faraday` dice que cambió la
+  serie 53 y corregir los docs vivos. Solo documentación y comentarios; no se tocó ningún fichero de código ni los
+  que cambia el #381.
+- **Comprobado y cierto** (cada punto, en el código o con un comando):
+  - `visual.spec.ts`: 20 pantallas × 8 variantes (2 idiomas × 2 temas × 2 anchos) = **160**; hay 160 PNG en
+    `e2e/__screenshots__/linux/`; `WHETZY_VISUAL_AXE=1` pasa axe (WCAG 2.2 AA) sobre la API simulada.
+  - Onboarding en `QuestionCard`; `styles/onboarding.css` ya no existe (borrado en `e8fc94e`) y `css.soloModulos` solo
+    permite `global.css` desde `App.tsx`; las baldosas son botones con `aria-pressed` (antes `role="radio"`).
+  - Acceso, patrón B (`AuthScreen.tsx`: `conMetodos`, vista `metodos`/`correo`); `auth.continueWithEmail` y
+    `auth.otherOptions` existen en ES y EN; `auth.orWithEmail` ya no está en ningún fichero de `frontend/src`.
+  - El camino de Rutas es una lista (`ProgressMap.tsx`, `SkillNode.tsx`); el buscador (`normalizeSearch`) y
+    `tracks.searchPlaceholder`/`tracks.searchEmpty` existen.
+  - Cabecera pegada bajo la barra superior en lección y quiz; tinte del 6 % en la explicación; «¿Salir?» con Seguir
+    primario y Salir secundario; «Practicar» del detalle de habilidad pasó de `success` a primario.
+  - 84 WebP (69 iconos y 15 piezas y portadas) con procedencia OpenAI en el XMP; `hoja_a_webp.py` con `--cajas`;
+    `--le-art-bg`; `design/iconos/PROCEDENCIA.md`.
+  - Tokens `--le-neon*`, `--le-card-bg`, `--le-cta-*`, `--le-bg-aura`; guardas `tokens.neon` y `neon.*`.
+- **Matices** (la afirmación era cierta a medias): la cabecera pegada usa
+  `top: calc(var(--le-topbar-height) + env(safe-area-inset-top, 0px))`, no solo la variable; `NeonArt` es un fichero
+  que exporta `TrackCover` y `DecorPiece`; el texto de ADR-72 no dice «zigzag» (sale de su plan §8 y de la fila 47.4);
+  que el Marketplace no tiene maqueta se apoya en la tabla del README de `docs/design/neon/` y en haber visto la
+  lámina 1, no en las demás láminas.
+- **Corregido:** `CLAUDE.md` (ADR-82, ADR-85, ADR-86; bullet de interfaz con los 160; la pausa de contenido terminó),
+  `docs/README.md` (tres filas y el comando de la regresión visual), `docs/design/neon/README.md` (ADR-86 ya existe,
+  procedencia OpenAI, estado, `24b`, Marketplace sin maqueta), `docs/design/identidad.md` (superficies y acabado neón,
+  `--le-art-bg`), `design/v2/GUIA.md` (enmienda de ADR-86), `design/iconos/PROCEDENCIA.md` (pendientes),
+  `docs/PLAN_UI_AVANZADA.md` (§8.2), `docs/MAPA_PRODUCTO.md` (Acceso, Onboarding, Rutas), el comentario de
+  `scripts/ci_local.sh` (de «88 capturas» a 160) y un comentario de `AppIcon.tsx` (decía «generados en Canva»).
+  `DECISIONS.md`: ADR-87, **propuesta sin firmar**, de enmienda a ADR-72 y ADR-82 #5 (camino en lista y nodo sin
+  relieve), con el commit `b165267` y el PR #379.
+- **Ledger:** 52.4, 52.5 y 52.7 siguen en TODO, ahora con lo que ya está en `master`. 52.7 **no se cierra** aunque 53.3
+  esté fusionada (#376): su criterio dice «prerender ES/EN» y `prerender-landing.mjs` escribe un solo
+  `dist/landing/index.html` en español (el inglés se pinta en el cliente con `?lang=en`). Los «(0/8)» y «(0/13)» de las
+  cabeceras de las series 52 y 53 estaban viejos y ahora remiten a §1.
+- **CHANGELOG:** entrada del 2026-10-31 sin cambio visible para el alumno; la exige la guarda [21] de `check_docs.py`
+  (la última entrada tiene que llegar a la fecha de la última ADR, que es la 87).
+- **Se deja como está, por histórico y con fecha:** los 64 y 88 de `docs/ui-snapshots/34-cierre`, `52.3.0` y
+  `tipografia`, de ADR-71 y ADR-72 (firmadas) y de `STATUS.md`; y la cabecera de `frontend/e2e/visual.spec.ts`, que el
+  #381 modifica y que ya cuenta la cadena 88 → 120 → 136 → 160 como historia.

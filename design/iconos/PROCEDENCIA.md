@@ -161,8 +161,9 @@ no toca el borde y conserva el color del fondo.
 
 ## Pendiente
 
-- Línea de créditos visible («iconos generados con IA en Canva») y, si procede, matizar
-  `legal.termsP8` («diseño … propiedad de Whetzy»): textos legales, los fija el dueño (ADR-55).
-- `track15` es un pingüino sobre una terminal; se parece a Tux. No se ha comprobado contra
-  la licencia de Tux.
+- Línea de créditos visible («iconos generados con IA»; hasta 2026-10-30 decía Canva, hoy son ChatGPT/OpenAI) y, si
+  procede, matizar `legal.termsP8` («diseño … propiedad de Whetzy»): textos legales, los fija el dueño (ADR-55). A
+  2026-10-31 ni `frontend/src/i18n` ni `legal.termsP8` (`es/common.json:805`) dicen que los iconos son de IA.
+- ~~`track15` es un pingüino sobre una terminal; se parece a Tux.~~ Resuelto por 53.2: el icono neón de `track15` es una
+  ventana de terminal (`frontend/public/iconos/tracks/track15.webp`).
 - Los emoji que no tienen icono propio (⏱️, 🧪, avatares, landing) siguen como están.

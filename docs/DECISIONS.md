@@ -2212,3 +2212,26 @@ cómo seguir, el dueño eligió «Autorizo yo» (2026-10-30).
 | 5 | **Tema oscuro y claro**, los dos (dueño, 2026-10-30). Las maquetas solo existen en oscuro; la versión clara se deriva en código del mismo sistema y se enseña al dueño en capturas antes de pedir la fusión. | — |
 | 6 | **Arte de ChatGPT.** Iconos y piezas salen de las hojas aprobadas. La guarda `iconosPropios` exige hoy una procedencia de Canva; la oleada de arte (53.2) la amplía a OpenAI tras leer sus términos, en un PR pequeño y propio. | `frontend/src/test/iconosPropios.test.tsx` |
 | 7 | **Orden por el recorrido del alumno**, un PR por oleada con preview de Cloudflare Pages y capturas antes, después y maqueta a 390 px: 53.0 maquetas y ADR → 53.1 reacabado global → 53.2 arte → 53.3–53.12 pantallas. 53.0–53.2 van en serie; las de pantallas, en paralelo y con ficheros disjuntos. | Plan de la sesión, aprobado por el dueño el 2026-10-30 |
+
+---
+
+## ADR-87 — Enmienda propuesta a ADR-72 y ADR-82 #5: el camino de Rutas es una lista y su nodo no lleva relieve (PROPUESTA de la sesión, 2026-10-31; **pendiente de firma del dueño**)
+
+**Origen.** Al comprobar la documentación viva contra el código de `master` (`fd8f20f`) tras la serie 53, el camino de
+Rutas que describen ADR-72 (por su plan, `PLAN_UI_AVANZADA.md` §8: «camino en zigzag por skill», fila 47.4) y ADR-82 #5
+(«el relieve solo en botones primarios y nodos de ruta») ya no existe como se firmó. El cambio lo hizo la fila 53.5, en el
+commit `b165267` («feat(53.5): elegir y aprender en neón…», fusionado en #379, `fd8f20f`), y su mensaje dice que es
+decisión del dueño del 2026-10-30: «el camino es la lista de la lámina 1 (fuera el zigzag de 47.4)». **No se edita el
+texto de ADR-72 ni el de ADR-82**: esta entrada solo deja la enmienda por escrito para que el dueño la firme o la
+rechace.
+
+| # | Dice lo firmado | Hace el código desde 53.5 | Se propone |
+|---|---|---|---|
+| 1 | ADR-72 y su plan §8: el camino de Rutas es un zigzag de nodos por skill dentro de cada módulo | `ProgressMap.tsx` pinta cada módulo como una lista de filas unidas por una línea, sin carriles; `SkillNode.tsx` es una fila (círculo con icono, nombre, estado en palabras, ›) con la misma etiqueta accesible y el mismo `data-testid="path-node"` | El camino de Rutas es la lista de la lámina 1 («Camino») de `docs/design/neon/`; el zigzag de 47.4 queda como historia |
+| 2 | ADR-72 #1 y ADR-82 #5: el relieve que se hunde al pulsar está también en los nodos de ruta | `SkillNode.module.css` ya no compone `Pressable.module.css` ni lleva sombra de `--le-depth`; el relieve sigue en `Button` (`primary`, `success`, `danger`) | El relieve de ADR-72 #1 se limita a los botones y a las superficies que la maqueta muestra con él (ya lo dice ADR-86 #3: «se mantiene donde la maqueta lo muestra»); el nodo de ruta no lo lleva |
+| 3 | ADR-72 y su plan: la vista «Currículo» y el glosario se conservan junto al camino (§8.1) | Siguen: `TracksScreen` conserva Camino, Currículo y Glosario | Sin cambio |
+
+**Guardas que lo sostienen.** `progressMap.skills.test.tsx` («53.5: una fila por skill, en su orden y sin carriles de
+zigzag»), `skillNode.test.tsx` y `neon.elegirAprender.test.ts`.
+
+**Firma.** Pendiente. Mientras no se firme, vale lo que hace el código y lo que dice ADR-86 #3.

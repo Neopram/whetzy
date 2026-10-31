@@ -23,6 +23,9 @@ mismo sistema.
 - **Mascota (enmienda del 2026-10-19, ADR-67 D2):** el dueño decide que sí la haya, en SVG + Lottie. Sustituye el
   «sin mascota» de esta guía. Tiene que casar con la personalidad de arriba: tranquila y técnica, no una caricatura
   ruidosa; la dibuja un ilustrador a partir de `design/mascota/BRIEF.md` y entra en la app solo con las capturas aprobadas por el dueño.
+- **Acabado (enmienda del 2026-10-30, ADR-86):** la dirección visual vigente son las maquetas «neón» de
+  `docs/design/neon/` (serie 53): línea azul eléctrica fina, halos, cristal, iconos y piezas 3D en WebP. Esta guía
+  queda como registro de la v2 y de la tabla de tokens; lo que el código tiene hoy lo describe `docs/design/identidad.md`.
 - **Color (sustituido el 2026-10-13):** la app adopta los colores del logo nuevo, decisión
   del dueño: azul noche `#0A0E1A` con el cian `#00BFFF` de acento (`design/brand/README.md`).
   Lo que sigue es el registro de la decisión anterior.

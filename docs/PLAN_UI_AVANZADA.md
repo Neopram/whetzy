@@ -3,7 +3,7 @@
 > **Nota del 2026-10-23 (revisión completa de la UI, PR #327).** La línea base del §1 describe `master` del 17 al 20 de
 > octubre y ya no es cierta en varios puntos: existen `frontend/src/widgets/` (tres widgets, 40.2), sonido y
 > vibración (`lib/feedbackFx.ts`), un solo sistema de tokens (46.4) y la regresión visual (`e2e/visual.spec.ts`,
-> 64 capturas). D3 se decidió **encendido** (ADR-67, 46.9). El estado de cada fila lo dice el ledger, no este plan.
+> 64 capturas entonces; 160 desde la 53.6, véase §8.2). D3 se decidió **encendido** (ADR-67, 46.9). El estado de cada fila lo dice el ledger, no este plan.
 
 > **Normativo-vivo.** Pedido del dueño del 2026-10-17 («plan brutal» de interfaz y experiencia). Lo
 > ejecuta la sesión «Progreso del proyecto y oportunidades de mercado» con el prompt de
@@ -440,3 +440,26 @@ Prototipo aprobado por el dueño: «Whetzy · estilo Duo». Se porta sobre lo qu
 - **Efectos 0 y 1 (47.2/47.6):** paran, además de lo marcado con `data-fx`, todo lo que decidía con `useReducedMotion`: `useStillMotion` (aparato con «reducir movimiento» o dial ≤ 1) lo sustituye en los 25 ficheros que lo usaban; `MotionConfig` con `'always'` dejaba animar la opacidad de los escalonados. **Quedan fundidos de opacidad sin desplazamiento** (cambio de pantalla en `App.tsx`, fondo de `Modal`/`Sheet`, y Lección, Playground, Practicar y el aviso de distribución): no mueven nada, pero tampoco son «nada».
 - **Iconos (ADR-73):** `creditos`, `duelo`, `simulacro`, `comodin`, `informe` y `ajustes`, generados en Canva como el resto y vectorizados; sustituyen a `gema`, `graduacion`/`musculo`, el escudo dibujado a mano y `FiSettings`.
 - Capturas: antes en `docs/ui-snapshots/47/antes` (baselines de `8b8e1df`, que el nivel 2 de `b826980`, último commit antes de la serie, dio por buenas 64/64), después en `docs/ui-snapshots/47/despues` (`e2e/capturas-47.spec.ts` y las baselines regeneradas).
+
+### 8.2 Lo que la serie 53 cambia de este plan (2026-10-31, ADR-86)
+
+La serie 53 (`docs/design/neon/`, ADR-86) rehace el acabado de lo que este plan construyó. Cada punto se comprobó
+en el código de `master` `fd8f20f`; el estado de las filas lo dice el ledger.
+
+- **Rutas: el camino ya no es un zigzag.** Desde 53.5 (`b165267`, fusionado en #379) cada habilidad es una fila (círculo
+  con icono, nombre, estado en palabras y flecha) y una línea une los círculos de un módulo; la etiqueta accesible y el
+  `data-testid="path-node"` de `SkillNode` no cambian. Fue decisión del dueño del 2026-10-30 (mensaje del commit).
+  `SkillNode` dejó de componer `Pressable.module.css`: el nodo ya no lleva el relieve de ADR-72 #1. La enmienda queda
+  propuesta, sin firma, en `DECISIONS.md` (ADR-87). La fila «Rutas» de la tabla de §8 («Camino en zigzag por
+  skill…») describe lo que se aprobó entonces, no lo que hay hoy.
+- **Rutas: catálogo con buscador** (`normalizeSearch` en `TracksScreen.tsx`, claves `tracks.searchPlaceholder` y
+  `tracks.searchEmpty`).
+- **Onboarding:** `styles/onboarding.css` ya no existe (se borró en 53.4, `e8fc94e`) y `css.soloModulos` no admite
+  ya ninguna hoja global de componente. Cada paso es una `QuestionCard` con barra por segmentos y baldosas que son
+  botones con `aria-pressed` (antes, radios). Por eso la fila «Onboarding» de la tabla de §7.5 («la barra de pasos se
+  llena, transición de `width` en `onboarding.css`») ya no describe el código.
+- **Iconos:** los de Canva (ADR-73, §8.1) se sustituyeron en 53.2 por WebP neón generados en ChatGPT; su procedencia
+  va en el XMP de cada fichero (`design/iconos/PROCEDENCIA.md`).
+- **Regresión visual (46.5):** `e2e/visual.spec.ts` pasó de 8 pantallas y 64 capturas a 20 pantallas y **160**
+  (× 390/1280 × ES/EN × oscuro/claro; hay 160 PNG en `e2e/__screenshots__/linux/`). Con `WHETZY_VISUAL_AXE=1` cada
+  pantalla pasa además axe con la API simulada, sin backend.
