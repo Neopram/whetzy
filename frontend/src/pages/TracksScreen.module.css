@@ -317,8 +317,17 @@
   overflow-x: auto;
   scroll-snap-type: x proximity;
   scrollbar-width: none;
-  margin-inline: calc(-1 * var(--le-space-md));
-  padding-inline: var(--le-space-md);
+  /* Auditoría del 31-10: el margen negativo de antes solo salía de .screen. Desde 53.13
+     (ADR-87 #5) el body deja 20 px a cada lado (global.css, `max(20px, inset)`), y las
+     tarjetas se cortaban 20 px dentro de la pantalla en vez de salir por el borde.
+     Sale el relleno de .screen más ese margen; el 20 se vigila contra global.css. */
+  --exams-bleed-start: calc(var(--le-space-md) + max(20px, env(safe-area-inset-left, 0px)));
+  --exams-bleed-end: calc(var(--le-space-md) + max(20px, env(safe-area-inset-right, 0px)));
+  margin-inline-start: calc(-1 * var(--exams-bleed-start));
+  margin-inline-end: calc(-1 * var(--exams-bleed-end));
+  padding-inline-start: var(--exams-bleed-start);
+  padding-inline-end: var(--exams-bleed-end);
+  scroll-padding-inline-start: var(--exams-bleed-start);
 }
 
 .exams::-webkit-scrollbar { display: none; }
