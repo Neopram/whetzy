@@ -22,8 +22,11 @@
   flex: none;
   min-width: 44px;
   min-height: 44px;
-  border-radius: var(--le-radius-sm);
-  color: var(--le-text-muted);
+  /* 53.8: la vuelta atrás en su círculo con la línea neón. */
+  border: 1px solid var(--le-neon-line);
+  border-radius: var(--le-radius-full);
+  background: var(--le-s1);
+  color: var(--le-text-secondary);
   font-size: var(--le-fs-lg);
 }
 
@@ -64,9 +67,10 @@
   display: grid;
   gap: var(--le-space-sm);
   padding: var(--le-space-md) var(--le-space-lg);
+  border: 1px solid var(--le-neon-line);
   border-radius: var(--le-radius-card);
-  background: var(--le-s1);
-  box-shadow: var(--le-shadow-inset);
+  background: var(--le-card-bg);
+  box-shadow: var(--le-shadow-inset), var(--le-neon-glow);
 }
 
 .gaugeMeta {
@@ -116,12 +120,14 @@
 }
 
 .domain {
+  /* 53.8 (lámina 3 «Por dominio»): cada dominio, una tarjeta neón. */
   display: grid;
   gap: var(--le-space-xs);
   padding: var(--le-space-md);
+  border: 1px solid var(--le-neon-line);
   border-radius: var(--le-radius-card);
-  background: var(--le-s1);
-  box-shadow: var(--le-shadow-inset);
+  background: var(--le-card-bg);
+  box-shadow: var(--le-shadow-inset), var(--le-neon-glow);
 }
 
 .domainTop {
@@ -149,6 +155,8 @@
 
 .badgeReady {
   color: var(--le-success-text);
+  /* 53.8 (axe): en claro, este verde sobre s3 daba 4,38:1; sobre s2, 4,82. */
+  background: var(--le-s2);
 }
 
 .domainMeta {
@@ -190,9 +198,10 @@
   align-items: center;
   gap: var(--le-space-md);
   padding: var(--le-space-md) var(--le-space-lg);
+  border: 1px solid var(--le-neon-line-strong);
   border-radius: var(--le-radius-card);
-  background: var(--le-s2);
-  box-shadow: var(--le-shadow-inset);
+  background: var(--le-card-bg);
+  box-shadow: var(--le-shadow-inset), var(--le-neon-glow-strong);
 }
 
 .unlockTitle {

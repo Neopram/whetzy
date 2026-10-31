@@ -19,6 +19,14 @@ igual que la de los iconos de Canva (`design/iconos/PROCEDENCIA.md`).
 | `21`–`24-iconos-hoja*.png` | Hojas de iconos 1 (juego), 2 y 3 (rutas) y 4 (estados) | N2 |
 | `25-iconos-hoja3-variante-saa.png` | Solo su celda 11 (nube sobre 3 cubos): icono de AWS Solutions Architect | N2 |
 
+### v2 (2026-10-31, ADR-86 #8 y ADR-87)
+
+| Fichero | Qué es | Oleada |
+|---|---|---|
+| `v2/30-landing-v2.png` | Landing v2: hero con el móvil y los cubos, campos, motor, planes, FAQ y CTA. Se copia el diseño, no los datos (ADR-87 #11) | 53.15 |
+| `v2/31-iconos-v2-y-guia-de-estilo.png` | Iconos «Básicos» (16) y «Avanzados» (17), más la guía de estilo | 53.13, 53.14 |
+| `v2/32-objetos-3d-v2.png` | 18 objetos 3D decorativos: biblioteca `public/arte/`, no iconos (ADR-87 #2) | 53.14 |
+
 `descartadas/` guarda las versiones anteriores que el dueño corrigió (logos de marca, textos o
 comportamientos inventados). No se usan.
 

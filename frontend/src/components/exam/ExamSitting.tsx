@@ -17,6 +17,7 @@ import { parseQuestion } from '../../lib/question';
 import { formatClock } from '../../hooks/useTimedExam';
 import styles from './ExamSitting.module.css';
 import { Button } from '../common/Button';
+import { StateIcon } from '../common/AppIcon';
 import { useStillMotion } from '../../lib/useStillMotion';
 
 interface Props {
@@ -85,6 +86,7 @@ export function ExamSitting({
           animate={urgent && !reduce ? { scale: [1, 1.15, 1] } : undefined}
           transition={{ duration: DUR.response }}
         >
+          <StateIcon name="reloj" size={18} />
           {timeUp ? t('mockExam.timeUp') : formatClock(secondsLeft ?? 0)}
         </motion.span>
       </div>
@@ -136,6 +138,8 @@ export function ExamSitting({
 
       {confirming && (
         <div className={styles.confirm} role="alertdialog" aria-label={t('mockExam.confirmTitle')}>
+          {/* 53.8 (lámina 3 «Confirmar»): el icono de entregar. */}
+          <StateIcon name="entregado" size={56} />
           <p>{t('mockExam.unansweredWarning', { count: unanswered })}</p>
           <div className={styles.nav}>
             <Button type="button" variant="ghost" className={styles.grow} onClick={() => setConfirming(false)} autoFocus>

@@ -41,7 +41,7 @@
 
 | Serie | Nombre | DONE/Total | % | Abiertas |
 |---|---|---|---|---|
-| 53 | Whetzy idéntico a las maquetas neón | 5/13 | 38 % | 53.5, 53.6, 53.7, 53.8, 53.9, 53.10 +2 |
+| 53 | Whetzy idéntico a las maquetas neón | 7/18 | 39 % | 53.7, 53.8, 53.9, 53.10, 53.11, 53.12 +5 |
 | 52 | La interfaz al nivel gráfico de las referencias | 3/8 | 38 % | 52.2, 52.4, 52.5, 52.6, 52.7 |
 | 51 | El motor medido y mejorado, solo con código | 6/7 | 86 % | 51.4 |
 | 50 | Decisiones del dueño del 2026-10-27 | 2/7 | 29 % | 50.2, 50.3, 50.4, 50.5, 50.6 |
@@ -398,7 +398,7 @@ uno. Sin H.11 y H.SEED, nada de esta serie existe para un usuario.
 | 37.7 | **2** | track24 y track25 reconstruidos con la forma 32 × 10 desde la cuar… | TODO | ídem, fuera de `_quarantine` y `question_diversity.py` sin línea base |
 | 37.8 | **2** | Tracks nuevos por demanda (`CATALOGO_MAESTRO.md` §2.0): A (38, 33… | TODO | ídem por track; `metas_catalogo.json` lo pasa a «construido» en el mismo commit |
 | 37.9 | **2** | **Glosario ≥ 1 término por skill**, ES y EN nativos (absorbe 25.12) | TODO | `catalog_coverage.py`: términos ≥ skills en cada track |
-| 37.10 | **1** | Certificaciones a la regla de ADR-54: 100 % de objetivos, práctica… | PARCIAL (10-29, ADR-85 lote 1: track11 AIF-C01 225 → 311, tras sustituir 45 gemelas (14 del primer §7, 31 de un juez por skill) y corregir 8 más entre las sustitutas, y quitar 4 de modelos de un proveedor; lote 2 (10-30): track09 PCEP 267 → 301 (29 de opción múltiple y 5 ejecutables; ejecutable 15,5 %); lote 3: AZ-900 295 → 304; lote 4 (10-31): 127 de relleno reescritas en sitio en MLA-C01, AZ-900, AI-901 y DP-900 (39.44). Práctica de las 11 certificaciones completa; faltan +821 reservadas, del dueño) | `catalog_coverage.py`: práctica y reserva al 100 % por certificación; `test_certification_blueprints.py` |
+| 37.10 | **1** | Certificaciones a la regla de ADR-54: 100 % de objetivos, práctica… | PARCIAL (ADR-85: lote 1 AIF-C01 225 → 311; lote 2 PCEP 267 → 301, ejecutable 15,5 %; lote 3 AZ-900 295 → 304; lote 4, relleno de plantilla reescrito en sitio, 39.44. Práctica de las 11 certificaciones completa; faltan +821 reservadas, del dueño; detalle en PLAN_CONTENIDO §7) | `catalog_coverage.py`: práctica y reserva al 100 % por certificación; `test_certification_blueprints.py` |
 | 37.11 | **3** | **Proyectos multi-paso**: 10 por track ejecutable (hoy 0; catálogo §1) | BLOCKED (37.6) | Cada proyecto con tests de… |
 | 37.12 | **3** | Monitoreo trimestral de competencia (`CATALOGO_MAESTRO.md` §11.4 a… |  | → §I (criterio archivado por 20.10) |
 | 37.13 | **3** | Scorecard ADR-54 (absorbe 25.13): `scripts/catalog_coverage.py` +… | **PARCIAL** | Hecho 2026-10-01 para ADR-54 (script, metas, 21 tests con mutación). Falta: cifras en `/evidence` y re-puntuar Contenido en el teardown al cambiar de tramo |
@@ -438,9 +438,9 @@ uno. Sin H.11 y H.SEED, nada de esta serie existe para un usuario.
 | 39.41 | **1** | 19 `sql_exec` que un alumno con SQL correcto no podía aprobar | **DONE** | → §N |
 | 39.42 | **2** | track43 mod4301: 45 de 75 preguntas eran relleno molde… | **DONE** | → §I |
 | 39.43 | **2** | Cuarta familia de coletillas: cláusula de marketing cloud pegada a… | **TODO** | Revisión pregunta a pregunta (no regex: ~150 candidatas, la mayoría gerundios legítimos), vía `Workflow` (ADR-52) → §Q |
-| 39.44 | **1** | Relleno de plantilla de un generador viejo en la práctica de MLA-C01 (54), AZ-900 (22+5), AI-901 (16) y DP-900 (30): distractores de saco («el color del logotipo») | DOING — #377: reescritas en sitio desde la fuente (mismos ids), guarda `test_no_template_distractors` a cero (mutada en rojo); §7 1 REFUTADA por gemelas entre ellas → 28 reescritas; falta nivel 2 y §7 | guarda en verde; AZ-900, MLA-C01 y DP-900 ≥ 300 sin relleno |
+| 39.44 | **1** | Relleno de plantilla en la práctica de MLA-C01, AZ-900, AI-901 y DP-900: dos familias de distractores de saco y explicaciones de plantilla (183 preguntas) | DOING — #377: reescritas en sitio (mismos ids) desde la fuente; guarda `test_no_template_distractors` (mutada en rojo); 3 §7 REFUTADA (gemelas, 2.ª familia) → corregidas; falta nivel 2 y §7 | guarda en verde; AZ-900, MLA-C01 y DP-900 ≥ 300 sin relleno |
 | 39.45 | **2** | El cargador no retira preguntas: quitar una del JSON la deja viva en producción (`content_loader.py`, solo upsert; solo los tracks tienen `is_active`) | TODO — las 45 borradas en 39.42 siguen probablemente servidas [sin medir en prod] | migración `is_active` en Question + filtro en quiz/examen + retirada en el cargador, con test |
-| 39.46 | **2** | track43 mod4302–4304: 36 preguntas con explicación de plantilla («X: la respuesta correcta es la opción…»), las que no eran relleno de 39.44 | TODO — medido con `content_qa/check_only_fields.py` el 2026-10-31 (eran 90; las reescritas ya no la llevan) | explicación propia desde la fuente; `check_only_fields` sin «explicación repetida» |
+| 39.46 | **2** | track43: 36 explicaciones de plantilla («X: la respuesta correcta es…») | DOING — dentro de 39.44 (#377); la guarda las vigila | → 39.44 |
 | 39.8 | **1** | Cerrar el índice de fuentes (37.15) | TODO | 0 % sin indexar o lista exacta de las imposibles |
 | 39.9 | **2** | Explicaciones de < 2 frases en tracks 13, 15, 16, 17 | **PARCIAL** | track13 4/4; track15/16/17: 11 reescritas y `q160303005` corregida (`687426f`, #104); sin muestreo de los ~113 «falsos positivos» → §R |
 | 39.10 | **3** | Mapa de tracks con rutas y recomendación | TODO | vitest + e2e, ES/EN, a11y |
@@ -574,14 +574,19 @@ uno. Sin H.11 y H.SEED, nada de esta serie existe para un usuario.
 | 53.2 | **1** | Arte: hojas de iconos 1–4 a SVG/WebP, guarda… | **DONE** — #373 y #374 | → §W |
 | 53.3 | **1** | Primer contacto: Landing (52.7), Registro/Acceso (patrón… | **DONE** — #376 | → §W |
 | 53.4 | **1** | Primer día: Onboarding (patrón A), Prueba de nivel, Alta paso 2… | **DONE** — #378 | → §W |
-| 53.5 | **1** | Elegir y aprender: Rutas, Catálogo, Camino, Detalle de habilidad, Lección | DOING — DONE al fusionar su PR: camino en lista (dueño: fuera el zigzag), buscador del catálogo, detalle de habilidad y lección neón; 10 mutaciones en rojo; visual 136; axe 0 | lámina 1 y 2 |
-| 53.6 | **1** | Practicar: Quiz (pregunta, acierto, fallo, salir), Resumen, Recuento, Fin de sesión, Ceremonia | DOING — DONE al fusionar su PR: quiz, salir, recuento y ceremonia neón; 7 mutaciones en rojo; visual 160; axe 0 | lámina 2 |
-| 53.7 | **2** | Volver mañana: Hoy con misiones y racha, Practicar (adaptativa y repaso) | TODO | láminas 1 y 2 |
-| 53.8 | **1** | Certificarse: Hoy por dominios, Preparación, Evidencia, Simulacro (intro, en curso, confirmar, resultado), Examen certificador, Checkout, Certificado | TODO | lámina 3; 65/90 y los 4 dominios reales |
+| 53.5 | **1** | Elegir y aprender: Rutas, Catálogo, Camino, Detalle de… | **DONE** — #379 | → §W |
+| 53.6 | **1** | Practicar: Quiz (pregunta, acierto, fallo, salir)… | **DONE** — #379 | → §W |
+| 53.7 | **2** | Volver mañana: Hoy con misiones y racha, Practicar (adaptativa y repaso) | DOING — DONE al fusionar su PR: Practicar, misiones y tira de Hoy neón; 7 mutaciones en rojo; visual 168; axe 0 | láminas 1 y 2 |
+| 53.8 | **1** | Certificarse: Hoy por dominios, Preparación, Evidencia, Simulacro (intro, en curso, confirmar, resultado), Examen certificador, Checkout, Certificado | DOING — DONE al fusionar su PR: simulacro (intro, en curso, confirmar, resultado), certificador, Preparación, Hoy por dominios y Checkout neón; 7 mutaciones en rojo; visual 200; axe 0 | lámina 3; 65/90 y los 4 dominios reales |
 | 53.9 | **2** | Social: Liga, Duelo (reto, en curso, desenlace), Perfil público | TODO | hoja de estados |
 | 53.10 | **2** | Lo mío: Yo, Estadísticas, Cartera, Ajustes, Tutor | TODO | hoja de estados; sin porcentajes del modelo |
 | 53.11 | **3** | Herramientas: Playground, Editor SQL, Proyecto | TODO | hoja de estados |
 | 53.12 | **3** | Resto: Legal, Estado, Encuesta, Comentario, Borrar cuenta, Marketplace, Instructor, Admin | TODO | textos legales sin cambiar (ADR-55) |
+| 53.13 | **1** | Sistema global v2 (ADR-87 #3–#9): paleta, Inter única, escala, espaciado, radios, sombras y movimiento en tokens; halo solo en foco; StatusChip, `QuestionOption` unificado, `Pagination`, `AvatarGroup`, Input con icono, `Select`, gráficos; en `/_ui` | TODO | `tokens.*`, `uiKit.completo`; axe 0 |
+| 53.14 | **1** | Bibliotecas v2 (ADR-87 #2): iconos «Básicos» y «Avanzados» y los 18 objetos 3D a WebP con procedencia (`docs/design/neon/v2/`); guarda de las dos bibliotecas | TODO | `iconosPropios` |
+| 53.15 | **1** | Landing v2 (`v2/30-landing-v2.png`) con los datos de la app (ADR-87 #11) | TODO | prerender ES/EN; axe 0; `publicCopy.honesty` |
+| 53.16 | **2** | Repaso v2 de 53.1–53.8: lo que no llegue solo por tokens y componentes | TODO | visual sin regresiones |
+| 53.17 | **2** | Efectos por flujo (ADR-87 #8 y #10) tras el dial y `prefers-reduced-motion` | TODO | `motionGuard`; axe 0 |
 
 ## 3. Cola HUMAN-BLOCKED
 

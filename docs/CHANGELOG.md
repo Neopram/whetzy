@@ -49,6 +49,38 @@ Versioning: [Semantic Versioning](https://semver.org/)
   documentation, which is linked as their source; almost all of them show code whose output was checked by running
   it, and 5 are exercises you complete and run in the browser.
 
+## [Unreleased] — 2026-10-31 (certificarse en neón)
+
+**ES**
+
+- El simulacro estrena el acabado neón: opciones con su letra en un círculo, el reloj con su icono, la cuadrícula de
+  preguntas y una tarjeta clara para confirmar la entrega.
+- El resultado enseña cada dominio en su tarjeta con la barra en cian.
+- Preparación, Hoy por dominios y el pago van en tarjetas neón.
+- La barra del reloj del examen ya no se esconde al bajar.
+
+**EN**
+
+- The mock exam gets the neon finish: options with their letter in a circle, the clock with its icon, the question
+  grid and a clear card to confirm submission.
+- The result shows each domain on its card with a cyan bar.
+- Readiness, Today by domain and checkout sit on neon cards.
+- The exam clock bar no longer hides when you scroll.
+
+## [Unreleased] — 2026-10-30 (volver mañana en neón)
+
+**ES**
+
+- Practicar estrena el acabado neón: cada modo con su icono en un círculo, y la práctica adaptativa destacada.
+- Las misiones del día llevan un icono según lo que piden, una barra cian y, al completarlas, el check verde.
+- En Hoy, la racha y las misiones van en tarjetas neón, y la llama en su círculo.
+
+**EN**
+
+- Practice gets the neon finish: each mode with its icon in a circle, and adaptive practice highlighted.
+- Daily missions show an icon for what they ask, a cyan bar and, once done, the green check.
+- On Today, the streak and the missions sit on neon cards, with the flame in its circle.
+
 ## [Unreleased] — 2026-10-30 (práctica en neón)
 
 **ES**
