@@ -3692,6 +3692,12 @@ Rama `claude/youthful-allen-i8k7zb-auditoria-tracks`, desde `origin/master` (no 
   (Neo, batch transform, Clarify) → reescritas **en serie**, cada una viendo las anteriores; una (`q430118_078`)
   necesitó dos vueltas más (volvía a CDD y luego a SMOTE). Lección: en un lote grande el juez de gemelas va
   sobre el lote entero, no solo contra el banco previo.
-- Coste: 15,7 M + 6,4 M + 7,8 M (juez y gemelas) + 1,9 M (en serie) = **31,8 M** de tokens de subagente,
-  ≈ 250 k por pregunta (PLAN_CONTENIDO §7).
+- Coste de las 127: 15,7 M + 6,4 M + 7,8 M (juez y gemelas) + 1,9 M (en serie) = 31,8 M.
+- **§7 n.º 2 y n.º 3 REFUTADA:** una gemela más con Savings Plans (TF-IDF 0,23, invisible al juez léxico) y una
+  **segunda familia de plantilla** («What is an important limitation…?», distractores «10 Gbps», «solo Windows»,
+  «borrar los registros») más 12 explicaciones de plantilla en MLA-C01: 56 más (MLA 36, AZ-900 5, AI-901 6,
+  DP-900 9), reescritas en sitio con juez de gemelas sobre el lote entero y 16 + 4 reescritas en serie. La guarda
+  cubre ya las dos familias y la explicación de plantilla (antes de reescribir marcaba exactamente las 56).
+- Coste total del lote 4 (183 preguntas): 31,8 M + 16,2 M = **48,0 M** de tokens de subagente, ≈ 262 k por
+  pregunta. MLA-C01 concentra casi todas las gemelas: su fuente (60 páginas de SageMaker) da pocos hechos distintos.
 

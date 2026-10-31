@@ -73,24 +73,24 @@
       "id": "q430116_064",
       "skill_id": "sk430116",
       "type": "multiple_choice",
-      "question_es": "Una empresa lleva años usando SageMaker Model Monitor en sus endpoints de producción y quiere saber qué dice la documentación sobre el futuro del servicio. ¿Qué debe esperar?",
-      "question_en": "A company has used SageMaker Model Monitor on its production endpoints for years and wants to know what the documentation says about the service's future. What should it expect?",
+      "question_es": "Un equipo prepara la línea base para la monitorización de calidad del modelo (no la de calidad de datos) en SageMaker Model Monitor. ¿Qué evalúa ese trabajo de línea base para fijar los umbrales de las ejecuciones posteriores?",
+      "question_en": "A team prepares the baseline for model quality monitoring (not data quality monitoring) in SageMaker Model Monitor. What does that baseline job evaluate to set the thresholds for later runs?",
       "options_es": [
-        "Que se retire en breve, por lo que los usuarios actuales deben migrar a otro servicio de inmediato",
-        "Que los clientes actuales sigan usándolo, con mejoras de seguridad y disponibilidad pero sin funciones nuevas previstas",
-        "Que reciba tipos de monitorización nuevos en cada versión y que cualquier cliente nuevo todavía pueda contratarlo sin restricción",
-        "Que siga activo solo para clientes nuevos, mientras los actuales pierden el acceso"
+        "El perfil estadístico de cada característica de entrada, medido con Deequ sobre Spark",
+        "Las predicciones del modelo sobre datos etiquetados, frente a los resultados reales",
+        "La latencia y los errores del endpoint observados en una prueba de estrés",
+        "Los valores de atribución de características de una ejecución, frente a los de la anterior"
       ],
       "options_en": [
-        "It will be retired shortly, so current users must migrate to another service immediately",
-        "Current customers keep using it, with security and availability upkeep but no new features planned",
-        "It will gain new monitoring types in each release, and any new customer can still sign up for the service",
-        "It stays active only for new customers, while current ones lose access"
+        "The statistical profile of each input feature, measured with Deequ on Spark",
+        "Predictions on a labeled dataset, checked against their known true outcomes",
+        "Endpoint latency and error counts seen during a capacity stress test",
+        "Feature attribution values from one run, set against those of the previous run"
       ],
       "correct_index": 1,
-      "explanation_es": "La documentación indica que el servicio dejó de admitir altas de clientes nuevos, que los actuales pueden seguir utilizándolo con normalidad y que AWS seguirá invirtiendo en su seguridad y disponibilidad, aunque no prevé añadir funciones. No se anuncia una retirada inmediata, no se promete una cadena de tipos de monitorización nuevos con altas abiertas, y la restricción afecta a los clientes nuevos, no a los actuales.",
-      "explanation_en": "The documentation states that the service stopped admitting sign-ups from new customers, that current ones can keep using it normally, and that AWS keeps investing in its security and availability while not planning to add features. No immediate retirement is announced, no stream of new monitoring types with open sign-ups is promised, and the restriction hits new customers, not current ones.",
-      "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/model-monitor.html"
+      "explanation_es": "Correcta: en la calidad del modelo, el trabajo de línea base contrasta las predicciones del modelo con las etiquetas reales de un conjunto de referencia y genera reglas estadísticas y restricciones que fijan los umbrales de rendimiento. Perfil de características con Deequ: es el cálculo de la línea base de calidad de datos, que no necesita etiquetas reales. Latencia y errores en una prueba de estrés: no forma parte de ninguna línea base de Model Monitor, que se centra en estadísticas y calidad de predicciones. Atribución entre ejecuciones: pertenece a la monitorización de deriva de atribución de características, otro tipo distinto de monitorización.",
+      "explanation_en": "Correct: for model quality, the baseline job compares the model's predictions with the true labels of a reference dataset and produces statistical rules and constraints that set the performance thresholds. Feature profile with Deequ: that is how the data quality baseline is computed, and it needs no true labels. Latency and errors in a stress test: this is not part of any Model Monitor baseline, which focuses on statistics and prediction quality. Attribution across runs: that belongs to feature attribution drift monitoring, a separate monitoring type.",
+      "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/model-monitor-model-quality.html"
     },
     {
       "id": "q430116_065",
@@ -533,70 +533,70 @@
       "id": "q430119_084",
       "skill_id": "sk430119",
       "type": "multiple_choice",
-      "question_es": "Un equipo piensa alojar una imagen de contenedor personalizada de 25 GB detrás de un endpoint sin servidor de SageMaker AI. ¿Qué indica la documentación sobre el tamaño de esa imagen?",
-      "question_en": "A team plans to host a custom container image of 25 GB behind a SageMaker AI serverless endpoint. What does the documentation indicate about the size of that image?",
+      "question_es": "Un equipo quiere saber qué tiene en cuenta SageMaker Inference Recommender al sugerir una configuración de endpoint, además del tipo de instancia. ¿Cuál de estos es uno de esos factores?",
+      "question_en": "A team wants to know what SageMaker Inference Recommender takes into account when it suggests an endpoint setup, beyond just the instance type. Which of these is one of those factors?",
       "options_es": [
-        "No cabe, porque el tope de la imagen de contenedor en un endpoint sin servidor es de 10 GB",
-        "Sí cabe, porque los endpoints sin servidor admiten imágenes de contenedor de hasta 50 GB",
-        "No cabe, porque los endpoints sin servidor solo admiten imágenes de contenedor de hasta 5 GB",
-        "Sí cabe, porque en el límite de tamaño solo cuentan los artefactos del modelo y no la imagen"
+        "La concurrencia máxima y el tamaño de memoria configurados para el endpoint",
+        "La tasa de aprendizaje y el número de épocas con que se entrenó el modelo",
+        "La calidad del etiquetado de los datos de entrenamiento y el equilibrio de sus clases",
+        "Los permisos de IAM y las subredes de VPC asignadas a la instancia de notebook"
       ],
       "options_en": [
-        "It does not fit, because the largest container image a serverless endpoint accepts is 10 GB",
-        "It fits, because serverless endpoints accept container images of up to 50 GB in size",
-        "It does not fit, because serverless endpoints accept container images of at most 5 GB",
-        "It fits, because only the model artifacts count toward the size limit and not the image itself"
+        "The maximum concurrency and the memory size configured for the endpoint",
+        "The learning rate and the number of epochs used to train the model",
+        "The labeling quality of the training data and its class balance",
+        "The IAM permissions and the VPC subnets assigned to the notebook instance"
       ],
       "correct_index": 0,
-      "explanation_es": "La documentación de los endpoints sin servidor fija en 10 GB el tamaño máximo de la imagen de contenedor, así que una imagen de 25 GB lo supera y habría que reducirla o elegir otra opción de inferencia. La cifra de 50 GB es incorrecta: el límite real es mucho menor. La cifra de 5 GB también es incorrecta: el tope documentado es el doble. Afirmar que el límite solo cuenta los artefactos del modelo es falso, porque el límite se aplica a la imagen del contenedor.",
-      "explanation_en": "The serverless endpoint documentation sets the maximum container image size at 10 GB, so a 25 GB image exceeds it and the team would have to shrink it or choose another inference option. The 50 GB figure is wrong: the real limit is far lower. The 5 GB figure is also wrong: the documented ceiling is twice that. Saying the limit counts only the model artifacts is false, because the limit applies to the container image itself.",
-      "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/serverless-endpoints.html"
+      "explanation_es": "Inference Recommender no se limita a comparar tipos de instancia: pondera también parámetros de despliegue como el número de instancias, los parámetros del contenedor, las optimizaciones del modelo, la concurrencia máxima y el tamaño de memoria. Por eso la concurrencia y la memoria son factores válidos. Los hiperparámetros de entrenamiento, como la tasa de aprendizaje y las épocas, pertenecen a la fase de entrenamiento y no intervienen en el benchmarking de un modelo ya entrenado. La calidad del etiquetado y el equilibrio de clases son propiedades de los datos de entrenamiento, no de la configuración del endpoint. Los permisos de IAM y las subredes del notebook describen el entorno de desarrollo, no el rendimiento ni el coste de servir el modelo.",
+      "explanation_en": "Inference Recommender does not just compare instance types: it also weighs deployment parameters such as the instance count, the container parameters, the model optimizations, the maximum concurrency and the memory size. That is why concurrency and memory are valid factors. Training hyperparameters such as the learning rate and the epochs belong to the training phase and play no part in benchmarking an already trained model. Labeling quality and class balance are properties of the training data, not of the endpoint configuration. The IAM permissions and the notebook subnets describe the development environment, not the performance or the cost of serving the model.",
+      "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/inference-recommender.html"
     },
     {
       "id": "q430120_085",
       "skill_id": "sk430120",
       "type": "multiple_choice",
-      "question_es": "Un equipo configura SageMaker Model Monitor para un endpoint en producción y necesita una línea base con la que comparar. ¿De qué datos dice la documentación que se crea esa línea base?",
-      "question_en": "A team sets up SageMaker Model Monitor for a production endpoint and needs a baseline to compare against. According to the documentation, which data is that baseline built from?",
+      "question_es": "Un equipo actualiza su endpoint multimodelo de SageMaker AI y observa que las primeras invocaciones posteriores responden con más lentitud, incluso para sus modelos más consultados. ¿Qué causa indica la documentación?",
+      "question_en": "A team updates its SageMaker AI multi-model endpoint and notices that the first invocations afterward respond more slowly, even for its most requested models. What cause does the documentation give?",
       "options_es": [
-        "Un conjunto reservado que el modelo nunca vio durante el entrenamiento ni el ajuste",
-        "El conjunto de datos de entrenamiento del modelo, que aporta métricas y restricciones",
-        "El primer lote de peticiones reales que el endpoint captura tras el despliegue",
-        "Las métricas de CloudWatch que el endpoint emitió durante su primera semana en producción"
+        "El endpoint tiene que descargar de nuevo todos los modelos alojados desde Amazon S3 antes de poder atender cualquier llamada tras una actualización",
+        "El enrutamiento de solicitudes aún aprende cómo se reparte el tráfico, y los modelos más usados se aceleran cuando lo domina",
+        "La actualización reduce de forma permanente cuántos modelos puede mantener el contenedor en memoria",
+        "Model Monitor retiene cada invocación hasta construir una nueva línea base de captura"
       ],
       "options_en": [
-        "A hold-out set that the model never saw during training or tuning",
-        "The dataset used to fit the model, from which metrics and constraints are suggested",
-        "The first batch of live requests that the endpoint captures after deployment",
-        "The CloudWatch metrics that the endpoint emitted during its first week in production"
+        "The endpoint has to download every hosted model from Amazon S3 again before it can answer any call after an update",
+        "Its request routing is still learning how traffic is spread, and busy models speed up once it has",
+        "The update permanently shrinks how many models the container is able to keep in memory",
+        "Model Monitor holds back every invocation until a fresh capture baseline has been built"
       ],
       "correct_index": 1,
-      "explanation_es": "La línea base se crea a partir de los datos con los que se entrenó el modelo: de ellos se calculan métricas y se sugieren restricciones, y las predicciones posteriores se comparan con esas restricciones para informar de violaciones. Un conjunto reservado que el modelo no vio no es la referencia que describe la documentación. Las primeras peticiones reales capturadas son justo los datos que luego se comparan con la línea base, no su origen. Las métricas de CloudWatch sirven para vigilar avisos y notificaciones, no para construir la línea base.",
-      "explanation_en": "The baseline is created from the data used to train the model: metrics are computed from it and constraints are suggested, and later predictions are checked against those constraints to report violations. A hold-out set the model never saw is not the reference the documentation describes. The first live requests captured are exactly the data that gets compared with the baseline later, not its source. CloudWatch metrics help with alerts and notifications, not with building the baseline.",
-      "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/model-monitor.html"
+      "explanation_es": "Tras actualizar un endpoint multimodelo, las primeras invocaciones pueden tardar más porque el enrutamiento inteligente todavía se adapta al patrón de tráfico; cuando lo ha aprendido, los modelos de uso más frecuente responden con baja latencia. No es cierto que haya que volver a descargar todos los modelos: el servicio los carga y los guarda en caché bajo demanda, solo cuando se invocan. Tampoco hay una reducción permanente de la memoria disponible del contenedor, ya que los modelos se descargan y se cargan según la necesidad. Y Model Monitor no bloquea invocaciones ni espera ninguna línea base para que el endpoint responda; además, ni siquiera admite monitorizar endpoints multimodelo.",
+      "explanation_en": "After a multi-model endpoint is updated, its first invocations can be slower because the smart routing is still adapting to the traffic pattern; once it has learned it, the most frequently used models are served with low latency. It is not true that every model must be downloaded again: the service loads and caches models on demand, only when they are invoked. There is also no permanent cut in the container's memory capacity, since models are loaded and unloaded as needed. And Model Monitor never holds back invocations while waiting for a baseline; in fact, it does not even support monitoring multi-model endpoints.",
+      "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/multi-model-endpoints.html"
     },
     {
       "id": "q430120_086",
       "skill_id": "sk430120",
       "type": "multiple_choice",
-      "question_es": "Un equipo puntúa sus datos con un trabajo recurrente de transformación por lotes de SageMaker AI en lugar de un endpoint en vivo, y aun así quiere que Model Monitor vigile el modelo. ¿Qué indica la documentación?",
-      "question_en": "A team scores its data with a recurring SageMaker AI batch transform job instead of a live endpoint, and still wants Model Monitor to watch the model. What does the documentation say?",
+      "question_es": "En un endpoint multimodelo de SageMaker AI, el disco local de una instancia se llena con modelos descargados desde Amazon S3. ¿Qué hace el servicio para liberar espacio?",
+      "question_en": "On a SageMaker AI multi-model endpoint, the local disk of one instance fills up with models downloaded from Amazon S3. What does the service do to free up space?",
       "options_es": [
-        "No es posible, porque Model Monitor solo funciona con endpoints en tiempo real",
-        "Solo es posible si antes se sustituye el trabajo por un endpoint persistente",
-        "Es posible, activando la captura de lo que entra y de lo que sale del trabajo",
-        "Es posible, pero solo se capturan las salidas del trabajo, nunca sus entradas"
+        "Rechaza las solicitudes de modelos que aún no están en esa instancia hasta que se amplíe el volumen a mano",
+        "Elimina del bucket de Amazon S3 los modelos menos solicitados para recuperar el espacio ocupado",
+        "Retira del disco de esa instancia los modelos que no están en uso para hacer sitio a otros modelos",
+        "Comprime cada modelo descargado en el disco para que todos sigan disponibles en la instancia"
       ],
       "options_en": [
-        "Not supported, because Model Monitor only works with live real-time endpoints",
-        "Supported only if the batch job is first replaced by a persistent endpoint",
-        "Supported, by turning on capture of what goes into and comes out of the job",
-        "Supported, but only the job's outputs can be captured, never its inputs"
+        "It rejects requests for models not yet on that instance until the volume is enlarged by hand",
+        "It deletes the least requested models from the Amazon S3 bucket to recover the occupied space",
+        "It removes the models that are not in use from that instance's disk to make room for others",
+        "It compresses every downloaded model on the disk so that all of them stay available there"
       ],
       "correct_index": 2,
-      "explanation_es": "Model Monitor no se limita a los endpoints en tiempo real: también puede vigilar un trabajo de transformación por lotes. En ese caso no recibe solicitudes a un endpoint, sino que observa las entradas y las salidas de la inferencia, y para ello se activa la captura de datos de las entradas y salidas del trabajo. Decir que solo funciona con endpoints en tiempo real es falso, porque los trabajos por lotes también se admiten. Exigir un endpoint persistente previo es falso, ya que el trabajo por lotes se vigila tal cual. Limitar la captura a las salidas es falso, porque se capturan tanto las entradas como las salidas.",
-      "explanation_en": "Model Monitor is not limited to real-time endpoints: it can also watch a batch transform job. In that case it does not receive requests to an endpoint but observes the inference inputs and outputs, and data capture is enabled for the job's inputs and outputs to make that possible. Saying it only works with real-time endpoints is wrong, because batch jobs are supported too. Requiring a persistent endpoint first is wrong, since the batch job is monitored as it is. Restricting capture to the outputs is wrong, because both inputs and outputs are captured.",
-      "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/model-monitor.html"
+      "explanation_es": "Correcta: cuando el volumen de almacenamiento de la instancia llega a su límite, SageMaker AI borra de ese volumen los modelos sin uso para poder descargar otros; los modelos se vuelven a traer de S3 si hacen falta. Rechazar solicitudes hasta ampliar el volumen es falso: el servicio gestiona el espacio por sí mismo y no exige intervención manual. Borrar modelos del bucket de S3 es falso: el servicio solo limpia el disco de la instancia, y quitar un modelo de S3 es una acción del usuario. Comprimir los modelos es falso: no existe ese mecanismo; lo que se hace es retirar los modelos que no se usan.",
+      "explanation_en": "Correct: when the instance's storage volume reaches its limit, SageMaker AI clears the unused models from that volume so it can download others; models can be fetched again from S3 if they are needed. Rejecting requests until the volume is enlarged is false: the service handles the space itself and needs no manual action. Deleting models from the S3 bucket is false: the service only cleans the instance's disk, and removing a model from S3 is an action the user takes. Compressing the models is false: no such mechanism exists; what happens is that models not in use are removed.",
+      "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/multi-model-endpoints.html"
     },
     {
       "id": "q430120_087",
