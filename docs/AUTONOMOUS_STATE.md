@@ -50,7 +50,7 @@
 | 42 | Ultracode: código tras la sincronización | 0/6 | 0 % | 42.1, 42.3, 42.7, 42.8, 42.10, 42.13 |
 | 41 | Documentación al día con el código | 0/1 | 0 % | 41.3 |
 | 40 | Superar a Brilliant y Kodree donde hoy ganan | 0/12 | 0 % | 40.2, 40.3, 40.4, 40.5, 40.6, 40.7 +6 |
-| 39 | Noche 2026-09-26 — incidente de arranque, deuda de calidad y aprobaci… | 15/27 | 56 % | 39.8, 39.9, 39.10, 39.26, 39.27, 39.33 +4 |
+| 39 | Noche 2026-09-26 — incidente de arranque, deuda de calidad y aprobaci… | 15/28 | 54 % | 39.8, 39.9, 39.10, 39.26, 39.27, 39.33 +5 |
 | 37 | Catálogo uniforme 32 × 10, simulacros reservados y prioridad por dema… | 7/23 | 30 % | 37.1, 37.4, 37.5, 37.6, 37.7, 37.8 +10 |
 | 35 | Lo que el mercado enseña: competencia verificada → producto | 4/5 | 80 % | 35.6 |
 | 34 | Una sola interfaz: todas las pantallas al lenguaje visual de la landi… | 9/11 | 82 % | 34.4, 34.9 |
@@ -438,9 +438,10 @@ uno. Sin H.11 y H.SEED, nada de esta serie existe para un usuario.
 | 39.41 | **1** | 19 `sql_exec` que un alumno con SQL correcto no podía aprobar | **DONE** | → §N |
 | 39.42 | **2** | track43 mod4301: 45 de 75 preguntas eran relleno molde… | **DONE** | → §I |
 | 39.43 | **2** | Cuarta familia de coletillas: cláusula de marketing cloud pegada a… | **TODO** | Revisión pregunta a pregunta (no regex: ~150 candidatas, la mayoría gerundios legítimos), vía `Workflow` (ADR-52) → §Q |
-| 39.44 | **1** | Relleno de plantilla en la práctica de MLA-C01, AZ-900, AI-901 y DP-900: tres familias de distractores de saco y explicaciones de plantilla (199 preguntas) | DOING — #377: reescritas en sitio (mismos ids) desde la fuente; guarda `test_no_template_distractors` (mutada en rojo); 5 §7 REFUTADA (gemelas, 2.ª y 3.ª familia, variante de la 1.ª) → corregidas; falta nivel 2 y §7 | guarda en verde; AZ-900, MLA-C01 y DP-900 ≥ 300 sin relleno |
+| 39.44 | **1** | Relleno de plantilla en la práctica de MLA-C01, AZ-900, AI-901 y DP-900: tres familias de distractores de saco y explicaciones de plantilla (199 preguntas) | DOING — #377: reescritas en sitio (mismos ids) desde la fuente; guarda `test_no_template_distractors` (mutada en rojo); 5 §7 REFUTADA (gemelas, 2.ª y 3.ª familia, variante de la 1.ª) → corregidas; falta nivel 2 y §7 | guarda en verde; ninguna de las 3 familias ni explicación de plantilla en la práctica de las 4; las 4 ≥ 300 (dueño 10-31: coletillas → 39.47) |
 | 39.45 | **2** | El cargador no retira preguntas: quitar una del JSON la deja viva en producción (`content_loader.py`, solo upsert; solo los tracks tienen `is_active`) | TODO — las 45 borradas en 39.42 siguen probablemente servidas [sin medir en prod] | migración `is_active` en Question + filtro en quiz/examen + retirada en el cargador, con test |
 | 39.46 | **2** | track43: 36 explicaciones de plantilla («X: la respuesta correcta es…») | DOING — dentro de 39.44 (#377); la guarda las vigila | → 39.44 |
+| 39.47 | **2** | 113 preguntas de práctica (AZ-900 41, AI-901 23, DP-900 49) con distractores con coletilla, y explicaciones con «según el fragmento» (filtro léxico: 119, con falsos positivos) | TODO — lote aparte (dueño 10-31) | línea base de coletillas a 0 en 44–46; guarda de «el fragmento»; 44–46 ≥ 300 |
 | 39.8 | **1** | Cerrar el índice de fuentes (37.15) | TODO | 0 % sin indexar o lista exacta de las imposibles |
 | 39.9 | **2** | Explicaciones de < 2 frases en tracks 13, 15, 16, 17 | **PARCIAL** | track13 4/4; track15/16/17: 11 reescritas y `q160303005` corregida (`687426f`, #104); sin muestreo de los ~113 «falsos positivos» → §R |
 | 39.10 | **3** | Mapa de tracks con rutas y recomendación | TODO | vitest + e2e, ES/EN, a11y |
