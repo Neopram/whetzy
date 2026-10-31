@@ -3736,6 +3736,7 @@ Rama `claude/youthful-allen-i8k7zb-auditoria-tracks`, desde `origin/master` (no 
   `test_no_one_word_sack_distractors` marcaba exactamente las 28, está en cero y la vi en rojo con una opción
   «VM» metida a mano (una primera mutación no se aplicó por un fichero equivocado: no la conté y la repetí).
   La de coletillas baja a 32/39/106.
+- **§7 n.º 9 REFUTADA y decisión del dueño (2026-10-31):** quedan 76 preguntas antiguas de una línea de AZ-900, AI-901 y DP-900 con ≥ 2 distractores de saco, más las 113 de coletilla (39.47). No se parchean aquí: son el primer lote de producción del plan de Haiku, si pasa la prueba G1 (ADR-90 a 92, sin firmar). Guarda `test_short_distractor_tail_only_goes_down` con línea base 76, vista en rojo y restaurada.
 - Coste total del lote 4 (277 preguntas; las 45 últimas del §7 n.º 8: 4g 12,3 M, 4h 1,3 M, 4i 1,6 M, 4j 0,3 M, 4k 0,3 M = 15,8 M): 56,5 M + ≈ 9 M + 15,8 M ≈ 81 M; antes: 56,5 M + ≈ 9 M = **≈ 65 M** de tokens de subagente, ≈ 282 k por
   pregunta. MLA-C01 concentra casi todas las gemelas: su fuente (60 páginas de SageMaker) da pocos hechos distintos.
 - **Deuda vista y no arreglada aquí:** explicaciones que dicen «según el fragmento» / «the source states», algo

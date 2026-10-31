@@ -148,3 +148,36 @@ def identical_option_hits() -> list[str]:
 def test_no_untranslated_identical_options() -> None:
     hits = identical_option_hits()
     assert not hits, f"{len(hits)} preguntas con options_en idénticas a options_es y fuera de la lista: {hits[:20]}"
+
+
+# Cola de saco (§7 n.º 9, 2026-10-31): definiciones antiguas de una línea de AZ-900, AI-901 y DP-900 con al menos dos
+# distractores de tres palabras o menos («Store data», «Run VMs», «Counting words»). No se reescriben aquí: pasan al primer
+# lote del plan de revisión con Haiku (ids en scripts/content_qa/known_defects/cola_saco_ids.json). Esta es su línea
+# base: solo puede bajar.
+TAIL_BASELINE = 76
+_SUFIJO = re.compile(
+    r"[,;]?\s*\b(by default|per the specification|in general|in most cases|as a result|typically|in practice"
+    r"|according to the specification|in this context)\b\.?$",
+    re.IGNORECASE,
+)
+
+
+def short_distractor_tail() -> list[str]:
+    hits: list[str] = []
+    root = _content_root() / "questions"
+    for qfile in sorted(root.rglob("*.json")):
+        if not qfile.parent.name.startswith(("track44", "track45", "track46")) or "reservadas" in qfile.name:
+            continue
+        payload = json.loads(qfile.read_text(encoding="utf-8"))
+        items = payload if isinstance(payload, list) else payload.get("questions", [])
+        for q in items:
+            opts, ci = q.get("options_en") or [], q.get("correct_index")
+            short = sum(1 for j, o in enumerate(opts) if j != ci and len(_SUFIJO.sub("", str(o)).split()) <= 3)
+            if short >= 2:
+                hits.append(str(q.get("id")))
+    return sorted(set(hits))
+
+
+def test_short_distractor_tail_only_goes_down() -> None:
+    hits = short_distractor_tail()
+    assert len(hits) <= TAIL_BASELINE, f"{len(hits)} preguntas con ≥ 2 distractores cortos (línea base {TAIL_BASELINE}): {hits[:15]}"
