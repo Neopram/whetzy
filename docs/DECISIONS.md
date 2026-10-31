@@ -2289,3 +2289,78 @@ El dueño escribió el 2026-10-31, tras fusionar el #387: «procede con todo has
 | 1 | **Sin lámina previa.** Para las 25 pantallas que no tienen maqueta, la lámina derivada que aprobaba el dueño (ADR-88 #4) la sustituye la propia pantalla, construida con el lenguaje neón que ya fijan las láminas 00–03 y D1. El brief de ese lenguaje, con sus reglas, va al PR. Las decisiones de forma las toma la sesión y quedan declaradas en el PR, pantalla por pantalla. | Mensaje del dueño del 2026-10-31 |
 | 2 | **Sigue en pie todo lo demás:** <br>- los datos reales y ADR-60; <br>- AA; <br>- no quitar información ni funciones (lo largo va tras «Más información»); <br>- `master` lo fusiona el dueño (ADR-45). | ADR-45, ADR-60, ADR-88 #2 |
 | 3 | **Pruebas al final, no fuera:** la oleada se prueba entera antes del PR. Eso incluye Vitest, `tsc`, oxlint, `check_docs`, la suite visual con axe y la comparación de capturas. | CLAUDE.md, «Evidencia ejecutable o no pasó» |
+
+## ADR-90 — Modelos de autoría y revisión: Haiku 5.5 escribe y revisa bajo la puerta G1 (PROPUESTA, 2026-10-31; pendiente de firma del dueño)
+
+**Origen.** El dueño, en el chat del 2026-10-31, pidió que Haiku 5.5 haga la autoría de contenido
+y también la revisión, con todo documentado para poder auditarlo. Sus respuestas a las preguntas de
+la sesión: prueba de detección antes de producir nada; canal `Workflow` con la suscripción, sin
+clave nueva ni Batch API (H.48).
+
+**Decisión propuesta (transcrita, no ampliada).**
+1. **Haiku 5.5 (`claude-haiku-5-5`) escribe y revisa** contenido para el alumno. Cada línea de
+   procedencia registrará el modelo que escribió y revisó: la forma de hacerlo dentro del repo está
+   abierta (ver «Procedencia»).
+2. **Condición: puerta G1.** Haiku revisa solo si, en la prueba de detección sobre el banco de
+   defectos conocidos (`scripts/content_qa/known_defects/`), detecta casi lo mismo que Sonnet 5.5.
+   Los umbrales de G1 los fija el dueño **antes** de correr la prueba. Si G1 no se cumple, Haiku
+   escribe y Sonnet 5.5 revisa (Plan A de `PLAN_CONTENIDO.md`).
+3. **Lo que no cambia sin firma:** ADR-52 y ADR-59 siguen vigentes hasta firmar esta ADR. Enmienda
+   propuesta de la tabla de modelos de `CLAUDE.md` y de `PROTOCOLO_VERIFICACION.md` §2. Ninguna de las
+   dos se edita en esta propuesta.
+4. **Pilotos previos (hechos del repo).** Haiku 4.5 falló dos pilotos de escritura: track28 (7 de 10
+   con problema) y 39.37 (6 de 10 redundantes). Haiku 5.5 no tiene piloto en el repo.
+5. **Puertas que no cambian:** `CATALOGO_MAESTRO.md` §7, `scripts/content_qa/` y la revisión
+   adversaria de otro agente (`PROTOCOLO_VERIFICACION.md` §7). Un lote nunca pasa solo por el modelo
+   que lo escribió.
+
+**Procedencia (decisión provisional del dueño, 2026-10-31).** La procedencia del repo usa roles
+(«escritor», «revisor 1», «revisor 2», «auditor»), con el mapeo a modelos fuera del repo, hasta que el
+dueño diga otra cosa. Las reglas del repo prohíben identificadores de modelo en artefactos del repo;
+la alternativa de poner el id real dentro del repo queda abierta.
+
+**Fuera de esta ADR.** Tamaño por track (ADR-91) y formato de la lección larga (ADR-92).
+
+## ADR-91 — Tamaño por track según su temario, no por la media del mercado (PROPUESTA, 2026-10-31; pendiente de firma del dueño)
+
+**Origen.** El dueño, 2026-10-31: el tamaño de cada track se decide por el temario de ese track, no
+por la media del mercado. Rompe la regla de 300 preguntas de práctica por certificación.
+
+**Decisión propuesta (transcrita).**
+1. **Meta por track según su temario.** Cada track tiene su meta propia, calculada desde el mapa de
+   skills a nodos del temario (fila 37.21), que aún no existe para todos los tracks.
+2. **Sustitución.** La meta de volumen de ADR-54 (32 skills × 10 preguntas por track, y práctica de
+   certificación ≥ 300) queda sustituida por esta ADR. Las cifras de ADR-54 se conservan como
+   historia.
+3. **Sin número nuevo todavía.** Esta propuesta no fija cifras por track. Empezar por los tres tracks
+   de Python (01–03), que comparten un temario de 87 nodos. Las cifras salen del mapa, no de esta ADR.
+4. **Competencia como referencia secundaria** (`COMPETENCIA.md` §A.2d). No sirve como meta: no se
+   encontró duración por lección ni visuales de ningún competidor.
+
+**Guardas afectadas (no se tocan sin firma).** `scripts/metas_catalogo.json`,
+`scripts/catalog_coverage.py`, `backend/tests/test_cobertura_plan.py`, `scripts/audit_tracks.py` y la
+frase de `CATALOGO_MAESTRO.md` §7. Mover la regla exige esta ADR firmada.
+
+## ADR-92 — Lección larga: formato, esquema y autoría (PROPUESTA, 2026-10-31; pendiente de firma del dueño)
+
+**Origen.** El dueño, 2026-10-31: lecciones mucho más largas y ricas que las actuales, y con visuales.
+Sus respuestas a las preguntas de la sesión: el esquema es un campo nuevo en la misma fila de la
+lección; la lección corta no se toca.
+
+**Decisión propuesta (transcrita).**
+1. **Dos versiones por lección.** La corta sigue igual. La larga es un campo nuevo en la misma fila.
+2. **Quién escribe.** Según ADR-90 (Haiku 5.5, bajo G1). Si G1 no se cumple, Sonnet 5.5.
+3. **Cierra la pausa de lecciones** de ADR-70 #5 y la deuda H.55 cuando el dueño firme.
+
+**Propuestas de la sesión, no decididas por el dueño** (`[Guessing]`, sujetas al piloto):
+- Bloques tipados: escenario, concepto, ejemplo resuelto con pasos (código ejecutado), visual,
+  errores típicos, 1–2 mini-preguntas reutilizadas del banco, resumen y fuentes para profundizar.
+- Tamaño orientativo de 1.200 a 1.800 palabras. El rango real sale del piloto de 10 lecciones.
+- Visuales como datos con el componente propio y los tokens del tema. Texto alternativo ES/EN
+  obligatorio. Sin imágenes de stock ni generadas, y sin librerías nuevas.
+
+**Estado actual, citado del plan y no re-medido aquí.** 730 lecciones; cuerpo de 151 a 300 palabras
+(mediana 217); sin campo de visual.
+
+**Bloqueos.** Cualquier cambio de esquema, migración, cargador o pantalla (Fase 5 del plan) exige
+`[S1] NECESITO` en el issue #89 y aviso a la sesión de la serie 53 (dueña de la UI de Lección).
