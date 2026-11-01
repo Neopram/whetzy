@@ -3,7 +3,7 @@
  * maximizar y cerrar ventanas; el foco que se hereda; lo que se recuerda entre
  * recargas (y lo que NO: ids de personas, cambios sin guardar); el enlace profundo.
  */
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import {
   EMPTY_DESK,
   deskReducer,
@@ -21,11 +21,28 @@ import { normalize } from '../components/command/CommandPalette';
 
 const run = (actions: DeskAction[], from: DeskState = EMPTY_DESK) => actions.reduce(deskReducer, from);
 
+// Ya no queda ningún módulo «en construcción» en el registro real. El mecanismo (tarjeta
+// deshabilitada, no se abre, no sale en la paleta ni en un enlace profundo) se sigue vigilando
+// con un módulo planeado ficticio que solo existe en este fichero de tests.
+vi.mock('../components/command/registry', async (importOriginal) => {
+  const real = await importOriginal<typeof import('../components/command/registry')>();
+  const planned = { id: 'futuro', icon: 'tablero', tabs: [], status: 'planned' } as never as (typeof real.WORKSPACES)[number];
+  const all = [...real.WORKSPACES, planned];
+  const by = new Map<string, (typeof all)[number]>(all.map((w) => [w.id, w]));
+  return {
+    ...real,
+    WORKSPACES: all,
+    workspaceOf: (id: string | null | undefined) => (id ? by.get(id) : undefined),
+    isOpenable: (id: string | null | undefined) => (id ? by.get(id)?.status === 'live' : false),
+    workspaceForTab: (tab: string) => all.find((w) => (w.tabs as string[]).includes(tab)),
+  };
+});
+
 describe('registro de espacios', () => {
-  it('solo se abre lo que existe: Content Studio y Academic Intelligence son promesas', () => {
+  it('solo se abre lo que existe: un módulo en construcción es una promesa', () => {
     expect(isOpenable('overview')).toBe(true);
-    expect(isOpenable('academic')).toBe(false);
-    expect(isOpenable('academic')).toBe(false);
+    expect(isOpenable('futuro')).toBe(false);
+    expect(isOpenable('futuro')).toBe(false);
     expect(isOpenable('nada')).toBe(false);
     expect(isOpenable(null)).toBe(false);
   });
@@ -57,7 +74,7 @@ describe('ventanas', () => {
   });
 
   it('lo que no existe (o está en construcción) no se abre', () => {
-    expect(run([{ type: 'open', id: 'academic' }])).toBe(EMPTY_DESK);
+    expect(run([{ type: 'open', id: 'futuro' }])).toBe(EMPTY_DESK);
   });
 
   it('una pestaña de otro espacio se ignora al abrir y al cambiar', () => {
@@ -150,7 +167,7 @@ describe('recuerdo entre recargas', () => {
     expect(restoreDesk('{"windows":3}')).toBe(EMPTY_DESK);
     const s = restoreDesk(JSON.stringify({
       windows: [
-        { id: 'academic', tab: 'x' },
+        { id: 'futuro', tab: 'x' },
         { id: 'borrado' },
         { id: 'overview', tab: 'log', range: 5, segment: 'fr', mode: 'volando' },
         { id: 'overview' },
@@ -179,7 +196,7 @@ describe('enlace profundo', () => {
   it('lo que no existe se ignora: espacio desconocido, en construcción o pestaña de otro espacio', () => {
     expect(parseDeepLink('')).toBeNull();
     expect(parseDeepLink('?w=nada')).toBeNull();
-    expect(parseDeepLink('?w=academic')).toBeNull();
+    expect(parseDeepLink('?w=futuro')).toBeNull();
     expect(parseDeepLink('?w=overview&t=log')).toEqual({ id: 'overview', tab: undefined });
   });
 

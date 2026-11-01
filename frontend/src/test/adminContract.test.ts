@@ -87,6 +87,7 @@ describe('contrato del panel del dueño (47.9)', () => {
       adminEconomy.referrals(['activated', 'credited']), adminUsers.search('test'), adminUsers.detail(USER_ID), adminUsers.log(),
       adminModeration.reports(),
       adminData.studioTree(), adminData.studioFile(STUDIO_FILE),
+      adminData.academicCalibration(), adminData.academicQuestions(),
     ]);
     expect(urls.sort()).toEqual(Object.keys(CONTRACT).sort());
   });
@@ -131,6 +132,8 @@ describe('contrato del panel del dueño (47.9)', () => {
       return el!;
     }));
     await screen.findByText(i18n.t('command.studio.itemsTitle', { path: STUDIO_FILE }));
+    openAdminTab('academic');
+    await screen.findByRole('heading', { name: i18n.t('command.academic.questionsTitle') });
     openAdminTab('users');
     fireEvent.change(screen.getByLabelText(i18n.t('admin.users.searchLabel')), { target: { value: 'test' } });
     fireEvent.click(screen.getByRole('button', { name: i18n.t('admin.users.search') }));

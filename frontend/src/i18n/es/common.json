@@ -1782,7 +1782,7 @@
       },
       "academic": {
         "title": "Academic Intelligence",
-        "desc": "Calibración del motor, dificultad y discriminación de cada pregunta."
+        "desc": "Si el motor acierta lo que cree, y qué preguntas se apartan de lo esperado, también por versión. Solo lectura."
       }
     },
     "studio": {
@@ -1812,6 +1812,33 @@
         "explanation": "Explicación"
       },
       "raw": "Ver el elemento tal como está en el fichero"
+    },
+    "academic": {
+      "calibrationTitle": "Calibración del motor",
+      "calibrationNote": "Lo que el motor esperaba frente a lo que pasó, con todas las respuestas reales. No cuentan los «no lo sé» ni la prueba de nivel.",
+      "model": { "bkt": "BKT (dominio de la skill)", "elo": "Elo (dificultad alumno-pregunta)" },
+      "insufficient": "Muestra insuficiente: {{n}} de {{minN}} respuestas y {{users}} de {{minUsers}} alumnos. Estas cifras no son concluyentes.",
+      "sufficient": "Muestra suficiente: {{n}} respuestas de {{users}} alumnos.",
+      "brier": "Brier (0 = perfecto)",
+      "ece": "Error de calibración (ECE)",
+      "auc": "AUC (0,5 = azar)",
+      "responses": "Respuestas",
+      "learners": "Alumnos",
+      "reliability": "Tabla de fiabilidad de {{model}}",
+      "bin": "Tramo",
+      "predicted": "Predicho",
+      "observed": "Observado",
+      "questionsTitle": "Preguntas que se apartan de lo esperado",
+      "questionsNote": "Solo preguntas con al menos {{min}} respuestas. {{eligible}} de {{total}} preguntas con respuestas cumplen la muestra mínima; {{multi}} tienen respuestas bajo más de una versión.",
+      "question": "Pregunta",
+      "skill": "Skill",
+      "currentVersion": "Versión actual",
+      "accuracy": "Acierto",
+      "expected": "Esperado",
+      "gap": "Diferencia",
+      "time": "Tiempo medio (s)",
+      "byVersion": "Acierto por versión",
+      "versionCell": "v{{version}}: {{pct}} ({{n}})"
     },
     "window": {
       "minimize": "Minimizar {{name}}",

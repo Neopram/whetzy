@@ -1782,7 +1782,7 @@
       },
       "academic": {
         "title": "Academic Intelligence",
-        "desc": "Engine calibration, difficulty and discrimination of each question."
+        "desc": "Whether the engine gets what it expects right, and which questions depart from it, by version too. Read-only."
       }
     },
     "studio": {
@@ -1812,6 +1812,33 @@
         "explanation": "Explanation"
       },
       "raw": "Show the item as it is in the file"
+    },
+    "academic": {
+      "calibrationTitle": "Engine calibration",
+      "calibrationNote": "What the engine expected against what happened, over every real response. “I don't know” answers and the placement test are left out.",
+      "model": { "bkt": "BKT (skill mastery)", "elo": "Elo (learner-question difficulty)" },
+      "insufficient": "Insufficient sample: {{n}} of {{minN}} responses and {{users}} of {{minUsers}} learners. These figures are not conclusive.",
+      "sufficient": "Sufficient sample: {{n}} responses from {{users}} learners.",
+      "brier": "Brier (0 = perfect)",
+      "ece": "Calibration error (ECE)",
+      "auc": "AUC (0.5 = chance)",
+      "responses": "Responses",
+      "learners": "Learners",
+      "reliability": "Reliability table for {{model}}",
+      "bin": "Bin",
+      "predicted": "Predicted",
+      "observed": "Observed",
+      "questionsTitle": "Questions that depart from what was expected",
+      "questionsNote": "Only questions with at least {{min}} responses. {{eligible}} of {{total}} questions with responses meet the minimum sample; {{multi}} have responses under more than one version.",
+      "question": "Question",
+      "skill": "Skill",
+      "currentVersion": "Current version",
+      "accuracy": "Accuracy",
+      "expected": "Expected",
+      "gap": "Gap",
+      "time": "Mean time (s)",
+      "byVersion": "Accuracy by version",
+      "versionCell": "v{{version}}: {{pct}} ({{n}})"
     },
     "window": {
       "minimize": "Minimize {{name}}",

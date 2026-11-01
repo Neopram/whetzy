@@ -12,6 +12,23 @@ import { DESK_STORAGE_KEY } from '../components/command/deskState';
 import { WORKSPACES } from '../components/command/registry';
 import adminBodies from './fixtures/adminBodies.json';
 
+// Ya no queda ningún módulo «en construcción» en el registro real. El mecanismo (tarjeta
+// deshabilitada, no se abre, no sale en la paleta ni en un enlace profundo) se sigue vigilando
+// con un módulo planeado ficticio que solo existe en este fichero de tests.
+vi.mock('../components/command/registry', async (importOriginal) => {
+  const real = await importOriginal<typeof import('../components/command/registry')>();
+  const planned = { id: 'futuro', icon: 'tablero', tabs: [], status: 'planned' } as never as (typeof real.WORKSPACES)[number];
+  const all = [...real.WORKSPACES, planned];
+  const by = new Map<string, (typeof all)[number]>(all.map((w) => [w.id, w]));
+  return {
+    ...real,
+    WORKSPACES: all,
+    workspaceOf: (id: string | null | undefined) => (id ? by.get(id) : undefined),
+    isOpenable: (id: string | null | undefined) => (id ? by.get(id)?.status === 'live' : false),
+    workspaceForTab: (tab: string) => all.find((w) => (w.tabs as string[]).includes(tab)),
+  };
+});
+
 const BODIES: Record<string, unknown> = adminBodies.bodies;
 const json = (body: unknown, status = 200) =>
   new Response(JSON.stringify(body), { status, headers: { 'Content-Type': 'application/json' } });
@@ -61,7 +78,8 @@ describe('lanzador', () => {
       expect(c.disabled).toBe(ws.status === 'planned');
       if (ws.status === 'planned') expect(c).toHaveTextContent(i18n.t('command.launcher.planned'));
     }
-    expect(WORKSPACES.filter((w) => w.status === 'live')).toHaveLength(6);
+    expect(WORKSPACES.filter((w) => w.status === 'live')).toHaveLength(7);
+    expect(WORKSPACES.filter((w) => w.status === 'planned').map((w) => w.id)).toEqual(['futuro']);
   });
 
   it('no abre nada hasta que se pide: ninguna petición de datos salvo el estado del servicio', async () => {
@@ -173,7 +191,7 @@ describe('paleta de comandos', () => {
     render(<AdminScreen />);
     fireEvent.keyDown(window, { key: 'k', ctrlKey: true });
     const input = await screen.findByRole('combobox');
-    fireEvent.change(input, { target: { value: 'intelligence' } });
+    fireEvent.change(input, { target: { value: 'futuro' } });
     expect(screen.queryAllByRole('option')).toHaveLength(0);
     expect(screen.getByRole('status')).toHaveTextContent(i18n.t('command.palette.empty'));
   });

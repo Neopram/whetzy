@@ -28,7 +28,7 @@ export const WORKSPACES: Workspace[] = [
   { id: 'security', icon: 'servidor_rayo', tabs: ['ops', 'security'], status: 'live' },
   { id: 'users', icon: 'auditoria', tabs: ['users', 'reports', 'gdpr', 'log'], status: 'live' },
   { id: 'contentStudio', icon: 'docs_codigo', tabs: ['studio'], status: 'live' },
-  { id: 'academic', icon: 'aprendizaje_medalla', tabs: [], status: 'planned' },
+  { id: 'academic', icon: 'aprendizaje_medalla', tabs: ['academic'], status: 'live' },
 ];
 
 const BY_ID = new Map(WORKSPACES.map((w) => [w.id, w]));

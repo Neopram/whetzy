@@ -164,3 +164,22 @@ for (const width of [390, 1280]) {
     await expect(page.getByRole('button', { name: /guardar|publicar|save|publish/i })).toHaveCount(0);
   });
 }
+
+// Slice 5 (Academic Intelligence, solo lectura): calibración y preguntas por versión. Mismas
+// reglas que el resto del panel: axe limpio, sin desbordar a 390 px, sin NaN ni undefined.
+for (const width of [390, 1280]) {
+  test(`Academic Intelligence: calibración y preguntas, axe limpio (${width} px)`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 });
+    await registerUser(page, { username: uniqueUsername('e2e_acad_'), displayName: 'Dueño' });
+    await serveAdminBodies(page);
+    await page.goto('/admin');
+    await openAdminModule(page, 'academic');
+    await expect(page.getByRole('heading', { name: 'Preguntas que se apartan de lo esperado' }).first()).toBeVisible();
+    await expect(page.getByText(/Muestra insuficiente/).first()).toBeVisible();
+    await expect(page.getByText(/undefined|NaN/)).toHaveCount(0);
+    await waitForAnimations(page);
+    const axe = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa']).analyze();
+    expect(axe.violations, formatViolations(axe.violations)).toHaveLength(0);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+  });
+}

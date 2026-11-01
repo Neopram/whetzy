@@ -1996,6 +1996,18 @@ export interface StudioFile {
   validator: string;
   items: { index: number; item: Record<string, unknown>; validation: StudioValidation | null }[];
 }
+export interface AcademicBin { lo: number; hi: number; n: number; predicted: number; observed: number }
+export interface AcademicModel { n: number; users: number; brier: number | null; ece: number | null; auc: number | null; enough: boolean; bins: AcademicBin[] }
+export interface AcademicCalibration { min_responses: number; min_users: number; bkt: AcademicModel; elo: AcademicModel }
+export interface AcademicQuestion {
+  question_id: string; skill_id: string | null; content_version: number | null; elo_rating: number | null; elo_updates: number | null;
+  n: number; accuracy: number; expected: number; gap: number; mean_time_ms: number;
+  versions: { version: number; n: number; accuracy: number }[];
+}
+export interface AcademicQuestions {
+  min_responses: number; questions_with_responses: number; questions_eligible: number; questions_multi_version: number;
+  questions: AcademicQuestion[];
+}
 export interface AdminDeployInfo { alembic_head: string | null }
 export interface AdminAuthEvents { events: { id: string; user_id: string | null; action: string; result: string; ip: string | null; timestamp: string }[] }
 export interface AdminLockouts { lockouts: { email: string; ip: string | null; failed_attempts: number }[]; rule: { window_minutes: number; min_failures: number } }
@@ -2016,6 +2028,8 @@ export const adminData = {
   credits: (r: AdminRange, s: AdminSegment) => request<AdminCredits>(`/admin/economy/credits?days=${r}&${seg(s)}&limit=20`),
   parity: () => request<AdminParity>('/admin/content/parity'),
   gaps: (lang: 'es' | 'en') => request<AdminGaps>(`/admin/content/gaps?language=${lang}`),
+  academicCalibration: () => request<AcademicCalibration>('/admin/academic/calibration'),
+  academicQuestions: () => request<AcademicQuestions>('/admin/academic/questions'),
   studioTree: () => request<StudioTree>('/admin/content/studio/tree'),
   studioFile: (path: string) => request<StudioFile>(`/admin/content/studio/file?path=${encodeURIComponent(path)}`),
   reportsSummary: (r: AdminRange, s: AdminSegment) => request<AdminReportsSummary>(`/admin/metrics/reports?range_days=${r}&${seg(s)}`),

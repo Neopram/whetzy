@@ -1,9 +1,9 @@
 # Whetzy Command Center — arquitectura y plan
 
 **Estado (2026-11-01):** Slice 1 (el escritorio), Fase 0 (defectos críticos del panel) y Slice 2 en su
-modelo A (Content Studio **de solo lectura**) están en el PR
-[Neopram/whetzy#363](https://github.com/Neopram/whetzy/pull/363), en borrador. Inteligencia académica y
-Negocio/Operaciones **no existen todavía**: salen en el lanzador como «en construcción» y no se pueden abrir. Contrato visual: `docs/Whetzy_Command_Center_Design_Spec.html`.
+modelo A (Content Studio **de solo lectura**) y Slice 5 (Academic Intelligence, también de solo lectura)
+están en el PR [Neopram/whetzy#363](https://github.com/Neopram/whetzy/pull/363), en borrador. Ya no queda
+ningún módulo «en construcción» en el lanzador; qué no existe y por qué está en §7. Contrato visual: `docs/Whetzy_Command_Center_Design_Spec.html`.
 
 Este documento dice qué hay, dónde está y qué falta. Lo que no he comprobado en el código lo marca
 **[sin verificar]**.
@@ -53,7 +53,7 @@ Reglas de diseño que el código cumple:
 | Seguridad (`security`) | ops, security | vivo |
 | Usuarios (`users`) | users, reports, gdpr, log | vivo |
 | Content Studio (`contentStudio`) | studio | vivo, solo lectura (§6) |
-| Inteligencia académica (`academic`) | — | en construcción |
+| Inteligencia académica (`academic`) | academic | vivo, solo lectura (§6 bis) |
 
 Las 9 pestañas originales (`metrics`, `users`, `log`, `security`, `content`, `ops`, `gdpr`, `revenue`,
 `economy`) siguen existiendo con el mismo cuerpo; solo cambia dónde viven.
@@ -153,6 +153,28 @@ Discrepancia que el dueño debe aclarar antes de producir contenido nuevo: `CLAU
 hablan de contenido en espera, y el PR #382 menciona un ADR-85 que lo reanuda. **No he reconciliado**
 cuál manda.
 
+## 6 bis. Academic Intelligence (Slice 5, solo lectura)
+
+`GET /admin/academic/calibration` y `GET /admin/academic/questions` (`backend/app/services/academic.py`),
+solo dueño con 2FA, agregados, sin ningún id de persona.
+
+- **Calibración.** Reutiliza `app/ml/offline_eval.py` sin cambiar el método (Brier, ECE, AUC y la regla de
+  muestra mínima `CALIBRATION_MIN_RESPONSES`=3000 y `CALIBRATION_MIN_USERS`=30). Dos predictores distintos:
+  BKT (`p_known_before` → `predict_correct`) y el Elo alumno-pregunta (`expected_p`). Se añadió la tabla de
+  fiabilidad por tramos, con el mismo reparto que `ece`. Se excluyen los «no lo sé» y la prueba de nivel.
+  Con la muestra por debajo del mínimo las cifras se enseñan marcadas **no concluyentes** (ADR-60), nunca
+  como conclusión.
+- **Por pregunta.** Acierto frente a `expected_p` medio, ordenadas por el valor absoluto de la diferencia,
+  solo con ≥ 30 respuestas, y el acierto **por `question_version`**: el campo que se escribía en
+  `backend/app/services/quiz.py:899` y que nadie leía. Sirve para ver si una edición cambió cómo responde la
+  gente.
+- **Límites que conviene saber.** El umbral de 30 por pregunta es la regla habitual para una proporción, no
+  un valor calibrado con datos de Whetzy. No hay ventana temporal: es todo el histórico. Solo se listan las 50
+  mayores diferencias; una pregunta con diferencia grande y menos de 30 respuestas no sale. Las métricas de
+  modelo se muestran a 3 decimales, porque con 2 cifras significativas Brier 0,214 y 0,205 serían ambos «0,21».
+- **Qué NO es.** No decide nada ni cambia ningún parámetro del motor: enseña cifras. Con los datos de hoy
+  (pocos alumnos) saldrán casi siempre como insuficientes, y es lo correcto.
+
 ## 7. Fases
 
 | Slice | Contenido | Estado |
@@ -162,8 +184,22 @@ cuál manda.
 | 2 | Content Studio de solo lectura (modelo A) | hecho (PR #363); B espera al dueño (§6) |
 | 3 | Versionado editorial | sin empezar |
 | 4 | Usuarios y confianza | sin empezar |
-| 5 | Inteligencia académica (calibración Brier/ECE, estadísticas por `question_version`, mínimos de muestra) | sin empezar |
-| 6 | Negocio y operaciones | sin empezar |
+| 5 | Inteligencia académica (calibración Brier/ECE, estadísticas por `question_version`, mínimos de muestra) | hecho, solo lectura (PR #363) |
+| 6 | Negocio y operaciones | los módulos Negocio y Seguridad ya reúnen Ingresos, Economía, Operación y Seguridad (Slice 1); ver abajo |
+
+### Las Slices 4 y 6: qué se entregó y qué no se inventa
+
+- **Slice 4, Usuarios y confianza.** Búsqueda, ficha, acciones con motivo, Reportes, RGPD y Registro ya
+  existían como pestañas y están agrupadas en el módulo *Usuarios* (Slice 1). Lo que la Slice 4 pedía de
+  integridad (reactivación RGPD, suspensión, 2FA, registro de acciones) es la Fase 0. No queda un hueco
+  conocido que se pueda cerrar sin datos nuevos.
+- **Slice 6, Negocio y operaciones.** Igual: Ingresos, Economía, Operación y Seguridad están en los módulos
+  *Negocio* y *Seguridad*, con sus endpoints de siempre. La propuesta original incluía contabilidad,
+  SEO, experimentos, costes de tutor IA, riesgo y observabilidad como paneles propios. **No existen en el
+  repo las tablas ni las fuentes de esas cifras** (salvo `tutor-usage`, que ya se muestra en Operación);
+  construir esos paneles sería inventar datos. Cada uno necesita primero su fuente (una integración
+  contable, Search Console, una plataforma de experimentos) y una decisión del dueño.
+
 
 ## 8. Lo que no cubre esta entrega
 

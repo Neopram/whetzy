@@ -278,7 +278,7 @@ function report(allFindings: Finding[]) {
 const ADMIN_BODIES: Record<string, unknown> = JSON.parse(
   readFileSync(fileURLToPath(new URL('../src/test/fixtures/adminBodies.json', import.meta.url)), 'utf8'),
 ).bodies;
-const ADMIN_TABS = ['Resumen', 'Crecimiento', 'Ingresos', 'Economía', 'Contenido', 'Operación', 'Seguridad', 'RGPD', 'Reportes', 'Registro', 'Usuarios', 'Estudio'];
+const ADMIN_TABS = ['Resumen', 'Crecimiento', 'Ingresos', 'Economía', 'Contenido', 'Operación', 'Seguridad', 'RGPD', 'Reportes', 'Registro', 'Usuarios', 'Estudio', 'Inteligencia académica'];
 
 test.describe('47.9: objetivos tactiles >= 44x44px en /admin', () => {
   test.use({ viewport: VIEWPORT });
