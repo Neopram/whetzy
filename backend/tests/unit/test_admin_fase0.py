@@ -67,11 +67,18 @@ async def _pending(db_session, user_id: uuid.UUID) -> GDPRRequest | None:
     )
 
 
-# ── 1. Reactivar cancela el borrado pendiente ────────────────────────────────
+# ── 1. Reactivar NO cancela el borrado pendiente (decisión del dueño, 2026-11-01) ──
+#
+# El 2026-10-31 esta Fase 0 decidió que «Reactivar» cancelaba un borrado pendiente.
+# El dueño decidió el 2026-11-01 lo contrario («GDPR del usuario manda»): un borrado
+# que pidió el propio alumno no lo deshace una acción del panel. Reactivar levanta la
+# suspensión y nada más; el borrado sigue su gracia y la purga lo cumple. Si el alumno
+# quiere volver, inicia sesión dentro de los 30 días (`restore_if_pending`), y si lo
+# pide por correo, el dueño lo cancela desde RGPD con motivo.
 
 
 @pytest.mark.asyncio
-async def test_reactivar_cancela_el_borrado_pendiente(
+async def test_reactivar_no_cancela_el_borrado_pendiente(
     client, db_session, owner2fa, ana
 ):
     await account_deletion.request_deletion(db_session, ana)
@@ -83,18 +90,18 @@ async def test_reactivar_cancela_el_borrado_pendiente(
     assert r.status_code == 200, r.text
     await db_session.refresh(ana)
     pending = await _pending(db_session, ana.id)
-    assert ana.is_active is True
-    assert pending is not None and pending.status == "cancelled"
-    assert r.json()["data"]["deletion_cancelled"] == str(pending.id)
-    # Y la purga de los 30 días ya no la toca.
+    assert ana.is_active is False  # sigue en la gracia del borrado que pidió
+    assert pending is not None and pending.status == "pending"
+    assert r.json()["data"]["status"] == "deletion_pending"
+    # Y la purga de los 30 días lo cumple.
     assert (
         await account_deletion.purge_due(
             db_session, now=datetime.now(UTC) + timedelta(days=31)
         )
-        == 0
+        == 1
     )
     await db_session.refresh(ana)
-    assert ana.email == "ana.fase0@example.com"
+    assert ana.email != "ana.fase0@example.com"
 
 
 # ── 2. La suspensión no se salta ──────────────────────────────────────────────
@@ -215,12 +222,19 @@ async def test_cancelar_borrado_deja_fila_en_el_registro(
     assert fila is not None
     assert fila.actor_id == owner2fa.id and fila.target_user_id == ana.id
     assert fila.reason == "se arrepintió" and fila.data["reactivated"] is True
-    # Y sin cuerpo también vale (el motivo es opcional aquí): no rompe al panel viejo.
+    # El motivo es obligatorio (dueño, 2026-11-01): sin cuerpo, 422 y la baja sigue.
     await account_deletion.request_deletion(db_session, ana)
     r = await client.post(
         f"{ADMIN}/gdpr/deletions/{ana.id}/cancel", headers=_h(owner2fa)
     )
-    assert r.status_code == 200, r.text
+    assert r.status_code == 422, r.text
+    vivas = (await db_session.execute(
+        select(GDPRRequest.id).where(
+            GDPRRequest.user_id == ana.id, GDPRRequest.request_type == "deletion",
+            GDPRRequest.status == "pending",
+        )
+    )).scalars().all()
+    assert len(vivas) == 1
 
 
 # ── 5. Bloqueos con la regla del login ───────────────────────────────────────

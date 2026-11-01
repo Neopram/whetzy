@@ -9,14 +9,13 @@ POST /push/streak-reminder    — fire reminder to at-risk users (admin key)
 
 from __future__ import annotations
 
-import hmac
 import ipaddress
 import logging
 from datetime import UTC, datetime
 from typing import Any, cast
 from urllib.parse import urlparse
 
-from fastapi import APIRouter, Depends, Header, HTTPException, Response, status
+from fastapi import APIRouter, Depends, Header, HTTPException, Request, Response, status
 from pydantic import BaseModel
 from sqlalchemy import delete, func, select
 from sqlalchemy.engine import CursorResult
@@ -25,18 +24,21 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from app.core.config import settings
 from app.core.db import get_db
 from app.core.security import get_current_user
+from app.core.security_middleware import client_ip
 from app.models.push_subscription import PushSubscription
 from app.models.user import User
-from app.services import push_service
+from app.services import admin_log, push_service
 
 logger = logging.getLogger(__name__)
 router = APIRouter()
 
 
-def _require_admin(x_admin_key: str | None = Header(None, alias="X-Admin-Key")) -> None:
-    # En tiempo constante, como en content.py (2026-10-31).
-    key = settings.CONTENT_ADMIN_KEY
-    if not key or not hmac.compare_digest((x_admin_key or "").encode(), key.encode()):
+def _require_admin(
+    request: Request, x_admin_key: str | None = Header(None, alias="X-Admin-Key")
+) -> None:
+    from app.core.admin_auth import static_key_matches
+
+    if not static_key_matches(x_admin_key, request):
         raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail="Admin key required")
 
 
@@ -183,6 +185,7 @@ async def update_preferences(
 
 @router.post("/streak-reminder", status_code=status.HTTP_200_OK)
 async def send_streak_reminders(
+    request: Request,
     db: AsyncSession = Depends(get_db),
     _admin: None = Depends(_require_admin),
 ) -> dict[str, Any]:
@@ -227,7 +230,11 @@ async def send_streak_reminders(
             notified_users += 1
             total_sent += sent
 
-    if notified_users:
-        await db.commit()
+    # Aunque no avise a nadie, la ejecución queda registrada (54.2): la dispara una clave, no un usuario.
+    await admin_log.record(
+        db, actor_id=None, action="push_streak", ip=client_ip(request),
+        data={"notified_users": notified_users, "notifications_sent": total_sent},
+    )
+    await db.commit()
 
     return {"notified_users": notified_users, "notifications_sent": total_sent}

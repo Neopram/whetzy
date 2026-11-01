@@ -1,4 +1,3 @@
-import { useWide } from '../lib/ownBar';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { motion } from 'framer-motion';
@@ -176,7 +175,6 @@ export function HomeScreen() {
   const [stateOpen, setStateOpen] = useState(
     () => typeof window !== 'undefined' && typeof window.matchMedia === 'function' && window.matchMedia('(min-width: 64rem)').matches,
   );
-  useWide(true);
   const [missionsOpen, setMissionsOpen] = useState(false);
 
   // Hoy por dominios (2026-10-26): una fila por dominio del examen (si la ruta

@@ -21,9 +21,11 @@ describe('53.22: Inicio de escritorio', () => {
 
   it('Inicio pide el ancho de escritorio y los dominios abren por defecto solo a ese ancho', () => {
     const tsx = src('pages/HomeScreen.tsx');
-    expect(tsx).toContain('useWide(true);');
     expect(tsx).toContain("window.matchMedia('(min-width: 64rem)').matches");
-    expect(css('styles/global.css')).toContain(':root[data-wide] .app-content { max-width: 76rem; }');
+    // El ancho es de Inicio, no del marco: tocar `.app-content` al entrar/salir causó CLS 0,23.
+    expect(tsx).not.toContain('useWide');
+    expect(css('styles/global.css')).not.toContain('data-wide');
+    expect(escritorio).toMatch(/\.screen \{[^}]*width: min\(76rem, calc\(100vw - 4rem\)\);[^}]*margin-inline:/);
   });
 
   it('los dominios, en cuadrícula de tarjetas', () => {

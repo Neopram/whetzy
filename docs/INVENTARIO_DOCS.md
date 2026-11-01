@@ -22,12 +22,12 @@ lo exige: el resumen cuadra con las filas y todo `.md` vivo tiene la suya. Antes
 
 | Clase | Ficheros |
 |---|---|
-| normativo-vivo | 25 |
+| normativo-vivo | 27 |
 | referencia-viva | 75 |
 | histórico | 84 |
 | legal | 39 |
 | obsoleto | 6 |
-| **Total** | **229** |
+| **Total** | **231** |
 
 ## Raíz del repo y otras carpetas
 
@@ -69,6 +69,7 @@ lo exige: el resumen cuadra con las filas y todo `.md` vivo tiene la suya. Antes
 | `content/blog/es/como-se-adapta-whetzy.md` | referencia-viva | artículo publicado del blog (26.9/27.10); dueño S6 | se queda; hechos con aviso en #89 | 2026-10-03 |
 | `design/iconos/PROCEDENCIA.md` | referencia-viva | procedencia de los iconos propios generados con IA: los neón de ChatGPT en WebP (53.2) y, como histórico, los de Canva; cómo se regeneran | se queda | 2026-10-30 |
 | `docs/design/neon/README.md` | referencia-viva | maquetas «neón» del dueño (ChatGPT, 2026-10-30): cuál manda en cada oleada de la serie 53 y qué no se copia | se queda hasta cerrar la serie 53 | 2026-10-30 |
+| `docs/IMPLEMENTATION_MASTER_PLAN.md` | normativo-vivo | índice de la serie 55 (Whetzy 2036): capacidades, dependencias y definición de DONE; el estado vive en el ledger | se queda hasta cerrar la serie |
 | `marketing/reel-v3/README.md` | referencia-viva | reel de marketing v3 (certificación, voz Piper, subtítulos): cómo regenerarlo con un comando, qué hay y licencias | se queda mientras se use el vídeo | 2026-10-30 |
 | `marketing/reel-v4/README.md` | referencia-viva | reel de marketing v4 «El requisito» (40 s y 15 s, voz Kokoro, Valeria): cómo regenerarlo, verificación, decisiones y licencias | se queda mientras se use el vídeo | 2026-10-30 |
 | `design/brand/README.md` | referencia-viva | marca: logo y colores (#197) | se queda | 2026-10-13 |
@@ -98,6 +99,7 @@ lo exige: el resumen cuadra con las filas y todo `.md` vivo tiene la suya. Antes
 | `docs/PLAN_UI_AVANZADA.md` | normativo-vivo | plan del dueño del 2026-10-17: interfaz y experiencia al nivel de Brilliant/Duolingo (feedback del quiz, haptics y sonido opt-in, widgets 40.1–40.4, tutor 40.5–40.6, tokens únicos, regresión visual, medición); serie 46, tras la 45 | se queda | 2026-10-17 |
 | `docs/PROMPT_UI_AVANZADA.md` | normativo-vivo | prompt literal de la serie 46 para la sesión que la ejecuta; pasa a archive/ al cerrar la serie | se queda | 2026-10-17 |
 | `docs/PLAN_MAESTRO.md` | normativo-vivo | norte del producto: tesis, flujos por actor, arquitectura, oleadas A–H con criterio de salida, cola del dueño (aprobado 2026-10-04) | se queda | 2026-10-04 |
+| `docs/WHETZY2036_OLEADA1.md` | normativo-vivo | registro de estado de la oleada 1 WHETZY 2036 del 2026-11-01 (Fase 0 + P0 + P1): estado por bloque con su evidencia, riesgos al desplegar y decisiones del dueño; no es plan maestro, el índice es el de #390; las filas del ledger mandan | se queda | 2026-11-01 |
 | `docs/CHANGELOG.md` | histórico | registro por versión; solo se añade | se queda (6.4: 0 enlaces rotos) | 2026-09-30 |
 | `docs/CIERRE_2026-09-30.md` | referencia-viva | registro de la pausa (levantada el 2026-10-01, ADR-56); §2 scorecard y §7 trampas del entorno; check_docs [11] | se queda | 2026-09-30 |
 | `docs/COMPETENCIA.md` | referencia-viva | mercado con URL y fecha | se queda | 2026-09-30 |

@@ -27,24 +27,24 @@
       "id": "q4401002",
       "skill_id": "sk440101",
       "type": "multiple_choice",
-      "question_es": "¿Qué característica define a la nube pública?",
-      "question_en": "What defines a public cloud?",
+      "question_es": "Según la tabla de ámbito de monitorización del Cloud Adoption Framework de Azure, ¿qué área solo aparece como responsabilidad de monitorización en un entorno local (on-premises)?",
+      "question_en": "According to the monitoring scope table in the Azure Cloud Adoption Framework, which area appears as a monitoring responsibility only in an on-premises environment?",
       "options_es": [
-        "Red privada de forma predeterminada",
-        "Uso exclusivo",
-        "Acceso compartido",
-        "Control total"
+        "Hardware físico subyacente",
+        "Sistema operativo",
+        "Capa de virtualización",
+        "Código y entorno de ejecución"
       ],
       "options_en": [
-        "Red privada by default",
-        "Uso exclusivo",
-        "Acceso compartido",
-        "Control total"
+        "Physical hardware",
+        "Operating system",
+        "Virtualization layer",
+        "Code and runtime"
       ],
-      "correct_index": 2,
-      "explanation_es": "El acceso compartido es la característica que define a la nube pública: el proveedor posee la infraestructura física y la ofrece a múltiples clientes (multiinquilino) a través de internet. \"Control total\" es la opción tentadora pero describe a la nube privada, no a la pública, donde el proveedor administra y comparte el hardware entre todos los usuarios.",
-      "explanation_en": "Shared access is the defining characteristic of the public cloud: the provider owns the physical infrastructure and offers it to multiple customers (multi-tenant) over the internet. \"Full control\" is the tempting option, but it describes the private cloud, not the public cloud, where the provider manages and shares the hardware across all tenants.",
-      "source": "Microsoft Learn: https://learn.microsoft.com/en-us/training/paths/azure-fundamentals/"
+      "correct_index": 0,
+      "explanation_es": "En la tabla de monitorización, la fila de hardware físico solo está marcada para el entorno local: ni IaaS, ni PaaS ni SaaS la incluyen. El sistema operativo y la capa de virtualización también están marcados en IaaS, por lo que no son exclusivos de lo local. El código y el entorno de ejecución están marcados en local, IaaS y PaaS, así que tampoco son exclusivos de lo local.",
+      "explanation_en": "In the monitoring table, the physical hardware row is marked only for on-premises: IaaS, PaaS and SaaS do not include it. The operating system and the virtualization layer are also marked under IaaS, so they are not exclusive to on-premises. Code and runtime is marked under on-premises, IaaS and PaaS, so it is not exclusive to on-premises either.",
+      "source": "Microsoft Learn — Monitor your Azure cloud estate (https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/manage/monitor#identify-your-monitoring-scope)"
     },
     {
       "id": "q4401003",
@@ -188,24 +188,24 @@
       "id": "q4401009",
       "skill_id": "sk440102",
       "type": "multiple_choice",
-      "question_es": "¿Qué SLA es común en Azure?",
-      "question_en": "What SLA level is common?",
+      "question_es": "Una empresa ejecuta una aplicación web en máquinas virtuales y quiere pasarla a Azure App Service con cambios mínimos de código, para dejar de administrar el sistema operativo. ¿Qué estrategia de migración describe este caso?",
+      "question_en": "A company runs a web app on virtual machines and wants to move it to Azure App Service with minimal code changes so it no longer has to manage the operating system. Which migration strategy describes this case?",
       "options_es": [
-        "99.9% o superior",
-        "99% como resultado",
-        "95%",
-        "90%"
+        "Rehost: mover las máquinas virtuales a Azure como máquinas virtuales, sin cambios",
+        "Replatform: pasar la app a un servicio PaaS con cambios mínimos de código",
+        "Replace: sustituir la app por una solución SaaS comercial ya existente",
+        "Rearchitect: reescribir por completo la aplicación para la nube"
       ],
       "options_en": [
-        "99.9% o superior",
-        "99% as a result",
-        "95%",
-        "90%"
+        "Rehost: move the virtual machines to Azure as virtual machines, unchanged",
+        "Replatform: move the app to a PaaS service with minimal code changes",
+        "Replace: swap the app for an existing commercial SaaS solution",
+        "Rearchitect: completely rewrite the application for the cloud"
       ],
-      "correct_index": 0,
-      "explanation_es": "Azure publica SLA de disponibilidad de servicio típicamente del 99,9% o superior (por ejemplo 99,95% o 99,99% en configuraciones redundantes), por lo que esa es la opción correcta. \"99% como resultado\" es la opción tentadora porque suena similar, pero es un nivel de disponibilidad menor al que Azure garantiza habitualmente en sus SLA estándar.",
-      "explanation_en": "Azure typically publishes service availability SLAs of 99.9% or higher (for example 99.95% or 99.99% in redundant configurations), making that the correct option. \"99% as a result\" is the tempting option because it sounds similar, but it is a lower availability level than what Azure usually guarantees in its standard SLAs.",
-      "source": "Microsoft Learn: https://learn.microsoft.com/en-us/training/paths/azure-fundamentals/"
+      "correct_index": 1,
+      "explanation_es": "Replatform traslada la carga a un entorno de alojamiento moderno (aquí, de máquinas virtuales IaaS a App Service, que es PaaS) con cambios mínimos de código, lo que reduce la sobrecarga de administrar el sistema operativo y la infraestructura. Rehost no cuadra porque es una migración de equivalente a equivalente que mantiene el modelo de servicio (las máquinas virtuales siguen siendo IaaS y el sistema operativo sigue a cargo del cliente). Replace no encaja porque abandona la aplicación propia en favor de un producto SaaS comercial, y aquí la aplicación se conserva. Rearchitect no encaja porque implica una reescritura completa, justo lo que se quiere evitar con cambios mínimos de código.",
+      "explanation_en": "Replatform moves the workload to a modern hosting environment (here, from IaaS virtual machines to App Service, which is PaaS) with minimal code changes, which cuts the overhead of managing the operating system and infrastructure. Rehost does not fit because it is a like-for-like migration that keeps the service model (virtual machines stay IaaS and the customer still manages the operating system). Replace does not fit because it drops the custom app in favor of a commercial SaaS product, while here the app is kept. Rearchitect does not fit because it implies a full rewrite, which is exactly what minimal code changes avoid.",
+      "source": "Microsoft Learn — Select your cloud migration strategies (https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/plan/select-cloud-migration-strategy#3-replatform-modernize-hosting-environment)"
     },
     {
       "id": "q4401010",
@@ -372,70 +372,70 @@
       "id": "q4401017",
       "skill_id": "sk440104",
       "type": "multiple_choice",
-      "question_es": "¿Cuál es el propósito del Administrador de recursos?",
-      "question_en": "Purpose of Resource Manager?",
+      "question_es": "Una empresa planifica una solución híbrida con Azure. Según la guía de consideraciones híbridas de Azure, ¿cómo debe elegir la plataforma?",
+      "question_en": "A company is planning a hybrid solution with Azure. According to the Azure hybrid considerations guidance, how should it choose the platform?",
       "options_es": [
-        "Monitorear VMs según la especificación",
-        "Gestionar redes",
-        "Crear BD",
-        "Gestionar recursos"
+        "Elegir la plataforma que coincide con la ubicación actual de su hardware existente",
+        "Mantener las cargas en su centro de datos y usar Azure solo para copias de seguridad",
+        "Partir de los requisitos de la carga y de la organización, no solo del hardware actual",
+        "Mover las cargas a servicios administrados de Azure aunque sus requisitos no lo permitan"
       ],
       "options_en": [
-        "Monitorear VMs according to the specification",
-        "Gestionar redes",
-        "Crear BD",
-        "Gestionar recursos"
+        "Pick the platform that matches where its existing hardware is already located",
+        "Keep the workloads in its datacenter and use Azure only for backups",
+        "Start from workload and organizational requirements, not only hardware location",
+        "Move workloads to Azure-managed services even when their requirements do not allow it"
       ],
-      "correct_index": 3,
-      "explanation_es": "El Administrador de recursos de Azure (Azure Resource Manager) existe para gestionar recursos: crearlos, organizarlos en grupos, aplicar plantillas y controlar permisos y políticas de forma unificada. \"Monitorear VMs según la especificación\" es la opción tentadora porque suena a una tarea de gestión, pero monitorear máquinas virtuales corresponde a Azure Monitor, no a Resource Manager.",
-      "explanation_en": "Azure Resource Manager exists to manage resources: creating them, organizing them into groups, applying templates, and controlling permissions and policies in a unified way. \"Monitor VMs per spec\" is the tempting option because it sounds like a management task, but monitoring virtual machines is the job of Azure Monitor, not Resource Manager.",
-      "source": "Microsoft Learn: https://learn.microsoft.com/en-us/training/paths/azure-fundamentals/"
+      "correct_index": 2,
+      "explanation_es": "La guía indica empezar por los requisitos de la carga de trabajo y de la organización, y no elegir la plataforma basándose solo en dónde está hoy el hardware. Elegir según la ubicación del hardware existente es justo lo que la guía desaconseja. Mantener las cargas en el centro de datos y usar Azure solo para copias de seguridad no está respaldado: la guía propone usar servicios administrados en Azure cuando los requisitos de la carga lo permiten. Mover las cargas a Azure sin atender a sus requisitos también es incorrecto, porque la guía mantiene el cómputo local cuando hay latencia, dependencias de sistemas físicos, restricciones de datos o necesidad de independencia operativa.",
+      "explanation_en": "The guidance says to start with workload and organizational requirements and not to select a platform based only on where the hardware is today. Choosing by the location of existing hardware is exactly what the guidance advises against. Keeping the workloads in the datacenter and using Azure only for backups is not supported: the guidance prefers managed services hosted in Azure when workload requirements allow. Moving workloads to Azure regardless of their requirements is also wrong, because the guidance keeps compute local when latency, physical-system dependencies, data constraints, or operational independence justify it.",
+      "source": "Microsoft Learn — guide/technology-choices/hybrid-considerations (https://learn.microsoft.com/en-us/azure/architecture/guide/technology-choices/hybrid-considerations#hybrid-considerations)"
     },
     {
       "id": "q4401018",
       "skill_id": "sk440104",
       "type": "multiple_choice",
-      "question_es": "¿Qué es un grupo de recursos?",
-      "question_en": "What is a resource group?",
+      "question_es": "Una empresa traslada una aplicación web local a Azure App Service, pero su base de datos debe seguir en el centro de datos de la empresa. ¿Qué capacidad permite que la aplicación llegue a esa base de datos sin abrir un agujero de firewall de entrada?",
+      "question_en": "A company is moving an on-premises web app to Azure App Service, but its database must stay in the company datacenter. Which capability lets the app reach that database without opening an inbound firewall hole?",
       "options_es": [
-        "Máquina virtual de forma predeterminada",
-        "Base de datos",
-        "Contenedor lógico",
-        "Red virtual"
+        "Azure Hybrid Benefit, que reutiliza las licencias locales para reducir el coste de los servicios de Azure",
+        "Hybrid Connections, que permiten a la aplicación hacer llamadas salientes al host y puerto locales",
+        "Azure Local, que ejecuta infraestructura coherente con Azure en el centro de datos propio de la empresa",
+        "Las ranuras de implementación, que preparan una nueva versión junto a la de producción"
       ],
       "options_en": [
-        "Virtual machine",
-        "Database",
-        "Logical container",
-        "Virtual network"
+        "Azure Hybrid Benefit, which reuses on-premises licenses to reduce the cost of Azure services",
+        "Hybrid Connections, which let the app make outbound calls to the on-premises host and port",
+        "Azure Local, which runs Azure-consistent infrastructure in the company's own datacenter",
+        "Deployment slots, which stage a new app version beside the production one"
       ],
-      "correct_index": 2,
-      "explanation_es": "Un grupo de recursos es un contenedor lógico que agrupa recursos relacionados de Azure (VMs, redes, bases de datos, etc.) para administrarlos, desplegarlos y facturarlos juntos. \"Máquina virtual por defecto\" es la opción tentadora porque una VM puede vivir dentro de un grupo de recursos, pero el grupo en sí no es un tipo de recurso de cómputo, sino una agrupación organizativa.",
-      "explanation_en": "A resource group is a logical container that groups related Azure resources (VMs, networks, databases, etc.) so they can be managed, deployed, and billed together. \"VM by default\" is the tempting option because a VM can live inside a resource group, but the group itself is not a compute resource, it is an organizational grouping.",
-      "source": "Microsoft Learn: https://learn.microsoft.com/en-us/training/paths/azure-fundamentals/"
+      "correct_index": 1,
+      "explanation_es": "App Service Hybrid Connections permite que la aplicación haga llamadas salientes a un host y puerto TCP concretos, por ejemplo una base de datos local, sin abrir un agujero de firewall de entrada; por eso sirve para migrar aplicaciones locales a App Service sin mover las bases de datos que las apoyan. Azure Hybrid Benefit es un ahorro de licencias y no crea conectividad. Azure Local aporta infraestructura validada en las instalaciones de la empresa, no es una capacidad de App Service para llegar a la base de datos. Las ranuras de implementación sirven para preparar versiones de la aplicación y no conectan con redes locales.",
+      "explanation_en": "App Service Hybrid Connections lets the app make outbound calls to a specific TCP host and port, such as an on-premises database, without opening an inbound firewall hole; that is why it supports migrating on-premises apps to App Service without moving their supporting databases. Azure Hybrid Benefit is a licensing saving and creates no connectivity. Azure Local provides validated infrastructure in the company's own locations; it is not an App Service capability for reaching the database. Deployment slots stage app versions and do not connect to on-premises networks.",
+      "source": "Microsoft Learn — App Service networking features (https://learn.microsoft.com/en-us/azure/app-service/networking-features#hybrid-connections)"
     },
     {
       "id": "q4401019",
       "skill_id": "sk440104",
       "type": "multiple_choice",
-      "question_es": "¿Cuál es la ventaja de plantillas ARM?",
-      "question_en": "Advantage of ARM templates?",
+      "question_es": "¿Sobre qué hardware se ejecuta Azure Local?",
+      "question_en": "On what hardware does Azure Local run?",
       "options_es": [
-        "Terceros como resultado",
-        "Manual",
-        "Mayor costo",
-        "Reutilizable"
+        "Máquinas virtuales alquiladas desde los centros de datos públicos de Azure",
+        "Cualquier servidor que el cliente ya tenga, sin validación de hardware",
+        "Aparatos propietarios que Microsoft instala y posee en las instalaciones del cliente",
+        "Hardware validado que los clientes adquieren de los socios OEM de Microsoft"
       ],
       "options_en": [
-        "Terceros as a result",
-        "Manual",
-        "Mayor costo",
-        "Reutilizable"
+        "Virtual machines rented from public Azure datacenters",
+        "Any server the customer owns, with no validation needed",
+        "Proprietary appliances that Microsoft installs and owns at the customer's site",
+        "Validated hardware that customers procure from Microsoft OEM partners"
       ],
       "correct_index": 3,
-      "explanation_es": "La ventaja de las plantillas ARM es que son reutilizables: definen la infraestructura como código en JSON y se pueden volver a desplegar de forma consistente en distintos entornos. \"Manual\" es la opción opuesta al propósito de las plantillas, cuyo objetivo es precisamente automatizar y evitar la configuración manual repetida de recursos.",
-      "explanation_en": "The advantage of ARM templates is that they are reusable: they define infrastructure as code in JSON and can be redeployed consistently across different environments. \"Manual\" is the opposite of the templates' purpose, which is precisely to automate and avoid repeated manual configuration of resources.",
-      "source": "Microsoft Learn: https://learn.microsoft.com/en-us/training/paths/azure-fundamentals/"
+      "explanation_es": "Azure Local se ejecuta sobre hardware validado que los clientes adquieren de los socios OEM de Microsoft, lo que da infraestructura coherente con Azure en las ubicaciones del cliente. No son máquinas virtuales alquiladas en los centros de datos de Azure, porque su propósito es ofrecer infraestructura en las ubicaciones del cliente. Tampoco sirve cualquier servidor sin validación, ya que el hardware debe estar validado. Y no son aparatos que Microsoft instale y posea: es el cliente quien adquiere el hardware.",
+      "explanation_en": "Azure Local runs on validated hardware that customers procure from Microsoft OEM partners, giving Azure-consistent infrastructure in the customer's own locations. It is not virtual machines rented from Azure datacenters, since its purpose is infrastructure in the customer's locations. Any server without validation does not qualify, because the hardware must be validated. Nor is it appliances that Microsoft installs and owns: the customer is the one who procures the hardware.",
+      "source": "Microsoft Learn — guide/technology-choices/hybrid-considerations (https://learn.microsoft.com/en-us/azure/architecture/guide/technology-choices/hybrid-considerations#hybrid-considerations)"
     },
     {
       "id": "q4401020",
@@ -556,139 +556,139 @@
       "id": "q440102_001",
       "skill_id": "sk440102",
       "type": "multiple_choice",
-      "question_es": "¿Cuándo es más apropiado utilizar Modelos de servicio: IaaS, PaaS, SaaS en un proyecto empresarial?",
-      "question_en": "When is it most appropriate to use Service Models: IaaS, PaaS, SaaS in an enterprise project?",
+      "question_es": "Una empresa traslada cargas de trabajo a Azure con una estrategia de rehost (migración equivalente). ¿Cómo trata esa estrategia el modelo de servicio de cada carga?",
+      "question_en": "A company moves workloads to Azure with a rehost (like-for-like) strategy. How does that strategy treat each workload's service model?",
       "options_es": [
-        "Cuando se busca reemplazar completamente al equipo de desarrollo con automatización",
-        "Cuando se necesita la gestión de recursos y servicios en la nube de Azure con alta disponibilidad y cumplimiento normativo",
-        "Únicamente durante la fase de pruebas y no en producción",
-        "Solo cuando el presupuesto del proyecto es ilimitado y no hay restricciones de tiempo"
+        "Todas las cargas se convierten a PaaS para que Azure gestione el sistema operativo",
+        "Todas las cargas se reescriben como una aplicación nativa de la nube",
+        "Cada carga conserva su modelo de servicio: de IaaS a IaaS y de PaaS a PaaS",
+        "Todas las cargas se sustituyen por un producto SaaS comercial sin código propio"
       ],
       "options_en": [
-        "When looking to completely replace the development team with automation",
-        "When the management of cloud resources and services in Azure is needed with high availability and regulatory compliance",
-        "Only during the testing phase and not in production",
-        "Only when the project budget is unlimited and there are no time constraints"
+        "Every workload is converted to PaaS so that Azure manages the operating system",
+        "Every workload is rewritten as a new cloud-native application",
+        "Each workload keeps its service model: IaaS to IaaS, PaaS to PaaS",
+        "Every workload is replaced by a commercial SaaS product with no custom code"
       ],
-      "correct_index": 1,
-      "explanation_es": "Los modelos de servicio (IaaS, PaaS, SaaS) son más apropiados en un proyecto empresarial cuando se necesita gestionar recursos y servicios en la nube de Azure con alta disponibilidad y cumplimiento normativo, es decir, cuando hay requisitos reales de operación y regulación. \"Solo durante pruebas y no en producción\" es la opción tentadora porque suena a un uso limitado y prudente, pero es incorrecta: los modelos de servicio se usan tanto en pruebas como en producción, y de hecho su valor empresarial se materializa en producción.",
-      "explanation_en": "The service models (IaaS, PaaS, SaaS) are most appropriate in an enterprise project when cloud resource and service management in Azure is needed with high availability and regulatory compliance, i.e. when there are real operational and regulatory requirements. \"Only during testing and not in production\" is the tempting option because it sounds cautious and limited, but it is wrong: service models are used in both testing and production, and in fact their enterprise value is realized in production.",
-      "source": "Microsoft Learn (https://learn.microsoft.com)"
+      "correct_index": 2,
+      "explanation_es": "El fragmento define el rehost como una migración equivalente: las máquinas virtuales pasan a IaaS, IaaS a IaaS y PaaS a PaaS, con cambios mínimos, así que cada carga conserva su modelo de servicio. Convertir todas las cargas a PaaS cambiaría el modelo de las que están en IaaS, y eso contradice el movimiento equivalente. Reescribir todo como aplicación nativa de la nube supone modernizar, mientras que el rehost se plantea cuando no hay necesidad inmediata de modernización. Sustituir todo por un producto SaaS comercial tampoco conserva el modelo de cada carga, sino que lo cambia por completo.",
+      "explanation_en": "The fragment defines rehost as a like-for-like migration: virtual machines move to IaaS, IaaS to IaaS and PaaS to PaaS, with minimal changes, so each workload keeps its service model. Converting every workload to PaaS would change the model of those running on IaaS, which contradicts a like-for-like move. Rewriting everything as a cloud-native application means modernizing, whereas rehost is chosen when there is no immediate need for modernization. Replacing everything with a commercial SaaS product does not preserve each workload's model either, because it swaps it entirely.",
+      "source": "Microsoft Learn — Select your cloud migration strategies (https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/plan/select-cloud-migration-strategy#2-rehost-like-for-like-migration)"
     },
     {
       "id": "q440103_002",
       "skill_id": "sk440103",
       "type": "multiple_choice",
-      "question_es": "¿Cómo se integra Beneficios de la nube con otros componentes del ecosistema?",
-      "question_en": "How does Benefits of the Cloud integrate with other components of the ecosystem?",
+      "question_es": "Una carga de trabajo alcanza una y otra vez las cuotas de recursos de la única región de Azure donde se ejecuta. ¿Qué recomienda la guía del Cloud Adoption Framework para evitar ese límite?",
+      "question_en": "A workload keeps hitting the resource quotas of the single Azure region where it runs. What does the Cloud Adoption Framework guidance recommend to avoid that limit?",
       "options_es": [
-        "Exclusivamente a través de correo electrónico y comunicación verbal entre equipos",
-        "Solo mediante transferencia manual de archivos en formato propietario",
-        "No se integra con ningún otro servicio y funciona de forma completamente aislada",
-        "A través de APIs estándar, conectores nativos y servicios de mensajería administrados"
+        "Colocar todos los recursos en una única zona de disponibilidad de esa región",
+        "Mantener una sola región y usar Azure Policy para eliminar sus cuotas",
+        "Mover toda la carga de trabajo a la región emparejada, que no tiene límites de capacidad",
+        "Repartir las cargas de trabajo entre varias regiones en lugar de depender de una"
       ],
       "options_en": [
-        "Exclusively through email and verbal communication between teams",
-        "Only through manual file transfer in proprietary format",
-        "It does not integrate with any other service and operates in complete isolation",
-        "Through standard APIs, native connectors, and managed messaging services"
+        "Place every resource in one availability zone of that region",
+        "Keep a single region and use Azure Policy to remove its quotas",
+        "Move the whole workload to the paired region, which has no capacity limits",
+        "Spread workloads across several regions rather than relying on one"
       ],
       "correct_index": 3,
-      "explanation_es": "Los beneficios de la nube se integran con el resto del ecosistema a través de APIs estándar, conectores nativos y servicios de mensajería administrados, que permiten conectar servicios sin acoplamiento manual. \"No se integra con ningún otro servicio\" es la opción tentadora porque contradice directamente la respuesta, pero es incorrecta: precisamente uno de los mayores beneficios de la nube es la facilidad de integración entre servicios.",
-      "explanation_en": "The benefits of the cloud integrate with the rest of the ecosystem through standard APIs, native connectors, and managed messaging services, which allow services to connect without manual coupling. \"It does not integrate with any other service\" is the tempting option because it directly contradicts the answer, but it is wrong: one of the biggest benefits of the cloud is precisely how easily services integrate with each other.",
-      "source": "Microsoft Learn (https://learn.microsoft.com)"
+      "explanation_es": "Correcta: la guía incluye los límites de capacidad regional entre los motivos para usar varias regiones, y su recomendación es repartir las cargas entre regiones para evitar alcanzar las cuotas de una sola. Incorrecta la primera: concentrar todo en una zona de disponibilidad es lo contrario de repartir entre regiones, que es lo que recomienda la guía. Incorrecta la segunda: la guía menciona Azure Policy para imponer requisitos como el cumplimiento y la residencia de datos, no para eliminar cuotas, y mantener una sola región es justo el problema que describe. Incorrecta la tercera: trasladar toda la carga a otra región única mantendría la dependencia de una sola región, y la guía no presenta la región emparejada como una región sin límites; además aclara que el emparejamiento ya no es obligatorio al elegir regiones.",
+      "explanation_en": "Correct: the guidance lists regional capacity limits among the reasons for using several regions, and it recommends spreading workloads across regions so that the quotas of a single region are not hit. The first option is wrong: concentrating everything in one availability zone is the opposite of spreading across regions, which is what the guidance recommends. The second is wrong: the guidance mentions Azure Policy for enforcing requirements such as compliance and data residency, not for removing quotas, and staying in a single region is exactly the problem described. The third is wrong: moving the whole workload to another single region would keep the dependence on one region, and the guidance does not present the paired region as one without limits; it also states that pairing is no longer mandatory when choosing regions.",
+      "source": "Microsoft Learn — Select Azure regions (https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/ready/azure-setup-guide/regions#consider-multiple-regions)"
     },
     {
       "id": "q440104_003",
       "skill_id": "sk440104",
       "type": "multiple_choice",
-      "question_es": "Un arquitecto de soluciones evalúa Modelos de nube: pública, privada, híbrida para un nuevo proyecto. ¿Qué factor debe considerar primero?",
-      "question_en": "A solutions architect evaluates Cloud Models: Public, Private, Hybrid for a new project. What factor should be considered first?",
+      "question_es": "Según la guía de arquitectura híbrida de Azure, ¿con qué puede combinar una arquitectura híbrida los servicios de Azure?",
+      "question_en": "According to Azure's hybrid architecture guidance, what can a hybrid architecture combine Azure services with?",
       "options_es": [
-        "Los requisitos de escalabilidad, rendimiento y costos a largo plazo del proyecto",
-        "La cantidad de tutoriales disponibles en plataformas de video populares",
-        "La opinión personal del CEO sobre la tecnología sin análisis técnico previo",
-        "El color del logotipo del servicio y su alineación con la marca corporativa"
+        "Con infraestructura y cargas en centros de datos, ubicaciones perimetrales y otras nubes",
+        "Solo con infraestructura y cargas de centros de datos propios de la organización",
+        "Solo con otros servicios de Azure de la misma región y suscripción",
+        "Solo con otras nubes públicas, sin infraestructura en centros de datos ni ubicaciones perimetrales"
       ],
       "options_en": [
-        "The scalability, performance, and long-term cost requirements of the project",
-        "The number of tutorials available on popular video platforms",
-        "The CEO's personal opinion about the technology without prior technical analysis",
-        "The color of the service logo and its alignment with the corporate brand"
+        "With infrastructure and workloads in datacenters, at edge locations, and in other clouds",
+        "Only with infrastructure and workloads in the organization's own datacenters",
+        "Only with other Azure services in the same region and subscription",
+        "Only with other public clouds, with no datacenter infrastructure and no edge locations at all"
       ],
       "correct_index": 0,
-      "explanation_es": "Al evaluar los modelos de nube (pública, privada, híbrida) para un nuevo proyecto, lo primero que debe considerarse son los requisitos de escalabilidad, rendimiento y costos a largo plazo, ya que determinan qué modelo se ajusta mejor a las necesidades técnicas y financieras. \"La opinión personal del CEO sin análisis técnico\" es la opción tentadora porque refleja una decisión real que a veces ocurre en las empresas, pero no es un criterio técnico válido ni el factor que debería priorizarse en una evaluación de arquitectura.",
-      "explanation_en": "When evaluating cloud models (public, private, hybrid) for a new project, the first thing to consider is the project's scalability, performance, and long-term cost requirements, since these determine which model best fits the technical and financial needs. \"The CEO's personal opinion without prior technical analysis\" is the tempting option because it reflects a decision that sometimes really happens in companies, but it is not a valid technical criterion nor the factor that should be prioritized in an architecture evaluation.",
-      "source": "Microsoft Learn (https://learn.microsoft.com)"
+      "explanation_es": "Una arquitectura híbrida combina servicios de Azure con infraestructura y cargas de trabajo en centros de datos, en ubicaciones perimetrales y en otras nubes; ese es el alcance completo del modelo híbrido. Limitarla a los centros de datos propios deja fuera las ubicaciones perimetrales y otras nubes que la guía incluye. Combinar solo con otros servicios de Azure de la misma región y suscripción describe un modelo de nube pública, no híbrido, porque no hay nada fuera de Azure. Y usar solo otras nubes públicas, sin centros de datos ni ubicaciones perimetrales, deja fuera justamente la infraestructura que el modelo híbrido integra con Azure.",
+      "explanation_en": "A hybrid architecture combines services in Azure with infrastructure and workloads in datacenters, at edge locations, and in other clouds; that is the full scope of the hybrid model. Limiting it to the organization's own datacenters leaves out the edge locations and other clouds that the guidance includes. Combining only with other Azure services in the same region and subscription describes a public cloud model, not a hybrid one, because nothing outside Azure is involved. And using only other public clouds, with no datacenters or edge locations, leaves out precisely the infrastructure that the hybrid model integrates with Azure.",
+      "source": "Microsoft Learn — guide/technology-choices/hybrid-considerations (https://learn.microsoft.com/en-us/azure/architecture/guide/technology-choices/hybrid-considerations)"
     },
     {
       "id": "q440104_004",
       "skill_id": "sk440104",
       "type": "multiple_choice",
-      "question_es": "Un equipo necesita implementar Modelos de nube: pública, privada, híbrida. ¿Cuál es la ventaja principal de este enfoque?",
-      "question_en": "A team needs to implement Cloud Models: Public, Private, Hybrid. What is the main advantage of this approach?",
+      "question_es": "Al elegir una opción híbrida en Azure, ¿cuál de estos grupos contiene solo aspectos que la guía de arquitectura recomienda evaluar?",
+      "question_en": "When choosing a hybrid option on Azure, which of these groups contains only aspects that the architecture guide says to evaluate?",
       "options_es": [
-        "Requiere migración completa de todos los sistemas existentes antes de iniciar",
-        "Aumenta significativamente los costos de infraestructura sin beneficios claros",
-        "Solo es compatible con un único proveedor de servicios en la nube",
-        "Reduce la complejidad operativa y mejora la eficiencia del proceso"
+        "Ubicación de las cargas, lenguaje de programación y tamaño del equipo de desarrollo",
+        "Ubicación de las cargas de trabajo, conectividad e independencia operativa",
+        "Conectividad, gobernanza y cadencia de lanzamientos de software",
+        "Infraestructura, número de usuarios y presupuesto de publicidad de la empresa"
       ],
       "options_en": [
-        "Requires complete migration of all existing systems before starting",
-        "Significantly increases infrastructure costs without clear benefits",
-        "Is only compatible with a single cloud service provider",
-        "Reduces operational complexity and improves process efficiency"
+        "Workload placement, programming language, and development team size",
+        "Workload placement, connectivity, and operational independence",
+        "Connectivity, governance, and software release cadence",
+        "Infrastructure, number of users, and the company's advertising budget"
       ],
-      "correct_index": 3,
-      "explanation_es": "La ventaja principal de implementar modelos de nube (pública, privada, híbrida) es que reduce la complejidad operativa y mejora la eficiencia del proceso, al permitir combinar y ajustar recursos según cada necesidad. \"Aumenta significativamente los costos sin beneficios claros\" es la opción tentadora por sonar a una crítica plausible, pero contradice el objetivo real de estos modelos, que es optimizar costos y operación, no encarecerlos sin motivo.",
-      "explanation_en": "The main advantage of implementing cloud models (public, private, hybrid) is that it reduces operational complexity and improves process efficiency, by allowing resources to be combined and adjusted to each need. \"Significantly increases costs without clear benefits\" is the tempting option because it sounds like a plausible criticism, but it contradicts the real goal of these models, which is to optimize cost and operations, not increase them without reason.",
-      "source": "Microsoft Learn (https://learn.microsoft.com)"
+      "correct_index": 1,
+      "explanation_es": "La guía recomienda evaluar la ubicación de las cargas de trabajo, la conectividad, la independencia operativa, la infraestructura, la gobernanza y los requisitos de cargas especializadas; el grupo correcto solo reúne aspectos de esa lista. El primer grupo mezcla la ubicación de las cargas con el lenguaje de programación y el tamaño del equipo, que no figuran entre los aspectos. En el tercero, la conectividad y la gobernanza sí aparecen, pero la cadencia de lanzamientos de software no. Y en el último, la infraestructura sí es un aspecto de la lista, pero el número de usuarios y el presupuesto de publicidad no lo son.",
+      "explanation_en": "The guide says to evaluate workload placement, connectivity, operational independence, infrastructure, governance, and specialized workload requirements; the correct group contains only aspects from that list. The first group mixes workload placement with programming language and team size, which are not among the aspects. In the third, connectivity and governance do appear, but software release cadence does not. And in the last, infrastructure is indeed on the list, but the number of users and the advertising budget are not.",
+      "source": "Microsoft Learn — Technology choices for Azure solutions (https://learn.microsoft.com/en-us/azure/architecture/guide/technology-choices/technology-choices-overview#choose-a-hybrid-option)"
     },
     {
       "id": "q440105_005",
       "skill_id": "sk440105",
       "type": "multiple_choice",
-      "question_es": "¿Cómo se integra Tipos de gasto: CapEx vs OpEx con otros componentes del ecosistema?",
-      "question_en": "How does Spending Types: CapEx vs OpEx integrate with other components of the ecosystem?",
+      "question_es": "Una empresa compra servidores para su propio centro de datos, una inversión inicial importante en hardware. Con el modelo tradicional de CapEx, ¿cómo registra esa inversión?",
+      "question_en": "A company buys servers for its own data center, making a significant upfront investment in hardware. Under the traditional CapEx model, how does it record that investment?",
       "options_es": [
-        "Exclusivamente a través de correo electrónico y comunicación verbal entre equipos",
-        "No se integra con ningún otro servicio y funciona de forma completamente aislada",
-        "A través de APIs estándar, conectores nativos y servicios de mensajería administrados",
-        "Solo mediante transferencia manual de archivos en formato propietario"
+        "Como un gasto operativo continuo que varía con el uso",
+        "Como un pasivo sin efecto en los activos",
+        "Como un activo registrado en el balance de la empresa",
+        "Como una deducción fiscal inmediata en lugar de depreciación"
       ],
       "options_en": [
-        "Exclusively through email and verbal communication between teams",
-        "It does not integrate with any other service and operates in complete isolation",
-        "Through standard APIs, native connectors, and managed messaging services",
-        "Only through manual file transfer in proprietary format"
+        "As an ongoing operating cost that varies with usage",
+        "As a liability with no effect on assets",
+        "As an asset recorded on the company's balance sheet",
+        "As an immediate tax deduction instead of depreciation"
       ],
       "correct_index": 2,
-      "explanation_es": "Los tipos de gasto (CapEx vs OpEx) se integran con el resto del ecosistema a través de APIs estándar, conectores nativos y servicios de mensajería administrados, igual que otros componentes de la nube. \"Solo mediante transferencia manual de archivos en formato propietario\" es la opción tentadora porque suena a un mecanismo de integración real pero anticuado, mientras que la integración moderna en la nube se basa en APIs y conectores, no en transferencias manuales.",
-      "explanation_en": "Spending types (CapEx vs OpEx) integrate with the rest of the ecosystem through standard APIs, native connectors, and managed messaging services, just like other cloud components. \"Only through manual file transfer in proprietary format\" is the tempting option because it sounds like a real but outdated integration mechanism, whereas modern cloud integration relies on APIs and connectors, not manual transfers.",
-      "source": "Microsoft Learn (https://learn.microsoft.com)"
+      "explanation_es": "En el modelo CapEx la inversión inicial en hardware y equipos se registra como un activo en el balance. Un gasto operativo continuo que varía con el uso describe el modelo OpEx, no la compra de equipos propios. Registrarla como un pasivo sin efecto en los activos contradice la fuente, que habla de un activo. La deducción fiscal inmediata en lugar de depreciación es una consideración al pasar a OpEx, no la forma en que CapEx registra el hardware.",
+      "explanation_en": "Under the CapEx model, the significant upfront investment in hardware and equipment is recorded as an asset on the balance sheet. An ongoing operating cost that varies with usage describes the OpEx model, not the purchase of owned equipment. Recording it as a liability with no effect on assets contradicts the source, which speaks of an asset. An immediate tax deduction instead of depreciation is a consideration when moving to OpEx, not how CapEx records hardware.",
+      "source": "Microsoft Learn — Cost efficiency considerations for your cloud adoption strategy (https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/strategy/inform/cost-efficiency#shift-from-a-capex-model-to-an-opex-model)"
     },
     {
       "id": "q440105_006",
       "skill_id": "sk440105",
       "type": "multiple_choice",
-      "question_es": "En el contexto de Tipos de gasto: CapEx vs OpEx, ¿cuál de las siguientes afirmaciones es correcta?",
-      "question_en": "In the context of Spending Types: CapEx vs OpEx, which of the following statements is correct?",
+      "question_es": "Las prácticas recomendadas de administración de costos de Azure indican que gestionar el gasto en la nube es un problema de toda la organización. ¿Qué tres grupos clave deben estar alineados para lograrlo?",
+      "question_en": "Azure cost management best practices state that managing cloud spending is an organizational problem. Which three key groups must be aligned to manage it successfully?",
       "options_es": [
-        "Esta tecnología ha sido descontinuada y reemplazada por soluciones de código abierto",
-        "No ofrece integración con otros servicios ni APIs externas",
-        "Su uso está limitado a organizaciones con menos de 50 empleados",
-        "Tipos de gasto: CapEx vs OpEx permite optimizar recursos y mejorar la eficiencia mediante la automatización"
+        "Auditores externos, proveedores de hardware y organismos reguladores",
+        "Seguridad, redes y soporte técnico",
+        "Ventas, marketing y asesoría legal",
+        "Finanzas, responsables de negocio y equipos de aplicaciones"
       ],
       "options_en": [
-        "This technology has been discontinued and replaced by open-source solutions",
-        "It does not offer integration with other services or external APIs",
-        "Its use is limited to organizations with fewer than 50 employees",
-        "Spending Types: CapEx vs OpEx allows optimizing resources and improving efficiency through automation"
+        "External auditors, hardware vendors, and regulators",
+        "Security, networking, and support staff",
+        "Sales, marketing, and legal counsel",
+        "Finance, business managers, and app teams"
       ],
       "correct_index": 3,
-      "explanation_es": "Sobre CapEx vs OpEx, la afirmación correcta es que este enfoque permite optimizar recursos y mejorar la eficiencia mediante la automatización, ya que pasar de gasto de capital a gasto operativo facilita ajustar el consumo según la demanda real. \"Su uso está limitado a organizaciones con menos de 50 empleados\" es la opción tentadora por sonar a una restricción técnica plausible, pero es falsa: el modelo OpEx de la nube aplica por igual a organizaciones de cualquier tamaño.",
-      "explanation_en": "Regarding CapEx vs OpEx, the correct statement is that this approach allows optimizing resources and improving efficiency through automation, since shifting from capital expenditure to operating expenditure makes it easier to adjust consumption to actual demand. \"Its use is limited to organizations with fewer than 50 employees\" is the tempting option because it sounds like a plausible technical restriction, but it is false: the cloud's OpEx model applies equally to organizations of any size.",
-      "source": "Microsoft Learn (https://learn.microsoft.com)"
+      "explanation_es": "La guía de buenas prácticas de Cost Management indica que tres grupos clave deben estar alineados: finanzas, que aprueba los presupuestos y asigna los costos; los responsables de negocio, que necesitan entender el gasto en la nube; y los equipos de aplicaciones, que gestionan los recursos día a día. Los auditores externos, proveedores de hardware y reguladores, el personal de seguridad, redes y soporte, y los equipos de ventas, marketing y asesoría legal no son los grupos que la fuente señala.",
+      "explanation_en": "The Cost Management best practices guidance states that three key groups must be aligned: finance, which approves budgets and assigns costs; business managers, who need to understand cloud spending; and app teams, who manage resources day to day. External auditors, hardware vendors and regulators, security, networking and support staff, and sales, marketing and legal counsel are not the groups the source names.",
+      "source": "Microsoft Learn — How to optimize your cloud investment with Cost Management (https://learn.microsoft.com/en-us/azure/cost-management-billing/costs/cost-mgt-best-practices#methodology)"
     }
   ]
 }

@@ -24,12 +24,15 @@ from __future__ import annotations
 
 import hmac
 import json
+import logging
 import uuid
 from datetime import UTC, datetime
 from typing import Any
 
 from app.core.config import settings
 from app.models.user import User
+
+logger = logging.getLogger("whetzy.revenuecat")
 
 # Lifecycle events that mean "the entitlement is active, (re)apply it".
 _ACTIVATING_EVENTS = frozenset(
@@ -96,16 +99,43 @@ def resolve_user_id(event: dict[str, Any]) -> uuid.UUID | None:
         return None
 
 
-def apply_subscription_event(user: User, event: dict[str, Any]) -> None:
-    """Update *user* subscription state from a RevenueCat webhook event (in-place)."""
+def _other_rail_is_live(user: User) -> bool:
+    """¿Paga hoy este usuario por otro raíl (Paddle, Stripe)?
+
+    Cada raíl solo gobierna lo suyo. Antes ningún manejador miraba
+    `subscription_provider`: una caducidad de RevenueCat le quitaba el acceso a
+    quien paga por Paddle, y una compra móvil le cambiaba el proveedor a quien
+    ya tenía Paddle activo (P0-D, 2026-11-01). Un plan del otro raíl ya vencido
+    no bloquea: la compra móvil es legítima."""
+    if user.subscription_provider in (None, "revenuecat") or not user.is_premium:
+        return False
+    expires = user.subscription_expires_at
+    if expires is not None:
+        if expires.tzinfo is None:
+            expires = expires.replace(tzinfo=UTC)
+        if expires < datetime.now(UTC):
+            return False
+    return True
+
+
+def apply_subscription_event(user: User, event: dict[str, Any]) -> bool:
+    """Update *user* subscription state from a RevenueCat webhook event (in-place).
+
+    Devuelve False si el evento se ignoró porque el usuario paga por otro raíl."""
     event_type: str = event.get("type", "")
+    if _other_rail_is_live(user):
+        logger.warning(
+            "revenuecat_%s ignorado: user=%s paga por %s (no se pisa)",
+            event_type.lower() or "evento", user.id, user.subscription_provider,
+        )
+        return False
 
     if event_type in _ACTIVATING_EVENTS:
         entitlement_ids: list[str] = event.get("entitlement_ids") or []
         tier_map = _entitlement_to_tier()
         tier = next((tier_map[e] for e in entitlement_ids if e in tier_map), None)
         if tier is None:
-            return  # entitlement we don't sell/recognize — leave the user alone
+            return False  # entitlement we don't sell/recognize — leave the user alone
         user.subscription_tier = tier
         user.subscription_status = "active"
         user.subscription_provider = "revenuecat"
@@ -123,3 +153,4 @@ def apply_subscription_event(user: User, event: dict[str, Any]) -> None:
     elif event_type in _EXPIRING_EVENTS:
         user.subscription_status = "expired"
         user.is_premium = False
+    return True

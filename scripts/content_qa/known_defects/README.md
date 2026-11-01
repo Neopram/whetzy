@@ -17,6 +17,7 @@ aquí para que cualquier sesión lo use.
 | `gemelas_pcep_candidatas.json` | Candidatas a gemela de PCEP con su vecino y la similitud TF-IDF | 38 ids |
 | `gemelas_pcep_ids.json` | Ids de PCEP que se descartaron por gemelas | 21 ids |
 | `pcep_rechazadas.json` | Salida del lote 2 (PCEP) con borradores, gemelas, revisión y corrección | 15 skills |
+| `cola_saco_ids.json` | Ids de la cola de saco de AZ-900, AI-901 y DP-900 (≥ 2 distractores de 3 palabras o menos): 76, medidos el 2026-10-31. Primer lote del plan de revisión con Haiku (más las 113 de coletilla de 39.47). Línea base `TAIL_BASELINE` en `test_no_template_distractors.py` | 76 ids |
 | `resumen.json` | Cifras del último volcado | — |
 | `build_bank.py` | Cómo se construyó. Se ejecutó una vez, en el contenedor de origen; no se ejecuta en CI | — |
 

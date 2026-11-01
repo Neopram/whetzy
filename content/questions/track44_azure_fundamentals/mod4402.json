@@ -4,47 +4,47 @@
       "id": "q4401025",
       "skill_id": "sk440201",
       "type": "multiple_choice",
-      "question_es": "¿Propósito de Azure Virtual Machines?",
-      "question_en": "Purpose of Azure VMs?",
+      "question_es": "Una empresa va a crear su primera máquina virtual en Azure y quiere saber qué recursos de red necesita tener para que esa máquina pueda comunicarse. ¿Qué conjunto de recursos se crea para esto?",
+      "question_en": "A company is about to create its first virtual machine in Azure and wants to know which networking resources it needs so that the machine can communicate. Which set of resources is created for this?",
       "options_es": [
-        "Base de datos en este contexto",
-        "Máquinas virtuales configurables",
-        "Solo almacenamiento de forma predeterminada",
-        "Solo redes"
+        "Un grupo de seguridad de red y un equilibrador de carga, ambos obligatorios",
+        "Una puerta de enlace VPN y un circuito ExpressRoute hacia una red local",
+        "Una interfaz de red, una dirección IP y una red virtual con subredes",
+        "Una cuenta de almacenamiento, un Key Vault y una zona de Azure DNS"
       ],
       "options_en": [
-        "Database",
-        "Configurable virtual machines",
-        "Storage only",
-        "Networking only"
+        "A network security group and a load balancer, both mandatory",
+        "A VPN gateway plus an ExpressRoute circuit linked to an on-premises network",
+        "A network interface, an IP address, and a virtual network with subnets",
+        "A storage account, a Key Vault, and an Azure DNS zone"
       ],
-      "correct_index": 1,
-      "explanation_es": "Azure Virtual Machines proporciona máquinas virtuales bajo demanda cuyo sistema operativo, tamaño y software se pueden configurar libremente, lo que da control total tipo IaaS. No son 'solo almacenamiento' ni 'solo redes': esos son otros servicios (Storage, VNet) que las VMs pueden usar, pero no las definen.",
-      "explanation_en": "Azure Virtual Machines provisions on-demand VMs whose operating system, size and software the customer fully configures, giving IaaS-level control. It is not 'storage only' or 'networking only': those are separate services (Storage, VNet) a VM can use, but they do not define it.",
-      "source": "Microsoft Learn: https://learn.microsoft.com/en-us/training/paths/azure-fundamentals/"
+      "correct_index": 2,
+      "explanation_es": "La documentación de Microsoft indica que, para dar soporte a la comunicación con una máquina virtual, se crean interfaces de red, direcciones IP y una red virtual con sus subredes. Los grupos de seguridad de red y los equilibradores de carga son recursos opcionales, no obligatorios. Una puerta de enlace VPN o un circuito ExpressRoute sirven para conectar con redes locales, y una cuenta de almacenamiento, un Key Vault o una zona de Azure DNS no forman parte de los recursos básicos de comunicación de la máquina.",
+      "explanation_en": "Microsoft documentation states that, to support communication with a virtual machine, you create network interfaces, IP addresses, and a virtual network with its subnets. Network security groups and load balancers are optional resources, not mandatory ones. A VPN gateway or an ExpressRoute circuit serves to connect to on-premises networks, and a storage account, a Key Vault, or an Azure DNS zone are not part of the basic communication resources of the machine.",
+      "source": "Microsoft Learn — Virtual networks and virtual machines in Azure (https://learn.microsoft.com/en-us/azure/virtual-network/network-overview)"
     },
     {
       "id": "q4401026",
       "skill_id": "sk440201",
       "type": "multiple_choice",
-      "question_es": "¿Qué es Azure App Service?",
-      "question_en": "What is App Service?",
+      "question_es": "Una empresa desasigna cada noche una máquina virtual para dejar de pagar por el cómputo. Tras desasignarla, ¿qué recursos siguen generando cargos?",
+      "question_en": "A company deallocates a virtual machine every night to stop paying for compute. After the deallocation, which resources continue to incur charges?",
       "options_es": [
-        "Almacenamiento según la especificación",
-        "Análisis",
-        "Plataforma web/móvil",
-        "BD NoSQL"
+        "Los núcleos de procesador que la máquina virtual usaba al ejecutarse",
+        "La infraestructura de host que se había asignado a la máquina virtual",
+        "Ninguno, porque todos los recursos vinculados a la máquina dejan de facturarse",
+        "Los discos conectados y los recursos de red asociados a la máquina virtual"
       ],
       "options_en": [
-        "Storage",
-        "Analytics",
-        "Web/mobile platform",
-        "NoSQL database"
+        "The processor cores that the virtual machine used while running",
+        "The host infrastructure that was allocated to the virtual machine",
+        "Nothing at all, because every resource linked to the machine stops billing",
+        "The attached disks and the networking resources of the virtual machine"
       ],
-      "correct_index": 2,
-      "explanation_es": "Azure App Service es una plataforma PaaS pensada para alojar aplicaciones web, API y móviles sin gestionar servidores. No es una base de datos NoSQL ni un servicio de analítica; esas capacidades las cubren Cosmos DB o Azure Synapse, respectivamente.",
-      "explanation_en": "Azure App Service is a PaaS platform for hosting web, API and mobile apps without managing servers. It is not a NoSQL database or an analytics service; those roles belong to Cosmos DB and Azure Synapse respectively.",
-      "source": "Microsoft Learn: https://learn.microsoft.com/en-us/training/paths/azure-fundamentals/"
+      "correct_index": 3,
+      "explanation_es": "Cuando una máquina virtual se desasigna, se apaga y se libera la infraestructura de host subyacente, así que los recursos de cómputo dejan de facturarse. La documentación de Microsoft indica, sin embargo, que otros recursos como los discos y la red siguen generando cargos. Los núcleos de procesador y la infraestructura de host son justo lo que se libera, por lo que ya no se cobran. Tampoco es cierto que todo deje de facturarse, porque los discos y los recursos de red permanecen.",
+      "explanation_en": "When a virtual machine is deallocated, it is powered off and the underlying host infrastructure is released, so the compute resources stop being billed. Microsoft documents, however, that other resources such as disks and networking continue to incur charges. The processor cores and the host infrastructure are exactly what is released, so they no longer bill. It is also false that everything stops billing, because the disks and networking remain.",
+      "source": "Microsoft Learn — Cost Optimization workbook (https://learn.microsoft.com/en-us/azure/advisor/advisor-workbook-cost-optimization#compute)"
     },
     {
       "id": "q4401027",
@@ -73,24 +73,24 @@
       "id": "q4401028",
       "skill_id": "sk440201",
       "type": "multiple_choice",
-      "question_es": "¿Qué es Azure Functions?",
-      "question_en": "What is Functions?",
+      "question_es": "Una máquina virtual de Azure está alcanzando el límite de ancho de banda de red saliente de su tamaño. El equipo planea conectarle varias interfaces de red más para obtener más ancho de banda. ¿Qué debe esperar el equipo?",
+      "question_en": "An Azure virtual machine is reaching the outbound network bandwidth limit of its size. The team plans to attach several more network interfaces to it to get more bandwidth. What should the team expect?",
       "options_es": [
-        "VMs dedicadas en este contexto",
-        "Almacenamiento",
-        "Computación sin servidor",
-        "BD relacional"
+        "El límite no cambia, porque el ancho de banda se asigna por máquina virtual y no por interfaz",
+        "Cada interfaz añadida recibe su propio ancho de banda, así que el límite total crece con cada una",
+        "Solo el tráfico entrante cuenta para el límite, así que las interfaces extra no influyen",
+        "El límite solo afecta al tráfico que sale de Azure, no al enviado a otras máquinas virtuales"
       ],
       "options_en": [
-        "Dedicated VMs",
-        "Storage",
-        "Serverless computing",
-        "Relational database"
+        "The limit does not change, because bandwidth is allocated per VM and not per interface",
+        "Each added interface gets its own bandwidth, so the total limit grows with every interface",
+        "Only inbound traffic counts toward the limit, so extra interfaces make no difference",
+        "The limit applies only to traffic leaving Azure, not to traffic sent to other VMs"
       ],
-      "correct_index": 2,
-      "explanation_es": "Azure Functions es un servicio de computación sin servidor (serverless): el código se ejecuta en respuesta a eventos y Azure aprovisiona los recursos automáticamente, sin que el usuario gestione VMs. No es una base de datos relacional ni requiere VMs dedicadas, que es justamente lo que este modelo evita.",
-      "explanation_en": "Azure Functions is a serverless compute service: code runs in response to events and Azure provisions resources automatically, with no VMs for the user to manage. It is not a relational database, and it specifically avoids dedicated VMs, which is the opposite of what this option claims.",
-      "source": "Microsoft Learn: https://learn.microsoft.com/en-us/training/paths/azure-fundamentals/"
+      "correct_index": 0,
+      "explanation_es": "La documentación de Microsoft indica que el ancho de banda se asigna a cada máquina virtual como la suma del tráfico saliente de todas sus interfaces de red, por lo que añadir interfaces no lo aumenta. No es cierto que cada interfaz reciba su propio límite. El tráfico entrante no se mide ni se limita directamente, de modo que el límite se refiere al saliente. Además, todo el tráfico que sale de la máquina cuenta, sea cual sea el destino, incluso otra máquina de la misma red virtual. Para obtener más ancho de banda hay que elegir un tamaño de máquina mayor.",
+      "explanation_en": "Microsoft documentation states that bandwidth is allocated to each virtual machine as the sum of all outbound traffic across its network interfaces, so adding interfaces does not raise it. It is not true that each interface gets its own limit. Inbound traffic is not measured or limited directly, so the limit refers to outbound traffic. Also, all traffic leaving the machine counts, whatever the destination, even another VM in the same virtual network. To get more bandwidth, the team needs a larger VM size.",
+      "source": "Microsoft Learn — Virtual machine network bandwidth (https://learn.microsoft.com/en-us/azure/virtual-network/virtual-machine-network-throughput)"
     },
     {
       "id": "q4401029",
@@ -119,47 +119,47 @@
       "id": "q4401030",
       "skill_id": "sk440201",
       "type": "multiple_choice",
-      "question_es": "¿Qué es Container Instances?",
-      "question_en": "What is Container Instances?",
+      "question_es": "Una empresa ya ejecuta sus máquinas virtuales en una red virtual de Azure y quiere añadir a esa misma red un clúster de Kubernetes y grupos de máquinas virtuales con escalado automático. ¿Qué admite Azure?",
+      "question_en": "A company already runs its virtual machines in an Azure virtual network and wants to add a Kubernetes cluster and groups of automatically scaled virtual machines to that same network. What does Azure support?",
       "options_es": [
-        "Ejecución rápida",
-        "Solo VMs en general",
-        "Base de datos",
-        "Almacenamiento"
+        "Solo máquinas virtuales y los discos conectados a ellas",
+        "También otros recursos, como Azure Kubernetes Service y Virtual Machine Scale Sets",
+        "Solo recursos de red, como equilibradores de carga y grupos de seguridad de red",
+        "Cuentas de Azure Storage y bases de datos de Azure SQL, que pasan a estar dentro de la red virtual"
       ],
       "options_en": [
-        "Fast execution",
-        "VMs only",
-        "Database",
-        "Storage"
+        "Only virtual machines and the disks attached to them",
+        "Other resources too, such as Azure Kubernetes Service and Virtual Machine Scale Sets",
+        "Only networking resources, such as load balancers and network security groups",
+        "Azure Storage accounts and Azure SQL databases, which are then placed inside the virtual network"
       ],
-      "correct_index": 0,
-      "explanation_es": "Azure Container Instances (ACI) permite ejecutar contenedores de forma rápida y sin tener que aprovisionar ni administrar máquinas virtuales, ideal para cargas de trabajo aisladas y efímeras. La opción 'solo VMs en general' es incorrecta porque ACI existe precisamente para evitar la gestión de VMs.",
-      "explanation_en": "Azure Container Instances (ACI) runs containers quickly without provisioning or managing virtual machines, which suits isolated, short-lived workloads. 'Just VMs in general' is wrong because ACI exists precisely to avoid VM management.",
-      "source": "Microsoft Learn: https://learn.microsoft.com/en-us/training/paths/azure-fundamentals/"
+      "correct_index": 1,
+      "explanation_es": "Azure permite desplegar en una red virtual las máquinas virtuales y también otros tipos de recursos; la documentación de Microsoft cita como ejemplos App Service Environments, Azure Kubernetes Service y Virtual Machine Scale Sets. Por eso la red no se limita a máquinas virtuales y sus discos, ni a recursos de red como equilibradores o grupos de seguridad. Las cuentas de Azure Storage y Azure SQL Database no se despliegan dentro de la red: se accede a ellas desde la red mediante puntos de conexión de servicio.",
+      "explanation_en": "Azure lets you deploy virtual machines and other types of resources in a virtual network; Microsoft documentation gives App Service Environments, Azure Kubernetes Service and Virtual Machine Scale Sets as examples. So the network is not limited to virtual machines and their disks, nor to networking resources such as load balancers or security groups. Azure Storage accounts and Azure SQL Database are not deployed inside the network: they are reached from it through service endpoints.",
+      "source": "Microsoft Learn — What is Azure Virtual Network? (https://learn.microsoft.com/en-us/azure/virtual-network/virtual-networks-overview#communicate-between-azure-resources)"
     },
     {
       "id": "q4401031",
       "skill_id": "sk440201",
       "type": "multiple_choice",
-      "question_es": "¿Propósito de AKS?",
-      "question_en": "Purpose of AKS?",
+      "question_es": "Azure Advisor revisa las máquinas virtuales de una empresa para reducir costes. ¿Cuál de estas es una recomendación que puede ofrecer?",
+      "question_en": "Azure Advisor reviews a company's virtual machines to cut costs. Which of these is a recommendation it can offer?",
       "options_es": [
-        "BD según la especificación",
-        "Orquestar contenedores",
-        "Monitoreo",
-        "Crear VMs"
+        "Comprar instancias reservadas de máquinas virtuales para ahorrar frente al pago por uso",
+        "Aumentar el tamaño de las máquinas virtuales infrautilizadas para reducir el gasto mensual total",
+        "Dejar las máquinas virtuales en estado Detenido en lugar de desasignarlas",
+        "Evitar las máquinas Spot en cargas por lotes que toleran interrupciones"
       ],
       "options_en": [
-        "BD according to the specification",
-        "Orquestar contenedores",
-        "Monitoreo",
-        "Crear VMs"
+        "Buy reserved virtual machine instances to save money over pay-as-you-go",
+        "Increase the size of underutilized virtual machines to lower overall spending",
+        "Leave virtual machines in the Stopped state instead of deallocating them",
+        "Avoid Spot virtual machines for batch jobs that tolerate interruptions"
       ],
-      "correct_index": 1,
-      "explanation_es": "Azure Kubernetes Service (AKS) orquesta contenedores: automatiza su despliegue, escalado y administración a través de Kubernetes gestionado. No es una base de datos ni un servicio de monitoreo, y tampoco sirve para crear VMs directamente, aunque internamente use nodos que son VMs.",
-      "explanation_en": "Azure Kubernetes Service (AKS) orchestrates containers: it automates their deployment, scaling and management via managed Kubernetes. It is not a database or a monitoring service, and it is not for creating VMs directly, even though its nodes are VMs under the hood.",
-      "source": "Microsoft Learn: https://learn.microsoft.com/en-us/training/paths/azure-fundamentals/"
+      "correct_index": 0,
+      "explanation_es": "Entre las recomendaciones de Advisor para proceso está comprar instancias reservadas de máquinas virtuales, que cuestan menos que el pago por uso. Aumentar el tamaño de las máquinas infrautilizadas no ahorra: Advisor propone redimensionarlas a menos o apagarlas. Dejar una máquina en estado Detenido sigue facturándose porque el hardware continúa asignado; solo desasignarla libera el host. Y las máquinas Spot se aconsejan justo para cargas que toleran interrupciones, como el procesamiento por lotes, no se evitan en ellas.",
+      "explanation_en": "Among Advisor's compute recommendations is buying reserved virtual machine instances, which cost less than pay-as-you-go. Increasing the size of underutilized machines does not save money: Advisor suggests resizing them down or shutting them down. A machine left in the Stopped state is still billed because the hardware remains allocated; only deallocating it releases the host. And Spot machines are recommended precisely for workloads that tolerate interruptions, such as batch processing, so they are not to be avoided there.",
+      "source": "Microsoft Learn — Cost Optimization workbook (https://learn.microsoft.com/en-us/azure/advisor/advisor-workbook-cost-optimization#compute)"
     },
     {
       "id": "q4401032",
@@ -188,70 +188,70 @@
       "id": "q4401033",
       "skill_id": "sk440203",
       "type": "multiple_choice",
-      "question_es": "¿SQL Database vs SQL en VM?",
-      "question_en": "SQL Database vs Server on VM?",
+      "question_es": "Una empresa ejecuta una aplicación crítica y quiere la máxima disponibilidad y durabilidad para su cuenta de almacenamiento, incluida la lectura de datos si falla la región primaria. ¿Qué opción de redundancia recomienda Microsoft?",
+      "question_en": "A company runs a business-critical application and wants the maximum availability and durability for its storage account, including reading data if the primary region fails. Which redundancy option does Microsoft recommend?",
       "options_es": [
-        "Database administrado",
-        "Database caro según la especificación",
-        "VM fácil",
-        "Sin diferencia"
+        "Almacenamiento con redundancia local (LRS), con todas las copias en un único centro de datos",
+        "Almacenamiento con redundancia de zona (ZRS), con copias en zonas de una sola región",
+        "Redundancia geográfica de zona con acceso de lectura (RA-GZRS), con zonas y secundaria legible",
+        "Almacenamiento con redundancia geográfica (GRS), con LRS en la primaria y sin lectura en la secundaria"
       ],
       "options_en": [
-        "Managed database",
-        "Expensive database",
-        "Easy VM",
-        "No difference"
+        "Locally redundant storage (LRS), with all copies kept in a single datacenter",
+        "Zone-redundant storage (ZRS), with copies across zones of one region only",
+        "Read-access geo-zone-redundant storage (RA-GZRS), with zones in the primary and a readable secondary",
+        "Geo-redundant storage (GRS), which keeps LRS in the primary region and has no read access to the secondary"
       ],
-      "correct_index": 0,
-      "explanation_es": "Frente a SQL Server en una VM, Azure SQL Database es la opción administrada: Microsoft aplica parches, backups y alta disponibilidad automáticamente, mientras que en la VM el cliente administra el sistema operativo y el motor de base de datos. Decir que 'no hay diferencia' ignora esa diferencia central de responsabilidad operativa.",
-      "explanation_en": "Compared to SQL Server on a VM, Azure SQL Database is the managed option: Microsoft handles patching, backups and high availability automatically, while on the VM the customer manages the OS and database engine. Claiming 'no difference' ignores that core difference in operational responsibility.",
-      "source": "Microsoft Learn: https://learn.microsoft.com/en-us/training/paths/azure-fundamentals/"
+      "correct_index": 2,
+      "explanation_es": "Microsoft recomienda RA-GZRS para la máxima disponibilidad y durabilidad: la región primaria es redundante entre zonas, los datos se copian a una región secundaria y esta se puede leer si la primaria sufre una interrupción. LRS guarda todas las copias en un solo centro de datos y ZRS no sale de una región, así que ninguno protege ante una caída regional. GRS replica a otra región, pero usa LRS en la primaria y no ofrece lectura en la secundaria.",
+      "explanation_en": "Microsoft recommends RA-GZRS for maximum availability and durability: the primary region is zone-redundant, data is copied to a secondary region, and that secondary can be read if the primary has an outage. LRS keeps every copy in one datacenter and ZRS stays within one region, so neither protects against a regional outage. GRS replicates to another region but uses LRS in the primary and offers no read access to the secondary.",
+      "source": "Microsoft Learn — Azure storage disaster recovery planning and failover (https://learn.microsoft.com/en-us/azure/storage/common/storage-disaster-recovery-guidance#geo-redundant-storage-and-failover)"
     },
     {
       "id": "q4401034",
       "skill_id": "sk440203",
       "type": "multiple_choice",
-      "question_es": "¿Qué es Azure Cosmos DB?",
-      "question_en": "What is Cosmos DB?",
+      "question_es": "Una empresa va a crear recursos compartidos de archivos SSD en Azure Files y debe elegir la redundancia de su cuenta de almacenamiento. ¿Qué opciones de redundancia admiten esos recursos compartidos?",
+      "question_en": "A company is going to create SSD file shares in Azure Files and must choose the redundancy of its storage account. Which redundancy options do those file shares support?",
       "options_es": [
-        "BD relacional",
-        "Red",
-        "BD NoSQL distribuida",
-        "Almacenamiento en bloque"
+        "Solo GRS y GZRS, con una copia en otra región",
+        "Las cuatro: LRS, ZRS, GRS y GZRS",
+        "Solo LRS o ZRS, sin copia en una región secundaria",
+        "Solo GZRS, porque los recursos SSD exigen zonas de disponibilidad"
       ],
       "options_en": [
-        "BD relacional",
-        "Red",
-        "BD NoSQL distribuida",
-        "Almacenamiento en bloque"
+        "Only GRS and GZRS, with a copy in another region",
+        "All four: LRS, ZRS, GRS, and GZRS",
+        "Only LRS or ZRS, with no copy in a secondary region",
+        "Only GZRS, because SSD shares require availability zones"
       ],
       "correct_index": 2,
-      "explanation_es": "Azure Cosmos DB es una base de datos NoSQL distribuida globalmente, con baja latencia y varios modelos de consistencia y de datos (documentos, clave-valor, grafos). No es relacional ni un servicio de red, y tampoco es almacenamiento en bloque, que corresponde a los discos administrados.",
-      "explanation_en": "Azure Cosmos DB is a globally distributed NoSQL database offering low latency and multiple consistency and data models (document, key-value, graph). It is not relational and not a networking service, nor is it block storage, which corresponds to managed disks.",
-      "source": "Microsoft Learn: https://learn.microsoft.com/en-us/training/paths/azure-fundamentals/"
+      "explanation_es": "Azure Files solo admite redundancia geográfica (GRS o GZRS) en los recursos compartidos HDD, de modo que los recursos compartidos SSD deben usar LRS o ZRS y no se copian a una región secundaria. Por eso no sirve elegir solo GRS y GZRS, ni tampoco las cuatro opciones, pues dos de ellas implican replicación geográfica. Tampoco existe un requisito de usar solo GZRS: esa opción también es geográfica y los recursos SSD no la admiten.",
+      "explanation_en": "Azure Files only supports geo-redundancy (GRS or GZRS) for HDD file shares, so SSD file shares must use LRS or ZRS and are not copied to a secondary region. That rules out choosing only GRS and GZRS, and also all four options, because two of them involve geo-replication. There is no requirement to use only GZRS either: that option is also geo-redundant, and SSD shares do not support it.",
+      "source": "Microsoft Learn — Azure Files data redundancy (https://learn.microsoft.com/en-us/azure/storage/files/files-redundancy#redundancy-in-a-secondary-region)"
     },
     {
       "id": "q4401035",
       "skill_id": "sk440203",
       "type": "multiple_choice",
-      "question_es": "¿Qué es Azure Blob Storage?",
-      "question_en": "What is Blob Storage?",
+      "question_es": "Un equipo quiere trasladar los datos de su cuenta de almacenamiento GRS a otra región de Azure y planea hacerlo iniciando una conmutación por error administrada por el cliente. ¿Qué indica Microsoft sobre este plan?",
+      "question_en": "A team wants to move the data of its GRS storage account to another Azure region and plans to do it by initiating a customer-managed failover. What does Microsoft say about this plan?",
       "options_es": [
-        "BD relacional según la especificación",
-        "VMs",
-        "Almacenamiento masivo",
-        "Contenedores"
+        "Sí, es el método recomendado, porque la región secundaria pasa a ser la nueva principal",
+        "No, la conmutación es una solución temporal ante una caída, no una estrategia de migración",
+        "Sí, pero solo en cuentas GZRS, porque las cuentas GRS no se pueden migrar de esa forma",
+        "Sí, siempre que la copia de la región principal original se conserve como respaldo tras la conmutación"
       ],
       "options_en": [
-        "BD relacional according to the specification",
-        "VMs",
-        "Almacenamiento masivo",
-        "Contenedores"
+        "Yes, it is the recommended method, since the secondary region becomes the new primary",
+        "No, failover is a temporary fix for a service outage, not a data migration strategy",
+        "Yes, but only for GZRS accounts, since GRS accounts cannot be migrated that way",
+        "Yes, as long as the copy in the original primary region is kept as a backup afterwards"
       ],
-      "correct_index": 2,
-      "explanation_es": "Azure Blob Storage está diseñado para almacenamiento masivo de datos no estructurados, como imágenes, vídeos o copias de seguridad, accesible vía HTTP/HTTPS. No es una base de datos relacional ni un servicio de contenedores; esas funciones las cubren Azure SQL Database y ACI/AKS.",
-      "explanation_en": "Azure Blob Storage is designed for massive-scale storage of unstructured data such as images, video or backups, accessible over HTTP/HTTPS. It is not a relational database or a container service; those roles belong to Azure SQL Database and ACI/AKS.",
-      "source": "Microsoft Learn: https://learn.microsoft.com/en-us/training/paths/azure-fundamentals/"
+      "correct_index": 1,
+      "explanation_es": "La documentación de Microsoft señala que la conmutación de la cuenta de almacenamiento es una solución temporal ante una interrupción del servicio y no debe usarse como parte de la estrategia de migración de datos; para migrar existe una guía de migración específica. No es el método recomendado: que la secundaria pase a ser la principal es solo el efecto de la conmutación, no su finalidad. Tampoco depende de GZRS: la advertencia vale para cualquier cuenta con redundancia geográfica. Y la copia de la región principal original no se conserva como respaldo: tras la conmutación se elimina y la cuenta queda como LRS en la nueva región principal.",
+      "explanation_en": "Microsoft's documentation says that storage account failover is a temporary solution to a service outage and should not be used as part of a data migration strategy; a dedicated migration guide exists for moving accounts. It is not the recommended method: the secondary becoming the primary is only a side effect of failover, not its purpose. Nor does it depend on GZRS: the warning applies to any geo-redundant account. And the copy in the original primary region is not kept as a backup: after failover it is deleted and the account becomes LRS in the new primary region.",
+      "source": "Microsoft Learn — Initiate a storage account failover (https://learn.microsoft.com/en-us/azure/storage/common/storage-initiate-account-failover#important-implications-of-unplanned-failover)"
     },
     {
       "id": "q4401036",
@@ -280,24 +280,24 @@
       "id": "q4401037",
       "skill_id": "sk440203",
       "type": "multiple_choice",
-      "question_es": "¿Qué es Azure File Shares?",
-      "question_en": "What is File Shares?",
+      "question_es": "Una empresa está creando su primera cuenta de almacenamiento en Azure Portal. Guardará blobs, recursos compartidos de archivos, colas y tablas juntos en una sola cuenta y quiere el tipo de cuenta que recomienda Microsoft. ¿Qué tipo debería elegir?",
+      "question_en": "A company is creating its first storage account in the Azure portal. It will keep blobs, file shares, queues, and tables together in a single account, and it wants the account kind that Microsoft recommends. Which kind should it choose?",
       "options_es": [
-        "Solo lectura de forma predeterminada",
-        "Almacenamiento compartido",
-        "VMs",
-        "BD"
+        "Una cuenta premium de blobs en bloques, especializada en datos de blobs en bloques sobre SSD",
+        "Una cuenta premium de recursos compartidos de archivos, especializada en esos recursos sobre SSD",
+        "Una cuenta de uso general v2, que Microsoft recomienda y admite blobs, archivos, colas y tablas",
+        "Una cuenta BlobStorage heredada, un tipo antiguo que solo guarda blobs en bloques y de anexión"
       ],
       "options_en": [
-        "Read-only",
-        "Shared storage",
-        "VMs",
-        "Database"
+        "A premium block blobs account, specialized in block blob data stored on SSDs",
+        "A premium file shares account, specialized in file shares stored on SSDs",
+        "A general-purpose v2 account, recommended for blobs, files, queues, and tables",
+        "A legacy BlobStorage account, an older kind that holds only block blobs and append blobs"
       ],
-      "correct_index": 1,
-      "explanation_es": "Azure File Shares ofrece almacenamiento de archivos compartido y accesible mediante los protocolos estándar SMB y NFS, tanto desde la nube como on-premises. No son VMs ni una base de datos, y tampoco están limitados a solo lectura por defecto, ya que admiten lectura y escritura normales.",
-      "explanation_en": "Azure File Shares provides shared file storage accessible over the standard SMB and NFS protocols, from both the cloud and on-premises. It is not VMs or a database, and it is not read-only by default, since normal read and write access is supported.",
-      "source": "Microsoft Learn: https://learn.microsoft.com/en-us/training/paths/azure-fundamentals/"
+      "correct_index": 2,
+      "explanation_es": "Microsoft recomienda una cuenta de almacenamiento de uso general v2 (StorageV2), que es el tipo con el que se guardan blobs, archivos, colas y tablas en una misma cuenta. Las cuentas premium de blobs en bloques y de recursos compartidos de archivos están especializadas en un único tipo de datos sobre SSD, así que no sirven para combinar los cuatro servicios. Una cuenta BlobStorage heredada solo guarda blobs en bloques y de anexión, por lo que no puede contener recursos compartidos de archivos, colas ni tablas, y tampoco es el tipo que Microsoft recomienda para cuentas nuevas.",
+      "explanation_en": "Microsoft recommends a general-purpose v2 (StorageV2) storage account, which is the kind used to hold blobs, files, queues, and tables in one account. The premium block blobs and premium file shares kinds are specialized accounts for a single type of data on SSDs, so they do not suit a mix of all four services. A legacy BlobStorage account only stores block blobs and append blobs, so it cannot hold file shares, queues, or tables, and it is not the kind Microsoft recommends for new accounts.",
+      "source": "Microsoft Learn — Tutorial: Build a highly available application with Blob storage (https://learn.microsoft.com/en-us/azure/storage/blobs/storage-create-geo-redundant-storage#create-a-storage-account)"
     },
     {
       "id": "q4401038",
@@ -326,47 +326,47 @@
       "id": "q4401039",
       "skill_id": "sk440202",
       "type": "multiple_choice",
-      "question_es": "¿Qué es Azure Virtual Network?",
-      "question_en": "What is Virtual Network?",
+      "question_es": "Una empresa tiene dos redes virtuales de Azure y una red local, y planea conectarlas entre sí. ¿Qué debe cumplirse respecto al espacio de direcciones de cada red que se conecta?",
+      "question_en": "A company has two Azure virtual networks and an on-premises network, and it plans to connect them to one another. What must be true of the address space of each network that is connected?",
       "options_es": [
-        "Red física de forma predeterminada",
-        "Aislamiento lógico",
-        "Base de datos",
-        "Internet pública"
+        "Todas las redes deben usar el mismo intervalo de direcciones, para que el tráfico se enrute igual",
+        "Cada red debe usar un intervalo de direcciones públicas registrado en Microsoft",
+        "Solo la red local necesita un intervalo distinto; las redes virtuales comparten uno",
+        "Cada una debe tener su propio espacio de direcciones único, sin solapamiento entre ellas"
       ],
       "options_en": [
-        "Physical network",
-        "Logical isolation",
-        "Database",
-        "Public internet"
+        "Every network must use the same address range, so that traffic is routed identically",
+        "Each network must use a public address range registered with Microsoft",
+        "Only the on-premises network needs a distinct range; the virtual networks share one",
+        "Each one must have its own unique address space, with no overlap between them"
       ],
-      "correct_index": 1,
-      "explanation_es": "Una Azure Virtual Network (VNet) proporciona aislamiento lógico dentro de la nube de Azure, permitiendo definir un espacio de direcciones privado y controlar la comunicación entre recursos. No es una red física ni una base de datos, y tampoco es simplemente Internet pública, ya que su propósito es precisamente aislar los recursos de ella.",
-      "explanation_en": "An Azure Virtual Network (VNet) provides logical isolation within Azure, letting you define a private address space and control communication between resources. It is not a physical network or a database, nor is it simply the public internet, since its whole purpose is to isolate resources from it.",
-      "source": "Microsoft Learn: https://learn.microsoft.com/en-us/training/paths/azure-fundamentals/"
+      "correct_index": 3,
+      "explanation_es": "La documentación de Microsoft indica que cada red virtual que se conecta a otra red virtual o a una red local debe tener un espacio de direcciones único, de modo que los intervalos no pueden solaparse. Usar el mismo intervalo en todas es falso porque con intervalos idénticos no se podría saber a qué red pertenece una dirección de destino. Exigir un intervalo público registrado en Microsoft es falso porque las redes virtuales suelen usar intervalos privados en formato CIDR, como 10.0.0.0/16. Eximir a las redes virtuales de la unicidad es falso porque el requisito se aplica a todas las redes que se conectan, no solo a la local.",
+      "explanation_en": "Microsoft documents that each virtual network connected to another virtual network or to an on-premises network must have a unique address space, so the ranges cannot overlap. Using the same range everywhere is wrong because identical ranges would make it impossible to tell which network a destination address belongs to. Requiring a public range registered with Microsoft is wrong because virtual networks normally use private ranges in CIDR format, such as 10.0.0.0/16. Exempting the virtual networks from uniqueness is wrong because the requirement applies to every network being connected, not only the on-premises one.",
+      "source": "Microsoft Learn — Plan virtual networks (https://learn.microsoft.com/en-us/azure/virtual-network/virtual-network-vnet-plan-design-arm#virtual-networks)"
     },
     {
       "id": "q4401040",
       "skill_id": "sk440202",
       "type": "multiple_choice",
-      "question_es": "¿Qué es una subred?",
-      "question_en": "What is a subnet?",
+      "question_es": "Un arquitecto de redes evalúa Azure ExpressRoute para conectar el centro de datos de su empresa con Azure. Sabe que ExpressRoute forma parte de la categoría Hybrid Connectivity de Azure y quiere comparar sus características con las de otros servicios de esa misma categoría. ¿Qué dos servicios completan esa categoría?",
+      "question_en": "A network architect is evaluating Azure ExpressRoute to connect the company datacenter with Azure. They know ExpressRoute is part of the Hybrid Connectivity category of Azure services and want to compare it with other services in that same category. Which two services complete that category?",
       "options_es": [
-        "Servicio nube en general",
-        "Red pública",
-        "VM",
-        "División lógica"
+        "Azure VPN Gateway y Azure Virtual WAN",
+        "Azure Firewall y Azure Web Application Firewall",
+        "Azure Load Balancer y Azure Traffic Manager",
+        "Azure DNS y Azure Network Watcher"
       ],
       "options_en": [
-        "Cloud service",
-        "Public network",
-        "VM",
-        "Logical division"
+        "Azure VPN Gateway and Azure Virtual WAN",
+        "Azure Firewall and Azure Web Application Firewall",
+        "Azure Load Balancer and Azure Traffic Manager",
+        "Azure DNS and Azure Network Watcher"
       ],
-      "correct_index": 3,
-      "explanation_es": "Una subred es una división lógica dentro del espacio de direcciones de una VNet, usada para segmentar y organizar los recursos y aplicar políticas de seguridad por grupo. No es un servicio de nube en sí, ni una red pública ni una VM: es una partición interna de la red virtual.",
-      "explanation_en": "A subnet is a logical division within a VNet's address space, used to segment and organize resources and apply security policies per group. It is not a cloud service itself, not a public network, and not a VM: it is an internal partition of the virtual network.",
-      "source": "Microsoft Learn: https://learn.microsoft.com/en-us/training/paths/azure-fundamentals/"
+      "correct_index": 0,
+      "explanation_es": "Correcta: según la documentación de Microsoft, ExpressRoute es uno de los servicios de la categoría Hybrid Connectivity de Azure, y los otros son VPN Gateway y Virtual WAN; cada uno tiene sus propias características y casos de uso. Incorrecta la opción de Azure Firewall y Web Application Firewall: son servicios de seguridad de red, no de conectividad híbrida. Incorrecta la de Load Balancer y Traffic Manager: son servicios de distribución de tráfico. Incorrecta la de Azure DNS y Network Watcher: uno resuelve nombres y el otro supervisa y diagnostica la red, y ninguno conecta redes locales con Azure.",
+      "explanation_en": "Correct: Microsoft's documentation lists ExpressRoute as one of the services that make up the Hybrid Connectivity category in Azure, and the others are VPN Gateway and Virtual WAN; each has its own features and use cases. The Azure Firewall and Web Application Firewall option is wrong: those are network security services, not hybrid connectivity. The Load Balancer and Traffic Manager option is wrong: those distribute traffic. The Azure DNS and Network Watcher option is wrong: one resolves names and the other monitors and diagnoses the network, and neither connects on-premises networks to Azure.",
+      "source": "Microsoft Learn — What is Azure ExpressRoute? (https://learn.microsoft.com/en-us/azure/expressroute/expressroute-introduction)"
     },
     {
       "id": "q4401041",
@@ -395,24 +395,24 @@
       "id": "q4401042",
       "skill_id": "sk440202",
       "type": "multiple_choice",
-      "question_es": "¿Qué es Azure Load Balancer?",
-      "question_en": "What is Load Balancer?",
+      "question_es": "Una empresa quiere extender su red local hacia la nube de Microsoft mediante una conexión privada, que no pase por la red pública de Internet, y que llegue tanto a Microsoft Azure como a Microsoft 365. ¿Qué servicio encaja?",
+      "question_en": "A company wants to extend its on-premises network into the Microsoft cloud over a private connection that does not go over the public internet, and that reaches both Microsoft Azure and Microsoft 365. Which service fits?",
       "options_es": [
-        "BD",
-        "Almacenamiento caché",
-        "Distribuir tráfico",
-        "Contenedores"
+        "Azure VPN Gateway, que cifra el tráfico a través de Internet",
+        "Azure ExpressRoute, que conecta la red con Microsoft Azure y con Microsoft 365",
+        "Emparejamiento de redes virtuales, que une dos redes virtuales de Azure entre sí",
+        "Azure Traffic Manager, que enruta solicitudes DNS entre puntos de conexión de varias regiones"
       ],
       "options_en": [
-        "Database",
-        "Cache storage",
-        "Distribute traffic",
-        "Containers"
+        "Azure VPN Gateway, which tunnels encrypted traffic over the public internet",
+        "Azure ExpressRoute, which connects the network to Microsoft Azure and Microsoft 365",
+        "Virtual network peering, which links two Azure virtual networks to each other",
+        "Azure Traffic Manager, which routes DNS requests among endpoints in different regions"
       ],
-      "correct_index": 2,
-      "explanation_es": "Azure Load Balancer distribuye el tráfico de red entrante entre varias instancias de un backend para mejorar disponibilidad y rendimiento. No es una base de datos ni un servicio de contenedores, y tampoco es 'almacenamiento caché', que es una función distinta cubierta por servicios como Azure Cache for Redis.",
-      "explanation_en": "Azure Load Balancer distributes incoming network traffic across multiple backend instances to improve availability and performance. It is not a database or a container service, and it is not 'cache storage', a distinct function covered by services like Azure Cache for Redis.",
-      "source": "Microsoft Learn: https://learn.microsoft.com/en-us/training/paths/azure-fundamentals/"
+      "correct_index": 1,
+      "explanation_es": "Azure ExpressRoute extiende las redes locales hacia la nube de Microsoft mediante una conexión privada con ayuda de un proveedor de conectividad, y permite establecer conexiones con servicios en la nube de Microsoft como Azure y Microsoft 365. VPN Gateway envía el tráfico cifrado a través de la red pública de Internet, así que no cumple el requisito de una conexión privada. El emparejamiento de redes virtuales solo conecta redes virtuales de Azure entre sí y no enlaza una red local con Microsoft 365. Traffic Manager es un equilibrador de carga basado en DNS y no ofrece conectividad de red.",
+      "explanation_en": "Azure ExpressRoute extends on-premises networks into the Microsoft cloud over a private connection with the help of a connectivity provider, and it lets you establish connections to Microsoft cloud services such as Azure and Microsoft 365. VPN Gateway sends encrypted traffic over the public internet, so it does not meet the requirement of a private connection. Virtual network peering only connects Azure virtual networks to each other and does not link an on-premises network to Microsoft 365. Traffic Manager is a DNS-based traffic load balancer and does not provide network connectivity.",
+      "source": "Microsoft Learn — What is Azure ExpressRoute? (https://learn.microsoft.com/en-us/azure/expressroute/expressroute-introduction)"
     },
     {
       "id": "q4401066",
@@ -441,185 +441,185 @@
       "id": "q4401043",
       "skill_id": "sk440205",
       "type": "multiple_choice",
-      "question_es": "¿Qué es Azure CDN?",
-      "question_en": "What is Azure CDN?",
+      "question_es": "Una empresa ejecuta clústeres de Azure Kubernetes Service e instancias de Azure Firewall en una región con zonas de disponibilidad. Quiere un servicio de Azure que analice sus despliegues existentes y le dé orientación personalizada para repartirlos entre zonas y lograr mayor tolerancia a errores. ¿Qué servicio encaja?",
+      "question_en": "A company runs Azure Kubernetes Service clusters and Azure Firewall instances in a region that has availability zones. It wants an Azure service that analyzes its existing deployments and gives personalized guidance on spreading them across zones for better fault tolerance. Which service fits?",
       "options_es": [
-        "Almacenamiento en general",
-        "Base de datos",
-        "VMs",
-        "Red de distribución"
+        "Azure Service Health, que le avisa de incidentes de Azure que afectan a sus recursos",
+        "Azure Cost Management, que analiza el gasto y sugiere presupuestos para controlarlo",
+        "Azure Advisor, que recomienda repartir los despliegues por zonas de disponibilidad",
+        "Microsoft Defender for Cloud, que puntúa la postura de seguridad de sus recursos"
       ],
       "options_en": [
-        "Storage",
-        "Database",
-        "VMs",
-        "Distribution network"
+        "Azure Service Health, which alerts it to Azure incidents that affect its resources",
+        "Azure Cost Management, which analyzes spending and suggests budgets to control it",
+        "Azure Advisor, which recommends configuring deployments to use availability zones",
+        "Microsoft Defender for Cloud, which scores the security posture of its resources"
       ],
-      "correct_index": 3,
-      "explanation_es": "Azure CDN es una red de distribución de contenido: cachea contenido estático en puntos de presencia distribuidos geográficamente para reducir la latencia de entrega a los usuarios finales. No es almacenamiento, ni base de datos, ni un servicio de VMs; su rol específico es la entrega de contenido cerca del usuario.",
-      "explanation_en": "Azure CDN is a content delivery network: it caches static content at geographically distributed points of presence to reduce latency when serving end users. It is not storage, not a database, and not a VM service; its specific role is delivering content close to the user.",
-      "source": "Microsoft Learn: https://learn.microsoft.com/en-us/training/paths/azure-fundamentals/"
+      "correct_index": 2,
+      "explanation_es": "Azure Advisor incluye recomendaciones que guían la configuración de los despliegues, como clústeres de AKS, puertas de enlace VPN y Azure Firewall, para usar zonas de disponibilidad y mejorar la tolerancia a errores y la disponibilidad. Azure Service Health informa de incidentes y mantenimientos de los servicios de Azure que afectan a sus recursos, pero no aconseja cómo diseñar los despliegues. Azure Cost Management se centra en analizar y controlar el gasto, no en la resiliencia. Microsoft Defender for Cloud evalúa la postura de seguridad de los recursos, no su configuración de zonas.",
+      "explanation_en": "Azure Advisor includes recommendations that guide you in configuring deployments, such as AKS clusters, VPN gateways, and Azure Firewall, to use availability zones for improved fault tolerance and availability. Azure Service Health informs about Azure service incidents and planned maintenance that affect your resources, but it does not advise on how to architect your deployments. Azure Cost Management focuses on analyzing and controlling spending, not on resiliency. Microsoft Defender for Cloud evaluates the security posture of resources, not their zone configuration.",
+      "source": "Microsoft Learn — New in Azure Advisor (https://learn.microsoft.com/en-us/azure/advisor/advisor-release-notes#new-recommendations-for-zone-resiliency)"
     },
     {
       "id": "q4401044",
       "skill_id": "sk440205",
       "type": "multiple_choice",
-      "question_es": "¿Beneficio de Front Door?",
-      "question_en": "Benefit of Front Door?",
+      "question_es": "Un compañero nuevo en Azure oye que la empresa desplegará su carga de trabajo en la región West Europe. Pregunta en qué consiste físicamente una región de Azure. ¿Qué descripción es correcta?",
+      "question_en": "A colleague who is new to Azure hears that the company will deploy its workload to the West Europe region. The colleague asks what an Azure region physically consists of. Which description is correct?",
       "options_es": [
-        "VMs en la mayoría de los casos",
-        "Enrutamiento global",
-        "Código",
-        "Almacenamiento"
+        "Un único edificio de datacenter que aloja todos los servicios de Azure de un país",
+        "Un límite de facturación que agrupa todas las suscripciones de una empresa",
+        "Un conjunto de datacenters repartidos entre continentes y unidos solo por internet público",
+        "Un conjunto de datacenters desplegados dentro de un perímetro definido por la latencia"
       ],
       "options_en": [
-        "VMs",
-        "Global routing",
-        "Code",
-        "Storage"
+        "A single datacenter building that hosts every Azure service in one country",
+        "A billing boundary that groups the subscriptions of a company",
+        "A set of datacenters spread across continents and linked only over the public internet",
+        "A set of datacenters deployed within a latency-defined perimeter"
       ],
-      "correct_index": 1,
-      "explanation_es": "El beneficio principal de Azure Front Door es el enrutamiento global de tráfico HTTP/HTTPS, dirigiendo a los usuarios al backend más cercano y saludable disponible. No es un servicio de VMs ni de almacenamiento, ni un lenguaje o herramienta de código; opera en la capa de aplicación como balanceador global.",
-      "explanation_en": "The main benefit of Azure Front Door is global HTTP/HTTPS traffic routing, directing users to the nearest healthy available backend. It is not a VM or storage service, nor code/tooling of any kind; it operates at the application layer as a global load balancer.",
-      "source": "Microsoft Learn: https://learn.microsoft.com/en-us/training/paths/azure-fundamentals/"
+      "correct_index": 3,
+      "explanation_es": "Una región de Azure es un conjunto de datacenters desplegados dentro de un perímetro definido por la latencia, por eso los recursos de una región se comunican con baja latencia. No es un único edificio: una región agrupa varios datacenters y Azure tiene muchas regiones en todo el mundo, no una por país. No es un límite de facturación: ese papel corresponde a las suscripciones y las cuentas de facturación, que no están ligadas a una región. No es un conjunto de datacenters dispersos entre continentes: los datacenters de una región están próximos dentro de un mismo perímetro, y las regiones se interconectan mediante una red dedicada de baja latencia, no solo por internet público.",
+      "explanation_en": "An Azure region is a set of datacenters deployed within a latency-defined perimeter, which is why resources in a region can communicate with low latency. It is not a single building: a region groups several datacenters, and Azure has many regions around the world rather than one per country. It is not a billing boundary: that role belongs to subscriptions and billing accounts, which are not tied to a region. It is not a set of datacenters scattered across continents: the datacenters of a region sit close together inside one perimeter, and the regions are interconnected through a dedicated low-latency network, not only over the public internet.",
+      "source": "Microsoft Learn — Business continuity and disaster recovery for Azure Data Factory and Azure Synapse Analytics pipelines (https://learn.microsoft.com/en-us/azure/data-factory/pipelines-disaster-recovery#workflow)"
     },
     {
       "id": "q440201_007",
       "skill_id": "sk440201",
       "type": "multiple_choice",
-      "question_es": "Un equipo necesita implementar Servicios de cómputo de Azure. ¿Cuál es la ventaja principal de este enfoque?",
-      "question_en": "A team needs to implement Azure Compute Services. What is the main advantage of this approach?",
+      "question_es": "Una empresa necesita mover una máquina virtual de Azure existente a otra red virtual. ¿Qué debe hacer con la máquina virtual?",
+      "question_en": "A company needs to move an existing Azure virtual machine to a different virtual network. What must it do with the virtual machine?",
       "options_es": [
-        "Reduce la complejidad operativa y mejora la eficiencia del proceso",
-        "Aumenta significativamente los costos de infraestructura sin beneficios claros",
-        "Solo es compatible con un único proveedor de servicios en la nube",
-        "Requiere migración completa de todos los sistemas existentes antes de iniciar"
+        "Eliminarla y recrearla en la red nueva, conservando sus discos",
+        "Cambiar la red en su configuración, sin necesidad de redesplegarla",
+        "Cambiar su tamaño a uno que admita la red virtual de destino",
+        "Crear un emparejamiento entre ambas redes, que la mueve sola"
       ],
       "options_en": [
-        "Reduces operational complexity and improves process efficiency",
-        "Significantly increases infrastructure costs without clear benefits",
-        "Is only compatible with a single cloud service provider",
-        "Requires complete migration of all existing systems before starting"
+        "Delete it and recreate it in the new network, keeping its disks",
+        "Switch the network in its settings, with no need to redeploy it",
+        "Resize it to a size that the target virtual network supports",
+        "Create a peering between both networks, which moves it by itself"
       ],
       "correct_index": 0,
-      "explanation_es": "Los servicios de cómputo de Azure (VMs, App Service, Functions, contenedores) reducen la complejidad operativa al delegar en Azure tareas como el aprovisionamiento, el parcheo o el escalado, mejorando la eficiencia del proceso. No aumentan costos sin beneficio ni obligan a migrar todo de golpe, y no están atados a un único proveedor, ya que interoperan con estándares abiertos.",
-      "explanation_en": "Azure Compute Services (VMs, App Service, Functions, containers) reduce operational complexity by offloading tasks like provisioning, patching or scaling to Azure, improving process efficiency. They do not raise costs without benefit or force migrating everything at once, and they are not tied to a single provider since they interoperate with open standards.",
-      "source": "Microsoft Learn (https://learn.microsoft.com)"
+      "explanation_es": "Azure no permite mover una máquina virtual entre redes virtuales con un simple cambio de configuración: hay que eliminarla y recrearla en la nueva red virtual, y sus discos se pueden conservar para la nueva máquina. Cambiar la red en su configuración sin redesplegar es incorrecto porque el traslado no es un cambio simple de configuración. Cambiar el tamaño no la reubica en otra red. El emparejamiento solo conecta dos redes para que sus recursos se comuniquen; nunca traslada una máquina de una a otra.",
+      "explanation_en": "Azure does not let you move a virtual machine between virtual networks as a simple setting change: you must delete it and recreate it in the new virtual network, and its disks can be retained for the new machine. Changing the network in its settings without redeploying is wrong because the move is not a simple configuration change. Resizing the machine does not relocate it to another network. Peering only connects two networks so their resources can communicate; it never moves a machine from one to the other.",
+      "source": "Microsoft Learn — What is Azure Virtual Network? (https://learn.microsoft.com/en-us/azure/virtual-network/virtual-networks-overview#communicate-between-azure-resources)"
     },
     {
       "id": "q440202_008",
       "skill_id": "sk440202",
       "type": "multiple_choice",
-      "question_es": "En el contexto de Servicios de red de Azure, ¿cuál de las siguientes afirmaciones es correcta?",
-      "question_en": "In the context of Azure Networking Services, which of the following statements is correct?",
+      "question_es": "La red virtual A tiene peering con la red virtual B, y la B tiene peering con la C. ¿Qué hace falta para que los recursos de A lleguen a los de C a través de B?",
+      "question_en": "Virtual network A is peered with virtual network B, and B is peered with virtual network C. What is needed for resources in A to reach resources in C through B?",
       "options_es": [
-        "Esta tecnología ha sido descontinuada y reemplazada por soluciones de código abierto",
-        "Servicios de red de Azure permite optimizar recursos y mejorar la eficiencia mediante la automatización",
-        "Su uso está limitado a organizaciones con menos de 50 empleados",
-        "No ofrece integración con otros servicios ni APIs externas"
+        "Nada más, porque el peering es transitivo por diseño entre todas las redes virtuales enlazadas",
+        "Rutas definidas por el usuario y una aplicación virtual de red en B que reenvíe el tráfico",
+        "Un grupo de seguridad de red en B que permita el tráfico de A hacia C",
+        "Un plan de Azure DDoS Protection compartido por las tres redes virtuales"
       ],
       "options_en": [
-        "This technology has been discontinued and replaced by open-source solutions",
-        "Azure Networking Services allows optimizing resources and improving efficiency through automation",
-        "Its use is limited to organizations with fewer than 50 employees",
-        "It does not offer integration with other services or external APIs"
+        "Nothing more, because peering is transitive by design across all the linked virtual networks",
+        "User-defined routes and a network virtual appliance in B that forwards the traffic",
+        "A network security group on B that allows the traffic from A to C",
+        "An Azure DDoS Protection plan shared by the three virtual networks"
       ],
       "correct_index": 1,
-      "explanation_es": "Los servicios de red de Azure permiten optimizar recursos y mejorar la eficiencia mediante automatización, por ejemplo con reglas de NSG, balanceo de carga o enrutamiento programables. No han sido descontinuados, no están limitados por tamaño de organización y sí ofrecen integración amplia con otros servicios y APIs.",
-      "explanation_en": "Azure Networking Services let you optimize resources and improve efficiency through automation, for example with programmable NSG rules, load balancing or routing. They have not been discontinued, are not limited by organization size, and do offer broad integration with other services and APIs.",
-      "source": "Microsoft Learn (https://learn.microsoft.com)"
+      "explanation_es": "Correcta: el peering de redes virtuales, incluido el global, no es transitivo, así que para convertir B en una red de tránsito se necesitan rutas definidas por el usuario (UDR) y aplicaciones virtuales de red (NVA). Incorrecta (transitivo por diseño): es justo lo contrario de lo que indica la fuente, pues A y C no se alcanzan solo por estar ambas enlazadas con B. Incorrecta (grupo de seguridad de red): un NSG filtra tráfico, pero no crea una ruta de tránsito entre redes con peering. Incorrecta (plan de DDoS Protection): protege recursos con direcciones IP públicas y no influye en el enrutamiento entre redes virtuales.",
+      "explanation_en": "Correct: virtual network peering, global peering included, is not transitive, so turning B into a transit network requires user-defined routes (UDRs) and network virtual appliances (NVAs). Incorrect (transitive by design): this is the opposite of what the source says, since A and C cannot reach each other merely because both are linked to B. Incorrect (network security group): an NSG filters traffic but does not create a transit path between peered networks. Incorrect (DDoS Protection plan): it protects resources that have public IP addresses and has no effect on routing between virtual networks.",
+      "source": "Microsoft Learn — Traditional Azure networking topology (https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/ready/azure-best-practices/traditional-azure-networking-topology#design-considerations)"
     },
     {
       "id": "q440203_009",
       "skill_id": "sk440203",
       "type": "multiple_choice",
-      "question_es": "¿Cómo se integra Servicios de almacenamiento de Azure con otros componentes del ecosistema?",
-      "question_en": "How does Azure Storage Services integrate with other components of the ecosystem?",
+      "question_es": "Una cuenta de almacenamiento configurada con GRS completa una conmutación por error no planeada administrada por el cliente. ¿Qué redundancia tiene la cuenta justo después?",
+      "question_en": "A storage account configured with GRS completes a customer-managed unplanned failover. What redundancy does the account have immediately afterwards?",
       "options_es": [
-        "A través de APIs estándar, conectores nativos y servicios de mensajería administrados",
-        "No se integra con ningún otro servicio y funciona de forma completamente aislada",
-        "Solo mediante transferencia manual de archivos en formato propietario",
-        "Exclusivamente a través de correo electrónico y comunicación verbal entre equipos"
+        "GRS, con la región primaria original como nueva secundaria",
+        "ZRS, con copias repartidas entre zonas de disponibilidad de la nueva región primaria",
+        "LRS, con tres copias guardadas dentro de la nueva región primaria",
+        "RA-GRS, con acceso de lectura a la región primaria original"
       ],
       "options_en": [
-        "Through standard APIs, native connectors, and managed messaging services",
-        "It does not integrate with any other service and operates in complete isolation",
-        "Only through manual file transfer in proprietary format",
-        "Exclusively through email and verbal communication between teams"
+        "GRS, with the original primary region acting as the new secondary",
+        "ZRS, with copies spread across availability zones in the new primary region",
+        "LRS, with three copies kept within the new primary region",
+        "RA-GRS, with read access to the original primary region"
       ],
-      "correct_index": 0,
-      "explanation_es": "Los servicios de almacenamiento de Azure se integran con el resto del ecosistema mediante APIs estándar (REST), conectores nativos de otros servicios de Azure y servicios de mensajería administrados como Event Grid o Service Bus. No funcionan de forma aislada ni dependen de transferencia manual de archivos o comunicación fuera de banda.",
-      "explanation_en": "Azure Storage Services integrate with the rest of the ecosystem through standard (REST) APIs, native connectors from other Azure services, and managed messaging services like Event Grid or Service Bus. They do not operate in isolation and do not depend on manual file transfer or out-of-band communication.",
-      "source": "Microsoft Learn (https://learn.microsoft.com)"
+      "correct_index": 2,
+      "explanation_es": "Tras la conmutación por error, la copia de la cuenta en la región primaria original se elimina y los datos se replican tres veces localmente en la nueva región primaria, así que la cuenta pasa a LRS. No sigue siendo GRS porque la región original ya no conserva una copia que haga de secundaria; para recuperar la geo-redundancia hay que reconfigurar la cuenta como GRS. Tampoco es ZRS, porque la redundancia entre zonas no se crea en la conmutación, y no es RA-GRS, porque no hay región secundaria desde la que leer.",
+      "explanation_en": "After the failover, the copy of the account in the original primary region is deleted and the data is replicated three times locally in the new primary region, so the account becomes LRS. It does not stay GRS because the original region no longer holds a copy to act as the secondary; to regain geo-redundancy the account has to be reconfigured as GRS. It is not ZRS, because zone redundancy is not created by the failover, and it is not RA-GRS, because there is no secondary region to read from.",
+      "source": "Microsoft Learn — How customer-managed unplanned failover works (https://learn.microsoft.com/en-us/azure/storage/common/storage-failover-customer-managed-unplanned#redundancy-management-during-unplanned-failover-and-failback)"
     },
     {
       "id": "q440203_010",
       "skill_id": "sk440203",
       "type": "multiple_choice",
-      "question_es": "¿Cuál es una limitación importante a considerar al utilizar Servicios de almacenamiento de Azure?",
-      "question_en": "What is an important limitation to consider when using Azure Storage Services?",
+      "question_es": "Antes de iniciar una conmutación por error no planificada en una cuenta de almacenamiento con redundancia geográfica, ¿qué propiedad debe consultar el administrador para estimar cuántos datos podrían perderse?",
+      "question_en": "Before initiating an unplanned failover of a geo-redundant storage account, which property should an administrator check to estimate how much data might be lost?",
       "options_es": [
-        "Puede haber costos adicionales según el volumen de uso y la región seleccionada",
-        "Solo funciona con el sistema operativo Windows y no es compatible con Linux",
-        "No tiene ninguna limitación conocida y funciona perfectamente en todos los escenarios",
-        "Requiere una conexión a internet de al menos 10 Gbps para funcionar correctamente"
+        "La propiedad Last Sync Time de la cuenta de almacenamiento",
+        "La región emparejada que muestra el portal de Azure",
+        "El nivel de acceso asignado a los blobs de la cuenta",
+        "El tiempo de vida (TTL) de DNS de los registros del extremo secundario"
       ],
       "options_en": [
-        "There may be additional costs depending on usage volume and selected region",
-        "It only works with the Windows operating system and is not compatible with Linux",
-        "It has no known limitations and works perfectly in all scenarios",
-        "It requires an internet connection of at least 10 Gbps to function properly"
+        "The Last Sync Time property of the storage account",
+        "The paired region shown in the Azure portal",
+        "The access tier assigned to the account's blobs",
+        "The DNS time-to-live of the records for the secondary endpoint"
       ],
       "correct_index": 0,
-      "explanation_es": "Una limitación real de los servicios de almacenamiento de Azure es que el costo varía según el volumen de datos, las operaciones realizadas y la región seleccionada. No es exclusivo de Windows (es multiplataforma), no carece de limitaciones y no exige un ancho de banda mínimo como 10 Gbps para funcionar.",
-      "explanation_en": "A real limitation of Azure Storage Services is that cost varies with data volume, operations performed and the selected region. It is not Windows-only (it is cross-platform), it is not free of limitations, and it does not require a minimum bandwidth like 10 Gbps to function.",
-      "source": "Microsoft Learn (https://learn.microsoft.com)"
+      "explanation_es": "Last Sync Time indica hasta qué momento se replicaron los datos de la región primaria a la secundaria; comparándola con la última escritura se estima la pérdida probable, y la documentación indica consultarla antes de iniciar la conmutación. La región emparejada mostrada en el portal solo dice dónde está la copia secundaria, no hasta qué punto se ha replicado, y además no se puede cambiar. El nivel de acceso de los blobs afecta al coste y la latencia de lectura, no al desfase de replicación. El TTL de DNS no mide cuánto se ha replicado; los registros DNS se actualizan durante la conmutación, pero eso no revela la pérdida de datos.",
+      "explanation_en": "Last Sync Time shows up to which point data was replicated from the primary region to the secondary; comparing it with the last write lets you estimate the likely loss, and the documentation says to check it before initiating the failover. The paired region shown in the portal only tells you where the secondary copy lives, not how far replication has progressed, and it cannot be changed anyway. The blobs' access tier affects cost and read latency, not replication lag. The DNS time-to-live does not measure how much has been replicated; DNS records are updated during the failover, but that reveals nothing about data loss.",
+      "source": "Microsoft Learn — Initiate a storage account failover (https://learn.microsoft.com/en-us/azure/storage/common/storage-initiate-account-failover#important-implications-of-unplanned-failover)"
     },
     {
       "id": "q440204_011",
       "skill_id": "sk440204",
       "type": "multiple_choice",
-      "question_es": "¿Cuál es una limitación importante a considerar al utilizar Azure Active Directory e identidad?",
-      "question_en": "What is an important limitation to consider when using Azure Active Directory and Identity?",
+      "question_es": "Una empresa mantiene aplicaciones locales que controlan el acceso con Kerberos o autenticación basada en encabezados y quiere que sus usuarios entren con Microsoft Entra ID mientras migra. ¿Cómo puede Microsoft Entra ID dar acceso a esas aplicaciones?",
+      "question_en": "A company keeps on-premises apps that control access with Kerberos or header-based authentication, and it wants users to sign in through Microsoft Entra ID while it migrates. How can Microsoft Entra ID provide access to those apps?",
       "options_es": [
-        "Solo funciona con el sistema operativo Windows y no es compatible con Linux",
-        "No tiene ninguna limitación conocida y funciona perfectamente en todos los escenarios",
-        "Requiere una conexión a internet de al menos 10 Gbps para funcionar correctamente",
-        "Puede haber costos adicionales según el volumen de uso y la región seleccionada"
+        "Exigiendo que cada aplicación se reescriba para OAuth2 antes de que ningún usuario inicie sesión",
+        "Mediante agentes de proxy de aplicación de Microsoft Entra que se ejecutan en el entorno local",
+        "Inscribiendo los servidores de las aplicaciones en la administración móvil de Intune",
+        "Solo mediante un servidor de federación AD FS instalado en el entorno local"
       ],
       "options_en": [
-        "It only works with the Windows operating system and is not compatible with Linux",
-        "It has no known limitations and works perfectly in all scenarios",
-        "It requires an internet connection of at least 10 Gbps to function properly",
-        "There may be additional costs depending on usage volume and selected region"
+        "By requiring every app to be rewritten for OAuth2 before any user signs in",
+        "Through Microsoft Entra application proxy agents running on-premises",
+        "By enrolling the app servers in Microsoft Intune mobile management",
+        "Only through an AD FS federation server installed on-premises"
       ],
-      "correct_index": 3,
-      "explanation_es": "Una limitación real de Azure Active Directory es que su uso puede generar costos adicionales según el volumen de usuarios/licencias y la región, especialmente en niveles Premium. No está restringido a Windows (funciona con clientes multiplataforma vía protocolos estándar), no carece de limitaciones y no exige una conexión de 10 Gbps.",
-      "explanation_en": "A real limitation of Azure Active Directory is that usage can add costs depending on user/license volume and region, especially at Premium tiers. It is not restricted to Windows (it works with cross-platform clients via standard protocols), it is not free of limitations, and it does not require a 10 Gbps connection.",
-      "source": "Microsoft Learn (https://learn.microsoft.com)"
+      "correct_index": 1,
+      "explanation_es": "Es correcta la opción de los agentes de proxy de aplicación de Microsoft Entra: la documentación indica que Entra ID da acceso a las aplicaciones locales heredadas con esos agentes, que se ejecutan en el entorno local, y así pueden convivir con ellas durante la migración. No hace falta reescribir cada aplicación para OAuth2: precisamente se trata de coexistir con las aplicaciones heredadas mientras se migra. Intune administra dispositivos móviles y aporta su estado a la autenticación, pero no publica aplicaciones locales. AD FS se asocia a aplicaciones SaaS y de línea de negocio con autenticación moderna, y afirmar que es el único medio es falso.",
+      "explanation_en": "The correct choice is Microsoft Entra application proxy agents: the documentation says Entra ID can provide access to legacy on-premises apps using these agents, which run on-premises, so the company can coexist with those apps while it migrates. Rewriting every app for OAuth2 is not required, since the point is to coexist with legacy apps during migration. Intune manages mobile devices and supplies device state to authentication, but it does not publish on-premises apps. AD FS is tied to SaaS and line-of-business apps with modern authentication, and calling it the only way is false.",
+      "source": "Microsoft Learn — Compare Active Directory to Microsoft Entra ID (https://learn.microsoft.com/en-us/entra/fundamentals/compare)"
     },
     {
       "id": "q440204_012",
       "skill_id": "sk440204",
       "type": "multiple_choice",
-      "question_es": "¿Cuándo es más apropiado utilizar Azure Active Directory e identidad en un proyecto empresarial?",
-      "question_en": "When is it most appropriate to use Azure Active Directory and Identity in an enterprise project?",
+      "question_es": "Una universidad quiere entregar a sus egresados diplomas digitales que guarden en sus propios dispositivos y que los empleadores puedan verificar de forma independiente. ¿Qué producto de Microsoft Entra encaja?",
+      "question_en": "A university wants to give graduates digital diplomas that they keep on their own devices and that employers can verify independently. Which Microsoft Entra product fits?",
       "options_es": [
-        "Cuando se busca reemplazar completamente al equipo de desarrollo con automatización",
-        "Solo cuando el presupuesto del proyecto es ilimitado y no hay restricciones de tiempo",
-        "Cuando se necesita la gestión de recursos y servicios en la nube de Azure con alta disponibilidad y cumplimiento normativo",
-        "Únicamente durante la fase de pruebas y no en producción"
+        "Microsoft Entra Internet Access",
+        "Microsoft Entra ID Protection",
+        "Microsoft Entra ID",
+        "Microsoft Entra Verified ID"
       ],
       "options_en": [
-        "When looking to completely replace the development team with automation",
-        "Only when the project budget is unlimited and there are no time constraints",
-        "When the management of cloud resources and services in Azure is needed with high availability and regulatory compliance",
-        "Only during the testing phase and not in production"
+        "Microsoft Entra Internet Access",
+        "Microsoft Entra ID Protection",
+        "Microsoft Entra ID",
+        "Microsoft Entra Verified ID"
       ],
-      "correct_index": 2,
-      "explanation_es": "Azure Active Directory e Identity es más apropiado cuando un proyecto empresarial necesita gestionar recursos y servicios en la nube de Azure con alta disponibilidad y cumplimiento normativo, ya que centraliza identidad, autenticación y control de acceso. No se trata de reemplazar al equipo de desarrollo, de tener presupuesto ilimitado, ni de usarlo solo en pruebas: es un servicio central también en producción.",
-      "explanation_en": "Azure Active Directory and Identity is most appropriate when an enterprise project needs to manage Azure cloud resources and services with high availability and regulatory compliance, since it centralizes identity, authentication and access control. It is not about replacing the development team, needing an unlimited budget, or testing-only use: it is a core production service.",
-      "source": "Microsoft Learn (https://learn.microsoft.com)"
+      "correct_index": 3,
+      "explanation_es": "Microsoft Entra Verified ID es un servicio de verificación de credenciales basado en estándares abiertos de identidad descentralizada (DID): la organización emite credenciales verificables que el usuario guarda en su dispositivo y presenta cuando hace falta, y quien las recibe puede comprobar al emisor, la fecha de emisión y el estado. Microsoft Entra Internet Access protege el acceso a recursos de internet, como aplicaciones SaaS y Microsoft 365, y no emite credenciales. Microsoft Entra ID Protection detecta e informa de riesgos basados en identidad y permite remediarlos, pero no emite diplomas. Microsoft Entra ID es el servicio base de identidad y acceso (autenticación, aplicación de directivas y protección), no el que emite credenciales verificables portables.",
+      "explanation_en": "Microsoft Entra Verified ID is a credential verification service based on open decentralized identity (DID) standards: an organization issues verifiable credentials that the user stores on a personal device and presents when needed, and the recipient can check the issuer, the issuance time and the status. Microsoft Entra Internet Access secures access to internet resources, such as SaaS apps and Microsoft 365, and does not issue credentials. Microsoft Entra ID Protection detects and reports identity-based risks and helps remediate them, but it does not issue diplomas. Microsoft Entra ID is the foundational identity and access management service (authentication, policy enforcement and protection), not the one that issues portable verifiable credentials.",
+      "source": "Microsoft Learn — What is Microsoft Entra? (https://learn.microsoft.com/en-us/entra/fundamentals/what-is-entra#secure-access-for-employees)"
     },
     {
       "id": "q4401062",
@@ -717,93 +717,93 @@
       "id": "q440205_013",
       "skill_id": "sk440205",
       "type": "multiple_choice",
-      "question_es": "En el contexto de Regiones y zonas de disponibilidad, ¿cuál de las siguientes afirmaciones es correcta?",
-      "question_en": "In the context of Regions and Availability Zones, which of the following statements is correct?",
+      "question_es": "¿Cuántas zonas de disponibilidad tiene como mínimo una región de Azure habilitada para zonas de disponibilidad?",
+      "question_en": "How many availability zones does an Azure region that is enabled for availability zones have at a minimum?",
       "options_es": [
-        "Regiones y zonas de disponibilidad permite optimizar recursos y mejorar la eficiencia mediante la automatización",
-        "No ofrece integración con otros servicios ni APIs externas",
-        "Su uso está limitado a organizaciones con menos de 50 empleados",
-        "Esta tecnología ha sido descontinuada y reemplazada por soluciones de código abierto"
+        "Al menos tres zonas de disponibilidad físicamente separadas",
+        "Exactamente dos zonas, una activa y otra en espera",
+        "Una sola zona compartida con la región emparejada",
+        "Al menos dos zonas, con una tercera añadida solo si se solicita"
       ],
       "options_en": [
-        "Regions and Availability Zones allows optimizing resources and improving efficiency through automation",
-        "It does not offer integration with other services or external APIs",
-        "Its use is limited to organizations with fewer than 50 employees",
-        "This technology has been discontinued and replaced by open-source solutions"
+        "At least three physically separate availability zones",
+        "Exactly two zones, one active and one on standby",
+        "A single zone shared with the paired region",
+        "At least two zones, with a third added only on request"
       ],
       "correct_index": 0,
-      "explanation_es": "Regiones y zonas de disponibilidad permiten optimizar recursos y mejorar la eficiencia mediante automatización, distribuyendo cargas de trabajo geográficamente y entre centros de datos independientes dentro de una región. No han sido descontinuadas, no están limitadas por tamaño de organización y sí se integran con otros servicios y APIs de Azure.",
-      "explanation_en": "Regions and Availability Zones let you optimize resources and improve efficiency through automation, distributing workloads geographically and across independent datacenters within a region. They have not been discontinued, are not limited by organization size, and do integrate with other Azure services and APIs.",
-      "source": "Microsoft Learn (https://learn.microsoft.com)"
+      "explanation_es": "Las regiones que admiten zonas de disponibilidad tienen siempre al menos tres zonas separadas, de modo que si cae una siguen funcionando las demás. Exactamente dos zonas, en pareja activa y en espera, no es como se definen las zonas y no cumpliría el mínimo de tres. Una sola zona compartida con la región emparejada es falso porque las zonas son ubicaciones separadas dentro de una misma región, no algo compartido entre regiones. Una tercera zona añadida solo a petición es falso porque el mínimo de tres forma parte de toda región con zonas.",
+      "explanation_en": "Regions that support availability zones always have at least three separate zones, so the loss of one zone leaves others running. Exactly two zones, an active/standby pair, is not how zones are defined and would not meet the three-zone minimum. A single zone shared with the paired region is wrong because zones are separate locations inside one region, not something shared across a region pair. A third zone added only on request is wrong because the minimum of three is part of every zone-enabled region.",
+      "source": "Microsoft Learn — Business continuity and disaster recovery for Azure Data Factory and Azure Synapse Analytics pipelines (https://learn.microsoft.com/en-us/azure/data-factory/pipelines-disaster-recovery#workflow)"
     },
     {
       "id": "q440205_014",
       "skill_id": "sk440205",
       "type": "multiple_choice",
-      "question_es": "¿Cuándo es más apropiado utilizar Regiones y zonas de disponibilidad en un proyecto empresarial?",
-      "question_en": "When is it most appropriate to use Regions and Availability Zones in an enterprise project?",
+      "question_es": "Una empresa aplica una Azure Policy que deniega los despliegues fuera de una lista de regiones permitidas y ahora quiere desplegar en una región más. ¿Qué debe hacer?",
+      "question_en": "A company enforces an Azure Policy that denies deployments outside a list of allowed regions, and now wants to deploy to one more region. What should it do?",
       "options_es": [
-        "Solo cuando el presupuesto del proyecto es ilimitado y no hay restricciones de tiempo",
-        "Cuando se necesita la gestión de recursos y servicios en la nube de Azure con alta disponibilidad y cumplimiento normativo",
-        "Únicamente durante la fase de pruebas y no en producción",
-        "Cuando se busca reemplazar completamente al equipo de desarrollo con automatización"
+        "Crear una suscripción nueva, ya que cada una está ligada a una sola región",
+        "Actualizar la asignación de la política para incluir la región nueva en la lista",
+        "Crear un grupo de administración para la región, pues los grupos dependen de ella",
+        "Reasignar los roles de RBAC, pues las asignaciones de rol dependen de la región"
       ],
       "options_en": [
-        "Only when the project budget is unlimited and there are no time constraints",
-        "When the management of cloud resources and services in Azure is needed with high availability and regulatory compliance",
-        "Only during the testing phase and not in production",
-        "When looking to completely replace the development team with automation"
+        "Create a new subscription, since each one is tied to a single region",
+        "Update the policy assignment so the new region joins the allowed list",
+        "Create a management group for the region, since groups are bound to regions",
+        "Reassign the RBAC roles, since role assignments are tied to a region"
       ],
       "correct_index": 1,
-      "explanation_es": "Usar Regiones y zonas de disponibilidad es más apropiado cuando un proyecto empresarial necesita gestionar recursos en Azure con alta disponibilidad y cumplimiento normativo, ya que las zonas protegen contra fallos de un único centro de datos. No se trata de un presupuesto ilimitado, de un uso exclusivo en pruebas, ni de reemplazar al equipo de desarrollo con automatización.",
-      "explanation_en": "Using Regions and Availability Zones is most appropriate when an enterprise project needs to manage Azure resources with high availability and regulatory compliance, since zones protect against a single datacenter failure. It is not about an unlimited budget, testing-only use, or replacing the development team with automation.",
-      "source": "Microsoft Learn (https://learn.microsoft.com)"
+      "explanation_es": "La asignación de la política contiene la lista de regiones permitidas, así que hay que actualizarla para permitir despliegues en la región nueva. No hace falta una suscripción nueva porque las suscripciones no están ligadas a una región. Un grupo de administración por región es falso porque los grupos de administración no dependen de una región y no conviene estructurarlos por regiones. Reasignar roles de RBAC es falso porque Azure RBAC tampoco depende de una región y no requiere ninguna acción.",
+      "explanation_en": "The policy assignment lists the allowed regions, so it must be updated to permit deployments to the new one. A new subscription is not needed because subscriptions are not tied to a region. A management group per region is wrong because management groups are not tied to a region and should not be structured by region. Reassigning RBAC roles is wrong because Azure RBAC is not tied to a region either, so it needs no action.",
+      "source": "Microsoft Learn — Landing zone regions (https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/ready/considerations/regions#add-a-new-region-to-an-existing-landing-zone)"
     },
     {
       "id": "q440205_015",
       "skill_id": "sk440205",
       "type": "multiple_choice",
-      "question_es": "¿Cuál es una limitación importante a considerar al utilizar Regiones y zonas de disponibilidad?",
-      "question_en": "What is an important limitation to consider when using Regions and Availability Zones?",
+      "question_es": "Una empresa tiene una red virtual creada en una región, dentro de una de sus suscripciones de Azure. ¿Dónde debe crear un recurso para que quede dentro de esa red virtual?",
+      "question_en": "A company has a virtual network created in one region, within one of its Azure subscriptions. Where must it create a resource for that resource to be placed in that virtual network?",
       "options_es": [
-        "Requiere una conexión a internet de al menos 10 Gbps para funcionar correctamente",
-        "Puede haber costos adicionales según el volumen de uso y la región seleccionada",
-        "Solo funciona con el sistema operativo Windows y no es compatible con Linux",
-        "No tiene ninguna limitación conocida y funciona perfectamente en todos los escenarios"
+        "En cualquier región de la misma geografía que la red virtual",
+        "En cualquier región, porque todas las regiones están unidas por una red dedicada",
+        "En la misma región y en la misma suscripción que la red virtual",
+        "En la región emparejada de la región que aloja la red virtual"
       ],
       "options_en": [
-        "It requires an internet connection of at least 10 Gbps to function properly",
-        "There may be additional costs depending on usage volume and selected region",
-        "It only works with the Windows operating system and is not compatible with Linux",
-        "It has no known limitations and works perfectly in all scenarios"
+        "In any region of the same geography as the virtual network",
+        "In any region at all, because all regions are linked by a dedicated network",
+        "In the same region and in the same subscription as the virtual network",
+        "In the paired region of the region that hosts the virtual network"
       ],
-      "correct_index": 1,
-      "explanation_es": "Una limitación real de Regiones y zonas de disponibilidad es que pueden generar costos adicionales según el volumen de uso y la región seleccionada, ya que no todas las regiones tienen el mismo precio ni las mismas zonas disponibles. No requieren una conexión de 10 Gbps, no están limitadas a Windows y sí tienen limitaciones (por ejemplo, no todas las regiones ofrecen zonas de disponibilidad).",
-      "explanation_en": "A real limitation of Regions and Availability Zones is that they can add costs depending on usage volume and the selected region, since not every region has the same pricing or the same zones available. They do not require a 10 Gbps connection, are not limited to Windows, and they do have limitations (for example, not every region offers availability zones).",
-      "source": "Microsoft Learn (https://learn.microsoft.com)"
+      "correct_index": 2,
+      "explanation_es": "La correcta es crear el recurso en la misma región y suscripción que la red virtual, porque un recurso solo puede crearse en una red virtual que exista en la misma región y suscripción que el propio recurso. Estar en la misma geografía no basta: la red virtual pertenece a una única región. Que las regiones estén conectadas por una red dedicada no elimina esa condición: se pueden conectar redes virtuales de distintas regiones, pero el recurso en sí no se crea en una red de otra región. La región emparejada tampoco sirve: es otra región distinta y no cumple el requisito de la misma región.",
+      "explanation_en": "The correct choice is the same region and subscription as the virtual network, because a resource can be created only in a virtual network that exists in the same region and subscription as the resource itself. Being in the same geography is not enough, because a virtual network belongs to a single region. The dedicated network linking regions does not remove that condition: virtual networks in different regions can be connected, but the resource itself is not created in a network of another region. The paired region does not qualify either, because it is a different region and fails the same-region requirement.",
+      "source": "Microsoft Learn — Plan virtual networks (https://learn.microsoft.com/en-us/azure/virtual-network/virtual-network-vnet-plan-design-arm#regions)"
     },
     {
       "id": "q440205_016",
       "skill_id": "sk440205",
       "type": "multiple_choice",
-      "question_es": "¿Cómo se integra Regiones y zonas de disponibilidad con otros componentes del ecosistema?",
-      "question_en": "How does Regions and Availability Zones integrate with other components of the ecosystem?",
+      "question_es": "Una empresa despliega recursos en una región de Azure nueva. ¿Qué es cierto de sus zonas de Azure DNS?",
+      "question_en": "A company starts deploying resources in a new Azure region. What is true of its Azure DNS zones?",
       "options_es": [
-        "Solo mediante transferencia manual de archivos en formato propietario",
-        "Exclusivamente a través de correo electrónico y comunicación verbal entre equipos",
-        "No se integra con ningún otro servicio y funciona de forma completamente aislada",
-        "A través de APIs estándar, conectores nativos y servicios de mensajería administrados"
+        "Son recursos regionales, por lo que deben recrearse en la región nueva",
+        "Quedan ligadas a la región de la primera red virtual que las usa",
+        "Son recursos globales, por lo que no están ligados a una sola región",
+        "Deben duplicarse en cada región, porque cada una resuelve solo sus propios nombres"
       ],
       "options_en": [
-        "Only through manual file transfer in proprietary format",
-        "Exclusively through email and verbal communication between teams",
-        "It does not integrate with any other service and operates in complete isolation",
-        "Through standard APIs, native connectors, and managed messaging services"
+        "They are regional resources, so they must be recreated in the new region",
+        "They are tied to the region of the first virtual network that links to them",
+        "They are global resources, so they aren't tied to any single Azure region",
+        "They must be duplicated in every region, because each one resolves only its own names"
       ],
-      "correct_index": 3,
-      "explanation_es": "Regiones y zonas de disponibilidad se integran con el resto del ecosistema mediante APIs estándar, conectores nativos de otros servicios de Azure y servicios de mensajería administrados, permitiendo desplegar recursos redundantes entre zonas de forma coordinada. No dependen de transferencia manual de archivos, correo electrónico o aislamiento total respecto a otros servicios.",
-      "explanation_en": "Regions and Availability Zones integrate with the rest of the ecosystem through standard APIs, native connectors from other Azure services, and managed messaging services, enabling coordinated deployment of redundant resources across zones. They do not depend on manual file transfer, email, or total isolation from other services.",
-      "source": "Microsoft Learn (https://learn.microsoft.com)"
+      "correct_index": 2,
+      "explanation_es": "Las zonas de Azure DNS son recursos globales y no están ligadas a una sola región de Azure, así que usar una región nueva no exige ninguna acción sobre ellas. Considerarlas recursos regionales que hay que recrear es falso por la misma razón. Tampoco quedan ligadas a la región de la primera red virtual que las usa, porque su alcance no depende de ninguna región. Y no hace falta duplicarlas por región: una sola zona global sirve a todas, sin que cada región resuelva únicamente sus propios nombres.",
+      "explanation_en": "Azure DNS zones are global resources and are not tied to a single Azure region, so using a new region requires no action on them. Treating them as regional resources that must be recreated is wrong for the same reason. They are not bound to the region of the first virtual network that links to them, because their scope does not depend on any region. And they do not need to be duplicated per region: one global zone serves all of them, with no region resolving only its own names.",
+      "source": "Microsoft Learn — Landing zone regions (https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/ready/considerations/regions#add-a-new-region-to-an-existing-landing-zone)"
     },
     {
       "id": "q440203_011",

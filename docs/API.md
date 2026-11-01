@@ -227,7 +227,7 @@ POST /reports/question                      → submit a broken-question report 
 GET  /reports/question/{question_id}        → get reports for a question (admin) 🔒
 ```
 
-Admin routes require `X-Admin-Key` header.
+`GET /reports/question/{question_id}` returns only the caller's own reports (no admin key; scoped by `user_id`).
 
 ## Push notification endpoints
 
@@ -236,7 +236,7 @@ GET    /push/vapid-key            → {public_key} — VAPID public key for Serv
 POST   /push/subscribe            → subscribe to web push 🔒
 DELETE /push/subscribe            → unsubscribe 🔒
 PATCH  /push/preferences          → update notification preferences 🔒
-POST   /push/streak-reminder      → trigger a streak reminder (debug/admin) 🔒
+POST   /push/streak-reminder      → trigger a streak reminder; requires `X-Admin-Key` (static key), not a user session
 ```
 
 ## ML endpoints
@@ -247,7 +247,7 @@ GET  /ml/ab-stats          → cohort stats (BKT vs DKT); since 51.6 selection i
 POST /ml/rollback          → roll back to previous model version (admin)
 ```
 
-Admin routes require `X-Admin-Key` header.
+Routes marked (admin) require a logged-in `owner` session with 2FA (`require_admin`), not `X-Admin-Key`.
 
 ## Analytics endpoints
 
@@ -259,7 +259,7 @@ GET  /analytics/conversion ?days → registrations → first answer → checkout
 POST /analytics/client-events → 202 {accepted}; batch of 1–50 fx_emitted / fx_skipped / sound_toggled / haptic_toggled / checkout_viewed / checkout_opened (`plan`) / first_session_survey (`answer`: a_lot | somewhat | not_really, no free text), closed schema (422 otherwise), stored without user_id or IP (ADR-68), 30 batches/min per user 🔒
 ```
 
-Admin routes require `X-Admin-Key` header.
+`GET /analytics/funnel`, `/dashboard`, `/conversion` and `/fx` require the `X-Admin-Key` header (static key, `CONTENT_ADMIN_KEY`); `POST /analytics/client-events` does not.
 
 ## Billing endpoints
 
@@ -341,7 +341,7 @@ lo que no se puede verificar no se acepta.
 
 ## Content endpoints (admin)
 
-All content routes require `X-Admin-Key` header.
+All content routes require `X-Admin-Key` header (static key, `CONTENT_ADMIN_KEY`).
 
 ```
 GET   /content/tracks                       → all tracks with stats
@@ -355,7 +355,7 @@ POST  /content/duplicates                   → embedding-based duplicate detect
 
 ## Admin endpoints
 
-All admin routes require `X-Admin-Key` header.
+Admin routes require a logged-in `owner` session with 2FA (`require_admin` / `require_owner`), not `X-Admin-Key`.
 
 ### Instructor moderation (28.6)
 ```

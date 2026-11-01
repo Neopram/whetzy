@@ -6,7 +6,7 @@ coste solo se rellena con un precio verificable (fuente y fecha). Tabla nueva: n
 que ya hay, y `downgrade` la borra entera.
 
 Revision ID: 20261101_llm_calls
-Revises: 20261028_response_selection
+Revises: 20261101_whetzy2036_base
 """
 from __future__ import annotations
 
@@ -15,7 +15,7 @@ import sqlalchemy as sa
 from alembic import op
 
 revision = "20261101_llm_calls"
-down_revision = "20261028_response_selection"
+down_revision = "20261101_whetzy2036_base"
 branch_labels = None
 depends_on = None
 

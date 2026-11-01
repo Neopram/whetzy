@@ -6,9 +6,12 @@ referido, generar promos, aprobar cursos o pagos, el rollback del modelo y el
 correo de prueba no dejaban rastro. Ahora todo lo que cambia algo desde
 `/admin/*` pasa por `record`.
 
-`is_suspended` deriva la suspensión del propio registro: la última fila
-`suspend`/`reactivate` sobre esa cuenta. Sin columna nueva en `users`, porque
-suspender solo se puede desde la ficha y el registro es solo de añadir.
+`is_suspended` lee `users.suspended_at` (P0-A, 2026-11-01): el estado de la
+cuenta vive en `services/account_lifecycle.py`. Antes se derivaba de la última
+fila `suspend`/`reactivate` de este registro, que decía lo mismo por otro
+camino; con dos fuentes, una acción que no dejara fila (o una fila editada) las
+habría separado. El registro sigue siendo la prueba de qué hizo el titular, no
+la fuente del estado.
 """
 
 from __future__ import annotations
@@ -20,8 +23,6 @@ from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.models.admin import AdminActionLog
-
-SUSPENSION_ACTIONS = ("suspend", "reactivate")
 
 
 async def record(
@@ -48,14 +49,7 @@ async def record(
 
 
 async def is_suspended(db: AsyncSession, user_id: uuid.UUID) -> bool:
-    """True si la última acción de suspensión sobre la cuenta fue `suspend`."""
-    last = await db.scalar(
-        select(AdminActionLog.action)
-        .where(
-            AdminActionLog.target_user_id == user_id,
-            AdminActionLog.action.in_(SUSPENSION_ACTIONS),
-        )
-        .order_by(AdminActionLog.created_at.desc(), AdminActionLog.id.desc())
-        .limit(1)
-    )
-    return last == "suspend"
+    """True si la cuenta está suspendida ahora (`users.suspended_at`)."""
+    from app.models.user import User
+
+    return (await db.scalar(select(User.suspended_at).where(User.id == user_id))) is not None

@@ -32,7 +32,7 @@ def _correr(conn: sa.Connection, fn) -> None:
 def test_la_cadena_de_revisiones() -> None:
     mod = _migracion()
     assert mod.revision == "20261101_llm_calls"
-    assert mod.down_revision == "20261028_response_selection"
+    assert mod.down_revision == "20261101_whetzy2036_base"
 
 
 def test_upgrade_crea_la_tabla_con_las_columnas_del_modelo_y_sin_persona_ni_texto() -> None:
