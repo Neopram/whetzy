@@ -559,7 +559,7 @@ uno. Sin H.11 y H.SEED, nada de esta serie existe para un usuario.
 | 55.6 | **2** | B · Admin Command Center: primero las pestañas leen del registro; después se reorganizan | TODO — dep. 55.5 | test: ninguna cifra sin entrada; solo entonces módulos y navegación |
 | 55.7 | **2** | B · Data lineage y versionado de metodología (despliegues, algoritmos, precios, contenido) | TODO — dep. 55.5 | cambios fechados que anotan series; sin atribuir causas |
 | 55.8 | **2** | B · Observabilidad y alertas accionables (sintéticos, alerta → acción → verificación) | TODO — Sentry frontend, no sin decidir `check-no-third-party` | alerta con origen, responsable y cierre verificado; sin tercero nuevo sin decisión |
-| 55.9 | **2** | B · Tutor: modelo, tokens y latencia por llamada | BLOCKED — la cubre la 54.1 de master (`llm_calls`, #398); no se duplica aquí | datos nuevos desde su fecha; ningún coste histórico inventado |
+| 55.9 | **2** | B · Tutor: modelo, tokens y latencia por llamada | BLOCKED — la cubrirá la 54.1 cuando se fusione #398 (`llm_calls`, borrador; en master sigue DOING); no se duplica aquí | datos nuevos desde su fecha; ningún coste histórico inventado |
 | 55.10 | **2** | B · Economía real: reconciliación de Paddle, retención y coste por usuario | BLOCKED — H.29; dep. 55.3, 55.5, 55.9 | solo con eventos verificados; sin pagos productivos |
 | 55.11 | **2** | C · Semántica del registro de respuestas y versión del algoritmo | TODO — dep. 55.7 | cada campo (`p_known_*`, `expected_p`, `elo_*`) con significado documentado y probado |
 | 55.12 | **2** | C · Competencias: taxonomía, prerrequisitos y relación pregunta–skill–evaluación (37.21) | TODO — dep. 55.11; empezar por Python | ids estables intactos; sin deducir competencias del nombre de un curso |
