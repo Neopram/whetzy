@@ -203,6 +203,17 @@ def seed_elo(q: dict[str, Any]) -> float:
     return ELO_TIER_PRIOR.get(q.get("difficulty_tier") or "medium", 1500.0)
 
 
+# P1-B (2026-11-01): lo que define qué se le preguntó al alumno y qué respuesta
+# valía. Si cambia en una pregunta que ya existe, sube `content_version`: las
+# respuestas guardan la versión con la que se contestaron (`responses`), y sin
+# subirla una respuesta a la pregunta vieja parecía de la nueva. La explicación,
+# la fuente, el pool y el tiempo esperado no cambian lo que se contestó.
+_SEMANTIC_FIELDS: tuple[str, ...] = (
+    "type", "question_es", "question_en", "options_es", "options_en", "correct_index",
+    "correct_answer_es", "correct_answer_en", "code_es", "code_en", "interactive",
+)
+
+
 async def _upsert_question(db: AsyncSession, q: dict[str, Any]) -> bool:
     """Returns True if the question was ingested, False if skipped (unknown skill)."""
     skill = await db.get(Skill, q["skill_id"])
@@ -210,9 +221,12 @@ async def _upsert_question(db: AsyncSession, q: dict[str, Any]) -> bool:
         return False
 
     question = await db.get(Question, q["id"])
+    before: tuple[Any, ...] | None = None
     if question is None:
         question = Question(id=q["id"], skill_id=q["skill_id"])
         db.add(question)
+    else:
+        before = tuple(getattr(question, f) for f in _SEMANTIC_FIELDS)
     question.skill_id = q["skill_id"]
     question.type = q.get("type", "mcq")
     question.difficulty_tier = q.get("difficulty_tier", "medium")
@@ -235,6 +249,8 @@ async def _upsert_question(db: AsyncSession, q: dict[str, Any]) -> bool:
     # must not be silently reverted by a redeploy (see DECISIONS.md P.9).
     if question.content_version is None or question.content_version == 0:
         question.content_version = 1
+    elif before is not None and before != tuple(getattr(question, f) for f in _SEMANTIC_FIELDS):
+        question.content_version += 1
     if not question.elo_updates:
         # Solo se siembra un rating que todavía no ha aprendido nada. Este
         # loader corre en cada arranque (start.sh): sin la guarda, cada deploy

@@ -347,6 +347,35 @@ class TestQuestions:
         q = await db_session.get(Question, "qX01")
         assert q is not None
         assert q.question_es == "corregida"
+        # P1-B: cambió lo que se pregunta: las respuestas viejas quedan en la v1.
+        assert q.content_version == 2
+
+    @pytest.mark.asyncio
+    async def test_rerun_without_changes_keeps_the_version(
+        self, db_session, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+    ) -> None:
+        """El loader corre en cada arranque: sin cambios no puede subir la versión."""
+        root = build_tree(tmp_path / "c")
+        monkeypatch.setenv("CONTENT_DIR", str(root))
+        for _ in range(3):
+            await load_content(db_session)
+        q = await db_session.get(Question, "qX01")
+        assert q is not None and q.content_version == 1
+
+    @pytest.mark.asyncio
+    async def test_explanation_only_change_keeps_the_version(
+        self, db_session, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+    ) -> None:
+        root = build_tree(tmp_path / "c")
+        monkeypatch.setenv("CONTENT_DIR", str(root))
+        await load_content(db_session)
+        (root / "questions" / "trackX" / "bank.json").write_text(
+            json.dumps({"questions": [_question_payload("qX01", explanation_es="mejor explicada")]}),
+            encoding="utf-8",
+        )
+        await load_content(db_session)
+        q = await db_session.get(Question, "qX01")
+        assert q is not None and (q.explanation_es, q.content_version) == ("mejor explicada", 1)
 
     @pytest.mark.asyncio
     async def test_nested_question_dirs_are_walked(
