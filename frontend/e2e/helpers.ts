@@ -230,3 +230,40 @@ export async function registerAndCompleteAQuiz(page: Page, opts: { username: str
   await page.getByRole('button', { name: 'CONTINUAR' }).click();
   await expect(page.getByRole('button', { name: 'Hoy', exact: true })).toBeVisible();
 }
+
+/**
+ * Whetzy Command Center: abre un módulo por su id (`overview`, `business`, `content`,
+ * `security`, `users`), sin depender del idioma. Desde el lanzador si se ve; si no,
+ * desde el dock (ventana ya abierta) o volviendo a «Módulos» y abriendo su tarjeta.
+ */
+export async function openAdminModule(page: Page, id: string): Promise<void> {
+  const card = page.locator(`[data-cc-card="${id}"]`);
+  const dock = page.locator(`[data-cc-dock="${id}"]`);
+  if (await card.isVisible()) {
+    await card.click();
+  } else if (await dock.count()) {
+    await dock.click();
+  } else {
+    await page.locator('[data-cc-home]').click();
+    await card.click();
+  }
+}
+
+/** Qué módulo contiene cada pestaña (nombres en español, como los specs que no cambian de idioma). */
+const ADMIN_TAB_MODULE: Record<string, string> = {
+  Resumen: 'overview', Crecimiento: 'overview',
+  Ingresos: 'business', 'Economía': 'business',
+  Contenido: 'content',
+  'Operación': 'security', Seguridad: 'security',
+  Usuarios: 'users', Reportes: 'users', RGPD: 'users', Registro: 'users',
+};
+
+/** Abre el módulo de la pestaña y la elige; un módulo de una sola pestaña no la pinta. */
+export async function openAdminTab(page: Page, tab: string): Promise<void> {
+  await openAdminModule(page, ADMIN_TAB_MODULE[tab]);
+  const button = page.getByRole('tab', { name: tab, exact: true });
+  if (await button.count()) {
+    await button.click();
+    await expect(button).toHaveAttribute('aria-selected', 'true');
+  }
+}

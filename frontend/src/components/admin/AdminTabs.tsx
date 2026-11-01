@@ -1,88 +1,74 @@
-import { useCallback, useState } from 'react';
+import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Loading } from '../components/common/Loading';
-import { DecorPiece } from '../components/common/NeonArt';
-import { ErrorState } from '../components/common/ErrorState';
-import { Button } from '../components/common/Button';
-import { ReferralClawback } from '../components/admin/ReferralClawback';
-import { UsersPanel } from '../components/admin/UsersPanel';
-import { ActionLogPanel } from '../components/admin/ActionLogPanel';
-import { ReportsPanel } from '../components/admin/ReportsPanel';
-import { BarList, Chip, DataTable, DayBars, Empty, Grid, KpiCard, Section, Stat, useFmt } from '../components/admin/AdminWidgets';
-import { useApi } from '../hooks/useApi';
-import { adminData, type AdminRange, type AdminSegment } from '../services/api';
-import { AdminForbiddenContext, isForbidden, useAdminForbidden } from '../components/admin/forbidden';
-import styles from './AdminScreen.module.css';
+import { Loading } from '../common/Loading';
+import { ErrorState } from '../common/ErrorState';
+import { Button } from '../common/Button';
+import { ReferralClawback } from './ReferralClawback';
+import { UsersPanel } from './UsersPanel';
+import { ActionLogPanel } from './ActionLogPanel';
+import { ReportsPanel } from './ReportsPanel';
+import { BarList, Chip, DataTable, DayBars, Empty, Grid, KpiCard, Section, Stat, useFmt } from './AdminWidgets';
+import { useApi } from '../../hooks/useApi';
+import { adminData, type AdminRange, type AdminSegment } from '../../services/api';
+import { useAdminForbidden } from './forbidden';
+import styles from './AdminTabs.module.css';
 
 // 47.9: pestañas por la decisión que ayudan a tomar, no por tabla del backend.
-type Tab = 'summary' | 'growth' | 'revenue' | 'economy' | 'content' | 'ops' | 'security' | 'gdpr' | 'users' | 'reports' | 'log';
-const TABS: Tab[] = ['summary', 'growth', 'revenue', 'economy', 'content', 'ops', 'security', 'gdpr', 'users', 'reports', 'log'];
-const RANGES: AdminRange[] = [7, 30, 90];
-const SEGMENTS: AdminSegment[] = ['all', 'es', 'en'];
-const FILTERS: Record<Tab, ('segment' | 'range')[]> = {
+export type Tab = 'summary' | 'growth' | 'revenue' | 'economy' | 'content' | 'ops' | 'security' | 'gdpr' | 'users' | 'reports' | 'log';
+export const TABS: Tab[] = ['summary', 'growth', 'revenue', 'economy', 'content', 'ops', 'security', 'gdpr', 'users', 'reports', 'log'];
+export const RANGES: AdminRange[] = [7, 30, 90];
+export const SEGMENTS: AdminSegment[] = ['all', 'es', 'en'];
+export const FILTERS: Record<Tab, ('segment' | 'range')[]> = {
   summary: ['segment'], growth: ['segment', 'range'], revenue: ['segment', 'range'], economy: ['segment', 'range'],
   content: ['segment', 'range'], ops: ['range'], security: [], gdpr: [], users: [], reports: [], log: [],
 };
 
-interface TabProps { range: AdminRange; segment: AdminSegment; guard: <T>(p: Promise<T>) => Promise<T> }
+export interface TabProps { range: AdminRange; segment: AdminSegment; guard: <T>(p: Promise<T>) => Promise<T> }
 
-export function AdminScreen() {
+export interface WorkspaceBodyProps extends TabProps {
+  /** Pestañas de este espacio de trabajo; con una sola no se pinta la barra. */
+  tabs: Tab[];
+  tab: Tab;
+  onTab: (tab: Tab) => void;
+  onRange: (range: AdminRange) => void;
+  onSegment: (segment: AdminSegment) => void;
+  /** Nombre accesible de la barra de pestañas (el del espacio). */
+  label: string;
+  /** «Ver ficha» desde Reportes (App Store 1.2): Usuarios la abre al montarse. */
+  userToOpen: string | null;
+  onOpenUser: (userId: string) => void;
+}
+
+/**
+ * Lo que va dentro de una ventana del Command Center: sus pestañas, los filtros
+ * que usa la pestaña activa y su panel. Es el cuerpo de la antigua `AdminScreen`,
+ * sin cambiar su lógica: cada pestaña pide sus datos a los mismos endpoints.
+ */
+export function WorkspaceBody({
+  tabs, tab, onTab, range, onRange, segment, onSegment, guard, label, userToOpen, onOpenUser,
+}: WorkspaceBodyProps) {
   const { t } = useTranslation();
-  const [tab, setTab] = useState<Tab>('summary');
-  const [range, setRange] = useState<AdminRange>(30);
-  const [segment, setSegment] = useState<AdminSegment>('all');
-  // «Ver ficha» desde Reportes (App Store 1.2): la pestaña Usuarios la abre al montarse.
-  const [userToOpen, setUserToOpen] = useState<string | null>(null);
-  // Un 401/403 no es un fallo de red: el panel es solo del dueño (#202), y
-  // «Reintentar» no lo arregla (axe por ruta, 34.8, 2026-10-24).
-  const [forbidden, setForbidden] = useState(false);
-  const onForbidden = useCallback((e: unknown) => { if (isForbidden(e)) setForbidden(true); }, []);
-  const guard = useCallback(<T,>(p: Promise<T>) => p.catch((e: unknown) => {
-    onForbidden(e);
-    throw e;
-  }), [onForbidden]);
-
-  if (forbidden) {
-    return (
-      <div className={styles.admin}>
-        <div className={styles.header}>
-          <h1>{t('admin.title')}</h1>
-          <p className={styles.subtitle}>{t('admin.errors.forbidden')}</p>
-        </div>
-        <a href="/" className={styles.backLink}>{t('admin.errors.backHome')}</a>
-      </div>
-    );
-  }
-
   // 47.9 (ronda 7): cada pestaña enseña solo los filtros que de verdad usa.
   const uses = FILTERS[tab];
   const props: TabProps = { range, segment, guard };
   return (
-    <AdminForbiddenContext.Provider value={onForbidden}>
-    <div className={styles.admin}>
-      <div className={styles.header}>
-        <div className={styles.headText}>
-          <h1>{t('admin.title')}</h1>
-          <p className={styles.subtitle}>{t('producto:adminPanel.subtitle')}</p>
+    <>
+      {tabs.length > 1 && (
+        <div className={styles.tabs} role="tablist" aria-label={label}>
+          {tabs.map((id) => (
+            <button
+              key={id}
+              type="button"
+              role="tab"
+              aria-selected={tab === id}
+              className={`${styles.tab} ${tab === id ? styles.active : ''}`}
+              onClick={() => onTab(id)}
+            >
+              {t(`producto:adminPanel.tabs.${id}`)}
+            </button>
+          ))}
         </div>
-        {/* 53.18 (lenguaje neón): la pieza 3D de la pantalla, arriba a la derecha. */}
-        <DecorPiece name="grafico" size={110} className={styles.piece} />
-      </div>
-
-      <div className={styles.tabs} role="tablist" aria-label={t('admin.title')}>
-        {TABS.map((id) => (
-          <button
-            key={id}
-            type="button"
-            role="tab"
-            aria-selected={tab === id}
-            className={`${styles.tab} ${tab === id ? styles.active : ''}`}
-            onClick={() => setTab(id)}
-          >
-            {t(`producto:adminPanel.tabs.${id}`)}
-          </button>
-        ))}
-      </div>
+      )}
 
       {uses.length > 0 && (
         <div className={styles.filters}>
@@ -90,13 +76,13 @@ export function AdminScreen() {
             label={t('producto:adminPanel.filters.segment')}
             options={SEGMENTS.map((s) => ({ id: s, label: t(`producto:adminPanel.filters.${s}`) }))}
             value={segment}
-            onChange={setSegment}
+            onChange={onSegment}
           />}
           {uses.includes('range') && <Segmented
             label={t('producto:adminPanel.filters.range')}
             options={RANGES.map((r) => ({ id: r, label: t('producto:adminPanel.filters.days', { count: r }) }))}
             value={range}
-            onChange={setRange}
+            onChange={onRange}
           />}
         </div>
       )}
@@ -121,7 +107,7 @@ export function AdminScreen() {
         {tab === 'reports' && (
           <div className={styles.panel}>
             <h2>{t('producto:adminPanel.reports.title')}</h2>
-            <ReportsPanel onOpenUser={(id) => { setUserToOpen(id); setTab('users'); }} />
+            <ReportsPanel onOpenUser={onOpenUser} />
           </div>
         )}
         {tab === 'log' && (
@@ -131,8 +117,7 @@ export function AdminScreen() {
           </div>
         )}
       </div>
-    </div>
-    </AdminForbiddenContext.Provider>
+    </>
   );
 }
 

@@ -10,13 +10,13 @@
  * (`lista[].campo`) y de los mapas (`mapa.*.campo`), y una prueba de que la
  * pantalla, pestaña a pestaña, dispara de verdad cada lectura del contrato.
  */
-import { createElement } from 'react';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { cleanup, fireEvent, render, screen } from '@testing-library/react';
+import { cleanup, fireEvent, screen } from '@testing-library/react';
 import i18n from '../i18n';
-import { AdminScreen } from '../pages/AdminScreen';
+import type { Tab } from '../components/admin/AdminTabs';
+import { openAdminTab, renderAdmin } from './adminDesk';
 import { adminData, adminEconomy, adminModeration, adminUsers } from '../services/api';
 import adminBodies from './fixtures/adminBodies.json';
 
@@ -113,10 +113,10 @@ describe('contrato del panel del dueño (47.9)', () => {
     await i18n.changeLanguage('es');
     const urls: string[] = [];
     stubFetch(urls, true);
-    render(createElement(AdminScreen));
+    renderAdmin();
     await screen.findAllByTestId(/^kpi-/);
     for (const tab of ['growth', 'revenue', 'economy', 'content', 'ops', 'security', 'gdpr', 'reports', 'log', 'users']) {
-      fireEvent.click(screen.getByRole('tab', { name: i18n.t(`producto:adminPanel.tabs.${tab}`) }));
+      openAdminTab(tab as Tab);
       await screen.findAllByRole('heading', { level: 2 });
       await new Promise((r) => setTimeout(r, 30));
     }

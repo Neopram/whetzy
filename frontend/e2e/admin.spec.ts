@@ -2,7 +2,7 @@ import { test, expect, type Route } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { formatViolations, registerUser, uniqueUsername, waitForAnimations } from './helpers';
+import { formatViolations, openAdminModule, openAdminTab, registerUser, uniqueUsername, waitForAnimations } from './helpers';
 
 // 47.9: respuestas con la forma real de cada endpoint (src/test/fixtures/adminBodies.json,
 // comprobadas contra el contrato compartido en adminContract.test.ts). El mock viejo
@@ -72,7 +72,7 @@ for (const width of [390, 1280]) {
     });
 
     await page.goto('/admin');
-    await page.getByRole('tab', { name: 'Usuarios', exact: true }).click();
+    await openAdminTab(page, 'Usuarios');
     await page.getByLabel('Buscar por email, usuario o id').fill('fede');
     await page.getByRole('button', { name: 'Buscar', exact: true }).click();
     await expect(page.getByText('fe***@gmail.com')).toBeVisible();
@@ -110,9 +110,11 @@ test('un alumno no ve «Admin» en su perfil y el backend le niega el panel', as
 
   // Aunque escriba la URL a mano, el servidor dice que no (sin simular nada) y
   // la pantalla lo dice en vez de ofrecer pestañas y «Reintentar» (34.8).
-  const metricas = page.waitForResponse((r) => r.url().includes('/api/v1/admin/metrics/'));
+  // El Command Center no pide métricas hasta que se abre un módulo: lo primero que pide es
+  // el estado del servicio, y ese ya llega con el 403.
+  const estado = page.waitForResponse((r) => r.url().includes('/api/v1/admin/ops/health'));
   await page.goto('/admin');
-  expect((await metricas).status()).toBe(403);
+  expect((await estado).status()).toBe(403);
   await expect(page.getByText('Este panel es solo para la cuenta del dueño.')).toBeVisible();
   await expect(page.getByRole('tab', { name: 'Usuarios', exact: true })).toHaveCount(0);
 
@@ -126,10 +128,10 @@ for (const width of [390, 1280]) {
     await registerUser(page, { username: uniqueUsername('e2e_pan_'), displayName: 'Dueño' });
     await serveAdminBodies(page);
     await page.goto('/admin');
+    await openAdminModule(page, 'overview');
     await expect(page.getByTestId(/^kpi-/).first()).toBeVisible();
     for (const tab of ['Resumen', 'Crecimiento', 'Ingresos', 'Economía', 'Contenido', 'Operación', 'Seguridad', 'RGPD', 'Reportes']) {
-      await page.getByRole('tab', { name: tab, exact: true }).click();
-      await expect(page.getByRole('tab', { name: tab, exact: true })).toHaveAttribute('aria-selected', 'true');
+      await openAdminTab(page, tab);
       await expect(page.getByRole('heading', { level: 2 }).first()).toBeVisible();
       await expect(page.getByText(/undefined|NaN/)).toHaveCount(0);
       await waitForAnimations(page);

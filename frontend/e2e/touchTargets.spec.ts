@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { registerUser, markLessonSeen, answerCurrentQuestion, uniqueUsername, waitForAnimations } from './helpers';
+import { registerUser, markLessonSeen, answerCurrentQuestion, uniqueUsername, waitForAnimations, openAdminTab } from './helpers';
 
 /**
  * 34.3's own criterion: every interactive control reachable at a 390px
@@ -296,8 +296,7 @@ test.describe('47.9: objetivos tactiles >= 44x44px en /admin', () => {
     await page.goto('/admin');
     const allFindings: Finding[] = [];
     for (const tab of ADMIN_TABS) {
-      await page.getByRole('tab', { name: tab, exact: true }).click();
-      await expect(page.getByRole('tab', { name: tab, exact: true })).toHaveAttribute('aria-selected', 'true');
+      await openAdminTab(page, tab);
       await expect(page.locator('[aria-busy="true"]:visible')).toHaveCount(0, { timeout: 15_000 });
       await waitForAnimations(page);
       allFindings.push(...await auditTargets(page, `Admin — ${tab}`));
