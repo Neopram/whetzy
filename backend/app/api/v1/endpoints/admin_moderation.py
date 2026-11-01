@@ -22,11 +22,10 @@ from sqlalchemy.orm import aliased
 from app.api.v1.endpoints.admin import require_owner_2fa
 from app.api.v1.endpoints.admin_users import PAGE_SIZE
 from app.core.db import get_db
-from app.core.security_middleware import client_ip
-from app.models.admin import AdminActionLog
 from app.models.moderation import UserReport
 from app.models.user import User
 from app.services import account_lifecycle
+from app.services.admin_audit import audit_admin
 
 router = APIRouter()
 
@@ -127,11 +126,9 @@ async def resolve_report(
 
     report.resolved_at = datetime.now(UTC)
     report.resolved_by_id = owner.id
-    db.add(
-        AdminActionLog(
-            actor_id=owner.id, target_user_id=report.reported_id, action="resolve_report",
-            reason=payload.reason, data={"report_id": str(report.id)}, ip=client_ip(request),
-        )
+    audit_admin(
+        db, request, "resolve_report", actor_id=owner.id, target=report.reported_id,
+        reason=payload.reason, data={"report_id": str(report.id)},
     )
     await db.commit()
     return {"ok": True, "id": str(report.id), "resolved_at": report.resolved_at.isoformat()}

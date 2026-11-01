@@ -14,6 +14,7 @@ from app.models.content import Question, Track
 from app.models.user import User
 from app.schemas.content import QuestionPatch, TrackRead
 from app.services import content_agent, content_qa
+from app.services.admin_audit import audit_admin
 from app.services.duplicate_detector import (
     DEFAULT_MAX_PAIRS,
     DEFAULT_THRESHOLD,
@@ -56,6 +57,7 @@ async def list_tracks(
 async def patch_question(
     question_id: str,
     payload: QuestionPatch,
+    request: Request,
     db: AsyncSession = Depends(get_db),
 ) -> dict[str, object]:
     """Edit a question's content fields and bump its content_version.
@@ -75,6 +77,10 @@ async def patch_question(
     for field, value in changed.items():
         setattr(row, field, value)
     row.content_version += 1
+    audit_admin(
+        db, request, "content_patch",
+        data={"question_id": question_id, "fields": sorted(changed), "content_version": row.content_version},
+    )
     await db.commit()
     await db.refresh(row)
 

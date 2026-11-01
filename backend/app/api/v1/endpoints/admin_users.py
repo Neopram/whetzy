@@ -24,7 +24,6 @@ from sqlalchemy.orm import aliased
 from app.api.v1.endpoints.admin import require_owner_2fa
 from app.api.v1.endpoints.auth import require_outbound_email, send_verification_link
 from app.core.db import get_db
-from app.core.security_middleware import client_ip
 from app.models.admin import AdminActionLog, GDPRRequest
 from app.models.auth import AuditLog, LoginAttempt, RefreshToken
 from app.models.exam import CertificationPurchase
@@ -32,6 +31,7 @@ from app.models.session import Response, StudySession
 from app.models.user import User, UserSkillState
 from app.services import account_lifecycle
 from app.services.account_lifecycle import StatusLabel
+from app.services.admin_audit import audit_admin
 
 router = APIRouter()
 # `GET /admin/action-log`: la pestaña «Registro» (44.3). Router aparte porque
@@ -151,7 +151,7 @@ async def user_detail(
         )
     ).all()
 
-    db.add(AdminActionLog(actor_id=owner.id, target_user_id=u.id, action="view", ip=client_ip(request)))
+    audit_admin(db, request, "view", actor_id=owner.id, target=u.id)
     await db.commit()
 
     return {
@@ -285,12 +285,7 @@ async def user_action(
             raise HTTPException(status_code=status.HTTP_409_CONFLICT, detail=exc.code)
         data["status"] = state.label
 
-    db.add(
-        AdminActionLog(
-            actor_id=owner.id, target_user_id=u.id, action=action, reason=payload.reason,
-            data=data or None, ip=client_ip(request),
-        )
-    )
+    audit_admin(db, request, action, actor_id=owner.id, target=u.id, reason=payload.reason, data=data)
     await db.commit()
     return {"ok": True, "action": action, "data": data}
 

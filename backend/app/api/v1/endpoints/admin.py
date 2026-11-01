@@ -15,8 +15,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from app.core.config import settings
 from app.core.db import get_db
 from app.core.security import get_current_user, user_has_2fa
-from app.core.security_middleware import client_ip
-from app.models.admin import AdminActionLog, GDPRRequest
+from app.models.admin import GDPRRequest
 from app.models.auth import AuditLog, LoginAttempt
 from app.models.content import Question, Skill
 from app.models.duel import Duel
@@ -25,6 +24,7 @@ from app.models.question_report import QuestionReport
 from app.models.session import Response, StudySession
 from app.models.user import User
 from app.services import account_lifecycle, paddle_billing
+from app.services.admin_audit import audit_admin
 
 logger = logging.getLogger("whetzy.admin")
 
@@ -80,12 +80,7 @@ def _audit(
     """P0-B: una fila de `admin_action_log` por cada escritura sensible del
     panel (dinero, créditos, cursos de terceros, correo). Va en la misma
     transacción que el cambio: si el cambio no se guarda, la fila tampoco."""
-    db.add(
-        AdminActionLog(
-            actor_id=owner.id, target_user_id=target, action=action,
-            reason=reason, data=data, ip=client_ip(request),
-        )
-    )
+    audit_admin(db, request, action, actor_id=owner.id, target=target, reason=reason, data=data)
 
 
 _OptionalReason = Query(default=None, max_length=500, description="Motivo; queda en el registro")
@@ -547,11 +542,9 @@ async def cancel_gdpr_deletion(
     state_label = None
     if user is not None:
         state_label = (await account_lifecycle.after_deletion_cancelled(db, user)).label
-    db.add(
-        AdminActionLog(
-            actor_id=owner.id, target_user_id=user_id, action="cancel_deletion",
-            reason=payload.reason, data={"status": state_label}, ip=client_ip(request),
-        )
+    audit_admin(
+        db, request, "cancel_deletion", actor_id=owner.id, target=user_id,
+        reason=payload.reason, data={"status": state_label},
     )
     await db.commit()
     return {"id": str(gdpr_request.id), "status": "cancelled", "account_status": state_label}

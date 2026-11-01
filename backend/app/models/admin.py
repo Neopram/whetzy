@@ -57,6 +57,9 @@ class AdminActionLog(Base):
     reason: Mapped[str | None] = mapped_column(Text, nullable=True)
     data: Mapped[dict[str, Any] | None] = mapped_column(JSON(none_as_null=True), nullable=True)
     ip: Mapped[str | None] = mapped_column(String(45), nullable=True)
+    # 54.2: resultado de la acción y id de la petición (cabecera X-Request-ID o generado).
+    result: Mapped[str] = mapped_column(String(16), default="ok", server_default="ok", nullable=False)
+    request_id: Mapped[str | None] = mapped_column(String(64), nullable=True)
     created_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), server_default=func.now(), nullable=False, index=True
     )
