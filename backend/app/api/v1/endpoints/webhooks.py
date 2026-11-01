@@ -3,7 +3,8 @@
 from __future__ import annotations
 
 import logging
-from datetime import UTC, datetime
+import uuid
+from datetime import UTC, datetime, timedelta
 from typing import Any
 
 from fastapi import APIRouter, Depends, HTTPException, Request, status
@@ -37,22 +38,57 @@ async def handle_payout_completed(
     if not payout_id or not instructor_id:
         logger.warning("Missing payout_id or instructor_id in payout.completed")
         return
+    try:
+        payout_uuid = uuid.UUID(str(payout_id))
+        instructor_uuid = uuid.UUID(str(instructor_id))
+    except ValueError:
+        logger.warning("payout.completed con ids inválidos: %r / %r", payout_id, instructor_id)
+        return
 
-    # Find payout by ID (assume event includes our payout ID)
+    # Por el id del pago, no «el que esté processing de ese instructor» (54.4): con dos
+    # pagos a la vez se cerraba el que saliera primero. El instructor del evento debe
+    # coincidir con el dueño del pago.
     payout = await db.scalar(
         select(InstructorPayout).where(
-            InstructorPayout.instructor_id == instructor_id,
+            InstructorPayout.id == payout_uuid,
+            InstructorPayout.instructor_id == instructor_uuid,
             InstructorPayout.status == "processing",
         )
     )
 
     if not payout:
-        logger.warning("No processing payout found for instructor %s", instructor_id)
+        logger.warning("No processing payout %s found for instructor %s", payout_id, instructor_id)
         return
 
-    # Update payout status
+    # Un payload firmado pero mal formado no debe devolver 500 (Paddle reintentaría sin fin):
+    # una fecha ilegible cae a «ahora» con aviso; una sin zona se toma como UTC.
+    now = datetime.now(UTC)
+    parsed: datetime | None = None
+    if payout_date:
+        try:
+            candidate = datetime.fromisoformat(str(payout_date))
+            if candidate.tzinfo is None:
+                candidate = candidate.replace(tzinfo=UTC)
+            parsed = candidate.astimezone(UTC)  # también falla con años y zonas extremos (OverflowError)
+        except (ValueError, OverflowError):
+            logger.warning("payout.completed con payout_date ilegible %r: se usa la hora actual", payout_date)
+        else:
+            # Un pago no se hace antes de que existiera Whetzy ni más de un día en el futuro.
+            if not (datetime(2020, 1, 1, tzinfo=UTC) <= parsed <= now + timedelta(days=1)):
+                logger.warning("payout.completed con payout_date fuera de rango %r: se usa la hora actual", payout_date)
+                parsed = None
+    if parsed is None:
+        parsed = now
+
+    if amount_cents is not None and amount_cents != payout.earnings_cents:
+        # Solo aviso: con los payouts apagados (H.25) no hay datos reales con los que decidir
+        # si un importe distinto debe frenar el cierre.
+        logger.warning(
+            "payout %s: el evento trae %s céntimos y el pago tiene %s", payout.id, amount_cents, payout.earnings_cents
+        )
+
     payout.status = "completed"
-    payout.payout_date = datetime.fromisoformat(payout_date) if payout_date else datetime.now(UTC)
+    payout.payout_date = parsed
     await db.commit()
 
     logger.info(
