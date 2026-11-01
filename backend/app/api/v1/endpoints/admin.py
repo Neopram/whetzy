@@ -1166,6 +1166,12 @@ async def post_email_test(
         provider = await asyncio.to_thread(email_svc._send_now, destino, asunto, cuerpo)
     except Exception as exc:
         logger.exception("email_test_failed to=%s", destino)
+        # La fila de arriba dice «se pidió»; esta dice que el envío falló (54.2).
+        audit_admin(
+            db, request, "email_test", actor_id=user.id,
+            data={"to_self": destino == user.email}, result="error",
+        )
+        await db.commit()
         raise HTTPException(
             status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
             detail=f"No se pudo enviar: {exc}",

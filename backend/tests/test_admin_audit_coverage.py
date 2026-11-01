@@ -24,9 +24,9 @@ AUDIT_CALLS = {"audit_admin", "_audit", "AdminActionLog"}
 
 # «MÉTODO /ruta» → motivo. Vacío a propósito: añadir aquí exige justificarlo en el PR.
 EXENTAS: dict[str, str] = {
-    # POST que calculan y devuelven; el endpoint no escribe en la base (revisado por AST del
-    # endpoint, no de los servicios que llama). Si alguno empieza a persistir, quitarlo de aquí.
-    "POST /api/v1/content/generate": "propone preguntas y las devuelve; no persiste",
+    # POST que calculan y devuelven. Comprobado a mano (§7 de 54.2), incluidos los servicios que
+    # llaman: content_qa y duplicate_detector no hacen add/commit. `generate` SÍ persiste (lo
+    # hace content_agent) y por eso ya no está aquí. Si alguno empieza a escribir, quitarlo.
     "POST /api/v1/content/qa": "revisa una pregunta y devuelve el veredicto; no persiste",
     "POST /api/v1/content/qa/batch": "revisa varias y devuelve los veredictos; no persiste",
     "POST /api/v1/content/duplicates": "busca duplicados y devuelve la lista; no persiste",

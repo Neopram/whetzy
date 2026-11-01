@@ -78,3 +78,44 @@ async def test_streak_reminder_se_registra_aunque_no_avise_a_nadie(client, db_se
     assert r.status_code == 200, r.text
     (row,) = await _rows(db_session, "push_streak")
     assert row.data == {"notified_users": 0, "notifications_sent": 0}
+
+
+async def test_generate_deja_fila_porque_el_servicio_si_persiste(client, db_session, monkeypatch):
+    from types import SimpleNamespace
+
+    monkeypatch.setattr("app.core.config.settings.CONTENT_ADMIN_KEY", ADMIN_KEY)
+    q = SimpleNamespace(
+        id="q-fake", question_es="¿P?", question_en="Q?", options_es=["a", "b"], options_en=["a", "b"],
+        correct_index=0, explanation_es="e", explanation_en="e", difficulty_tier="easy", source="fuente",
+    )
+    with patch("app.api.v1.endpoints.content.content_agent.generate_questions", AsyncMock(return_value=[q])):
+        r = await client.post(
+            "/api/v1/content/generate",
+            json={"skill_id": "sk_x", "source_text": "x" * 60, "source_citation": "una cita", "n": 3},
+            headers=_h({"X-Admin-Key": ADMIN_KEY}),
+        )
+    assert r.status_code == 201, r.text
+    (row,) = await _rows(db_session, "content_generate")
+    assert row.actor_id is None and row.data == {"skill_id": "sk_x", "requested": 3, "inserted": 1}
+
+
+async def test_email_test_que_falla_deja_una_fila_con_result_error(client, db_session, owner, monkeypatch):
+    from app.core.config import settings
+    from app.models.auth import User2FA
+    from app.services import email as email_service
+
+    db_session.add(User2FA(user_id=owner.id, secret_key="JBSWY3DPEHPK3PXP", backup_codes=[], enabled=True))
+    await db_session.commit()
+    monkeypatch.setattr(settings, "RESEND_API_KEY", "re_test_key")
+
+    def explota(to: str, subject: str, html: str) -> None:
+        raise RuntimeError("Resend 403")
+
+    monkeypatch.setattr(email_service, "_send_resend", explota)
+    r = await client.post(
+        "/api/v1/admin/email/test",
+        headers=_h({"Authorization": f"Bearer {create_access_token(owner.id)}"}),
+    )
+    assert r.status_code == 503
+    rows = await _rows(db_session, "email_test")
+    assert sorted(x.result for x in rows) == ["error", "ok"]

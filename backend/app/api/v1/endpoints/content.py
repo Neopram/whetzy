@@ -119,6 +119,7 @@ class GeneratedQuestionOut(BaseModel):
 )
 async def generate_questions(
     payload: GenerateRequest,
+    request: Request,
     db: AsyncSession = Depends(get_db),
 ) -> list[GeneratedQuestionOut]:
     """Generate MCQ questions from a source document using the AI author agent.
@@ -144,6 +145,13 @@ async def generate_questions(
             status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
             detail="LLM not configured or returned no valid questions",
         )
+
+    # El servicio ya insertó y guardó las preguntas (54.2): queda el rastro de quién las pidió.
+    audit_admin(
+        db, request, "content_generate",
+        data={"skill_id": payload.skill_id, "requested": payload.n, "inserted": len(questions)},
+    )
+    await db.commit()
 
     return [
         GeneratedQuestionOut(
