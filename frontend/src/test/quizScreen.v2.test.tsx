@@ -61,6 +61,9 @@ beforeEach(async () => {
     skill_mastery: { sk1: 0.45 }, session_accuracy: 1, next_question: null, next_selection_reason: null,
   });
   end.mockResolvedValue({ total_questions: 1, correct: 1, accuracy: 1, max_combo: 1, xp_earned: 10, duration_seconds: 5 });
+  // `clearAllMocks` no vacía la cola de `…Once`: si un test se corta antes de
+  // consumir las suyas, el siguiente las heredaba (fallo en cascada).
+  skills.mockReset();
   skills.mockResolvedValueOnce([skill(0.2)]).mockResolvedValueOnce([skill(0.45)]);
 });
 afterEach(cleanup);
@@ -82,13 +85,15 @@ describe('QuizScreen v2', () => {
     expect(document.querySelectorAll('[data-focus]')).toHaveLength(0);
     // 53.18 (lámina 02): con la pregunta en pantalla, el quiz lleva su barra y
     // la de la app se oculta; en el recuento (panel 13) vuelve.
-    expect(document.documentElement).toHaveAttribute('data-own-bar');
+    // El atributo lo pone un efecto: se espera a que se aplique (bajo carga, `findByText`
+    // puede resolver antes de que se vacíen los efectos y el test fallaba al azar).
+    await waitFor(() => expect(document.documentElement).toHaveAttribute('data-own-bar'));
     await effectsRun();
     fireEvent.keyDown(window, { key: '2' });
     await screen.findByText('Uno más uno es dos.');
     fireEvent.keyDown(window, { key: 'Enter' });
     const moved = await screen.findByRole('region', { name: i18n.t('quiz.skillsMoved') });
-    expect(document.documentElement).not.toHaveAttribute('data-own-bar');
+    await waitFor(() => expect(document.documentElement).not.toHaveAttribute('data-own-bar'));
     expect([...moved.querySelectorAll('[data-band]:not([data-testid="evidence-marks"])')].map((e) => e.getAttribute('data-band')))
       .toEqual(['insufficient', 'developing']);
     expect(moved.textContent).toContain('→');

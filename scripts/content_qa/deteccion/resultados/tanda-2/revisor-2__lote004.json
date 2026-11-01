@@ -1,0 +1,97 @@
+{
+  "reviewer": "revisor-2",
+  "lote": 4,
+  "bids": ["d0288","d0556","d0164","d0301","d0125","d0213","d0140","d0654","d0109","d0037","d0064","d0065","d0659","d0211","d0121"],
+  "verdicts": [
+    {
+      "bid": "d0288",
+      "defecto": false,
+      "severidad": "ninguna",
+      "motivo": "La respuesta correcta (crear una configuración de diagnóstico) está respaldada por la explicación. Los distractores son claramente incorrectos y no hay gemela literal en las vecinas."
+    },
+    {
+      "bid": "d0556",
+      "defecto": false,
+      "severidad": "ninguna",
+      "motivo": "La respuesta correcta (Single Server, Flexible Server y Azure Cosmos DB for PostgreSQL) es coherente con la explicación y no hay distractor defendible. No pude contrastar la lista de servicios con la documentación de Microsoft, pero no encuentro fallo interno."
+    },
+    {
+      "bid": "d0164",
+      "defecto": true,
+      "severidad": "major",
+      "motivo": "Plantilla: la misma pregunta genérica («important limitation when using X») con las mismas cuatro opciones (10 Gbps, solo Windows, sin limitaciones, costes) se repite en unos 8 ítems. Los distractores son absurdos y la correcta es la única plausible, así que se delata. La opción «no known limitations» es relleno obvio."
+    },
+    {
+      "bid": "d0301",
+      "defecto": false,
+      "severidad": "ninguna",
+      "motivo": "La IP con redundancia de zona es la única opción que sobrevive al fallo de una zona. Las demás son falsas (zonal, SKU Básico no zonal, traslado entre zonas, que no existe). Sin gemela literal."
+    },
+    {
+      "bid": "d0125",
+      "defecto": true,
+      "severidad": "major",
+      "motivo": "Idioma: options_en contiene texto en español («Terceros as a result», «Manual», «Mayor costo», «Reutilizable»). Además la correcta es la única opción de una sola palabra con sentido, y el resto es relleno sin contenido («Terceros como resultado»), por lo que se delata."
+    },
+    {
+      "bid": "d0213",
+      "defecto": true,
+      "severidad": "major",
+      "motivo": "Plantilla y delatada: la correcta («asistentes de voz») es la única aplicación de IA frente a BD, VMs y almacenamiento, que son infraestructura, así que se responde sin conocimiento. Además «BD» y «VMs» son opciones de una sola palabra sin contenido propio."
+    },
+    {
+      "bid": "d0140",
+      "defecto": true,
+      "severidad": "major",
+      "motivo": "Plantilla: la misma pregunta genérica con las mismas cuatro opciones aparece en unos 9 ítems (ML, SageMaker, Azure AI, etc.). La explicación no aporta contenido («la respuesta correcta es la opción que describe con precisión la funcionalidad principal»). Los distractores absurdos delatan la correcta."
+    },
+    {
+      "bid": "d0654",
+      "defecto": false,
+      "severidad": "ninguna",
+      "motivo": "Flywheel de Amazon Comprehend coordina el reentrenamiento y la prueba de versiones de un modelo personalizado, y la explicación lo respalda. Los distractores (idioma, PII, sentimiento) son tareas del modelo preentrenado y no son defendibles como flywheel."
+    },
+    {
+      "bid": "d0109",
+      "defecto": true,
+      "severidad": "major",
+      "motivo": "Plantilla y gemela: la misma pregunta «what factor should be considered first» con los mismos distractores absurdos (número de tutoriales, color del logo, opinión del CEO) se repite en unos 8 ítems. La correcta es la única con contenido técnico y se delata por plausibilidad."
+    },
+    {
+      "bid": "d0037",
+      "defecto": true,
+      "severidad": "major",
+      "motivo": "Plantilla: la opción correcta («permite optimizar recursos y mejorar la eficiencia mediante automatización») es una frase genérica que sirve para cualquier tecnología y se repite en d0064 y en las vecinas. La explicación no aporta contenido. Los distractores son absurdos (menos de 50 empleados, descontinuada) y delatan la correcta."
+    },
+    {
+      "bid": "d0064",
+      "defecto": true,
+      "severidad": "major",
+      "motivo": "Plantilla y gemela de d0037: misma forma de pregunta y mismo conjunto de opciones, con la frase genérica «allows optimizing resources and improving efficiency through automation» como correcta. El hecho comprobado no tiene contenido propio y la correcta se delata por ser la única no absurda."
+    },
+    {
+      "bid": "d0065",
+      "defecto": true,
+      "severidad": "major",
+      "motivo": "Plantilla: la correcta («gestión de recursos y servicios en Azure con alta disponibilidad y cumplimiento normativo») es la misma frase genérica que aparece en unos 8 ítems de Azure. Los distractores absurdos (presupuesto ilimitado, solo pruebas, reemplazar al equipo) la delatan."
+    },
+    {
+      "bid": "d0659",
+      "defecto": false,
+      "severidad": "ninguna",
+      "motivo": "Lex V2 factura por solicitud sin inversión inicial ni mínimo, y la explicación lo respalda. Los distractores (cuota mensual, licencia, tiempo de conexión) son incorrectos. La longitud de la correcta no la delata."
+    },
+    {
+      "bid": "d0211",
+      "defecto": true,
+      "severidad": "major",
+      "motivo": "Opciones de una sola palabra o casi («BD», «Servidor web») sin contenido propio. La correcta es la única definición completa y se delata. La opción ES «Lenguaje programación de forma predeterminada» es una traducción defectuosa del inglés y «Simulación inteligencia humana» omite la preposición, lo que empeora el texto para el alumno."
+    },
+    {
+      "bid": "d0121",
+      "defecto": true,
+      "severidad": "major",
+      "motivo": "Plantilla: la misma pregunta («A team needs to implement X. What is the main advantage?») con las mismas cuatro opciones aparece en unos 8 ítems. La correcta («reduce la complejidad operativa y mejora la eficiencia») es genérica y la explicación atribuye a Data Lake «centralizar datos», que no está en la opción. Los distractores absurdos delatan la correcta."
+    }
+  ]
+}

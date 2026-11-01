@@ -15,22 +15,28 @@
   padding: var(--le-space-xl) var(--le-space-md);
 }
 
+/* 53.18 (lenguaje neón): pieza 3D centrada sobre el título a 40 px. */
+.art { align-self: center; width: 120px; height: 120px; }
+
 .title {
-  font-size: var(--le-fs-xl);
+  font-size: clamp(var(--le-fs-2xl), 8vw, var(--le-fs-3xl));
   font-weight: var(--le-fw-black);
+  line-height: var(--le-lh-tight);
+  letter-spacing: var(--le-ls-heading);
   color: var(--le-text);
   text-align: center;
+  text-wrap: balance;
 }
 
 .verified {
   font-size: var(--le-fs-sm);
-  color: var(--le-green-dark);
+  color: var(--le-success-text);
   text-align: center;
   line-height: var(--le-lh-normal);
 }
 
 .muted {
-  font-size: var(--le-fs-base);
+  font-size: var(--le-fs-md);
   color: var(--le-text-secondary);
   text-align: center;
   line-height: var(--le-lh-normal);

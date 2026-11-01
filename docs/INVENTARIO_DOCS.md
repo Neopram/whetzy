@@ -24,7 +24,7 @@ lo exige: el resumen cuadra con las filas y todo `.md` vivo tiene la suya. Antes
 |---|---|
 | normativo-vivo | 26 |
 | referencia-viva | 74 |
-| histórico | 83 |
+| histórico | 84 |
 | legal | 39 |
 | obsoleto | 6 |
 | **Total** | **228** |
@@ -59,14 +59,14 @@ lo exige: el resumen cuadra con las filas y todo `.md` vivo tiene la suya. Antes
 | `docs/archive/legal-borradores/raiz-terms-of-service.md` | legal | borradores legales de la raíz (el README de docs/ dice que no mandan) | archivado el 2026-10-01: duplicado de lo publicado (ADR-55) | 2026-09-26 |
 | `scripts/content_qa/README.md` | referencia-viva | herramientas de QA de contenido | se queda | 2026-09-26 |
 | `content/blog/README.md` | referencia-viva | cómo se publica el blog `/blog` ES/EN (26.9); dueño S6 | se queda; hechos con aviso en #89 | 2026-10-03 |
-| `content/blog/en/adaptive-engine-bkt-fsrs-elo-dkt.md` | referencia-viva | artículo publicado del blog (26.9/27.10); dueño S6 | se queda; hechos con aviso en #89 | 2026-10-03 |
+| `content/blog/en/how-whetzy-adapts.md` | referencia-viva | artículo publicado del blog (26.9/27.10); dueño S6 | se queda; hechos con aviso en #89 | 2026-10-03 |
 | `content/blog/en/from-0-to-10000-questions.md` | referencia-viva | artículo publicado del blog (26.9/27.10); dueño S6 | se queda; hechos con aviso en #89 | 2026-10-03 |
 | `content/blog/en/honest-comparison.md` | referencia-viva | artículo publicado del blog (26.9/27.10); dueño S6 | se queda; hechos con aviso en #89 | 2026-10-03 |
-| `content/blog/en/math-behind-fsrs.md` | referencia-viva | artículo publicado del blog (26.9/27.10); dueño S6 | se queda; hechos con aviso en #89 | 2026-10-03 |
+| `content/blog/en/reviews-at-the-right-time.md` | referencia-viva | artículo publicado del blog (26.9/27.10); dueño S6 | se queda; hechos con aviso en #89 | 2026-10-03 |
 | `content/blog/es/comparativa-honesta.md` | referencia-viva | artículo publicado del blog (26.9/27.10); dueño S6 | se queda; hechos con aviso en #89 | 2026-10-03 |
 | `content/blog/es/de-0-a-10000-preguntas.md` | referencia-viva | artículo publicado del blog (26.9/27.10); dueño S6 | se queda; hechos con aviso en #89 | 2026-10-03 |
-| `content/blog/es/matematica-de-fsrs.md` | referencia-viva | artículo publicado del blog (26.9/27.10); dueño S6 | se queda; hechos con aviso en #89 | 2026-10-03 |
-| `content/blog/es/motor-adaptativo-bkt-fsrs-elo-dkt.md` | referencia-viva | artículo publicado del blog (26.9/27.10); dueño S6 | se queda; hechos con aviso en #89 | 2026-10-03 |
+| `content/blog/es/repasos-en-el-momento-justo.md` | referencia-viva | artículo publicado del blog (26.9/27.10); dueño S6 | se queda; hechos con aviso en #89 | 2026-10-03 |
+| `content/blog/es/como-se-adapta-whetzy.md` | referencia-viva | artículo publicado del blog (26.9/27.10); dueño S6 | se queda; hechos con aviso en #89 | 2026-10-03 |
 | `design/iconos/PROCEDENCIA.md` | referencia-viva | procedencia de los iconos propios generados con IA: los neón de ChatGPT en WebP (53.2) y, como histórico, los de Canva; cómo se regeneran | se queda | 2026-10-30 |
 | `docs/design/neon/README.md` | referencia-viva | maquetas «neón» del dueño (ChatGPT, 2026-10-30): cuál manda en cada oleada de la serie 53 y qué no se copia | se queda hasta cerrar la serie 53 | 2026-10-30 |
 | `docs/IMPLEMENTATION_MASTER_PLAN.md` | normativo-vivo | índice de la serie 54 (Whetzy 2036): capacidades, dependencias y definición de DONE; el estado vive en el ledger | se queda hasta cerrar la serie |
@@ -281,6 +281,7 @@ lo exige: el resumen cuadra con las filas y todo `.md` vivo tiene la suya. Antes
 | `docs/archive/runbook_db_backup_restore.md` | histórico | archivo: no manda (README) | se queda | 2026-09-23 |
 | `docs/archive/verificacion/claims-2026-09-18.md` | histórico | archivo: no manda (README) | se queda | 2026-09-23 |
 | `docs/archive/whetzy_estrategia_definitiva_v3.md` | histórico | archivo: no manda (README) | se queda | 2026-09-23 |
+| `docs/AUDITORIA_CONTENIDO_2026-10-31.md` | histórico | registro fechado de la sesión de G1 y del mandato Haiku-only; no manda | se queda; decisiones pendientes del dueño en §10 | 2026-10-31 |
 
 ## Legal: contradicciones con el código (para que decida el dueño)
 

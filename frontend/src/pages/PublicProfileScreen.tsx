@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next'
 import { profiles, type PublicProfile } from '../services/api'
 import styles from './PublicProfileScreen.module.css';
 import { GameIcon } from '../components/common/AppIcon';
+import { DecorPiece } from '../components/common/NeonArt';
 import { StaggerItem, StaggerList } from '../components/common/Stagger';
 import { Loading } from '../components/common/Loading';
 import { useNoIndexMeta } from './marketing/useNoIndexMeta';
@@ -56,6 +57,7 @@ export default function PublicProfileScreen({ handle }: { handle: string }) {
     return (
       <div className={styles.publicProfilePrivate}>
         <NoIndex title="Whetzy" lang={lang} />
+        <DecorPiece name="candado_medalla" size={120} className={styles.piece} />
         <h1 className={styles.notFound}>{t('profile.notFound', 'No existe ningún perfil con ese nombre de usuario')}</h1>
       </div>
     )
@@ -74,15 +76,19 @@ export default function PublicProfileScreen({ handle }: { handle: string }) {
             {t('profile.joined', 'Se unió el')} {new Date(profile.joined_at).toLocaleDateString()}
           </p>
         </div>
+        {/* 53.18 (lenguaje neón): la pieza 3D, arriba a la derecha de la cabecera. */}
+        <DecorPiece name="escudo_medalla" size={112} className={styles.piece} />
       </div>
 
       <div className={styles.profileStats}>
         <div className={styles.statCard}>
+          <GameIcon name="estrella" size={32} />
           <span className={styles.statValue}>{profile.skills_mastered}</span>
           <span className={styles.statLabel}>{t('profile.skills', 'Habilidades')}</span>
         </div>
         <div className={styles.statCard}>
-          <span className={styles.statValue}>{profile.current_streak}<GameIcon name="racha" size={20} /></span>
+          <GameIcon name="racha" size={32} />
+          <span className={styles.statValue}>{profile.current_streak}</span>
           <span className={styles.statLabel}>{t('profile.streak', 'Racha')}</span>
         </div>
       </div>

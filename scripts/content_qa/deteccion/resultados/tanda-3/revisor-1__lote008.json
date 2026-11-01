@@ -1,0 +1,49 @@
+{
+  "reviewer": "revisor-1",
+  "lote": 8,
+  "bids": ["d0691", "d0679", "d0647", "d0629", "d0279", "d0666", "d0212"],
+  "verdicts": [
+    {
+      "bid": "d0691",
+      "defecto": false,
+      "severidad": "ninguna",
+      "motivo": "La respuesta correcta (parcheo del software de la base de datos) es la unica tarea de administracion de RDS entre las opciones; los distractores son tareas de desarrollo de la aplicacion. Sin gemela real en las vecinas."
+    },
+    {
+      "bid": "d0679",
+      "defecto": false,
+      "severidad": "ninguna",
+      "motivo": "AWS Artifact es la unica opcion que gestiona acuerdos; los demas servicios son correctos para su funcion pero no gestionan acuerdos. La vecina q080202001 comparte servicio pero comprueba los informes de cumplimiento, no los acuerdos. La correcta es la mas corta por unos pocos caracteres, sin peso suficiente para marcar."
+    },
+    {
+      "bid": "d0647",
+      "defecto": false,
+      "severidad": "ninguna",
+      "motivo": "La ruta predeterminada de Amazon ML divide de forma secuencial 70 % entrenamiento / 30 % evaluacion, como dice la correcta. Los distractores (60/20/20, mitad aleatoria, evaluar sobre entrenamiento) son incorrectos. Sin gemela exacta en las vecinas."
+    },
+    {
+      "bid": "d0629",
+      "defecto": true,
+      "severidad": "major",
+      "motivo": "Gemela exacta: la vecina q110101mc020 tiene el mismo enunciado (ES y EN) y las mismas cuatro opciones que esta pregunta. Comprueban el mismo hecho con el mismo texto, lo que duplica el item en el banco. La respuesta correcta (despliegue independiente del codigo de la aplicacion) es correcta."
+    },
+    {
+      "bid": "d0279",
+      "defecto": false,
+      "severidad": "ninguna",
+      "motivo": "Correcta verificable: los blobs archivados se listan y sus propiedades y etiquetas de indice se leen sin rehidratar; los distractores (ocultos en listados, bloqueo de propiedades, rehidratacion previa) son falsos. La vecina q460302_034 trata de leer los datos del blob, un hecho distinto. La forma yes/no no delata la respuesta."
+    },
+    {
+      "bid": "d0666",
+      "defecto": true,
+      "severidad": "major",
+      "motivo": "Gemela exacta: la vecina q110301mc016 (de d0629) tiene el mismo enunciado y las mismas cuatro opciones, en el mismo orden. La respuesta correcta (crear un alias que apunte a una version del agente) es correcta; el defecto es la duplicidad en el banco."
+    },
+    {
+      "bid": "d0212",
+      "defecto": true,
+      "severidad": "major",
+      "motivo": "Plantilla y correcta delatada: dos de las cuatro opciones son una sola palabra (Copia seguridad, Almacenamiento en ES; Backup, Storage en EN), y la correcta es la unica frase completa y la mas larga. La redaccion ES es agramatical (Programacion reglas segun la especificacion; Capacidad maquinas aprender) y la explicacion cita una formulacion que no aparece en la opcion (Programacion de reglas). Las opciones no tienen contenido propio frente a la correcta."
+    }
+  ]
+}

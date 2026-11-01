@@ -57,7 +57,8 @@ describe('53.8: intro, resultado, preparación, Hoy y checkout', () => {
   it('Preparación, Hoy por dominios y el resumen de Checkout, con la línea neón', () => {
     expect(regla(css('pages/ReadinessScreen.module.css'), '.domain')).toContain('border: 1px solid var(--le-neon-line);');
     expect(regla(css('components/home/GroupSummary.module.css'), '.row')).toContain('border: 1px solid var(--le-neon-line);');
-    expect(regla(css('pages/CheckoutScreen.module.css'), '.summary')).toContain('border: 1px solid var(--le-neon-line);');
+    // 53.18 (lenguaje neón): el resumen de Checkout es la pieza de foco, con la línea fuerte.
+    expect(regla(css('pages/CheckoutScreen.module.css'), '.summary')).toContain('border: 1px solid var(--le-neon-line-strong);');
   });
 
   it('la chapa «listo» de Preparación sobre s2: sobre s3 daba 4,38:1 en claro (axe)', () => {

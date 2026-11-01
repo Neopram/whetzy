@@ -4,9 +4,13 @@
 .screen {
   min-height: 100dvh;
   display: grid;
-  place-items: center;
+  place-content: center;
+  justify-items: center;
+  gap: var(--le-space-md);
   padding: var(--le-space-xl) var(--le-space-md);
 }
+
+.piece { flex: none; }
 
 .card {
   width: 100%;

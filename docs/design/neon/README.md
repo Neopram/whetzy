@@ -56,10 +56,10 @@ Cada pantalla de `frontend/src/pages/` con la maqueta que la define:
 | Practicar (`PracticeScreen`) | `00` | 390, oscuro. **Construida con `00` (53.18, #384)** |
 | Quiz, resumen, fin de sesión y recuento (`QuizScreen`) | `00`, `02` | 390, oscuro. **Construido con `02` (53.18, #384)** |
 | Lección (`LessonScreen`) | `02` (salida) | 390, oscuro. **Construida con `02` (53.18, #384)** |
-| Certificación: simulacro, confirmar y resultado (`MockExamScreen`, `ReadinessScreen`) | `03` | 390, oscuro. **Simulacro construido con `03` (53.18, #384); Preparación (`ReadinessScreen`), pendiente** |
+| Certificación: simulacro, confirmar y resultado (`MockExamScreen`, `ReadinessScreen`) | `03` | 390, oscuro. **Simulacro construido con `03` (#387); Preparación con el lenguaje neón (ADR-89)** |
 | Estados comunes (botones, opción, chips, campos, barra) | `10` | 390, oscuro |
 
-**Sin maqueta** (25):
+**Sin maqueta** (25), **construidas con el lenguaje neón sin lámina previa (ADR-89, 2026-10-31)**:
 - acceso, correo verificado y contraseñas;
 - onboarding y prueba de nivel;
 - liga, duelo y perfil público;

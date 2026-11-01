@@ -15,7 +15,8 @@ import { GameIcon, TrackIcon } from '../components/common/AppIcon';
 
 const ICONOS = join(process.cwd(), 'public', 'iconos');
 const RAIZ = join(process.cwd(), '..');
-const DIRS = ['tracks', 'gamificacion', 'estados'];
+// 53.20: + las bibliotecas v2 y v3 (antes v2 se quedaba fuera de la regla de procedencia).
+const DIRS = ['tracks', 'gamificacion', 'estados', 'v2', 'v3'];
 // 53.2: el arte que no es icono (portadas y piezas 3D), con la misma regla de procedencia.
 const ARTE = join(process.cwd(), 'public', 'arte');
 const DIRS_ARTE = ['portadas', 'piezas'];
@@ -81,7 +82,8 @@ describe('iconos propios', () => {
     const tipo = src.slice(src.indexOf('export type DecorPieceName'), src.indexOf(';', src.indexOf('export type DecorPieceName')));
     const piezas = [...tipo.matchAll(/'([a-z_]+)'/g)].map((m) => m[1]);
     // 53.15: + los 18 objetos 3D v2 de docs/design/neon/v2/32-objetos-3d-v2.png.
-    expect(piezas).toHaveLength(30);
+    // 53.20: + los 32 objetos 3D v3 de docs/design/neon/v3/42-biblioteca-iconos-y-objetos-b.png.
+    expect(piezas).toHaveLength(62);
     const enDisco = new Set(readdirSync(join(ARTE, 'piezas')));
     expect(piezas.filter((n) => !enDisco.has(`${n}.webp`))).toEqual([]);
     const campos = [...src.slice(src.indexOf('COVER_ART')).matchAll(/'([a-zA-Z]+)'/g)].slice(0, 3).map((m) => m[1]);
@@ -96,6 +98,16 @@ describe('iconos propios', () => {
     const nombres = [...tipo.matchAll(/'([a-z_]+)'/g)].map((m) => m[1]);
     expect(nombres).toHaveLength(33);
     const enDisco = readdirSync(join(ICONOS, 'v2')).map((f) => f.replace(/\.webp$/, ''));
+    expect([...enDisco].sort()).toEqual([...nombres].sort());
+  });
+
+  // 53.20: la biblioteca de iconos de interfaz v3 entera (scripts/iconos/extraer_v3.sh).
+  it('cada nombre de IconV3 tiene su icono, y no sobra ninguno', () => {
+    const src = readFileSync(join(process.cwd(), 'src', 'components', 'common', 'AppIcon.tsx'), 'utf-8');
+    const tipo = src.slice(src.indexOf('export type IconV3Name'), src.indexOf(';', src.indexOf('export type IconV3Name')));
+    const nombres = [...tipo.matchAll(/'([a-z_]+)'/g)].map((m) => m[1]);
+    expect(nombres).toHaveLength(65);
+    const enDisco = readdirSync(join(ICONOS, 'v3')).map((f) => f.replace(/\.webp$/, ''));
     expect([...enDisco].sort()).toEqual([...nombres].sort());
   });
 

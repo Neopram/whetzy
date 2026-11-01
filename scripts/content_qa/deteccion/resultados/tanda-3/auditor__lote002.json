@@ -1,0 +1,17 @@
+{"reviewer": "auditor", "lote": 2, "bids": ["d0689","d0216","d0251","d0114","d0209","d0221","d0626","d0179","d0029","d0404","d0522","d0133","d0717","d0085","d0006"], "verdicts": [
+{"bid":"d0689","defecto":true,"severidad":"major","motivo":"Gemela de q110304_r004 y q430127_001: mismo escenario RAG y mismo hecho (contextual grounding checks)."},
+{"bid":"d0216","defecto":true,"severidad":"major","motivo":"Opciones genericas de una palabra (VM, Storage), relleno con coletilla ES ('en general', 'en este contexto'); EN omite 'Azure' en 'What is Monitor?'."},
+{"bid":"d0251","defecto":false,"severidad":"ninguna","motivo":"Sin fallos reales: una correcta, distractores claramente distintos, ES/EN coherentes."},
+{"bid":"d0114","defecto":true,"severidad":"major","motivo":"Plantilla: la correcta es la frase generica identica en decenas de vecinas (relacional, Synapse, Data Lake...), no comprueba nada propio de NoSQL; distractores absurdos."},
+{"bid":"d0209","defecto":true,"severidad":"major","motivo":"Distractores con coletillas de relleno ('en general', 'en este contexto', 'segun la especificacion'); plantilla de definicion corta."},
+{"bid":"d0221","defecto":true,"severidad":"minor","motivo":"Opciones de 1-3 palabras; coletilla 'de forma predeterminada' solo en ES y la explicacion la cita como 'por defecto'; incoherencia ES/EN."},
+{"bid":"d0626","defecto":false,"severidad":"ninguna","motivo":"Respuesta correcta y respaldada; distractores incorrectos; sin problemas de idioma."},
+{"bid":"d0179","defecto":true,"severidad":"major","motivo":"Plantilla: mismo enunciado y mismas cuatro opciones que muchas vecinas con solo cambiar el tema; no evalua nada de Data Factory."},
+{"bid":"d0029","defecto":true,"severidad":"major","motivo":"Plantilla pura: opciones genericas identicas a vecinas y explicacion vacia que no respalda la respuesta."},
+{"bid":"d0404","defecto":false,"severidad":"ninguna","motivo":"Logs ingestion API es correcta y las explicaciones respaldan los distractores; sin defectos."},
+{"bid":"d0522","defecto":true,"severidad":"blocker","motivo":"Item roto: question_es/en, correct_index y explicaciones son null; no hay enunciado ni respuesta, y ademas la opcion 3 coincide con la correcta de la vecina q110205mc019."},
+{"bid":"d0133","defecto":true,"severidad":"major","motivo":"Plantilla: opciones identicas a las vecinas y explicacion generica que no respalda la respuesta."},
+{"bid":"d0717","defecto":true,"severidad":"minor","motivo":"Distractores 2 y 3 casi duplicados y la correcta es claramente la mas larga y detallada, lo que la delata."},
+{"bid":"d0085","defecto":true,"severidad":"major","motivo":"Plantilla: opciones identicas a las vecinas con solo cambiar el tema; distractores absurdos."},
+{"bid":"d0006","defecto":true,"severidad":"major","motivo":"Plantilla con distractores absurdos; el distractor de videos de YouTube termina en punto, delatando forma distinta; explicacion generica sin contenido."}
+]}

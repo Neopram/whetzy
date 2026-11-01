@@ -1,5 +1,7 @@
 /* Informe de dominio público (ECONOMIA §2.3). Estrecho, como el certificado, y
-   con hoja de impresión: «Guardar como PDF» es la impresión del navegador. */
+   con hoja de impresión: «Guardar como PDF» es la impresión del navegador.
+   53.18 (lenguaje neón): cabecera con píldora y pieza 3D, tres fichas de cifras
+   grandes y una tarjeta por ruta. */
 
 .screen {
   display: flex;
@@ -11,35 +13,64 @@
   color: var(--le-text);
 }
 
-.header { display: grid; gap: var(--le-space-2xs); text-align: center; }
-.brand { color: var(--le-text-muted); font-size: var(--le-fs-sm); font-weight: var(--le-fw-bold); letter-spacing: var(--le-ls-caps); }
-.title { font-size: var(--le-fs-xl); font-weight: var(--le-fw-black); }
-.who { font-weight: var(--le-fw-semibold); }
-.muted { color: var(--le-text-muted); font-size: var(--le-fs-sm); text-align: center; }
+.header { position: relative; display: grid; gap: var(--le-space-xs); justify-items: start; padding-right: 7rem; }
+.piece { position: absolute; top: 0; right: 0; }
+.brand {
+  padding: var(--le-space-2xs) var(--le-space-sm);
+  border: 1px solid var(--le-neon-line);
+  border-radius: var(--le-radius-full);
+  color: var(--le-brand-text);
+  font-size: var(--le-fs-xs);
+  font-weight: var(--le-fw-bold);
+  letter-spacing: var(--le-ls-caps);
+  text-transform: uppercase;
+}
+.title {
+  font-size: var(--le-fs-3xl);
+  font-weight: var(--le-fw-black);
+  line-height: var(--le-lh-tight);
+  letter-spacing: var(--le-ls-heading);
+  text-wrap: balance;
+}
+.who { color: var(--le-text); font-size: var(--le-fs-md); font-weight: var(--le-fw-semibold); }
+.muted { color: var(--le-text-secondary); font-size: var(--le-fs-sm); }
+
+.emptyState { display: grid; justify-items: center; gap: var(--le-space-xs); padding: var(--le-space-xl) 0; text-align: center; }
+.emptyState .title { font-size: var(--le-fs-xl); }
 
 .stats {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: var(--le-space-xs);
+  gap: var(--le-space-sm);
   margin: 0;
 }
 
 .stats > div {
-  padding: var(--le-space-sm);
-  border: 1px solid var(--le-border);
-  border-radius: var(--le-radius-sm);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--le-space-2xs);
+  padding: var(--le-space-md) var(--le-space-xs);
+  border: 1px solid var(--le-neon-line);
+  border-radius: var(--le-radius-card);
+  background: var(--le-card-bg);
+  box-shadow: var(--le-shadow-inset), var(--le-neon-glow);
   text-align: center;
 }
 
-.stats dt { color: var(--le-text-secondary); font-size: var(--le-fs-xs); }
-.stats dd { margin: 0; font-size: var(--le-fs-lg); font-weight: var(--le-fw-bold); font-family: var(--le-font-mono); }
+/* Icono, cifra y etiqueta en pantalla; el DOM conserva dt antes que dd. */
+.stats > div > span { order: 0; }
+.stats dt { order: 2; color: var(--le-text-secondary); font-size: var(--le-fs-sm); }
+.stats dd { order: 1; margin: 0; color: var(--le-brand-text); font-size: var(--le-fs-3xl); font-weight: var(--le-fw-black); line-height: var(--le-lh-tight); font-variant-numeric: tabular-nums; }
 
 .tracks { list-style: none; display: grid; gap: var(--le-space-sm); margin: 0; padding: 0; }
 
 .track {
   padding: var(--le-space-sm) var(--le-space-md);
-  border: 1px solid var(--le-border);
-  border-radius: var(--le-radius-md);
+  border: 1px solid var(--le-neon-line);
+  border-radius: var(--le-radius-card);
+  background: var(--le-card-bg);
+  box-shadow: var(--le-shadow-inset), var(--le-neon-glow);
   break-inside: avoid;
 }
 
@@ -49,11 +80,12 @@
 .skills {
   margin: var(--le-space-xs) 0 0;
   padding-left: var(--le-space-md);
+  color: var(--le-text-secondary);
   font-size: var(--le-fs-sm);
   overflow-wrap: anywhere;
 }
 
-.note { color: var(--le-text-muted); font-size: var(--le-fs-xs); line-height: var(--le-lh-normal); }
+.note { color: var(--le-text-secondary); font-size: var(--le-fs-xs); line-height: var(--le-lh-normal); }
 
 /* Imprimir es el Button común (34.3); la clase queda para colocarlo y para ocultarlo al imprimir. */
 .print { align-self: center; }

@@ -13,6 +13,9 @@ import {
 } from '../services/playgroundDb';
 import styles from './PlaygroundScreen.module.css';
 import { Button } from '../components/common/Button';
+import { DecorPiece } from '../components/common/NeonArt';
+import { SettingsPopover } from '../components/layout/SettingsPopover';
+import { useOwnBar } from '../lib/ownBar';
 
 const MonacoCodeEditor = lazy(
   () => import('../components/quiz/MonacoCodeEditor').then((m) => ({ default: m.MonacoCodeEditor })),
@@ -162,6 +165,9 @@ export function PlaygroundScreen() {
     [activeRuntime],
   );
 
+  // 53.18 (lenguaje neón): pantalla de una sola tarea, con su barra propia (‹, título, ⚙).
+  useOwnBar(true);
+
   const runtimeReady = activeRuntime === 'js' || status === 'ready';
   const runtimeLoading = status === 'loading';
 
@@ -178,9 +184,10 @@ export function PlaygroundScreen() {
           onClick={() => setScreen(previousScreen === 'playground' ? 'home' : previousScreen)}
           aria-label={t('common.back')}
         >
-          <span aria-hidden="true">←</span>
+          <span aria-hidden="true">‹</span>
         </button>
         <h1 className={styles.title}>{t('playground.title')}</h1>
+        <SettingsPopover />
       </header>
 
       {seed && (
@@ -246,7 +253,10 @@ export function PlaygroundScreen() {
         {error && <pre className={styles.errorOutput}>{error}</pre>}
         {output && <pre className={styles.stdOutput}>{output}</pre>}
         {!output && !error && !isRunning && (
-          <p className={styles.placeholder}>{t('playground.runToSee')}</p>
+          <div className={styles.emptyOutput}>
+            <DecorPiece name="terminal" size={96} />
+            <p className={styles.placeholder}>{t('playground.runToSee')}</p>
+          </div>
         )}
       </div>
 

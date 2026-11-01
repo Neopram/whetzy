@@ -1,0 +1,22 @@
+{
+  "reviewer": "revisor-1",
+  "lote": 5,
+  "bids": ["d0101","d0503","d0106","d0246","d0199","d0509","d0014","d0644","d0677","d0665","d0075","d0220","d0640","d0004","d0379"],
+  "verdicts": [
+    {"bid": "d0101", "defecto": true, "severidad": "major", "motivo": "Plantilla: la correcta es la frase generica «Reduces operational complexity and improves process efficiency», identica en todo el banco y sin contenido propio del tema (Azure SQL/MI). Los distractores son absurdos, por lo que la clave es facil de adivinar."},
+    {"bid": "d0503", "defecto": true, "severidad": "blocker", "motivo": "Item sin enunciado (question_es/en null), sin correct_index y sin explicacion: no hay pregunta ni clave verificables."},
+    {"bid": "d0106", "defecto": true, "severidad": "major", "motivo": "Plantilla: la correcta es la frase generica «Reduces operational complexity and improves process efficiency», repetida en el banco para temas distintos; los distractores son absurdos."},
+    {"bid": "d0246", "defecto": true, "severidad": "major", "motivo": "Gemela de q110105_r003: ambas comprueban el mismo hecho (evaluar con registros reservados frente a usar los de entrenamiento). La clave es correcta pero el hecho es redundante en el banco."},
+    {"bid": "d0199", "defecto": true, "severidad": "major", "motivo": "Idioma: options_en estan en espanol («BD relacional», «Red», «BD NoSQL distribuida», «Almacenamiento en bloque»). Ademas es gemela de q4601031 («What is Cosmos DB?»), mismo hecho."},
+    {"bid": "d0509", "defecto": true, "severidad": "blocker", "motivo": "Item sin enunciado (question_es/en null), sin correct_index y sin explicacion: no hay pregunta ni clave verificables. La opcion 1 afirma una herramienta de busqueda web integrada de Bedrock que el item no permite comprobar."},
+    {"bid": "d0014", "defecto": true, "severidad": "major", "motivo": "Plantilla: la explicacion es relleno («la respuesta correcta es la opcion que describe con precision la funcionalidad principal»), y la correcta es la unica opcion sensata. Ademas la opcion 3 lleva punto final y las demas no: la forma delata la clave."},
+    {"bid": "d0644", "defecto": false, "severidad": "ninguna", "motivo": "Clave correcta (tasa de falsos positivos, menor es mejor); el recall, la accuracy y la precision no responden al enunciado. La opcion de precision «cuanto mas cerca de cero» es absurda pero no delata la clave."},
+    {"bid": "d0677", "defecto": false, "severidad": "ninguna", "motivo": "Clave correcta: la model card de SageMaker se exporta a PDF o se descarga. Los distractores (Clarify, A2I, CloudWatch) son incorrectos y tienen forma comparable."},
+    {"bid": "d0665", "defecto": false, "severidad": "ninguna", "motivo": "Clave correcta: Amazon Q Business ejecuta tareas rutinarias como pedir vacaciones o enviar invitaciones. Los distractores son incorrectos y no delatan la clave por forma."},
+    {"bid": "d0075", "defecto": true, "severidad": "major", "motivo": "Plantilla: la correcta es «X allows optimizing resources and improving efficiency through automation», frase generica con el nombre del tema pegado, repetida en el banco. Los distractores son tópicos vacios («descontinuada», «menos de 50 empleados»)."},
+    {"bid": "d0220", "defecto": true, "severidad": "major", "motivo": "Forma delatada: «Protocolo» y «VM» son opciones de una sola palabra frente a una frase larga como clave. ES: «Demuestra cumplimiento estandares» es agramatical (falta «de»). Hay ademas una pregunta ambigua sobre el nombre del producto."},
+    {"bid": "d0640", "defecto": true, "severidad": "minor", "motivo": "Pista leve de forma: la opcion correcta es la mas corta de las cuatro en ES y EN. El contenido de la clave es correcto y los distractores son defendibles como falsos."},
+    {"bid": "d0004", "defecto": true, "severidad": "major", "motivo": "Plantilla: la correcta es «allows optimizing resources and improving efficiency through automation», la misma frase generica del banco con el nombre del tema pegado. Ademas el distractor 3 es largo y lleva punto final, lo que delata la clave por forma."},
+    {"bid": "d0379", "defecto": false, "severidad": "ninguna", "motivo": "Clave correcta: NDCG pondera mas la caida de la caracteristica con mayor atribucion en entrenamiento. Los distractores son incorrectos y la explicacion es consistente con la definicion."}
+  ]
+}
