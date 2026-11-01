@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import logging
 import uuid
-from datetime import UTC, datetime
+from datetime import UTC, datetime, timedelta
 from typing import Any
 
 from fastapi import APIRouter, Depends, HTTPException, Request, status
@@ -62,16 +62,23 @@ async def handle_payout_completed(
 
     # Un payload firmado pero mal formado no debe devolver 500 (Paddle reintentaría sin fin):
     # una fecha ilegible cae a «ahora» con aviso; una sin zona se toma como UTC.
+    now = datetime.now(UTC)
     parsed: datetime | None = None
     if payout_date:
         try:
-            parsed = datetime.fromisoformat(str(payout_date))
-        except ValueError:
+            candidate = datetime.fromisoformat(str(payout_date))
+            if candidate.tzinfo is None:
+                candidate = candidate.replace(tzinfo=UTC)
+            parsed = candidate.astimezone(UTC)  # también falla con años y zonas extremos (OverflowError)
+        except (ValueError, OverflowError):
             logger.warning("payout.completed con payout_date ilegible %r: se usa la hora actual", payout_date)
+        else:
+            # Un pago no se hace antes de que existiera Whetzy ni más de un día en el futuro.
+            if not (datetime(2020, 1, 1, tzinfo=UTC) <= parsed <= now + timedelta(days=1)):
+                logger.warning("payout.completed con payout_date fuera de rango %r: se usa la hora actual", payout_date)
+                parsed = None
     if parsed is None:
-        parsed = datetime.now(UTC)
-    elif parsed.tzinfo is None:
-        parsed = parsed.replace(tzinfo=UTC)
+        parsed = now
 
     if amount_cents is not None and amount_cents != payout.earnings_cents:
         # Solo aviso: con los payouts apagados (H.25) no hay datos reales con los que decidir

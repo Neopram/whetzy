@@ -123,3 +123,18 @@ async def test_un_importe_distinto_avisa_pero_no_frena_el_cierre(
     await db_session.refresh(p)
     assert p.status == "completed"
     assert "999" in caplog.text and "1000" in caplog.text
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize(
+    "fecha", ["0001-01-01T00:00:00+05:00", "9999-12-31T23:59:59-05:00", "9999-12-31", "1999-12-31T00:00:00+00:00"]
+)
+async def test_una_fecha_extrema_o_fuera_de_rango_no_rompe_ni_se_guarda(db_session: AsyncSession, fecha: str) -> None:
+    ins = await _instructor(db_session)
+    p = await _payout(db_session, ins)
+    evt = _evt(p, ins)
+    evt["payout_date"] = fecha
+    await handle_payout_completed(evt, db_session)
+    await db_session.refresh(p)
+    assert p.status == "completed"
+    assert p.payout_date is not None and p.payout_date.year == datetime.now(UTC).year  # cayó a «ahora»
