@@ -102,3 +102,17 @@ El primero reproduce la puntuación completa desde los veredictos crudos.
 
 ¿Confirmas que Haiku escribe **y** revisa la producción pese al G1 rojo? Esa regla no la puede cambiar la
 sesión. Sin tu «sí» explícito, no hay lotes.
+
+## 11. Decisiones del 2026-11-01 (registro, no firma)
+
+- **Tu respuesta:** «ok procede únicamente Haiku». Tomo esto como tu confirmación de §10: Haiku escribe y revisa
+  sin Sonnet, pese al G1 rojo. Esta sección registra la decisión; no firma ADR ni cambia la tabla de modelos de
+  `CLAUDE.md` (H.57 y ADR-52 siguen como están).
+- **Presupuesto del piloto (decisión de la sesión por delegación):** tope orientativo de 3 M de tokens de
+  subagente para las 40 llamadas del piloto. El workflow no aplica tope automático; lo informo al terminar.
+- **Criterios de éxito del piloto (decisión de la sesión por delegación, fijados antes de ver resultados):**
+  8 de 10 lecciones sin defecto `blocker` ni `major` confirmado, y código que ejecuta y coincide con su salida
+  en las 10. Si no se cumple, se para y se informa; no se corrige la regla.
+- **Fuente:** corpus `cpython-docs` (PSF-2.0, `reusar`) descargado en `corpus/` (ignorado por git, ADR-46). Desbloquea
+  parte de H.50 para este piloto; no resuelve el resto del corpus.
+- **Lo que sigue sin decidir el dueño:** firma de ADR-90–92, procedencia fuera del repo, muestra de 40 marcas (§Fase 1).
