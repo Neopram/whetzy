@@ -171,6 +171,17 @@ describe('Panel del dueño (47.9)', () => {
     expect(options).toEqual([['plus', 'Pro'], ['pro', 'Pro Max']]);
   });
 
+  it('la ficha ofrece marcar la cuenta como interna y lo envía con su motivo (P0-D)', async () => {
+    render(<AdminScreen />);
+    await screen.findAllByTestId(/^kpi-/);
+    await openUserDetail();
+    expect(screen.queryByRole('button', { name: i18n.t('admin.users.actions.unmark_internal') })).toBeNull();
+    fireEvent.click(screen.getByRole('button', { name: i18n.t('admin.users.actions.mark_internal') }));
+    fireEvent.change(await screen.findByLabelText(i18n.t('admin.users.reason')), { target: { value: 'cuenta de pruebas' } });
+    fireEvent.click(screen.getByRole('button', { name: i18n.t('admin.users.confirm') }));
+    await waitFor(() => expect(posted.some((p) => p.endsWith('/actions/mark_internal'))).toBe(true));
+  });
+
   it('al cambiar el periodo no se quedan las cifras del anterior mientras carga (ronda 6)', async () => {
     render(<AdminScreen />);
     await screen.findAllByTestId(/^kpi-/);

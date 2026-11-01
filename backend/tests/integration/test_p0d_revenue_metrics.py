@@ -97,3 +97,18 @@ async def test_owner_marks_an_account_internal_and_it_leaves_the_numbers(client,
     assert (before["active_subscriptions"], after["active_subscriptions"]) == (1, 0)
     detail = (await client.get(f"{ADMIN}/users/{tester.id}", headers=_h(owner2fa))).json()
     assert detail["account"]["is_internal"] is True
+
+
+@pytest.mark.asyncio
+async def test_churn_numerator_skips_the_owner_and_internal_accounts(client, db_session, owner2fa):
+    """Revisión adversaria: el denominador ya los excluía; el numerador no."""
+    from datetime import UTC, datetime, timedelta
+
+    gone = datetime.now(UTC) - timedelta(days=1)
+    for internal in (False, True):
+        u = await _sub(db_session, "canceled", internal=internal)
+        u.subscription_expires_at = gone
+    owner2fa.subscription_status, owner2fa.subscription_expires_at = "canceled", gone
+    await db_session.commit()
+    churn = (await client.get(f"{ADMIN}/revenue/churn?window=30d&segment=all", headers=_h(owner2fa))).json()
+    assert churn["cancelled_subscriptions"] == 1

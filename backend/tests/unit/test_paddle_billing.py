@@ -919,3 +919,15 @@ async def test_the_paddle_grant_locks_the_user_before_looking(client, db_session
     body = _event("transaction.completed", _cert_txn(user, "trkLOCK", "txn_01lock"))
     assert (await _post(client, body)).status_code == 200
     assert order[:2] == [f"lock:{user.id}", "lookup"]
+
+
+@pytest.mark.asyncio
+async def test_a_paddle_trial_keeps_access_but_is_stored_as_trialing(client, db_session, user) -> None:
+    """Revisión adversaria (P0-D): la prueba de Paddle se guardaba como `active` y
+    las cifras del panel la contaban como de pago. El acceso no cambia."""
+    assert (await _post(client, _event("subscription.created", _sub(user.id, status="trialing")))).status_code == 200
+    await db_session.refresh(user)
+    assert (user.subscription_status, user.is_premium) == ("trialing", True)
+    assert (await _post(client, _event("subscription.updated", _sub(user.id)))).status_code == 200
+    await db_session.refresh(user)
+    assert (user.subscription_status, user.is_premium) == ("active", True)

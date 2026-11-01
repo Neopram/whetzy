@@ -206,7 +206,7 @@ export function UsersPanel({ initialUserId }: { initialUserId?: string } = {}) {
 
           <h4 className={styles.h4}>{t('admin.users.actionsTitle')}</h4>
           <div className={styles.actions}>
-            {ACTIONS.map((a) => (
+            {[...ACTIONS, detail.account.is_internal ? 'unmark_internal' as const : 'mark_internal' as const].map((a) => (
               <Button key={a} type="button" variant={a === 'suspend' ? 'danger' : 'secondary'} size="sm" onClick={() => setPending(a)} disabled={busy}>
                 {t(`admin.users.actions.${a}`)}
               </Button>

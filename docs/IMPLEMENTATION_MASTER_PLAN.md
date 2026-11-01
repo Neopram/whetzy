@@ -76,6 +76,26 @@ verde restaurado. Ningún punto está desplegado: `master` lo fusiona el dueño 
 | P1-C: registro de métricas, `/metrics` con token, `release` de Sentry, backend del Overview | **pendiente** | — |
 | Command Center (pantalla) | **en espera** del reskin (53.12/53.19) | — |
 
+### Revisión adversaria del diff (2026-11-01)
+
+Un revisor independiente leyó el diff entero. Reproduje cada hallazgo en el código antes de
+corregirlo, y cada arreglo tiene un test que se pone en rojo si se deshace:
+
+| Hallazgo | Arreglo |
+|---|---|
+| Nadie movía `user_sessions.last_activity`: la purga de 90 días borraba la sesión de quien la usa a diario y cortaba su token; el tope de 5 sesiones cerraba la más usada | `/auth/refresh` la actualiza (`test_b8_refresh_keeps_a_used_session_out_of_the_90_day_purge`) |
+| Las bajas contaban al dueño y a las internas en el numerador | `_real_users()` también ahí (`test_churn_numerator_skips_the_owner_and_internal_accounts`) |
+| Paddle guardaba una prueba como `active` y las cifras la contaban como de pago | se guarda `trialing`; el acceso no cambia y el aviso de renovación la sigue cubriendo (`test_a_paddle_trial_keeps_access_but_is_stored_as_trialing`) |
+| `mark_internal` no se podía usar desde el panel | botón en la ficha, con motivo (vitest «marcar la cuenta como interna») |
+| La exportación daba las respuestas del rival en un duelo y no incluía el boletín | fuera las del rival; el boletín sale por el correo |
+| Suspender no cerraba las sesiones de la lista | las revoca (`test_b8_suspending_closes_the_listed_sessions`) |
+
+Límites que quedan escritos, sin arreglar:
+- La exportación no tiene tope de tamaño: se arma entera en memoria.
+- `GET /export/data` escribe la fila de registro.
+- El relleno de la migración se comprobó a mano sobre Postgres 16 desechable, sin test automático.
+- El bloqueo consultivo de la purga (B6) no se ha probado ni a mano ni con un test.
+
 ## 2. Lo que cambia al desplegar (riesgos)
 
 1. **Migración aditiva** (tres columnas en `users`). El relleno marca suspendidas las cuentas

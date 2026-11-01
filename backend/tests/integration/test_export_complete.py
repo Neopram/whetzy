@@ -135,3 +135,27 @@ async def test_nulls_and_json_columns_keep_their_type(client, auth_headers, db_s
     [log] = data["tables"]["admin_action_log"]
     assert log["data"] == {"status": "suspended"}  # antes salía como texto repr
     assert data["profile"]["suspended_at"] is None  # antes salía "None"
+
+
+@pytest.mark.asyncio
+async def test_a_duel_exports_my_answers_not_my_opponents(client, auth_headers, db_session, user: User) -> None:
+    """Revisión adversaria: el duelo salía entero, con las respuestas del rival."""
+    from app.models.duel import Duel
+
+    other = await _stranger(db_session)
+    db_session.add(Duel(challenger_id=user.id, opponent_id=other.id, skill_id="sk",
+                        challenger_answers=[1], opponent_answers=[2]))
+    await db_session.commit()
+    [duel] = (await client.get(URL, headers=auth_headers)).json()["tables"]["duels"]
+    assert duel["challenger_answers"] == [1]
+    assert "opponent_answers" not in duel
+
+
+@pytest.mark.asyncio
+async def test_the_newsletter_subscription_is_exported_by_email(client, auth_headers, db_session, user: User) -> None:
+    from app.models.newsletter import NewsletterSubscriber
+
+    db_session.add(NewsletterSubscriber(email=user.email.upper(), language="es"))
+    await db_session.commit()
+    rows = (await client.get(URL, headers=auth_headers)).json()["tables"]["newsletter_subscribers"]
+    assert [r["language"] for r in rows] == ["es"]

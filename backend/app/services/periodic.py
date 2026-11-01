@@ -103,7 +103,8 @@ async def send_renewal_reminders(db: AsyncSession, now: datetime | None = None) 
             select(User).where(
                 and_(
                     User.is_active.is_(True),
-                    User.subscription_status == "active",
+                    # `trialing` también: el aviso antes del primer cobro tras la prueba.
+                    User.subscription_status.in_(("active", "trialing")),
                     User.subscription_provider.in_(RENEWAL_PROVIDERS),
                     User.subscription_expires_at > now,
                     User.subscription_expires_at <= now + timedelta(days=RENEWAL_NOTICE_DAYS),

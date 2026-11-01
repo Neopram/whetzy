@@ -215,3 +215,35 @@ async def test_admin_key_never_opens_without_a_configured_key(client, monkeypatc
     monkeypatch.setattr("app.core.config.settings.CONTENT_ADMIN_KEY", "")
     r = await client.post("/api/v1/content/qa", json={}, headers={"X-Admin-Key": ""})
     assert r.status_code == 403
+
+
+@pytest.mark.asyncio
+async def test_b8_refresh_keeps_a_used_session_out_of_the_90_day_purge(client, db_session, ana):
+    """Revisión adversaria: nadie movía `last_activity`; la purga de 90 días
+    borraba la sesión de quien la usa a diario y con ella cortaba su token."""
+    from datetime import timedelta
+
+    from app.services.periodic import purge_security_logs
+
+    tokens = (await _login(client, ana)).json()
+    [session] = (await db_session.execute(select(UserSession).where(UserSession.user_id == ana.id))).scalars()
+    session.last_activity = datetime.now(UTC) - timedelta(days=91)
+    await db_session.commit()
+
+    r = await client.post(f"{AUTH}/refresh", json={"refresh_token": tokens["refresh_token"]}, headers=_xff())
+    assert r.status_code == 200, r.text
+    deleted = await purge_security_logs(db_session)
+    assert deleted["user_sessions"] == 0
+    assert (await client.get(f"{AUTH}/me", headers=_bearer(r.json()["access_token"]))).status_code == 200
+
+
+@pytest.mark.asyncio
+async def test_b8_suspending_closes_the_listed_sessions(client, db_session, ana, owner2fa):
+    await _login(client, ana)
+    r = await client.post(
+        f"/api/v1/admin/users/{ana.id}/actions/suspend", json={"reason": "fraude"},
+        headers=_bearer(create_access_token(owner2fa.id)),
+    )
+    assert r.status_code == 200, r.text
+    rows = (await db_session.execute(select(UserSession.revoked).where(UserSession.user_id == ana.id))).scalars()
+    assert list(rows) == [True]
