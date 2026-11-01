@@ -1,9 +1,11 @@
 # Whetzy Command Center — arquitectura y plan
 
-**Estado (2026-11-01):** Slice 1 (el escritorio), Fase 0 (defectos críticos del panel) y Slice 2 en su
-modelo A (Content Studio **de solo lectura**) y Slice 5 (Academic Intelligence, también de solo lectura)
-están en el PR [Neopram/whetzy#363](https://github.com/Neopram/whetzy/pull/363), en borrador. Ya no queda
-ningún módulo «en construcción» en el lanzador; qué no existe y por qué está en §7. Contrato visual: `docs/Whetzy_Command_Center_Design_Spec.html`.
+**Estado (2026-11-01):** la Fase 0 (defectos críticos del panel), el escritorio (Slice 1), el Content Studio
+con borradores y parche descargable (Slices 2 y 3, **sin escritura**) y Academic Intelligence (Slice 5, solo
+lectura) están **fusionados** en `master` por el dueño
+([Neopram/whetzy#363](https://github.com/Neopram/whetzy/pull/363)). Lo siguiente y lo pospuesto está en la
+**serie 54** del ledger y en el **ADR-95** (decisiones del dueño del 2026-11-01); ver §7. Contrato visual:
+`docs/Whetzy_Command_Center_Design_Spec.html`.
 
 Este documento dice qué hay, dónde está y qué falta. Lo que no he comprobado en el código lo marca
 **[sin verificar]**.
@@ -106,7 +108,7 @@ Todo lo que sigue lo he leído en el código salvo lo marcado.
 - **Banco reservado de simulacros:** `MOCK_EXAM_RESERVED_POOL_ENABLED` (`core/config.py:338`) está en
   `False` por defecto.
 
-## 6. Content Studio: modelos de edición y decisión pendiente
+## 6. Content Studio: modelos de edición y decisión del dueño
 
 Implementado el modelo A (solo lectura). Tres modelos posibles:
 
@@ -115,7 +117,7 @@ Implementado el modelo A (solo lectura). Tres modelos posibles:
 | Qué hace | explorar el árbol, validar contra las guardas del repo, previsualizar como el alumno | A + generar un PR con el JSON cambiado | `PATCH` desde el panel |
 | Riesgo | ninguno | un PR de contenido llega a producción en el siguiente despliegue; necesita un credencial de escritura en GitHub | edita producción sin revisión ni vuelta al JSON (ver §5) |
 | Respeta «la IA propone, el humano valida» | sí | sí (el dueño fusiona) | solo si se añade un paso de revisión |
-| Estado | **hecho** (Slice 2) | sin empezar | no se construye |
+| Estado | **hecho** (Slices 2 y 3) | **rechazado por el dueño** (2026-11-01, ADR-95 #1) | no se construye |
 | Compatible con ADR-45 (`master` solo por el dueño) | sí | sí | **no** de forma natural |
 
 ### Qué hay hecho del modelo A
@@ -169,10 +171,11 @@ aplica y abre como PR. Es el mismo flujo que el modelo B pero sin dar permiso de
   no convierte la sugerencia de una IA en cambio (no hay ninguna IA en este flujo: propone un humano, valida
   el validador estructural y fusiona el dueño).
 
-Recomendación: **A ahora, B después**, y no construir C. Razón: C rompe la regla de que el repo es la
-fuente de verdad y deja contenido servido que ningún JSON respalda. **La elección entre A y B es del
-dueño** (B necesita decidir un credencial); la pregunta sigue abierta en el PR/sesión y no se empieza
-Content Studio hasta que se responda.
+**Decisión del dueño (2026-11-01, ADR-95 #1):** se queda el modelo A con borradores y **parche
+descargable**; el **B queda rechazado por ahora** y el C no se construye (rompe la regla de que el repo es
+la fuente de verdad y deja contenido servido que ningún JSON respalda). Por tanto el Command Center **no
+tiene ni pedirá permisos de escritura sobre producción ni capacidad de crear PR**: el propietario conserva el
+control de los cambios. No hay ningún credencial de GitHub que configurar.
 
 Discrepancia que el dueño debe aclarar antes de producir contenido nuevo: `CLAUDE.md` y el ADR-62/70
 hablan de contenido en espera, y el PR #382 menciona un ADR-85 que lo reanuda. **No he reconciliado**
@@ -206,11 +209,11 @@ solo dueño con 2FA, agregados, sin ningún id de persona.
 |---|---|---|
 | 0 | Defectos críticos del panel | hecho (PR #363) |
 | 1 | Shell: lanzador, ventanas, dock, paleta, enlaces profundos | hecho (PR #363) |
-| 2 | Content Studio de solo lectura (modelo A) | hecho (PR #363); B espera al dueño (§6) |
+| 2 | Content Studio de solo lectura (modelo A) | hecho (PR #363); modelo B rechazado por el dueño (ADR-95 #1) |
 | 3 | Versionado editorial: borradores, validación, efecto y parche (§6) | hecho, sin escritura (PR #363) |
-| 4 | Usuarios y confianza | sin empezar |
+| 4 | Usuarios y confianza | resuelta por la Slice 1 y la Fase 0; sin hueco que cerrar (ver abajo) |
 | 5 | Inteligencia académica (calibración Brier/ECE, estadísticas por `question_version`, mínimos de muestra) | hecho, solo lectura (PR #363) |
-| 6 | Negocio y operaciones | los módulos Negocio y Seguridad ya reúnen Ingresos, Economía, Operación y Seguridad (Slice 1); ver abajo |
+| 6 | Negocio y operaciones | los módulos Negocio y Seguridad ya reúnen Ingresos, Economía, Operación y Seguridad (Slice 1); lo pendiente es la serie 54 (ver abajo) |
 
 ### Las Slices 4 y 6: qué se entregó y qué no se inventa
 
@@ -225,10 +228,35 @@ solo dueño con 2FA, agregados, sin ningún id de persona.
   construir esos paneles sería inventar datos. Cada uno necesita primero su fuente (una integración
   contable, Search Console, una plataforma de experimentos) y una decisión del dueño.
 
+### Módulos pendientes de integración (serie 54, ADR-95)
+
+El dueño decidió el 2026-11-01 que estas capacidades **no salen de la visión** del Command Center, pero que
+**no se construye ningún panel sin una fuente de datos verificable** y que no se presentan estimaciones como
+datos. Cada una es una fila de la serie 54 en `docs/AUTONOMOUS_STATE.md`, y las bloqueadas están en
+`HUMAN-BLOCKED` hasta que el dueño aporte la fuente.
+
+| Módulo | Estado | Qué hace falta para construirlo | Fila |
+|---|---|---|---|
+| Costes de IA: registro | **prioritario** | Nada externo para registrar. El **coste** solo con un precio verificable (fuente y fecha) que aporta el dueño; sin él, `NULL` | 54.1 |
+| Costes de IA: lectura en Operación | tras 54.1 | Que haya datos registrados que mirar | 54.2 |
+| Contabilidad | pospuesto | Una fuente contable verificable, elegida por el dueño | 54.3 |
+| SEO | pospuesto | Una fuente verificable (p. ej. Search Console), elegida por el dueño | 54.4 |
+| Experimentos | pospuesto | Hoy existen solo la asignación determinista, `GET /experiments/flags` y los hooks (`docs/ab-framework.md`): faltan datos de resultados y una conclusión | 54.5 |
+| Riesgo y observabilidad | pospuesto | Definir qué decisión ayudaría a tomar y de qué fuente saldría | 54.6 |
+
+**Criterio de crecimiento (ADR-95 #5).** El Command Center crece según las necesidades reales de Whetzy, no
+por acumular pestañas, gráficos o funcionalidades. Una fila nueva se acepta si dice qué decisión concreta
+ayuda a tomar y con qué dato verificable; si no, no se añade.
+
+**Costes de IA, lo que se registrará y lo que no.** Proveedor, modelo, tokens de entrada y salida, latencia,
+errores y coste. **Sin `user_id` y sin el texto del prompt ni de la respuesta** (ADR-95 #8). Los tokens
+quedan en `NULL` si la API no los da, nunca en 0 ni estimados. No hay históricos anteriores al día en que
+se active el registro, y no se reconstruyen.
+
 
 ## 8. Lo que no cubre esta entrega
 
 - La regresión visual no se ha corrido (el contenedor no tiene el Chromium que pide Playwright 1.64).
-- El nivel 2 (`scripts/ci_local.sh`) no se ha corrido sobre `8074c236`.
+- Al fusionarse el PR #363, el nivel 2 local sobre el commit final no llegó a terminar (el contenedor se reinició dos veces); lo que sí se vio es el CI de GitHub sobre `4839b20e` (ver la descripción del PR).
 - Los 9 fallos de e2e y `check-prerender` del CI vienen de `master` (se reprodujeron en `master` limpio) y
   no son de este PR.
