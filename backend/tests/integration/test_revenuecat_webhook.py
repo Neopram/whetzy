@@ -266,3 +266,84 @@ async def test_get_subscription_reports_revenuecat_provider(client, user, db_ses
     r = await client.get(f"{BILLING}/subscription", headers=_h(_auth(user)))
     assert r.status_code == 200, r.text
     assert r.json()["subscription_provider"] == "revenuecat"
+
+
+# ── Un raíl no pisa a otro (P0-D, 2026-11-01) ─────────────────────────────────
+# Antes ningún manejador miraba `subscription_provider`: una caducidad de RevenueCat
+# le quitaba el acceso a quien paga por Paddle, y una compra móvil le cambiaba el
+# proveedor a quien ya tenía Paddle activo.
+
+
+async def _paddle_user(db_session, user, *, expires_in_days: int):
+    from datetime import UTC, datetime, timedelta
+
+    user.is_premium = True
+    user.subscription_tier = "pro"
+    user.subscription_status = "active"
+    user.subscription_provider = "paddle"
+    user.subscription_expires_at = datetime.now(UTC) + timedelta(days=expires_in_days)
+    await db_session.commit()
+
+
+async def test_revenuecat_expiration_does_not_touch_a_live_paddle_plan(client, user, db_session, monkeypatch):
+    monkeypatch.setattr("app.core.config.settings.REVENUECAT_WEBHOOK_AUTHORIZATION", FAKE_AUTH)
+    await _paddle_user(db_session, user, expires_in_days=20)
+
+    r = await client.post(
+        f"{BILLING}/revenuecat/webhook", content=_event("EXPIRATION", str(user.id)), headers=_rc_headers()
+    )
+
+    assert r.status_code == 200, r.text
+    await db_session.refresh(user)
+    assert (user.is_premium, user.subscription_status, user.subscription_provider) == (True, "active", "paddle")
+
+
+async def test_revenuecat_cancellation_does_not_touch_a_live_paddle_plan(client, user, db_session, monkeypatch):
+    monkeypatch.setattr("app.core.config.settings.REVENUECAT_WEBHOOK_AUTHORIZATION", FAKE_AUTH)
+    await _paddle_user(db_session, user, expires_in_days=20)
+
+    await client.post(
+        f"{BILLING}/revenuecat/webhook", content=_event("CANCELLATION", str(user.id)), headers=_rc_headers()
+    )
+
+    await db_session.refresh(user)
+    assert (user.subscription_status, user.subscription_provider) == ("active", "paddle")
+
+
+async def test_revenuecat_purchase_does_not_take_over_a_live_paddle_plan(client, user, db_session, monkeypatch):
+    monkeypatch.setattr("app.core.config.settings.REVENUECAT_WEBHOOK_AUTHORIZATION", FAKE_AUTH)
+    monkeypatch.setattr("app.core.config.settings.REVENUECAT_ENTITLEMENT_PLUS", ENTITLEMENT_PLUS)
+    await _paddle_user(db_session, user, expires_in_days=20)
+
+    await client.post(
+        f"{BILLING}/revenuecat/webhook",
+        content=_event(
+            "INITIAL_PURCHASE", str(user.id), entitlement_ids=[ENTITLEMENT_PLUS],
+            expiration_at_ms=int(time.time() * 1000) + 30 * 86400 * 1000,
+        ),
+        headers=_rc_headers(),
+    )
+
+    await db_session.refresh(user)
+    assert (user.subscription_provider, user.subscription_tier) == ("paddle", "pro")
+
+
+async def test_revenuecat_purchase_applies_when_the_other_rail_has_lapsed(client, user, db_session, monkeypatch):
+    """Un plan de Paddle ya vencido no bloquea una compra móvil legítima."""
+    monkeypatch.setattr("app.core.config.settings.REVENUECAT_WEBHOOK_AUTHORIZATION", FAKE_AUTH)
+    monkeypatch.setattr("app.core.config.settings.REVENUECAT_ENTITLEMENT_PLUS", ENTITLEMENT_PLUS)
+    await _paddle_user(db_session, user, expires_in_days=-3)
+    user.is_premium = False
+    await db_session.commit()
+
+    await client.post(
+        f"{BILLING}/revenuecat/webhook",
+        content=_event(
+            "INITIAL_PURCHASE", str(user.id), entitlement_ids=[ENTITLEMENT_PLUS],
+            expiration_at_ms=int(time.time() * 1000) + 30 * 86400 * 1000,
+        ),
+        headers=_rc_headers(),
+    )
+
+    await db_session.refresh(user)
+    assert (user.subscription_provider, user.is_premium) == ("revenuecat", True)

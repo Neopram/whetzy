@@ -145,6 +145,22 @@ async def explain(
         raise HTTPException(
             status.HTTP_503_SERVICE_UNAVAILABLE, detail=TUTOR_UNAVAILABLE
         ) from exc
+    except HTTPException:
+        # Un error ya explicado (p. ej. 4xx de la pregunta): no se sirvió nada.
+        await tutor_quota.release(db, current_user.id, day, token_estimate=token_estimate)
+        await db.commit()
+        raise
+    except Exception as exc:
+        # P1-A (2026-11-01): solo `HTTPStatusError` devolvía la reserva; cualquier
+        # otro fallo tras el commit de arriba (una respuesta mal formada del
+        # proveedor, un error de la base o del RAG) dejaba gastados una
+        # explicación y 12.000 tokens y el alumno veía un 500 sin explicación.
+        await tutor_quota.release(db, current_user.id, day, token_estimate=token_estimate)
+        await db.commit()
+        logger.exception("tutor_failed question=%s", payload.question_id)
+        raise HTTPException(
+            status.HTTP_503_SERVICE_UNAVAILABLE, detail=TUTOR_UNAVAILABLE
+        ) from exc
     # Solo cuenta lo que se sirvió: un fallo del proveedor no gasta cupo, y
     # tampoco lo hace el NullProvider al que cae un GuardedProvider
     # configurado cuando agota su cupo diario o falla la cadena entera
