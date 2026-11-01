@@ -13,15 +13,21 @@ puede validar sale como «no comprobado», nunca como «correcto».
 
 from __future__ import annotations
 
+import copy
+import difflib
 import json
 from dataclasses import dataclass
 from functools import lru_cache
 from pathlib import Path
 from typing import Any
 
+from sqlalchemy import func, select
+from sqlalchemy.ext.asyncio import AsyncSession
+
 from app.models.content import Question
+from app.models.session import Response, StudySession
 from app.services import content_qa
-from app.services.content_loader import ELO_TIER_PRIOR, _content_root
+from app.services.content_loader import ELO_TIER_PRIOR, _content_root, student_view
 
 SECTIONS = ("questions", "lessons", "glossary")
 
@@ -160,3 +166,196 @@ def read_file(rel: str) -> dict[str, Any]:
             for n, it in enumerate(items)
         ],
     }
+
+
+# ── Borradores: un cambio propuesto sobre un fichero, convertido en un parche ──────────────────
+#
+# El Studio no escribe nunca: ni en disco ni en la base. Un borrador es un conjunto de cambios
+# sobre campos permitidos de preguntas de elección; de él sale (1) su validación, (2) el efecto
+# que tendría al desplegarse y (3) un parche que el dueño aplica con `git apply` y abre como PR.
+
+# Solo lo que un revisor corrige a mano. Ni `id`, ni `skill_id`, ni el tipo, ni la dificultad:
+# cambiar el id sería crear otra pregunta, y la dificultad no tiene efecto si la pregunta ya se
+# calibró (el loader solo resiembra el Elo con `elo_updates == 0`).
+EDITABLE_FIELDS = (
+    "question_es", "question_en", "options_es", "options_en", "correct_index",
+    "explanation_es", "explanation_en", "source",
+)
+LIST_FIELDS = ("options_es", "options_en")
+MAX_EDITS = 50
+MAX_FIELD_CHARS = 5000
+MAX_OPTIONS = 8
+
+
+class StudioEditError(ValueError):
+    """Un borrador que no se puede aceptar. `code` es estable (la interfaz lo traduce)."""
+
+    def __init__(self, code: str, detail: str = "") -> None:
+        super().__init__(f"{code}: {detail}" if detail else code)
+        self.code = code
+        self.detail = detail
+
+
+def _clean_fields(fields: dict[str, Any]) -> dict[str, Any]:
+    if not fields:
+        raise StudioEditError("empty_edit")
+    for key, value in fields.items():
+        if key not in EDITABLE_FIELDS:
+            raise StudioEditError("field_not_editable", key)
+        if key in LIST_FIELDS:
+            ok = isinstance(value, list) and len(value) <= MAX_OPTIONS and all(isinstance(x, str) for x in value)
+            size = sum(len(x) for x in value) if ok else 0
+        elif key == "correct_index":
+            ok = isinstance(value, int) and not isinstance(value, bool)
+            size = 0
+        else:
+            ok = isinstance(value, str)
+            size = len(value) if ok else 0
+        if not ok:
+            raise StudioEditError("bad_value", key)
+        if size > MAX_FIELD_CHARS:
+            raise StudioEditError("too_long", key)
+    return dict(fields)
+
+
+@dataclass(frozen=True)
+class _Loaded:
+    text: str
+    payload: Any
+    container: list[Any]
+
+
+def _load_questions_file(rel: str) -> _Loaded:
+    """El fichero tal cual, y solo si reescribirlo no cambiaría nada más que el borrador."""
+    full = resolve_file(rel)
+    if Path(rel.replace("\\", "/")).parts[0] != "questions":
+        raise StudioEditError("section_not_editable")
+    raw = full.read_bytes()
+    if raw.startswith(b"\xef\xbb\xbf"):
+        raise StudioEditError("bom_not_supported")
+    text = raw.decode("utf-8")
+    payload = json.loads(text)
+    container = payload if isinstance(payload, list) else (payload or {}).get("questions")
+    if not isinstance(container, list):
+        raise StudioEditError("unknown_file_shape")
+    # Si el fichero no se reserializa idéntico, el parche arrastraría cambios de formato ajenos.
+    if json.dumps(payload, indent=2, ensure_ascii=False) + "\n" != text:
+        raise StudioEditError("not_canonical_format")
+    return _Loaded(text=text, payload=payload, container=container)
+
+
+def _item_at(loaded: _Loaded, index: int) -> dict[str, Any]:
+    if not 0 <= index < len(loaded.container) or not isinstance(loaded.container[index], dict):
+        raise StudioEditError("bad_index", str(index))
+    item: dict[str, Any] = loaded.container[index]
+    if item.get("type") not in CHOICE_TYPES:
+        raise StudioEditError("type_not_editable", str(item.get("type")))
+    return item
+
+
+def validate_edit(rel: str, index: int, fields: dict[str, Any]) -> dict[str, Any]:
+    """La validación estructural de la pregunta como quedaría con el cambio."""
+    loaded = _load_questions_file(rel)
+    item = _item_at(loaded, index)
+    return validate_item({**item, **_clean_fields(fields)})
+
+
+def _bumps_version(old: dict[str, Any], new: dict[str, Any]) -> bool:
+    try:
+        return student_view(old) != student_view(new)
+    except KeyError:
+        return True  # sin enunciado el loader ni la cargaría: tratarlo como cambio
+
+
+def build_patch(rel: str, edits: list[tuple[int, dict[str, Any]]]) -> dict[str, Any]:
+    """Parche `git apply`-able de los cambios, y qué cambia en cada pregunta. No toca nada."""
+    if len(edits) > MAX_EDITS:
+        raise StudioEditError("too_many_edits")
+    if len({i for i, _ in edits}) != len(edits):
+        raise StudioEditError("duplicate_index")
+    loaded = _load_questions_file(rel)
+    new_payload = copy.deepcopy(loaded.payload)
+    new_container: list[Any] = new_payload if isinstance(new_payload, list) else new_payload["questions"]
+    changes: list[dict[str, Any]] = []
+    for index, fields in sorted(edits, key=lambda e: e[0]):
+        clean = _clean_fields(fields)
+        old = _item_at(loaded, index)
+        changed = [k for k, v in clean.items() if old.get(k) != v]
+        if not changed:
+            continue  # un borrador que no cambia nada no genera nada
+        new = {**old, **clean}
+        new_container[index] = new
+        changes.append(
+            {
+                "index": index,
+                "id": str(old.get("id", "")),
+                "fields": changed,
+                "bumps_version": _bumps_version(old, new),
+            }
+        )
+    new_text = json.dumps(new_payload, indent=2, ensure_ascii=False) + "\n"
+    patch = "".join(
+        difflib.unified_diff(
+            loaded.text.splitlines(keepends=True),
+            new_text.splitlines(keepends=True),
+            fromfile=f"a/content/{rel}",
+            tofile=f"b/content/{rel}",
+        )
+    )
+    return {"patch": patch, "changes": changes}
+
+
+async def impact(db: AsyncSession, ids: list[str]) -> dict[str, dict[str, Any]]:
+    """Lo que la base sabe de esas preguntas: versión, si el Elo ya aprendió y cuántas respuestas
+    reales hay (sin «no lo sé»). Una pregunta que la base no tiene no sale."""
+    if not ids:
+        return {}
+    qs = (
+        await db.execute(
+            select(Question.id, Question.content_version, Question.elo_updates).where(Question.id.in_(ids))
+        )
+    ).all()
+    counts = dict(
+        (
+            await db.execute(
+                select(Response.question_id, func.count())
+                .join(StudySession, StudySession.id == Response.session_id)
+                .where(Response.question_id.in_(ids), Response.declared_unknown.is_(False))
+                .group_by(Response.question_id)
+            )
+        ).all()
+    )
+    return {
+        qid: {"content_version": cv, "elo_updates": eu, "responses": int(counts.get(qid, 0))}
+        for qid, cv, eu in qs
+    }
+
+
+def effects(change: dict[str, Any], known: dict[str, Any] | None) -> dict[str, Any]:
+    """Qué pasa con esa pregunta al desplegar el cambio. `notes` son códigos estables.
+
+    * `version_bump`: el loader sube `content_version` (de `from_version` a `to_version`).
+    * `old_responses_keep_old_version`: las respuestas ya dadas se quedan con la versión vieja.
+    * `calibration_not_reseeded`: el Elo ya aprendió (`elo_updates > 0`) y el loader no lo
+      resiembra: sigue calibrado para la pregunta anterior.
+    * `answer_key_changed`: cambia qué opción es la correcta.
+    """
+    notes: list[str] = []
+    from_version = known["content_version"] if known else None
+    if change["bumps_version"]:
+        notes.append("version_bump")
+        if known and known["responses"] > 0:
+            notes.append("old_responses_keep_old_version")
+        if known and known["elo_updates"] > 0:
+            notes.append("calibration_not_reseeded")
+    if "correct_index" in change["fields"]:
+        notes.append("answer_key_changed")
+    return {
+        "in_database": known is not None,
+        "from_version": from_version,
+        "to_version": from_version + 1 if (from_version is not None and change["bumps_version"]) else from_version,
+        "responses": known["responses"] if known else 0,
+        "elo_updates": known["elo_updates"] if known else 0,
+        "notes": notes,
+    }
+

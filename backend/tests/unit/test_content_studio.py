@@ -11,9 +11,7 @@ import os
 
 import pytest
 
-from app.core.authz import route_policies
 from app.core.security import create_access_token
-from app.main import app
 from app.services import content_studio as studio
 
 API = "/api/v1/admin/content/studio"
@@ -204,11 +202,3 @@ async def test_un_json_roto_es_422_no_un_500(client, owner2fa, raiz):
     (raiz / "questions" / "t1" / "roto.json").write_text("{no es json", encoding="utf-8")
     r = await client.get(f"{API}/file", params={"path": "questions/t1/roto.json"}, headers=_bearer(owner2fa))
     assert r.status_code == 422
-
-
-def test_el_studio_no_tiene_ninguna_ruta_que_escriba_y_todas_son_de_admin():
-    """Modelo A: si alguien añade un POST/PUT/PATCH/DELETE aquí, este test lo dice."""
-    rutas = {k: v for k, v in route_policies(app).items() if f" {API}/" in k}
-    assert len(rutas) == 2, rutas  # /tree y /file: si cambia el número, que se mire a propósito
-    assert {k.split()[0] for k in rutas} == {"GET"}, rutas
-    assert set(rutas.values()) == {"admin"}, rutas

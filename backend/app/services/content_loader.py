@@ -203,6 +203,28 @@ def seed_elo(q: dict[str, Any]) -> float:
     return ELO_TIER_PRIOR.get(q.get("difficulty_tier") or "medium", 1500.0)
 
 
+def student_view(q: dict[str, Any]) -> dict[str, Any]:
+    """Los campos de una pregunta que el alumno ve o que deciden si acertó. Cambiar cualquiera
+    en `content/` sube `content_version` al arrancar. Lo usa también el Content Studio para
+    avisar del efecto de un borrador antes de que exista: una sola definición, para que
+    el aviso y el loader no puedan discrepar."""
+    return {
+        "type": q.get("type", "mcq"),
+        "question_es": q["question_es"],
+        "question_en": q["question_en"],
+        "options_es": q.get("options_es"),
+        "options_en": q.get("options_en"),
+        "correct_index": q.get("correct_index"),
+        "correct_answer_es": q.get("correct_answer_es"),
+        "correct_answer_en": q.get("correct_answer_en"),
+        "code_es": q.get("code_es"),
+        "code_en": q.get("code_en"),
+        "interactive": q.get("interactive"),
+        "explanation_es": q.get("explanation_es", ""),
+        "explanation_en": q.get("explanation_en", ""),
+    }
+
+
 async def _upsert_question(db: AsyncSession, q: dict[str, Any]) -> bool:
     """Returns True if the question was ingested, False if skipped (unknown skill)."""
     skill = await db.get(Skill, q["skill_id"])
@@ -218,21 +240,7 @@ async def _upsert_question(db: AsyncSession, q: dict[str, Any]) -> bool:
     # el fichero, sube `content_version`: hasta el 2026-10-31 editar el JSON
     # reescribía la clave sin subir la versión, y `Response.question_version`
     # dejaba de decir qué versión respondió cada alumno.
-    incoming = {
-        "type": q.get("type", "mcq"),
-        "question_es": q["question_es"],
-        "question_en": q["question_en"],
-        "options_es": q.get("options_es"),
-        "options_en": q.get("options_en"),
-        "correct_index": q.get("correct_index"),
-        "correct_answer_es": q.get("correct_answer_es"),
-        "correct_answer_en": q.get("correct_answer_en"),
-        "code_es": q.get("code_es"),
-        "code_en": q.get("code_en"),
-        "interactive": q.get("interactive"),
-        "explanation_es": q.get("explanation_es", ""),
-        "explanation_en": q.get("explanation_en", ""),
-    }
+    incoming = student_view(q)
     changed = not is_new and any(getattr(question, k) != v for k, v in incoming.items())
     for k, v in incoming.items():
         setattr(question, k, v)
