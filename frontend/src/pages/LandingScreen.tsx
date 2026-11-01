@@ -277,8 +277,7 @@ export default function LandingScreen() {
               <HeroQuizDemo lang={lang} />
             </div>
             <div className={styles.heroArt} aria-hidden="true">
-              <DecorPiece name="nube_rayo" size={190} className={styles.heroArtCloud} />
-              <DecorPiece name="cubos_cristal" size={210} className={styles.heroArtCubes} />
+              <DecorPiece name="cubos_cristal" size={320} className={styles.heroArtCubes} />
             </div>
           </div>
         </div>
