@@ -1994,7 +1994,17 @@ export interface StudioFile {
   path: string;
   section: 'questions' | 'lessons' | 'glossary';
   validator: string;
-  items: { index: number; item: Record<string, unknown>; validation: StudioValidation | null }[];
+  items: { index: number; item: Record<string, unknown>; validation: StudioValidation | null; db: StudioDb | null }[];
+}
+/** Lo que la base sabe de una pregunta del fichero; `null` = la base no la tiene. */
+export interface StudioDb { content_version: number; elo_updates: number; responses: number }
+export interface StudioEffects {
+  in_database: boolean; from_version: number | null; to_version: number | null;
+  responses: number; elo_updates: number; notes: string[];
+}
+export interface StudioPatch {
+  patch: string;
+  changes: { index: number; id: string; fields: string[]; bumps_version: boolean; effects: StudioEffects }[];
 }
 export interface AcademicBin { lo: number; hi: number; n: number; predicted: number; observed: number }
 export interface AcademicModel { n: number; users: number; brier: number | null; ece: number | null; auc: number | null; enough: boolean; bins: AcademicBin[] }
@@ -2014,6 +2024,13 @@ export interface AdminLockouts { lockouts: { email: string; ip: string | null; f
 export interface AdminDeletions { deletions: { id: string; user_id: string; status: string; created_at: string | null; completed_at: string | null }[] }
 
 const seg = (s: AdminSegment) => `segment=${s}`;
+/** Cálculos sobre un borrador del Content Studio: son POST pero no guardan nada. */
+export const adminStudio = {
+  validate: (body: { path: string; index: number; fields: Record<string, unknown> }) =>
+    request<StudioValidation>('/admin/content/studio/validate', { method: 'POST', body: JSON.stringify(body) }),
+  diff: (body: { path: string; edits: { index: number; fields: Record<string, unknown> }[] }) =>
+    request<StudioPatch>('/admin/content/studio/diff', { method: 'POST', body: JSON.stringify(body) }),
+};
 export const adminData = {
   kpi: (s: AdminSegment) => request<AdminKpiDashboard>(`/admin/kpi/dashboard?${seg(s)}`),
   users: (r: AdminRange, s: AdminSegment) => request<AdminUsersActivity>(`/admin/metrics/users?range_days=${r}&${seg(s)}`),

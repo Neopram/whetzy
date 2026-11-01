@@ -90,8 +90,15 @@ def test_el_parche_se_aplica_con_git_y_deja_el_fichero_como_el_borrador(raiz, tm
 
 
 @needs_git
-def test_sobre_un_fichero_real_del_banco_el_parche_aplica_y_toca_solo_lo_editado(tmp_path):
-    original = (studio.content_root() / REAL).read_text(encoding="utf-8")
+def test_sobre_un_fichero_real_del_banco_el_parche_aplica_y_toca_solo_lo_editado(tmp_path, monkeypatch):
+    # Contenido real, pero una COPIA: si `build_patch` escribiera por error, no tocaría el repositorio
+    # (una mutación de prueba sí lo hizo el 2026-11-01 sobre mod0101_variables.json).
+    real = studio.content_root() / REAL
+    copia = tmp_path / "content"
+    (copia / REAL).parent.mkdir(parents=True)
+    (copia / REAL).write_bytes(real.read_bytes())
+    monkeypatch.setenv("CONTENT_DIR", str(copia))
+    original = (copia / REAL).read_text(encoding="utf-8")
     first = json.loads(original)
     first = first if isinstance(first, list) else first["questions"]
     new_text = first[0]["explanation_es"] + " (revisado)"

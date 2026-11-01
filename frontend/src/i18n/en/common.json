@@ -1811,6 +1811,45 @@
         "unsupported": "The preview does not support type “{{type}}” yet: the fields are shown as they are.",
         "explanation": "Explanation"
       },
+      "draft": {
+        "edit": "Edit this item",
+        "editing": "Editing",
+        "notEditable": "This question type cannot be edited from here yet.",
+        "dbInfo": "In the database: version {{version}}, {{responses}} real responses; the Elo has learned from {{updates}}.",
+        "unsaved": "Unsaved draft: it only exists in this window. Closing it discards it.",
+        "question_es": "Stem (ES)",
+        "question_en": "Stem (EN)",
+        "explanation_es": "Explanation (ES)",
+        "explanation_en": "Explanation (EN)",
+        "source": "Source",
+        "option": "Option {{n}} ({{lang}})",
+        "correctIndex": "Correct option",
+        "liveValidation": "Draft validation",
+        "patchTitle": "Draft patch",
+        "prepare": "Prepare patch",
+        "download": "Download .patch",
+        "copy": "Copy",
+        "copied": "Copied",
+        "discard": "Discard this file's draft",
+        "howTo": "Apply it with “git apply” from the repository root and open a PR. The Studio saves nothing.",
+        "noChanges": "The draft changes nothing: there is no patch.",
+        "effectsTitle": "Effect when deployed",
+        "noEffect": "It does not change what the learner sees: the version does not go up.",
+        "notInDb": "The database does not have this question yet: it would be new to the engine.",
+        "notes": {
+          "version_bump": "The version goes up: v{{from}} → v{{to}}.",
+          "version_bump_new": "The version goes up.",
+          "old_responses_keep_old_version": "{{n}} responses already given stay on the previous version.",
+          "calibration_not_reseeded": "The Elo already learned from {{n}} responses and the loader does not reseed it: it stays calibrated for the previous question.",
+          "answer_key_changed": "Which option is correct changes."
+        },
+        "errors": {
+          "generic": "The patch could not be prepared ({{code}}).",
+          "not_canonical_format": "This file is not in the bank's canonical format: editing it from here would drag formatting changes along. Edit it by hand.",
+          "type_not_editable": "This question type cannot be edited from here yet.",
+          "field_not_editable": "That field cannot be edited from here."
+        }
+      },
       "raw": "Show the item as it is in the file"
     },
     "academic": {

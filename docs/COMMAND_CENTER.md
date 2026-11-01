@@ -94,11 +94,13 @@ Todo lo que sigue lo he leído en el código salvo lo marcado.
   punto que lo **lea**. Hoy no se usa para nada; la Slice 5 sería su primer consumidor.
 - **Hay dos caminos de edición con efectos distintos:** el JSON del repo (se despliega) y
   `PATCH` de `content.py` (sube `content_version` en la base de datos, línea 83). Una edición por la API
-  **no vuelve al JSON**, y el siguiente arranque del loader puede pisarla. **[sin verificar]** el
-  comportamiento exacto del upsert cuando ambos difieren; hay que probarlo antes de abrir el editor.
-- **Calibración Elo en línea:** `Question.elo_rating`/`elo_updates` se calibran con las respuestas; **[sin
-  verificar]** que el loader no resiembre una pregunta con `elo_updates > 0`. Editar una pregunta
-  cambiando su dificultad invalida esa calibración y no puede hacerse en silencio.
+  **no vuelve al JSON**. Leído en `content_loader._upsert_question` (no ejecutado): en cada arranque el
+  loader escribe sobre la base los campos del fichero, así que la siguiente carga pisa la edición hecha por
+  la API y, al diferir, vuelve a subir `content_version`. Por eso el Studio no ofrece editar la base.
+- **Calibración Elo en línea:** `Question.elo_rating`/`elo_updates` se calibran con las respuestas. Leído en
+  el loader: solo se resiembra el Elo `if not question.elo_updates`. Es decir, editar una pregunta ya
+  calibrada **no** reajusta su Elo: sigue calibrado para la pregunta anterior. El Studio lo avisa antes de
+  que ocurra (`calibration_not_reseeded`) y no deja editar la dificultad, que en ese caso no tendría efecto.
 - **Ejecutables:** las soluciones de referencia de las preguntas ejecutables viven en
   `backend/tests/content/*.json`, no en `content/`. Un editor que solo mire `content/` las rompería.
 - **Banco reservado de simulacros:** `MOCK_EXAM_RESERVED_POOL_ENABLED` (`core/config.py:338`) está en
@@ -144,6 +146,29 @@ Implementado el modelo A (solo lectura). Tres modelos posibles:
   y parece un defecto real del banco **[sin confirmar con el dueño del contenido]**. Los 108
   `PLACEHOLDER_OPTION_*` son sobre todo siglas legítimas (VM, TCP, GET); no se han revisado uno a uno.
 
+### Slice 3: borradores, validación e impacto (sin escribir)
+
+El Studio sigue sin escribir nunca. Un **borrador** vive solo en la ventana (en memoria; la ventana avisa al
+cerrarse, es el primer uso real de `useWindowDirty`) y se convierte en un **parche `git apply`** que el dueño
+aplica y abre como PR. Es el mismo flujo que el modelo B pero sin dar permiso de escritura a producción.
+
+- **Campos editables** (lista cerrada en `content_studio.EDITABLE_FIELDS`): enunciado, opciones, opción
+  correcta, explicación y fuente, solo en preguntas `mcq`/`multiple_choice`. No `id`, `skill_id`, tipo ni
+  dificultad. El servidor aplica solo esos campos sobre el elemento original, así que no cambia el orden de
+  las claves ni escribe `1.0` como `1`.
+- **Parche limpio.** Medido: los 287 ficheros de preguntas se reserializan **byte a byte** con
+  `json.dumps(indent=2, ensure_ascii=False)` más salto final (286 con él, 1 sin él). Si un fichero no cumple
+  eso, el Studio **rechaza** generar el parche (`not_canonical_format`) en lugar de arrastrar cambios de
+  formato, y avisa. El fichero sin salto final tampoco se puede parchear desde aquí.
+- **Efecto al desplegar** (`student_view` se sacó del loader para que el aviso y el loader sean una sola
+  definición): sube `content_version` (de vN a vN+1); las respuestas ya dadas se quedan con la versión
+  anterior; el Elo calibrado no se resiembra; cambia la opción correcta.
+- **Rutas:** `POST /admin/content/studio/validate` y `/diff`. Son POST pero cálculos puros; un test comprueba
+  que ni el fichero ni la base cambian, y otro fija el conjunto exacto de 4 rutas del Studio.
+- **Qué no hace:** no edita lecciones ni glosario, ni preguntas ejecutables; no aplica el parche ni abre el PR;
+  no convierte la sugerencia de una IA en cambio (no hay ninguna IA en este flujo: propone un humano, valida
+  el validador estructural y fusiona el dueño).
+
 Recomendación: **A ahora, B después**, y no construir C. Razón: C rompe la regla de que el repo es la
 fuente de verdad y deja contenido servido que ningún JSON respalda. **La elección entre A y B es del
 dueño** (B necesita decidir un credencial); la pregunta sigue abierta en el PR/sesión y no se empieza
@@ -182,7 +207,7 @@ solo dueño con 2FA, agregados, sin ningún id de persona.
 | 0 | Defectos críticos del panel | hecho (PR #363) |
 | 1 | Shell: lanzador, ventanas, dock, paleta, enlaces profundos | hecho (PR #363) |
 | 2 | Content Studio de solo lectura (modelo A) | hecho (PR #363); B espera al dueño (§6) |
-| 3 | Versionado editorial | sin empezar |
+| 3 | Versionado editorial: borradores, validación, efecto y parche (§6) | hecho, sin escritura (PR #363) |
 | 4 | Usuarios y confianza | sin empezar |
 | 5 | Inteligencia académica (calibración Brier/ECE, estadísticas por `question_version`, mínimos de muestra) | hecho, solo lectura (PR #363) |
 | 6 | Negocio y operaciones | los módulos Negocio y Seguridad ya reúnen Ingresos, Economía, Operación y Seguridad (Slice 1); ver abajo |

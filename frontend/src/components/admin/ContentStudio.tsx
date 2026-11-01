@@ -5,6 +5,8 @@ import { Loading } from '../common/Loading';
 import { ErrorState } from '../common/ErrorState';
 import { SourceLine } from '../quiz/SourceLine';
 import { Chip } from './AdminWidgets';
+import { DraftForm, PatchPanel, isEditable, useLiveValidation, withField, type Draft } from './ContentDraft';
+import { useWindowDirty } from '../command/deskContext';
 import { useApi } from '../../hooks/useApi';
 import { adminData, type StudioFile, type StudioTree, type StudioValidation } from '../../services/api';
 import styles from './ContentStudio.module.css';
@@ -50,6 +52,19 @@ export function ContentStudio({ guard }: { guard: <T>(p: Promise<T>) => Promise<
   const [filter, setFilter] = useState('');
   const [path, setPath] = useState<string | null>(null);
   const [index, setIndex] = useState<number | null>(null);
+  // Borradores: en memoria y por fichero → pregunta → campos cambiados. Nada se guarda; la ventana
+  // avisa al cerrarse mientras haya alguno (useWindowDirty).
+  const [drafts, setDrafts] = useState<Record<string, Record<number, Draft>>>({});
+  useWindowDirty(Object.values(drafts).some((f) => Object.keys(f).length > 0));
+  const setField = (p: string, i: number, item: Record<string, unknown>, field: string, value: unknown) =>
+    setDrafts((all) => {
+      const next = withField(all[p]?.[i] ?? {}, item, field, value);
+      const file = { ...all[p] };
+      if (Object.keys(next).length > 0) file[i] = next;
+      else delete file[i];
+      return { ...all, [p]: file };
+    });
+  const discard = (p: string) => setDrafts(({ [p]: _gone, ...rest }) => rest);
 
   const file = useApi<StudioFile | null>(() => (path ? guard(adminData.studioFile(path)) : Promise.resolve(null)), [path]);
 
@@ -133,6 +148,7 @@ export function ContentStudio({ guard }: { guard: <T>(p: Promise<T>) => Promise<
                     >
                       <span className={styles.name}>{itemLabel(r)}</span>
                       <span className={styles.count}>{str(r.item.type)}</span>
+                      {path && drafts[path]?.[r.index] && <Chip tone="warn">{t('command.studio.draft.editing')}</Chip>}
                       {r.validation && (r.validation.checked ? (
                         <Chip tone={tone(r.validation)}>{t('command.studio.warnings', { count: r.validation.issues.length })}</Chip>
                       ) : (
@@ -148,23 +164,39 @@ export function ContentStudio({ guard }: { guard: <T>(p: Promise<T>) => Promise<
 
         <section className={styles.inspector}>
           {file.data && !selected && <p className={styles.muted}>{t('command.studio.pickItem')}</p>}
-          {file.data && selected && <Inspector row={selected} validator={file.data.validator} section={file.data.section} />}
+          {file.data && selected && (
+            <Inspector
+              key={`${file.data.path}:${selected.index}`} row={selected} validator={file.data.validator} section={file.data.section}
+              path={file.data.path} draft={drafts[file.data.path]?.[selected.index] ?? {}}
+              onField={(field, value) => setField(file.data!.path, selected.index, selected.item, field, value)}
+            />
+          )}
+          {file.data && Object.keys(drafts[file.data.path] ?? {}).length > 0 && (
+            <PatchPanel path={file.data.path} drafts={drafts[file.data.path]} onDiscard={() => discard(file.data!.path)} />
+          )}
         </section>
       </div>
     </div>
   );
 }
 
-function Inspector({ row, validator, section }: { row: Row; validator: string; section: Section }) {
+function Inspector({ row, validator, section, path, draft, onField }: {
+  row: Row; validator: string; section: Section; path: string; draft: Draft; onField: (field: string, value: unknown) => void;
+}) {
   const { t, i18n } = useTranslation();
   const [lang, setLang] = useState<Lang>(i18n.language === 'en' ? 'en' : 'es');
-  const v = row.validation;
+  const [editing, setEditing] = useState(false);
+  const live = useLiveValidation(path, row.index, draft);
+  // Con borrador, la validación y la vista previa son las del borrador; sin él, las del fichero.
+  const v = Object.keys(draft).length > 0 ? live.value : row.validation;
+  const merged = { ...row.item, ...draft };
   return (
     <div className={styles.detail}>
       {section === 'questions' && (
         <>
           <div className={styles.validation}>
-            <h3 className={styles.dir}>{t('command.studio.validation.title')}</h3>
+            <h3 className={styles.dir}>{Object.keys(draft).length > 0 ? t('command.studio.draft.liveValidation') : t('command.studio.validation.title')}</h3>
+            {live.error && <p role="alert" className={styles.warn}>{t(`command.studio.draft.errors.${live.error}`, { defaultValue: t('command.studio.draft.errors.generic', { code: live.error }) })}</p>}
             {v && !v.checked && <p className={styles.muted}>{t('command.studio.validation.notChecked', { type: str(row.item.type) })}</p>}
             {v?.checked && v.issues.length === 0 && <p>{t('command.studio.validation.none')}</p>}
             {v?.checked && v.issues.length > 0 && (
@@ -192,7 +224,20 @@ function Inspector({ row, validator, section }: { row: Row; validator: string; s
               ))}
             </div>
           </div>
-          <QuestionPreview item={row.item} lang={lang} />
+          <QuestionPreview item={merged} lang={lang} />
+          {row.db && (
+            <p className={styles.caveat}>{t('command.studio.draft.dbInfo', { version: row.db.content_version, responses: row.db.responses, updates: row.db.elo_updates })}</p>
+          )}
+          {isEditable(row.item) ? (
+            <div>
+              <Button type="button" size="sm" variant="secondary" aria-pressed={editing} onClick={() => setEditing((e) => !e)}>
+                {editing ? t('command.studio.draft.editing') : t('command.studio.draft.edit')}
+              </Button>
+              {editing && <DraftForm item={row.item} draft={draft} onField={onField} />}
+            </div>
+          ) : (
+            <p className={styles.muted}>{t('command.studio.draft.notEditable')}</p>
+          )}
         </>
       )}
       <details className={styles.raw}>

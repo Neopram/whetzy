@@ -1811,6 +1811,45 @@
         "unsupported": "La vista previa aún no soporta el tipo «{{type}}»: se muestran los campos tal cual.",
         "explanation": "Explicación"
       },
+      "draft": {
+        "edit": "Editar este elemento",
+        "editing": "Editando",
+        "notEditable": "Este tipo de pregunta todavía no se edita desde aquí.",
+        "dbInfo": "En la base: versión {{version}}, {{responses}} respuestas reales; el Elo ha aprendido de {{updates}}.",
+        "unsaved": "Borrador sin guardar: solo existe en esta ventana. Si la cierras, se pierde.",
+        "question_es": "Enunciado (ES)",
+        "question_en": "Enunciado (EN)",
+        "explanation_es": "Explicación (ES)",
+        "explanation_en": "Explicación (EN)",
+        "source": "Fuente",
+        "option": "Opción {{n}} ({{lang}})",
+        "correctIndex": "Opción correcta",
+        "liveValidation": "Validación del borrador",
+        "patchTitle": "Parche del borrador",
+        "prepare": "Preparar parche",
+        "download": "Descargar .patch",
+        "copy": "Copiar",
+        "copied": "Copiado",
+        "discard": "Descartar el borrador de este fichero",
+        "howTo": "Aplícalo con «git apply» desde la raíz del repositorio y abre un PR. El Studio no guarda nada.",
+        "noChanges": "El borrador no cambia nada: no hay parche.",
+        "effectsTitle": "Efecto al desplegar",
+        "noEffect": "No cambia lo que ve el alumno: no sube la versión.",
+        "notInDb": "La base todavía no tiene esta pregunta: sería nueva para el motor.",
+        "notes": {
+          "version_bump": "Sube la versión: v{{from}} → v{{to}}.",
+          "version_bump_new": "Sube la versión.",
+          "old_responses_keep_old_version": "{{n}} respuestas ya dadas se quedan con la versión anterior.",
+          "calibration_not_reseeded": "El Elo ya aprendió de {{n}} respuestas y el cargador no lo resiembra: sigue calibrado para la pregunta anterior.",
+          "answer_key_changed": "Cambia qué opción es la correcta."
+        },
+        "errors": {
+          "generic": "No se pudo preparar el parche ({{code}}).",
+          "not_canonical_format": "Este fichero no está en el formato canónico del banco: editarlo desde aquí arrastraría cambios de formato. Edítalo a mano.",
+          "type_not_editable": "Este tipo de pregunta todavía no se edita desde aquí.",
+          "field_not_editable": "Ese campo no se puede editar desde aquí."
+        }
+      },
       "raw": "Ver el elemento tal como está en el fichero"
     },
     "academic": {

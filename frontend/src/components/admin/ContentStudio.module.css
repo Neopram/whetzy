@@ -144,6 +144,19 @@
   overflow-wrap: anywhere;
 }
 
+/* Borradores (Slice 3) */
+.form { display: grid; gap: var(--le-space-sm); margin-top: var(--le-space-sm); }
+
+.field { display: grid; gap: var(--le-space-2xs); }
+
+.field label { font-size: var(--le-fs-sm); font-weight: var(--le-fw-bold); color: var(--le-text-secondary); }
+
+textarea.input { min-height: 4.5rem; padding: var(--le-space-sm) var(--le-space-md); resize: vertical; }
+
+select.input { padding: 0 var(--le-space-md); }
+
+.patch { display: grid; gap: var(--le-space-sm); padding: var(--le-space-md); border: 1px solid var(--le-gold); border-radius: var(--le-radius-card); }
+
 @media (max-width: 1100px) {
   .cols { grid-template-columns: 1fr; }
 }

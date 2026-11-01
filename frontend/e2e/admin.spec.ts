@@ -151,17 +151,34 @@ for (const width of [390, 1280]) {
     await registerUser(page, { username: uniqueUsername('e2e_studio_'), displayName: 'Dueño' });
     await serveAdminBodies(page);
     await page.goto('/admin');
+    // El borrador: validar y pedir el parche son cálculos del servidor; aquí responden fixtures.
+    await page.route('**/api/v1/admin/content/studio/validate', (r) =>
+      r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ checked: true, reason: null, issues: [] }) }));
+    await page.route('**/api/v1/admin/content/studio/diff', (r) =>
+      r.fulfill({
+        status: 200, contentType: 'application/json',
+        body: JSON.stringify({
+          patch: '--- a/content/x.json\n+++ b/content/x.json\n@@ -1 +1 @@\n-a\n+b\n',
+          changes: [{ index: 0, id: 'q010101001', fields: ['source'], bumps_version: false, effects: { in_database: true, from_version: 2, to_version: 2, responses: 64, elo_updates: 64, notes: [] } }],
+        }),
+      }));
     await openAdminModule(page, 'contentStudio');
     await page.locator('[data-studio-file^="questions/"]').first().click();
     await page.locator('[data-studio-item]').first().click();
     await expect(page.locator('[data-preview="choice"]')).toBeVisible();
+    // Con el formulario del borrador y el parche a la vista: la parte más densa de la pantalla.
+    await page.getByRole('button', { name: 'Editar este elemento' }).click();
+    await page.getByLabel('Fuente', { exact: true }).fill('otra fuente');
+    await page.getByRole('button', { name: 'Preparar parche' }).click();
+    await expect(page.locator('[data-patch-text]')).toBeVisible();
     await expect(page.getByText(/undefined|NaN/)).toHaveCount(0);
     await waitForAnimations(page);
     const axe = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa']).analyze();
     expect(axe.violations, formatViolations(axe.violations)).toHaveLength(0);
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
-    // Solo lectura: nada de lo que hay en pantalla guarda.
-    await expect(page.getByRole('button', { name: /guardar|publicar|save|publish/i })).toHaveCount(0);
+    // Nada de lo que hay en las ventanas guarda ni publica. Se mira dentro de <main>: el botón de la
+    // ventana en el dock se llama «… Cambios sin guardar» mientras hay borrador, y eso no es una acción.
+    await expect(page.getByRole('main').getByRole('button', { name: /guardar|publicar|save|publish/i })).toHaveCount(0);
   });
 }
 
