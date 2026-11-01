@@ -1,0 +1,137 @@
+"""Exportación RGPD completa (P0-C, 2026-11-01).
+
+`test_export.py` fija el contrato de la versión 1 (seis apartados). Aquí:
+
+1. toda tabla con clave a `users` está clasificada (sale o se dice por qué no);
+2. lo que antes faltaba sale (créditos, sesiones, avisos, intentos de login…);
+3. ningún secreto sale, ni el dato de otra persona (quién reportó, el titular);
+4. cada exportación queda registrada y no toca el estado de la cuenta.
+"""
+
+from __future__ import annotations
+
+import uuid
+from datetime import UTC, datetime
+
+import pytest
+from sqlalchemy import select
+
+from app.models.admin import AdminActionLog, GDPRRequest
+from app.models.auth import LoginAttempt, RefreshToken, User2FA
+from app.models.economy import CreditLedger
+from app.models.moderation import UserBlock, UserReport
+from app.models.push_subscription import PushSubscription
+from app.models.user import User
+from app.services import account_lifecycle, data_export
+
+URL = "/api/v1/export/data"
+TOTP_SECRET = "JBSWY3DPEHPK3PXPSECRETO"
+TOKEN_HASH = "f" * 64
+PUSH_AUTH = "clave-auth-del-navegador"
+
+
+def test_every_user_table_is_classified_for_export() -> None:
+    tables = data_export.user_tables()
+    exported, excluded = set(data_export.EXPORTED), set(data_export.EXCLUDED)
+    assert not exported & excluded
+    unclassified = sorted(set(tables) - exported - excluded)
+    stale = sorted((exported | excluded) - set(tables))
+    assert not unclassified, (
+        f"tablas con clave a users sin clasificar para la exportación RGPD: {unclassified}. "
+        "Añádelas a EXPORTED (con su Rule) o a EXCLUDED (con el motivo) en services/data_export.py"
+    )
+    assert not stale, f"clasificadas pero ya no existen: {stale}"
+    for name, rule in data_export.EXPORTED.items():
+        assert set(rule.match) <= set(tables[name]), (name, rule.match, tables[name])
+
+
+async def _stranger(db) -> User:
+    u = User(
+        id=uuid.uuid4(), email=f"otra-{uuid.uuid4().hex[:6]}@whetzy.test",
+        username=f"otra{uuid.uuid4().hex[:6]}", hashed_password="x", display_name="Otra", language="es",
+    )
+    db.add(u)
+    await db.commit()
+    return u
+
+
+@pytest.fixture
+async def seeded(db_session, user: User, owner: User):
+    other = await _stranger(db_session)
+    now = datetime.now(UTC)
+    db_session.add_all([
+        User2FA(user_id=user.id, secret_key=TOTP_SECRET, backup_codes=["c" * 64], enabled=True),
+        RefreshToken(user_id=user.id, token_hash=TOKEN_HASH, family_id=uuid.uuid4(), expires_at=now),
+        PushSubscription(user_id=user.id, endpoint="https://push.example/x", p256dh="p" * 20, auth=PUSH_AUTH),
+        CreditLedger(user_id=user.id, amount=300, reason="referral", idempotency_key=f"k-{uuid.uuid4()}"),
+        LoginAttempt(email=user.email, ip="203.0.113.4", success=False, created_at=now),
+        # Otra persona la reporta y la bloquea; ella bloquea a otra.
+        UserReport(reporter_id=other.id, reported_id=user.id, reason="spam", context="duel"),
+        UserBlock(blocker_id=other.id, blocked_id=user.id),
+        UserBlock(blocker_id=user.id, blocked_id=other.id),
+        AdminActionLog(actor_id=owner.id, target_user_id=user.id, action="view", ip="198.51.100.200"),
+    ])
+    await db_session.commit()
+    return other
+
+
+@pytest.mark.asyncio
+async def test_tables_that_used_to_be_missing_are_exported(client, auth_headers, seeded) -> None:
+    data = (await client.get(URL, headers=auth_headers)).json()
+    tables = data["tables"]
+    assert [r["amount"] for r in tables["credit_ledger"]] == [300]
+    assert [r["endpoint"] for r in tables["push_subscriptions"]] == ["https://push.example/x"]
+    assert [r["ip"] for r in tables["login_attempts"]] == ["203.0.113.4"]
+    assert [r["enabled"] for r in tables["user_2fa"]] == [True]
+    assert len(tables["refresh_tokens"]) == 1
+    assert [r["action"] for r in tables["admin_action_log"]] == ["view"]
+    assert data["export_meta"]["version"] == 2
+    assert set(data["export_meta"]["excluded_tables"]) == set(data_export.EXCLUDED)
+
+
+@pytest.mark.asyncio
+async def test_no_secret_ever_leaves(client, auth_headers, seeded) -> None:
+    text = (await client.get(URL, headers=auth_headers)).text
+    for secret in (TOTP_SECRET, TOKEN_HASH, PUSH_AUTH, "c" * 64):
+        assert secret not in text
+    for column in data_export.SECRET_COLUMNS:
+        assert f'"{column}"' not in text
+
+
+@pytest.mark.asyncio
+async def test_other_peoples_data_stays_out(client, auth_headers, seeded, owner: User, user: User) -> None:
+    other = seeded
+    data = (await client.get(URL, headers=auth_headers)).json()
+    [report] = data["tables"]["user_reports"]
+    assert "reporter_id" not in report and report["reported_id"] == str(user.id)
+    # Solo el bloqueo que hizo ella; el que le hicieron diría quién.
+    assert [b["blocked_id"] for b in data["tables"]["user_blocks"]] == [str(other.id)]
+    [log] = data["tables"]["admin_action_log"]
+    assert "actor_id" not in log and "ip" not in log
+    text = str(data)
+    assert str(owner.id) not in text and "198.51.100.200" not in text
+
+
+@pytest.mark.asyncio
+async def test_each_export_is_recorded_and_keeps_the_account_active(
+    client, auth_headers, db_session, user: User
+) -> None:
+    assert (await client.get(URL, headers=auth_headers)).status_code == 200
+    assert (await client.get(URL, headers=auth_headers)).status_code == 200
+    rows = (await db_session.execute(
+        select(GDPRRequest.request_type, GDPRRequest.status).where(GDPRRequest.user_id == user.id)
+    )).all()
+    assert rows == [("export", "completed"), ("export", "completed")]
+    await db_session.refresh(user)
+    assert (await account_lifecycle.account_state(db_session, user)).label == "active"
+
+
+@pytest.mark.asyncio
+async def test_nulls_and_json_columns_keep_their_type(client, auth_headers, db_session, user: User, owner) -> None:
+    db_session.add(AdminActionLog(actor_id=owner.id, target_user_id=user.id, action="suspend",
+                                  reason="r", data={"status": "suspended"}))
+    await db_session.commit()
+    data = (await client.get(URL, headers=auth_headers)).json()
+    [log] = data["tables"]["admin_action_log"]
+    assert log["data"] == {"status": "suspended"}  # antes salía como texto repr
+    assert data["profile"]["suspended_at"] is None  # antes salía "None"

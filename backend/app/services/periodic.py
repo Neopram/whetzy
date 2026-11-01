@@ -348,6 +348,30 @@ async def purge_security_logs(db: AsyncSession, now: datetime | None = None) -> 
         .execution_options(synchronize_session="fetch")
     )
     deleted["campaign_clicks_browser"] = int(getattr(result, "rowcount", 0) or 0)
+
+    # P0-C (2026-11-01): la fila del registro de administración se queda (es la
+    # prueba de qué hizo el titular), la IP no pasa de los 90 días (ADR-58).
+    from app.models.admin import AdminActionLog
+
+    result = await db.execute(
+        update(AdminActionLog)
+        .where(AdminActionLog.created_at < cutoff, AdminActionLog.ip.is_not(None))
+        .values(ip=None)
+        .execution_options(synchronize_session="fetch")
+    )
+    deleted["admin_action_log_ip"] = int(getattr(result, "rowcount", 0) or 0)
+
+    # La analítica de producto no tiene plazo publicado: lo fija el titular en
+    # ANALYTICS_EVENTS_RETENTION_DAYS (0 = se conserva, como hasta ahora).
+    deleted["analytics_events"] = 0
+    days = settings.ANALYTICS_EVENTS_RETENTION_DAYS
+    if days > 0:
+        from app.models.analytics import AnalyticsEvent
+
+        result = await db.execute(
+            delete(AnalyticsEvent).where(AnalyticsEvent.created_at < now - timedelta(days=days))
+        )
+        deleted["analytics_events"] = int(getattr(result, "rowcount", 0) or 0)
     return deleted
 
 
