@@ -19,7 +19,7 @@ Frontend: React + Capacitor.
 | Trabajar en paralelo: qué ficheros escribe cada sesión, ficheros compartidos, migraciones, i18n por rol | **`SESIONES.md`** |
 | Decisiones irreversibles (ADR) | `DECISIONS.md` |
 | Plan maestro de la beta: las decisiones D-xx del dueño y su estado | `PLAN_MAESTRO.md` |
-| Tanda WHETZY 2036 (2026-11-01): integridad y control — estado por bloque, riesgos y decisiones del dueño | **`IMPLEMENTATION_MASTER_PLAN.md`** |
+| Tanda WHETZY 2036 (2026-11-01): integridad y control — estado por bloque, riesgos y decisiones del dueño | **`WHETZY2036_OLEADA1.md`** |
 | Informe de estado generado (`scripts/estado.py`) | `ESTADO_AUTOMATICO.md` |
 | Por qué se pausó el 2026-09-30, las decisiones del dueño (§2) y las trampas del entorno (§7). **Pausa levantada el 2026-10-01** (ADR-56) | `CIERRE_2026-09-30.md` |
 

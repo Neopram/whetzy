@@ -1,11 +1,13 @@
-# WHETZY 2036 — plan de implementación (Fase 0 + P0 + P1)
+# WHETZY 2036 — estado de la oleada 1 (Fase 0 + P0 + P1)
 
-**Clase:** normativo-vivo. Orienta el trabajo de la tanda «WHETZY 2036» pedida por el dueño el
-2026-11-01; **las filas del ledger mandan** (ADR-48): este documento no numera filas ni ADR, y
-lo que aquí figure como hecho cuenta solo cuando S5 lo pase al ledger con su evidencia.
+**Clase:** registro de estado de una tanda, no plan maestro. Recoge lo que la PR #366 hizo en la
+oleada 1 del 2026-11-01, con su evidencia. El índice de la serie y su plan viven en
+`IMPLEMENTATION_MASTER_PLAN.md` (PR #390); **las filas del ledger mandan** (ADR-48): este
+documento no numera filas ni ADR, y lo que aquí figure como hecho cuenta solo cuando S5 lo pase
+al ledger con su evidencia.
 
-**Base:** `origin/master` `68ebc207` (PR #389), fusionado (sin rebase) en `claude/funny-clarke-ffig3a`
-encima de la PR #366. **Una sola migración** para toda la tanda: `20261101_whetzy2036_base`
+**Base:** `origin/master` fusionado (sin rebase) en `claude/funny-clarke-ffig3a` encima de la
+PR #366. **Una sola migración** para toda la tanda: `20261101_whetzy2036_base`
 (`down_revision = 20261028_response_selection`).
 
 **Decisiones del dueño para esta tanda (2026-11-01):** alcance Fase 0 + P0 + P1; manda la
