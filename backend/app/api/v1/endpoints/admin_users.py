@@ -19,16 +19,19 @@ from sqlalchemy import String, cast, delete, func, or_, select, update
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.orm import aliased
 
-from app.api.v1.endpoints.admin import require_owner
+# `require_owner_2fa` vive en `admin` (la usan también sus rutas sensibles) y se
+# reexporta aquí: `admin_moderation` la importa de este módulo.
+from app.api.v1.endpoints.admin import require_owner_2fa
 from app.api.v1.endpoints.auth import require_outbound_email, send_verification_link
 from app.core.db import get_db
-from app.core.security import user_has_2fa
 from app.core.security_middleware import client_ip
 from app.models.admin import AdminActionLog, GDPRRequest
 from app.models.auth import AuditLog, LoginAttempt, RefreshToken
 from app.models.exam import CertificationPurchase
 from app.models.session import Response, StudySession
 from app.models.user import User, UserSkillState
+from app.services import account_lifecycle
+from app.services.account_lifecycle import StatusLabel
 
 router = APIRouter()
 # `GET /admin/action-log`: la pestaña «Registro» (44.3). Router aparte porque
@@ -40,15 +43,6 @@ RECENT_EVENTS = 10
 MAX_GRANT_DAYS = 90
 
 
-async def require_owner_2fa(
-    user: User = Depends(require_owner), db: AsyncSession = Depends(get_db)
-) -> User:
-    """B7: el back-office ve datos de personas; sin segundo factor, no se abre."""
-    if not await user_has_2fa(user.id, db):
-        raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail="2fa_required")
-    return user
-
-
 def mask_email(email: str) -> str:
     """`federica@gmail.com` → `fe***@gmail.com`; con locales de 1–2 letras, solo la primera."""
     local, _, domain = email.partition("@")
@@ -56,16 +50,12 @@ def mask_email(email: str) -> str:
     return f"{local[:keep]}***@{domain}"
 
 
-def _status(u: User) -> Literal["active", "suspended"]:
-    return "active" if u.is_active else "suspended"
-
-
 class UserListItem(BaseModel):
     id: uuid.UUID
     username: str
     email_masked: str
     created_at: datetime
-    status: Literal["active", "suspended"]
+    status: StatusLabel
 
 
 class UserListPage(BaseModel):
@@ -100,11 +90,12 @@ async def search_users(
             .limit(PAGE_SIZE)
         )
     ).scalars().all()
+    states = await account_lifecycle.account_states(db, list(rows))
     return UserListPage(
         items=[
             UserListItem(
                 id=u.id, username=u.username, email_masked=mask_email(u.email),
-                created_at=u.created_at, status=_status(u),
+                created_at=u.created_at, status=states[u.id].label,
             )
             for u in rows
         ],
@@ -171,7 +162,8 @@ async def user_detail(
             "email": u.email,
             "email_verified": u.email_verified,
             "language": u.language,
-            "status": _status(u),
+            "status": (await account_lifecycle.account_state(db, u)).label,
+            "suspended_at": u.suspended_at,
             "role": u.role,
             "created_at": u.created_at,
             "last_active": u.last_active,
@@ -272,10 +264,18 @@ async def user_action(
         if u.id == owner.id:
             # Suspenderse a uno mismo cierra la única puerta del back-office.
             raise HTTPException(status_code=status.HTTP_409_CONFLICT, detail="cannot_suspend_self")
-        u.is_active = False
+        try:
+            state = await account_lifecycle.suspend(db, u, payload.reason)
+        except account_lifecycle.LifecycleError as exc:
+            raise HTTPException(status_code=status.HTTP_409_CONFLICT, detail=exc.code)
         await _close_sessions(db, u)
-    else:  # reactivate
-        u.is_active = True
+        data["status"] = state.label
+    else:  # reactivate: levanta la suspensión; un borrado pedido sigue (B4)
+        try:
+            state = await account_lifecycle.reactivate(db, u)
+        except account_lifecycle.LifecycleError as exc:
+            raise HTTPException(status_code=status.HTTP_409_CONFLICT, detail=exc.code)
+        data["status"] = state.label
 
     db.add(
         AdminActionLog(

@@ -45,7 +45,13 @@ class User(Base):
     )
 
     is_premium: Mapped[bool] = mapped_column(Boolean, default=False, nullable=False)
+    # Resultado, no interruptor: lo escribe `account_lifecycle` a partir de la
+    # suspensión, el borrado pendiente y la purga (P0-A, 2026-11-01).
     is_active: Mapped[bool] = mapped_column(Boolean, default=True, nullable=False)
+    # Suspensión del back-office (44.2). Aparte de `is_active` para que recuperar
+    # la cuenta durante la gracia de un borrado no levante una suspensión.
+    suspended_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+    suspended_reason: Mapped[str | None] = mapped_column(String(500), nullable=True)
     is_admin: Mapped[bool] = mapped_column(Boolean, default=False, nullable=False)
     email_verified: Mapped[bool] = mapped_column(Boolean, default=False, nullable=False)
     language: Mapped[str] = mapped_column(String(2), default="es", nullable=False)

@@ -17,7 +17,7 @@ from sqlalchemy import func, select
 from app.core.cookies import OAUTH_STATE_COOKIE
 from app.models.admin import GDPRRequest
 from app.models.analytics import AnalyticsEvent
-from app.models.auth import LoginAttempt, RefreshToken
+from app.models.auth import LoginAttempt, RefreshToken, User2FA
 from app.models.lesson_completion import LessonCompletion
 from app.models.push_subscription import PushSubscription
 from app.models.user import User, UserSkillState
@@ -227,9 +227,13 @@ async def test_purging_one_user_leaves_others_alone(db_session, user) -> None:
 
 @pytest.mark.asyncio
 async def test_owner_cancel_reactivates_the_account(client, db_session, user, owner) -> None:
+    # P0-A (B3): cancelar exige segundo factor y motivo.
+    db_session.add(User2FA(user_id=owner.id, secret_key="JBSWY3DPEHPK3PXP", backup_codes=[], enabled=True))
+    await db_session.commit()
     await account_deletion.request_deletion(db_session, user)
     r = await client.post(
         f"/api/v1/admin/gdpr/deletions/{user.id}/cancel",
+        json={"reason": "lo pidió por correo"},
         headers=_h({"Authorization": f"Bearer {owner.token}"}),
     )
     assert r.status_code == 200, r.text

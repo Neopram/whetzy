@@ -4,15 +4,17 @@ import { Loading } from '../components/common/Loading';
 import { DecorPiece } from '../components/common/NeonArt';
 import { ErrorState } from '../components/common/ErrorState';
 import { Button } from '../components/common/Button';
+import { Modal } from '../components/common/Modal';
 import { ReferralClawback } from '../components/admin/ReferralClawback';
 import { UsersPanel } from '../components/admin/UsersPanel';
 import { ActionLogPanel } from '../components/admin/ActionLogPanel';
 import { ReportsPanel } from '../components/admin/ReportsPanel';
 import { BarList, Chip, DataTable, DayBars, Empty, Grid, KpiCard, Section, Stat, useFmt } from '../components/admin/AdminWidgets';
 import { useApi } from '../hooks/useApi';
-import { adminData, type AdminRange, type AdminSegment } from '../services/api';
+import { ApiError, adminData, type AdminRange, type AdminSegment } from '../services/api';
 import { AdminForbiddenContext, isForbidden, useAdminForbidden } from '../components/admin/forbidden';
 import styles from './AdminScreen.module.css';
+import form from '../components/admin/UsersPanel.module.css';
 
 // 47.9: pestañas por la decisión que ayudan a tomar, no por tabla del backend.
 type Tab = 'summary' | 'growth' | 'revenue' | 'economy' | 'content' | 'ops' | 'security' | 'gdpr' | 'users' | 'reports' | 'log';
@@ -526,17 +528,30 @@ function GdprTab({ guard }: TabProps) {
   const { date } = useFmt();
   const s = useTab(() => guard(adminData.deletions()), []);
   const [msg, setMsg] = useState<{ ok: boolean; text: string } | null>(null);
+  // P0-A (2026-11-01): cancelar una baja que pidió el alumno exige un motivo,
+  // que queda en el registro (`cancel_deletion`), y la 2FA del dueño.
+  const [cancelling, setCancelling] = useState<string | null>(null);
+  const [reason, setReason] = useState('');
+  const [busy, setBusy] = useState(false);
   const forbid = useAdminForbidden();
   if (!s.data) return <Pending state={s} />;
   const deletions = s.data;
-  const cancel = async (userId: string) => {
+  const close = () => { setCancelling(null); setReason(''); };
+  const cancel = async () => {
+    if (!cancelling || !reason.trim()) return;
+    setBusy(true);
     try {
-      await adminData.cancelDeletion(userId);
+      await adminData.cancelDeletion(cancelling, reason.trim());
       setMsg({ ok: true, text: t('producto:adminPanel.gdpr.cancelled') });
+      close();
       s.reload();
     } catch (err) {
       forbid(err);
-      setMsg({ ok: false, text: t('producto:adminPanel.gdpr.cancelError') });
+      const twoFactor = err instanceof ApiError && err.message === '2fa_required';
+      setMsg({ ok: false, text: twoFactor ? t('admin.users.errors.twoFactor') : t('producto:adminPanel.gdpr.cancelError') });
+      close();
+    } finally {
+      setBusy(false);
     }
   };
   return (
@@ -557,11 +572,31 @@ function GdprTab({ guard }: TabProps) {
             rows={deletions.deletions.map((d) => ({
               user: <code>{d.user_id}</code>,
               when: date(d.created_at),
-              act: <Button type="button" size="sm" variant="ghost" onClick={() => void cancel(d.user_id)}>{t('producto:adminPanel.gdpr.cancel')}</Button>,
+              act: <Button type="button" size="sm" variant="ghost" onClick={() => setCancelling(d.user_id)}>{t('producto:adminPanel.gdpr.cancel')}</Button>,
             }))}
           />
         )}
       </Section>
+      <Modal
+        open={cancelling !== null}
+        onClose={close}
+        title={t('producto:adminPanel.gdpr.cancel')}
+        footer={
+          <Button type="button" onClick={() => void cancel()} disabled={busy || !reason.trim()}>
+            {t('producto:adminPanel.gdpr.confirm')}
+          </Button>
+        }
+      >
+        <label className={form.label} htmlFor="admin-gdpr-reason">{t('producto:adminPanel.gdpr.reasonLabel')}</label>
+        <textarea
+          id="admin-gdpr-reason"
+          className={form.control}
+          rows={3}
+          maxLength={500}
+          value={reason}
+          onChange={(e) => setReason(e.target.value)}
+        />
+      </Modal>
     </>
   );
 }

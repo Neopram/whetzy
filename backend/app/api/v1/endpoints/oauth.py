@@ -334,7 +334,8 @@ async def _complete(
         )
         clear_oauth_state_cookie(error_redirect)
         return error_redirect
-    if not user.is_active and not await account_deletion.restore_if_pending(db, user):
+    # B2: con 2FA la cuenta se recupera en el segundo paso (`complete_login`).
+    if not user.is_active and not await account_deletion.can_restore(db, user):
         error_redirect = RedirectResponse(
             url=f"{settings.FRONTEND_BASE_URL}/?oauth_error=account_inactive",
             status_code=302,
@@ -353,6 +354,7 @@ async def _complete(
         clear_oauth_state_cookie(mfa_redirect)
         return mfa_redirect
 
+    await account_deletion.restore_if_pending(db, user)
     access_token = create_access_token(user.id, jwt_version=user.jwt_version)
     refresh_token = create_refresh_token(user.id, jwt_version=user.jwt_version)
 

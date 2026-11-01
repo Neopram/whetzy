@@ -24,6 +24,7 @@ from app.core.security import (
 )
 from app.models.user import User
 from app.schemas.user import Token
+from app.services import account_deletion
 
 router = APIRouter()
 
@@ -256,7 +257,9 @@ async def login_2fa_endpoint(
     except ValueError:
         raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="mfa_token_invalid")
     user = await db.get(User, user_id)
-    if user is None or not user.is_active or token_data.jvs != user.jwt_version:
+    if user is None or token_data.jvs != user.jwt_version or not (
+        user.is_active or await account_deletion.can_restore(db, user)
+    ):
         raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="mfa_token_invalid")
 
     client_ip = request.client.host if request.client else "unknown"

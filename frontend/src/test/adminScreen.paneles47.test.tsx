@@ -13,8 +13,10 @@ import adminBodies from './fixtures/adminBodies.json';
 const BODIES: Record<string, unknown> = adminBodies.bodies;
 
 let posted: string[] = [];
+let postedBodies: unknown[] = [];
 beforeEach(async () => {
   posted = [];
+  postedBodies = [];
   await i18n.changeLanguage('es');
   vi.stubGlobal('fetch', vi.fn(async (input: RequestInfo | URL, init?: RequestInit) => {
     const url = String(input);
@@ -22,6 +24,7 @@ beforeEach(async () => {
     const path = url.slice(url.indexOf('/admin/')).split('?')[0].replace(/^\/admin\/users\/[0-9a-f-]{36}$/, '/admin/users/{user_id}');
     if (init?.method === 'POST') {
       posted.push(path);
+      postedBodies.push(init.body ? JSON.parse(String(init.body)) : null);
       return new Response(JSON.stringify({ id: 'd1', status: 'cancelled' }), { status: 200, headers: { 'Content-Type': 'application/json' } });
     }
     const body = BODIES[path];
@@ -76,13 +79,19 @@ describe('Panel del dueño (47.9)', () => {
     expect(await screen.findByText(i18n.t('producto:adminPanel.economy.inflation'))).toBeInTheDocument();
   });
 
-  it('RGPD: cancelar una baja llama al endpoint y lo confirma', async () => {
+  it('RGPD: cancelar una baja pide un motivo, lo envía y lo confirma (P0-A)', async () => {
     render(<AdminScreen />);
     await screen.findAllByTestId(/^kpi-/);
     openTab('gdpr');
     fireEvent.click(await screen.findByRole('button', { name: 'Cancelar baja' }));
+    const confirm = await screen.findByRole('button', { name: 'Cancelar la baja' });
+    expect(confirm).toBeDisabled(); // sin motivo no se envía nada
+    expect(posted).toEqual([]);
+    fireEvent.change(screen.getByLabelText('Motivo (queda en el registro)'), { target: { value: '  lo pidió por correo ' } });
+    fireEvent.click(confirm);
     expect(await screen.findByRole('status')).toHaveTextContent('Baja cancelada.');
     expect(posted).toEqual(['/admin/gdpr/deletions/u-9/cancel']);
+    expect(postedBodies).toEqual([{ reason: 'lo pidió por correo' }]);
   });
 
   it('Ingresos: la conversión llega como fracción y se pinta en % (0.05 → 5 %)', async () => {

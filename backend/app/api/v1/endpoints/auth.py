@@ -179,7 +179,11 @@ async def complete_login(
     user: User, email: str, client_ip: str, user_agent: str, response: Response, db: AsyncSession
 ) -> Token:
     """Lo que cierra un login correcto: intento bueno, sesión, auditoría y
-    cookies. Lo comparten la contraseña sin 2FA y el segundo paso con código."""
+    cookies. Lo comparten la contraseña sin 2FA y el segundo paso con código.
+
+    Si la cuenta estaba en la gracia de un borrado, se recupera aquí, con el
+    login ya completo (B2); `restore_if_pending` no hace nada con una activa."""
+    await account_deletion.restore_if_pending(db, user)
     await record_login_attempt(email, client_ip, True, db)
     await create_session(user.id, client_ip, user_agent, db)
     await log_audit_event(
@@ -260,7 +264,9 @@ async def login(
             detail="Incorrect email or password",
             headers={"WWW-Authenticate": "Bearer"},
         )
-    if not user.is_active and not await account_deletion.restore_if_pending(db, user):
+    # B2: aquí solo se pregunta; la cuenta se recupera en `complete_login`,
+    # con el segundo factor ya comprobado.
+    if not user.is_active and not await account_deletion.can_restore(db, user):
         await log_audit_event(
             user.id,
             "login_failed",

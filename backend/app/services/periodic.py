@@ -389,19 +389,19 @@ async def _learning_credits(db: AsyncSession, now: datetime | None = None) -> in
     return await award_recently_active(db, now)
 
 
-async def _try_lock(lock_db: AsyncSession) -> bool:
+async def _try_lock(lock_db: AsyncSession, key: int = _PERIODIC_LOCK_KEY) -> bool:
     """Lock de sesión en una conexión aparte, sin commit hasta soltarlo: el
     trabajo hace commit tras cada tarea y un lock de transacción se soltaría en
     el primero. En SQLite (tests) no hay workers que coordinar."""
     if lock_db.get_bind().dialect.name != "postgresql":
         return True
-    got = await lock_db.execute(select(func.pg_try_advisory_lock(_PERIODIC_LOCK_KEY)))
+    got = await lock_db.execute(select(func.pg_try_advisory_lock(key)))
     return bool(got.scalar())
 
 
-async def _unlock(lock_db: AsyncSession) -> None:
+async def _unlock(lock_db: AsyncSession, key: int = _PERIODIC_LOCK_KEY) -> None:
     if lock_db.get_bind().dialect.name == "postgresql":
-        await lock_db.execute(select(func.pg_advisory_unlock(_PERIODIC_LOCK_KEY)))
+        await lock_db.execute(select(func.pg_advisory_unlock(key)))
 
 
 async def run_periodic_jobs(db: AsyncSession, now: datetime | None = None) -> dict[str, Any]:

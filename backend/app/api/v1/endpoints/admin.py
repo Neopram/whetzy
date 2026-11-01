@@ -7,15 +7,16 @@ import uuid
 from datetime import UTC, datetime, timedelta
 from typing import Any, Literal
 
-from fastapi import APIRouter, Depends, HTTPException, Query, status
-from pydantic import BaseModel
+from fastapi import APIRouter, Depends, HTTPException, Query, Request, status
+from pydantic import BaseModel, Field, field_validator
 from sqlalchemy import desc, func, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.config import settings
 from app.core.db import get_db
-from app.core.security import get_current_user
-from app.models.admin import GDPRRequest
+from app.core.security import get_current_user, user_has_2fa
+from app.core.security_middleware import client_ip
+from app.models.admin import AdminActionLog, GDPRRequest
 from app.models.auth import AuditLog, LoginAttempt
 from app.models.content import Question, Skill
 from app.models.duel import Duel
@@ -23,6 +24,7 @@ from app.models.economy import CreditLedger, CreditReasonEnum, Referral
 from app.models.question_report import QuestionReport
 from app.models.session import Response, StudySession
 from app.models.user import User
+from app.services import account_lifecycle
 
 logger = logging.getLogger("whetzy.admin")
 
@@ -53,6 +55,29 @@ def require_owner(user: User = Depends(get_current_user)) -> User:
             detail="Owner access required",
         )
     return user
+
+
+async def require_owner_2fa(
+    user: User = Depends(require_owner), db: AsyncSession = Depends(get_db)
+) -> User:
+    """B7 (PLAN_BACKOFFICE): lo que ve datos de personas o cambia una cuenta, un
+    plan o dinero exige además el segundo factor activo del titular."""
+    if not await user_has_2fa(user.id, db):
+        raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail="2fa_required")
+    return user
+
+
+class ReasonRequest(BaseModel):
+    """Motivo obligatorio de una acción del titular: queda en `admin_action_log`."""
+
+    reason: str = Field(max_length=500)
+
+    @field_validator("reason")
+    @classmethod
+    def _reason_not_blank(cls, v: str) -> str:
+        if not v.strip():
+            raise ValueError("reason is required")
+        return v.strip()
 
 
 @router.get("/metrics/users", dependencies=[Depends(require_admin)])
@@ -464,11 +489,20 @@ async def get_gdpr_deletions(
     }
 
 
-@router.post("/gdpr/deletions/{user_id}/cancel", dependencies=[Depends(require_owner)])
+@router.post("/gdpr/deletions/{user_id}/cancel")
 async def cancel_gdpr_deletion(
     user_id: uuid.UUID,
+    payload: ReasonRequest,
+    request: Request,
+    owner: User = Depends(require_owner_2fa),
     db: AsyncSession = Depends(get_db),
 ) -> dict[str, Any]:
+    """Cancelar el borrado que pidió un alumno, a petición suya (B3).
+
+    Exige segundo factor y motivo, y queda en `admin_action_log`. Una cuenta
+    suspendida sigue suspendida: cancelar el borrado no levanta la suspensión
+    (P0-A, regla del dueño del 2026-11-01).
+    """
     result = await db.execute(
         select(GDPRRequest).where(
             GDPRRequest.user_id == user_id,
@@ -476,23 +510,27 @@ async def cancel_gdpr_deletion(
             GDPRRequest.status == "pending",
         )
     )
-    request = result.scalar_one_or_none()
-    
-    if not request:
+    gdpr_request = result.scalar_one_or_none()
+    if not gdpr_request:
         raise HTTPException(
             status_code=status.HTTP_404_NOT_FOUND,
             detail="No pending deletion request found",
         )
-    
-    request.status = "cancelled"
-    request.completed_at = datetime.now(UTC)
-    # 19.12: cancelar el borrado devuelve la cuenta, que se desactivó al pedirlo.
+
+    gdpr_request.status = "cancelled"
+    gdpr_request.completed_at = datetime.now(UTC)
     user = await db.get(User, user_id)
+    state_label = None
     if user is not None:
-        user.is_active = True
+        state_label = (await account_lifecycle.after_deletion_cancelled(db, user)).label
+    db.add(
+        AdminActionLog(
+            actor_id=owner.id, target_user_id=user_id, action="cancel_deletion",
+            reason=payload.reason, data={"status": state_label}, ip=client_ip(request),
+        )
+    )
     await db.commit()
-    
-    return {"id": str(request.id), "status": "cancelled"}
+    return {"id": str(gdpr_request.id), "status": "cancelled", "account_status": state_label}
 
 
 def _stripe_mode() -> str:
