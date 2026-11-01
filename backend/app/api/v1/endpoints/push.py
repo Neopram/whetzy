@@ -15,7 +15,7 @@ from datetime import UTC, datetime
 from typing import Any, cast
 from urllib.parse import urlparse
 
-from fastapi import APIRouter, Depends, Header, HTTPException, Response, status
+from fastapi import APIRouter, Depends, Header, HTTPException, Request, Response, status
 from pydantic import BaseModel
 from sqlalchemy import delete, func, select
 from sqlalchemy.engine import CursorResult
@@ -32,8 +32,12 @@ logger = logging.getLogger(__name__)
 router = APIRouter()
 
 
-def _require_admin(x_admin_key: str | None = Header(None, alias="X-Admin-Key")) -> None:
-    if not settings.CONTENT_ADMIN_KEY or x_admin_key != settings.CONTENT_ADMIN_KEY:
+def _require_admin(
+    request: Request, x_admin_key: str | None = Header(None, alias="X-Admin-Key")
+) -> None:
+    from app.core.admin_auth import static_key_matches
+
+    if not static_key_matches(x_admin_key, request):
         raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail="Admin key required")
 
 

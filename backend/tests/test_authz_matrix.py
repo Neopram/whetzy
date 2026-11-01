@@ -3,8 +3,9 @@
 1. La matriz revisada (`tests/authz_matrix.json`) coincide con la que sale del
    código. Una ruta nueva sin fila, o una de admin que pierde su comprobación,
    la ponen en rojo con instrucciones.
-2. Un alumno con sesión no pasa ninguna ruta de admin.
-3. Sin credenciales no se pasa ninguna ruta `user` ni `admin`.
+2. Un alumno con sesión no pasa ninguna ruta de admin (ni `owner_2fa`).
+3. Sin credenciales no se pasa ninguna ruta `user`, `admin` ni `owner_2fa`.
+4. El dueño sin segundo factor no pasa ninguna ruta `owner_2fa` (P0-B).
 
 Regenerar tras un cambio a propósito: `cd backend && python -m app.core.authz --write`.
 """
@@ -38,7 +39,7 @@ def _url(path: str) -> str:
 
 
 @pytest_asyncio.fixture(scope="module", loop_scope="module")
-async def module_client() -> AsyncGenerator[tuple[AsyncClient, dict[str, str]], None]:
+async def module_client() -> AsyncGenerator[tuple[AsyncClient, dict[str, str], dict[str, str]], None]:
     """Una base y un cliente para las ~170 peticiones del módulo, no uno por test.
 
     Con los del conftest (por función) el módulo tardaba ~40 s; así cabe en el
@@ -57,7 +58,17 @@ async def module_client() -> AsyncGenerator[tuple[AsyncClient, dict[str, str]], 
             display_name="Alumna",
             language="es",
         )
-        session.add(student)
+        # El dueño sin 2FA: pasa `admin`, no `owner_2fa`.
+        owner = User(
+            id=uuid.uuid4(),
+            email=f"authz-owner-{uuid.uuid4().hex[:8]}@whetzy.test",
+            username=f"authzo{uuid.uuid4().hex[:6]}",
+            hashed_password="x",
+            display_name="Dueño",
+            language="es",
+            role="owner",
+        )
+        session.add_all([student, owner])
         await session.commit()
 
         async def _override() -> AsyncGenerator[AsyncSession, None]:
@@ -67,7 +78,11 @@ async def module_client() -> AsyncGenerator[tuple[AsyncClient, dict[str, str]], 
         try:
             transport = ASGITransport(app=app)
             async with AsyncClient(transport=transport, base_url="http://test") as client:
-                yield client, {"Authorization": f"Bearer {create_access_token(student.id)}"}
+                yield (
+                    client,
+                    {"Authorization": f"Bearer {create_access_token(student.id)}"},
+                    {"Authorization": f"Bearer {create_access_token(owner.id)}"},
+                )
         finally:
             app.dependency_overrides.pop(get_db, None)
     await engine.dispose()
@@ -90,26 +105,38 @@ def test_la_matriz_revisada_coincide_con_el_codigo() -> None:
     )
 
 
-def test_la_matriz_cubre_las_tres_politicas() -> None:
+def test_la_matriz_cubre_las_cuatro_politicas() -> None:
     """Si el clasificador dejara de reconocer las dependencias, todo saldría `public`."""
-    assert {"admin", "user", "public"} <= set(MATRIX.values())
+    assert {"owner_2fa", "admin", "user", "public"} <= set(MATRIX.values())
 
 
 @pytest.mark.asyncio(loop_scope="module")
-@pytest.mark.parametrize(("method", "path"), _routes_with({"admin"}))
+@pytest.mark.parametrize(("method", "path"), _routes_with({"admin", "owner_2fa"}))
 async def test_un_alumno_no_pasa_una_ruta_de_admin(
-    module_client: tuple[AsyncClient, dict[str, str]], method: str, path: str
+    module_client: tuple[AsyncClient, dict[str, str], dict[str, str]], method: str, path: str
 ) -> None:
-    client, student_headers = module_client
+    client, student_headers, _ = module_client
     res = await client.request(method, _url(path), headers=student_headers, json={})
     assert res.status_code in DENIED, f"{method} {path} → {res.status_code}: {res.text[:200]}"
 
 
 @pytest.mark.asyncio(loop_scope="module")
-@pytest.mark.parametrize(("method", "path"), _routes_with({"user", "admin"}))
+@pytest.mark.parametrize(("method", "path"), _routes_with({"user", "admin", "owner_2fa"}))
 async def test_sin_credenciales_no_se_pasa_una_ruta_protegida(
-    module_client: tuple[AsyncClient, dict[str, str]], method: str, path: str
+    module_client: tuple[AsyncClient, dict[str, str], dict[str, str]], method: str, path: str
 ) -> None:
-    client, _ = module_client
+    client, _, _ = module_client
     res = await client.request(method, _url(path), json={})
     assert res.status_code in DENIED, f"{method} {path} → {res.status_code}: {res.text[:200]}"
+
+
+@pytest.mark.asyncio(loop_scope="module")
+@pytest.mark.parametrize(("method", "path"), _routes_with({"owner_2fa"}))
+async def test_el_dueno_sin_2fa_no_pasa_una_ruta_owner_2fa(
+    module_client: tuple[AsyncClient, dict[str, str], dict[str, str]], method: str, path: str
+) -> None:
+    client, _, owner_headers = module_client
+    res = await client.request(method, _url(path), headers=owner_headers, json={})
+    assert (res.status_code, res.json().get("detail")) == (403, "2fa_required"), (
+        f"{method} {path} → {res.status_code}: {res.text[:200]}"
+    )

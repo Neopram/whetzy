@@ -37,6 +37,16 @@ def _h(u: User) -> dict[str, str]:
 
 
 @pytest_asyncio.fixture
+async def owner(owner, db_session):
+    """P0-B: estas escrituras exigen el segundo factor del dueño (`owner_2fa`)."""
+    from app.models.auth import User2FA
+
+    db_session.add(User2FA(user_id=owner.id, secret_key="JBSWY3DPEHPK3PXP", backup_codes=[], enabled=True))
+    await db_session.commit()
+    return owner
+
+
+@pytest_asyncio.fixture
 async def promo(db_session: AsyncSession) -> PromoCode:
     p = PromoCode(
         code="TESTCODE",

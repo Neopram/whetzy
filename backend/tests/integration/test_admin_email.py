@@ -8,11 +8,22 @@ como si se escribia en un log y se perdia.
 from __future__ import annotations
 
 import pytest
+import pytest_asyncio
 
 from app.core.config import settings
 from app.core.security import create_access_token
 
 ADMIN = "/api/v1/admin"
+
+
+@pytest_asyncio.fixture
+async def owner(owner, db_session):
+    """P0-B: estas escrituras exigen el segundo factor del dueño (`owner_2fa`)."""
+    from app.models.auth import User2FA
+
+    db_session.add(User2FA(user_id=owner.id, secret_key="JBSWY3DPEHPK3PXP", backup_codes=[], enabled=True))
+    await db_session.commit()
+    return owner
 
 
 def _h(user) -> dict[str, str]:

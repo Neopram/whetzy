@@ -26,10 +26,13 @@ from app.core.security import (
     get_password_hash,
     log_audit_event,
     record_login_attempt,
+    session_is_live,
     user_has_2fa,
     verify_password,
     verify_token,
 )
+from app.core.security_middleware import client_ip as _client_ip
+from app.models.auth import UserSession
 from app.models.content import Track
 from app.models.email_verification import EmailVerificationToken
 from app.models.password_reset import PasswordResetToken
@@ -106,6 +109,7 @@ _user_by_email = user_by_email
 @router.post("/register", response_model=Token, status_code=status.HTTP_201_CREATED)
 async def register(
     payload: UserCreate,
+    request: Request,
     response: Response,
     db: AsyncSession = Depends(get_db),
 ) -> Token:
@@ -159,9 +163,11 @@ async def register(
     )
     # 45.2 (ADR-66 E2): un solo correo al registrarse. La bienvenida sale al verificar.
 
+    # B8: también el registro abre una sesión revocable, como el login.
+    sid = await create_session(user.id, _client_ip(request), request.headers.get("user-agent", ""), db)
     token = Token(
-        access_token=create_access_token(user.id, jwt_version=user.jwt_version),
-        refresh_token=create_refresh_token(user.id, jwt_version=user.jwt_version),
+        access_token=create_access_token(user.id, jwt_version=user.jwt_version, sid=sid),
+        refresh_token=create_refresh_token(user.id, jwt_version=user.jwt_version, sid=sid),
     )
     set_auth_cookies(response, token.access_token, token.refresh_token)
     return token
@@ -185,7 +191,8 @@ async def complete_login(
     login ya completo (B2); `restore_if_pending` no hace nada con una activa."""
     await account_deletion.restore_if_pending(db, user)
     await record_login_attempt(email, client_ip, True, db)
-    await create_session(user.id, client_ip, user_agent, db)
+    # B8: los tokens llevan la sesión; revocarla en Ajustes los corta.
+    sid = await create_session(user.id, client_ip, user_agent, db)
     await log_audit_event(
         user.id,
         "login_success",
@@ -195,8 +202,8 @@ async def complete_login(
         db=db,
     )
     token = Token(
-        access_token=create_access_token(user.id, jwt_version=user.jwt_version),
-        refresh_token=create_refresh_token(user.id, jwt_version=user.jwt_version),
+        access_token=create_access_token(user.id, jwt_version=user.jwt_version, sid=sid),
+        refresh_token=create_refresh_token(user.id, jwt_version=user.jwt_version, sid=sid),
     )
     set_auth_cookies(response, token.access_token, token.refresh_token)
     return token
@@ -216,7 +223,7 @@ async def login(
     activar y el login la ignoraba.
     """
     # Extract IP and user-agent from request
-    client_ip = request.client.host if request.client else "unknown"
+    client_ip = _client_ip(request)  # B11: la del cliente, no la del proxy
     user_agent = request.headers.get("user-agent", "")
 
     # OAuth2PasswordRequestForm's `username` field carries the user's email.
@@ -300,7 +307,7 @@ async def refresh(
     """Refresh access token using refresh token. Includes audit logging."""
     from app.core.cookies import REFRESH_COOKIE
 
-    client_ip = request.client.host if request.client else "unknown"
+    client_ip = _client_ip(request)  # B11: la del cliente, no la del proxy
     user_agent = request.headers.get("user-agent", "")
 
     refresh_tok = (payload.refresh_token if payload and payload.refresh_token else None)
@@ -354,6 +361,19 @@ async def refresh(
             db=db,
         )
         raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="Invalid refresh token")
+    # B8: un refresh de una sesión revocada (Ajustes → Sesiones) ya no da tokens.
+    if not await session_is_live(user.id, token_data.sid, db):
+        await log_audit_event(
+            user.id,
+            "refresh_failed",
+            ip=client_ip,
+            user_agent=user_agent,
+            result="failed",
+            error_message="Session revoked",
+            db=db,
+        )
+        raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="Invalid refresh token")
+    sid = uuid.UUID(token_data.sid) if token_data.sid else None
 
     # Log token refresh
     await log_audit_event(
@@ -366,8 +386,8 @@ async def refresh(
     )
 
     token = Token(
-        access_token=create_access_token(user.id, jwt_version=user.jwt_version),
-        refresh_token=create_refresh_token(user.id, jwt_version=user.jwt_version),
+        access_token=create_access_token(user.id, jwt_version=user.jwt_version, sid=sid),
+        refresh_token=create_refresh_token(user.id, jwt_version=user.jwt_version, sid=sid),
     )
     set_auth_cookies(response, token.access_token, token.refresh_token)
     return token
@@ -381,7 +401,7 @@ async def logout(
     db: AsyncSession = Depends(get_db),
 ) -> dict[str, str]:
     """Logout: revoke current session, clear cookies, and log the event."""
-    client_ip = request.client.host if request.client else "unknown"
+    client_ip = _client_ip(request)  # B11: la del cliente, no la del proxy
     user_agent = request.headers.get("user-agent", "")
 
     # 41.18: antes de esto, logout solo borraba cookies y registraba el
@@ -392,6 +412,13 @@ async def logout(
     # antes, access y refresh, porque los dos llevan `jvs` y tanto
     # `get_current_user` como `/auth/refresh` lo comparan contra la columna.
     current_user.jwt_version = current_user.jwt_version + 1
+    # B8: lo mismo en la lista de sesiones: subir `jwt_version` las corta todas,
+    # así que ninguna debe seguir saliendo como abierta en Ajustes.
+    await db.execute(
+        update(UserSession)
+        .where(UserSession.user_id == current_user.id, UserSession.revoked.is_(False))
+        .values(revoked=True)
+    )
     await db.commit()
 
     await log_audit_event(

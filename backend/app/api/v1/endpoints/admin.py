@@ -67,6 +67,30 @@ async def require_owner_2fa(
     return user
 
 
+def _audit(
+    db: AsyncSession,
+    owner: User,
+    action: str,
+    request: Request,
+    *,
+    reason: str | None = None,
+    data: dict[str, Any] | None = None,
+    target: uuid.UUID | None = None,
+) -> None:
+    """P0-B: una fila de `admin_action_log` por cada escritura sensible del
+    panel (dinero, créditos, cursos de terceros, correo). Va en la misma
+    transacción que el cambio: si el cambio no se guarda, la fila tampoco."""
+    db.add(
+        AdminActionLog(
+            actor_id=owner.id, target_user_id=target, action=action,
+            reason=reason, data=data, ip=client_ip(request),
+        )
+    )
+
+
+_OptionalReason = Query(default=None, max_length=500, description="Motivo; queda en el registro")
+
+
 class ReasonRequest(BaseModel):
     """Motivo obligatorio de una acción del titular: queda en `admin_action_log`."""
 
@@ -823,7 +847,8 @@ class ClawbackRequest(BaseModel):
 async def clawback_referral(
     referral_id: uuid.UUID,
     body: ClawbackRequest,
-    admin: User = Depends(require_admin),
+    request: Request,
+    admin: User = Depends(require_owner_2fa),
     db: AsyncSession = Depends(get_db),
 ) -> dict[str, Any]:
     """Reembolso, baneo o fraude confirmado del referido → clawback (ECONOMIA
@@ -837,6 +862,10 @@ async def clawback_referral(
     except ValueError as exc:
         code = status.HTTP_404_NOT_FOUND if str(exc) == "referral_not_found" else status.HTTP_409_CONFLICT
         raise HTTPException(code, str(exc)) from exc
+    _audit(
+        db, admin, "referral_clawback", request, reason=body.reason,
+        data={"referral_id": str(referral_id), "recovered": result["recovered_credits"]},
+    )
     await db.commit()
     await log_audit_event(
         admin.id, "referral_clawback",
@@ -1074,8 +1103,10 @@ async def get_email_status(_: User = Depends(require_owner)) -> dict[str, Any]:
 
 @router.post("/email/test")
 async def post_email_test(
+    request: Request,
     to: str | None = Query(default=None, description="Destino; por defecto, el propio owner"),
-    user: User = Depends(require_owner),
+    user: User = Depends(require_owner_2fa),
+    db: AsyncSession = Depends(get_db),
 ) -> dict[str, Any]:
     """Envia un correo de verdad y devuelve el fallo si lo hay.
 
@@ -1089,6 +1120,10 @@ async def post_email_test(
     from app.services import email as email_svc
 
     destino = to or user.email
+    # P0-B: el correo sale desde el dominio de Whetzy a cualquier dirección: queda
+    # en el registro (sin la dirección, que es de una persona; solo si era la propia).
+    _audit(db, user, "email_test", request, data={"to_self": destino == user.email})
+    await db.commit()
     asunto = "Whetzy: prueba de configuracion de correo"
     cuerpo = (
         "<h2>Funciona.</h2>"
@@ -1422,8 +1457,9 @@ async def get_deploy_info(db: AsyncSession = Depends(get_db)) -> dict[str, Any]:
 
 # ── Promo code batch generation (29.4) ──────────────────────────────────────
 
-@router.post("/promo/batch", dependencies=[Depends(require_admin)])
+@router.post("/promo/batch")
 async def generate_promo_batch(
+    request: Request,
     code_type: str = Query(pattern="^(onboarding|campaign|reactivation|referral_bonus|instructor)$"),
     credits: int = Query(ge=1, le=10_000),
     count: int = Query(ge=1, le=1000),
@@ -1431,8 +1467,9 @@ async def generate_promo_batch(
     language: str | None = Query(default=None, pattern="^(es|en)$"),
     campaign_id: str | None = Query(default=None),
     expires_days: int | None = Query(default=None, ge=1, le=365),
+    reason: str | None = _OptionalReason,
     db: AsyncSession = Depends(get_db),
-    user: User = Depends(require_admin),
+    user: User = Depends(require_owner_2fa),
 ) -> dict[str, Any]:
     from app.services.economy import PromoCodeService
 
@@ -1451,6 +1488,12 @@ async def generate_promo_batch(
         language=language,
         campaign_id=campaign_id,
         created_by=user.email,
+    )
+    # Crear códigos es crear créditos: el lote queda en el registro (los códigos no).
+    _audit(
+        db, user, "promo_batch", request, reason=reason,
+        data={"code_type": code_type, "credits": credits, "count": len(codes),
+              "max_uses": max_uses, "campaign_id": campaign_id, "expires_days": expires_days},
     )
     await db.commit()
     csv_lines = ["code,type,credits,max_uses,language,expires_at"]
@@ -1513,10 +1556,13 @@ async def admin_list_instructor_courses(
     return {"total": total, "page": page, "per_page": per_page, "courses": courses}
 
 
-@router.patch("/instructor/courses/{course_id}/status", dependencies=[Depends(require_admin)])
+@router.patch("/instructor/courses/{course_id}/status")
 async def admin_update_course_status(
     course_id: uuid.UUID,
+    request: Request,
     new_status: str = Query(pattern="^(draft|published|archived|rejected)$"),
+    reason: str | None = _OptionalReason,
+    owner: User = Depends(require_owner_2fa),
     db: AsyncSession = Depends(get_db),
 ) -> dict[str, Any]:
     """Approve, reject, or archive an instructor course."""
@@ -1528,6 +1574,10 @@ async def admin_update_course_status(
 
     old_status = course.status
     course.status = new_status
+    _audit(
+        db, owner, "course_status", request, reason=reason,
+        data={"course_id": str(course.id), "old": old_status, "new": new_status},
+    )
     await db.commit()
 
     return {
@@ -1581,10 +1631,13 @@ async def admin_list_payouts(
     return {"total": total, "page": page, "per_page": per_page, "payouts": payouts}
 
 
-@router.patch("/instructor/payouts/{payout_id}/status", dependencies=[Depends(require_admin)])
+@router.patch("/instructor/payouts/{payout_id}/status")
 async def admin_update_payout_status(
     payout_id: uuid.UUID,
+    request: Request,
     new_status: str = Query(pattern="^(pending|processing|completed|failed)$"),
+    reason: str | None = _OptionalReason,
+    owner: User = Depends(require_owner_2fa),
     db: AsyncSession = Depends(get_db),
 ) -> dict[str, Any]:
     """Update payout status (process, complete, or mark failed)."""
@@ -1598,6 +1651,11 @@ async def admin_update_payout_status(
     payout.status = new_status
     if new_status == "completed":
         payout.payout_date = datetime.now(UTC)
+    _audit(
+        db, owner, "payout_status", request, reason=reason,
+        data={"payout_id": str(payout.id), "old": old_status, "new": new_status,
+              "earnings_cents": payout.earnings_cents},
+    )
     await db.commit()
 
     return {

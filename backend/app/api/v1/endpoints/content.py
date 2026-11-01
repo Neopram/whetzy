@@ -2,12 +2,12 @@
 
 from __future__ import annotations
 
-from fastapi import APIRouter, Depends, Header, HTTPException, status
+from fastapi import APIRouter, Depends, Header, HTTPException, Request, status
 from pydantic import BaseModel, Field
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.core.config import settings
+from app.core.admin_auth import static_key_matches
 from app.core.db import get_db
 from app.core.security import get_current_user
 from app.models.content import Question, Track
@@ -23,9 +23,8 @@ from app.services.duplicate_detector import (
 router = APIRouter()
 
 
-def _require_admin_key(x_admin_key: str = Header(default="")) -> None:
-    key = settings.CONTENT_ADMIN_KEY
-    if not key or x_admin_key != key:
+def _require_admin_key(request: Request, x_admin_key: str = Header(default="")) -> None:
+    if not static_key_matches(x_admin_key, request):
         raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail="Forbidden")
 
 
