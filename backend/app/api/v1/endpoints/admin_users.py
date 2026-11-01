@@ -25,7 +25,7 @@ from app.api.v1.endpoints.admin import require_owner_2fa
 from app.api.v1.endpoints.auth import require_outbound_email, send_verification_link
 from app.core.db import get_db
 from app.models.admin import AdminActionLog, GDPRRequest
-from app.models.auth import AuditLog, LoginAttempt, RefreshToken
+from app.models.auth import AuditLog, LoginAttempt, RefreshToken, UserSession
 from app.models.exam import CertificationPurchase
 from app.models.session import Response, StudySession
 from app.models.user import User, UserSkillState
@@ -229,6 +229,10 @@ async def _close_sessions(db: AsyncSession, u: User) -> None:
     """Invalida los tokens de acceso (`jwt_version`) y revoca los de refresco."""
     u.jwt_version += 1
     await db.execute(update(RefreshToken).where(RefreshToken.user_id == u.id).values(revoked=True))
+    # B8: que Ajustes tampoco las siga listando como abiertas.
+    await db.execute(
+        update(UserSession).where(UserSession.user_id == u.id, UserSession.revoked.is_(False)).values(revoked=True)
+    )
 
 
 @router.post("/{user_id}/actions/{action}")

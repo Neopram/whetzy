@@ -1889,6 +1889,8 @@ export interface AdminUserDetail {
     email_verified: boolean;
     language: string;
     status: AdminAccountStatus;
+    /** P0-D: cuenta de pruebas o del equipo, fuera de las cifras de negocio. */
+    is_internal?: boolean;
     role: string;
     created_at: string;
     last_active: string | null;
@@ -1916,7 +1918,8 @@ export interface AdminUserDetail {
 }
 
 export type AdminUserAction =
-  | 'resend_verification' | 'close_sessions' | 'unlock' | 'grant_plan' | 'suspend' | 'reactivate';
+  | 'resend_verification' | 'close_sessions' | 'unlock' | 'grant_plan' | 'suspend' | 'reactivate'
+  | 'mark_internal' | 'unmark_internal';
 
 export interface AdminLogItem {
   id: number;

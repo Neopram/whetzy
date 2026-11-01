@@ -374,6 +374,13 @@ async def refresh(
         )
         raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="Invalid refresh token")
     sid = uuid.UUID(token_data.sid) if token_data.sid else None
+    if sid is not None:
+        # Revisión adversaria: nadie movía `last_activity`. La purga de 90 días
+        # (`purge_security_logs`) borraba la sesión de quien la usa a diario (y
+        # con ella su token), y el tope de 5 sesiones cerraba la más usada.
+        await db.execute(
+            update(UserSession).where(UserSession.id == sid).values(last_activity=datetime.now(UTC))
+        )
 
     # Log token refresh
     await log_audit_event(

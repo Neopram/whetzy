@@ -24,7 +24,7 @@ from datetime import UTC, date, datetime
 from decimal import Decimal
 from typing import Any
 
-from sqlalchemy import Table, select
+from sqlalchemy import Table, func, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.db import Base
@@ -71,7 +71,13 @@ EXPORTED: dict[str, Rule] = {
 }
 EXPORTED |= {
     # Un duelo y un referido son de dos personas; el otro solo aparece por su id.
-    "duels": Rule(match=("challenger_id", "opponent_id")),
+    "duels": Rule(
+        match=("challenger_id", "opponent_id"),
+        drop={
+            "challenger_id": frozenset({"opponent_answers", "opponent_completed_at", "opponent_started_at"}),
+            "opponent_id": frozenset({"challenger_answers", "challenger_completed_at"}),
+        },
+    ),
     "referrals": Rule(match=("referrer_id", "referred_id")),
     # Los bloqueos que hizo el alumno; los que le hicieron dirían quién (art. 15.4).
     "user_blocks": Rule(match=("blocker_id",)),
@@ -173,7 +179,20 @@ async def build_export(db: AsyncSession, user: User) -> dict[str, Any]:
     payload: dict[str, Any] = {"profile": profile, "responses": responses}
     for section, table in _LEGACY_SECTIONS.items():
         payload[section] = by_table.pop(table)
-    payload["tables"] = {**by_table, "login_attempts": attempts}
+    # La suscripción al boletín tampoco tiene clave a `users`: va por el correo.
+    from app.models.newsletter import NewsletterSubscriber
+
+    newsletter = [
+        {c.name: _serialize(getattr(n, c.key)) for c in NewsletterSubscriber.__table__.columns}
+        for n in (
+            await db.execute(
+                select(NewsletterSubscriber).where(
+                    func.lower(NewsletterSubscriber.email) == user.email.lower()
+                )
+            )
+        ).scalars()
+    ]
+    payload["tables"] = {**by_table, "login_attempts": attempts, "newsletter_subscribers": newsletter}
     payload["export_meta"] = {
         "version": EXPORT_VERSION,
         "generated_at": datetime.now(UTC).isoformat(),
