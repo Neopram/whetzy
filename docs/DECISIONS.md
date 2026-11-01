@@ -2459,3 +2459,19 @@ zigzag»), `skillNode.test.tsx` y `neon.elegirAprender.test.ts`.
 - **`X-Admin-Key` estática en producción:** falta comprobar que nada la usa antes de rechazarla con una guarda por `ENVIRONMENT`.
 - **Encender en producción** `CERTIFICATION_PAYWALL`, `FREE_DAILY_QUOTA_ENABLED` o payouts (H.25).
 - **Resembrar los ids de las 278 preguntas reescritas** (hallazgo major del §7 de #377: el enunciado y la respuesta cambiaron con el mismo id).
+
+---
+
+## ADR-98 — Cuatro decisiones del dueño tras el informe de una sesión paralela (DUEÑO, 2026-11-01)
+
+**Origen.** Otra sesión entregó un informe (tarjetas «Por dominio», herramienta de contenido del admin y reparto de sesiones paralelas) y dejó cuatro preguntas para el dueño. El dueño las contestó en el chat de la sesión coordinadora.
+
+| # | Pregunta | Respuesta del dueño | Estado en el código |
+|---|---|---|---|
+| 1 | ¿Pro Max incluye las certificaciones? | **Sí, las incluye.** | **Sin implementar.** Enmienda el reparto de ADR-49 (Pro Max = tutor ilimitado; certificación a 39,99 $ de pago único): falta decidir qué pasa con esa compra suelta y definirlo en `lib/plans.ts` y el backend de planes. Los precios siguen siendo los de ADR-41. |
+| 2 | ¿Los regalos pueden ser masivos? | **Sí, pueden ser masivos.** | **Sin implementar.** Falta definir topes, auditoría y qué se regala (la respuesta no lo detalla). |
+| 3 | Longitud por defecto de la sesión. | **40 min.** | **Sin implementar.** Hay que localizar el valor actual y cambiarlo con su prueba; no he comprobado dónde vive. |
+| 4 | ¿La cifra del banco sale de los textos de difusión? | **Sí: las cifras se esconden, al menos en la landing y para usuarios free.** | **La landing, hecha** (la portada ya no publica el número de preguntas ni de rutas: etiqueta, bloque de cifras, planes y JSON-LD). **Pendiente** para usuarios free dentro de la app (resumen del catálogo «N rutas · M preguntas», `common.json` `summary_*`) y la página de Evidencia, que usa el número de rutas: falta confirmar qué pantallas cuentan. |
+
+**No cambia:** nada firmado antes (ADR-41, ADR-49 se enmiendan solo en lo que dice la fila 1), ni ADR-58 (los créditos no compran simulacros ni cursos).
+
