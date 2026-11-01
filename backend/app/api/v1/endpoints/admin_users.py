@@ -29,6 +29,7 @@ from app.models.auth import AuditLog, LoginAttempt, RefreshToken
 from app.models.exam import CertificationPurchase
 from app.models.session import Response, StudySession
 from app.models.user import User, UserSkillState
+from app.services.account_deletion import has_pending_deletion
 
 router = APIRouter()
 # `GET /admin/action-log`: la pestaña «Registro» (44.3). Router aparte porque
@@ -56,8 +57,14 @@ def mask_email(email: str) -> str:
     return f"{local[:keep]}***@{domain}"
 
 
-def _status(u: User) -> Literal["active", "suspended"]:
-    return "active" if u.is_active else "suspended"
+Status = Literal["active", "suspended", "deletion_pending"]
+
+
+def _status(u: User) -> Status:
+    """Inactiva con `suspended_at` = suspendida; inactiva sin él = borrado pendiente (54.1)."""
+    if u.is_active:
+        return "active"
+    return "suspended" if u.suspended_at is not None else "deletion_pending"
 
 
 class UserListItem(BaseModel):
@@ -65,7 +72,7 @@ class UserListItem(BaseModel):
     username: str
     email_masked: str
     created_at: datetime
-    status: Literal["active", "suspended"]
+    status: Status
 
 
 class UserListPage(BaseModel):
@@ -273,8 +280,14 @@ async def user_action(
             # Suspenderse a uno mismo cierra la única puerta del back-office.
             raise HTTPException(status_code=status.HTTP_409_CONFLICT, detail="cannot_suspend_self")
         u.is_active = False
+        u.suspended_at = datetime.now(UTC)
         await _close_sessions(db, u)
     else:  # reactivate
+        if await has_pending_deletion(db, u.id):
+            # 54.1: con un borrado en gracia, reactivar dejaría la cuenta activa y aun así se purgaría a los 30 días.
+            # Primero se cancela el borrado (POST /admin/gdpr/deletions/{id}/cancel).
+            raise HTTPException(status_code=status.HTTP_409_CONFLICT, detail="deletion_pending")
+        u.suspended_at = None
         u.is_active = True
 
     db.add(

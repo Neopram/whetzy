@@ -124,6 +124,11 @@ async def _pending_request(db: AsyncSession, user_id: uuid.UUID) -> GDPRRequest 
     return result.scalar_one_or_none()
 
 
+async def has_pending_deletion(db: AsyncSession, user_id: uuid.UUID) -> bool:
+    """¿Hay una solicitud de borrado en gracia? (54.1: la usa el panel antes de reactivar)."""
+    return await _pending_request(db, user_id) is not None
+
+
 async def request_deletion(db: AsyncSession, user: User) -> datetime:
     """Desactiva la cuenta y abre (o reutiliza) la solicitud de borrado.
 
@@ -160,6 +165,9 @@ async def restore_if_pending(
     no se toca: devuelve False y el login sigue denegado.
     """
     if user.is_active:
+        return False
+    if user.suspended_at is not None:
+        # 54.1: una suspensión no se levanta entrando en gracia; el login sigue denegado.
         return False
     pending = await _pending_request(db, user.id)
     if pending is None:

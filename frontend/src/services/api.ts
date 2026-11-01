@@ -1874,7 +1874,7 @@ export interface AdminUserListItem {
   username: string;
   email_masked: string;
   created_at: string;
-  status: 'active' | 'suspended';
+  status: 'active' | 'suspended' | 'deletion_pending';
 }
 
 export interface AdminUserDetail {
@@ -1885,7 +1885,7 @@ export interface AdminUserDetail {
     email: string;
     email_verified: boolean;
     language: string;
-    status: 'active' | 'suspended';
+    status: 'active' | 'suspended' | 'deletion_pending';
     role: string;
     created_at: string;
     last_active: string | null;

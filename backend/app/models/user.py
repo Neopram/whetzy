@@ -46,6 +46,9 @@ class User(Base):
 
     is_premium: Mapped[bool] = mapped_column(Boolean, default=False, nullable=False)
     is_active: Mapped[bool] = mapped_column(Boolean, default=True, nullable=False)
+    # 54.1: cuándo se suspendió la cuenta (None = no suspendida). Es independiente de una solicitud de borrado
+    # pendiente: la cuenta solo vuelve a estar activa cuando ninguna de las dos sigue en pie.
+    suspended_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
     is_admin: Mapped[bool] = mapped_column(Boolean, default=False, nullable=False)
     email_verified: Mapped[bool] = mapped_column(Boolean, default=False, nullable=False)
     language: Mapped[str] = mapped_column(String(2), default="es", nullable=False)
