@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import hmac
 
-from fastapi import APIRouter, Depends, Header, HTTPException, status
+from fastapi import APIRouter, Depends, Header, HTTPException, Request, status
 from pydantic import BaseModel, Field
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
@@ -12,10 +12,11 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from app.core.config import settings
 from app.core.db import get_db
 from app.core.security import get_current_user
+from app.core.security_middleware import client_ip
 from app.models.content import Question, Track
 from app.models.user import User
 from app.schemas.content import QuestionPatch, TrackRead
-from app.services import content_agent, content_qa
+from app.services import admin_log, content_agent, content_qa
 from app.services.duplicate_detector import (
     DEFAULT_MAX_PAIRS,
     DEFAULT_THRESHOLD,
@@ -62,6 +63,7 @@ async def list_tracks(
 async def patch_question(
     question_id: str,
     payload: QuestionPatch,
+    request: Request,
     db: AsyncSession = Depends(get_db),
 ) -> dict[str, object]:
     """Edit a question's content fields and bump its content_version.
@@ -81,6 +83,12 @@ async def patch_question(
     for field, value in changed.items():
         setattr(row, field, value)
     row.content_version += 1
+    # 54.2: va con la clave de administración, no con un usuario: sin actor. Se guardan los
+    # campos tocados, no sus valores.
+    await admin_log.record(
+        db, actor_id=None, action="content_patch", ip=client_ip(request),
+        data={"question_id": question_id, "fields": sorted(changed), "content_version": row.content_version},
+    )
     await db.commit()
     await db.refresh(row)
 
@@ -119,6 +127,7 @@ class GeneratedQuestionOut(BaseModel):
 )
 async def generate_questions(
     payload: GenerateRequest,
+    request: Request,
     db: AsyncSession = Depends(get_db),
 ) -> list[GeneratedQuestionOut]:
     """Generate MCQ questions from a source document using the AI author agent.
@@ -144,6 +153,13 @@ async def generate_questions(
             status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
             detail="LLM not configured or returned no valid questions",
         )
+
+    # El servicio ya insertó y guardó las preguntas (54.2): queda el rastro de quién las pidió.
+    await admin_log.record(
+        db, actor_id=None, action="content_generate", ip=client_ip(request),
+        data={"skill_id": payload.skill_id, "requested": payload.n, "inserted": len(questions)},
+    )
+    await db.commit()
 
     return [
         GeneratedQuestionOut(
