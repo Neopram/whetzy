@@ -42,7 +42,7 @@
 | Serie | Nombre | DONE/Total | % | Abiertas |
 |---|---|---|---|---|
 | 55 | Whetzy 2036: base técnica sobre lo que ya existe | 0/17 | 0 % | 55.1, 55.2, 55.3, 55.4, 55.5, 55.6 +11 |
-| 54 | Command Center: costes de IA y módulos futuros con fuente verificable | 0/6 | 0 % | 54.1, 54.2, 54.3, 54.4, 54.5, 54.6 |
+| 54 | Command Center: costes de IA y módulos futuros con fuente verificable | 1/6 | 50 % | 54.2, 54.3, 54.4, 54.5, 54.6 |
 | 53 | Whetzy idéntico a las maquetas neón | 9/19 | 47 % | 53.9, 53.10, 53.11, 53.12, 53.13, 53.14 +4 |
 | 52 | La interfaz al nivel gráfico de las referencias | 0/5 | 0 % | 52.2, 52.4, 52.5, 52.6, 52.7 |
 | 51 | El motor medido y mejorado, solo con código | 0/1 | 0 % | 51.4 |
@@ -542,7 +542,7 @@ uno. Sin H.11 y H.SEED, nada de esta serie existe para un usuario.
 
 | ID | PRI | Tarea | Estado | Criterio de aceptación |
 |---|---|---|---|---|
-| 54.1 | **1** | Registro de llamadas a LLM (`llm_calls`): proveedor, modelo, tokens, latencia, error; coste solo con precio verificable; sin `user_id` ni texto (#3, #8) | DOING | tokens `NULL` y no 0; precio sin fuente → coste `NULL`; guardas mutadas |
+| 54.1 | **1** | Registro de llamadas a LLM (`llm_calls`): proveedor, modelo, tokens, latencia, error; coste solo con precio verificable; sin `user_id` ni texto (#3, #8) | DONE | #398 · tokens `NULL` y no 0; sin fuente → coste `NULL`; guardas mutadas |
 | 54.2 | **2** | Lectura de 54.1 en Operación | TODO | tras 54.1 y con datos; axe 0 |
 | 54.3 | **3** | Contabilidad | HUMAN-BLOCKED — fuente contable | cada cifra con fuente y fecha |
 | 54.4 | **3** | SEO | HUMAN-BLOCKED — fuente (Search Console u otra) | ídem |
