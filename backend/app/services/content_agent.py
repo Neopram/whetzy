@@ -25,6 +25,7 @@ from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.models.content import Question, Skill
+from app.services.ai import telemetry
 from app.services.ai.provider import get_provider
 
 logger = logging.getLogger(__name__)
@@ -139,11 +140,12 @@ async def generate_questions(
         n=n,
     )
 
-    raw = await provider.complete(
-        _SYSTEM_PROMPT,
-        user_msg,
-        max_tokens=4000,
-    )
+    with telemetry.purpose("content_agent"):  # 54.1
+        raw = await provider.complete(
+            _SYSTEM_PROMPT,
+            user_msg,
+            max_tokens=4000,
+        )
 
     try:
         raw_items = _extract_json(raw)
