@@ -115,8 +115,8 @@ const OG =
   `<img src="${APP_ICON}" width="168" height="168" style="border-radius:22%;box-shadow:0 0 0 2px #1A2A4A">` +
   `${wordmark(112, '#FFFFFF', '#00BFFF')}</div>` +
   `<div style="position:absolute;left:80px;right:80px;top:340px">` +
-  `<div style="font-size:44px;font-weight:700;line-height:1.2">No solo estudies. Sabe dónde estás.</div>` +
-  `<div style="margin-top:20px;font-size:28px;color:#A9B4C2">Don't just study. Know where you stand.</div>` +
+  `<div style="font-size:44px;font-weight:700;line-height:1.2">No estudies a ciegas. Descubre si estás preparado.</div>` +
+  `<div style="margin-top:20px;font-size:28px;color:#A9B4C2">Don't study blindly. Find out if you're ready.</div>` +
   `<div style="margin-top:28px;font-size:24px;color:#33CCFF">Certificaciones · Certifications · ES / EN</div></div>` +
   `<div style="position:absolute;left:0;right:0;bottom:0;height:10px;background:linear-gradient(90deg,#00BFFF,#7B68EE 40%,#C71585 70%,#FF1493)"></div>` +
   `</div>`;
