@@ -91,6 +91,17 @@ describe('SettingsPopover', () => {
     expect(screen.getByRole('button', { name: 'Ajustes' })).toHaveAttribute('aria-expanded', 'false');
   });
 
+  it('cerrar sesión está en Ajustes, con la misma acción y el mismo texto que Perfil (auditoría del 31-10)', () => {
+    // Antes solo existía en Perfil: desde cualquier otra pantalla no había forma de salir.
+    const signOut = vi.fn();
+    useAppStore.setState({ signOut });
+    render(<SettingsPopover />);
+    expect(screen.queryByRole('button', { name: 'Cerrar sesión' })).toBeNull();
+    open();
+    fireEvent.click(screen.getByRole('button', { name: 'Cerrar sesión' }));
+    expect(signOut).toHaveBeenCalledTimes(1);
+  });
+
   it('Escape cierra y devuelve el foco al engranaje', () => {
     render(<SettingsPopover />);
     open();

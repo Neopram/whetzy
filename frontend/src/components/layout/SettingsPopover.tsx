@@ -34,6 +34,7 @@ export function SettingsPopover() {
   const toggleSound = useAppStore((s) => s.toggleSound);
   const hapticEnabled = useAppStore((s) => s.hapticEnabled);
   const toggleHaptic = useAppStore((s) => s.toggleHaptic);
+  const signOut = useAppStore((s) => s.signOut);
 
   useEffect(() => {
     if (!open) return;
@@ -122,6 +123,8 @@ export function SettingsPopover() {
             on={hapticEnabled}
             onToggle={() => { const was = hapticEnabled; toggleHaptic(); if (!was) preview('haptic'); }}
           />
+          {/* Auditoría del 31-10: salir solo estaba en Perfil. Misma acción y mismo texto. */}
+          <Button type="button" variant="ghost" full onClick={signOut}>{t('profile.signOut')}</Button>
         </div>
       )}
     </div>
