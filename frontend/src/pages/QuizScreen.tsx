@@ -32,6 +32,9 @@ import { useGlossary } from '../hooks/useGlossary';
 import { parseQuestion } from '../lib/question';
 import { useBackGuard } from '../lib/screenHistory';
 import styles from './QuizScreen.module.css';
+import { SettingsPopover } from '../components/layout/SettingsPopover';
+import { useOwnBar } from '../lib/ownBar';
+import { DecorPiece } from '../components/common/NeonArt';
 import { Loading } from '../components/common/Loading';
 import { FirstSessionSurvey } from '../components/quiz/FirstSessionSurvey';
 import { useStillMotion } from '../lib/useStillMotion';
@@ -274,9 +277,9 @@ export function QuizScreen() {
           if (!reduceMotion) {
             setTimeout(() => setXpPop((p) => (p && p.key === key ? { ...p, landed: true } : p)), XP_FLIGHT.departMs);
           }
-        } else {
-          showToast(t('quiz.incorrect'), 'error');
         }
+        // 53.18 (decisión del dueño): sin aviso «Incorrecto» arriba; lo dice la
+        // tarjeta de la respuesta, que es role="status".
       } catch (e) {
         // 42.11: `request()` convierte el fallo de `fetch` en un `ApiError` con
         // `status` null, nunca en `TypeError`; sin mirarlo, con el navegador
@@ -480,6 +483,12 @@ export function QuizScreen() {
     setScreen('tracks');
   }, [resetQuiz, setScreen]);
 
+  // 53.18 (lámina 02, decisión del dueño): mientras hay una pregunta en pantalla,
+  // el quiz pinta su propia barra (✕, modo y ⚙) y la de la app se oculta
+  // (TopBar.module.css). En el recuento vuelve, como en el panel 13.
+  const ownBar = !loading && !error && !summary && Boolean(question);
+  useOwnBar(ownBar);
+
   // ── Early returns ──────────────────────────────────────────────────────
   if (loading) return <QuizLoader />;
   if (error) return <QuizError message={error} onClose={handleClose} />;
@@ -544,12 +553,18 @@ export function QuizScreen() {
   // ── Shared header + stats bar ──────────────────────────────────────────
   const header = (
     <>
+      {/* 53.18 (lámina 02): la barra del quiz sustituye a la de la app: ✕, el modo
+          centrado y ⚙; debajo, el progreso a todo el ancho y «n / 10» con el reloj. */}
       <div className={styles.header}>
-        <button type="button" className={styles.closeBtn} onClick={requestClose} aria-label={t('quiz.close')}>
-          <svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20" aria-hidden="true">
-            <path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z" />
-          </svg>
-        </button>
+        <div className={styles.barTop}>
+          <button type="button" className={styles.closeBtn} onClick={requestClose} aria-label={t('quiz.close')}>
+            <svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20" aria-hidden="true">
+              <path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z" />
+            </svg>
+          </button>
+          <span className={styles.modeLabel}>{t(`quiz.mode.${mode}`) ?? mode}</span>
+          <SettingsPopover />
+        </div>
         <div className={styles.progressWrap}>
           <ProgressBar
             value={index + 1}
@@ -559,19 +574,22 @@ export function QuizScreen() {
             height={6}
           />
         </div>
-        <span className={styles.progressLabel}>{index + 1} / {TARGET_QUESTIONS}</span>
-        {!isExecType && !isInteractive && (
-          <span className={`${styles.timer} ${timer <= 5 ? styles.timerDanger : ''}`} aria-label={t('quiz.timeLeft', { s: timer })}>
-            <StateIcon name="reloj" size={16} />{timer}s
-          </span>
-        )}
+        <div className={styles.barMeta}>
+          <span className={styles.progressLabel}>{index + 1} / {TARGET_QUESTIONS}</span>
+          {!isExecType && !isInteractive && (
+            <span className={`${styles.timer} ${timer <= 5 ? styles.timerDanger : ''}`} aria-label={t('quiz.timeLeft', { s: timer })}>
+              <StateIcon name="reloj" size={18} />{timer}s
+            </span>
+          )}
+        </div>
       </div>
       {confirmExit && (
         // 53.6 (lámina 2 «Quiz · salir»): tarjeta neón con su icono; «Seguir» es la
         // acción principal y «Salir», la secundaria.
         <div className={styles.exitConfirm} role="alertdialog" aria-label={t('quiz.exitConfirm')}>
-          <StateIcon name="salir" size={56} className={styles.exitIcon} />
-          <p>{t('quiz.exitConfirm')}</p>
+          <span className={styles.exitIcon}><StateIcon name="salir" size={84} /></span>
+          <h2 className={styles.exitTitle}>{t('quiz.exitTitle')}</h2>
+          <p className={styles.exitBody}>{t('quiz.exitBody')}</p>
           <div className={styles.exitActions}>
             <Button type="button" className={styles.exitBtn} onClick={() => setConfirmExit(false)} autoFocus>
               {t('quiz.exitStay')}
@@ -586,9 +604,9 @@ export function QuizScreen() {
   );
 
   const statsBar = (
+    // 53.18 (lámina 02): solo la píldora de XP; la dificultad y la racha van al
+    // rótulo de la tarjeta (decisión del dueño).
     <div className={styles.statsBar}>
-      <span className={`${styles.diffBadge} ${diffClass}`}>{t(`quiz.diff.${question.difficulty_tier}`)}</span>
-      {combo > 0 && <ComboRing combo={combo} />}
       <motion.span
         className={styles.xpBadge}
         data-testid="xp-badge"
@@ -631,11 +649,13 @@ export function QuizScreen() {
     </div>
   );
 
-  const questionCard = (
+  const questionCard = (body?: React.ReactNode) => (
     <div className={styles.questionCard}>
       <div className={styles.questionTop}>
         <span className={styles.topic}>
-          {t(`quiz.mode.${mode}`) ?? mode}
+          {t('quiz.questionEyebrow')}
+          <span className={`${styles.diffBadge} ${diffClass}`}>{t(`quiz.diff.${question.difficulty_tier}`)}</span>
+          {combo > 0 && <ComboRing combo={combo} />}
           {selectionReason && (
             <span className={styles.selectionReason}>
               {' · '}{t(`quiz.reason.${selectionReason.pool}`)}
@@ -662,12 +682,14 @@ export function QuizScreen() {
       {pickedTerm && (
         <TermCard term={pickedTerm} lang={viewLang} onClose={() => setPickedTerm(null)} />
       )}
+      {body}
     </div>
   );
 
   const feedbackPanel = answered && feedback && (
     <motion.div
       data-testid="feedback-panel"
+      role="status"
       className={`${styles.explanation} ${feedback.correct ? styles.explanationOk : styles.explanationKo}`}
       initial={{ opacity: 0, y: 12 }}
       animate={{ opacity: 1, y: 0 }}
@@ -679,11 +701,13 @@ export function QuizScreen() {
             <Player src={lottieSrc} autoplay loop={false} style={{ width: 36, height: 36 }} />
           </span>
         )}
-        {/* 53.6 (lámina 2): el acierto y el fallo con su icono neón. */}
-        <StateIcon name={feedback.correct ? 'acierto' : 'fallo'} size={28} />
+        {/* 53.18 (lámina 02): el icono en su círculo, el veredicto como título y los
+            cubos 3D del color del veredicto a la derecha. */}
+        <span className={styles.verdictIcon}><StateIcon name={feedback.correct ? 'acierto' : 'fallo'} size={32} /></span>
         <p className={styles.explanationHeader}>
-          {feedback.correct ? t('quiz.correct') : t('quiz.explanation')}
+          {feedback.correct ? t('quiz.correct') : t('quiz.wrongTitle')}
         </p>
+        <DecorPiece name="trio_cubos" size={64} className={styles.verdictCubes} />
         {xpPop && !xpPop.landed && (
           <motion.span key={xpPop.key} layoutId="xp-fly" className={styles.xpChip} aria-hidden="true">
             +{xpPop.xp} XP
@@ -700,8 +724,11 @@ export function QuizScreen() {
       </p>
       {feedback.source && <SourceLine source={feedback.source} />}
 
-      {aiExplanations && <WhyButton questionId={question.id} isPremium={isPremium} onUpgrade={canSell() ? handleUpgrade : undefined} />}
-      <ReportQuestion key={question.id} questionId={question.id} />
+      {/* 53.18 (decisión del dueño): «¿Por qué?» y «Reportar», dos enlaces en una fila. */}
+      <div className={styles.feedbackLinks}>
+        {aiExplanations && <WhyButton questionId={question.id} isPremium={isPremium} onUpgrade={canSell() ? handleUpgrade : undefined} />}
+        <ReportQuestion key={question.id} questionId={question.id} />
+      </div>
 
       <Button type="button" full onClick={handleNext}>
         {index + 1 >= TARGET_QUESTIONS || !feedback.next_question ? t('quiz.seeResults') : t('quiz.next')}
@@ -712,10 +739,10 @@ export function QuizScreen() {
   // ── interactive (40.1): el widget, y el servidor corrige su estado ──────
   if (isInteractive) {
     return (
-      <div className={styles.screen}>
+      <div className={styles.screen} data-exit={confirmExit || undefined}>
         {header}
         {statsBar}
-        {questionCard}
+        {questionCard()}
         {question.interactive ? (
           <InteractiveQuestion
             key={question.id}
@@ -755,11 +782,11 @@ export function QuizScreen() {
           : null;
 
     return (
-      <div className={styles.screen}>
+      <div className={styles.screen} data-exit={confirmExit || undefined}>
         {header}
         {statsBar}
         {masteryBar}
-        {questionCard}
+        {questionCard()}
 
         <div className={styles.execArea}>
           {question.type === 'fill_blank' && (
@@ -918,11 +945,10 @@ export function QuizScreen() {
 
   // ── Standard MCQ render ────────────────────────────────────────────────
   return (
-    <div className={styles.screen}>
+    <div className={styles.screen} data-exit={confirmExit || undefined}>
       {header}
       {statsBar}
-      {questionCard}
-
+      {questionCard(
       <div className={styles.options}>
         {options.map((opt, i) => {
           let cls = styles.option;
@@ -963,7 +989,8 @@ export function QuizScreen() {
             </motion.button>
           );
         })}
-      </div>
+      </div>,
+      )}
 
       {!answered && (
         <Button
@@ -1126,7 +1153,9 @@ function SessionSummary({
           {t('producto:fx.summary.skip')}
         </Button>
       )}
-      <section className={styles.summaryFocus} data-focus="brand">
+      {/* 53.18 (lámina 02, panel 13; decisión del dueño): sin la tarjeta grande. El
+          título y el acierto arriba, con la nota pequeña al lado. */}
+      <header className={styles.summaryHead}>
       <motion.div
         className={styles.summaryGrade}
         data-grade={grade}
@@ -1142,7 +1171,7 @@ function SessionSummary({
       </motion.div>
       <h1 className={styles.summaryTitle}>{accuracy >= 80 ? t('quiz.excellent') : accuracy >= 60 ? t('quiz.goodJob') : t('quiz.keepGoing')}</h1>
       <p className={styles.summaryAccuracy}>{count(accuracy, 'count-accuracy', (n) => `${n}%`)} {t('quiz.accuracyLabel')}</p>
-      </section>
+      </header>
       <div className={styles.summaryStats}>
         {/* 53.6 (lámina 2 «Recuento»): cada cifra con su icono neón. */}
         <div className={styles.summaryStat}>
@@ -1177,9 +1206,6 @@ function SessionSummary({
       )}
 
       {extra}
-
-      {/* 46.6: una pregunta, una vez por navegador, sin usuario. */}
-      <FirstSessionSurvey />
 
       {moved.length > 0 && (
         <section className={styles.moved} aria-label={t('quiz.skillsMoved')}>
@@ -1243,6 +1269,10 @@ function SessionSummary({
         )}
         <Button type="button" variant="ghost" full onClick={onClose}>{t('quiz.continue')}</Button>
       </div>
+
+      {/* 46.6: una pregunta, una vez por navegador, sin usuario. 53.18: al final,
+          después de las acciones (decisión del dueño). */}
+      <FirstSessionSurvey />
     </motion.div>
   );
 }

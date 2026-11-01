@@ -34,6 +34,7 @@
       "emailUnverified": "There's already an account with that email that isn't verified. Sign in with your password and verify the email before linking it.",
       "cancelled": "You cancelled the sign-in. You can try again or sign in with your email."
     },
+    "eyebrow": "Welcome",
     "tagline": "The engine that learns you while you learn",
     "register": "Sign up",
     "login": "Log in",
@@ -46,7 +47,7 @@
     "emailPlaceholder": "you@email.com",
     "passwordPlaceholder": "At least 8 characters",
     "langLabel": "Language",
-    "registerCta": "START LEARNING",
+    "registerCta": "Start learning",
     "mfaTitle": "Two-step verification",
     "mfaBody": "Enter the 6-digit code from your authenticator app, or one of your backup codes.",
     "mfaCodeLabel": "Code",
@@ -56,7 +57,7 @@
     "mfaLocked": "Too many attempts. Wait a little and try again.",
     "mfaExpired": "More than 5 minutes have passed. Please sign in again.",
     "forgotPassword": "Forgot your password?",
-    "loginCta": "LOG IN",
+    "loginCta": "Sign in",
     "loading": "One moment…",
     "legalLinks": "By continuing you accept the <terms>Terms</terms> and the <privacy>Privacy Policy</privacy>.",
     "errName": "Enter your name",
@@ -77,6 +78,8 @@
     "errAge": "You must confirm you are 16 or older"
   },
   "forgotPassword": {
+    "eyebrow": "Your account",
+    "sentEyebrow": "Link sent",
     "title": "Forgot your password?",
     "tagline": "We'll send you a link to reset it.",
     "emailPlaceholder": "you@email.com",
@@ -87,6 +90,7 @@
     "checkEmailBody": "If {{email}} has an account, you'll get a link to reset your password."
   },
   "resetPassword": {
+    "eyebrow": "Security",
     "title": "Choose a new password",
     "minLength": "At least 8 characters",
     "mismatch": "Don't match",
@@ -96,7 +100,9 @@
     "success": "Password changed."
   },
   "verifyEmail": {
-    "success": "Email verified. You now have full access.",
+    "eyebrow": "Email verified",
+    "successTitle": "Email verified.",
+    "successBody": "You now have full access.",
     "continue": "Continue",
     "login": "Sign in",
     "invalidOrExpired": "This verification link is invalid or has expired.",
@@ -183,7 +189,6 @@
     "byModule": "By module",
     "practiceGroup": "Practise",
     "lessonFirst": "Start with the lesson",
-    "eloLabel": "Elo",
     "reviewReward": "+10 XP per correct answer · ×2 from 3 in a row",
     "reviewStack": "Your review stack",
     "overdueDays_one": "Overdue by {{count}} day",
@@ -193,7 +198,6 @@
     "streakOff": "Today doesn’t count yet: one answer keeps it.",
     "after": "Up next",
     "afterLever": "Practise {{name}}",
-    "eloHint": "Average Elo across your practiced skills — the same Elo that calibrates the difficulty of the questions you see.",
     "today": "Today",
     "todayReviewTitle_one": "{{count}} review due",
     "todayReviewTitle_other": "{{count}} reviews due",
@@ -279,6 +283,7 @@
     "fieldEmpty": "No tracks of that type in this field.",
     "searchPlaceholder": "Search tracks…",
     "searchEmpty": "No track matches “{{q}}”.",
+    "masteredOf": "{{done}}/{{total}} skills",
     "questions_one": "{{count}} question",
     "questions_other": "{{count}} questions",
     "certMeta": "{{count}} questions · {{minutes}} min · {{provider}}",
@@ -347,7 +352,6 @@
     "private": "This profile is private",
     "notFound": "No profile exists with that username",
     "joined": "Joined",
-    "elo": "Elo",
     "mastery": "Mastery",
     "skills": "Skills",
     "certs": "Certifications",
@@ -385,6 +389,8 @@
     "unknownAck": "Good call. That's how you learn faster.",
     "correct": "Correct!",
     "explanation": "Explanation",
+    "questionEyebrow": "Question",
+    "wrongTitle": "Incorrect answer",
     "next": "NEXT",
     "seeResults": "SEE RESULTS",
     "noQuestions": "No questions for this mode yet.",
@@ -499,6 +505,8 @@
       "expected": "Expected accuracy: {{val}}%"
     },
     "exitConfirm": "Leave? What you've already answered is saved.",
+    "exitTitle": "Leave?",
+    "exitBody": "What you've already answered is saved.",
     "exitStay": "Keep going",
     "exitLeave": "Leave",
     "timeLeft": "{{s}} seconds left",
@@ -715,6 +723,8 @@
     "keepAnswering": "Keep answering",
     "submitAnyway": "Submit anyway",
     "confirmTitle": "Confirm submission",
+    "hubTitle": "Certification",
+    "moreInfo": "More information",
     "overview": "Answered {{answered}}/{{total}} · Flagged {{flagged}}",
     "cellLabel": "Question {{n}}: {{state}}",
     "state_answered": "answered",
@@ -732,13 +742,13 @@
   "legal": {
     "back": "Back",
     "updated": "Last updated: September 2026",
-    "privacyUpdated": "Last updated: October 2026",
+    "privacyUpdated": "Last updated: November 2026",
     "termsUpdated": "Last updated: October 2026",
     "privacyTitle": "Privacy Policy",
     "privacyH1": "1. Information we collect",
     "privacyL1": "Email address, name and avatar (account data)",
     "privacyL2": "Question answers, scores and session times",
-    "privacyL3": "Per-skill mastery level and FSRS/Elo/BKT data",
+    "privacyL3": "Per-skill mastery level and the data the adaptive engine uses to schedule your reviews and adjust difficulty",
     "privacyL4": "Streaks, XP and league history",
     "privacyL5": "Language and device preferences",
     "privacyPayments": "If you pay on the web, Paddle (paddle.com) processes the payment under its own privacy policy; Whetzy stores no card data, only your subscription ID and status",
@@ -948,7 +958,7 @@
   },
   "readiness": {
     "title": "Certification Readiness",
-    "ctaSubtitle": "Your BKT mastery per exam domain",
+    "ctaSubtitle": "Your level per exam domain",
     "skillsAssessed": "{{assessed}} of {{total}} skills practised",
     "startMock": "Take a mock exam now",
     "explainer": "The state comes from your answers in each domain, weighted by the official exam weight. “Not enough evidence” means fewer than 7 answers in that domain.",
@@ -1103,7 +1113,10 @@
       "done": "Done: {{action}}.",
       "status": {
         "active": "active",
-        "suspended": "suspended"
+        "suspended": "suspended",
+        "deletion_pending": "deletion pending",
+        "suspended_deletion_pending": "suspended, deletion pending",
+        "purged": "deleted"
       },
       "fields": {
         "email": "Email",
@@ -1122,7 +1135,9 @@
         "unlock": "Unlock sign-in",
         "grant_plan": "Gift a plan",
         "suspend": "Suspend account",
-        "reactivate": "Reactivate account"
+        "reactivate": "Reactivate account",
+        "mark_internal": "Mark as internal account",
+        "unmark_internal": "Remove internal mark"
       },
       "errors": {
         "twoFactor": "The back office requires two-step verification. Turn it on in your profile and sign in again.",
@@ -1145,7 +1160,16 @@
         "unlock": "Unlocked",
         "grant_plan": "Gifted a plan",
         "suspend": "Suspended",
-        "reactivate": "Reactivated"
+        "reactivate": "Reactivated",
+        "cancel_deletion": "Cancelled an account deletion",
+        "referral_clawback": "Reversed a referral",
+        "promo_batch": "Generated promo codes",
+        "course_status": "Changed a course status",
+        "payout_status": "Changed a payout status",
+        "ml_rollback": "Rolled back to an earlier model",
+        "email_test": "Sent a test email",
+        "mark_internal": "Marked it internal",
+        "unmark_internal": "Removed the internal mark"
       }
     },
     "noValue": "—",
@@ -1283,11 +1307,13 @@
       "start": "Start free"
     },
     "badge": "{{tracks}} tracks · {{questions}} questions · EN / ES",
-    "heroTitle": "Prepare for your certification. Know when you're ready.",
-    "heroBody": "Adaptive questions, mistakes explained with their source, and an exam map that tells you which areas you are missing. Python, SQL and JavaScript run in your browser. In English and in Spanish.",
-    "heroCta": "Create your account and take the placement test",
-    "howEyebrow": "Learning engine",
-    "howTitle": "Technology that adapts to you.",
+    "heroTitle": "Don't just study. Know where you stand.",
+    "heroBody": "Prepare for technology certifications with a platform that adapts your experience to your progress and helps you identify what you really need to improve.",
+    "heroCta": "Start free",
+    "heroCtaSecondary": "Explore certifications",
+    "motto": "Learn. Prove. Evolve.",
+    "howEyebrow": "Adaptive preparation",
+    "howTitle": "A smarter way to prepare.",
     "s1": {
       "title": "Placement",
       "body": "A 20-question placement test sees what you already know, and the modules you answer well get a head start."
@@ -1362,7 +1388,7 @@
     "stats": {
       "questions": "questions",
       "tracks": "tracks",
-      "target": "target success rate per question"
+      "languages": "languages"
     },
     "beta": {
       "title": "Whetzy is in beta.",
@@ -1370,12 +1396,26 @@
       "cta": "Get the updates"
     },
     "proof3": {
-      "title": "Published algorithms",
-      "body": "BKT, FSRS and Elo are models described in public papers. No black box: you can read how your mastery is estimated."
+      "title": "What it can and can't conclude",
+      "body": "Whetzy tells you where you stand based on your answers. It does not predict your official score and, with few answers, it tells you there is no conclusion yet."
     },
     "proof4": {
       "title": "Verifiable certificates",
       "body": "Every track certificate has a public address. Anyone can check it without creating an account."
+    },
+    "assess": {
+      "eyebrow": "Assessment",
+      "title": "Measure what you actually know.",
+      "body": "Practising doesn't always mean mastering. Whetzy lets you assess your knowledge, review your results and find out where you need to improve.",
+      "p1": "Assessments and mock exams.",
+      "p2": "Performance tracking.",
+      "p3": "Weak-area identification.",
+      "p4": "Final exam."
+    },
+    "honest": {
+      "title": "We don't sell you the illusion of being ready.",
+      "body": "We don't promise passes and we don't confuse activity with knowledge. We want you to understand your level before taking the next step.",
+      "line": "You'll know when you're ready. We won't pretend before."
     },
     "faqTitle": "Frequently asked questions",
     "faq": {
@@ -1420,7 +1460,7 @@
       "invalid": "Enter a valid email address.",
       "error": "We couldn't register your subscription. Please try again in a moment."
     },
-    "heroNote": "Free, no card. The placement test is 20 questions and you take it when you create your account.",
+    "heroNote": "Free, no card. When you create your account you take a 20-question placement test. Python, SQL and JavaScript run in your browser.",
     "demo": {
       "label": "A real question from the AWS Cloud Practitioner (CLF-C02) catalogue",
       "domain": "Domain 1 · {{name}}",
@@ -1441,8 +1481,8 @@
       "body": "Each track follows the official exam domains. The format is what each provider publishes.",
       "marks": "Exam names and marks belong to their owners. Whetzy is not affiliated with them: it prepares you for the exam and does not issue it.",
       "eyebrowShort": "Certifications",
-      "routes_one": "{{count}} learning track",
-      "routes_other": "{{count}} learning tracks"
+      "routes_one": "{{count}} track",
+      "routes_other": "{{count}} tracks"
     },
     "areas": {
       "dev": { "name": "Development and programming", "desc": "Python, JavaScript, algorithms, backend and Git." },
@@ -1458,7 +1498,7 @@
       "p2": "Every mistake, with its source",
       "p3": "Reviews when they are due"
     },
-    "howBody": "Every answer updates what you know of each skill, and the next question aims at a 75 % success rate: not so easy it bores you, not so hard it frustrates you. You set the pace; the engine tells you what is due.",
+    "howBody": "Not everyone learns the same way, and not everyone needs to practise the same things. Whetzy adapts your preparation to your performance, flags what needs attention and helps you move forward with intent. Your progress shapes your preparation.",
     "s4": {
       "title": "Exam map by domain",
       "body": "Domain by domain of the official exam, you see what you have covered and what is missing."
@@ -1603,77 +1643,60 @@
   },
   "evidence": {
     "pageTitle": "Whetzy — Evidence",
-    "heroTitle": "Evidence page",
-    "heroSub": "Every number on this page says where it comes from and how it is computed. If something can't be checked, we say so.",
-    "capturedLabel": "Captured",
-    "s1Title": "01 — Learning engine",
-    "s1Lead": "Whetzy runs five live adaptive components; a sixth, DKT, is kept only for offline evaluation. Every component is unit-tested. None of it is vendor-locked — the full implementation lives in",
-    "engineStack": {
-      "bkt": { "name": "BKT", "desc": "HMM mastery estimation. Updates P(L) after every answer. 4-parameter model with explicit \"I don't know\" support." },
-      "fsrs": { "name": "FSRS", "desc": "Free Spaced Repetition Scheduler (SM-17 successor). Computes optimal review interval from stability and difficulty." },
-      "elo": { "name": "Elo", "desc": "Question difficulty calibration. Adjusts question ratings based on answer outcomes across all users." },
-      "bandit": { "name": "Bandit (Thompson Sampling)", "desc": "Item selection in the adaptive placement test (BanditCAT). Live at /placement. Not connected to the main quiz loop — question selection there is handled directly by Elo." },
-      "dkt": { "name": "DKT (LSTM)", "desc": "Deep Knowledge Tracing. LSTM trained on answer sequences. It no longer chooses anything: without PyTorch in production its A/B arm ran a moving average, so it was retired; the training and offline-evaluation code stays for real pilot data. Not a P(L) signal — BKT remains the sole mastery estimate." },
-      "irt": { "name": "IRT (2-PL)", "desc": "Item Response Theory. 2-PL model live in the adaptive placement test (/placement). Estimates initial skill level (θ) and selects items by discriminating difficulty." }
+    "heroTitle": "Evidence and transparency",
+    "heroSub": "What Whetzy measures, what it can't conclude and where the questions come from. If something can't be checked, we say so.",
+    "capturedLabel": "Updated",
+    "s1Title": "01 — What Whetzy measures",
+    "s1Lead": "Whetzy counts what you do: how many questions you have answered, how many you got right and how much of the exam you have covered. From that it shows you a state per domain, always with the answers behind it.",
+    "measure": {
+      "answers": {
+        "title": "Your answers",
+        "text": "Every answer counts, including the ones you miss. You see how many you have and how many you got right."
+      },
+      "coverage": {
+        "title": "Exam coverage",
+        "text": "Domain by domain of the official exam: what you have covered and what is missing."
+      },
+      "state": {
+        "title": "One state per domain",
+        "text": "Strong, developing or insufficient evidence, with the number of answers behind it."
+      },
+      "reviews": {
+        "title": "Reviews on time",
+        "text": "Whetzy reminds you what is due for review before you forget it."
+      }
     },
-    "s2Title": "02 — BKT parameters & calibration",
-    "s2Lead": "Default parameters from Wilson et al. (2016) and Corbett & Anderson (1995). Per-skill overrides are planned for F23 once ≥30 beta users provide enough observations per skill to fit P(L₀) and P(T) via EM.",
-    "bktParams": {
-      "pl0": { "param": "P(L₀)", "desc": "Prior probability of knowing a skill before any practice" },
-      "pt": { "param": "P(T)", "desc": "Probability of learning after one correct opportunity" },
-      "pg": { "param": "P(G)", "desc": "Probability of guessing correctly without knowing" },
-      "ps": { "param": "P(S)", "desc": "Probability of slipping (wrong despite knowing)" },
-      "masteryThreshold": { "param": "Mastery threshold", "desc": "Minimum P(L) to unlock the next module" },
-      "idkPrior": { "param": "\"I don't know\" prior", "desc": "P(knows | says DK) / P(unknown | says DK) — stronger negative evidence than a wrong answer" }
+    "s2Title": "02 — What it can't conclude",
+    "s2Lead": "A state is not a score. These are its limits:",
+    "limits": {
+      "noScore": "It does not predict your official score or your chance of passing.",
+      "fewAnswers": "With few answers in a domain there is no conclusion: we mark it as insufficient evidence instead of inventing a number.",
+      "hitIsNotMastery": "Getting one right is not mastering it. The state rests on all your answers together, not on a single one.",
+      "notTheProvider": "It does not replace the vendor's certification: Whetzy prepares you, it does not certify you on their behalf."
     },
-    "tableParameter": "Parameter",
-    "tableValue": "Value",
-    "tableMeaning": "Meaning",
-    "assistmentsNoteStrong": "ASSISTments 2009 (not included):",
-    "assistmentsNoteText": "the canonical distribution page returns HTTP 200 but exposes no scriptable download URL, and every commonly-cited GitHub mirror we checked 404'd. Recorded as a gap in",
-    "assistmentsNoteEnd": "rather than silently skipped or substituted with a look-alike dataset.",
-    "s3Title": "03 — Measured benchmark: BKT vs DKT",
-    "s3Lead": "Run on <1>synthetic-5</1> (Piech et al. 2015, <2>Deep Knowledge Tracing</2>) — a fixed, third-party, citable dataset, so the \"adaptive engine\" claim is not graded by our own homework. 4 000 students, 5 concepts, 50 responses each. Temporal split by student (3 200 train / 800 test, no shuffling); within every sequence, predicting response <3>t</3> uses only responses 1…<3>t</3>−1 of that same student.",
-    "bktAucLabel": "BKT — test AUC",
-    "bktAucSub": "acc 0.7281 · grid-fit on train only",
-    "dktAucLabel": "DKT — test AUC",
-    "dktAucSub": "acc 0.7563 · LSTM h=64, seed 42",
-    "marginLabel": "DKT − BKT margin",
-    "marginSub": "39 200 held-out predictions",
-    "readNoteStrong": "Read this before quoting the numbers.",
-    "readNoteText": "Responses are keyed by <1>concept id</1> (0–4), not question id — the representation our production engine actually uses, but <1>not</1> the paper's setup. Handing the model ground-truth concept labels removes within-concept difficulty and makes the task strictly easier for <1>both</1> models, which is why both score above the paper's 0.75 / 0.62. These numbers must never be reported as beating Piech et al. The margin is what transfers, and ours (+0.031) is far smaller than the paper's (+0.13): a well-fit BKT is a strong baseline over only 5 concepts. The one defensible claim here is narrow — <1>on concept-level synthetic-5, our DKT beats our grid-fit BKT by about 0.03 AUC.</1> Nothing stronger.",
-    "s3Disclaimer": "BKT baseline uses <1>app/services/engine/bkt.py</1> unchanged; parameters were grid-searched on the train split only (coarse grid, not full Baum-Welch — the production model has no EM). Full methodology, the exact fitted parameters, and the ASSISTments failure log live in <1>docs/ml/kt-benchmark.json</1>. Reproduce with <1>python -m app.ml.benchmark_kt</1>. Generated 2026-09-13.",
-    "s4SimTitle": "04 — The engine, with simulated learners",
-    "s4SimLead": "There are no learners to measure with yet, so every change to the engine is measured with simulated learners: four profiles (beginner, expert, guesser and forgetful) that answer with a different model from the one being evaluated. They measure the engine’s consistency, not people.",
-    "sim": {
-      "falseStrongLabel": "«Strong» for someone who doesn’t remember",
-      "falseStrongSub": "of the times the engine said «Strong»",
-      "guesserLabel": "The guesser, at «Strong»",
-      "guesserSub": "skills that stay there answering at random",
-      "reviewLabel": "Accuracy when reviewing",
-      "reviewSub": "FSRS aims at 90%",
-      "placementLabel": "Placement test",
-      "placementValue": "{{n}} questions",
-      "placementSub": "level error (RMSE): {{rmse}}",
-      "pendingStrong": "What it found and isn’t fixed yet:",
-      "pendingText": "question Elo barely learns how hard each question is (correlation {{rho}}) and BKT is miscalibrated (ECE {{ece}}). Details in <1>docs/ml/engine_sim_51_3.md</1>.",
-      "disclaimer": "Simulated learners · seed {{seed}} · reproduce with <1>cd backend && python scripts/simulate_engine.py --seed {{seed}} --learners 20 --days 45 --report engine-sim.json</1>."
-    },
-    "s5Title": "05 — Where we're behind",
+    "s3Title": "03 — Where the questions come from",
+    "s3Lead": "Every question cites its source: official documentation and openly licensed material. If an answer looks wrong, you know which text to go to and you can report it from the question itself.",
+    "s4Title": "04 — Where we are behind",
     "behind": {
       "catalogBreadth": {
-        "label": "Catalog breadth:",
-        "text": "{{tracks}} tracks / {{courses}} courses. Breadth is our weakest dimension and we are not claiming a delivery rate we cannot show."
+        "label": "Catalogue breadth:",
+        "text": "{{tracks}} tracks / {{courses}} courses. It is our weakest dimension and we don't claim a delivery pace we can't show."
       },
-      "videoContent": { "label": "Video content:", "text": "We have none. We use code examples and worked examples instead." },
-      "community": { "label": "Community:", "text": "Zero users today (H.10). Forums, peer review, and leaderboards need people." },
-      "mobileNative": { "label": "Mobile native:", "text": "PWA only. No App Store / Play Store listing yet (H.2/H.3)." },
-      "benchmarkSynthetic": { "label": "Benchmark is synthetic, not real learners:", "text": "synthetic-5 is generated data. We have no AUC on a real classroom dataset, and none on our own users." },
-      "assistmentsEdnet": { "label": "ASSISTments / EdNet:", "text": "not integrated — ASSISTments 2009 has no scriptable download; the failure log is in the benchmark JSON." },
-      "perSkillCalibration": { "label": "Per-skill calibration:", "text": "production BKT ships literature defaults with no EM fitting. The grid search exists only inside the benchmark script." }
+      "videoContent": {
+        "label": "Video content:",
+        "text": "We have none. We use code examples and worked exercises instead."
+      },
+      "community": {
+        "label": "Community:",
+        "text": "Still few users. Forums, peer review and leaderboards need people."
+      },
+      "mobileNative": {
+        "label": "Native mobile:",
+        "text": "PWA only. No App Store / Play Store listing yet."
+      }
     },
     "footer": "Whetzy",
-    "backToApp": "Back to app",
+    "backToApp": "Back to the app",
     "engineLicense": "proprietary engine",
     "contentPsf": "PSF content"
   },
@@ -1687,7 +1710,7 @@
     "noTracks": "No progress in any track yet.",
     "trackMeta": "{{mastered}} of {{total}} skills mastered",
     "masteredSkills": "Mastered skills",
-    "method": "Mastery is estimated by Whetzy's engine (BKT) from your answers; a skill counts as mastered from 95%. This is a snapshot as of the date shown; it is not a certificate and does not replace any vendor's exam.",
+    "method": "Mastery is estimated by Whetzy's adaptive engine from your answers. This is a snapshot as of the date shown; it is not a certificate and does not replace any vendor's exam.",
     "print": "Save as PDF"
   },
   "twoFactor": {
@@ -1711,5 +1734,178 @@
     "disabledDone": "Two-step verification is off.",
     "badCode": "That code isn't valid. Try the one the app shows now.",
     "error": "That didn't work. Please try again."
+  },
+  "command": {
+    "title": "Whetzy Command Center",
+    "env": {
+      "prod": "Production",
+      "preview": "Preview",
+      "local": "Local",
+      "unknown": "Unidentified environment",
+      "label": "Environment: {{env}}"
+    },
+    "health": {
+      "label": "Service status",
+      "ok": "Service healthy",
+      "bad": "Service degraded",
+      "unknown": "No service data"
+    },
+    "search": "Search",
+    "backToApp": "Back to the app",
+    "launcher": {
+      "title": "Modules",
+      "lead": "Open a module in a window. You can keep several open and switch between them from the bottom bar.",
+      "open": "Open",
+      "planned": "In development"
+    },
+    "ws": {
+      "overview": {
+        "title": "Overview and growth",
+        "desc": "How the product is doing: targets, funnel, activity and time to first question."
+      },
+      "business": {
+        "title": "Revenue and economy",
+        "desc": "Subscriptions, conversion, churn and credits. Figures say whether they come from real charges or tests."
+      },
+      "content": {
+        "title": "Content",
+        "desc": "ES/EN parity, question gaps per skill and learner reports."
+      },
+      "security": {
+        "title": "Security and operations",
+        "desc": "Service status, tutor usage, lockouts and sign-in events."
+      },
+      "users": {
+        "title": "Users and trust",
+        "desc": "Find people, act on their accounts, learner-to-learner reports, GDPR deletions and the log of what was done."
+      },
+      "contentStudio": {
+        "title": "Content Studio",
+        "desc": "Explore academic content, validate it and see it the way a learner does. Editing and publishing come later."
+      },
+      "academic": {
+        "title": "Academic Intelligence",
+        "desc": "Whether the engine gets what it expects right, and which questions depart from it, by version too. Read-only."
+      }
+    },
+    "studio": {
+      "readOnly": "Read-only: content changes through a PR. Here you explore, validate and preview.",
+      "filesTitle": "Files",
+      "filter": "Filter files",
+      "noFiles": "No file matches.",
+      "unreadable": "{{count}} files could not be read.",
+      "itemsCount": "{{count}} items",
+      "section": { "questions": "Questions", "lessons": "Lessons", "glossary": "Glossary" },
+      "pickFile": "Pick a file to see its items.",
+      "pickItem": "Pick an item to inspect it.",
+      "itemsTitle": "Items in {{path}}",
+      "warnings": "{{count}} warnings",
+      "notChecked": "not validated",
+      "validation": {
+        "title": "Structural validation",
+        "none": "No warnings.",
+        "notChecked": "There is no validator for type “{{type}}”. That does not mean the question is correct.",
+        "caveat": "Warnings from {{validator}}. It compares options case-insensitively: in code (-D / -d, List / list) it can flag duplicates that are not."
+      },
+      "preview": {
+        "title": "Learner preview",
+        "lang": "Preview language",
+        "correct": "Correct answer (only shown in this view)",
+        "unsupported": "The preview does not support type “{{type}}” yet: the fields are shown as they are.",
+        "explanation": "Explanation"
+      },
+      "draft": {
+        "edit": "Edit this item",
+        "editing": "Editing",
+        "notEditable": "This question type cannot be edited from here yet.",
+        "dbInfo": "In the database: version {{version}}, {{responses}} real responses; the Elo has learned from {{updates}}.",
+        "unsaved": "Unsaved draft: it only exists in this window. Closing it discards it.",
+        "question_es": "Stem (ES)",
+        "question_en": "Stem (EN)",
+        "explanation_es": "Explanation (ES)",
+        "explanation_en": "Explanation (EN)",
+        "source": "Source",
+        "option": "Option {{n}} ({{lang}})",
+        "correctIndex": "Correct option",
+        "liveValidation": "Draft validation",
+        "patchTitle": "Draft patch",
+        "prepare": "Prepare patch",
+        "download": "Download .patch",
+        "copy": "Copy",
+        "copied": "Copied",
+        "discard": "Discard this file's draft",
+        "howTo": "Apply it with “git apply” from the repository root and open a PR. The Studio saves nothing.",
+        "noChanges": "The draft changes nothing: there is no patch.",
+        "effectsTitle": "Effect when deployed",
+        "noEffect": "It does not change what the learner sees: the version does not go up.",
+        "notInDb": "The database does not have this question yet: it would be new to the engine.",
+        "notes": {
+          "version_bump": "The version goes up: v{{from}} → v{{to}}.",
+          "version_bump_new": "The version goes up.",
+          "old_responses_keep_old_version": "{{n}} responses already given stay on the previous version.",
+          "calibration_not_reseeded": "The Elo already learned from {{n}} responses and the loader does not reseed it: it stays calibrated for the previous question.",
+          "answer_key_changed": "Which option is correct changes."
+        },
+        "errors": {
+          "generic": "The patch could not be prepared ({{code}}).",
+          "not_canonical_format": "This file is not in the bank's canonical format: editing it from here would drag formatting changes along. Edit it by hand.",
+          "type_not_editable": "This question type cannot be edited from here yet.",
+          "field_not_editable": "That field cannot be edited from here."
+        }
+      },
+      "raw": "Show the item as it is in the file"
+    },
+    "academic": {
+      "calibrationTitle": "Engine calibration",
+      "calibrationNote": "What the engine expected against what happened, over every real response. “I don't know” answers and the placement test are left out.",
+      "model": { "bkt": "BKT (skill mastery)", "elo": "Elo (learner-question difficulty)" },
+      "insufficient": "Insufficient sample: {{n}} of {{minN}} responses and {{users}} of {{minUsers}} learners. These figures are not conclusive.",
+      "sufficient": "Sufficient sample: {{n}} responses from {{users}} learners.",
+      "brier": "Brier (0 = perfect)",
+      "ece": "Calibration error (ECE)",
+      "auc": "AUC (0.5 = chance)",
+      "responses": "Responses",
+      "learners": "Learners",
+      "reliability": "Reliability table for {{model}}",
+      "bin": "Bin",
+      "predicted": "Predicted",
+      "observed": "Observed",
+      "questionsTitle": "Questions that depart from what was expected",
+      "questionsNote": "Only questions with at least {{min}} responses. {{eligible}} of {{total}} questions with responses meet the minimum sample; {{multi}} have responses under more than one version.",
+      "question": "Question",
+      "skill": "Skill",
+      "currentVersion": "Current version",
+      "accuracy": "Accuracy",
+      "expected": "Expected",
+      "gap": "Gap",
+      "time": "Mean time (s)",
+      "byVersion": "Accuracy by version",
+      "versionCell": "v{{version}}: {{pct}} ({{n}})"
+    },
+    "window": {
+      "minimize": "Minimize {{name}}",
+      "maximize": "Maximize {{name}}",
+      "restore": "Restore {{name}}",
+      "close": "Close {{name}}",
+      "dirty": "Unsaved changes"
+    },
+    "dock": {
+      "label": "Open windows",
+      "home": "Modules"
+    },
+    "palette": {
+      "title": "Search modules and sections",
+      "label": "Search a module or section",
+      "placeholder": "Type to search…",
+      "empty": "No results",
+      "hint": "↑ ↓ to move · Enter to open · Esc to close",
+      "results": "Results"
+    },
+    "confirm": {
+      "title": "Unsaved changes",
+      "body": "“{{name}}” has unsaved changes. Closing it discards them.",
+      "discard": "Close without saving",
+      "keep": "Keep editing"
+    }
   }
 }

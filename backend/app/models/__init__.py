@@ -41,6 +41,7 @@ from app.models.instructor import (
 from app.models.job import Job
 from app.models.lesson_completion import LessonCompletion
 from app.models.lesson_view import LessonView
+from app.models.llm_call import LLMCall
 from app.models.moderation import UserBlock, UserReport
 from app.models.newsletter import NewsletterSubscriber
 from app.models.oauth import OAuthAccount, OAuthState
@@ -90,6 +91,7 @@ __all__ = [
     "InstructorPayout",
     "InstructorPayoutMethod",
     "Job",
+    "LLMCall",
     "League",
     "LeagueEntry",
     "LessonCompletion",

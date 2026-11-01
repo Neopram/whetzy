@@ -1869,12 +1869,15 @@ export const profiles = {
 // Solo el dueño con la verificación en dos pasos activa: sin ella, 403 con
 // `detail: '2fa_required'`.
 
+/** Estado del ciclo de vida de una cuenta (backend `account_lifecycle.StatusLabel`). */
+export type AdminAccountStatus = 'active' | 'suspended' | 'deletion_pending' | 'suspended_deletion_pending' | 'purged';
+
 export interface AdminUserListItem {
   id: string;
   username: string;
   email_masked: string;
   created_at: string;
-  status: 'active' | 'suspended';
+  status: AdminAccountStatus;
 }
 
 export interface AdminUserDetail {
@@ -1885,7 +1888,9 @@ export interface AdminUserDetail {
     email: string;
     email_verified: boolean;
     language: string;
-    status: 'active' | 'suspended';
+    status: AdminAccountStatus;
+    /** P0-D: cuenta de pruebas o del equipo, fuera de las cifras de negocio. */
+    is_internal?: boolean;
     role: string;
     created_at: string;
     last_active: string | null;
@@ -1913,7 +1918,8 @@ export interface AdminUserDetail {
 }
 
 export type AdminUserAction =
-  | 'resend_verification' | 'close_sessions' | 'unlock' | 'grant_plan' | 'suspend' | 'reactivate';
+  | 'resend_verification' | 'close_sessions' | 'unlock' | 'grant_plan' | 'suspend' | 'reactivate'
+  | 'mark_internal' | 'unmark_internal';
 
 export interface AdminLogItem {
   id: number;
@@ -1953,7 +1959,9 @@ export interface AdminEngagement {
 }
 export interface AdminMrr {
   month: string; mrr: number; active_subscriptions: number;
-  by_tier: Record<string, number>; source: string; stripe_mode: string; status: string;
+  /** P0-D: en prueba no cobran; no cuentan en el MRR y se dicen aparte. */
+  trialing_subscriptions: number;
+  by_tier: Record<string, number>; source: string; billing_provider: string; billing_mode: string; status: string;
 }
 /** `conversion_rate` y `churn_rate` son fracciones (0–1), no porcentajes. */
 export interface AdminConversions { registered: number; conversions: number; conversion_rate: number | null }
@@ -1982,12 +1990,55 @@ export interface AdminTutorUsage {
   per_user: { user_id: string; email: string; tier: string | null; total_explanations: number; active_days: number }[];
   per_day: { day: string; total: number; users: number }[];
 }
+export interface StudioIssue { severity: 'CRITICAL' | 'HIGH' | 'MEDIUM' | 'LOW'; code: string; message: string }
+/** `checked: false` = no hay validador para ese tipo de pregunta; NO significa «correcta». */
+export interface StudioValidation { checked: boolean; reason: string | null; issues: StudioIssue[] }
+export interface StudioTree {
+  files: { path: string; section: 'questions' | 'lessons' | 'glossary'; size: number; items: number }[];
+  total_files: number;
+  unreadable: number;
+}
+export interface StudioFile {
+  path: string;
+  section: 'questions' | 'lessons' | 'glossary';
+  validator: string;
+  items: { index: number; item: Record<string, unknown>; validation: StudioValidation | null; db: StudioDb | null }[];
+}
+/** Lo que la base sabe de una pregunta del fichero; `null` = la base no la tiene. */
+export interface StudioDb { content_version: number; elo_updates: number; responses: number }
+export interface StudioEffects {
+  in_database: boolean; from_version: number | null; to_version: number | null;
+  responses: number; elo_updates: number; notes: string[];
+}
+export interface StudioPatch {
+  patch: string;
+  changes: { index: number; id: string; fields: string[]; bumps_version: boolean; effects: StudioEffects }[];
+}
+export interface AcademicBin { lo: number; hi: number; n: number; predicted: number; observed: number }
+export interface AcademicModel { n: number; users: number; brier: number | null; ece: number | null; auc: number | null; enough: boolean; bins: AcademicBin[] }
+export interface AcademicCalibration { min_responses: number; min_users: number; bkt: AcademicModel; elo: AcademicModel }
+export interface AcademicQuestion {
+  question_id: string; skill_id: string | null; content_version: number | null; elo_rating: number | null; elo_updates: number | null;
+  n: number; accuracy: number; expected: number; gap: number; mean_time_ms: number;
+  versions: { version: number; n: number; accuracy: number }[];
+}
+export interface AcademicQuestions {
+  min_responses: number; questions_with_responses: number; questions_eligible: number; questions_multi_version: number;
+  questions: AcademicQuestion[];
+}
 export interface AdminDeployInfo { alembic_head: string | null }
 export interface AdminAuthEvents { events: { id: string; user_id: string | null; action: string; result: string; ip: string | null; timestamp: string }[] }
-export interface AdminLockouts { lockouts: { email: string; failed_attempts: number }[] }
+export interface AdminLockouts { lockouts: { email: string; ip: string | null; failed_attempts: number }[]; rule: { window_minutes: number; min_failures: number } }
 export interface AdminDeletions { deletions: { id: string; user_id: string; status: string; created_at: string | null; completed_at: string | null }[] }
 
 const seg = (s: AdminSegment) => `segment=${s}`;
+/** Cálculos sobre un borrador del Content Studio: son POST pero no guardan nada. */
+export const adminStudio = {
+  validate: (body: { path: string; index: number; fields: Record<string, unknown> }) =>
+    request<StudioValidation>('/admin/content/studio/validate', { method: 'POST', body: JSON.stringify(body) }),
+  diff: (body: { path: string; edits: { index: number; fields: Record<string, unknown> }[] }) =>
+    request<StudioPatch>('/admin/content/studio/diff', { method: 'POST', body: JSON.stringify(body) }),
+};
 export const adminData = {
   kpi: (s: AdminSegment) => request<AdminKpiDashboard>(`/admin/kpi/dashboard?${seg(s)}`),
   users: (r: AdminRange, s: AdminSegment) => request<AdminUsersActivity>(`/admin/metrics/users?range_days=${r}&${seg(s)}`),
@@ -2002,6 +2053,10 @@ export const adminData = {
   credits: (r: AdminRange, s: AdminSegment) => request<AdminCredits>(`/admin/economy/credits?days=${r}&${seg(s)}&limit=20`),
   parity: () => request<AdminParity>('/admin/content/parity'),
   gaps: (lang: 'es' | 'en') => request<AdminGaps>(`/admin/content/gaps?language=${lang}`),
+  academicCalibration: () => request<AcademicCalibration>('/admin/academic/calibration'),
+  academicQuestions: () => request<AcademicQuestions>('/admin/academic/questions'),
+  studioTree: () => request<StudioTree>('/admin/content/studio/tree'),
+  studioFile: (path: string) => request<StudioFile>(`/admin/content/studio/file?path=${encodeURIComponent(path)}`),
   reportsSummary: (r: AdminRange, s: AdminSegment) => request<AdminReportsSummary>(`/admin/metrics/reports?range_days=${r}&${seg(s)}`),
   recentReports: () => request<AdminRecentReports>('/admin/reports/recent?limit=50'),
   health: () => request<AdminHealth>('/admin/ops/health'),
@@ -2011,8 +2066,12 @@ export const adminData = {
   authEvents: () => request<AdminAuthEvents>('/admin/security/auth-events?limit=50'),
   lockouts: () => request<AdminLockouts>('/admin/security/lockouts'),
   deletions: () => request<AdminDeletions>('/admin/gdpr/deletions?status=pending'),
-  cancelDeletion: (userId: string) =>
-    request<{ id: string; status: string }>(`/admin/gdpr/deletions/${userId}/cancel`, { method: 'POST' }),
+  /** P0-A (2026-11-01): exige 2FA del dueño y un motivo, que queda en el registro. */
+  cancelDeletion: (userId: string, reason: string) =>
+    request<{ id: string; status: string; reactivated: boolean }>(
+      `/admin/gdpr/deletions/${userId}/cancel`,
+      { method: 'POST', body: JSON.stringify({ reason }) },
+    ),
 };
 
 /** Bandeja de reportes entre alumnos (App Store 1.2): solo el dueño, con 2FA. */
@@ -2023,7 +2082,7 @@ export interface AdminReportItem {
   created_at: string;
   resolved_at: string | null;
   reporter: { id: string; username: string };
-  reported: { id: string; username: string; display_name: string; status: 'active' | 'suspended'; open_reports: number };
+  reported: { id: string; username: string; display_name: string; status: AdminAccountStatus; open_reports: number };
 }
 
 export type AdminReportState = 'open' | 'resolved';

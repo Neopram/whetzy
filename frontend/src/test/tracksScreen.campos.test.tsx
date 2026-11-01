@@ -68,27 +68,21 @@ describe('catálogo por campos', () => {
     expect(names()).toEqual(['Ciberseguridad', 'ISC2 CC', 'Security+']);
   });
 
-  it('campo y tipo se combinan: Seguridad + Certificaciones', async () => {
+  // 53.18 (lámina 01; decisión del dueño): una sola fila de píldoras sin recuentos. «Todas»,
+  // «Certificaciones» y cada campo se excluyen entre sí: elegir uno suelta el anterior.
+  it('una sola fila: Certificaciones y un campo se excluyen', async () => {
     const fields = await openCatalogue();
     fireEvent.click(within(fields).getByRole('button', { name: /Seguridad y redes/ }));
-    fireEvent.click(screen.getByRole('tab', { name: /Certificaciones/ }));
-    expect(names()).toEqual(['ISC2 CC', 'Security+']);
+    fireEvent.click(within(fields).getByRole('button', { name: /^Certificaciones$/ }));
+    expect(within(fields).getByRole('button', { name: /^Certificaciones$/ })).toHaveAttribute('aria-pressed', 'true');
+    expect(within(fields).getByRole('button', { name: /Seguridad y redes/ })).toHaveAttribute('aria-pressed', 'false');
+    expect(names()).toEqual(['ISC2 CC', 'Security+', 'AWS CLF']);
   });
 
-  it('con Certificaciones, «Desarrollo de software» no se ofrece (no tiene ninguna)', async () => {
+  it('solo se ofrecen los campos que tienen rutas, y ningún chip lleva recuento', async () => {
     const fields = await openCatalogue();
-    expect(within(fields).getByRole('button', { name: /Desarrollo de software/ })).toBeInTheDocument();
-    fireEvent.click(screen.getByRole('tab', { name: /Certificaciones/ }));
-    expect(within(fields).queryByRole('button', { name: /Desarrollo de software/ })).toBeNull();
-  });
-
-  it('cada chip lleva su recuento', async () => {
-    const fields = await openCatalogue();
-    expect(within(fields).getByRole('button', { name: /Todos los campos/ })).toHaveTextContent('6');
-    expect(within(fields).getByRole('button', { name: /Seguridad y redes/ })).toHaveTextContent('3');
-    expect(within(fields).getByRole('button', { name: /Cloud e infraestructura/ })).toHaveTextContent('1');
-    // Con un campo puesto, «Todos los campos» sigue contando todos (no los del campo).
-    fireEvent.click(within(fields).getByRole('button', { name: /Seguridad y redes/ }));
-    expect(within(fields).getByRole('button', { name: /Todos los campos/ })).toHaveTextContent('6');
+    const chips = within(fields).getAllByRole('button');
+    expect(chips.map((c) => c.textContent)).not.toContainEqual(expect.stringMatching(/\d/));
+    expect(within(fields).queryByRole('button', { name: /Datos e IA/ })).toBeNull();
   });
 });

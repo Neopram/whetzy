@@ -136,9 +136,9 @@
 
 .trackItem {
   /* 52.3.2 (ADR-82): cada ruta en su superficie. 53.5 (ADR-86): tarjeta neón con
-     su halo y la flecha de la lámina. */
+     su halo y la flecha de la lámina. 53.18 (lámina 01): icono grande y etiquetas. */
   display: grid;
-  grid-template-columns: 3.25rem minmax(0, 1fr) auto auto;
+  grid-template-columns: 4rem minmax(0, 1fr) auto;
   align-items: center;
   gap: var(--le-space-sm);
   width: 100%;
@@ -174,9 +174,39 @@
 }
 
 .trackIcon {
-  width: 3.25rem;
-  height: 3.25rem;
+  /* 53.18 (lámina 01): el icono 3D suelto, grande y con su halo. */
+  display: grid;
+  place-items: center;
+  width: 4rem;
+  height: 4rem;
+  filter: drop-shadow(0 0 12px color-mix(in srgb, var(--le-neon) 55%, transparent));
 }
+
+/* 53.18 (lámina 01): las etiquetas de campo y tipo bajo la línea de datos. */
+.trackTags { display: flex; flex-wrap: wrap; gap: var(--le-space-2xs); margin-top: var(--le-space-2xs); }
+.trackTag {
+  padding: 1px var(--le-space-xs);
+  border: 1px solid var(--le-neon-line);
+  border-radius: var(--le-radius-full);
+  color: var(--le-text-secondary);
+  font-size: var(--le-fs-xs);
+  line-height: var(--le-lh-snug);
+}
+
+/* 53.18 (lámina 01, «Camino»): «← Python» con la banda en píldora; la línea de datos debajo. */
+.detailHead { display: flex; align-items: center; gap: var(--le-space-xs); flex-wrap: wrap; }
+.detailBack { min-width: 44px; min-height: 44px; padding: 0; color: var(--le-brand-text); font-size: var(--le-fs-xl); }
+.detailName { margin: 0; font-size: var(--le-fs-xl); font-weight: var(--le-fw-bold); line-height: var(--le-lh-tight); }
+.bandPill {
+  padding: 2px var(--le-space-sm);
+  border: 1px solid var(--le-neon-line-strong);
+  border-radius: var(--le-radius-full);
+  background: color-mix(in srgb, var(--le-neon) 14%, transparent);
+  color: var(--le-brand-text);
+  font-size: var(--le-fs-sm);
+  font-weight: var(--le-fw-semibold);
+}
+.detailMeta { margin: 0; color: var(--le-text-secondary); font-size: var(--le-fs-sm); }
 
 /* 52.3.2: la pieza de foco del detalle (cabecera, avance, «es tu ruta»). */
 .focus {
@@ -202,8 +232,8 @@
 }
 
 .trackMeta {
-  color: var(--le-text-muted);
-  font-size: var(--le-fs-xs);
+  color: var(--le-text-secondary);
+  font-size: var(--le-fs-sm);
 }
 
 .trackPct {
@@ -276,7 +306,7 @@
   align-items: center;
   gap: var(--le-space-sm);
   width: 100%;
-  min-height: 44px;
+  min-height: 64px;
   padding: var(--le-space-sm) var(--le-space-md);
   /* 53.5: «¿Ya sabes algo de esto?» como en la lámina: tarjeta neón con icono. */
   border: 1px solid var(--le-neon-line);
@@ -302,13 +332,10 @@
 
 .placementText { flex: 1; display: grid; gap: 2px; }
 
-.placementText strong { font-size: var(--le-fs-sm); font-weight: var(--le-fw-semibold); }
+.placementText strong { font-size: var(--le-fs-base); font-weight: var(--le-fw-semibold); }
 
-.placementText span,
-.placementGo {
-  color: var(--le-text-muted);
-  font-size: var(--le-fs-xs);
-}
+.placementText span { color: var(--le-brand-text); font-size: var(--le-fs-sm); }
+.placementGo { color: var(--le-text-secondary); font-size: var(--le-fs-xl); line-height: var(--le-lh-none); }
 
 .exams {
   /* 52.3.2: «Evaluar» en una fila que se desliza, de borde a borde. */
@@ -323,10 +350,8 @@
 
 .exams::-webkit-scrollbar { display: none; }
 
-.exams > * { flex: 0 0 13rem; scroll-snap-align: start; }
+.exams > * { flex: 0 0 11rem; scroll-snap-align: start; }
 
-/* 53.5: con su icono, la prueba de nivel necesita más ancho que las otras tarjetas. */
-.exams > .placement { flex-basis: 18rem; }
 
 .exams:empty { display: none; }
 
@@ -335,7 +360,8 @@
   align-content: start;
   gap: var(--le-space-2xs);
   min-height: 44px;
-  padding: var(--le-space-md);
+  /* 53.18: compactas, bajo la prueba de nivel. */
+  padding: var(--le-space-sm) var(--le-space-md);
   border: 1px solid var(--le-neon-line);
   border-radius: var(--le-radius-card);
   background: var(--le-s1);
@@ -624,12 +650,15 @@ button.skill:hover .skillName { color: var(--le-brand-text); }
 /* 43.4 (D5): ruta activa. */
 .activeRow {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: var(--le-space-sm);
+  gap: var(--le-space-xs) var(--le-space-sm);
+  margin-top: calc(-1 * var(--le-space-xs));
 }
 .activeBadge {
   margin: 0;
-  font-weight: 700;
+  font-size: var(--le-fs-sm);
+  font-weight: var(--le-fw-bold);
   color: var(--le-success-text);
 }
 .placementOffer {
@@ -646,3 +675,6 @@ button.skill:hover .skillName { color: var(--le-brand-text); }
   flex-wrap: wrap;
   gap: var(--le-space-sm);
 }
+
+/* 53.22 (biblioteca v3): la pieza 3D de un estado vacío, centrada sobre su texto. */
+.emptyPiece { display: block; margin: 0 auto var(--le-space-xs); width: 72px; height: 72px; object-fit: contain; }

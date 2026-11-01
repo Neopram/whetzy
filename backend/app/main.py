@@ -83,6 +83,9 @@ async def lifespan(app: FastAPI) -> AsyncIterator[None]:
 
     yield
     logger.info("Shutting down %s", settings.APP_NAME)
+    from app.services.ai import telemetry
+
+    await telemetry.drain()  # antes de cerrar la base: los registros de llamadas a un LLM que aún vuelan la necesitan
     await close_db()
 
 

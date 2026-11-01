@@ -76,3 +76,7 @@
    de marca (2026-10-13) se leía como un icono más de la app. */
 .streak svg { color: var(--le-gold); }
 .gems svg { color: var(--le-blue); }
+
+/* 53.18 (lámina 02, decisión del dueño): mientras se responde una pregunta, el
+   quiz pinta su propia barra (✕, modo y ⚙) y la de la app no se ve. */
+:global(:root[data-own-bar]) .topbar { display: none; }

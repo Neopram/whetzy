@@ -39,7 +39,8 @@ test('en el quiz «atrás» abre el diálogo de salida, y recargar lleva a Hoy',
 
   await page.goBack();
   await expect(page.getByRole('alertdialog')).toBeVisible();
-  await expect(page.locator('[class*="questionCard_"]')).toBeVisible();
+  // 53.18 (lámina 02, «¿Salir?» sustituye a la pregunta): la pregunta sigue montada, no visible.
+  await expect(page.locator('[class*="questionCard_"]')).toBeAttached();
 
   await page.getByRole('button', { name: 'Salir' }).click();
   await expect(tab(page, 'Hoy')).toHaveAttribute('aria-current', 'page');

@@ -27,6 +27,7 @@ from app.models.content import Question, Skill
 from app.models.session import Response, StudySession
 from app.models.user import User, UserSkillState
 from app.services.ai import rag as rag_service
+from app.services.ai import telemetry
 from app.services.ai.provider import NullProvider, get_provider
 
 _SYSTEM = {
@@ -240,16 +241,17 @@ async def explain_question(
     # la sesión sigue siendo válida para lo que el endpoint haga después.
     await db.commit()
 
-    if complete_named is not None:
-        explanation, provider_name, tokens_used = await complete_named(
-            system_prompt, user_prompt, max_tokens=MAX_TOKENS[mode], history=history
-        )
-    else:
-        explanation = await provider.complete(
-            system_prompt, user_prompt, max_tokens=MAX_TOKENS[mode], history=history
-        )
-        provider_name = provider.name
-        tokens_used = 0
+    with telemetry.purpose("tutor"):  # 54.1: para qué se llama al LLM, en el registro de llamadas
+        if complete_named is not None:
+            explanation, provider_name, tokens_used = await complete_named(
+                system_prompt, user_prompt, max_tokens=MAX_TOKENS[mode], history=history
+            )
+        else:
+            explanation = await provider.complete(
+                system_prompt, user_prompt, max_tokens=MAX_TOKENS[mode], history=history
+            )
+            provider_name = provider.name
+            tokens_used = 0
 
     # 41.5: un `GuardedProvider` configurado (hay API key) que agota el cupo
     # diario o falla la cadena entera cae en el `NullProvider` por dentro —

@@ -226,11 +226,13 @@ async def test_purging_one_user_leaves_others_alone(db_session, user) -> None:
 
 
 @pytest.mark.asyncio
-async def test_owner_cancel_reactivates_the_account(client, db_session, user, owner) -> None:
+async def test_owner_cancel_reactivates_the_account(client, db_session, user, owner2fa) -> None:
+    # P0-A (B3): cancelar exige un motivo, que queda en el registro.
     await account_deletion.request_deletion(db_session, user)
     r = await client.post(
         f"/api/v1/admin/gdpr/deletions/{user.id}/cancel",
-        headers=_h({"Authorization": f"Bearer {owner.token}"}),
+        json={"reason": "lo pidió por correo"},
+        headers=_h({"Authorization": f"Bearer {owner2fa.token}"}),
     )
     assert r.status_code == 200, r.text
     await db_session.refresh(user)

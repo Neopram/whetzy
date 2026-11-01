@@ -36,12 +36,14 @@ from app.core.db import Base
 from app.models.admin import GDPRRequest
 from app.models.auth import LoginAttempt
 from app.models.user import User
-from app.services import paddle_billing
+from app.services import account_lifecycle, paddle_billing
 
 logger = logging.getLogger("whetzy")
 
 GRACE_PERIOD = timedelta(days=30)
 PURGE_INTERVAL_SECONDS = 6 * 60 * 60
+# Clave del lock consultivo del bucle de purga; distinta de la de `periodic`.
+PURGE_LOCK_KEY = 290_305
 
 # Datos personales o de aprendizaje del alumno: se borran al purgar. Los hijos
 # van antes que sus padres (certificates → mock_exam_attempts) para no depender
@@ -151,25 +153,38 @@ async def request_deletion(db: AsyncSession, user: User) -> datetime:
     return _aware(pending.created_at) + GRACE_PERIOD
 
 
+async def can_restore(db: AsyncSession, user: User, now: datetime | None = None) -> bool:
+    """¿Recuperaría `restore_if_pending` esta cuenta? Sin escribir nada.
+
+    El login lo pregunta antes del segundo factor y solo recupera la cuenta en
+    `complete_login`, ya pasado el 2FA (B2): una contraseña sola no cancela un
+    borrado.
+    """
+    if user.is_active or user.suspended_at is not None:
+        return False
+    pending = await _pending_request(db, user.id)
+    if pending is None:
+        return False
+    return _aware(pending.created_at) + GRACE_PERIOD > (now or _now())
+
+
 async def restore_if_pending(
     db: AsyncSession, user: User, now: datetime | None = None
 ) -> bool:
     """Si la cuenta está en su periodo de gracia, la recupera y devuelve True.
 
-    Una cuenta desactivada por otro motivo (suspensión) o cuya gracia ya venció
-    no se toca: devuelve False y el login sigue denegado.
+    Una cuenta suspendida (B1: aunque también tenga un borrado pendiente) o
+    cuya gracia ya venció no se toca: devuelve False y el login sigue denegado.
+    Solo se llama con el login completo, segundo factor incluido.
     """
-    if user.is_active:
+    now = now or _now()
+    if not await can_restore(db, user, now):
         return False
     pending = await _pending_request(db, user.id)
-    if pending is None:
-        return False
-    now = now or _now()
-    if _aware(pending.created_at) + GRACE_PERIOD <= now:
-        return False
+    assert pending is not None  # lo acaba de comprobar can_restore
     pending.status = "cancelled"
     pending.completed_at = now
-    user.is_active = True
+    await account_lifecycle.after_deletion_cancelled(db, user)
     await db.commit()
     logger.info("account_deletion_cancelled user=%s", user.id)
     return True
@@ -218,6 +233,8 @@ async def _purge_user(db: AsyncSession, user: User, now: datetime) -> None:
     user.hashed_password = None
     user.email_verified = False
     user.is_active = False
+    # El motivo lo escribió el titular sobre la persona; la fecha no identifica.
+    user.suspended_reason = None
     user.jwt_version += 1
     user.stripe_customer_id = None
     user.stripe_subscription_id = None
@@ -290,15 +307,24 @@ async def account_purge_loop(
     """Bucle de fondo: purga lo vencido cada `interval_seconds`.
 
     No depende de APScheduler (no está instalado en producción: el log de
-    arranque lo avisa). Si arrancan varios procesos, cada uno corre el suyo;
-    `purge_due` es idempotente.
+    arranque lo avisa). Cada worker de gunicorn corre el suyo, pero solo uno
+    entra en cada vuelta: el lock consultivo de Postgres (B6, la misma pieza que
+    `periodic`, con su propia clave). `purge_due` sigue siendo idempotente.
     """
+    from app.services.periodic import _try_lock, _unlock
+
     while True:
         try:
-            async with db_factory() as db:
-                count = await purge_due(db)
-            if count:
-                logger.info("account_purge_loop purged=%d", count)
+            async with db_factory() as lock_db:
+                if await _try_lock(lock_db, PURGE_LOCK_KEY):
+                    try:
+                        async with db_factory() as db:
+                            count = await purge_due(db)
+                        if count:
+                            logger.info("account_purge_loop purged=%d", count)
+                    finally:
+                        await _unlock(lock_db, PURGE_LOCK_KEY)
+                await lock_db.commit()
             await asyncio.sleep(interval_seconds)
         except asyncio.CancelledError:
             break

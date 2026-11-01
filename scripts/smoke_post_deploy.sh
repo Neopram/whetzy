@@ -40,7 +40,7 @@ echo
 
 # 1. Health/ready
 step "GET /health/ready returns 200" \
-  bash -c "curl -sf '$API_BASE/health/ready' | grep -q 'healthy'"
+  bash -c "curl -sf '$API_BASE/health/ready' | grep -q '\"status\": *\"ready\"'"
 
 # 2. OpenAPI is served (the app started and routes are mounted)
 step "GET /api/v1/openapi.json returns valid JSON" \

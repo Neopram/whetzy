@@ -1,0 +1,22 @@
+{
+  "reviewer": "revisor-3",
+  "lote": 8,
+  "bids": ["d0339","d0172","d0721","d0719","d0070","d0663","d0054","d0219","d0007","d0232","d0234","d0632","d0648","d0168","d0044"],
+  "verdicts": [
+    {"bid": "d0339", "defecto": false, "severidad": "ninguna", "motivo": "La clave (exportar un notebook de Data Wrangler que ejecuta un Processing job) es coherente con la ingesta por lotes; los distractores son falsos o no describen la documentación."},
+    {"bid": "d0172", "defecto": true, "severidad": "major", "motivo": "Plantilla: la misma pregunta genérica con las mismas cuatro opciones se repite para ~8 servicios de Azure. Los distractores son absurdos (10 Gbps, solo Windows), así que la clave se delata por descarte."},
+    {"bid": "d0721", "defecto": true, "severidad": "major", "motivo": "Gemela: el enunciado y las cuatro opciones son idénticos a q420201_001 (Does ransomware require user interaction?), y se repite con variantes de contexto en otras cuatro vecinas."},
+    {"bid": "d0719", "defecto": true, "severidad": "minor", "motivo": "Delatada por longitud: la clave (Similarity encoding, 19 caracteres) es la única opción corta frente a 47-54 caracteres de las demás. La respuesta es correcta, pero la forma la señala."},
+    {"bid": "d0070", "defecto": true, "severidad": "major", "motivo": "Plantilla y gemela: la familia When is it most appropriate to use X in an enterprise project? repite las mismas opciones y la misma clave en ~8 ítems. La clave es genérica y no dice nada específico de ARM."},
+    {"bid": "d0663", "defecto": false, "severidad": "ninguna", "motivo": "La clave (suscripciones de usuarios y capacidad del índice) coincide con el modelo de facturación de Amazon Q Business; los distractores no son defendibles con claridad."},
+    {"bid": "d0054", "defecto": true, "severidad": "major", "motivo": "Plantilla y gemela, igual que d0070: la pregunta sobre IaaS, PaaS y SaaS tiene como clave la misma frase genérica sobre alta disponibilidad y cumplimiento normativo, que no describe los modelos de servicio."},
+    {"bid": "d0219", "defecto": true, "severidad": "major", "motivo": "Opciones de una sola palabra (Database, Protocol, VM) y español no nativo (Estándar auditoría, BD según la especificación). La clave se delata por forma y el ítem es trivial."},
+    {"bid": "d0007", "defecto": true, "severidad": "major", "motivo": "Plantilla: la misma clave genérica (Through standard APIs, native connectors...) se repite en ~8 vecinas. La explicación es tautológica (la correcta es la que describe con precisión la funcionalidad) y no respalda la clave. Un distractor lleva punto final y los demás no."},
+    {"bid": "d0232", "defecto": false, "severidad": "ninguna", "motivo": "K-Means es la clave correcta para segmentar clientes sin etiquetas; los distractores describen otros algoritmos correctamente descartados."},
+    {"bid": "d0234", "defecto": true, "severidad": "minor", "motivo": "Ambigüedad de redacción: la clave habla de fijar un número de instancias y a la vez de reducirlo a cero, lo que se contradice. La intención real es el autoescalado a cero. Es estilo, no cambia la respuesta."},
+    {"bid": "d0632", "defecto": false, "severidad": "ninguna", "motivo": "La clave multi-hot [1, 0, 1] es coherente con la pregunta. No se puede verificar desde el ítem que el formato por defecto sea multi-hot; la explicación lo afirma sin cita, pero no hay un fallo demostrable."},
+    {"bid": "d0648", "defecto": false, "severidad": "ninguna", "motivo": "La clave (el umbral no influye hasta guardarlo) es correcta según la explicación; los distractores son falsos de forma clara."},
+    {"bid": "d0168", "defecto": true, "severidad": "major", "motivo": "Plantilla idéntica a d0172 (misma pregunta genérica y mismas opciones, ahora con AI Workloads and Ethical Considerations). Distractores absurdos y clave delatada por descarte."},
+    {"bid": "d0044", "defecto": true, "severidad": "blocker", "motivo": "La clave (optimizar recursos y mejorar la eficiencia mediante automatización) no describe lo que hace la detección y mitigación de sesgo, y ningún otro distractor es cierto. La explicación es tautológica y no respalda la clave, así que el ítem no tiene una respuesta correcta sobre el tema."}
+  ]
+}

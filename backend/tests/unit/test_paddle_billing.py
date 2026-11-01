@@ -644,6 +644,50 @@ async def test_a_full_refund_of_a_subscription_charge_removes_the_plan(
 
 
 @pytest.mark.asyncio
+@pytest.mark.parametrize("accepted", [True, False])
+async def test_a_full_refund_also_cancels_the_subscription_in_paddle(
+    client, db_session, user, monkeypatch, accepted
+) -> None:
+    """P0-D: sin cancelarla, Paddle volvía a cobrar en la renovación y el
+    `subscription.updated` devolvía el plan. Si Paddle no la acepta, el plan
+    sigue retirado y el webhook responde 200 (el error queda en el log)."""
+    calls: list[tuple[str, bool]] = []
+
+    async def fake_cancel(sub_id: str, *, immediately: bool = False) -> bool:
+        calls.append((sub_id, immediately))
+        return accepted
+
+    monkeypatch.setattr(paddle_billing, "cancel_subscription", fake_cancel)
+    assert (await _post(client, _event("subscription.created", _sub(user.id)))).status_code == 200
+    refund = {
+        "action": "refund", "type": "full", "status": "approved",
+        "transaction_id": "txn_01subcharge", "subscription_id": "sub_01test",
+    }
+    assert (await _post(client, _event("adjustment.created", refund))).status_code == 200
+    assert calls == [("sub_01test", True)]
+    await db_session.refresh(user)
+    assert user.is_premium is False
+
+
+@pytest.mark.asyncio
+async def test_a_partial_refund_does_not_cancel_in_paddle(client, db_session, user, monkeypatch) -> None:
+    calls: list[str] = []
+
+    async def fake_cancel(sub_id: str, *, immediately: bool = False) -> bool:
+        calls.append(sub_id)
+        return True
+
+    monkeypatch.setattr(paddle_billing, "cancel_subscription", fake_cancel)
+    assert (await _post(client, _event("subscription.created", _sub(user.id)))).status_code == 200
+    refund = {
+        "action": "refund", "type": "partial", "status": "approved",
+        "transaction_id": "txn_01subcharge", "subscription_id": "sub_01test",
+    }
+    assert (await _post(client, _event("adjustment.created", refund))).status_code == 200
+    assert calls == []
+
+
+@pytest.mark.asyncio
 async def test_a_partial_refund_of_a_subscription_keeps_the_plan(client, db_session, user) -> None:
     assert (await _post(client, _event("subscription.created", _sub(user.id)))).status_code == 200
     refund = {
@@ -875,3 +919,15 @@ async def test_the_paddle_grant_locks_the_user_before_looking(client, db_session
     body = _event("transaction.completed", _cert_txn(user, "trkLOCK", "txn_01lock"))
     assert (await _post(client, body)).status_code == 200
     assert order[:2] == [f"lock:{user.id}", "lookup"]
+
+
+@pytest.mark.asyncio
+async def test_a_paddle_trial_keeps_access_but_is_stored_as_trialing(client, db_session, user) -> None:
+    """Revisión adversaria (P0-D): la prueba de Paddle se guardaba como `active` y
+    las cifras del panel la contaban como de pago. El acceso no cambia."""
+    assert (await _post(client, _event("subscription.created", _sub(user.id, status="trialing")))).status_code == 200
+    await db_session.refresh(user)
+    assert (user.subscription_status, user.is_premium) == ("trialing", True)
+    assert (await _post(client, _event("subscription.updated", _sub(user.id)))).status_code == 200
+    await db_session.refresh(user)
+    assert (user.subscription_status, user.is_premium) == ("active", True)

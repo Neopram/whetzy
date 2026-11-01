@@ -132,9 +132,22 @@ test.describe('duel', () => {
     await suppressOnboarding(oppPage, { maybeDone: true });
     await expect(oppPage.getByRole('button', { name: 'Hoy', exact: true })).toBeVisible({ timeout: 15_000 });
 
-    // Navigate to duels and play
+    // Navigate to duels and play. «Jugar» faltó 10 s en 2 de 22 corridas del
+    // nivel 2 (2026-10-29) y la traza se perdió: se espera a la lista que lo
+    // pinta y se comprueba, para que un fallo diga en qué paso fue — sin lista
+    // buena (la app ya reintenta un 5xx o un corte), sin el duelo jugable, o
+    // con los dos y aun así sin botón (la pantalla).
     await oppPage.getByRole('button', { name: 'Ranking', exact: true }).click();
+    const listaDuelos = oppPage.waitForResponse(
+      (r) => new URL(r.url()).pathname === '/api/v1/duels/my' && r.request().method() === 'GET' && r.ok(),
+      { timeout: 15_000 },
+    );
     await oppPage.getByRole('tab', { name: 'Duelos' }).click();
+    const duelosRival: { duel_id: string; is_your_turn: boolean }[] = await (await listaDuelos).json();
+    expect(
+      duelosRival.find((d) => d.duel_id === duelId),
+      `GET /duels/my del rival sin el duelo ${duelId} jugable: ${JSON.stringify(duelosRival)}`,
+    ).toMatchObject({ is_your_turn: true });
     await expect(oppPage.getByRole('button', { name: 'Jugar' })).toBeVisible({ timeout: 10_000 });
     await oppPage.getByRole('button', { name: 'Jugar' }).click();
     await expect(oppPage.locator('text=/Pregunta 1 de 5/')).toBeVisible({ timeout: 15_000 });

@@ -7,7 +7,8 @@ import { useApi } from '../hooks/useApi';
 import { progress as progressApi } from '../services/api';
 import { StaggerItem, StaggerList } from '../components/common/Stagger';
 import styles from './StatsScreen.module.css';
-import { TrackIcon } from '../components/common/AppIcon';
+import { GameIcon, TrackIcon } from '../components/common/AppIcon';
+import { DecorPiece } from '../components/common/NeonArt';
 import { Loading } from '../components/common/Loading';
 import { ErrorState } from '../components/common/ErrorState';
 import { CountUp } from '../components/quiz/CountUp';
@@ -50,18 +51,25 @@ export function StatsScreen() {
 
   return (
     <div className={styles.screen}>
-      <h1 className={styles.title}>{t('stats.title')}</h1>
+      {/* 53.18 (lenguaje neón): título a 40 px y la pieza 3D arriba a la derecha. */}
+      <header className={styles.head}>
+        <h1 className={styles.title}>{t('stats.title')}</h1>
+        <DecorPiece name="grafico" size={112} className={styles.headArt} />
+      </header>
 
       <div className={styles.overview}>
         <div className={styles.tile}>
+          <GameIcon name="rayo" size={44} className={styles.tileIcon} />
           <Figure value={dash.data?.total_xp ?? user.totalXp} ready={dash.data !== null} reduce={reduce} testId="stats-xp" />
           <span className={styles.tileLabel}>{t('stats.totalXp')}</span>
         </div>
         <div className={styles.tile}>
+          <GameIcon name="diana" size={44} className={styles.tileIcon} />
           <Figure value={dash.data?.total_questions_answered ?? 0} ready={dash.data !== null} reduce={reduce} testId="stats-questions" />
           <span className={styles.tileLabel}>{t('stats.questions')}</span>
         </div>
         <div className={styles.tile}>
+          <GameIcon name="cerebro" size={44} className={styles.tileIcon} />
           <Figure value={attemptedSkills.length} ready={skills.data !== null} reduce={reduce} testId="stats-skills" />
           <span className={styles.tileLabel}>{t('stats.skillsPractised')}</span>
         </div>
@@ -88,12 +96,13 @@ export function StatsScreen() {
                       value={tr.skills_mastered}
                       max={Math.max(tr.total_skills, 1)}
                       label={t('a11y.progressMastered', { name })}
-                      color="var(--le-blue)"
-                      height={4}
+                      color="var(--le-cta-bg)"
+                      height={8}
                       grow
                     />
                   )}
                   <span className={styles.rowMeta}>{tr.skills_mastered}/{tr.total_skills} {t('stats.skillsMastered')}</span>
+                  <span className={styles.chev} aria-hidden="true">›</span>
                 </button>
               </StaggerItem>
             );

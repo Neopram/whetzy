@@ -8,12 +8,51 @@ content-grounded fallback so the tutor endpoint always responds.
 
 from __future__ import annotations
 
+import asyncio
 import logging
+import time
+from dataclasses import dataclass
 from typing import Any, Protocol
 
 from app.core.config import settings
+from app.services.ai import telemetry
 
 logger = logging.getLogger("whetzy.llm")
+
+
+@dataclass(frozen=True)
+class LLMResult:
+    """La respuesta de un LLM y lo que el proveedor dijo haber gastado. Los tokens son `None` cuando
+    la API no los da: nunca 0 ni estimados (ADR-95 #3)."""
+
+    text: str
+    model: str | None
+    prompt_tokens: int | None
+    completion_tokens: int | None
+    total_tokens: int | None
+
+
+def _count(v: Any) -> int | None:
+    """Un recuento de tokens válido (entero no negativo), o `None`. Un booleano no lo es. Un texto de solo
+    dígitos sí: es un entero inequívoco, y antes del 54.1 el cupo del tutor ya lo contaba (`int(...)`)."""
+    if isinstance(v, float) and v.is_integer() or isinstance(v, str) and v.isascii() and v.isdigit():
+        v = int(v)
+    return v if isinstance(v, int) and not isinstance(v, bool) and v >= 0 else None
+
+
+def _ms(started: float) -> int:
+    return max(0, round((time.perf_counter() - started) * 1000))
+
+
+def _note_error(provider: Any, model: str | None, started: float, kind: str, status: int | None) -> None:
+    telemetry.note(
+        provider=provider.name,
+        model=model,
+        outcome="error",
+        error_kind=kind,
+        http_status=status,
+        latency_ms=_ms(started),
+    )
 
 
 class LLMProvider(Protocol):
@@ -68,6 +107,7 @@ class GroqProvider:
     def __init__(self, api_key: str, model: str, base_url: str) -> None:
         self._api_key = api_key
         self._model = model
+        self.model = model
         self._base_url = base_url.rstrip("/")
 
     async def complete(
@@ -91,9 +131,21 @@ class GroqProvider:
         max_tokens: int = 600,
         history: list[dict[str, Any]] | None = None,
     ) -> tuple[str, int]:
-        """41.17: `usage.total_tokens` del propio Groq -- nada se estimaba
-        antes, así que el cupo por tokens no tenía ninguna cifra real que
-        comprobar."""
+        """41.17: `usage.total_tokens` del propio Groq -- nada se estimaba antes, así que el cupo por
+        tokens no tenía ninguna cifra real que comprobar. 0 si la API no lo da (el cupo lo necesita
+        como entero); el registro de 54.1 guarda `None` en ese caso, no 0."""
+        r = await self.complete_detailed(system, user, max_tokens=max_tokens, history=history)
+        return r.text, r.total_tokens or 0
+
+    async def complete_detailed(
+        self,
+        system: str,
+        user: str,
+        *,
+        max_tokens: int = 600,
+        history: list[dict[str, Any]] | None = None,
+    ) -> LLMResult:
+        """54.1: la respuesta con el detalle del uso (entrada, salida y total) tal como lo da la API."""
         import httpx
 
         messages: list[dict[str, Any]] = [{"role": "system", "content": system}]
@@ -115,8 +167,15 @@ class GroqProvider:
             resp.raise_for_status()
             data = resp.json()
             text = data["choices"][0]["message"]["content"].strip()
-            tokens = int(data.get("usage", {}).get("total_tokens", 0))
-            return text, tokens
+            usage = data.get("usage")
+            usage = usage if isinstance(usage, dict) else {}
+            return LLMResult(
+                text=text,
+                model=self._model,
+                prompt_tokens=_count(usage.get("prompt_tokens")),
+                completion_tokens=_count(usage.get("completion_tokens")),
+                total_tokens=_count(usage.get("total_tokens")),
+            )
 
 
 def _extract_grounding(user_prompt: str) -> str:
@@ -173,30 +232,72 @@ class GuardedProvider:
 
         if not self._take_budget():
             logger.warning("llm_daily_budget_exhausted limit=%s", self._daily_limit)
+            telemetry.note(
+                provider=self._primary.name,
+                model=getattr(self._primary, "model", None),
+                outcome="budget_exhausted",
+            )
             text, tokens = await NullProvider().complete_with_tokens(
                 system, user, max_tokens=max_tokens, history=history
             )
             return text, NullProvider.name, tokens
         chain = [self._primary] + ([self._fallback] if self._fallback else [])
         for provider in chain:
+            started = time.perf_counter()
+            model: str | None = getattr(provider, "model", None)
+            detailed = getattr(provider, "complete_detailed", None)
             complete_with_tokens = getattr(provider, "complete_with_tokens", None)
             try:
-                if complete_with_tokens is not None:
+                usage: tuple[int | None, int | None, int | None]
+                if detailed is not None:
+                    r = await detailed(system, user, max_tokens=max_tokens, history=history)
+                    text, tokens = r.text, r.total_tokens or 0
+                    usage = (r.prompt_tokens, r.completion_tokens, r.total_tokens)
+                    model = r.model or model
+                elif complete_with_tokens is not None:
                     text, tokens = await complete_with_tokens(
                         system, user, max_tokens=max_tokens, history=history
                     )
+                    usage = (None, None, tokens or None)
                 else:
                     text = await provider.complete(system, user, max_tokens=max_tokens, history=history)
                     tokens = 0
-                return text, provider.name, tokens
+                    usage = (None, None, None)
             except (httpx.TimeoutException, httpx.TransportError) as exc:
+                kind = "timeout" if isinstance(exc, httpx.TimeoutException) else "transport"
+                _note_error(provider, model, started, kind, None)
                 logger.warning("llm_provider_unavailable provider=%s error=%s", provider.name, exc)
             except httpx.HTTPStatusError as exc:
-                if exc.response.status_code < 500 and exc.response.status_code != 429:
-                    raise
-                logger.warning(
-                    "llm_provider_error provider=%s status=%s", provider.name, exc.response.status_code
+                status = exc.response.status_code
+                kind = (
+                    "http_429" if status == 429
+                    else "http_5xx" if status >= 500
+                    else "http_4xx" if status >= 400
+                    else "http_other"  # una redirección u otro no-2xx: no es un error del cliente
                 )
+                _note_error(provider, model, started, kind, status)
+                if status < 500 and status != 429:
+                    raise
+                logger.warning("llm_provider_error provider=%s status=%s", provider.name, status)
+            except asyncio.CancelledError:
+                # Un alumno que cierra la pestaña o un timeout del servidor cancelan la llamada, y el proveedor
+                # puede haberla cobrado igualmente: se registra y se deja seguir la cancelación.
+                _note_error(provider, model, started, "cancelled", None)
+                raise
+            except Exception:
+                _note_error(provider, model, started, "other", None)
+                raise
+            else:
+                telemetry.note(
+                    provider=provider.name,
+                    model=model,
+                    outcome="ok",
+                    prompt_tokens=usage[0],
+                    completion_tokens=usage[1],
+                    total_tokens=usage[2],
+                    latency_ms=_ms(started),
+                )
+                return text, provider.name, tokens
         text, tokens = await NullProvider().complete_with_tokens(
             system, user, max_tokens=max_tokens, history=history
         )

@@ -24,6 +24,7 @@ import { Loading } from '../components/common/Loading';
 import { Button } from '../components/common/Button';
 import btn from '../components/common/Button.module.css';
 import { useStillMotion } from '../lib/useStillMotion';
+import { IconV2, StateIcon } from '../components/common/AppIcon';
 
 type Phase = 'intro' | 'running' | 'grading' | 'result';
 /** `mock` rehearses the real exam; `certifying` is the paid sitting that can earn a certificate (38.7). */
@@ -160,25 +161,50 @@ export function MockExamScreen({ trackId, questionCount, durationMinutes, onExit
   if (phase === 'intro' || (phase === 'grading' && !exam)) {
     return (
       <div className={styles.screen}>
-        <h1 className={styles.title}>{t('mockExam.title')}</h1>
+        {/* 53.18 (lámina 03, decisión del dueño): «‹ Certificación» y dos tarjetas
+            compactas, sin pestañas; lo largo, tras «Más información». */}
+        <header className={styles.hubHead}>
+          {onExit && (
+            <button type="button" className={styles.back} onClick={onExit} aria-label={t('back')}>
+              <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="M15 5l-7 7 7 7" /></svg>
+            </button>
+          )}
+          <p className={styles.hubTitle}>{t('mockExam.hubTitle')}</p>
+        </header>
         <RetiredCertNotice trackId={trackId} />
-        <p className={styles.intro}>{t('mockExam.intro')}</p>
-        {/* Sin el formato del track no se inventa ninguno (34.6). */}
-        {questionCount != null && durationMinutes != null && (
-          <p className={styles.format}>
-            {t('mockExam.format', { count: questionCount, minutes: durationMinutes })}
-          </p>
-        )}
-        <p className={styles.intro}>{t('trackExam.unansweredCountsWrong')}</p>
         {error && <p className={styles.error} role="alert">{error}</p>}
-        <Button className={styles.wide} onClick={() => void start('mock')} disabled={phase === 'grading'}>
-          {phase === 'grading' ? t('mockExam.starting') : t('mockExam.start')}
-        </Button>
+
+        <section className={styles.examCard} data-focus="brand" aria-labelledby="mock-title">
+          <IconV2 name="docs_codigo" size={72} className={styles.examIcon} />
+          <div className={styles.examBody}>
+            <h1 id="mock-title" className={styles.examTitle}>{t('mockExam.title')}</h1>
+            {/* Sin el formato del track no se inventa ninguno (34.6). */}
+            {questionCount != null && durationMinutes != null && (
+              <p className={styles.format}>
+                {t('mockExam.format', { count: questionCount, minutes: durationMinutes })}
+              </p>
+            )}
+            <Button size="sm" className={styles.examCta} onClick={() => void start('mock')} disabled={phase === 'grading'}>
+              {phase === 'grading' ? t('mockExam.starting') : t('mockExam.start')} <span aria-hidden="true">›</span>
+            </Button>
+            <p className={styles.small}>{t('trackExam.unansweredCountsWrong')}</p>
+            <details className={styles.more}>
+              <summary>{t('mockExam.moreInfo')}</summary>
+              <p className={styles.intro}>{t('mockExam.intro')}</p>
+            </details>
+          </div>
+        </section>
 
         {access && (
-          <section className={styles.certifying} aria-labelledby="certifying-title" data-testid="certifying">
-            <h2 id="certifying-title" className={styles.subtitle}>{t('mockExam.certTitle')}</h2>
-            <p className={styles.intro}>{t('mockExam.certIntro')}</p>
+          <section className={`${styles.examCard} ${styles.certifying}`} aria-labelledby="certifying-title" data-testid="certifying">
+            <IconV2 name="aprendizaje_medalla" size={72} className={styles.examIcon} />
+            <div className={styles.examBody}>
+            <h2 id="certifying-title" className={styles.examTitle}>{t('mockExam.certTitle')}</h2>
+            {questionCount != null && durationMinutes != null && (
+              <p className={styles.format}>
+                {t('mockExam.format', { count: questionCount, minutes: durationMinutes })}
+              </p>
+            )}
             {/* ADR-77: en la app nativa ni precio ni compra hasta el pago de la tienda. */}
             {canSell() && (
               <p className={styles.format}>
@@ -189,7 +215,7 @@ export function MockExamScreen({ trackId, questionCount, durationMinutes, onExit
               <p className={styles.intro} role="note">{t('mockExam.certUnavailable')}</p>
             )}
             {access.available && !access.can_start && canSell() && (
-              <a className={`${btn.btn} ${btn.primary} ${btn.md} ${btn.full}`} href={purchaseHref('certification', trackId) ?? undefined}>
+              <a className={`${btn.btn} ${btn.primary} ${btn.sm} ${btn.full}`} href={purchaseHref('certification', trackId) ?? undefined}>
                 {t('mockExam.certBuy')}
               </a>
             )}
@@ -199,7 +225,7 @@ export function MockExamScreen({ trackId, questionCount, durationMinutes, onExit
               && typeof access.price_credits === 'number' && typeof access.credits_balance === 'number' && (
               <>
                 <Button
-                  variant="secondary" className={styles.wide}
+                  variant="secondary" size="sm" className={styles.wide}
                   disabled={unlocking || access.credits_balance < access.price_credits}
                   onClick={async () => {
                     setUnlocking(true);
@@ -225,12 +251,17 @@ export function MockExamScreen({ trackId, questionCount, durationMinutes, onExit
               </>
             )}
             <Button
-              variant="ghost" className={styles.wide}
+              variant="ghost" size="sm" className={styles.wide}
               onClick={() => void start('certifying')}
               disabled={phase === 'grading' || !access.can_start}
             >
               {t('mockExam.certStart')}
             </Button>
+            <details className={styles.more}>
+              <summary>{t('mockExam.moreInfo')}</summary>
+              <p className={styles.intro}>{t('mockExam.certIntro')}</p>
+            </details>
+            </div>
           </section>
         )}
       </div>
@@ -241,12 +272,17 @@ export function MockExamScreen({ trackId, questionCount, durationMinutes, onExit
     const elapsedMinutes = Math.round(report.elapsed_seconds / 60);
     return (
       <div className={styles.screen}>
-        <h1 className={styles.title}>{mode === 'certifying' ? t('mockExam.certResults') : t('mockExam.results')}</h1>
+        <h1 className={styles.hubTitle}>{mode === 'certifying' ? t('mockExam.certResults') : t('mockExam.results')}</h1>
 
-        <p className={styles.score}>
-          {t('mockExam.rawScore', { correct: report.correct, total: report.questions })}
-          <span className={styles.pct}>{report.raw_pct}%</span>
-        </p>
+        {/* 53.18 (lámina 03, decisión del dueño): «X de Y aciertos» grande con el
+            check; el % en la línea de debajo. */}
+        <div className={styles.scoreHero}>
+          <StateIcon name="acierto" size={72} />
+          <p className={styles.scoreBig}>
+            {t('mockExam.rawScore', { correct: report.correct, total: report.questions })}
+          </p>
+        </div>
+        <p className={styles.pct}>{report.raw_pct}%</p>
 
         {report.passed != null && (
           <motion.p
@@ -277,8 +313,12 @@ export function MockExamScreen({ trackId, questionCount, durationMinutes, onExit
         </p>
 
         <h2 className={styles.subtitle}>{t('mockExam.byDomain')}</h2>
+        {/* El aviso de pocas preguntas, una vez encima de la lista (decisión del dueño). */}
         <p className={styles.caveat}>
           {isSpanish ? report.per_domain_caveat_es : report.per_domain_caveat_en}
+          {report.per_domain.some((d) => !d.enough_questions_to_judge) && (
+            <> <span className={styles.tooFew}>{t('mockExam.tooFewToJudge')}</span></>
+          )}
         </p>
 
         <ul className={styles.domains}>
@@ -288,6 +328,7 @@ export function MockExamScreen({ trackId, questionCount, durationMinutes, onExit
                 <span className={styles.domainName}>
                   {isSpanish ? domain.name_es : domain.name_en}
                 </span>
+                {domain.pct != null && <span className={styles.domainPct}>{domain.pct} %</span>}
                 <span className={styles.domainScore}>
                   {t('mockExam.domainScore', { correct: domain.correct, total: domain.total })}
                 </span>
@@ -304,9 +345,6 @@ export function MockExamScreen({ trackId, questionCount, durationMinutes, onExit
               </div>
               <div className={styles.domainMeta}>
                 <span>{t('mockExam.domainWeight', { weight: domain.weight_pct })}</span>
-                {!domain.enough_questions_to_judge && (
-                  <span className={styles.tooFew}>{t('mockExam.tooFewToJudge')}</span>
-                )}
               </div>
             </li>
           ))}

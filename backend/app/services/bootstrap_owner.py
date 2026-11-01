@@ -12,15 +12,21 @@ medias es un error, no un «no pasa nada»).
 from __future__ import annotations
 
 import asyncio
+import logging
 import re
+from datetime import UTC, datetime
 
-from sqlalchemy import select
+from sqlalchemy import select, update
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.config import settings
 from app.core.db import AsyncSessionLocal
 from app.core.security import get_password_hash, verify_password
+from app.models.admin import GDPRRequest
 from app.models.user import User
+from app.services import account_lifecycle
+
+logger = logging.getLogger("whetzy")
 
 MIN_PASSWORD_LENGTH = 12
 
@@ -69,8 +75,25 @@ async def ensure_owner(db: AsyncSession, email: str, password: str) -> str:
     if user.role != "owner" or not user.is_admin:
         user.role, user.is_admin = "owner", True
         changed = True
-    if not user.is_active or not user.email_verified:
-        user.is_active, user.email_verified = True, True
+    if not user.email_verified:
+        user.email_verified = True
+        changed = True
+    if not user.is_active or user.suspended_at is not None:
+        # El titular de las variables de entorno no puede quedarse fuera del
+        # back-office. `is_active` no se fuerza a mano (P0-A): se levanta la
+        # suspensión y se cancela un borrado pendiente, y queda en el log.
+        await db.execute(
+            update(GDPRRequest)
+            .where(
+                GDPRRequest.user_id == user.id,
+                GDPRRequest.request_type == "deletion",
+                GDPRRequest.status == "pending",
+            )
+            .values(status="cancelled", completed_at=datetime.now(UTC))
+        )
+        user.suspended_at, user.suspended_reason = None, None
+        await account_lifecycle.after_deletion_cancelled(db, user)
+        logger.warning("bootstrap_owner restored owner account user=%s", user.id)
         changed = True
     if not user.hashed_password or not verify_password(password, user.hashed_password):
         user.hashed_password = get_password_hash(password)

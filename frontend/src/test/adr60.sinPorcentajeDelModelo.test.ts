@@ -109,13 +109,11 @@ describe('ADR-60: ninguna pantalla enseña el dominio del modelo como %', () => 
     expect(src).not.toMatch(/thetaAPorcentaje|abilityFill/);
   });
 
-  it('el «75 %» de la landing es el objetivo del selector, no una estimación (ADR-71)', () => {
-    // Se permite porque es un parámetro fijo del diseño, no una medida del
-    // alumno; pero tiene que seguir siendo verdad.
-    const quiz = readFileSync(join(SRC, '..', '..', 'backend', 'app', 'services', 'quiz.py'), 'utf8');
+  // 53.21 (ADR-94): el «75 %» ya no se publica. Era el objetivo del selector (ADR-71), un umbral
+  // interno del motor, no un beneficio del alumno; lo vigila `publicCopy.sinReceta`.
+  it('la landing ya no enseña el objetivo del selector (ADR-94)', () => {
     const landing = readFileSync(join(SRC, 'pages', 'LandingScreen.tsx'), 'utf8');
-    expect(quiz).toMatch(/^TARGET_SUCCESS_PROBABILITY = 0\.75$/m);
-    expect(landing).toContain('<dd>75 %</dd>');
+    expect(landing).not.toContain('<dd>75 %</dd>');
   });
 
   it('la prueba de nivel no promete Python en una ruta que no lo es', () => {

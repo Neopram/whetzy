@@ -1,0 +1,211 @@
+{
+  "questions": [
+    {
+      "id": "q440203_031",
+      "skill_id": "sk440203",
+      "type": "multiple_choice",
+      "question_es": "Un blob de una cuenta de uso general v2 se mueve al nivel cool y se elimina a los 21 días. ¿Qué cargo por eliminación anticipada se aplica?",
+      "question_en": "A blob in a general-purpose v2 account is moved to the cool tier and deleted after 21 days. What early deletion charge applies?",
+      "options_es": [
+        "Una penalización prorrateada que cubre los 9 días que faltaban para llegar al mínimo de 30 días",
+        "Ninguna tarifa, porque el blob permaneció en el nivel cool más de dos semanas",
+        "Una tarifa equivalente a los 30 días completos del nivel cool, sin prorrateo por los 21 días ya cumplidos",
+        "Una tarifa equivalente a 21 días de almacenamiento en el nivel cool, el tiempo que el blob estuvo allí realmente"
+      ],
+      "options_en": [
+        "A prorated penalty covering the 9 days still missing to reach the 30-day minimum",
+        "No fee, because the blob stayed in the cool tier for more than two weeks",
+        "A fee equivalent to the full 30 days of the cool tier, with no proration for the 21 days already completed",
+        "A fee equivalent to 21 days of storage in the cool tier, the time the blob was actually there"
+      ],
+      "correct_index": 0,
+      "explanation_es": "El cargo por eliminación anticipada se prorratea: el nivel cool exige 30 días como mínimo, así que se cobran los días que faltaron (30 menos 21 = 9 días) al precio de almacenamiento cool. No es gratis, porque la penalización se aplica a cualquier eliminación antes de cumplir los 30 días, y dos semanas no bastan. Tampoco se cobran los 30 días completos, porque el importe es proporcional a lo que falta. Y tampoco se cobran los 21 días cumplidos: el cargo cubre solo los días que faltan hasta el mínimo de 30.",
+      "explanation_en": "The early deletion charge is prorated: the cool tier requires a 30-day minimum, so you are charged for the days that were missing (30 minus 21 = 9 days) at the cool storage rate. It is not free, because the penalty applies to any deletion before the 30 days are met, and two weeks is not enough. The full 30 days are not billed either, since the amount is proportional to what remained. Nor is the charge for the 21 days already served: the fee covers only the days remaining up to the 30-day minimum.",
+      "source": "Microsoft Learn — Access tiers for blob data (https://learn.microsoft.com/en-us/azure/storage/blobs/access-tiers-overview#online-access-tiers)"
+    },
+    {
+      "id": "q440203_032",
+      "skill_id": "sk440203",
+      "type": "multiple_choice",
+      "question_es": "Un equipo quiere asignar un nivel de acceso a blobs de distintos tipos. ¿Qué afirmación sobre los tipos de blob que lo permiten es correcta?",
+      "question_en": "A team wants to assign an access tier to blobs of different types. Which statement about the blob types that allow it is correct?",
+      "options_es": [
+        "Funciona con los tres tipos de blob (de bloque, de anexión y de página), con los mismos niveles en cada uno",
+        "Únicamente los de bloque admiten un nivel de acceso; los de anexión y los de página quedan excluidos",
+        "Funciona con blobs de bloque y de página; los blobs de anexión son el único tipo que queda fuera del nivel de acceso",
+        "Funciona con blobs de anexión y de página, los tipos pensados para registros y discos virtuales"
+      ],
+      "options_en": [
+        "It works on all three blob types (block, append, and page blobs), with the same tiers on each one",
+        "Only block blobs can be assigned an access tier; append blobs and page blobs are not supported",
+        "It works on block blobs and page blobs, but append blobs are the only type left out of access tiers",
+        "It works on append blobs and page blobs, the types designed for logs and virtual disks"
+      ],
+      "correct_index": 1,
+      "explanation_es": "La documentación indica que establecer el nivel de acceso solo se permite en blobs de bloque; no es compatible con blobs de anexión ni de página. Por eso no es cierto que funcione con los tres tipos, ni que los blobs de página queden incluidos con los de bloque y solo se excluyan los de anexión. Tampoco es cierto que se aplique a los blobs de anexión y de página: son justamente los dos tipos que no admiten niveles, aunque se usen para registros y discos virtuales.",
+      "explanation_en": "The documentation states that setting the access tier is only allowed on block blobs; it is not supported for append or page blobs. So it is false that it works on all three types, and false that page blobs are included alongside block blobs with only append blobs excluded. It is also false that it applies to append and page blobs: those are precisely the two types that do not support tiers, even though they are used for logs and virtual disks.",
+      "source": "Microsoft Learn — Access tiers for blob data (https://learn.microsoft.com/en-us/azure/storage/blobs/access-tiers-overview)"
+    },
+    {
+      "id": "q440301_039",
+      "skill_id": "sk440301",
+      "type": "multiple_choice",
+      "question_es": "Se crea un presupuesto en Cost Management con una fecha de expiración. ¿Qué ocurre cuando el presupuesto llega a esa fecha de expiración?",
+      "question_en": "A budget in Cost Management is created with an expiration date. What happens when the budget reaches that expiration date?",
+      "options_es": [
+        "Se renueva automáticamente por otro periodo con el mismo importe",
+        "Se conserva, pero queda inactivo hasta que alguien lo reactive manualmente",
+        "Se convierte en una alerta programada que sigue enviando correos a los destinatarios",
+        "Se elimina automáticamente, sin que nadie tenga que intervenir"
+      ],
+      "options_en": [
+        "It is renewed automatically for another period with the same amount",
+        "It is kept, but stays inactive until someone reactivates it manually",
+        "It becomes a scheduled alert that keeps emailing the recipients",
+        "It is deleted automatically, with no action needed from the user"
+      ],
+      "correct_index": 3,
+      "explanation_es": "Cuando un presupuesto expira, se elimina automáticamente. El restablecimiento automático con el mismo importe solo ocurre al final de cada periodo mientras la fecha de expiración sea futura, no al llegar a ella; no queda inactivo a la espera de reactivación y tampoco se convierte en una alerta programada, que es otra función basada en vistas guardadas.",
+      "explanation_en": "When a budget expires, it is deleted automatically. The automatic reset with the same amount only happens at the end of each period while the expiration date is in the future, not when that date is reached; it does not remain inactive awaiting reactivation, and it does not turn into a scheduled alert, which is a separate feature based on saved views.",
+      "source": "Microsoft Learn — Tutorial: Create and manage budgets (https://learn.microsoft.com/en-us/azure/cost-management-billing/costs/tutorial-acm-create-budgets)"
+    },
+    {
+      "id": "q440302_041",
+      "skill_id": "sk440302",
+      "type": "multiple_choice",
+      "question_es": "¿Qué condición deben cumplir las suscripciones que se agrupan dentro de un mismo grupo de administración?",
+      "question_en": "What condition must the subscriptions within a single management group meet?",
+      "options_es": [
+        "Todas deben confiar en un solo inquilino de Microsoft Entra, común a todas",
+        "Todas deben estar implementadas en la misma región de Azure que el grupo",
+        "Todas deben confiar en un inquilino de Microsoft Entra diferente",
+        "Todas deben usar el mismo tipo de suscripción y la misma oferta de facturación"
+      ],
+      "options_en": [
+        "They must all trust one and the same Microsoft Entra tenant",
+        "They must all be deployed in the same Azure region as the group",
+        "They must each trust a different Microsoft Entra tenant",
+        "They must all use the same subscription type and billing offer"
+      ],
+      "correct_index": 0,
+      "explanation_es": "La documentación indica que todas las suscripciones de un mismo grupo de administración deben confiar en el mismo inquilino de Microsoft Entra. Confiar en inquilinos distintos contradice ese requisito, y los grupos de administración funcionan sea cual sea el tipo de suscripción, por lo que tampoco se exige un tipo u oferta de facturación común.",
+      "explanation_en": "The documentation states that all subscriptions within a single management group must trust the same Microsoft Entra tenant. Trusting different tenants contradicts that requirement, and management groups work no matter what type of subscriptions you have, so no common subscription type or billing offer is required either.",
+      "source": "Microsoft Learn — What are Azure management groups? (https://learn.microsoft.com/en-us/azure/governance/management-groups/overview)"
+    },
+    {
+      "id": "q440302_042",
+      "skill_id": "sk440302",
+      "type": "multiple_choice",
+      "question_es": "Un arquitecto quiere que una suscripción herede directivas de dos grupos de administración distintos a la vez, convirtiéndola en hija de ambos. ¿Qué permite Azure?",
+      "question_en": "An architect wants a subscription to inherit policies from two different management groups at the same time by making it a child of both. What does Azure allow?",
+      "options_es": [
+        "Una suscripción puede tener hasta cinco grupos de administración primarios",
+        "Una suscripción solo puede tener un grupo de administración primario",
+        "Una suscripción puede tener dos grupos primarios solo si ambos están en el mismo nivel",
+        "Una suscripción puede tener dos grupos primarios si ambos están en el mismo directorio"
+      ],
+      "options_en": [
+        "A subscription can have up to five parent management groups",
+        "A subscription can have only one parent management group",
+        "A subscription can have two parents only if both management groups sit at the same level",
+        "A subscription can have two parents if both management groups are in the same directory"
+      ],
+      "correct_index": 1,
+      "explanation_es": "Cada grupo de administración y cada suscripción admite un único elemento primario, de modo que la jerarquía es un árbol y no hay herencia desde dos padres. No existe un límite de cinco padres por suscripción, ni una excepción cuando los grupos están en el mismo nivel, ni cuando comparten directorio: en todos esos casos el límite sigue siendo un solo padre.",
+      "explanation_en": "Each management group and subscription supports only one parent, so the hierarchy is a tree and nothing is inherited from two parents. There is no allowance of five parents per subscription, and no exception when both groups are at the same level or share a directory: in every one of those cases the limit remains a single parent.",
+      "source": "Microsoft Learn — What are Azure management groups? (https://learn.microsoft.com/en-us/azure/governance/management-groups/overview#important-facts-about-management-groups)"
+    },
+    {
+      "id": "q440303_043",
+      "skill_id": "sk440303",
+      "type": "multiple_choice",
+      "question_es": "Un equipo quiere que una persona pueda crear y eliminar bloqueos de administración en una suscripción de Azure. ¿Quién tiene el acceso necesario para hacerlo?",
+      "question_en": "A team wants someone to be able to create and delete management locks on an Azure subscription. Who has the access required to do it?",
+      "options_es": [
+        "Solo quienes tienen el rol Reader en la suscripción",
+        "Solo quienes tienen el rol Contributor en la suscripción",
+        "Quienes tienen el rol Owner o User Access Administrator",
+        "Cualquier usuario que pueda leer la suscripción"
+      ],
+      "options_en": [
+        "Only users with the Reader role on the subscription",
+        "Only users with the Contributor role on the subscription",
+        "Users with the Owner or User Access Administrator role",
+        "Any user who can read the subscription"
+      ],
+      "correct_index": 2,
+      "explanation_es": "Crear o eliminar bloqueos exige acceso a las acciones Microsoft.Authorization/* o Microsoft.Authorization/locks/*, y los usuarios con los roles Owner y User Access Administrator tienen ese acceso. Reader solo permite leer, por lo que no basta. La afirmación de que solo Contributor puede hacerlo es falsa, porque la documentación atribuye el acceso a Owner y User Access Administrator. Poder leer la suscripción tampoco basta: leer no concede permisos sobre Microsoft.Authorization.",
+      "explanation_en": "Creating or deleting locks requires access to the Microsoft.Authorization/* or Microsoft.Authorization/locks/* actions, and users assigned the Owner and User Access Administrator roles have that access. Reader only allows reading, so it is not enough. Saying that only Contributor can do it is false, because the documentation gives that access to Owner and User Access Administrator. Being able to read the subscription is not enough either: reading grants no permissions over Microsoft.Authorization.",
+      "source": "Microsoft Learn — Lock your Azure resources to protect your infrastructure (https://learn.microsoft.com/en-us/azure/azure-resource-manager/management/lock-resources#who-can-create-or-delete-locks)"
+    },
+    {
+      "id": "q440303_044",
+      "skill_id": "sk440303",
+      "type": "multiple_choice",
+      "question_es": "Un administrador aplica un bloqueo de solo lectura (ReadOnly) a un grupo de recursos que contiene una máquina virtual. ¿Qué dejan de poder hacer los usuarios?",
+      "question_en": "An administrator applies a read-only (ReadOnly) lock to a resource group that contains a virtual machine. What can users no longer do?",
+      "options_es": [
+        "Ver la configuración de la máquina virtual",
+        "Leer las propiedades del grupo de recursos",
+        "Listar los recursos del grupo de recursos",
+        "Iniciar o reiniciar la máquina virtual"
+      ],
+      "options_en": [
+        "View the configuration of the virtual machine",
+        "Read the properties of the resource group",
+        "List the resources in the resource group",
+        "Start or restart the virtual machine"
+      ],
+      "correct_index": 3,
+      "explanation_es": "Un bloqueo de solo lectura en el grupo de recursos impide a todos los usuarios iniciar o reiniciar la máquina virtual, porque esas operaciones requieren acciones que el bloqueo ReadOnly impide. Ver la configuración, leer las propiedades del grupo y listar los recursos son operaciones de lectura, que el bloqueo permite.",
+      "explanation_en": "A read-only lock on the resource group prevents all users from starting or restarting the virtual machine, because those operations require actions that the ReadOnly lock blocks. Viewing the configuration, reading the group's properties and listing the resources are read operations, which the lock allows.",
+      "source": "Microsoft Learn — Lock your Azure resources to protect your infrastructure (https://learn.microsoft.com/en-us/azure/azure-resource-manager/management/lock-resources#considerations-before-applying-your-locks)"
+    },
+    {
+      "id": "q440305_050",
+      "skill_id": "sk440305",
+      "type": "multiple_choice",
+      "question_es": "Un equipo de gobernanza quiere revisar qué propiedades de un recurso cambiaron y cuándo. ¿Qué ofrece Azure Resource Graph para ello?",
+      "question_en": "A governance team wants to review which properties of a resource changed and when. What does Azure Resource Graph offer for this?",
+      "options_es": [
+        "Ofrece los cambios de configuración de los recursos de las dos últimas semanas",
+        "Solo muestra el estado actual, sin ningún registro de cambios anteriores",
+        "Guarda cada cambio desde que se creó la suscripción, sin límite de tiempo",
+        "Solo lista los cambios de las asignaciones de Azure Policy, no los de las propiedades"
+      ],
+      "options_en": [
+        "It lets you review resource configuration changes from the past two weeks",
+        "It only shows the current state, with no record of earlier changes",
+        "It stores every change since the subscription was created, with no time limit",
+        "It lists only changes to Azure Policy assignments, never to resource properties"
+      ],
+      "correct_index": 0,
+      "explanation_es": "Con Azure Resource Graph se pueden ver los últimos 14 días de cambios de configuración de los recursos, y qué propiedades cambiaron y cuándo. No se limita al estado actual: existe un historial de cambios. Tampoco es un registro ilimitado desde la creación de la suscripción: la ventana documentada es de 14 días. Y no se restringe a las asignaciones de Azure Policy: cubre cambios en las propiedades de los recursos.",
+      "explanation_en": "Azure Resource Graph lets you view the last 14 days of resource configuration changes, including which properties changed and when. It is not limited to the current state, because a change history exists. It is also not an unlimited record since the subscription was created, because the documented window is 14 days. And it is not restricted to Azure Policy assignments, because it covers changes to resource properties.",
+      "source": "Microsoft Learn — What is Azure Resource Graph? (https://learn.microsoft.com/en-us/azure/governance/resource-graph/overview#how-resource-graph-complements-azure-resource-manager)"
+    },
+    {
+      "id": "q440305_051",
+      "skill_id": "sk440305",
+      "type": "multiple_choice",
+      "question_es": "Un administrador actualiza un recurso y ejecuta de inmediato una consulta de Azure Resource Graph, pero el resultado aún muestra el valor anterior. ¿Qué característica del servicio lo explica?",
+      "question_en": "An administrator updates a resource and immediately runs an Azure Resource Graph query, but the result still shows the old value. Which characteristic of the service explains this?",
+      "options_es": [
+        "Los resultados siempre van retrasados al menos veinticuatro horas respecto al estado real",
+        "Sus datos no son fuertemente consistentes y se indexan con breve latencia",
+        "Solo ve los cambios después de que el administrador lance un análisis completo manual",
+        "Siempre sirve resultados en caché hasta que se restablece la cuota del usuario"
+      ],
+      "options_en": [
+        "Query results always lag behind the real state by at least twenty-four hours",
+        "Its data isn't strongly consistent and is indexed with short latency",
+        "Resource Graph only sees changes after an administrator triggers a manual full scan",
+        "Resource Graph always serves cached results until the user's quota resets"
+      ],
+      "correct_index": 1,
+      "explanation_es": "Los datos de Azure Resource Graph no son fuertemente consistentes: se indexan con una latencia breve, por lo que una consulta inmediata puede no reflejar aún el cambio. No hay un retraso fijo de 24 horas: la latencia es corta. Tampoco hace falta que el administrador lance un análisis manual: Resource Manager notifica los cambios y el servicio hace análisis completos periódicos por sí mismo. Y el servicio no sirve resultados en caché hasta que se restablezca una cuota: actualiza su base de datos cuando Resource Manager le notifica el cambio.",
+      "explanation_en": "Azure Resource Graph data isn't strongly consistent: it is indexed with a short latency, so an immediate query may not yet reflect the change. There is no fixed 24-hour delay, because the latency is short. An administrator does not need to trigger a manual scan, because Resource Manager notifies the service of changes and the service runs regular full scans on its own. And the service does not serve cached results until a quota resets: it updates its database when Resource Manager notifies it of the change.",
+      "source": "Microsoft Learn — What is Azure Resource Graph? (https://learn.microsoft.com/en-us/azure/governance/resource-graph/overview#how-resource-graph-is-kept-current)"
+    }
+  ]
+}

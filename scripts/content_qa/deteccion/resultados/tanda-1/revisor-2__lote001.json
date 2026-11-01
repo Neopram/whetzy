@@ -1,0 +1,22 @@
+{
+  "reviewer": "revisor-2",
+  "lote": 1,
+  "bids": ["d0158", "d0735", "d0497", "d0643", "d0684", "d0120", "d0253", "d0248", "d0614", "d0578", "d0445", "d0658", "d0707", "d0639", "d0203"],
+  "verdicts": [
+    {"bid": "d0158", "defecto": true, "severidad": "blocker", "motivo": "La clave (opción 3, herramientas de desarrollo de ML) no describe Cost Optimization and Governance; ninguna opción es correcta. La explicación es tautológica y el distractor 2 es una coletilla larga de relleno."},
+    {"bid": "d0735", "defecto": true, "severidad": "blocker", "motivo": "La clave afirma que 'Update replaces the resource': falso como regla, porque en CloudFormation la actualización suele ser in situ y solo algunos cambios provocan reemplazo. Las opciones 0 y 3 llevan coletillas de relleno ajenas a CloudFormation."},
+    {"bid": "d0497", "defecto": true, "severidad": "major", "motivo": "Ítem incompleto: question_es/en, correct_index y explicaciones son null. No hay enunciado ni clave verificable, así que no se puede confirmar ninguna respuesta."},
+    {"bid": "d0643", "defecto": true, "severidad": "major", "motivo": "Gemela: el mismo enunciado y opciones (75 % de uso en Model Monitor) aparece como q110104mc021 en las vecinas de d0639, así que el banco duplica el hecho. La clave 75 % es correcta."},
+    {"bid": "d0684", "defecto": false, "severidad": "ninguna", "motivo": "Clave correcta: el mínimo de 1.024 tokens se aplica al prefijo total anterior al punto de control. Los distractores son razonables y no hay delatación por forma."},
+    {"bid": "d0120", "defecto": true, "severidad": "major", "motivo": "Plantilla: las mismas cuatro opciones y la misma clave se repiten en ocho vecinas. Los distractores absurdos (presupuesto ilimitado, sustituir al equipo, solo pruebas) delatan la respuesta y el contenido es genérico."},
+    {"bid": "d0253", "defecto": true, "severidad": "major", "motivo": "Gemela: el mismo hecho (mantener una ventana temporal en el OLTP y trasladar el historial a un almacén de datos) aparece en q460102_006 y q460104_014 con enunciados casi idénticos."},
+    {"bid": "d0248", "defecto": true, "severidad": "major", "motivo": "Distractor defendible: Microsoft Foundry aloja modelos propios y ajuste fino, así que la opción 1 no es claramente falsa. La clave depende de 'lo que dice la fuente' sin que el ítem la identifique."},
+    {"bid": "d0614", "defecto": true, "severidad": "major", "motivo": "Gemela parcial: q450103_012 y q450303_010 prueban el mismo hecho (Content Understanding usa IA generativa y analizadores LLM). La clave es correcta, pero el hecho está repetido en el banco."},
+    {"bid": "d0578", "defecto": false, "severidad": "ninguna", "motivo": "Clave correcta: SageMaker Edge Manager gestiona modelos en flotas de dispositivos periféricos. Los distractores son claramente otros modos de inferencia o de batch."},
+    {"bid": "d0445", "defecto": false, "severidad": "ninguna", "motivo": "Clave correcta según la guía de almacenes de grafos (no ideal para escaneos analíticos masivos). Los distractores son casos de uso típicos de grafos y son descartables."},
+    {"bid": "d0658", "defecto": false, "severidad": "ninguna", "motivo": "Clave correcta: el modelado de temas agrupa documentos sin categorías previas. La clasificación personalizada exige categorías definidas, así que es descartable en el enunciado."},
+    {"bid": "d0707", "defecto": true, "severidad": "major", "motivo": "Plantilla: familia de ocho ítems con el mismo enunciado y opciones. Registro telegráfico e ininteligible ('Define method same name', 'Definir método con mismo nombre', '¿Cómo se sobrescribe método?'). La explicación exige 'la misma firma', que Python no impone."},
+    {"bid": "d0639", "defecto": true, "severidad": "major", "motivo": "Gemela literal: el mismo enunciado y las mismas opciones aparecen como q110104mc017 en las vecinas de d0578, así que el banco duplica el ítem. La clave (Pipelines versioning + ML Lineage Tracking) es correcta."},
+    {"bid": "d0203", "defecto": true, "severidad": "major", "motivo": "Idioma: options_en contiene texto en español sin traducir ('Lenguaje consultar BD', 'Servidor web', 'Lenguaje marcado'). 'according to the specification' aparece solo en un distractor (coletilla delatora). options_es tiene castellano defectuoso ('Lenguaje consultar BD')."}
+  ]
+}

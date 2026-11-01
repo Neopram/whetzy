@@ -19,17 +19,21 @@ from sqlalchemy import func, select
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.orm import aliased
 
-from app.api.v1.endpoints.admin_users import PAGE_SIZE, require_owner_2fa
+from app.api.v1.endpoints.admin import require_owner_2fa
+from app.api.v1.endpoints.admin_users import PAGE_SIZE
 from app.core.db import get_db
 from app.core.security_middleware import client_ip
 from app.models.admin import AdminActionLog
 from app.models.moderation import UserReport
 from app.models.user import User
+from app.services import account_lifecycle
 
 router = APIRouter()
 
 
-def _item(report: UserReport, reporter: User, reported: User, open_reports: int) -> dict[str, Any]:
+def _item(
+    report: UserReport, reporter: User, reported: User, open_reports: int, status_label: str
+) -> dict[str, Any]:
     return {
         "id": str(report.id),
         "reason": report.reason,
@@ -41,7 +45,7 @@ def _item(report: UserReport, reporter: User, reported: User, open_reports: int)
             "id": str(reported.id),
             "username": reported.username,
             "display_name": reported.display_name,
-            "status": "active" if reported.is_active else "suspended",
+            "status": status_label,
             "open_reports": open_reports,
         },
     }
@@ -78,11 +82,17 @@ async def list_reports(
             .where(UserReport.reported_id.in_(ids), pending)
             .group_by(UserReport.reported_id)
         )).tuples().all())
+    # P0-A: el estado sale del ciclo de vida, no de `is_active` (un borrado
+    # pendiente no es una suspensión).
+    states = await account_lifecycle.account_states(db, list({r[2].id: r[2] for r in rows}.values()))
     open_count = (await db.execute(select(func.count()).select_from(UserReport).where(pending))).scalar_one()
     total = (await db.execute(select(func.count()).select_from(UserReport).where(in_state))).scalar_one()
 
     return {
-        "items": [_item(r[0], r[1], r[2], counts.get(r[0].reported_id, 0)) for r in rows],
+        "items": [
+            _item(r[0], r[1], r[2], counts.get(r[0].reported_id, 0), states[r[2].id].label)
+            for r in rows
+        ],
         "open_count": open_count,
         "total": total,
         "page": page,

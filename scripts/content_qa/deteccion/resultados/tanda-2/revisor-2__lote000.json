@@ -1,0 +1,22 @@
+{
+  "reviewer": "revisor-2",
+  "lote": 0,
+  "bids": ["d0069","d0423","d0617","d0728","d0646","d0636","d0435","d0338","d0062","d0012","d0433","d0090","d0652","d0185","d0733"],
+  "verdicts": [
+    {"bid": "d0069", "defecto": true, "severidad": "major", "motivo": "Plantilla: la misma pregunta con las mismas cuatro opciones genericas (migracion completa, costes sin beneficio, un solo proveedor, reduce complejidad) se repite en las ocho vecinas solo cambiando el servicio; la correcta es siempre la misma frase de relleno y no aporta contenido propio sobre Azure Policy y Blueprints."},
+    {"bid": "d0423", "defecto": false, "severidad": "ninguna", "motivo": "La respuesta correcta (rango objetivo frente a un unico valor) queda respaldada por la explicacion; los distractores son claramente incorrectos y no hay gemelas en las vecinas."},
+    {"bid": "d0617", "defecto": false, "severidad": "ninguna", "motivo": "Correcta coherente con la arquitectura Lambda (la capa de velocidad necesita escrituras aleatorias); distractores falsos y explicacion alineada."},
+    {"bid": "d0728", "defecto": false, "severidad": "ninguna", "motivo": "Enunciado especifico de la guia de Azure, correcta respaldada por la explicacion y distractores inequivocamente falsos."},
+    {"bid": "d0646", "defecto": false, "severidad": "ninguna", "motivo": "AUC cercano a cero interpretado como inversion de predicciones y problema de datos; el AUC no depende del umbral, por lo que el distractor del corte es falso. Correcta defendible y explicada."},
+    {"bid": "d0636", "defecto": true, "severidad": "minor", "motivo": "Solapamiento de hecho con la vecina q430122_001 (ajustar temperatura para respuestas mas repetibles en Bedrock): la respuesta correcta es la misma palanca. Distinta formulacion, pero el alumno aprende lo mismo en ambas."},
+    {"bid": "d0435", "defecto": false, "severidad": "ninguna", "motivo": "El conector generico de MySQL es el correcto para bases locales o en la nube; distractores especificos y falsos; explicacion coherente."},
+    {"bid": "d0338", "defecto": false, "severidad": "ninguna", "motivo": "Los feature groups de SageMaker admiten añadir features tras su creacion; la correcta es verificable y los distractores son falsos."},
+    {"bid": "d0062", "defecto": true, "severidad": "major", "motivo": "Plantilla: la pregunta 'How does X integrate with other components of the ecosystem?' y sus cuatro opciones identicas se repiten en mas de ocho items; la correcta ('standard APIs, native connectors, managed messaging') es una frase generica reutilizada sin contenido propio sobre Azure Storage."},
+    {"bid": "d0012", "defecto": true, "severidad": "major", "motivo": "Plantilla 'When is it most appropriate to use X': la correcta es la misma frase de relleno en todas las vecinas. La explicacion es vacia ('la respuesta correcta es la opcion que describe con precision la funcionalidad principal') y no afirma nada del enunciado. Ademas, el distractor de fase de integracion termina en punto, unica forma distinta: coletilla delatora."},
+    {"bid": "d0433", "defecto": false, "severidad": "ninguna", "motivo": "Crear un UNIQUE sobre datos duplicados falla en SQL Server; la correcta coincide con la guia citada y los distractores son falsos."},
+    {"bid": "d0090", "defecto": true, "severidad": "major", "motivo": "Plantilla 'How does X integrate with other components of the ecosystem?' con las mismas cuatro opciones que d0062 y las demas vecinas; la correcta es la frase generica repetida y no hay contenido especifico sobre LLM."},
+    {"bid": "d0652", "defecto": false, "severidad": "ninguna", "motivo": "La evaluacion selectiva por etiquetas se puede hacer con el SDK y no en la consola; la correcta encaja con el enunciado y los distractores son falsos o no respaldados. Ambiguedad minima, no seria."},
+    {"bid": "d0185", "defecto": true, "severidad": "major", "motivo": "Plantilla 'Which of the following best describes the primary function of X?': las cuatro opciones (almacenamiento temporal, solo local, solo visualizacion, herramientas automatizadas y escalables) se repiten identicas en todas las vecinas; la correcta es una frase generica que no describe especificamente la IA responsable."},
+    {"bid": "d0733", "defecto": true, "severidad": "major", "motivo": "Correcta delatada por forma: es la unica opcion que es una palabra sin cualificador, mientras que los distractores tienen la forma 'Solo si ...'. Un alumno la elige por patron, no por conocimiento. Respuesta factual correcta (listas no hashables)."}
+  ]
+}

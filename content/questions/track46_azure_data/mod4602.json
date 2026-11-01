@@ -4,24 +4,24 @@
       "id": "q4601015",
       "skill_id": "sk460201",
       "type": "multiple_choice",
-      "question_es": "¿Qué es SQL?",
-      "question_en": "What is SQL?",
+      "question_es": "Los valores de una columna son únicos por naturaleza y el equipo quiere además garantizarlo. ¿Qué ventaja aporta un índice único frente a uno no único sobre la misma columna?",
+      "question_en": "The values in a column are unique by nature and the team also wants to enforce it. What advantage does a unique index offer over a nonunique index on the same column?",
       "options_es": [
-        "Protocolo red según la especificación",
-        "Lenguaje consultar BD",
-        "Servidor web",
-        "Lenguaje marcado"
+        "Permite repetir valores en la columna sin perder velocidad en las búsquedas",
+        "Solo mejora el rendimiento cuando la columna ya es la clave principal",
+        "Da al optimizador de consultas más datos para planes más eficientes",
+        "Impide crear otros índices no agrupados en la misma tabla"
       ],
       "options_en": [
-        "Protocolo red according to the specification",
-        "Lenguaje consultar BD",
-        "Servidor web",
-        "Lenguaje marcado"
+        "Lets the column repeat values without slowing down lookups",
+        "Improves performance only when the column is already the primary key",
+        "Gives the query optimizer extra data for more efficient plans",
+        "Prevents creating other nonclustered indexes on the same table"
       ],
-      "correct_index": 1,
-      "explanation_es": "SQL (Structured Query Language) es un lenguaje declarativo diseñado específicamente para consultar y manipular datos en bases de datos relacionales, por lo que 'lenguaje para consultar BD' es correcto. No es un protocolo de red ni un servidor web: esos son componentes de infraestructura, mientras que SQL es el lenguaje que se envía a un motor de base de datos para pedirle u operar sobre los datos.",
-      "explanation_en": "SQL (Structured Query Language) is a declarative language designed specifically to query and manipulate data in relational databases, so 'language to query a DB' is correct. It is not a network protocol or a web server: those are infrastructure components, while SQL is the language sent to a database engine to request or operate on data.",
-      "source": "Microsoft Learn: https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/dp-900"
+      "correct_index": 2,
+      "explanation_es": "Según la documentación de Microsoft, si los datos son únicos y se quiere imponer la unicidad, crear un índice único en lugar de uno no único proporciona información adicional al optimizador de consultas, lo que puede producir planes de ejecución más eficientes. Un índice único no admite valores repetidos, así que no sirve para repetirlos. Tampoco exige que la columna sea la clave principal: sirve en cualquier columna cuyos datos sean únicos. Y no impide otros índices: una tabla puede tener un índice agrupado único y varios no agrupados únicos.",
+      "explanation_en": "According to the Microsoft documentation, when the data is unique and uniqueness should be enforced, creating a unique index instead of a nonunique one gives the query optimizer additional information, which can produce more efficient execution plans. A unique index rejects duplicate values, so it cannot be used to repeat them. It does not require the column to be the primary key either: it applies to any column whose data is unique. And it does not block other indexes: a table can have a unique clustered index and several unique nonclustered indexes.",
+      "source": "Microsoft Learn — Index architecture and design guide (https://learn.microsoft.com/en-us/sql/relational-databases/sql-server-index-design-guide#unique-index-considerations)"
     },
     {
       "id": "q4601016",
@@ -96,47 +96,47 @@
       "id": "q4601019",
       "skill_id": "sk460202",
       "type": "multiple_choice",
-      "question_es": "¿Qué es Azure SQL Database?",
-      "question_en": "What is SQL Database?",
+      "question_es": "Una empresa ejecuta una carga de trabajo de SQL Server que necesita compatibilidad del 100 % con SQL Server y acceso al sistema operativo subyacente, por ejemplo para instalar un agente de supervisión en el servidor. ¿Qué producto de la familia Azure SQL encaja mejor?",
+      "question_en": "A company runs a SQL Server workload that needs 100% SQL Server compatibility and access to the underlying operating system, for example to install a monitoring agent on the server. Which product in the Azure SQL family fits best?",
       "options_es": [
-        "Servidor web en general",
-        "BD relacional administrada",
-        "Almacén archivos según la especificación",
-        "Caché distribuido"
+        "Azure SQL Database, un servicio de base de datos administrado con proceso sin servidor",
+        "Azure SQL Managed Instance, una instancia totalmente administrada con casi el 100 % de paridad de funciones",
+        "SQL Server en Azure VM, con compatibilidad total y acceso a nivel de sistema operativo",
+        "Azure SQL Database Hyperscale, con niveles de almacenamiento y proceso separados"
       ],
       "options_en": [
-        "A web server, in general",
-        "A managed relational database",
-        "A file store, per the specification",
-        "A distributed cache"
+        "Azure SQL Database, a managed database service with serverless compute",
+        "Azure SQL Managed Instance, a fully managed instance with almost 100% feature parity",
+        "SQL Server on Azure VMs, with full compatibility and operating system-level access",
+        "Azure SQL Database Hyperscale, with separate storage and compute tiers"
       ],
-      "correct_index": 1,
-      "explanation_es": "Azure SQL Database es un servicio de base de datos relacional totalmente administrado (PaaS): Microsoft se encarga de parches, copias de seguridad y alta disponibilidad, dejando al usuario solo el esquema y los datos. La opción 'almacén de archivos' es incorrecta porque eso describe a Azure Blob Storage, un servicio distinto orientado a objetos no estructurados.",
-      "explanation_en": "Azure SQL Database is a fully managed relational database service (PaaS): Microsoft handles patching, backups, and high availability, leaving only the schema and data to the user. The 'file storage' option is wrong because that describes Azure Blob Storage, a different service aimed at unstructured objects.",
-      "source": "Microsoft Learn: https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/dp-900"
+      "correct_index": 2,
+      "explanation_es": "SQL Server en Azure VM es el producto de Azure SQL que mantiene el 100 % de compatibilidad con SQL Server y ofrece acceso a nivel de sistema operativo, porque SQL Server se ejecuta en una máquina virtual que controlas tú. Azure SQL Database es un servicio PaaS administrado cuya infraestructura subyacente y sistema operativo gestiona Microsoft, así que no se puede instalar software en el host. Azure SQL Managed Instance también es totalmente administrada y ofrece casi el 100 % de paridad de funciones con SQL Server, no compatibilidad total, y no da acceso al sistema operativo. Azure SQL Database Hyperscale es solo otra arquitectura de Azure SQL Database, con niveles de almacenamiento y proceso separados, y está igualmente administrada.",
+      "explanation_en": "SQL Server on Azure VMs is the Azure SQL product that keeps 100% SQL Server compatibility and gives operating system-level access, because you run SQL Server on a virtual machine you control. Azure SQL Database is a managed PaaS service whose underlying infrastructure and operating system are handled by Microsoft, so you cannot install software on the host. Azure SQL Managed Instance is also fully managed and offers almost 100% feature parity with SQL Server, not full compatibility, and it gives no access to the operating system. Azure SQL Database Hyperscale is only a different architecture of Azure SQL Database, with separate storage and compute tiers, and it is equally managed.",
+      "source": "Microsoft Learn — What is Azure SQL? (https://learn.microsoft.com/en-us/azure/azure-sql/azure-sql-iaas-vs-paas-what-is-overview)"
     },
     {
       "id": "q4601020",
       "skill_id": "sk460202",
       "type": "multiple_choice",
-      "question_es": "¿Ventaja SQL Database?",
-      "question_en": "SQL Database advantage?",
+      "question_es": "Una empresa traslada muchas cargas de trabajo pequeñas y poco intensivas de SQL Server a Azure SQL Managed Instance. Quiere alojarlas sin consolidarlo todo en una única instancia más grande. ¿Qué opción de implementación encaja?",
+      "question_en": "A company is moving many small, low-compute SQL Server workloads to Azure SQL Managed Instance. It wants to host them without consolidating everything into one larger instance. Which deployment option fits?",
       "options_es": [
-        "No requiere SQL en este contexto",
-        "Mantenimiento automático escalabilidad",
-        "Solo bajo coste de forma predeterminada",
-        "Acceso gratuito"
+        "Una única instancia administrada más grande que consolida todas las cargas de trabajo",
+        "Un grupo elástico de Azure SQL Database con una base de datos única por carga",
+        "Un grupo de instancias con varias instancias administradas en una máquina virtual",
+        "SQL Server en Azure VM con una máquina virtual independiente por carga"
       ],
       "options_en": [
-        "It doesn't require SQL, in this context",
-        "Automatic maintenance and scalability",
-        "Only low cost, by default",
-        "Free access"
+        "A single larger managed instance that consolidates all the workloads together",
+        "An Azure SQL Database elastic pool with one single database per workload",
+        "An instance pool, running several managed instances on one virtual machine",
+        "SQL Server on Azure VMs with a separate virtual machine for each workload"
       ],
-      "correct_index": 1,
-      "explanation_es": "La principal ventaja de Azure SQL Database es que Microsoft gestiona automáticamente el mantenimiento, los parches y el escalado de recursos, sin intervención manual del cliente. Decir que 'no requiere SQL' es incorrecto porque sigue siendo un motor relacional que se consulta y administra mediante SQL estándar.",
-      "explanation_en": "The main advantage of Azure SQL Database is that Microsoft automatically handles maintenance, patching, and resource scaling without manual customer intervention. Saying it 'does not require SQL' is wrong because it is still a relational engine queried and managed with standard SQL.",
-      "source": "Microsoft Learn: https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/dp-900"
+      "correct_index": 2,
+      "explanation_es": "Un grupo de instancias permite implementar varias instancias administradas de SQL en la misma máquina virtual, de modo que las cargas pequeñas y poco intensivas pasan a la nube sin consolidarse en una única instancia más grande. Una sola instancia grande es justo la consolidación que la empresa quiere evitar. Un grupo elástico pertenece a Azure SQL Database y agrupa bases de datos únicas, no instancias administradas, así que no conserva el ámbito de instancia de cada carga. SQL Server en Azure VM es IaaS: obliga a administrar una máquina virtual por carga, y no es la opción de instancia administrada que la empresa eligió.",
+      "explanation_en": "An instance pool lets you deploy several SQL managed instances on the same virtual machine, so smaller and less compute-intensive workloads can move to the cloud without being consolidated into one larger managed instance. A single larger instance is exactly the consolidation the company wants to avoid. An elastic pool belongs to Azure SQL Database and groups single databases, not managed instances, so it does not keep instance-level scope for each workload. SQL Server on Azure VMs is IaaS: it gives one virtual machine per workload to administer, which is not the managed instance deployment option the company chose.",
+      "source": "Microsoft Learn — Azure SQL glossary of terms (https://learn.microsoft.com/en-us/azure/azure-sql/glossary-terms#azure-sql-managed-instance)"
     },
     {
       "id": "q4601021",
@@ -165,116 +165,116 @@
       "id": "q4601022",
       "skill_id": "sk460202",
       "type": "multiple_choice",
-      "question_es": "¿SQL Database vs VM?",
-      "question_en": "SQL Database vs VM?",
+      "question_es": "Un equipo ejecuta SQL Server en una máquina virtual de Azure y dedica horas a aplicar parches, actualizar versiones, configurar copias de seguridad y montar la disponibilidad. Decide pasar a Azure SQL Managed Instance para reducir esa carga de gestión. ¿Qué pasa a ofrecer el servicio por sí mismo?",
+      "question_en": "A team runs SQL Server on an Azure virtual machine and spends hours applying patches, upgrading versions, configuring backups and setting up availability. It decides to move to Azure SQL Managed Instance to reduce that management overhead. What does the service now provide on its own?",
       "options_es": [
-        "Database caro según la especificación",
-        "Database administrado, VM requiere administración",
-        "VM fácil en la mayoría de los casos",
-        "Sin diferencia como resultado"
+        "Diseñar las tablas, los índices y las consultas de la aplicación",
+        "Instalar un agente de supervisión personalizado en el sistema operativo subyacente, que el servicio expone a los clientes",
+        "Parches y actualizaciones de versión automáticos, copias de seguridad y alta disponibilidad",
+        "Convertir la aplicación a otro motor de base de datos antes del traslado"
       ],
       "options_en": [
-        "SQL Database is expensive, per the specification",
-        "SQL Database is managed, the VM requires you to manage it",
-        "The VM is easy, in most cases",
-        "No difference, as a result"
+        "Designing the tables, indexes and queries of the application",
+        "Installing a custom monitoring agent on the underlying operating system, which the service exposes to customers",
+        "Automatic patching and version updates, automated backups and high availability",
+        "Converting the application to a different database engine before moving"
       ],
-      "correct_index": 1,
-      "explanation_es": "La diferencia clave es el nivel de administración: SQL Database es un servicio totalmente administrado por Microsoft, mientras que SQL Server en una VM requiere que el cliente administre el sistema operativo y el propio motor. Decir que 'no hay diferencia' es incorrecto porque ambos modelos difieren precisamente en quién asume esa responsabilidad operativa.",
-      "explanation_en": "The key difference is the level of management: SQL Database is fully managed by Microsoft, while SQL Server on a VM requires the customer to manage the operating system and the engine itself. Saying 'there is no difference' is wrong because the two models differ exactly in who takes on that operational responsibility.",
-      "source": "Microsoft Learn: https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/dp-900"
+      "correct_index": 2,
+      "explanation_es": "Azure SQL Managed Instance es un servicio PaaS que incorpora aplicación automática de parches y actualizaciones de versión, copias de seguridad automatizadas y alta disponibilidad, lo que reduce de forma drástica la carga de administración frente a SQL Server en una máquina virtual. Diseñar tablas, índices y consultas sigue siendo trabajo del equipo de la aplicación. El acceso al sistema operativo para instalar agentes propios es una característica de SQL Server en Azure VMs, no de la instancia administrada. Convertir la aplicación a otro motor no hace falta, porque Managed Instance ofrece una compatibilidad casi total con el motor de SQL Server.",
+      "explanation_en": "Azure SQL Managed Instance is a PaaS service that includes automatic patching and version updates, automated backups and high availability, which drastically reduces management overhead compared with SQL Server on a virtual machine. Designing tables, indexes and queries remains the application team's work. Operating system access to install custom agents is a feature of SQL Server on Azure VMs, not of the managed instance. Converting the application to another engine is not needed, because Managed Instance offers near 100% compatibility with the SQL Server engine.",
+      "source": "Microsoft Learn — What is Azure SQL Managed Instance? (https://learn.microsoft.com/en-us/azure/azure-sql/managed-instance/sql-managed-instance-paas-overview#overview)"
     },
     {
       "id": "q4601023",
       "skill_id": "sk460203",
       "type": "multiple_choice",
-      "question_es": "¿Qué es Azure DB PostgreSQL?",
-      "question_en": "What is PostgreSQL?",
+      "question_es": "Una startup crea aplicaciones de IA sobre un modelo de datos relacional y operativo, y necesita búsqueda vectorial nativa dentro del ecosistema de Microsoft Fabric. ¿Qué servicio encaja?",
+      "question_en": "A startup is building AI apps on an operational, relational data model and needs native vector search inside the Microsoft Fabric ecosystem. Which service fits?",
       "options_es": [
-        "Servidor web de forma predeterminada",
-        "Almacén blobs",
-        "BD PostgreSQL administrada",
-        "Caché memoria"
+        "Azure SQL Managed Instance, pensada para migrar SQL Server tal cual",
+        "Azure Database for MySQL, un servicio para aplicaciones web ligeras",
+        "Azure SQL Database Hyperscale, para lectura distribuida global",
+        "SQL Database in Fabric, con búsqueda nativa de vectores para IA"
       ],
       "options_en": [
-        "A web server, by default",
-        "A blob store",
-        "A managed PostgreSQL database",
-        "An in-memory cache"
+        "Azure SQL Managed Instance, built for lift-and-shift of SQL Server",
+        "Azure Database for MySQL, a managed service for lightweight web apps",
+        "Azure SQL Database Hyperscale, for global read distribution",
+        "SQL Database in Fabric, with native vector search for AI apps"
       ],
-      "correct_index": 2,
-      "explanation_es": "Azure Database for PostgreSQL es un servicio PaaS que ofrece una base de datos PostgreSQL administrada, con parches, copias de seguridad y alta disponibilidad gestionados por Azure. La opción 'almacén de blobs' es incorrecta porque eso describe Azure Blob Storage, no un motor de base de datos relacional.",
-      "explanation_en": "Azure Database for PostgreSQL is a PaaS service that provides a managed PostgreSQL database, with patching, backups, and high availability handled by Azure. The 'blob storage' option is wrong because that describes Azure Blob Storage, not a relational database engine.",
-      "source": "Microsoft Learn: https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/dp-900"
+      "correct_index": 3,
+      "explanation_es": "SQL Database in Fabric es una base de datos transaccional para desarrolladores, basada en SQL Database, que permite crear una base operativa en Fabric con búsqueda vectorial nativa para aplicaciones de IA. Azure SQL Managed Instance está orientada a migrar aplicaciones SQL Server con cambios mínimos de código. Azure Database for MySQL se dirige a aplicaciones web ligeras. SQL Database Hyperscale sirve a aplicaciones distribuidas globalmente con alto rendimiento de lectura. Ninguna de las tres se presenta como la base operativa de Fabric con búsqueda vectorial nativa.",
+      "explanation_en": "SQL Database in Fabric is a developer-friendly transactional database, based on SQL Database, that creates an operational database in Fabric with native vector search for AI apps. Azure SQL Managed Instance targets migrating SQL Server apps with minimal code changes. Azure Database for MySQL targets lightweight web apps. SQL Database Hyperscale serves globally distributed apps that need high read throughput. None of the three is described as the operational Fabric database with native vector search.",
+      "source": "Microsoft Learn — Understand data models (https://learn.microsoft.com/en-us/azure/architecture/data-guide/technology-choices/understand-data-store-models#select-an-azure-service-for-relational-data-stores)"
     },
     {
       "id": "q4601024",
       "skill_id": "sk460203",
       "type": "multiple_choice",
-      "question_es": "¿Qué es Azure DB MySQL?",
-      "question_en": "What is MySQL?",
+      "question_es": "Una empresa de reservas de viajes sirve su aplicación a usuarios de varios continentes. La aplicación necesita un alto rendimiento de lectura y la empresa quiere seguir en el motor de SQL Server. ¿Qué servicio de Azure encaja mejor?",
+      "question_en": "A travel-booking company serves its application to users on several continents. The app needs high read throughput, and the company wants to stay on the SQL Server engine. Which Azure service fits best?",
       "options_es": [
-        "Servidor aplicaciones",
-        "BD MySQL administrada",
-        "Almacén datos",
-        "Motor búsqueda"
+        "SQL Database (Hyperscale), con geo-replicación y escalabilidad de lectura multirregión",
+        "Azure Database for MySQL, servicio administrado para webs ligeras",
+        "Azure SQL Managed Instance, un SQL Server casi completo para migraciones lift-and-shift",
+        "Azure Database for PostgreSQL, servicio administrado para analítica de código abierto"
       ],
       "options_en": [
-        "An application server",
-        "A managed MySQL database",
-        "A data store",
-        "A search engine"
+        "SQL Database (Hyperscale), with geo-replication and multi-region read scalability",
+        "Azure Database for MySQL, a managed service for lightweight web apps",
+        "Azure SQL Managed Instance, a near-complete SQL Server for lift-and-shift migrations",
+        "Azure Database for PostgreSQL, a managed service for open-source analytics workloads"
       ],
-      "correct_index": 1,
-      "explanation_es": "Azure Database for MySQL es un servicio de base de datos MySQL totalmente administrado por Azure, compatible con el motor MySQL estándar pero sin que el cliente gestione la infraestructura subyacente. 'Motor de búsqueda' es incorrecto porque eso describiría a un servicio como Azure Cognitive Search, no un sistema de gestión de bases de datos relacionales.",
-      "explanation_en": "Azure Database for MySQL is a fully managed MySQL database service on Azure, compatible with the standard MySQL engine but without the customer managing the underlying infrastructure. 'Search engine' is wrong because that would describe a service like Azure Cognitive Search, not a relational database management system.",
-      "source": "Microsoft Learn: https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/dp-900"
+      "correct_index": 0,
+      "explanation_es": "SQL Database (Hyperscale) es el nivel pensado para distribución global: ofrece escalabilidad de lectura multirregión, geo-replicación y autoescalado rápido, y su caso típico es una aplicación distribuida globalmente que exige alto rendimiento de lectura, sin salir del motor de SQL Server. Azure Database for MySQL es para aplicaciones web ligeras y no usa el motor de SQL Server. SQL Managed Instance es ideal para migrar aplicaciones SQL Server existentes con pocos cambios, no para distribución global. Azure Database for PostgreSQL se orienta a cargas de código abierto y analítica, y tampoco es SQL Server.",
+      "explanation_en": "SQL Database (Hyperscale) is the tier built for global distribution: it offers multi-region read scalability, geo-replication and rapid autoscaling, and its typical use case is a globally distributed app that needs high read throughput, while staying on the SQL Server engine. Azure Database for MySQL is meant for lightweight web apps and does not use the SQL Server engine. SQL Managed Instance is ideal for migrating existing SQL Server apps with minimal code changes, not for global distribution. Azure Database for PostgreSQL targets open-source and analytics workloads and is not SQL Server either.",
+      "source": "Microsoft Learn — Understand data models (https://learn.microsoft.com/en-us/azure/architecture/data-guide/technology-choices/understand-data-store-models#select-an-azure-service-for-relational-data-stores)"
     },
     {
       "id": "q4601025",
       "skill_id": "sk460203",
       "type": "multiple_choice",
-      "question_es": "¿Qué es MariaDB Azure?",
-      "question_en": "What is MariaDB?",
+      "question_es": "Una startup va a crear desde cero una aplicación SaaS moderna y quiere un back end relacional administrado, basado en el motor de SQL Server y escalable. ¿Qué servicio encaja mejor?",
+      "question_en": "A startup is building a brand-new, modern SaaS application from scratch and wants a managed, scalable relational back end based on the SQL Server engine. Which service fits best?",
       "options_es": [
-        "BD relacional código abierto",
-        "Almacén blobs según la especificación",
-        "Solo Windows",
-        "Servicio red"
+        "Azure SQL Managed Instance, pensado para migrar aplicaciones SQL Server heredadas con pocos cambios",
+        "Azure SQL Database, un servicio relacional administrado para apps nativas de la nube",
+        "Azure Database for MySQL, un servicio para aplicaciones web ligeras",
+        "Azure Database for PostgreSQL, un servicio para análisis de código abierto"
       ],
       "options_en": [
-        "An open-source relational database",
-        "A blob store, per the specification",
-        "Windows only",
-        "A network service"
+        "Azure SQL Managed Instance, built for lift-and-shift of legacy SQL Server apps",
+        "Azure SQL Database, a managed relational service for cloud-native apps",
+        "Azure Database for MySQL, a service for lightweight web apps",
+        "Azure Database for PostgreSQL, a service for open-source analytics workloads"
       ],
-      "correct_index": 0,
-      "explanation_es": "MariaDB es una base de datos relacional de código abierto, bifurcada de MySQL, y Azure Database for MariaDB ofrece ese motor como servicio administrado. La opción 'solo Windows' es incorrecta porque MariaDB es multiplataforma y, como servicio PaaS, el sistema operativo subyacente ni siquiera lo gestiona el cliente.",
-      "explanation_en": "MariaDB is an open-source relational database forked from MySQL, and Azure Database for MariaDB offers that engine as a managed service. The 'Windows only' option is wrong because MariaDB is cross-platform and, as a PaaS offering, the customer does not even manage the underlying operating system.",
-      "source": "Microsoft Learn: https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/dp-900"
+      "correct_index": 1,
+      "explanation_es": "Azure SQL Database es una base de datos relacional administrada para aplicaciones modernas nativas de la nube que usan el motor de SQL Server; su caso típico es crear una aplicación SaaS con un back end SQL escalable. Azure SQL Managed Instance está pensado para migrar aplicaciones heredadas con pocos cambios, no para crear una aplicación nueva. Azure Database for MySQL se orienta a aplicaciones web ligeras y Azure Database for PostgreSQL a cargas de código abierto y analíticas; ninguno usa el motor de SQL Server.",
+      "explanation_en": "Azure SQL Database is a managed relational database for modern cloud-native applications that use the SQL Server engine; its typical use case is building a SaaS application on a scalable SQL back end. Azure SQL Managed Instance is meant for migrating legacy applications with minimal changes, not for building a new one. Azure Database for MySQL targets lightweight web apps and Azure Database for PostgreSQL targets open-source and analytics workloads; neither uses the SQL Server engine.",
+      "source": "Microsoft Learn — Understand data models (https://learn.microsoft.com/en-us/azure/architecture/data-guide/technology-choices/understand-data-store-models#select-an-azure-service-for-relational-data-stores)"
     },
     {
       "id": "q4601026",
       "skill_id": "sk460204",
       "type": "multiple_choice",
-      "question_es": "¿Qué es replicación?",
-      "question_en": "What is replication?",
+      "question_es": "El sistema de gestión de pedidos de una tienda en línea funciona sobre una base de datos relacional y su volumen de escrituras crece más de lo que un solo servidor puede atender. Según la documentación de Microsoft, ¿qué exige escalar horizontalmente una base de datos relacional?",
+      "question_en": "An online retailer's order-management system runs on a relational database and its write volume keeps growing beyond what one server can handle. According to Microsoft guidance, what does scaling a relational database horizontally require?",
       "options_es": [
-        "Comprimir datos de forma predeterminada",
-        "Copiar datos múltiples ubicaciones",
-        "Encriptar datos",
-        "Copia única"
+        "Cambiar las tablas a esquema en lectura para que las escrituras ya no se validen",
+        "Fragmentar o particionar los datos entre varias instancias de base de datos para escalar",
+        "Renunciar a las garantías ACID, ya que los motores relacionales no pueden usar más de un nodo",
+        "Fusionar todas las tablas en una sola tabla ancha para que ya no hagan falta joins"
       ],
       "options_en": [
-        "Compressing data, by default",
-        "Copying data across multiple locations",
-        "Encrypting data",
-        "A single copy"
+        "Switching the tables to schema-on-read so that writes are no longer validated",
+        "Sharding or partitioning the data across several database instances to scale out",
+        "Dropping ACID guarantees, since relational engines cannot run on more than one node",
+        "Merging all tables into one wide table so joins are no longer needed"
       ],
       "correct_index": 1,
-      "explanation_es": "La replicación consiste en copiar y sincronizar datos entre múltiples ubicaciones o instancias para mejorar disponibilidad y tolerancia a fallos. 'Copia única' es incorrecto porque es justo lo opuesto: la replicación implica mantener varias copias sincronizadas, no una sola.",
-      "explanation_en": "Replication consists of copying and synchronizing data across multiple locations or instances to improve availability and fault tolerance. 'Single copy' is wrong because it is the exact opposite: replication means keeping several copies in sync, not just one.",
-      "source": "Microsoft Learn: https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/dp-900"
+      "explanation_es": "La documentación de Microsoft indica que el escalado horizontal de una base de datos relacional requiere fragmentación (sharding) o particionado de los datos. Cambiar a esquema en lectura es falso: las bases relacionales aplican el esquema al escribir y lo mantienen. Renunciar a ACID tampoco es necesario: las transacciones ACID son una fortaleza del modelo relacional. Fusionar todo en una tabla ancha no es el mecanismo de escalado; la normalización solo encarece los joins en vistas de lectura desnormalizadas.",
+      "explanation_en": "Microsoft documentation says that scaling a relational database horizontally requires sharding or partitioning the data. Switching to schema-on-read is wrong: relational databases apply the schema on write and keep it. Dropping ACID is not needed either, since ACID transactions are a strength of the relational model. Merging everything into one wide table is not the scaling mechanism; normalization only makes joins costlier for read-heavy denormalized views.",
+      "source": "Microsoft Learn — Understand data models (https://learn.microsoft.com/en-us/azure/architecture/data-guide/technology-choices/understand-data-store-models#relational-data-stores)"
     },
     {
       "id": "q4601027",
@@ -303,254 +303,254 @@
       "id": "q460201_011",
       "skill_id": "sk460201",
       "type": "multiple_choice",
-      "question_es": "¿Cuándo es más apropiado utilizar Bases de datos relacionales y SQL en un proyecto empresarial?",
-      "question_en": "When is it most appropriate to use Relational Databases and SQL in an enterprise project?",
+      "question_es": "Un equipo necesita guardar datos de tipo clave-valor en un producto de Azure SQL. ¿Cómo se pueden representar según la documentación?",
+      "question_en": "A team needs to store key-value data in an Azure SQL product. How can it be represented according to the documentation?",
       "options_es": [
-        "Cuando se necesita el almacenamiento, procesamiento y análisis de datos con alta disponibilidad y cumplimiento normativo",
-        "Cuando se busca reemplazar completamente al equipo de desarrollo con automatización",
-        "Únicamente durante la fase de pruebas y no en producción",
-        "Solo cuando el presupuesto del proyecto es ilimitado y no hay restricciones de tiempo"
+        "Con un tipo de dato clave-valor propio que Azure SQL incluye para ello",
+        "No se pueden guardar en Azure SQL; hace falta un servicio NoSQL independiente",
+        "Solo dentro de una única columna JSON, sin más columnas en la tabla",
+        "Con una tabla relacional estándar, sin necesidad de estructuras especiales"
       ],
       "options_en": [
-        "When the storage, processing, and analysis of data is needed with high availability and regulatory compliance",
-        "When looking to completely replace the development team with automation",
-        "Only during the testing phase and not in production",
-        "Only when the project budget is unlimited and there are no time constraints"
+        "With a dedicated key-value data type that Azure SQL includes for the purpose",
+        "They can't be stored in Azure SQL; a separate NoSQL service is required",
+        "Only inside a single JSON column, with no other columns in the table",
+        "With a standard relational table, with no need for any special structures"
       ],
-      "correct_index": 0,
-      "explanation_es": "Las bases de datos relacionales y SQL son la opción adecuada cuando un proyecto empresarial necesita almacenar, procesar y analizar datos estructurados con garantías de alta disponibilidad y cumplimiento normativo (por ejemplo, transacciones ACID y auditoría). Las demás opciones no describen un caso de uso técnico real: reemplazar al equipo de desarrollo, limitarse a pruebas o exigir presupuesto ilimitado no son criterios que determinen cuándo usar SQL.",
-      "explanation_en": "Relational databases and SQL are the right choice when an enterprise project needs to store, process, and analyze structured data with guarantees of high availability and regulatory compliance (e.g., ACID transactions and auditing). The other options do not describe a real technical use case: replacing the development team, restricting use to testing, or requiring an unlimited budget are not criteria that determine when to use SQL.",
-      "source": "Microsoft Learn (https://learn.microsoft.com)"
+      "correct_index": 3,
+      "explanation_es": "Los productos de Azure SQL no tienen tipos ni estructuras especializados para pares clave-valor, porque esas estructuras se pueden representar de forma nativa como tablas relacionales estándar. Por eso no existe un tipo de dato clave-valor propio al que recurrir. Tampoco hace falta un servicio NoSQL aparte: la propia tabla relacional resuelve el caso. Y la estructura no está limitada a una sola columna JSON: se puede personalizar sin restricciones y añadir columnas adicionales con valores relacionados con la clave.",
+      "explanation_en": "Azure SQL products have no specialized types or structures for key-value pairs, because those structures can be natively represented as standard relational tables. That is why there is no dedicated key-value data type to turn to. A separate NoSQL service isn't required either: the relational table itself covers the case. And the structure isn't limited to a single JSON column: it can be customized without constraints and extra columns can hold more values related to the key.",
+      "source": "Microsoft Learn — Multi-model capabilities (https://learn.microsoft.com/en-us/azure/azure-sql/multi-model-features#key-value-pairs)"
     },
     {
       "id": "q460201_012",
       "skill_id": "sk460201",
       "type": "multiple_choice",
-      "question_es": "En el contexto de Bases de datos relacionales y SQL, ¿cuál de las siguientes afirmaciones es correcta?",
-      "question_en": "In the context of Relational Databases and SQL, which of the following statements is correct?",
+      "question_es": "Un equipo quiere añadir una restricción UNIQUE a una columna de una tabla que ya contiene filas con valores repetidos en esa columna. ¿Qué ocurre?",
+      "question_en": "A team wants to add a UNIQUE constraint to a column of a table that already contains rows with repeated values in that column. What happens?",
       "options_es": [
-        "Esta tecnología ha sido descontinuada y reemplazada por soluciones de código abierto",
-        "Su uso está limitado a organizaciones con menos de 50 empleados",
-        "No ofrece integración con otros servicios ni APIs externas",
-        "Bases de datos relacionales y SQL permite optimizar recursos y mejorar la eficiencia mediante la automatización"
+        "No se puede crear mientras existan valores duplicados en la columna",
+        "Se crea y solo se aplica a las filas que se inserten después",
+        "Se crea y se eliminan automáticamente las filas con valores duplicados",
+        "Se crea, pero queda deshabilitada hasta que se eliminen los duplicados"
       ],
       "options_en": [
-        "This technology has been discontinued and replaced by open-source solutions",
-        "Its use is limited to organizations with fewer than 50 employees",
-        "It does not offer integration with other services or external APIs",
-        "Relational Databases and SQL allows optimizing resources and improving efficiency through automation"
+        "It can't be created while duplicate values exist in the column",
+        "It is created and applies only to rows inserted afterward",
+        "It is created and rows with duplicate values are deleted automatically",
+        "It is created but stays disabled until the duplicates are removed"
       ],
-      "correct_index": 3,
-      "explanation_es": "Las bases de datos relacionales y SQL siguen siendo tecnología activa y ampliamente usada, y su valor principal es permitir optimizar recursos y automatizar tareas de gestión de datos (índices, procedimientos almacenados, triggers). Las demás opciones son falsas de forma verificable: SQL no ha sido descontinuado, no está limitado por tamaño de organización y sí se integra con APIs y otros servicios mediante conectores estándar (ODBC/JDBC, drivers nativos).",
-      "explanation_en": "Relational databases and SQL remain active, widely used technology, and their main value is enabling resource optimization and automating data-management tasks (indexes, stored procedures, triggers). The other options are verifiably false: SQL has not been discontinued, it is not limited by organization size, and it does integrate with APIs and other services through standard connectors (ODBC/JDBC, native drivers).",
-      "source": "Microsoft Learn (https://learn.microsoft.com)"
+      "correct_index": 0,
+      "explanation_es": "Según la guía de diseño de índices de SQL Server, un índice único, una restricción UNIQUE o una PRIMARY KEY no se pueden crear si ya existen valores de clave duplicados en los datos, así que primero hay que resolver los duplicados. No existe una creación que solo vigile las inserciones futuras: la restricción garantiza la unicidad de toda la columna. Tampoco elimina filas por su cuenta: crear una restricción no borra datos. Y no se crea en estado deshabilitado a la espera de limpiar los datos: la creación falla mientras haya duplicados.",
+      "explanation_en": "According to the SQL Server index design guide, a unique index, a UNIQUE constraint, or a PRIMARY KEY constraint can't be created if duplicate key values exist in the data, so the duplicates must be resolved first. There is no creation that only watches future inserts: the constraint guarantees uniqueness of the whole column. Nor does it delete rows on its own: creating a constraint never removes data. And it isn't created in a disabled state while waiting for the data to be cleaned: the creation fails as long as duplicates exist.",
+      "source": "Microsoft Learn — Index architecture and design guide (https://learn.microsoft.com/en-us/sql/relational-databases/sql-server-index-design-guide#unique-index-considerations)"
     },
     {
       "id": "q460202_013",
       "skill_id": "sk460202",
       "type": "multiple_choice",
-      "question_es": "Un equipo necesita implementar Azure SQL Database y SQL Managed Instance. ¿Cuál es la ventaja principal de este enfoque?",
-      "question_en": "A team needs to implement Azure SQL Database and SQL Managed Instance. What is the main advantage of this approach?",
+      "question_es": "Según la documentación, ¿qué capacidad adicional añade Azure SQL Managed Instance a los beneficios PaaS de Azure SQL Database?",
+      "question_en": "According to the documentation, what additional capability does Azure SQL Managed Instance add on top of the PaaS benefits of Azure SQL Database?",
       "options_es": [
-        "Requiere migración completa de todos los sistemas existentes antes de iniciar",
-        "Solo es compatible con un único proveedor de servicios en la nube",
-        "Aumenta significativamente los costos de infraestructura sin beneficios claros",
-        "Reduce la complejidad operativa y mejora la eficiencia del proceso"
+        "Control del sistema operativo de la máquina virtual que aloja la instancia",
+        "Compatibilidad nativa con red virtual en la propia instancia",
+        "Facturación por consulta, sin recursos compartidos",
+        "Un modelo de datos solo no relacional, sin compatibilidad con T-SQL"
       ],
       "options_en": [
-        "Requires complete migration of all existing systems before starting",
-        "Is only compatible with a single cloud service provider",
-        "Significantly increases infrastructure costs without clear benefits",
-        "Reduces operational complexity and improves process efficiency"
+        "Control of the operating system of the virtual machine hosting the instance",
+        "Native virtual network support for the instance itself",
+        "Billing per executed query, with no shared resources",
+        "A non-relational-only data model, with no T-SQL compatibility"
       ],
-      "correct_index": 3,
-      "explanation_es": "El principal beneficio de usar Azure SQL Database y SQL Managed Instance es que, al ser servicios PaaS, reducen la complejidad operativa (parches, copias de seguridad, alta disponibilidad los gestiona Azure) y mejoran la eficiencia del equipo. Las demás opciones describen justo lo contrario de un servicio administrado: exigir migración total, atarse a un único proveedor o aumentar costes sin beneficio no son características de estos servicios.",
-      "explanation_en": "The main benefit of using Azure SQL Database and SQL Managed Instance is that, as PaaS offerings, they reduce operational complexity (Azure handles patching, backups, and high availability) and improve team efficiency. The other options describe the opposite of a managed service: requiring full migration, locking into a single provider, or raising costs with no benefit are not traits of these services.",
-      "source": "Microsoft Learn (https://learn.microsoft.com)"
+      "correct_index": 1,
+      "explanation_es": "La documentación indica que SQL Managed Instance ofrece todos los beneficios PaaS de Azure SQL Database y añade capacidades como la red virtual nativa. Controlar el sistema operativo de la máquina virtual corresponde a SQL Server en máquinas virtuales de Azure (IaaS), no a una opción PaaS como Managed Instance. La facturación por consulta sin recursos compartidos contradice la fuente: Managed Instance es un conjunto de bases de datos de sistema y de usuario con recursos compartidos. Un modelo solo no relacional sin T-SQL también es falso: Managed Instance ofrece las funciones y la compatibilidad de SQL Server.",
+      "explanation_en": "The documentation says SQL Managed Instance provides all the PaaS benefits of Azure SQL Database and adds capabilities such as native virtual network. Controlling the operating system of the virtual machine belongs to SQL Server on Azure VMs (IaaS), not to a PaaS option like Managed Instance. Billing per query with no shared resources contradicts the source: Managed Instance is a collection of system and user databases with a shared set of resources. A non-relational-only model without T-SQL is also false: Managed Instance provides SQL Server features and compatibility.",
+      "source": "Microsoft Learn — What is Azure SQL? (https://learn.microsoft.com/en-us/azure/azure-sql/azure-sql-iaas-vs-paas-what-is-overview#azure-sql-managed-instance)"
     },
     {
       "id": "q460202_014",
       "skill_id": "sk460202",
       "type": "multiple_choice",
-      "question_es": "¿Cómo se integra Azure SQL Database y SQL Managed Instance con otros componentes del ecosistema?",
-      "question_en": "How does Azure SQL Database and SQL Managed Instance integrate with other components of the ecosystem?",
+      "question_es": "¿Cómo describe la documentación cuándo llegan a Azure SQL Database las capacidades más recientes de SQL Server respecto a las versiones de SQL Server?",
+      "question_en": "How does the documentation describe when the newest SQL Server capabilities become available in Azure SQL Database relative to SQL Server versions?",
       "options_es": [
-        "A través de APIs estándar, conectores nativos y servicios de mensajería administrados",
-        "Solo mediante transferencia manual de archivos en formato propietario",
-        "Exclusivamente a través de correo electrónico y comunicación verbal entre equipos",
-        "No se integra con ningún otro servicio y funciona de forma completamente aislada"
+        "Llegan a SQL Database solo después que a SQL Server",
+        "Siempre se publican a la vez en ambos productos",
+        "A menudo se publican primero en Azure SQL Database",
+        "Solo llegan con cada nueva versión mayor de SQL Server"
       ],
       "options_en": [
-        "Through standard APIs, native connectors, and managed messaging services",
-        "Only through manual file transfer in proprietary format",
-        "Exclusively through email and verbal communication between teams",
-        "It does not integrate with any other service and operates in complete isolation"
+        "They reach SQL Database only after SQL Server",
+        "They always ship at the same time in both products",
+        "They are often released first to Azure SQL Database",
+        "They only arrive with each new major SQL Server version"
       ],
-      "correct_index": 0,
-      "explanation_es": "Azure SQL Database y SQL Managed Instance se integran con el resto del ecosistema mediante APIs estándar (REST, drivers ODBC/JDBC), conectores nativos (Azure Data Factory, Logic Apps) y servicios de mensajería administrados como Service Bus o Event Grid. Las demás opciones son incorrectas porque contradicen el propósito de un servicio en la nube: no depende de transferencias manuales de archivos ni de comunicación humana, y sí se integra activamente con otros servicios.",
-      "explanation_en": "Azure SQL Database and SQL Managed Instance integrate with the rest of the ecosystem through standard APIs (REST, ODBC/JDBC drivers), native connectors (Azure Data Factory, Logic Apps), and managed messaging services such as Service Bus or Event Grid. The other options are wrong because they contradict the purpose of a cloud service: it does not rely on manual file transfers or human communication, and it actively integrates with other services.",
-      "source": "Microsoft Learn (https://learn.microsoft.com)"
+      "correct_index": 2,
+      "explanation_es": "La documentación afirma que las capacidades más recientes de SQL Server suelen publicarse primero en Azure SQL Database y después en las versiones de SQL Server. Decir que llegan solo después a SQL Database invierte el orden documentado. Decir que siempre salen a la vez en ambos productos contradice ese orden de publicación. Y vincularlas únicamente a cada versión mayor de SQL Server también es falso: la documentación dice que llegan antes a Azure SQL Database y solo después a las versiones de SQL Server.",
+      "explanation_en": "The documentation states that the newest SQL Server capabilities are often released first to Azure SQL Database and later to SQL Server versions. Saying they reach SQL Database only after SQL Server reverses the documented order. Saying they always ship at the same time in both products contradicts that release order. Tying them only to each new major SQL Server version is also false: the documentation says they reach Azure SQL Database first and only later arrive in SQL Server versions.",
+      "source": "Microsoft Learn — What is Azure SQL Database? (https://learn.microsoft.com/en-us/azure/azure-sql/database/sql-database-paas-overview)"
     },
     {
       "id": "q460203_015",
       "skill_id": "sk460203",
       "type": "multiple_choice",
-      "question_es": "¿Cuándo es más apropiado utilizar Azure Database for MySQL y PostgreSQL en un proyecto empresarial?",
-      "question_en": "When is it most appropriate to use Azure Database for MySQL and PostgreSQL in an enterprise project?",
+      "question_es": "Un trabajo de Azure Stream Analytics usa Azure Database for PostgreSQL como salida. ¿Dónde escribe el trabajo sus resultados?",
+      "question_en": "An Azure Stream Analytics job uses Azure Database for PostgreSQL as an output. Where does the job write its results?",
       "options_es": [
-        "Únicamente durante la fase de pruebas y no en producción",
-        "Solo cuando el presupuesto del proyecto es ilimitado y no hay restricciones de tiempo",
-        "Cuando se necesita el almacenamiento, procesamiento y análisis de datos con alta disponibilidad y cumplimiento normativo",
-        "Cuando se busca reemplazar completamente al equipo de desarrollo con automatización"
+        "Crea una base de datos nueva en el servidor en cada ejecución del trabajo",
+        "Escribe en un contenedor de blobs que PostgreSQL importa después",
+        "Crea la tabla de destino automáticamente la primera vez que se ejecuta",
+        "Escribe en una tabla que ya existe en una base de datos PostgreSQL"
       ],
       "options_en": [
-        "Only during the testing phase and not in production",
-        "Only when the project budget is unlimited and there are no time constraints",
-        "When the storage, processing, and analysis of data is needed with high availability and regulatory compliance",
-        "When looking to completely replace the development team with automation"
+        "It creates a new database on the server for each job run",
+        "It writes to a blob container that PostgreSQL then imports",
+        "It creates the target table automatically on the first job run",
+        "It writes into an existing table in a PostgreSQL database"
       ],
-      "correct_index": 2,
-      "explanation_es": "Azure Database for MySQL y PostgreSQL son adecuados cuando un proyecto empresarial necesita almacenar, procesar y analizar datos con alta disponibilidad y cumplimiento normativo, igual que cualquier otro servicio de base de datos relacional gestionado. Las opciones restantes no son criterios técnicos válidos: limitarlo a pruebas, exigir presupuesto ilimitado o buscar reemplazar al equipo de desarrollo no tienen relación con cuándo conviene usar estos motores.",
-      "explanation_en": "Azure Database for MySQL and PostgreSQL are appropriate when an enterprise project needs to store, process, and analyze data with high availability and regulatory compliance, just like any other managed relational database service. The remaining options are not valid technical criteria: restricting use to testing, requiring an unlimited budget, or trying to replace the development team have nothing to do with when these engines should be used.",
-      "source": "Microsoft Learn (https://learn.microsoft.com)"
+      "correct_index": 3,
+      "explanation_es": "Según la documentación, los trabajos de Stream Analytics escriben en una tabla existente de una base de datos PostgreSQL, por lo que la tabla debe existir de antemano. No crean una base de datos nueva en cada ejecución, no pasan por un contenedor de blobs que PostgreSQL importe después y tampoco crean la tabla de destino por su cuenta en la primera ejecución.",
+      "explanation_en": "According to the documentation, Stream Analytics jobs write to an existing table in a PostgreSQL database, so the table must already exist. They do not create a new database on each run, they do not go through a blob container that PostgreSQL imports afterwards, and they do not create the target table by themselves on the first run.",
+      "source": "Microsoft Learn — Azure Database for PostgreSQL output from Azure Stream Analytics (https://learn.microsoft.com/en-us/azure/stream-analytics/postgresql-database-output)"
     },
     {
       "id": "q460203_016",
       "skill_id": "sk460203",
       "type": "multiple_choice",
-      "question_es": "¿Cuál de las siguientes opciones describe mejor la función principal de Azure Database for MySQL y PostgreSQL?",
-      "question_en": "Which of the following best describes the primary function of Azure Database for MySQL and PostgreSQL?",
+      "question_es": "Un trabajo de Azure Stream Analytics genera datos de naturaleza relacional y la aplicación exige que el contenido esté alojado en una base de datos relacional. ¿Qué salida encaja con ese requisito?",
+      "question_en": "An Azure Stream Analytics job produces data that is relational in nature, and the application requires the content to be hosted in a relational database. Which output fits that requirement?",
       "options_es": [
-        "Funciona únicamente en entornos locales sin conexión a la nube",
-        "Es un servicio de almacenamiento temporal que no persiste los datos entre sesiones",
-        "Se enfoca exclusivamente en la visualización de datos y métricas de rendimiento",
-        "Proporciona herramientas para el almacenamiento, procesamiento y análisis de datos de forma automatizada y escalable"
+        "Azure Blob Storage, que guarda la salida como archivos no estructurados",
+        "Azure Event Hubs, que retransmite los eventos a otros consumidores",
+        "Azure Database for PostgreSQL, una base de datos relacional gestionada",
+        "Azure Cosmos DB, que almacena la salida como documentos JSON"
       ],
       "options_en": [
-        "Works only in local environments without cloud connectivity",
-        "Is a temporary storage service that does not persist data between sessions",
-        "Focuses exclusively on data visualization and performance metrics",
-        "Provides tools for the storage, processing, and analysis of data in an automated and scalable way"
+        "Azure Blob storage, which keeps the output as unstructured files",
+        "Azure Event Hubs, which relays the events on to other consumers",
+        "Azure Database for PostgreSQL, a managed relational database",
+        "Azure Cosmos DB, which stores the output as JSON documents"
       ],
-      "correct_index": 3,
-      "explanation_es": "La función principal de Azure Database for MySQL y PostgreSQL es ofrecer almacenamiento, procesamiento y análisis de datos de forma automatizada y escalable, como servicios PaaS totalmente administrados. Las demás opciones son incorrectas: no están limitados a entornos locales, sí persisten los datos entre sesiones (son bases de datos, no caché temporal) y no se limitan a la visualización de métricas.",
-      "explanation_en": "The primary function of Azure Database for MySQL and PostgreSQL is to provide automated, scalable data storage, processing, and analysis as fully managed PaaS services. The other options are wrong: they are not limited to local environments, they do persist data between sessions (they are databases, not temporary caches), and they are not limited to visualizing metrics.",
-      "source": "Microsoft Learn (https://learn.microsoft.com)"
+      "correct_index": 2,
+      "explanation_es": "La documentación de Microsoft indica que Azure Database for PostgreSQL se usa como salida de Stream Analytics para datos de naturaleza relacional o para aplicaciones que necesitan el contenido en una base de datos relacional. Blob Storage guarda archivos sin esquema relacional, Event Hubs es un servicio de mensajería de eventos que no aloja los datos en tablas y Azure Cosmos DB almacena documentos JSON en un modelo no relacional, por lo que ninguno cumple el requisito de una base de datos relacional.",
+      "explanation_en": "Microsoft's documentation says Azure Database for PostgreSQL is used as a Stream Analytics output for data that is relational in nature or for applications that need the content hosted in a relational database. Blob storage keeps files with no relational schema, Event Hubs is an event messaging service that does not host the data in tables, and Azure Cosmos DB stores JSON documents in a nonrelational model, so none of them meets the requirement of a relational database.",
+      "source": "Microsoft Learn — Azure Database for PostgreSQL output from Azure Stream Analytics (https://learn.microsoft.com/en-us/azure/stream-analytics/postgresql-database-output)"
     },
     {
       "id": "q460203_017",
       "skill_id": "sk460203",
       "type": "multiple_choice",
-      "question_es": "Un arquitecto de soluciones evalúa Azure Database for MySQL y PostgreSQL para un nuevo proyecto. ¿Qué factor debe considerar primero?",
-      "question_en": "A solutions architect evaluates Azure Database for MySQL and PostgreSQL for a new project. What factor should be considered first?",
+      "question_es": "Un equipo usa Azure Data Factory para copiar datos de una base de datos MySQL alojada en sus propios servidores, no en Azure Database for MySQL. ¿Qué conector corresponde según la fuente?",
+      "question_en": "A team uses Azure Data Factory to copy data from a MySQL database hosted on its own servers, not in Azure Database for MySQL. Which connector does the source point to?",
       "options_es": [
-        "Los requisitos de escalabilidad, rendimiento y costos a largo plazo del proyecto",
-        "El color del logotipo del servicio y su alineación con la marca corporativa",
-        "La cantidad de tutoriales disponibles en plataformas de video populares",
-        "La opinión personal del CEO sobre la tecnología sin análisis técnico previo"
+        "El conector genérico de MySQL, pensado para bases locales o en la nube",
+        "El conector especializado de Azure Database for MySQL",
+        "El conector de Azure SQL Database, propio de bases relacionales",
+        "Ninguno; antes hay que migrar la base a Azure Database for MySQL Flexible Server"
       ],
       "options_en": [
-        "The scalability, performance, and long-term cost requirements of the project",
-        "The color of the service logo and its alignment with the corporate brand",
-        "The number of tutorials available on popular video platforms",
-        "The CEO's personal opinion about the technology without prior technical analysis"
+        "The generic MySQL connector, meant for on-premises or cloud databases",
+        "The specialized Azure Database for MySQL connector",
+        "The Azure SQL Database connector, meant for relational databases",
+        "None; the database must first be migrated to Azure Database for MySQL Flexible Server"
       ],
       "correct_index": 0,
-      "explanation_es": "Al evaluar Azure Database for MySQL y PostgreSQL para un nuevo proyecto, el factor técnico que debe considerarse primero son los requisitos de escalabilidad, rendimiento y coste a largo plazo, ya que determinan el nivel de servicio (SKU) y la configuración adecuados. Las demás opciones son irrelevantes técnicamente: el color del logotipo, la cantidad de tutoriales en video o la opinión personal sin análisis no son criterios de arquitectura.",
-      "explanation_en": "When evaluating Azure Database for MySQL and PostgreSQL for a new project, the technical factor that should be considered first is the project's scalability, performance, and long-term cost requirements, since they determine the right service tier (SKU) and configuration. The other options are technically irrelevant: the logo color, the number of video tutorials, or a personal opinion without analysis are not architecture criteria.",
-      "source": "Microsoft Learn (https://learn.microsoft.com)"
+      "explanation_es": "Según la fuente, para copiar datos de una base MySQL genérica, local o en la nube, se usa el conector de MySQL, que es el caso del equipo. El conector de Azure Database for MySQL está especializado en ese servicio de Azure (Single Server y Flexible Server), así que no corresponde a un servidor propio. El conector de Azure SQL Database es para otro servicio y no sirve para un origen MySQL. Tampoco hace falta migrar la base a Azure antes, porque ya existe un conector para este origen.",
+      "explanation_en": "According to the source, to copy data from a generic MySQL database, on-premises or in the cloud, you use the MySQL connector, which is the team's case. The Azure Database for MySQL connector is specialized for that Azure service (Single Server and Flexible Server), so it does not fit a self-hosted server. The Azure SQL Database connector targets a different service and does not suit a MySQL source. Migrating the database to Azure first is not required, because a connector already exists for this source.",
+      "source": "Microsoft Learn — Copy and transform data in Azure Database for MySQL using Azure Data Factory or Synapse Analytics (https://learn.microsoft.com/en-us/azure/data-factory/connector-azure-database-for-mysql)"
     },
     {
       "id": "q460204_018",
       "skill_id": "sk460204",
       "type": "multiple_choice",
-      "question_es": "En el contexto de Normalización y diseño de esquemas, ¿cuál de las siguientes afirmaciones es correcta?",
-      "question_en": "In the context of Normalization and Schema Design, which of the following statements is correct?",
+      "question_es": "Un trabajo de Azure Stream Analytics escribe en una tabla Delta que ya existe. Un registro entrante no trae una de las columnas del esquema de la tabla, pero comparte las demás con ella. ¿Cómo se trata ese registro?",
+      "question_en": "An Azure Stream Analytics job writes to a Delta table that already exists. An incoming record lacks one of the columns in the table schema but shares the remaining columns with it. How is that record handled?",
       "options_es": [
-        "Normalización y diseño de esquemas permite optimizar recursos y mejorar la eficiencia mediante la automatización",
-        "Su uso está limitado a organizaciones con menos de 50 empleados",
-        "Esta tecnología ha sido descontinuada y reemplazada por soluciones de código abierto",
-        "No ofrece integración con otros servicios ni APIs externas"
+        "Se rechaza el registro, porque todo registro debe incluir todas las columnas de la tabla",
+        "Se escribe el registro en la tabla, con un valor nulo en la columna que falta",
+        "Se modifica el esquema de la tabla para eliminar la columna que el registro no trae",
+        "Se retiene el registro en un búfer hasta que otro registro aporte la columna"
       ],
       "options_en": [
-        "Normalization and Schema Design allows optimizing resources and improving efficiency through automation",
-        "Its use is limited to organizations with fewer than 50 employees",
-        "This technology has been discontinued and replaced by open-source solutions",
-        "It does not offer integration with other services or external APIs"
+        "The record is rejected, because every record must contain all the table columns",
+        "The record is written, with null stored in the column that is missing",
+        "The table schema is altered to drop the column that the record lacks",
+        "The record is held in a buffer until a later record supplies the column"
       ],
-      "correct_index": 0,
-      "explanation_es": "La normalización y el diseño de esquemas es una práctica vigente y su valor está en permitir optimizar recursos y mejorar la eficiencia (reduciendo redundancia y anomalías de actualización) mediante reglas sistemáticas (formas normales). Las demás opciones son falsas: no ha sido descontinuada, no depende del tamaño de la organización y sí se integra con otros servicios, ya que cualquier sistema que use una base de datos relacional se apoya en un esquema normalizado.",
-      "explanation_en": "Normalization and schema design is an active practice whose value lies in optimizing resources and improving efficiency (by reducing redundancy and update anomalies) through systematic rules (normal forms). The other options are false: it has not been discontinued, it does not depend on organization size, and it does integrate with other services, since any system using a relational database relies on a normalized schema.",
-      "source": "Microsoft Learn (https://learn.microsoft.com)"
+      "correct_index": 1,
+      "explanation_es": "Todos los registros de salida se proyectan al esquema de la tabla existente, y si al registro entrante le falta una columna, se escribe en la tabla con esa columna en nulo. No se rechaza por ello: el fallo de conversión de esquema se da, por ejemplo, cuando no hay ninguna intersección entre el esquema de la tabla y el del registro. Tampoco se modifica el esquema de la tabla, pues es el registro el que se proyecta al esquema de la tabla y no al revés. Y la fuente no contempla que el registro quede retenido esperando a otro que aporte la columna: lo que describe es que se escribe con esa columna en nulo.",
+      "explanation_en": "All output records are projected to the schema of the existing table, and if the incoming record is missing a column, it is written to the table with that column set to null. It is not rejected for that reason: a schema conversion failure happens, for example, when there is no intersection between the table schema and the record schema. The table schema is not altered either, because the record is projected to the table schema and not the other way around. And the source does not describe the record being held back while waiting for another record to supply the column: what it describes is that the record is written with that column set to null.",
+      "source": "Microsoft Learn — Azure Stream Analytics: Write to a Delta Lake table (https://learn.microsoft.com/en-us/azure/stream-analytics/write-to-delta-lake#schema-enforcement)"
     },
     {
       "id": "q460204_019",
       "skill_id": "sk460204",
       "type": "multiple_choice",
-      "question_es": "Un equipo necesita implementar Normalización y diseño de esquemas. ¿Cuál es la ventaja principal de este enfoque?",
-      "question_en": "A team needs to implement Normalization and Schema Design. What is the main advantage of this approach?",
+      "question_es": "Una empresa ejecuta cálculos de agregación sobre millones de transacciones individuales directamente en su base de datos OLTP. ¿Qué problema indica la documentación que puede causar?",
+      "question_en": "A company runs aggregate calculations over millions of individual transactions directly on its OLTP database. What problem does the documentation say this can cause?",
       "options_es": [
-        "Reduce la complejidad operativa y mejora la eficiencia del proceso",
-        "Requiere migración completa de todos los sistemas existentes antes de iniciar",
-        "Aumenta significativamente los costos de infraestructura sin beneficios claros",
-        "Solo es compatible con un único proveedor de servicios en la nube"
+        "Los resultados son aproximados porque los datos OLTP se refrescan a intervalos largos",
+        "El sistema convierte los agregados en trabajos por lotes programados que se ejecutan solo de noche",
+        "Las consultas consumen muchos recursos, van lentas y pueden bloquear otras transacciones",
+        "Las tablas pierden su normalización y se convierten en un esquema de estrella"
       ],
       "options_en": [
-        "Reduces operational complexity and improves process efficiency",
-        "Requires complete migration of all existing systems before starting",
-        "Significantly increases infrastructure costs without clear benefits",
-        "Is only compatible with a single cloud service provider"
+        "The results are approximate because OLTP data refreshes at long intervals",
+        "The system turns the aggregates into scheduled batch jobs that run only overnight",
+        "The queries are resource-intensive, run slowly and can block other transactions",
+        "The tables lose their normalization and are converted into a star schema"
       ],
-      "correct_index": 0,
-      "explanation_es": "Implementar una normalización y un diseño de esquemas adecuados reduce la complejidad operativa y mejora la eficiencia del proceso, al eliminar redundancias y dependencias que causan errores de mantenimiento. Las demás opciones describen justo lo contrario de este beneficio: no exige migrar todo el sistema de golpe, no depende de un único proveedor y no aumenta los costes de infraestructura sin motivo.",
-      "explanation_en": "Implementing proper normalization and schema design reduces operational complexity and improves process efficiency by eliminating redundancy and dependencies that cause maintenance errors. The other options describe the opposite of this benefit: it does not require migrating the whole system at once, it does not depend on a single provider, and it does not increase infrastructure costs without reason.",
-      "source": "Microsoft Learn (https://learn.microsoft.com)"
+      "correct_index": 2,
+      "explanation_es": "La fuente explica que ejecutar analítica basada en agregados sobre millones de transacciones es muy costoso para un sistema OLTP: las consultas pueden ser lentas y ralentizar el sistema al bloquear otras transacciones de la base de datos. Los datos OLTP no se refrescan a intervalos largos; eso describe a los almacenes OLAP, así que los resultados no se vuelven aproximados por ese motivo. El sistema no transforma los agregados en trabajos por lotes nocturnos: los ejecuta en el momento, con un coste alto que afecta al resto de las transacciones. Y las tablas no cambian de modelo por sí solas: el esquema de estrella es un diseño propio de los sistemas OLAP, no algo que el OLTP aplique automáticamente.",
+      "explanation_en": "The source explains that running analytics based on aggregates over millions of individual transactions is very resource-intensive for an OLTP system: the queries can be slow and slow the system down by blocking other transactions in the database. OLTP data is not refreshed at long intervals; that describes OLAP stores, so the results do not become approximate for that reason. The system does not turn the aggregates into overnight batch jobs: it runs them on the spot, at a high cost that affects the other transactions. And the tables do not change model on their own: the star schema is a design used by OLAP systems, not something OLTP applies automatically.",
+      "source": "Microsoft Learn — Online transaction processing (OLTP) (https://learn.microsoft.com/en-us/azure/architecture/data-guide/relational-data/online-transaction-processing#challenges)"
     },
     {
       "id": "q460204_020",
       "skill_id": "sk460204",
       "type": "multiple_choice",
-      "question_es": "Un arquitecto de soluciones evalúa Normalización y diseño de esquemas para un nuevo proyecto. ¿Qué factor debe considerar primero?",
-      "question_en": "A solutions architect evaluates Normalization and Schema Design for a new project. What factor should be considered first?",
+      "question_es": "Un equipo diseña una solución con Azure Table storage a partir de su modelo de dominio. ¿Cómo se compara el paso del modelo lógico al modelo físico NoSQL con el diseño de una base de datos relacional?",
+      "question_en": "A team designs an Azure Table storage solution from its domain model. How does mapping the logical data model to the physical NoSQL data model compare with designing a relational database?",
       "options_es": [
-        "La cantidad de tutoriales disponibles en plataformas de video populares",
-        "Los requisitos de escalabilidad, rendimiento y costos a largo plazo del proyecto",
-        "La opinión personal del CEO sobre la tecnología sin análisis técnico previo",
-        "El color del logotipo del servicio y su alineación con la marca corporativa"
+        "Es el mismo proceso, porque ambos diseños parten de una normalización que minimiza la redundancia de los datos",
+        "Se omite el modelo lógico, porque Azure Table storage no necesita identificar entidades",
+        "Solo cambia el lenguaje de consulta; el proceso de normalización es idéntico en ambos casos",
+        "Es un proceso distinto, pues el diseño relacional asume una normalización que minimiza la redundancia"
       ],
       "options_en": [
-        "The number of tutorials available on popular video platforms",
-        "The scalability, performance, and long-term cost requirements of the project",
-        "The CEO's personal opinion about the technology without prior technical analysis",
-        "The color of the service logo and its alignment with the corporate brand"
+        "It is the same process, because both designs start from a normalization that minimizes data redundancy",
+        "The logical model is skipped, because Azure Table storage does not need to identify entities",
+        "Only the query language changes; the normalization process is identical in both cases",
+        "It is a different process, since relational design assumes a normalization that minimizes redundancy"
       ],
-      "correct_index": 1,
-      "explanation_es": "Al evaluar la normalización y el diseño de esquemas para un nuevo proyecto, el factor que debe considerarse primero son los requisitos de escalabilidad, rendimiento y coste a largo plazo, porque determinan hasta qué forma normal conviene llevar el modelo y qué desnormalizaciones son aceptables. Las demás opciones (tutoriales en video, opinión sin análisis técnico, color del logotipo) no son criterios de diseño relevantes.",
-      "explanation_en": "When evaluating normalization and schema design for a new project, the factor that should be considered first is the scalability, performance, and long-term cost requirements, because they determine how far to normalize the model and which denormalizations are acceptable. The other options (video tutorials, an opinion without technical analysis, logo color) are not relevant design criteria.",
-      "source": "Microsoft Learn (https://learn.microsoft.com)"
+      "correct_index": 3,
+      "explanation_es": "La fuente indica que el proceso de pasar de un modelo lógico a uno físico basado en NoSQL es distinto del usado al diseñar una base de datos relacional, cuyo diseño asume una normalización que minimiza la redundancia. No es el mismo proceso, ni se omite el modelado (se usa para identificar entidades y relaciones del dominio), ni la diferencia se limita al lenguaje de consulta con una normalización idéntica.",
+      "explanation_en": "The source states that mapping from a logical data model to a physical NoSQL-based model is different from the process used when designing a relational database, whose design assumes a normalization that minimizes redundancy. It is not the same process, modeling is not skipped (it identifies the domain's entities and relationships), and the difference is not limited to the query language with identical normalization.",
+      "source": "Microsoft Learn — Modeling relationships (https://learn.microsoft.com/en-us/azure/storage/tables/table-storage-design-modeling)"
     },
     {
       "id": "q460204_021",
       "skill_id": "sk460204",
       "type": "multiple_choice",
-      "question_es": "¿Qué aspecto de Normalización y diseño de esquemas es fundamental para garantizar la seguridad y el cumplimiento?",
-      "question_en": "What aspect of Normalization and Schema Design is fundamental for ensuring security and compliance?",
+      "question_es": "Un equipo con experiencia en bases de datos relacionales tiene una solución de Azure Table storage con consultas lentas y planea resolverlo añadiendo índices a las tablas existentes. ¿Qué indica la documentación sobre este enfoque?",
+      "question_en": "A team with relational database experience has an Azure Table storage solution with slow queries and plans to fix it by adding indexes to the existing tables. What does the documentation say about this approach?",
       "options_es": [
-        "La configuración manual de cada componente sin utilizar plantillas ni automatización",
-        "La eliminación de todos los registros de actividad para mejorar el rendimiento del sistema",
-        "La capacidad de auditar, monitorear y controlar el acceso a los recursos de forma granular",
-        "El uso exclusivo de contraseñas simples para facilitar el acceso de los usuarios"
+        "Funciona como en una base relacional, donde los índices son la solución habitual a las lecturas lentas",
+        "No es una opción, así que el diseño debe acertarse desde el inicio; cambiarlo luego es costoso",
+        "Solo es posible sobre la propiedad PartitionKey, la única columna que admite un índice",
+        "El servicio los crea por sí solo cuando detecta consultas lentas con el paso del tiempo"
       ],
       "options_en": [
-        "The manual configuration of each component without using templates or automation",
-        "The elimination of all activity logs to improve system performance",
-        "The ability to audit, monitor, and control access to resources in a granular way",
-        "The exclusive use of simple passwords to facilitate user access"
+        "It works as in a relational database, where adding indexes is the usual fix for slow reads",
+        "It isn't an option, so the design must be right up front; changing it later is costly",
+        "It is possible only on the PartitionKey property, the one column that accepts an index",
+        "The service creates them on its own after it detects slow queries over time"
       ],
-      "correct_index": 2,
-      "explanation_es": "Para la seguridad y el cumplimiento, un buen diseño de esquemas debe permitir auditar, monitorear y controlar el acceso a los recursos de forma granular (a nivel de tabla, columna o fila), lo que facilita trazabilidad y control de permisos. Las demás opciones son contrarias a la seguridad: eliminar registros de auditoría, usar contraseñas simples o configurar todo manualmente sin plantillas aumentan el riesgo en lugar de reducirlo.",
-      "explanation_en": "For security and compliance, a good schema design must allow auditing, monitoring, and controlling access to resources in a granular way (at the table, column, or row level), which enables traceability and permission control. The other options work against security: deleting audit logs, using simple passwords, or manually configuring everything without templates increase risk instead of reducing it.",
-      "source": "Microsoft Learn (https://learn.microsoft.com)"
+      "correct_index": 1,
+      "explanation_es": "Correcta: la documentación advierte de que con el servicio Table conviene acertar el diseño desde el principio porque cambiarlo después es difícil y caro; en una base relacional a menudo basta añadir índices a una base existente, pero esto no es una opción con el servicio Table. Primera opción: describe el comportamiento relacional, que la fuente dice expresamente que no se puede trasladar al servicio Table. Tercera opción: la fuente no habla de índices limitados a PartitionKey, y niega que añadir índices sea una opción. Cuarta opción: el servicio no crea índices por su cuenta; la fuente indica que no se pueden añadir para corregir problemas de rendimiento.",
+      "explanation_en": "Correct: the documentation warns that with the Table service it is important to get the design right from the start because changing it later is difficult and expensive; in a relational database performance issues can often be fixed by adding indexes to an existing database, but this is not an option with the Table service. First option: it describes the relational behavior, which the source explicitly says does not carry over to the Table service. Third option: the source never mentions indexes limited to PartitionKey, and it says adding indexes is not an option. Fourth option: the service does not build indexes by itself; the source says they cannot be added to fix performance problems.",
+      "source": "Microsoft Learn — Design for querying (https://learn.microsoft.com/en-us/azure/storage/tables/table-storage-design-for-query)"
     },
     {
       "id": "q460201_013",

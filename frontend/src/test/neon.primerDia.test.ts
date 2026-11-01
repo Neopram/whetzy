@@ -50,6 +50,7 @@ describe('53.4: Hoy', () => {
     const tsx = src('pages/HomeScreen.tsx');
     expect(tsx).toMatch(/<DecorPiece name="bloque_cubos"[^>]*className=\{styles\.decor\}/);
     expect(tsx).toMatch(/className=\{styles\.nextLabel\}><StateIcon name="calendario"/);
-    expect(regla(css('pages/HomeScreen.module.css'), '.head > .decor')).toContain('grid-column: 2;');
+    // 53.18 (lámina 00): la pieza va superpuesta a la derecha (absoluta), no en su propia columna.
+    expect(regla(css('pages/HomeScreen.module.css'), '.head > .decor')).toContain('position: absolute;');
   });
 });

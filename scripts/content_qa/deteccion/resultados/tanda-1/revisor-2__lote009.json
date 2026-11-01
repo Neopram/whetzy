@@ -1,0 +1,22 @@
+{
+  "reviewer": "revisor-2",
+  "lote": 9,
+  "bids": ["d0619","d0672","d0685","d0067","d0032","d0024","d0226","d0625","d0098","d0197","d0049","d0122","d0390","d0163","d0627"],
+  "verdicts": [
+    {"bid": "d0619", "defecto": false, "severidad": "ninguna", "motivo": "Respuesta correcta (Blob Storage o Data Lake Storage) respaldada por la explicacion; los distractores son falsos y no hay segunda correcta."},
+    {"bid": "d0672", "defecto": false, "severidad": "ninguna", "motivo": "Facturacion por tokens del corpus por epocas mas almacenamiento mensual, coherente con la explicacion; distractores falsos."},
+    {"bid": "d0685", "defecto": true, "severidad": "major", "motivo": "Ambiguedad seria: la opcion 'Orquestacion central vs Coreografia basada en eventos' describe enfoques validos para implementar una Saga y es defendible como respuesta; la correcta 'Ambas son viables' es una plantilla generica y la explicacion es telegrafica."},
+    {"bid": "d0067", "defecto": true, "severidad": "major", "motivo": "Plantilla: las cuatro opciones son el mismo conjunto generico repetido en decenas de preguntas ('Reduces operational complexity...'), sin contenido propio sobre Cost Management; la correcta se delata por ser la unica afirmacion positiva."},
+    {"bid": "d0032", "defecto": true, "severidad": "major", "motivo": "Plantilla: la pregunta y las opciones se repiten con otros servicios; la correcta es generica y la explicacion ('la opcion que describe con precision la funcionalidad') no respalda nada concreto."},
+    {"bid": "d0024", "defecto": true, "severidad": "major", "motivo": "Plantilla: la correcta 'allows optimizing resources and improving efficiency through automation' es la frase generica que se repite en todas las preguntas 'In the context of X'; la explicacion es tautologica y no justifica la respuesta."},
+    {"bid": "d0226", "defecto": true, "severidad": "major", "motivo": "Opciones de una sola palabra sin contenido ('VMs', 'Database', 'Read-only'); la explicacion afirma que no es de solo lectura y que es on-premises, cosas que la pregunta no dice. Relleno de baja calidad."},
+    {"bid": "d0625", "defecto": false, "severidad": "ninguna", "motivo": "Respuesta correcta sin ambiguedad; la explicacion la respalda y los distractores son claramente incorrectos."},
+    {"bid": "d0098", "defecto": true, "severidad": "major", "motivo": "Plantilla: mismo conjunto generico de cuatro opciones que en varias preguntas vecinas ('Reduces operational complexity...'); la correcta es la unica positiva y la pregunta no tiene contenido propio."},
+    {"bid": "d0197", "defecto": true, "severidad": "major", "motivo": "Gemela: q110302_r002 comprueba el mismo hecho (Faithfulness como metrica que detecta contenido fuera del contexto dado) con enunciado casi identico."},
+    {"bid": "d0049", "defecto": true, "severidad": "major", "motivo": "Plantilla: la pregunta 'How does X integrate...' y sus cuatro opciones se repiten con otros servicios; la correcta es la unica afirmacion positiva y la explicacion es generica."},
+    {"bid": "d0122", "defecto": true, "severidad": "major", "motivo": "Idioma: options_en contiene texto en espanol ('Red privada by default', 'Uso exclusivo', 'Acceso compartido', 'Control total') mientras la pregunta esta en ingles."},
+    {"bid": "d0390", "defecto": false, "severidad": "ninguna", "motivo": "Hybrid Connections permite acceso a recursos locales sin agujero de entrada (llamadas salientes via relay); la explicacion lo respalda y los distractores son falsos."},
+    {"bid": "d0163", "defecto": true, "severidad": "major", "motivo": "Plantilla: las cuatro opciones (Windows-only, 10 Gbps, sin limitaciones, costes) se repiten en preguntas sobre servicios distintos; los distractores son absurdos y la correcta se delata por ser la unica plausible."},
+    {"bid": "d0627", "defecto": false, "severidad": "ninguna", "motivo": "SageMaker Canvas es la unica opcion sin codigo; los demas requieren escribir codigo. Explicacion coherente y sin segunda correcta."}
+  ]
+}
