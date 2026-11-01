@@ -187,7 +187,7 @@ async def test_email_test_logs_without_the_address(client, db_session, owner2fa,
     [row] = (await db_session.execute(
         select(AdminActionLog).where(AdminActionLog.action == "email_test")
     )).scalars().all()
-    assert row.data == {"to_self": False}
+    assert row.data == {"to_self": False, "provider": "test"}  # sin la dirección ajena
 
 
 # ── X-Admin-Key: tiempo constante y registro sin la clave ────────────────────

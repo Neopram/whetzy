@@ -35,17 +35,6 @@ async def _user(db: AsyncSession, **kw: object) -> User:
 def _h(u: User) -> dict[str, str]:
     return {"Authorization": f"Bearer {create_access_token(u.id)}"}
 
-
-@pytest_asyncio.fixture
-async def owner(owner, db_session):
-    """P0-B: estas escrituras exigen el segundo factor del dueño (`owner_2fa`)."""
-    from app.models.auth import User2FA
-
-    db_session.add(User2FA(user_id=owner.id, secret_key="JBSWY3DPEHPK3PXP", backup_codes=[], enabled=True))
-    await db_session.commit()
-    return owner
-
-
 @pytest_asyncio.fixture
 async def promo(db_session: AsyncSession) -> PromoCode:
     p = PromoCode(
@@ -157,10 +146,10 @@ async def test_redeem_rate_limit(client: AsyncClient, db_session):
     _promo_limiter._hits.clear()
 
 
-async def test_admin_batch_generates_codes(client: AsyncClient, owner):
+async def test_admin_batch_generates_codes(client: AsyncClient, owner2fa):
     resp = await client.post(
         f"{BATCH_URL}?code_type=campaign&credits=50&count=3&max_uses=10&language=es",
-        headers={"Authorization": f"Bearer {owner.token}"},
+        headers={"Authorization": f"Bearer {owner2fa.token}"},
     )
     assert resp.status_code == 200
     data = resp.json()

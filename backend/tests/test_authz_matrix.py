@@ -3,9 +3,10 @@
 1. La matriz revisada (`tests/authz_matrix.json`) coincide con la que sale del
    código. Una ruta nueva sin fila, o una de admin que pierde su comprobación,
    la ponen en rojo con instrucciones.
-2. Un alumno con sesión no pasa ninguna ruta de admin (ni `owner_2fa`).
-3. Sin credenciales no se pasa ninguna ruta `user`, `admin` ni `owner_2fa`.
-4. El dueño sin segundo factor no pasa ninguna ruta `owner_2fa` (P0-B).
+2. Un alumno con sesión no pasa ninguna ruta de admin.
+3. Sin credenciales no se pasa ninguna ruta `user` ni `admin`.
+4. El dueño sin segundo factor no pasa ninguna ruta de `/admin/*` (P0-B; #363 puso la
+   2FA dentro de `require_owner`/`require_admin`, y esto vigila que no se pierda).
 
 Regenerar tras un cambio a propósito: `cd backend && python -m app.core.authz --write`.
 """
@@ -58,7 +59,7 @@ async def module_client() -> AsyncGenerator[tuple[AsyncClient, dict[str, str], d
             display_name="Alumna",
             language="es",
         )
-        # El dueño sin 2FA: pasa `admin`, no `owner_2fa`.
+        # El dueño sin 2FA: es dueño, pero no pasa ninguna ruta de `/admin/*`.
         owner = User(
             id=uuid.uuid4(),
             email=f"authz-owner-{uuid.uuid4().hex[:8]}@whetzy.test",
@@ -105,13 +106,13 @@ def test_la_matriz_revisada_coincide_con_el_codigo() -> None:
     )
 
 
-def test_la_matriz_cubre_las_cuatro_politicas() -> None:
+def test_la_matriz_cubre_las_tres_politicas() -> None:
     """Si el clasificador dejara de reconocer las dependencias, todo saldría `public`."""
-    assert {"owner_2fa", "admin", "user", "public"} <= set(MATRIX.values())
+    assert {"admin", "user", "public"} <= set(MATRIX.values())
 
 
 @pytest.mark.asyncio(loop_scope="module")
-@pytest.mark.parametrize(("method", "path"), _routes_with({"admin", "owner_2fa"}))
+@pytest.mark.parametrize(("method", "path"), _routes_with({"admin"}))
 async def test_un_alumno_no_pasa_una_ruta_de_admin(
     module_client: tuple[AsyncClient, dict[str, str], dict[str, str]], method: str, path: str
 ) -> None:
@@ -121,7 +122,7 @@ async def test_un_alumno_no_pasa_una_ruta_de_admin(
 
 
 @pytest.mark.asyncio(loop_scope="module")
-@pytest.mark.parametrize(("method", "path"), _routes_with({"user", "admin", "owner_2fa"}))
+@pytest.mark.parametrize(("method", "path"), _routes_with({"user", "admin"}))
 async def test_sin_credenciales_no_se_pasa_una_ruta_protegida(
     module_client: tuple[AsyncClient, dict[str, str], dict[str, str]], method: str, path: str
 ) -> None:
@@ -130,9 +131,12 @@ async def test_sin_credenciales_no_se_pasa_una_ruta_protegida(
     assert res.status_code in DENIED, f"{method} {path} → {res.status_code}: {res.text[:200]}"
 
 
+_ADMIN_PANEL = [(m, p) for m, p in _routes_with({"admin"}) if p.startswith("/api/v1/admin/")]
+
+
 @pytest.mark.asyncio(loop_scope="module")
-@pytest.mark.parametrize(("method", "path"), _routes_with({"owner_2fa"}))
-async def test_el_dueno_sin_2fa_no_pasa_una_ruta_owner_2fa(
+@pytest.mark.parametrize(("method", "path"), _ADMIN_PANEL)
+async def test_el_dueno_sin_2fa_no_pasa_ninguna_ruta_del_panel(
     module_client: tuple[AsyncClient, dict[str, str], dict[str, str]], method: str, path: str
 ) -> None:
     client, _, owner_headers = module_client

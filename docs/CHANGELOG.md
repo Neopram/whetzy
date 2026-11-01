@@ -5,6 +5,42 @@ Versioning: [Semantic Versioning](https://semver.org/)
 
 ---
 
+## [Unreleased] — 2026-11-01 (Pulidos de accesibilidad)
+
+**ES**
+
+- Las etiquetas apagadas y las insignias del catálogo se leen mejor, y los enlaces de la página de inicio son más fáciles de tocar en el móvil.
+
+**EN**
+
+- Muted labels and the catalogue badges are easier to read, and the links on the home page are easier to tap on mobile.
+
+## [Unreleased] — 2026-11-01 (Inicio en ordenador)
+
+**ES**
+
+- En ordenador, Hoy se reorganiza en tres filas: tu preparación y lo siguiente que toca, tu estado con el progreso por dominio ya abierto, y tu racha y misiones.
+- En el móvil no cambia nada.
+
+**EN**
+
+- On a computer, Today is laid out in three rows: your preparation and what comes next, your state with progress per domain already open, and your streak and missions.
+- Nothing changes on mobile.
+
+## [Unreleased] — 2026-11-01 (Página de inicio y transparencia renovadas)
+
+**ES**
+
+- La página de inicio estrena titular, una sección sobre cómo se evalúa lo que sabes y un botón para explorar las certificaciones.
+- «Evidencia» pasa a ser una página de transparencia: qué mide Whetzy, qué no puede concluir y de dónde salen las preguntas.
+- Dos artículos del blog se han reescrito y tienen una dirección nueva.
+
+**EN**
+
+- The home page gets a new headline, a section on how what you know is assessed and a button to explore certifications.
+- "Evidence" becomes a transparency page: what Whetzy measures, what it can't conclude and where the questions come from.
+- Two blog articles were rewritten and have a new address.
+
 ## [Unreleased] — 2026-10-31 (Nueva tipografía y colores de estado)
 
 **ES**

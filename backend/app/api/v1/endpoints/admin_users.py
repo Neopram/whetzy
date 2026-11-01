@@ -19,9 +19,7 @@ from sqlalchemy import String, cast, delete, func, or_, select, update
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.orm import aliased
 
-# `require_owner_2fa` vive en `admin` (la usan también sus rutas sensibles) y se
-# reexporta aquí: `admin_moderation` la importa de este módulo.
-from app.api.v1.endpoints.admin import require_owner_2fa
+from app.api.v1.endpoints.admin import require_owner
 from app.api.v1.endpoints.auth import require_outbound_email, send_verification_link
 from app.core.db import get_db
 from app.core.security_middleware import client_ip
@@ -41,6 +39,10 @@ log_router = APIRouter()
 PAGE_SIZE = 20
 RECENT_EVENTS = 10
 MAX_GRANT_DAYS = 90
+
+# B7 vive ahora en `require_owner` para todo `/admin/*` (2026-10-31). El nombre
+# se conserva porque lo importan los routers de moderación y los tests.
+require_owner_2fa = require_owner
 
 
 def mask_email(email: str) -> str:

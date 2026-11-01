@@ -363,7 +363,7 @@ class TestQuestions:
         assert q is not None and q.content_version == 1
 
     @pytest.mark.asyncio
-    async def test_explanation_only_change_keeps_the_version(
+    async def test_explanation_change_bumps_the_version(
         self, db_session, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
     ) -> None:
         root = build_tree(tmp_path / "c")
@@ -375,7 +375,8 @@ class TestQuestions:
         )
         await load_content(db_session)
         q = await db_session.get(Question, "qX01")
-        assert q is not None and (q.explanation_es, q.content_version) == ("mejor explicada", 1)
+        # La explicación la ve el alumno: cuenta como cambio de lo que vio (#363, 2026-10-31).
+        assert q is not None and (q.explanation_es, q.content_version) == ("mejor explicada", 2)
 
     @pytest.mark.asyncio
     async def test_nested_question_dirs_are_walked(

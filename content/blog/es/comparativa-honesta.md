@@ -50,8 +50,8 @@ El precio solo no dice mucho sin saber qué se obtiene por él. Lo que creemos
 que vale la pena decir sin rodeos: la ruta `/es` de Codecademy es una
 redirección, no un producto en español — si "nativo en español" te importa,
 lee esa fila dos veces. Platzi y EDteam sí sirven contenido en español, y no
-decimos lo contrario; la diferencia que señalamos es el motor adaptativo (BKT
-decide qué estás listo para aprender, FSRS programa cuándo repasarlo) frente a
+decimos lo contrario; la diferencia que señalamos es el motor adaptativo (adapta lo que
+practicas y programa tus repasos según tu progreso) frente a
 una secuencia de cursos fija, y la ejecución de código en el navegador
 (WebAssembly vía Pyodide/sql.js para Python y SQL, un Web Worker aislado para
 JavaScript — sin sandbox externo en ninguno de los tres) frente a IDEs

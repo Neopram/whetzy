@@ -1,3 +1,4 @@
+import { DecorPiece } from '../components/common/NeonArt';
 import { useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { motion, AnimatePresence } from 'framer-motion';
@@ -169,6 +170,8 @@ function Catalogue({
       {loading && <Loading label={t('tracks.loading')} shape="line" />}
       {!loading && shown.length === 0 && (
         <p className={styles.subtitle} role="status">
+          {/* 53.22 (biblioteca v3): sin resultados, la lupa. */}
+          {needle && <DecorPiece name="lupa" size={72} className={styles.emptyPiece} />}
           {needle ? t('tracks.searchEmpty', { q: query.trim() }) : t('tracks.fieldEmpty')}
         </p>
       )}

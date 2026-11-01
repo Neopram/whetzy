@@ -10,6 +10,7 @@ from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.security import get_password_hash, verify_password
+from app.models.auth import User2FA
 from app.models.user import User
 from app.services.bootstrap_owner import OwnerConfigError, ensure_owner
 
@@ -85,5 +86,14 @@ async def test_el_owner_entra_y_ve_el_admin(client: AsyncClient, db_session: Asy
     r = await client.post("/api/v1/auth/login", data={"username": "dueno@whetzy.com", "password": PW})
     assert r.status_code == 200, r.text
     token = r.json()["access_token"]
-    r = await client.get("/api/v1/admin/ops/health", headers={"Authorization": f"Bearer {token}"})
-    assert r.status_code != 403, r.text
+    h = {"Authorization": f"Bearer {token}"}
+    # Desde el 2026-10-31 todo `/admin/*` exige la verificación en dos pasos: un
+    # dueño recién creado entra, pero el panel le dice `2fa_required` (no el
+    # «Owner access required» de un alumno) hasta que la activa desde su perfil.
+    r = await client.get("/api/v1/admin/ops/health", headers=h)
+    assert r.status_code == 403 and r.json()["detail"] == "2fa_required", r.text
+    owner = await _get(db_session, "dueno@whetzy.com")
+    db_session.add(User2FA(user_id=owner.id, secret_key="JBSWY3DPEHPK3PXP", backup_codes=[], enabled=True))
+    await db_session.commit()
+    r = await client.get("/api/v1/admin/ops/health", headers=h)
+    assert r.status_code == 200, r.text

@@ -221,7 +221,7 @@ async def test_b3_owner_cancel_is_logged_and_keeps_a_suspension(client, db_sessi
     )
 
     assert r.status_code == 200, r.text
-    assert r.json()["account_status"] == "suspended"
+    assert r.json()["reactivated"] is False  # sigue suspendida
     await db_session.refresh(eva)
     assert eva.is_active is False
     assert await _statuses(db_session, eva.id) == ["cancelled"]

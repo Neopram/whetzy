@@ -1,12 +1,8 @@
 """Matriz de autorización: la política de cada ruta, sacada de sus dependencias (I.6, J.13).
 
-Cada ruta de la API queda en una de cuatro políticas, según lo que cuelga de
+Cada ruta de la API queda en una de tres políticas, según lo que cuelga de
 su árbol de dependencias de FastAPI:
 
-- ``owner_2fa``: dueño **y** su segundo factor activo (``require_owner_2fa``,
-  B7): datos de personas, cuentas, dinero y créditos. Separada de ``admin``
-  desde P0-B (2026-11-01) para que perder el 2FA de una ruta ponga la suite en
-  rojo, no solo perder la comprobación de dueño;
 - ``admin``: pasa por una comprobación de administrador o de dueño
   (``require_admin``, ``require_owner``, ``X-Admin-Key``);
 - ``user``: exige sesión (``get_current_user`` o algo que dependa de él);
@@ -46,7 +42,6 @@ ADMIN_DEPENDENCIES = frozenset(
         "app.api.v1.endpoints.push._require_admin",
     }
 )
-OWNER_2FA_DEPENDENCIES = frozenset({"app.api.v1.endpoints.admin.require_owner_2fa"})
 USER_DEPENDENCIES = frozenset(
     {
         "app.core.security.get_current_user",
@@ -83,8 +78,6 @@ def _routes(app: FastAPI) -> Iterator[Any]:
 
 def policy_of(dependant: Dependant) -> str:
     names = _dependency_names(dependant)
-    if names & OWNER_2FA_DEPENDENCIES:
-        return "owner_2fa"
     if names & ADMIN_DEPENDENCIES:
         return "admin"
     if names & USER_DEPENDENCIES:

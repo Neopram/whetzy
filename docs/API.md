@@ -369,6 +369,16 @@ PATCH /admin/instructor/payouts/{payout_id}/status   → process/complete/fail a
 ```
 GET  /admin/content/gaps                 → gaps in question coverage
 GET  /admin/content/parity               → parity check across languages
+GET  /admin/content/studio/tree         → ficheros de content/{questions,lessons,glossary} con su nº de elementos 🔒 owner+2FA — Content Studio, solo lectura (docs/COMMAND_CENTER.md §6)
+GET  /admin/content/studio/file         → los elementos de un fichero + su validación estructural + `db` (versión, Elo, respuestas) 🔒 owner+2FA — ?path=questions/…json; 404 si sale de content/
+POST /admin/content/studio/validate     → validación de un borrador {path, index, fields}; no guarda nada 🔒 owner+2FA
+POST /admin/content/studio/diff         → parche `git apply` del borrador {path, edits[]} + efecto al desplegar (versión, respuestas, calibración); no guarda nada 🔒 owner+2FA — 422 con `detail.code`
+```
+
+### Academic Intelligence (Slice 5)
+```
+GET  /admin/academic/calibration         → BKT y Elo frente a las respuestas reales: {bkt|elo: {n, users, brier, ece, auc, enough, bins[]}} 🔒 owner+2FA — `enough=false` por debajo de CALIBRATION_MIN_*; sin ids de personas
+GET  /admin/academic/questions           → las 50 preguntas (≥ 30 respuestas) cuyo acierto más se aparta de `expected_p`, con el acierto por `question_version` 🔒 owner+2FA
 ```
 
 ### Correo (H.30)

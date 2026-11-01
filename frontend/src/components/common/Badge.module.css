@@ -15,4 +15,8 @@
 /* La pareja de la píldora de misiones, que vigila tokens.contraste.test.ts: el
    naranja sobre su propio tinte daba 4,47:1 en claro (axe en /_ui, 34.8). */
 .orange{ background: var(--le-orange-light); color: var(--le-warning-text); }
-.muted { background: var(--le-border); color: var(--le-text-muted); }
+.muted {
+  /* 53.22 (CI e2e, axe en /_ui): con el borde v3 (#1D477A) el texto apagado daba 3,53:1; sobre s3, 5,34:1. */
+  background: var(--le-s3);
+  color: var(--le-text-muted);
+}

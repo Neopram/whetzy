@@ -71,16 +71,17 @@ async def test_kpi_and_churn_use_the_same_definition(client, owner2fa, mix):
 
 @pytest.mark.asyncio
 @pytest.mark.parametrize(
-    ("secret", "env", "mode", "status"),
-    [("", "production", "unconfigured", "test_mode"), ("whsec", "sandbox", "test", "test_mode"),
-     ("whsec", "production", "live", "live")],
+    ("api_key", "env", "mode", "status"),
+    [("", "production", "unconfigured", "test_mode"), ("pdl_k", "sandbox", "sandbox", "test_mode"),
+     ("pdl_k", "production", "live", "live")],
 )
-async def test_billing_status_follows_paddle(client, owner2fa, monkeypatch, secret, env, mode, status):
-    monkeypatch.setattr(settings, "PADDLE_WEBHOOK_SECRET", secret)
+async def test_billing_status_follows_paddle(client, owner2fa, monkeypatch, api_key, env, mode, status):
+    """El modo de cobro sale de Paddle (clave y entorno), como fijó #363; Stripe no decide."""
+    monkeypatch.setattr(settings, "PADDLE_API_KEY", api_key)
     monkeypatch.setattr(settings, "PADDLE_ENVIRONMENT", env)
     monkeypatch.setattr(settings, "STRIPE_SECRET_KEY", "sk_live_no_decide")
     body = (await client.get(f"{ADMIN}/revenue/mrr?segment=all", headers=_h(owner2fa))).json()
-    assert (body["billing_mode"], body["status"]) == (mode, status)
+    assert (body["billing_provider"], body["billing_mode"], body["status"]) == ("paddle", mode, status)
 
 
 @pytest.mark.asyncio

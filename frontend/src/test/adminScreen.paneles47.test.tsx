@@ -5,9 +5,10 @@
  * y ninguna pestaña enseña `undefined` ni `NaN`.
  */
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
+import { cleanup, fireEvent, screen, waitFor, within } from '@testing-library/react';
 import i18n from '../i18n';
-import { AdminScreen } from '../pages/AdminScreen';
+import type { Tab } from '../components/admin/AdminTabs';
+import { openAdminTab, renderAdmin } from './adminDesk';
 import adminBodies from './fixtures/adminBodies.json';
 
 const BODIES: Record<string, unknown> = adminBodies.bodies;
@@ -33,7 +34,7 @@ beforeEach(async () => {
 });
 afterEach(() => { cleanup(); vi.unstubAllGlobals(); });
 
-const openTab = (name: string) => fireEvent.click(screen.getByRole('tab', { name: i18n.t(`producto:adminPanel.tabs.${name}`) }));
+const openTab = (name: string) => openAdminTab(name as Tab);
 
 async function openUserDetail() {
   openTab('users');
@@ -46,7 +47,7 @@ async function openUserDetail() {
 
 describe('Panel del dueño (47.9)', () => {
   it('Resumen: KPI con su siguiente objetivo, «sin dato» donde no hay, y el embudo', async () => {
-    render(<AdminScreen />);
+    renderAdmin();
     const reg = await screen.findByTestId(`kpi-${i18n.t('producto:adminPanel.kpi.registered')}`);
     expect(reg).toHaveTextContent('120');
     expect(reg).toHaveTextContent('Siguiente objetivo: 500 (M3)');
@@ -55,7 +56,7 @@ describe('Panel del dueño (47.9)', () => {
   });
 
   it('Crecimiento: p90 con menos de 10 alumnos es «sin dato», no «0 s»', async () => {
-    render(<AdminScreen />);
+    renderAdmin();
     await screen.findAllByTestId(/^kpi-/);
     openTab('growth');
     const p90 = (await screen.findByText(i18n.t('producto:adminPanel.growth.p90'))).parentElement!;
@@ -64,7 +65,7 @@ describe('Panel del dueño (47.9)', () => {
   });
 
   it('Contenido: cuenta las skills sin preguntas y ordena por las que menos tienen', async () => {
-    render(<AdminScreen />);
+    renderAdmin();
     await screen.findAllByTestId(/^kpi-/);
     openTab('content');
     expect(await screen.findByText('1 de 3 skills sin ninguna pregunta de práctica, en el idioma de la interfaz; sin filtro de segmento ni periodo.')).toBeInTheDocument();
@@ -73,16 +74,16 @@ describe('Panel del dueño (47.9)', () => {
   });
 
   it('Economía: la alerta de inflación se dice', async () => {
-    render(<AdminScreen />);
+    renderAdmin();
     await screen.findAllByTestId(/^kpi-/);
     openTab('economy');
     expect(await screen.findByText(i18n.t('producto:adminPanel.economy.inflation'))).toBeInTheDocument();
   });
 
   it('RGPD: cancelar una baja pide un motivo, lo envía y lo confirma (P0-A)', async () => {
-    render(<AdminScreen />);
+    renderAdmin();
     await screen.findAllByTestId(/^kpi-/);
-    openTab('gdpr');
+    openAdminTab('gdpr');
     fireEvent.click(await screen.findByRole('button', { name: 'Cancelar baja' }));
     const confirm = await screen.findByRole('button', { name: 'Cancelar la baja' });
     expect(confirm).toBeDisabled(); // sin motivo no se envía nada
@@ -95,14 +96,14 @@ describe('Panel del dueño (47.9)', () => {
   });
 
   it('Ingresos: la conversión llega como fracción y se pinta en % (0.05 → 5 %)', async () => {
-    render(<AdminScreen />);
+    renderAdmin();
     await screen.findAllByTestId(/^kpi-/);
     openTab('revenue');
     expect((await screen.findByText(i18n.t('producto:adminPanel.revenue.conversionRate'))).parentElement).toHaveTextContent(/(?<![\d,.])5 %/); // «0,05 %» no vale
   });
 
   it('Economía: un indicador sin dato no sale «0 %» ni en verde (ronda 2 del verificador)', async () => {
-    render(<AdminScreen />);
+    renderAdmin();
     await screen.findAllByTestId(/^kpi-/);
     openTab('economy');
     const fraud = (await screen.findByText(i18n.t('producto:adminPanel.economy.metrics.fraud_pct'))).closest('tr')!;
@@ -116,7 +117,7 @@ describe('Panel del dueño (47.9)', () => {
 
   it('en inglés: nombres de skill, planes y estados en inglés, sin valores crudos', async () => {
     await i18n.changeLanguage('en');
-    render(<AdminScreen />);
+    renderAdmin();
     await screen.findAllByTestId(/^kpi-/);
     openTab('growth');
     expect(await screen.findByText('Loops')).toBeInTheDocument();
@@ -138,23 +139,23 @@ describe('Panel del dueño (47.9)', () => {
       }
       return ok(input, init);
     }));
-    render(<AdminScreen />);
+    renderAdmin();
     await screen.findAllByTestId(/^kpi-/);
     openTab('log');
     expect(await screen.findByText(i18n.t('admin.errors.forbidden'))).toBeInTheDocument();
   });
 
   it('Registro: una fila sin motivo (abrir la ficha) dice «—», no queda en blanco (ronda 5)', async () => {
-    render(<AdminScreen />);
+    renderAdmin();
     await screen.findAllByTestId(/^kpi-/);
     openTab('log');
-    const rows = await screen.findAllByRole('listitem');
-    const view = rows.find((r) => r.textContent?.includes(i18n.t('admin.log.actions.view')))!;
+    // Se espera a la fila del registro: el dock del escritorio también son `listitem`.
+    const view = (await screen.findByText(i18n.t('admin.log.actions.view'))).closest('li')!;
     expect(view.lastElementChild).toHaveTextContent('—');
   });
 
   it('Operación: sin tarjeta de errores (no hay fuente en la base); la nota manda a Sentry (rondas 6 y 10)', async () => {
-    render(<AdminScreen />);
+    renderAdmin();
     await screen.findAllByTestId(/^kpi-/);
     openTab('ops');
     expect(await screen.findByText(new RegExp(i18n.t('producto:adminPanel.ops.errorsNote')))).toBeInTheDocument();
@@ -162,7 +163,7 @@ describe('Panel del dueño (47.9)', () => {
   });
 
   it('regalar un plan: las opciones se llaman como se venden (plus = Pro, pro = Pro Max) (ronda 10)', async () => {
-    render(<AdminScreen />);
+    renderAdmin();
     await screen.findAllByTestId(/^kpi-/);
     await openUserDetail();
     fireEvent.click(screen.getByRole('button', { name: i18n.t('admin.users.actions.grant_plan') }));
@@ -172,7 +173,7 @@ describe('Panel del dueño (47.9)', () => {
   });
 
   it('la ficha ofrece marcar la cuenta como interna y lo envía con su motivo (P0-D)', async () => {
-    render(<AdminScreen />);
+    renderAdmin();
     await screen.findAllByTestId(/^kpi-/);
     await openUserDetail();
     expect(screen.queryByRole('button', { name: i18n.t('admin.users.actions.unmark_internal') })).toBeNull();
@@ -183,7 +184,7 @@ describe('Panel del dueño (47.9)', () => {
   });
 
   it('al cambiar el periodo no se quedan las cifras del anterior mientras carga (ronda 6)', async () => {
-    render(<AdminScreen />);
+    renderAdmin();
     await screen.findAllByTestId(/^kpi-/);
     openTab('growth');
     await screen.findByText(i18n.t('producto:adminPanel.growth.p50'));
@@ -193,12 +194,12 @@ describe('Panel del dueño (47.9)', () => {
   });
 
   it('una fracción pequeña no se lee como «0»: un K de 0,0042 sale «0,0042» (ronda 7)', async () => {
-    render(<AdminScreen />);
+    renderAdmin();
     expect(await screen.findByTestId(`kpi-${i18n.t('producto:adminPanel.kpi.k_factor')}`)).toHaveTextContent('0,0042');
   });
 
   it('cada pestaña enseña solo los filtros que usa (ronda 7)', async () => {
-    render(<AdminScreen />);
+    renderAdmin();
     await screen.findAllByTestId(/^kpi-/);
     const has = (name: string) => screen.queryByRole('group', { name: i18n.t(`producto:adminPanel.filters.${name}`) }) !== null;
     expect([has('segment'), has('range')], 'summary').toEqual([true, false]);
@@ -212,15 +213,15 @@ describe('Panel del dueño (47.9)', () => {
   });
 
   it('RGPD: sin tabla de exportaciones pendientes (la exportación es inmediata) (ronda 7)', async () => {
-    render(<AdminScreen />);
+    renderAdmin();
     await screen.findAllByTestId(/^kpi-/);
-    openTab('gdpr');
+    openAdminTab('gdpr');
     expect(await screen.findByText(i18n.t('producto:adminPanel.gdpr.exportsNote'))).toBeInTheDocument();
     expect(screen.queryByRole('heading', { name: /Exportaciones/ })).toBeNull();
   });
 
   it('lo que no sigue los filtros lo dice: referidos, reportes recientes, accesos y bloqueos (ronda 8)', async () => {
-    render(<AdminScreen />);
+    renderAdmin();
     await screen.findAllByTestId(/^kpi-/);
     openTab('economy');
     expect(await screen.findByText(i18n.t('producto:adminPanel.economy.referralsNote'))).toBeInTheDocument();
@@ -235,7 +236,7 @@ describe('Panel del dueño (47.9)', () => {
 
   // Ronda 11 del verificador §7.
   it('Economía: por motivo, cada movimiento con su signo (los grifos también entran) (ronda 11)', async () => {
-    render(<AdminScreen />);
+    renderAdmin();
     await screen.findAllByTestId(/^kpi-/);
     openTab('economy');
     const list = await screen.findByRole('list', { name: i18n.t('producto:adminPanel.economy.byReason') });
@@ -244,7 +245,7 @@ describe('Panel del dueño (47.9)', () => {
   });
 
   it('un plan nulo es el gratuito y se llama «Gratis», como se vende (ronda 11)', async () => {
-    render(<AdminScreen />);
+    renderAdmin();
     await screen.findAllByTestId(/^kpi-/);
     openTab('ops');
     const table = await screen.findByRole('region', { name: i18n.t('producto:adminPanel.ops.tutorPerUser') });
@@ -256,7 +257,7 @@ describe('Panel del dueño (47.9)', () => {
     // La ronda 11 lo tapó con una nota («la lista es de todos los idiomas»); ahora
     // la petición lleva el segmento y la nota sobra.
     const fetchMock = globalThis.fetch as unknown as ReturnType<typeof vi.fn>;
-    render(<AdminScreen />);
+    renderAdmin();
     await screen.findAllByTestId(/^kpi-/);
     openTab('economy');
     await screen.findByText(i18n.t('producto:adminPanel.economy.referralsNote'));
@@ -270,7 +271,7 @@ describe('Panel del dueño (47.9)', () => {
     vi.useFakeTimers({ toFake: ['Date'] });
     vi.setSystemTime(new Date('2026-10-25T12:00:00Z'));
     try {
-      render(<AdminScreen />);
+      renderAdmin();
       await screen.findAllByTestId(/^kpi-/);
       openTab('ops');
       const chart = await screen.findByRole('img', { name: /Explicaciones por día/ });
@@ -288,7 +289,7 @@ describe('Panel del dueño (47.9)', () => {
   });
 
   it('ninguna pestaña enseña undefined, NaN ni «Invalid Date» (Usuarios con la ficha abierta y Registro incluidos)', async () => {
-    render(<AdminScreen />);
+    renderAdmin();
     await screen.findAllByTestId(/^kpi-/);
     for (const tab of ['summary', 'growth', 'revenue', 'economy', 'content', 'ops', 'security', 'gdpr', 'log']) {
       openTab(tab);
@@ -302,7 +303,7 @@ describe('Panel del dueño (47.9)', () => {
 
   it('Usuarios en inglés: plan, RGPD y eventos de acceso traducidos, no crudos (ronda 3 del verificador)', async () => {
     await i18n.changeLanguage('en');
-    render(<AdminScreen />);
+    renderAdmin();
     await screen.findAllByTestId(/^kpi-/);
     await openUserDetail();
     const detail = screen.getByRole('article');
@@ -324,7 +325,7 @@ describe('Panel del dueño (47.9)', () => {
       const body = JSON.parse(JSON.stringify(await res.json()).replace(/"20\d\d-[^"]+Z"/g, '"no-es-una-fecha"'));
       return new Response(JSON.stringify(body), { status: 200, headers: { 'Content-Type': 'application/json' } });
     }));
-    render(<AdminScreen />);
+    renderAdmin();
     await screen.findAllByTestId(/^kpi-/);
     openTab('log');
     await screen.findAllByText(/dueno/);

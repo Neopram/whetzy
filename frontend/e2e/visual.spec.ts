@@ -437,6 +437,7 @@ const PANTALLAS: Pantalla[] = [
     extra: async (p) => { await p.route('**/health/**', (r) => json(r, { status: 'ready' })); },
     abre: async () => {}, listo: 'h1',
   },
+  { id: 'evidencia', signedIn: false, url: '/evidence', abre: async () => {}, listo: 'h1' },
   { id: 'borrar-cuenta', signedIn: true, url: '/delete-account', abre: async () => {}, listo: 'h1' },
 ];
 
