@@ -2417,7 +2417,7 @@ Decisiones que el dueño dio en el chat de la sesión del Command Center (`wonde
 
 ---
 
-## ADR-96 — Enmienda propuesta a ADR-72 y ADR-82 #5: el camino de Rutas es una lista y su nodo no lleva relieve (PROPUESTA de la sesión, 2026-10-31; **pendiente de firma del dueño**)
+## ADR-96 — Enmienda propuesta a ADR-72 y ADR-82 #5: el camino de Rutas es una lista y su nodo no lleva relieve (propuesta de la sesión, 2026-10-31; **FIRMADA por el dueño el 2026-11-01**)
 
 **Origen.** Al comprobar la documentación viva contra el código de `master` (`fd8f20f`) tras la serie 53, el camino de
 Rutas que describen ADR-72 (por su plan, `PLAN_UI_AVANZADA.md` §8: «camino en zigzag por skill», fila 47.4) y ADR-82 #5
@@ -2436,4 +2436,26 @@ rechace.
 **Guardas que lo sostienen.** `progressMap.skills.test.tsx` («53.5: una fila por skill, en su orden y sin carriles de
 zigzag»), `skillNode.test.tsx` y `neon.elegirAprender.test.ts`.
 
-**Firma.** Pendiente. Mientras no se firme, vale lo que hace el código y lo que dice ADR-86 #3.
+**Firma.** Firmada por el dueño el 2026-11-01 («acepta todo por el dueño», en el chat de la sesión coordinadora). Desde esa fecha el camino de Rutas es una lista y su nodo no lleva relieve; los textos de ADR-72 y ADR-82 no se editan y esta entrada es la que los enmienda.
+
+---
+
+## ADR-97 — Aceptación en bloque del 2026-11-01: las recomendaciones de la sesión coordinadora pasan a ser decisiones del dueño (DUEÑO, 2026-11-01)
+
+**Origen.** El dueño escribió en el chat de la sesión coordinadora: «acepta todo por el dueño». Se entiende como la aceptación de lo que esa sesión dejó abierto con una recomendación (issue #89). No cubre acciones fuera del repositorio ni nada que dependa de un hecho sin comprobar.
+
+| # | Decisión | Estado de lo ya hecho |
+|---|---|---|
+| 1 | **ADR-96 firmada** (el camino de Rutas es una lista; el nodo sin relieve). | Ya está así en el código desde 53.5. |
+| 2 | **C-03.** Reactivar una cuenta con borrado RGPD pendiente responde 200, levanta solo la suspensión y el borrado sigue. Manda la decisión RGPD del alumno. | Implementado en #366 (`tests/unit/test_admin_fase0.py`). No se vuelve al 409. |
+| 3 | **C-12.** El libro de transacciones de Paddle es fuente verificada de ingresos solo cuando tenga filas reales. Hasta entonces, las cifras de ingresos se rotulan «sin verificar». | Pendiente de implementar en el Command Center (serie 54). |
+| 4 | **Contenido con Haiku (Plan C): opción B.** Todo lo que escribe Haiku pasa por revisión adversaria completa de Sonnet 5 antes de integrarse (ADR-52/59). Sin segunda ronda de Haiku sin esa revisión. | La sesión de contenido lo aplica en su propio chat. |
+| 5 | **`is_internal`** se queda como bandera que marca el owner (sin regla automática). | Ya está en master (#366). |
+| 6 | **Pool de simulacros reservados: bandera por certificación**, no global. Encender el global rompe los simulacros de casi todas las certificaciones (reservadas ≈ 219 frente a lo que pide cada plano). | Sin código todavía; es un bloque aparte. |
+| 7 | **#183 (marketplace público)** queda cerrado sin fusionar; se rehace desde `master` solo si el dueño lo pide. | Cerrado el 2026-11-01. |
+
+**Lo que esta aceptación NO decide** (sigue abierto con el dueño):
+- **C-08, rotar la clave de Groq (H.12):** es una acción suya en el proveedor.
+- **`X-Admin-Key` estática en producción:** falta comprobar que nada la usa antes de rechazarla con una guarda por `ENVIRONMENT`.
+- **Encender en producción** `CERTIFICATION_PAYWALL`, `FREE_DAILY_QUOTA_ENABLED` o payouts (H.25).
+- **Resembrar los ids de las 278 preguntas reescritas** (hallazgo major del §7 de #377: el enunciado y la respuesta cambiaron con el mismo id).
