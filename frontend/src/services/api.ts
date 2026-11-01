@@ -1953,7 +1953,7 @@ export interface AdminEngagement {
 }
 export interface AdminMrr {
   month: string; mrr: number; active_subscriptions: number;
-  by_tier: Record<string, number>; source: string; stripe_mode: string; status: string;
+  by_tier: Record<string, number>; source: string; billing_provider: string; billing_mode: string; status: string;
 }
 /** `conversion_rate` y `churn_rate` son fracciones (0–1), no porcentajes. */
 export interface AdminConversions { registered: number; conversions: number; conversion_rate: number | null }
@@ -1984,7 +1984,7 @@ export interface AdminTutorUsage {
 }
 export interface AdminDeployInfo { alembic_head: string | null }
 export interface AdminAuthEvents { events: { id: string; user_id: string | null; action: string; result: string; ip: string | null; timestamp: string }[] }
-export interface AdminLockouts { lockouts: { email: string; failed_attempts: number }[] }
+export interface AdminLockouts { lockouts: { email: string; ip: string | null; failed_attempts: number }[]; rule: { window_minutes: number; min_failures: number } }
 export interface AdminDeletions { deletions: { id: string; user_id: string; status: string; created_at: string | null; completed_at: string | null }[] }
 
 const seg = (s: AdminSegment) => `segment=${s}`;

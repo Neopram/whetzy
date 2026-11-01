@@ -128,7 +128,8 @@
       },
       "segment": "all",
       "source": "db",
-      "stripe_mode": "test",
+      "billing_provider": "paddle",
+      "billing_mode": "sandbox",
       "status": "test_mode"
     },
     "/admin/revenue/conversions": {
@@ -138,7 +139,8 @@
       "conversion_rate": 0.05,
       "segment": "all",
       "source": "db",
-      "stripe_mode": "test",
+      "billing_provider": "paddle",
+      "billing_mode": "sandbox",
       "status": "test_mode"
     },
     "/admin/revenue/churn": {
@@ -148,7 +150,8 @@
       "active_subscriptions": 3,
       "segment": "all",
       "source": "db",
-      "stripe_mode": "test",
+      "billing_provider": "paddle",
+      "billing_mode": "sandbox",
       "status": "test_mode"
     },
     "/admin/economy/k-factor": {
@@ -382,6 +385,7 @@
       "lockouts": [
         {
           "email": "x@y.z",
+          "ip": "203.0.113.9",
           "failed_attempts": 6
         }
       ],

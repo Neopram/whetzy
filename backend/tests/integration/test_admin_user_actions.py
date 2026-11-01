@@ -16,7 +16,7 @@ from sqlalchemy import select
 
 from app.core.security import create_access_token, get_password_hash
 from app.models.admin import AdminActionLog
-from app.models.auth import LoginAttempt, RefreshToken, User2FA
+from app.models.auth import LoginAttempt, RefreshToken
 from app.models.email_verification import EmailVerificationToken
 from app.models.user import User
 
@@ -27,12 +27,6 @@ _ip = itertools.count(10)
 def _h(u: User) -> dict[str, str]:
     return {"Authorization": f"Bearer {create_access_token(u.id)}", "X-Forwarded-For": f"203.0.114.{next(_ip) % 250 + 1}"}
 
-
-@pytest.fixture
-async def owner2fa(db_session, owner):
-    db_session.add(User2FA(user_id=owner.id, secret_key="JBSWY3DPEHPK3PXP", backup_codes=[], enabled=True))
-    await db_session.commit()
-    return owner
 
 
 @pytest.fixture

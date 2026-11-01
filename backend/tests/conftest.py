@@ -216,6 +216,18 @@ async def owner(db_session: AsyncSession) -> User:
     return u
 
 
+@pytest_asyncio.fixture
+async def owner2fa(db_session: AsyncSession, owner: User) -> User:
+    """El dueño con la verificación en dos pasos: lo que exige todo `/admin/*`
+    desde el 2026-10-31 (B7). `owner` a secas queda para probar el 403
+    `2fa_required`."""
+    from app.models.auth import User2FA
+
+    db_session.add(User2FA(user_id=owner.id, secret_key="JBSWY3DPEHPK3PXP", backup_codes=[], enabled=True))
+    await db_session.commit()
+    return owner
+
+
 def pytest_sessionfinish(session, exitstatus):
     """Cierra el engine GLOBAL de la app al acabar la sesion de tests.
 
