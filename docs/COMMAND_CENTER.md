@@ -1,0 +1,144 @@
+# Whetzy Command Center — arquitectura y plan
+
+**Estado (2026-11-01):** Slice 1 (el escritorio) y Fase 0 (defectos críticos del panel) están en el PR
+[Neopram/whetzy#363](https://github.com/Neopram/whetzy/pull/363), en borrador. Content Studio, Inteligencia
+académica y Negocio/Operaciones **no existen todavía**: salen en el lanzador como «en construcción» y no se
+pueden abrir. Contrato visual: `docs/Whetzy_Command_Center_Design_Spec.html`.
+
+Este documento dice qué hay, dónde está y qué falta. Lo que no he comprobado en el código lo marca
+**[sin verificar]**.
+
+## 1. Qué es
+
+La única entrada administrativa (`/admin`). Un escritorio con lanzador de módulos, ventanas internas
+(minimizar, maximizar, cerrar) que **siguen montadas** al cambiar de ventana, un dock, una paleta
+Ctrl/⌘ K y enlaces profundos (`/admin?w=users&t=log`). No hay un segundo panel ni endpoints nuevos para
+el shell: reutiliza los de `/admin/*`.
+
+Los permisos no se deciden en el cliente. Cada endpoint exige dueño y 2FA en el backend; el cliente solo
+explica el 401/403 y el `2fa_required` cuando llegan.
+
+## 2. Dónde está (frontend)
+
+| Pieza | Fichero |
+|---|---|
+| Registro estático de módulos | `frontend/src/components/command/registry.ts` |
+| Estado del escritorio (reductor puro) y enlaces profundos | `…/command/deskState.ts` |
+| Contexto y `useWindowDirty` | `…/command/deskContext.ts` |
+| Raíz: atajos, URL, almacenamiento, confirmación al cerrar | `…/command/CommandCenter.tsx` |
+| Lanzador, ventana, dock, paleta | `Launcher.tsx`, `DeskWindow.tsx`, `Dock.tsx`, `CommandPalette.tsx` |
+| Cuerpo de cada pestaña (movido, no reescrito) | `frontend/src/components/admin/AdminTabs.tsx` |
+| Entrada `/admin` | `frontend/src/pages/AdminScreen.tsx` → `<CommandCenter />` |
+
+Reglas de diseño que el código cumple:
+
+- **El registro es una lista revisable en el PR**, no un sistema de plugins. Un módulo nuevo es una fila
+  en `registry.ts` y su cuerpo en `DeskWindow`; el shell no cambia.
+- **Un módulo sin pestañas no se abre.** Una tarjeta que llevara a una pantalla vacía sería una función
+  simulada (spec §9).
+- **Lo que se recuerda** (`sessionStorage`, clave `whetzy_cc_desk_v1`): qué ventanas hay, su modo, pestaña,
+  rango y segmento. **Nunca** ids de personas ni cambios sin guardar.
+- **Enlace profundo solo con `pathname === '/admin'`.** Lo que no está en el registro se ignora.
+- **Cambios sin guardar:** una ventana los declara con `useWindowDirty`; cerrarla pide confirmación y la
+  pestaña del navegador avisa con `beforeunload`.
+- **Estilos:** solo tokens `--le-*` existentes; no se añadió ninguna paleta nueva.
+
+## 3. De las 9 pestañas viejas a los módulos
+
+| Módulo | Pestañas que contiene | Estado |
+|---|---|---|
+| Resumen (`overview`) | summary, growth | vivo |
+| Negocio (`business`) | revenue, economy | vivo |
+| Contenido (`content`) | content | vivo (el actual, sin editor) |
+| Seguridad (`security`) | ops, security | vivo |
+| Usuarios (`users`) | users, reports, gdpr, log | vivo |
+| Content Studio (`contentStudio`) | — | en construcción |
+| Inteligencia académica (`academic`) | — | en construcción |
+
+Las 9 pestañas originales (`metrics`, `users`, `log`, `security`, `content`, `ops`, `gdpr`, `revenue`,
+`economy`) siguen existiendo con el mismo cuerpo; solo cambia dónde viven.
+
+## 4. Fase 0: defectos del panel corregidos
+
+Cada uno se reprodujo con un test antes de arreglarse (`backend/tests/unit/test_admin_fase0.py` y los
+tests adaptados). Detalle y evidencia en el cuerpo del PR #363.
+
+1. Cancelar el borrado RGPD **reactivaba** a una cuenta suspendida → ahora no (`restore_if_pending` y el
+   endpoint comprueban `admin_log.is_suspended`).
+2. `reactivate` no cancelaba un borrado pendiente → lo cancela y lo deja en el registro.
+3. `require_owner`/`require_admin` no exigían 2FA → ahora 403 `2fa_required` sin ella.
+4. Acciones sin fila en `admin_action_log` (clawback, email de prueba, lote de promos, estado de curso,
+   estado de payout, rollback de ML) → ahora la escriben.
+5. Los bloqueos por intentos fallidos ignoraban la IP → ahora por (email, ip) con las constantes de
+   `core/security.py`.
+6. La etiqueta «Stripe» del panel cuando el cobro es Paddle → `billing_provider` / `billing_mode`.
+7. `X-Admin-Key` se comparaba con `==` → `hmac.compare_digest` en `content.py` y `push.py`.
+
+**Pendiente de la Fase 0:** `core/admin_auth.py` (HMAC) no lo usa ninguna ruta; la autenticación por
+clave de `content.py`, `push.py` y `analytics.py` sigue siendo `CONTENT_ADMIN_KEY` sin 2FA. Búsqueda:
+`grep -rn "X-Admin-Key\|CONTENT_ADMIN_KEY" backend/app --include=*.py` → solo esos tres endpoints.
+`docs/API.md` dice «Admin routes require `X-Admin-Key`» en varias secciones; **[sin verificar]** a qué
+rutas se refiere cada una, y no lo he corregido.
+
+## 5. Arquitectura del contenido (lo que hay que respetar antes de editar nada)
+
+Todo lo que sigue lo he leído en el código salvo lo marcado.
+
+- **La fuente de verdad son los JSON de `content/**`** y viajan dentro de la imagen de Docker.
+- **`content_loader` corre en cada arranque** (`backend/app/services/content_loader.py`): hace upsert. Una
+  pregunta existente cuyo texto visible cambia **sube `content_version`** (líneas 218-249); una nueva
+  arranca en 1. Hasta el 2026-10-31 editar el JSON no subía la versión.
+- **`Response.question_version`** guarda qué versión veía el alumno: se escribe en
+  `backend/app/services/quiz.py:899` (`question_version=question.content_version`) y se define en
+  `backend/app/models/session.py:85`. Un grep sobre `backend/app` y `backend/alembic` no encuentra ningún
+  punto que lo **lea**. Hoy no se usa para nada; la Slice 5 sería su primer consumidor.
+- **Hay dos caminos de edición con efectos distintos:** el JSON del repo (se despliega) y
+  `PATCH` de `content.py` (sube `content_version` en la base de datos, línea 83). Una edición por la API
+  **no vuelve al JSON**, y el siguiente arranque del loader puede pisarla. **[sin verificar]** el
+  comportamiento exacto del upsert cuando ambos difieren; hay que probarlo antes de abrir el editor.
+- **Calibración Elo en línea:** `Question.elo_rating`/`elo_updates` se calibran con las respuestas; **[sin
+  verificar]** que el loader no resiembre una pregunta con `elo_updates > 0`. Editar una pregunta
+  cambiando su dificultad invalida esa calibración y no puede hacerse en silencio.
+- **Ejecutables:** las soluciones de referencia de las preguntas ejecutables viven en
+  `backend/tests/content/*.json`, no en `content/`. Un editor que solo mire `content/` las rompería.
+- **Banco reservado de simulacros:** `MOCK_EXAM_RESERVED_POOL_ENABLED` (`core/config.py:338`) está en
+  `False` por defecto.
+
+## 6. Content Studio: modelos de edición y decisión pendiente
+
+No hay código todavía. Tres modelos:
+
+| | A. Solo lectura | B. Borrador como PR | C. Edición directa en la base de datos |
+|---|---|---|---|
+| Qué hace | explorar el árbol, validar contra las guardas del repo, previsualizar como el alumno | A + generar un PR con el JSON cambiado | `PATCH` desde el panel |
+| Riesgo | ninguno | un PR de contenido llega a producción en el siguiente despliegue; necesita un credencial de escritura en GitHub | edita producción sin revisión ni vuelta al JSON (ver §5) |
+| Respeta «la IA propone, el humano valida» | sí | sí (el dueño fusiona) | solo si se añade un paso de revisión |
+| Compatible con ADR-45 (`master` solo por el dueño) | sí | sí | **no** de forma natural |
+
+Recomendación: **A ahora, B después**, y no construir C. Razón: C rompe la regla de que el repo es la
+fuente de verdad y deja contenido servido que ningún JSON respalda. **La elección entre A y B es del
+dueño** (B necesita decidir un credencial); la pregunta sigue abierta en el PR/sesión y no se empieza
+Content Studio hasta que se responda.
+
+Discrepancia que el dueño debe aclarar antes de producir contenido nuevo: `CLAUDE.md` y el ADR-62/70
+hablan de contenido en espera, y el PR #382 menciona un ADR-85 que lo reanuda. **No he reconciliado**
+cuál manda.
+
+## 7. Fases
+
+| Slice | Contenido | Estado |
+|---|---|---|
+| 0 | Defectos críticos del panel | hecho (PR #363) |
+| 1 | Shell: lanzador, ventanas, dock, paleta, enlaces profundos | hecho (PR #363) |
+| 2 | Content Studio de solo lectura | espera respuesta del dueño (§6) |
+| 3 | Versionado editorial | sin empezar |
+| 4 | Usuarios y confianza | sin empezar |
+| 5 | Inteligencia académica (calibración Brier/ECE, estadísticas por `question_version`, mínimos de muestra) | sin empezar |
+| 6 | Negocio y operaciones | sin empezar |
+
+## 8. Lo que no cubre esta entrega
+
+- La regresión visual no se ha corrido (el contenedor no tiene el Chromium que pide Playwright 1.64).
+- El nivel 2 (`scripts/ci_local.sh`) no se ha corrido sobre `8074c236`.
+- Los 9 fallos de e2e y `check-prerender` del CI vienen de `master` (se reprodujeron en `master` limpio) y
+  no son de este PR.
