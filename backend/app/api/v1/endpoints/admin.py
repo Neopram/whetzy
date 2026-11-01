@@ -8,8 +8,8 @@ from datetime import UTC, datetime, timedelta
 from typing import Any, Literal
 
 from fastapi import APIRouter, Depends, HTTPException, Query, Request, status
-from pydantic import BaseModel, Field
-from sqlalchemy import desc, func, select
+from pydantic import BaseModel, Field, field_validator
+from sqlalchemy import and_, desc, func, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.config import settings
@@ -29,7 +29,7 @@ from app.models.economy import CreditLedger, CreditReasonEnum, Referral
 from app.models.question_report import QuestionReport
 from app.models.session import Response, StudySession
 from app.models.user import User
-from app.services import admin_log
+from app.services import account_lifecycle, admin_log
 
 logger = logging.getLogger("whetzy.admin")
 
@@ -75,6 +75,27 @@ async def require_admin(
     if not await user_has_2fa(user.id, db):
         raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail="2fa_required")
     return user
+
+
+# La 2FA vive ya en `require_owner`/`require_admin` para todo `/admin/*` (#363); el nombre
+# queda por los módulos que lo importan.
+require_owner_2fa = require_owner
+
+
+_OptionalReason = Query(default=None, max_length=500, description="Motivo; queda en el registro")
+
+
+class ReasonRequest(BaseModel):
+    """Motivo obligatorio de una acción del titular: queda en `admin_action_log`."""
+
+    reason: str = Field(max_length=500)
+
+    @field_validator("reason")
+    @classmethod
+    def _reason_not_blank(cls, v: str) -> str:
+        if not v.strip():
+            raise ValueError("reason is required")
+        return v.strip()
 
 
 @router.get("/metrics/users", dependencies=[Depends(require_admin)])
@@ -492,18 +513,20 @@ async def get_gdpr_deletions(
     }
 
 
-class CancelDeletionRequest(BaseModel):
-    reason: str | None = Field(default=None, max_length=500)
-
-
 @router.post("/gdpr/deletions/{user_id}/cancel")
 async def cancel_gdpr_deletion(
     user_id: uuid.UUID,
+    payload: ReasonRequest,
     request: Request,
-    payload: CancelDeletionRequest | None = None,
     owner: User = Depends(require_owner),
     db: AsyncSession = Depends(get_db),
 ) -> dict[str, Any]:
+    """Cancelar el borrado que pidió un alumno, a petición suya (B3).
+
+    Exige segundo factor y motivo, y queda en `admin_action_log`. Una cuenta
+    suspendida sigue suspendida: cancelar el borrado no levanta la suspensión
+    (P0-A, regla del dueño del 2026-11-01).
+    """
     result = await db.execute(
         select(GDPRRequest).where(
             GDPRRequest.user_id == user_id,
@@ -521,18 +544,19 @@ async def cancel_gdpr_deletion(
 
     pending.status = "cancelled"
     pending.completed_at = datetime.now(UTC)
-    # 19.12: cancelar el borrado devuelve la cuenta, que se desactivó al pedirlo.
-    # Salvo que además esté suspendida: una suspensión solo la levanta
-    # «Reactivar» desde la ficha (2026-10-31).
+    # Cancelar la baja devuelve la cuenta, salvo que además esté suspendida:
+    # una suspensión solo la levanta «Reactivar» (account_lifecycle decide).
     user = await db.get(User, user_id)
+    state_label = None
     reactivated = False
-    if user is not None and not await admin_log.is_suspended(db, user.id):
-        user.is_active = True
-        reactivated = True
+    if user is not None:
+        state = await account_lifecycle.after_deletion_cancelled(db, user)
+        state_label, reactivated = state.label, state.active
     await admin_log.record(
         db, actor_id=owner.id, action="cancel_deletion", target_user_id=user_id,
-        reason=(payload.reason.strip() if payload and payload.reason else None),
-        data={"request_id": str(pending.id), "reactivated": reactivated}, ip=client_ip(request),
+        reason=payload.reason,
+        data={"request_id": str(pending.id), "reactivated": reactivated, "status": state_label},
+        ip=client_ip(request),
     )
     await db.commit()
 
@@ -563,6 +587,22 @@ def _billing_fields() -> dict[str, str]:
     }
 
 
+# P0-D (2026-11-01): una sola definición de «de pago» y de «cliente» para todas
+# las cifras de negocio del panel (MRR, de pago, conversión, bajas, KPI).
+# Antes contaban también las suscripciones en prueba, que no han cobrado nada,
+# y la cuenta del dueño.
+PAYING_STATUSES: tuple[str, ...] = ("active",)
+
+
+def _paying() -> Any:
+    return User.subscription_status.in_(PAYING_STATUSES)
+
+
+def _real_users() -> Any:
+    """Fuera el dueño (por su rol) y las cuentas marcadas internas (pruebas, equipo)."""
+    return and_(User.role != "owner", User.is_internal.is_(False))
+
+
 def _price_for(tier: str | None) -> float:
     return {
         "plus": settings.PLAN_PRICE_PLUS_USD,
@@ -590,18 +630,25 @@ async def get_revenue_mrr(
     Returns real zeros while nobody has subscribed — never a constant.
     """
     query = select(User.subscription_tier, func.count()).where(
-        User.subscription_status.in_(("active", "trialing"))
+        _paying(), _real_users()
     )
     query = _segment_filter(query, segment).group_by(User.subscription_tier)
     rows = (await db.execute(query)).all()
 
     by_tier = {tier or "unknown": count for tier, count in rows}
     mrr = round(sum(_price_for(tier) * count for tier, count in rows), 2)
+    trialing_q = _segment_filter(
+        select(func.count()).select_from(User)
+        .where(User.subscription_status == "trialing", _real_users()),
+        segment,
+    )
+    trialing = (await db.execute(trialing_q)).scalar() or 0
 
     return {
         "month": month or datetime.now(UTC).strftime("%Y-%m"),
         "mrr": mrr,
         "active_subscriptions": sum(by_tier.values()),
+        "trialing_subscriptions": trialing,
         "by_tier": by_tier,
         "price_table_usd": {
             "plus": settings.PLAN_PRICE_PLUS_USD,
@@ -623,7 +670,7 @@ async def get_revenue_conversions(
     cutoff = datetime.now(UTC) - timedelta(days=range_days)
 
     registered_q = _segment_filter(
-        select(func.count()).select_from(User).where(User.created_at >= cutoff), segment
+        select(func.count()).select_from(User).where(User.created_at >= cutoff, _real_users()), segment
     )
     registered = (await db.execute(registered_q)).scalar() or 0
 
@@ -631,7 +678,7 @@ async def get_revenue_conversions(
         select(func.count())
         .select_from(User)
         .where(User.created_at >= cutoff)
-        .where(User.subscription_status.in_(("active", "trialing"))),
+        .where(_paying(), _real_users()),
         segment,
     )
     converted = (await db.execute(converted_q)).scalar() or 0
@@ -662,7 +709,7 @@ async def get_revenue_churn(
     cancelled_q = _segment_filter(
         select(func.count())
         .select_from(User)
-        .where(User.subscription_status == "canceled")
+        .where(User.subscription_status == "canceled", _real_users())
         # Ronda 10: sin tope, una baja programada para el mes que viene contaba
         # ya como baja del periodo.
         .where(User.subscription_expires_at >= cutoff)
@@ -674,7 +721,7 @@ async def get_revenue_churn(
     active_q = _segment_filter(
         select(func.count())
         .select_from(User)
-        .where(User.subscription_status.in_(("active", "trialing"))),
+        .where(_paying(), _real_users()),
         segment,
     )
     active = (await db.execute(active_q)).scalar() or 0
@@ -1125,8 +1172,9 @@ async def post_email_test(
             detail=f"No se pudo enviar: {exc}",
         ) from exc
     await admin_log.record(
-        db, actor_id=user.id, action="email_test", data={"to": destino, "provider": provider},
-        ip=client_ip(request),
+        # Sin la dirección: es de una persona si no es la del propio dueño.
+        db, actor_id=user.id, action="email_test",
+        data={"to_self": destino == user.email, "provider": provider}, ip=client_ip(request),
     )
     await db.commit()
     return {"sent": True, "provider": provider, "to": destino}
@@ -1159,20 +1207,20 @@ async def get_kpi_dashboard(
     """
     now = datetime.now(UTC)
 
-    total_q = select(func.count(User.id))
+    total_q = select(func.count(User.id)).where(_real_users())
     if segment != "all":
         total_q = total_q.where(User.language == segment)
     total = (await db.execute(total_q)).scalar() or 0
 
     paying_q = select(func.count(User.id)).where(
-        User.subscription_status.in_(("active", "trialing"))
+        _paying(), _real_users()
     )
     if segment != "all":
         paying_q = paying_q.where(User.language == segment)
     paying = (await db.execute(paying_q)).scalar() or 0
 
     mrr_q = select(User.subscription_tier, func.count()).where(
-        User.subscription_status.in_(("active", "trialing"))
+        _paying(), _real_users()
     )
     if segment != "all":
         mrr_q = mrr_q.where(User.language == segment)
@@ -1216,9 +1264,9 @@ async def get_kpi_dashboard(
         return None if total == 0 else v
 
     kpis = {
-        "registered":    {"value": _val_or_none(total), "query": "SELECT count(*) FROM users", "objectives": _KPI_OBJECTIVES["registered"]},
-        "paying":        {"value": _val_or_none(paying), "query": "SELECT count(*) FROM users WHERE subscription_status IN ('active','trialing')", "objectives": _KPI_OBJECTIVES["paying"]},
-        "mrr_usd":       {"value": _val_or_none(mrr), "query": "SUM(tier_price) WHERE subscription_status IN ('active','trialing')", "objectives": _KPI_OBJECTIVES["mrr_usd"]},
+        "registered":    {"value": _val_or_none(total), "query": "SELECT count(*) FROM users WHERE role <> 'owner' AND NOT is_internal", "objectives": _KPI_OBJECTIVES["registered"]},
+        "paying":        {"value": _val_or_none(paying), "query": "SELECT count(*) FROM users WHERE subscription_status = 'active' AND role <> 'owner' AND NOT is_internal", "objectives": _KPI_OBJECTIVES["paying"]},
+        "mrr_usd":       {"value": _val_or_none(mrr), "query": "SUM(tier_price) WHERE subscription_status = 'active' AND role <> 'owner' AND NOT is_internal", "objectives": _KPI_OBJECTIVES["mrr_usd"]},
         "retention_d30": {"value": d30, "query": "users created>=30d ago with session in last 7d / total eligible", "objectives": _KPI_OBJECTIVES["retention_d30"]},
         "nps":           {"value": None, "query": "no NPS survey model yet", "objectives": _KPI_OBJECTIVES["nps"]},
         "k_factor":      {"value": k_factor, "query": "completed_referrals / total_users", "objectives": _KPI_OBJECTIVES["k_factor"]},
@@ -1448,8 +1496,9 @@ async def get_deploy_info(db: AsyncSession = Depends(get_db)) -> dict[str, Any]:
 
 # ── Promo code batch generation (29.4) ──────────────────────────────────────
 
-@router.post("/promo/batch", dependencies=[Depends(require_admin)])
+@router.post("/promo/batch")
 async def generate_promo_batch(
+    request: Request,
     code_type: str = Query(pattern="^(onboarding|campaign|reactivation|referral_bonus|instructor)$"),
     credits: int = Query(ge=1, le=10_000),
     count: int = Query(ge=1, le=1000),
@@ -1457,9 +1506,9 @@ async def generate_promo_batch(
     language: str | None = Query(default=None, pattern="^(es|en)$"),
     campaign_id: str | None = Query(default=None),
     expires_days: int | None = Query(default=None, ge=1, le=365),
-    request: Request = None,  # type: ignore[assignment]
+    reason: str | None = _OptionalReason,
     db: AsyncSession = Depends(get_db),
-    user: User = Depends(require_admin),
+    user: User = Depends(require_owner_2fa),
 ) -> dict[str, Any]:
     from app.services.economy import PromoCodeService
 
@@ -1479,10 +1528,12 @@ async def generate_promo_batch(
         campaign_id=campaign_id,
         created_by=user.email,
     )
+    # Crear códigos es crear créditos: el lote queda en el registro (los códigos no).
     await admin_log.record(
-        db, actor_id=user.id, action="promo_batch",
-        data={"code_type": code_type, "credits": credits, "count": len(codes), "campaign_id": campaign_id},
-        ip=client_ip(request) if request is not None else None,
+        db, actor_id=user.id, action="promo_batch", reason=reason,
+        data={"code_type": code_type, "credits": credits, "count": len(codes),
+              "max_uses": max_uses, "campaign_id": campaign_id, "expires_days": expires_days},
+        ip=client_ip(request),
     )
     await db.commit()
     csv_lines = ["code,type,credits,max_uses,language,expires_at"]
@@ -1550,6 +1601,7 @@ async def admin_update_course_status(
     course_id: uuid.UUID,
     request: Request,
     new_status: str = Query(pattern="^(draft|published|archived|rejected)$"),
+    reason: str | None = _OptionalReason,
     owner: User = Depends(require_admin),
     db: AsyncSession = Depends(get_db),
 ) -> dict[str, Any]:
@@ -1563,7 +1615,7 @@ async def admin_update_course_status(
     old_status = course.status
     course.status = new_status
     await admin_log.record(
-        db, actor_id=owner.id, action="course_status",
+        db, actor_id=owner.id, action="course_status", reason=reason,
         data={"course_id": str(course.id), "old": old_status, "new": new_status}, ip=client_ip(request),
     )
     await db.commit()
@@ -1624,6 +1676,7 @@ async def admin_update_payout_status(
     payout_id: uuid.UUID,
     request: Request,
     new_status: str = Query(pattern="^(pending|processing|completed|failed)$"),
+    reason: str | None = _OptionalReason,
     owner: User = Depends(require_admin),
     db: AsyncSession = Depends(get_db),
 ) -> dict[str, Any]:
@@ -1640,8 +1693,9 @@ async def admin_update_payout_status(
     if new_status == "completed":
         payout.payout_date = datetime.now(UTC)
     await admin_log.record(
-        db, actor_id=owner.id, action="payout_status",
-        data={"payout_id": str(payout.id), "old": old_status, "new": new_status}, ip=client_ip(request),
+        db, actor_id=owner.id, action="payout_status", reason=reason,
+        data={"payout_id": str(payout.id), "old": old_status, "new": new_status,
+              "earnings_cents": payout.earnings_cents}, ip=client_ip(request),
     )
     await db.commit()
 

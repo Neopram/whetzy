@@ -588,6 +588,7 @@ async def test_admin_clawback_endpoint(client: AsyncClient, db_session: AsyncSes
 
     admin, plain, referrer = _user(role="owner"), _user(), _user()
     db_session.add_all([admin, plain, referrer])
+    # P0-B: el clawback mueve créditos: exige el segundo factor del dueño.
     db_session.add(User2FA(user_id=admin.id, secret_key="JBSWY3DPEHPK3PXP", backup_codes=[], enabled=True))
     [referral] = await _activated(db_session, referrer, 1)
     await ReferralService.credit_matured_referrals(db_session, now=NOW)

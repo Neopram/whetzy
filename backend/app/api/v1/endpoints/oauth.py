@@ -334,7 +334,8 @@ async def _complete(
         )
         clear_oauth_state_cookie(error_redirect)
         return error_redirect
-    if not user.is_active and not await account_deletion.restore_if_pending(db, user):
+    # B2: con 2FA la cuenta se recupera en el segundo paso (`complete_login`).
+    if not user.is_active and not await account_deletion.can_restore(db, user):
         error_redirect = RedirectResponse(
             url=f"{settings.FRONTEND_BASE_URL}/?oauth_error=account_inactive",
             status_code=302,
@@ -353,8 +354,14 @@ async def _complete(
         clear_oauth_state_cookie(mfa_redirect)
         return mfa_redirect
 
-    access_token = create_access_token(user.id, jwt_version=user.jwt_version)
-    refresh_token = create_refresh_token(user.id, jwt_version=user.jwt_version)
+    await account_deletion.restore_if_pending(db, user)
+    # B8: OAuth también abre una sesión revocable (antes no aparecía en Ajustes).
+    from app.core.security import create_session
+    from app.core.security_middleware import client_ip
+
+    sid = await create_session(user.id, client_ip(request), request.headers.get("user-agent", ""), db)
+    access_token = create_access_token(user.id, jwt_version=user.jwt_version, sid=sid)
+    refresh_token = create_refresh_token(user.id, jwt_version=user.jwt_version, sid=sid)
 
     redirect = RedirectResponse(url=f"{settings.FRONTEND_BASE_URL}/", status_code=302)
     set_auth_cookies(redirect, access_token, refresh_token)

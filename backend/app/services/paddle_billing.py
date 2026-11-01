@@ -227,7 +227,10 @@ def apply_subscription_event(user: User, event_type: str, data: dict[str, Any]) 
         else:
             # past_due: Paddle reintenta el cobro; el acceso sigue hasta el fin
             # del periodo pagado, igual que en Stripe y RevenueCat.
-            user.subscription_status = "active" if status in _LIVE_STATUSES else "past_due"
+            # P0-D: la prueba se guarda como `trialing` (antes `active`): no ha
+            # cobrado nada y las cifras del panel no deben contarla como de pago.
+            # El acceso no cambia: lo deciden `is_premium`, el plan y la caducidad.
+            user.subscription_status = status if status in _LIVE_STATUSES else "past_due"
         return True
 
     return False
