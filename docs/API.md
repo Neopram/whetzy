@@ -369,6 +369,8 @@ PATCH /admin/instructor/payouts/{payout_id}/status   → process/complete/fail a
 ```
 GET  /admin/content/gaps                 → gaps in question coverage
 GET  /admin/content/parity               → parity check across languages
+GET  /admin/content/studio/tree         → ficheros de content/{questions,lessons,glossary} con su nº de elementos 🔒 owner+2FA — Content Studio, solo lectura (docs/COMMAND_CENTER.md §6)
+GET  /admin/content/studio/file         → los elementos de un fichero + su validación estructural 🔒 owner+2FA — ?path=questions/…json; 404 si sale de content/
 ```
 
 ### Correo (H.30)

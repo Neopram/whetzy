@@ -217,6 +217,22 @@
       "open_count": "number",
       "total": "number",
       "page_size": "number"
+    },
+    "/admin/content/studio/tree": {
+      "files[].path": "string",
+      "files[].section": "string",
+      "files[].size": "number",
+      "files[].items": "number",
+      "total_files": "number",
+      "unreadable": "number"
+    },
+    "/admin/content/studio/file?path=questions%2Ftrack01_python_basics%2Fmod0101_variables.json": {
+      "path": "string",
+      "section": "string",
+      "validator": "string",
+      "items[].index": "number",
+      "items[].item": "object",
+      "items[].validation": "object|null"
     }
   }
 }

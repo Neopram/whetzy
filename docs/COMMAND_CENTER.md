@@ -1,9 +1,9 @@
 # Whetzy Command Center — arquitectura y plan
 
-**Estado (2026-11-01):** Slice 1 (el escritorio) y Fase 0 (defectos críticos del panel) están en el PR
-[Neopram/whetzy#363](https://github.com/Neopram/whetzy/pull/363), en borrador. Content Studio, Inteligencia
-académica y Negocio/Operaciones **no existen todavía**: salen en el lanzador como «en construcción» y no se
-pueden abrir. Contrato visual: `docs/Whetzy_Command_Center_Design_Spec.html`.
+**Estado (2026-11-01):** Slice 1 (el escritorio), Fase 0 (defectos críticos del panel) y Slice 2 en su
+modelo A (Content Studio **de solo lectura**) están en el PR
+[Neopram/whetzy#363](https://github.com/Neopram/whetzy/pull/363), en borrador. Inteligencia académica y
+Negocio/Operaciones **no existen todavía**: salen en el lanzador como «en construcción» y no se pueden abrir. Contrato visual: `docs/Whetzy_Command_Center_Design_Spec.html`.
 
 Este documento dice qué hay, dónde está y qué falta. Lo que no he comprobado en el código lo marca
 **[sin verificar]**.
@@ -52,7 +52,7 @@ Reglas de diseño que el código cumple:
 | Contenido (`content`) | content | vivo (el actual, sin editor) |
 | Seguridad (`security`) | ops, security | vivo |
 | Usuarios (`users`) | users, reports, gdpr, log | vivo |
-| Content Studio (`contentStudio`) | — | en construcción |
+| Content Studio (`contentStudio`) | studio | vivo, solo lectura (§6) |
 | Inteligencia académica (`academic`) | — | en construcción |
 
 Las 9 pestañas originales (`metrics`, `users`, `log`, `security`, `content`, `ops`, `gdpr`, `revenue`,
@@ -106,14 +106,43 @@ Todo lo que sigue lo he leído en el código salvo lo marcado.
 
 ## 6. Content Studio: modelos de edición y decisión pendiente
 
-No hay código todavía. Tres modelos:
+Implementado el modelo A (solo lectura). Tres modelos posibles:
 
 | | A. Solo lectura | B. Borrador como PR | C. Edición directa en la base de datos |
 |---|---|---|---|
 | Qué hace | explorar el árbol, validar contra las guardas del repo, previsualizar como el alumno | A + generar un PR con el JSON cambiado | `PATCH` desde el panel |
 | Riesgo | ninguno | un PR de contenido llega a producción en el siguiente despliegue; necesita un credencial de escritura en GitHub | edita producción sin revisión ni vuelta al JSON (ver §5) |
 | Respeta «la IA propone, el humano valida» | sí | sí (el dueño fusiona) | solo si se añade un paso de revisión |
+| Estado | **hecho** (Slice 2) | sin empezar | no se construye |
 | Compatible con ADR-45 (`master` solo por el dueño) | sí | sí | **no** de forma natural |
+
+### Qué hay hecho del modelo A
+
+- **Backend** (`backend/app/services/content_studio.py`, `backend/app/api/v1/endpoints/admin_studio.py`):
+  `GET /admin/content/studio/tree` y `GET /admin/content/studio/file?path=…`, solo dueño con 2FA. No hay
+  ninguna ruta que escriba y un test lo vigila. La ruta pedida se resuelve y debe quedar dentro de
+  `content/{questions,lessons,glossary}`; un `..`, una ruta absoluta o un enlace simbólico que salga dan 404.
+- **Frontend** (`frontend/src/components/admin/ContentStudio.tsx`): árbol de ficheros por sección y carpeta
+  con filtro, lista de elementos, inspector con los avisos de validación y vista previa del alumno en ES/EN.
+  La vista previa solo dibuja `mcq` y `multiple_choice`; para cualquier otro tipo enseña los campos y lo dice.
+- **Validación:** la de `content_qa._structural_check`, ya dentro de `app/`. `scripts/check_question_bank.py`
+  **no** está en la imagen (el `Dockerfile` copia `backend/scripts`, no el `scripts/` de la raíz), así que el
+  Studio no puede ejecutar las guardas del repo en producción; esas siguen en la puerta local y el CI.
+
+### Lo que el validador dice hoy (medido el 2026-11-01, con el banco del repo)
+
+- El árbol lista 1046 ficheros (287 de preguntas, 730 de lecciones, 29 de glosario) y 12123 preguntas, las
+  mismas cifras que carga `content_loader`.
+- 9018 preguntas son de elección (`mcq`, `multiple_choice`) y se validan; 3105 son de otros tipos y salen
+  «sin validar». Que no se puedan validar no quiere decir que estén bien.
+- `content_qa` solo conoce los niveles easy/medium/hard, y el loader pone `medium` por defecto y acepta
+  `expert`. Sin alinear eso, 5335 preguntas sin nivel y 158 `expert` salían como aviso falso; el Studio
+  usa el vocabulario del loader.
+- Con eso quedan 134 avisos, 10 de ellos `CRITICAL`. De los ocho `CORRECT_IS_DUPLICATE_ES` abrí dos
+  (`q030401004`, `q040102003`): son falsos positivos de comparar sin distinguir mayúsculas
+  (`List[int]`/`list[int]`, `-D`/`-d`). Los otros seis **no los he mirado**. `q170203015` tiene 3 opciones
+  y parece un defecto real del banco **[sin confirmar con el dueño del contenido]**. Los 108
+  `PLACEHOLDER_OPTION_*` son sobre todo siglas legítimas (VM, TCP, GET); no se han revisado uno a uno.
 
 Recomendación: **A ahora, B después**, y no construir C. Razón: C rompe la regla de que el repo es la
 fuente de verdad y deja contenido servido que ningún JSON respalda. **La elección entre A y B es del
@@ -130,7 +159,7 @@ cuál manda.
 |---|---|---|
 | 0 | Defectos críticos del panel | hecho (PR #363) |
 | 1 | Shell: lanzador, ventanas, dock, paleta, enlaces profundos | hecho (PR #363) |
-| 2 | Content Studio de solo lectura | espera respuesta del dueño (§6) |
+| 2 | Content Studio de solo lectura (modelo A) | hecho (PR #363); B espera al dueño (§6) |
 | 3 | Versionado editorial | sin empezar |
 | 4 | Usuarios y confianza | sin empezar |
 | 5 | Inteligencia académica (calibración Brier/ECE, estadísticas por `question_version`, mínimos de muestra) | sin empezar |

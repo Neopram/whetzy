@@ -13,7 +13,7 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { cleanup, fireEvent, screen } from '@testing-library/react';
+import { cleanup, fireEvent, screen, waitFor } from '@testing-library/react';
 import i18n from '../i18n';
 import type { Tab } from '../components/admin/AdminTabs';
 import { openAdminTab, renderAdmin } from './adminDesk';
@@ -25,6 +25,8 @@ const CONTRACT: Record<string, Record<string, string>> = JSON.parse(
 ).endpoints;
 const BODIES = adminBodies.bodies as Record<string, unknown>;
 const USER_ID = (BODIES['/admin/users/{user_id}'] as { id: string }).id;
+// El fichero real del banco que fija el contrato (la consulta lleva su ruta codificada).
+const STUDIO_FILE = 'questions/track01_python_basics/mod0101_variables.json';
 
 afterEach(() => { cleanup(); vi.unstubAllGlobals(); });
 
@@ -84,6 +86,7 @@ describe('contrato del panel del dueño (47.9)', () => {
       adminData.authEvents(), adminData.lockouts(), adminData.deletions(),
       adminEconomy.referrals(['activated', 'credited']), adminUsers.search('test'), adminUsers.detail(USER_ID), adminUsers.log(),
       adminModeration.reports(),
+      adminData.studioTree(), adminData.studioFile(STUDIO_FILE),
     ]);
     expect(urls.sort()).toEqual(Object.keys(CONTRACT).sort());
   });
@@ -120,6 +123,15 @@ describe('contrato del panel del dueño (47.9)', () => {
       await screen.findAllByRole('heading', { level: 2 });
       await new Promise((r) => setTimeout(r, 30));
     }
+    // El Studio lee el árbol al abrirse y el fichero al elegirlo.
+    openAdminTab('studio');
+    fireEvent.click(await waitFor(() => {
+      const el = document.querySelector<HTMLButtonElement>(`[data-studio-file="${STUDIO_FILE}"]`);
+      expect(el).not.toBeNull();
+      return el!;
+    }));
+    await screen.findByText(i18n.t('command.studio.itemsTitle', { path: STUDIO_FILE }));
+    openAdminTab('users');
     fireEvent.change(screen.getByLabelText(i18n.t('admin.users.searchLabel')), { target: { value: 'test' } });
     fireEvent.click(screen.getByRole('button', { name: i18n.t('admin.users.search') }));
     fireEvent.click(await screen.findByRole('button', { name: /anabanana/ }));

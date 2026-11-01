@@ -254,6 +254,7 @@ const ADMIN_TAB_MODULE: Record<string, string> = {
   Resumen: 'overview', Crecimiento: 'overview',
   Ingresos: 'business', 'Economía': 'business',
   Contenido: 'content',
+  Estudio: 'contentStudio',
   'Operación': 'security', Seguridad: 'security',
   Usuarios: 'users', Reportes: 'users', RGPD: 'users', Registro: 'users',
 };

@@ -520,6 +520,35 @@
       "total": 1,
       "page": 1,
       "page_size": 20
+    },
+    "/admin/content/studio/tree": {
+      "files": [
+        { "path": "questions/track01_python_basics/mod0101_variables.json", "section": "questions", "size": 18423, "items": 30 },
+        { "path": "lessons/track01/sk010101.json", "section": "lessons", "size": 2310, "items": 1 }
+      ],
+      "total_files": 2,
+      "unreadable": 0
+    },
+    "/admin/content/studio/file": {
+      "path": "questions/track01_python_basics/mod0101_variables.json",
+      "section": "questions",
+      "validator": "content_qa.structural",
+      "items": [
+        {
+          "index": 0,
+          "item": {
+            "id": "q010101001", "skill_id": "sk010101", "type": "mcq", "difficulty_tier": "easy",
+            "question_es": "¿Cuál de los siguientes es un nombre de variable válido en Python?",
+            "question_en": "Which of the following is a valid variable name in Python?",
+            "options_es": ["2var", "my-var", "class", "_my_var"], "options_en": ["2var", "my-var", "class", "_my_var"],
+            "correct_index": 3,
+            "explanation_es": "Un identificador no puede empezar con un dígito.",
+            "explanation_en": "An identifier cannot start with a digit.",
+            "source": "CPython docs 3.13 — https://docs.python.org/3/reference/executionmodel.html"
+          },
+          "validation": { "checked": true, "reason": null, "issues": [] }
+        }
+      ]
     }
   }
 }

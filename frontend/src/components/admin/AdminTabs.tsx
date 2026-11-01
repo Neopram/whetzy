@@ -6,6 +6,7 @@ import { Button } from '../common/Button';
 import { ReferralClawback } from './ReferralClawback';
 import { UsersPanel } from './UsersPanel';
 import { ActionLogPanel } from './ActionLogPanel';
+import { ContentStudio } from './ContentStudio';
 import { ReportsPanel } from './ReportsPanel';
 import { BarList, Chip, DataTable, DayBars, Empty, Grid, KpiCard, Section, Stat, useFmt } from './AdminWidgets';
 import { useApi } from '../../hooks/useApi';
@@ -14,13 +15,13 @@ import { useAdminForbidden } from './forbidden';
 import styles from './AdminTabs.module.css';
 
 // 47.9: pestañas por la decisión que ayudan a tomar, no por tabla del backend.
-export type Tab = 'summary' | 'growth' | 'revenue' | 'economy' | 'content' | 'ops' | 'security' | 'gdpr' | 'users' | 'reports' | 'log';
-export const TABS: Tab[] = ['summary', 'growth', 'revenue', 'economy', 'content', 'ops', 'security', 'gdpr', 'users', 'reports', 'log'];
+export type Tab = 'summary' | 'growth' | 'revenue' | 'economy' | 'content' | 'ops' | 'security' | 'gdpr' | 'users' | 'reports' | 'log' | 'studio';
+export const TABS: Tab[] = ['summary', 'growth', 'revenue', 'economy', 'content', 'ops', 'security', 'gdpr', 'users', 'reports', 'log', 'studio'];
 export const RANGES: AdminRange[] = [7, 30, 90];
 export const SEGMENTS: AdminSegment[] = ['all', 'es', 'en'];
 export const FILTERS: Record<Tab, ('segment' | 'range')[]> = {
   summary: ['segment'], growth: ['segment', 'range'], revenue: ['segment', 'range'], economy: ['segment', 'range'],
-  content: ['segment', 'range'], ops: ['range'], security: [], gdpr: [], users: [], reports: [], log: [],
+  content: ['segment', 'range'], ops: ['range'], security: [], gdpr: [], users: [], reports: [], log: [], studio: [],
 };
 
 export interface TabProps { range: AdminRange; segment: AdminSegment; guard: <T>(p: Promise<T>) => Promise<T> }
@@ -95,6 +96,7 @@ export function WorkspaceBody({
         {tab === 'revenue' && <RevenueTab {...props} />}
         {tab === 'economy' && <EconomyTab {...props} />}
         {tab === 'content' && <ContentTab {...props} />}
+        {tab === 'studio' && <ContentStudio guard={guard} />}
         {tab === 'ops' && <OpsTab {...props} />}
         {tab === 'security' && <SecurityTab {...props} />}
         {tab === 'gdpr' && <GdprTab {...props} />}

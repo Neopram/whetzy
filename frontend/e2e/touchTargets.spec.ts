@@ -278,7 +278,7 @@ function report(allFindings: Finding[]) {
 const ADMIN_BODIES: Record<string, unknown> = JSON.parse(
   readFileSync(fileURLToPath(new URL('../src/test/fixtures/adminBodies.json', import.meta.url)), 'utf8'),
 ).bodies;
-const ADMIN_TABS = ['Resumen', 'Crecimiento', 'Ingresos', 'Economía', 'Contenido', 'Operación', 'Seguridad', 'RGPD', 'Reportes', 'Registro', 'Usuarios'];
+const ADMIN_TABS = ['Resumen', 'Crecimiento', 'Ingresos', 'Economía', 'Contenido', 'Operación', 'Seguridad', 'RGPD', 'Reportes', 'Registro', 'Usuarios', 'Estudio'];
 
 test.describe('47.9: objetivos tactiles >= 44x44px en /admin', () => {
   test.use({ viewport: VIEWPORT });
@@ -301,6 +301,14 @@ test.describe('47.9: objetivos tactiles >= 44x44px en /admin', () => {
       await waitForAnimations(page);
       allFindings.push(...await auditTargets(page, `Admin — ${tab}`));
     }
+    // El Studio con un fichero y un elemento abiertos: el árbol ya se midió arriba, aquí el inspector.
+    await openAdminTab(page, 'Estudio');
+    await page.locator('[data-studio-file^="questions/"]').first().click();
+    await page.locator('[data-studio-item]').first().click();
+    await expect(page.locator('[data-preview="choice"]')).toBeVisible();
+    await waitForAnimations(page);
+    allFindings.push(...await auditTargets(page, 'Admin — Estudio (inspector)'));
+    await openAdminTab(page, 'Usuarios');
     await page.getByLabel('Buscar por email, usuario o id').fill('test');
     await page.getByRole('button', { name: 'Buscar', exact: true }).click();
     await page.getByRole('button', { name: /anabanana/ }).click();

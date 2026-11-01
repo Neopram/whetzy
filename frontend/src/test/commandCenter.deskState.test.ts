@@ -24,7 +24,7 @@ const run = (actions: DeskAction[], from: DeskState = EMPTY_DESK) => actions.red
 describe('registro de espacios', () => {
   it('solo se abre lo que existe: Content Studio y Academic Intelligence son promesas', () => {
     expect(isOpenable('overview')).toBe(true);
-    expect(isOpenable('contentStudio')).toBe(false);
+    expect(isOpenable('academic')).toBe(false);
     expect(isOpenable('academic')).toBe(false);
     expect(isOpenable('nada')).toBe(false);
     expect(isOpenable(null)).toBe(false);
@@ -57,7 +57,7 @@ describe('ventanas', () => {
   });
 
   it('lo que no existe (o está en construcción) no se abre', () => {
-    expect(run([{ type: 'open', id: 'contentStudio' }])).toBe(EMPTY_DESK);
+    expect(run([{ type: 'open', id: 'academic' }])).toBe(EMPTY_DESK);
   });
 
   it('una pestaña de otro espacio se ignora al abrir y al cambiar', () => {
@@ -150,7 +150,7 @@ describe('recuerdo entre recargas', () => {
     expect(restoreDesk('{"windows":3}')).toBe(EMPTY_DESK);
     const s = restoreDesk(JSON.stringify({
       windows: [
-        { id: 'contentStudio', tab: 'x' },
+        { id: 'academic', tab: 'x' },
         { id: 'borrado' },
         { id: 'overview', tab: 'log', range: 5, segment: 'fr', mode: 'volando' },
         { id: 'overview' },
@@ -179,7 +179,7 @@ describe('enlace profundo', () => {
   it('lo que no existe se ignora: espacio desconocido, en construcción o pestaña de otro espacio', () => {
     expect(parseDeepLink('')).toBeNull();
     expect(parseDeepLink('?w=nada')).toBeNull();
-    expect(parseDeepLink('?w=contentStudio')).toBeNull();
+    expect(parseDeepLink('?w=academic')).toBeNull();
     expect(parseDeepLink('?w=overview&t=log')).toEqual({ id: 'overview', tab: undefined });
   });
 

@@ -1982,6 +1982,20 @@ export interface AdminTutorUsage {
   per_user: { user_id: string; email: string; tier: string | null; total_explanations: number; active_days: number }[];
   per_day: { day: string; total: number; users: number }[];
 }
+export interface StudioIssue { severity: 'CRITICAL' | 'HIGH' | 'MEDIUM' | 'LOW'; code: string; message: string }
+/** `checked: false` = no hay validador para ese tipo de pregunta; NO significa «correcta». */
+export interface StudioValidation { checked: boolean; reason: string | null; issues: StudioIssue[] }
+export interface StudioTree {
+  files: { path: string; section: 'questions' | 'lessons' | 'glossary'; size: number; items: number }[];
+  total_files: number;
+  unreadable: number;
+}
+export interface StudioFile {
+  path: string;
+  section: 'questions' | 'lessons' | 'glossary';
+  validator: string;
+  items: { index: number; item: Record<string, unknown>; validation: StudioValidation | null }[];
+}
 export interface AdminDeployInfo { alembic_head: string | null }
 export interface AdminAuthEvents { events: { id: string; user_id: string | null; action: string; result: string; ip: string | null; timestamp: string }[] }
 export interface AdminLockouts { lockouts: { email: string; ip: string | null; failed_attempts: number }[]; rule: { window_minutes: number; min_failures: number } }
@@ -2002,6 +2016,8 @@ export const adminData = {
   credits: (r: AdminRange, s: AdminSegment) => request<AdminCredits>(`/admin/economy/credits?days=${r}&${seg(s)}&limit=20`),
   parity: () => request<AdminParity>('/admin/content/parity'),
   gaps: (lang: 'es' | 'en') => request<AdminGaps>(`/admin/content/gaps?language=${lang}`),
+  studioTree: () => request<StudioTree>('/admin/content/studio/tree'),
+  studioFile: (path: string) => request<StudioFile>(`/admin/content/studio/file?path=${encodeURIComponent(path)}`),
   reportsSummary: (r: AdminRange, s: AdminSegment) => request<AdminReportsSummary>(`/admin/metrics/reports?range_days=${r}&${seg(s)}`),
   recentReports: () => request<AdminRecentReports>('/admin/reports/recent?limit=50'),
   health: () => request<AdminHealth>('/admin/ops/health'),

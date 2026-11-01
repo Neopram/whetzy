@@ -1778,12 +1778,40 @@
       },
       "contentStudio": {
         "title": "Content Studio",
-        "desc": "Explorar, editar, versionar y publicar el contenido académico."
+        "desc": "Explorar el contenido académico, validarlo y verlo como lo ve el alumno. Editar y publicar llegan después."
       },
       "academic": {
         "title": "Academic Intelligence",
         "desc": "Calibración del motor, dificultad y discriminación de cada pregunta."
       }
+    },
+    "studio": {
+      "readOnly": "Solo lectura: el contenido cambia por PR. Aquí se explora, se valida y se previsualiza.",
+      "filesTitle": "Ficheros",
+      "filter": "Filtrar ficheros",
+      "noFiles": "Ningún fichero coincide.",
+      "unreadable": "{{count}} ficheros no se pudieron leer.",
+      "itemsCount": "{{count}} elementos",
+      "section": { "questions": "Preguntas", "lessons": "Lecciones", "glossary": "Glosario" },
+      "pickFile": "Elige un fichero para ver sus elementos.",
+      "pickItem": "Elige un elemento para inspeccionarlo.",
+      "itemsTitle": "Elementos de {{path}}",
+      "warnings": "{{count}} avisos",
+      "notChecked": "sin validar",
+      "validation": {
+        "title": "Validación estructural",
+        "none": "Sin avisos.",
+        "notChecked": "No hay validador para el tipo «{{type}}». Eso no significa que la pregunta esté correcta.",
+        "caveat": "Avisos de {{validator}}. Compara las opciones sin distinguir mayúsculas: en código (-D / -d, List / list) puede avisar de duplicados que no lo son."
+      },
+      "preview": {
+        "title": "Vista previa del alumno",
+        "lang": "Idioma de la vista previa",
+        "correct": "Respuesta correcta (solo se ve en esta vista)",
+        "unsupported": "La vista previa aún no soporta el tipo «{{type}}»: se muestran los campos tal cual.",
+        "explanation": "Explicación"
+      },
+      "raw": "Ver el elemento tal como está en el fichero"
     },
     "window": {
       "minimize": "Minimizar {{name}}",

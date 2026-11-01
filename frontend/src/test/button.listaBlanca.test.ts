@@ -22,6 +22,7 @@ const PROPIOS: Record<string, Record<string, string>> = {
   },
   'components/tracks/SkillNode.tsx': { node: 'nodo de skill del camino (aria-pressed)' },
   'components/admin/AdminTabs.tsx': { tab: 'pestaña del espacio de trabajo', seg: 'segmento de filtro (aria-pressed)' },
+  'components/admin/ContentStudio.tsx': { fileRow: 'fila pulsable de un fichero de contenido (aria-current)', itemRow: 'fila pulsable de un elemento del fichero (aria-current)' },
   'components/command/Launcher.tsx': { card: 'tarjeta de módulo del lanzador' },
   'components/command/Dock.tsx': { item: 'ventana abierta en el dock (aria-current)' },
   'pages/PracticeScreen.tsx': { mode: 'tarjeta de modo de práctica, en relieve (Pressable)' },

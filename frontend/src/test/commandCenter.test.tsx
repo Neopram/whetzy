@@ -61,7 +61,7 @@ describe('lanzador', () => {
       expect(c.disabled).toBe(ws.status === 'planned');
       if (ws.status === 'planned') expect(c).toHaveTextContent(i18n.t('command.launcher.planned'));
     }
-    expect(WORKSPACES.filter((w) => w.status === 'live')).toHaveLength(5);
+    expect(WORKSPACES.filter((w) => w.status === 'live')).toHaveLength(6);
   });
 
   it('no abre nada hasta que se pide: ninguna petición de datos salvo el estado del servicio', async () => {
@@ -173,7 +173,7 @@ describe('paleta de comandos', () => {
     render(<AdminScreen />);
     fireEvent.keyDown(window, { key: 'k', ctrlKey: true });
     const input = await screen.findByRole('combobox');
-    fireEvent.change(input, { target: { value: 'studio' } });
+    fireEvent.change(input, { target: { value: 'intelligence' } });
     expect(screen.queryAllByRole('option')).toHaveLength(0);
     expect(screen.getByRole('status')).toHaveTextContent(i18n.t('command.palette.empty'));
   });

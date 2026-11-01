@@ -27,7 +27,7 @@ export const WORKSPACES: Workspace[] = [
   { id: 'content', icon: 'base_conocimiento', tabs: ['content'], status: 'live' },
   { id: 'security', icon: 'servidor_rayo', tabs: ['ops', 'security'], status: 'live' },
   { id: 'users', icon: 'auditoria', tabs: ['users', 'reports', 'gdpr', 'log'], status: 'live' },
-  { id: 'contentStudio', icon: 'docs_codigo', tabs: [], status: 'planned' },
+  { id: 'contentStudio', icon: 'docs_codigo', tabs: ['studio'], status: 'live' },
   { id: 'academic', icon: 'aprendizaje_medalla', tabs: [], status: 'planned' },
 ];
 

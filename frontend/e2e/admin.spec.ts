@@ -141,3 +141,26 @@ for (const width of [390, 1280]) {
     }
   });
 }
+
+// Slice 2 (Content Studio, solo lectura): el árbol, el inspector con la validación y la vista
+// previa del alumno, con la misma regla que las demás pantallas del panel: axe limpio y sin
+// desbordar a 390 px. Los datos son los del contrato compartido (`adminBodies.json`).
+for (const width of [390, 1280]) {
+  test(`Content Studio: árbol, inspector y vista previa, axe limpio (${width} px)`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 });
+    await registerUser(page, { username: uniqueUsername('e2e_studio_'), displayName: 'Dueño' });
+    await serveAdminBodies(page);
+    await page.goto('/admin');
+    await openAdminModule(page, 'contentStudio');
+    await page.locator('[data-studio-file^="questions/"]').first().click();
+    await page.locator('[data-studio-item]').first().click();
+    await expect(page.locator('[data-preview="choice"]')).toBeVisible();
+    await expect(page.getByText(/undefined|NaN/)).toHaveCount(0);
+    await waitForAnimations(page);
+    const axe = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa']).analyze();
+    expect(axe.violations, formatViolations(axe.violations)).toHaveLength(0);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+    // Solo lectura: nada de lo que hay en pantalla guarda.
+    await expect(page.getByRole('button', { name: /guardar|publicar|save|publish/i })).toHaveCount(0);
+  });
+}

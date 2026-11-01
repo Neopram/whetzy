@@ -1778,12 +1778,40 @@
       },
       "contentStudio": {
         "title": "Content Studio",
-        "desc": "Explore, edit, version and publish academic content."
+        "desc": "Explore academic content, validate it and see it the way a learner does. Editing and publishing come later."
       },
       "academic": {
         "title": "Academic Intelligence",
         "desc": "Engine calibration, difficulty and discrimination of each question."
       }
+    },
+    "studio": {
+      "readOnly": "Read-only: content changes through a PR. Here you explore, validate and preview.",
+      "filesTitle": "Files",
+      "filter": "Filter files",
+      "noFiles": "No file matches.",
+      "unreadable": "{{count}} files could not be read.",
+      "itemsCount": "{{count}} items",
+      "section": { "questions": "Questions", "lessons": "Lessons", "glossary": "Glossary" },
+      "pickFile": "Pick a file to see its items.",
+      "pickItem": "Pick an item to inspect it.",
+      "itemsTitle": "Items in {{path}}",
+      "warnings": "{{count}} warnings",
+      "notChecked": "not validated",
+      "validation": {
+        "title": "Structural validation",
+        "none": "No warnings.",
+        "notChecked": "There is no validator for type “{{type}}”. That does not mean the question is correct.",
+        "caveat": "Warnings from {{validator}}. It compares options case-insensitively: in code (-D / -d, List / list) it can flag duplicates that are not."
+      },
+      "preview": {
+        "title": "Learner preview",
+        "lang": "Preview language",
+        "correct": "Correct answer (only shown in this view)",
+        "unsupported": "The preview does not support type “{{type}}” yet: the fields are shown as they are.",
+        "explanation": "Explanation"
+      },
+      "raw": "Show the item as it is in the file"
     },
     "window": {
       "minimize": "Minimize {{name}}",
