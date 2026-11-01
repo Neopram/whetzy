@@ -1,0 +1,49 @@
+{
+  "reviewer": "revisor-2",
+  "lote": 8,
+  "bids": ["d0691", "d0679", "d0647", "d0629", "d0279", "d0666", "d0212"],
+  "verdicts": [
+    {
+      "bid": "d0691",
+      "defecto": false,
+      "severidad": "ninguna",
+      "motivo": "La respuesta correcta (aplicar parches al software de la base de datos) es la única que RDS automatiza y la explicación la respalda. Los distractores son tareas de la capa de aplicación. No se detectan fallos."
+    },
+    {
+      "bid": "d0679",
+      "defecto": false,
+      "severidad": "ninguna",
+      "motivo": "AWS Artifact es la única opción que revisa, acepta y consulta acuerdos con AWS, tanto en una cuenta como en una organización. Los distractores son servicios con funciones propias y bien definidas. Las vecinas tratan hechos distintos (informes, CloudTrail, GuardDuty). No se detectan fallos."
+    },
+    {
+      "bid": "d0647",
+      "defecto": false,
+      "severidad": "ninguna",
+      "motivo": "La ruta predeterminada de Amazon ML divide la fuente de forma secuencial, 70 % para entrenar y 30 % para evaluar, y la respuesta lo recoge. Los distractores son incorrectos: validación en tres partes, muestra aleatoria de mitad y mitad, o evaluar con los datos de entrenamiento. No se detectan fallos."
+    },
+    {
+      "bid": "d0629",
+      "defecto": true,
+      "severidad": "major",
+      "motivo": "Gemela exacta: el mismo enunciado y las mismas cuatro opciones aparecen como vecina q110101mc020 con la misma respuesta. Además la correcta es la única en sentido positivo (los tres distractores describen resultados negativos) y también la más corta, lo que la delata por forma."
+    },
+    {
+      "bid": "d0279",
+      "defecto": true,
+      "severidad": "minor",
+      "motivo": "Contenido correcto: los blobs archivados se listan y sus propiedades y etiquetas se leen sin rehidratar. Pero la correcta está delatada por forma: tres de las cuatro opciones empiezan por 'No' y la correcta es la única que empieza por 'Sí'."
+    },
+    {
+      "bid": "d0666",
+      "defecto": true,
+      "severidad": "major",
+      "motivo": "Gemela exacta: el enunciado y las cuatro opciones son idénticos a la vecina q110301mc016, con la misma respuesta (crear un alias que apunte a una versión). Son dos ítems que comprueban el mismo hecho."
+    },
+    {
+      "bid": "d0212",
+      "defecto": true,
+      "severidad": "major",
+      "motivo": "Plantilla y relleno con defectos de idioma: 'Copia seguridad' y 'Almacenamiento' son opciones de una sola palabra o de relleno genérico. Las opciones ES son telegráficas y agramaticales ('Capacidad máquinas aprender', 'Programación reglas según la especificación'). La correcta es la única bien formada y la más larga, así que queda delatada por forma. La respuesta es correcta, pero el ítem no mide conocimiento."
+    }
+  ]
+}

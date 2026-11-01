@@ -427,7 +427,7 @@ async def test_security_logs_are_kept_90_days_and_fingerprints_30(db_session: As
     deleted = await purge_security_logs(db_session, NOW)
     assert deleted == {
         "login_attempts": 1, "audit_log": 1, "user_sessions": 1, "device_fingerprints": 1,
-        "campaign_clicks_browser": 1,
+        "campaign_clicks_browser": 1, "admin_action_log_ip": 0, "analytics_events": 0,
     }
     for model in (LoginAttempt, AuditLog, UserSession, DeviceFingerprint):
         assert len((await db_session.execute(select(model))).scalars().all()) == 1
@@ -436,6 +436,32 @@ async def test_security_logs_are_kept_90_days_and_fingerprints_30(db_session: As
     assert (clicks[0].user_agent, clicks[0].referrer) == (None, None)
     assert (clicks[1].user_agent, clicks[1].referrer) == ("UA", "https://ref")
     assert await purge_security_logs(db_session, NOW) == dict.fromkeys(deleted, 0)
+
+
+async def test_admin_log_keeps_the_row_but_not_the_ip_after_90_days(db_session: AsyncSession, monkeypatch):
+    """P0-C: la fila es la prueba de qué hizo el titular; su IP sigue la regla de
+    90 días (ADR-58). La analítica propia solo caduca si el titular fija un plazo."""
+    from app.models.admin import AdminActionLog
+    from app.models.analytics import AnalyticsEvent
+    from app.services.periodic import purge_security_logs
+
+    u = _user()
+    db_session.add(u)
+    await db_session.flush()
+    for days in (91, 89):
+        when = NOW - timedelta(days=days)
+        db_session.add(AdminActionLog(actor_id=u.id, action="view", ip="198.51.100.1", created_at=when))
+        db_session.add(AnalyticsEvent(user_id=u.id, event_type="quiz_started", properties={}, created_at=when))
+    await db_session.flush()
+
+    deleted = await purge_security_logs(db_session, NOW)
+    assert (deleted["admin_action_log_ip"], deleted["analytics_events"]) == (1, 0)
+    rows = (await db_session.execute(select(AdminActionLog).order_by(AdminActionLog.created_at))).scalars().all()
+    assert [r.ip for r in rows] == [None, "198.51.100.1"]
+
+    monkeypatch.setattr("app.core.config.settings.ANALYTICS_EVENTS_RETENTION_DAYS", 90)
+    assert (await purge_security_logs(db_session, NOW))["analytics_events"] == 1
+    assert len((await db_session.execute(select(AnalyticsEvent))).scalars().all()) == 1
 
 
 def test_privacy_policy_states_the_retention_the_code_applies():

@@ -30,6 +30,9 @@ EXPECTED_SECTIONS = {
     "responses",
     "badges",
     "question_reports",
+    # P0-C (2026-11-01): el resto de tablas del alumno y qué se dejó fuera.
+    "tables",
+    "export_meta",
 }
 
 
@@ -96,7 +99,7 @@ class TestEnvelope:
         resp = await client.get(f"{BASE}/data", headers=auth_headers)
         data = resp.json()
         assert set(data) == EXPECTED_SECTIONS
-        for key in EXPECTED_SECTIONS - {"profile"}:
+        for key in EXPECTED_SECTIONS - {"profile", "tables", "export_meta"}:
             assert data[key] == []
 
     @pytest.mark.asyncio

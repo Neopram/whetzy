@@ -415,6 +415,30 @@ const PANTALLAS: Pantalla[] = [
     abre: async (p) => { await expect(p.getByTestId('home-next')).toBeVisible(); },
     listo: '[data-testid="home-next"]',
   },
+  // 53.18 (ADR-89): las pantallas sin maqueta que no tenían captura, con el lenguaje neón.
+  { id: 'estadisticas', signedIn: true, url: '/', abre: async (p) => { await expect(p.getByTestId('home-next')).toBeVisible(); await goto(p, 'stats'); }, listo: 'h1' },
+  {
+    id: 'cartera', signedIn: true, url: '/',
+    extra: async (p) => {
+      await p.route('**/api/v1/economy/balance', (r) => json(r, { balance: 120, currency: 'credits', expires_in_days: 365 }));
+      await p.route('**/api/v1/economy/prices', (r) => json(r, {
+        credit_value_usd: 0.01, learning_monthly_cap: 500,
+        grifos: [{ event: 'lesson_completed', credits: 5, cap: 'daily' }],
+        sumideros: [{ item: 'streak_freeze', cost: 50 }],
+      }));
+      await p.route('**/api/v1/economy/referral/code', (r) => json(r, { code: 'ANA-1234', share_url: 'https://whetzy.com/r/ANA-1234' }));
+    },
+    abre: async (p) => { await expect(p.getByTestId('home-next')).toBeVisible(); await goto(p, 'wallet'); },
+    listo: '[data-testid="wallet-balance"]',
+  },
+  { id: 'legal', signedIn: false, url: '/privacy', abre: async () => {}, listo: 'h1' },
+  {
+    id: 'estado', signedIn: false, url: '/status',
+    extra: async (p) => { await p.route('**/health/**', (r) => json(r, { status: 'ready' })); },
+    abre: async () => {}, listo: 'h1',
+  },
+  { id: 'evidencia', signedIn: false, url: '/evidence', abre: async () => {}, listo: 'h1' },
+  { id: 'borrar-cuenta', signedIn: true, url: '/delete-account', abre: async () => {}, listo: 'h1' },
 ];
 
 for (const lang of ['es', 'en'] as const) {

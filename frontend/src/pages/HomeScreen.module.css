@@ -422,3 +422,36 @@
 }
 
 .streakLine[data-lit] .flameState { color: var(--le-success-text); }
+
+/* ── Escritorio (53.22, panel 40 del dueño) ─────────────────────────────
+   Tres filas: «Tu preparación» y «Tu siguiente paso»; «Tu estado» con el progreso por
+   dominio abierto; racha y misiones. Mismos datos y mismos componentes que en móvil. */
+@media (min-width: 64rem) {
+  /* Ancho propio (sin tocar `.app-content`): ensanchar el contenedor global hacía saltar
+     el marco entero al entrar y salir de Inicio (CLS 0,23 en el e2e). */
+  .screen {
+    width: min(76rem, calc(100vw - 4rem));
+    margin-inline: calc((100% - min(76rem, calc(100vw - 4rem))) / 2);
+    display: grid;
+    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+    align-items: stretch;
+    gap: var(--le-space-md);
+    padding-inline: var(--le-space-lg);
+  }
+
+  .head {
+    align-content: center;
+    padding: var(--le-space-xl);
+    border: 1px solid var(--le-neon-line);
+    border-radius: var(--le-radius-card);
+    background: var(--le-card-bg);
+    box-shadow: var(--le-shadow-inset), var(--le-neon-glow);
+  }
+
+  .head > .decor { top: 50%; right: var(--le-space-xl); width: 11rem; transform: translateY(-50%); }
+  .head > :not(.decor) { max-width: 60%; }
+
+  .state,
+  .strip,
+  .screen > [id='home-missions'] { grid-column: 1 / -1; }
+}

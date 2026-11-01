@@ -2281,6 +2281,15 @@ Respondió: «Idéntico es todo lo que describes».
 | 4 | **Pantallas sin maqueta.** No pueden ser idénticas a nada. El dueño decide si las genera él con el mismo estilo o si se derivan y se le enseñan **antes** de construirlas. **Eligió B, derivarlas (2026-10-31).** Se hace una lámina por flujo en `docs/design/neon/derivadas/`, con su HTML y su PNG (`scripts/disenio/render_laminas.cjs`). Una lámina aprobada pasa a ser la maqueta de esas pantallas. Lo mismo vale para el tema claro y para el escritorio de las pantallas de la app: las láminas 00–03 solo existen a 390 px y en oscuro. | Inventario en `docs/design/neon/README.md` |
 | 5 | **Una oleada por flujo**, en el orden del alumno (plan de la serie 53), cada una con su comparación y con `check-deployed` al fusionar. | ADR-86 |
 
+## ADR-89 — Control total del dueño para cerrar la serie 53: las pantallas sin maqueta se construyen con el lenguaje neón, sin lámina previa (DUEÑO, 2026-10-31; enmienda ADR-88 #4)
+
+El dueño escribió el 2026-10-31, tras fusionar el #387: «procede con todo hasta el final, deja los test para el final, hazlo lo más rápido y perfecto posible […] toma el control total y todas las decisiones».
+
+| # | Decisión | Fuente |
+|---|---|---|
+| 1 | **Sin lámina previa.** Para las 25 pantallas que no tienen maqueta, la lámina derivada que aprobaba el dueño (ADR-88 #4) la sustituye la propia pantalla, construida con el lenguaje neón que ya fijan las láminas 00–03 y D1. El brief de ese lenguaje, con sus reglas, va al PR. Las decisiones de forma las toma la sesión y quedan declaradas en el PR, pantalla por pantalla. | Mensaje del dueño del 2026-10-31 |
+| 2 | **Sigue en pie todo lo demás:** <br>- los datos reales y ADR-60; <br>- AA; <br>- no quitar información ni funciones (lo largo va tras «Más información»); <br>- `master` lo fusiona el dueño (ADR-45). | ADR-45, ADR-60, ADR-88 #2 |
+| 3 | **Pruebas al final, no fuera:** la oleada se prueba entera antes del PR. Eso incluye Vitest, `tsc`, oxlint, `check_docs`, la suite visual con axe y la comparación de capturas. | CLAUDE.md, «Evidencia ejecutable o no pasó» |
 
 ## ADR-90 — Modelos de autoría y revisión: Haiku 5.5 escribe y revisa bajo la puerta G1 (PROPUESTA, 2026-10-31; pendiente de firma del dueño)
 
@@ -2356,3 +2365,52 @@ lección; la lección corta no se toca.
 
 **Bloqueos.** Cualquier cambio de esquema, migración, cargador o pantalla (Fase 5 del plan) exige
 `[S1] NECESITO` en el issue #89 y aviso a la sesión de la serie 53 (dueña de la UI de Lección).
+
+## ADR-93 — Sistema visual v3: Manrope, escala 32/24/18/16/14/12/11, paleta y estados; sin barra de escritorio (DUEÑO, 2026-10-31; enmienda ADR-87 #3, #4 y #6)
+
+Decisiones que el dueño dio en el chat de la sesión `youthful-allen` y transcribió en `docs/design/neon/v3/README.md` (rama `claude/youthful-allen-i8k7zb-neon-v3`). En `dreamy-faraday` las mandó aplicar («procede») y descartó la barra superior de escritorio («descartalo Barra superior de escritorio»).
+
+| # | Decisión | Dónde |
+|---|---|---|
+| 1 | **Navegación:** la barra inferior sigue con 5 pestañas (Hoy, Rutas, Practicar, Ranking, Tú), sin «Tienda». **Sin barra superior de escritorio:** la app sigue siendo de una columna. | `BottomNav.tsx`, sin cambios |
+| 2 | **Manrope** es la única familia de la interfaz, alojada en local (`@fontsource-variable/manrope` 5.3.0) y sin CDN. Inter queda instalada solo para `scripts/generate-icons.mjs`, porque el icono y el logo oficiales no se tocan. | `global.css`, `--le-font` |
+| 3 | **Escala:** H1 32 · H2 24 · H3 de tarjeta 18 · secundario 16 · texto 14 · auxiliar 12 · etiquetas 11 (`--le-fs-3xl … xs`). Titulares a 800, que es el máximo de Manrope (`--le-fw-black`). | `design-tokens.css` |
+| 4 | **Paleta:** <br>- superficie `#101A30` y tarjetas `#121E35` (`--le-card`, aparte de `--le-surface-2` para que los escalones s1→s3 sigan distinguiéndose); <br>- bordes `#1D477A`; <br>- azul `#087BFF` y violeta `#885BFF`; <br>- texto `#F3F6FF` y `#A3B2CC`. <br>Fondo `#0A0E1A` y cian `#00D5FF`, sin cambios. | `design-tokens.css` |
+| 5 | **Estados (oscuro):** <br>- en desarrollo `#20C5F5`; <br>- fuerte `#20D99A`; <br>- evidencia insuficiente `#F16B73`; <br>- sin practicar `#8491A8`; <br>- en espera `#64748B`. <br>El rojo no indica «no practicado». En claro, los mismos papeles con tonos que pasan AA sobre blanco. | `--le-band-*` |
+| 6 | **Radios:** tarjeta principal 20 (`--le-radius-card`); estándar 16 y botón 12, sin cambios. | `design-tokens.css` |
+
+## ADR-94 — Vender el resultado, no la receta: qué se publica del motor adaptativo (DUEÑO, 2026-11-01; enmienda ADR-71 y ADR-80 §E)
+
+El dueño dio la regla el 2026-11-01: «debes vender la superioridad del resultado, no revelar la receta que lo produce […]. No publicaría cómo funciona internamente, qué algoritmos utiliza, cómo combina sus señales ni cómo calcula sus estimaciones.» Y pidió el texto del landing, que se aplica aquí (ES y EN nativos; el lema también se traduce: «Aprende. Demuestra. Evoluciona.»).
+
+| # | Decisión | Dónde |
+|---|---|---|
+| 1 | **Se publica:** el aprendizaje adaptativo y qué aporta, la evaluación personalizada, el seguimiento del progreso, la identificación de debilidades y **las limitaciones metodológicas** (qué no puede concluir). **No se publica:** los nombres de los algoritmos, fórmulas, pesos y umbrales, cómo se seleccionan y secuencian las preguntas, la calibración y los parámetros, ni la arquitectura del motor. | Tabla del dueño |
+| 2 | **Landing**, en el orden del dueño: hero → demo → preparación adaptativa → evaluación (con los tres estados por dominio) → certificaciones → precios → filosofía y confianza → CTA. Titular «No solo estudies. Sabe dónde estás.» y «No te vendemos la ilusión de estar listo». Fuera el «75 %», que era el objetivo de acierto del selector (ADR-71 lo permitía como parámetro fijo; ya no) y la tarjeta «Algoritmos publicados». | `LandingScreen.tsx`, `landing.*` |
+| 3 | **`/evidence` se queda como página de transparencia, sin receta:** qué mide Whetzy, qué no puede concluir, de dónde salen las preguntas y dónde vamos por detrás. Salen el inventario de modelos, los parámetros, la calibración, el benchmark y las cifras del simulador (`lib/engineSim.ts` y su test). | `EvidenceScreen.tsx`, `evidence.*` |
+| 4 | **Textos del alumno sin nombres de modelo:** informe de dominio, preparación, política de privacidad (misma información, sin nombrar los modelos: es texto legal, ADR-55, y va a la fecha de la política) y las claves huérfanas de Elo en Hoy y Perfil. | `report.method`, `readiness.ctaSubtitle`, `legal.privacyL3` |
+| 5 | **Blog:** los dos artículos que contaban la receta (motor y fórmula del repaso) se reescriben, en los dos idiomas, hablando del resultado y de las limitaciones, con slug nuevo y sin nombres: `how-whetzy-adapts` y `reviews-at-the-right-time`. La comparativa deja de nombrar BKT y FSRS. Decisión del dueño: reescribir, no retirar. Los slugs antiguos dejan de existir. | `content/blog/**` |
+| 6 | **Se queda privado, y puede nombrar los modelos:** el repo, los docs internos, el panel de administración y la documentación técnica. Lo vigila `publicCopy.sinReceta`: ningún texto i18n del alumno (salvo `admin`) ni ningún artículo del blog nombra un algoritmo, y la landing no publica el umbral. | `publicCopy.sinReceta.test.ts` |
+| 7 | **Tres niveles:** público (qué consigue el alumno y por qué es distinto), privado (algoritmos, parámetros, lógica de selección, metodología interna) y validación (resultados, calidad de las evaluaciones y evidencia de que el sistema funciona; se publican las conclusiones, no el método). | Tabla del dueño |
+
+## ADR-95 — Command Center: sin escritura en producción, costes de IA con fuente verificable y módulos futuros condicionados (DUEÑO, 2026-11-01; transcrita)
+
+Decisiones que el dueño dio en el chat de la sesión del Command Center (`wonderful-pasteur`) el 2026-11-01, después de revisar el PR #363 (fusionado ese mismo día), y sus respuestas a cuatro preguntas de la sesión. La sesión las transcribe; el dueño confirma su fidelidad al fusionar este PR (mismo procedimiento que el ADR-61). Se numera 95 porque el 94 lo tomó la serie 53 ese día.
+
+| # | Decisión | Dónde |
+|---|---|---|
+| 1 | **Modelo B rechazado por ahora.** El Content Studio mantiene el flujo por parche descargable (`git apply`). **Sin permisos de escritura sobre producción y sin capacidad de crear PR directamente desde el Command Center.** El propietario conserva el control de los cambios (refuerza ADR-45). | `docs/COMMAND_CENTER.md` §6 |
+| 2 | **Contabilidad, SEO y experimentos, pospuestos.** No se construye ningún panel sin fuentes de datos verificables; no se inventan métricas ni se usan estimaciones como si fueran datos. | filas 54.3–54.5 |
+| 3 | **Costes de IA: instrumentación prioritaria.** Registrar proveedor, modelo, tokens de entrada y salida, latencia, errores y coste **cuando exista una fuente de precios verificable**. Sin históricos ni costes inventados. | fila 54.1 |
+| 4 | **Esas capacidades no salen de la visión del Command Center**: quedan documentadas como módulos pendientes de integración y condicionadas a disponer de fuentes fiables. | filas 54.3–54.6, `docs/COMMAND_CENTER.md` §7 |
+| 5 | **El Command Center crece según las necesidades reales de Whetzy**, no por acumular pestañas, gráficos o funcionalidades. Criterio para aceptar cualquier fila futura: qué decisión concreta ayuda a tomar y con qué dato verificable. | `docs/COMMAND_CENTER.md` §7 |
+| 6 | **Se registra la serie 54.** No existía (la más alta era la 53 y ADR-54 es el catálogo 32 × 10); el dueño pidió «continuar con el alcance aprobado de la serie 54» y eligió que la cree la sesión con este contenido. | `docs/AUTONOMOUS_STATE.md` §54 |
+| 7 | **Un bloque por vez** (palabras del dueño). Cómo lo aplica la sesión, y eso es interpretación suya: un PR por bloque, y la instrumentación (54.1) no empieza hasta que se fusione el bloque documental (54.0). | procedimiento |
+| 8 | **El registro de llamadas a un LLM no guarda a la persona**: sin `user_id`, y tampoco el texto del prompt ni de la respuesta. Solo la llamada (proveedor, modelo, tokens, latencia, error, coste). El coste por usuario, si hace falta, sigue saliendo de `tutor_usage`. | fila 54.1 |
+| 9 | **El primer bloque solo registra**: sin pantalla nueva. La lectura en Operación es la fila 54.2, y solo cuando haya datos que mirar. | filas 54.1 y 54.2 |
+
+**Qué NO queda decidido (y por tanto no se hace):**
+- **Los precios.** El repo no tiene ninguna tabla de precios de LLM. Los aporta el dueño con su fuente y su fecha; hasta entonces el coste se guarda como `NULL`, nunca como 0 ni como estimación. La sesión no los escribe de memoria.
+- **Retención de `llm_calls`.** No se incluye ninguna purga en 54.1; la tabla crece como mucho al ritmo de `LLM_DAILY_CALL_LIMIT` por proceso. Se revisa si el volumen lo pide.
+- **Coste por persona exacto** (guardar `user_id`): rechazado por ahora (#8). Si se quisiera, es un bloque aparte con cambio en la política de privacidad y borrado en cascada.
+- **Qué fuente concreta** desbloquea cada fila 54.3–54.6 (una integración contable, Search Console, una plataforma de experimentos…): la elige el dueño.

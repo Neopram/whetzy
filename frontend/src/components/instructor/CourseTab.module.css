@@ -18,9 +18,11 @@
 }
 
 .form {
-  background-color: var(--le-surface);
+  background-color: var(--le-card-bg);
   padding: 1.5rem;
-  border-radius: 8px;
+  border: 1px solid var(--le-neon-line);
+  border-radius: var(--le-radius-card);
+  box-shadow: var(--le-shadow-inset), var(--le-neon-glow);
   margin-bottom: 2rem;
   display: flex;
   flex-direction: column;
@@ -40,7 +42,7 @@
 }
 
 .formGroup label {
-  font-weight: 500;
+  font-weight: var(--le-fw-semibold);
   color: var(--le-text);
   font-size: var(--le-fs-base);
 }
@@ -48,19 +50,18 @@
 .formGroup input,
 .formGroup textarea {
   padding: 0.75rem;
-  border: 1px solid var(--le-border);
-  border-radius: 4px;
+  border: 1px solid var(--le-neon-line);
+  border-radius: var(--le-radius-lg);
   font-size: var(--le-fs-field);
   font-family: inherit;
-  background-color: var(--le-bg);
+  background-color: var(--le-s1);
   color: var(--le-text);
 }
 
 .formGroup input:focus-visible,
 .formGroup textarea:focus-visible {
   outline: none;
-  border-color: var(--le-brand);
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--le-brand) 35%, transparent);
+  border-color: var(--le-neon-line-strong);
 }
 
 .coursesList {
@@ -69,15 +70,16 @@
 }
 
 .courseCard {
-  background-color: var(--le-surface);
+  background-color: var(--le-card-bg);
   padding: 1.5rem;
-  border-radius: 8px;
-  border: 1px solid var(--le-border);
-  transition: box-shadow 0.2s ease;
+  border-radius: var(--le-radius-card);
+  border: 1px solid var(--le-neon-line);
+  box-shadow: var(--le-shadow-inset), var(--le-neon-glow);
+  transition: border-color 0.2s ease;
 }
 
 .courseCard:hover {
-  box-shadow: var(--le-shadow-md);
+  border-color: var(--le-neon-line-strong);
 }
 
 .courseHeader {
@@ -97,9 +99,9 @@
 
 .status {
   padding: 0.4rem 0.8rem;
-  border-radius: 20px;
+  border-radius: var(--le-radius-full);
   font-size: var(--le-fs-sm);
-  font-weight: 600;
+  font-weight: var(--le-fw-semibold);
   text-transform: uppercase;
   white-space: nowrap;
 }
@@ -141,12 +143,12 @@
   font-size: var(--le-fs-sm);
   color: var(--le-text-secondary);
   text-transform: uppercase;
-  font-weight: 600;
+  font-weight: var(--le-fw-semibold);
 }
 
 .stats span {
   font-size: var(--le-fs-lg);
-  font-weight: 700;
+  font-weight: var(--le-fw-bold);
   color: var(--le-text);
 }
 

@@ -689,6 +689,156 @@ Archivos disjuntos garantizados. Pueden correr como workers simultáneos
 
 | 43.8 | **0** | Puerta «lista para pruebas»:… | DONE — #239 → §T (6) | → §T (6) |
 
+### D.2 Filas DONE archivadas el 2026-10-31 (compactación del ledger, serie 55)
+
+Se movieron tal cual desde `AUTONOMOUS_STATE.md`; su ID, su título y su puntero siguen aquí.
+
+| 11.6 | 3 | Tiempo hasta primera pregunta < 60 s contra prod con 4G si… | **DONE** | `5e306fb` → §T |
+
+| 19.11 | **1** | Moderación de UGC mínima (App Store 1.2/1.2.1) | **DONE** | `395d20f` → §T |
+
+| 19.12 | **2** | Borrado de cuenta con purga real a los 30 días (textos leg… | **DONE** | `b2e3159` → §T |
+
+| 23.1 | **1** | Auditoría E2E por idioma: cada pantalla, email, push, PDF/… | **DONE** | `c0a5af6` → §T |
+
+| 23.4 | **3** | **Segmento en el admin**: filtrable por idioma | **DONE** | → §N |
+
+| 23.5 | **1** | Las dos guardias de i18n daban números falsos y la que cit… | **DONE** | `d991fe4` → §T |
+
+| 24.7 | **2** | Panel de certificación: readiness por dominio (18.1), simu… | **DONE** | → §T |
+
+| 28.2 | **4** | Quality gate pipeline para instructores… | **DONE** | → §T |
+
+| 28.9 | **3** | Kit de reclutamiento de instructores… | **DONE** | → §T |
+
+| 29.0 | **1** | Schema: `credit_ledger`, `promo_codes`… | **DONE** | → §T |
+
+| 29.1 | **1** | Servicio de créditos `services/economy/credits.py`: abono… | **DONE** | → §T |
+
+| 29.2 | **1** | Tabla de grifos y sumideros versionada en… | **DONE** | → §T |
+
+| 29.3 | **2** | Referidos: código permanente por usuario, enlace… | **DONE** | `89eb7a7` → §T |
+
+| 29.6 | **2** | Admin (en 22.1): economía (emitidos/gastados/caducados, ra… | **DONE** | → §T |
+
+| 29.7 | **3** | Reactivación automática: job de 14 días de inactividad | **DONE** | → §T |
+
+| 29.8 | **3** | **UI**: wallet, referidos, canje de códigos | **DONE** | → §N |
+
+| 30.4 | **1** | `npm run build` estaba en rojo y nadie lo vio: el prerende… | **DONE** | `be07294` → §T |
+
+| 30.5 | **2** | El script `build` ya no corría `tsc -b` (`8a0dce0`) | **DONE** | `5c3ab12` → §T |
+
+| 30.9 | **0** | Login válido devolvía a la landing (cookie cross-site + ho… | **DONE** | `395e8a1` → §T |
+
+| 31.4 | **0** | Migración sin datos dejó sin preguntas a los usuarios con… | **DONE** | `1225a29` → §T |
+
+| 31.7 | **0** | Pausa de sesiones autónomas y cierre, 2026-09-30 →… | **DONE** | → §T |
+
+| 31.9 | **0** | 229 ejecutables gratis o imposibles reparados; corrige el… | **DONE** | → §T |
+
+| 32.3 | **2** | «¿Por qué esta pregunta?»: el scheduler devuelve sus razon… | **DONE** | `d92e164` → §T |
+
+| 32.4 | **2** | La lección bloquea el quiz (decisión del dueño 2026-09-27) | **DONE** | `b860e83` → §T |
+
+| 34.11 | **1** | Hallazgos de comportamiento vistos al rediseñar (no son es… | **DONE** | `be2e83b` → §T |
+
+| 34.12 | **2** | Plural e idioma en la UI: `HomeScreen.tsx` sin `count`… | **DONE** | `772fe5d` → §T |
+
+| 34.1 | **0** | Devolver el estilo a las 13 pantallas rotas: por fichero,… | **DONE** | `e58b6b2` → §T |
+
+| 34.2 | **1** | **Un solo juego de tokens**: una sola fuente… | **DONE** | → §V |
+
+| 34.3 | **1** | Componentes base al estilo de la landing: `Button`, `Card`… | **DONE** | → §V |
+
+| 34.5 | **1** | Aprendizaje: Home, Tracks, Lesson y Quiz (con Monaco, WhyB… | **DONE** | → §T |
+
+| 34.6 | **2** | **Progreso y social**: Profile, Stats, League, Duel, Readine… | **DONE** | → §V |
+
+| 34.7 | **2** | **Resto**: Admin, Instructor, Marketplace, Legal, Evidence,… | **DONE** | → §V |
+
+| 34.8 | **2** | Regresión visual: Playwright con capturas por ruta (ES/EN ×… | **DONE** | → §V |
+
+| 35.1 | **1** | Comparativa pública verificada en la landing: solo cifras… | **DONE…** | → §T |
+
+| 35.4 | **2** | Ligas opt-in visible: interruptor en la propia pantalla de… | **DONE** | → §T |
+
+| 35.8 | **2** | Cada deploy de Railway deja ~1 min de 502/503. Medido 2026… | **DONE** | → §T |
+
+| 35.9 | **2** | El nivel 2 (`ci_local.sh`) corría sobre el árbol y quedaba… | **DONE** | `7fe4303` → §T |
+
+| 37.14 | **1** | track13 (ciberseguridad) tiene enunciados repetidos: 87,9 %… | **DONE** | `fbf9baf` → §T |
+
+| 37.16 | **1** | La correcta es la opción más larga. Medido 2026-09-25 sobre… | **DONE** | `46764ff` → §T |
+
+| 37.18 | **1** | Banco de simulacro reservado: `"pool": "simulacro"`; ningu… | **DONE** | → §T |
+
+| 37.19 | **1** | Formato de examen del proveedor: AIF-C01 65 Q / 90 min (re… | **DONE** | `764b06b` → §T |
+
+| 37.22 | **1** | ISC2 CC al outline del 2026-09-01 (CAT 100–125 ítems; D2 G… | **DONE** | `84fb47c` → §T |
+
+| 37.20 | **1** | Métricas de producto con meta (ADR-53 §8): D1 ≥ 15 %, D7 ≥… | **DONE** | → §T |
+
+| 37.25 | **1** | Piloto de autoría (ADR-59): 10 ítems de una skill de track… | **DONE** | → §T |
+
+| 39.0 | **0** | Producción caída 09:35–10:48 UTC tras `ec97405`… | **DONE** | → §T |
+
+| 39.28 | **0** | Segunda familia de coletillas («como concepto principal» 9… | **DONE** | → §T |
+
+| 39.30 | **1** | Datos personales en el contenido: `l260101` enseñaba el no… | **DONE** | → §T |
+
+| 39.31 | **2** | `user_meets_tier` no mira `subscription_expires_at` | **DONE** | `749e07f` → §T |
+
+| 39.32 | **3** | `test_rag_self_retrieval` tarda ~28 min (cuadrático en el… | **DONE** | `8934dd2` → §T |
+
+| 39.34 | **2** | Texto de UI del cupo Free (ES/EN) antes de encender… | **DONE** | `e754b50` → §T |
+
+| 39.35 | **0** | El limitador de peticiones de producción fallaba en abiert… | **DONE** | `95cdfbf` → §T |
+
+| 39.36 | **1** | `options_en` escritas en español en track21 (194 preguntas… | **DONE** | → §T |
+
+| 39.39 | **1** | Lección/quiz desalineados: 90 casos en 7 tracks… | **DONE** | (2026-09-29) → §N |
+
+| 39.40 | **2** | `check_originality.py` ciego a `code` (39.27) | **DONE** | (2026-09-29) → §N |
+
+| 39.41 | **1** | 19 `sql_exec` que un alumno con SQL correcto no podía aprobar | **DONE** | → §N |
+
+| 39.42 | **2** | track43 mod4301: 45 de 75 preguntas eran relleno molde… | **DONE** | → §I |
+
+| 39.14 | **3** | Plantilla de lección con formato (ADR-50d) | **DONE** | `4e8d941` → §T |
+
+| 39.25 | **1** | MLA-C01 retirado: ampliar track43 sin reestructurar | **DONE** | `a6fe453` → §T |
+
+| 39.24 | **1** | AI-900 retirado: track45 a AI-901 | **DONE** | `7522e23` → §T |
+
+| 49.1 | **1** | Oleada 1: marcas y mapa; Hoy, Preparación, UiKit | **DONE** | → §V |
+
+| 49.2 | **2** | Oleada 2a: marcas en el resumen del quiz (celdas de la sesió… | **DONE** | → §V |
+
+| 49.3 | **2** | Oleada 3: landing sobre Evidencia y sin comparativa; la llev… | **DONE** | → §V |
+
+| 50.1 | **1** | OG con el titular nuevo; zoom de iOS (ningún `<input>` < 16… | **DONE** | → §V |
+
+| 50.7 | **1** | ADR-83: examen certificador desbloqueable con 3.000… | **DONE** — #353 | → §W |
+
+| 51.1 | **1** | Banda en el servidor (`core/mastery.evidence_band`), solo… | **DONE** — #351 | → §W |
+
+| 51.2 | **1** | Simulador del motor entero con alumnos sintéticos de… | **DONE** — #352 | → §W |
+
+| 51.3 | **1** | Métricas (falso «Fuerte», θ, FSRS, Elo) y puerta `slow` | **DONE** — #352 | → §W |
+
+| 51.5 | **2** | Registrar política y R de FSRS por respuesta; evaluación… | **DONE** — #360 | → §W |
+
+| 51.6 | **2** | Retirar la rama DKT heurística del A/B (dueño: opción B) | **DONE** — #360 | → §W |
+
+| 51.7 | **3** | `/evidence` con el informe del simulador | **DONE** — #360 | → §W |
+
+| 52.0 | **1** | Dirección: 10 pantallas, las 27 restantes y la landing | **DONE** — #358 | → §W |
+
+| 52.1 | **1** | Tokens: superficies 0–3, cristal tras `data-fx` y… | **DONE** — #358 | → §W |
+
+| 52.3 | **1** | 0 marco común (las 64 capturas, una vez) · 1–8 Hoy, Rutas… | **DONE** — #359 | → §W |
+
 ## E. Criterio completo de filas TODO/BLOCKED
 
 **11.9** (PARCIAL — **no lanzo 100 VUs contra prod sin un humano delante**): El script ya estaba listo y parametrizado (`backend/load-tests/k6-smoke.js`, `--env BASE_URL=... --env P95_BUDGET_MS=500`); lo que falta es solo ejecutarlo. **Decision de dueno: no se ejecuta en una sesion desatendida.** El backend corre en el free tier de Railway, **el deploy es manual** y este mismo backend acabo de estar caido 3 dias (H.1) esperando a un humano; tumbarlo con 100 VUs sin nadie que pueda redesplegar es un riesgo asimetrico, y la metrica no la consume nadie todavia (0 usuarios reales, H.10). **Lo que si se midio, que ademas cambia el diagnostico:** una sonda ligera y secuencial desde este PC daba p50 334-401 ms y p95 720-1.312 ms, con un outlier de **11,8 s** en `/glossary/track01` — parecia incumplir el presupuesto. Pero `GET /metrics` (la instrumentacion de 6.3) **responde en prod**, y el histograma del servidor dice otra cosa: `/glossary/track01` 10 req **todas <= 50 ms** (sum 0,313 s, media 31 ms) - `/progress/dashboard` 13 req, 12 <= 100 ms y **p95 <= 250 ms** (sum 0,827 s, media 64 ms) - `/auth/me` 15 req, 8 <= 25 ms, **p95 <= 50 ms**. O sea: **el tiempo de servidor no es el problema**; lo que medi desde aqui es RTT + TLS sin reutilizar conexion (TCP connect a Railway: 72-82 ms, x5 medidas) mas el edge. **Dos salvedades que impiden cantar victoria:** (1) esto es con ~1 usuario concurrente, y el criterio es **con 100 VUs**, que sigue sin demostrarse; (2) los contadores de `/metrics` ven menos peticiones de las que envie (10 de 30, 13 de 30, 15 de 30), asi que **hay mas de una instancia detras del dominio** y el histograma es una muestra de la que respondio al scrape, no el total. Para cerrarla: correr el k6 desde un host cercano a la region de Railway (o desde la propia Railway) con un humano mirando, y leer el p95 de `/metrics` despues, no el del cliente

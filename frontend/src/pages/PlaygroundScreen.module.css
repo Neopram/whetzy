@@ -1,45 +1,60 @@
+/* 53.18 (lenguaje neón): barra propia (‹, título centrado, ⚙), pestañas en píldora,
+   editor y salida en tarjetas con la línea neón. */
 .screen {
   display: flex;
   flex-direction: column;
   min-height: 100dvh;
-  padding: 0 16px 24px;
+  padding: 0 var(--le-space-md) var(--le-space-xl);
   background: var(--le-bg);
   color: var(--le-text);
 }
 
+/* La barra de la app se oculta (`data-own-bar`): esta va pegada arriba, en cristal. */
 .header {
-  display: flex;
+  position: sticky;
+  top: env(safe-area-inset-top, 0px);
+  z-index: 2;
+  display: grid;
+  grid-template-columns: 44px 1fr auto;
   align-items: center;
-  gap: 12px;
-  padding: 16px 0 8px;
+  gap: var(--le-space-sm);
+  padding: var(--le-space-xs) 0;
+  margin-bottom: var(--le-space-xs);
+  background: var(--le-glass-bg);
+  backdrop-filter: var(--le-glass-filter);
+  -webkit-backdrop-filter: var(--le-glass-filter);
 }
 
 .backBtn {
-  background: none;
-  border: none;
-  color: var(--le-text);
-  font-size: var(--le-fs-lg);
+  display: grid;
+  place-items: center;
+  min-width: 44px;
+  min-height: 44px;
+  border: 1px solid var(--le-neon-line);
+  border-radius: var(--le-radius-full);
+  background: var(--le-s1);
+  color: var(--le-brand-text);
+  font-size: var(--le-fs-xl);
+  line-height: var(--le-lh-tight);
   cursor: pointer;
-  padding: 4px 8px;
-  border-radius: 8px;
-  transition: background 0.15s;
-  min-width: 44px; min-height: 44px; /* 34.3: medía 33 px de ancho */
 }
 
 .backBtn:hover {
-  background: var(--le-surface-2);
+  border-color: var(--le-neon-line-strong);
 }
 
 .title {
-  font-size: var(--le-fs-lg);
-  font-weight: 700;
   margin: 0;
+  text-align: center;
+  font-size: var(--le-fs-lg);
+  font-weight: var(--le-fw-bold);
+  line-height: var(--le-lh-tight);
 }
 
 .runtimeTabs {
   display: flex;
-  gap: 8px;
-  margin-bottom: 12px;
+  gap: var(--le-space-xs);
+  margin-bottom: var(--le-space-sm);
 }
 
 .tab {
@@ -47,25 +62,26 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 6px;
-  padding: 10px 12px;
-  border-radius: 10px;
-  border: 2px solid var(--le-border);
-  background: var(--le-surface);
+  gap: var(--le-space-xs);
+  min-height: 44px;
+  padding: var(--le-space-xs) var(--le-space-sm);
+  border-radius: var(--le-radius-full);
+  border: 1px solid var(--le-neon-line);
+  background: var(--le-s1);
   color: var(--le-text-secondary);
   font-size: var(--le-fs-sm);
-  font-weight: 600;
+  font-weight: var(--le-fw-semibold);
   cursor: pointer;
-  transition: all 0.2s;
+  transition: border-color 0.2s;
 }
 
 .tab:hover {
-  border-color: var(--le-brand);
+  border-color: var(--le-neon-line-strong);
 }
 
 .tabActive {
-  border-color: var(--le-brand);
-  background: var(--le-brand);
+  border-color: transparent;
+  background: var(--le-cta-bg);
   color: var(--le-text-inverse);
 }
 
@@ -78,10 +94,11 @@
 }
 
 .editorContainer {
-  border-radius: 12px;
+  border-radius: var(--le-radius-lg);
   overflow: hidden;
-  border: 1px solid var(--le-border);
-  margin-bottom: 12px;
+  border: 1px solid var(--le-neon-line);
+  box-shadow: var(--le-neon-glow);
+  margin-bottom: var(--le-space-sm);
 }
 
 .editorLoading {
@@ -99,8 +116,8 @@
 
 .controls {
   display: flex;
-  gap: 8px;
-  margin-bottom: 12px;
+  gap: var(--le-space-xs);
+  margin-bottom: var(--le-space-sm);
   /* Monaco pinta capas absolutas (.lines-content, fondo #1E1E1E) más grandes que
      su caja; axe las veía detrás de Historial, que es transparente, y daba
      1,66:1. La fila va por encima y con el fondo de la página. */
@@ -112,73 +129,82 @@
 .grow { flex: 1; }
 
 .outputPanel {
-  border-radius: 12px;
-  border: 1px solid var(--le-border);
-  background: var(--le-surface);
-  padding: 12px 16px;
+  border-radius: var(--le-radius-card);
+  border: 1px solid var(--le-neon-line);
+  background: var(--le-card-bg);
+  box-shadow: var(--le-shadow-inset), var(--le-neon-glow);
+  padding: var(--le-space-sm) var(--le-space-md);
   min-height: 80px;
-  margin-bottom: 12px;
+  margin-bottom: var(--le-space-sm);
 }
 
 .outputHeader {
-  font-size: var(--le-fs-sm);
-  font-weight: 700;
+  margin-bottom: var(--le-space-xs);
+  color: var(--le-brand-text);
+  font-size: var(--le-fs-xs);
+  font-weight: var(--le-fw-bold);
   text-transform: uppercase;
   letter-spacing: var(--le-ls-caps);
-  color: var(--le-text-muted);
-  margin-bottom: 8px;
 }
 
 .stdOutput {
   margin: 0;
   white-space: pre-wrap;
   word-break: break-word;
-  font-family: 'JetBrains Mono', 'Fira Code', monospace;
+  font-family: var(--le-font-mono);
   font-size: var(--le-fs-sm);
   line-height: var(--le-lh-normal);
   color: var(--le-text);
 }
 
 .errorOutput {
-  margin: 0 0 8px;
+  margin: 0 0 var(--le-space-xs);
   white-space: pre-wrap;
   word-break: break-word;
-  font-family: 'JetBrains Mono', 'Fira Code', monospace;
+  font-family: var(--le-font-mono);
   font-size: var(--le-fs-sm);
   line-height: var(--le-lh-normal);
-  color: var(--le-red);
+  color: var(--le-danger-text);
+}
+
+/* Salida vacía: la pieza 3D centrada y una línea. */
+.emptyOutput {
+  display: grid;
+  justify-items: center;
+  gap: var(--le-space-xs);
 }
 
 .placeholder {
   margin: 0;
-  color: var(--le-text-muted);
+  color: var(--le-text-secondary);
   font-size: var(--le-fs-base);
-  font-style: italic;
+  text-align: center;
 }
 
 .historyPanel {
-  border-radius: 12px;
-  border: 1px solid var(--le-border);
-  background: var(--le-surface);
-  padding: 16px;
+  border-radius: var(--le-radius-card);
+  border: 1px solid var(--le-neon-line);
+  background: var(--le-card-bg);
+  box-shadow: var(--le-shadow-inset), var(--le-neon-glow);
+  padding: var(--le-space-md);
 }
 
 .historyHeader {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: 12px;
+  margin-bottom: var(--le-space-sm);
 }
 
 .historyHeader h2 {
   margin: 0;
-  font-size: var(--le-fs-base);
-  font-weight: 700;
+  font-size: var(--le-fs-md);
+  font-weight: var(--le-fw-bold);
 }
 
 .historyActions {
   display: flex;
-  gap: 8px;
+  gap: var(--le-space-xs);
   align-items: center;
 }
 
@@ -191,8 +217,8 @@ button.dangerText { color: var(--le-danger-text); }
   color: var(--le-text-secondary);
   font-size: var(--le-fs-base);
   cursor: pointer;
-  padding: 4px 8px;
-  border-radius: 6px;
+  padding: var(--le-space-2xs) var(--le-space-xs);
+  border-radius: var(--le-radius-sm);
   min-width: 44px;
   min-height: 44px;
 }
@@ -220,15 +246,16 @@ button.dangerText { color: var(--le-danger-text); }
 .historyRestore {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--le-space-xs);
   width: 100%;
-  padding: 10px 4px;
+  min-height: 44px;
+  padding: var(--le-space-xs) var(--le-space-2xs);
   background: none;
   border: none;
   color: var(--le-text);
   cursor: pointer;
   text-align: left;
-  border-radius: 6px;
+  border-radius: var(--le-radius-sm);
   transition: background 0.15s;
 }
 
@@ -243,7 +270,7 @@ button.dangerText { color: var(--le-danger-text); }
 
 .historyCode {
   flex: 1;
-  font-family: 'JetBrains Mono', 'Fira Code', monospace;
+  font-family: var(--le-font-mono);
   font-size: var(--le-fs-sm);
   overflow: hidden;
   text-overflow: ellipsis;
@@ -254,7 +281,7 @@ button.dangerText { color: var(--le-danger-text); }
 .historyTime {
   flex-shrink: 0;
   font-size: var(--le-fs-xs);
-  color: var(--le-text-muted);
+  color: var(--le-text-secondary);
 }
 
 /* 43.7: abierto desde una lección. */
@@ -264,6 +291,7 @@ button.dangerText { color: var(--le-danger-text); }
   align-items: center;
   justify-content: space-between;
   gap: var(--le-space-sm);
+  margin-bottom: var(--le-space-xs);
   font-size: var(--le-fs-sm);
-  color: var(--le-text-muted);
+  color: var(--le-text-secondary);
 }

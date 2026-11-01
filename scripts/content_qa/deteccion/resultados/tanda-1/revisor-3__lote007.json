@@ -1,0 +1,22 @@
+{
+ "reviewer": "revisor-3",
+ "lote": 7,
+ "bids": ["d0194", "d0156", "d0225", "d0176", "d0077", "d0086", "d0255", "d0709", "d0661", "d0657", "d0491", "d0399", "d0193", "d0229", "d0137"],
+ "verdicts": [
+  {"bid": "d0194", "defecto": true, "severidad": "major", "motivo": "Gemela de q460102_012: mismo hecho (serverless para cargas impredecibles o en picos frente a grupo dedicado) con la misma respuesta correcta."},
+  {"bid": "d0156", "defecto": true, "severidad": "major", "motivo": "Plantilla: enunciado y cuatro opciones de relleno compartidos con decenas de ítems (sesgo, esquemas, SageMaker...). La correcta es la unica con contenido y la mas larga; la explicacion no aporta nada especifico."},
+  {"bid": "d0225", "defecto": true, "severidad": "major", "motivo": "Opciones de una palabra o sin contenido ('Database', 'Storage', 'VMs only'). La correcta 'Fast execution' no define Container Instances, y la explicacion afirma algo (no gestionar VMs) que la opcion no dice. Plantilla 'What is X?'."},
+  {"bid": "d0176", "defecto": true, "severidad": "major", "motivo": "Plantilla identica a d0156 (misma respuesta y mismas cuatro opciones) aplicada a 'Normalizacion y diseno de esquemas'. La correcta es la unica con contenido y la mas larga."},
+  {"bid": "d0077", "defecto": true, "severidad": "major", "motivo": "Plantilla 'In the context of X, which statement is correct?' con las mismas cuatro opciones de relleno. La correcta es la unica que nombra el tema y la mas larga: delatada por forma."},
+  {"bid": "d0086", "defecto": true, "severidad": "major", "motivo": "Plantilla 'A solutions architect evaluates X...' con distractores absurdos (logotipo, tutoriales, opinion del CEO). La correcta es la unica defendible: delatada por contenido."},
+  {"bid": "d0255", "defecto": false, "severidad": "ninguna", "motivo": "Codigo correcto: solo se imprime 'done'. Distractores plausibles y explicacion coherente con el codigo."},
+  {"bid": "d0709", "defecto": false, "severidad": "ninguna", "motivo": "La optimizacion bayesiana aprovecha resultados previos. Los distractores (aleatoria, cuadricula, repetir al mejor) son otros metodos o incorrectos; longitudes equilibradas."},
+  {"bid": "d0661", "defecto": false, "severidad": "ninguna", "motivo": "Orden correcto (configurar intenciones, probar en consola, publicar version con alias, desplegar). Distractores claramente erroneos."},
+  {"bid": "d0657", "defecto": false, "severidad": "ninguna", "motivo": "Respuesta correcta (llamar a la API de Rekognition desde Lambda sobre imagenes en S3). Ningun distractor es tambien correcto."},
+  {"bid": "d0491", "defecto": true, "severidad": "major", "motivo": "Forma delatada: tres opciones empiezan por 'Only' y la correcta es la unica que empieza por 'Both'. El contenido es correcto y la explicacion coherente."},
+  {"bid": "d0399", "defecto": true, "severidad": "minor", "motivo": "La correcta es la unica con clausula justificativa ('so they aren't tied...') y la mas larga: delacion leve por forma. Contenido correcto."},
+  {"bid": "d0193", "defecto": true, "severidad": "major", "motivo": "Duplicado de q460401_035 (mismo enunciado y mismas cuatro opciones en ingles). Plantilla 'primary function of X' con distractores absurdos. La explicacion anade el motor Spark, que el enunciado no menciona."},
+  {"bid": "d0229", "defecto": true, "severidad": "major", "motivo": "Opciones de una palabra ('Database', 'Containers'). La correcta es la unica en forma verbal ('Distribute traffic') frente a sustantivos: delatada por forma. Plantilla 'What is X?'."},
+  {"bid": "d0137", "defecto": true, "severidad": "major", "motivo": "Plantilla 'What is an important limitation...' con las mismas cuatro opciones de relleno en todos los vecinos. La correcta es generica y no especifica de Despliegue de modelos; la explicacion no anade contenido."}
+ ]
+}

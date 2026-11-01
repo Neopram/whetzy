@@ -5,49 +5,81 @@ Versioning: [Semantic Versioning](https://semver.org/)
 
 ---
 
-## [Unreleased] — 2026-10-31 (277 preguntas de certificación rehechas)
+## [Unreleased] — 2026-11-01 (Panel del dueño: Command Center)
 
 **ES**
 
-- 277 preguntas de práctica de MLA-C01, AZ-900, AI-901 y DP-900 eran plantillas vacías («¿Cómo se integra X con
-  otros componentes del ecosistema?») con opciones que nadie elegiría, como «el color del logotipo del servicio».
-  Se han reescrito desde la documentación oficial de AWS y Microsoft Learn, que se enlaza como fuente.
-- Ninguna opción en inglés de AZ-900, AI-901 ni DP-900 lleva ya palabras en español.
+- El panel de administración es ahora un escritorio de ventanas, con paleta de comandos (Ctrl/⌘ K) y enlaces directos a cada sección. Solo lo ve el dueño.
+- Contenido: se puede explorar el banco, validarlo, verlo como lo vería el alumno y preparar una corrección como parche descargable. El panel no guarda ni publica nada.
+- Nueva sección de calibración del motor y de preguntas por versión; cuando hay pocos datos, lo dice.
+- Todas las secciones del panel exigen la verificación en dos pasos.
 
 **EN**
 
-- 277 practice questions in MLA-C01, AZ-900, AI-901 and DP-900 were empty templates ("How does X integrate with
-  other components of the ecosystem?") with options nobody would pick, such as "the color of the service logo".
-  They have been rewritten from the official AWS and Microsoft Learn documentation, which is linked as their source.
-- No English option in AZ-900, AI-901 or DP-900 carries Spanish words any more.
+- The admin panel is now a desktop of windows, with a command palette (Ctrl/⌘ K) and direct links to each section. Only the owner sees it.
+- Content: the question bank can be explored, validated, previewed the way a learner sees it, and a fix can be prepared as a downloadable patch. The panel saves and publishes nothing.
+- New section on engine calibration and on questions by version; when there is little data, it says so.
+- Every section of the panel requires two-step verification.
 
-## [Unreleased] — 2026-10-30 (9 preguntas nuevas de AZ-900)
+## [Unreleased] — 2026-11-01 (Pulidos de accesibilidad)
 
 **ES**
 
-- Microsoft Azure Fundamentals (AZ-900) suma 9 preguntas de práctica nuevas (almacenamiento, costes, gobierno,
-  Resource Manager y Resource Graph): ahora hay 304. Salen de la documentación oficial de Azure, que se enlaza como
-  fuente. Con esto, las 11 certificaciones tienen al menos 300 preguntas de práctica.
+- Las etiquetas apagadas y las insignias del catálogo se leen mejor, y los enlaces de la página de inicio son más fáciles de tocar en el móvil.
 
 **EN**
 
-- Microsoft Azure Fundamentals (AZ-900) gains 9 new practice questions (storage, costs, governance, Resource Manager
-  and Resource Graph), for 304 in total. They come from the official Azure documentation, which is linked as their
-  source. With this, all 11 certifications have at least 300 practice questions.
+- Muted labels and the catalogue badges are easier to read, and the links on the home page are easier to tap on mobile.
 
-## [Unreleased] — 2026-10-30 (34 preguntas nuevas de PCEP)
+## [Unreleased] — 2026-11-01 (Inicio en ordenador)
 
 **ES**
 
-- PCEP (Python Institute) suma 34 preguntas de práctica nuevas: ahora hay 301. Salen de la documentación oficial de
-  Python, que se enlaza como fuente; casi todas muestran código cuya salida se comprobó ejecutándolo, y 5 son
-  ejercicios para completar y ejecutar en el navegador.
+- En ordenador, Hoy se reorganiza en tres filas: tu preparación y lo siguiente que toca, tu estado con el progreso por dominio ya abierto, y tu racha y misiones.
+- En el móvil no cambia nada.
 
 **EN**
 
-- PCEP (Python Institute) gains 34 new practice questions, for 301 in total. They come from the official Python
-  documentation, which is linked as their source; almost all of them show code whose output was checked by running
-  it, and 5 are exercises you complete and run in the browser.
+- On a computer, Today is laid out in three rows: your preparation and what comes next, your state with progress per domain already open, and your streak and missions.
+- Nothing changes on mobile.
+
+## [Unreleased] — 2026-11-01 (Página de inicio y transparencia renovadas)
+
+**ES**
+
+- La página de inicio estrena titular, una sección sobre cómo se evalúa lo que sabes y un botón para explorar las certificaciones.
+- «Evidencia» pasa a ser una página de transparencia: qué mide Whetzy, qué no puede concluir y de dónde salen las preguntas.
+- Dos artículos del blog se han reescrito y tienen una dirección nueva.
+
+**EN**
+
+- The home page gets a new headline, a section on how what you know is assessed and a button to explore certifications.
+- "Evidence" becomes a transparency page: what Whetzy measures, what it can't conclude and where the questions come from.
+- Two blog articles were rewritten and have a new address.
+
+## [Unreleased] — 2026-10-31 (Nueva tipografía y colores de estado)
+
+**ES**
+
+- Toda la app usa la tipografía Manrope, con una escala de tamaños más contenida.
+- Los estados de tus habilidades tienen colores nuevos: «en desarrollo» en cian, «fuerte» en verde, «evidencia insuficiente» en rojo suave y «sin practicar» en gris.
+
+**EN**
+
+- The whole app now uses the Manrope typeface, with a tighter type scale.
+- Skill states have new colours: "developing" in cyan, "strong" in green, "insufficient evidence" in soft red and "not practised" in grey.
+
+## [Unreleased] — 2026-10-31 (Toda la app con el diseño neón)
+
+**ES**
+
+- Onboarding, prueba de nivel, liga, duelos, perfiles, estadísticas, cartera, pago, certificado, examen de ruta, informe, evidencia, playground, proyectos, catálogo, instructor, páginas legales, estado, borrar cuenta, admin y preparación: el mismo diseño neón que el resto.
+- La prueba de nivel se puede dejar a mitad y volver a Hoy.
+
+**EN**
+
+- Onboarding, placement test, league, duels, profiles, stats, wallet, checkout, certificate, track exam, report, evidence, playground, projects, catalogue, instructor, legal pages, status, delete account, admin and readiness: the same neon design as the rest.
+- The placement test can be left halfway to go back to Today.
 
 ## [Unreleased] — 2026-10-31 (Certificación con el diseño aprobado)
 
@@ -144,6 +176,50 @@ Versioning: [Semantic Versioning](https://semver.org/)
 - On desktop, the home page keeps the proportions of the approved design at any screen width.
 - The home page has more light: blue glows, the lit phone and the 3D art at full size.
 - The main button across the app becomes a cyan-to-blue gradient.
+
+## [Unreleased] — 2026-10-31 (277 preguntas de certificación rehechas)
+
+**ES**
+
+- 277 preguntas de práctica de MLA-C01, AZ-900, AI-901 y DP-900 eran plantillas vacías («¿Cómo se integra X con
+  otros componentes del ecosistema?») con opciones que nadie elegiría, como «el color del logotipo del servicio».
+  Se han reescrito desde la documentación oficial de AWS y Microsoft Learn, que se enlaza como fuente.
+- Ninguna opción en inglés de AZ-900, AI-901 ni DP-900 lleva ya palabras en español.
+
+**EN**
+
+- 277 practice questions in MLA-C01, AZ-900, AI-901 and DP-900 were empty templates ("How does X integrate with
+  other components of the ecosystem?") with options nobody would pick, such as "the color of the service logo".
+  They have been rewritten from the official AWS and Microsoft Learn documentation, which is linked as their source.
+- No English option in AZ-900, AI-901 or DP-900 carries Spanish words any more.
+
+## [Unreleased] — 2026-10-30 (9 preguntas nuevas de AZ-900)
+
+**ES**
+
+- Microsoft Azure Fundamentals (AZ-900) suma 9 preguntas de práctica nuevas (almacenamiento, costes, gobierno,
+  Resource Manager y Resource Graph): ahora hay 304. Salen de la documentación oficial de Azure, que se enlaza como
+  fuente. Con esto, las 11 certificaciones tienen al menos 300 preguntas de práctica.
+
+**EN**
+
+- Microsoft Azure Fundamentals (AZ-900) gains 9 new practice questions (storage, costs, governance, Resource Manager
+  and Resource Graph), for 304 in total. They come from the official Azure documentation, which is linked as their
+  source. With this, all 11 certifications have at least 300 practice questions.
+
+## [Unreleased] — 2026-10-30 (34 preguntas nuevas de PCEP)
+
+**ES**
+
+- PCEP (Python Institute) suma 34 preguntas de práctica nuevas: ahora hay 301. Salen de la documentación oficial de
+  Python, que se enlaza como fuente; casi todas muestran código cuya salida se comprobó ejecutándolo, y 5 son
+  ejercicios para completar y ejecutar en el navegador.
+
+**EN**
+
+- PCEP (Python Institute) gains 34 new practice questions, for 301 in total. They come from the official Python
+  documentation, which is linked as their source; almost all of them show code whose output was checked by running
+  it, and 5 are exercises you complete and run in the browser.
 
 ## [Unreleased] — 2026-10-31 (portada nueva y brillo neón en todas las tarjetas)
 

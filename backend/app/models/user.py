@@ -45,7 +45,13 @@ class User(Base):
     )
 
     is_premium: Mapped[bool] = mapped_column(Boolean, default=False, nullable=False)
+    # Resultado, no interruptor: lo escribe `account_lifecycle` a partir de la
+    # suspensión, el borrado pendiente y la purga (P0-A, 2026-11-01).
     is_active: Mapped[bool] = mapped_column(Boolean, default=True, nullable=False)
+    # Suspensión del back-office (44.2). Aparte de `is_active` para que recuperar
+    # la cuenta durante la gracia de un borrado no levante una suspensión.
+    suspended_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+    suspended_reason: Mapped[str | None] = mapped_column(String(500), nullable=True)
     is_admin: Mapped[bool] = mapped_column(Boolean, default=False, nullable=False)
     email_verified: Mapped[bool] = mapped_column(Boolean, default=False, nullable=False)
     language: Mapped[str] = mapped_column(String(2), default="es", nullable=False)
@@ -136,6 +142,10 @@ class User(Base):
 
         return self.is_admin or self.is_owner or user_meets_tier(self, "creator")
     role: Mapped[str] = mapped_column(String(32), default="user", nullable=False)
+    # P0-D (2026-11-01): cuenta de pruebas o del equipo. No cuenta en las métricas
+    # de negocio del panel (MRR, de pago, conversión, bajas). La marca el titular
+    # (acción `mark_internal`); el dueño queda fuera siempre por su rol.
+    is_internal: Mapped[bool] = mapped_column(Boolean, default=False, server_default=false(), nullable=False)
 
     # Onboarding (24.3 / 34.11): índice de la opción elegida en cada pregunta
     # de segmento (0-2). NULL = no respondido. Se usa para decidir el primer

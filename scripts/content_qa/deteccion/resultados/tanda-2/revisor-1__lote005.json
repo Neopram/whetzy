@@ -1,0 +1,22 @@
+{
+  "reviewer": "revisor-1",
+  "lote": 5,
+  "bids": ["d0730", "d0112", "d0621", "d0097", "d0195", "d0116", "d0667", "d0126", "d0668", "d0139", "d0704", "d0645", "d0569", "d0124", "d0699"],
+  "verdicts": [
+    {"bid": "d0730", "defecto": true, "severidad": "major", "motivo": "Gemela: la vecina q110204mc002 ('What is Amazon Kendra?') comprueba el mismo hecho (Kendra es un servicio de búsqueda empresarial con ML que entiende lenguaje natural) con la misma respuesta correcta."},
+    {"bid": "d0112", "defecto": true, "severidad": "major", "motivo": "Plantilla: la respuesta correcta 'Reduces operational complexity and improves process efficiency' y los tres distractores genéricos se repiten idénticos en la mayoría de vecinas de otros temas; la opción correcta no es específica de los modelos NoSQL."},
+    {"bid": "d0621", "defecto": false, "severidad": "ninguna", "motivo": "Correcta respaldada por la documentación (movimiento, transformación y control); distractores claramente incorrectos; idiomas correctos."},
+    {"bid": "d0097", "defecto": true, "severidad": "major", "motivo": "Plantilla: la respuesta 'Through standard APIs, native connectors, and managed messaging services' es idéntica en varias vecinas sobre productos distintos; la pregunta no comprueba nada específico del producto."},
+    {"bid": "d0195", "defecto": true, "severidad": "major", "motivo": "Plantilla: la opción correcta es el mismo texto genérico reutilizado en varias vecinas de productos distintos; describir Power BI como almacenamiento automatizado y escalable es forzado, y el distractor 'se enfoca exclusivamente en visualización' es defendible."},
+    {"bid": "d0116", "defecto": true, "severidad": "major", "motivo": "Gemela: la vecina q460301_022 pregunta lo mismo sobre Cosmos DB con la misma respuesta correcta; además la respuesta correcta es la plantilla genérica repetida en varias vecinas."},
+    {"bid": "d0667", "defecto": false, "severidad": "ninguna", "motivo": "La respuesta correcta (evaluar AgentCore) es la recomendación pedida; los distractores son incorrectos; no hay gemela directa de este hecho en el banco."},
+    {"bid": "d0126", "defecto": true, "severidad": "major", "motivo": "Idioma: options_en contiene texto en español ('BD according to the specification', 'Orquestar contenedores', 'Monitoreo', 'Crear VMs'); además la coletilla 'according to the specification' es plantilla que delata los distractores."},
+    {"bid": "d0668", "defecto": false, "severidad": "ninguna", "motivo": "La integración nativa de la base administrada con AgentCore Gateway es la respuesta correcta; la opción de Agents Classic con grupo de acciones requiere código de enlace, así que es incorrecta."},
+    {"bid": "d0139", "defecto": true, "severidad": "major", "motivo": "Plantilla: la misma pregunta con las mismas cuatro opciones aparece en varias vecinas de otros temas; la correcta es la única opción con contenido real y la explicación es circular (no dice por qué la opción es la correcta)."},
+    {"bid": "d0704", "defecto": true, "severidad": "major", "motivo": "Gemela: la vecina q060305002 pregunta literalmente lo mismo (diferencia entre precision y recall); además la correcta es la única definición completa con porcentajes, la más larga, y se delata por forma."},
+    {"bid": "d0645", "defecto": false, "severidad": "ninguna", "motivo": "Correcta (el modelo apenas distingue las clases) bien respaldada por la explicación; distractores incorrectos; idiomas correctos."},
+    {"bid": "d0569", "defecto": false, "severidad": "ninguna", "motivo": "Modelado rápido es la herramienta correcta de Data Wrangler; los distractores describen herramientas que no entrenan modelo, son incorrectos."},
+    {"bid": "d0124", "defecto": true, "severidad": "major", "motivo": "Idioma: options_en está en español ('Monitorear VMs según la especificación', 'Gestionar redes', 'Crear BD', 'Gestionar recursos'); además la vecina q4401017 tiene exactamente el mismo enunciado 'Purpose of Resource Manager?' (gemela)."},
+    {"bid": "d0699", "defecto": false, "severidad": "ninguna", "motivo": "EBS persiste tras detener la instancia y el instance store no; distractores incorrectos; idiomas correctos."}
+  ]
+}

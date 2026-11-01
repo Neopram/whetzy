@@ -82,6 +82,7 @@ def _create_token(
     token_type: TokenType,
     expires_delta: timedelta,
     jwt_version: int = 1,
+    sid: uuid.UUID | None = None,
 ) -> str:
     now = datetime.now(UTC)
     to_encode: dict[str, Any] = {
@@ -91,6 +92,11 @@ def _create_token(
         "exp": now + expires_delta,
         "jvs": jwt_version,
     }
+    # B8 (P0-B): la sesión (`user_sessions`) a la que pertenece el token. Con
+    # ella, revocar una sesión cierra esa sesión de verdad; sin `sid` (tokens de
+    # antes de este cambio) no hay sesión que mirar y vale hasta que caduque.
+    if sid is not None:
+        to_encode["sid"] = str(sid)
     key, algorithm = _signing_config()
     return jwt.encode(to_encode, key, algorithm=algorithm)
 
@@ -99,9 +105,10 @@ def create_access_token(
     subject: str | uuid.UUID,
     expires_delta: timedelta | None = None,
     jwt_version: int = 1,
+    sid: uuid.UUID | None = None,
 ) -> str:
     delta = expires_delta or timedelta(minutes=settings.ACCESS_TOKEN_EXPIRE_MINUTES)
-    return _create_token(subject, "access", delta, jwt_version)
+    return _create_token(subject, "access", delta, jwt_version, sid)
 
 
 def create_unsubscribe_token(subject: str | uuid.UUID) -> str:
@@ -122,9 +129,10 @@ def create_refresh_token(
     subject: str | uuid.UUID,
     expires_delta: timedelta | None = None,
     jwt_version: int = 1,
+    sid: uuid.UUID | None = None,
 ) -> str:
     delta = expires_delta or timedelta(days=settings.REFRESH_TOKEN_EXPIRE_DAYS)
-    return _create_token(subject, "refresh", delta, jwt_version)
+    return _create_token(subject, "refresh", delta, jwt_version, sid)
 
 
 # --------------------------------------------------------------------------
@@ -215,7 +223,37 @@ async def get_current_user(
             detail="Token has been revoked",
             headers={"WWW-Authenticate": "Bearer"},
         )
+    if not await session_is_live(user.id, token_data.sid, db):
+        raise HTTPException(
+            status_code=status.HTTP_401_UNAUTHORIZED,
+            detail="Session revoked",
+            headers={"WWW-Authenticate": "Bearer"},
+        )
     return user
+
+
+async def session_is_live(user_id: uuid.UUID, sid: str | None, db: AsyncSession) -> bool:
+    """B8: un token con `sid` vale mientras su sesión exista y no esté revocada.
+
+    Sin `sid` devuelve True: los tokens emitidos antes de este cambio no
+    nombran sesión y siguen valiendo hasta caducar (30 min el access, 30 días
+    el refresh; `jwt_version` los sigue cortando de golpe)."""
+    if sid is None:
+        return True
+    from app.models.auth import UserSession
+
+    try:
+        session_id = uuid.UUID(sid)
+    except ValueError:
+        return False
+    revoked = (
+        await db.execute(
+            select(UserSession.revoked).where(
+                UserSession.id == session_id, UserSession.user_id == user_id
+            )
+        )
+    ).scalar_one_or_none()
+    return revoked is not None and not revoked
 
 
 
@@ -260,6 +298,12 @@ def _as_utc(value: datetime) -> datetime:
     return value if value.tzinfo is not None else value.replace(tzinfo=UTC)
 
 
+# Los lee también el panel (`/admin/security/lockouts`), para enseñar los
+# mismos bloqueos que aplica el login y no otra regla parecida.
+LOCKOUT_WINDOW_MINUTES = 15
+LOCKOUT_MIN_FAILURES = 5
+
+
 async def check_lockout(email: str, ip: str, db: AsyncSession) -> bool:
     """Check if (email, ip) combo is locked out. Returns True if locked."""
     from app.models.auth import LoginAttempt
@@ -269,12 +313,12 @@ async def check_lockout(email: str, ip: str, db: AsyncSession) -> bool:
             LoginAttempt.email == email,
             LoginAttempt.ip == ip,
             LoginAttempt.success == False,
-            LoginAttempt.created_at > datetime.now(UTC) - timedelta(minutes=15),
+            LoginAttempt.created_at > datetime.now(UTC) - timedelta(minutes=LOCKOUT_WINDOW_MINUTES),
         ).order_by(LoginAttempt.created_at.desc())
     )
     attempts = result.scalars().all()
 
-    if len(attempts) < 5:
+    if len(attempts) < LOCKOUT_MIN_FAILURES:
         return False  # Not locked out
 
     # Calculate delay: 5 attempts -> 1s, 6 -> 2s, 7 -> 4s, etc.

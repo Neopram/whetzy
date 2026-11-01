@@ -35,14 +35,15 @@ describe.each(['es', 'en'] as const)('landing sobre Evidencia (%s)', (lang) => {
 
   // 53.15 (maqueta v2, decisión A del dueño 2026-10-31: «idéntico a los PNG»): la barra
   // lleva su «Empieza gratis», como la maqueta. Antes (49.3, ADR-80 §E) no lo llevaba.
-  it('«Empieza gratis»: uno en la barra, como mucho uno por sección y dos en total', async () => {
+  // 53.21 (ADR-94): el botón principal del hero pasa a ser «Empieza gratis»: barra, hero, plan Free y cierre.
+  it('«Empieza gratis»: uno en la barra, como mucho uno por sección y cuatro en total', async () => {
     const { container } = await setup();
     const label = startFree();
     const count = (root: Element) =>
       [...root.querySelectorAll('a, button')].filter((el) => el.textContent?.trim() === label).length;
     expect(count(container.querySelector('header')!)).toBe(1);
     container.querySelectorAll('section').forEach((s) => expect(count(s)).toBeLessThanOrEqual(1));
-    expect(count(container)).toBe(2);
+    expect(count(container)).toBe(4);
   });
 
   it('dentro de una sección, cada botón lleva a un sitio distinto', async () => {
@@ -60,12 +61,13 @@ describe.each(['es', 'en'] as const)('landing sobre Evidencia (%s)', (lang) => {
     });
   });
 
-  it('el botón principal crea la cuenta y anuncia la prueba de nivel', async () => {
+  it('el botón principal crea la cuenta y la nota anuncia la prueba de nivel', async () => {
     await setup();
     const hero = screen.getByRole('heading', { level: 1 }).closest('section')!;
     const main = within(hero).getByRole('link', { name: i18n.t('landing.heroCta') });
     expect(main.getAttribute('href')).toBe(`/auth?lang=${lang}`);
-    expect(i18n.t('landing.heroCta')).toMatch(lang === 'es' ? /cuenta.*prueba de nivel/i : /account.*placement test/i);
+    // 53.21: el botón dice «Empieza gratis»; la prueba de nivel se anuncia justo debajo, sin prometerla sin cuenta.
+    expect(i18n.t('landing.heroNote')).toMatch(lang === 'es' ? /cuenta.*prueba de nivel/i : /account.*placement test/i);
   });
 
   it('sin comparativa: ni sección, ni enlace, ni competidores con nombre', async () => {

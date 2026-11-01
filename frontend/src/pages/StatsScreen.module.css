@@ -1,5 +1,6 @@
 /* Estadísticas (design/v2): tres cifras en mono sin relleno de color, y
-   listas de rutas empezadas y habilidades practicadas en la escala de datos. */
+   listas de rutas empezadas y habilidades practicadas en la escala de datos.
+   53.18: con el lenguaje neón (fichas y filas-tarjeta, pieza 3D en la cabecera). */
 
 .screen {
   display: flex;
@@ -8,11 +9,23 @@
   padding: var(--le-space-lg) var(--le-space-md) var(--le-space-2xl);
 }
 
-.title {
-  font-size: var(--le-fs-2xl);
-  font-weight: var(--le-fw-bold);
-  line-height: var(--le-lh-tight);
+.head {
+  /* 53.18 (lenguaje neón): título grande a la izquierda, pieza 3D a la derecha. */
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--le-space-md);
 }
+
+.title {
+  font-size: var(--le-fs-3xl);
+  font-weight: var(--le-fw-black);
+  line-height: var(--le-lh-tight);
+  letter-spacing: var(--le-ls-heading);
+  text-wrap: balance;
+}
+
+.headArt { flex: none; width: 112px; height: 112px; }
 
 .overview {
   display: grid;
@@ -21,25 +34,36 @@
 }
 
 .tile {
+  /* 53.18: ficha neón con el icono arriba, la cifra grande y la etiqueta debajo. */
   display: grid;
+  justify-items: center;
   gap: var(--le-space-2xs);
   padding: var(--le-space-md) var(--le-space-sm);
-  border: 1px solid var(--le-border);
-  border-radius: var(--le-radius-md);
-  background: var(--le-surface);
+  border: 1px solid var(--le-neon-line);
+  border-radius: var(--le-radius-card);
+  background: var(--le-card-bg);
+  box-shadow: var(--le-shadow-inset), var(--le-neon-glow);
+  text-align: center;
 }
 
+.tileIcon { display: block; }
+
 .tileVal {
-  font-family: var(--le-font-mono);
+  color: var(--le-brand-text);
   font-variant-numeric: tabular-nums;
   font-size: var(--le-fs-xl);
-  font-weight: var(--le-fw-semibold);
-  line-height: var(--le-lh-none);
+  font-weight: var(--le-fw-black);
+  line-height: var(--le-lh-tight);
+  overflow-wrap: anywhere;
 }
 
 .tileLabel {
-  color: var(--le-text-muted);
-  font-size: var(--le-fs-xs);
+  color: var(--le-text-secondary);
+  font-size: var(--le-fs-sm);
+}
+
+@media (min-width: 480px) {
+  .tileVal { font-size: var(--le-fs-3xl); }
 }
 
 .section { display: grid; gap: var(--le-space-sm); }
@@ -57,22 +81,38 @@
 .list {
   list-style: none;
   display: grid;
-  border-top: 1px solid var(--le-border);
+  gap: var(--le-space-xs);
 }
 
 .row,
 .item {
+  /* 53.18: cada ruta o skill, una fila-tarjeta compacta. */
+  position: relative;
   display: grid;
   gap: var(--le-space-2xs);
   width: 100%;
-  padding: var(--le-space-sm) 0;
-  border-bottom: 1px solid var(--le-border);
+  padding: var(--le-space-sm) var(--le-space-md);
+  border: 1px solid var(--le-neon-line);
+  border-radius: var(--le-radius-card);
+  background: var(--le-card-bg);
+  box-shadow: var(--le-shadow-inset), var(--le-neon-glow);
   text-align: left;
   color: var(--le-text);
 }
 
-.row { min-height: 44px; }
+.row { min-height: 44px; padding-right: var(--le-space-2xl); }
+.row:hover { border-color: var(--le-neon-line-strong); }
 .row:hover .rowName { color: var(--le-brand-text); }
+
+.chev {
+  position: absolute;
+  top: 50%;
+  right: var(--le-space-md);
+  transform: translateY(-50%);
+  color: var(--le-brand-text);
+  font-size: var(--le-fs-xl);
+  line-height: var(--le-lh-none);
+}
 
 .rowHead {
   display: flex;

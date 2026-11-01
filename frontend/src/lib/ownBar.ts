@@ -6,11 +6,15 @@ import { useEffect } from 'react';
  * `data-own-bar` en `<html>`: la leen `TopBar.module.css` (que se oculta) y
  * `global.css` (que quita el hueco de la barra). Al desmontarse, se quita.
  */
-export function useOwnBar(active: boolean) {
+function useRootFlag(flag: 'ownBar', active: boolean) {
   useEffect(() => {
     if (!active) return;
     const root = document.documentElement;
-    root.dataset.ownBar = '';
-    return () => { delete root.dataset.ownBar; };
-  }, [active]);
+    root.dataset[flag] = '';
+    return () => { delete root.dataset[flag]; };
+  }, [flag, active]);
+}
+
+export function useOwnBar(active: boolean) {
+  useRootFlag('ownBar', active);
 }
