@@ -55,6 +55,25 @@ _TEST_DB_URL = "sqlite+aiosqlite:///:memory:"
 # ── DB engine — one per test function, fully isolated ─────────────────────────
 
 
+@pytest.fixture(autouse=True)
+def llm_calls():
+    """54.1: los registros de llamadas a un LLM van a una lista y no a la base global.
+
+    Sin esto, cualquier test que ejercite un `GuardedProvider` (aunque sea con dobles) intentaría escribir en
+    `llm_calls` por el motor global. Los tests que miran el registro reciben esta lista; el que prueba la
+    inserción real cambia el sumidero a propósito."""
+    from app.services.ai import telemetry
+
+    rows: list = []
+
+    async def _collect(rec) -> None:
+        rows.append(rec)
+
+    previous = telemetry.set_sink(_collect)
+    yield rows
+    telemetry.set_sink(previous)
+
+
 @pytest_asyncio.fixture
 async def db_engine():
     engine = create_async_engine(_TEST_DB_URL, echo=False)

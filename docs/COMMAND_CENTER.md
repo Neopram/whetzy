@@ -237,7 +237,7 @@ datos. Cada una es una fila de la serie 54 en `docs/AUTONOMOUS_STATE.md`, y las 
 
 | Módulo | Estado | Qué hace falta para construirlo | Fila |
 |---|---|---|---|
-| Costes de IA: registro | **prioritario** | Nada externo para registrar. El **coste** solo con un precio verificable (fuente y fecha) que aporta el dueño; sin él, `NULL` | 54.1 |
+| Costes de IA: registro | **hecho (54.1)**, a la espera de fusión | Nada externo para registrar. El **coste** solo con un precio verificable (fuente y fecha) que aporta el dueño en `backend/app/data/llm_prices.json`, que se entrega **vacío**; sin él, `NULL` | 54.1 |
 | Costes de IA: lectura en Operación | tras 54.1 | Que haya datos registrados que mirar | 54.2 |
 | Contabilidad | pospuesto | Una fuente contable verificable, elegida por el dueño | 54.3 |
 | SEO | pospuesto | Una fuente verificable (p. ej. Search Console), elegida por el dueño | 54.4 |
@@ -248,10 +248,28 @@ datos. Cada una es una fila de la serie 54 en `docs/AUTONOMOUS_STATE.md`, y las 
 por acumular pestañas, gráficos o funcionalidades. Una fila nueva se acepta si dice qué decisión concreta
 ayuda a tomar y con qué dato verificable; si no, no se añade.
 
-**Costes de IA, lo que se registrará y lo que no.** Proveedor, modelo, tokens de entrada y salida, latencia,
-errores y coste. **Sin `user_id` y sin el texto del prompt ni de la respuesta** (ADR-95 #8). Los tokens
-quedan en `NULL` si la API no los da, nunca en 0 ni estimados. No hay históricos anteriores al día en que
-se active el registro, y no se reconstruyen.
+**Costes de IA: qué registra el 54.1 y qué no** (`llm_calls`, `app/services/ai/telemetry.py`).
+- **Registra**, por cada intento contra un proveedor: propósito (`tutor`, `content_agent`, `content_qa`), proveedor,
+  modelo, tokens de entrada, de salida y total, latencia, resultado (`ok`, `error`, `budget_exhausted`) y, si
+  falló, de qué clase (`timeout`, `transport`, `http_429`, `http_5xx`, `http_4xx`, `http_other`, `cancelled`,
+  `other`). Incluye lo que hasta ahora se tragaba: los timeouts y 5xx que caían al fallback, las llamadas
+  canceladas y el presupuesto diario agotado.
+- **No registra:** `user_id`, el texto del prompt ni el de la respuesta (ADR-95 #8). Un test fija los campos
+  exactos del registro y comprueba que ni el texto ni los logs lo filtran. La respuesta del `NullProvider`
+  (sin LLM) no es una llamada y no deja fila.
+- **Lo desconocido es `NULL`, nunca 0 ni una estimación:** si la API no da los tokens, quedan vacíos. El cupo
+  del tutor sigue recibiendo un entero (0 si falta), como antes.
+- **Coste:** solo si hay un precio vigente con `source_url` https, `verified_on` no futura y precios válidos, y
+  solo con los tokens de entrada **y** de salida conocidos; se guarda con su `price_ref`. Una entrada que no
+  cumpla se descarta con un aviso. Un precio o unos tokens tan grandes que el coste no cabe en `cost_usd`
+  (`Numeric(12,8)`) dejan el coste en `NULL`, pero la fila se conserva. Lo registrado no se recalcula.
+- **Registrar no puede romper la respuesta al alumno:** `telemetry.note()` no lanza, no espera a la base y descarta
+  (con aviso) por encima de 200 registros en vuelo. El `lifespan` los vacía al apagar con un tope de 5 s. Un
+  script que use el LLM bajo `asyncio.run` debe llamar a `telemetry.drain()` antes de terminar o perderá los últimos.
+- **Lo que este bloque NO resuelve:** no hay purga de `llm_calls` (la tabla crece como mucho al ritmo del tope
+  diario de llamadas); un precio ya verificado **no caduca** por sí solo (el `price_ref` lleva su fecha, pero el
+  coste no se marca como antiguo); y nada garantiza que un precio con formato válido sea el verdadero: eso lo
+  responde quien lo aporta con su fuente, y se revisa en el PR que lo añade.
 
 
 ## 8. Lo que no cubre esta entrega
