@@ -5,6 +5,19 @@ Versioning: [Semantic Versioning](https://semver.org/)
 
 ---
 
+## [Unreleased] — 2026-10-31 (documentación; la app no cambia)
+
+**ES**
+
+- La app no cambia. Se pone al día la documentación interna del acabado neón (qué hay ya en pantalla, cómo se
+  comprueba y qué falta) y queda anotada, para que el dueño la firme, la decisión del camino de Rutas en lista.
+
+**EN**
+
+- The app does not change. The internal documentation of the neon finish is brought up to date (what is already on
+  screen, how it is checked and what is missing), and the decision to show the Tracks path as a list is written
+  down for the owner to sign.
+
 ## [Unreleased] — 2026-10-31 (la barra inferior ya no tapa el final de las páginas)
 
 **ES**

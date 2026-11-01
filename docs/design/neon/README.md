@@ -1,9 +1,15 @@
 # Maquetas «neón» (serie 53)
 
 Generadas por el dueño con ChatGPT el 2026-10-30 y subidas a `master` en `75b8ba8`.
-Son la referencia visual de la serie 53 (decisión del dueño del 2026-10-30; su ADR llega con el primer PR de código). Se revisaron una por una contra la app real
-en la sesión `dreamy-faraday`. El arte es generado con IA (OpenAI); su procedencia se documenta
-igual que la de los iconos de Canva (`design/iconos/PROCEDENCIA.md`).
+Son la referencia visual de la serie 53 (decisión del dueño del 2026-10-30, **ADR-86** en `docs/DECISIONS.md`). Se revisaron una por una contra la app real
+en la sesión `dreamy-faraday`. El arte es generado con IA (ChatGPT, OpenAI): las hojas originales conservan su
+manifiesto C2PA, y cada icono y pieza que sale de ellas lleva su procedencia en el propio WebP
+(XMP; `design/iconos/PROCEDENCIA.md`, que dice también cómo se regeneran).
+
+**Qué está aplicado y qué no.** El estado de cada oleada lo dice el ledger
+(`python scripts/ledger.py series 53`), no este fichero. A 2026-10-31, en `master` están 53.1 (tokens y
+componentes comunes), 53.2 (arte), 53.3 (landing y acceso), 53.4 (primer día) y el contenido de 53.5 y 53.6 (camino,
+buscador de rutas, lección, quiz). Quedan 53.7–53.12.
 
 ## Las que mandan
 
@@ -18,6 +24,7 @@ igual que la de los iconos de Canva (`design/iconos/PROCEDENCIA.md`).
 | `20-piezas-decorativas.png` | Cubos, pedestales, bloque, escudo, calendario, halo | N2 |
 | `21`–`24-iconos-hoja*.png` | Hojas de iconos 1 (juego), 2 y 3 (rutas) y 4 (estados) | N2 |
 | `25-iconos-hoja3-variante-saa.png` | Solo su celda 11 (nube sobre 3 cubos): icono de AWS Solutions Architect | N2 |
+| `24b-iconos-hoja4-estados-variante.png` | Variante de la hoja 4; ningún icono sale de ella (`PROCEDENCIA.md` toma los de estado de `24-…`) | — |
 
 ### v2 (2026-10-31, ADR-86 #8 y ADR-87)
 
@@ -40,6 +47,10 @@ son los del examen y el simulacro no corrige pregunta a pregunta. Tampoco se cop
 - textos que la app no dice («1 h de estudio», «tu progreso no se guardará»).
 
 El logo y el icono de la app son los oficiales.
+
+**Sin maqueta.** Ninguna de las de la tabla de arriba es del Marketplace (el enlace «Catálogo de cursos» de Yo abre
+`MarketplaceScreen`): queda en la fila 53.12 y se hace con el sistema ya construido. No lo confundas con «Catálogo de
+rutas» (lámina 1, cuadro 4), que es la pantalla de Rutas y ya lleva su buscador.
 
 `inventario-*.png` son las capturas de la app antes de la serie (2026-10-25/26) y los 71 iconos que
 usaba, para comparar antes y después.

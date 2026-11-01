@@ -46,6 +46,9 @@ Frontend: React + Capacitor.
 |---|---|
 | Entender el sistema | `ARCHITECTURE.md`, `API.md` |
 | Cada pantalla, ruta y `Screen` del frontend, y dónde se especifica (`check_docs.py` [14]) | `MAPA_PRODUCTO.md` |
+| La interfaz que se construye ahora: maquetas «neón» (serie 53, ADR-86), qué manda en cada oleada y qué no se copia | **`design/neon/README.md`** (las maquetas y su guía), `DECISIONS.md` ADR-86 y `AUTONOMOUS_STATE.md` (`python scripts/ledger.py series 53`) |
+| Tokens de color, superficies y acabado neón (`--le-*`) | `design/identidad.md` |
+| Iconos y arte generados con IA (ChatGPT/OpenAI): hojas, procedencia en cada WebP y cómo regenerarlos | `../design/iconos/PROCEDENCIA.md` |
 | Experimentos y calibraciones del motor (BKT/DKT, IRT, beta-binomial, RAG) | `ml/` |
 | Simulacro de restauración de la base de datos (lo escribe `scripts/db_restore_test.sh`) | `restore_log.md` |
 | Desplegar (Cloudflare y Railway, automáticos desde `master`), migrar, backup, incidentes | `RUNBOOK.md`, `RELEASE.md` |
@@ -92,6 +95,7 @@ python scripts/catalog_coverage.py            # lo que falta para el plan ADR-54
 cd backend && python -m pytest tests/content  # lecciones, ejecutables, sql_exec, tildes, blueprints
 cd backend && python -m pytest -q             # suite completa
 cd frontend && npx tsc -b --force && npx vitest run && npm run build
+cd frontend && npx playwright test -c playwright.visual.config.ts   # regresión visual: 288 capturas (solo nivel 2; WHETZY_VISUAL_AXE=1 añade axe)
 ```
 
 Un número en un doc sin uno de estos comandos detrás es un bug. Las cifras del
