@@ -237,7 +237,7 @@ datos. Cada una es una fila de la serie 54 en `docs/AUTONOMOUS_STATE.md`, y las 
 
 | Módulo | Estado | Qué hace falta para construirlo | Fila |
 |---|---|---|---|
-| Costes de IA: registro | **hecho (54.1)**, a la espera de fusión | Nada externo para registrar. El **coste** solo con un precio verificable (fuente y fecha) que aporta el dueño en `backend/app/data/llm_prices.json`, que se entrega **vacío**; sin él, `NULL` | 54.1 |
+| Costes de IA: registro | **hecho (54.1, #398)**; aún no he visto la primera fila en producción | Nada externo para registrar. El **coste** solo con un precio verificable (fuente y fecha) que aporta el dueño en `backend/app/data/llm_prices.json`, que se entrega **vacío**; sin él, `NULL` | 54.1 |
 | Costes de IA: lectura en Operación | tras 54.1 | Que haya datos registrados que mirar | 54.2 |
 | Contabilidad | pospuesto | Una fuente contable verificable, elegida por el dueño | 54.3 |
 | SEO | pospuesto | Una fuente verificable (p. ej. Search Console), elegida por el dueño | 54.4 |

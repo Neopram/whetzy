@@ -215,11 +215,6 @@ input, textarea, select { font-family: inherit; font-size: inherit; }
 
 @media (max-width: 480px) {
   /* 48.2 (ADR-79): el cuerpo ya no baja a 14px en el móvil; sigue en --le-fs-base. */
-  .app-content {
-    /* 53.1: + el margen de la barra flotante. */
-    padding-bottom: calc(var(--le-nav-height) + var(--le-space-xs) + env(safe-area-inset-bottom, 0px));
-  }
-
   button {
     min-height: 44px;
   }
@@ -268,4 +263,13 @@ input, textarea, select { font-family: inherit; font-size: inherit; }
   .app-content {
     padding-bottom: max(16px, env(safe-area-inset-bottom));
   }
+}
+
+/* 53.1 reservaba el hueco de la barra flotante solo hasta 480 px, y el bloque @supports de
+   arriba (mismo selector, más abajo en el fichero) lo pisaba: el final de Hoy y de Perfil
+   quedaba bajo la barra, que se ve a todos los anchos. App.tsx marca <main> con
+   `data-bottom-nav` cuando pinta la barra (no en las pantallas inmersivas), y esta regla,
+   que va la última y pesa más, reserva su altura más su margen. */
+.app-content[data-bottom-nav] {
+  padding-bottom: calc(var(--le-nav-height) + var(--le-space-xs) + env(safe-area-inset-bottom, 0px));
 }

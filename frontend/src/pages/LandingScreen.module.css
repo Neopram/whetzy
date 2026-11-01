@@ -73,9 +73,13 @@
   padding: 0;
 }
 .langBtn:hover { background: var(--le-bg-elevated); }
-.langBtn.active {
-  background: var(--le-s3);
-  box-shadow: inset 0 0 0 1px var(--le-neon-line-strong);
+.langBtn svg { opacity: 0.5; filter: saturate(0.6); transition: opacity var(--le-transition-fast), filter var(--le-transition-fast), transform var(--le-transition-fast); }
+.langBtn:hover svg { opacity: 0.85; }
+/* La bandera activa se ilumina (sin cuadro aparte): a plena luz y con halo neón. */
+.langBtn.active { background: transparent; }
+.langBtn.active svg {
+  opacity: 1; filter: drop-shadow(0 0 5px var(--le-neon)) drop-shadow(0 0 12px color-mix(in srgb, var(--le-neon) 65%, transparent));
+  transform: scale(1.18);
 }
 /* Las CTA de la landing usan las clases del Button común (34.3); aquí solo su sitio. */
 .headerCta { flex-shrink: 0; }
@@ -223,8 +227,7 @@
 .heroArt { display: none; }
 @media (min-width: 1024px) {
   .heroArt { display: block; position: absolute; inset: 0; z-index: 2; pointer-events: none; }
-  .heroArtCloud { position: absolute; right: -3.5rem; top: -1.5rem; width: 15rem; height: auto; }
-  .heroArtCubes { position: absolute; right: -6.5rem; top: 12rem; width: 19rem; height: auto; }
+  .heroArtCubes { position: absolute; right: -7rem; top: 50%; transform: translateY(-50%); width: 25rem; height: auto; }
   .phone { margin-right: 8rem; }
 }
 
@@ -480,8 +483,7 @@
   }
   .phone > figure { border-radius: calc(19 * var(--u)) calc(19 * var(--u)) 0 0; }
   /* El arte lleva margen transparente dentro del WebP: la caja es mayor que el dibujo. */
-  .heroArtCloud { left: calc(250 * var(--u)); right: auto; top: calc(10 * var(--u)); width: calc(165 * var(--u)); }
-  .heroArtCubes { left: calc(200 * var(--u)); right: auto; top: calc(125 * var(--u)); width: calc(195 * var(--u)); }
+  .heroArtCubes { left: calc(215 * var(--u)); right: auto; top: 50%; width: calc(250 * var(--u)); }
 
   /* Secciones: línea arriba y 22 de aire hasta el rótulo. */
   .fieldsSection { padding-block: calc(22 * var(--u)) calc(15 * var(--u)); }

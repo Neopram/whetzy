@@ -17,6 +17,33 @@ Versioning: [Semantic Versioning](https://semver.org/)
 - The app does not change. The internal documentation of the neon finish is brought up to date (what is already on
   screen, how it is checked and what is missing), and the decision to show the Tracks path as a list is written
   down for the owner to sign.
+
+## [Unreleased] — 2026-10-31 (la barra inferior ya no tapa el final de las páginas)
+
+**ES**
+
+- El final de cada pantalla (por ejemplo «Eliminar cuenta» en Perfil) dejaba de quedar bajo la barra inferior: ahora la página reserva su sitio a cualquier ancho.
+- «Cerrar sesión» también está en Ajustes, el engranaje de la barra superior, y no solo en Perfil.
+
+**EN**
+
+- The end of every screen (for example "Delete account" in Profile) no longer sits under the bottom bar: the page now reserves room for it at any width.
+- "Sign out" is also in Settings, the gear in the top bar, and not only in Profile.
+
+## [Unreleased] — 2026-11-01 (portada: titular nuevo, un solo arte y banderas iluminadas)
+
+**ES**
+
+- El titular de la portada ahora dice «No estudies a ciegas. Descubre si estás preparado.».
+- El arte junto al móvil de la portada pasa de dos piezas sueltas a una sola, más grande y alineada con el móvil.
+- En el selector de idioma, la bandera activa se ilumina en lugar de enmarcarse en otro cuadro; la otra queda atenuada.
+
+**EN**
+
+- The home page headline now reads "Don't study blindly. Find out if you're ready."
+- The artwork next to the phone on the home page goes from two scattered pieces to a single larger one, aligned with the phone.
+- In the language selector, the active flag now glows instead of sitting in a separate box; the other one is dimmed.
+
 ## [Unreleased] — 2026-11-01 (Panel del dueño: Command Center)
 
 **ES**
