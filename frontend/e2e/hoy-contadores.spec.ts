@@ -69,7 +69,9 @@ for (const lang of ['es', 'en'] as const) {
       // La misión recién completada abre la lista sola para que se vea el check.
       await expect(page.getByTestId('mission-check')).toBeVisible();
       // Las filas por módulo van en el detalle plegado de «Tu estado» (ADR-75).
-      await page.getByRole('button', { name: lang === 'es' ? 'Ver detalle' : 'Show detail' }).click();
+      // A ancho de escritorio (53.22) el detalle ya viene abierto: solo se pulsa si está plegado.
+      const detalle = page.getByRole('button', { name: lang === 'es' ? /Ver detalle|Ocultar detalle/ : /Show detail|Hide detail/ });
+      if ((await detalle.getAttribute('aria-expanded')) === 'false') await detalle.click();
       await expect(page.locator('[data-band-up="true"]')).toHaveAttribute('data-fx', 'pulse');
       await expect(page.locator('[data-band-up="true"]')).toContainText(lang === 'es' ? 'Fuerte' : 'Strong');
       // El recuento dura 600 ms; aquí se captura el final, y el punto de partida

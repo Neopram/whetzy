@@ -61,7 +61,9 @@ for (const width of [390, 1280]) {
     await waitForAnimations(page);
     const folded = await new AxeBuilder({ page }).withTags(TAGS).analyze();
     expect(folded.violations, formatViolations(folded.violations)).toHaveLength(0);
-    await page.getByRole('button', { name: 'Ver detalle' }).click();
+    // A 1280 px (53.22) el detalle ya viene abierto: solo se pulsa si está plegado.
+    const detalle = page.getByRole('button', { name: /Ver detalle|Ocultar detalle/ });
+    if ((await detalle.getAttribute('aria-expanded')) === 'false') await detalle.click();
     await expect(page.locator('[class*="bandBar_"]')).toBeVisible();
     await waitForAnimations(page);
     const open = await new AxeBuilder({ page }).withTags(TAGS).analyze();
