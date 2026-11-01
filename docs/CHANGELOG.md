@@ -177,6 +177,20 @@ Versioning: [Semantic Versioning](https://semver.org/)
 - The home page has more light: blue glows, the lit phone and the 3D art at full size.
 - The main button across the app becomes a cyan-to-blue gradient.
 
+## [Unreleased] — 2026-10-30 (34 preguntas nuevas de PCEP)
+
+**ES**
+
+- PCEP (Python Institute) suma 34 preguntas de práctica nuevas: ahora hay 301. Salen de la documentación oficial de
+  Python, que se enlaza como fuente; casi todas muestran código cuya salida se comprobó ejecutándolo, y 5 son
+  ejercicios para completar y ejecutar en el navegador.
+
+**EN**
+
+- PCEP (Python Institute) gains 34 new practice questions, for 301 in total. They come from the official Python
+  documentation, which is linked as their source; almost all of them show code whose output was checked by running
+  it, and 5 are exercises you complete and run in the browser.
+
 ## [Unreleased] — 2026-10-31 (portada nueva y brillo neón en todas las tarjetas)
 
 **ES**

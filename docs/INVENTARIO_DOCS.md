@@ -22,12 +22,12 @@ lo exige: el resumen cuadra con las filas y todo `.md` vivo tiene la suya. Antes
 
 | Clase | Ficheros |
 |---|---|
-| normativo-vivo | 26 |
+| normativo-vivo | 27 |
 | referencia-viva | 75 |
 | histórico | 84 |
 | legal | 39 |
 | obsoleto | 6 |
-| **Total** | **230** |
+| **Total** | **231** |
 
 ## Raíz del repo y otras carpetas
 
