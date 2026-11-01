@@ -387,7 +387,13 @@ if [ -d "$ARBOL/frontend/node_modules" ]; then
   #                            de un Postgres DEDICADO: se migra, se siembra y se
   #                            llena de usuarios de prueba. Nunca la de desarrollo
   #                            (:5433) ni la de producción. Sin ella, o si no
-  #                            responde en 5 s, el paso se salta.
+  #                            responde en 5 s, el paso se salta. Antes de migrar
+  #                            se VACÍA (scripts/e2e_bd_reset.py): una corrida de
+  #                            una rama con una migración nueva dejaba su revisión
+  #                            y la siguiente moría en «Can't locate revision»
+  #                            (2026-10-29). Se niega con :5433 o un host no local.
+  #   WHETZY_E2E_PERMITIR_RESET=1  opcional: levanta esa negativa. Solo para una
+  #                            BD desechable de verdad.
   #   PW_CHROMIUM_EXECUTABLE   opcional: un Chromium propio (playwright.config.ts).
   # Las demás las fija el paso como el job de ci.yml: ENVIRONMENT=test,
   # SECRET_KEY de prueba, GROQ_API_KEY vacía, y CI=1 (servidores siempre nuevos
@@ -418,8 +424,10 @@ asyncio.run(tocar())' >/dev/null 2>&1; then
     _py_dir="$(dirname "$(command -v "$PY")")"
     correr "frontend: e2e (Playwright)" "$ARBOL" \
       env PATH="$_py_dir:$PATH" DATABASE_URL="$E2E_BD" ENVIRONMENT=test \
+        WHETZY_E2E_DATABASE_URL="$E2E_BD" \
         SECRET_KEY=e2e-test-secret-for-ci GROQ_API_KEY= CI=1 \
-      bash -c 'cd backend && python -m alembic upgrade head \
+      bash -c 'cd backend && python ../scripts/e2e_bd_reset.py \
+        && python -m alembic upgrade head \
         && python -m app.services.content_loader && python -m app.services.seed \
         && cd ../frontend && npm run -s test:e2e'
   fi

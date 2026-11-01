@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { Loading } from '../common/Loading';
 import { ErrorState } from '../common/ErrorState';
 import { Button } from '../common/Button';
+import { Modal } from '../common/Modal';
 import { ReferralClawback } from './ReferralClawback';
 import { UsersPanel } from './UsersPanel';
 import { ActionLogPanel } from './ActionLogPanel';
@@ -11,9 +12,10 @@ import { AcademicIntelligence } from './AcademicIntelligence';
 import { ReportsPanel } from './ReportsPanel';
 import { BarList, Chip, DataTable, DayBars, Empty, Grid, KpiCard, Section, Stat, useFmt } from './AdminWidgets';
 import { useApi } from '../../hooks/useApi';
-import { adminData, type AdminRange, type AdminSegment } from '../../services/api';
+import { ApiError, adminData, type AdminRange, type AdminSegment } from '../../services/api';
 import { useAdminForbidden } from './forbidden';
 import styles from './AdminTabs.module.css';
+import form from './UsersPanel.module.css';
 
 // 47.9: pestañas por la decisión que ayudan a tomar, no por tabla del backend.
 export type Tab = 'summary' | 'growth' | 'revenue' | 'economy' | 'content' | 'ops' | 'security' | 'gdpr' | 'users' | 'reports' | 'log' | 'studio' | 'academic';
@@ -248,7 +250,7 @@ function RevenueTab({ range, segment, guard }: TabProps) {
   const [mrr, conv, churn] = s.data;
   return (
     <>
-      <Section title={t('producto:adminPanel.revenue.mrr', { month: mrr.month })} note={t('producto:adminPanel.revenue.source', { source: label('source', mrr.source), mode: label('billingMode', mrr.billing_mode), status: label('billing', mrr.status) })}>
+      <Section title={t('producto:adminPanel.revenue.mrr', { month: mrr.month })} note={t('producto:adminPanel.revenue.source', { source: label('source', mrr.source), trialing: mrr.trialing_subscriptions, mode: label('billingMode', mrr.billing_mode), status: label('billing', mrr.status) })}>
         <Grid>
           <Stat label={t('admin.metrics.mrr')} value={money(mrr.mrr)} />
           <Stat label={t('producto:adminPanel.revenue.subs')} value={num(mrr.active_subscriptions)} />
@@ -515,17 +517,30 @@ function GdprTab({ guard }: TabProps) {
   const { date } = useFmt();
   const s = useTab(() => guard(adminData.deletions()), []);
   const [msg, setMsg] = useState<{ ok: boolean; text: string } | null>(null);
+  // P0-A (2026-11-01): cancelar una baja que pidió el alumno exige un motivo,
+  // que queda en el registro (`cancel_deletion`).
+  const [cancelling, setCancelling] = useState<string | null>(null);
+  const [reason, setReason] = useState('');
+  const [busy, setBusy] = useState(false);
   const forbid = useAdminForbidden();
   if (!s.data) return <Pending state={s} />;
   const deletions = s.data;
-  const cancel = async (userId: string) => {
+  const close = () => { setCancelling(null); setReason(''); };
+  const cancel = async () => {
+    if (!cancelling || !reason.trim()) return;
+    setBusy(true);
     try {
-      await adminData.cancelDeletion(userId);
+      await adminData.cancelDeletion(cancelling, reason.trim());
       setMsg({ ok: true, text: t('producto:adminPanel.gdpr.cancelled') });
+      close();
       s.reload();
     } catch (err) {
       forbid(err);
-      setMsg({ ok: false, text: t('producto:adminPanel.gdpr.cancelError') });
+      const twoFactor = err instanceof ApiError && err.message === '2fa_required';
+      setMsg({ ok: false, text: twoFactor ? t('admin.users.errors.twoFactor') : t('producto:adminPanel.gdpr.cancelError') });
+      close();
+    } finally {
+      setBusy(false);
     }
   };
   return (
@@ -546,11 +561,31 @@ function GdprTab({ guard }: TabProps) {
             rows={deletions.deletions.map((d) => ({
               user: <code>{d.user_id}</code>,
               when: date(d.created_at),
-              act: <Button type="button" size="sm" variant="ghost" onClick={() => void cancel(d.user_id)}>{t('producto:adminPanel.gdpr.cancel')}</Button>,
+              act: <Button type="button" size="sm" variant="ghost" onClick={() => setCancelling(d.user_id)}>{t('producto:adminPanel.gdpr.cancel')}</Button>,
             }))}
           />
         )}
       </Section>
+      <Modal
+        open={cancelling !== null}
+        onClose={close}
+        title={t('producto:adminPanel.gdpr.cancel')}
+        footer={
+          <Button type="button" onClick={() => void cancel()} disabled={busy || !reason.trim()}>
+            {t('producto:adminPanel.gdpr.confirm')}
+          </Button>
+        }
+      >
+        <label className={form.label} htmlFor="admin-gdpr-reason">{t('producto:adminPanel.gdpr.reasonLabel')}</label>
+        <textarea
+          id="admin-gdpr-reason"
+          className={form.control}
+          rows={3}
+          maxLength={500}
+          value={reason}
+          onChange={(e) => setReason(e.target.value)}
+        />
+      </Modal>
     </>
   );
 }

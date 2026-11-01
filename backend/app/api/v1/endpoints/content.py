@@ -2,14 +2,12 @@
 
 from __future__ import annotations
 
-import hmac
-
 from fastapi import APIRouter, Depends, Header, HTTPException, Request, status
 from pydantic import BaseModel, Field
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.core.config import settings
+from app.core.admin_auth import static_key_matches
 from app.core.db import get_db
 from app.core.security import get_current_user
 from app.core.security_middleware import client_ip
@@ -26,12 +24,8 @@ from app.services.duplicate_detector import (
 router = APIRouter()
 
 
-def _require_admin_key(x_admin_key: str = Header(default="")) -> None:
-    # `compare_digest`, no `!=`: una comparación que corta en el primer byte
-    # distinto filtra la clave por tiempos (2026-10-31). El HMAC con nonce de
-    # `core/admin_auth.py` sigue sin ruta que lo use; se queda documentado.
-    key = settings.CONTENT_ADMIN_KEY
-    if not key or not hmac.compare_digest(x_admin_key.encode(), key.encode()):
+def _require_admin_key(request: Request, x_admin_key: str = Header(default="")) -> None:
+    if not static_key_matches(x_admin_key, request):
         raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail="Forbidden")
 
 

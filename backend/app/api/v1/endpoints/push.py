@@ -9,7 +9,6 @@ POST /push/streak-reminder    — fire reminder to at-risk users (admin key)
 
 from __future__ import annotations
 
-import hmac
 import ipaddress
 import logging
 from datetime import UTC, datetime
@@ -34,10 +33,12 @@ logger = logging.getLogger(__name__)
 router = APIRouter()
 
 
-def _require_admin(x_admin_key: str | None = Header(None, alias="X-Admin-Key")) -> None:
-    # En tiempo constante, como en content.py (2026-10-31).
-    key = settings.CONTENT_ADMIN_KEY
-    if not key or not hmac.compare_digest((x_admin_key or "").encode(), key.encode()):
+def _require_admin(
+    request: Request, x_admin_key: str | None = Header(None, alias="X-Admin-Key")
+) -> None:
+    from app.core.admin_auth import static_key_matches
+
+    if not static_key_matches(x_admin_key, request):
         raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail="Admin key required")
 
 

@@ -203,11 +203,7 @@ export function ProfileScreen() {
         {/* Revisión de UI del 2026-10-23: un fallo de red salía como «sin insignias». */}
         {badges.error !== null && <ErrorState message={t('common.loadError')} onRetry={badges.reload} />}
         {!badges.loading && badges.error === null && allBadges.length === 0 && (
-          <p className={styles.muted}>
-            {/* 53.22 (biblioteca v3): el vacío lleva su trofeo. */}
-            <DecorPiece name="trofeo" size={72} className={styles.emptyPiece} />
-            {t('profile.noBadges')}
-          </p>
+          <p className={styles.muted}>{t('profile.noBadges')}</p>
         )}
         <StaggerList as="div" className={styles.achievements} data-testid="badges-grid">
           {allBadges.map((b) => {

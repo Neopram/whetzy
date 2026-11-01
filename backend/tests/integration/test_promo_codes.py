@@ -35,7 +35,6 @@ async def _user(db: AsyncSession, **kw: object) -> User:
 def _h(u: User) -> dict[str, str]:
     return {"Authorization": f"Bearer {create_access_token(u.id)}"}
 
-
 @pytest_asyncio.fixture
 async def promo(db_session: AsyncSession) -> PromoCode:
     p = PromoCode(

@@ -184,6 +184,34 @@ async def test_proveedor_rechazado_da_503_y_no_gasta_cupo(
     assert await tutor_quota.used_on(db_session, pro.id, DAY) == 0
 
 
+class _MalformedReply:
+    """El proveedor contesta 200 con un cuerpo que no es el esperado (`KeyError`)."""
+
+    name = "groq"
+
+    async def complete_named(self, system: str, user: str, **_: object) -> tuple[str, str, int]:
+        return {}["choices"]  # type: ignore[return-value]
+
+
+async def test_cualquier_fallo_tras_reservar_devuelve_el_cupo_y_da_un_503_claro(
+    client, db_session, content_seed, fixed_day, monkeypatch
+) -> None:
+    """P1-A (2026-11-01): solo `httpx.HTTPStatusError` devolvía la reserva; un
+    `KeyError` del proveedor o un error de la base la dejaba gastada (una
+    explicación y 12.000 tokens) y el alumno recibía un 500 sin explicación."""
+    from app.services.ai import tutor as tutor_service
+
+    monkeypatch.setattr(tutor_service, "get_provider", lambda: _MalformedReply())
+    pro = await _user(
+        db_session, is_premium=True, subscription_status="active", subscription_tier="plus",
+    )
+    res = await client.post(URL, json={"question_id": content_seed["question_id"]}, headers=_h(pro))
+
+    assert res.status_code == 503
+    assert res.json()["detail"] == TUTOR_UNAVAILABLE
+    assert await tutor_quota.used_on(db_session, pro.id, DAY) == 0
+
+
 class _ReportsRealTokens:
     """41.17: GuardedProvider con un primary que sí reporta tokens, como Groq."""
 

@@ -102,7 +102,7 @@ export function ReportsPanel({ onOpenUser }: { onOpenUser: (userId: string) => v
               <span>{it.reporter.username} → {it.reported.display_name} (@{it.reported.username})</span>
               <span className={styles.muted}>
                 {t('adminPanel.reports.openReports', { count: it.reported.open_reports })}
-                {it.reported.status === 'suspended' && ` · ${t('adminPanel.reports.suspended')}`}
+                {(it.reported.status === 'suspended' || it.reported.status === 'suspended_deletion_pending') && ` · ${t('adminPanel.reports.suspended')}`}
                 {it.resolved_at && ` · ${t('adminPanel.reports.resolvedAt', { date: when(it.resolved_at) })}`}
               </span>
               <div className={styles.actions}>
