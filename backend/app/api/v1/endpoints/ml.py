@@ -4,13 +4,14 @@ from __future__ import annotations
 
 from typing import Any
 
-from fastapi import APIRouter, Depends, HTTPException, status
+from fastapi import APIRouter, Depends, HTTPException, Request, status
 from sqlalchemy import func, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.api.v1.endpoints.admin import require_admin
 from app.core.db import get_db
 from app.core.security import get_current_user
+from app.core.security_middleware import client_ip
 from app.ml.registry import registry
 from app.models.session import StudySession
 from app.models.user import User
@@ -89,8 +90,13 @@ async def get_ab_stats(
 )
 async def rollback_model(
     version: int,
+    request: Request,
+    owner: User = Depends(require_admin),
+    db: AsyncSession = Depends(get_db),
 ) -> dict[str, Any]:
     """Load a specific DKT checkpoint version (replaces the active model)."""
+    from app.services import admin_log
+
     available = registry.list_versions()
     if not available:
         raise HTTPException(
@@ -103,4 +109,9 @@ async def rollback_model(
             detail=f"Version v{version} not found. Available: {available}",
         )
     await registry.rollback(version)
+    await admin_log.record(
+        db, actor_id=owner.id, action="ml_rollback", data={"version": version},
+        ip=client_ip(request),
+    )
+    await db.commit()
     return registry.current_info()

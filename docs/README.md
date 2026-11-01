@@ -28,6 +28,7 @@ Frontend: React + Capacitor.
 |---|---|
 | Qué construye Whetzy y qué falta (tracks, certificaciones, fuentes legales, coste) | **`CATALOGO_MAESTRO.md`** (§2.1 fuentes; ADR-11) |
 | Cómo se escribe el contenido nuevo (método desde la fuente, piloto, orden y organización) | **`PLAN_CONTENIDO.md`** (ADR-59) |
+| El panel de administración (Command Center): módulos, mapa de las 9 pestañas, defectos corregidos, arquitectura del contenido y plan del Content Studio | **`COMMAND_CENTER.md`** |
 | Lanzamiento piloto: invitación ES/EN, qué pedir, preguntas del día 4 | **`LANZAMIENTO_PILOTO.md`** |
 | Competencia con precios y catálogos verificados (URL y fecha) | **`COMPETENCIA.md`** |
 | Posición frente a la competencia con pesos fijos | `competitive-teardown.md` |

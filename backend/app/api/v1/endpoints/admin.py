@@ -7,14 +7,20 @@ import uuid
 from datetime import UTC, datetime, timedelta
 from typing import Any, Literal
 
-from fastapi import APIRouter, Depends, HTTPException, Query, status
-from pydantic import BaseModel
+from fastapi import APIRouter, Depends, HTTPException, Query, Request, status
+from pydantic import BaseModel, Field
 from sqlalchemy import desc, func, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.config import settings
 from app.core.db import get_db
-from app.core.security import get_current_user
+from app.core.security import (
+    LOCKOUT_MIN_FAILURES,
+    LOCKOUT_WINDOW_MINUTES,
+    get_current_user,
+    user_has_2fa,
+)
+from app.core.security_middleware import client_ip
 from app.models.admin import GDPRRequest
 from app.models.auth import AuditLog, LoginAttempt
 from app.models.content import Question, Skill
@@ -23,6 +29,7 @@ from app.models.economy import CreditLedger, CreditReasonEnum, Referral
 from app.models.question_report import QuestionReport
 from app.models.session import Response, StudySession
 from app.models.user import User
+from app.services import admin_log
 
 logger = logging.getLogger("whetzy.admin")
 
@@ -34,24 +41,39 @@ router = APIRouter()
 _SPEND_REASONS = [r.value for r in CreditReasonEnum if r.value.startswith("spend_")]
 
 
-def require_admin(user: User = Depends(get_current_user)) -> User:
+async def require_owner(
+    user: User = Depends(get_current_user), db: AsyncSession = Depends(get_db)
+) -> User:
     """El panel de administración es solo del dueño (decisión del 2026-10-15,
     34.7/30.8). El rol `admin` ya no abre nada: si algún día hay staff, se le
-    abre ruta a ruta, no con este guardia."""
-    if user.role != "owner":
-        raise HTTPException(
-            status_code=status.HTTP_403_FORBIDDEN,
-            detail="Admin access required",
-        )
-    return user
+    abre ruta a ruta, no con este guardia.
 
-
-def require_owner(user: User = Depends(get_current_user)) -> User:
+    Y solo con la verificación en dos pasos activa (PLAN_BACKOFFICE B7). Hasta
+    el 2026-10-31 la exigían tres pestañas de once: Operación y Seguridad
+    enseñaban correos e IP sin ella, y RGPD reactivaba cuentas. Ahora la pide
+    todo `/admin/*`; el 403 lleva `2fa_required` para que el panel lo explique.
+    """
     if user.role != "owner":
         raise HTTPException(
             status_code=status.HTTP_403_FORBIDDEN,
             detail="Owner access required",
         )
+    if not await user_has_2fa(user.id, db):
+        raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail="2fa_required")
+    return user
+
+
+async def require_admin(
+    user: User = Depends(get_current_user), db: AsyncSession = Depends(get_db)
+) -> User:
+    """Mismo guardia que `require_owner`; el nombre queda por las rutas que lo citan."""
+    if user.role != "owner":
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN,
+            detail="Admin access required",
+        )
+    if not await user_has_2fa(user.id, db):
+        raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail="2fa_required")
     return user
 
 
@@ -234,22 +256,28 @@ async def get_security_lockouts(
     active_only: bool = Query(default=True),
     db: AsyncSession = Depends(get_db),
 ) -> dict[str, Any]:
-    threshold = datetime.now(UTC) - timedelta(minutes=15)
-    
-    query = select(LoginAttempt.email, func.count(LoginAttempt.id).label("fail_count")).where(
-        LoginAttempt.success == False,
-        LoginAttempt.created_at >= threshold,
-    ).group_by(LoginAttempt.email).having(func.count(LoginAttempt.id) >= 3)
-    
-    result = await db.execute(query)
-    lockouts = result.all()
-    
+    # La misma regla que aplica el login (`core/security.check_lockout`): por
+    # pareja correo + IP, a partir de LOCKOUT_MIN_FAILURES fallos en 15 min.
+    # Hasta el 2026-10-31 esto contaba por correo desde 3 fallos: enseñaba
+    # gente que no estaba bloqueada y ocultaba la IP que sí lo estaba.
+    threshold = datetime.now(UTC) - timedelta(minutes=LOCKOUT_WINDOW_MINUTES)
+
+    query = (
+        select(LoginAttempt.email, LoginAttempt.ip, func.count(LoginAttempt.id).label("fail_count"))
+        .where(LoginAttempt.success == False, LoginAttempt.created_at >= threshold)
+        .group_by(LoginAttempt.email, LoginAttempt.ip)
+        .having(func.count(LoginAttempt.id) >= LOCKOUT_MIN_FAILURES)
+        .order_by(desc("fail_count"))
+    )
+    lockouts = (await db.execute(query)).all()
+
     return {
         "lockouts": [
-            {"email": e[0], "failed_attempts": e[1]}
+            {"email": e[0], "ip": e[1], "failed_attempts": e[2]}
             for e in lockouts
         ],
         "active_only": active_only,
+        "rule": {"window_minutes": LOCKOUT_WINDOW_MINUTES, "min_failures": LOCKOUT_MIN_FAILURES},
     }
 
 
@@ -464,9 +492,16 @@ async def get_gdpr_deletions(
     }
 
 
-@router.post("/gdpr/deletions/{user_id}/cancel", dependencies=[Depends(require_owner)])
+class CancelDeletionRequest(BaseModel):
+    reason: str | None = Field(default=None, max_length=500)
+
+
+@router.post("/gdpr/deletions/{user_id}/cancel")
 async def cancel_gdpr_deletion(
     user_id: uuid.UUID,
+    request: Request,
+    payload: CancelDeletionRequest | None = None,
+    owner: User = Depends(require_owner),
     db: AsyncSession = Depends(get_db),
 ) -> dict[str, Any]:
     result = await db.execute(
@@ -476,36 +511,56 @@ async def cancel_gdpr_deletion(
             GDPRRequest.status == "pending",
         )
     )
-    request = result.scalar_one_or_none()
-    
-    if not request:
+    pending = result.scalar_one_or_none()
+
+    if not pending:
         raise HTTPException(
             status_code=status.HTTP_404_NOT_FOUND,
             detail="No pending deletion request found",
         )
-    
-    request.status = "cancelled"
-    request.completed_at = datetime.now(UTC)
+
+    pending.status = "cancelled"
+    pending.completed_at = datetime.now(UTC)
     # 19.12: cancelar el borrado devuelve la cuenta, que se desactivó al pedirlo.
+    # Salvo que además esté suspendida: una suspensión solo la levanta
+    # «Reactivar» desde la ficha (2026-10-31).
     user = await db.get(User, user_id)
-    if user is not None:
+    reactivated = False
+    if user is not None and not await admin_log.is_suspended(db, user.id):
         user.is_active = True
+        reactivated = True
+    await admin_log.record(
+        db, actor_id=owner.id, action="cancel_deletion", target_user_id=user_id,
+        reason=(payload.reason.strip() if payload and payload.reason else None),
+        data={"request_id": str(pending.id), "reactivated": reactivated}, ip=client_ip(request),
+    )
     await db.commit()
-    
-    return {"id": str(request.id), "status": "cancelled"}
+
+    return {"id": str(pending.id), "status": "cancelled", "reactivated": reactivated}
 
 
-def _stripe_mode() -> str:
-    """Report which Stripe keys the server is running with.
+def _billing_mode() -> str:
+    """Con qué cuenta de Paddle corre el servidor (H.29: web = Paddle, sin Stripe).
 
-    Empty key = no billing configured at all; ``sk_live_`` = real charges.
-    The admin panel shows this next to every revenue number so nobody reads
-    a test-mode figure as income.
+    Hasta el 2026-10-31 esto leía `STRIPE_SECRET_KEY`, así que con Paddle en
+    live seguía rotulando los ingresos como «modo prueba». Sin clave = sin
+    cobro configurado; `PADDLE_ENVIRONMENT=production` con clave = cobros
+    reales; cualquier otra cosa = sandbox. El panel lo enseña junto a cada
+    cifra para que nadie lea una cifra de sandbox como ingreso.
     """
-    key = settings.STRIPE_SECRET_KEY
-    if not key:
+    if not settings.PADDLE_API_KEY:
         return "unconfigured"
-    return "live" if key.startswith("sk_live_") else "test"
+    return "live" if settings.PADDLE_ENVIRONMENT == "production" else "sandbox"
+
+
+def _billing_fields() -> dict[str, str]:
+    mode = _billing_mode()
+    return {
+        "source": "db",
+        "billing_provider": "paddle",
+        "billing_mode": mode,
+        "status": "live" if mode == "live" else "test_mode",
+    }
 
 
 def _price_for(tier: str | None) -> float:
@@ -554,9 +609,7 @@ async def get_revenue_mrr(
             "creator": settings.PLAN_PRICE_CREATOR_USD,
         },
         "segment": segment,
-        "source": "db",
-        "stripe_mode": _stripe_mode(),
-        "status": "test_mode" if _stripe_mode() != "live" else "live",
+        **_billing_fields(),
     }
 
 
@@ -589,9 +642,7 @@ async def get_revenue_conversions(
         "conversions": converted,
         "conversion_rate": round(converted / registered, 4) if registered else None,
         "segment": segment,
-        "source": "db",
-        "stripe_mode": _stripe_mode(),
-        "status": "test_mode" if _stripe_mode() != "live" else "live",
+        **_billing_fields(),
     }
 
 
@@ -635,9 +686,7 @@ async def get_revenue_churn(
         "cancelled_subscriptions": cancelled,
         "active_subscriptions": active,
         "segment": segment,
-        "source": "db",
-        "stripe_mode": _stripe_mode(),
-        "status": "test_mode" if _stripe_mode() != "live" else "live",
+        **_billing_fields(),
     }
 
 
@@ -785,6 +834,7 @@ class ClawbackRequest(BaseModel):
 async def clawback_referral(
     referral_id: uuid.UUID,
     body: ClawbackRequest,
+    request: Request,
     admin: User = Depends(require_admin),
     db: AsyncSession = Depends(get_db),
 ) -> dict[str, Any]:
@@ -794,11 +844,18 @@ async def clawback_referral(
     from app.core.security import log_audit_event
     from app.services.economy import ReferralService
 
+    referral = await db.get(Referral, referral_id)
     try:
         result = await ReferralService.clawback(db, referral_id, body.reason)
     except ValueError as exc:
         code = status.HTTP_404_NOT_FOUND if str(exc) == "referral_not_found" else status.HTTP_409_CONFLICT
         raise HTTPException(code, str(exc)) from exc
+    await admin_log.record(
+        db, actor_id=admin.id, action="referral_clawback",
+        target_user_id=referral.referrer_id if referral else None, reason=body.reason,
+        data={"referral_id": str(referral_id), "recovered": result["recovered_credits"]},
+        ip=client_ip(request),
+    )
     await db.commit()
     await log_audit_event(
         admin.id, "referral_clawback",
@@ -1036,8 +1093,10 @@ async def get_email_status(_: User = Depends(require_owner)) -> dict[str, Any]:
 
 @router.post("/email/test")
 async def post_email_test(
+    request: Request,
     to: str | None = Query(default=None, description="Destino; por defecto, el propio owner"),
     user: User = Depends(require_owner),
+    db: AsyncSession = Depends(get_db),
 ) -> dict[str, Any]:
     """Envia un correo de verdad y devuelve el fallo si lo hay.
 
@@ -1065,6 +1124,11 @@ async def post_email_test(
             status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
             detail=f"No se pudo enviar: {exc}",
         ) from exc
+    await admin_log.record(
+        db, actor_id=user.id, action="email_test", data={"to": destino, "provider": provider},
+        ip=client_ip(request),
+    )
+    await db.commit()
     return {"sent": True, "provider": provider, "to": destino}
 
 
@@ -1393,6 +1457,7 @@ async def generate_promo_batch(
     language: str | None = Query(default=None, pattern="^(es|en)$"),
     campaign_id: str | None = Query(default=None),
     expires_days: int | None = Query(default=None, ge=1, le=365),
+    request: Request = None,  # type: ignore[assignment]
     db: AsyncSession = Depends(get_db),
     user: User = Depends(require_admin),
 ) -> dict[str, Any]:
@@ -1413,6 +1478,11 @@ async def generate_promo_batch(
         language=language,
         campaign_id=campaign_id,
         created_by=user.email,
+    )
+    await admin_log.record(
+        db, actor_id=user.id, action="promo_batch",
+        data={"code_type": code_type, "credits": credits, "count": len(codes), "campaign_id": campaign_id},
+        ip=client_ip(request) if request is not None else None,
     )
     await db.commit()
     csv_lines = ["code,type,credits,max_uses,language,expires_at"]
@@ -1475,10 +1545,12 @@ async def admin_list_instructor_courses(
     return {"total": total, "page": page, "per_page": per_page, "courses": courses}
 
 
-@router.patch("/instructor/courses/{course_id}/status", dependencies=[Depends(require_admin)])
+@router.patch("/instructor/courses/{course_id}/status")
 async def admin_update_course_status(
     course_id: uuid.UUID,
+    request: Request,
     new_status: str = Query(pattern="^(draft|published|archived|rejected)$"),
+    owner: User = Depends(require_admin),
     db: AsyncSession = Depends(get_db),
 ) -> dict[str, Any]:
     """Approve, reject, or archive an instructor course."""
@@ -1490,6 +1562,10 @@ async def admin_update_course_status(
 
     old_status = course.status
     course.status = new_status
+    await admin_log.record(
+        db, actor_id=owner.id, action="course_status",
+        data={"course_id": str(course.id), "old": old_status, "new": new_status}, ip=client_ip(request),
+    )
     await db.commit()
 
     return {
@@ -1543,13 +1619,16 @@ async def admin_list_payouts(
     return {"total": total, "page": page, "per_page": per_page, "payouts": payouts}
 
 
-@router.patch("/instructor/payouts/{payout_id}/status", dependencies=[Depends(require_admin)])
+@router.patch("/instructor/payouts/{payout_id}/status")
 async def admin_update_payout_status(
     payout_id: uuid.UUID,
+    request: Request,
     new_status: str = Query(pattern="^(pending|processing|completed|failed)$"),
+    owner: User = Depends(require_admin),
     db: AsyncSession = Depends(get_db),
 ) -> dict[str, Any]:
-    """Update payout status (process, complete, or mark failed)."""
+    """Update payout status (process, complete, or mark failed). Solo cambia
+    el estado: no mueve dinero."""
     from app.models.instructor import InstructorPayout
 
     payout = await db.get(InstructorPayout, payout_id)
@@ -1560,6 +1639,10 @@ async def admin_update_payout_status(
     payout.status = new_status
     if new_status == "completed":
         payout.payout_date = datetime.now(UTC)
+    await admin_log.record(
+        db, actor_id=owner.id, action="payout_status",
+        data={"payout_id": str(payout.id), "old": old_status, "new": new_status}, ip=client_ip(request),
+    )
     await db.commit()
 
     return {

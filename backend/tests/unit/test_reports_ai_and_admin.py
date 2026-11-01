@@ -23,6 +23,10 @@ async def _user(db: AsyncSession, role: str = "user") -> User:
     u = User(id=uid, email=f"r{uid.hex[:8]}@example.com", username=f"r{uid.hex[:8]}",
              hashed_password="x", display_name="R", language="es", role=role)
     db.add(u)
+    if role == "owner":
+        from app.models.auth import User2FA
+
+        db.add(User2FA(user_id=u.id, secret_key="JBSWY3DPEHPK3PXP", backup_codes=[], enabled=True))
     await db.commit()
     return u
 

@@ -128,7 +128,8 @@
       },
       "segment": "all",
       "source": "db",
-      "stripe_mode": "test",
+      "billing_provider": "paddle",
+      "billing_mode": "sandbox",
       "status": "test_mode"
     },
     "/admin/revenue/conversions": {
@@ -138,7 +139,8 @@
       "conversion_rate": 0.05,
       "segment": "all",
       "source": "db",
-      "stripe_mode": "test",
+      "billing_provider": "paddle",
+      "billing_mode": "sandbox",
       "status": "test_mode"
     },
     "/admin/revenue/churn": {
@@ -148,7 +150,8 @@
       "active_subscriptions": 3,
       "segment": "all",
       "source": "db",
-      "stripe_mode": "test",
+      "billing_provider": "paddle",
+      "billing_mode": "sandbox",
       "status": "test_mode"
     },
     "/admin/economy/k-factor": {
@@ -382,6 +385,7 @@
       "lockouts": [
         {
           "email": "x@y.z",
+          "ip": "203.0.113.9",
           "failed_attempts": 6
         }
       ],
@@ -516,6 +520,64 @@
       "total": 1,
       "page": 1,
       "page_size": 20
+    },
+    "/admin/content/studio/tree": {
+      "files": [
+        { "path": "questions/track01_python_basics/mod0101_variables.json", "section": "questions", "size": 18423, "items": 30 },
+        { "path": "lessons/track01/sk010101.json", "section": "lessons", "size": 2310, "items": 1 }
+      ],
+      "total_files": 2,
+      "unreadable": 0
+    },
+    "/admin/content/studio/file": {
+      "path": "questions/track01_python_basics/mod0101_variables.json",
+      "section": "questions",
+      "validator": "content_qa.structural",
+      "items": [
+        {
+          "index": 0,
+          "item": {
+            "id": "q010101001", "skill_id": "sk010101", "type": "mcq", "difficulty_tier": "easy",
+            "question_es": "¿Cuál de los siguientes es un nombre de variable válido en Python?",
+            "question_en": "Which of the following is a valid variable name in Python?",
+            "options_es": ["2var", "my-var", "class", "_my_var"], "options_en": ["2var", "my-var", "class", "_my_var"],
+            "correct_index": 3,
+            "explanation_es": "Un identificador no puede empezar con un dígito.",
+            "explanation_en": "An identifier cannot start with a digit.",
+            "source": "CPython docs 3.13 — https://docs.python.org/3/reference/executionmodel.html"
+          },
+          "validation": { "checked": true, "reason": null, "issues": [] },
+          "db": { "content_version": 2, "elo_updates": 64, "responses": 64 }
+        }
+      ]
+    },
+    "/admin/academic/calibration": {
+      "min_responses": 3000,
+      "min_users": 30,
+      "bkt": {
+        "n": 412, "users": 9, "brier": 0.2143, "ece": 0.0612, "auc": 0.6781, "enough": false,
+        "bins": [{ "lo": 0.3, "hi": 0.4, "n": 150, "predicted": 0.352, "observed": 0.401 }, { "lo": 0.6, "hi": 0.7, "n": 262, "predicted": 0.644, "observed": 0.611 }]
+      },
+      "elo": {
+        "n": 388, "users": 9, "brier": 0.2051, "ece": 0.0447, "auc": 0.7012, "enough": false,
+        "bins": [{ "lo": 0.4, "hi": 0.5, "n": 120, "predicted": 0.455, "observed": 0.483 }, { "lo": 0.7, "hi": 0.8, "n": 268, "predicted": 0.742, "observed": 0.731 }]
+      }
+    },
+    "/admin/academic/questions": {
+      "min_responses": 30,
+      "questions_with_responses": 214,
+      "questions_eligible": 12,
+      "questions_multi_version": 3,
+      "questions": [
+        {
+          "question_id": "q010101001", "skill_id": "sk010101", "content_version": 2, "elo_rating": 1431.5, "elo_updates": 64,
+          "n": 64, "accuracy": 0.8125, "expected": 0.5412, "gap": 0.2713, "mean_time_ms": 9800,
+          "versions": [
+            { "version": 1, "n": 40, "accuracy": 0.75 },
+            { "version": 2, "n": 24, "accuracy": 0.9167 }
+          ]
+        }
+      ]
     }
   }
 }

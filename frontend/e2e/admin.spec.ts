@@ -2,7 +2,7 @@ import { test, expect, type Route } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { formatViolations, registerUser, uniqueUsername, waitForAnimations } from './helpers';
+import { formatViolations, openAdminModule, openAdminTab, registerUser, uniqueUsername, waitForAnimations } from './helpers';
 
 // 47.9: respuestas con la forma real de cada endpoint (src/test/fixtures/adminBodies.json,
 // comprobadas contra el contrato compartido en adminContract.test.ts). El mock viejo
@@ -72,7 +72,7 @@ for (const width of [390, 1280]) {
     });
 
     await page.goto('/admin');
-    await page.getByRole('tab', { name: 'Usuarios', exact: true }).click();
+    await openAdminTab(page, 'Usuarios');
     await page.getByLabel('Buscar por email, usuario o id').fill('fede');
     await page.getByRole('button', { name: 'Buscar', exact: true }).click();
     await expect(page.getByText('fe***@gmail.com')).toBeVisible();
@@ -110,9 +110,11 @@ test('un alumno no ve «Admin» en su perfil y el backend le niega el panel', as
 
   // Aunque escriba la URL a mano, el servidor dice que no (sin simular nada) y
   // la pantalla lo dice en vez de ofrecer pestañas y «Reintentar» (34.8).
-  const metricas = page.waitForResponse((r) => r.url().includes('/api/v1/admin/metrics/'));
+  // El Command Center no pide métricas hasta que se abre un módulo: lo primero que pide es
+  // el estado del servicio, y ese ya llega con el 403.
+  const estado = page.waitForResponse((r) => r.url().includes('/api/v1/admin/ops/health'));
   await page.goto('/admin');
-  expect((await metricas).status()).toBe(403);
+  expect((await estado).status()).toBe(403);
   await expect(page.getByText('Este panel es solo para la cuenta del dueño.')).toBeVisible();
   await expect(page.getByRole('tab', { name: 'Usuarios', exact: true })).toHaveCount(0);
 
@@ -126,10 +128,10 @@ for (const width of [390, 1280]) {
     await registerUser(page, { username: uniqueUsername('e2e_pan_'), displayName: 'Dueño' });
     await serveAdminBodies(page);
     await page.goto('/admin');
+    await openAdminModule(page, 'overview');
     await expect(page.getByTestId(/^kpi-/).first()).toBeVisible();
     for (const tab of ['Resumen', 'Crecimiento', 'Ingresos', 'Economía', 'Contenido', 'Operación', 'Seguridad', 'RGPD', 'Reportes']) {
-      await page.getByRole('tab', { name: tab, exact: true }).click();
-      await expect(page.getByRole('tab', { name: tab, exact: true })).toHaveAttribute('aria-selected', 'true');
+      await openAdminTab(page, tab);
       await expect(page.getByRole('heading', { level: 2 }).first()).toBeVisible();
       await expect(page.getByText(/undefined|NaN/)).toHaveCount(0);
       await waitForAnimations(page);
@@ -137,5 +139,64 @@ for (const width of [390, 1280]) {
       expect(axe.violations, `${tab}: ${formatViolations(axe.violations)}`).toHaveLength(0);
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), tab).toBe(true);
     }
+  });
+}
+
+// Slice 2 (Content Studio, solo lectura): el árbol, el inspector con la validación y la vista
+// previa del alumno, con la misma regla que las demás pantallas del panel: axe limpio y sin
+// desbordar a 390 px. Los datos son los del contrato compartido (`adminBodies.json`).
+for (const width of [390, 1280]) {
+  test(`Content Studio: árbol, inspector y vista previa, axe limpio (${width} px)`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 });
+    await registerUser(page, { username: uniqueUsername('e2e_studio_'), displayName: 'Dueño' });
+    await serveAdminBodies(page);
+    await page.goto('/admin');
+    // El borrador: validar y pedir el parche son cálculos del servidor; aquí responden fixtures.
+    await page.route('**/api/v1/admin/content/studio/validate', (r) =>
+      r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ checked: true, reason: null, issues: [] }) }));
+    await page.route('**/api/v1/admin/content/studio/diff', (r) =>
+      r.fulfill({
+        status: 200, contentType: 'application/json',
+        body: JSON.stringify({
+          patch: '--- a/content/x.json\n+++ b/content/x.json\n@@ -1 +1 @@\n-a\n+b\n',
+          changes: [{ index: 0, id: 'q010101001', fields: ['source'], bumps_version: false, effects: { in_database: true, from_version: 2, to_version: 2, responses: 64, elo_updates: 64, notes: [] } }],
+        }),
+      }));
+    await openAdminModule(page, 'contentStudio');
+    await page.locator('[data-studio-file^="questions/"]').first().click();
+    await page.locator('[data-studio-item]').first().click();
+    await expect(page.locator('[data-preview="choice"]')).toBeVisible();
+    // Con el formulario del borrador y el parche a la vista: la parte más densa de la pantalla.
+    await page.getByRole('button', { name: 'Editar este elemento' }).click();
+    await page.getByLabel('Fuente', { exact: true }).fill('otra fuente');
+    await page.getByRole('button', { name: 'Preparar parche' }).click();
+    await expect(page.locator('[data-patch-text]')).toBeVisible();
+    await expect(page.getByText(/undefined|NaN/)).toHaveCount(0);
+    await waitForAnimations(page);
+    const axe = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa']).analyze();
+    expect(axe.violations, formatViolations(axe.violations)).toHaveLength(0);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+    // Nada de lo que hay en las ventanas guarda ni publica. Se mira dentro de <main>: el botón de la
+    // ventana en el dock se llama «… Cambios sin guardar» mientras hay borrador, y eso no es una acción.
+    await expect(page.getByRole('main').getByRole('button', { name: /guardar|publicar|save|publish/i })).toHaveCount(0);
+  });
+}
+
+// Slice 5 (Academic Intelligence, solo lectura): calibración y preguntas por versión. Mismas
+// reglas que el resto del panel: axe limpio, sin desbordar a 390 px, sin NaN ni undefined.
+for (const width of [390, 1280]) {
+  test(`Academic Intelligence: calibración y preguntas, axe limpio (${width} px)`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 });
+    await registerUser(page, { username: uniqueUsername('e2e_acad_'), displayName: 'Dueño' });
+    await serveAdminBodies(page);
+    await page.goto('/admin');
+    await openAdminModule(page, 'academic');
+    await expect(page.getByRole('heading', { name: 'Preguntas que se apartan de lo esperado' }).first()).toBeVisible();
+    await expect(page.getByText(/Muestra insuficiente/).first()).toBeVisible();
+    await expect(page.getByText(/undefined|NaN/)).toHaveCount(0);
+    await waitForAnimations(page);
+    const axe = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa']).analyze();
+    expect(axe.violations, formatViolations(axe.violations)).toHaveLength(0);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
   });
 }

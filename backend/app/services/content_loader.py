@@ -203,6 +203,28 @@ def seed_elo(q: dict[str, Any]) -> float:
     return ELO_TIER_PRIOR.get(q.get("difficulty_tier") or "medium", 1500.0)
 
 
+def student_view(q: dict[str, Any]) -> dict[str, Any]:
+    """Los campos de una pregunta que el alumno ve o que deciden si acertó. Cambiar cualquiera
+    en `content/` sube `content_version` al arrancar. Lo usa también el Content Studio para
+    avisar del efecto de un borrador antes de que exista: una sola definición, para que
+    el aviso y el loader no puedan discrepar."""
+    return {
+        "type": q.get("type", "mcq"),
+        "question_es": q["question_es"],
+        "question_en": q["question_en"],
+        "options_es": q.get("options_es"),
+        "options_en": q.get("options_en"),
+        "correct_index": q.get("correct_index"),
+        "correct_answer_es": q.get("correct_answer_es"),
+        "correct_answer_en": q.get("correct_answer_en"),
+        "code_es": q.get("code_es"),
+        "code_en": q.get("code_en"),
+        "interactive": q.get("interactive"),
+        "explanation_es": q.get("explanation_es", ""),
+        "explanation_en": q.get("explanation_en", ""),
+    }
+
+
 async def _upsert_question(db: AsyncSession, q: dict[str, Any]) -> bool:
     """Returns True if the question was ingested, False if skipped (unknown skill)."""
     skill = await db.get(Skill, q["skill_id"])
@@ -210,24 +232,20 @@ async def _upsert_question(db: AsyncSession, q: dict[str, Any]) -> bool:
         return False
 
     question = await db.get(Question, q["id"])
+    is_new = question is None
     if question is None:
         question = Question(id=q["id"], skill_id=q["skill_id"])
         db.add(question)
+    # Lo que el alumno ve o lo que decide si acertó. Si cualquiera cambia en
+    # el fichero, sube `content_version`: hasta el 2026-10-31 editar el JSON
+    # reescribía la clave sin subir la versión, y `Response.question_version`
+    # dejaba de decir qué versión respondió cada alumno.
+    incoming = student_view(q)
+    changed = not is_new and any(getattr(question, k) != v for k, v in incoming.items())
+    for k, v in incoming.items():
+        setattr(question, k, v)
     question.skill_id = q["skill_id"]
-    question.type = q.get("type", "mcq")
     question.difficulty_tier = q.get("difficulty_tier", "medium")
-    question.question_es = q["question_es"]
-    question.question_en = q["question_en"]
-    question.options_es = q.get("options_es")
-    question.options_en = q.get("options_en")
-    question.correct_index = q.get("correct_index")
-    question.correct_answer_es = q.get("correct_answer_es")
-    question.correct_answer_en = q.get("correct_answer_en")
-    question.code_es = q.get("code_es")
-    question.code_en = q.get("code_en")
-    question.interactive = q.get("interactive")
-    question.explanation_es = q.get("explanation_es", "")
-    question.explanation_en = q.get("explanation_en", "")
     question.source = q.get("source")
     question.pool = q.get("pool", "practica")
     question.expected_time_ms = q.get("expected_time_ms", 15000)
@@ -235,6 +253,8 @@ async def _upsert_question(db: AsyncSession, q: dict[str, Any]) -> bool:
     # must not be silently reverted by a redeploy (see DECISIONS.md P.9).
     if question.content_version is None or question.content_version == 0:
         question.content_version = 1
+    elif changed:
+        question.content_version += 1
     if not question.elo_updates:
         # Solo se siembra un rating que todavía no ha aprendido nada. Este
         # loader corre en cada arranque (start.sh): sin la guarda, cada deploy

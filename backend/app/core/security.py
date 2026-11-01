@@ -260,6 +260,12 @@ def _as_utc(value: datetime) -> datetime:
     return value if value.tzinfo is not None else value.replace(tzinfo=UTC)
 
 
+# Los lee también el panel (`/admin/security/lockouts`), para enseñar los
+# mismos bloqueos que aplica el login y no otra regla parecida.
+LOCKOUT_WINDOW_MINUTES = 15
+LOCKOUT_MIN_FAILURES = 5
+
+
 async def check_lockout(email: str, ip: str, db: AsyncSession) -> bool:
     """Check if (email, ip) combo is locked out. Returns True if locked."""
     from app.models.auth import LoginAttempt
@@ -269,12 +275,12 @@ async def check_lockout(email: str, ip: str, db: AsyncSession) -> bool:
             LoginAttempt.email == email,
             LoginAttempt.ip == ip,
             LoginAttempt.success == False,
-            LoginAttempt.created_at > datetime.now(UTC) - timedelta(minutes=15),
+            LoginAttempt.created_at > datetime.now(UTC) - timedelta(minutes=LOCKOUT_WINDOW_MINUTES),
         ).order_by(LoginAttempt.created_at.desc())
     )
     attempts = result.scalars().all()
 
-    if len(attempts) < 5:
+    if len(attempts) < LOCKOUT_MIN_FAILURES:
         return False  # Not locked out
 
     # Calculate delay: 5 attempts -> 1s, 6 -> 2s, 7 -> 4s, etc.

@@ -32,9 +32,9 @@ async def test_rollback_rejects_a_non_admin_user(client, auth_headers) -> None:
 
 
 @pytest.mark.asyncio
-async def test_rollback_lets_an_admin_through_the_auth_gate(client, owner) -> None:
+async def test_rollback_lets_an_admin_through_the_auth_gate(client, owner2fa) -> None:
     """An admin clears the 403 gate — what happens next (404 with no
     checkpoints in this test environment) is _Registry's own business,
     covered by test_model_registry.py."""
-    resp = await client.post(f"{ML}/rollback", params={"version": 1}, headers=_h(owner))
+    resp = await client.post(f"{ML}/rollback", params={"version": 1}, headers=_h(owner2fa))
     assert resp.status_code != 403
