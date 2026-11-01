@@ -135,3 +135,17 @@
 .phoneNav { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; margin-top: 0.25rem; }
 .navBtn { width: 100%; gap: 0.5rem; }
 .phone .demoOption, .demoOption { min-height: 48px; }
+
+/* 53.15: en escritorio, el interior del móvil a la escala de la maqueta (`--u` lo define la landing). */
+@media (min-width: 1024px) {
+  .phoneTop { padding: calc(14 * var(--u)) calc(12 * var(--u)) 0; font-size: clamp(var(--le-fs-xs), 0.729vw, var(--le-fs-secondary)); }
+  .phoneTime { font-size: clamp(var(--le-fs-base), 1.069vw, var(--le-fs-lg)); }
+  .windowBody { padding: calc(8 * var(--u)) calc(12 * var(--u)) calc(10 * var(--u)); }
+  .mockQuestion { margin-bottom: calc(8 * var(--u)); font-size: clamp(var(--le-fs-secondary), 0.924vw, var(--le-fs-card)); line-height: var(--le-lh-snug); }
+  .mockOptions { gap: calc(4 * var(--u)); }
+  .demoOption, .phone .demoOption { min-height: max(calc(26 * var(--u)), 36px); padding-block: 0; padding-inline: calc(9 * var(--u)); border-radius: calc(5 * var(--u)); font-size: clamp(var(--le-fs-label), 0.826vw, var(--le-fs-input)); }
+  .radio { width: calc(10 * var(--u)); height: calc(10 * var(--u)); }
+  .flag { min-height: max(calc(22 * var(--u)), 32px); font-size: clamp(var(--le-fs-xs), 0.681vw, var(--le-fs-sm)); }
+  .navBtn { min-height: max(calc(25 * var(--u)), 36px); font-size: clamp(var(--le-fs-label), 0.826vw, var(--le-fs-input)); }
+  .demoHint { font-size: clamp(var(--le-fs-xs), 0.681vw, var(--le-fs-sm)); }
+}

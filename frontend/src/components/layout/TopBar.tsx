@@ -20,11 +20,34 @@ function useCountUp(value: number) {
   return display;
 }
 
-export function TopBar() {
+/** La racha y el XP de la cabecera. 53.18 (lámina 02): también los pinta la barra
+ *  propia de la lección, que sustituye a esta (`data-own-bar`). */
+export function TopBarStats() {
   const { t } = useTranslation('common');
   const user = useAppStore((s) => s.user);
-  const { isOnline, isSyncing, pendingAnswers } = useOfflineSync();
   const xpDisplay = useCountUp(user.totalXp);
+  return (
+    <>
+      {/* Cada cifra lleva su etiqueta (design/v2): antes eran tres números
+          sueltos (racha, XP, nivel) sin decir qué medía cada uno. El nivel
+          vive en Yo. */}
+      <div className={`${styles.stat} ${styles.streak}`} title={t('topbar.streakLabel')}>
+        <StreakFlame days={user.currentStreak} />
+        <span className={styles.value}>{user.currentStreak}</span>
+        <span className={styles.unit}>{t('topbar.days', { count: user.currentStreak })}</span>
+      </div>
+      <div className={`${styles.stat} ${styles.gems}`} title={t('topbar.xpLabel')}>
+        <GameIcon name="rayo" size={16} />
+        <motion.span className={styles.value}>{xpDisplay}</motion.span>
+        <span className={styles.unit}>{t('topbar.xp')}</span>
+      </div>
+    </>
+  );
+}
+
+export function TopBar() {
+  const { t } = useTranslation('common');
+  const { isOnline, isSyncing, pendingAnswers } = useOfflineSync();
 
   return (
     <header className={styles.topbar}>
@@ -44,19 +67,7 @@ export function TopBar() {
             {isSyncing ? t('offline.syncing') : pendingAnswers > 0 ? t('offline.noConnectionWithCount', { count: pendingAnswers }) : t('offline.noConnection')}
           </div>
         )}
-        {/* Cada cifra lleva su etiqueta (design/v2): antes eran tres números
-            sueltos (racha, XP, nivel) sin decir qué medía cada uno. El nivel
-            vive en Yo. */}
-        <div className={`${styles.stat} ${styles.streak}`} title={t('topbar.streakLabel')}>
-          <StreakFlame days={user.currentStreak} />
-          <span className={styles.value}>{user.currentStreak}</span>
-          <span className={styles.unit}>{t('topbar.days', { count: user.currentStreak })}</span>
-        </div>
-        <div className={`${styles.stat} ${styles.gems}`} title={t('topbar.xpLabel')}>
-          <GameIcon name="rayo" size={16} />
-          <motion.span className={styles.value}>{xpDisplay}</motion.span>
-          <span className={styles.unit}>{t('topbar.xp')}</span>
-        </div>
+        <TopBarStats />
         <SettingsPopover />
       </div>
     </header>

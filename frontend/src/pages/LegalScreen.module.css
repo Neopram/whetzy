@@ -9,17 +9,35 @@
   color: var(--le-text);
 }
 
+/* 53.18 (lenguaje neón): título a 40 px y pieza 3D arriba a la derecha; el texto
+   legal no cambia, solo su vestido. */
 .article h1 {
-  font-size: var(--le-fs-xl);
-  font-weight: 800;
-  margin: 0 0 0.25rem;
+  font-size: var(--le-fs-3xl);
+  font-weight: var(--le-fw-black);
+  line-height: var(--le-lh-tight);
+  letter-spacing: var(--le-ls-heading);
+  text-wrap: balance;
+  margin: 0 0 var(--le-space-2xs);
   color: var(--le-text);
 }
 
+.piece {
+  float: right;
+  width: 110px;
+  height: 110px;
+  margin: 0 0 var(--le-space-sm) var(--le-space-md);
+}
+
+/* 53.18: en móvil la pieza flotante partía el título en tres líneas; ahí va
+   pequeña, encima del título y sin flotar. */
+@media (max-width: 30rem) {
+  .piece { float: none; display: block; width: 72px; height: 72px; margin: 0 0 var(--le-space-xs); }
+}
+
 .article h2 {
-  font-size: var(--le-fs-md);
-  font-weight: 700;
-  margin: 1.5rem 0 0.5rem;
+  font-size: var(--le-fs-lg);
+  font-weight: var(--le-fw-bold);
+  margin: var(--le-space-xl) 0 var(--le-space-xs);
   color: var(--le-text);
 }
 
@@ -28,12 +46,12 @@
   font-size: var(--le-fs-base);
   line-height: var(--le-lh-relaxed);
   color: var(--le-text);
-  margin: 0 0 0.5rem;
+  margin: 0 0 var(--le-space-xs);
 }
 
 .article ul {
-  padding-left: 1.4rem;
-  margin: 0.25rem 0 0.75rem;
+  padding-left: var(--le-space-xl);
+  margin: var(--le-space-2xs) 0 var(--le-space-sm);
 }
 
 .article a {
@@ -48,7 +66,7 @@
 .updated {
   font-size: var(--le-fs-sm);
   color: var(--le-text-secondary);
-  margin: 0 0 1.5rem;
+  margin: 0 0 var(--le-space-xl);
 }
 
 /* Volver es el Button común (34.3): aquí solo su separación. */

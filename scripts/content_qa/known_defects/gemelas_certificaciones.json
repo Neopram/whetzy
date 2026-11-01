@@ -1,0 +1,273 @@
+{
+"q430110_026": [
+{
+"id": "q430110_026",
+"twin": "q110101mc004",
+"fact": "K-Means is the unsupervised clustering algorithm that groups similar items without labels."
+}
+],
+"q430110_030": [
+{
+"id": "q430110_030",
+"twin": "q430108_023",
+"fact": "SageMaker automatic model tuning/hyperparameter tuning launches many training jobs over the defined ranges to find the best hyperparameter combination."
+},
+{
+"id": "q430110_030",
+"twin": "q110201mc007",
+"fact": "SageMaker hyperparameter tuning automatically tests different hyperparameter combinations across training jobs to find the best-performing one."
+}
+],
+"q430119_080": [
+{
+"id": "q430111_031",
+"twin": "q430119_080",
+"fact": "A SageMaker asynchronous inference endpoint can scale down to zero instances when no requests are pending, saving cost for idle periods."
+},
+{
+"id": "q430119_080",
+"twin": "q430111_031",
+"fact": "An asynchronous inference endpoint can cut cost by scaling down to zero instances while no requests are pending."
+}
+],
+"q430119_079": [
+{
+"id": "q430111_034",
+"twin": "q430119_079",
+"fact": "A SageMaker AI Savings Plan commits to steady hourly usage for one or three years and its discount follows changes in instance family, size and Region."
+},
+{
+"id": "q430113_045",
+"twin": "q430119_079",
+"fact": "A SageMaker AI Savings Plan commits steady hourly usage and the discount follows changes of instance family, size and Region."
+},
+{
+"id": "q430119_079",
+"twin": "q430111_034",
+"fact": "A SageMaker AI Savings Plan commits to steady hourly usage and the discount follows changes in instance family, size and Region."
+},
+{
+"id": "q430119_079",
+"twin": "q430113_045",
+"fact": "A SageMaker AI Savings Plan commits to steady hourly usage and keeps applying when instance family, size or Region change."
+}
+],
+"q430113_045": [
+{
+"id": "q430111_034",
+"twin": "q430113_045",
+"fact": "A SageMaker AI Savings Plan keeps applying after moving workloads to another instance family or Region because it is not tied to family, size or Region."
+},
+{
+"id": "q430113_045",
+"twin": "q430111_034",
+"fact": "A SageMaker AI Savings Plan commits steady hourly usage and the discount follows changes of instance family, size and Region."
+}
+],
+"q430112_040": [
+{
+"id": "q430112_040",
+"twin": "q110104mc018",
+"fact": "Model Monitor captures and analyzes data for an inference pipeline as a whole, not per container."
+}
+],
+"q430116_065": [
+{
+"id": "q430112_040",
+"twin": "q430116_065",
+"fact": "Model Monitor captures and analyzes data for an inference pipeline as a whole, not per container."
+},
+{
+"id": "q430116_065",
+"twin": "q110104mc018",
+"fact": "Model Monitor captures and analyzes data for a multi-container inference pipeline as a whole, not per container."
+},
+{
+"id": "q430116_065",
+"twin": "q430112_040",
+"fact": "Model Monitor captures and analyzes data for a multi-container inference pipeline as a whole, not per container."
+}
+],
+"q430117_069": [
+{
+"id": "q430112_040",
+"twin": "q430117_069",
+"fact": "Model Monitor captures and analyzes data for an inference pipeline as a whole, not per container."
+},
+{
+"id": "q430116_065",
+"twin": "q430117_069",
+"fact": "Model Monitor captures and analyzes data for a multi-container inference pipeline as a whole, not per container."
+},
+{
+"id": "q430117_069",
+"twin": "q110104mc018",
+"fact": "With Model Monitor on a multi-container inference pipeline, data are captured and analyzed for the pipeline as a whole, not per container."
+},
+{
+"id": "q430117_069",
+"twin": "q430116_065",
+"fact": "With Model Monitor on a multi-container inference pipeline, data are captured and analyzed for the pipeline as a whole, not per container."
+},
+{
+"id": "q430117_069",
+"twin": "q430112_040",
+"fact": "With Model Monitor on a multi-container inference pipeline, data are captured and analyzed for the pipeline as a whole, not per container."
+}
+],
+"q430119_081": [
+{
+"id": "q430113_047",
+"twin": "q430119_081",
+"fact": "Automatic scaling adjusts a real-time endpoint's compute to varying traffic so unused capacity is not paid for."
+},
+{
+"id": "q430119_081",
+"twin": "q430113_047",
+"fact": "Automatic scaling adjusts endpoint compute to traffic so unused capacity is not paid for."
+},
+{
+"id": "q430119_081",
+"twin": "q430112_043",
+"fact": "Auto scaling adds and removes endpoint instances as the workload changes, without manual intervention."
+}
+],
+"q430113_047": [
+{
+"id": "q430113_047",
+"twin": "q430112_043",
+"fact": "Automatic scaling adds or removes endpoint instances as traffic rises and falls, with no manual intervention."
+}
+],
+"q430120_089": [
+{
+"id": "q430116_061",
+"twin": "q430120_089",
+"fact": "Data Capture stops recording requests when instance disk usage is very high so inference is not affected."
+},
+{
+"id": "q430117_067",
+"twin": "q430120_089",
+"fact": "Model Monitor data capture stops recording requests when the endpoint disk utilization gets very high, so inference is not affected."
+},
+{
+"id": "q430120_089",
+"twin": "q430117_067",
+"fact": "When a real-time endpoint's disk utilization gets very high, Model Monitor data capture stops capturing requests so that inference is not affected."
+},
+{
+"id": "q430120_089",
+"twin": "q430116_061",
+"fact": "When a real-time endpoint's disk utilization gets very high, Model Monitor data capture stops capturing requests so that inference is not affected."
+}
+],
+"q430117_067": [
+{
+"id": "q430116_061",
+"twin": "q430117_067",
+"fact": "Data Capture stops recording requests when instance disk usage is very high so inference is not affected."
+},
+{
+"id": "q430117_067",
+"twin": "q430116_061",
+"fact": "Data capture stops capturing when disk usage is high so that inference requests are not affected."
+}
+],
+"q430118_076": [
+{
+"id": "q430118_076",
+"twin": "q430106_011",
+"fact": "SMOTE synthesizes new minority-class examples to rebalance an imbalanced dataset without discarding majority data."
+}
+],
+"q430118_078": [
+{
+"id": "q430118_078",
+"twin": "q110303mc018",
+"fact": "Conditional Demographic Disparity in SageMaker Clarify additionally requires a group variable, the categorical column that splits samples into subgroups."
+}
+],
+"q430120_087": [
+{
+"id": "q430120_087",
+"twin": "q110105_r003",
+"fact": "Model quality must be estimated on held-out records not used for training, not on the training data itself."
+},
+{
+"id": "q430120_087",
+"twin": "q430109_025",
+"fact": "Model quality must be estimated on held-out records not used for training, not on the training data itself."
+}
+],
+"q440202_008": [
+{
+"id": "q440202_008",
+"twin": "q440201_007",
+"fact": "An Azure VM cannot be moved to a different virtual network; it must be deleted and recreated in the new virtual network, keeping its disks."
+}
+],
+"q450103_009": [
+{
+"id": "q450101_003",
+"twin": "q450103_009",
+"fact": "When a scenario needs a custom model architecture and training data beyond Foundry Tools customization, the answer is Azure Machine Learning (classical/deep learning models the team trains itself)."
+},
+{
+"id": "q450103_009",
+"twin": "q450101_003",
+"fact": "When a scenario needs a custom model architecture and training data beyond Foundry Tools customization, the answer is Azure Machine Learning (classical/deep learning models the team trains itself)."
+}
+],
+"q450401_034": [
+{
+"id": "q450401_034",
+"twin": "q110103_r002",
+"fact": "A language model with more parameters has more capacity/expressiveness and performance but needs more compute and cost to train and run."
+}
+],
+"q450402_037": [
+{
+"id": "q450402_037",
+"twin": "q450601_015",
+"fact": "Azure Language conversational language understanding (CLU) interprets a user's message to predict its intent and extract the key details (entities) such as dates."
+}
+],
+"q460404_041": [
+{
+"id": "q460103_005",
+"twin": "q460404_041",
+"fact": "The data lake use case of archiving and compliance covers keeping historical and raw datasets for long-term retention, audits and regulatory requirements."
+},
+{
+"id": "q460404_041",
+"twin": "q460103_005",
+"fact": "The data lake use case of keeping historical and raw datasets for long-term retention, audits and regulatory compliance is archiving and compliance."
+}
+],
+"q460204_018": [
+{
+"id": "q460204_018",
+"twin": "q460104_020",
+"fact": "OLAP data stores are refreshed at slower intervals than OLTP systems."
+}
+],
+"q460204_019": [
+{
+"id": "q460204_019",
+"twin": "q460102_006",
+"fact": "When an OLTP table accumulates years of transaction history and slows down, the common solution is to keep a recent time window in OLTP and offload the history to a data warehouse."
+},
+{
+"id": "q460204_019",
+"twin": "q460104_014",
+"fact": "When an OLTP table accumulates years of transaction history and slows down, the common solution is to keep recent data in OLTP and offload the history to a data warehouse."
+}
+],
+"q460303_029": [
+{
+"id": "q460303_029",
+"twin": "q460304_035",
+"fact": "Azure Cosmos DB for Table is classified as a key-value data store (the Table API-compatible key-value service)."
+}
+]
+}

@@ -99,7 +99,7 @@ export function WhyButton({ questionId, isPremium, onUpgrade }: WhyButtonProps) 
   }
 
   return (
-    <div className={styles.wrap} data-testid="why-button">
+    <div className={styles.wrap} data-testid="why-button" data-open={expanded || undefined}>
       <button
         type="button"
         className={styles.toggleBtn}

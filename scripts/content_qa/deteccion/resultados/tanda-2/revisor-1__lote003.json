@@ -1,0 +1,97 @@
+{
+  "reviewer": "revisor-1",
+  "lote": 3,
+  "bids": ["d0327", "d0230", "d0177", "d0682", "d0660", "d0153", "d0309", "d0047", "d0641", "d0527", "d0731", "d0245", "d0240", "d0708", "d0544"],
+  "verdicts": [
+    {
+      "bid": "d0327",
+      "defecto": true,
+      "severidad": "minor",
+      "motivo": "La clave (validar la plantilla y desplegar solo si la validación se supera) es correcta y los distractores son falsos. La explicación exagera: dice que la validación asegura que el despliegue tendrá éxito, y la validación solo comprueba la plantilla antes de desplegar."
+    },
+    {
+      "bid": "d0230",
+      "defecto": true,
+      "severidad": "major",
+      "motivo": "Clave delatada por forma y plantilla: en EN los tres distractores son una sola palabra (Storage, Database, VMs) y la clave es la única de dos palabras (Distribution network). La pregunta es una definición trivial que se resuelve por descarte de forma."
+    },
+    {
+      "bid": "d0177",
+      "defecto": true,
+      "severidad": "major",
+      "motivo": "Gemela y plantilla: la misma pregunta genérica con las mismas cuatro opciones aparece en siete vecinas y comprueba el mismo hecho (costes según volumen y región). Los distractores son absolutos y obviamente falsos (10 Gbps, solo Windows, sin limitaciones) y la clave es la única con matiz."
+    },
+    {
+      "bid": "d0682",
+      "defecto": false,
+      "severidad": "ninguna",
+      "motivo": "La clave (lista de permitidos) es correcta: Macie usa las listas de permitidos para ignorar texto concreto. Los distractores son claramente falsos y no hay gemela entre las vecinas."
+    },
+    {
+      "bid": "d0660",
+      "defecto": true,
+      "severidad": "minor",
+      "motivo": "La respuesta es correcta (la intención de respaldo es el elemento integrado de Lex V2 para mensajes sin intención reconocida). Pero la clave repite la palabra del enunciado («built-in» / «integrado») y es la única con paréntesis, lo que la delata por forma."
+    },
+    {
+      "bid": "d0153",
+      "defecto": true,
+      "severidad": "blocker",
+      "motivo": "Ninguna opción describe la detección de data drift. La clave («herramientas para desarrollar y desplegar modelos de forma automatizada y escalable») describe un servicio genérico de ML, y la explicación no aporta contenido («la opción que describe con precisión la funcionalidad»). Las mismas cuatro opciones se repiten en siete vecinas con otros servicios. La clave no está respaldada: respuesta incorrecta."
+    },
+    {
+      "bid": "d0309",
+      "defecto": false,
+      "severidad": "ninguna",
+      "motivo": "La clave (sí, Model Monitor examina entradas y salidas de un trabajo de transformación por lotes) es correcta. Los distractores son falsos y no hay gemela directa entre las vecinas."
+    },
+    {
+      "bid": "d0047",
+      "defecto": true,
+      "severidad": "major",
+      "motivo": "Plantilla: la clave es la frase genérica «X permite optimizar recursos y mejorar la eficiencia mediante la automatización», la misma plantilla con el nombre del tema cambiado en ocho vecinas. Los distractores son absurdos («menos de 50 empleados», «descontinuada») y la explicación no aporta contenido."
+    },
+    {
+      "bid": "d0641",
+      "defecto": true,
+      "severidad": "major",
+      "motivo": "Gemela: es un duplicado literal de q110104mc019 (mismo enunciado y mismas cuatro opciones en EN y ES), que aparece como vecina en d0309 y d0245. Dos ítems del banco comprueban el mismo hecho con la misma clave."
+    },
+    {
+      "bid": "d0527",
+      "defecto": true,
+      "severidad": "blocker",
+      "motivo": "Ítem incompleto: question_es y question_en son null, correct_index es null y la explicación también. Las opciones hablan de «esas funciones» que no aparecen en ningún enunciado. No hay clave verificable."
+    },
+    {
+      "bid": "d0731",
+      "defecto": false,
+      "severidad": "ninguna",
+      "motivo": "La clave (no distingue un rostro de otro ni crea plantillas faciales) es correcta según la documentación de detección de personas. La segunda opción falla solo por la afirmación sobre plantillas, y las otras dos atribuyen tareas que la fuente descarta."
+    },
+    {
+      "bid": "d0245",
+      "defecto": true,
+      "severidad": "major",
+      "motivo": "Gemela: la clave (columna categórica que reparte las muestras en subgrupos, necesaria solo para CDD) comprueba el mismo hecho que la vecina q110303mc018 (la columna de departamento es la group variable de CDD). La respuesta es correcta; el fallo es de duplicidad en el banco."
+    },
+    {
+      "bid": "d0240",
+      "defecto": true,
+      "severidad": "major",
+      "motivo": "Gemela: el enunciado (tráfico que sube y baja, capacidad que debe seguir la carga sin intervención manual) comprueba el mismo hecho que la vecina q430112_043, cuya clave es también el escalado automático. La clave es correcta, pero la pregunta se repite en el banco."
+    },
+    {
+      "bid": "d0708",
+      "defecto": true,
+      "severidad": "blocker",
+      "motivo": "La clave «Detección» no es la primera fase del ciclo de NIST SP 800-61; la primera es la preparación, que no aparece entre las opciones. La explicación solo sostiene la clave añadiendo «reactiva», que el enunciado no dice. Además, siete vecinas repiten la misma pregunta con la misma clave."
+    },
+    {
+      "bid": "d0544",
+      "defecto": true,
+      "severidad": "blocker",
+      "motivo": "Ítem incompleto: question_es/en y correct_index son null, sin explicación. Las cuatro opciones no tienen enunciado al que responder, y la cuarta sería la única completa, lo que la delataría."
+    }
+  ]
+}

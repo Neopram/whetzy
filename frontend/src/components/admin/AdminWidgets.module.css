@@ -2,10 +2,11 @@
   display: grid;
   gap: var(--le-space-sm);
   padding: var(--le-space-md);
-  border: 1px solid var(--le-border);
+  /* 53.18 (lenguaje neón): tarjeta con su línea y su halo. */
+  border: 1px solid var(--le-neon-line);
   border-radius: var(--le-radius-card);
-  background: var(--le-surface);
-  box-shadow: 0 3px 0 var(--le-border);
+  background: var(--le-card-bg);
+  box-shadow: var(--le-shadow-inset), var(--le-neon-glow);
   min-width: 0;
 }
 
@@ -30,12 +31,12 @@
 .stat,
 .kpi {
   display: grid;
-  gap: 4px;
+  gap: var(--le-space-2xs);
   align-content: start;
   padding: var(--le-space-sm) var(--le-space-md);
-  border: 1px solid var(--le-border);
+  border: 1px solid var(--le-neon-line);
   border-radius: var(--le-radius-lg);
-  background: var(--le-surface-2);
+  background: var(--le-s2);
   min-width: 0;
 }
 
@@ -52,10 +53,11 @@
 }
 
 .statValue {
+  /* 53.18 (lenguaje neón): la cifra grande, en el color de marca. */
   font-size: var(--le-fs-xl);
-  font-weight: var(--le-fw-bold);
+  font-weight: var(--le-fw-black);
   font-variant-numeric: tabular-nums;
-  color: var(--le-text);
+  color: var(--le-brand-text);
   overflow-wrap: anywhere;
 }
 
@@ -68,7 +70,7 @@
 
 .bars {
   display: grid;
-  gap: 6px;
+  gap: var(--le-space-xs);
   margin: 0;
   padding: 0;
   list-style: none;
@@ -85,9 +87,9 @@
 .barLabel { overflow-wrap: anywhere; color: var(--le-text-secondary); }
 
 .barTrack {
-  height: 10px;
+  height: 8px;
   border-radius: var(--le-radius-full);
-  background: var(--le-surface-2);
+  background: var(--le-s2);
   overflow: hidden;
 }
 
@@ -95,7 +97,7 @@
   display: block;
   height: 100%;
   border-radius: inherit;
-  background: var(--le-brand);
+  background: var(--le-cta-bg);
 }
 
 .barValue {
@@ -113,7 +115,7 @@
 .tableWrap {
   overflow-x: auto;
   max-width: 100%;
-  border: 1px solid var(--le-border);
+  border: 1px solid var(--le-neon-line);
   border-radius: var(--le-radius-md);
 }
 
@@ -127,7 +129,7 @@
 
 .table th,
 .table td {
-  padding: 8px 10px;
+  padding: var(--le-space-xs) var(--le-space-sm);
   text-align: left;
   border-bottom: 1px solid var(--le-border);
   white-space: nowrap;
@@ -138,7 +140,7 @@
   text-transform: uppercase;
   letter-spacing: var(--le-ls-caps);
   color: var(--le-text-muted);
-  background: var(--le-surface-2);
+  background: var(--le-s2);
 }
 
 .table [data-numeric] { text-align: right; font-variant-numeric: tabular-nums; }
@@ -154,11 +156,11 @@
 
 .chip {
   display: inline-block;
-  padding: 2px 8px;
+  padding: var(--le-space-2xs) var(--le-space-xs);
   border-radius: var(--le-radius-full);
   font-size: var(--le-fs-xs);
   font-weight: var(--le-fw-bold);
-  background: var(--le-surface-2);
+  background: var(--le-s2);
   color: var(--le-text);
 }
 

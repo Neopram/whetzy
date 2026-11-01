@@ -23,11 +23,11 @@ lo exige: el resumen cuadra con las filas y todo `.md` vivo tiene la suya. Antes
 | Clase | Ficheros |
 |---|---|
 | normativo-vivo | 25 |
-| referencia-viva | 73 |
-| histórico | 83 |
+| referencia-viva | 74 |
+| histórico | 84 |
 | legal | 39 |
 | obsoleto | 6 |
-| **Total** | **226** |
+| **Total** | **228** |
 
 ## Raíz del repo y otras carpetas
 
@@ -77,6 +77,7 @@ lo exige: el resumen cuadra con las filas y todo `.md` vivo tiene la suya. Antes
 | `design/v2/brief-msg1.md` | histórico | brief de diseño enviado a la herramienta de diseño, fechado | se queda; no se reescribe | 2026-10-01 |
 | `design/v2/brief-msg2.md` | histórico | brief de diseño enviado a la herramienta de diseño, fechado | se queda; no se reescribe | 2026-10-01 |
 | `scripts/content_qa/reservadas_37_24/README.md` | referencia-viva | estado y cómo retomar las reservadas de 37.24 | se queda; dueño de contenido | 2026-10-13 |
+| `scripts/content_qa/known_defects/README.md` | referencia-viva | banco de defectos conocidos de los lotes 3 y 4 de ADR-85, para medir revisores | se queda; dueño de contenido | 2026-10-31 |
 
 ## `docs/` — vivos
 
@@ -279,6 +280,7 @@ lo exige: el resumen cuadra con las filas y todo `.md` vivo tiene la suya. Antes
 | `docs/archive/runbook_db_backup_restore.md` | histórico | archivo: no manda (README) | se queda | 2026-09-23 |
 | `docs/archive/verificacion/claims-2026-09-18.md` | histórico | archivo: no manda (README) | se queda | 2026-09-23 |
 | `docs/archive/whetzy_estrategia_definitiva_v3.md` | histórico | archivo: no manda (README) | se queda | 2026-09-23 |
+| `docs/AUDITORIA_CONTENIDO_2026-10-31.md` | histórico | registro fechado de la sesión de G1 y del mandato Haiku-only; no manda | se queda; decisiones pendientes del dueño en §10 | 2026-10-31 |
 
 ## Legal: contradicciones con el código (para que decida el dueño)
 

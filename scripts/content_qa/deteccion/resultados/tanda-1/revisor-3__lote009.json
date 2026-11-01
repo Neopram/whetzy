@@ -1,0 +1,22 @@
+{
+  "reviewer": "revisor-3",
+  "lote": 9,
+  "bids": ["d0619","d0672","d0685","d0067","d0032","d0024","d0226","d0625","d0098","d0197","d0049","d0122","d0390","d0163","d0627"],
+  "verdicts": [
+    {"bid": "d0619", "defecto": false, "severidad": "ninguna", "motivo": "Respuesta correcta (Blob Storage o Data Lake Storage) respaldada por la explicación; distractores claramente falsos; sin gemela ni problema de idioma."},
+    {"bid": "d0672", "defecto": false, "severidad": "ninguna", "motivo": "Respuesta correcta (tokens de entrenamiento y almacenamiento mensual) coherente con la explicación; distractores falsos; sin gemela ni problema de idioma."},
+    {"bid": "d0685", "defecto": true, "severidad": "major", "motivo": "Plantilla y ambigüedad: «¿Cómo implementar?» tiene como respuesta «Ambas son viables», que no explica el cómo; «Orquestación central vs Coreografía» también es defendible como respuesta. Explicación de una línea."},
+    {"bid": "d0067", "defecto": true, "severidad": "major", "motivo": "Plantilla: la misma batería de cuatro opciones aparece en unos ocho ítems «What is the main advantage of this approach?»; la correcta es la única afirmación positiva y genérica."},
+    {"bid": "d0032", "defecto": true, "severidad": "major", "motivo": "Plantilla: enunciado «What factor should be considered first?» con la misma batería de opciones en varios ítems; la respuesta es genérica y la explicación no aporta contenido propio."},
+    {"bid": "d0024", "defecto": true, "severidad": "major", "motivo": "Plantilla: «In the context of X, which statement is correct?» con la misma afirmación genérica correcta en varios ítems; distractores absurdos y explicación vacía."},
+    {"bid": "d0226", "defecto": true, "severidad": "major", "motivo": "Forma delatada: tres opciones de una sola palabra (VMs, Database, Read-only) frente a «Shared storage», la única de dos palabras; la EN pierde «Azure» en el enunciado."},
+    {"bid": "d0625", "defecto": false, "severidad": "ninguna", "motivo": "Respuesta correcta (patrones y modelos para predecir) respaldada por la explicación; distractores falsos; sin gemela ni problema de idioma."},
+    {"bid": "d0098", "defecto": true, "severidad": "major", "motivo": "Plantilla: «What is the main advantage of this approach?» con la batería común; la correcta es la única afirmación positiva y el distractor de costes es absurdo."},
+    {"bid": "d0197", "defecto": true, "severidad": "major", "motivo": "Gemela: q110302_r002 pregunta lo mismo (métrica de Faithfulness en un job con modelo juez para detectar contenido fuera del contexto) con la misma respuesta correcta."},
+    {"bid": "d0049", "defecto": true, "severidad": "major", "motivo": "Plantilla: «How does X integrate with other components?» con la misma batería de cuatro opciones en unos ocho ítems; la correcta es genérica y los distractores son triviales."},
+    {"bid": "d0122", "defecto": true, "severidad": "major", "motivo": "Idioma: options_en contiene texto en español («Red privada by default», «Uso exclusivo», «Acceso compartido», «Control total»)."},
+    {"bid": "d0390", "defecto": false, "severidad": "ninguna", "motivo": "Respuesta correcta (acceso sin agujero de entrada en el firewall) coherente con la explicación; distractores falsos; sin gemela ni problema de idioma."},
+    {"bid": "d0163", "defecto": true, "severidad": "major", "motivo": "Plantilla: «important limitation» con la misma batería de opciones en unos ocho ítems; los distractores son absurdos y la correcta es la única plausible."},
+    {"bid": "d0627", "defecto": false, "severidad": "ninguna", "motivo": "Respuesta correcta (SageMaker Canvas, sin código) coherente con la explicación; distractores falsos para un analista sin programación; sin gemela ni problema de idioma."}
+  ]
+}

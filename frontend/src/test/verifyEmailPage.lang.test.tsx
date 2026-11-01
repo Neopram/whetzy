@@ -35,7 +35,7 @@ describe('VerifyEmailPage: idioma y destino (45.4)', () => {
   it('con lang=en sale en inglés aunque la app estuviera en español', async () => {
     m(auth.me).mockRejectedValue(new Error('401'));
     render(<VerifyEmailPage token="t" lang="en" />);
-    expect(await screen.findByText(i18n.t('verifyEmail.success', { lng: 'en' }))).toBeInTheDocument();
+    expect(await screen.findByText(i18n.t('verifyEmail.successTitle', { lng: 'en' }))).toBeInTheDocument();
     expect(i18n.language).toBe('en');
   });
 

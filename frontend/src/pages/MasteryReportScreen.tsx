@@ -11,7 +11,8 @@ import { useTranslation } from 'react-i18next';
 import { masteryReports, type MasteryReport } from '../services/api';
 import { StaggerItem, StaggerList } from '../components/common/Stagger';
 import styles from './MasteryReportScreen.module.css';
-import { TrackIcon } from '../components/common/AppIcon';
+import { GameIcon, TrackIcon } from '../components/common/AppIcon';
+import { DecorPiece } from '../components/common/NeonArt';
 import { Loading } from '../components/common/Loading';
 import { Button } from '../components/common/Button';
 
@@ -41,8 +42,12 @@ export function MasteryReportScreen({ code }: { code: string }) {
   if (state.status === 'missing') {
     return (
       <div className={styles.screen}>
-        <h1 className={styles.title}>{t('report.title')}</h1>
-        <p className={styles.muted} role="alert">{t('report.notFound')}</p>
+        {/* 53.18 (lenguaje neón): vacío con la pieza 3D centrada. */}
+        <div className={styles.emptyState}>
+          <DecorPiece name="candado_medalla" size={120} />
+          <h1 className={styles.title}>{t('report.title')}</h1>
+          <p className={styles.muted} role="alert">{t('report.notFound')}</p>
+        </div>
       </div>
     );
   }
@@ -55,6 +60,7 @@ export function MasteryReportScreen({ code }: { code: string }) {
   return (
     <div className={styles.screen}>
       <header className={styles.header}>
+        <DecorPiece name="escudo_medalla" size={120} className={styles.piece} />
         <p className={styles.brand}>Whetzy</p>
         <h1 className={styles.title}>{t('report.title')}</h1>
         <p className={styles.who}>{s.display_name} · @{s.username}</p>
@@ -62,9 +68,9 @@ export function MasteryReportScreen({ code }: { code: string }) {
       </header>
 
       <dl className={styles.stats}>
-        <div><dt>{t('report.questions')}</dt><dd>{s.total_questions_answered}</dd></div>
-        <div><dt>{t('report.accuracy')}</dt><dd>{pct(s.overall_accuracy)} %</dd></div>
-        <div><dt>{t('report.maxStreak')}</dt><dd>{s.max_streak}</dd></div>
+        <div><span aria-hidden="true"><GameIcon name="diana" size={36} /></span><dt>{t('report.questions')}</dt><dd>{s.total_questions_answered}</dd></div>
+        <div><span aria-hidden="true"><GameIcon name="cerebro" size={36} /></span><dt>{t('report.accuracy')}</dt><dd>{pct(s.overall_accuracy)} %</dd></div>
+        <div><span aria-hidden="true"><GameIcon name="racha" size={36} /></span><dt>{t('report.maxStreak')}</dt><dd>{s.max_streak}</dd></div>
       </dl>
 
       {s.tracks.length === 0 ? (

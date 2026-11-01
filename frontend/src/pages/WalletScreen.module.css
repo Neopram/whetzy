@@ -1,6 +1,7 @@
 /* Cartera (design/v2): saldo en mono, y solo las formas de ganar y gastar
    créditos que el backend tiene cableadas. Los gastos no van en rojo: gastar
-   no es un error. */
+   no es un error. 53.18: con el lenguaje neón (saldo en la pieza de foco,
+   filas-tarjeta, campos con línea neón). */
 
 .screen {
   display: flex;
@@ -10,9 +11,11 @@
 }
 
 .title {
-  font-size: var(--le-fs-2xl);
-  font-weight: var(--le-fw-bold);
+  font-size: var(--le-fs-3xl);
+  font-weight: var(--le-fw-black);
   line-height: var(--le-lh-tight);
+  letter-spacing: var(--le-ls-heading);
+  text-wrap: balance;
 }
 
 .muted {
@@ -21,20 +24,31 @@
 }
 
 .balanceCard {
-  display: grid;
-  justify-items: center;
-  gap: var(--le-space-2xs);
+  /* 53.18: la pieza de foco de la pantalla. */
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--le-space-md);
   padding: var(--le-space-lg);
-  border: 1px solid var(--le-border);
-  border-radius: var(--le-radius-lg);
-  background: var(--le-surface);
+  border: 1px solid var(--le-neon-line-strong);
+  border-radius: var(--le-radius-card);
+  background: var(--le-gradient-focus);
+  box-shadow: var(--le-shadow-inset), var(--le-neon-glow-strong), var(--le-cta-glow);
+}
+
+.balanceBody { display: grid; gap: var(--le-space-2xs); min-width: 0; }
+
+.balanceArt { flex: none; width: 128px; height: 128px; }
+
+@media (max-width: 420px) {
+  .balanceArt { width: 96px; height: 96px; }
 }
 
 .balanceAmount {
-  font-family: var(--le-font-mono);
+  color: var(--le-brand-text);
   font-variant-numeric: tabular-nums;
   font-size: var(--le-fs-3xl);
-  font-weight: var(--le-fw-semibold);
+  font-weight: var(--le-fw-black);
   line-height: var(--le-lh-none);
 }
 
@@ -58,17 +72,21 @@
 .list {
   list-style: none;
   display: grid;
-  border-top: 1px solid var(--le-border);
+  gap: var(--le-space-xs);
 }
 
 .row {
+  /* 53.18: fila-tarjeta compacta, nombre a la izquierda y cantidad a la derecha. */
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: var(--le-space-sm);
   min-height: 52px;
-  padding: var(--le-space-xs) 0;
-  border-bottom: 1px solid var(--le-border);
+  padding: var(--le-space-sm) var(--le-space-md);
+  border: 1px solid var(--le-neon-line);
+  border-radius: var(--le-radius-card);
+  background: var(--le-card-bg);
+  box-shadow: var(--le-shadow-inset), var(--le-neon-glow);
 }
 
 .rowBody { display: grid; gap: 2px; min-width: 0; }
@@ -85,10 +103,11 @@
 
 .amount {
   flex: none;
+  color: var(--le-brand-text);
   font-family: var(--le-font-mono);
   font-variant-numeric: tabular-nums;
-  font-size: var(--le-fs-sm);
-  font-weight: var(--le-fw-semibold);
+  font-size: var(--le-fs-md);
+  font-weight: var(--le-fw-bold);
 }
 
 .referralCode {
@@ -97,9 +116,10 @@
   justify-content: space-between;
   gap: var(--le-space-sm);
   padding: var(--le-space-xs) var(--le-space-xs) var(--le-space-xs) var(--le-space-md);
-  border: 1px solid var(--le-border);
-  border-radius: var(--le-radius-sm);
-  background: var(--le-surface);
+  border: 1px solid var(--le-neon-line);
+  border-radius: var(--le-radius-card);
+  background: var(--le-card-bg);
+  box-shadow: var(--le-shadow-inset), var(--le-neon-glow);
 }
 
 .referralCode code {
@@ -123,16 +143,16 @@
   min-width: 0;
   min-height: 44px;
   padding: 0 var(--le-space-md);
-  border: 1px solid var(--le-border);
-  border-radius: var(--le-radius-sm);
-  background: var(--le-surface);
+  border: 1px solid var(--le-neon-line);
+  border-radius: var(--le-radius-lg);
+  background: var(--le-s1);
   color: var(--le-text);
   font-family: var(--le-font-mono);
   font-size: var(--le-fs-fieldsm);
   text-transform: uppercase;
 }
 
-.promoInput:focus-visible { outline: none; border-color: var(--le-blue); }
+.promoInput:focus-visible { outline: none; border-color: var(--le-neon-line-strong); }
 
 .promoSuccess,
 .promoError { font-size: var(--le-fs-sm); }

@@ -19,6 +19,7 @@ import { DUR } from '../lib/motion';
 import { Button } from '../components/common/Button';
 import { useStillMotion } from '../lib/useStillMotion';
 import { GameIcon, type GameIconName } from '../components/common/AppIcon';
+import { DecorPiece } from '../components/common/NeonArt';
 import { StreakMilestones } from '../components/home/StreakMilestones';
 import { StreakFreezeShop } from '../components/home/StreakFreezeShop';
 import { useAppStore } from '../stores/useAppStore';
@@ -153,20 +154,24 @@ export default function WalletScreen() {
     <div className={styles.screen}>
       <h1 className={styles.title}>{t('wallet.title')}</h1>
 
+      {/* 53.18 (lenguaje neón): el saldo, cifra grande en la pieza de foco con su pieza 3D. */}
       <section className={styles.balanceCard} aria-label={t('wallet.balance')}>
-        {(() => {
-          const value = balance?.balance ?? 0;
-          const counts = !reduce && countFrom !== null && countFrom !== value;
-          return (
-            <span className={styles.balanceAmount} data-testid="wallet-balance" data-fx={counts ? 'count' : undefined}>
-              <CountUp value={value} from={countFrom ?? value} state={counts ? 'run' : 'done'} durationMs={DUR.response * 1000} />
-            </span>
-          );
-        })()}
-        <span className={styles.balanceLabel}>{t('wallet.credits')}</span>
-        {balance && balance.expires_in_days > 0 && (
-          <span className={styles.balanceExpiry}>{t('wallet.expiresIn', { days: balance.expires_in_days })}</span>
-        )}
+        <div className={styles.balanceBody}>
+          <span className={styles.balanceLabel}>{t('wallet.credits')}</span>
+          {(() => {
+            const value = balance?.balance ?? 0;
+            const counts = !reduce && countFrom !== null && countFrom !== value;
+            return (
+              <span className={styles.balanceAmount} data-testid="wallet-balance" data-fx={counts ? 'count' : undefined}>
+                <CountUp value={value} from={countFrom ?? value} state={counts ? 'run' : 'done'} durationMs={DUR.response * 1000} />
+              </span>
+            );
+          })()}
+          {balance && balance.expires_in_days > 0 && (
+            <span className={styles.balanceExpiry}>{t('wallet.expiresIn', { days: balance.expires_in_days })}</span>
+          )}
+        </div>
+        <DecorPiece name="cubos_cristal" size={128} className={styles.balanceArt} />
       </section>
 
       {balance?.balance === 0 && <p className={styles.muted}>{t('wallet.noBalance')}</p>}

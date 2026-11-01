@@ -27,6 +27,9 @@ import { ErrorState } from '../components/common/ErrorState';
 import { ReportUserSheet } from '../components/social/ReportUserSheet';
 import { ModerationButton } from '../components/social/ModerationButton';
 import i18n from '../i18n';
+import { useOwnBar } from '../lib/ownBar';
+import { DecorPiece } from '../components/common/NeonArt';
+import { SettingsPopover } from '../components/layout/SettingsPopover';
 
 /** Los rechazos con código (bloqueo, baja de ligas del rival) en el idioma del alumno (App Store 1.2). */
 function duelErrorMessage(e: unknown): string {
@@ -187,10 +190,15 @@ export function DuelScreen() {
     if (duelResult) emitFx({ type: 'session_end' });
   }, [duelResult]);
 
+  // 53.18 (lenguaje neón): el duelo en curso es una sola tarea y pinta su propia
+  // barra (✕, el rival centrado, ⚙); la de la app se oculta.
+  useOwnBar(view === 'playing' && activeDuel !== null);
+
   if (view === 'challenge-modal') {
     return (
       <div className={styles.screen}>
         <section className={styles.panel} aria-labelledby="duel-new">
+          <DecorPiece name="cubos_cristal" size={112} className={styles.piece} />
           <h1 id="duel-new" className={styles.title}>{t('duel.challengeTitle')}</h1>
           <label className={styles.field}>
             <span>{t('duel.opponentLabel')}</span>
@@ -236,18 +244,25 @@ export function DuelScreen() {
 
     return (
       <div className={styles.screen}>
-        <div className={styles.playHead}>
-          <span className={styles.vs}>{t('duel.vs', { username: activeDuel.opponent_username })}</span>
+        <div className={styles.header}>
+          <div className={styles.playHead}>
+            <button type="button" className={styles.closeBtn} onClick={() => { setView('list'); void fetchDuels(); }} aria-label={t('quiz.close')}>
+              <svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20" aria-hidden="true">
+                <path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z" />
+              </svg>
+            </button>
+            <span className={styles.vs}>{t('duel.vs', { username: activeDuel.opponent_username })}</span>
+            <SettingsPopover />
+          </div>
+          <div className={styles.progress} aria-hidden="true">
+            <span style={{ width: `${((qIndex + 1) / activeDuel.questions.length) * 100}%` }} />
+          </div>
           <span className={styles.counter}>{t('duel.q')} {qIndex + 1} {t('duel.of')} {activeDuel.questions.length}</span>
-        </div>
-        <div className={styles.progress} aria-hidden="true">
-          <span style={{ width: `${((qIndex + 1) / activeDuel.questions.length) * 100}%` }} />
         </div>
 
         <div className={styles.questionCard}>
           <p className={styles.questionText}>{prose}</p>
           {code && <pre className={styles.code} tabIndex={0}><code>{code}</code></pre>}
-        </div>
 
         {/* e2e/duel.spec.ts responde por `duel-option`: «el primer botón de la
             vista» dejó de ser una opción con la franja de 45.3 en el armazón. */}
@@ -267,6 +282,7 @@ export function DuelScreen() {
               <span>{opt}</span>
             </button>
           ))}
+        </div>
         </div>
 
         {/* Una sola región viva: el veredicto, la explicación y, si el rival ya
@@ -310,6 +326,7 @@ export function DuelScreen() {
     const weakSkillName = duelResult?.weak_skill_id ? skillName(duelResult.weak_skill_id) : null;
     return (
       <div className={`${styles.screen} ${styles.centered}`}>
+        <DecorPiece name={duelResult && !duelResult.is_draw && duelResult.winner_id === currentUser.id ? 'pedestal_redondo' : 'cubos_cristal'} size={128} className={styles.piece} />
         <h1 className={styles.title}>{t('duel.completed')}</h1>
         {duelResult ? (
           <>
@@ -346,11 +363,15 @@ export function DuelScreen() {
   return (
     <div className={styles.screen}>
       <RankingTabs />
+      {/* 53.18 (lenguaje neón): título de página, la pieza 3D a la derecha y «Retar» como acción de foco. */}
       <div className={styles.listHead}>
-        <h1 className={styles.title}>{t('duel.title')}</h1>
-        <Button type="button" onClick={() => setView('challenge-modal')}>
-          {t('duel.challenge')}
-        </Button>
+        <div className={styles.listTitle}>
+          <h1 className={styles.title}>{t('duel.title')}</h1>
+          <Button type="button" onClick={() => setView('challenge-modal')}>
+            {t('duel.challenge')}
+          </Button>
+        </div>
+        <DecorPiece name="cubos_cristal" size={120} className={styles.piece} />
       </div>
 
       {loading ? (
@@ -361,7 +382,10 @@ export function DuelScreen() {
           onRetry={() => { setLoading(true); void fetchDuels(); }}
         />
       ) : myDuels.length === 0 ? (
-        <p className={styles.empty}>{t('duel.noDuels')}</p>
+        <div className={styles.empty}>
+          <DecorPiece name="trio_cubos" size={120} className={styles.piece} />
+          <p>{t('duel.noDuels')}</p>
+        </div>
       ) : (
         <ul className={styles.list}>
           {myDuels.filter((duel) => !hidden.has(duel.opponent_id)).map((duel) => (

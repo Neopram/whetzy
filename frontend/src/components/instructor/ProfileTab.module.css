@@ -22,7 +22,7 @@
 }
 
 .formGroup label {
-  font-weight: 500;
+  font-weight: var(--le-fw-semibold);
   color: var(--le-text);
   font-size: var(--le-fs-base);
 }
@@ -30,11 +30,11 @@
 .formGroup input,
 .formGroup textarea {
   padding: 0.75rem;
-  border: 1px solid var(--le-border);
-  border-radius: 4px;
+  border: 1px solid var(--le-neon-line);
+  border-radius: var(--le-radius-lg);
   font-size: var(--le-fs-field);
   font-family: inherit;
-  background-color: var(--le-bg);
+  background-color: var(--le-s1);
   color: var(--le-text);
   transition: border-color 0.2s ease;
 }
@@ -42,8 +42,7 @@
 .formGroup input:focus-visible,
 .formGroup textarea:focus-visible {
   outline: none;
-  border-color: var(--le-brand);
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--le-brand) 35%, transparent);
+  border-color: var(--le-neon-line-strong);
 }
 
 .formGroup textarea {
@@ -53,7 +52,7 @@
 
 .message {
   padding: 1rem;
-  border-radius: 4px;
+  border-radius: var(--le-radius-lg);
   background-color: var(--le-green-light);
   color: var(--le-success-on-tint);
   border: 1px solid var(--le-green-dark);
