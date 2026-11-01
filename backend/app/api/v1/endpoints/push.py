@@ -24,9 +24,10 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from app.core.config import settings
 from app.core.db import get_db
 from app.core.security import get_current_user
+from app.core.security_middleware import client_ip
 from app.models.push_subscription import PushSubscription
 from app.models.user import User
-from app.services import push_service
+from app.services import admin_log, push_service
 
 logger = logging.getLogger(__name__)
 router = APIRouter()
@@ -184,6 +185,7 @@ async def update_preferences(
 
 @router.post("/streak-reminder", status_code=status.HTTP_200_OK)
 async def send_streak_reminders(
+    request: Request,
     db: AsyncSession = Depends(get_db),
     _admin: None = Depends(_require_admin),
 ) -> dict[str, Any]:
@@ -228,7 +230,11 @@ async def send_streak_reminders(
             notified_users += 1
             total_sent += sent
 
-    if notified_users:
-        await db.commit()
+    # Aunque no avise a nadie, la ejecución queda registrada (54.2): la dispara una clave, no un usuario.
+    await admin_log.record(
+        db, actor_id=None, action="push_streak", ip=client_ip(request),
+        data={"notified_users": notified_users, "notifications_sent": total_sent},
+    )
+    await db.commit()
 
     return {"notified_users": notified_users, "notifications_sent": total_sent}
