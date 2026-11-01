@@ -13,10 +13,10 @@ from app.models.user import User
 
 
 @pytest.mark.asyncio
-async def test_admin_metrics_users(client: AsyncClient, owner: User) -> None:
+async def test_admin_metrics_users(client: AsyncClient, owner2fa: User) -> None:
     response = await client.get(
         "/api/v1/admin/metrics/users?range_days=7",
-        headers={"Authorization": f"Bearer {owner.token}"},
+        headers={"Authorization": f"Bearer {owner2fa.token}"},
     )
     assert response.status_code == status.HTTP_200_OK
     data = response.json()
@@ -27,10 +27,10 @@ async def test_admin_metrics_users(client: AsyncClient, owner: User) -> None:
 
 
 @pytest.mark.asyncio
-async def test_admin_metrics_funnel(client: AsyncClient, owner: User) -> None:
+async def test_admin_metrics_funnel(client: AsyncClient, owner2fa: User) -> None:
     response = await client.get(
         "/api/v1/admin/metrics/funnel?segment=es",
-        headers={"Authorization": f"Bearer {owner.token}"},
+        headers={"Authorization": f"Bearer {owner2fa.token}"},
     )
     assert response.status_code == status.HTTP_200_OK
     data = response.json()
@@ -42,10 +42,10 @@ async def test_admin_metrics_funnel(client: AsyncClient, owner: User) -> None:
 
 
 @pytest.mark.asyncio
-async def test_admin_security_auth_events(client: AsyncClient, owner: User) -> None:
+async def test_admin_security_auth_events(client: AsyncClient, owner2fa: User) -> None:
     response = await client.get(
         "/api/v1/admin/security/auth-events?limit=50&offset=0",
-        headers={"Authorization": f"Bearer {owner.token}"},
+        headers={"Authorization": f"Bearer {owner2fa.token}"},
     )
     assert response.status_code == status.HTTP_200_OK
     data = response.json()
@@ -55,10 +55,10 @@ async def test_admin_security_auth_events(client: AsyncClient, owner: User) -> N
 
 
 @pytest.mark.asyncio
-async def test_admin_security_lockouts(client: AsyncClient, owner: User) -> None:
+async def test_admin_security_lockouts(client: AsyncClient, owner2fa: User) -> None:
     response = await client.get(
         "/api/v1/admin/security/lockouts?active_only=true",
-        headers={"Authorization": f"Bearer {owner.token}"},
+        headers={"Authorization": f"Bearer {owner2fa.token}"},
     )
     assert response.status_code == status.HTTP_200_OK
     data = response.json()
@@ -67,10 +67,10 @@ async def test_admin_security_lockouts(client: AsyncClient, owner: User) -> None
 
 
 @pytest.mark.asyncio
-async def test_admin_ops_health(client: AsyncClient, owner: User) -> None:
+async def test_admin_ops_health(client: AsyncClient, owner2fa: User) -> None:
     response = await client.get(
         "/api/v1/admin/ops/health",
-        headers={"Authorization": f"Bearer {owner.token}"},
+        headers={"Authorization": f"Bearer {owner2fa.token}"},
     )
     assert response.status_code == status.HTTP_200_OK
     data = response.json()
@@ -80,10 +80,10 @@ async def test_admin_ops_health(client: AsyncClient, owner: User) -> None:
 
 
 @pytest.mark.asyncio
-async def test_admin_ops_database(client: AsyncClient, owner: User) -> None:
+async def test_admin_ops_database(client: AsyncClient, owner2fa: User) -> None:
     response = await client.get(
         "/api/v1/admin/ops/database",
-        headers={"Authorization": f"Bearer {owner.token}"},
+        headers={"Authorization": f"Bearer {owner2fa.token}"},
     )
     assert response.status_code == status.HTTP_200_OK
     data = response.json()
@@ -92,10 +92,10 @@ async def test_admin_ops_database(client: AsyncClient, owner: User) -> None:
 
 
 @pytest.mark.asyncio
-async def test_admin_gdpr_exports(client: AsyncClient, owner: User) -> None:
+async def test_admin_gdpr_exports(client: AsyncClient, owner2fa: User) -> None:
     response = await client.get(
         "/api/v1/admin/gdpr/exports?status=pending&limit=50&offset=0",
-        headers={"Authorization": f"Bearer {owner.token}"},
+        headers={"Authorization": f"Bearer {owner2fa.token}"},
     )
     assert response.status_code == status.HTTP_200_OK
     data = response.json()
@@ -104,10 +104,10 @@ async def test_admin_gdpr_exports(client: AsyncClient, owner: User) -> None:
 
 
 @pytest.mark.asyncio
-async def test_admin_gdpr_deletions(client: AsyncClient, owner: User) -> None:
+async def test_admin_gdpr_deletions(client: AsyncClient, owner2fa: User) -> None:
     response = await client.get(
         "/api/v1/admin/gdpr/deletions?status=pending&limit=50&offset=0",
-        headers={"Authorization": f"Bearer {owner.token}"},
+        headers={"Authorization": f"Bearer {owner2fa.token}"},
     )
     assert response.status_code == status.HTTP_200_OK
     data = response.json()
@@ -116,10 +116,10 @@ async def test_admin_gdpr_deletions(client: AsyncClient, owner: User) -> None:
 
 
 @pytest.mark.asyncio
-async def test_admin_revenue_mrr(client: AsyncClient, owner: User) -> None:
+async def test_admin_revenue_mrr(client: AsyncClient, owner2fa: User) -> None:
     response = await client.get(
         "/api/v1/admin/revenue/mrr?month=2026-09",
-        headers={"Authorization": f"Bearer {owner.token}"},
+        headers={"Authorization": f"Bearer {owner2fa.token}"},
     )
     assert response.status_code == status.HTTP_200_OK
     data = response.json()
@@ -129,10 +129,10 @@ async def test_admin_revenue_mrr(client: AsyncClient, owner: User) -> None:
 
 
 @pytest.mark.asyncio
-async def test_admin_economy_credits(client: AsyncClient, owner: User) -> None:
+async def test_admin_economy_credits(client: AsyncClient, owner2fa: User) -> None:
     response = await client.get(
         "/api/v1/admin/economy/credits?limit=50&offset=0",
-        headers={"Authorization": f"Bearer {owner.token}"},
+        headers={"Authorization": f"Bearer {owner2fa.token}"},
     )
     assert response.status_code == status.HTTP_200_OK
     data = response.json()
@@ -141,13 +141,13 @@ async def test_admin_economy_credits(client: AsyncClient, owner: User) -> None:
 
 
 @pytest.mark.asyncio
-async def test_admin_economy_scorecard(client: AsyncClient, owner: User) -> None:
+async def test_admin_economy_scorecard(client: AsyncClient, owner2fa: User) -> None:
     """Regression: PromoCodeRedemption has `redeemed_at`, not `created_at` — the
     scorecard's promo_redemption_rate query used the wrong column name and crashed
     every real call with AttributeError (no test exercised this endpoint before)."""
     response = await client.get(
         "/api/v1/admin/economy/scorecard?segment=all&days=30",
-        headers={"Authorization": f"Bearer {owner.token}"},
+        headers={"Authorization": f"Bearer {owner2fa.token}"},
     )
     assert response.status_code == status.HTTP_200_OK
     data = response.json()
@@ -164,10 +164,10 @@ async def test_admin_economy_scorecard(client: AsyncClient, owner: User) -> None
 
 
 @pytest.mark.asyncio
-async def test_admin_economy_referrals(client: AsyncClient, owner: User) -> None:
+async def test_admin_economy_referrals(client: AsyncClient, owner2fa: User) -> None:
     response = await client.get(
         "/api/v1/admin/economy/referrals?status=all&limit=50&offset=0",
-        headers={"Authorization": f"Bearer {owner.token}"},
+        headers={"Authorization": f"Bearer {owner2fa.token}"},
     )
     assert response.status_code == status.HTTP_200_OK
     data = response.json()
@@ -215,13 +215,13 @@ async def _seed_referrals(db_session, statuses: list[str], language: str = "es")
 
 @pytest.mark.asyncio
 async def test_admin_referrals_old_credited_one_is_reachable(
-    client: AsyncClient, owner: User, db_session
+    client: AsyncClient, owner2fa: User, db_session
 ) -> None:
     """44.3 (verificador de 47.9): el panel pedía los 100 últimos de cualquier estado
     y filtraba en el cliente, así que un abonado con 100 pendientes más nuevos no
     salía nunca y el dueño no podía hacerle clawback."""
     [old, *_] = await _seed_referrals(db_session, ["credited"] + ["pending"] * 100)
-    h = {"Authorization": f"Bearer {owner.token}"}
+    h = {"Authorization": f"Bearer {owner2fa.token}"}
 
     before = (await client.get("/api/v1/admin/economy/referrals?status=all&limit=100", headers=h)).json()
     assert old not in [r["id"] for r in before["referrals"]]
@@ -237,13 +237,13 @@ async def test_admin_referrals_old_credited_one_is_reachable(
 
 @pytest.mark.asyncio
 async def test_admin_referrals_several_statuses_total_and_offset(
-    client: AsyncClient, owner: User, db_session
+    client: AsyncClient, owner2fa: User, db_session
 ) -> None:
     ids = await _seed_referrals(
         db_session, ["activated", "pending", "credited", "clawed_back", "credited", "rejected", "activated"]
     )
     wanted = {ids[0], ids[2], ids[4], ids[6]}
-    h = {"Authorization": f"Bearer {owner.token}"}
+    h = {"Authorization": f"Bearer {owner2fa.token}"}
     url = "/api/v1/admin/economy/referrals?status=activated,credited&limit=3"
 
     first = (await client.get(f"{url}&offset=0", headers=h)).json()
@@ -262,11 +262,11 @@ async def test_admin_referrals_several_statuses_total_and_offset(
 
 @pytest.mark.asyncio
 async def test_admin_referrals_total_respects_segment(
-    client: AsyncClient, owner: User, db_session
+    client: AsyncClient, owner2fa: User, db_session
 ) -> None:
     await _seed_referrals(db_session, ["credited", "activated"], language="es")
     await _seed_referrals(db_session, ["credited"], language="en")
-    h = {"Authorization": f"Bearer {owner.token}"}
+    h = {"Authorization": f"Bearer {owner2fa.token}"}
     url = "/api/v1/admin/economy/referrals?status=activated,credited"
     es = (await client.get(f"{url}&segment=es", headers=h)).json()
     en = (await client.get(f"{url}&segment=en", headers=h)).json()
@@ -277,20 +277,20 @@ async def test_admin_referrals_total_respects_segment(
 @pytest.mark.asyncio
 @pytest.mark.parametrize("bad", ["activated,bogus", "all,credited", "", "credited,", ",credited"])
 async def test_admin_referrals_rejects_bad_status_lists(
-    client: AsyncClient, owner: User, bad: str
+    client: AsyncClient, owner2fa: User, bad: str
 ) -> None:
     res = await client.get(
         f"/api/v1/admin/economy/referrals?status={bad}",
-        headers={"Authorization": f"Bearer {owner.token}"},
+        headers={"Authorization": f"Bearer {owner2fa.token}"},
     )
     assert res.status_code == status.HTTP_422_UNPROCESSABLE_CONTENT, bad
 
 
 @pytest.mark.asyncio
-async def test_admin_economy_k_factor(client: AsyncClient, owner: User) -> None:
+async def test_admin_economy_k_factor(client: AsyncClient, owner2fa: User) -> None:
     response = await client.get(
         "/api/v1/admin/economy/k-factor",
-        headers={"Authorization": f"Bearer {owner.token}"},
+        headers={"Authorization": f"Bearer {owner2fa.token}"},
     )
     assert response.status_code == status.HTTP_200_OK
     data = response.json()
@@ -343,13 +343,13 @@ async def _make_subscriber(db_session, *, tier: str, language: str = "es",
 
 @pytest.mark.asyncio
 async def test_admin_revenue_mrr_reads_the_database(
-    client: AsyncClient, owner: User, db_session
+    client: AsyncClient, owner2fa: User, db_session
 ) -> None:
     """Un suscriptor 'pro' activo tiene que mover el MRR y aparecer por tier."""
     before = (
         await client.get(
             "/api/v1/admin/revenue/mrr",
-            headers={"Authorization": f"Bearer {owner.token}"},
+            headers={"Authorization": f"Bearer {owner2fa.token}"},
         )
     ).json()
     assert before["mrr"] == 0
@@ -360,7 +360,7 @@ async def test_admin_revenue_mrr_reads_the_database(
     after = (
         await client.get(
             "/api/v1/admin/revenue/mrr",
-            headers={"Authorization": f"Bearer {owner.token}"},
+            headers={"Authorization": f"Bearer {owner2fa.token}"},
         )
     ).json()
     assert after["active_subscriptions"] == 1
@@ -371,7 +371,7 @@ async def test_admin_revenue_mrr_reads_the_database(
 
 @pytest.mark.asyncio
 async def test_admin_revenue_mrr_filters_by_segment(
-    client: AsyncClient, owner: User, db_session
+    client: AsyncClient, owner2fa: User, db_session
 ) -> None:
     """El filtro de idioma tiene que excluir al suscriptor del otro segmento."""
     await _make_subscriber(db_session, tier="plus", language="en")
@@ -379,13 +379,13 @@ async def test_admin_revenue_mrr_filters_by_segment(
     es = (
         await client.get(
             "/api/v1/admin/revenue/mrr?segment=es",
-            headers={"Authorization": f"Bearer {owner.token}"},
+            headers={"Authorization": f"Bearer {owner2fa.token}"},
         )
     ).json()
     en = (
         await client.get(
             "/api/v1/admin/revenue/mrr?segment=en",
-            headers={"Authorization": f"Bearer {owner.token}"},
+            headers={"Authorization": f"Bearer {owner2fa.token}"},
         )
     ).json()
     assert es["active_subscriptions"] == 0
@@ -395,7 +395,7 @@ async def test_admin_revenue_mrr_filters_by_segment(
 
 @pytest.mark.asyncio
 async def test_admin_revenue_conversions_reads_the_database(
-    client: AsyncClient, owner: User, db_session
+    client: AsyncClient, owner2fa: User, db_session
 ) -> None:
     """Con un registro que convierte, la tasa deja de ser 0."""
     await _make_subscriber(db_session, tier="plus")
@@ -403,7 +403,7 @@ async def test_admin_revenue_conversions_reads_the_database(
     data = (
         await client.get(
             "/api/v1/admin/revenue/conversions?range_days=30",
-            headers={"Authorization": f"Bearer {owner.token}"},
+            headers={"Authorization": f"Bearer {owner2fa.token}"},
         )
     ).json()
     assert data["registered"] >= 1
@@ -414,7 +414,7 @@ async def test_admin_revenue_conversions_reads_the_database(
 
 @pytest.mark.asyncio
 async def test_admin_revenue_churn_reads_the_database(
-    client: AsyncClient, owner: User, db_session
+    client: AsyncClient, owner2fa: User, db_session
 ) -> None:
     """Una cancelacion dentro de la ventana tiene que mover el churn."""
     u = await _make_subscriber(db_session, tier="pro", subscription_status="canceled")
@@ -425,7 +425,7 @@ async def test_admin_revenue_churn_reads_the_database(
     data = (
         await client.get(
             "/api/v1/admin/revenue/churn?window=30d",
-            headers={"Authorization": f"Bearer {owner.token}"},
+            headers={"Authorization": f"Bearer {owner2fa.token}"},
         )
     ).json()
     assert data["cancelled_subscriptions"] == 1
@@ -435,23 +435,24 @@ async def test_admin_revenue_churn_reads_the_database(
 
 @pytest.mark.asyncio
 async def test_admin_revenue_never_claims_live_without_a_live_key(
-    client: AsyncClient, owner: User
+    client: AsyncClient, owner2fa: User
 ) -> None:
-    """Sin clave sk_live_, ningun endpoint puede decir que esto es ingreso real."""
+    """Sin PADDLE_ENVIRONMENT=production con clave, ningún endpoint puede decir que esto es ingreso real."""
     for path in ("revenue/mrr", "revenue/conversions", "revenue/churn"):
         data = (
             await client.get(
                 f"/api/v1/admin/{path}",
-                headers={"Authorization": f"Bearer {owner.token}"},
+                headers={"Authorization": f"Bearer {owner2fa.token}"},
             )
         ).json()
-        assert data["stripe_mode"] in ("unconfigured", "test")
+        assert data["billing_provider"] == "paddle"
+        assert data["billing_mode"] in ("unconfigured", "sandbox")
         assert data["status"] == "test_mode"
 
 
 @pytest.mark.asyncio
 async def test_admin_tutor_usage(
-    client: AsyncClient, owner: User, db_session
+    client: AsyncClient, owner2fa: User, db_session
 ) -> None:
     """Tutor usage endpoint returns per-user and per-day data (22.16)."""
     from datetime import date
@@ -459,13 +460,13 @@ async def test_admin_tutor_usage(
     from app.models.tutor_usage import TutorUsage
 
     today = date.today()
-    row = TutorUsage(user_id=owner.id, day=today, explanations=5)
+    row = TutorUsage(user_id=owner2fa.id, day=today, explanations=5)
     db_session.add(row)
     await db_session.commit()
 
     resp = await client.get(
         "/api/v1/admin/ops/tutor-usage?days=7",
-        headers={"Authorization": f"Bearer {owner.token}"},
+        headers={"Authorization": f"Bearer {owner2fa.token}"},
     )
     assert resp.status_code == status.HTTP_200_OK
     data = resp.json()
@@ -477,10 +478,10 @@ async def test_admin_tutor_usage(
 
 
 @pytest.mark.asyncio
-async def test_kpi_dashboard_returns_all_kpis(client: AsyncClient, owner: User) -> None:
+async def test_kpi_dashboard_returns_all_kpis(client: AsyncClient, owner2fa: User) -> None:
     response = await client.get(
         "/api/v1/admin/kpi/dashboard",
-        headers={"Authorization": f"Bearer {owner.token}"},
+        headers={"Authorization": f"Bearer {owner2fa.token}"},
     )
     assert response.status_code == status.HTTP_200_OK
     data = response.json()
@@ -506,10 +507,10 @@ async def test_kpi_dashboard_requires_owner(client: AsyncClient) -> None:
 
 
 @pytest.mark.asyncio
-async def test_admin_engagement_metrics(client: AsyncClient, owner: User) -> None:
+async def test_admin_engagement_metrics(client: AsyncClient, owner2fa: User) -> None:
     response = await client.get(
         "/api/v1/admin/metrics/engagement?range_days=7",
-        headers={"Authorization": f"Bearer {owner.token}"},
+        headers={"Authorization": f"Bearer {owner2fa.token}"},
     )
     assert response.status_code == status.HTTP_200_OK
     data = response.json()
@@ -522,20 +523,20 @@ async def test_admin_engagement_metrics(client: AsyncClient, owner: User) -> Non
 
 
 @pytest.mark.asyncio
-async def test_admin_engagement_with_segment(client: AsyncClient, owner: User) -> None:
+async def test_admin_engagement_with_segment(client: AsyncClient, owner2fa: User) -> None:
     response = await client.get(
         "/api/v1/admin/metrics/engagement?range_days=30&segment=es",
-        headers={"Authorization": f"Bearer {owner.token}"},
+        headers={"Authorization": f"Bearer {owner2fa.token}"},
     )
     assert response.status_code == status.HTTP_200_OK
     assert response.json()["segment"] == "es"
 
 
 @pytest.mark.asyncio
-async def test_admin_reports_metrics(client: AsyncClient, owner: User) -> None:
+async def test_admin_reports_metrics(client: AsyncClient, owner2fa: User) -> None:
     response = await client.get(
         "/api/v1/admin/metrics/reports?range_days=30",
-        headers={"Authorization": f"Bearer {owner.token}"},
+        headers={"Authorization": f"Bearer {owner2fa.token}"},
     )
     assert response.status_code == status.HTTP_200_OK
     data = response.json()
@@ -545,10 +546,10 @@ async def test_admin_reports_metrics(client: AsyncClient, owner: User) -> None:
 
 
 @pytest.mark.asyncio
-async def test_admin_deploy_info(client: AsyncClient, owner: User) -> None:
+async def test_admin_deploy_info(client: AsyncClient, owner2fa: User) -> None:
     response = await client.get(
         "/api/v1/admin/ops/deploy-info",
-        headers={"Authorization": f"Bearer {owner.token}"},
+        headers={"Authorization": f"Bearer {owner2fa.token}"},
     )
     assert response.status_code == status.HTTP_200_OK
     data = response.json()

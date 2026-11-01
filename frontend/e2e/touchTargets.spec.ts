@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { registerUser, markLessonSeen, answerCurrentQuestion, uniqueUsername, waitForAnimations } from './helpers';
+import { registerUser, markLessonSeen, answerCurrentQuestion, uniqueUsername, waitForAnimations, openAdminTab } from './helpers';
 
 /**
  * 34.3's own criterion: every interactive control reachable at a 390px
@@ -278,7 +278,7 @@ function report(allFindings: Finding[]) {
 const ADMIN_BODIES: Record<string, unknown> = JSON.parse(
   readFileSync(fileURLToPath(new URL('../src/test/fixtures/adminBodies.json', import.meta.url)), 'utf8'),
 ).bodies;
-const ADMIN_TABS = ['Resumen', 'Crecimiento', 'Ingresos', 'Economía', 'Contenido', 'Operación', 'Seguridad', 'RGPD', 'Reportes', 'Registro', 'Usuarios'];
+const ADMIN_TABS = ['Resumen', 'Crecimiento', 'Ingresos', 'Economía', 'Contenido', 'Operación', 'Seguridad', 'RGPD', 'Reportes', 'Registro', 'Usuarios', 'Estudio', 'Inteligencia académica'];
 
 test.describe('47.9: objetivos tactiles >= 44x44px en /admin', () => {
   test.use({ viewport: VIEWPORT });
@@ -296,12 +296,35 @@ test.describe('47.9: objetivos tactiles >= 44x44px en /admin', () => {
     await page.goto('/admin');
     const allFindings: Finding[] = [];
     for (const tab of ADMIN_TABS) {
-      await page.getByRole('tab', { name: tab, exact: true }).click();
-      await expect(page.getByRole('tab', { name: tab, exact: true })).toHaveAttribute('aria-selected', 'true');
+      await openAdminTab(page, tab);
       await expect(page.locator('[aria-busy="true"]:visible')).toHaveCount(0, { timeout: 15_000 });
       await waitForAnimations(page);
       allFindings.push(...await auditTargets(page, `Admin — ${tab}`));
     }
+    // El Studio con un fichero y un elemento abiertos: el árbol ya se midió arriba, aquí el inspector.
+    // El borrador: validar y pedir el parche son cálculos del servidor; aquí responden fixtures.
+    await page.route('**/api/v1/admin/content/studio/validate', (r) =>
+      r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ checked: true, reason: null, issues: [] }) }));
+    await page.route('**/api/v1/admin/content/studio/diff', (r) =>
+      r.fulfill({
+        status: 200, contentType: 'application/json',
+        body: JSON.stringify({
+          patch: '--- a/content/x.json\n+++ b/content/x.json\n@@ -1 +1 @@\n-a\n+b\n',
+          changes: [{ index: 0, id: 'q010101001', fields: ['source'], bumps_version: false, effects: { in_database: true, from_version: 2, to_version: 2, responses: 64, elo_updates: 64, notes: [] } }],
+        }),
+      }));
+    await openAdminTab(page, 'Estudio');
+    await page.locator('[data-studio-file^="questions/"]').first().click();
+    await page.locator('[data-studio-item]').first().click();
+    await expect(page.locator('[data-preview="choice"]')).toBeVisible();
+    // Con el formulario del borrador y el parche a la vista: la parte más densa de la pantalla.
+    await page.getByRole('button', { name: 'Editar este elemento' }).click();
+    await page.getByLabel('Fuente', { exact: true }).fill('otra fuente');
+    await page.getByRole('button', { name: 'Preparar parche' }).click();
+    await expect(page.locator('[data-patch-text]')).toBeVisible();
+    await waitForAnimations(page);
+    allFindings.push(...await auditTargets(page, 'Admin — Estudio (inspector)'));
+    await openAdminTab(page, 'Usuarios');
     await page.getByLabel('Buscar por email, usuario o id').fill('test');
     await page.getByRole('button', { name: 'Buscar', exact: true }).click();
     await page.getByRole('button', { name: /anabanana/ }).click();

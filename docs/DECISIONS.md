@@ -2391,3 +2391,25 @@ El dueño dio la regla el 2026-11-01: «debes vender la superioridad del resulta
 | 5 | **Blog:** los dos artículos que contaban la receta (motor y fórmula del repaso) se reescriben, en los dos idiomas, hablando del resultado y de las limitaciones, con slug nuevo y sin nombres: `how-whetzy-adapts` y `reviews-at-the-right-time`. La comparativa deja de nombrar BKT y FSRS. Decisión del dueño: reescribir, no retirar. Los slugs antiguos dejan de existir. | `content/blog/**` |
 | 6 | **Se queda privado, y puede nombrar los modelos:** el repo, los docs internos, el panel de administración y la documentación técnica. Lo vigila `publicCopy.sinReceta`: ningún texto i18n del alumno (salvo `admin`) ni ningún artículo del blog nombra un algoritmo, y la landing no publica el umbral. | `publicCopy.sinReceta.test.ts` |
 | 7 | **Tres niveles:** público (qué consigue el alumno y por qué es distinto), privado (algoritmos, parámetros, lógica de selección, metodología interna) y validación (resultados, calidad de las evaluaciones y evidencia de que el sistema funciona; se publican las conclusiones, no el método). | Tabla del dueño |
+
+## ADR-95 — Command Center: sin escritura en producción, costes de IA con fuente verificable y módulos futuros condicionados (DUEÑO, 2026-11-01; transcrita)
+
+Decisiones que el dueño dio en el chat de la sesión del Command Center (`wonderful-pasteur`) el 2026-11-01, después de revisar el PR #363 (fusionado ese mismo día), y sus respuestas a cuatro preguntas de la sesión. La sesión las transcribe; el dueño confirma su fidelidad al fusionar este PR (mismo procedimiento que el ADR-61). Se numera 95 porque el 94 lo tomó la serie 53 ese día.
+
+| # | Decisión | Dónde |
+|---|---|---|
+| 1 | **Modelo B rechazado por ahora.** El Content Studio mantiene el flujo por parche descargable (`git apply`). **Sin permisos de escritura sobre producción y sin capacidad de crear PR directamente desde el Command Center.** El propietario conserva el control de los cambios (refuerza ADR-45). | `docs/COMMAND_CENTER.md` §6 |
+| 2 | **Contabilidad, SEO y experimentos, pospuestos.** No se construye ningún panel sin fuentes de datos verificables; no se inventan métricas ni se usan estimaciones como si fueran datos. | filas 54.3–54.5 |
+| 3 | **Costes de IA: instrumentación prioritaria.** Registrar proveedor, modelo, tokens de entrada y salida, latencia, errores y coste **cuando exista una fuente de precios verificable**. Sin históricos ni costes inventados. | fila 54.1 |
+| 4 | **Esas capacidades no salen de la visión del Command Center**: quedan documentadas como módulos pendientes de integración y condicionadas a disponer de fuentes fiables. | filas 54.3–54.6, `docs/COMMAND_CENTER.md` §7 |
+| 5 | **El Command Center crece según las necesidades reales de Whetzy**, no por acumular pestañas, gráficos o funcionalidades. Criterio para aceptar cualquier fila futura: qué decisión concreta ayuda a tomar y con qué dato verificable. | `docs/COMMAND_CENTER.md` §7 |
+| 6 | **Se registra la serie 54.** No existía (la más alta era la 53 y ADR-54 es el catálogo 32 × 10); el dueño pidió «continuar con el alcance aprobado de la serie 54» y eligió que la cree la sesión con este contenido. | `docs/AUTONOMOUS_STATE.md` §54 |
+| 7 | **Un bloque por vez** (palabras del dueño). Cómo lo aplica la sesión, y eso es interpretación suya: un PR por bloque, y la instrumentación (54.1) no empieza hasta que se fusione el bloque documental (54.0). | procedimiento |
+| 8 | **El registro de llamadas a un LLM no guarda a la persona**: sin `user_id`, y tampoco el texto del prompt ni de la respuesta. Solo la llamada (proveedor, modelo, tokens, latencia, error, coste). El coste por usuario, si hace falta, sigue saliendo de `tutor_usage`. | fila 54.1 |
+| 9 | **El primer bloque solo registra**: sin pantalla nueva. La lectura en Operación es la fila 54.2, y solo cuando haya datos que mirar. | filas 54.1 y 54.2 |
+
+**Qué NO queda decidido (y por tanto no se hace):**
+- **Los precios.** El repo no tiene ninguna tabla de precios de LLM. Los aporta el dueño con su fuente y su fecha; hasta entonces el coste se guarda como `NULL`, nunca como 0 ni como estimación. La sesión no los escribe de memoria.
+- **Retención de `llm_calls`.** No se incluye ninguna purga en 54.1; la tabla crece como mucho al ritmo de `LLM_DAILY_CALL_LIMIT` por proceso. Se revisa si el volumen lo pide.
+- **Coste por persona exacto** (guardar `user_id`): rechazado por ahora (#8). Si se quisiera, es un bloque aparte con cambio en la política de privacidad y borrado en cascada.
+- **Qué fuente concreta** desbloquea cada fila 54.3–54.6 (una integración contable, Search Console, una plataforma de experimentos…): la elige el dueño.

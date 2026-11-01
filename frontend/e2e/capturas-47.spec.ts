@@ -1,7 +1,7 @@
 import { test, expect, type Page } from '@playwright/test';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { registerUser, uniqueUsername, waitForAnimations } from './helpers';
+import { openAdminModule, registerUser, uniqueUsername, waitForAnimations } from './helpers';
 
 /**
  * 47.8: capturas «después» de la serie 47 (estilo Duo) de lo que las baselines
@@ -30,11 +30,6 @@ async function shot(page: Page, name: string) {
 
 const setScreen = (page: Page, screen: string) =>
   page.evaluate((s) => (window as unknown as StoreW).__whetzyStore.setState({ currentScreen: s }), screen);
-
-const ADMIN_TABS = {
-  es: ['Resumen', 'Crecimiento', 'Ingresos', 'Contenido', 'Operación'],
-  en: ['Summary', 'Growth', 'Revenue', 'Content', 'Operations'],
-} as const;
 
 for (const lang of ['es', 'en'] as const) {
   for (const width of [390, 1280]) {
@@ -82,10 +77,23 @@ for (const lang of ['es', 'en'] as const) {
           : route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(body) });
       });
       await page.goto('/admin');
-      for (const [i, tab] of ADMIN_TABS[lang].entries()) {
-        await page.getByRole('tab', { name: tab, exact: true }).click();
-        await expect(page.getByRole('tab', { name: tab, exact: true })).toHaveAttribute('aria-selected', 'true');
-        await shot(page, `admin-${i + 1}-${tab.toLowerCase()}-${sfx}`);
+      // Command Center: se recorre módulo a módulo y, dentro de cada uno, todas sus pestañas
+      // (nombres de la propia pantalla, así vale en español y en inglés). Un módulo con una
+      // sola pestaña no pinta barra: se captura tal cual.
+      let n = 0;
+      for (const module of ['overview', 'business', 'content', 'security', 'users']) {
+        await openAdminModule(page, module);
+        const tabs = page.getByRole('tab');
+        const count = await tabs.count();
+        for (let k = 0; k < Math.max(count, 1); k++) {
+          if (count) {
+            await tabs.nth(k).click();
+            await expect(tabs.nth(k)).toHaveAttribute('aria-selected', 'true');
+          }
+          n += 1;
+          const name = count ? ((await tabs.nth(k).innerText()).trim().toLowerCase()) : module;
+          await shot(page, `admin-${n}-${name}-${sfx}`);
+        }
       }
     });
   }
