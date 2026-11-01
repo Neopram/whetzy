@@ -11,6 +11,9 @@
  * del modelo y solo se pinta con `import.meta.env.DEV`. Vitest corre en
  * desarrollo, así que estos casos siguen vigilando el cálculo; que no salga
  * en producción lo vigila homeScreen.bands.test.tsx.
+ *
+ * 53.18 (2026-10-31): el dueño quitó el Elo de Hoy (lámina 00). Estos casos vigilan ahora
+ * que no aparece, ni en desarrollo.
  */
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { cleanup, render, screen } from '@testing-library/react';
@@ -50,39 +53,26 @@ beforeEach(async () => {
 });
 afterEach(cleanup);
 
-describe('HomeScreen — Elo medio visible en «Tu estado» (24.4; antes en Territorio)', () => {
-  it('con skills practicadas, muestra la media real de su elo_rating', async () => {
+// 53.18 (lámina 00, decisión del dueño, 2026-10-31): «Tu estado» va compacta y sin Elo, ni
+// siquiera en desarrollo. El Elo sigue en Estadísticas. Antes (24.4) se pintaba con DEV.
+describe('HomeScreen — «Tu estado» sin Elo (53.18)', () => {
+  it('con skills practicadas, Hoy no enseña ningún Elo', async () => {
     skills.mockResolvedValue([
       skill({ skill_id: 'a', elo_rating: 1600, attempts: 5 }),
       skill({ skill_id: 'b', elo_rating: 1400, attempts: 3 }),
     ]);
     useAppStore.setState((s) => ({ user: { ...s.user, language: 'es' } }));
     render(<HomeScreen />);
-    await screen.findByText('Elo: 1500');
-  });
-
-  it('una skill sin intentos no cuenta en la media (se queda en el 1500 de arranque)', async () => {
-    skills.mockResolvedValue([
-      skill({ skill_id: 'a', elo_rating: 1650, attempts: 4 }),
-      skill({ skill_id: 'b', elo_rating: 1500, attempts: 0 }),
-    ]);
-    render(<HomeScreen />);
-    await screen.findByText('Elo: 1650');
-  });
-
-  it('sin ninguna skill con intentos, no se muestra ningún Elo (dato inventado)', async () => {
-    skills.mockResolvedValue([skill({ skill_id: 'a', elo_rating: 1500, attempts: 0 })]);
-    render(<HomeScreen />);
     await screen.findByText('Tu estado');
-    expect(screen.queryByText(/Elo: /)).not.toBeInTheDocument();
+    expect(screen.queryByText(/Elo/)).not.toBeInTheDocument();
   });
 
-  it('EN: la etiqueta y el hint también están traducidos', async () => {
+  it('EN: tampoco', async () => {
     await i18n.changeLanguage('en');
     skills.mockResolvedValue([skill({ skill_id: 'a', elo_rating: 1523, attempts: 2 })]);
     useAppStore.setState((s) => ({ user: { ...s.user, language: 'en' } }));
     render(<HomeScreen />);
-    const badge = await screen.findByText('Elo: 1523');
-    expect(badge).toHaveAttribute('title', expect.stringContaining('Average Elo'));
+    await screen.findByTestId('home-band');
+    expect(screen.queryByText(/Elo/)).not.toBeInTheDocument();
   });
 });

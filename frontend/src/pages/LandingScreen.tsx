@@ -7,6 +7,7 @@ import { TUTOR_DAILY_LIMIT_PRO } from '../lib/plans';
 import { checkoutHref } from '../lib/paddle';
 import { BrandMark } from '../components/common/BrandMark';
 import { GameIcon, IconV2, StateIcon } from '../components/common/AppIcon';
+import { BandChip } from '../components/common/BandChip';
 import { DecorPiece } from '../components/common/NeonArt';
 import { LANDING_AREAS } from '../lib/landingAreas';
 import { LANDING_CERTS } from '../lib/certCatalog';
@@ -84,7 +85,7 @@ function CertFields({ lang }: { lang: Lang }) {
               <h3 className={styles.cardTitle}>{t(`landing.areas.${a.id}.name`)}</h3>
               <p className={styles.cardBody}>{t(`landing.areas.${a.id}.desc`)}</p>
               <p className={styles.fieldFoot}>
-                {t('landing.certs.routes', { count: a.tracks.length })}
+                <span className={styles.certCode}>{t('landing.certs.routes', { count: a.tracks.length })}</span>
                 {certs.map((c) => (
                   <span key={c.code} className={styles.certCode}>
                     {' · '}{c.code}
@@ -247,8 +248,11 @@ export default function LandingScreen() {
                 onboarding: el botón no promete hacerla sin registrarse. */}
             <div className={styles.heroActions}>
               <a className={`${btn.btn} ${btn.primary} ${btn.lg} ${styles.heroCta}`} href={ctaHref}>{ctaLabel}<Arrow /></a>
+              {/* 53.21 (ADR-94): el segundo paso del visitante, sin cuenta: ver qué certificaciones hay. */}
+              <a className={`${btn.btn} ${btn.secondary} ${btn.lg}`} href="#certs">{t('landing.heroCtaSecondary')}</a>
             </div>
             {!hasSession && <p className={styles.heroNote}>{t('landing.heroNote')}</p>}
+            <p className={styles.heroMotto}>{t('landing.motto')}</p>
 
             <ul className={styles.heroPoints}>
               {([['p1', 'reloj'], ['p2', 'acierto'], ['p3', 'calendario']] as const).map(([k, icon]) => (
@@ -259,12 +263,12 @@ export default function LandingScreen() {
               ))}
             </ul>
 
-            {/* Cifras de lib/catalog.ts y el objetivo de acierto del selector
-                (TARGET_SUCCESS_PROBABILITY = 0.75 en backend/app/services/quiz.py). */}
+            {/* Cifras de lib/catalog.ts. 53.21 (ADR-94): el objetivo de acierto del selector
+                ya no se publica: es un umbral interno del motor, no un beneficio del alumno. */}
             <dl className={styles.heroStats}>
               <div><dt>{t('landing.stats.questions')}</dt><dd>{counts.questions}</dd></div>
               <div><dt>{t('landing.stats.tracks')}</dt><dd>{counts.tracks}</dd></div>
-              <div><dt>{t('landing.stats.target')}</dt><dd>75 %</dd></div>
+              <div><dt>{t('landing.stats.languages')}</dt><dd>ES · EN</dd></div>
             </dl>
           </div>
 
@@ -279,8 +283,6 @@ export default function LandingScreen() {
           </div>
         </div>
       </section>
-
-      <CertFields lang={lang} />
 
       <section id="how" className={styles.howSection}>
         <div className={styles.howContainer}>
@@ -300,6 +302,30 @@ export default function LandingScreen() {
           </div>
         </div>
       </section>
+
+      {/* 53.21 (ADR-94, orden del dueño): evaluación y, después, las certificaciones. */}
+      <section id="assess" className={styles.assessSection} aria-labelledby="assess-title">
+        <div className={styles.assessContainer}>
+          <div>
+            <p className={styles.eyebrow}>{t('landing.assess.eyebrow')}</p>
+            <h2 id="assess-title" className={styles.sectionHeading}>{t('landing.assess.title')}</h2>
+            <p className={styles.sectionSubheading}>{t('landing.assess.body')}</p>
+          </div>
+          <div>
+            <ul className={styles.assessList}>
+              {(['p1', 'p2', 'p3', 'p4'] as const).map((k) => (
+                <li key={k}><Check /><span>{t(`landing.assess.${k}`)}</span></li>
+              ))}
+            </ul>
+            {/* Los tres estados por dominio (ADR-60: bandas, no porcentaje del modelo). */}
+            <p className={styles.assessBands}>
+              <BandChip band="strong" /><BandChip band="developing" /><BandChip band="insufficient" />
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <CertFields lang={lang} />
 
       <section id="pricing" className={styles.pricingSection}>
         <div className={styles.pricingContainer}>
@@ -340,6 +366,14 @@ export default function LandingScreen() {
 
       {/* Sin testimonios hasta que haya alumnos reales que los den (H.10): su hueco en
           la maqueta v2 lo ocupa lo que cualquiera puede comprobar hoy. */}
+      <section className={styles.honestSection} aria-labelledby="honest-title">
+        <div className={styles.honestContainer}>
+          <h2 id="honest-title" className={styles.sectionHeading}>{t('landing.honest.title')}</h2>
+          <p className={styles.sectionSubheading}>{t('landing.honest.body')}</p>
+          <p className={styles.honestLine}>{t('landing.honest.line')}</p>
+        </div>
+      </section>
+
       <section className={styles.proofSection}>
         <div className={styles.proofContainer}>
           <div className={styles.proofIntro}>

@@ -3,7 +3,7 @@
 > **Nota del 2026-10-23 (revisión completa de la UI, PR #327).** La línea base del §1 describe `master` del 17 al 20 de
 > octubre y ya no es cierta en varios puntos: existen `frontend/src/widgets/` (tres widgets, 40.2), sonido y
 > vibración (`lib/feedbackFx.ts`), un solo sistema de tokens (46.4) y la regresión visual (`e2e/visual.spec.ts`,
-> 64 capturas entonces; 160 desde la 53.6, véase §8.2). D3 se decidió **encendido** (ADR-67, 46.9). El estado de cada fila lo dice el ledger, no este plan.
+> 64 capturas entonces; 288 desde la serie 53, véase §8.2). D3 se decidió **encendido** (ADR-67, 46.9). El estado de cada fila lo dice el ledger, no este plan.
 
 > **Normativo-vivo.** Pedido del dueño del 2026-10-17 («plan brutal» de interfaz y experiencia). Lo
 > ejecuta la sesión «Progreso del proyecto y oportunidades de mercado» con el prompt de
@@ -450,7 +450,7 @@ en el código de `master` `fd8f20f`; el estado de las filas lo dice el ledger.
   con icono, nombre, estado en palabras y flecha) y una línea une los círculos de un módulo; la etiqueta accesible y el
   `data-testid="path-node"` de `SkillNode` no cambian. Fue decisión del dueño del 2026-10-30 (mensaje del commit).
   `SkillNode` dejó de componer `Pressable.module.css`: el nodo ya no lleva el relieve de ADR-72 #1. La enmienda queda
-  propuesta, sin firma, en `DECISIONS.md` (ADR-89). La fila «Rutas» de la tabla de §8 («Camino en zigzag por
+  propuesta, sin firma, en `DECISIONS.md` (ADR-96). La fila «Rutas» de la tabla de §8 («Camino en zigzag por
   skill…») describe lo que se aprobó entonces, no lo que hay hoy.
 - **Rutas: catálogo con buscador** (`normalizeSearch` en `TracksScreen.tsx`, claves `tracks.searchPlaceholder` y
   `tracks.searchEmpty`).
@@ -460,6 +460,6 @@ en el código de `master` `fd8f20f`; el estado de las filas lo dice el ledger.
   llena, transición de `width` en `onboarding.css`») ya no describe el código.
 - **Iconos:** los de Canva (ADR-73, §8.1) se sustituyeron en 53.2 por WebP neón generados en ChatGPT; su procedencia
   va en el XMP de cada fichero (`design/iconos/PROCEDENCIA.md`).
-- **Regresión visual (46.5):** `e2e/visual.spec.ts` pasó de 8 pantallas y 64 capturas a 20 pantallas y **160**
-  (× 390/1280 × ES/EN × oscuro/claro; hay 160 PNG en `e2e/__screenshots__/linux/`). Con `WHETZY_VISUAL_AXE=1` cada
+- **Regresión visual (46.5):** `e2e/visual.spec.ts` pasó de 8 pantallas y 64 capturas a más de 20 pantallas y **288 capturas**
+  (× 390/1280 × ES/EN × oscuro/claro; hay 288 PNG en `e2e/__screenshots__/linux/`). Con `WHETZY_VISUAL_AXE=1` cada
   pantalla pasa además axe con la API simulada, sin backend.

@@ -26,7 +26,7 @@
 - Interfaz (serie 53, ADR-86): la referencia visual son las maquetas de `docs/design/neon/README.md` (qué manda en
   cada oleada y qué no se copia); tokens `--le-neon-*`, `--le-cta-*`, `--le-card-bg`, `--le-bg-aura` en
   `frontend/src/styles/design-tokens.css`; iconos y arte en WebP con su procedencia en `design/iconos/PROCEDENCIA.md`.
-  Regresión visual: `frontend/e2e/visual.spec.ts` con `playwright.visual.config.ts`, **160 capturas** (20 pantallas ×
+  Regresión visual: `frontend/e2e/visual.spec.ts` con `playwright.visual.config.ts`, **288 capturas** (pantallas ×
   390/1280 × ES/EN × oscuro/claro) y solo en el nivel 2; con `WHETZY_VISUAL_AXE=1` pasa además axe con la API simulada
 - Auditoría externa del 2026-09-19 (histórica, archivada el 2026-10-01: su «el CI no ha corrido nunca» dejó de ser cierto): `docs/archive/AUDITORIA_EXTERNA_2026-09-19.md`
 - Guardia docs-vs-código: `python scripts/check_docs.py` (debe pasar antes de cada commit que toque contenido o docs)
@@ -67,7 +67,7 @@
 - Fuentes de contenido: **solo gratuitas y legales** (ADR-11) — reutilizar MIT/Apache/BSD/CC BY/CC0/PSF/dominio público; CC BY-SA **no** se reutiliza (ADR-47, valor por defecto de H.LIC); CC BY-NC y propietario se cita, nunca se copia. Biblioteca: `docs/CATALOGO_MAESTRO.md` §2.1
 - Social login: si existe cualquier OAuth, **Sign in with Apple es obligatorio** antes de enviar a App Store (4.8, ADR-13)
 - DB local: Docker `:5433`, `neurium` / `neurium_dev` / db `neurium`
-- Alembic: nunca `create_all`. Toda migración por `alembic revision`. HEAD actual: `20261028_response_selection` (74 migraciones)
+- Alembic: nunca `create_all`. Toda migración por `alembic revision`. HEAD actual: `20261101_llm_calls` (76 migraciones)
 - LLM: `qwen/qwen3.8-27b` en Groq
 - OpenAPI en `/api/v1/openapi.json`; `POST /quiz/start` devuelve el id en `.question.id`
 

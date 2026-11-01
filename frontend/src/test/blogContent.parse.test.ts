@@ -26,8 +26,9 @@ describe('blogContent — carga content/blog/**/*.md real', () => {
   });
 
   it('postBySlug finds a known article in each language', () => {
-    expect(postBySlug('es', 'math-behind-fsrs')?.title).toContain('matemática');
-    expect(postBySlug('en', 'math-behind-fsrs')?.title).toContain('math');
+    // 53.21 (ADR-94): el artículo de la fórmula se reescribió sin receta y con otro slug.
+    expect(postBySlug('es', 'reviews-at-the-right-time')?.title).toContain('Repasos');
+    expect(postBySlug('en', 'reviews-at-the-right-time')?.title).toContain('Reviews');
   });
 
   it('postBySlug returns undefined for an unknown slug', () => {

@@ -192,6 +192,7 @@ Evaluate the question quality.
 async def _llm_check(q: Question, source_text: str | None) -> list[Issue]:
     import json
 
+    from app.services.ai import telemetry
     from app.services.ai.provider import NullProvider, get_provider
 
     provider = get_provider()
@@ -212,7 +213,8 @@ async def _llm_check(q: Question, source_text: str | None) -> list[Issue]:
     )
 
     try:
-        raw = await provider.complete(_QA_SYSTEM_PROMPT, user_msg, max_tokens=500)
+        with telemetry.purpose("content_qa"):  # 54.1
+            raw = await provider.complete(_QA_SYSTEM_PROMPT, user_msg, max_tokens=500)
         # strip fences
         raw = raw.strip()
         if raw.startswith("```"):

@@ -230,6 +230,11 @@ class Settings(BaseSettings):
     # Requests must supply X-Admin-Key: <this value>. Empty = endpoint disabled.
     CONTENT_ADMIN_KEY: str = ""
 
+    # P0-C (2026-11-01): días que se guardan los eventos de analítica propia
+    # (`analytics_events`). 0 = sin plazo, que es lo que había. La política de
+    # privacidad no publica un plazo para ellos: elegirlo es del titular.
+    ANALYTICS_EVENTS_RETENTION_DAYS: int = Field(default=0, ge=0)
+
     # --- Cuenta de dueno (rol `owner`) ----------------------------------------
     # `scripts/start.sh` corre `app.services.bootstrap_owner` en cada arranque:
     # con los dos valores puestos, crea o actualiza esa cuenta (rol owner,

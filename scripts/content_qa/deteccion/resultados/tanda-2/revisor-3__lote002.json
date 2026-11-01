@@ -1,0 +1,22 @@
+{
+  "reviewer": "revisor-3",
+  "lote": 2,
+  "bids": ["d0620", "d0103", "d0134", "d0536", "d0147", "d0727", "d0138", "d0053", "d0022", "d0078", "d0165", "d0739", "d0051", "d0680", "d0025"],
+  "verdicts": [
+    {"bid": "d0620", "defecto": false, "severidad": "ninguna", "motivo": "Clave correcta (los blobs sin nivel explicito heredan el predeterminado de la cuenta) y explicacion coherente con ella. Los distractores son descartables."},
+    {"bid": "d0103", "defecto": true, "severidad": "major", "motivo": "Plantilla: los tres distractores (solo pruebas, presupuesto ilimitado, reemplazar al equipo) son genericos y se repiten con otros temas. La clave es la unica opcion con contenido y se delata por forma y longitud. La explicacion no aporta nada especifico de Azure Database for MySQL/PostgreSQL."},
+    {"bid": "d0134", "defecto": true, "severidad": "blocker", "motivo": "La clave describe una plataforma general de desarrollo y despliegue de modelos, no la funcion de evaluacion y validacion. La explicacion es circular y no respalda la clave. El distractor sobre metricas de rendimiento es mas cercano al concepto y es defendible."},
+    {"bid": "d0536", "defecto": true, "severidad": "blocker", "motivo": "Item sin enunciado (question_es y question_en son null), sin correct_index y sin explicacion. No es servible tal como esta."},
+    {"bid": "d0147", "defecto": true, "severidad": "major", "motivo": "Plantilla: la clave es la opcion generica de desarrollo y despliegue de modelos, que no describe A/B testing ni canary deployments. La explicacion no aporta contenido especifico. El enlace con despliegue la hace solo vagamente defendible."},
+    {"bid": "d0727", "defecto": false, "severidad": "ninguna", "motivo": "Clave correcta (contexto externo como IPs ligadas a ataques para priorizar alertas), respaldada por la explicacion. Los distractores son claramente incorrectos y la diferencia de longitud es irrelevante."},
+    {"bid": "d0138", "defecto": true, "severidad": "major", "motivo": "Plantilla: la clave es la opcion generica de desarrollo y despliegue de modelos, y los distractores son absurdos. Ademas es gemela de q430111_035, que tiene el mismo enunciado: funcion principal de SageMaker Model Deployment."},
+    {"bid": "d0053", "defecto": true, "severidad": "major", "motivo": "Plantilla: distractores absurdos (aislado, correo, archivo manual) y clave generica (APIs, conectores, mensajeria) sin contenido propio de la gestion del ciclo de vida ML. La explicacion no aporta nada especifico."},
+    {"bid": "d0022", "defecto": true, "severidad": "major", "motivo": "Gemela de q430111_034, con el mismo enunciado (cuando usar SageMaker Model Deployment). Ademas es plantilla: clave generica (alta disponibilidad y cumplimiento normativo) y distractores absurdos."},
+    {"bid": "d0078", "defecto": true, "severidad": "major", "motivo": "Plantilla: la clave (escalabilidad, rendimiento y costes a largo plazo) es generica y no trata la IA responsable de Microsoft. Los distractores son absurdos. La explicacion no menciona los principios de IA responsable, por lo que la clave no esta respaldada en su tema."},
+    {"bid": "d0165", "defecto": true, "severidad": "major", "motivo": "Plantilla: los distractores (10 Gbps, solo Windows, sin limitaciones) son absurdos y se repiten en otros temas. La clave (costes variables por region) es defendible, pero es la unica opcion con contenido."},
+    {"bid": "d0739", "defecto": true, "severidad": "major", "motivo": "Gemela exacta de q410104_001 ('What is a generator?'), con el mismo enunciado y las mismas cuatro opciones. El enunciado y la explicacion anaden 'usando modulos estandar' sin aportar contenido. 'Clase especial' es discutible como distractor."},
+    {"bid": "d0051", "defecto": true, "severidad": "major", "motivo": "Plantilla: la misma clave generica (escalabilidad, rendimiento y costes) que en otros temas del arquitecto, sin relacion con la gestion del ciclo de vida ML. Los distractores son absurdos y la explicacion no aporta contenido."},
+    {"bid": "d0680", "defecto": true, "severidad": "minor", "motivo": "El enunciado parafrasea casi literalmente la clave (trabajo de descubrimiento con buckets y criterios definidos por el equipo), de modo que la pregunta se responde por la formulacion. La clave en si es correcta."},
+    {"bid": "d0025", "defecto": true, "severidad": "major", "motivo": "Gemela de q430112_039, con el mismo enunciado (cuando usar la configuracion y gestion de endpoints). Ademas es plantilla: clave generica y distractores absurdos."}
+  ]
+}

@@ -34,6 +34,7 @@
       "emailUnverified": "Ya hay una cuenta con ese correo sin verificar. Entra con tu contraseña y verifica el correo antes de enlazarla.",
       "cancelled": "Cancelaste el inicio de sesión. Puedes intentarlo de nuevo o entrar con tu correo."
     },
+    "eyebrow": "Bienvenida",
     "tagline": "El motor que te aprende mientras aprendes",
     "register": "Crear cuenta",
     "login": "Iniciar sesión",
@@ -46,7 +47,7 @@
     "emailPlaceholder": "tu@correo.com",
     "passwordPlaceholder": "Mínimo 8 caracteres",
     "langLabel": "Idioma",
-    "registerCta": "EMPEZAR A APRENDER",
+    "registerCta": "Empezar a aprender",
     "mfaTitle": "Verificación en dos pasos",
     "mfaBody": "Escribe el código de 6 dígitos de tu app de autenticación, o uno de tus códigos de respaldo.",
     "mfaCodeLabel": "Código",
@@ -56,7 +57,7 @@
     "mfaLocked": "Demasiados intentos. Espera un poco y vuelve a probar.",
     "mfaExpired": "Han pasado más de 5 minutos. Vuelve a iniciar sesión.",
     "forgotPassword": "¿Olvidaste tu contraseña?",
-    "loginCta": "ENTRAR",
+    "loginCta": "Entrar",
     "loading": "Un momento…",
     "legalLinks": "Al continuar aceptas los <terms>Términos</terms> y la <privacy>Política de privacidad</privacy>.",
     "errName": "Ingresa tu nombre",
@@ -77,6 +78,8 @@
     "errAge": "Debes confirmar que tienes 16 años o más"
   },
   "forgotPassword": {
+    "eyebrow": "Tu cuenta",
+    "sentEyebrow": "Enlace enviado",
     "title": "¿Olvidaste tu contraseña?",
     "tagline": "Te mandamos un enlace para restablecerla.",
     "emailPlaceholder": "tu@correo.com",
@@ -87,6 +90,7 @@
     "checkEmailBody": "Si {{email}} tiene una cuenta, te llegará un enlace para restablecer la contraseña."
   },
   "resetPassword": {
+    "eyebrow": "Seguridad",
     "title": "Elige una contraseña nueva",
     "minLength": "Mínimo 8 caracteres",
     "mismatch": "No coinciden",
@@ -96,7 +100,9 @@
     "success": "Contraseña cambiada."
   },
   "verifyEmail": {
-    "success": "Email verificado. Ya tienes acceso completo.",
+    "eyebrow": "Correo verificado",
+    "successTitle": "Email verificado.",
+    "successBody": "Ya tienes acceso completo.",
     "continue": "Continuar",
     "login": "Iniciar sesión",
     "invalidOrExpired": "Este enlace de verificación no es válido o ha caducado.",
@@ -183,7 +189,6 @@
     "byModule": "Por módulo",
     "practiceGroup": "Practicar",
     "lessonFirst": "Empezar por la lección",
-    "eloLabel": "Elo",
     "reviewReward": "+10 XP por acierto · ×2 desde 3 seguidos",
     "reviewStack": "Tu pila de repasos",
     "overdueDays_one": "Vencido hace {{count}} día",
@@ -193,7 +198,6 @@
     "streakOff": "Hoy aún no cuenta: una respuesta la mantiene.",
     "after": "Después",
     "afterLever": "Practicar {{name}}",
-    "eloHint": "Media del Elo de tus skills practicadas — el mismo Elo que ajusta la dificultad de las preguntas que ves.",
     "today": "Hoy toca",
     "todayReviewTitle_one": "{{count}} repaso vencido",
     "todayReviewTitle_other": "{{count}} repasos vencidos",
@@ -279,6 +283,7 @@
     "fieldEmpty": "No hay rutas de ese tipo en este campo.",
     "searchPlaceholder": "Buscar rutas…",
     "searchEmpty": "Ninguna ruta coincide con «{{q}}».",
+    "masteredOf": "{{done}}/{{total}} habilidades",
     "questions_one": "{{count}} pregunta",
     "questions_other": "{{count}} preguntas",
     "certMeta": "{{count}} preguntas · {{minutes}} min · {{provider}}",
@@ -347,7 +352,6 @@
     "private": "Este perfil es privado",
     "notFound": "No existe ningún perfil con ese nombre de usuario",
     "joined": "Se unió el",
-    "elo": "Elo",
     "mastery": "Dominio",
     "skills": "Habilidades",
     "certs": "Certificaciones",
@@ -385,6 +389,8 @@
     "unknownAck": "Bien dicho. Así aprendes más rápido.",
     "correct": "¡Correcto!",
     "explanation": "Explicación",
+    "questionEyebrow": "Pregunta",
+    "wrongTitle": "Respuesta incorrecta",
     "next": "SIGUIENTE",
     "seeResults": "VER RESULTADOS",
     "noQuestions": "No hay preguntas para este modo todavía.",
@@ -499,6 +505,8 @@
       "expected": "Prob. acierto: {{val}}%"
     },
     "exitConfirm": "¿Salir? Lo que ya has respondido queda guardado.",
+    "exitTitle": "¿Salir?",
+    "exitBody": "Lo que ya has respondido queda guardado.",
     "exitStay": "Seguir",
     "exitLeave": "Salir",
     "timeLeft": "Quedan {{s}} segundos",
@@ -715,6 +723,8 @@
     "keepAnswering": "Seguir respondiendo",
     "submitAnyway": "Entregar igualmente",
     "confirmTitle": "Confirmar la entrega",
+    "hubTitle": "Certificación",
+    "moreInfo": "Más información",
     "overview": "Respondidas {{answered}}/{{total}} · Marcadas {{flagged}}",
     "cellLabel": "Pregunta {{n}}: {{state}}",
     "state_answered": "respondida",
@@ -732,13 +742,13 @@
   "legal": {
     "back": "Volver",
     "updated": "Última actualización: septiembre 2026",
-    "privacyUpdated": "Última actualización: octubre 2026",
+    "privacyUpdated": "Última actualización: noviembre 2026",
     "termsUpdated": "Última actualización: octubre 2026",
     "privacyTitle": "Política de Privacidad",
     "privacyH1": "1. Información que recopilamos",
     "privacyL1": "Dirección de correo, nombre y avatar (datos de cuenta)",
     "privacyL2": "Respuestas a preguntas, puntuaciones y tiempos de sesión",
-    "privacyL3": "Nivel de dominio por habilidad y datos de FSRS/Elo/BKT",
+    "privacyL3": "Nivel de dominio por habilidad y los datos con los que el motor adaptativo programa tus repasos y ajusta la dificultad",
     "privacyL4": "Rachas, XP e historial de ligas",
     "privacyL5": "Idioma y preferencias de dispositivo",
     "privacyPayments": "Si pagas en la web, el pago lo procesa Paddle (paddle.com) según su propia política de privacidad; Whetzy no guarda datos de tarjeta, solo el identificador y el estado de tu suscripción",
@@ -948,7 +958,7 @@
   },
   "readiness": {
     "title": "Preparación para la certificación",
-    "ctaSubtitle": "Tu nivel BKT por dominio del examen",
+    "ctaSubtitle": "Tu nivel por dominio del examen",
     "skillsAssessed": "{{assessed}} de {{total}} skills practicadas",
     "startMock": "Hacer simulacro ahora",
     "explainer": "El estado sale de tus respuestas en cada dominio, ponderado por el peso oficial del examen. «Evidencia insuficiente» significa menos de 7 respuestas en ese dominio.",
@@ -1103,7 +1113,10 @@
       "done": "Hecho: {{action}}.",
       "status": {
         "active": "activa",
-        "suspended": "suspendida"
+        "suspended": "suspendida",
+        "deletion_pending": "borrado pendiente",
+        "suspended_deletion_pending": "suspendida, con borrado pendiente",
+        "purged": "borrada"
       },
       "fields": {
         "email": "Email",
@@ -1122,7 +1135,9 @@
         "unlock": "Desbloquear inicio de sesión",
         "grant_plan": "Regalar plan",
         "suspend": "Suspender cuenta",
-        "reactivate": "Reactivar cuenta"
+        "reactivate": "Reactivar cuenta",
+        "mark_internal": "Marcar como cuenta interna",
+        "unmark_internal": "Quitar la marca de interna"
       },
       "errors": {
         "twoFactor": "El back-office exige la verificación en dos pasos. Actívala en tu perfil y vuelve a entrar.",
@@ -1145,7 +1160,16 @@
         "unlock": "Desbloqueó",
         "grant_plan": "Regaló un plan",
         "suspend": "Suspendió",
-        "reactivate": "Reactivó"
+        "reactivate": "Reactivó",
+        "cancel_deletion": "Canceló un borrado de cuenta",
+        "referral_clawback": "Deshizo un referido",
+        "promo_batch": "Generó códigos promocionales",
+        "course_status": "Cambió el estado de un curso",
+        "payout_status": "Cambió el estado de un pago",
+        "ml_rollback": "Volvió a un modelo anterior",
+        "email_test": "Envió un correo de prueba",
+        "mark_internal": "La marcó interna",
+        "unmark_internal": "Le quitó la marca de interna"
       }
     },
     "noValue": "—",
@@ -1283,11 +1307,13 @@
       "start": "Empieza gratis"
     },
     "badge": "{{tracks}} rutas · {{questions}} preguntas · ES / EN",
-    "heroTitle": "Prepárate para tu certificación. Sabrás cuándo estás listo.",
-    "heroBody": "Preguntas adaptativas, errores explicados con su fuente y un mapa del examen que te dice qué áreas te faltan. Python, SQL y JavaScript se ejecutan en tu navegador. En español y en inglés.",
-    "heroCta": "Crea tu cuenta y haz la prueba de nivel",
-    "howEyebrow": "Motor de aprendizaje",
-    "howTitle": "La tecnología que se adapta a ti.",
+    "heroTitle": "No solo estudies. Sabe dónde estás.",
+    "heroBody": "Prepárate para certificaciones tecnológicas con una plataforma que adapta tu experiencia a tu progreso y te ayuda a identificar lo que de verdad necesitas mejorar.",
+    "heroCta": "Empieza gratis",
+    "heroCtaSecondary": "Explora las certificaciones",
+    "motto": "Aprende. Demuestra. Evoluciona.",
+    "howEyebrow": "Preparación adaptativa",
+    "howTitle": "Una forma más inteligente de prepararte.",
     "s1": {
       "title": "Diagnóstico",
       "body": "Una prueba de nivel de 20 preguntas ve lo que ya sabes, y los módulos que aciertas bien empiezan con ventaja."
@@ -1362,7 +1388,7 @@
     "stats": {
       "questions": "preguntas",
       "tracks": "rutas",
-      "target": "de acierto objetivo por pregunta"
+      "languages": "idiomas"
     },
     "beta": {
       "title": "Whetzy está en beta.",
@@ -1370,12 +1396,26 @@
       "cta": "Recibe las novedades"
     },
     "proof3": {
-      "title": "Algoritmos publicados",
-      "body": "BKT, FSRS y Elo son modelos descritos en artículos públicos. No hay caja negra: puedes leer cómo se estima tu dominio."
+      "title": "Qué puede y qué no puede concluir",
+      "body": "Whetzy te dice dónde estás según tus respuestas. No predice tu nota oficial y, con pocas respuestas, te avisa de que aún no hay conclusión."
     },
     "proof4": {
       "title": "Certificados verificables",
       "body": "Cada certificado de ruta tiene una dirección pública. Cualquiera puede comprobarlo sin crear una cuenta."
+    },
+    "assess": {
+      "eyebrow": "Evaluación",
+      "title": "Mide lo que de verdad sabes.",
+      "body": "Practicar no siempre significa dominar. Whetzy te permite evaluar tus conocimientos, revisar tus resultados y descubrir dónde necesitas mejorar.",
+      "p1": "Evaluaciones y simulacros.",
+      "p2": "Seguimiento del rendimiento.",
+      "p3": "Identificación de áreas débiles.",
+      "p4": "Examen final."
+    },
+    "honest": {
+      "title": "No te vendemos la ilusión de estar listo.",
+      "body": "No prometemos aprobados ni confundimos actividad con conocimiento. Queremos que entiendas tu nivel antes de dar el siguiente paso.",
+      "line": "Sabrás cuándo estás listo. No fingiremos antes."
     },
     "faqTitle": "Preguntas frecuentes",
     "faq": {
@@ -1420,7 +1460,7 @@
       "invalid": "Escribe un correo electrónico válido.",
       "error": "No hemos podido registrar la suscripción. Inténtalo de nuevo en un momento."
     },
-    "heroNote": "Gratis y sin tarjeta. La prueba de nivel son 20 preguntas y la haces al crear tu cuenta.",
+    "heroNote": "Gratis y sin tarjeta. Al crear tu cuenta haces una prueba de nivel de 20 preguntas. Python, SQL y JavaScript se ejecutan en tu navegador.",
     "demo": {
       "label": "Pregunta real del catálogo de AWS Cloud Practitioner (CLF-C02)",
       "domain": "Dominio 1 · {{name}}",
@@ -1441,8 +1481,8 @@
       "body": "Cada ruta sigue los dominios del examen oficial. El formato es el que publica cada proveedor.",
       "marks": "Los nombres de los exámenes y las marcas pertenecen a sus titulares. Whetzy no está afiliada a ellos: prepara para el examen, no lo emite.",
       "eyebrowShort": "Certificaciones",
-      "routes_one": "{{count}} ruta de aprendizaje",
-      "routes_other": "{{count}} rutas de aprendizaje"
+      "routes_one": "{{count}} ruta",
+      "routes_other": "{{count}} rutas"
     },
     "areas": {
       "dev": { "name": "Desarrollo y programación", "desc": "Python, JavaScript, algoritmos, backend y Git." },
@@ -1458,7 +1498,7 @@
       "p2": "Cada error, con su fuente",
       "p3": "Repasos cuando tocan"
     },
-    "howBody": "Cada respuesta actualiza lo que sabes de cada habilidad y la siguiente pregunta apunta a un 75 % de acierto: ni tan fácil que aburra ni tan difícil que frustre. Tú decides el ritmo; el motor te dice qué toca.",
+    "howBody": "No todos aprenden igual y no todos necesitan practicar lo mismo. Whetzy adapta la preparación a tu rendimiento, señala lo que necesita atención y te ayuda a avanzar con intención. Tu progreso da forma a tu preparación.",
     "s4": {
       "title": "Mapa del examen por dominio",
       "body": "Ves, dominio a dominio del examen oficial, qué tienes cubierto y qué te falta."
@@ -1603,74 +1643,57 @@
   },
   "evidence": {
     "pageTitle": "Whetzy — Evidencia",
-    "heroTitle": "Página de evidencia",
-    "heroSub": "Cada número de esta página dice de dónde sale y cómo se calcula. Si algo no se puede comprobar, lo decimos.",
-    "capturedLabel": "Capturado",
-    "s1Title": "01 — Motor de aprendizaje",
-    "s1Lead": "Whetzy corre cinco componentes adaptativos en vivo; un sexto, DKT, se guarda solo para evaluación fuera de línea. Cada componente tiene tests unitarios. Nada está atado a un proveedor — la implementación completa vive en",
-    "engineStack": {
-      "bkt": { "name": "BKT", "desc": "Estimación de dominio con HMM. Actualiza P(L) tras cada respuesta. Modelo de 4 parámetros con soporte explícito para «no lo sé»." },
-      "fsrs": { "name": "FSRS", "desc": "Free Spaced Repetition Scheduler (sucesor de SM-17). Calcula el intervalo de repaso óptimo a partir de estabilidad y dificultad." },
-      "elo": { "name": "Elo", "desc": "Calibración de dificultad de preguntas. Ajusta la puntuación de cada pregunta según los resultados de todos los usuarios." },
-      "bandit": { "name": "Bandit (Thompson Sampling)", "desc": "Selección de ítems en la prueba de nivel adaptativa (BanditCAT). Activo en /placement. No está conectado al bucle principal del cuestionario — la selección de preguntas allí la gestiona directamente Elo." },
-      "dkt": { "name": "DKT (LSTM)", "desc": "Deep Knowledge Tracing. LSTM entrenada sobre secuencias de respuestas. Ya no elige nada: sin PyTorch en producción, su brazo del A/B corría una media móvil y se retiró; el código de entrenamiento y de evaluación fuera de línea se queda para los datos reales del piloto. No es una señal de P(L) — BKT sigue siendo la única estimación de dominio." },
-      "irt": { "name": "IRT (2-PL)", "desc": "Item Response Theory. Modelo 2-PL activo en la prueba de nivel adaptativa (/placement). Estima la habilidad inicial (θ) y selecciona ítems por dificultad discriminante." }
+    "heroTitle": "Evidencia y transparencia",
+    "heroSub": "Lo que mide Whetzy, lo que no puede concluir y de dónde salen las preguntas. Si algo no se puede comprobar, lo decimos.",
+    "capturedLabel": "Actualizado",
+    "s1Title": "01 — Qué mide Whetzy",
+    "s1Lead": "Whetzy cuenta lo que haces: cuántas preguntas has respondido, cuántas has acertado y cuánto del examen tienes cubierto. Con eso te enseña un estado por dominio, siempre con las respuestas que lo sostienen.",
+    "measure": {
+      "answers": {
+        "title": "Tus respuestas",
+        "text": "Cada respuesta cuenta, también las que fallas. Ves cuántas llevas y cuántas has acertado."
+      },
+      "coverage": {
+        "title": "Cobertura del examen",
+        "text": "Dominio a dominio del examen oficial: qué tienes cubierto y qué te falta."
+      },
+      "state": {
+        "title": "Un estado por dominio",
+        "text": "Fuerte, en desarrollo o evidencia insuficiente, con el número de respuestas detrás."
+      },
+      "reviews": {
+        "title": "Repasos a tiempo",
+        "text": "Whetzy te recuerda lo que toca repasar antes de que se olvide."
+      }
     },
-    "s2Title": "02 — Parámetros de BKT y calibración",
-    "s2Lead": "Parámetros por defecto de Wilson et al. (2016) y Corbett & Anderson (1995). Los overrides por habilidad están planeados para F23, en cuanto ≥30 usuarios beta den suficientes observaciones por habilidad para ajustar P(L₀) y P(T) vía EM.",
-    "bktParams": {
-      "pl0": { "param": "P(L₀)", "desc": "Probabilidad previa de conocer una habilidad antes de practicarla" },
-      "pt": { "param": "P(T)", "desc": "Probabilidad de aprender tras una oportunidad correcta" },
-      "pg": { "param": "P(G)", "desc": "Probabilidad de acertar por azar sin saber" },
-      "ps": { "param": "P(S)", "desc": "Probabilidad de fallar por descuido a pesar de saber" },
-      "masteryThreshold": { "param": "Umbral de dominio", "desc": "P(L) mínima para desbloquear el siguiente módulo" },
-      "idkPrior": { "param": "Prior de «no lo sé»", "desc": "P(sabe | dice NS) / P(no sabe | dice NS) — evidencia negativa más fuerte que una respuesta fallada" }
+    "s2Title": "02 — Lo que no puede concluir",
+    "s2Lead": "Un estado no es una nota. Estas son sus limitaciones:",
+    "limits": {
+      "noScore": "No predice tu nota oficial ni tu probabilidad de aprobar.",
+      "fewAnswers": "Con pocas respuestas en un dominio no hay conclusión: lo marcamos como evidencia insuficiente en vez de inventar un número.",
+      "hitIsNotMastery": "Acertar una vez no es dominar. El estado se apoya en el conjunto de tus respuestas, no en una sola.",
+      "notTheProvider": "No sustituye a la certificación del proveedor: Whetzy te prepara, no te certifica por ellos."
     },
-    "tableParameter": "Parámetro",
-    "tableValue": "Valor",
-    "tableMeaning": "Significado",
-    "assistmentsNoteStrong": "ASSISTments 2009 (no incluido):",
-    "assistmentsNoteText": "la página oficial de distribución devuelve HTTP 200 pero no expone ninguna URL de descarga scriptable, y todos los mirrors de GitHub habitualmente citados que revisamos dieron 404. Registrado como un hueco en",
-    "assistmentsNoteEnd": "en vez de omitirse en silencio o sustituirse por un dataset parecido.",
-    "s3Title": "03 — Benchmark medido: BKT contra DKT",
-    "s3Lead": "Corrido sobre <1>synthetic-5</1> (Piech et al. 2015, <2>Deep Knowledge Tracing</2>) — un dataset fijo, de terceros y citable, para que la afirmación de «motor adaptativo» no la evalúe nuestro propio examen. 4.000 estudiantes, 5 conceptos, 50 respuestas cada uno. Partición temporal por estudiante (3.200 train / 800 test, sin barajar); dentro de cada secuencia, predecir la respuesta <3>t</3> usa solo las respuestas 1…<3>t</3>−1 de ese mismo estudiante.",
-    "bktAucLabel": "BKT — AUC de test",
-    "bktAucSub": "acc 0,7281 · ajuste de grid solo sobre train",
-    "dktAucLabel": "DKT — AUC de test",
-    "dktAucSub": "acc 0,7563 · LSTM h=64, seed 42",
-    "marginLabel": "Margen DKT − BKT",
-    "marginSub": "39.200 predicciones held-out",
-    "readNoteStrong": "Lee esto antes de citar estos números.",
-    "readNoteText": "Las respuestas están indexadas por <1>id de concepto</1> (0–4), no por id de pregunta — la representación que de verdad usa nuestro motor en producción, pero <1>no</1> el montaje del paper. Darle al modelo las etiquetas de concepto reales elimina la dificultad dentro de cada concepto y hace la tarea estrictamente más fácil para <1>ambos</1> modelos, que es por qué los dos puntúan por encima del 0,75 / 0,62 del paper. Estos números nunca deben reportarse como si superasen a Piech et al. Lo que sí se transfiere es el margen, y el nuestro (+0,031) es mucho menor que el del paper (+0,13): un BKT bien ajustado es una base sólida sobre solo 5 conceptos. La única afirmación defendible aquí es estrecha — <1>sobre synthetic-5 a nivel de concepto, nuestro DKT supera a nuestro BKT ajustado por grid en unos 0,03 de AUC.</1> Nada más fuerte.",
-    "s3Disclaimer": "La base BKT usa <1>app/services/engine/bkt.py</1> sin cambios; los parámetros se buscaron por grid solo sobre el split de train (grid grueso, no Baum-Welch completo — el modelo de producción no tiene EM). La metodología completa, los parámetros exactos ajustados y el registro del fallo de ASSISTments viven en <1>docs/ml/kt-benchmark.json</1>. Reproducible con <1>python -m app.ml.benchmark_kt</1>. Generado el 2026-09-13.",
-    "s4SimTitle": "04 — El motor, con alumnos simulados",
-    "s4SimLead": "Aún no hay alumnos con los que medir, así que cada cambio del motor se mide con alumnos simulados: cuatro perfiles (principiante, experto, adivinador y olvidadizo) que contestan con un modelo distinto del que se evalúa. Miden la coherencia del motor, no a personas.",
-    "sim": {
-      "falseStrongLabel": "«Fuerte» a quien no recuerda",
-      "falseStrongSub": "de las veces que el motor dijo «Fuerte»",
-      "guesserLabel": "El adivinador, en «Fuerte»",
-      "guesserSub": "skills que se quedan contestando al azar",
-      "reviewLabel": "Acierto al repasar",
-      "reviewSub": "FSRS apunta al 90 %",
-      "placementLabel": "Prueba de nivel",
-      "placementValue": "{{n}} preguntas",
-      "placementSub": "error de nivel (RMSE): {{rmse}}",
-      "pendingStrong": "Lo que encontró y aún no está arreglado:",
-      "pendingText": "el Elo de las preguntas apenas aprende su dificultad (correlación {{rho}}) y BKT está descalibrado (ECE {{ece}}). Los detalles, en <1>docs/ml/engine_sim_51_3.md</1>.",
-      "disclaimer": "Alumnos simulados · semilla {{seed}} · se reproduce con <1>cd backend && python scripts/simulate_engine.py --seed {{seed}} --learners 20 --days 45 --report engine-sim.json</1>."
-    },
-    "s5Title": "05 — Dónde vamos por detrás",
+    "s3Title": "03 — De dónde salen las preguntas",
+    "s3Lead": "Cada pregunta cita su fuente: documentación oficial y material con licencia abierta. Si una respuesta te parece mal, sabes a qué texto acudir y puedes reportarla desde la propia pregunta.",
+    "s4Title": "04 — Dónde vamos por detrás",
     "behind": {
       "catalogBreadth": {
         "label": "Amplitud del catálogo:",
         "text": "{{tracks}} rutas / {{courses}} cursos. Es nuestra dimensión más débil y no afirmamos un ritmo de entrega que no podemos mostrar."
       },
-      "videoContent": { "label": "Contenido en vídeo:", "text": "No tenemos ninguno. Usamos ejemplos de código y ejercicios resueltos en su lugar." },
-      "community": { "label": "Comunidad:", "text": "Cero usuarios hoy (H.10). Foros, revisión entre pares y clasificaciones necesitan gente." },
-      "mobileNative": { "label": "Móvil nativo:", "text": "Solo PWA. Todavía sin ficha en App Store / Play Store (H.2/H.3)." },
-      "benchmarkSynthetic": { "label": "El benchmark es sintético, no de alumnos reales:", "text": "synthetic-5 son datos generados. No tenemos AUC sobre un dataset real de aula, ni sobre nuestros propios usuarios." },
-      "assistmentsEdnet": { "label": "ASSISTments / EdNet:", "text": "no integrados — ASSISTments 2009 no tiene descarga scriptable; el registro del fallo está en el JSON del benchmark." },
-      "perSkillCalibration": { "label": "Calibración por habilidad:", "text": "el BKT de producción usa los valores por defecto de la literatura, sin ajuste EM. La búsqueda por grid solo existe dentro del script de benchmark." }
+      "videoContent": {
+        "label": "Contenido en vídeo:",
+        "text": "No tenemos ninguno. Usamos ejemplos de código y ejercicios resueltos en su lugar."
+      },
+      "community": {
+        "label": "Comunidad:",
+        "text": "Todavía pocos usuarios. Foros, revisión entre pares y clasificaciones necesitan gente."
+      },
+      "mobileNative": {
+        "label": "Móvil nativo:",
+        "text": "Solo PWA. Todavía sin ficha en App Store / Play Store."
+      }
     },
     "footer": "Whetzy",
     "backToApp": "Volver a la app",
@@ -1687,7 +1710,7 @@
     "noTracks": "Todavía no hay progreso en ninguna ruta.",
     "trackMeta": "{{mastered}} de {{total}} habilidades dominadas",
     "masteredSkills": "Skills dominadas",
-    "method": "El dominio lo estima el motor de Whetzy (BKT) a partir de las respuestas; una skill cuenta como dominada desde el 95 %. Es una instantánea de la fecha indicada; no es un certificado ni sustituye al examen de ningún proveedor.",
+    "method": "El dominio lo estima el motor adaptativo de Whetzy a partir de tus respuestas. Es una instantánea de la fecha indicada; no es un certificado ni sustituye al examen de ningún proveedor.",
     "print": "Guardar como PDF"
   },
   "twoFactor": {
@@ -1711,5 +1734,178 @@
     "disabledDone": "Verificación en dos pasos desactivada.",
     "badCode": "Ese código no es válido. Prueba con el que muestra ahora la app.",
     "error": "No se pudo completar. Inténtalo de nuevo."
+  },
+  "command": {
+    "title": "Whetzy Command Center",
+    "env": {
+      "prod": "Producción",
+      "preview": "Vista previa",
+      "local": "Local",
+      "unknown": "Entorno sin identificar",
+      "label": "Entorno: {{env}}"
+    },
+    "health": {
+      "label": "Estado del servicio",
+      "ok": "Servicio sano",
+      "bad": "Servicio con fallos",
+      "unknown": "Sin dato del servicio"
+    },
+    "search": "Buscar",
+    "backToApp": "Volver a la app",
+    "launcher": {
+      "title": "Módulos",
+      "lead": "Abre un módulo en una ventana. Puedes tener varios abiertos y volver a ellos desde la barra inferior.",
+      "open": "Abierto",
+      "planned": "En construcción"
+    },
+    "ws": {
+      "overview": {
+        "title": "Resumen y crecimiento",
+        "desc": "Cómo va el producto: objetivos, embudo, actividad y tiempo hasta la primera pregunta."
+      },
+      "business": {
+        "title": "Ingresos y economía",
+        "desc": "Suscripciones, conversión, bajas y créditos. Las cifras dicen si vienen de cobros reales o de pruebas."
+      },
+      "content": {
+        "title": "Contenido",
+        "desc": "Paridad ES/EN, huecos de preguntas por skill y reportes de alumnos."
+      },
+      "security": {
+        "title": "Seguridad y operación",
+        "desc": "Estado del servicio, uso del tutor, bloqueos y eventos de acceso."
+      },
+      "users": {
+        "title": "Usuarios y confianza",
+        "desc": "Buscar personas, actuar sobre sus cuentas, reportes entre alumnos, borrados RGPD y el registro de lo que se hizo."
+      },
+      "contentStudio": {
+        "title": "Content Studio",
+        "desc": "Explorar el contenido académico, validarlo y verlo como lo ve el alumno. Editar y publicar llegan después."
+      },
+      "academic": {
+        "title": "Academic Intelligence",
+        "desc": "Si el motor acierta lo que cree, y qué preguntas se apartan de lo esperado, también por versión. Solo lectura."
+      }
+    },
+    "studio": {
+      "readOnly": "Solo lectura: el contenido cambia por PR. Aquí se explora, se valida y se previsualiza.",
+      "filesTitle": "Ficheros",
+      "filter": "Filtrar ficheros",
+      "noFiles": "Ningún fichero coincide.",
+      "unreadable": "{{count}} ficheros no se pudieron leer.",
+      "itemsCount": "{{count}} elementos",
+      "section": { "questions": "Preguntas", "lessons": "Lecciones", "glossary": "Glosario" },
+      "pickFile": "Elige un fichero para ver sus elementos.",
+      "pickItem": "Elige un elemento para inspeccionarlo.",
+      "itemsTitle": "Elementos de {{path}}",
+      "warnings": "{{count}} avisos",
+      "notChecked": "sin validar",
+      "validation": {
+        "title": "Validación estructural",
+        "none": "Sin avisos.",
+        "notChecked": "No hay validador para el tipo «{{type}}». Eso no significa que la pregunta esté correcta.",
+        "caveat": "Avisos de {{validator}}. Compara las opciones sin distinguir mayúsculas: en código (-D / -d, List / list) puede avisar de duplicados que no lo son."
+      },
+      "preview": {
+        "title": "Vista previa del alumno",
+        "lang": "Idioma de la vista previa",
+        "correct": "Respuesta correcta (solo se ve en esta vista)",
+        "unsupported": "La vista previa aún no soporta el tipo «{{type}}»: se muestran los campos tal cual.",
+        "explanation": "Explicación"
+      },
+      "draft": {
+        "edit": "Editar este elemento",
+        "editing": "Editando",
+        "notEditable": "Este tipo de pregunta todavía no se edita desde aquí.",
+        "dbInfo": "En la base: versión {{version}}, {{responses}} respuestas reales; el Elo ha aprendido de {{updates}}.",
+        "unsaved": "Borrador sin guardar: solo existe en esta ventana. Si la cierras, se pierde.",
+        "question_es": "Enunciado (ES)",
+        "question_en": "Enunciado (EN)",
+        "explanation_es": "Explicación (ES)",
+        "explanation_en": "Explicación (EN)",
+        "source": "Fuente",
+        "option": "Opción {{n}} ({{lang}})",
+        "correctIndex": "Opción correcta",
+        "liveValidation": "Validación del borrador",
+        "patchTitle": "Parche del borrador",
+        "prepare": "Preparar parche",
+        "download": "Descargar .patch",
+        "copy": "Copiar",
+        "copied": "Copiado",
+        "discard": "Descartar el borrador de este fichero",
+        "howTo": "Aplícalo con «git apply» desde la raíz del repositorio y abre un PR. El Studio no guarda nada.",
+        "noChanges": "El borrador no cambia nada: no hay parche.",
+        "effectsTitle": "Efecto al desplegar",
+        "noEffect": "No cambia lo que ve el alumno: no sube la versión.",
+        "notInDb": "La base todavía no tiene esta pregunta: sería nueva para el motor.",
+        "notes": {
+          "version_bump": "Sube la versión: v{{from}} → v{{to}}.",
+          "version_bump_new": "Sube la versión.",
+          "old_responses_keep_old_version": "{{n}} respuestas ya dadas se quedan con la versión anterior.",
+          "calibration_not_reseeded": "El Elo ya aprendió de {{n}} respuestas y el cargador no lo resiembra: sigue calibrado para la pregunta anterior.",
+          "answer_key_changed": "Cambia qué opción es la correcta."
+        },
+        "errors": {
+          "generic": "No se pudo preparar el parche ({{code}}).",
+          "not_canonical_format": "Este fichero no está en el formato canónico del banco: editarlo desde aquí arrastraría cambios de formato. Edítalo a mano.",
+          "type_not_editable": "Este tipo de pregunta todavía no se edita desde aquí.",
+          "field_not_editable": "Ese campo no se puede editar desde aquí."
+        }
+      },
+      "raw": "Ver el elemento tal como está en el fichero"
+    },
+    "academic": {
+      "calibrationTitle": "Calibración del motor",
+      "calibrationNote": "Lo que el motor esperaba frente a lo que pasó, con todas las respuestas reales. No cuentan los «no lo sé» ni la prueba de nivel.",
+      "model": { "bkt": "BKT (dominio de la skill)", "elo": "Elo (dificultad alumno-pregunta)" },
+      "insufficient": "Muestra insuficiente: {{n}} de {{minN}} respuestas y {{users}} de {{minUsers}} alumnos. Estas cifras no son concluyentes.",
+      "sufficient": "Muestra suficiente: {{n}} respuestas de {{users}} alumnos.",
+      "brier": "Brier (0 = perfecto)",
+      "ece": "Error de calibración (ECE)",
+      "auc": "AUC (0,5 = azar)",
+      "responses": "Respuestas",
+      "learners": "Alumnos",
+      "reliability": "Tabla de fiabilidad de {{model}}",
+      "bin": "Tramo",
+      "predicted": "Predicho",
+      "observed": "Observado",
+      "questionsTitle": "Preguntas que se apartan de lo esperado",
+      "questionsNote": "Solo preguntas con al menos {{min}} respuestas. {{eligible}} de {{total}} preguntas con respuestas cumplen la muestra mínima; {{multi}} tienen respuestas bajo más de una versión.",
+      "question": "Pregunta",
+      "skill": "Skill",
+      "currentVersion": "Versión actual",
+      "accuracy": "Acierto",
+      "expected": "Esperado",
+      "gap": "Diferencia",
+      "time": "Tiempo medio (s)",
+      "byVersion": "Acierto por versión",
+      "versionCell": "v{{version}}: {{pct}} ({{n}})"
+    },
+    "window": {
+      "minimize": "Minimizar {{name}}",
+      "maximize": "Maximizar {{name}}",
+      "restore": "Restaurar {{name}}",
+      "close": "Cerrar {{name}}",
+      "dirty": "Cambios sin guardar"
+    },
+    "dock": {
+      "label": "Ventanas abiertas",
+      "home": "Módulos"
+    },
+    "palette": {
+      "title": "Buscar módulos y secciones",
+      "label": "Buscar módulo o sección",
+      "placeholder": "Escribe para buscar…",
+      "empty": "Sin resultados",
+      "hint": "↑ ↓ para moverte · Intro para abrir · Esc para cerrar",
+      "results": "Resultados"
+    },
+    "confirm": {
+      "title": "Cambios sin guardar",
+      "body": "«{{name}}» tiene cambios sin guardar. Si la cierras, se pierden.",
+      "discard": "Cerrar sin guardar",
+      "keep": "Seguir editando"
+    }
   }
 }

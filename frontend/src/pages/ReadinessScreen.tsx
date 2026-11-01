@@ -1,3 +1,4 @@
+import { DecorPiece } from '../components/common/NeonArt';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { motion } from 'framer-motion';
@@ -81,7 +82,9 @@ export function ReadinessScreen({ trackId, onExit }: Props) {
   return (
     <div className={styles.screen}>
       <header className={styles.header}>
-        <button type="button" className={styles.btnClose} onClick={onExit} aria-label={t('back')}>←</button>
+        <button type="button" className={styles.btnClose} onClick={onExit} aria-label={t('back')}>
+          <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="M15 5l-7 7 7 7" /></svg>
+        </button>
         <div>
           <p className={styles.eyebrow}>{track ? (lang === 'en' ? track.name_en : track.name_es) : ''}</p>
           <h1 className={styles.title}>{t('readiness.title')}</h1>
@@ -92,6 +95,8 @@ export function ReadinessScreen({ trackId, onExit }: Props) {
 
       {/* 52.3.4 (ADR-82): el veredicto es la pieza de foco; el mapa, aparte. */}
       <section className={styles.hero} aria-label={t('readiness.title')} data-focus="brand">
+        {/* 53.18 (lenguaje neón, lámina 03): el veredicto con su pieza 3D. */}
+        <DecorPiece name="escudo_medalla" size={120} className={styles.heroArt} />
         <p className={styles.eyebrow}>{t('readiness.gaugeLabel')}</p>
         <p className={`${styles.bandName} ${band === 'strong' ? styles.bandStrong : ''}`} data-testid="readiness-band">
           {t(`bands.${band}`)}

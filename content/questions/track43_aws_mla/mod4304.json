@@ -4,691 +4,691 @@
       "id": "q430116_061",
       "skill_id": "sk430116",
       "type": "multiple_choice",
-      "question_es": "En el contexto de Monitoreo de modelos con SageMaker, ¿cuál de las siguientes afirmaciones es correcta?",
-      "question_en": "In the context of Model Monitoring with SageMaker, which of the following statements is correct?",
+      "question_es": "Un equipo activa Data Capture en un endpoint de producción con mucho tráfico y observa que el registro de solicitudes se detiene cuando el disco de la instancia está casi lleno. ¿Por qué se comporta así el servicio?",
+      "question_en": "A team enables Data Capture on a busy production endpoint and notices that request recording stops once the instance disk is almost full. Why does the service behave this way?",
       "options_es": [
-        "Esta tecnología fue descontinuada y sustituida por completo por Prometheus y Grafana sin ninguna ruta de migración oficial",
-        "No ofrece integración con otros servicios ni APIs externas",
-        "Monitoreo de modelos con SageMaker permite optimizar recursos y mejorar la eficiencia mediante la automatización",
-        "Su uso está limitado a organizaciones con menos de 50 empleados"
+        "Deja de capturar porque el endpoint ha agotado la cuota de almacenamiento que tiene asignada en Amazon S3",
+        "Deja de capturar con un uso alto de disco para evitar perjudicar las solicitudes de inferencia",
+        "Detiene el endpoint hasta que se libera espacio en disco",
+        "Reduce la captura a una muestra fija de solicitudes"
       ],
       "options_en": [
-        "This technology was discontinued and fully replaced by Prometheus and Grafana with no official migration path",
-        "It does not offer integration with other services or external APIs",
-        "Model Monitoring with SageMaker allows optimizing resources and improving efficiency through automation",
-        "Its use is limited to organizations with fewer than 50 employees"
+        "It stops capturing because the endpoint has used up the storage quota assigned to it in Amazon S3",
+        "It stops capturing when disk usage is high so that inference requests are not affected",
+        "It halts the endpoint until disk space is freed up",
+        "It reduces capture to a fixed sample of requests"
       ],
-      "correct_index": 2,
-      "explanation_es": "Monitoreo de modelos con SageMaker: la respuesta correcta es la opción que describe con precisión la funcionalidad principal y las mejores prácticas asociadas.",
-      "explanation_en": "Model Monitoring with SageMaker: the correct answer is the option that accurately describes the main functionality and associated best practices.",
-      "source": "AWS Documentation (https://docs.aws.amazon.com)"
+      "correct_index": 1,
+      "explanation_es": "La captura se suspende cuando el disco está muy ocupado precisamente para no afectar a las solicitudes de inferencia; por eso conviene mantener holgado el uso de disco. La causa no es una cuota de Amazon S3, sino el uso de disco de la instancia. Tampoco se detiene el endpoint (lo que se protege es su servicio de inferencia) ni se pasa a un muestreo fijo: simplemente se deja de registrar.",
+      "explanation_en": "Capture is suspended when the disk is heavily used precisely so that inference requests are not affected, which is why disk usage should be kept comfortably low. The cause is not an Amazon S3 quota but the disk usage of the instance. The endpoint is not halted either (its inference service is what is being protected), and capture does not switch to a fixed sample: it simply stops recording.",
+      "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/model-monitor.html"
     },
     {
       "id": "q430116_062",
       "skill_id": "sk430116",
       "type": "multiple_choice",
-      "question_es": "¿Qué aspecto de Monitoreo de modelos con SageMaker es fundamental para garantizar la seguridad y el cumplimiento?",
-      "question_en": "What aspect of Model Monitoring with SageMaker is fundamental for ensuring security and compliance?",
+      "question_es": "Un equipo quiere usar SageMaker Studio para activar la monitorización de calidad de datos y ver sus resultados. ¿Para qué tipo de despliegue describe la documentación esta opción de Studio?",
+      "question_en": "A team wants to use SageMaker Studio to turn on data quality monitoring and view its results. For which kind of deployment does the documentation describe this Studio option?",
       "options_es": [
-        "La eliminación de todos los registros de actividad para mejorar el rendimiento del sistema",
-        "La capacidad de auditar, monitorear y controlar el acceso a los recursos de forma granular",
-        "La configuración manual de cada componente sin utilizar plantillas ni automatización",
-        "El uso exclusivo de contraseñas simples para facilitar el acceso de los usuarios"
+        "Un trabajo de transformación por lotes que Model Monitor ejecuta cada cierto tiempo",
+        "Un trabajo asíncrono de transformación por lotes vigilado según un calendario",
+        "Un endpoint multimodelo que aloja varios modelos tras una misma dirección",
+        "Un modelo que atiende solicitudes en vivo a través de un endpoint en tiempo real"
       ],
       "options_en": [
-        "The elimination of all activity logs to improve system performance",
-        "The ability to audit, monitor, and control access to resources in a granular way",
-        "The manual configuration of each component without using templates or automation",
-        "The exclusive use of simple passwords to facilitate user access"
+        "A batch transform job that Model Monitor runs at regular intervals",
+        "An asynchronous batch transform job monitored on a schedule",
+        "A multi-model endpoint hosting several models behind one address",
+        "A model that serves live requests through a real-time endpoint"
       ],
-      "correct_index": 1,
-      "explanation_es": "Monitoreo de modelos con SageMaker: la respuesta correcta es la opción que describe con precisión la funcionalidad principal y las mejores prácticas asociadas.",
-      "explanation_en": "Model Monitoring with SageMaker: the correct answer is the option that accurately describes the main functionality and associated best practices.",
-      "source": "AWS Documentation (https://docs.aws.amazon.com)"
+      "correct_index": 3,
+      "explanation_es": "La documentación de calidad de datos indica que Studio sirve para activar esta monitorización y visualizar los resultados cuando el modelo se sirve desde un endpoint en tiempo real. La visualización en Studio se describe solo para ese caso. Los trabajos por lotes, sean periódicos o asíncronos, se pueden monitorizar, pero no se presentan con esa vista de Studio. Un endpoint multimodelo ni siquiera es compatible con Model Monitor, que solo admite endpoints con un único modelo.",
+      "explanation_en": "The data quality documentation says Studio is used to enable this monitoring and visualize the results when the model is served from a real-time endpoint. The Studio view is described only for that case. Batch jobs, whether recurring or asynchronous, can be monitored, but they are not presented with that Studio view. A multi-model endpoint is not even supported by Model Monitor, which only handles endpoints hosting a single model.",
+      "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/model-monitor-data-quality.html"
     },
     {
       "id": "q430116_063",
       "skill_id": "sk430116",
       "type": "multiple_choice",
-      "question_es": "¿Cuál es una limitación importante a considerar al utilizar Monitoreo de modelos con SageMaker?",
-      "question_en": "What is an important limitation to consider when using Model Monitoring with SageMaker?",
+      "question_es": "Un equipo que aplica la monitorización de calidad de datos de Model Monitor quiere modificar los datos que salen del análisis antes de usarlos. ¿Qué indica la documentación que puede incorporar al proceso?",
+      "question_en": "A team running data quality monitoring with Model Monitor wants to modify the data that comes out of the analysis before using it. What does the documentation say it can add to the process?",
       "options_es": [
-        "No tiene ninguna limitación documentada y admite cualquier carga de trabajo sin coste extra",
-        "Requiere una conexión a internet de al menos 10 Gbps para funcionar correctamente",
-        "Solo funciona con el sistema operativo Windows y no es compatible con Linux",
-        "Puede haber costos adicionales según el volumen de uso y la región seleccionada"
+        "Scripts opcionales de preprocesamiento y posprocesamiento que transforman datos",
+        "Nada: la salida del análisis no se puede transformar una vez ejecutado el trabajo",
+        "Un script de preprocesamiento obligatorio, sin el cual el trabajo no puede arrancar",
+        "La captura de datos, que remodela cada petición al llegar al endpoint"
       ],
       "options_en": [
-        "It has no documented limitations and supports any workload at no extra cost",
-        "It requires an internet connection of at least 10 Gbps to function properly",
-        "It only works with the Windows operating system and is not compatible with Linux",
-        "There may be additional costs depending on usage volume and selected region"
+        "Optional preprocessing and postprocessing scripts that transform the data",
+        "Nothing: the analysis output cannot be transformed once the monitoring job has run",
+        "A mandatory preprocessing script, without which the monitoring job cannot start",
+        "Data Capture, which reshapes each request as it reaches the endpoint"
       ],
-      "correct_index": 3,
-      "explanation_es": "Monitoreo de modelos con SageMaker: la respuesta correcta es la opción que describe con precisión la funcionalidad principal y las mejores prácticas asociadas.",
-      "explanation_en": "Model Monitoring with SageMaker: the correct answer is the option that accurately describes the main functionality and associated best practices.",
-      "source": "AWS Documentation (https://docs.aws.amazon.com)"
+      "correct_index": 0,
+      "explanation_es": "En la monitorización de calidad de datos se pueden usar, de forma opcional, scripts de preprocesamiento y posprocesamiento para transformar los datos que salen del análisis. No es cierto que la salida no admita transformación, ni que el script sea obligatorio para que el trabajo arranque. Tampoco es la captura de datos quien remodela las peticiones: esta solo registra las entradas y salidas de la inferencia y las guarda en Amazon S3.",
+      "explanation_en": "In data quality monitoring an optional postprocessing script can reshape the data the analysis produces (and a preprocessing script can prepare its input). It is not true that the output cannot be transformed, nor that a script is required for the job to start. Data Capture does not reshape requests either: it only records the inference inputs and outputs and stores them in Amazon S3.",
+      "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/model-monitor-data-quality.html"
     },
     {
       "id": "q430116_064",
       "skill_id": "sk430116",
       "type": "multiple_choice",
-      "question_es": "¿Cuál de las siguientes opciones describe mejor la función principal de Monitoreo de modelos con SageMaker?",
-      "question_en": "Which of the following best describes the primary function of Model Monitoring with SageMaker?",
+      "question_es": "Un equipo prepara la línea base para la monitorización de calidad del modelo (no la de calidad de datos) en SageMaker Model Monitor. ¿Qué evalúa ese trabajo de línea base para fijar los umbrales de las ejecuciones posteriores?",
+      "question_en": "A team prepares the baseline for model quality monitoring (not data quality monitoring) in SageMaker Model Monitor. What does that baseline job evaluate to set the thresholds for later runs?",
       "options_es": [
-        "Funciona únicamente en entornos locales sin conexión a la nube y exige reinstalar el agente y renovar sus certificados tras cada reinicio del servidor",
-        "Es un servicio de almacenamiento temporal que no persiste los datos entre sesiones",
-        "Proporciona herramientas para el desarrollo y despliegue de modelos de aprendizaje automático de forma automatizada y escalable",
-        "Se enfoca exclusivamente en la visualización de datos y métricas de rendimiento"
+        "El perfil estadístico de cada característica de entrada, medido con Deequ sobre Spark",
+        "Las predicciones del modelo sobre datos etiquetados, frente a los resultados reales",
+        "La latencia y los errores del endpoint observados en una prueba de estrés",
+        "Los valores de atribución de características de una ejecución, frente a los de la anterior"
       ],
       "options_en": [
-        "Works only in local environments without cloud connectivity and requires reinstalling the agent after every server reboot",
-        "Is a temporary storage service that does not persist data between sessions",
-        "Provides tools for the development and deployment of machine learning models in an automated and scalable way",
-        "Focuses exclusively on data visualization and performance metrics"
+        "The statistical profile of each input feature, measured with Deequ on Spark",
+        "Predictions on a labeled dataset, checked against their known true outcomes",
+        "Endpoint latency and error counts seen during a capacity stress test",
+        "Feature attribution values from one run, set against those of the previous run"
       ],
-      "correct_index": 2,
-      "explanation_es": "Monitoreo de modelos con SageMaker: la respuesta correcta es la opción que describe con precisión la funcionalidad principal y las mejores prácticas asociadas.",
-      "explanation_en": "Model Monitoring with SageMaker: the correct answer is the option that accurately describes the main functionality and associated best practices.",
-      "source": "AWS Documentation (https://docs.aws.amazon.com)"
+      "correct_index": 1,
+      "explanation_es": "Correcta: en la calidad del modelo, el trabajo de línea base contrasta las predicciones del modelo con las etiquetas reales de un conjunto de referencia y genera reglas estadísticas y restricciones que fijan los umbrales de rendimiento. Perfil de características con Deequ: es el cálculo de la línea base de calidad de datos, que no necesita etiquetas reales. Latencia y errores en una prueba de estrés: no forma parte de ninguna línea base de Model Monitor, que se centra en estadísticas y calidad de predicciones. Atribución entre ejecuciones: pertenece a la monitorización de deriva de atribución de características, otro tipo distinto de monitorización.",
+      "explanation_en": "Correct: for model quality, the baseline job compares the model's predictions with the true labels of a reference dataset and produces statistical rules and constraints that set the performance thresholds. Feature profile with Deequ: that is how the data quality baseline is computed, and it needs no true labels. Latency and errors in a stress test: this is not part of any Model Monitor baseline, which focuses on statistics and prediction quality. Attribution across runs: that belongs to feature attribution drift monitoring, a separate monitoring type.",
+      "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/model-monitor-model-quality.html"
     },
     {
       "id": "q430116_065",
       "skill_id": "sk430116",
       "type": "multiple_choice",
-      "question_es": "¿Cómo se integra Monitoreo de modelos con SageMaker con otros componentes del ecosistema?",
-      "question_en": "How does Model Monitoring with SageMaker integrate with other components of the ecosystem?",
+      "question_es": "Un equipo quiere aplicar Model Monitor a un trabajo de batch transform y no a un endpoint en tiempo real. ¿Qué vigila en ese caso?",
+      "question_en": "A team wants to apply Model Monitor to a batch transform job rather than to a real-time endpoint. What does it watch in that case?",
       "options_es": [
-        "Solo mediante transferencia manual de archivos en formato propietario sin control de versiones",
-        "A través de APIs estándar, conectores nativos y servicios de mensajería administrados",
-        "Exclusivamente a través de correo electrónico y comunicación verbal entre equipos",
-        "No se integra con ningún otro servicio y funciona de forma completamente aislada"
+        "Solo las predicciones finales, sin las entradas que las generaron",
+        "Las solicitudes HTTP que llegan a un endpoint persistente, igual que en tiempo real",
+        "Las entradas y salidas de la inferencia por lotes, con la captura de datos activada",
+        "El conjunto de entrenamiento completo, que se vuelve a analizar en cada ejecución del trabajo por lotes"
       ],
       "options_en": [
-        "Only through manual file transfer in a proprietary format with no version control",
-        "Through standard APIs, native connectors, and managed messaging services",
-        "Exclusively through email and verbal communication between teams",
-        "It does not integrate with any other service and operates in complete isolation"
+        "Only the final predictions, without the inputs that produced them",
+        "The HTTP requests reaching a persistent endpoint, as in a real-time deployment",
+        "The inputs and outputs of the batch inference, with data capture enabled",
+        "The complete training set, which is analyzed again on every run of the batch job"
       ],
-      "correct_index": 1,
-      "explanation_es": "Monitoreo de modelos con SageMaker: la respuesta correcta es la opción que describe con precisión la funcionalidad principal y las mejores prácticas asociadas.",
-      "explanation_en": "Model Monitoring with SageMaker: the correct answer is the option that accurately describes the main functionality and associated best practices.",
-      "source": "AWS Documentation (https://docs.aws.amazon.com)"
+      "correct_index": 2,
+      "explanation_es": "En un trabajo de batch transform no hay un endpoint que reciba solicitudes: Model Monitor supervisa lo que entra y sale de la inferencia por lotes, para lo cual se activa la captura de datos de esas entradas y salidas. Vigilar solo las predicciones finales dejaría fuera las entradas, y la fuente indica que se examinan entradas y salidas. Las solicitudes a un endpoint persistente corresponden al despliegue en tiempo real, no a este trabajo. El conjunto de entrenamiento sirve para crear la línea base, no se reanaliza en cada ejecución.",
+      "explanation_en": "A batch transform job has no endpoint receiving requests: Model Monitor supervises what goes into and comes out of the batch inference, which requires turning on data capture for those inputs and outputs. Watching only the final predictions would leave out the inputs, and the source says both inputs and outputs are examined. Requests to a persistent endpoint belong to the real-time deployment, not to this job. The training set is used to build the baseline and is not re-analyzed on every run.",
+      "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/model-monitor.html"
     },
     {
       "id": "q430116_066",
       "skill_id": "sk430116",
       "type": "multiple_choice",
-      "question_es": "Un arquitecto de soluciones evalúa Monitoreo de modelos con SageMaker para un nuevo proyecto. ¿Qué factor debe considerar primero?",
-      "question_en": "A solutions architect evaluates Model Monitoring with SageMaker for a new project. What factor should be considered first?",
+      "question_es": "Un equipo vigila con Model Monitor la calidad de un modelo de regresión en producción. ¿Cómo se determinan las métricas que se evalúan?",
+      "question_en": "A team uses Model Monitor to watch the quality of a regression model in production. How are the evaluated metrics determined?",
       "options_es": [
-        "La cantidad de tutoriales disponibles en plataformas de video populares y su duración media",
-        "Los requisitos de escalabilidad, rendimiento y costos a largo plazo del proyecto",
-        "La opinión personal del CEO sobre la tecnología sin análisis técnico previo",
-        "El color del logotipo del servicio y su alineación con la marca corporativa"
+        "Se aplica la misma métrica de exactitud a cualquier modelo, sea cual sea su tipo de problema",
+        "Solo se informa de latencia y errores, nunca de métricas de predicción",
+        "Hay que programar siempre un análisis propio porque no existen métricas predefinidas",
+        "Dependen del tipo de problema de ML; en regresión se evalúa el error cuadrático medio"
       ],
       "options_en": [
-        "The number of tutorials available on popular video platforms and their average duration",
-        "The scalability, performance, and long-term cost requirements of the project",
-        "The CEO's personal opinion about the technology without prior technical analysis",
-        "The color of the service logo and its alignment with the corporate brand"
+        "The same accuracy metric is applied to every model, whatever its problem type",
+        "Only latency and errors are reported, never prediction metrics",
+        "A custom analysis must always be coded because no predefined metrics exist",
+        "They depend on the ML problem type; regression includes mean square error"
       ],
-      "correct_index": 1,
-      "explanation_es": "Monitoreo de modelos con SageMaker: la respuesta correcta es la opción que describe con precisión la funcionalidad principal y las mejores prácticas asociadas.",
-      "explanation_en": "Model Monitoring with SageMaker: the correct answer is the option that accurately describes the main functionality and associated best practices.",
-      "source": "AWS Documentation (https://docs.aws.amazon.com)"
+      "correct_index": 3,
+      "explanation_es": "La monitorización de calidad elige las métricas según el tipo de problema, y para regresión incluye el error cuadrático medio. Por eso no hay una única métrica de exactitud válida para todos los modelos. El servicio compara las predicciones con las etiquetas reales, así que sí informa de métricas de predicción, y ya emplea métricas predefinidas según el tipo de problema, de modo que no hace falta programar siempre un análisis propio.",
+      "explanation_en": "Quality monitoring selects metrics according to the problem type, and for regression this includes mean square error. That is why there is no single accuracy metric valid for every model. The service compares predictions with the actual labels, so it does report prediction metrics, and it already uses predefined metrics chosen by problem type, so a custom analysis does not always have to be coded.",
+      "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/model-monitor-model-quality.html"
     },
     {
       "id": "q430117_067",
       "skill_id": "sk430117",
       "type": "multiple_choice",
-      "question_es": "¿Cómo se integra Detección de data drift con otros componentes del ecosistema?",
-      "question_en": "How does Data Drift Detection integrate with other components of the ecosystem?",
+      "question_es": "Un equipo ya usa SageMaker Model Monitor en producción y lee el aviso sobre la disponibilidad del servicio. ¿Qué indica la documentación sobre su futuro?",
+      "question_en": "A team already uses SageMaker Model Monitor in production and reads the notice about the service's availability. What does the documentation say about its future?",
       "options_es": [
-        "Exclusivamente a través de correo electrónico y comunicación verbal entre equipos",
-        "No se integra con ningún otro servicio y funciona de forma completamente aislada",
-        "A través de APIs estándar, conectores nativos y servicios de mensajería administrados",
-        "Solo mediante transferencia manual de archivos en formato propietario sin control de versiones"
+        "Quienes ya lo usan pueden seguir con normalidad, pero no se prevén funciones nuevas",
+        "Deja de funcionar para todos, incluidos quienes ya lo tienen en producción",
+        "Sigue abierto a todo el mundo y gana nuevos tipos de monitorización cada año",
+        "Solo se mantiene la monitorización por lotes, y los endpoints en tiempo real pierden soporte"
       ],
       "options_en": [
-        "Exclusively through email and verbal communication between teams",
-        "It does not integrate with any other service and operates in complete isolation",
-        "Through standard APIs, native connectors, and managed messaging services",
-        "Only through manual file transfer in a proprietary format with no version control"
+        "Current users can keep running it normally, but no new features are planned",
+        "It stops working for everyone, including teams that already run it in production",
+        "It stays open to all and keeps gaining new monitoring types each year",
+        "Only batch transform monitoring stays available, and real-time endpoints lose support"
       ],
-      "correct_index": 2,
-      "explanation_es": "Detección de data drift: la respuesta correcta es la opción que describe con precisión la funcionalidad principal y las mejores prácticas asociadas.",
-      "explanation_en": "Data Drift Detection: the correct answer is the option that accurately describes the main functionality and associated best practices.",
-      "source": "AWS Documentation (https://docs.aws.amazon.com)"
+      "correct_index": 0,
+      "explanation_es": "El aviso de la documentación dice que Model Monitor ya no acepta clientes nuevos, que quienes ya lo usan pueden continuar con normalidad y que AWS sigue mejorando su seguridad y disponibilidad, pero no prevé añadirle funciones nuevas. Por eso no deja de funcionar para los clientes actuales: el servicio sigue operativo para ellos. Tampoco sigue abierto a todo el mundo ni suma tipos de monitorización cada año, justo lo contrario de lo que indica el aviso. Y no se recorta el soporte de los endpoints en tiempo real: la documentación sigue presentando la monitorización continua sobre un endpoint de este tipo como una opción válida junto a las de lotes.",
+      "explanation_en": "The documentation notice says Model Monitor no longer accepts new customers, that those already using it can carry on as usual, and that AWS keeps improving its security and availability but has no plan to add features. So it does not stop working for current customers: the service stays operational for them. It also does not stay open to everyone or gain monitoring types every year, which is the opposite of what the notice states. And support for real-time endpoints is not cut: the documentation still presents ongoing monitoring of that kind of endpoint as a valid option alongside the batch ones.",
+      "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/model-monitor.html"
     },
     {
       "id": "q430117_068",
       "skill_id": "sk430117",
       "type": "multiple_choice",
-      "question_es": "¿Cuál de las siguientes opciones describe mejor la función principal de Detección de data drift?",
-      "question_en": "Which of the following best describes the primary function of Data Drift Detection?",
+      "question_es": "Un equipo quiere seguir el cuaderno de ejemplo de AWS que usa Model Monitor junto con Clarify para vigilar la deriva de sesgo y de atribución de características en un endpoint en tiempo real. ¿En qué entorno indica la documentación que se ha comprobado que funciona ese cuaderno?",
+      "question_en": "A team wants to follow the AWS sample notebook that uses Model Monitor together with Clarify to track bias drift and feature attribution drift on a real-time endpoint. In which environment does the documentation say this notebook has been confirmed to work?",
       "options_es": [
-        "Es un servicio de almacenamiento temporal que no persiste los datos entre sesiones",
-        "Se enfoca exclusivamente en la visualización de datos y métricas de rendimiento",
-        "Proporciona herramientas para el desarrollo y despliegue de modelos de aprendizaje automático de forma automatizada y escalable",
-        "Funciona únicamente en entornos locales sin conexión a la nube y exige reinstalar el agente y renovar sus certificados tras cada reinicio del servidor"
+        "En cualquier entorno Jupyter, incluido un portátil fuera de AWS",
+        "Solo en SageMaker Canvas, mediante su interfaz visual sin código",
+        "Solo en SageMaker Studio, el único entorno donde se ha verificado",
+        "Solo como un trabajo de transformación por lotes lanzado desde la AWS CLI"
       ],
       "options_en": [
-        "Is a temporary storage service that does not persist data between sessions",
-        "Focuses exclusively on data visualization and performance metrics",
-        "Provides tools for the development and deployment of machine learning models in an automated and scalable way",
-        "Works only in local environments without cloud connectivity and requires reinstalling the agent after every server reboot"
+        "In any Jupyter setup, including a laptop outside of AWS",
+        "Only in SageMaker Canvas, through its no-code visual interface",
+        "Only in SageMaker Studio, the one place where it was tested",
+        "Only as a batch transform job launched from the AWS CLI"
       ],
       "correct_index": 2,
-      "explanation_es": "Detección de data drift: la respuesta correcta es la opción que describe con precisión la funcionalidad principal y las mejores prácticas asociadas.",
-      "explanation_en": "Data Drift Detection: the correct answer is the option that accurately describes the main functionality and associated best practices.",
-      "source": "AWS Documentation (https://docs.aws.amazon.com)"
+      "explanation_es": "La documentación advierte de que el cuaderno de ejemplo de Clarify con Model Monitor se ha comprobado únicamente en SageMaker Studio, de modo que ese es el entorno que hay que usar para seguirlo. No se garantiza en cualquier entorno Jupyter ni en un portátil local, porque el aviso limita la verificación a Studio. SageMaker Canvas es una herramienta sin código y no se menciona como lugar de ejecución del cuaderno. Tampoco se describe como un trabajo de transformación por lotes lanzado desde la línea de comandos: es un cuaderno interactivo.",
+      "explanation_en": "The documentation warns that the Clarify sample notebook for Model Monitor was confirmed only in SageMaker Studio, so that is the environment to use when following it. It is not guaranteed in just any Jupyter environment or on a local laptop, because the note limits the confirmation to Studio. SageMaker Canvas is a no-code tool and is never named as a place to run the notebook. Nor is it described as a batch transform job started from the command line: it is an interactive notebook.",
+      "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/clarify-model-monitor-feature-attribution-drift.html"
     },
     {
       "id": "q430117_069",
       "skill_id": "sk430117",
       "type": "multiple_choice",
-      "question_es": "Un arquitecto de soluciones evalúa Detección de data drift para un nuevo proyecto. ¿Qué factor debe considerar primero?",
-      "question_en": "A solutions architect evaluates Data Drift Detection for a new project. What factor should be considered first?",
+      "question_es": "Un ingeniero crea una programación de monitorización en Model Monitor para un modelo que ya está en producción. ¿Qué define esa programación?",
+      "question_en": "An engineer creates a monitoring schedule in Model Monitor for a model that is already in production. What does that schedule define?",
       "options_es": [
-        "La opinión personal del CEO sobre la tecnología sin análisis técnico previo",
-        "Los requisitos de escalabilidad, rendimiento y costos a largo plazo del proyecto",
-        "El color del logotipo del servicio y su alineación con la marca corporativa",
-        "La cantidad de tutoriales disponibles en plataformas de video populares y su duración media"
+        "Solo la frecuencia de las comprobaciones, porque los datos y los informes los fija el servicio",
+        "Qué datos recoger, con qué frecuencia, cómo analizarlos y qué informes generar",
+        "Con qué algoritmo reentrenar el modelo y qué hiperparámetros usar",
+        "Qué características eliminar del modelo cuando su precisión empieza a caer"
       ],
       "options_en": [
-        "The CEO's personal opinion about the technology without prior technical analysis",
-        "The scalability, performance, and long-term cost requirements of the project",
-        "The color of the service logo and its alignment with the corporate brand",
-        "The number of tutorials available on popular video platforms and their average duration"
+        "Only how often the checks run, because the data and the reports are fixed by the service",
+        "Which data to gather, how often, the method of analysis, and the reports to generate",
+        "Which algorithm to retrain the model with and which hyperparameters to use",
+        "Which features to remove from the model once its accuracy starts to fall"
       ],
       "correct_index": 1,
-      "explanation_es": "Detección de data drift: la respuesta correcta es la opción que describe con precisión la funcionalidad principal y las mejores prácticas asociadas.",
-      "explanation_en": "Data Drift Detection: the correct answer is the option that accurately describes the main functionality and associated best practices.",
-      "source": "AWS Documentation (https://docs.aws.amazon.com)"
+      "explanation_es": "La programación de monitorización es el paso donde se concreta qué datos se recogen, cada cuánto se recogen, cómo se analizan y qué informes se producen; después se revisan esos informes frente a la línea base. No se limita a la frecuencia: los datos y los informes también se especifican ahí. Tampoco elige el algoritmo ni los hiperparámetros de un reentrenamiento, ni decide qué características se quitan del modelo: Model Monitor detecta desviaciones y avisa, pero esas acciones correctivas quedan fuera de la programación.",
+      "explanation_en": "The monitoring schedule is the step that pins down which data is collected, how often it is collected, how it is analyzed and which reports are produced; those reports are then inspected against the baseline. It is not limited to frequency, since the data and the reports are also specified there. It does not choose the algorithm or the hyperparameters of a retraining, nor decide which features leave the model: Model Monitor detects deviations and raises alerts, but such corrective actions fall outside the schedule.",
+      "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/model-monitor.html"
     },
     {
       "id": "q430117_070",
       "skill_id": "sk430117",
       "type": "multiple_choice",
-      "question_es": "¿Cuándo es más apropiado utilizar Detección de data drift en un proyecto empresarial?",
-      "question_en": "When is it most appropriate to use Data Drift Detection in an enterprise project?",
+      "question_es": "Al crear la línea base para el monitoreo de calidad de datos con Model Monitor, ¿con qué herramienta se calculan las restricciones y estadísticas de cada característica?",
+      "question_en": "When creating the baseline for data quality monitoring with Model Monitor, which tool computes the constraints and statistics for each feature?",
       "options_es": [
-        "Solo cuando el presupuesto del proyecto es ilimitado y no hay restricciones de tiempo",
-        "Cuando se busca reemplazar completamente al equipo de desarrollo con automatización",
-        "Únicamente durante la fase de pruebas y nunca en producción, ya que el servicio se apaga automáticamente y elimina toda su configuración tras el despliegue",
-        "Cuando se necesita el desarrollo y despliegue de modelos de aprendizaje automático con alta disponibilidad y cumplimiento normativo"
+        "Con Amazon Athena, que consulta los datos capturados en Amazon S3",
+        "Con AWS Glue DataBrew, que perfila el conjunto de datos de forma visual",
+        "Con Deequ, una biblioteca de código abierto basada en Apache Spark",
+        "Con Amazon QuickSight, que genera las estadísticas en un panel"
       ],
       "options_en": [
-        "Only when the project budget is unlimited and there are no time constraints",
-        "When looking to completely replace the development team with automation",
-        "Only during the testing phase and never in production, since the service shuts down automatically and deletes all of its configuration after deployment",
-        "When the development and deployment of machine learning models is needed with high availability and regulatory compliance"
+        "With Amazon Athena, which queries the data captured in Amazon S3",
+        "With AWS Glue DataBrew, which profiles the dataset visually",
+        "With Deequ, an open-source library running on top of Apache Spark",
+        "With Amazon QuickSight, which generates the statistics on a dashboard"
       ],
-      "correct_index": 3,
-      "explanation_es": "Detección de data drift: la respuesta correcta es la opción que describe con precisión la funcionalidad principal y las mejores prácticas asociadas.",
-      "explanation_en": "Data Drift Detection: the correct answer is the option that accurately describes the main functionality and associated best practices.",
-      "source": "AWS Documentation (https://docs.aws.amazon.com)"
+      "correct_index": 2,
+      "explanation_es": "El trabajo de línea base calcula las restricciones de esquema y las estadísticas de cada característica con Deequ, una biblioteca de código abierto que corre sobre Apache Spark y mide la calidad de datos en conjuntos grandes. Athena consulta datos guardados en Amazon S3, pero no calcula restricciones de línea base. DataBrew perfila datos de forma visual y queda fuera de Model Monitor. QuickSight solo visualiza estadísticas ya calculadas; no las genera dentro del trabajo de línea base.",
+      "explanation_en": "The baseline job computes schema constraints and statistics per feature with Deequ, an open-source library that runs on Apache Spark and measures data quality in large datasets. Athena queries data stored in Amazon S3, but it does not compute baseline constraints. DataBrew profiles data visually and sits outside Model Monitor. QuickSight only visualizes statistics that have already been computed; it does not generate them inside the baseline job.",
+      "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/model-monitor-data-quality.html"
     },
     {
       "id": "q430117_071",
       "skill_id": "sk430117",
       "type": "multiple_choice",
-      "question_es": "En el contexto de Detección de data drift, ¿cuál de las siguientes afirmaciones es correcta?",
-      "question_en": "In the context of Data Drift Detection, which of the following statements is correct?",
+      "question_es": "Un equipo quiere vigilar un modelo en producción sin escribir código, pero quizá necesite más adelante un análisis propio. ¿Qué ofrece Model Monitor?",
+      "question_en": "A team wants to watch a production model without writing code, but may later need an analysis of its own. What does Model Monitor offer?",
       "options_es": [
-        "Esta tecnología ha sido descontinuada y reemplazada íntegramente por soluciones de código abierto sin soporte comercial",
-        "No ofrece integración con otros servicios ni con ningún tipo de API externa",
-        "Su uso está limitado a organizaciones con menos de 50 empleados",
-        "Detección de data drift permite optimizar recursos y mejorar la eficiencia mediante la automatización"
+        "Capacidades listas para usar, más un análisis propio que exige otro servicio aparte",
+        "Análisis a medida sin código, más capacidades listas que exigen programar",
+        "Capacidades listas para usar, más un análisis propio limitado a ajustar umbrales",
+        "Capacidades listas sin código, más la opción de programar un análisis propio"
       ],
       "options_en": [
-        "This technology has been discontinued and completely replaced by open-source solutions with no commercial support",
-        "It does not offer integration with other services or with any kind of external API",
-        "Its use is limited to organizations with fewer than 50 employees",
-        "Data Drift Detection allows optimizing resources and improving efficiency through automation"
+        "Ready-made capabilities, plus a custom analysis needing a separate service",
+        "Tailor-made analysis without code, plus ready-made capabilities that require coding",
+        "Ready-made capabilities, plus a custom analysis limited to adjusting thresholds",
+        "Ready-made capabilities needing no code, plus the option of a coded analysis"
       ],
       "correct_index": 3,
-      "explanation_es": "Detección de data drift: la respuesta correcta es la opción que describe con precisión la funcionalidad principal y las mejores prácticas asociadas.",
-      "explanation_en": "Data Drift Detection: the correct answer is the option that accurately describes the main functionality and associated best practices.",
-      "source": "AWS Documentation (https://docs.aws.amazon.com)"
+      "explanation_es": "Model Monitor incluye capacidades de monitoreo ya preparadas que no requieren programar y, además, deja escribir código para un análisis personalizado cuando hace falta. Por eso es falso que el análisis propio dependa de otro servicio: se programa dentro de Model Monitor. También es falso que lo prefabricado exija programar y que lo a medida se haga sin código: ocurre al revés. Y el análisis propio no se limita a ajustar umbrales, porque se define con código.",
+      "explanation_en": "Model Monitor includes ready-made monitoring capabilities that require no programming and also lets you write code for a customized analysis when needed. So it is false that the custom analysis depends on another service: it is coded within Model Monitor. It is also false that the ready-made part requires programming and the tailor-made part needs no code: it is the other way around. And the custom analysis is not limited to adjusting thresholds, because it is defined through code.",
+      "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/model-monitor.html"
     },
     {
       "id": "q430117_072",
       "skill_id": "sk430117",
       "type": "multiple_choice",
-      "question_es": "¿Cuál es una limitación importante a considerar al utilizar Detección de data drift?",
-      "question_en": "What is an important limitation to consider when using Data Drift Detection?",
+      "question_es": "SageMaker Clarify detecta la deriva en la atribución de características comparando el ranking de importancia del entrenamiento con el de los datos en vivo mediante la métrica NDCG. ¿Qué propiedad hace útil a esa métrica para este fin?",
+      "question_en": "SageMaker Clarify detects feature attribution drift by comparing the importance ranking from training with the one from live data using the NDCG metric. Which property makes that metric useful for this purpose?",
       "options_es": [
-        "Requiere una conexión a internet de al menos 10 Gbps para funcionar correctamente",
-        "No tiene ninguna limitación documentada y admite cualquier carga de trabajo sin coste extra",
-        "Puede haber costos adicionales según el volumen de uso y la región seleccionada",
-        "Solo funciona con el sistema operativo Windows y no es compatible con Linux"
+        "Ignora los valores numéricos de atribución y compara solo los nombres de las características",
+        "Evalúa únicamente la característica más importante y descarta por completo el resto de la clasificación",
+        "Trata igual toda caída de posición, sin importar cuánto pesaba la característica antes",
+        "Detecta cambios de orden y pesa más las caídas de características que eran muy importantes"
       ],
       "options_en": [
-        "It requires an internet connection of at least 10 Gbps to function properly",
-        "It has no documented limitations and supports any workload at no extra cost",
-        "There may be additional costs depending on usage volume and selected region",
-        "It only works with the Windows operating system and is not compatible with Linux"
+        "It ignores the numeric attribution values and compares only the feature names",
+        "It evaluates only the single most important feature and discards the rest of the ranking",
+        "It treats every drop in position the same, regardless of how much weight the feature carried before",
+        "It notices order changes and penalizes drops of formerly important features more heavily"
       ],
-      "correct_index": 2,
-      "explanation_es": "Detección de data drift: la respuesta correcta es la opción que describe con precisión la funcionalidad principal y las mejores prácticas asociadas.",
-      "explanation_en": "Data Drift Detection: the correct answer is the option that accurately describes the main functionality and associated best practices.",
-      "source": "AWS Documentation (https://docs.aws.amazon.com)"
+      "correct_index": 3,
+      "explanation_es": "NDCG reacciona tanto al cambio de orden como al valor bruto de la atribución: si dos características bajan el mismo número de puestos, pesa más la caída de la que tenía mayor atribución en el entrenamiento. No ignora los valores numéricos, porque los usa precisamente para ponderar. No se limita a la característica principal, ya que examina todo el ranking. Y no trata todas las caídas por igual, justo por ese peso diferencial.",
+      "explanation_en": "NDCG responds both to a change in order and to the raw attribution value: when two features drop by the same number of places, the drop of the one that carried more attribution during training counts for more. It does not ignore the numeric values, because it uses them precisely to weight. It is not limited to the top feature, since it examines the whole ranking. And it does not treat all drops alike, exactly because of that differing weight.",
+      "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/clarify-model-monitor-feature-attribution-drift.html"
     },
     {
       "id": "q430118_073",
       "skill_id": "sk430118",
       "type": "multiple_choice",
-      "question_es": "¿Cuál de las siguientes opciones describe mejor la función principal de Detección y mitigación de sesgo?",
-      "question_en": "Which of the following best describes the primary function of Model Bias Detection and Mitigation?",
+      "question_es": "Un análisis de SageMaker Clarify ha mostrado que un conjunto de entrenamiento está sesgado en contra de un grupo minoritario, y el equipo quiere seguir el cuaderno de ejemplo de AWS sobre mitigación del sesgo. ¿Qué flujo demuestra ese ejemplo?",
+      "question_en": "A SageMaker Clarify analysis has shown that a training dataset is skewed against a minority group, and the team wants to follow the AWS sample notebook on bias mitigation. Which workflow does that sample demonstrate?",
       "options_es": [
-        "Funciona únicamente en entornos locales sin conexión a la nube y exige reinstalar el agente y renovar sus certificados tras cada reinicio del servidor",
-        "Se enfoca exclusivamente en la visualización de datos y métricas de rendimiento",
-        "Es un servicio de almacenamiento temporal que no persiste los datos entre sesiones",
-        "Proporciona herramientas para el desarrollo y despliegue de modelos de aprendizaje automático de forma automatizada y escalable"
+        "Sobremuestrear la clase minoritaria con SMOTE, entrenar otro modelo y añadirlo al registro de modelos",
+        "Eliminar la columna de la faceta del conjunto de datos y volver a desplegar el mismo modelo sin reentrenarlo",
+        "Dejar que Clarify reescriba automáticamente las etiquetas sesgadas y conservar sin cambios la versión actual del modelo en producción",
+        "Aplicar SMOTE al tráfico real del endpoint y hacer que Model Monitor reentrene el modelo por sí solo"
       ],
       "options_en": [
-        "Works only in local environments without cloud connectivity and requires reinstalling the agent after every server reboot",
-        "Focuses exclusively on data visualization and performance metrics",
-        "Is a temporary storage service that does not persist data between sessions",
-        "Provides tools for the development and deployment of machine learning models in an automated and scalable way"
+        "Oversample the minority class with SMOTE, train another model, and add it to the model registry",
+        "Drop the facet column from the dataset and redeploy the same model without retraining it at all",
+        "Let Clarify rewrite the biased labels automatically and keep the current model version unchanged in production",
+        "Run SMOTE on live endpoint traffic and have Model Monitor retrain the model by itself"
       ],
-      "correct_index": 3,
-      "explanation_es": "Detección y mitigación de sesgo: la respuesta correcta es la opción que describe con precisión la funcionalidad principal y las mejores prácticas asociadas.",
-      "explanation_en": "Model Bias Detection and Mitigation: the correct answer is the option that accurately describes the main functionality and associated best practices.",
-      "source": "AWS Documentation (https://docs.aws.amazon.com)"
+      "correct_index": 0,
+      "explanation_es": "El cuaderno de ejemplo combina SMOTE con Clarify para mitigar el sesgo, entrena otro modelo con los datos reequilibrados y después coloca el modelo nuevo, con sus artefactos y metadatos, en el registro de modelos. Quitar la columna de la faceta y redesplegar el mismo modelo no mitiga nada y omite el reentrenamiento. Clarify detecta y mide el sesgo, pero no reescribe etiquetas, y conservar el modelo actual deja el sesgo intacto. SMOTE se aplica a datos de entrenamiento, no al tráfico real del endpoint, y Model Monitor solo vigila modelos desplegados, sin reentrenarlos.",
+      "explanation_en": "The sample notebook combines SMOTE with Clarify to mitigate the bias, trains another model on the rebalanced data, and then places the new model, with its artifacts and metadata, in the model registry. Dropping the facet column and redeploying the same model mitigates nothing and skips retraining. Clarify detects and measures bias; it does not rewrite labels, and keeping the current model leaves the bias in place. SMOTE is applied to training data, not to live endpoint traffic, and Model Monitor only watches deployed models; it does not retrain them.",
+      "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/clarify-configure-processing-jobs.html"
     },
     {
       "id": "q430118_074",
       "skill_id": "sk430118",
       "type": "multiple_choice",
-      "question_es": "En el contexto de Detección y mitigación de sesgo, ¿cuál de las siguientes afirmaciones es correcta?",
-      "question_en": "In the context of Model Bias Detection and Mitigation, which of the following statements is correct?",
+      "question_es": "Un equipo lanza un trabajo de procesamiento de SageMaker Clarify para medir el sesgo posterior al entrenamiento y, en la configuración, indica solo el nombre del modelo, sin ningún endpoint. ¿Cómo obtiene Clarify las predicciones que necesita?",
+      "question_en": "A team launches a SageMaker Clarify processing job to measure post-training bias and, in the configuration, supplies only a model name and no endpoint. How does Clarify obtain the predictions it needs?",
       "options_es": [
-        "Su uso está limitado a organizaciones con menos de 50 empleados",
-        "Esta tecnología fue descontinuada y sustituida por un proceso de revisión manual de fairness a cargo de un comité interno",
-        "No ofrece integración con otros servicios ni APIs externas",
-        "Detección y mitigación de sesgo permite optimizar recursos y mejorar la eficiencia mediante la automatización"
+        "Crea un endpoint temporal a partir del modelo y lo elimina al terminar los cálculos",
+        "Rechaza el trabajo, porque solo acepta endpoints que ya estén desplegados",
+        "Envía los datos a un servicio de inferencia externo a la cuenta para que los puntúe",
+        "Despliega un endpoint permanente que sigue disponible para todos los análisis posteriores de la cuenta"
       ],
       "options_en": [
-        "Its use is limited to organizations with fewer than 50 employees",
-        "This technology was discontinued and replaced by a manual fairness review process run by an internal committee",
-        "It does not offer integration with other services or external APIs",
-        "Model Bias Detection and Mitigation allows optimizing resources and improving efficiency through automation"
+        "It creates a temporary endpoint from the model and deletes it when the calculations finish",
+        "It rejects the job, because only already deployed endpoints are accepted",
+        "It sends the data to an inference service outside the account to be scored",
+        "It deploys a permanent endpoint that stays available for every later analysis in the account"
       ],
-      "correct_index": 3,
-      "explanation_es": "Detección y mitigación de sesgo: la respuesta correcta es la opción que describe con precisión la funcionalidad principal y las mejores prácticas asociadas.",
-      "explanation_en": "Model Bias Detection and Mitigation: the correct answer is the option that accurately describes the main functionality and associated best practices.",
-      "source": "AWS Documentation (https://docs.aws.amazon.com)"
+      "correct_index": 0,
+      "explanation_es": "Cuando solo se da el nombre del modelo, Clarify levanta un endpoint efímero (sombra) para pedirle predicciones y lo borra al terminar los cálculos, así que no hace falta tener uno desplegado. No rechaza el trabajo: un endpoint existente es solo una de las dos vías posibles. Tampoco manda los datos fuera de la cuenta: las predicciones salen de un modelo de la propia cuenta. Y el endpoint no es permanente: se elimina y no queda disponible para análisis futuros.",
+      "explanation_en": "When only a model name is given, Clarify spins up an ephemeral (shadow) endpoint to request predictions and removes it once the computation ends, so no deployed endpoint is required. It does not reject the job, since an existing endpoint is only one of the two possible routes. It does not send the data outside the account either: the predictions come from a model in the account itself. And the endpoint is not permanent: it is deleted and not kept for future analyses.",
+      "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/clarify-configure-processing-jobs.html"
     },
     {
       "id": "q430118_075",
       "skill_id": "sk430118",
       "type": "multiple_choice",
-      "question_es": "¿Qué aspecto de Detección y mitigación de sesgo es fundamental para garantizar la seguridad y el cumplimiento?",
-      "question_en": "What aspect of Model Bias Detection and Mitigation is fundamental for ensuring security and compliance?",
+      "question_es": "Un ingeniero de ML quiere que SageMaker Clarify cuantifique cuánto influye cada característica en las predicciones de un modelo mediante valores de Shapley, pero el equipo solo ha reunido un conjunto de datos. ¿Qué necesita este análisis para poder ejecutarse?",
+      "question_en": "An ML engineer wants SageMaker Clarify to quantify how much each feature drives a model's predictions using Shapley values, but so far the team has only collected a dataset. What does this analysis need before it can run?",
       "options_es": [
-        "La eliminación de todos los registros de actividad para mejorar el rendimiento del sistema",
-        "La configuración manual de cada componente sin utilizar plantillas ni automatización",
-        "El uso exclusivo de contraseñas simples para facilitar el acceso de los usuarios",
-        "La capacidad de auditar, monitorear y controlar el acceso a los recursos de forma granular"
+        "Solo el conjunto de datos, porque las atribuciones dependen de los valores de las características y nunca de predicciones",
+        "Un modelo entrenado, porque las atribuciones salen de las predicciones que este devuelve",
+        "Una línea base de un trabajo programado de Model Monitor que ya recoja tráfico real",
+        "Solo una columna de faceta con los grupos, porque las atribuciones comparan resultados entre grupos"
       ],
       "options_en": [
-        "The elimination of all activity logs to improve system performance",
-        "The manual configuration of each component without using templates or automation",
-        "The exclusive use of simple passwords to facilitate user access",
-        "The ability to audit, monitor, and control access to resources in a granular way"
+        "Only the dataset, because attributions depend on the feature values and never on any predictions",
+        "A trained model, because the attributions are computed from the model predictions it returns",
+        "A baseline from a scheduled Model Monitor job that is already collecting live traffic data",
+        "Only a facet column naming the groups, because attributions compare outcomes between groups"
       ],
-      "correct_index": 3,
-      "explanation_es": "Detección y mitigación de sesgo: la respuesta correcta es la opción que describe con precisión la funcionalidad principal y las mejores prácticas asociadas.",
-      "explanation_en": "Model Bias Detection and Mitigation: the correct answer is the option that accurately describes the main functionality and associated best practices.",
-      "source": "AWS Documentation (https://docs.aws.amazon.com)"
+      "correct_index": 1,
+      "explanation_es": "Los valores de Shapley miden el impacto de cada característica sobre lo que predice el modelo, así que Clarify necesita un modelo entrenado para obtener esas predicciones; el conjunto de datos por sí solo no basta. Es falso que las atribuciones no involucren predicciones, porque se derivan de ellas. Una línea base de Model Monitor atañe a modelos desplegados y no es requisito para calcular atribuciones. La columna de faceta sirve para medir el sesgo respecto a unos grupos, pero las atribuciones de características no comparan resultados entre grupos y siguen necesitando las predicciones de un modelo.",
+      "explanation_en": "Shapley values measure the impact of each feature on what the model predicts, so Clarify needs a trained model to obtain those predictions; a dataset alone is not enough. The claim that attributions never involve predictions is false, since they are derived from them. A Model Monitor baseline concerns deployed models and is not a prerequisite for computing attributions. A facet column serves to measure bias with respect to groups, but feature attributions do not compare outcomes between groups and still depend on a model's predictions.",
+      "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/clarify-configure-processing-jobs.html"
     },
     {
       "id": "q430118_076",
       "skill_id": "sk430118",
       "type": "multiple_choice",
-      "question_es": "¿Cómo se integra Detección y mitigación de sesgo con otros componentes del ecosistema?",
-      "question_en": "How does Model Bias Detection and Mitigation integrate with other components of the ecosystem?",
+      "question_es": "Un equipo acaba de ejecutar un trabajo de procesamiento de SageMaker Clarify que analiza sesgo y explicabilidad. ¿Qué contiene la ubicación de salida que indicó cuando el trabajo termina?",
+      "question_en": "A team has just run a SageMaker Clarify processing job that analyzes bias and explainability. What does the output location it specified contain when the job completes?",
       "options_es": [
-        "Exclusivamente a través de correo electrónico y comunicación verbal entre equipos",
-        "A través de APIs estándar, conectores nativos y servicios de mensajería administrados",
-        "No se integra con ningún otro servicio y funciona de forma completamente aislada",
-        "Solo mediante transferencia manual de archivos en formato propietario sin control de versiones"
+        "Solo un informe visual del sesgo; las métricas numéricas van a Amazon CloudWatch y no a la ubicación de salida indicada",
+        "Un archivo JSON con métricas de sesgo y atribuciones globales, un informe visual y archivos de atribución local",
+        "Un modelo reentrenado con el sesgo detectado ya eliminado",
+        "Una copia depurada del conjunto de datos sin las filas sesgadas"
       ],
       "options_en": [
-        "Exclusively through email and verbal communication between teams",
-        "Through standard APIs, native connectors, and managed messaging services",
-        "It does not integrate with any other service and operates in complete isolation",
-        "Only through manual file transfer in a proprietary format with no version control"
+        "Only a visual report of the bias; the numeric metrics go to Amazon CloudWatch and not to the output location",
+        "A JSON report of bias metrics and global attributions, a visual report, and local attribution files",
+        "A retrained model with the detected bias already removed",
+        "A cleaned copy of the input dataset without the biased rows"
       ],
       "correct_index": 1,
-      "explanation_es": "Detección y mitigación de sesgo: la respuesta correcta es la opción que describe con precisión la funcionalidad principal y las mejores prácticas asociadas.",
-      "explanation_en": "Model Bias Detection and Mitigation: the correct answer is the option that accurately describes the main functionality and associated best practices.",
-      "source": "AWS Documentation (https://docs.aws.amazon.com)"
+      "explanation_es": "Al terminar, el contenedor de Clarify guarda los resultados en la ubicación de salida del trabajo: un archivo JSON con métricas de sesgo y atribuciones globales de características, un informe visual y archivos adicionales para las atribuciones locales. No es cierto que solo se genere un informe visual ni que las métricas se envíen a CloudWatch en lugar de guardarse allí. Clarify mide y explica, pero no reentrena ningún modelo ni elimina el sesgo por sí mismo, y tampoco devuelve una copia del conjunto de datos con filas eliminadas.",
+      "explanation_en": "When it finishes, the Clarify container writes its results to the output location of the job: a JSON report holding the bias metrics and the global feature attributions, alongside a visual report and separate files with the per-record (local) attributions. It is not true that only a visual report is produced or that the metrics go to CloudWatch instead of being saved there. Clarify measures and explains but does not retrain a model or remove the bias by itself, and it does not return a copy of the dataset with rows dropped.",
+      "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/clarify-configure-processing-jobs.html"
     },
     {
       "id": "q430118_077",
       "skill_id": "sk430118",
       "type": "multiple_choice",
-      "question_es": "¿Cuál es una limitación importante a considerar al utilizar Detección y mitigación de sesgo?",
-      "question_en": "What is an important limitation to consider when using Model Bias Detection and Mitigation?",
+      "question_es": "Un equipo ha fijado su modelo ya entrenado como línea base y, antes de pasarlo a producción, usa las métricas de CloudWatch junto con el análisis de sesgo posterior al entrenamiento de SageMaker Clarify. ¿Qué clase de variaciones en los datos entrantes y en el modelo pueden avisarle, según la documentación?",
+      "question_en": "A team has set its already trained model as the baseline and, before moving it to production, uses CloudWatch metrics together with SageMaker Clarify post-training bias analysis. What kind of variations in the incoming data and in the model can alert it, according to the documentation?",
       "options_es": [
-        "Requiere una conexión a internet de al menos 10 Gbps para funcionar correctamente",
-        "No tiene ninguna limitación documentada y admite cualquier carga de trabajo sin coste extra",
-        "Puede haber costos adicionales según el volumen de uso y la región seleccionada",
-        "Solo funciona con el sistema operativo Windows y no es compatible con Linux"
+        "Variaciones en el coste de cómputo y en el tiempo de cada trabajo de entrenamiento",
+        "Derivas graduales en los datos; los picos repentinos exigen revisión manual y no generan alertas",
+        "Anomalías repentinas y también derivas lentas, tanto en los datos entrantes como en el modelo",
+        "Cambios en los datos de entrada, sin cubrir las predicciones del modelo, que se evalúan al reentrenar"
       ],
       "options_en": [
-        "It requires an internet connection of at least 10 Gbps to function properly",
-        "It has no documented limitations and supports any workload at no extra cost",
-        "There may be additional costs depending on usage volume and selected region",
-        "It only works with the Windows operating system and is not compatible with Linux"
+        "Variations in compute cost and run time of each individual training job",
+        "Gradual drifts in the data; sudden spikes call for manual review and raise no alerts",
+        "Sudden anomalies and also slow drifts, in both the incoming data and the model",
+        "Changes in the input data, leaving model predictions out, which get checked at retraining"
       ],
       "correct_index": 2,
-      "explanation_es": "Detección y mitigación de sesgo: la respuesta correcta es la opción que describe con precisión la funcionalidad principal y las mejores prácticas asociadas.",
-      "explanation_en": "Model Bias Detection and Mitigation: the correct answer is the option that accurately describes the main functionality and associated best practices.",
-      "source": "AWS Documentation (https://docs.aws.amazon.com)"
+      "explanation_es": "La guía de la fase posterior al entrenamiento indica que, al evaluar de forma regular o en tiempo real los datos nuevos y las predicciones frente a la línea base, se pueden recibir avisos tanto de cambios agudos o anomalías como de cambios graduales o derivas en los datos y en el modelo. El coste de cómputo y el tiempo de ejecución son métricas de operación del entrenamiento, no el sesgo ni la deriva frente a la línea base. Decir que los picos repentinos no generan alertas es falso: las anomalías agudas también se avisan. Y las predicciones del modelo sí se comparan con la línea base de forma regular o en tiempo real, no solo al reentrenar.",
+      "explanation_en": "The after-training guidance states that when new data and predictions are evaluated regularly or in real time against the baseline, alerts can cover both acute changes or anomalies and slow changes or drifts in the data and the model. Compute cost and run time are operational figures of the training job, not bias or drift measured against the baseline. Saying that sudden spikes raise no alerts is false: acute anomalies are flagged as well. And model predictions are compared with the baseline regularly or in real time, not only when retraining.",
+      "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/train-model.html"
     },
     {
       "id": "q430118_078",
       "skill_id": "sk430118",
       "type": "multiple_choice",
-      "question_es": "¿Cuándo es más apropiado utilizar Detección y mitigación de sesgo en un proyecto empresarial?",
-      "question_en": "When is it most appropriate to use Model Bias Detection and Mitigation in an enterprise project?",
+      "question_es": "El proceso de aprobación de una entidad prestamista parece justo sobre el papel, pero un grupo demográfico, la faceta menos favorecida, acaba con peores resultados. ¿Qué afirmación sobre el análisis de sesgo posterior al entrenamiento de SageMaker Clarify aplica a esta situación?",
+      "question_en": "A lender's approval process looks fair on paper, yet one demographic group, the less favored facet, ends up with worse outcomes. Which statement about SageMaker Clarify post-training bias analysis applies to this situation?",
       "options_es": [
-        "Solo cuando el presupuesto del proyecto es ilimitado y no hay restricciones de tiempo",
-        "Cuando se necesita el desarrollo y despliegue de modelos de aprendizaje automático con alta disponibilidad y cumplimiento normativo",
-        "Únicamente durante la fase de pruebas y nunca en producción, ya que el servicio se apaga automáticamente y elimina toda su configuración tras el despliegue",
-        "Cuando se busca reemplazar completamente al equipo de desarrollo con automatización"
+        "Puede revelar la disparidad solo si la originó el propio modelo entrenado, porque los datos y las etiquetas quedan fuera del análisis",
+        "No sirve de nada, porque el impacto dispar es una noción legal que ninguna métrica de sesgo logra captar",
+        "Puede revelar la disparidad incluso cuando la injusticia no se originó en el propio modelo de ML que se evalúa",
+        "Puede revelar la disparidad solo después de reentrenar el modelo con un conjunto de datos reequilibrado"
       ],
       "options_en": [
-        "Only when the project budget is unlimited and there are no time constraints",
-        "When the development and deployment of machine learning models is needed with high availability and regulatory compliance",
-        "Only during the testing phase and never in production, since the service shuts down automatically and deletes all of its configuration after deployment",
-        "When looking to completely replace the development team with automation"
+        "It can reveal the disparity only if the trained model itself produced it, because the data and labels fall outside the analysis",
+        "It is of no use, because disparate impact is a legal notion that no bias metric can capture",
+        "It can reveal the disparity even when the unfairness did not originate in the ML model itself",
+        "It can reveal the disparity only after the model is retrained on a rebalanced dataset"
       ],
-      "correct_index": 1,
-      "explanation_es": "Detección y mitigación de sesgo: la respuesta correcta es la opción que describe con precisión la funcionalidad principal y las mejores prácticas asociadas.",
-      "explanation_en": "Model Bias Detection and Mitigation: the correct answer is the option that accurately describes the main functionality and associated best practices.",
-      "source": "AWS Documentation (https://docs.aws.amazon.com)"
+      "correct_index": 2,
+      "explanation_es": "El análisis posterior al entrenamiento parte de los datos con sus etiquetas junto con las predicciones del modelo, así que puede dejar al descubierto el impacto dispar, en el que un grupo menos favorecido sufre un efecto adverso pese a un enfoque aparentemente justo, aunque el modelo no sea el origen de ese sesgo. Decir que los datos y las etiquetas quedan fuera de su alcance es falso, porque forman parte de su entrada. Decir que solo funciona si el modelo causó el problema es falso por la misma razón: el análisis mide resultados. Decir que no sirve es falso porque este caso es justo uno que sí puede detectar, aunque los conceptos legales de equidad cuesten de captar. Exigir un reentrenamiento es falso, porque mide lo que ya existe.",
+      "explanation_en": "Post-training analysis works from the data with its labels together with the model's predictions, so it can expose disparate impact, where a less favored group suffers an adverse effect despite a seemingly fair approach, even if the model is not where that bias comes from. Claiming that the data and labels are outside its scope is wrong, since they are part of its input. Claiming it only works when the model caused the problem is wrong for the same reason: the analysis measures outcomes. Saying it cannot help is wrong because this case is precisely one that it can detect, even though legal fairness concepts are hard to capture. Requiring a retrain is wrong, because it measures what already exists.",
+      "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/clarify-detect-post-training-bias.html"
     },
     {
       "id": "q430119_079",
       "skill_id": "sk430119",
       "type": "multiple_choice",
-      "question_es": "En el contexto de Optimización de costos y gobernanza, ¿cuál de las siguientes afirmaciones es correcta?",
-      "question_en": "In the context of Cost Optimization and Governance, which of the following statements is correct?",
+      "question_es": "Un equipo de ML despliega un endpoint de inferencia en varias instancias grandes porque su modelo es lento, y la factura no deja de subir. ¿Qué acción puede reducir el coste sin renunciar al rendimiento?",
+      "question_en": "An ML team runs its inference endpoint on several large instances because its model is slow, and the bill keeps growing. Which action can lower the cost without giving up performance?",
       "options_es": [
-        "Optimización de costos y gobernanza permite optimizar recursos y mejorar la eficiencia mediante la automatización",
-        "No ofrece integración con otros servicios ni APIs externas",
-        "Su uso está limitado a organizaciones con menos de 50 empleados",
-        "Esta tecnología fue descontinuada y sustituida por hojas de cálculo de seguimiento de gasto gestionadas manualmente por cada equipo"
+        "Añadir más instancias detrás del endpoint para que cada una atienda una parte menor de las solicitudes",
+        "Pasar a una familia de instancias mayor, porque una instancia más grande siempre cuesta menos por predicción",
+        "Conservar el modelo sin cambios y pasar a instancias menores, ya que el tamaño no influye en el rendimiento",
+        "Optimizar el modelo con SageMaker Neo para que basten menos instancias, o menores, con el mismo trabajo"
       ],
       "options_en": [
-        "Cost Optimization and Governance allows optimizing resources and improving efficiency through automation",
-        "It does not offer integration with other services or external APIs",
-        "Its use is limited to organizations with fewer than 50 employees",
-        "This technology was discontinued and replaced by manually maintained spend-tracking spreadsheets run by each team"
+        "Add more instances behind the endpoint so each one handles a smaller share of the requests",
+        "Move to a bigger instance family, since a larger instance always costs less per prediction",
+        "Keep the model unchanged and move to smaller instances, since size has no effect on performance",
+        "Optimize the model with SageMaker Neo so that fewer or smaller instances can do the same work"
       ],
-      "correct_index": 0,
-      "explanation_es": "Optimización de costos y gobernanza: la respuesta correcta es la opción que describe con precisión la funcionalidad principal y las mejores prácticas asociadas.",
-      "explanation_en": "Cost Optimization and Governance: the correct answer is the option that accurately describes the main functionality and associated best practices.",
-      "source": "AWS Documentation (https://docs.aws.amazon.com)"
+      "correct_index": 3,
+      "explanation_es": "Correcta: un modelo sin optimizar tarda más y empuja a usar más instancias o más grandes; si se optimiza con SageMaker Neo, el modelo rinde mejor y se pueden emplear menos instancias o más pequeñas manteniendo el rendimiento, lo que baja el coste. Añadir instancias reparte la carga pero multiplica lo que se paga, sin tocar la causa que es la lentitud del modelo. Pasar a una instancia mayor no garantiza un menor coste por predicción: el precio sube con el tamaño y el modelo sigue sin optimizar. Reducir el tamaño de las instancias sin tocar el modelo es falso que no afecte al rendimiento: se eligieron instancias grandes precisamente para compensar un modelo lento, así que bajar de tamaño lo empeoraría.",
+      "explanation_en": "Correct: an unoptimized model runs longer and pushes a team toward more or bigger instances; optimizing it with SageMaker Neo makes it more performant, so fewer or smaller instances can be used while keeping performance, which lowers the cost. Adding instances spreads the load but multiplies what is paid, without touching the cause, which is the slow model. Moving to a bigger instance does not guarantee a lower cost per prediction: the price grows with the size and the model stays unoptimized. Shrinking the instances while leaving the model alone rests on a false claim that size does not affect performance: large instances were chosen precisely to compensate for a slow model, so going smaller would make performance worse.",
+      "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/inference-cost-optimization.html"
     },
     {
       "id": "q430119_080",
       "skill_id": "sk430119",
       "type": "multiple_choice",
-      "question_es": "Un arquitecto de soluciones evalúa Optimización de costos y gobernanza para un nuevo proyecto. ¿Qué factor debe considerar primero?",
-      "question_en": "A solutions architect evaluates Cost Optimization and Governance for a new project. What factor should be considered first?",
+      "question_es": "Un equipo aloja un modelo en un endpoint de SageMaker AI y quiere hardware pensado para aprendizaje automático, para lograr buen rendimiento al menor coste. ¿Qué ofrece SageMaker AI Inference para ello?",
+      "question_en": "A team runs a model on a SageMaker AI endpoint and wants hardware designed for machine learning, so it gets strong performance at the lowest cost. What does SageMaker AI Inference provide for this?",
       "options_es": [
-        "Los requisitos de escalabilidad, rendimiento y costos a largo plazo del proyecto",
-        "La cantidad de tutoriales disponibles en plataformas de video populares y su duración media",
-        "La opinión personal del CEO sobre la tecnología sin análisis técnico previo",
-        "El color del logotipo del servicio y su alineación con la marca corporativa"
+        "Más de 70 tipos de instancia, con chips AWS Inferentia y Graviton incluidos",
+        "Solo instancias con GPU, porque ningún otro chip puede alojar un modelo",
+        "Unas pocas familias de instancias de CPU genéricas, sin opción de hardware para ML",
+        "Un único tipo de instancia que el servicio elige para cada endpoint"
       ],
       "options_en": [
-        "The scalability, performance, and long-term cost requirements of the project",
-        "The number of tutorials available on popular video platforms and their average duration",
-        "The CEO's personal opinion about the technology without prior technical analysis",
-        "The color of the service logo and its alignment with the corporate brand"
+        "More than 70 instance types and sizes, with AWS Inferentia and Graviton chips among them",
+        "Just GPU-based instances, since no other chipset can host a model",
+        "A handful of general-purpose CPU instance families, with no hardware choice for ML workloads",
+        "A single instance type that the service picks for every endpoint"
       ],
       "correct_index": 0,
-      "explanation_es": "Optimización de costos y gobernanza: la respuesta correcta es la opción que describe con precisión la funcionalidad principal y las mejores prácticas asociadas.",
-      "explanation_en": "Cost Optimization and Governance: the correct answer is the option that accurately describes the main functionality and associated best practices.",
-      "source": "AWS Documentation (https://docs.aws.amazon.com)"
+      "explanation_es": "Correcta: el servicio pone a disposición un catálogo muy amplio de tipos y tamaños de instancia para alojar modelos, y ese catálogo incluye chips creados para ML como AWS Inferentia y Graviton; así el equipo puede ajustar el hardware al modelo y contener el gasto. Solo GPU es falso: Inferentia y Graviton son alternativas a la GPU dentro de la misma oferta. Unas pocas familias de CPU genéricas es falso: la oferta es mucho más amplia y sí incluye hardware orientado a ML. Un único tipo de instancia asignado por el servicio es falso: el equipo elige entre decenas de opciones y puede compararlas, por ejemplo con Inference Recommender.",
+      "explanation_en": "Correct: the service makes a very broad catalog of instance types and sizes available for hosting models, and that catalog includes chips built for ML such as AWS Inferentia and Graviton, so the team can match hardware to the model and keep spending down. GPU only is false: Inferentia and Graviton are alternatives to GPUs within the same offering. A handful of general-purpose CPU families is false: the offering is far wider and does include ML-oriented hardware. A single instance type assigned by the service is false: the team chooses among dozens of options and can compare them, for example with Inference Recommender.",
+      "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/inference-cost-optimization.html"
     },
     {
       "id": "q430119_081",
       "skill_id": "sk430119",
       "type": "multiple_choice",
-      "question_es": "¿Cómo se integra Optimización de costos y gobernanza con otros componentes del ecosistema?",
-      "question_en": "How does Cost Optimization and Governance integrate with other components of the ecosystem?",
+      "question_es": "Una empresa puntúa de una sola vez todos los registros almacenados del mes en una ejecución programada fuera de línea y no mantiene ningún endpoint activo entre ejecuciones. Con inferencia por lotes, ¿cómo se factura el cómputo?",
+      "question_en": "A company scores all of the month's stored records in one scheduled offline run and keeps no endpoint up between runs. With batch inference, how is the compute billed?",
       "options_es": [
-        "No se integra con ningún otro servicio y funciona de forma completamente aislada",
-        "A través de APIs estándar, conectores nativos y servicios de mensajería administrados",
-        "Solo mediante transferencia manual de archivos en formato propietario sin control de versiones",
-        "Exclusivamente a través de correo electrónico y comunicación verbal entre equipos"
+        "Una cuota mensual por un endpoint encendido de forma permanente, reciba o no solicitudes",
+        "Solo las instancias, y solo durante el tiempo en que la ejecución por lotes está en marcha",
+        "La duración de cada solicitud individual, sin cobrar las instancias que hacen el trabajo",
+        "Una tarifa por cada predicción devuelta, ajena al tiempo que las instancias permanezcan activas"
       ],
       "options_en": [
-        "It does not integrate with any other service and operates in complete isolation",
-        "Through standard APIs, native connectors, and managed messaging services",
-        "Only through manual file transfer in a proprietary format with no version control",
-        "Exclusively through email and verbal communication between teams"
+        "A monthly fee for an always-on endpoint, whether or not it receives any requests",
+        "Only the instances, and only for the time while the batch inference run is in progress",
+        "The duration of each individual request, with no charge for the instances doing the work",
+        "A rate per prediction returned, unrelated to how long the instances stay active"
       ],
       "correct_index": 1,
-      "explanation_es": "Optimización de costos y gobernanza: la respuesta correcta es la opción que describe con precisión la funcionalidad principal y las mejores prácticas asociadas.",
-      "explanation_en": "Cost Optimization and Governance: the correct answer is the option that accurately describes the main functionality and associated best practices.",
-      "source": "AWS Documentation (https://docs.aws.amazon.com)"
+      "explanation_es": "En la inferencia por lotes se pagan las instancias solo durante el tiempo que dura el trabajo; como no hace falta un endpoint persistente, no hay coste cuando la ejecución termina. Una cuota por un endpoint siempre encendido describe lo contrario: aquí no existe ese endpoint, y mantenerlo desperdiciaría dinero entre ejecuciones. Cobrar por la duración de cada solicitud es el modelo de la inferencia serverless, no el de un trabajo por lotes, que factura las instancias que lo ejecutan. Una tarifa por predicción tampoco encaja: lo que se mide es el tiempo de las instancias, no el número de resultados devueltos.",
+      "explanation_en": "With batch inference, the instances are paid for only while the job is running; since no persistent endpoint is needed, nothing is charged once the run ends. A fee for an always-on endpoint describes the opposite: no such endpoint exists here, and keeping one would waste money between runs. Billing by the length of each request is the serverless model, not that of a batch job, which charges for the instances that execute it. A per-prediction rate does not fit either: what is measured is instance time, not the number of results returned.",
+      "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/inference-cost-optimization.html"
     },
     {
       "id": "q430119_082",
       "skill_id": "sk430119",
       "type": "multiple_choice",
-      "question_es": "¿Cuál de las siguientes opciones describe mejor la función principal de Optimización de costos y gobernanza?",
-      "question_en": "Which of the following best describes the primary function of Cost Optimization and Governance?",
+      "question_es": "Un equipo quiere lanzar trabajos de evaluación con SageMaker Inference Recommender para elegir la configuración del endpoint de su modelo ya entrenado. ¿Qué forma de preparar el modelo describe la documentación para poder usar la herramienta?",
+      "question_en": "A team wants to run SageMaker Inference Recommender benchmarking jobs to choose the endpoint configuration for its already trained model. Which way of preparing the model does the documentation describe for using the tool?",
       "options_es": [
-        "Se enfoca exclusivamente en la visualización de datos y métricas de rendimiento",
-        "Es un servicio de almacenamiento temporal que no persiste los datos entre sesiones",
-        "Funciona únicamente en entornos locales sin conexión a la nube y exige reinstalar el agente y renovar sus certificados tras cada reinicio del servidor",
-        "Proporciona herramientas para el desarrollo y despliegue de modelos de aprendizaje automático de forma automatizada y escalable"
+        "Desplegarlo antes en un endpoint de producción activo, para que la herramienta observe tráfico real de usuarios",
+        "Compilarlo antes con SageMaker Neo, para que la herramienta evalúe artefactos ya optimizados",
+        "Reentrenarlo dentro de una ejecución de SageMaker Pipelines, para que la herramienta lo reconozca",
+        "Crear un modelo de SageMaker AI, o registrar el modelo con sus artefactos en el Model Registry"
       ],
       "options_en": [
-        "Focuses exclusively on data visualization and performance metrics",
-        "Is a temporary storage service that does not persist data between sessions",
-        "Works only in local environments without cloud connectivity and requires reinstalling the agent after every server reboot",
-        "Provides tools for the development and deployment of machine learning models in an automated and scalable way"
+        "Deploy it first to a live production endpoint, so the tool can observe real user traffic",
+        "Compile it beforehand with SageMaker Neo, so the tool can evaluate already optimized artifacts",
+        "Retrain it inside a SageMaker Pipelines run, so the tool can recognize the model",
+        "Create a SageMaker AI model, or register the model with its artifacts in the Model Registry"
       ],
       "correct_index": 3,
-      "explanation_es": "Optimización de costos y gobernanza: la respuesta correcta es la opción que describe con precisión la funcionalidad principal y las mejores prácticas asociadas.",
-      "explanation_en": "Cost Optimization and Governance: the correct answer is the option that accurately describes the main functionality and associated best practices.",
-      "source": "AWS Documentation (https://docs.aws.amazon.com)"
+      "explanation_es": "La documentación indica que, para usar Inference Recommender, se puede crear un modelo de SageMaker AI o registrar el modelo con sus artefactos en el Model Registry, y después lanzar los trabajos de evaluación con el SDK de Python o la consola. Desplegarlo antes en producción es falso: la herramienta sirve precisamente para decidir el tipo de endpoint y su configuración mediante pruebas de rendimiento, sin esperar a tráfico real. Compilarlo antes con Neo es falso: la fuente no pide ningún paso de compilación previo, y Neo es otra función de optimización. Reentrenarlo dentro de SageMaker Pipelines es falso: basta con un modelo creado o registrado, sin importar cómo se entrenó.",
+      "explanation_en": "The documentation says that to use Inference Recommender you can create a SageMaker AI model or register the model with its artifacts in the Model Registry, and then launch the benchmarking jobs with the Python SDK or the console. Deploying it first to production is false: the tool exists precisely to decide the endpoint type and configuration through performance tests, without waiting for real traffic. Compiling it beforehand with Neo is false: the source asks for no prior compilation step, and Neo is a separate optimization feature. Retraining it inside SageMaker Pipelines is false: a created or registered model is enough, however it was trained.",
+      "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/inference-recommender.html"
     },
     {
       "id": "q430119_083",
       "skill_id": "sk430119",
       "type": "multiple_choice",
-      "question_es": "¿Cuándo es más apropiado utilizar Optimización de costos y gobernanza en un proyecto empresarial?",
-      "question_en": "When is it most appropriate to use Cost Optimization and Governance in an enterprise project?",
+      "question_es": "Un equipo va a lanzar trabajos de evaluación con SageMaker Inference Recommender para comparar configuraciones de endpoint. ¿Cómo se cobra el uso de esta capacidad?",
+      "question_en": "A team is about to launch evaluation jobs with SageMaker Inference Recommender to compare endpoint configurations. How is the use of this capability charged?",
       "options_es": [
-        "Solo cuando el presupuesto del proyecto es ilimitado y no hay restricciones de tiempo",
-        "Cuando se busca reemplazar completamente al equipo de desarrollo con automatización",
-        "Únicamente durante la fase de pruebas y nunca en producción, ya que el servicio se apaga automáticamente y elimina toda su configuración tras el despliegue",
-        "Cuando se necesita el desarrollo y despliegue de modelos de aprendizaje automático con alta disponibilidad y cumplimiento normativo"
+        "Con una cuota mensual fija por la capacidad, se ejecute o no algún trabajo de evaluación",
+        "Con una tarifa por cada recomendación devuelta, sin importar cuántas instancias usaron los trabajos",
+        "Solo por el cómputo de las instancias consumidas durante el tiempo en que los trabajos se ejecutan",
+        "Con las instancias facturadas hasta que el equipo cancela manualmente la recomendación"
       ],
       "options_en": [
-        "Only when the project budget is unlimited and there are no time constraints",
-        "When looking to completely replace the development team with automation",
-        "Only during the testing phase and never in production, since the service shuts down automatically and deletes all of its configuration after deployment",
-        "When the development and deployment of machine learning models is needed with high availability and regulatory compliance"
+        "With a flat monthly fee for the capability, whether or not any evaluation job runs",
+        "With a fee for each recommendation returned, no matter how many instances the jobs used",
+        "Only for the compute of the instances consumed during the time the jobs are running",
+        "With the instances billed until the team manually cancels the recommendation"
       ],
-      "correct_index": 3,
-      "explanation_es": "Optimización de costos y gobernanza: la respuesta correcta es la opción que describe con precisión la funcionalidad principal y las mejores prácticas asociadas.",
-      "explanation_en": "Cost Optimization and Governance: the correct answer is the option that accurately describes the main functionality and associated best practices.",
-      "source": "AWS Documentation (https://docs.aws.amazon.com)"
+      "correct_index": 2,
+      "explanation_es": "Correcta: Inference Recommender cobra solo las instancias que se usan mientras los trabajos están en ejecución, así que no hay coste una vez terminan. No existe una cuota mensual fija por tener la capacidad disponible. Tampoco se factura por recomendación devuelta, sino por el uso de instancias. Y el cobro no depende de que alguien cancele una recomendación: termina cuando acaban los trabajos.",
+      "explanation_en": "Correct: Inference Recommender charges only for the instances used while the jobs are running, so there is no cost once they finish. There is no flat monthly fee for having the capability available. It also does not bill per recommendation returned, but for instance usage. And billing does not depend on anyone cancelling a recommendation: it stops when the jobs end.",
+      "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/inference-recommender.html"
     },
     {
       "id": "q430119_084",
       "skill_id": "sk430119",
       "type": "multiple_choice",
-      "question_es": "¿Qué aspecto de Optimización de costos y gobernanza es fundamental para garantizar la seguridad y el cumplimiento?",
-      "question_en": "What aspect of Cost Optimization and Governance is fundamental for ensuring security and compliance?",
+      "question_es": "Un equipo quiere saber qué tiene en cuenta SageMaker Inference Recommender al sugerir una configuración de endpoint, además del tipo de instancia. ¿Cuál de estos es uno de esos factores?",
+      "question_en": "A team wants to know what SageMaker Inference Recommender takes into account when it suggests an endpoint setup, beyond just the instance type. Which of these is one of those factors?",
       "options_es": [
-        "La eliminación de todos los registros de actividad para mejorar el rendimiento del sistema",
-        "La configuración manual de cada componente sin utilizar plantillas ni automatización",
-        "La capacidad de auditar, monitorear y controlar el acceso a los recursos de forma granular",
-        "El uso exclusivo de contraseñas simples para facilitar el acceso de los usuarios"
+        "La concurrencia máxima y el tamaño de memoria configurados para el endpoint",
+        "La tasa de aprendizaje y el número de épocas con que se entrenó el modelo",
+        "La calidad del etiquetado de los datos de entrenamiento y el equilibrio de sus clases",
+        "Los permisos de IAM y las subredes de VPC asignadas a la instancia de notebook"
       ],
       "options_en": [
-        "The elimination of all activity logs to improve system performance",
-        "The manual configuration of each component without using templates or automation",
-        "The ability to audit, monitor, and control access to resources in a granular way",
-        "The exclusive use of simple passwords to facilitate user access"
+        "The maximum concurrency and the memory size configured for the endpoint",
+        "The learning rate and the number of epochs used to train the model",
+        "The labeling quality of the training data and its class balance",
+        "The IAM permissions and the VPC subnets assigned to the notebook instance"
       ],
-      "correct_index": 2,
-      "explanation_es": "Optimización de costos y gobernanza: la respuesta correcta es la opción que describe con precisión la funcionalidad principal y las mejores prácticas asociadas.",
-      "explanation_en": "Cost Optimization and Governance: the correct answer is the option that accurately describes the main functionality and associated best practices.",
-      "source": "AWS Documentation (https://docs.aws.amazon.com)"
+      "correct_index": 0,
+      "explanation_es": "Inference Recommender no se limita a comparar tipos de instancia: pondera también parámetros de despliegue como el número de instancias, los parámetros del contenedor, las optimizaciones del modelo, la concurrencia máxima y el tamaño de memoria. Por eso la concurrencia y la memoria son factores válidos. Los hiperparámetros de entrenamiento, como la tasa de aprendizaje y las épocas, pertenecen a la fase de entrenamiento y no intervienen en el benchmarking de un modelo ya entrenado. La calidad del etiquetado y el equilibrio de clases son propiedades de los datos de entrenamiento, no de la configuración del endpoint. Los permisos de IAM y las subredes del notebook describen el entorno de desarrollo, no el rendimiento ni el coste de servir el modelo.",
+      "explanation_en": "Inference Recommender does not just compare instance types: it also weighs deployment parameters such as the instance count, the container parameters, the model optimizations, the maximum concurrency and the memory size. That is why concurrency and memory are valid factors. Training hyperparameters such as the learning rate and the epochs belong to the training phase and play no part in benchmarking an already trained model. Labeling quality and class balance are properties of the training data, not of the endpoint configuration. The IAM permissions and the notebook subnets describe the development environment, not the performance or the cost of serving the model.",
+      "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/inference-recommender.html"
     },
     {
       "id": "q430120_085",
       "skill_id": "sk430120",
       "type": "multiple_choice",
-      "question_es": "¿Qué aspecto de Gestión del ciclo de vida ML es fundamental para garantizar la seguridad y el cumplimiento?",
-      "question_en": "What aspect of ML Lifecycle Management is fundamental for ensuring security and compliance?",
+      "question_es": "Un equipo actualiza su endpoint multimodelo de SageMaker AI y observa que las primeras invocaciones posteriores responden con más lentitud, incluso para sus modelos más consultados. ¿Qué causa indica la documentación?",
+      "question_en": "A team updates its SageMaker AI multi-model endpoint and notices that the first invocations afterward respond more slowly, even for its most requested models. What cause does the documentation give?",
       "options_es": [
-        "El uso exclusivo de contraseñas simples para facilitar el acceso de los usuarios",
-        "La configuración manual de cada componente sin utilizar plantillas ni automatización",
-        "La eliminación de todos los registros de actividad para mejorar el rendimiento del sistema",
-        "La capacidad de auditar, monitorear y controlar el acceso a los recursos de forma granular"
+        "El endpoint tiene que descargar de nuevo todos los modelos alojados desde Amazon S3 antes de poder atender cualquier llamada tras una actualización",
+        "El enrutamiento de solicitudes aún aprende cómo se reparte el tráfico, y los modelos más usados se aceleran cuando lo domina",
+        "La actualización reduce de forma permanente cuántos modelos puede mantener el contenedor en memoria",
+        "Model Monitor retiene cada invocación hasta construir una nueva línea base de captura"
       ],
       "options_en": [
-        "The exclusive use of simple passwords to facilitate user access",
-        "The manual configuration of each component without using templates or automation",
-        "The elimination of all activity logs to improve system performance",
-        "The ability to audit, monitor, and control access to resources in a granular way"
+        "The endpoint has to download every hosted model from Amazon S3 again before it can answer any call after an update",
+        "Its request routing is still learning how traffic is spread, and busy models speed up once it has",
+        "The update permanently shrinks how many models the container is able to keep in memory",
+        "Model Monitor holds back every invocation until a fresh capture baseline has been built"
       ],
-      "correct_index": 3,
-      "explanation_es": "Gestión del ciclo de vida ML: la respuesta correcta es la opción que describe con precisión la funcionalidad principal y las mejores prácticas asociadas.",
-      "explanation_en": "ML Lifecycle Management: the correct answer is the option that accurately describes the main functionality and associated best practices.",
-      "source": "AWS Documentation (https://docs.aws.amazon.com)"
+      "correct_index": 1,
+      "explanation_es": "Tras actualizar un endpoint multimodelo, las primeras invocaciones pueden tardar más porque el enrutamiento inteligente todavía se adapta al patrón de tráfico; cuando lo ha aprendido, los modelos de uso más frecuente responden con baja latencia. No es cierto que haya que volver a descargar todos los modelos: el servicio los carga y los guarda en caché bajo demanda, solo cuando se invocan. Tampoco hay una reducción permanente de la memoria disponible del contenedor, ya que los modelos se descargan y se cargan según la necesidad. Y Model Monitor no bloquea invocaciones ni espera ninguna línea base para que el endpoint responda; además, ni siquiera admite monitorizar endpoints multimodelo.",
+      "explanation_en": "After a multi-model endpoint is updated, its first invocations can be slower because the smart routing is still adapting to the traffic pattern; once it has learned it, the most frequently used models are served with low latency. It is not true that every model must be downloaded again: the service loads and caches models on demand, only when they are invoked. There is also no permanent cut in the container's memory capacity, since models are loaded and unloaded as needed. And Model Monitor never holds back invocations while waiting for a baseline; in fact, it does not even support monitoring multi-model endpoints.",
+      "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/multi-model-endpoints.html"
     },
     {
       "id": "q430120_086",
       "skill_id": "sk430120",
       "type": "multiple_choice",
-      "question_es": "¿Cuál es una limitación importante a considerar al utilizar Gestión del ciclo de vida ML?",
-      "question_en": "What is an important limitation to consider when using ML Lifecycle Management?",
+      "question_es": "En un endpoint multimodelo de SageMaker AI, el disco local de una instancia se llena con modelos descargados desde Amazon S3. ¿Qué hace el servicio para liberar espacio?",
+      "question_en": "On a SageMaker AI multi-model endpoint, the local disk of one instance fills up with models downloaded from Amazon S3. What does the service do to free up space?",
       "options_es": [
-        "Requiere una conexión a internet de al menos 10 Gbps para funcionar correctamente",
-        "Solo funciona con el sistema operativo Windows y no es compatible con Linux",
-        "Puede haber costos adicionales según el volumen de uso y la región seleccionada",
-        "No tiene ninguna limitación documentada y admite cualquier carga de trabajo sin coste extra"
+        "Rechaza las solicitudes de modelos que aún no están en esa instancia hasta que se amplíe el volumen a mano",
+        "Elimina del bucket de Amazon S3 los modelos menos solicitados para recuperar el espacio ocupado",
+        "Retira del disco de esa instancia los modelos que no están en uso para hacer sitio a otros modelos",
+        "Comprime cada modelo descargado en el disco para que todos sigan disponibles en la instancia"
       ],
       "options_en": [
-        "It requires an internet connection of at least 10 Gbps to function properly",
-        "It only works with the Windows operating system and is not compatible with Linux",
-        "There may be additional costs depending on usage volume and selected region",
-        "It has no documented limitations and supports any workload at no extra cost"
+        "It rejects requests for models not yet on that instance until the volume is enlarged by hand",
+        "It deletes the least requested models from the Amazon S3 bucket to recover the occupied space",
+        "It removes the models that are not in use from that instance's disk to make room for others",
+        "It compresses every downloaded model on the disk so that all of them stay available there"
       ],
       "correct_index": 2,
-      "explanation_es": "Gestión del ciclo de vida ML: la respuesta correcta es la opción que describe con precisión la funcionalidad principal y las mejores prácticas asociadas.",
-      "explanation_en": "ML Lifecycle Management: the correct answer is the option that accurately describes the main functionality and associated best practices.",
-      "source": "AWS Documentation (https://docs.aws.amazon.com)"
+      "explanation_es": "Correcta: cuando el volumen de almacenamiento de la instancia llega a su límite, SageMaker AI borra de ese volumen los modelos sin uso para poder descargar otros; los modelos se vuelven a traer de S3 si hacen falta. Rechazar solicitudes hasta ampliar el volumen es falso: el servicio gestiona el espacio por sí mismo y no exige intervención manual. Borrar modelos del bucket de S3 es falso: el servicio solo limpia el disco de la instancia, y quitar un modelo de S3 es una acción del usuario. Comprimir los modelos es falso: no existe ese mecanismo; lo que se hace es retirar los modelos que no se usan.",
+      "explanation_en": "Correct: when the instance's storage volume reaches its limit, SageMaker AI clears the unused models from that volume so it can download others; models can be fetched again from S3 if they are needed. Rejecting requests until the volume is enlarged is false: the service handles the space itself and needs no manual action. Deleting models from the S3 bucket is false: the service only cleans the instance's disk, and removing a model from S3 is an action the user takes. Compressing the models is false: no such mechanism exists; what happens is that models not in use are removed.",
+      "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/multi-model-endpoints.html"
     },
     {
       "id": "q430120_087",
       "skill_id": "sk430120",
       "type": "multiple_choice",
-      "question_es": "Un arquitecto de soluciones evalúa Gestión del ciclo de vida ML para un nuevo proyecto. ¿Qué factor debe considerar primero?",
-      "question_en": "A solutions architect evaluates ML Lifecycle Management for a new project. What factor should be considered first?",
+      "question_es": "Un equipo ya entrenó un modelo y ahora dispone de un conjunto de datos más grande. Quiere cargar el modelo existente y actualizarlo con esos datos en lugar de empezar de cero. ¿Qué funcionalidad de SageMaker AI señala la documentación para esta acción posterior al entrenamiento?",
+      "question_en": "A team has already trained a model and now has a larger dataset. It wants to load the existing model and update it with that data instead of starting over. Which SageMaker AI functionality does the documentation point to for this after-training action?",
       "options_es": [
-        "La opinión personal del CEO sobre la tecnología sin análisis técnico previo",
-        "Los requisitos de escalabilidad, rendimiento y costos a largo plazo del proyecto",
-        "La cantidad de tutoriales disponibles en plataformas de video populares y su duración media",
-        "El color del logotipo del servicio y su alineación con la marca corporativa"
+        "Registrar el entrenamiento como un paso de un flujo de SageMaker AI Pipelines",
+        "Fijar el artefacto como modelo de referencia para comparar después",
+        "Ejecutar el análisis de sesgo posterior al entrenamiento de SageMaker Clarify sobre los datos entrantes",
+        "El entrenamiento incremental de SageMaker AI, que retoma el modelo con un conjunto ampliado"
       ],
       "options_en": [
-        "The CEO's personal opinion about the technology without prior technical analysis",
-        "The scalability, performance, and long-term cost requirements of the project",
-        "The number of tutorials available on popular video platforms and their average duration",
-        "The color of the service logo and its alignment with the corporate brand"
+        "Registering the training as a step in a SageMaker AI Pipeline workflow",
+        "Setting the model artifact as a baseline for later comparison",
+        "Running SageMaker Clarify post-training bias analysis on the incoming data and model",
+        "SageMaker AI Incremental Training, which resumes the model on an expanded dataset"
       ],
-      "correct_index": 1,
-      "explanation_es": "Gestión del ciclo de vida ML: la respuesta correcta es la opción que describe con precisión la funcionalidad principal y las mejores prácticas asociadas.",
-      "explanation_en": "ML Lifecycle Management: the correct answer is the option that accurately describes the main functionality and associated best practices.",
-      "source": "AWS Documentation (https://docs.aws.amazon.com)"
+      "correct_index": 3,
+      "explanation_es": "La documentación indica que la funcionalidad de Incremental Training permite cargar el modelo y actualizarlo (o afinarlo) con un conjunto de datos ampliado. Registrar el entrenamiento como paso de un pipeline sirve para orquestar el ciclo de vida, no para actualizar el modelo con datos nuevos. Fijar el artefacto como modelo de referencia solo da un punto de comparación posterior. El análisis de sesgo de Clarify detecta sesgo en los datos y el modelo, pero no lo reentrena.",
+      "explanation_en": "The documentation states that the Incremental Training functionality lets you load the model and update it (or fine-tune it) with an expanded dataset. Registering training as a pipeline step serves to orchestrate the lifecycle, not to update the model with new data. Setting the artifact as a baseline model only provides a later point of comparison. Clarify bias analysis detects bias in the data and model but does not retrain it.",
+      "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/train-model.html"
     },
     {
       "id": "q430120_088",
       "skill_id": "sk430120",
       "type": "multiple_choice",
-      "question_es": "Un equipo necesita implementar Gestión del ciclo de vida ML. ¿Cuál es la ventaja principal de este enfoque?",
-      "question_en": "A team needs to implement ML Lifecycle Management. What is the main advantage of this approach?",
+      "question_es": "Un equipo tiene varios Model Groups, uno por cada problema que resuelve, y quiere agruparlos a un nivel superior dentro de SageMaker Model Registry. ¿Qué debe usar?",
+      "question_en": "A team has several Model Groups, one for each problem it solves, and wants to group them at a higher level inside SageMaker Model Registry. What should it use?",
       "options_es": [
-        "Reduce la complejidad operativa y mejora la eficiencia del proceso",
-        "Solo es compatible con un único proveedor de servicios en la nube",
-        "Requiere migración completa de todos los sistemas existentes antes de iniciar",
-        "Aumenta significativamente los costos de infraestructura sin beneficios claros"
+        "Model Registry Collections, que reúnen varios Model Groups relacionados entre sí en un conjunto",
+        "Versiones de modelo, que anidan varios Model Groups bajo un único número de versión",
+        "Model Cards, que fusionan los Model Groups de un equipo en un solo registro",
+        "Ejecuciones de pipeline, que agrupan los Model Groups según la corrida de entrenamiento que los creó"
       ],
       "options_en": [
-        "Reduces operational complexity and improves process efficiency",
-        "Is only compatible with a single cloud service provider",
-        "Requires complete migration of all existing systems before starting",
-        "Significantly increases infrastructure costs without clear benefits"
+        "Model Registry Collections, which gather related Model Groups into one higher set",
+        "Model versions, which nest several Model Groups under a single version number",
+        "Model Cards, which merge the Model Groups of one team into a single record",
+        "Pipeline executions, which bundle Model Groups by the training run that created them"
       ],
       "correct_index": 0,
-      "explanation_es": "Gestión del ciclo de vida ML: la respuesta correcta es la opción que describe con precisión la funcionalidad principal y las mejores prácticas asociadas.",
-      "explanation_en": "ML Lifecycle Management: the correct answer is the option that accurately describes the main functionality and associated best practices.",
-      "source": "AWS Documentation (https://docs.aws.amazon.com)"
+      "explanation_es": "Las Collections de Model Registry sirven para reunir Model Groups en un nivel superior. Las versiones de modelo viven dentro de un Model Group, no al revés, así que no pueden contener grupos. Las Model Cards documentan un modelo y no fusionan grupos. Las ejecuciones de pipeline generan versiones que se registran en un grupo, pero no agrupan Model Groups.",
+      "explanation_en": "Model Registry Collections exist to gather Model Groups at a higher level. Model versions live inside a Model Group, not the other way around, so they cannot contain groups. Model Cards document a model and do not merge groups. Pipeline executions produce versions that get registered into a group, but they do not bundle Model Groups.",
+      "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/model-registry.html"
     },
     {
       "id": "q430120_089",
       "skill_id": "sk430120",
       "type": "multiple_choice",
-      "question_es": "¿Cómo se integra Gestión del ciclo de vida ML con otros componentes del ecosistema?",
-      "question_en": "How does ML Lifecycle Management integrate with other components of the ecosystem?",
+      "question_es": "Un equipo quiere que cada versión de modelo registrada lleve constancia de si está autorizada para avanzar en su ciclo de vida hacia producción. ¿Qué capacidad de SageMaker Model Registry cubre esa necesidad?",
+      "question_en": "A team wants every registered model version to carry a record of whether it is cleared to move forward in its lifecycle toward production. Which SageMaker Model Registry capability covers that need?",
       "options_es": [
-        "No se integra con ningún otro servicio y funciona de forma completamente aislada",
-        "A través de APIs estándar, conectores nativos y servicios de mensajería administrados",
-        "Solo mediante transferencia manual de archivos en formato propietario sin control de versiones",
-        "Exclusivamente a través de correo electrónico y comunicación verbal entre equipos"
+        "El linaje del modelo, que rastrea las fuentes de datos de cada versión",
+        "El estado de aprobación, que el registro gestiona en cada versión de modelo",
+        "Las Collections de modelos, que clasifican los Model Groups en categorías",
+        "Las métricas de entrenamiento, que la versión lleva solo como metadatos adjuntos"
       ],
       "options_en": [
-        "It does not integrate with any other service and operates in complete isolation",
-        "Through standard APIs, native connectors, and managed messaging services",
-        "Only through manual file transfer in a proprietary format with no version control",
-        "Exclusively through email and verbal communication between teams"
+        "Model lineage, which traces the data sources behind each version",
+        "Approval status, which the registry manages per model version",
+        "Model Collections, which sort Model Groups into categories",
+        "Training metrics, which a version carries only as plain metadata"
       ],
       "correct_index": 1,
-      "explanation_es": "Gestión del ciclo de vida ML: la respuesta correcta es la opción que describe con precisión la funcionalidad principal y las mejores prácticas asociadas.",
-      "explanation_en": "ML Lifecycle Management: the correct answer is the option that accurately describes the main functionality and associated best practices.",
-      "source": "AWS Documentation (https://docs.aws.amazon.com)"
+      "explanation_es": "Model Registry permite gestionar el estado de aprobación de un modelo, y ese estado es lo que indica si una versión puede avanzar hacia el despliegue. El linaje sirve para la trazabilidad y la reproducibilidad, pero no registra ninguna decisión de autorización. Las Collections solo agrupan Model Groups en categorías y no tocan el estado de cada versión. Las métricas de entrenamiento son metadatos que se asocian a un modelo y describen su rendimiento, no su autorización.",
+      "explanation_en": "Model Registry lets you manage the approval status of a model, and that status is what tells whether a version may move on toward deployment. Lineage serves traceability and reproducibility, but it records no clearance decision. Collections only group Model Groups into categories and do not touch the status of each version. Training metrics are metadata associated with a model and describe its performance, not its clearance.",
+      "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/model-registry.html"
     },
     {
       "id": "q430120_090",
       "skill_id": "sk430120",
       "type": "multiple_choice",
-      "question_es": "¿Cuál de las siguientes opciones describe mejor la función principal de Gestión del ciclo de vida ML?",
-      "question_en": "Which of the following best describes the primary function of ML Lifecycle Management?",
+      "question_es": "Un revisor de cumplimiento quiere rastrear cómo se produjo una versión de modelo registrada y poder reproducirla más adelante. ¿Qué capacidad de SageMaker Model Registry lo permite?",
+      "question_en": "A compliance reviewer wants to trace how a registered model version was produced and be able to reproduce it later. Which SageMaker Model Registry capability supports this?",
       "options_es": [
-        "Se enfoca exclusivamente en la visualización de datos y métricas de rendimiento",
-        "Funciona únicamente en entornos locales sin conexión a la nube",
-        "Proporciona herramientas para el desarrollo y despliegue de modelos de aprendizaje automático de forma automatizada y escalable",
-        "Es un servicio de almacenamiento temporal que borra los datos automáticamente al cerrar la sesión sin posibilidad de recuperarlos"
+        "Las colecciones, que guardan una copia de los datos de entrenamiento de cada versión",
+        "Compartir, que copia el historial completo de entrenamiento a cada consumidor",
+        "Un esquema de etapas, que reentrena el modelo cada vez que se promueve una versión",
+        "El linaje del modelo, que muestra el origen y la historia de la versión registrada"
       ],
       "options_en": [
-        "Focuses exclusively on data visualization and performance metrics",
-        "Works only in local environments without cloud connectivity",
-        "Provides tools for the development and deployment of machine learning models in an automated and scalable way",
-        "Is a temporary storage service that automatically deletes data when the session ends with no way to recover it"
+        "Collections, which store a snapshot of the training data for each version",
+        "Sharing, which copies the complete training history to every consumer",
+        "A staging construct, which retrains the model whenever a version is promoted",
+        "Model lineage, which shows the history behind the registered model version"
       ],
-      "correct_index": 2,
-      "explanation_es": "Gestión del ciclo de vida ML: la respuesta correcta es la opción que describe con precisión la funcionalidad principal y las mejores prácticas asociadas.",
-      "explanation_en": "ML Lifecycle Management: the correct answer is the option that accurately describes the main functionality and associated best practices.",
-      "source": "AWS Documentation (https://docs.aws.amazon.com)"
+      "correct_index": 3,
+      "explanation_es": "La vista de linaje del modelo existe para dar trazabilidad y reproducibilidad: muestra de dónde viene la versión registrada. Las colecciones solo organizan Model Groups en categorías y no guardan datos. Compartir da acceso a otros usuarios, no copia historiales. El esquema de etapas define por qué fases avanza un modelo y no lo reentrena al promoverlo.",
+      "explanation_en": "The model lineage view exists to give traceability and reproducibility: it shows where the registered version comes from. Collections only organize Model Groups into categories and do not store data. Sharing gives other users access and does not copy histories. The staging construct defines the phases a model moves through and does not retrain it on promotion.",
+      "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/model-registry.html"
     },
     {
       "id": "q430126001",
@@ -1027,24 +1027,24 @@
       "id": "q430116_068",
       "skill_id": "sk430116",
       "type": "multiple_choice",
-      "question_es": "Un equipo de ML quiere saber si las predicciones de su modelo en producción siguen siendo correctas, comparándolas con los resultados reales que ya conoce. ¿Qué tipo de monitoreo de Model Monitor debe configurar?",
-      "question_en": "An ML team wants to confirm that its production model's predictions remain correct by comparing them with known real outcomes. Which Model Monitor monitoring type should it configure?",
+      "question_es": "Un equipo aloja un contenedor de preprocesamiento seguido de un contenedor de modelo como pipeline de inferencia en serie en un único endpoint de SageMaker y activa Model Monitor. ¿A qué nivel captura y analiza los datos Model Monitor?",
+      "question_en": "A team hosts a preprocessing container followed by a model container as a serial inference pipeline on one SageMaker endpoint and turns on Model Monitor. At what level does Model Monitor capture and analyze the data?",
       "options_es": [
-        "Calidad del modelo, que une predicciones capturadas con etiquetas reales almacenadas en S3",
-        "Calidad de datos, que contrasta las estadísticas de las entradas con las de un conjunto de referencia",
-        "Deriva de sesgo, que vigila el sesgo presente en las predicciones que genera el modelo",
-        "Deriva de atribución de características, que sigue los cambios en la atribución de cada característica"
+        "Se rechaza la monitorización, porque los pipelines con varios contenedores no se admiten",
+        "La captura y el análisis abarcan el pipeline como unidad, no cada contenedor",
+        "Cada contenedor se captura y analiza por separado, con su propio informe de deriva por paso",
+        "Solo se vigila la salida del último contenedor, no la entrada del pipeline"
       ],
       "options_en": [
-        "Model quality, which merges captured predictions with actual labels stored in Amazon S3",
-        "Data quality, which compares the statistics of incoming inputs against those of a reference dataset",
-        "Bias drift, which watches for bias present in the predictions the model generates",
-        "Feature attribution drift, which tracks changes in how much each feature contributes to predictions"
+        "Monitoring is refused, because pipelines with several containers are unsupported",
+        "Capture and analysis cover the pipeline as a single unit, not each container",
+        "Each container is captured and analyzed separately, with its own drift report per step",
+        "Only the last container's output is monitored, not the pipeline's input"
       ],
-      "correct_index": 0,
-      "explanation_es": "El monitoreo de calidad del modelo evalúa el rendimiento del modelo uniendo las predicciones capturadas en inferencia con las etiquetas reales (Ground Truth) que se guardan en Amazon S3, y luego las compara. Calidad de datos, deriva de sesgo y deriva de atribución de características son otros tipos de monitoreo de Model Monitor que no se centran en contrastar las predicciones con los resultados reales conocidos.",
-      "explanation_en": "Model quality monitoring evaluates a model's performance by merging the predictions captured during inference with the actual Ground Truth labels kept in Amazon S3, then comparing the two. Data quality, bias drift, and feature attribution drift are other Model Monitor monitoring types, and none of them is centered on checking predictions against known real outcomes.",
-      "source": "AWS — Model quality (https://docs.aws.amazon.com/sagemaker/latest/dg/model-monitor-model-quality.html)"
+      "correct_index": 1,
+      "explanation_es": "Model Monitor sí admite pipelines de inferencia, pero captura y analiza los datos del pipeline tomado en conjunto, así que no hay una vista por contenedor. No se rechaza por tener varios contenedores, no genera informes separados por paso y no se limita a la salida del último contenedor.",
+      "explanation_en": "Model Monitor does support inference pipelines, but it captures and analyzes data for the pipeline taken as a whole, so there is no per-container view. It is not refused for multi-container pipelines, it does not produce separate reports for each step, and it does not look only at the last container's output.",
+      "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/model-monitor.html"
     },
     {
       "id": "q430116_069",
@@ -1257,24 +1257,24 @@
       "id": "q430117_078",
       "skill_id": "sk430117",
       "type": "multiple_choice",
-      "question_es": "Un equipo despliega un clasificador de imágenes que recibe imágenes y devuelve una etiqueta, y quiere vigilarlo con Model Monitor. ¿Qué podrá obtener?",
-      "question_en": "A team deploys an image classifier that takes images and returns a label, and it wants to watch it with Model Monitor. What will it be able to get?",
+      "question_es": "Un equipo configura alertas en SageMaker Model Monitor para enterarse de las desviaciones en la calidad de un modelo en producción. Según AWS, ¿qué permite hacer esta detección temprana?",
+      "question_en": "A team sets up alerts in SageMaker Model Monitor so it hears about deviations in the quality of a production model. According to AWS, what does this early detection allow the team to do?",
       "options_es": [
-        "Solo métricas sobre la etiqueta de salida del modelo",
-        "Solo estadísticas sobre los píxeles de las imágenes de entrada",
-        "Métricas sobre las imágenes de entrada y también sobre las etiquetas de salida",
-        "Ninguna métrica, pues el servicio no admite modelos de visión"
+        "Confiar en que Model Monitor devuelva el endpoint a una versión anterior del modelo",
+        "Dejar que Model Monitor adopte los datos recientes como nueva línea base para que la alerta desaparezca",
+        "Reentrenar el modelo, auditar los sistemas previos o corregir los problemas de calidad que revela",
+        "Montar herramientas adicionales y revisar los modelos a mano, porque la alerta no orienta ninguna acción"
       ],
       "options_en": [
-        "Only metrics on the label the model outputs",
-        "Only statistics on the pixels of the input images",
-        "Metrics on both the input images and the output labels",
-        "No metrics, since the service rejects vision models"
+        "Rely on Model Monitor to roll the endpoint back to an earlier model version",
+        "Let Model Monitor adopt the latest data as the new baseline so the alert clears",
+        "Retrain the model, audit upstream systems, or fix the quality issues it reveals",
+        "Build extra tooling and review models manually, since alerts cannot guide any action"
       ],
-      "correct_index": 0,
-      "explanation_es": "Model Monitor calcula métricas y estadísticas solo sobre datos tabulares. Un modelo de clasificación de imágenes sí puede monitorearse, pero solo se calculan métricas de la salida (la etiqueta), no de la entrada (las imágenes). Por eso fallan las opciones que prometen estadísticas de imagen o rechazan por completo estos modelos.",
-      "explanation_en": "Model Monitor computes metrics and statistics only on tabular data. An image classification model can still be monitored, but metrics are calculated for the output (the label), not for the input (the images). That rules out the options promising image statistics or rejecting such models altogether.",
-      "source": "AWS — Data quality (https://docs.aws.amazon.com/sagemaker/latest/dg/model-monitor-data-quality.html)"
+      "correct_index": 2,
+      "explanation_es": "Model Monitor avisa al equipo cuando la calidad del modelo se desvía, y detectarlo pronto permite responder con acciones correctivas como reentrenar el modelo, auditar los sistemas previos que lo alimentan o corregir los problemas de calidad encontrados. Model Monitor solo detecta y alerta: no devuelve el endpoint a una versión anterior ni sustituye la línea base por datos recientes para que la alerta desaparezca. El objetivo de las alertas es justamente evitar la revisión manual de los modelos y la construcción de herramientas adicionales, así que afirmar que la alerta no orienta ninguna acción es incorrecto.",
+      "explanation_en": "Model Monitor notifies the team when model quality deviates, and catching that early lets the team respond with corrective actions such as retraining the model, auditing the upstream systems that feed it, or fixing the quality problems found. Model Monitor only detects and alerts: it does not roll the endpoint back to a previous version, and it does not replace the baseline with live data to make the alert disappear. The point of the alerts is precisely to avoid reviewing models by hand or building additional tooling, so saying the alert cannot guide any action is wrong.",
+      "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/model-monitor.html"
     },
     {
       "id": "q430118_079",

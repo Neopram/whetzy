@@ -22,8 +22,10 @@ from app.core.security import (
     verify_2fa,
     verify_token,
 )
+from app.core.security_middleware import client_ip as _client_ip
 from app.models.user import User
 from app.schemas.user import Token
+from app.services import account_deletion
 
 router = APIRouter()
 
@@ -166,16 +168,33 @@ async def enable_2fa_endpoint(
         raise HTTPException(status_code=status.HTTP_500_INTERNAL_SERVER_ERROR, detail=str(e))
 
 
+async def _code_attempts_guard(user: User, request: Request, db: AsyncSession) -> str:
+    """B10: los códigos que se prueban con una sesión ya abierta cuentan para el
+    mismo bloqueo progresivo que el login (`check_lockout`). Sin esto,
+    `/2fa/verify` era un oráculo: una sesión robada probaba códigos al ritmo
+    del limitador. Devuelve la IP (B11: la del cliente, no la del proxy)."""
+    ip = _client_ip(request)
+    if await check_lockout(user.email, ip, db):
+        raise HTTPException(
+            status_code=status.HTTP_429_TOO_MANY_REQUESTS,
+            detail="Account temporarily locked due to too many failed login attempts",
+        )
+    return ip
+
+
 @router.post("/2fa/verify", status_code=status.HTTP_200_OK)
 async def verify_2fa_endpoint(
     payload: Verify2FARequest,
+    request: Request,
     current_user: User = Depends(get_current_user),
     db: AsyncSession = Depends(get_db),
 ) -> dict[str, str]:
     """Verify TOTP or backup code (for login flow)."""
+    ip = await _code_attempts_guard(current_user, request, db)
     try:
         verified = await verify_2fa(current_user.id, payload.code, db=db)
         if not verified:
+            await record_login_attempt(current_user.email, ip, False, db)
             raise HTTPException(
                 status_code=status.HTTP_400_BAD_REQUEST,
                 detail="Invalid code; please try again",
@@ -220,11 +239,14 @@ async def status_2fa_endpoint(
 @router.post("/2fa/disable", status_code=status.HTTP_200_OK)
 async def disable_2fa_endpoint(
     payload: Verify2FARequest,
+    request: Request,
     current_user: User = Depends(get_current_user),
     db: AsyncSession = Depends(get_db),
 ) -> dict[str, bool]:
     """Desactivar exige un código (TOTP o de respaldo): una sesión robada no basta."""
+    ip = await _code_attempts_guard(current_user, request, db)
     if not await disable_2fa(current_user.id, payload.code, db=db):
+        await record_login_attempt(current_user.email, ip, False, db)
         raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="invalid_code")
     from app.services import email as email_svc
 
@@ -256,10 +278,12 @@ async def login_2fa_endpoint(
     except ValueError:
         raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="mfa_token_invalid")
     user = await db.get(User, user_id)
-    if user is None or not user.is_active or token_data.jvs != user.jwt_version:
+    if user is None or token_data.jvs != user.jwt_version or not (
+        user.is_active or await account_deletion.can_restore(db, user)
+    ):
         raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="mfa_token_invalid")
 
-    client_ip = request.client.host if request.client else "unknown"
+    client_ip = _client_ip(request)  # B11: la del cliente, no la del proxy
     user_agent = request.headers.get("user-agent", "")
     if await check_lockout(user.email, client_ip, db):
         raise HTTPException(

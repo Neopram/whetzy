@@ -44,6 +44,9 @@ main() {
 
 RAIZ="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$RAIZ" || exit 1
+# Huerfanos de los pasos y puertos del e2e (2026-10-29): ver ese fichero.
+# shellcheck source=scripts/nivel2_procesos.sh
+. "$RAIZ/scripts/nivel2_procesos.sh" || { echo "no puedo cargar scripts/nivel2_procesos.sh" >&2; exit 1; }
 
 MODO="correr"
 CARRIL=""
@@ -173,6 +176,9 @@ SHA_COMPLETO="$(git rev-parse --verify "$_sha_pedido^{commit}" 2>/dev/null)" || 
   echo "ROJO"$'\n'"$(date '+%Y-%m-%d %H:%M') · no existe el commit $_sha_pedido" > "$BITACORA/estado"; exit 1; }
 ARBOL="$CACHE/wt-nivel2${CARRIL:+-$CARRIL}"
 NM="$ARBOL/frontend/node_modules"
+# Lo que dejo vivo la corrida anterior de ESTE carril (un webServer de
+# Playwright tras un cuelgue, 2026-10-29) lleva la marca de este worktree.
+_matar_marcados "$ARBOL"
 # El enlace se quita ANTES de borrar el worktree: un borrado recursivo que lo
 # siguiera vaciaría el node_modules del árbol principal. En Windows es una
 # junction (el `ln -s` de Git Bash copia), y `rmdir` la quita sin tocar el destino.
@@ -205,6 +211,7 @@ interrumpido() {
   printf 'ROJO\n%s · %s · INTERRUMPIDO por %s antes de terminar (sin veredicto)\n' \
     "$(date '+%Y-%m-%d %H:%M')" "$SHA" "$1" > "$BITACORA/estado"
   _matar_arbol_hijos
+  _matar_marcados "$ARBOL"
   exit 1
 }
 _matar_arbol_hijos() {
@@ -246,13 +253,15 @@ LIMITE_S="${WHETZY_CI_LIMITE_S:-2700}"
 correr() {  # correr <nombre> <dir> <comando...>
   local nombre="$1" dir="$2"; shift 2
   titulo "$nombre"
-  ( cd "$dir" && timeout --kill-after=60 "$LIMITE_S" "$@" ) &
-  local hijo=$!
+  # En Linux el paso lleva la marca WHETZY_NIVEL2_ARBOL y, al acabar, se mata
+  # lo que quede con ella aunque se haya ido a otra sesion (nivel2_procesos.sh).
+  _lanzar_paso "$ARBOL" "$LIMITE_S" 60 "$dir" "$@"
+  local hijo="$PASO_PID"
   # Un segundo despues del fork el subshell ya ha hecho exec y `ps` da el
   # WINPID de `timeout`, que es el que el cerrojo necesita (ver arriba).
   sleep 1
   ps -p "$hijo" 2>/dev/null | awk 'NR>1 {print $4}' > "$BITACORA/paso.winpid"
-  wait "$hijo"
+  _cerrar_paso "$hijo" "$ARBOL"
   local rc=$?
   if [ "$rc" = "0" ]; then
     echo "[ok] $nombre"
@@ -358,7 +367,7 @@ if [ -d "$ARBOL/frontend/node_modules" ]; then
   # podian resolverse en el navegador: hilos, asyncio.run, sqlite3, tempfile.
   # Este los corre en el Pyodide del build, detras del sandbox del worker.
   correr "frontend: ejercicios resolubles en Pyodide" "$ARBOL/frontend" npm run -s check:exec-pyodide
-  # 46.5: regresión visual (160 capturas desde 53.6: 20 pantallas × 390/1280 ×
+  # 46.5: regresión visual (288 capturas desde la serie 53: pantallas × 390/1280 ×
   # ES/EN × oscuro/claro; API simulada, sin backend). Solo aquí, nunca en el
   # hook: es lenta. Con WHETZY_VISUAL_AXE=1 cada pantalla pasa también axe.
   # Las baselines van por plataforma (el antialiasing
@@ -380,7 +389,13 @@ if [ -d "$ARBOL/frontend/node_modules" ]; then
   #                            de un Postgres DEDICADO: se migra, se siembra y se
   #                            llena de usuarios de prueba. Nunca la de desarrollo
   #                            (:5433) ni la de producción. Sin ella, o si no
-  #                            responde en 5 s, el paso se salta.
+  #                            responde en 5 s, el paso se salta. Antes de migrar
+  #                            se VACÍA (scripts/e2e_bd_reset.py): una corrida de
+  #                            una rama con una migración nueva dejaba su revisión
+  #                            y la siguiente moría en «Can't locate revision»
+  #                            (2026-10-29). Se niega con :5433 o un host no local.
+  #   WHETZY_E2E_PERMITIR_RESET=1  opcional: levanta esa negativa. Solo para una
+  #                            BD desechable de verdad.
   #   PW_CHROMIUM_EXECUTABLE   opcional: un Chromium propio (playwright.config.ts).
   # Las demás las fija el paso como el job de ci.yml: ENVIRONMENT=test,
   # SECRET_KEY de prueba, GROQ_API_KEY vacía, y CI=1 (servidores siempre nuevos
@@ -398,15 +413,37 @@ async def tocar():
 asyncio.run(tocar())' >/dev/null 2>&1; then
     echo "[--] frontend: e2e (Playwright): el Postgres de WHETZY_E2E_DATABASE_URL no responde; me lo salto (no cuenta como verde)"
     SALTADOS+=("frontend: e2e (Playwright) — Postgres sin respuesta")
+  elif [ -z "${E2E_BASE_URL:-}" ] && ! _verificar_puertos_e2e "$ARBOL" "$ARBOL/frontend/playwright.config.ts"; then
+    # 2026-10-29: un uvicorn huerfano en :8000 hizo fallar el e2e entero tras
+    # migrar y sembrar. Si un puerto de webServer sigue ocupado por algo que no
+    # es de este carril, se falla aqui y se dice quien lo tiene.
+    titulo "frontend: e2e (Playwright)"
+    echo "[FALLA] frontend: e2e (Playwright): puerto de webServer ocupado (arriba, quien); liberalo y vuelve a lanzarlo"
+    FALLOS+=("frontend: e2e (Playwright) (puerto ocupado)")
+    RESUELTOS+=("frontend: e2e (Playwright)")
   else
     # El webServer arranca `python -m uvicorn` del PATH: que sea el intérprete de $PY.
     _py_dir="$(dirname "$(command -v "$PY")")"
     correr "frontend: e2e (Playwright)" "$ARBOL" \
       env PATH="$_py_dir:$PATH" DATABASE_URL="$E2E_BD" ENVIRONMENT=test \
+        WHETZY_E2E_DATABASE_URL="$E2E_BD" \
         SECRET_KEY=e2e-test-secret-for-ci GROQ_API_KEY= CI=1 \
-      bash -c 'cd backend && python -m alembic upgrade head \
+      bash -c 'cd backend && python ../scripts/e2e_bd_reset.py \
+        && python -m alembic upgrade head \
         && python -m app.services.content_loader && python -m app.services.seed \
         && cd ../frontend && npm run -s test:e2e'
+    # La traza de un fallo, o de un intento fallido que el reintento tapó
+    # («flaky»), queda en test-results/ del worktree, y el worktree se borra en
+    # cada corrida: el flake de duel.spec.ts:138 del 2026-10-29 se quedó sin
+    # traza. Se copia a la bitácora; se guardan las 5 últimas. Solo si algún
+    # intento falló (deja `error-context.md`): en verde también hay capturas
+    # que algunos specs guardan ahí, y `.last-run.json` está siempre.
+    _resultados="$ARBOL/frontend/test-results"
+    if [ -n "$(find "$_resultados" -name error-context.md -print -quit 2>/dev/null)" ]; then
+      _destino="$BITACORA/e2e-$(date '+%Y%m%d-%H%M')-$SHA"
+      cp -r "$_resultados" "$_destino" && echo "[--] e2e: trazas de los intentos fallidos en $_destino"
+      ls -1dt "$BITACORA"/e2e-*/ 2>/dev/null | tail -n +6 | xargs -r rm -rf
+    fi
   fi
 else
   titulo "frontend"; echo "[--] sin node_modules; me lo salto"

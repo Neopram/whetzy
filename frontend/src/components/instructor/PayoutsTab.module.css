@@ -11,9 +11,9 @@
 .placeholderBox {
   text-align: center;
   padding: 3rem 2rem;
-  background-color: var(--le-surface);
-  border-radius: 8px;
-  border: 2px dashed var(--le-border);
+  background-color: var(--le-card-bg);
+  border-radius: var(--le-radius-card);
+  border: 2px dashed var(--le-neon-line-strong);
   margin-bottom: 3rem;
 }
 
@@ -45,9 +45,10 @@
 .section {
   margin-bottom: 2rem;
   padding: 2rem;
-  background-color: var(--le-surface);
-  border-radius: 8px;
-  border: 1px solid var(--le-border);
+  background-color: var(--le-card-bg);
+  border-radius: var(--le-radius-card);
+  border: 1px solid var(--le-neon-line);
+  box-shadow: var(--le-shadow-inset), var(--le-neon-glow);
 }
 
 .section h3 {
@@ -76,9 +77,9 @@
   width: 40px;
   height: 40px;
   border-radius: 50%;
-  background-color: var(--le-brand);
+  background: var(--le-cta-bg);
   color: var(--le-text-inverse);
-  font-weight: 700;
+  font-weight: var(--le-fw-bold);
   font-size: var(--le-fs-md);
   flex-shrink: 0;
 }
@@ -119,7 +120,7 @@
   position: absolute;
   left: 0;
   color: var(--le-green);
-  font-weight: 700;
+  font-weight: var(--le-fw-bold);
   font-size: var(--le-fs-md);
 }
 

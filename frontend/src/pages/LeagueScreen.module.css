@@ -27,29 +27,46 @@
   padding-top: var(--le-space-sm);
 }
 
+/* 53.18 (lenguaje neón): la liga en una baldosa de icono. */
 .leagueIcon {
   display: grid;
-  flex-shrink: 0;
+  place-items: center;
+  flex: none;
+  width: 80px;
+  height: 80px;
+  border-radius: var(--le-radius-card);
+  border: 1px solid var(--le-neon-line-strong);
+  background: var(--le-s2);
+  box-shadow: var(--le-shadow-inset);
 }
 
 .leagueTitle {
   display: grid;
   gap: var(--le-space-2xs);
   min-width: 0;
+  flex: 1;
 }
 
 .leagueName {
   margin: 0;
-  font-size: var(--le-fs-2xl);
+  font-size: clamp(var(--le-fs-xl), 7vw, var(--le-fs-3xl));
   font-weight: var(--le-fw-black);
+  line-height: var(--le-lh-tight);
+  letter-spacing: var(--le-ls-heading);
   color: var(--le-text);
   text-wrap: balance;
 }
 
 .leagueInfo {
   margin: 0;
-  font-size: var(--le-fs-sm);
-  color: var(--le-text-secondary);
+  font-size: var(--le-fs-md);
+  color: var(--le-text);
+}
+
+.piece { flex: none; margin-left: auto; }
+
+@media (max-width: 30rem) {
+  .piece { display: none; }
 }
 
 .timerBadge {
@@ -68,10 +85,18 @@
 /* ===== Podio: la pieza de foco (52.3.7). El componente es Podium (52.2c). ===== */
 .focus {
   padding: var(--le-space-lg) var(--le-space-md) 0;
+  border: 1px solid var(--le-neon-line);
   border-radius: var(--le-radius-card);
-  background: var(--le-gradient-focus);
-  box-shadow: var(--le-shadow-inset), var(--le-glow-brand);
+  background: var(--le-card-bg);
+  box-shadow: var(--le-shadow-inset), var(--le-neon-glow);
   overflow: hidden;
+}
+
+/* 53.18: con tu nombre en el podio, es la pieza de foco; si no, lo es tu fila. */
+.focus[data-focus='brand'] {
+  border-color: var(--le-neon-line-strong);
+  background: var(--le-gradient-focus);
+  box-shadow: var(--le-shadow-inset), var(--le-neon-glow-strong), var(--le-cta-glow);
 }
 
 /* El «⋯» de las filas va a la derecha (`margin-left: auto`); en el escalón, centrado. */
@@ -90,13 +115,17 @@
   gap: var(--le-space-sm);
   min-height: 56px;
   padding: var(--le-space-2xs) var(--le-space-2xs) var(--le-space-2xs) var(--le-space-md);
-  border-radius: var(--le-radius-md);
-  background: var(--le-s1);
-  box-shadow: var(--le-shadow-inset);
+  border: 1px solid var(--le-neon-line);
+  border-radius: var(--le-radius-card);
+  background: var(--le-card-bg);
+  box-shadow: var(--le-shadow-inset), var(--le-neon-glow);
 }
 
+/* 53.18: tu fila, la pieza de foco de la lista. */
 .rowUser {
-  background: var(--le-s3);
+  border-color: var(--le-neon-line-strong);
+  background: var(--le-gradient-focus);
+  box-shadow: var(--le-shadow-inset), var(--le-neon-glow-strong), var(--le-cta-glow);
 }
 
 /* 47.6: la línea entre zonas, como en Duolingo: una raya con su nombre. */
@@ -128,16 +157,17 @@
   gap: var(--le-space-sm);
   margin: 0;
   padding: var(--le-space-sm) var(--le-space-md);
+  border: 1px solid var(--le-neon-line);
   border-radius: var(--le-radius-card);
-  background: var(--le-s1);
-  box-shadow: var(--le-shadow-inset);
+  background: var(--le-card-bg);
+  box-shadow: var(--le-shadow-inset), var(--le-neon-glow);
   color: var(--le-text);
   font-weight: var(--le-fw-semibold);
 }
 
 /* 52.3.7: el oro como contorno interior, no como borde ni relieve (ADR-72). */
 .movedUp {
-  box-shadow: var(--le-shadow-inset), inset 0 0 0 1px var(--le-gold);
+  border-color: var(--le-gold);
 }
 
 .rowRank {
@@ -145,7 +175,7 @@
   flex-shrink: 0;
   font-size: var(--le-fs-md);
   font-weight: var(--le-fw-black);
-  color: var(--le-text-muted);
+  color: var(--le-brand-text);
   text-align: center;
 }
 
@@ -200,22 +230,23 @@
   gap: var(--le-space-sm);
   min-height: 52px;
   padding: 0 var(--le-space-md);
-  border-radius: var(--le-radius-md);
-  background: var(--le-s1);
-  box-shadow: var(--le-shadow-inset);
+  border: 1px solid var(--le-neon-line);
+  border-radius: var(--le-radius-card);
+  background: var(--le-card-bg);
+  box-shadow: var(--le-shadow-inset), var(--le-neon-glow);
   font-size: var(--le-fs-sm);
   font-weight: var(--le-fw-semibold);
   color: var(--le-text);
   cursor: pointer;
 }
 .optToggle input {
-  width: 1.1rem;
-  height: 1.1rem;
+  width: 1.25rem;
+  height: 1.25rem;
   accent-color: var(--le-brand);
 }
 .optNote {
   margin: 0;
   padding-inline: var(--le-space-2xs);
   font-size: var(--le-fs-xs);
-  color: var(--le-text-muted);
+  color: var(--le-text-secondary);
 }

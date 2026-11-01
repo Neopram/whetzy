@@ -19,6 +19,7 @@ Frontend: React + Capacitor.
 | Trabajar en paralelo: qué ficheros escribe cada sesión, ficheros compartidos, migraciones, i18n por rol | **`SESIONES.md`** |
 | Decisiones irreversibles (ADR) | `DECISIONS.md` |
 | Plan maestro de la beta: las decisiones D-xx del dueño y su estado | `PLAN_MAESTRO.md` |
+| Tanda WHETZY 2036 (2026-11-01): integridad y control — estado por bloque, riesgos y decisiones del dueño | **`WHETZY2036_OLEADA1.md`** |
 | Informe de estado generado (`scripts/estado.py`) | `ESTADO_AUTOMATICO.md` |
 | Por qué se pausó el 2026-09-30, las decisiones del dueño (§2) y las trampas del entorno (§7). **Pausa levantada el 2026-10-01** (ADR-56) | `CIERRE_2026-09-30.md` |
 
@@ -28,6 +29,7 @@ Frontend: React + Capacitor.
 |---|---|
 | Qué construye Whetzy y qué falta (tracks, certificaciones, fuentes legales, coste) | **`CATALOGO_MAESTRO.md`** (§2.1 fuentes; ADR-11) |
 | Cómo se escribe el contenido nuevo (método desde la fuente, piloto, orden y organización) | **`PLAN_CONTENIDO.md`** (ADR-59) |
+| El panel de administración (Command Center): módulos, mapa de las 9 pestañas, defectos corregidos, arquitectura del contenido y plan del Content Studio | **`COMMAND_CENTER.md`** |
 | Lanzamiento piloto: invitación ES/EN, qué pedir, preguntas del día 4 | **`LANZAMIENTO_PILOTO.md`** |
 | Competencia con precios y catálogos verificados (URL y fecha) | **`COMPETENCIA.md`** |
 | Posición frente a la competencia con pesos fijos | `competitive-teardown.md` |
@@ -93,7 +95,7 @@ python scripts/catalog_coverage.py            # lo que falta para el plan ADR-54
 cd backend && python -m pytest tests/content  # lecciones, ejecutables, sql_exec, tildes, blueprints
 cd backend && python -m pytest -q             # suite completa
 cd frontend && npx tsc -b --force && npx vitest run && npm run build
-cd frontend && npx playwright test -c playwright.visual.config.ts   # regresión visual: 160 capturas (solo nivel 2; WHETZY_VISUAL_AXE=1 añade axe)
+cd frontend && npx playwright test -c playwright.visual.config.ts   # regresión visual: 288 capturas (solo nivel 2; WHETZY_VISUAL_AXE=1 añade axe)
 ```
 
 Un número en un doc sin uno de estos comandos detrás es un bug. Las cifras del

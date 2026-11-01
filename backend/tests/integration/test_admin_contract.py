@@ -15,27 +15,12 @@ from typing import Any
 
 import pytest
 
-from app.models.auth import User2FA
-
 CONTRACT = json.loads(
     (
         Path(__file__).resolve().parents[1] / "fixtures" / "admin_contract.json"
     ).read_text(encoding="utf-8")
 )["endpoints"]
 
-
-@pytest.fixture
-async def owner2fa(db_session, owner):
-    db_session.add(
-        User2FA(
-            user_id=owner.id,
-            secret_key="JBSWY3DPEHPK3PXP",
-            backup_codes=[],
-            enabled=True,
-        )
-    )
-    await db_session.commit()
-    return owner
 
 
 _TYPES: dict[str, Any] = {
@@ -111,6 +96,7 @@ async def test_with_data_every_field_and_every_list_element_has_its_type(
     y cada mapa que el panel lee, y cada uno se comprueba campo a campo."""
     from datetime import UTC, datetime
 
+    from app.core.security import LOCKOUT_MIN_FAILURES
     from app.models.admin import AdminActionLog, GDPRRequest
     from app.models.auth import AuditLog, LoginAttempt
     from app.models.economy import CreditLedger, Referral
@@ -158,7 +144,20 @@ async def test_with_data_every_field_and_every_list_element_has_its_type(
     ]
     seeded += [
         LoginAttempt(email=user.email, ip="192.0.2.2", success=False, created_at=now)
-        for _ in range(3)
+        for _ in range(LOCKOUT_MIN_FAILURES)
+    ]
+    # Academic Intelligence (Slice 5): una pregunta solo se lista con ≥ 30 respuestas con `expected_p`.
+    seeded += [
+        Response(
+            session_id=session.id,
+            question_id=content_seed["question_id"],
+            correct=True,
+            grade=3,
+            response_time_ms=4000,
+            expected_p=0.6,
+            p_known_before=0.4,
+        )
+        for _ in range(30)
     ]
     db_session.add_all(seeded)
     await db_session.commit()

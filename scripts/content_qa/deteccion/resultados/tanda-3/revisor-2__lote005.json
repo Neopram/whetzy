@@ -1,0 +1,97 @@
+{
+  "reviewer": "revisor-2",
+  "lote": 5,
+  "bids": ["d0101", "d0503", "d0106", "d0246", "d0199", "d0509", "d0014", "d0644", "d0677", "d0665", "d0075", "d0220", "d0640", "d0004", "d0379"],
+  "verdicts": [
+    {
+      "bid": "d0101",
+      "defecto": true,
+      "severidad": "major",
+      "motivo": "Plantilla: el enunciado es genérico («A team needs to implement X... main advantage») y la clave «Reduces operational complexity and improves process efficiency» es la única frase positiva y genérica que aparece en todas las preguntas del mismo molde; las otras tres opciones son absurdas y no tienen contenido propio, así que la correcta queda delatada."
+    },
+    {
+      "bid": "d0503",
+      "defecto": true,
+      "severidad": "blocker",
+      "motivo": "El ítem está incompleto: question_es/en, correct_index y explanation_es/en son null. No hay enunciado ni clave, así que no hay respuesta correcta definida y el ítem no puede servirse ni verificarse."
+    },
+    {
+      "bid": "d0106",
+      "defecto": true,
+      "severidad": "major",
+      "motivo": "Plantilla: mismo molde genérico que d0101 («A team needs to implement Normalization and Schema Design. What is the main advantage...»). La clave «Reduces operational complexity and improves process efficiency» es la única opción con contenido positivo y genérico, y se repite como clave en el banco; las distractoras son absurdas y la correcta queda delatada."
+    },
+    {
+      "bid": "d0246",
+      "defecto": true,
+      "severidad": "major",
+      "motivo": "Gemela: q110105_r003 («A team wants to estimate how well its ML model will perform on new data...») comprueba el mismo hecho, que evaluar sobre registros apartados antes del entrenamiento es lo válido frente a puntuar sobre los datos de entrenamiento. Además, la distractora «Compute the metric on the same records used for training» de la vecina es idéntica en fondo a la de este ítem."
+    },
+    {
+      "bid": "d0199",
+      "defecto": true,
+      "severidad": "major",
+      "motivo": "Idioma: options_en contiene texto en español («BD relacional», «Red», «BD NoSQL distribuida», «Almacenamiento en bloque»), idéntico a options_es, mientras question_en está en inglés. Además «Red» es una opción de una sola palabra. Gemela: q4601031 («What is Cosmos DB?», respuesta «A globally distributed NoSQL database») comprueba el mismo hecho."
+    },
+    {
+      "bid": "d0509",
+      "defecto": true,
+      "severidad": "blocker",
+      "motivo": "El ítem está incompleto: question_es/en, correct_index y explanation_es/en son null. No hay enunciado ni clave, así que no hay respuesta correcta definida y no se puede verificar la opción «Turn on Bedrock's built-in web search tool» que parece ser la correcta."
+    },
+    {
+      "bid": "d0014",
+      "defecto": true,
+      "severidad": "major",
+      "motivo": "Plantilla: el enunciado es un molde («A solutions architect evaluates X for a new project. What factor should be considered first?») idéntico a las vecinas, y la clave «The scalability, performance, and long-term cost requirements» es la única opción sensata en todo el banco. La explicación es genérica y no explica nada del tema («la respuesta correcta es la opción que describe con precisión...»). Coletilla: la distractora de cursos gratuitos lleva un punto final que las demás no tienen, en ES y EN."
+    },
+    {
+      "bid": "d0644",
+      "defecto": false,
+      "severidad": "ninguna",
+      "motivo": "La clave (tasa de falsos positivos, cuanto menor mejor) es correcta y la explicación la respalda. Las distractoras son defendibles como incorrectas: recall, accuracy y precision se describen bien y la de precision con «más cerca de cero» es claramente errónea. Las vecinas tratan métricas próximas, pero no el mismo hecho."
+    },
+    {
+      "bid": "d0677",
+      "defecto": false,
+      "severidad": "ninguna",
+      "motivo": "La clave (exportar a PDF o descargar la tarjeta) es correcta y la explicación la respalda. Las distractoras (Clarify, A2I, CloudWatch) son claramente incorrectas y específicas. Las vecinas tratan monitorización de sesgo y de drift, otros hechos."
+    },
+    {
+      "bid": "d0665",
+      "defecto": false,
+      "severidad": "ninguna",
+      "motivo": "La clave (tareas rutinarias como pedir vacaciones o enviar invitaciones) es correcta y la explicación la respalda. Las distractoras son específicas y falsas. Las vecinas tratan otros hechos de Bedrock y de Model Monitor."
+    },
+    {
+      "bid": "d0075",
+      "defecto": true,
+      "severidad": "major",
+      "motivo": "Plantilla: el enunciado «En el contexto de X, ¿cuál de las siguientes afirmaciones es correcta?» es el mismo molde que el resto del banco. La clave («Azure Management Tools allows optimizing resources and improving efficiency through automation») repite el nombre del tema y la frase de automatización, mientras que las distractoras son genéricas («limited to organizations with fewer than 50 employees», «discontinued»). La clave queda delatada por forma y contenido."
+    },
+    {
+      "bid": "d0220",
+      "defecto": true,
+      "severidad": "major",
+      "motivo": "Opciones de una sola palabra o fragmentos: «Protocolo» y «VM» son una palabra cada una, y «Demuestra cumplimiento estándares» es gramaticalmente defectuosa (falta «con»). La clave es la única frase completa, así que queda delatada por forma. «Solo empresas en la mayoría de los casos» es un distractor poco natural."
+    },
+    {
+      "bid": "d0640",
+      "defecto": false,
+      "severidad": "ninguna",
+      "motivo": "La clave (la tubería completa, no cada contenedor) es correcta y la explicación la respalda. La distractora «Ninguno: Model Monitor no admite modelos...» es falsa. Las vecinas tratan otros hechos de Model Monitor y de Bedrock. El enunciado es algo torpe («What are the data captured and analyzed on?»), pero eso es estilo y no afecta a la respuesta."
+    },
+    {
+      "bid": "d0004",
+      "defecto": true,
+      "severidad": "major",
+      "motivo": "Plantilla: el enunciado «En el contexto de X, ¿cuál de las siguientes afirmaciones es correcta?» es el mismo molde de d0075 y de las vecinas. La clave («Model Training with SageMaker allows optimizing resources and improving efficiency through automation») repite el nombre del tema y la frase genérica de automatización; las distractoras son genéricas. La distractora de ES/EN «Esta funcionalidad fue retirada del SDK...» es mucho más larga y lleva punto final, lo que delata la clave por forma."
+    },
+    {
+      "bid": "d0379",
+      "defecto": false,
+      "severidad": "ninguna",
+      "motivo": "La clave (la característica con mayor puntuación de atribución en el entrenamiento) es correcta según la lógica de NDCG que describe la explicación, y las distractoras son claramente incorrectas. La vecina q430117_077 trata NDCG, pero otro hecho distinto."
+    }
+  ]
+}

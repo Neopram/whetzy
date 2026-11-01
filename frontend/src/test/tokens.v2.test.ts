@@ -28,9 +28,12 @@ const OSCURO = bloque(TOKENS, ':root')
 
 describe('53.13: paleta v2 en oscuro (ADR-87 #3)', () => {
   it.each([
-    ['--le-bg', '#0A0E1A'], ['--le-surface', '#101A2E'], ['--le-surface-2', '#14213B'],
-    ['--le-brand', '#00D5FF'], ['--le-neon', '#287BFF'], ['--le-purple', '#8B5CFF'], ['--le-pink', '#EC4CFF'],
-    ['--le-text', '#F5F7FF'], ['--le-text-secondary', '#A4B4D0'], ['--le-border', '#203454'],
+    ['--le-bg', '#0A0E1A'], ['--le-surface', '#101A30'], ['--le-surface-2', '#14213B'],
+    ['--le-brand', '#00D5FF'], ['--le-neon', '#087BFF'], ['--le-purple', '#885BFF'], ['--le-pink', '#EC4CFF'],
+    ['--le-text', '#F3F6FF'], ['--le-text-secondary', '#A3B2CC'], ['--le-border', '#1D477A'],
+    // 53.19 (dueño v3, 2026-10-31): fondo de tarjeta y estados.
+    ['--le-card', '#121E35'], ['--le-band-developing', '#20C5F5'], ['--le-band-strong', '#20D99A'],
+    ['--le-band-insufficient', '#F16B73'], ['--le-band-unpracticed', '#8491A8'], ['--le-band-waiting', '#64748B'],
     ['--le-green', '#22C55E'], ['--le-red', '#EF4444'], ['--le-orange', '#F59E0B'],
   ])('%s = %s', (token, valor) => {
     expect(OSCURO[token]).toBe(valor)
@@ -38,9 +41,11 @@ describe('53.13: paleta v2 en oscuro (ADR-87 #3)', () => {
 })
 
 describe('53.13: tipografía (ADR-87 #4)', () => {
-  it('Inter es la única familia de la interfaz: los títulos también, y Bricolage ya no se carga', () => {
+  // 53.19 (dueño v3): Manrope sustituye a Inter como única familia de la interfaz.
+  it('Manrope es la única familia de la interfaz: los títulos también, y Bricolage ya no se carga', () => {
     expect(OSCURO['--le-font-display']).toBe('var(--le-font)')
-    expect(OSCURO['--le-font']).toMatch(/^'Inter'/)
+    expect(OSCURO['--le-font']).toMatch(/^'Manrope'/)
+    expect(leer('styles/global.css')).toMatch(/manrope-latin-wght-normal\.woff2/)
     expect(leer('styles/global.css')).not.toMatch(/bricolage-grotesque/)
     expect(readFileSync(join(SRC, '..', 'package.json'), 'utf8')).not.toMatch(/bricolage/)
   })
@@ -63,8 +68,9 @@ describe('53.13: espaciado, radios y movimiento (ADR-87 #5, #6 y #8)', () => {
     expect(sinComentarios(leer('styles/global.css'))).toMatch(/padding-left: max\(20px, env\(safe-area-inset-left\)\)/)
   })
 
-  it('radios: tarjeta 16, modal 20, contenedor 24; botón 12 y el principal en píldora', () => {
-    expect(OSCURO['--le-radius-card']).toBe('1rem')
+  // 53.19 (dueño v3): la tarjeta principal pasa a 20.
+  it('radios: tarjeta 20, modal 20, contenedor 24; botón 12 y el principal en píldora', () => {
+    expect(OSCURO['--le-radius-card']).toBe('1.25rem')
     expect(OSCURO['--le-radius-modal']).toBe('1.25rem')
     expect(OSCURO['--le-radius-container']).toBe('1.5rem')
     const btn = sinComentarios(leer('components/common/Button.module.css'))

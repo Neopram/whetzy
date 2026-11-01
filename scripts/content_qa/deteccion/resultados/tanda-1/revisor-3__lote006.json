@@ -1,0 +1,22 @@
+{
+  "reviewer": "revisor-3",
+  "lote": 6,
+  "bids": ["d0446", "d0299", "d0375", "d0210", "d0427", "d0694", "d0337", "d0186", "d0169", "d0228", "d0601", "d0076", "d0081", "d0059", "d0113"],
+  "verdicts": [
+    {"bid": "d0446", "defecto": false, "severidad": "ninguna", "motivo": "Respuesta correcta respaldada por la explicacion (desnormalizar e incrustar); distractores claramente incorrectos; sin gemela en las vecinas."},
+    {"bid": "d0299", "defecto": false, "severidad": "ninguna", "motivo": "El plan cubre solo recursos con IP publica; distractores falsos y especificos; sin gemela en las vecinas."},
+    {"bid": "d0375", "defecto": true, "severidad": "major", "motivo": "Gemela: la misma pregunta (entrada exclusiva de CDD = variable de grupo) aparece en d0601 y en q110303mc018 con la misma respuesta."},
+    {"bid": "d0210", "defecto": true, "severidad": "major", "motivo": "Plantilla: opciones genericas 'in general' / 'per the specification' con el mismo patron que las vecinas. Gemela: q4401032 pregunta 'What is SQL Database?' con la misma respuesta."},
+    {"bid": "d0427", "defecto": false, "severidad": "ninguna", "motivo": "Motivo respaldado por la fuente; distractores falsos y especificos; sin gemela exacta."},
+    {"bid": "d0694", "defecto": true, "severidad": "minor", "motivo": "Delatada por forma: el cuantificador 'always' en un enunciado de verdadero/falso suele ser falso; patron repetido en el banco."},
+    {"bid": "d0337", "defecto": false, "severidad": "ninguna", "motivo": "Feature Store es el unico destino con catalogo compartido y descubrible; distractores descartables; sin gemela."},
+    {"bid": "d0186", "defecto": true, "severidad": "major", "motivo": "Plantilla: las cuatro opciones son genericas y se repiten casi identicas en varios items; la correcta es la unica plausible por descarte."},
+    {"bid": "d0169", "defecto": true, "severidad": "major", "motivo": "Plantilla: las mismas cuatro opciones genericas se repiten en el banco; la correcta es la unica plausible por descarte."},
+    {"bid": "d0228", "defecto": true, "severidad": "major", "motivo": "Opcion de una sola palabra ('VM') y relleno generico ('Servicio nube en general' / 'Cloud service'); plantilla."},
+    {"bid": "d0601", "defecto": true, "severidad": "major", "motivo": "Gemela de d0375 (misma pregunta sobre la entrada de CDD) y de q110303mc018, con la misma respuesta."},
+    {"bid": "d0076", "defecto": true, "severidad": "major", "motivo": "Plantilla: cuatro opciones genericas repetidas en varios items; la correcta es la unica plausible por descarte."},
+    {"bid": "d0081", "defecto": true, "severidad": "major", "motivo": "Plantilla: las mismas cuatro opciones genericas se repiten en el banco; la correcta es la unica plausible."},
+    {"bid": "d0059", "defecto": true, "severidad": "major", "motivo": "Plantilla y correcta delatada: es la opcion mas larga y repite el nombre del tema; el resto son genericas."},
+    {"bid": "d0113", "defecto": true, "severidad": "major", "motivo": "Plantilla y correcta delatada: repite el nombre del tema ('NoSQL Data Models: ...') y es la unica plausible por descarte."}
+  ]
+}

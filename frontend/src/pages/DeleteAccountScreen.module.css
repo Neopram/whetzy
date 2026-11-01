@@ -13,16 +13,28 @@
   width: 100%;
   max-width: 27.5rem;
   padding: var(--le-space-2xl);
-  border-radius: var(--le-radius-lg);
-  border: 1px solid var(--le-border);
-  background: var(--le-surface);
-  box-shadow: var(--le-shadow-lg);
+  /* 53.18 (lenguaje neón): tarjeta con borde rojo (acción destructiva), sin halo cian. */
+  border-radius: var(--le-radius-card);
+  border: 1px solid var(--le-red);
+  background: var(--le-card-bg);
+  box-shadow: var(--le-shadow-inset);
+}
+
+.piece {
+  display: block;
+  width: 110px;
+  height: 110px;
+  margin: 0 auto var(--le-space-sm);
 }
 
 .title {
   margin: 0 0 var(--le-space-md);
-  font-size: var(--le-fs-xl);
-  font-weight: var(--le-fw-extrabold);
+  font-size: var(--le-fs-2xl);
+  font-weight: var(--le-fw-black);
+  line-height: var(--le-lh-tight);
+  letter-spacing: var(--le-ls-heading);
+  text-align: center;
+  text-wrap: balance;
   color: var(--le-text);
 }
 
@@ -46,22 +58,25 @@
 }
 
 .input {
-  padding: 0.75rem 0.875rem;
-  border-radius: var(--le-radius-sm);
-  border: 1px solid var(--le-border);
-  background: var(--le-bg);
+  min-height: 44px;
+  padding: var(--le-space-sm) var(--le-space-md);
+  border-radius: var(--le-radius-lg);
+  border: 1px solid var(--le-neon-line);
+  background: var(--le-s1);
   color: var(--le-text);
   font-size: var(--le-fs-field);
 }
 .input:focus-visible {
-  outline: 2px solid var(--le-brand);
+  /* Sin halo cian: aquí el foco es rojo, como el resto de la tarjeta. */
+  outline: 2px solid var(--le-red);
   outline-offset: 1px;
+  border-color: var(--le-red);
 }
 
 .warning {
   padding: var(--le-space-md);
-  border-radius: var(--le-radius-sm);
-  border: 1px solid var(--le-danger);
+  border-radius: var(--le-radius-md);
+  border: 1px solid var(--le-red);
   background: var(--le-red-light);
   color: var(--le-danger-text);
   font-size: var(--le-fs-sm);

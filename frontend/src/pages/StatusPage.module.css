@@ -9,37 +9,49 @@
 }
 
 .title {
-  font-size: var(--le-fs-lg);
+  /* 53.18 (lenguaje neón): título de página a 40 px. */
+  font-size: var(--le-fs-3xl);
   font-weight: var(--le-fw-black);
+  line-height: var(--le-lh-tight);
+  letter-spacing: var(--le-ls-heading);
   color: var(--le-text);
   text-align: center;
+  text-wrap: balance;
   margin-top: var(--le-space-xl);
 }
 
 /* ===== Overall status ===== */
 .overallCard {
   display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
   gap: var(--le-space-sm);
-  background: var(--le-surface);
-  border: 1px solid var(--le-border);
-  border-radius: var(--le-radius-lg);
+  /* 53.18 (lenguaje neón): la pieza de foco de la pantalla. */
+  border: 1px solid var(--le-neon-line-strong);
+  border-radius: var(--le-radius-card);
+  background: var(--le-gradient-focus);
+  box-shadow: var(--le-shadow-inset), var(--le-neon-glow-strong), var(--le-cta-glow);
   padding: var(--le-space-lg);
 }
 
+.piece { width: 120px; height: 120px; }
+
+.overallText { display: flex; align-items: center; gap: var(--le-space-sm); }
+
 .overallLabel {
-  font-size: var(--le-fs-base);
+  font-size: var(--le-fs-xl);
   font-weight: var(--le-fw-bold);
   color: var(--le-text);
 }
 
 /* ===== Section / rows ===== */
 .section {
-  background: var(--le-surface);
-  border: 1px solid var(--le-border);
-  border-radius: var(--le-radius-lg);
-  padding: var(--le-space-md);
+  border: 1px solid var(--le-neon-line);
+  border-radius: var(--le-radius-card);
+  background: var(--le-card-bg);
+  box-shadow: var(--le-shadow-inset), var(--le-neon-glow);
+  padding: var(--le-space-sm) var(--le-space-md);
 }
 
 .row {
@@ -50,7 +62,7 @@
 }
 
 .row + .row {
-  border-top: 1px solid var(--le-border);
+  border-top: 1px solid var(--le-neon-line);
 }
 
 .rowLabel {
@@ -64,7 +76,7 @@
   align-items: center;
   gap: var(--le-space-xs);
   font-size: var(--le-fs-sm);
-  color: var(--le-text-muted);
+  color: var(--le-text-secondary);
 }
 
 /* ===== Status dot ===== */
@@ -94,7 +106,7 @@
 
 .lastChecked {
   text-align: center;
-  font-size: var(--le-fs-xs);
-  color: var(--le-text-muted);
+  font-size: var(--le-fs-sm);
+  color: var(--le-text-secondary);
   margin-top: var(--le-space-sm);
 }

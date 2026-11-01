@@ -74,7 +74,8 @@ describe('Hoy con evidencia (ADR-80)', () => {
     // La marca sale de las skills ya cargadas (respuestas y aciertos), no del endpoint de repasos.
     expect(within(items[0]).getByRole('img', { name: '5 respuestas · 3 aciertos · 2 más y recibe banda' })).toBeInTheDocument();
     expect(within(items[1]).getByRole('img', { name: '7 respuestas · 6 aciertos' })).toHaveAttribute('data-band', 'developing');
-    expect(within(block).getByText('+10 XP por acierto · ×2 desde 3 seguidos')).toBeInTheDocument();
+    // 53.18 (lámina 00, decisión del dueño): sin la línea de XP de la tarjeta.
+    expect(block.textContent).not.toContain('+10 XP por acierto');
     expect(within(block).getAllByRole('button')).toHaveLength(1);
     // Lo que la API no da no se dice (6.1 de la revisión del prototipo).
     expect(block.textContent).not.toMatch(/repasaste hace/);
@@ -105,11 +106,11 @@ describe('Hoy con evidencia (ADR-80)', () => {
     expect(lit).toHaveAttribute('data-lit');
   });
 
-  it('«Después» nombra lo que sigue, en el orden de «Hoy toca», sin botones', async () => {
+  // 53.18 (lámina 00, decisión del dueño): «Hoy toca» ya no nombra lo que sigue (antes «Después», ADR-80).
+  it('«Hoy toca» no lleva la línea «Después»', async () => {
     render(<HomeScreen />);
     const block = await screen.findByTestId('home-today');
-    const after = await within(block).findByTestId('home-after');
-    expect(after).toHaveTextContent('Después: Sesión adaptativa · 10 preguntas');
-    expect(within(after).queryByRole('button')).toBeNull();
+    expect(within(block).queryByTestId('home-after')).toBeNull();
+    expect(block.textContent).not.toMatch(/Después:/);
   });
 });

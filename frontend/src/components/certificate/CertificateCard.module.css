@@ -7,10 +7,11 @@
   flex-direction: column;
   gap: var(--le-space-sm);
   padding: var(--le-space-lg);
-  border: 2px solid var(--le-green);
-  border-radius: var(--le-radius-lg);
-  background: var(--le-surface);
-  box-shadow: var(--le-shadow-md);
+  /* 53.18 (lenguaje neón): la pieza de foco, con la línea y el halo fuertes. */
+  border: 1px solid var(--le-neon-line-strong);
+  border-radius: var(--le-radius-card);
+  background: var(--le-gradient-focus);
+  box-shadow: var(--le-shadow-inset), var(--le-neon-glow-strong), var(--le-cta-glow);
   text-align: center;
 }
 
@@ -20,12 +21,13 @@
   letter-spacing: var(--le-ls-caps);
   text-transform: uppercase;
   /* Green is reserved for success, and a certificate is the success state. */
-  color: var(--le-green-dark);
+  color: var(--le-brand-text);
 }
 
 .track {
   font-size: var(--le-fs-2xl);
   font-weight: var(--le-fw-black);
+  letter-spacing: var(--le-ls-heading);
   color: var(--le-text);
   line-height: var(--le-lh-tight);
 }
@@ -49,7 +51,7 @@
   gap: var(--le-space-2xs);
   margin-top: var(--le-space-sm);
   padding-top: var(--le-space-sm);
-  border-top: 1px solid var(--le-border);
+  border-top: 1px solid var(--le-neon-line);
 }
 
 .metaRow {
@@ -62,7 +64,7 @@
 
 .metaRow dd {
   font-weight: var(--le-fw-bold);
-  color: var(--le-text);
+  color: var(--le-brand-text);
 }
 
 .url {
@@ -80,13 +82,16 @@
 .qr {
   align-self: center;
   margin-top: var(--le-space-sm);
-  border-radius: var(--le-radius-sm);
+  border-radius: var(--le-radius-md);
 }
 
 .badge {
   align-self: center;
   font-size: var(--le-fs-xs);
-  color: var(--le-green-dark);
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--le-brand-text);
   font-weight: var(--le-fw-bold);
   text-decoration: none;
 }
@@ -106,9 +111,10 @@
   flex-direction: column;
   gap: var(--le-space-sm);
   padding: var(--le-space-lg);
-  border: 2px solid var(--le-danger);
-  border-radius: var(--le-radius-lg);
-  background: var(--le-surface);
+  border: 1px solid var(--le-danger);
+  border-radius: var(--le-radius-card);
+  background: var(--le-card-bg);
+  box-shadow: var(--le-shadow-inset);
   color: var(--le-text);
   text-align: center;
 }

@@ -17,8 +17,9 @@ import { parseQuestion } from '../../lib/question';
 import { formatClock } from '../../hooks/useTimedExam';
 import styles from './ExamSitting.module.css';
 import { Button } from '../common/Button';
-import { StateIcon } from '../common/AppIcon';
+import { IconV3, StateIcon } from '../common/AppIcon';
 import { useStillMotion } from '../../lib/useStillMotion';
+import { useOwnBar } from '../../lib/ownBar';
 
 interface Props {
   title: string;
@@ -41,6 +42,9 @@ export function ExamSitting({
   const [flagged, setFlagged] = useState<Set<string>>(new Set());
   const [confirming, setConfirming] = useState(false);
   const reduce = useStillMotion();
+  // 53.18 (lámina 03, «Simulacro»): el examen en curso lleva su barra (título y
+  // reloj) y la de la app se oculta, como el quiz y la lección.
+  useOwnBar(true);
 
   const current = questions[index];
   if (!current) return null;
@@ -69,11 +73,9 @@ export function ExamSitting({
   };
 
   return (
-    <div className={styles.sitting}>
+    <div className={styles.sitting} data-confirming={confirming || undefined}>
       <div className={styles.bar}>
-        <span className={styles.counter}>
-          {t('mockExam.question', { current: index + 1, total: questions.length })}
-        </span>
+        <span className={styles.barTitle}>{title}</span>
         {/* 46.15 C: al entrar en los 5 últimos minutos el reloj late una vez (la
             `key` lo remonta solo en ese cambio). Sin sonido: avisa, no asusta. */}
         <motion.span
@@ -89,6 +91,16 @@ export function ExamSitting({
           <StateIcon name="reloj" size={18} />
           {timeUp ? t('mockExam.timeUp') : formatClock(secondsLeft ?? 0)}
         </motion.span>
+      </div>
+
+      {/* 53.18 (lámina 03): «Pregunta n de N» con su barra de avance debajo. */}
+      <div className={styles.progressHead}>
+        <span className={styles.counter}>
+          {t('mockExam.question', { current: index + 1, total: questions.length })}
+        </span>
+        <span className={styles.track} aria-hidden="true">
+          <span className={styles.trackFill} style={{ width: `${((index + 1) / questions.length) * 100}%` }} />
+        </span>
       </div>
 
       <div className={styles.question}>
@@ -116,6 +128,8 @@ export function ExamSitting({
       </div>
 
       <button type="button" className={styles.flag} aria-pressed={isFlagged} onClick={toggleFlag}>
+        {/* 53.22 (biblioteca v3): el marcador de la hoja del dueño, en lugar de un SVG propio. */}
+        <IconV3 name="quiz_marcar" size={22} />
         {isFlagged ? t('mockExam.flagged') : t('mockExam.flag')}
       </button>
 
@@ -138,24 +152,25 @@ export function ExamSitting({
 
       {confirming && (
         <div className={styles.confirm} role="alertdialog" aria-label={t('mockExam.confirmTitle')}>
-          {/* 53.8 (lámina 3 «Confirmar»): el icono de entregar. */}
-          <StateIcon name="entregado" size={56} />
-          <p>{t('mockExam.unansweredWarning', { count: unanswered })}</p>
-          <div className={styles.nav}>
-            <Button type="button" variant="ghost" className={styles.grow} onClick={() => setConfirming(false)} autoFocus>
-              {t('mockExam.keepAnswering')}
-            </Button>
-            <Button type="button" className={styles.grow} onClick={() => { setConfirming(false); onSubmit(); }}>
+          {/* 53.8 (lámina 3 «Confirmar»): el icono de entregar. 53.18: sustituye a la
+              pregunta, con el título y las dos acciones apiladas, la principal arriba. */}
+          <span className={styles.confirmIcon}><StateIcon name="entregado" size={96} /></span>
+          <h2 className={styles.confirmTitle}>{t('mockExam.confirmTitle')}</h2>
+          <p className={styles.confirmBody}>{t('mockExam.unansweredWarning', { count: unanswered })}</p>
+          <div className={styles.confirmActions}>
+            <Button type="button" full onClick={() => { setConfirming(false); onSubmit(); }}>
               {t('mockExam.submitAnyway')}
+            </Button>
+            <Button type="button" variant="secondary" full onClick={() => setConfirming(false)} autoFocus>
+              {t('mockExam.keepAnswering')}
             </Button>
           </div>
         </div>
       )}
 
-      <details className={styles.navigator}>
-        <summary className={styles.summary}>
-          {t('mockExam.overview', { answered: questions.length - unanswered, total: questions.length, flagged: flagged.size })}
-        </summary>
+      {/* 53.18 (lámina 03, decisión del dueño): la cuadrícula, siempre a la vista
+          (antes plegada), con el recuento debajo. */}
+      <nav className={styles.navigator} aria-label={t('mockExam.overview', { answered: questions.length - unanswered, total: questions.length, flagged: flagged.size })}>
         <ol className={styles.grid}>
           {questions.map((q, i) => {
             const state = flagged.has(q.id) ? 'flagged' : answers[q.id] !== undefined ? 'answered' : 'pending';
@@ -174,7 +189,10 @@ export function ExamSitting({
             );
           })}
         </ol>
-      </details>
+        <p className={styles.summary}>
+          {t('mockExam.overview', { answered: questions.length - unanswered, total: questions.length, flagged: flagged.size })}
+        </p>
+      </nav>
 
       {unanswered > 0 && !confirming && (
         <p className={styles.unanswered}>{t('mockExam.unansweredWarning', { count: unanswered })}</p>

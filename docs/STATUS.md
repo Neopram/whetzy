@@ -3673,7 +3673,7 @@ Rama `claude/youthful-allen-i8k7zb-auditoria-tracks`, desde `origin/master` (no 
   `--le-art-bg`), `design/v2/GUIA.md` (enmienda de ADR-86), `design/iconos/PROCEDENCIA.md` (pendientes),
   `docs/PLAN_UI_AVANZADA.md` (§8.2), `docs/MAPA_PRODUCTO.md` (Acceso, Onboarding, Rutas), el comentario de
   `scripts/ci_local.sh` (de «88 capturas» a 160) y un comentario de `AppIcon.tsx` (decía «generados en Canva»).
-  `DECISIONS.md`: ADR-89, **propuesta sin firmar**, de enmienda a ADR-72 y ADR-82 #5 (camino en lista y nodo sin
+  `DECISIONS.md`: ADR-96, **propuesta sin firmar**, de enmienda a ADR-72 y ADR-82 #5 (camino en lista y nodo sin
   relieve), con el commit `b165267` y el PR #379.
 - **Ledger:** 52.4, 52.5 y 52.7 siguen en TODO, ahora con lo que ya está en `master`. 52.7 **no se cierra** aunque 53.3
   esté fusionada (#376): su criterio dice «prerender ES/EN» y `prerender-landing.mjs` escribe un solo
@@ -3684,6 +3684,106 @@ Rama `claude/youthful-allen-i8k7zb-auditoria-tracks`, desde `origin/master` (no 
 - **Se deja como está, por histórico y con fecha:** los 64 y 88 de `docs/ui-snapshots/34-cierre`, `52.3.0` y
   `tipografia`, de ADR-71 y ADR-72 (firmadas) y de `STATUS.md`; y la cabecera de `frontend/e2e/visual.spec.ts`, que el
   #381 modifica y que ya cuenta la cadena 88 → 120 → 136 → 160 como historia.
+## 2026-10-30 — Contenido: lote 2 de ADR-85, PCEP +34
+
+- El dueño dio el «sí» al lote 2. track09 PCEP: 33 preguntas nuevas en `practica_37_10.json`, de la documentación
+  de Python 3.15 (PSF, variante `reusar`: cada pregunta trae una cita literal de su fragmento, comprobada a máquina).
+- Método con lo aprendido en el lote 1: el escritor ve la práctica y las reservadas de su skill y 25 vecinas de otros
+  tracks; un juez de gemelas antes del revisor; la correcta nunca la más larga; los absolutos que hacen falso un
+  distractor se quedan. Lo nuevo: el código de 53 de las 59 preguntas escritas se ejecutó y su salida coincidió con
+  la opción correcta.
+- Aun así, un juez de gemelas contra TODO el banco (8 vecinas TF-IDF por pregunta) quitó 21 de las 45 primeras y
+  5 de las 14 repuestas: el track01 (Python básico) ya cubre casi todos los hechos de PCEP. 59 de opción múltiple
+  escritas → 33 integradas. Las 33 bajaban la práctica ejecutable de PCEP a 13,9 %, por debajo de su suelo de 15 %
+  (`check_question_bank`, que solo sube): se escribieron 7 ejecutables `fill_blank_exec` (escritor, revisor y
+  corrector Sonnet, cada relleno ejecutado), y el juez de gemelas quitó 2. Ejecutable 47/307 = 15,3 %.
+  El §7 refutó 4 de las 33 por gemelas del track01 (valor por defecto evaluado al definir, `break` en bucles
+  anidados, `//` y `%`, tupla con una lista como clave): fuera. Ejecutable 47/303 = 15,5 %.
+  Práctica 267 → 301; banco 12.123 → 12.157.
+- Coste: 12,8 M de tokens de subagente, ≈ 338 k por pregunta integrada (PLAN_CONTENIDO §7).
+
+## 2026-10-30 — Contenido: lote 3 de ADR-85, AZ-900 +9 (práctica de certificación completa)
+
+- track44 AZ-900: 9 preguntas en `practica_37_10.json`, de 13 artículos de `azure-docs` (CC BY 4.0, `reusar`, cita
+  literal comprobada). Las skills de conceptos de nube (mod4401, 6 preguntas cada una) se dejan: su fuente es la ruta
+  de formación de Learn, que no está en el índice de fuentes.
+- Método nuevo: el juez de gemelas contra todo el banco va ANTES de la revisión (10 escritas → 1 gemela fuera), y solo
+  se revisan las supervivientes (0 blocker, 1 major). Volvió la pista de longitud (la correcta, la más corta en 7/9 y
+  8/9): se alargó solo la correcta de 4, sin tocar distractores; queda en 3/9 y 4/9.
+- AZ-900 295 → 304; banco 12.157 → 12.166. `catalog_coverage.py`: práctica de certificación pendiente 0.
+- Coste: 1,8 M de tokens de subagente, ≈ 199 k por pregunta integrada (PLAN_CONTENIDO §7).
+
+## 2026-10-31 — Contenido: lote 4 de ADR-85, relleno de plantilla reescrito en sitio (39.44)
+
+- El §7 del lote 3 (#377) dio REFUTADA con razón: el «AZ-900 ≥ 300» se apoyaba en 22 preguntas de plantilla
+  («How does X integrate with other components of the ecosystem?», con distractores de saco como «el color del
+  logotipo del servicio»). Medido en todo el banco: 122 en la práctica de MLA-C01 (54), AZ-900 (22), AI-901 (16) y
+  DP-900 (30), más 5 de AZ-900 con español en `options_en` (y 2 de track21, arregladas a mano).
+- El dueño eligió reescribir **en sitio** (mismos ids y skill): el cargador solo hace upsert y nunca borra una
+  pregunta, así que quitarlas del JSON las habría dejado vivas en producción (fila nueva 39.45).
+- Método: paquetes por skill con fragmentos de AWS (60 páginas de SageMaker, `cita`) y de 6 repos de Microsoft
+  Learn (5 nuevos en `content/sources/index.json`, licencias leídas); escritor, revisor adversario con gemelas de
+  todo el banco y corrector Sonnet; luego una segunda revisión de las 34 que la primera marcó blocker/major
+  (0 blocker, 9 major corregidas) y una copia de 8 palabras de AWS reescrita a mano. Comprobación a máquina: la
+  correcta, estrictamente entre la opción más corta y la más larga en ES y EN; quote literal; sin coletillas.
+- Guardas: `test_no_template_distractors.py` nueva, a cero (vista en rojo con una opción de plantilla metida a
+  mano); la de coletillas baja su línea base en track44 (106 → 61) y track45 (97 → 54).
+- **§7 REFUTADA: gemelas entre las propias reescritas** (los escritores iban por skill, en paralelo, sin ver las de
+  otras skills). Arreglo: TF-IDF de las 127 contra todo el banco *incluidas entre sí* (`vecinas.py` las excluía) y
+  juez Sonnet → 45 parejas, 23 reescritas; un segundo juez halló que 5 de esas 23 habían convergido otra vez
+  (Neo, batch transform, Clarify) → reescritas **en serie**, cada una viendo las anteriores; una (`q430118_078`)
+  necesitó dos vueltas más (volvía a CDD y luego a SMOTE). Lección: en un lote grande el juez de gemelas va
+  sobre el lote entero, no solo contra el banco previo.
+- Coste de las 127: 15,7 M + 6,4 M + 7,8 M (juez y gemelas) + 1,9 M (en serie) = 31,8 M.
+- **§7 n.º 2 y n.º 3 REFUTADA:** una gemela más con Savings Plans (TF-IDF 0,23, invisible al juez léxico) y una
+  **segunda familia de plantilla** («What is an important limitation…?», distractores «10 Gbps», «solo Windows»,
+  «borrar los registros») más 12 explicaciones de plantilla en MLA-C01: 56 más (MLA 36, AZ-900 5, AI-901 6,
+  DP-900 9), reescritas en sitio con juez de gemelas sobre el lote entero y 16 + 4 reescritas en serie. La guarda
+  cubre ya las dos familias y la explicación de plantilla (antes de reescribir marcaba exactamente las 56).
+- **§7 n.º 4 REFUTADA:** una **tercera familia** («Which of the following best describes the primary function
+  of <skill>?», correcta genérica «Provides tools for the … in an automated and scalable way» y tres distractores
+  repetidos en 10 preguntas: DP-900 5, AI-901 3, AZ-900 2; sin ellas DP-900 bajaba a 299) y 4 parejas de gemelas
+  antiguas (Model Monitor con imágenes, contenedor HTAP, escritura desde Spark, SQL sin servidor a ráfagas).
+  Reproducido aquí con un script propio antes de tocar nada. Reescritas en sitio las 10 y una de cada pareja,
+  en serie dentro de cada certificación (0 blocker, 6 major, corregidas; 4,2 M); la guarda cubre la 3.ª familia
+  (marcaba exactamente las 10; mutada en rojo y restaurada) y la de coletillas baja a 53/44/127 en 44/45/46.
+- **§7 n.º 5 REFUTADA:** `q430122004` conservaba la 1.ª familia con otra redacción («El color del logotipo que usa
+  el proveedor…», «número total de empleados», «antigüedad en años de la empresa») y, como `q430125003`, citaba un
+  «MLA-C02 blueprint» que no existe. Reescritas las 2 desde fragmentos de Bedrock del corpus del lote 1 (el de
+  MLA-C01 solo tiene SageMaker; 0,6 M); la guarda cubre la variante (marcaba solo esa pregunta). Sus 4 «gemelas»
+  no lo son por ADR-85 #5 (respuestas distintas: el 75 % frente a por qué se para la captura; Deequ frente a qué
+  produce el baseline; qué compromete un Savings Plan frente a si el de SageMaker sigue al cambiar de familia y
+  Región). La más dudosa es `q430111_033` frente a `q080401009` (CLF-C02): mismo principio, otro servicio y otra
+  respuesta; se deja anotada.
+- **El dueño acota el criterio (AskUserQuestion, 10-31):** 39.44 se cierra con las tres familias y la explicación
+  de plantilla fuera; las 113 con coletilla y las explicaciones con «según el fragmento» pasan a la fila 39.47.
+- **§7 n.º 6 REFUTADA:** las 2 de MLA-C01 recién escritas eran **gemelas de AIF-C01** (`q110301mc016`, alias del
+  agente; `q110302_r002`, Faithfulness), porque salían del mismo corpus de Bedrock y su lista de prohibidas se
+  armó con los fragmentos de SageMaker; y 5 preguntas de una línea del generador viejo llevaban **español en
+  `options_en`** («BD relacional», «Ley salud portabilidad»), que la guarda no veía y el CHANGELOG negaba.
+  Reescritas las 7 con las preguntas de Bedrock de AIF-C01, CLF-C02 y MLA-C01 como prohibidas; 4 necesitaron otra
+  vuelta (una gemela de Model Monitor en pipelines, otra de topic modeling y 3 por encima del nivel de
+  fundamentos). La guarda de español en EN suma vocabulario sin tildes y baja a 0 en 21/44/45/46 (marcaba
+  exactamente las 5); la de coletillas, a 49/42/126. Hueco anotado: `check_originality` no ve gemelas entre
+  certificaciones; el juez de gemelas tiene que mirar los tracks 08–11 y 40–46 enteros.
+- **§7 n.º 7 REFUTADA:** una **4.ª familia**, 28 definiciones de una línea del generador viejo («What is SOC 2?»)
+  cuyos distractores eran una palabra genérica repetida en 5–12 preguntas («Database», «Storage», «VM», «A web
+  server»). Contadas con un script propio antes de tocar nada: AZ-900 17, AI-901 4, DP-900 7. Me corrijo: al
+  principio dije de las preguntas de una línea que eran simples y no plantilla, y estas sí lo eran; las otras 199
+  no llevan esos distractores. Reescritas las 28 en serie por certificación (1 blocker, 11 major y 53 minor en la
+  revisión, todos corregidos; 0 descartadas), con TF-IDF y una segunda pasada que compara las respuestas
+  correctas contra todos los tracks de certificación: una sola pareja con respuestas parecidas
+  (`q4401040`/`q440202_011`) y no es gemela (pertenencia a una categoría frente a qué servicio usar). El primer
+  intento se cortó por el límite de uso de 5 horas (16 agentes con 429) y se reanudó desde el journal. La guarda
+  `test_no_one_word_sack_distractors` marcaba exactamente las 28, está en cero y la vi en rojo con una opción
+  «VM» metida a mano (una primera mutación no se aplicó por un fichero equivocado: no la conté y la repetí).
+  La de coletillas baja a 32/39/106.
+- **§7 n.º 9 REFUTADA y decisión del dueño (2026-10-31):** quedan 76 preguntas antiguas de una línea de AZ-900, AI-901 y DP-900 con ≥ 2 distractores de saco, más las 113 de coletilla (39.47). No se parchean aquí: son el primer lote de producción del plan de Haiku, si pasa la prueba G1 (ADR-90 a 92, sin firmar). Guarda `test_short_distractor_tail_only_goes_down` con línea base 76, vista en rojo y restaurada.
+- Coste total del lote 4 (277 preguntas; las 45 últimas del §7 n.º 8: 4g 12,3 M, 4h 1,3 M, 4i 1,6 M, 4j 0,3 M, 4k 0,3 M = 15,8 M): 56,5 M + ≈ 9 M + 15,8 M ≈ 81 M; antes: 56,5 M + ≈ 9 M = **≈ 65 M** de tokens de subagente, ≈ 282 k por
+  pregunta. MLA-C01 concentra casi todas las gemelas: su fuente (60 páginas de SageMaker) da pocos hechos distintos.
+- **Deuda vista y no arreglada aquí:** explicaciones que dicen «según el fragmento» / «the source states», algo
+  que el alumno no ve (un filtro léxico marca 119 preguntas, con falsos positivos de código; las más, en AI-901,
+  DP-900, AIF-C01 y CLF-C02). Es un lote aparte; las 14 de esta tanda ya no lo tienen (lo comprueba el integrador).
 
 ## 2026-10-31 — 53.7 y 53.8 cerradas; 53.13 a): tokens del sistema v2 (ADR-87)
 
@@ -3767,3 +3867,414 @@ Rama `claude/youthful-allen-i8k7zb-auditoria-tracks`, desde `origin/master` (no 
   - la guarda de `IconV2` nueva;
   - cambian (declarado) `landing.evidencia`, `landing.structure`, `neon.entrada`, `iconosPropios` y `tokens.neon`;
   - 7 mutaciones, todas en rojo.
+
+## 2026-10-31 — 53.15: la landing con los acabados de la maqueta («replica todos los acabados»)
+
+- **#383 fusionado** (`23efe60`). `check-deployed` 9/9 PASS. La primera pasada de producción no se parecía lo bastante a
+  la maqueta: tenía la misma organización, pero el brillo, la escala, los botones y la altura eran otros. El dueño
+  pidió todos los acabados.
+- **Escritorio a escala de la maqueta.**
+  - **Escala:** la maqueta es una página de escritorio reducida a 1024 px. Cada medida va en `--u`, un píxel de esa
+    imagen, que vale 1,4 px a 1440 de ancho y es proporcional en el resto (mínimo 1,2 px). El texto tiene suelo
+    legible: 14 px el cuerpo y 11 px lo pequeño. Medidas sacadas sobre una cuadrícula encima del PNG:
+    - contenedor de 734;
+    - titular de 27;
+    - tarjetas de área de 175 × 107, con 12 de hueco;
+    - planes de 225 × 170;
+    - teléfono de 225, cortado abajo como en la maqueta.
+  - **Acabado:**
+    - los resplandores azules del hero y del motor;
+    - el arte de la nube con rayo y de los cubos a su tamaño;
+    - el interior del teléfono a escala.
+  - **Botón principal de toda la app:** `--le-cta-bg` pasa a un degradado de `#00D5FF` a `#287BFF`, como la maqueta. El
+    texto sigue oscuro, porque el blanco sobre cian no llega a AA; `tokens.contraste` está en verde.
+  - **Pie de área:** «N rutas» en vez de «N rutas de aprendizaje».
+- **Comprobado:**
+  - a 1024, 1280, 1440 y 1920 px no hay desplazamiento horizontal;
+  - el titular mide 32, 34, 38 y 49 px en esos anchos;
+  - en móvil (390 px) no cambia nada y la vista previa sigue empezando en y = 618.
+- **Distinto de la maqueta:**
+  - lo de ADR-87 #11;
+  - las ventajas reales de los planes, más largas;
+  - el newsletter del pie;
+  - «Comprobar», que no sale con una opción marcada de antemano.
+
+## 2026-10-31 — 53.18: ADR-88 y el primer contacto idéntico a la lámina derivada D1
+
+- **Decisiones del dueño:**
+  - «idéntico» es todo lo descrito en ADR-88;
+  - las pantallas sin maqueta se derivan (opción B);
+  - la lámina D1 queda **aprobada tal cual**;
+  - después de D1 va Hoy.
+- **Lámina D1:** `docs/design/neon/derivadas/d1-primer-contacto.{html,png}`. Se genera con
+  `scripts/disenio/render_laminas.cjs`.
+- **Construida:**
+  - **Acceso, vista de métodos:** marca en fila; tarjeta «Bienvenida» con la tagline como título y la nube con cubos
+    y escudo; pestañas en píldora; Google en su versión clara en los dos temas (sus guías lo permiten sobre fondo
+    oscuro); correo en neón.
+  - **Acceso, subvista de correo:** «‹ Otras opciones» arriba, campos translúcidos, idioma con borde cian y la
+    casilla de edad en línea.
+  - **Correo verificado:** el escudo con medalla sobre su pedestal.
+  - **¿Olvidaste tu contraseña?:** tarjeta con el candado.
+  - **Enlace enviado:** la nube con el libro.
+  - **Contraseña nueva:** tarjeta «Seguridad» con el escudo y la pista «Mínimo 8 caracteres».
+  - **Check dibujado de la serie 46:** sigue, junto al rótulo.
+- **Textos:**
+  - rótulos nuevos en ES y EN;
+  - `registerCta`, «Empezar a aprender»;
+  - `loginCta`, «Entrar» en ES y «Sign in» en EN, para no repetir el nombre de la pestaña «Log in»;
+  - `verifyEmail.success` se parte en título y cuerpo.
+- **Tests:**
+  - `fidelidad.d1` es nuevo;
+  - cambian, declarados: `authScreen.mfa`, por el texto; `neon.entrada`, por el campo
+    translúcido; `verifyEmailPage.lang` y `encabezados.errores`, por `successTitle`; `e2e/entrada.spec`, por
+    «Entrar» y «Sign in»;
+  - `visual.spec` gana `acceso-metodos`, `correo-verificado`, `olvide`, `olvide-enviado` y `contrasena-nueva`:
+    48 capturas con axe 0.
+- **Visual: el puntero.** `leccion` (oscuro, 390) y `quiz-salir` (ES, claro, 1280) fallaban unas veces sí y otras
+  no. La causa: tras el último clic, el ratón se quedaba encima de lo que aparecía en su sitio, y la captura salía
+  con hover o sin él. Ahora `visual.spec` lleva el puntero al borde derecho, a media altura, antes de capturar.
+  - Esas 3 referencias se regeneran: se habían grabado con hover.
+  - Las dos pantallas pasan 16/16 dos veces seguidas.
+  - La suite entera: 240/240 con axe.
+- **Verificación:**
+  - Vitest 1983/1983;
+  - `tsc` y oxlint, 0;
+  - `check_docs`, 0;
+  - las 5 mutaciones de `fidelidad.d1`, en rojo.
+
+## 2026-10-31 — 53.18: Hoy idéntica a la lámina 00
+
+- **Decisiones del dueño** (ADR-88: la función manda; pero estas las decidió él):
+  - «Hoy toca» va sin la línea «+10 XP por acierto…» y sin «Después» (ADR-80);
+  - «Tu estado» va compacta y sin Elo, ni siquiera en desarrollo (el Elo sigue en Estadísticas);
+  - el subtítulo sigue siendo «Tu ruta: … · Cambiar».
+- **Cabecera:**
+  - el saludo en blanco y en frase, no en rótulo;
+  - «Tu preparación» a 40 px, en una línea;
+  - la pieza 3D de 8 rem, superpuesta a la derecha a la altura del subtítulo.
+- **«Hoy toca»:** el rótulo en cian con su calendario; título de 24 px; texto de 17 px; botón de 56 px; borde neón.
+- **«Tu estado»:**
+  - tarjeta con la línea neón y el halo;
+  - el rótulo y el estado en píldora, en una fila, y la evidencia con su icono debajo;
+  - el detalle se despliega con la flecha, que tiene nombre accesible «Ver detalle» / «Ver menos» y gira al abrir.
+- **No copiado de la lámina:**
+  - el 👋 (los emoji los sustituyen iconos propios);
+  - la flecha de «Hoy toca», porque la tarjeta no es pulsable;
+  - la frase «Hoy es un gran día…» (decisión del dueño).
+  - La tira de racha y misiones sigue como estaba; la lámina solo enseña la línea de racha.
+- **Tests:**
+  - cambian, declarados, `homeScreen.evidencia` (sin XP ni «Después») y `homeScreen.eloLevel` (ahora vigila que
+    no haya Elo);
+  - capturas `hoy*` y `preparacion` regeneradas: 32 con axe 0.
+
+## 2026-10-31 — 53.18: Rutas con las láminas 00 y 01
+
+- **Paneles y pantallas:** el panel 4 de `01-lamina1-nucleo.png` («Catálogo de rutas») es la lista de
+  `TracksScreen`, y el panel 2 («Camino») es su detalle. La captura `catalogo` es el Marketplace, que no tiene
+  maqueta.
+- **Decisiones del dueño:**
+  1. **Cabecera del detalle:** «← Python» con la banda en píldora y, debajo, una línea con el tipo, los
+     módulos, las habilidades y «Es tu ruta» o «Hacer mi ruta». Sin la tarjeta grande ni su barra.
+  2. **Prueba de nivel** («¿Ya sabes algo de esto?»): a todo el ancho, con su icono y su flecha. El simulacro,
+     la preparación, el examen final, los proyectos y el playground van debajo, en una fila compacta que se
+     desliza.
+  3. **Filtros del catálogo:** una sola fila de píldoras sin recuentos («Todas», «Certificaciones» y los
+     campos que tienen rutas), que se excluyen entre sí. Sale el filtro «Aprender».
+  4. **Tarjetas del catálogo:** con la forma de la lámina, que es el icono 3D grande y suelto con su halo, la
+     línea de datos, las etiquetas de campo y tipo y la flecha. Los datos son los de hoy: «N preguntas · x/y
+     habilidades» (clave nueva `tracks.masteredOf`).
+- **Se queda como estaba:** el camino agrupado por módulos (la lámina enseña las habilidades sin cabecera de
+  módulo); es estructura real del currículo.
+- **Tests:**
+  - cambian, declarados:
+    - `tracksScreen.campos`: una fila, sin recuentos, filtros exclusivos;
+    - `tracksScreen.buscador`: el filtro es un botón, no una pestaña;
+    - `rutaActiva`: ya no hay pieza de foco; la cabecera es «← nombre» con la banda, y la prueba de nivel va
+      antes de la fila;
+    - `button.listaBlanca`: sale `fieldChip`;
+  - en `visual.spec` y `e2e/tienda-capturas`, la señal de «lista» de Rutas pasa a `path-node`, porque la barra
+    se fue;
+  - capturas `rutas` y `catalogo-rutas` regeneradas: 24 con axe 0.
+- **Entorno:** tras los reinicios, el servidor de desarrollo de las capturas servía código viejo; se arrancó uno
+  nuevo antes de regenerar.
+- **Verificación:** Vitest 1980/1980; `tsc`, oxlint y `check_docs` dan 0; visual 240/240 con axe.
+
+## 2026-10-31 — 53.18: Practicar con la lámina 00
+
+- **Medido contra la lámina 00** (3.er teléfono, x 669–961, escalado a 390 px) y comparado lado a lado con
+  `practica-es-dark-390`:
+  - título «Practicar» a 40 px en negro (`--le-fs-3xl`) y subtítulo en el color del texto;
+  - tarjetas de 140 px de alto y 20 px entre ellas;
+  - el icono pasa del círculo a una baldosa de 80 px con esquinas redondeadas y la línea neón, con el dibujo a
+    60 px;
+  - el texto ocupa hasta la flecha, como en la lámina: el título del modo a 20 px y la línea de datos a 13 px.
+    Así los títulos caben en una línea y la de Duelo en dos, igual que en la lámina.
+- **Se queda como estaba:** la cabecera común (sin campana, ADR-86) y los datos reales de cada modo («3
+  pendientes» o «Al día»).
+- **Tests:** cambia, declarado, `neon.volverManana` «el icono, en su círculo» por «en su baldosa»
+  (`--le-radius-card`); la mutación de vuelta al círculo sale en rojo. Capturas `practica*` regeneradas: 8 con
+  axe 0.
+- Vitest 1980/1980; `tsc` 0; oxlint 0; visual 240/240 sin regenerar.
+- **Repaso del dueño (mismo día):** el dibujo del icono crece a 76 px dentro de su baldosa de 80 (el WebP trae
+  un 24 % de margen transparente, así que el dibujo visible queda en unos 58 px, como en la lámina), y la
+  adaptativa suma `--le-cta-glow` a su halo, que el dial de efectos sigue apagando. La campana de la lámina no
+  se pone: la app no tiene pantalla de avisos (ADR-86).
+
+## 2026-10-31 — 53.18: Quiz con la lámina 02
+
+- **Comparado contra los paneles 8 (acierto), 9 (fallo), 10 (salir) y 13 (recuento)** de `02-lamina2-quiz.png`,
+  con el script nuevo `scripts/disenio/comparar_lamina.py` (recorte de la lámina a 390 px al lado de la captura).
+- **Decisiones del dueño (las cuatro recomendadas):**
+  1. **Barra propia:** mientras hay una pregunta en pantalla, la barra del quiz (✕, el modo centrado y ⚙)
+     sustituye a la de la app. `QuizScreen` pone `data-own-bar` en `<html>` y `TopBar.module.css` la oculta.
+     En el recuento vuelve, como en el panel 13; por eso es un estado del quiz y no una lista de pantallas.
+  2. **Datos:** fuera solo queda la píldora de XP. La dificultad y la racha van en pequeño junto a
+     «PREGUNTA» (clave nueva `quiz.questionEyebrow`). El botón EN se queda.
+  3. **Respuesta:** tarjeta compacta con el icono en su círculo, «¡Correcto!» o «Respuesta incorrecta» (clave
+     nueva `quiz.wrongTitle`), la explicación y los cubos 3D (`trio_cubos`) teñidos de verde o de rojo.
+     «¿Por qué?» y «Reportar» pasan a ser dos enlaces. Sale el aviso «Incorrecto» de arriba; la tarjeta es
+     `role="status"`.
+  4. **Recuento:** sin la tarjeta grande; la nota, pequeña sobre el título. Las acciones van en fila y la
+     encuesta al final.
+- **Además:**
+  - las opciones van dentro de la tarjeta de la pregunta;
+  - «¿Salir?» sustituye a la pregunta, que se oculta sin desmontarse para no perder lo escrito ni el estado de
+    un widget, con el icono en su baldosa y el texto partido en `quiz.exitTitle` y `quiz.exitBody`;
+  - la animación Lottie del veredicto va detrás de los cubos.
+- **Tests:**
+  - guarda nueva `fidelidad.quiz` (6), con 4 mutaciones en rojo: el aviso de vuelta, la barra de la app visible,
+    las opciones fuera de la tarjeta y las acciones en columna;
+  - cambian, declarados:
+    - `neon.practicar`: la cabecera se pega arriba;
+    - `quizScreen.v2`: el recuento sin pieza de foco, y `data-own-bar` con pregunta y sin ella en el recuento;
+    - `quizScreen.feedback46`: hay dos `role="status"` y el «+XP» es uno de ellos;
+  - `ReportQuestion` pasa a `size="sm"` y `WhyButton` a enlace (`data-open` cuando se abre).
+- **Resultados:**
+  - capturas `quiz-*` regeneradas, 40 con axe 0;
+  - Vitest 1986/1986, `tsc` 0, oxlint 0;
+  - visual 240/240 sin regenerar.
+
+## 2026-10-31 — 53.18: Lección con la lámina 02 (panel 7)
+
+- **Barra propia, como en el quiz.** La lámina pinta ✕, 🔥, ⚡ y ⚙ en una sola barra, con el progreso debajo. La
+  lección hace lo mismo: oculta la de la app (`data-own-bar`) y pinta su barra.
+  - La racha y el XP salen de `TopBarStats`, extraído de `TopBar.tsx` para que las dos barras muestren lo mismo.
+  - El hook compartido es `lib/ownBar.ts` (`useOwnBar`); el quiz lo usa también.
+- **Ejemplo:**
+  - sin la tarjeta que lo envolvía todo;
+  - el código va en su propia tarjeta neón y «Copiar código» dentro de ella, en su fila, para no tapar ninguna
+    línea;
+  - «Probar este código» pasa a enlace;
+  - la SALIDA va más alta, con su halo verde y el texto a 15 px.
+  - No se pierde ninguna función.
+- **Sigue distinto de la lámina:**
+  - el código no lleva colores de sintaxis (la app no tiene resaltador; meter uno es otra pieza);
+  - no hay línea de resumen bajo el título, porque la lección no tiene ese dato.
+- **Tests:** guarda nueva `fidelidad.leccion` (3), con 3 mutaciones en rojo. No cambia ningún test existente.
+  Capturas `leccion*` regeneradas, 8 con axe 0.
+- **Resultados:** Vitest 1989/1989, `tsc` 0, oxlint 0 y visual 240/240 sin regenerar.
+
+## 2026-10-31 — 53.18: Certificación con la lámina 03
+
+- **Decisiones del dueño (las tres recomendadas):**
+  1. **Entrada:** «‹ Certificación» (clave nueva `mockExam.hubTitle`) y dos tarjetas compactas, sin pestañas,
+     porque la app no tiene esas tres vistas.
+     - **Simulacro**, con la línea y el halo fuertes: icono, formato real, «Empezar» y la nota de las falladas.
+     - **Examen certificador:** icono, formato, precio y los botones de comprar, créditos y presentar, en pequeño.
+     - Las dos explicaciones largas van tras «Más información» (`mockExam.moreInfo`).
+  2. **Cuadrícula:** ya existía, plegada en un `<details>`; ahora está siempre a la vista, con el recuento debajo
+     y la actual en cian lleno.
+  3. **Resultado:**
+     - «X de Y aciertos» grande con el check, y el % debajo;
+     - por dominio, una fila compacta con el %, x/y, la barra y el peso en pequeño;
+     - el aviso de pocas preguntas sale una sola vez, encima de la lista.
+- **En curso**, como el quiz y la lección:
+  - barra propia con el título y el reloj (`useOwnBar`), y debajo «Pregunta n de N» con su barra;
+  - «Marcar para revisar» como enlace con su marcador;
+  - la confirmación sustituye a la pregunta, que se oculta sin desmontarse, con el título `confirmTitle` y la
+    acción principal arriba.
+- **Sigue distinto de la lámina:**
+  - la entrada y el resultado conservan la barra de la app;
+  - no hay «‹» durante el examen, porque no existe esa salida;
+  - las opciones llevan letra, no círculo de radio;
+  - la cuadrícula, con casillas de 44 px, tiene 7 columnas a 390 y no 10;
+  - los dominios no llevan icono propio, porque no hay un icono asignado a cada uno.
+- **Tests:**
+  - guarda nueva `fidelidad.certificacion` (4), con 4 mutaciones en rojo;
+  - cambian, declarados:
+    - `neon.certificarse`: la barra va arriba, y cada examen es una `.examCard` (la fuerte, la del simulacro);
+    - `button.listaBlanca`: entra la flecha `back` de `MockExamScreen`.
+- **Resultados:**
+  - capturas `simulacro-*` regeneradas, 32 con axe 0;
+  - Vitest 1994/1994, `tsc` 0, oxlint 0;
+  - visual completa sin regenerar: 239 en verde y 1 intermitente, `en · light · 1280 › quiz-fallo`. Falló una vez
+    con todo el contenido desplazado ~16 px y pasó al reintentar; repetida 32 veces (`--repeat-each 4`), 32/32.
+    Causa sin encontrar; queda anotada para vigilarla.
+
+## 2026-10-31 — 53.18: el resto de la app con el lenguaje neón (ADR-89)
+
+- **Decisión del dueño (ADR-89):** «procede con todo hasta el final, deja los test para el final […] toma el
+  control total y todas las decisiones». Las 25 pantallas sin maqueta se construyen sin lámina previa, con el
+  lenguaje que fijan las láminas 00–03 y D1.
+- **Cómo se hizo:**
+  - un brief del lenguaje con sus reglas: solo tokens, el botón común, halos que apaga el dial, datos reales y no
+    quitar funciones;
+  - 4 agentes en paralelo, cada uno con sus propios ficheros;
+  - Preparación la hice yo;
+  - integración, pruebas y revisión de capturas al final.
+- **Pantallas:**
+  - Onboarding, prueba de nivel (con barra propia), liga, duelo (con barra propia en curso) y perfil público;
+  - Yo, Estadísticas, Cartera, Pago y Certificado;
+  - examen de ruta, informe de dominio, evidencia, playground y proyecto (los dos con barra propia);
+  - Marketplace, Instructor, Legal, Estado, Borrar cuenta y Admin;
+  - Preparación.
+  - En todas: pieza de foco con línea y halo fuertes, una pieza 3D por pantalla principal, fichas de cifras,
+    filas-tarjeta, píldoras con la activa en cian y barras de 8 px.
+- **Cambios de comportamiento declarados:**
+  - la prueba de nivel tiene ahora una ✕ que vuelve a Hoy mientras se responde;
+  - la ✕ del duelo en curso vuelve a la lista sin cerrar nada en el servidor;
+  - en la liga hay una sola pieza de foco: el podio si estás en él y, si no, tu fila (`data-focus` en tu fila);
+  - en el examen de ruta, el «Volver» de la entrada pasa a ser la flecha «‹» de la cabecera.
+- **Incidencia durante el trabajo:** un agente usó `git stash` y `pop` unos 2 s, fuera de lo permitido. Comprobé
+  que los ficheros de los otros tres siguen con sus cambios (`git diff --stat` por fichero).
+- **Tests:**
+  - cambian, declarados:
+    - `button.listaBlanca`: las ✕ de prueba de nivel y duelo, y la «‹» del examen de ruta;
+    - `duo.resto47`: la tarjeta del marketplace en `--le-card-bg`;
+    - `neon.certificarse`: el resumen de Pago con línea fuerte;
+    - `leagueScreen.52`: la pieza de foco única, con su mutación en rojo;
+  - `quizScreen.v2` era intermitente bajo carga y queda arreglado de raíz:
+    - `data-own-bar` se espera con `waitFor`;
+    - `skills.mockReset()` en `beforeEach`, porque `clearAllMocks` no vacía la cola de `…Once` y un test cortado
+      contaminaba al siguiente;
+    - 3 pasadas seguidas en verde.
+- **Visual:**
+  - pantallas nuevas en la suite: `estadisticas`, `cartera`, `legal`, `estado` y `borrar-cuenta` (40 capturas);
+  - regeneradas, con axe 0: las 11 pantallas cambiadas o nuevas (88);
+  - corregido en Legal: a 390 px la pieza flotante partía el título en tres líneas.
+
+## 2026-10-31 — 53.19: sistema visual v3 del dueño (ADR-93)
+
+- **Decisiones aplicadas en los tokens**, que llegan así a toda la app:
+  - Manrope en local;
+  - la escala 32/24/18/16/14/12/11 y titulares a 800;
+  - la paleta;
+  - los cinco estados;
+  - la tarjeta a 20 de radio.
+- **Descartado por el dueño:** la barra superior de escritorio.
+- **Separado `--le-card`** (`#121E35`, el fondo de las tarjetas) de `--le-surface-2`. Con el valor del dueño en
+  s2, los escalones s1→s2 dejaban de distinguirse (`tokens.superficies`, 1,05:1).
+- **Tests:**
+  - cambian, declarados: `tokens.v2` (paleta, Manrope, tarjeta 20, y ahora fija también los estados y
+    `--le-card`);
+  - poner Inter y el dorado de nuevo da 2 en rojo.
+- **Coordinación:** aviso a `youthful-allen` por mensaje de que esta sesión toca los tokens y las fuentes.
+
+## 2026-11-01 — 53.20: biblioteca v3 (ADR-93)
+
+- **Las maquetas v3 del dueño** pasan de `frontend/` a `docs/design/neon/v3/`, con los nombres
+  `40-panel-inicio-escritorio.png`, `41-…` y `42-…`. Son los mismos que usa la rama `neon-v3` de `youthful-allen`.
+- **`scripts/iconos/extraer_v3.sh`** extrae de la hoja `42`:
+  - **32 objetos 3D** a `public/arte/piezas/`, a 400 px y con alfa. Las cajas salen de detectar cada objeto por
+    columnas de brillo. Los que ya existían no se repiten: cubos de cristal, tuberías y nube con rayo.
+  - **65 iconos de interfaz** en 9 familias (`nav_`, `estado_`, `cert_`, `ruta_`, `quiz_`, `contenido_`, `plan_`,
+    `social_`, `admin_`) a `public/iconos/v3/`. Las flechas anterior y siguiente no se extraen.
+  - El texto de las hojas no se copia: trae errores.
+- **Registrado:** `DecorPieceName` sube a 62 piezas y aparece `IconV3` con sus 65 iconos.
+- **Guarda `iconosPropios`:**
+  - la regla de procedencia cubre ahora `v2` y `v3` (`v2` no estaba cubierta);
+  - test nuevo de que `IconV3` y el disco coinciden;
+  - quitar un icono la pone en rojo.
+- **Comprobado:** `tsc` 0; `iconosPropios` 11/11; hojas de contactos de los dos lotes revisadas a ojo.
+
+## 2026-11-01 — 53.21: vender el resultado, no la receta (ADR-94)
+
+- **Regla del dueño:** se dice que Whetzy es adaptativo y qué consigue el alumno; no se publica cómo funciona.
+  Las limitaciones sí.
+- **Landing:**
+  - texto del dueño en ES y EN: «No solo estudies. Sabe dónde estás.», «Aprende. Demuestra. Evoluciona.» y
+    «No te vendemos la ilusión de estar listo»;
+  - orden hero → preparación adaptativa → evaluación → certificaciones → precios → filosofía → confianza;
+  - sección nueva de evaluación, con los tres estados por dominio, que también arregla un marcador del
+    prerender que ya fallaba en `master` («Evidencia insuficiente»);
+  - segundo botón del hero, «Explora las certificaciones», que baja a `#certs` sin pedir cuenta;
+  - fuera el «75 %» y la tarjeta «Algoritmos publicados», que pasa a «Qué puede y qué no puede concluir».
+- **`/evidence`:** reescrita como página de transparencia (qué mide, qué no puede concluir, de dónde salen las
+  preguntas y dónde vamos por detrás). Fuera inventario de modelos, parámetros, calibración, benchmark y
+  simulador (`lib/engineSim.ts` y su test).
+- **Otros textos:** informe de dominio, preparación y política de privacidad sin nombres de modelo (la política
+  es texto legal: ADR-55, declarado en el PR), y las claves huérfanas de Elo en Hoy y Perfil.
+- **Blog:** decisión del dueño, reescribir. Los dos artículos de la receta se rehacen en ES y EN con slug nuevo
+  (`how-whetzy-adapts`, `reviews-at-the-right-time`); la comparativa deja de nombrar BKT y FSRS. Las URLs
+  antiguas dejan de existir.
+- **Para compartir:** título, `og:` y `twitter:` de `index.html` y la imagen `og-image.png`, que se regenera con
+  el nuevo `SOLO_OG=1` de `generate-icons.mjs` sin tocar el icono ni el logo oficiales.
+- **Tests:**
+  - guarda nueva `publicCopy.sinReceta` (6 + blog), con mutación en rojo;
+  - `evidenceScreen.i18n` reescrita;
+  - cambian, declarados:
+    - `adr60.sinPorcentajeDelModelo`: la landing ya no enseña el 75 %;
+    - `landing.evidencia`: «Empieza gratis» ×4 y la nota anuncia la prueba de nivel;
+    - `neon.entrada`: dos acciones en el hero;
+    - `blogContent.parse`: el slug nuevo.
+
+## 2026-11-01 — 53.22: Inicio de escritorio (panel 40) y primeras piezas v3
+
+- **Inicio a ancho de escritorio (≥ 64 rem), distinto del móvil** (decisión del dueño del 2026-10-31; el móvil no
+  cambia). Rejilla de tres filas con los mismos datos y componentes:
+  1. «Tu preparación» (saludo, título, ruta y la pieza 3D) junto a «Hoy toca»;
+  2. «Tu estado» a todo el ancho, con el progreso por dominio ya abierto y los dominios en cuadrícula de tarjetas;
+  3. racha y misiones.
+  - Inicio pide el ancho con `useWide` (`data-wide` en `<html>`, que `global.css` traduce en 76 rem); en móvil, los
+    dominios siguen plegados.
+  - **Sin barra superior de escritorio** (descartada por el dueño): la barra inferior de 5 sigue.
+- **No se copia del panel 40:**
+  - el «tiempo estimado» y los «dominios pendientes / habilidades por reforzar», porque no hay dato de tiempo ni el
+    cálculo existe todavía (ADR-60: nada inventado);
+  - las 7 pestañas y «Tienda» (el dueño fijó 5).
+- **Piezas v3 en sus pantallas:**
+  - `quiz_marcar` en «Marcar para revisar» del examen;
+  - el trofeo en el vacío de logros del perfil;
+  - la lupa en «sin resultados» del buscador de rutas.
+  - Sigue sin tocar `AdminScreen`, que lleva la sesión «Panel».
+- **Tests:** guarda nueva `fidelidad.inicioEscritorio` (4), con 2 mutaciones en rojo (sin `useWide` y sin la
+  rejilla). Capturas regeneradas con axe: `hoy*` (a 1280 cambian), `simulacro-*` y `perfil`, 64 en verde.
+
+## 2026-11-01 — 53.22: lo que el CI real encontró (primer `e2e` con runners desde el 1-oct)
+
+El `e2e` del #391 (que ahora corre de verdad: 235 en verde, 13 en rojo) destapó regresiones que Vitest y la
+suite visual no ven, y que venían de las olas anteriores (#384, #388) y de esta:
+
+| Prueba | Causa | Arreglo |
+|---|---|---|
+| `axe-rutas` · `/_ui` (oscuro) | el borde v3 `#1D477A` como fondo del badge «muted» dejaba el texto a 3,53:1 | badge `muted` sobre `--le-s3` (5,34:1) |
+| `axe-rutas` · marketplace (claro) | `brand-text` sobre `s2` en claro: 4,39:1 | insignia sobre `--le-s1` (5,15:1) |
+| `catalogo-campos` (×2) | esperaba la pestaña «Certificaciones»; desde el #384 es un botón de la fila única | la prueba usa el botón y comprueba que suelta el campo |
+| `correoAlta`, `landing-movil` (×3) | buscaban el botón «Crea tu cuenta y haz la prueba de nivel»; ahora es «Empieza gratis» (ADR-94) | las pruebas buscan «Empieza gratis» dentro del hero; medido a 390 px: demo en y=649, botón termina en y=431 |
+| `entrada` (prueba de nivel) | el punto lleno tenía solo `background-image` (degradado): `background-color` transparente | `background-color: var(--le-brand)` debajo del degradado |
+| `offline` | la tarjeta de respuesta es `role="status"` desde el quiz de la 53.18 y la prueba esperaba un único estado | la prueba excluye `feedback-panel` |
+| `screen-history` | «¿Salir?» sustituye a la pregunta (lámina 02): ya no está visible | la prueba comprueba que sigue montada (`toBeAttached`) |
+| `touchTargets` · `/landing` | el enlace de marca medía 36 px de alto y «Inicio» 30 px de ancho | `min-height` y `min-width` de 44 px |
+
+- Un 14.º, `axe-rutas` · `/checkout?plan=pro` (claro), salió **intermitente** (pasó al reintentar): redirección
+  durante la carga, no tocada por esta oleada.
+- **Nada de esto se podía ver antes:** el CI no tenía runners. Ver ahora los resultados es lo que importa; el
+  comentario del PR que decía «el CI no tiene runner» ya no vale.
+
+## 2026-11-01 — Command Center fusionado (#363) y serie 54 registrada (ADR-95)
+
+- **Fusionado por el dueño** (merge `86ecfc1e`, 14:46 UTC): la Fase 0 (seis defectos del panel de administración), el escritorio de módulos en ventanas, el Content Studio (explorar, validar, previsualizar y preparar borradores como parche `git apply`; **no escribe nunca**), Academic Intelligence (calibración del motor y preguntas por versión, solo lectura) y el nivel 2 sin servidores huérfanos. Detalle y evidencia: la descripción del PR y `docs/COMMAND_CENTER.md`.
+- **Qué se vio y qué no.** CI de GitHub sobre `4839b20e`: `backend` verde (suite entera), `android` verde; `frontend` rojo solo por `check-prerender` y `e2e` con 244 pasados y 9 rojos que ya fallaban en `master`. **No se vio:** la regresión visual (el contenedor no tiene el Chromium de Playwright 1.64) ni el nivel 2 local sobre el commit final (el contenedor se reinició dos veces).
+- **Decisiones del dueño (ADR-95):** modelo B rechazado (sin permisos de escritura sobre producción ni PR desde el panel); contabilidad, SEO y experimentos pospuestos hasta tener fuentes verificables; costes de IA con instrumentación prioritaria y sin inventar precios ni históricos.
+- **Serie 54 registrada:** 54.1 (registro de llamadas a un LLM) y 54.2 (su lectura en Operación) en TODO; 54.3–54.6 en `HUMAN-BLOCKED`. El ADR-94 ya lo había tomado la serie 53 ese día, de modo que estas decisiones son el **ADR-95**.
+- **Regresión mía en `master`, corregida.** Al fusionarse, el #363 dejó `publicCopy.sinReceta` en rojo: el ADR-94 (serie 53) llegó a `master` después de la base de mi rama, y mis textos `command.*` nombran el Elo y BKT. No lo vi porque mi último vitest completo era anterior. El guard exime ahora `command` (el panel del dueño, ADR-94 #6) y un test nuevo falla si una pantalla de fuera del panel usa una clave `command.*`.
+- **Aviso:** `AUTONOMOUS_STATE.md` queda a 19 bytes de su tope de 60 KB. La próxima fila que se añada exige archivar antes algo del ledger.
+
+## 2026-11-01 — 54.1: registro de las llamadas a un LLM (ADR-95)
+
+- **Qué hay.** Tabla `llm_calls` (migración `20261101_llm_calls`, HEAD 75) y `app/services/ai/telemetry.py`: cada intento contra un proveedor deja proveedor, modelo, tokens de entrada y salida, latencia y resultado, también los timeouts/5xx que antes se tragaban, las llamadas canceladas y el presupuesto agotado. **Sin `user_id` y sin el texto del prompt ni de la respuesta.** Lo que se desconoce es `NULL`, nunca 0.
+- **Coste solo con precio verificable.** `app/data/llm_prices.json` se entrega **vacío**: no se ha escrito ningún precio de memoria. Una entrada sin fuente https, fecha de verificación no futura o con precios inválidos se descarta. Hasta que el dueño aporte uno con su fuente, `cost_usd` es `NULL`.
+- **Revisión adversaria independiente** (Sonnet) antes del push: 13 hallazgos, ninguno bloqueante. Reproduje los tres graves con un probe propio y los corregí: una llamada cancelada no dejaba fila; un cierre del bucle perdía los registros en vuelo (ahora `lifespan` los vacía al apagar); un precio absurdo hacía fallar `build()` y se perdía la fila entera (ahora solo se pierde el coste). También: tope de registros en vuelo, redirecciones como `http_other`, un recuento de tokens en texto de dígitos sigue contando para el cupo, caché de precios por día, y cinco tests que no protegían lo que decían.
+- **Mutaciones:** 29 guardas rotas a propósito, 29 detectadas. Una sobrevivió en la primera pasada (el entero para el cupo) y otra más la destapó el revisor (el rango del coste).
+- **Sin resolver, por decisión o por límite:** no hay purga de `llm_calls`; un precio ya verificado no caduca solo; el código no puede distinguir un precio verdadero de uno con formato válido pero inventado; eso lo responde el PR que lo añada, con su fuente.

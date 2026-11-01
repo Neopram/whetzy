@@ -1,0 +1,4 @@
+{
+  "_comment": "Precios de LLM verificables (ADR-95 #3). VACÍO a propósito: no se escribe ningún precio de memoria. Cada entrada exige provider, model, input_usd_per_mtok, output_usd_per_mtok (USD por millón de tokens), source_url (https), verified_on (fecha ISO no futura) y valid_from (fecha ISO). Sin una entrada válida, el coste de la llamada queda en NULL. Lo rellena el dueño con su fuente; app/services/ai/llm_prices.py descarta lo que no cumpla y test_llm_prices.py falla si el fichero trae una entrada inválida.",
+  "prices": []
+}

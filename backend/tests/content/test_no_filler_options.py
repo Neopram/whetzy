@@ -62,9 +62,9 @@ BASELINE = {
     "track13_cybersecurity": 4,
     "track14_frontend": 232,
     "track16_algoritmos": 1,
-    "track44_azure_fundamentals": 106,
-    "track45_azure_ai": 97,
-    "track46_azure_data": 135,
+    "track44_azure_fundamentals": 32,  # 2026-10-31: relleno de plantilla reescrito en sitio (39.44, lotes 4 a 4c)
+    "track45_azure_ai": 39,  # 2026-10-31: ídem (39.44)
+    "track46_azure_data": 106,  # 2026-10-31: ídem (39.44)
 }
 
 
