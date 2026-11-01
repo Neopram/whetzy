@@ -27,7 +27,7 @@ lo exige: el resumen cuadra con las filas y todo `.md` vivo tiene la suya. Antes
 | histórico | 84 |
 | legal | 39 |
 | obsoleto | 6 |
-| **Total** | **228** |
+| **Total** | **229** |
 
 ## Raíz del repo y otras carpetas
 
