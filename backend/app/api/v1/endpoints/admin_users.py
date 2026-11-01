@@ -24,10 +24,12 @@ from app.api.v1.endpoints.auth import require_outbound_email, send_verification_
 from app.core.db import get_db
 from app.core.security_middleware import client_ip
 from app.models.admin import AdminActionLog, GDPRRequest
-from app.models.auth import AuditLog, LoginAttempt, RefreshToken
+from app.models.auth import AuditLog, LoginAttempt, RefreshToken, UserSession
 from app.models.exam import CertificationPurchase
 from app.models.session import Response, StudySession
 from app.models.user import User, UserSkillState
+from app.services import account_lifecycle
+from app.services.account_lifecycle import StatusLabel
 
 router = APIRouter()
 # `GET /admin/action-log`: la pestaña «Registro» (44.3). Router aparte porque
@@ -50,16 +52,12 @@ def mask_email(email: str) -> str:
     return f"{local[:keep]}***@{domain}"
 
 
-def _status(u: User) -> Literal["active", "suspended"]:
-    return "active" if u.is_active else "suspended"
-
-
 class UserListItem(BaseModel):
     id: uuid.UUID
     username: str
     email_masked: str
     created_at: datetime
-    status: Literal["active", "suspended"]
+    status: StatusLabel
 
 
 class UserListPage(BaseModel):
@@ -94,11 +92,12 @@ async def search_users(
             .limit(PAGE_SIZE)
         )
     ).scalars().all()
+    states = await account_lifecycle.account_states(db, list(rows))
     return UserListPage(
         items=[
             UserListItem(
                 id=u.id, username=u.username, email_masked=mask_email(u.email),
-                created_at=u.created_at, status=_status(u),
+                created_at=u.created_at, status=states[u.id].label,
             )
             for u in rows
         ],
@@ -165,8 +164,10 @@ async def user_detail(
             "email": u.email,
             "email_verified": u.email_verified,
             "language": u.language,
-            "status": _status(u),
+            "status": (await account_lifecycle.account_state(db, u)).label,
+            "suspended_at": u.suspended_at,
             "role": u.role,
+            "is_internal": u.is_internal,
             "created_at": u.created_at,
             "last_active": u.last_active,
         },
@@ -205,7 +206,11 @@ async def user_detail(
 
 # ── B4: acciones (44.2) ──────────────────────────────────────────────────────
 
-Action = Literal["resend_verification", "close_sessions", "unlock", "grant_plan", "suspend", "reactivate"]
+Action = Literal[
+    "resend_verification", "close_sessions", "unlock", "grant_plan", "suspend", "reactivate",
+    # P0-D: cuenta de pruebas o del equipo, fuera de las métricas de negocio.
+    "mark_internal", "unmark_internal",
+]
 
 
 class ActionRequest(BaseModel):
@@ -226,6 +231,10 @@ async def _close_sessions(db: AsyncSession, u: User) -> None:
     """Invalida los tokens de acceso (`jwt_version`) y revoca los de refresco."""
     u.jwt_version += 1
     await db.execute(update(RefreshToken).where(RefreshToken.user_id == u.id).values(revoked=True))
+    # B8: que Ajustes tampoco las siga listando como abiertas.
+    await db.execute(
+        update(UserSession).where(UserSession.user_id == u.id, UserSession.revoked.is_(False)).values(revoked=True)
+    )
 
 
 @router.post("/{user_id}/actions/{action}")
@@ -266,24 +275,21 @@ async def user_action(
         if u.id == owner.id:
             # Suspenderse a uno mismo cierra la única puerta del back-office.
             raise HTTPException(status_code=status.HTTP_409_CONFLICT, detail="cannot_suspend_self")
-        u.is_active = False
+        try:
+            state = await account_lifecycle.suspend(db, u, payload.reason)
+        except account_lifecycle.LifecycleError as exc:
+            raise HTTPException(status_code=status.HTTP_409_CONFLICT, detail=exc.code)
         await _close_sessions(db, u)
-    else:  # reactivate
-        u.is_active = True
-        # Si la cuenta tenía un borrado pendiente, reactivarla sin cancelarlo la
-        # dejaba viva 30 días y purgada después (2026-10-31). «Reactivar» es
-        # «esta cuenta vuelve»: el borrado se cancela y queda en los datos.
-        pending = await db.scalar(
-            select(GDPRRequest).where(
-                GDPRRequest.user_id == u.id,
-                GDPRRequest.request_type == "deletion",
-                GDPRRequest.status == "pending",
-            )
-        )
-        if pending is not None:
-            pending.status = "cancelled"
-            pending.completed_at = datetime.now(UTC)
-            data["deletion_cancelled"] = str(pending.id)
+        data["status"] = state.label
+    elif action in ("mark_internal", "unmark_internal"):
+        u.is_internal = action == "mark_internal"
+        data["is_internal"] = u.is_internal
+    else:  # reactivate: levanta la suspensión; un borrado pedido sigue (B4)
+        try:
+            state = await account_lifecycle.reactivate(db, u)
+        except account_lifecycle.LifecycleError as exc:
+            raise HTTPException(status_code=status.HTTP_409_CONFLICT, detail=exc.code)
+        data["status"] = state.label
 
     db.add(
         AdminActionLog(

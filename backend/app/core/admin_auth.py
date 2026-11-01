@@ -20,11 +20,14 @@ from __future__ import annotations
 
 import hashlib
 import hmac
+import logging
 import time
 
 from fastapi import Header, HTTPException, Request, status
 
 from app.core.config import settings
+
+logger = logging.getLogger("whetzy.admin_key")
 
 _CLOCK_SKEW_SECONDS = 300
 _NONCE_WINDOW_SECONDS = 600
@@ -36,6 +39,27 @@ def _prune_nonces() -> None:
     expired = [k for k, t in _seen_nonces.items() if t < cutoff]
     for k in expired:
         del _seen_nonces[k]
+
+
+def static_key_matches(provided: str | None, request: Request) -> bool:
+    """`X-Admin-Key` en claro (ADR-39: solo las rutas de ingesta de scripts).
+
+    P0-B (2026-11-01): comparación en tiempo constante (antes `!=`, que deja
+    medir cuántos caracteres acierta un intento) y un registro de cada uso, el
+    bueno y el malo, con método, ruta e IP; nunca la clave. Sin clave
+    configurada no abre nada."""
+    from app.core.security_middleware import client_ip
+
+    key = settings.CONTENT_ADMIN_KEY
+    ok = bool(key) and bool(provided) and hmac.compare_digest(
+        (provided or "").encode(), key.encode()
+    )
+    log = logger.info if ok else logger.warning
+    log(
+        "admin_key_%s method=%s path=%s ip=%s",
+        "ok" if ok else "rejected", request.method, request.url.path, client_ip(request),
+    )
+    return ok
 
 
 def _verify_hmac(

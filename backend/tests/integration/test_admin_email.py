@@ -14,7 +14,6 @@ from app.core.security import create_access_token
 
 ADMIN = "/api/v1/admin"
 
-
 def _h(user) -> dict[str, str]:
     return {"Authorization": f"Bearer {create_access_token(user.id)}"}
 

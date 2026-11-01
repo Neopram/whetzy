@@ -1869,12 +1869,15 @@ export const profiles = {
 // Solo el dueño con la verificación en dos pasos activa: sin ella, 403 con
 // `detail: '2fa_required'`.
 
+/** Estado del ciclo de vida de una cuenta (backend `account_lifecycle.StatusLabel`). */
+export type AdminAccountStatus = 'active' | 'suspended' | 'deletion_pending' | 'suspended_deletion_pending' | 'purged';
+
 export interface AdminUserListItem {
   id: string;
   username: string;
   email_masked: string;
   created_at: string;
-  status: 'active' | 'suspended';
+  status: AdminAccountStatus;
 }
 
 export interface AdminUserDetail {
@@ -1885,7 +1888,9 @@ export interface AdminUserDetail {
     email: string;
     email_verified: boolean;
     language: string;
-    status: 'active' | 'suspended';
+    status: AdminAccountStatus;
+    /** P0-D: cuenta de pruebas o del equipo, fuera de las cifras de negocio. */
+    is_internal?: boolean;
     role: string;
     created_at: string;
     last_active: string | null;
@@ -1913,7 +1918,8 @@ export interface AdminUserDetail {
 }
 
 export type AdminUserAction =
-  | 'resend_verification' | 'close_sessions' | 'unlock' | 'grant_plan' | 'suspend' | 'reactivate';
+  | 'resend_verification' | 'close_sessions' | 'unlock' | 'grant_plan' | 'suspend' | 'reactivate'
+  | 'mark_internal' | 'unmark_internal';
 
 export interface AdminLogItem {
   id: number;
@@ -1953,6 +1959,8 @@ export interface AdminEngagement {
 }
 export interface AdminMrr {
   month: string; mrr: number; active_subscriptions: number;
+  /** P0-D: en prueba no cobran; no cuentan en el MRR y se dicen aparte. */
+  trialing_subscriptions: number;
   by_tier: Record<string, number>; source: string; billing_provider: string; billing_mode: string; status: string;
 }
 /** `conversion_rate` y `churn_rate` son fracciones (0–1), no porcentajes. */
@@ -2058,8 +2066,12 @@ export const adminData = {
   authEvents: () => request<AdminAuthEvents>('/admin/security/auth-events?limit=50'),
   lockouts: () => request<AdminLockouts>('/admin/security/lockouts'),
   deletions: () => request<AdminDeletions>('/admin/gdpr/deletions?status=pending'),
-  cancelDeletion: (userId: string) =>
-    request<{ id: string; status: string }>(`/admin/gdpr/deletions/${userId}/cancel`, { method: 'POST' }),
+  /** P0-A (2026-11-01): exige 2FA del dueño y un motivo, que queda en el registro. */
+  cancelDeletion: (userId: string, reason: string) =>
+    request<{ id: string; status: string; reactivated: boolean }>(
+      `/admin/gdpr/deletions/${userId}/cancel`,
+      { method: 'POST', body: JSON.stringify({ reason }) },
+    ),
 };
 
 /** Bandeja de reportes entre alumnos (App Store 1.2): solo el dueño, con 2FA. */
@@ -2070,7 +2082,7 @@ export interface AdminReportItem {
   created_at: string;
   resolved_at: string | null;
   reporter: { id: string; username: string };
-  reported: { id: string; username: string; display_name: string; status: 'active' | 'suspended'; open_reports: number };
+  reported: { id: string; username: string; display_name: string; status: AdminAccountStatus; open_reports: number };
 }
 
 export type AdminReportState = 'open' | 'resolved';

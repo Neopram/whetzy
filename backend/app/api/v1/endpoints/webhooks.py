@@ -265,3 +265,14 @@ async def _apply_refund(db: AsyncSession, data: dict[str, Any]) -> None:
         if user is not None and paddle_billing.revoke_refunded_subscription(user):
             await db.commit()
             logger.info("Plan retirado por reembolso Paddle sub=%s txn=%s", subscription_id, txn_id)
+            # P0-D (2026-11-01): retirar el plan aquí no paraba la suscripción en
+            # Paddle: en la renovación volvía a cobrar y su `subscription.updated`
+            # devolvía el plan. Se cancela en el acto, después del commit (el plan
+            # ya está retirado pase lo que pase con la llamada). Si Paddle no la
+            # acepta no se responde 500: el evento ya consta como aplicado y el
+            # reintento no la volvería a pedir; queda en el log para el titular.
+            if not await paddle_billing.cancel_subscription(str(subscription_id), immediately=True):
+                logger.error(
+                    "paddle_cancel_after_refund_failed sub=%s txn=%s: cancélala a mano en Paddle",
+                    subscription_id, txn_id,
+                )
