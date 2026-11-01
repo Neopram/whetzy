@@ -1956,7 +1956,11 @@ export interface AdminEngagement {
 }
 export interface AdminMrr {
   month: string; mrr: number; active_subscriptions: number;
-  by_tier: Record<string, number>; source: string; stripe_mode: string; status: string;
+  /** P0-D: en prueba no cobran; no cuentan en el MRR y se dicen aparte. */
+  trialing_subscriptions: number;
+  by_tier: Record<string, number>; source: string; stripe_mode: string;
+  /** P0-D: modo del raíl que cobra (Paddle); decide `status`. */
+  billing_mode: string; status: string;
 }
 /** `conversion_rate` y `churn_rate` son fracciones (0–1), no porcentajes. */
 export interface AdminConversions { registered: number; conversions: number; conversion_rate: number | null }

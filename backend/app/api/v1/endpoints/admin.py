@@ -9,7 +9,7 @@ from typing import Any, Literal
 
 from fastapi import APIRouter, Depends, HTTPException, Query, Request, status
 from pydantic import BaseModel, Field, field_validator
-from sqlalchemy import desc, func, select
+from sqlalchemy import and_, desc, func, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.config import settings
@@ -24,7 +24,7 @@ from app.models.economy import CreditLedger, CreditReasonEnum, Referral
 from app.models.question_report import QuestionReport
 from app.models.session import Response, StudySession
 from app.models.user import User
-from app.services import account_lifecycle
+from app.services import account_lifecycle, paddle_billing
 
 logger = logging.getLogger("whetzy.admin")
 
@@ -570,6 +570,35 @@ def _stripe_mode() -> str:
     return "live" if key.startswith("sk_live_") else "test"
 
 
+# P0-D (2026-11-01): una sola definición de «de pago» y de «cliente» para todas
+# las cifras de negocio del panel (MRR, de pago, conversión, bajas, KPI).
+# Antes contaban también las suscripciones en prueba, que no han cobrado nada,
+# y la cuenta del dueño.
+PAYING_STATUSES: tuple[str, ...] = ("active",)
+
+
+def _paying() -> Any:
+    return User.subscription_status.in_(PAYING_STATUSES)
+
+
+def _real_users() -> Any:
+    """Fuera el dueño (por su rol) y las cuentas marcadas internas (pruebas, equipo)."""
+    return and_(User.role != "owner", User.is_internal.is_(False))
+
+
+def _billing_mode() -> str:
+    """Modo del raíl que cobra de verdad, Paddle (H.29): sin secreto del webhook
+    no llega ningún cobro; con él, `PADDLE_ENVIRONMENT` dice si es real. El modo
+    de Stripe (`stripe_mode`) se sigue devolviendo, pero ya no decide `status`."""
+    if not paddle_billing.configured():
+        return "unconfigured"
+    return "live" if settings.PADDLE_ENVIRONMENT == "production" else "test"
+
+
+def _billing_status() -> str:
+    return "live" if _billing_mode() == "live" else "test_mode"
+
+
 def _price_for(tier: str | None) -> float:
     return {
         "plus": settings.PLAN_PRICE_PLUS_USD,
@@ -597,18 +626,25 @@ async def get_revenue_mrr(
     Returns real zeros while nobody has subscribed — never a constant.
     """
     query = select(User.subscription_tier, func.count()).where(
-        User.subscription_status.in_(("active", "trialing"))
+        _paying(), _real_users()
     )
     query = _segment_filter(query, segment).group_by(User.subscription_tier)
     rows = (await db.execute(query)).all()
 
     by_tier = {tier or "unknown": count for tier, count in rows}
     mrr = round(sum(_price_for(tier) * count for tier, count in rows), 2)
+    trialing_q = _segment_filter(
+        select(func.count()).select_from(User)
+        .where(User.subscription_status == "trialing", _real_users()),
+        segment,
+    )
+    trialing = (await db.execute(trialing_q)).scalar() or 0
 
     return {
         "month": month or datetime.now(UTC).strftime("%Y-%m"),
         "mrr": mrr,
         "active_subscriptions": sum(by_tier.values()),
+        "trialing_subscriptions": trialing,
         "by_tier": by_tier,
         "price_table_usd": {
             "plus": settings.PLAN_PRICE_PLUS_USD,
@@ -618,7 +654,8 @@ async def get_revenue_mrr(
         "segment": segment,
         "source": "db",
         "stripe_mode": _stripe_mode(),
-        "status": "test_mode" if _stripe_mode() != "live" else "live",
+        "billing_mode": _billing_mode(),
+        "status": _billing_status(),
     }
 
 
@@ -632,7 +669,7 @@ async def get_revenue_conversions(
     cutoff = datetime.now(UTC) - timedelta(days=range_days)
 
     registered_q = _segment_filter(
-        select(func.count()).select_from(User).where(User.created_at >= cutoff), segment
+        select(func.count()).select_from(User).where(User.created_at >= cutoff, _real_users()), segment
     )
     registered = (await db.execute(registered_q)).scalar() or 0
 
@@ -640,7 +677,7 @@ async def get_revenue_conversions(
         select(func.count())
         .select_from(User)
         .where(User.created_at >= cutoff)
-        .where(User.subscription_status.in_(("active", "trialing"))),
+        .where(_paying(), _real_users()),
         segment,
     )
     converted = (await db.execute(converted_q)).scalar() or 0
@@ -653,7 +690,8 @@ async def get_revenue_conversions(
         "segment": segment,
         "source": "db",
         "stripe_mode": _stripe_mode(),
-        "status": "test_mode" if _stripe_mode() != "live" else "live",
+        "billing_mode": _billing_mode(),
+        "status": _billing_status(),
     }
 
 
@@ -685,7 +723,7 @@ async def get_revenue_churn(
     active_q = _segment_filter(
         select(func.count())
         .select_from(User)
-        .where(User.subscription_status.in_(("active", "trialing"))),
+        .where(_paying(), _real_users()),
         segment,
     )
     active = (await db.execute(active_q)).scalar() or 0
@@ -699,7 +737,8 @@ async def get_revenue_churn(
         "segment": segment,
         "source": "db",
         "stripe_mode": _stripe_mode(),
-        "status": "test_mode" if _stripe_mode() != "live" else "live",
+        "billing_mode": _billing_mode(),
+        "status": _billing_status(),
     }
 
 
@@ -1168,20 +1207,20 @@ async def get_kpi_dashboard(
     """
     now = datetime.now(UTC)
 
-    total_q = select(func.count(User.id))
+    total_q = select(func.count(User.id)).where(_real_users())
     if segment != "all":
         total_q = total_q.where(User.language == segment)
     total = (await db.execute(total_q)).scalar() or 0
 
     paying_q = select(func.count(User.id)).where(
-        User.subscription_status.in_(("active", "trialing"))
+        _paying(), _real_users()
     )
     if segment != "all":
         paying_q = paying_q.where(User.language == segment)
     paying = (await db.execute(paying_q)).scalar() or 0
 
     mrr_q = select(User.subscription_tier, func.count()).where(
-        User.subscription_status.in_(("active", "trialing"))
+        _paying(), _real_users()
     )
     if segment != "all":
         mrr_q = mrr_q.where(User.language == segment)
@@ -1225,9 +1264,9 @@ async def get_kpi_dashboard(
         return None if total == 0 else v
 
     kpis = {
-        "registered":    {"value": _val_or_none(total), "query": "SELECT count(*) FROM users", "objectives": _KPI_OBJECTIVES["registered"]},
-        "paying":        {"value": _val_or_none(paying), "query": "SELECT count(*) FROM users WHERE subscription_status IN ('active','trialing')", "objectives": _KPI_OBJECTIVES["paying"]},
-        "mrr_usd":       {"value": _val_or_none(mrr), "query": "SUM(tier_price) WHERE subscription_status IN ('active','trialing')", "objectives": _KPI_OBJECTIVES["mrr_usd"]},
+        "registered":    {"value": _val_or_none(total), "query": "SELECT count(*) FROM users WHERE role <> 'owner' AND NOT is_internal", "objectives": _KPI_OBJECTIVES["registered"]},
+        "paying":        {"value": _val_or_none(paying), "query": "SELECT count(*) FROM users WHERE subscription_status = 'active' AND role <> 'owner' AND NOT is_internal", "objectives": _KPI_OBJECTIVES["paying"]},
+        "mrr_usd":       {"value": _val_or_none(mrr), "query": "SUM(tier_price) WHERE subscription_status = 'active' AND role <> 'owner' AND NOT is_internal", "objectives": _KPI_OBJECTIVES["mrr_usd"]},
         "retention_d30": {"value": d30, "query": "users created>=30d ago with session in last 7d / total eligible", "objectives": _KPI_OBJECTIVES["retention_d30"]},
         "nps":           {"value": None, "query": "no NPS survey model yet", "objectives": _KPI_OBJECTIVES["nps"]},
         "k_factor":      {"value": k_factor, "query": "completed_referrals / total_users", "objectives": _KPI_OBJECTIVES["k_factor"]},

@@ -142,6 +142,10 @@ class User(Base):
 
         return self.is_admin or self.is_owner or user_meets_tier(self, "creator")
     role: Mapped[str] = mapped_column(String(32), default="user", nullable=False)
+    # P0-D (2026-11-01): cuenta de pruebas o del equipo. No cuenta en las métricas
+    # de negocio del panel (MRR, de pago, conversión, bajas). La marca el titular
+    # (acción `mark_internal`); el dueño queda fuera siempre por su rol.
+    is_internal: Mapped[bool] = mapped_column(Boolean, default=False, server_default=false(), nullable=False)
 
     # Onboarding (24.3 / 34.11): índice de la opción elegida en cada pregunta
     # de segmento (0-2). NULL = no respondido. Se usa para decidir el primer

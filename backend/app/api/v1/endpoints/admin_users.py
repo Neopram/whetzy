@@ -165,6 +165,7 @@ async def user_detail(
             "status": (await account_lifecycle.account_state(db, u)).label,
             "suspended_at": u.suspended_at,
             "role": u.role,
+            "is_internal": u.is_internal,
             "created_at": u.created_at,
             "last_active": u.last_active,
         },
@@ -203,7 +204,11 @@ async def user_detail(
 
 # ── B4: acciones (44.2) ──────────────────────────────────────────────────────
 
-Action = Literal["resend_verification", "close_sessions", "unlock", "grant_plan", "suspend", "reactivate"]
+Action = Literal[
+    "resend_verification", "close_sessions", "unlock", "grant_plan", "suspend", "reactivate",
+    # P0-D: cuenta de pruebas o del equipo, fuera de las métricas de negocio.
+    "mark_internal", "unmark_internal",
+]
 
 
 class ActionRequest(BaseModel):
@@ -270,6 +275,9 @@ async def user_action(
             raise HTTPException(status_code=status.HTTP_409_CONFLICT, detail=exc.code)
         await _close_sessions(db, u)
         data["status"] = state.label
+    elif action in ("mark_internal", "unmark_internal"):
+        u.is_internal = action == "mark_internal"
+        data["is_internal"] = u.is_internal
     else:  # reactivate: levanta la suspensión; un borrado pedido sigue (B4)
         try:
             state = await account_lifecycle.reactivate(db, u)

@@ -261,7 +261,7 @@ function RevenueTab({ range, segment, guard }: TabProps) {
   const [mrr, conv, churn] = s.data;
   return (
     <>
-      <Section title={t('producto:adminPanel.revenue.mrr', { month: mrr.month })} note={t('producto:adminPanel.revenue.source', { source: label('source', mrr.source), mode: label('stripeMode', mrr.stripe_mode), status: label('billing', mrr.status) })}>
+      <Section title={t('producto:adminPanel.revenue.mrr', { month: mrr.month })} note={t('producto:adminPanel.revenue.source', { source: label('source', mrr.source), trialing: mrr.trialing_subscriptions, mode: label('stripeMode', mrr.billing_mode), status: label('billing', mrr.status) })}>
         <Grid>
           <Stat label={t('admin.metrics.mrr')} value={money(mrr.mrr)} />
           <Stat label={t('producto:adminPanel.revenue.subs')} value={num(mrr.active_subscriptions)} />

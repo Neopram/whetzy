@@ -1,6 +1,9 @@
-"""Base WHETZY 2036 (P0 + P1): ciclo de vida de la cuenta.
+"""Base WHETZY 2036 (P0 + P1): ciclo de vida de la cuenta y cuentas internas.
 
 Una sola migración para toda la tanda (una migración por PR, SESIONES §5).
+
+P0-D, métricas: `users.is_internal` (cuentas de pruebas o del equipo, fuera de
+las métricas de negocio). Falso para todas al migrar.
 
 P0-A, ciclo de vida: `users.suspended_at` y `suspended_reason`. Hasta ahora la
 suspensión y el borrado pendiente compartían `is_active=False`; ahora la
@@ -25,6 +28,9 @@ depends_on = None
 
 
 def upgrade() -> None:
+    op.add_column(
+        "users", sa.Column("is_internal", sa.Boolean(), server_default=sa.false(), nullable=False)
+    )
     op.add_column("users", sa.Column("suspended_at", sa.DateTime(timezone=True), nullable=True))
     op.add_column("users", sa.Column("suspended_reason", sa.String(length=500), nullable=True))
     op.execute(
@@ -43,3 +49,4 @@ def upgrade() -> None:
 def downgrade() -> None:
     op.drop_column("users", "suspended_reason")
     op.drop_column("users", "suspended_at")
+    op.drop_column("users", "is_internal")
