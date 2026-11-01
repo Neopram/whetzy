@@ -41,6 +41,7 @@
 
 | Serie | Nombre | DONE/Total | % | Abiertas |
 |---|---|---|---|---|
+| 54 | Command Center: costes de IA y módulos futuros con fuente verificable | 0/6 | 0 % | 54.1, 54.2, 54.3, 54.4, 54.5, 54.6 |
 | 53 | Whetzy idéntico a las maquetas neón | 9/19 | 47 % | 53.9, 53.10, 53.11, 53.12, 53.13, 53.14 +4 |
 | 52 | La interfaz al nivel gráfico de las referencias | 3/8 | 38 % | 52.2, 52.4, 52.5, 52.6, 52.7 |
 | 51 | El motor medido y mejorado, solo con código | 6/7 | 86 % | 51.4 |
@@ -585,6 +586,19 @@ uno. Sin H.11 y H.SEED, nada de esta serie existe para un usuario.
 | 53.18 | **1** | Fidelidad por pantalla (ADR-88): cada pantalla idéntica a su maqueta, con la comparación lado a lado; las que no tienen maqueta, con la maqueta del dueño o una derivada y aprobada | DOING — con maqueta: D1, Hoy, Rutas, Practicar, Quiz, Lección y Simulacro (#384, #387); sin maqueta, las 25 con el lenguaje neón (ADR-89), en PR | comparación en el PR; axe 0 |
 | 53.16 | **2** | Repaso v2 de 53.1–53.8: lo que no llegue solo por tokens y componentes | TODO | visual sin regresiones |
 | 53.17 | **2** | Efectos por flujo (ADR-87 #8 y #10) tras el dial y `prefers-reduced-motion` | TODO | `motionGuard`; axe 0 |
+
+### 54. Command Center: costes de IA y módulos futuros con fuente verificable (dueño 2026-11-01; ADR-95)
+
+> **Estado:** `ABIERTA` (0/2). **PRI:** 1. Un PR por fila. 54.3–54.6 esperan una fuente verificable que aporte el dueño: sin ella no hay panel (ADR-95 #2, #4). Fila nueva solo si dice qué decisión ayuda a tomar y con qué dato verificable (#5).
+
+| ID | PRI | Tarea | Estado | Criterio de aceptación |
+|---|---|---|---|---|
+| 54.1 | **1** | Registro de llamadas a LLM (`llm_calls`): proveedor, modelo, tokens, latencia, error; coste solo con precio verificable; sin `user_id` ni texto (#3, #8) | TODO | tokens `NULL` y no 0; precio sin fuente → coste `NULL`; guardas mutadas |
+| 54.2 | **2** | Lectura de 54.1 en Operación | TODO | tras 54.1 y con datos; axe 0 |
+| 54.3 | **3** | Contabilidad | HUMAN-BLOCKED — fuente contable | cada cifra con fuente y fecha |
+| 54.4 | **3** | SEO | HUMAN-BLOCKED — fuente (Search Console u otra) | ídem |
+| 54.5 | **3** | Experimentos: resultados | HUMAN-BLOCKED — hoy solo asignación y banderas | ídem |
+| 54.6 | **3** | Riesgo y observabilidad | HUMAN-BLOCKED — sin fuente ni decisión | ídem |
 
 ## 3. Cola HUMAN-BLOCKED
 
