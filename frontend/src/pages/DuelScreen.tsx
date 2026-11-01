@@ -41,6 +41,10 @@ function duelErrorMessage(e: unknown): string {
 
 type View = 'list' | 'challenge-modal' | 'playing' | 'result';
 
+/** Reintentos de la lista ante un fallo transitorio (red o 5xx), como el
+ *  arranque de App.tsx. Un 4xx no se arregla reintentando. */
+const REINTENTOS_LISTA = 2;
+
 export function DuelScreen() {
   const language = useAppStore((s) => s.user.language);
   const currentUser = useAppStore((s) => s.user);
@@ -85,20 +89,37 @@ export function DuelScreen() {
   // tiempo de respuesta que llega al motor crecía pregunta a pregunta.
   const questionStart = useRef(Date.now());
 
-  const fetchDuels = useCallback(async () => {
+  // Un corte de red o un 5xx en la lista dejaba el ErrorState para siempre:
+  // sin «Jugar» hasta pulsar «Reintentar» (e2e/duel.spec.ts:138 falló así 2 de
+  // 22 veces en el nivel 2 del 2026-10-29). Lo transitorio se reintenta solo,
+  // con la pantalla de carga mientras; nunca después de desmontar.
+  const reintento = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const montada = useRef(true);
+
+  const fetchDuels = useCallback(async (intento = 0): Promise<void> => {
+    if (reintento.current) clearTimeout(reintento.current);
+    reintento.current = null;
     try {
       const data = await duelsApi.my();
       setMyDuels(data);
       setLoadFailed(false);
-    } catch {
+    } catch (e) {
+      if (e instanceof ApiError && e.esTransitorio && intento < REINTENTOS_LISTA && montada.current) {
+        reintento.current = setTimeout(() => { void fetchDuels(intento + 1); }, 1500 * (intento + 1));
+        return;
+      }
       setLoadFailed(true);
-    } finally {
-      setLoading(false);
     }
+    setLoading(false);
   }, []);
 
   useEffect(() => {
+    montada.current = true;
     fetchDuels();
+    return () => {
+      montada.current = false;
+      if (reintento.current) clearTimeout(reintento.current);
+    };
   }, [fetchDuels]);
 
   const startPlaying = (res: DuelChallengeResponse) => {

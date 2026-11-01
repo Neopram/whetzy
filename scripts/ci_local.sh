@@ -430,6 +430,18 @@ asyncio.run(tocar())' >/dev/null 2>&1; then
         && python -m alembic upgrade head \
         && python -m app.services.content_loader && python -m app.services.seed \
         && cd ../frontend && npm run -s test:e2e'
+    # La traza de un fallo, o de un intento fallido que el reintento tapó
+    # («flaky»), queda en test-results/ del worktree, y el worktree se borra en
+    # cada corrida: el flake de duel.spec.ts:138 del 2026-10-29 se quedó sin
+    # traza. Se copia a la bitácora; se guardan las 5 últimas. Solo si algún
+    # intento falló (deja `error-context.md`): en verde también hay capturas
+    # que algunos specs guardan ahí, y `.last-run.json` está siempre.
+    _resultados="$ARBOL/frontend/test-results"
+    if [ -n "$(find "$_resultados" -name error-context.md -print -quit 2>/dev/null)" ]; then
+      _destino="$BITACORA/e2e-$(date '+%Y%m%d-%H%M')-$SHA"
+      cp -r "$_resultados" "$_destino" && echo "[--] e2e: trazas de los intentos fallidos en $_destino"
+      ls -1dt "$BITACORA"/e2e-*/ 2>/dev/null | tail -n +6 | xargs -r rm -rf
+    fi
   fi
 else
   titulo "frontend"; echo "[--] sin node_modules; me lo salto"

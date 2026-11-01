@@ -14,7 +14,7 @@ import es from '../i18n/es/common.json';
 import en from '../i18n/en/common.json';
 import i18n from '../i18n';
 import { DuelScreen } from '../pages/DuelScreen';
-import { duels, progress, type QuestionPublic } from '../services/api';
+import { ApiError, duels, progress, type QuestionPublic } from '../services/api';
 
 describe('duels.result', () => {
   afterEach(() => { vi.unstubAllGlobals(); });
@@ -105,6 +105,61 @@ describe('DuelScreen: duelos por turnos', () => {
     expect(await screen.findByText(new RegExp(es.duel.status_expired))).toBeInTheDocument();
     expect(screen.queryByRole('button', { name: 'Jugar' })).not.toBeInTheDocument();
     expect(screen.queryByText(es.duel.lost)).not.toBeInTheDocument();
+  });
+});
+
+/**
+ * e2e/duel.spec.ts:138 falló 2 de 22 veces en el nivel 2 (2026-10-29) con
+ * «Jugar» ausente 10 s. Un 503 inyectado en el primer `/duels/my` lo
+ * reproduce: la lista se quedaba en el ErrorState hasta pulsar «Reintentar».
+ */
+describe('DuelScreen: la lista se reintenta sola ante un fallo transitorio', () => {
+  beforeEach(() => { vi.useFakeTimers(); });
+  afterEach(() => { vi.useRealTimers(); });
+
+  const flush = () => act(async () => { await vi.advanceTimersByTimeAsync(0); });
+  const pasan = (ms: number) => act(async () => { await vi.advanceTimersByTimeAsync(ms); });
+
+  it('un 503 y luego bien: sale «Jugar», sin pantalla de error', async () => {
+    m(duels.my)
+      .mockRejectedValueOnce(new ApiError('HTTP 503', 503))
+      .mockResolvedValue([mine('in_progress', true)]);
+    render(<DuelScreen />);
+    await flush();
+    expect(screen.queryByText(es.common.loadError)).not.toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Jugar' })).not.toBeInTheDocument();
+    await pasan(1500);
+    expect(screen.getByRole('button', { name: 'Jugar' })).toBeInTheDocument();
+    expect(m(duels.my)).toHaveBeenCalledTimes(2);
+  });
+
+  it('sin red cada vez: tras los reintentos, el error con «Reintentar»', async () => {
+    m(duels.my).mockRejectedValue(new ApiError('Network error', null));
+    render(<DuelScreen />);
+    await flush();
+    await pasan(1500);
+    expect(screen.queryByText(es.common.loadError)).not.toBeInTheDocument();
+    await pasan(3000);
+    expect(screen.getByText(es.common.loadError)).toBeInTheDocument();
+    expect(m(duels.my)).toHaveBeenCalledTimes(3);
+  });
+
+  it('un 4xx no se reintenta', async () => {
+    m(duels.my).mockRejectedValue(new ApiError('Forbidden', 403));
+    render(<DuelScreen />);
+    await flush();
+    expect(screen.getByText(es.common.loadError)).toBeInTheDocument();
+    await pasan(5000);
+    expect(m(duels.my)).toHaveBeenCalledTimes(1);
+  });
+
+  it('al salir de la pantalla no queda ningún reintento pendiente', async () => {
+    m(duels.my).mockRejectedValue(new ApiError('HTTP 502', 502));
+    const { unmount } = render(<DuelScreen />);
+    await flush();
+    unmount();
+    await pasan(5000);
+    expect(m(duels.my)).toHaveBeenCalledTimes(1);
   });
 });
 
