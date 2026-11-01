@@ -35,7 +35,7 @@
   gap: 1rem;
   padding: 1.25rem 1.25rem;
 }
-.brandGroup { display: flex; align-items: center; gap: 0.5rem; min-width: 0; color: inherit; text-decoration: none; }
+.brandGroup { display: flex; align-items: center; gap: 0.5rem; min-width: 0; min-height: 44px; color: inherit; text-decoration: none; }
 .logoBadge {
   /* La baldosa del icono de app con el símbolo (design/brand), en vez de la «W». */
   display: grid; place-items: center; width: 2.25rem; height: 2.25rem; flex-shrink: 0;
@@ -398,7 +398,8 @@
 .footerBrand { font-weight: 800; font-size: var(--le-fs-md); color: var(--le-text); }
 .footerTagline { margin: 0; max-width: 22rem; line-height: var(--le-lh-relaxed); }
 .footerNav, .footerLegal { display: flex; flex-wrap: wrap; gap: 0 1.5rem; }
-.footerNav .navLink, .legalLink { display: inline-flex; align-items: center; min-height: 44px; }
+/* 53.22 (CI e2e, touchTargets): «Inicio» medía 30 px de ancho; el objetivo mínimo es 44×44. */
+.footerNav .navLink, .legalLink { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; min-width: 44px; }
 @media (min-width: 900px) { .footerNav { justify-content: center; } .footerLegal { justify-content: flex-end; } }
 .legalLink { font-size: var(--le-fs-xs); color: var(--le-text-secondary); }
 .legalLink:hover { color: var(--le-brand-text); }

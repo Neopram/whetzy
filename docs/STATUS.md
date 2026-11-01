@@ -4075,3 +4075,46 @@ Rama `claude/youthful-allen-i8k7zb-auditoria-tracks`, desde `origin/master` (no 
     - `landing.evidencia`: «Empieza gratis» ×4 y la nota anuncia la prueba de nivel;
     - `neon.entrada`: dos acciones en el hero;
     - `blogContent.parse`: el slug nuevo.
+
+## 2026-11-01 — 53.22: Inicio de escritorio (panel 40) y primeras piezas v3
+
+- **Inicio a ancho de escritorio (≥ 64 rem), distinto del móvil** (decisión del dueño del 2026-10-31; el móvil no
+  cambia). Rejilla de tres filas con los mismos datos y componentes:
+  1. «Tu preparación» (saludo, título, ruta y la pieza 3D) junto a «Hoy toca»;
+  2. «Tu estado» a todo el ancho, con el progreso por dominio ya abierto y los dominios en cuadrícula de tarjetas;
+  3. racha y misiones.
+  - Inicio pide el ancho con `useWide` (`data-wide` en `<html>`, que `global.css` traduce en 76 rem); en móvil, los
+    dominios siguen plegados.
+  - **Sin barra superior de escritorio** (descartada por el dueño): la barra inferior de 5 sigue.
+- **No se copia del panel 40:**
+  - el «tiempo estimado» y los «dominios pendientes / habilidades por reforzar», porque no hay dato de tiempo ni el
+    cálculo existe todavía (ADR-60: nada inventado);
+  - las 7 pestañas y «Tienda» (el dueño fijó 5).
+- **Piezas v3 en sus pantallas:**
+  - `quiz_marcar` en «Marcar para revisar» del examen;
+  - el trofeo en el vacío de logros del perfil;
+  - la lupa en «sin resultados» del buscador de rutas.
+  - Sigue sin tocar `AdminScreen`, que lleva la sesión «Panel».
+- **Tests:** guarda nueva `fidelidad.inicioEscritorio` (4), con 2 mutaciones en rojo (sin `useWide` y sin la
+  rejilla). Capturas regeneradas con axe: `hoy*` (a 1280 cambian), `simulacro-*` y `perfil`, 64 en verde.
+
+## 2026-11-01 — 53.22: lo que el CI real encontró (primer `e2e` con runners desde el 1-oct)
+
+El `e2e` del #391 (que ahora corre de verdad: 235 en verde, 13 en rojo) destapó regresiones que Vitest y la
+suite visual no ven, y que venían de las olas anteriores (#384, #388) y de esta:
+
+| Prueba | Causa | Arreglo |
+|---|---|---|
+| `axe-rutas` · `/_ui` (oscuro) | el borde v3 `#1D477A` como fondo del badge «muted» dejaba el texto a 3,53:1 | badge `muted` sobre `--le-s3` (5,34:1) |
+| `axe-rutas` · marketplace (claro) | `brand-text` sobre `s2` en claro: 4,39:1 | insignia sobre `--le-s1` (5,15:1) |
+| `catalogo-campos` (×2) | esperaba la pestaña «Certificaciones»; desde el #384 es un botón de la fila única | la prueba usa el botón y comprueba que suelta el campo |
+| `correoAlta`, `landing-movil` (×3) | buscaban el botón «Crea tu cuenta y haz la prueba de nivel»; ahora es «Empieza gratis» (ADR-94) | las pruebas buscan «Empieza gratis» dentro del hero; medido a 390 px: demo en y=649, botón termina en y=431 |
+| `entrada` (prueba de nivel) | el punto lleno tenía solo `background-image` (degradado): `background-color` transparente | `background-color: var(--le-brand)` debajo del degradado |
+| `offline` | la tarjeta de respuesta es `role="status"` desde el quiz de la 53.18 y la prueba esperaba un único estado | la prueba excluye `feedback-panel` |
+| `screen-history` | «¿Salir?» sustituye a la pregunta (lámina 02): ya no está visible | la prueba comprueba que sigue montada (`toBeAttached`) |
+| `touchTargets` · `/landing` | el enlace de marca medía 36 px de alto y «Inicio» 30 px de ancho | `min-height` y `min-width` de 44 px |
+
+- Un 14.º, `axe-rutas` · `/checkout?plan=pro` (claro), salió **intermitente** (pasó al reintentar): redirección
+  durante la carga, no tocada por esta oleada.
+- **Nada de esto se podía ver antes:** el CI no tenía runners. Ver ahora los resultados es lo que importa; el
+  comentario del PR que decía «el CI no tiene runner» ya no vale.

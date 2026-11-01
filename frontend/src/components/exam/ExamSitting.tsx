@@ -17,7 +17,7 @@ import { parseQuestion } from '../../lib/question';
 import { formatClock } from '../../hooks/useTimedExam';
 import styles from './ExamSitting.module.css';
 import { Button } from '../common/Button';
-import { StateIcon } from '../common/AppIcon';
+import { IconV3, StateIcon } from '../common/AppIcon';
 import { useStillMotion } from '../../lib/useStillMotion';
 import { useOwnBar } from '../../lib/ownBar';
 
@@ -128,9 +128,8 @@ export function ExamSitting({
       </div>
 
       <button type="button" className={styles.flag} aria-pressed={isFlagged} onClick={toggleFlag}>
-        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill={isFlagged ? 'currentColor' : 'none'} stroke="currentColor" strokeWidth="2" strokeLinejoin="round">
-          <path d="M6 3h12v18l-6-4-6 4z" />
-        </svg>
+        {/* 53.22 (biblioteca v3): el marcador de la hoja del dueño, en lugar de un SVG propio. */}
+        <IconV3 name="quiz_marcar" size={22} />
         {isFlagged ? t('mockExam.flagged') : t('mockExam.flag')}
       </button>
 
