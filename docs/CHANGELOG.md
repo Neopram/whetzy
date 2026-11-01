@@ -177,6 +177,36 @@ Versioning: [Semantic Versioning](https://semver.org/)
 - The home page has more light: blue glows, the lit phone and the 3D art at full size.
 - The main button across the app becomes a cyan-to-blue gradient.
 
+## [Unreleased] — 2026-10-31 (277 preguntas de certificación rehechas)
+
+**ES**
+
+- 277 preguntas de práctica de MLA-C01, AZ-900, AI-901 y DP-900 eran plantillas vacías («¿Cómo se integra X con
+  otros componentes del ecosistema?») con opciones que nadie elegiría, como «el color del logotipo del servicio».
+  Se han reescrito desde la documentación oficial de AWS y Microsoft Learn, que se enlaza como fuente.
+- Ninguna opción en inglés de AZ-900, AI-901 ni DP-900 lleva ya palabras en español.
+
+**EN**
+
+- 277 practice questions in MLA-C01, AZ-900, AI-901 and DP-900 were empty templates ("How does X integrate with
+  other components of the ecosystem?") with options nobody would pick, such as "the color of the service logo".
+  They have been rewritten from the official AWS and Microsoft Learn documentation, which is linked as their source.
+- No English option in AZ-900, AI-901 or DP-900 carries Spanish words any more.
+
+## [Unreleased] — 2026-10-30 (9 preguntas nuevas de AZ-900)
+
+**ES**
+
+- Microsoft Azure Fundamentals (AZ-900) suma 9 preguntas de práctica nuevas (almacenamiento, costes, gobierno,
+  Resource Manager y Resource Graph): ahora hay 304. Salen de la documentación oficial de Azure, que se enlaza como
+  fuente. Con esto, las 11 certificaciones tienen al menos 300 preguntas de práctica.
+
+**EN**
+
+- Microsoft Azure Fundamentals (AZ-900) gains 9 new practice questions (storage, costs, governance, Resource Manager
+  and Resource Graph), for 304 in total. They come from the official Azure documentation, which is linked as their
+  source. With this, all 11 certifications have at least 300 practice questions.
+
 ## [Unreleased] — 2026-10-30 (34 preguntas nuevas de PCEP)
 
 **ES**

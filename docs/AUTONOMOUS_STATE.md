@@ -26,7 +26,7 @@
 | Fuentes de contenido | **Solo gratuitas y legales** (ADR-11): reutilizable = MIT / Apache-2 / BSD / CC BY / CC0 / PSF / dominio público;… |
 | Railway deploy | **AUTOMÁTICO DESDE `master` — el invariante anterior («MANUAL, sin webhook GitHub») es FALSO y llevaba meses ahí.**… |
 | Alembic HEAD | `20261101_whetzy2036_base` (75 migraciones) |
-| Contenido | **12.157 preguntas** / 35 tracks / 730 skills / **730 lecciones (100 %)** / **1.058 términos glosario**. Tracks 09/10/11 =… |
+| Contenido | **12.166 preguntas** / 35 tracks / 730 skills / **730 lecciones (100 %)** / **1.058 términos glosario**. Tracks 09/10/11 =… |
 
 ### Gotchas verificados
 
@@ -52,7 +52,7 @@
 | 42 | Ultracode: código tras la sincronización | 0/6 | 0 % | 42.1, 42.3, 42.7, 42.8, 42.10, 42.13 |
 | 41 | Documentación al día con el código | 0/1 | 0 % | 41.3 |
 | 40 | Superar a Brilliant y Kodree donde hoy ganan | 0/12 | 0 % | 40.2, 40.3, 40.4, 40.5, 40.6, 40.7 +6 |
-| 39 | Noche 2026-09-26 — incidente de arranque, deuda de calidad y aprobaci… | 0/9 | 0 % | 39.8, 39.9, 39.10, 39.26, 39.27, 39.33 +1 |
+| 39 | Noche 2026-09-26 — incidente de arranque, deuda de calidad y aprobaci… | 0/13 | 0 % | 39.8, 39.9, 39.10, 39.26, 39.27, 39.33 +5 |
 | 37 | Catálogo uniforme 32 × 10, simulacros reservados y prioridad por dema… | 0/16 | 0 % | 37.1, 37.4, 37.5, 37.6, 37.7, 37.8 +10 |
 | 35 | Lo que el mercado enseña: competencia verificada → producto | 0/1 | 0 % | 35.6 |
 | 34 | Una sola interfaz: todas las pantallas al lenguaje visual de la landi… | 0/2 | 0 % | 34.4, 34.9 |
@@ -375,7 +375,7 @@ uno. Sin H.11 y H.SEED, nada de esta serie existe para un usuario.
 | 37.7 | **2** | track24 y track25 reconstruidos con la forma 32 × 10 desde la cuar… | TODO | ídem, fuera de `_quarantine` y `question_diversity.py` sin línea base |
 | 37.8 | **2** | Tracks nuevos por demanda (`CATALOGO_MAESTRO.md` §2.0): A (38, 33… | TODO | ídem por track; `metas_catalogo.json` lo pasa a «construido» en el mismo commit |
 | 37.9 | **2** | **Glosario ≥ 1 término por skill**, ES y EN nativos (absorbe 25.12) | TODO | `catalog_coverage.py`: términos ≥ skills en cada track |
-| 37.10 | **1** | Certificaciones a la regla de ADR-54: 100 % de objetivos, práctica… | PARCIAL (10-29, ADR-85 lote 1: track11 AIF-C01 225 → 311, tras sustituir 45 gemelas (14 del primer §7, 31 de un juez por skill), corregir 8 y quitar 4 de un proveedor; lote 2: track09 PCEP 267 → 301 (29 opción múltiple, 5 ejecutables, 15,5 %); faltan AZ-900 +5 y +821 reservadas, del dueño) | `catalog_coverage.py`: práctica y reserva al 100 % por certificación; `test_certification_blueprints.py` |
+| 37.10 | **1** | Certificaciones a la regla de ADR-54: 100 % de objetivos, práctica… | PARCIAL (ADR-85: lote 1 AIF-C01 225 → 311; lote 2 PCEP 267 → 301, ejecutable 15,5 %; lote 3 AZ-900 295 → 304; lote 4: 39.44. Práctica de las 11 completa; faltan +821 reservadas (dueño)) | `catalog_coverage.py`: práctica y reserva al 100 % por certificación; `test_certification_blueprints.py` |
 | 37.11 | **3** | **Proyectos multi-paso**: 10 por track ejecutable (hoy 0; catálogo §1) | BLOCKED (37.6) | Cada proyecto con tests de… |
 | 37.12 | **3** | Monitoreo trimestral de competencia (`CATALOGO_MAESTRO.md` §11.4 a… |  | → §I (criterio archivado por 20.10) |
 | 37.13 | **3** | Scorecard ADR-54 (absorbe 25.13): `scripts/catalog_coverage.py` +… | **PARCIAL** | Hecho 2026-10-01 para ADR-54 (script, metas, 21 tests con mutación). Falta: cifras en `/evidence` y re-puntuar Contenido en el teardown al cambiar de tramo |
@@ -397,6 +397,10 @@ uno. Sin H.11 y H.SEED, nada de esta serie existe para un usuario.
 | 39.27 | **2** | Reescribir las 12 parejas casi-duplicadas anotadas en `KNOWN` (tra… | **PARCIAL** | 10/12 reescritas (2026-09-29); las 2 restantes son el ciego de 39.40 → §T |
 | 39.33 | **1** | Claves sospechosas previas: la explicación se parece más a otra op… | **PARCIAL** | track13 sk130104/204/304 corregidas (`a17a7c8`); falta muestrear el resto del commit masivo → §T |
 | 39.43 | **2** | Cuarta familia de coletillas: cláusula de marketing cloud pegada a… | **TODO** | Revisión pregunta a pregunta (no regex: ~150 candidatas, la mayoría gerundios legítimos), vía `Workflow` (ADR-52) → §Q |
+| 39.44 | **1** | Relleno de plantilla en la práctica de MLA-C01, AZ-900, AI-901 y DP-900: distractores de saco y explicaciones de plantilla (277 preguntas) | DOING — #377: reescritas en sitio; guarda mutada; 9 §7 REFUTADA (cola de 76 → 39.47); falta nivel 2 | guarda en verde; sin familias medidas ni explicación de plantilla; las 4 ≥ 300 |
+| 39.45 | **2** | El cargador no retira preguntas: quitar una del JSON la deja viva en producción (`content_loader.py`, solo upsert; solo los tracks tienen `is_active`) | TODO — las 45 borradas en 39.42 siguen servidas [sin medir en prod] | migración `is_active` en Question + filtro en quiz/examen + retirada en el cargador, con test |
+| 39.46 | **2** | track43: 36 explicaciones de plantilla («X: la respuesta correcta es…») | DOING — dentro de 39.44 (#377); la guarda las vigila | → 39.44 |
+| 39.47 | **2** | 113 preguntas de práctica (AZ-900 41, AI-901 23, DP-900 49) con distractores con coletilla y explicaciones con «según el fragmento» | TODO — dueño 10-31: más la cola de 76 (`known_defects/cola_saco_ids.json`), primer lote Haiku si pasa G1 (ADR-90..92) | coletillas y cola a 0 (`TAIL_BASELINE` 76); guarda de «el fragmento»; 44–46 ≥ 300 |
 | 39.8 | **1** | Cerrar el índice de fuentes (37.15) | TODO | 0 % sin indexar o lista exacta de las imposibles |
 | 39.9 | **2** | Explicaciones de < 2 frases en tracks 13, 15, 16, 17 | **PARCIAL** | track13 4/4; track15/16/17: 11 reescritas y `q160303005` corregida (`687426f`, #104); sin muestreo de los ~113 «falsos positivos» → §R |
 | 39.10 | **3** | Mapa de tracks con rutas y recomendación | TODO | vitest + e2e, ES/EN, a11y |
@@ -551,13 +555,13 @@ uno. Sin H.11 y H.SEED, nada de esta serie existe para un usuario.
 
 | ID | PRI | Tarea | Estado | Criterio de aceptación |
 |---|---|---|---|---|
-| 55.1 | **1** | A · Estado de cuenta: suspensión y borrado pendiente no se pisan | DOING — borrador local sin commit; falta compararlo con este alcance y resolver la migración | reactivar con borrado pendiente se rechaza; cancelar el borrado no levanta una suspensión; el login en gracia tampoco; 5 transiciones probadas y mutadas; la migración, solo si se justifica por conservar el estado previo |
+| 55.1 | **1** | A · Estado de cuenta: suspensión y borrado pendiente no se pisan | PARCIAL — la cubre #366 (fusionada); falta cotejar sus transiciones con este criterio | reactivar no cancela un borrado pendiente (C-03); cancelar el borrado no levanta una suspensión; 5 transiciones probadas y mutadas |
 | 55.2 | **1** | A · Auditoría de acciones admin: resultado y `request_id` | TODO | todo endpoint admin que muta escribe en `admin_action_log`; test que falla si no; sin IP ni texto libre innecesarios |
 | 55.3 | **1** | A · Cuentas internas y de prueba fuera de las métricas; MRR desde `prices.py` | TODO — la regla de «interna» la decide el dueño | alternativas e impacto presentados antes; KPI y MRR iguales con y sin marcadas, salvo el filtro |
 | 55.4 | **1** | A · Payouts por `payout_id` en el webhook | TODO | dos payouts a la vez no se cruzan; payouts siguen apagados (H.25) |
-| 55.5 | **1** | B · Metric Registry: definición, fórmula, fuente, límites y validación | TODO — dep. 55.3 | cada cifra admin existente tiene una entrada; ninguna fórmula duplicada con otro significado |
+| 55.5 | **1** | B · Metric Registry: definición, fórmula, fuente, límites y validación | TODO — dep. 55.3 | cada cifra admin tiene entrada; ninguna fórmula duplicada con otro significado |
 | 55.6 | **2** | B · Admin Command Center: primero las pestañas leen del registro; después se reorganizan | TODO — dep. 55.5 | test: ninguna cifra sin entrada; solo entonces módulos y navegación |
-| 55.7 | **2** | B · Data lineage y versionado de metodología (despliegues, algoritmos, precios, contenido) | TODO — dep. 55.5 | cambios fechados que anotan series; sin atribuir causas |
+| 55.7 | **2** | B · Data lineage y versionado de metodología (despliegues, algoritmos, precios, contenido) | TODO — dep. 55.5 | cambios fechados que anotan series; sin atribuir causa |
 | 55.8 | **2** | B · Observabilidad y alertas accionables (sintéticos, alerta → acción → verificación) | TODO — Sentry frontend, no sin decidir `check-no-third-party` | alerta con origen, responsable y cierre verificado; sin tercero nuevo sin decisión |
 | 55.9 | **2** | B · Tutor: modelo, tokens y latencia por llamada | BLOCKED — la cubrirá la 54.1 cuando se fusione #398 (`llm_calls`, borrador; en master sigue DOING); no se duplica aquí | datos nuevos desde su fecha; ningún coste histórico inventado |
 | 55.10 | **2** | B · Economía real: reconciliación de Paddle, retención y coste por usuario | BLOCKED — H.29; dep. 55.3, 55.5, 55.9 | solo con eventos verificados; sin pagos productivos |
@@ -566,8 +570,8 @@ uno. Sin H.11 y H.SEED, nada de esta serie existe para un usuario.
 | 55.13 | **3** | C · Calidad de evaluación: dificultad, discriminación, defectos, cobertura | PARCIAL — calibración BLOCKED por H.10; dep. 55.11, 55.12 | umbral de muestra por métrica; ECE y Brier solo con resultados observados |
 | 55.14 | **3** | C · Evidence Profile: evidencia observada, dominio estimado y predicción por separado | TODO — dep. 55.11, 55.12, 55.7 | cada conclusión con traza, incertidumbre y versión; sin porcentajes del modelo (ADR-60) |
 | 55.15 | **3** | C · Tutor y aprendizaje: agregado descriptivo, sin causalidad | BLOCKED — H.10; dep. 55.9, 55.14 | sin atribuir causas; celdas pequeñas agregadas |
-| 55.16 | **3** | C · Content Studio versionado: revisiones, estados editoriales, UI | BLOCKED — ADR-70 #5 y prueba G1 (ADR-90..92) | la tabla de revisiones va antes de permitir ninguna edición; evaluaciones históricas conservan su versión |
-| 55.17 | **3** | D · Contratos escritos: credenciales (revocación, caducidad), `Organization` y API | TODO — dep. 55.13, 55.14 | solo documentos; ninguna credencial nueva sin metodología validada |
+| 55.16 | **3** | C · Content Studio versionado: revisiones, estados editoriales, UI | BLOCKED — ADR-70 #5 y prueba G1 (ADR-90..92) | tabla de revisiones antes de permitir ediciones; evaluaciones históricas conservan su versión |
+| 55.17 | **3** | D · Contratos escritos: credenciales (revocación, caducidad), `Organization` y API | TODO — dep. 55.13, 55.14 | solo documentos; sin credencial nueva sin metodología validada |
 
 ## 3. Cola HUMAN-BLOCKED
 
@@ -608,7 +612,7 @@ uno. Sin H.11 y H.SEED, nada de esta serie existe para un usuario.
 | H.52 | Duelos: opt-out de ligas ⇒ no retar ni ser retado; caducidad a 7 días; sin XP; desempate por tiempo de servidor. El copy ya dice «por turnos» | DECIDIDO por delegación (ADR-69 #6, 2026-10-22) |
 | H.53 | `exam_pass_predictor` (sin importadores en `backend/app`): retirarlo a `ml/` (recomendado) o conectarlo tras una bandera | Dueño |
 | H.54 | DECIDIDO (ADR-70): ADR-61 fiel, edad mínima 16; titular persona física; Chipre y el código al constituir la entidad | Dueño |
-| H.55 | Deuda de contenido de estudio: 12.157 preguntas frente a 730 lecciones y 1.058 términos. Opciones: lecciones largas, ejemplos resueltos, laboratorios guiados; reabre «1 lección por skill» (ADR-54). Sin diseño. Pausa mantenida por el dueño (ADR-70) | Dueño |
+| H.55 | Deuda de contenido de estudio: 12.166 preguntas frente a 730 lecciones y 1.058 términos. Opciones: lecciones largas, ejemplos resueltos, laboratorios guiados; reabre «1 lección por skill» (ADR-54). Sin diseño. Pausa mantenida por el dueño (ADR-70) | Dueño |
 | H.56 | «Panel de equipo» prometido en `docs/legal/b2b_pilot_offer_*.md` sin producto. Recomendado: retirar la promesa (S4) | Dueño |
 | H.57 | Modelos: CLAUDE.md dice Haiku 4.5 y prohíbe Fable; el entorno ofrece otros. La tabla no se cambia hasta que decidas | Dueño |
 | H.58 | Las 119 preguntas del barrido de la Oleada 0 (`docs/archive/verificacion/claims-2026-10-16.md`, «Escalados»), con la opción recomendada primero | Dueño |

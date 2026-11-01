@@ -3660,6 +3660,89 @@ Rama `claude/youthful-allen-i8k7zb-auditoria-tracks`, desde `origin/master` (no 
   Práctica 267 → 301; banco 12.123 → 12.157.
 - Coste: 12,8 M de tokens de subagente, ≈ 338 k por pregunta integrada (PLAN_CONTENIDO §7).
 
+## 2026-10-30 — Contenido: lote 3 de ADR-85, AZ-900 +9 (práctica de certificación completa)
+
+- track44 AZ-900: 9 preguntas en `practica_37_10.json`, de 13 artículos de `azure-docs` (CC BY 4.0, `reusar`, cita
+  literal comprobada). Las skills de conceptos de nube (mod4401, 6 preguntas cada una) se dejan: su fuente es la ruta
+  de formación de Learn, que no está en el índice de fuentes.
+- Método nuevo: el juez de gemelas contra todo el banco va ANTES de la revisión (10 escritas → 1 gemela fuera), y solo
+  se revisan las supervivientes (0 blocker, 1 major). Volvió la pista de longitud (la correcta, la más corta en 7/9 y
+  8/9): se alargó solo la correcta de 4, sin tocar distractores; queda en 3/9 y 4/9.
+- AZ-900 295 → 304; banco 12.157 → 12.166. `catalog_coverage.py`: práctica de certificación pendiente 0.
+- Coste: 1,8 M de tokens de subagente, ≈ 199 k por pregunta integrada (PLAN_CONTENIDO §7).
+
+## 2026-10-31 — Contenido: lote 4 de ADR-85, relleno de plantilla reescrito en sitio (39.44)
+
+- El §7 del lote 3 (#377) dio REFUTADA con razón: el «AZ-900 ≥ 300» se apoyaba en 22 preguntas de plantilla
+  («How does X integrate with other components of the ecosystem?», con distractores de saco como «el color del
+  logotipo del servicio»). Medido en todo el banco: 122 en la práctica de MLA-C01 (54), AZ-900 (22), AI-901 (16) y
+  DP-900 (30), más 5 de AZ-900 con español en `options_en` (y 2 de track21, arregladas a mano).
+- El dueño eligió reescribir **en sitio** (mismos ids y skill): el cargador solo hace upsert y nunca borra una
+  pregunta, así que quitarlas del JSON las habría dejado vivas en producción (fila nueva 39.45).
+- Método: paquetes por skill con fragmentos de AWS (60 páginas de SageMaker, `cita`) y de 6 repos de Microsoft
+  Learn (5 nuevos en `content/sources/index.json`, licencias leídas); escritor, revisor adversario con gemelas de
+  todo el banco y corrector Sonnet; luego una segunda revisión de las 34 que la primera marcó blocker/major
+  (0 blocker, 9 major corregidas) y una copia de 8 palabras de AWS reescrita a mano. Comprobación a máquina: la
+  correcta, estrictamente entre la opción más corta y la más larga en ES y EN; quote literal; sin coletillas.
+- Guardas: `test_no_template_distractors.py` nueva, a cero (vista en rojo con una opción de plantilla metida a
+  mano); la de coletillas baja su línea base en track44 (106 → 61) y track45 (97 → 54).
+- **§7 REFUTADA: gemelas entre las propias reescritas** (los escritores iban por skill, en paralelo, sin ver las de
+  otras skills). Arreglo: TF-IDF de las 127 contra todo el banco *incluidas entre sí* (`vecinas.py` las excluía) y
+  juez Sonnet → 45 parejas, 23 reescritas; un segundo juez halló que 5 de esas 23 habían convergido otra vez
+  (Neo, batch transform, Clarify) → reescritas **en serie**, cada una viendo las anteriores; una (`q430118_078`)
+  necesitó dos vueltas más (volvía a CDD y luego a SMOTE). Lección: en un lote grande el juez de gemelas va
+  sobre el lote entero, no solo contra el banco previo.
+- Coste de las 127: 15,7 M + 6,4 M + 7,8 M (juez y gemelas) + 1,9 M (en serie) = 31,8 M.
+- **§7 n.º 2 y n.º 3 REFUTADA:** una gemela más con Savings Plans (TF-IDF 0,23, invisible al juez léxico) y una
+  **segunda familia de plantilla** («What is an important limitation…?», distractores «10 Gbps», «solo Windows»,
+  «borrar los registros») más 12 explicaciones de plantilla en MLA-C01: 56 más (MLA 36, AZ-900 5, AI-901 6,
+  DP-900 9), reescritas en sitio con juez de gemelas sobre el lote entero y 16 + 4 reescritas en serie. La guarda
+  cubre ya las dos familias y la explicación de plantilla (antes de reescribir marcaba exactamente las 56).
+- **§7 n.º 4 REFUTADA:** una **tercera familia** («Which of the following best describes the primary function
+  of <skill>?», correcta genérica «Provides tools for the … in an automated and scalable way» y tres distractores
+  repetidos en 10 preguntas: DP-900 5, AI-901 3, AZ-900 2; sin ellas DP-900 bajaba a 299) y 4 parejas de gemelas
+  antiguas (Model Monitor con imágenes, contenedor HTAP, escritura desde Spark, SQL sin servidor a ráfagas).
+  Reproducido aquí con un script propio antes de tocar nada. Reescritas en sitio las 10 y una de cada pareja,
+  en serie dentro de cada certificación (0 blocker, 6 major, corregidas; 4,2 M); la guarda cubre la 3.ª familia
+  (marcaba exactamente las 10; mutada en rojo y restaurada) y la de coletillas baja a 53/44/127 en 44/45/46.
+- **§7 n.º 5 REFUTADA:** `q430122004` conservaba la 1.ª familia con otra redacción («El color del logotipo que usa
+  el proveedor…», «número total de empleados», «antigüedad en años de la empresa») y, como `q430125003`, citaba un
+  «MLA-C02 blueprint» que no existe. Reescritas las 2 desde fragmentos de Bedrock del corpus del lote 1 (el de
+  MLA-C01 solo tiene SageMaker; 0,6 M); la guarda cubre la variante (marcaba solo esa pregunta). Sus 4 «gemelas»
+  no lo son por ADR-85 #5 (respuestas distintas: el 75 % frente a por qué se para la captura; Deequ frente a qué
+  produce el baseline; qué compromete un Savings Plan frente a si el de SageMaker sigue al cambiar de familia y
+  Región). La más dudosa es `q430111_033` frente a `q080401009` (CLF-C02): mismo principio, otro servicio y otra
+  respuesta; se deja anotada.
+- **El dueño acota el criterio (AskUserQuestion, 10-31):** 39.44 se cierra con las tres familias y la explicación
+  de plantilla fuera; las 113 con coletilla y las explicaciones con «según el fragmento» pasan a la fila 39.47.
+- **§7 n.º 6 REFUTADA:** las 2 de MLA-C01 recién escritas eran **gemelas de AIF-C01** (`q110301mc016`, alias del
+  agente; `q110302_r002`, Faithfulness), porque salían del mismo corpus de Bedrock y su lista de prohibidas se
+  armó con los fragmentos de SageMaker; y 5 preguntas de una línea del generador viejo llevaban **español en
+  `options_en`** («BD relacional», «Ley salud portabilidad»), que la guarda no veía y el CHANGELOG negaba.
+  Reescritas las 7 con las preguntas de Bedrock de AIF-C01, CLF-C02 y MLA-C01 como prohibidas; 4 necesitaron otra
+  vuelta (una gemela de Model Monitor en pipelines, otra de topic modeling y 3 por encima del nivel de
+  fundamentos). La guarda de español en EN suma vocabulario sin tildes y baja a 0 en 21/44/45/46 (marcaba
+  exactamente las 5); la de coletillas, a 49/42/126. Hueco anotado: `check_originality` no ve gemelas entre
+  certificaciones; el juez de gemelas tiene que mirar los tracks 08–11 y 40–46 enteros.
+- **§7 n.º 7 REFUTADA:** una **4.ª familia**, 28 definiciones de una línea del generador viejo («What is SOC 2?»)
+  cuyos distractores eran una palabra genérica repetida en 5–12 preguntas («Database», «Storage», «VM», «A web
+  server»). Contadas con un script propio antes de tocar nada: AZ-900 17, AI-901 4, DP-900 7. Me corrijo: al
+  principio dije de las preguntas de una línea que eran simples y no plantilla, y estas sí lo eran; las otras 199
+  no llevan esos distractores. Reescritas las 28 en serie por certificación (1 blocker, 11 major y 53 minor en la
+  revisión, todos corregidos; 0 descartadas), con TF-IDF y una segunda pasada que compara las respuestas
+  correctas contra todos los tracks de certificación: una sola pareja con respuestas parecidas
+  (`q4401040`/`q440202_011`) y no es gemela (pertenencia a una categoría frente a qué servicio usar). El primer
+  intento se cortó por el límite de uso de 5 horas (16 agentes con 429) y se reanudó desde el journal. La guarda
+  `test_no_one_word_sack_distractors` marcaba exactamente las 28, está en cero y la vi en rojo con una opción
+  «VM» metida a mano (una primera mutación no se aplicó por un fichero equivocado: no la conté y la repetí).
+  La de coletillas baja a 32/39/106.
+- **§7 n.º 9 REFUTADA y decisión del dueño (2026-10-31):** quedan 76 preguntas antiguas de una línea de AZ-900, AI-901 y DP-900 con ≥ 2 distractores de saco, más las 113 de coletilla (39.47). No se parchean aquí: son el primer lote de producción del plan de Haiku, si pasa la prueba G1 (ADR-90 a 92, sin firmar). Guarda `test_short_distractor_tail_only_goes_down` con línea base 76, vista en rojo y restaurada.
+- Coste total del lote 4 (277 preguntas; las 45 últimas del §7 n.º 8: 4g 12,3 M, 4h 1,3 M, 4i 1,6 M, 4j 0,3 M, 4k 0,3 M = 15,8 M): 56,5 M + ≈ 9 M + 15,8 M ≈ 81 M; antes: 56,5 M + ≈ 9 M = **≈ 65 M** de tokens de subagente, ≈ 282 k por
+  pregunta. MLA-C01 concentra casi todas las gemelas: su fuente (60 páginas de SageMaker) da pocos hechos distintos.
+- **Deuda vista y no arreglada aquí:** explicaciones que dicen «según el fragmento» / «the source states», algo
+  que el alumno no ve (un filtro léxico marca 119 preguntas, con falsos positivos de código; las más, en AI-901,
+  DP-900, AIF-C01 y CLF-C02). Es un lote aparte; las 14 de esta tanda ya no lo tienen (lo comprueba el integrador).
+
 ## 2026-10-31 — 53.7 y 53.8 cerradas; 53.13 a): tokens del sistema v2 (ADR-87)
 
 - **53.7 y 53.8 DONE.** El dueño fusionó el #381 (`48f4d9e`). `check-deployed` 9/9 PASS. Sus filas completas van a
