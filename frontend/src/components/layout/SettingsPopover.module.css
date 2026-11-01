@@ -103,6 +103,17 @@
   border-top: 1px solid var(--le-neon-line);
 }
 
+/* Pie fijo: «Restaurar valores» y «Cerrar sesión» siempre a la vista aunque el panel haga scroll. */
+.footer {
+  position: sticky;
+  bottom: calc(-1 * var(--le-space-md));
+  display: grid;
+  gap: var(--le-space-sm);
+  margin-bottom: calc(-1 * var(--le-space-md));
+  padding-bottom: var(--le-space-md);
+  background: var(--le-surface);
+}
+
 .confirm {
   display: grid;
   gap: var(--le-space-sm);

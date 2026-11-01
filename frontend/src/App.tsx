@@ -577,7 +577,7 @@ function App() {
     // siguen moviendose para quien pidio que no.
     <MotionConfig reducedMotion={fxLevel <= 1 ? 'always' : 'user'}>
       <TopBar />
-      <main className="app-content">
+      <main className="app-content" data-bottom-nav={IMMERSIVE_SCREENS.has(currentScreen) ? undefined : ''}>
         {/* 45.3: dentro de <main>, que ya deja sitio a la TopBar fija; fuera de
             él quedaba debajo de la barra y no se podía pulsar. */}
         <VerifyEmailBanner />

@@ -3642,6 +3642,48 @@ Rama `claude/youthful-allen-i8k7zb-auditoria-tracks`, desde `origin/master` (no 
   4,82:1, y lo vigila `neon.certificarse`.
 - **Visual:** 200/200, con axe 0 en todas.
 
+
+## 2026-10-31 — Documentación al día con la serie 53 (hasta 53.6)
+
+- Encargo del dueño: comprobar contra el código de `master` (`fd8f20f`) lo que `dreamy-faraday` dice que cambió la
+  serie 53 y corregir los docs vivos. Solo documentación y comentarios; no se tocó ningún fichero de código ni los
+  que cambia el #381.
+- **Comprobado y cierto** (cada punto, en el código o con un comando):
+  - `visual.spec.ts`: 20 pantallas × 8 variantes (2 idiomas × 2 temas × 2 anchos) = **160**; hay 160 PNG en
+    `e2e/__screenshots__/linux/`; `WHETZY_VISUAL_AXE=1` pasa axe (WCAG 2.2 AA) sobre la API simulada.
+  - Onboarding en `QuestionCard`; `styles/onboarding.css` ya no existe (borrado en `e8fc94e`) y `css.soloModulos` solo
+    permite `global.css` desde `App.tsx`; las baldosas son botones con `aria-pressed` (antes `role="radio"`).
+  - Acceso, patrón B (`AuthScreen.tsx`: `conMetodos`, vista `metodos`/`correo`); `auth.continueWithEmail` y
+    `auth.otherOptions` existen en ES y EN; `auth.orWithEmail` ya no está en ningún fichero de `frontend/src`.
+  - El camino de Rutas es una lista (`ProgressMap.tsx`, `SkillNode.tsx`); el buscador (`normalizeSearch`) y
+    `tracks.searchPlaceholder`/`tracks.searchEmpty` existen.
+  - Cabecera pegada bajo la barra superior en lección y quiz; tinte del 6 % en la explicación; «¿Salir?» con Seguir
+    primario y Salir secundario; «Practicar» del detalle de habilidad pasó de `success` a primario.
+  - 84 WebP (69 iconos y 15 piezas y portadas) con procedencia OpenAI en el XMP; `hoja_a_webp.py` con `--cajas`;
+    `--le-art-bg`; `design/iconos/PROCEDENCIA.md`.
+  - Tokens `--le-neon*`, `--le-card-bg`, `--le-cta-*`, `--le-bg-aura`; guardas `tokens.neon` y `neon.*`.
+- **Matices** (la afirmación era cierta a medias): la cabecera pegada usa
+  `top: calc(var(--le-topbar-height) + env(safe-area-inset-top, 0px))`, no solo la variable; `NeonArt` es un fichero
+  que exporta `TrackCover` y `DecorPiece`; el texto de ADR-72 no dice «zigzag» (sale de su plan §8 y de la fila 47.4);
+  que el Marketplace no tiene maqueta se apoya en la tabla del README de `docs/design/neon/` y en haber visto la
+  lámina 1, no en las demás láminas.
+- **Corregido:** `CLAUDE.md` (ADR-82, ADR-85, ADR-86; bullet de interfaz con los 160; la pausa de contenido terminó),
+  `docs/README.md` (tres filas y el comando de la regresión visual), `docs/design/neon/README.md` (ADR-86 ya existe,
+  procedencia OpenAI, estado, `24b`, Marketplace sin maqueta), `docs/design/identidad.md` (superficies y acabado neón,
+  `--le-art-bg`), `design/v2/GUIA.md` (enmienda de ADR-86), `design/iconos/PROCEDENCIA.md` (pendientes),
+  `docs/PLAN_UI_AVANZADA.md` (§8.2), `docs/MAPA_PRODUCTO.md` (Acceso, Onboarding, Rutas), el comentario de
+  `scripts/ci_local.sh` (de «88 capturas» a 160) y un comentario de `AppIcon.tsx` (decía «generados en Canva»).
+  `DECISIONS.md`: ADR-96, **propuesta sin firmar**, de enmienda a ADR-72 y ADR-82 #5 (camino en lista y nodo sin
+  relieve), con el commit `b165267` y el PR #379.
+- **Ledger:** 52.4, 52.5 y 52.7 siguen en TODO, ahora con lo que ya está en `master`. 52.7 **no se cierra** aunque 53.3
+  esté fusionada (#376): su criterio dice «prerender ES/EN» y `prerender-landing.mjs` escribe un solo
+  `dist/landing/index.html` en español (el inglés se pinta en el cliente con `?lang=en`). Los «(0/8)» y «(0/13)» de las
+  cabeceras de las series 52 y 53 estaban viejos y ahora remiten a §1.
+- **CHANGELOG:** entrada del 2026-10-31 sin cambio visible para el alumno; la exige la guarda [21] de `check_docs.py`
+  (la última entrada tiene que llegar a la fecha de la última ADR, que es la 87).
+- **Se deja como está, por histórico y con fecha:** los 64 y 88 de `docs/ui-snapshots/34-cierre`, `52.3.0` y
+  `tipografia`, de ADR-71 y ADR-72 (firmadas) y de `STATUS.md`; y la cabecera de `frontend/e2e/visual.spec.ts`, que el
+  #381 modifica y que ya cuenta la cadena 88 → 120 → 136 → 160 como historia.
 ## 2026-10-30 — Contenido: lote 2 de ADR-85, PCEP +34
 
 - El dueño dio el «sí» al lote 2. track09 PCEP: 33 preguntas nuevas en `practica_37_10.json`, de la documentación
@@ -3825,6 +3867,18 @@ Rama `claude/youthful-allen-i8k7zb-auditoria-tracks`, desde `origin/master` (no 
   - la guarda de `IconV2` nueva;
   - cambian (declarado) `landing.evidencia`, `landing.structure`, `neon.entrada`, `iconosPropios` y `tokens.neon`;
   - 7 mutaciones, todas en rojo.
+
+## 2026-10-31 — auditoría de UI: cuatro hallazgos, dos arreglados aquí (youthful-allen)
+
+Pedida por el dueño a la sesión funny-clarke (solo lectura), comprobada aquí en un navegador a 390, 768 y 1280 px con la API simulada de `visual.spec.ts`. Rama aparte desde `master` (`23efe600`): no toca la rama de dreamy-faraday.
+
+- **La barra inferior tapaba el final de las páginas [medido].** `.app-content` tenía 16 px de relleno a todos los anchos: el hueco de 53.1 estaba solo en `@media (max-width: 480px)` y el bloque `@supports` de `global.css` (mismo selector, más abajo) lo pisaba. La barra se ve a todos los anchos. Antes, al final de Hoy y de Perfil, el último texto acababa en 783 y 784 px con la barra empezando en 772; ahora acaba en 727 y 728. Arreglo: `App.tsx` marca `<main data-bottom-nav>` cuando pinta la barra (no en las pantallas inmersivas) y una regla al final de `global.css` reserva 72 px (altura + margen + zona segura).
+- **«Cerrar sesión» no estaba en Ajustes [verificado].** Solo en Perfil. Ahora el panel lleva el mismo botón, con la misma acción y el texto `profile.signOut`.
+- **La fila «Evaluar» se cortaba 20 px dentro del borde [medido] — no se arregla aquí.** La causa era real (el margen negativo de −16 px solo salía de `.screen`, y desde 53.13 el body deja 20 px por lado, así que la fila ocupaba 20–370 px), pero dreamy-faraday la reemplazó en #384 (`1413d837`) por una fila compacta y regeneró `rutas`. Se retiró el arreglo de esta rama para no chocar; **conviene medir la fila nueva a 390 px** cuando #384 entre.
+- **«It's your track» medio tapado: no reproducido, y ya no existe:** #384 quita la tarjeta grande donde salía.
+- **Pruebas:** `hueco.barraYSangrado.test.ts` (4, con 2 mutaciones en rojo) y un test nuevo en `settingsPopover.test.tsx` (rojo antes del arreglo). `vitest` 270 ficheros y 1986 tests, `tsc` y `oxlint` a cero.
+- **Capturas declaradas:** cambian 4, las de `hoy-misiones` a 390 px (ES/EN × oscuro/claro); dreamy-faraday también regeneró `hoy*` en #384, así que el segundo en fusionarse las regenera. El resto de la pasada visual da 190 verdes; `leccion` falla también sobre master puro (3 corridas, 2 con reintento): flaky que ya existía.
+- **Sin fila de ledger:** `53.18` es de dreamy-faraday. Si 53.16 absorbe estos arreglos, que los nombre.
 
 ## 2026-10-31 — 53.15: la landing con los acabados de la maqueta («replica todos los acabados»)
 

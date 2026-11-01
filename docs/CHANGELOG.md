@@ -25,6 +25,31 @@ Versioning: [Semantic Versioning](https://semver.org/)
 
 ---
 
+## [Unreleased] — 2026-10-31 (documentación; la app no cambia)
+
+**ES**
+
+- La app no cambia. Se pone al día la documentación interna del acabado neón (qué hay ya en pantalla, cómo se
+  comprueba y qué falta) y queda anotada, para que el dueño la firme, la decisión del camino de Rutas en lista.
+
+**EN**
+
+- The app does not change. The internal documentation of the neon finish is brought up to date (what is already on
+  screen, how it is checked and what is missing), and the decision to show the Tracks path as a list is written
+  down for the owner to sign.
+
+## [Unreleased] — 2026-10-31 (la barra inferior ya no tapa el final de las páginas)
+
+**ES**
+
+- El final de cada pantalla (por ejemplo «Eliminar cuenta» en Perfil) dejaba de quedar bajo la barra inferior: ahora la página reserva su sitio a cualquier ancho.
+- «Cerrar sesión» también está en Ajustes, el engranaje de la barra superior, y no solo en Perfil.
+
+**EN**
+
+- The end of every screen (for example "Delete account" in Profile) no longer sits under the bottom bar: the page now reserves room for it at any width.
+- "Sign out" is also in Settings, the gear in the top bar, and not only in Profile.
+
 ## [Unreleased] — 2026-11-01 (portada: titular nuevo, un solo arte y banderas iluminadas)
 
 **ES**

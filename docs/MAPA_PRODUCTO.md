@@ -20,7 +20,7 @@ Se resuelven en `App()` antes de cualquier hook; no necesitan sesión salvo dond
 | Ruta | Pantalla | Para qué | Especificación |
 |---|---|---|---|
 | `/landing` | `LandingScreen` | Portada pública, ES/EN, hero pre-renderizado | E1: `docs/design/identidad.md`, `competitive-teardown.md` |
-| `/auth`, `/login`, `/register` | `AuthScreen` (modos login / register / forgot → `ForgotPasswordPage`) | Acceso, registro, recuperar contraseña, OAuth GitHub/Google, segundo paso con código si la cuenta tiene 2FA (O1.3) | E1: `docs/design/auth-hardening.md`, `docs/API.md` |
+| `/auth`, `/login`, `/register` | `AuthScreen` (modos login / register / forgot → `ForgotPasswordPage`) | Acceso, registro, recuperar contraseña, OAuth Apple/Google/GitHub, segundo paso con código si la cuenta tiene 2FA (O1.3). Patrón B (53.3): con proveedores configurados, la primera vista son sus botones y «Continuar con correo», y el formulario va en su propia vista con «Otras opciones» para volver; sin proveedores (app nativa, `/providers` caído) sale el formulario directo | E1: `docs/design/auth-hardening.md`, `docs/API.md` |
 | `/reset-password?token=` | `ResetPasswordPage` | Nueva contraseña desde el correo | E0: `docs/API.md` (endpoint) |
 | `/verify-email?token=&lang=` | `VerifyEmailPage` | Confirma el correo desde el enlace enviado al registrarse (0.2, PR #145). Sale en el idioma del enlace; con sesión, «Continuar» a `/` (la franja de 45.3 desaparece); sin sesión, «Iniciar sesión» a `/login?lang=` (45.4, ADR-66 E5) | E1: `docs/PLAN_CORREO_ALTA.md`, `docs/API.md` (endpoint) |
 | `/delete-account` | `DeleteAccountScreen` | Borrado de cuenta (GDPR, purga a 30 días) | E1: política publicada (`legal.privacy*`, ADR-55), `RUNBOOK.md` |
@@ -47,7 +47,8 @@ preparación, playground, proyectos y duelos). Las principales tienen URL propia
 (`frontend/public/_redirects`).
 Antes de Hoy, un usuario nuevo pasa por `OnboardingScreen` (una vez por usuario; desde 43.3 lo recuerda el servidor,
 `onboarding_completed_at`, y no el navegador): objetivo → ruta de aprendizaje (24, agrupadas) → certificación
-relacionada opcional → experiencia → prueba de nivel de 20 o «empiezo de cero» → Hoy.
+relacionada opcional → experiencia → prueba de nivel de 20 o «empiezo de cero» → Hoy. Desde 53.4 (patrón A) cada paso es una
+`QuestionCard`: barra por segmentos, baldosas que son botones con `aria-pressed`, teclas 1–9 y «Volver» sin perder lo elegido.
 
 Mientras la cuenta no tenga el correo verificado, todas las pantallas con sesión muestran arriba la franja
 `VerifyEmailBanner` (45.3, ADR-66 E4): «Te enviamos un enlace a fe***@gmail.com», «Reenviar» (endpoint público
@@ -56,7 +57,7 @@ Mientras la cuenta no tenga el correo verificado, todas las pantallas con sesió
 | `Screen` | Pantalla | Se llega desde | Subvistas | Especificación |
 |---|---|---|---|---|
 | `home` | `HomeScreen` | pestaña Hoy | «Tu ruta» con «Cambiar»; «Hoy toca»: una sola acción (repaso vencido → palanca de la certificación → siguiente lección → práctica, `lib/todayAction.ts`); «Tu estado» en una línea con el detalle plegado (recuentos, barra y resumen por dominio o módulo); tira de racha y misiones. Todo de la ruta activa (43.4). ADR-75, 2026-10-26 | E2: `design/v2/brief-msg1.md` |
-| `tracks` | `TracksScreen` | pestaña Rutas, filas de «Tus rutas» | catálogo (filtros Todas / Aprender / Certificaciones) y detalle (vistas Camino por skill —la de entrada desde 47.4— / Currículo / Glosario; en cada módulo disponible, la prueba para saltarlo si el backend puede montarla, O1.4) | E2: `design/v2/brief-msg2.md` §A–B |
+| `tracks` | `TracksScreen` | pestaña Rutas, filas de «Tus rutas» | catálogo (filtros Todas / Aprender / Certificaciones y buscador por nombre en ES y EN, sin mayúsculas ni tildes, 53.5) y detalle (vistas Camino por skill —la de entrada desde 47.4; desde 53.5 es una lista de filas, no un zigzag— / Currículo / Glosario; en cada módulo disponible, la prueba para saltarlo si el backend puede montarla, O1.4) | E2: `design/v2/brief-msg2.md` §A–B |
 | `lesson` | `LessonScreen` | «Aprender», una habilidad en Rutas | pasos de texto + paso de ejemplo | E2: `design/v2/brief-msg2.md` §C |
 | `practice` | `PracticeScreen` | pestaña Practicar (47.5) | práctica adaptativa, repaso, simulacro (solo ruta de certificación), duelo | E0: `docs/PLAN_UI_AVANZADA.md` §8 |
 | `quiz` | `QuizScreen` | Practicar → «Práctica adaptativa» o «Repaso», «Practicar» en Rutas | pregunta, ejecución de código, feedback, tutor («¿Por qué?», con etiqueta de IA y «Reportar esta explicación»; se apaga en Ajustes), «Reportar un problema» con la pregunta | E2: `design/v2/brief-msg2.md` §D |

@@ -40,6 +40,7 @@ export function SettingsPopover() {
   const toggleSound = useAppStore((s) => s.toggleSound);
   const hapticEnabled = useAppStore((s) => s.hapticEnabled);
   const toggleHaptic = useAppStore((s) => s.toggleHaptic);
+  const signOut = useAppStore((s) => s.signOut);
 
   useEffect(() => {
     if (!open) { setConfirmingReset(false); return; }
@@ -167,24 +168,28 @@ export function SettingsPopover() {
               <li><a className={styles.link} href="/terms">{t('producto:settings.info.terms')}</a></li>
             </ul>
           </section>
-          <div className={styles.reset}>
-            {confirmingReset ? (
-              <div role="alertdialog" aria-labelledby={sectionId('resetMsg')} className={styles.confirm}>
-                <p id={sectionId('resetMsg')} className={styles.note}>{t('producto:settings.reset.confirm')}</p>
-                <div className={styles.confirmActions}>
-                  <Button type="button" variant="secondary" size="sm" onClick={() => setConfirmingReset(false)}>
-                    {t('producto:settings.reset.cancel')}
-                  </Button>
-                  <Button type="button" variant="primary" size="sm" onClick={resetDefaults}>
-                    {t('producto:settings.reset.yes')}
-                  </Button>
+          <div className={styles.footer}>
+            <div className={styles.reset}>
+              {confirmingReset ? (
+                <div role="alertdialog" aria-labelledby={sectionId('resetMsg')} className={styles.confirm}>
+                  <p id={sectionId('resetMsg')} className={styles.note}>{t('producto:settings.reset.confirm')}</p>
+                  <div className={styles.confirmActions}>
+                    <Button type="button" variant="secondary" size="sm" onClick={() => setConfirmingReset(false)}>
+                      {t('producto:settings.reset.cancel')}
+                    </Button>
+                    <Button type="button" variant="primary" size="sm" onClick={resetDefaults}>
+                      {t('producto:settings.reset.yes')}
+                    </Button>
+                  </div>
                 </div>
-              </div>
-            ) : (
-              <Button type="button" variant="secondary" size="sm" full onClick={() => setConfirmingReset(true)}>
-                {t('producto:settings.reset.action')}
-              </Button>
-            )}
+              ) : (
+                <Button type="button" variant="secondary" size="sm" full onClick={() => setConfirmingReset(true)}>
+                  {t('producto:settings.reset.action')}
+                </Button>
+              )}
+            </div>
+            {/* Salir también está aquí (auditoría del 31-10, #385): misma acción y mismo texto que en Perfil. */}
+            <Button type="button" variant="ghost" full onClick={signOut}>{t('profile.signOut')}</Button>
           </div>
         </div>
       )}

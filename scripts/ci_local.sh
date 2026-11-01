@@ -367,8 +367,10 @@ if [ -d "$ARBOL/frontend/node_modules" ]; then
   # podian resolverse en el navegador: hilos, asyncio.run, sqlite3, tempfile.
   # Este los corre en el Pyodide del build, detras del sandbox del worker.
   correr "frontend: ejercicios resolubles en Pyodide" "$ARBOL/frontend" npm run -s check:exec-pyodide
-  # 46.5: regresión visual (88 capturas desde 52.3, API simulada, sin backend). Solo aquí,
-  # nunca en el hook: ~4 min. Las baselines van por plataforma (el antialiasing
+  # 46.5: regresión visual (288 capturas desde la serie 53: pantallas × 390/1280 ×
+  # ES/EN × oscuro/claro; API simulada, sin backend). Solo aquí, nunca en el
+  # hook: es lenta. Con WHETZY_VISUAL_AXE=1 cada pantalla pasa también axe.
+  # Las baselines van por plataforma (el antialiasing
   # del texto cambia entre sistemas); sin carpeta para esta, se avisa y se
   # salta en vez de dar rojo por «no hay baseline». Regenerar tras un cambio de
   # diseño a propósito: `npx playwright test -c playwright.visual.config.ts -u`.

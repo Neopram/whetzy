@@ -500,7 +500,7 @@ uno. Sin H.11 y H.SEED, nada de esta serie existe para un usuario.
 ### 52. La interfaz al nivel gráfico de las referencias (dueño 2026-10-28; ADR-82; maquetas en `docs/ui-snapshots/52.0-direccion/`)
 > Filas DONE archivadas el 2026-10-31 en `LEDGER_HISTORY.md` §D: 52.0, 52.1, 52.3.
 
-> **Estado:** `ABIERTA` (0/8). **PRI:** 1. Tras la 51. Un PR por fila (las de varios números, un PR por número). Capturas ES/EN a 390 y 1280 en `docs/ui-snapshots/52.x/`.
+> **Estado:** `ABIERTA` (§1). **PRI:** 1. Tras la 51. Un PR por fila (las de varios números, un PR por número). Capturas ES/EN a 390 y 1280 en `docs/ui-snapshots/52.x/`.
 
 | ID | PRI | Tarea | Estado | Criterio de aceptación |
 |---|---|---|---|---|
@@ -508,11 +508,11 @@ uno. Sin H.11 y H.SEED, nada de esta serie existe para un usuario.
 | 52.4 | **2** | 1–5 Lección, Prueba de nivel y Onboarding (patrón A), Simulacro y Examen, Duelo, Playground | TODO — pasa a la serie 53 (ADR-86 #2): 53.4, 53.5, 53.8, 53.9 y 53.11; se cierra con ellas | contención en estudio |
 | 52.5 | **2** | 1–5 Estadísticas y Cartera, Auth (patrón B), Perfil público, Certificado e Informe, Checkout, Legal y Borrar cuenta, Admin e Instructor | TODO — pasa a la serie 53 (ADR-86 #2): 53.3, 53.8, 53.9, 53.10 y 53.12; se cierra con ellas | 8 capturas `auth-*` regeneradas |
 | 52.6 | **2** | a anillos y barras observables (Wilson) · b probabilidad de aprobar en rango tras calibración (enmienda ADR-60) · c «tiempo activo» | TODO | b: `calibrated_display` siempre `false` hoy |
-| 52.7 | **2** | Landing en la dirección 52.0 | TODO — pasa a la serie 53 (ADR-86 #2): 53.3; se cierra con ella | prerender ES/EN; textos de `landing.*` |
+| 52.7 | **2** | Landing en la dirección 52.0 | TODO — 53.3 (#376) en `master`; falta EN en `prerender-landing.mjs` | prerender ES/EN; textos de `landing.*` |
 
 ### 53. Whetzy idéntico a las maquetas neón (dueño 2026-10-30; ADR-86; maquetas en `docs/design/neon/`)
 
-> **Estado:** `ABIERTA` (0/13). **PRI:** 1. La ejecuta `dreamy-faraday`; el §7, `youthful-allen`. Un PR por fila, con preview de Cloudflare Pages y capturas `antes | después | maqueta` a 390 px, en oscuro y claro, en `docs/ui-snapshots/53.x/`. 53.0 → 53.1 → 53.2 en serie; 53.3–53.12 en paralelo, con ficheros disjuntos.
+> **Estado:** `ABIERTA` (§1). **PRI:** 1. La ejecuta `dreamy-faraday`; el §7, `youthful-allen`. Un PR por fila, con preview de Cloudflare Pages y capturas `antes | después | maqueta` a 390 px, en oscuro y claro, en `docs/ui-snapshots/53.x/`. 53.0 → 53.1 → 53.2 en serie; 53.3–53.12 en paralelo, con ficheros disjuntos.
 
 | ID | PRI | Tarea | Estado | Criterio de aceptación |
 |---|---|---|---|---|
