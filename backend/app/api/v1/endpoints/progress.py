@@ -9,6 +9,7 @@ from app.core.db import get_db
 from app.core.security import get_current_user
 from app.models.user import User
 from app.schemas.progress import (
+    ActivityResponse,
     CurriculumResponse,
     DashboardResponse,
     DecayingSkill,
@@ -16,6 +17,7 @@ from app.schemas.progress import (
     PredictionResponse,
     SkillMasteryDetail,
 )
+from app.services import activity as activity_service
 from app.services import progress as progress_service
 from app.services.churn import ChurnRiskResult, compute_risk
 from app.services.engine.domain_thresholds import (
@@ -96,3 +98,22 @@ async def churn_risk(
 ) -> ChurnRiskResult:
     """Return churn-risk score (0–1) and contributing factors for the current user."""
     return await compute_risk(db, current_user)
+
+
+@router.get("/activity", response_model=ActivityResponse)
+async def activity(
+    tz_offset_min: int = Query(
+        default=0,
+        ge=activity_service.TZ_MIN,
+        le=activity_service.TZ_MAX,
+        description="Minutos de desfase del usuario respecto a UTC (p. ej. 120 para UTC+2).",
+    ),
+    current_user: User = Depends(get_current_user),
+    db: AsyncSession = Depends(get_db),
+) -> ActivityResponse:
+    """Actividad PROPIA de hoy, últimos 7 y últimos 30 días naturales (incluido hoy).
+
+    `answering_seconds` es TIEMPO RESPONDIENDO (suma de `response_time_ms`, con tope de 300 s por
+    respuesta), no tiempo de estudio total: la lectura de lecciones no se mide. `accuracy` es
+    null si no hay respuestas. «Día» = día natural según `tz_offset_min`."""
+    return await activity_service.get_activity(db, current_user.id, tz_offset_min)

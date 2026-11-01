@@ -72,6 +72,12 @@ GET  /progress/predictions        → track completion estimate: skills remainin
 GET  /progress/risk               → churn risk score 🔒
 GET  /progress/decaying           → skills whose FSRS stability is decaying (?track_id= filter, 43.4) 🔒
 GET  /progress/thresholds         → canonical domain thresholds (mastery, module unlock) 🔒
+GET  /progress/activity           → own activity from `responses`: {generated_at, tz_offset_min, today, week, month, daily[30]} where each period is
+                                     {answers, correct, accuracy (null if no answers), answering_seconds, active_days} and `daily` is
+                                     [{date, answers, correct, answering_seconds}] oldest first, zeros on idle days (?tz_offset_min= -720..840,
+                                     default 0, else 422; "day" = user's calendar day; week = last 7 days, month = last 30, both incl. today).
+                                     `answering_seconds` is time ANSWERING (sum of response_time_ms, capped at 300 s per answer), not total
+                                     study time: lesson reading is not measured 🔒
 ```
 
 ## Placement endpoints
