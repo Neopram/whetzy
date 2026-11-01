@@ -26,6 +26,10 @@ async def _token(db: AsyncSession, role: str) -> str:
         is_admin=role != "user",
     )
     db.add(u)
+    if role == "owner":
+        from app.models.auth import User2FA
+
+        db.add(User2FA(user_id=u.id, secret_key="JBSWY3DPEHPK3PXP", backup_codes=[], enabled=True))
     await db.commit()
     return create_access_token(u.id)
 

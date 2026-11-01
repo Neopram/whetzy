@@ -39,8 +39,8 @@ async def test_ab_stats_rejects_a_non_admin_user(client, auth_headers) -> None:
 
 
 @pytest.mark.asyncio
-async def test_ab_stats_returns_both_cohorts(client, owner) -> None:
-    resp = await client.get(f"{ML}/ab-stats", headers=_h(owner))
+async def test_ab_stats_returns_both_cohorts(client, owner2fa) -> None:
+    resp = await client.get(f"{ML}/ab-stats", headers=_h(owner2fa))
     assert resp.status_code == 200
     data = resp.json()
     assert "bkt" in data
@@ -48,24 +48,24 @@ async def test_ab_stats_returns_both_cohorts(client, owner) -> None:
 
 
 @pytest.mark.asyncio
-async def test_ab_stats_never_claims_a_live_dkt_arm(client, owner, monkeypatch) -> None:
+async def test_ab_stats_never_claims_a_live_dkt_arm(client, owner2fa, monkeypatch) -> None:
     """§7 de 51.6: sin brazo DKT en la selección, la API no anuncia un A/B.
     Por defecto nadie cae en «dkt»; y aunque el entorno ponga DKT_AB_RATIO,
     la respuesta dice que el brazo no está activo."""
     from app.core.config import settings
 
-    data = (await client.get(f"{ML}/ab-stats", headers=_h(owner))).json()
+    data = (await client.get(f"{ML}/ab-stats", headers=_h(owner2fa))).json()
     assert data["dkt"]["users"] == 0
     assert data["selection_arm_active"] is False
     monkeypatch.setattr(settings, "DKT_AB_RATIO", 1.0)
-    data = (await client.get(f"{ML}/ab-stats", headers=_h(owner))).json()
+    data = (await client.get(f"{ML}/ab-stats", headers=_h(owner2fa))).json()
     assert data["dkt"]["users"] >= 1
     assert data["selection_arm_active"] is False
 
 
 @pytest.mark.asyncio
-async def test_ab_stats_shape(client, owner) -> None:
-    resp = await client.get(f"{ML}/ab-stats", headers=_h(owner))
+async def test_ab_stats_shape(client, owner2fa) -> None:
+    resp = await client.get(f"{ML}/ab-stats", headers=_h(owner2fa))
     assert resp.status_code == 200
     data = resp.json()
     for cohort in ("bkt", "dkt"):
@@ -80,9 +80,9 @@ async def test_ab_stats_shape(client, owner) -> None:
 
 
 @pytest.mark.asyncio
-async def test_ab_stats_accuracy_none_when_no_questions(client, owner) -> None:
+async def test_ab_stats_accuracy_none_when_no_questions(client, owner2fa) -> None:
     # Fresh DB: no ended sessions → accuracy must be None for both cohorts
-    resp = await client.get(f"{ML}/ab-stats", headers=_h(owner))
+    resp = await client.get(f"{ML}/ab-stats", headers=_h(owner2fa))
     assert resp.status_code == 200
     data = resp.json()
     total_questions = data["bkt"]["questions_answered"] + data["dkt"]["questions_answered"]
@@ -93,11 +93,11 @@ async def test_ab_stats_accuracy_none_when_no_questions(client, owner) -> None:
 
 @pytest.mark.asyncio
 async def test_ab_stats_counts_one_registered_user(
-    client, owner, user
+    client, owner2fa, user
 ) -> None:
     # The `user` fixture already created one non-admin user; `owner` is a
     # second, distinct user, so totals must equal 2.
-    resp = await client.get(f"{ML}/ab-stats", headers=_h(owner))
+    resp = await client.get(f"{ML}/ab-stats", headers=_h(owner2fa))
     assert resp.status_code == 200
     data = resp.json()
     total_users = data["bkt"]["users"] + data["dkt"]["users"]
@@ -106,7 +106,7 @@ async def test_ab_stats_counts_one_registered_user(
 
 @pytest.mark.asyncio
 async def test_ab_stats_counts_ended_sessions(
-    client, owner, user, db_session
+    client, owner2fa, user, db_session
 ) -> None:
     # Add one ended session for the (non-admin) test user
     sess = StudySession(
@@ -119,7 +119,7 @@ async def test_ab_stats_counts_ended_sessions(
     db_session.add(sess)
     await db_session.commit()
 
-    resp = await client.get(f"{ML}/ab-stats", headers=_h(owner))
+    resp = await client.get(f"{ML}/ab-stats", headers=_h(owner2fa))
     assert resp.status_code == 200
     data = resp.json()
     total_sessions = data["bkt"]["sessions"] + data["dkt"]["sessions"]

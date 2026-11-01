@@ -65,6 +65,28 @@ def ece(pairs: list[tuple[float, bool]], bins: int = ECE_BINS) -> float | None:
     return round(err, 4)
 
 
+def reliability_table(pairs: list[tuple[float, bool]], bins: int = ECE_BINS) -> list[dict[str, float | int]]:
+    """Lo que `ece` resume en un número, tramo a tramo: cuántas respuestas hay, lo que
+    se predijo de media y la frecuencia real. Mismo reparto en tramos que `ece`; un tramo
+    sin respuestas no sale. Con pocas respuestas por tramo la fila es ruido: quien la
+    muestre debe decir `n`."""
+    _check_probabilities(pairs)
+    buckets: list[list[tuple[float, bool]]] = [[] for _ in range(bins)]
+    for p, c in pairs:
+        buckets[min(bins - 1, int(p * bins))].append((p, c))
+    return [
+        {
+            "lo": round(i / bins, 2),
+            "hi": round((i + 1) / bins, 2),
+            "n": len(b),
+            "predicted": round(statistics.fmean(p for p, _ in b), 4),
+            "observed": round(statistics.fmean(c for _, c in b), 4),
+        }
+        for i, b in enumerate(buckets)
+        if b
+    ]
+
+
 def auc(pairs: list[tuple[float, bool]]) -> float | None:
     """Área bajo la curva ROC (Mann-Whitney, empates a medias). None si solo
     hay aciertos o solo fallos: entonces no hay nada que ordenar."""
@@ -104,9 +126,9 @@ def bkt_prediction(skill_id: str, p_known_before: float) -> float:
     return BKTModel().predict_correct(SkillState(skill_id=skill_id, p_known=p_known_before))
 
 
-async def evaluate_bkt_from_db(db: AsyncSession) -> Evaluation:
-    """BKT frente a las respuestas reales guardadas: práctica y repaso, sin
-    «no lo sé» ni prueba de nivel (esas no pasan por `bkt.update`)."""
+async def bkt_pairs_from_db(db: AsyncSession) -> tuple[list[tuple[float, bool]], int]:
+    """(lo que BKT esperaba, acierto real) por respuesta, y cuántos alumnos las dieron:
+    práctica y repaso, sin «no lo sé» ni prueba de nivel (esas no pasan por `bkt.update`)."""
     rows = (
         await db.execute(
             select(Question.skill_id, Response.p_known_before, Response.correct, StudySession.user_id)
@@ -120,4 +142,29 @@ async def evaluate_bkt_from_db(db: AsyncSession) -> Evaluation:
         )
     ).all()
     users: set[uuid.UUID] = {r[3] for r in rows}
-    return evaluate(((bkt_prediction(r[0], r[1]), bool(r[2])) for r in rows if r[1] is not None), users=len(users))
+    pairs = [(bkt_prediction(r[0], r[1]), bool(r[2])) for r in rows if r[1] is not None]
+    return pairs, len(users)
+
+
+async def evaluate_bkt_from_db(db: AsyncSession) -> Evaluation:
+    """BKT frente a las respuestas reales guardadas."""
+    pairs, users = await bkt_pairs_from_db(db)
+    return evaluate(pairs, users=users)
+
+
+async def elo_pairs_from_db(db: AsyncSession) -> tuple[list[tuple[float, bool]], int]:
+    """(`expected_p` del Elo alumno-pregunta que se guardó con la respuesta, acierto real).
+    Es otra predicción que la de BKT: la del ajuste de dificultad, no la del dominio."""
+    rows = (
+        await db.execute(
+            select(Response.expected_p, Response.correct, StudySession.user_id)
+            .join(StudySession, StudySession.id == Response.session_id)
+            .where(
+                Response.expected_p.is_not(None),
+                Response.declared_unknown.is_(False),
+                StudySession.mode != "placement",
+            )
+        )
+    ).all()
+    users: set[uuid.UUID] = {r[2] for r in rows}
+    return [(float(r[0]), bool(r[1])) for r in rows if r[0] is not None], len(users)
