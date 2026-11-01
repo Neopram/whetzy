@@ -1,0 +1,41 @@
+{
+  "id": "pl07",
+  "revisor": "revisor-3",
+  "modelo": "claude-haiku-5-5",
+  "codigo_ejecuta_y_coincide": true,
+  "salida_obtenida": "Red ['Ana', 'Luis']\nBlue ['Ana', 'Luis']\nTrue",
+  "salida_esperada": "Red ['Ana', 'Luis']\nBlue ['Ana', 'Luis']\nTrue",
+  "copia_mas_8_palabras": false,
+  "defectos": [
+    {
+      "severidad": "minor",
+      "tipo": "fuente",
+      "nota": "El campo fuentes lista solo Python Scopes and Namespaces, Class Objects, Class and Instance Variables y Private Variables. El texto también se apoya en Method Objects (x.f distinto de MyClass.f), Inheritance (BaseClassName.metodo(self), isinstance e issubclass, caveat del ámbito global) y Random Remarks (la instancia gana a la clase, ejemplo Warehouse). Las afirmaciones están respaldadas por la fuente, pero la citación está incompleta."
+    },
+    {
+      "severidad": "minor",
+      "tipo": "fuente",
+      "nota": "errores_es y errores_en afirman que olvidar self da TypeError y que x = MyClass no crea instancia. Son comportamiento correcto de Python, pero ninguna de las secciones citadas lo dice y no se verificó con ejecución."
+    },
+    {
+      "severidad": "minor",
+      "tipo": "relleno",
+      "nota": "El último párrafo de resumen_es y resumen_en trata el orden de búsqueda de ámbitos (local, envolventes, global, integrados). Ese tema no se desarrolla en concepto ni en ejemplo; es ajeno a clases y ocupa espacio del resumen."
+    },
+    {
+      "severidad": "minor",
+      "tipo": "relleno",
+      "nota": "escenario_es y escenario_en (~150 palabras) repiten ejemplos genéricos (jugadores, pedidos, cuentas, personajes) y un cierre de intención («Por eso conviene entender…») que no aporta al caso del torneo."
+    },
+    {
+      "severidad": "minor",
+      "tipo": "idioma",
+      "nota": "escenario_en usa «modelling» (británico) mientras resumen_en usa «behavior» (americano). Hay que unificar la ortografía."
+    },
+    {
+      "severidad": "minor",
+      "tipo": "idioma",
+      "nota": "resumen_es: «las funciones que envuelven» es un calco del inglés. El término natural en español es «funciones envolventes» o «funciones contenedoras»."
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "id": "pl07",
+  "revisor": 1,
+  "modelo": "claude-haiku-5-5",
+  "fuentes_revisadas": ["corpus/cpython-docs/raw/Doc/tutorial/classes.rst"],
+  "codigo_ejecuta_y_coincide": true,
+  "salida_obtenida": "Red ['Ana', 'Luis']\nBlue ['Ana', 'Luis']\nTrue",
+  "salida_esperada": "Red ['Ana', 'Luis']\nBlue ['Ana', 'Luis']\nTrue",
+  "defectos": [
+    {
+      "severidad": "minor",
+      "tipo": "idioma",
+      "nota": "ejemplo_es y ejemplo_en citan el nombre interno del campo JSON («campo codigo» / «codigo field»). Es jerga de esquema que el alumno no ve; en la versión EN además deja una palabra española."
+    },
+    {
+      "severidad": "minor",
+      "tipo": "relleno",
+      "nota": "escenario_en termina con «will save you hours before you build a larger model», afirmación sin respaldo en la fuente y sin valor pedagógico. El escenario_es repite la misma idea («Esta situación es muy común...»)."
+    },
+    {
+      "severidad": "minor",
+      "tipo": "fuente",
+      "nota": "errores_es/errores_en incluyen un TypeError al llamar x.f() a un método sin self y la asignación x.i = 5 que crea un atributo propio. classes.rst no cita ninguno de los dos casos de forma explícita; la fuente sólo da el principio (la instancia es el primer argumento; la instancia tiene prioridad sobre la clase). Ambos resultados se han ejecutado con python3 -I y son correctos (TypeError: 'MyClass.g() takes 0 positional arguments but 1 was given'; x.i=5 deja MyClass.i en 12345)."
+    }
+  ],
+  "verificado_sin_defecto": [
+    "Copia literal de más de 8 palabras consecutivas: ninguna. Las frases son paráfrasis.",
+    "Fuentes listadas (Python Scopes and Namespaces, Class Objects, Class and Instance Variables, Private Variables): existen en classes.rst y respaldan los conceptos.",
+    "Name mangling (__spam -> _Clase__spam, sigue accesible), búsqueda instancia -> clase -> bases, x.f() == MyClass.f(x), orden de ámbitos local/englobante/global/integrado: respaldados por la fuente.",
+    "Ejemplo Dog/tricks, Team y salida: coherentes con la lección."
+  ]
+}

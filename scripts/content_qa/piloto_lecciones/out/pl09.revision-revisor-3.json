@@ -1,0 +1,26 @@
+{
+  "id": "pl09",
+  "revisor": "revisor-3",
+  "modelo": "claude-haiku-5-5",
+  "fuentes_revisadas": ["corpus/cpython-docs/raw/Doc/tutorial/stdlib2.rst"],
+  "codigo_ejecuta_y_coincide": true,
+  "salida_obtenida": "Total con impuesto: 0.74 EUR\n0.73\nFalse\nPago: $5 por lote\nClave ausente: 'dato'\n",
+  "chequeo_copia_9_palabras": "0 coincidencias en escenario, concepto, ejemplo, errores y resumen (ES y EN)",
+  "defectos": [
+    {
+      "severidad": "minor",
+      "tipo": "fuente",
+      "nota": "ejemplo_es paso 4 y ejemplo_en paso 4 afirman que el programa 'detecta la discrepancia' o lo 'detects the mismatch'. El código solo imprime False; no detecta, no avisa ni compara nada más. Sobrevalorado respecto a lo que hace el código."
+    },
+    {
+      "severidad": "minor",
+      "tipo": "tecnico",
+      "nota": "concepto_es y concepto_en: deque 'rápido al añadir y extraer por la izquierda' / 'faster appends and pops from the left side'. Es la redacción de la fuente, pero deque añade y extrae en O(1) por ambos extremos; la frase sugiere que solo el lado izquierdo es rápido. Conviene precisar."
+    },
+    {
+      "severidad": "minor",
+      "tipo": "idioma",
+      "nota": "concepto_es usa coma decimal ('0,70') mientras el código y el resto de la lección usan punto ('0.70', '0.74'). Convención mezclada dentro de la misma lección."
+    }
+  ]
+}

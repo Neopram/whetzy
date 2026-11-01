@@ -1,0 +1,32 @@
+{
+  "id": "pl06",
+  "revisor": "revisor-3",
+  "modelo": "claude-haiku-5-5",
+  "codigo_ejecuta_y_coincide": true,
+  "codigo_nota": "python3 -I sobre el codigo de la leccion (Python 3.13.18): exit 0, sin stderr, salida identica a salida_esperada linea a linea (6 lineas, coincidencia exacta).",
+  "fuente": "/home/user/whetzy/corpus/cpython-docs/raw/Doc/tutorial/errors.rst",
+  "defectos": [
+    {
+      "severidad": "minor",
+      "tipo": "fuente",
+      "nota": "errores_es #6 y errores_en #6 afirman que los mensajes de excepcion 'pueden cambiar' y 'are written for people'. errors.rst no dice eso: solo dice que el tipo aparece en el mensaje y que es el nombre de la excepcion incorporada. Presentar la recomendacion (comprobar el tipo, no el texto) como afirmacion atribuida a la fuente no esta respaldado. Reformular como consejo propio."
+    },
+    {
+      "severidad": "minor",
+      "tipo": "fuente",
+      "nota": "concepto_es y concepto_en dicen que, si ninguna clausula coincide, la excepcion 'sube hacia el codigo que llamo' / 'moves outward to the calling code'. La fuente dice 'passed on to outer try statements' (try externos, que pueden estar en la misma funcion). Es una simplificacion que se aparta de la fuente; conviene decir 'al try externo mas cercano y, si no hay ninguno, al codigo que llamo'."
+    },
+    {
+      "severidad": "minor",
+      "tipo": "fuente",
+      "nota": "concepto_es ('marcador que senala donde se detuvo el analisis') y concepto_en ('pointing to where parsing stopped') parafrasean la fuente, que dice 'the place where the error was detected'. 'Parsing stopped' es una interpretacion no literal; poco grave, pero conviene ajustarla a la fuente."
+    },
+    {
+      "severidad": "minor",
+      "tipo": "relleno",
+      "nota": "escenario_es (segundo parrafo) y escenario_en (segundo parrafo): 'Un programa solido no se cae ante cualquier imprevisto...' es motivacion generica que no introduce nada que la leccion ensene despues. Se puede recortar sin perder contenido."
+    }
+  ],
+  "veredicto_sin_blocker_major": true,
+  "nota_general": "Sin blocker ni major. La leccion es tecnicamente correcta: el ejemplo ejecuta y coincide, las afirmaciones sobre try/except/else/finally, raise/from/from None, with, except sin tipo y return en finally estan respaldadas por errors.rst. No se detecta copia de mas de 8 palabras consecutivas de la fuente en las versiones EN. Los cuatro defectos son minor y se corrigen con retoques de redaccion."
+}

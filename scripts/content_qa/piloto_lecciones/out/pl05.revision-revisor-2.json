@@ -1,0 +1,29 @@
+{
+  "id": "pl05",
+  "revisor": "revisor adversario 2 (claude-haiku-5-5)",
+  "veredicto": "aprobada_con_menores",
+  "defectos": [
+    {
+      "severidad": "minor",
+      "tipo": "fuente",
+      "nota": "concepto_es (y concepto_en) afirma que escribir sin cerrar puede dejar datos que 'no llegan nunca al disco'. La fuente (inputoutput.rst, sección 'Reading and writing files', aviso de f.write) dice 'might result in the arguments of f.write() not being completely written to the disk'. 'nunca' sobreafirma; conviene 'pueden no llegar completos al disco'."
+    },
+    {
+      "severidad": "minor",
+      "tipo": "tecnico",
+      "nota": "concepto_es (y concepto_en) dice que en modo texto la codificación por defecto es UTF-8. La fuente lo dice así, pero en CPython la codificación por defecto de open() depende del locale del sistema salvo que esté activo el modo UTF-8 (en Windows suele ser cp1252). Matizar, por ejemplo 'si no indicas encoding, depende del sistema; por eso conviene pasarlo siempre'."
+    },
+    {
+      "severidad": "minor",
+      "tipo": "idioma",
+      "nota": "ejemplo_en, paso 1, añade una aclaración entre paréntesis ('In the code this variable is named notas, which is Spanish for grades.') que no existe en ejemplo_es. Rompe la paridad ES/EN del contenido; o se elimina o se añade su equivalente en ES."
+    }
+  ],
+  "codigo_ejecuta_y_coincide": true,
+  "verificaciones": {
+    "codigo_python_3_I": "RC 0, sin stderr; stdout idéntico byte a byte a salida_esperada",
+    "copia_8_palabras": "0 coincidencias de 8 palabras consecutivas con inputoutput.rst; la coincidencia más larga en los campos EN es de 5 palabras ('several ways to format output')",
+    "afirmaciones_comprobadas": "f-strings, !r/!s/!a, '=', str vs repr, rjust/ljust/center sin truncar, zfill, modos r/w/a/r+/b, with, read/readline/write/tell/seek y su restricción en modo texto, json.dump/dumps/load, pickle inseguro: respaldadas por la fuente",
+    "bloqueantes_o_mayores": 0
+  }
+}

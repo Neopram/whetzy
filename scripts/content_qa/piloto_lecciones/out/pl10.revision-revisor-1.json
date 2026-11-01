@@ -1,0 +1,40 @@
+{
+  "id": "pl10",
+  "revisor": "revisor-1",
+  "modelo": "claude-haiku-5-5",
+  "codigo_ejecuta_y_coincide": true,
+  "ejecucion": {
+    "comando": "python3 -I (stdin), Python 3.13.18",
+    "salida_obtenida": "bucle: 0.9999999999999999\nbucle == 1.0: False\nsum(): 1.0 True\nfsum(): 1.0 True\nisclose: True",
+    "salida_esperada": "bucle: 0.9999999999999999\nbucle == 1.0: False\nsum(): 1.0 True\nfsum(): 1.0 True\nisclose: True",
+    "coincide": true
+  },
+  "defectos": [
+    {
+      "severidad": "minor",
+      "tipo": "fuente",
+      "nota": "ejemplo_es paso 5 y ejemplo_en step 5 afirman que math.isclose() es 'la forma habitual' de comprobar resultados aproximados. La fuente (floatingpoint.rst) solo dice que isclose 'can be useful for comparing inexact values'. Afirmación no respaldada."
+    },
+    {
+      "severidad": "minor",
+      "tipo": "tecnico",
+      "nota": "La conclusión de ejemplo_es y ejemplo_en ('Elegir sum(), fsum() o isclose() ... evita la sorpresa'; 'Choosing sum(), fsum() or isclose()') mezcla dos capas: sum() y fsum() cambian cómo se acumula el total, isclose() cambia solo la comparación y no altera el valor almacenado. Presentarlos como alternativas para evitar la misma sorpresa es impreciso."
+    },
+    {
+      "severidad": "minor",
+      "tipo": "tecnico",
+      "nota": "ejemplo_es paso 3 y ejemplo_en step 3 explican el resultado de sum() como 'precisión extra en sus totales intermedios', frase copiada del texto de la fuente (que describe documentación antigua). En CPython 3.12+ sum() para floats usa suma compensada (Neumaier); la ejecución de esta sesión (Python 3.13.18) da True, pero el mecanismo que se explica no es el actual. Verificación de la causa no realizada en esta sesión (sin acceso al código fuente de CPython)."
+    },
+    {
+      "severidad": "minor",
+      "tipo": "relleno",
+      "nota": "resumen_es y resumen_en repiten casi en su totalidad lo ya dicho en concepto y ejemplo (0.1 diez veces, sum(), fsum(), isclose(), decimal, fractions). errores_es/errores_en item 6 es un consejo genérico ('falla en silencio', 'revisa el orden de magnitud') sin ejemplo ni apoyo en la fuente."
+    }
+  ],
+  "comprobaciones_sin_defecto": {
+    "copia_8_palabras": "No se encontraron 8 o más palabras consecutivas copiadas de la fuente en ningún campo en inglés ni español. Coincidencias cortas (fórmulas 6/10 + 2/100 + 5/1000, 1/2 + 0/4 + 1/8, 3602879701896397 / 2**55, 'on the order of ... 2**53 per operation') son inferiores al umbral.",
+    "afirmaciones_tecnicas": "Verificadas contra la fuente: representación binaria de 0.1, IEEE 754 binary64, 53 bits, 3602879701896397 / 2**55, repr/shortest round-trip desde Python 3.1, format() con '.2f' y '.12g', error de 1 parte en 2**53 por operación, round() no ayuda, fsum con redondeo único, fractions y decimal para exactitud, as_integer_ratio() y hex(), referencias de sección de 'fuentes' existentes en el fichero.",
+    "idioma": "Español e inglés sin errores gramaticales ni de uso relevantes detectados."
+  },
+  "veredicto_resumen": "Sin defectos blocker ni major. Cuatro defectos minor (una afirmación no respaldada, una conclusión técnicamente imprecisa, una explicación de sum() posiblemente desactualizada y relleno en los resúmenes). La salida del código coincide exactamente con salida_esperada."
+}

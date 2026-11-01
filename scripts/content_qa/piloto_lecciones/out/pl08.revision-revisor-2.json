@@ -1,0 +1,46 @@
+{
+  "id": "pl08",
+  "revisor": "2",
+  "modelo": "claude-haiku-5-5",
+  "fuente": "corpus/cpython-docs/raw/Doc/tutorial/stdlib.rst",
+  "codigo": {
+    "comando": "python3 -I run_codigo.py",
+    "salida_obtenida": "7.25\n7.25\n2.075\nthe report was late\ntea for two",
+    "salida_esperada": "7.25\n7.25\n2.075\nthe report was late\ntea for two",
+    "coincide": true
+  },
+  "copia_max_palabras_consecutivas_en": {
+    "concepto_en": 5,
+    "ejemplo_en": 5,
+    "errores_en": 3,
+    "resumen_en": 3
+  },
+  "codigo_ejecuta_y_coincide": true,
+  "veredicto": "APROBAR_CON_CORRECCIONES_MENORES",
+  "defectos": [
+    {
+      "severidad": "minor",
+      "tipo": "idioma",
+      "campo": "ejemplo_es",
+      "nota": "Mezcla dos convenciones decimales en el mismo párrafo: '43,5' (coma) junto a '7.25', '7.0' y '7.5' (punto). Debe usarse una sola, la del español (coma) en el texto, manteniendo el punto solo dentro del código."
+    },
+    {
+      "severidad": "minor",
+      "tipo": "copia",
+      "campo": "concepto_en",
+      "nota": "Paráfrasis muy cercana de la fuente, sin superar 8 palabras: '`sys.exit()` is the most direct way to end a script' repite la estructura de 'The most direct way to terminate a script is to use sys.exit()' (5 palabras compartidas). Igual con 'string methods like replace() are simpler to read and debug' frente a 'string methods are preferred because they are easier to read and debug' (4 palabras). Reformular con la propia construcción."
+    },
+    {
+      "severidad": "minor",
+      "tipo": "otro",
+      "campo": "escenario_es / ejemplo_es",
+      "nota": "El escenario plantea cuatro tareas (revisar registros, contar valoraciones y su media, corregir la plantilla, comprobar el servidor de correo). El ejemplo solo resuelve estadística y una sustitución de texto; no muestra el conteo de valoraciones, la lectura de registros ni el chequeo de correo. Ajustar el escenario o el ejemplo para que el 'primer problema' prometido se corresponda con lo que se resuelve."
+    },
+    {
+      "severidad": "minor",
+      "tipo": "relleno",
+      "campo": "resumen_es / resumen_en",
+      "nota": "El resumen repite el catálogo de módulos ya listado en concepto y añade una frase de cierre genérica ('No hace falta memorizar el catálogo...'). Es redundancia, no error."
+    }
+  ]
+}

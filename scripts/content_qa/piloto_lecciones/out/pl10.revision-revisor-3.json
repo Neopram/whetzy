@@ -1,0 +1,30 @@
+{
+  "codigo_ejecuta_y_coincide": true,
+  "defectos": [
+    {
+      "severidad": "minor",
+      "tipo": "tecnico",
+      "nota": "El ejemplo (paso 1, ES y EN) dice que el total exacto debería ser 1.0. Con los valores almacenados, la suma exacta es 10 x 3602879701896397/2**55, que vale 1.000000000000000055..., no 1.0. Es la intención decimal, pero la lección trata precisamente de distinguir valor almacenado y valor impreso; conviene decir 'el total decimal esperado debería ser 1.0'."
+    },
+    {
+      "severidad": "minor",
+      "tipo": "fuente",
+      "nota": "El paso 4 (ES y EN) dice que math.fsum() es la opción más precisa 'cuando los valores tienen magnitudes muy distintas o se cancelan entre sí'. La fuente (floatingpoint.rst, sección Issues and Limitations) lo limita a 'uncommon cases where large magnitude inputs mostly cancel each other out'. La lección quita el calificativo 'casos poco frecuentes' y generaliza."
+    },
+    {
+      "severidad": "minor",
+      "tipo": "fuente",
+      "nota": "El paso 5 del ejemplo afirma que isclose() es 'la forma habitual de comprobar resultados aproximados en un programa'. La fuente solo dice que isclose() 'can be useful for comparing inexact values'. Es una afirmación de práctica que no respalda la fuente citada."
+    },
+    {
+      "severidad": "minor",
+      "tipo": "idioma",
+      "nota": "En prosa española se usan valores decimales con punto ('0.10 euros', '0.625', '0.101', '0.1'), donde el uso nativo es la coma. Los literales de código sí deben quedar con punto; el texto que los rodea en ES debería usar coma decimal."
+    },
+    {
+      "severidad": "minor",
+      "tipo": "tecnico",
+      "nota": "concepto_es dice que el problema aparece 'cuando el denominador de la fracción decimal no se puede escribir con potencias de 2'. La condición exacta es que la fracción reducida tenga denominador que no sea potencia de 2. Con 1/10 el resultado es correcto, pero la formulación pierde la reducción a términos mínimos."
+    }
+  ]
+}

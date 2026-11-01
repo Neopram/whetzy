@@ -1,0 +1,41 @@
+{
+  "id": "pl08",
+  "revisor": "revisor-1",
+  "modelo": "claude-haiku-5-5",
+  "fuentes_revisadas": [
+    "corpus/cpython-docs/raw/Doc/tutorial/stdlib.rst"
+  ],
+  "ejecucion": {
+    "comando": "python3 -I (codigo de pl08.json ejecutado con subprocess y -I)",
+    "returncode": 0,
+    "stdout": "7.25\n7.25\n2.075\nthe report was late\ntea for two\n",
+    "salida_esperada": "7.25\n7.25\n2.075\nthe report was late\ntea for two",
+    "coincide_contenido": true,
+    "nota": "La unica diferencia es el salto de linea final que print() añade y salida_esperada no lleva."
+  },
+  "codigo_ejecuta_y_coincide": true,
+  "defectos": [
+    {
+      "severidad": "minor",
+      "tipo": "idioma",
+      "nota": "ejemplo_es, paso 3: 'suman 43,5' usa coma decimal y en la misma frase 'el resultado es 7.25' usa punto. En castellano debe ser coherente; con coma, 7,25 y 2,075 (o mantener el punto en todo el bloque de salida)."
+    },
+    {
+      "severidad": "minor",
+      "tipo": "fuente",
+      "nota": "concepto_es y resumen_es describen codecs como 'codificaciones de texto'. La seccion citada (Batteries included) solo dice que codecs es un paquete de internacionalizacion. La glosa es correcta en general pero no la respalda la fuente citada."
+    },
+    {
+      "severidad": "minor",
+      "tipo": "tecnico",
+      "nota": "errores_es, timeit: 'la medicion falla o mide otra cosa'. Con variables no definidas timeit lanza NameError (falla); el 'mide otra cosa' solo ocurre si el nombre existe en otro ambito. La frase es vaga; convendria decir solo que falla con NameError."
+    }
+  ],
+  "chequeos_sin_hallazgo": [
+    "Afirmaciones de concepto y ejemplo contrastadas con stdlib.rst: os, shutil, glob, sys.argv, argparse, sys.stderr, sys.exit, re, replace, math, random, statistics, urllib.request, smtplib, datetime, compresion, timeit, profile, doctest, unittest y los modulos de batteries included. Todas coinciden con la fuente.",
+    "Copia literal: no se encontraron 8 o mas palabras consecutivas copiadas de la fuente en concepto_en, ejemplo_en, errores_en ni resumen_en. El coincidente mas largo es 'the most direct way to' (5 palabras) y la lista de modulos de compresion (7 tokens).",
+    "Cuenta de lineas: el ejemplo promete cinco lineas de salida y el codigo imprime cinco.",
+    "Advertencia de la fuente: stdlib.rst indica que smtplib necesita un servidor en localhost; la leccion lo recoge en errores_es y errores_en."
+  ],
+  "veredicto": "Sin blocker ni major. Tres minor (idioma, fuente, tecnico). El codigo ejecuta y coincide con salida_esperada salvo el salto de linea final."
+}

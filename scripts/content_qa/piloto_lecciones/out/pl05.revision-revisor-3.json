@@ -1,0 +1,36 @@
+{
+  "id": "pl05",
+  "revisor": 3,
+  "modelo": "claude-haiku-5-5",
+  "nota_modelo": "CLAUDE.md asigna Sonnet 5 a los revisores en Workflow; esta revision la hace Haiku porque el usuario pidio unicamente Haiku.",
+  "codigo_ejecuta_y_coincide": true,
+  "verificacion_codigo": "python3 -I ejecutado sobre el campo codigo: exit 0, sin stderr; stdout identico a salida_esperada (comparacion exacta).",
+  "verificacion_copia": "Sin bloques de 8 o mas palabras consecutivas copiadas de inputoutput.rst en ningun campo.",
+  "veredicto": "no_aprobado",
+  "defectos": [
+    {
+      "severidad": "major",
+      "tipo": "tecnico",
+      "campo": "concepto_es, concepto_en, resumen_es, resumen_en",
+      "nota": "Se afirma sin matiz que la codificacion por defecto de open en modo texto es UTF-8. La fuente del tutorial (inputoutput.rst, 'Reading and writing files') lo dice, pero la referencia de builtins en el mismo corpus (builtins/functions.rst, lineas 1478-1481) precisa que solo es UTF-8 con Python UTF-8 Mode; si esta desactivado se usa locale.getencoding(). Debe matizarse, porque en Windows y en locales no UTF-8 la afirmacion es falsa."
+    },
+    {
+      "severidad": "minor",
+      "tipo": "fuente",
+      "campo": "concepto_es, concepto_en",
+      "nota": "Se afirma que escribir sin cerrar 'no llegan nunca al disco' / 'never reach the disk'. La fuente (inputoutput.rst, lineas 366-370) solo dice que el resultado 'might' no escribirse completamente. El tono es mas fuerte que la fuente."
+    },
+    {
+      "severidad": "minor",
+      "tipo": "fuente",
+      "campo": "escenario_es, escenario_en",
+      "nota": "Se afirma que JSON lo entienden 'casi todas las aplicaciones modernas' / 'almost every modern application'. La fuente (inputoutput.rst, lineas 506-509) solo dice que JSON es un formato 'commonly used by modern applications'. Sobrepasa la fuente."
+    },
+    {
+      "severidad": "minor",
+      "tipo": "idioma",
+      "campo": "ejemplo_en, paso 1",
+      "nota": "La version inglesa incluye la aclaracion '(In the code this variable is named notas, which is Spanish for grades.)' que no existe en ejemplo_es. Rompe la paridad ES/EN y es una aside ajena al paso. Eliminarla o llevarla a ambas versiones."
+    }
+  ]
+}

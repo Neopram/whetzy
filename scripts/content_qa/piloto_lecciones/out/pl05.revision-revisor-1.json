@@ -1,0 +1,26 @@
+{
+  "id": "pl05",
+  "revisor": "revisor-1 (Haiku 5.5, revisor adversario)",
+  "fuente": "corpus/cpython-docs/raw/Doc/tutorial/inputoutput.rst",
+  "codigo_ejecuta_y_coincide": true,
+  "verificacion_codigo": "python3 -I sobre el campo codigo: returncode 0, sin stderr, stdout idéntico byte a byte a salida_esperada (MATCH True).",
+  "verificacion_copia": "Ventanas de 8 palabras consecutivas comparadas contra la fuente en todos los campos de texto: 0 coincidencias.",
+  "defectos": [
+    {
+      "severidad": "minor",
+      "tipo": "fuente",
+      "nota": "concepto_es y concepto_en afirman que en modo texto la codificación por defecto es UTF-8. La fuente lo dice así, pero la documentación actual de open() indica que el valor por defecto depende de la configuración regional. Conviene atribuir la afirmación a la fuente o matizarla; el ejemplo ya pasa encoding='utf-8' explícitamente."
+    },
+    {
+      "severidad": "minor",
+      "tipo": "fuente",
+      "nota": "concepto_es: «Escribir sin cerrar puede dejar datos que no llegan nunca al disco». La fuente dice que los argumentos de write() «might» no escribirse completamente en disco. El «nunca» y «datos» exageran el riesgo; la fuente habla de que los argumentos no se escriban completos."
+    },
+    {
+      "severidad": "minor",
+      "tipo": "relleno",
+      "nota": "ejemplo_en incluye la aclaración «(In the code this variable is named notas, which is Spanish for grades.)». No aporta nada a la lección en inglés y el código no explica por qué usa identificadores en español (notas, ruta, nombre, leido)."
+    }
+  ],
+  "resumen": "Sin defectos blocker ni major. Código ejecutado con python3 -I coincide exactamente con salida_esperada. Todas las afirmaciones técnicas revisadas (modos de open, with, read/readline/seek/tell, str vs repr, rjust/ljust/zfill, json, pickle, ValueError tras cerrar) están respaldadas por la fuente. Tres defectos minor: matiz de la codificación por defecto, exageración en la advertencia de escritura sin cierre y una aclaración sobrante en la versión inglesa."
+}

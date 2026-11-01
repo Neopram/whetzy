@@ -1,0 +1,42 @@
+{
+  "id": "pl03",
+  "revisor": "revisor-2",
+  "modelo": "claude-haiku-5-5",
+  "fuente": "corpus/cpython-docs/raw/Doc/tutorial/datastructures.rst",
+  "aprobada": false,
+  "codigo_ejecuta_y_coincide": true,
+  "verificacion_codigo": "Ejecutado con python3 -I: la salida coincide exactamente con salida_esperada (6 lineas, comparacion sin diferencias).",
+  "verificacion_copia": "Sin coincidencias de mas de 8 palabras consecutivas con la fuente en los campos ES y EN.",
+  "defectos": [
+    {
+      "severidad": "major",
+      "tipo": "tecnico",
+      "lugar": "resumen_es y resumen_en",
+      "nota": "Se afirma que los metodos de lista cambian la lista original y devuelven None, salvo pop. Es falso: count e index devuelven enteros, copy devuelve una lista nueva y pop, en efecto, devuelve el elemento retirado. Contradice concepto_es, que dice 'casi todos'. Correccion sugerida: 'La mayoria de sus metodos cambian la lista original y devuelven None; pop devuelve el elemento retirado, count e index devuelven un valor y copy una lista nueva.'"
+    },
+    {
+      "severidad": "minor",
+      "tipo": "idioma",
+      "lugar": "concepto_es, parrafo del 'del'",
+      "nota": "'La instrucción del borra un elemento por índice' no marca la palabra clave del. Se lee como la contracción de + articulo y deja la frase sin sentido. Falta formato de codigo, por ejemplo 'La instrucción `del`'. El EN ('The del statement') no tiene el problema."
+    },
+    {
+      "severidad": "minor",
+      "tipo": "otro",
+      "lugar": "ejemplo_es, paso 2 (y ejemplo_en, step 2)",
+      "nota": "'El resultado es 6 y no 2' compara con el 2 de count('apple'), que es de la linea anterior y no un resultado posible de index. El alumno puede pensar que index podria devolver 2. Mejor: 'El resultado es 6: index devuelve la posicion en la lista completa, aunque la busqueda empiece en la posicion 4.'"
+    },
+    {
+      "severidad": "minor",
+      "tipo": "fuente",
+      "lugar": "ejemplo_es, paso 6 (y ejemplo_en, step 6)",
+      "nota": "La frase 'Python evalua primero stack.pop() y despues stack' es correcta (los argumentos se evaluan de izquierda a derecha), pero la seccion citada (Using Lists as Stacks) solo muestra la salida interactiva y no la explica. Citar la referencia del lenguaje sobre orden de evaluacion o matizar que es la salida la que lo muestra."
+    },
+    {
+      "severidad": "minor",
+      "tipo": "fuente",
+      "lugar": "concepto_es, primer parrafo; concepto_en, primer parrafo",
+      "nota": "'Las listas son la estructura de uso mas frecuente' / 'Lists are the workhorse of Python' es una afirmacion de frecuencia de uso que la fuente no respalda. No es un error tecnico, pero es relleno de encuadre sin soporte en la fuente."
+    }
+  ]
+}

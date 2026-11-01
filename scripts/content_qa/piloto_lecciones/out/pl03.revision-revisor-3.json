@@ -1,0 +1,28 @@
+{
+  "id": "pl03",
+  "revisor": "revisor-3",
+  "modelo": "claude-haiku-5-5",
+  "codigo_ejecuta_y_coincide": true,
+  "defectos": [
+    {
+      "severidad": "major",
+      "tipo": "tecnico",
+      "nota": "resumen_es y resumen_en afirman que los métodos de lista cambian la lista original y devuelven None, salvo pop. Es falso para count, index y copy, que no modifican la lista y devuelven valores. Además contradice concepto_es, que dice «casi todos» los métodos. Corregir: «casi todos los métodos que modifican la lista devuelven None; pop devuelve el elemento retirado, y count, index y copy devuelven un valor sin modificar la lista»."
+    },
+    {
+      "severidad": "minor",
+      "tipo": "fuente",
+      "nota": "concepto_es («Las listas son la estructura de uso más frecuente») y concepto_en («Lists are the workhorse of Python») no están respaldados por datastructures.rst, que no dice nada sobre frecuencia de uso. Suavizar o quitar la afirmación."
+    },
+    {
+      "severidad": "minor",
+      "tipo": "fuente",
+      "nota": "El campo fuentes.seccion omite «The del statement» y «Unpacking in Lists and List Comprehensions», de donde salen el bloque del y el uso del asterisco dentro de listas. La trazabilidad a la fuente queda incompleta."
+    },
+    {
+      "severidad": "minor",
+      "tipo": "relleno",
+      "nota": "concepto_en añade «Keep that in mind whenever you chain calls.», sin equivalente en concepto_es. Es relleno y los textos ES y EN no son paralelos."
+    }
+  ]
+}

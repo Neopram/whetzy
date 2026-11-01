@@ -1,0 +1,46 @@
+{
+  "id": "pl06",
+  "revisor": "revisor-1",
+  "modelo": "claude-haiku-5-5",
+  "fuentes_leidas": [
+    "/home/user/whetzy/scripts/content_qa/piloto_lecciones/out/pl06.json",
+    "/home/user/whetzy/corpus/cpython-docs/raw/Doc/tutorial/errors.rst"
+  ],
+  "ejecucion": {
+    "comando": "python3 -I -c <codigo de pl06.json>",
+    "returncode": 0,
+    "stdout": "no error, result: 5.0\nfinally runs\n5.0\ncaught: division by zero\nfinally runs\nNone\n",
+    "coincide_con_salida_esperada": true
+  },
+  "codigo_ejecuta_y_coincide": true,
+  "copia_8_palabras": "ninguna coincidencia de 8 palabras consecutivas con errors.rst en campos ES ni EN",
+  "defectos": [
+    {
+      "severidad": "minor",
+      "tipo": "tecnico",
+      "campo": "ejemplo_es",
+      "nota": "Dice: «Los mensajes impresos están en inglés porque son los que produce Python de verdad». Solo «division by zero» lo produce Python. «caught:», «no error, result:» y «finally runs» los escribe el propio código del ejemplo. La justificación es inexacta."
+    },
+    {
+      "severidad": "minor",
+      "tipo": "fuente",
+      "campo": "errores_es (punto 6) y errores_en (punto 6)",
+      "nota": "«Los mensajes están pensados para personas y pueden cambiar» no aparece en la sección citada de errors.rst. Es una inferencia razonable, pero la fuente citada no la respalda."
+    },
+    {
+      "severidad": "minor",
+      "tipo": "fuente",
+      "campo": "concepto_es y concepto_en (párrafo 2)",
+      "nota": "«su atributo args guarda los valores con los que se creó» generaliza. La fuente dice que la excepción «typically» tiene un atributo args y que la presencia y el tipo de los argumentos dependen del tipo de excepción."
+    }
+  ],
+  "comprobaciones_sin_defecto": [
+    "Orden de las cláusulas, only first matching clause runs: fiel a la fuente.",
+    "else sin captura de errores ajenos, finally en ambas rutas, return None dentro de except: fiel a la fuente y a la salida ejecutada.",
+    "raise sin argumentos, raise ... from, from None, with que cierra ficheros: fiel a la fuente.",
+    "Errores 2, 3, 5 y 7: fieles a la fuente. El 5 es coherente con «discouraged» y con la regla de que no se re-lanza la excepción.",
+    "Errores 4 (bare except captura KeyboardInterrupt y SystemExit): correcto en Python, aunque la sección citada no lo dice con esas palabras. No se marca como defecto.",
+    "Escenario, resumen y títulos: sin afirmaciones técnicas erróneas. Idioma ES y EN correcto. No se detecta relleno significativo."
+  ],
+  "veredicto": "no aprobado sin correcciones: 0 blocker, 0 major, 3 minor. Corregir ejemplo_es (justificación de los mensajes) y matizar las dos afirmaciones de fuente antes de aceptar la lección."
+}

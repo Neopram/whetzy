@@ -1,0 +1,30 @@
+{
+  "codigo_ejecuta_y_coincide": true,
+  "defectos": [
+    {
+      "severidad": "minor",
+      "tipo": "tecnico",
+      "nota": "ejemplo_es (paso 4) y ejemplo_en (step 4) dicen que math.__name__ imprime 'math' con comillas. El código hace print(math.__name__), que imprime math sin comillas, tal como indica salida_esperada. El texto contradice la salida real."
+    },
+    {
+      "severidad": "minor",
+      "tipo": "tecnico",
+      "nota": "errores_es (ítem 3) y errores_en (item 3) usan math.py como ejemplo de sombra («el intérprete encuentra primero tu fichero»), pero concepto_es y la sección The Module Search Path de modules.rst dicen que el intérprete busca primero los módulos integrados (sys.builtin_module_names). Si math está integrado en la build, math.py no sombrea nada. random.py evita la contradicción."
+    },
+    {
+      "severidad": "minor",
+      "tipo": "fuente",
+      "nota": "ejemplo_es (paso 1) y ejemplo_en (step 1) afirman que sqrt siempre produce un float. Es cierto en CPython, pero modules.rst no lo dice y ninguna de las secciones listadas en fuentes lo respalda."
+    },
+    {
+      "severidad": "minor",
+      "tipo": "fuente",
+      "nota": "fuentes no incluye la sección The dir() Function de modules.rst, aunque dir() aparece en concepto_es, concepto_en, ejemplo y resumen. Las afirmaciones sobre dir() (lista ordenada; nombres del espacio actual sin argumentos) quedan sin cita."
+    },
+    {
+      "severidad": "minor",
+      "tipo": "idioma",
+      "nota": "concepto_en usa calc.root(9) y from calc import root, mientras ejemplo_en y el código usan el alias en español raiz para la misma idea. El texto en inglés mezcla root y raiz; debe usar un identificador en inglés coherente."
+    }
+  ]
+}

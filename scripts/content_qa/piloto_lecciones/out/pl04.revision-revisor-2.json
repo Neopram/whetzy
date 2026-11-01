@@ -1,0 +1,38 @@
+{
+  "id": "pl04",
+  "revisor": "revisor-2",
+  "modelo": "claude-haiku-5-5",
+  "nota_modelo": "Revisión hecha con Haiku 5.5 por instrucción expresa del usuario (\"unicamente haiku\"). La tabla de modelos de CLAUDE.md asigna a los revisores Sonnet 5; si esta revisión cuenta como DONE, falta la revisión de Sonnet 5.",
+  "veredicto": "NO_APROBADA_HASTA_CORREGIR",
+  "codigo_ejecuta_y_coincide": true,
+  "salida_obtenida": "4.0\n5.0\nmath\nTrue\nEjecutado como programa\n",
+  "salida_esperada": "4.0\n5.0\nmath\nTrue\nEjecutado como programa",
+  "copia_maxima_palabras_consecutivas": 5,
+  "defectos": [
+    {
+      "severidad": "major",
+      "tipo": "tecnico",
+      "campo": "errores_es[3], errores_en[3]",
+      "nota": "El error 3 afirma que nombrar un fichero math.py hace que el intérprete cargue tu versión en lugar de la biblioteca. En este intérprete (Python 3.13.18) math es un módulo integrado: aparece en sys.builtin_module_names y math.__file__ es None. La fuente (tutorial, sección The Module Search Path) dice que el intérprete busca primero los módulos integrados. Comprobado con un math.py local en el directorio de trabajo: no lo sombrea. Sí lo sombrea un random.py local, porque random es Python puro. El ejemplo del error usa math.py, que es el contraejemplo. Corrección: usar solo random.py (o un módulo no integrado) y aclarar que los integrados como sys, y math en algunas compilaciones, no se sustituyen."
+    },
+    {
+      "severidad": "minor",
+      "tipo": "fuente",
+      "campo": "concepto_es, concepto_en (último párrafo)",
+      "nota": "Se describe un paquete como una carpeta con __init__.py. La sección Packages de la fuente indica que __init__.py es necesario salvo en los paquetes de espacio de nombres (namespace packages). El matiz se omite sin avisar."
+    },
+    {
+      "severidad": "minor",
+      "tipo": "idioma",
+      "campo": "resumen_es",
+      "nota": "«Los paquetes agrupan módulos en carpetas con nombres con puntos» es ambiguo: los que llevan puntos son los nombres de módulo, no las carpetas. Redactar como «los módulos de un paquete se nombran con puntos (sound.effects.echo)»."
+    }
+  ],
+  "comprobado": [
+    "Salida de python3 -I: idéntica a salida_esperada (5 líneas, EXIT=0).",
+    "Copia literal frente a la fuente (solapamiento de palabras consecutivas, script de 10 campos): máximo 5 palabras (concepto_en vs. fuente, errores_en vs. fuente). Sin infracción de la regla de 8 palabras.",
+    "Secciones citadas en fuentes (More on Modules, Executing modules as scripts, The Module Search Path, Packages): existen en modules.rst.",
+    "Afirmaciones verificadas contra la fuente: espacio de nombres propio, carga única por sesión, __name__ y '__main__', dir() ordenado, orden de sys.path, importlib.reload, from x import * desaconsejado, import sound.effects.echo sin nombre corto.",
+    "Afirmaciones de Python verificadas por ejecución: math.sqrt devuelve float; 'pi' in dir(math) es True; fibo.fib sin import da NameError (comprobado por lógica de nombres, no ejecutado)."
+  ]
+}

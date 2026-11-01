@@ -1,0 +1,71 @@
+{
+  "id": "pl02",
+  "revisor": "revisor adversario 2 (claude-haiku-5-5)",
+  "fuente_revisada": "corpus/cpython-docs/raw/Doc/tutorial/controlflow.rst",
+  "codigo_ejecuta_y_coincide": true,
+  "ejecucion": {
+    "comando": "python3 -I, ejecucion de la clave codigo de pl02.json, stdout comparado con salida_esperada (sin salto final)",
+    "salida_obtenida": "Acumulado: 12\nAcumulado: 42\nAcumulado: 46\nTotal final: 46",
+    "salida_esperada": "Acumulado: 12\nAcumulado: 42\nAcumulado: 46\nTotal final: 46",
+    "resultado": "coincide"
+  },
+  "veredicto": "no_aprobada",
+  "veredicto_nota": "Ningun defecto bloqueante ni mayor. Hay una copia de mas de 8 palabras consecutivas en concepto_en, que la regla no permite; con esa frase reescrita y los demas puntos corregidos la leccion puede pasar.",
+  "defectos": [
+    {
+      "severidad": "minor",
+      "tipo": "copia",
+      "verdict": "CONFIRMED",
+      "campo": "concepto_en",
+      "nota": "La frase «The simplest fix is usually to loop over a copy of the collection or to build a new collection» comparte 10 palabras consecutivas con controlflow.rst (seccion for Statements): «to loop over a copy of the collection or to». Supera el limite de 8 palabras. Reescribir la frase con otra construccion."
+    },
+    {
+      "severidad": "minor",
+      "tipo": "fuente",
+      "verdict": "CONFIRMED",
+      "campo": "errores_es, errores_en",
+      "nota": "La advertencia sobre pass («los errores pueden quedar ocultos tras él» / «bugs can hide behind it») no aparece en controlflow.rst. La fuente solo dice que pass se ignora en silencio y que sirve de marcador. Presentarlo como consejo del autor o respaldarlo con otra fuente."
+    },
+    {
+      "severidad": "minor",
+      "tipo": "fuente",
+      "verdict": "CONFIRMED",
+      "campo": "resumen_en",
+      "nota": "«Running small variations of each example yourself is the fastest way to confirm how these rules behave» no tiene respaldo en la fuente. Es un consejo sin base citada."
+    },
+    {
+      "severidad": "minor",
+      "tipo": "relleno",
+      "verdict": "CONFIRMED",
+      "campo": "resumen_es, resumen_en",
+      "nota": "Frases de cierre sin informacion nueva: resumen_es «Combinadas, estas piezas cubren desde filtros de datos hasta búsquedas con salida anticipada.»; resumen_en «Together these tools cover everything from data filters to early-exit searches.» y la frase sobre practicar variaciones (ver punto anterior)."
+    },
+    {
+      "severidad": "minor",
+      "tipo": "fuente",
+      "verdict": "CONFIRMED",
+      "campo": "fuentes",
+      "nota": "Falta citar la seccion «More on Defining Functions > Default Argument Values» de controlflow.rst (lineas 585-657), que es la que respalda la advertencia sobre valores por defecto mutables de errores_es, errores_en y resumen. La seccion «Defining Functions» citada (lineas 467-574) no contiene esa advertencia."
+    },
+    {
+      "severidad": "minor",
+      "tipo": "tecnico",
+      "verdict": "PLAUSIBLE",
+      "campo": "ejemplo_es (ultimo parrafo)",
+      "nota": "«bastaría con añadir un contador antes de continue y otro antes de break» para contar los pedidos rechazados. El break detiene el bucle, asi que los elementos 9 y 25 nunca se examinan y no se cuentan. Si la definicion de rechazado incluye esos elementos, los dos contadores quedan cortos. Matizar la frase o precisar la definicion de rechazado."
+    },
+    {
+      "severidad": "minor",
+      "tipo": "idioma",
+      "verdict": "PLAUSIBLE",
+      "campo": "ejemplo_en, codigo",
+      "nota": "La version en ingles usa las cadenas en espanol del codigo ('Acumulado:', 'Todos procesados', 'Total final:') y las menciona en el texto ingles («the message 'Todos procesados' never appears»). Codigo y salida coinciden, pero para una version EN nativa las etiquetas deberian estar en ingles o el texto deberia justificar la eleccion."
+    }
+  ],
+  "comprobado_sin_defecto": [
+    "Trazado manual del bucle: 12, 7 (continue), 30, 4, 18 (break con 64 > 60), total final 46; la clausula else no se ejecuta. Coincide con la salida.",
+    "Afirmaciones de if/elif/else, for sobre secuencias, range (extremo excluido, inicio y paso negativo, combinacion con len), break/continue, else de bucles (no se ejecuta con break, return ni excepcion), pass, def y None: respaldadas por controlflow.rst.",
+    "Ejemplo range(10) mostrado como range(0, 10): correcto segun la fuente.",
+    "Nombres de las secciones citadas en fuentes: existen en controlflow.rst."
+  ]
+}

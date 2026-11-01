@@ -1,0 +1,47 @@
+{
+  "leccion": "pl01",
+  "revisor": "revisor-2",
+  "modelo": "claude-haiku-5-5",
+  "veredicto": "NO_APROBADA",
+  "codigo_ejecuta_y_coincide": true,
+  "verificacion_codigo": "Campo codigo ejecutado con python3 -I: 10 lineas de salida, identicas a salida_esperada (diff sin diferencias).",
+  "chequeo_copia": "Ventanas de 8 palabras consecutivas (ES y EN) contra corpus/cpython-docs/raw/Doc/tutorial/introduction.rst: ninguna coincidencia.",
+  "defectos": [
+    {
+      "severidad": "major",
+      "tipo": "otro",
+      "campo": "ejemplo_es, ejemplo_en, escenario_es, escenario_en",
+      "nota": "El escenario pregunta cuanto le toca a cada uno si la cuenta de 100,50 EUR con 12,5 % de propina se reparte. El ejemplo nunca reparte esa cuenta: reparte 17 EUR, cifra sin relacion con el escenario. La respuesta que el escenario pide (113,06 / 3 = 37,69 EUR por persona) no aparece en la leccion."
+    },
+    {
+      "severidad": "minor",
+      "tipo": "otro",
+      "campo": "ejemplo_es paso 2-3, ejemplo_en paso 2-3, codigo",
+      "nota": "La variable impuesto guarda la propina (12,5 %), no un impuesto. El escenario habla de propina; el nombre debe ser propina (y en EN tip) para no mezclar conceptos."
+    },
+    {
+      "severidad": "minor",
+      "tipo": "relleno",
+      "campo": "concepto_es, concepto_en, ejemplo_es, ejemplo_en",
+      "nota": "La misma idea (el separador decimal del codigo es el punto) aparece dos veces: en el concepto y otra vez en el ejemplo. Ademas la ultima frase del escenario no aporta dato alguno."
+    },
+    {
+      "severidad": "minor",
+      "tipo": "fuente",
+      "campo": "resumen_es, resumen_en, fuentes",
+      "nota": "El resumen habla de listas (concatenacion, cambios, aunque sea 'mas adelante'), pero fuentes.seccion solo cita 'Using Python as a Calculator; Numbers; Text'. La seccion Lists del mismo fichero no esta declarada."
+    },
+    {
+      "severidad": "minor",
+      "tipo": "fuente",
+      "campo": "concepto_es, concepto_en",
+      "nota": "Se afirma que el separador decimal del codigo es siempre el punto, nunca la coma. La fuente citada no lo dice. La afirmacion es correcta para la sintaxis de Python, pero no la respalda la fuente asignada."
+    },
+    {
+      "severidad": "minor",
+      "tipo": "idioma",
+      "campo": "resumen_es",
+      "nota": "Se llama 'decimal' al float ('La division / devuelve siempre un decimal'). En la misma leccion se nombra el tipo Decimal, y el termino choca. Debe decir 'float' o 'numero de coma flotante', como en concepto_es."
+    }
+  ]
+}

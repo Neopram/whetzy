@@ -1,0 +1,45 @@
+{
+  "id": "pl01",
+  "revisor": "revisor-1",
+  "codigo_ejecuta_y_coincide": true,
+  "ejecucion": {
+    "comando": "python3 -I codigo.py (extraido de pl01.json, campo codigo)",
+    "python": "3.13.18",
+    "exit_code": 0,
+    "stderr": "",
+    "diff_vs_salida_esperada": "identico (10 lineas)"
+  },
+  "fuentes_revisadas": ["corpus/cpython-docs/raw/Doc/tutorial/introduction.rst"],
+  "defectos": [
+    {
+      "severidad": "major",
+      "tipo": "otro",
+      "nota": "El escenario promete calcular cuanto le toca a cada uno si la cuenta se reparte (100,50 EUR mas 12,5 %, entre tres), pero el ejemplo nunca reparte la cuenta: divide 17 EUR entre tres, cifra ajena al escenario. La pregunta planteada no queda respondida. Corregir el ejemplo para dividir el total (113,06 / 3, con // y %) o cambiar el escenario."
+    },
+    {
+      "severidad": "minor",
+      "tipo": "tecnico",
+      "nota": "La variable `impuesto = 12.5 / 100` (codigo y ejemplo_es, paso 2) nombra un impuesto, pero el escenario trata de una propina (`propina`). El valor es correcto; la etiqueta induce a error conceptual. Renombrar a `propina` en codigo y ejemplo_es. La version EN usa `tip` en el escenario y `impuesto` solo en el codigo ES, asi que revisar tambien la coherencia de ejemplo_en."
+    },
+    {
+      "severidad": "minor",
+      "tipo": "otro",
+      "nota": "resumen_es y resumen_en mencionan indices de cadenas (empiezan en 0, negativos desde el final), cambios de cadenas por posicion y listas (concatenacion y cambios). Ninguno aparece en concepto ni en ejemplo, asi que el resumen cubre material no ensenado en la leccion. Ajustar el resumen al contenido de la leccion o ensenarlo antes."
+    },
+    {
+      "severidad": "minor",
+      "tipo": "otro",
+      "nota": "La linea print(5 ** 2) del codigo (salida 25) no aparece en los pasos del ejemplo, que explica las lineas 1 a 4 y 6 a 8 pero no el 25 ni la relacion entre las diez salidas y los pasos. El ejemplo afirma que la ejecucion 'coincide con la salida esperada', pero no explica cada salida."
+    },
+    {
+      "severidad": "minor",
+      "tipo": "idioma",
+      "nota": "errores_es, primer elemento: 'aunque el cociente parezca redondo' es confuso y falso para el ejemplo (17 / 3 no parece redondo). La idea correcta es que / devuelve float aunque la division sea exacta (8 / 5 da 1.6; 4 / 2 da 2.0). Reescribir ese punto."
+    }
+  ],
+  "verificaciones_sin_defecto": {
+    "afirmaciones_tecnicas_fuente": "Verificadas contra introduction.rst: tipos int/float, / siempre float, // y %, ** , NameError, _ de solo lectura, conversion de enteros en operaciones mixtas, (50 - 5*6)/4 = 5.0, 50 - 5*6/4 = 42.5, -3**2 = -9, doble comilla y escape, TypeError por inmutabilidad, 'J' + word[1:]. Todas respaldadas.",
+    "copia_8_palabras": "Sin coincidencias de 9 o mas palabras consecutivas entre concepto_en, ejemplo_en, errores_en, resumen_en y la fuente. Las versiones ES son traduccion propia.",
+    "conteo_salidas": "El codigo tiene 10 print y la salida esperada tiene 10 lineas, en el mismo orden."
+  }
+}

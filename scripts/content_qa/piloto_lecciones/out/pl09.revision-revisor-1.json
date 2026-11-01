@@ -1,0 +1,35 @@
+{
+  "id": "pl09",
+  "revisor": "revisor-1",
+  "modelo": "claude-haiku-5-5",
+  "fuente_revisada": "corpus/cpython-docs/raw/Doc/tutorial/stdlib2.rst",
+  "codigo_ejecuta_y_coincide": true,
+  "copia_8_palabras": "ninguna (0 secuencias de 8 palabras consecutivas coincidentes con la fuente)",
+  "defectos": [
+    {
+      "severidad": "minor",
+      "tipo": "fuente",
+      "nota": "El campo fuentes solo cita 3 secciones (Output formatting; Templating; Decimal floating-point arithmetic). concepto y errores usan también Working with binary data record layouts, Multi-threading, Logging, Weak references y Tools for working with lists, que no tienen sección citada."
+    },
+    {
+      "severidad": "minor",
+      "tipo": "fuente",
+      "nota": "concepto_es afirma que el nombre de la configuración regional depende del sistema operativo y que el código con locale no es portable. La fuente no lo dice; solo muestra un nombre de locale de Windows en el ejemplo. Inferencia razonable, no respaldada por el texto citado."
+    },
+    {
+      "severidad": "minor",
+      "tipo": "fuente",
+      "nota": "errores_es y errores_en citan Decimal(0.70) como error al pasar un float. La fuente no lo menciona. Es técnicamente correcto, pero no tiene respaldo en el fragmento citado."
+    },
+    {
+      "severidad": "minor",
+      "tipo": "fuente",
+      "nota": "errores_es describe los fallos de hilos sin sincronizar como intermitentes. La fuente solo dice que los errores de diseño son difíciles de reproducir."
+    },
+    {
+      "severidad": "minor",
+      "tipo": "otro",
+      "nota": "ejemplo_es paso 4 dice que el programa detecta la discrepancia. El código solo imprime False; no hay detección ni reacción."
+    }
+  ]
+}

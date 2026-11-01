@@ -1,0 +1,25 @@
+{
+  "codigo_ejecuta_y_coincide": true,
+  "defectos": [
+    {
+      "severidad": "major",
+      "tipo": "tecnico",
+      "nota": "errores_es item 3 y errores_en item 3 usan math.py como ejemplo de módulo estándar que un fichero propio sombrea. Falso en el intérprete usado (Python 3.13.18): math está en sys.builtin_module_names, el intérprete busca los módulos integrados antes que sys.path, y con un math.py en la carpeta del script 'import math' sigue cargando el integrado (math.__file__ no existe). Sí sombrea random.py (comprobado). La fuente (tut-searchpath) dice que los integrados se buscan primero. Corregir el ejemplo: random.py u otro módulo no integrado."
+    },
+    {
+      "severidad": "minor",
+      "tipo": "tecnico",
+      "nota": "ejemplo_es paso 4 y ejemplo_en paso 4 dicen que math.__name__ 'imprime' 'math' con comillas, pero el código usa print() y salida_esperada es math sin comillas. Prosa y salida no coinciden. Quitar las comillas o decir que el valor es el string math."
+    },
+    {
+      "severidad": "minor",
+      "tipo": "fuente",
+      "nota": "concepto_es dice que un paquete es 'una carpeta con un fichero __init__.py'. La fuente (sección Packages) dice que __init__.py es necesario salvo en un namespace package. Matizar la afirmación."
+    },
+    {
+      "severidad": "minor",
+      "tipo": "fuente",
+      "nota": "El array fuentes omite la sección 'The dir() Function' (tut-dir) de modules.rst, aunque concepto_es/en y resumen_es/en se apoyan en dir(). La lista de secciones del resumen tampoco la incluye."
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "codigo_ejecuta_y_coincide": true,
+  "defectos": [
+    {
+      "severidad": "major",
+      "tipo": "otro",
+      "nota": "El escenario plantea repartir la cuenta (100,50 € más propina) entre tres personas, pero el ejemplo reparte 17 € arbitrarios (`17 / 3`, `17 // 3`, `17 % 3`) y nunca calcula la parte de cada uno a partir de `total`. La segunda pregunta del escenario queda sin respuesta."
+    },
+    {
+      "severidad": "minor",
+      "tipo": "tecnico",
+      "nota": "La variable `impuesto = 12.5 / 100` (paso 2 del ejemplo y del código) recibe el nombre de un impuesto, pero el porcentaje es una propina según el escenario y el paso 3 («Calcula el total con la propina»). El alumno aprende un nombre que contradice el concepto."
+    },
+    {
+      "severidad": "minor",
+      "tipo": "fuente",
+      "nota": "`fuentes` cita solo «Using Python as a Calculator; Numbers; Text», pero `resumen_es` y `resumen_en` mencionan listas (concatenación y cambios), que están en la sección Lists y no se citan. Ese contenido además queda fuera del alcance de la lección."
+    },
+    {
+      "severidad": "minor",
+      "tipo": "relleno",
+      "nota": "La regla de que el separador decimal en el código es el punto (no la coma) aparece en `concepto_es`/`concepto_en` y de nuevo en `ejemplo_es`/`ejemplo_en`. No la respalda ninguna sección citada de la fuente; es correcta, pero está repetida."
+    },
+    {
+      "severidad": "minor",
+      "tipo": "tecnico",
+      "nota": "`errores_es` y `errores_en` afirman que `17 / 3` devuelve un decimal «aunque el cociente parezca redondo» (\"even when the result looks round\"). 17 / 3 no parece redondo; el caso correcto para ilustrarlo sería `4 / 2`, que da `2.0`, como ya muestra `concepto`."
+    }
+  ]
+}

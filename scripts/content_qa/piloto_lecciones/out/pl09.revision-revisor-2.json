@@ -1,0 +1,35 @@
+{
+  "codigo_ejecuta_y_coincide": true,
+  "defectos": [
+    {
+      "severidad": "major",
+      "tipo": "fuente",
+      "nota": "El campo fuentes solo cita tres secciones (Output formatting; Templating; Decimal floating-point arithmetic). concepto_es/en y resumen_es/en cubren ademas struct (Working with binary data record layouts), threading y queue (Multi-threading), logging (Logging), weakref (Weak references) y array/collections/bisect/heapq (Tools for working with lists), y esas afirmaciones no tienen cita. Las afirmaciones están respaldadas por la fuente, pero la trazabilidad esta incompleta."
+    },
+    {
+      "severidad": "minor",
+      "tipo": "fuente",
+      "nota": "concepto_es y concepto_en afirman que el nombre de configuracion regional de locale no es portable de forma directa. La fuente solo muestra un nombre concreto de Windows ('English_United States.1252') y no dice nada sobre portabilidad. Es una inferencia razonable, no una afirmacion del texto."
+    },
+    {
+      "severidad": "minor",
+      "tipo": "tecnico",
+      "nota": "concepto_es dice que los codigos H e I van 'precedidos de <'. El '<' es un prefijo de toda la cadena de formato ('<IIIHH' en la fuente), no de cada codigo, y la fuente lo describe como orden little-endian y tamano estandar ('standard size'), lo que la leccion omite. concepto_en repite la misma formulacion ('prefixed with <')."
+    },
+    {
+      "severidad": "minor",
+      "tipo": "otro",
+      "nota": "ejemplo_es, paso 4: 'el programa detecta la discrepancia en lugar de mostrar un numero distinto sin avisar'. La comparacion devuelve False y el codigo solo imprime False; no hay deteccion ni aviso. Es una afirmacion exagerada sobre lo que hace el codigo (ejemplo_en, paso 4, tiene la misma formulacion)."
+    },
+    {
+      "severidad": "minor",
+      "tipo": "idioma",
+      "nota": "ejemplo_en incluye una nota de autoria dentro del contenido para el alumno: 'The output strings are in Spanish, because the same code serves the Spanish and English versions of the lesson'. Ademas, la version EN imprime en espanol sin justificacion didactica. Esto deja la version inglesa sin tono nativo de leccion, y debe resolverse en el texto o en el codigo."
+    },
+    {
+      "severidad": "minor",
+      "tipo": "fuente",
+      "nota": "errores_es y errores_en dicen que los fallos de hilos sin sincronizar son 'intermitentes'. La fuente dice solo que los errores de diseno son 'difficult to reproduce'. La palabra 'intermitentes' es una extrapolacion."
+    }
+  ]
+}

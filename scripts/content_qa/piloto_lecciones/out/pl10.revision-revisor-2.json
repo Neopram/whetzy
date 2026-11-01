@@ -1,0 +1,35 @@
+{
+  "id": "pl10",
+  "revisor": "revisor-2",
+  "modelo": "claude-haiku-5-5",
+  "codigo_ejecuta_y_coincide": true,
+  "veredicto": "no aprobada: 1 major y 3 minor",
+  "defectos": [
+    {
+      "severidad": "major",
+      "tipo": "tecnico",
+      "nota": "La lección recomienda 'hex()' como herramienta para inspeccionar el valor exacto (errores_es punto 3, resumen_es; errors_en punto 3, resumen_en). La función integrada hex() no acepta floats: hex(0.1) lanza TypeError ('float' object cannot be interpreted as an integer). El método correcto es float.hex() (fuente: floatingpoint.rst, 'The float.hex method', línea 196). Hay que escribir 'float.hex()'."
+    },
+    {
+      "severidad": "minor",
+      "tipo": "fuente",
+      "nota": "ejemplo_es paso 5 afirma que math.isclose() es 'la forma habitual de comprobar resultados aproximados en un programa', y resumen_es dice 'prefiere math.isclose() frente a =='. La fuente solo dice que math.isclose 'can be useful for comparing inexact values' (floatingpoint.rst, líneas 127-128) y propone round() como alternativa. La preferencia y la frase 'forma habitual' no están respaldadas por la fuente."
+    },
+    {
+      "severidad": "minor",
+      "tipo": "fuente",
+      "nota": "concepto_es da el error de redondeo como 'del orden de 1 parte en 2**53 por operación' y en concepto_en como 'typically on the order of'. La fuente dice 'no more than 1 part in 2**53 per operation' (floatingpoint.rst, líneas 153-155): es una cota superior, no un valor típico. Cambia el sentido de la afirmación."
+    },
+    {
+      "severidad": "minor",
+      "tipo": "relleno",
+      "nota": "ejemplo_es paso 3 y la conclusión repiten la moraleja de errores y resumen ('sum() reduce el error sin eliminarlo', 'Elegir sum(), fsum() o isclose() ... evita la sorpresa') sin aportar información nueva. errores_es punto 6 es un consejo genérico ('revisa el orden de magnitud') que la fuente no desarrolla."
+    }
+  ],
+  "verificaciones": {
+    "ejecucion": "python3 -I (3.13.18) con el código de codigo: salida idéntica a salida_esperada, línea a línea (bucle: 0.9999999999999999 / bucle == 1.0: False / sum(): 1.0 True / fsum(): 1.0 True / isclose: True).",
+    "copia_mayor_8_palabras": "Ninguna. Comparación mecánica de campos *_en contra floatingpoint.rst: la mayor coincidencia contigua es de 8 tokens y corresponde a literales de código (0.1 + 0.1 + 0.1 == 0.3), no a prosa copiada.",
+    "idioma": "Sin defectos de idioma destacables en ES; EN natural.",
+    "afirmaciones_tecnicas_verificadas": "3602879701896397 / 2**55; 53 bits; Python 3.1 y repr corto; format '.2f' y '.12g'; round(0.1,1) no ayuda; fractions.Fraction y decimal; as_integer_ratio() y Decimal.from_float(); fsum con un único redondeo; 0.625 = 6/10+2/100+5/1000 y 0.101 = 1/2+0/4+1/8: todas respaldadas por la fuente."
+  }
+}

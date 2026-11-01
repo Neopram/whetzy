@@ -1,0 +1,31 @@
+{
+  "id": "pl06",
+  "revisor": "revisor-2",
+  "modelo": "claude-haiku-5-5",
+  "fecha": "2026-11-01",
+  "fuentes_leidas": [
+    "/home/user/whetzy/scripts/content_qa/piloto_lecciones/out/pl06.json",
+    "/home/user/whetzy/corpus/cpython-docs/raw/Doc/tutorial/errors.rst"
+  ],
+  "codigo_ejecuta_y_coincide": true,
+  "comprobaciones": {
+    "ejecucion": "python3 -I sobre el campo codigo: returncode 0, sin stderr, stdout idéntico a salida_esperada (MATCH True)",
+    "copia_max_run_tokens_en": "7 (concepto_en: 'the last line of the error message'); ningún run de 8 o más palabras consecutivas con errors.rst",
+    "afirmaciones_verificadas": "tipos de excepción, orden de clauses (solo la primera coincidente), else/finally, raise sin argumentos, raise...from y from None, return en finally desaconsejado, KeyboardInterrupt/SystemExit fuera de Exception, with cierra recursos: respaldado por la fuente"
+  },
+  "veredicto": "NO APROBADA tal cual. Código y salida correctos, pero hay 1 defecto major (afirmación falsa en ejemplo_es) y 1 minor de fuente. Corregir y volver a revisar.",
+  "defectos": [
+    {
+      "severidad": "major",
+      "tipo": "tecnico",
+      "campo": "ejemplo_es",
+      "nota": "Dice: 'Los mensajes impresos están en inglés porque son los que produce Python de verdad.' Falso: solo 'division by zero' lo genera Python. 'caught:', 'no error, result:' y 'finally runs' los escribe el propio código del ejemplo. Además el campo ejemplo_en no contiene esa frase, así que ES y EN no son equivalentes. Corrección sugerida: 'El texto de la excepción (division by zero) lo produce Python; las demás líneas las escribe el código.'"
+    },
+    {
+      "severidad": "minor",
+      "tipo": "fuente",
+      "campo": "errores_es (ítem 6) y errores_en (ítem 6)",
+      "nota": "'Los mensajes están pensados para personas y pueden cambiar' / 'Messages are written for people and may change' no aparece en errors.rst. La fuente solo dice que el tipo de excepción es el nombre del built-in y que el detalle depende del tipo. Es buena práctica general, pero la lección la presenta como respaldada por el tutorial (resumen y fuentes). Reformular como consejo propio o citar otra fuente."
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "id": "pl02",
+  "revisor": "revisor-3",
+  "codigo_ejecuta_y_coincide": true,
+  "defectos": [
+    {
+      "severidad": "major",
+      "tipo": "copia",
+      "nota": "concepto_en contiene 9 palabras consecutivas copiadas de la fuente (controlflow.rst, sección del bucle for): «to loop over a copy of the collection or». El umbral es más de 8 palabras; reformular la frase."
+    },
+    {
+      "severidad": "minor",
+      "tipo": "fuente",
+      "nota": "errores_es y errores_en afirman que modificar una colección mientras se recorre puede «saltar elementos». La fuente solo dice que el resultado puede ser confuso y que es más sencillo iterar sobre una copia. La afirmación es cierta en general, pero la fuente no la respalda."
+    },
+    {
+      "severidad": "minor",
+      "tipo": "fuente",
+      "nota": "El error del valor mutable por defecto (def f(a, L=[])) y la solución con None se apoyan en la subsección «Default Argument Values» (More on Defining Functions), que no figura en el campo fuentes. Solo se citan secciones de control de flujo y «Defining Functions»."
+    },
+    {
+      "severidad": "minor",
+      "tipo": "relleno",
+      "nota": "resumen_en termina con «Running small variations of each example yourself is the fastest way to confirm how these rules behave» (afirmación de «la forma más rápida» sin respaldo en la fuente y sin aportar contenido) y con «cover everything from data filters to early-exit searches» (sobregeneralización). Ambas frases pueden eliminarse sin pérdida."
+    },
+    {
+      "severidad": "minor",
+      "tipo": "relleno",
+      "nota": "resumen_es: «Combinadas, estas piezas cubren desde filtros de datos hasta búsquedas con salida anticipada» repite el mismo tono de sobregeneralización. Es menor, pero conviene igualarlo con la versión EN."
+    }
+  ]
+}

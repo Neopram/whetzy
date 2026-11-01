@@ -1,0 +1,30 @@
+{
+  "codigo_ejecuta_y_coincide": true,
+  "defectos": [
+    {
+      "severidad": "major",
+      "tipo": "tecnico",
+      "nota": "resumen_es y resumen_en afirman que los métodos de lista cambian la lista original y devuelven None, salvo pop. Es falso para count (devuelve un entero), index (devuelve una posición) y copy (devuelve una lista nueva); ninguno modifica la lista. Contradice concepto_es («casi todos») y la fuente (datastructures.rst, list.count, list.index, list.copy)."
+    },
+    {
+      "severidad": "minor",
+      "tipo": "idioma",
+      "nota": "concepto_es: «La instrucción del borra un elemento por índice…». La palabra clave del aparece sin formato de código y se lee como «de el», lo que rompe la oración. Debería ser «La instrucción del (en formato de código) borra…»."
+    },
+    {
+      "severidad": "minor",
+      "tipo": "tecnico",
+      "nota": "concepto_en: «reversed or sorted produce a reversed or ordered view». sorted() devuelve una lista nueva y reversed() un iterador; ninguno es una vista. La fuente dice que sorted devuelve una lista nueva. concepto_es no usa el término «vista», así que la discrepancia entre versiones es real."
+    },
+    {
+      "severidad": "minor",
+      "tipo": "idioma",
+      "nota": "ejemplo_es paso 2 y ejemplo_en paso 2 («El resultado es 6 y no 2» / «The result is 6, not 2»). El 2 es el valor de count del paso anterior y no una alternativa de index; la frase induce a pensar que index puede devolver 2. Conviene aclarar que index devuelve 6 y que el 2 corresponde a count('apple')."
+    },
+    {
+      "severidad": "minor",
+      "tipo": "fuente",
+      "nota": "concepto_es: «Las listas son la estructura de uso más frecuente» (y «Lists are the workhorse of Python» en concepto_en). La afirmación no aparece en datastructures.rst y no se puede verificar con la fuente."
+    }
+  ]
+}

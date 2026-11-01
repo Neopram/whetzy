@@ -1,0 +1,20 @@
+{
+  "codigo_ejecuta_y_coincide": true,
+  "defectos": [
+    {
+      "severidad": "minor",
+      "tipo": "tecnico",
+      "nota": "ejemplo_es, paso 2: dice 'Creas red = Team(\"Red\") y azul = Team(\"Blue\")', pero el codigo y el paso 4 usan 'blue'. Copiando el paso 2 tal cual, el paso 4 (blue.add) da NameError. ejemplo_en ya usa 'blue' correctamente."
+    },
+    {
+      "severidad": "minor",
+      "tipo": "fuente",
+      "nota": "El campo fuentes solo cita Python Scopes and Namespaces, Class Objects, Class and Instance Variables y Private Variables. Las afirmaciones sobre herencia (BaseClassName.metodo(self), isinstance, issubclass), sobre la prioridad del atributo de instancia (gana el de la instancia) y sobre x.f() equivalente a MyClass.f(x) proceden de Inheritance, Random Remarks y Method Objects, que no figuran. Los hechos son correctos; falta la cita."
+    },
+    {
+      "severidad": "minor",
+      "tipo": "relleno",
+      "nota": "escenario_en: 'will save you hours before you build a larger model' es una promesa de valor sin respaldo en la fuente. escenario_es tiene una frase de cierre genérica (lista de dominios sin función didáctica) que podría recortarse."
+    }
+  ]
+}

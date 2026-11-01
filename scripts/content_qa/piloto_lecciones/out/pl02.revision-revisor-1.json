@@ -1,0 +1,50 @@
+{
+  "id": "pl02",
+  "revisor": "revisor-1",
+  "modelo": "claude-haiku-5-5",
+  "fuente": "corpus/cpython-docs/raw/Doc/tutorial/controlflow.rst",
+  "codigo": {
+    "comando": "python3 -I (stdin)",
+    "salida_obtenida": "Acumulado: 12\nAcumulado: 42\nAcumulado: 46\nTotal final: 46",
+    "salida_esperada": "Acumulado: 12\nAcumulado: 42\nAcumulado: 46\nTotal final: 46",
+    "codigo_ejecuta_y_coincide": true
+  },
+  "veredicto": "no_aprobada_sin_blockers_ni_majors",
+  "defectos": [
+    {
+      "severidad": "minor",
+      "tipo": "copia",
+      "campo": "concepto_en",
+      "nota": "La frase «loop over a copy of the collection or to» (9 palabras consecutivas) coincide literalmente con controlflow.rst (sección for Statements). Supera el umbral de 8 palabras por una."
+    },
+    {
+      "severidad": "minor",
+      "tipo": "fuente",
+      "campo": "fuentes",
+      "nota": "La afirmación sobre valores por defecto evaluados una sola vez (errores_es/en y resumen) está en la sección «Default Argument Values» (controlflow.rst, líneas 587-657), que no figura en fuentes. La sección citada «Defining Functions» no contiene ese aviso."
+    },
+    {
+      "severidad": "minor",
+      "tipo": "fuente",
+      "campo": "errores_es / errores_en",
+      "nota": "El último error sobre pass («los errores pueden quedar ocultos tras él» / «bugs can hide behind it») no está respaldado por la fuente, que solo dice que pass es un marcador de posición y no hace nada."
+    },
+    {
+      "severidad": "minor",
+      "tipo": "relleno",
+      "campo": "resumen_en",
+      "nota": "La última frase («Running small variations of each example yourself is the fastest way...») no está en la fuente y no tiene equivalente en resumen_es. Las dos versiones del resumen divergen."
+    },
+    {
+      "severidad": "minor",
+      "tipo": "tecnico",
+      "campo": "ejemplo_es",
+      "nota": "Con el break, el contador colocado antes de break cuenta un solo rechazo. Como 9 y 25 nunca se evalúan, «contar los pedidos rechazados» queda incompleto. Conviene precisarlo o quitar la frase."
+    }
+  ],
+  "observaciones": [
+    "El código ejecuta y su salida coincide con salida_esperada.",
+    "Las afirmaciones técnicas sobre for, range, break, continue, else de bucles, if/elif/else, pass, return y None coinciden con la fuente.",
+    "Las versiones ES y EN de escenario, concepto, ejemplo y errores son equivalentes salvo lo señalado en resumen_en."
+  ]
+}

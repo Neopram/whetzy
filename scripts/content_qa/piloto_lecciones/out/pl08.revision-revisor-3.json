@@ -1,0 +1,50 @@
+{
+  "id": "pl08",
+  "revisor": "revisor-3",
+  "modelo": "claude-haiku-5-5",
+  "veredicto": "NO_APROBADA",
+  "codigo_ejecuta_y_coincide": true,
+  "ejecucion": {
+    "comando": "python3 -I (exec de la clave codigo de pl08.json con stdout capturado)",
+    "salida_obtenida": "7.25\n7.25\n2.075\nthe report was late\ntea for two\n",
+    "salida_esperada": "7.25\n7.25\n2.075\nthe report was late\ntea for two",
+    "coincide_exacta": false,
+    "coincide_ignorando_salto_final": true,
+    "nota": "La unica diferencia es el salto de linea final que imprime print(); salida_esperada no lo lleva. Las cinco lineas coinciden."
+  },
+  "comprobaciones_fuente": {
+    "fuente": "corpus/cpython-docs/raw/Doc/tutorial/stdlib.rst",
+    "afirmaciones_verificadas": [
+      "os.getcwd, os.chdir, os.system y la advertencia sobre from os import * y os.open frente a open: respaldadas por la fuente.",
+      "os.__all__ contiene 'open' (verificado con python3 -I): la advertencia de errores_es sobre from os import * es tecnicamente correcta.",
+      "dir y help, shutil.copyfile/move, glob.glob, sys.argv, argparse con tipo y valor por defecto, sys.stderr, sys.exit: respaldadas.",
+      "re.findall, re.sub, replace, math (C library), random (choice, sample sin reemplazo, random(), randrange), statistics (mean, median, variance): respaldadas.",
+      "SciPy como remision para calculo numerico avanzado, smtplib con servidor en localhost, datetime con zonas horarias, zlib/gzip/bz2/lzma/zipfile/tarfile, timeit, profile/pstats, doctest, unittest: respaldadas.",
+      "Modulos para JSON, CSV, XML, SQLite, correo, RPC, gettext, locale y codecs: respaldados por 'Batteries included'.",
+      "timeit con setup que no define variables: falla con NameError (verificado). Afirmacion correcta.",
+      "sys.argv[0] es el nombre del script: correcto segun la fuente."
+    ],
+    "copia": "Ninguna frase de la prosa comparte mas de 8 palabras consecutivas con la fuente (se han comparado las frases de concepto, ejemplo, errores y resumen en ES y EN). Los fragmentos de codigo 're.sub(r'(\\b[a-z]+) \\1', ...)' y \"'tea for too'.replace('too', 'two')\" son los ejemplos de la fuente casi literales; no son prosa y no superan el umbral, pero el ejemplo podria reformularse con otro caso."
+  },
+  "defectos": [
+    {
+      "severidad": "major",
+      "tipo": "otro",
+      "nota": "Desajuste entre escenario y ejemplo. escenario_es/en plantea cuatro tareas: revisar ficheros de registro, contar valoraciones y su media, corregir una palabra repetida en plantillas y comprobar que el servidor de correo responde. El ejemplo se presenta como 'el primer problema de Lucia' pero solo calcula media, mediana y varianza y corrige la palabra repetida. No cuenta valoraciones (no hay conteo), no lee registros y no comprueba el servidor de correo. La mediana y la varianza aparecen en el ejemplo pero no en el escenario. Hay que alinear ejemplo y escenario (ES y EN a la vez)."
+    },
+    {
+      "severidad": "minor",
+      "tipo": "idioma",
+      "nota": "Separadores decimales mezclados en la prosa espanola de ejemplo_es: '43,5' (coma) junto a '7.25', '7.0', '7.5' y '2.075' (punto). En ES la prosa debe usar coma decimal; el punto solo en codigo y salidas. La version EN usa punto de forma coherente, asi que el problema es solo de ES."
+    }
+  ],
+  "notas_no_defecto": [
+    "El ejemplo afirma 'seis puntuaciones en una escala de diez'. Son datos ficticios del escenario, no una afirmacion sobre la fuente; no es defecto.",
+    "Los calculos del ejemplo son correctos: suma 43.5, media 7.25, mediana 7.25 (valores centrales 7.0 y 7.5), varianza 2.075 (redondeada a 3 decimales)."
+  ],
+  "recuento": {
+    "blocker": 0,
+    "major": 1,
+    "minor": 1
+  }
+}
