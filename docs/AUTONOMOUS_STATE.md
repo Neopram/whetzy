@@ -41,7 +41,8 @@
 
 | Serie | Nombre | DONE/Total | % | Abiertas |
 |---|---|---|---|---|
-| 54 | Whetzy 2036: base técnica sobre lo que ya existe | 0/17 | 0 % | 54.1, 54.2, 54.3, 54.4, 54.5, 54.6 +11 |
+| 55 | Whetzy 2036: base técnica sobre lo que ya existe | 0/17 | 0 % | 55.1, 55.2, 55.3, 55.4, 55.5, 55.6 +11 |
+| 54 | Command Center: costes de IA y módulos futuros con fuente verificable | 0/6 | 0 % | 54.1, 54.2, 54.3, 54.4, 54.5, 54.6 |
 | 53 | Whetzy idéntico a las maquetas neón | 9/19 | 47 % | 53.9, 53.10, 53.11, 53.12, 53.13, 53.14 +4 |
 | 52 | La interfaz al nivel gráfico de las referencias | 0/5 | 0 % | 52.2, 52.4, 52.5, 52.6, 52.7 |
 | 51 | El motor medido y mejorado, solo con código | 0/1 | 0 % | 51.4 |
@@ -531,29 +532,42 @@ uno. Sin H.11 y H.SEED, nada de esta serie existe para un usuario.
 | 53.16 | **2** | Repaso v2 de 53.1–53.8: lo que no llegue solo por tokens y componentes | TODO | visual sin regresiones |
 | 53.17 | **2** | Efectos por flujo (ADR-87 #8 y #10) tras el dial y `prefers-reduced-motion` | TODO | `motionGuard`; axe 0 |
 
-### 54. Whetzy 2036: base técnica sobre lo que ya existe (dueño 2026-10-31; índice en `docs/IMPLEMENTATION_MASTER_PLAN.md`)
+### 54. Command Center: costes de IA y módulos futuros con fuente verificable (dueño 2026-11-01; ADR-95)
 
-> **Estado:** `ABIERTA` (0/17). **PRI:** 1 para 54.1–54.5. Orden: A Integridad → B Operaciones → C Inteligencia → D Futuro; un bloque, una rama y un PR, y no se avanza sin informe del anterior. **Fuera de alcance:** microservicios, data warehouse, multi-tenancy, API comercial, white label, asistente IA admin, marketplace, credenciales nuevas, LMS. **Sin decidir (dueño):** regla de «cuenta interna» (54.3); Sentry en frontend frente a `check-no-third-party` (54.8); ADR-70 #5 y G1 (54.16); H.29 (54.10); H.10 (54.13, 54.15). **DONE exige**, cuando proceda: prueba que falló antes, extremo a extremo, permisos en backend, auditoría si hay mutación admin, cifra con entrada en el Metric Registry si es cifra admin, migración reversible solo si hace falta, suite entera, docs iguales a lo hecho y §7 de otro agente.
+> **Estado:** `ABIERTA` (0/2). **PRI:** 1. Un PR por fila. 54.3–54.6 esperan una fuente verificable que aporte el dueño: sin ella no hay panel (ADR-95 #2, #4). Fila nueva solo si dice qué decisión ayuda a tomar y con qué dato verificable (#5).
 
 | ID | PRI | Tarea | Estado | Criterio de aceptación |
 |---|---|---|---|---|
-| 54.1 | **1** | A · Estado de cuenta: suspensión y borrado pendiente no se pisan | DOING — borrador local sin commit; falta compararlo con este alcance y resolver la migración | reactivar con borrado pendiente se rechaza; cancelar el borrado no levanta una suspensión; el login en gracia tampoco; 5 transiciones probadas y mutadas; la migración, solo si se justifica por conservar el estado previo |
-| 54.2 | **1** | A · Auditoría de acciones admin: resultado y `request_id` | TODO | todo endpoint admin que muta escribe en `admin_action_log`; test que falla si no; sin IP ni texto libre innecesarios |
-| 54.3 | **1** | A · Cuentas internas y de prueba fuera de las métricas; MRR desde `prices.py` | TODO — la regla de «interna» la decide el dueño | alternativas e impacto presentados antes; KPI y MRR iguales con y sin marcadas, salvo el filtro |
-| 54.4 | **1** | A · Payouts por `payout_id` en el webhook | TODO | dos payouts a la vez no se cruzan; payouts siguen apagados (H.25) |
-| 54.5 | **1** | B · Metric Registry: definición, fórmula, fuente, límites y validación | TODO — dep. 54.3 | cada cifra admin existente tiene una entrada; ninguna fórmula duplicada con otro significado |
-| 54.6 | **2** | B · Admin Command Center: primero las pestañas leen del registro; después se reorganizan | TODO — dep. 54.5 | test: ninguna cifra sin entrada; solo entonces módulos y navegación |
-| 54.7 | **2** | B · Data lineage y versionado de metodología (despliegues, algoritmos, precios, contenido) | TODO — dep. 54.5 | cambios fechados que anotan series; sin atribuir causas |
-| 54.8 | **2** | B · Observabilidad y alertas accionables (sintéticos, alerta → acción → verificación) | TODO — Sentry frontend, no sin decidir `check-no-third-party` | alerta con origen, responsable y cierre verificado; sin tercero nuevo sin decisión |
-| 54.9 | **2** | B · Tutor: modelo, tokens y latencia por llamada | TODO | datos nuevos desde su fecha; ningún coste histórico inventado |
-| 54.10 | **2** | B · Economía real: reconciliación de Paddle, retención y coste por usuario | BLOCKED — H.29; dep. 54.3, 54.5, 54.9 | solo con eventos verificados; sin pagos productivos |
-| 54.11 | **2** | C · Semántica del registro de respuestas y versión del algoritmo | TODO — dep. 54.7 | cada campo (`p_known_*`, `expected_p`, `elo_*`) con significado documentado y probado |
-| 54.12 | **2** | C · Competencias: taxonomía, prerrequisitos y relación pregunta–skill–evaluación (37.21) | TODO — dep. 54.11; empezar por Python | ids estables intactos; sin deducir competencias del nombre de un curso |
-| 54.13 | **3** | C · Calidad de evaluación: dificultad, discriminación, defectos, cobertura | PARCIAL — calibración BLOCKED por H.10; dep. 54.11, 54.12 | umbral de muestra por métrica; ECE y Brier solo con resultados observados |
-| 54.14 | **3** | C · Evidence Profile: evidencia observada, dominio estimado y predicción por separado | TODO — dep. 54.11, 54.12, 54.7 | cada conclusión con traza, incertidumbre y versión; sin porcentajes del modelo (ADR-60) |
-| 54.15 | **3** | C · Tutor y aprendizaje: agregado descriptivo, sin causalidad | BLOCKED — H.10; dep. 54.9, 54.14 | sin atribuir causas; celdas pequeñas agregadas |
-| 54.16 | **3** | C · Content Studio versionado: revisiones, estados editoriales, UI | BLOCKED — ADR-70 #5 y prueba G1 (ADR-90..92) | la tabla de revisiones va antes de permitir ninguna edición; evaluaciones históricas conservan su versión |
-| 54.17 | **3** | D · Contratos escritos: credenciales (revocación, caducidad), `Organization` y API | TODO — dep. 54.13, 54.14 | solo documentos; ninguna credencial nueva sin metodología validada |
+| 54.1 | **1** | Registro de llamadas a LLM (`llm_calls`): proveedor, modelo, tokens, latencia, error; coste solo con precio verificable; sin `user_id` ni texto (#3, #8) | TODO | tokens `NULL` y no 0; precio sin fuente → coste `NULL`; guardas mutadas |
+| 54.2 | **2** | Lectura de 54.1 en Operación | TODO | tras 54.1 y con datos; axe 0 |
+| 54.3 | **3** | Contabilidad | HUMAN-BLOCKED — fuente contable | cada cifra con fuente y fecha |
+| 54.4 | **3** | SEO | HUMAN-BLOCKED — fuente (Search Console u otra) | ídem |
+| 54.5 | **3** | Experimentos: resultados | HUMAN-BLOCKED — hoy solo asignación y banderas | ídem |
+| 54.6 | **3** | Riesgo y observabilidad | HUMAN-BLOCKED — sin fuente ni decisión | ídem |
+
+### 55. Whetzy 2036: base técnica sobre lo que ya existe (dueño 2026-10-31; índice en `docs/IMPLEMENTATION_MASTER_PLAN.md`)
+
+> **Estado:** `ABIERTA` (0/17). **PRI:** 1 para 55.1–55.5. Orden: A Integridad → B Operaciones → C Inteligencia → D Futuro; un bloque, una rama y un PR, y no se avanza sin informe del anterior. **Fuera de alcance:** microservicios, data warehouse, multi-tenancy, API comercial, white label, asistente IA admin, marketplace, credenciales nuevas, LMS. **Sin decidir (dueño):** regla de «cuenta interna» (55.3); Sentry en frontend frente a `check-no-third-party` (55.8); ADR-70 #5 y G1 (55.16); H.29 (55.10); H.10 (55.13, 55.15). **DONE exige**, cuando proceda: prueba que falló antes, extremo a extremo, permisos en backend, auditoría si hay mutación admin, cifra con entrada en el Metric Registry si es cifra admin, migración reversible solo si hace falta, suite entera, docs iguales a lo hecho y §7 de otro agente.
+
+| ID | PRI | Tarea | Estado | Criterio de aceptación |
+|---|---|---|---|---|
+| 55.1 | **1** | A · Estado de cuenta: suspensión y borrado pendiente no se pisan | DOING — borrador local sin commit; falta compararlo con este alcance y resolver la migración | reactivar con borrado pendiente se rechaza; cancelar el borrado no levanta una suspensión; el login en gracia tampoco; 5 transiciones probadas y mutadas; la migración, solo si se justifica por conservar el estado previo |
+| 55.2 | **1** | A · Auditoría de acciones admin: resultado y `request_id` | TODO | todo endpoint admin que muta escribe en `admin_action_log`; test que falla si no; sin IP ni texto libre innecesarios |
+| 55.3 | **1** | A · Cuentas internas y de prueba fuera de las métricas; MRR desde `prices.py` | TODO — la regla de «interna» la decide el dueño | alternativas e impacto presentados antes; KPI y MRR iguales con y sin marcadas, salvo el filtro |
+| 55.4 | **1** | A · Payouts por `payout_id` en el webhook | TODO | dos payouts a la vez no se cruzan; payouts siguen apagados (H.25) |
+| 55.5 | **1** | B · Metric Registry: definición, fórmula, fuente, límites y validación | TODO — dep. 55.3 | cada cifra admin existente tiene una entrada; ninguna fórmula duplicada con otro significado |
+| 55.6 | **2** | B · Admin Command Center: primero las pestañas leen del registro; después se reorganizan | TODO — dep. 55.5 | test: ninguna cifra sin entrada; solo entonces módulos y navegación |
+| 55.7 | **2** | B · Data lineage y versionado de metodología (despliegues, algoritmos, precios, contenido) | TODO — dep. 55.5 | cambios fechados que anotan series; sin atribuir causas |
+| 55.8 | **2** | B · Observabilidad y alertas accionables (sintéticos, alerta → acción → verificación) | TODO — Sentry frontend, no sin decidir `check-no-third-party` | alerta con origen, responsable y cierre verificado; sin tercero nuevo sin decisión |
+| 55.9 | **2** | B · Tutor: modelo, tokens y latencia por llamada | TODO | datos nuevos desde su fecha; ningún coste histórico inventado |
+| 55.10 | **2** | B · Economía real: reconciliación de Paddle, retención y coste por usuario | BLOCKED — H.29; dep. 55.3, 55.5, 55.9 | solo con eventos verificados; sin pagos productivos |
+| 55.11 | **2** | C · Semántica del registro de respuestas y versión del algoritmo | TODO — dep. 55.7 | cada campo (`p_known_*`, `expected_p`, `elo_*`) con significado documentado y probado |
+| 55.12 | **2** | C · Competencias: taxonomía, prerrequisitos y relación pregunta–skill–evaluación (37.21) | TODO — dep. 55.11; empezar por Python | ids estables intactos; sin deducir competencias del nombre de un curso |
+| 55.13 | **3** | C · Calidad de evaluación: dificultad, discriminación, defectos, cobertura | PARCIAL — calibración BLOCKED por H.10; dep. 55.11, 55.12 | umbral de muestra por métrica; ECE y Brier solo con resultados observados |
+| 55.14 | **3** | C · Evidence Profile: evidencia observada, dominio estimado y predicción por separado | TODO — dep. 55.11, 55.12, 55.7 | cada conclusión con traza, incertidumbre y versión; sin porcentajes del modelo (ADR-60) |
+| 55.15 | **3** | C · Tutor y aprendizaje: agregado descriptivo, sin causalidad | BLOCKED — H.10; dep. 55.9, 55.14 | sin atribuir causas; celdas pequeñas agregadas |
+| 55.16 | **3** | C · Content Studio versionado: revisiones, estados editoriales, UI | BLOCKED — ADR-70 #5 y prueba G1 (ADR-90..92) | la tabla de revisiones va antes de permitir ninguna edición; evaluaciones históricas conservan su versión |
+| 55.17 | **3** | D · Contratos escritos: credenciales (revocación, caducidad), `Organization` y API | TODO — dep. 55.13, 55.14 | solo documentos; ninguna credencial nueva sin metodología validada |
 
 ## 3. Cola HUMAN-BLOCKED
 

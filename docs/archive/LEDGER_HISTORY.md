@@ -689,7 +689,7 @@ Archivos disjuntos garantizados. Pueden correr como workers simultáneos
 
 | 43.8 | **0** | Puerta «lista para pruebas»:… | DONE — #239 → §T (6) | → §T (6) |
 
-### D.2 Filas DONE archivadas el 2026-10-31 (compactación del ledger, serie 54)
+### D.2 Filas DONE archivadas el 2026-10-31 (compactación del ledger, serie 55)
 
 Se movieron tal cual desde `AUTONOMOUS_STATE.md`; su ID, su título y su puntero siguen aquí.
 
