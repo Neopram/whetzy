@@ -555,3 +555,39 @@
   .footerNav .navLink { font-size: clamp(var(--le-fs-label), 0.681vw, var(--le-fs-sm)); }
   .legalLink { font-size: clamp(var(--le-fs-xs), 0.583vw, var(--le-fs-xs)); }
 }
+
+/* 53.21 (ADR-94): evaluación y filosofía, en el orden del dueño. Solo tokens. */
+.heroMotto {
+  margin: var(--le-space-sm) 0 0;
+  color: var(--le-brand-text);
+  font-size: var(--le-fs-md);
+  font-weight: var(--le-fw-bold);
+  letter-spacing: var(--le-ls-heading);
+}
+
+.assessSection { border-block: 1px solid var(--le-neon-line); padding: 3.25rem 1.25rem; }
+.assessContainer { display: grid; gap: var(--le-space-xl); max-width: 72rem; margin: 0 auto; }
+.assessList {
+  display: grid;
+  gap: var(--le-space-xs);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.assessList li {
+  display: flex;
+  align-items: center;
+  gap: var(--le-space-sm);
+  padding: var(--le-space-sm) var(--le-space-md);
+  border: 1px solid var(--le-neon-line);
+  border-radius: var(--le-radius-card);
+  background: var(--le-card-bg);
+  font-weight: var(--le-fw-semibold);
+}
+@media (min-width: 1024px) { .assessContainer { grid-template-columns: 1fr 1fr; align-items: center; } }
+
+.honestSection { padding: 3.25rem 1.25rem; text-align: center; }
+.honestContainer { display: grid; justify-items: center; gap: var(--le-space-sm); max-width: 44rem; margin: 0 auto; }
+.honestLine { margin: 0; color: var(--le-brand-text); font-size: var(--le-fs-md); font-weight: var(--le-fw-bold); }
+
+.assessBands { display: flex; flex-wrap: wrap; gap: var(--le-space-xs); margin: var(--le-space-sm) 0 0; }

@@ -4044,3 +4044,34 @@ Rama `claude/youthful-allen-i8k7zb-auditoria-tracks`, desde `origin/master` (no 
   - test nuevo de que `IconV3` y el disco coinciden;
   - quitar un icono la pone en rojo.
 - **Comprobado:** `tsc` 0; `iconosPropios` 11/11; hojas de contactos de los dos lotes revisadas a ojo.
+
+## 2026-11-01 — 53.21: vender el resultado, no la receta (ADR-94)
+
+- **Regla del dueño:** se dice que Whetzy es adaptativo y qué consigue el alumno; no se publica cómo funciona.
+  Las limitaciones sí.
+- **Landing:**
+  - texto del dueño en ES y EN: «No solo estudies. Sabe dónde estás.», «Aprende. Demuestra. Evoluciona.» y
+    «No te vendemos la ilusión de estar listo»;
+  - orden hero → preparación adaptativa → evaluación → certificaciones → precios → filosofía → confianza;
+  - sección nueva de evaluación, con los tres estados por dominio, que también arregla un marcador del
+    prerender que ya fallaba en `master` («Evidencia insuficiente»);
+  - segundo botón del hero, «Explora las certificaciones», que baja a `#certs` sin pedir cuenta;
+  - fuera el «75 %» y la tarjeta «Algoritmos publicados», que pasa a «Qué puede y qué no puede concluir».
+- **`/evidence`:** reescrita como página de transparencia (qué mide, qué no puede concluir, de dónde salen las
+  preguntas y dónde vamos por detrás). Fuera inventario de modelos, parámetros, calibración, benchmark y
+  simulador (`lib/engineSim.ts` y su test).
+- **Otros textos:** informe de dominio, preparación y política de privacidad sin nombres de modelo (la política
+  es texto legal: ADR-55, declarado en el PR), y las claves huérfanas de Elo en Hoy y Perfil.
+- **Blog:** decisión del dueño, reescribir. Los dos artículos de la receta se rehacen en ES y EN con slug nuevo
+  (`how-whetzy-adapts`, `reviews-at-the-right-time`); la comparativa deja de nombrar BKT y FSRS. Las URLs
+  antiguas dejan de existir.
+- **Para compartir:** título, `og:` y `twitter:` de `index.html` y la imagen `og-image.png`, que se regenera con
+  el nuevo `SOLO_OG=1` de `generate-icons.mjs` sin tocar el icono ni el logo oficiales.
+- **Tests:**
+  - guarda nueva `publicCopy.sinReceta` (6 + blog), con mutación en rojo;
+  - `evidenceScreen.i18n` reescrita;
+  - cambian, declarados:
+    - `adr60.sinPorcentajeDelModelo`: la landing ya no enseña el 75 %;
+    - `landing.evidencia`: «Empieza gratis» ×4 y la nota anuncia la prueba de nivel;
+    - `neon.entrada`: dos acciones en el hero;
+    - `blogContent.parse`: el slug nuevo.

@@ -5,6 +5,20 @@ Versioning: [Semantic Versioning](https://semver.org/)
 
 ---
 
+## [Unreleased] — 2026-11-01 (Página de inicio y transparencia renovadas)
+
+**ES**
+
+- La página de inicio estrena titular, una sección sobre cómo se evalúa lo que sabes y un botón para explorar las certificaciones.
+- «Evidencia» pasa a ser una página de transparencia: qué mide Whetzy, qué no puede concluir y de dónde salen las preguntas.
+- Dos artículos del blog se han reescrito y tienen una dirección nueva.
+
+**EN**
+
+- The home page gets a new headline, a section on how what you know is assessed and a button to explore certifications.
+- "Evidence" becomes a transparency page: what Whetzy measures, what it can't conclude and where the questions come from.
+- Two blog articles were rewritten and have a new address.
+
 ## [Unreleased] — 2026-10-31 (Nueva tipografía y colores de estado)
 
 **ES**
