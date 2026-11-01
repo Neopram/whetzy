@@ -71,6 +71,7 @@ async def ensure_owner(db: AsyncSession, email: str, password: str) -> str:
         changed = True
     if not user.is_active or not user.email_verified:
         user.is_active, user.email_verified = True, True
+        user.suspended_at = None  # reactivar por esta vía también retira la suspensión (54.1)
         changed = True
     if not user.hashed_password or not verify_password(password, user.hashed_password):
         user.hashed_password = get_password_hash(password)

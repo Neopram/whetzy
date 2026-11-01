@@ -87,3 +87,26 @@ async def test_el_owner_entra_y_ve_el_admin(client: AsyncClient, db_session: Asy
     token = r.json()["access_token"]
     r = await client.get("/api/v1/admin/ops/health", headers={"Authorization": f"Bearer {token}"})
     assert r.status_code != 403, r.text
+
+
+@pytest.mark.asyncio
+async def test_reactivar_al_dueno_retira_tambien_la_suspension(db_session: AsyncSession) -> None:
+    from datetime import UTC, datetime
+
+    db_session.add(
+        User(
+            email="owner@whetzy.com",
+            username="owner",
+            display_name="Owner",
+            hashed_password=get_password_hash(PW),
+            role="owner",
+            is_admin=True,
+            email_verified=True,
+            is_active=False,
+            suspended_at=datetime.now(UTC),
+        )
+    )
+    await db_session.commit()
+    assert await ensure_owner(db_session, "owner@whetzy.com", PW) == "updated"
+    u = await _get(db_session, "owner@whetzy.com")
+    assert u.is_active is True and u.suspended_at is None

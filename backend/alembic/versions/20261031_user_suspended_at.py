@@ -3,7 +3,8 @@
 Hasta ahora «suspendida» y «borrado en gracia» eran la misma cosa, `is_active = false`,
 y cada una podía levantar la otra. Con `suspended_at` son dos marcas independientes.
 
-Relleno: una cuenta inactiva sin ninguna solicitud de borrado es una suspensión que ya existía
+Relleno: una cuenta inactiva sin solicitud de borrado vigente (pendiente o cumplida; una
+`cancelled` ya no cuenta, pues cancelar reactivaba la cuenta) es una suspensión que ya existía
 (las inactivas por borrado, pendiente o purgado, tienen su `gdpr_requests`).
 
 Revision ID: 20261031_user_suspended_at
@@ -30,6 +31,7 @@ def upgrade() -> None:
           AND NOT EXISTS (
               SELECT 1 FROM gdpr_requests g
               WHERE g.user_id = users.id AND g.request_type = 'deletion'
+              AND g.status <> 'cancelled'
           )
         """
     )

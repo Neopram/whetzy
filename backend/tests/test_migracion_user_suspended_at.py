@@ -47,18 +47,19 @@ def test_upgrade_rellena_solo_las_suspensiones_y_downgrade_quita_la_columna() ->
             " request_type VARCHAR(20), status VARCHAR(20))"
         ))
         conn.execute(sa.text(
-            "INSERT INTO users VALUES ('act', 1), ('susp', 0), ('pend', 0), ('purg', 0), ('exp', 0)"
+            "INSERT INTO users VALUES ('act', 1), ('susp', 0), ('pend', 0), ('purg', 0), ('exp', 0), ('canc', 0)"
         ))
         conn.execute(sa.text(
             "INSERT INTO gdpr_requests VALUES"
             " ('g1', 'pend', 'deletion', 'pending'),"
             " ('g2', 'purg', 'deletion', 'completed'),"
-            " ('g3', 'exp', 'export', 'completed')"  # un export no es un borrado: sigue siendo suspendida
+            " ('g3', 'exp', 'export', 'completed'),"
+            " ('g4', 'canc', 'deletion', 'cancelled')"  # un export no es un borrado: sigue siendo suspendida
         ))
 
         _correr(conn, mod.upgrade)
         rows = dict(conn.execute(sa.text("SELECT id, suspended_at IS NOT NULL FROM users")).all())
-        assert rows == {"act": 0, "susp": 1, "pend": 0, "purg": 0, "exp": 1}
+        assert rows == {"act": 0, "susp": 1, "pend": 0, "purg": 0, "exp": 1, "canc": 1}
 
         _correr(conn, mod.downgrade)
         cols = [c["name"] for c in sa.inspect(conn).get_columns("users")]
