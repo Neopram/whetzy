@@ -22,7 +22,6 @@ from sqlalchemy.orm import aliased
 from app.api.v1.endpoints.admin import require_owner
 from app.api.v1.endpoints.auth import require_outbound_email, send_verification_link
 from app.core.db import get_db
-from app.core.security import user_has_2fa
 from app.core.security_middleware import client_ip
 from app.models.admin import AdminActionLog, GDPRRequest
 from app.models.auth import AuditLog, LoginAttempt, RefreshToken
@@ -39,14 +38,9 @@ PAGE_SIZE = 20
 RECENT_EVENTS = 10
 MAX_GRANT_DAYS = 90
 
-
-async def require_owner_2fa(
-    user: User = Depends(require_owner), db: AsyncSession = Depends(get_db)
-) -> User:
-    """B7: el back-office ve datos de personas; sin segundo factor, no se abre."""
-    if not await user_has_2fa(user.id, db):
-        raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail="2fa_required")
-    return user
+# B7 vive ahora en `require_owner` para todo `/admin/*` (2026-10-31). El nombre
+# se conserva porque lo importan los routers de moderación y los tests.
+require_owner_2fa = require_owner
 
 
 def mask_email(email: str) -> str:
@@ -276,6 +270,20 @@ async def user_action(
         await _close_sessions(db, u)
     else:  # reactivate
         u.is_active = True
+        # Si la cuenta tenía un borrado pendiente, reactivarla sin cancelarlo la
+        # dejaba viva 30 días y purgada después (2026-10-31). «Reactivar» es
+        # «esta cuenta vuelve»: el borrado se cancela y queda en los datos.
+        pending = await db.scalar(
+            select(GDPRRequest).where(
+                GDPRRequest.user_id == u.id,
+                GDPRRequest.request_type == "deletion",
+                GDPRRequest.status == "pending",
+            )
+        )
+        if pending is not None:
+            pending.status = "cancelled"
+            pending.completed_at = datetime.now(UTC)
+            data["deletion_cancelled"] = str(pending.id)
 
     db.add(
         AdminActionLog(

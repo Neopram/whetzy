@@ -76,7 +76,8 @@ describe('53.5: buscador del catálogo de rutas', () => {
     const box = await openCatalogue();
     type(box, 'secur');
     expect(shown()).toEqual(['Ciberseguridad', 'CompTIA Security+']);
-    fireEvent.click(within(screen.getByRole('tablist')).getByRole('tab', { name: /Certificaciones/ }));
+    // 53.18: los filtros son una fila de botones (antes, pestañas).
+    fireEvent.click(within(screen.getByRole('group', { name: 'Campo' })).getByRole('button', { name: /^Certificaciones$/ }));
     expect(shown()).toEqual(['CompTIA Security+']);
   });
 

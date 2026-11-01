@@ -167,6 +167,12 @@ async def restore_if_pending(
     now = now or _now()
     if _aware(pending.created_at) + GRACE_PERIOD <= now:
         return False
+    # Pidió el borrado y DESPUÉS el dueño la suspendió: el login la reactivaba
+    # igual (2026-10-31). Suspendida sigue; el borrado corre su gracia.
+    from app.services import admin_log
+
+    if await admin_log.is_suspended(db, user.id):
+        return False
     pending.status = "cancelled"
     pending.completed_at = now
     user.is_active = True

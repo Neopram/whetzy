@@ -1,0 +1,22 @@
+{
+  "reviewer": "revisor-3",
+  "lote": 9,
+  "bids": ["d0217", "d0244", "d0071", "d0649", "d0702", "d0738", "d0656", "d0082", "d0142", "d0681", "d0028", "d0557", "d0252", "d0637", "d0046"],
+  "verdicts": [
+    {"bid": "d0217", "defecto": false, "severidad": "ninguna", "motivo": "Respuesta correcta (almacén de secretos) respaldada por la explicación; distractores claramente incorrectos y sin gemela en el banco."},
+    {"bid": "d0244", "defecto": false, "severidad": "ninguna", "motivo": "SMOTE es la técnica del cuaderno de Clarify citado; el resto de opciones son incorrectas para rebalancear sin eliminar datos. Sin gemela."},
+    {"bid": "d0071", "defecto": true, "severidad": "major", "motivo": "Plantilla: la misma familia de cuatro opciones genéricas («reemplazar al equipo», «presupuesto ilimitado», «solo en pruebas») se repite rotada en todas las vecinas. La correcta es la única con contenido y la única plausible, así que se delata sin conocer el servicio."},
+    {"bid": "d0649", "defecto": false, "severidad": "ninguna", "motivo": "SageMaker Lakehouse es la capacidad de acceso unificado a S3 y Redshift; Catalog descubre y gobierna pero no unifica el acceso. Distractores correctos como incorrectos."},
+    {"bid": "d0702", "defecto": false, "severidad": "ninguna", "motivo": "'hello' in 'hello world' es True; todas las opciones son de una palabra, así que la forma no delata la respuesta. Sin gemela de la misma pregunta."},
+    {"bid": "d0738", "defecto": true, "severidad": "minor", "motivo": "La respuesta correcta es válida, pero la explicación afirma «no se ejecutan las dos» y a la vez que la solicitud A tiene éxito mientras B falla; es contradictoria. Sin otro fallo."},
+    {"bid": "d0656", "defecto": false, "severidad": "ninguna", "motivo": "Sentimiento dirigido asocia opinión a cada entidad, como pide el enunciado; entidades, frases clave y sintaxis no miden opinión. Las vecinas son de Azure y de otro hecho."},
+    {"bid": "d0082", "defecto": true, "severidad": "major", "motivo": "Plantilla: la familia «¿Cómo se integra X con el ecosistema?» repite las mismas cuatro opciones en nueve vecinas. La correcta es la única plausible y las demás son absurdas (transferencia manual, correo electrónico, aislamiento)."},
+    {"bid": "d0142", "defecto": true, "severidad": "major", "motivo": "Plantilla: el tema (optimización de inferencia) se combina con una respuesta genérica de seguridad (auditar y controlar accesos) idéntica en toda la familia. La explicación es relleno («la opción que describe con precisión la funcionalidad principal») y no afirma nada sobre el tema."},
+    {"bid": "d0681", "defecto": false, "severidad": "ninguna", "motivo": "La documentación de Bedrock indica endpoints FIPS para requisitos FIPS 140-3 en CLI y API; MFA y CloudTrail son recomendaciones distintas. Distractor del endpoint estándar es incorrecto. Sin gemela de la misma pregunta."},
+    {"bid": "d0028", "defecto": true, "severidad": "major", "motivo": "Plantilla: la familia «what factor should be considered first?» repite las mismas cuatro opciones en todas las vecinas, con distractores absurdos (color del logotipo, opinión del CEO). La explicación es relleno genérico sin contenido sobre el servicio."},
+    {"bid": "d0557", "defecto": false, "severidad": "ninguna", "motivo": "MaaP en cómputo administrado da más control y más gestión que MaaS, como indica la opción correcta. Autoalojamiento y equivalencia con MaaS son distractores incorrectos."},
+    {"bid": "d0252", "defecto": true, "severidad": "major", "motivo": "Gemela de q460104_020: ambas comprueban que los almacenes OLAP se refrescan a intervalos más lentos que OLTP, con la misma respuesta correcta en esencia."},
+    {"bid": "d0637", "defecto": false, "severidad": "ninguna", "motivo": "Bedrock (Titan multimodal) devuelve un embedding promediado para texto e imagen combinados; los distractores son incorrectos. Sin gemela de la misma pregunta."},
+    {"bid": "d0046", "defecto": true, "severidad": "major", "motivo": "Plantilla: la familia «When is it most appropriate to use X» repite las mismas cuatro opciones genéricas en todas las vecinas. La explicación es relleno y la correcta es la única plausible frente a distractores absurdos (apagado que elimina toda la configuración)."}
+  ]
+}

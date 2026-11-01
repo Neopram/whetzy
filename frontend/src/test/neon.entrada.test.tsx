@@ -44,10 +44,11 @@ describe('53.3: el titular de la landing', () => {
 describe('53.3: los campos de Acceso', () => {
   const auth = css('pages/AuthScreen.module.css');
 
-  it('vacíos llevan la línea neón sobre s1', () => {
+  // 53.18 (lámina D1, aprobada por el dueño): el campo vacío es translúcido sobre el fondo, no s1.
+  it('vacíos llevan la línea neón sobre el fondo translúcido', () => {
     const r = regla(auth, '.input');
     expect(r).toContain('border: 1px solid var(--le-neon-line);');
-    expect(r).toContain('background: var(--le-s1);');
+    expect(r).toContain('background: color-mix(in srgb, var(--le-bg) 70%, transparent);');
   });
 
   it('con foco, cian con el halo fuerte (que apaga el dial de efectos)', () => {
@@ -68,12 +69,14 @@ describe('53.3: los campos de Acceso', () => {
 });
 
 describe('53.3: la landing', () => {
-  // 53.15 (maqueta v2): el hero lleva una sola acción, con flecha; «Cómo funciona» sale.
-  it('el hero lleva una sola acción, con flecha', () => {
+  // 53.15 (maqueta v2): el hero lleva una acción principal, con flecha; «Cómo funciona» sale.
+  // 53.21 (ADR-94, texto del dueño): + «Explora las certificaciones», que baja a #certs sin pedir cuenta.
+  it('el hero lleva una acción principal con flecha y una secundaria a las certificaciones', () => {
     const src = readFileSync(join(__dirname, '..', 'pages', 'LandingScreen.tsx'), 'utf8');
     const acciones = src.slice(src.indexOf('<div className={styles.heroActions}>'), src.indexOf('{!hasSession && <p className={styles.heroNote}>'));
-    expect(acciones.match(/<a /g)).toHaveLength(1);
+    expect(acciones.match(/<a /g)).toHaveLength(2);
     expect(acciones).toContain('<Arrow />');
+    expect(acciones).toContain('href="#certs"');
     expect(src).not.toContain("landing.heroSecondary");
   });
 

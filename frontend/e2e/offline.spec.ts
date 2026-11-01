@@ -106,7 +106,10 @@ test.describe('offline', () => {
       // El aviso, no cualquier `role=status`: con el correo sin verificar también
       // está la franja de 45.3, y `getByRole('status')` a secas chocaba en modo
       // estricto (CI del 2026-10-21).
-      await expect(page.getByRole('status').filter({ hasText: /sin conexión|offline/i })).toBeVisible({ timeout: 10_000 });
+      // 53.22: la tarjeta de la respuesta también es role=status (53.18); el aviso es el otro.
+      await expect(
+        page.locator('[role="status"]:not([data-testid="feedback-panel"])').filter({ hasText: /sin conexión|offline/i }),
+      ).toBeVisible({ timeout: 10_000 });
       await expect(
         page.getByText(/guardado sin conexión|saved offline/i).first(),
       ).toBeVisible({ timeout: 10_000 });

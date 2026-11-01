@@ -1,0 +1,162 @@
+/* Content Studio (lectura). Solo tokens --le-*. */
+.studio { display: grid; gap: var(--le-space-md); min-width: 0; }
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.readOnly { margin: 0; color: var(--le-text-secondary); font-size: var(--le-fs-sm); }
+
+.warn {
+  margin: 0;
+  padding: var(--le-space-sm) var(--le-space-md);
+  border: 1px solid var(--le-gold);
+  border-radius: var(--le-radius-md);
+  color: var(--le-text);
+}
+
+.cols {
+  display: grid;
+  grid-template-columns: minmax(14rem, 1fr) minmax(14rem, 1fr) minmax(18rem, 1.6fr);
+  gap: var(--le-space-md);
+  align-items: start;
+  min-width: 0;
+}
+
+.files, .items, .inspector {
+  display: grid;
+  align-content: start;
+  gap: var(--le-space-sm);
+  min-width: 0;
+}
+
+.seg { display: flex; flex-wrap: wrap; gap: var(--le-space-xs); }
+
+.input {
+  width: 100%;
+  min-height: 44px;
+  padding: 0 var(--le-space-md);
+  font: inherit;
+  font-size: var(--le-fs-field);
+  color: var(--le-text);
+  background: var(--le-surface-2);
+  border: 1px solid var(--le-neon-line);
+  border-radius: var(--le-radius-md);
+}
+
+.input:focus-visible { outline: 2px solid var(--le-brand); outline-offset: 2px; }
+
+.group { display: grid; gap: var(--le-space-xs); }
+
+.dir {
+  margin: 0;
+  font-size: var(--le-fs-sm);
+  font-weight: var(--le-fw-bold);
+  letter-spacing: var(--le-ls-caps);
+  color: var(--le-text-secondary);
+  overflow-wrap: anywhere;
+}
+
+.list { display: grid; gap: var(--le-space-2xs); margin: 0; padding: 0; list-style: none; }
+
+.fileRow, .itemRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--le-space-xs) var(--le-space-sm);
+  width: 100%;
+  min-height: 44px;
+  padding: var(--le-space-xs) var(--le-space-md);
+  font: inherit;
+  font-size: var(--le-fs-sm);
+  text-align: left;
+  color: var(--le-text);
+  background: var(--le-card-bg);
+  border: 1px solid var(--le-neon-line);
+  border-radius: var(--le-radius-md);
+  cursor: pointer;
+}
+
+.fileRow:hover, .itemRow:hover { border-color: var(--le-neon-line-strong); }
+
+.fileRow:focus-visible, .itemRow:focus-visible { outline: 2px solid var(--le-brand); outline-offset: 2px; }
+
+.fileRow[aria-current="true"], .itemRow[aria-current="true"] {
+  border-color: var(--le-brand);
+  background: color-mix(in srgb, var(--le-brand) 14%, transparent);
+}
+
+.name { font-weight: var(--le-fw-bold); overflow-wrap: anywhere; }
+
+.count { color: var(--le-text-secondary); font-size: var(--le-fs-xs); }
+
+.muted { margin: 0; color: var(--le-text-secondary); }
+
+.detail { display: grid; gap: var(--le-space-md); min-width: 0; }
+
+.validation { display: grid; gap: var(--le-space-xs); }
+
+.issues { display: grid; gap: var(--le-space-2xs); margin: 0; padding-left: var(--le-space-lg); }
+
+.issues li[data-severity="CRITICAL"] { color: var(--le-text); border-left: 3px solid var(--le-danger); padding-left: var(--le-space-xs); }
+
+.caveat { margin: 0; font-size: var(--le-fs-xs); color: var(--le-text-muted); }
+
+.previewHead { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--le-space-sm); }
+
+.preview {
+  display: grid;
+  gap: var(--le-space-sm);
+  padding: var(--le-space-md);
+  background: var(--le-surface);
+  border: 1px solid var(--le-neon-line);
+  border-radius: var(--le-radius-card);
+}
+
+.stem { margin: 0; font-size: var(--le-fs-md); font-weight: var(--le-fw-semibold); }
+
+.options { display: grid; gap: var(--le-space-xs); margin: 0; padding-left: var(--le-space-lg); }
+
+.options li[data-correct="true"] { color: var(--le-text); }
+
+.correct { font-weight: var(--le-fw-bold); color: var(--le-brand-text); }
+
+.explanation { margin: 0; color: var(--le-text-secondary); }
+
+.raw summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; }
+
+.raw pre {
+  margin: 0;
+  max-height: 24rem;
+  overflow: auto;
+  padding: var(--le-space-sm);
+  font-family: var(--le-font-mono);
+  font-size: var(--le-fs-xs);
+  background: var(--le-surface-2);
+  border-radius: var(--le-radius-md);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* Borradores (Slice 3) */
+.form { display: grid; gap: var(--le-space-sm); margin-top: var(--le-space-sm); }
+
+.field { display: grid; gap: var(--le-space-2xs); }
+
+.field label { font-size: var(--le-fs-sm); font-weight: var(--le-fw-bold); color: var(--le-text-secondary); }
+
+textarea.input { min-height: 4.5rem; padding: var(--le-space-sm) var(--le-space-md); resize: vertical; }
+
+select.input { padding: 0 var(--le-space-md); }
+
+.patch { display: grid; gap: var(--le-space-sm); padding: var(--le-space-md); border: 1px solid var(--le-gold); border-radius: var(--le-radius-card); }
+
+@media (max-width: 1100px) {
+  .cols { grid-template-columns: 1fr; }
+}

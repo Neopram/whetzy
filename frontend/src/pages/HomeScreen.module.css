@@ -11,7 +11,7 @@
 
 .head {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-columns: minmax(0, 1fr);
   column-gap: var(--le-space-sm);
   row-gap: var(--le-space-2xs);
 }
@@ -19,10 +19,27 @@
 .head > * { grid-column: 1; }
 
 /* 53.4: la pieza 3D de la lámina maestra a la derecha del saludo y el título. */
+.head { position: relative; }
+.head > :not(.decor) { position: relative; z-index: 1; }
+
 .head > .decor {
-  grid-column: 2;
-  grid-row: 1 / span 2;
-  align-self: center;
+  /* 53.18 (lámina 00): la pieza grande, superpuesta al borde derecho del título; no le
+     quita ancho, así «Tu preparación» cabe en una línea. */
+  position: absolute;
+  right: calc(-1 * var(--le-space-sm));
+  top: 3.75rem;
+  z-index: 0;
+  width: 8rem;
+  height: auto;
+  filter: drop-shadow(0 0 18px color-mix(in srgb, var(--le-neon) 60%, transparent));
+}
+
+/* 53.18 (lámina 00): el saludo en blanco y en frase. */
+.greeting {
+  margin: 0;
+  color: var(--le-text);
+  font-size: var(--le-fs-lg);
+  font-weight: var(--le-fw-semibold);
 }
 
 .eyebrow {
@@ -34,9 +51,11 @@
 }
 
 .title {
-  font-size: var(--le-fs-2xl);
-  font-weight: var(--le-fw-bold);
+  /* 53.18 (lámina 00): el título a 40 px. */
+  font-size: var(--le-fs-3xl);
+  font-weight: var(--le-fw-black);
   line-height: var(--le-lh-tight);
+  letter-spacing: var(--le-ls-heading);
 }
 
 /* 43.4: «Tu ruta: …» con «Cambiar», bajo el título. */
@@ -46,7 +65,8 @@
   align-items: baseline;
   gap: var(--le-space-sm);
   margin: 0;
-  color: var(--le-text-muted);
+  color: var(--le-text-secondary);
+  font-size: var(--le-fs-md);
 }
 
 /* ── Hoy toca ──────────────────────────────────────────────────────────── */
@@ -62,6 +82,7 @@
   align-content: start;
   min-height: 11rem;
   padding: var(--le-space-lg);
+  border: 1px solid var(--le-neon-line-strong);
   border-radius: var(--le-radius-card);
   background: var(--le-gradient-focus);
   box-shadow: var(--le-shadow-inset), var(--le-glow-brand);
@@ -86,8 +107,9 @@
   display: flex;
   align-items: center;
   gap: var(--le-space-xs);
-  color: var(--le-text-muted);
-  font-size: var(--le-fs-xs);
+  /* 53.18 (lámina 00): el rótulo «Hoy toca» en cian, con su calendario. */
+  color: var(--le-brand-text);
+  font-size: var(--le-fs-sm);
   font-weight: var(--le-fw-bold);
   letter-spacing: var(--le-ls-caps);
   text-transform: uppercase;
@@ -95,41 +117,46 @@
 
 .nextName {
   font-family: var(--le-font-display);
-  font-size: var(--le-fs-lg);
+  font-size: var(--le-fs-xl);
   font-weight: var(--le-fw-bold);
 }
 
 .nextHint {
-  color: var(--le-text-muted);
-  font-size: var(--le-fs-sm);
+  color: var(--le-text-secondary);
+  font-size: var(--le-fs-md);
+  line-height: var(--le-lh-snug);
 }
 
 /* Las acciones de Hoy son el Button común (34.3): aquí solo su sitio. */
 .study {
   width: 100%;
-  margin-top: var(--le-space-xs);
+  min-height: 56px;
+  margin-top: var(--le-space-sm);
+  font-size: var(--le-fs-lg);
 }
 
 /* ── Tu estado ─────────────────────────────────────────────────────────── */
 
 .state {
-  /* 52.3.1: superficie s1, sin borde. */
+  /* 53.18 (lámina 00, halo A): tarjeta con la línea neón y el halo, como «Hoy toca». */
   display: grid;
   gap: var(--le-space-sm);
   padding: var(--le-space-md) var(--le-space-lg);
+  border: 1px solid var(--le-neon-line);
   border-radius: var(--le-radius-card);
-  background: var(--le-s1);
-  box-shadow: var(--le-shadow-inset);
+  background: var(--le-card-bg);
+  box-shadow: var(--le-shadow-inset), var(--le-neon-glow);
 }
 
 /* Una línea: rótulo, banda, evidencia y el botón de desplegar. Reserva su alto
    para que la banda, que entra con las skills, no mueva nada. */
 .stateLine {
   position: relative;
-  display: flex;
-  flex-wrap: wrap;
+  /* 53.18 (lámina 00): rótulo y estado en píldora arriba, la evidencia debajo y la flecha a la derecha. */
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
   align-items: center;
-  gap: var(--le-space-xs) var(--le-space-md);
+  gap: var(--le-space-sm);
   min-height: 44px;
 }
 
@@ -153,25 +180,37 @@
   display: inline-flex;
   align-items: center;
   gap: var(--le-space-xs);
-  color: var(--le-text-muted);
-  font-size: var(--le-fs-xs);
+  margin: 0;
+  color: var(--le-text-secondary);
+  font-size: var(--le-fs-sm);
+  font-weight: var(--le-fw-bold);
   text-transform: uppercase;
   letter-spacing: var(--le-ls-caps);
 }
 
 .bandName {
-  font-size: var(--le-fs-lg);
-  font-weight: var(--le-fw-bold);
+  justify-self: start;
+  margin: 0;
+  padding: 2px var(--le-space-sm);
+  border: 1px solid var(--le-neon-line-strong);
+  border-radius: var(--le-radius-full);
+  background: color-mix(in srgb, var(--le-neon) 14%, transparent);
+  color: var(--le-brand-text);
+  font-size: var(--le-fs-sm);
+  font-weight: var(--le-fw-semibold);
 }
 
 .bandName.dominated { color: var(--le-success-text); }
 
 .gaugeMeta {
+  grid-column: 1 / -1;
+  grid-row: 2;
   display: flex;
   align-items: center;
-  gap: var(--le-space-xs);
-  color: var(--le-text-muted);
-  font-size: var(--le-fs-sm);
+  gap: var(--le-space-sm);
+  margin: 0;
+  color: var(--le-text);
+  font-size: var(--le-fs-md);
 }
 
 .readyDot {
@@ -182,9 +221,15 @@
 }
 
 .stateToggle {
-  margin-left: auto;
+  grid-column: 3;
+  grid-row: 1;
+  min-width: 44px;
   min-height: 44px;
+  padding: 0;
+  color: var(--le-text-secondary);
 }
+.stateToggle svg { transition: transform var(--le-transition-fast); }
+.stateToggle[data-open] svg { transform: rotate(90deg); }
 
 .stateDetail {
   display: grid;
@@ -377,3 +422,32 @@
 }
 
 .streakLine[data-lit] .flameState { color: var(--le-success-text); }
+
+/* ── Escritorio (53.22, panel 40 del dueño) ─────────────────────────────
+   Tres filas: «Tu preparación» y «Tu siguiente paso»; «Tu estado» con el progreso por
+   dominio abierto; racha y misiones. Mismos datos y mismos componentes que en móvil. */
+@media (min-width: 64rem) {
+  .screen {
+    display: grid;
+    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+    align-items: stretch;
+    gap: var(--le-space-md);
+    padding-inline: var(--le-space-lg);
+  }
+
+  .head {
+    align-content: center;
+    padding: var(--le-space-xl);
+    border: 1px solid var(--le-neon-line);
+    border-radius: var(--le-radius-card);
+    background: var(--le-card-bg);
+    box-shadow: var(--le-shadow-inset), var(--le-neon-glow);
+  }
+
+  .head > .decor { top: 50%; right: var(--le-space-xl); width: 11rem; transform: translateY(-50%); }
+  .head > :not(.decor) { max-width: 60%; }
+
+  .state,
+  .strip,
+  .screen > [id='home-missions'] { grid-column: 1 / -1; }
+}

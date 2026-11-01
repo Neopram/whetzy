@@ -1,0 +1,164 @@
+/* Pestañas, filtros y paneles de los espacios de trabajo del Command Center (antes AdminScreen). */
+
+.tabs {
+  display: flex;
+  gap: var(--le-space-xs);
+  overflow-x: auto;
+  /* Sin min-width: 0 el carrusel empujaba la página a 606 px en un móvil de 390. */
+  min-width: 0;
+  max-width: 100%;
+  padding: var(--le-space-2xs) 0;
+}
+
+.tab {
+  min-height: 44px;
+  padding: var(--le-space-xs) var(--le-space-md);
+  border: 1px solid var(--le-neon-line);
+  background: var(--le-card-bg);
+  color: var(--le-text-secondary);
+  font-size: var(--le-fs-sm);
+  font-weight: var(--le-fw-bold);
+  cursor: pointer;
+  white-space: nowrap;
+  border-radius: var(--le-radius-full);
+  transition: all var(--le-transition-fast);
+}
+
+.tab:hover {
+  color: var(--le-text);
+  background: color-mix(in srgb, var(--le-text) 4%, transparent);
+}
+
+.tab.active {
+  color: var(--le-text-inverse);
+  border-color: transparent;
+  background: var(--le-cta-bg);
+}
+
+
+.panel {
+  background: var(--le-card-bg);
+  border: 1px solid var(--le-neon-line);
+  border-radius: var(--le-radius-card);
+  padding: var(--le-space-xl);
+  box-shadow: var(--le-shadow-inset), var(--le-neon-glow);
+}
+
+.panel h2 {
+  font-size: var(--le-fs-lg);
+  font-weight: var(--le-fw-bold);
+  color: var(--le-text);
+  margin: 0 0 var(--le-space-md);
+  letter-spacing: var(--le-ls-heading);
+}
+
+.panel h3 {
+  font-size: var(--le-fs-base);
+  font-weight: var(--le-fw-bold);
+  color: var(--le-brand-text);
+  margin: var(--le-space-lg) 0 var(--le-space-sm);
+}
+
+/* 47.9: los filtros (segmento y periodo) y los subtítulos de cada bloque. */
+.content {
+  flex: 1;
+  display: grid;
+  gap: var(--le-space-md);
+  min-width: 0;
+}
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--le-space-md);
+}
+
+.segGroup { display: grid; gap: var(--le-space-2xs); }
+
+.segLabel {
+  font-size: var(--le-fs-xs);
+  font-weight: var(--le-fw-bold);
+  text-transform: uppercase;
+  letter-spacing: var(--le-ls-caps);
+  color: var(--le-text-muted);
+}
+
+.segRow {
+  display: flex;
+  border: 1px solid var(--le-neon-line);
+  border-radius: var(--le-radius-full);
+  background: var(--le-card-bg);
+  overflow: hidden;
+}
+
+.seg {
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0 var(--le-space-md);
+  border: 0;
+  background: transparent;
+  color: var(--le-text-secondary);
+  font: inherit;
+  font-weight: var(--le-fw-bold);
+  cursor: pointer;
+}
+
+.seg[aria-pressed="true"] {
+  background: var(--le-cta-bg);
+  color: var(--le-text-inverse);
+}
+
+.subTitle {
+  margin: var(--le-space-xs) 0 0;
+  font-size: var(--le-fs-sm);
+  font-weight: var(--le-fw-bold);
+  color: var(--le-text-secondary);
+}
+
+.subNote { margin: 0; font-size: var(--le-fs-sm); color: var(--le-text-muted); }
+
+.msg { margin: 0; font-weight: var(--le-fw-semibold); }
+
+
+@media (max-width: 768px) {
+  .grid { grid-template-columns: repeat(2, 1fr); }
+  .tabs { gap: 4px; }
+  .tab { padding: 8px 12px; font-size: var(--le-fs-sm); }
+}
+
+/* Responsive Mobile & Tablet Optimizations */
+@media (max-width: 768px) {
+  .screen {
+    padding: 1rem 0.75rem 5rem 0.75rem;
+  }
+  .metricsGrid {
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
+  }
+  .tableContainer {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  .actionBtn {
+    min-height: 46px;
+    width: 100%;
+  }
+}
+
+/* Reportes de alumnos (preguntas y explicaciones del tutor IA): la cola a revisar. */
+.reportList { list-style: none; display: grid; gap: var(--le-space-xs); margin: 0; padding: 0; }
+
+.reportItem {
+  padding: var(--le-space-sm);
+  border: 1px solid var(--le-neon-line);
+  border-radius: var(--le-radius-md);
+  background: var(--le-card-bg);
+  font-size: var(--le-fs-sm);
+  overflow-wrap: anywhere;
+}
+
+.reportNotes {
+  margin-top: var(--le-space-2xs);
+  color: var(--le-text-secondary);
+  white-space: pre-wrap;
+}

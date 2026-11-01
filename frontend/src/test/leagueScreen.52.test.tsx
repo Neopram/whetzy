@@ -40,12 +40,14 @@ beforeEach(async () => {
 afterEach(cleanup);
 
 describe('52.3.7: Liga', () => {
-  it('el podio es la única pieza de foco y se lee en orden 1.º, 2.º, 3.º', async () => {
+  // 53.18 (lenguaje neón): una sola pieza de foco: el podio si estás en él; si no, tu fila.
+  it('una sola pieza de foco (tu fila, fuera del podio) y el podio se lee en orden 1.º, 2.º, 3.º', async () => {
     serve(5);
     const { container } = render(<LeagueScreen />);
     const podium = await screen.findByRole('list', { name: 'Podio de la semana' });
     expect(container.querySelectorAll('[data-focus]')).toHaveLength(1);
-    expect(container.querySelector('[data-focus]')).toContainElement(podium);
+    expect(container.querySelector('[data-focus]')).not.toContainElement(podium);
+    expect(container.querySelector('[data-focus]')).toHaveAttribute('aria-current', 'true');
     const items = within(podium).getAllByRole('listitem');
     expect(items.map((li) => li.dataset.rank)).toEqual(['1', '2', '3']);
     expect(items[0]).toHaveTextContent('Persona');

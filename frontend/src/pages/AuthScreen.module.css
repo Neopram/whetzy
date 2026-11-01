@@ -6,13 +6,56 @@
   min-height: 100dvh;
   display: flex;
   flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: var(--le-space-lg);
-  padding: var(--le-space-xl);
+  align-items: stretch;
+  justify-content: flex-start;
+  gap: var(--le-space-md);
+  /* 53.18 (lámina D1): todo arriba, sobre la cuadrícula y el halo del fondo. */
+  padding: var(--le-space-lg) 2px var(--le-space-xl);
   max-width: 440px;
   margin: 0 auto;
+  width: 100%;
+  background:
+    linear-gradient(color-mix(in srgb, var(--le-neon) 5%, transparent) 1px, transparent 1px) 0 0 / 32px 32px,
+    linear-gradient(90deg, color-mix(in srgb, var(--le-neon) 5%, transparent) 1px, transparent 1px) 0 0 / 32px 32px;
 }
+
+/* ===== Lámina D1: cabecera, tarjeta destacada y vistas centradas ===== */
+.head { display: flex; align-items: center; gap: var(--le-space-sm); }
+.head .logo { width: auto; height: auto; margin: 0; border: 0; background: none; box-shadow: none; border-radius: 0; }
+.head .brandName { font-size: var(--le-fs-xl); }
+.hero {
+  position: relative;
+  margin-top: var(--le-space-sm);
+  padding: var(--le-space-lg);
+  padding-right: 7.5rem;
+  border-radius: var(--le-radius-card);
+  border: 1px solid var(--le-neon-line-strong);
+  box-shadow: var(--le-neon-glow-strong);
+  background: linear-gradient(180deg, color-mix(in srgb, var(--le-neon) 14%, transparent), color-mix(in srgb, var(--le-s1) 70%, transparent));
+}
+.heroPiece {
+  position: absolute; right: -0.75rem; top: -1.5rem; width: 9rem; height: auto;
+  filter: drop-shadow(0 0 18px color-mix(in srgb, var(--le-neon) 60%, transparent));
+}
+.eyebrow {
+  display: inline-flex; align-items: center; gap: var(--le-space-xs);
+  margin: 0; font-size: var(--le-fs-label); font-weight: var(--le-fw-black);
+  letter-spacing: var(--le-ls-caps); text-transform: uppercase; color: var(--le-brand-text);
+}
+.eyebrow svg { width: 1.25rem; height: 1.25rem; }
+.heroTitle {
+  margin: var(--le-space-xs) 0 0; font-size: var(--le-fs-h2); font-weight: var(--le-fw-black);
+  line-height: var(--le-lh-tight); letter-spacing: var(--le-ls-heading); color: var(--le-text);
+}
+.heroText { margin: var(--le-space-xs) 0 0; font-size: var(--le-fs-base); line-height: var(--le-lh-normal); color: var(--le-text-secondary); }
+.center { display: grid; justify-items: center; text-align: center; margin-top: var(--le-space-2xl); }
+.centerArt { position: relative; display: grid; justify-items: center; isolation: isolate; }
+.centerPiece { width: 13rem; height: auto; filter: drop-shadow(0 0 30px color-mix(in srgb, var(--le-neon) 70%, transparent)); }
+.pedestal { width: 15rem; height: auto; margin-top: -7.5rem; position: relative; z-index: -1; }
+.centerTitle { margin: var(--le-space-xs) 0 0; font-size: var(--le-fs-h2); font-weight: var(--le-fw-black); line-height: var(--le-lh-tight); color: var(--le-text); }
+.hint { margin: calc(-1 * var(--le-space-xs)) 0 0; font-size: var(--le-fs-label); color: var(--le-text-secondary); }
+.field.check { flex-direction: row; align-items: center; gap: var(--le-space-sm); color: var(--le-text-secondary); font-size: var(--le-fs-sm); }
+.field.check input { width: 1.25rem; height: 1.25rem; min-height: 0; accent-color: var(--le-brand); }
 
 /* ===== Brand ===== */
 .brand {
@@ -72,9 +115,10 @@
   background: var(--le-s1);
   border: 1px solid var(--le-neon-line);
   box-shadow: var(--le-neon-glow);
-  border-radius: var(--le-radius-md);
-  padding: 4px;
-  gap: 4px;
+  /* 53.18 (lámina D1): pestañas en píldora. */
+  border-radius: var(--le-radius-full);
+  padding: 5px;
+  gap: 6px;
 }
 
 .tab {
@@ -86,10 +130,10 @@
   padding: var(--le-space-sm);
   border: none;
   background: transparent;
-  border-radius: var(--le-radius-sm);
-  font-size: var(--le-fs-sm);
-  font-weight: var(--le-fw-black);
-  color: var(--le-text);
+  border-radius: var(--le-radius-full);
+  font-size: var(--le-fs-base);
+  font-weight: var(--le-fw-bold);
+  color: var(--le-text-secondary);
   cursor: pointer;
   transition: background var(--le-transition-base), color var(--le-transition-base);
 }
@@ -131,8 +175,9 @@
      foco, cian con halo; con error (aria-invalid), rojo con halo. */
   border: 1px solid var(--le-neon-line);
   border-radius: var(--le-radius-md);
-  background: var(--le-s1);
+  background: color-mix(in srgb, var(--le-bg) 70%, transparent);
   box-shadow: var(--le-shadow-inset);
+  min-height: 50px;
   color: var(--le-text);
   font-size: var(--le-fs-field);
   font-weight: var(--le-fw-semibold);
@@ -163,6 +208,7 @@
 
 .langBtn {
   flex: 1;
+  min-height: 46px;
   padding: var(--le-space-sm);
   border: 1px solid var(--le-neon-line);
   border-radius: var(--le-radius-md);
@@ -176,11 +222,12 @@
 
 .langActive {
   border-color: var(--le-brand);
-  background: var(--le-brand-light);
+  /* 53.18 (lámina D1): la elegida, con borde y texto cian sobre el fondo. */
+  background: transparent;
   /* --le-brand-light es la misma tinta clara en los dos temas, asi que en
      oscuro --le-text la dejaba en 1.08:1: el idioma elegido —el que trae
      marcado cualquier hispanohablante— era invisible. */
-  color: var(--le-brand-on-tint);   /* 4.56:1 */
+  color: var(--le-brand-text);
   box-shadow: var(--le-neon-glow-strong);
 }
 
@@ -209,14 +256,15 @@
   color: var(--le-text-secondary);
   text-align: center;
   max-width: 300px;
+  align-self: center;
 }
 
 /* ===== Social login ===== */
 /* 53.3 (patrón B): «Continuar con correo», con la forma de los de marca y en
    los colores de la app: tono 2 con la línea neón. */
 .socialEmail {
-  background: var(--le-s2);
-  border-color: var(--le-neon-line);
+  background: color-mix(in srgb, var(--le-s1) 70%, transparent);
+  border-color: var(--le-neon-line-strong);
   color: var(--le-text);
   box-shadow: var(--le-neon-glow);
 }
@@ -231,10 +279,13 @@
   flex-direction: column;
   gap: var(--le-space-sm);
   width: 100%;
+  margin-top: var(--le-space-md);
 }
 
 .socialBtn {
-  min-height: 44px;
+  /* 53.18 (lámina D1): píldoras de 54 px. */
+  min-height: 54px;
+  border-radius: var(--le-radius-full);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -242,11 +293,10 @@
   width: 100%;
   padding: var(--le-space-sm) var(--le-space-md);
   border: 1px solid var(--le-border);
-  border-radius: var(--le-radius-md);
   background: var(--le-surface);
   color: var(--le-text);
-  font-size: var(--le-fs-sm);
-  font-weight: var(--le-fw-semibold);
+  font-size: var(--le-fs-base);
+  font-weight: var(--le-fw-bold);
   cursor: pointer;
   transition: background var(--le-transition-base), border-color var(--le-transition-base);
 }
@@ -261,6 +311,8 @@
    ratón; lo que sí se puede cambiar es la sombra. Lo vigila e2e/apple-boton. */
 .socialApple {
   height: 44px;
+  min-height: 44px;
+  border-radius: var(--le-radius-md);
   padding-block: 0;
   font-size: var(--le-fs-apple);
   line-height: var(--le-lh-none);
@@ -292,7 +344,7 @@
 }
 
 .legal a {
-  color: inherit;
+  color: var(--le-brand-text);
   text-decoration: underline;
 }
 
@@ -304,3 +356,4 @@
 
 /* «¿Olvidaste la contraseña?» y «Volver» son el Button común (34.3, variante texto). */
 .forgotLink { align-self: flex-end; }
+.head .brandAccent { color: inherit; }

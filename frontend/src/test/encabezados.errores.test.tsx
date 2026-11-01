@@ -37,7 +37,7 @@ describe('páginas de error con encabezado', () => {
   it('verificar correo, confirmado: el aviso es el h1', async () => {
     m(auth.verifyEmail).mockResolvedValueOnce({ message: 'ok' });
     render(<VerifyEmailPage token="bueno" />);
-    expect(await screen.findByRole('heading', { level: 1, name: i18n.t('verifyEmail.success') })).toBeInTheDocument();
+    expect(await screen.findByRole('heading', { level: 1, name: i18n.t('verifyEmail.successTitle') })).toBeInTheDocument();
   });
 
   it('perfil público que no existe: el aviso es el h1', async () => {

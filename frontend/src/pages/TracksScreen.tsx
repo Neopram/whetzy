@@ -1,3 +1,4 @@
+import { DecorPiece } from '../components/common/NeonArt';
 import { useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { motion, AnimatePresence } from 'framer-motion';
@@ -26,10 +27,9 @@ import {
   type TrackRead,
 } from '../services/api';
 import { canPractice } from '../lib/nextStep';
-import { TRACK_GROUPS, fieldColorVar, fieldOf, type TrackGroupId } from '../lib/trackGroups';
+import { TRACK_GROUPS, fieldOf, type TrackGroupId } from '../lib/trackGroups';
 import styles from './TracksScreen.module.css';
 import { GameIcon, TrackIcon } from '../components/common/AppIcon';
-import { IconTile } from '../components/common/IconTile';
 import { Loading } from '../components/common/Loading';
 import { Button } from '../components/common/Button';
 
@@ -118,12 +118,6 @@ function Catalogue({
   const [field, setField] = useState<TrackGroupId | 'all'>('all');
   const inField = (tr: TrackRead) => field === 'all' || fieldOf(tr.id) === field;
   const ofType = (tr: TrackRead, f: Filter) => (f === 'all' ? true : f === 'cert' ? Boolean(tr.is_certification) : !tr.is_certification);
-  const counts: Record<Filter, number> = {
-    all: tracks.filter(inField).length,
-    learn: tracks.filter((tr) => inField(tr) && ofType(tr, 'learn')).length,
-    cert: tracks.filter((tr) => inField(tr) && ofType(tr, 'cert')).length,
-  };
-  const fieldCount = (id: TrackGroupId) => tracks.filter((tr) => fieldOf(tr.id) === id && ofType(tr, filter)).length;
   // 53.5 (lámina 1 «Catálogo de rutas»): buscar por nombre, en los dos idiomas,
   // sobre la lista ya cargada; los filtros siguen aplicándose.
   const [query, setQuery] = useState('');
@@ -150,43 +144,34 @@ function Catalogue({
         />
       </label>
 
-      <div className={styles.filters} role="tablist" aria-label={t('tracks.title')}>
-        {(['all', 'learn', 'cert'] as Filter[]).map((f) => (
+      {/* 53.18 (lámina 01, «Catálogo de rutas»; decisión del dueño): una sola fila de píldoras
+          sin recuentos: Todos, Certificaciones y los campos con rutas. */}
+      <div className={styles.filters} role="group" aria-label={t('tracks.fieldLabel')}>
+        {([
+          { key: 'all', label: t('tracks.filter_all'), on: filter === 'all' && field === 'all', pick: () => { setFilter('all'); setField('all'); } },
+          { key: 'cert', label: t('tracks.filter_cert'), on: filter === 'cert', pick: () => { setFilter('cert'); setField('all'); } },
+          ...TRACK_GROUPS.filter((g) => tracks.some((tr) => fieldOf(tr.id) === g.id)).map((g) => ({
+            key: g.id, label: t(`onboarding.groups.${g.id}`), on: filter === 'all' && field === g.id,
+            pick: () => { setFilter('all'); setField(g.id); },
+          })),
+        ]).map((c) => (
           <button
-            key={f}
+            key={c.key}
             type="button"
-            role="tab"
-            aria-selected={filter === f}
-            className={`${styles.filter} ${filter === f ? styles.filterActive : ''}`}
-            onClick={() => setFilter(f)}
+            aria-pressed={c.on}
+            className={`${styles.filter} ${c.on ? styles.filterActive : ''}`}
+            onClick={c.pick}
           >
-            {t(`tracks.filter_${f}`)} <span className={styles.filterCount}>{counts[f]}</span>
+            {c.label}
           </button>
         ))}
-      </div>
-
-      <div className={styles.fields} role="group" aria-label={t('tracks.fieldLabel')}>
-        {(['all', ...TRACK_GROUPS.map((g) => g.id)] as const).map((id) => {
-          const n = id === 'all' ? tracks.filter((tr) => ofType(tr, filter)).length : fieldCount(id);
-          // Un campo sin rutas del tipo elegido no se ofrece, salvo el que está puesto.
-          if (id !== 'all' && n === 0 && field !== id) return null;
-          return (
-            <button
-              key={id}
-              type="button"
-              aria-pressed={field === id}
-              className={`${styles.fieldChip} ${field === id ? styles.filterActive : ''}`}
-              onClick={() => setField(id)}
-            >
-              {id === 'all' ? t('tracks.field_all') : t(`onboarding.groups.${id}`)} <span className={styles.filterCount}>{n}</span>
-            </button>
-          );
-        })}
       </div>
 
       {loading && <Loading label={t('tracks.loading')} shape="line" />}
       {!loading && shown.length === 0 && (
         <p className={styles.subtitle} role="status">
+          {/* 53.22 (biblioteca v3): sin resultados, la lupa. */}
+          {needle && <DecorPiece name="lupa" size={72} className={styles.emptyPiece} />}
           {needle ? t('tracks.searchEmpty', { q: query.trim() }) : t('tracks.fieldEmpty')}
         </p>
       )}
@@ -203,9 +188,11 @@ function Catalogue({
                 aria-current={tr.id === selectedId ? 'true' : undefined}
                 onClick={() => onPick(tr.id)}
               >
-                <IconTile color={fieldColorVar(tr.id)} className={styles.trackIcon}>
-                  <TrackIcon trackId={tr.id} fallback={tr.icon || ICON_FALLBACK} size={34} />
-                </IconTile>
+                {/* 53.18 (lámina 01; decisión del dueño): icono 3D grande, la línea de datos de hoy y
+                    las etiquetas de campo y tipo. */}
+                <span className={styles.trackIcon} aria-hidden="true">
+                  <TrackIcon trackId={tr.id} fallback={tr.icon || ICON_FALLBACK} size={60} />
+                </span>
                 <span className={styles.trackBody}>
                   <span className={styles.trackName}>
                     {name}
@@ -221,14 +208,13 @@ function Catalogue({
                           provider: tr.cert_provider ?? '',
                         })
                       : t('tracks.questions', { count: tr.total_questions })}
+                    {prog !== undefined && prog.mastered > 0 && <> · {t('tracks.masteredOf', { done: prog.mastered, total: prog.total })}</>}
                   </span>
-                  {prog !== undefined && prog.mastered > 0 && (
-                    <ProgressBar value={prog.mastered} max={Math.max(prog.total, 1)} label={name} color="var(--le-blue)" height={4} />
-                  )}
+                  <span className={styles.trackTags}>
+                    {fieldOf(tr.id) && <span className={styles.trackTag}>{t(`onboarding.groups.${fieldOf(tr.id)}`)}</span>}
+                    <span className={styles.trackTag}>{tr.is_certification ? t('tracks.kind_cert') : t('tracks.kind_learn')}</span>
+                  </span>
                 </span>
-                {prog !== undefined && prog.mastered > 0 ? (
-                  <span className={styles.trackPct}>{prog.mastered}/{prog.total}</span>
-                ) : <span />}
                 <span className={styles.trackChev} aria-hidden="true">›</span>
               </button>
             </li>
@@ -293,9 +279,15 @@ function TrackDetail({ track, lang, onBrowse }: { track: TrackRead; lang: 'es' |
 
   return (
     <div className={styles.screen}>
-      <Button type="button" variant="text" className={styles.back} onClick={onBrowse}>
-        ← {t('tracks.allTracks')}
-      </Button>
+      {/* 53.18 (lámina 01, panel «Camino»; decisión del dueño): «← Python» con la banda en
+          píldora y, debajo, una línea con el tipo, el avance y «Es tu ruta» o «Hacer mi ruta». */}
+      <header className={styles.detailHead}>
+        <Button type="button" variant="text" className={styles.detailBack} onClick={onBrowse} aria-label={t('tracks.allTracks')}>
+          <span aria-hidden="true">←</span>
+        </Button>
+        <h1 className={styles.detailName}>{name}</h1>
+        {cur.data && <span className={styles.bandPill} data-band={trackBand}>{t(`bands.${trackBand}`)}</span>}
+      </header>
 
       {retiredCert && (
         <p className={styles.certRetiredNotice} role="status" data-testid="retired-cert-notice">
@@ -303,44 +295,14 @@ function TrackDetail({ track, lang, onBrowse }: { track: TrackRead; lang: 'es' |
         </p>
       )}
 
-      {/* 52.3.2 (ADR-82): la ruta, su banda, el avance y «es tu ruta» en la pieza de foco. */}
-      <section className={styles.focus} data-focus="brand" aria-label={name}>
-      <header className={styles.hero}>
-        <IconTile color={fieldColorVar(track.id)} size="lg" className={styles.heroIcon}>
-          <TrackIcon trackId={track.id} fallback={track.icon || ICON_FALLBACK} size={40} />
-        </IconTile>
-        <div className={styles.heroBody}>
-          <p className={styles.eyebrow}>
-            {track.is_certification
-              ? `${t('tracks.kind_cert')}${track.cert_provider ? ` · ${track.cert_provider}` : ''}`
-              : t('tracks.kind_learn')}
-          </p>
-          <h1 className={styles.heroName}>{name}</h1>
-          {cur.data && (
-            <p className={styles.heroMeta}>
-              {completed}/{modules.length} {t('tracks.modulesDone')} · {skillCount} {t('tracks.skills')}
-            </p>
-          )}
-        </div>
-        {cur.data && (
-          <p className={styles.heroPct}>
-            {/* 52.3.2: la banda sola, sin el «dominio» suelto de debajo. */}
-            <strong data-band={trackBand}>{t(`bands.${trackBand}`)}</strong>
-          </p>
-        )}
-      </header>
-      {cur.data && (
-        <ProgressBar
-          value={completed}
-          max={Math.max(1, modules.length)}
-          label={t('a11y.progressModules', { done: completed, total: modules.length })}
-          color="var(--le-green)"
-          height={4}
-        />
-      )}
-
       {/* 43.4 (D5): la ruta activa se cambia aquí. Nunca borra progreso. */}
       <div className={styles.activeRow}>
+        <p className={styles.detailMeta}>
+          {track.is_certification
+            ? `${t('tracks.kind_cert')}${track.cert_provider ? ` · ${track.cert_provider}` : ''}`
+            : t('tracks.kind_learn')}
+          {cur.data && <> · {completed}/{modules.length} {t('tracks.modulesDone')} · {skillCount} {t('tracks.skills')}</>}
+        </p>
         {activeTrackId === track.id ? (
           <p className={styles.activeBadge} data-testid="track-is-active">{t('tracks.isYourTrack')}</p>
         ) : (
@@ -368,19 +330,18 @@ function TrackDetail({ track, lang, onBrowse }: { track: TrackRead; lang: 'es' |
           </div>
         </div>
       )}
-      </section>
 
-      {/* 52.3.2: «Evaluar» en una fila que se desliza. La prueba de nivel es por
-          ruta, así que vive aquí, la primera. */}
+      {/* 53.18 (lámina 01; decisión del dueño): la prueba de nivel a todo el ancho, como
+          «¿Ya sabes algo de esto?»; el resto de evaluar, en una fila compacta que se desliza. */}
+      <button type="button" className={styles.placement} onClick={() => startPlacement(track.id)}>
+        <span className={styles.placementIcon} aria-hidden="true"><GameIcon name="diana" size={26} /></span>
+        <span className={styles.placementText}>
+          <strong>{t('tracks.placementCta')}</strong>
+          <span>{t('tracks.placementSub')}</span>
+        </span>
+        <span className={styles.placementGo} aria-hidden="true">›</span>
+      </button>
       <div className={styles.exams}>
-        <button type="button" className={styles.placement} onClick={() => startPlacement(track.id)}>
-          <span className={styles.placementIcon} aria-hidden="true"><GameIcon name="diana" size={26} /></span>
-          <span className={styles.placementText}>
-            <strong>{t('tracks.placementCta')}</strong>
-            <span>{t('tracks.placementSub')}</span>
-          </span>
-          <span className={styles.placementGo} aria-hidden="true">→</span>
-        </button>
         {certReady && (
           <>
             <button

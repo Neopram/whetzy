@@ -5,6 +5,162 @@ Versioning: [Semantic Versioning](https://semver.org/)
 
 ---
 
+## [Unreleased] — 2026-11-01 (Pulidos de accesibilidad)
+
+**ES**
+
+- Las etiquetas apagadas y las insignias del catálogo se leen mejor, y los enlaces de la página de inicio son más fáciles de tocar en el móvil.
+
+**EN**
+
+- Muted labels and the catalogue badges are easier to read, and the links on the home page are easier to tap on mobile.
+
+## [Unreleased] — 2026-11-01 (Inicio en ordenador)
+
+**ES**
+
+- En ordenador, Hoy se reorganiza en tres filas: tu preparación y lo siguiente que toca, tu estado con el progreso por dominio ya abierto, y tu racha y misiones.
+- En el móvil no cambia nada.
+
+**EN**
+
+- On a computer, Today is laid out in three rows: your preparation and what comes next, your state with progress per domain already open, and your streak and missions.
+- Nothing changes on mobile.
+
+## [Unreleased] — 2026-11-01 (Página de inicio y transparencia renovadas)
+
+**ES**
+
+- La página de inicio estrena titular, una sección sobre cómo se evalúa lo que sabes y un botón para explorar las certificaciones.
+- «Evidencia» pasa a ser una página de transparencia: qué mide Whetzy, qué no puede concluir y de dónde salen las preguntas.
+- Dos artículos del blog se han reescrito y tienen una dirección nueva.
+
+**EN**
+
+- The home page gets a new headline, a section on how what you know is assessed and a button to explore certifications.
+- "Evidence" becomes a transparency page: what Whetzy measures, what it can't conclude and where the questions come from.
+- Two blog articles were rewritten and have a new address.
+
+## [Unreleased] — 2026-10-31 (Nueva tipografía y colores de estado)
+
+**ES**
+
+- Toda la app usa la tipografía Manrope, con una escala de tamaños más contenida.
+- Los estados de tus habilidades tienen colores nuevos: «en desarrollo» en cian, «fuerte» en verde, «evidencia insuficiente» en rojo suave y «sin practicar» en gris.
+
+**EN**
+
+- The whole app now uses the Manrope typeface, with a tighter type scale.
+- Skill states have new colours: "developing" in cyan, "strong" in green, "insufficient evidence" in soft red and "not practised" in grey.
+
+## [Unreleased] — 2026-10-31 (Toda la app con el diseño neón)
+
+**ES**
+
+- Onboarding, prueba de nivel, liga, duelos, perfiles, estadísticas, cartera, pago, certificado, examen de ruta, informe, evidencia, playground, proyectos, catálogo, instructor, páginas legales, estado, borrar cuenta, admin y preparación: el mismo diseño neón que el resto.
+- La prueba de nivel se puede dejar a mitad y volver a Hoy.
+
+**EN**
+
+- Onboarding, placement test, league, duels, profiles, stats, wallet, checkout, certificate, track exam, report, evidence, playground, projects, catalogue, instructor, legal pages, status, delete account, admin and readiness: the same neon design as the rest.
+- The placement test can be left halfway to go back to Today.
+
+## [Unreleased] — 2026-10-31 (Certificación con el diseño aprobado)
+
+**ES**
+
+- La entrada al simulacro y al examen certificador, en dos tarjetas compactas.
+- Durante el examen, la cuadrícula de preguntas está siempre a la vista para saltar a cualquiera.
+- El resultado dice primero cuántas has acertado, con una fila por dominio.
+
+**EN**
+
+- The mock exam and certifying exam entry, in two compact cards.
+- During the exam, the question grid is always visible to jump to any question.
+- The result leads with how many you got right, with one row per domain.
+
+## [Unreleased] — 2026-10-31 (Lección con el diseño aprobado)
+
+**ES**
+
+- La lección lleva su propia barra con la racha y el XP, y el ejemplo de código va en su tarjeta con «Copiar» dentro.
+
+**EN**
+
+- Lessons have their own bar with the streak and XP, and the code example sits in its own card with "Copy" inside.
+
+## [Unreleased] — 2026-10-31 (Quiz con el diseño aprobado)
+
+**ES**
+
+- Durante el quiz, su propia barra arriba y las opciones dentro de la tarjeta de la pregunta.
+- La respuesta, en una tarjeta compacta con «¿Por qué?» y «Reportar» como enlaces.
+- El recuento final, más corto, con las dos acciones en fila.
+
+**EN**
+
+- During a quiz, its own bar at the top and the options inside the question card.
+- The answer, in a compact card with "Why?" and "Report" as links.
+- The final tally, shorter, with both actions side by side.
+
+## [Unreleased] — 2026-10-31 (Practicar con el diseño aprobado)
+
+**ES**
+
+- Practicar tiene tarjetas más altas, cada modo con su icono en una baldosa y el texto a todo el ancho.
+
+**EN**
+
+- Practice has taller cards, each mode with its icon on a tile and the text across the full width.
+
+## [Unreleased] — 2026-10-31 (Rutas con el diseño aprobado)
+
+**ES**
+
+- El catálogo de rutas tiene una sola fila de filtros y tarjetas con su icono 3D, sus datos y sus etiquetas.
+- Cada ruta abre con su nombre y su estado arriba, y la prueba de nivel bien a la vista.
+
+**EN**
+
+- The track catalogue has a single row of filters and cards with their 3D icon, data and tags.
+- Each track opens with its name and state at the top, and the placement test in plain view.
+
+## [Unreleased] — 2026-10-31 (Hoy con el diseño aprobado)
+
+**ES**
+
+- Hoy tiene el diseño aprobado: título grande, «Hoy toca» con un solo mensaje claro y «Tu estado» compacto, con tu estado en una etiqueta y el detalle al tocar la flecha.
+
+**EN**
+
+- Today has the approved design: a large title, «Today» with one clear message and a compact «Where you stand», with your state as a label and the detail behind the arrow.
+
+## [Unreleased] — 2026-10-31 (acceso con el diseño nuevo)
+
+**ES**
+
+- Crear cuenta, entrar, verificar el correo y recuperar la contraseña tienen el diseño nuevo: tarjeta destacada con su objeto 3D, pestañas en píldora y campos más claros.
+- El botón de Google se ve en su versión clara.
+
+**EN**
+
+- Sign-up, sign-in, email verification and password recovery get the new design: a featured card with its 3D object, pill tabs and clearer fields.
+- The Google button uses its light version.
+
+## [Unreleased] — 2026-10-31 (la portada, a escala del diseño aprobado)
+
+**ES**
+
+- En ordenador, la portada guarda las proporciones del diseño aprobado en cualquier ancho de pantalla.
+- La portada tiene más luz: resplandores azules, el teléfono iluminado y el arte 3D a su tamaño.
+- El botón principal de toda la app pasa a un degradado de cian a azul.
+
+**EN**
+
+- On desktop, the home page keeps the proportions of the approved design at any screen width.
+- The home page has more light: blue glows, the lit phone and the 3D art at full size.
+- The main button across the app becomes a cyan-to-blue gradient.
+
 ## [Unreleased] — 2026-10-30 (34 preguntas nuevas de PCEP)
 
 **ES**

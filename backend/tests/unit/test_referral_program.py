@@ -583,9 +583,12 @@ async def test_activated_but_not_credited_is_closed_without_touching_credits(db_
 @pytest.mark.asyncio
 async def test_admin_clawback_endpoint(client: AsyncClient, db_session: AsyncSession):
     from app.core.security import create_access_token
+    from app.models.admin import AdminActionLog
+    from app.models.auth import User2FA
 
     admin, plain, referrer = _user(role="owner"), _user(), _user()
     db_session.add_all([admin, plain, referrer])
+    db_session.add(User2FA(user_id=admin.id, secret_key="JBSWY3DPEHPK3PXP", backup_codes=[], enabled=True))
     [referral] = await _activated(db_session, referrer, 1)
     await ReferralService.credit_matured_referrals(db_session, now=NOW)
     await db_session.commit()
@@ -598,6 +601,11 @@ async def test_admin_clawback_endpoint(client: AsyncClient, db_session: AsyncSes
     assert (await client.post(url, json={"reason": "whim"}, headers=auth(admin))).status_code == 422
     r = await client.post(url, json={"reason": "fraud"}, headers=auth(admin))
     assert r.status_code == 200 and r.json()["recovered_credits"] == 300
+    # 2026-10-31: el clawback deja fila en el registro de administración, como
+    # cualquier acción del dueño (B6), con el referidor como afectado.
+    fila = await db_session.scalar(select(AdminActionLog).where(AdminActionLog.action == "referral_clawback"))
+    assert fila is not None and fila.target_user_id == referrer.id and fila.reason == "fraud"
+    assert fila.data["referral_id"] == str(referral.id)
     assert (await client.post(url, json={"reason": "fraud"}, headers=auth(admin))).status_code == 409
     missing = f"/api/v1/admin/economy/referrals/{uuid.uuid4()}/clawback"
     assert (await client.post(missing, json={"reason": "fraud"}, headers=auth(admin))).status_code == 404

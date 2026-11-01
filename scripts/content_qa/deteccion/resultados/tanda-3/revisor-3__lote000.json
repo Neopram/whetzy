@@ -1,0 +1,22 @@
+{
+  "reviewer": "revisor-3",
+  "lote": 0,
+  "bids": ["d0326","d0254","d0697","d0040","d0074","d0695","d0650","d0532","d0010","d0027","d0063","d0293","d0706","d0015","d0150"],
+  "verdicts": [
+    {"bid": "d0326", "defecto": false, "severidad": "ninguna", "motivo": "Clave correcta (uso general v2 Standard), distractores claramente incorrectos y explicación coherente con la pregunta."},
+    {"bid": "d0254", "defecto": true, "severidad": "minor", "motivo": "La única opción que repite el «key-value» del enunciado es la correcta; además la vecina q460304_035 pregunta el mismo hecho (Cosmos DB for Table como almacén clave-valor)."},
+    {"bid": "d0697", "defecto": true, "severidad": "major", "motivo": "Gemela: cinco vecinas (q410102_002, _012, _032, _042, _052) preguntan lo mismo con las mismas cuatro opciones; además el enunciado habla de «módulos estándar» para un método de str."},
+    {"bid": "d0040", "defecto": true, "severidad": "major", "motivo": "Plantilla: la pregunta y sus cuatro opciones se repiten en todo el banco con solo cambiar el nombre del servicio; los distractores son absurdos y la explicación es genérica, sin contenido propio."},
+    {"bid": "d0074", "defecto": true, "severidad": "major", "motivo": "Plantilla: misma forma que el resto de «cuándo es más apropiado»; la correcta es la más larga y la única con contenido concreto, delatada por forma; la explicación es genérica."},
+    {"bid": "d0695", "defecto": true, "severidad": "major", "motivo": "Gemela: q460204_030, q460301_036 y q460103_010 comprueban el mismo hecho (tablas normalizadas, schema-on-write, ACID en sistemas relacionales)."},
+    {"bid": "d0650", "defecto": false, "severidad": "ninguna", "motivo": "Enunciado y clave coherentes; distractores incorrectos según la explicación; sin gemela ni cue de forma relevante."},
+    {"bid": "d0532", "defecto": true, "severidad": "blocker", "motivo": "Ítem incompleto: question_en y question_es son null, correct_index es null y no hay explicación; no existe clave verificable y el ítem no puede servirse."},
+    {"bid": "d0010", "defecto": true, "severidad": "major", "motivo": "Plantilla: opciones genéricas repetidas en el banco; la única opción con punto final es un distractor (ES y EN), y los distractores son absurdos; explicación sin contenido propio."},
+    {"bid": "d0027", "defecto": true, "severidad": "major", "motivo": "Plantilla: la pregunta «cómo se integra X con el ecosistema» con las mismas cuatro opciones genéricas en todo el banco; la explicación no aporta nada verificable."},
+    {"bid": "d0063", "defecto": true, "severidad": "major", "motivo": "Plantilla: la clave describe gestión de recursos con alta disponibilidad, no identidad; la explicación afirma que el servicio centraliza identidad y autenticación, algo que ninguna opción dice. Además el nombre Azure Active Directory está desfasado (Microsoft Entra ID)."},
+    {"bid": "d0293", "defecto": false, "severidad": "ninguna", "motivo": "Clave correcta (comunicación por IP privada dentro de la misma VNet); distractores incorrectos; explicación precisa."},
+    {"bid": "d0706", "defecto": true, "severidad": "major", "motivo": "Gemela: q460104_013 pregunta el mismo hecho (OLTP como sistema que registra transacciones al momento, en escenario de pedidos)."},
+    {"bid": "d0015", "defecto": true, "severidad": "major", "motivo": "Plantilla: «reduces operational complexity» es una opción genérica repetida en todo el banco; la clave no tiene contenido propio y los distractores son absurdos."},
+    {"bid": "d0150", "defecto": true, "severidad": "major", "motivo": "Plantilla y gemela: la misma pregunta y la misma clave genérica («auditar, monitorear y controlar el acceso») aparecen en ocho vecinas cambiando solo el servicio."}
+  ]
+}

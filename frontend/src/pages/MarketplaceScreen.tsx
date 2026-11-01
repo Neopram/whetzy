@@ -6,9 +6,8 @@ import { content as contentApi, progress as progressApi, type TrackRead } from '
 import { nextLessonSkillId } from '../lib/nextStep';
 import { StaggerItem, StaggerList } from '../components/common/Stagger';
 import styles from './MarketplaceScreen.module.css';
-import { TrackIcon } from '../components/common/AppIcon';
-import { IconTile } from '../components/common/IconTile';
-import { fieldColorVar, fieldOf } from '../lib/trackGroups';
+import { DecorPiece, TrackCover } from '../components/common/NeonArt';
+import { fieldOf } from '../lib/trackGroups';
 import { Loading } from '../components/common/Loading';
 import { Button } from '../components/common/Button';
 
@@ -83,13 +82,17 @@ export function MarketplaceScreen() {
   return (
     <div className={styles.mkt}>
       <header className={styles.mktHead}>
-        <h1 className={styles.mktTitle}>{t('marketplace.title')}</h1>
-        <p className={styles.mktSub}>
-          {t('marketplace.summary', {
-            count: tracks.data?.length ?? 0,
-            questions: totalPreguntas.toLocaleString(lang === 'es' ? 'es-ES' : 'en-US'),
-          })}
-        </p>
+        <div className={styles.mktHeadText}>
+          <h1 className={styles.mktTitle}>{t('marketplace.title')}</h1>
+          <p className={styles.mktSub}>
+            {t('marketplace.summary', {
+              count: tracks.data?.length ?? 0,
+              questions: totalPreguntas.toLocaleString(lang === 'es' ? 'es-ES' : 'en-US'),
+            })}
+          </p>
+        </div>
+        {/* 53.18 (lenguaje neón): la pieza 3D de la cabecera, arriba a la derecha. */}
+        <DecorPiece name="nube_libro" size={120} className={styles.mktPiece} />
       </header>
 
       <div className={styles.mktFilters}>
@@ -130,9 +133,10 @@ export function MarketplaceScreen() {
             const campo = fieldOf(tr.id);
             return (
               <StaggerItem key={tr.id} className={`${styles.mktCard} ${foco ? styles.mktFocus : ''}`} data-focus={foco ? 'brand' : undefined}>
-                {/* 52.3.8: el color del campo, solo en la baldosa (tokens.sinColorDeTracks). */}
+                {/* 53.18 (lenguaje neón): la portada de la ruta (arte o composición CSS)
+                    y el color del campo solo ahí (tokens.sinColorDeTracks). */}
                 <div className={styles.mktCardTop}>
-                  <IconTile color={fieldColorVar(tr.id)}><TrackIcon trackId={tr.id} fallback={tr.icon} size={26} /></IconTile>
+                  <TrackCover trackId={tr.id} className={styles.mktCover} />
                   <div className={styles.mktHeading}>
                     {campo && <span className={styles.mktField}>{t(`onboarding.groups.${campo}`)}</span>}
                     <h2 className={styles.mktCardTitle}>{lang === 'es' ? tr.name_es : tr.name_en}</h2>

@@ -1,0 +1,22 @@
+{
+  "reviewer": "revisor-3",
+  "lote": 4,
+  "bids": ["d0288","d0556","d0164","d0301","d0125","d0213","d0140","d0654","d0109","d0037","d0064","d0065","d0659","d0211","d0121"],
+  "verdicts": [
+    {"bid": "d0288", "defecto": false, "severidad": "ninguna", "motivo": "Respuesta correcta respaldada por la explicación; los distractores son incorrectos según la documentación y no hay gemela exacta en el banco."},
+    {"bid": "d0556", "defecto": false, "severidad": "ninguna", "motivo": "Respuesta 2 correcta y respaldada por la explicación; los distractores son incorrectos según la fuente. Sin gemela exacta."},
+    {"bid": "d0164", "defecto": true, "severidad": "major", "motivo": "Plantilla: las cuatro opciones genéricas se repiten casi idénticas en ocho ítems de la misma familia. La correcta (costes adicionales) vale para cualquier servicio de Azure y no comprueba un hecho específico de Azure Active Directory."},
+    {"bid": "d0301", "defecto": false, "severidad": "ninguna", "motivo": "Respuesta correcta respaldada por la explicación; zonal, SKU Básico y traslado de IP son distractores incorrectos según la documentación."},
+    {"bid": "d0125", "defecto": true, "severidad": "major", "motivo": "Idioma: options_en contiene texto en español (Manual, Mayor costo, Reutilizable) y 'Terceros as a result' es ininteligible. Además es plantilla, con distractores sin contenido propio."},
+    {"bid": "d0213", "defecto": true, "severidad": "major", "motivo": "Plantilla y correcta delatada por forma: tres distractores son términos de infraestructura de una o dos palabras (BD, VMs, almacenamiento) frente a una descripción. 'Almacenamiento nube' es español poco natural."},
+    {"bid": "d0140", "defecto": true, "severidad": "major", "motivo": "Plantilla: la misma pregunta genérica con las mismas opciones se repite para decenas de temas. La correcta vale para cualquier servicio y la explicación es tautológica ('describe con precisión la funcionalidad principal'), sin contenido que la respalde."},
+    {"bid": "d0654", "defecto": false, "severidad": "ninguna", "motivo": "Respuesta correcta respaldada por la explicación; los distractores son funciones reales de Comprehend que no son gestión de versiones. Sin gemela exacta."},
+    {"bid": "d0109", "defecto": true, "severidad": "major", "motivo": "Plantilla: misma estructura y mismas cuatro opciones en ocho vecinas de tecnologías distintas. La correcta (requisitos de escalabilidad y coste) vale para cualquier tecnología y los distractores son absurdos, así que no mide conocimiento de Cosmos DB."},
+    {"bid": "d0037", "defecto": true, "severidad": "major", "motivo": "Plantilla y gemela: la opción correcta ('optimizar recursos y mejorar la eficiencia mediante automatización') es un enunciado vacío aplicable a cualquier tecnología y se repite casi idéntico en unos ocho ítems. La explicación no aporta contenido verificable."},
+    {"bid": "d0064", "defecto": true, "severidad": "major", "motivo": "Gemela: el enunciado y la opción correcta son idénticos a q440205_013 (Regiones y zonas de disponibilidad, mismas opciones). Además es plantilla, y la explicación afirma distribución geográfica e integración con APIs que la pregunta no plantea."},
+    {"bid": "d0065", "defecto": true, "severidad": "major", "motivo": "Plantilla: 'When is it most appropriate...' con las mismas cuatro opciones en ocho temas. La correcta (alta disponibilidad y cumplimiento normativo) es genérica para cualquier servicio de Azure y no mide Regiones y zonas en concreto."},
+    {"bid": "d0659", "defecto": false, "severidad": "ninguna", "motivo": "Respuesta correcta respaldada por la explicación; los distractores (cuota mensual, licencia, tiempo de conexión) son incorrectos según el modelo de pago de Lex V2."},
+    {"bid": "d0211", "defecto": true, "severidad": "major", "motivo": "Plantilla y relleno: los distractores ('lenguaje de programación por defecto', 'servidor web', 'BD') son los de la familia 'What is X?' del banco, y la correcta se delata por ser la única definición. Errores de forma en ES ('Lenguaje programación de forma predeterminada', 'Simulación inteligencia humana')."},
+    {"bid": "d0121", "defecto": true, "severidad": "major", "motivo": "Plantilla: 'A team needs to implement X. What is the main advantage...' con las mismas opciones en ocho temas. La correcta es genérica para cualquier servicio y no comprueba una ventaja de Data Lake; la explicación añade afirmaciones (repositorio único) que la pregunta no plantea."}
+  ]
+}

@@ -19,7 +19,8 @@ describe('relieve en el resto (47.7)', () => {
   // canto; el único relieve de la pantalla es el «Continuar» de la pieza de foco.
   it('Marketplace: la tarjeta ya no lleva canto (ADR-82 #5)', () => {
     const card = rule(css('pages/MarketplaceScreen.module.css'), '.mktCard');
-    expect(card).toMatch(/background: var\(--le-s1\)/);
+    // 53.18 (lenguaje neón): la tarjeta, en el fondo neón; sigue sin canto.
+    expect(card).toMatch(/background: var\(--le-card-bg\)/);
     expect(card).not.toMatch(/--le-depth/);
   });
 

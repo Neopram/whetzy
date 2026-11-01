@@ -61,6 +61,9 @@ beforeEach(async () => {
     skill_mastery: { sk1: 0.45 }, session_accuracy: 1, next_question: null, next_selection_reason: null,
   });
   end.mockResolvedValue({ total_questions: 1, correct: 1, accuracy: 1, max_combo: 1, xp_earned: 10, duration_seconds: 5 });
+  // `clearAllMocks` no vacía la cola de `…Once`: si un test se corta antes de
+  // consumir las suyas, el siguiente las heredaba (fallo en cascada).
+  skills.mockReset();
   skills.mockResolvedValueOnce([skill(0.2)]).mockResolvedValueOnce([skill(0.45)]);
 });
 afterEach(cleanup);
@@ -80,17 +83,24 @@ describe('QuizScreen v2', () => {
     await screen.findByText('¿Cuánto es 1 + 1?');
     // Contención (ADR-82): mientras se responde, ninguna pieza de foco.
     expect(document.querySelectorAll('[data-focus]')).toHaveLength(0);
+    // 53.18 (lámina 02): con la pregunta en pantalla, el quiz lleva su barra y
+    // la de la app se oculta; en el recuento (panel 13) vuelve.
+    // El atributo lo pone un efecto: se espera a que se aplique (bajo carga, `findByText`
+    // puede resolver antes de que se vacíen los efectos y el test fallaba al azar).
+    await waitFor(() => expect(document.documentElement).toHaveAttribute('data-own-bar'));
     await effectsRun();
     fireEvent.keyDown(window, { key: '2' });
     await screen.findByText('Uno más uno es dos.');
     fireEvent.keyDown(window, { key: 'Enter' });
     const moved = await screen.findByRole('region', { name: i18n.t('quiz.skillsMoved') });
+    await waitFor(() => expect(document.documentElement).not.toHaveAttribute('data-own-bar'));
     expect([...moved.querySelectorAll('[data-band]:not([data-testid="evidence-marks"])')].map((e) => e.getAttribute('data-band')))
       .toEqual(['insufficient', 'developing']);
     expect(moved.textContent).toContain('→');
-    // El veredicto sí: la nota es la única pieza de foco del resumen.
-    expect(document.querySelectorAll('[data-focus]')).toHaveLength(1);
-    expect(document.querySelector('[data-focus]')).toContainElement(screen.getByTestId('summary-grade'));
+    // 53.18 (lámina 02, panel 13; decisión del dueño): el recuento ya no tiene
+    // pieza de foco; la nota va pequeña en la cabecera, junto al título.
+    expect(document.querySelectorAll('[data-focus]')).toHaveLength(0);
+    expect(screen.getByRole('heading', { level: 1 }).closest('header')).toContainElement(screen.getByTestId('summary-grade'));
   });
 
   it('responde con la tecla «2», pide confirmación al salir y resume antes → después', async () => {

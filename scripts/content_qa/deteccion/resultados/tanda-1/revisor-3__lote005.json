@@ -1,0 +1,22 @@
+{
+  "reviewer": "revisor-3",
+  "lote": 5,
+  "bids": ["d0662","d0136","d0089","d0206","d0233","d0669","d0683","d0146","d0300","d0673","d0108","d0093","d0131","d0664","d0502"],
+  "verdicts": [
+    {"bid": "d0662", "defecto": false, "severidad": "ninguna", "motivo": "Sin fallo: la correcta está respaldada por la explicación y los distractores son claramente incorrectos."},
+    {"bid": "d0136", "defecto": true, "severidad": "major", "motivo": "Plantilla: enunciado y cuatro opciones idénticos a varias vecinas (gemela de patrón); la explicación es relleno genérico sin contenido propio sobre el tema."},
+    {"bid": "d0089", "defecto": true, "severidad": "major", "motivo": "Plantilla: enunciado y opciones repetidos en decenas de vecinas; los distractores son negativos y delatan la correcta por forma; explicación genérica."},
+    {"bid": "d0206", "defecto": true, "severidad": "major", "motivo": "Idioma y plantilla: la opción correcta en ES («Colección organizada datos») es agramatical (falta la preposición), la EN omite el artículo; distractores en patrón «X, en este contexto»; enunciado «¿Qué es BD?» poco preciso."},
+    {"bid": "d0233", "defecto": true, "severidad": "major", "motivo": "Gemela: la vecina q430108_023 comprueba el mismo hecho (AMT lanza muchos trabajos con los rangos definidos)."},
+    {"bid": "d0669", "defecto": false, "severidad": "ninguna", "motivo": "Sin fallo: definición de plantilla de prompt correcta y distractores claramente distintos."},
+    {"bid": "d0683", "defecto": false, "severidad": "ninguna", "motivo": "Sin fallo: la caché de 5 minutos se renueva sin cargo al usarse y con una solicitud cada dos minutos no caduca."},
+    {"bid": "d0146", "defecto": true, "severidad": "major", "motivo": "Plantilla: enunciado y opciones idénticos a varias vecinas; la correcta es la única opción plausible (los demás son absurdos); explicación genérica sin contenido."},
+    {"bid": "d0300", "defecto": false, "severidad": "ninguna", "motivo": "Sin fallo: la IP con redundancia de zona es la correcta y el resto de opciones son incorrectas según la documentación."},
+    {"bid": "d0673", "defecto": false, "severidad": "ninguna", "motivo": "Sin fallo verificable en el fichero: la opción correcta es la única coherente con separar los ejemplos de los delimitadores del prompt completo."},
+    {"bid": "d0108", "defecto": true, "severidad": "major", "motivo": "Plantilla y gemela: mismo enunciado y mismas cuatro opciones que varias vecinas de integración; la correcta es la única afirmación positiva y el resto son espantapájaros."},
+    {"bid": "d0093", "defecto": true, "severidad": "major", "motivo": "Plantilla y delatada: patrón idéntico en decenas de vecinas; los distractores absurdos (opinión del CEO, color del logo, tutoriales) hacen obvia la correcta."},
+    {"bid": "d0131", "defecto": true, "severidad": "major", "motivo": "Plantilla: mismas cuatro opciones y explicación genérica que d0136 y las vecinas; la correcta es la única opción plausible."},
+    {"bid": "d0664", "defecto": false, "severidad": "ninguna", "motivo": "Sin fallo: usar Kendra como recuperador de Q Business es correcto y los distractores son incorrectos."},
+    {"bid": "d0502", "defecto": true, "severidad": "blocker", "motivo": "Ítem sin enunciado (question null), sin correct_index y sin explicación: no es evaluable porque no tiene clave."}
+  ]
+}

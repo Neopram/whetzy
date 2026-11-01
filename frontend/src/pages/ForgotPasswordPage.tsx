@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { auth } from '../services/api';
 import { Button } from '../components/common/Button';
 import styles from './AuthScreen.module.css';
+import { DecorPiece } from '../components/common/NeonArt';
 import { FormError } from '../components/common/FormError';
 import { DrawnCheck } from '../components/common/DrawnCheck';
 
@@ -36,23 +37,30 @@ export function ForgotPasswordPage({ onBack }: Props) {
   if (submitted) {
     return (
       <div className={styles.screen}>
-        <div className={styles.brand}>
-          {/* 46.15 A: el servidor aceptó la petición del enlace. */}
-          <DrawnCheck />
-          <h1 className={styles.brandName}>{t('forgotPassword.checkEmailTitle')}</h1>
-          <p className={styles.tagline}>{t('forgotPassword.checkEmailBody', { email })}</p>
+        <Button type="button" variant="text" className={styles.otherOptions} onClick={onBack}><span aria-hidden="true">‹ </span>{t('forgotPassword.back')}</Button>
+        {/* 53.18 (lámina D1): la nube con el libro. 46.15 A: el check dibujado, junto al rótulo. */}
+        <div className={`${styles.center} ${styles.brand}`}>
+          <span className={styles.centerArt} aria-hidden="true">
+            <DecorPiece name="nube_libro" size={190} className={styles.centerPiece} />
+          </span>
+          <p className={styles.eyebrow}><DrawnCheck />{t('forgotPassword.sentEyebrow')}</p>
+          <h1 className={styles.centerTitle}>{t('forgotPassword.checkEmailTitle')}</h1>
+          <p className={styles.heroText}>{t('forgotPassword.checkEmailBody', { email })}</p>
         </div>
-        <Button type="button" size="lg" full onClick={onBack} className={styles.submit}>{t('forgotPassword.back')}</Button>
       </div>
     );
   }
 
   return (
     <div className={styles.screen}>
-      <div className={styles.brand}>
-        <h1 className={styles.brandName}>{t('forgotPassword.title')}</h1>
-        <p className={styles.tagline}>{t('forgotPassword.tagline')}</p>
-      </div>
+      <Button type="button" variant="text" className={styles.otherOptions} onClick={onBack}><span aria-hidden="true">‹ </span>{t('forgotPassword.back')}</Button>
+      {/* 53.18 (lámina D1): la tarjeta destacada con el candado. */}
+      <section className={styles.hero}>
+        <DecorPiece name="candado_medalla" size={140} className={styles.heroPiece} />
+        <p className={styles.eyebrow}>{t('forgotPassword.eyebrow')}</p>
+        <h1 className={styles.heroTitle}>{t('forgotPassword.title')}</h1>
+        <p className={styles.heroText}>{t('forgotPassword.tagline')}</p>
+      </section>
 
       <form className={styles.form} onSubmit={handleSubmit}>
         <label className={styles.field}>
@@ -70,7 +78,6 @@ export function ForgotPasswordPage({ onBack }: Props) {
         {error && <FormError className={styles.error} message={error}>⚠️ {error}</FormError>}
         <Button type="submit" size="lg" full disabled={loading} className={styles.submit}>{loading ? t('auth.loading') : t('forgotPassword.submit')}</Button>
       </form>
-      <Button type="button" variant="text" className={styles.forgotLink} onClick={onBack}>{t('forgotPassword.back')}</Button>
     </div>
   );
 }

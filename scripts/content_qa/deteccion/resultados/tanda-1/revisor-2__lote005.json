@@ -1,0 +1,22 @@
+{
+  "reviewer": "revisor-2",
+  "lote": 5,
+  "bids": ["d0662", "d0136", "d0089", "d0206", "d0233", "d0669", "d0683", "d0146", "d0300", "d0673", "d0108", "d0093", "d0131", "d0664", "d0502"],
+  "verdicts": [
+    {"bid": "d0662", "defecto": false, "severidad": "ninguna", "motivo": "Clave correcta y respaldada por la explicación; distractores claramente erróneos. Sin gemela real entre las vecinas ni correcta delatada por forma."},
+    {"bid": "d0136", "defecto": true, "severidad": "major", "motivo": "Plantilla: «What aspect of X is fundamental for ensuring security and compliance?» con las mismas cuatro opciones en las 8 vecinas. La clave es la única opción plausible y la explicación es genérica, sin contenido propio."},
+    {"bid": "d0089", "defecto": true, "severidad": "major", "motivo": "Plantilla «A team needs to implement X. What is the main advantage...» con las mismas opciones en todas las vecinas. La clave es una afirmación genérica y la explicación no aporta contenido específico de Azure OpenAI."},
+    {"bid": "d0206", "defecto": true, "severidad": "major", "motivo": "Correcta delatada por forma: los distractores llevan sufijos de plantilla («in this context», «in general», «per the specification»), y la clave es la única sin ellos. El stem «¿Qué es BD?» sigue la misma plantilla que las vecinas."},
+    {"bid": "d0233", "defecto": true, "severidad": "major", "motivo": "Gemela: la vecina q430108_023 comprueba el mismo hecho (AMT lanza muchos trabajos sobre los rangos definidos) con una formulación casi idéntica. La clave es correcta, pero el ítem duplica a la vecina."},
+    {"bid": "d0669", "defecto": false, "severidad": "ninguna", "motivo": "Clave correcta y única; distractores de otra naturaleza (catálogo, registro, dataset). Explicación coherente con la pregunta."},
+    {"bid": "d0683", "defecto": false, "severidad": "ninguna", "motivo": "Con una solicitud cada dos minutos la caché de 5 minutos se renueva y la clave es correcta. Distractores erróneos. Sin gemela real entre las vecinas."},
+    {"bid": "d0146", "defecto": true, "severidad": "major", "motivo": "Plantilla «What is an important limitation to consider when using X?» con las mismas cuatro opciones en las vecinas. La clave (coste) es la única opción plausible y la explicación es genérica."},
+    {"bid": "d0300", "defecto": false, "severidad": "ninguna", "motivo": "Clave correcta (IP con redundancia de zona). Distractores erróneos y explicación coherente. Sin gemela real."},
+    {"bid": "d0673", "defecto": false, "severidad": "ninguna", "motivo": "Clave defendible según la guía de Anthropic en Bedrock (etiquetas de ejemplo y marcas distintas de Human/Assistant). Distractores erróneos. Sin gemela real."},
+    {"bid": "d0108", "defecto": true, "severidad": "major", "motivo": "Plantilla «How does X integrate with other components of the ecosystem?» con las mismas cuatro opciones en las 8 vecinas. La clave es genérica y el ítem no comprueba un hecho específico del servicio."},
+    {"bid": "d0093", "defecto": true, "severidad": "major", "motivo": "Plantilla «A solutions architect evaluates X... What factor should be considered first?» con las mismas opciones en todas las vecinas. La clave es genérica; el resto de distractores son absurdos."},
+    {"bid": "d0131", "defecto": true, "severidad": "major", "motivo": "Gemela y plantilla: «What aspect of X is fundamental for ensuring security and compliance?» con las mismas opciones que d0136 y las vecinas. La clave (auditar y controlar) es la única opción plausible y la explicación es genérica."},
+    {"bid": "d0664", "defecto": false, "severidad": "ninguna", "motivo": "Clave correcta: Kendra puede conectarse como recuperador de documentos de Q Business. Distractores erróneos. Sin gemela real; la vecina sobre Quick trata otro hecho."},
+    {"bid": "d0502", "defecto": true, "severidad": "blocker", "motivo": "Ítem incompleto: question_es y question_en son null, correct_index es null y la explicación es null. No hay pregunta ni clave, así que no se puede servir ni corregir."}
+  ]
+}

@@ -6,6 +6,8 @@ import { useAppStore } from '../stores/useAppStore';
 import { Button } from '../components/common/Button';
 import btn from '../components/common/Button.module.css';
 import { Card } from '../components/common/Card';
+import { GameIcon } from '../components/common/AppIcon';
+import { DecorPiece } from '../components/common/NeonArt';
 import { TwoFactorSettings } from '../components/profile/TwoFactorSettings';
 import { BlockedUsers } from '../components/profile/BlockedUsers';
 import { HelpContact } from '../components/profile/HelpContact';
@@ -167,22 +169,28 @@ export function ProfileScreen() {
     <div className={styles.screen}>
       {/* 52.3.6: avatar, nombre y nivel, la pieza de foco del perfil. */}
       <div className={styles.profileHeader} data-focus="brand">
-        <div className={styles.avatar}>{user.avatarEmoji}</div>
-        <h1 className={styles.name}>{user.displayName}</h1>
-        <p className={styles.username}>@{user.username}</p>
+        {/* 53.18 (lenguaje neón): avatar en baldosa, nombre a 40 px y la pieza 3D a la derecha. */}
+        <div className={styles.identity}>
+          <div className={styles.avatar}>{user.avatarEmoji}</div>
+          <div className={styles.who}>
+            <h1 className={styles.name}>{user.displayName}</h1>
+            <p className={styles.username}>@{user.username}</p>
+          </div>
+          <DecorPiece name="trio_cubos" size={104} className={styles.headArt} />
+        </div>
         <div className={styles.levelWrap}>
           <span className={styles.levelBadge}>{t('profile.level')} {user.level}</span>
           <div className={styles.xpBar}>
-            <ProgressBar value={xpIntoLevel(user.totalXp)} max={XP_PER_LEVEL} label={t('a11y.progressXp')} color="var(--le-blue)" height={4} />
+            <ProgressBar value={xpIntoLevel(user.totalXp)} max={XP_PER_LEVEL} label={t('a11y.progressXp')} color="var(--le-cta-bg)" height={8} />
             <span className={styles.xpText}>{user.totalXp.toLocaleString()} XP · {t('profile.nextLevel')} {XP_PER_LEVEL - xpIntoLevel(user.totalXp)} XP</span>
           </div>
         </div>
       </div>
 
       <div className={styles.statsRow}>
-        <div className={styles.statBox}><span className={styles.statVal}>{user.currentStreak}</span><span className={styles.statLabel}>{t('profile.streak')}</span></div>
-        <div className={styles.statBox}><span className={styles.statVal}>{user.maxStreak}</span><span className={styles.statLabel}>{t('profile.best')}</span></div>
-        <div className={styles.statBox}><span className={styles.statVal}>{user.totalXp.toLocaleString()}</span><span className={styles.statLabel}>{t('profile.totalXp')}</span></div>
+        <div className={styles.statBox}><GameIcon name="racha" size={40} /><span className={styles.statVal}>{user.currentStreak}</span><span className={styles.statLabel}>{t('profile.streak')}</span></div>
+        <div className={styles.statBox}><GameIcon name="trofeo" size={40} /><span className={styles.statVal}>{user.maxStreak}</span><span className={styles.statLabel}>{t('profile.best')}</span></div>
+        <div className={styles.statBox}><GameIcon name="rayo" size={40} /><span className={styles.statVal}>{user.totalXp.toLocaleString()}</span><span className={styles.statLabel}>{t('profile.totalXp')}</span></div>
       </div>
 
       {/* 52.3.6 (ADR-82): los logros, antes que la venta de Pro. */}
@@ -194,7 +202,13 @@ export function ProfileScreen() {
         {badges.loading && <Loading label={t('profile.loading')} shape="line" />}
         {/* Revisión de UI del 2026-10-23: un fallo de red salía como «sin insignias». */}
         {badges.error !== null && <ErrorState message={t('common.loadError')} onRetry={badges.reload} />}
-        {!badges.loading && badges.error === null && allBadges.length === 0 && <p className={styles.muted}>{t('profile.noBadges')}</p>}
+        {!badges.loading && badges.error === null && allBadges.length === 0 && (
+          <p className={styles.muted}>
+            {/* 53.22 (biblioteca v3): el vacío lleva su trofeo. */}
+            <DecorPiece name="trofeo" size={72} className={styles.emptyPiece} />
+            {t('profile.noBadges')}
+          </p>
+        )}
         <StaggerList as="div" className={styles.achievements} data-testid="badges-grid">
           {allBadges.map((b) => {
             const fresh = newBadges.has(b.badge.id) && !reduceMotion;
@@ -272,13 +286,14 @@ export function ProfileScreen() {
         </Card>
       )}
 
-      <Card>
+      {/* 53.18: las filas son las tarjetas; el grupo ya no lleva otra tarjeta alrededor. */}
+      <section className={styles.group}>
         <h2 className={styles.cardTitle}>{t('profile.explore')}</h2>
         <div className={styles.settings}>
           {feedbackHref && (
             <a className={styles.setting} href={feedbackHref}>
               <span className={styles.settingLabel}>{t('profile.feedback')}</span>
-              <span aria-hidden="true">→</span>
+              <span className={styles.chev} aria-hidden="true">›</span>
             </a>
           )}
           <button
@@ -287,7 +302,7 @@ export function ProfileScreen() {
             onClick={() => setScreen('stats')}
           >
             <span className={styles.settingLabel}>{t('nav.stats')}</span>
-            <span aria-hidden="true">→</span>
+            <span className={styles.chev} aria-hidden="true">›</span>
           </button>
           <button
             type="button"
@@ -295,7 +310,7 @@ export function ProfileScreen() {
             onClick={() => setScreen('wallet')}
           >
             <span className={styles.settingLabel}>{t('wallet.title')}</span>
-            <span aria-hidden="true">→</span>
+            <span className={styles.chev} aria-hidden="true">›</span>
           </button>
           <button
             type="button"
@@ -303,7 +318,7 @@ export function ProfileScreen() {
             onClick={() => setScreen('marketplace')}
           >
             <span className={styles.settingLabel}>{t('profile.goCatalog')}</span>
-            <span aria-hidden="true">→</span>
+            <span className={styles.chev} aria-hidden="true">›</span>
           </button>
           {/* «Instructor» es para creadores, no para suscripciones regulares
               (dueño, 2026-10-16); «Admin», solo para el dueño (#202). */}
@@ -314,7 +329,7 @@ export function ProfileScreen() {
               onClick={() => setScreen('instructor')}
             >
               <span className={styles.settingLabel}>{t('profile.goInstructor')}</span>
-              <span aria-hidden="true">→</span>
+              <span className={styles.chev} aria-hidden="true">›</span>
             </button>
           )}
           {user.isOwner && (
@@ -324,13 +339,13 @@ export function ProfileScreen() {
               onClick={() => setScreen('admin')}
             >
               <span className={styles.settingLabel}>{t('profile.goAdmin')}</span>
-              <span aria-hidden="true">→</span>
+              <span className={styles.chev} aria-hidden="true">›</span>
             </button>
           )}
         </div>
-      </Card>
+      </section>
 
-      <Card>
+      <section className={styles.group}>
         <h2 className={styles.cardTitle}>{t('profile.settings')}</h2>
         <div className={styles.settings}>
           <div className={styles.setting}>
@@ -463,7 +478,7 @@ export function ProfileScreen() {
           <BlockedUsers />
           <HelpContact />
         </div>
-      </Card>
+      </section>
 
       <Button type="button" variant="ghost" full onClick={signOut}>{t('profile.signOut')}</Button>
 

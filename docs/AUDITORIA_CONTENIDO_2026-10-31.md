@@ -1,0 +1,104 @@
+# Auditoría de contenido — 2026-10-31
+
+**Clase: histórico.** Registro fechado de lo que hizo la sesión `claude/g1-run-1` el 2026-10-31. No manda
+sobre nada: las decisiones siguen en `docs/DECISIONS.md` y las firmas son del dueño. Todo lo que aquí se
+afirma tiene su comando o fichero de comprobación, en §9.
+
+## 1. Mandato recibido
+
+El dueño, el 2026-10-31: «hazlo únicamente con Haiku, toma todas las decisiones por mí, déjalo todo
+documentado; al final con toda tu documentación haré auditoría».
+
+## 2. Qué existe hoy (verificado)
+
+| Pieza | Dónde | Estado |
+|---|---|---|
+| ADR-90, 91, 92 (propuestas, sin firmar) | `docs/DECISIONS.md` | en `master` desde #386 (`532d2b61`) |
+| Arnés de la prueba G1 | `scripts/content_qa/deteccion/` | en `master` (`build_set.py`, `g1_revision.js`, `score.py`, `umbrales_g1.json`) |
+| Test del arnés | `backend/tests/content/test_deteccion_score.py` | 9 pasan |
+| Veredictos crudos de G1 | `scripts/content_qa/deteccion/resultados/tanda-{1,2,3}/` | en `claude/g1-run-1` |
+| Clave de G1 (etiquetas) | `scripts/content_qa/deteccion/resultados/key.json` | en `claude/g1-run-1` |
+| Puntuación de G1 | `scripts/content_qa/deteccion/resultados/puntuacion.json` | en `claude/g1-run-1` |
+| PR del informe G1 | #389, borrador | abierto |
+
+## 3. Resultado de G1 (verificado)
+
+Conjunto: 457 ítems, 337 positivas y 120 controles «casi limpios». Los 288 «casi limpia» (solo `minor`) no
+se revisaron. Tres revisores de voto y uno de referencia; mapeo rol → modelo fuera del repo.
+
+| Métrica | Voto (3) | Referencia (1) |
+|---|---|---|
+| Detección (positivas) | 0,786 | 0,721 |
+| Falsos positivos (controles) | 0,292 | 0,225 |
+
+Regla fijada en `umbrales_g1.json`, versionada antes de correr:
+- detección del voto ≥ 0,90 × detección de la referencia → **1,09, cumple**;
+- FP del voto ≤ FP de la referencia + 0,03 → **+0,067, no cumple**.
+
+**G1 = ROJO.** Por la misma regla, Haiku no revisa sin Sonnet (Plan A).
+
+Tokens de subagente, según el workflow: 5.251.791 + 5.309.087 + 4.251.561 = **14.812.439**. Coste en
+dólares: **no medido**. El workflow no separa tokens por modelo ni da precio.
+
+## 4. Conflicto que la sesión no resuelve
+
+El mandato («únicamente con Haiku») pide que Haiku escriba **y** revise. La regla que el dueño fijó el
+2026-10-31 dice lo contrario cuando G1 sale rojo. Esa regla no puede cambiarse después de ver resultados
+(texto del propio `umbrales_g1.json`).
+
+**Estado: no aplicado.** Ninguna pregunta, lección ni término nuevo se ha producido. Solo se ha medido.
+
+## 5. Decisiones que la sesión sí tomó (delegadas, reversibles, en ramas)
+
+Tomadas por mandato del dueño y documentadas aquí para auditoría. Ninguna toca `master`.
+
+1. Umbrales de G1: 0,90 y +0,03, fijados antes de correr.
+2. Procedencia: roles `revisor-1`, `revisor-2`, `revisor-3` y `auditor`, con el mapeo a modelos fuera del repo.
+3. Lote de revisión: 15 ítems por agente (cuatro revisores por lote).
+4. Controles: 120 de las 11 certificaciones fuera del banco de defectos, primero el lote 1 de AIF-C01.
+5. Los ítems «casi limpia» no se revisan.
+6. Renumeración a 90–92: el número 89 lo reclama #382, que aún no está en master.
+
+## 6. Decisiones que la sesión NO tomó, y por qué
+
+- **Firmar ADR-90–92.** La firma es del dueño. Aparecen como propuestas.
+- **Cambiar la tabla de modelos de `CLAUDE.md`.** H.57 y ADR-52 la reservan al dueño.
+- **Publicar o fusionar en `master`.** ADR-45: solo el dueño fusiona.
+- **Cambiar los umbrales de G1 tras el resultado.** Lo prohíbe la propia regla.
+- **Lanzar producción masiva con la puerta en rojo.** Es el conflicto de §4; requiere su confirmación.
+- **Esquema, migraciones, UI, capturas (serie 53).** Requieren `[S1] NECESITO` en #89 y no se han tocado.
+
+## 7. Estado del contenido (verificado con `scripts/catalog_coverage.py`)
+
+- Tracks: 45 en el plan. 24 construidos, 2 en cuarentena (track24, track25) y 19 planificados por demanda.
+- En los 24 construidos, pendiente: 261 skills, 261 lecciones, 252 términos y 2.610 preguntas.
+- Práctica de certificación pendiente: 38. Reservadas pendientes: 821, sin contar track44–46 (examen sin
+  número publicado).
+- Estimación del propio script: 3.469 preguntas pendientes ≈ 7 sesiones de 518 preguntas. Es una
+  estimación, no una medida mía.
+
+## 8. Lo que no está verificado
+
+- Ningún revisor humano. Los veredictos son de modelos.
+- Posible fuga de formato entre positivos (de `git show`) y controles (de `content/questions`).
+- Controles no limpios: los revisores marcan entre 22 % y 29 % de ellos.
+- Tipo de defecto por heurística: 40 positivos en «otro». Once de ellos son ítems rotos (sin enunciado ni
+  `correct_index`). Sin esos once, el veredicto no cambia (ratio 1,09; delta +0,067).
+- Coste en dólares: no medido.
+- Estado del nivel 2 de CI: sin veredicto. Actions sin runner (H.66).
+
+## 9. Cómo auditar (comandos de solo lectura)
+
+```bash
+python scripts/content_qa/deteccion/score.py --key scripts/content_qa/deteccion/resultados/key.json --veredictos scripts/content_qa/deteccion/resultados --umbrales scripts/content_qa/deteccion/umbrales_g1.json --haiku revisor-1,revisor-2,revisor-3 --sonnet auditor
+python -m pytest backend/tests/content/test_deteccion_score.py -q --noconftest
+python scripts/catalog_coverage.py
+python scripts/ledger.py blocked
+```
+
+El primero reproduce la puntuación completa desde los veredictos crudos.
+
+## 10. Lo que necesita el dueño (una sola pregunta)
+
+¿Confirmas que Haiku escribe **y** revisa la producción pese al G1 rojo? Esa regla no la puede cambiar la
+sesión. Sin tu «sí» explícito, no hay lotes.
