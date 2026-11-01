@@ -4,7 +4,7 @@
 2026-11-01; **las filas del ledger mandan** (ADR-48): este documento no numera filas ni ADR, y
 lo que aquí figure como hecho cuenta solo cuando S5 lo pase al ledger con su evidencia.
 
-**Base:** `origin/master` `98b55908`, fusionado (sin rebase) en `claude/funny-clarke-ffig3a`
+**Base:** `origin/master` `68ebc207` (PR #389), fusionado (sin rebase) en `claude/funny-clarke-ffig3a`
 encima de la PR #366. **Una sola migración** para toda la tanda: `20261101_whetzy2036_base`
 (`down_revision = 20261028_response_selection`).
 
