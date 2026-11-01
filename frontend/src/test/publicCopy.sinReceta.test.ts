@@ -3,8 +3,8 @@
  * Whetzy es adaptativo y qué consigue con ello; no nombra los algoritmos del motor, ni su
  * umbral de acierto, ni sus parámetros. Las limitaciones sí se publican (`/evidence`).
  *
- * Alcance: todo el texto de i18n (ES y EN) salvo `admin`, que es de uso interno y no lo ve el
- * público. Los docs y el código del repo (privado) pueden seguir nombrando los modelos.
+ * Alcance: todo el texto de i18n (ES y EN) salvo `admin` y `command` (el Command Center, #363), que
+ * son de uso interno: cada endpoint exige dueño y 2FA y no los ve el público. Los docs y el código del repo (privado) pueden seguir nombrando los modelos.
  */
 import { readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
@@ -24,8 +24,9 @@ function strings(node: unknown, path = ''): [string, string][] {
 }
 
 describe.each([['es', es], ['en', en]] as const)('sin receta en lo público (%s)', (_l, bundle) => {
-  const { admin: _interno, ...publico } = bundle as Record<string, unknown>;
+  const { admin: _interno, command: _centro, ...publico } = bundle as Record<string, unknown>;
   void _interno;
+  void _centro;
 
   it('ningún texto del alumno nombra un algoritmo del motor', () => {
     const hits = strings(publico).filter(([, v]) => RECETA.test(v)).map(([k]) => k);
