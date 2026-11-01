@@ -23,7 +23,13 @@ export type DecorPieceName =
   // (scripts/iconos/extraer_v2.sh).
   | 'nube_cubos_escudo' | 'cubos_cristal' | 'nube_rayo' | 'nube_hexagono_cubos' | 'nube_red_neuronal' | 'nube_libro'
   | 'nube_bombilla' | 'grafico' | 'servidor' | 'escudo_medalla' | 'serpiente_libro_medalla' | 'candado_medalla'
-  | 'ia_asistente' | 'documentos_llaves' | 'ramas_nodos' | 'tuberias' | 'engranaje_ciclo' | 'terminal';
+  | 'ia_asistente' | 'documentos_llaves' | 'ramas_nodos' | 'tuberias' | 'engranaje_ciclo' | 'terminal'
+  // 53.20 (ADR-93): los 32 objetos 3D nuevos de docs/design/neon/v3/42-biblioteca-iconos-y-objetos-b.png
+  // (scripts/iconos/extraer_v3.sh).
+  | 'nube_datos' | 'escudo_check' | 'serpiente' | 'libro' | 'medalla' | 'servidor_rack' | 'cilindros' | 'red_neuronal'
+  | 'grafico_crecimiento' | 'ia' | 'globo' | 'laptop' | 'pantalla_terminal' | 'documento' | 'codigo' | 'base_datos'
+  | 'nodos' | 'engranaje' | 'bombilla' | 'calendario_grafico' | 'calendario_racha' | 'diana' | 'mapa_ruta' | 'torre'
+  | 'cubo_holografico' | 'plataforma' | 'chip' | 'lupa' | 'grafico_circular' | 'trofeo' | 'movil' | 'ciberseguridad';
 
 /** Campos con portada dibujada en la lámina maestra; el resto la compone en CSS. */
 export const COVER_ART: ReadonlySet<TrackGroupId> = new Set(['programming', 'cloudInfra', 'security']);

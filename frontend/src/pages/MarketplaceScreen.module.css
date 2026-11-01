@@ -147,7 +147,8 @@
   padding: var(--le-space-2xs) var(--le-space-xs);
   border: 1px solid var(--le-neon-line);
   border-radius: var(--le-radius-full);
-  background: var(--le-s2);
+  /* 53.22 (CI e2e, axe): en claro, brand-text sobre s2 daba 4,39:1; sobre s1, 5,15:1. */
+  background: var(--le-s1);
   color: var(--le-brand-text);
 }
 

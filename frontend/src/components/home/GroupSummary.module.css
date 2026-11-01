@@ -94,3 +94,8 @@
   0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--le-brand) 45%, transparent); }
   100% { box-shadow: 0 0 0 8px transparent; }
 }
+
+/* 53.22 (panel 40): a ancho de escritorio, los dominios van en cuadrícula, una tarjeta cada uno. */
+@media (min-width: 64rem) {
+  .list { grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); }
+}
