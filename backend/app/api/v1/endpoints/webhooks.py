@@ -60,9 +60,28 @@ async def handle_payout_completed(
         logger.warning("No processing payout %s found for instructor %s", payout_id, instructor_id)
         return
 
-    # Update payout status
+    # Un payload firmado pero mal formado no debe devolver 500 (Paddle reintentaría sin fin):
+    # una fecha ilegible cae a «ahora» con aviso; una sin zona se toma como UTC.
+    parsed: datetime | None = None
+    if payout_date:
+        try:
+            parsed = datetime.fromisoformat(str(payout_date))
+        except ValueError:
+            logger.warning("payout.completed con payout_date ilegible %r: se usa la hora actual", payout_date)
+    if parsed is None:
+        parsed = datetime.now(UTC)
+    elif parsed.tzinfo is None:
+        parsed = parsed.replace(tzinfo=UTC)
+
+    if amount_cents is not None and amount_cents != payout.earnings_cents:
+        # Solo aviso: con los payouts apagados (H.25) no hay datos reales con los que decidir
+        # si un importe distinto debe frenar el cierre.
+        logger.warning(
+            "payout %s: el evento trae %s céntimos y el pago tiene %s", payout.id, amount_cents, payout.earnings_cents
+        )
+
     payout.status = "completed"
-    payout.payout_date = datetime.fromisoformat(payout_date) if payout_date else datetime.now(UTC)
+    payout.payout_date = parsed
     await db.commit()
 
     logger.info(

@@ -97,3 +97,29 @@ async def test_un_payout_ya_cerrado_no_se_reabre_ni_se_repite(db_session: AsyncS
     await handle_payout_completed(_evt(p, ins), db_session)
     await db_session.refresh(p)
     assert p.status == "completed" and p.payout_date.replace(tzinfo=None) == fecha.replace(tzinfo=None)
+
+
+@pytest.mark.asyncio
+async def test_una_fecha_ilegible_cierra_el_pago_con_la_hora_actual(db_session: AsyncSession) -> None:
+    ins = await _instructor(db_session)
+    p = await _payout(db_session, ins)
+    evt = _evt(p, ins)
+    evt["payout_date"] = "ayer"
+    await handle_payout_completed(evt, db_session)  # antes: ValueError -> 500 -> Paddle reintenta
+    await db_session.refresh(p)
+    assert p.status == "completed" and p.payout_date is not None
+
+
+@pytest.mark.asyncio
+async def test_un_importe_distinto_avisa_pero_no_frena_el_cierre(
+    db_session: AsyncSession, caplog: pytest.LogCaptureFixture
+) -> None:
+    ins = await _instructor(db_session)
+    p = await _payout(db_session, ins)
+    evt = _evt(p, ins)
+    evt["amount_cents"] = 999
+    with caplog.at_level("WARNING"):
+        await handle_payout_completed(evt, db_session)
+    await db_session.refresh(p)
+    assert p.status == "completed"
+    assert "999" in caplog.text and "1000" in caplog.text
