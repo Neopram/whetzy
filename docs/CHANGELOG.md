@@ -5,6 +5,26 @@ Versioning: [Semantic Versioning](https://semver.org/)
 
 ---
 
+## [Unreleased] — 2026-11-01 (Ajustes: secciones, interruptores comunes y «Restaurar valores»)
+
+**ES**
+
+- El panel del engranaje se ordena en cuatro secciones con título: Apariencia (tema e idioma), Experiencia visual (dial de efectos 0–4 con una línea que describe el nivel), Sonido y vibración, e Información (preguntas frecuentes, privacidad y términos).
+- Con «reducir movimiento» activo en el aparato, el panel avisa de que los efectos se limitan al nivel 1 y describe ese nivel, no el elegido.
+- El interruptor de vibración solo aparece si el aparato puede vibrar (misma comprobación que usa el bus de feedback: `hapticsSupported`).
+- Nuevo botón «Restaurar valores», con confirmación dentro del panel: devuelve tema, efectos, sonido y vibración a sus valores por defecto reales; el idioma no cambia.
+- `Switch` y `Segmented` pasan a `components/common/` (objetivos de 44 px, foco visible, estado marcado sin depender solo del color). Ninguna preferencia toca evaluaciones ni puntuaciones.
+
+**EN**
+
+- The gear panel is organised into four titled sections: Appearance (theme and language), Visual experience (0–4 effects dial with a line describing the level), Sound and vibration, and Information (FAQ, privacy and terms).
+- With the device's reduce-motion setting on, the panel says effects are limited to level 1 and describes that level, not the chosen one.
+- The vibration switch only shows when the device can vibrate (the same check the feedback bus uses: `hapticsSupported`).
+- New "Restore defaults" button, confirmed inside the panel: it sets theme, effects, sound and vibration back to their real defaults; language is untouched.
+- `Switch` and `Segmented` move to `components/common/` (44 px targets, visible focus, state shown without relying on colour alone). No preference affects assessments or scores.
+
+---
+
 ## [Unreleased] — 2026-11-01 (portada: titular nuevo, un solo arte y banderas iluminadas)
 
 **ES**

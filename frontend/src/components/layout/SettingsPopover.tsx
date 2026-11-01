@@ -3,22 +3,28 @@ import { useTranslation } from 'react-i18next';
 import { Button } from '../common/Button';
 import { useAppStore } from '../../stores/useAppStore';
 import { auth } from '../../services/api';
-import { preview } from '../../lib/feedbackFx';
-import type { FxLevel } from '../../lib/fxLevel';
-import { getThemePreference, setThemePreference, type ThemePreference } from '../../theme';
+import { hapticsSupported, preview } from '../../lib/feedbackFx';
+import { DEFAULT_FX_LEVEL, effectiveFxLevel, prefersReducedMotion, type FxLevel } from '../../lib/fxLevel';
+import { DEFAULT_THEME_PREFERENCE, getThemePreference, setThemePreference, type ThemePreference } from '../../theme';
 import styles from './SettingsPopover.module.css';
 import { GameIcon } from '../common/AppIcon';
+import { Segmented } from '../common/Segmented';
+import { Switch } from '../common/Switch';
 
 const THEMES: ThemePreference[] = ['system', 'dark', 'light'];
 const LEVELS: FxLevel[] = [0, 1, 2, 3, 4];
+const LANGS = ['es', 'en'] as const;
 
 /** 47.3 (ADR-72 #3): los ajustes que cambian cómo se ve y suena la app, a un
  *  toque desde la barra superior y a cualquier ancho. Perfil sigue teniendo
- *  los suyos; estos son los mismos interruptores (mismo store). */
+ *  los suyos; estos son los mismos interruptores (mismo store). Ninguno toca
+ *  evaluaciones ni puntuaciones: solo presentación.
+ *  Secciones: Apariencia, Experiencia visual, Sonido y vibración, Información. */
 export function SettingsPopover() {
   const { t, i18n } = useTranslation();
   const [open, setOpen] = useState(false);
   const [theme, setTheme] = useState<ThemePreference>(getThemePreference());
+  const [confirmingReset, setConfirmingReset] = useState(false);
   const panelId = useId();
   const gearRef = useRef<HTMLButtonElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
@@ -36,7 +42,7 @@ export function SettingsPopover() {
   const toggleHaptic = useAppStore((s) => s.toggleHaptic);
 
   useEffect(() => {
-    if (!open) return;
+    if (!open) { setConfirmingReset(false); return; }
     panelRef.current?.querySelector<HTMLButtonElement>('button')?.focus();
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') { setOpen(false); gearRef.current?.focus(); }
@@ -66,6 +72,24 @@ export function SettingsPopover() {
     void i18n.changeLanguage(lang);
   }
 
+  // Valores por defecto reales: tema de theme.ts, dial de fxLevel.ts y el
+  // estado inicial del store. El idioma no se restaura (es de la cuenta).
+  function resetDefaults() {
+    const init = useAppStore.getInitialState();
+    useAppStore.setState({
+      soundEnabled: init.soundEnabled,
+      soundChosen: init.soundChosen,
+      hapticEnabled: init.hapticEnabled,
+    });
+    setFxLevel(DEFAULT_FX_LEVEL);
+    chooseTheme(DEFAULT_THEME_PREFERENCE);
+    setConfirmingReset(false);
+  }
+
+  const reduced = prefersReducedMotion();
+  const effectiveLevel = effectiveFxLevel(fxLevel, reduced);
+  const sectionId = (k: string) => `${panelId}-${k}`;
+
   return (
     <div className={styles.wrap}>
       <Button
@@ -83,68 +107,87 @@ export function SettingsPopover() {
       </Button>
       {open && (
         <div ref={panelRef} id={panelId} className={styles.panel} role="region" aria-label={t('producto:settings.open')}>
-          <Group label={t('producto:settings.theme')}>
-            {THEMES.map((th) => (
-              <button key={th} type="button" className={styles.segBtn} aria-pressed={theme === th} onClick={() => chooseTheme(th)}>
-                {t(`producto:settings.themes.${th}`)}
-              </button>
-            ))}
-          </Group>
-          <Group label={t('producto:settings.language')}>
-            {(['es', 'en'] as const).map((l) => (
-              <button key={l} type="button" className={styles.segBtn} aria-pressed={language === l} onClick={() => chooseLanguage(l)}>
-                {l.toUpperCase()}
-              </button>
-            ))}
-          </Group>
-          <Group label={t('producto:settings.fx')}>
-            {LEVELS.map((n) => (
-              <button
-                key={n}
-                type="button"
-                className={styles.segBtn}
-                aria-pressed={fxLevel === n}
-                aria-label={`${n} · ${t(`producto:settings.fxLevels.${n}`)}`}
-                onClick={() => setFxLevel(n)}
-              >
-                {n}
-              </button>
-            ))}
-          </Group>
-          <p className={styles.note}>{t('producto:settings.fxNote')}</p>
-          <Switch
-            label={t('producto:fx.sound')}
-            on={soundEnabled}
-            onToggle={() => { const was = soundEnabled; toggleSound(); if (!was) preview('sound'); }}
-          />
-          <Switch
-            label={t('producto:fx.haptics')}
-            on={hapticEnabled}
-            onToggle={() => { const was = hapticEnabled; toggleHaptic(); if (!was) preview('haptic'); }}
-          />
+          <section className={styles.section} aria-labelledby={sectionId('appearance')}>
+            <h3 id={sectionId('appearance')} className={styles.title}>{t('producto:settings.sections.appearance')}</h3>
+            <div className={styles.group}>
+              <span id={sectionId('theme')} className={styles.label}>{t('producto:settings.theme')}</span>
+              <Segmented
+                labelledBy={sectionId('theme')}
+                value={theme}
+                onChange={chooseTheme}
+                options={THEMES.map((th) => ({ value: th, label: t(`producto:settings.themes.${th}`) }))}
+              />
+            </div>
+            <div className={styles.group}>
+              <span id={sectionId('lang')} className={styles.label}>{t('producto:settings.language')}</span>
+              <Segmented
+                labelledBy={sectionId('lang')}
+                value={language}
+                onChange={chooseLanguage}
+                options={LANGS.map((l) => ({ value: l, label: l.toUpperCase() }))}
+              />
+            </div>
+          </section>
+          <section className={styles.section} aria-labelledby={sectionId('visual')}>
+            <h3 id={sectionId('visual')} className={styles.title}>{t('producto:settings.sections.visual')}</h3>
+            <div className={styles.group}>
+              <span id={sectionId('fx')} className={styles.label}>{t('producto:settings.fx')}</span>
+              <Segmented
+                labelledBy={sectionId('fx')}
+                value={fxLevel}
+                onChange={setFxLevel}
+                options={LEVELS.map((n) => ({ value: n, label: String(n), ariaLabel: `${n} · ${t(`producto:settings.fxLevels.${n}`)}` }))}
+              />
+            </div>
+            <p className={styles.note}>
+              <strong>{t(`producto:settings.fxLevels.${effectiveLevel}`)}.</strong> {t(`producto:settings.fxDescriptions.${effectiveLevel}`)}
+            </p>
+            {reduced && <p className={styles.notice} role="note">{t('producto:settings.reducedMotion')}</p>}
+          </section>
+          <section className={styles.section} aria-labelledby={sectionId('feedback')}>
+            <h3 id={sectionId('feedback')} className={styles.title}>{t('producto:settings.sections.feedback')}</h3>
+            <Switch
+              label={t('producto:fx.sound')}
+              on={soundEnabled}
+              onToggle={() => { const was = soundEnabled; toggleSound(); if (!was) preview('sound'); }}
+            />
+            {hapticsSupported() && (
+              <Switch
+                label={t('producto:fx.haptics')}
+                on={hapticEnabled}
+                onToggle={() => { const was = hapticEnabled; toggleHaptic(); if (!was) preview('haptic'); }}
+              />
+            )}
+          </section>
+          <section className={styles.section} aria-labelledby={sectionId('info')}>
+            <h3 id={sectionId('info')} className={styles.title}>{t('producto:settings.sections.info')}</h3>
+            <ul className={styles.links}>
+              <li><a className={styles.link} href="/landing#faq">{t('producto:settings.info.faq')}</a></li>
+              <li><a className={styles.link} href="/privacy">{t('producto:settings.info.privacy')}</a></li>
+              <li><a className={styles.link} href="/terms">{t('producto:settings.info.terms')}</a></li>
+            </ul>
+          </section>
+          <div className={styles.reset}>
+            {confirmingReset ? (
+              <div role="alertdialog" aria-labelledby={sectionId('resetMsg')} className={styles.confirm}>
+                <p id={sectionId('resetMsg')} className={styles.note}>{t('producto:settings.reset.confirm')}</p>
+                <div className={styles.confirmActions}>
+                  <Button type="button" variant="secondary" size="sm" onClick={() => setConfirmingReset(false)}>
+                    {t('producto:settings.reset.cancel')}
+                  </Button>
+                  <Button type="button" variant="primary" size="sm" onClick={resetDefaults}>
+                    {t('producto:settings.reset.yes')}
+                  </Button>
+                </div>
+              </div>
+            ) : (
+              <Button type="button" variant="secondary" size="sm" full onClick={() => setConfirmingReset(true)}>
+                {t('producto:settings.reset.action')}
+              </Button>
+            )}
+          </div>
         </div>
       )}
-    </div>
-  );
-}
-
-function Group({ label, children }: { label: string; children: React.ReactNode }) {
-  const id = useId();
-  return (
-    <div className={styles.group}>
-      <span id={id} className={styles.label}>{label}</span>
-      <div className={styles.seg} role="group" aria-labelledby={id}>{children}</div>
-    </div>
-  );
-}
-
-function Switch({ label, on, onToggle }: { label: string; on: boolean; onToggle: () => void }) {
-  return (
-    <div className={styles.switchRow}>
-      <span>{label}</span>
-      <button type="button" role="switch" aria-checked={on} aria-label={label} className={styles.toggle} onClick={onToggle}>
-        <span className={styles.knob} aria-hidden="true" />
-      </button>
     </div>
   );
 }

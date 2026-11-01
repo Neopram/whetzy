@@ -16,10 +16,8 @@ const SRC = join(__dirname, '..');
 const PROPIOS: Record<string, Record<string, string>> = {
   'components/common/QuestionCard.tsx': { tile: 'baldosa de opción del patrón A (aria-pressed, teclas 1–9; 52.2a, 53.4)' },
   'components/landing/HeroQuizDemo.tsx': { demoOption: 'opción de respuesta de la demo del hero (data-state según acierto, ADR-80 §E)' },
-  'components/layout/SettingsPopover.tsx': {
-    segBtn: 'segmento de tema, idioma o efectos (aria-pressed)',
-    toggle: 'interruptor de sonido o vibración (role=switch)',
-  },
+  'components/common/Segmented.tsx': { segBtn: 'segmento de un selector (aria-pressed): tema, idioma, efectos' },
+  'components/common/Switch.tsx': { toggle: 'interruptor (role=switch)' },
   'components/tracks/SkillNode.tsx': { node: 'nodo de skill del camino (aria-pressed)' },
   'components/admin/AdminTabs.tsx': { tab: 'pestaña del espacio de trabajo', seg: 'segmento de filtro (aria-pressed)' },
   'components/admin/ContentStudio.tsx': { fileRow: 'fila pulsable de un fichero de contenido (aria-current)', itemRow: 'fila pulsable de un elemento del fichero (aria-current)' },

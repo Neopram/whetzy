@@ -5,15 +5,36 @@
  * vibración. Escape o un clic fuera lo cierran y el foco vuelve al engranaje.
  */
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { cleanup, fireEvent, render, screen } from '@testing-library/react';
+import { cleanup, fireEvent, render, screen, within } from '@testing-library/react';
 import i18n from '../i18n';
 import { SettingsPopover } from '../components/layout/SettingsPopover';
 import { useAppStore } from '../stores/useAppStore';
 import * as fx from '../lib/feedbackFx';
+import { DEFAULT_FX_LEVEL } from '../lib/fxLevel';
+import { DEFAULT_THEME_PREFERENCE } from '../theme';
 
 afterEach(() => { cleanup(); localStorage.clear(); });
+function mockReducedMotion(on: boolean) {
+  window.matchMedia = ((q: string) => ({
+    matches: on && q.includes('prefers-reduced-motion'),
+    media: q, onchange: null,
+    addEventListener: () => {}, removeEventListener: () => {}, addListener: () => {}, removeListener: () => {}, dispatchEvent: () => false,
+  })) as unknown as typeof window.matchMedia;
+}
+const originalMatchMedia = window.matchMedia;
+const originalVibrate = Object.getOwnPropertyDescriptor(navigator, 'vibrate');
+function setVibrate(supported: boolean) {
+  Object.defineProperty(navigator, 'vibrate', { value: supported ? () => true : undefined, configurable: true });
+}
+
+afterEach(() => {
+  window.matchMedia = originalMatchMedia;
+  if (originalVibrate) Object.defineProperty(navigator, 'vibrate', originalVibrate);
+  else delete (navigator as unknown as Record<string, unknown>).vibrate;
+});
 beforeEach(async () => {
   await i18n.changeLanguage('es');
+  setVibrate(true);
   useAppStore.setState({ fxLevel: 3, soundEnabled: true, hapticEnabled: true, language: 'es' });
 });
 
@@ -98,5 +119,93 @@ describe('SettingsPopover', () => {
     const gear = screen.getByRole('button', { name: 'Ajustes' });
     expect(gear).toHaveAttribute('aria-expanded', 'false');
     expect(document.activeElement).toBe(gear);
+  });
+
+  it('cuatro secciones con título, en orden', () => {
+    render(<SettingsPopover />);
+    open();
+    const titles = screen.getAllByRole('heading', { level: 3 }).map((h) => h.textContent);
+    expect(titles).toEqual(['Apariencia', 'Experiencia visual', 'Sonido y vibración', 'Información']);
+    expect(within(screen.getByRole('region', { name: 'Apariencia' })).getByRole('group', { name: 'Idioma' })).toBeInTheDocument();
+    expect(within(screen.getByRole('region', { name: 'Experiencia visual' })).getByRole('group', { name: 'Efectos' })).toBeInTheDocument();
+  });
+
+  it('describe el nivel de efectos actual y cambia con él', () => {
+    render(<SettingsPopover />);
+    open();
+    expect(screen.getByText(/Pulsos y chispas en los logros/)).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: '0 · Nada' }));
+    expect(screen.getByText('Nada se mueve.')).toBeInTheDocument();
+  });
+
+  it('sin «reducir movimiento» no hay aviso', () => {
+    mockReducedMotion(false);
+    render(<SettingsPopover />);
+    open();
+    expect(screen.queryByText(/pide menos movimiento/)).toBeNull();
+  });
+
+  it('con «reducir movimiento» avisa del tope en 1 y la descripción no promete más', () => {
+    mockReducedMotion(true);
+    render(<SettingsPopover />);
+    open();
+    expect(screen.getByText('Tu dispositivo pide menos movimiento: los efectos se limitan al nivel 1.')).toBeVisible();
+    expect(screen.queryByText(/chispas/i)).toBeNull();
+    expect(screen.getByText('Solo cambian los colores, sin movimiento.')).toBeInTheDocument();
+  });
+
+  it('la vibración se muestra solo si el aparato la soporta', () => {
+    setVibrate(false);
+    const { unmount } = render(<SettingsPopover />);
+    open();
+    expect(screen.getByRole('switch', { name: 'Sonidos' })).toBeInTheDocument();
+    expect(screen.queryByRole('switch', { name: 'Vibración' })).toBeNull();
+    unmount();
+    setVibrate(true);
+    render(<SettingsPopover />);
+    open();
+    expect(screen.getByRole('switch', { name: 'Vibración' })).toBeInTheDocument();
+  });
+
+  it('Información: solo enlaces a rutas reales y sin versión inventada', () => {
+    render(<SettingsPopover />);
+    open();
+    const info = screen.getByRole('region', { name: 'Información' });
+    const hrefs = within(info).getAllByRole('link').map((a) => a.getAttribute('href'));
+    expect(hrefs).toEqual(['/landing#faq', '/privacy', '/terms']);
+    expect(info.textContent).not.toMatch(/\bv?\d+\.\d+/);
+  });
+
+  it('Restaurar valores: pide confirmación en el panel y no cambia nada hasta confirmar', () => {
+    const confirmSpy = vi.spyOn(window, 'confirm');
+    useAppStore.setState({ fxLevel: 0, soundEnabled: false, hapticEnabled: false });
+    render(<SettingsPopover />);
+    open();
+    fireEvent.click(screen.getByRole('button', { name: 'Claro' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Restaurar valores' }));
+    expect(screen.getByRole('alertdialog')).toHaveTextContent('El idioma no cambia');
+    expect(useAppStore.getState().fxLevel).toBe(0);
+    fireEvent.click(screen.getByRole('button', { name: 'Cancelar' }));
+    expect(screen.queryByRole('alertdialog')).toBeNull();
+    expect(useAppStore.getState().fxLevel).toBe(0);
+    expect(confirmSpy).not.toHaveBeenCalled();
+    confirmSpy.mockRestore();
+  });
+
+  it('Restaurar valores: confirmar vuelve a los valores por defecto reales, salvo el idioma', () => {
+    useAppStore.setState((s) => ({ fxLevel: 0, soundEnabled: false, hapticEnabled: false, language: 'en', user: { ...s.user, language: 'en' } }));
+    render(<SettingsPopover />);
+    open();
+    fireEvent.click(screen.getByRole('button', { name: 'Claro' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Restaurar valores' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Restaurar' }));
+    const st = useAppStore.getState();
+    expect(st.fxLevel).toBe(DEFAULT_FX_LEVEL);
+    expect(st.soundEnabled).toBe(true);
+    expect(st.hapticEnabled).toBe(true);
+    expect(st.language).toBe('en');
+    expect(document.documentElement.getAttribute('data-theme')).toBe(DEFAULT_THEME_PREFERENCE);
+    expect(screen.getByRole('button', { name: 'Oscuro' })).toHaveAttribute('aria-pressed', 'true');
+    expect(screen.queryByRole('alertdialog')).toBeNull();
   });
 });
