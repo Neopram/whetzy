@@ -62,3 +62,51 @@ autónomo, marketplace, emisión ampliada de credenciales y LMS empresarial. Sol
 ## Reglas que no cambian
 Nunca `master` ni `--no-verify`; un bloque, una rama y un PR; solo el dueño fusiona; sin avanzar sin informe;
 no declarar ejecutado lo solo inspeccionado; no inventar datos históricos, métricas ni resultados.
+
+## Órdenes de cierre y orden de fusión (2026-11-01)
+
+El dueño delegó el cierre en la sesión coordinadora. Estas órdenes no autorizan fusionar: `master` es solo del
+dueño (ADR-45). Los GitHub Actions no asignan runner desde ~17:03 UTC (H.66, `runner_id: 0`): **la única evidencia
+es la puerta local** (nivel 1 y nivel 2, uno cada vez). No se vuelve a lanzar un run para «ver si ahora sí».
+
+### Reparto de modelos (ADR-52/59)
+- **Haiku 4.5:** leer salidas de nivel 2, inventariar diffs, listar conflictos, contar filas. Nada que se escriba para el alumno.
+- **Sonnet 5:** autoría, revisión adversaria (§7), corrector, resolución de conflictos de código. El §7 lo hace un agente distinto del que escribió.
+- **Nunca** Fable ni Opus 4.x. Ningún identificador de modelo en commits, PR ni código.
+
+### Órdenes por sesión
+1. **whetzy-3a (coordinadora):** abrir el PR de `docs/API.md` (rama `-api-md`); repetir el nivel 2 de #375 en `54ae25e6`;
+   tras #366 en master, fusionar master en #397 y resolver `content.py`; tras #375, actualizar #377 (CHANGELOG, STATUS,
+   ledger); rehacer #382 (ADR ≥ 96) y #385 cuando entre #394; filas 55.x de huecos solo cuando el dueño cierre C-01.
+2. **funny-clarke (#366):** mantener la rama al día con master; test del bloqueo consultivo de la purga (B6, sin probar);
+   repetir el nivel 2 y separar por nombre los 4 fallos de master; dejar escritas las decisiones del dueño (§3 del plan).
+3. **Panel (#398, 54.1):** nivel 2 sobre la cabeza actual; ejecutar la migración contra un Postgres desechable
+   (subida, bajada, subida); tras #366, re-apuntar `down_revision`, 75 → 76 y las tres líneas HEAD. `llm_prices.json` sigue
+   vacío hasta tener precio con fuente y fecha. 54.2 no empieza hasta fusionar 54.1 y haber datos.
+4. **dreamy-faraday (#394 y serie 53):** nivel 2 local de #394 (el e2e con backend es la única prueba de que el CLS
+   desaparece); numerar sus ADR desde el 96; no tocar UI de otras sesiones.
+5. **Duelos (#365):** fusionar master (va ~160 commits atrás), nivel 2 en la cabeza actual y marcar listo si sale verde;
+   la carrera de `get_or_create_current_entry` (500 en `/league/current`) va en un PR aparte.
+6. **Haiku Plan C (contenido):** opción B (Sonnet revisando todo lo escrito), porque ADR-52/59 exige revisión
+   adversaria completa de Sonnet 5 y los pilotos de Haiku ya superaron el umbral de 3 `blocker`/`major` [Likely: no he
+   leído su informe]. Si el dueño prefiere A o C, manda el dueño.
+7. **Proximidad a lanzamiento:** publicar en #89 su estado y sus PRs; esta sesión no tiene datos suyos.
+8. **#183 (marketplace, S1):** 763 commits atrás y sesión archivada; propuesta: cerrarlo y rehacerlo desde master si
+   sigue haciendo falta. Lo decide el dueño.
+
+### Orden de fusión propuesto
+Medido el 2026-11-01 con `git merge-tree` simulando cada fusión sobre `master` `202f9293` (sin CI de GitHub):
+
+| # | PR | Por qué ahora | Tras fusionar, quién actualiza |
+|---|---|---|---|
+| 1 | #392 payouts | Solo `backend/`; nivel 2 verde, 3 §7 CONFIRMADA; sin conflicto con nada | — |
+| 2 | #366 ciclo de vida de cuenta | Fija la cabeza de Alembic. Sin conflicto con master. **Antes: decisiones C-03 y las del §3 del plan.** Nivel 2 rojo solo por 4 fallos que ya están en master | #398, #397, #375 |
+| 3 | #394, #365 | Sin conflicto con #366 ni #392 | — |
+| 4 | #390 docs serie 55 | Sin conflicto; antes de que otros toquen el ledger | #375, #377 |
+| 5 | #375 PCEP | Conflicto solo en `AUTONOMOUS_STATE.md` (cifras); lo resuelve la coordinadora | #377 |
+| 6 | #398 (54.1) | Tras #366: choca en `CLAUDE.md`, `AUTONOMOUS_STATE.md` y `RUNBOOK.md` (las tres líneas HEAD) | Panel |
+| 7 | #397 auditoría | Tras #366: conflicto en `content.py` | coordinadora |
+| 8 | #377 AZ-900 | Tras #375: conflicto en ledger, CHANGELOG y STATUS | coordinadora |
+
+No fusionar aún: #382 y #385 (rehacer tras #394), #183 (propuesta de cierre). El conflicto en un PR lo resuelve la
+sesión dueña con un merge de `master` (nunca reescribir historia); no se fusiona nada con un conflicto abierto.
