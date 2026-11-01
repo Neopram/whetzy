@@ -4027,3 +4027,20 @@ Rama `claude/youthful-allen-i8k7zb-auditoria-tracks`, desde `origin/master` (no 
     `--le-card`);
   - poner Inter y el dorado de nuevo da 2 en rojo.
 - **Coordinación:** aviso a `youthful-allen` por mensaje de que esta sesión toca los tokens y las fuentes.
+
+## 2026-11-01 — 53.20: biblioteca v3 (ADR-93)
+
+- **Las maquetas v3 del dueño** pasan de `frontend/` a `docs/design/neon/v3/`, con los nombres
+  `40-panel-inicio-escritorio.png`, `41-…` y `42-…`. Son los mismos que usa la rama `neon-v3` de `youthful-allen`.
+- **`scripts/iconos/extraer_v3.sh`** extrae de la hoja `42`:
+  - **32 objetos 3D** a `public/arte/piezas/`, a 400 px y con alfa. Las cajas salen de detectar cada objeto por
+    columnas de brillo. Los que ya existían no se repiten: cubos de cristal, tuberías y nube con rayo.
+  - **65 iconos de interfaz** en 9 familias (`nav_`, `estado_`, `cert_`, `ruta_`, `quiz_`, `contenido_`, `plan_`,
+    `social_`, `admin_`) a `public/iconos/v3/`. Las flechas anterior y siguiente no se extraen.
+  - El texto de las hojas no se copia: trae errores.
+- **Registrado:** `DecorPieceName` sube a 62 piezas y aparece `IconV3` con sus 65 iconos.
+- **Guarda `iconosPropios`:**
+  - la regla de procedencia cubre ahora `v2` y `v3` (`v2` no estaba cubierta);
+  - test nuevo de que `IconV3` y el disco coinciden;
+  - quitar un icono la pone en rojo.
+- **Comprobado:** `tsc` 0; `iconosPropios` 11/11; hojas de contactos de los dos lotes revisadas a ojo.
