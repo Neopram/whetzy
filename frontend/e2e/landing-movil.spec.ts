@@ -15,7 +15,8 @@ const MOCK = {
   es: 'Pregunta real del catálogo de AWS Cloud Practitioner (CLF-C02)',
   en: 'A real question from the AWS Cloud Practitioner (CLF-C02) catalogue',
 };
-const CTA = { es: 'Crea tu cuenta y haz la prueba de nivel', en: 'Create your account and take the placement test' };
+// 53.21 (ADR-94): el botón principal del hero es «Empieza gratis»; la prueba de nivel se anuncia en la nota de debajo.
+const CTA = { es: 'Empieza gratis', en: 'Start free' };
 
 for (const lang of ['es', 'en'] as const) test(`390 px (${lang}): la vista previa del producto empieza en la primera pantalla`, async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
@@ -42,7 +43,8 @@ for (const lang of ['es', 'en'] as const) test(`390 px (${lang}): la vista previ
   // Lo que ya había arriba sigue arriba: titular y CTA antes que la vista previa.
   const h1 = await page.locator('[data-lcp="hero"]').boundingBox();
   expect(h1!.y).toBeLessThan(box!.y);
-  const cta = await page.getByRole('link', { name: CTA[lang] }).first().boundingBox();
+  // El hero es la primera <section>: la barra también tiene «Empieza gratis» y saldría primero.
+  const cta = await page.locator('section').first().getByRole('link', { name: CTA[lang] }).first().boundingBox();
   expect(cta!.y + cta!.height).toBeLessThanOrEqual(844);
 
   // Las cifras del hero siguen ahí, debajo de la vista previa.

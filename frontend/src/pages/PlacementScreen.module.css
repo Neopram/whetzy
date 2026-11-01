@@ -136,7 +136,9 @@
 }
 
 .dotDone {
-  background: var(--le-cta-bg);
+  /* 53.22 (CI e2e `entrada`): el punto lleno tiene color de fondo de verdad; el degradado va encima. */
+  background-color: var(--le-brand);
+  background-image: var(--le-cta-bg);
 }
 
 .headerLabel {

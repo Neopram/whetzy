@@ -69,6 +69,28 @@ export function IconV2({ name, ...rest }: IconProps & { name: IconV2Name }) {
   return <Img src={`/iconos/v2/${name}.webp`} {...rest} />;
 }
 
+// 53.20 (ADR-93): los iconos de interfaz v3, en 9 familias (nav_, estado_, cert_, ruta_, quiz_,
+// contenido_, plan_, social_, admin_), de docs/design/neon/v3/42-biblioteca-iconos-y-objetos-b.png
+// (scripts/iconos/extraer_v3.sh).
+export type IconV3Name =
+  | 'admin_base_datos' | 'admin_dashboard' | 'admin_eliminar' | 'admin_filtros' | 'admin_logs'
+  | 'admin_reportes' | 'admin_seguridad' | 'admin_usuarios' | 'cert_certificacion' | 'cert_certificado'
+  | 'cert_compartir' | 'cert_insignia' | 'cert_qr' | 'contenido_codigo' | 'contenido_documento'
+  | 'contenido_leccion' | 'contenido_material' | 'contenido_tutor' | 'contenido_video' | 'estado_cargando'
+  | 'estado_completado' | 'estado_destacado' | 'estado_en_curso' | 'estado_pendiente' | 'estado_progreso'
+  | 'estado_racha' | 'estado_xp' | 'nav_ajustes' | 'nav_avisos' | 'nav_inicio' | 'nav_practicar'
+  | 'nav_ranking' | 'nav_rutas' | 'nav_yo' | 'plan_creditos' | 'plan_descuento' | 'plan_pago' | 'plan_plan'
+  | 'plan_promax' | 'plan_promocion' | 'plan_seguridad' | 'plan_tarjeta' | 'quiz_correcta'
+  | 'quiz_cronometro' | 'quiz_incorrecta' | 'quiz_marcar' | 'quiz_pregunta' | 'quiz_resultados'
+  | 'quiz_temporizador' | 'ruta_avance' | 'ruta_bloqueada' | 'ruta_dependencia' | 'ruta_desbloqueada'
+  | 'ruta_habilidad' | 'ruta_maestria' | 'ruta_objetivo' | 'ruta_ruta' | 'social_chat' | 'social_compartir'
+  | 'social_duelos' | 'social_equipo' | 'social_favorito' | 'social_ranking' | 'social_seguidores'
+  | 'social_usuarios';
+
+export function IconV3({ name, ...rest }: IconProps & { name: IconV3Name }) {
+  return <Img src={`/iconos/v3/${name}.webp`} {...rest} />;
+}
+
 export function StateIcon({ name, ...rest }: IconProps & { name: StateIconName }) {
   return <Img src={`/iconos/estados/${name}.webp`} {...rest} />;
 }

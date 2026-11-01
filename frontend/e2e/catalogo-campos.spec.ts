@@ -34,11 +34,13 @@ for (const width of [390, 1280]) {
     await page.screenshot({ path: `${SHOTS}/seguridad-es-${width}.png`, fullPage: true });
     await axe0(page);
 
-    await page.getByRole('tab', { name: /Certificaciones/ }).click();
+    // 53.18 (decisión del dueño): una sola fila de filtros que se excluyen; «Certificaciones» suelta el campo.
+    await fields.getByRole('button', { name: /^Certificaciones$/ }).click();
+    await expect(fields.getByRole('button', { name: /^Certificaciones$/ })).toHaveAttribute('aria-pressed', 'true');
+    await expect(fields.getByRole('button', { name: /Seguridad y redes/ })).toHaveAttribute('aria-pressed', 'false');
     const certs = page.locator('[class*="catalogue_"] > li');
     await expect(certs.first()).toBeVisible();
-    expect(await certs.count()).toBeLessThan(security);
-    await expect(fields.getByRole('button', { name: /Desarrollo de software/ })).toHaveCount(0);
+    expect(await certs.count()).toBeLessThan(total);
     await page.screenshot({ path: `${SHOTS}/seguridad-certificaciones-es-${width}.png`, fullPage: true });
     await axe0(page);
   });
