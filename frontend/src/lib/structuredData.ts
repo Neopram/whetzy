@@ -5,7 +5,6 @@
  * valoraciones ni número de usuarios: no hay datos reales que darlos (30.1).
  * El plan Creador no sale: su precio no se publica en la landing (D-7).
  */
-import { CATALOG_TRACKS } from './catalog';
 import { PRO_MAX_MONTHLY_USD, PRO_MONTHLY_USD } from './plans';
 
 export const SITE_URL = 'https://whetzy.com';
@@ -14,13 +13,13 @@ type Lang = 'es' | 'en';
 
 const TEXT = {
   es: {
-    description: `Práctica adaptativa para certificaciones y programación, en español e inglés: ${CATALOG_TRACKS} rutas, repaso espaciado y preparación por dominio del examen.`,
+    description: `Práctica adaptativa para certificaciones y programación, en español e inglés: rutas de estudio, repaso espaciado y preparación por dominio del examen.`,
     free: 'Gratis',
     pro: 'Pro (mensual)',
     proMax: 'Pro Max (mensual)',
   },
   en: {
-    description: `Adaptive practice for certifications and programming, in English and Spanish: ${CATALOG_TRACKS} tracks, spaced repetition and readiness by exam domain.`,
+    description: `Adaptive practice for certifications and programming, in English and Spanish: study tracks, spaced repetition and readiness by exam domain.`,
     free: 'Free',
     pro: 'Pro (monthly)',
     proMax: 'Pro Max (monthly)',

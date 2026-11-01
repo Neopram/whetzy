@@ -34,4 +34,21 @@ describe('landing: titular, arte único y bandera iluminada', () => {
     expect(regla('.langBtn.active svg')).toMatch(/drop-shadow/);
     expect(regla('.langBtn svg')).toMatch(/opacity:\s*0\.5/);
   });
+
+  it('la portada no publica cifras del banco ni de las rutas (ADR-98)', () => {
+    const tsx = src('pages/LandingScreen.tsx');
+    expect(tsx).not.toMatch(/CATALOG_(QUESTIONS|TRACKS)/);
+    expect(tsx).not.toContain('heroStats');
+    expect(src('lib/structuredData.ts')).not.toMatch(/CATALOG_(QUESTIONS|TRACKS)/);
+    expect(css).not.toContain('heroStats');
+    for (const lng of ['es', 'en']) {
+      const l = comun(lng).landing;
+      expect(l.badge).not.toMatch(/\{\{|\d/);
+      const conPerks = Object.values(l).filter((v): v is { perks: string[] } => Array.isArray((v as { perks?: unknown })?.perks));
+      expect(conPerks.length).toBeGreaterThanOrEqual(3);
+      for (const plan of conPerks) {
+        for (const perk of plan.perks) expect(perk).not.toMatch(/\{\{(tracks|questions)\}\}/);
+      }
+    }
+  });
 });
