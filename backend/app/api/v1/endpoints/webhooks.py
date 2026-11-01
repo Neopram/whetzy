@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import logging
+import uuid
 from datetime import UTC, datetime
 from typing import Any
 
@@ -37,17 +38,26 @@ async def handle_payout_completed(
     if not payout_id or not instructor_id:
         logger.warning("Missing payout_id or instructor_id in payout.completed")
         return
+    try:
+        payout_uuid = uuid.UUID(str(payout_id))
+        instructor_uuid = uuid.UUID(str(instructor_id))
+    except ValueError:
+        logger.warning("payout.completed con ids inválidos: %r / %r", payout_id, instructor_id)
+        return
 
-    # Find payout by ID (assume event includes our payout ID)
+    # Por el id del pago, no «el que esté processing de ese instructor» (54.4): con dos
+    # pagos a la vez se cerraba el que saliera primero. El instructor del evento debe
+    # coincidir con el dueño del pago.
     payout = await db.scalar(
         select(InstructorPayout).where(
-            InstructorPayout.instructor_id == instructor_id,
+            InstructorPayout.id == payout_uuid,
+            InstructorPayout.instructor_id == instructor_uuid,
             InstructorPayout.status == "processing",
         )
     )
 
     if not payout:
-        logger.warning("No processing payout found for instructor %s", instructor_id)
+        logger.warning("No processing payout %s found for instructor %s", payout_id, instructor_id)
         return
 
     # Update payout status
