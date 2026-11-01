@@ -373,6 +373,12 @@ GET  /admin/content/studio/tree         → ficheros de content/{questions,lesso
 GET  /admin/content/studio/file         → los elementos de un fichero + su validación estructural 🔒 owner+2FA — ?path=questions/…json; 404 si sale de content/
 ```
 
+### Academic Intelligence (Slice 5)
+```
+GET  /admin/academic/calibration         → BKT y Elo frente a las respuestas reales: {bkt|elo: {n, users, brier, ece, auc, enough, bins[]}} 🔒 owner+2FA — `enough=false` por debajo de CALIBRATION_MIN_*; sin ids de personas
+GET  /admin/academic/questions           → las 50 preguntas (≥ 30 respuestas) cuyo acierto más se aparta de `expected_p`, con el acierto por `question_version` 🔒 owner+2FA
+```
+
 ### Correo (H.30)
 ```
 GET  /admin/email/status                 → {provider, configured, from, …} 🔒 owner — si el correo sale y por dónde; nunca devuelve la clave

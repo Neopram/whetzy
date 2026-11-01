@@ -6,6 +6,7 @@ from fastapi import APIRouter
 
 from app.api.v1.endpoints import (
     admin,
+    admin_academic,
     admin_moderation,
     admin_studio,
     admin_users,
@@ -66,6 +67,7 @@ api_router.include_router(analytics.router, prefix="/analytics", tags=["analytic
 api_router.include_router(billing.router, prefix="/billing", tags=["billing"])
 api_router.include_router(push.router, prefix="/push", tags=["push"])
 api_router.include_router(admin.router, prefix="/admin", tags=["admin"])
+api_router.include_router(admin_academic.router, prefix="/admin/academic", tags=["admin"])
 api_router.include_router(admin_studio.router, prefix="/admin/content/studio", tags=["admin"])
 api_router.include_router(admin_users.router, prefix="/admin/users", tags=["admin"])
 api_router.include_router(admin_users.log_router, prefix="/admin/action-log", tags=["admin"])

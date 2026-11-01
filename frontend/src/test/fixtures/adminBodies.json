@@ -549,6 +549,34 @@
           "validation": { "checked": true, "reason": null, "issues": [] }
         }
       ]
+    },
+    "/admin/academic/calibration": {
+      "min_responses": 3000,
+      "min_users": 30,
+      "bkt": {
+        "n": 412, "users": 9, "brier": 0.2143, "ece": 0.0612, "auc": 0.6781, "enough": false,
+        "bins": [{ "lo": 0.3, "hi": 0.4, "n": 150, "predicted": 0.352, "observed": 0.401 }, { "lo": 0.6, "hi": 0.7, "n": 262, "predicted": 0.644, "observed": 0.611 }]
+      },
+      "elo": {
+        "n": 388, "users": 9, "brier": 0.2051, "ece": 0.0447, "auc": 0.7012, "enough": false,
+        "bins": [{ "lo": 0.4, "hi": 0.5, "n": 120, "predicted": 0.455, "observed": 0.483 }, { "lo": 0.7, "hi": 0.8, "n": 268, "predicted": 0.742, "observed": 0.731 }]
+      }
+    },
+    "/admin/academic/questions": {
+      "min_responses": 30,
+      "questions_with_responses": 214,
+      "questions_eligible": 12,
+      "questions_multi_version": 3,
+      "questions": [
+        {
+          "question_id": "q010101001", "skill_id": "sk010101", "content_version": 2, "elo_rating": 1431.5, "elo_updates": 64,
+          "n": 64, "accuracy": 0.8125, "expected": 0.5412, "gap": 0.2713, "mean_time_ms": 9800,
+          "versions": [
+            { "version": 1, "n": 40, "accuracy": 0.75 },
+            { "version": 2, "n": 24, "accuracy": 0.9167 }
+          ]
+        }
+      ]
     }
   }
 }

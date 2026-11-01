@@ -146,6 +146,19 @@ async def test_with_data_every_field_and_every_list_element_has_its_type(
         LoginAttempt(email=user.email, ip="192.0.2.2", success=False, created_at=now)
         for _ in range(LOCKOUT_MIN_FAILURES)
     ]
+    # Academic Intelligence (Slice 5): una pregunta solo se lista con ≥ 30 respuestas con `expected_p`.
+    seeded += [
+        Response(
+            session_id=session.id,
+            question_id=content_seed["question_id"],
+            correct=True,
+            grade=3,
+            response_time_ms=4000,
+            expected_p=0.6,
+            p_known_before=0.4,
+        )
+        for _ in range(30)
+    ]
     db_session.add_all(seeded)
     await db_session.commit()
 
