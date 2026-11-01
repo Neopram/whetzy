@@ -5,6 +5,22 @@ Versioning: [Semantic Versioning](https://semver.org/)
 
 ---
 
+## [Unreleased] — 2026-11-01 (Panel del dueño: Command Center)
+
+**ES**
+
+- El panel de administración es ahora un escritorio de ventanas, con paleta de comandos (Ctrl/⌘ K) y enlaces directos a cada sección. Solo lo ve el dueño.
+- Contenido: se puede explorar el banco, validarlo, verlo como lo vería el alumno y preparar una corrección como parche descargable. El panel no guarda ni publica nada.
+- Nueva sección de calibración del motor y de preguntas por versión; cuando hay pocos datos, lo dice.
+- Todas las secciones del panel exigen la verificación en dos pasos.
+
+**EN**
+
+- The admin panel is now a desktop of windows, with a command palette (Ctrl/⌘ K) and direct links to each section. Only the owner sees it.
+- Content: the question bank can be explored, validated, previewed the way a learner sees it, and a fix can be prepared as a downloadable patch. The panel saves and publishes nothing.
+- New section on engine calibration and on questions by version; when there is little data, it says so.
+- Every section of the panel requires two-step verification.
+
 ## [Unreleased] — 2026-11-01 (Pulidos de accesibilidad)
 
 **ES**

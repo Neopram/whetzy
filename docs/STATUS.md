@@ -4118,3 +4118,12 @@ suite visual no ven, y que venían de las olas anteriores (#384, #388) y de esta
   durante la carga, no tocada por esta oleada.
 - **Nada de esto se podía ver antes:** el CI no tenía runners. Ver ahora los resultados es lo que importa; el
   comentario del PR que decía «el CI no tiene runner» ya no vale.
+
+## 2026-11-01 — Command Center fusionado (#363) y serie 54 registrada (ADR-95)
+
+- **Fusionado por el dueño** (merge `86ecfc1e`, 14:46 UTC): la Fase 0 (seis defectos del panel de administración), el escritorio de módulos en ventanas, el Content Studio (explorar, validar, previsualizar y preparar borradores como parche `git apply`; **no escribe nunca**), Academic Intelligence (calibración del motor y preguntas por versión, solo lectura) y el nivel 2 sin servidores huérfanos. Detalle y evidencia: la descripción del PR y `docs/COMMAND_CENTER.md`.
+- **Qué se vio y qué no.** CI de GitHub sobre `4839b20e`: `backend` verde (suite entera), `android` verde; `frontend` rojo solo por `check-prerender` y `e2e` con 244 pasados y 9 rojos que ya fallaban en `master`. **No se vio:** la regresión visual (el contenedor no tiene el Chromium de Playwright 1.64) ni el nivel 2 local sobre el commit final (el contenedor se reinició dos veces).
+- **Decisiones del dueño (ADR-95):** modelo B rechazado (sin permisos de escritura sobre producción ni PR desde el panel); contabilidad, SEO y experimentos pospuestos hasta tener fuentes verificables; costes de IA con instrumentación prioritaria y sin inventar precios ni históricos.
+- **Serie 54 registrada:** 54.1 (registro de llamadas a un LLM) y 54.2 (su lectura en Operación) en TODO; 54.3–54.6 en `HUMAN-BLOCKED`. El ADR-94 ya lo había tomado la serie 53 ese día, de modo que estas decisiones son el **ADR-95**.
+- **Regresión mía en `master`, corregida.** Al fusionarse, el #363 dejó `publicCopy.sinReceta` en rojo: el ADR-94 (serie 53) llegó a `master` después de la base de mi rama, y mis textos `command.*` nombran el Elo y BKT. No lo vi porque mi último vitest completo era anterior. El guard exime ahora `command` (el panel del dueño, ADR-94 #6) y un test nuevo falla si una pantalla de fuera del panel usa una clave `command.*`.
+- **Aviso:** `AUTONOMOUS_STATE.md` queda a 19 bytes de su tope de 60 KB. La próxima fila que se añada exige archivar antes algo del ledger.
