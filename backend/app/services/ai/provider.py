@@ -8,6 +8,7 @@ content-grounded fallback so the tutor endpoint always responds.
 
 from __future__ import annotations
 
+import asyncio
 import logging
 import time
 from dataclasses import dataclass
@@ -32,8 +33,9 @@ class LLMResult:
 
 
 def _count(v: Any) -> int | None:
-    """Un recuento de tokens válido (entero no negativo), o `None`. Un booleano o un texto no lo son."""
-    if isinstance(v, float) and v.is_integer():
+    """Un recuento de tokens válido (entero no negativo), o `None`. Un booleano no lo es. Un texto de solo
+    dígitos sí: es un entero inequívoco, y antes del 54.1 el cupo del tutor ya lo contaba (`int(...)`)."""
+    if isinstance(v, float) and v.is_integer() or isinstance(v, str) and v.isascii() and v.isdigit():
         v = int(v)
     return v if isinstance(v, int) and not isinstance(v, bool) and v >= 0 else None
 
@@ -267,11 +269,21 @@ class GuardedProvider:
                 logger.warning("llm_provider_unavailable provider=%s error=%s", provider.name, exc)
             except httpx.HTTPStatusError as exc:
                 status = exc.response.status_code
-                kind = "http_429" if status == 429 else "http_5xx" if status >= 500 else "http_4xx"
+                kind = (
+                    "http_429" if status == 429
+                    else "http_5xx" if status >= 500
+                    else "http_4xx" if status >= 400
+                    else "http_other"  # una redirección u otro no-2xx: no es un error del cliente
+                )
                 _note_error(provider, model, started, kind, status)
                 if status < 500 and status != 429:
                     raise
                 logger.warning("llm_provider_error provider=%s status=%s", provider.name, status)
+            except asyncio.CancelledError:
+                # Un alumno que cierra la pestaña o un timeout del servidor cancelan la llamada, y el proveedor
+                # puede haberla cobrado igualmente: se registra y se deja seguir la cancelación.
+                _note_error(provider, model, started, "cancelled", None)
+                raise
             except Exception:
                 _note_error(provider, model, started, "other", None)
                 raise

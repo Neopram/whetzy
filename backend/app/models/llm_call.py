@@ -35,7 +35,7 @@ class LLMCall(Base):
     model: Mapped[str | None] = mapped_column(String(120), nullable=True)
     # ok | error | budget_exhausted
     outcome: Mapped[str] = mapped_column(String(24), nullable=False)
-    # timeout | transport | http_429 | http_5xx | http_4xx | other (NULL si ok)
+    # timeout | transport | http_429 | http_5xx | http_4xx | http_other | cancelled | other (NULL si ok)
     error_kind: Mapped[str | None] = mapped_column(String(24), nullable=True)
     http_status: Mapped[int | None] = mapped_column(Integer, nullable=True)
     prompt_tokens: Mapped[int | None] = mapped_column(Integer, nullable=True)

@@ -17,7 +17,7 @@ import logging
 import math
 from dataclasses import dataclass
 from datetime import UTC, date, datetime
-from decimal import Decimal
+from decimal import Decimal, InvalidOperation
 from functools import lru_cache
 from pathlib import Path
 from typing import Any
@@ -27,6 +27,7 @@ logger = logging.getLogger("whetzy.llm")
 PRICES_PATH = Path(__file__).resolve().parents[2] / "data" / "llm_prices.json"
 _PER_MTOK = Decimal(1_000_000)
 _COST_PLACES = Decimal("0.00000001")  # 8 decimales, la escala de `llm_calls.cost_usd`
+_COST_LIMIT = Decimal(10) ** 4  # `Numeric(12, 8)` guarda hasta 9999,99999999: más no cabe y se perdería la fila
 
 
 @dataclass(frozen=True)
@@ -95,8 +96,14 @@ def parse_entry(raw: Any, *, today: date | None = None) -> PriceEntry | None:
     return PriceEntry(provider, model, price_in, price_out, url, verified, valid_from)
 
 
-@lru_cache(maxsize=1)
 def load_prices() -> tuple[PriceEntry, ...]:
+    """Las entradas válidas **hoy**. Se cachea por día, no para siempre: una entrada con `verified_on` de
+    mañana (UTC) se descarta hoy y vale mañana sin reiniciar el proceso."""
+    return _load(datetime.now(UTC).date())
+
+
+@lru_cache(maxsize=4)
+def _load(today: date) -> tuple[PriceEntry, ...]:
     try:
         raw = json.loads(PRICES_PATH.read_text(encoding="utf-8"))
         items = raw.get("prices", []) if isinstance(raw, dict) else []
@@ -106,7 +113,10 @@ def load_prices() -> tuple[PriceEntry, ...]:
     if not isinstance(items, list):
         logger.warning("llm_prices_not_a_list path=%s", PRICES_PATH)
         return ()
-    return tuple(e for e in (parse_entry(item) for item in items) if e is not None)
+    return tuple(e for e in (parse_entry(item, today=today) for item in items) if e is not None)
+
+
+load_prices.cache_clear = _load.cache_clear  # type: ignore[attr-defined]
 
 
 def cost_for(
@@ -127,5 +137,14 @@ def cost_for(
     if not vigentes:
         return None
     e = max(vigentes, key=lambda x: x.valid_from)
-    cost = (Decimal(prompt_tokens) * e.input_usd_per_mtok + Decimal(completion_tokens) * e.output_usd_per_mtok) / _PER_MTOK
-    return cost.quantize(_COST_PLACES), e.ref
+    try:
+        cost = (
+            Decimal(prompt_tokens) * e.input_usd_per_mtok + Decimal(completion_tokens) * e.output_usd_per_mtok
+        ) / _PER_MTOK
+        if cost >= _COST_LIMIT:
+            raise InvalidOperation("el coste no cabe en cost_usd")
+        return cost.quantize(_COST_PLACES), e.ref
+    except InvalidOperation:
+        # Un precio absurdo (o unos tokens absurdos) quita el coste de esta llamada; no se inventa uno recortado.
+        logger.warning("llm_cost_out_of_range provider=%s model=%s", provider, model)
+        return None

@@ -7,6 +7,7 @@ convierte un dato que falta en un 0, no inventa un coste, y no puede romper la r
 from __future__ import annotations
 
 import dataclasses
+from decimal import Decimal
 
 import httpx
 import pytest
@@ -21,9 +22,12 @@ URL = "https://api.test/v1"
 OK = {"choices": [{"message": {"content": " hola "}}], "usage": {"prompt_tokens": 120, "completion_tokens": 30, "total_tokens": 150}}
 
 
+_REAL_CLIENT = httpx.AsyncClient  # la clase de verdad, antes de que ningún test la sustituya
+
+
 def _http(monkeypatch: pytest.MonkeyPatch, handler):
     """Hace que `httpx.AsyncClient` hable con `handler` en vez de con la red."""
-    real = httpx.AsyncClient
+    real = _REAL_CLIENT
     calls: list[httpx.Request] = []
 
     def routed(request: httpx.Request) -> httpx.Response:
@@ -61,13 +65,30 @@ async def test_una_llamada_buena_guarda_proveedor_modelo_tokens_y_latencia(monke
     assert rec.cost_usd is None and rec.price_ref is None  # sin precio verificable, sin coste
 
 
+async def test_la_latencia_es_el_tiempo_real_de_la_llamada_en_exito_y_en_error(monkeypatch, llm_calls):
+    import time
+
+    def lento(r):
+        time.sleep(0.05)
+        return httpx.Response(200, json=OK) if r.headers["authorization"] == "Bearer k" else httpx.Response(503)
+
+    _http(monkeypatch, lento)
+    await _ask(_guarded())
+    assert llm_calls[0].latency_ms >= 45  # una `_ms` que devolviera siempre 0 no lo cumple
+    llm_calls.clear()
+    _http(monkeypatch, lambda r: (time.sleep(0.05), httpx.Response(503))[1])
+    await _ask(_guarded())
+    assert llm_calls[0].outcome == "error" and llm_calls[0].latency_ms >= 45
+
+
 @pytest.mark.parametrize(
     ("usage", "esperado"),
     [
         (None, (None, None, None)),  # la API no manda `usage`
         ({}, (None, None, None)),
         ({"total_tokens": 150}, (None, None, 150)),  # solo el total: entrada y salida no se inventan
-        ({"prompt_tokens": "120", "completion_tokens": -3, "total_tokens": True}, (None, None, None)),  # basura
+        ({"prompt_tokens": "mucho", "completion_tokens": -3, "total_tokens": True}, (None, None, None)),  # basura
+        ({"prompt_tokens": "120", "completion_tokens": "3.5", "total_tokens": "150"}, (120, None, 150)),  # dígitos sí, decimal no
         ("raro", (None, None, None)),
     ],
 )
@@ -242,10 +263,171 @@ async def test_nada_del_prompt_ni_de_la_respuesta_acaba_en_el_registro(monkeypat
 async def test_la_insercion_real_guarda_la_fila_y_respeta_el_null(monkeypatch, db_engine, db_session):
     monkeypatch.setattr(telemetry, "AsyncSessionLocal", async_sessionmaker(bind=db_engine, expire_on_commit=False))
     await telemetry._insert(telemetry.build(provider="groq", model="m", outcome="error", error_kind="timeout", latency_ms=31000))
-    await telemetry._insert(telemetry.build(provider="groq", model="m", outcome="ok", prompt_tokens=7, completion_tokens=3, total_tokens=10, latency_ms=250))
+    # un registro con TODOS los campos rellenos, para que descartar cualquiera en `_insert` se note
+    lleno = telemetry.CallRecord(
+        purpose="tutor", provider="fallback-llm", model="modelo-b", outcome="ok", error_kind=None, http_status=None,
+        prompt_tokens=7, completion_tokens=3, total_tokens=10, latency_ms=250,
+        cost_usd=Decimal("0.00125000"), price_ref="https://precios.test/p@2026-11-01",
+    )
+    await telemetry._insert(lleno)
     rows = (await db_session.scalars(select(LLMCall).order_by(LLMCall.latency_ms))).all()
-    assert [(r.outcome, r.error_kind, r.prompt_tokens, r.total_tokens, r.cost_usd) for r in rows] == [
-        ("ok", None, 7, 10, None),
-        ("error", "timeout", None, None, None),
-    ]
-    assert all(r.id is not None and r.created_at is not None and r.purpose == "unknown" for r in rows)
+    sin_error, con_error = rows[0], rows[1]
+    assert (con_error.outcome, con_error.error_kind, con_error.prompt_tokens, con_error.total_tokens, con_error.cost_usd) == ("error", "timeout", None, None, None)
+    assert dataclasses.asdict(lleno) == {
+        "purpose": sin_error.purpose, "provider": sin_error.provider, "model": sin_error.model, "outcome": sin_error.outcome,
+        "error_kind": sin_error.error_kind, "http_status": sin_error.http_status, "prompt_tokens": sin_error.prompt_tokens,
+        "completion_tokens": sin_error.completion_tokens, "total_tokens": sin_error.total_tokens,
+        "latency_ms": sin_error.latency_ms, "cost_usd": Decimal(str(sin_error.cost_usd)).quantize(Decimal("0.00000001")),
+        "price_ref": sin_error.price_ref,
+    }
+    assert all(r.id is not None and r.created_at is not None for r in rows)
+
+
+# ── Revisión adversaria del 54.1: lo que faltaba ──────────────────────────────
+
+
+async def test_una_llamada_cancelada_tambien_deja_su_registro_y_la_cancelacion_sigue(monkeypatch, llm_calls):
+    import asyncio
+
+    class Lento:
+        name = "lento"
+
+        async def complete(self, system, user, **kw):
+            await asyncio.sleep(5)
+            return "x"
+
+    with pytest.raises(TimeoutError):  # asyncio.wait_for cancela por dentro y lo convierte
+        await asyncio.wait_for(GuardedProvider(Lento(), None, 5).complete_named("s", "u"), 0.05)
+    await telemetry.flush()
+    (rec,) = llm_calls
+    assert (rec.provider, rec.outcome, rec.error_kind) == ("lento", "error", "cancelled")
+
+
+async def test_una_redireccion_no_se_etiqueta_como_error_del_cliente(monkeypatch, llm_calls):
+    _http(monkeypatch, lambda r: httpx.Response(302, headers={"location": "https://otro.test/"}))
+    with pytest.raises(httpx.HTTPStatusError):
+        await _guarded().complete_named("s", "u")
+    await telemetry.flush()
+    (rec,) = llm_calls
+    assert (rec.error_kind, rec.http_status) == ("http_other", 302)
+
+
+async def test_el_cupo_sigue_contando_un_total_en_texto_de_digitos(monkeypatch):
+    """Antes del 54.1 `int(...)` lo aceptaba; si dejara de contar, el cupo del tutor se saltaría."""
+    body = {"choices": OK["choices"], "usage": {"total_tokens": "15"}}
+    _http(monkeypatch, lambda r: httpx.Response(200, json=body))
+    assert await GroqProvider("k", "modelo-a", URL).complete_with_tokens("s", "u") == ("hola", 15)
+
+
+async def test_un_precio_absurdo_quita_el_coste_pero_conserva_la_fila(monkeypatch, llm_calls):
+    from datetime import date
+
+    from app.services.ai import llm_prices as lp
+
+    e = lp.parse_entry(
+        {"provider": "groq", "model": "modelo-a", "input_usd_per_mtok": 1e30, "output_usd_per_mtok": 1,
+         "source_url": "https://precios.test/p", "verified_on": "2026-01-01", "valid_from": "2026-01-01"},
+        today=date(2026, 11, 1),
+    )
+    assert e is not None  # el cargador lo acepta: es un número finito no negativo
+    monkeypatch.setattr(lp, "load_prices", lambda: (e,))
+    assert lp.cost_for("groq", "modelo-a", 10, 10, when=date(2026, 11, 1)) is None  # no cabe en cost_usd
+    _http(monkeypatch, lambda r: httpx.Response(200, json=OK))
+    await _ask(_guarded())
+    (rec,) = llm_calls  # la fila sigue, con sus tokens y su latencia
+    assert (rec.outcome, rec.total_tokens, rec.cost_usd, rec.price_ref) == ("ok", 150, None, None)
+
+
+async def test_si_calcular_el_coste_falla_la_fila_sobrevive_sin_coste(monkeypatch):
+    from app.services.ai import llm_prices as lp
+
+    monkeypatch.setattr(lp, "cost_for", lambda *a, **k: (_ for _ in ()).throw(RuntimeError("precio roto")))
+    rec = telemetry.build(provider="groq", model="m", outcome="ok", prompt_tokens=1, completion_tokens=1, total_tokens=2)
+    assert (rec.total_tokens, rec.cost_usd, rec.price_ref) == (2, None, None)
+
+
+async def test_deliver_se_traga_el_fallo_del_sumidero():
+    """Directo: `flush()` ya ignora excepciones y taparía un `_deliver` sin su `try/except`."""
+    async def roto(rec):
+        raise RuntimeError("la base no responde")
+
+    previous = telemetry.set_sink(roto)
+    try:
+        await telemetry._deliver(telemetry.build(provider="groq", model="m", outcome="ok"))
+    finally:
+        telemetry.set_sink(previous)
+
+
+async def test_con_demasiados_registros_en_vuelo_se_descarta_en_vez_de_acumular(monkeypatch, llm_calls):
+    import asyncio
+
+    colgadas = [asyncio.ensure_future(asyncio.sleep(30)) for _ in range(telemetry.MAX_PENDING)]
+    monkeypatch.setattr(telemetry, "_pending", set(colgadas))
+    try:
+        telemetry.note(provider="groq", model="m", outcome="ok")
+        await asyncio.sleep(0)
+        assert llm_calls == []  # no se encoló: la base va lenta y no se apilan más tareas sobre ella
+    finally:
+        for c in colgadas:
+            c.cancel()
+        await asyncio.gather(*colgadas, return_exceptions=True)
+
+
+async def test_drain_espera_a_los_registros_en_vuelo_y_no_retiene_el_apagado(monkeypatch, llm_calls):
+    import asyncio
+
+    entregados = []
+
+    async def lento(rec):
+        await asyncio.sleep(0.05)
+        entregados.append(rec)
+
+    previous = telemetry.set_sink(lento)
+    try:
+        telemetry.note(provider="groq", model="m", outcome="ok")
+        assert entregados == []
+        await telemetry.drain()
+        assert len(entregados) == 1  # sin `drain`, el cierre del bucle los perdía
+
+        async def nunca(rec):
+            await asyncio.sleep(30)
+
+        telemetry.set_sink(nunca)
+        telemetry.note(provider="groq", model="m", outcome="ok")
+        inicio = asyncio.get_running_loop().time()
+        await telemetry.drain(timeout=0.05)
+        assert asyncio.get_running_loop().time() - inicio < 1  # una base muda no retiene el redeploy
+    finally:
+        telemetry.set_sink(previous)
+        for task in list(telemetry._pending):
+            task.cancel()
+        await asyncio.gather(*list(telemetry._pending), return_exceptions=True)
+
+
+def test_el_lifespan_vacia_los_registros_antes_de_cerrar_la_base():
+    """Los tests corren sin `lifespan`, así que se comprueba el orden en su código: tras el `yield`,
+    `telemetry.drain()` antes de `close_db()` (el sumidero necesita la base)."""
+    import ast
+    import inspect
+
+    from app.main import lifespan
+
+    fn = ast.parse(inspect.getsource(lifespan.__wrapped__ if hasattr(lifespan, "__wrapped__") else lifespan)).body[0]
+    cuerpo = fn.body
+    i = next(n for n, s in enumerate(cuerpo) if isinstance(s, ast.Expr) and isinstance(s.value, ast.Yield))
+    esperas = [ast.unparse(s.value.value.func) for s in cuerpo[i + 1 :] if isinstance(s, ast.Expr) and isinstance(s.value, ast.Await)]
+    assert esperas == ["telemetry.drain", "close_db"]
+
+
+async def test_ni_en_error_ni_en_presupuesto_ni_en_los_logs_aparece_el_texto(monkeypatch, llm_calls, caplog):
+    import logging
+
+    caplog.set_level(logging.DEBUG)
+    _http(monkeypatch, lambda r: httpx.Response(503))
+    p = _guarded(limit=1)
+    await p.complete_named("SECRETO-SISTEMA", "SECRETO-USUARIO")  # error 503
+    await p.complete_named("SECRETO-SISTEMA", "SECRETO-USUARIO")  # presupuesto agotado
+    await telemetry.flush()
+    assert {r.outcome for r in llm_calls} == {"error", "budget_exhausted"}
+    assert all("SECRETO" not in str(v) for rec in llm_calls for v in dataclasses.astuple(rec))
+    assert "SECRETO" not in caplog.text

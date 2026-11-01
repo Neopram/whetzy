@@ -162,6 +162,22 @@ def test_un_fichero_que_no_existe_no_tumba_nada(tmp_path, monkeypatch):
         lp.load_prices.cache_clear()
 
 
+def test_un_coste_que_no_cabe_en_la_columna_no_se_devuelve_recortado(precios):
+    """`cost_usd` es Numeric(12, 8): hasta 9999,99999999. Un coste mayor pero que `quantize` aún acepta
+    desbordaría la columna en Postgres y se perdería la fila; sale None, no un número recortado."""
+    precios(_entry(input_usd_per_mtok=2_000_000, output_usd_per_mtok=0))
+    # 10 tokens a 2.000.000 USD/Mtok = 20 USD: cabe.   10.000.000 tokens a 2.000.000 USD/Mtok = 20.000.000 USD: no cabe.
+    assert lp.cost_for("groq", "modelo-a", 10, 0, when=HOY)[0] == Decimal("20.00000000")
+    assert lp.cost_for("groq", "modelo-a", 10_000_000, 0, when=HOY) is None
+    assert lp.cost_for("groq", "modelo-a", 4999, 0, when=HOY)[0] == Decimal("9998.00000000")  # justo por debajo del límite
+
+
+def test_la_cache_es_por_dia_y_una_verificacion_de_manana_vale_cuando_llega_manana(precios):
+    precios(_entry(verified_on="2026-11-01"))
+    assert lp._load(date(2026, 10, 31)) == ()  # ese día la verificación aún no ha ocurrido
+    assert len(lp._load(date(2026, 11, 1))) == 1  # al día siguiente vale, sin reiniciar el proceso
+
+
 # ── Del precio al registro ────────────────────────────────────────────────────
 
 

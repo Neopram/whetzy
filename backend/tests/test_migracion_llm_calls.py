@@ -52,6 +52,22 @@ def test_upgrade_crea_la_tabla_con_las_columnas_del_modelo_y_sin_persona_ni_text
         assert {i["name"] for i in insp.get_indexes("llm_calls")} == {
             "ix_llm_calls_created_at", "ix_llm_calls_provider_model_created",
         }
+        # Lo mismo que el modelo: tipo, longitud y precisión de cada columna, y las columnas de cada índice.
+        modelo = LLMCall.__table__
+        for nombre, col in cols.items():
+            esperado, real = modelo.columns[nombre].type, col["type"]
+            if isinstance(esperado, sa.String):
+                assert isinstance(real, sa.String) and real.length == esperado.length, nombre
+            elif isinstance(esperado, sa.Numeric):
+                assert isinstance(real, sa.Numeric) and (real.precision, real.scale) == (esperado.precision, esperado.scale), nombre
+            elif isinstance(esperado, sa.Integer):
+                assert isinstance(real, sa.Integer), nombre
+            elif isinstance(esperado, sa.DateTime):
+                assert isinstance(real, sa.DateTime), nombre
+        por_nombre = {i["name"]: i["column_names"] for i in insp.get_indexes("llm_calls")}
+        assert por_nombre["ix_llm_calls_created_at"] == ["created_at"]
+        assert por_nombre["ix_llm_calls_provider_model_created"] == ["provider", "model", "created_at"]
+        assert [i.name for i in modelo.indexes if i.name] and {i.name for i in modelo.indexes} == set(por_nombre)
 
 
 def _upgrade_sqlite(mod) -> None:
