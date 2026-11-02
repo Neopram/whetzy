@@ -25,6 +25,7 @@ Plataforma de estudio adaptativo ES/EN para certificaciones y rutas técnicas: p
 | Despliegue y recuperación | [`WHETZY_DEPLOYMENT_AND_RECOVERY.md`](WHETZY_DEPLOYMENT_AND_RECOVERY.md) |
 | Código muerto y duplicación | [`WHETZY_DUPLICATION_AND_DEAD_CODE.md`](WHETZY_DUPLICATION_AND_DEAD_CODE.md) |
 | Riesgos abiertos | [`WHETZY_OPEN_RISKS.md`](WHETZY_OPEN_RISKS.md) |
+| Estado por 120 dimensiones | [`WHETZY_SCORECARD.md`](WHETZY_SCORECARD.md) |
 | Sesiones, ramas y PR | [`WHETZY_SESSION_AND_BRANCH_INVENTORY.md`](WHETZY_SESSION_AND_BRANCH_INVENTORY.md) |
 | ADR y pendiente | [`WHETZY_DECISIONS_AND_PENDING_WORK.md`](WHETZY_DECISIONS_AND_PENDING_WORK.md) |
 | Orden de integración en GitHub | [`WHETZY_GITHUB_DEPLOYMENT_ORDER.md`](WHETZY_GITHUB_DEPLOYMENT_ORDER.md) |
