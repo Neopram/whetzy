@@ -486,3 +486,30 @@ Para **reabrir** un PR cerrado sin fusionar: en la página del PR, botón *Reope
 | `railway/code-change-LLHV1v` | 2026-09-23 | railway-app[bot] | +593/−1361 | pendiente | fix: correct HEALTHCHECK CMD instruction in Dockerfile |
 | `railway/code-change-o0cXJk` | 2026-09-23 | railway-app[bot] | +593/−1361 | pendiente | fix: correct HEALTHCHECK instruction in Dockerfile |
 | `railway/fix-deploy-e4bdca` | 2026-09-23 | railway-app[bot] | +590/−1361 | pendiente | fix: use valid CMD instruction in Dockerfile HEALTHCHECK |
+
+## Registro de cierre (2026-11-02)
+
+### PR cerrados sin fusionar
+
+Cada uno recibió un comentario con el motivo, la cabeza de la rama y cómo reabrirlo; después se cerró con `update_pull_request state=closed`. `list_pull_requests state=open` devuelve `[]` a continuación (**Verificado**).
+
+| PR | Rama (se conserva) | Cabeza | Comentario de cierre |
+|---|---|---|---|
+| [#407](https://github.com/Neopram/whetzy/pull/407) | `claude/youthful-allen-i8k7zb-a11y-copy` | `f265f5e7` | [comentario](https://github.com/Neopram/whetzy/pull/407#issuecomment-6590014976) |
+| [#408](https://github.com/Neopram/whetzy/pull/408) | `claude/youthful-allen-i8k7zb-db-integridad` | `3e11caaf` | [comentario](https://github.com/Neopram/whetzy/pull/408#issuecomment-6590016536) |
+| [#409](https://github.com/Neopram/whetzy/pull/409) | `claude/youthful-allen-i8k7zb-reembolso-revocado` | `a3ef7a59` | [comentario](https://github.com/Neopram/whetzy/pull/409#issuecomment-6590018148) |
+| [#410](https://github.com/Neopram/whetzy/pull/410) | `claude/youthful-allen-i8k7zb-cifras-free` | `c75fca7c` | [comentario](https://github.com/Neopram/whetzy/pull/410#issuecomment-6590019345) |
+
+Las cuatro cabezas se comprobaron después del cierre con `git ls-remote --heads origin`: **las ramas siguen en `origin` con los mismos SHA** (Verificado). No se fusionó nada, no se borró ninguna rama ni commit, no hubo `force-push`. Ningún PR quedó abierto.
+
+### Rama de esta documentación
+
+`claude/youthful-allen-i8k7zb-handbook` (documentos `WHETZY_*.md` + filas en `docs/INVENTARIO_DOCS.md`). **Sin PR abierto** (la misión pedía cerrar PR, no abrir otro); el dueño puede abrir uno con `base=master`. No modifica código.
+
+### Procesos locales detenidos
+
+Una cola de nivel 2 que yo había lanzado (`n2q.sh`) y dos ejecuciones de `scripts/ci_local.sh` derivadas de mis pushes (sobre `3e11caaf` y sobre la rama de documentación). Detenidas con SIGTERM por PID, tras comprobar su línea de comandos; no se mató ningún otro proceso. **Consecuencia:** el nivel 2 de `db-integridad` y `a11y-copy` **no se completó** (sigue pendiente; ver Handoff).
+
+### Sesiones de Claude Code
+
+Ver la tabla del §1 y el resultado de archivado en el resumen final de la misión (se actualiza abajo si se pudo archivar).
