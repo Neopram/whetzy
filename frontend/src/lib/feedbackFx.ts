@@ -102,6 +102,14 @@ function nativeHaptic(h: NativeHaptic): void {
   }).catch(() => { /* sin motor de vibración: no pasa nada */ });
 }
 
+/** ¿Puede este aparato vibrar? Es la misma comprobación que usan `emit` y
+ *  `preview`: háptica nativa (Capacitor) o `navigator.vibrate`. Ajustes la usa
+ *  para no ofrecer un interruptor que no haría nada. */
+export function hapticsSupported(): boolean {
+  if (typeof navigator === 'undefined') return false;
+  return isNative() || typeof navigator.vibrate === 'function';
+}
+
 export interface FxResult {
   tier: FxTier;
   sounded: boolean;

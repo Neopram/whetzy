@@ -1,0 +1,36 @@
+.seg {
+  display: flex;
+  border: 1px solid var(--le-border);
+  border-radius: var(--le-radius-md);
+  overflow: hidden;
+}
+
+.segBtn {
+  flex: 1;
+  min-height: 44px;
+  min-width: 44px;
+  border: 0;
+  background: transparent;
+  color: var(--le-text-secondary);
+  font: inherit;
+  font-weight: var(--le-fw-semibold);
+  cursor: pointer;
+  box-shadow: inset 0 -3px 0 transparent;
+  transition: background var(--le-transition-fast), color var(--le-transition-fast), box-shadow var(--le-transition-fast);
+}
+
+.segBtn + .segBtn {
+  border-left: 1px solid var(--le-border);
+}
+
+.segBtn[aria-pressed="true"] {
+  background: var(--le-brand-light);
+  color: var(--le-brand-on-tint);
+  font-weight: var(--le-fw-extrabold);
+  box-shadow: inset 0 -3px 0 var(--le-brand);
+}
+
+.segBtn:focus-visible {
+  outline-offset: -3px;
+  border-radius: 0;
+}

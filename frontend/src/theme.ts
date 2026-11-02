@@ -24,10 +24,13 @@ function systemTheme(): Theme {
   }
 }
 
+/** Tema por defecto: oscuro, como la landing. */
+export const DEFAULT_THEME_PREFERENCE: ThemePreference = 'dark';
+
 export function getThemePreference(): ThemePreference {
   // Oscuro por defecto, como la landing (serie 34): el claro, o seguir al
   // sistema, solo si el alumno lo elige (Perfil o el engranaje de la barra).
-  return readPreference() ?? 'dark';
+  return readPreference() ?? DEFAULT_THEME_PREFERENCE;
 }
 
 /** El tema que se pinta: la preferencia, resuelta si es «system». */

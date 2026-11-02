@@ -1,0 +1,55 @@
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--le-space-md);
+  min-height: 44px;
+  color: var(--le-text);
+  font-weight: var(--le-fw-semibold);
+}
+
+.toggle {
+  position: relative;
+  width: 52px;
+  min-width: 52px;
+  height: 44px;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.toggle::before {
+  content: '';
+  position: absolute;
+  inset: 8px 0;
+  border-radius: var(--le-radius-full);
+  background: var(--le-surface-2);
+  border: 1px solid var(--le-border);
+  transition: background var(--le-transition-fast), border-color var(--le-transition-fast);
+}
+
+.toggle[aria-checked="true"]::before {
+  background: var(--le-brand-light);
+  border-color: var(--le-neon-line-strong);
+}
+
+.knob {
+  position: absolute;
+  top: 12px;
+  left: 4px;
+  width: 20px;
+  height: 20px;
+  display: grid;
+  place-items: center;
+  border-radius: var(--le-radius-full);
+  background: var(--le-text-muted);
+  color: var(--le-surface);
+  font-size: var(--le-fs-sm);
+  font-weight: var(--le-fw-bold);
+  transition: transform var(--le-transition-fast), background var(--le-transition-fast);
+}
+
+.toggle[aria-checked="true"] .knob {
+  transform: translateX(26px);
+  background: var(--le-brand);
+}
