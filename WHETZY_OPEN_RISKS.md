@@ -51,6 +51,7 @@ flowchart TD
 
 | ID | Riesgo | Sev. | Ref. |
 |---|---|---|---|
+| Pg-T | **Riesgo transversal de idempotencia (dimensión 124):** Pg-1, Pg-2, Pg-4, Pg-5, Pg-6, Pg-7 y Pg-8 comparten la causa (efectos sin clave de idempotencia o sin bloqueo). **No se atribuye aprobación derivada** de los controles que sí tiene Paddle | Media-alta (agregada) | Ver §0.6 del cuadro v2 |
 | Pg-1 | Reembolso de suscripción con commit intermedio: si falla tras el commit del evento, el reintento de Paddle lo descarta y el plan no se retira | Media | `webhooks.py:139-146,255-266` |
 | Pg-2 | Orden de `subscription.*` no atómico (lectura de máximo y alta sin bloqueo) | Baja-media | `webhooks.py:136-148` |
 | Pg-3 | Saldo sobrestimado tras extender el lote de bienvenida | Baja | `economy.py:228,451-468,107-108` |
@@ -104,7 +105,7 @@ Qué impide avanzar y quién lo desbloquea. Lista ampliada en [`WHETZY_EXECUTIVE
 | ID | Riesgo | Mitigación documental |
 |---|---|---|
 | M-1 | De 120 dimensiones originales, 113 no tienen verificación registrada y 119 no tienen observación en producción; el resto del cuadro puede dar una impresión de solidez que no se ha comprobado | El cuadro v2 muestra `unknown` por capa; no hay media global |
-| M-2 | Los porcentajes históricos podrían citarse como hechos | Rotulados como opinión; la media de 68 % queda retirada |
+| M-2 | Los porcentajes históricos, o la EIAE, podrían citarse como hechos o como índice de preparación | Rotulados como estimación (EIAE, techos heurísticos); la media de 68 % queda retirada; no hay índice global |
 | M-3 | La existencia de tests puede confundirse con verificación | Regla del método: tests sin ejecución registrada no cuentan |
 | M-4 | Doble recuento de dimensiones transversales (124, 158) | 124 derivada, 158 solo amplía #42 |
 | M-5 | Informes de agentes Haiku usados como base de la lectura de subsistemas; contrastados solo por muestreo | Cada documento declara su sección *No verificado* |

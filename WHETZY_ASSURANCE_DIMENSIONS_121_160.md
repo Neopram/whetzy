@@ -28,7 +28,7 @@ Leyenda de dependencias: «dep» = no puede evaluarse bien sin la otra; «solapa
 | 121 | Health checks | `COVERED_EXTENDS(87)` | #87 Observabilidad y #82 Railway ya incluyen `healthcheckPath=/health`; `main.py` define `/health/live` y `/health/ready` (este último consulta la BD). Falta el criterio de **degradación** (no solo caída) | dep 87 |
 | 122 | Gestión de incidentes | `NEW_PROPOSED` | Ninguna fila mide registrar/clasificar/resolver incidentes. #88 Alertas es la detección, no la gestión | dep 88; alimenta 126–130 |
 | 123 | Recuperación automática | `COVERED_EXTENDS(30)` | #30 Bucles de fondo ya cubre reintentos del `job_worker`; Paddle reintenta si el webhook responde 500 (cubierto en #51) | solapa 51; dep 124 |
-| 124 | Idempotencia transversal | `NEW_PROPOSED` | Propiedad transversal que hoy se reparte entre #51 (Paddle sí), #52/#53 (RevenueCat y Stripe no), #54 y #58 (carreras Pg-1…Pg-8). **Regla anti-doble-recuento:** su estado se deriva de los criterios de esas filas, no se puntúa aparte | dep 51–58, 30 |
+| 124 | Idempotencia transversal | `NEW_PROPOSED` | Propiedad transversal que hoy se reparte entre #51 (Paddle sí), #52/#53 (RevenueCat y Stripe no), #54 y #58 (carreras Pg-1…Pg-8). **Regla anti-doble-recuento:** no se puntúa aparte y **no hereda aprobaciones** de esas filas; la relación solo sirve para detectar fallos | dep 51–58, 30 |
 | 125 | Degradación controlada | `COVERED_EXTENDS(75)` | #75 Proveedor y respaldo ya documenta la cadena primario → respaldo → `NullProvider`; el correo cae a log. Se amplía el criterio a otros proveedores | solapa 115 |
 
 ### N. Automatización y autonomía empresarial
@@ -117,7 +117,7 @@ Leyenda de dependencias: «dep» = no puede evaluarse bien sin la otra; «solapa
 - [I] Para cada entrada que cambia dinero, créditos, acceso o estado (webhooks Paddle/RevenueCat/Stripe, `grant_credits`, `register_referral`, promo, payouts, `/quiz/answer`) existe una clave de idempotencia o una unicidad con captura.
 - [V] Existe una prueba por entrada que entrega el mismo evento dos veces y comprueba un solo efecto, y una que lo entrega **concurrentemente**. *Procedimiento:* por definir (fase 1); el hallazgo Pg-4/Pg-5/Pg-8 son los casos rojos conocidos.
 - [O] La tabla de eventos de producción no muestra duplicados con efecto (consulta de solo lectura **autorizada por el dueño**).
-- Estado derivado: ninguno [I] de Stripe y RevenueCat se cumple hoy (sin deduplicación; `WHETZY_BUSINESS_LOGIC.md` Pg-8).
+- Relación (solo para detectar fallos): ningún [I] de Stripe y RevenueCat se cumple hoy (sin deduplicación; `WHETZY_BUSINESS_LOGIC.md` Pg-8).
 
 **126 Inventario de procesos**
 - [I] Lista versionada de procesos recurrentes (bucles, scripts, cron externos, webhooks entrantes) con propietario, frecuencia, efecto y runbook.

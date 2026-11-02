@@ -65,7 +65,7 @@ Ver el *Registro de cierre* al final del [Inventario](WHETZY_SESSION_AND_BRANCH_
 
 Alcance corregido por el dueño: **solo análisis y documentación**; no se construyen herramientas de medición.
 
-1. Lee [`WHETZY_SCORECARD.md`](WHETZY_SCORECARD.md) §1 (método) y §2 (recuento): 129 evaluables, 160 IDs reservados, 124 derivada, 158 amplía #42.
+1. Lee [`WHETZY_SCORECARD.md`](WHETZY_SCORECARD.md) §0 (qué es la EIAE y por qué sus techos son heurísticos), §1 (método) y §2 (recuento): 129 evaluables, 160 IDs reservados, 124 derivada, 158 amplía #42.
 2. Para mejorar una fila no uses porcentajes: ejecuta una comprobación de **lectura**, anota procedimiento exacto, entorno, fecha, commit, resultado esperado y obtenido, verificador y limitaciones, y cambia la capa correspondiente (Implementación, Verificación u Operación) de `unknown` a su valor con etiqueta V/L/G/N.
 3. Orden sugerido (P0 del [diagnóstico](WHETZY_EXECUTIVE_DIAGNOSIS.md)): suite completa de `master` en entorno controlado → `pip-audit`/`npm audit` → reproducir los riesgos de pagos → formalizar las tres observaciones (CI, `/metrics`, proveedores OAuth).
 4. Una evidencia de local o CI **no** sube la capa Operación; solo una observación de producción (de solo lectura y autorizada) lo hace.

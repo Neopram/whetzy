@@ -56,7 +56,7 @@ Documentos vivos preexistentes (no sustituidos, se enlazan): [`README.md`](READM
 
 ## 4 bis. Lectura honesta del estado
 
-De las 120 dimensiones originales, 7 tienen una verificación registrada (2 fallan) y 1 una observación en producción; el resto es `unknown`. No hay media global y los porcentajes históricos son opinión. Detalle: [`WHETZY_EXECUTIVE_DIAGNOSIS.md`](WHETZY_EXECUTIVE_DIAGNOSIS.md).
+De las 120 dimensiones originales, 7 tienen una verificación registrada (2 fallan) y 1 una observación en producción; el resto es `unknown`. Las cifras son la **EIAE** (estimación de implementación ajustada por evidencia, con techos heurísticos del 60 % y 70 %): no miden calidad ni preparación para producción. No hay media ni índice global. Detalle: [`WHETZY_EXECUTIVE_DIAGNOSIS.md`](WHETZY_EXECUTIVE_DIAGNOSIS.md).
 
 ## 5. Glosario del dominio
 

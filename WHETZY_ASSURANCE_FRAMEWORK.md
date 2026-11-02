@@ -14,7 +14,7 @@ El cuadro de 120 dimensiones (`WHETZY_SCORECARD.md`) es una **opinión**: sus po
 | **R-2** | **No hay estado operativo sin comprobar el entorno.** Un test local no demuestra producción | Los criterios [O] solo aceptan evidencia con `environment: production` (o `staging` si se declara equivalente) |
 | **R-3** | **No hay mejora acreditada sin comparación histórica.** Mejora = una evidencia nueva demuestra un criterio que antes fallaba o era `unknown` | Cada evidencia nueva referencia a la que sustituye; el cambio de estado se calcula por diferencia, nunca se escribe |
 | D-1 | Ningún porcentaje manual es fuente de verdad | El esquema no tiene un campo «porcentaje»; solo criterios, evidencias y derivados |
-| D-2 | Las dimensiones transversales (124, 158) no se puntúan aparte: se derivan de otras | Se declara `derived_from` en la definición |
+| D-2 | Las dimensiones transversales (124, 158) no se puntúan aparte y no heredan aprobaciones; la relación solo detecta fallos | Se declara la relación en la definición |
 | D-3 | Implementación, verificación, operación y confianza se separan | Cada criterio lleva su capa (I/V/O); un test unitario no puede satisfacer una capa O |
 | D-4 | «Existe código» no completa una dimensión | La dimensión se completa cuando todos sus criterios obligatorios tienen evidencia válida y vigente |
 | D-5 | Cada dimensión debe poder evaluarla otra IA | Procedimiento ejecutable, prerrequisitos y huella del entorno obligatorios |
