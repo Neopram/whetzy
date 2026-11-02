@@ -5,6 +5,31 @@ Versioning: [Semantic Versioning](https://semver.org/)
 
 ---
 
+## [Unreleased] — 2026-11-02 (un reembolso de certificación revoca la compra en vez de borrarla)
+
+**ES**
+
+- Una compra de certificación reembolsada ya no se borra: se conserva con `revoked_at` (rastro del pago revertido) y deja
+  de dar acceso. Un reembolso repetido no cambia nada, y se puede volver a comprar después. Una reentrega del webhook de
+  la misma transacción no devuelve el examen a quien cobró el reembolso.
+- Migración `20261102_cert_purchase_revoked`: añade `certification_purchases.revoked_at` y cambia la restricción única
+  `(user_id, track_id)` por un índice único parcial `WHERE revoked_at IS NULL` (una sola compra vigente por alumno y
+  track). No modifica ni borra ninguna fila. `downgrade` se niega si hay compras revocadas (las volvería vigentes).
+- El panel de administración muestra `revoked_at` en las compras del usuario.
+
+**EN**
+
+- A refunded certification purchase is no longer deleted: it is kept with `revoked_at` (a trace of the reversed payment)
+  and stops granting access. A repeated refund changes nothing, and the learner can buy again afterwards. A redelivery
+  of the same transaction's webhook does not give the exam back to someone who got a refund.
+- Migration `20261102_cert_purchase_revoked`: adds `certification_purchases.revoked_at` and replaces the
+  `(user_id, track_id)` unique constraint with a partial unique index `WHERE revoked_at IS NULL` (one active purchase
+  per learner and track). It modifies and deletes no rows. `downgrade` refuses if revoked purchases exist (it would make
+  them active again).
+- The admin panel shows `revoked_at` on a user's purchases.
+
+---
+
 ## [Unreleased] — 2026-11-02 (el dinero de las certificaciones pasa a Numeric(10, 2) y el libro de créditos gana un índice)
 
 **ES**

@@ -20,6 +20,7 @@ from __future__ import annotations
 import logging
 import random
 import uuid
+from datetime import UTC, datetime
 from decimal import Decimal
 from typing import Any
 
@@ -104,6 +105,7 @@ async def purchase_for(
             select(CertificationPurchase).where(
                 CertificationPurchase.user_id == user_id,
                 CertificationPurchase.track_id == track_id,
+                CertificationPurchase.revoked_at.is_(None),
             )
         )
     ).first()
@@ -150,6 +152,16 @@ async def grant(
     existing = await purchase_for(db, user_id, track_id)
     if existing is not None:
         return existing
+    if external_ref is not None:
+        # Una transacción de pago concede un solo derecho, aunque esté revocada: la reentrega de una compra
+        # reembolsada (con otro event_id) no puede devolver el examen a quien cobró el reembolso (H6).
+        previa = (
+            await db.scalars(
+                select(CertificationPurchase).where(CertificationPurchase.external_ref == external_ref)
+            )
+        ).first()
+        if previa is not None:
+            return previa
     purchase = CertificationPurchase(
         id=uuid.uuid4(),
         user_id=user_id,
@@ -294,12 +306,12 @@ async def revoke_purchase_by_external_ref(db: AsyncSession, external_ref: str) -
 
     Por `external_ref` (el id de la transacción), no por (user_id, track_id):
     así un reembolso solo toca la compra que de verdad pagó esa transacción,
-    nunca una compra posterior y distinta del mismo usuario/track. Sin fila
-    de "revocado" en `certification_purchases` (sería otra migración; la 54
-    ya está en curso, una a la vez) se borra: sin ella, `purchase_for` ya
-    vuelve a dar None, que es justo lo que pasaba antes de pagar.
-    Idempotente: si no hay ninguna compra con ese external_ref (ya revocada,
-    o un reembolso repetido), no hace nada y devuelve False.
+    nunca una compra posterior y distinta del mismo usuario/track. La compra
+    **se conserva** con `revoked_at` (rastro del pago revertido); `purchase_for`
+    ignora las revocadas, así que el alumno vuelve a «sin compra» y puede comprar
+    de nuevo (el índice único es parcial: una sola vigente por alumno y track).
+    Idempotente: devuelve False si no hay compra con ese `external_ref` o si ya
+    estaba revocada (un reembolso repetido no cambia `revoked_at`).
     """
     existing = (
         await db.scalars(
@@ -308,9 +320,9 @@ async def revoke_purchase_by_external_ref(db: AsyncSession, external_ref: str) -
             )
         )
     ).first()
-    if existing is None:
+    if existing is None or existing.revoked_at is not None:
         return False
-    await db.delete(existing)
+    existing.revoked_at = datetime.now(UTC)
     await db.flush()
     return True
 

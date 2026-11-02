@@ -188,7 +188,7 @@ alembic current
 alembic downgrade -1
 ```
 
-Current Alembic HEAD: `20261102_credit_ledger_lot_idx` (78 migrations, single head —
+Current Alembic HEAD: `20261102_cert_purchase_revoked` (79 migrations, single head —
 verified 2026-11-01 with `alembic heads` and `ls backend/alembic/versions/*.py | wc -l`; chains
 after `20261101_whetzy2036_base` (75), which chains after `20261028_response_selection` (74),
 which chains after `20261012_question_elo_updates` (59), then `20261012_paddle_events` (58), which chains

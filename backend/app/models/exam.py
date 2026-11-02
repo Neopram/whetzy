@@ -12,10 +12,11 @@ from sqlalchemy import (
     DateTime,
     Float,
     ForeignKey,
+    Index,
     Integer,
     Numeric,
     String,
-    UniqueConstraint,
+    text,
 )
 from sqlalchemy.orm import Mapped, mapped_column
 from sqlalchemy.sql import func
@@ -139,7 +140,15 @@ class CertificationPurchase(Base):
 
     __tablename__ = "certification_purchases"
     __table_args__ = (
-        UniqueConstraint("user_id", "track_id", name="uq_certification_purchases_user_track"),
+        # Una sola compra *vigente* por alumno y track; las revocadas se conservan (H6, auditoría 2026-11).
+        Index(
+            "uq_certification_purchases_user_track_active",
+            "user_id",
+            "track_id",
+            unique=True,
+            postgresql_where=text("revoked_at IS NULL"),
+            sqlite_where=text("revoked_at IS NULL"),
+        ),
     )
 
     id: Mapped[uuid.UUID] = mapped_column(primary_key=True, default=uuid.uuid4)
@@ -151,6 +160,8 @@ class CertificationPurchase(Base):
     )
     # Dinero: Numeric(10, 2) y Decimal, nunca Float (auditoría 2026-11, H4).
     price_usd: Mapped[Decimal] = mapped_column(Numeric(10, 2), nullable=False)
+    # Reembolso: la compra se conserva y deja de dar acceso. NULL = vigente.
+    revoked_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
     # "grant" (regalo del dueño o del admin) | el proveedor de pago cuando abra H.19
     source: Mapped[str] = mapped_column(String(20), nullable=False)
     external_ref: Mapped[str | None] = mapped_column(String(128), nullable=True)

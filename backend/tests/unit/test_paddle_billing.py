@@ -306,7 +306,11 @@ async def test_an_approved_refund_revokes_the_certification_purchase(client, db_
     rows = (await db_session.execute(
         select(CertificationPurchase).where(CertificationPurchase.external_ref == "txn_01refund")
     )).scalars().all()
-    assert rows == []
+    # H6: la compra se conserva (rastro del pago revertido) pero ya no da acceso.
+    assert len(rows) == 1 and rows[0].revoked_at is not None
+    from app.services import certification as certification_service
+
+    assert await certification_service.purchase_for(db_session, user.id, "trkCERT3") is None
 
 
 @pytest.mark.asyncio
@@ -759,7 +763,8 @@ async def test_a_redelivered_purchase_after_its_refund_does_not_grant_again(
     rows = (await db_session.execute(
         select(CertificationPurchase).where(CertificationPurchase.external_ref == "txn_01redo")
     )).scalars().all()
-    assert rows == []
+    # H6: la compra reembolsada se conserva revocada y la reentrega no crea otra.
+    assert len(rows) == 1 and rows[0].revoked_at is not None
 
 
 # ── Doble pago de la certificación (dueño, 2026-10-29) ─────────────────────────
