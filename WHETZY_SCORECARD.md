@@ -33,6 +33,151 @@ Sustituye al cuadro v1 como documento de referencia. Detalle del análisis 121�
 
 Transversales: **124** (idempotencia) se deriva de #51, #52, #53, #54, #58 y #30; **158** (aislamiento multiusuario) es un criterio añadido a la #42. Ninguna se puntúa dos veces.
 
+## 0. Porcentajes realistas (conservadores)
+
+> **Qué son y qué no son.** A petición del dueño se dan porcentajes "realistas". **No son mediciones**: son la cifra histórica *recortada por un techo* según la evidencia que existe. Etiqueta global **G**. No se calcula ninguna media. Una cifra aquí no declara completada ninguna dimensión.
+
+**Regla (reproducible, solo con datos de este documento):** realista = mínimo(% histórico, techo). Techo **60 %** si no hay verificación registrada; techo **70 %** si hay verificación local `pass` pero ninguna observación en producción; si hay evidencia `fail`, se conserva la cifra histórica baja; sin base histórica, `unknown` (salvo cuatro estimaciones G marcadas). Los tres techos son criterio mío, no un estándar: se eligieron para que "implementado y no comprobado" no pueda parecer "casi listo".
+
+| ID | Dimensión | Hist. | Realista | Motivo |
+|---|---|---|---|---|
+| 1 | Landing | 85 % | 60 % | techo 60 (sin verificación registrada) |
+| 2 | Onboarding | 85 % | 60 % | techo 60 (sin verificación registrada) |
+| 3 | Hoy (misiones y estado) | 70 % | 60 % | techo 60 (sin verificación registrada) |
+| 4 | Práctica adaptativa | 90 % | 60 % | techo 60 (sin verificación registrada) |
+| 5 | Rutas y catálogo | 85 % | 60 % | techo 60 (sin verificación registrada) |
+| 6 | Simulacros | 80 % | 60 % | techo 60 (sin verificación registrada) |
+| 7 | Certificados verificables | 85 % | 60 % | techo 60 (sin verificación registrada) |
+| 8 | Duelos y ligas | 80 % | 60 % | techo 60 (sin verificación registrada) |
+| 9 | Perfil y Ajustes (fase 1 de 3) | 55 % | 55 % | techo 60 (sin verificación registrada) |
+| 10 | Racha, misiones, tienda de racha | 80 % | 60 % | techo 60 (sin verificación registrada) |
+| 11 | Enrutado manual | 80 % | 60 % | techo 60 (sin verificación registrada) |
+| 12 | Estado (Zustand) | 85 % | 60 % | techo 60 (sin verificación registrada) |
+| 13 | Cliente de API único | 80 % | 60 % | techo 60 (sin verificación registrada) |
+| 14 | Tokens de diseño neón | 85 % | 60 % | techo 60 (sin verificación registrada) |
+| 15 | i18n ES/EN | 85 % | 60 % | techo 60 (sin verificación registrada) |
+| 16 | Accesibilidad | 70 % | 60 % | techo 60 (sin verificación registrada) |
+| 17 | Offline / PWA | 60 % | 60 % | techo 60 (sin verificación registrada) |
+| 18 | Capacitor (nativo) | 55 % | 55 % | techo 60 (sin verificación registrada) |
+| 19 | Pruebas unitarias (283 ficheros) | 85 % | 60 % | techo 60 (sin verificación registrada) |
+| 20 | Regresión visual (no reproducible en contenedor) | 60 % | 60 % | techo 60 (sin verificación registrada) |
+| 21 | Endpoints (192 rutas con matriz) | 85 % | 60 % | techo 60 (sin verificación registrada) |
+| 22 | Servicios | 80 % | 60 % | techo 60 (sin verificación registrada) |
+| 23 | Motor BKT/FSRS/Elo | 85 % | 60 % | techo 60 (sin verificación registrada) |
+| 24 | Modelos | 75 % | 60 % | techo 60 (sin verificación registrada) |
+| 25 | Esquemas Pydantic | 80 % | 60 % | techo 60 (sin verificación registrada) |
+| 26 | Configuración | 70 % | 60 % | techo 60 (sin verificación registrada) |
+| 27 | Logging | 60 % | 60 % | techo 60 (sin verificación registrada) |
+| 28 | Manejo de errores | 75 % | 60 % | techo 60 (sin verificación registrada) |
+| 29 | Límite de tasa | 55 % | 55 % | techo 60 (sin verificación registrada) |
+| 30 | Bucles de fondo | 70 % | 60 % | techo 60 (sin verificación registrada) |
+| 31 | Esquema | 75 % | 60 % | techo 60 (sin verificación registrada) |
+| 32 | Migraciones (76, una cabeza) | 90 % | 70 % | techo 70 (verificación local `pass`, sin producción) |
+| 33 | Índices | 70 % | 60 % | techo 60 (sin verificación registrada) |
+| 34 | Integridad referencial (deriva D-1) | 60 % | 60 % | techo 60 (sin verificación registrada) |
+| 35 | Tipos monetarios (Float pendiente en rama) | 50 % | 50 % | techo 60 (sin verificación registrada) |
+| 36 | Zonas horarias (5 utcnow, 2 columnas naive) | 85 % | 60 % | techo 60 (sin verificación registrada) |
+| 37 | Retención | 80 % | 60 % | techo 60 (sin verificación registrada) |
+| 38 | Backups | 35 % | 35 % | evidencia en `fail`: se conserva la cifra baja |
+| 39 | Restauración (1 ensayo) | 40 % | 40 % | techo 60 (sin verificación registrada) |
+| 40 | Carga de contenido y seeds | 85 % | 60 % | techo 60 (sin verificación registrada) |
+| 41 | Autenticación | 75 % | 60 % | techo 60 (sin verificación registrada) |
+| 42 | Autorización (matriz) | 85 % | 60 % | techo 60 (sin verificación registrada) |
+| 43 | Sesiones y refresh | 60 % | 60 % | techo 60 (sin verificación registrada) |
+| 44 | CSRF | 85 % | 60 % | techo 60 (sin verificación registrada) |
+| 45 | 2FA | 65 % | 60 % | techo 60 (sin verificación registrada) |
+| 46 | Secretos y claves | 55 % | 55 % | techo 60 (sin verificación registrada) |
+| 47 | Clave admin en claro (10 rutas) | 40 % | 40 % | techo 60 (sin verificación registrada) |
+| 48 | PII en logs | 55 % | 55 % | techo 60 (sin verificación registrada) |
+| 49 | Dependencias | — | unknown | unknown: sin base |
+| 50 | Cabeceras y CORS | 75 % | 60 % | techo 60 (sin verificación registrada) |
+| 51 | Paddle | 80 % | 60 % | techo 60 (sin verificación registrada) |
+| 52 | RevenueCat | 25 % | 25 % | techo 60 (sin verificación registrada) |
+| 53 | Stripe | 20 % | 20 % | techo 60 (sin verificación registrada) |
+| 54 | Créditos | 70 % | 60 % | techo 60 (sin verificación registrada) |
+| 55 | Referidos | 75 % | 60 % | techo 60 (sin verificación registrada) |
+| 56 | Antifraude | 55 % | 55 % | techo 60 (sin verificación registrada) |
+| 57 | Planes y derechos | 75 % | 60 % | techo 60 (sin verificación registrada) |
+| 58 | Reembolsos | 55 % | 55 % | techo 60 (sin verificación registrada) |
+| 59 | Marketplace de instructores (apagado) | 40 % | 40 % | techo 60 (sin verificación registrada) |
+| 60 | Configuración de precios | 80 % | 60 % | techo 60 (sin verificación registrada) |
+| 61 | BKT | 85 % | 60 % | techo 60 (sin verificación registrada) |
+| 62 | FSRS | 85 % | 60 % | techo 60 (sin verificación registrada) |
+| 63 | Elo | 85 % | 60 % | techo 60 (sin verificación registrada) |
+| 64 | Colocación | 80 % | 60 % | techo 60 (sin verificación registrada) |
+| 65 | Banco de práctica | 100 % | 70 % | techo 70 (verificación local `pass`, sin producción) |
+| 66 | Simulacros reservados | 75 % | 60 % | techo 60 (sin verificación registrada) |
+| 67 | Lecciones | 55 % | 55 % | techo 60 (sin verificación registrada) |
+| 68 | Glosario | 80 % | 60 % | techo 60 (sin verificación registrada) |
+| 69 | QA de contenido (piloto de lecciones 6/10) | 60 % | 60 % | techo 60 (sin verificación registrada) |
+| 70 | Licencias de fuentes | 90 % | 60 % | techo 60 (sin verificación registrada) |
+| 71 | Tutor | 80 % | 60 % | techo 60 (sin verificación registrada) |
+| 72 | Cuotas | 85 % | 60 % | techo 60 (sin verificación registrada) |
+| 73 | Telemetría llm_calls | 75 % | 60 % | techo 60 (sin verificación registrada) |
+| 74 | RAG | 70 % | 60 % | techo 60 (sin verificación registrada) |
+| 75 | Proveedor y respaldo | 80 % | 60 % | techo 60 (sin verificación registrada) |
+| 76 | Costes reales (llm_prices vacío) | 20 % | 20 % | techo 60 (sin verificación registrada) |
+| 77 | Moderación | — | unknown | unknown: sin base |
+| 78 | Presupuesto diario (por proceso) | 60 % | 60 % | techo 60 (sin verificación registrada) |
+| 79 | Prompts versionados | — | unknown | unknown: sin base |
+| 80 | Evaluación de calidad del tutor | — | unknown | unknown: sin base |
+| 81 | Docker | 80 % | 60 % | techo 60 (sin verificación registrada) |
+| 82 | Railway | 65 % | 60 % | techo 60 (sin verificación registrada) |
+| 83 | Cloudflare Pages | 80 % | 60 % | techo 60 (sin verificación registrada) |
+| 84 | Codemagic | 40 % | 40 % | techo 60 (sin verificación registrada) |
+| 85 | CI remoto (25 de 25 runs en fallo) | 5 % | 5 % | evidencia en `fail`: se conserva la cifra baja |
+| 86 | Puerta local | 85 % | 70 % | techo 70 (verificación local `pass`, sin producción) |
+| 87 | Observabilidad (Sentry apagado) | 45 % | 45 % | techo 60 (sin verificación registrada) |
+| 88 | Alertas | — | unknown | unknown: sin base |
+| 89 | Dominios y DNS | 80 % | 60 % | techo 60 (sin verificación registrada) |
+| 90 | Entornos (ENVIRONMENT sin fijar) | 45 % | 45 % | techo 60 (sin verificación registrada) |
+| 91 | README y arranque | 80 % | 60 % | techo 60 (sin verificación registrada) |
+| 92 | Runbook | 75 % | 60 % | techo 60 (sin verificación registrada) |
+| 93 | ADR | 90 % | 60 % | techo 60 (sin verificación registrada) |
+| 94 | Ledger | 80 % | 60 % | techo 60 (sin verificación registrada) |
+| 95 | Changelog | 85 % | 60 % | techo 60 (sin verificación registrada) |
+| 96 | Inventario de documentos | 95 % | 70 % | techo 70 (verificación local `pass`, sin producción) |
+| 97 | Guarda docs-vs-código | 90 % | 70 % | techo 70 (verificación local `pass`, sin producción) |
+| 98 | Protocolo §7 (no pasado en las 8 ramas) | 40 % | 40 % | techo 60 (sin verificación registrada) |
+| 99 | Coordinación de sesiones | 65 % | 60 % | techo 60 (sin verificación registrada) |
+| 100 | Traspaso a la siguiente IA | 90 % | 60 % | techo 60 (sin verificación registrada) |
+| 101 | RGPD | 85 % | 60 % | techo 60 (sin verificación registrada) |
+| 102 | CCPA | 75 % | 60 % | techo 60 (sin verificación registrada) |
+| 103 | Términos y privacidad | 80 % | 60 % | techo 60 (sin verificación registrada) |
+| 104 | App Store 1.2 (reportes y bloqueos) | 80 % | 60 % | techo 60 (sin verificación registrada) |
+| 105 | Login con Apple (sin verificar contra Apple) | 50 % | 50 % | techo 60 (sin verificación registrada) |
+| 106 | Ficha de Play | 60 % | 60 % | techo 60 (sin verificación registrada) |
+| 107 | Compilación iOS | 15 % | 15 % | techo 60 (sin verificación registrada) |
+| 108 | Firma Android | 25 % | 25 % | techo 60 (sin verificación registrada) |
+| 109 | Cookies y DNT | 80 % | 60 % | techo 60 (sin verificación registrada) |
+| 110 | Publicación en tiendas | 10 % | 10 % | techo 60 (sin verificación registrada) |
+| 111 | Analítica de servidor | 75 % | 60 % | techo 60 (sin verificación registrada) |
+| 112 | Analítica de cliente | 75 % | 60 % | techo 60 (sin verificación registrada) |
+| 113 | Atribución | 80 % | 60 % | techo 60 (sin verificación registrada) |
+| 114 | SEO y prerender | 80 % | 60 % | techo 60 (sin verificación registrada) |
+| 115 | Correo transaccional | 75 % | 60 % | techo 60 (sin verificación registrada) |
+| 116 | Correo de marketing (apagado por flag) | 30 % | 30 % | techo 60 (sin verificación registrada) |
+| 117 | Push (sin manejador en el SW) | 30 % | 30 % | techo 60 (sin verificación registrada) |
+| 118 | Redes y distribución | 20 % | 20 % | techo 60 (sin verificación registrada) |
+| 119 | Inteligencia competitiva | 85 % | 60 % | techo 60 (sin verificación registrada) |
+| 120 | Experimentos A/B | 50 % | 50 % | techo 60 (sin verificación registrada) |
+
+**Dimensiones nuevas (122–153):**
+
+| ID | Dimensión | Realista | Motivo |
+|---|---|---|---|
+| 122 | Gestión de incidentes | unknown | unknown |
+| 124 | Idempotencia transversal (derivada) | unknown | derivada de #51-#58 y #30; hoy limitada por #52/#53 sin deduplicación |
+| 126 | Inventario de procesos | ≈ 25 % (G) | G: parcial, solo evidencia secundaria |
+| 127 | Automatización de operaciones | unknown | unknown, bloqueada por 126 y 122 |
+| 133 | Coste por usuario y por funcionalidad | ≈ 20 % (G) | G: `llm_calls` existe, precios vacíos |
+| 144 | Prompt injection | unknown | unknown |
+| 148 | Gestión de proveedores | ≈ 30 % (G) | G: `privacy.py` y DPA existen, contratos sin verificar |
+| 151 | Rendimiento percibido | ≈ 25 % (G) | G: solo `check-bundle`, sin vitals |
+| 153 | Compatibilidad real | unknown | unknown |
+
+**Lectura:** el recorte hace visible el hueco entre construir y comprobar. Si se registra verificación y operación para una fila, su techo sube; si falla, baja.
+
 ## 3. Inventario consolidado — dimensiones originales (1–120)
 
 Bandas de implementación derivadas de la estimación histórica (ver §1.1): mínima = 11, parcial = 29, presente = 75, unknown = 5. Verificación conocida (V) en **7** filas; operación conocida (V) en **1** fila. El resto es `unknown`.
