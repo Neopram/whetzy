@@ -72,7 +72,7 @@ D-1 deriva modelo/BD (tablas de pago sin migración; `CASCADE` real que el model
 
 | ID | Riesgo | Estado |
 |---|---|---|
-| C-1 | **Piloto de lecciones largas no superado (6/10)**; plan de contenido de 20.170 líneas no está en el repo; decisión del dueño pendiente (parar, Plan A o segunda ronda) | Parcialmente verificado |
+| C-1 | **Piloto de lecciones largas no superado (6/10)**; plan de contenido de 20.170 líneas no está en el repo; decisión del dueño pendiente (parar, Plan A o segunda ronda); la sesión que lo generaba se archivó el 2026-11-02 y la copia fiable del plan es el adjunto que recibió el dueño | Parcialmente verificado |
 | C-2 | Simulacros y test-out accesibles sin comprobación de plan (ver Motor académico) | Verificado por el agente; confirmar intención |
 | C-3 | Web push sin manejador en el service worker; recordatorios dependen de llamador externo desconocido | Verificado (SW) / No verificado (llamador) |
 | C-4 | Tiendas bloqueadas por cuentas de desarrollador, keystore y SDK de Android (H.2, H.3, H.5, H.14) | Verificado en el ledger |

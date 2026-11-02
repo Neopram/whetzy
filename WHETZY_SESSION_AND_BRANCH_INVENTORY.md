@@ -512,4 +512,14 @@ Una cola de nivel 2 que yo había lanzado (`n2q.sh`) y dos ejecuciones de `scrip
 
 ### Sesiones de Claude Code
 
-Ver la tabla del §1 y el resultado de archivado en el resumen final de la misión (se actualiza abajo si se pudo archivar).
+Tras documentar su estado, se **archivaron** con `archive_session` (estado devuelto: `SESSION_STATUS_ARCHIVED`, **Verificado**) las tres sesiones en reposo; el archivado es reversible con `unarchive_session` (el contenedor se reaprovisiona al enviar un mensaje).
+
+| Sesión | Resultado | Trabajo pendiente registrado en |
+|---|---|---|
+| `session_01MaG41oNfLqmHjTvjyQUkm5` «Sobreescrituras de código en repo» | Archivada | §1.1 (informe **No verificado**; su rama no está en `origin`) |
+| `session_01MaG41o6dBhq2f1f8ocTGyo` «Código visual de tarjeta» | Archivada | §1.1 y `WHETZY_OPEN_RISKS.md` C-6 (2 cambios de comportamiento y 30 merges sin base **sin identificar**) |
+| `session_01MaG41ooET1QG3q2axjVdJT` «Contenido con Haiku 5.5 — Plan C» | Archivada **estando bloqueada esperando al dueño** | `WHETZY_OPEN_RISKS.md` C-1: decisión pendiente (parar, Plan A o segunda ronda). **Atención:** el plan de 20.170 líneas se generó en el scratchpad de esa sesión y se envió como adjunto al dueño; **no está en el repositorio** y su copia en el contenedor puede perderse; la copia fiable es el adjunto que recibió el dueño |
+| `session_016GGjQci4kdixemKRHAeWkZ` «Reglas de hierro Whetzy 1» y las 5 sesiones del puente CLI | Ya estaban archivadas; sin cambios | §1 |
+| `session_01WruEMjvpLW7jAqJDoYm4G8` (esta, coordinadora) | **No puedo archivarme a mí misma**; termina al acabar la misión. Cierre manual: archivarla desde la interfaz de Claude Code una vez leído el resumen | — |
+
+No quedó ningún proceso local de esta sesión en ejecución (comprobado con `ps` tras la parada). Los agentes de lectura lanzados en la misión (7) ya habían terminado.
