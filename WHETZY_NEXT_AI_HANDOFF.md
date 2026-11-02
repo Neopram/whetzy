@@ -1,0 +1,74 @@
+> **Generado el 2026-11-02** sobre `origin/master` = `7b145b8f` (Misión final de documentación). Punto de entrada: [`WHETZY_COMPLETE_TECHNICAL_HANDBOOK.md`](WHETZY_COMPLETE_TECHNICAL_HANDBOOK.md). Etiquetas: **Verificado** (lo observé en esta misión: lectura de código o comando), **Parcialmente verificado**, **No verificado**, **Obsoleto**, **Contradictorio**. Los apartados «Lectura de subsistema» proceden de un agente de lectura (Haiku 5.5, solo lectura) cuyas afirmaciones clave contrasté por muestreo; lo no contrastado figura en su sección *NO VERIFICADO*.
+
+# WHETZY — Traspaso a la siguiente IA
+
+Si solo lees un documento después del manual, lee este. Reglas del proyecto en [`CLAUDE.md`](CLAUDE.md) (obligatorio) y [`docs/PROTOCOLO_VERIFICACION.md`](docs/PROTOCOLO_VERIFICACION.md).
+
+## 1. Qué hacer primero (en este orden)
+
+1. **Comprobar el estado real**, no el de estos documentos: `git fetch origin`; `git log --oneline -5 origin/master`; `python scripts/ledger.py next`. Estos documentos describen `7b145b8f` (2026-11-02).
+2. **No fusiones ni despliegues.** `master` lo fusiona solo el dueño (ADR-45); no uses `--no-verify`; trabaja en una rama y abre PR en borrador.
+3. Pregunta al dueño (o confirma en el ledger) estos tres bloqueos antes de tocar nada sensible: `ENVIRONMENT=production` (H1), llamadores de `X-Admin-Key` (H2), decisión del Plan C de contenido.
+4. Retoma las 8 ramas en el orden de [`WHETZY_GITHUB_DEPLOYMENT_ORDER.md`](WHETZY_GITHUB_DEPLOYMENT_ORDER.md): primero pasar el **nivel 2 y el §7** en cada una; después, el dueño decide.
+5. Abre PR para las ramas que no lo tienen (`admin-hmac`, `hoy-estado`, `salida-tiendas`, `fix-fecha-precios`) con la plantilla de evidencia de #407–#410.
+6. Ataca el backlog de seguridad por severidad ([`WHETZY_OPEN_RISKS.md`](WHETZY_OPEN_RISKS.md)): S-6, S-3, S-5, S-4; luego carreras de pagos Pg-1, Pg-4, Pg-7 (reproduce antes de arreglar).
+
+## 2. Qué no repetir
+
+- **No repitas la auditoría de arquitectura/seguridad/pagos/académico**: están en los 16 documentos. Repite solo lo marcado **No verificado**.
+- **No reabras decisiones** del dueño: ADR-45, 49, 50, 54, 58, 70, 86, 94–98 y las de [`WHETZY_DECISIONS_AND_PENDING_WORK.md`](WHETZY_DECISIONS_AND_PENDING_WORK.md) §2. No cambies precios, límites ni prestaciones de planes sin autorización.
+- **No leas `docs/AUTONOMOUS_STATE.md` entero** (~29.500 tokens): `python scripts/ledger.py next|show <ID>|blocked|stats`.
+
+## 3. Trampas del entorno (medidas)
+
+| Trampa | Qué hacer |
+|---|---|
+| El hook solo está activo si `git config core.hooksPath .githooks` | Ejecutarlo en un clon nuevo |
+| `scripts/check_docs.py` necesita el venv y `PYTHONPATH=backend` | `cd backend && PYTHONPATH=. ../.venv/bin/python ../scripts/check_docs.py` (o la ruta de tu venv) |
+| Cachés de mypy/pytest dentro del proyecto con OneDrive/CFA | Fuera del proyecto (`MYPY_CACHE_DIR`, `-o cache_dir=`) |
+| Escribir ficheros del proyecto desde Python en Windows falla («Bad file descriptor») | Escribe al scratchpad y `cp` |
+| La regresión visual no se reproduce en contenedor | No regeneres baselines allí; usa el entorno de referencia |
+| Restaurar tras una mutación con `git checkout <fichero>` revierte **todo** el fichero | Copia de seguridad con `cp` antes de mutar |
+| Comprobar si corre el nivel 2 con `pgrep -f` se auto-detecta | `ps -eo etime,args \| grep -E "^ *[0-9:-]+ bash scripts/ci_local"` |
+| `alembic check` imprime mucho | Filtra la salida |
+| CI de GitHub en rojo en segundos | Es el estado base (P-1); no lo «arregles» re-ejecutando; no uses commits vacíos |
+| Migraciones | Una cabeza; `alembic revision`; actualizar cabeza y recuento en `CLAUDE.md`, ledger y RUNBOOK |
+
+## 4. Mapa mínimo para orientarse
+
+| Quiero… | Voy a |
+|---|---|
+| Entender la arquitectura | [`WHETZY_ARCHITECTURE.md`](WHETZY_ARCHITECTURE.md) |
+| Encontrar un endpoint o servicio | [`WHETZY_BACKEND_MAP.md`](WHETZY_BACKEND_MAP.md) |
+| Encontrar una pantalla o componente | [`WHETZY_FRONTEND_MAP.md`](WHETZY_FRONTEND_MAP.md) |
+| Tocar el esquema | [`WHETZY_DATABASE_AND_MIGRATIONS.md`](WHETZY_DATABASE_AND_MIGRATIONS.md) |
+| Cambiar auth, roles, claves | [`WHETZY_SECURITY_AUDIT.md`](WHETZY_SECURITY_AUDIT.md) |
+| Cambiar planes, créditos, reembolsos, tutor | [`WHETZY_BUSINESS_LOGIC.md`](WHETZY_BUSINESS_LOGIC.md) |
+| Cambiar práctica, simulacros, certificados | [`WHETZY_ACADEMIC_ENGINE.md`](WHETZY_ACADEMIC_ENGINE.md) |
+| Tocar tareas periódicas, correo, push | [`WHETZY_AUTOMATIONS_AND_JOBS.md`](WHETZY_AUTOMATIONS_AND_JOBS.md) |
+| Integrar un proveedor o webhook | [`WHETZY_API_AND_INTEGRATIONS.md`](WHETZY_API_AND_INTEGRATIONS.md) |
+| Subir cambios | [`WHETZY_TESTING_AND_QUALITY.md`](WHETZY_TESTING_AND_QUALITY.md), [`WHETZY_DEPLOYMENT_AND_RECOVERY.md`](WHETZY_DEPLOYMENT_AND_RECOVERY.md) |
+| Limpiar duplicados | [`WHETZY_DUPLICATION_AND_DEAD_CODE.md`](WHETZY_DUPLICATION_AND_DEAD_CODE.md) (nada se borra sin PR y sin búsqueda de importaciones dinámicas) |
+| Saber qué rama es qué | [`WHETZY_SESSION_AND_BRANCH_INVENTORY.md`](WHETZY_SESSION_AND_BRANCH_INVENTORY.md) |
+
+## 5. Estado de las sesiones al cierre
+
+Ver el *Registro de cierre* al final del [Inventario](WHETZY_SESSION_AND_BRANCH_INVENTORY.md). Resumen: esta sesión coordinadora cierra los PR #407–#410 sin fusionar y las sesiones accesibles en reposo se archivan tras documentar su trabajo; la sesión «Contenido con Haiku 5.5» queda con una **decisión del dueño pendiente** (documentada en Riesgos C-1).
+
+## 6. Cómo trabajar sin repetir errores de esta misión
+
+- Etiqueta cada afirmación (Verificado / Parcialmente / No verificado / Obsoleto / Contradictorio) y distingue IMPLEMENTED, TESTED, MERGED, VERIFIED IN PRODUCTION.
+- Las lecturas de agentes de Haiku sirven para inventario; **verifica por muestreo** antes de citarlas (en esta misión 5/5 afirmaciones de seguridad contrastadas coincidieron, pero un grep mío dio un falso positivo y otro análisis estático dio falsos «muertos»).
+- Una guarda que no has roto a propósito no sabes si vigila algo: mútala, mírala en rojo, restaura con copia.
+
+## 7. Continuar el análisis de dimensiones (v2)
+
+Alcance corregido por el dueño: **solo análisis y documentación**; no se construyen herramientas de medición.
+
+1. Lee [`WHETZY_SCORECARD.md`](WHETZY_SCORECARD.md) §1 (método) y §2 (recuento): 129 evaluables, 160 IDs reservados, 124 derivada, 158 amplía #42.
+2. Para mejorar una fila no uses porcentajes: ejecuta una comprobación de **lectura**, anota procedimiento exacto, entorno, fecha, commit, resultado esperado y obtenido, verificador y limitaciones, y cambia la capa correspondiente (Implementación, Verificación u Operación) de `unknown` a su valor con etiqueta V/L/G/N.
+3. Orden sugerido (P0 del [diagnóstico](WHETZY_EXECUTIVE_DIAGNOSIS.md)): suite completa de `master` en entorno controlado → `pip-audit`/`npm audit` → reproducir los riesgos de pagos → formalizar las tres observaciones (CI, `/metrics`, proveedores OAuth).
+4. Una evidencia de local o CI **no** sube la capa Operación; solo una observación de producción (de solo lectura y autorizada) lo hace.
+5. Si encuentras una afirmación contradictoria, añade una fila a [`WHETZY_HISTORICAL_DISCREPANCIES.md`](WHETZY_HISTORICAL_DISCREPANCIES.md); no borres filas.
+6. No implementes dashboard, endpoints, modelos, migraciones ni automatizaciones, no cierres ni fusiones PR, y no crees ADR para aprobar una implementación futura.
+7. Usa el intérprete correcto para `check_docs.py`: el entorno del proyecto con Python 3.12 y `PYTHONPATH=backend` (con el Python 3.11 del sistema falla el chequeo de OpenAPI).
