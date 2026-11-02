@@ -5,6 +5,34 @@ Versioning: [Semantic Versioning](https://semver.org/)
 
 ---
 
+## [Unreleased] — 2026-11-02 (las cifras del catálogo ya no se publican a usuarios Free ni a anónimos)
+
+**ES**
+
+- `GET /content/tracks` devuelve `total_questions: null` a los usuarios sin plan de pago; con plan, el número de siempre.
+  El campo pasa a `int | null` (compatible: un cliente antiguo que lo trate como número ve `null` solo en Free). El
+  tamaño del examen de certificación se mantiene en la API para todos: el simulacro lo necesita.
+- Marketplace: sin cifras del servidor no se pinta el resumen «N rutas · M preguntas» ni las preguntas por ruta.
+- Rutas: sin cifras no se pinta el número de preguntas por ruta ni el tamaño del examen en el listado; el progreso se
+  muestra como «N habilidades dominadas» (sin el total del catálogo).
+- Evidencia (pública) ya no cuenta rutas ni cursos; sigue reconociendo que la amplitud del catálogo es su punto más débil.
+  Pago ya no recibe el número de rutas.
+- No cambia ningún precio, límite ni prestación de los planes.
+
+**EN**
+
+- `GET /content/tracks` returns `total_questions: null` for users without a paid plan; with a plan, the usual number. The
+  field becomes `int | null` (compatible: an old client that treats it as a number sees `null` only on Free). The
+  certification exam size stays in the API for everyone: the mock exam needs it.
+- Marketplace: without server figures the "N tracks · M questions" summary and the per-track question count are not drawn.
+- Tracks: without figures the per-track question count and the exam size in the list are not drawn; progress is shown as
+  "N skills mastered" (without the catalog total).
+- Evidence (public) no longer counts tracks or courses; it still admits that catalog breadth is its weakest point.
+  Checkout no longer receives the track count.
+- No price, limit or plan feature changes.
+
+---
+
 ## [Unreleased] — 2026-11-01 (nuevo endpoint GET /progress/activity)
 
 **ES**

@@ -9,6 +9,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.admin_auth import static_key_matches
 from app.core.db import get_db
+from app.core.entitlements import user_meets_tier
 from app.core.security import get_current_user
 from app.core.security_middleware import client_ip
 from app.models.content import Question, Track
@@ -31,9 +32,9 @@ def _require_admin_key(request: Request, x_admin_key: str = Header(default="")) 
 
 @router.get("/tracks", response_model=list[TrackRead])
 async def list_tracks(
-    _current_user: User = Depends(get_current_user),
+    current_user: User = Depends(get_current_user),
     db: AsyncSession = Depends(get_db),
-) -> list[Track]:
+) -> list[TrackRead]:
     """The tracks the app should offer, from the content that is actually loaded.
 
     This exists because the client used to hardcode the list, so adding a track
@@ -44,9 +45,16 @@ async def list_tracks(
     """
     # Un track retirado de `tracks.json` sigue en la base de datos con el
     # historial de sus alumnos (S.12), pero ya no se ofrece.
-    return list(
+    tracks = list(
         await db.scalars(select(Track).where(Track.is_active.is_(True)).order_by(Track.order))
     )
+    out = [TrackRead.model_validate(t) for t in tracks]
+    # H7 (ADR-98): el tamaño del banco de cada ruta es una cifra del catálogo; no se publica a Free. El
+    # tamaño del examen de certificación sí se queda: el alumno lo necesita para decidir si hace el simulacro.
+    if not user_meets_tier(current_user, "plus"):
+        for t in out:
+            t.total_questions = None
+    return out
 
 
 @router.patch(

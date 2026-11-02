@@ -1262,7 +1262,8 @@ export interface TrackRead {
   order: number;
   icon: string;
   color: string;
-  total_questions: number;
+  /** Tamaño del banco de la ruta; `null` si el plan del usuario no incluye ver cifras del catálogo (ADR-98). */
+  total_questions: number | null;
   /** Certification tracks only; null on a learning track. The client uses this
    *  to decide whether to offer a mock exam, instead of keeping its own list. */
   is_certification: boolean;

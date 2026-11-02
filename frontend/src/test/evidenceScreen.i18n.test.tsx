@@ -47,9 +47,10 @@ describe('EvidenceScreen — ES y EN nativos (34.12)', () => {
     expect(limites).toHaveTextContent(/evidencia insuficiente/);
   });
 
-  it('el catálogo se cuenta con las cifras reales', () => {
+  it('la amplitud del catálogo se reconoce sin publicar cifras (H7, ADR-98)', () => {
     render(<EvidenceScreen />);
-    expect(screen.getByText(new RegExp(`${CATALOG_TRACKS} rutas`))).toBeInTheDocument();
+    expect(screen.getByText(/Amplitud del catálogo/)).toBeInTheDocument();
+    expect(screen.queryByText(new RegExp(`${CATALOG_TRACKS} rutas`))).not.toBeInTheDocument();
   });
 
   it('no queda ni una cifra ni un nombre de la receta (ADR-94)', () => {

@@ -22,7 +22,7 @@ vi.mock('../services/api', async (importOriginal) => {
 });
 const m = (f: unknown) => f as ReturnType<typeof vi.fn>;
 
-const TRACK = (id: string, total_questions: number) => ({
+const TRACK = (id: string, total_questions: number | null) => ({
   id, name_es: `Ruta ${id}`, name_en: `Track ${id}`, order: 1, icon: '🐍', color: '#000',
   total_questions, is_certification: false, cert_provider: null,
   exam_question_count: null, exam_duration_minutes: null,
@@ -58,5 +58,15 @@ describe('resumen del Marketplace', () => {
     cleanup();
     await mount('en', [TRACK('a', 7)]);
     expect(await screen.findByText('1 track · 7 questions')).toBeInTheDocument();
+  });
+
+  it('sin cifras del servidor (Free, ADR-98): ni resumen ni preguntas por ruta, en ES y EN', async () => {
+    for (const lang of ['es', 'en'] as const) {
+      await mount(lang, [TRACK('a', null), TRACK('b', null)]);
+      expect(await screen.findByText(lang === 'es' ? 'Ruta a' : 'Track a')).toBeInTheDocument();
+      expect(document.body.textContent).not.toMatch(/\d+\s*(rutas?|tracks?)\s*·/i);
+      expect(document.body.textContent).not.toMatch(/\d+\s*(preguntas?|questions?)/i);
+      cleanup();
+    }
   });
 });

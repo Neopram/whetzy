@@ -201,14 +201,25 @@ function Catalogue({
                     )}
                   </span>
                   <span className={styles.trackMeta}>
-                    {tr.is_certification && tr.exam_question_count && tr.exam_duration_minutes
-                      ? t('tracks.certMeta', {
-                          count: tr.exam_question_count,
-                          minutes: tr.exam_duration_minutes,
-                          provider: tr.cert_provider ?? '',
-                        })
-                      : t('tracks.questions', { count: tr.total_questions })}
-                    {prog !== undefined && prog.mastered > 0 && <> · {t('tracks.masteredOf', { done: prog.mastered, total: prog.total })}</>}
+                    {tr.total_questions === null
+                      // Sin plan de pago no se publican cifras del catálogo (ADR-98): ni el banco, ni el tamaño del
+                      // examen en el listado. El simulacro enseña su formato cuando el alumno lo elige.
+                      ? (tr.is_certification && tr.cert_provider ? t('tracks.certMetaNoFigures', { provider: tr.cert_provider }) : '')
+                      : tr.is_certification && tr.exam_question_count && tr.exam_duration_minutes
+                        ? t('tracks.certMeta', {
+                            count: tr.exam_question_count,
+                            minutes: tr.exam_duration_minutes,
+                            provider: tr.cert_provider ?? '',
+                          })
+                        : t('tracks.questions', { count: tr.total_questions })}
+                    {prog !== undefined && prog.mastered > 0 && (
+                      <>
+                        {tr.total_questions === null ? ' ' : ' · '}
+                        {tr.total_questions === null
+                          ? t('tracks.masteredCount', { count: prog.mastered })
+                          : t('tracks.masteredOf', { done: prog.mastered, total: prog.total })}
+                      </>
+                    )}
                   </span>
                   <span className={styles.trackTags}>
                     {fieldOf(tr.id) && <span className={styles.trackTag}>{t(`onboarding.groups.${fieldOf(tr.id)}`)}</span>}
