@@ -25,6 +25,7 @@ FILES = [
     "frontend/src/pages/LegalScreen.tsx",
     "frontend/src/pages/DeleteAccountScreen.tsx",
     "docs/store/android/listing.md",
+    "docs/store/ios/listing.md",
 ]
 for lang in ("es", "en"):
     FILES.append(f"docs/store/screenshots/android-feature-graphic/{lang}.jpg")
@@ -68,9 +69,15 @@ def test_version_distinta_falla(root: Path):
     assert any("versión distinta" in m for m in fails(root))
 
 
-def test_uno_punto_cero_es_uno_punto_cero_punto_cero():
-    assert rc._norm_version("1.0") == rc._norm_version("1.0.0") == "1"
-    assert rc._norm_version("1.0.1") != rc._norm_version("1.0")
+def test_ios_1_0_contra_android_1_0_0_falla(root: Path):
+    """Ya no se tratan como iguales: la versión es la misma cadena en las tres plataformas."""
+    edit(
+        root,
+        "frontend/ios/App/App.xcodeproj/project.pbxproj",
+        "MARKETING_VERSION = 1.0.0;",
+        "MARKETING_VERSION = 1.0;",
+    )
+    assert any("versión distinta" in m for m in fails(root))
 
 
 def test_id_de_app_distinto_falla(root: Path):
@@ -114,10 +121,28 @@ def test_descripcion_corta_larga_falla(root: Path):
     assert any("máx. 80" in m for m in fails(root))
 
 
-def test_cifra_en_la_ficha_avisa_sin_bloquear(root: Path):
-    res = rc.run(root)
-    assert any(lvl == "WARN" and "cifra" in m for lvl, m in res)
-    assert fails(root) == []
+def test_cifra_en_la_descripcion_corta_de_play_falla(root: Path):
+    edit(
+        root,
+        "docs/store/android/listing.md",
+        "y prepara certificaciones",
+        "y 35 tracks",
+    )
+    assert any("Play" in m and "cifra" in m for m in fails(root))
+
+
+def test_cifra_en_la_descripcion_larga_de_ios_falla(root: Path):
+    edit(
+        root,
+        "docs/store/ios/listing.md",
+        "**Todas las rutas.**",
+        "**35 tracks. 730 habilidades.**",
+    )
+    assert any("App Store" in m and "cifra" in m for m in fails(root))
+
+
+def test_las_fichas_actuales_no_llevan_cifras():
+    assert [m for lvl, m in rc.run(REPO) if "cifra" in m] == []
 
 
 def test_pocas_capturas_falla(root: Path):

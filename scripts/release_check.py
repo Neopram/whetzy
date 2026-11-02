@@ -6,7 +6,7 @@ rechazan por descuido no cuadra. Lo que NO comprueba: compilar el AAB/IPA, la fi
 real, el cuestionario de clasificación ni la política de pagos de cada tienda.
 
 Uso: python scripts/release_check.py [--root RUTA]
-Niveles: FAIL (bloquea) y WARN (se imprime, no bloquea).
+Niveles: FAIL (bloquea) y WARN (se imprime, no bloquea; hoy no hay ninguna).
 """
 
 from __future__ import annotations
@@ -25,14 +25,6 @@ Finding = tuple[str, str]  # (nivel, mensaje)
 
 def _read(p: Path) -> str:
     return p.read_text(encoding="utf-8") if p.exists() else ""
-
-
-def _norm_version(v: str) -> str:
-    """«1.0» y «1.0.0» son la misma versión; se quitan los ceros finales."""
-    parts = v.strip().split(".")
-    while len(parts) > 1 and parts[-1] == "0":
-        parts.pop()
-    return ".".join(parts)
 
 
 def check_app_ids(root: Path) -> list[Finding]:
@@ -86,9 +78,7 @@ def check_versions(root: Path) -> list[Finding]:
             out.append(("FAIL", f"sin versión en {k}"))
     if not ios:
         out.append(("FAIL", "sin MARKETING_VERSION en iOS"))
-    norm = {_norm_version(v) for v in vals.values() if v} | {
-        _norm_version(v) for v in ios
-    }
+    norm = {v for v in vals.values() if v} | ios
     if len(norm) > 1:
         out.append(
             ("FAIL", f"versión distinta entre plataformas: {vals} · iOS {sorted(ios)}")
@@ -127,27 +117,42 @@ def check_signing(root: Path) -> list[Finding]:
     return out
 
 
+FIGURE = re.compile(
+    r"\b\d[\d.,]*\s*(tracks|rutas|preguntas|questions|skills|habilidades|certificaciones|certifications)\b",
+    re.IGNORECASE,
+)
+
+
 def check_listing(root: Path) -> list[Finding]:
+    """Límites de Play y, desde ADR-98, ninguna cifra del catálogo en el texto de las fichas."""
     text = _read(root / "docs/store/android/listing.md")
     out: list[Finding] = []
     sec = re.search(r"## Descripción corta.*?\n(.*?)\n---", text, re.DOTALL)
     if not sec:
         return [("FAIL", "listing.md no tiene «Descripción corta»")]
     langs = dict(re.findall(r"\*\*(ES|EN):\*\*\s*(.+)", sec.group(1)))
+    copy = {f"Play, descripción corta {k}": v for k, v in langs.items()}
+    ios = _read(root / "docs/store/ios/listing.md")
+    long_ = re.search(r"## Descripción larga.*?(?=\n## |\Z)", ios, re.DOTALL)
+    if long_:
+        copy["App Store, descripción larga"] = long_.group(0)
+    else:
+        out.append(("FAIL", "ios/listing.md no tiene «Descripción larga»"))
     for lang in ("ES", "EN"):
         d = langs.get(lang)
         if d is None:
             out.append(("FAIL", f"falta la descripción corta {lang}"))
-            continue
-        if len(d) > 80:
+        elif len(d) > 80:
             out.append(
                 ("FAIL", f"descripción corta {lang}: {len(d)} caracteres (máx. 80)")
             )
-        if re.search(r"\d+\s*(tracks|rutas|preguntas|questions)", d, re.IGNORECASE):
+    for where, t in copy.items():
+        m = FIGURE.search(t)
+        if m:
             out.append(
                 (
-                    "WARN",
-                    f"descripción corta {lang} publica una cifra del catálogo (ADR-98: decide el dueño si la ficha entra): «{d}»",
+                    "FAIL",
+                    f"{where} publica una cifra del catálogo (ADR-98): «{m.group(0)}»",
                 )
             )
     return out

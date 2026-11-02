@@ -11,8 +11,10 @@ Versioning: [Semantic Versioning](https://semver.org/)
 
 - Nuevo `python scripts/release_check.py`: sin red ni cuentas, falla si no coincide el id de la app o la versión entre
   Capacitor, Android e iOS; si falta la firma de release o hay material de firma versionado; si la descripción corta de
-  Play pasa de 80 caracteres; si faltan capturas o gráfico destacado; o si `PrivacyInfo.xcprivacy` no se lee. Avisa (sin
-  bloquear) de cifras del catálogo en la ficha (ADR-98). No compila el AAB/IPA ni sustituye la firma real.
+  Play pasa de 80 caracteres; si faltan capturas o gráfico destacado; si `PrivacyInfo.xcprivacy` no se lee; o si el
+  texto de las fichas de Play y App Store publica una cifra del catálogo (ADR-98). No compila el AAB/IPA ni sustituye la
+  firma real. Las fichas ya no llevan «35 tracks / 730 habilidades / 11 certificaciones»; iOS pasa a `MARKETING_VERSION
+  1.0.0`, igual que Android.
 - `build.gradle` de Android: firma de release por variables de entorno (`WHETZY_KEYSTORE_PATH`, `_PASSWORD`,
   `WHETZY_KEY_ALIAS`, `WHETZY_KEY_PASSWORD`) y `versionCode` desde `WHETZY_VERSION_CODE`. Sin keystore el release sale
   sin firmar. El keystore no entra en el repo. Sin cambio para el usuario.
@@ -21,8 +23,9 @@ Versioning: [Semantic Versioning](https://semver.org/)
 
 - New `python scripts/release_check.py`: no network or accounts needed; fails on an app id or version mismatch across
   Capacitor, Android and iOS, a missing release signing config or committed signing material, a Play short description
-  over 80 characters, missing screenshots or feature graphic, or an unreadable `PrivacyInfo.xcprivacy`. Warns (does not
-  block) about catalog figures in the listing (ADR-98). It does not build the AAB/IPA or replace real signing.
+  over 80 characters, missing screenshots or feature graphic, an unreadable `PrivacyInfo.xcprivacy`, or a catalog figure
+  in the Play or App Store listing text (ADR-98). It does not build the AAB/IPA or replace real signing. The listings no
+  longer say "35 tracks / 730 skills / 11 certifications"; iOS moves to `MARKETING_VERSION 1.0.0`, same as Android.
 - Android `build.gradle`: release signing from environment variables and `versionCode` from `WHETZY_VERSION_CODE`.
   Without a keystore the release is unsigned. The keystore is never committed. No user-facing change.
 
