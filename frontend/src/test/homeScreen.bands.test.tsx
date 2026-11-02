@@ -4,7 +4,7 @@
  * cualitativo con las respuestas y aciertos que lo sostienen.
  */
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { cleanup, render, screen, waitFor } from '@testing-library/react';
 import i18n from '../i18n';
 import { HomeScreen } from '../pages/HomeScreen';
 import { useAppStore } from '../stores/useAppStore';
@@ -69,7 +69,6 @@ describe('Hoy — estados con evidencia, sin % del modelo (ADR-60)', () => {
     render(<HomeScreen />);
     await screen.findAllByText(/respuestas · /);
     // También con el detalle de «Tu estado» abierto (ADR-75).
-    fireEvent.click(screen.getByRole('button', { name: 'Ver detalle' }));
     expect(document.body.textContent).not.toMatch(/84 ?%|42 ?%/);
   });
 });
@@ -83,7 +82,6 @@ describe('Hoy — pasada del 2026-10-15 (PR 1b)', () => {
     expect(await screen.findByTestId('home-band')).toHaveTextContent('Evidencia insuficiente');
     expect(screen.getByText(/40 respuestas · 8 aciertos/)).toBeInTheDocument();
     // El porqué va en el detalle plegado de «Tu estado» (ADR-75).
-    fireEvent.click(screen.getByRole('button', { name: 'Ver detalle' }));
     expect(screen.getByText(/Ninguna habilidad tiene aún 7 respuestas/)).toBeInTheDocument();
     expect(screen.queryByText(/Menos de 7 respuestas/)).toBeNull();
   });

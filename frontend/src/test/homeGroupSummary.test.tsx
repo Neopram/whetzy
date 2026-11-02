@@ -55,7 +55,7 @@ const mod = (over: Partial<CurriculumModule>): CurriculumModule => ({
 
 const startQuiz = vi.fn();
 const startLesson = vi.fn();
-const openDetail = async (name = 'Ver detalle') => fireEvent.click(await screen.findByRole('button', { name }));
+const openDetail = async (_name?: string) => { await screen.findByRole('button', { name: /(Ocultar detalle|Hide detail)/ }); }; // desde 2026-11-02 «Tu estado» sale desplegado
 
 beforeEach(async () => {
   vi.clearAllMocks();

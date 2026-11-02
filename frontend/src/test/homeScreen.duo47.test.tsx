@@ -5,7 +5,7 @@
  * Los hitos de racha y la tienda de comodines se fueron a Cartera (ADR-75).
  */
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { cleanup, render, screen, waitFor } from '@testing-library/react';
 import i18n from '../i18n';
 import { HomeScreen } from '../pages/HomeScreen';
 import { useAppStore } from '../stores/useAppStore';
@@ -66,7 +66,6 @@ describe('Hoy — estilo Duo (47.3)', () => {
     ]);
     render(<HomeScreen />);
     // La barra va en el detalle plegado de «Tu estado» (ADR-75).
-    fireEvent.click(await screen.findByRole('button', { name: 'Ver detalle' }));
     const bar = await screen.findByRole('img', { name: /Fuerte 1 · .* · .*1/ });
     expect(bar).toBeInTheDocument();
     expect(document.body.textContent).not.toMatch(/\d ?%/);
@@ -75,7 +74,6 @@ describe('Hoy — estilo Duo (47.3)', () => {
   it('sin skills practicadas no hay barra', async () => {
     render(<HomeScreen />);
     await screen.findByTestId('home-band');
-    fireEvent.click(screen.getByRole('button', { name: 'Ver detalle' }));
     expect(screen.queryByRole('img', { name: /Fuerte/ })).toBeNull();
   });
 

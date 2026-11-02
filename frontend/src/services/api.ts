@@ -771,7 +771,29 @@ export interface DecayingSkill {
   days_until_due: number;
 }
 
+/** `GET /progress/activity`: tiempo RESPONDIENDO (no tiempo de estudio total; tope 300 s por respuesta). */
+export interface ActivityPeriod {
+  answers: number;
+  correct: number;
+  /** null cuando no hubo respuestas: nunca un 0 inventado. */
+  accuracy: number | null;
+  answering_seconds: number;
+  active_days: number;
+}
+export interface ActivityResponse {
+  generated_at: string;
+  tz_offset_min: number;
+  today: ActivityPeriod;
+  week: ActivityPeriod;
+  month: ActivityPeriod;
+  daily: { date: string; answers: number; correct: number; answering_seconds: number }[];
+}
+
 export const progress = {
+  /** Actividad propia del alumno; `tz_offset_min` = minutos al este de UTC (lo contrario de getTimezoneOffset). */
+  async activity() {
+    return request<ActivityResponse>(`/progress/activity?tz_offset_min=${-new Date().getTimezoneOffset()}`);
+  },
   async dashboard() {
     return request<DashboardResponse>('/progress/dashboard');
   },
