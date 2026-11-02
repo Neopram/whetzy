@@ -15,6 +15,7 @@ from sqlalchemy import select
 
 from app.models.lesson_completion import LessonCompletion
 from app.models.session import Response
+from tests.admin_signer import AdminSigner
 
 CONTENT = "/api/v1/content"
 QUIZ = "/api/v1/quiz"
@@ -59,7 +60,7 @@ async def test_patch_question_wrong_key_returns_403(client, content_seed):
     r = await client.patch(
         f"{CONTENT}/questions/{content_seed['question_id']}",
         json={"question_es": "Updated?"},
-        headers=_h({"X-Admin-Key": "wrong-key"}),
+        headers=_h(), auth=AdminSigner("wrong-key"),
     )
     assert r.status_code == 403
 
@@ -71,7 +72,7 @@ async def test_patch_question_unknown_id_returns_404(client, monkeypatch):
     r = await client.patch(
         f"{CONTENT}/questions/does-not-exist",
         json={"question_es": "Updated?"},
-        headers=_h({"X-Admin-Key": ADMIN_KEY}),
+        headers=_h(), auth=AdminSigner(ADMIN_KEY),
     )
     assert r.status_code == 404
 
@@ -87,7 +88,7 @@ async def test_patch_question_bumps_content_version(client, content_seed, monkey
     r = await client.patch(
         f"{CONTENT}/questions/{content_seed['question_id']}",
         json={"question_es": "Updated question text?", "explanation_es": "Updated explanation."},
-        headers=_h({"X-Admin-Key": ADMIN_KEY}),
+        headers=_h(), auth=AdminSigner(ADMIN_KEY),
     )
     assert r.status_code == 200
     data = r.json()
@@ -104,7 +105,7 @@ async def test_patch_question_empty_payload_does_not_bump(client, content_seed, 
     r = await client.patch(
         f"{CONTENT}/questions/{content_seed['question_id']}",
         json={},
-        headers=_h({"X-Admin-Key": ADMIN_KEY}),
+        headers=_h(), auth=AdminSigner(ADMIN_KEY),
     )
     assert r.status_code == 200
     assert r.json()["content_version"] == 1  # no change
@@ -160,7 +161,7 @@ async def test_response_records_updated_version_after_patch(
     patch = await client.patch(
         f"{CONTENT}/questions/{content_seed['question_id']}",
         json={"explanation_es": "Corrected explanation."},
-        headers=_h({"X-Admin-Key": ADMIN_KEY}),
+        headers=_h(), auth=AdminSigner(ADMIN_KEY),
     )
     assert patch.status_code == 200
     assert patch.json()["content_version"] == 2

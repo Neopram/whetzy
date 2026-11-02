@@ -11,6 +11,7 @@ import uuid
 from unittest.mock import AsyncMock, patch
 
 from app.models.content import Module, Skill, Track
+from tests.admin_signer import AdminSigner
 
 CONTENT = "/api/v1/content"
 ADMIN_KEY = "test-admin-key-5-1"
@@ -18,8 +19,8 @@ ADMIN_KEY = "test-admin-key-5-1"
 
 # ── Helpers ───────────────────────────────────────────────────────────────────
 
-def _admin(key: str = ADMIN_KEY) -> dict:
-    return {"X-Admin-Key": key}
+def _admin(key: str = ADMIN_KEY) -> AdminSigner:
+    return AdminSigner(key)
 
 
 _SOURCE_TEXT = (
@@ -87,7 +88,7 @@ async def test_generate_returns_201_with_questions(client, db_session, monkeypat
                 "source_citation": _SOURCE_CITATION,
                 "n": 2,
             },
-            headers=_admin(),
+            auth=_admin(),
         )
 
     assert r.status_code == 201, r.text
@@ -112,7 +113,7 @@ async def test_generate_returns_503_when_no_llm(client, db_session, monkeypatch)
                 "source_text": _SOURCE_TEXT,
                 "source_citation": _SOURCE_CITATION,
             },
-            headers=_admin(),
+            auth=_admin(),
         )
 
     assert r.status_code == 503
@@ -132,7 +133,7 @@ async def test_generate_requires_admin_key(client, db_session):
 
 
 async def test_generate_wrong_admin_key(client, db_session, monkeypatch):
-    """Wrong admin key returns 403."""
+    """Una firma hecha con otra clave se rechaza con 401 (H2)."""
     monkeypatch.setattr("app.core.config.settings.CONTENT_ADMIN_KEY", ADMIN_KEY)
     r = await client.post(
         f"{CONTENT}/generate",
@@ -141,9 +142,9 @@ async def test_generate_wrong_admin_key(client, db_session, monkeypatch):
             "source_text": _SOURCE_TEXT,
             "source_citation": _SOURCE_CITATION,
         },
-        headers=_admin("wrong-key"),
+        auth=_admin("wrong-key"),
     )
-    assert r.status_code == 403
+    assert r.status_code == 401
 
 
 async def test_generate_returns_422_for_unknown_skill(client, db_session, monkeypatch):
@@ -161,7 +162,7 @@ async def test_generate_returns_422_for_unknown_skill(client, db_session, monkey
                 "source_text": _SOURCE_TEXT,
                 "source_citation": _SOURCE_CITATION,
             },
-            headers=_admin(),
+            auth=_admin(),
         )
 
     assert r.status_code == 422
@@ -177,7 +178,7 @@ async def test_generate_rejects_short_source_text(client, db_session, monkeypatc
             "source_text": "Too short",
             "source_citation": _SOURCE_CITATION,
         },
-        headers=_admin(),
+        auth=_admin(),
     )
     assert r.status_code == 422
 
@@ -203,7 +204,7 @@ async def test_generate_persists_questions_to_db(client, db_session, monkeypatch
                 "source_citation": _SOURCE_CITATION,
                 "n": 2,
             },
-            headers=_admin(),
+            auth=_admin(),
         )
 
     assert r.status_code == 201
@@ -257,7 +258,7 @@ async def test_generate_handles_partial_llm_failure(client, db_session, monkeypa
                 "source_citation": _SOURCE_CITATION,
                 "n": 2,
             },
-            headers=_admin(),
+            auth=_admin(),
         )
 
     assert r.status_code == 201

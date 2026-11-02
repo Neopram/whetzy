@@ -120,7 +120,7 @@ Límites que quedan escritos, sin arreglar:
 |---|---|---|
 | Tablas antifraude (`device_fingerprints`, `fraud_review_queue`) en la exportación | fuera, con el motivo escrito en el JSON | decidir si se limitan por el art. 23 o se exportan |
 | Plazo de `analytics_events` | sin plazo (`ANALYTICS_EVENTS_RETENTION_DAYS=0`) | fijar días y publicarlo en la política |
-| `X-Admin-Key` (ADR-39) | se queda en ingesta, comparación constante y registro | decidir si producción exige HMAC (`core/admin_auth.require_admin` existe y no lo usa ninguna ruta) |
+| `X-Admin-Key` (ADR-39) | se queda en ingesta, comparación constante y registro | DECIDIDO (ADR-99): HMAC en todos los entornos; la clave en claro ya no se acepta; decidir si producción exige HMAC (`core/admin_auth.require_admin` existe y no lo usa ninguna ruta) |
 | Derechos RGPD de una cuenta suspendida (B16) | no puede entrar, así que ni exporta ni pide el borrado desde la app | canal por correo y su plazo |
 | Cuentas internas existentes | ninguna marcada | marcarlas desde la ficha (`mark_internal`) |
 | Plan anual en el MRR | se valora como mensual (no se guarda el intervalo) | antes de encender `ANNUAL_PLAN_ENABLED` |

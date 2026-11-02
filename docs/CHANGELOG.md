@@ -5,6 +5,30 @@ Versioning: [Semantic Versioning](https://semver.org/)
 
 ---
 
+## [Unreleased] — 2026-11-02 (las rutas de script exigen una petición firmada con HMAC; la clave simple `X-Admin-Key` ya no se acepta)
+
+**ES**
+
+- `content`, `push` y `analytics` (10 rutas de ingesta y métricas que usa un script sin sesión) exigen una petición **firmada con
+  HMAC-SHA256** en todos los entornos, producción incluida. `X-Admin-Key` ya no abre ninguna ruta: se rechaza con 401 y se
+  registra sin la clave. La firma cubre método, ruta, **query y cuerpo** (antes solo método y ruta), con ventana de ±5 min y
+  nonce de un solo uso; el nonce solo se gasta con una firma válida.
+- Nueva herramienta `scripts/admin_request.py` (lee `CONTENT_ADMIN_KEY` del entorno; `--dry-run` imprime las cabeceras).
+- ADR-99 (enmienda la ADR-39). **Rotura** para cualquier llamante externo que use la clave simple: recibirá 401.
+- Residual: el registro de nonces vive en la memoria de cada proceso.
+
+**EN**
+
+- `content`, `push` and `analytics` (10 ingestion and metrics routes used by a script with no session) require an
+  **HMAC-SHA256-signed request** in every environment, production included. `X-Admin-Key` no longer opens any route: it is
+  rejected with 401 and logged without the key. The signature covers method, path, **query and body** (before: method and path
+  only), with a ±5 min window and a single-use nonce; the nonce is only spent on a valid signature.
+- New tool `scripts/admin_request.py` (reads `CONTENT_ADMIN_KEY` from the environment; `--dry-run` prints the headers).
+- ADR-99 (amends ADR-39). **Breaking** for any external caller still using the plain key: it will get 401.
+- Residual: the nonce registry lives in each process's memory.
+
+---
+
 ## [Unreleased] — 2026-11-01 (nuevo endpoint GET /progress/activity)
 
 **ES**

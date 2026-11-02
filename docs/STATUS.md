@@ -4290,3 +4290,11 @@ suite visual no ven, y que venían de las olas anteriores (#384, #388) y de esta
 - **Revisión adversaria independiente** (Sonnet) antes del push: 13 hallazgos, ninguno bloqueante. Reproduje los tres graves con un probe propio y los corregí: una llamada cancelada no dejaba fila; un cierre del bucle perdía los registros en vuelo (ahora `lifespan` los vacía al apagar); un precio absurdo hacía fallar `build()` y se perdía la fila entera (ahora solo se pierde el coste). También: tope de registros en vuelo, redirecciones como `http_other`, un recuento de tokens en texto de dígitos sigue contando para el cupo, caché de precios por día, y cinco tests que no protegían lo que decían.
 - **Mutaciones:** 29 guardas rotas a propósito, 29 detectadas. Una sobrevivió en la primera pasada (el entero para el cupo) y otra más la destapó el revisor (el rango del coste).
 - **Sin resolver, por decisión o por límite:** no hay purga de `llm_calls`; un precio ya verificado no caduca solo; el código no puede distinguir un precio verdadero de uno con formato válido pero inventado; eso lo responde el PR que lo añada, con su fuente.
+
+## 2026-11-02 — H2 de la auditoría: las rutas de script exigen HMAC (ADR-99)
+
+La clave en claro `X-Admin-Key` ya no se acepta en ninguna ruta: `content.py`, `push.py` y `analytics.py` exigen una petición
+firmada con HMAC-SHA256 en todos los entornos, y la firma cubre método, ruta, query y cuerpo. Herramienta: `scripts/admin_request.py`.
+Decisión del dueño que enmienda la ADR-39 (el panel sigue solo con JWT). Rotura para cualquier llamante externo que aún use la
+clave simple: hay que comprobarlo antes de fusionar. Residual: el registro de nonces vive en la memoria de cada proceso.
+

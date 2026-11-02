@@ -23,6 +23,7 @@ from app.core.security import create_access_token, get_password_hash
 from app.models.admin import AdminActionLog
 from app.models.auth import LoginAttempt, User2FA, UserSession
 from app.models.user import User
+from tests.admin_signer import AdminSigner
 
 AUTH = "/api/v1/auth"
 SECRET = "JBSWY3DPEHPK3PXP"
@@ -190,7 +191,7 @@ async def test_email_test_logs_without_the_address(client, db_session, owner2fa,
     assert row.data == {"to_self": False, "provider": "test"}  # sin la dirección ajena
 
 
-# ── X-Admin-Key: tiempo constante y registro sin la clave ────────────────────
+# ── Peticiones de script firmadas (H2): la clave en claro ya no abre nada y no se escribe en el registro ────────
 
 
 @pytest.mark.asyncio
@@ -199,13 +200,14 @@ async def test_admin_key_use_is_logged_without_the_key(client, monkeypatch, capl
     monkeypatch.setattr("app.core.config.settings.CONTENT_ADMIN_KEY", key)
     caplog.set_level(logging.INFO, logger="whetzy.admin_key")
 
-    bad = await client.post("/api/v1/content/qa", json={}, headers={"X-Admin-Key": key + "x", **_xff("192.0.2.9")})
-    good = await client.post("/api/v1/content/qa", json={}, headers={"X-Admin-Key": key, **_xff("192.0.2.9")})
+    plain = await client.post("/api/v1/content/qa", json={}, headers={"X-Admin-Key": key, **_xff("192.0.2.9")})
+    signed = await client.post("/api/v1/content/qa", json={}, headers=_xff("192.0.2.9"), auth=AdminSigner(key))
 
-    assert bad.status_code == 403
-    assert good.status_code != 403
+    assert plain.status_code == 401  # ni la clave correcta en claro
+    assert signed.status_code != 401
     messages = [r.getMessage() for r in caplog.records if r.name == "whetzy.admin_key"]
-    assert [m.split()[0] for m in messages] == ["admin_key_rejected", "admin_key_ok"]
+    assert [m.split()[0] for m in messages] == ["admin_signed_rejected", "admin_signed_ok"]
+    assert "reason=plain_key_not_accepted" in messages[0]
     assert all("path=/api/v1/content/qa" in m and "ip=192.0.2.9" in m for m in messages)
     assert not any(key in m for m in messages)
 
@@ -213,8 +215,10 @@ async def test_admin_key_use_is_logged_without_the_key(client, monkeypatch, capl
 @pytest.mark.asyncio
 async def test_admin_key_never_opens_without_a_configured_key(client, monkeypatch):
     monkeypatch.setattr("app.core.config.settings.CONTENT_ADMIN_KEY", "")
-    r = await client.post("/api/v1/content/qa", json={}, headers={"X-Admin-Key": ""})
-    assert r.status_code == 403
+    plain = await client.post("/api/v1/content/qa", json={}, headers={"X-Admin-Key": ""})
+    firmada_con_clave_vacia = await client.post("/api/v1/content/qa", json={}, auth=AdminSigner(""))
+    assert plain.status_code == 403
+    assert firmada_con_clave_vacia.status_code == 403
 
 
 @pytest.mark.asyncio
