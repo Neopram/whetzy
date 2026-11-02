@@ -23,11 +23,11 @@ lo exige: el resumen cuadra con las filas y todo `.md` vivo tiene la suya. Antes
 | Clase | Ficheros |
 |---|---|
 | normativo-vivo | 27 |
-| referencia-viva | 75 |
+| referencia-viva | 93 |
 | histórico | 84 |
 | legal | 39 |
 | obsoleto | 6 |
-| **Total** | **231** |
+| **Total** | **249** |
 
 ## Raíz del repo y otras carpetas
 
@@ -37,6 +37,24 @@ lo exige: el resumen cuadra con las filas y todo `.md` vivo tiene la suya. Antes
 | `docs/archive/COMPETITIVE_RESEARCH.md` | obsoleto | investigación de 8 plataformas del 2026-09-23, sin referencias; la sustituye docs/COMPETENCIA.md (URL y fecha) | archivado el 2026-10-01 | 2026-09-23 |
 | `docs/archive/EVALUACION_COMPLETA_WHETZY.md` | histórico | evaluación fechada con notas «Superado»; no manda | archivado el 2026-10-01 (histórico, sin referencias vivas) | 2026-09-30 |
 | `README.md` | referencia-viva | presentación del repo (raíz) | se queda | 2026-09-26 |
+| `WHETZY_ACADEMIC_ENGINE.md` | referencia-viva | documentación integral del 2026-11-02: academic engine | se queda; nace de la misión final de documentación (sin sustituir documentos previos) | 2026-11-02 |
+| `WHETZY_API_AND_INTEGRATIONS.md` | referencia-viva | documentación integral del 2026-11-02: api and integrations | se queda; nace de la misión final de documentación (sin sustituir documentos previos) | 2026-11-02 |
+| `WHETZY_ARCHITECTURE.md` | referencia-viva | documentación integral del 2026-11-02: architecture | se queda; nace de la misión final de documentación (sin sustituir documentos previos) | 2026-11-02 |
+| `WHETZY_AUTOMATIONS_AND_JOBS.md` | referencia-viva | documentación integral del 2026-11-02: automations and jobs | se queda; nace de la misión final de documentación (sin sustituir documentos previos) | 2026-11-02 |
+| `WHETZY_BACKEND_MAP.md` | referencia-viva | documentación integral del 2026-11-02: backend map | se queda; nace de la misión final de documentación (sin sustituir documentos previos) | 2026-11-02 |
+| `WHETZY_BUSINESS_LOGIC.md` | referencia-viva | documentación integral del 2026-11-02: business logic | se queda; nace de la misión final de documentación (sin sustituir documentos previos) | 2026-11-02 |
+| `WHETZY_COMPLETE_TECHNICAL_HANDBOOK.md` | referencia-viva | punto de entrada de la documentación integral del 2026-11-02 (mapa de documentos, glosario, método de verificación) | se queda; nace de la misión final de documentación (sin sustituir documentos previos) | 2026-11-02 |
+| `WHETZY_DATABASE_AND_MIGRATIONS.md` | referencia-viva | documentación integral del 2026-11-02: database and migrations | se queda; nace de la misión final de documentación (sin sustituir documentos previos) | 2026-11-02 |
+| `WHETZY_DECISIONS_AND_PENDING_WORK.md` | referencia-viva | documentación integral del 2026-11-02: decisions and pending work | se queda; nace de la misión final de documentación (sin sustituir documentos previos) | 2026-11-02 |
+| `WHETZY_DEPLOYMENT_AND_RECOVERY.md` | referencia-viva | documentación integral del 2026-11-02: deployment and recovery | se queda; nace de la misión final de documentación (sin sustituir documentos previos) | 2026-11-02 |
+| `WHETZY_DUPLICATION_AND_DEAD_CODE.md` | referencia-viva | documentación integral del 2026-11-02: duplication and dead code | se queda; nace de la misión final de documentación (sin sustituir documentos previos) | 2026-11-02 |
+| `WHETZY_FRONTEND_MAP.md` | referencia-viva | documentación integral del 2026-11-02: frontend map | se queda; nace de la misión final de documentación (sin sustituir documentos previos) | 2026-11-02 |
+| `WHETZY_GITHUB_DEPLOYMENT_ORDER.md` | referencia-viva | orden de integración de las ramas de la auditoría, puertas, verificaciones y recuperación | se queda; nace de la misión final de documentación (sin sustituir documentos previos) | 2026-11-02 |
+| `WHETZY_NEXT_AI_HANDOFF.md` | referencia-viva | traspaso a la siguiente IA: qué hacer primero, qué no repetir, trampas del entorno | se queda; nace de la misión final de documentación (sin sustituir documentos previos) | 2026-11-02 |
+| `WHETZY_OPEN_RISKS.md` | referencia-viva | documentación integral del 2026-11-02: open risks | se queda; nace de la misión final de documentación (sin sustituir documentos previos) | 2026-11-02 |
+| `WHETZY_SECURITY_AUDIT.md` | referencia-viva | documentación integral del 2026-11-02: security audit | se queda; nace de la misión final de documentación (sin sustituir documentos previos) | 2026-11-02 |
+| `WHETZY_SESSION_AND_BRANCH_INVENTORY.md` | referencia-viva | inventario de sesiones, 297 ramas y PR, con registro de cierre del 2026-11-02 | se queda; nace de la misión final de documentación (sin sustituir documentos previos) | 2026-11-02 |
+| `WHETZY_TESTING_AND_QUALITY.md` | referencia-viva | documentación integral del 2026-11-02: testing and quality | se queda; nace de la misión final de documentación (sin sustituir documentos previos) | 2026-11-02 |
 | `frontend/ios/App/CapApp-SPM/README.md` | referencia-viva | lo genera `npx cap add ios` (Capacitor 8): paquete SPM de los plugins; no se edita a mano | se queda (generado) | 2026-10-20 |
 | `docs/archive/SERIE_28_STATUS.md` | obsoleto | estado de la serie 28 del 2026-09-19; ADR-48 archiva los SERIE*_STATUS y el ledger es el único plan | archivado el 2026-10-01 | 2026-09-23 |
 | `docs/archive/IMPLEMENTATION_GUIDE_22_6.md` | referencia-viva | guía de integración de 22.6 (rate limit, paginación, caché, jobs) | archivado el 2026-10-01: su lista de 13 tareas sigue sin marcar aunque varias existen (worker de jobs, docs que pedía crear) | 2026-09-23 |
