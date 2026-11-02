@@ -191,3 +191,18 @@ Como se desbloquea cada una: python scripts/ledger.py show <ID>
 | Documentación | Reconciliar `docs/COMMAND_CENTER.md:20,72-81` con el código | Siguiente IA |
 | Auditorías abiertas | cascadas/deriva (D-1), carreras de pagos (Pg-*), naive datetimes (D-7) | Siguiente IA |
 | `/metrics` | Protegerlo | Dueño/infra |
+
+## 5. Cuestiones abiertas del análisis de dimensiones (sin ADR; no se pide resolverlas ahora)
+
+Documentadas para que no se pierdan. **No se crea ningún ADR** ni se solicita aprobación de implementación alguna.
+
+1. ¿Se mantiene la opción C de ADR-98 de forma literal (ocultar también el tamaño del examen en la API) o se acepta que la pantalla de simulacros lo necesite? (discrepancia D-08)
+2. Para la dimensión 145 (reproducir qué modelo/plantilla/fuentes generaron una respuesta): si algún día se registra, ¿solo versiones e ids, sin texto, respetando ADR-95 #8?
+3. ¿Qué fuente de precios de LLM aporta el dueño y con qué fecha (dimensión 133)?
+4. ¿Qué causa tiene el fallo del CI remoto y quién lo resuelve (dimensiones 85 y 98)?
+5. ¿Qué valor tiene realmente `ENVIRONMENT` en producción? (dimensiones 46, 50, 90)
+6. ¿Quién llama hoy a las rutas con `X-Admin-Key`? (dimensiones 47 y 129)
+7. ¿Se aprueba la lista de 9 dimensiones nuevas y las 6 diferidas como inventario de referencia? (ya incorporada al cuadro v2 como análisis documental)
+8. Ubicación futura de cualquier fichero de evidencias, si algún día existiera: fuera de alcance mientras no haya un encargo de implementación.
+
+El **marco de aseguramiento** (`WHETZY_ASSURANCE_FRAMEWORK.md`) queda como material de referencia del método; sus secciones de integración y fases **no están autorizadas ni en curso**.

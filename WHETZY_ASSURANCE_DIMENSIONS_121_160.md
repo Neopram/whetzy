@@ -1,4 +1,4 @@
-> **PROPUESTA — no adoptada.** Generado el 2026-11-02 sobre `origin/master` = `7b145b8f`. Las dimensiones 121–160 son **propuestas** hasta que el dueño apruebe este análisis. La numeración y el historial de las 120 originales (`WHETZY_SCORECARD.md`) **no se tocan**. Diseño del sistema de seguimiento: [`WHETZY_ASSURANCE_FRAMEWORK.md`](WHETZY_ASSURANCE_FRAMEWORK.md). No se modificó código, infraestructura, producción, precios, permisos ni migraciones.
+> **ANÁLISIS incorporado al inventario v2 ([`WHETZY_SCORECARD.md`](WHETZY_SCORECARD.md)); sigue siendo solo documentación, sin ADR ni implementación.** Generado el 2026-11-02 sobre `origin/master` = `7b145b8f`. Las dimensiones 121–160 son **propuestas** hasta que el dueño apruebe este análisis. La numeración y el historial de las 120 originales (`WHETZY_SCORECARD.md`) **no se tocan**. Diseño del sistema de seguimiento: [`WHETZY_ASSURANCE_FRAMEWORK.md`](WHETZY_ASSURANCE_FRAMEWORK.md). No se modificó código, infraestructura, producción, precios, permisos ni migraciones.
 
 # WHETZY — Dimensiones 121–160: contraste con las 120 y criterios de aceptación
 

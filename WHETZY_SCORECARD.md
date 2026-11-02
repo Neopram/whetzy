@@ -1,223 +1,360 @@
-> **Generado el 2026-11-02** sobre `origin/master` = `7b145b8f` (Misión final de documentación). Punto de entrada: [`WHETZY_COMPLETE_TECHNICAL_HANDBOOK.md`](WHETZY_COMPLETE_TECHNICAL_HANDBOOK.md). Etiquetas: **Verificado** (lo observé en esta misión: lectura de código o comando), **Parcialmente verificado**, **No verificado**, **Obsoleto**, **Contradictorio**. Los apartados «Lectura de subsistema» proceden de un agente de lectura (Haiku 5.5, solo lectura) cuyas afirmaciones clave contrasté por muestreo; lo no contrastado figura en su sección *NO VERIFICADO*.
+> **Versión 2 · generado el 2026-11-02** sobre `origin/master` = `7b145b8f` (Misión final de documentación). Punto de entrada: [`WHETZY_COMPLETE_TECHNICAL_HANDBOOK.md`](WHETZY_COMPLETE_TECHNICAL_HANDBOOK.md). Etiquetas: **Verificado** (lo observé en esta misión: lectura de código o comando), **Parcialmente verificado**, **No verificado**, **Obsoleto**, **Contradictorio**. Los apartados «Lectura de subsistema» proceden de un agente de lectura (Haiku 5.5, solo lectura) cuyas afirmaciones clave contrasté por muestreo; lo no contrastado figura en su sección *NO VERIFICADO*.
 
-> **Estado bajo el marco de aseguramiento propuesto:** este cuadro es **histórico/opinión**, no fuente de verdad: sus porcentajes se pusieron a mano. Se conserva intacto (numeración e historial de las 120). Ver [`WHETZY_ASSURANCE_FRAMEWORK.md`](WHETZY_ASSURANCE_FRAMEWORK.md) (propuesta, no adoptada) y [`WHETZY_ASSURANCE_DIMENSIONS_121_160.md`](WHETZY_ASSURANCE_DIMENSIONS_121_160.md).
+> **Alcance:** tarea exclusivamente de **análisis y documentación**. No se implementa ningún dashboard, backend, endpoint, modelo, migración, automatización, integración, Command Center, almacenamiento de evidencias ni cambio de Dockerfile. La versión 1 de este cuadro (120 dimensiones con porcentajes manuales) está en el commit `418c9d6a` de esta rama.
 
-# WHETZY — Cuadro de mando (120 dimensiones)
+# WHETZY — Inventario consolidado y cuadro técnico-operativo (v2)
 
-**Fecha:** 2026-11-02, sobre `origin/master` = `7b145b8f`. Estos porcentajes son una **estimación de la sesión coordinadora**, no una medición automática. Sirven para priorizar, no para certificar nada.
+Sustituye al cuadro v1 como documento de referencia. Detalle del análisis 121–160: [`WHETZY_ASSURANCE_DIMENSIONS_121_160.md`](WHETZY_ASSURANCE_DIMENSIONS_121_160.md). Diagnóstico y evolución: [`WHETZY_EXECUTIVE_DIAGNOSIS.md`](WHETZY_EXECUTIVE_DIAGNOSIS.md). Discrepancias: [`WHETZY_HISTORICAL_DISCREPANCIES.md`](WHETZY_HISTORICAL_DISCREPANCIES.md).
 
-## Etiquetas
+## 1. Método de análisis (reglas de evidencia)
 
-- **V** — hay un dato medido o comprobado en esta misión (cuenta, ejecución, lectura directa).
-- **L** — inferencia razonable de lo que se leyó; no contrastada con producción.
-- **G** — estimación débil; trátala como orientación.
-- **N** — no medida; no se pone número porque sería inventado.
+1. **Los porcentajes históricos no son hechos.** Los de la v1 se pusieron a mano; se conservan en una columna rotulada *opinión, no verificado* y no se usan para nada más que para derivar la banda de implementación (≥ 70 presente, 40–69 parcial, < 40 mínima). **No hay media global** ni se calcula ninguna.
+2. **Tres capas separadas.** *Implementación*: qué existe en el código. *Verificación*: qué se comprobó con un procedimiento repetible. *Operación*: qué funciona en el entorno real. **Un test local no prueba producción**; la existencia de tests no es verificación hasta que se ejecutan y se registra el resultado.
+3. **Etiquetas de calidad de la evidencia.** **V** = comprobado en esta misión (medición, comando, lectura directa); **L** = inferencia o informe creíble sin contrastar; **G** = estimación débil; **N** = no medido. En *Implementación* la etiqueta entre paréntesis es la de la v1 (la lectura de código por agentes y mía); *Verificación* y *Operación* valen `unknown` salvo evidencia citada.
+4. **`unknown` es un resultado**, no 0 % ni 50 %. Se mantiene en todo indicador sin fuente suficiente.
+5. **Existencia de código ≠ dimensión completada.** Ninguna fila se da por completada en este documento.
+6. **Mejora = evidencia nueva que cambia un criterio que fallaba o era `unknown`**; sin esa comparación no se afirma mejora (véase la evolución en el diagnóstico).
+7. **Procedimiento y entorno.** Cada evidencia se acompaña de su comando, entorno, fecha y commit (§5). Si el procedimiento depende de un intérprete o de producción, se dice.
 
-## Criterios (para repetirlo)
+## 2. Recuento
 
-100 % = funciona, está probado, documentado, integrado en `master` y verificado en producción. 0 % = no existe. Una función **implementada en rama y no integrada** no pasa del 50 %; **apagada por flag** se puntúa por lo que existe, no por lo que vende. Volver a puntuar exige citar la evidencia nueva en la fila.
+| Concepto | Cantidad |
+|---|---|
+| Identificadores reservados | 160 (1–160) |
+| Dimensiones originales conservadas | 120 (IDs 1–120 intactos) |
+| **Dimensiones nuevas** (`NEW_PROPOSED`) | **9**: 122, 124, 126, 127, 133, 144, 148, 151, 153 |
+| Dimensiones existentes que reciben criterios adicionales (`COVERED_EXTENDS`) | **23** (IDs 121, 123, 125, 128, 129, 132, 135, 136, 138, 139, 141, 142, 143, 145, 146, 147, 149, 150, 152, 154, 155, 158, 160); no crean fila |
+| Fusiones (`MERGED_INTO`) | **2**: 134→133, 157→156 |
+| Diferidas (`NOT_APPLICABLE_YET`) | **6**: 130, 131, 137, 140, 156 (incluye 157), 159 |
+| **Dimensiones evaluables** | **129** = 120 + 9 (no 160) |
+| De ellas, con puntuación propia | 128 (la 124 es transversal y **derivada**; la 158 es transversal pero no es fila: amplía la #42) |
 
-## A. Producto y app
+> Nota de coherencia: de las 120 originales, ninguna se retira. Las 6 diferidas son **IDs propuestos** (130, 131, 137, 140, 156, 159): no reducen las 129 porque nunca se sumaron a ellas. Comprobación: 9 nuevas + 23 ampliadas + 2 fusionadas + 6 diferidas = 40 IDs propuestos.
 
-| # | Dimensión | % | Et. |
+Transversales: **124** (idempotencia) se deriva de #51, #52, #53, #54, #58 y #30; **158** (aislamiento multiusuario) es un criterio añadido a la #42. Ninguna se puntúa dos veces.
+
+## 3. Inventario consolidado — dimensiones originales (1–120)
+
+Bandas de implementación derivadas de la estimación histórica (ver §1.1): mínima = 11, parcial = 29, presente = 75, unknown = 5. Verificación conocida (V) en **7** filas; operación conocida (V) en **1** fila. El resto es `unknown`.
+
+### A. Producto y app
+
+| ID | Dimensión | % histórico (opinión, no verificado) | Etiq. hist. | Implementación | Verificación | Operación | Ampliación |
+|---|---|---|---|---|---|---|---|
+| 1 | Landing | 85 % | L | presente (L) | unknown | unknown |  |
+| 2 | Onboarding | 85 % | L | presente (L) | unknown | unknown |  |
+| 3 | Hoy (misiones y estado) | 70 % | L | presente (L) | unknown | unknown |  |
+| 4 | Práctica adaptativa | 90 % | L | presente (L) | unknown | unknown | Ampliada por 152 |
+| 5 | Rutas y catálogo | 85 % | L | presente (L) | unknown | unknown |  |
+| 6 | Simulacros | 80 % | L | presente (L) | unknown | unknown |  |
+| 7 | Certificados verificables | 85 % | L | presente (L) | unknown | unknown | Ampliada por 150 |
+| 8 | Duelos y ligas | 80 % | G | presente (G) | unknown | unknown |  |
+| 9 | Perfil y Ajustes (fase 1 de 3) | 55 % | L | parcial (L) | unknown | unknown |  |
+| 10 | Racha, misiones, tienda de racha | 80 % | G | presente (G) | unknown | unknown |  |
+
+### B. Frontend
+
+| ID | Dimensión | % histórico (opinión, no verificado) | Etiq. hist. | Implementación | Verificación | Operación | Ampliación |
+|---|---|---|---|---|---|---|---|
+| 11 | Enrutado manual | 80 % | L | presente (L) | unknown | unknown |  |
+| 12 | Estado (Zustand) | 85 % | G | presente (G) | unknown | unknown |  |
+| 13 | Cliente de API único | 80 % | L | presente (L) | unknown | unknown |  |
+| 14 | Tokens de diseño neón | 85 % | L | presente (L) | unknown | unknown |  |
+| 15 | i18n ES/EN | 85 % | L | presente (L) | unknown | unknown |  |
+| 16 | Accesibilidad | 70 % | L | presente (L) | unknown | unknown | Ampliada por 155 |
+| 17 | Offline / PWA | 60 % | G | parcial (G) | unknown | unknown |  |
+| 18 | Capacitor (nativo) | 55 % | L | parcial (L) | unknown | unknown |  |
+| 19 | Pruebas unitarias (283 ficheros) | 85 % | L | presente (L) | unknown | unknown |  |
+| 20 | Regresión visual (no reproducible en contenedor) | 60 % | V | parcial (V) | unknown | unknown |  |
+
+### C. Backend
+
+| ID | Dimensión | % histórico (opinión, no verificado) | Etiq. hist. | Implementación | Verificación | Operación | Ampliación |
+|---|---|---|---|---|---|---|---|
+| 21 | Endpoints (192 rutas con matriz) | 85 % | V | presente (V) | unknown | unknown | Ampliada por 160 |
+| 22 | Servicios | 80 % | L | presente (L) | unknown | unknown |  |
+| 23 | Motor BKT/FSRS/Elo | 85 % | L | presente (L) | unknown | unknown |  |
+| 24 | Modelos | 75 % | L | presente (L) | unknown | unknown |  |
+| 25 | Esquemas Pydantic | 80 % | G | presente (G) | unknown | unknown |  |
+| 26 | Configuración | 70 % | L | presente (L) | unknown | unknown |  |
+| 27 | Logging | 60 % | V | parcial (V) | unknown | unknown |  |
+| 28 | Manejo de errores | 75 % | G | presente (G) | unknown | unknown | Ampliada por 154 |
+| 29 | Límite de tasa | 55 % | V | parcial (V) | unknown | unknown |  |
+| 30 | Bucles de fondo | 70 % | L | presente (L) | unknown | unknown | Ampliada por 123 |
+
+### D. Datos
+
+| ID | Dimensión | % histórico (opinión, no verificado) | Etiq. hist. | Implementación | Verificación | Operación | Ampliación |
+|---|---|---|---|---|---|---|---|
+| 31 | Esquema | 75 % | L | presente (L) | unknown | unknown |  |
+| 32 | Migraciones (76, una cabeza) | 90 % | V | presente (V) | V local: EV-0002 (1 cabeza) | unknown |  |
+| 33 | Índices | 70 % | G | presente (G) | unknown | unknown |  |
+| 34 | Integridad referencial (deriva D-1) | 60 % | V | parcial (V) | unknown | unknown |  |
+| 35 | Tipos monetarios (Float pendiente en rama) | 50 % | V | parcial (V) | unknown | unknown |  |
+| 36 | Zonas horarias (5 utcnow, 2 columnas naive) | 85 % | V | presente (V) | unknown | unknown |  |
+| 37 | Retención | 80 % | L | presente (L) | unknown | unknown | Ampliada por 147 |
+| 38 | Backups | 35 % | L | mínima (L) | V local: EV-0003 FALLA (2 `backup*.sql` versionados) | unknown |  |
+| 39 | Restauración (1 ensayo) | 40 % | V | parcial (V) | unknown | unknown |  |
+| 40 | Carga de contenido y seeds | 85 % | G | presente (G) | unknown | unknown |  |
+
+### E. Seguridad
+
+| ID | Dimensión | % histórico (opinión, no verificado) | Etiq. hist. | Implementación | Verificación | Operación | Ampliación |
+|---|---|---|---|---|---|---|---|
+| 41 | Autenticación | 75 % | L | presente (L) | unknown | unknown |  |
+| 42 | Autorización (matriz) | 85 % | L | presente (L) | unknown | unknown | Ampliada por 129, 158 |
+| 43 | Sesiones y refresh | 60 % | V | parcial (V) | unknown | unknown |  |
+| 44 | CSRF | 85 % | V | presente (V) | unknown | unknown |  |
+| 45 | 2FA | 65 % | V | parcial (V) | unknown | unknown |  |
+| 46 | Secretos y claves | 55 % | L | parcial (L) | unknown | unknown |  |
+| 47 | Clave admin en claro (10 rutas) | 40 % | V | parcial (V) | unknown | unknown |  |
+| 48 | PII en logs | 55 % | V | parcial (V) | unknown | unknown |  |
+| 49 | Dependencias | — | N | unknown (N) | unknown | unknown |  |
+| 50 | Cabeceras y CORS | 75 % | L | presente (L) | unknown | unknown |  |
+
+### F. Negocio y pagos
+
+| ID | Dimensión | % histórico (opinión, no verificado) | Etiq. hist. | Implementación | Verificación | Operación | Ampliación |
+|---|---|---|---|---|---|---|---|
+| 51 | Paddle | 80 % | L | presente (L) | unknown | unknown |  |
+| 52 | RevenueCat | 25 % | V | mínima (V) | unknown | unknown |  |
+| 53 | Stripe | 20 % | V | mínima (V) | unknown | unknown |  |
+| 54 | Créditos | 70 % | L | presente (L) | unknown | unknown |  |
+| 55 | Referidos | 75 % | L | presente (L) | unknown | unknown |  |
+| 56 | Antifraude | 55 % | V | parcial (V) | unknown | unknown |  |
+| 57 | Planes y derechos | 75 % | L | presente (L) | unknown | unknown |  |
+| 58 | Reembolsos | 55 % | V | parcial (V) | unknown | unknown |  |
+| 59 | Marketplace de instructores (apagado) | 40 % | V | parcial (V) | unknown | unknown |  |
+| 60 | Configuración de precios | 80 % | G | presente (G) | unknown | unknown |  |
+
+### G. Académico y contenido
+
+| ID | Dimensión | % histórico (opinión, no verificado) | Etiq. hist. | Implementación | Verificación | Operación | Ampliación |
+|---|---|---|---|---|---|---|---|
+| 61 | BKT | 85 % | L | presente (L) | unknown | unknown |  |
+| 62 | FSRS | 85 % | L | presente (L) | unknown | unknown |  |
+| 63 | Elo | 85 % | L | presente (L) | unknown | unknown | Ampliada por 138 |
+| 64 | Colocación | 80 % | L | presente (L) | unknown | unknown |  |
+| 65 | Banco de práctica | 100 % | V | presente (V) | V local: `catalog_coverage.py` → práctica pendiente 0 (mide cobertura, no calidad) | unknown |  |
+| 66 | Simulacros reservados | 75 % | V | presente (V) | unknown | unknown |  |
+| 67 | Lecciones | 55 % | L | parcial (L) | unknown | unknown |  |
+| 68 | Glosario | 80 % | G | presente (G) | unknown | unknown |  |
+| 69 | QA de contenido (piloto de lecciones 6/10) | 60 % | V | parcial (V) | unknown | unknown | Ampliada por 136, 139 |
+| 70 | Licencias de fuentes | 90 % | L | presente (L) | unknown | unknown |  |
+
+### H. IA
+
+| ID | Dimensión | % histórico (opinión, no verificado) | Etiq. hist. | Implementación | Verificación | Operación | Ampliación |
+|---|---|---|---|---|---|---|---|
+| 71 | Tutor | 80 % | L | presente (L) | unknown | unknown |  |
+| 72 | Cuotas | 85 % | L | presente (L) | unknown | unknown |  |
+| 73 | Telemetría llm_calls | 75 % | L | presente (L) | unknown | unknown |  |
+| 74 | RAG | 70 % | G | presente (G) | unknown | unknown | Ampliada por 143 |
+| 75 | Proveedor y respaldo | 80 % | L | presente (L) | unknown | unknown | Ampliada por 125 |
+| 76 | Costes reales (llm_prices vacío) | 20 % | V | mínima (V) | unknown | unknown |  |
+| 77 | Moderación | — | N | unknown (N) | unknown | unknown |  |
+| 78 | Presupuesto diario (por proceso) | 60 % | L | parcial (L) | unknown | unknown | Ampliada por 135 |
+| 79 | Prompts versionados | — | N | unknown (N) | unknown | unknown | Ampliada por 145 |
+| 80 | Evaluación de calidad del tutor | — | N | unknown (N) | unknown | unknown | Ampliada por 141, 142 |
+
+### I. Infraestructura y DevOps
+
+| ID | Dimensión | % histórico (opinión, no verificado) | Etiq. hist. | Implementación | Verificación | Operación | Ampliación |
+|---|---|---|---|---|---|---|---|
+| 81 | Docker | 80 % | L | presente (L) | unknown | unknown |  |
+| 82 | Railway | 65 % | L | parcial (L) | unknown | unknown |  |
+| 83 | Cloudflare Pages | 80 % | L | presente (L) | unknown | unknown |  |
+| 84 | Codemagic | 40 % | L | parcial (L) | unknown | unknown |  |
+| 85 | CI remoto (25 de 25 runs en fallo) | 5 % | V | mínima (V) | V: 25 de 25 runs recientes en `failure` (3-32 s) | unknown |  |
+| 86 | Puerta local | 85 % | L | presente (L) | V local: nivel 1 del hook verde en los pushes de la misión | unknown |  |
+| 87 | Observabilidad (Sentry apagado) | 45 % | V | parcial (V) | unknown | V parcial (producción, GET): EV-0001 `/health/live` y `/health/ready` 200; `/metrics` público (88 series) | Ampliada por 121 |
+| 88 | Alertas | — | N | unknown (N) | unknown | unknown | Ampliada por 128 |
+| 89 | Dominios y DNS | 80 % | G | presente (G) | unknown | unknown |  |
+| 90 | Entornos (ENVIRONMENT sin fijar) | 45 % | L | parcial (L) | unknown | unknown |  |
+
+### J. Documentación y gestión
+
+| ID | Dimensión | % histórico (opinión, no verificado) | Etiq. hist. | Implementación | Verificación | Operación | Ampliación |
+|---|---|---|---|---|---|---|---|
+| 91 | README y arranque | 80 % | G | presente (G) | unknown | unknown |  |
+| 92 | Runbook | 75 % | V | presente (V) | unknown | unknown |  |
+| 93 | ADR | 90 % | V | presente (V) | unknown | unknown |  |
+| 94 | Ledger | 80 % | L | presente (L) | unknown | unknown |  |
+| 95 | Changelog | 85 % | G | presente (G) | unknown | unknown |  |
+| 96 | Inventario de documentos | 95 % | V | presente (V) | V local: `check_docs.py` [22] pasa | unknown |  |
+| 97 | Guarda docs-vs-código | 90 % | V | presente (V) | V local: `check_docs.py` pasa | unknown |  |
+| 98 | Protocolo §7 (no pasado en las 8 ramas) | 40 % | V | parcial (V) | unknown | unknown |  |
+| 99 | Coordinación de sesiones | 65 % | L | parcial (L) | unknown | unknown |  |
+| 100 | Traspaso a la siguiente IA | 90 % | V | presente (V) | unknown | unknown |  |
+
+### K. Cumplimiento y tiendas
+
+| ID | Dimensión | % histórico (opinión, no verificado) | Etiq. hist. | Implementación | Verificación | Operación | Ampliación |
+|---|---|---|---|---|---|---|---|
+| 101 | RGPD | 85 % | L | presente (L) | unknown | unknown | Ampliada por 146, 149 |
+| 102 | CCPA | 75 % | L | presente (L) | unknown | unknown |  |
+| 103 | Términos y privacidad | 80 % | G | presente (G) | unknown | unknown |  |
+| 104 | App Store 1.2 (reportes y bloqueos) | 80 % | L | presente (L) | unknown | unknown |  |
+| 105 | Login con Apple (sin verificar contra Apple) | 50 % | V | parcial (V) | unknown | unknown |  |
+| 106 | Ficha de Play | 60 % | G | parcial (G) | unknown | unknown |  |
+| 107 | Compilación iOS | 15 % | V | mínima (V) | unknown | unknown |  |
+| 108 | Firma Android | 25 % | V | mínima (V) | unknown | unknown |  |
+| 109 | Cookies y DNT | 80 % | L | presente (L) | unknown | unknown |  |
+| 110 | Publicación en tiendas | 10 % | V | mínima (V) | unknown | unknown |  |
+
+### L. Mercado y analítica
+
+| ID | Dimensión | % histórico (opinión, no verificado) | Etiq. hist. | Implementación | Verificación | Operación | Ampliación |
+|---|---|---|---|---|---|---|---|
+| 111 | Analítica de servidor | 75 % | L | presente (L) | unknown | unknown | Ampliada por 132 |
+| 112 | Analítica de cliente | 75 % | L | presente (L) | unknown | unknown |  |
+| 113 | Atribución | 80 % | L | presente (L) | unknown | unknown |  |
+| 114 | SEO y prerender | 80 % | L | presente (L) | unknown | unknown |  |
+| 115 | Correo transaccional | 75 % | L | presente (L) | unknown | unknown |  |
+| 116 | Correo de marketing (apagado por flag) | 30 % | V | mínima (V) | unknown | unknown |  |
+| 117 | Push (sin manejador en el SW) | 30 % | V | mínima (V) | unknown | unknown |  |
+| 118 | Redes y distribución | 20 % | L | mínima (L) | unknown | unknown |  |
+| 119 | Inteligencia competitiva | 85 % | L | presente (L) | unknown | unknown |  |
+| 120 | Experimentos A/B | 50 % | G | parcial (G) | unknown | unknown |  |
+
+## 4. Inventario consolidado — IDs 121–160 (bloques M–T)
+
+Solo las filas `NEW_PROPOSED` tienen columnas propias; las `COVERED_EXTENDS` remiten a la fila existente y las fusionadas/diferidas se explican en la nota.
+
+### M. Fiabilidad y resiliencia operativa (IDs propuestos)
+
+| ID | Dimensión | Disposición | Implementación | Verificación | Operación | Nota |
+|---|---|---|---|---|---|---|
+| 121 | Health checks | COVERED_EXTENDS(87) | (ver #87) | (ver #87) | (ver #87) | criterio añadido a la fila #87; no cuenta como fila aparte |
+| 122 | Gestión de incidentes | NEW_PROPOSED | unknown (N) | unknown | unknown | no se conoce un registro de incidentes; la ausencia no se buscó de forma sistemática |
+| 123 | Recuperación automática | COVERED_EXTENDS(30) | (ver #30) | (ver #30) | (ver #30) | criterio añadido a la fila #30; no cuenta como fila aparte |
+| 124 | Idempotencia transversal | NEW_PROPOSED · TRANSVERSAL (derivada) | derivada | unknown | unknown | su estado sale de #51-#58, #30 y #124.1; no tiene puntuación propia. Hallazgos Pg-1…Pg-8 son los casos rojos conocidos |
+| 125 | Degradación controlada | COVERED_EXTENDS(75) | (ver #75) | (ver #75) | (ver #75) | criterio añadido a la fila #75; no cuenta como fila aparte |
+
+### N. Automatización y autonomía empresarial (IDs propuestos)
+
+| ID | Dimensión | Disposición | Implementación | Verificación | Operación | Nota |
+|---|---|---|---|---|---|---|
+| 126 | Inventario de procesos | NEW_PROPOSED | parcial (L) | unknown | unknown | `WHETZY_AUTOMATIONS_AND_JOBS.md` es evidencia secundaria; sin propietario por proceso; llamador de `/push/streak-reminder` sin identificar |
+| 127 | Automatización de operaciones | NEW_PROPOSED · bloqueada | unknown (N) | unknown | unknown | bloqueada por 126 y 122: sin historial de operaciones no hay con qué medir |
+| 128 | Escalado de excepciones | COVERED_EXTENDS(88) | (ver #88) | (ver #88) | (ver #88) | criterio añadido a la fila #88; no cuenta como fila aparte |
+| 129 | Aprobaciones y permisos | COVERED_EXTENDS(42) | (ver #42) | (ver #42) | (ver #42) | criterio añadido a la fila #42; no cuenta como fila aparte |
+| 130 | Recuperación sin propietario | NOT_APPLICABLE_YET | — | — | — | Un solo operador. Revisar: al dar acceso a un segundo operador o antes del lanzamiento público |
+
+### O. Observabilidad y control económico (IDs propuestos)
+
+| ID | Dimensión | Disposición | Implementación | Verificación | Operación | Nota |
+|---|---|---|---|---|---|---|
+| 131 | Trazabilidad distribuida | NOT_APPLICABLE_YET | — | — | — | Un solo servicio. Revisar: con más de un servicio propio o un incidente no reconstruible con los logs |
+| 132 | Métricas de negocio fiables | COVERED_EXTENDS(111) | (ver #111) | (ver #111) | (ver #111) | criterio añadido a la fila #111; no cuenta como fila aparte |
+| 133 | Coste por usuario y por funcionalidad | NEW_PROPOSED · bloqueada | parcial (L) | unknown | unknown | `llm_calls` existe (sin `user_id` por ADR-95 #8); `llm_prices.json` vacío; bloqueada por la fuente de precios del dueño |
+| 134 | Coste por funcionalidad | MERGED_INTO(133) | — | — | — | Mismo dato que 133 |
+| 135 | Presupuestos y límites | COVERED_EXTENDS(78) | (ver #78) | (ver #78) | (ver #78) | criterio añadido a la fila #78; no cuenta como fila aparte |
+
+### P. Calidad académica y validez de evaluación (IDs propuestos)
+
+| ID | Dimensión | Disposición | Implementación | Verificación | Operación | Nota |
+|---|---|---|---|---|---|---|
+| 136 | Validez de contenido | COVERED_EXTENDS(69) | (ver #69) | (ver #69) | (ver #69) | criterio añadido a la fila #69; no cuenta como fila aparte |
+| 137 | Fiabilidad de evaluación | NOT_APPLICABLE_YET | — | — | — | Requiere cohorte con respuestas reales. Revisar: al alcanzar H.10 (≥ 30 usuarios) |
+| 138 | Calibración de dificultad | COVERED_EXTENDS(63) | (ver #63) | (ver #63) | (ver #63) | criterio añadido a la fila #63; no cuenta como fila aparte |
+| 139 | Detección de preguntas defectuosas | COVERED_EXTENDS(69) | (ver #69) | (ver #69) | (ver #69) | criterio añadido a la fila #69; no cuenta como fila aparte |
+| 140 | Validación externa | NOT_APPLICABLE_YET | — | — | — | Requiere resultados externos reales. Revisar: tras las primeras decenas de intentos con resultado de examen declarado |
+
+### Q. IA responsable y calidad del tutor (IDs propuestos)
+
+| ID | Dimensión | Disposición | Implementación | Verificación | Operación | Nota |
+|---|---|---|---|---|---|---|
+| 141 | Evaluación sistemática del tutor | COVERED_EXTENDS(80) | (ver #80) | (ver #80) | (ver #80) | criterio añadido a la fila #80; no cuenta como fila aparte |
+| 142 | Detección de alucinaciones | COVERED_EXTENDS(80) | (ver #80) | (ver #80) | (ver #80) | criterio añadido a la fila #80; no cuenta como fila aparte |
+| 143 | Evaluación de RAG | COVERED_EXTENDS(74) | (ver #74) | (ver #74) | (ver #74) | criterio añadido a la fila #74; no cuenta como fila aparte |
+| 144 | Seguridad frente a prompt injection | NEW_PROPOSED | unknown (N) | unknown | unknown | el tutor no tiene herramientas (superficie acotada, L); no se ha probado ninguna entrada hostil |
+| 145 | Versionado y reproducibilidad | COVERED_EXTENDS(79) | (ver #79) | (ver #79) | (ver #79) | criterio añadido a la fila #79; no cuenta como fila aparte |
+
+### R. Privacidad, cumplimiento y gobernanza (IDs propuestos)
+
+| ID | Dimensión | Disposición | Implementación | Verificación | Operación | Nota |
+|---|---|---|---|---|---|---|
+| 146 | Inventario de datos personales | COVERED_EXTENDS(101) | (ver #101) | (ver #101) | (ver #101) | criterio añadido a la fila #101; no cuenta como fila aparte |
+| 147 | Ciclo de vida de datos | COVERED_EXTENDS(37) | (ver #37) | (ver #37) | (ver #37) | criterio añadido a la fila #37; no cuenta como fila aparte |
+| 148 | Gestión de proveedores | NEW_PROPOSED | parcial (L) | unknown | unknown | `privacy.py` lista destinatarios y existe `docs/legal/dpa.*`; el contrato real con cada proveedor no está verificado |
+| 149 | Derechos de los usuarios | COVERED_EXTENDS(101) | (ver #101) | (ver #101) | (ver #101) | criterio añadido a la fila #101; no cuenta como fila aparte |
+| 150 | Gobernanza de evidencias | COVERED_EXTENDS(7) | (ver #7) | (ver #7) | (ver #7) | criterio añadido a la fila #7; no cuenta como fila aparte |
+
+### S. Experiencia y calidad de producto (IDs propuestos)
+
+| ID | Dimensión | Disposición | Implementación | Verificación | Operación | Nota |
+|---|---|---|---|---|---|---|
+| 151 | Rendimiento percibido | NEW_PROPOSED | parcial (L) | unknown | unknown | existe `check-bundle` en la puerta local; no hay Core Web Vitals ni latencia de API; solo una lectura propia de `/health/*` |
+| 152 | Estabilidad de sesiones | COVERED_EXTENDS(4) | (ver #4) | (ver #4) | (ver #4) | criterio añadido a la fila #4; no cuenta como fila aparte |
+| 153 | Compatibilidad real | NEW_PROPOSED | unknown (N) | unknown | unknown | no se verificaron los proyectos de Playwright ni dispositivos físicos |
+| 154 | Recuperación de experiencia | COVERED_EXTENDS(28) | (ver #28) | (ver #28) | (ver #28) | criterio añadido a la fila #28; no cuenta como fila aparte |
+| 155 | Accesibilidad verificable | COVERED_EXTENDS(16) | (ver #16) | (ver #16) | (ver #16) | criterio añadido a la fila #16; no cuenta como fila aparte |
+
+### T. Escalabilidad y preparación comercial (IDs propuestos)
+
+| ID | Dimensión | Disposición | Implementación | Verificación | Operación | Nota |
+|---|---|---|---|---|---|---|
+| 156 | Pruebas de carga y de estrés | NOT_APPLICABLE_YET | — | — | — | Sin carga real ni objetivo de capacidad. Revisar: antes de la primera campaña de captación de pago o con un objetivo de concurrencia fijado |
+| 157 | Pruebas de estrés | MERGED_INTO(156) | — | — | — | Misma herramienta y entorno que 156 |
+| 158 | Aislamiento multiusuario | COVERED_EXTENDS(42) · TRANSVERSAL (derivada) | (ver #42) | (ver #42) | (ver #42) | criterio añadido a la fila #42; no cuenta como fila aparte |
+| 159 | Preparación B2B | NOT_APPLICABLE_YET | — | — | — | Sin organizaciones ni roles de equipo. Revisar: al iniciar el primer piloto B2B (H.39) |
+| 160 | Contratos de integración | COVERED_EXTENDS(21) | (ver #21) | (ver #21) | (ver #21) | criterio añadido a la fila #21; no cuenta como fila aparte |
+
+## 5. Evidencia registrada (con sus limitaciones)
+
+| ID | Criterio | Procedimiento | Esperado | Obtenido | Resultado | Entorno | Commit | Limitaciones |
+|---|---|---|---|---|---|---|---|---|
+| EV-0001 | 121.1 (liveness/readiness responden) | `curl -s -m 15 -w '%{http_code}' https://api.whetzy.com/health/live` y `…/health/ready` | HTTP 200 con `{"status":"ok"}` y `{"status":"ready"}` | 200 en 0,44 s y 200 en 0,49 s | `pass` | producción (GET de solo lectura) | checkout `418c9d6a`; versión desplegada **unknown** | No demuestra detección de BD caída (no se inyectó fallo) ni experiencia del usuario; un solo instante; verificador no independiente |
+| EV-0002 | #32 una sola cabeza de Alembic | `cd backend && PYTHONPATH=. alembic heads` (venv 3.12) | 1 cabeza | `20261101_llm_calls (head)` | `pass` | local | `418c9d6a` | No prueba que producción esté en esa revisión ni que las migraciones apliquen sobre datos reales |
+| EV-0003 | #38 (provisional) no hay volcados versionados | `git ls-files \| grep -c "backup.*\.sql"` | 0 | 2 ficheros de 0 bytes | `fail` | local | `418c9d6a` | Asignado a #38 provisionalmente (no hay fila de higiene del repo); los ficheros están vacíos, no hay datos expuestos |
+
+**Observaciones de la misión, sin formalizar como EV** (calidad V pero sin ficha completa): (a) los 25 runs más recientes de CI en GitHub terminan en `failure` en 3–32 s (API de GitHub, 2026-11-02); (b) `GET /metrics` público devuelve 88 series sin datos personales (producción, GET, 2026-11-02); (c) `/api/v1/auth/oauth/providers` devuelve `["google"]` (producción, GET). Ninguna prueba que la función completa opere.
+
+## 6. Criterios de aceptación añadidos a dimensiones existentes (23)
+
+Cada criterio amplía la fila indicada; la capa es I (implementación), V (verificación) u O (operación, solo con evidencia del entorno real). **No hay evidencia ejecutada para ninguno**; son criterios para una verificación futura.
+
+| Origen | Fila | Criterio añadido | Capa |
 |---|---|---|---|
-| 1 | Landing | 85 | L |
-| 2 | Onboarding | 85 | L |
-| 3 | Hoy (misiones y estado) | 70 | L |
-| 4 | Práctica adaptativa | 90 | L |
-| 5 | Rutas y catálogo | 85 | L |
-| 6 | Simulacros | 80 | L |
-| 7 | Certificados verificables | 85 | L |
-| 8 | Duelos y ligas | 80 | G |
-| 9 | Perfil y Ajustes (fase 1 de 3) | 55 | L |
-| 10 | Racha, misiones, tienda de racha | 80 | G |
+| 121 | #87 | `/health/ready` detecta BD no disponible (503) y distingue «degradado» de «caído» | V, O |
+| 123 | #30 | Un trabajo fallido se reintenta con límite y retroceso, y deja registro; el reintento es seguro (depende de 124) | I, V |
+| 125 | #75 | Para cada proveedor (LLM, correo, pagos) existe comportamiento definido y probado cuando falla | I, V |
+| 128 | #88 | Una alerta llega a un destinatario con contexto (qué, dónde, desde cuándo) | I, O |
+| 129 | #42 | Toda acción sensible exige rol + 2FA o aprobación del dueño y audita (ya hay test de cobertura) | I, V |
+| 132 | #111 | Ingresos y conversiones del panel concilian con Paddle del mismo periodo; cifra sin fuente = «sin dato» | V, O |
+| 135 | #78 | Una desviación de gasto o de llamadas LLM dispara aviso; el límite es global, no por proceso | I, V |
+| 136 | #69 | Cada pregunta mapea a un objetivo del blueprint oficial; cobertura medida sin proxy | I, V |
+| 138 | #63 | Dificultad estimada se contrasta con respuestas reales (n mínimo definido). *Solo evaluable con cohorte* | V |
+| 139 | #69 | Las preguntas reportadas se resuelven en un plazo y con motivo; las revocadas dejan rastro | I, O |
+| 141 | #80 | Conjunto de preguntas de oro con rúbrica; precisión, utilidad y consistencia medidas por ejecución | V |
+| 142 | #80 | Tasa de afirmaciones no respaldadas por la fuente recuperada, medida sobre una muestra | V |
+| 143 | #74 | Recuperación y fidelidad a la fuente medidas (aciertos de recuperación, respuestas fundadas) | V |
+| 145 | #79 | Cada respuesta del tutor puede asociarse a versión de modelo, versión de plantilla e ids de fuentes **sin guardar texto** (respeta ADR-95 #8; requiere decisión del dueño) | I, V |
+| 146 | #101 | Inventario de datos personales generado desde el esquema y reconciliado con la política publicada | V |
+| 147 | #37 | Cada tabla con datos personales tiene regla de retención o motivo de conservación probado | V, O |
+| 149 | #101 | Cada derecho tiene un flujo con plazo y prueba (exportación, borrado ya existen) | V, O |
+| 150 | #7 | Los resultados académicos no se alteran retroactivamente y su acceso está auditado | I, V |
+| 152 | #4 | Una caída de red en mitad de una sesión no pierde respuestas ya enviadas ni duplica | V |
+| 154 | #28 | Todo error de API muestra un estado recuperable y no deja la pantalla bloqueada | V |
+| 155 | #16 | Recorridos completos con teclado y lector de pantalla real, no solo reglas automáticas | V, O |
+| 158 | #42 | Pruebas de propiedad por objeto: un usuario no accede a recursos de otro por id | V |
+| 160 | #21 | Contrato de webhooks y de rutas de script documentado, versionado y probado; límites declarados | I, V |
 
-## B. Frontend
+## 7. Dimensiones diferidas (`NOT_APPLICABLE_YET`)
 
-| # | Dimensión | % | Et. |
+| ID | Motivo | Disparador de revisión |
+|---|---|---|
+| 130 | Un solo operador; sin delegación | Segundo operador con acceso, o antes del lanzamiento público |
+| 131 | Un solo servicio; sin id de correlación medido | Más de un servicio propio, o un incidente no reconstruible con los logs |
+| 137 | Requiere cohorte con respuestas reales (H.10) | Alcanzar ≥ 30 usuarios de la cohorte beta |
+| 140 | Requiere resultados externos reales | Primeras decenas de intentos con resultado de examen declarado |
+| 156 (+157) | Sin carga real ni objetivo de capacidad | Antes de la primera campaña de captación de pago, o al fijar un objetivo de concurrencia |
+| 159 | Sin organizaciones ni roles de equipo (H.39 bloqueada) | Inicio del primer piloto B2B |
+
+## 8. Historial de versiones de este documento
+
+| Versión | Fecha | Cambio | Motivo |
 |---|---|---|---|
-| 11 | Enrutado manual | 80 | L |
-| 12 | Estado (Zustand) | 85 | G |
-| 13 | Cliente de API único | 80 | L |
-| 14 | Tokens de diseño neón | 85 | L |
-| 15 | i18n ES/EN | 85 | L |
-| 16 | Accesibilidad | 70 | L |
-| 17 | Offline / PWA | 60 | G |
-| 18 | Capacitor (nativo) | 55 | L |
-| 19 | Pruebas unitarias (283 ficheros) | 85 | L |
-| 20 | Regresión visual (no reproducible en contenedor) | 60 | V |
-
-## C. Backend
-
-| # | Dimensión | % | Et. |
-|---|---|---|---|
-| 21 | Endpoints (192 rutas con matriz) | 85 | V |
-| 22 | Servicios | 80 | L |
-| 23 | Motor BKT/FSRS/Elo | 85 | L |
-| 24 | Modelos | 75 | L |
-| 25 | Esquemas Pydantic | 80 | G |
-| 26 | Configuración | 70 | L |
-| 27 | Logging | 60 | V |
-| 28 | Manejo de errores | 75 | G |
-| 29 | Límite de tasa | 55 | V |
-| 30 | Bucles de fondo | 70 | L |
-
-## D. Datos
-
-| # | Dimensión | % | Et. |
-|---|---|---|---|
-| 31 | Esquema | 75 | L |
-| 32 | Migraciones (76, una cabeza) | 90 | V |
-| 33 | Índices | 70 | G |
-| 34 | Integridad referencial (deriva D-1) | 60 | V |
-| 35 | Tipos monetarios (Float pendiente en rama) | 50 | V |
-| 36 | Zonas horarias (5 utcnow, 2 columnas naive) | 85 | V |
-| 37 | Retención | 80 | L |
-| 38 | Backups | 35 | L |
-| 39 | Restauración (1 ensayo) | 40 | V |
-| 40 | Carga de contenido y seeds | 85 | G |
-
-## E. Seguridad
-
-| # | Dimensión | % | Et. |
-|---|---|---|---|
-| 41 | Autenticación | 75 | L |
-| 42 | Autorización (matriz) | 85 | L |
-| 43 | Sesiones y refresh | 60 | V |
-| 44 | CSRF | 85 | V |
-| 45 | 2FA | 65 | V |
-| 46 | Secretos y claves | 55 | L |
-| 47 | Clave admin en claro (10 rutas) | 40 | V |
-| 48 | PII en logs | 55 | V |
-| 49 | Dependencias | — | N |
-| 50 | Cabeceras y CORS | 75 | L |
-
-## F. Negocio y pagos
-
-| # | Dimensión | % | Et. |
-|---|---|---|---|
-| 51 | Paddle | 80 | L |
-| 52 | RevenueCat | 25 | V |
-| 53 | Stripe | 20 | V |
-| 54 | Créditos | 70 | L |
-| 55 | Referidos | 75 | L |
-| 56 | Antifraude | 55 | V |
-| 57 | Planes y derechos | 75 | L |
-| 58 | Reembolsos | 55 | V |
-| 59 | Marketplace de instructores (apagado) | 40 | V |
-| 60 | Configuración de precios | 80 | G |
-
-## G. Académico y contenido
-
-| # | Dimensión | % | Et. |
-|---|---|---|---|
-| 61 | BKT | 85 | L |
-| 62 | FSRS | 85 | L |
-| 63 | Elo | 85 | L |
-| 64 | Colocación | 80 | L |
-| 65 | Banco de práctica | 100 | V |
-| 66 | Simulacros reservados | 75 | V |
-| 67 | Lecciones | 55 | L |
-| 68 | Glosario | 80 | G |
-| 69 | QA de contenido (piloto de lecciones 6/10) | 60 | V |
-| 70 | Licencias de fuentes | 90 | L |
-
-## H. IA
-
-| # | Dimensión | % | Et. |
-|---|---|---|---|
-| 71 | Tutor | 80 | L |
-| 72 | Cuotas | 85 | L |
-| 73 | Telemetría llm_calls | 75 | L |
-| 74 | RAG | 70 | G |
-| 75 | Proveedor y respaldo | 80 | L |
-| 76 | Costes reales (llm_prices vacío) | 20 | V |
-| 77 | Moderación | — | N |
-| 78 | Presupuesto diario (por proceso) | 60 | L |
-| 79 | Prompts versionados | — | N |
-| 80 | Evaluación de calidad del tutor | — | N |
-
-## I. Infraestructura y DevOps
-
-| # | Dimensión | % | Et. |
-|---|---|---|---|
-| 81 | Docker | 80 | L |
-| 82 | Railway | 65 | L |
-| 83 | Cloudflare Pages | 80 | L |
-| 84 | Codemagic | 40 | L |
-| 85 | CI remoto (25 de 25 runs en fallo) | 5 | V |
-| 86 | Puerta local | 85 | L |
-| 87 | Observabilidad (Sentry apagado) | 45 | V |
-| 88 | Alertas | — | N |
-| 89 | Dominios y DNS | 80 | G |
-| 90 | Entornos (ENVIRONMENT sin fijar) | 45 | L |
-
-## J. Documentación y gestión
-
-| # | Dimensión | % | Et. |
-|---|---|---|---|
-| 91 | README y arranque | 80 | G |
-| 92 | Runbook | 75 | V |
-| 93 | ADR | 90 | V |
-| 94 | Ledger | 80 | L |
-| 95 | Changelog | 85 | G |
-| 96 | Inventario de documentos | 95 | V |
-| 97 | Guarda docs-vs-código | 90 | V |
-| 98 | Protocolo §7 (no pasado en las 8 ramas) | 40 | V |
-| 99 | Coordinación de sesiones | 65 | L |
-| 100 | Traspaso a la siguiente IA | 90 | V |
-
-## K. Cumplimiento y tiendas
-
-| # | Dimensión | % | Et. |
-|---|---|---|---|
-| 101 | RGPD | 85 | L |
-| 102 | CCPA | 75 | L |
-| 103 | Términos y privacidad | 80 | G |
-| 104 | App Store 1.2 (reportes y bloqueos) | 80 | L |
-| 105 | Login con Apple (sin verificar contra Apple) | 50 | V |
-| 106 | Ficha de Play | 60 | G |
-| 107 | Compilación iOS | 15 | V |
-| 108 | Firma Android | 25 | V |
-| 109 | Cookies y DNT | 80 | L |
-| 110 | Publicación en tiendas | 10 | V |
-
-## L. Mercado y analítica
-
-| # | Dimensión | % | Et. |
-|---|---|---|---|
-| 111 | Analítica de servidor | 75 | L |
-| 112 | Analítica de cliente | 75 | L |
-| 113 | Atribución | 80 | L |
-| 114 | SEO y prerender | 80 | L |
-| 115 | Correo transaccional | 75 | L |
-| 116 | Correo de marketing (apagado por flag) | 30 | V |
-| 117 | Push (sin manejador en el SW) | 30 | V |
-| 118 | Redes y distribución | 20 | L |
-| 119 | Inteligencia competitiva | 85 | L |
-| 120 | Experimentos A/B | 50 | G |
-
-## Lectura global (recontada del propio cuadro)
-
-- Dimensiones: **120**. Por etiqueta: V = 37, L = 61, G = 17, N = 5.
-- Media simple de las 115 con número: **68 %** (estimación; las N no cuentan).
-- Filas con 40 % o menos (donde está el riesgo):
-- #85 CI remoto (25 de 25 runs en fallo): 5 %
-- #110 Publicación en tiendas: 10 %
-- #107 Compilación iOS: 15 %
-- #53 Stripe: 20 %
-- #76 Costes reales (llm_prices vacío): 20 %
-- #118 Redes y distribución: 20 %
-- #52 RevenueCat: 25 %
-- #108 Firma Android: 25 %
-- #116 Correo de marketing (apagado por flag): 30 %
-- #117 Push (sin manejador en el SW): 30 %
-- #38 Backups: 35 %
-- #39 Restauración (1 ensayo): 40 %
-- #47 Clave admin en claro (10 rutas): 40 %
-- #59 Marketplace de instructores (apagado): 40 %
-- #84 Codemagic: 40 %
-- #98 Protocolo §7 (no pasado en las 8 ramas): 40 %
-- Lo que más pesa: CI remoto, backups, entornos, tiendas, clave admin en claro y dinero en `Float`. Producto y motor están más avanzados que la operación.
-
-Relacionado: [`WHETZY_OPEN_RISKS.md`](WHETZY_OPEN_RISKS.md), [`WHETZY_GITHUB_DEPLOYMENT_ORDER.md`](WHETZY_GITHUB_DEPLOYMENT_ORDER.md), [`WHETZY_COMPLETE_TECHNICAL_HANDBOOK.md`](WHETZY_COMPLETE_TECHNICAL_HANDBOOK.md).
+| v1 | 2026-11-02 | 120 dimensiones con porcentajes manuales (commit `418c9d6a`) | Primer cuadro de mando |
+| v2 | 2026-11-02 | Inventario consolidado de 129 evaluables, tres capas, `unknown` explícito, porcentajes marcados como opinión | Corrección de alcance del dueño: análisis documental, sin herramientas |

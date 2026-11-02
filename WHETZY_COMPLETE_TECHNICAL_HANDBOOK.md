@@ -25,9 +25,11 @@ Plataforma de estudio adaptativo ES/EN para certificaciones y rutas técnicas: p
 | Despliegue y recuperación | [`WHETZY_DEPLOYMENT_AND_RECOVERY.md`](WHETZY_DEPLOYMENT_AND_RECOVERY.md) |
 | Código muerto y duplicación | [`WHETZY_DUPLICATION_AND_DEAD_CODE.md`](WHETZY_DUPLICATION_AND_DEAD_CODE.md) |
 | Riesgos abiertos | [`WHETZY_OPEN_RISKS.md`](WHETZY_OPEN_RISKS.md) |
-| Estado por 120 dimensiones | [`WHETZY_SCORECARD.md`](WHETZY_SCORECARD.md) |
-| Marco de aseguramiento (propuesta) | [`WHETZY_ASSURANCE_FRAMEWORK.md`](WHETZY_ASSURANCE_FRAMEWORK.md) |
-| Dimensiones 121–160 (propuesta) | [`WHETZY_ASSURANCE_DIMENSIONS_121_160.md`](WHETZY_ASSURANCE_DIMENSIONS_121_160.md) |
+| Inventario consolidado y cuadro v2 (129 dimensiones evaluables) | [`WHETZY_SCORECARD.md`](WHETZY_SCORECARD.md) |
+| Diagnóstico técnico y operativo, evolución y prioridades | [`WHETZY_EXECUTIVE_DIAGNOSIS.md`](WHETZY_EXECUTIVE_DIAGNOSIS.md) |
+| Registro de discrepancias históricas | [`WHETZY_HISTORICAL_DISCREPANCIES.md`](WHETZY_HISTORICAL_DISCREPANCIES.md) |
+| Marco de evidencia (referencia del método; sin implementación) | [`WHETZY_ASSURANCE_FRAMEWORK.md`](WHETZY_ASSURANCE_FRAMEWORK.md) |
+| Análisis de las dimensiones 121–160 (incorporado al cuadro v2) | [`WHETZY_ASSURANCE_DIMENSIONS_121_160.md`](WHETZY_ASSURANCE_DIMENSIONS_121_160.md) |
 | Sesiones, ramas y PR | [`WHETZY_SESSION_AND_BRANCH_INVENTORY.md`](WHETZY_SESSION_AND_BRANCH_INVENTORY.md) |
 | ADR y pendiente | [`WHETZY_DECISIONS_AND_PENDING_WORK.md`](WHETZY_DECISIONS_AND_PENDING_WORK.md) |
 | Orden de integración en GitHub | [`WHETZY_GITHUB_DEPLOYMENT_ORDER.md`](WHETZY_GITHUB_DEPLOYMENT_ORDER.md) |
@@ -51,6 +53,10 @@ Documentos vivos preexistentes (no sustituidos, se enlazan): [`README.md`](READM
 | ¿Funciona el CI de GitHub? | No: los 25 runs más recientes fallan en segundos | Verificado (resultado) |
 | ¿Hay ventas reales? | Paddle es el único raíl vivo; paywall de certificación y pool reservado, apagados por flag | Verificado (código) / No verificado (producción) |
 | ¿Mayores riesgos? | CI sin verificación, `ENVIRONMENT` sin fijar, `X-Admin-Key` en claro, backups no verificados, carreras de pagos | Ver [`WHETZY_OPEN_RISKS.md`](WHETZY_OPEN_RISKS.md) |
+
+## 4 bis. Lectura honesta del estado
+
+De las 120 dimensiones originales, 7 tienen una verificación registrada (2 fallan) y 1 una observación en producción; el resto es `unknown`. No hay media global y los porcentajes históricos son opinión. Detalle: [`WHETZY_EXECUTIVE_DIAGNOSIS.md`](WHETZY_EXECUTIVE_DIAGNOSIS.md).
 
 ## 5. Glosario del dominio
 

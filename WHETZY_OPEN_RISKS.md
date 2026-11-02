@@ -82,3 +82,29 @@ D-1 deriva modelo/BD (tablas de pago sin migración; `CASCADE` real que el model
 ## 6. Cosas que **no** sé (para no darlas por buenas)
 
 Valores de variables de Railway/Cloudflare; si hay `REDIS_URL`; si hay copias de seguridad; qué tráfico llama a `X-Admin-Key`; si hay un cron externo para push; si Paddle está en sandbox o producción (la variable es `PADDLE_ENVIRONMENT`); si la clave de Groq se rotó; cuántos usuarios reales existen.
+
+## 7. Bloqueos abiertos (actualización v2)
+
+Qué impide avanzar y quién lo desbloquea. Lista ampliada en [`WHETZY_EXECUTIVE_DIAGNOSIS.md`](WHETZY_EXECUTIVE_DIAGNOSIS.md) §4.
+
+| Bloqueo | Quién | Dimensiones afectadas |
+|---|---|---|
+| `ENVIRONMENT` sin fijar (declaración del dueño; valor real no verificado) | Dueño | 46, 50, 90 |
+| Llamadores de `X-Admin-Key` sin identificar | Dueño | 47, 129 |
+| Causa del fallo del CI remoto | Dueño | 85, 98 |
+| Fuente de precios de LLM | Dueño | 76, 133 |
+| Acceso de lectura a Railway/Cloudflare (variables, backups) | Dueño | 38, 39, 82, 90 |
+| Cohorte beta (H.10) | Dueño/mercado | 137, 138, 140 |
+| Piloto B2B (H.39) | Dueño/mercado | 159 |
+| Decisión del Plan C de contenido | Dueño | 66, 67, 69 |
+| Cuentas y firmas de tienda (H.2, H.3, H.5, H.14) | Dueño | 84, 105–108, 110 |
+
+## 8. Riesgos de método (propios del análisis)
+
+| ID | Riesgo | Mitigación documental |
+|---|---|---|
+| M-1 | De 120 dimensiones originales, 113 no tienen verificación registrada y 119 no tienen observación en producción; el resto del cuadro puede dar una impresión de solidez que no se ha comprobado | El cuadro v2 muestra `unknown` por capa; no hay media global |
+| M-2 | Los porcentajes históricos podrían citarse como hechos | Rotulados como opinión; la media de 68 % queda retirada |
+| M-3 | La existencia de tests puede confundirse con verificación | Regla del método: tests sin ejecución registrada no cuentan |
+| M-4 | Doble recuento de dimensiones transversales (124, 158) | 124 derivada, 158 solo amplía #42 |
+| M-5 | Informes de agentes Haiku usados como base de la lectura de subsistemas; contrastados solo por muestreo | Cada documento declara su sección *No verificado* |

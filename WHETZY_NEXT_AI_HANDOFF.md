@@ -60,3 +60,15 @@ Ver el *Registro de cierre* al final del [Inventario](WHETZY_SESSION_AND_BRANCH_
 - Etiqueta cada afirmación (Verificado / Parcialmente / No verificado / Obsoleto / Contradictorio) y distingue IMPLEMENTED, TESTED, MERGED, VERIFIED IN PRODUCTION.
 - Las lecturas de agentes de Haiku sirven para inventario; **verifica por muestreo** antes de citarlas (en esta misión 5/5 afirmaciones de seguridad contrastadas coincidieron, pero un grep mío dio un falso positivo y otro análisis estático dio falsos «muertos»).
 - Una guarda que no has roto a propósito no sabes si vigila algo: mútala, mírala en rojo, restaura con copia.
+
+## 7. Continuar el análisis de dimensiones (v2)
+
+Alcance corregido por el dueño: **solo análisis y documentación**; no se construyen herramientas de medición.
+
+1. Lee [`WHETZY_SCORECARD.md`](WHETZY_SCORECARD.md) §1 (método) y §2 (recuento): 129 evaluables, 160 IDs reservados, 124 derivada, 158 amplía #42.
+2. Para mejorar una fila no uses porcentajes: ejecuta una comprobación de **lectura**, anota procedimiento exacto, entorno, fecha, commit, resultado esperado y obtenido, verificador y limitaciones, y cambia la capa correspondiente (Implementación, Verificación u Operación) de `unknown` a su valor con etiqueta V/L/G/N.
+3. Orden sugerido (P0 del [diagnóstico](WHETZY_EXECUTIVE_DIAGNOSIS.md)): suite completa de `master` en entorno controlado → `pip-audit`/`npm audit` → reproducir los riesgos de pagos → formalizar las tres observaciones (CI, `/metrics`, proveedores OAuth).
+4. Una evidencia de local o CI **no** sube la capa Operación; solo una observación de producción (de solo lectura y autorizada) lo hace.
+5. Si encuentras una afirmación contradictoria, añade una fila a [`WHETZY_HISTORICAL_DISCREPANCIES.md`](WHETZY_HISTORICAL_DISCREPANCIES.md); no borres filas.
+6. No implementes dashboard, endpoints, modelos, migraciones ni automatizaciones, no cierres ni fusiones PR, y no crees ADR para aprobar una implementación futura.
+7. Usa el intérprete correcto para `check_docs.py`: el entorno del proyecto con Python 3.12 y `PYTHONPATH=backend` (con el Python 3.11 del sistema falla el chequeo de OpenAPI).
