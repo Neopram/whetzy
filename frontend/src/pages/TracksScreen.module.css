@@ -607,7 +607,7 @@ button.skill:hover .skillName { color: var(--le-brand-text); }
   font-size: var(--le-fs-fieldsm);
 }
 
-.search:focus { outline: none; border-color: var(--le-text-muted); }
+.search:focus-visible { border-color: var(--le-text-muted); } /* el anillo de foco es el global (:focus-visible) */
 
 .terms { display: grid; border-top: 1px solid var(--le-border); }
 

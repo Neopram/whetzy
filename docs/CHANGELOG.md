@@ -5,6 +5,24 @@ Versioning: [Semantic Versioning](https://semver.org/)
 
 ---
 
+## [Unreleased] — 2026-11-02 (accesibilidad de los campos de hueco y del buscador de términos; el plan Gratis ya no dice «sin límite»)
+
+**ES**
+
+- Los dos campos de «rellenar hueco» del quiz tienen nombre accesible (antes solo tenían `placeholder`, que un lector de
+  pantalla no anuncia como nombre). El buscador de términos del glosario ya no apaga el anillo de foco global.
+- El plan Gratis ya no dice «(sin límite)» en sesiones y repasos: los cupos de Free dependen de un flag y el texto se
+  volvería falso al encenderlo. No cambia ninguna prestación ni límite real.
+
+**EN**
+
+- The two fill-in-the-blank fields in the quiz now have an accessible name (they only had a `placeholder`, which screen
+  readers do not announce as a name). The glossary term search no longer switches off the global focus ring.
+- The Free plan no longer says "(unlimited)" for sessions and reviews: Free quotas depend on a flag and the text would
+  turn false once it is switched on. No real feature or limit changes.
+
+---
+
 ## [Unreleased] — 2026-11-01 (nuevo endpoint GET /progress/activity)
 
 **ES**
