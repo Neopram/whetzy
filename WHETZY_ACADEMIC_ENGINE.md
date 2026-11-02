@@ -1,0 +1,198 @@
+> **Generado el 2026-11-02** sobre `origin/master` = `7b145b8f` (Misión final de documentación). Punto de entrada: [`WHETZY_COMPLETE_TECHNICAL_HANDBOOK.md`](WHETZY_COMPLETE_TECHNICAL_HANDBOOK.md). Etiquetas: **Verificado** (lo observé en esta misión: lectura de código o comando), **Parcialmente verificado**, **No verificado**, **Obsoleto**, **Contradictorio**. Los apartados «Lectura de subsistema» proceden de un agente de lectura (Haiku 5.5, solo lectura) cuyas afirmaciones clave contrasté por muestreo; lo no contrastado figura en su sección *NO VERIFICADO*.
+
+# WHETZY — Motor académico
+
+Cómo aprende, evalúa y certifica Whetzy según el código. Constantes (valores del código, **Verificado** por el agente con cita de línea): BKT P(L0)=0,1, T=0,2, G=0,25, S=0,1; FSRS-6; Elo con K de 64 a 12; colocación CAT de 20 ítems; banda de evidencia: mínimo 7 respuestas, dominio 0,95, precisión fuerte 0,7, tope sin práctica 0,94.
+
+## Diagrama 11 — Una sesión de práctica (real)
+
+```mermaid
+sequenceDiagram
+    participant UI as PracticeScreen / QuizScreen
+    participant E as endpoints/quiz.py
+    participant Q as services/quiz.py
+    participant EN as engine BKT FSRS Elo
+    participant DB as PostgreSQL
+    UI->>E: POST /quiz/start modo study o review, 10 preguntas
+    E->>E: exam exige plus, cupo Free apagado por flag
+    E->>Q: start_session
+    Q->>DB: candidatos: skills fijada, FSRS vencidas, desbloqueo de módulo, puerta de lección
+    Q->>Q: skill por peso 1.1 menos p_known, pregunta entre las 5 más cercanas a P=0.75
+    Q->>DB: crea StudySession
+    UI->>E: POST /quiz/answer event_id idempotente
+    E->>Q: submit_answer corrige en servidor
+    Q->>EN: Elo del ítem, BKT con guess, cota por fuente, FSRS
+    Q->>DB: Response con p_known antes y después, selection_policy
+    Q->>DB: XP, racha, combo, gamificación y commit
+    Q-->>UI: correct, explicaciones, skill_mastery, next_question
+    UI->>E: POST /quiz/end
+    E->>DB: award_learning_credits
+```
+
+## Diagrama 12 — Evaluación, credencial e insignia
+
+```mermaid
+flowchart TD
+    S["Inicio de intento"] --> K{"Tipo"}
+    K -->|"mock simulacro"| M["/exams/mock/start<br/>exige certificación y blueprint<br/>preguntas congeladas"]
+    K -->|"final de ruta"| T["/exams/track/id/start<br/>no permite certificaciones"]
+    K -->|"test-out de módulo"| TO["/exams/module/id/test-out/start"]
+    K -->|"certificador"| C["/exams/certification/id/start<br/>PaymentRequired 402 o NotAvailable 409"]
+    M --> SUB["POST submit<br/>tarde = expired y se puntúa igual"]
+    T --> SUB
+    TO --> SUB
+    C --> SUB
+    SUB --> SC["Sin respuesta = incorrecta<br/>porcentaje bruto, sin escala"]
+    SC --> V{"raw_pct >= pass_pct?<br/>70 por defecto"}
+    V -->|no| FIN["Sin certificado"]
+    V -->|"si, tipo final o certificador, a tiempo"| CERT["Un certificado por usuario y ruta<br/>código público, QR, badge JSON-LD"]
+    V -->|"test-out aprobado"| EV["apply_exam_evidence mueve el dominio<br/>nunca emite certificado"]
+    CERT --> PUB["GET /exams/certificates/code<br/>revocado = flag, nunca borrado"]
+```
+
+## Reglas de acceso (contraste importante)
+
+- **Verificado por el agente:** `/exams/mock/start`, `/exams/track/*/start` y `/exams/module/*/test-out/start` **no comprueban plan ni paywall**; la única puerta de plan del motor es el modo `exam` de `quiz.py:37` y `certification.access`. La compuerta de pago depende de dos flags apagados hoy: `CERTIFICATION_PAYWALL` y `MOCK_EXAM_RESERVED_POOL_ENABLED`. Esto es coherente con «paywall off», pero significa que **el acceso a simulacros hoy no depende del plan** — el dueño debe saberlo antes de encender el piloto.
+- **No verificado por mí:** que todo lo anterior coincida con el comportamiento de producción (las flags de Railway no se leyeron).
+
+## Lectura de subsistema (módulos, algoritmos, tablas y tests)
+
+Rutas relativas a la raíz del repo. `ruta:línea` = leído en esta copia. Lo no leído va al final, en «NO VERIFICADO».
+
+## 1. Módulos y responsabilidad
+
+**Motor (puro, sin BD)**
+- `backend/app/services/engine/bkt.py`: BKT de 4 parámetros; `update` (respuesta), `update_unknown` («no lo sé»), `predict_correct`.
+- `backend/app/services/engine/fsrs.py`: FSRS-6 (21 pesos) por skill; `review`, `next_interval`, `retrievability`.
+- `backend/app/services/engine/elo.py`: Elo de dos lados (alumno-skill, ítem), K decreciente.
+- `backend/app/services/engine/placement.py`: CAT IRT (EAP en rejilla; selección Thompson sin llamadas de producción, §7).
+- `backend/app/services/engine/evidence_policy.py`: tope y suelo de `p_known` por fuente (practice, duel, test_out, placement).
+- `backend/app/services/engine/domain_thresholds.py`: reexporta umbrales de `core/mastery.py`.
+- `backend/app/core/mastery.py`: definición única de «dominada» y de banda de evidencia (backend).
+- `backend/app/core/config.py`: constantes y flags (`Settings`).
+
+**Servicios**
+- `backend/app/services/quiz.py`: sesión de práctica/repaso: elige skill y pregunta, corrige, persiste BKT/Elo/FSRS, XP y racha.
+- `backend/app/services/placement.py`: prueba de nivel (sesión `placement`, siembra por módulo al terminar).
+- `backend/app/services/mock_exam.py`: sorteo ponderado por dominio y puntuación del simulacro.
+- `backend/app/services/track_exam.py`: final de track, test-out de módulo y emisión de certificado.
+- `backend/app/services/certification.py`: acceso al examen certificador (paywall, créditos, Paddle) y veredicto.
+- `backend/app/services/domain_mastery.py`: media de `p_known` por dominio y «listo para simulacro».
+- `backend/app/services/content_loader.py`: carga `content/` en BD (upsert, versión, Elo inicial, retirada con `is_active`).
+- `backend/app/services/lesson_gate.py`: puerta de lección (la consume `quiz.py`; solo se leyó su llamada).
+
+**Endpoints y modelos**
+- `backend/app/api/v1/endpoints/quiz.py`, `placement.py`, `exams.py`, `content.py`.
+- `backend/app/models/exam.py`, `session.py`, `user.py`, `content.py`.
+
+**Frontend**
+- `frontend/src/lib/evidenceBand.ts`: bandas (espejo del servidor).
+- `frontend/src/pages/QuizScreen.tsx`, `PlacementScreen.tsx`, `PracticeScreen.tsx` (hub de modos). No existe `PreparationScreen`; la pantalla de preparación es `PracticeScreen.tsx`.
+- `frontend/src/services/api.ts`: cliente HTTP.
+
+## 3. Algoritmos y constantes
+
+**BKT** (`engine/bkt.py`)
+- P(L0)=0,1; P(T)=0,2; P(G)=0,25; P(S)=0,1: `:22-25`.
+- Declarar «no lo sé»: P(dk|saber)=0,05; P(dk|no saber)=0,80: `:30-31`.
+- Posterior con P(S)/P(G) (`:67-76`), luego transición `p + (1−p)·P(T)` (`:83`) y clamp (`:85`).
+- Umbral de dominio `MASTERY_THRESHOLD = 0,95`: `core/config.py:414`, `core/mastery.py:22`.
+- P(G) por formato: `true_false` 0,5; opciones 1/n; libre, None (`services/quiz.py:71-82`).
+- Un único `BKTModel()` para todos los skills (`quiz.py:58`); `set_params` sin llamadas (`engine/bkt.py:47`).
+
+**Elo** (`engine/elo.py`)
+- Rating inicial 1500; K_init 64; K_stable 12; decaimiento en 20 interacciones: `:16-20`; K lineal `:22-27`.
+- Escala 400 (`:35`); esperado `1/(1+10^((ítem−alumno)/400))` (`:41-42`); alumno +K·Δ, ítem −K·Δ (`:44-60`).
+- Semilla de ítem (`services/content_loader.py:191-203`): IRT → 1500 + 120·d; si no, tier easy 1350, medium 1500, hard 1650, expert 1800.
+- La semilla solo se aplica si `elo_updates == 0` (`content_loader.py:262`).
+
+**FSRS-6** (`engine/fsrs.py`; port de py-fsrs sin fuzz ni pasos de minuto, `:1-16`)
+- 21 pesos `DEFAULTS` `:29-37`; `STABILITY_MIN` 0,001 (`:39`); `MAXIMUM_INTERVAL` 36500 (`:40`); retención deseada 0,9 (`:72`).
+- R(t) = (1 + FACTOR·t/S)^(−w20) (`:80-89`); intervalo `:143-147`.
+- Primer repaso (`:159-166`): S = w[grade−1].
+- Repaso el mismo día (`:170-171`): S de corto plazo (`:135-141`).
+- Fallo, grade 1 (`:172-173`): `next_forget_stability` con tope S/e^(w17·w18) (`:124-133`).
+- Acierto (`:175`): `next_recall_stability` (`:109-122`).
+- Grados 1 Again, 2 Hard, 3 Good, 4 Easy. `_grade_from_response` (`quiz.py:659-669`): fallo → 1; tiempo < 0,3× esperado → 4; < 1,0× → 3; si no → 2.
+
+**Selección adaptativa** (`quiz.py:62-63`): `TARGET_SUCCESS_PROBABILITY = 0,75`, `CANDIDATE_POOL_SIZE = 5`.
+
+**Bandas y evidencia** (`core/mastery.py`, `frontend/src/lib/evidenceBand.ts`)
+- `MIN_EVIDENCE_ANSWERS = 7`: `core/config.py:420`, `core/mastery.py:23`, `evidenceBand.ts:9`.
+- `STRONG_MIN_ACCURACY = 0,7`: `core/mastery.py:27`, `evidenceBand.ts:19`.
+- Banda (`core/mastery.py:44-55`): `insufficient` si `practice_attempts < 7`; `strong` si `p_known ≥ 0,95` y aciertos/intentos ≥ 0,7; si no, `developing`.
+- Frontend (`evidenceBand.ts:35-41`): usa `band` del servidor si llega; si no, recalcula con la misma regla. `evidenceBand.ts:32-34` dice que la tabla `evidenceBand.cases.json` la comprueban ambas suites.
+- Dominada = `p_known ≥ 0,95` y `practice_attempts ≥ 7` (`core/mastery.py:32-33`; SQL en `:36-41`).
+- Tope de fuente `NON_PRACTICE_MASTERY_CAP = 0,94` (`core/config.py:421`, `engine/evidence_policy.py:24`).
+  - Reglas (`evidence_policy.py:37-42`): practice cuenta para la puerta y sin tope; duel, test_out y placement tienen tope; test_out y placement tienen además suelo en el valor anterior.
+  - `bound` (`:45-53`).
+- `DOMAIN_READY_THRESHOLD = 0,75` (`services/domain_mastery.py:40`); sin datos nunca listo (`:100-104`); simulacro listo si lo están todos los dominios (`:107-110`).
+- Desbloqueo por defecto de módulo 0,7: `core/config.py:415`, `models/content.py:80`.
+
+**Prueba de nivel** (`services/placement.py`, `engine/placement.py`)
+- `PLACEMENT_LENGTH = 20` (`:59`); `PER_BAND = 5` (`:60`); `_BAND_PASS = 0,6` (`:65`).
+- Siembra por módulo: `MODULE_STRONG_ACCURACY 0,70` (`:275`), `MODULE_STRONG_MIN 2` (`:276`), `SEED_STRONG 0,60` (`:277`), `SEED_PRIOR 0,10` (`:278`), `SEED_SHRINK 2` (`:279`); `_module_seed` (`:282-285`). Con historial se conserva el máximo (`:337-339`).
+- Motor: rejilla theta −4…4 paso 0,05 (`engine/placement.py:32`); prior N(0,1) y EAP (`:145-178`); defaults `min 20 / max 50 / se 0,30 / skip 0,70 / skip_min 8` (`:58-61`, `:70`).
+
+**Simulacro y track** (`services/track_exam.py`, `services/mock_exam.py`)
+- Final de track: 1 pregunta por skill, entre 20 y 50 (`track_exam.py:54-56`, `:268`).
+- Test-out: ≥ 2 por skill y ≥ 8 en total (`:73-74`, `:113-126`).
+- Duración: 90 s por pregunta, redondeada a 5 min (`:78`, `:140-143`).
+- Aprobado por defecto 70 % (`:80`). Test-out: `max(min_mastery × 100, 70)` (`:129-137`).
+- Reparto por dominio con resto mayor (`mock_exam.py:93-108`); veredicto por dominio con ≥ 10 preguntas (`:39`).
+- Código de certificado: `secrets.token_hex(16)` (128 bits, `track_exam.py:455`).
+- Precio: 39,99 USD (`core/config.py:322`); 3000 créditos (`:328`).
+
+## 5. Tablas implicadas
+
+- `study_sessions` (`models/session.py:16`): `mode`, `current_question_id`, `current_selection`, `track_id`, `skill_id`, `module_id`, `domain_id`.
+- `responses` (`models/session.py:66-108`): una fila por respuesta, con trazas de BKT, Elo y FSRS.
+- `user_skill_states` (`models/user.py:204-242`): `p_known`, `elo_rating`, `fsrs_*`, `attempts`, `correct_count`, `unknown_count`, `practice_attempts`. Unique (user, skill).
+- `questions` (`models/content.py:160-220`): `pool`, `elo_rating`, `elo_updates`, `content_version`, `discrimination`, `guessing`.
+- `tracks` (`models/content.py:23-50`): `is_certification`, `exam_question_count`, `exam_duration_minutes`, `passing_score_pct`, `cert_*`, `is_active`.
+- `mock_exam_attempts` (`models/exam.py:24-84`): `kind`, `module_id`, `pass_pct`, `question_ids`, `expires_at`, `report`, `status`.
+- `certificates` (`models/exam.py:87-127`): `code` único, `score_pct`, `questions`, `revoked`.
+- `certification_purchases` (`models/exam.py:130-156`): único (user, track) en `:139-141`.
+
+## 6. Tests
+
+Por nombre y, cuando lo había, por el comentario de fuente. El contenido de los tests **no se leyó**.
+- Motor: `backend/tests/unit/test_engine_bkt.py`, `test_engine_elo.py`, `test_engine_fsrs.py` (dice replicar vectores de py-fsrs, `engine/fsrs.py:18`), `test_fsrs_misma_sesion.py`, `test_engine_simulator.py`, `test_engine_sim_gate.py`, `test_evidence_policy.py`, `test_evidence_band.py`, `test_domain_thresholds_guard.py` (`engine/domain_thresholds.py:20-21`), `test_domain_mastery.py`, `test_elo_learning_is_immutable.py`.
+- Placement: `backend/tests/unit/test_placement_theta.py` (`engine/placement.py:151-152`), `test_placement_params.py`, `test_placement_keeps_mastery.py`; `backend/tests/integration/test_placement.py`, `test_placement_pool.py`, `test_cadena_placement_practica.py`; `backend/tests/test_placement_regla_visible.py` (`PlacementScreen.tsx:40`).
+- Práctica: `backend/tests/integration/test_quiz.py`, `test_quiz_eventos.py`, `test_quiz_interactive.py`; `backend/tests/unit/test_quiz_internals.py`, `test_content_quota.py`, `test_lesson_gate.py`.
+- Simulacro, track y certificado: `backend/tests/integration/test_mock_exam.py`, `test_track_exam.py`, `test_certification_exam.py`, `test_certification_credits.py`; `backend/tests/unit/test_certification_grant_race.py`, `test_certification_readiness.py`, `test_certification_schema.py`, `test_exam_pass_predictor.py`; `backend/tests/content/test_certification_blueprints.py`.
+- Carga de contenido: `backend/tests/integration/test_content_loader.py`; `backend/tests/unit/test_content_loader_retire.py` (`content_loader.py:420`), `test_content_loader_version.py`.
+- Frontend: `frontend/src/lib/evidenceBand.cases.json`; `frontend/src/test/evidenceBand.test.ts`, `evidenceBand.paridad.test.ts`, `quizScreen.*.test.tsx`, `placement.test.tsx`, `examSitting.test.tsx`, `components.MockExamCertifying.test.tsx`, `examenes.cifrasReales.test.tsx`, `services.api.quiz.test.ts`, `fidelidad.quiz.test.ts`, `fidelidad.certificacion.test.ts`, `components.CertificateCard.test.tsx`.
+
+## 7. A medio hacer o apagado por flag
+
+- `CERTIFICATION_PAYWALL = False` (`core/config.py:321`): el certificador es gratis para todos (`services/certification.py:113`, `:190`). Sin precio en Paddle (`services/paddle_billing.py:310`). `PADDLE_PRICE_CERTIFICATION` vacío por defecto (`config.py:386`).
+- `MOCK_EXAM_RESERVED_POOL_ENABLED = False` (`config.py:343`):
+  - El certificador no está disponible para no-staff (`certification.py:78-82`, `:112`, `:320-322`).
+  - El simulacro sortea del banco de práctica (`services/mock_exam.py:128-129`; el aviso está en `certification.py:78-81`).
+  - `/exams/mock/start` no comprueba la disponibilidad (`endpoints/exams.py:59-69`).
+- `FREE_DAILY_QUOTA_ENABLED = False` (`config.py:332`): cupo Free apagado (`services/content_quota.py:46`).
+- `DKT_AB_RATIO = 0.0` (`config.py:411`); DKT retirado de la selección (`services/quiz.py:482-484`).
+- Funciones del motor de colocación sin llamadas en `backend/app`: `select_next_item` (`engine/placement.py:105`), `should_stop` (`:180`), `can_skip_module` (`:188`). Los `min_questions`, `max_questions` y `se_threshold` (`:58-60`) tampoco se usan en el flujo. El servicio usa `_next_item` (`services/placement.py:147-165`) y `_is_strong` (`:288-289`, `:483`).
+- Docstring desfasado: `engine/placement.py:7-8` habla de «70 % … pool de 300+»; el código usa `skip_min_questions = 8` (`:70`).
+- `BKTModel.set_params` sin llamadas (`engine/bkt.py:47`): todos los skills usan `SkillParams()` por defecto (`quiz.py:58`).
+- La colocación no actualiza BKT por respuesta, solo siembra al terminar (`services/placement.py:404-412`, `:429-439`). No filtra `Track.is_active` (`:83-101`), a diferencia de la práctica (`quiz.py:530`).
+
+## NO VERIFICADO
+
+- `lesson_gate.practice_unlocked_skill_ids` (`services/lesson_gate.py:65`) y `_passed_test_out_module_ids`: no leídos; solo su uso en `quiz.py:317`, `:355`, `:422` y `lesson_gate.py:83-85`.
+- `content_quota` más allá de `applies_to` (`:46-60`) y `new_questions_left` / `enforce_new_questions` (`:97-107`).
+- `learning_rewards.award_learning_credits`, `apply_quiz_event` (gamificación), `CreditsService.spend_fifo/grant_credits`, `widget_checkers.check`.
+- Flujo completo del webhook de Paddle (solo `grant_paddle` y `revoke_purchase_by_external_ref`).
+- `app/schemas/*` (los campos de respuesta se tomaron de los constructores en servicios y endpoints).
+- Migraciones Alembic: los nombres de tabla se tomaron de `__tablename__`.
+- `domain_mastery.compute_domain_mastery` (`:56-61`): solo la firma y la lógica de `is_domain_ready`.
+- `app/ml/simulator.py` y `app/ml/offline_eval.py`: solo cómo llaman a `evidence_band` y `predict_correct`.
+- Contenido de `evidenceBand.cases.json` y de todos los tests.
+- Frontend: `QuizScreen.tsx` salvo las líneas citadas; `PlacementScreen.tsx` salvo `:41`, `:63`, `:270-277`; `TrackExamScreen`, `MockExamScreen`, `CertificateScreen`; `frontend/src/services/api.ts` solo en las rutas citadas.
+- No se leyó el contenido de `content/` (bancos, `tracks.json`); la forma de `/content` se tomó de `endpoints/content.py` y de `schemas/content.py`.
+
+
+## Estado de las pruebas del motor
+
+Existen pruebas unitarias del motor y de integración del flujo (rutas listadas en la sección 6 del informe de arriba). En esta misión **no se ejecutó** la suite entera de `master`; las cifras que cito (2958–2963 backend, 2131–2135 vitest) son de **ramas** de esta sesión y se recogen en [`WHETZY_TESTING_AND_QUALITY.md`](WHETZY_TESTING_AND_QUALITY.md).

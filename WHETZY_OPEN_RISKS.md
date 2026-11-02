@@ -1,0 +1,84 @@
+> **Generado el 2026-11-02** sobre `origin/master` = `7b145b8f` (Misión final de documentación). Punto de entrada: [`WHETZY_COMPLETE_TECHNICAL_HANDBOOK.md`](WHETZY_COMPLETE_TECHNICAL_HANDBOOK.md). Etiquetas: **Verificado** (lo observé en esta misión: lectura de código o comando), **Parcialmente verificado**, **No verificado**, **Obsoleto**, **Contradictorio**. Los apartados «Lectura de subsistema» proceden de un agente de lectura (Haiku 5.5, solo lectura) cuyas afirmaciones clave contrasté por muestreo; lo no contrastado figura en su sección *NO VERIFICADO*.
+
+# WHETZY — Riesgos abiertos
+
+Escala: **Alta** = puede perder dinero/datos/acceso o bloquear lanzamiento; **Media** = degrada seguridad o fiabilidad con condición; **Baja** = higiene. «Estado» usa las etiquetas del conjunto. Las filas de seguridad conservan el ID de [`WHETZY_SECURITY_AUDIT.md`](WHETZY_SECURITY_AUDIT.md).
+
+## Diagrama 17 — Dónde se rompe Whetzy hoy
+
+```mermaid
+flowchart TD
+    OWN["Un solo humano fusiona y despliega"] --> NOCI["CI de GitHub no verifica<br/>25/25 runs en fallo en segundos"]
+    NOCI --> LOC["Solo la puerta local verifica<br/>y no deja rastro remoto"]
+    LOC --> DEPLOY["Merge a master = producción<br/>migraciones en el arranque"]
+    DEPLOY --> MIGR["Migración lenta o fallida<br/>= caída hasta corregir"]
+    DEPLOY --> ENV["ENVIRONMENT sin fijar en prod<br/>proveedor OAuth test, CORS, init_db"]
+    PAY["Webhooks de pago"] --> RACE["Carreras: reembolso con commit intermedio,<br/>promo sin bloqueo, spend_fifo sin lock"]
+    PAY --> NIDEM["Stripe y RevenueCat sin idempotencia"]
+    ADM["Rutas con X-Admin-Key"] --> KEY["Una clave filtrada = edición de contenido"]
+    BK["Backups"] --> UNV["Programación y restauración no verificadas"]
+    UI["Cambios visuales"] --> BASE["Baselines no reproducibles en contenedor"]
+```
+
+## 1. Riesgos de plataforma y proceso
+
+| ID | Riesgo | Sev. | Evidencia | Estado | Acción |
+|---|---|---|---|---|---|
+| P-1 | **El CI de GitHub no verifica nada**: los 25 runs más recientes (1790–1819, push a `master`, PR, cron) acabaron en `failure` en 3–32 s | Alta | `list_workflow_runs` 2026-11-02 | **Verificado** (resultado); causa no verificada | Dueño: revisar facturación/runners (H.13); mientras, tratar la puerta local como la única |
+| P-2 | `ENVIRONMENT=production` sin fijar (declaración del dueño) | Alta si cierta | S-7 | **No verificado** en Railway | Dueño fija la variable; luego comprobar `GET` de solo lectura y `test` provider |
+| P-3 | Despliegue automático desde `master` con migración en el arranque; pre-deploy no declarado en `railway.toml` | Media | `start.sh`, `RUNBOOK.md:86-93` | **Parcialmente verificado** | Configurar pre-deploy (`BOOT_TASKS_IN_PREDEPLOY=1`) o aceptar el riesgo |
+| P-4 | Backups: sin programación ni evidencia de los de Railway; un solo ensayo de restauración (2026-09-26) | Alta | `db_backup.sh`, `restore_log.md` | **No verificado** | Dueño: verificar copias del proveedor y hacer un ensayo |
+| P-5 | Líneas base visuales no reproducibles fuera del entorno de referencia: #407, #410, `hoy-estado` cambian capturas | Media | PR #410 cuerpo | **Verificado** | Regenerar en el entorno de referencia antes de fusionar |
+| P-6 | Dependencias: 9 avisos ignorados en `pip-audit`; auditoría no ejecutada | Media | `ci.yml:45-55` | **No verificado** | Ejecutar `pip-audit` y `npm audit` |
+| P-7 | Ninguna de las 8 ramas de esta sesión pasó el verificador adversario §7 ni el nivel 2 completo | Media | PR #407–#410 | **Verificado** | Pasar §7 antes de fusionar |
+| P-8 | Un único punto humano (dueño) para fusionar, desplegar, rotar claves y decidir | Media | ADR-45 | **Verificado** (diseño) | Documentado; no es defecto |
+
+## 2. Riesgos de seguridad (resumen)
+
+| ID | Riesgo | Sev. | Estado |
+|---|---|---|---|
+| S-1 | `X-Admin-Key` en claro aceptada en producción en 10 rutas | Media-alta | Corregido en rama `admin-hmac`, **no integrado** |
+| S-6 | Bloqueo por (email, IP); límite por proceso | Media | Abierto |
+| S-3 | Refresh no rotado/revocado | Media-baja | Abierto |
+| S-5 | TOTP reutilizable en su ventana | Baja-media | Abierto |
+| S-4 | Activar 2FA no invalida sesiones previas | Baja | Abierto |
+| S-2 | `/metrics` público | Baja | Abierto |
+| S-8 | Correos en logs | Baja-media | Abierto |
+| S-10 | Sal antifraude por defecto; huella enviada por el cliente | Baja | Abierto |
+| — | Rotación de la clave de Groq (H.12) | Alta si no se hizo | **No verificado** |
+
+## 3. Riesgos de pagos y dinero (Verificado por lectura del agente de pagos; **ninguno reproducido**)
+
+| ID | Riesgo | Sev. | Ref. |
+|---|---|---|---|
+| Pg-1 | Reembolso de suscripción con commit intermedio: si falla tras el commit del evento, el reintento de Paddle lo descarta y el plan no se retira | Media | `webhooks.py:139-146,255-266` |
+| Pg-2 | Orden de `subscription.*` no atómico (lectura de máximo y alta sin bloqueo) | Baja-media | `webhooks.py:136-148` |
+| Pg-3 | Saldo sobrestimado tras extender el lote de bienvenida | Baja | `economy.py:228,451-468,107-108` |
+| Pg-4 | Promo `max_uses` sin bloqueo; unicidad sin captura | Media | `economy.py:858-895` |
+| Pg-5 | Unicidad sin savepoint en `grant_credits`/`register_referral` | Baja | `economy.py:78-97,364-376` |
+| Pg-6 | Pagos de instructor duplicables por periodo (sin único) — solo con marketplace encendido | Media (latente) | `instructor_service.py:183-198` |
+| Pg-7 | `spend_fifo` sin bloqueo propio | Media | `economy.py:175-210` |
+| Pg-8 | Stripe sin deduplicación ni orden; RevenueCat sin `REFUND` y devuelve `True` ante evento desconocido | Media (raíles sin uso) | `billing.py:113-145`, `revenuecat_service.py:37-46,156` |
+| Pg-9 | Acceso decidido por caducidad (`subscription_expires_at`): con Stripe, caducidad `NULL` mantiene acceso | Baja-media | `entitlements.py:74-83` |
+| Pg-10 | Creador sin camino de compra vivo | Informativo | `paddle_billing.py:129-141` |
+| Pg-11 | Reembolso de certificación borra la fila (corregido en #409, no integrado) | Media | `certification.py:285-308` |
+| Pg-12 | `price_usd` en `Float` (corregido en #408, no integrado) | Media | `models/exam.py` |
+
+## 4. Riesgos de datos y modelo
+
+D-1 deriva modelo/BD (tablas de pago sin migración; `CASCADE` real que el modelo no declara); D-6 y D-7 datetimes naive; D-9 restauración con `|| true`; ver [`WHETZY_DATABASE_AND_MIGRATIONS.md`](WHETZY_DATABASE_AND_MIGRATIONS.md#5-hallazgos-de-base-de-datos).
+
+## 5. Riesgos de producto y contenido
+
+| ID | Riesgo | Estado |
+|---|---|---|
+| C-1 | **Piloto de lecciones largas no superado (6/10)**; plan de contenido de 20.170 líneas no está en el repo; decisión del dueño pendiente (parar, Plan A o segunda ronda) | Parcialmente verificado |
+| C-2 | Simulacros y test-out accesibles sin comprobación de plan (ver Motor académico) | Verificado por el agente; confirmar intención |
+| C-3 | Web push sin manejador en el service worker; recordatorios dependen de llamador externo desconocido | Verificado (SW) / No verificado (llamador) |
+| C-4 | Tiendas bloqueadas por cuentas de desarrollador, keystore y SDK de Android (H.2, H.3, H.5, H.14) | Verificado en el ledger |
+| C-5 | `jobs` sin productores; handlers `NotImplementedError` | Verificado |
+| C-6 | Revisión pendiente: dos «cambios de comportamiento» y «30 merges sin base» mencionados por la sesión «Código visual de tarjeta» no están identificados en ningún fichero | No verificado |
+
+## 6. Cosas que **no** sé (para no darlas por buenas)
+
+Valores de variables de Railway/Cloudflare; si hay `REDIS_URL`; si hay copias de seguridad; qué tráfico llama a `X-Admin-Key`; si hay un cron externo para push; si Paddle está en sandbox o producción (la variable es `PADDLE_ENVIRONMENT`); si la clave de Groq se rotó; cuántos usuarios reales existen.
