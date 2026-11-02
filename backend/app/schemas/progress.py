@@ -133,3 +133,34 @@ class DomainThresholds(BaseModel):
 
     mastery_threshold: float
     default_module_unlock_mastery: float
+
+
+class ActivityPeriod(BaseModel):
+    """Agregado de un tramo de días naturales del usuario."""
+
+    answers: int
+    correct: int
+    # correct / answers; null cuando answers == 0 (nunca un 0 inventado).
+    accuracy: float | None
+    answering_seconds: int
+    active_days: int
+
+
+class ActivityDay(BaseModel):
+    date: str  # YYYY-MM-DD, día natural del usuario según tz_offset_min
+    answers: int
+    correct: int
+    answering_seconds: int
+
+
+class ActivityResponse(BaseModel):
+    """Actividad propia del usuario. `answering_seconds` es TIEMPO RESPONDIENDO
+    (suma de `response_time_ms`, tope 300 s por respuesta), no tiempo de estudio
+    total: la lectura de lecciones no se mide."""
+
+    generated_at: datetime
+    tz_offset_min: int
+    today: ActivityPeriod
+    week: ActivityPeriod
+    month: ActivityPeriod
+    daily: list[ActivityDay]

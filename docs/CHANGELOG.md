@@ -5,6 +5,22 @@ Versioning: [Semantic Versioning](https://semver.org/)
 
 ---
 
+## [Unreleased] — 2026-11-01 (nuevo endpoint GET /progress/activity)
+
+**ES**
+
+- Nuevo `GET /progress/activity?tz_offset_min=`: la actividad propia del usuario (respuestas, aciertos, precisión,
+  tiempo respondiendo y días activos) de hoy, los últimos 7 y los últimos 30 días naturales, más la serie diaria de
+  30 días con ceros en los días sin actividad. Es tiempo RESPONDIENDO (tope de 300 s por respuesta), no tiempo de
+  estudio total. Precisión `null` si no hay respuestas. Solo lectura, sin migración.
+
+**EN**
+
+- New `GET /progress/activity?tz_offset_min=`: the user's own activity (answers, correct, accuracy, answering time and
+  active days) for today, the last 7 and the last 30 calendar days, plus a 30-day daily series with zeros on idle
+  days. It is time spent ANSWERING (capped at 300 s per answer), not total study time. Accuracy is `null` when there
+  are no answers. Read-only, no migration.
+
 ## [Unreleased] — 2026-10-31 (documentación; la app no cambia)
 
 **ES**
