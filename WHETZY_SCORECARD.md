@@ -1,5 +1,7 @@
 > **Generado el 2026-11-02** sobre `origin/master` = `7b145b8f` (Misión final de documentación). Punto de entrada: [`WHETZY_COMPLETE_TECHNICAL_HANDBOOK.md`](WHETZY_COMPLETE_TECHNICAL_HANDBOOK.md). Etiquetas: **Verificado** (lo observé en esta misión: lectura de código o comando), **Parcialmente verificado**, **No verificado**, **Obsoleto**, **Contradictorio**. Los apartados «Lectura de subsistema» proceden de un agente de lectura (Haiku 5.5, solo lectura) cuyas afirmaciones clave contrasté por muestreo; lo no contrastado figura en su sección *NO VERIFICADO*.
 
+> **Estado bajo el marco de aseguramiento propuesto:** este cuadro es **histórico/opinión**, no fuente de verdad: sus porcentajes se pusieron a mano. Se conserva intacto (numeración e historial de las 120). Ver [`WHETZY_ASSURANCE_FRAMEWORK.md`](WHETZY_ASSURANCE_FRAMEWORK.md) (propuesta, no adoptada) y [`WHETZY_ASSURANCE_DIMENSIONS_121_160.md`](WHETZY_ASSURANCE_DIMENSIONS_121_160.md).
+
 # WHETZY — Cuadro de mando (120 dimensiones)
 
 **Fecha:** 2026-11-02, sobre `origin/master` = `7b145b8f`. Estos porcentajes son una **estimación de la sesión coordinadora**, no una medición automática. Sirven para priorizar, no para certificar nada.
