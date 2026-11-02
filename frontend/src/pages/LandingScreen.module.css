@@ -157,16 +157,6 @@
 .heroAccent { color: var(--le-brand-text); }
 
 /* Cifras del hero: de lib/catalog.ts y del selector (75 %). */
-.heroStats {
-  margin: 2rem 0 0; padding-top: 1.25rem;
-  border-top: 1px solid var(--le-neon-line);
-  display: flex; flex-wrap: wrap; gap: 1rem 0;
-}
-.heroStats div { padding-inline: 0 2rem; }
-.heroStats div + div { padding-left: 2rem; border-left: 1px solid var(--le-neon-line); }
-.heroStats div { display: flex; flex-direction: column-reverse; }
-.heroStats dt { font-size: var(--le-fs-sm); color: var(--le-text-muted); }
-.heroStats dd { margin: 0; font-size: var(--le-fs-2xl); font-weight: 600; color: var(--le-text); }
 .heroHeading {
   margin: 1.25rem 0 0; max-width: 34rem;
   font-family: var(--le-font-display);
@@ -245,7 +235,6 @@
   .heroVisual { order: 1; margin-top: 2rem; }
   /* 53.15: los tres puntos van tras la vista previa, para que esta entre en la primera pantalla. */
   .heroPoints { order: 2; }
-  .heroStats { order: 2; }
 }
 
 
@@ -468,11 +457,6 @@
   .heroPoints { margin-top: calc(10 * var(--u)); gap: calc(6 * var(--u)) calc(12 * var(--u)); font-size: clamp(var(--le-fs-label), 0.729vw, var(--le-fs-secondary)); flex-wrap: nowrap; }
   .heroPoints li { line-height: var(--le-lh-tight); }
   .heroPointIcon { width: calc(17 * var(--u)); height: calc(17 * var(--u)); border-radius: calc(5 * var(--u)); }
-  .heroStats { margin-top: calc(12 * var(--u)); padding-top: calc(10 * var(--u)); flex-wrap: nowrap; }
-  .heroStats div { padding-inline: 0 calc(30 * var(--u)); }
-  .heroStats div + div { padding-left: calc(30 * var(--u)); }
-  .heroStats dd { font-size: clamp(var(--le-fs-card), 1.458vw, var(--le-fs-2xl)); }
-  .heroStats dt { font-size: clamp(var(--le-fs-label), 0.729vw, var(--le-fs-secondary)); }
   .heroVisual { justify-items: start; align-self: stretch; }
   .heroVisual::before { inset: -10% -25% -20% -10%; }
   .phone {

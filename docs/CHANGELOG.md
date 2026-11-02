@@ -80,6 +80,16 @@ Versioning: [Semantic Versioning](https://semver.org/)
 - The artwork next to the phone on the home page goes from two scattered pieces to a single larger one, aligned with the phone.
 - In the language selector, the active flag now glows instead of sitting in a separate box; the other one is dimmed.
 
+## [Unreleased] — 2026-11-01 (la portada ya no publica cifras)
+
+**ES**
+
+- La portada ya no muestra el número de preguntas ni de rutas: ni en la etiqueta del inicio, ni en el bloque de cifras, ni en los planes, ni en los datos que leen los buscadores. La etiqueta dice ahora «Certificaciones y programación · ES / EN».
+
+**EN**
+
+- The home page no longer shows the number of questions or tracks: not in the badge, not in the stats block, not in the plan lists, and not in the data search engines read. The badge now reads "Certifications and programming · EN / ES".
+
 ## [Unreleased] — 2026-11-01 (Panel del dueño: Command Center)
 
 **ES**

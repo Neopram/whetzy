@@ -2,7 +2,6 @@ import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import styles from './LandingScreen.module.css';
 import btn from '../components/common/Button.module.css';
-import { CATALOG_QUESTIONS, CATALOG_TRACKS } from '../lib/catalog';
 import { TUTOR_DAILY_LIMIT_PRO } from '../lib/plans';
 import { checkoutHref } from '../lib/paddle';
 import { BrandMark } from '../components/common/BrandMark';
@@ -158,15 +157,13 @@ export default function LandingScreen() {
   // 45.1: /auth y /login abren en el idioma de la portada (y la cuenta se crea en él).
   const ctaHref = hasSession ? '/' : `/auth?lang=${lang}`;
   const loginHref = `/login?lang=${lang}`;
-  const nf = new Intl.NumberFormat(lang === 'es' ? 'es-ES' : 'en-US');
-  const counts = { tracks: CATALOG_TRACKS, questions: nf.format(CATALOG_QUESTIONS) };
   const plans = (['planFree', 'planPro', 'planProMax'] as const).map((k) => ({
     key: k,
     name: t(`landing.${k}.name`),
     price: t(`landing.${k}.price`),
     note: t(`landing.${k}.note`),
     blurb: t(`landing.${k}.blurb`),
-    perks: t(`landing.${k}.perks`, { returnObjects: true, ...counts, tutorLimit: TUTOR_DAILY_LIMIT_PRO }) as string[],
+    perks: t(`landing.${k}.perks`, { returnObjects: true, tutorLimit: TUTOR_DAILY_LIMIT_PRO }) as string[],
     cta: t(`landing.${k}.cta`),
     // 53.15: la maqueta v2 destaca Pro.
     featured: k === 'planPro',
@@ -233,7 +230,7 @@ export default function LandingScreen() {
           <div className={styles.heroContent}>
             <span className={styles.streakBadge}>
               <span className={styles.badgeDot} aria-hidden="true" />
-              {t('landing.badge', counts)}
+              {t('landing.badge')}
             </span>
 
             {/* data-lcp: marcador estable para el prerender y sus guardas; la clase
@@ -263,13 +260,8 @@ export default function LandingScreen() {
               ))}
             </ul>
 
-            {/* Cifras de lib/catalog.ts. 53.21 (ADR-94): el objetivo de acierto del selector
-                ya no se publica: es un umbral interno del motor, no un beneficio del alumno. */}
-            <dl className={styles.heroStats}>
-              <div><dt>{t('landing.stats.questions')}</dt><dd>{counts.questions}</dd></div>
-              <div><dt>{t('landing.stats.tracks')}</dt><dd>{counts.tracks}</dd></div>
-              <div><dt>{t('landing.stats.languages')}</dt><dd>ES · EN</dd></div>
-            </dl>
+            {/* Sin cifras del banco ni de las rutas en la portada (decisión del dueño, 2026-11-01, ADR-98):
+                se vende el resultado, no el volumen. */}
           </div>
 
           <div className={styles.heroVisual}>
