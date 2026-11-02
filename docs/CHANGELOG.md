@@ -5,6 +5,29 @@ Versioning: [Semantic Versioning](https://semver.org/)
 
 ---
 
+## [Unreleased] — 2026-11-02 (puerta de salida a tiendas: `release_check` y firma de Android)
+
+**ES**
+
+- Nuevo `python scripts/release_check.py`: sin red ni cuentas, falla si no coincide el id de la app o la versión entre
+  Capacitor, Android e iOS; si falta la firma de release o hay material de firma versionado; si la descripción corta de
+  Play pasa de 80 caracteres; si faltan capturas o gráfico destacado; o si `PrivacyInfo.xcprivacy` no se lee. Avisa (sin
+  bloquear) de cifras del catálogo en la ficha (ADR-98). No compila el AAB/IPA ni sustituye la firma real.
+- `build.gradle` de Android: firma de release por variables de entorno (`WHETZY_KEYSTORE_PATH`, `_PASSWORD`,
+  `WHETZY_KEY_ALIAS`, `WHETZY_KEY_PASSWORD`) y `versionCode` desde `WHETZY_VERSION_CODE`. Sin keystore el release sale
+  sin firmar. El keystore no entra en el repo. Sin cambio para el usuario.
+
+**EN**
+
+- New `python scripts/release_check.py`: no network or accounts needed; fails on an app id or version mismatch across
+  Capacitor, Android and iOS, a missing release signing config or committed signing material, a Play short description
+  over 80 characters, missing screenshots or feature graphic, or an unreadable `PrivacyInfo.xcprivacy`. Warns (does not
+  block) about catalog figures in the listing (ADR-98). It does not build the AAB/IPA or replace real signing.
+- Android `build.gradle`: release signing from environment variables and `versionCode` from `WHETZY_VERSION_CODE`.
+  Without a keystore the release is unsigned. The keystore is never committed. No user-facing change.
+
+---
+
 ## [Unreleased] — 2026-11-01 (nuevo endpoint GET /progress/activity)
 
 **ES**
