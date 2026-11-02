@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import uuid
 from datetime import datetime
+from decimal import Decimal
 
 from sqlalchemy import (
     JSON,
@@ -12,6 +13,7 @@ from sqlalchemy import (
     Float,
     ForeignKey,
     Integer,
+    Numeric,
     String,
     UniqueConstraint,
 )
@@ -147,7 +149,8 @@ class CertificationPurchase(Base):
     track_id: Mapped[str] = mapped_column(
         ForeignKey("tracks.id", ondelete="CASCADE"), nullable=False
     )
-    price_usd: Mapped[float] = mapped_column(Float, nullable=False)
+    # Dinero: Numeric(10, 2) y Decimal, nunca Float (auditoría 2026-11, H4).
+    price_usd: Mapped[Decimal] = mapped_column(Numeric(10, 2), nullable=False)
     # "grant" (regalo del dueño o del admin) | el proveedor de pago cuando abra H.19
     source: Mapped[str] = mapped_column(String(20), nullable=False)
     external_ref: Mapped[str | None] = mapped_column(String(128), nullable=True)

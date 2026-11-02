@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import uuid
 from datetime import UTC, datetime, timedelta
+from decimal import Decimal
 
 import pytest
 from httpx import AsyncClient
@@ -225,9 +226,9 @@ async def test_comprar_dos_veces_no_crea_dos_derechos(db_session, cert_seed) -> 
         db_session, buyer.id, cert_seed["track_id"], source="grant"
     )
     again = await certification.grant(
-        db_session, buyer.id, cert_seed["track_id"], source="grant", price_usd=1.0
+        db_session, buyer.id, cert_seed["track_id"], source="grant", price_usd=Decimal("1.00")
     )
-    assert first.id == again.id and again.price_usd == 39.99
+    assert first.id == again.id and again.price_usd == Decimal("39.99")
 
 
 async def test_dueno_y_admin_no_pagan(client, db_session, cert_seed, paywall) -> None:

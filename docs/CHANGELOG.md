@@ -5,6 +5,28 @@ Versioning: [Semantic Versioning](https://semver.org/)
 
 ---
 
+## [Unreleased] — 2026-11-02 (el dinero de las certificaciones pasa a Numeric(10, 2) y el libro de créditos gana un índice)
+
+**ES**
+
+- `certification_purchases.price_usd` pasa de `Float` a `Numeric(10, 2)` y se maneja como `Decimal`. La migración
+  `20261102_cert_price_numeric` redondea a 2 decimales y **se niega a continuar** si algún importe cambiaría al
+  redondear (no se altera ningún importe histórico). `downgrade` vuelve a `double precision` sin pérdida.
+- Nuevo índice parcial `ix_credit_ledger_lot_id` sobre `credit_ledger (lot_id) WHERE lot_id IS NOT NULL`, creado con
+  `CREATE INDEX CONCURRENTLY` (no bloquea escrituras) en `20261102_credit_ledger_lot_idx`.
+- No cambia ningún precio ni límite; la API sigue devolviendo `price_usd` como número.
+
+**EN**
+
+- `certification_purchases.price_usd` moves from `Float` to `Numeric(10, 2)` and is handled as `Decimal`. Migration
+  `20261102_cert_price_numeric` rounds to 2 decimals and **refuses to proceed** if any existing amount would change
+  on rounding (no historical amount is altered). `downgrade` goes back to `double precision` losslessly.
+- New partial index `ix_credit_ledger_lot_id` on `credit_ledger (lot_id) WHERE lot_id IS NOT NULL`, built with
+  `CREATE INDEX CONCURRENTLY` (does not block writes) in `20261102_credit_ledger_lot_idx`.
+- No price or limit changes; the API still returns `price_usd` as a number.
+
+---
+
 ## [Unreleased] — 2026-11-01 (nuevo endpoint GET /progress/activity)
 
 **ES**

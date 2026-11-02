@@ -16,6 +16,7 @@ from sqlalchemy import (
     Integer,
     String,
     UniqueConstraint,
+    text,
 )
 from sqlalchemy.orm import Mapped, mapped_column
 from sqlalchemy.sql import func
@@ -101,6 +102,8 @@ class CreditLedger(Base):
         CheckConstraint("amount != 0", name="ck_credit_nonzero"),
         Index("ix_credit_user_created", "user_id", "created_at"),
         Index("ix_credit_expires", "expires_at"),
+        # H5 (auditoría 2026-11): el agregado de lotes agrupa por lot_id sobre toda la tabla.
+        Index("ix_credit_ledger_lot_id", "lot_id", postgresql_where=text("lot_id IS NOT NULL")),
     )
 
 

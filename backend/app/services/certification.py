@@ -20,6 +20,7 @@ from __future__ import annotations
 import logging
 import random
 import uuid
+from decimal import Decimal
 from typing import Any
 
 from sqlalchemy import select
@@ -89,6 +90,12 @@ async def _certification_track(db: AsyncSession, track_id: str) -> Track:
     return track
 
 
+def _money(value: Decimal | float | str) -> Decimal:
+    """Importe en dólares como `Decimal` a 2 decimales. Pasa por `str` para no arrastrar el ruido del `float`
+    (39.99 llega como 39.99, no como 39.990000000000002)."""
+    return Decimal(str(value)).quantize(Decimal("0.01"))
+
+
 async def purchase_for(
     db: AsyncSession, user_id: uuid.UUID, track_id: str
 ) -> CertificationPurchase | None:
@@ -129,7 +136,7 @@ async def grant(
     track_id: str,
     *,
     source: str,
-    price_usd: float | None = None,
+    price_usd: Decimal | float | None = None,
     external_ref: str | None = None,
 ) -> CertificationPurchase:
     """Registra la compra. Idempotente: comprar dos veces no crea dos derechos.
@@ -147,7 +154,7 @@ async def grant(
         id=uuid.uuid4(),
         user_id=user_id,
         track_id=track_id,
-        price_usd=settings.CERTIFICATION_PRICE_USD if price_usd is None else price_usd,
+        price_usd=_money(settings.CERTIFICATION_PRICE_USD if price_usd is None else price_usd),
         source=source,
         external_ref=external_ref,
     )
@@ -210,7 +217,7 @@ async def unlock_with_credits(
             if not paid:
                 raise InsufficientCredits(track_id)
             # price_usd = 0: guarda lo que se pagó en dinero ese día (models/exam.py), y aquí no hubo dinero.
-            purchase = await grant(db, user.id, track_id, source="credits", price_usd=0.0, external_ref=ours)
+            purchase = await grant(db, user.id, track_id, source="credits", price_usd=Decimal(0), external_ref=ours)
             if purchase.external_ref != ours:
                 await sp.rollback()
     return await access(db, user, track_id)
@@ -247,7 +254,7 @@ async def grant_paddle(
         )
         existing.source = "paddle"
         existing.external_ref = txn_id
-        existing.price_usd = settings.CERTIFICATION_PRICE_USD
+        existing.price_usd = _money(settings.CERTIFICATION_PRICE_USD)
         await db.flush()
         logger.info("certification_credits_refunded user=%s track=%s txn=%s", user_id, track_id, txn_id)
         return existing
