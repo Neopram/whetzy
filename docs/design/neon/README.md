@@ -7,9 +7,11 @@ manifiesto C2PA, y cada icono y pieza que sale de ellas lleva su procedencia en 
 (XMP; `design/iconos/PROCEDENCIA.md`, que dice también cómo se regeneran).
 
 **Qué está aplicado y qué no.** El estado de cada oleada lo dice el ledger
-(`python scripts/ledger.py series 53`), no este fichero. A 2026-10-31, en `master` están 53.1 (tokens y
-componentes comunes), 53.2 (arte), 53.3 (landing y acceso), 53.4 (primer día) y el contenido de 53.5 y 53.6 (camino,
-buscador de rutas, lección, quiz). Quedan 53.7–53.12.
+(`python scripts/ledger.py series 53`), no este fichero. A 2026-11-06 el ledger da 9 de 19 filas DONE (53.0–53.8: tokens y
+componentes comunes, arte, landing y acceso, primer día, camino y catálogo, quiz, volver mañana y certificarse).
+Siguen en DOING 53.13 (sistema v2), 53.14 (bibliotecas v2), 53.15 (landing v2) y 53.18 (fidelidad por pantalla); en
+TODO, 53.9–53.12, 53.16 y 53.17. Las filas 53.19–53.22 (sistema v3, biblioteca v3, «vender el resultado» e Inicio de
+escritorio) están en `docs/STATUS.md`, todavía no en el ledger.
 
 ## Las que mandan
 
@@ -33,6 +35,17 @@ buscador de rutas, lección, quiz). Quedan 53.7–53.12.
 | `v2/30-landing-v2.png` | Landing v2: hero con el móvil y los cubos, campos, motor, planes, FAQ y CTA. Se copia el diseño, no los datos (ADR-87 #11) | 53.15 |
 | `v2/31-iconos-v2-y-guia-de-estilo.png` | Iconos «Básicos» (16) y «Avanzados» (17), más la guía de estilo | 53.13, 53.14 |
 | `v2/32-objetos-3d-v2.png` | 18 objetos 3D decorativos: biblioteca `public/arte/`, no iconos (ADR-87 #2) | 53.14 |
+
+### v3 (2026-10-31 y 2026-11-02, ADR-93)
+
+Cuatro imágenes de escritorio y bibliotecas; el detalle, las decisiones del dueño y el reparto de piezas por
+pantalla están en **`v3/README.md`**.
+
+| Fichero | Qué es | Oleada |
+|---|---|---|
+| `v3/40-panel-inicio-escritorio.png` | Inicio de escritorio con la fila de racha, misiones y recompensas | 53.22 (hecho) |
+| `v3/41-…-a.png`, `v3/42-…-b.png` | Bibliotecas de iconos y objetos 3D | 53.20 (hecho), 53.14 |
+| `v3/43-panel-inicio-escritorio-b.png` | Variante de `40` sin esa fila. **No se construye** (barra de 7 y «Tienda» chocan con ADR-93 #1): es referencia | — |
 
 `descartadas/` guarda las versiones anteriores que el dueño corrigió (logos de marca, textos o
 comportamientos inventados). No se usan.
@@ -81,7 +94,9 @@ Cada pantalla de `frontend/src/pages/` con la maqueta que la define:
 - marketplace e instructor;
 - legal, estado, borrar cuenta y admin.
 
-**Sin maqueta en ninguna pantalla:** el tema claro y el escritorio de la app.
+**Sin maqueta en ninguna pantalla:** el tema claro, y el escritorio de todas las pantallas salvo Inicio (que tiene
+`v3/40`). Decisión del dueño del 2026-11-06 (`v3/README.md`): el escritorio es adaptativo, con contenido centrado y
+rejilla como el Inicio de 53.22, y sin barra superior; el tema claro se deriva en código (ADR-86 #5).
 
 ### Láminas derivadas (ADR-88 #4, opción B)
 
