@@ -5,6 +5,25 @@ Versioning: [Semantic Versioning](https://semver.org/)
 
 ---
 
+## [Unreleased] — 2026-11-06 (dos eventos de suscripción a la vez no dejan un estado viejo, Pg-2)
+
+**ES**
+
+- El receptor de Paddle bloquea la fila del alumno (`custom_data.user_id`, o la suscripción ya guardada) antes de
+  comprobar si un `subscription.*` es más viejo que el último aplicado. Paddle no garantiza el orden de entrega: un
+  evento viejo y uno nuevo a la vez pasaban los dos la comprobación, y si el viejo confirmaba el último dejaba su
+  estado (p. ej. una suscripción cancelada volvía a figurar activa y de pago).
+- **Reproducido con concurrencia real en PostgreSQL 16** (servidor local desechable): sin el bloqueo el estado final
+  es `active`/de pago tras un `subscription.canceled` más nuevo; con él, `canceled`. Test
+  `test_paddle_orden_race_pg.py`, que solo corre con `WHETZY_PG_TEST_URL`.
+
+**EN**
+
+- The Paddle receiver now locks the subscriber row before the staleness check, so concurrent `subscription.*`
+  events apply one at a time and an older event can no longer overwrite a newer one. Reproduced on real PostgreSQL.
+
+---
+
 ## [Unreleased] — 2026-11-06 (evidencia de master y correcciones de docs)
 
 **ES**
