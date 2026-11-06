@@ -1,0 +1,284 @@
+[
+  {
+    "id": "q120604mc001",
+    "skill_id": "sk120604",
+    "type": "multiple_choice",
+    "difficulty_tier": "easy",
+    "question_es": "Se abre una conexión nueva a una base de datos SQLite con la configuración habitual. ¿En qué estado está la comprobación de claves foráneas y cómo se cambia?",
+    "question_en": "A new connection to a SQLite database opens with the usual settings. What is the state of foreign key checking and how is it changed?",
+    "options_es": [
+      "Activa; se apaga con PRAGMA foreign_keys = OFF",
+      "Activa solo en las tablas cuya cláusula REFERENCES añade NOT DEFERRABLE",
+      "Apagada hasta que se ejecuta el primer CREATE TABLE con FOREIGN KEY",
+      "Apagada; cada conexión la enciende con PRAGMA foreign_keys = ON"
+    ],
+    "options_en": [
+      "On; it is switched off with PRAGMA foreign_keys = OFF",
+      "On only in tables whose REFERENCES clause adds NOT DEFERRABLE to it",
+      "Off until the first CREATE TABLE with a FOREIGN KEY runs",
+      "Off; each connection turns it on with PRAGMA foreign_keys = ON"
+    ],
+    "correct_index": 3,
+    "correct_answer_es": null,
+    "correct_answer_en": null,
+    "explanation_es": "La comprobación empieza apagada y hay que encenderla en cada conexión con PRAGMA foreign_keys = ON. Quien cree que ya viene activa acaba con filas huérfanas sin ningún aviso.",
+    "explanation_en": "Checking starts off and must be turned on in every connection with PRAGMA foreign_keys = ON. Anyone who assumes it is already on ends up with orphaned rows and no warning.",
+    "source": "SQLite Documentation — https://www.sqlite.org/foreignkeys.html",
+    "expected_time_ms": 25000,
+    "tags": [
+      "sqlite",
+      "foreign-key",
+      "pragma"
+    ]
+  },
+  {
+    "id": "q120604mc002",
+    "skill_id": "sk120604",
+    "type": "multiple_choice",
+    "difficulty_tier": "medium",
+    "question_es": "Una clave foránea se declara con REFERENCES pero sin ninguna cláusula ON DELETE. ¿Qué acción aplica SQLite al borrar la clave padre?",
+    "question_en": "A foreign key is declared with REFERENCES but without any ON DELETE clause. Which action does SQLite apply when the parent key is deleted?",
+    "options_es": [
+      "NO ACTION: no se toma ninguna acción especial",
+      "RESTRICT: el borrado se bloquea de inmediato en esa sentencia",
+      "SET NULL: las claves hijas pasan a ser NULL",
+      "CASCADE: también se borran las filas hijas"
+    ],
+    "options_en": [
+      "NO ACTION: no special action is taken",
+      "RESTRICT: the delete is blocked at once",
+      "SET NULL: the child keys become NULL",
+      "CASCADE: the child rows are deleted too"
+    ],
+    "correct_index": 0,
+    "correct_answer_es": null,
+    "correct_answer_en": null,
+    "explanation_es": "Sin cláusula explícita, la acción es NO ACTION. RESTRICT es la tentación habitual, pero hay que pedirlo expresamente; CASCADE y SET NULL modifican filas hijas y tampoco son lo que se aplica sin pedirlo.",
+    "explanation_en": "With no explicit clause the action is NO ACTION. RESTRICT is the usual temptation, but it has to be requested explicitly; CASCADE and SET NULL change child rows and are not applied unless asked for.",
+    "source": "SQLite Documentation — https://www.sqlite.org/foreignkeys.html",
+    "expected_time_ms": 40000,
+    "tags": [
+      "sqlite",
+      "on-delete",
+      "no-action"
+    ]
+  },
+  {
+    "id": "q120604mc003",
+    "skill_id": "sk120604",
+    "type": "multiple_choice",
+    "difficulty_tier": "medium",
+    "question_es": "Una clave foránea es DEFERRABLE INITIALLY DEFERRED y además lleva ON DELETE RESTRICT. Dentro de una transacción se borra una clave padre que aún tiene filas hijas. ¿Cuándo informa SQLite del error?",
+    "question_en": "A foreign key is DEFERRABLE INITIALLY DEFERRED and also has ON DELETE RESTRICT. Inside a transaction, a parent key that still has child rows is deleted. When does SQLite report the error?",
+    "options_es": [
+      "Solo en el COMMIT, cuando se hacen las comprobaciones diferidas",
+      "En cuanto se toca la clave padre, antes de terminar el DELETE",
+      "Nunca, porque una clave diferida no se aplica a los DELETE",
+      "Al terminar ese DELETE, igual que una restricción inmediata"
+    ],
+    "options_en": [
+      "Only at COMMIT, when the deferred checks are finally run",
+      "As soon as the parent key is touched, before the DELETE ends",
+      "Never, because a deferred key does not apply to DELETE statements",
+      "When that DELETE finishes, as with an immediate constraint"
+    ],
+    "correct_index": 1,
+    "correct_answer_es": null,
+    "correct_answer_en": null,
+    "explanation_es": "RESTRICT actúa en cuanto se modifica la clave padre, sin esperar ni al final de la sentencia ni al COMMIT, aunque la restricción sea diferida. Esperar al COMMIT es lo que haría una clave diferida normal, y por eso engaña.",
+    "explanation_en": "RESTRICT acts as soon as the parent key is modified, waiting neither for the end of the statement nor for COMMIT, even if the constraint is deferred. Waiting until COMMIT is what an ordinary deferred key would do, which is why it is tempting.",
+    "source": "SQLite Documentation — https://www.sqlite.org/foreignkeys.html",
+    "expected_time_ms": 50000,
+    "tags": [
+      "sqlite",
+      "restrict",
+      "deferred"
+    ]
+  },
+  {
+    "id": "q120604mc004",
+    "skill_id": "sk120604",
+    "type": "multiple_choice",
+    "difficulty_tier": "hard",
+    "question_es": "Dentro de una transacción abierta con BEGIN, un script ejecuta PRAGMA foreign_keys = ON en una conexión donde la comprobación estaba apagada. ¿Qué ocurre?",
+    "question_en": "Inside a transaction opened with BEGIN, a script runs PRAGMA foreign_keys = ON on a connection where checking was off. What happens?",
+    "options_es": [
+      "El PRAGMA falla con un error y se deshace toda la transacción",
+      "La comprobación empieza ya mismo y revisa de golpe las filas que ya estaban escritas",
+      "No se devuelve ningún error, pero la sentencia no tiene efecto alguno",
+      "La comprobación se enciende solo para los INSERT que vienen después"
+    ],
+    "options_en": [
+      "The PRAGMA fails with an error and the whole transaction is rolled back",
+      "Checking starts at once and re-checks the rows already written",
+      "No error is returned, but the statement has no effect on the connection",
+      "Checking turns on, but only for INSERT statements that follow it"
+    ],
+    "correct_index": 2,
+    "correct_answer_es": null,
+    "correct_answer_en": null,
+    "explanation_es": "Cambiar el PRAGMA en mitad de una transacción no devuelve error y simplemente no hace nada, así que la comprobación sigue apagada. El fallo con error parece lo lógico, pero SQLite lo ignora en silencio.",
+    "explanation_en": "Changing the PRAGMA in the middle of a transaction returns no error and simply does nothing, so checking stays off. Failing with an error seems logical, but SQLite ignores it silently.",
+    "source": "SQLite Documentation — https://www.sqlite.org/foreignkeys.html",
+    "expected_time_ms": 70000,
+    "tags": [
+      "sqlite",
+      "pragma",
+      "transaction"
+    ]
+  },
+  {
+    "id": "q120604mc005",
+    "skill_id": "sk120604",
+    "type": "multiple_choice",
+    "difficulty_tier": "hard",
+    "question_es": "La tabla song tiene la clave foránea compuesta (songartist, songalbum) que referencia album(albumartist, albumname). Se inserta una fila con songartist = 'Ella' y songalbum = NULL, y no existe ningún álbum de Ella. ¿Qué pasa?",
+    "question_en": "The song table has the composite foreign key (songartist, songalbum) referencing album(albumartist, albumname). A row is inserted with songartist = 'Ella' and songalbum = NULL, and no album by Ella exists. What happens?",
+    "options_es": [
+      "Se rechaza, porque no hay ningún álbum que coincida con Ella",
+      "Se acepta, porque una de las columnas de la clave hija es NULL",
+      "Se rechaza, porque todas las columnas de la clave hija deben ser NOT NULL",
+      "Se acepta solo si album tiene alguna fila con el artista Ella"
+    ],
+    "options_en": [
+      "It is rejected, because no album matches Ella",
+      "It is accepted, because one child key column is NULL",
+      "It is rejected, because all child key columns must be NOT NULL",
+      "It is accepted only if album has a row with the artist Ella"
+    ],
+    "correct_index": 1,
+    "correct_answer_es": null,
+    "correct_answer_en": null,
+    "explanation_es": "En una clave compuesta basta con que una columna de la clave hija sea NULL para que no se exija fila padre. Pensar que 'Ella' debe existir en album ignora esa excepción.",
+    "explanation_en": "In a composite key it is enough for one child key column to be NULL for no parent row to be required. Thinking that 'Ella' must exist in album overlooks that exception.",
+    "source": "SQLite Documentation — https://www.sqlite.org/foreignkeys.html",
+    "expected_time_ms": 75000,
+    "tags": [
+      "sqlite",
+      "composite-key",
+      "null"
+    ]
+  },
+  {
+    "id": "q120604tf001",
+    "skill_id": "sk120604",
+    "type": "true_false",
+    "difficulty_tier": "medium",
+    "question_es": "En SQLite, la clave padre de una clave foránea puede ser el rowid oculto de la tabla padre, sin nombrar ninguna columna.",
+    "question_en": "In SQLite, the parent key of a foreign key may be the hidden rowid of the parent table, without naming any column.",
+    "options_es": [
+      "Verdadero",
+      "Falso"
+    ],
+    "options_en": [
+      "True",
+      "False"
+    ],
+    "correct_index": 1,
+    "correct_answer_es": null,
+    "correct_answer_en": null,
+    "explanation_es": "Falso. La clave padre debe ser una o varias columnas con nombre de la tabla padre, no el rowid. Por eso se suele declarar una columna INTEGER PRIMARY KEY para referenciarla.",
+    "explanation_en": "False. The parent key must be one or more named columns of the parent table, not the rowid. That is why an INTEGER PRIMARY KEY column is usually declared to be referenced.",
+    "source": "SQLite Documentation — https://www.sqlite.org/foreignkeys.html",
+    "expected_time_ms": 30000,
+    "tags": [
+      "sqlite",
+      "parent-key",
+      "rowid"
+    ]
+  },
+  {
+    "id": "q120604sql001",
+    "skill_id": "sk120604",
+    "type": "sql_exec",
+    "difficulty_tier": "medium",
+    "question_es": "Completa el hueco para que la consulta devuelva solo las pistas que cumplen la regla de la clave foránea; la pista 13 es huérfana y debe quedar fuera.",
+    "question_en": "Fill in the blank so that the query returns only the tracks that satisfy the foreign key rule; track 13 is an orphan and must be left out.",
+    "options_es": null,
+    "options_en": null,
+    "correct_index": null,
+    "correct_answer_es": "trackid\n-------\n11\n12",
+    "correct_answer_en": "trackid\n-------\n11\n12",
+    "explanation_es": "La regla se cumple si la clave hija es NULL o si existe el padre; por eso la pista 12 pasa sin artista. Con = NULL la comparación nunca es verdadera y la 12 se perdería.",
+    "explanation_en": "The rule holds if the child key is NULL or the parent exists, so track 12 passes with no artist. With = NULL the comparison is never true and track 12 would be lost.",
+    "source": "SQLite Documentation — https://www.sqlite.org/foreignkeys.html",
+    "expected_time_ms": 60000,
+    "tags": [
+      "sqlite",
+      "foreign-key",
+      "null"
+    ],
+    "code_es": "PRAGMA foreign_keys = OFF;\nCREATE TABLE artist(artistid INTEGER PRIMARY KEY, artistname TEXT);\nCREATE TABLE track(trackid INTEGER, trackname TEXT, trackartist INTEGER REFERENCES artist(artistid));\nINSERT INTO artist VALUES(1, 'Dean Martin');\nINSERT INTO track VALUES(11, 'That''s Amore', 1), (12, 'Mr. Bojangles', NULL), (13, 'Boogie Woogie', 3);\nSELECT trackid FROM track WHERE trackartist ___ OR EXISTS(SELECT 1 FROM artist WHERE artistid=trackartist) ORDER BY trackid;",
+    "code_en": "PRAGMA foreign_keys = OFF;\nCREATE TABLE artist(artistid INTEGER PRIMARY KEY, artistname TEXT);\nCREATE TABLE track(trackid INTEGER, trackname TEXT, trackartist INTEGER REFERENCES artist(artistid));\nINSERT INTO artist VALUES(1, 'Dean Martin');\nINSERT INTO track VALUES(11, 'That''s Amore', 1), (12, 'Mr. Bojangles', NULL), (13, 'Boogie Woogie', 3);\nSELECT trackid FROM track WHERE trackartist ___ OR EXISTS(SELECT 1 FROM artist WHERE artistid=trackartist) ORDER BY trackid;"
+  },
+  {
+    "id": "q120604sql002",
+    "skill_id": "sk120604",
+    "type": "sql_exec",
+    "difficulty_tier": "hard",
+    "question_es": "Completa el hueco para que, al cambiar el id de un departamento, los empleados sigan apuntando a él con el nuevo valor.",
+    "question_en": "Fill in the blank so that, when a department's id changes, its employees keep pointing to it with the new value.",
+    "options_es": null,
+    "options_en": null,
+    "correct_index": null,
+    "correct_answer_es": "name | dept_id\n-----+--------\nAna | 10\nLuis | 10\nEva | 2",
+    "correct_answer_en": "name | dept_id\n-----+--------\nAna | 10\nLuis | 10\nEva | 2",
+    "explanation_es": "ON UPDATE CASCADE copia el nuevo valor de la clave padre en las claves hijas dependientes. Sin esa acción, el UPDATE de dept fallaría porque Ana y Luis dependen de la fila.",
+    "explanation_en": "ON UPDATE CASCADE copies the new parent key value into the dependent child keys. Without that action, the UPDATE on dept would fail because Ana and Luis depend on the row.",
+    "source": "SQLite Documentation — https://www.sqlite.org/foreignkeys.html",
+    "expected_time_ms": 80000,
+    "tags": [
+      "sqlite",
+      "on-update",
+      "cascade"
+    ],
+    "code_es": "PRAGMA foreign_keys = ON;\nCREATE TABLE dept(id INTEGER PRIMARY KEY, name TEXT);\nCREATE TABLE emp(id INTEGER PRIMARY KEY, name TEXT, dept_id INTEGER REFERENCES dept(id) ON UPDATE ___);\nINSERT INTO dept VALUES(1, 'Ventas'), (2, 'Soporte');\nINSERT INTO emp VALUES(1, 'Ana', 1), (2, 'Luis', 1), (3, 'Eva', 2);\nUPDATE dept SET id = 10 WHERE id = 1;\nSELECT name, dept_id FROM emp ORDER BY id;",
+    "code_en": "PRAGMA foreign_keys = ON;\nCREATE TABLE dept(id INTEGER PRIMARY KEY, name TEXT);\nCREATE TABLE emp(id INTEGER PRIMARY KEY, name TEXT, dept_id INTEGER REFERENCES dept(id) ON UPDATE ___);\nINSERT INTO dept VALUES(1, 'Ventas'), (2, 'Soporte');\nINSERT INTO emp VALUES(1, 'Ana', 1), (2, 'Luis', 1), (3, 'Eva', 2);\nUPDATE dept SET id = 10 WHERE id = 1;\nSELECT name, dept_id FROM emp ORDER BY id;"
+  },
+  {
+    "id": "q120604sql003",
+    "skill_id": "sk120604",
+    "type": "sql_exec",
+    "difficulty_tier": "expert",
+    "question_es": "Completa el hueco para que el INSERT de la pista, hecho antes de que exista su artista, no falle y la transacción termine con COMMIT correcto.",
+    "question_en": "Fill in the blank so that the track INSERT, done before its artist exists, does not fail and the transaction ends with a successful COMMIT.",
+    "options_es": null,
+    "options_en": null,
+    "correct_index": null,
+    "correct_answer_es": "trackname | artistname\n----------+-----------\nWhite Christmas | Bing Crosby",
+    "correct_answer_en": "trackname | artistname\n----------+-----------\nWhite Christmas | Bing Crosby",
+    "explanation_es": "Con la restricción diferida, la violación no se comprueba hasta el COMMIT, y para entonces el artista 5 ya existe. Con INITIALLY IMMEDIATE el primer INSERT habría fallado.",
+    "explanation_en": "With the constraint deferred, the violation is not checked until COMMIT, and by then artist 5 exists. With INITIALLY IMMEDIATE the first INSERT would have failed.",
+    "source": "SQLite Documentation — https://www.sqlite.org/foreignkeys.html",
+    "expected_time_ms": 110000,
+    "tags": [
+      "sqlite",
+      "deferred",
+      "transaction"
+    ],
+    "code_es": "PRAGMA foreign_keys = ON;\nCREATE TABLE artist(artistid INTEGER PRIMARY KEY, artistname TEXT);\nCREATE TABLE track(trackid INTEGER, trackname TEXT, trackartist INTEGER REFERENCES artist(artistid) DEFERRABLE INITIALLY ___);\nBEGIN;\nINSERT INTO track VALUES(1, 'White Christmas', 5);\nINSERT INTO artist VALUES(5, 'Bing Crosby');\nCOMMIT;\nSELECT t.trackname, a.artistname FROM track t JOIN artist a ON a.artistid = t.trackartist;",
+    "code_en": "PRAGMA foreign_keys = ON;\nCREATE TABLE artist(artistid INTEGER PRIMARY KEY, artistname TEXT);\nCREATE TABLE track(trackid INTEGER, trackname TEXT, trackartist INTEGER REFERENCES artist(artistid) DEFERRABLE INITIALLY ___);\nBEGIN;\nINSERT INTO track VALUES(1, 'White Christmas', 5);\nINSERT INTO artist VALUES(5, 'Bing Crosby');\nCOMMIT;\nSELECT t.trackname, a.artistname FROM track t JOIN artist a ON a.artistid = t.trackartist;"
+  },
+  {
+    "id": "q120604fb001",
+    "skill_id": "sk120604",
+    "type": "fill_blank",
+    "difficulty_tier": "easy",
+    "question_es": "La tabla hija es la que contiene la cláusula ___, que nombra la tabla padre y su clave padre.",
+    "question_en": "The child table is the one that contains the ___ clause, which names the parent table and its parent key.",
+    "options_es": null,
+    "options_en": null,
+    "correct_index": null,
+    "correct_answer_es": "REFERENCES",
+    "correct_answer_en": "REFERENCES",
+    "explanation_es": "La tabla hija lleva la cláusula REFERENCES, que apunta a la tabla padre y a su clave. La tabla padre recibe la referencia, no la declara.",
+    "explanation_en": "The child table holds the REFERENCES clause, which points to the parent table and its key. The parent table receives the reference; it does not declare it.",
+    "source": "SQLite Documentation — https://www.sqlite.org/foreignkeys.html",
+    "expected_time_ms": 20000,
+    "tags": [
+      "sqlite",
+      "child-table",
+      "references"
+    ]
+  }
+]

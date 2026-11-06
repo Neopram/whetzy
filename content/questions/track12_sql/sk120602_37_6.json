@@ -1,0 +1,282 @@
+[
+  {
+    "id": "q120602mc001",
+    "skill_id": "sk120602",
+    "type": "multiple_choice",
+    "difficulty_tier": "medium",
+    "question_es": "Tras ejecutar ALTER TABLE t RENAME COLUMN a TO b, ¿dónde cambia el nombre de la columna?",
+    "question_en": "After running ALTER TABLE t RENAME COLUMN a TO b, where does the column name change?",
+    "options_es": [
+      "Solo en la definición de la tabla; los índices y triggers conservan el nombre a",
+      "En la definición de la tabla y en los índices y triggers que usan la columna",
+      "Solo en los índices y triggers, mientras la definición de la tabla queda igual",
+      "En la definición de la tabla, y los índices hay que recrearlos a mano"
+    ],
+    "options_en": [
+      "Only in the table definition; indexes and triggers keep the name a",
+      "In the table definition and in indexes and triggers using the column",
+      "Only in indexes and triggers, while the table definition stays the same",
+      "In the table definition, and the indexes have to be recreated by hand"
+    ],
+    "correct_index": 1,
+    "correct_answer_es": null,
+    "correct_answer_en": null,
+    "explanation_es": "El cambio de nombre se propaga a la definición de la tabla y a todos los índices y triggers que referencian la columna. Pensar que solo cambia la definición es la confusión habitual, pero dejaría índices y triggers apuntando a un nombre que ya no existe.",
+    "explanation_en": "The rename is carried into the table definition and into every index and trigger that references the column. Thinking that only the definition changes is the common mistake, but it would leave indexes and triggers pointing at a name that no longer exists.",
+    "source": "SQLite Documentation — https://www.sqlite.org/lang_altertable.html",
+    "expected_time_ms": 40000,
+    "tags": [
+      "alter",
+      "rename",
+      "columnas"
+    ]
+  },
+  {
+    "id": "q120602mc002",
+    "skill_id": "sk120602",
+    "type": "multiple_choice",
+    "difficulty_tier": "easy",
+    "question_es": "Al ejecutar ALTER TABLE ... ADD COLUMN, ¿en qué posición queda la columna nueva?",
+    "question_en": "When you run ALTER TABLE ... ADD COLUMN, where does the new column end up?",
+    "options_es": [
+      "Al principio, antes de las columnas existentes",
+      "Justo después de la columna PRIMARY KEY",
+      "Al final de la lista de columnas existentes",
+      "En la posición que indique una cláusula AFTER"
+    ],
+    "options_en": [
+      "At the beginning, before the existing columns",
+      "Right after the PRIMARY KEY column",
+      "At the end of the list of existing columns",
+      "At the position given by an AFTER clause"
+    ],
+    "correct_index": 2,
+    "correct_answer_es": null,
+    "correct_answer_en": null,
+    "explanation_es": "La columna nueva se añade siempre al final de la lista. Una cláusula AFTER es lo que se esperaría por analogía con otros motores, pero SQLite no permite elegir la posición.",
+    "explanation_en": "The new column is always appended to the end of the list. An AFTER clause is what you might expect from other engines, but SQLite does not let you choose the position.",
+    "source": "SQLite Documentation — https://www.sqlite.org/lang_altertable.html",
+    "expected_time_ms": 25000,
+    "tags": [
+      "alter",
+      "add-column"
+    ]
+  },
+  {
+    "id": "q120602mc003",
+    "skill_id": "sk120602",
+    "type": "multiple_choice",
+    "difficulty_tier": "medium",
+    "question_es": "¿Cuál de estas columnas hace que ALTER TABLE ... DROP COLUMN falle?",
+    "question_en": "Which of these columns makes ALTER TABLE ... DROP COLUMN fail?",
+    "options_es": [
+      "Una columna numérica sin índices ni restricciones",
+      "Una columna de texto que ninguna vista menciona",
+      "Una columna con DEFAULT que no usa ningún trigger",
+      "Una columna que forma parte de la clave primaria"
+    ],
+    "options_en": [
+      "A numeric column with no indexes or constraints",
+      "A text column that no view mentions",
+      "A column with a DEFAULT that no trigger uses",
+      "A column that is part of the primary key"
+    ],
+    "correct_index": 3,
+    "correct_answer_es": null,
+    "correct_answer_en": null,
+    "explanation_es": "DROP COLUMN no puede eliminar una columna que es PRIMARY KEY o parte de ella. Tener un DEFAULT, en cambio, no impide borrarla si nada más del esquema la referencia.",
+    "explanation_en": "DROP COLUMN cannot remove a column that is a PRIMARY KEY or part of one. Having a DEFAULT, by contrast, does not stop you from dropping it when nothing else in the schema references it.",
+    "source": "SQLite Documentation — https://www.sqlite.org/lang_altertable.html",
+    "expected_time_ms": 50000,
+    "tags": [
+      "alter",
+      "drop-column",
+      "clave-primaria"
+    ]
+  },
+  {
+    "id": "q120602mc004",
+    "skill_id": "sk120602",
+    "type": "multiple_choice",
+    "difficulty_tier": "easy",
+    "question_es": "¿Qué ocurre con una tabla tras ejecutar DROP TABLE sobre ella?",
+    "question_en": "What happens to a table after you run DROP TABLE on it?",
+    "options_es": [
+      "Se elimina del esquema y del archivo, y no se puede recuperar",
+      "Se vacía, pero su definición queda guardada para volver a usarla",
+      "Se oculta del esquema y se recupera al cerrar la conexión",
+      "Se elimina del esquema, pero sus datos siguen dentro del archivo"
+    ],
+    "options_en": [
+      "It is removed from the schema and the file, and cannot be recovered",
+      "It is emptied, but its definition is kept so it can be reused",
+      "It is hidden from the schema and comes back when the connection closes",
+      "It is removed from the schema, but its data stays inside the file"
+    ],
+    "correct_index": 0,
+    "correct_answer_es": null,
+    "correct_answer_en": null,
+    "explanation_es": "DROP TABLE quita la tabla por completo del esquema y del archivo, sin posibilidad de recuperarla. Confundirlo con un borrado de filas (DELETE) lleva a creer que la definición sobrevive.",
+    "explanation_en": "DROP TABLE removes the table completely from the schema and the file, with no way to recover it. Mixing it up with a row delete (DELETE) leads to believing the definition survives.",
+    "source": "SQLite Documentation — https://www.sqlite.org/lang_droptable.html",
+    "expected_time_ms": 22000,
+    "tags": [
+      "drop-table",
+      "esquema"
+    ]
+  },
+  {
+    "id": "q120602mc005",
+    "skill_id": "sk120602",
+    "type": "multiple_choice",
+    "difficulty_tier": "hard",
+    "question_es": "Renombrar una tabla con RENAME TO tarda lo mismo con 1 fila que con 10 millones. ¿Por qué?",
+    "question_en": "Renaming a table with RENAME TO takes the same time with 1 row as with 10 million. Why?",
+    "options_es": [
+      "Copia los datos a una tabla nueva en segundo plano sin bloquear",
+      "Reescribe todas las filas, pero usando varios hilos a la vez",
+      "Solo es rápido si la tabla tiene un índice sobre cada columna",
+      "Solo edita el texto del esquema y no cambia los datos de filas"
+    ],
+    "options_en": [
+      "It copies the data to a new table in the background without blocking",
+      "It rewrites every row, but using several threads at once",
+      "It is only fast if the table has an index on every column",
+      "It only edits the schema text and does not touch the row content"
+    ],
+    "correct_index": 3,
+    "correct_answer_es": null,
+    "correct_answer_en": null,
+    "explanation_es": "ALTER TABLE trabaja modificando el texto del esquema, así que un cambio de nombre no lee ni escribe filas. La idea de copiar los datos a otra tabla es lo que haría un cambio manual, no este comando.",
+    "explanation_en": "ALTER TABLE works by modifying the schema text, so a rename neither reads nor writes rows. Copying the data to another table is what a manual change would do, not this command.",
+    "source": "SQLite Documentation — https://www.sqlite.org/lang_altertable.html",
+    "expected_time_ms": 70000,
+    "tags": [
+      "alter",
+      "rename",
+      "esquema"
+    ]
+  },
+  {
+    "id": "q120602tf001",
+    "skill_id": "sk120602",
+    "type": "true_false",
+    "difficulty_tier": "medium",
+    "question_es": "ALTER TABLE ... RENAME TO permite mover una tabla a otra base de datos adjunta con ATTACH.",
+    "question_en": "ALTER TABLE ... RENAME TO lets you move a table to another database attached with ATTACH.",
+    "options_es": [
+      "Verdadero",
+      "Falso"
+    ],
+    "options_en": [
+      "True",
+      "False"
+    ],
+    "correct_index": 1,
+    "correct_answer_es": null,
+    "correct_answer_en": null,
+    "explanation_es": "Falso. RENAME TO solo cambia el nombre de una tabla dentro de la misma base de datos. Mover una tabla entre bases adjuntas no es una de sus funciones.",
+    "explanation_en": "False. RENAME TO only changes a table's name inside the same database. Moving a table between attached databases is not something it does.",
+    "source": "SQLite Documentation — https://www.sqlite.org/lang_altertable.html",
+    "expected_time_ms": 35000,
+    "tags": [
+      "alter",
+      "rename",
+      "attach"
+    ]
+  },
+  {
+    "id": "q120602sql001",
+    "skill_id": "sk120602",
+    "type": "sql_exec",
+    "difficulty_tier": "medium",
+    "question_es": "Completa el hueco para que la tabla emp pase a llamarse staff y la consulta final devuelva sus dos filas.",
+    "question_en": "Fill in the blank so the table emp is renamed to staff and the final query returns its two rows.",
+    "options_es": null,
+    "options_en": null,
+    "correct_index": null,
+    "correct_answer_es": "id | name\n---+-----\n1 | Ana\n2 | Luis",
+    "correct_answer_en": "id | name\n---+-----\n1 | Ana\n2 | Luis",
+    "explanation_es": "La sintaxis es ALTER TABLE nombre RENAME TO nuevo_nombre; los datos se conservan con el nombre nuevo. Escribir solo RENAME sin TO es el fallo típico y da error de sintaxis.",
+    "explanation_en": "The syntax is ALTER TABLE name RENAME TO new_name; the data is kept under the new name. Writing just RENAME without TO is the typical slip and gives a syntax error.",
+    "source": "SQLite Documentation — https://www.sqlite.org/lang_altertable.html",
+    "expected_time_ms": 60000,
+    "tags": [
+      "alter",
+      "rename",
+      "sql"
+    ],
+    "code_es": "CREATE TABLE emp(id INTEGER, name TEXT);\nINSERT INTO emp VALUES (1, 'Ana'), (2, 'Luis');\nALTER TABLE emp ___ staff;\nSELECT id, name FROM staff ORDER BY id",
+    "code_en": "CREATE TABLE emp(id INTEGER, name TEXT);\nINSERT INTO emp VALUES (1, 'Ana'), (2, 'Luis');\nALTER TABLE emp ___ staff;\nSELECT id, name FROM staff ORDER BY id"
+  },
+  {
+    "id": "q120602sql002",
+    "skill_id": "sk120602",
+    "type": "sql_exec",
+    "difficulty_tier": "hard",
+    "question_es": "Completa el hueco para añadir la columna stock de forma que no admita NULL y las filas existentes reciban el valor 0.",
+    "question_en": "Fill in the blank to add the stock column so it rejects NULL and the existing rows get the value 0.",
+    "options_es": null,
+    "options_en": null,
+    "correct_index": null,
+    "correct_answer_es": "id | name | stock\n---+------+------\n1 | pen | 0\n2 | ink | 0",
+    "correct_answer_en": "id | name | stock\n---+------+------\n1 | pen | 0\n2 | ink | 0",
+    "explanation_es": "Una columna NOT NULL añadida con ADD COLUMN necesita un DEFAULT distinto de NULL, porque las filas existentes deben recibir un valor. Con solo NOT NULL, SQLite rechaza el cambio.",
+    "explanation_en": "A NOT NULL column added with ADD COLUMN needs a DEFAULT other than NULL, because existing rows must get some value. With NOT NULL alone, SQLite rejects the change.",
+    "source": "SQLite Documentation — https://www.sqlite.org/lang_altertable.html",
+    "expected_time_ms": 80000,
+    "tags": [
+      "alter",
+      "add-column",
+      "default"
+    ],
+    "code_es": "CREATE TABLE item(id INTEGER, name TEXT);\nINSERT INTO item VALUES (1, 'pen'), (2, 'ink');\nALTER TABLE item ADD COLUMN stock INTEGER ___;\nSELECT id, name, stock FROM item ORDER BY id",
+    "code_en": "CREATE TABLE item(id INTEGER, name TEXT);\nINSERT INTO item VALUES (1, 'pen'), (2, 'ink');\nALTER TABLE item ADD COLUMN stock INTEGER ___;\nSELECT id, name, stock FROM item ORDER BY id"
+  },
+  {
+    "id": "q120602sql003",
+    "skill_id": "sk120602",
+    "type": "sql_exec",
+    "difficulty_tier": "hard",
+    "question_es": "Completa el hueco para que el segundo DROP TABLE no dé error aunque tmp ya no exista. La consulta cuenta cuántas tablas tmp quedan.",
+    "question_en": "Fill in the blank so the second DROP TABLE raises no error even though tmp no longer exists. The query counts how many tmp tables remain.",
+    "options_es": null,
+    "options_en": null,
+    "correct_index": null,
+    "correct_answer_es": "n\n-\n0",
+    "correct_answer_en": "n\n-\n0",
+    "explanation_es": "IF EXISTS evita el error cuando la tabla no existe, así que el script sigue y la cuenta final es 0. Sin esa cláusula, el segundo DROP TABLE falla porque tmp ya fue eliminada.",
+    "explanation_en": "IF EXISTS suppresses the error when the table does not exist, so the script goes on and the final count is 0. Without that clause, the second DROP TABLE fails because tmp was already removed.",
+    "source": "SQLite Documentation — https://www.sqlite.org/lang_droptable.html",
+    "expected_time_ms": 75000,
+    "tags": [
+      "drop-table",
+      "if-exists",
+      "sql"
+    ],
+    "code_es": "CREATE TABLE tmp(id INTEGER);\nDROP TABLE tmp;\nDROP TABLE ___ tmp;\nSELECT COUNT(*) AS n FROM sqlite_master WHERE name = 'tmp'",
+    "code_en": "CREATE TABLE tmp(id INTEGER);\nDROP TABLE tmp;\nDROP TABLE ___ tmp;\nSELECT COUNT(*) AS n FROM sqlite_master WHERE name = 'tmp'"
+  },
+  {
+    "id": "q120602fb001",
+    "skill_id": "sk120602",
+    "type": "fill_blank",
+    "difficulty_tier": "expert",
+    "question_es": "Tras modificar el texto del esquema, todo ALTER TABLE intenta volver a analizar el esquema entero (en inglés, una palabra: ___).",
+    "question_en": "After editing the schema text, every ALTER TABLE command tries to analyze the entire schema again (one word: ___).",
+    "options_es": null,
+    "options_en": null,
+    "correct_index": null,
+    "correct_answer_es": "reparse",
+    "correct_answer_en": "reparse",
+    "explanation_es": "El comando solo tiene éxito si el esquema sigue siendo válido tras reanalizarlo (reparse). Por eso DROP COLUMN falla si queda cualquier rastro de la columna en otra parte del esquema.",
+    "explanation_en": "The command only succeeds if the schema is still valid after it is reparsed. That is why DROP COLUMN fails if any trace of the column remains elsewhere in the schema.",
+    "source": "SQLite Documentation — https://www.sqlite.org/lang_altertable.html",
+    "expected_time_ms": 100000,
+    "tags": [
+      "alter",
+      "esquema",
+      "reparse"
+    ]
+  }
+]

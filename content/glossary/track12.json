@@ -358,5 +358,125 @@
     "definition_es": "Estructura de datos que acelera la búsqueda de filas en una tabla. Los índices mejoran el rendimiento de consultas pero ralentizan inserciones y actualizaciones.",
     "definition_en": "Data structure that speeds up row retrieval in a table. Indexes improve query performance but slow down inserts and updates.",
     "source": "https://www.sqlite.org/lang_createindex.html"
+  },
+  {
+    "id": "g12_037",
+    "track_id": "track12",
+    "label": "type_affinity",
+    "term_es": "Afinidad de tipo",
+    "term_en": "Type affinity",
+    "definition_es": "Es el tipo de almacenamiento preferido de una columna de SQLite, deducido del nombre de tipo declarado en CREATE TABLE. Es una recomendación, no una obligación: la columna puede guardar valores de cualquier tipo.",
+    "definition_en": "It is the preferred storage type of an SQLite column, derived from the type name declared in CREATE TABLE. It is a recommendation, not a requirement: the column can still hold values of any type.",
+    "source": "https://www.sqlite.org/datatype3.html"
+  },
+  {
+    "id": "g12_038",
+    "track_id": "track12",
+    "label": "alter_table",
+    "term_es": "ALTER TABLE",
+    "term_en": "ALTER TABLE",
+    "definition_es": "Sentencia que modifica una tabla ya creada sin recrearla. En SQLite permite, entre otras cosas, renombrar la tabla, renombrar una columna, añadir una columna o eliminar una columna.",
+    "definition_en": "Statement that modifies an existing table without recreating it. In SQLite it allows, among other things, renaming the table, renaming a column, adding a column or dropping a column.",
+    "source": "https://www.sqlite.org/lang_altertable.html"
+  },
+  {
+    "id": "g12_039",
+    "track_id": "track12",
+    "label": "constraint",
+    "term_es": "Restricción",
+    "term_en": "Constraint",
+    "definition_es": "Regla declarada en una tabla que SQLite comprueba al insertar o modificar filas y que rechaza los datos que no la cumplen. PRIMARY KEY, UNIQUE, NOT NULL y CHECK son los cuatro tipos más usados.",
+    "definition_en": "A rule declared on a table that SQLite checks when rows are inserted or modified, rejecting data that does not meet it. PRIMARY KEY, UNIQUE, NOT NULL and CHECK are the four most common kinds.",
+    "source": "https://www.sqlite.org/lang_createtable.html"
+  },
+  {
+    "id": "g12_040",
+    "track_id": "track12",
+    "label": "foreign_key",
+    "term_es": "Clave foránea",
+    "term_en": "Foreign key",
+    "definition_es": "Restricción que obliga a que los valores de una o varias columnas de la tabla hija coincidan con una clave de la tabla padre, o sean NULL. Evita filas huérfanas, pero en SQLite solo actúa si se activa PRAGMA foreign_keys = ON.",
+    "definition_en": "A constraint that forces the values of one or more child-table columns to match a key in the parent table, or be NULL. It prevents orphaned rows, but in SQLite it only works once PRAGMA foreign_keys = ON is enabled.",
+    "source": "https://www.sqlite.org/foreignkeys.html"
+  },
+  {
+    "id": "g12_041",
+    "track_id": "track12",
+    "label": "update",
+    "term_es": "UPDATE",
+    "term_en": "UPDATE",
+    "definition_es": "Sentencia que cambia los valores de una o más columnas en las filas ya existentes de una tabla. Si lleva WHERE solo afecta a las filas que cumplen la condición; sin WHERE modifica todas.",
+    "definition_en": "A statement that changes the values of one or more columns in the rows that already exist in a table. With a WHERE it affects only the rows meeting the condition; without one it modifies every row.",
+    "source": "https://www.sqlite.org/lang_update.html"
+  },
+  {
+    "id": "g12_042",
+    "track_id": "track12",
+    "label": "savepoint",
+    "term_es": "SAVEPOINT",
+    "term_en": "SAVEPOINT",
+    "definition_es": "Marca con nombre dentro de una transacción que permite anidar trabajo y volver atrás con ROLLBACK TO sin cancelar toda la transacción. RELEASE la elimina y fusiona su trabajo con la transacción que la contiene.",
+    "definition_en": "A named mark inside a transaction that lets you nest work and step back with ROLLBACK TO without cancelling the whole transaction. RELEASE removes it and merges its work into the enclosing transaction.",
+    "source": "https://www.sqlite.org/lang_savepoint.html"
+  },
+  {
+    "id": "g12_043",
+    "track_id": "track12",
+    "label": "view",
+    "term_es": "Vista",
+    "term_en": "View",
+    "definition_es": "Un SELECT guardado con un nombre que se usa en el FROM como si fuera una tabla. No almacena datos propios y, en SQLite, es de solo lectura.",
+    "definition_en": "A SELECT saved under a name that is used in the FROM clause as if it were a table. It stores no data of its own and, in SQLite, it is read-only.",
+    "source": "https://www.sqlite.org/lang_createview.html"
+  },
+  {
+    "id": "g12_044",
+    "track_id": "track12",
+    "label": "compound_select",
+    "term_es": "SELECT compuesto",
+    "term_en": "compound SELECT",
+    "definition_es": "Consulta que une los resultados de dos o más SELECT sencillos con UNION, UNION ALL, INTERSECT o EXCEPT. Todos deben devolver el mismo número de columnas y solo el último admite ORDER BY.",
+    "definition_en": "A query that joins the results of two or more simple SELECTs with UNION, UNION ALL, INTERSECT or EXCEPT. All must return the same number of columns and only the last may have an ORDER BY.",
+    "source": "https://www.sqlite.org/lang_select.html"
+  },
+  {
+    "id": "g12_045",
+    "track_id": "track12",
+    "label": "self_join",
+    "term_es": "Self join",
+    "term_en": "Self join",
+    "definition_es": "Unión de una tabla consigo misma, en la que se usan dos alias distintos para tratar la misma tabla como si fueran dos. Se emplea para relacionar filas que apuntan a otras filas de la misma tabla, como empleado y jefe.",
+    "definition_en": "A join of a table with itself, using two different aliases so the same table is treated as if it were two. It is used to relate rows that point to other rows of the same table, such as employee and manager.",
+    "source": "https://www.sqlite.org/lang_select.html"
+  },
+  {
+    "id": "g12_046",
+    "track_id": "track12",
+    "label": "case_expression",
+    "term_es": "Expresión CASE",
+    "term_en": "CASE expression",
+    "definition_es": "Expresión de SQL que evalúa condiciones de izquierda a derecha y devuelve el resultado del primer WHEN verdadero, o el del ELSE, o NULL si no hay ELSE. Hace el papel del if/else dentro de una consulta.",
+    "definition_en": "An SQL expression that checks conditions from left to right and returns the result of the first true WHEN, or the ELSE result, or NULL when there is no ELSE. It plays the role of if/else inside a query.",
+    "source": "https://www.sqlite.org/lang_expr.html"
+  },
+  {
+    "id": "g12_047",
+    "track_id": "track12",
+    "label": "scalar_function",
+    "term_es": "Función escalar",
+    "term_en": "Scalar function",
+    "definition_es": "Función de SQL que recibe uno o varios valores de una fila y devuelve un único valor, como upper, substr o round. Se evalúa fila a fila y puede usarse en el SELECT, el WHERE o el ORDER BY.",
+    "definition_en": "An SQL function that takes one or more values from a row and returns a single value, such as upper, substr or round. It is evaluated row by row and can be used in SELECT, WHERE or ORDER BY.",
+    "source": "https://www.sqlite.org/lang_corefunc.html"
+  },
+  {
+    "id": "g12_048",
+    "track_id": "track12",
+    "label": "strftime",
+    "term_es": "strftime",
+    "term_en": "strftime",
+    "definition_es": "Función de SQLite que da formato a un valor de fecha y hora según una cadena de códigos como %Y, %m o %d, y devuelve el resultado como texto.",
+    "definition_en": "SQLite function that formats a date and time value according to a string of codes such as %Y, %m or %d, and returns the result as text.",
+    "source": "https://www.sqlite.org/lang_datefunc.html"
   }
 ]

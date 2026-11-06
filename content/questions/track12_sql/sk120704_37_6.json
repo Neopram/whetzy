@@ -1,0 +1,284 @@
+[
+  {
+    "id": "q120704mc001",
+    "skill_id": "sk120704",
+    "type": "multiple_choice",
+    "difficulty_tier": "easy",
+    "question_es": "¿Qué devuelve A EXCEPT B en un SELECT compuesto?",
+    "question_en": "What does A EXCEPT B return in a compound SELECT?",
+    "options_es": [
+      "Las filas que aparecen en B y no aparecen en A",
+      "Las filas que aparecen tanto en A como en B",
+      "Todas las filas de A y de B, sin repetidos",
+      "Las filas de A que no aparecen también en B"
+    ],
+    "options_en": [
+      "The rows that appear in B and do not appear in A",
+      "The rows that appear in both A and in B",
+      "All the rows of A and of B, without repeats",
+      "The rows of A that do not also appear in B"
+    ],
+    "correct_index": 3,
+    "correct_answer_es": null,
+    "correct_answer_en": null,
+    "explanation_es": "EXCEPT deja las filas del SELECT de la izquierda que el de la derecha no devuelve. Es fácil invertir el sentido y pensar en las filas de B, pero EXCEPT parte siempre de A y le quita lo que B también tiene.",
+    "explanation_en": "EXCEPT keeps the rows of the left SELECT that the right one does not return. It is easy to reverse the direction and think of the rows of B, but EXCEPT always starts from A and removes whatever B also has.",
+    "source": "SQLite Documentation — https://www.sqlite.org/lang_select.html",
+    "expected_time_ms": 25000,
+    "tags": [
+      "except",
+      "compound-select",
+      "sets"
+    ]
+  },
+  {
+    "id": "q120704mc002",
+    "skill_id": "sk120704",
+    "type": "multiple_choice",
+    "difficulty_tier": "medium",
+    "question_es": "¿Qué ocurre con las filas repetidas en el resultado de INTERSECT y de EXCEPT?",
+    "question_en": "What happens to repeated rows in the result of INTERSECT and EXCEPT?",
+    "options_es": [
+      "Se eliminan antes de devolver el resultado",
+      "Se conservan todas, igual que en UNION ALL",
+      "Solo se eliminan en INTERSECT, no en EXCEPT",
+      "Solo se eliminan si hay un ORDER BY al final"
+    ],
+    "options_en": [
+      "They are removed before the result is returned",
+      "All are kept, just as in UNION ALL",
+      "They are removed only in INTERSECT, not in EXCEPT",
+      "They are removed only if there is a final ORDER BY"
+    ],
+    "correct_index": 0,
+    "correct_answer_es": null,
+    "correct_answer_en": null,
+    "explanation_es": "Ambos operadores devuelven un resultado sin filas duplicadas, sin depender de ningún ORDER BY. Quien espera que EXCEPT conserve las repeticiones de la izquierda confunde su comportamiento con el de UNION ALL.",
+    "explanation_en": "Both operators return a result without duplicate rows, regardless of any ORDER BY. Anyone expecting EXCEPT to keep the repeats from the left side is mixing it up with the behaviour of UNION ALL.",
+    "source": "SQLite Documentation — https://www.sqlite.org/lang_select.html",
+    "expected_time_ms": 40000,
+    "tags": [
+      "intersect",
+      "except",
+      "duplicates"
+    ]
+  },
+  {
+    "id": "q120704mc003",
+    "skill_id": "sk120704",
+    "type": "multiple_choice",
+    "difficulty_tier": "medium",
+    "question_es": "En un SELECT compuesto con UNION, ¿dónde puede ir el ORDER BY y sobre qué filas actúa?",
+    "question_en": "In a compound SELECT using UNION, where can ORDER BY go and which rows does it sort?",
+    "options_es": [
+      "En cada SELECT, y ordena solo las filas de ese SELECT",
+      "Solo en el último SELECT, y ordena todo el resultado compuesto",
+      "Solo en el primer SELECT, y ordena solo las filas de ese SELECT",
+      "En cualquier SELECT, y ordena todo el resultado compuesto"
+    ],
+    "options_en": [
+      "In every SELECT, and it sorts only the rows of that SELECT",
+      "Only in the last SELECT, and it sorts the whole compound result",
+      "Only in the first SELECT, and it sorts only the rows of that SELECT",
+      "In any SELECT, and it sorts the whole compound result"
+    ],
+    "correct_index": 1,
+    "correct_answer_es": null,
+    "correct_answer_en": null,
+    "explanation_es": "Solo el último SELECT admite ORDER BY, y esa cláusula se aplica a todos los elementos del compuesto. Colocarlo dentro del primer SELECT para ordenar solo esa parte es el error habitual y SQLite lo rechaza.",
+    "explanation_en": "Only the last SELECT accepts ORDER BY, and that clause applies across all the elements of the compound. Putting it inside the first SELECT to sort just that part is the usual mistake, and SQLite rejects it.",
+    "source": "SQLite Documentation — https://www.sqlite.org/lang_select.html",
+    "expected_time_ms": 45000,
+    "tags": [
+      "order-by",
+      "union",
+      "compound-select"
+    ]
+  },
+  {
+    "id": "q120704mc004",
+    "skill_id": "sk120704",
+    "type": "multiple_choice",
+    "difficulty_tier": "hard",
+    "question_es": "Dos SELECT devuelven cada uno una fila con un valor NULL. ¿Cuántas filas NULL devuelve su UNION?",
+    "question_en": "Two SELECTs each return one row holding a NULL value. How many NULL rows does their UNION return?",
+    "options_es": [
+      "Dos, porque un NULL nunca es igual a otro NULL",
+      "Ninguna, porque UNION descarta las filas con NULL",
+      "Una, porque los NULL se consideran todos iguales",
+      "Dos, porque UNION solo compara filas sin NULL"
+    ],
+    "options_en": [
+      "Two, because a NULL is never equal to another NULL",
+      "None, because UNION discards rows containing NULL",
+      "One, because NULL values are considered all equal",
+      "Two, because UNION only compares rows without NULL"
+    ],
+    "correct_index": 2,
+    "correct_answer_es": null,
+    "correct_answer_en": null,
+    "explanation_es": "Al detectar duplicados en un compuesto, los NULL cuentan como iguales, de modo que UNION deja una sola fila NULL. La intuición de que NULL = NULL no es verdadero vale para WHERE, no para esta comparación de filas.",
+    "explanation_en": "When detecting duplicates in a compound, NULLs count as equal, so UNION leaves a single NULL row. The intuition that NULL = NULL is not true applies to WHERE, not to this row comparison.",
+    "source": "SQLite Documentation — https://www.sqlite.org/lang_select.html",
+    "expected_time_ms": 70000,
+    "tags": [
+      "null",
+      "union",
+      "duplicates"
+    ]
+  },
+  {
+    "id": "q120704mc005",
+    "skill_id": "sk120704",
+    "type": "multiple_choice",
+    "difficulty_tier": "expert",
+    "question_es": "¿A qué SELECT compuesto equivale VALUES (1),(1),(2)?",
+    "question_en": "Which compound SELECT is equivalent to VALUES (1),(1),(2)?",
+    "options_es": [
+      "SELECT 1, 1, 2",
+      "SELECT 1 UNION ALL SELECT 1 UNION ALL SELECT 2",
+      "SELECT 1 UNION SELECT 1 UNION SELECT 2",
+      "SELECT 1 EXCEPT SELECT 1 EXCEPT SELECT 2 ORDER BY 1"
+    ],
+    "options_en": [
+      "SELECT 1, 1, 2",
+      "SELECT 1 UNION ALL SELECT 1 UNION ALL SELECT 2",
+      "SELECT 1 UNION SELECT 1 UNION SELECT 2",
+      "SELECT 1 EXCEPT SELECT 1 EXCEPT SELECT 2 ORDER BY 1"
+    ],
+    "correct_index": 1,
+    "correct_answer_es": null,
+    "correct_answer_en": null,
+    "explanation_es": "Cada lista entre paréntesis es una fila y se unen con UNION ALL, así que el 1 repetido se conserva y salen tres filas. Con UNION solo saldrían dos, y SELECT 1, 1, 2 produciría una única fila de tres columnas.",
+    "explanation_en": "Each parenthesised list is one row and they are joined with UNION ALL, so the repeated 1 is kept and three rows come out. With UNION only two would appear, and SELECT 1, 1, 2 would produce a single row of three columns.",
+    "source": "SQLite Documentation — https://www.sqlite.org/lang_select.html",
+    "expected_time_ms": 100000,
+    "tags": [
+      "values",
+      "union-all",
+      "rows"
+    ]
+  },
+  {
+    "id": "q120704tf001",
+    "skill_id": "sk120704",
+    "type": "true_false",
+    "difficulty_tier": "easy",
+    "question_es": "Verdadero o falso: si el último elemento de un SELECT compuesto es una cláusula VALUES, se le puede añadir un ORDER BY al final.",
+    "question_en": "True or false: if the last element of a compound SELECT is a VALUES clause, an ORDER BY can be added at the end.",
+    "options_es": [
+      "Verdadero",
+      "Falso"
+    ],
+    "options_en": [
+      "True",
+      "False"
+    ],
+    "correct_index": 1,
+    "correct_answer_es": null,
+    "correct_answer_en": null,
+    "explanation_es": "Falso. Una cláusula VALUES no puede ir seguida de ORDER BY, ni de LIMIT. Para ordenar esas filas hay que usar un SELECT como último elemento.",
+    "explanation_en": "False. A VALUES clause cannot be followed by ORDER BY, nor by LIMIT. To sort those rows you need a SELECT as the last element.",
+    "source": "SQLite Documentation — https://www.sqlite.org/lang_select.html",
+    "expected_time_ms": 22000,
+    "tags": [
+      "values",
+      "order-by",
+      "compound-select"
+    ]
+  },
+  {
+    "id": "q120704sql001",
+    "skill_id": "sk120704",
+    "type": "sql_exec",
+    "difficulty_tier": "medium",
+    "question_es": "Completa el hueco para que la consulta devuelva los correos de ambas tablas sin eliminar el repetido luis.",
+    "question_en": "Fill in the blank so the query returns the emails from both tables without removing the repeated luis.",
+    "options_es": null,
+    "options_en": null,
+    "correct_index": null,
+    "correct_answer_es": "email\n-----\nana\nluis\nluis\nmarta",
+    "correct_answer_en": "email\n-----\nana\nluis\nluis\nmarta",
+    "explanation_es": "UNION ALL devuelve todas las filas de la izquierda y todas las de la derecha, de modo que luis sale dos veces. UNION a secas habría quitado el duplicado y dejado tres filas.",
+    "explanation_en": "UNION ALL returns all the rows from the left and all the rows from the right, so luis appears twice. A plain UNION would have removed the duplicate and left three rows.",
+    "source": "SQLite Documentation — https://www.sqlite.org/lang_select.html",
+    "expected_time_ms": 60000,
+    "tags": [
+      "union-all",
+      "duplicates",
+      "sql"
+    ],
+    "code_es": "CREATE TABLE web(email TEXT);\nCREATE TABLE app(email TEXT);\nINSERT INTO web VALUES ('ana'), ('luis');\nINSERT INTO app VALUES ('luis'), ('marta');\nSELECT email FROM web UNION ___ SELECT email FROM app ORDER BY email;",
+    "code_en": "CREATE TABLE web(email TEXT);\nCREATE TABLE app(email TEXT);\nINSERT INTO web VALUES ('ana'), ('luis');\nINSERT INTO app VALUES ('luis'), ('marta');\nSELECT email FROM web UNION ___ SELECT email FROM app ORDER BY email;"
+  },
+  {
+    "id": "q120704sql002",
+    "skill_id": "sk120704",
+    "type": "sql_exec",
+    "difficulty_tier": "hard",
+    "question_es": "Completa el hueco con el nombre que el resultado da a su columna para ordenar el compuesto por ella.",
+    "question_en": "Fill in the blank with the name the result gives its column, so the compound is sorted by it.",
+    "options_es": null,
+    "options_en": null,
+    "correct_index": null,
+    "correct_answer_es": "n\n-\nAna\nBern\nLima\nZoe",
+    "correct_answer_en": "n\n-\nAna\nBern\nLima\nZoe",
+    "explanation_es": "En un compuesto, el ORDER BY se resuelve buscando el nombre en las columnas de resultado empezando por el SELECT de la izquierda, donde el alias n designa la columna. Por eso ordena las cuatro filas juntas, y no solo las de staff.",
+    "explanation_en": "In a compound, ORDER BY is resolved by searching for the name among the result columns starting from the left-most SELECT, where the alias n names the column. That is why it sorts all four rows together, not just those of staff.",
+    "source": "SQLite Documentation — https://www.sqlite.org/lang_select.html",
+    "expected_time_ms": 75000,
+    "tags": [
+      "order-by",
+      "alias",
+      "union"
+    ],
+    "code_es": "CREATE TABLE staff(name TEXT);\nCREATE TABLE sites(city TEXT);\nINSERT INTO staff VALUES ('Zoe'), ('Ana');\nINSERT INTO sites VALUES ('Lima'), ('Bern');\nSELECT name AS n FROM staff UNION SELECT city FROM sites ORDER BY ___;",
+    "code_en": "CREATE TABLE staff(name TEXT);\nCREATE TABLE sites(city TEXT);\nINSERT INTO staff VALUES ('Zoe'), ('Ana');\nINSERT INTO sites VALUES ('Lima'), ('Bern');\nSELECT name AS n FROM staff UNION SELECT city FROM sites ORDER BY ___;"
+  },
+  {
+    "id": "q120704sql003",
+    "skill_id": "sk120704",
+    "type": "sql_exec",
+    "difficulty_tier": "hard",
+    "question_es": "Completa el hueco con el operador que, aplicado en el orden en que SQLite agrupa el compuesto, deja solo las filas 1, 2 y 4.",
+    "question_en": "Fill in the blank with the operator that, applied in the order SQLite groups the compound, leaves only the rows 1, 2 and 4.",
+    "options_es": null,
+    "options_en": null,
+    "correct_index": null,
+    "correct_answer_es": "x\n-\n1\n2\n4",
+    "correct_answer_en": "x\n-\n1\n2\n4",
+    "explanation_es": "SQLite agrupa de izquierda a derecha: primero (a UNION b) da 1, 2, 3 y 4, y después EXCEPT quita el 3 de c. Si EXCEPT se aplicara antes, solo a b y c, el 3 seguiría llegando desde a.",
+    "explanation_en": "SQLite groups from left to right: first (a UNION b) gives 1, 2, 3 and 4, and then EXCEPT removes the 3 from c. If EXCEPT were applied first, only to b and c, the 3 would still arrive from a.",
+    "source": "SQLite Documentation — https://www.sqlite.org/lang_select.html",
+    "expected_time_ms": 80000,
+    "tags": [
+      "except",
+      "precedence",
+      "union"
+    ],
+    "code_es": "CREATE TABLE a(x INTEGER);\nCREATE TABLE b(x INTEGER);\nCREATE TABLE c(x INTEGER);\nINSERT INTO a VALUES (1), (2), (3);\nINSERT INTO b VALUES (3), (4);\nINSERT INTO c VALUES (3);\nSELECT x FROM a UNION SELECT x FROM b ___ SELECT x FROM c ORDER BY x;",
+    "code_en": "CREATE TABLE a(x INTEGER);\nCREATE TABLE b(x INTEGER);\nCREATE TABLE c(x INTEGER);\nINSERT INTO a VALUES (1), (2), (3);\nINSERT INTO b VALUES (3), (4);\nINSERT INTO c VALUES (3);\nSELECT x FROM a UNION SELECT x FROM b ___ SELECT x FROM c ORDER BY x;"
+  },
+  {
+    "id": "q120704fb001",
+    "skill_id": "sk120704",
+    "type": "fill_blank",
+    "difficulty_tier": "medium",
+    "question_es": "Todos los SELECT que forman un SELECT compuesto deben devolver el mismo número de ___ de resultado.",
+    "question_en": "All the SELECTs that make up a compound SELECT must return the same number of result ___.",
+    "options_es": null,
+    "options_en": null,
+    "correct_index": null,
+    "correct_answer_es": "columnas",
+    "correct_answer_en": "columns",
+    "explanation_es": "Un SELECT compuesto exige que cada SELECT aporte el mismo número de columnas de resultado. Si uno devuelve dos y otro tres, SQLite no puede alinear las filas y rechaza la consulta.",
+    "explanation_en": "A compound SELECT requires every SELECT to supply the same number of result columns. If one returns two and another three, SQLite cannot line up the rows and rejects the query.",
+    "source": "SQLite Documentation — https://www.sqlite.org/lang_select.html",
+    "expected_time_ms": 35000,
+    "tags": [
+      "columns",
+      "union",
+      "compound-select"
+    ]
+  }
+]

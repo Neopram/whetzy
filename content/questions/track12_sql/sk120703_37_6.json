@@ -1,0 +1,286 @@
+[
+  {
+    "id": "q120703mc001",
+    "skill_id": "sk120703",
+    "type": "multiple_choice",
+    "difficulty_tier": "easy",
+    "question_es": "Una vez creada una vista con CREATE VIEW, ¿dónde se puede usar?",
+    "question_en": "Once a view has been created with CREATE VIEW, where can it be used?",
+    "options_es": [
+      "Solo como destino de una sentencia INSERT o UPDATE",
+      "Solo dentro del WHERE de una consulta SELECT, como lista",
+      "En el FROM de un SELECT, igual que se usa una tabla",
+      "Solo como sustituto de la lista de columnas de un SELECT"
+    ],
+    "options_en": [
+      "Only as the target of an INSERT or UPDATE statement",
+      "Only inside the WHERE of a SELECT query, as a list",
+      "In the FROM clause of a SELECT, like any other table",
+      "Only as a replacement for the column list of a SELECT"
+    ],
+    "correct_index": 2,
+    "correct_answer_es": null,
+    "correct_answer_en": null,
+    "explanation_es": "Una vista es un SELECT con nombre, y ese nombre ocupa el lugar de una tabla en el FROM de otro SELECT. No sirve como destino de INSERT o UPDATE, porque las vistas son de solo lectura en SQLite.",
+    "explanation_en": "A view is a named SELECT, and that name takes the place of a table in the FROM clause of another SELECT. It cannot be the target of INSERT or UPDATE, because views are read-only in SQLite.",
+    "source": "SQLite Documentation — https://www.sqlite.org/lang_createview.html",
+    "expected_time_ms": 25000,
+    "tags": [
+      "sql",
+      "views",
+      "create-view"
+    ]
+  },
+  {
+    "id": "q120703mc002",
+    "skill_id": "sk120703",
+    "type": "multiple_choice",
+    "difficulty_tier": "medium",
+    "question_es": "¿Qué ocurre con una vista creada con CREATE TEMP VIEW?",
+    "question_en": "What happens to a view created with CREATE TEMP VIEW?",
+    "options_es": [
+      "Se guarda en el fichero de la base de datos y todas las conexiones la ven",
+      "La ven todas las conexiones y se borra cuando se cierra la primera",
+      "Es privada de su conexión y se queda en el fichero principal después",
+      "Es privada de su conexión y desaparece sola al cerrarse esa conexión"
+    ],
+    "options_en": [
+      "It is saved in the database file and every connection can see it",
+      "Every connection can see it and it is deleted when the first one closes",
+      "It is private to its connection and stays in the main file afterwards",
+      "It is private to its connection and disappears when it gets closed"
+    ],
+    "correct_index": 3,
+    "correct_answer_es": null,
+    "correct_answer_en": null,
+    "explanation_es": "Una vista TEMP solo es visible para la conexión que la creó y desaparece sola cuando esa conexión se cierra. Pensar que queda guardada en el fichero es el error habitual: eso solo pasa con una vista normal.",
+    "explanation_en": "A TEMP view is visible only to the connection that created it and disappears by itself when that connection closes. Thinking it stays saved in the file is the usual mistake: that only happens with a regular view.",
+    "source": "SQLite Documentation — https://www.sqlite.org/lang_createview.html",
+    "expected_time_ms": 40000,
+    "tags": [
+      "sql",
+      "views",
+      "temp"
+    ]
+  },
+  {
+    "id": "q120703mc003",
+    "skill_id": "sk120703",
+    "type": "multiple_choice",
+    "difficulty_tier": "medium",
+    "question_es": "Se crea una vista sin lista de nombres de columna tras su nombre. ¿De dónde salen los nombres de sus columnas?",
+    "question_en": "A view is created without a column-name list after its name. Where do its column names come from?",
+    "options_es": [
+      "De los nombres de las columnas resultado del SELECT que la define",
+      "De los nombres de las columnas de la primera tabla creada en la base de datos",
+      "Se numeran columna1, columna2 y así sucesivamente según el resultado",
+      "Del orden alfabético de los nombres de las tablas subyacentes"
+    ],
+    "options_en": [
+      "From the names of the result columns of the SELECT that defines it",
+      "From the column names of the first table that was created in the database",
+      "They are numbered column1, column2 and so on in result order",
+      "From the alphabetical order of the underlying table names"
+    ],
+    "correct_index": 0,
+    "correct_answer_es": null,
+    "correct_answer_en": null,
+    "explanation_es": "Sin lista de nombres, la vista hereda los nombres de las columnas del resultado de su SELECT, por eso conviene darles alias con AS. Numerarlas columna1, columna2 es lo que haría VALUES, no una vista.",
+    "explanation_en": "Without a name list, the view inherits the names of its SELECT result columns, which is why giving them aliases with AS is advisable. Numbering them column1, column2 is what VALUES does, not a view.",
+    "source": "SQLite Documentation — https://www.sqlite.org/lang_createview.html",
+    "expected_time_ms": 45000,
+    "tags": [
+      "sql",
+      "views",
+      "columns"
+    ]
+  },
+  {
+    "id": "q120703mc004",
+    "skill_id": "sk120703",
+    "type": "multiple_choice",
+    "difficulty_tier": "hard",
+    "question_es": "En SQLite no se puede ejecutar INSERT directamente sobre una vista. ¿Qué permite lograr ese efecto?",
+    "question_en": "In SQLite you cannot run INSERT directly on a view. What lets you get that effect?",
+    "options_es": [
+      "Una restricción PRIMARY KEY declarada dentro del CREATE VIEW",
+      "Un trigger INSTEAD OF sobre la vista que cambia las tablas base",
+      "La palabra TEMP, que convierte la vista en una copia escribible",
+      "Una lista de nombres de columna colocada tras el nombre de la vista"
+    ],
+    "options_en": [
+      "A PRIMARY KEY constraint declared inside the CREATE VIEW",
+      "An INSTEAD OF trigger on the view that changes base tables",
+      "The TEMP keyword, which turns the view into a writable copy",
+      "A column-name list placed right after the view name"
+    ],
+    "correct_index": 1,
+    "correct_answer_es": null,
+    "correct_answer_en": null,
+    "explanation_es": "Un trigger INSTEAD OF intercepta la escritura sobre la vista y la traduce en cambios sobre las tablas reales. TEMP solo cambia la visibilidad de la vista y la lista de columnas solo la renombra; ninguna la hace escribible.",
+    "explanation_en": "An INSTEAD OF trigger intercepts the write on the view and turns it into changes on the real tables. TEMP only changes the view's visibility and a column list only renames its columns; neither makes it writable.",
+    "source": "SQLite Documentation — https://www.sqlite.org/lang_createview.html",
+    "expected_time_ms": 70000,
+    "tags": [
+      "sql",
+      "views",
+      "triggers",
+      "read-only"
+    ]
+  },
+  {
+    "id": "q120703mc005",
+    "skill_id": "sk120703",
+    "type": "multiple_choice",
+    "difficulty_tier": "hard",
+    "question_es": "¿Qué ocurre al ejecutar CREATE TEMP VIEW main.v AS SELECT 1 AS x?",
+    "question_en": "What happens when you run CREATE TEMP VIEW main.v AS SELECT 1 AS x?",
+    "options_es": [
+      "Da error, porque se indica un esquema que no es el temp",
+      "Crea la vista en la base main e ignora la palabra TEMP",
+      "Crea una vista temporal que además se copia en la base main",
+      "Crea la vista en la base temp e ignora el nombre del esquema"
+    ],
+    "options_en": [
+      "It is an error, since a schema other than temp is also given",
+      "It creates the view in the main database and ignores TEMP",
+      "It creates a temporary view that is also copied into main",
+      "It creates the view in the temp database and ignores the schema"
+    ],
+    "correct_index": 0,
+    "correct_answer_es": null,
+    "correct_answer_en": null,
+    "explanation_es": "Combinar TEMP con un nombre de esquema solo es válido si ese esquema es temp; con main es un error. SQLite no ignora en silencio ninguna de las dos indicaciones.",
+    "explanation_en": "Combining TEMP with a schema name is only valid if that schema is temp; with main it is an error. SQLite does not silently ignore either of the two.",
+    "source": "SQLite Documentation — https://www.sqlite.org/lang_createview.html",
+    "expected_time_ms": 75000,
+    "tags": [
+      "sql",
+      "views",
+      "temp",
+      "schema"
+    ]
+  },
+  {
+    "id": "q120703tf001",
+    "skill_id": "sk120703",
+    "type": "true_false",
+    "difficulty_tier": "easy",
+    "question_es": "Ejecutar DROP VIEW IF EXISTS sobre una vista que no existe produce un error.",
+    "question_en": "Running DROP VIEW IF EXISTS on a view that does not exist raises an error.",
+    "options_es": [
+      "Verdadero",
+      "Falso"
+    ],
+    "options_en": [
+      "True",
+      "False"
+    ],
+    "correct_index": 1,
+    "correct_answer_es": null,
+    "correct_answer_en": null,
+    "explanation_es": "Falso. Si la vista no existe y la cláusula IF EXISTS está presente, la sentencia no hace nada. El error solo aparece cuando falta la vista y no se escribe IF EXISTS.",
+    "explanation_en": "False. If the view does not exist and the IF EXISTS clause is present, the statement does nothing. The error only appears when the view is missing and IF EXISTS is not written.",
+    "source": "SQLite Documentation — https://www.sqlite.org/lang_dropview.html",
+    "expected_time_ms": 20000,
+    "tags": [
+      "sql",
+      "views",
+      "drop-view"
+    ]
+  },
+  {
+    "id": "q120703fb001",
+    "skill_id": "sk120703",
+    "type": "fill_blank",
+    "difficulty_tier": "medium",
+    "question_es": "Si no se indica esquema ni la palabra TEMP, la vista se crea en la base de datos ___.",
+    "question_en": "If no schema name and no TEMP keyword are given, the view is created in the ___ database.",
+    "options_es": null,
+    "options_en": null,
+    "correct_index": null,
+    "correct_answer_es": "main",
+    "correct_answer_en": "main",
+    "explanation_es": "Sin esquema y sin TEMP, la vista va a la base principal, que se llama main. La base temp solo se usa con TEMP o con el esquema temp indicado de forma explícita.",
+    "explanation_en": "With no schema and no TEMP, the view goes to the primary database, which is named main. The temp database is only used with TEMP or with the temp schema named explicitly.",
+    "source": "SQLite Documentation — https://www.sqlite.org/lang_createview.html",
+    "expected_time_ms": 35000,
+    "tags": [
+      "sql",
+      "views",
+      "schema"
+    ]
+  },
+  {
+    "id": "q120703sql001",
+    "skill_id": "sk120703",
+    "type": "sql_exec",
+    "difficulty_tier": "medium",
+    "question_es": "Completa el hueco para que la consulta final lea los empleados con sueldo mayor que 4000 a través de la vista, en orden de id.",
+    "question_en": "Fill in the blank so the final query reads the employees with a salary above 4000 through the view, in id order.",
+    "options_es": null,
+    "options_en": null,
+    "correct_index": null,
+    "code_es": "CREATE TABLE emp(id INTEGER, name TEXT, salary INTEGER);\nINSERT INTO emp VALUES (1,'Ana',3000),(2,'Luis',5000),(3,'Eva',4500);\nCREATE VIEW rich AS SELECT id, name FROM emp WHERE salary > 4000;\nSELECT name FROM ___ ORDER BY id;",
+    "code_en": "CREATE TABLE emp(id INTEGER, name TEXT, salary INTEGER);\nINSERT INTO emp VALUES (1,'Ana',3000),(2,'Luis',5000),(3,'Eva',4500);\nCREATE VIEW rich AS SELECT id, name FROM emp WHERE salary > 4000;\nSELECT name FROM ___ ORDER BY id;",
+    "correct_answer_es": "name\n----\nLuis\nEva",
+    "correct_answer_en": "name\n----\nLuis\nEva",
+    "explanation_es": "La vista rich guarda el SELECT con el filtro salary > 4000, así que al consultarla solo salen Luis y Eva. Si pusieras emp saldrían los tres empleados, porque la tabla no aplica el filtro.",
+    "explanation_en": "The view rich holds the SELECT with the salary > 4000 filter, so querying it returns only Luis and Eva. Using emp would return all three employees, because the table does not apply the filter.",
+    "source": "SQLite Documentation — https://www.sqlite.org/lang_createview.html",
+    "expected_time_ms": 60000,
+    "tags": [
+      "sql",
+      "views",
+      "create-view"
+    ]
+  },
+  {
+    "id": "q120703sql002",
+    "skill_id": "sk120703",
+    "type": "sql_exec",
+    "difficulty_tier": "hard",
+    "question_es": "Completa el hueco para eliminar la vista y comprobar que la tabla orders conserva sus filas.",
+    "question_en": "Fill in the blank to remove the view and check that the orders table keeps its rows.",
+    "options_es": null,
+    "options_en": null,
+    "correct_index": null,
+    "code_es": "CREATE TABLE orders(id INTEGER, total INTEGER);\nINSERT INTO orders VALUES (1,100),(2,250);\nCREATE VIEW v_orders AS SELECT id, total FROM orders;\nDROP VIEW ___;\nSELECT COUNT(*) AS n FROM orders;",
+    "code_en": "CREATE TABLE orders(id INTEGER, total INTEGER);\nINSERT INTO orders VALUES (1,100),(2,250);\nCREATE VIEW v_orders AS SELECT id, total FROM orders;\nDROP VIEW ___;\nSELECT COUNT(*) AS n FROM orders;",
+    "correct_answer_es": "n\n-\n2",
+    "correct_answer_en": "n\n-\n2",
+    "explanation_es": "DROP VIEW v_orders borra solo la definición de la vista del esquema; las filas de orders siguen intactas y el recuento es 2. Esperar 0 filas sería confundir borrar la vista con borrar sus datos de origen.",
+    "explanation_en": "DROP VIEW v_orders removes only the view's definition from the schema; the rows of orders stay intact and the count is 2. Expecting 0 rows would confuse dropping the view with deleting its source data.",
+    "source": "SQLite Documentation — https://www.sqlite.org/lang_dropview.html",
+    "expected_time_ms": 75000,
+    "tags": [
+      "sql",
+      "views",
+      "drop-view"
+    ]
+  },
+  {
+    "id": "q120703sql003",
+    "skill_id": "sk120703",
+    "type": "sql_exec",
+    "difficulty_tier": "expert",
+    "question_es": "Completa la lista de nombres de columna de la vista para que la consulta final, que usa code y label, devuelva los empleados con label mayor que 6000.",
+    "question_en": "Fill in the view's column-name list so the final query, which uses code and label, returns the employees with label above 6000.",
+    "options_es": null,
+    "options_en": null,
+    "correct_index": null,
+    "code_es": "CREATE TABLE emp(id INTEGER, name TEXT, salary INTEGER);\nINSERT INTO emp VALUES (1,'Ana',3000),(2,'Luis',5000),(3,'Eva',4500);\nCREATE VIEW staff(___) AS SELECT id, salary*2 FROM emp;\nSELECT code, label FROM staff WHERE label > 6000 ORDER BY code;",
+    "code_en": "CREATE TABLE emp(id INTEGER, name TEXT, salary INTEGER);\nINSERT INTO emp VALUES (1,'Ana',3000),(2,'Luis',5000),(3,'Eva',4500);\nCREATE VIEW staff(___) AS SELECT id, salary*2 FROM emp;\nSELECT code, label FROM staff WHERE label > 6000 ORDER BY code;",
+    "correct_answer_es": "code | label\n-----+------\n2 | 10000\n3 | 9000",
+    "correct_answer_en": "code | label\n-----+------\n2 | 10000\n3 | 9000",
+    "explanation_es": "La lista de nombres fija las columnas de la vista por posición: code recibe id y label recibe salary*2. Sin ella, la segunda columna tendría un nombre generado automáticamente y la consulta final no podría referirse a label.",
+    "explanation_en": "The name list sets the view's columns by position: code receives id and label receives salary*2. Without it, the second column would get an automatically generated name and the final query could not refer to label.",
+    "source": "SQLite Documentation — https://www.sqlite.org/lang_createview.html",
+    "expected_time_ms": 100000,
+    "tags": [
+      "sql",
+      "views",
+      "columns"
+    ]
+  }
+]

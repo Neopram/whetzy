@@ -1,0 +1,284 @@
+[
+  {
+    "id": "q120603mc001",
+    "skill_id": "sk120603",
+    "type": "multiple_choice",
+    "difficulty_tier": "easy",
+    "question_es": "¿Cuántas cláusulas PRIMARY KEY puede tener una tabla de SQLite?",
+    "question_en": "How many PRIMARY KEY clauses can a SQLite table have?",
+    "options_es": [
+      "Una por cada columna que la tabla declara en su definición",
+      "Dos: una simple y otra compuesta",
+      "Como máximo una, con una o varias columnas",
+      "Tantas como índices únicos se creen después sobre ella"
+    ],
+    "options_en": [
+      "One for every column that the table declares in its definition",
+      "Two: a simple one and a composite one",
+      "At most one, covering one or several columns",
+      "As many as unique indexes that get created on it afterwards"
+    ],
+    "correct_index": 2,
+    "correct_answer_es": null,
+    "correct_answer_en": null,
+    "explanation_es": "Una tabla tiene como máximo una PRIMARY KEY, y esa clave puede abarcar una o varias columnas. Lo tentador es pensar que cada columna puede llevar la suya, pero con más de una cláusula PRIMARY KEY el CREATE TABLE da error.",
+    "explanation_en": "A table has at most one PRIMARY KEY, and that key may cover one or several columns. It is tempting to think each column can carry its own, but with more than one PRIMARY KEY clause the CREATE TABLE raises an error.",
+    "source": "SQLite Documentation — https://www.sqlite.org/lang_createtable.html",
+    "expected_time_ms": 25000,
+    "tags": [
+      "sqlite",
+      "primary-key",
+      "constraints"
+    ]
+  },
+  {
+    "id": "q120603mc002",
+    "skill_id": "sk120603",
+    "type": "multiple_choice",
+    "difficulty_tier": "hard",
+    "question_es": "¿Qué no puede aparecer dentro de una cláusula PRIMARY KEY de una tabla?",
+    "question_en": "What cannot appear inside a table's PRIMARY KEY clause?",
+    "options_es": [
+      "El nombre de una única columna",
+      "Una lista de dos o más columnas",
+      "Una columna con tipo declarado INTEGER",
+      "Una expresión como lower(email)"
+    ],
+    "options_en": [
+      "The name of a single column",
+      "A list of two or more columns",
+      "A column with the declared type INTEGER",
+      "An expression such as lower(email)"
+    ],
+    "correct_index": 3,
+    "correct_answer_es": null,
+    "correct_answer_en": null,
+    "explanation_es": "La cláusula PRIMARY KEY solo admite nombres de columna, así que una expresión como lower(email) no está soportada. Las listas de columnas sí valen: así se define una clave compuesta.",
+    "explanation_en": "The PRIMARY KEY clause accepts only column names, so an expression such as lower(email) is not supported. Column lists are fine: that is how a composite key is defined.",
+    "source": "SQLite Documentation — https://www.sqlite.org/lang_createtable.html",
+    "expected_time_ms": 70000,
+    "tags": [
+      "sqlite",
+      "primary-key",
+      "expresiones"
+    ]
+  },
+  {
+    "id": "q120603mc003",
+    "skill_id": "sk120603",
+    "type": "multiple_choice",
+    "difficulty_tier": "medium",
+    "question_es": "En una tabla normal (no WITHOUT ROWID), ¿cuál de estas definiciones crea un INTEGER PRIMARY KEY?",
+    "question_en": "In an ordinary table (not WITHOUT ROWID), which of these definitions creates an INTEGER PRIMARY KEY?",
+    "options_es": [
+      "id INTEGER PRIMARY KEY",
+      "id INT PRIMARY KEY",
+      "id TEXT PRIMARY KEY",
+      "PRIMARY KEY (a, b), con a y b INTEGER"
+    ],
+    "options_en": [
+      "id INTEGER PRIMARY KEY",
+      "id INT PRIMARY KEY",
+      "id TEXT PRIMARY KEY",
+      "PRIMARY KEY (a, b), with a and b INTEGER"
+    ],
+    "correct_index": 0,
+    "correct_answer_es": null,
+    "correct_answer_en": null,
+    "explanation_es": "Hace falta una clave de una sola columna cuyo tipo declarado sea exactamente INTEGER. INT PRIMARY KEY parece equivalente, pero el tipo declarado no es INTEGER, y una clave compuesta tampoco cumple.",
+    "explanation_en": "You need a single-column key whose declared type is exactly INTEGER. INT PRIMARY KEY looks equivalent, but the declared type is not INTEGER, and a composite key does not qualify either.",
+    "source": "SQLite Documentation — https://www.sqlite.org/lang_createtable.html",
+    "expected_time_ms": 45000,
+    "tags": [
+      "sqlite",
+      "integer-primary-key",
+      "rowid"
+    ]
+  },
+  {
+    "id": "q120603mc004",
+    "skill_id": "sk120603",
+    "type": "multiple_choice",
+    "difficulty_tier": "medium",
+    "question_es": "¿Qué algoritmo de resolución de conflictos aplica siempre una restricción CHECK?",
+    "question_en": "Which conflict resolution algorithm does a CHECK constraint always use?",
+    "options_es": [
+      "FAIL",
+      "ABORT",
+      "REPLACE",
+      "IGNORE"
+    ],
+    "options_en": [
+      "FAIL",
+      "ABORT",
+      "REPLACE",
+      "IGNORE"
+    ],
+    "correct_index": 1,
+    "correct_answer_es": null,
+    "correct_answer_en": null,
+    "explanation_es": "Para CHECK el algoritmo es siempre ABORT, y las demás restricciones lo usan cuando no declaran otro. Un CHECK no admite cambiarlo con una cláusula de conflicto: aunque se escriba, no tiene efecto.",
+    "explanation_en": "For CHECK the algorithm is always ABORT, and the other constraints use it when they declare no other. A CHECK cannot change it with a conflict clause: even if one is written, it has no effect.",
+    "source": "SQLite Documentation — https://www.sqlite.org/lang_createtable.html",
+    "expected_time_ms": 40000,
+    "tags": [
+      "sqlite",
+      "check",
+      "abort"
+    ]
+  },
+  {
+    "id": "q120603mc005",
+    "skill_id": "sk120603",
+    "type": "multiple_choice",
+    "difficulty_tier": "hard",
+    "question_es": "¿Qué par de sentencias comprueba las restricciones de una tabla en el uso normal de SQLite?",
+    "question_en": "Which pair of statements checks a table's constraints in normal SQLite use?",
+    "options_es": [
+      "INSERT y UPDATE",
+      "SELECT y DELETE",
+      "SELECT y UPDATE",
+      "INSERT y SELECT"
+    ],
+    "options_en": [
+      "INSERT and UPDATE",
+      "SELECT and DELETE",
+      "SELECT and UPDATE",
+      "INSERT and SELECT"
+    ],
+    "correct_index": 0,
+    "correct_answer_es": null,
+    "correct_answer_en": null,
+    "explanation_es": "Las restricciones se comprueban al escribir con INSERT y UPDATE. Las consultas y los DELETE no las verifican de forma normal, por eso un SELECT no sirve para detectar datos que las incumplan.",
+    "explanation_en": "Constraints are checked when writing with INSERT and UPDATE. Queries and DELETE statements do not normally verify them, so a SELECT is no way to detect data that breaks them.",
+    "source": "SQLite Documentation — https://www.sqlite.org/lang_createtable.html",
+    "expected_time_ms": 60000,
+    "tags": [
+      "sqlite",
+      "constraints",
+      "insert"
+    ]
+  },
+  {
+    "id": "q120603tf001",
+    "skill_id": "sk120603",
+    "type": "true_false",
+    "difficulty_tier": "easy",
+    "question_es": "En SQLite, NOT NULL solo puede escribirse en la definición de una columna, no como restricción de tabla.",
+    "question_en": "In SQLite, NOT NULL can only be written in a column definition, not as a table constraint.",
+    "options_es": [
+      "Verdadero",
+      "Falso"
+    ],
+    "options_en": [
+      "True",
+      "False"
+    ],
+    "correct_index": 0,
+    "correct_answer_es": null,
+    "correct_answer_en": null,
+    "explanation_es": "Verdadero. NOT NULL solo se asocia a la definición de una columna. Lo tentador es escribirla como restricción de tabla igual que PRIMARY KEY o UNIQUE, pero esa forma no existe para NOT NULL.",
+    "explanation_en": "True. NOT NULL is only attached to a column definition. It is tempting to write it as a table constraint like PRIMARY KEY or UNIQUE, but that form does not exist for NOT NULL.",
+    "source": "SQLite Documentation — https://www.sqlite.org/lang_createtable.html",
+    "expected_time_ms": 25000,
+    "tags": [
+      "sqlite",
+      "not-null",
+      "constraints"
+    ]
+  },
+  {
+    "id": "q120603sql001",
+    "skill_id": "sk120603",
+    "type": "sql_exec",
+    "difficulty_tier": "medium",
+    "question_es": "Completa el hueco para que el segundo INSERT omita la fila con el id repetido y la consulta devuelva las tres filas.",
+    "question_en": "Fill in the blank so the second INSERT skips the row with the repeated id and the query returns the three rows.",
+    "options_es": null,
+    "options_en": null,
+    "correct_index": null,
+    "code_es": "CREATE TABLE t(id INTEGER PRIMARY KEY, name TEXT);\nINSERT INTO t VALUES (1,'ana'),(2,'luis');\nINSERT OR ___ INTO t VALUES (1,'eva'),(3,'rosa');\nSELECT id, name FROM t ORDER BY id",
+    "code_en": "CREATE TABLE t(id INTEGER PRIMARY KEY, name TEXT);\nINSERT INTO t VALUES (1,'ana'),(2,'luis');\nINSERT OR ___ INTO t VALUES (1,'eva'),(3,'rosa');\nSELECT id, name FROM t ORDER BY id",
+    "correct_answer_es": "id | name\n---+-----\n1 | ana\n2 | luis\n3 | rosa",
+    "correct_answer_en": "id | name\n---+-----\n1 | ana\n2 | luis\n3 | rosa",
+    "explanation_es": "Repetir el id 1 rompe la clave primaria, y con IGNORE esa fila se omite mientras la del id 3 sí se inserta. Con REPLACE se sustituiría la fila de ana por la de eva, y sin cláusula el INSERT entero fallaría con ABORT.",
+    "explanation_en": "Repeating id 1 breaks the primary key, and with IGNORE that row is skipped while the one with id 3 is still inserted. With REPLACE the ana row would be swapped for eva, and with no clause the whole INSERT would fail with ABORT.",
+    "source": "SQLite Documentation — https://www.sqlite.org/lang_createtable.html",
+    "expected_time_ms": 60000,
+    "tags": [
+      "sqlite",
+      "primary-key",
+      "insert-or-ignore"
+    ]
+  },
+  {
+    "id": "q120603sql002",
+    "skill_id": "sk120603",
+    "type": "sql_exec",
+    "difficulty_tier": "hard",
+    "question_es": "Completa el hueco para que UNIQUE controle la combinación de día y franja, de modo que la reserva repetida se omita.",
+    "question_en": "Fill in the blank so UNIQUE controls the combination of day and slot, so the repeated booking is skipped.",
+    "options_es": null,
+    "options_en": null,
+    "correct_index": null,
+    "code_es": "CREATE TABLE room(day TEXT, slot INTEGER, UNIQUE(day, ___));\nINSERT OR IGNORE INTO room VALUES ('mon',1),('mon',2),('tue',1),('mon',1);\nSELECT day, slot FROM room ORDER BY day, slot",
+    "code_en": "CREATE TABLE room(day TEXT, slot INTEGER, UNIQUE(day, ___));\nINSERT OR IGNORE INTO room VALUES ('mon',1),('mon',2),('tue',1),('mon',1);\nSELECT day, slot FROM room ORDER BY day, slot",
+    "correct_answer_es": "day | slot\n----+-----\nmon | 1\nmon | 2\ntue | 1",
+    "correct_answer_en": "day | slot\n----+-----\nmon | 1\nmon | 2\ntue | 1",
+    "explanation_es": "UNIQUE exige que la combinación de las columnas indicadas no se repita, así que solo la segunda aparición de ('mon', 1) se omite. Repetir un día o una franja por separado sí está permitido; con UNIQUE sobre una sola columna se perderían más filas.",
+    "explanation_en": "UNIQUE requires the combination of the listed columns not to repeat, so only the second appearance of ('mon', 1) is skipped. Repeating a day or a slot on its own is allowed; with UNIQUE on a single column more rows would be lost.",
+    "source": "SQLite Documentation — https://www.sqlite.org/lang_createtable.html",
+    "expected_time_ms": 80000,
+    "tags": [
+      "sqlite",
+      "unique",
+      "combinacion"
+    ]
+  },
+  {
+    "id": "q120603sql003",
+    "skill_id": "sk120603",
+    "type": "sql_exec",
+    "difficulty_tier": "expert",
+    "question_es": "Completa el hueco para desactivar temporalmente el CHECK y que el INSERT con x=2 no sea rechazado.",
+    "question_en": "Fill in the blank to temporarily disable the CHECK so the INSERT with x=2 is not rejected.",
+    "options_es": null,
+    "options_en": null,
+    "correct_index": null,
+    "code_es": "CREATE TABLE t1(x INTEGER CHECK(x > 3));\nPRAGMA ignore_check_constraints=___;\nINSERT INTO t1 VALUES (2),(5);\nSELECT x FROM t1 ORDER BY x",
+    "code_en": "CREATE TABLE t1(x INTEGER CHECK(x > 3));\nPRAGMA ignore_check_constraints=___;\nINSERT INTO t1 VALUES (2),(5);\nSELECT x FROM t1 ORDER BY x",
+    "correct_answer_es": "x\n-\n2\n5",
+    "correct_answer_en": "x\n-\n2\n5",
+    "explanation_es": "Con ignore_check_constraints=ON los CHECK no se verifican al escribir, así que entra el 2 aunque incumpla x > 3. Con OFF el INSERT fallaría, y la consulta no avisa del dato inválido porque los CHECK no se comprueban al leer.",
+    "explanation_en": "With ignore_check_constraints=ON the CHECK constraints are not verified on write, so the 2 gets in even though it breaks x > 3. With OFF the INSERT would fail, and the query gives no warning about the invalid value because CHECKs are not verified on read.",
+    "source": "SQLite Documentation — https://www.sqlite.org/lang_createtable.html",
+    "expected_time_ms": 110000,
+    "tags": [
+      "sqlite",
+      "check",
+      "pragma"
+    ]
+  },
+  {
+    "id": "q120603fb001",
+    "skill_id": "sk120603",
+    "type": "fill_blank",
+    "difficulty_tier": "medium",
+    "question_es": "Si la expresión de un CHECK da el entero ___, SQLite considera que hay una violación de restricción.",
+    "question_en": "If a CHECK expression evaluates to the integer ___, SQLite treats it as a constraint violation.",
+    "options_es": null,
+    "options_en": null,
+    "correct_index": null,
+    "correct_answer_es": "0",
+    "correct_answer_en": "0",
+    "explanation_es": "Un resultado igual a cero es una violación del CHECK, tanto si es el entero 0 como el real 0.0. Cualquier otro valor distinto de cero no lo es, así que una condición cierta pasa y una falsa se rechaza.",
+    "explanation_en": "A result equal to zero is a CHECK violation, whether it is the integer 0 or the real 0.0. Any other non-zero value is not, so a true condition passes and a false one is rejected.",
+    "source": "SQLite Documentation — https://www.sqlite.org/lang_createtable.html",
+    "expected_time_ms": 35000,
+    "tags": [
+      "sqlite",
+      "check",
+      "violacion"
+    ]
+  }
+]
