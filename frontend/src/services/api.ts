@@ -435,8 +435,15 @@ export const auth = {
       request<{ qr_uri: string; qr_svg: string; secret: string; backup_codes: string[] }>('/auth/2fa/setup', {
         method: 'POST',
       }),
-    enable: (code: string) =>
-      request<{ message: string }>('/auth/2fa/enable', { method: 'POST', body: JSON.stringify({ totp_code: code.trim() }) }),
+    /** S-4: activar la 2FA corta las demás sesiones y devuelve una nueva para esta; el puente de iOS la guarda como en el login. */
+    enable: async (code: string) => {
+      const body = await request<{ message: string; access_token?: string; refresh_token?: string }>('/auth/2fa/enable', {
+        method: 'POST',
+        body: JSON.stringify({ totp_code: code.trim() }),
+      });
+      await bridgeIfCookiesBlocked(body);
+      return body;
+    },
     disable: (code: string) =>
       request<{ enabled: boolean }>('/auth/2fa/disable', { method: 'POST', body: JSON.stringify({ code: code.trim() }) }),
   },

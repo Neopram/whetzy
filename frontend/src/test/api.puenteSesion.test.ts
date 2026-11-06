@@ -121,4 +121,27 @@ describe('services/api — puente de sesión cuando el navegador no manda cookie
     expect((fetchMock.mock.calls[1][1] as RequestInit).body ?? null).toBeNull();
     expect(sessionStorage.getItem(KEY)).toBeNull();
   });
+
+  it('S-4: activar la 2FA con el puente activo cambia los tokens guardados por los nuevos', async () => {
+    fetchMock.mockResolvedValueOnce(ok({ access_token: 'acc-8', refresh_token: 'ref-8' }));
+    fetchMock.mockResolvedValueOnce(ok({ detail: 'no cookie' }, 401));
+    await auth.login('a@b.co', 'x');
+
+    fetchMock.mockResolvedValueOnce(ok({ message: '2FA enabled successfully', access_token: 'acc-9', refresh_token: 'ref-9' }));
+    fetchMock.mockResolvedValueOnce(ok({ detail: 'no cookie' }, 401)); // prueba de cookie
+    await auth.twoFactor.enable(' 123456 ');
+    fetchMock.mockResolvedValueOnce(ok({ id: 'u1' }));
+    await auth.me();
+
+    expect(headerOf(fetchMock.mock.calls[4], 'Authorization')).toBe('Bearer acc-9');
+    expect(JSON.parse(sessionStorage.getItem(KEY) ?? 'null')).toEqual({ access: 'acc-9', refresh: 'ref-9' });
+  });
+
+  it('S-4: activar la 2FA con cookies que funcionan no guarda nada', async () => {
+    fetchMock.mockResolvedValueOnce(ok({ message: '2FA enabled successfully', access_token: 'acc-10', refresh_token: 'ref-10' }));
+    fetchMock.mockResolvedValueOnce(ok({ id: 'u1' })); // prueba de cookie: 200
+    await auth.twoFactor.enable('123456');
+
+    expect(sessionStorage.getItem(KEY)).toBeNull();
+  });
 });

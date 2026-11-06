@@ -6,11 +6,16 @@ import uuid
 
 from fastapi import APIRouter, Depends, HTTPException, Request, Response, status
 from pydantic import BaseModel, Field
+from sqlalchemy import update
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from app.core.cookies import set_auth_cookies
 from app.core.db import get_db
 from app.core.security import (
     check_lockout,
+    create_access_token,
+    create_refresh_token,
+    create_session,
     disable_2fa,
     enable_2fa,
     get_current_user,
@@ -23,6 +28,7 @@ from app.core.security import (
     verify_token,
 )
 from app.core.security_middleware import client_ip as _client_ip
+from app.models.auth import UserSession
 from app.models.user import User
 from app.schemas.user import Token
 from app.services import account_deletion
@@ -147,10 +153,18 @@ async def setup_2fa_endpoint(
 @router.post("/2fa/enable", status_code=status.HTTP_200_OK)
 async def enable_2fa_endpoint(
     payload: Enable2FARequest,
+    request: Request,
+    response: Response,
     current_user: User = Depends(get_current_user),
     db: AsyncSession = Depends(get_db),
 ) -> dict[str, str]:
-    """Confirm TOTP code and enable 2FA."""
+    """Confirm TOTP code and enable 2FA.
+
+    S-4: activar la 2FA corta todo lo emitido antes (sube `jwt_version` y revoca
+    las sesiones registradas): una sesión robada antes del alta no debe seguir
+    abierta sin segundo factor. Quien activa recibe una sesión nueva, en cookies
+    y en el cuerpo (el puente de iOS usa el cuerpo), para no salir de su sesión.
+    """
     try:
         enabled = await enable_2fa(current_user.id, payload.totp_code, db=db)
         if not enabled:
@@ -158,12 +172,25 @@ async def enable_2fa_endpoint(
                 status_code=status.HTTP_400_BAD_REQUEST,
                 detail="Invalid TOTP code; please try again",
             )
+        current_user.jwt_version = current_user.jwt_version + 1
+        await db.execute(
+            update(UserSession)
+            .where(UserSession.user_id == current_user.id, UserSession.revoked.is_(False))
+            .values(revoked=True)
+        )
+        await db.commit()
+        sid = await create_session(
+            current_user.id, _client_ip(request), request.headers.get("user-agent", ""), db
+        )
+        access = create_access_token(current_user.id, jwt_version=current_user.jwt_version, sid=sid)
+        refresh = create_refresh_token(current_user.id, jwt_version=current_user.jwt_version, sid=sid)
+        set_auth_cookies(response, access, refresh)
         from app.services import email as email_svc
 
         email_svc.send_security_notice(
             current_user.email, current_user.display_name, "2fa_enabled", current_user.language
         )
-        return {"message": "2FA enabled successfully"}
+        return {"message": "2FA enabled successfully", "access_token": access, "refresh_token": refresh}
     except RuntimeError as e:
         raise HTTPException(status_code=status.HTTP_500_INTERNAL_SERVER_ERROR, detail=str(e))
 
