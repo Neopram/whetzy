@@ -8,6 +8,7 @@ el comportamiento correcto.
 
 from __future__ import annotations
 
+import time
 import uuid
 
 import pyotp
@@ -21,6 +22,11 @@ from app.core.security import create_access_token, get_password_hash
 from app.models.user import User
 
 PASSWORD = "Passw0rd!long"
+
+
+def _next_code(totp: pyotp.TOTP) -> str:
+    """El código del paso siguiente (válido dentro de la ventana ±1): el de activar ya está gastado."""
+    return totp.at(time.time() + totp.interval)
 
 
 async def _user(db: AsyncSession) -> User:
@@ -75,7 +81,7 @@ async def test_with_2fa_the_password_alone_opens_no_session(client: AsyncClient,
 
     bad = await client.post("/api/v1/auth/2fa/login", json={"code": "000000", "mfa_token": body["mfa_token"]})
     assert bad.status_code == 400
-    ok = await client.post("/api/v1/auth/2fa/login", json={"code": totp.now(), "mfa_token": body["mfa_token"]})
+    ok = await client.post("/api/v1/auth/2fa/login", json={"code": _next_code(totp), "mfa_token": body["mfa_token"]})
     assert ok.status_code == 200 and "access_token" in ok.json()
     assert "whetzy_access" in ok.cookies
 
@@ -121,7 +127,7 @@ async def test_disabling_needs_a_code(client: AsyncClient, db_session: AsyncSess
     totp, _ = await _enable(client, user)
     bad = await client.post("/api/v1/auth/2fa/disable", json={"code": "000000"}, headers=_auth(user))
     assert bad.status_code == 400
-    ok = await client.post("/api/v1/auth/2fa/disable", json={"code": totp.now()}, headers=_auth(user))
+    ok = await client.post("/api/v1/auth/2fa/disable", json={"code": _next_code(totp)}, headers=_auth(user))
     assert ok.status_code == 200
     assert "access_token" in (await _login(client, user)).json()
 
@@ -166,6 +172,6 @@ async def test_oauth_with_2fa_asks_for_the_code_without_a_token_in_the_url(
     mfa = second.cookies["whetzy_mfa"]
     client.cookies.clear()
     ok = await client.post(
-        "/api/v1/auth/2fa/login", json={"code": totp.now()}, headers={"Cookie": f"whetzy_mfa={mfa}"}
+        "/api/v1/auth/2fa/login", json={"code": _next_code(totp)}, headers={"Cookie": f"whetzy_mfa={mfa}"}
     )
     assert ok.status_code == 200 and "access_token" in ok.json()

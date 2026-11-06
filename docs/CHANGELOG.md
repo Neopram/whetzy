@@ -5,6 +5,32 @@ Versioning: [Semantic Versioning](https://semver.org/)
 
 ---
 
+## [Unreleased] — 2026-11-06 (un código TOTP vale una sola vez)
+
+**ES**
+
+- La 2FA acepta cada código **una sola vez** (RFC 6238 §5.2): tras aceptar el paso de 30 s *n*, ni ese código ni uno de un paso
+  anterior vuelven a valer. Antes `verify_2fa` guardaba `last_used` y nunca lo comparaba, así que un código visto por encima del
+  hombro o capturado en un phishing en tiempo real valía otra vez durante toda su ventana (±30 s). El gasto del paso es un
+  `UPDATE` condicional: dos peticiones simultáneas con el mismo código no pasan las dos. Un código con bytes no ASCII devuelve
+  `False` en vez de lanzar. Los códigos de respaldo siguen siendo de un solo uso y ya no tocan `last_used`.
+- Consecuencia visible: quien activa la 2FA y entra de inmediato **con el mismo código** debe esperar al siguiente (hasta 30 s).
+- Sin migraciones. **Pendiente de decisión del dueño (S-4):** activar la 2FA no sube `jwt_version`, así que las sesiones abiertas
+  antes siguen vivas; subirlo cerraría también la sesión de quien la activa (como el cambio de contraseña).
+
+**EN**
+
+- 2FA accepts each code **only once** (RFC 6238 §5.2): after step *n* of 30 s is accepted, neither that code nor one from an earlier
+  step is valid again. Before, `verify_2fa` stored `last_used` and never compared it, so a code seen over a shoulder or captured by
+  real-time phishing was valid again for its whole window (±30 s). Spending the step is a conditional `UPDATE`: two simultaneous
+  requests with the same code cannot both pass. A non-ASCII code returns `False` instead of raising. Backup codes remain single-use
+  and no longer touch `last_used`.
+- Visible consequence: someone who enables 2FA and signs in right away **with the same code** has to wait for the next one (up to 30 s).
+- No migrations. **Owner decision pending (S-4):** enabling 2FA does not bump `jwt_version`, so sessions opened before stay alive;
+  bumping it would also end the enabling user's own session (like a password change).
+
+---
+
 ## [Unreleased] — 2026-11-01 (nuevo endpoint GET /progress/activity)
 
 **ES**

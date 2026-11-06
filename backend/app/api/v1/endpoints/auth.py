@@ -346,10 +346,11 @@ async def refresh(
             db=db,
         )
         raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="Invalid refresh token")
-    # S.1: un refresh token emitido antes de un cambio de contraseña, "cerrar
-    # sesión en todos los dispositivos" o activar 2FA (todos suben jwt_version)
-    # seguía siendo válido aquí y volvía a dar acceso — el mismo chequeo que ya
-    # hace /2fa/login con el mfa_token, que a este endpoint le faltaba.
+    # S.1: un refresh token emitido antes de un cambio de contraseña o de "cerrar
+    # sesión en todos los dispositivos" (ambos suben jwt_version) seguía siendo
+    # válido aquí y volvía a dar acceso — el mismo chequeo que ya hace /2fa/login
+    # con el mfa_token, que a este endpoint le faltaba. Activar la 2FA NO sube
+    # jwt_version (decisión del dueño pendiente: S-4); este comentario decía lo contrario.
     if token_data.jvs != user.jwt_version:
         await log_audit_event(
             user.id,

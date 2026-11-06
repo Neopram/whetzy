@@ -15,6 +15,7 @@ from __future__ import annotations
 
 import hashlib
 import secrets
+import time
 import uuid
 from datetime import UTC, datetime, timedelta
 
@@ -81,7 +82,7 @@ async def test_desactivar_la_2fa_avisa_y_un_codigo_malo_no(client: AsyncClient, 
     sent.clear()
     bad = await client.post("/api/v1/auth/2fa/disable", json={"code": "000000"}, headers=_auth(u))
     assert bad.status_code == 400 and sent == []
-    ok = await client.post("/api/v1/auth/2fa/disable", json={"code": totp.now()}, headers=_auth(u))
+    ok = await client.post("/api/v1/auth/2fa/disable", json={"code": totp.at(time.time() + totp.interval)}, headers=_auth(u))
     assert ok.status_code == 200
     subject, html = _aviso(sent, u.email)
     assert "two-step" in subject.lower()
