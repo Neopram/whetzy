@@ -191,6 +191,12 @@ Reglas de todo carril:
 - **Un track = una rama = un PR borrador.** Nombre de rama: `claude/<carril>-<id>` (por ejemplo
   `claude/cert-39-47`, `claude/python-track02`); cada lote nuevo parte del `master` más reciente.
 - **Puerta §7 completa** y revisión adversaria antes de proponer un PR; sin `--no-verify`.
+- **`check_docs.py` debe dar «All checks PASSED»** (medido el 2026-11-06). Los fallos de Alembic y de
+  API↔OpenAPI que daba en un contenedor recién creado eran dependencias del backend sin instalar, no
+  un fallo ignorable: crea un venv fuera del repo (`python3 -m venv <scratchpad>/venv-docs`), instala
+  `backend/requirements.txt` sin `pywebpush` ni `http-ece` (no compilan) y ejecuta el script con ese
+  Python. No instales en el Python del sistema: deja un `ruff` 0.16.9 que el hook de push rechaza
+  frente al 0.16.8 de CI.
 - **Paradas** (se avisa al coordinador por `send_message`): un track por encima de 60 M de tokens,
   más de 3 de 10 con `blocker`/`major`, o cualquier mensaje de límite de uso. Con el límite semanal
   se pausan todos los carriles.
