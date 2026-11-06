@@ -96,3 +96,30 @@ la versión de la fuente y la de ejecución; el revisor lo cuenta contra la lecc
 No se tocó esquema, cargador, pantalla, `content/` ni cifras compartidas. No se empezó track15 (orden de la
 coordinadora). Pendiente de decisión de la coordinadora/dueño: repetir el piloto con la corrección de diseño de
 arriba o dejar las lecciones largas fuera del calendario.
+
+## Si se repite (propuesta, sin ejecutar; no la ha decidido el dueño)
+Cambios de diseño que atacan lo observado, no la regla de aprobación (que no se toca):
+1. **Un fragmento de fuente por bloque.** En vez de darle al escritor el capítulo entero, se corta antes por
+   encabezados (como ya hace el pipeline de preguntas) y cada bloque `concepto` y el `ejemplo` llevan su
+   fragmento. Ataca los graves de pl08 y pl09 («cierto pero fuera del fragmento»): el escritor solo ve lo que
+   puede enseñar. Si el tema pide un hecho que no está en el fragmento, se pide otro fragmento, no se escribe.
+2. **Una sola regla de respaldo para escritor y revisores**, escrita igual en los dos prompts: un hecho vale si
+   está en el fragmento del bloque; la ejecución comprueba el código y su salida, no sustituye a la fuente. La
+   discrepancia de este piloto («fuente o ejecución» frente a «fuente») no se repite.
+3. **Versión de Python declarada.** La fuente es 3.15 y el Playground corre 3.12: el prompt dice qué comportamientos
+   dependen de la versión (caso pl05: UTF-8 por defecto) y pide marcarlos, no afirmar uno solo.
+4. **Visual con datos bilingües** en el formato (`columnas_es/en`, celdas `es/en`), no solo `alt_es/alt_en`.
+5. **Límite de copia en el prompt = el del criterio (8)**, no 7, y una comprobación local de racha antes de los
+   revisores, para no gastar revisores en lo que un script ya mide (pl04, pl10).
+6. **Comprobación a máquina previa** de lo contable, antes de gastar revisores: referencias `codigo_ref` sin
+   mostrar (pl09) y, si es viable con un patrón simple, el número de elementos que anuncia el texto frente al
+   código (pl03). El tamaño en bits de cifras citadas (pl10) no se comprueba por script y queda a los revisores.
+7. **Un solo pase de corrector** tras los 3 revisores, y la medición del criterio se hace antes y después, por
+   separado.
+
+**Estimación de tokens por lección, con un pase de corrector** (solo orden de magnitud; los tres primeros
+términos salen de este piloto, el corrector no se midió y se supone igual que un escritor, `[Guessing]`):
+escritor ≈ 164 k; 3 revisores ≈ 222–387 k (74–129 k cada uno, según si la cifra de la segunda pasada incluye o no
+a los escritores en caché); corrector ≈ 160 k. Total ≈ **550–710 k por lección**, es decir, **≈ 5,5–7,1 M para
+10 lecciones**, dentro del tope de 8 M pero sin margen para una segunda ronda. Un fragmento por bloque podría
+bajar el contexto del escritor; no hay medida que lo respalde, así que no lo cuento en la estimación.
