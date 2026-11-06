@@ -2555,3 +2555,11 @@ sigue). **Que el dueño la ratifique al fusionar este PR.** No es una firma en e
    `scripts/project_snapshot.py`, y tras cada fusión del dueño el siguiente PR fusiona `master` y
    regenera esas cifras. Mientras no se ratifique, cada carril prepara su lote en local y avisa al
    coordinador antes de empujar.
+
+**Corrección de la misma fecha (16:09 UTC).** El dueño escribió en el chat de esa sesión «autoriza todo
+completo» (15:59 UTC) y la sesión sustituyó el punto 2 (escalonado): **los cinco carriles quedan
+autorizados**, y se crearon el 3, el 4 y el 5 a las 16:12. Se mantiene todo lo demás de la enmienda:
+topes, pausa de todos los carriles ante el límite semanal, lo que queda fuera del «100 %» y la regla de que
+«autoriza todo completo» **no** incluye fusionar a `master` (ADR-45) ni los lotes B y C, que siguen
+pidiendo el «sí» explícito del dueño (ADR-99 #6). Por eso cada carril solo tiene autorizados sus tracks
+de nivel A.
