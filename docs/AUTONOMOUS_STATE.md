@@ -605,7 +605,7 @@ uno. Sin H.11 y H.SEED, nada de esta serie existe para un usuario.
 | H.52 | Duelos: opt-out de ligas ⇒ no retar ni ser retado; caducidad a 7 días; sin XP; desempate por tiempo de servidor. El copy ya dice «por turnos» | DECIDIDO por delegación (ADR-69 #6, 2026-10-22) |
 | H.53 | `exam_pass_predictor` (sin importadores en `backend/app`): retirarlo a `ml/` (recomendado) o conectarlo tras una bandera | Dueño |
 | H.54 | DECIDIDO (ADR-70): ADR-61 fiel, edad mínima 16; titular persona física; Chipre y el código al constituir la entidad | Dueño |
-| H.55 | **DECIDIDA** 2026-11-06: ADR-92 firmada (lección larga como campo nuevo; la corta no se toca; fin de la pausa de ADR-70 #5). Siguiente paso: piloto de 10 lecciones largas con Sonnet (`PLAN_CONTENIDO.md` §5.4); formato y tamaño los fija el piloto; esquema y pantalla son `[S1] NECESITO` en #89 | Dueño |
+| H.55 | **DECIDIDA** 2026-11-06: ADR-92 firmada (lección larga como campo nuevo; la corta no se toca; fin de la pausa de ADR-70 #5). Piloto Sonnet NO superado (4–5 de 10, 11-06; `PLAN_CONTENIDO.md` §7): decide el dueño; esquema y pantalla siguen en `[S1] NECESITO` #89 | Dueño |
 | H.56 | «Panel de equipo» prometido en `docs/legal/b2b_pilot_offer_*.md` sin producto. Recomendado: retirar la promesa (S4) | Dueño |
 | H.57 | **DECIDIDA** 2026-11-06 (ADR-99 #12): Sonnet = `claude-sonnet-5-5`, Haiku = `claude-haiku-5-5`; Fable y Opus vetados; tabla de `CLAUDE.md` al día | Dueño |
 | H.58 | Las 119 preguntas del barrido de la Oleada 0 (`docs/archive/verificacion/claims-2026-10-16.md`, «Escalados»), con la opción recomendada primero | Dueño |
