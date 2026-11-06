@@ -1,0 +1,1980 @@
+From 98bb0d7a16ecd6a7f08c7b48e6efc60e34b3418a Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Fri, 6 Nov 2026 16:18:41 +0000
+Subject: [PATCH 1/2] docs(contenido): indexa react-dev (CC BY 4.0) como fuente
+ de track14 (37.6)
+
+Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01MaG41mZH1mccVcj8t7Sxev
+---
+ content/sources/index.json | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
+
+diff --git a/content/sources/index.json b/content/sources/index.json
+index f611399..23016ff 100644
+--- a/content/sources/index.json
++++ b/content/sources/index.json
+@@ -733,5 +733,15 @@
+     "verified_date": "2026-10-30",
+     "sha": "07cb73d6c6380414eecd040ba5e14c1c94d48b66",
+     "notes": "Microsoft Entra (fundamentos de identidad). LICENSE del repo = MIT, leído en raw y en el clon del 2026-10-30. Fuente de AZ-900 (lote 4, ADR-85)."
++  },
++  {
++    "url": "https://github.com/reactjs/react.dev",
++    "name": "react-dev",
++    "license": "CC BY 4.0 (contenido)",
++    "spdx": "CC-BY-4.0",
++    "mark": "reusar",
++    "verified_date": "2026-11-06",
++    "sha": "2e6dca162985d438d7a834b339d89177cf0a92b9",
++    "notes": "Licencia leída en LICENSE-DOCS.md del clon (Attribution 4.0 International) por scripts/corpus. Fuente de track14 (37.6, skills de estado y memoización)."
+   }
+ ]
+-- 
+2.43.0
+
+
+From 64ac62c5fb6c01e2b7745bf707769d07c6d48500 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Fri, 6 Nov 2026 17:47:13 +0000
+Subject: [PATCH 2/2] =?UTF-8?q?feat(contenido):=20track14=20a=2032=20skill?=
+ =?UTF-8?q?s=20(37.6)=20=E2=80=94=20mod1407=20y=20mod1408,=2080=20pregunta?=
+ =?UTF-8?q?s,=208=20lecciones,=208=20t=C3=A9rminos?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+mod1407 «Web platform APIs» (URL, fetch, JSON/structuredClone, regex) y mod1408
+«Calidad, estado y rendimiento» (tests, inmutabilidad, reducers, memoización).
+33 js_exec con salida ejecutada en node y en un Worker de Chromium.
+Cifras compartidas (ARCHITECTURE, CATALOGO §1, catalog.ts, ledger) sin tocar.
+
+Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01MaG41mZH1mccVcj8t7Sxev
+---
+ content/curriculum/tracks.json                |  60 +-
+ content/glossary/track14.json                 |  74 +-
+ content/lessons/track14/l140701.json          |  13 +
+ content/lessons/track14/l140702.json          |  13 +
+ content/lessons/track14/l140703.json          |  13 +
+ content/lessons/track14/l140704.json          |  13 +
+ content/lessons/track14/l140801.json          |  13 +
+ content/lessons/track14/l140802.json          |  13 +
+ content/lessons/track14/l140803.json          |  13 +
+ content/lessons/track14/l140804.json          |  13 +
+ .../questions/track14_frontend/mod1407.json   | 780 ++++++++++++++++++
+ .../questions/track14_frontend/mod1408.json   | 771 +++++++++++++++++
+ content/sources/index.json                    |   3 +-
+ 13 files changed, 1789 insertions(+), 3 deletions(-)
+ create mode 100644 content/lessons/track14/l140701.json
+ create mode 100644 content/lessons/track14/l140702.json
+ create mode 100644 content/lessons/track14/l140703.json
+ create mode 100644 content/lessons/track14/l140704.json
+ create mode 100644 content/lessons/track14/l140801.json
+ create mode 100644 content/lessons/track14/l140802.json
+ create mode 100644 content/lessons/track14/l140803.json
+ create mode 100644 content/lessons/track14/l140804.json
+ create mode 100644 content/questions/track14_frontend/mod1407.json
+ create mode 100644 content/questions/track14_frontend/mod1408.json
+
+diff --git a/content/curriculum/tracks.json b/content/curriculum/tracks.json
+index d03fd5d..1c88c1f 100644
+--- a/content/curriculum/tracks.json
++++ b/content/curriculum/tracks.json
+@@ -3010,6 +3010,64 @@
+               "name_en": "Proxy, Reflect and metaprogramming"
+             }
+           ]
++        },
++        {
++          "id": "mod1407",
++          "name_es": "APIs de la plataforma web",
++          "name_en": "Web platform APIs",
++          "order": 7,
++          "level": 3,
++          "skills": [
++            {
++              "id": "sk140701",
++              "name_es": "URL y URLSearchParams",
++              "name_en": "URL and URLSearchParams"
++            },
++            {
++              "id": "sk140702",
++              "name_es": "Request, Response y Headers de fetch",
++              "name_en": "Fetch Request, Response and Headers"
++            },
++            {
++              "id": "sk140703",
++              "name_es": "JSON y structuredClone",
++              "name_en": "JSON and structuredClone"
++            },
++            {
++              "id": "sk140704",
++              "name_es": "Expresiones regulares",
++              "name_en": "Regular expressions"
++            }
++          ]
++        },
++        {
++          "id": "mod1408",
++          "name_es": "Calidad, estado y rendimiento",
++          "name_en": "Quality, state and performance",
++          "order": 8,
++          "level": 3,
++          "skills": [
++            {
++              "id": "sk140801",
++              "name_es": "Pruebas unitarias y aserciones",
++              "name_en": "Unit testing and assertions"
++            },
++            {
++              "id": "sk140802",
++              "name_es": "Actualizaciones inmutables y funciones puras",
++              "name_en": "Immutable updates and pure functions"
++            },
++            {
++              "id": "sk140803",
++              "name_es": "Reducers",
++              "name_en": "Reducers"
++            },
++            {
++              "id": "sk140804",
++              "name_es": "Memoización y coste de recálculo",
++              "name_en": "Memoization and recomputation cost"
++            }
++          ]
+         }
+       ]
+     },
+@@ -6785,4 +6843,4 @@
+       ]
+     }
+   ]
+-}
++}
+\ No newline at end of file
+diff --git a/content/glossary/track14.json b/content/glossary/track14.json
+index 0cb39f5..591c010 100644
+--- a/content/glossary/track14.json
++++ b/content/glossary/track14.json
+@@ -362,5 +362,77 @@
+     "source": "MDN Web Docs — Proxy: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Proxy",
+     "track_id": "track14",
+     "id": "gl14_40"
++  },
++  {
++    "term_es": "URLSearchParams",
++    "term_en": "URLSearchParams",
++    "definition_es": "Objeto que lee y modifica los pares nombre-valor de la consulta de una dirección. Al cambiarlo desde `url.searchParams`, la dirección se actualiza sola.",
++    "definition_en": "An object that reads and edits the name-value pairs in an address's query. Changing it through `url.searchParams` updates the address automatically.",
++    "source": "URL — https://nodejs.org/api/url.html",
++    "track_id": "track14",
++    "id": "gl14_41"
++  },
++  {
++    "term_es": "Objeto Headers",
++    "term_en": "Headers object",
++    "definition_es": "Colección de pares nombre-valor que representa las cabeceras HTTP de una petición o respuesta de fetch. Normaliza los nombres a minúsculas y compara sin distinguir mayúsculas.",
++    "definition_en": "A collection of name-value pairs representing the HTTP headers of a fetch request or response. It lowercases names and matches them case-insensitively.",
++    "source": "Headers — https://developer.mozilla.org/en-US/docs/Web/API/Headers",
++    "track_id": "track14",
++    "id": "gl14_42"
++  },
++  {
++    "term_es": "Copia profunda",
++    "term_en": "Deep copy",
++    "definition_es": "Duplicado de un valor en el que los objetos anidados también se copian, de modo que cambiar la copia no altera el original. En JavaScript se obtiene con `structuredClone()`.",
++    "definition_en": "A duplicate of a value in which nested objects are copied too, so changing the copy does not alter the original. In JavaScript you get one with `structuredClone()`.",
++    "source": "Window: structuredClone() method — https://developer.mozilla.org/en-US/docs/Web/API/Window/structuredClone",
++    "track_id": "track14",
++    "id": "gl14_43"
++  },
++  {
++    "term_es": "Indicador (flag)",
++    "term_en": "Regex flag",
++    "definition_es": "Letra opcional que se escribe tras la barra final de una expresión regular, como `g`, `i` o `m`, y modifica cómo se busca. Es parte de la expresión y no puede cambiarse después.",
++    "definition_en": "An optional letter written after the closing slash of a regular expression, such as `g`, `i` or `m`, that changes how searching works. It belongs to the expression and cannot be changed later.",
++    "source": "Regular expressions — https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Regular_expressions",
++    "track_id": "track14",
++    "id": "gl14_44"
++  },
++  {
++    "term_es": "Aserción",
++    "term_en": "Assertion",
++    "definition_es": "Comprobación dentro de una prueba que verifica que un valor o comportamiento es el esperado. Si no se cumple, lanza un error y la prueba falla.",
++    "definition_en": "A check inside a test that verifies a value or behavior is the expected one. If it does not hold, it throws an error and the test fails.",
++    "source": "Assert — https://nodejs.org/api/assert.html",
++    "track_id": "track14",
++    "id": "gl14_45"
++  },
++  {
++    "term_es": "Inmutabilidad",
++    "term_en": "Immutability",
++    "definition_es": "Práctica de no modificar un valor existente, sino crear uno nuevo con los cambios. Permite detectar cambios comparando referencias y conservar los estados anteriores intactos.",
++    "definition_en": "The practice of never modifying an existing value and creating a new one with the changes instead. It lets you detect changes by comparing references and keeps earlier states intact.",
++    "source": "Updating Objects in State — https://react.dev/learn/updating-objects-in-state",
++    "track_id": "track14",
++    "id": "gl14_46"
++  },
++  {
++    "term_es": "Reducer",
++    "term_en": "Reducer",
++    "definition_es": "Función que recibe el estado actual y una acción, y devuelve el siguiente estado, reuniendo en un solo lugar la lógica de actualización. Debe ser pura: mismas entradas, misma salida.",
++    "definition_en": "A function that takes the current state and an action and returns the next state, gathering the update logic in one place. It must be pure: same inputs, same output.",
++    "source": "Extracting State Logic into a Reducer — https://react.dev/learn/extracting-state-logic-into-a-reducer",
++    "track_id": "track14",
++    "id": "gl14_47"
++  },
++  {
++    "term_es": "Memoización",
++    "term_en": "Memoization",
++    "definition_es": "Técnica que guarda el resultado de un cálculo para reutilizarlo mientras sus dependencias no cambian, evitando repetir trabajo en cada renderizado.",
++    "definition_en": "A technique that stores the result of a calculation and reuses it while its dependencies stay the same, avoiding repeated work on every render.",
++    "source": "useMemo — https://react.dev/reference/react/useMemo",
++    "track_id": "track14",
++    "id": "gl14_48"
+   }
+-]
++]
+\ No newline at end of file
+diff --git a/content/lessons/track14/l140701.json b/content/lessons/track14/l140701.json
+new file mode 100644
+index 0000000..59af90e
+--- /dev/null
++++ b/content/lessons/track14/l140701.json
+@@ -0,0 +1,13 @@
++{
++  "id": "l140701",
++  "skill_id": "sk140701",
++  "language": "javascript",
++  "executable": false,
++  "title_es": "Leer y modificar direcciones con URL",
++  "title_en": "Reading and editing addresses with URL",
++  "body_es": "La clase `URL` descompone una dirección en partes accesibles mediante propiedades como `protocol`, `hostname`, `port`, `pathname`, `search` y `hash`. Cada una sirve para leer y para escribir: al asignar un valor, el objeto reconstruye su cadena completa, que se obtiene con `href` o `toString()`.\n\nLos cambios no siempre se aplican de forma literal. Si asignas un puerto que es el habitual del protocolo, el campo `port` queda vacío. Si el valor no es válido, algunas propiedades lo ignoran sin avisar. Y si construyes un `URL` con una entrada relativa, necesitas indicar una base; de lo contrario se lanza un `TypeError`. Para comprobarlo sin excepciones existen `URL.canParse()` y `URL.parse()`.\n\nPara la parte de consulta está `searchParams`, un objeto `URLSearchParams` enlazado a la dirección. Con `append()` añades pares, con `set()` reemplazas el valor de un nombre, con `get()` y `getAll()` consultas, y con `delete()` eliminas. Cada modificación se refleja de inmediato en `search` y en `href`, y la codificación porcentual de los caracteres especiales corre por su cuenta.\n\nAsí te ahorras concatenar cadenas a mano, una fuente habitual de errores con espacios, símbolos y parámetros repetidos.",
++  "body_en": "The `URL` class splits an address into parts you can reach through properties such as `protocol`, `hostname`, `port`, `pathname`, `search` and `hash`. Each one works for reading and for writing: when you assign a value, the object rebuilds its full string, which you obtain with `href` or `toString()`.\n\nChanges are not always applied literally. If you assign a port that is the usual one for the protocol, the `port` field becomes empty. If a value is not valid, some properties silently ignore it. And if you build a `URL` from a relative input, you must supply a base; otherwise a `TypeError` is thrown. To test this without exceptions there are `URL.canParse()` and `URL.parse()`.\n\nFor the query portion there is `searchParams`, a `URLSearchParams` object bound to the address. With `append()` you add pairs, with `set()` you replace the value of a name, with `get()` and `getAll()` you look values up, and with `delete()` you remove them. Every modification shows up at once in `search` and in `href`, and percent-encoding of special characters happens on its own.\n\nThat spares you from joining strings by hand, a common source of bugs with spaces, symbols and repeated parameters.",
++  "example_code": "const u = new URL('https://example.org/shop?color=red');\nu.searchParams.append('size', 'M');\nu.searchParams.set('color', 'blue');\nu.pathname = '/store';\nconsole.log(u.href);\nconsole.log(u.searchParams.get('size'));",
++  "example_output": "https://example.org/store?color=blue&size=M\nM",
++  "source": "URL — https://nodejs.org/api/url.html"
++}
+\ No newline at end of file
+diff --git a/content/lessons/track14/l140702.json b/content/lessons/track14/l140702.json
+new file mode 100644
+index 0000000..cb7daf0
+--- /dev/null
++++ b/content/lessons/track14/l140702.json
+@@ -0,0 +1,13 @@
++{
++  "id": "l140702",
++  "skill_id": "sk140702",
++  "language": "javascript",
++  "executable": false,
++  "title_es": "Headers, Request y Response en fetch",
++  "title_en": "Headers, Request and Response in fetch",
++  "body_es": "Los objetos `Headers` representan las cabeceras HTTP de una petición o de una respuesta en la API Fetch. Se crean con `new Headers()`, que acepta un objeto literal, una lista de pares nombre-valor o incluso otro `Headers` del que copiar los datos. También los obtienes ya hechos desde `Request.headers` y `Response.headers`.\n\nFrente a un objeto normal, `Headers` convierte los nombres a minúsculas, recorta los espacios sobrantes de los valores y compara los nombres sin distinguir mayúsculas. Con `append()` añades un valor sin perder los anteriores, de modo que `get()` los devuelve unidos por comas; con `set()` sustituyes lo que hubiera. Al recorrer el objeto con `for...of`, `keys()`, `values()` o `forEach()`, las entradas salen ordenadas alfabéticamente.\n\nNo todos los `Headers` se pueden modificar. Los de una `Response` que llega desde `fetch()` son inmutables, y cualquier intento de cambiarlos lanza un `TypeError`. Los de un `Request` o de una respuesta construida a mano admiten cambios, pero el navegador se reserva ciertos nombres prohibidos; por eso `Set-Cookie` nunca llega al código del frontend.\n\nRecuerda además que el cuerpo de un `Request` o de un `Response` se consume una sola vez. Si necesitas leerlo dos veces, llama a `clone()` antes de la primera lectura y trabaja con cada copia por separado.",
++  "body_en": "`Headers` objects represent the HTTP headers of a request or a response in the Fetch API. You create one with `new Headers()`, which accepts an object literal, a list of name-value pairs, or even another `Headers` to copy from. You also get ready-made ones from `Request.headers` and `Response.headers`.\n\nUnlike a plain object, `Headers` lowercases names, trims stray whitespace from values, and matches names without regard to case. `append()` adds a value while keeping the earlier ones, so `get()` returns them joined with commas; `set()` replaces whatever was there. When you walk through the object with `for...of`, `keys()`, `values()` or `forEach()`, the entries come out sorted alphabetically.\n\nNot every `Headers` can be changed. Those of a `Response` that arrives from `fetch()` are immutable, and any attempt to change them throws a `TypeError`. Those of a `Request` or of a hand-built response accept changes, but the browser reserves certain forbidden names for itself; that is why `Set-Cookie` never reaches frontend code.\n\nAlso remember that the body of a `Request` or a `Response` can be consumed only once. If you need to read it twice, call `clone()` before the first read and work with each copy separately.",
++  "example_code": "const h = new Headers({ \"Content-Type\": \"text/xml\" });\nh.append(\"Accept\", \"text/html\");\nh.append(\"Accept\", \"text/plain\");\nconsole.log(h.get(\"accept\"));\nconsole.log([...h.keys()].join(\",\"));",
++  "example_output": "text/html, text/plain\naccept,content-type",
++  "source": "Headers — https://developer.mozilla.org/en-US/docs/Web/API/Headers"
++}
+\ No newline at end of file
+diff --git a/content/lessons/track14/l140703.json b/content/lessons/track14/l140703.json
+new file mode 100644
+index 0000000..e62c1f8
+--- /dev/null
++++ b/content/lessons/track14/l140703.json
+@@ -0,0 +1,13 @@
++{
++  "id": "l140703",
++  "skill_id": "sk140703",
++  "language": "javascript",
++  "executable": false,
++  "title_es": "JSON y structuredClone: serializar y copiar datos",
++  "title_en": "JSON and structuredClone: serializing and copying data",
++  "body_es": "JSON es un formato de texto para intercambiar datos, y en JavaScript lo manejas con el objeto `JSON`, que solo tiene métodos estáticos. `JSON.stringify()` convierte un valor en texto y `JSON.parse()` hace el camino inverso. Ambos tienen reglas estrictas: las claves y las cadenas van entre comillas dobles, no se permiten comas finales y no existe `undefined`.\n\nAl serializar, `JSON.stringify()` descarta lo que JSON no puede expresar. Las propiedades con `undefined`, funciones o símbolos se omiten en los objetos y se vuelven `null` dentro de los arreglos. Un `Map` o un `Set` se convierte en `{}`, porque solo se visitan las propiedades propias enumerables. Un valor `BigInt` o una referencia circular lanzan un error, y un método `toJSON()` te permite decidir qué se serializa.\n\nPara personalizar el proceso existen el `replacer` de `stringify` y el `reviver` de `parse`. Este último recibe `key`, `value` y `context`; si devuelve `undefined`, la propiedad se elimina. Con `JSON.rawJSON()` puedes insertar texto JSON exacto, útil para enteros enormes.\n\nMucha gente copia objetos con `JSON.parse(JSON.stringify(obj))`, pero pierde tipos y falla con ciclos. `structuredClone()` hace una copia profunda real, admite referencias circulares y puede transferir objetos como un `ArrayBuffer`, que queda inutilizable en el original. Si lanzas algo no clonable, obtienes un `DataCloneError`.",
++  "body_en": "JSON is a text format for exchanging data, and in JavaScript you work with it through the `JSON` object, which only has static methods. `JSON.stringify()` turns a value into text and `JSON.parse()` does the reverse. Both follow strict rules: keys and strings use double quotes, trailing commas are not allowed, and `undefined` does not exist.\n\nWhen serializing, `JSON.stringify()` drops whatever JSON cannot express. Properties holding `undefined`, functions or symbols are skipped in objects and become `null` inside arrays. A `Map` or a `Set` turns into `{}`, because only enumerable own properties are visited. A `BigInt` value or a circular reference throws an error, and a `toJSON()` method lets you decide what gets serialized.\n\nTo customize the process there is the `replacer` of `stringify` and the `reviver` of `parse`. The latter receives `key`, `value` and `context`; if it returns `undefined`, the property is removed. With `JSON.rawJSON()` you can inject exact JSON text, which helps with huge integers.\n\nMany people copy objects with `JSON.parse(JSON.stringify(obj))`, but that loses types and fails on cycles. `structuredClone()` makes a genuine deep copy, supports circular references and can transfer objects such as an `ArrayBuffer`, which becomes unusable in the original. If you pass something that cannot be cloned, you get a `DataCloneError`.",
++  "example_code": "const state = { tags: new Set([\"a\"]), note: undefined, list: [1, undefined] };\nconsole.log(JSON.stringify(state));\n\nconst loop = { name: \"x\" };\nloop.self = loop;\nconst copy = structuredClone(loop);\nconsole.log(copy.self === copy);",
++  "example_output": "{\"tags\":{},\"list\":[1,null]}\ntrue",
++  "source": "JSON.stringify() — https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/JSON/stringify"
++}
+\ No newline at end of file
+diff --git a/content/lessons/track14/l140704.json b/content/lessons/track14/l140704.json
+new file mode 100644
+index 0000000..bf38c20
+--- /dev/null
++++ b/content/lessons/track14/l140704.json
+@@ -0,0 +1,13 @@
++{
++  "id": "l140704",
++  "skill_id": "sk140704",
++  "language": "javascript",
++  "executable": false,
++  "title_es": "Indicadores y lastIndex",
++  "title_en": "Flags and lastIndex",
++  "body_es": "Una expresión regular describe un patrón de texto, y los indicadores (flags) que se escriben tras la barra final cambian cómo se aplica. Los más usados son `g` para buscar todas las coincidencias, `i` para ignorar mayúsculas, `m` para que `^` y `$` actúen en cada línea y `s` para que el punto abarque saltos de línea. Los indicadores forman parte de la expresión: no se pueden añadir ni quitar después de crearla.\n\nCon `g` aparece un detalle importante: el objeto recuerda dónde terminó su última coincidencia en la propiedad `lastIndex`. Cada llamada a `exec()` empieza a buscar desde esa posición y, si encuentra algo, deja `lastIndex` justo después. Cuando ya no quedan coincidencias, `exec()` devuelve `null` y `lastIndex` vuelve a 0. Por eso un bucle con `exec()` recorre las coincidencias una a una, siempre que la expresión viva en una variable fuera de la condición del bucle.\n\nSi solo necesitas los textos coincidentes, `String.prototype.match()` con `g` los entrega todos juntos en un arreglo, aunque sin sus posiciones. Por su parte, `matchAll()` ofrece un recorrido más seguro que el bucle manual, porque no depende de que gestiones `lastIndex` tú mismo.\n\nRegla práctica: elige `exec()` cuando necesites la posición o los grupos de cada coincidencia, y `match()` o `matchAll()` cuando te baste con el resultado. Y recuerda que reutilizar una misma expresión con `g` sobre otra cadena arrastra el `lastIndex` anterior.",
++  "body_en": "A regular expression describes a text pattern, and the flags written after the closing slash change how that pattern is applied. The most common ones are `g` to find every match, `i` to ignore letter case, `m` so `^` and `$` work on each line, and `s` so the dot also crosses line breaks. Flags are part of the expression itself: you cannot add or remove them once it exists.\n\nWith `g` there is an important detail: the object remembers where its last match ended in the `lastIndex` property. Each call to `exec()` starts searching from that position and, when it finds something, leaves `lastIndex` right after it. When no matches remain, `exec()` returns `null` and `lastIndex` goes back to 0. That is why a loop around `exec()` can walk through the matches one by one, as long as the expression lives in a variable outside the loop condition.\n\nIf you only need the matched texts, `String.prototype.match()` with `g` hands them all back in one array, though without their positions. Meanwhile, `matchAll()` gives a safer way to iterate than the manual loop, because it does not rely on you managing `lastIndex` yourself.\n\nRule of thumb: pick `exec()` when you need the position or the groups of each match, and `match()` or `matchAll()` when the result is enough. And remember that reusing one `g` expression on a different string carries over the previous `lastIndex`.",
++  "example_code": "const re = /\\w+/g;\nconst str = \"fee fi fo fum\";\nfor (let i = 0; i < 3; i++) {\n  const m = re.exec(str);\n  console.log(m[0], re.lastIndex);\n}",
++  "example_output": "fee 3\nfi 6\nfo 9",
++  "source": "Regular expressions — https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Regular_expressions"
++}
+\ No newline at end of file
+diff --git a/content/lessons/track14/l140801.json b/content/lessons/track14/l140801.json
+new file mode 100644
+index 0000000..694d418
+--- /dev/null
++++ b/content/lessons/track14/l140801.json
+@@ -0,0 +1,13 @@
++{
++  "id": "l140801",
++  "skill_id": "sk140801",
++  "language": "javascript",
++  "executable": false,
++  "title_es": "Aserciones: comprobar lo esperado",
++  "title_en": "Assertions: checking what you expect",
++  "body_es": "Una prueba unitaria ejecuta una pieza pequeña de código y comprueba que el resultado es el esperado. Esa comprobación se llama aserción: si la condición se cumple no ocurre nada, y si falla se lanza un error que el ejecutor de pruebas registra como fallo.\n\nEl módulo `node:assert` ofrece dos modos. En el modo estricto, los métodos laxos se comportan como sus equivalentes estrictos, y los mensajes de error de objetos muestran una diferencia legible. En el modo heredado, `assert.deepEqual()` compara los valores primitivos con el operador `==`, lo que da resultados sorprendentes: `'+00000000'` se considera igual a `false`. Por eso conviene preferir `assert.strictEqual()` y `assert.deepStrictEqual()`.\n\nLa igualdad estricta se decide con `Object.is()`. Así, `NaN` es igual a `NaN`, aunque `NaN === NaN` sea falso, y `0` no es igual a `-0`. En la comparación profunda, el orden de las propiedades de un objeto no importa, y tampoco el de las claves de un `Map` o los elementos de un `Set`.\n\nTodas las aserciones aceptan un `message` opcional. Si es una cadena, se usa tal cual; si es una instancia de `Error`, se lanza esa instancia en lugar de un `AssertionError`; si es una función, solo se invoca cuando la aserción falla.\n\nPara comprobar que algo falla a propósito, `assert.throws()` ejecuta una función y valida el error lanzado con una clase, una expresión regular, un objeto o una función de validación.",
++  "body_en": "A unit test runs a small piece of code and checks that the result matches what you expect. That check is called an assertion: when the condition holds nothing happens, and when it does not, an error is thrown that the test runner records as a failure.\n\nThe `node:assert` module offers two modes. In strict mode, the loose methods behave like their strict counterparts, and error messages for objects show a readable diff. In legacy mode, `assert.deepEqual()` compares primitive values with the `==` operator, which gives surprising results: `'+00000000'` is considered equal to `false`. That is why `assert.strictEqual()` and `assert.deepStrictEqual()` are the better choice.\n\nStrict equality is decided by `Object.is()`. So `NaN` equals `NaN`, even though `NaN === NaN` is false, and `0` does not equal `-0`. In deep comparison, the order of an object's properties does not matter, and neither does the order of a `Map`'s keys or a `Set`'s items.\n\nEvery assertion accepts an optional `message`. A string is used as it is; an `Error` instance is thrown itself instead of an `AssertionError`; a function is called only when the assertion fails.\n\nTo check that something fails on purpose, `assert.throws()` runs a function and validates the thrown error against a class, a regular expression, an object, or a validation function.",
++  "example_code": "function check(cond, msg) {\n  if (!cond) throw new Error(msg);\n}\ntry {\n  check(1 === 2, 'no coincide');\n} catch (e) {\n  console.log(String(e));\n}\nconsole.log(Object.is(NaN, NaN), NaN === NaN);",
++  "example_output": "Error: no coincide\ntrue false",
++  "source": "Assert — https://nodejs.org/api/assert.html"
++}
+\ No newline at end of file
+diff --git a/content/lessons/track14/l140802.json b/content/lessons/track14/l140802.json
+new file mode 100644
+index 0000000..7749381
+--- /dev/null
++++ b/content/lessons/track14/l140802.json
+@@ -0,0 +1,13 @@
++{
++  "id": "l140802",
++  "skill_id": "sk140802",
++  "language": "javascript",
++  "executable": false,
++  "title_es": "Actualizaciones inmutables y funciones puras",
++  "title_en": "Immutable updates and pure functions",
++  "body_es": "Una función pura cumple dos condiciones: con los mismos argumentos devuelve siempre el mismo resultado, y no modifica nada que existiera antes de ser llamada. Solo calcula. Esa disciplina vuelve predecible el código, porque la salida depende únicamente de lo que recibe.\n\nLa misma idea se aplica a los datos. Un número, una cadena o un booleano no pueden alterarse: cuando \"cambian\", en realidad se sustituye el valor por otro. Los objetos y los arrays sí admiten mutación, pero conviene tratarlos como de solo lectura y construir una copia nueva con los cambios. Para ello sirven el operador `...` y los métodos que devuelven un array nuevo, como `map`, `filter` y `slice`. En cambio, `push`, `splice`, `sort` o `reverse` alteran el original, así que solo se usan sobre una copia propia.\n\nLa copia con `...` es superficial: duplica únicamente el primer nivel. Si el dato está anidado, hay que copiar cada nivel desde el punto que cambia hasta la raíz, porque los objetos internos son valores independientes a los que pueden apuntar otras variables. Modificar un objeto que acabas de crear es inocuo, ya que nadie más lo referencia todavía.\n\nCon este estilo, comprobar si algo cambió se reduce a comparar referencias con `===`, los estados anteriores siguen intactos para deshacer o depurar, y los fallos por datos compartidos se vuelven mucho menos probables.",
++  "body_en": "A pure function meets two conditions: given the same arguments it always returns the same result, and it does not modify anything that existed before the call. It only calculates. This discipline makes code predictable, because the output depends solely on what the function receives.\n\nThe same idea applies to data. A number, a string or a boolean cannot be altered: when it \"changes\", the value is simply replaced by another one. Objects and arrays do allow mutation, but it is better to treat them as read-only and build a fresh copy that carries the changes. The `...` operator and methods that return a new array, such as `map`, `filter` and `slice`, are the tools for that. By contrast, `push`, `splice`, `sort` and `reverse` alter the original, so use them only on a copy you own.\n\nCopying with `...` is shallow: it duplicates the first level only. When the data is nested, you must copy each level from the point that changes up to the root, because inner objects are independent values that other variables may point to. Changing an object you have just created is harmless, since nothing else references it yet.\n\nWith this style, checking whether something changed comes down to comparing references with `===`, earlier states stay intact for undo or debugging, and bugs caused by shared data become much less likely.",
++  "example_code": "const person = { name: 'Ana', city: { name: 'Lima' } };\nconst moved = { ...person, city: { ...person.city, name: 'Quito' } };\nconsole.log(person.city.name, moved.city.name);\nconsole.log(person === moved, person.name === moved.name);",
++  "example_output": "Lima Quito\nfalse true",
++  "source": "Updating Objects in State — https://react.dev/learn/updating-objects-in-state ; Keeping Components Pure — https://react.dev/learn/keeping-components-pure"
++}
+\ No newline at end of file
+diff --git a/content/lessons/track14/l140803.json b/content/lessons/track14/l140803.json
+new file mode 100644
+index 0000000..a8c8e0d
+--- /dev/null
++++ b/content/lessons/track14/l140803.json
+@@ -0,0 +1,13 @@
++{
++  "id": "l140803",
++  "skill_id": "sk140803",
++  "language": "javascript",
++  "executable": false,
++  "title_es": "Reducers: centralizar la lógica de estado",
++  "title_en": "Reducers: centralizing state logic",
++  "body_es": "Cuando un componente acumula muchas actualizaciones de estado repartidas entre varios manejadores de eventos, resulta difícil ver de un vistazo todas las formas en que cambia. Un reducer resuelve ese problema: es una función que reúne esa lógica en un único lugar, fuera del componente.\n\nUn reducer recibe dos argumentos, el estado actual y un objeto de acción, y devuelve el siguiente estado. Los manejadores de eventos dejan de decidir cómo se modifica el estado y solo informan de lo que hizo la persona usuaria mediante `dispatch`, por ejemplo `dispatch({ type: 'added', id: 1 })`. Por convención, el campo `type` es un texto que describe lo ocurrido.\n\nEl nombre viene de la operación `reduce()` de los arreglos, que toma el resultado acumulado y el elemento actual para producir el siguiente resultado. En React sucede lo mismo: el reducer toma el estado hasta ese momento y la acción, y devuelve el nuevo estado. En un componente se conecta con `useReducer(reducer, estadoInicial)`, que devuelve el estado y la función `dispatch`.\n\nDos reglas ayudan a escribir buenos reducers. Primero, deben ser puros: con las mismas entradas producen la misma salida, no envían peticiones ni programan temporizadores, y actualizan objetos y arreglos sin mutarlos. Segundo, cada acción describe una sola interacción, aunque cambie varios datos a la vez. Además, como el reducer no depende del componente, se puede probar de forma aislada.",
++  "body_en": "When a component piles up many state updates spread across several event handlers, it becomes hard to see at a glance every way its state can change. A reducer solves that problem: it is a function that gathers all of that logic in a single place, outside the component.\n\nA reducer receives two arguments, the current state and an action object, and returns the next state. Event handlers stop deciding how state is modified and only report what the user did through `dispatch`, for example `dispatch({ type: 'added', id: 1 })`. By convention, the `type` field is a string that describes what happened.\n\nThe name comes from the array `reduce()` operation, which takes the accumulated result and the current item to produce the next result. React works the same way: the reducer takes the state so far and the action, and returns the new state. In a component you wire it up with `useReducer(reducer, initialState)`, which gives back the state and the `dispatch` function.\n\nTwo rules help you write good reducers. First, they must be pure: the same inputs give the same output, they send no requests or timers, and they update objects and arrays without mutating them. Second, each action describes a single interaction, even if it changes several pieces of data at once. Also, because a reducer does not depend on the component, you can test it in isolation.",
++  "example_code": "function cartReducer(total, action) {\n  switch (action.type) {\n    case 'added': { return total + action.price; }\n    case 'removed': { return total - action.price; }\n    default: { throw Error('Unknown action: ' + action.type); }\n  }\n}\nconst actions = [{ type: 'added', price: 10 }, { type: 'added', price: 5 }, { type: 'removed', price: 10 }];\nconsole.log(actions.reduce(cartReducer, 0));",
++  "example_output": "5",
++  "source": "Extracting State Logic into a Reducer — https://react.dev/learn/extracting-state-logic-into-a-reducer"
++}
+\ No newline at end of file
+diff --git a/content/lessons/track14/l140804.json b/content/lessons/track14/l140804.json
+new file mode 100644
+index 0000000..e516458
+--- /dev/null
++++ b/content/lessons/track14/l140804.json
+@@ -0,0 +1,13 @@
++{
++  "id": "l140804",
++  "skill_id": "sk140804",
++  "language": "javascript",
++  "executable": false,
++  "title_es": "Memoización y coste de recálculo",
++  "title_en": "Memoization and recomputation cost",
++  "body_es": "La memoización consiste en guardar el resultado de un cálculo para reutilizarlo mientras las entradas no cambian. En React, `useMemo` lo hace entre renderizados: recibe una función de cálculo y una lista de dependencias, y solo vuelve a ejecutar la función si alguna dependencia es distinta según `Object.is`. Si todas coinciden, devuelve el valor guardado.\n\nConviene tener claro para qué sirve. `useMemo` no acelera el primer renderizado; solo ahorra trabajo en las actualizaciones. Además, la mayoría de los cálculos son baratos: compensa cuando recorres miles de objetos o cuando una medición con `console.time` muestra un coste apreciable.\n\nHay un segundo motivo, menos evidente. Un objeto, un arreglo o una función creados en el cuerpo del componente son nuevos en cada renderizado. Si los pasas como prop a un componente envuelto en `memo`, o los usas como dependencia de otro Hook, la comparación siempre indica que cambiaron y la optimización se pierde. Guardar el valor con `useMemo`, o la función con `useCallback`, conserva la misma referencia mientras las dependencias no varíen.\n\nPor último, la caché es solo una optimización: React puede descartarla. Tu código debe funcionar igual sin ella, y muchas veces es mejor eliminar la dependencia, por ejemplo creando el objeto dentro del Effect. El ejemplo simula la idea: la función se ejecuta únicamente cuando cambian las dependencias.",
++  "body_en": "Memoization means keeping the result of a calculation so you can reuse it while its inputs stay the same. In React, `useMemo` does this across renders: it takes a calculation function and a list of dependencies, and it only runs the function again if some dependency differs according to `Object.is`. If all of them match, it hands back the stored value.\n\nIt helps to be clear about its purpose. `useMemo` does not speed up the first render; it only saves work on updates. Also, most calculations are cheap: it pays off when you loop over thousands of objects, or when a `console.time` measurement shows a noticeable cost.\n\nThere is a second, less obvious reason. An object, array or function created in the component body is brand new on every render. If you pass it as a prop to a component wrapped in `memo`, or use it as a dependency of another Hook, the comparison always reports a change and the optimization is lost. Storing the value with `useMemo`, or the function with `useCallback`, keeps the same reference as long as the dependencies do not vary.\n\nFinally, the cache is only an optimization: React may discard it. Your code must behave the same without it, and often the better move is to remove the dependency, for example by creating the object inside the Effect. The example simulates the idea: the function runs only when the dependencies change.",
++  "example_code": "let runs = 0, lastDeps, lastValue;\nfunction memo(calc, deps) {\n  const same = lastDeps && deps.every((d, i) => Object.is(d, lastDeps[i]));\n  if (!same) { runs++; lastValue = calc(); lastDeps = deps; }\n  return lastValue;\n}\nmemo(() => 'a', [1, 'all']); memo(() => 'a', [1, 'all']); memo(() => 'b', [1, 'done']);\nconsole.log(runs);",
++  "example_output": "2",
++  "source": "useMemo — https://react.dev/reference/react/useMemo"
++}
+\ No newline at end of file
+diff --git a/content/questions/track14_frontend/mod1407.json b/content/questions/track14_frontend/mod1407.json
+new file mode 100644
+index 0000000..e277846
+--- /dev/null
++++ b/content/questions/track14_frontend/mod1407.json
+@@ -0,0 +1,780 @@
++{
++  "questions": [
++    {
++      "id": "q140701js001",
++      "skill_id": "sk140701",
++      "type": "js_exec",
++      "question_es": "Cambiar `hostname` no toca el puerto de la dirección. Completa el código para que imprima la dirección resultante.\n\n```js\nconst u = new URL('https://example.org:81/foo');\nu.hostname = 'example.com';\nconsole.log(___);\n```",
++      "question_en": "Changing `hostname` leaves the address's port alone. Complete the code so it prints the resulting address.\n\n```js\nconst u = new URL('https://example.org:81/foo');\nu.hostname = 'example.com';\nconsole.log(___);\n```",
++      "code": "const u = new URL('https://example.org:81/foo');\nu.hostname = 'example.com';\nconsole.log(___);",
++      "blank": "u.href",
++      "correct_answer_es": "https://example.com:81/foo",
++      "correct_answer_en": "https://example.com:81/foo",
++      "explanation_es": "Asignar `hostname` solo reemplaza el nombre del servidor; el puerto 81 se conserva. `href` devuelve la cadena completa ya actualizada.",
++      "explanation_en": "Assigning `hostname` swaps only the server name; port 81 stays. `href` gives back the full, updated string.",
++      "source": "URL — https://nodejs.org/api/url.html"
++    },
++    {
++      "id": "q140701js002",
++      "skill_id": "sk140701",
++      "type": "js_exec",
++      "question_es": "Asignar el puerto estándar del protocolo hace que este desaparezca de la dirección. Completa el código para que imprima la dirección completa, que queda sin puerto.\n\n```js\nconst u = new URL('https://example.org:8888/x');\nu.port = 443;\nconsole.log(u.___);\n```",
++      "question_en": "Assigning a protocol's standard port makes it vanish from the address. Complete the code so it prints the full address, which ends up with no port.\n\n```js\nconst u = new URL('https://example.org:8888/x');\nu.port = 443;\nconsole.log(u.___);\n```",
++      "code": "const u = new URL('https://example.org:8888/x');\nu.port = 443;\nconsole.log(u.___);",
++      "blank": "href",
++      "correct_answer_es": "https://example.org/x",
++      "correct_answer_en": "https://example.org/x",
++      "explanation_es": "443 es el puerto estándar de `https`, así que `port` pasa a ser una cadena vacía y el puerto desaparece de `href`, que es la propiedad con la dirección completa.",
++      "explanation_en": "443 is the standard port for `https`, so `port` becomes an empty string and the port disappears from `href`, the property holding the full address.",
++      "source": "URL — https://nodejs.org/api/url.html"
++    },
++    {
++      "id": "q140701js003",
++      "skill_id": "sk140701",
++      "type": "js_exec",
++      "question_es": "Un método ordena los pares por nombre sin alterar el orden relativo de los repetidos. Completa el código para que imprima `a=1&b=2&b=1`.\n\n```js\nconst p = new URLSearchParams('b=2&a=1&b=1');\np.___();\nconsole.log(p.toString());\n```",
++      "question_en": "One method orders pairs by name without disturbing the relative order of repeated names. Complete the code so it prints `a=1&b=2&b=1`.\n\n```js\nconst p = new URLSearchParams('b=2&a=1&b=1');\np.___();\nconsole.log(p.toString());\n```",
++      "code": "const p = new URLSearchParams('b=2&a=1&b=1');\np.___();\nconsole.log(p.toString());",
++      "blank": "sort",
++      "correct_answer_es": "a=1&b=2&b=1",
++      "correct_answer_en": "a=1&b=2&b=1",
++      "explanation_es": "`sort()` ordena los pares por nombre con un algoritmo estable, de modo que `b=2` sigue antes que `b=1`.",
++      "explanation_en": "`sort()` orders pairs by name with a stable algorithm, so `b=2` still comes before `b=1`.",
++      "source": "URL — https://nodejs.org/api/url.html"
++    },
++    {
++      "id": "q140701js004",
++      "skill_id": "sk140701",
++      "type": "js_exec",
++      "question_es": "Un esquema especial puede cambiarse por otro esquema especial mediante `protocol`. Completa el código para que imprima la dirección con el esquema seguro de WebSocket.\n\n```js\nconst u = new URL('ws://chat.local');\nu.protocol = ___;\nconsole.log(u.href);\n```",
++      "question_en": "A special scheme can be swapped for another special scheme through `protocol`. Complete the code so it prints the address using the secure WebSocket scheme.\n\n```js\nconst u = new URL('ws://chat.local');\nu.protocol = ___;\nconsole.log(u.href);\n```",
++      "code": "const u = new URL('ws://chat.local');\nu.protocol = ___;\nconsole.log(u.href);",
++      "blank": "'wss'",
++      "correct_answer_es": "wss://chat.local/",
++      "correct_answer_en": "wss://chat.local/",
++      "explanation_es": "`ws` y `wss` están entre los esquemas especiales, así que la asignación se acepta y `href` se serializa con la barra final.",
++      "explanation_en": "`ws` and `wss` are both among the special schemes, so the assignment is accepted and `href` is serialized with the trailing slash.",
++      "source": "URL — https://nodejs.org/api/url.html"
++    },
++    {
++      "id": "q140701001",
++      "skill_id": "sk140701",
++      "type": "multiple_choice",
++      "question_es": "¿Qué ocurre cuando `URL.parse()` recibe un texto que no se puede resolver como dirección válida?",
++      "question_en": "What happens when `URL.parse()` receives text that cannot be resolved into a valid address?",
++      "options_es": [
++        "Devuelve `null` en lugar de lanzar un error",
++        "Lanza un `TypeError` igual que el constructor",
++        "Devuelve un `URL` con `href` vacío",
++        "Devuelve `false` para señalar el fallo"
++      ],
++      "options_en": [
++        "It returns `null` instead of throwing",
++        "It throws a `TypeError` like the constructor",
++        "It returns a `URL` with an empty `href`",
++        "It returns `false` to flag the failure"
++      ],
++      "correct_index": 0,
++      "explanation_es": "A diferencia de `new URL()`, que lanza excepción, `URL.parse()` indica el fallo devolviendo `null`.",
++      "explanation_en": "Unlike `new URL()`, which throws, `URL.parse()` signals failure by handing back `null`.",
++      "source": "URL — https://nodejs.org/api/url.html"
++    },
++    {
++      "id": "q140701002",
++      "skill_id": "sk140701",
++      "type": "multiple_choice",
++      "question_es": "Se crea `new URLSearchParams({ tag: ['a', 'b'] })`. ¿Qué queda almacenado para `tag`?",
++      "question_en": "You create `new URLSearchParams({ tag: ['a', 'b'] })`. What ends up stored for `tag`?",
++      "options_es": [
++        "Dos entradas `tag` separadas, una por elemento",
++        "Una entrada `tag` con el valor de texto `a,b`",
++        "Ninguna, el constructor lanza un error",
++        "Una entrada `tag` que guarda el arreglo intacto con todos sus elementos"
++      ],
++      "options_en": [
++        "Two separate `tag` entries, one per element",
++        "One `tag` entry holding the text value `a,b`",
++        "None, because the constructor throws",
++        "One `tag` entry that keeps the original array intact as is"
++      ],
++      "correct_index": 1,
++      "explanation_es": "Los valores se convierten en cadenas y un arreglo pasa por `toString()`, que une los elementos con comas; no se generan claves repetidas.",
++      "explanation_en": "Values are coerced to strings and an array goes through `toString()`, which joins elements with commas; no repeated keys are created.",
++      "source": "URL — https://nodejs.org/api/url.html"
++    },
++    {
++      "id": "q140701003",
++      "skill_id": "sk140701",
++      "type": "multiple_choice",
++      "question_es": "¿Qué sucede al ejecutar `delete miURL.pathname` sobre un objeto `URL`?",
++      "question_en": "What happens when you run `delete myURL.pathname` on a `URL` object?",
++      "options_es": [
++        "La propiedad se elimina y al leerla da `undefined`",
++        "Se lanza un `TypeError` por ser de solo lectura",
++        "Nada cambia, aunque la expresión evalúa a `true`",
++        "La propiedad queda vacía y el resultado es `false`"
++      ],
++      "options_en": [
++        "The property is removed and reading it gives `undefined`",
++        "A `TypeError` is thrown because it is read-only",
++        "Nothing changes, yet the expression evaluates to `true`",
++        "The property is emptied and the result is `false`"
++      ],
++      "correct_index": 2,
++      "explanation_es": "Las propiedades son accesores del prototipo, no datos propios del objeto, por lo que `delete` no surte efecto aunque devuelva `true`.",
++      "explanation_en": "The properties are prototype accessors rather than own data, so `delete` has no effect even though it returns `true`.",
++      "source": "URL — https://nodejs.org/api/url.html"
++    },
++    {
++      "id": "q140701004",
++      "skill_id": "sk140701",
++      "type": "multiple_choice",
++      "question_es": "¿Qué produce `JSON.stringify(new URL('https://example.org'))`?",
++      "question_en": "What does `JSON.stringify(new URL('https://example.org'))` produce?",
++      "options_es": [
++        "Un objeto con las claves `protocol`, `host` y `pathname`",
++        "Un objeto vacío, pues las propiedades están en el prototipo",
++        "El texto `null`, porque no se puede serializar",
++        "Una cadena entrecomillada con el mismo valor que `href`"
++      ],
++      "options_en": [
++        "An object with `protocol`, `host` and `pathname` keys",
++        "An empty object, since the properties sit on the prototype",
++        "The text `null`, because it cannot be serialized",
++        "A quoted string equal to the value of `href`"
++      ],
++      "correct_index": 3,
++      "explanation_es": "`JSON.stringify` invoca `toJSON()` automáticamente, y este devuelve la dirección serializada, igual que `href`.",
++      "explanation_en": "`JSON.stringify` calls `toJSON()` on its own, and that returns the serialized address, the same as `href`.",
++      "source": "URL — https://nodejs.org/api/url.html"
++    },
++    {
++      "id": "q140701005",
++      "skill_id": "sk140701",
++      "type": "multiple_choice",
++      "question_es": "¿Qué devuelve `getAll('zzz')` si ningún par se llama `zzz`?",
++      "question_en": "What does `getAll('zzz')` return if no pair is named `zzz`?",
++      "options_es": [
++        "Devuelve `null`, igual que `get()`",
++        "Devuelve `undefined` como una propiedad ausente",
++        "Devuelve un arreglo sin elementos",
++        "Devuelve una cadena vacía"
++      ],
++      "options_en": [
++        "It returns `null`, the way `get()` does",
++        "It returns `undefined` like a missing property",
++        "It returns an array with no items",
++        "It returns an empty string"
++      ],
++      "correct_index": 2,
++      "explanation_es": "`get()` devuelve `null` cuando no hay coincidencia, pero `getAll()` siempre devuelve un arreglo, que en este caso está vacío.",
++      "explanation_en": "`get()` returns `null` on a miss, but `getAll()` always gives an array, which here is empty.",
++      "source": "URL — https://nodejs.org/api/url.html"
++    },
++    {
++      "id": "q140701006",
++      "skill_id": "sk140701",
++      "type": "multiple_choice",
++      "question_es": "La consulta es `x=1&y=2&x=3`. ¿Qué hace `set('x', '9')` con los pares llamados `x`?",
++      "question_en": "The query is `x=1&y=2&x=3`. What does `set('x', '9')` do to the pairs named `x`?",
++      "options_es": [
++        "Cambia todos los pares `x` para que valgan 9",
++        "Cambia el primer `x` a 9 y descarta el otro",
++        "Añade un nuevo par `x=9` al final de la consulta",
++        "Cambia solo el último `x` y conserva el primero"
++      ],
++      "options_en": [
++        "It changes every `x` pair so each one holds 9",
++        "It changes the first `x` to 9 and drops the other",
++        "It adds a fresh `x=9` pair at the end of the query",
++        "It changes only the last `x` and keeps the first"
++      ],
++      "correct_index": 1,
++      "explanation_es": "`set()` actualiza el primer par con ese nombre y elimina los demás, por lo que el resultado es `x=9&y=2`.",
++      "explanation_en": "`set()` updates the first pair with that name and removes the rest, so the result is `x=9&y=2`.",
++      "source": "URL — https://nodejs.org/api/url.html"
++    },
++    {
++      "id": "q140702js001",
++      "skill_id": "sk140702",
++      "type": "js_exec",
++      "question_es": "Completa el código para que imprima `deflate, gzip`.\n\n```js\nconst h = new Headers();\nh.append(\"Accept-Encoding\", \"deflate\");\nh.___(\"Accept-Encoding\", \"gzip\");\nconsole.log(h.get(\"Accept-Encoding\"));\n```",
++      "question_en": "Complete the code so it prints `deflate, gzip`.\n\n```js\nconst h = new Headers();\nh.append(\"Accept-Encoding\", \"deflate\");\nh.___(\"Accept-Encoding\", \"gzip\");\nconsole.log(h.get(\"Accept-Encoding\"));\n```",
++      "code": "const h = new Headers();\nh.append(\"Accept-Encoding\", \"deflate\");\nh.___(\"Accept-Encoding\", \"gzip\");\nconsole.log(h.get(\"Accept-Encoding\"));",
++      "blank": "append",
++      "correct_answer_es": "deflate, gzip",
++      "correct_answer_en": "deflate, gzip",
++      "explanation_es": "`append()` añade el valor nuevo al final de los que ya había, y `get()` los devuelve unidos por coma. `set()` habría sustituido el primero y habría impreso solo `gzip`.",
++      "explanation_en": "`append()` adds the new value after the existing ones, and `get()` returns them joined with a comma. `set()` would have replaced the first value and printed only `gzip`.",
++      "source": "Headers: append() method — https://developer.mozilla.org/en-US/docs/Web/API/Headers/append"
++    },
++    {
++      "id": "q140702js002",
++      "skill_id": "sk140702",
++      "type": "js_exec",
++      "question_es": "Completa el código para que imprima `accept=text/html`.\n\n```js\nconst h = new Headers({ \"Accept\": \"text/html\" });\nh.forEach((a, b) => console.log(___));\n```",
++      "question_en": "Complete the code so it prints `accept=text/html`.\n\n```js\nconst h = new Headers({ \"Accept\": \"text/html\" });\nh.forEach((a, b) => console.log(___));\n```",
++      "code": "const h = new Headers({ \"Accept\": \"text/html\" });\nh.forEach((a, b) => console.log(___));",
++      "blank": "b+\"=\"+a",
++      "correct_answer_es": "accept=text/html",
++      "correct_answer_en": "accept=text/html",
++      "explanation_es": "La función recibe primero el valor y después el nombre, así que `a` es `text/html` y `b` es el nombre. `Headers` guarda los nombres en minúsculas, por eso sale `accept`.",
++      "explanation_en": "The callback receives the value first and the name second, so `a` holds `text/html` and `b` holds the name. `Headers` stores names in lowercase, which is why `accept` is printed.",
++      "source": "Headers: forEach() method — https://developer.mozilla.org/en-US/docs/Web/API/Headers/forEach"
++    },
++    {
++      "id": "q140702js003",
++      "skill_id": "sk140702",
++      "type": "js_exec",
++      "question_es": "Completa el código para que imprima `null`.\n\n```js\nconst r = new Request(\"https://example.com/x\", { method: \"GET\" });\nconsole.log(r.___);\n```",
++      "question_en": "Complete the code so it prints `null`.\n\n```js\nconst r = new Request(\"https://example.com/x\", { method: \"GET\" });\nconsole.log(r.___);\n```",
++      "code": "const r = new Request(\"https://example.com/x\", { method: \"GET\" });\nconsole.log(r.___);",
++      "blank": "body",
++      "correct_answer_es": "null",
++      "correct_answer_en": "null",
++      "explanation_es": "Una petición `GET` no puede llevar cuerpo, así que su propiedad `body` vale `null` en lugar de un `ReadableStream`.",
++      "explanation_en": "A `GET` request cannot carry a body, so its `body` property is `null` instead of a `ReadableStream`.",
++      "source": "Request: body property — https://developer.mozilla.org/en-US/docs/Web/API/Request/body"
++    },
++    {
++      "id": "q140702js004",
++      "skill_id": "sk140702",
++      "type": "js_exec",
++      "question_es": "Completa el código para que imprima `201 application/json`.\n\n```js\nconst r = Response.___({ ok: true }, { status: 201 });\nconsole.log(r.status + \" \" + r.headers.get(\"Content-Type\"));\n```",
++      "question_en": "Complete the code so it prints `201 application/json`.\n\n```js\nconst r = Response.___({ ok: true }, { status: 201 });\nconsole.log(r.status + \" \" + r.headers.get(\"Content-Type\"));\n```",
++      "code": "const r = Response.___({ ok: true }, { status: 201 });\nconsole.log(r.status + \" \" + r.headers.get(\"Content-Type\"));",
++      "blank": "json",
++      "correct_answer_es": "201 application/json",
++      "correct_answer_en": "201 application/json",
++      "explanation_es": "El método estático `Response.json()` crea una respuesta con los datos como cuerpo, fija `Content-Type` en `application/json` y acepta el estado en sus opciones.",
++      "explanation_en": "The static `Response.json()` method builds a response with the data as its body, sets `Content-Type` to `application/json`, and takes the status in its options.",
++      "source": "Response: json() static method — https://developer.mozilla.org/en-US/docs/Web/API/Response/json_static"
++    },
++    {
++      "id": "q140702001",
++      "skill_id": "sk140702",
++      "type": "multiple_choice",
++      "question_es": "Recibes un `Response` de una llamada a `fetch()` y ejecutas `response.headers.set(\"X-Debug\", \"1\")`. ¿Qué ocurre?",
++      "question_en": "You receive a `Response` from a `fetch()` call and run `response.headers.set(\"X-Debug\", \"1\")`. What happens?",
++      "options_es": [
++        "La cabecera se añade solo si su nombre no figura entre los prohibidos",
++        "Se lanza un `TypeError`, porque esas cabeceras son inmutables",
++        "La llamada no hace nada y el fallo pasa sin ningún aviso",
++        "La cabecera se añade, ya que solo las peticiones tienen restricciones"
++      ],
++      "options_en": [
++        "The header is added only if its name is not among the forbidden ones",
++        "A `TypeError` is thrown, because those headers are immutable",
++        "The call does nothing and the failure passes without any warning",
++        "The header is added, since only requests have restrictions"
++      ],
++      "correct_index": 1,
++      "explanation_es": "Las cabeceras de una respuesta recibida de `fetch()` son inmutables, y las operaciones de modificación lanzan `TypeError` en ese caso. Solo los demás fallos son silenciosos.",
++      "explanation_en": "Headers of a response received from `fetch()` are immutable, and mutation operations throw a `TypeError` in that case. Only other kinds of failure are silent.",
++      "source": "Headers — https://developer.mozilla.org/en-US/docs/Web/API/Headers"
++    },
++    {
++      "id": "q140702002",
++      "skill_id": "sk140702",
++      "type": "multiple_choice",
++      "question_es": "En JavaScript de una página web llamas a `response.headers.getSetCookie()` sobre una respuesta obtenida por la red. ¿Qué resultado obtienes?",
++      "question_en": "In web page JavaScript you call `response.headers.getSetCookie()` on a response fetched over the network. What result do you get?",
++      "options_es": [
++        "Una lista con todas las cookies que el servidor intentó fijar",
++        "Solo el primer valor de `Set-Cookie`, como una cadena simple",
++        "Una lista vacía, porque el navegador oculta esa cabecera",
++        "Un `TypeError`, porque el método solo existe en servidores"
++      ],
++      "options_en": [
++        "A list with all the cookies that the server tried to set",
++        "Only the first `Set-Cookie` value, as a plain string",
++        "An empty list, because the browser hides that header",
++        "A `TypeError`, because the method only exists on servers"
++      ],
++      "correct_index": 2,
++      "explanation_es": "El navegador filtra `Set-Cookie` de cualquier respuesta expuesta al código del frontend, así que el método devuelve una lista vacía. En un servidor, como Node.js, sí serviría.",
++      "explanation_en": "The browser filters `Set-Cookie` out of any response exposed to frontend code, so the method returns an empty list. On a server such as Node.js it would be useful.",
++      "source": "Headers: getSetCookie() method — https://developer.mozilla.org/en-US/docs/Web/API/Headers/getSetCookie"
++    },
++    {
++      "id": "q140702003",
++      "skill_id": "sk140702",
++      "type": "multiple_choice",
++      "question_es": "Creas `new Request(\"data.json\")` sin pasar opciones. ¿Qué valor informa su propiedad `credentials`?",
++      "question_en": "You create `new Request(\"data.json\")` without passing any options. What value does its `credentials` property report?",
++      "options_es": [
++        "`omit`, porque las cookies solo se envían si se piden",
++        "`include`, porque las cookies viajan hacia cualquier destino",
++        "Cadena vacía, porque no hay ajustes",
++        "`same-origin`, solo para el mismo origen"
++      ],
++      "options_en": [
++        "`omit`, because cookies are sent only when requested",
++        "`include`, because cookies go to every destination",
++        "An empty string, since nothing is set",
++        "`same-origin`, only for same-origin calls"
++      ],
++      "correct_index": 3,
++      "explanation_es": "Si no indicas la opción `credentials`, la propiedad vale `same-origin`: las credenciales solo se envían y se aceptan cuando el destino comparte origen con la página.",
++      "explanation_en": "When the `credentials` option is left out, the property holds `same-origin`: credentials are only sent and accepted when the target shares the page's origin.",
++      "source": "Request: credentials property — https://developer.mozilla.org/en-US/docs/Web/API/Request/credentials"
++    },
++    {
++      "id": "q140702004",
++      "skill_id": "sk140702",
++      "type": "multiple_choice",
++      "question_es": "¿Qué modo de `cache` ignora la caché al pedir el recurso, pero después guarda en ella lo descargado?",
++      "question_en": "Which `cache` mode ignores the cache when requesting the resource, but then stores what was downloaded in it?",
++      "options_es": [
++        "`no-store`: va a la red y deja la caché intacta",
++        "`no-cache`: usa la copia guardada solo si el servidor la valida",
++        "`reload`: va a la red y después renueva la caché",
++        "`force-cache`: devuelve cualquier copia guardada, fresca o caducada"
++      ],
++      "options_en": [
++        "`no-store`: goes to the network and leaves the cache untouched",
++        "`no-cache`: uses the stored copy only if the server validates it",
++        "`reload`: goes to the network and then refreshes the cache",
++        "`force-cache`: returns any stored copy, fresh or stale"
++      ],
++      "correct_index": 2,
++      "explanation_es": "`reload` descarga desde el servidor sin mirar la caché y luego la actualiza. `no-store` tampoco mira la caché, pero no guarda nada.",
++      "explanation_en": "`reload` downloads from the server without checking the cache and then updates it. `no-store` also skips the cache but saves nothing.",
++      "source": "Request: cache property — https://developer.mozilla.org/en-US/docs/Web/API/Request/cache"
++    },
++    {
++      "id": "q140702005",
++      "skill_id": "sk140702",
++      "type": "multiple_choice",
++      "question_es": "Lees el cuerpo de un `Request` con `text()` y después llamas a `clone()` sobre esa misma petición. ¿Qué sucede?",
++      "question_en": "You read a `Request` body with `text()` and afterwards call `clone()` on that same request. What happens?",
++      "options_es": [
++        "Obtienes una copia con el cuerpo vacío",
++        "Lanza un `TypeError`, pues el cuerpo ya se leyó",
++        "Obtienes una copia completa que se puede leer otra vez desde el inicio",
++        "La llamada se ignora y devuelve la petición original"
++      ],
++      "options_en": [
++        "You get a copy with an empty body",
++        "It throws a `TypeError`: the body was consumed",
++        "You get a full copy that can be read again from the start",
++        "The call is ignored and the original request is returned"
++      ],
++      "correct_index": 1,
++      "explanation_es": "`clone()` permite reutilizar un cuerpo de un solo uso únicamente si se invoca antes de leerlo; con el cuerpo ya consumido produce un `TypeError`.",
++      "explanation_en": "`clone()` lets you reuse a single-use body only when it runs before the body is read; once the body is consumed it produces a `TypeError`.",
++      "source": "Request: clone() method — https://developer.mozilla.org/en-US/docs/Web/API/Request/clone"
++    },
++    {
++      "id": "q140702006",
++      "skill_id": "sk140702",
++      "type": "multiple_choice",
++      "question_es": "Quieres impedir que una descarga de imagen siga redirecciones. ¿Cuál es el enfoque correcto?",
++      "question_en": "You want to stop an image download from following redirects. What is the sound approach?",
++      "options_es": [
++        "Pasar `redirect: \"error\"` en las opciones de la llamada a `fetch()`",
++        "Comprobar `response.redirected` y descartar el resultado si vale `true`",
++        "Comparar `response.url` con la URL pedida cuando termine de cargar el cuerpo",
++        "Poner `credentials` en `omit` para que el servidor no pueda redirigir"
++      ],
++      "options_en": [
++        "Pass `redirect: \"error\"` in the options of the `fetch()` call",
++        "Check `response.redirected` and discard the result if it is `true`",
++        "Compare `response.url` with the requested URL once the body has loaded",
++        "Set `credentials` to `omit` so the server cannot redirect"
++      ],
++      "correct_index": 0,
++      "explanation_es": "Cuando `redirected` ya vale `true`, la redirección se produjo y la petición pudo ir a un destino inesperado. Hay que filtrar al llamar a `fetch()` con el modo de redirección `error`.",
++      "explanation_en": "By the time `redirected` is `true`, the redirect has already happened and the request may have reached an unintended destination. The filtering belongs in the `fetch()` call, using the `error` redirect mode.",
++      "source": "Response: redirected property — https://developer.mozilla.org/en-US/docs/Web/API/Response/redirected"
++    },
++    {
++      "id": "q140703js001",
++      "skill_id": "sk140703",
++      "type": "js_exec",
++      "question_es": "Al serializar un objeto, `JSON.stringify` omite las propiedades cuyo valor JSON no puede expresar. Completa el código para que imprima `{\"id\":7,\"tag\":\"x\"}`.\n\n```js\nconsole.log(JSON.stringify({ id: 7, note: ___, tag: \"x\" }));\n```",
++      "question_en": "When serializing an object, `JSON.stringify` leaves out properties whose value JSON cannot express. Complete the code so it prints `{\"id\":7,\"tag\":\"x\"}`.\n\n```js\nconsole.log(JSON.stringify({ id: 7, note: ___, tag: \"x\" }));\n```",
++      "code": "console.log(JSON.stringify({ id: 7, note: ___, tag: \"x\" }));",
++      "blank": "undefined",
++      "correct_answer_es": "{\"id\":7,\"tag\":\"x\"}",
++      "correct_answer_en": "{\"id\":7,\"tag\":\"x\"}",
++      "explanation_es": "Un valor `undefined` dentro de un objeto hace que la propiedad completa desaparezca del texto; en un arreglo se sustituiría por `null`.",
++      "explanation_en": "An `undefined` value inside an object makes the whole property vanish from the text; inside an array it would be replaced by `null`.",
++      "source": "JSON.stringify() — https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/JSON/stringify"
++    },
++    {
++      "id": "q140703js002",
++      "skill_id": "sk140703",
++      "type": "js_exec",
++      "question_es": "Un `reviver` puede eliminar propiedades al analizar JSON. Completa el código para que la propiedad `b` desaparezca y se imprima `{\"a\":1,\"c\":3}`.\n\n```js\nconst src = '{\"a\":1,\"b\":2,\"c\":3}';\nconst out = JSON.parse(src, (k, v) => (k === \"b\" ? ___ : v));\nconsole.log(JSON.stringify(out));\n```",
++      "question_en": "A `reviver` can remove properties while parsing JSON. Complete the code so property `b` disappears and `{\"a\":1,\"c\":3}` is printed.\n\n```js\nconst src = '{\"a\":1,\"b\":2,\"c\":3}';\nconst out = JSON.parse(src, (k, v) => (k === \"b\" ? ___ : v));\nconsole.log(JSON.stringify(out));\n```",
++      "code": "const src = '{\"a\":1,\"b\":2,\"c\":3}';\nconst out = JSON.parse(src, (k, v) => (k === \"b\" ? ___ : v));\nconsole.log(JSON.stringify(out));",
++      "blank": "undefined",
++      "correct_answer_es": "{\"a\":1,\"c\":3}",
++      "correct_answer_en": "{\"a\":1,\"c\":3}",
++      "explanation_es": "Si el `reviver` devuelve `undefined`, la propiedad se borra del objeto resultante; cualquier otro valor la reemplazaría.",
++      "explanation_en": "When the `reviver` returns `undefined`, the property is deleted from the resulting object; any other value would replace it.",
++      "source": "JSON.parse() — https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/JSON/parse"
++    },
++    {
++      "id": "q140703js003",
++      "skill_id": "sk140703",
++      "type": "js_exec",
++      "question_es": "El segundo argumento de `JSON.stringify` puede ser un arreglo con los nombres de las propiedades que se incluyen. Completa el código para que imprima `{\"port\":80,\"retries\":3}`.\n\n```js\nconst cfg = { host: \"h\", port: 80, mode: \"x\", retries: 3 };\nconsole.log(JSON.stringify(cfg, [\"port\", ___]));\n```",
++      "question_en": "The second argument of `JSON.stringify` can be an array naming the properties to include. Complete the code so it prints `{\"port\":80,\"retries\":3}`.\n\n```js\nconst cfg = { host: \"h\", port: 80, mode: \"x\", retries: 3 };\nconsole.log(JSON.stringify(cfg, [\"port\", ___]));\n```",
++      "code": "const cfg = { host: \"h\", port: 80, mode: \"x\", retries: 3 };\nconsole.log(JSON.stringify(cfg, [\"port\", ___]));",
++      "blank": "\"retries\"",
++      "correct_answer_es": "{\"port\":80,\"retries\":3}",
++      "correct_answer_en": "{\"port\":80,\"retries\":3}",
++      "explanation_es": "Con un arreglo como `replacer`, solo las propiedades cuyos nombres aparecen en él llegan al resultado.",
++      "explanation_en": "With an array as the `replacer`, only properties whose names appear in it reach the output.",
++      "source": "JSON.stringify() — https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/JSON/stringify"
++    },
++    {
++      "id": "q140703js004",
++      "skill_id": "sk140703",
++      "type": "js_exec",
++      "question_es": "Con `structuredClone` se pueden transferir objetos transferibles en lugar de copiarlos. Completa el código para que imprima `0`.\n\n```js\nconst buf = new ArrayBuffer(8);\nstructuredClone(buf, { transfer: [___] });\nconsole.log(buf.byteLength);\n```",
++      "question_en": "With `structuredClone`, transferable objects can be moved instead of copied. Complete the code so it prints `0`.\n\n```js\nconst buf = new ArrayBuffer(8);\nstructuredClone(buf, { transfer: [___] });\nconsole.log(buf.byteLength);\n```",
++      "code": "const buf = new ArrayBuffer(8);\nstructuredClone(buf, { transfer: [___] });\nconsole.log(buf.byteLength);",
++      "blank": "buf",
++      "correct_answer_es": "0",
++      "correct_answer_en": "0",
++      "explanation_es": "Al transferir el búfer, el original queda desvinculado y su tamaño pasa a ser 0; sin transferirlo seguiría midiendo 8.",
++      "explanation_en": "Transferring the buffer detaches the original, so its size becomes 0; without the transfer it would still measure 8.",
++      "source": "Window: structuredClone() method — https://developer.mozilla.org/en-US/docs/Web/API/Window/structuredClone"
++    },
++    {
++      "id": "q140703001",
++      "skill_id": "sk140703",
++      "type": "multiple_choice",
++      "question_es": "Copiar un objeto con `JSON.parse(JSON.stringify(obj))` falla cuando el objeto contiene referencias circulares. ¿Qué API integrada de copia profunda sí admite esas referencias?",
++      "question_en": "Copying an object with `JSON.parse(JSON.stringify(obj))` fails when the object holds circular references. Which built-in deep-copy API does support them?",
++      "options_es": [
++        "`Object.fromEntries`",
++        "`Object.assign`",
++        "`structuredClone`",
++        "`Array.prototype.slice`"
++      ],
++      "options_en": [
++        "`Object.fromEntries`",
++        "`Object.assign`",
++        "`structuredClone`",
++        "`Array.prototype.slice`"
++      ],
++      "correct_index": 2,
++      "explanation_es": "`structuredClone` hace copias profundas y conserva las referencias circulares; `JSON.stringify` lanzaría un `TypeError` en ese caso.",
++      "explanation_en": "`structuredClone` makes deep copies and preserves circular references; `JSON.stringify` would throw a `TypeError` in that case.",
++      "source": "JSON.stringify() — https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/JSON/stringify"
++    },
++    {
++      "id": "q140703002",
++      "skill_id": "sk140703",
++      "type": "multiple_choice",
++      "question_es": "¿Qué devuelve `JSON.stringify(new Map([[1, 2]]))`?",
++      "question_en": "What does `JSON.stringify(new Map([[1, 2]]))` return?",
++      "options_es": [
++        "Un arreglo de pares: `[[1,2]]`",
++        "Un objeto con clave: `{\"1\":2}`",
++        "El valor nulo: `null`",
++        "Un objeto vacío: `{}`"
++      ],
++      "options_en": [
++        "An array of pairs: `[[1,2]]`",
++        "An object with a key: `{\"1\":2}`",
++        "The null value: `null`",
++        "An empty object: `{}`"
++      ],
++      "correct_index": 3,
++      "explanation_es": "Un `Map` no tiene propiedades propias enumerables, así que se serializa como un objeto vacío; para conservar sus entradas hay que usar un `replacer`.",
++      "explanation_en": "A `Map` has no enumerable own properties, so it serializes as an empty object; to keep its entries you need a `replacer`.",
++      "source": "JSON.stringify() — https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/JSON/stringify"
++    },
++    {
++      "id": "q140703003",
++      "skill_id": "sk140703",
++      "type": "multiple_choice",
++      "question_es": "¿Qué ocurre al pasar a `JSON.stringify` un objeto que contiene un valor `BigInt` y no se ha definido ningún `toJSON`?",
++      "question_en": "What happens when `JSON.stringify` receives an object holding a `BigInt` value and no `toJSON` has been defined?",
++      "options_es": [
++        "Los dígitos del número, escritos sin comillas",
++        "Una cadena entre comillas con los dígitos",
++        "Se lanza un TypeError y no se genera texto JSON",
++        "La propiedad se descarta, como ocurre con undefined"
++      ],
++      "options_en": [
++        "Digits of the number, written without any quotation marks",
++        "A quoted string holding the digits of the number",
++        "A TypeError is thrown and no JSON text is produced",
++        "The property is dropped, as happens with undefined"
++      ],
++      "correct_index": 2,
++      "explanation_es": "Serializar un `BigInt` lanza un error a propósito, para que el desarrollador defina explícitamente cómo se representa.",
++      "explanation_en": "Serializing a `BigInt` throws on purpose, so the developer must state explicitly how it gets represented.",
++      "source": "JSON.stringify() — https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/JSON/stringify"
++    },
++    {
++      "id": "q140703004",
++      "skill_id": "sk140703",
++      "type": "multiple_choice",
++      "question_es": "¿Qué produce `JSON.stringify(new Date())` para el objeto de fecha?",
++      "question_en": "What does `JSON.stringify(new Date())` produce for the date object?",
++      "options_es": [
++        "Un número con los milisegundos desde 1970",
++        "Una cadena ISO entre comillas con fecha y hora",
++        "Un objeto vacío, pues Date no tiene claves propias",
++        "El valor null, pues JSON no tiene tipo de fecha"
++      ],
++      "options_en": [
++        "A number counting milliseconds since the epoch",
++        "A quoted ISO-format string with date and time",
++        "An empty object, since Date has no own keys",
++        "The null value, since JSON has no date type"
++      ],
++      "correct_index": 1,
++      "explanation_es": "`Date` define `toJSON()`, que devuelve lo mismo que `toISOString()`, así que se serializa como cadena.",
++      "explanation_en": "`Date` defines `toJSON()`, which returns what `toISOString()` returns, so it is serialized as a string.",
++      "source": "JSON.stringify() — https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/JSON/stringify"
++    },
++    {
++      "id": "q140703005",
++      "skill_id": "sk140703",
++      "type": "multiple_choice",
++      "question_es": "Cuando `JSON.parse` recibe un `reviver` y el texto contiene objetos anidados, ¿en qué orden se procesan los valores?",
++      "question_en": "When `JSON.parse` is given a `reviver` and the text contains nested objects, in what order are values processed?",
++      "options_es": [
++        "Primero los valores más internos y al final la raíz con clave vacía",
++        "Primero el objeto raíz y después cada valor anidado, avanzando hacia dentro",
++        "Solo se visitan las hojas, así que la raíz se omite por completo",
++        "Las claves por orden alfabético, sin importar el nivel de anidamiento"
++      ],
++      "options_en": [
++        "Innermost values first, then the root last under an empty key",
++        "The root object first, then each nested value moving inward",
++        "Only leaf values are visited, so the root object is skipped entirely",
++        "Keys sorted alphabetically, whatever their nesting depth"
++      ],
++      "correct_index": 0,
++      "explanation_es": "El recorrido es en profundidad: lo más anidado se procesa antes y la raíz es la última llamada, con cadena vacía como clave.",
++      "explanation_en": "The walk is depth-first: the most nested values come earlier and the root gets the final call, with an empty string as its key.",
++      "source": "JSON.parse() — https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/JSON/parse"
++    },
++    {
++      "id": "q140703006",
++      "skill_id": "sk140703",
++      "type": "multiple_choice",
++      "question_es": "¿Qué sangría usa `JSON.stringify(data, null, 25)` en cada nivel?",
++      "question_en": "What indentation does `JSON.stringify(data, null, 25)` use at each level?",
++      "options_es": [
++        "Veinticinco espacios en cada nivel de anidamiento",
++        "Diez espacios por nivel, al limitarse los números mayores",
++        "Ninguna sangría, pues los números mayores que diez se ignoran",
++        "Un carácter de tabulación en cada nivel de anidamiento"
++      ],
++      "options_en": [
++        "Twenty-five spaces for every nesting level",
++        "Ten spaces per level, as larger numbers get capped",
++        "No indentation, because numbers above ten are ignored",
++        "One tab character for every nesting level"
++      ],
++      "correct_index": 1,
++      "explanation_es": "El parámetro `space` numérico se limita a 10, por lo que 25 se trata como 10.",
++      "explanation_en": "A numeric `space` value is clamped to 10, so 25 is treated as 10.",
++      "source": "JSON.stringify() — https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/JSON/stringify"
++    },
++    {
++      "id": "q140704js001",
++      "skill_id": "sk140704",
++      "type": "js_exec",
++      "question_es": "Completa el código para que imprima las dos citas completas, cada una cerrada con la misma comilla con que se abrió:\n\n```js\nconst line = `say \"ok\" or 'no'`;\nconst pat = /([\"']).*?___/g;\nconsole.log(line.match(pat).join(\" | \"));\n```",
++      "question_en": "Complete the code so it prints both full quotations, each closed by the same quote mark that opened it:\n\n```js\nconst line = `say \"ok\" or 'no'`;\nconst pat = /([\"']).*?___/g;\nconsole.log(line.match(pat).join(\" | \"));\n```",
++      "code": "const line = `say \"ok\" or 'no'`;\nconst pat = /([\"']).*?___/g;\nconsole.log(line.match(pat).join(\" | \"));",
++      "blank": "\\1",
++      "correct_answer_es": "\"ok\" | 'no'",
++      "correct_answer_en": "\"ok\" | 'no'",
++      "explanation_es": "`\\1` es una referencia al primer grupo de captura: obliga a repetir exactamente el carácter que ese grupo atrapó, sea comilla simple o doble. Sin ella, la parte perezosa no exige ningún cierre y solo coinciden comillas sueltas.",
++      "explanation_en": "`\\1` refers back to whatever the first group captured, so the same quote character, single or double, must appear again. Without it, the lazy part demands no closing mark and only lone quote characters match.",
++      "source": "Groups and backreferences — https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Regular_expressions/Groups_and_backreferences"
++    },
++    {
++      "id": "q140704js002",
++      "skill_id": "sk140704",
++      "type": "js_exec",
++      "question_es": "Completa el código para que imprima todo el texto salvo el punto final, es decir, la coincidencia más larga posible:\n\n```js\nconst text = \"I must be here.\";\nconsole.log(text.match(/[\\w ]___/)[0]);\n```",
++      "question_en": "Complete the code so it prints the whole text except the final period, that is, the longest possible match:\n\n```js\nconst text = \"I must be here.\";\nconsole.log(text.match(/[\\w ]___/)[0]);\n```",
++      "code": "const text = \"I must be here.\";\nconsole.log(text.match(/[\\w ]___/)[0]);",
++      "blank": "+",
++      "correct_answer_es": "I must be here",
++      "correct_answer_en": "I must be here",
++      "explanation_es": "El cuantificador `+` es voraz: consume tantos caracteres de la clase como pueda, así que llega hasta el punto, que no pertenece a la clase. Sin cuantificador solo se casaría un carácter, la `I`.",
++      "explanation_en": "The `+` quantifier is greedy: it takes as many characters from the class as it can, so it stops only at the period, which is outside the class. With no quantifier a single character would match, just the `I`.",
++      "source": "Quantifiers — https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Regular_expressions/Quantifiers"
++    },
++    {
++      "id": "q140704js003",
++      "skill_id": "sk140704",
++      "type": "js_exec",
++      "question_es": "Completa el código para que imprima la posición donde terminó la primera coincidencia de la búsqueda global:\n\n```js\nconst re = /ab*/g;\nre.exec(\"abbcdefabh\");\nconsole.log(___);\n```",
++      "question_en": "Complete the code so it prints the position where the first match of the global search ended:\n\n```js\nconst re = /ab*/g;\nre.exec(\"abbcdefabh\");\nconsole.log(___);\n```",
++      "code": "const re = /ab*/g;\nre.exec(\"abbcdefabh\");\nconsole.log(___);",
++      "blank": "re.lastIndex",
++      "correct_answer_es": "3",
++      "correct_answer_en": "3",
++      "explanation_es": "Tras un `exec()` con éxito en una expresión global, `lastIndex` queda justo al final del texto coincidente. Aquí `abb` ocupa las posiciones 0 a 2, así que el valor es 3.",
++      "explanation_en": "After a successful `exec()` on a global expression, `lastIndex` sits right at the end of the matched text. Here `abb` covers positions 0 to 2, so the value is 3.",
++      "source": "RegExp: lastIndex — https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/RegExp/lastIndex"
++    },
++    {
++      "id": "q140704js004",
++      "skill_id": "sk140704",
++      "type": "js_exec",
++      "question_es": "Completa el código para que solo se reemplace «orange» cuando va precedida de «ripe »:\n\n```js\nconst items = [\"ripe orange A\", \"green orange B\"];\nconsole.log(items.map((s) => s.replace(/___orange/, \"apple\")).join(\", \"));\n```",
++      "question_en": "Complete the code so \"orange\" is replaced only when it is preceded by \"ripe \":\n\n```js\nconst items = [\"ripe orange A\", \"green orange B\"];\nconsole.log(items.map((s) => s.replace(/___orange/, \"apple\")).join(\", \"));\n```",
++      "code": "const items = [\"ripe orange A\", \"green orange B\"];\nconsole.log(items.map((s) => s.replace(/___orange/, \"apple\")).join(\", \"));",
++      "blank": "(?<=ripe )",
++      "correct_answer_es": "ripe apple A, green orange B",
++      "correct_answer_en": "ripe apple A, green orange B",
++      "explanation_es": "La aserción de mirada atrás `(?<=ripe )` exige que «ripe » esté justo antes, pero no lo incluye en la coincidencia. Por eso solo cambia la primera cadena y la segunda queda intacta.",
++      "explanation_en": "The lookbehind assertion `(?<=ripe )` requires \"ripe \" right before the position without including it in the match. That is why only the first string changes and the second stays untouched.",
++      "source": "Assertions — https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Regular_expressions/Assertions"
++    },
++    {
++      "id": "q140704001",
++      "skill_id": "sk140704",
++      "type": "multiple_choice",
++      "question_es": "¿Qué efecto tiene el indicador `m` sobre los símbolos `^` y `$` de una expresión regular?",
++      "question_en": "What effect does the `m` flag have on the `^` and `$` symbols of a regular expression?",
++      "options_es": [
++        "Hacen que el patrón ignore mayúsculas y minúsculas",
++        "Coinciden con cualquier carácter del texto",
++        "Solo valen al principio y al final de toda la cadena",
++        "Coinciden con el comienzo y el final de cada línea"
++      ],
++      "options_en": [
++        "Make the pattern ignore uppercase and lowercase",
++        "Match any single character in the text",
++        "Apply only to the start and end of the whole string",
++        "Match at the start and end of every line"
++      ],
++      "correct_index": 3,
++      "explanation_es": "Con `m`, el texto se trata como varias líneas: `^` y `$` marcan el comienzo y el fin de cada línea, no solo los extremos de toda la cadena.",
++      "explanation_en": "With `m`, the input is treated as several lines: `^` and `$` mark the beginning and end of each line, not just the two ends of the whole string.",
++      "source": "Regular expressions — https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Regular_expressions"
++    },
++    {
++      "id": "q140704002",
++      "skill_id": "sk140704",
++      "type": "multiple_choice",
++      "question_es": "¿Qué imprime este código?\n\n```js\nconsole.log(\"go go go\".replace(/go/, \"stop\"));\n```",
++      "question_en": "What does this code print?\n\n```js\nconsole.log(\"go go go\".replace(/go/, \"stop\"));\n```",
++      "options_es": [
++        "stop stop stop",
++        "go go stop",
++        "stop go go",
++        "go go go"
++      ],
++      "options_en": [
++        "stop stop stop",
++        "go go stop",
++        "stop go go",
++        "go go go"
++      ],
++      "correct_index": 2,
++      "explanation_es": "Sin el indicador `g` la expresión no es global, así que `replace()` sustituye solo la primera coincidencia y las otras dos palabras quedan igual.",
++      "explanation_en": "Without the `g` flag the expression is not global, so `replace()` substitutes only the first match and the other two words stay as they were.",
++      "source": "RegExp.prototype.global — https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/RegExp/global"
++    },
++    {
++      "id": "q140704003",
++      "skill_id": "sk140704",
++      "type": "multiple_choice",
++      "question_es": "¿Qué arreglo produce `\"a1b2c\".split(/(\\d)/)`, con un grupo de captura en el separador?",
++      "question_en": "Which array does `\"a1b2c\".split(/(\\d)/)` produce, given the capturing group in the separator?",
++      "options_es": [
++        "[\"a\", \"b\", \"c\"]",
++        "[\"a\", \"1\", \"b\", \"2\", \"c\"]",
++        "[\"a\", \"b\", \"c\", \"1\", \"2\"]",
++        "[\"a\", \"1\", \"2\", \"b\", \"c\"]"
++      ],
++      "options_en": [
++        "[\"a\", \"b\", \"c\"]",
++        "[\"a\", \"1\", \"b\", \"2\", \"c\"]",
++        "[\"a\", \"b\", \"c\", \"1\", \"2\"]",
++        "[\"a\", \"1\", \"2\", \"b\", \"c\"]"
++      ],
++      "correct_index": 1,
++      "explanation_es": "Cuando el separador contiene un grupo de captura, el texto atrapado se inserta en el resultado entre los fragmentos, por eso aparecen los dígitos.",
++      "explanation_en": "When the separator contains a capturing group, the captured text is inserted into the result between the pieces, which is why the digits show up.",
++      "source": "RegExp.prototype[Symbol.split]() — https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/RegExp/Symbol.split"
++    },
++    {
++      "id": "q140704004",
++      "skill_id": "sk140704",
++      "type": "multiple_choice",
++      "question_es": "Una expresión es a la vez pegajosa (`y`) y global (`g`). ¿Qué hace `\"aa-a\".replace(/a/gy, \"b\")`?",
++      "question_en": "A regular expression is both sticky (`y`) and global (`g`). What does `\"aa-a\".replace(/a/gy, \"b\")` do?",
++      "options_es": [
++        "Cambia solo las dos primeras a",
++        "Cambia las tres a de la cadena",
++        "Cambia únicamente la última a",
++        "No cambia ninguna a de la cadena"
++      ],
++      "options_en": [
++        "Replaces only the first two a's",
++        "Replaces all three a's in the string",
++        "Replaces only the last a",
++        "Leaves every a unchanged"
++      ],
++      "correct_index": 0,
++      "explanation_es": "Aunque sea global, `y` obliga a que cada coincidencia empiece justo donde terminó la anterior. Tras las dos primeras `a` aparece un guion, la cadena de coincidencias se rompe y la última `a` no se toca.",
++      "explanation_en": "Even though it is global, `y` forces every match to begin exactly where the previous one ended. After the first two `a` characters comes a hyphen, the chain of matches breaks, and the last `a` is left alone.",
++      "source": "RegExp.prototype[Symbol.replace]() — https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/RegExp/Symbol.replace"
++    },
++    {
++      "id": "q140704005",
++      "skill_id": "sk140704",
++      "type": "multiple_choice",
++      "question_es": "¿Qué elementos tiene el resultado de `\"1234 56789 0123\".match(/\\b\\d{4}\\b/g)`?",
++      "question_en": "Which elements does the result of `\"1234 56789 0123\".match(/\\b\\d{4}\\b/g)` contain?",
++      "options_es": [
++        "Un elemento: 1234",
++        "Dos elementos: 1234 y 0123",
++        "Tres elementos: 1234, 5678 y 0123",
++        "Cuatro elementos: 1234, 5678, 6789 y 0123"
++      ],
++      "options_en": [
++        "One element: 1234",
++        "Two elements: 1234 and 0123",
++        "Three elements: 1234, 5678 and 0123",
++        "Four elements: 1234, 5678, 6789 and 0123"
++      ],
++      "correct_index": 1,
++      "explanation_es": "Los límites `\\b` impiden empezar o terminar dentro de una secuencia más larga, así que `56789` no aporta nada. Solo `1234` y `0123` son bloques de exactamente cuatro dígitos.",
++      "explanation_en": "The `\\b` boundaries stop a match from starting or ending inside a longer sequence, so `56789` contributes nothing. Only `1234` and `0123` are blocks of exactly four digits.",
++      "source": "Character classes — https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Regular_expressions/Character_classes"
++    },
++    {
++      "id": "q140704006",
++      "skill_id": "sk140704",
++      "type": "multiple_choice",
++      "question_es": "Un bucle `while ((m = /ab*/g.exec(str)) !== null)` nunca termina. ¿Cuál es la causa?",
++      "question_en": "A loop written as `while ((m = /ab*/g.exec(str)) !== null)` never ends. What is the cause?",
++      "options_es": [
++        "El indicador `g` impide que `exec()` devuelva `null` alguna vez",
++        "El método `exec()` solo funciona dentro de un bucle `for`",
++        "Cada vuelta crea una expresión nueva cuyo lastIndex vale 0",
++        "El cuantificador `*` no admite coincidencias repetidas en un bucle"
++      ],
++      "options_en": [
++        "The `g` flag prevents `exec()` from ever returning `null`",
++        "The `exec()` method only works inside a `for` loop",
++        "Each pass builds a new expression with its lastIndex at 0",
++        "The `*` quantifier does not allow repeated matches in a loop"
++      ],
++      "correct_index": 2,
++      "explanation_es": "El literal dentro de la condición crea un objeto nuevo en cada iteración, de modo que `lastIndex` se reinicia y la búsqueda vuelve siempre a la primera coincidencia. La expresión debe guardarse antes del bucle.",
++      "explanation_en": "The literal inside the condition creates a fresh object on every iteration, so `lastIndex` resets and the search keeps landing on the first match. The expression must be stored before the loop.",
++      "source": "RegExp.prototype.exec() — https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/RegExp/exec"
++    }
++  ]
++}
+\ No newline at end of file
+diff --git a/content/questions/track14_frontend/mod1408.json b/content/questions/track14_frontend/mod1408.json
+new file mode 100644
+index 0000000..bb3fe63
+--- /dev/null
++++ b/content/questions/track14_frontend/mod1408.json
+@@ -0,0 +1,771 @@
++{
++  "questions": [
++    {
++      "id": "q140801js001",
++      "skill_id": "sk140801",
++      "type": "js_exec",
++      "question_es": "Completa el código para que imprima `true`, como lo decidiría una igualdad estricta basada en `Object.is()`.\n\n```js\nconst value = ___;\nconsole.log(Object.is(value, NaN));\n```",
++      "question_en": "Complete the code so it prints `true`, as a strict equality based on `Object.is()` would decide.\n\n```js\nconst value = ___;\nconsole.log(Object.is(value, NaN));\n```",
++      "code": "const value = ___;\nconsole.log(Object.is(value, NaN));",
++      "blank": "NaN",
++      "correct_answer_es": "true",
++      "correct_answer_en": "true",
++      "explanation_es": "La igualdad estricta de `assert.strictEqual()` se decide con `Object.is()`, y esta función considera que `NaN` es igual a `NaN`. Por eso el hueco lleva `NaN`.",
++      "explanation_en": "The strict equality of `assert.strictEqual()` is decided by `Object.is()`, and that function treats `NaN` as equal to `NaN`. That is why the blank takes `NaN`.",
++      "source": "Assert — https://nodejs.org/api/assert.html"
++    },
++    {
++      "id": "q140801js002",
++      "skill_id": "sk140801",
++      "type": "js_exec",
++      "question_es": "Completa el código para que imprima `true`, usando el operador de igualdad no estricta con el que el modo heredado de `deepEqual` compara los primitivos.\n\n```js\nconsole.log('+00000000' ___ false);\n```",
++      "question_en": "Complete the code so it prints `true`, using the loose equality operator that legacy `deepEqual` uses to compare primitives.\n\n```js\nconsole.log('+00000000' ___ false);\n```",
++      "code": "console.log('+00000000' ___ false);",
++      "blank": "==",
++      "correct_answer_es": "true",
++      "correct_answer_en": "true",
++      "explanation_es": "El modo heredado compara los primitivos con el operador `==`, que convierte los tipos: la cadena `'+00000000'` y `false` acaban como `0`, así que resultan iguales.",
++      "explanation_en": "Legacy mode compares primitives with the `==` operator, which coerces types: the string `'+00000000'` and `false` both end up as `0`, so they count as equal.",
++      "source": "Assert — https://nodejs.org/api/assert.html"
++    },
++    {
++      "id": "q140801js003",
++      "skill_id": "sk140801",
++      "type": "js_exec",
++      "question_es": "Completa el código para que imprima `true false`: dos conjuntos con los mismos elementos en distinto orden cuentan como iguales, y uno con un elemento distinto no.\n\n```js\nconst a = new Set([1, 2, 3]);\nconst b = new Set([3, 2, 1]);\nconst c = new Set([1, 2, 4]);\nconst same = (x, y) => x.size === y.size && [...x].every((v) => ___);\nconsole.log(same(a, b), same(a, c));\n```",
++      "question_en": "Complete the code so it prints `true false`: two sets holding the same items in a different order count as equal, and one with a different item does not.\n\n```js\nconst a = new Set([1, 2, 3]);\nconst b = new Set([3, 2, 1]);\nconst c = new Set([1, 2, 4]);\nconst same = (x, y) => x.size === y.size && [...x].every((v) => ___);\nconsole.log(same(a, b), same(a, c));\n```",
++      "code": "const a = new Set([1, 2, 3]);\nconst b = new Set([3, 2, 1]);\nconst c = new Set([1, 2, 4]);\nconst same = (x, y) => x.size === y.size && [...x].every((v) => ___);\nconsole.log(same(a, b), same(a, c));",
++      "blank": "y.has(v)",
++      "correct_answer_es": "true false",
++      "correct_answer_en": "true false",
++      "explanation_es": "En la comparación profunda los elementos de un `Set` se comparan sin importar el orden, así que basta con comprobar que cada elemento del primero esté en el segundo y que el tamaño coincida.",
++      "explanation_en": "In deep comparison, the items of a `Set` are compared regardless of order, so it is enough to check that every item of the first is in the second and that the sizes match.",
++      "source": "Assert — https://nodejs.org/api/assert.html"
++    },
++    {
++      "id": "q140801js004",
++      "skill_id": "sk140801",
++      "type": "js_exec",
++      "question_es": "Completa el código para que imprima `true`, como cuando `assert.throws()` valida un error con una expresión regular que se prueba contra el texto del error.\n\n```js\nconst err = new Error('Wrong value');\nconsole.log(/^___ Wrong value$/.test(err));\n```",
++      "question_en": "Complete the code so it prints `true`, as when `assert.throws()` validates an error with a regular expression that is tested against the error's text.\n\n```js\nconst err = new Error('Wrong value');\nconsole.log(/^___ Wrong value$/.test(err));\n```",
++      "code": "const err = new Error('Wrong value');\nconsole.log(/^___ Wrong value$/.test(err));",
++      "blank": "Error:",
++      "correct_answer_es": "true",
++      "correct_answer_en": "true",
++      "explanation_es": "La expresión regular se prueba contra la representación en texto del error, que incluye el nombre antes del mensaje (`Error: Wrong value`). Por eso el patrón debe empezar por `Error:`.",
++      "explanation_en": "The regular expression is tested against the error's text form, which includes the name before the message (`Error: Wrong value`). That is why the pattern must start with `Error:`.",
++      "source": "Assert — https://nodejs.org/api/assert.html"
++    },
++    {
++      "id": "q140801001",
++      "skill_id": "sk140801",
++      "type": "multiple_choice",
++      "question_es": "Una aserción de `node:assert` falla y recibió como `message` una instancia de `Error`. ¿Qué se lanza?",
++      "question_en": "An assertion from `node:assert` fails and was given an `Error` instance as its `message`. What gets thrown?",
++      "options_es": [
++        "Un AssertionError cuyo texto copia el de esa instancia",
++        "Un AssertionError con el mensaje que trae el módulo de base",
++        "Esa misma instancia de Error, sin AssertionError",
++        "Nada: la instancia se devuelve como valor de la aserción"
++      ],
++      "options_en": [
++        "An AssertionError whose text copies that instance's text",
++        "An AssertionError carrying the module's built-in message",
++        "That same Error instance, instead of an AssertionError",
++        "Nothing: the instance is returned as the assertion's value"
++      ],
++      "correct_index": 2,
++      "explanation_es": "Cuando `message` es una instancia de `Error`, se lanza esa misma instancia y no un `AssertionError`. Así el código que atrapa el fallo recibe el tipo de error que tú elegiste.",
++      "explanation_en": "When `message` is an `Error` instance, that very instance is thrown rather than an `AssertionError`. This way the code catching the failure receives the error type you chose.",
++      "source": "Assert — https://nodejs.org/api/assert.html"
++    },
++    {
++      "id": "q140801002",
++      "skill_id": "sk140801",
++      "type": "multiple_choice",
++      "question_es": "Un test marcado con la opción `todo` lanza una excepción dentro de su cuerpo. ¿Cómo se trata ese resultado?",
++      "question_en": "A test marked with the `todo` option throws an exception inside its body. How is that result treated?",
++      "options_es": [
++        "Se omite, así que su cuerpo nunca llega a ejecutarse",
++        "Se ejecuta, aunque su fallo no altera el código de salida",
++        "Cuenta como fallo de la suite y el proceso termina con error",
++        "Pasa solo si el error lanzado encaja con un patrón"
++      ],
++      "options_en": [
++        "It is skipped, so its body never executes at all",
++        "It runs, yet its failure leaves the exit status untouched",
++        "It counts as a suite failure and the process exits nonzero",
++        "It passes only when the thrown error fits a pattern"
++      ],
++      "correct_index": 1,
++      "explanation_es": "Los tests TODO sí se ejecutan, pero un fallo en ellos no se considera fallo de la suite ni cambia el código de salida del proceso. Representan trabajo pendiente.",
++      "explanation_en": "TODO tests do run, but a failure inside them is not counted as a suite failure and does not change the process exit status. They stand for pending work.",
++      "source": "Test runner — https://nodejs.org/api/test.html"
++    },
++    {
++      "id": "q140801003",
++      "skill_id": "sk140801",
++      "type": "multiple_choice",
++      "question_es": "Se llama a `assert.doesNotThrow(fn, SyntaxError)` y `fn` lanza un `TypeError`. ¿Qué ocurre?",
++      "question_en": "`assert.doesNotThrow(fn, SyntaxError)` is called and `fn` throws a `TypeError`. What happens?",
++      "options_es": [
++        "El TypeError original se propaga hasta quien hizo la llamada",
++        "Se lanza un AssertionError con el aviso de excepción no deseada",
++        "La aserción pasa en silencio porque el tipo no coincide",
++        "Se lanza un SyntaxError para señalar que el tipo no coincide"
++      ],
++      "options_en": [
++        "The original TypeError propagates up to whoever made the call",
++        "An AssertionError is thrown with the unwanted-exception notice",
++        "The assertion passes silently because the type does not match",
++        "A SyntaxError is thrown to flag that the type does not match"
++      ],
++      "correct_index": 0,
++      "explanation_es": "Solo se lanza un `AssertionError` si el error es del tipo indicado en `error`. Con un tipo distinto, el error original se propaga tal cual.",
++      "explanation_en": "An `AssertionError` is thrown only if the error is of the type given in `error`. With a different type, the original error propagates unchanged.",
++      "source": "Assert — https://nodejs.org/api/assert.html"
++    },
++    {
++      "id": "q140801004",
++      "skill_id": "sk140801",
++      "type": "multiple_choice",
++      "question_es": "Un test llama a `t.plan(3)` sin pasar la opción `wait`, pero al terminar su función solo se han ejecutado dos aserciones de `t.assert`. ¿Qué resultado tiene?",
++      "question_en": "A test calls `t.plan(3)` without passing the `wait` option, but only two `t.assert` assertions have run by the time its function finishes. What is the outcome?",
++      "options_es": [
++        "Pasa, porque el plan solo funciona como orientación",
++        "Falla, ya que las aserciones no igualan la cuenta prevista",
++        "Queda esperando indefinidamente a que llegue la tercera aserción",
++        "Se repite solo hasta que se completen las tres"
++      ],
++      "options_en": [
++        "It passes, since the plan works only as loose guidance",
++        "It fails, as the assertions do not equal the planned count",
++        "It keeps waiting indefinitely until the third assertion arrives",
++        "It is rerun by itself until all three are completed"
++      ],
++      "correct_index": 1,
++      "explanation_es": "`plan` fija cuántas aserciones y subtests deben ejecutarse. Si el número real no coincide con el esperado, el test falla. Sin la opción `wait`, la comprobación es inmediata.",
++      "explanation_en": "`plan` sets how many assertions and subtests must run. If the actual number differs from the expected one, the test fails. Without the `wait` option, the check is immediate.",
++      "source": "Test runner — https://nodejs.org/api/test.html"
++    },
++    {
++      "id": "q140801005",
++      "skill_id": "sk140801",
++      "type": "multiple_choice",
++      "question_es": "En modo estricto se ejecuta `assert.doesNotMatch(123, /pass/)`. ¿Qué ocurre?",
++      "question_en": "In strict mode, `assert.doesNotMatch(123, /pass/)` is executed. What happens?",
++      "options_es": [
++        "Pasa, porque 123 no coincide con el patrón indicado",
++        "Convierte 123 a texto y luego compara el resultado",
++        "Lanza un AssertionError por recibir algo que no es cadena",
++        "Devuelve false sin lanzar error alguno ni avisar del tipo recibido"
++      ],
++      "options_en": [
++        "It passes, because 123 does not match the given pattern",
++        "It turns 123 into text and then compares the result",
++        "It throws an AssertionError for getting a non-string value",
++        "It returns false without throwing or warning about the type"
++      ],
++      "correct_index": 2,
++      "explanation_es": "`doesNotMatch` exige que el primer argumento sea una cadena. Si es de otro tipo, lanza un `AssertionError`, igual que cuando la cadena sí coincide con la expresión.",
++      "explanation_en": "`doesNotMatch` requires the first argument to be a string. If it is another type, it throws an `AssertionError`, just as when the string does match the expression.",
++      "source": "Assert — https://nodejs.org/api/assert.html"
++    },
++    {
++      "id": "q140801006",
++      "skill_id": "sk140801",
++      "type": "multiple_choice",
++      "question_es": "Se llama a `assert.rejects(() => 42)`: la función se ejecuta pero no devuelve una promesa. ¿Qué devuelve `rejects`?",
++      "question_en": "`assert.rejects(() => 42)` is called: the function runs but does not return a promise. What does `rejects` return?",
++      "options_es": [
++        "Una promesa resuelta con el 42 que devolvió la función",
++        "Una promesa resuelta con undefined, al no haber rechazo",
++        "El número 42, sin envolverlo en una promesa",
++        "Una promesa rechazada con ERR_INVALID_RETURN_VALUE"
++      ],
++      "options_en": [
++        "A promise resolved with the returned 42",
++        "A promise resolved with undefined, as nothing rejected",
++        "The number 42 straight away, without wrapping it in a promise",
++        "A promise rejected with ERR_INVALID_RETURN_VALUE"
++      ],
++      "correct_index": 3,
++      "explanation_es": "Si `asyncFn` es una función que no devuelve una promesa, `assert.rejects()` devuelve una promesa rechazada con `ERR_INVALID_RETURN_VALUE`.",
++      "explanation_en": "If `asyncFn` is a function that does not return a promise, `assert.rejects()` returns a promise rejected with `ERR_INVALID_RETURN_VALUE`.",
++      "source": "Assert — https://nodejs.org/api/assert.html"
++    },
++    {
++      "id": "q140802js001",
++      "skill_id": "sk140802",
++      "type": "js_exec",
++      "question_es": "Dos objetos apuntan al mismo objeto interno. Completa el código para que imprima `Lagos`:\n```js\nconst base = { title: 'Blue Nana', city: 'Hamburg' };\nconst first = { name: 'Niki', artwork: base };\nconst second = { name: 'Copycat', artwork: base };\nsecond.artwork.city = 'Lagos';\nconsole.log(___);\n```",
++      "question_en": "Two objects point at the same inner object. Complete the code so it prints `Lagos`:\n```js\nconst base = { title: 'Blue Nana', city: 'Hamburg' };\nconst first = { name: 'Niki', artwork: base };\nconst second = { name: 'Copycat', artwork: base };\nsecond.artwork.city = 'Lagos';\nconsole.log(___);\n```",
++      "code": "const base = { title: 'Blue Nana', city: 'Hamburg' };\nconst first = { name: 'Niki', artwork: base };\nconst second = { name: 'Copycat', artwork: base };\nsecond.artwork.city = 'Lagos';\nconsole.log(___);",
++      "blank": "first.artwork.city",
++      "correct_answer_es": "Lagos",
++      "correct_answer_en": "Lagos",
++      "explanation_es": "`first.artwork` y `second.artwork` son el mismo objeto, `base`. Al mutar la ciudad a través de `second`, el cambio se ve también desde `first`. Por eso los objetos \"anidados\" son en realidad objetos separados a los que otros apuntan.",
++      "explanation_en": "`first.artwork` and `second.artwork` are the same object, `base`. Mutating the city through `second` is also visible through `first`. That is why \"nested\" objects are really separate objects that others can point to.",
++      "source": "updating-objects-in-state.md — https://react.dev/learn/updating-objects-in-state"
++    },
++    {
++      "id": "q140802js002",
++      "skill_id": "sk140802",
++      "type": "js_exec",
++      "question_es": "Se inserta un elemento en la posición 1 sin mutar el array original. Completa el código para que imprima `axbc` y después `abc`:\n```js\nconst a = ['a', 'b', 'c'];\nconst next = [...a.slice(0, 1), 'x', ...a.___(1)];\nconsole.log(next.join(''));\nconsole.log(a.join(''));\n```",
++      "question_en": "An item is inserted at position 1 without mutating the original array. Complete the code so it prints `axbc` and then `abc`:\n```js\nconst a = ['a', 'b', 'c'];\nconst next = [...a.slice(0, 1), 'x', ...a.___(1)];\nconsole.log(next.join(''));\nconsole.log(a.join(''));\n```",
++      "code": "const a = ['a', 'b', 'c'];\nconst next = [...a.slice(0, 1), 'x', ...a.___(1)];\nconsole.log(next.join(''));\nconsole.log(a.join(''));",
++      "blank": "slice",
++      "correct_answer_es": "axbc\nabc",
++      "correct_answer_en": "axbc\nabc",
++      "explanation_es": "`slice` devuelve un trozo copiado y deja el array intacto, por eso `a` sigue siendo `abc`. `splice` produciría el mismo array nuevo, pero eliminaría elementos del original.",
++      "explanation_en": "`slice` returns a copied piece and leaves the array intact, so `a` is still `abc`. `splice` would build the same new array but would remove items from the original.",
++      "source": "updating-arrays-in-state.md — https://react.dev/learn/updating-arrays-in-state"
++    },
++    {
++      "id": "q140802js003",
++      "skill_id": "sk140802",
++      "type": "js_exec",
++      "question_es": "Se incrementa el contador de la posición `index` usando `map`, sin tocar el array original. Completa el código para que imprima `5,6,5 5,5,5`:\n```js\nconst counters = [5, 5, 5];\nconst index = 1;\nconst next = counters.map((c, i) => (i === index ? ___ : c));\nconsole.log(next.join(','), counters.join(','));\n```",
++      "question_en": "The counter at position `index` is incremented using `map`, leaving the original array untouched. Complete the code so it prints `5,6,5 5,5,5`:\n```js\nconst counters = [5, 5, 5];\nconst index = 1;\nconst next = counters.map((c, i) => (i === index ? ___ : c));\nconsole.log(next.join(','), counters.join(','));\n```",
++      "code": "const counters = [5, 5, 5];\nconst index = 1;\nconst next = counters.map((c, i) => (i === index ? ___ : c));\nconsole.log(next.join(','), counters.join(','));",
++      "blank": "c + 1",
++      "correct_answer_es": "5,6,5 5,5,5",
++      "correct_answer_en": "5,6,5 5,5,5",
++      "explanation_es": "`map` recibe el índice como segundo argumento y devuelve un array nuevo: en la posición elegida se devuelve el valor incrementado y en las demás el original. El array `counters` no cambia.",
++      "explanation_en": "`map` receives the index as its second argument and returns a new array: at the chosen position it returns the incremented value and elsewhere the original. The `counters` array does not change.",
++      "source": "updating-arrays-in-state.md — https://react.dev/learn/updating-arrays-in-state"
++    },
++    {
++      "id": "q140802js004",
++      "skill_id": "sk140802",
++      "type": "js_exec",
++      "question_es": "Se quiere invertir una lista sin alterar la original. Completa el código para que imprima `123 321`:\n```js\nconst list = [1, 2, 3];\nconst next = ___;\nnext.reverse();\nconsole.log(list.join(''), next.join(''));\n```",
++      "question_en": "You want to reverse a list without altering the original. Complete the code so it prints `123 321`:\n```js\nconst list = [1, 2, 3];\nconst next = ___;\nnext.reverse();\nconsole.log(list.join(''), next.join(''));\n```",
++      "code": "const list = [1, 2, 3];\nconst next = ___;\nnext.reverse();\nconsole.log(list.join(''), next.join(''));",
++      "blank": "[...list]",
++      "correct_answer_es": "123 321",
++      "correct_answer_en": "123 321",
++      "explanation_es": "`reverse` muta el array sobre el que se llama. Si `next` fuera la misma referencia que `list`, ambos saldrían invertidos. Copiando primero con el spread, solo cambia la copia.",
++      "explanation_en": "`reverse` mutates the array it is called on. If `next` were the same reference as `list`, both would print reversed. Copying first with spread changes only the copy.",
++      "source": "updating-arrays-in-state.md — https://react.dev/learn/updating-arrays-in-state"
++    },
++    {
++      "id": "q140802001",
++      "skill_id": "sk140802",
++      "type": "multiple_choice",
++      "question_es": "Con `const [x, setX] = useState(0)`, ¿qué ocurre al ejecutar `setX(5)`?",
++      "question_en": "Given `const [x, setX] = useState(0)`, what happens when `setX(5)` runs?",
++      "options_es": [
++        "El número `0` se edita internamente y pasa a ser `5`",
++        "El estado se reemplaza por `5`; el valor `0` queda intacto",
++        "React convierte el número en un objeto mutable con valor `5`",
++        "La llamada lanza un error porque los números no se reemplazan"
++      ],
++      "options_en": [
++        "The number `0` is edited internally and becomes `5`",
++        "The state is replaced by `5`; the value `0` stays intact",
++        "React turns the number into a mutable object holding `5`",
++        "The call throws an error because numbers cannot be replaced"
++      ],
++      "correct_index": 1,
++      "explanation_es": "Los números, cadenas y booleanos primitivos no se pueden modificar: el valor `0` nunca cambia. Lo que sucede es que el estado pasa a ser otro valor, `5`, y se vuelve a renderizar.",
++      "explanation_en": "Primitive numbers, strings and booleans cannot be modified: the value `0` never changes. What happens is that the state becomes another value, `5`, and a re-render follows.",
++      "source": "updating-objects-in-state.md — https://react.dev/learn/updating-objects-in-state"
++    },
++    {
++      "id": "q140802002",
++      "skill_id": "sk140802",
++      "type": "multiple_choice",
++      "question_es": "¿Por qué es aceptable mutar un objeto que acabas de crear durante el render?",
++      "question_en": "Why is it acceptable to mutate an object you have just created during render?",
++      "options_es": [
++        "Ningún otro código tiene todavía una referencia a ese objeto",
++        "React clona automáticamente cada objeto antes de iniciar un render nuevo",
++        "Los objetos locales son inmutables a nivel interno del lenguaje",
++        "La mutación se revierte sola cuando termina la función del componente"
++      ],
++      "options_en": [
++        "No other piece of code holds a reference to that object yet",
++        "React automatically clones every object before starting a new render",
++        "Local objects are immutable at the language's internal level",
++        "The mutation is undone by itself when the component function ends"
++      ],
++      "correct_index": 0,
++      "explanation_es": "La mutación es un problema cuando cambia objetos que ya existen y que otro código puede estar usando. Un objeto recién creado es una \"mutación local\" y es inocua.",
++      "explanation_en": "Mutation is a problem when it changes existing objects that other code may be using. A freshly created object is a \"local mutation\" and is harmless.",
++      "source": "updating-objects-in-state.md — https://react.dev/learn/updating-objects-in-state"
++    },
++    {
++      "id": "q140802003",
++      "skill_id": "sk140802",
++      "type": "multiple_choice",
++      "question_es": "Al optimizar saltándose trabajo cuando el estado no cambió, ¿qué ventaja aporta no mutar nunca el estado?",
++      "question_en": "When optimizing by skipping work if state did not change, what advantage comes from never mutating state?",
++      "options_es": [
++        "React compara el contenido campo a campo en tiempo constante siempre",
++        "Si la referencia coincide con la anterior, nada cambió por dentro",
++        "Cada objeto se clona de forma automática antes de compararlo con otro",
++        "Se evita crear copias nuevas al actualizar un objeto del estado"
++      ],
++      "options_en": [
++        "React compares contents field by field in constant time every time",
++        "If the reference matches the previous one, nothing changed within it",
++        "Each object is cloned automatically before being compared with another",
++        "New copies never need to be created when updating an object in state"
++      ],
++      "correct_index": 1,
++      "explanation_es": "Sin mutaciones, comparar `prevObj === obj` basta para saber que el contenido es el mismo, lo que hace muy rápida la detección de cambios.",
++      "explanation_en": "Without mutations, comparing `prevObj === obj` is enough to know the contents are the same, which makes change detection very fast.",
++      "source": "updating-objects-in-state.md — https://react.dev/learn/updating-objects-in-state"
++    },
++    {
++      "id": "q140802js005",
++      "skill_id": "sk140802",
++      "type": "js_exec",
++      "question_es": "Se quita un elemento de una lista sin mutar la original. Completa el código para que imprima `13 123`:\n```js\nconst ids = [1, 2, 3];\nconst next = ids.filter(id => ___);\nconsole.log(next.join(''), ids.join(''));\n```",
++      "question_en": "An item is removed from a list without mutating the original. Complete the code so it prints `13 123`:\n```js\nconst ids = [1, 2, 3];\nconst next = ids.filter(id => ___);\nconsole.log(next.join(''), ids.join(''));\n```",
++      "code": "const ids = [1, 2, 3];\nconst next = ids.filter(id => ___);\nconsole.log(next.join(''), ids.join(''));",
++      "blank": "id !== 2",
++      "correct_answer_es": "13 123",
++      "correct_answer_en": "13 123",
++      "explanation_es": "`filter` conserva solo los elementos para los que la condición es verdadera y devuelve un array nuevo. Al excluir el `2` queda `13`, mientras que `ids` sigue intacto.",
++      "explanation_en": "`filter` keeps only the items for which the condition is true and returns a new array. Excluding `2` leaves `13`, while `ids` stays intact.",
++      "source": "updating-arrays-in-state.md — https://react.dev/learn/updating-arrays-in-state"
++    },
++    {
++      "id": "q140802004",
++      "skill_id": "sk140802",
++      "type": "multiple_choice",
++      "question_es": "¿Dónde suelen colocarse los efectos secundarios en un componente de React?",
++      "question_en": "Where do side effects usually belong in a React component?",
++      "options_es": [
++        "En el cuerpo del componente, justo antes de devolver el JSX",
++        "En una variable global que se modifica durante cada render",
++        "En `useEffect`, como primera opción para cualquier efecto",
++        "En manejadores de eventos, como el clic de un botón"
++      ],
++      "options_en": [
++        "In the component body, right before returning the JSX",
++        "In a global variable that is modified during every render",
++        "In `useEffect`, as the first choice for any kind of effect",
++        "In event handlers, such as a button click"
++      ],
++      "correct_index": 3,
++      "explanation_es": "Los manejadores de eventos se definen dentro del componente, pero React los ejecuta ante una acción del usuario, no al renderizar; por eso no necesitan ser puros. `useEffect` queda como último recurso.",
++      "explanation_en": "Event handlers are defined inside the component, but React runs them in response to a user action, not while rendering, so they do not need to be pure. `useEffect` is the last resort.",
++      "source": "keeping-components-pure.md — https://react.dev/learn/keeping-components-pure"
++    },
++    {
++      "id": "q140802005",
++      "skill_id": "sk140802",
++      "type": "multiple_choice",
++      "question_es": "¿Para qué sirve que el modo estricto de React llame dos veces a cada componente en desarrollo?",
++      "question_en": "What is the purpose of React's Strict Mode calling each component twice during development?",
++      "options_es": [
++        "Para acelerar el render reutilizando la primera llamada",
++        "Para duplicar el estado y poder comparar dos versiones",
++        "Para destapar componentes impuros, de resultado variable",
++        "Para repetir los manejadores de eventos también en producción"
++      ],
++      "options_en": [
++        "To speed up rendering by reusing the first call's result",
++        "To duplicate the state so two versions can be compared",
++        "To expose impure components that return varying results",
++        "To run event handlers twice in production as well"
++      ],
++      "correct_index": 2,
++      "explanation_es": "Una función pura da el mismo resultado aunque se llame dos veces; una impura, como la que incrementa una variable externa, muestra números distintos y delata el fallo.",
++      "explanation_en": "A pure function gives the same result even when called twice; an impure one, like one that increments an outside variable, shows different numbers and reveals the flaw.",
++      "source": "keeping-components-pure.md — https://react.dev/learn/keeping-components-pure"
++    },
++    {
++      "id": "q140803js001",
++      "skill_id": "sk140803",
++      "type": "js_exec",
++      "question_es": "Una función reductora de carrito se aplica a un registro de acciones con `reduce`. Completa el código para que imprima `cup`.\n\n```js\nfunction cartReducer(items, act) {\n  if (act.kind === 'add') return [...items, act.name];\n  if (act.kind === 'remove') return items.filter((n) => n !== act.name);\n  return items;\n}\nconst log = [\n  { kind: 'add', name: 'pen' },\n  { kind: 'add', name: 'cup' },\n  { kind: 'remove', name: 'pen' },\n];\nconsole.log(log.reduce(cartReducer, ___).join());\n```",
++      "question_en": "A cart reducer function is applied to a log of actions with `reduce`. Complete the code so it prints `cup`.\n\n```js\nfunction cartReducer(items, act) {\n  if (act.kind === 'add') return [...items, act.name];\n  if (act.kind === 'remove') return items.filter((n) => n !== act.name);\n  return items;\n}\nconst log = [\n  { kind: 'add', name: 'pen' },\n  { kind: 'add', name: 'cup' },\n  { kind: 'remove', name: 'pen' },\n];\nconsole.log(log.reduce(cartReducer, ___).join());\n```",
++      "code": "function cartReducer(items, act) {\n  if (act.kind === 'add') return [...items, act.name];\n  if (act.kind === 'remove') return items.filter((n) => n !== act.name);\n  return items;\n}\nconst log = [\n  { kind: 'add', name: 'pen' },\n  { kind: 'add', name: 'cup' },\n  { kind: 'remove', name: 'pen' },\n];\nconsole.log(log.reduce(cartReducer, ___).join());",
++      "blank": "[]",
++      "correct_answer_es": "cup",
++      "correct_answer_en": "cup",
++      "explanation_es": "Al pasar un reductor a `reduce`, el segundo argumento es el estado inicial, que el reductor recibe como resultado acumulado la primera vez. Aquí debe ser una lista vacía: se añaden `pen` y `cup`, se quita `pen` y solo queda `cup`.",
++      "explanation_en": "When a reducer is passed to `reduce`, the second argument is the starting state, which the reducer receives as the accumulated result on the first call. Here it must be an empty list: `pen` and `cup` are added, `pen` is removed, and only `cup` remains.",
++      "source": "extracting-state-logic-into-a-reducer.md — https://react.dev/learn/extracting-state-logic-into-a-reducer"
++    },
++    {
++      "id": "q140803js002",
++      "skill_id": "sk140803",
++      "type": "js_exec",
++      "question_es": "En un `switch`, si un `case` no termina con una salida, la ejecución continúa en el siguiente. Completa el código para que imprima solo `A`.\n\n```js\nfunction label(type) {\n  let text = '';\n  switch (type) {\n    case 'a': {\n      text += 'A';\n      ___\n    }\n    case 'b': {\n      text += 'B';\n      break;\n    }\n    default: {\n      text += 'X';\n    }\n  }\n  console.log(text);\n}\nlabel('a');\n```",
++      "question_en": "In a `switch`, if a `case` does not end with an exit, execution keeps going into the next one. Complete the code so it prints only `A`.\n\n```js\nfunction label(type) {\n  let text = '';\n  switch (type) {\n    case 'a': {\n      text += 'A';\n      ___\n    }\n    case 'b': {\n      text += 'B';\n      break;\n    }\n    default: {\n      text += 'X';\n    }\n  }\n  console.log(text);\n}\nlabel('a');\n```",
++      "code": "function label(type) {\n  let text = '';\n  switch (type) {\n    case 'a': {\n      text += 'A';\n      ___\n    }\n    case 'b': {\n      text += 'B';\n      break;\n    }\n    default: {\n      text += 'X';\n    }\n  }\n  console.log(text);\n}\nlabel('a');",
++      "blank": "break;",
++      "correct_answer_es": "A",
++      "correct_answer_en": "A",
++      "explanation_es": "Sin una salida al final del bloque, el código \"cae\" al siguiente `case` y se imprimiría `AB`. Con `break;` la ejecución sale del `switch` tras añadir `A` y el `console.log` posterior lo muestra.",
++      "explanation_en": "Without an exit at the end of the block, the code falls through to the next `case` and would print `AB`. With `break;` execution leaves the `switch` right after adding `A`, and the `console.log` after it prints that.",
++      "source": "extracting-state-logic-into-a-reducer.md — https://react.dev/learn/extracting-state-logic-into-a-reducer"
++    },
++    {
++      "id": "q140803js003",
++      "skill_id": "sk140803",
++      "type": "js_exec",
++      "question_es": "Un reducer debe actualizar arreglos sin mutarlos. Completa el código para que el arreglo original conserve su longitud y el resultado tenga un elemento más: debe imprimir `2 3`.\n\n```js\nfunction reducer(list, action) {\n  return ___;\n}\nconst before = [1, 2];\nconst after = reducer(before, { type: 'added', value: 3 });\nconsole.log(before.length, after.length);\n```",
++      "question_en": "A reducer must update arrays without mutating them. Complete the code so the original array keeps its length and the result has one more item: it must print `2 3`.\n\n```js\nfunction reducer(list, action) {\n  return ___;\n}\nconst before = [1, 2];\nconst after = reducer(before, { type: 'added', value: 3 });\nconsole.log(before.length, after.length);\n```",
++      "code": "function reducer(list, action) {\n  return ___;\n}\nconst before = [1, 2];\nconst after = reducer(before, { type: 'added', value: 3 });\nconsole.log(before.length, after.length);",
++      "blank": "[...list, action.value]",
++      "correct_answer_es": "2 3",
++      "correct_answer_en": "2 3",
++      "explanation_es": "Un reducer puro devuelve un arreglo nuevo en lugar de modificar el recibido. Con el operador spread se copian los elementos y se añade el valor, de modo que `before` queda intacto.",
++      "explanation_en": "A pure reducer returns a new array instead of changing the one it receives. Spread copies the items and appends the value, so `before` stays untouched.",
++      "source": "extracting-state-logic-into-a-reducer.md — https://react.dev/learn/extracting-state-logic-into-a-reducer"
++    },
++    {
++      "id": "q140803js004",
++      "skill_id": "sk140803",
++      "type": "js_exec",
++      "question_es": "El reductor de un selector de tema lee `colorName` en la acción `picked_color`. Completa el código con la acción adecuada para que imprima el estado con el color teal y el borrador vacío.\n\n```js\nfunction themeReducer(s, a) {\n  switch (a.type) {\n    case 'picked_color':\n      return { ...s, color: a.colorName, draft: '' };\n    case 'typed_draft':\n      return { ...s, draft: a.value };\n    default:\n      return s;\n  }\n}\nconst out = themeReducer({ color: 'red', draft: 'x' }, ___);\nconsole.log(JSON.stringify(out));\n```",
++      "question_en": "A theme picker's reducer reads `colorName` in its `picked_color` action. Complete the code with the right action so it prints the state with the color teal and an empty draft.\n\n```js\nfunction themeReducer(s, a) {\n  switch (a.type) {\n    case 'picked_color':\n      return { ...s, color: a.colorName, draft: '' };\n    case 'typed_draft':\n      return { ...s, draft: a.value };\n    default:\n      return s;\n  }\n}\nconst out = themeReducer({ color: 'red', draft: 'x' }, ___);\nconsole.log(JSON.stringify(out));\n```",
++      "code": "function themeReducer(s, a) {\n  switch (a.type) {\n    case 'picked_color':\n      return { ...s, color: a.colorName, draft: '' };\n    case 'typed_draft':\n      return { ...s, draft: a.value };\n    default:\n      return s;\n  }\n}\nconst out = themeReducer({ color: 'red', draft: 'x' }, ___);\nconsole.log(JSON.stringify(out));",
++      "blank": "{type:'picked_color',colorName:'teal'}",
++      "correct_answer_es": "{\"color\":\"teal\",\"draft\":\"\"}",
++      "correct_answer_en": "{\"color\":\"teal\",\"draft\":\"\"}",
++      "explanation_es": "La forma de la acción se deduce leyendo el reductor: necesita el `type` del `case` y la propiedad que ese caso consulta, igual que en el principio del fragmento con `changed_selection` y `contactId`. Aquí son `picked_color` y `colorName`. El reductor copia el estado, cambia `color` y vacía `draft`.",
++      "explanation_en": "The action's shape comes from reading the reducer: it needs the `type` of the `case` and the property that case looks up, the same reasoning as the fragment's `changed_selection` and `contactId`. Here those are `picked_color` and `colorName`. The reducer copies the state, changes `color` and clears `draft`.",
++      "source": "extracting-state-logic-into-a-reducer.md — https://react.dev/learn/extracting-state-logic-into-a-reducer"
++    },
++    {
++      "id": "q140803001",
++      "skill_id": "sk140803",
++      "type": "multiple_choice",
++      "question_es": "¿Qué dos argumentos recibe el Hook `useReducer`, en ese orden?",
++      "question_en": "Which two arguments does the `useReducer` Hook take, in order?",
++      "options_es": [
++        "Una función reducer y luego un estado inicial",
++        "Un estado inicial y luego una función reducer",
++        "Un objeto de acción y luego la función dispatch",
++        "El estado actual y luego el nombre de una acción"
++      ],
++      "options_en": [
++        "A reducer function, then an initial state",
++        "An initial state, then a reducer function",
++        "An action object, then the dispatch function",
++        "The current state, then the name of an action"
++      ],
++      "correct_index": 0,
++      "explanation_es": "`useReducer(tasksReducer, initialTasks)` pide primero la función reducer y después el estado inicial, y devuelve el valor del estado junto con `dispatch`. La acción y `dispatch` no son argumentos del Hook.",
++      "explanation_en": "`useReducer(tasksReducer, initialTasks)` asks first for the reducer function and then for the initial state, and returns the state value together with `dispatch`. The action and `dispatch` are not arguments of the Hook.",
++      "source": "extracting-state-logic-into-a-reducer.md — https://react.dev/learn/extracting-state-logic-into-a-reducer"
++    },
++    {
++      "id": "q140803002",
++      "skill_id": "sk140803",
++      "type": "multiple_choice",
++      "question_es": "Por convención, ¿qué describe el campo `type` de un objeto de acción?",
++      "question_en": "By convention, what does the `type` field of an action object describe?",
++      "options_es": [
++        "La función reducer que debe ejecutarse justo después",
++        "Un texto que nombra lo ocurrido en ese componente",
++        "El tipo de dato que tendrá el siguiente estado",
++        "La cantidad de campos extra que lleva la acción"
++      ],
++      "options_en": [
++        "The reducer function that has to run right afterward",
++        "A string naming what happened in that component",
++        "The data type that the next state will have",
++        "The number of extra fields the action carries"
++      ],
++      "correct_index": 1,
++      "explanation_es": "El `type` es un texto, propio de cada componente, que dice qué sucedió (por ejemplo `'added'`). El resto de la información va en otros campos de la acción.",
++      "explanation_en": "The `type` is a string, specific to each component, that says what happened (for example `'added'`). Any other information goes in the other fields of the action.",
++      "source": "extracting-state-logic-into-a-reducer.md — https://react.dev/learn/extracting-state-logic-into-a-reducer"
++    },
++    {
++      "id": "q140803003",
++      "skill_id": "sk140803",
++      "type": "multiple_choice",
++      "question_es": "Un formulario de cinco campos se gestiona con un reductor y tiene un botón «Reiniciar». ¿Qué conviene despachar al pulsarlo?",
++      "question_en": "A five-field form is managed by a reducer and has a \"Reset\" button. What is best to dispatch when it is pressed?",
++      "options_es": [
++        "Cinco acciones `set_field`, una por campo",
++        "Una acción `set_field` repetida cinco veces en bucle",
++        "Una sola acción `reset_form` para el botón",
++        "Ninguna acción; se reasigna el estado directamente"
++      ],
++      "options_en": [
++        "Five `set_field` actions, one per field",
++        "One `set_field` action repeated five times in a loop",
++        "One `reset_form` action for the whole form",
++        "No action; the state is reassigned directly"
++      ],
++      "correct_index": 2,
++      "explanation_es": "Cada acción debe describir una interacción de la persona usuaria, aunque cambie varios datos. Así el registro de acciones permite reconstruir qué pasó y en qué orden.",
++      "explanation_en": "Each action should describe one user interaction, even if it changes several pieces of data. That way the log of actions lets you reconstruct what happened and in which order.",
++      "source": "extracting-state-logic-into-a-reducer.md — https://react.dev/learn/extracting-state-logic-into-a-reducer"
++    },
++    {
++      "id": "q140803004",
++      "skill_id": "sk140803",
++      "type": "multiple_choice",
++      "question_es": "Al usar `useImmerReducer`, ¿qué se permite hacer dentro del reductor?",
++      "question_en": "When using `useImmerReducer`, what are you allowed to do inside the reducer?",
++      "options_es": [
++        "Devolver obligatoriamente una copia hecha con spread",
++        "Cambiar el estado real, ya que React ignora mutaciones",
++        "Llamar a `setState` dentro del reductor para guardar",
++        "Mutar `draft` directamente sin devolver estado nuevo"
++      ],
++      "options_en": [
++        "Return a new copy built with spread, as required",
++        "Change the real state, since React ignores direct mutations",
++        "Call `setState` inside the reducer to save changes",
++        "Mutate `draft` directly without returning new state"
++      ],
++      "correct_index": 3,
++      "explanation_es": "Immer entrega un objeto `draft` seguro de mutar y, por debajo, crea una copia del estado con esos cambios. Por eso el reductor puede mutar su primer argumento y no necesita devolver el estado.",
++      "explanation_en": "Immer hands you a `draft` object that is safe to mutate and, under the hood, builds a copy of the state with those changes. That is why the reducer can mutate its first argument and does not need to return state.",
++      "source": "extracting-state-logic-into-a-reducer.md — https://react.dev/learn/extracting-state-logic-into-a-reducer"
++    },
++    {
++      "id": "q140803005",
++      "skill_id": "sk140803",
++      "type": "multiple_choice",
++      "question_es": "¿De dónde procede el nombre «reducer»?",
++      "question_en": "Where does the name \"reducer\" come from?",
++      "options_es": [
++        "De que acorta el código del componente",
++        "De que achica el paquete que baja el navegador",
++        "De la operación `reduce()` de los arreglos",
++        "De que baja el número de renderizados"
++      ],
++      "options_en": [
++        "From the fact that it shortens component code",
++        "From the fact that it shrinks the downloaded bundle",
++        "From the array `reduce()` operation",
++        "From the fact that it lowers the render count"
++      ],
++      "correct_index": 2,
++      "explanation_es": "Aunque un reducer puede aligerar el componente, su nombre viene de `reduce()`, que toma el resultado acumulado y el elemento actual y devuelve el siguiente resultado. Un reducer de React hace lo mismo con el estado y la acción.",
++      "explanation_en": "Although a reducer can lighten the component, its name comes from `reduce()`, which takes the result so far and the current item and returns the next result. A React reducer does the same with the state and the action.",
++      "source": "extracting-state-logic-into-a-reducer.md — https://react.dev/learn/extracting-state-logic-into-a-reducer"
++    },
++    {
++      "id": "q140803006",
++      "skill_id": "sk140803",
++      "type": "multiple_choice",
++      "question_es": "Con un reducer conectado al componente, ¿quién decide cómo cambia el estado cuando llega una acción?",
++      "question_en": "With a reducer wired into a component, who decides how the state changes when an action arrives?",
++      "options_es": [
++        "El manejador de eventos que llama a `dispatch`",
++        "La función reducer, separada de los manejadores",
++        "El componente hijo que recibe la acción como prop",
++        "El Hook `useState`, que sigue guardando el valor"
++      ],
++      "options_en": [
++        "The event handler that calls `dispatch`",
++        "The reducer function, kept apart from the handlers",
++        "The child component that gets the action as a prop",
++        "The `useState` Hook, which still stores the value"
++      ],
++      "correct_index": 1,
++      "explanation_es": "Los manejadores solo indican qué ocurrió al despachar acciones. La función reducer concentra la lógica que determina cuál es el siguiente estado.",
++      "explanation_en": "Handlers only say what happened by dispatching actions. The reducer function holds the logic that determines what the next state is.",
++      "source": "extracting-state-logic-into-a-reducer.md — https://react.dev/learn/extracting-state-logic-into-a-reducer"
++    },
++    {
++      "id": "q140804js001",
++      "skill_id": "sk140804",
++      "type": "js_exec",
++      "question_es": "React compara cada prop de un componente `memo` con `Object.is`, y dos objetos con el mismo contenido no coinciden. Completa el código para que imprima `false true`.\n\n```js\nconst cfg = { size: 3 };\nconst copy = ___;\nconsole.log(Object.is(cfg, copy), Object.is(cfg.size, copy.size));\n```",
++      "question_en": "React compares each prop of a `memo` component with `Object.is`, and two objects with identical contents do not match. Complete the code so it prints `false true`.\n\n```js\nconst cfg = { size: 3 };\nconst copy = ___;\nconsole.log(Object.is(cfg, copy), Object.is(cfg.size, copy.size));\n```",
++      "code": "const cfg = { size: 3 };\nconst copy = ___;\nconsole.log(Object.is(cfg, copy), Object.is(cfg.size, copy.size));",
++      "blank": "{ size: 3 }",
++      "correct_answer_es": "false true",
++      "correct_answer_en": "false true",
++      "explanation_es": "Un literal de objeto crea siempre una referencia nueva, así que `Object.is(cfg, copy)` es `false` aunque el contenido sea igual. El número `3` es primitivo y sí coincide, por eso la segunda comparación da `true`.",
++      "explanation_en": "An object literal always creates a new reference, so `Object.is(cfg, copy)` is `false` even with equal contents. The number `3` is a primitive and does match, so the second comparison gives `true`.",
++      "source": "memo.md — https://react.dev/reference/react/memo"
++    },
++    {
++      "id": "q140804js002",
++      "skill_id": "sk140804",
++      "type": "js_exec",
++      "question_es": "Una función de filtrado devuelve un arreglo nuevo en cada llamada, y sin `useMemo` la comparación de referencias falla. Completa el código para que imprima `false`.\n\n```js\nfunction makeList(tab) { return [tab]; }\nconst first = makeList('all');\nconst second = ___;\nconsole.log(Object.is(first, second));\n```",
++      "question_en": "A filtering function returns a new array on every call, so without `useMemo` the reference comparison fails. Complete the code so it prints `false`.\n\n```js\nfunction makeList(tab) { return [tab]; }\nconst first = makeList('all');\nconst second = ___;\nconsole.log(Object.is(first, second));\n```",
++      "code": "function makeList(tab) { return [tab]; }\nconst first = makeList('all');\nconst second = ___;\nconsole.log(Object.is(first, second));",
++      "blank": "makeList('all')",
++      "correct_answer_es": "false",
++      "correct_answer_en": "false",
++      "explanation_es": "Aunque el contenido sea idéntico, cada llamada crea un arreglo distinto, así que las referencias no coinciden. Eso impide que `memo` omita el renderizado del hijo y es lo que `useMemo` evita.",
++      "explanation_en": "Even with identical contents, each call creates a different array, so the references do not match. That stops `memo` from skipping the child's render, which is what `useMemo` prevents.",
++      "source": "useMemo.md — https://react.dev/reference/react/useMemo"
++    },
++    {
++      "id": "q140804js003",
++      "skill_id": "sk140804",
++      "type": "js_exec",
++      "question_es": "Para quitar `todos` de las dependencias de un callback memoizado se pasa a `setTodos` una función actualizadora. Completa el código para que imprima `a,b`.\n\n```js\nlet state = [];\nconst setState = (u) => { state = typeof u === 'function' ? u(state) : u; };\nsetState(s => [...s, 'a']);\nsetState(___);\nconsole.log(state.join());\n```",
++      "question_en": "To drop `todos` from the dependencies of a memoized callback, you pass `setTodos` an updater function. Complete the code so it prints `a,b`.\n\n```js\nlet state = [];\nconst setState = (u) => { state = typeof u === 'function' ? u(state) : u; };\nsetState(s => [...s, 'a']);\nsetState(___);\nconsole.log(state.join());\n```",
++      "code": "let state = [];\nconst setState = (u) => { state = typeof u === 'function' ? u(state) : u; };\nsetState(s => [...s, 'a']);\nsetState(___);\nconsole.log(state.join());",
++      "blank": "s => [...s, 'b']",
++      "correct_answer_es": "a,b",
++      "correct_answer_en": "a,b",
++      "explanation_es": "La función actualizadora recibe el estado previo y devuelve el siguiente, de modo que el callback no necesita leer `todos` ni declararlo como dependencia.",
++      "explanation_en": "The updater function receives the previous state and returns the next one, so the callback does not need to read `todos` or list it as a dependency.",
++      "source": "useCallback.md — https://react.dev/reference/react/useCallback"
++    },
++    {
++      "id": "q140804js004",
++      "skill_id": "sk140804",
++      "type": "js_exec",
++      "question_es": "Con `useMemo`, la función de cálculo debe devolver otra función para memoizar un manejador. Completa el código para que imprima `7:x`.\n\n```js\nconst productId = 7;\nconst calculate = () => ___;\nconst handleSubmit = calculate();\nconsole.log(handleSubmit('x'));\n```",
++      "question_en": "With `useMemo`, the calculation function has to return another function in order to memoize a handler. Complete the code so it prints `7:x`.\n\n```js\nconst productId = 7;\nconst calculate = () => ___;\nconst handleSubmit = calculate();\nconsole.log(handleSubmit('x'));\n```",
++      "code": "const productId = 7;\nconst calculate = () => ___;\nconst handleSubmit = calculate();\nconsole.log(handleSubmit('x'));",
++      "blank": "(d) => productId + ':' + d",
++      "correct_answer_es": "7:x",
++      "correct_answer_en": "7:x",
++      "explanation_es": "`calculate` devuelve un manejador que recuerda `productId`. Esta forma anidada es la que `useCallback` permite escribir sin la función extra.",
++      "explanation_en": "`calculate` returns a handler that remembers `productId`. This nested shape is what `useCallback` lets you write without the extra wrapper function.",
++      "source": "useMemo.md — https://react.dev/reference/react/useMemo"
++    },
++    {
++      "id": "q140804001",
++      "skill_id": "sk140804",
++      "type": "multiple_choice",
++      "question_es": "Envuelves un cálculo costoso en `useMemo`. ¿Qué efecto tiene sobre el primer renderizado del componente?",
++      "question_en": "You wrap an expensive calculation in `useMemo`. What effect does that have on the component's first render?",
++      "options_es": [
++        "Lo acelera, porque la caché se llena antes de montar el componente",
++        "Lo deja igual y solo ahorra trabajo en las actualizaciones",
++        "Lo acelera únicamente cuando la lista de dependencias está vacía",
++        "Lo acelera solo si el cálculo tarda más de un milisegundo"
++      ],
++      "options_en": [
++        "It speeds it up, because the cache is filled before mounting",
++        "It leaves it as is and only saves work on later updates",
++        "It speeds it up only when the dependency list is empty",
++        "It speeds it up only if the calculation takes over a millisecond"
++      ],
++      "correct_index": 1,
++      "explanation_es": "En el primer renderizado el cálculo se ejecuta igualmente; la ganancia aparece solo cuando las dependencias no cambian en renderizados posteriores.",
++      "explanation_en": "On the first render the calculation runs anyway; the gain appears only when dependencies stay the same on later renders.",
++      "source": "useMemo.md — https://react.dev/reference/react/useMemo"
++    },
++    {
++      "id": "q140804002",
++      "skill_id": "sk140804",
++      "type": "multiple_choice",
++      "question_es": "Un componente envuelto en `memo` guarda su propio estado con `useState`. Sus props no cambian, pero ese estado se actualiza con un valor distinto. ¿Qué ocurre?",
++      "question_en": "A component wrapped in `memo` keeps its own state with `useState`. Its props stay the same, but that state is set to a different value. What happens?",
++      "options_es": [
++        "No se renderiza, porque `memo` bloquea cualquier actualización interna del componente",
++        "Se renderiza solo si el padre se renderiza antes",
++        "Se renderiza de nuevo, porque `memo` solo vigila las props del padre",
++        "Se renderiza únicamente si además cambia algún valor de contexto"
++      ],
++      "options_en": [
++        "It does not render, because `memo` blocks every update to the component",
++        "It renders only if the parent renders first",
++        "It renders again, because `memo` only watches props from the parent",
++        "It renders only if some context value changes as well"
++      ],
++      "correct_index": 2,
++      "explanation_es": "`memo` solo compara las props recibidas. El estado propio del componente sigue provocando un nuevo renderizado.",
++      "explanation_en": "`memo` only compares incoming props. The component's own state still triggers a new render.",
++      "source": "memo.md — https://react.dev/reference/react/memo"
++    },
++    {
++      "id": "q140804003",
++      "skill_id": "sk140804",
++      "type": "multiple_choice",
++      "question_es": "Escribes `useMemo(() => filterTodos(todos, tab))` sin segundo argumento. ¿Cómo se comporta el cálculo?",
++      "question_en": "You write `useMemo(() => filterTodos(todos, tab))` with no second argument. How does the calculation behave?",
++      "options_es": [
++        "Nunca vuelve a ejecutarse, porque sin dependencias el valor queda fijo",
++        "Lanza un error durante el primer renderizado del componente",
++        "Se ejecuta solo cuando cambia algún estado del propio componente",
++        "Se ejecuta en cada renderizado, como si no existiera la caché"
++      ],
++      "options_en": [
++        "It never runs again, because with no dependencies the value stays fixed",
++        "It throws an error during the component's first render",
++        "It runs only when some state of the component itself changes",
++        "It runs on every render, as if the cache did not exist at all"
++      ],
++      "correct_index": 3,
++      "explanation_es": "Sin lista de dependencias no hay nada que comparar, así que React recalcula en cada renderizado.",
++      "explanation_en": "Without a dependency list there is nothing to compare, so React recalculates on every render.",
++      "source": "useMemo.md — https://react.dev/reference/react/useMemo"
++    },
++    {
++      "id": "q140804004",
++      "skill_id": "sk140804",
++      "type": "multiple_choice",
++      "question_es": "Un Effect usa un objeto de opciones memoizado con `useMemo`. ¿Por qué es todavía mejor crear ese objeto dentro del propio Effect?",
++      "question_en": "An Effect uses an options object memoized with `useMemo`. Why is it still better to create that object inside the Effect itself?",
++      "options_es": [
++        "Porque `useMemo` crea un objeto nuevo en cada renderizado igualmente",
++        "Porque un Effect no acepta dependencias que provengan de `useMemo`",
++        "Porque React puede descartar la caché guardada y relanzar el Effect",
++        "Porque el Effect deja de comparar sus dependencias entre renderizados"
++      ],
++      "options_en": [
++        "Because `useMemo` still creates a new object on every render",
++        "Because an Effect refuses dependencies that come from `useMemo`",
++        "Because React may discard the stored cache and re-fire the Effect",
++        "Because the Effect stops comparing its dependencies between renders"
++      ],
++      "correct_index": 2,
++      "explanation_es": "`useMemo` es una optimización, no una garantía semántica: si React descarta el valor guardado, el Effect se reactiva. Con el objeto dentro, solo depende de `roomId`.",
++      "explanation_en": "`useMemo` is an optimization, not a semantic guarantee: if React drops the stored value, the Effect fires again. With the object inside, it depends only on `roomId`.",
++      "source": "useMemo.md — https://react.dev/reference/react/useMemo"
++    },
++    {
++      "id": "q140804005",
++      "skill_id": "sk140804",
++      "type": "multiple_choice",
++      "question_es": "¿En qué situación `memo` resulta completamente inútil para un componente hijo?",
++      "question_en": "In which situation is `memo` completely useless for a child component?",
++      "options_es": [
++        "Cuando el hijo tiene un estado propio que cambia con frecuencia",
++        "Cuando el padre le pasa un objeto o función creados al renderizar",
++        "Cuando el hijo recibe más de tres props distintas en cada renderizado del padre",
++        "Cuando el hijo no muestra texto y solo devuelve otros componentes"
++      ],
++      "options_en": [
++        "When the child has its own state that changes frequently",
++        "When the parent passes it an object or function built during rendering",
++        "When the child receives more than three separate props on every parent render",
++        "When the child shows no text and only returns other components"
++      ],
++      "correct_index": 1,
++      "explanation_es": "Un objeto o una función creados al renderizar son nuevos cada vez, así que las props nunca coinciden. Por eso `memo` suele combinarse con `useMemo` y `useCallback`.",
++      "explanation_en": "An object or function created during rendering is new each time, so the props never match. That is why `memo` is often combined with `useMemo` and `useCallback`.",
++      "source": "memo.md — https://react.dev/reference/react/memo"
++    },
++    {
++      "id": "q140804006",
++      "skill_id": "sk140804",
++      "type": "multiple_choice",
++      "question_es": "Al llamar a `useCallback(fn, dependencies)`, ¿qué hace React con la función `fn` que le pasas?",
++      "question_en": "When you call `useCallback(fn, dependencies)`, what does React do with the `fn` function you pass?",
++      "options_es": [
++        "La guarda tal cual y te la devuelve sin llamarla",
++        "La llama en el primer renderizado y guarda el resultado",
++        "La llama en cada renderizado donde cambie una dependencia",
++        "La llama una vez y después descarta la función"
++      ],
++      "options_en": [
++        "It stores it as is and returns it without calling it",
++        "It calls it on the first render and stores the result",
++        "It calls it on each render where a dependency changed",
++        "It calls it once and then discards the original function"
++      ],
++      "correct_index": 0,
++      "explanation_es": "A diferencia de `useMemo`, `useCallback` guarda la función misma, no su resultado, y nunca la invoca.",
++      "explanation_en": "Unlike `useMemo`, `useCallback` caches the function itself, not its result, and never invokes it.",
++      "source": "useCallback.md — https://react.dev/reference/react/useCallback"
++    }
++  ]
++}
+\ No newline at end of file
+diff --git a/content/sources/index.json b/content/sources/index.json
+index 23016ff..d85f7b1 100644
+--- a/content/sources/index.json
++++ b/content/sources/index.json
+@@ -742,6 +742,7 @@
+     "mark": "reusar",
+     "verified_date": "2026-11-06",
+     "sha": "2e6dca162985d438d7a834b339d89177cf0a92b9",
+-    "notes": "Licencia leída en LICENSE-DOCS.md del clon (Attribution 4.0 International) por scripts/corpus. Fuente de track14 (37.6, skills de estado y memoización)."
++    "notes": "Licencia leída en LICENSE-DOCS.md del clon (Attribution 4.0 International) por scripts/corpus. Fuente de track14 (37.6, skills de estado y memoización).",
++    "aliases": ["https://react.dev"]
+   }
+ ]
+-- 
+2.43.0
+
