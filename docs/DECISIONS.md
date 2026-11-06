@@ -2584,3 +2584,10 @@ cubre:** dos PR con el mismo delta desde la misma base no chocan al fusionarse (
 líneas) pero dejarían `master` con un total equivocado; el dueño fusiona de uno en uno, tras cada fusión el
 siguiente PR regenera sus números con `master` dentro, y la coordinadora comprueba `check_docs.py` sobre
 master más ese PR antes de dar el visto bueno. Sin runner de CI (H.66), esa comprobación es la única red.
+
+**Repetición del piloto de lecciones largas (2026-11-06, en el chat de la sesión coordinadora).** Tras el
+informe del primer piloto con Sonnet (4 de 10, regla de parada superada), el dueño escribió «repite el piloto
+de lecciones largas con el diseño corregido». Se ejecuta una vez más, con el criterio, el tope de 8 M de
+tokens y el diseño fijados **antes de correr** en `PLAN_CONTENIDO.md` §5.5. El veredicto se mide sobre la
+lección antes de corrector, igual que en la primera vuelta. Esto no firma ni cambia ADR-92: la lección larga
+entra en el calendario solo si este piloto pasa.
