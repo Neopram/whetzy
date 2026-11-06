@@ -30,20 +30,20 @@
       "question_es": "¿Categorías de recomendaciones?",
       "question_en": "Recommendation categories?",
       "options_es": [
-        "Solo seguridad de forma predeterminada",
+        "Identidad, Redes, Almacenamiento, Computación",
         "Confiabilidad, Seguridad, Rendimiento, Coste",
-        "Solo rendimiento como resultado",
-        "Solo coste en general"
+        "Facturación, Soporte, Cuotas, Licencias",
+        "Regiones, Zonas, Suscripciones, Grupos de recursos"
       ],
       "options_en": [
-        "Security only",
+        "Identity, Networking, Storage, Compute Power",
         "Reliability, Security, Performance, Cost",
-        "Performance only",
-        "Cost only"
+        "Billing, Support, Quotas, Licensing",
+        "Regions, Zones, Subscriptions, Resource Groups"
       ],
       "correct_index": 1,
-      "explanation_es": "Las recomendaciones de Azure Advisor se agrupan en cinco categorías: Confiabilidad, Seguridad, Rendimiento, Excelencia operativa y Coste. Las opciones que limitan Advisor a una sola categoría (solo seguridad, solo rendimiento o solo coste) son incorrectas porque ignoran las demás áreas que la herramienta cubre simultáneamente.",
-      "explanation_en": "Azure Advisor recommendations are grouped into five categories: Reliability, Security, Performance, Operational Excellence, and Cost. The options that restrict Advisor to a single category (security only, performance only, or cost only) are wrong because they ignore the other areas the tool covers at the same time.",
+      "explanation_es": "Las recomendaciones de Azure Advisor se agrupan en cinco categorías: Confiabilidad, Seguridad, Rendimiento, Excelencia operativa y Coste. Las listas de tipos de servicio, de conceptos de facturación o de elementos de organización de recursos no son categorías de Advisor.",
+      "explanation_en": "Azure Advisor recommendations are grouped into five categories: Reliability, Security, Performance, Operational Excellence, and Cost. Lists of service types, billing concepts, or resource-organization elements are not Advisor categories.",
       "source": "Microsoft Learn: https://learn.microsoft.com/en-us/training/paths/azure-fundamentals/"
     },
     {
@@ -76,20 +76,20 @@
       "question_es": "¿Qué es una alerta?",
       "question_en": "What is an alert?",
       "options_es": [
-        "Mensaje error como resultado",
-        "Fallo sistema",
+        "Gráfico histórico",
+        "Plantilla de despliegue de recursos",
         "Notificación condiciones",
-        "Registro acceso"
+        "Directiva de etiquetas de recursos"
       ],
       "options_en": [
-        "Error message",
-        "System failure",
+        "Chart of historical metrics",
+        "Template for deploying resources",
         "Condition-based notification",
-        "Access log"
+        "Policy for tagging resources"
       ],
       "correct_index": 2,
-      "explanation_es": "Una alerta en Azure Monitor es una notificación proactiva que se dispara cuando se cumple una condición definida sobre una métrica o un registro (por ejemplo, uso de CPU por encima de un umbral). No es simplemente un mensaje de error genérico ni un registro de acceso: la alerta reacciona a una regla configurada, no a un evento pasivo de auditoría.",
-      "explanation_en": "An alert in Azure Monitor is a proactive notification triggered when a defined condition on a metric or log is met (for example, CPU usage above a threshold). It is not just a generic error message or an access log: the alert reacts to a configured rule, not to a passive audit event.",
+      "explanation_es": "Una alerta en Azure Monitor es una notificación proactiva que se dispara cuando se cumple una condición definida sobre una métrica o un registro (por ejemplo, uso de CPU por encima de un umbral). Un gráfico histórico solo muestra datos, una plantilla de despliegue crea recursos y una directiva de etiquetas organiza recursos: ninguno reacciona a una regla de condición.",
+      "explanation_en": "An alert in Azure Monitor is a proactive notification triggered when a defined condition on a metric or log is met (for example, CPU usage above a threshold). A metrics chart only displays data, a deployment template creates resources, and a tagging policy organizes resources: none of them reacts to a condition rule.",
       "source": "Microsoft Learn: https://learn.microsoft.com/en-us/training/paths/azure-fundamentals/"
     },
     {
@@ -99,20 +99,20 @@
       "question_es": "¿Qué es RBAC?",
       "question_en": "What is RBAC?",
       "options_es": [
-        "Grupos correo en general",
+        "Cifrado de datos",
         "Control acceso roles",
-        "Contraseña única",
-        "Encriptación"
+        "Inicio de sesión único para aplicaciones",
+        "Agrupación de recursos por etiquetas"
       ],
       "options_en": [
-        "Email groups",
+        "Data encryption",
         "Role-based access control",
-        "Single password",
-        "Encryption"
+        "Single sign-on across applications",
+        "Grouping of resources by tags"
       ],
       "correct_index": 1,
-      "explanation_es": "RBAC (Role-Based Access Control) es el sistema de autorización de Azure que controla el acceso a los recursos asignando roles con permisos específicos a usuarios, grupos o aplicaciones. No debe confundirse con la contraseña única (autenticación) ni con la encriptación (protección de datos en reposo o tránsito), que resuelven problemas distintos al de la autorización.",
-      "explanation_en": "RBAC (Role-Based Access Control) is Azure's authorization system that controls access to resources by assigning roles with specific permissions to users, groups, or applications. It should not be confused with single sign-on (authentication) or encryption (protecting data at rest or in transit), which solve different problems than authorization.",
+      "explanation_es": "RBAC (Role-Based Access Control) es el sistema de autorización de Azure que controla el acceso a los recursos asignando roles con permisos específicos a usuarios, grupos o aplicaciones. No debe confundirse con el inicio de sesión único (autenticación), con el cifrado (protección de datos) ni con las etiquetas (organización de recursos), que resuelven problemas distintos al de la autorización.",
+      "explanation_en": "RBAC (Role-Based Access Control) is Azure's authorization system that controls access to resources by assigning roles with specific permissions to users, groups, or applications. It should not be confused with single sign-on (authentication), encryption (protecting data), or tags (organizing resources), which solve different problems than authorization.",
       "source": "Microsoft Learn: https://learn.microsoft.com/en-us/training/paths/azure-fundamentals/"
     },
     {
@@ -122,20 +122,20 @@
       "question_es": "¿Componentes de RBAC?",
       "question_en": "RBAC components?",
       "options_es": [
-        "Solo contraseñas en la mayoría de los casos",
-        "Solo certificados",
-        "Solo tokens",
+        "Clave, secreto, certificado",
+        "Cola, tema, mensaje",
+        "Región, zona, subred",
         "Entidad, rol, alcance"
       ],
       "options_en": [
-        "Passwords only",
-        "Certificates only",
-        "Tokens only",
+        "Key, secret, certificate",
+        "Queue, topic, message",
+        "Region, zone, subnet",
         "Principal, role, scope"
       ],
       "correct_index": 3,
-      "explanation_es": "RBAC se compone de tres elementos: la entidad de seguridad (usuario, grupo, entidad de servicio o identidad administrada), la definición de rol (los permisos concedidos) y el alcance (el ámbito, como suscripción, grupo de recursos o recurso individual). Reducirlo a solo contraseñas, certificados o tokens ignora que RBAC es un modelo de autorización, no de autenticación.",
-      "explanation_en": "RBAC is made up of three elements: the security principal (user, group, service principal, or managed identity), the role definition (the permissions granted), and the scope (the boundary, such as subscription, resource group, or individual resource). Reducing it to only passwords, certificates, or tokens misses that RBAC is an authorization model, not an authentication mechanism.",
+      "explanation_es": "RBAC se compone de tres elementos: la entidad de seguridad (usuario, grupo, entidad de servicio o identidad administrada), la definición de rol (los permisos concedidos) y el alcance (el ámbito, como suscripción, grupo de recursos o recurso individual). Las claves, las colas de mensajes o los componentes de red no son elementos de RBAC, que es un modelo de autorización, no de autenticación.",
+      "explanation_en": "RBAC is made up of three elements: the security principal (user, group, service principal, or managed identity), the role definition (the permissions granted), and the scope (the boundary, such as subscription, resource group, or individual resource). Keys, message queues, or network components are not RBAC elements; RBAC is an authorization model, not an authentication mechanism.",
       "source": "Microsoft Learn: https://learn.microsoft.com/en-us/training/paths/azure-fundamentals/"
     },
     {
@@ -168,20 +168,20 @@
       "question_es": "¿Ventaja de Key Vault?",
       "question_en": "Key Vault advantage?",
       "options_es": [
-        "Velocidad app como resultado",
-        "Crear VMs",
-        "Coste almacenamiento",
+        "Balancear tráfico entre regiones",
+        "Ejecutar código sin gestionar servidores",
+        "Alojar sitios web",
         "Centralizar datos sensibles"
       ],
       "options_en": [
-        "App speed",
-        "Creating VMs",
-        "Storage cost",
+        "Balancing traffic across regions",
+        "Running code without managing servers",
+        "Hosting websites",
         "Centralizing sensitive data"
       ],
       "correct_index": 3,
-      "explanation_es": "La ventaja principal de Key Vault es centralizar la gestión de datos sensibles (secretos, claves, certificados) en un único lugar con control de acceso granular y auditoría, evitando que queden dispersos o codificados en el código de las aplicaciones. No está pensado para crear VMs ni para reducir el coste de almacenamiento; esas son funciones de otros servicios de Azure.",
-      "explanation_en": "Key Vault's main advantage is centralizing sensitive data management (secrets, keys, certificates) in one place with granular access control and auditing, avoiding them being scattered or hard-coded across application code. It is not meant for creating VMs or for reducing storage costs; those are functions of other Azure services.",
+      "explanation_es": "La ventaja principal de Key Vault es centralizar la gestión de datos sensibles (secretos, claves, certificados) en un único lugar con control de acceso granular y auditoría, evitando que queden dispersos o codificados en el código de las aplicaciones. Balancear tráfico, ejecutar código sin servidores o alojar sitios web son funciones de otros servicios de Azure.",
+      "explanation_en": "Key Vault's main advantage is centralizing sensitive data management (secrets, keys, certificates) in one place with granular access control and auditing, avoiding them being scattered or hard-coded across application code. Balancing traffic, running serverless code, or hosting websites are functions of other Azure services.",
       "source": "Microsoft Learn: https://learn.microsoft.com/en-us/training/paths/azure-fundamentals/"
     },
     {
@@ -306,20 +306,20 @@
       "question_es": "¿Propósito Portal Confianza?",
       "question_en": "Purpose of Service Trust Portal?",
       "options_es": [
-        "Almacenar datos según la especificación",
-        "Ejecutar VMs",
-        "Crear BD",
+        "Supervisar métricas de rendimiento",
+        "Facturar suscripciones",
+        "Gestionar claves de cifrado y secretos",
         "Información cumplimiento"
       ],
       "options_en": [
-        "Store data",
-        "Run VMs",
-        "Create databases",
+        "Monitoring performance metrics",
+        "Billing subscriptions",
+        "Managing encryption keys and secrets",
         "Compliance information"
       ],
       "correct_index": 3,
-      "explanation_es": "El Service Trust Portal es el repositorio público de Microsoft con información sobre cumplimiento normativo, informes de auditoría, certificaciones y prácticas de seguridad de sus servicios cloud. No almacena datos de clientes, ni ejecuta VMs ni crea bases de datos: su propósito es documental y de transparencia, no operativo.",
-      "explanation_en": "The Service Trust Portal is Microsoft's public repository of information about regulatory compliance, audit reports, certifications, and security practices for its cloud services. It does not store customer data, run VMs, or create databases: its purpose is documentation and transparency, not operations.",
+      "explanation_es": "El Service Trust Portal es el repositorio público de Microsoft con información sobre cumplimiento normativo, informes de auditoría, certificaciones y prácticas de seguridad de sus servicios cloud. No factura suscripciones, no supervisa métricas ni gestiona claves y secretos: su propósito es documental y de transparencia, no operativo.",
+      "explanation_en": "The Service Trust Portal is Microsoft's public repository of information about regulatory compliance, audit reports, certifications, and security practices for its cloud services. It does not bill subscriptions, monitor metrics, or manage keys and secrets: its purpose is documentation and transparency, not operations.",
       "source": "Microsoft Learn: https://learn.microsoft.com/en-us/training/paths/azure-fundamentals/"
     },
     {
@@ -329,20 +329,20 @@
       "question_es": "¿Qué son Certificados Privacidad?",
       "question_en": "What are Privacy Certs?",
       "options_es": [
-        "Claves en general",
-        "IDs usuario en este contexto",
-        "Contraseñas",
+        "Claves de cifrado",
+        "Tokens que identifican a cada usuario",
+        "Contraseñas que protegen cada suscripción",
         "Validaciones privacidad"
       ],
       "options_en": [
-        "Keys",
-        "User IDs",
-        "Passwords",
+        "Encryption keys",
+        "Tokens that identify each user",
+        "Passwords that protect each subscription",
         "Privacy validations"
       ],
       "correct_index": 3,
-      "explanation_es": "Los certificados de privacidad son validaciones emitidas por organismos independientes que confirman que un servicio cumple determinados estándares de protección de datos personales. No son claves criptográficas, identificadores de usuario ni contraseñas: son evidencia de conformidad, no credenciales técnicas.",
-      "explanation_en": "Privacy certifications are validations issued by independent bodies confirming that a service meets specific personal-data-protection standards. They are not cryptographic keys, user IDs, or passwords: they are evidence of conformance, not technical credentials.",
+      "explanation_es": "Los certificados de privacidad son validaciones emitidas por organismos independientes que confirman que un servicio cumple determinados estándares de protección de datos personales. No son claves de cifrado, identificadores de usuario ni contraseñas: son evidencia de conformidad, no credenciales técnicas.",
+      "explanation_en": "Privacy certifications are validations issued by independent bodies confirming that a service meets specific personal-data-protection standards. They are not encryption keys, user identifiers, or passwords: they are evidence of conformance, not technical credentials.",
       "source": "Microsoft Learn: https://learn.microsoft.com/en-us/training/paths/azure-fundamentals/"
     },
     {
@@ -352,20 +352,20 @@
       "question_es": "¿Qué es responsabilidad compartida?",
       "question_en": "What is shared responsibility?",
       "options_es": [
-        "Solo Microsoft de forma predeterminada",
+        "Crédito financiero por indisponibilidad del servicio",
         "Distribución obligaciones",
-        "Solo cliente",
-        "Responsabilidad única"
+        "Copia de datos entre regiones distintas",
+        "Reparto de costes"
       ],
       "options_en": [
-        "Microsoft only",
+        "Financial credit for service downtime",
         "Distribution of obligations",
-        "Customer only",
-        "Sole responsibility"
+        "Replication of data across regions",
+        "Splitting costs"
       ],
       "correct_index": 1,
-      "explanation_es": "El modelo de responsabilidad compartida distribuye las obligaciones de seguridad entre Microsoft y el cliente según el tipo de servicio (IaaS, PaaS o SaaS): Microsoft protege la infraestructura física y la plataforma, y el cliente protege sus datos, identidades y configuraciones. No es responsabilidad exclusiva de Microsoft ni del cliente por sí solos.",
-      "explanation_en": "The shared responsibility model distributes security obligations between Microsoft and the customer depending on the service type (IaaS, PaaS, or SaaS): Microsoft secures the physical infrastructure and platform, while the customer secures their data, identities, and configurations. It is not the sole responsibility of Microsoft or of the customer alone.",
+      "explanation_es": "El modelo de responsabilidad compartida distribuye las obligaciones de seguridad entre Microsoft y el cliente según el tipo de servicio (IaaS, PaaS o SaaS): Microsoft protege la infraestructura física y la plataforma, y el cliente protege sus datos, identidades y configuraciones. No se trata de un crédito por indisponibilidad, de replicar datos ni de repartir costes.",
+      "explanation_en": "The shared responsibility model distributes security obligations between Microsoft and the customer depending on the service type (IaaS, PaaS, or SaaS): Microsoft secures the physical infrastructure and platform, while the customer secures their data, identities, and configurations. It is not a service-downtime credit, data replication, or cost splitting.",
       "source": "Microsoft Learn: https://learn.microsoft.com/en-us/training/paths/azure-fundamentals/"
     },
     {
@@ -375,20 +375,20 @@
       "question_es": "¿Capas de responsabilidad?",
       "question_en": "Responsibility layers?",
       "options_es": [
-        "Solo software como resultado",
-        "Solo hardware en general",
-        "Solo datos en este contexto",
+        "Suscripción, Grupo, Recurso, Región",
+        "Hash, Firma, Token, Cifrado",
+        "Cola, Tema, Suscriptor, Mensaje",
         "Física, Red, Computación, App"
       ],
       "options_en": [
-        "Software only",
-        "Hardware only",
-        "Data only",
+        "Subscription, Group, Resource, Region",
+        "Hash, Signature, Token, Cipher",
+        "Queue, Topic, Subscriber, Message",
         "Physical, Network, Compute, App"
       ],
       "correct_index": 3,
-      "explanation_es": "Las capas típicas del modelo de responsabilidad compartida incluyen seguridad física, red, sistema operativo/computación y aplicación (además de datos e identidades), y la proporción de responsabilidad del cliente frente a Microsoft varía según cada capa y el tipo de servicio contratado. Limitarlo a una sola capa (solo software, solo hardware o solo datos) no refleja el reparto real por niveles.",
-      "explanation_en": "The typical layers of the shared responsibility model include physical security, network, operating system/compute, and application (in addition to data and identities), with the customer's share of responsibility versus Microsoft's varying per layer and service type. Restricting it to a single layer (software only, hardware only, or data only) does not reflect the actual layer-by-layer split.",
+      "explanation_es": "Las capas típicas del modelo de responsabilidad compartida incluyen seguridad física, red, sistema operativo/computación y aplicación (además de datos e identidades), y la proporción de responsabilidad del cliente frente a Microsoft varía según cada capa y el tipo de servicio contratado. Los niveles de organización de recursos, las primitivas criptográficas y los componentes de mensajería no son capas de responsabilidad.",
+      "explanation_en": "The typical layers of the shared responsibility model include physical security, network, operating system/compute, and application (in addition to data and identities), with the customer's share of responsibility versus Microsoft's varying per layer and service type. Resource-organization levels, cryptographic primitives, and messaging components are not responsibility layers.",
       "source": "Microsoft Learn: https://learn.microsoft.com/en-us/training/paths/azure-fundamentals/"
     },
     {

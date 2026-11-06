@@ -30,20 +30,20 @@
       "question_es": "¿Comandos principales SQL?",
       "question_en": "Main SQL commands?",
       "options_es": [
-        "READ, WRITE, APPEND, ERASE como resultado",
+        "OPEN, READ, WRITE, APPEND, ERASE",
         "FETCH, STORE, MODIFY, REMOVE",
         "SELECT, INSERT, UPDATE, DELETE",
         "GET, POST, PUT, DELETE"
       ],
       "options_en": [
-        "READ, WRITE, APPEND, ERASE as a result",
+        "OPEN, READ, WRITE, APPEND, ERASE",
         "FETCH, STORE, MODIFY, REMOVE",
         "SELECT, INSERT, UPDATE, DELETE",
         "GET, POST, PUT, DELETE"
       ],
       "correct_index": 2,
-      "explanation_es": "Los cuatro comandos DML fundamentales de SQL son SELECT (leer), INSERT (crear), UPDATE (modificar) y DELETE (borrar), que forman el conjunto CRUD sobre tablas relacionales. La opción GET, POST, PUT, DELETE es tentadora porque suena similar, pero corresponde a los verbos HTTP de una API REST, no a comandos SQL.",
-      "explanation_en": "The four core DML commands in SQL are SELECT (read), INSERT (create), UPDATE (modify), and DELETE (remove), forming the CRUD set over relational tables. GET, POST, PUT, DELETE is a tempting distractor because it sounds similar, but those are HTTP verbs used by REST APIs, not SQL commands.",
+      "explanation_es": "Los cuatro comandos SQL fundamentales son SELECT (leer), INSERT (crear), UPDATE (modificar) y DELETE (borrar), que forman el conjunto CRUD sobre tablas relacionales. GET, POST, PUT y DELETE son verbos HTTP de las API REST, no comandos SQL.",
+      "explanation_en": "The four core SQL commands are SELECT (read), INSERT (create), UPDATE (modify), and DELETE (remove), forming the CRUD set over relational tables. GET, POST, PUT and DELETE are HTTP verbs used by REST APIs, not SQL commands.",
       "source": "Microsoft Learn: https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/dp-900"
     },
     {
@@ -54,19 +54,19 @@
       "question_en": "What is SELECT?",
       "options_es": [
         "Obtener datos BD",
-        "Modificar datos en la mayoría de los casos",
-        "Insertar datos",
-        "Eliminar datos"
+        "Modificar filas ya guardadas",
+        "Añadir filas nuevas a una tabla",
+        "Borrar filas"
       ],
       "options_en": [
         "Retrieving data from the database",
-        "Modifying data, in most cases",
-        "Inserting data",
-        "Deleting data"
+        "Updating the existing rows in a table",
+        "Adding new rows to a given table",
+        "Removing rows from a given table"
       ],
       "correct_index": 0,
-      "explanation_es": "SELECT es la instrucción SQL usada para recuperar (leer) datos de una o varias tablas sin modificarlos, por lo que 'obtener datos BD' describe correctamente su función. La opción de 'modificar datos' es engañosa porque confunde SELECT con UPDATE, que sí altera los valores almacenados.",
-      "explanation_en": "SELECT is the SQL statement used to retrieve (read) data from one or more tables without changing it, so 'retrieve data from the DB' correctly describes its purpose. The 'modify data' option is misleading because it confuses SELECT with UPDATE, which actually changes the stored values.",
+      "explanation_es": "SELECT es la instrucción SQL que recupera (lee) datos de una o varias tablas sin modificarlos, por lo que 'obtener datos BD' describe su función. Modificar filas ya guardadas, añadir filas nuevas o borrar filas son operaciones de escritura que cambian los datos, y SELECT no los cambia.",
+      "explanation_en": "SELECT is the SQL statement that retrieves (reads) data from one or more tables without changing it, so retrieving data from the database describes its purpose. Updating existing rows, adding new rows or removing rows are write operations that change the data, and SELECT does not change it.",
       "source": "Microsoft Learn: https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/dp-900"
     },
     {
@@ -76,20 +76,20 @@
       "question_es": "¿Qué es JOIN SQL?",
       "question_en": "What is JOIN?",
       "options_es": [
-        "Crear tabla nueva como resultado",
-        "Copiar datos",
+        "Filtrar filas según una condición",
+        "Ordenar filas por una columna",
         "Combinar datos múltiples tablas",
-        "Eliminar datos"
+        "Agrupar filas en subtotales"
       ],
       "options_en": [
-        "Creating a new table, as a result",
-        "Copying data",
+        "Filtering rows that satisfy a condition",
+        "Sorting the rows by one column",
         "Combining data from multiple tables",
-        "Deleting data"
+        "Grouping rows to compute totals"
       ],
       "correct_index": 2,
-      "explanation_es": "JOIN combina filas de dos o más tablas relacionadas a partir de una columna común (normalmente clave foránea/primaria), lo que permite construir resultados que abarcan múltiples tablas. 'Copiar datos' es incorrecto porque JOIN no duplica información, solo la relaciona y proyecta en una sola consulta.",
-      "explanation_en": "JOIN combines rows from two or more related tables based on a common column (typically a foreign/primary key), letting a single query span multiple tables. 'Copy data' is wrong because JOIN does not duplicate information, it only relates and projects it within one query result.",
+      "explanation_es": "JOIN combina filas de dos o más tablas relacionadas a partir de una columna común (normalmente clave foránea/primaria), lo que permite construir resultados que abarcan múltiples tablas. Filtrar, ordenar o agrupar filas son operaciones distintas: ninguna de ellas relaciona filas de varias tablas mediante una columna común.",
+      "explanation_en": "JOIN combines rows from two or more related tables based on a common column (typically a foreign/primary key), letting a single query span multiple tables. Filtering, sorting or grouping rows are different operations: none of them relates rows from several tables through a common column.",
       "source": "Microsoft Learn: https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/dp-900"
     },
     {
@@ -146,19 +146,19 @@
       "question_en": "SQL Server on Azure VM?",
       "options_es": [
         "SQL Server en máquina virtual",
-        "Almacenamiento archivos en este contexto",
-        "BD nube automática",
-        "Servicio SaaS"
+        "Servicio de archivos en la nube",
+        "Base de datos PaaS administrada",
+        "Aplicación SaaS de terceros"
       ],
       "options_en": [
         "SQL Server running on a virtual machine",
-        "File storage, in this context",
-        "An automatic cloud database",
-        "A SaaS service"
+        "A shared file storage service in the cloud",
+        "A PaaS database administered by Azure",
+        "A third-party SaaS application"
       ],
       "correct_index": 0,
-      "explanation_es": "SQL Server en una VM de Azure es un modelo IaaS: el motor SQL Server se instala dentro de una máquina virtual que el cliente administra (sistema operativo, parches, configuración), a diferencia del PaaS de SQL Database. La opción 'BD nube automática' es incorrecta porque confunde este modelo con el servicio administrado, precisamente lo contrario de una VM.",
-      "explanation_en": "SQL Server on an Azure VM is an IaaS model: the SQL Server engine runs inside a virtual machine the customer manages (OS, patching, configuration), unlike the PaaS model of SQL Database. The 'automatic cloud DB' option is wrong because it confuses this model with the managed service, which is the opposite of a VM.",
+      "explanation_es": "SQL Server en una VM de Azure es un modelo IaaS: el motor SQL Server se instala dentro de una máquina virtual que el cliente administra (sistema operativo, parches, configuración), a diferencia del PaaS de SQL Database. Una base de datos PaaS administrada es justo el servicio contrario a una VM, y un servicio de archivos o una aplicación SaaS de terceros no son un motor de base de datos instalado en una máquina virtual.",
+      "explanation_en": "SQL Server on an Azure VM is an IaaS model: the SQL Server engine runs inside a virtual machine the customer manages (OS, patching, configuration), unlike the PaaS model of SQL Database. A PaaS database administered by Azure is the opposite of a VM, and a file storage service or a third-party SaaS application is not a database engine installed on a virtual machine.",
       "source": "Microsoft Learn: https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/dp-900"
     },
     {
@@ -283,20 +283,20 @@
       "question_es": "¿Propósito geo-replicación?",
       "question_en": "Purpose of geo-replication?",
       "options_es": [
-        "Aumentar velocidad en la mayoría de los casos",
-        "Solo copias",
-        "Reducir coste almacenamiento",
+        "Reducir el coste de almacenamiento",
+        "Cifrar los datos almacenados",
+        "Comprimir datos para ahorrar espacio",
         "Replicar datos geográficamente"
       ],
       "options_en": [
-        "Increasing speed, in most cases",
-        "Just copies",
-        "Reducing storage cost",
+        "Reducing the overall cost of storing the data",
+        "Encrypting all of the data that is stored",
+        "Compressing data to save disk space",
         "Replicating data across geographic regions"
       ],
       "correct_index": 3,
-      "explanation_es": "La geo-replicación tiene como propósito replicar los datos entre regiones geográficas distintas, de modo que si una región falla, el servicio puede continuar desde otra ubicación. 'Reducir coste de almacenamiento' es incorrecto porque geo-replicar implica mantener copias adicionales, lo que aumenta el consumo de almacenamiento, no lo reduce.",
-      "explanation_en": "The purpose of geo-replication is to replicate data across different geographic regions, so that if one region fails, the service can continue from another location. 'Reduce storage cost' is wrong because geo-replicating means keeping additional copies, which increases storage consumption rather than reducing it.",
+      "explanation_es": "La geo-replicación tiene como propósito replicar los datos entre regiones geográficas distintas, de modo que si una región falla, el servicio puede continuar desde otra ubicación. Reducir el coste de almacenamiento es incorrecto porque geo-replicar implica mantener copias adicionales, lo que aumenta el consumo de almacenamiento. Cifrar o comprimir los datos son medidas distintas que no consisten en copiarlos a otra región.",
+      "explanation_en": "The purpose of geo-replication is to replicate data across different geographic regions, so that if one region fails, the service can continue from another location. Reducing storage cost is wrong because geo-replicating means keeping additional copies, which increases storage consumption. Encrypting or compressing data are different measures that do not involve copying it to another region.",
       "source": "Microsoft Learn: https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/dp-900"
     },
     {
@@ -582,20 +582,20 @@
       "question_es": "¿Qué función cumple la clave primaria de una tabla relacional?",
       "question_en": "What role does the primary key of a relational table play?",
       "options_es": [
-        "Copiar los valores de otra tabla para validar los datos nuevos",
+        "Copiar valores de otra tabla para validar datos nuevos",
         "Identificar de forma única cada fila de la tabla",
-        "Limitar los valores de una columna mediante una expresión lógica",
-        "Dividir la tabla en subconjuntos repartidos entre varios grupos de archivos"
+        "Restringir una columna con una expresión lógica",
+        "Dividir la tabla en subconjuntos entre grupos de archivos"
       ],
       "options_en": [
         "Copy values from another table to validate new data",
         "Uniquely identify each row in the table",
-        "Limit column values by using a logical expression",
-        "Divide the table into subsets spread across several filegroups"
+        "Restrict a column with a logical test",
+        "Divide the table into subsets across filegroups"
       ],
       "correct_index": 1,
-      "explanation_es": "La fuente define la clave primaria como la columna o columnas cuyos valores identifican de forma única cada fila de la tabla, y añade que refuerza la integridad de entidad. Como conocimiento general (no lo dice este fragmento): copiar valores de otra tabla es la función de una clave externa, limitar valores con una expresión lógica es propio de una restricción CHECK, y dividir la tabla en subconjuntos corresponde al particionado.",
-      "explanation_en": "The source defines the primary key as the column or columns whose values uniquely identify each row in the table, and adds that it enforces entity integrity. As general knowledge (this fragment does not say it): copying values from another table is the job of a foreign key, limiting values with a logical expression is what a CHECK constraint does, and dividing the table into subsets is partitioning.",
+      "explanation_es": "La clave primaria es la columna o combinación de columnas cuyos valores identifican de forma única cada fila de la tabla, y refuerza la integridad de entidad. Como conocimiento general: copiar valores de otra tabla para validar datos es la función de una clave externa, restringir una columna con una expresión lógica es propio de una restricción CHECK, y dividir la tabla en subconjuntos corresponde al particionado.",
+      "explanation_en": "The primary key is the column or combination of columns whose values uniquely identify each row in the table, and it enforces entity integrity. As general knowledge: copying values from another table to validate data is the job of a foreign key, restricting a column with a logical test is what a CHECK constraint does, and dividing the table into subsets is partitioning.",
       "source": "Microsoft Learn — Primary and foreign key constraints (https://learn.microsoft.com/en-us/sql/relational-databases/tables/primary-and-foreign-key-constraints) — CC BY 4.0"
     },
     {
@@ -629,19 +629,19 @@
       "question_en": "The Orders table has a foreign key constraint to Salespeople. What happens when someone tries to delete a salesperson whose ID is used in existing orders?",
       "options_es": [
         "La acción se completa y los pedidos quedan huérfanos sin vínculo",
-        "La acción se completa y los pedidos del vendedor se eliminan también",
-        "La acción se completa y el ID del vendedor pasa a NULL en los pedidos",
+        "La acción se completa y se eliminan también sus pedidos",
+        "La acción se completa y su ID pasa a NULL en los pedidos",
         "La acción falla y el vendedor sigue en la tabla de vendedores"
       ],
       "options_en": [
         "The action completes and the orders are left orphaned without a link",
-        "The action completes and the salesperson's orders are deleted too",
-        "The action completes and the salesperson ID becomes NULL in the orders",
+        "The action completes and the orders are deleted too",
+        "The action completes and the ID becomes NULL in orders",
         "The action fails and the salesperson stays in the table"
       ],
       "correct_index": 3,
-      "explanation_es": "Según la fuente, una restricción de clave externa impide que se rompa el vínculo entre las tablas: si se intenta eliminar una fila de la tabla de clave primaria y su valor corresponde a una clave externa de otra tabla, la acción falla. Que los pedidos queden huérfanos es justo la situación que la restricción evita. Borrar los pedidos o poner su ID en NULL tampoco es lo que describe el fragmento.",
-      "explanation_en": "According to the source, a foreign key constraint prevents the link between the tables from being broken: if someone tries to delete a row in the primary key table and its value corresponds to a foreign key in another table, the action fails. Leaving the orders orphaned is exactly the situation the constraint prevents. Deleting the orders or setting their ID to NULL is not what the fragment describes either.",
+      "explanation_es": "Una restricción de clave externa impone la integridad referencial: si se intenta eliminar una fila de la tabla de clave primaria y su valor corresponde a una clave externa de otra tabla, la acción falla. Que los pedidos queden huérfanos es justo la situación que la restricción evita. Tampoco se borran los pedidos ni se pone su ID en NULL: para eliminar el vendedor hay que borrar o cambiar antes los datos de la clave externa en la tabla de pedidos.",
+      "explanation_en": "A foreign key constraint enforces referential integrity: if someone tries to delete a row in the primary key table and its value corresponds to a foreign key in another table, the action fails. Leaving the orders orphaned is exactly the situation the constraint prevents. The orders are not deleted and their ID is not set to NULL either: to delete the salesperson, the foreign key data in the orders table must first be deleted or changed.",
       "source": "Microsoft Learn — Primary and foreign key constraints (https://learn.microsoft.com/en-us/sql/relational-databases/tables/primary-and-foreign-key-constraints) — CC BY 4.0"
     },
     {
@@ -1044,18 +1044,18 @@
       "options_es": [
         "Si se prefiere un lenguaje de consulta distinto de SQL o el propio SQL",
         "Si se prefiere almacenar datos relacionales o datos no relacionales",
-        "Si se prefiere una red virtual aislada o un acceso público al servicio",
+        "Si se prefiere alojar el servicio en una red virtual aislada o en una pública",
         "Si se prefiere administrar la base de datos o delegar esas tareas en Azure"
       ],
       "options_en": [
-        "Whether to use a query language other than SQL or stay with SQL itself",
+        "Whether to use a query language other than SQL or keep SQL",
         "Whether to store relational data or non-relational data in the service",
         "Whether to host the service in an isolated virtual network or a public one",
         "Whether to manage the database yourself or delegate that work to Azure"
       ],
       "correct_index": 3,
-      "explanation_es": "La fuente plantea como pregunta clave si se quiere administrar la base de datos, aplicar parches y hacer copias de seguridad, o delegar esas operaciones en Azure. El lenguaje de consulta, el tipo de datos relacionales o no relacionales y la red virtual no se presentan en el fragmento como esa pregunta clave entre PaaS e IaaS.",
-      "explanation_en": "The source presents as the key question whether you want to manage your database, apply patches, and take backups, or delegate those operations to Azure. The query language, the relational or non-relational nature of the data, and the virtual network are not presented in the passage as that key question between PaaS and IaaS.",
+      "explanation_es": "La pregunta clave al elegir entre PaaS e IaaS es si se quiere administrar la base de datos, aplicar parches y hacer copias de seguridad, o delegar esas operaciones en Azure. El lenguaje de consulta, el tipo de datos relacionales o no relacionales y la red virtual no son esa pregunta clave entre PaaS e IaaS.",
+      "explanation_en": "The key question when choosing between PaaS and IaaS is whether you want to manage your database, apply patches, and take backups, or delegate those operations to Azure. The query language, the relational or non-relational nature of the data, and the virtual network are not that key question between PaaS and IaaS.",
       "source": "Microsoft Learn — What Is Azure SQL? (https://learn.microsoft.com/en-us/azure/azure-sql/azure-sql-iaas-vs-paas-what-is-overview) — CC BY 4.0"
     },
     {
@@ -1341,20 +1341,20 @@
       "question_es": "En la clasificación de modelos de datos de Azure, ¿qué categoría agrupa Azure Database for PostgreSQL y Azure Database for MySQL?",
       "question_en": "In Azure's data model classification, which category groups Azure Database for PostgreSQL and Azure Database for MySQL?",
       "options_es": [
-        "Series temporales (Time series)",
+        "Grafos (recorrido de relaciones)",
         "Relacional (OLTP)",
-        "Búsqueda e indexación",
-        "Objeto y archivo (Object and file)"
+        "Búsqueda e indexación de texto",
+        "Objeto y archivo"
       ],
       "options_en": [
-        "Time series",
+        "Graph (relationship traversal)",
         "Relational (OLTP)",
-        "Search and indexing",
+        "Search and indexing of text",
         "Object and file"
       ],
       "correct_index": 1,
-      "explanation_es": "La tabla de la fuente sitúa Azure Database for PostgreSQL y Azure Database for MySQL (junto con Azure SQL Database) en la categoría relacional (OLTP), cuyo propósito principal son las operaciones transaccionales consistentes. Las otras categorías de la tabla tienen propósitos distintos y listan otros servicios de ejemplo.",
-      "explanation_en": "The source table places Azure Database for PostgreSQL and Azure Database for MySQL (along with Azure SQL Database) in the relational (OLTP) category, whose primary purpose is consistent transactional operations. The other categories in the table have different purposes and list different example services.",
+      "explanation_es": "Azure Database for PostgreSQL y Azure Database for MySQL, junto con Azure SQL Database, pertenecen a la categoría relacional (OLTP), cuyo propósito principal son las operaciones transaccionales consistentes. Las categorías de grafos, búsqueda e indexación, y objeto y archivo tienen propósitos distintos y agrupan otros servicios.",
+      "explanation_en": "Azure Database for PostgreSQL and Azure Database for MySQL, along with Azure SQL Database, belong to the relational (OLTP) category, whose primary purpose is consistent transactional operations. The graph, search and indexing, and object and file categories have different purposes and group other services.",
       "source": "Microsoft Learn — Understand Data Models (https://learn.microsoft.com/en-us/azure/architecture/data-guide/technology-choices/understand-data-store-models) — CC BY 4.0"
     },
     {
@@ -1422,8 +1422,8 @@
         "It reduces redundancy by splitting the data up into smaller pieces"
       ],
       "correct_index": 3,
-      "explanation_es": "Según la fuente, un sistema OLTP logra procesar y almacenar transacciones de forma eficiente en parte mediante la normalización, que divide los datos en fragmentos más pequeños y menos redundantes. Fusionar los datos en una tabla ancha o duplicarlos va en sentido contrario a reducir la redundancia, y guardar el historial en cubos no es un efecto de la normalización.",
-      "explanation_en": "According to the source, an OLTP system partly achieves efficient processing and storage of transactions through normalization, which breaks the data up into smaller, less redundant chunks. Merging data into a wide table or duplicating it works against reducing redundancy, and storing history in cubes is not an effect of normalization.",
+      "explanation_es": "Un sistema OLTP logra procesar y almacenar transacciones de forma eficiente en parte mediante la normalización, que divide los datos en fragmentos más pequeños y menos redundantes. Fusionar los datos en una tabla ancha o duplicarlos va en sentido contrario a reducir la redundancia, y guardar el historial en cubos no es un efecto de la normalización.",
+      "explanation_en": "An OLTP system partly achieves efficient processing and storage of transactions through normalization, which breaks the data up into smaller, less redundant chunks. Merging data into a wide table or duplicating it works against reducing redundancy, and storing history in cubes is not an effect of normalization.",
       "source": "Microsoft Learn — Online Transaction Processing (OLTP) (https://learn.microsoft.com/en-us/azure/architecture/data-guide/relational-data/online-transaction-processing) — CC BY 4.0"
     },
     {
@@ -1435,18 +1435,18 @@
       "options_es": [
         "La mayoría de las consultas deben recombinar los datos con uniones",
         "La base guarda cada registro en una sola tabla ancha desnormalizada",
-        "Las tablas carecen de claves para relacionarlas entre sí",
-        "El esquema solo se aplica al leer los datos, no al escribirlos"
+        "Las tablas no tienen claves para relacionarse entre sí",
+        "El esquema solo se aplica al leer, no al escribir"
       ],
       "options_en": [
         "Most queries must recombine the split data by using joins",
         "The database keeps each record in a single wide denormalized table",
-        "The tables lack any keys that would allow them to be related",
-        "The schema is enforced only when the data is read, not written"
+        "The tables have no keys to relate them to each other",
+        "The schema is enforced only on read, not on write"
       ],
       "correct_index": 0,
-      "explanation_es": "La fuente explica que, con datos muy normalizados, las consultas de análisis tienden a ser complejas porque la mayoría necesita desnormalizar los datos mediante uniones (joins). Una tabla ancha desnormalizada simplificaría las consultas, y la falta de claves o el esquema en lectura no son la causa que describe el fragmento.",
-      "explanation_en": "The source explains that with highly normalized data, analytical queries tend to be complex because most of them need to denormalize the data by using joins. A single wide denormalized table would make queries simpler, and missing keys or schema-on-read are not the cause the fragment describes.",
+      "explanation_es": "Con datos muy normalizados, las consultas de análisis tienden a ser complejas porque la mayoría necesita desnormalizar los datos mediante uniones (joins). Una tabla ancha desnormalizada simplificaría las consultas, y la falta de claves o el esquema en lectura no son la causa de esa complejidad.",
+      "explanation_en": "With highly normalized data, analytical queries tend to be complex because most of them need to denormalize the data by using joins. A single wide denormalized table would make queries simpler, and missing keys or schema-on-read are not the cause of that complexity.",
       "source": "Microsoft Learn — Online Transaction Processing (OLTP) (https://learn.microsoft.com/en-us/azure/architecture/data-guide/relational-data/online-transaction-processing) — CC BY 4.0"
     },
     {
@@ -1456,20 +1456,20 @@
       "question_es": "Una empresa construye un modelo analítico (OLAP) para informes a gran escala. ¿Qué diseño de esquema suelen usar los sistemas OLAP en lugar de la normalización tradicional?",
       "question_en": "A company builds an analytical (OLAP) data model for large-scale reporting. Which schema design do OLAP systems typically use instead of traditional normalization?",
       "options_es": [
-        "Un esquema muy normalizado con una columna por atributo",
+        "Un esquema normalizado con una columna por atributo",
         "Un esquema en estrella o copo de nieve por dimensiones",
         "Un esquema en lectura sin estructura impuesta al escribir",
         "Un esquema plano de clave-valor sin relaciones entre tablas"
       ],
       "options_en": [
-        "A highly normalized schema with one column per attribute",
+        "A normalized schema with one column per attribute",
         "A star or snowflake schema with data grouped by dimension",
         "A schema-on-read design with no structure enforced on write",
         "A flat key-value layout with no relationships between tables"
       ],
       "correct_index": 1,
-      "explanation_es": "La fuente indica que los modelos de datos OLAP tienden a ser multidimensionales y que es difícil o imposible mapearlos directamente a modelos entidad-relación u orientados a objetos, en los que cada atributo corresponde a una columna. Por eso, en lugar de la normalización tradicional, los sistemas OLAP suelen usar un esquema en estrella o de copo de nieve, como dice el fragmento de forma directa.",
-      "explanation_en": "The source states that OLAP data models tend to be multidimensional and that it is difficult or impossible to map them directly to entity-relationship or object-oriented models, where each attribute corresponds to one column. That is why, instead of traditional normalization, OLAP systems typically use a star or snowflake schema, as the fragment says directly.",
+      "explanation_es": "Los modelos de datos OLAP tienden a ser multidimensionales y es difícil o imposible mapearlos directamente a modelos entidad-relación u orientados a objetos, en los que cada atributo corresponde a una columna. Por eso, en lugar de la normalización tradicional, los sistemas OLAP suelen usar un esquema en estrella o de copo de nieve.",
+      "explanation_en": "OLAP data models tend to be multidimensional, and it is difficult or impossible to map them directly to entity-relationship or object-oriented models, where each attribute corresponds to one column. That is why, instead of traditional normalization, OLAP systems typically use a star or snowflake schema.",
       "source": "Microsoft Learn — Online Analytical Processing (https://learn.microsoft.com/en-us/azure/architecture/data-guide/relational-data/online-analytical-processing) — CC BY 4.0"
     },
     {

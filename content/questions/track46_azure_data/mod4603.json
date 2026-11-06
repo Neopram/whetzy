@@ -260,20 +260,20 @@
       "question_es": "¿Niveles acceso almacenamiento?",
       "question_en": "Storage access tiers?",
       "options_es": [
-        "Premium, Standard, Economy",
-        "Read, Write, Execute",
+        "Premium, Estándar, Básico",
+        "Lectura, Escritura, Eliminación",
         "Hot, Cool, Archive",
-        "Fast, Medium, Slow"
+        "Primario, Respaldo, Reserva"
       ],
       "options_en": [
-        "Premium, Standard, Economy",
-        "Read, Write, Execute",
+        "Premium, Standard, Basic",
+        "Read, Write, Delete",
         "Hot, Cool, Archive",
-        "Fast, Medium, Slow"
+        "Primary, Backup, Spare"
       ],
       "correct_index": 2,
-      "explanation_es": "Los niveles de acceso de Azure Storage son 'Hot, Cool y Archive', pensados para equilibrar coste y frecuencia de acceso: Hot para datos de acceso frecuente, Cool para acceso ocasional, y Archive para datos raramente consultados y con mayor latencia de recuperación. La opción 'Premium, Standard, Economy' es incorrecta porque esos nombres corresponden a niveles de rendimiento de discos o SKUs de otros servicios de Azure, no a los tiers oficiales de acceso a Blob Storage.",
-      "explanation_en": "Azure Storage access tiers are 'Hot, Cool, and Archive', designed to balance cost against access frequency: Hot for frequently accessed data, Cool for occasional access, and Archive for rarely accessed data with higher retrieval latency. The 'Premium, Standard, Economy' option is wrong because those names correspond to disk performance tiers or SKUs of other Azure services, not the official Blob Storage access tiers.",
+      "explanation_es": "Los niveles de acceso de Azure Storage son 'Hot, Cool y Archive', pensados para equilibrar coste y frecuencia de acceso: Hot para datos de acceso frecuente, Cool para acceso ocasional y Archive para datos raramente consultados y con mayor latencia de recuperación. Las demás opciones no son niveles de acceso: 'Premium, Estándar, Básico' son denominaciones de rendimiento o SKU, 'Lectura, Escritura, Eliminación' son permisos de operación y 'Primario, Respaldo, Reserva' no designan niveles de acceso a Blob Storage.",
+      "explanation_en": "Azure Storage access tiers are 'Hot, Cool, and Archive', designed to balance cost against access frequency: Hot for frequently accessed data, Cool for occasional access, and Archive for rarely accessed data with higher retrieval latency. The other options are not access tiers: 'Premium, Standard, Basic' are performance or SKU names, 'Read, Write, Delete' are operation permissions, and 'Primary, Backup, Spare' do not name Blob Storage access tiers.",
       "source": "Microsoft Learn: https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/dp-900"
     },
     {
@@ -628,20 +628,20 @@
       "question_es": "¿Para qué ofrece Azure Cosmos DB varios modelos de coherencia (consistency) bien definidos?",
       "question_en": "Why does Azure Cosmos DB offer multiple well-defined consistency models?",
       "options_es": [
-        "Para garantizar siempre la coherencia más estricta en todas las lecturas",
-        "Para convertir automáticamente los datos relacionales en documentos",
-        "Para limitar la distribución de los datos a una sola región",
+        "Para imponer siempre la coherencia más estricta",
+        "Para convertir datos relacionales en documentos",
+        "Para usar solo una región",
         "Para ajustar con precisión el rendimiento"
       ],
       "options_en": [
-        "To always guarantee the strictest consistency on every read",
-        "To convert relational data into documents automatically",
-        "To restrict the distribution of data to a single region",
+        "To always impose the strictest consistency",
+        "To convert relational data to documents",
+        "To use one region only",
         "To fine-tune performance"
       ],
       "correct_index": 3,
-      "explanation_es": "La fuente indica que Azure Cosmos DB ofrece varios modelos de coherencia bien definidos para ajustar con precisión el rendimiento. Disponer de varios modelos es incompatible con imponer siempre la coherencia más estricta en todas las lecturas. Además, el fragmento describe una base de datos multimodelo y distribuida globalmente, así que limitarla a una sola región tampoco es el objetivo, y convertir datos relacionales no aparece como finalidad de estos modelos.",
-      "explanation_en": "The source states that Azure Cosmos DB provides multiple well-defined consistency models to fine-tune performance. Having several models is incompatible with always imposing the strictest consistency on every read. The excerpt also describes a multi-model, globally distributed database, so restricting it to a single region is not the purpose, and converting relational data is not presented as a goal of these models.",
+      "explanation_es": "Azure Cosmos DB ofrece varios modelos de coherencia bien definidos para ajustar con precisión el rendimiento. Disponer de varios modelos es incompatible con imponer siempre la coherencia más estricta en todas las lecturas. Además, Cosmos DB es una base de datos multimodelo distribuida globalmente, así que usar solo una región tampoco es el objetivo, y convertir datos relacionales no es la finalidad de estos modelos.",
+      "explanation_en": "Azure Cosmos DB provides multiple well-defined consistency models to fine-tune performance. Having several models is incompatible with always imposing the strictest consistency on every read. Cosmos DB is also a multi-model, globally distributed database, so using only one region is not the purpose, and converting relational data is not a goal of these models.",
       "source": "Microsoft Learn — Choose a data storage technology (https://learn.microsoft.com/en-us/azure/architecture/data-guide/technology-choices/data-storage) — CC BY 4.0"
     },
     {
@@ -732,8 +732,8 @@
         "A graph store"
       ],
       "correct_index": 3,
-      "explanation_es": "Un almacén de grafos guarda la información como objetos y relaciones, y puede ejecutar con eficiencia consultas que recorren la red de objetos y las relaciones entre ellos; la fuente lo ilustra con empleados en una base de datos de RR. HH. y consultas como encontrar a quienes trabajan directa o indirectamente para alguien. Los otros modelos se describen de otra forma: clave-valor recupera por una clave concreta sin consultar otras propiedades, documentos consulta campos que no son la clave y familias de columnas lee una familia de columnas sin escanear todos los datos. Ninguno se describe como recorrido de relaciones.",
-      "explanation_en": "A graph data store holds information as objects and relationships and can efficiently run queries that traverse the network of objects and the relationships between them; the source illustrates it with employees in an HR database and queries such as finding all employees who directly or indirectly work for someone. The other models are described differently: key-value stores retrieve by a specific key without querying other properties, document stores query non-key fields, and column-family stores read a single column family without scanning all the data. None of them is described as traversing relationships.",
+      "explanation_es": "Un almacén de grafos guarda la información como objetos y relaciones, y puede ejecutar con eficiencia consultas que recorren la red de objetos y las relaciones entre ellos; el caso típico son los empleados de una base de datos de RR. HH. y consultas como encontrar a quienes trabajan directa o indirectamente para alguien. Los otros modelos resuelven otras necesidades: clave-valor recupera por una clave concreta sin consultar otras propiedades, documentos consulta campos que no son la clave y familias de columnas lee una familia de columnas sin escanear todos los datos. Ninguno está pensado para recorrer relaciones.",
+      "explanation_en": "A graph data store holds information as objects and relationships and can efficiently run queries that traverse the network of objects and the relationships between them; the classic example is employees in an HR database and queries such as finding all employees who directly or indirectly work for someone. The other models address different needs: key-value stores retrieve by a specific key without querying other properties, document stores query non-key fields, and column-family stores read a family of columns without scanning all the data. None of them is designed for traversing relationships.",
       "source": "Microsoft Learn — Choose an Analytical Data Store in Azure (https://learn.microsoft.com/en-us/azure/architecture/data-guide/technology-choices/analytical-data-stores) — CC BY 4.0"
     },
     {
@@ -1031,8 +1031,8 @@
         "It uniquely identifies the account in Azure"
       ],
       "correct_index": 1,
-      "explanation_es": "Según la fuente, un contenedor organiza un conjunto de blobs, de forma similar a un directorio en un sistema de archivos; eso equivale a agrupar blobs como una carpeta. Las otras opciones describen otros conceptos que el fragmento no atribuye al contenedor. Por conocimiento general de Azure: la identificación única de la cuenta corresponde a la cuenta de almacenamiento, el nivel de acceso predeterminado es un ajuste de la cuenta y las entidades con claves pertenecen a Table storage.",
-      "explanation_en": "According to the source, a container organizes a set of blobs, similar to a directory in a file system, which amounts to grouping blobs like a folder. The other options describe different concepts that the fragment does not attribute to a container. From general Azure knowledge: the unique identity of the account belongs to the storage account, the default access tier is an account-level setting, and entities with keys belong to Table storage.",
+      "explanation_es": "Un contenedor organiza un conjunto de blobs, de forma similar a un directorio en un sistema de archivos; eso equivale a agrupar blobs como una carpeta. Las otras opciones describen conceptos que no corresponden al contenedor: la identificación única de la cuenta corresponde a la cuenta de almacenamiento, el nivel de acceso predeterminado es un ajuste de la cuenta y las entidades con claves pertenecen a Table storage.",
+      "explanation_en": "A container organizes a set of blobs, similar to a directory in a file system, which amounts to grouping blobs like a folder. The other options describe concepts that do not belong to a container: the unique identity of the account belongs to the storage account, the default access tier is an account-level setting, and entities with keys belong to Table storage.",
       "source": "Microsoft Learn — Introduction to Blob (object) Storage (https://learn.microsoft.com/en-us/azure/storage/blobs/storage-blobs-introduction) — CC BY 4.0"
     },
     {
@@ -1525,20 +1525,20 @@
       "question_es": "Una empresa necesita guardar datos no estructurados o semiestructurados en una base de datos sin esquema. Según la guía de selección de almacenamiento, ¿qué opciones debería elegir?",
       "question_en": "A company needs to store unstructured or semi-structured data in a schemaless database. According to the storage selection guide, which options should it choose?",
       "options_es": [
-        "Las opciones relacionales, con tablas normalizadas y esquema fijo",
+        "Las opciones relacionales o las de almacenamiento de archivos",
         "Las opciones no relacionales o las orientadas a análisis",
-        "Las opciones de almacenamiento de archivos, sin base de datos",
-        "Las opciones de caché en memoria, con claves únicas"
+        "Las opciones de almacenamiento de archivos o de caché en memoria",
+        "Las opciones relacionales o las de caché en memoria"
       ],
       "options_en": [
-        "The relational options, with normalized tables and a fixed schema",
+        "The relational options or the file storage options",
         "The nonrelational options or the analytics-oriented ones",
-        "The file storage options, with no database involved",
-        "The in-memory cache options, with unique keys"
+        "The file storage options or the in-memory caching options",
+        "The relational options or the in-memory cache options"
       ],
       "correct_index": 1,
-      "explanation_es": "La guía indica que, para guardar datos no estructurados o semiestructurados en una base de datos sin esquema, se elija una de las opciones no relacionales o de análisis. El fragmento no señala las opciones relacionales, las de almacenamiento de archivos ni las de caché para esta necesidad. Como contraste de conocimiento general (no de la fuente), las tablas normalizadas con esquema fijo son propias del modelo relacional, justo lo opuesto a una base sin esquema.",
-      "explanation_en": "The guide says that, to store unstructured or semi-structured data in a schemaless database, you should select one of the nonrelational or analytics options. The fragment does not point to the relational, file storage, or cache options for this need. As a general-knowledge contrast (not from the source), normalized tables with a fixed schema belong to the relational model, the opposite of a schemaless database.",
+      "explanation_es": "La guía indica que, para guardar datos no estructurados o semiestructurados en una base de datos sin esquema, se elija una de las opciones no relacionales o de análisis. Las opciones relacionales, las de almacenamiento de archivos y las de caché no son la recomendación para esta necesidad: las relacionales exigen un esquema fijo, justo lo opuesto a una base sin esquema.",
+      "explanation_en": "The guide says that, to store unstructured or semi-structured data in a schemaless database, you should select one of the nonrelational or analytics options. The relational, file storage, and cache options are not the recommendation for this need: relational options require a fixed schema, the opposite of a schemaless database.",
       "source": "Microsoft Learn — Choose a data storage technology (https://learn.microsoft.com/en-us/azure/architecture/data-guide/technology-choices/data-storage) — CC BY 4.0"
     },
     {

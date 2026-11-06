@@ -122,11 +122,11 @@ def test_no_template_distractors() -> None:
 
 # §7 n.º 8 (2026-10-31): q4401053 llevaba options_en copiadas en español y la guarda de idioma, que busca tildes y
 # palabras función, no la vio. En AZ-900, AI-901 y DP-900 una lista de opciones EN idéntica a la ES solo es válida si
-# son nombres de producto o acrónimos; estas son todas las que hay hoy, leídas una a una.
+# son nombres de producto o acrónimos; estas son todas las que hay hoy, leídas una a una (39.47 añade q4401024 y q4601016).
 ALLOW_IDENTICAL = {
     "q4401005", "q4401012", "q4401014", "q4401021", "q440204_012", "q440202_017", "q440204_014", "q460102_003",
     "q460102_004", "q460101_005", "q460101_012", "q460101_015", "q460101_018", "q460103_022", "q460104_023",
-    "q460203_018", "q460203_023", "q4601039", "q460301_033", "q460303_035", "q460303_038", "q460304_034", "q460403_042",
+    "q460203_018", "q460203_023", "q4601039", "q4401024", "q4601016", "q460301_033", "q460303_035", "q460303_038", "q460304_034", "q460403_042",
 }
 
 
@@ -154,7 +154,15 @@ def test_no_untranslated_identical_options() -> None:
 # distractores de tres palabras o menos («Store data», «Run VMs», «Counting words»). No se reescriben aquí: pasan al primer
 # lote del plan de revisión con Haiku (ids en scripts/content_qa/known_defects/cola_saco_ids.json). Esta es su línea
 # base: solo puede bajar.
-TAIL_BASELINE = 76
+TAIL_BASELINE = 0  # 39.47 (2026-11-06): de 76 a 0 fuera de ALLOW_SHORT
+# Distractores cortos legítimos, leídos uno a uno en 39.47: nombres de servicio o de categoría de Azure («Azure Queues»,
+# «A graph store»), cifras («100+», «5») o listas paralelas («Hot, Cool, Archive»). Alargarlos recrearía una pista de
+# longitud. Lista nominal: una pregunta nueva con dos distractores de saco no entra, y la lista solo puede encoger.
+ALLOW_SHORT = frozenset({
+    "q4401001", "q4401002", "q4401004", "q4401005", "q4401012", "q4401014", "q4401015", "q4401021", "q4401024",
+    "q4401050", "q4401058", "q440203_028", "q460101_012", "q460101_018", "q460102_007", "q460102_008", "q4601039",
+    "q460203_021", "q460301_028", "q460301_031", "q460301_033", "q460404_048", "q460404_057",
+})
 _SUFIJO = re.compile(
     r"[,;]?\s*\b(by default|per the specification|in general|in most cases|as a result|typically|in practice"
     r"|according to the specification|in this context)\b\.?$",
@@ -179,5 +187,11 @@ def short_distractor_tail() -> list[str]:
 
 
 def test_short_distractor_tail_only_goes_down() -> None:
-    hits = short_distractor_tail()
+    hits = sorted(set(short_distractor_tail()) - ALLOW_SHORT)
     assert len(hits) <= TAIL_BASELINE, f"{len(hits)} preguntas con ≥ 2 distractores cortos (línea base {TAIL_BASELINE}): {hits[:15]}"
+
+
+def test_short_allowlist_only_shrinks() -> None:
+    """Una pregunta exenta que ya no tiene distractores cortos sale de la lista: si no, tapa defectos futuros."""
+    stale = sorted(ALLOW_SHORT - set(short_distractor_tail()))
+    assert not stale, f"ya no son cola de saco, quítalos de ALLOW_SHORT: {stale}"

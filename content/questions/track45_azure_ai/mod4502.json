@@ -209,19 +209,19 @@
       "question_en": "An app classifies support tickets by topic by calling Azure AI Language. Which text-analysis capability fits \"detecting the text's main topic\"?",
       "options_es": [
         "Extracción de frases clave (key phrase extraction)",
-        "La síntesis de voz (text-to-speech) de Azure AI Speech, que convierte texto en audio hablado",
-        "Traducción automática",
-        "Generación de subtítulos de imagen"
+        "Análisis de sentimiento (sentiment analysis) de cada ticket",
+        "Detección de idioma (language detection)",
+        "Detección de información personal (PII detection) en el ticket"
       ],
       "options_en": [
         "Key phrase extraction",
-        "Text-to-speech synthesis from Azure AI Speech, which converts text into spoken audio",
-        "Machine translation",
-        "Image captioning"
+        "Sentiment analysis of each ticket",
+        "Language detection",
+        "PII detection in each ticket"
       ],
       "correct_index": 0,
-      "explanation_es": "La extracción de frases clave devuelve los conceptos centrales de un documento sin necesidad de entrenar un modelo propio, que es precisamente lo que una app necesita para resumir de qué trata un ticket; las otras tres opciones operan sobre voz, idioma o imagen, no sobre el tema de un texto.",
-      "explanation_en": "Key phrase extraction returns a document's central concepts with no custom model training needed, which is exactly what an app needs to summarize what a ticket is about; the other three options operate on speech, language, or images, not on a text's topic.",
+      "explanation_es": "La extracción de frases clave devuelve los conceptos centrales de un documento sin necesidad de entrenar un modelo propio, que es precisamente lo que una app necesita para resumir de qué trata un ticket; las otras opciones miden la opinión, el idioma o los datos personales de un texto, no su tema.",
+      "explanation_en": "Key phrase extraction returns a document's central concepts with no custom model training needed, which is exactly what an app needs to summarize what a ticket is about; the other options measure a text's opinion, language, or personal data, not its topic.",
       "source": "Microsoft Learn — AI-901 Study Guide: https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/ai-901"
     },
     {
@@ -1105,8 +1105,8 @@
         "A pattern that sends every question straight to the model without using any external data"
       ],
       "correct_index": 0,
-      "explanation_es": "El fragmento define RAG como un patrón que combina búsqueda con modelos de lenguaje para que las respuestas estén fundamentadas en tus datos. No consiste en reentrenar el modelo ni en guardar prompts como conjunto de entrenamiento, y tampoco en enviar las preguntas al modelo sin datos externos, que es justo lo contrario de fundamentar la respuesta en tus datos.",
-      "explanation_en": "The fragment defines RAG as a pattern that combines search with large language models so responses are grounded in your data. It is not about retraining the model or storing prompts as a training set, and it is not about sending questions to the model with no external data, which is the opposite of grounding the response in your data.",
+      "explanation_es": "RAG es un patrón que combina búsqueda con modelos de lenguaje para que las respuestas estén fundamentadas en tus datos. No consiste en reentrenar el modelo ni en guardar prompts como conjunto de entrenamiento, y tampoco en enviar las preguntas al modelo sin datos externos, que es justo lo contrario de fundamentar la respuesta en tus datos.",
+      "explanation_en": "RAG is a pattern that combines search with large language models so responses are grounded in your data. It is not about retraining the model or storing prompts as a training set, and it is not about sending questions to the model with no external data, which is the opposite of grounding the response in your data.",
       "source": "Microsoft Learn — Retrieval augmented generation (RAG) and indexes in Microsoft Foundry (https://learn.microsoft.com/en-us/azure/foundry/concepts/retrieval-augmented-generation) — CC BY 4.0"
     },
     {
@@ -1128,8 +1128,8 @@
         "Use agent tools, because they give an agent retrieval as one of its tools"
       ],
       "correct_index": 1,
-      "explanation_es": "Según el fragmento, el ajuste fino se usa para cambiar el comportamiento, el estilo o el rendimiento en una tarea, no para añadir conocimiento nuevo, que es justo lo que pide el equipo. RAG sirve para respuestas fundamentadas en datos privados o que cambian con frecuencia. Las herramientas de agente se usan cuando un agente necesita la recuperación como herramienta, y el SDK de Foundry, para construir una app RAG completa con control total.",
-      "explanation_en": "Per the fragment, fine-tuning is used to change model behavior, style, or task performance rather than add fresh knowledge, which is exactly what the team wants. RAG is for answers grounded in private or frequently changing data. Agent tools are for when an agent needs retrieval as a tool, and the Foundry SDK is for building a full RAG app with complete control.",
+      "explanation_es": "El ajuste fino se usa para cambiar el comportamiento, el estilo o el rendimiento en una tarea, no para añadir conocimiento nuevo, que es justo lo que pide el equipo. RAG sirve para respuestas fundamentadas en datos privados o que cambian con frecuencia. Las herramientas de agente se usan cuando un agente necesita la recuperación como herramienta, y el SDK de Foundry, para construir una app RAG completa con control total.",
+      "explanation_en": "Fine-tuning is used to change model behavior, style, or task performance rather than add fresh knowledge, which is exactly what the team wants. RAG is for answers grounded in private or frequently changing data. Agent tools are for when an agent needs retrieval as a tool, and the Foundry SDK is for building a full RAG app with complete control.",
       "source": "Microsoft Learn — Retrieval augmented generation (RAG) and indexes in Microsoft Foundry (https://learn.microsoft.com/en-us/azure/foundry/concepts/retrieval-augmented-generation) — CC BY 4.0"
     },
     {
@@ -1151,8 +1151,8 @@
         "The app merges the user's query with the retrieved data into a single prompt"
       ],
       "correct_index": 3,
-      "explanation_es": "En el paso Augment, la aplicación junta la pregunta del usuario y el contenido recuperado (datos de fundamentación) en un prompt. Consultar el índice o almacén de datos corresponde a Retrieve, y generar la respuesta con citas corresponde a Generate; el fragmento no menciona reentrenar el modelo.",
-      "explanation_en": "In the Augment step, the app merges the user's question and the retrieved content (grounding data) into a prompt. Querying the index or data store belongs to Retrieve, and producing the answer with citations belongs to Generate; the fragment does not mention retraining the model.",
+      "explanation_es": "En el paso Augment, la aplicación junta la pregunta del usuario y el contenido recuperado (datos de fundamentación) en un prompt. Consultar el índice o almacén de datos corresponde a Retrieve, y generar la respuesta con citas corresponde a Generate; reentrenar el modelo no forma parte de este flujo de tres pasos.",
+      "explanation_en": "In the Augment step, the app merges the user's question and the retrieved content (grounding data) into a prompt. Querying the index or data store belongs to Retrieve, and producing the answer with citations belongs to Generate; retraining the model is not part of this three-step flow.",
       "source": "Microsoft Learn — Retrieval augmented generation (RAG) and indexes in Microsoft Foundry (https://learn.microsoft.com/en-us/azure/foundry/concepts/retrieval-augmented-generation) — CC BY 4.0"
     },
     {
@@ -1188,7 +1188,7 @@
         "Representaciones numéricas del contenido para la similitud vectorial",
         "Instrucciones que guían al modelo sobre cómo usar el contenido recuperado",
         "Estructuras de datos optimizadas para recuperar información de varias formas",
-        "Contenido recuperado que se da al modelo para reducir las conjeturas"
+        "Contenido recuperado que se da al modelo para adivinar menos"
       ],
       "options_en": [
         "Numeric representations of content for vector similarity search",
@@ -1197,8 +1197,8 @@
         "Retrieved content given to the model so it guesses less"
       ],
       "correct_index": 0,
-      "explanation_es": "El fragmento define los embeddings como representaciones numéricas del contenido usadas en la búsqueda vectorial por similitud. Las instrucciones sobre cómo usar el contenido recuperado corresponden al mensaje del sistema y los prompts; la estructura optimizada para la recuperación es el índice, y el contenido que se da al modelo para reducir conjeturas son los datos de fundamentación (grounding data).",
-      "explanation_en": "The fragment defines embeddings as numeric representations of content used for vector similarity search. Instructions on how the model uses retrieved content correspond to the system message and prompts; the data structure optimized for retrieval is the index, and the content given to the model to reduce guessing is the grounding data.",
+      "explanation_es": "Los embeddings son representaciones numéricas del contenido que se usan en la búsqueda vectorial por similitud. Las instrucciones sobre cómo usar el contenido recuperado corresponden al mensaje del sistema y los prompts; la estructura optimizada para la recuperación es el índice, y el contenido que se da al modelo para reducir conjeturas son los datos de fundamentación (grounding data).",
+      "explanation_en": "Embeddings are numeric representations of content used for vector similarity search. Instructions on how the model uses retrieved content correspond to the system message and prompts; the data structure optimized for retrieval is the index, and the content given to the model to reduce guessing is the grounding data.",
       "source": "Microsoft Learn — Retrieval augmented generation (RAG) and indexes in Microsoft Foundry (https://learn.microsoft.com/en-us/azure/foundry/concepts/retrieval-augmented-generation) — CC BY 4.0"
     },
     {
@@ -1210,18 +1210,18 @@
       "options_es": [
         "Búsqueda híbrida, que une ambos enfoques en una consulta",
         "Búsqueda por palabras clave, que solo compara términos exactos",
-        "Búsqueda vectorial, que solo compara vectores de significado",
+        "Búsqueda vectorial, que solo compara incrustaciones",
         "Búsqueda semántica, que solo reordena resultados ya recuperados"
       ],
       "options_en": [
         "Hybrid search, which merges both approaches in one query",
         "Keyword search, which only matches exact terms in the text",
-        "Vector search, which only compares meaning-based embeddings",
+        "Vector search, which only compares embeddings",
         "Semantic search, which only re-ranks already retrieved results"
       ],
       "correct_index": 0,
-      "explanation_es": "El fragmento define la búsqueda híbrida como palabras clave más vectores, a veces con clasificación semántica. Las búsquedas por palabras clave, vectorial y semántica aparecen como modos separados, y ninguna de ellas es por sí sola la combinación de palabras clave y vectores que pide el escenario.",
-      "explanation_en": "The fragment defines hybrid search as keyword plus vector, sometimes with semantic ranking. Keyword, vector and semantic search are listed as separate modes, and none of them on its own is the keyword-plus-vector combination the scenario asks for.",
+      "explanation_es": "La búsqueda híbrida combina palabras clave y vectores, a veces con clasificación semántica. Las búsquedas por palabras clave, vectorial y semántica son modos separados, y ninguna de ellas es por sí sola la combinación de palabras clave y vectores que pide el escenario.",
+      "explanation_en": "Hybrid search combines keyword and vector search, sometimes with semantic ranking. Keyword, vector and semantic search are separate modes, and none of them on its own is the keyword-plus-vector combination the scenario asks for.",
       "source": "Microsoft Learn — Retrieval augmented generation (RAG) and indexes in Microsoft Foundry (https://learn.microsoft.com/en-us/azure/foundry/concepts/retrieval-augmented-generation) — CC BY 4.0"
     },
     {
@@ -1243,8 +1243,8 @@
         "Grounding requires retraining the model on the documents before it can use them"
       ],
       "correct_index": 1,
-      "explanation_es": "El fragmento advierte que, si la recuperación devuelve pasajes irrelevantes o incompletos, el modelo puede producir respuestas incompletas o inexactas pese al anclaje. Por eso la calidad de la recuperación sigue importando y conviene evaluarla; el fragmento no dice que el anclaje evite ese riesgo ni que afecte a las citas. Además, el anclaje se apoya en recuperar pasajes del índice en el momento de la consulta, sin que el modelo deba reentrenarse con esos documentos.",
-      "explanation_en": "The fragment warns that if retrieval returns irrelevant or incomplete passages, the model can still produce incomplete or inaccurate answers despite grounding. That is why retrieval quality still matters and should be evaluated; the fragment does not say grounding removes that risk or affects citations. Grounding also relies on retrieving passages from the index at query time, so the model does not need to be retrained on those documents.",
+      "explanation_es": "Si la recuperación devuelve pasajes irrelevantes o incompletos, el modelo puede producir respuestas incompletas o inexactas pese al anclaje. Por eso la calidad de la recuperación sigue importando y conviene evaluarla; el anclaje no elimina ese riesgo ni hace que se omitan las citas. Además, el anclaje se apoya en recuperar pasajes del índice en el momento de la consulta, sin que el modelo deba reentrenarse con esos documentos.",
+      "explanation_en": "If retrieval returns irrelevant or incomplete passages, the model can still produce incomplete or inaccurate answers despite grounding. That is why retrieval quality still matters and should be evaluated; grounding does not remove that risk or cause citations to be omitted. Grounding also relies on retrieving passages from the index at query time, so the model does not need to be retrained on those documents.",
       "source": "Microsoft Learn — Retrieval augmented generation (RAG) and indexes in Microsoft Foundry (https://learn.microsoft.com/en-us/azure/foundry/concepts/retrieval-augmented-generation) — CC BY 4.0"
     },
     {
@@ -1255,19 +1255,19 @@
       "question_en": "A RAG app retrieves passages from documents. How should it treat that content to reduce the risk of prompt injection?",
       "options_es": [
         "Como instrucciones de confianza, que el modelo obedece por encima del mensaje del sistema y de la lógica de la app",
-        "Como hechos verificados, que el mensaje del sistema y la lógica de la app pueden usar sin comprobarlos",
+        "Como hechos verificados, que la app puede usar sin comprobarlos",
         "Como contenido no confiable, que se gestiona con el mensaje del sistema y la lógica de la app",
         "Como datos privados, que el mensaje del sistema y la lógica de la app deben borrar del índice tras responder"
       ],
       "options_en": [
         "As trusted instructions, which the model follows over the system message and the app logic",
-        "As verified facts, which the system message and the app logic can use without checking",
+        "As verified facts, which the app can use without checking",
         "As untrusted content, handled through the system message and the app logic",
         "As private data, which the system message and the app logic must delete from the index"
       ],
       "correct_index": 2,
-      "explanation_es": "El fragmento recomienda tratar el contenido recuperado como entrada no confiable, y que el mensaje del sistema y la lógica de la aplicación reduzcan el riesgo de inyección de prompts procedente de documentos y pasajes recuperados. Las opciones que lo tratan como instrucciones de confianza o como hechos que no hace falta comprobar van en dirección contraria, y el fragmento no propone borrar esos datos del índice: su medida es tratarlos como no confiables.",
-      "explanation_en": "The fragment recommends treating retrieved content as untrusted input, with the system message and application logic reducing the risk of prompt injection from documents and retrieved passages. Treating it as trusted instructions or as facts that need no checking goes against that advice, and the fragment does not suggest deleting the data from the index: its measure is to treat it as untrusted.",
+      "explanation_es": "El contenido recuperado debe tratarse como entrada no confiable, y el mensaje del sistema y la lógica de la aplicación deben reducir el riesgo de inyección de prompts procedente de documentos y pasajes recuperados. Las opciones que lo tratan como instrucciones de confianza o como hechos que no hace falta comprobar van en dirección contraria, y borrar esos datos del índice no es la medida: la medida es tratarlos como no confiables.",
+      "explanation_en": "Retrieved content should be treated as untrusted input, with the system message and application logic reducing the risk of prompt injection from documents and retrieved passages. Treating it as trusted instructions or as facts that need no checking goes against that advice, and deleting the data from the index is not the measure: the measure is to treat it as untrusted.",
       "source": "Microsoft Learn — Retrieval augmented generation (RAG) and indexes in Microsoft Foundry (https://learn.microsoft.com/en-us/azure/foundry/concepts/retrieval-augmented-generation) — CC BY 4.0"
     },
     {
@@ -1279,18 +1279,18 @@
       "options_es": [
         "La conversación, que conserva el historial entre turnos",
         "El agente, que guarda automáticamente en el servidor las preguntas anteriores de cada usuario",
-        "La respuesta, que retiene todos los turnos anteriores dentro de una sola salida",
+        "La respuesta, que agrupa todos los turnos previos",
         "El modelo, que recuerda los turnos previos sin recibirlos como entrada"
       ],
       "options_en": [
         "The conversation, which keeps history across turns",
         "The agent, which automatically stores each user's earlier questions on the server",
-        "The response, which holds all earlier turns inside a single output",
+        "The response, which holds every earlier turn",
         "The model, which remembers prior turns without receiving them as input"
       ],
       "correct_index": 0,
-      "explanation_es": "El fragmento explica que la conversación persiste el historial entre turnos, por lo que es el componente que permite responder un seguimiento en contexto. El agente solo aporta modelo, instrucciones y herramientas (opción B), y la persistencia del historial se atribuye a la conversación, no al modelo (opción D). La respuesta es la salida que produce el agente al procesar una entrada, no el contenedor del historial (opción C).",
-      "explanation_en": "The fragment explains that the conversation persists history across turns, so it is the component that lets a follow-up be answered in context. The agent only supplies a model, instructions, and tools (option B), and the fragment attributes history persistence to the conversation, not to the model (option D). A response is the output the agent produces when it processes input, not the container of the history (option C).",
+      "explanation_es": "La conversación persiste el historial entre turnos, por lo que es el componente que permite responder un seguimiento en contexto. El agente solo aporta un modelo, instrucciones y herramientas, y la persistencia del historial corresponde a la conversación, no al modelo. La respuesta es la salida que produce el agente al procesar una entrada, no el contenedor del historial.",
+      "explanation_en": "The conversation persists history across turns, so it is the component that lets a follow-up be answered in context. The agent only supplies a model, instructions, and tools, and history persistence belongs to the conversation, not to the model. A response is the output the agent produces when it processes input, not the container of the history.",
       "source": "Microsoft Learn — Build with runtime components in Foundry Agent Service (https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/runtime-components) — CC BY 4.0"
     },
     {
@@ -1324,19 +1324,19 @@
       "question_en": "In Foundry Agent Service, what is a toolbox for?",
       "options_es": [
         "Almacena el historial de la conversación para responder los turnos posteriores en contexto",
-        "Aloja la imagen de contenedor de un agente basado en código y la escala automáticamente",
+        "Aloja la imagen de contenedor de un agente basado en código",
         "Evalúa la calidad de las respuestas de un agente y genera un informe para cada versión guardada",
         "Agrupa herramientas en una sola unidad reutilizable que los agentes pueden consumir"
       ],
       "options_en": [
         "It stores the conversation history so later turns can be answered in context",
-        "It hosts the container image of a code-based agent and scales it automatically",
+        "It hosts the container image of a code-based agent",
         "It evaluates the quality of an agent's answers and generates a report for every saved version",
         "It groups tools into a single reusable unit that agents can consume"
       ],
       "correct_index": 3,
-      "explanation_es": "Un toolbox agrupa herramientas en una unidad reutilizable que Foundry expone tras un único punto de conexión compatible con MCP, de modo que cualquier agente puede usarla. Las otras opciones describen funciones que el fragmento no atribuye a un toolbox.",
-      "explanation_en": "A toolbox groups tools into a reusable unit that Foundry exposes behind one MCP-compatible endpoint that any agent can consume. The other options describe functions the fragment does not attribute to a toolbox.",
+      "explanation_es": "Un toolbox agrupa herramientas en una unidad reutilizable que Foundry expone tras un único punto de conexión compatible con MCP, de modo que cualquier agente puede usarla. Las otras opciones describen funciones que no corresponden a un toolbox: guardar el historial es cosa de la conversación, y alojar contenedores y evaluar respuestas son funciones distintas de agrupar herramientas.",
+      "explanation_en": "A toolbox groups tools into a reusable unit that Foundry exposes behind one MCP-compatible endpoint that any agent can consume. The other options describe functions that do not belong to a toolbox: storing history is the conversation's job, and hosting containers and evaluating answers are functions distinct from grouping tools.",
       "source": "Microsoft Learn — What is Microsoft Foundry Agent Service? (https://learn.microsoft.com/en-us/azure/foundry/agents/overview) — CC BY 4.0"
     },
     {
@@ -1358,8 +1358,8 @@
         "To make the agent run as a container that you build and maintain with your own code"
       ],
       "correct_index": 1,
-      "explanation_es": "Según la fuente, las herramientas amplían lo que puede hacer el agente: recuperar información, llamar a API y conectarse con servicios externos. Las otras opciones describen funciones que el fragmento no atribuye a las herramientas: ajustar el modelo con datos propios, reducir latencia y coste de tokens, o ejecutar el agente como contenedor propio.",
-      "explanation_en": "According to the source, tools extend what the agent can do: retrieving information, calling APIs, and connecting to external services. The other options describe functions the passage does not attribute to tools: fine-tuning the model on your own data, reducing latency and token costs, or running the agent as your own container.",
+      "explanation_es": "Las herramientas amplían lo que puede hacer el agente: recuperar información, llamar a API y conectarse con servicios externos. Las otras opciones describen funciones que no son el propósito de las herramientas: ajustar el modelo con datos propios, reducir latencia y coste de tokens, o ejecutar el agente como contenedor propio.",
+      "explanation_en": "Tools extend what the agent can do: retrieving information, calling APIs, and connecting to external services. The other options describe functions that are not the purpose of tools: fine-tuning the model on your own data, reducing latency and token costs, or running the agent as your own container.",
       "source": "Microsoft Learn — Tool best practices for Microsoft Foundry Agent Service (https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/tool-best-practice) — CC BY 4.0"
     },
     {
@@ -1369,20 +1369,20 @@
       "question_es": "Una herramienta de un agente necesita una credencial para conectarse a un sistema externo. ¿Qué recomienda la guía de Foundry para manejar ese secreto?",
       "question_en": "An agent tool needs a credential to connect to an external system. What does Foundry guidance recommend for handling that secret?",
       "options_es": [
-        "Pegar la clave en las instrucciones del agente para que el modelo se la pase a la herramienta",
+        "Pegar la clave en las instrucciones del agente",
         "Incrustar la clave directamente en el código de la aplicación para que el agente la lea al iniciar",
         "Escribir la clave en un archivo de configuración compartido con todas las personas del proyecto",
         "Guardarla en un almacén de secretos administrado y referenciarla mediante una conexión"
       ],
       "options_en": [
-        "Paste the key into the agent instructions so the model can pass it to the tool",
+        "Paste the key into the agent instructions",
         "Embed the key directly in the application code so the agent reads it at startup",
         "Write the key into a configuration file that is shared with every teammate on the project",
         "Keep it in a managed secret store and reference it through a connection"
       ],
       "correct_index": 3,
-      "explanation_es": "La guía indica guardar los secretos en un almacén administrado y referenciarlos mediante conexiones, en lugar de codificarlos en el código, en archivos de configuración o en los prompts. Las otras tres opciones hacen precisamente lo que el fragmento desaconseja.",
-      "explanation_en": "The guidance says to store secrets in a managed secret store and reference them through connections instead of hardcoding them in code, configuration files, or prompts. The other three options do exactly what the fragment advises against.",
+      "explanation_es": "La guía indica guardar los secretos en un almacén administrado y referenciarlos mediante conexiones, en lugar de codificarlos en el código, en archivos de configuración o en los prompts. Las otras tres opciones hacen precisamente lo que la guía desaconseja.",
+      "explanation_en": "The guidance says to store secrets in a managed secret store and reference them through connections instead of hardcoding them in code, configuration files, or prompts. The other three options do exactly what the guidance advises against.",
       "source": "Microsoft Learn — Agent development lifecycle in Microsoft Foundry (https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/development-lifecycle) — CC BY 4.0"
     },
     {
@@ -1427,8 +1427,8 @@
         "A private agent that cannot be shared with other people"
       ],
       "correct_index": 0,
-      "explanation_es": "Según el fragmento, al publicar la versión como aplicación de agente obtienes un punto de conexión estable, es decir, una dirección fija que puedes abrir y probar en el navegador, compartir con otras personas o integrar en tus aplicaciones. Las otras opciones describen resultados que la fuente no respalda: limitar las pruebas al portal, partir de un agente nuevo o impedir que se comparta no encajan con un punto de conexión que se publica a partir de la versión creada y que se puede compartir e integrar.",
-      "explanation_en": "According to the fragment, publishing the version as an agent application gives you a stable endpoint, in other words a fixed address you can open and test in the browser, share with others, or embed in your applications. The other options describe outcomes the source does not support: limiting testing to the portal, starting from a new agent, or preventing sharing does not fit an endpoint published from the version you created that can be shared and embedded.",
+      "explanation_es": "Al publicar la versión como aplicación de agente obtienes un punto de conexión estable, es decir, una dirección fija que puedes abrir y probar en el navegador, compartir con otras personas o integrar en tus aplicaciones. Las otras opciones no encajan: el punto de conexión no se limita al portal, se genera a partir de la versión que ya creaste (no de un agente nuevo) y está pensado precisamente para compartirse e integrarse.",
+      "explanation_en": "Publishing the version as an agent application gives you a stable endpoint, in other words a fixed address you can open and test in the browser, share with others, or embed in your applications. The other options do not fit: the endpoint is not limited to the portal, it is produced from the version you already created (not from a new agent), and it is meant precisely to be shared and embedded.",
       "source": "Microsoft Learn — Agent development lifecycle in Microsoft Foundry (https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/development-lifecycle) — CC BY 4.0"
     },
     {
@@ -1450,8 +1450,8 @@
         "By rereading the final response to infer whether a tool was used"
       ],
       "correct_index": 2,
-      "explanation_es": "El fragmento responde a la pregunta de cómo validar si se llamó a una herramienta: hay que revisar las trazas, que permiten confirmar la llamada e inspeccionar sus entradas y salidas. Las otras opciones no sirven para esto, porque el fragmento solo indica revisar las trazas.",
-      "explanation_en": "The fragment answers how to validate whether a tool was called: review traces, which let you confirm the call and inspect its inputs and outputs. The other options do not work for this, because the fragment points only to reviewing traces.",
+      "explanation_es": "Para validar si se llamó a una herramienta hay que revisar las trazas, que permiten confirmar la llamada e inspeccionar sus entradas y salidas. Las otras opciones no son el método para comprobarlo: el método es revisar las trazas.",
+      "explanation_en": "To validate whether a tool was called, review traces, which let you confirm the call and inspect its inputs and outputs. The other options are not the method for checking this: the way to check is to review traces.",
       "source": "Microsoft Learn — Tool best practices for Microsoft Foundry Agent Service (https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/tool-best-practice) — CC BY 4.0"
     },
     {
@@ -1462,19 +1462,19 @@
       "question_en": "Why run evaluations before publishing an agent and after any meaningful change?",
       "options_es": [
         "Para volver a entrenar el modelo base con las respuestas que da el agente",
-        "Para sustituir las pruebas de seguridad del contenido del agente",
+        "Para sustituir las pruebas de seguridad del contenido",
         "Para generar de forma automática la documentación de cada versión",
         "Para comprobar que un cambio no empeora la calidad ya lograda"
       ],
       "options_en": [
         "To retrain the base model on the responses the agent gives",
-        "To replace the content safety testing for the agent",
+        "To replace content safety testing",
         "To automatically generate documentation for each agent version",
         "To confirm a change does not lower quality"
       ],
       "correct_index": 3,
-      "explanation_es": "Según el fragmento, las evaluaciones se ejecutan antes de publicar y tras cualquier cambio relevante para detectar regresiones y medir la calidad de forma consistente entre versiones; es decir, para comprobar que un cambio no empeora la calidad. Reentrenar el modelo, sustituir pruebas de seguridad o generar documentación son funciones que el fragmento no atribuye a las evaluaciones.",
-      "explanation_en": "According to the fragment, evaluations run before publishing and after any meaningful change to catch regressions and measure quality consistently across versions, which means confirming that a change does not lower quality. Retraining the model, replacing safety testing, or generating documentation are not purposes the fragment gives for evaluations.",
+      "explanation_es": "Las evaluaciones se ejecutan antes de publicar y tras cualquier cambio relevante para detectar regresiones y medir la calidad de forma consistente entre versiones; es decir, para comprobar que un cambio no empeora la calidad. Reentrenar el modelo, sustituir pruebas de seguridad o generar documentación no son funciones de las evaluaciones.",
+      "explanation_en": "Evaluations run before publishing and after any meaningful change to catch regressions and measure quality consistently across versions, which means confirming that a change does not lower quality. Retraining the model, replacing safety testing, or generating documentation are not functions of evaluations.",
       "source": "Microsoft Learn — Agent development lifecycle in Microsoft Foundry (https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/development-lifecycle) — CC BY 4.0"
     },
     {
@@ -1519,8 +1519,8 @@
         "It evaluates agent versions and reports regressions found between saved versions"
       ],
       "correct_index": 2,
-      "explanation_es": "Un vector store da a la herramienta de búsqueda de archivos la capacidad de buscar en tus archivos, y añadir un archivo aporta al modelo conocimiento más allá de su entrenamiento. Las otras opciones describen funciones que el fragmento no atribuye al almacén vectorial.",
-      "explanation_en": "A vector store gives the file search tool the ability to search your files, and adding a file provides the model with knowledge beyond its training data. The other options describe functions the source does not attribute to a vector store.",
+      "explanation_es": "Un vector store da a la herramienta de búsqueda de archivos la capacidad de buscar en tus archivos, y añadir un archivo aporta al modelo conocimiento más allá de su entrenamiento. Las otras opciones describen funciones distintas (historial de conversación, validación de salidas, evaluación de versiones) que no corresponden al almacén vectorial.",
+      "explanation_en": "A vector store gives the file search tool the ability to search your files, and adding a file provides the model with knowledge beyond its training data. The other options describe different functions (conversation history, output validation, version evaluation) that do not belong to a vector store.",
       "source": "Microsoft Learn — Vector stores for file search in Foundry Agent Service (https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/vector-stores) — CC BY 4.0"
     },
     {
@@ -1669,19 +1669,19 @@
       "question_en": "A platform receives multilingual recordings and can't know ahead of time which language each person speaks. Which speech to text feature solves this?",
       "options_es": [
         "Listas de frases, que aportan palabras probables para mejorar el reconocimiento de términos",
-        "Diarización, que separa a los distintos hablantes presentes en una grabación de audio",
+        "Diarización, que separa a los hablantes de una grabación",
         "Detección de idioma, que identifica automáticamente la lengua hablada en el audio",
         "Custom speech, que adapta el modelo a un vocabulario o a unas condiciones de audio concretas"
       ],
       "options_en": [
         "Phrase lists, which supply likely words to improve recognition of terms",
-        "Diarization, which separates the different speakers present in an audio recording",
+        "Diarization, which separates the speakers in a recording",
         "Language detection, which automatically identifies the spoken language",
         "Custom speech, which adapts the model to specific vocabulary or audio conditions"
       ],
       "correct_index": 2,
-      "explanation_es": "Según la fuente, la detección de idioma permite que el modelo de reconocimiento averigüe por sí solo qué lengua suena en el audio, algo útil cuando se desconoce de antemano o el contenido es multilingüe. Como contexto general (no del fragmento), las listas de frases y custom speech sirven para ajustar vocabulario o condiciones de audio, y la diarización distingue hablantes, así que ninguna resuelve el problema del idioma.",
-      "explanation_en": "According to the source, language detection lets the recognition model work out on its own which language is being spoken in the audio, which helps when that language is unknown in advance or the content is multilingual. As general context (not from the fragment), phrase lists and custom speech tune vocabulary or audio conditions, and diarization tells speakers apart, so none of them addresses the language problem.",
+      "explanation_es": "La detección de idioma permite que el modelo de reconocimiento averigüe por sí solo qué lengua suena en el audio, algo útil cuando se desconoce de antemano o el contenido es multilingüe. Las listas de frases y custom speech sirven para ajustar vocabulario o condiciones de audio, y la diarización distingue hablantes, así que ninguna resuelve el problema del idioma.",
+      "explanation_en": "Language detection lets the recognition model work out on its own which language is being spoken in the audio, which helps when that language is unknown in advance or the content is multilingual. Phrase lists and custom speech tune vocabulary or audio conditions, and diarization tells speakers apart, so none of them addresses the language problem.",
       "source": "Microsoft Learn — Speech to Text Overview - Speech Service (https://learn.microsoft.com/en-us/azure/ai-services/speech-service/speech-to-text) — CC BY 4.0"
     },
     {
@@ -1785,18 +1785,18 @@
       "options_es": [
         "Live Interpreter, que identifica de forma continua el idioma hablado y traduce de voz a voz",
         "La API estándar de traducción de voz, que parte de un idioma de origen que se especifica de antemano",
-        "La transcripción por lotes, que procesa archivos grabados de forma asincrónica y no en vivo",
+        "La transcripción por lotes, que procesa archivos grabados, no audio en vivo",
         "La traducción de documentos, que traduce archivos conservando su estructura y su formato original"
       ],
       "options_en": [
         "Live Interpreter, which identifies the spoken language and translates speech to speech",
         "The standard speech translation API, which starts from a source language specified up front",
-        "Batch transcription, which processes recorded files asynchronously rather than live",
+        "Batch transcription, which processes recorded files, not live audio",
         "Document translation, which translates files while preserving their original structure and format"
       ],
       "correct_index": 0,
-      "explanation_es": "El fragmento presenta Live Interpreter como la opción de la traducción de voz en tiempo real que identifica de forma continua el idioma hablado sin que haya que fijar un idioma de entrada, y que ofrece traducción de voz a voz con baja latencia. Eso es justo lo que pide el escenario. Las otras opciones fallan por conocimiento general de esos servicios: la API estándar se configura con un idioma de origen, la transcripción por lotes trabaja con grabaciones y no en vivo, y la traducción de documentos opera sobre archivos, no sobre voz en directo.",
-      "explanation_en": "The fragment presents Live Interpreter as the real-time speech translation option that continuously identifies the spoken language without requiring you to set an input language, and that delivers low-latency speech-to-speech translation. That is exactly what the scenario asks for. The other options fail based on general knowledge of those services: the standard API is configured with a source language, batch transcription works on recordings rather than live audio, and document translation operates on files, not live speech.",
+      "explanation_es": "Live Interpreter es la opción de la traducción de voz en tiempo real que identifica de forma continua el idioma hablado sin que haya que fijar un idioma de entrada, y que ofrece traducción de voz a voz con baja latencia. Eso es justo lo que pide el escenario. Las otras opciones no encajan: la API estándar se configura con un idioma de origen, la transcripción por lotes trabaja con grabaciones y no en vivo, y la traducción de documentos opera sobre archivos, no sobre voz en directo.",
+      "explanation_en": "Live Interpreter is the real-time speech translation option that continuously identifies the spoken language without requiring you to set an input language, and that delivers low-latency speech-to-speech translation. That is exactly what the scenario asks for. The other options do not fit: the standard API is configured with a source language, batch transcription works on recordings rather than live audio, and document translation operates on files, not live speech.",
       "source": "Microsoft Learn — Speech translation overview - Speech service (https://learn.microsoft.com/en-us/azure/ai-services/speech-service/speech-translation) — CC BY 4.0"
     },
     {
@@ -1993,17 +1993,17 @@
         "Una transcripción con etiquetas de hablante para cada persona de una grabación de audio",
         "Un vídeo digital de una persona fotorrealista que habla con una voz natural",
         "Una voz personalizada entrenada a partir de un puñado de archivos de audio y transcripciones",
-        "Una traducción en tiempo real del audio de entrada a otro idioma de destino indicado"
+        "Una traducción en tiempo real del audio a otro idioma"
       ],
       "options_en": [
         "A transcript with speaker labels for each person in an audio recording",
         "A digital video of a photorealistic human speaking in a natural voice",
         "A custom voice trained from a handful of audio files and their transcriptions",
-        "A real-time translation of the input audio into another specified target language"
+        "A real-time translation of the audio into another language"
       ],
       "correct_index": 1,
-      "explanation_es": "Según el fragmento, el avatar de texto a voz convierte texto en un vídeo digital de una persona fotorrealista que habla con una voz de sonido natural, y el vídeo puede sintetizarse de forma asincrónica o en tiempo real. Las otras opciones describen resultados distintos (una transcripción con hablantes, una voz personalizada, una traducción) y ninguna es lo que el fragmento dice que produce el avatar.",
-      "explanation_en": "According to the passage, text-to-speech avatar converts text into a digital video of a photorealistic human speaking with a natural-sounding voice, and the video can be synthesized asynchronously or in real time. The other options describe different outputs (a speaker-labeled transcript, a custom voice, a translation), and none of them is what the passage says the avatar produces.",
+      "explanation_es": "El avatar de texto a voz convierte texto en un vídeo digital de una persona fotorrealista que habla con una voz de sonido natural, y el vídeo puede sintetizarse de forma asincrónica o en tiempo real. Las otras opciones describen resultados distintos (una transcripción con hablantes, una voz personalizada, una traducción) y ninguna es lo que produce el avatar.",
+      "explanation_en": "Text-to-speech avatar converts text into a digital video of a photorealistic human speaking with a natural-sounding voice, and the video can be synthesized asynchronously or in real time. The other options describe different outputs (a speaker-labeled transcript, a custom voice, a translation), and none of them is what the avatar produces.",
       "source": "Microsoft Learn — What Is Azure Speech? (https://learn.microsoft.com/en-us/azure/ai-services/speech-service/overview) — CC BY 4.0"
     },
     {
@@ -2267,19 +2267,19 @@
       "question_en": "A company needs to extract text from scanned and digital documents. Which option does the source recommend?",
       "options_es": [
         "OCR de análisis de imagen general, para fotos con texto",
-        "Dense Captions, que resumen cada página en una frase",
+        "Dense Captions, que resumen cada página brevemente",
         "Document Intelligence Read OCR, optimizado para documentos",
         "Embeddings multimodales, que convierten páginas en vectores"
       ],
       "options_en": [
         "General image-analysis OCR, for photos that contain text",
-        "Dense Captions, which summarize each page as a sentence",
+        "Dense Captions, which summarize each page briefly",
         "Document Intelligence Read OCR, optimized for documents",
         "Multimodal embeddings, which turn each page into vectors"
       ],
       "correct_index": 2,
-      "explanation_es": "La fuente indica que, para extraer texto de documentos escaneados y digitales, se usa Document Intelligence Read OCR, que incluye una versión de Read optimizada para documentos como motor de OCR. Las demás opciones no aparecen en ese fragmento como recomendación para este caso.",
-      "explanation_en": "The source says that to extract text from scanned and digital documents, you use Document Intelligence Read OCR, which includes a document-optimized version of Read as its OCR engine. The other options do not appear in that passage as a recommendation for this case.",
+      "explanation_es": "Para extraer texto de documentos escaneados y digitales se usa Document Intelligence Read OCR, que incluye una versión de Read optimizada para documentos como motor de OCR. Las demás opciones no son la recomendada para este caso: el OCR de análisis de imagen general se orienta a fotos con texto, y Dense Captions y los embeddings multimodales no son herramientas de extracción de texto de documentos.",
+      "explanation_en": "To extract text from scanned and digital documents, you use Document Intelligence Read OCR, which includes a document-optimized version of Read as its OCR engine. The other options are not the recommended choice for this case: general image-analysis OCR is aimed at photos that contain text, and Dense Captions and multimodal embeddings are not document text-extraction tools.",
       "source": "Microsoft Learn — OCR - Optical Character Recognition (https://learn.microsoft.com/en-us/azure/ai-services/computer-vision/overview-ocr) — CC BY 4.0"
     },
     {
@@ -2453,17 +2453,17 @@
         "Usar la función de detección de marcas",
         "Usar la función de subtítulo para toda la estantería",
         "Usar el recorte inteligente para acercarse a cada botella",
-        "Usar la detección de personas junto a cada botella"
+        "Usar la detección de personas"
       ],
       "options_en": [
         "Use the Brand detection feature",
         "Use the Caption feature for the whole shelf",
         "Use smart crop to zoom in on each bottle",
-        "Use people detection around each bottle"
+        "Use people detection"
       ],
       "correct_index": 0,
-      "explanation_es": "La detección de objetos no diferencia los objetos por marca o nombre de producto, pero la información de marca de una imagen se obtiene con la función de detección de marcas. El fragmento solo señala la detección de marcas para obtener la marca, así que subtítulos, recorte inteligente y detección de personas no son la opción que indica.",
-      "explanation_en": "Object detection does not differentiate objects by brand or product name, but you can get brand information from an image by using the Brand detection feature. The passage points only to Brand detection for brand information, so captions, smart crop and people detection are not the option it names.",
+      "explanation_es": "La detección de objetos no diferencia los objetos por marca o nombre de producto, pero la información de marca de una imagen se obtiene con la función de detección de marcas. Los subtítulos, el recorte inteligente y la detección de personas no son la función que proporciona la marca.",
+      "explanation_en": "Object detection does not differentiate objects by brand or product name, but you can get brand information from an image by using the Brand detection feature. Captions, smart crop and people detection are not the feature that provides the brand.",
       "source": "Microsoft Learn — Object detection using Image Analysis 4.0 (https://learn.microsoft.com/en-us/azure/ai-services/computer-vision/concept-object-detection-40) — CC BY 4.0"
     }
   ]

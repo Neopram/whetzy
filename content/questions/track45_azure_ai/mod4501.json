@@ -76,20 +76,20 @@
       "question_es": "¿Qué es visión por computadora?",
       "question_en": "What is computer vision?",
       "options_es": [
-        "Escáner documentos como resultado",
-        "Monitor",
+        "Convertir voz en texto escrito",
+        "Predecir ventas futuras",
         "Interpretar imágenes y videos",
-        "Cámara web"
+        "Traducir texto entre idiomas"
       ],
       "options_en": [
-        "A document scanner",
-        "A monitor",
+        "Converting speech to written text",
+        "Forecasting sales trends",
         "Interpreting images and video",
-        "A webcam"
+        "Translating text between languages"
       ],
       "correct_index": 2,
-      "explanation_es": "\"Interpretar imágenes y videos\" es correcta porque la visión por computadora es la rama de la IA dedicada a extraer información significativa de contenido visual. \"Escáner de documentos\" es la opción más tentadora porque suena relacionada, pero nombra un dispositivo de hardware para digitalizar papel, no la capacidad de análisis visual en sí.",
-      "explanation_en": "\"Interpreting images and video\" is correct because computer vision is the branch of AI dedicated to extracting meaningful information from visual content. \"Document scanner\" is the most tempting option because it sounds related, but it names a hardware device for digitizing paper, not the visual-analysis capability itself.",
+      "explanation_es": "\"Interpretar imágenes y videos\" es correcta porque la visión por computadora es la rama de la IA dedicada a extraer información significativa de contenido visual. \"Convertir voz en texto escrito\" es la opción más tentadora por tratarse también de IA, pero procesa audio, no contenido visual.",
+      "explanation_en": "\"Interpreting images and video\" is correct because computer vision is the branch of AI dedicated to extracting meaningful information from visual content. \"Converting speech to written text\" is the most tempting option because it is also an AI task, but it processes audio, not visual content.",
       "source": "Microsoft Learn: https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/ai-900"
     },
     {
@@ -168,20 +168,20 @@
       "question_es": "¿Qué es análisis de sentimientos?",
       "question_en": "What is sentiment analysis?",
       "options_es": [
-        "Traducir idiomas en general",
-        "Contar palabras",
+        "Convertir voz en texto escrito",
+        "Identificar objetos en fotografías",
         "Determinar emoción en texto",
-        "Corregir ortografía"
+        "Predecir precios"
       ],
       "options_en": [
-        "Translating languages in general",
-        "Counting words",
+        "Converting speech to written text",
+        "Identifying objects in photographs",
         "Determining emotion in text",
-        "Correcting spelling"
+        "Predicting prices"
       ],
       "correct_index": 2,
-      "explanation_es": "\"Determinar emoción en texto\" es correcta porque el análisis de sentimientos usa NLP para clasificar un texto como positivo, negativo o neutro. \"Corregir ortografía\" es la opción más tentadora porque también procesa texto, pero es una tarea de corrección gramatical, no de detección del tono emocional del mensaje.",
-      "explanation_en": "\"Determining emotion in text\" is correct because sentiment analysis uses NLP to classify a text as positive, negative, or neutral. \"Correcting spelling\" is the most tempting option because it also processes text, but it is a grammar-correction task, not detection of the message's emotional tone.",
+      "explanation_es": "\"Determinar emoción en texto\" es correcta porque el análisis de sentimientos usa NLP para clasificar un texto como positivo, negativo o neutro. \"Convertir voz en texto escrito\" es la opción más tentadora porque también produce texto, pero es una tarea de reconocimiento de voz, no de detección del tono emocional del mensaje.",
+      "explanation_en": "\"Determining emotion in text\" is correct because sentiment analysis uses NLP to classify a text as positive, negative, or neutral. \"Converting speech to written text\" is the most tempting option because it also produces text, but it is a speech-recognition task, not detection of the message's emotional tone.",
       "source": "Microsoft Learn: https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/ai-900"
     },
     {
@@ -421,20 +421,20 @@
       "question_es": "¿Qué son descriptores características?",
       "question_en": "What are feature descriptors?",
       "options_es": [
-        "Colores píxeles de forma predeterminada",
+        "Valores de color de cada píxel de la imagen",
         "Representaciones características visuales",
-        "Tamaño archivo como resultado",
-        "Resolución en general"
+        "Tamaño en bytes del archivo de imagen",
+        "Resolución en píxeles de la imagen"
       ],
       "options_en": [
-        "Default pixel colors",
+        "Raw color values of every pixel",
         "Representations of visual features",
-        "File size",
-        "Resolution in general"
+        "Size in bytes of the image file",
+        "Pixel resolution of the original image"
       ],
       "correct_index": 1,
-      "explanation_es": "Un descriptor de características es una representación numérica de rasgos visuales (bordes, texturas, formas, gradientes) que permite comparar y reconocer objetos entre imágenes; no es simplemente el color de los píxeles. La opción de 'colores de píxeles por defecto' confunde el dato crudo de la imagen con la representación derivada que realmente usan los algoritmos de visión por computadora para emparejar o clasificar.",
-      "explanation_en": "A feature descriptor is a numerical representation of visual traits (edges, textures, shapes, gradients) used to compare and recognize objects across images; it is not simply pixel color. The 'default pixel colors' option confuses the raw image data with the derived representation that vision algorithms actually use for matching or classification.",
+      "explanation_es": "Un descriptor de características es una representación numérica de rasgos visuales (bordes, texturas, formas, gradientes) que permite comparar y reconocer objetos entre imágenes; no es simplemente el color de los píxeles. Los valores de color de cada píxel son el dato crudo de la imagen, mientras que el descriptor es la representación derivada que usan los algoritmos de visión por computadora para emparejar o clasificar. El tamaño del archivo y la resolución son propiedades de la imagen, no representaciones de sus rasgos visuales.",
+      "explanation_en": "A feature descriptor is a numerical representation of visual traits (edges, textures, shapes, gradients) used to compare and recognize objects across images; it is not simply pixel color. The color values of each pixel are the raw image data, whereas the descriptor is the derived representation that vision algorithms use for matching or classification. File size and resolution are properties of the image, not representations of its visual traits.",
       "source": "Microsoft Learn: https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/ai-900"
     },
     {
@@ -444,20 +444,20 @@
       "question_es": "¿Qué es detección objetos?",
       "question_en": "What is object detection?",
       "options_es": [
-        "Contar objetos según la especificación",
+        "Etiquetar la imagen completa",
         "Localizar identificar objetos",
-        "Describir colores",
-        "Medir tamaños"
+        "Extraer texto impreso de imágenes",
+        "Generar imágenes desde texto"
       ],
       "options_en": [
-        "Counting objects, as specified",
+        "Assigning one label to the whole image",
         "Locating and identifying objects",
-        "Describing colors",
-        "Measuring sizes"
+        "Reading printed text from images",
+        "Generating images from text"
       ],
       "correct_index": 1,
-      "explanation_es": "La detección de objetos consiste en localizar (mediante cuadros delimitadores) e identificar qué objetos aparecen en una imagen, combinando clasificación y ubicación espacial. 'Contar objetos' es, a lo sumo, un subproducto posterior al conteo de las detecciones, no la definición de la tarea, que exige primero localizar cada instancia.",
-      "explanation_en": "Object detection means locating objects (via bounding boxes) and identifying what they are, combining classification with spatial localization. 'Counting objects' is at most a downstream byproduct of tallying the detections, not the definition of the task, which requires first locating each instance.",
+      "explanation_es": "La detección de objetos consiste en localizar (mediante cuadros delimitadores) e identificar qué objetos aparecen en una imagen, combinando clasificación y ubicación espacial. Asignar una sola etiqueta a toda la imagen es clasificación de imágenes y no indica dónde está cada objeto; leer texto impreso y generar imágenes son tareas distintas que no localizan objetos.",
+      "explanation_en": "Object detection means locating objects (via bounding boxes) and identifying what they are, combining classification with spatial localization. Assigning one label to the whole image is image classification and does not say where each object is; reading printed text and generating images are different tasks that do not locate objects.",
       "source": "Microsoft Learn: https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/ai-900"
     },
     {
@@ -582,20 +582,20 @@
       "question_es": "¿Qué es modelado lenguaje?",
       "question_en": "What is language modeling?",
       "options_es": [
-        "Contar palabras como resultado",
-        "Solo ortografía",
+        "Traducir texto a otro idioma",
+        "Corregir la ortografía del texto",
         "Predecir palabras siguiente",
-        "Solo almacenar"
+        "Resumir un documento"
       ],
       "options_en": [
-        "Counting words",
-        "Spelling only",
+        "Translating text into another language",
+        "Correcting spelling errors in text",
         "Predicting the next word",
-        "Storing only"
+        "Summarizing a document"
       ],
       "correct_index": 2,
-      "explanation_es": "El modelado de lenguaje consiste en construir un modelo estadístico o neuronal que predice la palabra siguiente en una secuencia dada el contexto anterior, base de tareas como el autocompletado y la generación de texto. \"Solo ortografía\" es incorrecta porque la ortografía se limita a corregir errores de escritura, sin capturar la probabilidad de secuencias de palabras.",
-      "explanation_en": "Language modeling builds a statistical or neural model that predicts the next word in a sequence given prior context, underlying tasks like autocomplete and text generation. \"Only spelling\" is wrong because spelling only concerns correcting writing errors, not capturing the probability of word sequences.",
+      "explanation_es": "El modelado de lenguaje consiste en construir un modelo estadístico o neuronal que predice la palabra siguiente en una secuencia dada el contexto anterior, base de tareas como el autocompletado y la generación de texto. Corregir la ortografía solo atiende a errores de escritura, sin capturar la probabilidad de secuencias de palabras; traducir y resumir son tareas distintas que operan sobre texto y no definen el modelado de lenguaje.",
+      "explanation_en": "Language modeling builds a statistical or neural model that predicts the next word in a sequence given prior context, underlying tasks like autocomplete and text generation. Correcting spelling only concerns writing errors, not capturing the probability of word sequences; translating and summarizing are different tasks that work on text and do not define language modeling.",
       "source": "Microsoft Learn: https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/ai-900"
     },
     {
@@ -605,20 +605,20 @@
       "question_es": "¿Qué es extracción información?",
       "question_en": "What is information extraction?",
       "options_es": [
-        "Comprimir datos como resultado",
-        "Contar caracteres",
+        "Convertir voz en texto",
+        "Traducir el texto a otro idioma",
         "Extraer datos relevantes",
-        "Formatear texto"
+        "Cifrar un documento"
       ],
       "options_en": [
-        "Compressing data",
-        "Counting characters",
+        "Converting speech to text",
+        "Translating text to another language",
         "Extracting relevant data",
-        "Formatting text"
+        "Encrypting a document"
       ],
       "correct_index": 2,
-      "explanation_es": "La extracción de información identifica y extrae datos estructurados relevantes (entidades, relaciones, hechos) a partir de texto no estructurado. \"Contar caracteres\" es incorrecta porque es una operación puramente cuantitativa que no analiza el significado ni identifica datos relevantes.",
-      "explanation_en": "Information extraction identifies and pulls relevant structured data (entities, relations, facts) out of unstructured text. \"Counting characters\" is wrong because it is a purely quantitative operation that does not analyze meaning or identify relevant data.",
+      "explanation_es": "La extracción de información identifica y extrae datos estructurados relevantes (entidades, relaciones, hechos) a partir de texto no estructurado. Convertir voz en texto es reconocimiento de voz, traducir cambia el idioma sin seleccionar datos concretos y cifrar protege un documento sin identificar datos relevantes.",
+      "explanation_en": "Information extraction identifies and pulls relevant structured data (entities, relations, facts) out of unstructured text. Converting speech to text is speech recognition, translating changes the language without selecting specific data, and encrypting protects a document without identifying relevant data.",
       "source": "Microsoft Learn: https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/ai-900"
     },
     {
@@ -629,19 +629,19 @@
       "question_en": "What are word embeddings?",
       "options_es": [
         "Representación vectorial",
-        "BD en general",
-        "Archivos audio en este contexto",
-        "Imágenes palabras"
+        "Lista de sinónimos",
+        "Grabaciones de voz de cada palabra",
+        "Imágenes escaneadas de palabras"
       ],
       "options_en": [
         "Vector representation",
-        "A database, in general",
-        "Audio files, in this context",
-        "Images of words"
+        "List of synonyms",
+        "Voice recordings of each word",
+        "Scanned images of words"
       ],
       "correct_index": 0,
-      "explanation_es": "Las incrustaciones de palabras (word embeddings) son representaciones vectoriales densas que capturan relaciones semánticas entre palabras en un espacio continuo. \"Imágenes palabras\" es incorrecta porque los embeddings son vectores numéricos, no representaciones visuales de las palabras.",
-      "explanation_en": "Word embeddings are dense vector representations that capture semantic relationships between words in a continuous space. \"Word images\" is wrong because embeddings are numeric vectors, not visual representations of words.",
+      "explanation_es": "Las incrustaciones de palabras (word embeddings) son representaciones vectoriales densas que capturan relaciones semánticas entre palabras en un espacio continuo. Una lista de sinónimos, las grabaciones de voz y las imágenes escaneadas no son vectores numéricos: los embeddings no son listas, audio ni representaciones visuales de las palabras.",
+      "explanation_en": "Word embeddings are dense vector representations that capture semantic relationships between words in a continuous space. A list of synonyms, voice recordings, and scanned images are not numeric vectors: embeddings are not lists, audio, or visual representations of words.",
       "source": "Microsoft Learn: https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/ai-900"
     },
     {
@@ -835,20 +835,20 @@
       "question_es": "¿Qué es IA generativa?",
       "question_en": "What is generative AI?",
       "options_es": [
-        "Solo predicción como resultado",
-        "Solo análisis",
-        "Solo clasificación",
+        "IA que predice valores numéricos",
+        "IA que ordena datos",
+        "IA que clasifica imágenes en categorías",
         "IA que crea contenido"
       ],
       "options_en": [
-        "Prediction only",
-        "Analysis only",
-        "Classification only",
+        "AI that predicts numeric values",
+        "AI that sorts data",
+        "AI that classifies images into categories",
         "AI that creates content"
       ],
       "correct_index": 3,
-      "explanation_es": "La IA generativa es correcta porque describe modelos capaces de producir contenido nuevo (texto, imágenes, código) en lugar de solo predecir o clasificar datos existentes. Las otras opciones (predicción, análisis, clasificación) describen tareas de IA discriminativa tradicional, no la capacidad de generar contenido original.",
-      "explanation_en": "Generative AI is correct because it describes models that produce new content (text, images, code) rather than only predicting or classifying existing data. The other options (prediction, analysis, classification) describe traditional discriminative AI tasks, not the capacity to generate original content.",
+      "explanation_es": "La IA generativa es correcta porque describe modelos capaces de producir contenido nuevo (texto, imágenes, código) en lugar de solo predecir o clasificar datos existentes. Predecir valores, ordenar datos o clasificar imágenes son tareas de IA discriminativa tradicional o de procesamiento de datos, no la capacidad de generar contenido original.",
+      "explanation_en": "Generative AI is correct because it describes models that produce new content (text, images, code) rather than only predicting or classifying existing data. Predicting values, sorting data, or classifying images are traditional discriminative AI or data-processing tasks, not the capacity to generate original content.",
       "source": "Microsoft Learn: https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/ai-900"
     },
     {
@@ -858,20 +858,20 @@
       "question_es": "¿Qué es modelo lenguaje grande?",
       "question_en": "What is LLM?",
       "options_es": [
-        "BD palabras en este contexto",
-        "Diccionario según la especificación",
+        "Base de datos relacional de vocabulario",
+        "Diccionario digital con definiciones",
         "Red neuronal entrenada textos",
-        "Motor búsqueda"
+        "Motor de búsqueda"
       ],
       "options_en": [
-        "A word database, in this context",
-        "A dictionary, as specified",
+        "A relational database of vocabulary",
+        "A digital dictionary with definitions",
         "A neural network trained on text",
         "A search engine"
       ],
       "correct_index": 2,
-      "explanation_es": "Un modelo de lenguaje grande es una red neuronal (típicamente basada en arquitectura Transformer) entrenada con enormes cantidades de texto para predecir y generar lenguaje natural. No es una base de datos de palabras ni un diccionario, porque no almacena texto literal sino parámetros aprendidos que capturan patrones estadísticos del lenguaje; tampoco es un motor de búsqueda, ya que genera texto en lugar de recuperar documentos indexados.",
-      "explanation_en": "A large language model is a neural network (typically Transformer-based) trained on huge amounts of text to predict and generate natural language. It is not a word database or a dictionary, because it does not store literal text but learned parameters that capture statistical patterns of language; it is also not a search engine, since it generates text rather than retrieving indexed documents.",
+      "explanation_es": "Un modelo de lenguaje grande es una red neuronal (típicamente basada en arquitectura Transformer) entrenada con enormes cantidades de texto para predecir y generar lenguaje natural. No es una base de datos de vocabulario ni un diccionario, porque no almacena texto literal sino parámetros aprendidos que capturan patrones estadísticos del lenguaje; tampoco es un motor de búsqueda, ya que genera texto en lugar de recuperar documentos indexados.",
+      "explanation_en": "A large language model is a neural network (typically Transformer-based) trained on huge amounts of text to predict and generate natural language. It is not a vocabulary database or a dictionary, because it does not store literal text but learned parameters that capture statistical patterns of language; it is also not a search engine, since it generates text rather than retrieving indexed documents.",
       "source": "Microsoft Learn: https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/ai-900"
     },
     {
@@ -881,20 +881,20 @@
       "question_es": "¿Ejemplo modelo generativo?",
       "question_en": "Example generative model?",
       "options_es": [
-        "K-Means en la mayoría de los casos",
+        "K-Means, DBSCAN",
         "GPT, Claude, Gemini",
-        "Linear Regression",
-        "Árboles de decisión"
+        "Regresión lineal, regresión logística",
+        "Árboles de decisión, bosques aleatorios"
       ],
       "options_en": [
-        "K-Means in most cases",
+        "K-Means, DBSCAN",
         "GPT, Claude, Gemini",
-        "Linear Regression",
-        "Decision Trees"
+        "Linear regression, logistic regression",
+        "Decision trees, random forests"
       ],
       "correct_index": 1,
-      "explanation_es": "GPT, Claude y Gemini son ejemplos correctos de modelos generativos porque producen texto nuevo token a token a partir de una entrada. K-Means, la regresión lineal y los árboles de decisión son técnicas de aprendizaje automático clásico usadas para agrupamiento, predicción numérica o clasificación, no para generar contenido nuevo.",
-      "explanation_en": "GPT, Claude, and Gemini are correct examples of generative models because they produce new text token by token from an input. K-Means, linear regression, and decision trees are classic machine learning techniques used for clustering, numeric prediction, or classification, not for generating new content.",
+      "explanation_es": "GPT, Claude y Gemini son ejemplos correctos de modelos generativos porque producen texto nuevo token a token a partir de una entrada. K-Means y DBSCAN son técnicas de agrupamiento; la regresión lineal y la logística se usan para predicción numérica o clasificación, y los árboles de decisión y bosques aleatorios para clasificación o predicción: ninguna de ellas genera contenido nuevo.",
+      "explanation_en": "GPT, Claude, and Gemini are correct examples of generative models because they produce new text token by token from an input. K-Means and DBSCAN are clustering techniques; linear and logistic regression are used for numeric prediction or classification, and decision trees and random forests for classification or prediction: none of them generates new content.",
       "source": "Microsoft Learn: https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/ai-900"
     },
     {
@@ -904,20 +904,20 @@
       "question_es": "¿Qué es prompt engineering?",
       "question_en": "What is prompt engineering?",
       "options_es": [
-        "Escribir código en la mayoría de los casos",
-        "Crear VMs",
+        "Ajustar los pesos del modelo",
+        "Aprovisionar máquinas virtuales con GPU",
         "Diseñar instrucciones efectivas",
-        "Diseñar BD"
+        "Etiquetar datos para entrenamiento"
       ],
       "options_en": [
-        "Writing code, in most cases",
-        "Creating VMs",
+        "Adjusting the model's weights",
+        "Provisioning virtual machines with GPUs",
         "Designing effective instructions",
-        "Designing databases"
+        "Labeling data for model training"
       ],
       "correct_index": 2,
-      "explanation_es": "La ingeniería de prompts consiste en diseñar instrucciones efectivas para guiar la salida de un modelo de lenguaje hacia el resultado deseado. No implica escribir código de aplicación, ni crear máquinas virtuales o diseñar bases de datos, que son tareas de infraestructura o desarrollo ajenas a la interacción con el modelo mediante lenguaje natural.",
-      "explanation_en": "Prompt engineering consists of designing effective instructions to guide a language model's output toward the desired result. It does not involve writing application code, creating virtual machines, or designing databases, which are infrastructure or development tasks unrelated to interacting with the model through natural language.",
+      "explanation_es": "La ingeniería de prompts consiste en diseñar instrucciones efectivas para guiar la salida de un modelo de lenguaje hacia el resultado deseado. No es ajustar los pesos del modelo, ni aprovisionar infraestructura con GPU, ni etiquetar datos para entrenarlo: son tareas de entrenamiento o de infraestructura, ajenas a la interacción con el modelo mediante lenguaje natural.",
+      "explanation_en": "Prompt engineering consists of designing effective instructions to guide a language model's output toward the desired result. It is not adjusting the model's weights, provisioning GPU infrastructure, or labeling data for training: those are training or infrastructure tasks unrelated to interacting with the model through natural language.",
       "source": "Microsoft Learn: https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/ai-900"
     },
     {
@@ -927,20 +927,20 @@
       "question_es": "¿Importancia calidad prompt?",
       "question_en": "Importance of prompt quality?",
       "options_es": [
-        "Sin importancia como resultado",
-        "Solo coste",
-        "Solo velocidad",
+        "Solo define el idioma de salida",
+        "Solo fija el tono",
+        "Solo selecciona el modelo desplegado",
         "Determina resultado"
       ],
       "options_en": [
-        "No importance",
-        "Cost only",
-        "Speed only",
+        "Only sets the output language",
+        "Only sets the tone",
+        "Only picks the deployed model",
         "Determines the result"
       ],
       "correct_index": 3,
-      "explanation_es": "La calidad del prompt determina directamente el resultado porque los modelos generativos son muy sensibles a cómo se formula la instrucción: un prompt ambiguo o mal estructurado produce respuestas imprecisas, mientras que uno claro y específico mejora la relevancia y exactitud de la salida. Afirmar que no tiene importancia, o que solo afecta al coste o a la velocidad, ignora que el contenido generado depende directamente de la entrada proporcionada.",
-      "explanation_en": "Prompt quality directly determines the result because generative models are highly sensitive to how the instruction is phrased: an ambiguous or poorly structured prompt produces imprecise responses, while a clear and specific one improves the relevance and accuracy of the output. Claiming it has no importance, or that it only affects cost or speed, ignores that the generated content depends directly on the input provided.",
+      "explanation_es": "La calidad del prompt determina directamente el resultado porque los modelos generativos son muy sensibles a cómo se formula la instrucción: un prompt ambiguo o mal estructurado produce respuestas imprecisas, mientras que uno claro y específico mejora la relevancia y exactitud de la salida. Afirmar que solo define el idioma, el tono o el modelo desplegado ignora que el contenido generado depende directamente de la entrada proporcionada.",
+      "explanation_en": "Prompt quality directly determines the result because generative models are highly sensitive to how the instruction is phrased: an ambiguous or poorly structured prompt produces imprecise responses, while a clear and specific one improves the relevance and accuracy of the output. Claiming it only sets the language, the tone, or the deployed model ignores that the generated content depends directly on the input provided.",
       "source": "Microsoft Learn: https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/ai-900"
     },
     {
@@ -1206,17 +1206,17 @@
         "Tecnología, usuarios, personas afectadas y entorno de implementación",
         "Modelo, datos de entrenamiento, infraestructura en la nube y equipo de desarrollo",
         "Código fuente, conjuntos de datos, hardware de cómputo y equipo de operaciones",
-        "Algoritmos, métricas de rendimiento, documentación técnica y equipo legal"
+        "Algoritmos, métricas, documentación técnica y equipo legal"
       ],
       "options_en": [
         "Technology, users, affected people, and the deployment environment",
         "Model, training data, cloud infrastructure, and the development team",
         "Source code, datasets, compute hardware, and the operations team",
-        "Algorithms, performance metrics, technical documentation, and the legal team"
+        "Algorithms, metrics, technical documentation, and the legal team"
       ],
       "correct_index": 0,
-      "explanation_es": "La fuente indica que un sistema de IA incluye no solo la tecnología, sino también a las personas que lo usan, a las personas afectadas y el entorno de implementación. Las otras opciones enumeran elementos que el fragmento no menciona y omiten a las personas usuarias y afectadas, que la fuente incluye de forma explícita.",
-      "explanation_en": "The source states that an AI system includes not only the technology, but also the people who use it, the people affected by it, and the deployment environment. The other options list elements the passage does not mention and leave out the users and affected people, which the source explicitly includes.",
+      "explanation_es": "Un sistema de IA incluye no solo la tecnología, sino también a las personas que lo usan, a las personas afectadas y el entorno de implementación. Las otras opciones enumeran componentes técnicos u organizativos y omiten a las personas usuarias y afectadas, que forman parte explícita de esa definición.",
+      "explanation_en": "An AI system includes not only the technology, but also the people who use it, the people affected by it, and the deployment environment. The other options list technical or organizational components and leave out the users and affected people, who are an explicit part of that definition.",
       "source": "Microsoft Learn — What is Azure Language in Foundry Tools (https://learn.microsoft.com/en-us/azure/ai-services/language-service/overview) — CC BY 4.0"
     },
     {
@@ -1481,18 +1481,18 @@
       "options_es": [
         "Para alojar modelos de lenguaje propios en el entorno del desarrollador",
         "Para conectar agentes de IA con los servicios de Azure Language",
-        "Para sustituir Azure Language por un modelo generativo de texto",
+        "Para sustituir Azure Language por un modelo de texto",
         "Para entrenar un modelo de lenguaje con los datos del usuario"
       ],
       "options_en": [
         "To host custom language models in the developer's own environment",
         "To connect AI agents to Azure Language services",
-        "To replace Azure Language with a general generative text model",
+        "To replace Azure Language with a text model",
         "To train a language model on the user's own data"
       ],
       "correct_index": 1,
-      "explanation_es": "Según la fuente, el servidor MCP crea un puente estandarizado que conecta agentes de IA con los servicios de Azure Language mediante protocolos estándar. Las demás opciones describen alojar modelos, sustituir el servicio o entrenar un modelo, algo que el fragmento no atribuye al servidor MCP: este actúa como puente hacia Azure Language, no como reemplazo ni como entorno de entrenamiento.",
-      "explanation_en": "According to the source, the MCP server creates a standardized bridge that connects AI agents to Azure Language services through industry-standard protocols. The other options describe hosting models, replacing the service, or training a model, none of which the fragment attributes to the MCP server: it acts as a bridge to Azure Language, not as a replacement or a training environment.",
+      "explanation_es": "El servidor MCP crea un puente estandarizado que conecta agentes de IA con los servicios de Azure Language mediante protocolos estándar. Las demás opciones describen alojar modelos, sustituir el servicio o entrenar un modelo, algo que no es función del servidor MCP: este actúa como puente hacia Azure Language, no como reemplazo ni como entorno de entrenamiento.",
+      "explanation_en": "The MCP server creates a standardized bridge that connects AI agents to Azure Language services through industry-standard protocols. The other options describe hosting models, replacing the service, or training a model, none of which is the role of the MCP server: it acts as a bridge to Azure Language, not as a replacement or a training environment.",
       "source": "Microsoft Learn — What is Azure Language in Foundry Tools (https://learn.microsoft.com/en-us/azure/ai-services/language-service/overview) — CC BY 4.0"
     },
     {
@@ -1988,17 +1988,17 @@
         "Categoría Task Adherence",
         "Categoría Hate and Fairness",
         "Categoría Violence",
-        "Categoría Self-Harm"
+        "Categoría Self-Harm (contenido sobre autolesión)"
       ],
       "options_en": [
         "The Task Adherence category",
         "The Hate and Fairness category",
         "The Violence category",
-        "The Self-Harm category"
+        "The Self-Harm category for self-injury content"
       ],
       "correct_index": 0,
-      "explanation_es": "La fuente describe Task Adherence como la categoría que ayuda a que los agentes se comporten de acuerdo con las instrucciones del usuario y los objetivos de la tarea, e identifica discrepancias como las invocaciones de herramientas desalineadas o las entradas de herramienta inadecuadas respecto a la intención del usuario. Las otras tres categorías describen contenido dañino (odio, violencia, autolesión) y no se ocupan de que el agente siga las instrucciones ni los objetivos de la tarea.",
-      "explanation_en": "The source describes Task Adherence as the category that helps AI agents behave in alignment with user instructions and task objectives, identifying discrepancies such as misaligned tool invocations or improper tool input relative to user intent. The other three categories describe harmful content (hate, violence, self-harm) and are not about the agent following instructions or task objectives.",
+      "explanation_es": "Task Adherence es la categoría que ayuda a que los agentes se comporten de acuerdo con las instrucciones del usuario y los objetivos de la tarea, e identifica discrepancias como las invocaciones de herramientas desalineadas o las entradas de herramienta inadecuadas respecto a la intención del usuario. Las otras tres categorías describen contenido dañino (odio, violencia, autolesión) y no se ocupan de que el agente siga las instrucciones ni los objetivos de la tarea.",
+      "explanation_en": "Task Adherence is the category that helps AI agents behave in alignment with user instructions and task objectives, identifying discrepancies such as misaligned tool invocations or improper tool input relative to user intent. The other three categories describe harmful content (hate, violence, self-harm) and are not about the agent following instructions or task objectives.",
       "source": "Microsoft Learn — Harm categories and severity levels in Microsoft Foundry (https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/content-filter-severity-levels) — CC BY 4.0"
     },
     {
@@ -2031,20 +2031,20 @@
       "question_es": "Una empresa digitaliza formularios escaneados y necesita extraer texto impreso y manuscrito. ¿Qué modelo de Document Intelligence se describe para esa tarea?",
       "question_en": "A company is digitizing scanned forms and needs to extract printed and handwritten text. Which Document Intelligence model is described for that task?",
       "options_es": [
-        "Modelo Invoice",
-        "Modelo Business card",
+        "Modelo Invoice, que extrae campos de facturas",
+        "Modelo Business card, que extrae datos de tarjetas de presentación",
         "Modelo Read",
-        "Modelo Custom composed"
+        "Modelo Custom composed, que combina modelos personalizados"
       ],
       "options_en": [
-        "Invoice model",
-        "Business card model",
+        "Invoice model, which extracts fields from invoices",
+        "Business card model, which extracts data from business cards",
         "Read model",
-        "Custom composed model"
+        "Custom composed model, which combines custom models"
       ],
       "correct_index": 2,
-      "explanation_es": "La fuente describe el modelo Read como el que extrae texto impreso y manuscrito, justo lo que pide el escenario. Los otros modelos de la lista de la fuente se describen con otras capacidades: Layout con tablas y estructura, y General document con pares clave-valor. Invoice, Business card y Custom composed no figuran en el fragmento como modelos para esta tarea; por su nombre, apuntan a facturas, tarjetas de presentación y combinaciones de modelos personalizados.",
-      "explanation_en": "The source describes the Read model as the one that extracts printed and handwritten text, exactly what the scenario asks for. The other models the source lists are described with different capabilities: Layout with tables and structure, and General document with key-value pairs. Invoice, Business card, and Custom composed do not appear in the fragment as models for this task; judging by their names, they point to invoices, business cards, and combinations of custom models.",
+      "explanation_es": "El modelo Read es el que extrae texto impreso y manuscrito, justo lo que pide el escenario. Los otros modelos de Document Intelligence tienen otras capacidades: Layout extrae tablas y estructura, y General document extrae pares clave-valor. Invoice, Business card y Custom composed no son los modelos para esta tarea; por su nombre, apuntan a facturas, tarjetas de presentación y combinaciones de modelos personalizados.",
+      "explanation_en": "The Read model is the one that extracts printed and handwritten text, exactly what the scenario asks for. The other Document Intelligence models have different capabilities: Layout extracts tables and structure, and General document extracts key-value pairs. Invoice, Business card, and Custom composed are not the models for this task; judging by their names, they point to invoices, business cards, and combinations of custom models.",
       "source": "Microsoft Learn — What Is Azure Document Intelligence in Foundry Tools? (https://learn.microsoft.com/en-us/azure/ai-services/document-intelligence/overview) — CC BY 4.0"
     },
     {
@@ -2135,8 +2135,8 @@
         "They need an on-premises container deployed beforehand"
       ],
       "correct_index": 2,
-      "explanation_es": "Según el fragmento, la mayoría de los Foundry Tools permiten enviar datos y recibir información sin ninguna personalización; el texto fuente lo ilustra con Azure Vision, que cuenta personas en una imagen. Las otras opciones presentan como requisito previo un entrenamiento, un entorno de diseño o un despliegue local, y el fragmento no plantea ninguno de esos pasos como condición para obtener resultados.",
-      "explanation_en": "According to the fragment, most Foundry Tools let you send data and receive insights without any customization; the source text illustrates this with Azure Vision counting people in an image. The other options make training, a designer environment, or an on-premises deployment a precondition, and the fragment does not present any of those steps as a requirement for getting results.",
+      "explanation_es": "La mayoría de los Foundry Tools permiten enviar datos y recibir información sin ninguna personalización; Azure Vision lo ilustra al contar personas en una imagen. Las otras opciones presentan como requisito previo un entrenamiento, un entorno de diseño o un despliegue local, y ninguno de esos pasos es condición para obtener resultados.",
+      "explanation_en": "Most Foundry Tools let you send data and receive insights without any customization; Azure Vision illustrates this by counting people in an image. The other options make training, a designer environment, or an on-premises deployment a precondition, and none of those steps is a requirement for getting results.",
       "source": "Microsoft Learn — What are Foundry Tools? (https://learn.microsoft.com/en-us/azure/ai-services/what-are-ai-services) — CC BY 4.0"
     },
     {
@@ -2158,8 +2158,8 @@
         "Training a custom model that extends the service with its own data"
       ],
       "correct_index": 3,
-      "explanation_es": "La fuente explica que algunos servicios permiten aportar tus propios datos y entrenar un modelo, y que los modelos personalizados entrenados amplían el modelo del servicio con esos datos. Usar solo un modelo preconstruido, desplegar sin aportar datos o esperar que el servicio genere los datos de entrenamiento por sí solo no es lo que describe el fragmento, que parte de los datos propios del cliente.",
-      "explanation_en": "The source explains that some services let you bring your own data and train a model, and that trained custom models extend the service's model with that data. Using only a prebuilt model, deploying without providing data, or expecting the service to generate its own training data is not what the fragment describes, which starts from the customer's own data.",
+      "explanation_es": "Algunos servicios permiten aportar tus propios datos y entrenar un modelo, y los modelos personalizados entrenados amplían el modelo del servicio con esos datos para que el resultado se ajuste a tus necesidades. Usar solo un modelo preconstruido, desplegar sin aportar datos o esperar que el servicio genere los datos de entrenamiento por sí solo no permite reconocer elementos propios del negocio, porque todo parte de los datos propios del cliente.",
+      "explanation_en": "Some services let you bring your own data and train a model, and trained custom models extend the service's model with that data so the output matches your needs. Using only a prebuilt model, deploying without providing data, or expecting the service to generate its own training data does not let you recognize business-specific items, because everything starts from the customer's own data.",
       "source": "Microsoft Learn — What are Foundry Tools? (https://learn.microsoft.com/en-us/azure/ai-services/what-are-ai-services) — CC BY 4.0"
     },
     {
@@ -2331,19 +2331,19 @@
       "question_en": "A team wants to protect its agents against jailbreak and prompt injection attempts. Which Foundry guardrail capability is meant for that?",
       "options_es": [
         "Prompt Shields",
-        "Filtros de categorías de daño",
-        "Detección de fundamentación (groundedness)",
-        "Detección de material protegido"
+        "Filtros de categorías de daño, para contenido dañino",
+        "Detección de fundamentación (groundedness), para respuestas sin base",
+        "Detección de material protegido, para texto con derechos de autor"
       ],
       "options_en": [
         "Prompt Shields",
-        "Harm category filters",
-        "Groundedness detection",
-        "Protected material detection"
+        "Harm category filters, for harmful content",
+        "Groundedness detection, for answers lacking support",
+        "Protected material detection, for copyrighted text"
       ],
       "correct_index": 0,
-      "explanation_es": "La fuente asocia Prompt Shields con el jailbreak y la inyección de prompts dentro de los guardrails y controles. Los filtros de categorías de daño, la detección de groundedness y la de material protegido son otras capacidades de la misma lista, no la dirigida a esos ataques.",
-      "explanation_en": "The source ties Prompt Shields to jailbreak and prompt injection within guardrails and controls. Harm category filters, groundedness detection, and protected material detection are other capabilities in the same list, not the one aimed at those attacks.",
+      "explanation_es": "Prompt Shields es la capacidad de los guardrails y controles de Foundry dirigida al jailbreak y la inyección de prompts. Los filtros de categorías de daño, la detección de groundedness y la de material protegido son otras capacidades de la misma lista, no la dirigida a esos ataques.",
+      "explanation_en": "Prompt Shields is the Foundry guardrails and controls capability aimed at jailbreak and prompt injection. Harm category filters, groundedness detection, and protected material detection are other capabilities in the same list, not the one aimed at those attacks.",
       "source": "Microsoft Learn — Microsoft Foundry capability reference (https://learn.microsoft.com/en-us/azure/foundry/concepts/capability-reference) — CC BY 4.0"
     },
     {
@@ -2376,20 +2376,20 @@
       "question_es": "Un agente debe responder preguntas basándose en documentos que la empresa ha subido, anclando sus respuestas en esos archivos. ¿Qué herramienta de agente está pensada para esto?",
       "question_en": "An agent must answer questions using documents the company uploaded, grounding its answers in those files. Which agent tool is designed for this?",
       "options_es": [
-        "Intérprete de código",
-        "Búsqueda web",
+        "Intérprete de código, que ejecuta código en un entorno aislado",
+        "Búsqueda web, que usa resultados actuales de la web",
         "Búsqueda de archivos",
-        "Llamada a funciones"
+        "Llamada a funciones, que invoca tus propias funciones"
       ],
       "options_en": [
-        "Code interpreter",
-        "Web search",
+        "Code interpreter, which runs code in a sandbox",
+        "Web search, which uses current web results",
         "File search",
-        "Function calling"
+        "Function calling, which invokes your own functions"
       ],
       "correct_index": 2,
-      "explanation_es": "La fuente indica que la búsqueda de archivos (File search) ancla las respuestas en archivos subidos mediante almacenes vectoriales gestionados. El intérprete de código ejecuta código en un entorno aislado, la búsqueda web usa resultados actuales de la web y la llamada a funciones invoca tus propias funciones.",
-      "explanation_en": "The source states that file search grounds answers in uploaded files through managed vector stores. Code interpreter runs code in a sandbox, web search uses current web results, and function calling invokes your own functions.",
+      "explanation_es": "La búsqueda de archivos (File search) ancla las respuestas en archivos subidos mediante almacenes vectoriales gestionados. El intérprete de código ejecuta código en un entorno aislado, la búsqueda web usa resultados actuales de la web y la llamada a funciones invoca tus propias funciones.",
+      "explanation_en": "File search grounds answers in uploaded files through managed vector stores. Code interpreter runs code in a sandbox, web search uses current web results, and function calling invokes your own functions.",
       "source": "Microsoft Learn — Microsoft Foundry capability reference (https://learn.microsoft.com/en-us/azure/foundry/concepts/capability-reference) — CC BY 4.0"
     },
     {
@@ -2491,20 +2491,20 @@
       "question_es": "Una empresa quiere un sistema de acceso sin contacto que identifique a los empleados por la cara. ¿Qué servicio de Azure Vision encaja?",
       "question_en": "A company wants a touchless access system that identifies employees by their faces. Which Azure Vision service fits?",
       "options_es": [
-        "OCR, que extrae texto de imágenes y documentos",
+        "OCR, que extrae texto de imágenes",
         "Face, que aplica algoritmos de IA a rostros",
         "Image Analysis, que extrae objetos y descripciones",
         "Read API, que extrae texto impreso y manuscrito"
       ],
       "options_en": [
-        "OCR, which extracts text from images and documents",
+        "OCR, which extracts text from images",
         "Face, which applies AI algorithms to human faces",
         "Image Analysis, which extracts objects and descriptions",
         "Read API, which extracts printed and handwritten text"
       ],
       "correct_index": 1,
-      "explanation_es": "El fragmento indica que el servicio Face ofrece algoritmos de IA para detectar, reconocer y analizar rostros, y cita el control de acceso sin contacto entre sus escenarios. OCR y la Read API están orientados a extraer texto de imágenes, y Image Analysis extrae características visuales generales como objetos y descripciones automáticas, no es el servicio centrado en rostros.",
-      "explanation_en": "The source says the Face service provides AI algorithms that detect, recognize, and analyze human faces, and it lists touchless access control among its scenarios. OCR and the Read API are about extracting text from images, and Image Analysis extracts general visual features such as objects and auto-generated descriptions rather than being the face-focused service.",
+      "explanation_es": "El servicio Face ofrece algoritmos de IA para detectar, reconocer y analizar rostros, y el control de acceso sin contacto figura entre sus escenarios. OCR y la Read API están orientados a extraer texto de imágenes, e Image Analysis extrae características visuales generales como objetos y descripciones automáticas, pero no es el servicio centrado en rostros.",
+      "explanation_en": "The Face service provides AI algorithms that detect, recognize, and analyze human faces, and touchless access control is among its scenarios. OCR and the Read API are about extracting text from images, and Image Analysis extracts general visual features such as objects and auto-generated descriptions rather than being the face-focused service.",
       "source": "Microsoft Learn — What is Azure Vision in Foundry Tools? (https://learn.microsoft.com/en-us/azure/ai-services/computer-vision/overview) — CC BY 4.0"
     },
     {
@@ -3388,20 +3388,20 @@
       "question_es": "Una empresa quiere entender la percepción pública de su marca analizando lo que dicen los usuarios en textos de redes sociales. ¿Qué función de Azure Language encaja?",
       "question_en": "A company wants to understand public perception of its brand by analyzing what people say in social media text. Which Azure Language feature fits?",
       "options_es": [
-        "Extracción de frases clave, que devuelve los temas y frases principales",
+        "Extracción de frases clave, que devuelve los temas principales",
         "Análisis de sentimiento, que halla opiniones positivas o negativas",
         "Detección de idioma, que devuelve el idioma principal de cada publicación",
         "Vinculación de entidades, que desambigua entidades con enlaces a Wikipedia"
       ],
       "options_en": [
-        "Key phrase extraction, which returns the main topics and phrases",
+        "Key phrase extraction, which returns the main topics",
         "Sentiment analysis, which finds positive or negative views",
         "Language detection, which returns the main language of each post",
         "Entity linking, which disambiguates entities with Wikipedia links"
       ],
       "correct_index": 1,
-      "explanation_es": "La fuente dice que el análisis de sentimiento y la minería de opiniones ayudan a entender la percepción pública de una marca, identificando sentimientos positivos o negativos en el texto. Las otras opciones describen funciones distintas (temas, idioma o enlaces de entidades) que el fragmento no asocia con la percepción de marca.",
-      "explanation_en": "The source says sentiment analysis and opinion mining help you understand public perception of your brand by identifying positive or negative sentiments in text. The other options describe different features (topics, language, or entity links) that the fragment does not tie to brand perception.",
+      "explanation_es": "El análisis de sentimiento y la minería de opiniones ayudan a entender la percepción pública de una marca, identificando sentimientos positivos o negativos en el texto. Las otras opciones describen funciones distintas (temas, idioma o enlaces de entidades) que no sirven para medir la percepción de marca.",
+      "explanation_en": "Sentiment analysis and opinion mining help you understand public perception of your brand by identifying positive or negative sentiments in text. The other options describe different features (topics, language, or entity links) that do not measure brand perception.",
       "source": "Microsoft Learn — What is Azure Language in Foundry Tools (https://learn.microsoft.com/en-us/azure/ai-services/language-service/overview) — CC BY 4.0"
     },
     {
@@ -3745,8 +3745,8 @@
         "It removes the need to rank sentences by relevance to the topic"
       ],
       "correct_index": 1,
-      "explanation_es": "La fuente define un documento nativo como el formato de archivo con que se creó el documento original, por ejemplo Word o PDF, y afirma que su compatibilidad elimina la necesidad de preprocesar el texto antes de usar las capacidades del recurso. Las otras opciones (crear el recurso, elegir entre resumen extractivo y abstractivo, puntuar oraciones) no aparecen en el fragmento como ventaja de esta compatibilidad.",
-      "explanation_en": "The source defines a native document as the file format used to create the original document, such as Word or PDF, and states that native document support eliminates the need for text preprocessing before using the resource capabilities. The other options (creating the resource, choosing between extractive and abstractive summaries, ranking sentences) do not appear in the fragment as an advantage of this support.",
+      "explanation_es": "Un documento nativo es el formato de archivo con que se creó el documento original, por ejemplo Word o PDF, y su compatibilidad elimina la necesidad de preprocesar el texto antes de usar las capacidades del recurso. Las otras opciones (crear el recurso, elegir entre resumen extractivo y abstractivo, puntuar oraciones) no son una ventaja de esta compatibilidad.",
+      "explanation_en": "A native document is the file format used to create the original document, such as Word or PDF, and native document support eliminates the need for text preprocessing before using the resource capabilities. The other options (creating the resource, choosing between extractive and abstractive summaries, ranking sentences) are not an advantage of this support.",
       "source": "Microsoft Learn — What is summarization? (https://learn.microsoft.com/en-us/azure/ai-services/language-service/summarization/overview) — CC BY 4.0"
     },
     {
@@ -3803,19 +3803,19 @@
       "question_en": "In the sentence \"We went to Seattle last week,\" what would entity linking do with the word Seattle?",
       "options_es": [
         "La identificaría y la enlazaría con Wikipedia",
-        "La etiquetaría como una opinión positiva sobre todo el viaje",
-        "La eliminaría del texto por ser un dato personal sensible",
-        "La sustituiría por una oración de resumen de todo el texto"
+        "La etiquetaría como una opinión positiva del viaje",
+        "La eliminaría por ser un dato sensible",
+        "La sustituiría por una oración de resumen del texto"
       ],
       "options_en": [
         "Identify it and link it to Wikipedia information",
-        "Label it as a positive opinion about the whole trip",
+        "Label it as a positive opinion about the trip",
         "Remove it from the text as sensitive personal data",
-        "Replace it with a summary sentence of the whole text"
+        "Replace it with a summary sentence of the text"
       ],
       "correct_index": 0,
-      "explanation_es": "Según el fragmento, la vinculación de entidades identifica y desambigua las entidades que aparecen en el texto; en el ejemplo, Seattle se identifica y se acompaña de un enlace a más información en Wikipedia. Las otras opciones describen tareas distintas (análisis de opinión, redacción de datos personales, resumen) que no son lo que el fragmento atribuye a la vinculación de entidades.",
-      "explanation_en": "According to the passage, entity linking identifies and disambiguates entities found in text; in the example, Seattle is identified with a link to more information on Wikipedia. The other options describe different tasks (opinion analysis, redacting personal data, summarization) that are not what the passage attributes to entity linking.",
+      "explanation_es": "La vinculación de entidades identifica y desambigua las entidades que aparecen en el texto; en el ejemplo, Seattle se identifica y se acompaña de un enlace a más información en Wikipedia. Las otras opciones describen tareas distintas (análisis de opinión, redacción de datos personales, resumen) que no corresponden a la vinculación de entidades.",
+      "explanation_en": "Entity linking identifies and disambiguates entities found in text; in the example, Seattle is identified with a link to more information on Wikipedia. The other options describe different tasks (opinion analysis, redacting personal data, summarization) that are not what entity linking does.",
       "source": "Microsoft Learn — What is entity linking in Azure Language in Foundry Tools? (https://learn.microsoft.com/en-us/azure/ai-services/language-service/entity-linking/overview) — CC BY 4.0"
     },
     {
@@ -3848,20 +3848,20 @@
       "question_es": "¿Para qué se usan la clave y la URL del punto de conexión de un recurso de Azure Language al enviar texto a analizar?",
       "question_en": "What are the key and the endpoint URL of an Azure Language resource used for when you send text to be analyzed?",
       "options_es": [
-        "Para entrenar modelos personalizados con tus datos etiquetados",
+        "Para entrenar modelos personalizados con tus datos etiquetados de entrenamiento",
         "Para autenticar las solicitudes de API enviadas al servicio",
         "Para elegir entre la API REST y una biblioteca cliente",
-        "Para combinar varias solicitudes en una sola llamada por lotes"
+        "Para combinar varias solicitudes en una sola llamada asíncrona por lotes"
       ],
       "options_en": [
-        "To train custom models on your own labeled data",
+        "To train custom models on your own labeled training data",
         "To authenticate the API requests sent to the service",
         "To choose between the REST API and a client library",
-        "To combine several requests into a single batch call"
+        "To combine several requests into a single asynchronous batch call"
       ],
       "correct_index": 1,
-      "explanation_es": "Según la fuente, al crear el recurso se genera una clave (una especie de contraseña) y una URL de punto de conexión que se usan para autenticar las solicitudes de API. El fragmento no les atribuye ninguna otra función: entrenar modelos personalizados, elegir entre la API REST y una biblioteca cliente o agrupar solicitudes en una llamada por lotes no son para lo que sirven esa clave y esa URL.",
-      "explanation_en": "According to the source, creating the resource generates a key (a kind of password) and an endpoint URL that you use to authenticate API requests. The passage gives them no other role: training custom models, choosing between the REST API and a client library, or grouping requests into a batch call is not what the key and URL are for.",
+      "explanation_es": "Al crear el recurso se genera una clave (una especie de contraseña) y una URL de punto de conexión que se usan para autenticar las solicitudes de API. Ninguna de las dos sirve para entrenar modelos personalizados, elegir entre la API REST y una biblioteca cliente ni agrupar solicitudes en una llamada por lotes.",
+      "explanation_en": "Creating the resource generates a key (a kind of password) and an endpoint URL that you use to authenticate API requests. Neither of them is used to train custom models, to choose between the REST API and a client library, or to group requests into a batch call.",
       "source": "Microsoft Learn — What is key phrase extraction in Azure Language in Foundry Tools? (https://learn.microsoft.com/en-us/azure/ai-services/language-service/key-phrase-extraction/overview) — CC BY 4.0"
     },
     {
@@ -3872,19 +3872,19 @@
       "question_en": "What is the main purpose of Microsoft Foundry Models?",
       "options_es": [
         "Un punto central para encontrar, evaluar e implementar modelos de IA",
-        "Un servicio para evaluar modelos, pero sin opción de implementarlos",
+        "Un servicio solo para evaluar modelos, sin implementarlos",
         "Una herramienta para etiquetar datos de entrenamiento de modelos personalizados de un equipo",
-        "Un portal que muestra los modelos disponibles y deja la implementación en otro sitio"
+        "Un portal que lista los modelos disponibles pero deja su implementación fuera"
       ],
       "options_en": [
         "A central hub for finding, assessing, and deploying AI models",
-        "A service for evaluating models, but with no option to deploy them",
+        "A service only for evaluating models, with no deployment",
         "A tool for labeling training data for a team's own custom models",
         "A portal that lists available models and leaves deployment to another place"
       ],
       "correct_index": 0,
-      "explanation_es": "La fuente describe Foundry Models como un destino único para descubrir, evaluar e implementar modelos, es decir, todo el recorrido en un mismo lugar. Evaluar sin poder implementar, o listar modelos y dejar la implementación fuera, contradice esa descripción. Y etiquetar datos de entrenamiento no aparece entre sus propósitos en el fragmento.",
-      "explanation_en": "The source describes Foundry Models as a one-stop destination for discovering, evaluating, and deploying models, so the whole path happens in one place. Evaluating without being able to deploy, or listing models and leaving deployment elsewhere, contradicts that description. Labeling training data is not among the purposes the fragment names.",
+      "explanation_es": "Foundry Models es un destino único para descubrir, evaluar e implementar modelos, es decir, todo el recorrido en un mismo lugar. Evaluar sin poder implementar, o listar modelos y dejar la implementación fuera, contradice esa descripción. Y etiquetar datos de entrenamiento no es uno de sus propósitos.",
+      "explanation_en": "Foundry Models is a one-stop destination for discovering, evaluating, and deploying models, so the whole path happens in one place. Evaluating without being able to deploy, or listing models and leaving deployment elsewhere, contradicts that description. Labeling training data is not one of its purposes.",
       "source": "Microsoft Learn — Microsoft Foundry Models overview (https://learn.microsoft.com/en-us/azure/foundry/concepts/foundry-models-overview) — CC BY 4.0"
     },
     {
@@ -3895,19 +3895,19 @@
       "question_en": "How are Foundry Models sold by Azure billed and supported?",
       "options_es": [
         "Se facturan con cada proveedor del modelo y los respalda la comunidad",
-        "Se facturan por Azure Marketplace y los respalda el creador del modelo",
+        "Se facturan por Azure Marketplace y los respalda su creador",
         "Se facturan por tu suscripción de Azure y los respalda Microsoft",
         "Se facturan por contrato con el proveedor y los respalda un tercero"
       ],
       "options_en": [
         "Each model provider bills them, and community forums support them",
-        "Azure Marketplace bills them, and the model's creator supports them",
+        "Azure Marketplace bills them, and their creator supports them",
         "Your Azure subscription bills them, and Microsoft supports them",
         "The provider's contract bills them, and a third party supports them"
       ],
       "correct_index": 2,
-      "explanation_es": "Según la fuente, estos modelos se facturan a través de tu suscripción de Azure, están cubiertos por los acuerdos de nivel de servicio de Azure y cuentan con soporte de Microsoft. Las otras opciones atribuyen la facturación y el soporte a proveedores, la comunidad, Marketplace o terceros, lo que no coincide con lo que indica el fragmento.",
-      "explanation_en": "According to the source, these models are billed through your Azure subscription, covered by Azure service-level agreements, and supported by Microsoft. The other options assign billing and support to providers, the community, Marketplace, or third parties, which does not match what the fragment says.",
+      "explanation_es": "Estos modelos se facturan a través de tu suscripción de Azure, están cubiertos por los acuerdos de nivel de servicio de Azure y cuentan con soporte de Microsoft. Las otras opciones atribuyen la facturación y el soporte a proveedores, la comunidad, Marketplace o terceros, lo cual es incorrecto para los modelos vendidos por Azure.",
+      "explanation_en": "These models are billed through your Azure subscription, covered by Azure service-level agreements, and supported by Microsoft. The other options assign billing and support to providers, the community, Marketplace, or third parties, which is incorrect for models sold by Azure.",
       "source": "Microsoft Learn — Foundry Models sold by Azure (https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/models-sold-directly-by-azure) — CC BY 4.0"
     },
     {
@@ -3929,8 +3929,8 @@
         "As Azure products included in the Product Terms"
       ],
       "correct_index": 1,
-      "explanation_es": "El fragmento indica que los modelos de partners y comunidad que Azure no vende son Non-Microsoft Products bajo los Product Terms. Por eso no se clasifican como Microsoft Products ni como productos de Azure, y tampoco como Foundry Models sold by Azure, que es la otra categoría principal del catálogo.",
-      "explanation_en": "The fragment states that models from partners and community that Azure doesn't sell are Non-Microsoft Products under the Product Terms. So they are not classified as Microsoft Products or as Azure products, nor as Foundry Models sold by Azure, which is the other main category in the catalog.",
+      "explanation_es": "Los modelos de partners y comunidad que Azure no vende son Non-Microsoft Products bajo los Product Terms. Por eso no se clasifican como Microsoft Products ni como productos de Azure, y tampoco como Foundry Models sold by Azure, que es la otra categoría principal del catálogo.",
+      "explanation_en": "Models from partners and community that Azure doesn't sell are Non-Microsoft Products under the Product Terms. So they are not classified as Microsoft Products or as Azure products, nor as Foundry Models sold by Azure, which is the other main category in the catalog.",
       "source": "Microsoft Learn — Foundry Models from partners and community (https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/models-from-partners) — CC BY 4.0"
     },
     {
@@ -3998,8 +3998,8 @@
         "Only agents and tools"
       ],
       "correct_index": 1,
-      "explanation_es": "La fuente afirma que Foundry unifica agentes, modelos y herramientas bajo una sola agrupación de administración, con trazabilidad, monitorización y evaluaciones integradas. Las demás opciones omiten alguno de esos tres elementos o lo sustituyen por los conjuntos de datos, que el fragmento no menciona.",
-      "explanation_en": "The source states that Foundry unifies agents, models, and tools under a single management grouping with built-in tracing, monitoring, and evaluations. The other options leave out one of those three elements or swap one for datasets, which the fragment doesn't mention.",
+      "explanation_es": "Foundry unifica agentes, modelos y herramientas bajo una sola agrupación de administración, con trazabilidad, monitorización y evaluaciones integradas. Las demás opciones omiten alguno de esos tres elementos o lo sustituyen por los conjuntos de datos, que no forman parte de esa agrupación.",
+      "explanation_en": "Foundry unifies agents, models, and tools under a single management grouping with built-in tracing, monitoring, and evaluations. The other options leave out one of those three elements or swap one for datasets, which are not part of that grouping.",
       "source": "Microsoft Learn — What is Microsoft Foundry? (https://learn.microsoft.com/en-us/azure/foundry/what-is-foundry) — CC BY 4.0"
     },
     {
@@ -4035,17 +4035,17 @@
         "El proveedor del modelo",
         "El cliente en cada despliegue",
         "Microsoft para cada suscripción",
-        "La región del proyecto Foundry"
+        "La región del proyecto"
       ],
       "options_en": [
         "The provider of the model",
-        "The customer, per deployment",
-        "Microsoft, per subscription",
-        "The region hosting the project"
+        "The customer, at each deployment",
+        "Microsoft, on each subscription",
+        "The project's region"
       ],
       "correct_index": 0,
-      "explanation_es": "El fragmento dice que el proveedor del modelo selecciona cómo se puede implementar: con cómputo administrado o de forma serverless. Las otras opciones (el cliente en cada despliegue, Microsoft por suscripción o la región) no aparecen en la fuente, que atribuye la elección al proveedor.",
-      "explanation_en": "The fragment says the model provider selects how the models are deployable, either managed compute or serverless deployment. The other options (the customer per deployment, Microsoft per subscription, or the region) do not appear in the source, which attributes the choice to the provider.",
+      "explanation_es": "El proveedor del modelo selecciona cómo se puede implementar: con cómputo administrado o de forma serverless. Las otras opciones (el cliente en cada despliegue, Microsoft por suscripción o la región) no deciden esto, ya que la elección corresponde al proveedor.",
+      "explanation_en": "The model provider selects how the models are deployable, either managed compute or serverless deployment. The other options (the customer at each deployment, Microsoft on each subscription, or the region) do not decide this, since the choice belongs to the provider.",
       "source": "Microsoft Learn — Microsoft Foundry Models overview (https://learn.microsoft.com/en-us/azure/foundry/concepts/foundry-models-overview) — CC BY 4.0"
     },
     {
@@ -4103,7 +4103,7 @@
       "options_es": [
         "Que el modelo es más seguro frente a intentos de generar contenido dañino",
         "Que el modelo es menos preciso en preguntas de razonamiento y conocimiento general",
-        "Que el modelo tiene menor latencia al generar respuestas en cada petición",
+        "Que el modelo tiene menor latencia al generar respuestas",
         "Que el modelo es más barato de ejecutar por cada token de entrada y salida"
       ],
       "options_en": [
@@ -4113,8 +4113,8 @@
         "The model is cheaper to run for each input and output token"
       ],
       "correct_index": 0,
-      "explanation_es": "La fuente indica que los valores bajos de ASR significan modelos más seguros. El ASR se calcula con prompts directos de HarmBench y evaluadores de HarmBench. El fragmento no lo relaciona con la precisión, la latencia ni el coste, por lo que esas opciones no están respaldadas.",
-      "explanation_en": "The source says lower ASR values mean safer models. ASR is calculated from direct HarmBench prompts and HarmBench evaluators. The passage does not link it to accuracy, latency, or cost, so those options are unsupported.",
+      "explanation_es": "Los valores bajos de ASR significan modelos más seguros. El ASR se calcula con prompts directos de HarmBench y evaluadores de HarmBench, y no guarda relación con la precisión, la latencia ni el coste, por lo que esas opciones son incorrectas.",
+      "explanation_en": "Lower ASR values mean safer models. ASR is calculated from direct HarmBench prompts and HarmBench evaluators, and it is unrelated to accuracy, latency, or cost, so those options are incorrect.",
       "source": "Microsoft Learn — Model benchmarks and leaderboards in Microsoft Foundry (https://learn.microsoft.com/en-us/azure/foundry/concepts/model-benchmarks) — CC BY 4.0"
     },
     {
@@ -4562,19 +4562,19 @@
       "question_en": "What role does an index play in a RAG solution?",
       "options_es": [
         "Guarda el historial de la conversación para que las preguntas de seguimiento mantengan el contexto",
-        "Genera el texto final de la respuesta que se muestra al usuario",
+        "Genera el texto final de la respuesta al usuario",
         "Protege los documentos privados con cifrado antes de enviarlos al modelo",
         "Ordena el contenido para poder recuperarlo de forma eficiente"
       ],
       "options_en": [
         "It stores the conversation history so that follow-up questions keep their context",
-        "It generates the final answer text that is shown to the user",
+        "It generates the final answer text shown to the user",
         "It protects private documents with encryption before sending them to the model",
         "It structures content so it can be retrieved efficiently"
       ],
       "correct_index": 3,
-      "explanation_es": "Según la fuente, el índice ayuda organizando el contenido para que la recuperación sea eficiente, algo clave porque RAG funciona mejor cuando se recupera contenido relevante con rapidez y coherencia. Las otras opciones le atribuyen funciones distintas (guardar el historial, generar la respuesta, cifrar documentos) que el fragmento no menciona: el papel del índice es organizar el contenido para recuperarlo.",
-      "explanation_en": "According to the source, an index helps by organizing your content for efficient retrieval, which matters because RAG works best when relevant content can be retrieved quickly and consistently. The other options give the index roles the passage does not mention (storing conversation history, generating the answer, encrypting documents): the index's role is to organize content so it can be retrieved.",
+      "explanation_es": "El índice ayuda organizando el contenido para que la recuperación sea eficiente, algo clave porque RAG funciona mejor cuando se recupera contenido relevante con rapidez y coherencia. Guardar el historial, generar la respuesta o cifrar documentos no son funciones del índice: su papel es organizar el contenido para recuperarlo.",
+      "explanation_en": "An index helps by organizing your content for efficient retrieval, which matters because RAG works best when relevant content can be retrieved quickly and consistently. Storing conversation history, generating the answer, or encrypting documents are not roles of the index: its role is to organize content so it can be retrieved.",
       "source": "Microsoft Learn — Retrieval augmented generation (RAG) and indexes in Microsoft Foundry (https://learn.microsoft.com/en-us/azure/foundry/concepts/retrieval-augmented-generation) — CC BY 4.0"
     },
     {
@@ -4630,20 +4630,20 @@
       "question_es": "¿Qué significa el sesgo de recencia (recency bias) al construir un mensaje para un modelo de lenguaje?",
       "question_en": "What does recency bias mean when building a prompt for a language model?",
       "options_es": [
-        "El modelo da más peso a la versión más reciente de los datos con los que se entrenó",
+        "El modelo da más peso a la última versión de sus datos de entrenamiento",
         "El modelo ignora cualquier instrucción que se repite más de una vez dentro del mismo mensaje",
         "El modelo puede dar más peso a lo del final del mensaje que a lo del principio",
-        "El modelo recuerda conversaciones anteriores y las aplica por defecto a cada nueva sesión"
+        "El modelo recuerda conversaciones anteriores y las aplica a cada nueva sesión"
       ],
       "options_en": [
-        "The model gives more weight to the newest version of the data it was trained on",
+        "The model gives more weight to the latest version of its training data",
         "The model ignores any instruction that is repeated more than once within the same prompt",
         "The model may give more weight to the end of a prompt than to the start",
-        "The model remembers earlier conversations and applies them to each new session by default"
+        "The model remembers earlier conversations and applies them to each new session"
       ],
       "correct_index": 2,
-      "explanation_es": "Según la fuente, el sesgo de recencia significa que la información al final del mensaje puede influir más en la salida que la del principio; por eso conviene probar a repetir las instrucciones al final y evaluar el efecto. Las otras opciones describen fenómenos distintos (datos de entrenamiento, instrucciones repetidas, memoria entre sesiones) que la fuente no asocia con el sesgo de recencia.",
-      "explanation_en": "According to the source, recency bias means that information at the end of the prompt might influence the output more than information at the beginning, which is why it is worth experimenting with repeating instructions at the end and evaluating the effect. The other options describe different phenomena (training data, repeated instructions, memory across sessions) that the source does not associate with recency bias.",
+      "explanation_es": "El sesgo de recencia significa que la información al final del mensaje puede influir más en la salida que la del principio; por eso conviene probar a repetir las instrucciones al final y evaluar el efecto. Las otras opciones describen fenómenos distintos (datos de entrenamiento, instrucciones repetidas, memoria entre sesiones) que no son sesgo de recencia.",
+      "explanation_en": "Recency bias means that information at the end of the prompt might influence the output more than information at the beginning, which is why it is worth experimenting with repeating instructions at the end and evaluating the effect. The other options describe different phenomena (training data, repeated instructions, memory across sessions) that are not recency bias.",
       "source": "Microsoft Learn — Prompt engineering techniques | Microsoft Foundry Models (https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/prompt-engineering) — CC BY 4.0"
     },
     {
@@ -4654,19 +4654,19 @@
       "question_en": "A developer adds several input and output pairs to the prompt so the model responds in the desired way. What is this practice called?",
       "options_es": [
         "Aprendizaje few-shot",
-        "Aprendizaje zero-shot",
-        "Destilación de modelos",
-        "Ajuste fino por refuerzo"
+        "Aprendizaje zero-shot sin ningún ejemplo en el mensaje",
+        "Destilación de un modelo grande en uno más pequeño",
+        "Ajuste fino mediante aprendizaje por refuerzo"
       ],
       "options_en": [
         "Few-shot learning",
-        "Zero-shot learning",
-        "Model distillation",
-        "Reinforcement fine-tuning"
+        "Zero-shot learning with no examples in the prompt",
+        "Distilling a large model into a smaller one",
+        "Fine-tuning through reinforcement learning"
       ],
       "correct_index": 0,
-      "explanation_es": "Según la fuente, incluir uno o más ejemplos del comportamiento deseado, normalmente como pares de entrada y salida, es aprendizaje one-shot o few-shot; con varios pares, few-shot. Zero-shot es usar prompts sin ejemplos, y la destilación de modelos y el ajuste fino por refuerzo no son esta práctica.",
-      "explanation_en": "Per the source, including one or more examples of the desired behavior, typically as input and output pairs, is one-shot or few-shot learning; with several pairs, it is few-shot. Zero-shot means using prompts with no examples, and model distillation and reinforcement fine-tuning are not this practice.",
+      "explanation_es": "Incluir uno o más ejemplos del comportamiento deseado, normalmente como pares de entrada y salida, es aprendizaje one-shot o few-shot; con varios pares, few-shot. Zero-shot es usar prompts sin ejemplos, y la destilación de modelos y el ajuste fino por refuerzo son técnicas distintas que no consisten en añadir ejemplos al prompt.",
+      "explanation_en": "Including one or more examples of the desired behavior, typically as input and output pairs, is one-shot or few-shot learning; with several pairs, it is few-shot. Zero-shot means using prompts with no examples, and model distillation and reinforcement fine-tuning are different techniques that do not involve adding examples to the prompt.",
       "source": "Microsoft Learn — Prompt engineering techniques | Microsoft Foundry Models (https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/prompt-engineering) — CC BY 4.0"
     },
     {
@@ -4699,20 +4699,20 @@
       "question_es": "¿Qué efecto tiene pedir al modelo que cite el material de origen en sus afirmaciones?",
       "question_en": "What effect does instructing a model to cite its source material have on its statements?",
       "options_es": [
-        "Las citas hacen que el modelo sea más rápido al saltarse sus propios datos de entrenamiento",
+        "Las citas hacen que el modelo sea más rápido al saltarse su entrenamiento",
         "Las citas permiten omitir el mensaje de sistema y gastar menos tokens en cada solicitud",
-        "Las citas garantizan que cada afirmación sea verdadera y no requiera ninguna revisión",
+        "Las citas garantizan que cada afirmación sea verdadera sin ninguna revisión",
         "Las citas hacen que las afirmaciones tengan más probabilidad de estar fundamentadas"
       ],
       "options_en": [
-        "Citations make the model run faster by skipping its own training data",
+        "Citations make the model run faster, skipping training data",
         "Citations let the model skip the system message and use fewer tokens per request",
         "Citations guarantee that every statement is true and need no further checks",
         "Citations make its statements much more likely to be grounded"
       ],
       "correct_index": 3,
-      "explanation_es": "Según la fuente, si se instruye al modelo para que cite el material de origen, sus afirmaciones tienen mucha más probabilidad de estar fundamentadas. Las otras opciones atribuyen a las citas efectos que el fragmento no menciona (más velocidad, omitir el mensaje de sistema, gastar menos tokens) o una garantía de veracidad, cuando solo habla de «mucho más probable».",
-      "explanation_en": "According to the source, if you instruct the model to cite the source material, its statements are much more likely to be grounded. The other options credit citations with effects the fragment does not mention (more speed, skipping the system message, using fewer tokens) or with a guarantee of truth, when it only says \"much more likely\".",
+      "explanation_es": "Si se instruye al modelo para que cite el material de origen, sus afirmaciones tienen mucha más probabilidad de estar fundamentadas. Las otras opciones atribuyen a las citas efectos que no tienen (más velocidad, omitir el mensaje de sistema, gastar menos tokens) o una garantía de veracidad, cuando solo se logra que sea «mucho más probable».",
+      "explanation_en": "If you instruct the model to cite the source material, its statements are much more likely to be grounded. The other options credit citations with effects they do not have (more speed, skipping the system message, using fewer tokens) or with a guarantee of truth, when the effect is only \"much more likely\".",
       "source": "Microsoft Learn — Prompt engineering techniques | Microsoft Foundry Models (https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/prompt-engineering) — CC BY 4.0"
     },
     {
