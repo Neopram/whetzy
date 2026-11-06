@@ -133,6 +133,11 @@ async def webhook_paddle(request: Request, db: AsyncSession = Depends(get_db)) -
         if await db.get(PaddleEvent, event_id) is not None:
             logger.info("Paddle webhook %s ya aplicado: se ignora el duplicado", event_id)
             return {"received": True}
+        if event_type.startswith("subscription."):
+            # Pg-2: dos `subscription.*` del mismo alumno a la vez pasaban los dos la comprobación
+            # de abajo, y si el viejo confirmaba el último dejaba su estado. El bloqueo de la fila
+            # del alumno los aplica de uno en uno: el segundo ya ve confirmado el primero.
+            await _lock_subscriber(db, data)
         stale = event_type.startswith("subscription.") and await _is_stale(
             db, entity_id, occurred_at
         )
@@ -176,6 +181,20 @@ async def webhook_paddle(request: Request, db: AsyncSession = Depends(get_db)) -
     # este commit deja igualmente registrado que el evento ya se aplicó.
     await db.commit()
     return {"received": True}
+
+
+async def _lock_subscriber(db: AsyncSession, data: dict[str, Any]) -> None:
+    """Bloquea la fila del alumno de un `subscription.*` (por `custom_data.user_id` o por la
+    suscripción ya guardada) hasta el final de la transacción. Sin alumno resoluble no hay
+    nada que serializar: ese evento no cambia a nadie."""
+    user_id = paddle_billing.resolve_user_id(data)
+    if user_id is not None:
+        await db.execute(select(User.id).where(User.id == user_id).with_for_update())
+        return
+    if data.get("id"):
+        await db.execute(
+            select(User.id).where(User.paddle_subscription_id == str(data["id"])).with_for_update()
+        )
 
 
 async def _is_stale(db: AsyncSession, entity_id: str | None, occurred_at: datetime | None) -> bool:
