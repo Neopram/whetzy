@@ -166,5 +166,53 @@
     "definition_en": "Removing a package together with its configuration files, unlike `remove`, which keeps them.",
     "skill_id": "sk150208",
     "track_id": "track15"
+  },
+  {
+    "term_es": "Especificación de trabajo (jobspec)",
+    "term_en": "Jobspec",
+    "definition_es": "Forma de referirse a un trabajo del shell con `%`, por ejemplo `%1`, `%+` o `%-`, que usan `fg`, `bg`, `kill` y `disown`.",
+    "definition_en": "A way to refer to a shell job with `%`, such as `%1`, `%+` or `%-`, used by `fg`, `bg`, `kill` and `disown`.",
+    "skill_id": "sk150209",
+    "track_id": "track15"
+  },
+  {
+    "term_es": "crontab",
+    "term_en": "crontab",
+    "definition_es": "Tabla por usuario con las tareas que `cron` repite según cinco campos de tiempo. Se gestiona con `crontab -e`, `-l` y `-r`.",
+    "definition_en": "Per-user table of jobs that `cron` repeats according to five time fields. It is managed with `crontab -e`, `-l` and `-r`.",
+    "skill_id": "sk150210",
+    "track_id": "track15"
+  },
+  {
+    "term_es": "Estado de salida",
+    "term_en": "Exit status",
+    "definition_es": "Número entre 0 y 255 que devuelve un comando al terminar; 0 indica éxito y cualquier otro valor, fallo. Está disponible en `$?` y lo usan `if`, `&&` y `||`.",
+    "definition_en": "A number from 0 to 255 that a command returns when it ends; 0 means success and any other value means failure. It is available in `$?` and used by `if`, `&&` and `||`.",
+    "skill_id": "sk150305",
+    "track_id": "track15"
+  },
+  {
+    "term_es": "here-string",
+    "term_en": "here string",
+    "definition_es": "Redirección `<<<` que entrega una sola cadena de texto como entrada estándar de un comando, sin delimitador final.",
+    "definition_en": "The `<<<` redirection that gives a command a single string of text as standard input, with no ending delimiter.",
+    "skill_id": "sk150307",
+    "track_id": "track15"
+  },
+  {
+    "term_es": "Expansión de parámetros",
+    "term_en": "Parameter expansion",
+    "definition_es": "Mecanismo de la shell, introducido por `$`, que sustituye una variable por su valor y permite transformarlo con formas como `${x:-d}`, `${x#p}` o `${x/a/b}`.",
+    "definition_en": "Shell mechanism introduced by `$` that replaces a variable with its value and can transform it with forms such as `${x:-d}`, `${x#p}` or `${x/a/b}`.",
+    "skill_id": "sk150308",
+    "track_id": "track15"
+  },
+  {
+    "term_es": "pipefail",
+    "term_en": "pipefail",
+    "definition_es": "Opción de Bash (`set -o pipefail`) que hace que el estado de una tubería sea el del último comando, empezando por la derecha, que falló, o 0 si todos tuvieron éxito.",
+    "definition_en": "A Bash option (`set -o pipefail`) that makes a pipeline's status that of the rightmost command that failed, or 0 if every command succeeded.",
+    "skill_id": "sk150309",
+    "track_id": "track15"
   }
 ]
