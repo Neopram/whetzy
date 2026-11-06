@@ -5,6 +5,23 @@ Versioning: [Semantic Versioning](https://semver.org/)
 
 ---
 
+## [Unreleased] — 2026-11-06 (la dirección de correo ya no se escribe entera en los logs, S-8)
+
+**ES**
+
+- `email_sent`, `email_failed`, `email_not_configured`, el envío en modo log y `email_test_failed` escriben el
+  destinatario como `p***@dominio` (`mask_email`) en vez de la dirección completa. Se sigue pudiendo seguir un envío
+  por dominio y asunto.
+- Sin cubrir: el texto de una excepción del proveedor (`logger.exception`) puede repetir la dirección si el
+  proveedor la devuelve en su error; el sitio de `email_test_failed` no tiene test propio; no se auditaron los logs de
+  terceros (Railway, el proveedor de correo).
+
+**EN**
+
+- Recipient addresses in email log lines are now masked (`p***@domain`) via `mask_email`.
+
+---
+
 ## [Unreleased] — 2026-11-01 (nuevo endpoint GET /progress/activity)
 
 **ES**
