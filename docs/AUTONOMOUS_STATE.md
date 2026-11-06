@@ -42,8 +42,8 @@
 | Serie | Nombre | DONE/Total | % | Abiertas |
 |---|---|---|---|---|
 | 55 | Whetzy 2036: base técnica sobre lo que ya existe | 0/17 | 0 % | 55.1, 55.2, 55.3, 55.4, 55.5, 55.6 +11 |
-| 54 | Command Center: costes de IA y módulos futuros con fuente verificable | 1/6 | 50 % | 54.2, 54.3, 54.4, 54.5, 54.6 |
-| 53 | Whetzy idéntico a las maquetas neón | 9/19 | 47 % | 53.9, 53.10, 53.11, 53.12, 53.13, 53.14 +4 |
+| 54 | Command Center: costes de IA y módulos futuros con fuente verificable | 0/5 | 0 % | 54.2, 54.3, 54.4, 54.5, 54.6 |
+| 53 | Whetzy idéntico a las maquetas neón | 0/10 | 0 % | 53.9, 53.10, 53.11, 53.12, 53.13, 53.14 +4 |
 | 52 | La interfaz al nivel gráfico de las referencias | 0/5 | 0 % | 52.2, 52.4, 52.5, 52.6, 52.7 |
 | 51 | El motor medido y mejorado, solo con código | 0/1 | 0 % | 51.4 |
 | 50 | Decisiones del dueño del 2026-10-27 | 0/5 | 0 % | 50.2, 50.3, 50.4, 50.5, 50.6 |
@@ -52,7 +52,7 @@
 | 42 | Ultracode: código tras la sincronización | 0/6 | 0 % | 42.1, 42.3, 42.7, 42.8, 42.10, 42.13 |
 | 41 | Documentación al día con el código | 0/1 | 0 % | 41.3 |
 | 40 | Superar a Brilliant y Kodree donde hoy ganan | 0/12 | 0 % | 40.2, 40.3, 40.4, 40.5, 40.6, 40.7 +6 |
-| 39 | Noche 2026-09-26 — incidente de arranque, deuda de calidad y aprobaci… | 0/13 | 0 % | 39.8, 39.9, 39.10, 39.26, 39.27, 39.33 +5 |
+| 39 | Noche 2026-09-26 — incidente de arranque, deuda de calidad y aprobaci… | 0/11 | 0 % | 39.8, 39.9, 39.10, 39.26, 39.27, 39.33 +5 |
 | 37 | Catálogo uniforme 32 × 10, simulacros reservados y prioridad por dema… | 0/16 | 0 % | 37.1, 37.4, 37.5, 37.6, 37.7, 37.8 +10 |
 | 35 | Lo que el mercado enseña: competencia verificada → producto | 0/1 | 0 % | 35.6 |
 | 34 | Una sola interfaz: todas las pantallas al lenguaje visual de la landi… | 0/2 | 0 % | 34.4, 34.9 |
@@ -82,6 +82,7 @@
 
 ### 11 — Superioridad medible (cerrar las brechas honestas)
 > Filas DONE archivadas el 2026-10-31 en `LEDGER_HISTORY.md` §D: 11.6.
+> Filas DONE/RESUELTA archivadas el 2026-11-06 en `LEDGER_HISTORY.md` §D.3: 39.20, 39.21, 53.0–53.8 y 54.1.
 | ID | PRI | Tarea | Estado | Criterio de aceptación |
 |---|---|---|---|---|
 | 11.8 | 3 | **Prueba de aprendizaje real**: cohorte beta ≥ 30 usuarios | HUMAN-BLOCKED (H.10) | Dashboard 5.5 muestra D1 ≥ 40 % / D7 ≥ 20… |
@@ -405,8 +406,6 @@ uno. Sin H.11 y H.SEED, nada de esta serie existe para un usuario.
 | 39.9 | **2** | Explicaciones de < 2 frases en tracks 13, 15, 16, 17 | **PARCIAL** | track13 4/4; track15/16/17: 11 reescritas y `q160303005` corregida (`687426f`, #104); sin muestreo de los ~113 «falsos positivos» → §R |
 | 39.10 | **3** | Mapa de tracks con rutas y recomendación | TODO | vitest + e2e, ES/EN, a11y |
 | 39.26 | **2** | **Security+ V8 hacia el 17-11-2026** (comptia.org, leído 2026-09-26) | TODO | track42 revisado contra el temario V8 al publicarse |
-| 39.20 | **2** | PostHog en el frontend (ADR-50j) | **DECIDIDO: no** | La analítica ya es propia (`analytics_events` + embudo admin); PostHog en el navegador rompería la promesa de la landing y la CSP (ADR-50j revisada) |
-| 39.21 | **2** | Sentry en el frontend (ADR-50k) | **DECIDIDO: no** | Solo backend; privacidad y DPA ES/EN actualizados: Sentry activo desde 2026-09-26, UE, sin PII |
 
 ### 40. Superar a Brilliant y Kodree donde hoy ganan (abierta 2026-09-28, a petición del dueño; spec `PLAN_EXPERIENCIA.md`)
 
@@ -516,15 +515,6 @@ uno. Sin H.11 y H.SEED, nada de esta serie existe para un usuario.
 
 | ID | PRI | Tarea | Estado | Criterio de aceptación |
 |---|---|---|---|---|
-| 53.0 | **1** | Maquetas en `docs/design/neon/` con guía, ADR-86 y esta… | **DONE** — #371 | → §W |
-| 53.1 | **1** | Reacabado global: tokens neón en oscuro y claro, los… | **DONE** — #372 | → §W |
-| 53.2 | **1** | Arte: hojas de iconos 1–4 a SVG/WebP, guarda… | **DONE** — #373 y #374 | → §W |
-| 53.3 | **1** | Primer contacto: Landing (52.7), Registro/Acceso (patrón… | **DONE** — #376 | → §W |
-| 53.4 | **1** | Primer día: Onboarding (patrón A), Prueba de nivel, Alta paso 2… | **DONE** — #378 | → §W |
-| 53.5 | **1** | Elegir y aprender: Rutas, Catálogo, Camino, Detalle de… | **DONE** — #379 | → §W |
-| 53.6 | **1** | Practicar: Quiz (pregunta, acierto, fallo, salir)… | **DONE** — #379 | → §W |
-| 53.7 | **2** | Volver mañana: Hoy con misiones y racha, Practicar… | **DONE** — #381 | → §W |
-| 53.8 | **1** | Certificarse: Hoy por dominios, Preparación, Evidencia… | **DONE** — #381 | → §W |
 | 53.9 | **2** | Social: Liga, Duelo (reto, en curso, desenlace), Perfil público | TODO | hoja de estados |
 | 53.10 | **2** | Lo mío: Yo, Estadísticas, Cartera, Ajustes, Tutor | TODO | hoja de estados; sin porcentajes del modelo |
 | 53.11 | **3** | Herramientas: Playground, Editor SQL, Proyecto | TODO | hoja de estados |
@@ -542,7 +532,6 @@ uno. Sin H.11 y H.SEED, nada de esta serie existe para un usuario.
 
 | ID | PRI | Tarea | Estado | Criterio de aceptación |
 |---|---|---|---|---|
-| 54.1 | **1** | Registro de llamadas a LLM (`llm_calls`): proveedor, modelo, tokens, latencia, error; coste solo con precio verificable; sin `user_id` ni texto (#3, #8) | DONE | #398 · tokens `NULL` y no 0; sin fuente → coste `NULL`; guardas mutadas |
 | 54.2 | **2** | Lectura de 54.1 en Operación | TODO | tras 54.1 y con datos; axe 0 |
 | 54.3 | **3** | Contabilidad | HUMAN-BLOCKED — fuente contable | cada cifra con fuente y fecha |
 | 54.4 | **3** | SEO | HUMAN-BLOCKED — fuente (Search Console u otra) | ídem |
