@@ -1,0 +1,924 @@
+{
+  "questions": [
+    {
+      "id": "q260125_001",
+      "skill_id": "sk260125",
+      "type": "multiple_choice",
+      "question_es": "Ejecutas `git config user.email \"ana@example.com\"` sin ningún indicador de ámbito. ¿Dónde se guarda el valor?",
+      "question_en": "You run `git config user.email \"ana@example.com\"` with no scope flag. Where is the value stored?",
+      "options_es": [
+        "El archivo ~/.gitconfig ubicado en tu carpeta personal",
+        "El archivo .git/config del repositorio en el que estás",
+        "El gitconfig de todo el sistema bajo el prefijo de instalación",
+        "El archivo config.worktree del directorio de Git"
+      ],
+      "options_en": [
+        "The ~/.gitconfig file located in your home folder",
+        "The .git/config file of the repository you are in",
+        "The system-wide gitconfig under the install prefix",
+        "The config.worktree file in the Git directory"
+      ],
+      "correct_index": 1,
+      "explanation_es": "Al escribir, Git usa el archivo de configuración local del repositorio si no indicas otro destino. Solo `--global`, `--system`, `--worktree` o `--file` cambian ese destino.",
+      "explanation_en": "When writing, Git targets the repository's local config file unless told otherwise. Only `--global`, `--system`, `--worktree` or `--file` change that destination.",
+      "source": "git-config — https://git-scm.com/docs/git-config"
+    },
+    {
+      "id": "q260125_002",
+      "skill_id": "sk260125",
+      "type": "multiple_choice",
+      "question_es": "La clave `core.gitproxy` ya tiene una línea y ejecutas `git config set --append core.gitproxy \"otro\"`. ¿Qué ocurre con las líneas existentes?",
+      "question_en": "The key `core.gitproxy` already has one line and you run `git config set --append core.gitproxy \"other\"`. What happens to the existing lines?",
+      "options_es": [
+        "Se agrega una línea y las anteriores no cambian",
+        "La línea existente se sustituye por la nueva",
+        "Se reemplazan todas las líneas que coinciden con la clave",
+        "Git se niega a escribir porque la clave ya existe"
+      ],
+      "options_en": [
+        "It adds a fresh line and keeps the older ones intact",
+        "The existing line is swapped out for the new value",
+        "Every line that matches the key gets overwritten at once",
+        "Git refuses to write because the key already exists"
+      ],
+      "correct_index": 0,
+      "explanation_es": "`--append` agrega una línea nueva sin tocar las anteriores. Sustituir las coincidentes es justo lo que hace `--replace-all`.",
+      "explanation_en": "`--append` adds a fresh line and leaves earlier ones untouched. Overwriting the matching lines is precisely what `--replace-all` does.",
+      "source": "git-config — https://git-scm.com/docs/git-config"
+    },
+    {
+      "id": "q260125_003",
+      "skill_id": "sk260125",
+      "type": "multiple_choice",
+      "question_es": "Una clave aparece en varias líneas y quieres reescribir todas las que coinciden con ella, no solo una. ¿Qué opción lo permite?",
+      "question_en": "A key appears on several lines and you want to rewrite every line that matches it, not just one. Which option allows that?",
+      "options_es": [
+        "`--append`",
+        "`--no-show-names`",
+        "`--no-type`",
+        "`--replace-all`"
+      ],
+      "options_en": [
+        "`--append`",
+        "`--no-show-names`",
+        "`--no-type`",
+        "`--replace-all`"
+      ],
+      "correct_index": 3,
+      "explanation_es": "`--replace-all` amplía el reemplazo a todas las líneas que casan con la clave y, si se da, con `--value`. Las demás opciones hacen otra cosa.",
+      "explanation_en": "`--replace-all` widens the replacement to every line that matches the key and, if given, `--value`. The other options do something else.",
+      "source": "git-config — https://git-scm.com/docs/git-config"
+    },
+    {
+      "id": "q260125_004",
+      "skill_id": "sk260125",
+      "type": "multiple_choice",
+      "question_es": "La variable `my.limit` contiene el texto `2k`. ¿Qué imprime `git config get --type=int my.limit`?",
+      "question_en": "The variable `my.limit` holds the text `2k`. What does `git config get --type=int my.limit` print?",
+      "options_es": [
+        "El número 2048",
+        "El número 2000",
+        "El número 2097152",
+        "El número 2"
+      ],
+      "options_en": [
+        "The number 2048",
+        "The number 2000",
+        "The number 2097152",
+        "The number 2"
+      ],
+      "correct_index": 0,
+      "explanation_es": "Con el tipo `int`, el sufijo `k` multiplica por 1024, así que 2k se normaliza a 2048. `m` multiplicaría por 1048576.",
+      "explanation_en": "With the `int` type, the `k` suffix multiplies by 1024, so 2k is normalized to 2048. An `m` suffix would multiply by 1048576.",
+      "source": "git-config — https://git-scm.com/docs/git-config"
+    },
+    {
+      "id": "q260125_005",
+      "skill_id": "sk260125",
+      "type": "multiple_choice",
+      "question_es": "Quieres que cada valor consultado salga etiquetado con su ámbito (worktree, local, global, system o command). ¿Qué opción usas?",
+      "question_en": "You want every queried value labeled with its scope (worktree, local, global, system or command). Which option do you use?",
+      "options_es": [
+        "`--name-only`",
+        "`--show-origin`",
+        "`--show-scope`",
+        "`--includes`"
+      ],
+      "options_en": [
+        "`--name-only`",
+        "`--show-origin`",
+        "`--show-scope`",
+        "`--includes`"
+      ],
+      "correct_index": 2,
+      "explanation_es": "`--show-scope` añade el ámbito de cada valor. `--show-origin` es parecido, pero muestra el archivo, ref o blob de origen, no el ámbito.",
+      "explanation_en": "`--show-scope` adds each value's scope. `--show-origin` is similar but reports the originating file, ref or blob rather than the scope.",
+      "source": "git-config — https://git-scm.com/docs/git-config"
+    },
+    {
+      "id": "q260125_006",
+      "skill_id": "sk260125",
+      "type": "multiple_choice",
+      "question_es": "En un script usas `git config get --default=blue my.color` y la variable no existe. ¿Qué ocurre?",
+      "question_en": "In a script you run `git config get --default=blue my.color` and the variable does not exist. What happens?",
+      "options_es": [
+        "Guarda ese valor de forma permanente en .git/config",
+        "Devuelve ese valor como si la clave lo tuviera",
+        "Termina con código 1 y no muestra nada",
+        "Toma el valor de la configuración global"
+      ],
+      "options_en": [
+        "It writes that value into .git/config permanently",
+        "It returns that value as though the key held it",
+        "It exits with status 1 and prints nothing",
+        "It reads the value from the global configuration"
+      ],
+      "correct_index": 1,
+      "explanation_es": "`--default` solo actúa al leer: si la clave falta, Git se comporta como si tuviera el valor indicado, sin modificar ningún archivo.",
+      "explanation_en": "`--default` only acts on reads: when the key is missing, Git behaves as though it held the given value, without modifying any file.",
+      "source": "git-config — https://git-scm.com/docs/git-config"
+    },
+    {
+      "id": "q260125_007",
+      "skill_id": "sk260125",
+      "type": "multiple_choice",
+      "question_es": "Ciertas opciones por seguridad solo se respetan si vienen de la configuración protegida. ¿Qué ámbitos la forman?",
+      "question_en": "For security reasons, some options are honored only when they come from protected configuration. Which scopes make it up?",
+      "options_es": [
+        "system, global y command",
+        "local, worktree y command",
+        "system, local y worktree",
+        "global, local y command"
+      ],
+      "options_en": [
+        "system, global and command",
+        "local, worktree and command",
+        "system, local and worktree",
+        "global, local and command"
+      ],
+      "correct_index": 0,
+      "explanation_es": "Git da por hecho que esos tres ámbitos los gestiona el propio usuario o un administrador de confianza; los archivos del repositorio quedan fuera de ese grupo.",
+      "explanation_en": "Git assumes that only the user or a trusted admin writes to those three scopes; repository-level files are not part of that group.",
+      "source": "git-config — https://git-scm.com/docs/git-config"
+    },
+    {
+      "id": "q260125_008",
+      "skill_id": "sk260125",
+      "type": "multiple_choice",
+      "question_es": "Un script define una clave con GIT_CONFIG_COUNT/KEY_0/VALUE_0, la clave también está en un archivo de configuración y además usas `git -c` con otro valor. ¿Cuál prevalece?",
+      "question_en": "A script sets a key through GIT_CONFIG_COUNT/KEY_0/VALUE_0, the key also appears in a config file, and you also pass `git -c` with another value. Which one wins?",
+      "options_es": [
+        "El valor del archivo .git/config del repositorio",
+        "El valor de `git -c` en la línea de comandos",
+        "El valor del par GIT_CONFIG_KEY_0 y VALUE_0",
+        "El valor del archivo global ~/.gitconfig"
+      ],
+      "options_en": [
+        "The value from the repository's .git/config file",
+        "The value passed on the command line with `git -c`",
+        "The value from the GIT_CONFIG_KEY_0 and VALUE_0 pair",
+        "The value from the global ~/.gitconfig file"
+      ],
+      "correct_index": 1,
+      "explanation_es": "Los pares de entorno vencen a los archivos de configuración, pero cualquier opción explícita de `git -c` vence a los pares de entorno.",
+      "explanation_en": "Environment pairs beat config files, but any explicit `git -c` option beats the environment pairs.",
+      "source": "git-config — https://git-scm.com/docs/git-config"
+    },
+    {
+      "id": "q260125_009",
+      "skill_id": "sk260125",
+      "type": "multiple_choice",
+      "question_es": "`core.gitproxy` aparece en varias líneas y quieres cambiar o borrar solo una. ¿Qué debes proporcionar?",
+      "question_en": "`core.gitproxy` appears on several lines and you want to change or delete just one. What must you provide?",
+      "options_es": [
+        "Solo la clave, pues Git elige siempre la primera línea",
+        "El indicador `--system` para que Git fusione todas las líneas",
+        "Una expresión regular que coincida con una sola línea",
+        "El indicador `--type` con el tipo de valor esperado"
+      ],
+      "options_en": [
+        "Only the key, since Git always picks the first line",
+        "The `--system` flag so that the lines get merged",
+        "A regular expression that matches exactly one line",
+        "The `--type` flag with the expected value type"
+      ],
+      "correct_index": 2,
+      "explanation_es": "Para una clave múltiple hay que pasar un patrón (con `--value=`) que coincida con una sola línea; así Git sabe cuál modificar o borrar.",
+      "explanation_en": "For a multivar you pass a pattern (via `--value=`) that matches a single line, so Git knows which one to modify or delete.",
+      "source": "git-config — https://git-scm.com/docs/git-config"
+    },
+    {
+      "id": "q260125_010",
+      "skill_id": "sk260125",
+      "type": "multiple_choice",
+      "question_es": "Ya tienes varios commits hechos y ejecutas `git config --global user.name \"Mona Lisa\"`. ¿Qué pasa con ellos?",
+      "question_en": "You already made several commits and then run `git config --global user.name \"Mona Lisa\"`. What happens to them?",
+      "options_es": [
+        "Todos se reescriben y pasan a mostrar el nombre nuevo",
+        "Cambian únicamente los del repositorio que tienes abierto",
+        "Se reescriben solo los que aún no subiste a un remoto",
+        "Conservan su nombre original; los futuros usan el nuevo"
+      ],
+      "options_en": [
+        "All of them are rewritten to show the new name instead",
+        "Only commits in the repository you have open are changed",
+        "Only those not yet pushed to a remote get rewritten",
+        "They keep their old name; later ones get the new one"
+      ],
+      "correct_index": 3,
+      "explanation_es": "El nombre ya grabado en cada commit no se toca; el ajuste solo se aplica a los commits que hagas después.",
+      "explanation_en": "The name already recorded in each commit is not touched; the setting only applies to commits you make afterwards.",
+      "source": "Setting your username in Git — https://docs.github.com/en/get-started/git-basics/setting-your-username-in-git"
+    },
+    {
+      "id": "q260126_001",
+      "skill_id": "sk260126",
+      "type": "multiple_choice",
+      "question_es": "Un comando admite recibir patrones de ignorado directamente por línea de comandos. ¿Qué lugar ocupan frente a los archivos `.gitignore` y a `core.excludesFile`?",
+      "question_en": "A command accepts ignore patterns directly on its command line. Where do those patterns rank against `.gitignore` files and `core.excludesFile`?",
+      "options_es": [
+        "Se leen después de .git/info/exclude y antes de .gitignore",
+        "Pesan lo mismo que las reglas de un .gitignore del directorio",
+        "Son la fuente con la mayor prioridad, por encima de las demás",
+        "Solo cuentan si ninguna otra fuente tiene un patrón coincidente"
+      ],
+      "options_en": [
+        "Read after .git/info/exclude and before any .gitignore",
+        "Weigh the same as rules in the directory's own .gitignore",
+        "Form the source with the highest priority of all of them",
+        "Count only when no other source has a matching pattern"
+      ],
+      "correct_index": 2,
+      "explanation_es": "Los patrones pasados por línea de comandos encabezan el orden de precedencia; después vienen los .gitignore, .git/info/exclude y core.excludesFile.",
+      "explanation_en": "Patterns given on the command line head the order of precedence; .gitignore files, .git/info/exclude and core.excludesFile follow after them.",
+      "source": "gitignore — https://git-scm.com/docs/gitignore"
+    },
+    {
+      "id": "q260126_002",
+      "skill_id": "sk260126",
+      "type": "multiple_choice",
+      "question_es": "¿Cuál de estos grupos contiene únicamente comandos que no consultan por sí solos el `.gitignore`, `exclude` ni `core.excludesFile`, y solo aplican patrones que les das mediante opciones?",
+      "question_en": "Which of these groups contains only commands that do not consult `.gitignore`, `exclude` or `core.excludesFile` on their own, applying only patterns you supply through options?",
+      "options_es": [
+        "`git status` y `git add`",
+        "`git add`, `git status` y `git ls-files`",
+        "`git status` y `git read-tree`",
+        "`git ls-files` y `git read-tree`"
+      ],
+      "options_en": [
+        "`git status` and `git add`",
+        "`git add`, `git status` and `git ls-files`",
+        "`git status` and `git read-tree`",
+        "`git ls-files` and `git read-tree`"
+      ],
+      "correct_index": 3,
+      "explanation_es": "`git ls-files` y `git read-tree` son comandos de fontanería: sus patrones llegan por opciones o ficheros indicados. `git status` y `git add` sí recurren a las fuentes habituales, así que cualquier grupo que los incluya queda descartado.",
+      "explanation_en": "`git ls-files` and `git read-tree` are plumbing commands, so their patterns arrive through options or files you name. `git status` and `git add` do fall back on the usual sources, so any group including them is ruled out.",
+      "source": "gitignore — https://git-scm.com/docs/gitignore"
+    },
+    {
+      "id": "q260126_003",
+      "skill_id": "sk260126",
+      "type": "multiple_choice",
+      "question_es": "Un .gitignore contiene `build/` y, más abajo, `!build/keep.txt`. ¿Qué ocurre con `build/keep.txt`?",
+      "question_en": "A .gitignore lists `build/` and, further down, `!build/keep.txt`. What happens to `build/keep.txt`?",
+      "options_es": [
+        "Sigue ignorado, pues la carpeta que lo contiene ya está excluida",
+        "Se vuelve a incluir, porque la regla posterior gana a la anterior",
+        "Git rechaza el patrón negado por inválido y muestra un error",
+        "Se incluye solo si el patrón de negación termina con una barra"
+      ],
+      "options_en": [
+        "It stays ignored, since its parent directory is already excluded",
+        "It is re-included, because the later rule beats the earlier one",
+        "Git rejects the negated pattern as invalid and reports an error",
+        "It is re-included only if the negation ends with a trailing slash"
+      ],
+      "correct_index": 0,
+      "explanation_es": "Git no recorre los directorios excluidos, así que los patrones sobre su contenido no tienen efecto y `!` no puede rescatar el archivo.",
+      "explanation_en": "Git does not descend into excluded directories, so patterns on their contents have no effect and `!` cannot rescue the file.",
+      "source": "gitignore — https://git-scm.com/docs/gitignore"
+    },
+    {
+      "id": "q260126_004",
+      "skill_id": "sk260126",
+      "type": "multiple_choice",
+      "question_es": "En un .gitignore, ¿qué efecto tiene terminar un patrón con una barra, como en `cache/`?",
+      "question_en": "In a .gitignore, what does ending a pattern with a slash do, as in `cache/`?",
+      "options_es": [
+        "Ancla el patrón a la raíz, igual que una barra inicial",
+        "Lo hace coincidir con archivos y con directorios por igual",
+        "Hace que solo coincida con directorios, no con archivos",
+        "Lo vuelve relativo solo al directorio de su propio .gitignore"
+      ],
+      "options_en": [
+        "It anchors the pattern at the root, as a leading slash does",
+        "It lets the name match regular files as well as directories",
+        "It limits the pattern to directories, never to plain files",
+        "It ties the pattern to its own .gitignore's directory"
+      ],
+      "correct_index": 2,
+      "explanation_es": "Con barra final el patrón solo coincide con directorios; sin ella puede coincidir con archivos y con directorios.",
+      "explanation_en": "With a trailing slash the pattern matches directories only; without it, it can match both files and directories.",
+      "source": "gitignore — https://git-scm.com/docs/gitignore"
+    },
+    {
+      "id": "q260126_005",
+      "skill_id": "sk260126",
+      "type": "multiple_choice",
+      "question_es": "El .gitignore de la raíz tiene el patrón `src/**/test`. ¿Cuál de estas rutas queda cubierta?",
+      "question_en": "A root .gitignore holds the pattern `src/**/test`. Which of these paths does it cover?",
+      "options_es": [
+        "`lib/src/api/test`",
+        "`src/api/v2/test`",
+        "`src/api/test.txt`",
+        "`test/src/api`"
+      ],
+      "options_en": [
+        "`lib/src/api/test`",
+        "`src/api/v2/test`",
+        "`src/api/test.txt`",
+        "`test/src/api`"
+      ],
+      "correct_index": 1,
+      "explanation_es": "`/**/` entre dos barras equivale a cero o más directorios, así que `src/api/v2/test` coincide. `lib/src/api/test` queda fuera porque un patrón con barra intermedia es relativo al .gitignore, y `src/api/test.txt` tiene otro nombre.",
+      "explanation_en": "`/**/` between two slashes stands for zero or more directories, so `src/api/v2/test` matches. `lib/src/api/test` is out because a pattern with a middle slash is relative to the .gitignore, and `src/api/test.txt` has a different name.",
+      "source": "gitignore — https://git-scm.com/docs/gitignore"
+    },
+    {
+      "id": "q260126_006",
+      "skill_id": "sk260126",
+      "type": "multiple_choice",
+      "question_es": "Para el patrón `foo/*`, ¿cuál de estas rutas coincide con él por sí misma, sin contar el efecto de que un directorio superior ya esté ignorado?",
+      "question_en": "For the pattern `foo/*`, which of these paths matches it in its own right, ignoring the effect of an ignored parent directory?",
+      "options_es": [
+        "`foo/test.json`",
+        "`foo/bar/hello.c`",
+        "`foo.json`",
+        "`foo` (el propio directorio)"
+      ],
+      "options_en": [
+        "`foo/test.json`",
+        "`foo/bar/hello.c`",
+        "`foo.json`",
+        "`foo` (the directory itself)"
+      ],
+      "correct_index": 0,
+      "explanation_es": "El asterisco no coincide con barras, así que `foo/*` alcanza lo que cuelga directamente de `foo`, pero no `foo/bar/hello.c`.",
+      "explanation_en": "The asterisk does not match slashes, so `foo/*` reaches what sits directly under `foo` but not `foo/bar/hello.c`.",
+      "source": "gitignore — https://git-scm.com/docs/gitignore"
+    },
+    {
+      "id": "q260126_007",
+      "skill_id": "sk260126",
+      "type": "multiple_choice",
+      "question_es": "El `.gitignore` de tu árbol de trabajo es un enlace simbólico a un archivo de reglas guardado en otra carpeta. ¿Cómo lo trata Git?",
+      "question_en": "The `.gitignore` in your working tree is a symbolic link to a rules file stored elsewhere. How does Git treat it?",
+      "options_es": [
+        "Sigue el enlace y aplica las reglas del archivo de destino",
+        "No sigue el enlace, así que no lee las reglas del destino",
+        "Sigue el enlace solo si el destino está dentro del repositorio",
+        "Sigue el enlace con `git status`, pero no con `git add`"
+      ],
+      "options_en": [
+        "It follows the link and applies the rules of the target file",
+        "It does not follow the link, so the target's rules are not read",
+        "It follows the link only when the target sits inside the repository",
+        "It follows the link for `git status` but not for `git add`"
+      ],
+      "correct_index": 1,
+      "explanation_es": "Git no sigue enlaces simbólicos al acceder a un .gitignore del árbol de trabajo, para que el comportamiento coincida con el del índice o un árbol.",
+      "explanation_en": "Git does not follow symbolic links when reading a .gitignore in the working tree, so behavior matches what it does from the index or a tree.",
+      "source": "gitignore — https://git-scm.com/docs/gitignore"
+    },
+    {
+      "id": "q260126_008",
+      "skill_id": "sk260126",
+      "type": "multiple_choice",
+      "question_es": "El `.gitignore` de la raíz contiene `*.log` y el de `app/` contiene `!debug.log`. Sin otras fuentes, ¿qué pasa con `app/debug.log`?",
+      "question_en": "The root `.gitignore` has `*.log` and `app/.gitignore` has `!debug.log`. With no other sources, what happens to `app/debug.log`?",
+      "options_es": [
+        "Se ignora, porque el .gitignore de la raíz tiene más prioridad",
+        "Se ignora, porque `*.log` aparece antes y prevalece",
+        "No se ignora: el .gitignore más cercano anula al de la raíz",
+        "Git avisa del conflicto y deja que decidas tú qué regla vale"
+      ],
+      "options_en": [
+        "It is ignored, because the root file has higher priority",
+        "It is ignored, because `*.log` comes first and wins out",
+        "It is not ignored; the closer file overrides the root one",
+        "Git reports a conflict and leaves the decision to the user"
+      ],
+      "correct_index": 2,
+      "explanation_es": "Las reglas de los archivos de niveles superiores quedan anuladas por las de los más cercanos a la ruta, y `!debug.log` la vuelve a incluir.",
+      "explanation_en": "Rules from higher-level files are overridden by those in files closer to the path, and `!debug.log` re-includes the file.",
+      "source": "gitignore — https://git-scm.com/docs/gitignore"
+    },
+    {
+      "id": "q260126_009",
+      "skill_id": "sk260126",
+      "type": "multiple_choice",
+      "question_es": "Pones `/build` en el archivo de `core.excludesFile`. ¿Qué significa esa barra inicial al aplicarse en un repositorio?",
+      "question_en": "You put `/build` in your `core.excludesFile` file. What does the leading slash mean when it is applied in a repository?",
+      "options_es": [
+        "Que solo se ignoran los `build` de subcarpetas, no el de la raíz",
+        "Que el patrón se mide desde la carpeta personal del usuario",
+        "Que se descarta la barra y `build` se ignora en cualquier nivel",
+        "Que fija el patrón a la raíz del repositorio donde se aplica"
+      ],
+      "options_en": [
+        "Only `build` in subfolders is ignored, not the one at the root",
+        "The pattern is measured from the user's home directory",
+        "The slash is dropped and `build` is ignored at any depth",
+        "It pins the pattern to the root of the repository in use"
+      ],
+      "correct_index": 3,
+      "explanation_es": "Los patrones de fuentes externas al árbol se tratan como si estuvieran en la raíz del árbol de trabajo, así que la barra inicial ancla ahí.",
+      "explanation_en": "Patterns from sources outside the working tree are treated as if they sat at the root of the working tree, so the leading slash anchors there.",
+      "source": "gitignore — https://git-scm.com/docs/gitignore"
+    },
+    {
+      "id": "q260126_010",
+      "skill_id": "sk260126",
+      "type": "multiple_choice",
+      "question_es": "Quieres ignorar los archivos temporales de tu editor en un solo repositorio, sin que quien lo clone reciba esas reglas. ¿Dónde las pones?",
+      "question_en": "You want to ignore your editor's temporary files in just one repository, without handing those rules to anyone who clones it. Where do you put them?",
+      "options_es": [
+        "En un `.gitignore` en la raíz, incluido en un commit",
+        "En `.git/info/exclude`, dentro de ese mismo repositorio",
+        "En `~/.config/git/ignore`, que vale para todos tus repositorios",
+        "En un archivo `.gitignore.local` junto al `.gitignore` normal"
+      ],
+      "options_en": [
+        "In a root `.gitignore` that is included in a commit",
+        "In the `.git/info/exclude` file inside that same repository",
+        "In `~/.config/git/ignore`, which applies to all your repositories",
+        "In a `.gitignore.local` file next to the regular `.gitignore`"
+      ],
+      "correct_index": 1,
+      "explanation_es": "Las reglas de `.git/info/exclude` no se versionan y solo afectan a tu repositorio local.",
+      "explanation_en": "Rules in `.git/info/exclude` are not versioned and only affect your local repository.",
+      "source": "Ignoring files — https://docs.github.com/en/get-started/git-basics/ignoring-files"
+    },
+    {
+      "id": "q260127_001",
+      "skill_id": "sk260127",
+      "type": "multiple_choice",
+      "question_es": "¿Qué contiene normalmente el archivo `.git/HEAD` de un repositorio con una rama activa?",
+      "question_en": "What does the `.git/HEAD` file normally contain in a repository with an active branch?",
+      "options_es": [
+        "Un enlace simbólico del sistema de archivos hacia el fichero de la rama",
+        "El hash completo del commit más reciente en formato binario",
+        "La ruta absoluta del directorio de trabajo del repositorio",
+        "Una línea de texto como `ref: refs/heads/main` que apunta a la rama"
+      ],
+      "options_en": [
+        "A filesystem symlink pointing at the file of the current branch",
+        "The full hash of the latest commit stored in binary form",
+        "The absolute path of the repository's working directory",
+        "A text line such as `ref: refs/heads/main` naming the branch"
+      ],
+      "correct_index": 3,
+      "explanation_es": "Una referencia simbólica es un archivo normal cuyo texto empieza por `ref: refs/`, y `.git/HEAD` es el ejemplo típico. Los enlaces simbólicos se usaban antes y hoy están en desuso.",
+      "explanation_en": "A symbolic ref is an ordinary file whose text starts with `ref: refs/`, and `.git/HEAD` is the typical example. Symlinks were used in the past and are now deprecated.",
+      "source": "git-symbolic-ref — https://git-scm.com/docs/git-symbolic-ref"
+    },
+    {
+      "id": "q260127_002",
+      "skill_id": "sk260127",
+      "type": "multiple_choice",
+      "question_es": "¿Qué hace la opción `--short` en `git symbolic-ref --short HEAD`?",
+      "question_en": "What does the `--short` option do in `git symbolic-ref --short HEAD`?",
+      "options_es": [
+        "Imprime el nombre de la rama actual sin el prefijo `refs/heads/`",
+        "Muestra únicamente los primeros siete caracteres del hash del commit",
+        "Desvincula HEAD de la rama actual y borra la referencia antigua",
+        "Omite el mensaje de error cuando HEAD ya está desacoplado"
+      ],
+      "options_en": [
+        "Prints the current branch name minus the `refs/heads/` prefix",
+        "Displays only the first seven characters of the commit hash",
+        "Detaches HEAD from the current branch and deletes the old reference",
+        "Suppresses the error message when HEAD is already detached"
+      ],
+      "correct_index": 0,
+      "explanation_es": "`--short` abrevia el valor de la referencia simbólica, de `refs/heads/master` a `master`. Ocultar el error es cosa de `-q`.",
+      "explanation_en": "`--short` abbreviates the symbolic ref's value, from `refs/heads/master` to `master`. Hiding the error is the job of `-q`.",
+      "source": "git-symbolic-ref — https://git-scm.com/docs/git-symbolic-ref"
+    },
+    {
+      "id": "q260127_003",
+      "skill_id": "sk260127",
+      "type": "multiple_choice",
+      "question_es": "En un repositorio con HEAD desacoplado, ¿qué ocurre al ejecutar `git symbolic-ref -q HEAD`?",
+      "question_en": "In a repository with a detached HEAD, what happens when you run `git symbolic-ref -q HEAD`?",
+      "options_es": [
+        "Imprime `refs/heads/` seguido del nombre de la última rama que usaste",
+        "Muestra un error largo explicando que HEAD apunta directamente a un commit",
+        "No imprime ningún mensaje y termina con un código distinto de cero",
+        "Reconecta HEAD con la rama que tenía antes del desacoplamiento"
+      ],
+      "options_en": [
+        "Prints `refs/heads/` followed by the name of the last branch you used",
+        "Shows a long error explaining that HEAD points straight at a commit",
+        "Prints no message at all and exits with a non-zero status code",
+        "Reattaches HEAD to the branch it was on before detaching"
+      ],
+      "correct_index": 2,
+      "explanation_es": "Con `-q`, si HEAD no es una referencia simbólica sino que está desacoplado, Git calla el error y solo sale con estado distinto de cero.",
+      "explanation_en": "With `-q`, when HEAD is not a symbolic ref because it is detached, Git swallows the error and simply exits with a non-zero status.",
+      "source": "git-symbolic-ref — https://git-scm.com/docs/git-symbolic-ref"
+    },
+    {
+      "id": "q260127_004",
+      "skill_id": "sk260127",
+      "type": "multiple_choice",
+      "question_es": "¿Qué cambia `--no-recurse` al leer una referencia simbólica que apunta a otra referencia simbólica?",
+      "question_en": "What does `--no-recurse` change when reading a symbolic ref that points to another symbolic ref?",
+      "options_es": [
+        "Sigue toda la cadena hasta llegar a una referencia que no es simbólica",
+        "Resuelve solo un nivel y devuelve la referencia a la que apunta",
+        "Se niega a leer la referencia y devuelve un error al usuario",
+        "Actualiza el reflog con el motivo de la última modificación"
+      ],
+      "options_en": [
+        "It follows the whole chain until it reaches a non-symbolic ref",
+        "It resolves a single level and returns the ref that one names",
+        "It refuses to read the ref and reports an error to the user",
+        "It records the reason for the latest change in the reflog"
+      ],
+      "correct_index": 1,
+      "explanation_es": "Seguir la cadena completa es el comportamiento por defecto (`--recurse`); `--no-recurse` se detiene tras desreferenciar un único nivel.",
+      "explanation_en": "Following the full chain is the default (`--recurse`); `--no-recurse` stops after dereferencing a single level.",
+      "source": "git-symbolic-ref — https://git-scm.com/docs/git-symbolic-ref"
+    },
+    {
+      "id": "q260127_005",
+      "skill_id": "sk260127",
+      "type": "multiple_choice",
+      "question_es": "Estás en HEAD desacoplado tras `git switch --detach HEAD~3` y quieres conservar lo hecho. ¿Qué hace `git switch -c good-surprises`?",
+      "question_en": "You are on a detached HEAD after `git switch --detach HEAD~3` and want to keep your work. What does `git switch -c good-surprises` do?",
+      "options_es": [
+        "Crea la rama en el commit actual y HEAD pasa a apuntar a ella",
+        "Regresa a la rama de la que venías y crea allí la nueva rama",
+        "Descarta lo hecho durante el experimento y crea una rama vacía",
+        "Crea la rama sobre `main` y deja HEAD desacoplado como estaba"
+      ],
+      "options_en": [
+        "Creates the branch at the current commit and HEAD now points to it",
+        "Returns to the branch you came from and creates the new one there",
+        "Throws away the work done in the experiment and makes an empty branch",
+        "Creates the branch on top of `main` and leaves HEAD detached as it was"
+      ],
+      "correct_index": 0,
+      "explanation_es": "La rama nueva nace donde ya estás, así que el trabajo recibe un nombre y no cambias de sitio. Es la forma de rescatar un experimento desacoplado.",
+      "explanation_en": "The new branch starts right where you are, so the work gets a name and you stay put. It is the way to rescue a detached experiment.",
+      "source": "git-switch — https://git-scm.com/docs/git-switch"
+    },
+    {
+      "id": "q260127_006",
+      "skill_id": "sk260127",
+      "type": "multiple_choice",
+      "question_es": "En `git switch -c fixup HEAD~3`, ¿qué papel cumple `HEAD~3`?",
+      "question_en": "In `git switch -c fixup HEAD~3`, what role does `HEAD~3` play?",
+      "options_es": [
+        "Indica cuántos commits de la rama actual se copian a la nueva",
+        "Es el punto de partida desde el que nace la rama `fixup`",
+        "Es el nombre que recibirá la nueva rama cuando se cree",
+        "Marca la rama remota que `fixup` seguirá como upstream"
+      ],
+      "options_en": [
+        "It states how many commits get copied onto the new branch",
+        "It is the start point from which the `fixup` branch begins",
+        "It is the name that the branch about to be created will get",
+        "It marks the remote branch that `fixup` will track as upstream"
+      ],
+      "correct_index": 1,
+      "explanation_es": "El último argumento es el punto de partida, que permite basar la rama en otro lugar del historial distinto de donde apunta `HEAD` ahora. El nombre es `fixup`.",
+      "explanation_en": "The last argument is the start point, which lets you base the branch on a place in history other than where `HEAD` currently is. The name is `fixup`.",
+      "source": "git-switch — https://git-scm.com/docs/git-switch"
+    },
+    {
+      "id": "q260127_007",
+      "skill_id": "sk260127",
+      "type": "multiple_choice",
+      "question_es": "En `git switch --detach @{-3}`, ¿a qué se refiere `@{-3}`?",
+      "question_en": "In `git switch --detach @{-3}`, what does `@{-3}` refer to?",
+      "options_es": [
+        "Al tercer commit anterior a `HEAD` dentro de la rama que tienes activa",
+        "A la tercera rama más reciente que creaste con el comando `git branch`",
+        "Al tercer destino anterior al que cambiaste con `switch` o `checkout`",
+        "Al commit que está tres posiciones por detrás de la rama remota"
+      ],
+      "options_en": [
+        "The third commit before `HEAD` on the branch that is currently checked out",
+        "The third newest branch that you created using the `git branch` command",
+        "The third-last branch or commit you moved to via `switch` or `checkout`",
+        "The commit that sits three positions behind the remote branch tip"
+      ],
+      "correct_index": 2,
+      "explanation_es": "La sintaxis `@{-<N>}` designa el N-ésimo destino anterior (rama o commit) al que cambiaste con `git switch` o `git checkout`.",
+      "explanation_en": "The `@{-<N>}` syntax names the N-th previous destination (branch or commit) you moved to with `git switch` or `git checkout`.",
+      "source": "git-switch — https://git-scm.com/docs/git-switch"
+    },
+    {
+      "id": "q260127_008",
+      "skill_id": "sk260127",
+      "type": "multiple_choice",
+      "question_es": "Si `main` y `HEAD` tienen una única base de fusión, ¿en qué commit queda HEAD tras `git switch --detach main...`?",
+      "question_en": "If `main` and `HEAD` have exactly one merge base, which commit does HEAD end up on after `git switch --detach main...`?",
+      "options_es": [
+        "En la punta de `main`, con el árbol de trabajo actualizado",
+        "En el mismo commit en el que ya estaba situado `HEAD`",
+        "En el primer commit que existe únicamente en `main`",
+        "En el commit que es la base de fusión de `main` y `HEAD`"
+      ],
+      "options_en": [
+        "On the tip of `main`, with the working tree brought up to date",
+        "On the very commit where `HEAD` was already sitting",
+        "On the first commit that exists only on the `main` branch",
+        "On the merge base commit that `main` and `HEAD` share"
+      ],
+      "correct_index": 3,
+      "explanation_es": "`<a>...<b>` equivale a la base de fusión de ambas revisiones; si omites un lado, ese lado es `HEAD`.",
+      "explanation_en": "`<a>...<b>` stands for the merge base of the two revisions; omit one side and it defaults to `HEAD`.",
+      "source": "git-switch — https://git-scm.com/docs/git-switch"
+    },
+    {
+      "id": "q260127_009",
+      "skill_id": "sk260127",
+      "type": "multiple_choice",
+      "question_es": "¿Qué hace `git symbolic-ref HEAD refs/heads/dev`, con dos argumentos?",
+      "question_en": "What does `git symbolic-ref HEAD refs/heads/dev` do, given its two arguments?",
+      "options_es": [
+        "Imprime la ruta de la rama `dev` relativa a `.git/`",
+        "Crea o actualiza HEAD para que señale a la rama `dev`",
+        "Elimina HEAD como referencia simbólica de forma permanente",
+        "Registra `dev` como motivo del cambio en el reflog de HEAD"
+      ],
+      "options_en": [
+        "Prints the path of the `dev` branch relative to `.git/`",
+        "Creates or updates HEAD so that it points at the `dev` branch",
+        "Deletes HEAD as a symbolic ref and removes it from the repo",
+        "Records `dev` in the reflog of HEAD as the reason for the change"
+      ],
+      "correct_index": 1,
+      "explanation_es": "Con dos argumentos, el comando crea o actualiza la referencia simbólica para que apunte a la rama indicada. Leer es la forma de un argumento, borrar es `--delete` y el reflog es `-m`.",
+      "explanation_en": "With two arguments, the command creates or updates the symbolic ref so that it points at the given branch. Reading is the one-argument form, deleting is `--delete`, and the reflog is `-m`.",
+      "source": "git-symbolic-ref — https://git-scm.com/docs/git-symbolic-ref"
+    },
+    {
+      "id": "q260127_010",
+      "skill_id": "sk260127",
+      "type": "multiple_choice",
+      "question_es": "¿Para qué sirve `git switch --detach HEAD~3`?",
+      "question_en": "What is `git switch --detach HEAD~3` for?",
+      "options_es": [
+        "Para eliminar de forma definitiva los tres últimos commits de la rama actual",
+        "Para crear una rama nueva que arranque tres commits por detrás de HEAD",
+        "Para examinar ese commit o hacer pruebas desechables sin mover ninguna rama",
+        "Para unir en un único commit los tres últimos commits de la rama actual"
+      ],
+      "options_en": [
+        "To permanently remove the last three commits from the current branch",
+        "To create a new branch that starts three commits behind HEAD",
+        "To look at that commit or run throwaway tests, moving no branch",
+        "To squash the last three commits of the current branch into one"
+      ],
+      "correct_index": 2,
+      "explanation_es": "`--detach` lleva a un commit para inspeccionarlo o probar cosas que luego se tiran. Crear una rama nueva es cosa de `-c`.",
+      "explanation_en": "`--detach` takes you to a commit to look at it or try things you will throw away. Creating a new branch is the job of `-c`.",
+      "source": "git-switch — https://git-scm.com/docs/git-switch"
+    },
+    {
+      "id": "q260128_001",
+      "skill_id": "sk260128",
+      "type": "multiple_choice",
+      "question_es": "Durante una fusión con conflicto, ¿qué versión de la ruta conflictiva guarda la etapa 3 del índice?",
+      "question_en": "During a conflicted merge, which version of the conflicting path does index stage 3 hold?",
+      "options_es": [
+        "La versión de la rama que se fusiona (MERGE_HEAD)",
+        "La versión del ancestro común de ambas ramas",
+        "La versión de la rama actual en la que trabajas",
+        "La versión mezclada con los marcadores de conflicto"
+      ],
+      "options_en": [
+        "The version from the branch being merged in",
+        "The common ancestor's version of that path",
+        "The version from your current branch tip",
+        "The blended version with conflict markers in it"
+      ],
+      "correct_index": 0,
+      "explanation_es": "El índice registra hasta tres versiones: la etapa 1 es del ancestro común, la 2 de HEAD y la 3 de MERGE_HEAD, es decir, de la rama que se incorpora. El resultado con marcadores vive en el árbol de trabajo, no en una etapa.",
+      "explanation_en": "The index records up to three versions: stage 1 is the common ancestor, stage 2 is HEAD, and stage 3 is MERGE_HEAD, meaning the branch being brought in. The marker-filled result lives in the working tree, not in a stage.",
+      "source": "git-merge — https://git-scm.com/docs/git-merge"
+    },
+    {
+      "id": "q260128_002",
+      "skill_id": "sk260128",
+      "type": "multiple_choice",
+      "question_es": "Estás en `master` (con los commits D, E, F, G) y ejecutas `git merge topic`. ¿Qué se guarda en `ORIG_HEAD` al empezar la operación?",
+      "question_en": "You are on `master` (with commits D, E, F, G) and run `git merge topic`. What does `ORIG_HEAD` store when the operation starts?",
+      "options_es": [
+        "Al último commit de la rama topic",
+        "Al ancestro común de ambas ramas",
+        "A la punta de master antes de fusionar",
+        "Al commit de fusión recién creado en master"
+      ],
+      "options_en": [
+        "The latest commit on the topic branch",
+        "The common ancestor of both branches",
+        "The tip of master before the merge ran",
+        "The newly created merge commit on master"
+      ],
+      "correct_index": 2,
+      "explanation_es": "Antes de la fusión, `ORIG_HEAD` se fija en la punta de la rama actual (G en el ejemplo), lo que permite volver a ese punto después. No apunta a topic ni al commit nuevo.",
+      "explanation_en": "Git records the current branch's tip in `ORIG_HEAD` before merging (G in the example), so you can return to it. It does not point to topic or to the new commit.",
+      "source": "git-merge — https://git-scm.com/docs/git-merge"
+    },
+    {
+      "id": "q260128_003",
+      "skill_id": "sk260128",
+      "type": "multiple_choice",
+      "question_es": "¿Qué inconveniente señala GitHub antes de habilitar el squash en los pull requests?",
+      "question_en": "Which drawback does GitHub point out before you enable squashing for pull requests?",
+      "options_es": [
+        "Los revisores no pueden comentar",
+        "Se pierde quién y cuándo hizo cada commit",
+        "Hay que forzar el push de la rama del PR",
+        "El historial de la rama base deja de ser lineal"
+      ],
+      "options_en": [
+        "Reviewers cannot comment on the code",
+        "You lose who authored the commits and when",
+        "The pull request branch must be force pushed",
+        "The history of the base branch is not linear"
+      ],
+      "correct_index": 1,
+      "explanation_es": "Al condensar los commits en uno se pierde el detalle de la autoría y del momento original de cada cambio. Además, el squash no rompe la linealidad ni exige un push forzado; eso último se asocia al rebase.",
+      "explanation_en": "Condensing the commits into one discards the detail of who wrote each change and when it was made. Squashing also does not break linearity or require a force push; that last point relates to rebasing.",
+      "source": "About merge methods on GitHub — https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/configuring-pull-request-merges/about-merge-methods-on-github"
+    },
+    {
+      "id": "q260128_004",
+      "skill_id": "sk260128",
+      "type": "multiple_choice",
+      "question_es": "Un pull request tiene un único commit y se fusiona con squash. ¿Qué mensaje propone GitHub por defecto?",
+      "question_en": "A pull request has a single commit and is merged with squash. What default message does GitHub offer?",
+      "options_es": [
+        "El título y el mensaje de su único commit",
+        "El título del PR y la lista de commits",
+        "Únicamente la descripción del pull request",
+        "Un mensaje vacío que debes escribir tú"
+      ],
+      "options_en": [
+        "The title and message of that one commit",
+        "The PR title plus the list of commits",
+        "Only the pull request description",
+        "An empty message for you to fill in later"
+      ],
+      "correct_index": 0,
+      "explanation_es": "Con un solo commit se usa su título y mensaje. El título del PR más la lista de commits es el valor para pull requests de dos o más commits.",
+      "explanation_en": "With one commit, its own title and message are used. The PR title plus the commit list is what applies to pull requests with two or more commits.",
+      "source": "Configuring commit squashing for pull requests — https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/configuring-pull-request-merges/configuring-commit-squashing-for-pull-requests"
+    },
+    {
+      "id": "q260128_005",
+      "skill_id": "sk260128",
+      "type": "multiple_choice",
+      "question_es": "Una fusión quedó a medias y ejecutas `git merge --quit`. ¿Qué ocurre con el índice y el árbol de trabajo?",
+      "question_en": "A merge is half done and you run `git merge --quit`. What happens to the index and the working tree?",
+      "options_es": [
+        "Vuelven al estado previo a la fusión",
+        "Se conservan exactamente como estaban",
+        "Se descartan y se restauran desde HEAD",
+        "Se confirman en un commit de fusión"
+      ],
+      "options_en": [
+        "They revert to the state before merging",
+        "They stay exactly as they currently are",
+        "They are discarded and restored from HEAD",
+        "They are saved as a new merge commit"
+      ],
+      "correct_index": 1,
+      "explanation_es": "`--quit` solo olvida que hay una fusión en curso y no toca índice ni árbol de trabajo. Volver al estado previo es lo que hace `--abort`.",
+      "explanation_en": "`--quit` merely forgets that a merge is in progress and leaves the index and working tree alone. Returning to the earlier state is what `--abort` does.",
+      "source": "git-merge — https://git-scm.com/docs/git-merge"
+    },
+    {
+      "id": "q260128_006",
+      "skill_id": "sk260128",
+      "type": "multiple_choice",
+      "question_es": "Tu rama `main` no tiene commits propios y está por detrás de `feature`. Ejecutas:\n\n```\ngit merge --no-ff feature\n```\n\n¿Qué hace Git?",
+      "question_en": "Your `main` branch has no commits of its own and is behind `feature`. You run:\n\n```\ngit merge --no-ff feature\n```\n\nWhat does Git do?",
+      "options_es": [
+        "Avanza main hasta el commit de feature sin crear otro",
+        "Se detiene para que resuelvas los conflictos antes",
+        "Genera un commit de fusión que une las dos puntas",
+        "Informa de que no queda nada por fusionar"
+      ],
+      "options_en": [
+        "It advances main to the feature tip, no new commit",
+        "It halts and waits for you to resolve conflicts",
+        "It makes a merge commit joining both branch tips",
+        "It reports that there is nothing left to merge"
+      ],
+      "correct_index": 2,
+      "explanation_es": "Sin la opción, Git haría un avance rápido y `main` apuntaría al commit de `feature`. Con `--no-ff` ese avance se evita y se crea un commit de fusión con ambas ramas como padres.",
+      "explanation_en": "Without the option, Git would fast-forward and `main` would simply point at the `feature` commit. `--no-ff` avoids that and creates a merge commit whose parents are both branches.",
+      "source": "git-merge — https://git-scm.com/docs/git-merge"
+    },
+    {
+      "id": "q260128_007",
+      "skill_id": "sk260128",
+      "type": "multiple_choice",
+      "question_es": "Un repositorio usa la cola de fusión (merge queue) de GitHub. ¿Quién decide el método de merge de cada pull request?",
+      "question_en": "A repository uses GitHub's merge queue. Who decides the merge method for each pull request?",
+      "options_es": [
+        "La persona que pulsa el botón de fusión",
+        "El autor del pull request al abrirlo",
+        "El revisor que aprueba el pull request",
+        "La propia cola de fusión del proyecto"
+      ],
+      "options_en": [
+        "Whoever clicks the merge button on the PR",
+        "The author, when opening the pull request",
+        "The reviewer who gives final approval",
+        "The merge queue set up on the repository"
+      ],
+      "correct_index": 3,
+      "explanation_es": "Con la cola activa el método ya no se elige a mano, porque lo controla la propia cola, no quien hace el merge. Además, los métodos del repositorio que choquen con esa regla impiden la fusión.",
+      "explanation_en": "With the queue enabled, the method is no longer picked by hand because the queue governs it, not whoever performs the merge. Repository methods that conflict with that rule also block the merge.",
+      "source": "About merge methods on GitHub — https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/configuring-pull-request-merges/about-merge-methods-on-github"
+    },
+    {
+      "id": "q260128_008",
+      "skill_id": "sk260128",
+      "type": "multiple_choice",
+      "question_es": "Preparaste cambios con `git add` y, sin hacer commit, lanzas `git merge feature`. ¿Qué hace Git?",
+      "question_en": "You staged changes with `git add` and, without committing, run `git merge feature`. What does Git do?",
+      "options_es": [
+        "Los incluye dentro del commit de fusión",
+        "Cancela la fusión sin hacer ningún cambio",
+        "Los confirma en un commit previo y luego fusiona",
+        "Los descarta y continúa con la fusión"
+      ],
+      "options_en": [
+        "It includes them inside the merge commit",
+        "It cancels the merge and changes nothing",
+        "It commits them in a separate commit first",
+        "It discards them and continues the merge"
+      ],
+      "correct_index": 1,
+      "explanation_es": "Si el índice difiere de HEAD, Git cancela la fusión para que el commit de fusión no arrastre cambios que no pertenecen a ella. Hay que confirmar o guardar el trabajo antes.",
+      "explanation_en": "If the index differs from HEAD, Git cancels the merge so the merge commit does not carry changes that do not belong to it. You need to commit or stash your work first.",
+      "source": "git-merge — https://git-scm.com/docs/git-merge"
+    },
+    {
+      "id": "q260128_009",
+      "skill_id": "sk260128",
+      "type": "multiple_choice",
+      "question_es": "Según el manual, ¿qué uso de `git merge --no-commit` se considera aceptable?",
+      "question_en": "According to the manual, which use of `git merge --no-commit` is considered acceptable?",
+      "options_es": [
+        "Colar un cambio sustancial en la fusión",
+        "Omitir la resolución de los conflictos",
+        "Añadir un retoque menor al commit de fusión",
+        "Reescribir el historial de la rama fusionada"
+      ],
+      "options_en": [
+        "Sneak a substantial change into the merge commit",
+        "Skip resolving the conflicts",
+        "Add a small tweak to the merge commit",
+        "Rewrite the history of the branch being merged"
+      ],
+      "correct_index": 2,
+      "explanation_es": "La opción sirve para añadir cambios o redactar tu propio mensaje, pero solo con ajustes pequeños, como subir el nombre de versión. Esconder cambios grandes en la fusión se desaconseja.",
+      "explanation_en": "The option lets you add changes or write your own message, but only for small fixups such as bumping the version name. Hiding large changes inside the merge is discouraged.",
+      "source": "git-merge — https://git-scm.com/docs/git-merge"
+    },
+    {
+      "id": "q260128_010",
+      "skill_id": "sk260128",
+      "type": "multiple_choice",
+      "question_es": "¿En qué caso escribe Git la referencia `AUTO_MERGE` durante una fusión con conflictos?",
+      "question_en": "When does Git write the `AUTO_MERGE` ref during a conflicted merge?",
+      "options_es": [
+        "Solo con la opción `--no-commit` activada",
+        "Solo en fusiones de tipo fast-forward",
+        "Solo si se fusionan más de dos ramas",
+        "Solo si la estrategia de fusión es `ort`"
+      ],
+      "options_en": [
+        "Only when the `--no-commit` flag is passed",
+        "Only for fast-forward style merges",
+        "Only if more than two branches are merged",
+        "Only if the merge uses the `ort` strategy"
+      ],
+      "correct_index": 3,
+      "explanation_es": "`AUTO_MERGE` apunta a un árbol con el estado actual del árbol de trabajo, marcadores incluidos, y solo se genera con la estrategia `ort`. No depende de `--no-commit` ni del número de ramas.",
+      "explanation_en": "`AUTO_MERGE` points to a tree matching the working tree's current state, markers included, and it is only produced with the `ort` strategy. It does not depend on `--no-commit` or the number of branches.",
+      "source": "git-merge — https://git-scm.com/docs/git-merge"
+    }
+  ]
+}
