@@ -53,11 +53,11 @@ async def test_dos_inscripciones_a_la_vez_dejan_un_solo_pago_del_mes() -> None:
     rapido = async_sessionmaker(engine, expire_on_commit=False)
     lento = async_sessionmaker(engine, expire_on_commit=False, class_=_FlushLento)
     tag = uuid.uuid4().hex[:8]
-    owner, a, b = _user(f"o{tag}"), _user(f"a{tag}"), _user(f"b{tag}")
+    owner, a, b, c = _user(f"o{tag}"), _user(f"a{tag}"), _user(f"b{tag}"), _user(f"c{tag}")
     instructor_id, course_ids = uuid.uuid4(), [uuid.uuid4(), uuid.uuid4()]
     try:
         async with rapido() as s:
-            s.add_all([owner, a, b])
+            s.add_all([owner, a, b, c])
             await s.flush()
             s.add(Instructor(id=instructor_id, user_id=owner.id, display_name="I"))
             await s.flush()
@@ -73,10 +73,12 @@ async def test_dos_inscripciones_a_la_vez_dejan_un_solo_pago_del_mes() -> None:
             async with lento() as s:
                 return await InstructorService.enroll_student_in_course(s, course_id, user_id)
 
-        # Dos alumnos en el MISMO curso (contador) y, aparte, en cursos distintos del mismo
-        # instructor el pago del mes sigue siendo uno.
-        r = await asyncio.gather(inscribir(a.id, course_ids[0]), inscribir(b.id, course_ids[0]))
-        assert len(r) == 2
+        # Dos alumnos en el MISMO curso (el contador) y un tercero, a la vez, en OTRO curso del
+        # mismo instructor: el pago del mes sigue siendo uno.
+        r = await asyncio.gather(
+            inscribir(a.id, course_ids[0]), inscribir(b.id, course_ids[0]), inscribir(c.id, course_ids[1])
+        )
+        assert len(r) == 3
 
         async with rapido() as s:
             pagos = (
@@ -86,14 +88,20 @@ async def test_dos_inscripciones_a_la_vez_dejan_un_solo_pago_del_mes() -> None:
                     .where(InstructorPayout.instructor_id == instructor_id)
                 )
             ).scalar()
-            inscritos = (
-                await s.execute(select(InstructorCourse.enrolled_count).where(InstructorCourse.id == course_ids[0]))
-            ).scalar()
+            inscritos = dict(
+                (
+                    await s.execute(
+                        select(InstructorCourse.id, InstructorCourse.enrolled_count).where(
+                            InstructorCourse.id.in_(course_ids)
+                        )
+                    )
+                ).all()
+            )
         assert pagos == 1, f"pagos del mes para el mismo instructor: {pagos}"
-        assert inscritos == 2, f"enrolled_count: {inscritos}"
+        assert inscritos == {course_ids[0]: 2, course_ids[1]: 1}, f"enrolled_count: {inscritos}"
     finally:
         async with rapido() as s:
             await s.execute(delete(Instructor).where(Instructor.id == instructor_id))
-            await s.execute(delete(User).where(User.id.in_([owner.id, a.id, b.id])))
+            await s.execute(delete(User).where(User.id.in_([owner.id, a.id, b.id, c.id])))
             await s.commit()
         await engine.dispose()
