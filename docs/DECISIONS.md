@@ -2563,3 +2563,13 @@ topes, pausa de todos los carriles ante el límite semanal, lo que queda fuera d
 «autoriza todo completo» **no** incluye fusionar a `master` (ADR-45) ni los lotes B y C, que siguen
 pidiendo el «sí» explícito del dueño (ADR-99 #6). Por eso cada carril solo tiene autorizados sus tracks
 de nivel A.
+
+**«Sí» del dueño a los lotes B y C (2026-11-06, en el chat de la sesión coordinadora).** El dueño escribió
+«da el sí a los lotes B y C». Cumple la condición de ADR-99 #6: quedan autorizados los tracks de nivel B
+(19, 23) y de nivel C (20, 21, 16, 29, 05, 04, 17, 13, 06, 07) con los mismos topes (60 M de tokens por
+track, regla de 3 de 10, pausa de todos los carriles ante el límite semanal). Con esto, los 24 tracks
+construidos y las 11 certificaciones entran en el «100 %», salvo lo que sigue fuera del punto 4 de la
+enmienda: fusionar PR, banderas de producción, esquema y pantalla de la lección larga, resembrar los 278
+ids y track24/25 y los 19 tracks nuevos. **No cambia el ritmo:** el coordinador escalona los carriles y
+ningún carril empieza un track nuevo sin su orden hasta medir el coste por pregunta (límite de uso de 5 h
+del mismo día).
