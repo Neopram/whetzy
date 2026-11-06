@@ -6,7 +6,7 @@ rechazan por descuido no cuadra. Lo que NO comprueba: compilar el AAB/IPA, la fi
 real, el cuestionario de clasificación ni la política de pagos de cada tienda.
 
 Uso: python scripts/release_check.py [--root RUTA]
-Niveles: FAIL (bloquea) y WARN (se imprime, no bloquea; hoy no hay ninguna).
+Niveles: FAIL (bloquea) y WARN (se imprime, no bloquea).
 """
 
 from __future__ import annotations
@@ -99,14 +99,17 @@ def check_signing(root: Path) -> list[Finding]:
                 "build.gradle no define la firma de release por variables de entorno",
             )
         )
-    if re.search(r"(storePassword|keyPassword)\s*['\"]", gradle):
+    if re.search(r"(storePassword|keyPassword)\s*=?\s*['\"]", gradle):
         out.append(("FAIL", "build.gradle lleva una contraseña de firma escrita"))
-    tracked = subprocess.run(
+    ls = subprocess.run(
         ["git", "-C", str(root), "ls-files"],
         capture_output=True,
         text=True,
         check=False,
-    ).stdout.splitlines()
+    )
+    if ls.returncode != 0:
+        out.append(("WARN", "git ls-files falló: no se pudo comprobar si hay material de firma versionado"))
+    tracked = ls.stdout.splitlines()
     leaked = [
         f
         for f in tracked
@@ -118,7 +121,8 @@ def check_signing(root: Path) -> list[Finding]:
 
 
 FIGURE = re.compile(
-    r"\b\d[\d.,]*\s*(tracks|rutas|preguntas|questions|skills|habilidades|certificaciones|certifications)\b",
+    r"\b\d[\d.,]*\+?\s*(tracks|rutas|caminos|(learning )?paths|cursos|courses|lecciones|lessons|"
+    r"preguntas|questions|skills|habilidades|certificaciones|certifications)\b",
     re.IGNORECASE,
 )
 
@@ -188,6 +192,23 @@ def check_ios_privacy(root: Path) -> list[Finding]:
     return []
 
 
+def check_codemagic(root: Path) -> list[Finding]:
+    """build.gradle lee WHETZY_VERSION_CODE; si Codemagic no la define, cada tag publicaría versionCode 1."""
+    gradle = _read(root / "frontend/android/app/build.gradle")
+    cm = _read(root / "codemagic.yaml")
+    if 'System.getenv("WHETZY_VERSION_CODE")' in gradle and "WHETZY_VERSION_CODE" not in cm:
+        return [
+            (
+                "WARN",
+                (
+                    "codemagic.yaml no define WHETZY_VERSION_CODE: cada release saldría con versionCode 1 "
+                    "y Play rechazaría la segunda subida"
+                ),
+            )
+        ]
+    return []
+
+
 def check_legal_routes(root: Path) -> list[Finding]:
     src = _read(root / "frontend/src/pages/LegalScreen.tsx") + _read(
         root / "frontend/src/pages/DeleteAccountScreen.tsx"
@@ -206,6 +227,7 @@ CHECKS = [
     check_assets,
     check_ios_privacy,
     check_legal_routes,
+    check_codemagic,
 ]
 
 

@@ -18,6 +18,7 @@ Versioning: [Semantic Versioning](https://semver.org/)
 - `build.gradle` de Android: firma de release por variables de entorno (`WHETZY_KEYSTORE_PATH`, `_PASSWORD`,
   `WHETZY_KEY_ALIAS`, `WHETZY_KEY_PASSWORD`) y `versionCode` desde `WHETZY_VERSION_CODE`. Sin keystore el release sale
   sin firmar. El keystore no entra en el repo. Sin cambio para el usuario.
+- Revisión adversaria (2026-11-06): `release_check` detecta más formas de contraseña escrita y de cifra del catálogo, avisa si `git ls-files` falla y **avisa (WARN) de que `codemagic.yaml` no define `WHETZY_VERSION_CODE`** (cada release saldría con `versionCode` 1; Codemagic firma con `-Pandroid.injected.signing.*` y no usa las `WHETZY_*` de gradle). Sin cambiar `codemagic.yaml`.
 
 **EN**
 
@@ -28,6 +29,7 @@ Versioning: [Semantic Versioning](https://semver.org/)
   longer say "35 tracks / 730 skills / 11 certifications"; iOS moves to `MARKETING_VERSION 1.0.0`, same as Android.
 - Android `build.gradle`: release signing from environment variables and `versionCode` from `WHETZY_VERSION_CODE`.
   Without a keystore the release is unsigned. The keystore is never committed. No user-facing change.
+- Adversarial review (2026-11-06): `release_check` catches more forms of a hard-coded password and of catalog figures, warns when `git ls-files` fails, and **warns (WARN) that `codemagic.yaml` does not define `WHETZY_VERSION_CODE`** (every release would ship `versionCode` 1; Codemagic signs with `-Pandroid.injected.signing.*` and does not use gradle's `WHETZY_*`). `codemagic.yaml` is unchanged.
 
 ---
 

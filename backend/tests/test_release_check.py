@@ -17,6 +17,7 @@ rc = importlib.util.module_from_spec(spec)  # type: ignore[arg-type]
 spec.loader.exec_module(rc)  # type: ignore[union-attr]
 
 FILES = [
+    "codemagic.yaml",
     "frontend/capacitor.config.ts",
     "frontend/package.json",
     "frontend/android/app/build.gradle",
@@ -160,3 +161,58 @@ def test_manifiesto_de_privacidad_roto_falla(root: Path):
         "<no es plist", encoding="utf-8"
     )
     assert any("PrivacyInfo" in m for m in fails(root))
+
+
+# --- Revisión adversaria (§7, 2026-11-06): huecos que dejaba la primera versión ---------------------------
+
+
+def warns(root: Path) -> list[str]:
+    return [m for lvl, m in rc.run(root) if lvl == "WARN"]
+
+
+def test_main_devuelve_0_sin_fallos_y_1_con_un_fallo(root: Path, monkeypatch, capsys):
+    """La afirmación central del script es su código de salida; ningún test lo ejecutaba."""
+    monkeypatch.setattr("sys.argv", ["release_check.py", "--root", str(root)])
+    assert rc.main() == 0
+    edit(root, "frontend/package.json", '"version": "1.0.0"', '"version": "1.2.0"')
+    assert rc.main() == 1
+    assert "FAIL" in capsys.readouterr().out
+
+
+@pytest.mark.parametrize(
+    "linea",
+    ["storePassword 'x'", "storePassword = 'x'", 'storePassword="x"', "keyPassword = \"x\""],
+)
+def test_contrasena_escrita_en_cualquier_forma_falla(root: Path, linea: str):
+    p = root / "frontend/android/app/build.gradle"
+    p.write_text(p.read_text(encoding="utf-8") + f"\n// {linea}\n    {linea}\n", encoding="utf-8")
+    assert any("contraseña de firma" in m for m in fails(root))
+
+
+@pytest.mark.parametrize(
+    "texto",
+    ["730+ skills", "35 caminos", "11 cursos", "35 learning paths", "730 lecciones", "11 courses",
+     "más de 700 preguntas", "1.000 questions"],
+)
+def test_cifras_del_catalogo_en_otras_formas_se_detectan(texto: str):
+    assert rc.FIGURE.search(texto), texto
+
+
+@pytest.mark.parametrize("texto", ["Todas las rutas", "Every path", "cursos y certificaciones", "Python 3"])
+def test_texto_sin_cifras_no_dispara_el_detector(texto: str):
+    assert not rc.FIGURE.search(texto), texto
+
+
+def test_git_roto_no_da_verde_en_silencio(root: Path, tmp_path_factory: pytest.TempPathFactory):
+    # Fuera del árbol de `root`: dentro, `git` encontraría el repositorio padre y no fallaría.
+    sin_git = tmp_path_factory.mktemp("sin_git")
+    shutil.copytree(root, sin_git, ignore=shutil.ignore_patterns(".git"), dirs_exist_ok=True)
+    assert any("git" in m for m in warns(sin_git))
+
+
+def test_codemagic_sin_version_code_avisa(root: Path):
+    """build.gradle lee WHETZY_VERSION_CODE; si Codemagic no la define, cada tag publicaría versionCode 1."""
+    assert any("WHETZY_VERSION_CODE" in m for m in warns(root))
+    p = root / "codemagic.yaml"
+    p.write_text(p.read_text(encoding="utf-8") + "\n  WHETZY_VERSION_CODE: $BUILD_NUMBER\n", encoding="utf-8")
+    assert not any("WHETZY_VERSION_CODE" in m for m in warns(root))
