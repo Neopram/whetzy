@@ -106,7 +106,7 @@ def test_cero_tokens_conocidos_cuestan_cero_pero_no_es_lo_mismo_que_desconocido(
         {"source_url": 5},
         {"verified_on": None},
         {"verified_on": "ayer"},
-        {"verified_on": "2026-11-02"},  # una verificación futura no es una verificación
+        {"verified_on": "2099-01-01"},  # futura frente a HOY y al reloj real: una verificación futura no es una verificación
         {"valid_from": None},
         {"valid_from": "2026-13-45"},
         {"input_usd_per_mtok": -1},
