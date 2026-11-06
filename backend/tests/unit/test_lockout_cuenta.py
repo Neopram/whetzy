@@ -11,15 +11,19 @@ from __future__ import annotations
 from datetime import UTC, datetime, timedelta
 
 import pytest
+from httpx import AsyncClient
+from sqlalchemy import func, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.security import (
     ACCOUNT_LOCKOUT_FAILURES,
     ACCOUNT_LOCKOUT_MAX_DELAY_SECONDS,
     check_lockout,
+    get_password_hash,
     record_login_attempt,
 )
 from app.models.auth import LoginAttempt
+from app.models.user import User
 
 
 async def _fallos(db: AsyncSession, email: str, n: int, *, hace_s: float = 0.0, ip_base: str = "198.51.100.") -> None:
@@ -65,3 +69,39 @@ async def test_un_acceso_correcto_desde_cualquier_ip_reinicia_la_cuenta(db_sessi
 async def test_los_fallos_viejos_salen_de_la_ventana(db_session: AsyncSession):
     await _fallos(db_session, "v@example.com", ACCOUNT_LOCKOUT_FAILURES + 3, hace_s=16 * 60)
     assert await check_lockout("v@example.com", "203.0.113.77", db_session) is False
+
+
+@pytest.mark.asyncio
+async def test_una_ip_conocida_de_la_cuenta_queda_exenta(db_session: AsyncSession):
+    ahora = datetime.now(UTC)
+    db_session.add(LoginAttempt(email="v@example.com", ip="192.0.2.55", success=True, created_at=ahora - timedelta(days=1)))
+    await db_session.commit()
+    await _fallos(db_session, "v@example.com", ACCOUNT_LOCKOUT_FAILURES + 5)
+    assert await check_lockout("v@example.com", "192.0.2.55", db_session) is False
+    assert await check_lockout("v@example.com", "203.0.113.77", db_session) is True
+
+
+@pytest.mark.asyncio
+async def test_una_ip_vista_hace_mas_de_30_dias_no_esta_exenta(db_session: AsyncSession):
+    ahora = datetime.now(UTC)
+    db_session.add(LoginAttempt(email="v@example.com", ip="192.0.2.55", success=True, created_at=ahora - timedelta(days=31)))
+    await db_session.commit()
+    await _fallos(db_session, "v@example.com", ACCOUNT_LOCKOUT_FAILURES + 5)
+    assert await check_lockout("v@example.com", "192.0.2.55", db_session) is True
+
+
+@pytest.mark.asyncio
+async def test_el_login_bloqueado_da_429_y_no_cuenta_como_fallo(client: AsyncClient, db_session: AsyncSession):
+    db_session.add(User(email="v@example.com", username="vlock", hashed_password=get_password_hash("Passw0rd!long"),
+                        display_name="V", language="es"))
+    await db_session.commit()
+    await _fallos(db_session, "v@example.com", ACCOUNT_LOCKOUT_FAILURES + 2)
+    contar = select(func.count(LoginAttempt.id)).where(LoginAttempt.email == "v@example.com")
+    antes = (await db_session.execute(contar)).scalar_one()
+
+    for _ in range(3):
+        r = await client.post("/api/v1/auth/login", data={"username": "v@example.com", "password": "Passw0rd!long"})
+        assert r.status_code == 429, r.text
+
+    db_session.expire_all()
+    assert (await db_session.execute(contar)).scalar_one() == antes

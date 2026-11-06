@@ -307,6 +307,7 @@ LOCKOUT_MIN_FAILURES = 5
 # umbral alto y espera con tope: frena el reparto sin servir para dejar fuera a la víctima.
 ACCOUNT_LOCKOUT_FAILURES = 20
 ACCOUNT_LOCKOUT_MAX_DELAY_SECONDS = 60
+KNOWN_IP_DAYS = 30
 
 
 async def check_lockout(email: str, ip: str, db: AsyncSession) -> bool:
@@ -330,12 +331,29 @@ async def check_lockout(email: str, ip: str, db: AsyncSession) -> bool:
         if time_since_last < delay_seconds:
             return True
 
-    return await _account_locked(email, db)
+    return await _account_locked(email, ip, db)
 
 
-async def _account_locked(email: str, db: AsyncSession) -> bool:
-    """S-6: bloqueo por cuenta, con los fallos de todas las IPs desde el último acceso correcto."""
+async def _account_locked(email: str, ip: str, db: AsyncSession) -> bool:
+    """S-6: bloqueo por cuenta, con los fallos de todas las IPs desde el último acceso correcto.
+
+    Una IP desde la que esta cuenta entró bien en los últimos KNOWN_IP_DAYS días queda
+    exenta: así quien reparte intentos desde otras IPs no deja fuera a la persona en su
+    sitio habitual. Sigue valiendo el bloqueo por pareja correo + IP."""
     from app.models.auth import LoginAttempt
+
+    conocida = (
+        await db.execute(
+            select(func.count(LoginAttempt.id)).where(
+                LoginAttempt.email == email,
+                LoginAttempt.ip == ip,
+                LoginAttempt.success == True,
+                LoginAttempt.created_at > datetime.now(UTC) - timedelta(days=KNOWN_IP_DAYS),
+            )
+        )
+    ).scalar_one()
+    if conocida:
+        return False
 
     desde = datetime.now(UTC) - timedelta(minutes=LOCKOUT_WINDOW_MINUTES)
     last_ok = (
@@ -347,21 +365,16 @@ async def _account_locked(email: str, db: AsyncSession) -> bool:
     ).scalar_one_or_none()
     if last_ok is not None:
         desde = max(desde, _as_utc(last_ok))
-    rows = (
-        await db.execute(
-            select(LoginAttempt.created_at)
-            .where(
-                LoginAttempt.email == email,
-                LoginAttempt.success == False,
-                LoginAttempt.created_at > desde,
-            )
-            .order_by(LoginAttempt.created_at.desc())
-        )
-    ).scalars().all()
-    if len(rows) < ACCOUNT_LOCKOUT_FAILURES:
+    filtro = (
+        LoginAttempt.email == email,
+        LoginAttempt.success == False,
+        LoginAttempt.created_at > desde,
+    )
+    n, ultimo = (await db.execute(select(func.count(LoginAttempt.id), func.max(LoginAttempt.created_at)).where(*filtro))).one()
+    if n < ACCOUNT_LOCKOUT_FAILURES:
         return False
-    delay = min(2 ** (len(rows) - ACCOUNT_LOCKOUT_FAILURES), ACCOUNT_LOCKOUT_MAX_DELAY_SECONDS)
-    return bool((datetime.now(UTC) - _as_utc(rows[0])).total_seconds() < delay)
+    delay = min(2 ** (n - ACCOUNT_LOCKOUT_FAILURES), ACCOUNT_LOCKOUT_MAX_DELAY_SECONDS)
+    return bool((datetime.now(UTC) - _as_utc(ultimo)).total_seconds() < delay)
 
 
 async def record_login_attempt(email: str, ip: str, success: bool, db: AsyncSession) -> None:

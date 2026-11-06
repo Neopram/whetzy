@@ -12,7 +12,10 @@ Versioning: [Semantic Versioning](https://semver.org/)
 - `check_lockout` suma ahora los fallos de la cuenta desde cualquier IP: a partir de 20 en 15 minutos, y desde el
   último acceso correcto, hay una espera que sube 1 s, 2 s, 4 s... con tope de 60 s. Antes solo contaba por pareja
   correo + IP, así que repartir los intentos entre IPs nunca bloqueaba. El tope y el umbral alto evitan que un
-  tercero deje fuera a la persona legítima más que unos segundos. El límite de peticiones por proceso sigue igual.
+  tercero deje fuera a la persona legítima. El intento que el bloqueo rechaza ya no se registra como fallo (no
+  comprobó ninguna contraseña), y una IP desde la que la cuenta entró bien en los últimos 30 días queda exenta del
+  bloqueo de cuenta. Residual: un tercero que siga intentando cada ~60 s mantiene el bloqueo para quien entre desde
+  una IP nueva. El límite de peticiones por proceso sigue igual.
 - Sin verificar: Postgres real, ni cuántos intentos legítimos fallidos suele hacer una persona. `/admin/security/lockouts`
   sigue listando solo parejas correo + IP: no muestra este bloqueo.
 
