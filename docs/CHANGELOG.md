@@ -5,6 +5,24 @@ Versioning: [Semantic Versioning](https://semver.org/)
 
 ---
 
+## [Unreleased] — 2026-11-06 (al alargar el lote de bienvenida, sus gastos caducan con él, Pg-3)
+
+**ES**
+
+- `ReferralService._extend_welcome` alarga a 90 días la caducidad del lote de bienvenida **y la de sus gastos**.
+  Un gasto hereda la caducidad de su lote para salir del saldo a la vez; alargar solo el lote dejaba el gasto con
+  los 30 días viejos, así que a los 30 días caducaba el gasto (negativo) y el lote seguía, y el saldo salía más
+  alto de lo que era.
+- Los lotes ya alargados antes de este cambio no se corrigen: sus gastos siguen con la caducidad vieja. Hace falta
+  una consulta de solo lectura para saber cuántos hay; no se ha ejecutado contra producción.
+
+**EN**
+
+- `_extend_welcome` now extends the welcome lot's spend rows together with the lot, so the balance is not
+  overstated once the original 30 days pass. Lots extended before this change are not repaired.
+
+---
+
 ## [Unreleased] — 2026-11-01 (nuevo endpoint GET /progress/activity)
 
 **ES**

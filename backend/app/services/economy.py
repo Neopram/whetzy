@@ -8,7 +8,7 @@ from collections.abc import Callable
 from datetime import UTC, datetime, timedelta
 from typing import Any
 
-from sqlalchemy import and_, delete, func, select
+from sqlalchemy import and_, delete, func, select, update
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.ext.asyncio import AsyncSession
 
@@ -466,6 +466,12 @@ class ReferralService:
                 expires = expires.replace(tzinfo=UTC)
             if expires is None or expires < full:
                 lot.expires_at = full
+                # Pg-3: un gasto hereda la caducidad de su lote para salir del saldo con él. Si solo
+                # se alarga el lote, a los 30 días el gasto (negativo) caduca y el lote sigue: el
+                # saldo sale más alto de lo que es.
+                await db.execute(
+                    update(CreditLedger).where(CreditLedger.lot_id == lot.id).values(expires_at=full)
+                )
 
     @staticmethod
     async def activate_ready_referrals(db: AsyncSession, now: datetime | None = None) -> int:
