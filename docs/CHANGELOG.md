@@ -183,6 +183,22 @@ Versioning: [Semantic Versioning](https://semver.org/)
 
 - Recipient addresses in email log lines are now masked (`p***@domain`) via `mask_email`; provider error text is
   logged with every address redacted, and the owner bootstrap prints a masked address.
+## [Unreleased] — 2026-11-06 (una carrera sobre un índice único no envenena la transacción, Pg-5)
+
+**ES**
+
+- `CreditsService.grant_credits` y `ReferralService.register_referral` insertan dentro de un savepoint. Dos peticiones
+  a la vez pasaban la comprobación previa y la segunda reventaba con `IntegrityError` en el `flush`, dejando
+  inservible la transacción de quien llamaba (un alta, un canje). Ahora la perdedora recoge la fila de la ganadora
+  (`grant_credits`) o devuelve `None` sin repetir los créditos de bienvenida (`register_referral`). Con el canje de
+  promociones (rama `promo-atomico`) cierra Pg-5.
+- La carrera se simula haciendo que la comprobación previa no vea la fila; no se reprodujo con concurrencia real ni
+  contra PostgreSQL.
+
+**EN**
+
+- `grant_credits` and `register_referral` now insert inside a savepoint, so losing a unique-index race returns the
+  winner's row (or `None`) instead of poisoning the caller's transaction.
 
 ---
 ## [Unreleased] — 2026-11-06 (evidencia de master y correcciones de docs)
