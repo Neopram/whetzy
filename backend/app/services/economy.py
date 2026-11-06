@@ -799,9 +799,12 @@ async def referral_program_loop(
             await asyncio.sleep(interval_seconds)
 
 
-
 class _PromoAgotado(Exception):
     """El código se quedó sin usos entre la comprobación y la reserva."""
+
+
+# Fragmentos del mensaje de la violación de unicidad del propio canje (Postgres da el nombre de la restricción; SQLite, las columnas).
+_CANJE_DUPLICADO = ("uq_user_promo", "promo_code_redemptions", "idempotency_key")
 
 
 class PromoCodeService:
@@ -913,7 +916,14 @@ class PromoCodeService:
                     )
                 )
                 await db.flush()
-        except (_PromoAgotado, IntegrityError):
+        except _PromoAgotado:
+            return None
+        except IntegrityError as exc:
+            # Solo la unicidad del propio canje (el mismo usuario en paralelo: `uq_user_promo` o la clave de
+            # idempotencia del libro) es «ya lo canjeó». Cualquier otra violación es un error real: se propaga.
+            if not any(m in str(exc.orig) for m in _CANJE_DUPLICADO):
+                raise
+            logger.info("promo %s: canje duplicado del mismo usuario, deshecho", code)
             return None
         await db.refresh(promo, ["current_uses"])
         return promo.credits

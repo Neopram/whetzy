@@ -102,3 +102,19 @@ async def test_un_canje_normal_sigue_funcionando_y_cuenta_un_uso(db_session: Asy
     assert await PromoCodeService.redeem_code(db_session, uuid4(), "OK000001") == 150
     await db_session.commit()
     assert await _uses_in_db(db_session, "OK000001") == 2
+
+
+@pytest.mark.asyncio
+async def test_un_error_de_integridad_ajeno_no_se_traga_en_silencio(db_session: AsyncSession, monkeypatch):
+    """Solo la unicidad del propio canje (misma persona en paralelo) vale como «no pasa nada»; otra violación
+    (clave foránea, un índice distinto) es un error real y debe verse, no convertirse en un 400."""
+    from sqlalchemy.exc import IntegrityError
+
+    await _promo(db_session, "FOREIGN1")
+
+    async def rota(*args, **kwargs):
+        raise IntegrityError("INSERT ...", {}, Exception("FOREIGN KEY constraint failed"))
+
+    monkeypatch.setattr(CreditsService, "grant_credits", rota)
+    with pytest.raises(IntegrityError):
+        await PromoCodeService.redeem_code(db_session, uuid4(), "FOREIGN1")
