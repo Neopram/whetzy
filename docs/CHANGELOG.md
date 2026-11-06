@@ -5,6 +5,25 @@ Versioning: [Semantic Versioning](https://semver.org/)
 
 ---
 
+## [Unreleased] — 2026-11-06 (el gasto de créditos bloquea al usuario, Pg-7)
+
+**ES**
+
+- `CreditsService.spend_fifo` pide el bloqueo de la fila del usuario (`SELECT ... FOR UPDATE`) antes de leer el
+  saldo. Dos gastos a la vez leían el mismo saldo y los dos escribían su asiento, con saldo negativo. Cuatro
+  servicios ya bloqueaban antes de llamar; el clawback de referidos no, y cualquier llamador nuevo tampoco. Pedirlo
+  de nuevo dentro de la misma transacción no espera.
+- **La carrera no se reprodujo**: SQLite no tiene concurrencia real ni `FOR UPDATE`. El test comprueba, compilando
+  con el dialecto de PostgreSQL, que el bloqueo se pide sobre el usuario que gasta y antes de leer el saldo.
+  Sin verificar contra Postgres real.
+
+**EN**
+
+- `CreditsService.spend_fifo` now takes the user-row lock before reading the balance, so two concurrent spends
+  serialise. The race itself was not reproduced (SQLite has no real concurrency); the test checks the lock is requested.
+
+---
+
 ## [Unreleased] — 2026-11-01 (nuevo endpoint GET /progress/activity)
 
 **ES**
