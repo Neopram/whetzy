@@ -1,0 +1,310 @@
+{
+  "questions": [
+    {
+      "id": "q020507001",
+      "skill_id": "sk020507",
+      "type": "mcq",
+      "difficulty_tier": "easy",
+      "question_es": "¿Qué hace el módulo `doctest` con los fragmentos de texto que parecen sesiones interactivas de Python?",
+      "question_en": "What does the `doctest` module do with pieces of text that look like interactive Python sessions?",
+      "options_es": [
+        "Los convierte en tests de unittest y los guarda en un fichero aparte",
+        "Solo revisa que la sintaxis sea válida, sin llegar a ejecutarlos",
+        "Los ejecuta y guarda lo que imprimen como nueva referencia",
+        "Los ejecuta y comprueba que producen exactamente la salida mostrada"
+      ],
+      "options_en": [
+        "It converts them into unittest tests and saves them in a separate file",
+        "It only checks that the syntax is valid, without running them",
+        "It runs them and stores what they print as the new reference",
+        "It runs them and checks that they produce exactly the output shown"
+      ],
+      "correct_index": 3,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "`doctest` busca texto con forma de sesión interactiva, ejecuta esas sesiones y comprueba que funcionan exactamente como se muestra. No genera tests de unittest ni actualiza la referencia: si lo que se imprime difiere de lo escrito, el ejemplo falla.",
+      "explanation_en": "`doctest` looks for text shaped like an interactive session, runs it and checks that it behaves exactly as shown. It does not turn the examples into unittest tests or refresh the reference output: if what is printed differs from what is written, the example fails.",
+      "source": "Python Docs — https://docs.python.org/3/library/doctest.html",
+      "expected_time_ms": 18000,
+      "tags": [
+        "doctest",
+        "docstrings",
+        "testing"
+      ]
+    },
+    {
+      "id": "q020507002",
+      "skill_id": "sk020507",
+      "type": "mcq",
+      "difficulty_tier": "hard",
+      "question_es": "`app.py` hace `from helpers import clean` y llama a `doctest.testmod()` en su bloque `__main__`. El docstring de `clean`, definida en `helpers.py`, tiene un ejemplo que fallaría. ¿Qué ocurre?",
+      "question_en": "`app.py` does `from helpers import clean` and calls `doctest.testmod()` in its `__main__` block. The docstring of `clean`, defined in `helpers.py`, has an example that would fail. What happens?",
+      "options_es": [
+        "No se detecta el fallo: solo se examinan docstrings de objetos que pertenecen a `app`",
+        "Se detecta el fallo, porque `clean` es alcanzable desde `app` al haberse importado",
+        "Se detecta el fallo, pero se cuenta aparte como prueba de un módulo importado",
+        "Falla toda la ejecución, porque doctest no admite funciones importadas que tengan ejemplos"
+      ],
+      "options_en": [
+        "The failure is not reported: only docstrings of objects belonging to `app` are searched",
+        "The failure is reported, because `clean` is reachable from `app` once it is imported",
+        "The failure is reported, but counted separately as a test of an imported module",
+        "The whole run fails, because doctest does not allow imported functions that contain examples"
+      ],
+      "correct_index": 0,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "`testmod` solo busca en docstrings de objetos que pertenecen al módulo `m`; `clean` pertenece a `helpers`, así que su ejemplo no se ejecuta desde `app`. Que sea accesible por nombre no basta: hay que ejecutar `testmod` sobre `helpers`.",
+      "explanation_en": "`testmod` only searches docstrings of objects that belong to module `m`; `clean` belongs to `helpers`, so its example does not run from `app`. Being reachable by name is not enough: you have to run `testmod` on `helpers`.",
+      "source": "Python Docs — https://docs.python.org/3/library/doctest.html",
+      "expected_time_ms": 70000,
+      "tags": [
+        "doctest",
+        "testmod",
+        "modulos"
+      ]
+    },
+    {
+      "id": "q020507003",
+      "skill_id": "sk020507",
+      "type": "mcq",
+      "difficulty_tier": "medium",
+      "question_es": "Un módulo define `LIMIT = 3` a nivel superior. El docstring de `f` contiene `>>> y = 5`, y el de `g` contiene `>>> LIMIT` y `>>> y`. ¿Qué ocurre al ejecutar `doctest.testmod()`?",
+      "question_en": "A module defines `LIMIT = 3` at top level. The docstring of `f` contains `>>> y = 5`, and the docstring of `g` contains `>>> LIMIT` and `>>> y`. What happens when `doctest.testmod()` runs?",
+      "options_es": [
+        "Ambos nombres se ven en `g`, porque todos los docstrings comparten un único espacio de nombres",
+        "`LIMIT` se ve en `g`, pero `y` da NameError: cada docstring parte de una copia de los globales",
+        "Ninguno de los dos se ve en `g`, porque los docstrings no pueden usar nombres del módulo",
+        "`y` se ve en `g`, pero `LIMIT` da NameError, porque los nombres de nivel superior quedan ocultos"
+      ],
+      "options_en": [
+        "Both names are visible in `g`, because all docstrings run in a single shared namespace",
+        "`LIMIT` is visible in `g`, but `y` raises NameError: each docstring gets a copy of globals",
+        "Neither is visible in `g`, because docstrings cannot use names defined in the module",
+        "`y` is visible in `g`, but `LIMIT` raises NameError, because top-level names are hidden from it"
+      ],
+      "correct_index": 1,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "Cada docstring recibe una copia superficial de los globales del módulo: ve `LIMIT`, pero no `y`, que quedó en el espacio del docstring de `f`. Lo tentador es creer que comparten un único espacio, pero un ejemplo no puede depender de lo definido en otro docstring.",
+      "explanation_en": "Each docstring gets a shallow copy of the module globals: it sees `LIMIT`, but not `y`, which stayed in the namespace of the docstring of `f`. It is tempting to think they share a single namespace, but an example cannot depend on what another docstring defined.",
+      "source": "Python Docs — https://docs.python.org/3/library/doctest.html",
+      "expected_time_ms": 35000,
+      "tags": [
+        "doctest",
+        "globals",
+        "contexto"
+      ]
+    },
+    {
+      "id": "q020507004",
+      "skill_id": "sk020507",
+      "type": "mcq",
+      "difficulty_tier": "medium",
+      "question_es": "Una función imprime `ok` con `print(\"ok\", file=sys.stderr)` dentro de un ejemplo cuya salida esperada es `ok`. ¿Cuál es el resultado?",
+      "question_en": "A function prints `ok` with `print(\"ok\", file=sys.stderr)` inside an example whose expected output is `ok`. What is the result?",
+      "options_es": [
+        "El ejemplo pasa, porque doctest captura stdout y stderr por igual",
+        "El ejemplo pasa solo si se activa la directiva `NORMALIZE_WHITESPACE`",
+        "El ejemplo falla: lo escrito en stderr no se captura y no hay salida",
+        "El ejemplo pasa solo si el módulo se ejecuta con el modificador `-v`"
+      ],
+      "options_en": [
+        "The example passes, because doctest captures stdout and stderr alike",
+        "The example passes only if the `NORMALIZE_WHITESPACE` directive is enabled for it",
+        "The example fails: what goes to stderr is not captured, so no output is seen",
+        "The example passes only if the module is run with the `-v` switch"
+      ],
+      "correct_index": 2,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "doctest captura la salida a stdout, pero no la de stderr, que va a la consola real; el ejemplo produce una salida vacía y no coincide con `ok`. `NORMALIZE_WHITESPACE` solo cambia cómo se comparan los blancos y `-v` solo añade detalle al informe.",
+      "explanation_en": "doctest captures output to stdout, but not to stderr, which goes to the real console; the example produces empty output and does not match `ok`. `NORMALIZE_WHITESPACE` only changes how whitespace is compared and `-v` only adds detail to the report.",
+      "source": "Python Docs — https://docs.python.org/3/library/doctest.html",
+      "expected_time_ms": 38000,
+      "tags": [
+        "doctest",
+        "stdout",
+        "stderr"
+      ]
+    },
+    {
+      "id": "q020507005",
+      "skill_id": "sk020507",
+      "type": "code_output",
+      "difficulty_tier": "hard",
+      "question_es": "¿Qué imprime este código?\n\n```python\nimport doctest\ntext = \"\"\"\n>>> print('a')\na\nb\n\nc\n\"\"\"\nex = doctest.DocTestParser().get_examples(text)\nprint(len(ex), repr(ex[0].want))\n```",
+      "question_en": "What does this code print?\n\n```python\nimport doctest\ntext = \"\"\"\n>>> print('a')\na\nb\n\nc\n\"\"\"\nex = doctest.DocTestParser().get_examples(text)\nprint(len(ex), repr(ex[0].want))\n```",
+      "options_es": [
+        "1 'a\\n'",
+        "1 'a\\nb\\n'",
+        "1 'a\\nb\\n\\nc\\n'",
+        "2 'a\\nb\\n'"
+      ],
+      "options_en": [
+        "1 'a\\n'",
+        "1 'a\\nb\\n'",
+        "1 'a\\nb\\n\\nc\\n'",
+        "2 'a\\nb\\n'"
+      ],
+      "correct_index": 1,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "La salida esperada empieza justo tras la línea `>>>` y se extiende hasta la primera línea en blanco, así que `want` vale `'a\\nb\\n'`. La `c` posterior queda fuera y no forma un segundo ejemplo, porque no hay otro `>>>`.",
+      "explanation_en": "The expected output starts right after the `>>>` line and extends to the first blank line, so `want` is `'a\\nb\\n'`. The later `c` is left out and is not a second example, because there is no other `>>>`.",
+      "source": "Python Docs — https://docs.python.org/3/library/doctest.html",
+      "expected_time_ms": 70000,
+      "tags": [
+        "doctest",
+        "salida-esperada",
+        "parser"
+      ]
+    },
+    {
+      "id": "q020507006",
+      "skill_id": "sk020507",
+      "type": "code_output",
+      "difficulty_tier": "expert",
+      "question_es": "¿Qué imprime este código?\n\n```python\nimport doctest\nsrc = \"\"\"\n>>> int(\"x\")\nTraceback (most recent call last):\n  File \"fake.py\", line 99\nValueError: invalid literal for int() with base 10: 'x'\n>>> {}[\"k\"]\nTraceback (most recent call last):\n    ...\nKeyError: 'key'\n\"\"\"\nt = doctest.DocTestParser().get_doctest(src, {}, \"t\", None, 0)\nr = doctest.DocTestRunner(verbose=False).run(t, out=lambda s: None)\nprint(r.failed, r.attempted)\n```",
+      "question_en": "What does this code print?\n\n```python\nimport doctest\nsrc = \"\"\"\n>>> int(\"x\")\nTraceback (most recent call last):\n  File \"fake.py\", line 99\nValueError: invalid literal for int() with base 10: 'x'\n>>> {}[\"k\"]\nTraceback (most recent call last):\n    ...\nKeyError: 'key'\n\"\"\"\nt = doctest.DocTestParser().get_doctest(src, {}, \"t\", None, 0)\nr = doctest.DocTestRunner(verbose=False).run(t, out=lambda s: None)\nprint(r.failed, r.attempted)\n```",
+      "options_es": [
+        "1 2",
+        "0 2",
+        "2 2",
+        "1 1"
+      ],
+      "options_en": [
+        "1 2",
+        "0 2",
+        "2 2",
+        "1 1"
+      ],
+      "correct_index": 0,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "doctest ignora la pila del traceback (aquí una línea inventada) y solo compara el tipo y el detalle de la excepción. El primer ejemplo pasa; el segundo falla porque el detalle real es `KeyError: 'k'` y no `'key'`, así que hay 1 fallo en 2 ejemplos.",
+      "explanation_en": "doctest ignores the traceback stack (here an invented line) and only compares the exception type and detail. The first example passes; the second fails because the real detail is `KeyError: 'k'`, not `'key'`, so there is 1 failure in 2 examples.",
+      "source": "Python Docs — https://docs.python.org/3/library/doctest.html",
+      "expected_time_ms": 105000,
+      "tags": [
+        "doctest",
+        "excepciones",
+        "traceback"
+      ]
+    },
+    {
+      "id": "q020507007",
+      "skill_id": "sk020507",
+      "type": "true_false",
+      "difficulty_tier": "medium",
+      "question_es": "Un comentario `# doctest: +ELLIPSIS` activa la opción ELLIPSIS para todos los ejemplos posteriores del mismo docstring.",
+      "question_en": "A `# doctest: +ELLIPSIS` comment enables the ELLIPSIS option for all later examples in the same docstring.",
+      "options_es": [
+        "Verdadero",
+        "Falso"
+      ],
+      "options_en": [
+        "True",
+        "False"
+      ],
+      "correct_index": 1,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "Falso. Una directiva modifica el comportamiento de doctest solo para el ejemplo en el que aparece; para cambiar el valor por defecto hay que pasar las opciones a las funciones que ejecutan los doctests.",
+      "explanation_en": "False. A directive changes doctest's behavior only for the example it appears in; to change the default you have to pass the options to the functions that run the doctests.",
+      "source": "Python Docs — https://docs.python.org/3/library/doctest.html",
+      "expected_time_ms": 28000,
+      "tags": [
+        "doctest",
+        "directivas",
+        "ellipsis"
+      ]
+    },
+    {
+      "id": "q020507008",
+      "skill_id": "sk020507",
+      "type": "code_output",
+      "difficulty_tier": "medium",
+      "question_es": "¿Qué imprime este programa?\n\n```python\nimport doctest\nsrc = \"\"\"\n>>> 1 / 0  # doctest: +SKIP\n\"\"\"\nt = doctest.DocTestParser().get_doctest(src, {}, \"t\", None, 0)\nr = doctest.DocTestRunner(verbose=False).run(t, out=lambda s: None)\nprint(r.failed)\n```",
+      "question_en": "What does this program print?\n\n```python\nimport doctest\nsrc = \"\"\"\n>>> 1 / 0  # doctest: +SKIP\n\"\"\"\nt = doctest.DocTestParser().get_doctest(src, {}, \"t\", None, 0)\nr = doctest.DocTestRunner(verbose=False).run(t, out=lambda s: None)\nprint(r.failed)\n```",
+      "options_es": [
+        "0",
+        "1",
+        "ZeroDivisionError",
+        "None"
+      ],
+      "options_en": [
+        "0",
+        "1",
+        "ZeroDivisionError",
+        "None"
+      ],
+      "correct_index": 0,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "`SKIP` hace que el ejemplo no se ejecute, así que la división por cero nunca ocurre y no hay fallos. Con `ELLIPSIS` el ejemplo sí se ejecutaría, levantaría ZeroDivisionError sin traceback esperado y contaría como fallo (se imprimiría 1).",
+      "explanation_en": "`SKIP` makes the example not run, so the division by zero never happens and there are no failures. With `ELLIPSIS` the example would run, raise ZeroDivisionError with no traceback expected and count as a failure (it would print 1).",
+      "source": "Python Docs — https://docs.python.org/3/library/doctest.html",
+      "expected_time_ms": 42000,
+      "tags": [
+        "doctest",
+        "skip",
+        "directivas"
+      ]
+    },
+    {
+      "id": "q020507009",
+      "skill_id": "sk020507",
+      "type": "code_output",
+      "difficulty_tier": "hard",
+      "question_es": "¿Qué imprime este programa?\n\n```python\nimport doctest\nsrc = \"\"\"\n>>> ran.append(print(\"a   b\\\\nc\"))  # doctest: +NORMALIZE_WHITESPACE\na b c\n\"\"\"\ng = {\"ran\": []}\nt = doctest.DocTestParser().get_doctest(src, g, \"t\", None, 0)\nr = doctest.DocTestRunner(verbose=False).run(t, out=lambda s: None)\nprint(r.failed, r.attempted, len(g[\"ran\"]))\n```",
+      "question_en": "What does this program print?\n\n```python\nimport doctest\nsrc = \"\"\"\n>>> ran.append(print(\"a   b\\\\nc\"))  # doctest: +NORMALIZE_WHITESPACE\na b c\n\"\"\"\ng = {\"ran\": []}\nt = doctest.DocTestParser().get_doctest(src, g, \"t\", None, 0)\nr = doctest.DocTestRunner(verbose=False).run(t, out=lambda s: None)\nprint(r.failed, r.attempted, len(g[\"ran\"]))\n```",
+      "options_es": [
+        "1 1 1",
+        "0 1 0",
+        "1 1 0",
+        "0 1 1"
+      ],
+      "options_en": [
+        "1 1 1",
+        "0 1 0",
+        "1 1 0",
+        "0 1 1"
+      ],
+      "correct_index": 3,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "`NORMALIZE_WHITESPACE` trata cualquier secuencia de blancos y saltos de línea como equivalente a otra, así que `a   b\\nc` coincide con `a b c` y el ejemplo se ejecuta una vez. `SKIP` evitaría el fallo, pero no ejecuta el ejemplo y el último número sería 0; `ELLIPSIS` no sirve, porque sin `...` la comparación sigue siendo literal.",
+      "explanation_en": "`NORMALIZE_WHITESPACE` treats any sequence of blanks and line breaks as equal to any other, so `a   b\\nc` matches `a b c` and the example runs once. `SKIP` would avoid the failure but never runs the example, so the last number would be 0; `ELLIPSIS` does not help, because without `...` the comparison stays literal.",
+      "source": "Python Docs — https://docs.python.org/3/library/doctest.html",
+      "expected_time_ms": 75000,
+      "tags": [
+        "doctest",
+        "whitespace",
+        "directivas"
+      ]
+    },
+    {
+      "id": "q020507010",
+      "skill_id": "sk020507",
+      "type": "fill_blank",
+      "difficulty_tier": "easy",
+      "question_es": "Ejecutas `python M.py ___` para que doctest imprima un informe detallado de todos los ejemplos probados.",
+      "question_en": "You run `python M.py ___` so that doctest prints a detailed report of all the examples tried.",
+      "options_es": null,
+      "options_en": null,
+      "correct_index": null,
+      "correct_answer_es": "-v",
+      "correct_answer_en": "-v",
+      "explanation_es": "El modificador `-v` (verbose) hace que doctest imprima un informe detallado de cada ejemplo probado. Sin él, un módulo cuyos ejemplos pasan no muestra nada, y ese silencio se confunde a veces con que no se ha ejecutado.",
+      "explanation_en": "The `-v` (verbose) switch makes doctest print a detailed report of every example tried. Without it, a module whose examples pass shows nothing, and that silence is sometimes mistaken for the tests not having run.",
+      "source": "Python Docs — https://docs.python.org/3/library/doctest.html",
+      "expected_time_ms": 20000,
+      "tags": [
+        "doctest",
+        "verbose",
+        "linea-de-comandos"
+      ]
+    }
+  ]
+}

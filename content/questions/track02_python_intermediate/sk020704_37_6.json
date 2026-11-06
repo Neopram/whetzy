@@ -1,0 +1,310 @@
+{
+  "questions": [
+    {
+      "id": "q020704001",
+      "skill_id": "sk020704",
+      "type": "mcq",
+      "difficulty_tier": "easy",
+      "question_es": "En un patrón de `glob.glob`, ¿qué fragmento coincide solo con el carácter literal `?` y no con cualquier carácter?",
+      "question_en": "In a `glob.glob` pattern, which fragment matches only the literal `?` character and not any character?",
+      "options_es": [
+        "`?`",
+        "`\\?`",
+        "`{?}`",
+        "`[?]`"
+      ],
+      "options_en": [
+        "`?`",
+        "`\\?`",
+        "`{?}`",
+        "`[?]`"
+      ],
+      "correct_index": 3,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "Para buscar un metacarácter de forma literal se envuelve entre corchetes, así que `[?]` solo coincide con un signo de interrogación. Un `?` suelto es un comodín que acepta cualquier carácter, y la barra invertida no sirve como escape en estos patrones.",
+      "explanation_en": "To match a meta-character literally you wrap it in brackets, so `[?]` matches only a question mark. A bare `?` is a wildcard that accepts any character, and the backslash does not work as an escape in these patterns.",
+      "source": "Python Docs — https://docs.python.org/3/library/glob.html",
+      "expected_time_ms": 20000,
+      "tags": [
+        "glob",
+        "wildcards",
+        "escape"
+      ]
+    },
+    {
+      "id": "q020704002",
+      "skill_id": "sk020704",
+      "type": "mcq",
+      "difficulty_tier": "medium",
+      "question_es": "Imprimes `Path('.').glob('*.py')` en dos máquinas y los archivos salen en distinto orden. ¿Qué corrige el problema?",
+      "question_en": "You print `Path('.').glob('*.py')` on two machines and the files come out in a different order. What fixes the problem?",
+      "options_es": [
+        "Ordenar el resultado con `sorted`, porque el orden no está garantizado",
+        "Pasar `case_sensitive=True`, porque ese argumento fija el orden alfabético",
+        "Cambiar a `rglob`, porque ese método recorre los archivos en orden",
+        "Convertir cada ruta a `str`, porque así se devuelven ya ordenadas"
+      ],
+      "options_en": [
+        "Sort the result with `sorted`, because the order is not guaranteed",
+        "Pass `case_sensitive=True`, because that argument fixes the alphabetical order",
+        "Switch to `rglob`, because that method walks the files in order",
+        "Convert each path to `str`, because they are then returned already sorted"
+      ],
+      "correct_index": 0,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "La documentación avisa de que las rutas se devuelven sin un orden concreto y que, si lo necesitas, debes ordenar el resultado. `case_sensitive` solo cambia cómo se comparan las mayúsculas, y `rglob` tampoco ordena nada.",
+      "explanation_en": "The documentation warns that paths come back in no particular order and that you must sort the result if you need one. `case_sensitive` only changes how letter case is compared, and `rglob` does not sort anything either.",
+      "source": "Python Docs — https://docs.python.org/3/library/pathlib.html",
+      "expected_time_ms": 30000,
+      "tags": [
+        "pathlib",
+        "glob",
+        "orden"
+      ]
+    },
+    {
+      "id": "q020704003",
+      "skill_id": "sk020704",
+      "type": "mcq",
+      "difficulty_tier": "medium",
+      "question_es": "Un directorio contiene `card.gif` y `.card.gif`. ¿Qué devuelven `glob.glob('*.gif')` y `Path('.').glob('*.gif')` sin argumentos extra?",
+      "question_en": "A directory contains `card.gif` and `.card.gif`. What do `glob.glob('*.gif')` and `Path('.').glob('*.gif')` return with no extra arguments?",
+      "options_es": [
+        "Ambas devuelven solo `card.gif`",
+        "`glob.glob` devuelve solo `card.gif`; `Path.glob` devuelve los dos archivos",
+        "`glob.glob` devuelve los dos archivos; `Path.glob` devuelve solo `card.gif`",
+        "Ambas devuelven los dos archivos porque `*` cubre el punto"
+      ],
+      "options_en": [
+        "Both return only `card.gif`",
+        "`glob.glob` returns only `card.gif`; `Path.glob` returns both files",
+        "`glob.glob` returns both files; `Path.glob` returns only `card.gif`",
+        "Both return both files because `*` covers the leading dot"
+      ],
+      "correct_index": 1,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "En pathlib los archivos que empiezan por punto no son especiales, así que `Path.glob` también encuentra `.card.gif`. El módulo `glob` los oculta salvo que el patrón empiece por punto o actives `include_hidden`.",
+      "explanation_en": "In pathlib, files beginning with a dot are not special, so `Path.glob` also finds `.card.gif`. The `glob` module hides them unless the pattern starts with a dot or you enable `include_hidden`.",
+      "source": "Python Docs — https://docs.python.org/3/library/pathlib.html",
+      "expected_time_ms": 35000,
+      "tags": [
+        "glob",
+        "pathlib",
+        "ocultos"
+      ]
+    },
+    {
+      "id": "q020704004",
+      "skill_id": "sk020704",
+      "type": "mcq",
+      "difficulty_tier": "hard",
+      "question_es": "¿Qué devuelve `PurePosixPath('foo/..').parent`?",
+      "question_en": "What does `PurePosixPath('foo/..').parent` return?",
+      "options_es": [
+        "PurePosixPath('..')",
+        "PurePosixPath('.')",
+        "PurePosixPath('foo')",
+        "PurePosixPath('foo/..')"
+      ],
+      "options_en": [
+        "PurePosixPath('..')",
+        "PurePosixPath('.')",
+        "PurePosixPath('foo')",
+        "PurePosixPath('foo/..')"
+      ],
+      "correct_index": 2,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "`parent` es una operación puramente léxica: solo quita el último componente, sea cual sea, y deja `foo`. No interpreta `..` como «subir un nivel», que habría dado `.`; para eso haría falta resolver la ruta antes.",
+      "explanation_en": "`parent` is a purely lexical operation: it just drops the last component, whatever it is, leaving `foo`. It does not treat `..` as \"go up one level\", which would have given `.`; you would need to resolve the path first.",
+      "source": "Python Docs — https://docs.python.org/3/library/pathlib.html",
+      "expected_time_ms": 60000,
+      "tags": [
+        "pathlib",
+        "parent",
+        "purepath"
+      ]
+    },
+    {
+      "id": "q020704005",
+      "skill_id": "sk020704",
+      "type": "true_false",
+      "difficulty_tier": "hard",
+      "question_es": "`PurePosixPath('/etc') / '/tmp'` produce `PurePosixPath('/etc/tmp')`.",
+      "question_en": "`PurePosixPath('/etc') / '/tmp'` produces `PurePosixPath('/etc/tmp')`.",
+      "options_es": [
+        "Verdadero",
+        "Falso"
+      ],
+      "options_en": [
+        "True",
+        "False"
+      ],
+      "correct_index": 1,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "Falso. Si el operando de la derecha es una ruta absoluta, la ruta anterior se ignora, así que el resultado es `PurePosixPath('/tmp')`. Es el mismo comportamiento que `os.path.join`.",
+      "explanation_en": "False. When the right-hand operand is an absolute path, the previous path is ignored, so the result is `PurePosixPath('/tmp')`. It is the same behaviour as `os.path.join`.",
+      "source": "Python Docs — https://docs.python.org/3/library/pathlib.html",
+      "expected_time_ms": 50000,
+      "tags": [
+        "pathlib",
+        "operador",
+        "rutas"
+      ]
+    },
+    {
+      "id": "q020704006",
+      "skill_id": "sk020704",
+      "type": "code_output",
+      "difficulty_tier": "medium",
+      "question_es": "¿Qué imprime el siguiente código?\n\n```python\nfrom pathlib import PurePosixPath\np = PurePosixPath(\"backup/data.tar.gz\")\nprint(p.with_suffix(\".zip\"))\n```",
+      "question_en": "What does the following code print?\n\n```python\nfrom pathlib import PurePosixPath\np = PurePosixPath(\"backup/data.tar.gz\")\nprint(p.with_suffix(\".zip\"))\n```",
+      "options_es": [
+        "backup/data.zip",
+        "backup/data.tar.zip",
+        "backup/data.tar.gz.zip",
+        "backup/data.tar.gz"
+      ],
+      "options_en": [
+        "backup/data.zip",
+        "backup/data.tar.zip",
+        "backup/data.tar.gz.zip",
+        "backup/data.tar.gz"
+      ],
+      "correct_index": 1,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "`with_suffix` devuelve una ruta nueva con el sufijo cambiado, y el sufijo es solo la última porción tras un punto, `.gz`. Por eso `.tar` se conserva y queda `backup/data.tar.zip`; quitar ambas extensiones sería el error tentador.",
+      "explanation_en": "`with_suffix` returns a new path with the suffix changed, and the suffix is only the last dot-separated portion, `.gz`. So `.tar` stays and the result is `backup/data.tar.zip`; dropping both extensions is the tempting mistake.",
+      "source": "Python Docs — https://docs.python.org/3/library/pathlib.html",
+      "expected_time_ms": 40000,
+      "tags": [
+        "pathlib",
+        "with_suffix",
+        "suffix"
+      ]
+    },
+    {
+      "id": "q020704007",
+      "skill_id": "sk020704",
+      "type": "code_output",
+      "difficulty_tier": "expert",
+      "question_es": "¿Qué imprime el siguiente código?\n\n```python\nimport glob\nimport tempfile\nfrom pathlib import Path\nwith tempfile.TemporaryDirectory() as d:\n    r = Path(d)\n    (r / \"sub\").mkdir()\n    for n in (\"a.txt\", \"sub/b.txt\"):\n        (r / n).write_text(\"x\")\n    one = sorted(glob.glob(\"**/*.txt\", root_dir=d))\n    two = sorted(glob.glob(\"**/*.txt\", root_dir=d, recursive=True))\n    print(one, two)\n```",
+      "question_en": "What does the following code print?\n\n```python\nimport glob\nimport tempfile\nfrom pathlib import Path\nwith tempfile.TemporaryDirectory() as d:\n    r = Path(d)\n    (r / \"sub\").mkdir()\n    for n in (\"a.txt\", \"sub/b.txt\"):\n        (r / n).write_text(\"x\")\n    one = sorted(glob.glob(\"**/*.txt\", root_dir=d))\n    two = sorted(glob.glob(\"**/*.txt\", root_dir=d, recursive=True))\n    print(one, two)\n```",
+      "options_es": [
+        "['sub/b.txt'] ['a.txt', 'sub/b.txt']",
+        "['a.txt', 'sub/b.txt'] ['a.txt', 'sub/b.txt']",
+        "[] ['a.txt', 'sub/b.txt']",
+        "['sub/b.txt'] ['sub/b.txt']"
+      ],
+      "options_en": [
+        "['sub/b.txt'] ['a.txt', 'sub/b.txt']",
+        "['a.txt', 'sub/b.txt'] ['a.txt', 'sub/b.txt']",
+        "[] ['a.txt', 'sub/b.txt']",
+        "['sub/b.txt'] ['sub/b.txt']"
+      ],
+      "correct_index": 0,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "Sin `recursive=True`, `**` se comporta como un `*` normal y exige exactamente un directorio intermedio, por eso solo aparece `sub/b.txt`. Con `recursive=True` coincide con cero o más directorios y entonces también entra `a.txt`.",
+      "explanation_en": "Without `recursive=True`, `**` behaves like a plain `*` and requires exactly one intermediate directory, so only `sub/b.txt` shows up. With `recursive=True` it matches zero or more directories, so `a.txt` is included as well.",
+      "source": "Python Docs — https://docs.python.org/3/library/glob.html",
+      "expected_time_ms": 100000,
+      "tags": [
+        "glob",
+        "recursive",
+        "tempfile"
+      ]
+    },
+    {
+      "id": "q020704008",
+      "skill_id": "sk020704",
+      "type": "code_output",
+      "difficulty_tier": "hard",
+      "question_es": "¿Qué imprime este programa?\n\n```python\nimport tempfile\nfrom pathlib import Path\nwith tempfile.TemporaryDirectory() as d:\n    root = Path(d)\n    (root / \"pkg\").mkdir()\n    for n in (\"run.py\", \"pkg/util.py\", \"pkg/notes.txt\"):\n        (root / n).write_text(\"\")\n    found = sorted(str(x.relative_to(root)) for x in root.glob(\"**/*.py\"))\n    print(found)\n```",
+      "question_en": "What does this program print?\n\n```python\nimport tempfile\nfrom pathlib import Path\nwith tempfile.TemporaryDirectory() as d:\n    root = Path(d)\n    (root / \"pkg\").mkdir()\n    for n in (\"run.py\", \"pkg/util.py\", \"pkg/notes.txt\"):\n        (root / n).write_text(\"\")\n    found = sorted(str(x.relative_to(root)) for x in root.glob(\"**/*.py\"))\n    print(found)\n```",
+      "options_es": [
+        "['pkg/util.py', 'run.py']",
+        "['run.py']",
+        "['pkg/notes.txt', 'pkg/util.py', 'run.py']",
+        "['pkg/util.py']"
+      ],
+      "options_en": [
+        "['pkg/util.py', 'run.py']",
+        "['run.py']",
+        "['pkg/notes.txt', 'pkg/util.py', 'run.py']",
+        "['pkg/util.py']"
+      ],
+      "correct_index": 0,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "En pathlib, `**` siempre es recursivo y admite cero directorios, así que `**/*.py` encuentra tanto `run.py` como `pkg/util.py`. Con `*.py` solo saldría `run.py`, y con `*/*.py` solo `pkg/util.py`.",
+      "explanation_en": "In pathlib, `**` is always recursive and allows zero directories, so `**/*.py` finds both `run.py` and `pkg/util.py`. With `*.py` only `run.py` would appear, and with `*/*.py` only `pkg/util.py`.",
+      "source": "Python Docs — https://docs.python.org/3/library/pathlib.html",
+      "expected_time_ms": 75000,
+      "tags": [
+        "pathlib",
+        "glob",
+        "recursivo"
+      ]
+    },
+    {
+      "id": "q020704009",
+      "skill_id": "sk020704",
+      "type": "code_output",
+      "difficulty_tier": "medium",
+      "question_es": "¿Qué imprime este programa?\n\n```python\nfrom pathlib import PurePosixPath\np = PurePosixPath(\"/usr/bin/python3\")\nprint(p.parts)\n```",
+      "question_en": "What does this program print?\n\n```python\nfrom pathlib import PurePosixPath\np = PurePosixPath(\"/usr/bin/python3\")\nprint(p.parts)\n```",
+      "options_es": [
+        "('usr', 'bin', 'python3')",
+        "['/', 'usr', 'bin', 'python3']",
+        "('/usr', 'bin', 'python3')",
+        "('/', 'usr', 'bin', 'python3')"
+      ],
+      "options_en": [
+        "('usr', 'bin', 'python3')",
+        "['/', 'usr', 'bin', 'python3']",
+        "('/usr', 'bin', 'python3')",
+        "('/', 'usr', 'bin', 'python3')"
+      ],
+      "correct_index": 3,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "`parts` devuelve una tupla con los componentes de la ruta, y la raíz `/` cuenta como el primero. Atributos como `parent` o `name` devuelven una sola ruta o cadena, no una tupla.",
+      "explanation_en": "`parts` returns a tuple with the path's components, and the root `/` counts as the first one. Attributes such as `parent` or `name` return a single path or string, not a tuple.",
+      "source": "Python Docs — https://docs.python.org/3/library/pathlib.html",
+      "expected_time_ms": 45000,
+      "tags": [
+        "pathlib",
+        "parts",
+        "purepath"
+      ]
+    },
+    {
+      "id": "q020704010",
+      "skill_id": "sk020704",
+      "type": "fill_blank",
+      "difficulty_tier": "easy",
+      "question_es": "Para que `glob.glob` deje que los comodines coincidan con segmentos que empiezan por punto, hay que pasar `___=True`.",
+      "question_en": "For `glob.glob` to let wildcards match path segments that begin with a dot, you must pass `___=True`.",
+      "options_es": null,
+      "options_en": null,
+      "correct_index": null,
+      "correct_answer_es": "include_hidden",
+      "correct_answer_en": "include_hidden",
+      "explanation_es": "El parámetro `include_hidden` permite que los comodines coincidan con segmentos que empiezan por punto. `recursive`, en cambio, solo controla el significado de `**`.",
+      "explanation_en": "The `include_hidden` parameter lets wildcards match path segments that begin with a dot. `recursive`, by contrast, only controls what `**` means.",
+      "source": "Python Docs — https://docs.python.org/3/library/glob.html",
+      "expected_time_ms": 20000,
+      "tags": [
+        "glob",
+        "include_hidden",
+        "ocultos"
+      ]
+    }
+  ]
+}

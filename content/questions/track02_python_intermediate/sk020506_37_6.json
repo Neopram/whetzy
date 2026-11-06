@@ -1,0 +1,310 @@
+{
+  "questions": [
+    {
+      "id": "q020506001",
+      "skill_id": "sk020506",
+      "type": "mcq",
+      "difficulty_tier": "easy",
+      "question_es": "En una subclase de unittest.TestCase, ¿qué métodos trata el ejecutor como pruebas?",
+      "question_en": "In a subclass of unittest.TestCase, which methods does the test runner treat as tests?",
+      "options_es": [
+        "Los marcados con el decorador @unittest.test",
+        "Los que no reciben más argumentos que self",
+        "Los cuyo nombre empieza por las letras test",
+        "Los definidos después de setUp en la clase"
+      ],
+      "options_en": [
+        "Those carrying the @unittest.test decorator",
+        "Those that accept no arguments except self",
+        "Those with a name that starts with test",
+        "Those defined after setUp in the class"
+      ],
+      "correct_index": 2,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "El ejecutor distingue las pruebas por convención de nombres: cualquier método que empiece por test se ejecuta. Un decorador o la posición en la clase no importan, así que un método llamado check_total se ignoraría.",
+      "explanation_en": "The runner tells tests apart by naming convention: any method whose name starts with test is run. A decorator or the position in the class does not matter, so a method called check_total would be ignored.",
+      "source": "Python Docs — https://docs.python.org/3/library/unittest.html",
+      "expected_time_ms": 18000,
+      "tags": [
+        "unittest",
+        "testcase",
+        "naming"
+      ]
+    },
+    {
+      "id": "q020506002",
+      "skill_id": "sk020506",
+      "type": "mcq",
+      "difficulty_tier": "medium",
+      "question_es": "El método setUp de una prueba lanza ValueError. ¿Cómo clasifica unittest ese resultado?",
+      "question_en": "A test's setUp method raises ValueError. How does unittest classify that result?",
+      "options_es": [
+        "Como un fallo, porque el fixture forma parte de la prueba",
+        "Como una prueba omitida, porque no se pudo preparar",
+        "Como una prueba superada, porque ninguna aserción se violó",
+        "Como un error, que es una categoría distinta de un fallo"
+      ],
+      "options_en": [
+        "As a failure, because the fixture is part of the test",
+        "As a skipped test, since it could not be set up",
+        "As a passed test, since no assertion was violated",
+        "As an error, which is a category apart from failure"
+      ],
+      "correct_index": 3,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "Salvo AssertionError y SkipTest, cualquier excepción de setUp se considera un error, no un fallo. Un fallo queda reservado para aserciones que no se cumplen; una excepción inesperada en la preparación es otra categoría.",
+      "explanation_en": "Except for AssertionError and SkipTest, any exception from setUp is counted as an error, not a failure. A failure is reserved for assertions that do not hold; an unexpected exception during preparation is a different category.",
+      "source": "Python Docs — https://docs.python.org/3/library/unittest.html",
+      "expected_time_ms": 32000,
+      "tags": [
+        "unittest",
+        "setup",
+        "errors"
+      ]
+    },
+    {
+      "id": "q020506003",
+      "skill_id": "sk020506",
+      "type": "mcq",
+      "difficulty_tier": "medium",
+      "question_es": "Una clase define, en este orden, test_zeta, test_alpha y test_mid. ¿En qué orden las ejecuta el cargador por defecto?",
+      "question_en": "A class defines test_zeta, test_alpha and test_mid, in that order. In what order does the default loader run them?",
+      "options_es": [
+        "test_alpha, test_mid, test_zeta, orden alfabético del nombre",
+        "test_zeta, test_alpha, test_mid, por orden de definición",
+        "test_zeta, test_mid, test_alpha, por orden alfabético inverso",
+        "En un orden distinto en cada ejecución del módulo"
+      ],
+      "options_en": [
+        "test_alpha, test_mid, test_zeta, sorted by method name",
+        "test_zeta, test_alpha, test_mid, in definition order",
+        "test_zeta, test_mid, test_alpha, in reverse alphabetical order",
+        "In a different order on every run of the module"
+      ],
+      "correct_index": 0,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "El orden se obtiene ordenando los nombres de los métodos con el orden normal de las cadenas, no según su posición en el fichero. Por eso una prueba no debe depender de que otra haya corrido antes.",
+      "explanation_en": "The order comes from sorting the method names with the normal string ordering, not from their position in the file. That is why a test must never depend on another one having run first.",
+      "source": "Python Docs — https://docs.python.org/3/library/unittest.html",
+      "expected_time_ms": 30000,
+      "tags": [
+        "unittest",
+        "orden",
+        "loader"
+      ]
+    },
+    {
+      "id": "q020506004",
+      "skill_id": "sk020506",
+      "type": "mcq",
+      "difficulty_tier": "hard",
+      "question_es": "El método setUpClass de una clase lanza una excepción. ¿Qué ocurre con las pruebas de esa clase y con tearDownClass?",
+      "question_en": "A class's setUpClass method raises an exception. What happens to that class's tests and to tearDownClass?",
+      "options_es": [
+        "Cada prueba se ejecuta igualmente y tearDownClass corre al final",
+        "Las pruebas de la clase no se ejecutan y tearDownClass tampoco",
+        "Las pruebas no se ejecutan, pero tearDownClass sí corre para limpiar",
+        "Solo se ejecuta la primera prueba y el resto se omite"
+      ],
+      "options_en": [
+        "Each test runs anyway and tearDownClass runs at the end",
+        "No test of the class runs and tearDownClass is skipped too",
+        "The tests are not run, but tearDownClass still runs to clean up",
+        "Only the first test runs and the rest are skipped"
+      ],
+      "correct_index": 1,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "Si setUpClass falla, la clase entera queda sin ejecutar y tampoco se llama a tearDownClass. La opción de que sí limpie es tentadora por analogía con tearDown, pero aquí la preparación nunca se completó.",
+      "explanation_en": "If setUpClass fails, the whole class goes unrun and tearDownClass is not called either. The option where it still cleans up is tempting by analogy with tearDown, but here the preparation never completed.",
+      "source": "Python Docs — https://docs.python.org/3/library/unittest.html",
+      "expected_time_ms": 55000,
+      "tags": [
+        "unittest",
+        "setupclass",
+        "fixtures"
+      ]
+    },
+    {
+      "id": "q020506005",
+      "skill_id": "sk020506",
+      "type": "code_output",
+      "difficulty_tier": "hard",
+      "question_es": "¿Qué imprime este programa?\n\n```python\nimport unittest\n\nlog = []\n\nclass T(unittest.TestCase):\n    def setUp(self):\n        log.append(\"set\")\n    def tearDown(self):\n        log.append(\"tear\")\n    def test_x(self):\n        log.append(\"run\")\n        raise ValueError\n\nr = unittest.TestResult()\nT(\"test_x\").run(r)\nprint(log, len(r.errors), len(r.failures))\n```",
+      "question_en": "What does this program print?\n\n```python\nimport unittest\n\nlog = []\n\nclass T(unittest.TestCase):\n    def setUp(self):\n        log.append(\"set\")\n    def tearDown(self):\n        log.append(\"tear\")\n    def test_x(self):\n        log.append(\"run\")\n        raise ValueError\n\nr = unittest.TestResult()\nT(\"test_x\").run(r)\nprint(log, len(r.errors), len(r.failures))\n```",
+      "options_es": [
+        "['set', 'run', 'tear'] 1 0",
+        "['set', 'run'] 1 0",
+        "['set', 'run', 'tear'] 0 1",
+        "['set', 'run'] 0 1"
+      ],
+      "options_en": [
+        "['set', 'run', 'tear'] 1 0",
+        "['set', 'run'] 1 0",
+        "['set', 'run', 'tear'] 0 1",
+        "['set', 'run'] 0 1"
+      ],
+      "correct_index": 0,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "tearDown se ejecuta aunque el método de prueba lance una excepción, siempre que setUp haya funcionado, así que el registro termina en 'tear'. Un ValueError no es una aserción fallida: se cuenta como error (1) y no como fallo (0).",
+      "explanation_en": "tearDown runs even when the test method raises, as long as setUp succeeded, so the log ends with 'tear'. A ValueError is not a failed assertion: it counts as an error (1), not a failure (0).",
+      "source": "Python Docs — https://docs.python.org/3/library/unittest.html",
+      "expected_time_ms": 60000,
+      "tags": [
+        "unittest",
+        "teardown",
+        "errors"
+      ]
+    },
+    {
+      "id": "q020506006",
+      "skill_id": "sk020506",
+      "type": "code_output",
+      "difficulty_tier": "expert",
+      "question_es": "¿Qué imprime este programa?\n\n```python\nimport unittest\n\nclass T(unittest.TestCase):\n    def test_even(self):\n        for i in range(0, 6):\n            with self.subTest(i=i):\n                self.assertEqual(i % 2, 0)\n\nr = unittest.TestResult()\nT(\"test_even\").run(r)\nprint(r.testsRun, len(r.failures))\n```",
+      "question_en": "What does this program print?\n\n```python\nimport unittest\n\nclass T(unittest.TestCase):\n    def test_even(self):\n        for i in range(0, 6):\n            with self.subTest(i=i):\n                self.assertEqual(i % 2, 0)\n\nr = unittest.TestResult()\nT(\"test_even\").run(r)\nprint(r.testsRun, len(r.failures))\n```",
+      "options_es": [
+        "6 3",
+        "1 1",
+        "3 3",
+        "1 3"
+      ],
+      "options_en": [
+        "6 3",
+        "1 1",
+        "3 3",
+        "1 3"
+      ],
+      "correct_index": 3,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "Hay un solo método de prueba, así que testsRun vale 1. Con subTest el bucle no se detiene en el primer fallo: fallan i=1, i=3 e i=5, y cada uno se registra por separado (3). Sin subTest habría 1 fallo, porque la ejecución pararía en i=1.",
+      "explanation_en": "There is a single test method, so testsRun is 1. With subTest the loop does not stop at the first failure: i=1, i=3 and i=5 fail and each is recorded separately (3). Without subTest there would be 1 failure, since execution would stop at i=1.",
+      "source": "Python Docs — https://docs.python.org/3/library/unittest.html",
+      "expected_time_ms": 100000,
+      "tags": [
+        "unittest",
+        "subtest",
+        "resultados"
+      ]
+    },
+    {
+      "id": "q020506007",
+      "skill_id": "sk020506",
+      "type": "true_false",
+      "difficulty_tier": "easy",
+      "question_es": "Según la documentación de unittest, los fixtures compartidos (como setUpClass) rompen el aislamiento entre pruebas, por lo que deben usarse con cuidado.",
+      "question_en": "According to the unittest documentation, shared fixtures (such as setUpClass) break test isolation, so they should be used with care.",
+      "options_es": [
+        "Verdadero",
+        "Falso"
+      ],
+      "options_en": [
+        "True",
+        "False"
+      ],
+      "correct_index": 0,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "Verdadero. Al compartir estado entre varias pruebas, una puede afectar a otra, y además esos fixtures se llevan mal con la ejecución en paralelo. Por eso setUp, que se repite por prueba, suele ser la opción preferible.",
+      "explanation_en": "True. By sharing state between several tests, one can affect another, and such fixtures also do not mix well with parallel execution. That is why setUp, which repeats for each test, is the usual choice.",
+      "source": "Python Docs — https://docs.python.org/3/library/unittest.html",
+      "expected_time_ms": 20000,
+      "tags": [
+        "unittest",
+        "fixtures",
+        "aislamiento"
+      ]
+    },
+    {
+      "id": "q020506008",
+      "skill_id": "sk020506",
+      "type": "code_output",
+      "difficulty_tier": "hard",
+      "question_es": "¿Qué imprime este programa?\n\n```python\nimport unittest\n\nclass T(unittest.TestCase):\n    @unittest.expectedFailure\n    def test_broken(self):\n        self.assertEqual(1, 0)\n\nr = unittest.TestResult()\nT(\"test_broken\").run(r)\nprint(r.wasSuccessful(), len(r.expectedFailures))\n```",
+      "question_en": "What does this program print?\n\n```python\nimport unittest\n\nclass T(unittest.TestCase):\n    @unittest.expectedFailure\n    def test_broken(self):\n        self.assertEqual(1, 0)\n\nr = unittest.TestResult()\nT(\"test_broken\").run(r)\nprint(r.wasSuccessful(), len(r.expectedFailures))\n```",
+      "options_es": [
+        "True 1",
+        "False 1",
+        "True 0",
+        "False 0"
+      ],
+      "options_en": [
+        "True 1",
+        "False 1",
+        "True 0",
+        "False 0"
+      ],
+      "correct_index": 0,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "El decorador expectedFailure registra la prueba rota como fallo esperado: no cuenta como fallo, por eso wasSuccessful() es True y expectedFailures tiene 1 entrada. Con skip la prueba se omitiría y la lista quedaría vacía.",
+      "explanation_en": "The expectedFailure decorator records the broken test as an expected failure: it does not count as a failure, so wasSuccessful() is True and expectedFailures has 1 entry. With skip the test would be skipped and the list would stay empty.",
+      "source": "Python Docs — https://docs.python.org/3/library/unittest.html",
+      "expected_time_ms": 70000,
+      "tags": [
+        "unittest",
+        "expectedfailure",
+        "decoradores"
+      ]
+    },
+    {
+      "id": "q020506009",
+      "skill_id": "sk020506",
+      "type": "code_output",
+      "difficulty_tier": "medium",
+      "question_es": "¿Qué imprime este programa?\n\n```python\nimport unittest\n\nclass T(unittest.TestCase):\n    calls = []\n\n    @classmethod\n    def setUpClass(cls):\n        cls.calls.append(\"class\")\n\n    def setUp(self):\n        self.calls.append(\"test\")\n\n    def test_a(self): pass\n    def test_b(self): pass\n\nr = unittest.TestResult()\nunittest.defaultTestLoader.loadTestsFromTestCase(T).run(r)\nprint(T.calls, r.testsRun)\n```",
+      "question_en": "What does this program print?\n\n```python\nimport unittest\n\nclass T(unittest.TestCase):\n    calls = []\n\n    @classmethod\n    def setUpClass(cls):\n        cls.calls.append(\"class\")\n\n    def setUp(self):\n        self.calls.append(\"test\")\n\n    def test_a(self): pass\n    def test_b(self): pass\n\nr = unittest.TestResult()\nunittest.defaultTestLoader.loadTestsFromTestCase(T).run(r)\nprint(T.calls, r.testsRun)\n```",
+      "options_es": [
+        "['test', 'class', 'test'] 2",
+        "['class', 'test'] 2",
+        "['class', 'test', 'test', 'test'] 3",
+        "['class', 'test', 'test'] 2"
+      ],
+      "options_en": [
+        "['test', 'class', 'test'] 2",
+        "['class', 'test'] 2",
+        "['class', 'test', 'test', 'test'] 3",
+        "['class', 'test', 'test'] 2"
+      ],
+      "correct_index": 3,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "setUpClass se llama con la clase como único argumento, así que debe ser un classmethod. setUpClass corre una sola vez y setUp una vez por prueba, de ahí 'class' seguido de dos 'test'. Sin el decorador, la llamada fallaría y no se ejecutaría ninguna prueba.",
+      "explanation_en": "setUpClass is called with the class as its only argument, so it must be a classmethod. setUpClass runs once and setUp once per test, hence 'class' followed by two 'test'. Without the decorator the call would fail and no test would run.",
+      "source": "Python Docs — https://docs.python.org/3/library/unittest.html",
+      "expected_time_ms": 45000,
+      "tags": [
+        "unittest",
+        "setupclass",
+        "classmethod"
+      ]
+    },
+    {
+      "id": "q020506010",
+      "skill_id": "sk020506",
+      "type": "fill_blank",
+      "difficulty_tier": "medium",
+      "question_es": "Dentro de un método de prueba o de setUp, se llama a self.___(\"motivo\") para omitir la prueba actual.",
+      "question_en": "Inside a test method or setUp, you call self.___(\"reason\") to skip the current test.",
+      "options_es": null,
+      "options_en": null,
+      "correct_index": null,
+      "correct_answer_es": "skipTest",
+      "correct_answer_en": "skipTest",
+      "explanation_es": "TestCase.skipTest(reason) omite la prueba en curso y se puede llamar tanto en el cuerpo de la prueba como en setUp. Es la versión imperativa de los decoradores skip, skipIf y skipUnless, que deciden antes de empezar.",
+      "explanation_en": "TestCase.skipTest(reason) skips the current test and can be called both in the test body and in setUp. It is the imperative counterpart of the skip, skipIf and skipUnless decorators, which decide before the test starts.",
+      "source": "Python Docs — https://docs.python.org/3/library/unittest.html",
+      "expected_time_ms": 28000,
+      "tags": [
+        "unittest",
+        "skiptest",
+        "omitir"
+      ]
+    }
+  ]
+}
