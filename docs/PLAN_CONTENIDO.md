@@ -175,11 +175,14 @@ pendientes en los 24 tracks construidos y en las 11 certificaciones (práctica y
 
 | Carril | Contenido | Estado |
 |---|---|---|
-| 1 · Contenido · Certificaciones y reservadas | 39.47 (113 de coletillas + cola de 76 en `known_defects/cola_saco_ids.json`), después 37.24 (reservadas desde las 986 escritas) y 37.15 (fuentes de certificación) | **Autorizado 2026-11-06** |
-| 2 · Contenido · Python y datos | 37.6: track02, 03, 12, 20, 21, 16, en ese orden (ADR-99 #7); una lección corta y un término por skill nueva | **Autorizado 2026-11-06** |
-| 3 · Contenido · Web, backend y NoSQL | 37.6: track14, 28, 27, 29, 26, 05, 04 | Pendiente: tras un lote cerrado e informado por carril |
-| 4 · Contenido · Nube y DevOps | 37.6: track18, 22, 23, 19, 30 (22 y 23 completan su temario antes, 37.1) | Pendiente, ídem |
-| 5 · Contenido · Sistemas, seguridad e IA | 37.6: track15, 17, 13, 06, 07, más el piloto de lecciones largas (§5.4) | Pendiente, ídem |
+| 1 · Contenido · Certificaciones y reservadas | 39.47 (146 preguntas: 114 con coletilla o «fragmento» y la cola de saco de 76, con solapes), después 37.24 (reservadas desde las 986 escritas) y 37.15 (fuentes de certificación) | **Creado 2026-11-06** (`claude/cert-39-47`) |
+| 2 · Contenido · Python y datos | 37.6 **nivel A**: track02, 03, 12. **Nivel C, esperan el «sí» del dueño:** 20, 21, 16 | **Creado 2026-11-06** (`claude/python-track02`) |
+| 3 · Contenido · Web, backend y NoSQL | 37.6 **nivel A**: track14, 26, 27, 28. **Nivel C, esperan el «sí»:** 29, 05, 04 | **Creado 2026-11-06** (`claude/web-track14`) |
+| 4 · Contenido · Nube y DevOps | 37.6 **nivel A**: track18, 22 (completa antes su temario, 37.1), 30. **Nivel B, esperan el «sí»:** 19, 23 | **Creado 2026-11-06** (`claude/nube-track18`) |
+| 5 · Contenido · Sistemas, seguridad e IA | Primero el piloto de lecciones largas (§5.4); luego 37.6 **nivel A**: track15. **Nivel C, esperan el «sí»:** 17, 13, 06, 07 | **Creado 2026-11-06** (`claude/sistemas-piloto-largas`) |
+
+Los 11 tracks de nivel A suman +1.280 preguntas; los 10 de nivel C y los 2 de B (+1.330) esperan el
+«sí» explícito del dueño (ADR-99 #6), y ningún carril empieza uno sin que la coordinadora lo escriba.
 
 Reglas de todo carril:
 
