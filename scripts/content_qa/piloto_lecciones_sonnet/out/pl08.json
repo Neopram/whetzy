@@ -1,0 +1,226 @@
+{
+ "id": "pl08",
+ "skill_id": "sk011203",
+ "fuente_fichero": "Doc/tutorial/stdlib.rst",
+ "titulo_es": "math y random: contar mesas y repartir con azar repetible",
+ "titulo_en": "math and random: counting tables and dealing with repeatable randomness",
+ "bloques": [
+  {
+   "tipo": "escenario",
+   "titulo_es": "Repartir 23 alumnos en mesas de 4",
+   "titulo_en": "Seating 23 students at tables of 4",
+   "texto_es": "Una profesora tiene 23 alumnos y mesas de 4 plazas. Antes de la clase de mañana necesita resolver tres cosas: cuántas mesas montar, qué alumnos se sientan juntos y quién hace de portavoz en cada mesa. El reparto debe ser aleatorio, para que nadie elija compañeros, pero también repetible: si alguien pierde la hoja, ella quiere reimprimir exactamente el mismo plan.\n\nCada parte pide una herramienta distinta. Contar mesas es aritmética con redondeo: 23 entre 4 da 5,75 y no existe tres cuartos de mesa. Repartir sin que ningún alumno se repita ni quede fuera es un muestreo. Y repetir el azar exige controlar de dónde sale la secuencia de números.\n\nLos dos módulos que lo resuelven, math y random, vienen con Python: basta importarlos, sin instalar nada. En esta lección construyes el programa completo, ves su salida real y después examinas los fallos típicos, que no producen ningún error y aun así dan un resultado equivocado.",
+   "texto_en": "A teacher has 23 students and tables with 4 seats. Before tomorrow's class she must settle three things: how many tables to set up, which students sit together, and who speaks for each table. The split has to be random, so nobody picks classmates, but also repeatable: if someone loses the sheet, she wants to reprint exactly the same plan.\n\nEach part calls for a different tool. Counting tables is arithmetic with rounding: 23 divided by 4 gives 5.75, and there is no such thing as three quarters of a table. Dealing students out so that nobody appears twice or gets left over is sampling. And repeating the randomness means controlling where the sequence of numbers comes from.\n\nThe two modules that solve it, math and random, ship with Python: you only import them, nothing to install. In this lesson you build the complete program, see its real output, and then study the typical failures, which raise no error yet still give a wrong result."
+  },
+  {
+   "tipo": "concepto",
+   "titulo_es": "math: las funciones de coma flotante de C",
+   "titulo_en": "math: the C floating-point functions",
+   "texto_es": "El módulo math da acceso a las funciones de coma flotante de la biblioteca C que hay debajo de Python. Ofrece constantes, como pi, y funciones, como sqrt (raíz cuadrada), cos y log.\n\nlog admite una base como segundo argumento: log(1024, 2) pregunta a qué potencia hay que elevar 2 para obtener 1024, y devuelve 10.0. sqrt(16) devuelve 4.0: es un flotante, no un entero. El coseno de pi/4 vale aproximadamente 0.7071; los flotantes arrastran un pequeño error de representación, así que al imprimir conviene redondear con round en lugar de mostrar todos los decimales.\n\nImporta el módulo entero con import math y escribe el prefijo en cada llamada. Así cada nombre dice de dónde viene y no pisa a ningún otro. Si dudas de lo que contiene un módulo, dir y help, las funciones integradas, lo muestran desde el intérprete interactivo.",
+   "texto_en": "The math module gives access to the floating-point functions of the C library underneath Python. It offers constants, such as pi, and functions, such as sqrt (square root), cos and log.\n\nlog accepts a base as its second argument: log(1024, 2) asks which power of 2 produces 1024, and returns 10.0. sqrt(16) returns 4.0: a float, not an integer. The cosine of pi/4 is about 0.7071; floats carry a tiny representation error, so when printing it pays to round with round instead of showing every decimal.\n\nImport the whole module with import math and write the prefix on every call. Each name then says where it comes from and shadows nothing else. If you doubt what a module contains, the built-ins dir and help show it from the interactive interpreter."
+  },
+  {
+   "tipo": "concepto",
+   "titulo_es": "Redondear: ceil, floor e int",
+   "titulo_en": "Rounding: ceil, floor and int",
+   "texto_es": "Para contar mesas hay que redondear hacia arriba. math.ceil devuelve el menor entero que es mayor o igual que el número; math.floor devuelve el mayor entero que es menor o igual. Los dos devuelven un int, no un flotante: ceil(4.1) es 5, no 5.0.\n\nCon números positivos, floor equivale a quitar los decimales. Con negativos ya no: floor(-2.1) es -3, porque -3 queda por debajo de -2.1, mientras que ceil(-2.1) es -2. La conversión int(-2.1), en cambio, descarta la parte decimal sin más y da -2: corta hacia cero, así que coincide con floor en positivos y con ceil en negativos.\n\nRegla práctica: usa ceil cuando sobran elementos y necesitas un contenedor más; floor cuando solo cuentan unidades completas; int cuando quieras cortar hacia cero. Con las mesas, 23/4 vale 5.75: ceil da 6, y floor e int dan 5, que dejaría a tres alumnos de pie.",
+   "texto_en": "To count tables you must round up. math.ceil returns the smallest integer that is greater than or equal to the number; math.floor returns the largest integer that is less than or equal to it. Both return an int, not a float: ceil(4.1) is 5, not 5.0.\n\nWith positive numbers, floor amounts to dropping the decimals. With negatives it does not: floor(-2.1) is -3, because -3 lies below -2.1, while ceil(-2.1) is -2. The conversion int(-2.1), on the other hand, simply discards the decimal part and gives -2: it cuts toward zero, so it matches floor on positives and ceil on negatives.\n\nPractical rule: use ceil when leftovers need one more container; floor when only complete units count; int when you want to cut toward zero. With the tables, 23/4 is 5.75: ceil gives 6, while floor and int give 5, which would leave three students standing."
+  },
+  {
+   "tipo": "visual",
+   "titulo_es": "Qué devuelve cada redondeo",
+   "titulo_en": "What each rounding returns",
+   "visual": {
+    "forma": "tabla",
+    "datos": {
+     "columnas": [
+      "Expresión",
+      "Resultado",
+      "Por qué"
+     ],
+     "filas": [
+      [
+       "math.ceil(4.1)",
+       "5",
+       "menor entero >= 4.1"
+      ],
+      [
+       "math.floor(4.9)",
+       "4",
+       "mayor entero <= 4.9"
+      ],
+      [
+       "math.ceil(23 / 4)",
+       "6",
+       "5.75 sube a 6 mesas"
+      ],
+      [
+       "int(23 / 4)",
+       "5",
+       "descarta .75"
+      ],
+      [
+       "math.floor(-2.1)",
+       "-3",
+       "-3 queda por debajo de -2.1"
+      ],
+      [
+       "math.ceil(-2.1)",
+       "-2",
+       "-2 queda por encima de -2.1"
+      ],
+      [
+       "int(-2.1)",
+       "-2",
+       "corta hacia cero"
+      ]
+     ]
+    }
+   },
+   "alt_es": "Tabla de siete expresiones de redondeo con su resultado y la razón: ceil sube, floor baja, int corta hacia cero; con negativos floor y int difieren.",
+   "alt_en": "Table of seven rounding expressions with their result and the reason: ceil goes up, floor goes down, int cuts toward zero; with negatives floor and int differ."
+  },
+  {
+   "tipo": "concepto",
+   "titulo_es": "random: elegir, muestrear y acotar rangos",
+   "titulo_en": "random: choosing, sampling and bounding ranges",
+   "texto_es": "El módulo random trae herramientas para elegir al azar. choice(secuencia) devuelve un elemento de una secuencia que no esté vacía. sample(población, k) devuelve en una lista nueva k elementos tomados de posiciones distintas, sin repetir ninguna. Si k es la longitud completa, obtienes todos los elementos en orden aleatorio, y la lista original queda intacta. random() devuelve un flotante que puede valer 0.0 pero nunca llega a 1.0.\n\nPara enteros hay dos funciones con convenciones distintas. randrange(6) elige entre los valores de range(6), es decir de 0 a 5: excluye el final, igual que range. randint(1, 6) incluye los dos extremos y sí puede devolver 6. Elige según el significado: randint para algo como un dado, randrange para índices de una lista.\n\nUna función hermana, shuffle, mezcla una lista en su sitio: modifica la lista que recibe y devuelve None. Por eso, para conservar la original, el programa de esta lección usa sample.",
+   "texto_en": "The random module brings tools for choosing at random. choice(sequence) returns one element of a non-empty sequence. sample(population, k) returns, in a new list, k elements taken from distinct positions, never repeating one. If k is the full length, you get every element in shuffled order, and the original list stays intact. random() returns a float that may equal 0.0 but never reaches 1.0.\n\nFor integers there are two functions with different conventions. randrange(6) picks among the values of range(6), that is 0 to 5: it excludes the end, just like range. randint(1, 6) includes both ends and can return 6. Choose by meaning: randint for something like a die, randrange for list indexes.\n\nA sibling function, shuffle, mixes a list in place: it modifies the list it receives and returns None. That is why, to keep the original, this lesson's program uses sample."
+  },
+  {
+   "tipo": "concepto",
+   "titulo_es": "seed: azar repetible",
+   "titulo_en": "seed: repeatable randomness",
+   "texto_es": "Sin ayuda, cada ejecución de un programa produce números distintos. random.seed(n) fija el punto de partida del generador: si dos ejecuciones llaman a seed con el mismo valor y después hacen las mismas llamadas, obtienen los mismos resultados. Es lo que necesita la profesora: apunta el número 2026 en la hoja y el reparto se puede reconstruir.\n\nHay una trampa. La semilla actúa sobre un generador compartido por todo el programa, y cada llamada a random, choice o sample consume números de esa misma secuencia. Si insertas una llamada extra antes de sample, todo lo que viene después cambia. Por eso el ejemplo encierra el reparto en una función plan(seed) que empieza llamando a seed: lo que hiciera el resto del programa antes no altera el plan.\n\nOtra consecuencia: no demuestres la reproducibilidad copiando a mano un resultado, sino comparando dos ejecuciones con la misma semilla, como hace el ejemplo en su última línea.",
+   "texto_en": "Left alone, each run of a program produces different numbers. random.seed(n) fixes the generator's starting point: if two runs call seed with the same value and then make the same calls, they get the same results. That is what the teacher needs: she writes the number 2026 on the sheet and the plan can be rebuilt.\n\nThere is a catch. The seed acts on a generator shared by the whole program, and every call to random, choice or sample consumes numbers from that same sequence. If you insert an extra call before sample, everything after it changes. That is why the example wraps the split in a function plan(seed) that starts by calling seed: whatever the rest of the program did earlier does not alter the plan.\n\nAnother consequence: do not prove repeatability by copying a result by hand, but by comparing two runs with the same seed, as the example does on its last line."
+  },
+  {
+   "tipo": "ejemplo",
+   "titulo_es": "El plan de mesas completo",
+   "titulo_en": "The complete seating plan",
+   "intro_es": "Este programa resuelve el escenario: cuenta las mesas, reparte a los 23 alumnos, elige un portavoz por mesa y comprueba que el plan se reproduce. No imprime nombres concretos, porque dependen de la semilla; imprime propiedades que se pueden comprobar.",
+   "intro_en": "This program solves the scenario: it counts the tables, deals out the 23 students, picks a spokesperson per table and checks that the plan can be reproduced. It prints no specific names, because those depend on the seed; it prints properties that can be verified.",
+   "pasos": [
+    {
+     "es": "Importa math y random, y define la lista de 23 nombres y el tamaño de mesa, 4.",
+     "en": "Import math and random, and define the list of 23 names and the table size, 4.",
+     "codigo_ref": "c1"
+    },
+    {
+     "es": "tables = math.ceil(len(students) / size) calcula 23 / 4 = 5.75 y lo sube a 6. La primera línea impresa es «mesas: 6».",
+     "en": "tables = math.ceil(len(students) / size) computes 23 / 4 = 5.75 and rounds it up to 6. The first printed line is 'mesas: 6'.",
+     "codigo_ref": "c1"
+    },
+    {
+     "es": "La función plan(seed) empieza con random.seed(seed): todo el azar posterior depende solo de ese número.",
+     "en": "The function plan(seed) begins with random.seed(seed): all later randomness depends only on that number.",
+     "codigo_ref": "c1"
+    },
+    {
+     "es": "random.sample(students, len(students)) crea una lista nueva con los 23 alumnos en orden aleatorio; students no cambia.",
+     "en": "random.sample(students, len(students)) builds a new list with all 23 students in random order; students does not change.",
+     "codigo_ref": "c1"
+    },
+    {
+     "es": "La comprensión corta esa lista en trozos de 4 con rebanadas. Seis trozos: cinco de 4 alumnos y el último con los 3 restantes, como muestra «tamaños: [4, 4, 4, 4, 4, 3]».",
+     "en": "The comprehension cuts that list into chunks of 4 using slices. Six chunks: five with 4 students and the last with the 3 remaining, as 'tamaños: [4, 4, 4, 4, 4, 3]' shows.",
+     "codigo_ref": "c1"
+    },
+    {
+     "es": "random.choice(g) elige un portavoz dentro de cada mesa. Se llama después de sample, así que su resultado también queda fijado por la semilla.",
+     "en": "random.choice(g) picks a spokesperson inside each table. It is called after sample, so its result is also fixed by the seed.",
+     "codigo_ref": "c1"
+    },
+    {
+     "es": "Las tres comprobaciones finales imprimen True: cada alumno aparece una sola vez, cada portavoz está en su mesa, y llamar de nuevo a plan(2026) devuelve exactamente el mismo reparto y los mismos portavoces.",
+     "en": "The three final checks print True: every student appears once, every spokesperson is in their own table, and calling plan(2026) again returns exactly the same split and the same spokespeople.",
+     "codigo_ref": "c1"
+    }
+   ],
+   "codigo_ref": "c1"
+  },
+  {
+   "tipo": "errores",
+   "titulo_es": "Fallos que no avisan",
+   "titulo_en": "Failures that give no warning",
+   "items": [
+    {
+     "es": "Calcular las mesas con int(23 / 4). Da 5, no 6, y no salta ningún error: tres alumnos se quedan sin sitio. Cuando el resto importa, usa math.ceil. Ejecuta el segundo programa y compara los valores que imprime en su tercera línea.",
+     "en": "Computing the tables with int(23 / 4). It gives 5, not 6, and raises no error: three students end up without a seat. When the remainder matters, use math.ceil. Run the second program and compare the values on its third line.",
+     "codigo_ref": "c2"
+    },
+    {
+     "es": "Creer que floor y int son lo mismo. Con positivos coinciden, pero floor(-2.1) es -3 e int(-2.1) es -2: la última línea numérica del programa los pone lado a lado, con ceil en medio.",
+     "en": "Believing floor and int are the same. With positives they agree, but floor(-2.1) is -3 and int(-2.1) is -2: the last numeric line of the program puts them side by side, with ceil in between."
+    },
+    {
+     "es": "Guardar el resultado de shuffle: xs = random.shuffle(xs) deja xs en None, porque shuffle mezcla en el sitio y no devuelve nada. Mezcla sin asignar, o usa sample para obtener una lista nueva.",
+     "en": "Storing the result of shuffle: xs = random.shuffle(xs) leaves xs as None, because shuffle mixes in place and returns nothing. Shuffle without assigning, or use sample to get a new list."
+    },
+    {
+     "es": "Comparar flotantes con ==. La suma 0.1 + 0.2 no es igual a 0.3 por el error de representación, y el programa imprime False; math.isclose compara con una tolerancia y devuelve True. Úsala siempre que el flotante venga de un cálculo.",
+     "en": "Comparing floats with ==. The sum 0.1 + 0.2 is not equal to 0.3 because of representation error, and the program prints False; math.isclose compares within a tolerance and returns True. Use it whenever the float comes from a calculation."
+    },
+    {
+     "es": "Confundir los límites. randrange(6) nunca devuelve 6 y sí devuelve 0; randint(1, 6) devuelve 1 y 6 y nunca 0. El tercer programa tira 2000 veces cada una con semilla fija y muestra los valores que han salido.",
+     "en": "Mixing up the bounds. randrange(6) never returns 6 and can return 0; randint(1, 6) returns 1 and 6 and never 0. The third program draws 2000 times from each with a fixed seed and shows the values that came out.",
+     "codigo_ref": "c3"
+    }
+   ]
+  },
+  {
+   "tipo": "mini_preguntas",
+   "ids": [
+    "q011203010",
+    "q011203012"
+   ]
+  },
+  {
+   "tipo": "resumen",
+   "titulo_es": "Lo esencial",
+   "titulo_en": "The essentials",
+   "puntos_es": [
+    "math.ceil y math.floor devuelven enteros: ceil sube, floor baja, y con negativos floor(-2.1) es -3. int corta hacia cero.",
+    "Para contar contenedores con resto, divide y aplica ceil: 23 / 4 = 5.75 pasa a 6 mesas.",
+    "sqrt, log, cos y pi salen de math; sqrt(16) es 4.0 y log(1024, 2) es 10.0. Redondea con round al imprimir.",
+    "choice elige uno, sample elige k sin repetir posiciones y devuelve una lista nueva, shuffle mezcla en el sitio y devuelve None.",
+    "randrange(6) va de 0 a 5; randint(1, 6) incluye el 6; random() está en [0.0, 1.0).",
+    "random.seed(n) hace repetible el azar; las llamadas comparten generador, así que su orden importa. Comprueba la repetición comparando dos ejecuciones."
+   ],
+   "puntos_en": [
+    "math.ceil and math.floor return integers: ceil goes up, floor goes down, and with negatives floor(-2.1) is -3. int cuts toward zero.",
+    "To count containers with a remainder, divide and apply ceil: 23 / 4 = 5.75 becomes 6 tables.",
+    "sqrt, log, cos and pi come from math; sqrt(16) is 4.0 and log(1024, 2) is 10.0. Round with round when printing.",
+    "choice picks one, sample picks k without repeating positions and returns a new list, shuffle mixes in place and returns None.",
+    "randrange(6) runs from 0 to 5; randint(1, 6) includes 6; random() lies in [0.0, 1.0).",
+    "random.seed(n) makes randomness repeatable; calls share one generator, so their order matters. Verify repetition by comparing two runs."
+   ]
+  },
+  {
+   "tipo": "fuentes",
+   "items": [
+    {
+     "titulo": "The Python Tutorial: Brief Tour of the Standard Library (Mathematics)",
+     "url": "https://docs.python.org/3/tutorial/stdlib.html#mathematics"
+    }
+   ]
+  }
+ ],
+ "codigos": [
+  {
+   "id": "c1",
+   "codigo": "import math\nimport random\n\nstudents = [\"Ana\", \"Beto\", \"Carla\", \"Diego\", \"Elena\", \"Fito\", \"Gala\", \"Hugo\",\n            \"Iris\", \"Juan\", \"Kira\", \"Leo\", \"Mara\", \"Nico\", \"Olga\", \"Pablo\",\n            \"Rita\", \"Sara\", \"Tomas\", \"Ursula\", \"Vera\", \"Willy\", \"Xena\"]\nsize = 4\n\ntables = math.ceil(len(students) / size)\nprint(\"mesas:\", tables)\n\ndef plan(seed):\n    random.seed(seed)\n    order = random.sample(students, len(students))\n    groups = [order[i * size:(i + 1) * size] for i in range(tables)]\n    leaders = [random.choice(g) for g in groups]\n    return groups, leaders\n\ngroups, leaders = plan(2026)\nprint(\"tamaños:\", [len(g) for g in groups])\nprint(\"todos una vez:\", sorted(sum(groups, [])) == sorted(students))\nprint(\"lider en su mesa:\", all(l in g for l, g in zip(leaders, groups)))\nprint(\"misma semilla, mismo plan:\", plan(2026) == (groups, leaders))",
+   "salida_esperada": "mesas: 6\ntamaños: [4, 4, 4, 4, 4, 3]\ntodos una vez: True\nlider en su mesa: True\nmisma semilla, mismo plan: True"
+  },
+  {
+   "id": "c2",
+   "codigo": "import math\nimport random\n\nprint(math.sqrt(16), round(math.pi, 5), math.log(1024, 2))\nprint(round(math.cos(math.pi / 4), 6))\nprint(int(23 / 4), math.ceil(23 / 4), type(math.ceil(23 / 4)).__name__)\nprint(math.ceil(4.1), math.floor(4.9))\nprint(int(-2.1), math.ceil(-2.1), math.floor(-2.1))\n\nxs = [1, 2, 3]\nxs = random.shuffle(xs)\nprint(xs)\n\nprint(0.1 + 0.2 == 0.3, math.isclose(0.1 + 0.2, 0.3))",
+   "salida_esperada": "4.0 3.14159 10.0\n0.707107\n5 6 int\n5 4\n-2 -2 -3\nNone\nFalse True"
+  },
+  {
+   "id": "c3",
+   "codigo": "import random\n\nrandom.seed(7)\nprint(sorted({random.randrange(6) for _ in range(2000)}))\nprint(sorted({random.randint(1, 6) for _ in range(2000)}))",
+   "salida_esperada": "[0, 1, 2, 3, 4, 5]\n[1, 2, 3, 4, 5, 6]"
+  }
+ ]
+}
