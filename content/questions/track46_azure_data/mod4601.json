@@ -7,20 +7,20 @@
       "question_es": "¿Qué es un dato?",
       "question_en": "What is data?",
       "options_es": [
-        "Servidor red en general",
-        "Archivo computadora en este contexto",
-        "Solo BD",
+        "Un servidor que aloja bases de datos en una red",
+        "Un programa que consulta y modifica información",
+        "Un lenguaje de consulta",
         "Información registrada procesable"
       ],
       "options_en": [
-        "A network server, in general",
-        "A computer file, in this context",
-        "Only a database",
+        "A server that hosts databases on a network",
+        "A program that queries and modifies information",
+        "A query language",
         "Recorded, processable information"
       ],
       "correct_index": 3,
-      "explanation_es": "Un dato es cualquier información registrada que puede procesarse (por ejemplo, mediante software), como números, texto o mediciones. La opción \"archivo de computadora\" es incorrecta porque un archivo es solo una de las muchas formas en que se almacenan los datos, no la definición general del término.",
-      "explanation_en": "Data is any recorded information that can be processed (for example, by software), such as numbers, text, or measurements. The option \"computer file\" is incorrect because a file is just one of the many ways data can be stored, not the general definition of the term.",
+      "explanation_es": "Un dato es cualquier información registrada que puede procesarse (por ejemplo, mediante software), como números, texto o mediciones. Un servidor, un programa o un lenguaje de consulta son herramientas que alojan, tratan o consultan datos, pero no son el dato en sí.",
+      "explanation_en": "Data is any recorded information that can be processed (for example, by software), such as numbers, text, or measurements. A server, a program, or a query language are tools that host, handle, or query data, but they are not data itself.",
       "source": "Microsoft Learn: https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/dp-900"
     },
     {
@@ -215,19 +215,19 @@
       "question_en": "What are primary keys?",
       "options_es": [
         "Identificadores únicos registros",
-        "Certificados seguridad en general",
-        "Tokens autenticación",
-        "Contraseñas acceso"
+        "Vistas guardadas de tablas",
+        "Procedimientos almacenados que validan datos",
+        "Copias cifradas de columnas sensibles"
       ],
       "options_en": [
         "Unique identifiers for records",
-        "Security certificates, in general",
-        "Authentication tokens",
-        "Access passwords"
+        "Saved views of tables",
+        "Stored procedures that validate data",
+        "Encrypted copies of sensitive columns"
       ],
       "correct_index": 0,
-      "explanation_es": "Una clave primaria es un identificador único que garantiza que cada registro de una tabla pueda distinguirse de los demás. La opción \"tokens de autenticación\" es incorrecta porque los tokens sirven para verificar la identidad de un usuario o sistema en procesos de seguridad, no para identificar filas dentro de una tabla.",
-      "explanation_en": "A primary key is a unique identifier that guarantees each row in a table can be distinguished from the others. The option \"authentication tokens\" is incorrect because tokens are used to verify the identity of a user or system in security processes, not to identify rows within a table.",
+      "explanation_es": "Una clave primaria es un identificador único que garantiza que cada registro de una tabla pueda distinguirse de los demás. Las vistas, los procedimientos almacenados y las copias cifradas de columnas son objetos o datos distintos y no sirven para identificar de forma única cada fila de una tabla.",
+      "explanation_en": "A primary key is a unique identifier that guarantees each row in a table can be distinguished from the others. Views, stored procedures and encrypted copies of columns are different objects or data and do not uniquely identify each row in a table.",
       "source": "Microsoft Learn: https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/dp-900"
     },
     {
@@ -237,20 +237,20 @@
       "question_es": "¿Qué son relaciones integridad?",
       "question_en": "What is referential integrity?",
       "options_es": [
-        "Almacenamiento caché como resultado",
-        "Copias datos",
-        "Copias seguridad",
+        "Índices que aceleran búsquedas",
+        "Vistas que ocultan columnas a usuarios",
+        "Réplicas de lectura en otra región",
         "Restricciones consistencia tablas"
       ],
       "options_en": [
-        "Cache storage, as a result",
-        "Data copies",
-        "Backups",
+        "Indexes that speed up lookups",
+        "Views that hide columns from users",
+        "Read replicas that copy data to another region",
         "Constraints that keep tables consistent"
       ],
       "correct_index": 3,
-      "explanation_es": "La integridad referencial son las restricciones que mantienen la consistencia entre tablas relacionadas, por ejemplo mediante claves foráneas que impiden referencias a registros inexistentes. La opción \"copias de seguridad\" es incorrecta porque las copias de seguridad son un mecanismo de recuperación ante pérdida de datos, sin relación con la consistencia entre tablas relacionadas.",
-      "explanation_en": "Referential integrity refers to the constraints that keep related tables consistent, for example through foreign keys that prevent references to nonexistent records. The option \"backups\" is incorrect because backups are a recovery mechanism against data loss, unrelated to consistency between related tables.",
+      "explanation_es": "La integridad referencial son las restricciones que mantienen la consistencia entre tablas relacionadas, por ejemplo mediante claves foráneas que impiden referencias a registros inexistentes. Los índices aceleran las búsquedas, las vistas limitan lo que ve cada usuario y las réplicas de lectura copian datos a otra región, pero ninguno de ellos impone la consistencia entre tablas relacionadas.",
+      "explanation_en": "Referential integrity refers to the constraints that keep related tables consistent, for example through foreign keys that prevent references to nonexistent records. Indexes speed up lookups, views limit what each user sees and read replicas copy data to another region, but none of them enforces consistency between related tables.",
       "source": "Microsoft Learn: https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/dp-900"
     },
     {
@@ -400,18 +400,18 @@
       "options_es": [
         "Storage Table Data Contributor",
         "Storage Table Data Reader",
-        "Storage Account Contributor",
-        "Owner"
+        "Storage Blob Data Reader",
+        "Storage Queue Data Reader"
       ],
       "options_en": [
         "Storage Table Data Contributor",
         "Storage Table Data Reader",
-        "Storage Account Contributor",
-        "Owner"
+        "Storage Blob Data Reader",
+        "Storage Queue Data Reader"
       ],
       "correct_index": 1,
-      "explanation_es": "Storage Table Data Reader concede permisos de solo lectura sobre los recursos de Table storage, que es justo lo que necesita el analista. Storage Table Data Contributor concede lectura, escritura y eliminación, así que permitiría modificar y borrar datos. Storage Account Contributor y Owner sirven para administrar la cuenta de almacenamiento, pero no dan acceso a los datos de las tablas mediante Microsoft Entra ID.",
-      "explanation_en": "Storage Table Data Reader grants read-only permissions on Table storage resources, which is exactly what the analyst needs. Storage Table Data Contributor grants read, write and delete permissions, so it would allow changing and removing data. Storage Account Contributor and Owner are for managing the storage account, but they do not provide access to the table data through Microsoft Entra ID.",
+      "explanation_es": "Storage Table Data Reader concede permisos de solo lectura sobre los recursos de Table storage, que es justo lo que necesita el analista. Storage Table Data Contributor concede lectura, escritura y eliminación, así que permitiría modificar y borrar datos. Storage Blob Data Reader y Storage Queue Data Reader son roles de solo lectura, pero sobre blobs y colas, no sobre tablas.",
+      "explanation_en": "Storage Table Data Reader grants read-only permissions on Table storage resources, which is exactly what the analyst needs. Storage Table Data Contributor grants read, write and delete permissions, so it would allow changing and removing data. Storage Blob Data Reader and Storage Queue Data Reader are read-only roles, but over blobs and queues, not tables.",
       "source": "Microsoft Learn — Authorize access to tables using Microsoft Entra ID (https://learn.microsoft.com/en-us/azure/storage/tables/authorize-access-azure-active-directory#azure-built-in-roles-for-tables)"
     },
     {
@@ -594,8 +594,8 @@
         "Strict schemas, referential integrity, and rich SQL queries"
       ],
       "correct_index": 1,
-      "explanation_es": "La fuente dice que las bases de datos no relacionales optimizan esquemas flexibles, escala horizontal y patrones concretos de acceso o agregación. Además, según el fragmento, suelen relajar aspectos como la rigidez del esquema y el alcance de las transacciones, por lo que las opciones con esquemas rígidos, fijos o estrictos no describen lo que optimizan.",
-      "explanation_en": "The source says nonrelational databases optimize for flexible schemas, horizontal scale, and specific access or aggregation patterns. The passage also says they typically relax aspects such as schema rigidity and transaction scope, so the options built on rigid, fixed or strict schemas do not describe what they optimize for.",
+      "explanation_es": "Las bases de datos no relacionales optimizan esquemas flexibles, escala horizontal y patrones concretos de acceso o agregación. Suelen relajar aspectos del comportamiento relacional, como la rigidez del esquema y el alcance de las transacciones, para ganar escalabilidad o agilidad; por eso las opciones con esquemas rígidos, fijos o estrictos no describen lo que optimizan.",
+      "explanation_en": "Nonrelational databases optimize for flexible schemas, horizontal scale, and specific access or aggregation patterns. They typically relax aspects of relational behavior, such as schema rigidity and transaction scope, to gain scalability or agility, so the options built on rigid, fixed or strict schemas do not describe what they optimize for.",
       "source": "Microsoft Learn — Understand Data Models (https://learn.microsoft.com/en-us/azure/architecture/data-guide/technology-choices/understand-data-store-models) — CC BY 4.0"
     },
     {
@@ -704,13 +704,13 @@
       ],
       "options_en": [
         "Relational, star-schema, spatial-cube, and file-system models",
-        "Time-series, object, queue, and tabular file-share models",
+        "Time-series, object, queue, and file-share models",
         "Document, key-value, graph, and column-family models",
         "Tabular, hierarchical, network-only, and embedded SQL models"
       ],
       "correct_index": 2,
-      "explanation_es": "La fuente indica que Azure Cosmos DB es multimodelo y admite de forma nativa los modelos de documento, clave-valor, grafo y familia de columnas. Las demás combinaciones mezclan modelos que el fragmento no atribuye a Cosmos DB.",
-      "explanation_en": "The source says Azure Cosmos DB is multi-model, natively supporting document, key-value, graph, and column-family data models. The other combinations mix in models that the passage does not attribute to Cosmos DB.",
+      "explanation_es": "Azure Cosmos DB es multimodelo y admite de forma nativa los modelos de documento, clave-valor, grafo y familia de columnas. Las demás combinaciones mezclan modelos que no corresponden a lo que Cosmos DB admite de forma nativa.",
+      "explanation_en": "Azure Cosmos DB is multi-model, natively supporting document, key-value, graph, and column-family data models. The other combinations mix in models that Cosmos DB does not natively support.",
       "source": "Microsoft Learn — Choose a data storage technology (https://learn.microsoft.com/en-us/azure/architecture/data-guide/technology-choices/data-storage) — CC BY 4.0"
     },
     {
@@ -745,18 +745,18 @@
       "options_es": [
         "Elegir el modelo que mejor encaje",
         "Combinar modelos aunque complique las operaciones",
-        "Usar siempre el modelo relacional para cualquier carga",
+        "Elegir siempre el relacional",
         "Activar todos los modelos para repartir la carga"
       ],
       "options_en": [
         "Choose the best-fit model",
         "Combine models even if it complicates operations",
-        "Always use the relational model for every workload",
+        "Always pick relational",
         "Enable every model to spread the load"
       ],
       "correct_index": 0,
-      "explanation_es": "La fuente dice que un servicio puede ofrecer varios modelos, lo que se conoce como multimodelo, y recomienda elegir el modelo que mejor encaje en lugar de combinarlos de una forma que complique las operaciones. Las demás opciones contradicen esa recomendación o no aparecen en el fragmento.",
-      "explanation_en": "The source says a single service might provide multiple models, which is known as multimodel, and advises choosing the best-fit model instead of combining models in a way that complicates operations. The other options contradict that advice or do not appear in the passage.",
+      "explanation_es": "Un servicio puede ofrecer varios modelos de datos, lo que se conoce como multimodelo, y lo recomendable es elegir el modelo que mejor encaje en lugar de combinarlos de una forma que complique las operaciones. Las demás opciones contradicen esa recomendación: combinar modelos sin criterio, imponer siempre el relacional o activarlos todos para repartir la carga no es elegir el que mejor encaja.",
+      "explanation_en": "A single service might provide multiple data models, which is known as multimodel, and the recommended approach is to choose the best-fit model instead of combining models in a way that complicates operations. The other options contradict that advice: combining models indiscriminately, always imposing relational, or enabling all of them to spread the load is not choosing the best fit.",
       "source": "Microsoft Learn — Understand Data Models (https://learn.microsoft.com/en-us/azure/architecture/data-guide/technology-choices/understand-data-store-models) — CC BY 4.0"
     },
     {
@@ -778,8 +778,8 @@
         "Azure managed disks"
       ],
       "correct_index": 1,
-      "explanation_es": "Según la fuente, Azure Files sirve para crear recursos compartidos de archivos de red de alta disponibilidad accesibles por SMB, NFS y la API REST, y varias máquinas virtuales pueden compartir los mismos archivos. El fragmento no atribuye ese tipo de recursos compartidos a Queues, Tables ni a los discos gestionados.",
-      "explanation_en": "According to the source, Azure Files sets up highly available network file shares accessible through SMB, NFS and the REST API, and multiple VMs can share the same files. The passage does not attribute this kind of file share to Queues, Tables or managed disks.",
+      "explanation_es": "Azure Files sirve para crear recursos compartidos de archivos de red de alta disponibilidad accesibles por SMB, NFS y la API REST, y varias máquinas virtuales pueden compartir los mismos archivos. Azure Queues, Azure Tables y los discos administrados de Azure son otros servicios o recursos de almacenamiento y no ofrecen recursos compartidos de archivos de red por SMB o NFS.",
+      "explanation_en": "Azure Files sets up highly available network file shares accessible through SMB, NFS and the REST API, and multiple VMs can share the same files. Azure Queues, Azure Tables and Azure managed disks are other storage services or resources and do not offer network file shares over SMB or NFS.",
       "source": "Microsoft Learn — Introduction to Azure Storage - Cloud storage on Azure (https://learn.microsoft.com/en-us/azure/storage/common/storage-introduction) — CC BY 4.0"
     },
     {
@@ -916,8 +916,8 @@
         "Azure Queues"
       ],
       "correct_index": 3,
-      "explanation_es": "La fuente define Azure Queues como un almacén de mensajes para mensajería fiable entre componentes de aplicación, que es lo que necesitan el productor y el consumidor. Blobs almacena objetos de texto y binarios, Tables guarda datos NoSQL sin esquema y Elastic SAN es una solución SAN totalmente integrada.",
-      "explanation_en": "The source defines Azure Queues as a messaging store for reliable messaging between application components, which is what the producer and consumer need. Blobs stores text and binary objects, Tables holds schemaless NoSQL data, and Elastic SAN is a fully integrated SAN solution.",
+      "explanation_es": "Azure Queues es un almacén de mensajes para mensajería fiable entre componentes de aplicación, que es lo que necesitan el productor y el consumidor. Blobs almacena objetos de texto y binarios, Tables guarda datos NoSQL sin esquema y Elastic SAN es una solución SAN totalmente integrada; ninguno está pensado para pasar mensajes entre componentes.",
+      "explanation_en": "Azure Queues is a messaging store for reliable messaging between application components, which is what the producer and consumer need. Blobs stores text and binary objects, Tables holds schemaless NoSQL data, and Elastic SAN is a fully integrated SAN solution; none of them is meant for passing messages between components.",
       "source": "Microsoft Learn — Introduction to Azure Storage - Cloud storage on Azure (https://learn.microsoft.com/en-us/azure/storage/common/storage-introduction) — CC BY 4.0"
     },
     {
@@ -985,8 +985,8 @@
         "Azure Data Factory"
       ],
       "correct_index": 3,
-      "explanation_es": "La fuente describe Azure Data Factory como un servicio administrado en la nube creado para proyectos híbridos complejos de ETL, ELT e integración de datos. La fuente no presenta a Power BI, a Azure Database for MySQL ni a los cuadernos Jupyter con ese propósito, así que ninguno de ellos responde a lo que plantea el enunciado.",
-      "explanation_en": "The source describes Azure Data Factory as a managed cloud service built for complex hybrid ETL, ELT, and data integration projects. The source does not present Power BI, Azure Database for MySQL, or Jupyter notebooks as built for that purpose, so none of them answers what the question asks.",
+      "explanation_es": "Azure Data Factory es un servicio administrado en la nube creado para proyectos híbridos complejos de ETL, ELT e integración de datos. Power BI, Azure Database for MySQL y los cuadernos Jupyter son otras herramientas o servicios y ninguno está diseñado para orquestar esos proyectos.",
+      "explanation_en": "Azure Data Factory is a managed cloud service built for complex hybrid ETL, ELT, and data integration projects. Power BI, Azure Database for MySQL and Jupyter notebooks are other tools or services, and none of them is built to orchestrate those projects.",
       "source": "Microsoft Learn — Introduction to Azure Data Factory (https://learn.microsoft.com/en-us/azure/data-factory/introduction) — CC BY 4.0"
     },
     {
@@ -1008,8 +1008,8 @@
         "Azure role-based access control (RBAC)"
       ],
       "correct_index": 0,
-      "explanation_es": "Según la fuente, Power BI usa Microsoft Entra ID para autenticar a los usuarios que inician sesión en el servicio Power BI. Azure Key Vault, Azure Firewall y el control de acceso basado en roles de Azure son servicios de seguridad y acceso, pero la fuente no los nombra como el mecanismo que autentica a esos usuarios.",
-      "explanation_en": "According to the source, Power BI uses Microsoft Entra ID to authenticate users who sign in to the Power BI service. Azure Key Vault, Azure Firewall, and Azure role-based access control are security and access services, but the source does not name them as what authenticates these users.",
+      "explanation_es": "Power BI usa Microsoft Entra ID para autenticar a los usuarios que inician sesión en el servicio Power BI. Azure Key Vault, Azure Firewall y el control de acceso basado en roles de Azure son otros servicios o mecanismos de Azure, y ninguno de ellos autentica a esos usuarios.",
+      "explanation_en": "Power BI uses Microsoft Entra ID to authenticate users who sign in to the Power BI service. Azure Key Vault, Azure Firewall, and Azure role-based access control are other Azure services or mechanisms, and none of them authenticates those users.",
       "source": "Microsoft Learn — Choose a Data Analytics and Reporting Technology in Azure (https://learn.microsoft.com/en-us/azure/architecture/data-guide/technology-choices/analysis-visualizations-reporting) — CC BY 4.0"
     },
     {
