@@ -2522,3 +2522,36 @@ el precio en dólares de los tokens (sigue sin medir), ni encender en producció
 `PLAN_CONTENIDO.md` §2, §5, §6 y §7, `scripts/metas_catalogo.json`, y el ledger (37.1, 37.6, 37.15, 37.17,
 37.24, 39.43, 39.47, 39.48, H.50, H.57). Para hacer sitio en el ledger (tope de 60 KB) se archivan en
 `LEDGER_HISTORY.md` §D las filas DONE 53.0–53.8 y las decididas H.16, H.62, H.64 y H.65.
+
+**Enmienda del 2026-11-06 (carriles de contenido; ADR-59 #5 y ADR-99 #18).** Autorizada por el dueño
+en chat el 2026-11-06, vía la sesión «Progreso del proyecto y oportunidades de mercado» (el dueño le
+escribió: «autoriza a la sesión … toma todas las decisiones tú»; su respuesta, con cambios, es lo que
+sigue). **Que el dueño la ratifique al fusionar este PR.** No es una firma en el repo.
+
+1. **Motor único enmendado:** un coordinador (la sesión «Plan exhaustivo de contenido») y carriles de
+   autoría con ficheros disjuntos. Las fusiones siguen siendo de una en una y del dueño (ADR-45).
+2. **Escalonado.** Se crean primero **solo** el carril 1 (Contenido · Certificaciones y reservadas) y
+   el 2 (Contenido · Python y datos). No hay más de 2 carriles a la vez hasta que el coordinador haya
+   cerrado un lote por carril e informado: tokens por pregunta integrada medidos y si algún carril
+   chocó con el límite semanal de la cuenta. Los carriles 3 (Web, backend y NoSQL), 4 (Nube y DevOps)
+   y 5 (Sistemas, seguridad e IA, con el piloto de lecciones largas) se crean después, cada uno con
+   su aviso.
+3. **Topes.** Se mantienen los de ADR-99 #6 (un track por encima de 60 M de tokens, o más de 3 de 10
+   con `blocker`/`major`, para y vuelve al dueño). Si **cualquier** carril recibe el límite semanal
+   de la cuenta, se pausan **todos** y el coordinador informa; no se reanuda en bucle.
+4. **Fuera del «100 %»:** fusionar PR, banderas de producción, lotes B y C sin «sí» del dueño,
+   esquema y pantalla de la lección larga, resembrar los 278 ids, track24/25 y los 19 tracks nuevos.
+5. **Carriles:** modelos de `CLAUDE.md` (escribe y revisa Sonnet, lecturas Haiku; nunca Fable ni
+   Opus 4.x); ninguna sesión de carril toca el ledger, las cifras compartidas ni producción; ningún
+   carril abre un PR fusionable sin la puerta §7. Si algo no encaja, el carril para y consulta al
+   coordinador, y este al dueño.
+6. **Lo que choca y queda abierto para el dueño:** la regla 5 y el hook de push. `check_docs.py`
+   exige que las cifras de preguntas, skills, lecciones y términos del ledger (fila «Contenido»), de
+   `ARCHITECTURE.md`, de `CATALOGO_MAESTRO.md` §1 y de `frontend/src/lib/catalog.ts` coincidan con el
+   banco, y el hook las comprueba cada vez que cambia `content/`. Un carril que añada preguntas no
+   puede empujar sin esas cifras (y `--no-verify` está prohibido). Propuesta del coordinador, **sin
+   aplicar hasta que el dueño la ratifique**: el carril cambia solo esos números (no el estado de
+   ninguna fila del ledger, ni STATUS, CHANGELOG ni PLAN_CONTENIDO) con el resultado de
+   `scripts/project_snapshot.py`, y tras cada fusión del dueño el siguiente PR fusiona `master` y
+   regenera esas cifras. Mientras no se ratifique, cada carril prepara su lote en local y avisa al
+   coordinador antes de empujar.

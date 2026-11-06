@@ -164,6 +164,40 @@ reutilizan: se citan y se enlazan.
   y un informe al cierre. Un track que supere el tope o la regla de 3/10 para y vuelve al dueño.
   Los lotes B y C siguen pidiendo «sí». **Motor único:** la sesión coordinadora (ADR-59 #5).
 
+## 8. Carriles de producción (enmienda de ADR-99, 2026-11-06)
+
+Un coordinador y carriles de autoría con ficheros disjuntos. El coordinador es la sesión
+«Plan exhaustivo de contenido»: verifica cada lote, lleva el registro de costes de §7, es dueño de
+los ficheros compartidos (ledger, cifras de `ARCHITECTURE.md`, `CATALOGO_MAESTRO.md` §1 y
+`frontend/src/lib/catalog.ts`, `STATUS.md`, `CHANGELOG.md`, este plan) y archiva cada carril cuando
+el dueño fusiona su último PR. El «100 %» se mide con `python scripts/catalog_coverage.py`: cero
+pendientes en los 24 tracks construidos y en las 11 certificaciones (práctica y reservadas).
+
+| Carril | Contenido | Estado |
+|---|---|---|
+| 1 · Contenido · Certificaciones y reservadas | 39.47 (113 de coletillas + cola de 76 en `known_defects/cola_saco_ids.json`), después 37.24 (reservadas desde las 986 escritas) y 37.15 (fuentes de certificación) | **Autorizado 2026-11-06** |
+| 2 · Contenido · Python y datos | 37.6: track02, 03, 12, 20, 21, 16, en ese orden (ADR-99 #7); una lección corta y un término por skill nueva | **Autorizado 2026-11-06** |
+| 3 · Contenido · Web, backend y NoSQL | 37.6: track14, 28, 27, 29, 26, 05, 04 | Pendiente: tras un lote cerrado e informado por carril |
+| 4 · Contenido · Nube y DevOps | 37.6: track18, 22, 23, 19, 30 (22 y 23 completan su temario antes, 37.1) | Pendiente, ídem |
+| 5 · Contenido · Sistemas, seguridad e IA | 37.6: track15, 17, 13, 06, 07, más el piloto de lecciones largas (§5.4) | Pendiente, ídem |
+
+Reglas de todo carril:
+
+- **Método de §3** sin atajos; escribe y revisa Sonnet por `Workflow` (ADR-59); Haiku solo lee.
+- **Un track = una rama = un PR borrador.** Nombre de rama: `claude/<carril>-<id>` (por ejemplo
+  `claude/cert-39-47`, `claude/python-track02`); cada lote nuevo parte del `master` más reciente.
+- **Puerta §7 completa** y revisión adversaria antes de proponer un PR; sin `--no-verify`.
+- **Paradas** (se avisa al coordinador por `send_message`): un track por encima de 60 M de tokens,
+  más de 3 de 10 con `blocker`/`major`, o cualquier mensaje de límite de uso. Con el límite semanal
+  se pausan todos los carriles.
+- **Informe al cerrar cada lote** (al coordinador): preguntas escritas, integradas y descartadas;
+  defectos por etiqueta antes y después del corrector; tokens de subagente y por pregunta
+  integrada; tiempo de pared; si hubo choque con el límite de uso.
+- **Cifras compartidas:** ver el punto 6 de la enmienda de ADR-99. Hasta que el dueño lo ratifique,
+  el carril prepara su lote en local y avisa antes de empujar.
+- **Orden de fusión:** primero #418 (documentación y metas que los carriles necesitan), luego un PR
+  detrás de otro.
+
 ## 7. Registro
 
 | Fecha | Qué | Resultado |
@@ -179,3 +213,4 @@ reutilizan: se citan y se enlazan.
 | 2026-10-30 | **ADR-85, lote 2 de 37.10: track09 PCEP (variante `reusar`).** Fuente: documentación de Python de la rama 3.15 de cpython (la que sirve docs.python.org/3; stdtypes, functions y exceptions viven en `builtins/`), 645 fragmentos por encabezado y por directiva (`#int`, `#ValueError`). Escritor, juez de gemelas, revisor y corrector Sonnet por skill; cada pregunta con `quote` literal del fragmento y, si muestra código, `code_check` que se ejecuta | 66 escritas → **34 integradas** (29 de opción múltiple y 5 ejecutables; el §7 quitó 4 gemelas más del track01). Comprobación a máquina de las 59 de opción múltiple: cita literal, el código de 53 se ejecutó y su salida es la opción correcta, la correcta nunca la más larga, sin coletillas. Revisión: 2 blocker y 10 major en total, corregidos; 0 descartadas por el corrector. **Gemelas:** el juez dentro del Workflow (práctica y reservadas de la skill + 25 vecinas) cazó 1; un juez posterior contra **todo** el banco (8 vecinas TF-IDF por pregunta) quitó **21 de 45** y, tras reponer 14 con las 80 más parecidas como prohibidas, **5 de 14**. El track01 (Python básico) ya cubre casi todos los hechos de PCEP: **desde aquí, el juez de todo el banco va antes del revisor y la lista prohibida sale de todo el banco, no de la skill**. La correcta es la más corta en 5/33. **Suelo de ejecutables:** las 33 bajaban track09 a 13,9 % de práctica ejecutable (suelo 15 %, `check_question_bank`): 7 `fill_blank_exec` más, cada relleno ejecutado y su salida igual a la respuesta; el juez de gemelas quitó 2 (una de ellas, la trasposición de matrices, la vio la lectura y no las vecinas TF-IDF). Ejecutable 47/303 = 15,5 %. Práctica 267 → 301. **Coste: 12.829.724 tokens de subagente** (6.074.245 el pase de 45, 4.319.351 la reposición de 14, 2.132.865 las ejecutables, 303.263 los tres jueces), **≈ 377 k por pregunta integrada**: 32 de 66 se tiraron por gemelas. **Lección:** aun con juez, el §7 que lee a mano el track01 encuentra gemelas que TF-IDF no trae, y cada ronda encontraba más. **El dueño fijó el criterio (ADR-85 #5):** gemela es solo frente a la misma certificación (práctica o reservada) o a otra certificación; un hecho repetido de un track de aprendizaje es refuerzo. Con ese criterio, las 2 que marcó el tercer §7 (frente a `q010403011` y `q010302002`) se quedan |
 | 2026-10-30 | **ADR-85, lote 3 de 37.10: track44 AZ-900 (variante `reusar`).** 13 artículos de `azure-docs` (CC BY 4.0) en 151 fragmentos; 5 skills de mod4402/4403 (los de fiabilidad y Azure Monitor ya no viven en `azure-docs`; mod4401 sale de la ruta de formación, fuera del índice). **Orden nuevo:** escritor (con las 60 preguntas más parecidas de todo el banco como prohibidas) → juez de gemelas contra todo el banco → revisor y corrector solo sobre las supervivientes | 10 escritas → **9 integradas** (1 gemela). Revisión: 0 blocker, 1 major, 13 minor, corregidos. Cita literal 9/9. La correcta era la más corta en 7/9 (EN) y 8/9 (ES): se alargó solo la correcta de 4, con un matiz del fragmento y revisión, sin tocar distractores → 3/9 y 4/9. AZ-900 295 → 304; **práctica de las 11 certificaciones completa**. **Coste: 1.792.582 tokens de subagente, ≈ 199 k por pregunta integrada.** Lección: la regla de longitud del escritor tiene que decir también «no la más corta» |
 | 2026-10-31 | **ADR-85, lote 4 (39.44): relleno de plantilla reescrito en sitio.** 127 preguntas de práctica (MLA-C01 54, AZ-900 27, AI-901 16, DP-900 30) con los mismos ids, porque el cargador no retira preguntas; fuentes: 60 páginas de SageMaker (`cita`) y 6 repos de Microsoft Learn (`reusar`) | Primera pasada: 6 blocker, 34 major, 108 minor en 122 (28 % con blocker/major, bajo la regla de parada); segunda revisión de las 34: 0 blocker, 9 major, corregidas; 0 descartadas; §7: gemelas entre las propias reescritas → juez de gemelas sobre el lote entero, 23 + 5 reescritas (las 5, en serie); §7 n.º 3: 2.ª familia de plantilla, 56 más (+ 20 gemelas en serie); §7 n.º 4: 3.ª familia («primary function of»), 10 más y 4 gemelas antiguas, en serie por certificación (4,2 M); §7 n.º 5: 2 más de MLA-C01 con la 1.ª familia sin «del servicio» y un «MLA-C02» inexistente, desde fragmentos de Bedrock (0,6 M); §7 n.º 6: esas 2 eran gemelas de AIF-C01 (mismo corpus) y 5 de una línea llevaban español en `options_en`; 7 reescritas, 4 de ellas una segunda vez por nivel o por gemela (3,7 M); §7 n.º 7: 28 definiciones de una línea con distractores de una palabra («Database», «VM», «A web server») repetidos en 5–12 preguntas, reescritas en serie con las preguntas de los tracks 08–11 y 40–46 como prohibidas (≈ 9 M, cota alta: la reanudación tras el límite de uso puede repetir el cómputo de los agentes en caché). **232 preguntas, ≈ 65 M de tokens, ≈ 282 k por pregunta** **§7 n.º 8 (REFUTADA): 45 preguntas más (36 con distractores de saco con sufijo, `q4401053` con `options_en` en español y 8 gemelas entre ellas y el banco), ≈ 15,8 M de tokens; lección: la guarda de saco no quitaba «by default / per the specification» y la de idioma no veía listas idénticas a las ES.** |
+| 2026-11-06 | **Carriles de contenido autorizados** (enmienda de ADR-99: el dueño delegó en la sesión de progreso; respuesta «autorizo con cambios») | Carril 1 (Certificaciones y reservadas) y carril 2 (Python y datos) ahora; carriles 3–5 tras un lote cerrado e informado por carril. Choque abierto con el hook de push por las cifras compartidas: punto 6 de la enmienda |
