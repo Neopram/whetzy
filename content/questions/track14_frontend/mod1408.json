@@ -1,0 +1,771 @@
+{
+  "questions": [
+    {
+      "id": "q140801js001",
+      "skill_id": "sk140801",
+      "type": "js_exec",
+      "question_es": "Completa el código para que imprima `true`, como lo decidiría una igualdad estricta basada en `Object.is()`.\n\n```js\nconst value = ___;\nconsole.log(Object.is(value, NaN));\n```",
+      "question_en": "Complete the code so it prints `true`, as a strict equality based on `Object.is()` would decide.\n\n```js\nconst value = ___;\nconsole.log(Object.is(value, NaN));\n```",
+      "code": "const value = ___;\nconsole.log(Object.is(value, NaN));",
+      "blank": "NaN",
+      "correct_answer_es": "true",
+      "correct_answer_en": "true",
+      "explanation_es": "La igualdad estricta de `assert.strictEqual()` se decide con `Object.is()`, y esta función considera que `NaN` es igual a `NaN`. Por eso el hueco lleva `NaN`.",
+      "explanation_en": "The strict equality of `assert.strictEqual()` is decided by `Object.is()`, and that function treats `NaN` as equal to `NaN`. That is why the blank takes `NaN`.",
+      "source": "Assert — https://nodejs.org/api/assert.html"
+    },
+    {
+      "id": "q140801js002",
+      "skill_id": "sk140801",
+      "type": "js_exec",
+      "question_es": "Completa el código para que imprima `true`, usando el operador de igualdad no estricta con el que el modo heredado de `deepEqual` compara los primitivos.\n\n```js\nconsole.log('+00000000' ___ false);\n```",
+      "question_en": "Complete the code so it prints `true`, using the loose equality operator that legacy `deepEqual` uses to compare primitives.\n\n```js\nconsole.log('+00000000' ___ false);\n```",
+      "code": "console.log('+00000000' ___ false);",
+      "blank": "==",
+      "correct_answer_es": "true",
+      "correct_answer_en": "true",
+      "explanation_es": "El modo heredado compara los primitivos con el operador `==`, que convierte los tipos: la cadena `'+00000000'` y `false` acaban como `0`, así que resultan iguales.",
+      "explanation_en": "Legacy mode compares primitives with the `==` operator, which coerces types: the string `'+00000000'` and `false` both end up as `0`, so they count as equal.",
+      "source": "Assert — https://nodejs.org/api/assert.html"
+    },
+    {
+      "id": "q140801js003",
+      "skill_id": "sk140801",
+      "type": "js_exec",
+      "question_es": "Completa el código para que imprima `true false`: dos conjuntos con los mismos elementos en distinto orden cuentan como iguales, y uno con un elemento distinto no.\n\n```js\nconst a = new Set([1, 2, 3]);\nconst b = new Set([3, 2, 1]);\nconst c = new Set([1, 2, 4]);\nconst same = (x, y) => x.size === y.size && [...x].every((v) => ___);\nconsole.log(same(a, b), same(a, c));\n```",
+      "question_en": "Complete the code so it prints `true false`: two sets holding the same items in a different order count as equal, and one with a different item does not.\n\n```js\nconst a = new Set([1, 2, 3]);\nconst b = new Set([3, 2, 1]);\nconst c = new Set([1, 2, 4]);\nconst same = (x, y) => x.size === y.size && [...x].every((v) => ___);\nconsole.log(same(a, b), same(a, c));\n```",
+      "code": "const a = new Set([1, 2, 3]);\nconst b = new Set([3, 2, 1]);\nconst c = new Set([1, 2, 4]);\nconst same = (x, y) => x.size === y.size && [...x].every((v) => ___);\nconsole.log(same(a, b), same(a, c));",
+      "blank": "y.has(v)",
+      "correct_answer_es": "true false",
+      "correct_answer_en": "true false",
+      "explanation_es": "En la comparación profunda los elementos de un `Set` se comparan sin importar el orden, así que basta con comprobar que cada elemento del primero esté en el segundo y que el tamaño coincida.",
+      "explanation_en": "In deep comparison, the items of a `Set` are compared regardless of order, so it is enough to check that every item of the first is in the second and that the sizes match.",
+      "source": "Assert — https://nodejs.org/api/assert.html"
+    },
+    {
+      "id": "q140801js004",
+      "skill_id": "sk140801",
+      "type": "js_exec",
+      "question_es": "Completa el código para que imprima `true`, como cuando `assert.throws()` valida un error con una expresión regular que se prueba contra el texto del error.\n\n```js\nconst err = new Error('Wrong value');\nconsole.log(/^___ Wrong value$/.test(err));\n```",
+      "question_en": "Complete the code so it prints `true`, as when `assert.throws()` validates an error with a regular expression that is tested against the error's text.\n\n```js\nconst err = new Error('Wrong value');\nconsole.log(/^___ Wrong value$/.test(err));\n```",
+      "code": "const err = new Error('Wrong value');\nconsole.log(/^___ Wrong value$/.test(err));",
+      "blank": "Error:",
+      "correct_answer_es": "true",
+      "correct_answer_en": "true",
+      "explanation_es": "La expresión regular se prueba contra la representación en texto del error, que incluye el nombre antes del mensaje (`Error: Wrong value`). Por eso el patrón debe empezar por `Error:`.",
+      "explanation_en": "The regular expression is tested against the error's text form, which includes the name before the message (`Error: Wrong value`). That is why the pattern must start with `Error:`.",
+      "source": "Assert — https://nodejs.org/api/assert.html"
+    },
+    {
+      "id": "q140801001",
+      "skill_id": "sk140801",
+      "type": "multiple_choice",
+      "question_es": "Una aserción de `node:assert` falla y recibió como `message` una instancia de `Error`. ¿Qué se lanza?",
+      "question_en": "An assertion from `node:assert` fails and was given an `Error` instance as its `message`. What gets thrown?",
+      "options_es": [
+        "Un AssertionError cuyo texto copia el de esa instancia",
+        "Un AssertionError con el mensaje que trae el módulo de base",
+        "Esa misma instancia de Error, sin AssertionError",
+        "Nada: la instancia se devuelve como valor de la aserción"
+      ],
+      "options_en": [
+        "An AssertionError whose text copies that instance's text",
+        "An AssertionError carrying the module's built-in message",
+        "That same Error instance, instead of an AssertionError",
+        "Nothing: the instance is returned as the assertion's value"
+      ],
+      "correct_index": 2,
+      "explanation_es": "Cuando `message` es una instancia de `Error`, se lanza esa misma instancia y no un `AssertionError`. Así el código que atrapa el fallo recibe el tipo de error que tú elegiste.",
+      "explanation_en": "When `message` is an `Error` instance, that very instance is thrown rather than an `AssertionError`. This way the code catching the failure receives the error type you chose.",
+      "source": "Assert — https://nodejs.org/api/assert.html"
+    },
+    {
+      "id": "q140801002",
+      "skill_id": "sk140801",
+      "type": "multiple_choice",
+      "question_es": "Un test marcado con la opción `todo` lanza una excepción dentro de su cuerpo. ¿Cómo se trata ese resultado?",
+      "question_en": "A test marked with the `todo` option throws an exception inside its body. How is that result treated?",
+      "options_es": [
+        "Se omite, así que su cuerpo nunca llega a ejecutarse",
+        "Se ejecuta, aunque su fallo no altera el código de salida",
+        "Cuenta como fallo de la suite y el proceso termina con error",
+        "Pasa solo si el error lanzado encaja con un patrón"
+      ],
+      "options_en": [
+        "It is skipped, so its body never executes at all",
+        "It runs, yet its failure leaves the exit status untouched",
+        "It counts as a suite failure and the process exits nonzero",
+        "It passes only when the thrown error fits a pattern"
+      ],
+      "correct_index": 1,
+      "explanation_es": "Los tests TODO sí se ejecutan, pero un fallo en ellos no se considera fallo de la suite ni cambia el código de salida del proceso. Representan trabajo pendiente.",
+      "explanation_en": "TODO tests do run, but a failure inside them is not counted as a suite failure and does not change the process exit status. They stand for pending work.",
+      "source": "Test runner — https://nodejs.org/api/test.html"
+    },
+    {
+      "id": "q140801003",
+      "skill_id": "sk140801",
+      "type": "multiple_choice",
+      "question_es": "Se llama a `assert.doesNotThrow(fn, SyntaxError)` y `fn` lanza un `TypeError`. ¿Qué ocurre?",
+      "question_en": "`assert.doesNotThrow(fn, SyntaxError)` is called and `fn` throws a `TypeError`. What happens?",
+      "options_es": [
+        "El TypeError original se propaga hasta quien hizo la llamada",
+        "Se lanza un AssertionError con el aviso de excepción no deseada",
+        "La aserción pasa en silencio porque el tipo no coincide",
+        "Se lanza un SyntaxError para señalar que el tipo no coincide"
+      ],
+      "options_en": [
+        "The original TypeError propagates up to whoever made the call",
+        "An AssertionError is thrown with the unwanted-exception notice",
+        "The assertion passes silently because the type does not match",
+        "A SyntaxError is thrown to flag that the type does not match"
+      ],
+      "correct_index": 0,
+      "explanation_es": "Solo se lanza un `AssertionError` si el error es del tipo indicado en `error`. Con un tipo distinto, el error original se propaga tal cual.",
+      "explanation_en": "An `AssertionError` is thrown only if the error is of the type given in `error`. With a different type, the original error propagates unchanged.",
+      "source": "Assert — https://nodejs.org/api/assert.html"
+    },
+    {
+      "id": "q140801004",
+      "skill_id": "sk140801",
+      "type": "multiple_choice",
+      "question_es": "Un test llama a `t.plan(3)` sin pasar la opción `wait`, pero al terminar su función solo se han ejecutado dos aserciones de `t.assert`. ¿Qué resultado tiene?",
+      "question_en": "A test calls `t.plan(3)` without passing the `wait` option, but only two `t.assert` assertions have run by the time its function finishes. What is the outcome?",
+      "options_es": [
+        "Pasa, porque el plan solo funciona como orientación",
+        "Falla, ya que las aserciones no igualan la cuenta prevista",
+        "Queda esperando indefinidamente a que llegue la tercera aserción",
+        "Se repite solo hasta que se completen las tres"
+      ],
+      "options_en": [
+        "It passes, since the plan works only as loose guidance",
+        "It fails, as the assertions do not equal the planned count",
+        "It keeps waiting indefinitely until the third assertion arrives",
+        "It is rerun by itself until all three are completed"
+      ],
+      "correct_index": 1,
+      "explanation_es": "`plan` fija cuántas aserciones y subtests deben ejecutarse. Si el número real no coincide con el esperado, el test falla. Sin la opción `wait`, la comprobación es inmediata.",
+      "explanation_en": "`plan` sets how many assertions and subtests must run. If the actual number differs from the expected one, the test fails. Without the `wait` option, the check is immediate.",
+      "source": "Test runner — https://nodejs.org/api/test.html"
+    },
+    {
+      "id": "q140801005",
+      "skill_id": "sk140801",
+      "type": "multiple_choice",
+      "question_es": "En modo estricto se ejecuta `assert.doesNotMatch(123, /pass/)`. ¿Qué ocurre?",
+      "question_en": "In strict mode, `assert.doesNotMatch(123, /pass/)` is executed. What happens?",
+      "options_es": [
+        "Pasa, porque 123 no coincide con el patrón indicado",
+        "Convierte 123 a texto y luego compara el resultado",
+        "Lanza un AssertionError por recibir algo que no es cadena",
+        "Devuelve false sin lanzar error alguno ni avisar del tipo recibido"
+      ],
+      "options_en": [
+        "It passes, because 123 does not match the given pattern",
+        "It turns 123 into text and then compares the result",
+        "It throws an AssertionError for getting a non-string value",
+        "It returns false without throwing or warning about the type"
+      ],
+      "correct_index": 2,
+      "explanation_es": "`doesNotMatch` exige que el primer argumento sea una cadena. Si es de otro tipo, lanza un `AssertionError`, igual que cuando la cadena sí coincide con la expresión.",
+      "explanation_en": "`doesNotMatch` requires the first argument to be a string. If it is another type, it throws an `AssertionError`, just as when the string does match the expression.",
+      "source": "Assert — https://nodejs.org/api/assert.html"
+    },
+    {
+      "id": "q140801006",
+      "skill_id": "sk140801",
+      "type": "multiple_choice",
+      "question_es": "Se llama a `assert.rejects(() => 42)`: la función se ejecuta pero no devuelve una promesa. ¿Qué devuelve `rejects`?",
+      "question_en": "`assert.rejects(() => 42)` is called: the function runs but does not return a promise. What does `rejects` return?",
+      "options_es": [
+        "Una promesa resuelta con el 42 que devolvió la función",
+        "Una promesa resuelta con undefined, al no haber rechazo",
+        "El número 42, sin envolverlo en una promesa",
+        "Una promesa rechazada con ERR_INVALID_RETURN_VALUE"
+      ],
+      "options_en": [
+        "A promise resolved with the returned 42",
+        "A promise resolved with undefined, as nothing rejected",
+        "The number 42 straight away, without wrapping it in a promise",
+        "A promise rejected with ERR_INVALID_RETURN_VALUE"
+      ],
+      "correct_index": 3,
+      "explanation_es": "Si `asyncFn` es una función que no devuelve una promesa, `assert.rejects()` devuelve una promesa rechazada con `ERR_INVALID_RETURN_VALUE`.",
+      "explanation_en": "If `asyncFn` is a function that does not return a promise, `assert.rejects()` returns a promise rejected with `ERR_INVALID_RETURN_VALUE`.",
+      "source": "Assert — https://nodejs.org/api/assert.html"
+    },
+    {
+      "id": "q140802js001",
+      "skill_id": "sk140802",
+      "type": "js_exec",
+      "question_es": "Dos objetos apuntan al mismo objeto interno. Completa el código para que imprima `Lagos`:\n```js\nconst base = { title: 'Blue Nana', city: 'Hamburg' };\nconst first = { name: 'Niki', artwork: base };\nconst second = { name: 'Copycat', artwork: base };\nsecond.artwork.city = 'Lagos';\nconsole.log(___);\n```",
+      "question_en": "Two objects point at the same inner object. Complete the code so it prints `Lagos`:\n```js\nconst base = { title: 'Blue Nana', city: 'Hamburg' };\nconst first = { name: 'Niki', artwork: base };\nconst second = { name: 'Copycat', artwork: base };\nsecond.artwork.city = 'Lagos';\nconsole.log(___);\n```",
+      "code": "const base = { title: 'Blue Nana', city: 'Hamburg' };\nconst first = { name: 'Niki', artwork: base };\nconst second = { name: 'Copycat', artwork: base };\nsecond.artwork.city = 'Lagos';\nconsole.log(___);",
+      "blank": "first.artwork.city",
+      "correct_answer_es": "Lagos",
+      "correct_answer_en": "Lagos",
+      "explanation_es": "`first.artwork` y `second.artwork` son el mismo objeto, `base`. Al mutar la ciudad a través de `second`, el cambio se ve también desde `first`. Por eso los objetos \"anidados\" son en realidad objetos separados a los que otros apuntan.",
+      "explanation_en": "`first.artwork` and `second.artwork` are the same object, `base`. Mutating the city through `second` is also visible through `first`. That is why \"nested\" objects are really separate objects that others can point to.",
+      "source": "updating-objects-in-state.md — https://react.dev/learn/updating-objects-in-state"
+    },
+    {
+      "id": "q140802js002",
+      "skill_id": "sk140802",
+      "type": "js_exec",
+      "question_es": "Se inserta un elemento en la posición 1 sin mutar el array original. Completa el código para que imprima `axbc` y después `abc`:\n```js\nconst a = ['a', 'b', 'c'];\nconst next = [...a.slice(0, 1), 'x', ...a.___(1)];\nconsole.log(next.join(''));\nconsole.log(a.join(''));\n```",
+      "question_en": "An item is inserted at position 1 without mutating the original array. Complete the code so it prints `axbc` and then `abc`:\n```js\nconst a = ['a', 'b', 'c'];\nconst next = [...a.slice(0, 1), 'x', ...a.___(1)];\nconsole.log(next.join(''));\nconsole.log(a.join(''));\n```",
+      "code": "const a = ['a', 'b', 'c'];\nconst next = [...a.slice(0, 1), 'x', ...a.___(1)];\nconsole.log(next.join(''));\nconsole.log(a.join(''));",
+      "blank": "slice",
+      "correct_answer_es": "axbc\nabc",
+      "correct_answer_en": "axbc\nabc",
+      "explanation_es": "`slice` devuelve un trozo copiado y deja el array intacto, por eso `a` sigue siendo `abc`. `splice` produciría el mismo array nuevo, pero eliminaría elementos del original.",
+      "explanation_en": "`slice` returns a copied piece and leaves the array intact, so `a` is still `abc`. `splice` would build the same new array but would remove items from the original.",
+      "source": "updating-arrays-in-state.md — https://react.dev/learn/updating-arrays-in-state"
+    },
+    {
+      "id": "q140802js003",
+      "skill_id": "sk140802",
+      "type": "js_exec",
+      "question_es": "Se incrementa el contador de la posición `index` usando `map`, sin tocar el array original. Completa el código para que imprima `5,6,5 5,5,5`:\n```js\nconst counters = [5, 5, 5];\nconst index = 1;\nconst next = counters.map((c, i) => (i === index ? ___ : c));\nconsole.log(next.join(','), counters.join(','));\n```",
+      "question_en": "The counter at position `index` is incremented using `map`, leaving the original array untouched. Complete the code so it prints `5,6,5 5,5,5`:\n```js\nconst counters = [5, 5, 5];\nconst index = 1;\nconst next = counters.map((c, i) => (i === index ? ___ : c));\nconsole.log(next.join(','), counters.join(','));\n```",
+      "code": "const counters = [5, 5, 5];\nconst index = 1;\nconst next = counters.map((c, i) => (i === index ? ___ : c));\nconsole.log(next.join(','), counters.join(','));",
+      "blank": "c + 1",
+      "correct_answer_es": "5,6,5 5,5,5",
+      "correct_answer_en": "5,6,5 5,5,5",
+      "explanation_es": "`map` recibe el índice como segundo argumento y devuelve un array nuevo: en la posición elegida se devuelve el valor incrementado y en las demás el original. El array `counters` no cambia.",
+      "explanation_en": "`map` receives the index as its second argument and returns a new array: at the chosen position it returns the incremented value and elsewhere the original. The `counters` array does not change.",
+      "source": "updating-arrays-in-state.md — https://react.dev/learn/updating-arrays-in-state"
+    },
+    {
+      "id": "q140802js004",
+      "skill_id": "sk140802",
+      "type": "js_exec",
+      "question_es": "Se quiere invertir una lista sin alterar la original. Completa el código para que imprima `123 321`:\n```js\nconst list = [1, 2, 3];\nconst next = ___;\nnext.reverse();\nconsole.log(list.join(''), next.join(''));\n```",
+      "question_en": "You want to reverse a list without altering the original. Complete the code so it prints `123 321`:\n```js\nconst list = [1, 2, 3];\nconst next = ___;\nnext.reverse();\nconsole.log(list.join(''), next.join(''));\n```",
+      "code": "const list = [1, 2, 3];\nconst next = ___;\nnext.reverse();\nconsole.log(list.join(''), next.join(''));",
+      "blank": "[...list]",
+      "correct_answer_es": "123 321",
+      "correct_answer_en": "123 321",
+      "explanation_es": "`reverse` muta el array sobre el que se llama. Si `next` fuera la misma referencia que `list`, ambos saldrían invertidos. Copiando primero con el spread, solo cambia la copia.",
+      "explanation_en": "`reverse` mutates the array it is called on. If `next` were the same reference as `list`, both would print reversed. Copying first with spread changes only the copy.",
+      "source": "updating-arrays-in-state.md — https://react.dev/learn/updating-arrays-in-state"
+    },
+    {
+      "id": "q140802001",
+      "skill_id": "sk140802",
+      "type": "multiple_choice",
+      "question_es": "Con `const [x, setX] = useState(0)`, ¿qué ocurre al ejecutar `setX(5)`?",
+      "question_en": "Given `const [x, setX] = useState(0)`, what happens when `setX(5)` runs?",
+      "options_es": [
+        "El número `0` se edita internamente y pasa a ser `5`",
+        "El estado se reemplaza por `5`; el valor `0` queda intacto",
+        "React convierte el número en un objeto mutable con valor `5`",
+        "La llamada lanza un error porque los números no se reemplazan"
+      ],
+      "options_en": [
+        "The number `0` is edited internally and becomes `5`",
+        "The state is replaced by `5`; the value `0` stays intact",
+        "React turns the number into a mutable object holding `5`",
+        "The call throws an error because numbers cannot be replaced"
+      ],
+      "correct_index": 1,
+      "explanation_es": "Los números, cadenas y booleanos primitivos no se pueden modificar: el valor `0` nunca cambia. Lo que sucede es que el estado pasa a ser otro valor, `5`, y se vuelve a renderizar.",
+      "explanation_en": "Primitive numbers, strings and booleans cannot be modified: the value `0` never changes. What happens is that the state becomes another value, `5`, and a re-render follows.",
+      "source": "updating-objects-in-state.md — https://react.dev/learn/updating-objects-in-state"
+    },
+    {
+      "id": "q140802002",
+      "skill_id": "sk140802",
+      "type": "multiple_choice",
+      "question_es": "¿Por qué es aceptable mutar un objeto que acabas de crear durante el render?",
+      "question_en": "Why is it acceptable to mutate an object you have just created during render?",
+      "options_es": [
+        "Ningún otro código tiene todavía una referencia a ese objeto",
+        "React clona automáticamente cada objeto antes de iniciar un render nuevo",
+        "Los objetos locales son inmutables a nivel interno del lenguaje",
+        "La mutación se revierte sola cuando termina la función del componente"
+      ],
+      "options_en": [
+        "No other piece of code holds a reference to that object yet",
+        "React automatically clones every object before starting a new render",
+        "Local objects are immutable at the language's internal level",
+        "The mutation is undone by itself when the component function ends"
+      ],
+      "correct_index": 0,
+      "explanation_es": "La mutación es un problema cuando cambia objetos que ya existen y que otro código puede estar usando. Un objeto recién creado es una \"mutación local\" y es inocua.",
+      "explanation_en": "Mutation is a problem when it changes existing objects that other code may be using. A freshly created object is a \"local mutation\" and is harmless.",
+      "source": "updating-objects-in-state.md — https://react.dev/learn/updating-objects-in-state"
+    },
+    {
+      "id": "q140802003",
+      "skill_id": "sk140802",
+      "type": "multiple_choice",
+      "question_es": "Al optimizar saltándose trabajo cuando el estado no cambió, ¿qué ventaja aporta no mutar nunca el estado?",
+      "question_en": "When optimizing by skipping work if state did not change, what advantage comes from never mutating state?",
+      "options_es": [
+        "React compara el contenido campo a campo en tiempo constante siempre",
+        "Si la referencia coincide con la anterior, nada cambió por dentro",
+        "Cada objeto se clona de forma automática antes de compararlo con otro",
+        "Se evita crear copias nuevas al actualizar un objeto del estado"
+      ],
+      "options_en": [
+        "React compares contents field by field in constant time every time",
+        "If the reference matches the previous one, nothing changed within it",
+        "Each object is cloned automatically before being compared with another",
+        "New copies never need to be created when updating an object in state"
+      ],
+      "correct_index": 1,
+      "explanation_es": "Sin mutaciones, comparar `prevObj === obj` basta para saber que el contenido es el mismo, lo que hace muy rápida la detección de cambios.",
+      "explanation_en": "Without mutations, comparing `prevObj === obj` is enough to know the contents are the same, which makes change detection very fast.",
+      "source": "updating-objects-in-state.md — https://react.dev/learn/updating-objects-in-state"
+    },
+    {
+      "id": "q140802js005",
+      "skill_id": "sk140802",
+      "type": "js_exec",
+      "question_es": "Se quita un elemento de una lista sin mutar la original. Completa el código para que imprima `13 123`:\n```js\nconst ids = [1, 2, 3];\nconst next = ids.filter(id => ___);\nconsole.log(next.join(''), ids.join(''));\n```",
+      "question_en": "An item is removed from a list without mutating the original. Complete the code so it prints `13 123`:\n```js\nconst ids = [1, 2, 3];\nconst next = ids.filter(id => ___);\nconsole.log(next.join(''), ids.join(''));\n```",
+      "code": "const ids = [1, 2, 3];\nconst next = ids.filter(id => ___);\nconsole.log(next.join(''), ids.join(''));",
+      "blank": "id !== 2",
+      "correct_answer_es": "13 123",
+      "correct_answer_en": "13 123",
+      "explanation_es": "`filter` conserva solo los elementos para los que la condición es verdadera y devuelve un array nuevo. Al excluir el `2` queda `13`, mientras que `ids` sigue intacto.",
+      "explanation_en": "`filter` keeps only the items for which the condition is true and returns a new array. Excluding `2` leaves `13`, while `ids` stays intact.",
+      "source": "updating-arrays-in-state.md — https://react.dev/learn/updating-arrays-in-state"
+    },
+    {
+      "id": "q140802004",
+      "skill_id": "sk140802",
+      "type": "multiple_choice",
+      "question_es": "¿Dónde suelen colocarse los efectos secundarios en un componente de React?",
+      "question_en": "Where do side effects usually belong in a React component?",
+      "options_es": [
+        "En el cuerpo del componente, justo antes de devolver el JSX",
+        "En una variable global que se modifica durante cada render",
+        "En `useEffect`, como primera opción para cualquier efecto",
+        "En manejadores de eventos, como el clic de un botón"
+      ],
+      "options_en": [
+        "In the component body, right before returning the JSX",
+        "In a global variable that is modified during every render",
+        "In `useEffect`, as the first choice for any kind of effect",
+        "In event handlers, such as a button click"
+      ],
+      "correct_index": 3,
+      "explanation_es": "Los manejadores de eventos se definen dentro del componente, pero React los ejecuta ante una acción del usuario, no al renderizar; por eso no necesitan ser puros. `useEffect` queda como último recurso.",
+      "explanation_en": "Event handlers are defined inside the component, but React runs them in response to a user action, not while rendering, so they do not need to be pure. `useEffect` is the last resort.",
+      "source": "keeping-components-pure.md — https://react.dev/learn/keeping-components-pure"
+    },
+    {
+      "id": "q140802005",
+      "skill_id": "sk140802",
+      "type": "multiple_choice",
+      "question_es": "¿Para qué sirve que el modo estricto de React llame dos veces a cada componente en desarrollo?",
+      "question_en": "What is the purpose of React's Strict Mode calling each component twice during development?",
+      "options_es": [
+        "Para acelerar el render reutilizando la primera llamada",
+        "Para duplicar el estado y poder comparar dos versiones",
+        "Para destapar componentes impuros, de resultado variable",
+        "Para repetir los manejadores de eventos también en producción"
+      ],
+      "options_en": [
+        "To speed up rendering by reusing the first call's result",
+        "To duplicate the state so two versions can be compared",
+        "To expose impure components that return varying results",
+        "To run event handlers twice in production as well"
+      ],
+      "correct_index": 2,
+      "explanation_es": "Una función pura da el mismo resultado aunque se llame dos veces; una impura, como la que incrementa una variable externa, muestra números distintos y delata el fallo.",
+      "explanation_en": "A pure function gives the same result even when called twice; an impure one, like one that increments an outside variable, shows different numbers and reveals the flaw.",
+      "source": "keeping-components-pure.md — https://react.dev/learn/keeping-components-pure"
+    },
+    {
+      "id": "q140803js001",
+      "skill_id": "sk140803",
+      "type": "js_exec",
+      "question_es": "Una función reductora de carrito se aplica a un registro de acciones con `reduce`. Completa el código para que imprima `cup`.\n\n```js\nfunction cartReducer(items, act) {\n  if (act.kind === 'add') return [...items, act.name];\n  if (act.kind === 'remove') return items.filter((n) => n !== act.name);\n  return items;\n}\nconst log = [\n  { kind: 'add', name: 'pen' },\n  { kind: 'add', name: 'cup' },\n  { kind: 'remove', name: 'pen' },\n];\nconsole.log(log.reduce(cartReducer, ___).join());\n```",
+      "question_en": "A cart reducer function is applied to a log of actions with `reduce`. Complete the code so it prints `cup`.\n\n```js\nfunction cartReducer(items, act) {\n  if (act.kind === 'add') return [...items, act.name];\n  if (act.kind === 'remove') return items.filter((n) => n !== act.name);\n  return items;\n}\nconst log = [\n  { kind: 'add', name: 'pen' },\n  { kind: 'add', name: 'cup' },\n  { kind: 'remove', name: 'pen' },\n];\nconsole.log(log.reduce(cartReducer, ___).join());\n```",
+      "code": "function cartReducer(items, act) {\n  if (act.kind === 'add') return [...items, act.name];\n  if (act.kind === 'remove') return items.filter((n) => n !== act.name);\n  return items;\n}\nconst log = [\n  { kind: 'add', name: 'pen' },\n  { kind: 'add', name: 'cup' },\n  { kind: 'remove', name: 'pen' },\n];\nconsole.log(log.reduce(cartReducer, ___).join());",
+      "blank": "[]",
+      "correct_answer_es": "cup",
+      "correct_answer_en": "cup",
+      "explanation_es": "Al pasar un reductor a `reduce`, el segundo argumento es el estado inicial, que el reductor recibe como resultado acumulado la primera vez. Aquí debe ser una lista vacía: se añaden `pen` y `cup`, se quita `pen` y solo queda `cup`.",
+      "explanation_en": "When a reducer is passed to `reduce`, the second argument is the starting state, which the reducer receives as the accumulated result on the first call. Here it must be an empty list: `pen` and `cup` are added, `pen` is removed, and only `cup` remains.",
+      "source": "extracting-state-logic-into-a-reducer.md — https://react.dev/learn/extracting-state-logic-into-a-reducer"
+    },
+    {
+      "id": "q140803js002",
+      "skill_id": "sk140803",
+      "type": "js_exec",
+      "question_es": "En un `switch`, si un `case` no termina con una salida, la ejecución continúa en el siguiente. Completa el código para que imprima solo `A`.\n\n```js\nfunction label(type) {\n  let text = '';\n  switch (type) {\n    case 'a': {\n      text += 'A';\n      ___\n    }\n    case 'b': {\n      text += 'B';\n      break;\n    }\n    default: {\n      text += 'X';\n    }\n  }\n  console.log(text);\n}\nlabel('a');\n```",
+      "question_en": "In a `switch`, if a `case` does not end with an exit, execution keeps going into the next one. Complete the code so it prints only `A`.\n\n```js\nfunction label(type) {\n  let text = '';\n  switch (type) {\n    case 'a': {\n      text += 'A';\n      ___\n    }\n    case 'b': {\n      text += 'B';\n      break;\n    }\n    default: {\n      text += 'X';\n    }\n  }\n  console.log(text);\n}\nlabel('a');\n```",
+      "code": "function label(type) {\n  let text = '';\n  switch (type) {\n    case 'a': {\n      text += 'A';\n      ___\n    }\n    case 'b': {\n      text += 'B';\n      break;\n    }\n    default: {\n      text += 'X';\n    }\n  }\n  console.log(text);\n}\nlabel('a');",
+      "blank": "break;",
+      "correct_answer_es": "A",
+      "correct_answer_en": "A",
+      "explanation_es": "Sin una salida al final del bloque, el código \"cae\" al siguiente `case` y se imprimiría `AB`. Con `break;` la ejecución sale del `switch` tras añadir `A` y el `console.log` posterior lo muestra.",
+      "explanation_en": "Without an exit at the end of the block, the code falls through to the next `case` and would print `AB`. With `break;` execution leaves the `switch` right after adding `A`, and the `console.log` after it prints that.",
+      "source": "extracting-state-logic-into-a-reducer.md — https://react.dev/learn/extracting-state-logic-into-a-reducer"
+    },
+    {
+      "id": "q140803js003",
+      "skill_id": "sk140803",
+      "type": "js_exec",
+      "question_es": "Un reducer debe actualizar arreglos sin mutarlos. Completa el código para que el arreglo original conserve su longitud y el resultado tenga un elemento más: debe imprimir `2 3`.\n\n```js\nfunction reducer(list, action) {\n  return ___;\n}\nconst before = [1, 2];\nconst after = reducer(before, { type: 'added', value: 3 });\nconsole.log(before.length, after.length);\n```",
+      "question_en": "A reducer must update arrays without mutating them. Complete the code so the original array keeps its length and the result has one more item: it must print `2 3`.\n\n```js\nfunction reducer(list, action) {\n  return ___;\n}\nconst before = [1, 2];\nconst after = reducer(before, { type: 'added', value: 3 });\nconsole.log(before.length, after.length);\n```",
+      "code": "function reducer(list, action) {\n  return ___;\n}\nconst before = [1, 2];\nconst after = reducer(before, { type: 'added', value: 3 });\nconsole.log(before.length, after.length);",
+      "blank": "[...list, action.value]",
+      "correct_answer_es": "2 3",
+      "correct_answer_en": "2 3",
+      "explanation_es": "Un reducer puro devuelve un arreglo nuevo en lugar de modificar el recibido. Con el operador spread se copian los elementos y se añade el valor, de modo que `before` queda intacto.",
+      "explanation_en": "A pure reducer returns a new array instead of changing the one it receives. Spread copies the items and appends the value, so `before` stays untouched.",
+      "source": "extracting-state-logic-into-a-reducer.md — https://react.dev/learn/extracting-state-logic-into-a-reducer"
+    },
+    {
+      "id": "q140803js004",
+      "skill_id": "sk140803",
+      "type": "js_exec",
+      "question_es": "El reductor de un selector de tema lee `colorName` en la acción `picked_color`. Completa el código con la acción adecuada para que imprima el estado con el color teal y el borrador vacío.\n\n```js\nfunction themeReducer(s, a) {\n  switch (a.type) {\n    case 'picked_color':\n      return { ...s, color: a.colorName, draft: '' };\n    case 'typed_draft':\n      return { ...s, draft: a.value };\n    default:\n      return s;\n  }\n}\nconst out = themeReducer({ color: 'red', draft: 'x' }, ___);\nconsole.log(JSON.stringify(out));\n```",
+      "question_en": "A theme picker's reducer reads `colorName` in its `picked_color` action. Complete the code with the right action so it prints the state with the color teal and an empty draft.\n\n```js\nfunction themeReducer(s, a) {\n  switch (a.type) {\n    case 'picked_color':\n      return { ...s, color: a.colorName, draft: '' };\n    case 'typed_draft':\n      return { ...s, draft: a.value };\n    default:\n      return s;\n  }\n}\nconst out = themeReducer({ color: 'red', draft: 'x' }, ___);\nconsole.log(JSON.stringify(out));\n```",
+      "code": "function themeReducer(s, a) {\n  switch (a.type) {\n    case 'picked_color':\n      return { ...s, color: a.colorName, draft: '' };\n    case 'typed_draft':\n      return { ...s, draft: a.value };\n    default:\n      return s;\n  }\n}\nconst out = themeReducer({ color: 'red', draft: 'x' }, ___);\nconsole.log(JSON.stringify(out));",
+      "blank": "{type:'picked_color',colorName:'teal'}",
+      "correct_answer_es": "{\"color\":\"teal\",\"draft\":\"\"}",
+      "correct_answer_en": "{\"color\":\"teal\",\"draft\":\"\"}",
+      "explanation_es": "La forma de la acción se deduce leyendo el reductor: necesita el `type` del `case` y la propiedad que ese caso consulta, igual que en el principio del fragmento con `changed_selection` y `contactId`. Aquí son `picked_color` y `colorName`. El reductor copia el estado, cambia `color` y vacía `draft`.",
+      "explanation_en": "The action's shape comes from reading the reducer: it needs the `type` of the `case` and the property that case looks up, the same reasoning as the fragment's `changed_selection` and `contactId`. Here those are `picked_color` and `colorName`. The reducer copies the state, changes `color` and clears `draft`.",
+      "source": "extracting-state-logic-into-a-reducer.md — https://react.dev/learn/extracting-state-logic-into-a-reducer"
+    },
+    {
+      "id": "q140803001",
+      "skill_id": "sk140803",
+      "type": "multiple_choice",
+      "question_es": "¿Qué dos argumentos recibe el Hook `useReducer`, en ese orden?",
+      "question_en": "Which two arguments does the `useReducer` Hook take, in order?",
+      "options_es": [
+        "Una función reducer y luego un estado inicial",
+        "Un estado inicial y luego una función reducer",
+        "Un objeto de acción y luego la función dispatch",
+        "El estado actual y luego el nombre de una acción"
+      ],
+      "options_en": [
+        "A reducer function, then an initial state",
+        "An initial state, then a reducer function",
+        "An action object, then the dispatch function",
+        "The current state, then the name of an action"
+      ],
+      "correct_index": 0,
+      "explanation_es": "`useReducer(tasksReducer, initialTasks)` pide primero la función reducer y después el estado inicial, y devuelve el valor del estado junto con `dispatch`. La acción y `dispatch` no son argumentos del Hook.",
+      "explanation_en": "`useReducer(tasksReducer, initialTasks)` asks first for the reducer function and then for the initial state, and returns the state value together with `dispatch`. The action and `dispatch` are not arguments of the Hook.",
+      "source": "extracting-state-logic-into-a-reducer.md — https://react.dev/learn/extracting-state-logic-into-a-reducer"
+    },
+    {
+      "id": "q140803002",
+      "skill_id": "sk140803",
+      "type": "multiple_choice",
+      "question_es": "Por convención, ¿qué describe el campo `type` de un objeto de acción?",
+      "question_en": "By convention, what does the `type` field of an action object describe?",
+      "options_es": [
+        "La función reducer que debe ejecutarse justo después",
+        "Un texto que nombra lo ocurrido en ese componente",
+        "El tipo de dato que tendrá el siguiente estado",
+        "La cantidad de campos extra que lleva la acción"
+      ],
+      "options_en": [
+        "The reducer function that has to run right afterward",
+        "A string naming what happened in that component",
+        "The data type that the next state will have",
+        "The number of extra fields the action carries"
+      ],
+      "correct_index": 1,
+      "explanation_es": "El `type` es un texto, propio de cada componente, que dice qué sucedió (por ejemplo `'added'`). El resto de la información va en otros campos de la acción.",
+      "explanation_en": "The `type` is a string, specific to each component, that says what happened (for example `'added'`). Any other information goes in the other fields of the action.",
+      "source": "extracting-state-logic-into-a-reducer.md — https://react.dev/learn/extracting-state-logic-into-a-reducer"
+    },
+    {
+      "id": "q140803003",
+      "skill_id": "sk140803",
+      "type": "multiple_choice",
+      "question_es": "Un formulario de cinco campos se gestiona con un reductor y tiene un botón «Reiniciar». ¿Qué conviene despachar al pulsarlo?",
+      "question_en": "A five-field form is managed by a reducer and has a \"Reset\" button. What is best to dispatch when it is pressed?",
+      "options_es": [
+        "Cinco acciones `set_field`, una por campo",
+        "Una acción `set_field` repetida cinco veces en bucle",
+        "Una sola acción `reset_form` para el botón",
+        "Ninguna acción; se reasigna el estado directamente"
+      ],
+      "options_en": [
+        "Five `set_field` actions, one per field",
+        "One `set_field` action repeated five times in a loop",
+        "One `reset_form` action for the whole form",
+        "No action; the state is reassigned directly"
+      ],
+      "correct_index": 2,
+      "explanation_es": "Cada acción debe describir una interacción de la persona usuaria, aunque cambie varios datos. Así el registro de acciones permite reconstruir qué pasó y en qué orden.",
+      "explanation_en": "Each action should describe one user interaction, even if it changes several pieces of data. That way the log of actions lets you reconstruct what happened and in which order.",
+      "source": "extracting-state-logic-into-a-reducer.md — https://react.dev/learn/extracting-state-logic-into-a-reducer"
+    },
+    {
+      "id": "q140803004",
+      "skill_id": "sk140803",
+      "type": "multiple_choice",
+      "question_es": "Al usar `useImmerReducer`, ¿qué se permite hacer dentro del reductor?",
+      "question_en": "When using `useImmerReducer`, what are you allowed to do inside the reducer?",
+      "options_es": [
+        "Devolver obligatoriamente una copia hecha con spread",
+        "Cambiar el estado real, ya que React ignora mutaciones",
+        "Llamar a `setState` dentro del reductor para guardar",
+        "Mutar `draft` directamente sin devolver estado nuevo"
+      ],
+      "options_en": [
+        "Return a new copy built with spread, as required",
+        "Change the real state, since React ignores direct mutations",
+        "Call `setState` inside the reducer to save changes",
+        "Mutate `draft` directly without returning new state"
+      ],
+      "correct_index": 3,
+      "explanation_es": "Immer entrega un objeto `draft` seguro de mutar y, por debajo, crea una copia del estado con esos cambios. Por eso el reductor puede mutar su primer argumento y no necesita devolver el estado.",
+      "explanation_en": "Immer hands you a `draft` object that is safe to mutate and, under the hood, builds a copy of the state with those changes. That is why the reducer can mutate its first argument and does not need to return state.",
+      "source": "extracting-state-logic-into-a-reducer.md — https://react.dev/learn/extracting-state-logic-into-a-reducer"
+    },
+    {
+      "id": "q140803005",
+      "skill_id": "sk140803",
+      "type": "multiple_choice",
+      "question_es": "¿De dónde procede el nombre «reducer»?",
+      "question_en": "Where does the name \"reducer\" come from?",
+      "options_es": [
+        "De que acorta el código del componente",
+        "De que achica el paquete que baja el navegador",
+        "De la operación `reduce()` de los arreglos",
+        "De que baja el número de renderizados"
+      ],
+      "options_en": [
+        "From the fact that it shortens component code",
+        "From the fact that it shrinks the downloaded bundle",
+        "From the array `reduce()` operation",
+        "From the fact that it lowers the render count"
+      ],
+      "correct_index": 2,
+      "explanation_es": "Aunque un reducer puede aligerar el componente, su nombre viene de `reduce()`, que toma el resultado acumulado y el elemento actual y devuelve el siguiente resultado. Un reducer de React hace lo mismo con el estado y la acción.",
+      "explanation_en": "Although a reducer can lighten the component, its name comes from `reduce()`, which takes the result so far and the current item and returns the next result. A React reducer does the same with the state and the action.",
+      "source": "extracting-state-logic-into-a-reducer.md — https://react.dev/learn/extracting-state-logic-into-a-reducer"
+    },
+    {
+      "id": "q140803006",
+      "skill_id": "sk140803",
+      "type": "multiple_choice",
+      "question_es": "Con un reducer conectado al componente, ¿quién decide cómo cambia el estado cuando llega una acción?",
+      "question_en": "With a reducer wired into a component, who decides how the state changes when an action arrives?",
+      "options_es": [
+        "El manejador de eventos que llama a `dispatch`",
+        "La función reducer, separada de los manejadores",
+        "El componente hijo que recibe la acción como prop",
+        "El Hook `useState`, que sigue guardando el valor"
+      ],
+      "options_en": [
+        "The event handler that calls `dispatch`",
+        "The reducer function, kept apart from the handlers",
+        "The child component that gets the action as a prop",
+        "The `useState` Hook, which still stores the value"
+      ],
+      "correct_index": 1,
+      "explanation_es": "Los manejadores solo indican qué ocurrió al despachar acciones. La función reducer concentra la lógica que determina cuál es el siguiente estado.",
+      "explanation_en": "Handlers only say what happened by dispatching actions. The reducer function holds the logic that determines what the next state is.",
+      "source": "extracting-state-logic-into-a-reducer.md — https://react.dev/learn/extracting-state-logic-into-a-reducer"
+    },
+    {
+      "id": "q140804js001",
+      "skill_id": "sk140804",
+      "type": "js_exec",
+      "question_es": "React compara cada prop de un componente `memo` con `Object.is`, y dos objetos con el mismo contenido no coinciden. Completa el código para que imprima `false true`.\n\n```js\nconst cfg = { size: 3 };\nconst copy = ___;\nconsole.log(Object.is(cfg, copy), Object.is(cfg.size, copy.size));\n```",
+      "question_en": "React compares each prop of a `memo` component with `Object.is`, and two objects with identical contents do not match. Complete the code so it prints `false true`.\n\n```js\nconst cfg = { size: 3 };\nconst copy = ___;\nconsole.log(Object.is(cfg, copy), Object.is(cfg.size, copy.size));\n```",
+      "code": "const cfg = { size: 3 };\nconst copy = ___;\nconsole.log(Object.is(cfg, copy), Object.is(cfg.size, copy.size));",
+      "blank": "{ size: 3 }",
+      "correct_answer_es": "false true",
+      "correct_answer_en": "false true",
+      "explanation_es": "Un literal de objeto crea siempre una referencia nueva, así que `Object.is(cfg, copy)` es `false` aunque el contenido sea igual. El número `3` es primitivo y sí coincide, por eso la segunda comparación da `true`.",
+      "explanation_en": "An object literal always creates a new reference, so `Object.is(cfg, copy)` is `false` even with equal contents. The number `3` is a primitive and does match, so the second comparison gives `true`.",
+      "source": "memo.md — https://react.dev/reference/react/memo"
+    },
+    {
+      "id": "q140804js002",
+      "skill_id": "sk140804",
+      "type": "js_exec",
+      "question_es": "Una función de filtrado devuelve un arreglo nuevo en cada llamada, y sin `useMemo` la comparación de referencias falla. Completa el código para que imprima `false`.\n\n```js\nfunction makeList(tab) { return [tab]; }\nconst first = makeList('all');\nconst second = ___;\nconsole.log(Object.is(first, second));\n```",
+      "question_en": "A filtering function returns a new array on every call, so without `useMemo` the reference comparison fails. Complete the code so it prints `false`.\n\n```js\nfunction makeList(tab) { return [tab]; }\nconst first = makeList('all');\nconst second = ___;\nconsole.log(Object.is(first, second));\n```",
+      "code": "function makeList(tab) { return [tab]; }\nconst first = makeList('all');\nconst second = ___;\nconsole.log(Object.is(first, second));",
+      "blank": "makeList('all')",
+      "correct_answer_es": "false",
+      "correct_answer_en": "false",
+      "explanation_es": "Aunque el contenido sea idéntico, cada llamada crea un arreglo distinto, así que las referencias no coinciden. Eso impide que `memo` omita el renderizado del hijo y es lo que `useMemo` evita.",
+      "explanation_en": "Even with identical contents, each call creates a different array, so the references do not match. That stops `memo` from skipping the child's render, which is what `useMemo` prevents.",
+      "source": "useMemo.md — https://react.dev/reference/react/useMemo"
+    },
+    {
+      "id": "q140804js003",
+      "skill_id": "sk140804",
+      "type": "js_exec",
+      "question_es": "Para quitar `todos` de las dependencias de un callback memoizado se pasa a `setTodos` una función actualizadora. Completa el código para que imprima `a,b`.\n\n```js\nlet state = [];\nconst setState = (u) => { state = typeof u === 'function' ? u(state) : u; };\nsetState(s => [...s, 'a']);\nsetState(___);\nconsole.log(state.join());\n```",
+      "question_en": "To drop `todos` from the dependencies of a memoized callback, you pass `setTodos` an updater function. Complete the code so it prints `a,b`.\n\n```js\nlet state = [];\nconst setState = (u) => { state = typeof u === 'function' ? u(state) : u; };\nsetState(s => [...s, 'a']);\nsetState(___);\nconsole.log(state.join());\n```",
+      "code": "let state = [];\nconst setState = (u) => { state = typeof u === 'function' ? u(state) : u; };\nsetState(s => [...s, 'a']);\nsetState(___);\nconsole.log(state.join());",
+      "blank": "s => [...s, 'b']",
+      "correct_answer_es": "a,b",
+      "correct_answer_en": "a,b",
+      "explanation_es": "La función actualizadora recibe el estado previo y devuelve el siguiente, de modo que el callback no necesita leer `todos` ni declararlo como dependencia.",
+      "explanation_en": "The updater function receives the previous state and returns the next one, so the callback does not need to read `todos` or list it as a dependency.",
+      "source": "useCallback.md — https://react.dev/reference/react/useCallback"
+    },
+    {
+      "id": "q140804js004",
+      "skill_id": "sk140804",
+      "type": "js_exec",
+      "question_es": "Con `useMemo`, la función de cálculo debe devolver otra función para memoizar un manejador. Completa el código para que imprima `7:x`.\n\n```js\nconst productId = 7;\nconst calculate = () => ___;\nconst handleSubmit = calculate();\nconsole.log(handleSubmit('x'));\n```",
+      "question_en": "With `useMemo`, the calculation function has to return another function in order to memoize a handler. Complete the code so it prints `7:x`.\n\n```js\nconst productId = 7;\nconst calculate = () => ___;\nconst handleSubmit = calculate();\nconsole.log(handleSubmit('x'));\n```",
+      "code": "const productId = 7;\nconst calculate = () => ___;\nconst handleSubmit = calculate();\nconsole.log(handleSubmit('x'));",
+      "blank": "(d) => productId + ':' + d",
+      "correct_answer_es": "7:x",
+      "correct_answer_en": "7:x",
+      "explanation_es": "`calculate` devuelve un manejador que recuerda `productId`. Esta forma anidada es la que `useCallback` permite escribir sin la función extra.",
+      "explanation_en": "`calculate` returns a handler that remembers `productId`. This nested shape is what `useCallback` lets you write without the extra wrapper function.",
+      "source": "useMemo.md — https://react.dev/reference/react/useMemo"
+    },
+    {
+      "id": "q140804001",
+      "skill_id": "sk140804",
+      "type": "multiple_choice",
+      "question_es": "Envuelves un cálculo costoso en `useMemo`. ¿Qué efecto tiene sobre el primer renderizado del componente?",
+      "question_en": "You wrap an expensive calculation in `useMemo`. What effect does that have on the component's first render?",
+      "options_es": [
+        "Lo acelera, porque la caché se llena antes de montar el componente",
+        "Lo deja igual y solo ahorra trabajo en las actualizaciones",
+        "Lo acelera únicamente cuando la lista de dependencias está vacía",
+        "Lo acelera solo si el cálculo tarda más de un milisegundo"
+      ],
+      "options_en": [
+        "It speeds it up, because the cache is filled before mounting",
+        "It leaves it as is and only saves work on later updates",
+        "It speeds it up only when the dependency list is empty",
+        "It speeds it up only if the calculation takes over a millisecond"
+      ],
+      "correct_index": 1,
+      "explanation_es": "En el primer renderizado el cálculo se ejecuta igualmente; la ganancia aparece solo cuando las dependencias no cambian en renderizados posteriores.",
+      "explanation_en": "On the first render the calculation runs anyway; the gain appears only when dependencies stay the same on later renders.",
+      "source": "useMemo.md — https://react.dev/reference/react/useMemo"
+    },
+    {
+      "id": "q140804002",
+      "skill_id": "sk140804",
+      "type": "multiple_choice",
+      "question_es": "Un componente envuelto en `memo` guarda su propio estado con `useState`. Sus props no cambian, pero ese estado se actualiza con un valor distinto. ¿Qué ocurre?",
+      "question_en": "A component wrapped in `memo` keeps its own state with `useState`. Its props stay the same, but that state is set to a different value. What happens?",
+      "options_es": [
+        "No se renderiza, porque `memo` bloquea cualquier actualización interna del componente",
+        "Se renderiza solo si el padre se renderiza antes",
+        "Se renderiza de nuevo, porque `memo` solo vigila las props del padre",
+        "Se renderiza únicamente si además cambia algún valor de contexto"
+      ],
+      "options_en": [
+        "It does not render, because `memo` blocks every update to the component",
+        "It renders only if the parent renders first",
+        "It renders again, because `memo` only watches props from the parent",
+        "It renders only if some context value changes as well"
+      ],
+      "correct_index": 2,
+      "explanation_es": "`memo` solo compara las props recibidas. El estado propio del componente sigue provocando un nuevo renderizado.",
+      "explanation_en": "`memo` only compares incoming props. The component's own state still triggers a new render.",
+      "source": "memo.md — https://react.dev/reference/react/memo"
+    },
+    {
+      "id": "q140804003",
+      "skill_id": "sk140804",
+      "type": "multiple_choice",
+      "question_es": "Escribes `useMemo(() => filterTodos(todos, tab))` sin segundo argumento. ¿Cómo se comporta el cálculo?",
+      "question_en": "You write `useMemo(() => filterTodos(todos, tab))` with no second argument. How does the calculation behave?",
+      "options_es": [
+        "Nunca vuelve a ejecutarse, porque sin dependencias el valor queda fijo",
+        "Lanza un error durante el primer renderizado del componente",
+        "Se ejecuta solo cuando cambia algún estado del propio componente",
+        "Se ejecuta en cada renderizado, como si no existiera la caché"
+      ],
+      "options_en": [
+        "It never runs again, because with no dependencies the value stays fixed",
+        "It throws an error during the component's first render",
+        "It runs only when some state of the component itself changes",
+        "It runs on every render, as if the cache did not exist at all"
+      ],
+      "correct_index": 3,
+      "explanation_es": "Sin lista de dependencias no hay nada que comparar, así que React recalcula en cada renderizado.",
+      "explanation_en": "Without a dependency list there is nothing to compare, so React recalculates on every render.",
+      "source": "useMemo.md — https://react.dev/reference/react/useMemo"
+    },
+    {
+      "id": "q140804004",
+      "skill_id": "sk140804",
+      "type": "multiple_choice",
+      "question_es": "Un Effect usa un objeto de opciones memoizado con `useMemo`. ¿Por qué es todavía mejor crear ese objeto dentro del propio Effect?",
+      "question_en": "An Effect uses an options object memoized with `useMemo`. Why is it still better to create that object inside the Effect itself?",
+      "options_es": [
+        "Porque `useMemo` crea un objeto nuevo en cada renderizado igualmente",
+        "Porque un Effect no acepta dependencias que provengan de `useMemo`",
+        "Porque React puede descartar la caché guardada y relanzar el Effect",
+        "Porque el Effect deja de comparar sus dependencias entre renderizados"
+      ],
+      "options_en": [
+        "Because `useMemo` still creates a new object on every render",
+        "Because an Effect refuses dependencies that come from `useMemo`",
+        "Because React may discard the stored cache and re-fire the Effect",
+        "Because the Effect stops comparing its dependencies between renders"
+      ],
+      "correct_index": 2,
+      "explanation_es": "`useMemo` es una optimización, no una garantía semántica: si React descarta el valor guardado, el Effect se reactiva. Con el objeto dentro, solo depende de `roomId`.",
+      "explanation_en": "`useMemo` is an optimization, not a semantic guarantee: if React drops the stored value, the Effect fires again. With the object inside, it depends only on `roomId`.",
+      "source": "useMemo.md — https://react.dev/reference/react/useMemo"
+    },
+    {
+      "id": "q140804005",
+      "skill_id": "sk140804",
+      "type": "multiple_choice",
+      "question_es": "¿En qué situación `memo` resulta completamente inútil para un componente hijo?",
+      "question_en": "In which situation is `memo` completely useless for a child component?",
+      "options_es": [
+        "Cuando el hijo tiene un estado propio que cambia con frecuencia",
+        "Cuando el padre le pasa un objeto o función creados al renderizar",
+        "Cuando el hijo recibe más de tres props distintas en cada renderizado del padre",
+        "Cuando el hijo no muestra texto y solo devuelve otros componentes"
+      ],
+      "options_en": [
+        "When the child has its own state that changes frequently",
+        "When the parent passes it an object or function built during rendering",
+        "When the child receives more than three separate props on every parent render",
+        "When the child shows no text and only returns other components"
+      ],
+      "correct_index": 1,
+      "explanation_es": "Un objeto o una función creados al renderizar son nuevos cada vez, así que las props nunca coinciden. Por eso `memo` suele combinarse con `useMemo` y `useCallback`.",
+      "explanation_en": "An object or function created during rendering is new each time, so the props never match. That is why `memo` is often combined with `useMemo` and `useCallback`.",
+      "source": "memo.md — https://react.dev/reference/react/memo"
+    },
+    {
+      "id": "q140804006",
+      "skill_id": "sk140804",
+      "type": "multiple_choice",
+      "question_es": "Al llamar a `useCallback(fn, dependencies)`, ¿qué hace React con la función `fn` que le pasas?",
+      "question_en": "When you call `useCallback(fn, dependencies)`, what does React do with the `fn` function you pass?",
+      "options_es": [
+        "La guarda tal cual y te la devuelve sin llamarla",
+        "La llama en el primer renderizado y guarda el resultado",
+        "La llama en cada renderizado donde cambie una dependencia",
+        "La llama una vez y después descarta la función"
+      ],
+      "options_en": [
+        "It stores it as is and returns it without calling it",
+        "It calls it on the first render and stores the result",
+        "It calls it on each render where a dependency changed",
+        "It calls it once and then discards the original function"
+      ],
+      "correct_index": 0,
+      "explanation_es": "A diferencia de `useMemo`, `useCallback` guarda la función misma, no su resultado, y nunca la invoca.",
+      "explanation_en": "Unlike `useMemo`, `useCallback` caches the function itself, not its result, and never invokes it.",
+      "source": "useCallback.md — https://react.dev/reference/react/useCallback"
+    }
+  ]
+}
