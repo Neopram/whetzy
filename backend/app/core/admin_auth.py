@@ -87,7 +87,8 @@ async def verify_signed_admin_request(
         key, timestamp_str, nonce, request.method, request.url.path, request.url.query, body
     )
     # La firma se comprueba ANTES de gastar el nonce: un atacante sin la clave no puede quemar nonces ajenos.
-    if not hmac.compare_digest(signature, expected):
+    # Se comparan bytes: `compare_digest` lanza TypeError (500) con un `str` no ASCII, y la cabecera la controla el cliente.
+    if not hmac.compare_digest(signature.encode(), expected.encode()):
         raise _reject(request, status.HTTP_401_UNAUTHORIZED, "Invalid signature", "bad_signature")
 
     _prune_nonces()

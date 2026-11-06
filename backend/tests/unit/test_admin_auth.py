@@ -165,6 +165,16 @@ async def test_a_bad_signature_does_not_burn_the_nonce(_set_admin_key):
 
 
 @pytest.mark.asyncio
+async def test_a_non_ascii_signature_is_a_401_not_a_500(_set_admin_key):
+    """`hmac.compare_digest` revienta con `str` no ASCII: una cabecera con un byte alto daba 500 sin autenticar."""
+    headers: dict[str, str | bytes] = dict(sign_request(ADMIN_KEY, "GET", "/protected"))
+    headers["X-Admin-Signature"] = ("é" * 64).encode("latin-1")  # bytes: httpx no deja pasar `str` no ASCII
+    async with _client() as c:
+        r = await c.get("/protected", headers=headers)
+    assert r.status_code == 401 and r.json()["detail"] == "Invalid signature"
+
+
+@pytest.mark.asyncio
 async def test_short_nonce_is_rejected(_set_admin_key):
     headers = sign_request(ADMIN_KEY, "GET", "/protected", nonce="corto")
     async with _client() as c:

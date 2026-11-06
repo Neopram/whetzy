@@ -16,6 +16,7 @@ Versioning: [Semantic Versioning](https://semver.org/)
 - Nueva herramienta `scripts/admin_request.py` (lee `CONTENT_ADMIN_KEY` del entorno; `--dry-run` imprime las cabeceras).
 - ADR-99 (enmienda la ADR-39). **Rotura** para cualquier llamante externo que use la clave simple: recibirá 401.
 - Residual: el registro de nonces vive en la memoria de cada proceso.
+- Revisión adversaria (2026-11-06): una firma con bytes no ASCII daba 500 en vez de 401 (`hmac.compare_digest` con `str`); ahora se comparan bytes, con prueba en rojo antes del arreglo.
 
 **EN**
 
@@ -26,6 +27,7 @@ Versioning: [Semantic Versioning](https://semver.org/)
 - New tool `scripts/admin_request.py` (reads `CONTENT_ADMIN_KEY` from the environment; `--dry-run` prints the headers).
 - ADR-99 (amends ADR-39). **Breaking** for any external caller still using the plain key: it will get 401.
 - Residual: the nonce registry lives in each process's memory.
+- Adversarial review (2026-11-06): a signature with non-ASCII bytes gave a 500 instead of a 401 (`hmac.compare_digest` on `str`); bytes are now compared, with a test that failed before the fix.
 
 ---
 
