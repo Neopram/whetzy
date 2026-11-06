@@ -62,7 +62,7 @@ self.addEventListener('push', (event) => {
   let payload = {};
   try {
     payload = event.data ? event.data.json() : {};
-  } catch (_e) {
+  } catch {
     payload = {};
   }
   const texto = (v, porDefecto) => (typeof v === 'string' && v ? v : porDefecto);
