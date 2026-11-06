@@ -6,8 +6,10 @@ Also includes auth hardening: lockout, refresh rotation, sessions, 2FA, audit lo
 from __future__ import annotations
 
 import hashlib
+import hmac
 import logging
 import secrets
+import time
 import uuid
 from datetime import UTC, datetime, timedelta
 from typing import Any, Literal
@@ -16,7 +18,7 @@ import bcrypt
 import jwt
 from fastapi import Depends, HTTPException, Request, status
 from fastapi.security import OAuth2PasswordBearer
-from sqlalchemy import select
+from sqlalchemy import or_, select, update
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.config import settings
@@ -646,6 +648,7 @@ async def setup_2fa(user_id: uuid.UUID, db: AsyncSession) -> dict[str, Any]:
         existing_2fa.secret_key = secret
         existing_2fa.backup_codes = backup_codes_hash
         existing_2fa.enabled = False
+        existing_2fa.last_used = None  # era el paso aceptado del secreto anterior
     else:
         # Create new 2FA record
         u2fa = User2FA(
@@ -665,6 +668,34 @@ async def setup_2fa(user_id: uuid.UUID, db: AsyncSession) -> dict[str, Any]:
     }
 
 
+def _matching_totp_step(totp: Any, code: str, now: float) -> int | None:
+    """Paso de 30 s al que corresponde `code`, dentro de la ventana ±1 (la misma de `valid_window=1`).
+
+    Se compara en bytes y en tiempo constante: `compare_digest` lanza `TypeError` con un `str` no ASCII."""
+    base = int(now // totp.interval)
+    given = str(code).encode()
+    for step in (base, base - 1, base + 1):
+        if hmac.compare_digest(totp.at(step * totp.interval).encode(), given):
+            return step
+    return None
+
+
+async def _consume_totp_step(user_id: uuid.UUID, step: int, interval: int, db: AsyncSession) -> bool:
+    """Gasta el paso `step`: solo vale si es posterior al último aceptado (RFC 6238 §5.2).
+
+    Un `UPDATE` condicional hace que dos peticiones simultáneas con el mismo código no pasen las dos."""
+    from app.models.auth import User2FA
+
+    step_time = datetime.fromtimestamp(step * interval, UTC)
+    result = await db.execute(
+        update(User2FA)
+        .where(User2FA.user_id == user_id, or_(User2FA.last_used.is_(None), User2FA.last_used < step_time))
+        .values(last_used=step_time)
+    )
+    await db.commit()
+    return bool(result.rowcount == 1)  # type: ignore[attr-defined]
+
+
 async def enable_2fa(user_id: uuid.UUID, totp_code: str, db: AsyncSession) -> bool:
     """Verify TOTP code and enable 2FA."""
     try:
@@ -682,7 +713,8 @@ async def enable_2fa(user_id: uuid.UUID, totp_code: str, db: AsyncSession) -> bo
 
     totp = pyotp.TOTP(u2fa.secret_key)
 
-    if not totp.verify(totp_code, valid_window=1):
+    step = _matching_totp_step(totp, totp_code, time.time())
+    if step is None or not await _consume_totp_step(user_id, step, totp.interval, db):
         return False
 
     u2fa.enabled = True
@@ -717,11 +749,13 @@ async def verify_2fa(
 
     totp = pyotp.TOTP(u2fa.secret_key)
 
-    # Try TOTP first
-    if totp.verify(totp_code, valid_window=1):
-        u2fa.last_used = datetime.now(UTC)
-        await db.commit()
-        return True
+    # Try TOTP first. Un código vale una sola vez: el paso debe ser posterior al último aceptado.
+    step = _matching_totp_step(totp, totp_code, time.time())
+    if step is not None:
+        if await _consume_totp_step(user_id, step, totp.interval, db):
+            return True
+        await log_audit_event(user_id, "2fa_replay_rejected")
+        return False
 
     # Try backup code
     code_hash = hashlib.sha256(totp_code.encode()).hexdigest()
@@ -729,7 +763,6 @@ async def verify_2fa(
         # One-time use: remove from list
         remaining = [c for c in u2fa.backup_codes if c != code_hash]
         u2fa.backup_codes = remaining
-        u2fa.last_used = datetime.now(UTC)
         await db.commit()
         await log_audit_event(user_id, "2fa_backup_code_used")
         return True
