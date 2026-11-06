@@ -70,7 +70,9 @@ def test_mutacion_enunciados_repetidos(live, baseline, urls) -> None:
 
 def test_mutacion_opciones_de_una_palabra(live, baseline, urls) -> None:
     qs = _track12(live)
-    for i in range(120):
+    # La mutación escala con el banco: con un número fijo (120) dejó de cruzar el umbral
+    # cuando track12 pasó de 300 a 420 preguntas (37.6) y la guarda parecía vigilar sin hacerlo.
+    for i in range(max(120, 2 * len(qs))):
         q = copy.deepcopy(qs[0])
         q["question_es"] = f"Pregunta sintética {i}"
         q["options_es"] = ["a", "b", "c", "d"]
