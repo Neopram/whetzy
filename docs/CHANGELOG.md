@@ -19,6 +19,21 @@ Versioning: [Semantic Versioning](https://semver.org/)
   the 18 content-plan decisions are written down: models, production order, per-batch caps, "with code"
   exemptions and a working exam length for the Microsoft certifications in the catalog targets.
 
+## [Unreleased] — 2026-11-06 (higiene: ningún volcado de base de datos en el repositorio)
+
+**ES**
+
+- Se retiran del índice `backend/backup.sql` y `backend/backup_local.sql` (estaban versionados y vacíos, 0 bytes, sin
+  ninguna referencia). `.gitignore` ignora `backup*.sql`, `dump*.sql` y `*.sql.dump`. Nuevo `tests/test_repo_hygiene.py`:
+  falla si se versiona un volcado con nombre habitual. Sin cambios de comportamiento.
+
+**EN**
+
+- `backend/backup.sql` and `backend/backup_local.sql` leave the index (they were tracked, empty at 0 bytes, with no references).
+  `.gitignore` now ignores `backup*.sql`, `dump*.sql` and `*.sql.dump`. New `tests/test_repo_hygiene.py` fails if a dump with a
+  common name is committed. No behaviour change.
+
+---
 ## [Unreleased] — 2026-11-06 (evidencia de master y correcciones de docs)
 
 **ES**
