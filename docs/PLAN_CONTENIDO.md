@@ -213,8 +213,17 @@ Reglas de todo carril:
 - **Informe al cerrar cada lote** (al coordinador): preguntas escritas, integradas y descartadas;
   defectos por etiqueta antes y después del corrector; tokens de subagente y por pregunta
   integrada; tiempo de pared; si hubo choque con el límite de uso.
-- **Cifras compartidas:** ver el punto 6 de la enmienda de ADR-99. Hasta que el dueño lo ratifique,
-  el carril prepara su lote en local y avisa antes de empujar.
+- **Cifras compartidas (autorizado por el dueño el 2026-11-06).** `check_docs.py` y el hook de push
+  exigen que los totales de preguntas, skills, lecciones, términos y cursos del ledger (fila
+  «Contenido»), de `docs/ARCHITECTURE.md`, de `CATALOGO_MAESTRO.md` §1 y de `frontend/src/lib/catalog.ts`
+  coincidan con el banco. **Cada carril cambia, en su PR de contenido, solo esos números**, con el
+  resultado de `python scripts/project_snapshot.py`, y deja `check_docs.py` en «All checks PASSED». No
+  toca el texto ni el estado de ninguna fila, ni `STATUS.md`, `CHANGELOG.md` ni este plan.
+- **Peligro conocido de esas cifras.** Dos PR que parten de la misma base y suman el mismo delta editan
+  las mismas líneas con el mismo valor: no chocan al fusionarse, pero dejan `master` con un total
+  equivocado. Por eso se fusionan de uno en uno, y **tras cada fusión el siguiente PR hace
+  `git merge origin/master` y regenera esos números** antes de que el dueño lo fusione. La coordinadora
+  avisa y comprueba `check_docs.py` sobre master más ese PR.
 - **Orden de fusión:** primero #418 (documentación y metas que los carriles necesitan), luego un PR
   detrás de otro.
 
