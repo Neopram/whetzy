@@ -1,0 +1,290 @@
+{
+  "questions": [
+    {
+      "id": "q020702001",
+      "skill_id": "sk020702",
+      "type": "mcq",
+      "difficulty_tier": "easy",
+      "question_es": "¿Cuántas veces debe ceder un valor con `yield` la función generadora decorada con `@contextmanager`?",
+      "question_en": "How many times must the generator function decorated with `@contextmanager` yield a value?",
+      "options_es": [
+        "Una vez por cada sentencia que haya dentro del bloque `with`",
+        "Exactamente una vez; ese valor queda ligado tras `as`",
+        "Dos veces: una para preparar el recurso y otra para liberarlo",
+        "Tantas veces como valores quiera recibir el bloque `with`"
+      ],
+      "options_en": [
+        "Once for every statement inside the `with` block",
+        "Exactly once; that value is bound after `as`",
+        "Twice: once to set up the resource and once to release it",
+        "As many times as the `with` block wants values"
+      ],
+      "correct_index": 1,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "El iterador del generador debe ceder exactamente un valor, que se liga al nombre tras `as`; el código previo al `yield` prepara y el posterior limpia. La opción de dos `yield` es tentadora porque hay dos fases, pero las dos fases son los lados del único `yield`.",
+      "explanation_en": "The generator's iterator must yield exactly one value, which is bound to the name after `as`; the code before the `yield` sets up and the code after it cleans up. The two-yield option is tempting because there are two phases, but those phases are the two sides of the single `yield`.",
+      "source": "Python Docs — https://docs.python.org/3/library/contextlib.html",
+      "expected_time_ms": 20000,
+      "tags": [
+        "contextlib",
+        "contextmanager",
+        "yield"
+      ]
+    },
+    {
+      "id": "q020702002",
+      "skill_id": "sk020702",
+      "type": "mcq",
+      "difficulty_tier": "medium",
+      "question_es": "Un gestor creado con `@contextmanager` envuelve su `yield` en `try`/`except Exception` que solo imprime un aviso y no relanza nada. ¿Qué ocurre si el cuerpo del `with` lanza una excepción?",
+      "question_en": "A manager built with `@contextmanager` wraps its `yield` in `try`/`except Exception` that only prints a notice and re-raises nothing. What happens if the `with` body raises an exception?",
+      "options_es": [
+        "La excepción sale igualmente y se propaga hacia el código que rodea el `with`",
+        "Python lanza un `RuntimeError` porque el generador no relanzó nada",
+        "El `with` da la excepción por tratada y sigue con la sentencia posterior",
+        "El generador se reinicia y vuelve a ejecutar el cuerpo del `with`"
+      ],
+      "options_en": [
+        "The exception still escapes and propagates to the code that surrounds the `with`",
+        "Python raises a `RuntimeError` because the generator re-raised nothing",
+        "The `with` treats the exception as handled and goes on with the next statement",
+        "The generator restarts and runs the body of the `with` again"
+      ],
+      "correct_index": 2,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "Si el generador atrapa la excepción y no la relanza, el gestor le indica al `with` que ya está tratada y la ejecución continúa tras él. Pensar que se propaga igual es el error típico: solo sucede si el generador la relanza.",
+      "explanation_en": "If the generator traps the exception and does not re-raise it, the manager tells the `with` statement it was handled and execution resumes right after it. Assuming it propagates anyway is the usual mistake: that only happens if the generator re-raises it.",
+      "source": "Python Docs — https://docs.python.org/3/library/contextlib.html",
+      "expected_time_ms": 38000,
+      "tags": [
+        "contextlib",
+        "contextmanager",
+        "excepciones"
+      ]
+    },
+    {
+      "id": "q020702003",
+      "skill_id": "sk020702",
+      "type": "mcq",
+      "difficulty_tier": "medium",
+      "question_es": "¿Por qué los objetos archivo se consideran gestores de contexto de un solo uso?",
+      "question_en": "Why are file objects considered single use context managers?",
+      "options_es": [
+        "Porque `open` solo admite un modo de apertura por proceso",
+        "Porque `__enter__` borra el contenido del archivo al entrar",
+        "Porque solo se pueden reabrir mediante una `ExitStack`",
+        "Porque el primer `with` lo cierra y ya no admite más E/S"
+      ],
+      "options_en": [
+        "Because `open` only allows one open mode per running process",
+        "Because `__enter__` erases the file contents on entry",
+        "Because they can only be reopened through an `ExitStack`",
+        "Because the first `with` closes it and allows no more I/O"
+      ],
+      "correct_index": 3,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "El primer `with` cierra el archivo, así que cualquier operación de E/S posterior sobre ese objeto falla; por eso hay que crear el gestor de nuevo en cada uso. Los otros motivos describen comportamientos que `open` y `__enter__` no tienen.",
+      "explanation_en": "The first `with` closes the file, so any later I/O on that object fails; that is why the manager must be created afresh for each use. The other reasons describe behaviours that `open` and `__enter__` do not have.",
+      "source": "Python Docs — https://docs.python.org/3/library/contextlib.html",
+      "expected_time_ms": 32000,
+      "tags": [
+        "contextlib",
+        "un solo uso",
+        "archivos"
+      ]
+    },
+    {
+      "id": "q020702004",
+      "skill_id": "sk020702",
+      "type": "mcq",
+      "difficulty_tier": "hard",
+      "question_es": "Registras callbacks en una `ExitStack` pero nunca la usas con `with` ni la cierras, y el objeto acaba siendo recogido por el recolector de basura. ¿Qué pasa con los callbacks?",
+      "question_en": "You register callbacks on an `ExitStack` but never use it in a `with` or close it, and the object ends up collected by the garbage collector. What happens to the callbacks?",
+      "options_es": [
+        "No se invocan; hay que cerrar la pila con `with` o manualmente",
+        "Se invocan en orden inverso justo antes de liberar el objeto",
+        "Se invocan en orden de registro cuando actúa el recolector",
+        "Se invocan una sola vez al terminar el intérprete, vía `atexit`"
+      ],
+      "options_en": [
+        "They are not called; the stack must be closed with `with` or by hand",
+        "They are called in reverse order just before the object is freed by Python",
+        "They are called in registration order when the collector runs",
+        "They are called once when the interpreter exits, via `atexit`"
+      ],
+      "correct_index": 0,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "Los callbacks no se invocan implícitamente al recolectar la pila: solo corren al cerrarla, ya sea con `with` o de forma explícita. Creer que el destructor hace la limpieza es la trampa, porque `ExitStack` no la delega en la recolección.",
+      "explanation_en": "Callbacks are not invoked implicitly when the stack is collected: they only run when it is closed, either with `with` or explicitly. Believing the destructor does the cleanup is the trap, because `ExitStack` does not delegate it to collection.",
+      "source": "Python Docs — https://docs.python.org/3/library/contextlib.html",
+      "expected_time_ms": 60000,
+      "tags": [
+        "contextlib",
+        "exitstack",
+        "callbacks"
+      ]
+    },
+    {
+      "id": "q020702005",
+      "skill_id": "sk020702",
+      "type": "true_false",
+      "difficulty_tier": "easy",
+      "question_es": "Verdadero o falso: dentro de un bloque `with redirect_stdout(destino):`, la salida de un subproceso lanzado desde ese bloque también acaba en `destino`.",
+      "question_en": "True or false: inside a `with redirect_stdout(target):` block, the output of a subprocess launched from that block also ends up in `target`.",
+      "options_es": [
+        "Verdadero",
+        "Falso"
+      ],
+      "options_en": [
+        "True",
+        "False"
+      ],
+      "correct_index": 1,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "Falso. `redirect_stdout` cambia `sys.stdout` dentro de este intérprete, pero no tiene efecto sobre la salida de los subprocesos, que siguen escribiendo en la salida original.",
+      "explanation_en": "False. `redirect_stdout` swaps `sys.stdout` inside this interpreter, but it has no effect on the output of subprocesses, which keep writing to the original output.",
+      "source": "Python Docs — https://docs.python.org/3/library/contextlib.html",
+      "expected_time_ms": 20000,
+      "tags": [
+        "contextlib",
+        "redirect_stdout",
+        "subprocesos"
+      ]
+    },
+    {
+      "id": "q020702006",
+      "skill_id": "sk020702",
+      "type": "code_output",
+      "difficulty_tier": "medium",
+      "question_es": "¿Qué imprime el siguiente código?\n\n```python\nfrom contextlib import contextmanager\n\nlog = []\n\n@contextmanager\ndef tag(name):\n    log.append(\"open \" + name)\n    try:\n        yield name\n    finally:\n        log.append(\"close \" + name)\n\ntry:\n    with tag(\"a\") as t:\n        raise KeyError(t)\nexcept KeyError as e:\n    log.append(\"caught \" + str(e))\nprint(\", \".join(log))\n```",
+      "question_en": "What does the following code print?\n\n```python\nfrom contextlib import contextmanager\n\nlog = []\n\n@contextmanager\ndef tag(name):\n    log.append(\"open \" + name)\n    try:\n        yield name\n    finally:\n        log.append(\"close \" + name)\n\ntry:\n    with tag(\"a\") as t:\n        raise KeyError(t)\nexcept KeyError as e:\n    log.append(\"caught \" + str(e))\nprint(\", \".join(log))\n```",
+      "options_es": [
+        "open a, caught 'a', close a",
+        "open a, close a",
+        "open a, caught 'a'",
+        "open a, close a, caught 'a'"
+      ],
+      "options_en": [
+        "open a, caught 'a', close a",
+        "open a, close a",
+        "open a, caught 'a'",
+        "open a, close a, caught 'a'"
+      ],
+      "correct_index": 3,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "La excepción se relanza dentro del generador en el `yield`, el `finally` añade \"close a\" y después la excepción sigue su camino hasta el `except` externo. Poner \"caught\" antes de \"close\" es lo tentador, pero la limpieza del gestor ocurre al salir del `with`, antes de que actúe el `except`.",
+      "explanation_en": "The exception is re-raised inside the generator at the `yield`, the `finally` appends \"close a\" and then the exception continues to the outer `except`. Putting \"caught\" before \"close\" is tempting, but the manager's cleanup runs on leaving the `with`, before the `except` acts.",
+      "source": "Python Docs — https://docs.python.org/3/library/contextlib.html",
+      "expected_time_ms": 45000,
+      "tags": [
+        "contextlib",
+        "try-finally",
+        "excepciones"
+      ]
+    },
+    {
+      "id": "q020702007",
+      "skill_id": "sk020702",
+      "type": "code_output",
+      "difficulty_tier": "medium",
+      "question_es": "¿Qué imprime el siguiente código?\n\n```python\nfrom contextlib import ExitStack\n\nout = []\nwith ExitStack() as stack:\n    for n in \"abc\":\n        stack.callback(out.append, n)\nprint(\"\".join(out))\n```",
+      "question_en": "What does the following code print?\n\n```python\nfrom contextlib import ExitStack\n\nout = []\nwith ExitStack() as stack:\n    for n in \"abc\":\n        stack.callback(out.append, n)\nprint(\"\".join(out))\n```",
+      "options_es": [
+        "abc",
+        "acb",
+        "cba",
+        "bca"
+      ],
+      "options_en": [
+        "abc",
+        "acb",
+        "cba",
+        "bca"
+      ],
+      "correct_index": 2,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "Los callbacks se invocan en orden inverso al registro, como si hubiera `with` anidados, así que se añade \"c\", luego \"b\" y por último \"a\". Esperar \"abc\" es lo natural si se piensa en una cola, pero `ExitStack` funciona como una pila.",
+      "explanation_en": "Callbacks run in the reverse order of registration, as if nested `with` statements were used, so \"c\" is appended first, then \"b\" and finally \"a\". Expecting \"abc\" is natural if you think of a queue, but `ExitStack` works as a stack.",
+      "source": "Python Docs — https://docs.python.org/3/library/contextlib.html",
+      "expected_time_ms": 42000,
+      "tags": [
+        "contextlib",
+        "exitstack",
+        "orden"
+      ]
+    },
+    {
+      "id": "q020702008",
+      "skill_id": "sk020702",
+      "type": "fill_blank_exec",
+      "difficulty_tier": "hard",
+      "question_es": "Rellena el hueco `___` para que el programa imprima `hello` y, en la línea siguiente, `False`. Se quiere reutilizar el objeto que ya existe y que `nullcontext` no lo cierre.\n\n```python\nimport io\nfrom contextlib import nullcontext\n\nbuf = io.StringIO(\"hello\\nworld\\n\")\nwith nullcontext(___) as f:\n    print(f.readline().strip())\nprint(buf.closed)\n```",
+      "question_en": "Fill in the blank `___` so the program prints `hello` and, on the next line, `False`. The goal is to reuse the object that already exists and have `nullcontext` leave it open.\n\n```python\nimport io\nfrom contextlib import nullcontext\n\nbuf = io.StringIO(\"hello\\nworld\\n\")\nwith nullcontext(___) as f:\n    print(f.readline().strip())\nprint(buf.closed)\n```",
+      "options_es": null,
+      "options_en": null,
+      "correct_index": null,
+      "correct_answer_es": "hello\nFalse",
+      "correct_answer_en": "hello\nFalse",
+      "explanation_es": "`nullcontext(enter_result)` devuelve ese argumento desde `__enter__` y no hace nada más, así que `f` es el propio `buf` y sigue abierto (`closed` es `False`). Un `io.StringIO(...)` nuevo también imprimiría algo, pero no reutilizaría `buf`, que es lo que pide el enunciado.",
+      "explanation_en": "`nullcontext(enter_result)` returns that argument from `__enter__` and does nothing else, so `f` is `buf` itself and stays open (`closed` is `False`). A fresh `io.StringIO(...)` would also print something, but it would not reuse `buf`, which is what the statement asks for.",
+      "source": "Python Docs — https://docs.python.org/3/library/contextlib.html",
+      "expected_time_ms": 60000,
+      "tags": [
+        "contextlib",
+        "nullcontext",
+        "enter_result"
+      ]
+    },
+    {
+      "id": "q020702009",
+      "skill_id": "sk020702",
+      "type": "fill_blank_exec",
+      "difficulty_tier": "expert",
+      "question_es": "Rellena el hueco `___` para que el programa imprima exactamente `1 'ab\\n'`: la salida del bloque debe capturarse en memoria y leerse luego con `getvalue()`.\n\n```python\nimport io\nfrom contextlib import redirect_stdout\n\nwith redirect_stdout(___) as f:\n    print(\"a\", end=\"\")\n    print(\"b\")\nprint(f.getvalue().count(\"\\n\"), repr(f.getvalue()))\n```",
+      "question_en": "Fill in the blank `___` so the program prints exactly `1 'ab\\n'`: the output of the block must be captured in memory and later read with `getvalue()`.\n\n```python\nimport io\nfrom contextlib import redirect_stdout\n\nwith redirect_stdout(___) as f:\n    print(\"a\", end=\"\")\n    print(\"b\")\nprint(f.getvalue().count(\"\\n\"), repr(f.getvalue()))\n```",
+      "options_es": null,
+      "options_en": null,
+      "correct_index": null,
+      "correct_answer_es": "1 'ab\\n'",
+      "correct_answer_en": "1 'ab\\n'",
+      "explanation_es": "`redirect_stdout` devuelve desde `__enter__` el nuevo destino, así que `f` es el `io.StringIO` y `getvalue()` contiene lo impreso dentro del bloque: \"ab\" más el salto del segundo `print`. Si se pasara un archivo real no habría `getvalue()`, y lo impreso en el bloque nunca llegaría a la consola.",
+      "explanation_en": "`redirect_stdout` returns the new target from `__enter__`, so `f` is the `io.StringIO` and `getvalue()` holds what was printed inside the block: \"ab\" plus the newline from the second `print`. A real file would have no `getvalue()`, and what the block printed would never reach the console.",
+      "source": "Python Docs — https://docs.python.org/3/library/contextlib.html",
+      "expected_time_ms": 100000,
+      "tags": [
+        "contextlib",
+        "redirect_stdout",
+        "stringio"
+      ]
+    },
+    {
+      "id": "q020702010",
+      "skill_id": "sk020702",
+      "type": "fill_blank",
+      "difficulty_tier": "hard",
+      "question_es": "Cuando un gestor basado en `ContextDecorator` se usa como decorador de una función, no hay forma de acceder al valor devuelto por ___.",
+      "question_en": "When a manager based on `ContextDecorator` is used as a function decorator, there is no way to access the value returned by ___.",
+      "options_es": null,
+      "options_en": null,
+      "correct_index": null,
+      "correct_answer_es": "__enter__",
+      "correct_answer_en": "__enter__",
+      "explanation_es": "Con el decorador no existe la cláusula `as`, así que el valor que devuelve `__enter__` queda inaccesible; si hace falta, hay que usar un `with` explícito. No es `__exit__` porque este método devuelve si se suprime la excepción, no un recurso que se pueda enlazar.",
+      "explanation_en": "A decorator has no `as` clause, so the value returned by `__enter__` is unreachable; if it is needed, an explicit `with` statement must be used. It is not `__exit__`, because that method reports whether the exception is suppressed rather than returning a resource to bind.",
+      "source": "Python Docs — https://docs.python.org/3/library/contextlib.html",
+      "expected_time_ms": 55000,
+      "tags": [
+        "contextlib",
+        "contextdecorator",
+        "decoradores"
+      ]
+    }
+  ]
+}
