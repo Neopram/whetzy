@@ -32,6 +32,17 @@ Versioning: [Semantic Versioning](https://semver.org/)
 - Adversarial review (2026-11-06): `release_check` catches more forms of a hard-coded password and of catalog figures, warns when `git ls-files` fails, and **warns (WARN) that `codemagic.yaml` does not define `WHETZY_VERSION_CODE`** (every release would ship `versionCode` 1; Codemagic signs with `-Pandroid.injected.signing.*` and does not use gradle's `WHETZY_*`). `codemagic.yaml` is unchanged.
 
 ---
+## [Unreleased] — 2026-11-06 (evidencia de master y correcciones de docs)
+
+**ES**
+
+- Evidencia medida sobre `master` `aa551c80` en un worktree limpio (Python 3.12, SQLite en memoria): suite
+  entera del backend, 1 fallo, 80467 pasados, 30 omitidos, 21 xfailed, 18 min 30 s. El fallo es la bomba de fecha de
+  `test_llm_prices.py` (la arregla la rama `fix-fecha-precios`). `pip-audit -r backend/requirements.txt --no-deps`:
+  sin vulnerabilidades conocidas (no cubre transitivas). `npm audit` (frontend, solo lockfile): 6 moderadas, 0 altas,
+  0 críticas, todas en la cadena de `@capacitor/cli` (`xcode`, `uuid`, `glob`, `minimatch`, `rimraf`); no se ejecutó
+  `npm audit fix`. El CI remoto de GitHub Actions falla en ~4 s también en `master` (H.13).
+- `RUNBOOK.md` y `COMMAND_CENTER.md` corregidos (D-02, D-03, D-04).
 
 ## [Unreleased] — 2026-11-01 (nuevo endpoint GET /progress/activity)
 

@@ -1,0 +1,125 @@
+> **Generado el 2026-11-02** sobre `origin/master` = `7b145b8f` (Misión final de documentación). Punto de entrada: [`WHETZY_COMPLETE_TECHNICAL_HANDBOOK.md`](WHETZY_COMPLETE_TECHNICAL_HANDBOOK.md). Etiquetas: **Verificado** (lo observé en esta misión: lectura de código o comando), **Parcialmente verificado**, **No verificado**, **Obsoleto**, **Contradictorio**. Los apartados «Lectura de subsistema» proceden de un agente de lectura (Haiku 5.5, solo lectura) cuyas afirmaciones clave contrasté por muestreo; lo no contrastado figura en su sección *NO VERIFICADO*.
+
+# WHETZY — Automatizaciones y trabajos de fondo
+
+## Diagrama 13 — Procesos automáticos (real)
+
+```mermaid
+flowchart TD
+    BOOT["Arranque de cada worker<br/>main.py lifespan"] --> RAG["rag.build_bg<br/>una vez"]
+    BOOT --> REG["registry.load<br/>DKT o heurística"]
+    BOOT --> JW["job_worker_loop<br/>cada 5 s"]
+    BOOT --> AP["account_purge_loop<br/>cada 6 h, lock 290305"]
+    BOOT --> RP["referral_program_loop<br/>cada 6 h, lock 290303"]
+    BOOT --> PJ["periodic_jobs_loop<br/>cada hora, lock 290304"]
+    JW --> JT[("tabla jobs")]
+    JT -->|"nadie la alimenta en el repo"| NONE["sin trabajos reales"]
+    PJ --> R1["recordatorio de renovación 7 días<br/>solo Paddle y Stripe"]
+    PJ --> R2["reactivación<br/>flag apagado"]
+    PJ --> R3["newsletter mensual<br/>flag apagado"]
+    PJ --> R4["liquidaciones de instructores<br/>solo día 15, marketplace apagado"]
+    PJ --> R5["caducidad de créditos y aviso"]
+    PJ --> R6["retención: logs 90 d, huellas 30 d"]
+    PJ --> R7["learning_credits"]
+    EXT["Disparadores externos"] --> WH["webhooks Paddle, RevenueCat, Stripe"]
+    EXT -.->|"sin llamador en el repo"| PUSH["POST /push/streak-reminder<br/>clave X-Admin-Key"]
+```
+
+## Hallazgos (Verificado salvo indicación)
+
+| ID | Hallazgo | Evidencia |
+|---|---|---|
+| A-1 | **Ninguna fila de `jobs` la crea el código del repo**: el worker consume una cola vacía. Implementados: `reactivation_check`, `run_payouts`; `send_email`, `export_csv`, `dkt_retrain` lanzan `NotImplementedError` | `services/job_worker.py:48-63,108-126,137-177`; informe de infraestructura |
+| A-2 | **El recordatorio de racha por push depende de un llamador externo** que no está en el repo (`POST /push/streak-reminder` con `X-Admin-Key`); y el service worker no tiene manejador `push` (ver S-9). Dos eslabones rotos para la función completa | `push.py:186-226`; `frontend/public/sw.js` (3 listeners) |
+| A-3 | Sin cron propio: el único disparador programado del repo es el cron de CI (`ci.yml:9`), que además falla (ver Testing) | `ci.yml:3-9` |
+| A-4 | `job_worker.py` usa `datetime.utcnow()` (naive) en 3 sitios | `job_worker.py:73,94,99` |
+| A-5 | Dos workers = dos bucles; los locks consultivos de Postgres evitan duplicados en `periodic_jobs_loop`, `referral_program_loop` y `account_purge_loop`. **No verificado:** que `job_worker_loop` use el mismo patrón (la lectura lo describe con `FOR UPDATE SKIP LOCKED`, que es seguro entre workers) | `job_worker.py` |
+| A-6 | Reactivación y newsletter están **apagados por flag** (`REACTIVATION_EMAILS_ENABLED`, `NEWSLETTER_MONTHLY_ENABLED` = False en `config.py:211,213`); `models/campaign.py` no tiene escritor en la app, solo lo purga `periodic.py:340-352` | `config.py`; `grep` en esta misión |
+
+## Lectura de subsistema — tareas periódicas
+
+## 5. Tareas periódicas y asíncronas
+
+Todas son bucles en proceso, arrancados desde `lifespan` (`backend/app/main.py:68-81`). Como hay 2 workers de gunicorn, corren dos bucles; un lock de Postgres deja pasar a uno por vuelta.
+
+| Tarea | Frecuencia | Qué hace | Código |
+|---|---|---|---|
+| `rag.build_bg` | Una vez al arrancar | Indexa contenido para el tutor | `services/ai/rag.py:216-227` |
+| `registry.load` | Una vez al arrancar | Carga checkpoint DKT; sin checkpoint, heurística | `ml/registry.py:128-135` |
+| `job_worker_loop` | Cada 5 s (x2 si error) | Reclama 10 filas de `jobs` con `FOR UPDATE SKIP LOCKED`. Implementados: `reactivation_check`, `run_payouts`. `send_email`, `export_csv`, `dkt_retrain` lanzan `NotImplementedError` | `services/job_worker.py:48-63`, `:108-126`, `:137-177` |
+| `account_purge_loop` | Cada 6 h, lock 290305 | Purga cuentas vencidas (`purge_due`) | `services/account_deletion.py:44-46`, `:304-333` |
+| `referral_program_loop` | Cada 6 h, lock 290303 | Activa y abona referidos maduros | `services/economy.py:33`, `:758-799` |
+| `periodic_jobs_loop` | Cada hora, advisory lock 290304 | Ejecuta en orden: recordatorio de renovación (solo Paddle/Stripe, 7 días), reactivación (flag apagado), newsletter (flag apagado), liquidaciones (solo día 15), caducidad de créditos, aviso de caducidad, retención de logs (90 días; huellas 30), `learning_credits` | `services/periodic.py:35-36`, `:94-134`, `:185-255`, `:312-408`, `:432-477` |
+
+- **Ninguna fila de `jobs` la crea el código del repo.** El único productor es el modelo (`models/__init__.py:41`) y el consumidor el worker. Los handlers encolables a mano existen, pero no hay endpoint que los encole.
+- **Disparadores HTTP que llegan de fuera:** Stripe `POST /api/v1/billing/webhook` (`endpoints/billing.py:90`), RevenueCat `POST /api/v1/billing/revenuecat/webhook` (`:149`), Paddle `POST /api/v1/webhooks/paddle` (`endpoints/webhooks.py:102`), callback de Apple (`endpoints/oauth.py:244`) y `/metrics` (`main.py:184`). Las URLs de estos proveedores y el scraper de `/metrics` no están en el repo.
+- **Cron externo:** no hay ninguno en el backend. El único disparador programado del repo es el cron nocturno de `ci.yml:9`.
+
+
+## Correo y push desde las tareas (lectura de subsistema)
+
+## 4. Correo
+
+**Proveedores** (`backend/app/services/email.py`): Resend por API HTTP (`:515-541`), SMTP (`:493-512`) y log-only con outbox JSON en no producción (`:544-567`). Orden automático Resend > SMTP > log (`:570-601`); `EMAIL_PROVIDER` fuerza uno (`config.py:193`). `describe_config` (`:608`). Un fallo cae a log (`:646-665`). Envío en hilo (`:667-683`).
+
+**Plantillas** (`_TEMPLATES`, `:46`, 15 claves ES/EN): welcome, email_verification, password_reset, support_ticket, reactivation, credit_expiry, renewal_reminder, newsletter_confirm, newsletter_monthly, support_resolved, security_2fa_on, security_2fa_off, security_password, account_deletion, user_report_alert.
+
+**Tipos de mensaje y quién los dispara:**
+- Servicio: welcome (`auth.py:602`, `oauth.py:529`); verificación (`auth.py:161,663`); reset (`auth.py:691`); seguridad (`auth.py:540,741`; `auth_hardening.py:163,253`); borrado (`auth.py:463`); renovación 7 días antes, solo Paddle/Stripe (`periodic.py:42,94-112,122`).
+- Reporte a `OWNER_EMAIL` (`moderation.py:58-62`, `send_report_alert` `email.py:718`).
+- Confirmación de newsletter, doble opt-in (`newsletter.py:165`).
+- Marketing: reactivación, cada 14 días sin estudiar, cada 60 de frecuencia (`periodic.py:185-257`; flag `periodic.py:195`); caducidad de créditos ≥200, aviso 7 días antes (`periodic.py:264-310`); newsletter mensual (`periodic.py:137-184`; flag `periodic.py:149`).
+- Sin llamadas: `send_support_ticket` (`email.py:712`) y `send_support_resolved` (`email.py:729`).
+
+**Bajas.**
+- Usuarios: `User.marketing_emails_opt_out` (`models/user.py:66`), filtrado en `periodic.py:205` y `:289`. `PATCH /email/preferences` (`email_prefs.py:104`). `GET /email/unsubscribe` ya aplica la baja (`email_prefs.py:67,72`, estado modificado por GET). `POST` one-click en `email_prefs.py:92`.
+- Newsletter: `unsubscribed_at` (`models/newsletter.py:39`); `GET/POST /newsletter/unsubscribe` (`newsletter.py:268,284`); cooldown de 5 min en reenvío (`newsletter.py:48,212`).
+- Token: `create_unsubscribe_token`, 400 días (`core/security.py:114-118`).
+
+**Cabeceras.** `_unsubscribe_headers` (`email.py:476-490`) añade `List-Unsubscribe` y `List-Unsubscribe-Post: One-Click` solo si hay URL. La reciben reactivación (`email.py:735`), caducidad (`:748`) y newsletter mensual (`:770`). Se envían por SMTP (`:493-512`) y Resend (`:515-541`). El resto de correos de servicio no las lleva. El pie `_wrap` (`email.py:420`) pone el enlace de baja solo para marketing.
+
+## 5. Push
+
+**Suscripción.** El navegador pide la clave en `GET /push/vapid-key` (`push.py:94`; 503 sin VAPID) y se suscribe con `PushManager` (`frontend/src/hooks/usePushNotifications.ts:17-24,91-105`). El hook envía `POST /push/subscribe` (comentario `:7`). En backend (`push.py:107`), el endpoint debe ser `https` y no un literal IP privado (`push.py:55`, `:113`). Upsert por (usuario, endpoint) y límite de 10 (`push.py:132`; `config.py:254`). Tabla `push_subscriptions` (`models/push_subscription.py:16`). Baja con `DELETE /push/subscribe` (`push.py:149`).
+
+**Preferencia.** `push_streak_enabled`, activa por defecto (`models/user.py:62`), desactivada al borrar la cuenta (`account_deletion.py:250`), alternable con `PATCH /push/preferences` (`push.py:174`; `frontend/src/pages/ProfileScreen.tsx:135`).
+
+**Disparadores:**
+- Reto de duelo: `duels.py:231-240` (tag `duel-challenge`), sin consultar la preferencia.
+- Racha: `POST /push/streak-reminder` (`push.py:186-226`, tag `streak-reminder`). Candidatos con racha >0, preferencia activa, sin estudio hoy y sin aviso hoy. Requiere clave K.
+
+**Envío.** `services/push_service.py:54`. Sin VAPID no envía (`:40-41`). Hilo con timeout de 10 s (`:27`). Un 410 borra la suscripción (`:116-118`).
+
+**Service worker.** `frontend/public/sw.js` solo tiene listeners de `install`, `activate` y `fetch` (`:33,43,58`). No hay `push` ni `notificationclick`.
+
+## 8. Apagado por flag, sin uso o solo documentación
+
+**Apagado por configuración** (`backend/app/core/config.py`):
+- `REACTIVATION_EMAILS_ENABLED=False` (`:211`): sin correos ni códigos de reactivación.
+- `NEWSLETTER_MONTHLY_ENABLED=False` (`:213`).
+- `REFERRALS_PAUSED=False` (`:297`): pausa manual, desactivada.
+- `SENTRY_DSN=""` (`:225`): Sentry desactivado.
+- `ANALYTICS_EVENTS_RETENTION_DAYS=0` (`:236`): sin purga.
+- `METRICS_ENABLED=True` (`:224`, `main.py:120`).
+
+**Apagado por variables vacías:**
+- VAPID vacío: push inactivo (`push_service.py:40-41`, `push.py:94-100`).
+- Sin RESEND ni SMTP: log-only (`email.py:570-601`, `:649-657`).
+- `CONTENT_ADMIN_KEY` vacío: rutas K devuelven 403 (`config.py:231`, `admin_auth.py:44-57`).
+- `OWNER_EMAIL` vacío: no hay alerta de reporte (`moderation.py:58-66`).
+- `EMAIL_OUTBOX_DIR` solo fuera de producción (`email.py:552-557`).
+
+**Código sin uso:**
+- `send_support_ticket` y `send_support_resolved` (`email.py:712,729`).
+- `models/campaign.py:51,109`: sin escritor en la app; solo lo purga `periodic.py:340-352`.
+- `core/admin_auth.py:116` (`require_admin` con HMAC): sin uso; `authz.py:40` solo lo lista.
+- `GET /admin/ops/errors` devuelve null (`admin.py:413-428`).
+
+**Solo documentación:**
+- `docs/COMMAND_CENTER.md:231-242` lista módulos pendientes (costes de IA, contabilidad) que no aparecen en `registry.ts`.
+
+**Contraste con `docs/COMMAND_CENTER.md`:**
+- Dice que cada endpoint exige dueño y 2FA (`:20`). Falso para las rutas K (analytics, content, push-streak).
+- Dice que `hmac.compare_digest` está en `content.py` y `push.py` (`:72-81`). La comparación vive ahora en `admin_auth.py:44-57`.
+- Confirma que el HMAC no lo usa ninguna ruta (`:79-81`) y que las acciones de la lista de Fase 0 ya escriben fila (`:72`), salvo lo indicado en §2.
+

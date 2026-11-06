@@ -839,6 +839,34 @@ Se movieron tal cual desde `AUTONOMOUS_STATE.md`; su ID, su título y su puntero
 
 | 52.3 | **1** | 0 marco común (las 64 capturas, una vez) · 1–8 Hoy, Rutas… | **DONE** — #359 | → §W |
 
+### D.3 Filas DONE y RESUELTA archivadas el 2026-11-06 (compactación del ledger)
+
+Se movieron tal cual desde `AUTONOMOUS_STATE.md` (12 filas: 39.20, 39.21, 53.0–53.8 y 54.1); su ID, su título y su puntero siguen aquí. El texto completo de 53.x está en §W.
+
+| 39.20 | **2** | PostHog en el frontend (ADR-50j) | **DECIDIDO: no** | La analítica ya es propia (`analytics_events` + embudo admin); PostHog en el navegador rompería la promesa de la landing y la CSP (ADR-50j revisada) |
+
+| 39.21 | **2** | Sentry en el frontend (ADR-50k) | **DECIDIDO: no** | Solo backend; privacidad y DPA ES/EN actualizados: Sentry activo desde 2026-09-26, UE, sin PII |
+
+| 53.0 | **1** | Maquetas en `docs/design/neon/` con guía, ADR-86 y esta… | **DONE** — #371 | → §W |
+
+| 53.1 | **1** | Reacabado global: tokens neón en oscuro y claro, los… | **DONE** — #372 | → §W |
+
+| 53.2 | **1** | Arte: hojas de iconos 1–4 a SVG/WebP, guarda… | **DONE** — #373 y #374 | → §W |
+
+| 53.3 | **1** | Primer contacto: Landing (52.7), Registro/Acceso (patrón… | **DONE** — #376 | → §W |
+
+| 53.4 | **1** | Primer día: Onboarding (patrón A), Prueba de nivel, Alta paso 2… | **DONE** — #378 | → §W |
+
+| 53.5 | **1** | Elegir y aprender: Rutas, Catálogo, Camino, Detalle de… | **DONE** — #379 | → §W |
+
+| 53.6 | **1** | Practicar: Quiz (pregunta, acierto, fallo, salir)… | **DONE** — #379 | → §W |
+
+| 53.7 | **2** | Volver mañana: Hoy con misiones y racha, Practicar… | **DONE** — #381 | → §W |
+
+| 53.8 | **1** | Certificarse: Hoy por dominios, Preparación, Evidencia… | **DONE** — #381 | → §W |
+
+| 54.1 | **1** | Registro de llamadas a LLM (`llm_calls`): proveedor, modelo, tokens, latencia, error; coste solo con precio verificable; sin `user_id` ni texto (#3, #8) | DONE | #398 · tokens `NULL` y no 0; sin fuente → coste `NULL`; guardas mutadas |
+
 ## E. Criterio completo de filas TODO/BLOCKED
 
 **11.9** (PARCIAL — **no lanzo 100 VUs contra prod sin un humano delante**): El script ya estaba listo y parametrizado (`backend/load-tests/k6-smoke.js`, `--env BASE_URL=... --env P95_BUDGET_MS=500`); lo que falta es solo ejecutarlo. **Decision de dueno: no se ejecuta en una sesion desatendida.** El backend corre en el free tier de Railway, **el deploy es manual** y este mismo backend acabo de estar caido 3 dias (H.1) esperando a un humano; tumbarlo con 100 VUs sin nadie que pueda redesplegar es un riesgo asimetrico, y la metrica no la consume nadie todavia (0 usuarios reales, H.10). **Lo que si se midio, que ademas cambia el diagnostico:** una sonda ligera y secuencial desde este PC daba p50 334-401 ms y p95 720-1.312 ms, con un outlier de **11,8 s** en `/glossary/track01` — parecia incumplir el presupuesto. Pero `GET /metrics` (la instrumentacion de 6.3) **responde en prod**, y el histograma del servidor dice otra cosa: `/glossary/track01` 10 req **todas <= 50 ms** (sum 0,313 s, media 31 ms) - `/progress/dashboard` 13 req, 12 <= 100 ms y **p95 <= 250 ms** (sum 0,827 s, media 64 ms) - `/auth/me` 15 req, 8 <= 25 ms, **p95 <= 50 ms**. O sea: **el tiempo de servidor no es el problema**; lo que medi desde aqui es RTT + TLS sin reutilizar conexion (TCP connect a Railway: 72-82 ms, x5 medidas) mas el edge. **Dos salvedades que impiden cantar victoria:** (1) esto es con ~1 usuario concurrente, y el criterio es **con 100 VUs**, que sigue sin demostrarse; (2) los contadores de `/metrics` ven menos peticiones de las que envie (10 de 30, 13 de 30, 15 de 30), asi que **hay mas de una instancia detras del dominio** y el histograma es una muestra de la que respondio al scrape, no el total. Para cerrarla: correr el k6 desde un host cercano a la region de Railway (o desde la propia Railway) con un humano mirando, y leer el p95 de `/metrics` despues, no el del cliente
