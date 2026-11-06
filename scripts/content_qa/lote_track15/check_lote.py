@@ -86,6 +86,8 @@ def main() -> int:
         if q.get("skill_id") != sk:
             p.append(f"{t}: skill_id distinto de {sk}")
         ty = q.get("type")
+        if "code" in q:
+            p.append(f"{t}: lleva campo `code`; en track15 el comando va en el enunciado (el botón «Ejecutar» lo correría en Pyodide)")
         if ty not in TIPOS:
             p.append(f"{t}: tipo {ty} no permitido")
             continue
