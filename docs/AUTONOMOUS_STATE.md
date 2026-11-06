@@ -27,6 +27,8 @@
 | Railway deploy | **AUTOMÁTICO DESDE `master` — el invariante anterior («MANUAL, sin webhook GitHub») es FALSO y llevaba meses ahí.**… |
 | Alembic HEAD | `20261101_llm_calls` (76 migraciones) |
 | Contenido | **12.326 preguntas** / 35 tracks / 746 skills / **746 lecciones (100 %)** / **1.074 términos glosario**. Tracks 09/10/11 =… |
+| Alembic HEAD | `20261106_refresh_rotation` (77 migraciones) |
+| Contenido | **12.166 preguntas** / 35 tracks / 730 skills / **730 lecciones (100 %)** / **1.058 términos glosario**. Tracks 09/10/11 =… |
 
 ### Gotchas verificados
 

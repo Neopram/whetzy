@@ -85,6 +85,7 @@ def _create_token(
     expires_delta: timedelta,
     jwt_version: int = 1,
     sid: uuid.UUID | None = None,
+    jti: str | None = None,
 ) -> str:
     now = datetime.now(UTC)
     to_encode: dict[str, Any] = {
@@ -99,6 +100,8 @@ def _create_token(
     # antes de este cambio) no hay sesión que mirar y vale hasta que caduque.
     if sid is not None:
         to_encode["sid"] = str(sid)
+    if jti is not None:
+        to_encode["jti"] = jti
     key, algorithm = _signing_config()
     return jwt.encode(to_encode, key, algorithm=algorithm)
 
@@ -132,9 +135,69 @@ def create_refresh_token(
     expires_delta: timedelta | None = None,
     jwt_version: int = 1,
     sid: uuid.UUID | None = None,
+    jti: str | None = None,
 ) -> str:
     delta = expires_delta or timedelta(days=settings.REFRESH_TOKEN_EXPIRE_DAYS)
-    return _create_token(subject, "refresh", delta, jwt_version, sid)
+    return _create_token(subject, "refresh", delta, jwt_version, sid, jti)
+
+
+# S-3: un refresh viejo sigue valiendo este margen tras rotarse, para dos pestañas o dos
+# peticiones que refrescan a la vez con el mismo token. Pasado el margen, reutilizarlo cierra la sesión.
+REFRESH_GRACE_SECONDS = 30
+
+
+async def new_refresh_jti(sid: uuid.UUID, db: AsyncSession) -> str:
+    """Abre la cadena de refresh de una sesión recién creada y devuelve el `jti` del primero."""
+    from app.models.auth import UserSession
+
+    jti = secrets.token_hex(16)
+    await db.execute(
+        update(UserSession)
+        .where(UserSession.id == sid)
+        .values(refresh_jti=jti, prev_refresh_jti=None, refreshed_at=None)
+    )
+    await db.commit()
+    return jti
+
+
+async def rotate_refresh_jti(
+    sid: uuid.UUID, presented: str | None, db: AsyncSession
+) -> tuple[Literal["rotated", "grace", "reuse"], str | None]:
+    """S-3: cambia el refresh presentado por el siguiente de la cadena de la sesión.
+
+    - `rotated`: era el vigente (o la sesión es anterior a la cadena y aún no tiene `jti`).
+      Se guarda uno nuevo y se devuelve para emitirlo.
+    - `grace`: era el inmediatamente anterior y la rotación fue hace menos de
+      `REFRESH_GRACE_SECONDS`. Se devuelve el vigente, sin rotar otra vez.
+    - `reuse`: cualquier otro caso. Se revoca la sesión entera.
+    """
+    from app.models.auth import UserSession
+
+    nuevo = secrets.token_hex(16)
+    ahora = datetime.now(UTC)
+    # Un solo UPDATE condicional: dos peticiones con el mismo refresh no pueden rotar las dos.
+    vigente = UserSession.refresh_jti.is_(None) if presented is None else UserSession.refresh_jti == presented
+    res = await db.execute(
+        update(UserSession)
+        .where(UserSession.id == sid, UserSession.revoked.is_(False), vigente)
+        .values(prev_refresh_jti=UserSession.refresh_jti, refresh_jti=nuevo, refreshed_at=ahora)
+    )
+    await db.commit()
+    if res.rowcount == 1:  # type: ignore[attr-defined]
+        return "rotated", nuevo
+
+    fila = (await db.execute(select(UserSession).where(UserSession.id == sid))).scalar_one_or_none()
+    if (
+        fila is not None
+        and not fila.revoked
+        and fila.refreshed_at is not None
+        and fila.prev_refresh_jti == presented
+        and (ahora - _as_utc(fila.refreshed_at)).total_seconds() < REFRESH_GRACE_SECONDS
+    ):
+        return "grace", fila.refresh_jti
+    await db.execute(update(UserSession).where(UserSession.id == sid).values(revoked=True))
+    await db.commit()
+    return "reuse", None
 
 
 # --------------------------------------------------------------------------

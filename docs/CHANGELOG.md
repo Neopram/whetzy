@@ -32,6 +32,26 @@ Versioning: [Semantic Versioning](https://semver.org/)
 - `backend/backup.sql` and `backend/backup_local.sql` leave the index (they were tracked, empty at 0 bytes, with no references).
   `.gitignore` now ignores `backup*.sql`, `dump*.sql` and `*.sql.dump`. New `tests/test_repo_hygiene.py` fails if a dump with a
   common name is committed. No behaviour change.
+## [Unreleased] — 2026-11-06 (el refresh se rota en cada uso, S-3)
+
+**ES**
+
+- Cada sesión guarda el `jti` del refresh vigente (`user_sessions.refresh_jti`, `prev_refresh_jti`, `refreshed_at`;
+  migración `20261106_refresh_rotation`, aditiva y reversible). `POST /auth/refresh` cambia el refresh por otro; el
+  anterior vale 30 s más (dos pestañas que refrescan a la vez). Reutilizar uno viejo fuera de ese margen revoca la
+  sesión entera y deja el evento `refresh_reuse_detected`. Los refresh emitidos antes del cambio no llevan `jti`: el
+  primero de cada sesión se acepta y entra en la cadena.
+- Sin verificar: Postgres real (la migración no se ha subido ni bajado contra Postgres), carga con refrescos reales
+  simultáneos, y que 30 s sea el margen adecuado para redes lentas.
+
+**EN**
+
+- Each session now stores the current refresh `jti`; `POST /auth/refresh` rotates it, the previous one stays valid
+  for 30 s, and reusing an older one revokes the session and logs `refresh_reuse_detected`. Pre-change refresh tokens
+  have no `jti`: the first one per session is accepted and joins the chain.
+
+---
+
 ## [Unreleased] — 2026-11-06 (activar la 2FA corta las demás sesiones, S-4)
 
 **ES**
