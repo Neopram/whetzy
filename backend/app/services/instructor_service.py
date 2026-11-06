@@ -135,8 +135,11 @@ class InstructorService:
         if course.status != "published":
             raise CourseNotPublished(f"Course {course_id} is {course.status}, not published")
 
+        # Pg-6: la fila del instructor serializa sus inscripciones. Sin esto, dos a la vez
+        # ven «no hay pago pendiente del mes» y crean dos, y las dos escriben
+        # `enrolled_count` desde el mismo valor.
         instructor_user_id = await db.scalar(
-            select(Instructor.user_id).where(Instructor.id == course.instructor_id)
+            select(Instructor.user_id).where(Instructor.id == course.instructor_id).with_for_update()
         )
         if instructor_user_id == user_id:
             raise CannotEnrollInOwnCourse(
@@ -197,13 +200,16 @@ class InstructorService:
             )
             db.add(payout)
         else:
+            # Incremento en SQL, no sobre el valor leído: el objeto puede venir de antes del bloqueo.
             payout.earnings_cents = (
-                int(payout.earnings_cents) + payout_calc["instructor_net_cents"]
+                InstructorPayout.earnings_cents + payout_calc["instructor_net_cents"]
             )
 
-        # Update course stats
-        course.enrolled_count = (course.enrolled_count or 0) + 1
-        course.revenue_cents = (course.revenue_cents or 0) + gross_payment_cents
+        # Update course stats (en SQL por lo mismo: `course` se leyó antes del bloqueo)
+        course.enrolled_count = func.coalesce(InstructorCourse.enrolled_count, 0) + 1
+        course.revenue_cents = (
+            func.coalesce(InstructorCourse.revenue_cents, 0) + gross_payment_cents
+        )
 
         await db.commit()
         await db.refresh(enrollment)
