@@ -281,6 +281,20 @@ Versioning: [Semantic Versioning](https://semver.org/)
   (an external URL falls back to "/").
 - No backend changes. **Still pending (not part of this change):** nothing in the repo triggers `POST /push/streak-reminder` (an
   external cron with an HMAC signature is needed) and the duel challenge sends no `url`.
+## [Unreleased] — 2026-11-06 (retiradas dos dependencias del frontend sin ningún uso)
+
+**ES**
+
+- `react-router-dom` y `@tanstack/react-query` salen de `frontend/package.json` y del `package-lock.json` (−91 líneas, incluidas
+  sus dependencias transitivas). Ningún fichero de `src/`, `e2e/`, `scripts/` ni `vite.config.ts` las importaba: el enrutado es
+  manual por ruta en `App.tsx` y las llamadas van por `services/api.ts`. Menos superficie de avisos de seguridad y de instalación.
+  Sin cambios de comportamiento. La guarda `[13]` de `check_docs.py` exigía `react-router-dom` bajo el bloque de Dependabot que ignora majors; pasa a vigilar `@vitest/coverage-v8` (cuyo major 5 también rompió el build), con la mutación comprobada.
+
+**EN**
+
+- `react-router-dom` and `@tanstack/react-query` leave `frontend/package.json` and `package-lock.json` (−91 lines, transitive
+  dependencies included). No file in `src/`, `e2e/`, `scripts/` or `vite.config.ts` imported them: routing is manual per path in
+  `App.tsx` and calls go through `services/api.ts`. Less install and security-advisory surface. No behaviour change. Guard `[13]` in `check_docs.py` required `react-router-dom` under the Dependabot block that ignores majors; it now watches `@vitest/coverage-v8` (whose major 5 also broke the build), mutation-checked.
 
 ---
 ## [Unreleased] — 2026-11-06 (evidencia de master y correcciones de docs)
