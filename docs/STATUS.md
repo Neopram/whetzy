@@ -4291,7 +4291,7 @@ suite visual no ven, y que venían de las olas anteriores (#384, #388) y de esta
 - **Mutaciones:** 29 guardas rotas a propósito, 29 detectadas. Una sobrevivió en la primera pasada (el entero para el cupo) y otra más la destapó el revisor (el rango del coste).
 - **Sin resolver, por decisión o por límite:** no hay purga de `llm_calls`; un precio ya verificado no caduca solo; el código no puede distinguir un precio verdadero de uno con formato válido pero inventado; eso lo responde el PR que lo añada, con su fuente.
 
-## 2026-11-02 — H2 de la auditoría: las rutas de script exigen HMAC (ADR-99)
+## 2026-11-02 — H2 de la auditoría: las rutas de script exigen HMAC (ADR-100)
 
 La clave en claro `X-Admin-Key` ya no se acepta en ninguna ruta: `content.py`, `push.py` y `analytics.py` exigen una petición
 firmada con HMAC-SHA256 en todos los entornos, y la firma cubre método, ruta, query y cuerpo. Herramienta: `scripts/admin_request.py`.

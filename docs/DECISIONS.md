@@ -2477,7 +2477,7 @@ zigzag»), `skillNode.test.tsx` y `neon.elegirAprender.test.ts`.
 
 ---
 
-## ADR-99 — Las rutas de script exigen HMAC en todos los entornos; la clave en claro `X-Admin-Key` ya no se acepta (DUEÑO, 2026-11-02; enmienda ADR-39)
+## ADR-100 — Las rutas de script exigen HMAC en todos los entornos; la clave en claro `X-Admin-Key` ya no se acepta (DUEÑO, 2026-11-02; enmienda ADR-39)
 
 **Contexto:** la ADR-39 dejó `X-Admin-Key` (`CONTENT_ADMIN_KEY`) «donde ya está» —las rutas de ingesta y métricas que usa un
 script sin sesión: `content.py`, `push.py`, `analytics.py`— y no la extendió al panel. Esa clave en claro se aceptaba **en
