@@ -137,7 +137,9 @@ def test_ledger_stats_real_sigue_teniendo_el_formato_que_parsea_el_informe():
         [sys.executable, "scripts/ledger.py", "stats"], cwd=ROOT, capture_output=True, text=True, check=True
     ).stdout
     cifras = estado.parsear_ledger_stats(salida)
-    assert "DONE" in cifras and "TODO" in cifras, salida[:300]
+    # Sin «DONE»: la compactación del ledger (#419) archiva las filas hechas y puede dejar cero.
+    # Lo que vigila es el formato «  ESTADO   N» que lee el informe.
+    assert "TODO" in cifras and len(cifras) >= 3, salida[:300]
 
 
 # --- Cambios entre ejecuciones -----------------------------------------------------------
