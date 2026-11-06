@@ -5,6 +5,24 @@ Versioning: [Semantic Versioning](https://semver.org/)
 
 ---
 
+## [Unreleased] — 2026-11-06 (bloqueo por cuenta en el login, S-6)
+
+**ES**
+
+- `check_lockout` suma ahora los fallos de la cuenta desde cualquier IP: a partir de 20 en 15 minutos, y desde el
+  último acceso correcto, hay una espera que sube 1 s, 2 s, 4 s... con tope de 60 s. Antes solo contaba por pareja
+  correo + IP, así que repartir los intentos entre IPs nunca bloqueaba. El tope y el umbral alto evitan que un
+  tercero deje fuera a la persona legítima más que unos segundos. El límite de peticiones por proceso sigue igual.
+- Sin verificar: Postgres real, ni cuántos intentos legítimos fallidos suele hacer una persona. `/admin/security/lockouts`
+  sigue listando solo parejas correo + IP: no muestra este bloqueo.
+
+**EN**
+
+- `check_lockout` now also sums an account's failures across all IPs: from 20 in 15 minutes, since the last
+  successful login, there is a doubling wait (1 s, 2 s, 4 s...) capped at 60 s. The per-process request limit is unchanged.
+
+---
+
 ## [Unreleased] — 2026-11-01 (nuevo endpoint GET /progress/activity)
 
 **ES**
