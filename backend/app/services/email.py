@@ -26,6 +26,7 @@ from __future__ import annotations
 import asyncio
 import json
 import logging
+import re
 import smtplib
 import ssl
 import time
@@ -541,10 +542,30 @@ def _send_resend(to: str, subject: str, html: str, unsubscribe_url: str | None =
         raise RuntimeError(f"Resend {resp.status_code}: {resp.text[:400]}")
 
 
+def mask_email(address: str) -> str:
+    """S-8: la dirección para un log, sin dejar el correo entero: `p***@dominio`."""
+    local, sep, domain = address.strip().partition("@")
+    if not sep or not local or not domain:
+        return "***"
+    return f"{local[0]}***@{domain}"
+
+
+_EMAIL_RE = re.compile(r"[^\s@<>\"'(),;:]+@[^\s@<>\"'(),;:]+")
+
+
+def redact_emails(text: str) -> str:
+    """S-8: el texto de un error con cada dirección enmascarada.
+
+    Resend (un 422) y `smtplib` (`SMTPRecipientsRefused`) nombran al destinatario
+    en el mensaje de la excepción; un `logger.exception` lo copiaba entero.
+    """
+    return _EMAIL_RE.sub(lambda m: mask_email(m.group(0)), text)
+
+
 def _send_log(to: str, subject: str, html: str) -> None:
     logger.info(
         "EMAIL (log-only) to=%s subject=%r body_chars=%d",
-        to, subject, len(html),
+        mask_email(to), subject, len(html),
     )
     _write_outbox(to, subject, html)
 
@@ -652,15 +673,20 @@ def _entregar(to: str, subject: str, html: str, unsubscribe_url: str | None = No
         logger.error(
             "email_not_configured to=%s subject=%r — no sale de la maquina. "
             "Define RESEND_API_KEY (o SMTP_USER y SMTP_PASSWORD). Ledger H.30",
-            to, subject,
+            mask_email(to), subject,
         )
         _send_log(to, subject, html)
         return
     try:
         _send_now(to, subject, html, unsubscribe_url)
-        logger.info("email_sent provider=%s to=%s subject=%r", provider, to, subject)
-    except Exception:
-        logger.exception("email_failed provider=%s to=%s subject=%r", provider, to, subject)
+        logger.info("email_sent provider=%s to=%s subject=%r", provider, mask_email(to), subject)
+    except Exception as exc:  # noqa: BLE001 — cualquier fallo del proveedor cae al log, no rompe el alta
+        # Sin `logger.exception`: el traceback lleva el mensaje del proveedor, que
+        # suele nombrar al destinatario. Tipo y mensaje, con las direcciones tapadas.
+        logger.error(
+            "email_failed provider=%s to=%s subject=%r error=%s: %s",
+            provider, mask_email(to), subject, type(exc).__name__, redact_emails(str(exc)),
+        )
         _send_log(to, subject, html)
 
 

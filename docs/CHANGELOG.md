@@ -164,6 +164,25 @@ Versioning: [Semantic Versioning](https://semver.org/)
 
 - `CreditsService.spend_fifo` now takes the user-row lock before reading the balance, so two concurrent spends
   serialise. The race itself was not reproduced (SQLite has no real concurrency); the test checks the lock is requested.
+## [Unreleased] — 2026-11-06 (la dirección de correo ya no se escribe entera en los logs, S-8)
+
+**ES**
+
+- `email_sent`, `email_failed`, `email_not_configured`, el envío en modo log y `email_test_failed` escriben el
+  destinatario como `p***@dominio` (`mask_email`) en vez de la dirección completa. Se sigue pudiendo seguir un envío
+  por dominio y asunto.
+- Tras el §7 (REFUTADA por dos fugas): `email_failed` y `email_test_failed` dejan `logger.exception` y escriben tipo y
+  mensaje del error con cada dirección tapada (`redact_emails`), porque un 422 de Resend y `SMTPRecipientsRefused`
+  nombran al destinatario; y el arranque del dueño (`bootstrap_owner`) imprime su correo enmascarado. Tests con los dos
+  mensajes de proveedor y con el `print` de arranque; mutaciones vistas en rojo (3 y 1 fallos).
+- Sin cubrir: el sitio de `email_test_failed` no tiene test propio; el `detail` del 503 de la prueba de correo devuelve
+  el error entero al admin que la pidió (respuesta, no log); no se auditaron los logs de terceros (Railway, el
+  proveedor de correo).
+
+**EN**
+
+- Recipient addresses in email log lines are now masked (`p***@domain`) via `mask_email`; provider error text is
+  logged with every address redacted, and the owner bootstrap prints a masked address.
 
 ---
 ## [Unreleased] — 2026-11-06 (evidencia de master y correcciones de docs)
