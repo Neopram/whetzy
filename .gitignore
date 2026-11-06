@@ -69,3 +69,8 @@ backups/*.dump
 # de sesión) vuelca su snapshot en la raíz del repo si el cwd al arrancar
 # era este. Dato de sesión, no del proyecto.
 /dump.rdb
+
+# Volcados de base de datos: nunca al repositorio (S-16 / EV-0003)
+backup*.sql
+*.sql.dump
+dump*.sql
