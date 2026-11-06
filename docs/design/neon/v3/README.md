@@ -1,6 +1,8 @@
 # Maquetas «neón» v3 (2026-10-31 y 2026-11-02): escritorio y bibliotecas
 
-Cuatro imágenes que subió el dueño a `master` por la web de GitHub. Son arte generado con IA, como el resto de
+Cuatro imágenes que subió el dueño a `master` por la web de GitHub. Este README sustituye al del mismo nombre de la
+rama sin fusionar `claude/youthful-allen-i8k7zb-neon-v3`, al que apunta ADR-93: si esa rama se fusiona, hay que
+quedarse con este fichero y descartar el suyo. Son arte generado con IA, como el resto de
 `docs/design/neon/`. Ninguna sustituye a las láminas de `../README.md` salvo lo que dice «Decisiones» más abajo
 (ADR-86 y ADR-88).
 
@@ -48,7 +50,9 @@ Lo que `40` y `43` pintan y **no se copia** (ADR-60, ADR-87 #11, ADR-88 #2):
   «Manrope no está» ya no valen.
 - **Biblioteca v3 (53.20):** 65 iconos en `frontend/public/iconos/v3/` y 62 piezas en `frontend/public/arte/piezas/`,
   con procedencia en `design/iconos/PROCEDENCIA.md` y la guarda `iconosPropios`.
-- **Inicio de escritorio (53.22):** rejilla de tres filas a partir de 64 rem (`useWide`), sin barra superior.
+- **Inicio de escritorio (53.22):** rejilla de tres filas a partir de 64 rem, sin barra superior. El ancho lo decide
+  `matchMedia('(min-width: 64rem)')` en `HomeScreen.tsx` y un `@media` en `HomeScreen.module.css`; el hook `useWide`
+  y el atributo `data-wide` de la entrada de STATUS se retiraron en `80c56f15` por un salto de maquetación.
 - **Falta** (ledger, `python scripts/ledger.py series 53`): los componentes de 53.13 b, el reparto de piezas por
   pantalla (53.14), las hojas de estados de 53.9–53.12, 53.15–53.17 y el escritorio del resto de pantallas.
 
