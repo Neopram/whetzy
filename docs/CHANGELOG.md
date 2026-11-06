@@ -217,6 +217,21 @@ Versioning: [Semantic Versioning](https://semver.org/)
 
 - The Paddle receiver now locks the subscriber row before the staleness check, so concurrent `subscription.*`
   events apply one at a time and an older event can no longer overwrite a newer one. Reproduced on real PostgreSQL.
+## [Unreleased] — 2026-11-06 (un solo pago de instructor por mes aunque se inscriban dos a la vez, Pg-6)
+
+**ES**
+
+- `enroll_student_in_course` bloquea la fila del instructor (`FOR UPDATE`) antes de buscar el pago pendiente del
+  mes, y suma `earnings_cents`, `enrolled_count` y `revenue_cents` en SQL en vez de sobre el valor leído.
+- Medido en PostgreSQL 16 local con dos inscripciones a la vez y una ventana de 0,5 s: sin el bloqueo, **2** pagos
+  del mismo mes para el mismo instructor; con él, 1 y `enrolled_count` = 2 (`test_instructor_payout_race_pg.py`, se
+  omite sin `WHETZY_PG_TEST_URL`). Mutación (quitar el bloqueo) vista en rojo.
+- Latente: el marketplace está apagado y los cursos de pago se rechazan (41.6). Sin restricción única en la tabla
+  (haría falta migración); la serialización la da el bloqueo.
+
+**EN**
+
+- Concurrent enrollments for the same instructor no longer create two pending payouts for the same month.
 
 ---
 
