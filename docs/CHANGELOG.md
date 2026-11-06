@@ -260,6 +260,27 @@ Versioning: [Semantic Versioning](https://semver.org/)
 - Android `build.gradle`: release signing from environment variables and `versionCode` from `WHETZY_VERSION_CODE`.
   Without a keystore the release is unsigned. The keystore is never committed. No user-facing change.
 - Adversarial review (2026-11-06): `release_check` catches more forms of a hard-coded password and of catalog figures, warns when `git ls-files` fails, and **warns (WARN) that `codemagic.yaml` does not define `WHETZY_VERSION_CODE`** (every release would ship `versionCode` 1; Codemagic signs with `-Pandroid.injected.signing.*` and does not use gradle's `WHETZY_*`). `codemagic.yaml` is unchanged.
+## [Unreleased] — 2026-11-06 (el service worker muestra las notificaciones push)
+
+**ES**
+
+- `public/sw.js` gana los manejadores `push` y `notificationclick`. El backend ya enviaba Web Push (`push_service.send_to_user`,
+  recordatorio de racha y reto de duelo) y el cliente ya se suscribía, pero el service worker solo tenía `install`, `activate`
+  y `fetch`: el navegador recibía el mensaje y **no mostraba nada**. Ahora muestra título, cuerpo y etiqueta del servidor (un push
+  vacío o con JSON roto muestra «Whetzy»); al pulsar enfoca la app abierta o la abre, y el destino solo puede ser una ruta de la
+  propia app (una URL externa cae a «/»).
+- Sin cambios en el backend. **Sigue pendiente (no es de este cambio):** nada en el repo dispara `POST /push/streak-reminder`
+  (hace falta un cron externo con firma HMAC) y el reto de duelo no manda `url`.
+
+**EN**
+
+- `public/sw.js` gains `push` and `notificationclick` handlers. The backend already sent Web Push (`push_service.send_to_user`,
+  streak reminder and duel challenge) and the client already subscribed, but the service worker only had `install`, `activate`
+  and `fetch`: the browser received the message and **showed nothing**. It now shows the server's title, body and tag (an empty or
+  malformed push shows "Whetzy"); clicking focuses the open app or opens it, and the target can only be a path of the app itself
+  (an external URL falls back to "/").
+- No backend changes. **Still pending (not part of this change):** nothing in the repo triggers `POST /push/streak-reminder` (an
+  external cron with an HMAC signature is needed) and the duel challenge sends no `url`.
 
 ---
 ## [Unreleased] — 2026-11-06 (evidencia de master y correcciones de docs)
