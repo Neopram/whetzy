@@ -93,8 +93,22 @@ class CreditsService:
             idempotency_key=idempotency_key,
             expires_at=datetime.now(UTC) + timedelta(days=expires_in_days),
         )
-        db.add(lot)
-        await db.flush()
+        # Pg-5: dos concesiones a la vez pasan la comprobación de arriba y la segunda revienta
+        # en el índice único. En un savepoint, la perdedora recoge la fila de la ganadora y
+        # la transacción de quien llama (un alta, un canje) sigue sana.
+        try:
+            async with db.begin_nested():
+                db.add(lot)
+                await db.flush()
+        except IntegrityError:
+            ganadora = (
+                await db.execute(
+                    select(CreditLedger).where(CreditLedger.idempotency_key == idempotency_key)
+                )
+            ).scalar_one_or_none()
+            if ganadora is None:
+                raise
+            return ganadora
         return lot
 
     @staticmethod
@@ -372,8 +386,14 @@ class ReferralService:
             referred_id=referred_user_id,
             status="pending",
         )
-        db.add(referral)
-        await db.flush()
+        # Pg-5: dos altas del mismo referido a la vez: la segunda revienta en el índice único.
+        # En un savepoint, se queda con lo que hizo la primera y no vuelve a dar los créditos.
+        try:
+            async with db.begin_nested():
+                db.add(referral)
+                await db.flush()
+        except IntegrityError:
+            return None
         # Caducan a los 30 días si no completa el diagnóstico; al completarlo,
         # el job los alarga a los 90 de cualquier otro lote.
         await CreditsService.grant_credits(
