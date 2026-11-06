@@ -172,6 +172,10 @@ class CreditsService:
            reintentar la misma compra creaba un segundo cargo, que es
            exactamente lo que esa clave existe para impedir.
         """
+        # Pg-7: dos gastos a la vez leían el mismo saldo y los dos escribían su asiento. El
+        # bloqueo de la fila del usuario los serializa; volver a pedirlo en la misma
+        # transacción (mastery_report, streak_shop, certification ya lo hacen) no espera.
+        await db.execute(select(User.id).where(User.id == user_id).with_for_update())
         balance = await CreditsService.get_balance(db, user_id)
         if balance < amount:
             return False
