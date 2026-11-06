@@ -1,0 +1,290 @@
+{
+  "questions": [
+    {
+      "id": "q030701001",
+      "skill_id": "sk030701",
+      "type": "mcq",
+      "difficulty_tier": "easy",
+      "question_es": "Un valor del sujeto encaja con los patrones de tres bloques `case` distintos, ninguno con guarda. ¿Cuántos de esos bloques se ejecutan?",
+      "question_en": "A subject value fits the patterns of three different `case` blocks, none of them with a guard. How many of those blocks run?",
+      "options_es": [
+        "Solo el primero que encaja, de arriba abajo",
+        "Los tres, en el orden en que están escritos",
+        "Solo el último que encaja, que sustituye a los anteriores",
+        "El más específico, esté donde esté en la lista"
+      ],
+      "options_en": [
+        "Only the first one that matches, from top to bottom",
+        "All three, in the order they are written",
+        "Only the last one that matches, replacing the earlier ones",
+        "The most specific one, wherever it sits in the list"
+      ],
+      "correct_index": 0,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "Un `match` prueba los patrones en orden y ejecuta únicamente el primero que encaja; el resto se descarta aunque también encajara. Por eso el orden importa: un patrón general colocado arriba tapa a los específicos de abajo, que es lo contrario de elegir el más específico.",
+      "explanation_en": "A `match` tries the patterns in order and runs only the first one that matches; the rest are skipped even if they would also fit. That is why order matters: a general pattern placed on top hides the specific ones below it, the opposite of picking the most specific.",
+      "source": "Python Docs — https://docs.python.org/3/tutorial/controlflow.html",
+      "expected_time_ms": 20000,
+      "tags": [
+        "match",
+        "case",
+        "orden"
+      ]
+    },
+    {
+      "id": "q030701002",
+      "skill_id": "sk030701",
+      "type": "mcq",
+      "difficulty_tier": "medium",
+      "question_es": "Se escribe `case otro:` antes de un `case 404:` en el mismo `match`. ¿Qué ocurre?",
+      "question_en": "A `case other:` is written before a `case 404:` in the same `match`. What happens?",
+      "options_es": [
+        "Nada raro: Python prueba todos los casos y ejecuta el más concreto",
+        "Es un SyntaxError: un caso que siempre encaja debe ir el último",
+        "Se ejecuta, pero `otro` queda sin valor hasta que se prueba 404",
+        "Solo se permite si se cambia `otro` por el comodín `_`"
+      ],
+      "options_en": [
+        "Nothing odd: Python tries every case and runs the most specific one",
+        "It is a SyntaxError: a case that always matches must come last",
+        "It runs, but `other` stays unset until 404 has been tried",
+        "It is only allowed if `other` is replaced by the wildcard `_`"
+      ],
+      "correct_index": 1,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "Un nombre suelto es un patrón de captura y siempre tiene éxito, así que forma un bloque irrefutable, y solo puede haber uno y al final. Python lo rechaza al compilar con un SyntaxError porque los casos posteriores serían inalcanzables; el comodín `_` está sujeto a la misma regla.",
+      "explanation_en": "A bare name is a capture pattern and always succeeds, so it forms an irrefutable block, and there can be only one, placed last. Python rejects it at compile time with a SyntaxError because the later cases would be unreachable; the wildcard `_` is subject to the same rule.",
+      "source": "Python Docs — https://docs.python.org/3/reference/compound_stmts.html",
+      "expected_time_ms": 30000,
+      "tags": [
+        "match",
+        "irrefutable",
+        "captura"
+      ]
+    },
+    {
+      "id": "q030701003",
+      "skill_id": "sk030701",
+      "type": "mcq",
+      "difficulty_tier": "hard",
+      "question_es": "En un patrón OR como `P1 | P2`, ¿qué condición deben cumplir los subpatrones?",
+      "question_en": "In an OR pattern such as `P1 | P2`, what condition must the subpatterns meet?",
+      "options_es": [
+        "Todos deben ser literales, porque un nombre no cabe en un patrón OR",
+        "Deben ordenarse del más general al más específico",
+        "Todos deben ligar exactamente el mismo conjunto de nombres",
+        "Cada uno debe llevar su propia guarda `if`"
+      ],
+      "options_en": [
+        "All must be literals, because a name cannot appear in an OR pattern",
+        "They must be ordered from the most general to the most specific",
+        "All of them must bind exactly the same set of names",
+        "Each one must carry its own `if` guard"
+      ],
+      "correct_index": 2,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "Si una alternativa ligara `x` y otra ligara `y`, tras el match no se sabría qué nombre existe; por eso `(x, 0) | (0, y)` da SyntaxError. Los nombres sí caben en un OR (por ejemplo `[x] | x`), y la guarda es única, va al final del `case`, no por alternativa.",
+      "explanation_en": "If one alternative bound `x` and another bound `y`, it would be unclear after the match which name exists; that is why `(x, 0) | (0, y)` raises SyntaxError. Names are allowed inside an OR (for example `[x] | x`), and the guard is single, placed at the end of the `case`, not per alternative.",
+      "source": "Python Docs — https://docs.python.org/3/reference/compound_stmts.html",
+      "expected_time_ms": 55000,
+      "tags": [
+        "match",
+        "or",
+        "binding"
+      ]
+    },
+    {
+      "id": "q030701004",
+      "skill_id": "sk030701",
+      "type": "mcq",
+      "difficulty_tier": "hard",
+      "question_es": "Se evalúa `match \"ab\":` con el bloque `case [a, b]:`. ¿Qué ocurre?",
+      "question_en": "`match \"ab\":` is evaluated against the block `case [a, b]:`. What happens?",
+      "options_es": [
+        "Encaja y liga `a` a \"a\" y `b` a \"b\", pues una cadena es una secuencia de letras",
+        "Lanza TypeError porque una cadena no se puede desempaquetar en un case",
+        "Solo encaja si el patrón se escribe con paréntesis, `case (a, b)`",
+        "No encaja: str, bytes y bytearray nunca satisfacen un patrón de secuencia"
+      ],
+      "options_en": [
+        "It matches and binds `a` to \"a\" and `b` to \"b\", since a string is a sequence of letters",
+        "It raises TypeError because a string cannot be unpacked in a case",
+        "It only matches if the pattern is written with parentheses, `case (a, b)`",
+        "It does not match: str, bytes and bytearray never satisfy a sequence pattern"
+      ],
+      "correct_index": 3,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "Aunque una cadena de dos letras se desempaquetaría con `a, b = \"ab\"`, los patrones de secuencia excluyen expresamente str, bytes y bytearray, y el patrón simplemente falla. Los corchetes y los paréntesis son equivalentes, así que cambiar uno por otro no cambia nada, y no se lanza ninguna excepción.",
+      "explanation_en": "Although a two-letter string would unpack with `a, b = \"ab\"`, sequence patterns expressly exclude str, bytes and bytearray, and the pattern simply fails. Square brackets and parentheses are equivalent, so swapping one for the other changes nothing, and no exception is raised.",
+      "source": "Python Docs — https://docs.python.org/3/reference/compound_stmts.html",
+      "expected_time_ms": 60000,
+      "tags": [
+        "match",
+        "secuencias",
+        "str"
+      ]
+    },
+    {
+      "id": "q030701005",
+      "skill_id": "sk030701",
+      "type": "true_false",
+      "difficulty_tier": "easy",
+      "question_es": "Si un patrón de mapeo repite una clave literal, por ejemplo `{\"a\": 1, \"a\": 2}`, Python lanza un SyntaxError.",
+      "question_en": "If a mapping pattern repeats a literal key, for example `{\"a\": 1, \"a\": 2}`, Python raises a SyntaxError.",
+      "options_es": [
+        "Verdadero",
+        "Falso"
+      ],
+      "options_en": [
+        "True",
+        "False"
+      ],
+      "correct_index": 0,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "Verdadero. Las claves duplicadas están prohibidas en un patrón de mapeo, y si son literales iguales el error aparece al compilar como SyntaxError. Solo dos claves que no son literales pero valen lo mismo darían un ValueError, y en ejecución.",
+      "explanation_en": "True. Duplicate keys are disallowed in a mapping pattern, and when they are identical literals the error appears at compile time as a SyntaxError. Only two keys that are not literals but hold the same value would give a ValueError, and at run time.",
+      "source": "Python Docs — https://docs.python.org/3/reference/compound_stmts.html",
+      "expected_time_ms": 18000,
+      "tags": [
+        "match",
+        "mapeo",
+        "claves"
+      ]
+    },
+    {
+      "id": "q030701006",
+      "skill_id": "sk030701",
+      "type": "code_output",
+      "difficulty_tier": "medium",
+      "question_es": "¿Qué imprime este código?\n\n```python\nlog = []\ndef check(n):\n    log.append(f\"guard {n}\")\n    return n > 5\nfor v in (3, 8, \"x\"):\n    match v:\n        case int(n) if check(n):\n            log.append(f\"big {n}\")\n        case int(n):\n            log.append(f\"small {n}\")\n        case _:\n            log.append(\"other\")\nprint(\"|\".join(log))\n```",
+      "question_en": "What does this code print?\n\n```python\nlog = []\ndef check(n):\n    log.append(f\"guard {n}\")\n    return n > 5\nfor v in (3, 8, \"x\"):\n    match v:\n        case int(n) if check(n):\n            log.append(f\"big {n}\")\n        case int(n):\n            log.append(f\"small {n}\")\n        case _:\n            log.append(\"other\")\nprint(\"|\".join(log))\n```",
+      "options_es": [
+        "small 3|big 8|other",
+        "guard 3|small 3|guard 8|big 8|guard x|other",
+        "guard 3|small 3|guard 8|big 8|other",
+        "guard 3|guard 8|small 3|big 8|other"
+      ],
+      "options_en": [
+        "small 3|big 8|other",
+        "guard 3|small 3|guard 8|big 8|guard x|other",
+        "guard 3|small 3|guard 8|big 8|other",
+        "guard 3|guard 8|small 3|big 8|other"
+      ],
+      "correct_index": 2,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "La guarda solo se evalúa cuando el patrón ya ha encajado: con 3 y con 8 se llama a `check`, pero con \"x\" `int(n)` falla y la guarda no se toca, así que no aparece `guard x`. Con 3 la guarda es falsa y se pasa al siguiente `case`, lo que da `small 3`.",
+      "explanation_en": "The guard is only evaluated once the pattern has matched: with 3 and 8 `check` is called, but with \"x\" `int(n)` fails and the guard is never touched, so there is no `guard x`. With 3 the guard is false and the next `case` is tried, giving `small 3`.",
+      "source": "Python Docs — https://docs.python.org/3/reference/compound_stmts.html",
+      "expected_time_ms": 45000,
+      "tags": [
+        "match",
+        "guard",
+        "orden"
+      ]
+    },
+    {
+      "id": "q030701007",
+      "skill_id": "sk030701",
+      "type": "code_output",
+      "difficulty_tier": "expert",
+      "question_es": "¿Qué imprime este código?\n\n```python\ndef describe(s):\n    match s:\n        case [first, *rest, last]:\n            return f\"{first}-{rest}-{last}\"\n        case [only]:\n            return f\"one {only}\"\n        case _:\n            return \"other\"\nitems = [[1, 2, 3, 4], (7,), [5, 6], []]\nprint(\"|\".join(describe(i) for i in items))\n```",
+      "question_en": "What does this code print?\n\n```python\ndef describe(s):\n    match s:\n        case [first, *rest, last]:\n            return f\"{first}-{rest}-{last}\"\n        case [only]:\n            return f\"one {only}\"\n        case _:\n            return \"other\"\nitems = [[1, 2, 3, 4], (7,), [5, 6], []]\nprint(\"|\".join(describe(i) for i in items))\n```",
+      "options_es": [
+        "1-[2, 3]-4|one 7|other|other",
+        "1-[2, 3]-4|one 7|5-[]-6|other",
+        "1-(2, 3)-4|one 7|5-()-6|other",
+        "1-[2, 3]-4|other|5-[]-6|other"
+      ],
+      "options_en": [
+        "1-[2, 3]-4|one 7|other|other",
+        "1-[2, 3]-4|one 7|5-[]-6|other",
+        "1-(2, 3)-4|one 7|5-()-6|other",
+        "1-[2, 3]-4|other|5-[]-6|other"
+      ],
+      "correct_index": 1,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "El patrón con estrella necesita al menos dos elementos y recoge el resto en una lista, que puede quedar vacía: `[5, 6]` da `5-[]-6`. La tupla `(7,)` es una secuencia, así que encaja en `[only]`, y la lista vacía no cumple ninguno de los dos primeros y cae en `_`. Un error común es esperar una tupla en `rest`: siempre es una lista.",
+      "explanation_en": "The starred pattern needs at least two items and collects the remainder into a list, which may be empty: `[5, 6]` gives `5-[]-6`. The tuple `(7,)` is a sequence, so it fits `[only]`, and the empty list satisfies neither of the first two and falls to `_`. A common mistake is expecting a tuple in `rest`: it is always a list.",
+      "source": "Python Docs — https://docs.python.org/3/reference/compound_stmts.html",
+      "expected_time_ms": 110000,
+      "tags": [
+        "match",
+        "secuencias",
+        "estrella"
+      ]
+    },
+    {
+      "id": "q030701008",
+      "skill_id": "sk030701",
+      "type": "fill_blank_exec",
+      "difficulty_tier": "medium",
+      "question_es": "Rellena el hueco `___` con el nombre que recoge el resto de claves del diccionario, para que el programa imprima `ada {'age': 36, 'city': 'Lima'}`.\n\n```python\nuser = {\"name\": \"ada\", \"age\": 36, \"city\": \"Lima\"}\nmatch user:\n    case {\"name\": n, **___}:\n        print(n, rest)\n```",
+      "question_en": "Fill in the blank `___` with the name that collects the remaining keys of the dictionary so that the program prints `ada {'age': 36, 'city': 'Lima'}`.\n\n```python\nuser = {\"name\": \"ada\", \"age\": 36, \"city\": \"Lima\"}\nmatch user:\n    case {\"name\": n, **___}:\n        print(n, rest)\n```",
+      "options_es": null,
+      "options_en": null,
+      "correct_index": null,
+      "correct_answer_es": "ada {'age': 36, 'city': 'Lima'}",
+      "correct_answer_en": "ada {'age': 36, 'city': 'Lima'}",
+      "explanation_es": "En un patrón de mapeo, `**nombre` captura las claves que el patrón no menciona y debe ir al final; como el `print` usa `rest`, ese es el nombre del hueco. Las claves \"age\" y \"city\" sobran respecto al patrón pero no lo impiden, porque un mapeo ignora las claves extra.",
+      "explanation_en": "In a mapping pattern, `**name` captures the keys the pattern does not mention and must come last; since the `print` uses `rest`, that is the name for the blank. The keys \"age\" and \"city\" are extra with respect to the pattern but do not prevent the match, because a mapping ignores extra keys.",
+      "source": "Python Docs — https://docs.python.org/3/tutorial/controlflow.html",
+      "expected_time_ms": 42000,
+      "tags": [
+        "match",
+        "mapeo",
+        "resto"
+      ]
+    },
+    {
+      "id": "q030701009",
+      "skill_id": "sk030701",
+      "type": "fill_blank_exec",
+      "difficulty_tier": "hard",
+      "question_es": "Rellena el hueco `___` con el nombre que captura el segundo atributo de `Point` en el patrón posicional, para que el programa imprima tres líneas: `Y axis at 5`, `X axis at 2` y `elsewhere`.\n\n```python\nfrom dataclasses import dataclass\n@dataclass\nclass Point:\n    x: int\n    y: int\nfor p in (Point(0, 5), Point(2, 0), Point(1, 1)):\n    match p:\n        case Point(0, ___):\n            print(f\"Y axis at {y}\")\n        case Point(x, 0):\n            print(f\"X axis at {x}\")\n        case _:\n            print(\"elsewhere\")\n```",
+      "question_en": "Fill in the blank `___` with the name that captures the second attribute of `Point` in the positional pattern so that the program prints three lines: `Y axis at 5`, `X axis at 2` and `elsewhere`.\n\n```python\nfrom dataclasses import dataclass\n@dataclass\nclass Point:\n    x: int\n    y: int\nfor p in (Point(0, 5), Point(2, 0), Point(1, 1)):\n    match p:\n        case Point(0, ___):\n            print(f\"Y axis at {y}\")\n        case Point(x, 0):\n            print(f\"X axis at {x}\")\n        case _:\n            print(\"elsewhere\")\n```",
+      "options_es": null,
+      "options_en": null,
+      "correct_index": null,
+      "correct_answer_es": "Y axis at 5\nX axis at 2\nelsewhere",
+      "correct_answer_en": "Y axis at 5\nX axis at 2\nelsewhere",
+      "explanation_es": "Una dataclass define `__match_args__` con sus campos en orden, así que `Point(0, y)` equivale a `Point(x=0, y=y)` y liga el campo `y` al nombre `y`. Ese nombre es el que usa el f-string de la rama, por eso no vale ningún otro; el atributo `x=` o `y=` de un patrón de clase nunca se asigna.",
+      "explanation_en": "A dataclass defines `__match_args__` with its fields in order, so `Point(0, y)` is equivalent to `Point(x=0, y=y)` and binds the `y` field to the name `y`. That is the name the branch's f-string uses, so no other works; the `x=` or `y=` attribute in a class pattern is never assigned.",
+      "source": "Python Docs — https://docs.python.org/3/reference/compound_stmts.html",
+      "expected_time_ms": 70000,
+      "tags": [
+        "match",
+        "dataclass",
+        "clase"
+      ]
+    },
+    {
+      "id": "q030701010",
+      "skill_id": "sk030701",
+      "type": "fill_blank",
+      "difficulty_tier": "medium",
+      "question_es": "Un nombre suelto en un `case`, como `RED`, no compara con una constante: se interpreta como una variable de ___.",
+      "question_en": "A bare name in a `case`, such as `RED`, does not compare against a constant: it is interpreted as a ___ variable.",
+      "options_es": null,
+      "options_en": null,
+      "correct_index": null,
+      "correct_answer_es": "captura",
+      "correct_answer_en": "capture",
+      "explanation_es": "Un nombre suelto es un patrón de captura: siempre encaja y sobrescribe la variable. Para comparar con una constante hay que usar un nombre con punto, como `Color.RED`, que es un patrón de valor y se compara con `==`.",
+      "explanation_en": "A bare name is a capture pattern: it always matches and overwrites the variable. To compare against a constant you need a dotted name such as `Color.RED`, which is a value pattern compared with `==`.",
+      "source": "Python Docs — https://docs.python.org/3/tutorial/controlflow.html",
+      "expected_time_ms": 28000,
+      "tags": [
+        "match",
+        "constantes",
+        "captura"
+      ]
+    }
+  ]
+}

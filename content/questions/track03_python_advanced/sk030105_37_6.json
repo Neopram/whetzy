@@ -1,0 +1,290 @@
+{
+  "questions": [
+    {
+      "id": "q030105001",
+      "skill_id": "sk030105",
+      "type": "mcq",
+      "difficulty_tier": "easy",
+      "question_es": "¿Cuál de estos tipos incorporados no admite referencias débiles ni siquiera al crear una subclase propia?",
+      "question_en": "Which of these built-in types does not support weak references even when you create your own subclass?",
+      "options_es": [
+        "`int`",
+        "`list`",
+        "`dict`",
+        "`set`"
+      ],
+      "options_en": [
+        "`int`",
+        "`list`",
+        "`dict`",
+        "`set`"
+      ],
+      "correct_index": 0,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "`int` y `tuple` no admiten referencias débiles ni subclasificándolos. `list` y `dict` tampoco las admiten directamente, pero una subclase suya sí; y `set` las admite sin más.",
+      "explanation_en": "`int` and `tuple` do not support weak references, not even through subclassing. `list` and `dict` lack direct support too, but a subclass of either works; and `set` supports them as is.",
+      "source": "Python Docs — https://docs.python.org/3/library/weakref.html",
+      "expected_time_ms": 18000,
+      "tags": [
+        "weakref",
+        "tipos",
+        "subclases"
+      ]
+    },
+    {
+      "id": "q030105002",
+      "skill_id": "sk030105",
+      "type": "true_false",
+      "difficulty_tier": "easy",
+      "question_es": "Dos referencias débiles se pueden comparar con `==`, pero no admiten comparaciones de orden como `<`.",
+      "question_en": "Two weak references can be compared with `==`, but they do not support ordering comparisons such as `<`.",
+      "options_es": [
+        "Verdadero",
+        "Falso"
+      ],
+      "options_en": [
+        "True",
+        "False"
+      ],
+      "correct_index": 0,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "Verdadero. Las referencias débiles admiten pruebas de igualdad, pero no de orden. Si los dos referentes siguen vivos, `==` equivale a comparar los referentes; si alguno murió, solo son iguales si son el mismo objeto de referencia.",
+      "explanation_en": "True. Weak references support equality tests but not ordering. If both referents are alive, `==` is the same as comparing the referents; if either has died, the references are equal only if they are the same reference object.",
+      "source": "Python Docs — https://docs.python.org/3/library/weakref.html",
+      "expected_time_ms": 15000,
+      "tags": [
+        "weakref",
+        "igualdad",
+        "ref"
+      ]
+    },
+    {
+      "id": "q030105003",
+      "skill_id": "sk030105",
+      "type": "mcq",
+      "difficulty_tier": "medium",
+      "question_es": "Se calculó `hash(r)` de una referencia débil `r` a un objeto hashable mientras el objeto vivía, y después el objeto se destruyó. ¿Qué devuelve `hash(r)` ahora?",
+      "question_en": "`hash(r)` was computed for a weak reference `r` to a hashable object while the object was alive, and then the object was destroyed. What does `hash(r)` return now?",
+      "options_es": [
+        "Lanza `ReferenceError`, porque el referente ya no existe",
+        "El mismo valor que devolvió cuando el objeto vivía",
+        "El hash de `None`, que es lo que devuelve `r()`",
+        "Lanza `TypeError`, porque la referencia quedó muerta"
+      ],
+      "options_en": [
+        "It raises `ReferenceError`, because the referent is gone",
+        "The same value it returned while the object was alive",
+        "The hash of `None`, which is what `r()` returns",
+        "It raises `TypeError`, because the reference is now dead"
+      ],
+      "correct_index": 1,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "La referencia conserva el hash que ya había calculado, aunque el objeto desaparezca. El `TypeError` solo aparece si el hash se pide por primera vez después de la muerte del objeto, que no es este caso.",
+      "explanation_en": "The reference keeps the hash it already computed, even after the object disappears. The `TypeError` only appears if the hash is requested for the first time after the object died, which is not this case.",
+      "source": "Python Docs — https://docs.python.org/3/library/weakref.html",
+      "expected_time_ms": 35000,
+      "tags": [
+        "weakref",
+        "hash",
+        "ref"
+      ]
+    },
+    {
+      "id": "q030105004",
+      "skill_id": "sk030105",
+      "type": "code_output",
+      "difficulty_tier": "medium",
+      "question_es": "¿Qué imprime este código?\n\n```python\nimport weakref\n\nclass C:\n    def m(self):\n        return \"hi\"\n\nc = C()\nr1 = weakref.ref(c.m)\nr2 = weakref.WeakMethod(c.m)\nprint(r1() is None, r2()())\n```",
+      "question_en": "What does this code print?\n\n```python\nimport weakref\n\nclass C:\n    def m(self):\n        return \"hi\"\n\nc = C()\nr1 = weakref.ref(c.m)\nr2 = weakref.WeakMethod(c.m)\nprint(r1() is None, r2()())\n```",
+      "options_es": [
+        "False hi",
+        "True None",
+        "True hi",
+        "False None"
+      ],
+      "options_en": [
+        "False hi",
+        "True None",
+        "True hi",
+        "False None"
+      ],
+      "correct_index": 2,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "El método enlazado `c.m` es efímero: nadie lo retiene, así que `weakref.ref` lo ve morir de inmediato y `r1()` es `None`. `WeakMethod` recrea el método mientras `c` viva, de modo que `r2()()` devuelve `\"hi\"`.",
+      "explanation_en": "The bound method `c.m` is ephemeral: nothing holds it, so `weakref.ref` sees it die at once and `r1()` is `None`. `WeakMethod` recreates the method while `c` lives, so `r2()()` returns `\"hi\"`.",
+      "source": "Python Docs — https://docs.python.org/3/library/weakref.html",
+      "expected_time_ms": 45000,
+      "tags": [
+        "weakref",
+        "weakmethod",
+        "metodos"
+      ]
+    },
+    {
+      "id": "q030105005",
+      "skill_id": "sk030105",
+      "type": "fill_blank_exec",
+      "difficulty_tier": "medium",
+      "question_es": "Rellena el hueco para que el programa imprima `bye` y después `False`, comprobando que el finalizador ya está muerto tras llamarlo.\n\n```python\nimport weakref\n\nclass Obj:\n    pass\n\no = Obj()\nf = weakref.finalize(o, print, \"bye\")\nf()\nprint(f.___)\ndel o\n```",
+      "question_en": "Fill in the blank so the program prints `bye` and then `False`, checking that the finalizer is already dead after being called.\n\n```python\nimport weakref\n\nclass Obj:\n    pass\n\no = Obj()\nf = weakref.finalize(o, print, \"bye\")\nf()\nprint(f.___)\ndel o\n```",
+      "options_es": null,
+      "options_en": null,
+      "correct_index": null,
+      "correct_answer_es": "bye\nFalse",
+      "correct_answer_en": "bye\nFalse",
+      "explanation_es": "Llamar al finalizador ejecuta `print(\"bye\")` y lo marca como muerto, así que `f.alive` vale `False`. Por eso el posterior `del o` no vuelve a imprimir `bye`: el callback se ejecuta como mucho una vez.",
+      "explanation_en": "Calling the finalizer runs `print(\"bye\")` and marks it dead, so `f.alive` is `False`. That is why the later `del o` does not print `bye` again: the callback runs at most once.",
+      "source": "Python Docs — https://docs.python.org/3/library/weakref.html",
+      "expected_time_ms": 45000,
+      "tags": [
+        "weakref",
+        "finalize",
+        "alive"
+      ]
+    },
+    {
+      "id": "q030105006",
+      "skill_id": "sk030105",
+      "type": "mcq",
+      "difficulty_tier": "hard",
+      "question_es": "Se usa un `weakref.proxy` a un objeto hashable como clave de un diccionario. ¿Qué ocurre?",
+      "question_en": "A `weakref.proxy` to a hashable object is used as a dictionary key. What happens?",
+      "options_es": [
+        "Funciona mientras el referente siga vivo y la entrada se borra al morir",
+        "Funciona como con el propio objeto, porque el proxy copia el hash",
+        "Falla con `TypeError`, porque el proxy no es hashable aunque el referente sí",
+        "Falla con `ReferenceError`, porque el proxy no admite comparaciones ni hashing"
+      ],
+      "options_en": [
+        "It works while the referent is alive and the entry vanishes when it dies",
+        "It works as with the object itself, because the proxy copies the hash",
+        "It fails with `TypeError`, since the proxy is unhashable though its referent is not",
+        "It fails with `ReferenceError`, because the proxy does not support comparisons or hashing"
+      ],
+      "correct_index": 2,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "Los proxies no son hashables sea cual sea el referente, y por eso no sirven como claves. La opción de la entrada que se borra describe a `WeakKeyDictionary`, que es otra herramienta.",
+      "explanation_en": "Proxies are unhashable whatever the referent is, which is why they cannot be keys. The vanishing-entry option describes `WeakKeyDictionary`, which is a different tool.",
+      "source": "Python Docs — https://docs.python.org/3/library/weakref.html",
+      "expected_time_ms": 60000,
+      "tags": [
+        "weakref",
+        "proxy",
+        "hash"
+      ]
+    },
+    {
+      "id": "q030105007",
+      "skill_id": "sk030105",
+      "type": "mcq",
+      "difficulty_tier": "hard",
+      "question_es": "Un programa registra `weakref.finalize(obj, obj.cleanup)` para limpiar `obj` al recolectarlo, pero la limpieza nunca se ejecuta. ¿Cuál es la causa?",
+      "question_en": "A program registers `weakref.finalize(obj, obj.cleanup)` to clean up `obj` when it is collected, but the cleanup never runs. What is the cause?",
+      "options_es": [
+        "`finalize` solo acepta funciones sueltas y rechaza métodos en silencio",
+        "El método se ejecuta al registrar, no cuando se recolecta el objeto",
+        "El finalizador muere cuando `obj` pierde sus referencias fuertes",
+        "El método enlazado retiene a `obj`, que así nunca llega a recolectarse"
+      ],
+      "options_en": [
+        "`finalize` only accepts plain functions and silently rejects methods",
+        "The method runs at registration time, not when the object is collected",
+        "The finalizer dies when `obj` loses its strong references",
+        "The bound method holds `obj`, which therefore is never collected"
+      ],
+      "correct_index": 3,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "`obj.cleanup` es un método enlazado que guarda una referencia fuerte a `obj`, y el finalizador la conserva, así que `obj` nunca se recolecta. Lo contrario de la opción del finalizador que muere: `finalize` sobrevive hasta que el objeto se recolecta.",
+      "explanation_en": "`obj.cleanup` is a bound method holding a strong reference to `obj`, and the finalizer keeps it, so `obj` is never collected. The dying-finalizer option has it backwards: `finalize` survives until the object is collected.",
+      "source": "Python Docs — https://docs.python.org/3/library/weakref.html",
+      "expected_time_ms": 70000,
+      "tags": [
+        "weakref",
+        "finalize",
+        "ciclos"
+      ]
+    },
+    {
+      "id": "q030105008",
+      "skill_id": "sk030105",
+      "type": "fill_blank_exec",
+      "difficulty_tier": "hard",
+      "question_es": "Rellena el hueco para que el programa imprima `1` y después `0`, de modo que la entrada de la caché desaparezca sola al quedar solo la referencia débil.\n\n```python\nimport weakref\n\nclass Img:\n    pass\n\ncache = weakref.WeakValueDictionary()\na = Img()\ncache[\"a\"] = a\nprint(len(cache))\n___\nprint(len(cache))\n```",
+      "question_en": "Fill in the blank so the program prints `1` and then `0`, so that the cache entry disappears by itself once only the weak reference remains.\n\n```python\nimport weakref\n\nclass Img:\n    pass\n\ncache = weakref.WeakValueDictionary()\na = Img()\ncache[\"a\"] = a\nprint(len(cache))\n___\nprint(len(cache))\n```",
+      "options_es": null,
+      "options_en": null,
+      "correct_index": null,
+      "correct_answer_es": "1\n0",
+      "correct_answer_en": "1\n0",
+      "explanation_es": "`WeakValueDictionary` no cuenta como dueño de sus valores, así que al borrar el único nombre fuerte `a` el objeto se libera y su entrada se elimina. Con un `dict` normal la longitud seguiría siendo 1.",
+      "explanation_en": "`WeakValueDictionary` is not an owner of its values, so deleting the only strong name `a` frees the object and removes its entry. With a regular `dict` the length would stay 1.",
+      "source": "Python Docs — https://docs.python.org/3/library/weakref.html",
+      "expected_time_ms": 80000,
+      "tags": [
+        "weakref",
+        "weakvaluedictionary",
+        "cache"
+      ]
+    },
+    {
+      "id": "q030105009",
+      "skill_id": "sk030105",
+      "type": "fill_blank",
+      "difficulty_tier": "medium",
+      "question_es": "Al acceder a un atributo de un `weakref.proxy` cuando su referente ya fue recolectado, se lanza la excepción ___.",
+      "question_en": "Accessing an attribute of a `weakref.proxy` after its referent has been collected raises the exception ___.",
+      "options_es": null,
+      "options_en": null,
+      "correct_index": null,
+      "correct_answer_es": "ReferenceError",
+      "correct_answer_en": "ReferenceError",
+      "explanation_es": "El proxy no devuelve `None` como hace una referencia normal al llamarla: falla con `ReferenceError` al tocar un atributo de un referente muerto. Quien espere un `None` aquí se encontrará con una excepción.",
+      "explanation_en": "Unlike a plain reference, which returns `None` when called, the proxy fails with `ReferenceError` when you touch an attribute of a dead referent. Anyone expecting a `None` here will get an exception instead.",
+      "source": "Python Docs — https://docs.python.org/3/library/weakref.html",
+      "expected_time_ms": 30000,
+      "tags": [
+        "weakref",
+        "proxy",
+        "excepciones"
+      ]
+    },
+    {
+      "id": "q030105010",
+      "skill_id": "sk030105",
+      "type": "code_output",
+      "difficulty_tier": "expert",
+      "question_es": "¿Qué imprime este código?\n\n```python\nimport weakref\n\nclass T(str):\n    pass\n\nk1, k2 = T(\"a\"), T(\"a\")\nd = weakref.WeakKeyDictionary()\nd[k1] = 1\nd[k2] = 2\nseen = (len(d), d[k2])\ndel k1\nprint(seen, len(d))\n```",
+      "question_en": "What does this code print?\n\n```python\nimport weakref\n\nclass T(str):\n    pass\n\nk1, k2 = T(\"a\"), T(\"a\")\nd = weakref.WeakKeyDictionary()\nd[k1] = 1\nd[k2] = 2\nseen = (len(d), d[k2])\ndel k1\nprint(seen, len(d))\n```",
+      "options_es": [
+        "(2, 2) 0",
+        "(1, 2) 0",
+        "(1, 2) 1",
+        "(1, 1) 0"
+      ],
+      "options_en": [
+        "(2, 2) 0",
+        "(1, 2) 0",
+        "(1, 2) 1",
+        "(1, 1) 0"
+      ],
+      "correct_index": 1,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "`k1` y `k2` son iguales, así que la segunda asignación solo cambia el valor a 2 y conserva `k1` como clave: hay una entrada. Al hacer `del k1` muere esa clave y la entrada se borra aunque `k2` siga viva, por eso la longitud final es 0 y no 1.",
+      "explanation_en": "`k1` and `k2` are equal, so the second assignment only changes the value to 2 and keeps `k1` as the key: there is one entry. After `del k1` that key dies and the entry is removed even though `k2` is alive, so the final length is 0, not 1.",
+      "source": "Python Docs — https://docs.python.org/3/library/weakref.html",
+      "expected_time_ms": 110000,
+      "tags": [
+        "weakref",
+        "weakkeydictionary",
+        "claves"
+      ]
+    }
+  ]
+}
