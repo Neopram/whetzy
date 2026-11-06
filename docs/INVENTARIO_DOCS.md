@@ -23,11 +23,11 @@ lo exige: el resumen cuadra con las filas y todo `.md` vivo tiene la suya. Antes
 | Clase | Ficheros |
 |---|---|
 | normativo-vivo | 27 |
-| referencia-viva | 98 |
+| referencia-viva | 99 |
 | histórico | 84 |
 | legal | 39 |
 | obsoleto | 6 |
-| **Total** | **254** |
+| **Total** | **255** |
 
 ## Raíz del repo y otras carpetas
 
@@ -60,6 +60,7 @@ lo exige: el resumen cuadra con las filas y todo `.md` vivo tiene la suya. Antes
 | `WHETZY_ASSURANCE_DIMENSIONS_121_160.md` | referencia-viva | PROPUESTA: contraste de las dimensiones 121–160 con las 120 y criterios de aceptación | se queda; referencia del análisis, sin implementación | 2026-11-02 |
 | `WHETZY_ASSURANCE_FRAMEWORK.md` | referencia-viva | PROPUESTA: diseño del sistema de aseguramiento con evidencia reproducible e integración en el Command Center | se queda; referencia del análisis, sin implementación | 2026-11-02 |
 | `WHETZY_TESTING_AND_QUALITY.md` | referencia-viva | documentación integral del 2026-11-02: testing and quality | se queda; nace de la misión final de documentación (sin sustituir documentos previos) | 2026-11-02 |
+| `WHETZY_MASTER_AUDIT_REPORT.md` | referencia-viva | informe maestro de auditoría v3 sobre `aa551c80`: puerta de lanzamiento, cola del dueño, S-*, Pg-*, ramas y evidencias | se queda; es evidencia fechada del 2026-11-06, no sustituye a los demás `WHETZY_*.md` | 2026-11-06 |
 | `frontend/ios/App/CapApp-SPM/README.md` | referencia-viva | lo genera `npx cap add ios` (Capacitor 8): paquete SPM de los plugins; no se edita a mano | se queda (generado) | 2026-10-20 |
 | `docs/archive/SERIE_28_STATUS.md` | obsoleto | estado de la serie 28 del 2026-09-19; ADR-48 archiva los SERIE*_STATUS y el ledger es el único plan | archivado el 2026-10-01 | 2026-09-23 |
 | `docs/archive/IMPLEMENTATION_GUIDE_22_6.md` | referencia-viva | guía de integración de 22.6 (rate limit, paginación, caché, jobs) | archivado el 2026-10-01: su lista de 13 tareas sigue sin marcar aunque varias existen (worker de jobs, docs que pedía crear) | 2026-09-23 |
