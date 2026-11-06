@@ -1,0 +1,2826 @@
+From 10b7419137d79908a99fd67d871af3e5685e6538 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Fri, 6 Nov 2026 17:37:18 +0000
+Subject: [PATCH] feat(contenido): track02 a la forma 32 x 10 (+8 skills, +80
+ preguntas, +8 lecciones, +8 terminos)
+
+Fila 37.6, carril 2. Skills nuevas desde cpython-docs (PSF-2.0): dataclasses,
+enum, unittest, doctest, re, contextlib, logging, glob+pathlib. Modulo nuevo
+mod0207; las demas entran en mod0201 y mod0205. Cada skill: 10 preguntas
+(4 con codigo), 1 leccion corta y 1 termino.
+
+Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01MaG41p8eWVJ12dH4G143DD
+---
+ .../content/exec_reference_solutions.json     |  40 +++
+ content/curriculum/tracks.json                |  49 +++
+ content/glossary/track02.json                 |  64 ++++
+ content/lessons/track02/l020106.json          |  12 +
+ content/lessons/track02/l020107.json          |  12 +
+ content/lessons/track02/l020506.json          |  12 +
+ content/lessons/track02/l020507.json          |  12 +
+ content/lessons/track02/l020701.json          |  12 +
+ content/lessons/track02/l020702.json          |  12 +
+ content/lessons/track02/l020703.json          |  12 +
+ content/lessons/track02/l020704.json          |  12 +
+ .../sk020106_37_6.json                        | 290 ++++++++++++++++
+ .../sk020107_37_6.json                        | 291 ++++++++++++++++
+ .../sk020506_37_6.json                        | 310 ++++++++++++++++++
+ .../sk020507_37_6.json                        | 310 ++++++++++++++++++
+ .../sk020701_37_6.json                        | 289 ++++++++++++++++
+ .../sk020702_37_6.json                        | 290 ++++++++++++++++
+ .../sk020703_37_6.json                        | 291 ++++++++++++++++
+ .../sk020704_37_6.json                        | 310 ++++++++++++++++++
+ 19 files changed, 2630 insertions(+)
+ create mode 100644 content/lessons/track02/l020106.json
+ create mode 100644 content/lessons/track02/l020107.json
+ create mode 100644 content/lessons/track02/l020506.json
+ create mode 100644 content/lessons/track02/l020507.json
+ create mode 100644 content/lessons/track02/l020701.json
+ create mode 100644 content/lessons/track02/l020702.json
+ create mode 100644 content/lessons/track02/l020703.json
+ create mode 100644 content/lessons/track02/l020704.json
+ create mode 100644 content/questions/track02_python_intermediate/sk020106_37_6.json
+ create mode 100644 content/questions/track02_python_intermediate/sk020107_37_6.json
+ create mode 100644 content/questions/track02_python_intermediate/sk020506_37_6.json
+ create mode 100644 content/questions/track02_python_intermediate/sk020507_37_6.json
+ create mode 100644 content/questions/track02_python_intermediate/sk020701_37_6.json
+ create mode 100644 content/questions/track02_python_intermediate/sk020702_37_6.json
+ create mode 100644 content/questions/track02_python_intermediate/sk020703_37_6.json
+ create mode 100644 content/questions/track02_python_intermediate/sk020704_37_6.json
+
+diff --git a/backend/tests/content/exec_reference_solutions.json b/backend/tests/content/exec_reference_solutions.json
+index 91cf89e..aed8618 100644
+--- a/backend/tests/content/exec_reference_solutions.json
++++ b/backend/tests/content/exec_reference_solutions.json
+@@ -2345,5 +2345,45 @@
+   "q090305ex003": {
+     "fill": "r",
+     "kind": "exec"
++  },
++  "q020106008": {
++    "kind": "exec",
++    "fill": "replace"
++  },
++  "q020106009": {
++    "kind": "exec",
++    "fill": "fields"
++  },
++  "q020107008": {
++    "kind": "exec",
++    "fill": "1"
++  },
++  "q020107009": {
++    "kind": "exec",
++    "fill": "3"
++  },
++  "q020701008": {
++    "kind": "exec",
++    "fill": "IGNORECASE"
++  },
++  "q020701009": {
++    "kind": "exec",
++    "fill": "2"
++  },
++  "q020702008": {
++    "kind": "exec",
++    "fill": "buf"
++  },
++  "q020702009": {
++    "kind": "exec",
++    "fill": "io.StringIO()"
++  },
++  "q020703008": {
++    "kind": "exec",
++    "fill": "\"leap!\""
++  },
++  "q020703009": {
++    "kind": "exec",
++    "fill": "%(levelname)s"
+   }
+ }
+diff --git a/content/curriculum/tracks.json b/content/curriculum/tracks.json
+index d03fd5d..a365059 100644
+--- a/content/curriculum/tracks.json
++++ b/content/curriculum/tracks.json
+@@ -416,6 +416,16 @@
+               "id": "sk020105",
+               "name_es": "Clases abstractas (ABC)",
+               "name_en": "Abstract classes (ABC)"
++            },
++            {
++              "id": "sk020106",
++              "name_es": "Dataclasses",
++              "name_en": "Dataclasses"
++            },
++            {
++              "id": "sk020107",
++              "name_es": "Enumeraciones (enum)",
++              "name_en": "Enumerations (enum)"
+             }
+           ],
+           "level": 1
+@@ -532,6 +542,16 @@
+               "id": "sk020505",
+               "name_es": "TDD (desarrollo guiado por pruebas)",
+               "name_en": "TDD (test-driven development)"
++            },
++            {
++              "id": "sk020506",
++              "name_es": "unittest",
++              "name_en": "unittest"
++            },
++            {
++              "id": "sk020507",
++              "name_es": "doctest",
++              "name_en": "doctest"
+             }
+           ],
+           "level": 3
+@@ -559,6 +579,35 @@
+             }
+           ],
+           "level": 3
++        },
++        {
++          "id": "mod0207",
++          "name_es": "Texto, recursos y registro",
++          "name_en": "Text, resources and logging",
++          "order": 7,
++          "skills": [
++            {
++              "id": "sk020701",
++              "name_es": "Expresiones regulares (re)",
++              "name_en": "Regular expressions (re)"
++            },
++            {
++              "id": "sk020702",
++              "name_es": "Context managers con contextlib",
++              "name_en": "Context managers with contextlib"
++            },
++            {
++              "id": "sk020703",
++              "name_es": "Registro con logging",
++              "name_en": "Logging"
++            },
++            {
++              "id": "sk020704",
++              "name_es": "Patrones de archivos: glob y pathlib",
++              "name_en": "File patterns: glob and pathlib"
++            }
++          ],
++          "level": 1
+         }
+       ]
+     },
+diff --git a/content/glossary/track02.json b/content/glossary/track02.json
+index f0be6ff..d321f3e 100644
+--- a/content/glossary/track02.json
++++ b/content/glossary/track02.json
+@@ -344,6 +344,70 @@
+       "definition_es": "En `typing` y PEP 544, define un contrato estructural sin herencia explícita. `class Drawable(Protocol):` con métodos marca lo que un objeto debe soportar. Permite duck typing seguro.",
+       "definition_en": "In `typing` and PEP 544, defines a structural contract without explicit inheritance. `class Drawable(Protocol):` with methods marks what an object must support. Enables safe duck typing.",
+       "source": "CPython docs 3.13 — typing.Protocol; PEP 544"
++    },
++    {
++      "id": "gl02_44",
++      "term_es": "dataclass",
++      "term_en": "dataclass",
++      "definition_es": "Clase cuyos métodos especiales, como `__init__`, `__repr__` y `__eq__`, genera automáticamente el decorador `@dataclass` a partir de los campos declarados con anotación de tipo.",
++      "definition_en": "A class whose special methods, such as `__init__`, `__repr__` and `__eq__`, are generated automatically by the `@dataclass` decorator from the fields declared with a type annotation.",
++      "source": "Python Docs — https://docs.python.org/3/library/dataclasses.html"
++    },
++    {
++      "id": "gl02_45",
++      "term_es": "Enumeración (Enum)",
++      "term_en": "Enumeration (Enum)",
++      "definition_es": "Conjunto cerrado de nombres simbólicos ligados a valores únicos, definido como una clase que hereda de Enum. Cada nombre es un miembro con los atributos name y value.",
++      "definition_en": "A closed set of symbolic names bound to unique values, defined as a class that inherits from Enum. Each name is a member with the attributes name and value.",
++      "source": "Python Docs — https://docs.python.org/3/howto/enum.html"
++    },
++    {
++      "id": "gl02_46",
++      "term_es": "caso de prueba (TestCase)",
++      "term_en": "test case (TestCase)",
++      "definition_es": "Unidad individual de prueba en unittest: una subclase de TestCase cuyos métodos test* comprueban una respuesta concreta ante unas entradas dadas. Cada método se ejecuta con su propia instancia y el ejecutor recoge el resultado.",
++      "definition_en": "The individual unit of testing in unittest: a TestCase subclass whose test* methods check a specific response to given inputs. Each method runs on its own instance and the runner collects the outcome.",
++      "source": "Python Docs — https://docs.python.org/3/library/unittest.html"
++    },
++    {
++      "id": "gl02_47",
++      "term_es": "doctest",
++      "term_en": "doctest",
++      "definition_es": "Módulo de la biblioteca estándar que busca en docstrings y archivos de texto los ejemplos con forma de sesión interactiva (`>>>`), los ejecuta y comprueba que la salida coincide con la escrita.",
++      "definition_en": "Standard library module that searches docstrings and text files for examples shaped like an interactive session (`>>>`), runs them and checks that the output matches what is written.",
++      "source": "Python Docs — https://docs.python.org/3/library/doctest.html"
++    },
++    {
++      "id": "gl02_48",
++      "term_es": "Grupo de captura",
++      "term_en": "Capturing group",
++      "definition_es": "Parte de una expresión regular entre paréntesis cuyo texto coincidente se guarda y se puede recuperar después, por número o por nombre, con métodos como group() o groupdict().",
++      "definition_en": "A part of a regular expression inside parentheses whose matched text is stored and can be retrieved later, by number or by name, with methods such as group() or groupdict().",
++      "source": "Python Docs — https://docs.python.org/3/howto/regex.html"
++    },
++    {
++      "id": "gl02_49",
++      "term_es": "Gestor de contexto",
++      "term_en": "Context manager",
++      "definition_es": "Objeto que se usa con `with` para preparar un recurso al entrar y liberarlo al salir, incluso si el bloque falla. Con `contextlib.contextmanager` se crea a partir de una función generadora con un único `yield`.",
++      "definition_en": "An object used with `with` to set up a resource on entry and release it on exit, even if the block fails. With `contextlib.contextmanager` it is built from a generator function with a single `yield`.",
++      "source": "Python Docs — https://docs.python.org/3/library/contextlib.html"
++    },
++    {
++      "id": "gl02_50",
++      "term_es": "Nivel de registro",
++      "term_en": "Log level",
++      "definition_es": "Valor de importancia (DEBUG, INFO, WARNING, ERROR o CRITICAL) asignado a cada mensaje, que un logger o un handler compara con su umbral para decidir si lo procesa.",
++      "definition_en": "An importance value (DEBUG, INFO, WARNING, ERROR or CRITICAL) attached to each message, which a logger or handler compares with its threshold to decide whether to process it.",
++      "source": "Python Docs — https://docs.python.org/3/howto/logging.html"
++    },
++    {
++      "id": "gl02_51",
++      "term_es": "Patrón glob",
++      "term_en": "Glob pattern",
++      "definition_es": "Texto con comodines como *, ? y [ ] que describe un conjunto de nombres de archivo o de ruta. Python lo expande con el módulo glob o con los métodos glob y rglob de pathlib.",
++      "definition_en": "A piece of text with wildcards such as *, ? and [ ] that describes a set of file or path names. Python expands it with the glob module or with the glob and rglob methods of pathlib.",
++      "source": "Python Docs — https://docs.python.org/3/library/glob.html"
+     }
+   ]
+ }
+diff --git a/content/lessons/track02/l020106.json b/content/lessons/track02/l020106.json
+new file mode 100644
+index 0000000..ce35077
+--- /dev/null
++++ b/content/lessons/track02/l020106.json
+@@ -0,0 +1,12 @@
++{
++  "id": "l020106",
++  "skill_id": "sk020106",
++  "title_es": "Dataclasses: clases de datos sin código repetido",
++  "title_en": "Dataclasses: data classes without boilerplate",
++  "body_es": "Una dataclass es una clase normal a la que el decorador `@dataclass` le escribe métodos por ti. Solo tienes que declarar los campos como variables de clase con anotación de tipo; a partir de ellos se generan `__init__`, `__repr__` y `__eq__`, siguiendo el orden en que escribiste los campos. Una variable sin anotación no cuenta: es un atributo de clase corriente.\n\nEl error típico del alumno es dar un valor mutable por defecto, como `items: list = []`. Python lo rechaza con `ValueError`, porque todas las instancias compartirían una única lista. La solución es `field(default_factory=list)`: esa función se llama sin argumentos cada vez que se crea una instancia, así que cada objeto tiene su propia lista.\n\nTambién conviene conocer `field(init=False)`, que deja un campo fuera del constructor, y `__post_init__`, un método que se ejecuta justo después del `__init__` generado y sirve para calcular valores derivados. En el ejemplo, `Cart` tiene un dueño, una lista de artículos independiente en cada instancia y un total que se inicializa en `__post_init__`. Al crear dos carritos y añadir un artículo solo al primero, el segundo sigue vacío y las dos listas no son el mismo objeto. Por último, `asdict` convierte una instancia en un diccionario con los valores de sus campos, algo muy útil para depurar o para serializar datos.",
++  "body_en": "A dataclass is an ordinary class to which the `@dataclass` decorator adds methods for you. You only declare the fields as class variables with a type annotation; from them `__init__`, `__repr__` and `__eq__` are generated, following the order in which you wrote the fields. A variable without an annotation does not count: it is just a regular class attribute.\n\nThe typical learner mistake is giving a mutable default value, such as `items: list = []`. Python rejects it with `ValueError`, because every instance would share one single list. The fix is `field(default_factory=list)`: that function is called with no arguments each time an instance is created, so every object gets its own list.\n\nIt is also worth knowing `field(init=False)`, which keeps a field out of the constructor, and `__post_init__`, a method that runs right after the generated `__init__` and is handy for computing derived values. In the example, `Cart` has an owner, a list of items that is independent in each instance, and a total that is set in `__post_init__`. When we create two carts and add an item only to the first, the second stays empty and the two lists are not the same object. Finally, `asdict` turns an instance into a dictionary holding the values of its fields, which is very useful for debugging or for serializing data.",
++  "example_code": "from dataclasses import dataclass, field, asdict\n\n@dataclass\nclass Cart:\n    owner: str\n    items: list = field(default_factory=list)\n    total: float = field(init=False)\n\n    def __post_init__(self):\n        self.total = 0.0\n\na = Cart(\"Ana\")\nb = Cart(\"Bo\")\na.items.append(\"pen\")\nprint(a)\nprint(b.items, a.items is b.items)\nprint(asdict(a))",
++  "example_output": "Cart(owner='Ana', items=['pen'], total=0.0)\n[] False\n{'owner': 'Ana', 'items': ['pen'], 'total': 0.0}",
++  "source": "Python Docs — https://docs.python.org/3/library/dataclasses.html",
++  "order": 1
++}
+diff --git a/content/lessons/track02/l020107.json b/content/lessons/track02/l020107.json
+new file mode 100644
+index 0000000..bdc9cca
+--- /dev/null
++++ b/content/lessons/track02/l020107.json
+@@ -0,0 +1,12 @@
++{
++  "id": "l020107",
++  "skill_id": "sk020107",
++  "title_es": "Enumeraciones: nombres simbólicos con valor",
++  "title_en": "Enumerations: symbolic names with values",
++  "body_es": "Una enumeración agrupa un conjunto cerrado de nombres simbólicos, cada uno ligado a un valor único. Se define como una clase que hereda de Enum, y cada atributo de clase se convierte en un miembro. Resulta útil cuando una variable solo puede tomar unos pocos valores, como los estados de un pedido o los días de la semana, y sustituye a las cadenas o números sueltos repartidos por el programa.\n\nCada miembro expone dos atributos: name, el identificador escrito en la clase, y value, lo que se le asignó. Si el valor concreto no importa, auto() elige uno por ti: en un Enum normal es el mayor visto más uno, empezando en 1. Hay dos maneras de llegar a un miembro: por valor, con Status(3), y por nombre, con corchetes, Status[\"ACTIVE\"]. Aquí aparece el error típico del alumno: llamar a la clase con un nombre, Status(\"ACTIVE\"), busca por valor y lanza ValueError.\n\nOtro tropiezo habitual es creer que un miembro es igual a su valor. En un Enum normal, Status.ACTIVE == 2 da False, porque el miembro no es un entero; para ese comportamiento existe IntEnum. Los miembros se comparan por identidad, así que is y == son las herramientas normales, mientras que los operadores de orden como < no están soportados. Recorrer la clase con un bucle entrega los miembros en el orden de definición.\n\nEn el ejemplo, la cadena \"ACTIVE\" se convierte en miembro con corchetes, se imprimen su nombre y su valor, se recupera el miembro número 3 por valor y la comparación con 2 muestra False.",
++  "body_en": "An enumeration is a closed set of symbolic names, each tied to a unique value. You define one as a class that inherits from Enum, and every class attribute becomes a member. It fits variables that can only take a handful of values, such as the states of an order or the days of the week, and it replaces loose strings or numbers scattered through a program.\n\nEach member exposes two attributes: name, the identifier written in the class, and value, whatever was assigned to it. When the exact value does not matter, auto() picks one for you: in a plain Enum it is the highest value seen plus one, starting at 1. There are two ways to reach a member: by value, with Status(3), and by name, using square brackets, Status[\"ACTIVE\"]. Here is the classic student mistake: calling the class with a name, Status(\"ACTIVE\"), searches by value and raises ValueError.\n\nAnother common slip is assuming a member equals its value. In a plain Enum, Status.ACTIVE == 2 gives False because the member is not an integer; IntEnum exists for that behaviour. Members are compared by identity, so is and == are the normal tools, while ordering operators such as < are not supported. Looping over the class yields the members in definition order.\n\nIn the example, the string \"ACTIVE\" becomes a member through square brackets, its name and value are printed, member number 3 is fetched by value, and the comparison with 2 shows False.",
++  "example_code": "from enum import Enum, auto\n\nclass Status(Enum):\n    PENDING = auto()\n    ACTIVE = auto()\n    CLOSED = auto()\n\nraw = \"ACTIVE\"\nmember = Status[raw]\nprint(member)\nprint(member.name, member.value)\nprint(Status(3) is Status.CLOSED)\nprint(Status.ACTIVE == 2)\nprint([s.name for s in Status])",
++  "example_output": "Status.ACTIVE\nACTIVE 2\nTrue\nFalse\n['PENDING', 'ACTIVE', 'CLOSED']",
++  "source": "Python Docs — https://docs.python.org/3/howto/enum.html",
++  "order": 1
++}
+diff --git a/content/lessons/track02/l020506.json b/content/lessons/track02/l020506.json
+new file mode 100644
+index 0000000..9cd7636
+--- /dev/null
++++ b/content/lessons/track02/l020506.json
+@@ -0,0 +1,12 @@
++{
++  "id": "l020506",
++  "skill_id": "sk020506",
++  "title_es": "unittest: pruebas como clases",
++  "title_en": "unittest: tests as classes",
++  "body_es": "unittest es el marco de pruebas que viene con Python. Para escribir una prueba se crea una subclase de unittest.TestCase y se definen métodos cuyo nombre empieza por test; el ejecutor solo considera pruebas esos métodos. Dentro de cada uno se usan los métodos assert de TestCase, como assertEqual, assertTrue o assertRaises, en lugar de la sentencia assert, para que el ejecutor pueda acumular todos los resultados y generar un informe final.\n\nCuando varias pruebas necesitan los mismos preparativos, se factorizan en setUp, que corre antes de cada método de prueba, y en tearDown, que limpia después. Cada prueba recibe una instancia nueva de la clase, así que lo que guardas en self durante una prueba no llega a la siguiente. El error típico del alumno es suponer que setUp se ejecuta una sola vez y esperar que el estado se acumule entre pruebas. Para preparar algo costoso una única vez por clase existe setUpClass, que debe ser un método de clase.\n\nOtra distinción importante: si una aserción no se cumple, la prueba se cuenta como fallo; cualquier otra excepción se cuenta como error. Además, el orden de ejecución sale de ordenar alfabéticamente los nombres de los métodos, no de su posición en el fichero.\n\nEn el ejemplo, la clase Demo tiene dos pruebas. La primera comprueba que \"ab\" en mayúsculas es \"AB\" y pasa. La segunda afirma que \"Ab\".isupper() es verdadero, y falla. El ejecutor escribe en un StringIO para no ensuciar la salida; se imprimen 2 pruebas ejecutadas, 1 fallo y 0 errores. El registro confirma que setUp y tearDown rodearon a cada una de las dos pruebas.",
++  "body_en": "unittest is the testing framework that ships with Python. To write a test you create a subclass of unittest.TestCase and define methods whose names start with test; the runner treats only those methods as tests. Inside each one you use TestCase's assert methods, such as assertEqual, assertTrue or assertRaises, instead of the assert statement, so the runner can collect every result and produce a final report.\n\nWhen several tests need the same preparation, you factor it into setUp, which runs before each test method, and tearDown, which cleans up afterwards. Every test gets a brand new instance of the class, so whatever you store on self during one test does not reach the next. The typical learner mistake is assuming setUp runs only once and expecting state to pile up across tests. To prepare something expensive a single time per class there is setUpClass, which must be a class method.\n\nAnother important distinction: when an assertion does not hold, the test counts as a failure; any other exception counts as an error. Also, the execution order comes from sorting the method names alphabetically, not from their position in the file.\n\nIn the example, the Demo class has two tests. The first checks that \"ab\" in upper case is \"AB\" and passes. The second claims that \"Ab\".isupper() is true, and fails. The runner writes to a StringIO so the output stays clean; it prints 2 tests run, 1 failure and 0 errors. The log confirms that setUp and tearDown wrapped each of the two tests.",
++  "example_code": "import io, unittest\n\nlog = []\n\nclass Demo(unittest.TestCase):\n    def setUp(self):\n        log.append(\"setUp\")\n    def tearDown(self):\n        log.append(\"tearDown\")\n    def test_ok(self):\n        self.assertEqual(\"ab\".upper(), \"AB\")\n    def test_bad(self):\n        self.assertTrue(\"Ab\".isupper())\n\nsuite = unittest.defaultTestLoader.loadTestsFromTestCase(Demo)\nresult = unittest.TextTestRunner(stream=io.StringIO()).run(suite)\nprint(result.testsRun, len(result.failures), len(result.errors))\nprint(log)",
++  "example_output": "2 1 0\n['setUp', 'tearDown', 'setUp', 'tearDown']",
++  "source": "Python Docs — https://docs.python.org/3/library/unittest.html",
++  "order": 1
++}
+diff --git a/content/lessons/track02/l020507.json b/content/lessons/track02/l020507.json
+new file mode 100644
+index 0000000..4cfb9b5
+--- /dev/null
++++ b/content/lessons/track02/l020507.json
+@@ -0,0 +1,12 @@
++{
++  "id": "l020507",
++  "skill_id": "sk020507",
++  "title_es": "doctest: ejemplos que se comprueban solos",
++  "title_en": "doctest: examples that check themselves",
++  "body_es": "Un doctest es un ejemplo escrito dentro de un docstring con el aspecto de una sesión del intérprete: una línea que empieza por `>>>`, las continuaciones con `...` y, justo debajo, la salida que se espera. El módulo `doctest` rastrea el texto, ejecuta cada ejemplo y compara lo que realmente se imprime con lo que has escrito. Si coincide, no muestra nada; si no, informa del ejemplo fallido, de lo esperado y de lo obtenido. Así la documentación se convierte en una prueba que avisa cuando deja de ser cierta.\n\nPara activarlo basta con terminar el módulo con `doctest.testmod()` bajo `if __name__ == \"__main__\"` y ejecutarlo como script; con `-v` verás cada intento. Recuerda que cada docstring parte de una copia superficial de los globales del módulo, de modo que ve los nombres de nivel superior pero no los definidos en otros docstrings.\n\nEl error típico del alumno es suponer que los espacios y las líneas vacías no importan. La salida esperada termina en la primera línea en blanco, así que una línea vacía real debe escribirse como `<BLANKLINE>`. Tampoco vale esperar un resultado aproximado: la comparación es literal, salvo que actives opciones como `ELLIPSIS`, `NORMALIZE_WHITESPACE` o `SKIP` con un comentario `# doctest:`, que afecta solo a ese ejemplo. Y si el ejemplo lanza una excepción, se escribe la cabecera `Traceback`, se omite la pila y se deja el tipo con su mensaje.\n\nEn el ejemplo, la función `add` tiene tres ejemplos y el último se equivoca a propósito: 1 más 1 no es 3. El buscador localiza el test, el ejecutor lo corre y el resultado cuenta tres ejemplos y un fallo.",
++  "body_en": "A doctest is an example written inside a docstring in the shape of an interpreter session: a line starting with `>>>`, continuation lines with `...` and, right below, the output you expect. The `doctest` module scans the text, runs every example and compares what is actually printed with what you wrote. If they match, it says nothing; if not, it reports the failing example, what was expected and what was obtained. That way your documentation becomes a test that warns you when it stops being true.\n\nTo switch it on, end the module with `doctest.testmod()` under `if __name__ == \"__main__\"` and run it as a script; with `-v` you will see each attempt. Remember that every docstring starts from a shallow copy of the module globals, so it sees the top-level names but not the ones defined in other docstrings.\n\nThe typical learner mistake is to assume that spaces and empty lines do not matter. The expected output ends at the first blank line, so a real empty line has to be written as `<BLANKLINE>`. Nor can you expect an approximate result: the comparison is literal, unless you turn on options such as `ELLIPSIS`, `NORMALIZE_WHITESPACE` or `SKIP` with a `# doctest:` comment, which affects only that one example. And if the example raises an exception, you write the `Traceback` header, omit the stack and keep the type with its message.\n\nIn the example, the function `add` has three examples and the last one is wrong on purpose: 1 plus 1 is not 3. The finder locates the test, the runner executes it and the result counts three examples and one failure.",
++  "example_code": "import doctest\ndef add(a, b):\n    \"\"\"Add two values.\n\n    >>> add(2, 3)\n    5\n    >>> add(\"a\", \"b\")\n    'ab'\n    >>> add(1, 1)\n    3\n    \"\"\"\n    return a + b\n\nfinder = doctest.DocTestFinder()\nrunner = doctest.DocTestRunner(verbose=False)\nfor test in finder.find(add, \"add\", globs={\"add\": add}):\n    result = runner.run(test, out=lambda s: None)\n    print(test.name, len(test.examples), result.failed)",
++  "example_output": "add 3 1",
++  "source": "Python Docs — https://docs.python.org/3/library/doctest.html",
++  "order": 1
++}
+diff --git a/content/lessons/track02/l020701.json b/content/lessons/track02/l020701.json
+new file mode 100644
+index 0000000..d6a4215
+--- /dev/null
++++ b/content/lessons/track02/l020701.json
+@@ -0,0 +1,12 @@
++{
++  "id": "l020701",
++  "skill_id": "sk020701",
++  "title_es": "Expresiones regulares con re: buscar, capturar y sustituir",
++  "title_en": "Regular expressions with re: search, capture and replace",
++  "body_es": "Una expresión regular describe un patrón de texto y el módulo re lo busca dentro de cadenas. Lo primero es decidir cuánto debe encajar. re.search recorre la cadena y devuelve el primer sitio donde el patrón funciona; re.fullmatch exige que lo haga la cadena entera. Si no hay coincidencia ambas devuelven None, así que comprueba el resultado antes de llamar a group(), o tendrás un AttributeError. Escribe el patrón como cadena raw (r\"...\") para que las barras invertidas lleguen intactas al motor; sin la r, un \"\\n\" se convierte en salto de línea antes de que re llegue a verlo. Si vas a reutilizar un patrón, re.compile lo prepara una vez, devuelve un objeto con los mismos métodos y acepta flags como re.IGNORECASE. Para extraer partes del texto usa paréntesis: cada grupo se numera de izquierda a derecha, y con (?P<nombre>...) puedes pedirlo por nombre o volcarlo entero con groupdict(). finditer entrega objetos Match de uno en uno, mientras que findall devuelve una lista de cadenas, o de tuplas si el patrón tiene varios grupos. El error típico es olvidar que los cuantificadores son voraces: <.*> sobre <b>bold</b> se come todo hasta el último signo mayor. Añadir un interrogante, <.*?>, le pide que tome lo mínimo. En el ejemplo, finditer saca los campos con nombre, fullmatch falla porque sobra texto, la versión no voraz se queda en <b> y sub reordena cada par.",
++  "body_en": "A regular expression describes a text pattern, and the re module looks for it inside strings. The first decision is how much has to fit. re.search scans the string and returns the first place where the pattern works; re.fullmatch requires the entire string to do so. When nothing matches, both return None, so check the result before calling group(), or you will hit an AttributeError. Write the pattern as a raw string (r\"...\") so backslashes reach the engine untouched; without the r, a \"\\n\" turns into a line break before re ever sees it. If you will reuse a pattern, re.compile prepares it once, gives you an object with the same methods, and accepts flags such as re.IGNORECASE. To pull out parts of the text, use parentheses: each group is numbered from left to right, and with (?P<name>...) you can ask for it by name or dump all of them with groupdict(). finditer hands you Match objects one at a time, while findall returns a list of strings, or of tuples when the pattern has several groups. The typical mistake is forgetting that quantifiers are greedy: <.*> over <b>bold</b> swallows everything up to the last angle bracket. Adding a question mark, <.*?>, asks it to take the minimum. In the example, finditer extracts the named fields, fullmatch fails because text is left over, the non-greedy version stops at <b>, and sub swaps each pair.",
++  "example_code": "import re\n\nlog = \"id=7 name=ana; id=12 name=luis\"\npat = re.compile(r\"id=(?P<id>\\d+) name=(?P<name>\\w+)\")\nfor m in pat.finditer(log):\n    print(m.groupdict())\nprint(pat.fullmatch(log))\nprint(re.search(r\"<.*?>\", \"<b>bold</b>\").group())\nprint(re.sub(r\"(?P<k>\\w+)=(?P<v>\\w+)\", r\"\\g<v>:\\g<k>\", \"id=7 name=ana\"))",
++  "example_output": "{'id': '7', 'name': 'ana'}\n{'id': '12', 'name': 'luis'}\nNone\n<b>\n7:id ana:name",
++  "source": "Python Docs — https://docs.python.org/3/howto/regex.html",
++  "order": 1
++}
+diff --git a/content/lessons/track02/l020702.json b/content/lessons/track02/l020702.json
+new file mode 100644
+index 0000000..d1d4922
+--- /dev/null
++++ b/content/lessons/track02/l020702.json
+@@ -0,0 +1,12 @@
++{
++  "id": "l020702",
++  "skill_id": "sk020702",
++  "title_es": "Gestores de contexto con contextlib",
++  "title_en": "Context managers with contextlib",
++  "body_es": "Un gestor de contexto prepara algo al entrar en un bloque `with` y lo deshace al salir. Escribir una clase con `__enter__` y `__exit__` funciona, pero es largo. El decorador `contextmanager` del módulo `contextlib` permite lograrlo con una sola función generadora: lo que va antes del `yield` es la preparación, el valor cedido se liga al nombre que pones tras `as`, y lo que viene después es la limpieza. El generador debe ceder exactamente un valor. Si el cuerpo del `with` lanza una excepción, esta reaparece dentro del generador justo en el `yield`; por eso conviene rodear el `yield` con `try`/`finally`, de modo que la limpieza ocurra siempre. El error típico del alumno es escribir la limpieza a secas tras el `yield`: si el bloque falla, esas líneas jamás se ejecutan. Otro fallo habitual es atrapar la excepción con `except` solo para anotarla y no relanzarla; entonces el `with` la da por resuelta y el programa sigue en silencio. En el ejemplo, `announce` imprime un aviso al empezar y otro al terminar. Primero se usa en un `with` normal; después con un bloque que falla, donde el aviso final aparece igualmente y la excepción continúa su camino; y por último como decorador de una función, porque los gestores creados así también sirven para eso.",
++  "body_en": "A context manager prepares something when a `with` block starts and undoes it when the block ends. Writing a class with `__enter__` and `__exit__` works, but it is long. The `contextmanager` decorator from the `contextlib` module lets you achieve the same with a single generator function: whatever comes before the `yield` is the setup, the value you hand out is bound to the name after `as`, and whatever follows is the cleanup. The generator must hand out exactly one value. If the body of the `with` raises an exception, it reappears inside the generator right at the `yield`; that is why you should surround the `yield` with `try`/`finally`, so the cleanup always happens. The typical learner mistake is to write the cleanup plainly after the `yield`: if the block fails, those lines never run. Another common slip is to trap the exception with `except` just to note it down and not raise it again; then the `with` considers it settled and the program carries on silently. In the example, `announce` prints a notice when it starts and another when it ends. It is first used in a normal `with`; then with a block that fails, where the closing notice still appears and the exception goes on its way; and finally as a function decorator, because managers built this way can serve that purpose too.",
++  "example_code": "from contextlib import contextmanager\n\n@contextmanager\ndef announce(label):\n    print(\"start\", label)\n    try:\n        yield label.upper()\n    finally:\n        print(\"end\", label)\n\nwith announce(\"job\") as name:\n    print(\"working on\", name)\n\ntry:\n    with announce(\"risky\"):\n        raise ValueError(\"boom\")\nexcept ValueError as err:\n    print(\"caught\", err)\n\n@announce(\"deco\")\ndef run():\n    print(\"inside run\")\n\nrun()",
++  "example_output": "start job\nworking on JOB\nend job\nstart risky\nend risky\ncaught boom\nstart deco\ninside run\nend deco",
++  "source": "Python Docs — https://docs.python.org/3/library/contextlib.html",
++  "order": 1
++}
+diff --git a/content/lessons/track02/l020703.json b/content/lessons/track02/l020703.json
+new file mode 100644
+index 0000000..4b35fb3
+--- /dev/null
++++ b/content/lessons/track02/l020703.json
+@@ -0,0 +1,12 @@
++{
++  "id": "l020703",
++  "skill_id": "sk020703",
++  "title_es": "Registro con logging: niveles, formato y jerarquía",
++  "title_en": "Logging: levels, format and hierarchy",
++  "body_es": "Cuando un programa crece, `print` se queda corto: no distingue un aviso de un fallo y no se puede silenciar sin editar el código. El módulo `logging` lo resuelve dando a cada evento un nivel de importancia: DEBUG, INFO, WARNING, ERROR y CRITICAL, de menor a mayor. Un logger solo procesa los mensajes que alcanzan su umbral, y mientras no configures nada ese umbral es WARNING. Aquí aparece el error típico del alumno: escribe `log.info(...)`, no ve nada en pantalla y cree que la línea no se ejecuta, cuando en realidad el mensaje fue descartado por quedar por debajo del umbral.\n\nPara controlarlo se llama una vez a `basicConfig`, indicando el nivel mínimo, el formato de cada línea y el destino de la salida. Si el logger raíz ya tiene handlers, una segunda llamada no tiene efecto. Cada módulo obtiene su logger con `getLogger` y un nombre jerárquico separado por puntos: `shop.cart` es descendiente de `shop`, y sus mensajes también llegan a los handlers de los ancestros. Los datos variables se pasan como argumentos del mensaje, con marcadores como `%s` o `%d`, en lugar de armar la cadena a mano.\n\nEn el ejemplo, el nivel INFO deja pasar el mensaje informativo y el aviso, pero el mensaje DEBUG no aparece. Cada línea muestra el nivel, el nombre del logger y el texto, y los marcadores se sustituyen por el 3 y por Ana.",
++  "body_en": "As a program grows, `print` falls short: it cannot tell a notice from a failure, and you cannot silence it without editing the code. The `logging` module solves this by giving every event a level of importance: DEBUG, INFO, WARNING, ERROR and CRITICAL, from lowest to highest. A logger only processes messages that reach its threshold, and until you configure anything that threshold is WARNING. This is where the typical learner mistake appears: you write `log.info(...)`, see nothing on screen and assume the line never ran, when in fact the message was discarded for sitting below the threshold.\n\nTo control it you call `basicConfig` once, stating the minimum level, the format of each line and where the output goes. If the root logger already has handlers, a second call has no effect. Each module gets its logger through `getLogger` with a dot-separated hierarchical name: `shop.cart` descends from `shop`, and its messages also reach the handlers of its ancestors. Variable data is passed as arguments of the message, with placeholders such as `%s` or `%d`, instead of building the string by hand.\n\nIn the example, the INFO level lets the informational message and the warning through, but the DEBUG message does not appear. Each line shows the level, the logger name and the text, and the placeholders are replaced by the 3 and by Ana.",
++  "example_code": "import logging\nimport sys\n\nlogging.basicConfig(force=True, stream=sys.stdout, level=logging.INFO,\n                    format=\"%(levelname)s:%(name)s:%(message)s\")\nlog = logging.getLogger(\"shop.cart\")\nlog.debug(\"hidden\")\nlog.info(\"%d items for %s\", 3, \"Ana\")\nlog.warning(\"stock low\")",
++  "example_output": "INFO:shop.cart:3 items for Ana\nWARNING:shop.cart:stock low",
++  "source": "Python Docs — https://docs.python.org/3/howto/logging.html",
++  "order": 1
++}
+diff --git a/content/lessons/track02/l020704.json b/content/lessons/track02/l020704.json
+new file mode 100644
+index 0000000..d6ebd33
+--- /dev/null
++++ b/content/lessons/track02/l020704.json
+@@ -0,0 +1,12 @@
++{
++  "id": "l020704",
++  "skill_id": "sk020704",
++  "title_es": "Patrones de archivos: glob y pathlib",
++  "title_en": "File patterns: glob and pathlib",
++  "body_es": "Para encontrar archivos por patrón, Python ofrece el módulo glob y los métodos glob y rglob de pathlib. Un patrón combina texto literal con comodines: el asterisco sustituye cualquier cantidad de caracteres dentro de un segmento, el signo de interrogación sustituye exactamente uno y los corchetes, como [0-9], eligen un carácter de un conjunto. Si necesitas un carácter especial de forma literal, lo envuelves entre corchetes, o dejas que glob.escape lo haga por ti. El error típico del alumno es esperar que un asterisco atraviese carpetas: no lo hace. Para bajar por el árbol se usa el doble asterisco y, con la función glob.glob, hay que activar además recursive=True; sin ese argumento se comporta como uno simple. Con pathlib, en cambio, el doble asterisco ya es siempre recursivo, y rglob equivale a anteponerlo al patrón. Hay otra diferencia: glob.glob ignora los archivos cuyo nombre empieza por punto salvo que lo pidas, mientras que Path.glob sí los devuelve. Ninguna de las dos garantiza un orden, así que conviene ordenar con sorted. En el ejemplo se crea una carpeta temporal con cuatro archivos, se comparan los tres enfoques con rutas relativas y después se componen y transforman rutas puras con la barra, parent, stem y with_suffix, sin tocar el disco.",
++  "body_en": "To find files by pattern, Python offers the glob module and the glob and rglob methods of pathlib. A pattern mixes literal text with wildcards: the asterisk stands for any number of characters inside one segment, the question mark stands for exactly one, and square brackets, as in [0-9], pick one character from a set. If you need a special character taken literally, you wrap it in brackets, or let glob.escape do it for you. The typical learner mistake is expecting a single asterisk to cross folders: it does not. To walk down the tree you use the double asterisk and, with the glob.glob function, you must also turn on recursive=True; without that argument it behaves like a single one. With pathlib, on the other hand, the double asterisk is always recursive, and rglob is the same as putting it in front of the pattern. There is another difference: glob.glob ignores files whose name starts with a dot unless you ask for them, while Path.glob returns them. Neither one guarantees an order, so it is wise to sort with sorted. The example creates a temporary folder with four files, compares the three approaches using relative paths, and then builds and transforms pure paths with the slash operator, parent, stem and with_suffix, without touching the disk.",
++  "example_code": "import glob\nimport tempfile\nfrom pathlib import Path, PurePosixPath\nwith tempfile.TemporaryDirectory() as d:\n    root = Path(d)\n    (root / \"docs\").mkdir()\n    for n in (\"a.md\", \"b.md\", \"docs/c.md\", \"docs/d.txt\"):\n        (root / n).write_text(\"\")\n    print(sorted(glob.glob(\"*.md\", root_dir=d)))\n    print(sorted(glob.glob(\"**/*.md\", root_dir=d, recursive=True)))\n    print(sorted(str(x.relative_to(root)) for x in root.rglob(\"*.md\")))\np = PurePosixPath(\"docs\") / \"guide.md\"\nprint(p.parent, p.stem, p.with_suffix(\".txt\"))\nprint(glob.escape(\"what?.md\"))",
++  "example_output": "['a.md', 'b.md']\n['a.md', 'b.md', 'docs/c.md']\n['a.md', 'b.md', 'docs/c.md']\ndocs guide docs/guide.txt\nwhat[?].md",
++  "source": "Python Docs — https://docs.python.org/3/library/glob.html",
++  "order": 1
++}
+diff --git a/content/questions/track02_python_intermediate/sk020106_37_6.json b/content/questions/track02_python_intermediate/sk020106_37_6.json
+new file mode 100644
+index 0000000..b3ee730
+--- /dev/null
++++ b/content/questions/track02_python_intermediate/sk020106_37_6.json
+@@ -0,0 +1,290 @@
++{
++  "questions": [
++    {
++      "id": "q020106001",
++      "skill_id": "sk020106",
++      "type": "mcq",
++      "difficulty_tier": "easy",
++      "question_es": "¿Qué considera `@dataclass` un campo de la clase?",
++      "question_en": "What does `@dataclass` treat as a field of the class?",
++      "options_es": [
++        "Una variable de clase con anotación de tipo",
++        "Un atributo asignado dentro de cualquier método",
++        "Cualquier variable de clase que tenga un valor asignado",
++        "Cada método definido en el cuerpo de la clase"
++      ],
++      "options_en": [
++        "A class variable that has a type annotation",
++        "Any attribute that is assigned inside a method",
++        "Any class variable that has an assigned value",
++        "Every method defined inside the class body"
++      ],
++      "correct_index": 0,
++      "correct_answer_es": null,
++      "correct_answer_en": null,
++      "explanation_es": "Un campo es una variable de clase con anotación de tipo, y el decorador genera los métodos a partir de ellas. Un valor asignado sin anotación, como `n = 0`, sigue siendo un simple atributo de clase y no entra en `__init__`.",
++      "explanation_en": "A field is a class variable with a type annotation, and the decorator builds the generated methods from them. A value assigned without an annotation, such as `n = 0`, stays a plain class attribute and does not enter `__init__`.",
++      "source": "Python Docs — https://docs.python.org/3/library/dataclasses.html",
++      "expected_time_ms": 18000,
++      "tags": [
++        "dataclass",
++        "campos",
++        "anotaciones"
++      ]
++    },
++    {
++      "id": "q020106002",
++      "skill_id": "sk020106",
++      "type": "mcq",
++      "difficulty_tier": "medium",
++      "question_es": "¿Qué debe ser el valor que se pasa a `default_factory` en `field()`?",
++      "question_en": "What must the value passed to `default_factory` in `field()` be?",
++      "options_es": [
++        "Un valor inmutable que se copia a cada instancia nueva",
++        "Un invocable sin parámetros que se llama al hacer falta",
++        "Una función con un parámetro que recibe la instancia nueva",
++        "Una clase que herede de dataclass y defina el valor inicial"
++      ],
++      "options_en": [
++        "An immutable value that gets copied into each new instance",
++        "A callable with no parameters, called when a value is needed",
++        "A function with one parameter that receives the new instance",
++        "A class that inherits from dataclass and defines the start value"
++      ],
++      "correct_index": 1,
++      "correct_answer_es": null,
++      "correct_answer_en": null,
++      "explanation_es": "`default_factory` recibe un invocable que se llama sin argumentos cada vez que hace falta un valor por defecto; por eso sirve `list` o `dict`. No recibe la instancia, así que una función con un parámetro fallaría al llamarla.",
++      "explanation_en": "`default_factory` takes a callable that is called with no arguments each time a default value is needed, which is why `list` or `dict` work. It does not receive the instance, so a function with one required parameter would fail when called.",
++      "source": "Python Docs — https://docs.python.org/3/library/dataclasses.html",
++      "expected_time_ms": 32000,
++      "tags": [
++        "field",
++        "default_factory",
++        "dataclass"
++      ]
++    },
++    {
++      "id": "q020106003",
++      "skill_id": "sk020106",
++      "type": "mcq",
++      "difficulty_tier": "medium",
++      "question_es": "¿Qué ocurre al aplicar `@dataclass(order=True, eq=False)` a una clase?",
++      "question_en": "What happens when you apply `@dataclass(order=True, eq=False)` to a class?",
++      "options_es": [
++        "Se generan `__lt__` y los demás métodos de orden sin `__eq__`",
++        "Se generan solo `__lt__` y `__gt__` para comparar los campos",
++        "Se lanza `ValueError` nada más aplicar el decorador a la clase",
++        "Se lanza `TypeError` la primera vez que se comparan dos instancias"
++      ],
++      "options_en": [
++        "`__lt__` and the other ordering methods are made, without `__eq__`",
++        "Only `__lt__` and `__gt__` are made to compare the fields",
++        "A `ValueError` is raised as soon as the decorator is applied",
++        "A `TypeError` is raised the first time two instances are compared"
++      ],
++      "correct_index": 2,
++      "correct_answer_es": null,
++      "correct_answer_en": null,
++      "explanation_es": "Pedir orden sin igualdad es una combinación inválida y el decorador falla de inmediato con `ValueError`, al definir la clase. El `TypeError` de la última opción es el que aparece cuando la clase ya define `__lt__` o similares, otro caso distinto.",
++      "explanation_en": "Asking for ordering without equality is an invalid combination, and the decorator fails right away with `ValueError`, when the class is defined. The `TypeError` in the last option is what appears when the class already defines `__lt__` or similar, a different case.",
++      "source": "Python Docs — https://docs.python.org/3/library/dataclasses.html",
++      "expected_time_ms": 35000,
++      "tags": [
++        "order",
++        "eq",
++        "valueerror"
++      ]
++    },
++    {
++      "id": "q020106004",
++      "skill_id": "sk020106",
++      "type": "mcq",
++      "difficulty_tier": "hard",
++      "question_es": "Con los valores por defecto `eq=True` y `frozen=False`, ¿qué pasa con `__hash__` en una dataclass?",
++      "question_en": "With the default values `eq=True` and `frozen=False`, what happens to `__hash__` in a dataclass?",
++      "options_es": [
++        "Se genera a partir de los campos, y las instancias sirven de clave",
++        "Se hereda de `object` y usa la identidad de cada instancia",
++        "Falla con `TypeError` al decorar, porque `eq=True` exige `frozen=True`",
++        "Se fija a `None`, de modo que las instancias no son hashables"
++      ],
++      "options_en": [
++        "It is generated from the fields, so instances can be dict keys",
++        "It is inherited from `object` and uses each instance identity",
++        "`TypeError` is raised at decoration, as `eq=True` needs `frozen=True`",
++        "It is set to `None`, so the instances can no longer be hashed"
++      ],
++      "correct_index": 3,
++      "correct_answer_es": null,
++      "correct_answer_en": null,
++      "explanation_es": "Con igualdad por valor y objeto mutable, `@dataclass` pone `__hash__` a `None`: las instancias no se pueden usar en un `set` ni como clave. Heredar el hash por identidad es lo que ocurre con `eq=False`, no con `eq=True`.",
++      "explanation_en": "With value equality and a mutable object, `@dataclass` sets `__hash__` to `None`, so instances cannot go into a `set` or serve as keys. Inheriting the identity hash is what happens with `eq=False`, not with `eq=True`.",
++      "source": "Python Docs — https://docs.python.org/3/library/dataclasses.html",
++      "expected_time_ms": 60000,
++      "tags": [
++        "hash",
++        "eq",
++        "frozen"
++      ]
++    },
++    {
++      "id": "q020106005",
++      "skill_id": "sk020106",
++      "type": "true_false",
++      "difficulty_tier": "easy",
++      "question_es": "Verdadero o falso: el `__init__` que genera `@dataclass` no llama al `__init__` de una clase base que no sea dataclass, así que hay que llamarlo a mano, por ejemplo desde `__post_init__`.",
++      "question_en": "True or false: the `__init__` generated by `@dataclass` does not call the `__init__` of a base class that is not a dataclass, so you must call it by hand, for example from `__post_init__`.",
++      "options_es": [
++        "Verdadero",
++        "Falso"
++      ],
++      "options_en": [
++        "True",
++        "False"
++      ],
++      "correct_index": 0,
++      "correct_answer_es": null,
++      "correct_answer_en": null,
++      "explanation_es": "Verdadero. El `__init__` generado solo asigna los campos y no invoca los de las clases base, de ahí que se use `super().__init__(...)` dentro de `__post_init__`. Suponer que se encadena solo, como en una clase normal con `super()`, deja la base sin inicializar.",
++      "explanation_en": "True. The generated `__init__` only assigns the fields and does not invoke those of base classes, which is why `super().__init__(...)` goes inside `__post_init__`. Assuming it chains by itself, as in a normal class using `super()`, leaves the base uninitialized.",
++      "source": "Python Docs — https://docs.python.org/3/library/dataclasses.html",
++      "expected_time_ms": 22000,
++      "tags": [
++        "post_init",
++        "herencia",
++        "init"
++      ]
++    },
++    {
++      "id": "q020106006",
++      "skill_id": "sk020106",
++      "type": "code_output",
++      "difficulty_tier": "medium",
++      "question_es": "¿Qué imprime este código?\n\n```python\nfrom dataclasses import dataclass, field\n\n@dataclass\nclass C:\n    a: float\n    b: float\n    c: float = field(init=False)\n\n    def __post_init__(self):\n        self.c = self.a + self.b\n\nprint(C(1, 2))\n```",
++      "question_en": "What does this code print?\n\n```python\nfrom dataclasses import dataclass, field\n\n@dataclass\nclass C:\n    a: float\n    b: float\n    c: float = field(init=False)\n\n    def __post_init__(self):\n        self.c = self.a + self.b\n\nprint(C(1, 2))\n```",
++      "options_es": [
++        "C(a=1, b=2)",
++        "C(a=1, b=2, c=None)",
++        "C(a=1, b=2, c=3)",
++        "TypeError"
++      ],
++      "options_en": [
++        "C(a=1, b=2)",
++        "C(a=1, b=2, c=None)",
++        "C(a=1, b=2, c=3)",
++        "TypeError"
++      ],
++      "correct_index": 2,
++      "correct_answer_es": null,
++      "correct_answer_en": null,
++      "explanation_es": "`__post_init__` corre justo después del `__init__` generado y rellena `c`, que sigue siendo un campo y por eso sale en el `repr`. Quien espera `C(a=1, b=2)` olvida que `init=False` solo lo quita del constructor, no del `repr`.",
++      "explanation_en": "`__post_init__` runs right after the generated `__init__` and fills in `c`, which is still a field and so appears in the `repr`. Whoever expects `C(a=1, b=2)` forgets that `init=False` only removes it from the constructor, not from the `repr`.",
++      "source": "Python Docs — https://docs.python.org/3/library/dataclasses.html",
++      "expected_time_ms": 45000,
++      "tags": [
++        "post_init",
++        "init",
++        "repr"
++      ]
++    },
++    {
++      "id": "q020106007",
++      "skill_id": "sk020106",
++      "type": "code_output",
++      "difficulty_tier": "hard",
++      "question_es": "¿Qué imprime este código?\n\n```python\nfrom dataclasses import dataclass\n\n@dataclass\nclass Base:\n    x: int = 15\n    y: int = 0\n\n@dataclass\nclass C(Base):\n    z: int = 10\n    x: int = 15\n\nprint(C(1))\n```",
++      "question_en": "What does this code print?\n\n```python\nfrom dataclasses import dataclass\n\n@dataclass\nclass Base:\n    x: int = 15\n    y: int = 0\n\n@dataclass\nclass C(Base):\n    z: int = 10\n    x: int = 15\n\nprint(C(1))\n```",
++      "options_es": [
++        "C(x=15, y=0, z=1)",
++        "C(x=1, y=0, z=10)",
++        "C(z=10, x=1, y=0)",
++        "C(y=0, x=1, z=10)"
++      ],
++      "options_en": [
++        "C(x=15, y=0, z=1)",
++        "C(x=1, y=0, z=10)",
++        "C(z=10, x=1, y=0)",
++        "C(y=0, x=1, z=10)"
++      ],
++      "correct_index": 1,
++      "correct_answer_es": null,
++      "correct_answer_en": null,
++      "explanation_es": "Los campos heredados entran primero (`x`, `y`) y `x` redefinido en `C` conserva su posición original, luego llega `z`. El argumento `1` va al primer campo, `x`; quien sitúa `z` primero cuenta los campos de la clase hija antes que los de la base.",
++      "explanation_en": "Inherited fields come first (`x`, `y`) and `x` redefined in `C` keeps its original position, then `z` follows. The argument `1` goes to the first field, `x`; whoever puts `z` first counts the child class fields before those of the base.",
++      "source": "Python Docs — https://docs.python.org/3/library/dataclasses.html",
++      "expected_time_ms": 55000,
++      "tags": [
++        "herencia",
++        "campos",
++        "orden"
++      ]
++    },
++    {
++      "id": "q020106008",
++      "skill_id": "sk020106",
++      "type": "fill_blank_exec",
++      "difficulty_tier": "medium",
++      "question_es": "Completa el hueco para que el programa imprima `P(x=5, y=2)`, creando una copia con un campo cambiado.\n\n```python\nfrom dataclasses import dataclass, replace\n\n@dataclass\nclass P:\n    x: int\n    y: int\n\np = P(1, 2)\nprint(___(p, x=5))\n```",
++      "question_en": "Fill in the blank so the program prints `P(x=5, y=2)`, making a copy with one field changed.\n\n```python\nfrom dataclasses import dataclass, replace\n\n@dataclass\nclass P:\n    x: int\n    y: int\n\np = P(1, 2)\nprint(___(p, x=5))\n```",
++      "options_es": null,
++      "options_en": null,
++      "correct_index": null,
++      "correct_answer_es": "P(x=5, y=2)",
++      "correct_answer_en": "P(x=5, y=2)",
++      "explanation_es": "`replace(obj, **cambios)` crea un objeto nuevo del mismo tipo llamando al `__init__` con los campos cambiados. El original `p` no se modifica; no hay un método `p.copy()` generado por la dataclass.",
++      "explanation_en": "`replace(obj, **changes)` builds a new object of the same type by calling `__init__` with the changed fields. The original `p` is not modified; the dataclass does not generate a `p.copy()` method.",
++      "source": "Python Docs — https://docs.python.org/3/library/dataclasses.html",
++      "expected_time_ms": 50000,
++      "tags": [
++        "replace",
++        "dataclass",
++        "copia"
++      ]
++    },
++    {
++      "id": "q020106009",
++      "skill_id": "sk020106",
++      "type": "fill_blank_exec",
++      "difficulty_tier": "expert",
++      "question_es": "Completa el hueco para que el programa imprima `['x', 'y']`: la lista de los nombres de los campos reales, sin pseudo-campos.\n\n```python\nfrom dataclasses import dataclass, fields, InitVar\nfrom typing import ClassVar\n\n@dataclass\nclass P:\n    x: int\n    y: int = 0\n    count: ClassVar[int] = 0\n    scale: InitVar[int] = 1\n\nprint([f.name for f in ___(P)])\n```",
++      "question_en": "Fill in the blank so the program prints `['x', 'y']`: the list of names of the real fields, without pseudo-fields.\n\n```python\nfrom dataclasses import dataclass, fields, InitVar\nfrom typing import ClassVar\n\n@dataclass\nclass P:\n    x: int\n    y: int = 0\n    count: ClassVar[int] = 0\n    scale: InitVar[int] = 1\n\nprint([f.name for f in ___(P)])\n```",
++      "options_es": null,
++      "options_en": null,
++      "correct_index": null,
++      "correct_answer_es": "['x', 'y']",
++      "correct_answer_en": "['x', 'y']",
++      "explanation_es": "`fields` devuelve los objetos `Field` de los campos reales y deja fuera los pseudo-campos `ClassVar` e `InitVar`. Por eso `count` y `scale` no aparecen aunque tengan anotación, y `P.__annotations__` sí los mostraría.",
++      "explanation_en": "`fields` returns the `Field` objects of the real fields and leaves out the `ClassVar` and `InitVar` pseudo-fields. That is why `count` and `scale` do not appear even though they are annotated, while `P.__annotations__` would show them.",
++      "source": "Python Docs — https://docs.python.org/3/library/dataclasses.html",
++      "expected_time_ms": 100000,
++      "tags": [
++        "fields",
++        "classvar",
++        "initvar"
++      ]
++    },
++    {
++      "id": "q020106010",
++      "skill_id": "sk020106",
++      "type": "fill_blank",
++      "difficulty_tier": "easy",
++      "question_es": "Si en una dataclass un campo sin valor por defecto va después de uno que sí lo tiene, `@dataclass` lanza ___.",
++      "question_en": "If a field without a default value comes after one that has a default in a dataclass, `@dataclass` raises ___.",
++      "options_es": null,
++      "options_en": null,
++      "correct_index": null,
++      "correct_answer_es": "TypeError",
++      "correct_answer_en": "TypeError",
++      "explanation_es": "Los campos sin valor por defecto no pueden seguir a los que lo tienen, porque en el `__init__` generado un parámetro obligatorio no puede ir después de uno opcional. El error es `TypeError`, no `ValueError`, que se reserva para los valores por defecto mutables.",
++      "explanation_en": "Fields without a default cannot follow ones that have it, because in the generated `__init__` a required parameter cannot come after an optional one. The error is `TypeError`, not `ValueError`, which is reserved for mutable default values.",
++      "source": "Python Docs — https://docs.python.org/3/library/dataclasses.html",
++      "expected_time_ms": 20000,
++      "tags": [
++        "campos",
++        "typeerror",
++        "defaults"
++      ]
++    }
++  ]
++}
+diff --git a/content/questions/track02_python_intermediate/sk020107_37_6.json b/content/questions/track02_python_intermediate/sk020107_37_6.json
+new file mode 100644
+index 0000000..b72ab17
+--- /dev/null
++++ b/content/questions/track02_python_intermediate/sk020107_37_6.json
+@@ -0,0 +1,291 @@
++{
++  "questions": [
++    {
++      "id": "q020107001",
++      "skill_id": "sk020107",
++      "type": "mcq",
++      "difficulty_tier": "easy",
++      "question_es": "Dada `class Color(Enum)` con `RED = 1`, `GREEN = 2` y `BLUE = 3`, ¿qué expresión devuelve el miembro `Color.GREEN` a partir de la cadena `\"GREEN\"`?",
++      "question_en": "Given `class Color(Enum)` with `RED = 1`, `GREEN = 2` and `BLUE = 3`, which expression returns the member `Color.GREEN` from the string `\"GREEN\"`?",
++      "options_es": [
++        "`Color(\"GREEN\")`",
++        "`Color[\"GREEN\"]`",
++        "`Color.value(\"GREEN\")`",
++        "`Color.GREEN.name(\"GREEN\")`"
++      ],
++      "options_en": [
++        "`Color(\"GREEN\")`",
++        "`Color[\"GREEN\"]`",
++        "`Color.value(\"GREEN\")`",
++        "`Color.GREEN.name(\"GREEN\")`"
++      ],
++      "correct_index": 1,
++      "correct_answer_es": null,
++      "correct_answer_en": null,
++      "explanation_es": "Los corchetes buscan por nombre y devuelven el miembro correspondiente. `Color(\"GREEN\")` parece razonable, pero los paréntesis buscan por valor y lanzarían ValueError, porque ningún miembro vale \"GREEN\".",
++      "explanation_en": "Square brackets look a member up by name and return it. `Color(\"GREEN\")` looks plausible, but parentheses search by value and would raise ValueError, because no member has the value \"GREEN\".",
++      "source": "Python Docs — https://docs.python.org/3/howto/enum.html",
++      "expected_time_ms": 20000,
++      "tags": [
++        "enum",
++        "miembros",
++        "acceso"
++      ]
++    },
++    {
++      "id": "q020107002",
++      "skill_id": "sk020107",
++      "type": "mcq",
++      "difficulty_tier": "medium",
++      "question_es": "Se crea `Animal = Enum('Animal', 'ANT BEE CAT DOG')` con la API funcional. ¿Cuánto vale `Animal.CAT.value`?",
++      "question_en": "`Animal = Enum('Animal', 'ANT BEE CAT DOG')` is created with the functional API. What is `Animal.CAT.value`?",
++      "options_es": [
++        "2, porque la numeración empieza en 0 como en las listas",
++        "'CAT', porque el valor repite el nombre del miembro",
++        "3, porque se cuenta desde 1 siguiendo el orden de los nombres",
++        "Ninguno, porque una cadena de nombres crea miembros sin ningún valor"
++      ],
++      "options_en": [
++        "2, because numbering starts at 0 as it does in lists",
++        "'CAT', because the value repeats the member name",
++        "3, because counting starts at 1 and follows name order",
++        "None, because a string of names creates members without values"
++      ],
++      "correct_index": 2,
++      "correct_answer_es": null,
++      "correct_answer_en": null,
++      "explanation_es": "Con una cadena de nombres, los miembros reciben enteros crecientes desde 1, así que CAT, el tercero, vale 3. Empezar en 0 es la intuición de las listas, pero aquí el parámetro `start` vale 1 salvo que se indique otro.",
++      "explanation_en": "With a string of names, members get increasing integers from 1, so CAT, the third one, is 3. Starting at 0 is the list intuition, but here the `start` parameter is 1 unless another one is given.",
++      "source": "Python Docs — https://docs.python.org/3/howto/enum.html",
++      "expected_time_ms": 30000,
++      "tags": [
++        "enum",
++        "api-funcional",
++        "valores"
++      ]
++    },
++    {
++      "id": "q020107003",
++      "skill_id": "sk020107",
++      "type": "mcq",
++      "difficulty_tier": "medium",
++      "question_es": "Con `class Color(Enum)` y un miembro `BLUE = 2`, ¿qué evalúa `Color.BLUE == 2`?",
++      "question_en": "With `class Color(Enum)` and a member `BLUE = 2`, what does `Color.BLUE == 2` evaluate to?",
++      "options_es": [
++        "True, porque BLUE se definió con el valor 2 y == compara valores",
++        "True, porque Enum convierte el entero en miembro al comparar",
++        "Lanza TypeError, porque no se puede comparar un miembro con un entero",
++        "False, porque un miembro de Enum no es igual a su valor bruto"
++      ],
++      "options_en": [
++        "True, because BLUE was defined with value 2 and == compares values",
++        "True, because Enum turns the integer into a member when comparing",
++        "TypeError, because a member cannot be compared with an integer",
++        "False, because a plain Enum member is not equal to its raw value"
++      ],
++      "correct_index": 3,
++      "correct_answer_es": null,
++      "correct_answer_en": null,
++      "explanation_es": "La igualdad entre un miembro de Enum y un valor que no pertenece a la enumeración da False: el miembro no es un entero. No hay TypeError porque == sí está definido; lo que falla son los operadores de orden. Con IntEnum el resultado sería True.",
++      "explanation_en": "Equality between an Enum member and a value outside the enumeration gives False: the member is not an integer. There is no TypeError because == is defined; what fails are the ordering operators. With IntEnum the result would be True.",
++      "source": "Python Docs — https://docs.python.org/3/howto/enum.html",
++      "expected_time_ms": 32000,
++      "tags": [
++        "enum",
++        "igualdad",
++        "comparaciones"
++      ]
++    },
++    {
++      "id": "q020107004",
++      "skill_id": "sk020107",
++      "type": "mcq",
++      "difficulty_tier": "hard",
++      "question_es": "Con `class Color(Enum)`, `RED = 1` y `BLUE = 3`, ¿qué ocurre al evaluar `Color.RED < Color.BLUE`?",
++      "question_en": "With `class Color(Enum)`, `RED = 1` and `BLUE = 3`, what happens when `Color.RED < Color.BLUE` is evaluated?",
++      "options_es": [
++        "Lanza TypeError, porque Enum no admite comparar con <",
++        "Devuelve True, porque RED se define antes que BLUE",
++        "Devuelve True, porque el valor 1 es menor que el valor 3",
++        "Devuelve False, porque miembros distintos nunca se ordenan"
++      ],
++      "options_en": [
++        "Raises TypeError, because Enum members cannot be ordered",
++        "Returns True, because RED is defined before BLUE",
++        "Returns True, because the value 1 is less than the value 3",
++        "Returns False, because different members are never ordered"
++      ],
++      "correct_index": 0,
++      "correct_answer_es": null,
++      "correct_answer_en": null,
++      "explanation_es": "Los miembros de un Enum normal no son enteros, así que los operadores de orden no están soportados y se lanza TypeError. Da igual que RED se defina antes o que su valor sea menor: solo == y is están definidos entre miembros.",
++      "explanation_en": "Members of a plain Enum are not integers, so ordering operators are unsupported and TypeError is raised. It does not matter that RED is defined first or has the smaller value: only == and is work between members.",
++      "source": "Python Docs — https://docs.python.org/3/howto/enum.html",
++      "expected_time_ms": 60000,
++      "tags": [
++        "enum",
++        "orden",
++        "typeerror"
++      ]
++    },
++    {
++      "id": "q020107005",
++      "skill_id": "sk020107",
++      "type": "true_false",
++      "difficulty_tier": "easy",
++      "question_es": "En un `StrEnum`, un miembro definido con `auto()` recibe como valor su propio nombre tal cual; por ejemplo, `BLUE = auto()` vale `'BLUE'`.",
++      "question_en": "In a `StrEnum`, a member defined with `auto()` gets its own name unchanged as its value; for example, `BLUE = auto()` is `'BLUE'`.",
++      "options_es": [
++        "Verdadero",
++        "Falso"
++      ],
++      "options_en": [
++        "True",
++        "False"
++      ],
++      "correct_index": 1,
++      "correct_answer_es": null,
++      "correct_answer_en": null,
++      "explanation_es": "Falso. En un StrEnum, auto() usa el nombre del miembro en minúsculas, así que BLUE vale 'blue'. Repetir el nombre tal cual solo ocurriría si se sobrescribe _generate_next_value_.",
++      "explanation_en": "False. In a StrEnum, auto() uses the lower-cased member name, so BLUE is 'blue'. Repeating the name unchanged would only happen if _generate_next_value_ were overridden.",
++      "source": "Python Docs — https://docs.python.org/3/library/enum.html",
++      "expected_time_ms": 18000,
++      "tags": [
++        "strenum",
++        "auto",
++        "valores"
++      ]
++    },
++    {
++      "id": "q020107006",
++      "skill_id": "sk020107",
++      "type": "code_output",
++      "difficulty_tier": "medium",
++      "question_es": "¿Qué imprime este código?\n\n```python\nfrom enum import Enum, auto\n\nclass Level(Enum):\n    LOW = auto()\n    MID = 10\n    HIGH = auto()\n\nprint([m.value for m in Level])\n```",
++      "question_en": "What does this code print?\n\n```python\nfrom enum import Enum, auto\n\nclass Level(Enum):\n    LOW = auto()\n    MID = 10\n    HIGH = auto()\n\nprint([m.value for m in Level])\n```",
++      "options_es": [
++        "[1, 2, 3]",
++        "[1, 10, 10]",
++        "[0, 10, 11]",
++        "[1, 10, 11]"
++      ],
++      "options_en": [
++        "[1, 2, 3]",
++        "[1, 10, 10]",
++        "[0, 10, 11]",
++        "[1, 10, 11]"
++      ],
++      "correct_index": 3,
++      "correct_answer_es": null,
++      "correct_answer_en": null,
++      "explanation_es": "auto() elige el valor más alto visto hasta ese momento más uno, empezando en 1: LOW vale 1, MID es 10 y HIGH pasa a 11. [1, 2, 3] ignora el valor manual y [0, 10, 11] olvida que se empieza en 1.",
++      "explanation_en": "auto() picks the highest value seen so far plus one, starting at 1: LOW is 1, MID is 10 and HIGH becomes 11. [1, 2, 3] ignores the manual value and [0, 10, 11] forgets that counting starts at 1.",
++      "source": "Python Docs — https://docs.python.org/3/library/enum.html",
++      "expected_time_ms": 42000,
++      "tags": [
++        "enum",
++        "auto",
++        "valores"
++      ]
++    },
++    {
++      "id": "q020107007",
++      "skill_id": "sk020107",
++      "type": "code_output",
++      "difficulty_tier": "hard",
++      "question_es": "¿Qué imprime este código?\n\n```python\nfrom enum import Enum\n\nclass Shape(Enum):\n    SQUARE = 2\n    DIAMOND = 1\n    CIRCLE = 3\n    ALIAS_FOR_SQUARE = 2\n\nprint(len(list(Shape)), len(Shape.__members__), Shape.ALIAS_FOR_SQUARE is Shape.SQUARE)\n```",
++      "question_en": "What does this code print?\n\n```python\nfrom enum import Enum\n\nclass Shape(Enum):\n    SQUARE = 2\n    DIAMOND = 1\n    CIRCLE = 3\n    ALIAS_FOR_SQUARE = 2\n\nprint(len(list(Shape)), len(Shape.__members__), Shape.ALIAS_FOR_SQUARE is Shape.SQUARE)\n```",
++      "options_es": [
++        "4 4 True",
++        "3 3 True",
++        "3 4 True",
++        "3 4 False"
++      ],
++      "options_en": [
++        "4 4 True",
++        "3 3 True",
++        "3 4 True",
++        "3 4 False"
++      ],
++      "correct_index": 2,
++      "correct_answer_es": null,
++      "correct_answer_en": null,
++      "explanation_es": "Iterar la clase no muestra los alias, así que hay 3 miembros; `__members__` incluye todos los nombres, también el alias, y suma 4. El alias es el mismo objeto que SQUARE, de ahí el True; creer que es un miembro nuevo daría 4 4.",
++      "explanation_en": "Iterating the class skips aliases, so there are 3 members; `__members__` includes every name, the alias too, and gives 4. The alias is the very same object as SQUARE, hence True; thinking it is a new member would give 4 4.",
++      "source": "Python Docs — https://docs.python.org/3/howto/enum.html",
++      "expected_time_ms": 70000,
++      "tags": [
++        "enum",
++        "alias",
++        "iteracion"
++      ]
++    },
++    {
++      "id": "q020107008",
++      "skill_id": "sk020107",
++      "type": "fill_blank_exec",
++      "difficulty_tier": "expert",
++      "question_es": "Falta un valor en este código. Rellena el hueco para que el programa imprima exactamente `duplicate values found in <enum 'Mistake'>: FOUR -> ONE`.\n\n```python\nfrom enum import Enum, unique\n\ntry:\n    @unique\n    class Mistake(Enum):\n        ONE = 1\n        FOUR = ___\nexcept ValueError as e:\n    print(e)\n```",
++      "question_en": "A value is missing in this code. Fill in the blank so the program prints exactly `duplicate values found in <enum 'Mistake'>: FOUR -> ONE`.\n\n```python\nfrom enum import Enum, unique\n\ntry:\n    @unique\n    class Mistake(Enum):\n        ONE = 1\n        FOUR = ___\nexcept ValueError as e:\n    print(e)\n```",
++      "options_es": null,
++      "options_en": null,
++      "correct_index": null,
++      "correct_answer_es": "duplicate values found in <enum 'Mistake'>: FOUR -> ONE",
++      "correct_answer_en": "duplicate values found in <enum 'Mistake'>: FOUR -> ONE",
++      "explanation_es": "Sin @unique, dos nombres con el mismo valor son alias. El decorador detecta que FOUR es alias de ONE y lanza ValueError con ese mensaje, así que FOUR debe valer 1. Con otro valor distinto no habría alias y no se imprimiría nada.",
++      "explanation_en": "Without @unique, two names with the same value are aliases. The decorator detects that FOUR is an alias of ONE and raises ValueError with that message, so FOUR must be 1. With any other value there is no alias and nothing would print.",
++      "source": "Python Docs — https://docs.python.org/3/howto/enum.html",
++      "expected_time_ms": 100000,
++      "tags": [
++        "enum",
++        "unique",
++        "alias",
++        "valueerror"
++      ]
++    },
++    {
++      "id": "q020107009",
++      "skill_id": "sk020107",
++      "type": "fill_blank_exec",
++      "difficulty_tier": "hard",
++      "question_es": "Rellena el hueco para que el programa imprima `True` en la primera línea y `False` en la segunda.\n\n```python\nfrom enum import IntEnum\n\nclass Number(IntEnum):\n    ONE = 1\n    TWO = 2\n\nprint(Number.ONE + Number.TWO == ___)\nprint(isinstance(Number.ONE + Number.TWO, Number))\n```",
++      "question_en": "Fill in the blank so the program prints `True` on the first line and `False` on the second.\n\n```python\nfrom enum import IntEnum\n\nclass Number(IntEnum):\n    ONE = 1\n    TWO = 2\n\nprint(Number.ONE + Number.TWO == ___)\nprint(isinstance(Number.ONE + Number.TWO, Number))\n```",
++      "options_es": null,
++      "options_en": null,
++      "correct_index": null,
++      "correct_answer_es": "True\nFalse",
++      "correct_answer_en": "True\nFalse",
++      "explanation_es": "Los miembros de IntEnum se comportan como enteros, así que ONE + TWO es el entero 3, igual a 3. Pero la suma pierde su condición de miembro, por eso isinstance con Number da False. Cualquier otro número haría que la primera línea fuera False.",
++      "explanation_en": "IntEnum members behave like integers, so ONE + TWO is the integer 3, equal to 3. But the sum loses its member status, which is why isinstance with Number gives False. Any other number would make the first line False.",
++      "source": "Python Docs — https://docs.python.org/3/library/enum.html",
++      "expected_time_ms": 65000,
++      "tags": [
++        "intenum",
++        "aritmetica",
++        "enum"
++      ]
++    },
++    {
++      "id": "q020107010",
++      "skill_id": "sk020107",
++      "type": "fill_blank",
++      "difficulty_tier": "medium",
++      "question_es": "Para combinar los miembros `SATURDAY` y `SUNDAY` de un `Flag` en un solo valor con el operador OR bit a bit, se escribe `Weekday.SATURDAY ___ Weekday.SUNDAY`. ¿Qué operador va en el hueco?",
++      "question_en": "To combine the `SATURDAY` and `SUNDAY` members of a `Flag` into a single value with the bitwise OR operator, you write `Weekday.SATURDAY ___ Weekday.SUNDAY`. Which operator goes in the blank?",
++      "options_es": null,
++      "options_en": null,
++      "correct_index": null,
++      "correct_answer_es": "|",
++      "correct_answer_en": "|",
++      "explanation_es": "El operador | es el OR bit a bit y une miembros de un Flag en un único valor, por ejemplo <Weekday.SATURDAY|SUNDAY: 96>. Sumar con + no está pensado para banderas y & solo conserva lo que ambos tienen en común.",
++      "explanation_en": "The | operator is bitwise OR and joins Flag members into one value, for example <Weekday.SATURDAY|SUNDAY: 96>. Adding with + is not meant for flags, and & only keeps what both have in common.",
++      "source": "Python Docs — https://docs.python.org/3/howto/enum.html",
++      "expected_time_ms": 28000,
++      "tags": [
++        "flag",
++        "enum",
++        "operadores"
++      ]
++    }
++  ]
++}
+diff --git a/content/questions/track02_python_intermediate/sk020506_37_6.json b/content/questions/track02_python_intermediate/sk020506_37_6.json
+new file mode 100644
+index 0000000..9081fbb
+--- /dev/null
++++ b/content/questions/track02_python_intermediate/sk020506_37_6.json
+@@ -0,0 +1,310 @@
++{
++  "questions": [
++    {
++      "id": "q020506001",
++      "skill_id": "sk020506",
++      "type": "mcq",
++      "difficulty_tier": "easy",
++      "question_es": "En una subclase de unittest.TestCase, ¿qué métodos trata el ejecutor como pruebas?",
++      "question_en": "In a subclass of unittest.TestCase, which methods does the test runner treat as tests?",
++      "options_es": [
++        "Los marcados con el decorador @unittest.test",
++        "Los que no reciben más argumentos que self",
++        "Los cuyo nombre empieza por las letras test",
++        "Los definidos después de setUp en la clase"
++      ],
++      "options_en": [
++        "Those carrying the @unittest.test decorator",
++        "Those that accept no arguments except self",
++        "Those with a name that starts with test",
++        "Those defined after setUp in the class"
++      ],
++      "correct_index": 2,
++      "correct_answer_es": null,
++      "correct_answer_en": null,
++      "explanation_es": "El ejecutor distingue las pruebas por convención de nombres: cualquier método que empiece por test se ejecuta. Un decorador o la posición en la clase no importan, así que un método llamado check_total se ignoraría.",
++      "explanation_en": "The runner tells tests apart by naming convention: any method whose name starts with test is run. A decorator or the position in the class does not matter, so a method called check_total would be ignored.",
++      "source": "Python Docs — https://docs.python.org/3/library/unittest.html",
++      "expected_time_ms": 18000,
++      "tags": [
++        "unittest",
++        "testcase",
++        "naming"
++      ]
++    },
++    {
++      "id": "q020506002",
++      "skill_id": "sk020506",
++      "type": "mcq",
++      "difficulty_tier": "medium",
++      "question_es": "El método setUp de una prueba lanza ValueError. ¿Cómo clasifica unittest ese resultado?",
++      "question_en": "A test's setUp method raises ValueError. How does unittest classify that result?",
++      "options_es": [
++        "Como un fallo, porque el fixture forma parte de la prueba",
++        "Como una prueba omitida, porque no se pudo preparar",
++        "Como una prueba superada, porque ninguna aserción se violó",
++        "Como un error, que es una categoría distinta de un fallo"
++      ],
++      "options_en": [
++        "As a failure, because the fixture is part of the test",
++        "As a skipped test, since it could not be set up",
++        "As a passed test, since no assertion was violated",
++        "As an error, which is a category apart from failure"
++      ],
++      "correct_index": 3,
++      "correct_answer_es": null,
++      "correct_answer_en": null,
++      "explanation_es": "Salvo AssertionError y SkipTest, cualquier excepción de setUp se considera un error, no un fallo. Un fallo queda reservado para aserciones que no se cumplen; una excepción inesperada en la preparación es otra categoría.",
++      "explanation_en": "Except for AssertionError and SkipTest, any exception from setUp is counted as an error, not a failure. A failure is reserved for assertions that do not hold; an unexpected exception during preparation is a different category.",
++      "source": "Python Docs — https://docs.python.org/3/library/unittest.html",
++      "expected_time_ms": 32000,
++      "tags": [
++        "unittest",
++        "setup",
++        "errors"
++      ]
++    },
++    {
++      "id": "q020506003",
++      "skill_id": "sk020506",
++      "type": "mcq",
++      "difficulty_tier": "medium",
++      "question_es": "Una clase define, en este orden, test_zeta, test_alpha y test_mid. ¿En qué orden las ejecuta el cargador por defecto?",
++      "question_en": "A class defines test_zeta, test_alpha and test_mid, in that order. In what order does the default loader run them?",
++      "options_es": [
++        "test_alpha, test_mid, test_zeta, orden alfabético del nombre",
++        "test_zeta, test_alpha, test_mid, por orden de definición",
++        "test_zeta, test_mid, test_alpha, por orden alfabético inverso",
++        "En un orden distinto en cada ejecución del módulo"
++      ],
++      "options_en": [
++        "test_alpha, test_mid, test_zeta, sorted by method name",
++        "test_zeta, test_alpha, test_mid, in definition order",
++        "test_zeta, test_mid, test_alpha, in reverse alphabetical order",
++        "In a different order on every run of the module"
++      ],
++      "correct_index": 0,
++      "correct_answer_es": null,
++      "correct_answer_en": null,
++      "explanation_es": "El orden se obtiene ordenando los nombres de los métodos con el orden normal de las cadenas, no según su posición en el fichero. Por eso una prueba no debe depender de que otra haya corrido antes.",
++      "explanation_en": "The order comes from sorting the method names with the normal string ordering, not from their position in the file. That is why a test must never depend on another one having run first.",
++      "source": "Python Docs — https://docs.python.org/3/library/unittest.html",
++      "expected_time_ms": 30000,
++      "tags": [
++        "unittest",
++        "orden",
++        "loader"
++      ]
++    },
++    {
++      "id": "q020506004",
++      "skill_id": "sk020506",
++      "type": "mcq",
++      "difficulty_tier": "hard",
++      "question_es": "El método setUpClass de una clase lanza una excepción. ¿Qué ocurre con las pruebas de esa clase y con tearDownClass?",
++      "question_en": "A class's setUpClass method raises an exception. What happens to that class's tests and to tearDownClass?",
++      "options_es": [
++        "Cada prueba se ejecuta igualmente y tearDownClass corre al final",
++        "Las pruebas de la clase no se ejecutan y tearDownClass tampoco",
++        "Las pruebas no se ejecutan, pero tearDownClass sí corre para limpiar",
++        "Solo se ejecuta la primera prueba y el resto se omite"
++      ],
++      "options_en": [
++        "Each test runs anyway and tearDownClass runs at the end",
++        "No test of the class runs and tearDownClass is skipped too",
++        "The tests are not run, but tearDownClass still runs to clean up",
++        "Only the first test runs and the rest are skipped"
++      ],
++      "correct_index": 1,
++      "correct_answer_es": null,
++      "correct_answer_en": null,
++      "explanation_es": "Si setUpClass falla, la clase entera queda sin ejecutar y tampoco se llama a tearDownClass. La opción de que sí limpie es tentadora por analogía con tearDown, pero aquí la preparación nunca se completó.",
++      "explanation_en": "If setUpClass fails, the whole class goes unrun and tearDownClass is not called either. The option where it still cleans up is tempting by analogy with tearDown, but here the preparation never completed.",
++      "source": "Python Docs — https://docs.python.org/3/library/unittest.html",
++      "expected_time_ms": 55000,
++      "tags": [
++        "unittest",
++        "setupclass",
++        "fixtures"
++      ]
++    },
++    {
++      "id": "q020506005",
++      "skill_id": "sk020506",
++      "type": "code_output",
++      "difficulty_tier": "hard",
++      "question_es": "¿Qué imprime este programa?\n\n```python\nimport unittest\n\nlog = []\n\nclass T(unittest.TestCase):\n    def setUp(self):\n        log.append(\"set\")\n    def tearDown(self):\n        log.append(\"tear\")\n    def test_x(self):\n        log.append(\"run\")\n        raise ValueError\n\nr = unittest.TestResult()\nT(\"test_x\").run(r)\nprint(log, len(r.errors), len(r.failures))\n```",
++      "question_en": "What does this program print?\n\n```python\nimport unittest\n\nlog = []\n\nclass T(unittest.TestCase):\n    def setUp(self):\n        log.append(\"set\")\n    def tearDown(self):\n        log.append(\"tear\")\n    def test_x(self):\n        log.append(\"run\")\n        raise ValueError\n\nr = unittest.TestResult()\nT(\"test_x\").run(r)\nprint(log, len(r.errors), len(r.failures))\n```",
++      "options_es": [
++        "['set', 'run', 'tear'] 1 0",
++        "['set', 'run'] 1 0",
++        "['set', 'run', 'tear'] 0 1",
++        "['set', 'run'] 0 1"
++      ],
++      "options_en": [
++        "['set', 'run', 'tear'] 1 0",
++        "['set', 'run'] 1 0",
++        "['set', 'run', 'tear'] 0 1",
++        "['set', 'run'] 0 1"
++      ],
++      "correct_index": 0,
++      "correct_answer_es": null,
++      "correct_answer_en": null,
++      "explanation_es": "tearDown se ejecuta aunque el método de prueba lance una excepción, siempre que setUp haya funcionado, así que el registro termina en 'tear'. Un ValueError no es una aserción fallida: se cuenta como error (1) y no como fallo (0).",
++      "explanation_en": "tearDown runs even when the test method raises, as long as setUp succeeded, so the log ends with 'tear'. A ValueError is not a failed assertion: it counts as an error (1), not a failure (0).",
++      "source": "Python Docs — https://docs.python.org/3/library/unittest.html",
++      "expected_time_ms": 60000,
++      "tags": [
++        "unittest",
++        "teardown",
++        "errors"
++      ]
++    },
++    {
++      "id": "q020506006",
++      "skill_id": "sk020506",
++      "type": "code_output",
++      "difficulty_tier": "expert",
++      "question_es": "¿Qué imprime este programa?\n\n```python\nimport unittest\n\nclass T(unittest.TestCase):\n    def test_even(self):\n        for i in range(0, 6):\n            with self.subTest(i=i):\n                self.assertEqual(i % 2, 0)\n\nr = unittest.TestResult()\nT(\"test_even\").run(r)\nprint(r.testsRun, len(r.failures))\n```",
++      "question_en": "What does this program print?\n\n```python\nimport unittest\n\nclass T(unittest.TestCase):\n    def test_even(self):\n        for i in range(0, 6):\n            with self.subTest(i=i):\n                self.assertEqual(i % 2, 0)\n\nr = unittest.TestResult()\nT(\"test_even\").run(r)\nprint(r.testsRun, len(r.failures))\n```",
++      "options_es": [
++        "6 3",
++        "1 1",
++        "3 3",
++        "1 3"
++      ],
++      "options_en": [
++        "6 3",
++        "1 1",
++        "3 3",
++        "1 3"
++      ],
++      "correct_index": 3,
++      "correct_answer_es": null,
++      "correct_answer_en": null,
++      "explanation_es": "Hay un solo método de prueba, así que testsRun vale 1. Con subTest el bucle no se detiene en el primer fallo: fallan i=1, i=3 e i=5, y cada uno se registra por separado (3). Sin subTest habría 1 fallo, porque la ejecución pararía en i=1.",
++      "explanation_en": "There is a single test method, so testsRun is 1. With subTest the loop does not stop at the first failure: i=1, i=3 and i=5 fail and each is recorded separately (3). Without subTest there would be 1 failure, since execution would stop at i=1.",
++      "source": "Python Docs — https://docs.python.org/3/library/unittest.html",
++      "expected_time_ms": 100000,
++      "tags": [
++        "unittest",
++        "subtest",
++        "resultados"
++      ]
++    },
++    {
++      "id": "q020506007",
++      "skill_id": "sk020506",
++      "type": "true_false",
++      "difficulty_tier": "easy",
++      "question_es": "Según la documentación de unittest, los fixtures compartidos (como setUpClass) rompen el aislamiento entre pruebas, por lo que deben usarse con cuidado.",
++      "question_en": "According to the unittest documentation, shared fixtures (such as setUpClass) break test isolation, so they should be used with care.",
++      "options_es": [
++        "Verdadero",
++        "Falso"
++      ],
++      "options_en": [
++        "True",
++        "False"
++      ],
++      "correct_index": 0,
++      "correct_answer_es": null,
++      "correct_answer_en": null,
++      "explanation_es": "Verdadero. Al compartir estado entre varias pruebas, una puede afectar a otra, y además esos fixtures se llevan mal con la ejecución en paralelo. Por eso setUp, que se repite por prueba, suele ser la opción preferible.",
++      "explanation_en": "True. By sharing state between several tests, one can affect another, and such fixtures also do not mix well with parallel execution. That is why setUp, which repeats for each test, is the usual choice.",
++      "source": "Python Docs — https://docs.python.org/3/library/unittest.html",
++      "expected_time_ms": 20000,
++      "tags": [
++        "unittest",
++        "fixtures",
++        "aislamiento"
++      ]
++    },
++    {
++      "id": "q020506008",
++      "skill_id": "sk020506",
++      "type": "code_output",
++      "difficulty_tier": "hard",
++      "question_es": "¿Qué imprime este programa?\n\n```python\nimport unittest\n\nclass T(unittest.TestCase):\n    @unittest.expectedFailure\n    def test_broken(self):\n        self.assertEqual(1, 0)\n\nr = unittest.TestResult()\nT(\"test_broken\").run(r)\nprint(r.wasSuccessful(), len(r.expectedFailures))\n```",
++      "question_en": "What does this program print?\n\n```python\nimport unittest\n\nclass T(unittest.TestCase):\n    @unittest.expectedFailure\n    def test_broken(self):\n        self.assertEqual(1, 0)\n\nr = unittest.TestResult()\nT(\"test_broken\").run(r)\nprint(r.wasSuccessful(), len(r.expectedFailures))\n```",
++      "options_es": [
++        "True 1",
++        "False 1",
++        "True 0",
++        "False 0"
++      ],
++      "options_en": [
++        "True 1",
++        "False 1",
++        "True 0",
++        "False 0"
++      ],
++      "correct_index": 0,
++      "correct_answer_es": null,
++      "correct_answer_en": null,
++      "explanation_es": "El decorador expectedFailure registra la prueba rota como fallo esperado: no cuenta como fallo, por eso wasSuccessful() es True y expectedFailures tiene 1 entrada. Con skip la prueba se omitiría y la lista quedaría vacía.",
++      "explanation_en": "The expectedFailure decorator records the broken test as an expected failure: it does not count as a failure, so wasSuccessful() is True and expectedFailures has 1 entry. With skip the test would be skipped and the list would stay empty.",
++      "source": "Python Docs — https://docs.python.org/3/library/unittest.html",
++      "expected_time_ms": 70000,
++      "tags": [
++        "unittest",
++        "expectedfailure",
++        "decoradores"
++      ]
++    },
++    {
++      "id": "q020506009",
++      "skill_id": "sk020506",
++      "type": "code_output",
++      "difficulty_tier": "medium",
++      "question_es": "¿Qué imprime este programa?\n\n```python\nimport unittest\n\nclass T(unittest.TestCase):\n    calls = []\n\n    @classmethod\n    def setUpClass(cls):\n        cls.calls.append(\"class\")\n\n    def setUp(self):\n        self.calls.append(\"test\")\n\n    def test_a(self): pass\n    def test_b(self): pass\n\nr = unittest.TestResult()\nunittest.defaultTestLoader.loadTestsFromTestCase(T).run(r)\nprint(T.calls, r.testsRun)\n```",
++      "question_en": "What does this program print?\n\n```python\nimport unittest\n\nclass T(unittest.TestCase):\n    calls = []\n\n    @classmethod\n    def setUpClass(cls):\n        cls.calls.append(\"class\")\n\n    def setUp(self):\n        self.calls.append(\"test\")\n\n    def test_a(self): pass\n    def test_b(self): pass\n\nr = unittest.TestResult()\nunittest.defaultTestLoader.loadTestsFromTestCase(T).run(r)\nprint(T.calls, r.testsRun)\n```",
++      "options_es": [
++        "['test', 'class', 'test'] 2",
++        "['class', 'test'] 2",
++        "['class', 'test', 'test', 'test'] 3",
++        "['class', 'test', 'test'] 2"
++      ],
++      "options_en": [
++        "['test', 'class', 'test'] 2",
++        "['class', 'test'] 2",
++        "['class', 'test', 'test', 'test'] 3",
++        "['class', 'test', 'test'] 2"
++      ],
++      "correct_index": 3,
++      "correct_answer_es": null,
++      "correct_answer_en": null,
++      "explanation_es": "setUpClass se llama con la clase como único argumento, así que debe ser un classmethod. setUpClass corre una sola vez y setUp una vez por prueba, de ahí 'class' seguido de dos 'test'. Sin el decorador, la llamada fallaría y no se ejecutaría ninguna prueba.",
++      "explanation_en": "setUpClass is called with the class as its only argument, so it must be a classmethod. setUpClass runs once and setUp once per test, hence 'class' followed by two 'test'. Without the decorator the call would fail and no test would run.",
++      "source": "Python Docs — https://docs.python.org/3/library/unittest.html",
++      "expected_time_ms": 45000,
++      "tags": [
++        "unittest",
++        "setupclass",
++        "classmethod"
++      ]
++    },
++    {
++      "id": "q020506010",
++      "skill_id": "sk020506",
++      "type": "fill_blank",
++      "difficulty_tier": "medium",
++      "question_es": "Dentro de un método de prueba o de setUp, se llama a self.___(\"motivo\") para omitir la prueba actual.",
++      "question_en": "Inside a test method or setUp, you call self.___(\"reason\") to skip the current test.",
++      "options_es": null,
++      "options_en": null,
++      "correct_index": null,
++      "correct_answer_es": "skipTest",
++      "correct_answer_en": "skipTest",
++      "explanation_es": "TestCase.skipTest(reason) omite la prueba en curso y se puede llamar tanto en el cuerpo de la prueba como en setUp. Es la versión imperativa de los decoradores skip, skipIf y skipUnless, que deciden antes de empezar.",
++      "explanation_en": "TestCase.skipTest(reason) skips the current test and can be called both in the test body and in setUp. It is the imperative counterpart of the skip, skipIf and skipUnless decorators, which decide before the test starts.",
++      "source": "Python Docs — https://docs.python.org/3/library/unittest.html",
++      "expected_time_ms": 28000,
++      "tags": [
++        "unittest",
++        "skiptest",
++        "omitir"
++      ]
++    }
++  ]
++}
+diff --git a/content/questions/track02_python_intermediate/sk020507_37_6.json b/content/questions/track02_python_intermediate/sk020507_37_6.json
+new file mode 100644
+index 0000000..bd759f7
+--- /dev/null
++++ b/content/questions/track02_python_intermediate/sk020507_37_6.json
+@@ -0,0 +1,310 @@
++{
++  "questions": [
++    {
++      "id": "q020507001",
++      "skill_id": "sk020507",
++      "type": "mcq",
++      "difficulty_tier": "easy",
++      "question_es": "¿Qué hace el módulo `doctest` con los fragmentos de texto que parecen sesiones interactivas de Python?",
++      "question_en": "What does the `doctest` module do with pieces of text that look like interactive Python sessions?",
++      "options_es": [
++        "Los convierte en tests de unittest y los guarda en un fichero aparte",
++        "Solo revisa que la sintaxis sea válida, sin llegar a ejecutarlos",
++        "Los ejecuta y guarda lo que imprimen como nueva referencia",
++        "Los ejecuta y comprueba que producen exactamente la salida mostrada"
++      ],
++      "options_en": [
++        "It converts them into unittest tests and saves them in a separate file",
++        "It only checks that the syntax is valid, without running them",
++        "It runs them and stores what they print as the new reference",
++        "It runs them and checks that they produce exactly the output shown"
++      ],
++      "correct_index": 3,
++      "correct_answer_es": null,
++      "correct_answer_en": null,
++      "explanation_es": "`doctest` busca texto con forma de sesión interactiva, ejecuta esas sesiones y comprueba que funcionan exactamente como se muestra. No genera tests de unittest ni actualiza la referencia: si lo que se imprime difiere de lo escrito, el ejemplo falla.",
++      "explanation_en": "`doctest` looks for text shaped like an interactive session, runs it and checks that it behaves exactly as shown. It does not turn the examples into unittest tests or refresh the reference output: if what is printed differs from what is written, the example fails.",
++      "source": "Python Docs — https://docs.python.org/3/library/doctest.html",
++      "expected_time_ms": 18000,
++      "tags": [
++        "doctest",
++        "docstrings",
++        "testing"
++      ]
++    },
++    {
++      "id": "q020507002",
++      "skill_id": "sk020507",
++      "type": "mcq",
++      "difficulty_tier": "hard",
++      "question_es": "`app.py` hace `from helpers import clean` y llama a `doctest.testmod()` en su bloque `__main__`. El docstring de `clean`, definida en `helpers.py`, tiene un ejemplo que fallaría. ¿Qué ocurre?",
++      "question_en": "`app.py` does `from helpers import clean` and calls `doctest.testmod()` in its `__main__` block. The docstring of `clean`, defined in `helpers.py`, has an example that would fail. What happens?",
++      "options_es": [
++        "No se detecta el fallo: solo se examinan docstrings de objetos que pertenecen a `app`",
++        "Se detecta el fallo, porque `clean` es alcanzable desde `app` al haberse importado",
++        "Se detecta el fallo, pero se cuenta aparte como prueba de un módulo importado",
++        "Falla toda la ejecución, porque doctest no admite funciones importadas que tengan ejemplos"
++      ],
++      "options_en": [
++        "The failure is not reported: only docstrings of objects belonging to `app` are searched",
++        "The failure is reported, because `clean` is reachable from `app` once it is imported",
++        "The failure is reported, but counted separately as a test of an imported module",
++        "The whole run fails, because doctest does not allow imported functions that contain examples"
++      ],
++      "correct_index": 0,
++      "correct_answer_es": null,
++      "correct_answer_en": null,
++      "explanation_es": "`testmod` solo busca en docstrings de objetos que pertenecen al módulo `m`; `clean` pertenece a `helpers`, así que su ejemplo no se ejecuta desde `app`. Que sea accesible por nombre no basta: hay que ejecutar `testmod` sobre `helpers`.",
++      "explanation_en": "`testmod` only searches docstrings of objects that belong to module `m`; `clean` belongs to `helpers`, so its example does not run from `app`. Being reachable by name is not enough: you have to run `testmod` on `helpers`.",
++      "source": "Python Docs — https://docs.python.org/3/library/doctest.html",
++      "expected_time_ms": 70000,
++      "tags": [
++        "doctest",
++        "testmod",
++        "modulos"
++      ]
++    },
++    {
++      "id": "q020507003",
++      "skill_id": "sk020507",
++      "type": "mcq",
++      "difficulty_tier": "medium",
++      "question_es": "Un módulo define `LIMIT = 3` a nivel superior. El docstring de `f` contiene `>>> y = 5`, y el de `g` contiene `>>> LIMIT` y `>>> y`. ¿Qué ocurre al ejecutar `doctest.testmod()`?",
++      "question_en": "A module defines `LIMIT = 3` at top level. The docstring of `f` contains `>>> y = 5`, and the docstring of `g` contains `>>> LIMIT` and `>>> y`. What happens when `doctest.testmod()` runs?",
++      "options_es": [
++        "Ambos nombres se ven en `g`, porque todos los docstrings comparten un único espacio de nombres",
++        "`LIMIT` se ve en `g`, pero `y` da NameError: cada docstring parte de una copia de los globales",
++        "Ninguno de los dos se ve en `g`, porque los docstrings no pueden usar nombres del módulo",
++        "`y` se ve en `g`, pero `LIMIT` da NameError, porque los nombres de nivel superior quedan ocultos"
++      ],
++      "options_en": [
++        "Both names are visible in `g`, because all docstrings run in a single shared namespace",
++        "`LIMIT` is visible in `g`, but `y` raises NameError: each docstring gets a copy of globals",
++        "Neither is visible in `g`, because docstrings cannot use names defined in the module",
++        "`y` is visible in `g`, but `LIMIT` raises NameError, because top-level names are hidden from it"
++      ],
++      "correct_index": 1,
++      "correct_answer_es": null,
++      "correct_answer_en": null,
++      "explanation_es": "Cada docstring recibe una copia superficial de los globales del módulo: ve `LIMIT`, pero no `y`, que quedó en el espacio del docstring de `f`. Lo tentador es creer que comparten un único espacio, pero un ejemplo no puede depender de lo definido en otro docstring.",
++      "explanation_en": "Each docstring gets a shallow copy of the module globals: it sees `LIMIT`, but not `y`, which stayed in the namespace of the docstring of `f`. It is tempting to think they share a single namespace, but an example cannot depend on what another docstring defined.",
++      "source": "Python Docs — https://docs.python.org/3/library/doctest.html",
++      "expected_time_ms": 35000,
++      "tags": [
++        "doctest",
++        "globals",
++        "contexto"
++      ]
++    },
++    {
++      "id": "q020507004",
++      "skill_id": "sk020507",
++      "type": "mcq",
++      "difficulty_tier": "medium",
++      "question_es": "Una función imprime `ok` con `print(\"ok\", file=sys.stderr)` dentro de un ejemplo cuya salida esperada es `ok`. ¿Cuál es el resultado?",
++      "question_en": "A function prints `ok` with `print(\"ok\", file=sys.stderr)` inside an example whose expected output is `ok`. What is the result?",
++      "options_es": [
++        "El ejemplo pasa, porque doctest captura stdout y stderr por igual",
++        "El ejemplo pasa solo si se activa la directiva `NORMALIZE_WHITESPACE`",
++        "El ejemplo falla: lo escrito en stderr no se captura y no hay salida",
++        "El ejemplo pasa solo si el módulo se ejecuta con el modificador `-v`"
++      ],
++      "options_en": [
++        "The example passes, because doctest captures stdout and stderr alike",
++        "The example passes only if the `NORMALIZE_WHITESPACE` directive is enabled for it",
++        "The example fails: what goes to stderr is not captured, so no output is seen",
++        "The example passes only if the module is run with the `-v` switch"
++      ],
++      "correct_index": 2,
++      "correct_answer_es": null,
++      "correct_answer_en": null,
++      "explanation_es": "doctest captura la salida a stdout, pero no la de stderr, que va a la consola real; el ejemplo produce una salida vacía y no coincide con `ok`. `NORMALIZE_WHITESPACE` solo cambia cómo se comparan los blancos y `-v` solo añade detalle al informe.",
++      "explanation_en": "doctest captures output to stdout, but not to stderr, which goes to the real console; the example produces empty output and does not match `ok`. `NORMALIZE_WHITESPACE` only changes how whitespace is compared and `-v` only adds detail to the report.",
++      "source": "Python Docs — https://docs.python.org/3/library/doctest.html",
++      "expected_time_ms": 38000,
++      "tags": [
++        "doctest",
++        "stdout",
++        "stderr"
++      ]
++    },
++    {
++      "id": "q020507005",
++      "skill_id": "sk020507",
++      "type": "code_output",
++      "difficulty_tier": "hard",
++      "question_es": "¿Qué imprime este código?\n\n```python\nimport doctest\ntext = \"\"\"\n>>> print('a')\na\nb\n\nc\n\"\"\"\nex = doctest.DocTestParser().get_examples(text)\nprint(len(ex), repr(ex[0].want))\n```",
++      "question_en": "What does this code print?\n\n```python\nimport doctest\ntext = \"\"\"\n>>> print('a')\na\nb\n\nc\n\"\"\"\nex = doctest.DocTestParser().get_examples(text)\nprint(len(ex), repr(ex[0].want))\n```",
++      "options_es": [
++        "1 'a\\n'",
++        "1 'a\\nb\\n'",
++        "1 'a\\nb\\n\\nc\\n'",
++        "2 'a\\nb\\n'"
++      ],
++      "options_en": [
++        "1 'a\\n'",
++        "1 'a\\nb\\n'",
++        "1 'a\\nb\\n\\nc\\n'",
++        "2 'a\\nb\\n'"
++      ],
++      "correct_index": 1,
++      "correct_answer_es": null,
++      "correct_answer_en": null,
++      "explanation_es": "La salida esperada empieza justo tras la línea `>>>` y se extiende hasta la primera línea en blanco, así que `want` vale `'a\\nb\\n'`. La `c` posterior queda fuera y no forma un segundo ejemplo, porque no hay otro `>>>`.",
++      "explanation_en": "The expected output starts right after the `>>>` line and extends to the first blank line, so `want` is `'a\\nb\\n'`. The later `c` is left out and is not a second example, because there is no other `>>>`.",
++      "source": "Python Docs — https://docs.python.org/3/library/doctest.html",
++      "expected_time_ms": 70000,
++      "tags": [
++        "doctest",
++        "salida-esperada",
++        "parser"
++      ]
++    },
++    {
++      "id": "q020507006",
++      "skill_id": "sk020507",
++      "type": "code_output",
++      "difficulty_tier": "expert",
++      "question_es": "¿Qué imprime este código?\n\n```python\nimport doctest\nsrc = \"\"\"\n>>> int(\"x\")\nTraceback (most recent call last):\n  File \"fake.py\", line 99\nValueError: invalid literal for int() with base 10: 'x'\n>>> {}[\"k\"]\nTraceback (most recent call last):\n    ...\nKeyError: 'key'\n\"\"\"\nt = doctest.DocTestParser().get_doctest(src, {}, \"t\", None, 0)\nr = doctest.DocTestRunner(verbose=False).run(t, out=lambda s: None)\nprint(r.failed, r.attempted)\n```",
++      "question_en": "What does this code print?\n\n```python\nimport doctest\nsrc = \"\"\"\n>>> int(\"x\")\nTraceback (most recent call last):\n  File \"fake.py\", line 99\nValueError: invalid literal for int() with base 10: 'x'\n>>> {}[\"k\"]\nTraceback (most recent call last):\n    ...\nKeyError: 'key'\n\"\"\"\nt = doctest.DocTestParser().get_doctest(src, {}, \"t\", None, 0)\nr = doctest.DocTestRunner(verbose=False).run(t, out=lambda s: None)\nprint(r.failed, r.attempted)\n```",
++      "options_es": [
++        "1 2",
++        "0 2",
++        "2 2",
++        "1 1"
++      ],
++      "options_en": [
++        "1 2",
++        "0 2",
++        "2 2",
++        "1 1"
++      ],
++      "correct_index": 0,
++      "correct_answer_es": null,
++      "correct_answer_en": null,
++      "explanation_es": "doctest ignora la pila del traceback (aquí una línea inventada) y solo compara el tipo y el detalle de la excepción. El primer ejemplo pasa; el segundo falla porque el detalle real es `KeyError: 'k'` y no `'key'`, así que hay 1 fallo en 2 ejemplos.",
++      "explanation_en": "doctest ignores the traceback stack (here an invented line) and only compares the exception type and detail. The first example passes; the second fails because the real detail is `KeyError: 'k'`, not `'key'`, so there is 1 failure in 2 examples.",
++      "source": "Python Docs — https://docs.python.org/3/library/doctest.html",
++      "expected_time_ms": 105000,
++      "tags": [
++        "doctest",
++        "excepciones",
++        "traceback"
++      ]
++    },
++    {
++      "id": "q020507007",
++      "skill_id": "sk020507",
++      "type": "true_false",
++      "difficulty_tier": "medium",
++      "question_es": "Un comentario `# doctest: +ELLIPSIS` activa la opción ELLIPSIS para todos los ejemplos posteriores del mismo docstring.",
++      "question_en": "A `# doctest: +ELLIPSIS` comment enables the ELLIPSIS option for all later examples in the same docstring.",
++      "options_es": [
++        "Verdadero",
++        "Falso"
++      ],
++      "options_en": [
++        "True",
++        "False"
++      ],
++      "correct_index": 1,
++      "correct_answer_es": null,
++      "correct_answer_en": null,
++      "explanation_es": "Falso. Una directiva modifica el comportamiento de doctest solo para el ejemplo en el que aparece; para cambiar el valor por defecto hay que pasar las opciones a las funciones que ejecutan los doctests.",
++      "explanation_en": "False. A directive changes doctest's behavior only for the example it appears in; to change the default you have to pass the options to the functions that run the doctests.",
++      "source": "Python Docs — https://docs.python.org/3/library/doctest.html",
++      "expected_time_ms": 28000,
++      "tags": [
++        "doctest",
++        "directivas",
++        "ellipsis"
++      ]
++    },
++    {
++      "id": "q020507008",
++      "skill_id": "sk020507",
++      "type": "code_output",
++      "difficulty_tier": "medium",
++      "question_es": "¿Qué imprime este programa?\n\n```python\nimport doctest\nsrc = \"\"\"\n>>> 1 / 0  # doctest: +SKIP\n\"\"\"\nt = doctest.DocTestParser().get_doctest(src, {}, \"t\", None, 0)\nr = doctest.DocTestRunner(verbose=False).run(t, out=lambda s: None)\nprint(r.failed)\n```",
++      "question_en": "What does this program print?\n\n```python\nimport doctest\nsrc = \"\"\"\n>>> 1 / 0  # doctest: +SKIP\n\"\"\"\nt = doctest.DocTestParser().get_doctest(src, {}, \"t\", None, 0)\nr = doctest.DocTestRunner(verbose=False).run(t, out=lambda s: None)\nprint(r.failed)\n```",
++      "options_es": [
++        "0",
++        "1",
++        "ZeroDivisionError",
++        "None"
++      ],
++      "options_en": [
++        "0",
++        "1",
++        "ZeroDivisionError",
++        "None"
++      ],
++      "correct_index": 0,
++      "correct_answer_es": null,
++      "correct_answer_en": null,
++      "explanation_es": "`SKIP` hace que el ejemplo no se ejecute, así que la división por cero nunca ocurre y no hay fallos. Con `ELLIPSIS` el ejemplo sí se ejecutaría, levantaría ZeroDivisionError sin traceback esperado y contaría como fallo (se imprimiría 1).",
++      "explanation_en": "`SKIP` makes the example not run, so the division by zero never happens and there are no failures. With `ELLIPSIS` the example would run, raise ZeroDivisionError with no traceback expected and count as a failure (it would print 1).",
++      "source": "Python Docs — https://docs.python.org/3/library/doctest.html",
++      "expected_time_ms": 42000,
++      "tags": [
++        "doctest",
++        "skip",
++        "directivas"
++      ]
++    },
++    {
++      "id": "q020507009",
++      "skill_id": "sk020507",
++      "type": "code_output",
++      "difficulty_tier": "hard",
++      "question_es": "¿Qué imprime este programa?\n\n```python\nimport doctest\nsrc = \"\"\"\n>>> ran.append(print(\"a   b\\\\nc\"))  # doctest: +NORMALIZE_WHITESPACE\na b c\n\"\"\"\ng = {\"ran\": []}\nt = doctest.DocTestParser().get_doctest(src, g, \"t\", None, 0)\nr = doctest.DocTestRunner(verbose=False).run(t, out=lambda s: None)\nprint(r.failed, r.attempted, len(g[\"ran\"]))\n```",
++      "question_en": "What does this program print?\n\n```python\nimport doctest\nsrc = \"\"\"\n>>> ran.append(print(\"a   b\\\\nc\"))  # doctest: +NORMALIZE_WHITESPACE\na b c\n\"\"\"\ng = {\"ran\": []}\nt = doctest.DocTestParser().get_doctest(src, g, \"t\", None, 0)\nr = doctest.DocTestRunner(verbose=False).run(t, out=lambda s: None)\nprint(r.failed, r.attempted, len(g[\"ran\"]))\n```",
++      "options_es": [
++        "1 1 1",
++        "0 1 0",
++        "1 1 0",
++        "0 1 1"
++      ],
++      "options_en": [
++        "1 1 1",
++        "0 1 0",
++        "1 1 0",
++        "0 1 1"
++      ],
++      "correct_index": 3,
++      "correct_answer_es": null,
++      "correct_answer_en": null,
++      "explanation_es": "`NORMALIZE_WHITESPACE` trata cualquier secuencia de blancos y saltos de línea como equivalente a otra, así que `a   b\\nc` coincide con `a b c` y el ejemplo se ejecuta una vez. `SKIP` evitaría el fallo, pero no ejecuta el ejemplo y el último número sería 0; `ELLIPSIS` no sirve, porque sin `...` la comparación sigue siendo literal.",
++      "explanation_en": "`NORMALIZE_WHITESPACE` treats any sequence of blanks and line breaks as equal to any other, so `a   b\\nc` matches `a b c` and the example runs once. `SKIP` would avoid the failure but never runs the example, so the last number would be 0; `ELLIPSIS` does not help, because without `...` the comparison stays literal.",
++      "source": "Python Docs — https://docs.python.org/3/library/doctest.html",
++      "expected_time_ms": 75000,
++      "tags": [
++        "doctest",
++        "whitespace",
++        "directivas"
++      ]
++    },
++    {
++      "id": "q020507010",
++      "skill_id": "sk020507",
++      "type": "fill_blank",
++      "difficulty_tier": "easy",
++      "question_es": "Ejecutas `python M.py ___` para que doctest imprima un informe detallado de todos los ejemplos probados.",
++      "question_en": "You run `python M.py ___` so that doctest prints a detailed report of all the examples tried.",
++      "options_es": null,
++      "options_en": null,
++      "correct_index": null,
++      "correct_answer_es": "-v",
++      "correct_answer_en": "-v",
++      "explanation_es": "El modificador `-v` (verbose) hace que doctest imprima un informe detallado de cada ejemplo probado. Sin él, un módulo cuyos ejemplos pasan no muestra nada, y ese silencio se confunde a veces con que no se ha ejecutado.",
++      "explanation_en": "The `-v` (verbose) switch makes doctest print a detailed report of every example tried. Without it, a module whose examples pass shows nothing, and that silence is sometimes mistaken for the tests not having run.",
++      "source": "Python Docs — https://docs.python.org/3/library/doctest.html",
++      "expected_time_ms": 20000,
++      "tags": [
++        "doctest",
++        "verbose",
++        "linea-de-comandos"
++      ]
++    }
++  ]
++}
+diff --git a/content/questions/track02_python_intermediate/sk020701_37_6.json b/content/questions/track02_python_intermediate/sk020701_37_6.json
+new file mode 100644
+index 0000000..df38da0
+--- /dev/null
++++ b/content/questions/track02_python_intermediate/sk020701_37_6.json
+@@ -0,0 +1,289 @@
++{
++  "questions": [
++    {
++      "id": "q020701001",
++      "skill_id": "sk020701",
++      "type": "mcq",
++      "difficulty_tier": "easy",
++      "question_es": "Buscas dígitos con `re.search(r'\\d+', 'abc')` y la cadena no tiene ninguno. ¿Qué devuelve?",
++      "question_en": "You look for digits with `re.search(r'\\d+', 'abc')` and the string has none. What does it return?",
++      "options_es": [
++        "Devuelve None, sin lanzar una excepción",
++        "Devuelve una cadena vacía, es decir ''",
++        "Lanza ValueError porque nada coincide",
++        "Devuelve un objeto Match de longitud cero"
++      ],
++      "options_en": [
++        "It returns None without raising an error",
++        "It returns an empty string, that is ''",
++        "It raises ValueError because nothing matched",
++        "It returns a zero-length Match object"
++      ],
++      "correct_index": 0,
++      "correct_answer_es": null,
++      "correct_answer_en": null,
++      "explanation_es": "Si ninguna posición de la cadena encaja, `re.search` devuelve `None`; no es una excepción ni una coincidencia vacía. Por eso conviene comprobar el resultado antes de llamar a `group()`, que fallaría sobre `None`.",
++      "explanation_en": "When no position in the string matches, `re.search` returns `None`; it is neither an exception nor an empty match. That is why you should check the result before calling `group()`, which would fail on `None`.",
++      "source": "Python Docs — https://docs.python.org/3/library/re.html",
++      "expected_time_ms": 20000,
++      "tags": [
++        "re",
++        "search",
++        "none"
++      ]
++    },
++    {
++      "id": "q020701002",
++      "skill_id": "sk020701",
++      "type": "mcq",
++      "difficulty_tier": "medium",
++      "question_es": "¿Qué devuelve `re.fullmatch(r'[a-z]+', 'tempo2')`?",
++      "question_en": "What does `re.fullmatch(r'[a-z]+', 'tempo2')` return?",
++      "options_es": [
++        "Un objeto Match para 'tempo', el prefijo que coincide",
++        "None, porque el 2 final no encaja en el patrón",
++        "Un objeto Match que abarca la cadena completa",
++        "Una lista vacía, porque no hubo coincidencia total"
++      ],
++      "options_en": [
++        "A Match object for 'tempo', the matching prefix",
++        "None, because the trailing 2 does not fit",
++        "A Match object spanning the whole string",
++        "An empty list, since nothing matched fully"
++      ],
++      "correct_index": 1,
++      "correct_answer_es": null,
++      "correct_answer_en": null,
++      "explanation_es": "`fullmatch` solo acepta una coincidencia que cubra toda la cadena, y el `2` final no pertenece a `[a-z]`, así que devuelve `None`. `re.search` sí habría encontrado 'tempo', pero ese es el comportamiento de otra función.",
++      "explanation_en": "`fullmatch` only accepts a match that covers the entire string, and the trailing `2` is not in `[a-z]`, so it returns `None`. `re.search` would have found 'tempo', but that is the behaviour of a different function.",
++      "source": "Python Docs — https://docs.python.org/3/library/re.html",
++      "expected_time_ms": 35000,
++      "tags": [
++        "re",
++        "fullmatch"
++      ]
++    },
++    {
++      "id": "q020701003",
++      "skill_id": "sk020701",
++      "type": "mcq",
++      "difficulty_tier": "medium",
++      "question_es": "¿Qué devuelve `re.findall(r'(\\w+)=\\d+', 'width=20 height=10')`?",
++      "question_en": "What does `re.findall(r'(\\w+)=\\d+', 'width=20 height=10')` return?",
++      "options_es": [
++        "['width=20', 'height=10']",
++        "[('width',), ('height',)]",
++        "['width', 'height']",
++        "['20', '10']"
++      ],
++      "options_en": [
++        "['width=20', 'height=10']",
++        "[('width',), ('height',)]",
++        "['width', 'height']",
++        "['20', '10']"
++      ],
++      "correct_index": 2,
++      "correct_answer_es": null,
++      "correct_answer_en": null,
++      "explanation_es": "Con exactamente un grupo de captura, `findall` devuelve una lista con el texto de ese grupo, no de toda la coincidencia. La primera opción sería el resultado sin paréntesis; las tuplas solo aparecen con varios grupos.",
++      "explanation_en": "With exactly one capturing group, `findall` returns a list of that group's text, not of the whole match. The first option would be the result without parentheses; tuples only appear with several groups.",
++      "source": "Python Docs — https://docs.python.org/3/library/re.html",
++      "expected_time_ms": 40000,
++      "tags": [
++        "re",
++        "findall",
++        "groups"
++      ]
++    },
++    {
++      "id": "q020701004",
++      "skill_id": "sk020701",
++      "type": "mcq",
++      "difficulty_tier": "hard",
++      "question_es": "¿Por qué `re.search('<.*>', '<a><b>').group()` devuelve `'<a><b>'` y no `'<a>'`?",
++      "question_en": "Why does `re.search('<.*>', '<a><b>').group()` return `'<a><b>'` and not `'<a>'`?",
++      "options_es": [
++        "Porque search siempre prefiere la coincidencia más larga del texto",
++        "Porque < y > son metacaracteres y hay que escaparlos con barra",
++        "Porque el patrón se aplica dos veces y se unen los resultados",
++        "Porque .* toma cuanto puede y solo retrocede hasta que > encaja"
++      ],
++      "options_en": [
++        "Because search always prefers the longest match in the text",
++        "Because < and > are metacharacters that need a backslash",
++        "Because the pattern is applied twice and the results are joined",
++        "Because .* takes all it can and backs up only until > fits"
++      ],
++      "correct_index": 3,
++      "correct_answer_es": null,
++      "correct_answer_en": null,
++      "explanation_es": "`.*` es voraz: consume el resto de la cadena y retrocede carácter a carácter hasta encontrar un `>`, que es el último. `search` no busca la coincidencia más larga; con `.*?` el mismo patrón se quedaría en `<a>`.",
++      "explanation_en": "`.*` is greedy: it consumes the rest of the string and backs up one character at a time until it finds a `>`, which is the last one. `search` does not look for the longest match; with `.*?` the same pattern would stop at `<a>`.",
++      "source": "Python Docs — https://docs.python.org/3/howto/regex.html",
++      "expected_time_ms": 60000,
++      "tags": [
++        "re",
++        "greedy",
++        "quantifiers"
++      ]
++    },
++    {
++      "id": "q020701005",
++      "skill_id": "sk020701",
++      "type": "true_false",
++      "difficulty_tier": "easy",
++      "question_es": "En `re.split`, si el patrón contiene paréntesis de captura, el texto de esos grupos también aparece en la lista resultante.",
++      "question_en": "In `re.split`, if the pattern contains capturing parentheses, the text of those groups is also included in the resulting list.",
++      "options_es": [
++        "Verdadero",
++        "Falso"
++      ],
++      "options_en": [
++        "True",
++        "False"
++      ],
++      "correct_index": 0,
++      "correct_answer_es": null,
++      "correct_answer_en": null,
++      "explanation_es": "Verdadero. Con `re.split(r'(\\W+)', 'Words, words')` los separadores capturados se conservan entre los trozos. Sin paréntesis de captura, el separador se descarta y solo quedan los trozos de texto.",
++      "explanation_en": "True. With `re.split(r'(\\W+)', 'Words, words')` the captured separators are kept between the pieces. Without capturing parentheses the separator is discarded and only the text pieces remain.",
++      "source": "Python Docs — https://docs.python.org/3/library/re.html",
++      "expected_time_ms": 18000,
++      "tags": [
++        "re",
++        "split",
++        "groups"
++      ]
++    },
++    {
++      "id": "q020701006",
++      "skill_id": "sk020701",
++      "type": "code_output",
++      "difficulty_tier": "medium",
++      "question_es": "¿Qué imprime este código?\n\n```python\nimport re\n\nm = re.search(r\"(a(b)c)(?:d)(e)?\", \"abcd\")\nprint(m.groups())\n```",
++      "question_en": "What does this code print?\n\n```python\nimport re\n\nm = re.search(r\"(a(b)c)(?:d)(e)?\", \"abcd\")\nprint(m.groups())\n```",
++      "options_es": [
++        "('abc', 'b')",
++        "('abc', 'b', '')",
++        "('abc', 'b', None)",
++        "('abcd', 'abc', 'b', None)"
++      ],
++      "options_en": [
++        "('abc', 'b')",
++        "('abc', 'b', '')",
++        "('abc', 'b', None)",
++        "('abcd', 'abc', 'b', None)"
++      ],
++      "correct_index": 2,
++      "correct_answer_es": null,
++      "correct_answer_en": null,
++      "explanation_es": "El patrón tiene tres grupos de captura: `(a(b)c)`, `(b)` y `(e)?`; `(?:d)` no cuenta. Como `(e)?` no participa en la coincidencia, `groups()` devuelve `None` en su lugar, no una cadena vacía.",
++      "explanation_en": "The pattern has three capturing groups: `(a(b)c)`, `(b)` and `(e)?`; `(?:d)` does not count. Since `(e)?` takes no part in the match, `groups()` returns `None` in its place, not an empty string.",
++      "source": "Python Docs — https://docs.python.org/3/library/re.html",
++      "expected_time_ms": 45000,
++      "tags": [
++        "re",
++        "groups",
++        "non-capturing"
++      ]
++    },
++    {
++      "id": "q020701007",
++      "skill_id": "sk020701",
++      "type": "code_output",
++      "difficulty_tier": "hard",
++      "question_es": "¿Qué imprime este código?\n\n```python\nimport re\n\nprint(re.sub('x*', '-', 'abxd'))\n```",
++      "question_en": "What does this code print?\n\n```python\nimport re\n\nprint(re.sub('x*', '-', 'abxd'))\n```",
++      "options_es": [
++        "-a-b-d-",
++        "-a-b--d-",
++        "-a-b-d",
++        "--a-b--d-"
++      ],
++      "options_en": [
++        "-a-b-d-",
++        "-a-b--d-",
++        "-a-b-d",
++        "--a-b--d-"
++      ],
++      "correct_index": 1,
++      "correct_answer_es": null,
++      "correct_answer_en": null,
++      "explanation_es": "`x*` también coincide con la cadena vacía: hay un reemplazo antes de `a`, antes de `b`, sobre `x`, justo después de esa `x` (coincidencia vacía tras una no vacía), antes de `d` y al final. De ahí `-a-b--d-`; `-a-b-d-` olvida la coincidencia vacía tras `x`.",
++      "explanation_en": "`x*` also matches the empty string: there is a replacement before `a`, before `b`, over `x`, right after that `x` (an empty match after a non-empty one), before `d` and at the end. That gives `-a-b--d-`; `-a-b-d-` forgets the empty match after `x`.",
++      "source": "Python Docs — https://docs.python.org/3/library/re.html",
++      "expected_time_ms": 70000,
++      "tags": [
++        "re",
++        "sub",
++        "empty-match"
++      ]
++    },
++    {
++      "id": "q020701008",
++      "skill_id": "sk020701",
++      "type": "fill_blank_exec",
++      "difficulty_tier": "medium",
++      "question_es": "Completa el hueco para que el programa imprima `ABB`.\n\n```python\nimport re\n\np = re.compile('ab*', re.___)\nprint(p.search('xABBy').group())\n```",
++      "question_en": "Fill in the blank so the program prints `ABB`.\n\n```python\nimport re\n\np = re.compile('ab*', re.___)\nprint(p.search('xABBy').group())\n```",
++      "options_es": null,
++      "options_en": null,
++      "correct_index": null,
++      "correct_answer_es": "ABB",
++      "correct_answer_en": "ABB",
++      "explanation_es": "`re.compile` acepta un segundo argumento con flags. Con `re.IGNORECASE` el patrón `ab*` encuentra `ABB` dentro de 'xABBy'; sin flag, no habría coincidencia y `group()` fallaría sobre `None`.",
++      "explanation_en": "`re.compile` accepts a second argument with flags. With `re.IGNORECASE` the pattern `ab*` finds `ABB` inside 'xABBy'; with no flag there would be no match and `group()` would fail on `None`.",
++      "source": "Python Docs — https://docs.python.org/3/howto/regex.html",
++      "expected_time_ms": 45000,
++      "tags": [
++        "re",
++        "compile",
++        "flags"
++      ]
++    },
++    {
++      "id": "q020701009",
++      "skill_id": "sk020701",
++      "type": "fill_blank_exec",
++      "difficulty_tier": "expert",
++      "question_es": "Completa el hueco para que el programa imprima `20`: la sustitución debe usar el segundo grupo seguido de un `0` literal.\n\n```python\nimport re\n\nprint(re.sub(r'(\\d)(\\d)', r'\\g<___>0', '12'))\n```",
++      "question_en": "Fill in the blank so the program prints `20`: the replacement must use the second group followed by a literal `0`.\n\n```python\nimport re\n\nprint(re.sub(r'(\\d)(\\d)', r'\\g<___>0', '12'))\n```",
++      "options_es": null,
++      "options_en": null,
++      "correct_index": null,
++      "correct_answer_es": "20",
++      "correct_answer_en": "20",
++      "explanation_es": "`\\g<2>0` indica el grupo 2 y después un cero literal, así que '12' pasa a '20'. Escribir `\\20` sería ambiguo: se leería como el grupo 20; y con `\\g<1>0` el resultado sería '10'.",
++      "explanation_en": "`\\g<2>0` means group 2 followed by a literal zero, so '12' becomes '20'. Writing `\\20` would be ambiguous: it would be read as group 20; and with `\\g<1>0` the result would be '10'.",
++      "source": "Python Docs — https://docs.python.org/3/library/re.html",
++      "expected_time_ms": 100000,
++      "tags": [
++        "re",
++        "sub",
++        "backreferences"
++      ]
++    },
++    {
++      "id": "q020701010",
++      "skill_id": "sk020701",
++      "type": "fill_blank",
++      "difficulty_tier": "hard",
++      "question_es": "El método de Match llamado ___() devuelve un diccionario con los subgrupos con nombre de la coincidencia.",
++      "question_en": "The Match method called ___() returns a dictionary with the named subgroups of the match.",
++      "options_es": null,
++      "options_en": null,
++      "correct_index": null,
++      "correct_answer_es": "groupdict",
++      "correct_answer_en": "groupdict",
++      "explanation_es": "`groupdict()` devuelve un diccionario cuyas claves son los nombres definidos con `(?P<nombre>...)`. `groups()` devuelve en cambio una tupla con todos los subgrupos, con o sin nombre, sin claves.",
++      "explanation_en": "`groupdict()` returns a dictionary whose keys are the names defined with `(?P<name>...)`. `groups()` instead returns a tuple of all the subgroups, named or not, without keys.",
++      "source": "Python Docs — https://docs.python.org/3/library/re.html",
++      "expected_time_ms": 50000,
++      "tags": [
++        "re",
++        "groupdict",
++        "named-groups"
++      ]
++    }
++  ]
++}
+diff --git a/content/questions/track02_python_intermediate/sk020702_37_6.json b/content/questions/track02_python_intermediate/sk020702_37_6.json
+new file mode 100644
+index 0000000..8f2b98a
+--- /dev/null
++++ b/content/questions/track02_python_intermediate/sk020702_37_6.json
+@@ -0,0 +1,290 @@
++{
++  "questions": [
++    {
++      "id": "q020702001",
++      "skill_id": "sk020702",
++      "type": "mcq",
++      "difficulty_tier": "easy",
++      "question_es": "¿Cuántas veces debe ceder un valor con `yield` la función generadora decorada con `@contextmanager`?",
++      "question_en": "How many times must the generator function decorated with `@contextmanager` yield a value?",
++      "options_es": [
++        "Una vez por cada sentencia que haya dentro del bloque `with`",
++        "Exactamente una vez; ese valor queda ligado tras `as`",
++        "Dos veces: una para preparar el recurso y otra para liberarlo",
++        "Tantas veces como valores quiera recibir el bloque `with`"
++      ],
++      "options_en": [
++        "Once for every statement inside the `with` block",
++        "Exactly once; that value is bound after `as`",
++        "Twice: once to set up the resource and once to release it",
++        "As many times as the `with` block wants values"
++      ],
++      "correct_index": 1,
++      "correct_answer_es": null,
++      "correct_answer_en": null,
++      "explanation_es": "El iterador del generador debe ceder exactamente un valor, que se liga al nombre tras `as`; el código previo al `yield` prepara y el posterior limpia. La opción de dos `yield` es tentadora porque hay dos fases, pero las dos fases son los lados del único `yield`.",
++      "explanation_en": "The generator's iterator must yield exactly one value, which is bound to the name after `as`; the code before the `yield` sets up and the code after it cleans up. The two-yield option is tempting because there are two phases, but those phases are the two sides of the single `yield`.",
++      "source": "Python Docs — https://docs.python.org/3/library/contextlib.html",
++      "expected_time_ms": 20000,
++      "tags": [
++        "contextlib",
++        "contextmanager",
++        "yield"
++      ]
++    },
++    {
++      "id": "q020702002",
++      "skill_id": "sk020702",
++      "type": "mcq",
++      "difficulty_tier": "medium",
++      "question_es": "Un gestor creado con `@contextmanager` envuelve su `yield` en `try`/`except Exception` que solo imprime un aviso y no relanza nada. ¿Qué ocurre si el cuerpo del `with` lanza una excepción?",
++      "question_en": "A manager built with `@contextmanager` wraps its `yield` in `try`/`except Exception` that only prints a notice and re-raises nothing. What happens if the `with` body raises an exception?",
++      "options_es": [
++        "La excepción sale igualmente y se propaga hacia el código que rodea el `with`",
++        "Python lanza un `RuntimeError` porque el generador no relanzó nada",
++        "El `with` da la excepción por tratada y sigue con la sentencia posterior",
++        "El generador se reinicia y vuelve a ejecutar el cuerpo del `with`"
++      ],
++      "options_en": [
++        "The exception still escapes and propagates to the code that surrounds the `with`",
++        "Python raises a `RuntimeError` because the generator re-raised nothing",
++        "The `with` treats the exception as handled and goes on with the next statement",
++        "The generator restarts and runs the body of the `with` again"
++      ],
++      "correct_index": 2,
++      "correct_answer_es": null,
++      "correct_answer_en": null,
++      "explanation_es": "Si el generador atrapa la excepción y no la relanza, el gestor le indica al `with` que ya está tratada y la ejecución continúa tras él. Pensar que se propaga igual es el error típico: solo sucede si el generador la relanza.",
++      "explanation_en": "If the generator traps the exception and does not re-raise it, the manager tells the `with` statement it was handled and execution resumes right after it. Assuming it propagates anyway is the usual mistake: that only happens if the generator re-raises it.",
++      "source": "Python Docs — https://docs.python.org/3/library/contextlib.html",
++      "expected_time_ms": 38000,
++      "tags": [
++        "contextlib",
++        "contextmanager",
++        "excepciones"
++      ]
++    },
++    {
++      "id": "q020702003",
++      "skill_id": "sk020702",
++      "type": "mcq",
++      "difficulty_tier": "medium",
++      "question_es": "¿Por qué los objetos archivo se consideran gestores de contexto de un solo uso?",
++      "question_en": "Why are file objects considered single use context managers?",
++      "options_es": [
++        "Porque `open` solo admite un modo de apertura por proceso",
++        "Porque `__enter__` borra el contenido del archivo al entrar",
++        "Porque solo se pueden reabrir mediante una `ExitStack`",
++        "Porque el primer `with` lo cierra y ya no admite más E/S"
++      ],
++      "options_en": [
++        "Because `open` only allows one open mode per running process",
++        "Because `__enter__` erases the file contents on entry",
++        "Because they can only be reopened through an `ExitStack`",
++        "Because the first `with` closes it and allows no more I/O"
++      ],
++      "correct_index": 3,
++      "correct_answer_es": null,
++      "correct_answer_en": null,
++      "explanation_es": "El primer `with` cierra el archivo, así que cualquier operación de E/S posterior sobre ese objeto falla; por eso hay que crear el gestor de nuevo en cada uso. Los otros motivos describen comportamientos que `open` y `__enter__` no tienen.",
++      "explanation_en": "The first `with` closes the file, so any later I/O on that object fails; that is why the manager must be created afresh for each use. The other reasons describe behaviours that `open` and `__enter__` do not have.",
++      "source": "Python Docs — https://docs.python.org/3/library/contextlib.html",
++      "expected_time_ms": 32000,
++      "tags": [
++        "contextlib",
++        "un solo uso",
++        "archivos"
++      ]
++    },
++    {
++      "id": "q020702004",
++      "skill_id": "sk020702",
++      "type": "mcq",
++      "difficulty_tier": "hard",
++      "question_es": "Registras callbacks en una `ExitStack` pero nunca la usas con `with` ni la cierras, y el objeto acaba siendo recogido por el recolector de basura. ¿Qué pasa con los callbacks?",
++      "question_en": "You register callbacks on an `ExitStack` but never use it in a `with` or close it, and the object ends up collected by the garbage collector. What happens to the callbacks?",
++      "options_es": [
++        "No se invocan; hay que cerrar la pila con `with` o manualmente",
++        "Se invocan en orden inverso justo antes de liberar el objeto",
++        "Se invocan en orden de registro cuando actúa el recolector",
++        "Se invocan una sola vez al terminar el intérprete, vía `atexit`"
++      ],
++      "options_en": [
++        "They are not called; the stack must be closed with `with` or by hand",
++        "They are called in reverse order just before the object is freed by Python",
++        "They are called in registration order when the collector runs",
++        "They are called once when the interpreter exits, via `atexit`"
++      ],
++      "correct_index": 0,
++      "correct_answer_es": null,
++      "correct_answer_en": null,
++      "explanation_es": "Los callbacks no se invocan implícitamente al recolectar la pila: solo corren al cerrarla, ya sea con `with` o de forma explícita. Creer que el destructor hace la limpieza es la trampa, porque `ExitStack` no la delega en la recolección.",
++      "explanation_en": "Callbacks are not invoked implicitly when the stack is collected: they only run when it is closed, either with `with` or explicitly. Believing the destructor does the cleanup is the trap, because `ExitStack` does not delegate it to collection.",
++      "source": "Python Docs — https://docs.python.org/3/library/contextlib.html",
++      "expected_time_ms": 60000,
++      "tags": [
++        "contextlib",
++        "exitstack",
++        "callbacks"
++      ]
++    },
++    {
++      "id": "q020702005",
++      "skill_id": "sk020702",
++      "type": "true_false",
++      "difficulty_tier": "easy",
++      "question_es": "Verdadero o falso: dentro de un bloque `with redirect_stdout(destino):`, la salida de un subproceso lanzado desde ese bloque también acaba en `destino`.",
++      "question_en": "True or false: inside a `with redirect_stdout(target):` block, the output of a subprocess launched from that block also ends up in `target`.",
++      "options_es": [
++        "Verdadero",
++        "Falso"
++      ],
++      "options_en": [
++        "True",
++        "False"
++      ],
++      "correct_index": 1,
++      "correct_answer_es": null,
++      "correct_answer_en": null,
++      "explanation_es": "Falso. `redirect_stdout` cambia `sys.stdout` dentro de este intérprete, pero no tiene efecto sobre la salida de los subprocesos, que siguen escribiendo en la salida original.",
++      "explanation_en": "False. `redirect_stdout` swaps `sys.stdout` inside this interpreter, but it has no effect on the output of subprocesses, which keep writing to the original output.",
++      "source": "Python Docs — https://docs.python.org/3/library/contextlib.html",
++      "expected_time_ms": 20000,
++      "tags": [
++        "contextlib",
++        "redirect_stdout",
++        "subprocesos"
++      ]
++    },
++    {
++      "id": "q020702006",
++      "skill_id": "sk020702",
++      "type": "code_output",
++      "difficulty_tier": "medium",
++      "question_es": "¿Qué imprime el siguiente código?\n\n```python\nfrom contextlib import contextmanager\n\nlog = []\n\n@contextmanager\ndef tag(name):\n    log.append(\"open \" + name)\n    try:\n        yield name\n    finally:\n        log.append(\"close \" + name)\n\ntry:\n    with tag(\"a\") as t:\n        raise KeyError(t)\nexcept KeyError as e:\n    log.append(\"caught \" + str(e))\nprint(\", \".join(log))\n```",
++      "question_en": "What does the following code print?\n\n```python\nfrom contextlib import contextmanager\n\nlog = []\n\n@contextmanager\ndef tag(name):\n    log.append(\"open \" + name)\n    try:\n        yield name\n    finally:\n        log.append(\"close \" + name)\n\ntry:\n    with tag(\"a\") as t:\n        raise KeyError(t)\nexcept KeyError as e:\n    log.append(\"caught \" + str(e))\nprint(\", \".join(log))\n```",
++      "options_es": [
++        "open a, caught 'a', close a",
++        "open a, close a",
++        "open a, caught 'a'",
++        "open a, close a, caught 'a'"
++      ],
++      "options_en": [
++        "open a, caught 'a', close a",
++        "open a, close a",
++        "open a, caught 'a'",
++        "open a, close a, caught 'a'"
++      ],
++      "correct_index": 3,
++      "correct_answer_es": null,
++      "correct_answer_en": null,
++      "explanation_es": "La excepción se relanza dentro del generador en el `yield`, el `finally` añade \"close a\" y después la excepción sigue su camino hasta el `except` externo. Poner \"caught\" antes de \"close\" es lo tentador, pero la limpieza del gestor ocurre al salir del `with`, antes de que actúe el `except`.",
++      "explanation_en": "The exception is re-raised inside the generator at the `yield`, the `finally` appends \"close a\" and then the exception continues to the outer `except`. Putting \"caught\" before \"close\" is tempting, but the manager's cleanup runs on leaving the `with`, before the `except` acts.",
++      "source": "Python Docs — https://docs.python.org/3/library/contextlib.html",
++      "expected_time_ms": 45000,
++      "tags": [
++        "contextlib",
++        "try-finally",
++        "excepciones"
++      ]
++    },
++    {
++      "id": "q020702007",
++      "skill_id": "sk020702",
++      "type": "code_output",
++      "difficulty_tier": "medium",
++      "question_es": "¿Qué imprime el siguiente código?\n\n```python\nfrom contextlib import ExitStack\n\nout = []\nwith ExitStack() as stack:\n    for n in \"abc\":\n        stack.callback(out.append, n)\nprint(\"\".join(out))\n```",
++      "question_en": "What does the following code print?\n\n```python\nfrom contextlib import ExitStack\n\nout = []\nwith ExitStack() as stack:\n    for n in \"abc\":\n        stack.callback(out.append, n)\nprint(\"\".join(out))\n```",
++      "options_es": [
++        "abc",
++        "acb",
++        "cba",
++        "bca"
++      ],
++      "options_en": [
++        "abc",
++        "acb",
++        "cba",
++        "bca"
++      ],
++      "correct_index": 2,
++      "correct_answer_es": null,
++      "correct_answer_en": null,
++      "explanation_es": "Los callbacks se invocan en orden inverso al registro, como si hubiera `with` anidados, así que se añade \"c\", luego \"b\" y por último \"a\". Esperar \"abc\" es lo natural si se piensa en una cola, pero `ExitStack` funciona como una pila.",
++      "explanation_en": "Callbacks run in the reverse order of registration, as if nested `with` statements were used, so \"c\" is appended first, then \"b\" and finally \"a\". Expecting \"abc\" is natural if you think of a queue, but `ExitStack` works as a stack.",
++      "source": "Python Docs — https://docs.python.org/3/library/contextlib.html",
++      "expected_time_ms": 42000,
++      "tags": [
++        "contextlib",
++        "exitstack",
++        "orden"
++      ]
++    },
++    {
++      "id": "q020702008",
++      "skill_id": "sk020702",
++      "type": "fill_blank_exec",
++      "difficulty_tier": "hard",
++      "question_es": "Rellena el hueco `___` para que el programa imprima `hello` y, en la línea siguiente, `False`. Se quiere reutilizar el objeto que ya existe y que `nullcontext` no lo cierre.\n\n```python\nimport io\nfrom contextlib import nullcontext\n\nbuf = io.StringIO(\"hello\\nworld\\n\")\nwith nullcontext(___) as f:\n    print(f.readline().strip())\nprint(buf.closed)\n```",
++      "question_en": "Fill in the blank `___` so the program prints `hello` and, on the next line, `False`. The goal is to reuse the object that already exists and have `nullcontext` leave it open.\n\n```python\nimport io\nfrom contextlib import nullcontext\n\nbuf = io.StringIO(\"hello\\nworld\\n\")\nwith nullcontext(___) as f:\n    print(f.readline().strip())\nprint(buf.closed)\n```",
++      "options_es": null,
++      "options_en": null,
++      "correct_index": null,
++      "correct_answer_es": "hello\nFalse",
++      "correct_answer_en": "hello\nFalse",
++      "explanation_es": "`nullcontext(enter_result)` devuelve ese argumento desde `__enter__` y no hace nada más, así que `f` es el propio `buf` y sigue abierto (`closed` es `False`). Un `io.StringIO(...)` nuevo también imprimiría algo, pero no reutilizaría `buf`, que es lo que pide el enunciado.",
++      "explanation_en": "`nullcontext(enter_result)` returns that argument from `__enter__` and does nothing else, so `f` is `buf` itself and stays open (`closed` is `False`). A fresh `io.StringIO(...)` would also print something, but it would not reuse `buf`, which is what the statement asks for.",
++      "source": "Python Docs — https://docs.python.org/3/library/contextlib.html",
++      "expected_time_ms": 60000,
++      "tags": [
++        "contextlib",
++        "nullcontext",
++        "enter_result"
++      ]
++    },
++    {
++      "id": "q020702009",
++      "skill_id": "sk020702",
++      "type": "fill_blank_exec",
++      "difficulty_tier": "expert",
++      "question_es": "Rellena el hueco `___` para que el programa imprima exactamente `1 'ab\\n'`: la salida del bloque debe capturarse en memoria y leerse luego con `getvalue()`.\n\n```python\nimport io\nfrom contextlib import redirect_stdout\n\nwith redirect_stdout(___) as f:\n    print(\"a\", end=\"\")\n    print(\"b\")\nprint(f.getvalue().count(\"\\n\"), repr(f.getvalue()))\n```",
++      "question_en": "Fill in the blank `___` so the program prints exactly `1 'ab\\n'`: the output of the block must be captured in memory and later read with `getvalue()`.\n\n```python\nimport io\nfrom contextlib import redirect_stdout\n\nwith redirect_stdout(___) as f:\n    print(\"a\", end=\"\")\n    print(\"b\")\nprint(f.getvalue().count(\"\\n\"), repr(f.getvalue()))\n```",
++      "options_es": null,
++      "options_en": null,
++      "correct_index": null,
++      "correct_answer_es": "1 'ab\\n'",
++      "correct_answer_en": "1 'ab\\n'",
++      "explanation_es": "`redirect_stdout` devuelve desde `__enter__` el nuevo destino, así que `f` es el `io.StringIO` y `getvalue()` contiene lo impreso dentro del bloque: \"ab\" más el salto del segundo `print`. Si se pasara un archivo real no habría `getvalue()`, y lo impreso en el bloque nunca llegaría a la consola.",
++      "explanation_en": "`redirect_stdout` returns the new target from `__enter__`, so `f` is the `io.StringIO` and `getvalue()` holds what was printed inside the block: \"ab\" plus the newline from the second `print`. A real file would have no `getvalue()`, and what the block printed would never reach the console.",
++      "source": "Python Docs — https://docs.python.org/3/library/contextlib.html",
++      "expected_time_ms": 100000,
++      "tags": [
++        "contextlib",
++        "redirect_stdout",
++        "stringio"
++      ]
++    },
++    {
++      "id": "q020702010",
++      "skill_id": "sk020702",
++      "type": "fill_blank",
++      "difficulty_tier": "hard",
++      "question_es": "Cuando un gestor basado en `ContextDecorator` se usa como decorador de una función, no hay forma de acceder al valor devuelto por ___.",
++      "question_en": "When a manager based on `ContextDecorator` is used as a function decorator, there is no way to access the value returned by ___.",
++      "options_es": null,
++      "options_en": null,
++      "correct_index": null,
++      "correct_answer_es": "__enter__",
++      "correct_answer_en": "__enter__",
++      "explanation_es": "Con el decorador no existe la cláusula `as`, así que el valor que devuelve `__enter__` queda inaccesible; si hace falta, hay que usar un `with` explícito. No es `__exit__` porque este método devuelve si se suprime la excepción, no un recurso que se pueda enlazar.",
++      "explanation_en": "A decorator has no `as` clause, so the value returned by `__enter__` is unreachable; if it is needed, an explicit `with` statement must be used. It is not `__exit__`, because that method reports whether the exception is suppressed rather than returning a resource to bind.",
++      "source": "Python Docs — https://docs.python.org/3/library/contextlib.html",
++      "expected_time_ms": 55000,
++      "tags": [
++        "contextlib",
++        "contextdecorator",
++        "decoradores"
++      ]
++    }
++  ]
++}
+diff --git a/content/questions/track02_python_intermediate/sk020703_37_6.json b/content/questions/track02_python_intermediate/sk020703_37_6.json
+new file mode 100644
+index 0000000..d706b8c
+--- /dev/null
++++ b/content/questions/track02_python_intermediate/sk020703_37_6.json
+@@ -0,0 +1,291 @@
++{
++  "questions": [
++    {
++      "id": "q020703001",
++      "skill_id": "sk020703",
++      "type": "mcq",
++      "difficulty_tier": "easy",
++      "question_es": "Un script llama a `logging.info('I told you so')` sin configurar nada y no aparece nada en la consola. ¿Por qué?",
++      "question_en": "A script calls `logging.info('I told you so')` with no configuration and nothing shows up on the console. Why?",
++      "options_es": [
++        "Porque `info` escribe solo en archivo, nunca en la consola",
++        "Porque `info` exige llamar antes a `basicConfig` con un nivel",
++        "Porque el umbral inicial es WARNING y INFO queda por debajo",
++        "Porque INFO solo se muestra cuando hay un handler propio"
++      ],
++      "options_en": [
++        "Because `info` writes only to a file, never to the console",
++        "Because `info` needs a prior `basicConfig` call that sets a level",
++        "Because the threshold starts at WARNING and INFO is below it",
++        "Because INFO only shows up when a handler of its own exists"
++      ],
++      "correct_index": 2,
++      "correct_answer_es": null,
++      "correct_answer_en": null,
++      "explanation_es": "El logger raíz descarta todo lo que esté por debajo de WARNING mientras no cambies su nivel, y INFO está por debajo. Pensar que hace falta `basicConfig` es tentador, pero las funciones del módulo lo invocan solas cuando no hay handlers.",
++      "explanation_en": "The root logger drops anything below WARNING until you change its level, and INFO is below it. Thinking `basicConfig` must be called first is tempting, but the module-level functions call it for you when no handlers exist.",
++      "source": "Python Docs — https://docs.python.org/3/howto/logging.html",
++      "expected_time_ms": 20000,
++      "tags": [
++        "logging",
++        "levels",
++        "warning"
++      ]
++    },
++    {
++      "id": "q020703002",
++      "skill_id": "sk020703",
++      "type": "mcq",
++      "difficulty_tier": "hard",
++      "question_es": "Un logger tiene nivel DEBUG y su único handler tiene nivel ERROR. Llamas a `logger.warning('x')`. ¿Qué ocurre?",
++      "question_en": "A logger has level DEBUG and its only handler has level ERROR. You call `logger.warning('x')`. What happens?",
++      "options_es": [
++        "El handler lo emite, porque el nivel del logger manda sobre el del handler",
++        "El logger lo descarta, porque WARNING es menor que el nivel del handler",
++        "El mensaje sale dos veces, una por el logger y otra por el handler",
++        "El logger lo pasa al handler, pero este lo descarta por su propio nivel"
++      ],
++      "options_en": [
++        "The handler emits it, because the logger's level overrides the handler's",
++        "The logger drops it, because WARNING is below the handler's level",
++        "The message appears twice, once from the logger and once from the handler",
++        "The logger passes it to the handler, which drops it by its own level"
++      ],
++      "correct_index": 3,
++      "correct_answer_es": null,
++      "correct_answer_en": null,
++      "explanation_es": "El logger decide qué pasa a sus handlers (WARNING supera a DEBUG) y luego cada handler aplica su propio umbral, que aquí es ERROR, así que descarta el aviso. La opción de que el logger lo descarta falla porque el logger solo mira su propio nivel.",
++      "explanation_en": "The logger decides what goes on to its handlers (WARNING clears DEBUG), and then each handler applies its own threshold, here ERROR, so it drops the warning. The option saying the logger drops it fails because the logger only checks its own level.",
++      "source": "Python Docs — https://docs.python.org/3/howto/logging.html",
++      "expected_time_ms": 60000,
++      "tags": [
++        "logging",
++        "handlers",
++        "levels"
++      ]
++    },
++    {
++      "id": "q020703003",
++      "skill_id": "sk020703",
++      "type": "mcq",
++      "difficulty_tier": "hard",
++      "question_es": "Existen los loggers `foo`, `foo.bar`, `foo.bar.baz` y `foo.bam`. ¿Qué afirmación sobre la jerarquía es correcta?",
++      "question_en": "The loggers `foo`, `foo.bar`, `foo.bar.baz` and `foo.bam` exist. Which statement about the hierarchy is correct?",
++      "options_es": [
++        "`foo.bar.baz` y `foo.bam` son ambos descendientes de `foo`",
++        "`foo.bam` es hijo de `foo.bar` porque se creó después de él",
++        "`foo.bar.baz` es independiente de `foo` por no ser hijo directo",
++        "Solo `foo.bar` pertenece a la jerarquía de `foo`; el resto no"
++      ],
++      "options_en": [
++        "`foo.bar.baz` and `foo.bam` are both descendants of `foo`",
++        "`foo.bam` is a child of `foo.bar` because it was created later",
++        "`foo.bar.baz` is independent of `foo` since it is no direct child",
++        "Only `foo.bar` belongs to the hierarchy of `foo`; the rest do not"
++      ],
++      "correct_index": 0,
++      "correct_answer_es": null,
++      "correct_answer_en": null,
++      "explanation_es": "La jerarquía se deduce de los nombres separados por puntos, no del orden de creación, y cualquier nombre que empiece por `foo.` desciende de `foo`, sea hijo directo o nieto. Por eso `foo.bar.baz` sí depende de `foo`.",
++      "explanation_en": "The hierarchy comes from the dot-separated names, not from creation order, and any name starting with `foo.` descends from `foo`, whether a direct child or a grandchild. That is why `foo.bar.baz` does depend on `foo`.",
++      "source": "Python Docs — https://docs.python.org/3/howto/logging.html",
++      "expected_time_ms": 55000,
++      "tags": [
++        "logging",
++        "hierarchy",
++        "getlogger"
++      ]
++    },
++    {
++      "id": "q020703004",
++      "skill_id": "sk020703",
++      "type": "mcq",
++      "difficulty_tier": "medium",
++      "question_es": "¿Qué método de un logger permite emitir un mensaje en un nivel personalizado, pasando ese nivel en la propia llamada?",
++      "question_en": "Which logger method lets you emit a message at a custom level, passing that level in the call itself?",
++      "options_es": [
++        "`Logger.exception`: añade el nivel como primer parámetro",
++        "`Logger.log`: el nivel se pasa como argumento explícito",
++        "`Logger.setLevel`: emite el mensaje en el nivel indicado",
++        "`Logger.addFilter`: asigna el nivel a cada mensaje nuevo"
++      ],
++      "options_en": [
++        "`Logger.exception`: it adds the level as the first parameter",
++        "`Logger.log`: the level is passed as an explicit argument",
++        "`Logger.setLevel`: it emits the message at the given level",
++        "`Logger.addFilter`: it assigns the level to each new message"
++      ],
++      "correct_index": 1,
++      "correct_answer_es": null,
++      "correct_answer_en": null,
++      "explanation_es": "`Logger.log(nivel, mensaje)` es la forma genérica; los métodos como `info` o `error` son atajos con el nivel fijo. `Logger.setLevel` es tentador, pero solo cambia el umbral del logger y no emite nada.",
++      "explanation_en": "`Logger.log(level, message)` is the generic form; methods like `info` or `error` are shortcuts with a fixed level. `Logger.setLevel` is tempting, but it only changes the logger's threshold and emits nothing.",
++      "source": "Python Docs — https://docs.python.org/3/howto/logging.html",
++      "expected_time_ms": 35000,
++      "tags": [
++        "logging",
++        "logger",
++        "custom-levels"
++      ]
++    },
++    {
++      "id": "q020703005",
++      "skill_id": "sk020703",
++      "type": "true_false",
++      "difficulty_tier": "medium",
++      "question_es": "Si el logger raíz ya tiene handlers, una llamada posterior a `logging.basicConfig(...)` no cambia nada, salvo que se pase `force=True`.",
++      "question_en": "If the root logger already has handlers, a later call to `logging.basicConfig(...)` changes nothing unless `force=True` is passed.",
++      "options_es": [
++        "Verdadero",
++        "Falso"
++      ],
++      "options_en": [
++        "True",
++        "False"
++      ],
++      "correct_index": 0,
++      "correct_answer_es": null,
++      "correct_answer_en": null,
++      "explanation_es": "Verdadero. `basicConfig` no hace nada si el logger raíz ya tiene handlers, y `force=True` quita los existentes antes de configurar de nuevo. Quien espera que la segunda llamada cambie el formato o el nivel se queda sin efecto.",
++      "explanation_en": "True. `basicConfig` does nothing if the root logger already has handlers, and `force=True` removes the existing ones before configuring again. Anyone expecting the second call to change the format or level gets no effect.",
++      "source": "Python Docs — https://docs.python.org/3/library/logging.html",
++      "expected_time_ms": 30000,
++      "tags": [
++        "logging",
++        "basicconfig",
++        "force"
++      ]
++    },
++    {
++      "id": "q020703006",
++      "skill_id": "sk020703",
++      "type": "code_output",
++      "difficulty_tier": "medium",
++      "question_es": "¿Qué imprime este código?\n\n```python\nimport io\nimport logging\n\nbuf = io.StringIO()\nlogging.basicConfig(force=True, stream=buf, level=logging.INFO, format=\"%(levelname)s:%(message)s\")\nlogging.debug(\"a\")\nlogging.info(\"b\")\nlogging.warning(\"c\")\nprint(buf.getvalue().splitlines())\n```",
++      "question_en": "What does this code print?\n\n```python\nimport io\nimport logging\n\nbuf = io.StringIO()\nlogging.basicConfig(force=True, stream=buf, level=logging.INFO, format=\"%(levelname)s:%(message)s\")\nlogging.debug(\"a\")\nlogging.info(\"b\")\nlogging.warning(\"c\")\nprint(buf.getvalue().splitlines())\n```",
++      "options_es": [
++        "['INFO:b', 'WARNING:c']",
++        "['DEBUG:a', 'INFO:b', 'WARNING:c']",
++        "['WARNING:c']",
++        "['b', 'c']"
++      ],
++      "options_en": [
++        "['INFO:b', 'WARNING:c']",
++        "['DEBUG:a', 'INFO:b', 'WARNING:c']",
++        "['WARNING:c']",
++        "['b', 'c']"
++      ],
++      "correct_index": 0,
++      "correct_answer_es": null,
++      "correct_answer_en": null,
++      "explanation_es": "Con el nivel en INFO se procesan INFO, WARNING, ERROR y CRITICAL, pero no DEBUG, así que `a` no aparece. El formato incluye `%(levelname)s`, por eso cada línea lleva el prefijo del nivel y no solo el texto.",
++      "explanation_en": "With the level set to INFO, INFO, WARNING, ERROR and CRITICAL are handled but DEBUG is not, so `a` never appears. The format includes `%(levelname)s`, so each line carries the level prefix rather than just the text.",
++      "source": "Python Docs — https://docs.python.org/3/howto/logging.html",
++      "expected_time_ms": 45000,
++      "tags": [
++        "logging",
++        "basicconfig",
++        "levels"
++      ]
++    },
++    {
++      "id": "q020703007",
++      "skill_id": "sk020703",
++      "type": "code_output",
++      "difficulty_tier": "expert",
++      "question_es": "¿Qué imprime este código?\n\n```python\nimport io\nimport logging\n\nbuf = io.StringIO()\nlogging.basicConfig(force=True, stream=buf, level=logging.DEBUG, format=\"root:%(message)s\")\nchild = logging.getLogger(\"app\")\nchild.setLevel(logging.DEBUG)\nhandler = logging.StreamHandler(buf)\nhandler.setFormatter(logging.Formatter(\"app:%(message)s\"))\nchild.addHandler(handler)\nchild.info(\"go\")\nprint(buf.getvalue().splitlines())\n```",
++      "question_en": "What does this code print?\n\n```python\nimport io\nimport logging\n\nbuf = io.StringIO()\nlogging.basicConfig(force=True, stream=buf, level=logging.DEBUG, format=\"root:%(message)s\")\nchild = logging.getLogger(\"app\")\nchild.setLevel(logging.DEBUG)\nhandler = logging.StreamHandler(buf)\nhandler.setFormatter(logging.Formatter(\"app:%(message)s\"))\nchild.addHandler(handler)\nchild.info(\"go\")\nprint(buf.getvalue().splitlines())\n```",
++      "options_es": [
++        "['app:go']",
++        "['root:go', 'app:go']",
++        "['root:go']",
++        "['app:go', 'root:go']"
++      ],
++      "options_en": [
++        "['app:go']",
++        "['root:go', 'app:go']",
++        "['root:go']",
++        "['app:go', 'root:go']"
++      ],
++      "correct_index": 3,
++      "correct_answer_es": null,
++      "correct_answer_en": null,
++      "explanation_es": "El mensaje pasa primero por el handler del propio logger `app` y después por los de sus ancestros, entre ellos el del raíz creado por `basicConfig`, de modo que se escribe dos veces y en ese orden. Quien cree que solo cuenta el handler más cercano obtiene `['app:go']`.",
++      "explanation_en": "The message goes first through the handler of the `app` logger itself and then through those of its ancestors, including the root one created by `basicConfig`, so it is written twice and in that order. Anyone who thinks only the nearest handler counts gets `['app:go']`.",
++      "source": "Python Docs — https://docs.python.org/3/howto/logging.html",
++      "expected_time_ms": 110000,
++      "tags": [
++        "logging",
++        "propagation",
++        "handlers",
++        "hierarchy"
++      ]
++    },
++    {
++      "id": "q020703008",
++      "skill_id": "sk020703",
++      "type": "fill_blank_exec",
++      "difficulty_tier": "medium",
++      "question_es": "Completa el hueco para que el programa imprima exactamente `Look before you leap!`.\n\n```python\nimport io\nimport logging\n\nbuf = io.StringIO()\nlogging.basicConfig(force=True, stream=buf, format=\"%(message)s\")\nlogging.warning(\"%s before you %s\", \"Look\", ___)\nprint(buf.getvalue().strip())\n```",
++      "question_en": "Fill in the blank so the program prints exactly `Look before you leap!`.\n\n```python\nimport io\nimport logging\n\nbuf = io.StringIO()\nlogging.basicConfig(force=True, stream=buf, format=\"%(message)s\")\nlogging.warning(\"%s before you %s\", \"Look\", ___)\nprint(buf.getvalue().strip())\n```",
++      "options_es": null,
++      "options_en": null,
++      "correct_index": null,
++      "correct_answer_es": "Look before you leap!",
++      "correct_answer_en": "Look before you leap!",
++      "explanation_es": "Los datos variables se pasan como argumentos tras la cadena de formato: el segundo `%s` recibe el último argumento. El hueco debe ser la cadena `\"leap!\"` con su signo de exclamación.",
++      "explanation_en": "Variable data is passed as arguments after the format string: the second `%s` receives the last argument. The blank must be the string `\"leap!\"` including its exclamation mark.",
++      "source": "Python Docs — https://docs.python.org/3/howto/logging.html",
++      "expected_time_ms": 50000,
++      "tags": [
++        "logging",
++        "arguments",
++        "format-string"
++      ]
++    },
++    {
++      "id": "q020703009",
++      "skill_id": "sk020703",
++      "type": "fill_blank_exec",
++      "difficulty_tier": "hard",
++      "question_es": "Completa el hueco para que el programa imprima exactamente `DEBUG:hi`.\n\n```python\nimport io\nimport logging\n\nbuf = io.StringIO()\nlogging.basicConfig(force=True, stream=buf, format=\"___:%(message)s\", level=logging.DEBUG)\nlogging.debug(\"hi\")\nprint(buf.getvalue().strip())\n```",
++      "question_en": "Fill in the blank so the program prints exactly `DEBUG:hi`.\n\n```python\nimport io\nimport logging\n\nbuf = io.StringIO()\nlogging.basicConfig(force=True, stream=buf, format=\"___:%(message)s\", level=logging.DEBUG)\nlogging.debug(\"hi\")\nprint(buf.getvalue().strip())\n```",
++      "options_es": null,
++      "options_en": null,
++      "correct_index": null,
++      "correct_answer_es": "DEBUG:hi",
++      "correct_answer_en": "DEBUG:hi",
++      "explanation_es": "El nombre del nivel de cada registro se obtiene con el atributo `levelname`, escrito `%(levelname)s` en el formato. Con `levelno` saldría el número 10 y no la palabra DEBUG.",
++      "explanation_en": "Each record's level name comes from the `levelname` attribute, written `%(levelname)s` in the format. Using `levelno` would print the number 10 instead of the word DEBUG.",
++      "source": "Python Docs — https://docs.python.org/3/howto/logging.html",
++      "expected_time_ms": 75000,
++      "tags": [
++        "logging",
++        "format",
++        "levelname"
++      ]
++    },
++    {
++      "id": "q020703010",
++      "skill_id": "sk020703",
++      "type": "fill_blank",
++      "difficulty_tier": "easy",
++      "question_es": "Si llamas a `logging.getLogger()` sin pasar ningún nombre, obtienes el logger ___.",
++      "question_en": "If you call `logging.getLogger()` without passing any name, you get the ___ logger.",
++      "options_es": null,
++      "options_en": null,
++      "correct_index": null,
++      "correct_answer_es": "root",
++      "correct_answer_en": "root",
++      "explanation_es": "Sin nombre, `getLogger` devuelve el logger de la raíz de la jerarquía, llamado `root`. Dar un nombre como `'app'` crea o recupera un logger distinto, hijo del raíz.",
++      "explanation_en": "With no name, `getLogger` returns the logger at the top of the hierarchy, called `root`. Giving a name such as `'app'` creates or fetches a different logger, a child of the root.",
++      "source": "Python Docs — https://docs.python.org/3/howto/logging.html",
++      "expected_time_ms": 22000,
++      "tags": [
++        "logging",
++        "getlogger",
++        "root"
++      ]
++    }
++  ]
++}
+diff --git a/content/questions/track02_python_intermediate/sk020704_37_6.json b/content/questions/track02_python_intermediate/sk020704_37_6.json
+new file mode 100644
+index 0000000..ab18be9
+--- /dev/null
++++ b/content/questions/track02_python_intermediate/sk020704_37_6.json
+@@ -0,0 +1,310 @@
++{
++  "questions": [
++    {
++      "id": "q020704001",
++      "skill_id": "sk020704",
++      "type": "mcq",
++      "difficulty_tier": "easy",
++      "question_es": "En un patrón de `glob.glob`, ¿qué fragmento coincide solo con el carácter literal `?` y no con cualquier carácter?",
++      "question_en": "In a `glob.glob` pattern, which fragment matches only the literal `?` character and not any character?",
++      "options_es": [
++        "`?`",
++        "`\\?`",
++        "`{?}`",
++        "`[?]`"
++      ],
++      "options_en": [
++        "`?`",
++        "`\\?`",
++        "`{?}`",
++        "`[?]`"
++      ],
++      "correct_index": 3,
++      "correct_answer_es": null,
++      "correct_answer_en": null,
++      "explanation_es": "Para buscar un metacarácter de forma literal se envuelve entre corchetes, así que `[?]` solo coincide con un signo de interrogación. Un `?` suelto es un comodín que acepta cualquier carácter, y la barra invertida no sirve como escape en estos patrones.",
++      "explanation_en": "To match a meta-character literally you wrap it in brackets, so `[?]` matches only a question mark. A bare `?` is a wildcard that accepts any character, and the backslash does not work as an escape in these patterns.",
++      "source": "Python Docs — https://docs.python.org/3/library/glob.html",
++      "expected_time_ms": 20000,
++      "tags": [
++        "glob",
++        "wildcards",
++        "escape"
++      ]
++    },
++    {
++      "id": "q020704002",
++      "skill_id": "sk020704",
++      "type": "mcq",
++      "difficulty_tier": "medium",
++      "question_es": "Imprimes `Path('.').glob('*.py')` en dos máquinas y los archivos salen en distinto orden. ¿Qué corrige el problema?",
++      "question_en": "You print `Path('.').glob('*.py')` on two machines and the files come out in a different order. What fixes the problem?",
++      "options_es": [
++        "Ordenar el resultado con `sorted`, porque el orden no está garantizado",
++        "Pasar `case_sensitive=True`, porque ese argumento fija el orden alfabético",
++        "Cambiar a `rglob`, porque ese método recorre los archivos en orden",
++        "Convertir cada ruta a `str`, porque así se devuelven ya ordenadas"
++      ],
++      "options_en": [
++        "Sort the result with `sorted`, because the order is not guaranteed",
++        "Pass `case_sensitive=True`, because that argument fixes the alphabetical order",
++        "Switch to `rglob`, because that method walks the files in order",
++        "Convert each path to `str`, because they are then returned already sorted"
++      ],
++      "correct_index": 0,
++      "correct_answer_es": null,
++      "correct_answer_en": null,
++      "explanation_es": "La documentación avisa de que las rutas se devuelven sin un orden concreto y que, si lo necesitas, debes ordenar el resultado. `case_sensitive` solo cambia cómo se comparan las mayúsculas, y `rglob` tampoco ordena nada.",
++      "explanation_en": "The documentation warns that paths come back in no particular order and that you must sort the result if you need one. `case_sensitive` only changes how letter case is compared, and `rglob` does not sort anything either.",
++      "source": "Python Docs — https://docs.python.org/3/library/pathlib.html",
++      "expected_time_ms": 30000,
++      "tags": [
++        "pathlib",
++        "glob",
++        "orden"
++      ]
++    },
++    {
++      "id": "q020704003",
++      "skill_id": "sk020704",
++      "type": "mcq",
++      "difficulty_tier": "medium",
++      "question_es": "Un directorio contiene `card.gif` y `.card.gif`. ¿Qué devuelven `glob.glob('*.gif')` y `Path('.').glob('*.gif')` sin argumentos extra?",
++      "question_en": "A directory contains `card.gif` and `.card.gif`. What do `glob.glob('*.gif')` and `Path('.').glob('*.gif')` return with no extra arguments?",
++      "options_es": [
++        "Ambas devuelven solo `card.gif`",
++        "`glob.glob` devuelve solo `card.gif`; `Path.glob` devuelve los dos archivos",
++        "`glob.glob` devuelve los dos archivos; `Path.glob` devuelve solo `card.gif`",
++        "Ambas devuelven los dos archivos porque `*` cubre el punto"
++      ],
++      "options_en": [
++        "Both return only `card.gif`",
++        "`glob.glob` returns only `card.gif`; `Path.glob` returns both files",
++        "`glob.glob` returns both files; `Path.glob` returns only `card.gif`",
++        "Both return both files because `*` covers the leading dot"
++      ],
++      "correct_index": 1,
++      "correct_answer_es": null,
++      "correct_answer_en": null,
++      "explanation_es": "En pathlib los archivos que empiezan por punto no son especiales, así que `Path.glob` también encuentra `.card.gif`. El módulo `glob` los oculta salvo que el patrón empiece por punto o actives `include_hidden`.",
++      "explanation_en": "In pathlib, files beginning with a dot are not special, so `Path.glob` also finds `.card.gif`. The `glob` module hides them unless the pattern starts with a dot or you enable `include_hidden`.",
++      "source": "Python Docs — https://docs.python.org/3/library/pathlib.html",
++      "expected_time_ms": 35000,
++      "tags": [
++        "glob",
++        "pathlib",
++        "ocultos"
++      ]
++    },
++    {
++      "id": "q020704004",
++      "skill_id": "sk020704",
++      "type": "mcq",
++      "difficulty_tier": "hard",
++      "question_es": "¿Qué devuelve `PurePosixPath('foo/..').parent`?",
++      "question_en": "What does `PurePosixPath('foo/..').parent` return?",
++      "options_es": [
++        "PurePosixPath('..')",
++        "PurePosixPath('.')",
++        "PurePosixPath('foo')",
++        "PurePosixPath('foo/..')"
++      ],
++      "options_en": [
++        "PurePosixPath('..')",
++        "PurePosixPath('.')",
++        "PurePosixPath('foo')",
++        "PurePosixPath('foo/..')"
++      ],
++      "correct_index": 2,
++      "correct_answer_es": null,
++      "correct_answer_en": null,
++      "explanation_es": "`parent` es una operación puramente léxica: solo quita el último componente, sea cual sea, y deja `foo`. No interpreta `..` como «subir un nivel», que habría dado `.`; para eso haría falta resolver la ruta antes.",
++      "explanation_en": "`parent` is a purely lexical operation: it just drops the last component, whatever it is, leaving `foo`. It does not treat `..` as \"go up one level\", which would have given `.`; you would need to resolve the path first.",
++      "source": "Python Docs — https://docs.python.org/3/library/pathlib.html",
++      "expected_time_ms": 60000,
++      "tags": [
++        "pathlib",
++        "parent",
++        "purepath"
++      ]
++    },
++    {
++      "id": "q020704005",
++      "skill_id": "sk020704",
++      "type": "true_false",
++      "difficulty_tier": "hard",
++      "question_es": "`PurePosixPath('/etc') / '/tmp'` produce `PurePosixPath('/etc/tmp')`.",
++      "question_en": "`PurePosixPath('/etc') / '/tmp'` produces `PurePosixPath('/etc/tmp')`.",
++      "options_es": [
++        "Verdadero",
++        "Falso"
++      ],
++      "options_en": [
++        "True",
++        "False"
++      ],
++      "correct_index": 1,
++      "correct_answer_es": null,
++      "correct_answer_en": null,
++      "explanation_es": "Falso. Si el operando de la derecha es una ruta absoluta, la ruta anterior se ignora, así que el resultado es `PurePosixPath('/tmp')`. Es el mismo comportamiento que `os.path.join`.",
++      "explanation_en": "False. When the right-hand operand is an absolute path, the previous path is ignored, so the result is `PurePosixPath('/tmp')`. It is the same behaviour as `os.path.join`.",
++      "source": "Python Docs — https://docs.python.org/3/library/pathlib.html",
++      "expected_time_ms": 50000,
++      "tags": [
++        "pathlib",
++        "operador",
++        "rutas"
++      ]
++    },
++    {
++      "id": "q020704006",
++      "skill_id": "sk020704",
++      "type": "code_output",
++      "difficulty_tier": "medium",
++      "question_es": "¿Qué imprime el siguiente código?\n\n```python\nfrom pathlib import PurePosixPath\np = PurePosixPath(\"backup/data.tar.gz\")\nprint(p.with_suffix(\".zip\"))\n```",
++      "question_en": "What does the following code print?\n\n```python\nfrom pathlib import PurePosixPath\np = PurePosixPath(\"backup/data.tar.gz\")\nprint(p.with_suffix(\".zip\"))\n```",
++      "options_es": [
++        "backup/data.zip",
++        "backup/data.tar.zip",
++        "backup/data.tar.gz.zip",
++        "backup/data.tar.gz"
++      ],
++      "options_en": [
++        "backup/data.zip",
++        "backup/data.tar.zip",
++        "backup/data.tar.gz.zip",
++        "backup/data.tar.gz"
++      ],
++      "correct_index": 1,
++      "correct_answer_es": null,
++      "correct_answer_en": null,
++      "explanation_es": "`with_suffix` devuelve una ruta nueva con el sufijo cambiado, y el sufijo es solo la última porción tras un punto, `.gz`. Por eso `.tar` se conserva y queda `backup/data.tar.zip`; quitar ambas extensiones sería el error tentador.",
++      "explanation_en": "`with_suffix` returns a new path with the suffix changed, and the suffix is only the last dot-separated portion, `.gz`. So `.tar` stays and the result is `backup/data.tar.zip`; dropping both extensions is the tempting mistake.",
++      "source": "Python Docs — https://docs.python.org/3/library/pathlib.html",
++      "expected_time_ms": 40000,
++      "tags": [
++        "pathlib",
++        "with_suffix",
++        "suffix"
++      ]
++    },
++    {
++      "id": "q020704007",
++      "skill_id": "sk020704",
++      "type": "code_output",
++      "difficulty_tier": "expert",
++      "question_es": "¿Qué imprime el siguiente código?\n\n```python\nimport glob\nimport tempfile\nfrom pathlib import Path\nwith tempfile.TemporaryDirectory() as d:\n    r = Path(d)\n    (r / \"sub\").mkdir()\n    for n in (\"a.txt\", \"sub/b.txt\"):\n        (r / n).write_text(\"x\")\n    one = sorted(glob.glob(\"**/*.txt\", root_dir=d))\n    two = sorted(glob.glob(\"**/*.txt\", root_dir=d, recursive=True))\n    print(one, two)\n```",
++      "question_en": "What does the following code print?\n\n```python\nimport glob\nimport tempfile\nfrom pathlib import Path\nwith tempfile.TemporaryDirectory() as d:\n    r = Path(d)\n    (r / \"sub\").mkdir()\n    for n in (\"a.txt\", \"sub/b.txt\"):\n        (r / n).write_text(\"x\")\n    one = sorted(glob.glob(\"**/*.txt\", root_dir=d))\n    two = sorted(glob.glob(\"**/*.txt\", root_dir=d, recursive=True))\n    print(one, two)\n```",
++      "options_es": [
++        "['sub/b.txt'] ['a.txt', 'sub/b.txt']",
++        "['a.txt', 'sub/b.txt'] ['a.txt', 'sub/b.txt']",
++        "[] ['a.txt', 'sub/b.txt']",
++        "['sub/b.txt'] ['sub/b.txt']"
++      ],
++      "options_en": [
++        "['sub/b.txt'] ['a.txt', 'sub/b.txt']",
++        "['a.txt', 'sub/b.txt'] ['a.txt', 'sub/b.txt']",
++        "[] ['a.txt', 'sub/b.txt']",
++        "['sub/b.txt'] ['sub/b.txt']"
++      ],
++      "correct_index": 0,
++      "correct_answer_es": null,
++      "correct_answer_en": null,
++      "explanation_es": "Sin `recursive=True`, `**` se comporta como un `*` normal y exige exactamente un directorio intermedio, por eso solo aparece `sub/b.txt`. Con `recursive=True` coincide con cero o más directorios y entonces también entra `a.txt`.",
++      "explanation_en": "Without `recursive=True`, `**` behaves like a plain `*` and requires exactly one intermediate directory, so only `sub/b.txt` shows up. With `recursive=True` it matches zero or more directories, so `a.txt` is included as well.",
++      "source": "Python Docs — https://docs.python.org/3/library/glob.html",
++      "expected_time_ms": 100000,
++      "tags": [
++        "glob",
++        "recursive",
++        "tempfile"
++      ]
++    },
++    {
++      "id": "q020704008",
++      "skill_id": "sk020704",
++      "type": "code_output",
++      "difficulty_tier": "hard",
++      "question_es": "¿Qué imprime este programa?\n\n```python\nimport tempfile\nfrom pathlib import Path\nwith tempfile.TemporaryDirectory() as d:\n    root = Path(d)\n    (root / \"pkg\").mkdir()\n    for n in (\"run.py\", \"pkg/util.py\", \"pkg/notes.txt\"):\n        (root / n).write_text(\"\")\n    found = sorted(str(x.relative_to(root)) for x in root.glob(\"**/*.py\"))\n    print(found)\n```",
++      "question_en": "What does this program print?\n\n```python\nimport tempfile\nfrom pathlib import Path\nwith tempfile.TemporaryDirectory() as d:\n    root = Path(d)\n    (root / \"pkg\").mkdir()\n    for n in (\"run.py\", \"pkg/util.py\", \"pkg/notes.txt\"):\n        (root / n).write_text(\"\")\n    found = sorted(str(x.relative_to(root)) for x in root.glob(\"**/*.py\"))\n    print(found)\n```",
++      "options_es": [
++        "['pkg/util.py', 'run.py']",
++        "['run.py']",
++        "['pkg/notes.txt', 'pkg/util.py', 'run.py']",
++        "['pkg/util.py']"
++      ],
++      "options_en": [
++        "['pkg/util.py', 'run.py']",
++        "['run.py']",
++        "['pkg/notes.txt', 'pkg/util.py', 'run.py']",
++        "['pkg/util.py']"
++      ],
++      "correct_index": 0,
++      "correct_answer_es": null,
++      "correct_answer_en": null,
++      "explanation_es": "En pathlib, `**` siempre es recursivo y admite cero directorios, así que `**/*.py` encuentra tanto `run.py` como `pkg/util.py`. Con `*.py` solo saldría `run.py`, y con `*/*.py` solo `pkg/util.py`.",
++      "explanation_en": "In pathlib, `**` is always recursive and allows zero directories, so `**/*.py` finds both `run.py` and `pkg/util.py`. With `*.py` only `run.py` would appear, and with `*/*.py` only `pkg/util.py`.",
++      "source": "Python Docs — https://docs.python.org/3/library/pathlib.html",
++      "expected_time_ms": 75000,
++      "tags": [
++        "pathlib",
++        "glob",
++        "recursivo"
++      ]
++    },
++    {
++      "id": "q020704009",
++      "skill_id": "sk020704",
++      "type": "code_output",
++      "difficulty_tier": "medium",
++      "question_es": "¿Qué imprime este programa?\n\n```python\nfrom pathlib import PurePosixPath\np = PurePosixPath(\"/usr/bin/python3\")\nprint(p.parts)\n```",
++      "question_en": "What does this program print?\n\n```python\nfrom pathlib import PurePosixPath\np = PurePosixPath(\"/usr/bin/python3\")\nprint(p.parts)\n```",
++      "options_es": [
++        "('usr', 'bin', 'python3')",
++        "['/', 'usr', 'bin', 'python3']",
++        "('/usr', 'bin', 'python3')",
++        "('/', 'usr', 'bin', 'python3')"
++      ],
++      "options_en": [
++        "('usr', 'bin', 'python3')",
++        "['/', 'usr', 'bin', 'python3']",
++        "('/usr', 'bin', 'python3')",
++        "('/', 'usr', 'bin', 'python3')"
++      ],
++      "correct_index": 3,
++      "correct_answer_es": null,
++      "correct_answer_en": null,
++      "explanation_es": "`parts` devuelve una tupla con los componentes de la ruta, y la raíz `/` cuenta como el primero. Atributos como `parent` o `name` devuelven una sola ruta o cadena, no una tupla.",
++      "explanation_en": "`parts` returns a tuple with the path's components, and the root `/` counts as the first one. Attributes such as `parent` or `name` return a single path or string, not a tuple.",
++      "source": "Python Docs — https://docs.python.org/3/library/pathlib.html",
++      "expected_time_ms": 45000,
++      "tags": [
++        "pathlib",
++        "parts",
++        "purepath"
++      ]
++    },
++    {
++      "id": "q020704010",
++      "skill_id": "sk020704",
++      "type": "fill_blank",
++      "difficulty_tier": "easy",
++      "question_es": "Para que `glob.glob` deje que los comodines coincidan con segmentos que empiezan por punto, hay que pasar `___=True`.",
++      "question_en": "For `glob.glob` to let wildcards match path segments that begin with a dot, you must pass `___=True`.",
++      "options_es": null,
++      "options_en": null,
++      "correct_index": null,
++      "correct_answer_es": "include_hidden",
++      "correct_answer_en": "include_hidden",
++      "explanation_es": "El parámetro `include_hidden` permite que los comodines coincidan con segmentos que empiezan por punto. `recursive`, en cambio, solo controla el significado de `**`.",
++      "explanation_en": "The `include_hidden` parameter lets wildcards match path segments that begin with a dot. `recursive`, by contrast, only controls what `**` means.",
++      "source": "Python Docs — https://docs.python.org/3/library/glob.html",
++      "expected_time_ms": 20000,
++      "tags": [
++        "glob",
++        "include_hidden",
++        "ocultos"
++      ]
++    }
++  ]
++}
+-- 
+2.43.0
+
