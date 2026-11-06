@@ -568,7 +568,7 @@ uno. Sin H.11 y H.SEED, nada de esta serie existe para un usuario.
 
 | H.16 | **DECIDIDA** (ADR-50p) — dueño: proteger `master` (PR obligatorio) en GitHub → Branches; staging (31.1) aprobado, alta con coste por el dueño |
 | H.12 | PRI 0 de seguridad — rotar la `GROQ_API_KEY`. Estuvo commite… |
-| H.13 | **CERRADA** 2026-10-22 (ADR-70): runners de vuelta desde el 2026-10-21; CI verde en #322 |
+| H.13 | **CERRADA** 2026-10-22 (ADR-70): runners de vuelta desde el 2026-10-21; CI verde en #322. **2026-11-06: de nuevo rojo** — `master` y las ramas fallan en ~4 s sin correr tests (p. ej. run 42213723937); causa sin investigar (¿facturación?), la puerta es la local |
 | H.2 | Apple Developer Program — y desde 2026-09-18 también bloquea… |
 | H.3 | Google Play Console |
 | H.5 | Submisión a stores |
