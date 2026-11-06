@@ -36,6 +36,15 @@ for lang in ("es", "en"):
     ]
 
 
+@pytest.fixture(autouse=True)
+def _sin_git_del_hook(monkeypatch: pytest.MonkeyPatch) -> None:
+    """El pre-push exporta GIT_DIR (y compañía): sin quitarlas, el `git init`/`git add` de la
+    copia temporal escribía en el repo real: `release.keystore` en el índice y `core.bare = true` en su config."""
+    for var in ("GIT_DIR", "GIT_WORK_TREE", "GIT_INDEX_FILE", "GIT_OBJECT_DIRECTORY",
+                "GIT_ALTERNATE_OBJECT_DIRECTORIES", "GIT_COMMON_DIR", "GIT_PREFIX"):
+        monkeypatch.delenv(var, raising=False)
+
+
 @pytest.fixture()
 def root(tmp_path: Path) -> Path:
     for f in FILES:
