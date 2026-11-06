@@ -19,8 +19,10 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from app.core.security import (
     create_access_token,
     create_refresh_token,
+    create_session,
     get_password_hash,
 )
+from app.models.auth import UserSession
 from app.models.user import User
 
 PASSWORD = "Passw0rd!long"
@@ -88,3 +90,20 @@ async def test_un_codigo_malo_no_corta_nada(client: AsyncClient, db_session: Asy
     assert (await client.get("/api/v1/auth/me", headers=old)).status_code == 200
     row = (await db_session.execute(select(User.jwt_version).where(User.id == user.id))).scalar_one()
     assert row == 1
+
+
+@pytest.mark.asyncio
+async def test_las_sesiones_registradas_quedan_revocadas_y_solo_vive_la_nueva(
+    client: AsyncClient, db_session: AsyncSession
+):
+    user = await _user(db_session)
+    uid = user.id
+    viejas = [await create_session(uid, "203.0.113.9", "robada", db_session) for _ in range(2)]
+    _, r = await _enable(client, user)
+    assert r.status_code == 200, r.text
+
+    db_session.expire_all()
+    filas = (await db_session.execute(select(UserSession).where(UserSession.user_id == uid))).scalars().all()
+    vivas = [f for f in filas if not f.revoked]
+    assert len(filas) == 3 and len(vivas) == 1
+    assert str(vivas[0].id) not in {str(v) for v in viejas}

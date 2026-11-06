@@ -6,7 +6,6 @@ import uuid
 
 from fastapi import APIRouter, Depends, HTTPException, Request, Response, status
 from pydantic import BaseModel, Field
-from sqlalchemy import update
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.cookies import set_auth_cookies
@@ -28,7 +27,6 @@ from app.core.security import (
     verify_token,
 )
 from app.core.security_middleware import client_ip as _client_ip
-from app.models.auth import UserSession
 from app.models.user import User
 from app.schemas.user import Token
 from app.services import account_deletion
@@ -166,19 +164,13 @@ async def enable_2fa_endpoint(
     y en el cuerpo (el puente de iOS usa el cuerpo), para no salir de su sesión.
     """
     try:
-        enabled = await enable_2fa(current_user.id, payload.totp_code, db=db)
+        enabled = await enable_2fa(current_user.id, payload.totp_code, db=db, cut_other_sessions=True)
         if not enabled:
             raise HTTPException(
                 status_code=status.HTTP_400_BAD_REQUEST,
                 detail="Invalid TOTP code; please try again",
             )
-        current_user.jwt_version = current_user.jwt_version + 1
-        await db.execute(
-            update(UserSession)
-            .where(UserSession.user_id == current_user.id, UserSession.revoked.is_(False))
-            .values(revoked=True)
-        )
-        await db.commit()
+        await db.refresh(current_user)
         sid = await create_session(
             current_user.id, _client_ip(request), request.headers.get("user-agent", ""), db
         )
