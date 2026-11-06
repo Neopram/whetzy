@@ -5,6 +5,23 @@ Versioning: [Semantic Versioning](https://semver.org/)
 
 ---
 
+## [Unreleased] — 2026-11-06 (retiradas dos dependencias del frontend sin ningún uso)
+
+**ES**
+
+- `react-router-dom` y `@tanstack/react-query` salen de `frontend/package.json` y del `package-lock.json` (−91 líneas, incluidas
+  sus dependencias transitivas). Ningún fichero de `src/`, `e2e/`, `scripts/` ni `vite.config.ts` las importaba: el enrutado es
+  manual por ruta en `App.tsx` y las llamadas van por `services/api.ts`. Menos superficie de avisos de seguridad y de instalación.
+  Sin cambios de comportamiento.
+
+**EN**
+
+- `react-router-dom` and `@tanstack/react-query` leave `frontend/package.json` and `package-lock.json` (−91 lines, transitive
+  dependencies included). No file in `src/`, `e2e/`, `scripts/` or `vite.config.ts` imported them: routing is manual per path in
+  `App.tsx` and calls go through `services/api.ts`. Less install and security-advisory surface. No behaviour change.
+
+---
+
 ## [Unreleased] — 2026-11-01 (nuevo endpoint GET /progress/activity)
 
 **ES**
