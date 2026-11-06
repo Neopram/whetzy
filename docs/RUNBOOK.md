@@ -206,7 +206,7 @@ Always recompute — never trust this line:
 cd backend && alembic heads     # must print exactly ONE head
 ```
 
-**First deploy to a DB with no alembic_version:** `start.sh` runs `alembic stamp head` before `upgrade head` to handle pre-existing schemas.
+**First deploy to a DB with no alembic_version:** `start.sh` calls `scripts/boot_tasks.sh`, which runs `alembic upgrade head` (fatal on failure). There is no `alembic stamp` step; a pre-existing schema without `alembic_version` must be stamped by hand before the first deploy.
 
 ## Local DB (Docker)
 
