@@ -1,0 +1,295 @@
+{
+ "skill_id": "sk150401",
+ "questions": [
+  {
+   "id": "q150401001",
+   "skill_id": "sk150401",
+   "type": "mcq",
+   "difficulty_tier": "medium",
+   "question_es": "Tienes un fichero con una palabra por línea y quieres ver primero las palabras que más se repiten, cada una con su recuento. ¿Qué tubería lo hace?",
+   "question_en": "You have a file with one word per line and want the most repeated words first, each with its count. Which pipeline does it?",
+   "options_es": [
+    "`sort palabras.txt | uniq -c | sort -n | head`",
+    "`sort palabras.txt | uniq -d`",
+    "`sort palabras.txt | uniq -c | sort -nr`",
+    "`sort -u palabras.txt | wc -l`"
+   ],
+   "options_en": [
+    "`sort words.txt | uniq -c | sort -n | head`",
+    "`sort words.txt | uniq -d`",
+    "`sort words.txt | uniq -c | sort -nr`",
+    "`sort -u words.txt | wc -l`"
+   ],
+   "correct_index": 2,
+   "correct_answer_es": null,
+   "correct_answer_en": null,
+   "explanation_es": "`uniq` solo junta líneas adyacentes, así que primero se ordena; `uniq -c` añade el recuento y `sort -nr` ordena numéricamente de mayor a menor. Las otras opciones no cuentan o no ordenan por frecuencia.",
+   "explanation_en": "`uniq` only merges adjacent lines, so you sort first; `uniq -c` adds the count and `sort -nr` orders numerically from highest to lowest. The other options either do not count or do not rank by frequency.",
+   "fid": "tldr:common/uniq",
+   "quote": "Display number of occurrences of each line, sorted by the most frequent",
+   "check": {
+    "script": "printf 'a\\nb\\na\\na\\nb\\nc\\n' | sort | uniq -c | sort -nr | awk '{print $2}'",
+    "expected": "a\nb\nc\n"
+   }
+  },
+  {
+   "id": "q150401002",
+   "skill_id": "sk150401",
+   "type": "mcq",
+   "difficulty_tier": "hard",
+   "question_es": "Quieres listar `/etc/passwd` ordenado por el identificador numérico de usuario (tercer campo, separado por `:`). ¿Qué comando es correcto?",
+   "question_en": "You want to list `/etc/passwd` ordered by the numeric user ID (third field, separated by `:`). Which command is correct?",
+   "options_es": [
+    "`sort -n /etc/passwd`",
+    "`sort -t : -k 3n /etc/passwd`",
+    "`sort -k 3 /etc/passwd`",
+    "`sort -t : -k 3 -r /etc/passwd`"
+   ],
+   "options_en": [
+    "`sort -n /etc/passwd`",
+    "`sort -t : -k 3n /etc/passwd`",
+    "`sort -k 3 /etc/passwd`",
+    "`sort -t : -k 3 -r /etc/passwd`"
+   ],
+   "correct_index": 1,
+   "correct_answer_es": null,
+   "correct_answer_en": null,
+   "explanation_es": "Hace falta declarar el separador con `-t :` y pedir orden numérico sobre el campo 3 con `-k 3n`. Sin `-t` los campos se separan por blancos, y sin `n` el orden de los números es alfabético.",
+   "explanation_en": "You must declare the separator with `-t :` and ask for numeric order on field 3 with `-k 3n`. Without `-t` fields split on blanks, and without `n` numbers sort alphabetically.",
+   "fid": "tldr:common/sort",
+   "quote": "by the 3rd field onward of each line numerically",
+   "check": null
+  },
+  {
+   "id": "q150401003",
+   "skill_id": "sk150401",
+   "type": "mcq",
+   "difficulty_tier": "easy",
+   "question_es": "Tienes `a.txt` y `b.txt` con el mismo número de líneas y quieres verlos lado a lado, cada uno en su columna. ¿Qué comando usas?",
+   "question_en": "You have `a.txt` and `b.txt` with the same number of lines and want to see them side by side, each in its own column. Which command do you use?",
+   "options_es": [
+    "`cat a.txt b.txt`",
+    "`paste -s a.txt b.txt`",
+    "`cut -f 1,2 a.txt b.txt`",
+    "`paste a.txt b.txt`"
+   ],
+   "options_en": [
+    "`cat a.txt b.txt`",
+    "`paste -s a.txt b.txt`",
+    "`cut -f 1,2 a.txt b.txt`",
+    "`paste a.txt b.txt`"
+   ],
+   "correct_index": 3,
+   "correct_answer_es": null,
+   "correct_answer_en": null,
+   "explanation_es": "`paste a.txt b.txt` une la línea n de cada fichero separándolas con un tabulador. `cat` las apila, `paste -s` aplana cada fichero en una sola línea y `cut` no combina ficheros.",
+   "explanation_en": "`paste a.txt b.txt` joins line n of each file separated by a tab. `cat` stacks them, `paste -s` flattens each file into one line, and `cut` does not combine files.",
+   "fid": "tldr:common/paste",
+   "quote": "Merge two files side by side, each in its column",
+   "check": null
+  },
+  {
+   "id": "q150401004",
+   "skill_id": "sk150401",
+   "type": "mcq",
+   "difficulty_tier": "medium",
+   "question_es": "Dos listas de usuarios ya están ordenadas, `f1` y `f2`. ¿Qué comando muestra solo los usuarios que aparecen en las dos?",
+   "question_en": "Two user lists, `f1` and `f2`, are already sorted. Which command shows only the users present in both?",
+   "options_es": [
+    "`comm -23 f1 f2`",
+    "`comm -12 f1 f2`",
+    "`comm -13 f1 f2`",
+    "`comm f1 f2 | sort -u`"
+   ],
+   "options_en": [
+    "`comm -23 f1 f2`",
+    "`comm -12 f1 f2`",
+    "`comm -13 f1 f2`",
+    "`comm f1 f2 | sort -u`"
+   ],
+   "correct_index": 1,
+   "correct_answer_es": null,
+   "correct_answer_en": null,
+   "explanation_es": "`comm` produce tres columnas (solo en el primero, solo en el segundo, comunes); `-12` suprime las dos primeras y deja las comunes. `-23` deja lo exclusivo de `f1`, `-13` lo de `f2`.",
+   "explanation_en": "`comm` produces three columns (only in the first, only in the second, common); `-12` suppresses the first two and leaves the common ones. `-23` leaves what is only in `f1`, `-13` what is only in `f2`.",
+   "fid": "tldr:common/comm",
+   "quote": "Print only lines common to both files",
+   "check": {
+    "script": "printf 'a\\nb\\nc\\n' > f1; printf 'b\\nc\\nd\\n' > f2; comm -12 f1 f2",
+    "expected": "b\nc\n"
+   }
+  },
+  {
+   "id": "q150401005",
+   "skill_id": "sk150401",
+   "type": "true_false",
+   "difficulty_tier": "easy",
+   "question_es": "`tr -d 'l'` elimina de la entrada todas las apariciones del carácter `l`.",
+   "question_en": "`tr -d 'l'` removes every occurrence of the character `l` from the input.",
+   "options_es": [
+    "Verdadero",
+    "Falso"
+   ],
+   "options_en": [
+    "True",
+    "False"
+   ],
+   "correct_index": 0,
+   "correct_answer_es": null,
+   "correct_answer_en": null,
+   "explanation_es": "Con `-d`, `tr` borra los caracteres del conjunto dado en lugar de traducirlos: `hello` pasa a `heo`.",
+   "explanation_en": "With `-d`, `tr` deletes the characters in the given set instead of translating them: `hello` becomes `heo`.",
+   "fid": "tldr:common/tr",
+   "quote": "Delete all occurrences of the specified set of characters from the input",
+   "check": {
+    "script": "printf 'hello\\n' | tr -d 'l'",
+    "expected": "heo\n"
+   }
+  },
+  {
+   "id": "q150401006",
+   "skill_id": "sk150401",
+   "type": "true_false",
+   "difficulty_tier": "easy",
+   "question_es": "Sin la opción `-d`, `cut -f 2` separa los campos de cada línea por espacios.",
+   "question_en": "Without the `-d` option, `cut -f 2` splits the fields of each line on spaces.",
+   "options_es": [
+    "Verdadero",
+    "Falso"
+   ],
+   "options_en": [
+    "True",
+    "False"
+   ],
+   "correct_index": 1,
+   "correct_answer_es": null,
+   "correct_answer_en": null,
+   "explanation_es": "El delimitador de `cut` es el tabulador; para espacios hay que indicar `-d ' '`. Con `a b` y solo `-f 2`, la línea no contiene tabulador y se imprime entera.",
+   "explanation_en": "The delimiter of `cut` is the tab; for spaces you must pass `-d ' '`. With `a b` and only `-f 2`, the line has no tab and is printed whole.",
+   "fid": "tldr:common/cut",
+   "quote": "default delimiter is `TAB`",
+   "check": {
+    "script": "printf 'a b\\n' | cut -f2",
+    "expected": "a b\n"
+   }
+  },
+  {
+   "id": "q150401007",
+   "skill_id": "sk150401",
+   "type": "fill_blank",
+   "difficulty_tier": "medium",
+   "question_es": "Para saber cuántos caracteres tiene la línea más larga de un fichero se usa `wc ___ fichero` (con la opción corta de una letra).",
+   "question_en": "To find how many characters the longest line of a file has, you use `wc ___ file` (with the one-letter short option).",
+   "options_es": null,
+   "options_en": null,
+   "correct_index": null,
+   "correct_answer_es": "-L",
+   "correct_answer_en": "-L",
+   "explanation_es": "`wc -L` (`--max-line-length`) imprime la longitud de la línea más larga; `-l` cuenta líneas, `-w` palabras y `-c` bytes.",
+   "explanation_en": "`wc -L` (`--max-line-length`) prints the length of the longest line; `-l` counts lines, `-w` words and `-c` bytes.",
+   "fid": "tldr:common/wc",
+   "quote": "Count the length of the longest line in number of characters",
+   "check": {
+    "script": "printf 'ab\\nabcd\\n' | wc {ANS}",
+    "expected": "4\n"
+   }
+  },
+  {
+   "id": "q150401008",
+   "skill_id": "sk150401",
+   "type": "fill_blank",
+   "difficulty_tier": "easy",
+   "question_es": "Para mostrar solo las líneas repetidas de un fichero: `sort fichero | uniq ___`.",
+   "question_en": "To show only the repeated lines of a file: `sort file | uniq ___`.",
+   "options_es": null,
+   "options_en": null,
+   "correct_index": null,
+   "correct_answer_es": "-d",
+   "correct_answer_en": "-d",
+   "explanation_es": "`uniq -d` (`--repeated`) imprime una vez cada línea duplicada; `-u` muestra justo las que no se repiten.",
+   "explanation_en": "`uniq -d` (`--repeated`) prints each duplicated line once; `-u` shows exactly the ones that are not repeated.",
+   "fid": "tldr:common/uniq",
+   "quote": "Display only duplicate lines",
+   "check": {
+    "script": "printf 'a\\nb\\na\\nc\\n' | sort | uniq {ANS}",
+    "expected": "a\n"
+   }
+  },
+  {
+   "id": "q150401009",
+   "skill_id": "sk150401",
+   "type": "code_output",
+   "difficulty_tier": "medium",
+   "question_es": "¿Qué imprime este comando?\n\n`printf 'a   b    c\\n' | tr -s ' '`",
+   "question_en": "What does this command print?\n\n`printf 'a   b    c\\n' | tr -s ' '`",
+   "options_es": [
+    "a b c",
+    "abc",
+    "a   b    c",
+    "a b  c"
+   ],
+   "options_en": [
+    "a b c",
+    "abc",
+    "a   b    c",
+    "a b  c"
+   ],
+   "correct_index": 0,
+   "correct_answer_es": null,
+   "correct_answer_en": null,
+   "explanation_es": "`-s` comprime cada serie de espacios repetidos en uno solo, sin borrarlos del todo: queda `a b c`.",
+   "explanation_en": "`-s` squeezes each run of repeated spaces into a single one without deleting them all: you get `a b c`.",
+   "fid": "tldr:common/tr",
+   "quote": "Compress a series of identical characters to a single character",
+   "check": {
+    "script": "printf 'a   b    c\\n' | tr -s ' '",
+    "expected": "a b c\n"
+   }
+  },
+  {
+   "id": "q150401010",
+   "skill_id": "sk150401",
+   "type": "code_output",
+   "difficulty_tier": "hard",
+   "question_es": "¿Qué imprime este comando?\n\n`printf 'a:2\\nb:10\\nc:2\\nd:9\\n' | sort -t: -k2,2n | cut -d: -f1`",
+   "question_en": "What does this command print?\n\n`printf 'a:2\\nb:10\\nc:2\\nd:9\\n' | sort -t: -k2,2n | cut -d: -f1`",
+   "options_es": [
+    "b\na\nc\nd",
+    "d\na\nc\nb",
+    "b\nd\nc\na",
+    "a\nc\nd\nb"
+   ],
+   "options_en": [
+    "b\na\nc\nd",
+    "d\na\nc\nb",
+    "b\nd\nc\na",
+    "a\nc\nd\nb"
+   ],
+   "correct_index": 3,
+   "correct_answer_es": null,
+   "correct_answer_en": null,
+   "explanation_es": "`sort` ordena numéricamente por el campo 2 (2, 2, 9, 10), no como texto, donde `10` iría antes que `2`. Los dos empates de `2` se desempatan comparando la línea entera, así que `a:2` va antes que `c:2`; `cut` conserva solo el primer campo.",
+   "explanation_en": "`sort` orders numerically by field 2 (2, 2, 9, 10), not as text, where `10` would come before `2`. The two ties on `2` are broken by comparing the whole line, so `a:2` comes before `c:2`; `cut` keeps only the first field.",
+   "fid": "tldr:common/sort",
+   "quote": "Sort a file using numeric rather than alphabetic order",
+   "check": {
+    "script": "printf 'a:2\\nb:10\\nc:2\\nd:9\\n' | sort -t: -k2,2n | cut -d: -f1",
+    "expected": "a\nc\nd\nb\n"
+   }
+  }
+ ],
+ "lesson": {
+  "title_es": "Tuberías de columnas: sort, uniq, cut, tr y wc",
+  "title_en": "Column pipelines: sort, uniq, cut, tr and wc",
+  "body_es": "Las herramientas de texto de Unix hacen una sola cosa y se combinan con tuberías. `sort` ordena líneas; con `-n` compara números en lugar de texto, con `-r` invierte el orden y con `-t` y `-k` elige un separador y un campo concreto. `cut` extrae columnas: `-d` fija el delimitador (por defecto, el tabulador) y `-f` los campos que quieres conservar.\n\n`uniq` elimina líneas repetidas, pero solo si son adyacentes, por eso casi siempre va detrás de `sort`. Con `-c` antepone el recuento a cada línea, con `-d` muestra solo las duplicadas y con `-u` solo las únicas. `tr` traduce o borra caracteres sueltos: `-d` los elimina y `-s` comprime series repetidas en un único carácter. Por último, `wc -l` cuenta líneas, `-w` palabras y `-c` bytes.\n\nUn patrón muy común es el ranking de frecuencias: ordenar, contar y volver a ordenar por el recuento. En el ejemplo, `sort` agrupa las palabras iguales, `uniq -c` las cuenta, `sort -nr` pone primero las más frecuentes y `head -3` se queda con las tres primeras. Recuerda que el orden numérico exige `-n`: sin él, 10 va antes que 9.",
+  "body_en": "Unix text tools each do one job and are combined with pipes. `sort` orders lines; with `-n` it compares numbers instead of text, `-r` reverses the order, and `-t` with `-k` picks a separator and a specific field. `cut` extracts columns: `-d` sets the delimiter (the default is the tab) and `-f` the fields you want to keep.\n\n`uniq` removes repeated lines, but only when they are adjacent, which is why it almost always follows `sort`. With `-c` it prefixes each line with its count, with `-d` it shows only duplicated lines, and with `-u` only unique ones. `tr` translates or deletes single characters: `-d` removes them and `-s` squeezes repeated runs into a single character. Finally, `wc -l` counts lines, `-w` words and `-c` bytes.\n\nA very common pattern is the frequency ranking: sort, count, then sort again by the count. In the example, `sort` groups identical words, `uniq -c` counts them, `sort -nr` puts the most frequent first, and `head -3` keeps the top three. Remember that numeric order needs `-n`: without it, 10 comes before 9.",
+  "example_code": "printf 'pear\\napple\\npear\\nfig\\napple\\npear\\n' | sort | uniq -c | sort -nr | head -3",
+  "example_output": "      3 pear\n      2 apple\n      1 fig\n"
+ },
+ "term": {
+  "term_es": "Tubería de filtros",
+  "term_en": "Filter pipeline",
+  "definition_es": "Cadena de comandos unidos con `|` donde la salida de cada uno es la entrada del siguiente, como `sort | uniq -c | sort -nr`.",
+  "definition_en": "A chain of commands joined with `|` where each one's output is the next one's input, such as `sort | uniq -c | sort -nr`."
+ }
+}

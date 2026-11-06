@@ -1,0 +1,14 @@
+{
+  "id": "l150401",
+  "skill_id": "sk150401",
+  "title_es": "Tuberías de columnas: sort, uniq, cut, tr y wc",
+  "title_en": "Column pipelines: sort, uniq, cut, tr and wc",
+  "language": "shell",
+  "body_es": "Las herramientas de texto de Unix hacen una sola cosa y se combinan con tuberías. `sort` ordena líneas; con `-n` compara números en lugar de texto, con `-r` invierte el orden y con `-t` y `-k` elige un separador y un campo concreto. `cut` extrae columnas: `-d` fija el delimitador (por defecto, el tabulador) y `-f` los campos que quieres conservar.\n\n`uniq` elimina líneas repetidas, pero solo si son adyacentes, por eso casi siempre va detrás de `sort`. Con `-c` antepone el recuento a cada línea, con `-d` muestra solo las duplicadas y con `-u` solo las únicas. `tr` traduce o borra caracteres sueltos: `-d` los elimina y `-s` comprime series repetidas en un único carácter. Por último, `wc -l` cuenta líneas, `-w` palabras y `-c` bytes.\n\nUn patrón muy común es el ranking de frecuencias: ordenar, contar y volver a ordenar por el recuento. En el ejemplo, `sort` agrupa las palabras iguales, `uniq -c` las cuenta, `sort -nr` pone primero las más frecuentes y `head -3` se queda con las tres primeras. Recuerda que el orden numérico exige `-n`: sin él, 10 va antes que 9.",
+  "body_en": "Unix text tools each do one job and are combined with pipes. `sort` orders lines; with `-n` it compares numbers instead of text, `-r` reverses the order, and `-t` with `-k` picks a separator and a specific field. `cut` extracts columns: `-d` sets the delimiter (the default is the tab) and `-f` the fields you want to keep.\n\n`uniq` removes repeated lines, but only when they are adjacent, which is why it almost always follows `sort`. With `-c` it prefixes each line with its count, with `-d` it shows only duplicated lines, and with `-u` only unique ones. `tr` translates or deletes single characters: `-d` removes them and `-s` squeezes repeated runs into a single character. Finally, `wc -l` counts lines, `-w` words and `-c` bytes.\n\nA very common pattern is the frequency ranking: sort, count, then sort again by the count. In the example, `sort` groups identical words, `uniq -c` counts them, `sort -nr` puts the most frequent first, and `head -3` keeps the top three. Remember that numeric order needs `-n`: without it, 10 comes before 9.",
+  "example_code": "printf 'pear\\napple\\npear\\nfig\\napple\\npear\\n' | sort | uniq -c | sort -nr | head -3",
+  "example_output": "      3 pear\n      2 apple\n      1 fig\n",
+  "source": "tldr-pages (uniq) — https://github.com/tldr-pages/tldr/blob/main/pages/common/uniq.md",
+  "order": 1,
+  "executable": false
+}

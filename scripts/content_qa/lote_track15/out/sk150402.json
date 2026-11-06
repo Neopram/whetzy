@@ -1,0 +1,280 @@
+{
+ "skill_id": "sk150402",
+ "questions": [
+  {
+   "id": "q150402001",
+   "skill_id": "sk150402",
+   "type": "mcq",
+   "difficulty_tier": "easy",
+   "question_es": "Estás escribiendo texto en `vim` (modo inserción) y quieres volver al modo normal para usar sus comandos. ¿Qué tecla pulsas?",
+   "question_en": "You are typing text in `vim` (insert mode) and want to go back to normal mode to use its commands. Which key do you press?",
+   "options_es": [
+    "Pulsar `i` otra vez",
+    "Escribir `:q` y Enter",
+    "Pulsar `<Esc>`",
+    "Pulsar `<Enter>` dos veces"
+   ],
+   "options_en": [
+    "Press `i` again",
+    "Type `:q` and Enter",
+    "Press `<Esc>`",
+    "Press `<Enter>` twice"
+   ],
+   "correct_index": 2,
+   "correct_answer_es": null,
+   "correct_answer_en": null,
+   "explanation_es": "`<Esc>` devuelve a modo normal; desde ahí se usan los comandos de Vim. `i` es justo lo que entra en modo inserción.",
+   "explanation_en": "`<Esc>` returns to normal mode, where Vim commands work. `i` is what enters insert mode in the first place.",
+   "fid": "tldr:common/vim",
+   "quote": "Pressing `<Esc>` goes back to normal mode, which enables the use of Vim commands.",
+   "check": null
+  },
+  {
+   "id": "q150402002",
+   "skill_id": "sk150402",
+   "type": "mcq",
+   "difficulty_tier": "medium",
+   "question_es": "Vas a editar `notes.txt` con `nano` y quieres que al guardar quede una copia de seguridad con el nombre `notes.txt~`. ¿Qué comando usas?",
+   "question_en": "You are about to edit `notes.txt` with `nano` and want a backup copy named `notes.txt~` left when you save. Which command do you use?",
+   "options_es": [
+    "`nano -B notes.txt`",
+    "`nano -R notes.txt`",
+    "`nano -I notes.txt`",
+    "`nano --softwrap notes.txt`"
+   ],
+   "options_en": [
+    "`nano -B notes.txt`",
+    "`nano -R notes.txt`",
+    "`nano -I notes.txt`",
+    "`nano --softwrap notes.txt`"
+   ],
+   "correct_index": 0,
+   "correct_answer_es": null,
+   "correct_answer_en": null,
+   "explanation_es": "`-B` (`--backup`) crea el fichero con `~` al guardar. `-R` es modo restringido, `-I` ignora los ficheros de configuración y `--softwrap` solo ajusta líneas largas.",
+   "explanation_en": "`-B` (`--backup`) creates the `~` file on save. `-R` is restricted mode, `-I` ignores configuration files and `--softwrap` only wraps long lines.",
+   "fid": "tldr:common/nano",
+   "quote": "Open a file and create a backup file (`path/to/file~`) on save",
+   "check": null
+  },
+  {
+   "id": "q150402003",
+   "skill_id": "sk150402",
+   "type": "mcq",
+   "difficulty_tier": "easy",
+   "question_es": "Un log (`app.log`) tiene un error en la línea 42 y quieres abrirlo en `vim` con el cursor ya en esa línea. ¿Qué comando usas?",
+   "question_en": "A log (`app.log`) shows an error on line 42 and you want to open it in `vim` with the cursor already on that line. Which command do you use?",
+   "options_es": [
+    "`vim app.log:42`",
+    "`vim -l 42 app.log`",
+    "`vim --line=42 app.log`",
+    "`vim +42 app.log`"
+   ],
+   "options_en": [
+    "`vim app.log:42`",
+    "`vim -l 42 app.log`",
+    "`vim --line=42 app.log`",
+    "`vim +42 app.log`"
+   ],
+   "correct_index": 3,
+   "correct_answer_es": null,
+   "correct_answer_en": null,
+   "explanation_es": "Solo `vim +42 fichero` coloca el cursor en la línea 42 al abrir; las otras formas no hacen eso.",
+   "explanation_en": "Only `vim +42 file` places the cursor on line 42 on opening; the other forms do not do that.",
+   "fid": "tldr:common/vim",
+   "quote": "Open a file at a specified line number",
+   "check": null
+  },
+  {
+   "id": "q150402004",
+   "skill_id": "sk150402",
+   "type": "mcq",
+   "difficulty_tier": "medium",
+   "question_es": "Comparas dos versiones de un fichero con `vimdiff` y quieres saltar a la siguiente diferencia. ¿Qué teclas usas en modo normal?",
+   "question_en": "You are comparing two versions of a file in `vimdiff` and want to jump to the next difference. Which keys do you use in normal mode?",
+   "options_es": [
+    "`[c`",
+    "`]c`",
+    "`<Ctrl w>` y luego `<l>`",
+    "`do`"
+   ],
+   "options_en": [
+    "`[c`",
+    "`]c`",
+    "`<Ctrl w>` then `<l>`",
+    "`do`"
+   ],
+   "correct_index": 1,
+   "correct_answer_es": null,
+   "correct_answer_en": null,
+   "explanation_es": "`]c` va a la siguiente diferencia y `[c` a la anterior. `<Ctrl w>` más `h`/`l` cambia de ventana y `do` copia el cambio desde la otra ventana.",
+   "explanation_en": "`]c` goes to the next difference and `[c` to the previous one. `<Ctrl w>` plus `h`/`l` switches window and `do` pulls the change from the other window.",
+   "fid": "tldr:common/vimdiff",
+   "quote": "Jump to the next difference:",
+   "check": null
+  },
+  {
+   "id": "q150402005",
+   "skill_id": "sk150402",
+   "type": "true_false",
+   "difficulty_tier": "easy",
+   "question_es": "`view notes.txt` abre el fichero en `vim` en modo de solo lectura, útil para consultar sin riesgo de modificarlo.",
+   "question_en": "`view notes.txt` opens the file in `vim` in read-only mode, handy for looking at it without risk of changing it.",
+   "options_es": [
+    "Verdadero",
+    "Falso"
+   ],
+   "options_en": [
+    "True",
+    "False"
+   ],
+   "correct_index": 0,
+   "correct_answer_es": null,
+   "correct_answer_en": null,
+   "explanation_es": "`view` es una versión de solo lectura de `vim` (equivale a `vim -R`).",
+   "explanation_en": "`view` is a read-only version of `vim` (equivalent to `vim -R`).",
+   "fid": "tldr:common/view",
+   "quote": "A read-only version of `vim`.",
+   "check": null
+  },
+  {
+   "id": "q150402006",
+   "skill_id": "sk150402",
+   "type": "true_false",
+   "difficulty_tier": "easy",
+   "question_es": "En `vim`, pulsar `ZZ` en modo normal sale del fichero descartando los cambios sin guardarlos.",
+   "question_en": "In `vim`, pressing `ZZ` in normal mode quits the file and discards the changes without saving them.",
+   "options_es": [
+    "Verdadero",
+    "Falso"
+   ],
+   "options_en": [
+    "True",
+    "False"
+   ],
+   "correct_index": 1,
+   "correct_answer_es": null,
+   "correct_answer_en": null,
+   "explanation_es": "Es falso: `ZZ` guarda y sale, igual que `:x` o `:wq`.",
+   "explanation_en": "False: `ZZ` saves and quits, just like `:x` or `:wq`.",
+   "fid": "tldr:common/vim",
+   "quote": "Save and quit the current buffer:",
+   "check": null
+  },
+  {
+   "id": "q150402007",
+   "skill_id": "sk150402",
+   "type": "fill_blank",
+   "difficulty_tier": "medium",
+   "question_es": "Para sustituir TODAS las apariciones de cada línea (no solo la primera) en todo el fichero desde `vim`: `:%s/viejo/nuevo/___`",
+   "question_en": "To replace EVERY occurrence on each line (not just the first) across the whole file from `vim`: `:%s/old/new/___`",
+   "options_es": null,
+   "options_en": null,
+   "correct_index": null,
+   "correct_answer_es": "g",
+   "correct_answer_en": "g",
+   "explanation_es": "La bandera `g` aplica la sustitución a todas las coincidencias de cada línea; `%` indica todo el fichero.",
+   "explanation_en": "The `g` flag applies the substitution to every match on each line; `%` means the whole file.",
+   "fid": "tldr:common/vim",
+   "quote": "Perform a `regex` substitution in the whole file:",
+   "check": {
+    "script": "printf 'cat dog cat\\n' > f; ex -s f <<'E'\n%s/cat/bird/{ANS}\nwq\nE\ncat f",
+    "expected": "bird dog bird"
+   }
+  },
+  {
+   "id": "q150402008",
+   "skill_id": "sk150402",
+   "type": "fill_blank",
+   "difficulty_tier": "medium",
+   "question_es": "Quieres que `nano` sangre cada línea nueva igual que la anterior mientras editas un script. Completa la opción corta: `nano -___ script.sh`",
+   "question_en": "You want `nano` to indent each new line like the previous one while you edit a script. Complete the short option: `nano -___ script.sh`",
+   "options_es": null,
+   "options_en": null,
+   "correct_index": null,
+   "correct_answer_es": "i",
+   "correct_answer_en": "i",
+   "explanation_es": "`-i` (`--autoindent`) mantiene la sangría de la línea anterior.",
+   "explanation_en": "`-i` (`--autoindent`) keeps the indentation of the previous line.",
+   "fid": "tldr:common/nano",
+   "quote": "indent new lines to the previous line's indentation",
+   "check": null
+  },
+  {
+   "id": "q150402009",
+   "skill_id": "sk150402",
+   "type": "code_output",
+   "difficulty_tier": "hard",
+   "question_es": "¿Qué imprime este script? Usa `ex` (el modo de línea de `vim`) para buscar un patrón y borrar la línea donde se encuentra.\n`printf 'ant\\nbee\\ncat\\nbee2\\n' > f; ex -s f <<'E'\n/bee\nd\nwq\nE\ncat f`",
+   "question_en": "What does this script print? It uses `ex` (the line mode of `vim`) to search for a pattern and delete the line where it is found.\n`printf 'ant\\nbee\\ncat\\nbee2\\n' > f; ex -s f <<'E'\n/bee\nd\nwq\nE\ncat f`",
+   "options_es": [
+    "ant\nbee\ncat",
+    "ant\ncat",
+    "ant\nbee\ncat\nbee2",
+    "ant\ncat\nbee2"
+   ],
+   "options_en": [
+    "ant\nbee\ncat",
+    "ant\ncat",
+    "ant\nbee\ncat\nbee2",
+    "ant\ncat\nbee2"
+   ],
+   "correct_index": 3,
+   "correct_answer_es": null,
+   "correct_answer_en": null,
+   "explanation_es": "`/bee` mueve la línea actual a la primera coincidencia que encuentra (`bee`, línea 2) y `d` borra solo esa línea; `bee2` sigue ahí.",
+   "explanation_en": "`/bee` moves the current line to the first match it finds (`bee`, line 2) and `d` deletes only that line; `bee2` is still there.",
+   "fid": "tldr:common/ex",
+   "quote": "Search for a pattern in the file:",
+   "check": {
+    "script": "printf 'ant\\nbee\\ncat\\nbee2\\n' > f; ex -s f <<'E'\n/bee\nd\nwq\nE\ncat f",
+    "expected": "ant\ncat\nbee2"
+   }
+  },
+  {
+   "id": "q150402010",
+   "skill_id": "sk150402",
+   "type": "code_output",
+   "difficulty_tier": "hard",
+   "question_es": "¿Qué imprime este script con `ex`?\n`printf 'x\\ny\\nz\\n' > f; ex -s f <<'E'\n1d\n1d\nundo\nwq\nE\ncat f`",
+   "question_en": "What does this `ex` script print?\n`printf 'x\\ny\\nz\\n' > f; ex -s f <<'E'\n1d\n1d\nundo\nwq\nE\ncat f`",
+   "options_es": [
+    "z",
+    "x\ny\nz",
+    "y\nz",
+    "x\nz"
+   ],
+   "options_en": [
+    "z",
+    "x\ny\nz",
+    "y\nz",
+    "x\nz"
+   ],
+   "correct_index": 2,
+   "correct_answer_es": null,
+   "correct_answer_en": null,
+   "explanation_es": "`1d` borra `x` y el segundo `1d` borra `y`; `undo` deshace solo la última operación y devuelve `y`.",
+   "explanation_en": "The first `1d` deletes `x` and the second deletes `y`; `undo` reverts only the last operation and brings `y` back.",
+   "fid": "tldr:common/ex",
+   "quote": "Undo the last operation:",
+   "check": {
+    "script": "printf 'x\\ny\\nz\\n' > f; ex -s f <<'E'\n1d\n1d\nundo\nwq\nE\ncat f",
+    "expected": "y\nz"
+   }
+  }
+ ],
+ "lesson": {
+  "title_es": "Vim y nano: dos formas de editar en la terminal",
+  "title_en": "Vim and nano: two ways to edit in the terminal",
+  "body_es": "Cuando administras un servidor casi siempre tendrás solo la terminal, y ahí los editores habituales son `nano` y `vim`. `nano` es el más directo: abres el fichero, escribes y las combinaciones, como `Ctrl x` para salir, aparecen en pantalla. También admite opciones útiles al arrancar, por ejemplo `-B` para dejar una copia de seguridad con `~` o `-i` para mantener la sangría.\n\n`vim` (y `vi`, que suele ser un alias suyo) funciona por modos. Al abrir un fichero estás en modo normal, donde las teclas son comandos; con `i` entras en modo inserción para escribir y con `<Esc>` vuelves. Para guardar y salir se usa `:wq`, `:x` o `ZZ`. Otros atajos prácticos son `/patrón` para buscar, `u` para deshacer y `:%s/viejo/nuevo/g` para sustituir en todo el fichero. Con `vim +42 fichero` abres directamente en la línea 42.\n\nAdemás, `view` abre en solo lectura y `vimdiff` compara dos ficheros. Los mismos comandos de sustitución existen en `ex`, el modo de línea de `vim`, lo que permite editar ficheros desde un script sin interfaz, como muestra el ejemplo.",
+  "body_en": "When you administer a server you will often have only the terminal, and the usual editors there are `nano` and `vim`. `nano` is the most direct: you open the file, type, and the key combinations, such as `Ctrl x` to exit, are shown on screen. It also accepts handy startup options, for example `-B` to leave a `~` backup copy or `-i` to keep the indentation.\n\n`vim` (and `vi`, which is usually an alias of it) works with modes. When you open a file you are in normal mode, where keys are commands; `i` enters insert mode so you can type and `<Esc>` takes you back. To save and quit you use `:wq`, `:x` or `ZZ`. Other practical shortcuts are `/pattern` to search, `u` to undo and `:%s/old/new/g` to substitute across the whole file. With `vim +42 file` you open directly on line 42.\n\nAlso, `view` opens a file read-only and `vimdiff` compares two files. The same substitution commands exist in `ex`, the line mode of `vim`, which lets you edit files from a script with no interface, as the example shows.",
+  "example_code": "printf 'host=old\\nport=80\\n' > app.conf\nex -s app.conf <<'E'\n%s/old/new/\nwq\nE\ncat app.conf",
+  "example_output": "host=new\nport=80"
+ },
+ "term": {
+  "term_es": "Modo normal (vim)",
+  "term_en": "Normal mode (vim)",
+  "definition_es": "Modo de `vim` en el que cada tecla es un comando en lugar de texto; se llega a él con `<Esc>` y desde él se entra en inserción con `i`.",
+  "definition_en": "The `vim` mode in which each key is a command rather than text; you reach it with `<Esc>` and enter insert mode from it with `i`."
+ }
+}

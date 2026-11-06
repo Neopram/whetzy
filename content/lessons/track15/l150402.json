@@ -1,0 +1,14 @@
+{
+  "id": "l150402",
+  "skill_id": "sk150402",
+  "title_es": "Vim y nano: dos formas de editar en la terminal",
+  "title_en": "Vim and nano: two ways to edit in the terminal",
+  "language": "shell",
+  "body_es": "Cuando administras un servidor casi siempre tendrás solo la terminal, y ahí los editores habituales son `nano` y `vim`. `nano` es el más directo: abres el fichero, escribes y las combinaciones, como `Ctrl x` para salir, aparecen en pantalla. También admite opciones útiles al arrancar, por ejemplo `-B` para dejar una copia de seguridad con `~` o `-i` para mantener la sangría.\n\n`vim` (y `vi`, que suele ser un alias suyo) funciona por modos. Al abrir un fichero estás en modo normal, donde las teclas son comandos; con `i` entras en modo inserción para escribir y con `<Esc>` vuelves. Para guardar y salir se usa `:wq`, `:x` o `ZZ`. Otros atajos prácticos son `/patrón` para buscar, `u` para deshacer y `:%s/viejo/nuevo/g` para sustituir en todo el fichero. Con `vim +42 fichero` abres directamente en la línea 42.\n\nAdemás, `view` abre en solo lectura y `vimdiff` compara dos ficheros. Los mismos comandos de sustitución existen en `ex`, el modo de línea de `vim`, lo que permite editar ficheros desde un script sin interfaz, como muestra el ejemplo.",
+  "body_en": "When you administer a server you will often have only the terminal, and the usual editors there are `nano` and `vim`. `nano` is the most direct: you open the file, type, and the key combinations, such as `Ctrl x` to exit, are shown on screen. It also accepts handy startup options, for example `-B` to leave a `~` backup copy or `-i` to keep the indentation.\n\n`vim` (and `vi`, which is usually an alias of it) works with modes. When you open a file you are in normal mode, where keys are commands; `i` enters insert mode so you can type and `<Esc>` takes you back. To save and quit you use `:wq`, `:x` or `ZZ`. Other practical shortcuts are `/pattern` to search, `u` to undo and `:%s/old/new/g` to substitute across the whole file. With `vim +42 file` you open directly on line 42.\n\nAlso, `view` opens a file read-only and `vimdiff` compares two files. The same substitution commands exist in `ex`, the line mode of `vim`, which lets you edit files from a script with no interface, as the example shows.",
+  "example_code": "printf 'host=old\\nport=80\\n' > app.conf\nex -s app.conf <<'E'\n%s/old/new/\nwq\nE\ncat app.conf",
+  "example_output": "host=new\nport=80",
+  "source": "tldr-pages (vim) — https://github.com/tldr-pages/tldr/blob/main/pages/common/vim.md",
+  "order": 1,
+  "executable": false
+}

@@ -1,0 +1,14 @@
+{
+  "id": "l150501",
+  "skill_id": "sk150501",
+  "title_es": "Gestionar servicios con systemctl y journalctl",
+  "title_en": "Managing services with systemctl and journalctl",
+  "language": "shell",
+  "body_es": "En casi todas las distribuciones modernas, systemd arranca y vigila los servicios. Cada servicio es una unidad, y `systemctl` es la herramienta para controlarla: `start`, `stop`, `restart` y `reload` actúan sobre una unidad concreta (y `status` sin unidad lista todos los servicios), mientras que `enable` y `disable` deciden si se inicia en el arranque. Para saber el estado sin leer un informe largo, `is-active`, `is-enabled` e `is-failed` devuelven una respuesta corta y un código de salida que puedes usar en scripts. Si quieres ver todo lo que ha fallado, `systemctl --failed` lista las unidades en ese estado.\n\nCuando cambias un fichero de unidad, systemd no se entera solo: ejecuta `systemctl daemon-reload` para que escanee las unidades nuevas o modificadas. Con `systemctl cat unidad` ves el contenido y la ruta del fichero, y con `systemctl edit unidad` lo modificas.\n\nPara averiguar por qué falla un servicio, mira su diario con `journalctl -u unidad`. Añade `-n 50 -f` para ver las últimas líneas y seguir las nuevas, `-b -1 -p 3` para los errores del arranque anterior, o `--since` y `--until` para acotar un intervalo de tiempo.",
+  "body_en": "On almost every modern distribution, systemd starts and supervises services. Each service is a unit, and `systemctl` is the tool that controls it: `start`, `stop`, `restart` and `reload` act on one specific unit (and `status` with no unit lists all services), while `enable` and `disable` decide whether it starts at boot. To learn the state without reading a long report, `is-active`, `is-enabled` and `is-failed` give a short answer and an exit status you can use in scripts. If you want to see everything that has failed, `systemctl --failed` lists the units in that state.\n\nWhen you change a unit file, systemd does not notice by itself: run `systemctl daemon-reload` so it scans for new or modified units. With `systemctl cat unit` you see the contents and the file path, and with `systemctl edit unit` you modify it.\n\nTo find out why a service fails, read its journal with `journalctl -u unit`. Add `-n 50 -f` to see the last lines and follow new ones, `-b -1 -p 3` for errors from the previous boot, or `--since` and `--until` to narrow a time range.",
+  "example_code": "printf '[Unit]\\nDescription=Demo\\n[Service]\\nExecStart=/bin/true\\n' > demo.service\ncat demo.service\ngrep -c '^Exec' demo.service",
+  "example_output": "[Unit]\nDescription=Demo\n[Service]\nExecStart=/bin/true\n1",
+  "source": "tldr-pages (systemctl) — https://github.com/tldr-pages/tldr/blob/main/pages/linux/systemctl.md",
+  "order": 1,
+  "executable": false
+}

@@ -214,5 +214,45 @@
     "definition_en": "A Bash option (`set -o pipefail`) that makes a pipeline's status that of the rightmost command that failed, or 0 if every command succeeded.",
     "skill_id": "sk150309",
     "track_id": "track15"
+  },
+  {
+    "term_es": "Tubería de filtros",
+    "term_en": "Filter pipeline",
+    "definition_es": "Cadena de comandos unidos con `|` donde la salida de cada uno es la entrada del siguiente, como `sort | uniq -c | sort -nr`.",
+    "definition_en": "A chain of commands joined with `|` where each one's output is the next one's input, such as `sort | uniq -c | sort -nr`.",
+    "skill_id": "sk150401",
+    "track_id": "track15"
+  },
+  {
+    "term_es": "Modo normal (vim)",
+    "term_en": "Normal mode (vim)",
+    "definition_es": "Modo de `vim` en el que cada tecla es un comando en lugar de texto; se llega a él con `<Esc>` y desde él se entra en inserción con `i`.",
+    "definition_en": "The `vim` mode in which each key is a command rather than text; you reach it with `<Esc>` and enter insert mode from it with `i`.",
+    "skill_id": "sk150402",
+    "track_id": "track15"
+  },
+  {
+    "term_es": "Unidad (unit)",
+    "term_en": "Unit",
+    "definition_es": "Recurso que systemd gestiona, como un servicio, un socket o un punto de montaje, descrito en un fichero de unidad. Se controla con `systemctl`.",
+    "definition_en": "A resource that systemd manages, such as a service, socket or mount point, described in a unit file. It is controlled with `systemctl`.",
+    "skill_id": "sk150501",
+    "track_id": "track15"
+  },
+  {
+    "term_es": "Tiempo en marcha (uptime)",
+    "term_en": "Uptime",
+    "definition_es": "Tiempo que lleva el sistema encendido desde su último arranque. El comando `uptime` lo muestra junto con la hora actual y el número de usuarios conectados.",
+    "definition_en": "The time a system has been running since its last boot. The `uptime` command shows it along with the current time and the number of logged-in users.",
+    "skill_id": "sk150502",
+    "track_id": "track15"
+  },
+  {
+    "term_es": "Bastión (jump host)",
+    "term_en": "Jump host",
+    "definition_es": "Servidor intermedio por el que se pasa para llegar a otro que no es accesible directamente. Con `ssh -J usuario@bastion` la conexión salta por él.",
+    "definition_en": "An intermediate server you pass through to reach another one that is not directly accessible. With `ssh -J user@bastion` the connection hops through it.",
+    "skill_id": "sk150503",
+    "track_id": "track15"
   }
 ]

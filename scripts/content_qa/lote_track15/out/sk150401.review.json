@@ -1,0 +1,5 @@
+{"skill":"sk150401","defectos":[
+{"id":"q150401010","etiqueta":"minor","motivo":"Dificultad 'hard' sobrevalorada: es una tubería de dos comandos con sort -k2,2n y cut, resoluble con lo de la lección.","evidencia":"Salida real: b c a (coincide con la clave).","arreglo":"Pasar a medium o añadir un empate/segundo criterio para justificar hard."},
+{"id":"q150401007","etiqueta":"minor","motivo":"Hueco abierto: la forma larga --max-line-length también es respuesta válida y el check solo prueba -L.","evidencia":"wc --max-line-length da 4 igual que -L.","arreglo":"Aceptar --max-line-length como alias o indicar 'opción corta'."}
+],
+"resumen":"check_lote.py: OK (una línea). Ejecuté los checks: todas las salidas coinciden (uniq -c ranking, cut -f2 sin tab imprime la línea entera, wc -L=4, tr -d/-s, sort -t: -k3n frente a sort -n). Respuestas respaldadas por los fragmentos tldr, distractores incorrectos, sin redundancia relevante, ES y EN equivalentes. Lección 187 palabras ES / 179 EN, ejemplo ejecutado con salida exacta. Término correcto. Solo 2 minor; sin blocker ni major."}
