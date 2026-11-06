@@ -648,6 +648,7 @@ async def setup_2fa(user_id: uuid.UUID, db: AsyncSession) -> dict[str, Any]:
         existing_2fa.secret_key = secret
         existing_2fa.backup_codes = backup_codes_hash
         existing_2fa.enabled = False
+        existing_2fa.last_used = None  # era el paso aceptado del secreto anterior
     else:
         # Create new 2FA record
         u2fa = User2FA(

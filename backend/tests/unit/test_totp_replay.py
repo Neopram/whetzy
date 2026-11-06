@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import time
 import uuid
+from datetime import UTC, datetime
 
 import pyotp
 import pytest
@@ -68,7 +69,6 @@ async def test_un_codigo_con_bytes_no_ascii_es_false_no_excepcion(db_session: As
 @pytest.mark.asyncio
 async def test_un_codigo_de_respaldo_sigue_valiendo_aunque_se_gastara_el_totp(db_session: AsyncSession):
     user, totp = await _user_with_secret(db_session)
-    setup_codes = None
     from sqlalchemy import select
 
     from app.models.auth import User2FA
@@ -83,4 +83,22 @@ async def test_un_codigo_de_respaldo_sigue_valiendo_aunque_se_gastara_el_totp(db
     assert await enable_2fa(user.id, _code_for_step(totp, 0), db=db_session) is True
     assert await verify_2fa(user.id, "deadbeef", db_session) is True
     assert await verify_2fa(user.id, "deadbeef", db_session) is False  # de un solo uso
-    del setup_codes
+
+
+@pytest.mark.asyncio
+async def test_rehacer_el_alta_con_otro_secreto_reinicia_el_ultimo_paso_aceptado(db_session: AsyncSession):
+    """`last_used` era del secreto anterior: con un secreto nuevo no puede rechazar su primer código."""
+    from sqlalchemy import select, update
+
+    from app.models.auth import User2FA
+
+    user, totp = await _user_with_secret(db_session)
+    futuro = datetime.fromtimestamp(time.time() + 3600, UTC)
+    await db_session.execute(update(User2FA).where(User2FA.user_id == user.id).values(last_used=futuro))
+    await db_session.commit()
+
+    nuevo = await setup_2fa(user.id, db=db_session)  # el alta se rehace (la 2FA seguía sin activar)
+    row = (await db_session.execute(select(User2FA).where(User2FA.user_id == user.id))).scalar_one()
+    assert row.last_used is None
+    assert await enable_2fa(user.id, _code_for_step(pyotp.TOTP(nuevo["secret"]), 0), db=db_session) is True
+    del totp
