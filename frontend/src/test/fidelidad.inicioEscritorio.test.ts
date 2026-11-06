@@ -19,9 +19,10 @@ describe('53.22: Inicio de escritorio', () => {
     expect(escritorio).toMatch(/\.state,\s*\.strip,[^{]*\{ grid-column: 1 \/ -1; \}/);
   });
 
-  it('Inicio pide el ancho de escritorio y los dominios abren por defecto solo a ese ancho', () => {
+  it('Inicio pide el ancho de escritorio; «Tu estado» abre por defecto a cualquier ancho (2026-11-02)', () => {
     const tsx = src('pages/HomeScreen.tsx');
-    expect(tsx).toContain("window.matchMedia('(min-width: 64rem)').matches");
+    expect(tsx).toContain('const [stateOpen, setStateOpen] = useState(true);');
+    expect(tsx).not.toContain("window.matchMedia('(min-width: 64rem)').matches");
     // El ancho es de Inicio, no del marco: tocar `.app-content` al entrar/salir causó CLS 0,23.
     expect(tsx).not.toContain('useWide');
     expect(css('styles/global.css')).not.toContain('data-wide');

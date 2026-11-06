@@ -295,6 +295,19 @@ Versioning: [Semantic Versioning](https://semver.org/)
 - `react-router-dom` and `@tanstack/react-query` leave `frontend/package.json` and `package-lock.json` (−91 lines, transitive
   dependencies included). No file in `src/`, `e2e/`, `scripts/` or `vite.config.ts` imported them: routing is manual per path in
   `App.tsx` and calls go through `services/api.ts`. Less install and security-advisory surface. No behaviour change. Guard `[13]` in `check_docs.py` required `react-router-dom` under the Dependabot block that ignores majors; it now watches `@vitest/coverage-v8` (whose major 5 also broke the build), mutation-checked.
+## [Unreleased] — 2026-11-02 (Hoy: «Tu estado» desplegado y tu actividad)
+
+**ES**
+
+- «Tu estado» sale desplegado también en móvil (antes solo a ancho de escritorio); se puede plegar.
+- Nuevo bloque «Tu actividad» dentro de «Tu estado»: tiempo respondiendo, respuestas y aciertos de hoy, 7 y 30 días
+  (de `GET /progress/activity`). Es tiempo respondiendo, no tiempo de estudio total; sin respuestas no muestra un 0 %.
+
+**EN**
+
+- "Your status" now opens expanded on mobile too (it used to only on desktop width); it can still be collapsed.
+- New "Your activity" block inside "Your status": time answering, answers and accuracy for today, 7 and 30 days
+  (from `GET /progress/activity`). It is time answering, not total study time; with no answers it shows no 0%.
 
 ---
 ## [Unreleased] — 2026-11-06 (evidencia de master y correcciones de docs)

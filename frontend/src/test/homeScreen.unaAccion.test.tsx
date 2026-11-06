@@ -147,25 +147,26 @@ describe('Hoy — una sola acción (ADR-75)', () => {
     expect(startLesson).toHaveBeenCalledWith('s2');
   });
 
-  it('«Tu estado» sale plegado: banda y evidencia en una línea, sin barra ni filas por dominio', async () => {
+  it('«Tu estado» sale desplegado (2026-11-02): banda, evidencia, barra y filas por dominio', async () => {
     render(<HomeScreen />);
     const state = await screen.findByTestId('home-state');
     expect(await within(state).findByTestId('home-band')).toHaveTextContent('Fuerte');
     expect(within(state).getByText(/14 respuestas · 13 aciertos/)).toBeInTheDocument();
-    expect(within(state).getByRole('button', { name: 'Ver detalle' })).toHaveAttribute('aria-expanded', 'false');
-    expect(screen.queryByRole('img', { name: /Fuerte \d/ })).toBeNull();
-    expect(screen.queryByTestId('group-name')).toBeNull();
-  });
-
-  it('desplegar «Tu estado» enseña la barra de bandas y las filas por dominio', async () => {
-    render(<HomeScreen />);
-    const state = await screen.findByTestId('home-state');
-    const toggle = await within(state).findByRole('button', { name: 'Ver detalle' });
-    fireEvent.click(toggle);
+    const toggle = within(state).getByRole('button', { name: 'Ocultar detalle' });
     expect(toggle).toHaveAttribute('aria-expanded', 'true');
     expect(await within(state).findByRole('img', { name: /Fuerte 1/ })).toBeInTheDocument();
     const names = (await within(state).findAllByTestId('group-name')).map((n) => n.textContent);
     expect(names).toEqual(['Pesado casi listo', 'Ya listo', 'Medio a cero']);
+  });
+
+  it('plegar «Tu estado» oculta la barra y las filas; se puede volver a desplegar', async () => {
+    render(<HomeScreen />);
+    const state = await screen.findByTestId('home-state');
+    fireEvent.click(await within(state).findByRole('button', { name: 'Ocultar detalle' }));
+    expect(within(state).getByRole('button', { name: 'Ver detalle' })).toHaveAttribute('aria-expanded', 'false');
+    expect(screen.queryByTestId('group-name')).toBeNull();
+    fireEvent.click(within(state).getByRole('button', { name: 'Ver detalle' }));
+    expect((await within(state).findAllByTestId('group-name')).length).toBe(3);
   });
 
   it('no quedan «Herramientas», «Otras rutas en curso», «Ver todas» ni «Paso a paso»', async () => {

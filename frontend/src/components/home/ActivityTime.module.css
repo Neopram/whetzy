@@ -1,0 +1,8 @@
+.root { display: grid; gap: var(--le-space-xs); }
+.title { margin: 0; font-weight: 700; color: var(--le-text); }
+.grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--le-space-sm); }
+.cell { display: grid; gap: 0.125rem; padding: var(--le-space-sm); border: 1px solid var(--le-border); border-radius: var(--le-radius-md, 0.75rem); min-width: 0; }
+.label { font-size: var(--le-fs-sm); color: var(--le-text-muted); }
+.value { font-size: var(--le-fs-lg); font-variant-numeric: tabular-nums; color: var(--le-text); overflow-wrap: anywhere; }
+.meta { font-size: var(--le-fs-sm); color: var(--le-text-muted); }
+.note { margin: 0; font-size: var(--le-fs-sm); color: var(--le-text-muted); }
