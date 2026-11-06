@@ -14,6 +14,7 @@ from unittest.mock import AsyncMock, patch
 from sqlalchemy import select
 
 from app.models.admin import AdminActionLog
+from tests.admin_signer import AdminSigner
 
 ADMIN_KEY = "test-admin-key-54-2"
 _ip = itertools.count(30)
@@ -35,7 +36,7 @@ async def test_patch_de_pregunta_deja_fila_sin_guardar_los_valores(client, db_se
     r = await client.patch(
         f"/api/v1/content/questions/{content_seed['question_id']}",
         json={"question_es": "Texto nuevo de la pregunta?"},
-        headers=_h({"X-Admin-Key": ADMIN_KEY}),
+        headers=_h(), auth=AdminSigner(ADMIN_KEY),
     )
     assert r.status_code == 200, r.text
     (row,) = await _rows(db_session, "content_patch")
@@ -46,7 +47,7 @@ async def test_patch_de_pregunta_deja_fila_sin_guardar_los_valores(client, db_se
 async def test_un_patch_sin_cambios_o_a_una_pregunta_inexistente_no_deja_fila(client, db_session, monkeypatch):
     monkeypatch.setattr("app.core.config.settings.CONTENT_ADMIN_KEY", ADMIN_KEY)
     r = await client.patch(
-        "/api/v1/content/questions/no-existe", json={"question_es": "x" * 12}, headers=_h({"X-Admin-Key": ADMIN_KEY})
+        "/api/v1/content/questions/no-existe", json={"question_es": "x" * 12}, headers=_h(), auth=AdminSigner(ADMIN_KEY)
     )
     assert r.status_code == 404
     assert await _rows(db_session, "content_patch") == []
@@ -62,7 +63,7 @@ async def test_generate_deja_fila_porque_el_servicio_si_persiste(client, db_sess
         r = await client.post(
             "/api/v1/content/generate",
             json={"skill_id": "sk_x", "source_text": "x" * 60, "source_citation": "una cita", "n": 3},
-            headers=_h({"X-Admin-Key": ADMIN_KEY}),
+            headers=_h(), auth=AdminSigner(ADMIN_KEY),
         )
     assert r.status_code == 201, r.text
     (row,) = await _rows(db_session, "content_generate")
@@ -72,7 +73,7 @@ async def test_generate_deja_fila_porque_el_servicio_si_persiste(client, db_sess
 async def test_streak_reminder_se_registra_aunque_no_avise_a_nadie(client, db_session, monkeypatch):
     monkeypatch.setattr("app.core.config.settings.CONTENT_ADMIN_KEY", ADMIN_KEY)
     with patch("app.services.push_service.send_to_user", AsyncMock(return_value=0)):
-        r = await client.post("/api/v1/push/streak-reminder", headers=_h({"X-Admin-Key": ADMIN_KEY}))
+        r = await client.post("/api/v1/push/streak-reminder", headers=_h(), auth=AdminSigner(ADMIN_KEY))
     assert r.status_code == 200, r.text
     (row,) = await _rows(db_session, "push_streak")
     assert row.data == {"notified_users": 0, "notifications_sent": 0}

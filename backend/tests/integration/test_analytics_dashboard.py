@@ -17,13 +17,14 @@ import pytest
 
 from app.models.session import StudySession
 from app.models.user import UserSkillState
+from tests.admin_signer import AdminSigner
 
 ANALYTICS = "/api/v1/analytics"
 ADMIN_KEY = "test-admin-key-5-5"
 
 
-def _admin(key: str = ADMIN_KEY) -> dict:
-    return {"X-Admin-Key": key}
+def _admin(key: str = ADMIN_KEY) -> AdminSigner:
+    return AdminSigner(key)
 
 
 # ── auth gate ──────────────────────────────────────────────────────────────────
@@ -39,7 +40,7 @@ async def test_dashboard_requires_admin_key(client) -> None:
 @pytest.mark.asyncio
 async def test_dashboard_returns_four_sections(client, monkeypatch) -> None:
     monkeypatch.setattr("app.core.config.settings.CONTENT_ADMIN_KEY", ADMIN_KEY)
-    resp = await client.get(f"{ANALYTICS}/dashboard", headers=_admin())
+    resp = await client.get(f"{ANALYTICS}/dashboard", auth=_admin())
     assert resp.status_code == 200
     data = resp.json()
     for section in ("funnel", "retention", "engagement", "skill_mastery"):
@@ -49,7 +50,7 @@ async def test_dashboard_returns_four_sections(client, monkeypatch) -> None:
 @pytest.mark.asyncio
 async def test_dashboard_funnel_shape(client, monkeypatch) -> None:
     monkeypatch.setattr("app.core.config.settings.CONTENT_ADMIN_KEY", ADMIN_KEY)
-    resp = await client.get(f"{ANALYTICS}/dashboard", headers=_admin())
+    resp = await client.get(f"{ANALYTICS}/dashboard", auth=_admin())
     assert resp.status_code == 200
     funnel = resp.json()["funnel"]
     for key in ("period_days", "registrations", "first_quiz", "d1_return", "d7_return",
@@ -60,7 +61,7 @@ async def test_dashboard_funnel_shape(client, monkeypatch) -> None:
 @pytest.mark.asyncio
 async def test_dashboard_retention_shape(client, monkeypatch) -> None:
     monkeypatch.setattr("app.core.config.settings.CONTENT_ADMIN_KEY", ADMIN_KEY)
-    resp = await client.get(f"{ANALYTICS}/dashboard", headers=_admin())
+    resp = await client.get(f"{ANALYTICS}/dashboard", auth=_admin())
     assert resp.status_code == 200
     ret = resp.json()["retention"]
     for key in ("d1_rate", "d7_rate", "d1_count", "d7_count"):
@@ -75,7 +76,7 @@ async def test_dashboard_engagement_shape(client, monkeypatch) -> None:
     resp = await client.get(
         f"{ANALYTICS}/dashboard",
         params={"engagement_days": 7},
-        headers=_admin(),
+        auth=_admin(),
     )
     assert resp.status_code == 200
     eng = resp.json()["engagement"]
@@ -92,7 +93,7 @@ async def test_dashboard_dau_series_length(client, monkeypatch) -> None:
     resp = await client.get(
         f"{ANALYTICS}/dashboard",
         params={"engagement_days": 14},
-        headers=_admin(),
+        auth=_admin(),
     )
     assert resp.status_code == 200
     eng = resp.json()["engagement"]
@@ -102,7 +103,7 @@ async def test_dashboard_dau_series_length(client, monkeypatch) -> None:
 @pytest.mark.asyncio
 async def test_dashboard_skill_mastery_empty(client, monkeypatch) -> None:
     monkeypatch.setattr("app.core.config.settings.CONTENT_ADMIN_KEY", ADMIN_KEY)
-    resp = await client.get(f"{ANALYTICS}/dashboard", headers=_admin())
+    resp = await client.get(f"{ANALYTICS}/dashboard", auth=_admin())
     assert resp.status_code == 200
     mastery = resp.json()["skill_mastery"]
     assert "avg_overall" in mastery
@@ -124,7 +125,7 @@ async def test_dashboard_skill_mastery_with_states(
     await db_session.commit()
 
     monkeypatch.setattr("app.core.config.settings.CONTENT_ADMIN_KEY", ADMIN_KEY)
-    resp = await client.get(f"{ANALYTICS}/dashboard", headers=_admin())
+    resp = await client.get(f"{ANALYTICS}/dashboard", auth=_admin())
     assert resp.status_code == 200
     mastery = resp.json()["skill_mastery"]
     assert mastery["total_skills"] == 2
@@ -154,7 +155,7 @@ async def test_dashboard_engagement_counts_sessions(
     resp = await client.get(
         f"{ANALYTICS}/dashboard",
         params={"engagement_days": 7},
-        headers=_admin(),
+        auth=_admin(),
     )
     assert resp.status_code == 200
     eng = resp.json()["engagement"]

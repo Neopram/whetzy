@@ -19,6 +19,7 @@ from unittest.mock import AsyncMock, patch
 from app.core.security import create_access_token, get_password_hash
 from app.models.push_subscription import PushSubscription
 from app.models.user import User
+from tests.admin_signer import AdminSigner
 
 PUSH = "/api/v1/push"
 _ip_counter = itertools.count(700)
@@ -109,7 +110,7 @@ async def test_patch_preferences_requires_auth(client):
 async def test_streak_reminder_requires_admin(client, monkeypatch):
     monkeypatch.setattr("app.core.config.settings.CONTENT_ADMIN_KEY", ADMIN_KEY)
     r = await client.post(f"{PUSH}/streak-reminder", headers=_h())
-    assert r.status_code == 403
+    assert r.status_code == 401  # sin firma (H2): antes 403 con la clave simple
 
 
 async def test_streak_reminder_sends_to_eligible_user(client, db_session, monkeypatch):
@@ -121,7 +122,7 @@ async def test_streak_reminder_sends_to_eligible_user(client, db_session, monkey
     with patch("app.services.push_service.send_to_user", send_mock):
         r = await client.post(
             f"{PUSH}/streak-reminder",
-            headers=_h({"X-Admin-Key": ADMIN_KEY}),
+            headers=_h(), auth=AdminSigner(ADMIN_KEY),
         )
     assert r.status_code == 200, r.text
     data = r.json()
@@ -140,7 +141,7 @@ async def test_streak_reminder_skips_zero_streak(client, db_session, monkeypatch
     with patch("app.services.push_service.send_to_user", send_mock):
         r = await client.post(
             f"{PUSH}/streak-reminder",
-            headers=_h({"X-Admin-Key": ADMIN_KEY}),
+            headers=_h(), auth=AdminSigner(ADMIN_KEY),
         )
     assert r.status_code == 200
     # Zero-streak user should not be passed to send_to_user
@@ -157,7 +158,7 @@ async def test_streak_reminder_skips_disabled_users(client, db_session, monkeypa
     with patch("app.services.push_service.send_to_user", send_mock):
         r = await client.post(
             f"{PUSH}/streak-reminder",
-            headers=_h({"X-Admin-Key": ADMIN_KEY}),
+            headers=_h(), auth=AdminSigner(ADMIN_KEY),
         )
     assert r.status_code == 200
     assert send_mock.call_count == 0
@@ -180,7 +181,7 @@ async def test_streak_reminder_skips_already_reminded_today(client, db_session, 
     with patch("app.services.push_service.send_to_user", send_mock):
         r = await client.post(
             f"{PUSH}/streak-reminder",
-            headers=_h({"X-Admin-Key": ADMIN_KEY}),
+            headers=_h(), auth=AdminSigner(ADMIN_KEY),
         )
     assert r.status_code == 200
     assert send_mock.call_count == 0

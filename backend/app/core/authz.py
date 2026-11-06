@@ -4,7 +4,7 @@ Cada ruta de la API queda en una de tres políticas, según lo que cuelga de
 su árbol de dependencias de FastAPI:
 
 - ``admin``: pasa por una comprobación de administrador o de dueño
-  (``require_admin``, ``require_owner``, ``X-Admin-Key``);
+  (``require_admin``, ``require_owner``, la petición de script firmada con HMAC);
 - ``user``: exige sesión (``get_current_user`` o algo que dependa de él);
 - ``public``: ninguna de las dos. Los webhooks verifican su firma dentro del
   endpoint, así que salen aquí y es correcto.
@@ -37,7 +37,6 @@ ADMIN_DEPENDENCIES = frozenset(
     {
         "app.api.v1.endpoints.admin.require_admin",
         "app.api.v1.endpoints.admin.require_owner",
-        "app.core.admin_auth.require_admin",
         "app.api.v1.endpoints.content._require_admin_key",
         "app.api.v1.endpoints.push._require_admin",
     }

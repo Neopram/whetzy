@@ -16,6 +16,7 @@ from sqlalchemy import select
 
 from app.models.analytics import AnalyticsEvent
 from app.models.lesson_completion import LessonCompletion
+from tests.admin_signer import AdminSigner
 
 ANALYTICS = "/api/v1/analytics"
 QUIZ = "/api/v1/quiz"
@@ -158,7 +159,7 @@ async def test_funnel_returns_correct_shape(client, monkeypatch):
     r = await client.get(
         f"{ANALYTICS}/funnel",
         params={"period_days": 30},
-        headers=_h({"X-Admin-Key": ADMIN_KEY}),
+        headers=_h(), auth=AdminSigner(ADMIN_KEY),
     )
     assert r.status_code == 200, r.text
     data = r.json()

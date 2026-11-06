@@ -4311,3 +4311,10 @@ suite visual no ven, y que venían de las olas anteriores (#384, #388) y de esta
 - **El dueño autoriza que cada carril cambie las cifras compartidas** («autoriza que cada carril cambie las cifras»). Desbloquea el empuje de track02 (carril 2) y de track14 (carril 3). Protocolo en `PLAN_CONTENIDO.md` §8 y en la ratificación del punto 6 de ADR-99: solo los números, con `project_snapshot.py`; fusión de uno en uno y regeneración tras cada fusión, porque dos PR con el mismo delta no chocan pero dejan `master` con un total equivocado.
 - **El dueño ordena repetir el piloto de lecciones largas con el diseño corregido.** Criterio idéntico al de la primera vuelta y medido antes de corrector, tope de 8 M de tokens, mismas 10 lecciones y diseño fijados antes de correr en `PLAN_CONTENIDO.md` §5.5. Lo ejecuta el carril 5. La lección larga entra en el calendario solo si pasa.
 - **Track14 empujado y verificado por la coordinadora (PR #444).** El carril 3 cambió las cifras compartidas solo en números. Comprobé que el lote se limita a track14, reejecuté los 33 `js_exec` en Node (66 ejecuciones sin fallos) y repetí la suite entera de `tests/content` (77.996 pasan, 1 falla de SQLite del entorno, 21 xfail). Sin fusionar. `master` se movió otra vez (#424) y la rama del #418 y la de track14 chocaron en `CHANGELOG.md`; la mía está resuelta, la de track14 la hereda con un merge.
+## 2026-11-02 — H2 de la auditoría: las rutas de script exigen HMAC (ADR-100)
+
+La clave en claro `X-Admin-Key` ya no se acepta en ninguna ruta: `content.py`, `push.py` y `analytics.py` exigen una petición
+firmada con HMAC-SHA256 en todos los entornos, y la firma cubre método, ruta, query y cuerpo. Herramienta: `scripts/admin_request.py`.
+Decisión del dueño que enmienda la ADR-39 (el panel sigue solo con JWT). Rotura para cualquier llamante externo que aún use la
+clave simple: hay que comprobarlo antes de fusionar. Residual: el registro de nonces vive en la memoria de cada proceso.
+

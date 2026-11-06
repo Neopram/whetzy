@@ -2591,3 +2591,28 @@ de lecciones largas con el diseño corregido». Se ejecuta una vez más, con el 
 tokens y el diseño fijados **antes de correr** en `PLAN_CONTENIDO.md` §5.5. El veredicto se mide sobre la
 lección antes de corrector, igual que en la primera vuelta. Esto no firma ni cambia ADR-92: la lección larga
 entra en el calendario solo si este piloto pasa.
+---
+
+## ADR-100 — Las rutas de script exigen HMAC en todos los entornos; la clave en claro `X-Admin-Key` ya no se acepta (DUEÑO, 2026-11-02; enmienda ADR-39)
+
+**Contexto:** la ADR-39 dejó `X-Admin-Key` (`CONTENT_ADMIN_KEY`) «donde ya está» —las rutas de ingesta y métricas que usa un
+script sin sesión: `content.py`, `push.py`, `analytics.py`— y no la extendió al panel. Esa clave en claro se aceptaba **en
+todos los entornos, producción incluida** (comparación en tiempo constante desde P0-B, pero un secreto compartido de vida larga
+que viaja tal cual en cada petición). `core/admin_auth.py` tenía además una vía HMAC que ninguna ruta usaba, y su firma cubría solo
+método y ruta. `docs/WHETZY2036_OLEADA1.md` dejó la decisión pendiente: «decidir si producción exige HMAC». La auditoría de
+seguridad de 2026-11 (H2) la volvió a levantar.
+
+**Decisión (autorización del dueño, 2026-11-02):** esas diez rutas exigen una petición **firmada con HMAC-SHA256** en todos los
+entornos. `X-Admin-Key` no abre nada en ninguna ruta: si llega, 401 y un registro sin la clave. La firma cubre
+`timestamp.nonce.MÉTODO.ruta.query.sha256(cuerpo)` (antes, solo método y ruta), con ventana de ±5 min y nonce de un solo uso.
+La herramienta es `scripts/admin_request.py` (lee `CONTENT_ADMIN_KEY` del entorno). El panel `/admin` sigue autenticándose solo con JWT
+(ADR-39 en esa parte, intacta).
+
+**Consecuencias:**
+- **Rotura para cualquier llamante externo.** Cualquier job o `curl` que use `X-Admin-Key` contra esas rutas recibirá 401 al desplegar.
+  En el repo no hay ninguno; **fuera del repo no se puede ver** (cron de Railway, scripts locales). Hay que comprobarlo antes de fusionar.
+- Residual conocido: el registro de nonces vive en la memoria de cada proceso (hay 2 workers de gunicorn); una petición firmada
+  capturada podría repetirse una vez por proceso dentro de los 5 minutos. Cerrarlo pide un almacén compartido (tabla o Redis).
+
+**Alternativas descartadas:** mantener la clave en claro fuera de producción (deja una vía menos segura y fue lo que se pidió quitar);
+un JWT de servicio con `role=owner` para los scripts (la ADR-39 lo prevé para métricas, pero exige emisión y caducidad que hoy no existen).

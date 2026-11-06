@@ -92,6 +92,29 @@ Versioning: [Semantic Versioning](https://semver.org/)
 - Visible consequence: someone who enables 2FA and signs in right away **with the same code** has to wait for the next one (up to 30 s).
 - No migrations. **Owner decision pending (S-4):** enabling 2FA does not bump `jwt_version`, so sessions opened before stay alive;
   bumping it would also end the enabling user's own session (like a password change).
+## [Unreleased] — 2026-11-02 (las rutas de script exigen una petición firmada con HMAC; la clave simple `X-Admin-Key` ya no se acepta)
+
+**ES**
+
+- `content`, `push` y `analytics` (10 rutas de ingesta y métricas que usa un script sin sesión) exigen una petición **firmada con
+  HMAC-SHA256** en todos los entornos, producción incluida. `X-Admin-Key` ya no abre ninguna ruta: se rechaza con 401 y se
+  registra sin la clave. La firma cubre método, ruta, **query y cuerpo** (antes solo método y ruta), con ventana de ±5 min y
+  nonce de un solo uso; el nonce solo se gasta con una firma válida.
+- Nueva herramienta `scripts/admin_request.py` (lee `CONTENT_ADMIN_KEY` del entorno; `--dry-run` imprime las cabeceras).
+- ADR-100 (enmienda la ADR-39). **Rotura** para cualquier llamante externo que use la clave simple: recibirá 401.
+- Residual: el registro de nonces vive en la memoria de cada proceso.
+- Revisión adversaria (2026-11-06): una firma con bytes no ASCII daba 500 en vez de 401 (`hmac.compare_digest` con `str`); ahora se comparan bytes, con prueba en rojo antes del arreglo.
+
+**EN**
+
+- `content`, `push` and `analytics` (10 ingestion and metrics routes used by a script with no session) require an
+  **HMAC-SHA256-signed request** in every environment, production included. `X-Admin-Key` no longer opens any route: it is
+  rejected with 401 and logged without the key. The signature covers method, path, **query and body** (before: method and path
+  only), with a ±5 min window and a single-use nonce; the nonce is only spent on a valid signature.
+- New tool `scripts/admin_request.py` (reads `CONTENT_ADMIN_KEY` from the environment; `--dry-run` prints the headers).
+- ADR-100 (amends ADR-39). **Breaking** for any external caller still using the plain key: it will get 401.
+- Residual: the nonce registry lives in each process's memory.
+- Adversarial review (2026-11-06): a signature with non-ASCII bytes gave a 500 instead of a 401 (`hmac.compare_digest` on `str`); bytes are now compared, with a test that failed before the fix.
 
 ---
 ## [Unreleased] — 2026-11-06 (evidencia de master y correcciones de docs)

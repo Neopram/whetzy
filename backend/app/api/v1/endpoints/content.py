@@ -7,7 +7,7 @@ from pydantic import BaseModel, Field
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.core.admin_auth import static_key_matches
+from app.core.admin_auth import verify_signed_admin_request
 from app.core.db import get_db
 from app.core.security import get_current_user
 from app.core.security_middleware import client_ip
@@ -24,9 +24,14 @@ from app.services.duplicate_detector import (
 router = APIRouter()
 
 
-def _require_admin_key(request: Request, x_admin_key: str = Header(default="")) -> None:
-    if not static_key_matches(x_admin_key, request):
-        raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail="Forbidden")
+async def _require_admin_key(
+    request: Request,
+    x_admin_timestamp: str = Header(default=""),
+    x_admin_nonce: str = Header(default=""),
+    x_admin_signature: str = Header(default=""),
+) -> None:
+    """Petición de script firmada con HMAC (H2): ya no se acepta `X-Admin-Key` en claro."""
+    await verify_signed_admin_request(request, x_admin_timestamp, x_admin_nonce, x_admin_signature)
 
 
 @router.get("/tracks", response_model=list[TrackRead])
@@ -126,7 +131,7 @@ async def generate_questions(
 ) -> list[GeneratedQuestionOut]:
     """Generate MCQ questions from a source document using the AI author agent.
 
-    Requires X-Admin-Key. Returns the inserted questions (may be fewer than
+    Requires a signed admin request (HMAC). Returns the inserted questions (may be fewer than
     *n* if some outputs fail validation). Returns 503 if no LLM is configured.
     """
     try:
@@ -262,7 +267,7 @@ async def detect_duplicates(
     """Scan the question bank for near-duplicate stems using sentence embeddings.
 
     Returns pairs ordered by cosine similarity (highest first).
-    Requires X-Admin-Key.  May take 10-30 s for the full bank (1 000+ questions).
+    Requires a signed admin request (HMAC).  May take 10-30 s for the full bank (1 000+ questions).
     """
     from sqlalchemy import func
 

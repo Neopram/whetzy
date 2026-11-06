@@ -227,7 +227,7 @@ class Settings(BaseSettings):
 
     # --- Content admin -------------------------------------------------------
     # Set a non-empty value to enable PATCH /questions/{id} (content versioning).
-    # Requests must supply X-Admin-Key: <this value>. Empty = endpoint disabled.
+    # Script requests are HMAC-signed with this value (never sent as a plain header). Empty = endpoint disabled.
     CONTENT_ADMIN_KEY: str = ""
 
     # P0-C (2026-11-01): días que se guardan los eventos de analítica propia
