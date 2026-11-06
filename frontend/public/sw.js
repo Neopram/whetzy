@@ -51,6 +51,42 @@ self.addEventListener('activate', (event) => {
   );
 });
 
+// --- Web Push (S-9) ---------------------------------------------------------------------------------
+// El backend manda `{title, body, tag, ...data}` (push_service.send_to_user). Sin estos dos manejadores el
+// navegador recibia el mensaje y no mostraba nada. El destino de un clic solo puede ser una ruta de la propia app.
+function rutaSegura(url) {
+  return typeof url === 'string' && url.startsWith('/') && !url.startsWith('//') ? url : '/';
+}
+
+self.addEventListener('push', (event) => {
+  let payload = {};
+  try {
+    payload = event.data ? event.data.json() : {};
+  } catch (_e) {
+    payload = {};
+  }
+  const texto = (v, porDefecto) => (typeof v === 'string' && v ? v : porDefecto);
+  event.waitUntil(
+    self.registration.showNotification(texto(payload.title, 'Whetzy'), {
+      body: texto(payload.body, ''),
+      tag: texto(payload.tag, 'whetzy'),
+      icon: '/icons/icon-192.png',
+      data: { url: rutaSegura(payload.url) },
+    })
+  );
+});
+
+self.addEventListener('notificationclick', (event) => {
+  event.notification.close();
+  const destino = rutaSegura(event.notification.data && event.notification.data.url);
+  event.waitUntil(
+    self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then((ventanas) => {
+      if (ventanas.length > 0) return ventanas[0].focus();
+      return self.clients.openWindow(destino);
+    })
+  );
+});
+
 function esApi(url) {
   return url.pathname.startsWith('/api/') || url.pathname.includes('/api/v1/');
 }
