@@ -1,0 +1,246 @@
+{
+  "questions": [
+    {
+      "id": "q150207001",
+      "skill_id": "sk150207",
+      "type": "mcq",
+      "difficulty_tier": "easy",
+      "question_es": "Quieres empaquetar y comprimir el contenido de la carpeta `proj` en `p.tar.gz`, guardando rutas relativas (sin el prefijo `proj/`). ¿Qué comando usas?",
+      "question_en": "You want to pack and compress the contents of the `proj` folder into `p.tar.gz`, storing relative paths (without the `proj/` prefix). Which command do you use?",
+      "options_es": [
+        "`tar xzf p.tar.gz proj`",
+        "`tar tzf p.tar.gz -C proj .`",
+        "`tar czf p.tar.gz -C proj .`",
+        "`tar czf p.tar.gz proj/ --strip`"
+      ],
+      "options_en": [
+        "`tar xzf p.tar.gz proj`",
+        "`tar tzf p.tar.gz -C proj .`",
+        "`tar czf p.tar.gz -C proj .`",
+        "`tar czf p.tar.gz proj/ --strip`"
+      ],
+      "correct_index": 2,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "`c` crea, `z` comprime con gzip, `f` indica el fichero y `-C proj .` entra en la carpeta para guardar rutas relativas. `x` extrae y `t` solo lista.",
+      "explanation_en": "`c` creates, `z` compresses with gzip, `f` names the file and `-C proj .` enters the folder so paths are stored relative. `x` extracts and `t` only lists.",
+      "source": "tldr-pages (tar) — https://github.com/tldr-pages/tldr/blob/main/pages/common/tar.md",
+      "expected_time_ms": 25000
+    },
+    {
+      "id": "q150207002",
+      "skill_id": "sk150207",
+      "type": "mcq",
+      "difficulty_tier": "easy",
+      "question_es": "Necesitas comprimir `datos.csv` con gzip pero conservar el fichero original junto al `.gz`. ¿Qué opción añades?",
+      "question_en": "You need to compress `datos.csv` with gzip but keep the original file next to the `.gz`. Which option do you add?",
+      "options_es": [
+        "`gzip -k datos.csv`",
+        "`gzip -d datos.csv`",
+        "`gzip -l datos.csv`",
+        "`gzip -v datos.csv`"
+      ],
+      "options_en": [
+        "`gzip -k datos.csv`",
+        "`gzip -d datos.csv`",
+        "`gzip -l datos.csv`",
+        "`gzip -v datos.csv`"
+      ],
+      "correct_index": 0,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "`-k` (`--keep`) mantiene el original. `-d` descomprime, `-l` lista y `-v` solo muestra el porcentaje de reducción; sin `-k` el original se reemplaza.",
+      "explanation_en": "`-k` (`--keep`) keeps the original. `-d` decompresses, `-l` lists and `-v` only shows the reduction percentage; without `-k` the original is replaced.",
+      "source": "tldr-pages (gzip) — https://github.com/tldr-pages/tldr/blob/main/pages/common/gzip.md",
+      "expected_time_ms": 25000
+    },
+    {
+      "id": "q150207003",
+      "skill_id": "sk150207",
+      "type": "mcq",
+      "difficulty_tier": "medium",
+      "question_es": "Te llega `entrega.zip` y quieres ver qué ficheros contiene sin extraer nada. ¿Qué comando usas?",
+      "question_en": "You receive `entrega.zip` and want to see which files it holds without extracting anything. Which command do you use?",
+      "options_es": [
+        "`unzip -c entrega.zip`",
+        "`unzip -l entrega.zip`",
+        "`unzip -j entrega.zip`",
+        "`unzip -d entrega.zip`"
+      ],
+      "options_en": [
+        "`unzip -c entrega.zip`",
+        "`unzip -l entrega.zip`",
+        "`unzip -j entrega.zip`",
+        "`unzip -d entrega.zip`"
+      ],
+      "correct_index": 1,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "`unzip -l` solo lista el contenido. `-c` vuelca los ficheros a la salida estándar, `-j` ignora las rutas al extraer y `-d` elige el directorio de destino.",
+      "explanation_en": "`unzip -l` only lists the contents. `-c` dumps files to standard output, `-j` discards paths when extracting and `-d` chooses the destination directory.",
+      "source": "tldr-pages (unzip) — https://github.com/tldr-pages/tldr/blob/main/pages/common/unzip.md",
+      "expected_time_ms": 25000
+    },
+    {
+      "id": "q150207004",
+      "skill_id": "sk150207",
+      "type": "mcq",
+      "difficulty_tier": "medium",
+      "question_es": "Vas a crear `web.zip` con la carpeta `sitio` pero sin incluir ciertos ficheros temporales. ¿Qué opción de `zip` sirve para excluirlos?",
+      "question_en": "You are creating `web.zip` from the `sitio` folder but must leave out some temporary files. Which `zip` option excludes them?",
+      "options_es": [
+        "`-x`",
+        "`-0`",
+        "`-e`",
+        "`-d`"
+      ],
+      "options_en": [
+        "`-x`",
+        "`-0`",
+        "`-e`",
+        "`-d`"
+      ],
+      "correct_index": 0,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "`-x` (`--exclude`) deja fuera los patrones indicados. `-d` borra entradas de un zip existente, `-e` cifra con contraseña y `-0` solo almacena sin comprimir.",
+      "explanation_en": "`-x` (`--exclude`) leaves out the given patterns. `-d` deletes entries from an existing zip, `-e` encrypts with a password and `-0` merely stores without compressing.",
+      "source": "tldr-pages (zip) — https://github.com/tldr-pages/tldr/blob/main/pages/common/zip.md",
+      "expected_time_ms": 25000
+    },
+    {
+      "id": "q150207005",
+      "skill_id": "sk150207",
+      "type": "true_false",
+      "difficulty_tier": "easy",
+      "question_es": "`gunzip fichero.gz` equivale a ejecutar `gzip --decompress fichero.gz`.",
+      "question_en": "`gunzip fichero.gz` is equivalent to running `gzip --decompress fichero.gz`.",
+      "options_es": [
+        "Verdadero",
+        "Falso"
+      ],
+      "options_en": [
+        "True",
+        "False"
+      ],
+      "correct_index": 0,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "`gunzip` es un alias de `gzip --decompress`: ambos hacen lo mismo.",
+      "explanation_en": "`gunzip` is an alias of `gzip --decompress`: both do the same thing.",
+      "source": "tldr-pages (gunzip) — https://github.com/tldr-pages/tldr/blob/main/pages/common/gunzip.md",
+      "expected_time_ms": 15000
+    },
+    {
+      "id": "q150207006",
+      "skill_id": "sk150207",
+      "type": "true_false",
+      "difficulty_tier": "easy",
+      "question_es": "`xz -k informe.txt` comprime el fichero y borra `informe.txt` al terminar.",
+      "question_en": "`xz -k informe.txt` compresses the file and deletes `informe.txt` when it finishes.",
+      "options_es": [
+        "Verdadero",
+        "Falso"
+      ],
+      "options_en": [
+        "True",
+        "False"
+      ],
+      "correct_index": 1,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "Es falso: `-k` (`--keep`) conserva el original junto a `informe.txt.xz`.",
+      "explanation_en": "False: `-k` (`--keep`) keeps the original next to `informe.txt.xz`.",
+      "source": "tldr-pages (xz) — https://github.com/tldr-pages/tldr/blob/main/pages/common/xz.md",
+      "expected_time_ms": 15000
+    },
+    {
+      "id": "q150207007",
+      "skill_id": "sk150207",
+      "type": "fill_blank",
+      "difficulty_tier": "medium",
+      "question_es": "Para extraer `copia.tar` en el directorio `/tmp/restaurar` en vez del actual: `tar xf copia.tar ___ /tmp/restaurar`",
+      "question_en": "To extract `copia.tar` into the `/tmp/restaurar` directory instead of the current one: `tar xf copia.tar ___ /tmp/restaurar`",
+      "options_es": null,
+      "options_en": null,
+      "correct_index": null,
+      "correct_answer_es": "-C",
+      "correct_answer_en": "-C",
+      "explanation_es": "`-C` (`--directory`) cambia al directorio de destino antes de extraer.",
+      "explanation_en": "`-C` (`--directory`) changes to the target directory before extracting.",
+      "source": "tldr-pages (tar) — https://github.com/tldr-pages/tldr/blob/main/pages/common/tar.md",
+      "expected_time_ms": 30000
+    },
+    {
+      "id": "q150207008",
+      "skill_id": "sk150207",
+      "type": "fill_blank",
+      "difficulty_tier": "medium",
+      "question_es": "Para comprimir un registro enorme lo más rápido posible, aun a costa de menor compresión, usas el nivel mínimo: `gzip ___ -c grande.log > grande.gz`",
+      "question_en": "To compress a huge log as fast as possible, even at the cost of less compression, you use the lowest level: `gzip ___ -c grande.log > grande.gz`",
+      "options_es": null,
+      "options_en": null,
+      "correct_index": null,
+      "correct_answer_es": "-1",
+      "correct_answer_en": "-1",
+      "explanation_es": "Los niveles van de `-1` (más rápido, menos compresión) a `-9` (más lento, más compresión).",
+      "explanation_en": "Levels range from `-1` (fastest, least compression) to `-9` (slowest, most compression).",
+      "source": "tldr-pages (gzip) — https://github.com/tldr-pages/tldr/blob/main/pages/common/gzip.md",
+      "expected_time_ms": 30000
+    },
+    {
+      "id": "q150207009",
+      "skill_id": "sk150207",
+      "type": "code_output",
+      "difficulty_tier": "hard",
+      "question_es": "¿Qué imprime este script?\n\n```bash\nmkdir d\necho a > d/x.txt\ntar cf a.tar -C d .\ntar tf a.tar\n```",
+      "question_en": "What does this script print?\n\n```bash\nmkdir d\necho a > d/x.txt\ntar cf a.tar -C d .\ntar tf a.tar\n```",
+      "options_es": [
+        "./\n./d\n./d/x.txt",
+        "./x.txt",
+        "./\n./x.txt",
+        "d/\nd/x.txt"
+      ],
+      "options_en": [
+        "./\n./d\n./d/x.txt",
+        "./x.txt",
+        "./\n./x.txt",
+        "d/\nd/x.txt"
+      ],
+      "correct_index": 2,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "Con `-C d .` se archiva el directorio actual (`./`) y su contenido con rutas relativas, sin el prefijo `d/`.",
+      "explanation_en": "With `-C d .` the current directory (`./`) and its contents are archived with relative paths, without the `d/` prefix.",
+      "source": "tldr-pages (tar) — https://github.com/tldr-pages/tldr/blob/main/pages/common/tar.md",
+      "expected_time_ms": 40000
+    },
+    {
+      "id": "q150207010",
+      "skill_id": "sk150207",
+      "type": "code_output",
+      "difficulty_tier": "hard",
+      "question_es": "¿Qué imprime este script en un directorio vacío?\n\n```bash\necho hi > a.txt\ngzip a.txt\ngzip -cd a.txt.gz\nls\n```",
+      "question_en": "What does this script print in an empty directory?\n\n```bash\necho hi > a.txt\ngzip a.txt\ngzip -cd a.txt.gz\nls\n```",
+      "options_es": [
+        "hi\na.txt\na.txt.gz",
+        "a.txt.gz",
+        "hi\na.txt",
+        "hi\na.txt.gz"
+      ],
+      "options_en": [
+        "hi\na.txt\na.txt.gz",
+        "a.txt.gz",
+        "hi\na.txt",
+        "hi\na.txt.gz"
+      ],
+      "correct_index": 3,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "`gzip a.txt` reemplaza el original por `a.txt.gz`; `-cd` descomprime a la salida estándar sin tocar el archivo, así que `ls` solo ve `a.txt.gz`.",
+      "explanation_en": "`gzip a.txt` replaces the original with `a.txt.gz`; `-cd` decompresses to standard output without touching the file, so `ls` sees only `a.txt.gz`.",
+      "source": "tldr-pages (gzip) — https://github.com/tldr-pages/tldr/blob/main/pages/common/gzip.md",
+      "expected_time_ms": 40000
+    }
+  ]
+}

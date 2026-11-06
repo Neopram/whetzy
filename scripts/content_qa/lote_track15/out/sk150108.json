@@ -1,0 +1,283 @@
+{
+ "skill_id": "sk150108",
+ "questions": [
+  {
+   "id": "q150108001",
+   "skill_id": "sk150108",
+   "type": "mcq",
+   "difficulty_tier": "easy",
+   "question_es": "Tienes el enlace simbólico `current` y quieres saber a qué ruta apunta sin abrir el archivo. ¿Qué comando lo imprime?",
+   "question_en": "You have a symbolic link named `current` and want to know which path it points to without opening the file. Which command prints it?",
+   "options_es": [
+    "`ls --dereference current`",
+    "`readlink current`",
+    "`ln --relative current`",
+    "`realpath --no-symlinks current`"
+   ],
+   "options_en": [
+    "`ls --dereference current`",
+    "`readlink current`",
+    "`ln --relative current`",
+    "`realpath --no-symlinks current`"
+   ],
+   "correct_index": 1,
+   "correct_answer_es": null,
+   "correct_answer_en": null,
+   "explanation_es": "`readlink` imprime el destino de un enlace simbólico sin abrir el archivo al que apunta.",
+   "explanation_en": "`readlink` prints the target of a symbolic link without opening the file it points to.",
+   "fid": "tldr:common/readlink",
+   "quote": "Print the target of a symbolic link to a file or directory",
+   "check": null
+  },
+  {
+   "id": "q150108002",
+   "skill_id": "sk150108",
+   "type": "mcq",
+   "difficulty_tier": "medium",
+   "question_es": "El enlace simbólico `app` ya existe y apunta al archivo antiguo `app-v1`; `app-v2` es otro archivo. ¿Qué comando reapunta `app` a `app-v2` en un solo paso?",
+   "question_en": "The symbolic link `app` already exists and points to the old file `app-v1`; `app-v2` is another file. Which command repoints `app` to `app-v2` in a single step?",
+   "options_es": [
+    "`ln -sf app-v2 app`",
+    "`ln -s app-v2 app`",
+    "`ln -f app-v2 app`",
+    "`ln --symbolic --relative app app-v2`"
+   ],
+   "options_en": [
+    "`ln -sf app-v2 app`",
+    "`ln -s app-v2 app`",
+    "`ln -f app-v2 app`",
+    "`ln --symbolic --relative app app-v2`"
+   ],
+   "correct_index": 0,
+   "correct_answer_es": null,
+   "correct_answer_en": null,
+   "explanation_es": "Con `-s` se crea un enlace simbólico y con `-f` se sobrescribe el existente. Sin `-f`, `ln` se niega porque `app` ya existe.",
+   "explanation_en": "`-s` creates a symbolic link and `-f` overwrites the existing one. Without `-f`, `ln` refuses because `app` already exists.",
+   "fid": "tldr:common/ln",
+   "quote": "Overwrite an existing symbolic link to point to a different file",
+   "check": null
+  },
+  {
+   "id": "q150108003",
+   "skill_id": "sk150108",
+   "type": "mcq",
+   "difficulty_tier": "easy",
+   "question_es": "En la salida de `ls -l`, ¿qué carácter aparece al principio de la línea de un enlace simbólico?",
+   "question_en": "In the output of `ls -l`, which character starts the line of a symbolic link?",
+   "options_es": [
+    "`-`",
+    "`d`",
+    "`s`",
+    "`l`"
+   ],
+   "options_en": [
+    "`-`",
+    "`d`",
+    "`s`",
+    "`l`"
+   ],
+   "correct_index": 3,
+   "correct_answer_es": null,
+   "correct_answer_en": null,
+   "explanation_es": "La primera letra `l` marca un enlace simbólico, y la línea muestra además `nombre -> destino`. `d` es un directorio y `-` un archivo normal.",
+   "explanation_en": "The leading `l` marks a symbolic link, and the line also shows `name -> target`. `d` is a directory and `-` a regular file.",
+   "fid": "tlcl:links",
+   "quote": "",
+   "check": null
+  },
+  {
+   "id": "q150108004",
+   "skill_id": "sk150108",
+   "type": "mcq",
+   "difficulty_tier": "medium",
+   "question_es": "Los programas abren `foo`, que es un enlace a `foo-2.6`. Acabas de instalar `foo-2.7` y quieres usarlo sin borrar la versión vieja. ¿Qué haces?",
+   "question_en": "Programs open `foo`, which is a link to `foo-2.6`. You just installed `foo-2.7` and want to use it without deleting the old version. What do you do?",
+   "options_es": [
+    "Renombrar `foo-2.7` a `foo-2.6` para sustituir el archivo viejo del disco",
+    "Editar cada programa instalado para que busque ahora `foo-2.7`",
+    "Cambiar el enlace `foo` por uno nuevo hacia `foo-2.7`",
+    "Copiar `foo-2.7` encima del enlace `foo` y luego borrar `foo-2.6`"
+   ],
+   "options_en": [
+    "Rename `foo-2.7` to `foo-2.6` to replace the old file on disk",
+    "Edit every installed program so that it now looks for `foo-2.7`",
+    "Swap the `foo` link for a new one to `foo-2.7`",
+    "Copy `foo-2.7` over the `foo` link and then delete `foo-2.6`"
+   ],
+   "correct_index": 2,
+   "correct_answer_es": null,
+   "correct_answer_en": null,
+   "explanation_es": "Los programas siguen abriendo `foo`; solo cambia el destino del enlace. Así ambas versiones quedan instaladas y volver atrás es repetir el cambio.",
+   "explanation_en": "Programs keep opening `foo`; only the link target changes. Both versions stay installed, and rolling back is just repeating the change.",
+   "fid": "tlcl:links",
+   "quote": "",
+   "check": null
+  },
+  {
+   "id": "q150108005",
+   "skill_id": "sk150108",
+   "type": "true_false",
+   "difficulty_tier": "easy",
+   "question_es": "`readlink -f ruta` sirve para obtener la ruta absoluta de un archivo o directorio.",
+   "question_en": "`readlink -f path` can be used to get the absolute path of a file or directory.",
+   "options_es": [
+    "Verdadero",
+    "Falso"
+   ],
+   "options_en": [
+    "True",
+    "False"
+   ],
+   "correct_index": 0,
+   "correct_answer_es": null,
+   "correct_answer_en": null,
+   "explanation_es": "Con `-f` (`--canonicalize`), `readlink` resuelve los enlaces y devuelve la ruta absoluta.",
+   "explanation_en": "With `-f` (`--canonicalize`), `readlink` resolves links and returns the absolute path.",
+   "fid": "tldr:common/readlink",
+   "quote": "Get the absolute path to a file or directory",
+   "check": null
+  },
+  {
+   "id": "q150108006",
+   "skill_id": "sk150108",
+   "type": "true_false",
+   "difficulty_tier": "medium",
+   "question_es": "`stat -f archivo` muestra el tamaño en bytes de ese archivo.",
+   "question_en": "`stat -f file` shows the size in bytes of that file.",
+   "options_es": [
+    "Verdadero",
+    "Falso"
+   ],
+   "options_en": [
+    "True",
+    "False"
+   ],
+   "correct_index": 1,
+   "correct_answer_es": null,
+   "correct_answer_en": null,
+   "explanation_es": "Con `-f`, `stat` describe el sistema de archivos donde está el archivo, no el archivo. El tamaño en bytes sale con `stat -c \"%s %n\"`.",
+   "explanation_en": "With `-f`, `stat` describes the filesystem that holds the file, not the file itself. The size in bytes comes from `stat -c \"%s %n\"`.",
+   "fid": "tldr:common/stat",
+   "quote": "Display information about the filesystem where a specific file is located",
+   "check": null
+  },
+  {
+   "id": "q150108007",
+   "skill_id": "sk150108",
+   "type": "fill_blank",
+   "difficulty_tier": "easy",
+   "question_es": "Para mostrar solo los permisos en octal y el nombre de un archivo con `stat`, se usa `stat -c \"___ %n\" archivo`.",
+   "question_en": "To show only the octal permissions and the name of a file with `stat`, you use `stat -c \"___ %n\" file`.",
+   "options_es": null,
+   "options_en": null,
+   "correct_index": null,
+   "correct_answer_es": "%a",
+   "correct_answer_en": "%a",
+   "explanation_es": "En el formato de `stat -c`, `%a` son los permisos en octal y `%n` el nombre del archivo.",
+   "explanation_en": "In the `stat -c` format, `%a` is the octal permissions and `%n` is the file name.",
+   "fid": "tldr:common/stat",
+   "quote": "Show only octal file permissions",
+   "check": {
+    "script": "touch f; chmod 640 f; stat -c \"{ANS} %n\" f",
+    "expected": "640 f"
+   }
+  },
+  {
+   "id": "q150108008",
+   "skill_id": "sk150108",
+   "type": "fill_blank",
+   "difficulty_tier": "medium",
+   "question_es": "Para mostrar el tamaño en bytes y el nombre de un archivo con `stat`, se usa `stat -c \"___ %n\" archivo`.",
+   "question_en": "To show a file's size in bytes and its name with `stat`, you use `stat -c \"___ %n\" file`.",
+   "options_es": null,
+   "options_en": null,
+   "correct_index": null,
+   "correct_answer_es": "%s",
+   "correct_answer_en": "%s",
+   "explanation_es": "En el formato de `stat -c`, `%s` es el tamaño en bytes y `%n` el nombre del archivo.",
+   "explanation_en": "In the `stat -c` format, `%s` is the size in bytes and `%n` is the file name.",
+   "fid": "tldr:common/stat",
+   "quote": "Show the size of a specific file in bytes",
+   "check": {
+    "script": "printf hello > f; stat -c \"{ANS} %n\" f",
+    "expected": "5 f"
+   }
+  },
+  {
+   "id": "q150108009",
+   "skill_id": "sk150108",
+   "type": "code_output",
+   "difficulty_tier": "hard",
+   "question_es": "¿Qué imprime este script?\n\n```bash\nmkdir d\necho hi > d/t.txt\nln -s d/t.txt d/l\ncat d/l 2>/dev/null || echo broken\ncat d/t.txt\n```",
+   "question_en": "What does this script print?\n\n```bash\nmkdir d\necho hi > d/t.txt\nln -s d/t.txt d/l\ncat d/l 2>/dev/null || echo broken\ncat d/t.txt\n```",
+   "options_es": [
+    "hi\nhi",
+    "broken\nbroken",
+    "hi\nbroken",
+    "broken\nhi"
+   ],
+   "options_en": [
+    "hi\nhi",
+    "broken\nbroken",
+    "hi\nbroken",
+    "broken\nhi"
+   ],
+   "correct_index": 3,
+   "correct_answer_es": null,
+   "correct_answer_en": null,
+   "explanation_es": "Un destino relativo se resuelve desde la carpeta donde está el enlace (`d/`), no desde donde ejecutas `cat`. Por eso `d/l` busca `d/d/t.txt`, no existe y queda roto, mientras `d/t.txt` sigue intacto.",
+   "explanation_en": "A relative target is resolved from the directory holding the link (`d/`), not from where you run `cat`. So `d/l` looks for `d/d/t.txt`, which does not exist and leaves the link broken, while `d/t.txt` is intact.",
+   "fid": "tldr:common/ln",
+   "quote": "Create a symbolic link relative to where the link is located",
+   "check": {
+    "script": "mkdir d\necho hi > d/t.txt\nln -s d/t.txt d/l\ncat d/l 2>/dev/null || echo broken\ncat d/t.txt",
+    "expected": "broken\nhi"
+   }
+  },
+  {
+   "id": "q150108010",
+   "skill_id": "sk150108",
+   "type": "code_output",
+   "difficulty_tier": "hard",
+   "question_es": "¿Qué imprime este script?\n\n```bash\necho one > f\nln f h\nln -s f s\nrm f\ncat h\ncat s 2>/dev/null || echo broken\n```",
+   "question_en": "What does this script print?\n\n```bash\necho one > f\nln f h\nln -s f s\nrm f\ncat h\ncat s 2>/dev/null || echo broken\n```",
+   "options_es": [
+    "one\none",
+    "one\nbroken",
+    "broken\nbroken",
+    "broken\none"
+   ],
+   "options_en": [
+    "one\none",
+    "one\nbroken",
+    "broken\nbroken",
+    "broken\none"
+   ],
+   "correct_index": 1,
+   "correct_answer_es": null,
+   "correct_answer_en": null,
+   "explanation_es": "`h` es un enlace duro: otro nombre del mismo contenido, que sobrevive a `rm f`. `s` apunta al nombre `f`, que ya no existe, y queda roto.",
+   "explanation_en": "`h` is a hard link: another name for the same content, which survives `rm f`. `s` points to the name `f`, which no longer exists, so it is broken.",
+   "fid": "tldr:common/ln",
+   "quote": "Create a hard link to a file",
+   "check": {
+    "script": "echo one > f\nln f h\nln -s f s\nrm f\ncat h\ncat s 2>/dev/null || echo broken",
+    "expected": "one\nbroken"
+   }
+  }
+ ],
+ "lesson": {
+  "title_es": "Dos formas de dar otro nombre a un archivo",
+  "title_en": "Two ways to give a file another name",
+  "body_es": "Un enlace simbólico es un archivo especial que guarda la ruta de otro. En `ls -l` aparece con una `l` al principio y con el aspecto `nombre -> destino`. Se crea con `ln -s destino enlace` y `readlink enlace` imprime el destino al que apunta.\n\nSu uso clásico son las versiones: instalas `foo-2.6` y creas un enlace `foo` que apunta a él. Los programas siempre abren `foo`. Cuando llega `foo-2.7`, solo cambias el enlace con `ln -sf foo-2.7 foo`, y si la versión nueva falla, lo devuelves a la anterior. Las dos versiones siguen en el disco.\n\nExiste un segundo tipo, el enlace duro, que se crea con `ln` sin `-s`. También da varios nombres a un mismo archivo, pero de otra manera: no guarda una ruta, así que no se rompe al borrar el nombre original. Un enlace simbólico sí queda roto si desaparece su destino. Un destino relativo se interpreta desde la carpeta del enlace, no desde donde estás tú.",
+  "body_en": "A symbolic link is a special file that stores the path of another one. In `ls -l` it shows up with a leading `l` and looks like `name -> target`. You create it with `ln -s target link`, and `readlink link` prints the target it points to.\n\nThe classic use is versioning: you install `foo-2.6` and create a link `foo` pointing to it. Programs always open `foo`. When `foo-2.7` arrives, you only change the link with `ln -sf foo-2.7 foo`, and if the new version fails, you point it back to the old one. Both versions stay on disk.\n\nThere is a second kind, the hard link, created with `ln` without `-s`. It also gives one file several names, but in a different way: it does not store a path, so it does not break when the original name is removed. A symbolic link does end up broken if its target disappears. A relative target is read from the link's own directory, not from where you are standing.",
+  "example_code": "echo v2.6 > foo-2.6\necho v2.7 > foo-2.7\nln -s foo-2.6 foo\ncat foo\nln -sf foo-2.7 foo\ncat foo\nreadlink foo",
+  "example_output": "v2.6\nv2.7\nfoo-2.7"
+ },
+ "term": {
+  "term_es": "Enlace simbólico",
+  "term_en": "Symbolic link",
+  "definition_es": "Archivo especial que guarda la ruta de otro archivo o directorio y se crea con `ln -s`. Si el destino desaparece, el enlace queda roto.",
+  "definition_en": "A special file that stores the path of another file or directory, created with `ln -s`. If the target disappears, the link is left broken."
+ }
+}

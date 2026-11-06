@@ -1,0 +1,246 @@
+{
+  "questions": [
+    {
+      "id": "q150206001",
+      "skill_id": "sk150206",
+      "type": "mcq",
+      "difficulty_tier": "easy",
+      "question_es": "Un servicio falla al escribir en `/var/log/syslog`. ¿Qué comando te dice en qué sistema de archivos está ese fichero y cuánto espacio le queda?",
+      "question_en": "A service fails when writing to `/var/log/syslog`. Which command tells you which filesystem holds that file and how much space it has left?",
+      "options_es": [
+        "`df /var/log/syslog`",
+        "`du /var/log/syslog`",
+        "`lsblk /var/log/syslog`",
+        "`mount /var/log/syslog`"
+      ],
+      "options_en": [
+        "`df /var/log/syslog`",
+        "`du /var/log/syslog`",
+        "`lsblk /var/log/syslog`",
+        "`mount /var/log/syslog`"
+      ],
+      "correct_index": 0,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "`df` acepta un fichero o directorio y muestra el sistema de archivos que lo contiene, con su uso. `du` mide lo que ocupa el propio fichero, no el espacio libre de la partición.",
+      "explanation_en": "`df` accepts a file or directory and shows the filesystem that contains it, with its usage. `du` measures what the file itself takes, not the free space of the partition.",
+      "source": "tldr-pages (df) — https://github.com/tldr-pages/tldr/blob/main/pages/common/df.md",
+      "expected_time_ms": 25000
+    },
+    {
+      "id": "q150206002",
+      "skill_id": "sk150206",
+      "type": "mcq",
+      "difficulty_tier": "easy",
+      "question_es": "Quieres una sola línea con el tamaño total del directorio `logs`, en unidades legibles como `4.0K` o `12M`. ¿Qué comando usas?",
+      "question_en": "You want a single line with the total size of the `logs` directory, in readable units like `4.0K` or `12M`. Which command do you use?",
+      "options_es": [
+        "`du -h logs`",
+        "`df -sh logs`",
+        "`du -sh logs`",
+        "`du -h -d 1 logs`"
+      ],
+      "options_en": [
+        "`du -h logs`",
+        "`df -sh logs`",
+        "`du -sh logs`",
+        "`du -h -d 1 logs`"
+      ],
+      "correct_index": 2,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "`-s` resume en una única cifra y `-h` la hace legible. Sin `-s`, `du -h` imprime una línea por cada subdirectorio.",
+      "explanation_en": "`-s` summarizes into a single figure and `-h` makes it readable. Without `-s`, `du -h` prints one line for every subdirectory.",
+      "source": "tldr-pages (du) — https://github.com/tldr-pages/tldr/blob/main/pages/common/du.md",
+      "expected_time_ms": 25000
+    },
+    {
+      "id": "q150206003",
+      "skill_id": "sk150206",
+      "type": "mcq",
+      "difficulty_tier": "medium",
+      "question_es": "Acabas de conectar un disco USB y quieres ver, en forma de árbol, cada dispositivo con el tipo de sistema de archivos que tiene. ¿Qué ejecutas?",
+      "question_en": "You just plugged in a USB drive and want to see, as a tree, each device along with the filesystem type it holds. What do you run?",
+      "options_es": [
+        "`lsblk -t`",
+        "`lsblk -b`",
+        "`lsblk -f`",
+        "`lsblk -a`"
+      ],
+      "options_en": [
+        "`lsblk -t`",
+        "`lsblk -b`",
+        "`lsblk -f`",
+        "`lsblk -a`"
+      ],
+      "correct_index": 2,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "`lsblk -f` añade la información de sistemas de archivos a la vista en árbol. `-t` muestra la topología, `-b` pone los tamaños en bytes y `-a` incluye dispositivos vacíos.",
+      "explanation_en": "`lsblk -f` adds filesystem information to the tree view. `-t` shows topology, `-b` prints sizes in bytes and `-a` includes empty devices.",
+      "source": "tldr-pages (lsblk) — https://github.com/tldr-pages/tldr/blob/main/pages/linux/lsblk.md",
+      "expected_time_ms": 25000
+    },
+    {
+      "id": "q150206004",
+      "skill_id": "sk150206",
+      "type": "mcq",
+      "difficulty_tier": "medium",
+      "question_es": "`sudo umount /mnt/datos` falla porque un proceso la está usando y no puedes esperar. Quieres soltar ya el punto de montaje y que el sistema complete la desmontura cuando nadie lo use. ¿Qué opción aplicas?",
+      "question_en": "`sudo umount /mnt/data` fails because a process is using it and you cannot wait. You want to release the mount point now and let the system finish the unmount once nobody uses it. Which option do you apply?",
+      "options_es": [
+        "`sudo umount -r /mnt/datos`",
+        "`sudo umount --recursive /mnt/datos`",
+        "`sudo umount -l /mnt/datos`",
+        "`sudo umount -a`"
+      ],
+      "options_en": [
+        "`sudo umount -r /mnt/data`",
+        "`sudo umount --recursive /mnt/data`",
+        "`sudo umount -l /mnt/data`",
+        "`sudo umount -a`"
+      ],
+      "correct_index": 2,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "`-l` (lazy) separa el sistema de archivos de la jerarquía y lo desmonta cuando ya no queden referencias. `-r` solo lo remonta en lectura, `-R` es recursivo y `-a` desmonta todo.",
+      "explanation_en": "`-l` (lazy) detaches the filesystem from the hierarchy and unmounts it when no references remain. `-r` only remounts it read-only, `-R` is recursive and `-a` unmounts everything.",
+      "source": "tldr-pages (umount) — https://github.com/tldr-pages/tldr/blob/main/pages/linux/umount.md",
+      "expected_time_ms": 25000
+    },
+    {
+      "id": "q150206005",
+      "skill_id": "sk150206",
+      "type": "true_false",
+      "difficulty_tier": "easy",
+      "question_es": "Ejecutar `mount` sin ningún argumento muestra todos los sistemas de archivos montados.",
+      "question_en": "Running `mount` with no arguments shows all mounted filesystems.",
+      "options_es": [
+        "Verdadero",
+        "Falso"
+      ],
+      "options_en": [
+        "True",
+        "False"
+      ],
+      "correct_index": 0,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "Sin argumentos, `mount` solo lista lo que está montado; para montar algo hay que indicar dispositivo y destino.",
+      "explanation_en": "With no arguments, `mount` only lists what is mounted; to mount something you must give a device and a target.",
+      "source": "tldr-pages (mount) — https://github.com/tldr-pages/tldr/blob/main/pages/linux/mount.md",
+      "expected_time_ms": 15000
+    },
+    {
+      "id": "q150206006",
+      "skill_id": "sk150206",
+      "type": "true_false",
+      "difficulty_tier": "medium",
+      "question_es": "`mount /dev/sdb1 /mnt/nuevo` crea el directorio `/mnt/nuevo` si todavía no existe y monta ahí el dispositivo.",
+      "question_en": "`mount /dev/sdb1 /mnt/new` creates the `/mnt/new` directory if it does not exist yet and mounts the device there.",
+      "options_es": [
+        "Verdadero",
+        "Falso"
+      ],
+      "options_en": [
+        "True",
+        "False"
+      ],
+      "correct_index": 1,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "Falso: el directorio de destino debe existir ya. Para que `mount` lo cree hay que añadir `-m` (`--mkdir`).",
+      "explanation_en": "False: the target directory must already exist. For `mount` to create it you must add `-m` (`--mkdir`).",
+      "source": "tldr-pages (mount) — https://github.com/tldr-pages/tldr/blob/main/pages/linux/mount.md",
+      "expected_time_ms": 15000
+    },
+    {
+      "id": "q150206007",
+      "skill_id": "sk150206",
+      "type": "fill_blank",
+      "difficulty_tier": "easy",
+      "question_es": "Para listar el directorio actual y solo sus subdirectorios inmediatos: `du -h -d ___ .`",
+      "question_en": "To list the current directory and only its immediate subdirectories: `du -h -d ___ .`",
+      "options_es": null,
+      "options_en": null,
+      "correct_index": null,
+      "correct_answer_es": "1",
+      "correct_answer_en": "1",
+      "explanation_es": "`-d 1` limita la salida a un nivel por debajo del punto de partida, útil para ver qué carpeta pesa más sin recorrer todo el árbol.",
+      "explanation_en": "`-d 1` limits the output to one level below the starting point, handy to spot the heaviest folder without walking the whole tree.",
+      "source": "tldr-pages (du) — https://github.com/tldr-pages/tldr/blob/main/pages/common/du.md",
+      "expected_time_ms": 30000
+    },
+    {
+      "id": "q150206008",
+      "skill_id": "sk150206",
+      "type": "fill_blank",
+      "difficulty_tier": "hard",
+      "question_es": "Para que el contenido de `/srv/datos` aparezca también en `/mnt/datos` sin ningún dispositivo de por medio, usas la opción larga equivalente a `-B`: `mount --___ /srv/datos /mnt/datos`.",
+      "question_en": "To make the contents of `/srv/data` also appear at `/mnt/data` with no device involved, you use the long option equivalent to `-B`: `mount --___ /srv/data /mnt/data`.",
+      "options_es": null,
+      "options_en": null,
+      "correct_index": null,
+      "correct_answer_es": "bind",
+      "correct_answer_en": "bind",
+      "explanation_es": "`--bind` (o `-B`) monta un directorio sobre otro, de modo que se ve en dos rutas a la vez.",
+      "explanation_en": "`--bind` (or `-B`) mounts one directory onto another, so it is visible at two paths at once.",
+      "source": "tldr-pages (mount) — https://github.com/tldr-pages/tldr/blob/main/pages/linux/mount.md",
+      "expected_time_ms": 30000
+    },
+    {
+      "id": "q150206009",
+      "skill_id": "sk150206",
+      "type": "code_output",
+      "difficulty_tier": "medium",
+      "question_es": "En un directorio vacío se ejecuta con GNU `du`:\n```bash\nhead -c 150 /dev/zero > datos\ndu -b datos | cut -f1\n```\n¿Qué imprime?",
+      "question_en": "In an empty directory you run with GNU `du`:\n```bash\nhead -c 150 /dev/zero > datos\ndu -b datos | cut -f1\n```\nWhat is printed?",
+      "options_es": [
+        "1",
+        "4096",
+        "4.0K",
+        "150"
+      ],
+      "options_en": [
+        "1",
+        "4096",
+        "4.0K",
+        "150"
+      ],
+      "correct_index": 3,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "`-b` muestra el tamaño en bytes, así que sale exactamente `150`; `cut -f1` descarta el nombre del fichero.",
+      "explanation_en": "`-b` shows the size in bytes, so it prints exactly `150`; `cut -f1` drops the file name.",
+      "source": "tldr-pages (du) — https://github.com/tldr-pages/tldr/blob/main/pages/common/du.md",
+      "expected_time_ms": 40000
+    },
+    {
+      "id": "q150206010",
+      "skill_id": "sk150206",
+      "type": "code_output",
+      "difficulty_tier": "hard",
+      "question_es": "En un directorio vacío se ejecuta con GNU `du`:\n```bash\nhead -c 1000 /dev/zero > a.jpg\nhead -c 3000 /dev/zero > b.jpg\ndu -cb *.jpg | cut -f1\n```\n¿Qué imprime?",
+      "question_en": "In an empty directory you run with GNU `du`:\n```bash\nhead -c 1000 /dev/zero > a.jpg\nhead -c 3000 /dev/zero > b.jpg\ndu -cb *.jpg | cut -f1\n```\nWhat is printed?",
+      "options_es": [
+        "4000",
+        "1000\n3000",
+        "1000\n3000\n4000\n4000",
+        "1000\n3000\n4000"
+      ],
+      "options_en": [
+        "4000",
+        "1000\n3000",
+        "1000\n3000\n4000\n4000",
+        "1000\n3000\n4000"
+      ],
+      "correct_index": 3,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "Sale una línea por fichero y, por `-c`, una última con el total acumulado: `1000`, `3000` y `4000`.",
+      "explanation_en": "One line per file comes out and, because of `-c`, a final line with the cumulative total: `1000`, `3000` and `4000`.",
+      "source": "tldr-pages (du) — https://github.com/tldr-pages/tldr/blob/main/pages/common/du.md",
+      "expected_time_ms": 40000
+    }
+  ]
+}

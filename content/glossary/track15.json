@@ -118,5 +118,53 @@
     "definition_en": "A bash variable that holds a list of values reachable by a numeric index starting at 0, such as `${a[0]}`. It is created with `a=(x y z)`.",
     "skill_id": "sk150306",
     "track_id": "track15"
+  },
+  {
+    "term_es": "Globbing",
+    "term_en": "Globbing",
+    "definition_es": "Expansión de nombres de archivo por la que el shell reemplaza un patrón con `*`, `?` o `[...]` por la lista ordenada de archivos que coinciden.",
+    "definition_en": "Filename expansion in which the shell replaces a pattern containing `*`, `?` or `[...]` with the sorted list of matching files.",
+    "skill_id": "sk150105",
+    "track_id": "track15"
+  },
+  {
+    "term_es": "Enlace simbólico",
+    "term_en": "Symbolic link",
+    "definition_es": "Archivo especial que guarda la ruta de otro archivo o directorio y se crea con `ln -s`. Si el destino desaparece, el enlace queda roto.",
+    "definition_en": "A special file that stores the path of another file or directory, created with `ln -s`. If the target disappears, the link is left broken.",
+    "skill_id": "sk150108",
+    "track_id": "track15"
+  },
+  {
+    "term_es": "umask",
+    "term_en": "umask",
+    "definition_es": "Máscara que define qué permisos se quitan a los archivos y directorios nuevos al crearlos. Se escribe en octal (`077`) o en forma simbólica (`umask -S`).",
+    "definition_en": "A mask that defines which permissions are removed from newly created files and directories. It is written in octal (`077`) or shown symbolically (`umask -S`).",
+    "skill_id": "sk150205",
+    "track_id": "track15"
+  },
+  {
+    "term_es": "Punto de montaje",
+    "term_en": "Mount point",
+    "definition_es": "Directorio del árbol de archivos donde se hace accesible el contenido de un sistema de archivos al montarlo con `mount`; `umount` lo suelta.",
+    "definition_en": "Directory in the file tree where the contents of a filesystem become accessible once mounted with `mount`; `umount` releases it.",
+    "skill_id": "sk150206",
+    "track_id": "track15"
+  },
+  {
+    "term_es": "tarball",
+    "term_en": "tarball",
+    "definition_es": "Archivo creado con `tar` que agrupa varios ficheros en uno solo, a menudo comprimido, como `proyecto.tar.gz`.",
+    "definition_en": "An archive made with `tar` that bundles many files into one, often compressed, such as `proyecto.tar.gz`.",
+    "skill_id": "sk150207",
+    "track_id": "track15"
+  },
+  {
+    "term_es": "purge",
+    "term_en": "purge",
+    "definition_es": "Eliminar un paquete junto con sus ficheros de configuración, a diferencia de `remove`, que los conserva.",
+    "definition_en": "Removing a package together with its configuration files, unlike `remove`, which keeps them.",
+    "skill_id": "sk150208",
+    "track_id": "track15"
   }
 ]

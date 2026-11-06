@@ -1,0 +1,277 @@
+{
+ "skill_id": "sk150208",
+ "questions": [
+  {
+   "id": "q150208001",
+   "skill_id": "sk150208",
+   "type": "mcq",
+   "difficulty_tier": "easy",
+   "question_es": "Acabas de entrar en un servidor Debian y quieres que `apt` conozca las versiones más recientes disponibles antes de instalar nada. ¿Qué comando debes ejecutar primero?",
+   "question_en": "You just logged in to a Debian server and want `apt` to know the latest available versions before installing anything. Which command should you run first?",
+   "options_es": [
+    "`sudo apt upgrade`",
+    "`apt list --installed`",
+    "`sudo apt update`",
+    "`apt show paquete`"
+   ],
+   "options_en": [
+    "`sudo apt upgrade`",
+    "`apt list --installed`",
+    "`sudo apt update`",
+    "`apt show package`"
+   ],
+   "correct_index": 2,
+   "correct_answer_es": null,
+   "correct_answer_en": null,
+   "explanation_es": "`sudo apt update` actualiza la lista de paquetes y versiones disponibles. `upgrade` instala versiones nuevas, pero sobre una lista que sigue desactualizada si no has hecho `update`.",
+   "explanation_en": "`sudo apt update` refreshes the list of available packages and versions. `upgrade` installs newer versions, but from a list that stays stale unless you ran `update` first.",
+   "fid": "tldr:linux/apt",
+   "quote": "Update the list of available packages and versions",
+   "check": null
+  },
+  {
+   "id": "q150208002",
+   "skill_id": "sk150208",
+   "type": "mcq",
+   "difficulty_tier": "medium",
+   "question_es": "Quitaste un servicio con `sudo apt remove` pero sus ficheros de configuración siguen en el sistema y quieres borrarlos también. ¿Qué subcomando de `apt` sirve para eso?",
+   "question_en": "You removed a service with `sudo apt remove` but its configuration files are still on the system and you want them gone too. Which `apt` subcommand does that?",
+   "options_es": [
+    "`sudo apt autoclean`",
+    "`sudo apt purge`",
+    "`sudo apt reinstall`",
+    "`sudo apt clean-config`"
+   ],
+   "options_en": [
+    "`sudo apt autoclean`",
+    "`sudo apt purge`",
+    "`sudo apt reinstall`",
+    "`sudo apt clean-config`"
+   ],
+   "correct_index": 1,
+   "correct_answer_es": null,
+   "correct_answer_en": null,
+   "explanation_es": "`purge` elimina el paquete y además su configuración; `remove` deja esos ficheros. `clean-config` no existe como subcomando.",
+   "explanation_en": "`purge` removes the package and its configuration too; `remove` leaves those files behind. `clean-config` is not a subcommand.",
+   "fid": "tldr:linux/apt",
+   "quote": "use `purge` instead to also remove configuration files",
+   "check": null
+  },
+  {
+   "id": "q150208003",
+   "skill_id": "sk150208",
+   "type": "mcq",
+   "difficulty_tier": "medium",
+   "question_es": "En Debian encuentras un fichero desconocido en `/usr/bin` y quieres saber qué paquete instalado lo trajo. ¿Qué comando usas?",
+   "question_en": "On Debian you find an unknown file in `/usr/bin` and want to know which installed package put it there. Which command do you use?",
+   "options_es": [
+    "`dpkg -L ruta/fichero`",
+    "`dpkg -c ruta/fichero`",
+    "`dpkg --install ruta/fichero`",
+    "`dpkg -S ruta/fichero`"
+   ],
+   "options_en": [
+    "`dpkg -L path/to/file`",
+    "`dpkg -c path/to/file`",
+    "`dpkg --install path/to/file`",
+    "`dpkg -S path/to/file`"
+   ],
+   "correct_index": 3,
+   "correct_answer_es": null,
+   "correct_answer_en": null,
+   "explanation_es": "`dpkg -S` (`--search`) busca el paquete propietario de un fichero; el resto de opciones listan, inspeccionan o instalan.",
+   "explanation_en": "`dpkg -S` (`--search`) finds the package that owns a file; the other options list, inspect or install.",
+   "fid": "tldr:linux/dpkg",
+   "quote": "Find out which package owns a file",
+   "check": null
+  },
+  {
+   "id": "q150208004",
+   "skill_id": "sk150208",
+   "type": "mcq",
+   "difficulty_tier": "easy",
+   "question_es": "En Fedora escribes un comando que no está instalado y quieres saber qué paquete lo proporciona. ¿Qué subcomando de `dnf` usas?",
+   "question_en": "On Fedora you type a command that is not installed and want to know which package supplies it. Which `dnf` subcommand do you use?",
+   "options_es": [
+    "`dnf provides comando`",
+    "`dnf info comando`",
+    "`dnf clean comando`",
+    "`dnf list --installed comando`"
+   ],
+   "options_en": [
+    "`dnf provides command`",
+    "`dnf info command`",
+    "`dnf clean command`",
+    "`dnf list --installed command`"
+   ],
+   "correct_index": 0,
+   "correct_answer_es": null,
+   "correct_answer_en": null,
+   "explanation_es": "`dnf provides` encuentra los paquetes que aportan un comando dado, esté instalado o no.",
+   "explanation_en": "`dnf provides` finds the packages that supply a given command, whether or not it is installed.",
+   "fid": "tldr:linux/dnf",
+   "quote": "Find which packages provide a given command",
+   "check": null
+  },
+  {
+   "id": "q150208005",
+   "skill_id": "sk150208",
+   "type": "true_false",
+   "difficulty_tier": "easy",
+   "question_es": "`rpm -qf /etc/postfix/main.cf` identifica el paquete propietario de ese fichero y muestra su versión.",
+   "question_en": "`rpm -qf /etc/postfix/main.cf` identifies the package that owns that file and shows its version.",
+   "options_es": [
+    "Verdadero",
+    "Falso"
+   ],
+   "options_en": [
+    "True",
+    "False"
+   ],
+   "correct_index": 0,
+   "correct_answer_es": null,
+   "correct_answer_en": null,
+   "explanation_es": "Es verdadero: `-qf` es `--query --file`, la consulta de propietario de un fichero en sistemas RPM.",
+   "explanation_en": "True: `-qf` is `--query --file`, the owner lookup for a file on RPM systems.",
+   "fid": "tldr:linux/rpm",
+   "quote": "Identify owner of a file and show version of the package",
+   "check": null
+  },
+  {
+   "id": "q150208006",
+   "skill_id": "sk150208",
+   "type": "true_false",
+   "difficulty_tier": "medium",
+   "question_es": "`dpkg -L paquete` sirve para ver el contenido de un fichero `.deb` local que aún no has instalado.",
+   "question_en": "`dpkg -L package` is used to see the contents of a local `.deb` file you have not installed yet.",
+   "options_es": [
+    "Verdadero",
+    "Falso"
+   ],
+   "options_en": [
+    "True",
+    "False"
+   ],
+   "correct_index": 1,
+   "correct_answer_es": null,
+   "correct_answer_en": null,
+   "explanation_es": "Es falso: `-L` lista los ficheros de un paquete ya instalado; para un `.deb` local se usa `dpkg -c fichero.deb`.",
+   "explanation_en": "False: `-L` lists the files of an installed package; for a local `.deb` you use `dpkg -c file.deb`.",
+   "fid": "tldr:linux/dpkg",
+   "quote": "List contents of a local package file",
+   "check": null
+  },
+  {
+   "id": "q150208007",
+   "skill_id": "sk150208",
+   "type": "fill_blank",
+   "difficulty_tier": "easy",
+   "question_es": "Para consultar el registro de cambios de un paquete RPM: `rpm -q --___ paquete`.",
+   "question_en": "To read the changelog of an RPM package: `rpm -q --___ package`.",
+   "options_es": null,
+   "options_en": null,
+   "correct_index": null,
+   "correct_answer_es": "changelog",
+   "correct_answer_en": "changelog",
+   "explanation_es": "`rpm -q --changelog paquete` muestra el historial de cambios del paquete.",
+   "explanation_en": "`rpm -q --changelog package` shows the package's change history.",
+   "fid": "tldr:linux/rpm",
+   "quote": "Display the changelog of a specific package",
+   "check": null
+  },
+  {
+   "id": "q150208008",
+   "skill_id": "sk150208",
+   "type": "fill_blank",
+   "difficulty_tier": "hard",
+   "question_es": "Quieres revisar qué scripts ejecutará un fichero `.rpm` al instalarse, sin instalarlo: `rpm -qp --___ paquete.rpm`.",
+   "question_en": "You want to review which scripts an `.rpm` file will run when installed, without installing it: `rpm -qp --___ package.rpm`.",
+   "options_es": null,
+   "options_en": null,
+   "correct_index": null,
+   "correct_answer_es": "scripts",
+   "correct_answer_en": "scripts",
+   "explanation_es": "`rpm -qp --scripts paquete.rpm` muestra los scriptlets del fichero RPM sin instalarlo; `-p` consulta el fichero en lugar de la base de datos.",
+   "explanation_en": "`rpm -qp --scripts package.rpm` shows the scriptlets of the RPM file without installing it; `-p` queries the file instead of the database.",
+   "fid": "tldr:linux/rpm",
+   "quote": "Show scriptlets from an RPM file",
+   "check": null
+  },
+  {
+   "id": "q150208009",
+   "skill_id": "sk150208",
+   "type": "code_output",
+   "difficulty_tier": "medium",
+   "question_es": "Simulas la lista de paquetes instalados en `pkgs.txt` y compruebas dos nombres. ¿Qué imprime?\n```bash\nprintf 'curl\\ngit\\nvim\\n' > pkgs.txt\nfor p in curl nano; do\n  if grep -qx \"$p\" pkgs.txt; then echo \"$p: instalado\"; else echo \"$p: falta\"; fi\ndone\n```",
+   "question_en": "You simulate the installed-package list in `pkgs.txt` and check two names. What does it print?\n```bash\nprintf 'curl\\ngit\\nvim\\n' > pkgs.txt\nfor p in curl nano; do\n  if grep -qx \"$p\" pkgs.txt; then echo \"$p: installed\"; else echo \"$p: missing\"; fi\ndone\n```",
+   "options_es": [
+    "curl: falta\nnano: instalado",
+    "curl: instalado\nnano: falta",
+    "curl: instalado\nnano: instalado",
+    "curl: falta\nnano: falta"
+   ],
+   "options_en": [
+    "curl: missing\nnano: installed",
+    "curl: installed\nnano: missing",
+    "curl: installed\nnano: installed",
+    "curl: missing\nnano: missing"
+   ],
+   "correct_index": 1,
+   "correct_answer_es": null,
+   "correct_answer_en": null,
+   "explanation_es": "`grep -qx` busca la línea exacta: `curl` está en la lista y `nano` no.",
+   "explanation_en": "`grep -qx` looks for the exact line: `curl` is in the list and `nano` is not.",
+   "fid": "tldr:linux/apt",
+   "quote": "List all installed packages",
+   "check": {
+    "script": "printf 'curl\\ngit\\nvim\\n' > pkgs.txt\nfor p in curl nano; do\n  if grep -qx \"$p\" pkgs.txt; then echo \"$p: installed\"; else echo \"$p: missing\"; fi\ndone",
+    "expected": "curl: installed\nnano: missing"
+   }
+  },
+  {
+   "id": "q150208010",
+   "skill_id": "sk150208",
+   "type": "code_output",
+   "difficulty_tier": "hard",
+   "question_es": "El patrón de `rpm -qa 'mariadb*'` va entre comillas para que el shell no lo expanda. Mira qué pasa en un directorio con dos ficheros del mismo prefijo. ¿Qué imprime?\n```bash\ntouch mariadb-server mariadb-client\npat='mariadb*'\necho $pat\necho \"$pat\"\n```",
+   "question_en": "The pattern of `rpm -qa 'mariadb*'` is quoted so the shell does not expand it. See what happens in a directory with two files sharing the prefix. What does it print?\n```bash\ntouch mariadb-server mariadb-client\npat='mariadb*'\necho $pat\necho \"$pat\"\n```",
+   "options_es": [
+    "mariadb*\nmariadb*",
+    "mariadb-client mariadb-server\nmariadb-client mariadb-server",
+    "mariadb-client mariadb-server\nmariadb*",
+    "mariadb*\nmariadb-client mariadb-server"
+   ],
+   "options_en": [
+    "mariadb*\nmariadb*",
+    "mariadb-client mariadb-server\nmariadb-client mariadb-server",
+    "mariadb-client mariadb-server\nmariadb*",
+    "mariadb*\nmariadb-client mariadb-server"
+   ],
+   "correct_index": 2,
+   "correct_answer_es": null,
+   "correct_answer_en": null,
+   "explanation_es": "Sin comillas, el shell expande `mariadb*` a los ficheros que encajan (en orden alfabético); con comillas el patrón llega intacto, que es lo que `rpm` necesita para aplicar él mismo el filtro.",
+   "explanation_en": "Unquoted, the shell expands `mariadb*` to the matching files (alphabetical order); quoted, the pattern arrives intact, which is what `rpm` needs to apply the filter itself.",
+   "fid": "tldr:linux/rpm",
+   "quote": "List versions of all matching packages",
+   "check": {
+    "script": "touch mariadb-server mariadb-client\npat='mariadb*'\necho $pat\necho \"$pat\"",
+    "expected": "mariadb-client mariadb-server\nmariadb*"
+   }
+  }
+ ],
+ "lesson": {
+  "title_es": "Dos familias de paquetes: Debian y RPM",
+  "title_en": "Two package families: Debian and RPM",
+  "body_es": "En Linux, el software se instala y se mantiene con gestores de paquetes, y cada familia de distribuciones tiene el suyo. En Debian y derivadas conviven `apt`, pensado para el uso interactivo, y `dpkg`, la herramienta de bajo nivel que trabaja con ficheros `.deb`. En Fedora y RHEL se usan `dnf` y `rpm`, con un reparto parecido: `dnf` es el gestor de uso diario y `rpm` trabaja con paquetes concretos.\n\nEl flujo habitual con `apt` empieza por `sudo apt update`, que refresca la lista de paquetes y versiones disponibles; después `sudo apt install paquete` instala o actualiza. Para quitar algo hay dos opciones: `remove` deja la configuración y `purge` la borra también. En `dnf` los equivalentes son `install`, `remove`, `search` e `info`, y `dnf provides comando` descubre qué paquete aporta un comando.\n\nLas herramientas de bajo nivel responden a preguntas de inventario. Con `dpkg -S fichero` o `rpm -qf fichero` averiguas qué paquete es dueño de un fichero; con `dpkg -L paquete` o `rpm -ql paquete` listas los ficheros que instaló. Para practicar sin tocar el sistema, puedes simular la búsqueda de propietario con un fichero que relacione rutas y paquetes, el mismo razonamiento que `dpkg -S`.",
+  "body_en": "On Linux, software is installed and maintained with package managers, and each distribution family has its own. Debian and its derivatives use `apt`, designed for interactive use, and `dpkg`, the low-level tool that works with `.deb` files. Fedora and RHEL use `dnf` and `rpm`, with a similar split: `dnf` is the everyday manager and `rpm` works with individual packages.\n\nThe usual `apt` flow starts with `sudo apt update`, which refreshes the list of available packages and versions; then `sudo apt install package` installs or upgrades. To remove something you have two options: `remove` keeps the configuration and `purge` deletes it too. In `dnf` the equivalents are `install`, `remove`, `search` and `info`, and `dnf provides command` discovers which package supplies a command.\n\nThe low-level tools answer inventory questions. With `dpkg -S file` or `rpm -qf file` you find which package owns a file; with `dpkg -L package` or `rpm -ql package` you list the files it installed. To practice without touching the system, you can simulate the owner lookup with a file that maps paths to packages, the same reasoning as `dpkg -S`.",
+  "example_code": "printf '/usr/bin/curl curl\\n/usr/bin/git git\\n' > owners.txt\ngrep '^/usr/bin/git ' owners.txt | cut -d' ' -f2",
+  "example_output": "git"
+ },
+ "term": {
+  "term_es": "purge",
+  "term_en": "purge",
+  "definition_es": "Eliminar un paquete junto con sus ficheros de configuración, a diferencia de `remove`, que los conserva.",
+  "definition_en": "Removing a package together with its configuration files, unlike `remove`, which keeps them."
+ }
+}

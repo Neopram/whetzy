@@ -1,0 +1,301 @@
+{
+ "skill_id": "sk150205",
+ "questions": [
+  {
+   "id": "q150205001",
+   "skill_id": "sk150205",
+   "type": "mcq",
+   "difficulty_tier": "easy",
+   "question_es": "Quieres ver la máscara actual con letras (`u=rwx,g=rx,o=rx`) en lugar de en octal. ¿Qué comando usas?",
+   "question_en": "You want to see the current mask as letters (`u=rwx,g=rx,o=rx`) instead of octal. Which command do you use?",
+   "options_es": [
+    "`umask -o`",
+    "`chmod --show`",
+    "`umask -S`",
+    "`umask -l`"
+   ],
+   "options_en": [
+    "`umask -o`",
+    "`chmod --show`",
+    "`umask -S`",
+    "`umask -l`"
+   ],
+   "correct_index": 2,
+   "correct_answer_es": null,
+   "correct_answer_en": null,
+   "explanation_es": "`umask -S` muestra la máscara en modo simbólico; `umask` a secas la muestra en octal.",
+   "explanation_en": "`umask -S` prints the mask in symbolic mode; plain `umask` prints it in octal.",
+   "fid": "tldr:common/umask",
+   "quote": "Display the current mask in symbolic (human-readable) mode",
+   "check": {
+    "script": "umask 022; umask -S",
+    "expected": "u=rwx,g=rx,o=rx"
+   }
+  },
+  {
+   "id": "q150205002",
+   "skill_id": "sk150205",
+   "type": "mcq",
+   "difficulty_tier": "medium",
+   "question_es": "En un equipo compartido, la máscara de los archivos nuevos no debe quitar nada al propietario y debe quitar todo al grupo y a otros. ¿Qué ejecutas?",
+   "question_en": "On a shared machine, the mask for new files must remove nothing from the owner and everything from group and others. What do you run?",
+   "options_es": [
+    "`umask 077`",
+    "`umask 700`",
+    "`umask 022`",
+    "`umask 770`"
+   ],
+   "options_en": [
+    "`umask 077`",
+    "`umask 700`",
+    "`umask 022`",
+    "`umask 770`"
+   ],
+   "correct_index": 0,
+   "correct_answer_es": null,
+   "correct_answer_en": null,
+   "explanation_es": "La máscara indica qué se quita: `0` para el propietario (no se quita nada) y `7` para grupo y otros (se quita todo).",
+   "explanation_en": "The mask says what gets removed: `0` for the owner (nothing removed) and `7` for group and others (everything removed).",
+   "fid": "tldr:common/umask",
+   "quote": "restrict no permissions for the file's owner, and restrict all permissions for everyone else",
+   "check": {
+    "script": "umask 077; umask",
+    "expected": "0077"
+   }
+  },
+  {
+   "id": "q150205003",
+   "skill_id": "sk150205",
+   "type": "mcq",
+   "difficulty_tier": "medium",
+   "question_es": "Un informe debe dar a «otros» exactamente los mismos permisos que ya tiene el grupo, sean cuales sean. ¿Qué comando sirve?",
+   "question_en": "A report must give \"others\" exactly the same permissions the group already has, whatever they are. Which command does it?",
+   "options_es": [
+    "`chmod g=o informe`",
+    "`chmod o-g informe`",
+    "`chmod g+o informe`",
+    "`chmod o=g informe`"
+   ],
+   "options_en": [
+    "`chmod g=o report`",
+    "`chmod o-g report`",
+    "`chmod g+o report`",
+    "`chmod o=g report`"
+   ],
+   "correct_index": 3,
+   "correct_answer_es": null,
+   "correct_answer_en": null,
+   "explanation_es": "`o=g` copia los permisos del grupo a otros; el orden importa, porque `g=o` haría lo contrario.",
+   "explanation_en": "`o=g` copies the group's permissions to others; order matters, since `g=o` would do the opposite.",
+   "fid": "tldr:common/chmod",
+   "quote": "the same rights as the [g]roup",
+   "check": {
+    "script": "touch f; chmod 640 f; chmod o=g f; stat -c %a f",
+    "expected": "644"
+   }
+  },
+  {
+   "id": "q150205004",
+   "skill_id": "sk150205",
+   "type": "mcq",
+   "difficulty_tier": "easy",
+   "question_es": "Un archivo es legible por todos y quieres quitar todos los permisos a «otros» sin tocar los del propietario ni los del grupo. ¿Qué comando usas?",
+   "question_en": "A file is readable by everyone and you want to strip all permissions from \"others\" without touching the owner's or the group's. Which command do you use?",
+   "options_es": [
+    "`chmod a= archivo`",
+    "`chmod o= archivo`",
+    "`chmod go= archivo`",
+    "`chmod 0 archivo`"
+   ],
+   "options_en": [
+    "`chmod a= file`",
+    "`chmod o= file`",
+    "`chmod go= file`",
+    "`chmod 0 file`"
+   ],
+   "correct_index": 1,
+   "correct_answer_es": null,
+   "correct_answer_en": null,
+   "explanation_es": "`o=` deja vacío el conjunto de permisos de otros; `a=` los vaciaría para todos.",
+   "explanation_en": "`o=` leaves the others' permission set empty; `a=` would empty it for everyone.",
+   "fid": "tldr:common/chmod",
+   "quote": "Remove all rights from [o]thers",
+   "check": {
+    "script": "touch f; chmod 777 f; chmod o= f; stat -c %a f",
+    "expected": "770"
+   }
+  },
+  {
+   "id": "q150205005",
+   "skill_id": "sk150205",
+   "type": "true_false",
+   "difficulty_tier": "easy",
+   "question_es": "`chmod -R a+rX dir` da permiso de ejecución a los subdirectorios, pero a los archivos normales solo si ya tenían algún bit de ejecución.",
+   "question_en": "`chmod -R a+rX dir` grants execute permission to subdirectories, but to regular files only if they already had some execute bit.",
+   "options_es": [
+    "Verdadero",
+    "Falso"
+   ],
+   "options_en": [
+    "True",
+    "False"
+   ],
+   "correct_index": 0,
+   "correct_answer_es": null,
+   "correct_answer_en": null,
+   "explanation_es": "La `X` mayúscula añade ejecución solo a directorios y a archivos que ya eran ejecutables para alguien.",
+   "explanation_en": "The capital `X` adds execute only to directories and to files that were already executable for someone.",
+   "fid": "tldr:common/chmod",
+   "quote": "Also give e[X]ecute permissions to files that have at least one execution permission and to all sub-directories",
+   "check": {
+    "script": "mkdir -p d/s; touch d/a d/b; chmod 600 d/a; chmod 744 d/b; chmod 700 d/s; chmod -R a+rX d; stat -c '%a %n' d/a d/b d/s",
+    "expected": "644 d/a\n755 d/b\n755 d/s"
+   }
+  },
+  {
+   "id": "q150205006",
+   "skill_id": "sk150205",
+   "type": "true_false",
+   "difficulty_tier": "medium",
+   "question_es": "Ejecutar `umask a+r` hace que los archivos nuevos pierdan el permiso de lectura para todos.",
+   "question_en": "Running `umask a+r` makes new files lose the read permission for everyone.",
+   "options_es": [
+    "Verdadero",
+    "Falso"
+   ],
+   "options_en": [
+    "True",
+    "False"
+   ],
+   "correct_index": 1,
+   "correct_answer_es": null,
+   "correct_answer_en": null,
+   "explanation_es": "En `umask` la forma simbólica indica lo que se permite: `a+r` permite lectura a todos, no la quita.",
+   "explanation_en": "In `umask`, symbolic form states what is allowed: `a+r` allows read for everyone, it does not remove it.",
+   "fid": "tldr:common/umask",
+   "quote": "allow read permission for all users",
+   "check": {
+    "script": "umask 077; umask a+r; umask",
+    "expected": "0033"
+   }
+  },
+  {
+   "id": "q150205007",
+   "skill_id": "sk150205",
+   "type": "fill_blank",
+   "difficulty_tier": "easy",
+   "question_es": "Para dejar a grupo y otros solo con lectura y ejecución, sin tocar al propietario, en una única cláusula sin comas y escribiendo las letras `g` y `o` en ese orden: `chmod ___ archivo`.",
+   "question_en": "To leave group and others with only read and execute, without touching the owner, in a single clause with no commas and writing the letters `g` and `o` in that order: `chmod ___ file`.",
+   "options_es": null,
+   "options_en": null,
+   "correct_index": null,
+   "correct_answer_es": "go=rx",
+   "correct_answer_en": "go=rx",
+   "explanation_es": "`go=rx` fija exactamente `rx` para grupo y otros y elimina cualquier otro permiso suyo.",
+   "explanation_en": "`go=rx` sets exactly `rx` for group and others and removes any other permission they had.",
+   "fid": "tlcl:setuid",
+   "quote": "go=rw Set the group owner and anyone besides the user",
+   "check": {
+    "script": "touch f; chmod 777 f; chmod {ANS} f; stat -c %a f",
+    "expected": "755"
+   }
+  },
+  {
+   "id": "q150205008",
+   "skill_id": "sk150205",
+   "type": "fill_blank",
+   "difficulty_tier": "medium",
+   "question_es": "Quieres añadir permiso de ejecución al propietario, al grupo y a otros usando la letra que significa «todos»: `chmod ___ archivo`.",
+   "question_en": "You want to add execute permission for owner, group and others using the letter that means \"all\": `chmod ___ file`.",
+   "options_es": null,
+   "options_en": null,
+   "correct_index": null,
+   "correct_answer_es": "a+x",
+   "correct_answer_en": "a+x",
+   "explanation_es": "La letra `a` representa a todos (usuario, grupo y otros), así que `a+x` añade la ejecución a los tres a la vez.",
+   "explanation_en": "The letter `a` stands for all (user, group and others), so `a+x` adds execute to all three at once.",
+   "fid": "tlcl:setuid",
+   "quote": "",
+   "check": {
+    "script": "umask 077; touch f; chmod 600 f; chmod {ANS} f; stat -c %a f",
+    "expected": "711"
+   }
+  },
+  {
+   "id": "q150205009",
+   "skill_id": "sk150205",
+   "type": "code_output",
+   "difficulty_tier": "hard",
+   "question_es": "¿Qué imprime este script?\n\n`umask 027; touch f; mkdir d; stat -c '%a %n' f d`",
+   "question_en": "What does this script print?\n\n`umask 027; touch f; mkdir d; stat -c '%a %n' f d`",
+   "options_es": [
+    "750 f\n750 d",
+    "027 f\n027 d",
+    "640 f\n750 d",
+    "640 f\n640 d"
+   ],
+   "options_en": [
+    "750 f\n750 d",
+    "027 f\n027 d",
+    "640 f\n750 d",
+    "640 f\n640 d"
+   ],
+   "correct_index": 2,
+   "correct_answer_es": null,
+   "correct_answer_en": null,
+   "explanation_es": "La máscara 027 quita escritura al grupo y todo a otros: el archivo queda en `640` y el directorio en `750`.",
+   "explanation_en": "Mask 027 removes write from the group and everything from others: the file ends up `640` and the directory `750`.",
+   "fid": "tldr:common/umask",
+   "quote": "masked out (i.e. restricted) for newly created files",
+   "check": {
+    "script": "umask 027; touch f; mkdir d; stat -c '%a %n' f d",
+    "expected": "640 f\n750 d"
+   }
+  },
+  {
+   "id": "q150205010",
+   "skill_id": "sk150205",
+   "type": "code_output",
+   "difficulty_tier": "hard",
+   "question_es": "¿Qué imprime este script?\n\n`touch f; chmod 640 f; chmod o=g,g=u f; stat -c %A f`",
+   "question_en": "What does this script print?\n\n`touch f; chmod 640 f; chmod o=g,g=u f; stat -c %A f`",
+   "options_es": [
+    "-rw-r--r--",
+    "-rw-r-----",
+    "-rw-rw-rw-",
+    "-rw-rw-r--"
+   ],
+   "options_en": [
+    "-rw-r--r--",
+    "-rw-r-----",
+    "-rw-rw-rw-",
+    "-rw-rw-r--"
+   ],
+   "correct_index": 3,
+   "correct_answer_es": null,
+   "correct_answer_en": null,
+   "explanation_es": "Primero `o=g` copia `r` del grupo a otros; después `g=u` copia `rw` del propietario al grupo: queda `rw-rw-r--`.",
+   "explanation_en": "First `o=g` copies `r` from group to others; then `g=u` copies `rw` from the owner to the group: `rw-rw-r--` results.",
+   "fid": "tldr:common/chmod",
+   "quote": "the same rights as the [g]roup",
+   "check": {
+    "script": "touch f; chmod 640 f; chmod o=g,g=u f; stat -c %A f",
+    "expected": "-rw-rw-r--"
+   }
+  }
+ ],
+ "lesson": {
+  "title_es": "umask y permisos simbólicos: quién puede crear qué",
+  "title_en": "umask and symbolic permissions: who gets what on creation",
+  "body_es": "Cuando creas un archivo, el sistema parte de unos permisos máximos y la máscara `umask` indica qué bits se quitan. Por eso `umask` no concede permisos: restringe. Con `umask` a secas ves la máscara en octal, y con `umask -S` la ves en forma simbólica, que muestra lo que sí queda permitido.\n\nLa máscara se escribe con tres dígitos, uno para el propietario, otro para el grupo y otro para el resto. Un `0` significa que no se quita nada y un `7` que se quita todo. Así, `umask 077` deja al propietario sin restricciones y cierra el acceso a grupo y otros, algo útil en equipos compartidos. También puedes cambiarla en modo simbólico, por ejemplo `umask a+r`, que permite lectura a todos y deja el resto de bits como estaban.\n\nLa máscara solo afecta a lo que se cree después. Para corregir un archivo ya existente usas `chmod`: `chmod o=` vacía los permisos de otros, `chmod o=g` copia a otros los del grupo y `chmod -R a+rX` añade ejecución solo a directorios y a archivos que ya eran ejecutables. El ejemplo compara dos máscaras y muestra el resultado de cada una.",
+  "body_en": "When you create a file, the system starts from a maximum set of permissions and the `umask` mask says which bits get removed. That is why `umask` never grants anything: it restricts. Plain `umask` shows the mask in octal, and `umask -S` shows it in symbolic form, which lists what remains allowed.\n\nThe mask is written with three digits, one for the owner, one for the group and one for everyone else. A `0` means nothing is removed and a `7` means everything is removed. So `umask 077` leaves the owner unrestricted and closes access to group and others, which is handy on shared machines. You can also change it symbolically, for example `umask a+r`, which allows read for everyone and leaves the other bits as they were.\n\nThe mask only affects what you create afterwards. To fix a file that already exists you use `chmod`: `chmod o=` empties the permissions of others, `chmod o=g` copies the group's permissions to others, and `chmod -R a+rX` adds execute only to directories and to files that were already executable. The example below compares two masks and shows the result of each.",
+  "example_code": "umask 022; touch a; umask 077; touch b; stat -c '%a %n' a b; umask -S",
+  "example_output": "644 a\n600 b\nu=rwx,g=,o="
+ },
+ "term": {
+  "term_es": "umask",
+  "term_en": "umask",
+  "definition_es": "Máscara que define qué permisos se quitan a los archivos y directorios nuevos al crearlos. Se escribe en octal (`077`) o en forma simbólica (`umask -S`).",
+  "definition_en": "A mask that defines which permissions are removed from newly created files and directories. It is written in octal (`077`) or shown symbolically (`umask -S`)."
+ }
+}

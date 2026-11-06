@@ -1,0 +1,14 @@
+{
+  "id": "l150105",
+  "skill_id": "sk150105",
+  "title_es": "Comodines: el shell expande antes de ejecutar",
+  "title_en": "Wildcards: the shell expands before running",
+  "language": "shell",
+  "body_es": "Cuando escribes un comando, Bash revisa cada palabra sin comillas en busca de `*`, `?` y `[`. Si aparece alguno, la palabra se trata como un patrón y se reemplaza por la lista ordenada de nombres de archivo que coinciden. El programa nunca ve el comodín: recibe ya los nombres. Así, `*.txt` se convierte en todos los archivos acabados en `.txt`.\n\n`*` representa cualquier cadena, `?` exactamente un carácter y `[...]` uno solo de los caracteres del conjunto o rango; con `[!...]` se niega. Los nombres que empiezan por punto no entran salvo que escribas el punto o actives `dotglob`. Si nada coincide, el patrón se queda tal cual, y por eso `echo *.zzz` imprime `*.zzz`.\n\nNo confundas esto con las llaves: `{a,b}` genera texto aunque los archivos no existan, mientras que los comodines solo devuelven nombres que ya están en el disco. Un consejo práctico: antes de borrar con `rm *.log`, ejecuta primero `echo *.log` para ver exactamente qué archivos se van a afectar, ya que quien hace la coincidencia es el shell, no el comando.",
+  "body_en": "When you type a command, Bash scans every unquoted word for `*`, `?` and `[`. If one appears, the word is treated as a pattern and replaced by the sorted list of matching filenames. The program never sees the wildcard: it receives the names already. So `*.txt` becomes every file ending in `.txt`.\n\n`*` stands for any string, `?` for exactly one character, and `[...]` for a single character from a set or range; `[!...]` negates it. Names starting with a dot are skipped unless you type the dot or enable `dotglob`. If nothing matches, the pattern stays as written, which is why `echo *.zzz` prints `*.zzz`.\n\nDo not mix this up with braces: `{a,b}` generates text even when the files do not exist, whereas wildcards only return names that are already on disk. A practical tip: before deleting with `rm *.log`, run `echo *.log` first to see exactly which files will be affected, since the shell does the matching, not the command.",
+  "example_code": "touch notes.txt todo.txt a.md .env\necho *.txt\necho ?.md\necho [!n]*\necho *.zzz",
+  "example_output": "notes.txt todo.txt\na.md\na.md todo.txt\n*.zzz",
+  "source": "GNU Bash Reference Manual (Filename Expansion) — https://www.gnu.org/software/bash/manual/bash.html",
+  "order": 1,
+  "executable": false
+}
