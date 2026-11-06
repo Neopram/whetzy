@@ -1,0 +1,42 @@
+{
+ "lesson": "pl03",
+ "reviewer": "r2",
+ "defectos": [
+  {
+   "severidad": "major",
+   "bloque": "concepto (Métodos que modifican la lista y devuelven None) / visual / errores / resumen / codigos c2",
+   "cita_leccion": "Al intentar ordenar datos mezclados verás un TypeError. | tabla: sort() -> Falla con TypeError | Ordenar datos mezclados ... produce TypeError | sort falla con datos que no se pueden comparar",
+   "motivo": "El nombre de la excepción TypeError se afirma en cinco sitios (concepto, tabla visual, alt, errores, código c2) pero ningún fragmento asignado lo contiene. La fuente solo dice que la lista no se ordena. Ejecutarlo da TypeError, pero la regla de respaldo dice que la ejecución no sustituye a la fuente.",
+   "evidencia": "f02: \"``[None, 'hello', 10]`` doesn't sort because integers can't be compared to strings and ``None`` can't be compared to other types.\" Ni f02, f03 ni f04 contienen la cadena 'TypeError'. En cambio ValueError e IndexError sí están literalmente en f02."
+  },
+  {
+   "severidad": "minor",
+   "bloque": "concepto (Añadir, quitar y buscar con métodos)",
+   "cita_leccion": "append con esa misma lista de dos nombres sumaría un único elemento que sería una lista dentro de la lista",
+   "motivo": "Contraste append/extend con lista anidada: es una deducción correcta de las definiciones, pero ningún fragmento lo dice. Se ejecuta bien (len pasa a 3), pero no está escrito en la fuente. El banco (q010402010) lo comprueba, la lección no lo ilustra con código.",
+   "evidencia": "f02 solo dice: append \"Add an item to the end of the list\" y extend \"appending all the items from the iterable\"."
+  },
+  {
+   "severidad": "minor",
+   "bloque": "errores",
+   "cita_leccion": "El programa los atrapa con try y except e imprime qué método falló.",
+   "motivo": "try/except no aparece en los fragmentos asignados ni la lección lo explica antes. Un alumno que llega a esta lección puede no conocerlo; se usa en c2 sin presentación.",
+   "evidencia": "grep de 'try' y 'except' en f02-f04: sin resultados (solo aparecen :exc:`ValueError` e :exc:`IndexError`)."
+  },
+  {
+   "severidad": "minor",
+   "bloque": "errores",
+   "cita_leccion": "Olvidar que index puede empezar a buscar más adelante. Con un segundo argumento limitas la búsqueda...",
+   "motivo": "El argumento start de index solo se enseña dentro de la lista de errores; el bloque concepto describe index(x) sin start/end. Es respaldado por f02, pero pedagógicamente se introduce tarde y sin haberlo explicado antes. Lo mismo ocurre con copy, reverse y clear, que se ven en c5 solo como apoyo.",
+   "evidencia": "concepto: \"index(x) devuelve la posición, contando desde cero, del primer elemento igual a x\" (sin start). f02: \"list.index(x[, start[, end]])\"."
+  },
+  {
+   "severidad": "minor",
+   "bloque": "escenario / ejemplo",
+   "cita_leccion": "en qué posición queda el que se mantiene, dar de baja a quien está en último lugar",
+   "motivo": "Coherencia del escenario: el Luis cuya posición (5) se consulta es justo el último y se da de baja en el paso siguiente, por lo que el index no tiene ningún uso en la historia. Las cifras (7 nombres, 6 nombres, count 1, index 5, 5 nombres finales) sí coinciden con la ejecución; solo es débil narrativamente.",
+   "evidencia": "Salida real de c1 en 3.12 y 3.13: ... '1', '5', \"Luis ['Rosa', 'Marta', 'Ana', 'Pablo', 'Eva']\"."
+  }
+ ],
+ "veredicto": "Revisión con cambios. Los cinco programas dan la salida esperada en Python 3.12 y 3.13, check_leccion.py devuelve OK, las cifras del ejemplo y los pasos coinciden con el código, la tabla visual coincide con el texto y las mini-preguntas q010402011 y q010402017 tienen índice correcto y comprueban algo que la lección explica. ES y EN dicen lo mismo. Defecto bloqueante para aprobar: el nombre TypeError del sort con datos mezclados no está en los fragmentos asignados y aparece en cinco lugares (major). El resto son matices menores."
+}
