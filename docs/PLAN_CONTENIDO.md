@@ -118,12 +118,17 @@ reutilizan: se citan y se enlazan.
 3. **39.8:** indexar la fuente de las preguntas que no la tienen, o dejar la lista exacta de las
    que no se pueden indexar.
 
-4. **Lecciones (decisión del dueño, 2026-10-04):** cada lección tendrá dos versiones y el
-   alumno elegirá cuál leer: una corta y otra extensa de 15 a 20 minutos. Hoy solo existe la
-   corta: las 730 tienen una mediana de 217 palabras en ES y 205 en EN (mínimo 151, máximo 300). No hay nada
-   escrito todavía. Primero va un piloto de 10 lecciones extensas, con la misma regla de
-   parada de §4 y su coste anotado en §7, y solo después el plan maestro les da prioridad.
-   El campo nuevo del esquema y su pantalla son de S1.
+4. **Lecciones (decisión del dueño, 2026-10-04; ADR-92 firmada el 2026-11-06):** cada lección
+   tendrá dos versiones y el alumno elegirá cuál leer: una corta y otra extensa de 15 a 20 minutos.
+   Hoy solo existe la corta: las 730 tienen una mediana de 217 palabras en ES y 205 en EN (mínimo
+   151, máximo 300). La larga es un campo nuevo en la misma fila; la corta no se toca. Primero va
+   un piloto de 10 lecciones extensas, con la misma regla de parada de §4 y su coste anotado en
+   §7, y solo después el plan maestro les da prioridad. **Escribe y revisa Sonnet** (ADR-59; G1 en
+   rojo, así que ADR-90 no cambia esto aunque se firme). El piloto Haiku 5.5 del 2026-11-01 (6 de
+   10, criterio 8 de 10; rama `claude/haiku-piloto-2026-11-01`, sin integrar) no vale como el
+   piloto de esta fila. Formato de bloques, tamaño en palabras y visuales son propuestas de la
+   sesión en ADR-92: los fija el piloto. El campo nuevo del esquema y su pantalla son de S1
+   (`[S1] NECESITO` en #89).
 
 ## 6. Organización
 
@@ -143,6 +148,8 @@ reutilizan: se citan y se enlazan.
 | Fecha | Qué | Resultado |
 |---|---|---|
 | 2026-10-03 | Plan escrito y decisiones del dueño (ADR-59) | Piloto 37.25 pendiente |
+| 2026-11-01 | **Piloto de lecciones largas con Haiku 5.5** (sesión «Plan C», rama `claude/haiku-piloto-2026-11-01`): 10 lecciones de track01 desde `cpython-docs` (PSF-2.0), escritas y revisadas por Haiku, 40 agentes | **No superado: 6 de 10** frente a un criterio de 8 de 10 fijado antes de correr; 3 con defecto grave confirmado por ≥ 2 revisores y 1 con una copia de 10 palabras seguidas (máximo 8); código 10/10 ejecuta y coincide. Coste: 4.439.087 tokens de subagente, por encima del tope de 3 M que la sesión se había fijado. Sin integrar. No sustituye al piloto de §5.4 |
+| 2026-11-06 | **ADR-92 firmada por el dueño** (lección larga: campo nuevo, la corta intacta; fin de la pausa de ADR-70 #5; H.55 decidida) | Siguiente: piloto de 10 lecciones largas con Sonnet como escritor y revisor (§5.4), con coste aquí. ADR-90 y ADR-91 siguen sin firmar; decisiones pendientes del dueño en el PR de esta fila |
 | 2026-10-03 | **Piloto 37.25:** 10 Q de sk440203 (AZ-900, Azure Storage) desde 4 artículos de `azure-docs` (CC BY 4.0) | Revisión: **0 blocker, 1 major** (distractor defendible, corregido), 17 minor; 0 descartadas; 10/10 citas literales (comprobado con búsqueda en el texto). Puerta §7 PASS. Coste: 21 agentes Sonnet, 1.762.599 tokens de subagente según el Workflow (≈ 176 k por pregunta aceptada, casi todo relectura de artículos de ~3.400 palabras), 212 s de pared. Precio en dólares sin calcular |
 | 2026-10-04 | **Producción 37.10, track44 (AZ-900):** 190 Q en 10 skills (sk440201–sk440305), desde fragmentos de 7 repos de Microsoft Learn (CC BY 4.0; `entra-docs`, MIT) | Integradas 190, 0 descartadas; posiciones 48/47/47/48. Revisión del pase que entra: **1 blocker y 17 major en 17 preguntas** (8,9 %, bajo el umbral del 30 %), 433 minor; todas corregidas; releídas a mano contra su fragmento las 7 marcadas como no literales o no respaldadas y 5 al azar. Comprobación literal: 190/190 (el script cazó una mutación a propósito). Puerta §7 PASS. **Coste: 58.358.792 tokens de subagente, ≈ 307 k por pregunta**, porque fueron **dos pases**: el primero (29,1 M) se quedó sin 18 correctores por el límite de sesión, y al reanudarlo la caché solo sirvió a los 19 escritores; revisores y correctores corrieron otra vez (29,2 M). Un pase completo habría costado ≈ 153 k por pregunta, frente a 176 k del piloto: los fragmentos casi no abaratan. Pendiente: averiguar por qué la reanudación no reutilizó a los revisores antes del próximo track |
 | 2026-10-04 | **Producción 37.10, track46 (DP-900):** 208 Q en 16 skills (5–16 por skill según la fuente disponible), desde fragmentos elegidos a mano de `azure-docs` (Storage, Synapse, Data Factory, Stream Analytics), `sql-docs` (Azure SQL y tablas) y `architecture-center` (guía de datos), los tres CC BY 4.0 leído en su `LICENSE`. `azure-databases-docs` (Cosmos DB, MySQL, PostgreSQL) y `powerbi-docs` piden credenciales al clonar: no se usan, por no poder leer su licencia | 211 escritas → 208 integradas (fuera: 1 duplicada entre skills, 1 con un anuncio que caduca y 1 duplicada exacta que cazó `test_originality`). Revisión: **0 blocker y 12 major (5,8 %)**, todos corregidos; 409 minor. Cita literal 208/208 (con una mutación en rojo). `check_expl_key`: 10 sospechosas leídas; las 7 nuevas están bien y las 3 malas son de las 96 previas de plantilla (deuda aparte). La guarda de relleno cazó 2 opciones con «by default», reescritas. Puerta §7 PASS; track46 en 304/300. **Coste: 34.117.408 tokens de subagente, ≈ 164 k por pregunta** (lote A partido por el límite de uso y revisado con un workflow solo de revisión que lee las preguntas de fichero, sin reanudar). Que cada revisor lea solo su fragmento **no** abarata: el coste fijo es el contexto con el que arranca cada subagente, no el texto de la fuente |

@@ -2342,7 +2342,7 @@ por la media del mercado. Rompe la regla de 300 preguntas de práctica por certi
 `scripts/catalog_coverage.py`, `backend/tests/test_cobertura_plan.py`, `scripts/audit_tracks.py` y la
 frase de `CATALOGO_MAESTRO.md` §7. Mover la regla exige esta ADR firmada.
 
-## ADR-92 — Lección larga: formato, esquema y autoría (PROPUESTA, 2026-10-31; pendiente de firma del dueño)
+## ADR-92 — Lección larga: formato, esquema y autoría (PROPUESTA, 2026-10-31; **FIRMADA por el dueño el 2026-11-06**)
 
 **Origen.** El dueño, 2026-10-31: lecciones mucho más largas y ricas que las actuales, y con visuales.
 Sus respuestas a las preguntas de la sesión: el esquema es un campo nuevo en la misma fila de la
@@ -2365,6 +2365,17 @@ lección; la lección corta no se toca.
 
 **Bloqueos.** Cualquier cambio de esquema, migración, cargador o pantalla (Fase 5 del plan) exige
 `[S1] NECESITO` en el issue #89 y aviso a la sesión de la serie 53 (dueña de la UI de Lección).
+
+**Firma (dueño, 2026-11-06, en el chat de la sesión coordinadora).** El dueño firmó esta ADR sobre la
+línea del plan de contenido «solo versión corta; la larga es ADR-92, sin firmar» («actualízalo con esto
+firmado»). Queda decidido lo numerado 1–3: dos versiones por lección con la larga como campo nuevo en la
+misma fila, la corta intacta; termina la pausa de lecciones de ADR-70 #5 y H.55 pasa a decidida. Con la
+puerta G1 en rojo (`docs/AUDITORIA_CONTENIDO_2026-10-31.md` §3), el punto 2 resuelve hoy en **Sonnet
+escribe y revisa** (ADR-59; ADR-97 #4 si escribe Haiku). **No queda firmado** lo marcado como propuesta
+de la sesión (bloques tipados, 1.200–1.800 palabras, visuales como datos): lo fija el piloto de 10
+lecciones largas que exige `PLAN_CONTENIDO.md` §5.4. El piloto Haiku 5.5 del 2026-11-01 (rama
+`claude/haiku-piloto-2026-11-01`, 6 de 10 contra un criterio de 8 de 10) **no cuenta como ese piloto**:
+hay que repetirlo con el modelo que esta firma deja vigente. ADR-90 y ADR-91 siguen como propuestas.
 
 ## ADR-93 — Sistema visual v3: Manrope, escala 32/24/18/16/14/12/11, paleta y estados; sin barra de escritorio (DUEÑO, 2026-10-31; enmienda ADR-87 #3, #4 y #6)
 
