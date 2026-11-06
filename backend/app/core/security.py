@@ -18,7 +18,7 @@ import bcrypt
 import jwt
 from fastapi import Depends, HTTPException, Request, status
 from fastapi.security import OAuth2PasswordBearer
-from sqlalchemy import or_, select, update
+from sqlalchemy import func, or_, select, update
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.config import settings
@@ -367,6 +367,12 @@ def _as_utc(value: datetime) -> datetime:
 # mismos bloqueos que aplica el login y no otra regla parecida.
 LOCKOUT_WINDOW_MINUTES = 15
 LOCKOUT_MIN_FAILURES = 5
+# S-6: el bloqueo por (correo, IP) no frena a quien reparte los intentos entre IPs.
+# El de cuenta suma los fallos de todas las IPs desde el último acceso correcto, con
+# umbral alto y espera con tope: frena el reparto sin servir para dejar fuera a la víctima.
+ACCOUNT_LOCKOUT_FAILURES = 20
+ACCOUNT_LOCKOUT_MAX_DELAY_SECONDS = 60
+KNOWN_IP_DAYS = 30
 
 
 async def check_lockout(email: str, ip: str, db: AsyncSession) -> bool:
@@ -383,14 +389,57 @@ async def check_lockout(email: str, ip: str, db: AsyncSession) -> bool:
     )
     attempts = result.scalars().all()
 
-    if len(attempts) < LOCKOUT_MIN_FAILURES:
-        return False  # Not locked out
+    if len(attempts) >= LOCKOUT_MIN_FAILURES:
+        # Calculate delay: 5 attempts -> 1s, 6 -> 2s, 7 -> 4s, etc.
+        delay_seconds = 2 ** (len(attempts) - 5)
+        time_since_last = (datetime.now(UTC) - _as_utc(attempts[0].created_at)).total_seconds()
+        if time_since_last < delay_seconds:
+            return True
 
-    # Calculate delay: 5 attempts -> 1s, 6 -> 2s, 7 -> 4s, etc.
-    delay_seconds = 2 ** (len(attempts) - 5)
-    time_since_last = (datetime.now(UTC) - _as_utc(attempts[0].created_at)).total_seconds()
+    return await _account_locked(email, ip, db)
 
-    return bool(time_since_last < delay_seconds)
+
+async def _account_locked(email: str, ip: str, db: AsyncSession) -> bool:
+    """S-6: bloqueo por cuenta, con los fallos de todas las IPs desde el último acceso correcto.
+
+    Una IP desde la que esta cuenta entró bien en los últimos KNOWN_IP_DAYS días queda
+    exenta: así quien reparte intentos desde otras IPs no deja fuera a la persona en su
+    sitio habitual. Sigue valiendo el bloqueo por pareja correo + IP."""
+    from app.models.auth import LoginAttempt
+
+    conocida = (
+        await db.execute(
+            select(func.count(LoginAttempt.id)).where(
+                LoginAttempt.email == email,
+                LoginAttempt.ip == ip,
+                LoginAttempt.success == True,
+                LoginAttempt.created_at > datetime.now(UTC) - timedelta(days=KNOWN_IP_DAYS),
+            )
+        )
+    ).scalar_one()
+    if conocida:
+        return False
+
+    desde = datetime.now(UTC) - timedelta(minutes=LOCKOUT_WINDOW_MINUTES)
+    last_ok = (
+        await db.execute(
+            select(func.max(LoginAttempt.created_at)).where(
+                LoginAttempt.email == email, LoginAttempt.success == True
+            )
+        )
+    ).scalar_one_or_none()
+    if last_ok is not None:
+        desde = max(desde, _as_utc(last_ok))
+    filtro = (
+        LoginAttempt.email == email,
+        LoginAttempt.success == False,
+        LoginAttempt.created_at > desde,
+    )
+    n, ultimo = (await db.execute(select(func.count(LoginAttempt.id), func.max(LoginAttempt.created_at)).where(*filtro))).one()
+    if n < ACCOUNT_LOCKOUT_FAILURES:
+        return False
+    delay = min(2 ** (n - ACCOUNT_LOCKOUT_FAILURES), ACCOUNT_LOCKOUT_MAX_DELAY_SECONDS)
+    return bool((datetime.now(UTC) - _as_utc(ultimo)).total_seconds() < delay)
 
 
 async def record_login_attempt(email: str, ip: str, success: bool, db: AsyncSession) -> None:

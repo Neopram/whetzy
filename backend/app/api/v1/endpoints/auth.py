@@ -239,8 +239,9 @@ async def login(
     # Check if account is locked out
     is_locked = await check_lockout(email, client_ip, db)
     if is_locked:
-        # Log failed attempt due to lockout
-        await record_login_attempt(email, client_ip, False, db)
+        # S-6: el intento rechazado por el bloqueo NO se registra como fallo. No comprobó
+        # ninguna contraseña, y contarlo alargaba la espera: con un intento por minuto de un
+        # tercero (o de la propia víctima) la cuenta no se desbloqueaba nunca.
         await log_audit_event(
             None,
             "login_lockout",
