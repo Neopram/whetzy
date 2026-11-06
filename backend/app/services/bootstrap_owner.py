@@ -25,6 +25,7 @@ from app.core.security import get_password_hash, verify_password
 from app.models.admin import GDPRRequest
 from app.models.user import User
 from app.services import account_lifecycle
+from app.services.email import mask_email
 
 logger = logging.getLogger("whetzy")
 
@@ -107,8 +108,9 @@ async def ensure_owner(db: AsyncSession, email: str, password: str) -> str:
 async def main() -> None:
     async with AsyncSessionLocal() as db:
         result = await ensure_owner(db, settings.OWNER_EMAIL, settings.OWNER_PASSWORD)
-    # Nunca imprimir la contrasena; el email si, para saber a quien afecto.
-    print(f"[owner] {result}" + (f": {settings.OWNER_EMAIL.strip().lower()}" if result != "skipped" else ""))
+    # Nunca imprimir la contrasena; el email, enmascarado (S-8): el log de arranque
+    # de Railway lo lee cualquiera con acceso al proyecto.
+    print(f"[owner] {result}" + (f": {mask_email(settings.OWNER_EMAIL)}" if result != "skipped" else ""))
 
 
 if __name__ == "__main__":

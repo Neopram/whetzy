@@ -26,6 +26,7 @@ from __future__ import annotations
 import asyncio
 import json
 import logging
+import re
 import smtplib
 import ssl
 import time
@@ -549,6 +550,18 @@ def mask_email(address: str) -> str:
     return f"{local[0]}***@{domain}"
 
 
+_EMAIL_RE = re.compile(r"[^\s@<>\"'(),;:]+@[^\s@<>\"'(),;:]+")
+
+
+def redact_emails(text: str) -> str:
+    """S-8: el texto de un error con cada dirección enmascarada.
+
+    Resend (un 422) y `smtplib` (`SMTPRecipientsRefused`) nombran al destinatario
+    en el mensaje de la excepción; un `logger.exception` lo copiaba entero.
+    """
+    return _EMAIL_RE.sub(lambda m: mask_email(m.group(0)), text)
+
+
 def _send_log(to: str, subject: str, html: str) -> None:
     logger.info(
         "EMAIL (log-only) to=%s subject=%r body_chars=%d",
@@ -667,8 +680,13 @@ def _entregar(to: str, subject: str, html: str, unsubscribe_url: str | None = No
     try:
         _send_now(to, subject, html, unsubscribe_url)
         logger.info("email_sent provider=%s to=%s subject=%r", provider, mask_email(to), subject)
-    except Exception:
-        logger.exception("email_failed provider=%s to=%s subject=%r", provider, mask_email(to), subject)
+    except Exception as exc:  # noqa: BLE001 — cualquier fallo del proveedor cae al log, no rompe el alta
+        # Sin `logger.exception`: el traceback lleva el mensaje del proveedor, que
+        # suele nombrar al destinatario. Tipo y mensaje, con las direcciones tapadas.
+        logger.error(
+            "email_failed provider=%s to=%s subject=%r error=%s: %s",
+            provider, mask_email(to), subject, type(exc).__name__, redact_emails(str(exc)),
+        )
         _send_log(to, subject, html)
 
 

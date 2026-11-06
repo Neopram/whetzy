@@ -12,13 +12,18 @@ Versioning: [Semantic Versioning](https://semver.org/)
 - `email_sent`, `email_failed`, `email_not_configured`, el envío en modo log y `email_test_failed` escriben el
   destinatario como `p***@dominio` (`mask_email`) en vez de la dirección completa. Se sigue pudiendo seguir un envío
   por dominio y asunto.
-- Sin cubrir: el texto de una excepción del proveedor (`logger.exception`) puede repetir la dirección si el
-  proveedor la devuelve en su error; el sitio de `email_test_failed` no tiene test propio; no se auditaron los logs de
-  terceros (Railway, el proveedor de correo).
+- Tras el §7 (REFUTADA por dos fugas): `email_failed` y `email_test_failed` dejan `logger.exception` y escriben tipo y
+  mensaje del error con cada dirección tapada (`redact_emails`), porque un 422 de Resend y `SMTPRecipientsRefused`
+  nombran al destinatario; y el arranque del dueño (`bootstrap_owner`) imprime su correo enmascarado. Tests con los dos
+  mensajes de proveedor y con el `print` de arranque; mutaciones vistas en rojo (3 y 1 fallos).
+- Sin cubrir: el sitio de `email_test_failed` no tiene test propio; el `detail` del 503 de la prueba de correo devuelve
+  el error entero al admin que la pidió (respuesta, no log); no se auditaron los logs de terceros (Railway, el
+  proveedor de correo).
 
 **EN**
 
-- Recipient addresses in email log lines are now masked (`p***@domain`) via `mask_email`.
+- Recipient addresses in email log lines are now masked (`p***@domain`) via `mask_email`; provider error text is
+  logged with every address redacted, and the owner bootstrap prints a masked address.
 
 ---
 ## [Unreleased] — 2026-11-06 (evidencia de master y correcciones de docs)

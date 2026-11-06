@@ -1166,7 +1166,10 @@ async def post_email_test(
     try:
         provider = await asyncio.to_thread(email_svc._send_now, destino, asunto, cuerpo)
     except Exception as exc:
-        logger.exception("email_test_failed to=%s", email_svc.mask_email(destino))
+        logger.error(
+            "email_test_failed to=%s error=%s: %s",
+            email_svc.mask_email(destino), type(exc).__name__, email_svc.redact_emails(str(exc)),
+        )
         raise HTTPException(
             status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
             detail=f"No se pudo enviar: {exc}",
