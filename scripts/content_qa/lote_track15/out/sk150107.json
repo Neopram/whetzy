@@ -1,0 +1,286 @@
+{
+ "skill_id": "sk150107",
+ "questions": [
+  {
+   "id": "q150107001",
+   "skill_id": "sk150107",
+   "type": "mcq",
+   "difficulty_tier": "easy",
+   "question_es": "Acabas de crear un archivo y `locate` no lo encuentra aunque existe. ¿Qué hay que hacer para que aparezca?",
+   "question_en": "You just created a file and `locate` does not find it even though it exists. What makes it show up?",
+   "options_es": [
+    "Repetir la búsqueda con `locate -i` y el nombre completo",
+    "Ejecutar `which` con el nombre del archivo creado",
+    "Recalcular la base de datos con `sudo updatedb`",
+    "Añadir comillas y asteriscos al patrón"
+   ],
+   "options_en": [
+    "Repeat the search with `locate -i` and the full name",
+    "Run `which` with the name of the created file",
+    "Recompute the database with `sudo updatedb`",
+    "Add quotes and asterisks to the pattern"
+   ],
+   "correct_index": 2,
+   "correct_answer_es": null,
+   "correct_answer_en": null,
+   "explanation_es": "`locate` consulta una base de datos que se regenera cada cierto tiempo, así que los archivos nuevos no están hasta que se ejecuta `sudo updatedb`.",
+   "explanation_en": "`locate` reads a database that is rebuilt only now and then, so new files are missing until `sudo updatedb` is run.",
+   "fid": "tldr:linux/locate",
+   "quote": "Recompute the database. You need to do it if you want to find recently added files",
+   "check": null
+  },
+  {
+   "id": "q150107002",
+   "skill_id": "sk150107",
+   "type": "mcq",
+   "difficulty_tier": "easy",
+   "question_es": "Tienes dos versiones de un programa instaladas en directorios distintos del `$PATH`. ¿Qué comando muestra la ruta de todas las coincidencias y no solo la primera?",
+   "question_en": "Two versions of a program are installed in different directories of the `$PATH`. Which command shows the path of every match, not just the first?",
+   "options_es": [
+    "`which -a programa`",
+    "`which programa`",
+    "`locate -i programa`",
+    "`find programa -a`"
+   ],
+   "options_en": [
+    "`which -a program`",
+    "`which program`",
+    "`locate -i program`",
+    "`find program -a`"
+   ],
+   "correct_index": 0,
+   "correct_answer_es": null,
+   "correct_answer_en": null,
+   "explanation_es": "`which -a` (`--all`) lista todos los ejecutables que coinciden en el `$PATH`.",
+   "explanation_en": "`which -a` (`--all`) lists every matching executable found in the `$PATH`.",
+   "fid": "tldr:common/which",
+   "quote": "If there are multiple executables which match, display all",
+   "check": null
+  },
+  {
+   "id": "q150107003",
+   "skill_id": "sk150107",
+   "type": "true_false",
+   "difficulty_tier": "easy",
+   "question_es": "El comando `find . -type d -iname '*lib*'` encuentra directorios llamados `Lib`, `lib` o `MyLIB`, sin distinguir mayúsculas.",
+   "question_en": "The command `find . -type d -iname '*lib*'` finds directories named `Lib`, `lib` or `MyLIB`, ignoring letter case.",
+   "options_es": [
+    "Verdadero",
+    "Falso"
+   ],
+   "options_en": [
+    "True",
+    "False"
+   ],
+   "correct_index": 0,
+   "correct_answer_es": null,
+   "correct_answer_en": null,
+   "explanation_es": "`-type d` limita a directorios e `-iname` compara el nombre sin distinguir mayúsculas.",
+   "explanation_en": "`-type d` restricts matches to directories and `-iname` compares the name case-insensitively.",
+   "fid": "tldr:common/find",
+   "quote": "Find directories matching a given name, in case-insensitive mode",
+   "check": {
+    "script": "mkdir Lib; find . -type d -iname '*lib*'",
+    "expected": "./Lib"
+   }
+  },
+  {
+   "id": "q150107004",
+   "skill_id": "sk150107",
+   "type": "true_false",
+   "difficulty_tier": "medium",
+   "question_es": "Al ejecutar `locate log`, un patrón sin comodines, solo se obtienen los archivos cuyo nombre es exactamente `log`.",
+   "question_en": "Running `locate log`, a pattern with no wildcards, returns only files whose name is exactly `log`.",
+   "options_es": [
+    "Verdadero",
+    "Falso"
+   ],
+   "options_en": [
+    "True",
+    "False"
+   ],
+   "correct_index": 1,
+   "correct_answer_es": null,
+   "correct_answer_en": null,
+   "explanation_es": "Es falso: sin comodines, el patrón se trata como `*log*` y coincide con cualquier ruta que lo contenga. Para un nombre exacto se usa `\"*/log\"`.",
+   "explanation_en": "False: with no wildcards the pattern is treated as `*log*` and matches any path containing it. For an exact name use `\"*/log\"`.",
+   "fid": "tldr:linux/locate",
+   "quote": "a pattern containing no globbing characters is interpreted as `*pattern*`",
+   "check": null
+  },
+  {
+   "id": "q150107005",
+   "skill_id": "sk150107",
+   "type": "fill_blank",
+   "difficulty_tier": "easy",
+   "question_es": "Para buscar archivos de más de 500 KB solo en el directorio actual, sin entrar en subdirectorios: `find . ___ 1 -size +500k`.",
+   "question_en": "To find files over 500 KB only in the current directory, without descending into subdirectories: `find . ___ 1 -size +500k`.",
+   "options_es": null,
+   "options_en": null,
+   "correct_index": null,
+   "correct_answer_es": "-maxdepth",
+   "correct_answer_en": "-maxdepth",
+   "explanation_es": "`-maxdepth 1` limita la búsqueda al nivel inicial; sin él, `find` recorrería todo el árbol.",
+   "explanation_en": "`-maxdepth 1` restricts the search to the starting level; without it `find` would walk the whole tree.",
+   "fid": "tldr:common/find",
+   "quote": "Find files matching a given size range, limiting the recursive depth to \"1\"",
+   "check": {
+    "script": "mkdir sub; head -c 600000 /dev/zero > big; head -c 700000 /dev/zero > sub/big2; head -c 10 /dev/zero > small; find . {ANS} 1 -size +500k",
+    "expected": "./big"
+   }
+  },
+  {
+   "id": "q150107006",
+   "skill_id": "sk150107",
+   "type": "fill_blank",
+   "difficulty_tier": "medium",
+   "question_es": "Para ejecutar `wc -l` sobre cada archivo `.log` encontrado: `find . -name '*.log' ___ wc -l {} \\;`",
+   "question_en": "To run `wc -l` on every `.log` file found: `find . -name '*.log' ___ wc -l {} \\;`",
+   "options_es": null,
+   "options_en": null,
+   "correct_index": null,
+   "correct_answer_es": "-exec",
+   "correct_answer_en": "-exec",
+   "explanation_es": "`-exec` ejecuta un comando por cada resultado y `{}` se sustituye por el nombre del archivo.",
+   "explanation_en": "`-exec` runs a command for each result and `{}` is replaced by the file name.",
+   "fid": "tldr:common/find",
+   "quote": "Run a command for each file (use `{}` within the command to access the filename)",
+   "check": {
+    "script": "echo x > a.log; find . -name '*.log' {ANS} wc -l {} \\;",
+    "expected": "1 ./a.log"
+   }
+  },
+  {
+   "id": "q150107007",
+   "skill_id": "sk150107",
+   "type": "code_output",
+   "difficulty_tier": "medium",
+   "question_es": "¿Qué imprime este comando?\n\n```bash\nmkdir -p src/vendor\ntouch src/a.py src/vendor/b.py\nfind . -name '*.py' -not -path '*/vendor/*'\n```",
+   "question_en": "What does this command print?\n\n```bash\nmkdir -p src/vendor\ntouch src/a.py src/vendor/b.py\nfind . -name '*.py' -not -path '*/vendor/*'\n```",
+   "options_es": [
+    "./src/vendor/b.py",
+    "./src/a.py",
+    "./src/a.py\n./src/vendor/b.py",
+    "No imprime nada"
+   ],
+   "options_en": [
+    "./src/vendor/b.py",
+    "./src/a.py",
+    "./src/a.py\n./src/vendor/b.py",
+    "It prints nothing"
+   ],
+   "correct_index": 1,
+   "correct_answer_es": null,
+   "correct_answer_en": null,
+   "explanation_es": "`-not -path '*/vendor/*'` descarta lo que está bajo `vendor`, así que solo queda `./src/a.py`.",
+   "explanation_en": "`-not -path '*/vendor/*'` drops everything under `vendor`, leaving only `./src/a.py`.",
+   "fid": "tldr:common/find",
+   "quote": "Find files matching a given pattern, excluding specific paths",
+   "check": {
+    "script": "mkdir -p src/vendor\ntouch src/a.py src/vendor/b.py\nfind . -name '*.py' -not -path '*/vendor/*'",
+    "expected": "./src/a.py"
+   }
+  },
+  {
+   "id": "q150107008",
+   "skill_id": "sk150107",
+   "type": "code_output",
+   "difficulty_tier": "hard",
+   "question_es": "¿Qué imprime este comando?\n\n```bash\nmkdir d\ntouch e.txt\necho hi > f.txt\nfind . -mindepth 1 -empty | sort\n```",
+   "question_en": "What does this command print?\n\n```bash\nmkdir d\ntouch e.txt\necho hi > f.txt\nfind . -mindepth 1 -empty | sort\n```",
+   "options_es": [
+    "./e.txt",
+    "./d",
+    "./e.txt\n./f.txt",
+    "./d\n./e.txt"
+   ],
+   "options_en": [
+    "./e.txt",
+    "./d",
+    "./e.txt\n./f.txt",
+    "./d\n./e.txt"
+   ],
+   "correct_index": 3,
+   "correct_answer_es": null,
+   "correct_answer_en": null,
+   "explanation_es": "`-empty` acepta tanto archivos como directorios vacíos: `d` y `e.txt` lo están; `f.txt` tiene contenido.",
+   "explanation_en": "`-empty` matches both empty files and empty directories: `d` and `e.txt` are empty; `f.txt` has content.",
+   "fid": "tldr:common/find",
+   "quote": "Search for either empty files or directories and delete them verbosely",
+   "check": {
+    "script": "mkdir d\ntouch e.txt\necho hi > f.txt\nfind . -mindepth 1 -empty | sort",
+    "expected": "./d\n./e.txt"
+   }
+  },
+  {
+   "id": "q150107009",
+   "skill_id": "sk150107",
+   "type": "mcq",
+   "difficulty_tier": "medium",
+   "question_es": "Necesitas saber dónde están el binario y la página de manual de `ssh` con un solo comando. ¿Cuál usas?",
+   "question_en": "You need to know where both the binary and the manual page of `ssh` are, with a single command. Which one do you use?",
+   "options_es": [
+    "`which ssh`",
+    "`type ssh`",
+    "`find ssh -type f`",
+    "`whereis ssh`"
+   ],
+   "options_en": [
+    "`which ssh`",
+    "`type ssh`",
+    "`find ssh -type f`",
+    "`whereis ssh`"
+   ],
+   "correct_index": 3,
+   "correct_answer_es": null,
+   "correct_answer_en": null,
+   "explanation_es": "`whereis` devuelve binario, fuentes y páginas de manual; `which` solo la ruta del ejecutable.",
+   "explanation_en": "`whereis` reports binary, source and manual pages; `which` gives only the executable path.",
+   "fid": "tldr:linux/whereis",
+   "quote": "Locate the binary, source, and manual page files for a command",
+   "check": null
+  },
+  {
+   "id": "q150107010",
+   "skill_id": "sk150107",
+   "type": "mcq",
+   "difficulty_tier": "hard",
+   "question_es": "Quieres lanzar `tar` una sola vez con todos los archivos hallados por `find` como argumentos, en vez de una vez por archivo. ¿Cómo debe terminar el `-exec`?",
+   "question_en": "You want to run `tar` once with all the files found by `find` as arguments, instead of once per file. How should the `-exec` end?",
+   "options_es": [
+    "Con `\\;` tras las llaves `{}`",
+    "Con `\\+` tras las llaves `{}`",
+    "Con `-print` tras las llaves `{}`",
+    "Con `-and` tras las llaves `{}`"
+   ],
+   "options_en": [
+    "With `\\;` after the braces `{}`",
+    "With `\\+` after the braces `{}`",
+    "With `-print` after the braces `{}`",
+    "With `-and` after the braces `{}`"
+   ],
+   "correct_index": 1,
+   "correct_answer_es": null,
+   "correct_answer_en": null,
+   "explanation_es": "`\\+` agrupa los resultados en una única invocación; `\\;` ejecuta el comando una vez por archivo.",
+   "explanation_en": "`\\+` batches the results into one invocation; `\\;` runs the command once per file.",
+   "fid": "tldr:common/find",
+   "quote": "Find all files modified today and pass the results to a single command as arguments",
+   "check": null
+  }
+ ],
+ "lesson": {
+  "title_es": "Encontrar archivos y comandos",
+  "title_en": "Finding files and commands",
+  "body_es": "Linux ofrece varias herramientas para localizar cosas, y cada una responde a una pregunta distinta. `find` recorre un árbol de directorios en el momento y filtra por nombre (`-name`, `-iname`), tipo (`-type f` o `-type d`), tamaño, fecha o vacío (`-empty`). Recorre el disco cada vez, pero siempre refleja el estado real del disco y permite actuar sobre los resultados con `-exec`.\n\n`locate` es mucho más rápido porque no mira el disco, sino una base de datos que se recalcula periódicamente. Por eso un archivo recién creado no aparece hasta ejecutar `sudo updatedb`. Úsalo cuando buscas por nombre y no te importa que el resultado tenga unas horas o incluso días de retraso.\n\nPara programas, `which` muestra qué ejecutable del `$PATH` se lanzaría al escribir su nombre, y con `-a` los lista todos. `whereis` va más lejos y localiza también el código fuente y las páginas de manual. En el ejemplo, `find` busca los scripts `.sh` bajo `proj` y luego solo los directorios; `sort` fija el orden para que la salida sea siempre la misma.",
+  "body_en": "Linux has several tools for locating things, and each answers a different question. `find` walks a directory tree on the spot and filters by name (`-name`, `-iname`), type (`-type f` or `-type d`), size, date or emptiness (`-empty`). It scans the disk every time, but it always reflects the real state of the disk and can act on the results with `-exec`.\n\n`locate` is much faster because it does not look at the disk at all; it reads a database that is recomputed periodically. That is why a freshly created file does not show up until you run `sudo updatedb`. Use it when you search by name and a few hours or even days of staleness is acceptable.\n\nFor programs, `which` shows which executable from the `$PATH` would run when you type its name, and with `-a` it lists all of them. `whereis` goes further and also locates the source code and manual pages. In the example, `find` looks for `.sh` scripts under `proj` and then for directories only; `sort` fixes the order so the output is always the same.",
+  "example_code": "mkdir -p proj/src proj/lib\ntouch proj/src/run.sh proj/lib/util.sh proj/lib/notes.txt\nfind proj -name '*.sh' | sort\nfind proj -type d | sort",
+  "example_output": "proj/lib/util.sh\nproj/src/run.sh\nproj\nproj/lib\nproj/src"
+ },
+ "term": {
+  "term_es": "updatedb",
+  "term_en": "updatedb",
+  "definition_es": "Comando que recalcula la base de datos que consulta `locate`; hay que ejecutarlo para que aparezcan los archivos recién creados.",
+  "definition_en": "Command that rebuilds the database `locate` reads; it must be run before newly created files can be found."
+ }
+}

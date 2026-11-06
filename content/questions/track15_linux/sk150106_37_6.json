@@ -1,0 +1,246 @@
+{
+  "questions": [
+    {
+      "id": "q150106001",
+      "skill_id": "sk150106",
+      "type": "mcq",
+      "difficulty_tier": "easy",
+      "question_es": "Un script recorre `for f in *.csv; do wc -l $f; done` y falla con el fichero `mis datos.csv`, porque `wc` recibe dos argumentos. ¿Qué cambio lo arregla?",
+      "question_en": "A script runs `for f in *.csv; do wc -l $f; done` and breaks on the file `my data.csv` because `wc` receives two arguments. Which change fixes it?",
+      "options_es": [
+        "Usar `'$f'` entre comillas simples",
+        "Escribir `$f*` para abarcar todo el nombre",
+        "Escribir `\"$f\"` entre comillas dobles",
+        "Poner una barra invertida delante: `\\$f`"
+      ],
+      "options_en": [
+        "Use `'$f'` in single quotes",
+        "Write `$f*` to cover the whole name",
+        "Write `\"$f\"` in double quotes",
+        "Put a backslash before it: `\\$f`"
+      ],
+      "correct_index": 2,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "Entre comillas dobles `\"$f\"` se expande la variable pero el resultado no se parte en palabras, así que `wc` recibe un único nombre con espacio. Con comillas simples o con `\\$f` el `$f` se queda literal.",
+      "explanation_en": "Inside double quotes `\"$f\"` the variable expands but the result is not split into words, so `wc` gets one file name containing a space. With single quotes or `\\$f` the text `$f` stays literal.",
+      "source": "Exercism Bash track — https://github.com/exercism/bash/blob/main/concepts/quoting/about.md",
+      "expected_time_ms": 25000
+    },
+    {
+      "id": "q150106002",
+      "skill_id": "sk150106",
+      "type": "mcq",
+      "difficulty_tier": "medium",
+      "question_es": "Dentro de una cadena entre comillas dobles, ¿qué caracteres conservan su significado especial para el shell?",
+      "question_en": "Inside a double-quoted string, which characters keep their special meaning for the shell?",
+      "options_es": [
+        "El asterisco, la interrogación y los corchetes",
+        "El dólar, la comilla inversa y la barra invertida",
+        "Solo el dólar y la comilla inversa, no la barra",
+        "Ninguno: todo se toma literal, incluido el dólar"
+      ],
+      "options_en": [
+        "The asterisk, the question mark and the square brackets",
+        "The dollar sign, the backtick and the backslash",
+        "Only the dollar sign and the backtick, not the backslash",
+        "None: everything is taken literally, dollar sign included"
+      ],
+      "correct_index": 1,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "Las comillas dobles dejan activos `$` (expansiones), la comilla inversa (sustitución de comandos) y `\\` (escape). En un shell interactivo con historial activo, también `!`. Los comodines `*`, `?` y `[ ]` sí quedan literales, por eso `echo \"*\"` imprime un asterisco.",
+      "explanation_en": "Double quotes leave `$` (expansions), the backtick (command substitution) and `\\` (escape) active. In an interactive shell with history enabled, `!` too. Wildcards `*`, `?` and `[ ]` do become literal, which is why `echo \"*\"` prints an asterisk.",
+      "source": "GNU Bash Reference Manual (Double Quotes) — https://www.gnu.org/software/bash/manual/bash.html",
+      "expected_time_ms": 25000
+    },
+    {
+      "id": "q150106003",
+      "skill_id": "sk150106",
+      "type": "mcq",
+      "difficulty_tier": "medium",
+      "question_es": "Necesitas pasar a `printf '%s'` un único argumento que contenga una tabulación real entre `a` y `b`. ¿Cuál de estas formas lo consigue?",
+      "question_en": "You need to pass `printf '%s'` a single argument containing a real tab character between `a` and `b`. Which of these forms achieves it?",
+      "options_es": [
+        "`'a\\tb'`",
+        "`$'a\\tb'`",
+        "`\"a\\tb\"`",
+        "`a\\tb` sin comillas"
+      ],
+      "options_en": [
+        "`'a\\tb'`",
+        "`$'a\\tb'`",
+        "`\"a\\tb\"`",
+        "`a\\tb` unquoted"
+      ],
+      "correct_index": 1,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "La forma `$'...'` decodifica secuencias como `\\t` y `\\n`. En comillas simples o dobles la barra invertida se queda como dos caracteres, y sin comillas `\\t` solo produce una `t`.",
+      "explanation_en": "The `$'...'` form decodes sequences such as `\\t` and `\\n`. In single or double quotes the backslash stays as two characters, and unquoted `\\t` merely yields a `t`.",
+      "source": "GNU Bash Reference Manual (ANSI C Quoting) — https://www.gnu.org/software/bash/manual/bash.html",
+      "expected_time_ms": 25000
+    },
+    {
+      "id": "q150106004",
+      "skill_id": "sk150106",
+      "type": "mcq",
+      "difficulty_tier": "hard",
+      "question_es": "En un directorio con los ficheros `p`, `u` y `w`, `echo \"My Puppet\" | tr [:upper:] [:lower:]` da error de argumentos. ¿Por qué?",
+      "question_en": "In a directory containing the files `p`, `u` and `w`, `echo \"My Puppet\" | tr [:upper:] [:lower:]` fails with an argument error. Why?",
+      "options_es": [
+        "El shell sustituye los patrones por los ficheros que coinciden",
+        "`tr` no admite clases de caracteres como `[:upper:]` en esta forma",
+        "La entrada tiene un espacio y el shell la parte en dos palabras",
+        "Los corchetes se interpretan como una prueba condicional `[ ]`"
+      ],
+      "options_en": [
+        "The shell replaces the patterns with the files that match",
+        "`tr` does not accept character classes such as `[:upper:]` in this form",
+        "The input contains a space and the shell splits it into two words",
+        "The brackets are interpreted as a `[ ]` conditional test"
+      ],
+      "correct_index": 0,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "Los patrones `[:upper:]` y `[:lower:]` son comodines y coinciden con los ficheros `p`, `u` y `w`, así que `tr` se invoca como `tr p u w`. Se arregla con `tr '[:upper:]' '[:lower:]'`.",
+      "explanation_en": "The patterns `[:upper:]` and `[:lower:]` are globs that match the files `p`, `u` and `w`, so `tr` is invoked as `tr p u w`. The fix is `tr '[:upper:]' '[:lower:]'`.",
+      "source": "Exercism Bash track — https://github.com/exercism/bash/blob/main/concepts/quoting/about.md",
+      "expected_time_ms": 25000
+    },
+    {
+      "id": "q150106005",
+      "skill_id": "sk150106",
+      "type": "true_false",
+      "difficulty_tier": "easy",
+      "question_es": "Para escribir `it's` dentro de comillas simples basta con escapar el apóstrofo: `'it\\'s'`.",
+      "question_en": "To write `it's` inside single quotes it is enough to escape the apostrophe: `'it\\'s'`.",
+      "options_es": [
+        "Verdadero",
+        "Falso"
+      ],
+      "options_en": [
+        "True",
+        "False"
+      ],
+      "correct_index": 1,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "Falso: dentro de comillas simples la barra invertida es literal y no puede cerrar el apóstrofo. Hay que salir de las comillas, por ejemplo `'it'\\''s'` o `\"it's\"`.",
+      "explanation_en": "False: inside single quotes the backslash is literal and cannot protect the apostrophe. You must leave the quotes, for example `'it'\\''s'` or `\"it's\"`.",
+      "source": "GNU Bash Reference Manual (Single Quotes) — https://www.gnu.org/software/bash/manual/bash.html",
+      "expected_time_ms": 15000
+    },
+    {
+      "id": "q150106006",
+      "skill_id": "sk150106",
+      "type": "true_false",
+      "difficulty_tier": "medium",
+      "question_es": "Una barra invertida sin comillas justo antes del salto de línea hace que ese salto se ignore y el comando continúe en la línea siguiente.",
+      "question_en": "An unquoted backslash right before a newline makes that newline be ignored, so the command continues on the next line.",
+      "options_es": [
+        "Verdadero",
+        "Falso"
+      ],
+      "options_en": [
+        "True",
+        "False"
+      ],
+      "correct_index": 0,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "Verdadero: es la continuación de línea, útil para partir comandos largos. Con `echo a\\` y luego `b` en la línea siguiente se imprime `ab`.",
+      "explanation_en": "True: this is line continuation, handy for splitting long commands. With `echo a\\` followed by `b` on the next line, the output is `ab`.",
+      "source": "GNU Bash Reference Manual (Escape Character) — https://www.gnu.org/software/bash/manual/bash.html",
+      "expected_time_ms": 15000
+    },
+    {
+      "id": "q150106007",
+      "skill_id": "sk150106",
+      "type": "fill_blank",
+      "difficulty_tier": "easy",
+      "question_es": "Sin usar comillas, ¿qué prefijo hay que poner delante de `HOME` para que `echo ___HOME` imprima el texto literal `$HOME`?",
+      "question_en": "Without using quotes, which prefix must go before `HOME` so that `echo ___HOME` prints the literal text `$HOME`?",
+      "options_es": null,
+      "options_en": null,
+      "correct_index": null,
+      "correct_answer_es": "\\$",
+      "correct_answer_en": "\\$",
+      "explanation_es": "La barra invertida sin comillas conserva el valor literal del carácter siguiente, así que `\\$HOME` imprime `$HOME` sin expandir la variable.",
+      "explanation_en": "An unquoted backslash preserves the literal value of the next character, so `\\$HOME` prints `$HOME` without expanding the variable.",
+      "source": "GNU Bash Reference Manual (Escape Character) — https://www.gnu.org/software/bash/manual/bash.html",
+      "expected_time_ms": 30000
+    },
+    {
+      "id": "q150106008",
+      "skill_id": "sk150106",
+      "type": "fill_blank",
+      "difficulty_tier": "medium",
+      "question_es": "Para que en la sesión actual `echo *` imprima un asterisco literal en vez de la lista de ficheros, se ejecuta `set ___` (opción corta de una letra con guion).",
+      "question_en": "So that in the current session `echo *` prints a literal asterisk instead of the file list, you run `set ___` (a one-letter short option with a dash).",
+      "options_es": null,
+      "options_en": null,
+      "correct_index": null,
+      "correct_answer_es": "-f",
+      "correct_answer_en": "-f",
+      "explanation_es": "`set -f` desactiva la expansión de nombres de fichero; `set +f` la vuelve a activar.",
+      "explanation_en": "`set -f` disables filename expansion; `set +f` turns it back on.",
+      "source": "Exercism Bash track — https://github.com/exercism/bash/blob/main/concepts/quoting/about.md",
+      "expected_time_ms": 30000
+    },
+    {
+      "id": "q150106009",
+      "skill_id": "sk150106",
+      "type": "code_output",
+      "difficulty_tier": "easy",
+      "question_es": "¿Qué imprime este script?\n```bash\ns=\"rojo verde azul gris\"\nset -- $s; echo $#\nset -- \"$s\"; echo $#\n```",
+      "question_en": "What does this script print?\n```bash\ns=\"red green blue gray\"\nset -- $s; echo $#\nset -- \"$s\"; echo $#\n```",
+      "options_es": [
+        "1\n4",
+        "4\n4",
+        "1\n1",
+        "4\n1"
+      ],
+      "options_en": [
+        "1\n4",
+        "4\n4",
+        "1\n1",
+        "4\n1"
+      ],
+      "correct_index": 3,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "Sin comillas el valor se parte en cuatro palabras (`$#` vale 4); con `\"$s\"` queda como un único argumento (`$#` vale 1).",
+      "explanation_en": "Unquoted, the value is split into four words (`$#` is 4); with `\"$s\"` it stays a single argument (`$#` is 1).",
+      "source": "Exercism Bash track — https://github.com/exercism/bash/blob/main/concepts/quoting/about.md",
+      "expected_time_ms": 40000
+    },
+    {
+      "id": "q150106010",
+      "skill_id": "sk150106",
+      "type": "code_output",
+      "difficulty_tier": "hard",
+      "question_es": "¿Qué imprime este script?\n```bash\nx=5\necho '$x' \"$x\" \\$x \"\\$x\"\n```",
+      "question_en": "What does this script print?\n```bash\nx=5\necho '$x' \"$x\" \\$x \"\\$x\"\n```",
+      "options_es": [
+        "5 5 $x $x",
+        "$x 5 5 $x",
+        "$x 5 $x $x",
+        "$x 5 $x \\$x"
+      ],
+      "options_en": [
+        "5 5 $x $x",
+        "$x 5 5 $x",
+        "$x 5 $x $x",
+        "$x 5 $x \\$x"
+      ],
+      "correct_index": 2,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "Las comillas simples y la barra invertida dejan `$x` literal; las comillas dobles lo expanden; y dentro de comillas dobles `\\$` pierde la barra y queda `$x`.",
+      "explanation_en": "Single quotes and the backslash leave `$x` literal; double quotes expand it; and inside double quotes `\\$` loses its backslash and yields `$x`.",
+      "source": "GNU Bash Reference Manual (Double Quotes) — https://www.gnu.org/software/bash/manual/bash.html",
+      "expected_time_ms": 40000
+    }
+  ]
+}

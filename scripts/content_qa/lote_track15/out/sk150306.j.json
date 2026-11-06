@@ -1,0 +1,298 @@
+{
+ "skill_id": "sk150306",
+ "questions": [
+  {
+   "id": "q150306001",
+   "skill_id": "sk150306",
+   "type": "mcq",
+   "difficulty_tier": "easy",
+   "question_es": "Tienes `frutas=(manzana pera uva)` y necesitas saber cuántos elementos contiene. ¿Qué expansión te da ese número?",
+   "question_en": "You have `fruits=(apple pear grape)` and need to know how many elements it holds. Which expansion gives that number?",
+   "options_es": [
+    "`$(wc -l <<< ${frutas[@]})`",
+    "`${!frutas[@]}`",
+    "`${#frutas[@]}`",
+    "`${#frutas}`"
+   ],
+   "options_en": [
+    "`$(wc -l <<< ${fruits[@]})`",
+    "`${!fruits[@]}`",
+    "`${#fruits[@]}`",
+    "`${#fruits}`"
+   ],
+   "correct_index": 2,
+   "correct_answer_es": null,
+   "correct_answer_en": null,
+   "explanation_es": "`${#frutas[@]}` pone una `#` delante del nombre y devuelve el número de elementos (3). `${#frutas}` solo mide la longitud del primer elemento y `${!frutas[@]}` lista los índices.",
+   "explanation_en": "`${#fruits[@]}` puts a `#` before the name and returns the element count (3). `${#fruits}` only measures the first element's length and `${!fruits[@]}` lists the indices.",
+   "fid": "exercism:arrays",
+   "quote": "use `${#myarray[@]}`, with a `#` before the name",
+   "check": {
+    "script": "fruits=(apple pear grape); echo \"${#fruits[@]}\"",
+    "expected": "3\n"
+   }
+  },
+  {
+   "id": "q150306002",
+   "skill_id": "sk150306",
+   "type": "mcq",
+   "difficulty_tier": "easy",
+   "question_es": "Quieres añadir dos elementos al final del array `lista` sin perder los que ya tiene. ¿Qué línea lo hace?",
+   "question_en": "You want to add two elements to the end of the array `list` without losing the ones it already has. Which line does it?",
+   "options_es": [
+    "`lista+=(\"a\" \"b\")`",
+    "`lista=(\"a\" \"b\")`",
+    "`lista+=\"a\" \"b\"`",
+    "`lista=(\"a\" \"b\" \"${lista[@]}\")`"
+   ],
+   "options_en": [
+    "`list+=(\"a\" \"b\")`",
+    "`list=(\"a\" \"b\")`",
+    "`list+=\"a\" \"b\"`",
+    "`list=(\"a\" \"b\" \"${list[@]}\")`"
+   ],
+   "correct_index": 0,
+   "correct_answer_es": null,
+   "correct_answer_en": null,
+   "explanation_es": "El operador `+=` con paréntesis concatena nuevos elementos al array. `lista=(...)` lo reemplaza entero y `lista+=\"a\"` sin paréntesis solo pega texto al primer elemento.",
+   "explanation_en": "The `+=` operator with parentheses appends new elements to the array. `list=(...)` replaces it entirely and `list+=\"a\"` without parentheses only glues text onto the first element.",
+   "fid": "exercism:arrays",
+   "quote": "use the `+=` concatenating-assigment operator, and use parentheses",
+   "check": {
+    "script": "list=(x); list+=(\"a\" \"b\"); echo \"${#list[@]}\"",
+    "expected": "3\n"
+   }
+  },
+  {
+   "id": "q150306003",
+   "skill_id": "sk150306",
+   "type": "mcq",
+   "difficulty_tier": "medium",
+   "question_es": "El array `f=(\"Mi archivo.txt\" \"otro.txt\")` tiene elementos con espacios. ¿Qué bucle procesa cada elemento como una sola palabra?",
+   "question_en": "The array `f=(\"My file.txt\" \"other.txt\")` has elements containing spaces. Which loop handles each element as a single word?",
+   "options_es": [
+    "`for x in $f`",
+    "`for x in $(echo ${f[@]})`",
+    "`for x in \"${f[*]}\"`",
+    "`for x in \"${f[@]}\"`"
+   ],
+   "options_en": [
+    "`for x in $f`",
+    "`for x in $(echo ${f[@]})`",
+    "`for x in \"${f[*]}\"`",
+    "`for x in \"${f[@]}\"`"
+   ],
+   "correct_index": 3,
+   "correct_answer_es": null,
+   "correct_answer_en": null,
+   "explanation_es": "Entre comillas dobles, `\"${f[@]}\"` entrega cada elemento como palabra separada, espacios incluidos. Sin comillas se vuelve a partir por espacios, y `\"${f[*]}\"` junta todo en una sola cadena.",
+   "explanation_en": "Inside double quotes, `\"${f[@]}\"` yields each element as a separate word, spaces included. Without quotes it is split on spaces again, and `\"${f[*]}\"` merges everything into one string.",
+   "fid": "exercism:arrays",
+   "quote": "substitutes the array values as separate words",
+   "check": {
+    "script": "f=(\"My file.txt\" \"other.txt\"); n=0; for x in \"${f[@]}\"; do n=$((n+1)); done; echo \"$n\"",
+    "expected": "2\n"
+   }
+  },
+  {
+   "id": "q150306004",
+   "skill_id": "sk150306",
+   "type": "mcq",
+   "difficulty_tier": "medium",
+   "question_es": "Has creado un array disperso con `r=([3]=a [5]=b)`. ¿Qué expansión te devuelve los índices usados, `3 5`?",
+   "question_en": "You created a sparse array with `r=([3]=a [5]=b)`. Which expansion returns the indices in use, `3 5`?",
+   "options_es": [
+    "`\"${#r[@]}\"`",
+    "`\"${!r[@]}\"`",
+    "`\"${r[@]}\"`",
+    "`\"${r[@]:0:${#r[@]}}\"`"
+   ],
+   "options_en": [
+    "`\"${#r[@]}\"`",
+    "`\"${!r[@]}\"`",
+    "`\"${r[@]}\"`",
+    "`\"${r[@]:0:${#r[@]}}\"`"
+   ],
+   "correct_index": 1,
+   "correct_answer_es": null,
+   "correct_answer_en": null,
+   "explanation_es": "El `!` delante del nombre cambia la expansión de valores a índices: `\"${!r[@]}\"` da `3 5`. `\"${#r[@]}\"` da la cuenta (2) y las otras dos devuelven los valores `a b`.",
+   "explanation_en": "The `!` before the name switches the expansion from values to indices: `\"${!r[@]}\"` gives `3 5`. `\"${#r[@]}\"` gives the count (2) and the other two return the values `a b`.",
+   "fid": "exercism:arrays",
+   "quote": "with a `!` before the name and the expansion in double quotes",
+   "check": {
+    "script": "r=([3]=a [5]=b); echo \"${!r[@]}\"",
+    "expected": "3 5\n"
+   }
+  },
+  {
+   "id": "q150306005",
+   "skill_id": "sk150306",
+   "type": "true_false",
+   "difficulty_tier": "easy",
+   "question_es": "En bash puedes crear un array bidimensional anidando paréntesis, como `m=((1 2) (3 4))`.",
+   "question_en": "In bash you can create a two-dimensional array by nesting parentheses, as in `m=((1 2) (3 4))`.",
+   "options_es": [
+    "Verdadero",
+    "Falso"
+   ],
+   "options_en": [
+    "True",
+    "False"
+   ],
+   "correct_index": 1,
+   "correct_answer_es": null,
+   "correct_answer_en": null,
+   "explanation_es": "Los arrays de bash solo guardan valores escalares: no existe el array de arrays y esa línea es un error de sintaxis. Para simular una matriz se usan claves compuestas en un array asociativo.",
+   "explanation_en": "Bash arrays only store scalar values: there is no array of arrays and that line is a syntax error. To simulate a matrix you use composite keys in an associative array.",
+   "fid": "exercism:arrays",
+   "quote": "There is no ability to create a two-dimensional array (array of arrays)",
+   "check": null
+  },
+  {
+   "id": "q150306006",
+   "skill_id": "sk150306",
+   "type": "true_false",
+   "difficulty_tier": "hard",
+   "question_es": "Si pasas a una función solo el nombre `mi_array` y dentro haces `local -n copia=$1; copia+=(x)`, el array original `mi_array` también cambia.",
+   "question_en": "If you pass a function only the name `my_array` and inside it run `local -n copy=$1; copy+=(x)`, the original array `my_array` changes too.",
+   "options_es": [
+    "Verdadero",
+    "Falso"
+   ],
+   "options_en": [
+    "True",
+    "False"
+   ],
+   "correct_index": 0,
+   "correct_answer_es": null,
+   "correct_answer_en": null,
+   "explanation_es": "`local -n` crea una referencia por nombre: la variable local y la global son el mismo array, así que añadir elementos dentro se ve fuera. Es lo contrario de pasar los valores con `\"$@\"`, que solo copia.",
+   "explanation_en": "`local -n` creates a name reference: the local and global variables are the same array, so appending inside is visible outside. It is the opposite of passing the values with `\"$@\"`, which only copies.",
+   "fid": "exercism:more-arrays",
+   "quote": "This local array and the global array (whose name we passed in)",
+   "check": {
+    "script": "f() { local -n copy=$1; copy+=(x); }\nmy_array=(a b)\nf my_array\necho \"${#my_array[@]}\"",
+    "expected": "3\n"
+   }
+  },
+  {
+   "id": "q150306007",
+   "skill_id": "sk150306",
+   "type": "fill_blank",
+   "difficulty_tier": "easy",
+   "question_es": "Para unir todos los elementos con comas en una sola cadena: `IFS=,; a=(x y z); echo \"${a[___]}\"` imprime `x,y,z`. ¿Qué índice va en el hueco?",
+   "question_en": "To join all the elements with commas into a single string: `IFS=,; a=(x y z); echo \"${a[___]}\"` prints `x,y,z`. Which index goes in the blank?",
+   "options_es": null,
+   "options_en": null,
+   "correct_index": null,
+   "correct_answer_es": "*",
+   "correct_answer_en": "*",
+   "explanation_es": "El índice `*` entre comillas dobles une los elementos en una sola palabra usando el primer carácter de `IFS` como separador. Con `@` saldrían palabras separadas por espacios.",
+   "explanation_en": "The `*` index inside double quotes joins the elements into one word using the first character of `IFS` as separator. With `@` you would get space-separated words instead.",
+   "fid": "exercism:more-arrays",
+   "quote": "But sometimes you want to join all the elements into a single string.",
+   "check": {
+    "script": "IFS=,; a=(x y z); echo \"${a[{ANS}]}\"",
+    "expected": "x,y,z\n"
+   }
+  },
+  {
+   "id": "q150306008",
+   "skill_id": "sk150306",
+   "type": "fill_blank",
+   "difficulty_tier": "medium",
+   "question_es": "Con `a=(one two three four)`, queremos los elementos desde el tercero hasta el final: `echo \"${a[@]:___}\"` debe imprimir `three four`. ¿Qué desfase va en el hueco?",
+   "question_en": "With `a=(one two three four)`, we want the elements from the third one to the end: `echo \"${a[@]:___}\"` must print `three four`. Which offset goes in the blank?",
+   "options_es": null,
+   "options_en": null,
+   "correct_index": null,
+   "correct_answer_es": "2",
+   "correct_answer_en": "2",
+   "explanation_es": "El desfase empieza en 0, así que el tercer elemento está en la posición 2. Al omitir la longitud, la porción llega hasta el final del array.",
+   "explanation_en": "The offset starts at 0, so the third element is at position 2. Omitting the length makes the slice run to the end of the array.",
+   "fid": "exercism:more-arrays",
+   "quote": "Omitting the length part means \"from the offset to the end of the array\"",
+   "check": {
+    "script": "a=(one two three four); echo \"${a[@]:{ANS}}\"",
+    "expected": "three four\n"
+   }
+  },
+  {
+   "id": "q150306009",
+   "skill_id": "sk150306",
+   "type": "code_output",
+   "difficulty_tier": "medium",
+   "question_es": "¿Qué imprime este script?\n\n```bash\na=(one two three)\n(IFS=-; echo \"${a[*]}\")\necho \"${a[*]}\"\n```",
+   "question_en": "What does this script print?\n\n```bash\na=(one two three)\n(IFS=-; echo \"${a[*]}\")\necho \"${a[*]}\"\n```",
+   "options_es": [
+    "one-two-three\none-two-three",
+    "one-two-three\none two three",
+    "one two three\none-two-three",
+    "one two three\none two three"
+   ],
+   "options_en": [
+    "one-two-three\none-two-three",
+    "one-two-three\none two three",
+    "one two three\none-two-three",
+    "one two three\none two three"
+   ],
+   "correct_index": 1,
+   "correct_answer_es": null,
+   "correct_answer_en": null,
+   "explanation_es": "Dentro del subshell `IFS` vale `-`, así que `${a[*]}` une con guiones. Al terminar el subshell el cambio desaparece y la segunda línea usa el `IFS` normal, con espacios.",
+   "explanation_en": "Inside the subshell `IFS` is `-`, so `${a[*]}` joins with hyphens. When the subshell ends the change vanishes and the second line uses the normal `IFS`, with spaces.",
+   "fid": "exercism:more-arrays",
+   "quote": "modifying IFS in a subshell is a good way to avoid modifying it in the current shell",
+   "check": {
+    "script": "a=(one two three)\n(IFS=-; echo \"${a[*]}\")\necho \"${a[*]}\"",
+    "expected": "one-two-three\none two three"
+   }
+  },
+  {
+   "id": "q150306010",
+   "skill_id": "sk150306",
+   "type": "code_output",
+   "difficulty_tier": "hard",
+   "question_es": "¿Qué imprime este script?\n\n```bash\nf() { local c=(\"$@\"); c+=(x); echo \"${#c[@]}\"; }\na=(1 2 3)\nf \"${a[@]}\"\necho \"${#a[@]}\"\n```",
+   "question_en": "What does this script print?\n\n```bash\nf() { local c=(\"$@\"); c+=(x); echo \"${#c[@]}\"; }\na=(1 2 3)\nf \"${a[@]}\"\necho \"${#a[@]}\"\n```",
+   "options_es": [
+    "4\n3",
+    "4\n4",
+    "3\n3",
+    "3\n4"
+   ],
+   "options_en": [
+    "4\n3",
+    "4\n4",
+    "3\n3",
+    "3\n4"
+   ],
+   "correct_index": 0,
+   "correct_answer_es": null,
+   "correct_answer_en": null,
+   "explanation_es": "La función recibe los tres valores y los copia en `c`, al que añade `x`: dentro hay 4. El array `a` de fuera no cambia y sigue con 3.",
+   "explanation_en": "The function receives the three values and copies them into `c`, then appends `x`: 4 inside. The outer array `a` is untouched and still has 3.",
+   "fid": "exercism:more-arrays",
+   "quote": "Any changes made to the array in the function are not reflected in the outer scope.",
+   "check": {
+    "script": "f() { local c=(\"$@\"); c+=(x); echo \"${#c[@]}\"; }\na=(1 2 3)\nf \"${a[@]}\"\necho \"${#a[@]}\"",
+    "expected": "4\n3"
+   }
+  }
+ ],
+ "lesson": {
+  "title_es": "Arrays en bash: listas de valores",
+  "title_en": "Arrays in bash: lists of values",
+  "body_es": "Una variable normal de bash guarda un único valor. Cuando necesitas una lista, usas un array: `c=(rojo verde azul)`. Sin comas y sin espacios alrededor del signo igual. Los índices empiezan en 0, y se lee un elemento con `${c[0]}`; las llaves son obligatorias. Si el índice no existe, la expansión da una cadena vacía.\n\nPara trabajar con el conjunto entero hay tres expansiones clave. `\"${c[@]}\"` entrega cada elemento como palabra independiente, y por eso es la forma correcta de recorrer con `for`, incluso si hay espacios dentro de los valores. `${#c[@]}` devuelve el número de elementos y `\"${!c[@]}\"` la lista de índices, útil con arrays dispersos como `r=([3]=a [5]=b)`. Para añadir al final se usa `c+=(blanco)`, y para una porción, `\"${c[@]:1:2}\"` (desfase y longitud).\n\nRecuerda dos límites: un array solo guarda valores escalares, así que no hay arrays de arrays, y los arrays asociativos, con claves de texto, hay que declararlos con `declare -A`. Con `\"${c[*]}\"` obtienes una sola cadena unida por el primer carácter de `IFS`. Para inspeccionar el contenido, `declare -p c` lo muestra con su quoting canónico.",
+  "body_en": "A normal bash variable holds a single value. When you need a list, you use an array: `c=(red green blue)`. No commas, and no spaces around the equals sign. Indices start at 0, and you read one element with `${c[0]}`; the curly braces are required. If the index does not exist, the expansion gives an empty string.\n\nThree expansions matter for working with the whole set. `\"${c[@]}\"` yields each element as an independent word, which makes it the right way to loop with `for`, even when values contain spaces. `${#c[@]}` returns the number of elements and `\"${!c[@]}\"` the list of indices, useful with sparse arrays such as `r=([3]=a [5]=b)`. To append, use `c+=(white)`, and for a slice, `\"${c[@]:1:2}\"` (offset and length).\n\nKeep two limits in mind: an array only stores scalar values, so there are no arrays of arrays, and associative arrays, with text keys, must be declared with `declare -A`. With `\"${c[*]}\"` you get a single string joined by the first character of `IFS`. To inspect the contents, `declare -p c` prints them with canonical quoting.",
+  "example_code": "c=(red green blue)\nc+=(white)\necho \"${#c[@]}\"\nfor i in \"${!c[@]}\"; do echo \"$i:${c[i]}\"; done\necho \"${c[@]:1:2}\"",
+  "example_output": "4\n0:red\n1:green\n2:blue\n3:white\ngreen blue\n"
+ },
+ "term": {
+  "term_es": "Array indexado",
+  "term_en": "Indexed array",
+  "definition_es": "Variable de bash que guarda una lista de valores accesibles por un índice numérico que empieza en 0, como `${a[0]}`. Se crea con `a=(x y z)`.",
+  "definition_en": "A bash variable that holds a list of values reachable by a numeric index starting at 0, such as `${a[0]}`. It is created with `a=(x y z)`."
+ }
+}

@@ -37,7 +37,12 @@ def mover(q: dict) -> None:
 
 
 def fuente(fr: dict) -> str:
-    return f"{NOMBRE_FUENTE[fr['fuente']]} — {fr['url']}" if fr["fuente"] != "tldr-pages" else f"tldr-pages ({fr['titulo']}) — {fr['url']}"
+    """Etiqueta con atribución + URL indexada. El ancla `#Sección` del manual de Bash rompe la guarda
+    de fuente indexada (compara por prefijo), así que la sección va en la etiqueta y la URL sin ancla."""
+    url = fr["url"].split("#")[0]
+    if fr["fuente"] in ("tldr-pages", "gnu-bash-manual"):
+        return f"{NOMBRE_FUENTE[fr['fuente']]} ({fr['titulo']}) — {url}"
+    return f"{NOMBRE_FUENTE[fr['fuente']]} — {url}"
 
 
 def main() -> None:

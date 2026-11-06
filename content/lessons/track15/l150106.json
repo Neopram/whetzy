@@ -1,0 +1,14 @@
+{
+  "id": "l150106",
+  "skill_id": "sk150106",
+  "title_es": "Comillas: quién expande y quién parte",
+  "title_en": "Quotes: what expands and what splits",
+  "language": "shell",
+  "body_es": "El shell lee cada línea y aplica expansiones antes de ejecutar el comando. Dos de ellas sorprenden a quien empieza: la partición en palabras, que trocea el resultado de una variable por espacios, tabuladores y saltos de línea, y la expansión de nombres de fichero, que convierte `*` o `[abc]` en la lista de ficheros que coinciden. Las comillas sirven para decidir qué ocurre con cada texto.\n\nLas comillas simples no expanden nada: lo escrito dentro llega tal cual, y no se puede meter otra comilla simple dentro. Las comillas dobles permiten `$`, la comilla inversa y la barra invertida, pero evitan la partición y los comodines. Por eso la regla práctica es escribir `\"$variable\"` casi siempre: con ella un nombre como `mis datos.csv` viaja como un solo argumento. Fuera de comillas, la barra invertida protege un único carácter, y `$'...'` permite escribir tabuladores o saltos con `\\t` y `\\n`.\n\nUn caso típico es `tr [:upper:] [:lower:]`: sin comillas el shell puede sustituir los patrones por ficheros del directorio. Escribe `tr '[:upper:]' '[:lower:]'` y el programa recibirá los patrones intactos.",
+  "body_en": "The shell reads each line and applies expansions before running the command. Two of them surprise beginners: word splitting, which chops the result of a variable at spaces, tabs and newlines, and filename expansion, which turns `*` or `[abc]` into the list of matching files. Quotes decide what happens to each piece of text.\n\nSingle quotes expand nothing: what is inside arrives as written, and you cannot place another single quote inside. Double quotes still allow `$`, the backtick and the backslash, but they prevent splitting and wildcards. That is why the practical rule is to write `\"$variable\"` almost always: with it, a name such as `my data.csv` travels as one argument. Outside quotes, the backslash protects a single character, and `$'...'` lets you write tabs or newlines with `\\t` and `\\n`.\n\nA typical trap is `tr [:upper:] [:lower:]`: unquoted, the shell may replace the patterns with files from the directory. Write `tr '[:upper:]' '[:lower:]'` and the program receives the patterns intact.",
+  "example_code": "name=\"Ana Gil\"\nset -- $name; echo $#\nset -- \"$name\"; echo $#\necho 'precio: $5'\necho \"precio: \\$5\"",
+  "example_output": "2\n1\nprecio: $5\nprecio: $5",
+  "source": "Exercism Bash track — https://github.com/exercism/bash/blob/main/concepts/quoting/about.md",
+  "order": 1,
+  "executable": false
+}
