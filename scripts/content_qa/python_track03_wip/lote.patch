@@ -1,0 +1,2883 @@
+From 747e063a523531301c50a3f71d44113f2a861055 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Fri, 6 Nov 2026 22:55:16 +0000
+Subject: [PATCH 1/2] feat(contenido): track03 a la forma 32 x 10 (+8 skills,
+ +80 preguntas, +8 lecciones, +8 terminos)
+
+Fila 37.6, carril 2. Skills nuevas desde cpython-docs (PSF-2.0): weakref,
+__slots__, contextvars, TypedDict/Literal/Final/NewType, match/case,
+ExceptionGroup y except*, decimal y fractions, functools. Modulo nuevo
+mod0307; las demas entran en mod0301, mod0302 y mod0304. Cada skill: 10
+preguntas (4 con codigo, todas resolubles en el sandbox del navegador),
+1 leccion corta y 1 termino.
+
+Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01MaG41p8eWVJ12dH4G143DD
+---
+ .../content/exec_reference_solutions.json     |  64 ++++
+ content/curriculum/tracks.json                |  49 +++
+ content/glossary/track03.json                 |  64 ++++
+ content/lessons/track03/l030105.json          |  12 +
+ content/lessons/track03/l030106.json          |  12 +
+ content/lessons/track03/l030205.json          |  12 +
+ content/lessons/track03/l030405.json          |  12 +
+ content/lessons/track03/l030701.json          |  12 +
+ content/lessons/track03/l030702.json          |  12 +
+ content/lessons/track03/l030703.json          |  12 +
+ content/lessons/track03/l030704.json          |  12 +
+ .../sk030105_37_6.json                        | 290 +++++++++++++++++
+ .../sk030106_37_6.json                        | 294 ++++++++++++++++++
+ .../sk030205_37_6.json                        | 289 +++++++++++++++++
+ .../sk030405_37_6.json                        | 290 +++++++++++++++++
+ .../sk030701_37_6.json                        | 290 +++++++++++++++++
+ .../sk030702_37_6.json                        | 290 +++++++++++++++++
+ .../sk030703_37_6.json                        | 290 +++++++++++++++++
+ .../sk030704_37_6.json                        | 290 +++++++++++++++++
+ 19 files changed, 2596 insertions(+)
+ create mode 100644 content/lessons/track03/l030105.json
+ create mode 100644 content/lessons/track03/l030106.json
+ create mode 100644 content/lessons/track03/l030205.json
+ create mode 100644 content/lessons/track03/l030405.json
+ create mode 100644 content/lessons/track03/l030701.json
+ create mode 100644 content/lessons/track03/l030702.json
+ create mode 100644 content/lessons/track03/l030703.json
+ create mode 100644 content/lessons/track03/l030704.json
+ create mode 100644 content/questions/track03_python_advanced/sk030105_37_6.json
+ create mode 100644 content/questions/track03_python_advanced/sk030106_37_6.json
+ create mode 100644 content/questions/track03_python_advanced/sk030205_37_6.json
+ create mode 100644 content/questions/track03_python_advanced/sk030405_37_6.json
+ create mode 100644 content/questions/track03_python_advanced/sk030701_37_6.json
+ create mode 100644 content/questions/track03_python_advanced/sk030702_37_6.json
+ create mode 100644 content/questions/track03_python_advanced/sk030703_37_6.json
+ create mode 100644 content/questions/track03_python_advanced/sk030704_37_6.json
+
+diff --git a/backend/tests/content/exec_reference_solutions.json b/backend/tests/content/exec_reference_solutions.json
+index 91cf89e..4ecd3b9 100644
+--- a/backend/tests/content/exec_reference_solutions.json
++++ b/backend/tests/content/exec_reference_solutions.json
+@@ -2345,5 +2345,69 @@
+   "q090305ex003": {
+     "fill": "r",
+     "kind": "exec"
++  },
++  "q030105005": {
++    "kind": "exec",
++    "fill": "alive"
++  },
++  "q030105008": {
++    "kind": "exec",
++    "fill": "del a"
++  },
++  "q030106008": {
++    "kind": "exec",
++    "fill": "b"
++  },
++  "q030106009": {
++    "kind": "exec",
++    "fill": "__weakref__"
++  },
++  "q030205008": {
++    "kind": "exec",
++    "fill": "v"
++  },
++  "q030205009": {
++    "kind": "exec",
++    "fill": "get"
++  },
++  "q030405008": {
++    "kind": "exec",
++    "fill": "__supertype__"
++  },
++  "q030405009": {
++    "kind": "exec",
++    "fill": "True"
++  },
++  "q030701008": {
++    "kind": "exec",
++    "fill": "rest"
++  },
++  "q030701009": {
++    "kind": "exec",
++    "fill": "y"
++  },
++  "q030702008": {
++    "kind": "exec",
++    "fill": "exceptions"
++  },
++  "q030702009": {
++    "kind": "exec",
++    "fill": "add_note"
++  },
++  "q030703008": {
++    "kind": "exec",
++    "fill": "normalize"
++  },
++  "q030703009": {
++    "kind": "exec",
++    "fill": "quantize"
++  },
++  "q030704008": {
++    "kind": "exec",
++    "fill": "dispatch"
++  },
++  "q030704009": {
++    "kind": "exec",
++    "fill": "str"
+   }
+ }
+diff --git a/content/curriculum/tracks.json b/content/curriculum/tracks.json
+index d03fd5d..e5b7357 100644
+--- a/content/curriculum/tracks.json
++++ b/content/curriculum/tracks.json
+@@ -595,6 +595,16 @@
+               "id": "sk030104",
+               "name_es": "Bytecode y el módulo dis",
+               "name_en": "Bytecode and the dis module"
++            },
++            {
++              "id": "sk030105",
++              "name_es": "weakref: referencias débiles",
++              "name_en": "weakref: weak references"
++            },
++            {
++              "id": "sk030106",
++              "name_es": "__slots__ y almacenamiento de instancias",
++              "name_en": "__slots__ and instance storage"
+             }
+           ],
+           "level": 1
+@@ -624,6 +634,11 @@
+               "id": "sk030204",
+               "name_es": "asyncio.gather y sincronización",
+               "name_en": "asyncio.gather and synchronization"
++            },
++            {
++              "id": "sk030205",
++              "name_es": "contextvars: variables de contexto",
++              "name_en": "contextvars: context variables"
+             }
+           ],
+           "level": 1
+@@ -682,6 +697,11 @@
+               "id": "sk030404",
+               "name_es": "mypy y verificación estática",
+               "name_en": "mypy and static checking"
++            },
++            {
++              "id": "sk030405",
++              "name_es": "TypedDict, Literal, Final y NewType",
++              "name_en": "TypedDict, Literal, Final and NewType"
+             }
+           ],
+           "level": 2
+@@ -743,6 +763,35 @@
+             }
+           ],
+           "level": 3
++        },
++        {
++          "id": "mod0307",
++          "name_es": "Lenguaje y biblioteca avanzados",
++          "name_en": "Advanced language and library",
++          "order": 7,
++          "skills": [
++            {
++              "id": "sk030701",
++              "name_es": "Coincidencia estructural: match/case",
++              "name_en": "Structural pattern matching: match/case"
++            },
++            {
++              "id": "sk030702",
++              "name_es": "ExceptionGroup y except*",
++              "name_en": "ExceptionGroup and except*"
++            },
++            {
++              "id": "sk030703",
++              "name_es": "decimal y fractions: aritmética exacta",
++              "name_en": "decimal and fractions: exact arithmetic"
++            },
++            {
++              "id": "sk030704",
++              "name_es": "functools: singledispatch, cached_property y total_ordering",
++              "name_en": "functools: singledispatch, cached_property and total_ordering"
++            }
++          ],
++          "level": 3
+         }
+       ]
+     },
+diff --git a/content/glossary/track03.json b/content/glossary/track03.json
+index e307b0a..c44dbb5 100644
+--- a/content/glossary/track03.json
++++ b/content/glossary/track03.json
+@@ -328,6 +328,70 @@
+       "definition_es": "Cola FIFO segura entre hilos: lleva sus propios locks, así que no hay que sincronizar a mano — es la forma recomendada de pasar trabajo entre hilos en vez de compartir una lista. Cada `get()` debe emparejarse con `task_done()` o `join()` espera para siempre; con hilos vivos, `qsize()` es aproximado.",
+       "definition_en": "A thread-safe FIFO queue: it carries its own locks, so no hand-rolled synchronisation is needed — the recommended way to hand work between threads instead of sharing a list. Every `get()` must be paired with `task_done()` or `join()` waits forever; while threads are live, `qsize()` is approximate.",
+       "source": "CPython docs 3.13 — queue.Queue"
++    },
++    {
++      "id": "gl03_42",
++      "term_es": "referencia débil",
++      "term_en": "weak reference",
++      "definition_es": "Referencia a un objeto que no impide que el recolector de basura lo libere. Al llamarla devuelve el objeto mientras viva y `None` cuando ya fue destruido.",
++      "definition_en": "A reference to an object that does not stop the garbage collector from freeing it. Calling it returns the object while it lives and `None` once it has been destroyed.",
++      "source": "Python Docs — https://docs.python.org/3/library/weakref.html"
++    },
++    {
++      "id": "gl03_43",
++      "term_es": "__slots__",
++      "term_en": "__slots__",
++      "definition_es": "Variable de clase que declara de forma explícita los atributos de las instancias y reserva espacio para ellos. Con ella Python no crea `__dict__` ni `__weakref__` en cada instancia, salvo que se incluyan en la lista.",
++      "definition_en": "A class variable that explicitly declares the attributes of instances and reserves room for them. With it, Python creates neither `__dict__` nor `__weakref__` on each instance unless they are included in the list.",
++      "source": "Python Docs — https://docs.python.org/3/reference/datamodel.html"
++    },
++    {
++      "id": "gl03_44",
++      "term_es": "variable de contexto",
++      "term_en": "context variable",
++      "definition_es": "Valor declarado con `ContextVar` que se lee y se asigna en el contexto actual, de modo que cada tarea o contexto copiado ve el suyo.",
++      "definition_en": "A value declared with `ContextVar` that is read and set in the current context, so each task or copied context sees its own.",
++      "source": "Python Docs — https://docs.python.org/3/library/contextvars.html"
++    },
++    {
++      "id": "gl03_45",
++      "term_es": "NewType",
++      "term_en": "NewType",
++      "definition_es": "Ayuda de `typing` que declara ante el verificador estático un tipo distinto basado en otro, por ejemplo UserId sobre int. En ejecución es un llamable que devuelve su argumento sin cambios.",
++      "definition_en": "A `typing` helper that declares to the static checker a distinct type based on another one, for example UserId over int. At runtime it is a callable that returns its argument unchanged.",
++      "source": "Python Docs — https://docs.python.org/3/library/typing.html"
++    },
++    {
++      "id": "gl03_46",
++      "term_es": "Coincidencia estructural",
++      "term_en": "Structural pattern matching",
++      "definition_es": "Mecanismo de la sentencia match/case que compara un valor con patrones que describen su forma y, al encajar, liga partes del valor a nombres. Solo se ejecuta el primer bloque cuyo patrón (y guarda) tenga éxito.",
++      "definition_en": "A mechanism of the match/case statement that compares a value against patterns describing its shape and, on a match, binds parts of the value to names. Only the first block whose pattern (and guard) succeeds is executed.",
++      "source": "Python Docs — https://docs.python.org/3/reference/compound_stmts.html"
++    },
++    {
++      "id": "gl03_47",
++      "term_es": "grupo de excepciones",
++      "term_en": "exception group",
++      "definition_es": "Excepción que envuelve varias excepciones independientes para lanzarlas juntas. Se trata con except*, que reparte sus hijos por tipo y vuelve a lanzar los que nadie atendió.",
++      "definition_en": "An exception that wraps several unrelated exceptions so they can be raised together. It is handled with except*, which sorts its children by type and re-raises those nobody handled.",
++      "source": "Python Docs — https://docs.python.org/3/tutorial/errors.html"
++    },
++    {
++      "id": "gl03_48",
++      "term_es": "Decimal",
++      "term_en": "Decimal",
++      "definition_es": "Tipo numérico del módulo decimal que guarda los números en base diez, de modo que valores como 0.1 son exactos; el redondeo y la precisión los controla el contexto activo.",
++      "definition_en": "Numeric type from the decimal module that stores numbers in base ten, so values such as 0.1 are exact; rounding and precision are controlled by the active context.",
++      "source": "Python Docs — https://docs.python.org/3/library/decimal.html"
++    },
++    {
++      "id": "gl03_49",
++      "term_es": "despacho único",
++      "term_en": "single dispatch",
++      "definition_es": "Técnica por la que una función genérica elige qué implementación ejecutar según el tipo de su primer argumento; en functools se activa con singledispatch y se amplía con register.",
++      "definition_en": "A technique where a generic function picks which implementation to run based on the type of its first argument; in functools it is enabled with singledispatch and extended with register.",
++      "source": "Python Docs — https://docs.python.org/3/library/functools.html"
+     }
+   ]
+ }
+diff --git a/content/lessons/track03/l030105.json b/content/lessons/track03/l030105.json
+new file mode 100644
+index 0000000..111fbf5
+--- /dev/null
++++ b/content/lessons/track03/l030105.json
+@@ -0,0 +1,12 @@
++{
++  "id": "l030105",
++  "skill_id": "sk030105",
++  "title_es": "weakref: referencias débiles",
++  "title_en": "weakref: weak references",
++  "body_es": "Una referencia normal mantiene vivo un objeto: mientras exista alguna, el recolector no puede liberarlo. Una referencia débil, creada con `weakref.ref(obj)`, apunta al objeto sin contar para su supervivencia. Para llegar a él se llama a la referencia, `r()`: devuelve el objeto si sigue vivo y `None` si ya fue destruido. Por eso el patrón correcto es guardar el resultado de esa llamada en una variable y comprobarla, en lugar de preguntar primero si el objeto vive y usarlo después, porque entre ambos pasos podría desaparecer.\n\nEl error típico del alumno es creer que una referencia débil alarga la vida del objeto, o guardar el resultado de `r()` en una variable duradera y olvidar que eso crea una referencia fuerte nueva. Otro tropiezo habitual es intentar referenciar débilmente un `int` o una `list`: no se puede, aunque una subclase propia de `list` sí funciona.\n\nEl módulo ofrece herramientas de más alto nivel. `weakref.proxy` devuelve un sustituto que se usa como el objeto original, pero lanza `ReferenceError` si se accede a él cuando el referente ya no existe. `WeakValueDictionary` y `WeakKeyDictionary` borran sus entradas solas, ideales para cachés. `weakref.finalize` registra una función de limpieza que se ejecuta como mucho una vez.\n\nEn el ejemplo, `s` es el único dueño fuerte del sensor. Tras `del s`, la referencia devuelve `None` y el proxy falla al usarse.",
++  "body_en": "A normal reference keeps an object alive: as long as one exists, the collector cannot free it. A weak reference, created with `weakref.ref(obj)`, points at the object without counting toward its survival. You reach the object by calling the reference, `r()`: it returns the object if it is still alive and `None` if it has already been destroyed. That is why the right pattern is to store the result of that call in a variable and test it, rather than first asking whether the object lives and using it afterwards, because it could vanish between the two steps.\n\nThe typical learner mistake is to believe a weak reference extends the object's life, or to store the result of `r()` in a long-lived variable and forget that this creates a new strong reference. Another common stumble is trying to weakly reference an `int` or a `list`: it cannot be done, although your own subclass of `list` works.\n\nThe module offers higher-level tools. `weakref.proxy` returns a stand-in that is used like the original object, but it raises `ReferenceError` if you touch it after the referent is gone. `WeakValueDictionary` and `WeakKeyDictionary` delete their entries on their own, which suits caches. `weakref.finalize` registers a cleanup function that runs at most once.\n\nIn the example, `s` is the sensor's only strong owner. After `del s`, the reference returns `None` and the proxy fails when used.",
++  "example_code": "import weakref\n\nclass Sensor:\n    def __init__(self, name):\n        self.name = name\n\ns = Sensor(\"t1\")\nr = weakref.ref(s)\np = weakref.proxy(s)\nprint(r().name, p.name)\ndel s\nprint(r())\ntry:\n    p.name\nexcept ReferenceError:\n    print(\"dead proxy\")\nclass MyList(list): pass\nprint(weakref.ref(MyList()) is not None)",
++  "example_output": "t1 t1\nNone\ndead proxy\nTrue",
++  "source": "Python Docs — https://docs.python.org/3/library/weakref.html",
++  "order": 1
++}
+diff --git a/content/lessons/track03/l030106.json b/content/lessons/track03/l030106.json
+new file mode 100644
+index 0000000..9720edb
+--- /dev/null
++++ b/content/lessons/track03/l030106.json
+@@ -0,0 +1,12 @@
++{
++  "id": "l030106",
++  "skill_id": "sk030106",
++  "title_es": "__slots__: atributos sin diccionario por instancia",
++  "title_en": "__slots__: attributes without a per-instance dictionary",
++  "body_es": "Por defecto, cada instancia de una clase Python guarda sus atributos en un diccionario propio, `__dict__`, y por eso puedes inventar atributos nuevos en cualquier momento. Esa flexibilidad cuesta memoria. Si declaras `__slots__ = ('x', 'y')` en el cuerpo de la clase, Python reserva espacio solo para esos nombres y no crea ni `__dict__` ni `__weakref__` en cada instancia. Cada nombre se implementa como un descriptor de la clase, y de ahí salen las consecuencias que más sorprenden. La primera: asignar un atributo que no figura en la lista, como `s.z = 2`, lanza `AttributeError`. Si de verdad quieres atributos dinámicos, añade `'__dict__'` a la lista. La segunda: sin `'__weakref__'` no puedes crear referencias débiles a la instancia, y `weakref.ref(s)` lanza `TypeError`. La tercera: no puedes dar un valor inicial con un atributo de clase del mismo nombre, porque ese atributo pisaría el descriptor. El error típico del alumno es creer que `__slots__` se hereda por completo: si una subclase no declara sus propios `__slots__`, sus instancias vuelven a tener `__dict__`. En el ejemplo se crea una clase con slots y se comprueba que la instancia no tiene `__dict__`, que rechaza el atributo `z` y que tampoco admite referencias débiles. Conviene usar slots cuando se crean muchísimas instancias con atributos fijos y conocidos.",
++  "body_en": "By default, every instance of a Python class keeps its attributes in a dictionary of its own, `__dict__`, which is why you can invent new attributes at any moment. That flexibility costs memory. If you declare `__slots__ = ('x', 'y')` in the class body, Python reserves room only for those names and creates neither `__dict__` nor `__weakref__` on each instance. Every name is implemented as a descriptor on the class, and that is where the most surprising consequences come from. First: assigning an attribute that is not in the list, such as `s.z = 2`, raises `AttributeError`. If you really want dynamic attributes, add `'__dict__'` to the list. Second: without `'__weakref__'` you cannot create weak references to the instance, and `weakref.ref(s)` raises `TypeError`. Third: you cannot give an initial value through a class attribute of the same name, because that attribute would overwrite the descriptor. The typical learner mistake is to believe that `__slots__` is inherited in full: if a subclass does not declare its own `__slots__`, its instances get a `__dict__` again. The example creates a class with slots and checks that the instance has no `__dict__`, that it rejects the attribute `z`, and that it does not accept weak references either. Slots are worth using when you create a huge number of instances with fixed, known attributes.",
++  "example_code": "import weakref\n\nclass Slim:\n    __slots__ = ('x', 'y')\n\ns = Slim()\ns.x = 1\nprint(hasattr(s, '__dict__'))\ntry:\n    s.z = 2\nexcept AttributeError:\n    print(\"no z\")\ntry:\n    weakref.ref(s)\nexcept TypeError:\n    print(\"no weakref\")",
++  "example_output": "False\nno z\nno weakref",
++  "source": "Python Docs — https://docs.python.org/3/reference/datamodel.html",
++  "order": 1
++}
+diff --git a/content/lessons/track03/l030205.json b/content/lessons/track03/l030205.json
+new file mode 100644
+index 0000000..b634fe5
+--- /dev/null
++++ b/content/lessons/track03/l030205.json
+@@ -0,0 +1,12 @@
++{
++  "id": "l030205",
++  "skill_id": "sk030205",
++  "title_es": "contextvars: variables de contexto",
++  "title_en": "contextvars: context variables",
++  "body_es": "Una variable de contexto guarda un valor que depende de dónde se ejecuta el código, no de quién llama a la función. Se declara una sola vez, en el nivel superior del módulo, con `ContextVar('nombre', default=...)`. No la crees dentro de una función ni de una closure: los contextos conservan referencias fuertes a sus variables y nunca las liberarían.\n\nCon `get()` lees el valor del contexto actual. Si nadie asignó nada, recibes el valor indicado al crear la variable y, si tampoco existe, un `LookupError`. Con `set()` asignas un valor nuevo y obtienes un `Token`. Ese token recuerda el valor anterior y se pasa a `reset()` para deshacer el cambio. Cada token solo sirve una vez.\n\nEl error típico es pensar que `set` modifica algo global. No es así: el cambio queda anotado en el contexto actual. Para aislar un bloque se copia el contexto con `copy_context()` y se ejecuta una función dentro de la copia con `ctx.run(f)`. Todo lo que `f` asigne queda en esa copia y no se ve fuera.\n\nEn el ejemplo, `greet` lee `user` sin recibirlo como argumento. Primero imprime el valor inicial, luego el asignado con `set` y, tras `reset`, vuelve al inicial. Al final `login` cambia el usuario dentro de la copia: el resultado muestra `luis`, pero fuera `user.get()` sigue valiendo `anon`. Por esta propiedad asyncio puede dar a cada tarea sus propios datos.",
++  "body_en": "A context variable holds a value that depends on where the code is running, not on who calls the function. You declare it once, at module top level, with `ContextVar('name', default=...)`. Do not create it inside a function or a closure: contexts keep strong references to their variables and would never release them.\n\nWith `get()` you read the value in the current context. If nobody assigned anything, you receive the value given when the variable was created and, if there is none either, a `LookupError`. With `set()` you assign a new value and get back a `Token`. That token remembers the previous value and is handed to `reset()` to undo the change. Each token works only once.\n\nThe typical mistake is thinking `set` modifies something global. It does not: the change is recorded in the current context. To isolate a block, copy the context with `copy_context()` and run a function inside the copy with `ctx.run(f)`. Whatever `f` assigns stays in that copy and is not visible outside.\n\nIn the example, `greet` reads `user` without receiving it as an argument. It first prints the initial value, then the one assigned with `set`, and after `reset` it goes back to the initial one. At the end `login` changes the user inside the copy: the result shows `luis`, but outside, `user.get()` is still `anon`. This property is what lets asyncio give each task its own data.",
++  "example_code": "from contextvars import ContextVar, copy_context\n\nuser = ContextVar('user', default='anon')\n\ndef greet():\n    return 'hola ' + user.get()\n\nprint(greet())\ntoken = user.set('ana')\nprint(greet())\nuser.reset(token)\nprint(greet())\n\nctx = copy_context()\ndef login():\n    user.set('luis')\n    return greet()\nprint(ctx.run(login), user.get())",
++  "example_output": "hola anon\nhola ana\nhola anon\nhola luis anon",
++  "source": "Python Docs — https://docs.python.org/3/library/contextvars.html",
++  "order": 1
++}
+diff --git a/content/lessons/track03/l030405.json b/content/lessons/track03/l030405.json
+new file mode 100644
+index 0000000..3062c04
+--- /dev/null
++++ b/content/lessons/track03/l030405.json
+@@ -0,0 +1,12 @@
++{
++  "id": "l030405",
++  "skill_id": "sk030405",
++  "title_es": "TypedDict, Literal, Final y NewType: tipos que no se comprueban",
++  "title_en": "TypedDict, Literal, Final and NewType: types that are not checked",
++  "body_es": "Las construcciones de `typing` de este tema describen cómo debería ser un dato, pero el intérprete casi nunca lo comprueba. Quien vigila es el verificador estático, como mypy o pyright. El error típico del alumno es creer que anotar `year: int` o `mode: Literal[\"r\", \"w\"]` hará saltar una excepción cuando llegue otro valor. No salta. En el ejemplo, `UserId = NewType(\"UserId\", int)` parece crear una clase nueva, pero en ejecución `UserId(raw)` devuelve el mismo objeto que recibió: por eso `uid is raw` da True y su tipo sigue siendo int. La diferencia solo se aprecia en el verificador, que impide pasar un entero cualquiera donde se espera un UserId. Con `TypedDict` ocurre lo mismo: `Movie` declara las claves `title` y `year`, pero un valor de ese tipo es un diccionario corriente. Por eso asignamos \"n/a\" a `year` y el programa no se queja, y `type(m).__name__` imprime dict. Con `Literal` pasa igual: la variable `mode` guarda \"x\" aunque solo se admitan \"r\" y \"w\". `Final` y `@final` siguen la misma lógica: expresan una intención para el verificador y no bloquean nada al ejecutar. Si necesitas validar datos de verdad, escribe una comprobación explícita o usa una biblioteca de validación. Las anotaciones documentan y ayudan a las herramientas, pero no sustituyen ese código.",
++  "body_en": "The `typing` constructs in this topic describe what a piece of data should look like, but the interpreter almost never checks it. The watchdog is the static checker, such as mypy or pyright. The typical student mistake is to believe that annotating `year: int` or `mode: Literal[\"r\", \"w\"]` will raise an exception when a different value shows up. It does not. In the example, `UserId = NewType(\"UserId\", int)` looks like it creates a new class, yet at runtime `UserId(raw)` returns the very object it received: that is why `uid is raw` is True and its type is still int. The difference is only visible to the checker, which stops you from passing any plain integer where a UserId is expected. `TypedDict` works the same way: `Movie` declares the keys `title` and `year`, but a value of that type is an ordinary dictionary. So we assign \"n/a\" to `year` and the program does not complain, and `type(m).__name__` prints dict. `Literal` behaves alike: the variable `mode` holds \"x\" even though only \"r\" and \"w\" are admitted. `Final` and `@final` follow the same logic: they express an intention for the checker and block nothing while the program runs. If you need to validate data for real, write an explicit check or use a validation library. Annotations document and help tools, but they do not replace that code.",
++  "example_code": "from typing import NewType, TypedDict, Literal\n\nUserId = NewType(\"UserId\", int)\nraw = 42\nuid = UserId(raw)\nprint(uid is raw, type(uid).__name__)\n\nclass Movie(TypedDict):\n    title: str\n    year: int\n\nm: Movie = {\"title\": \"Dune\", \"year\": \"n/a\"}\nprint(type(m).__name__, m[\"year\"])\n\nmode: Literal[\"r\", \"w\"] = \"x\"\nprint(mode)",
++  "example_output": "True int\ndict n/a\nx",
++  "source": "Python Docs — https://docs.python.org/3/library/typing.html",
++  "order": 1
++}
+diff --git a/content/lessons/track03/l030701.json b/content/lessons/track03/l030701.json
+new file mode 100644
+index 0000000..6d976ef
+--- /dev/null
++++ b/content/lessons/track03/l030701.json
+@@ -0,0 +1,12 @@
++{
++  "id": "l030701",
++  "skill_id": "sk030701",
++  "title_es": "Coincidencia estructural con match/case",
++  "title_en": "Structural pattern matching with match/case",
++  "body_es": "Una sentencia match toma un valor, el sujeto, y lo contrasta con los patrones de cada bloque case, de arriba abajo. Se ejecuta solo el primer bloque que encaja y, si ninguno lo hace, el programa sigue sin más. Se parece a un switch, pero es más potente: un patrón describe la forma del dato y, a la vez, extrae partes de él en variables. Los patrones de secuencia admiten un nombre con estrella que recoge el resto de elementos, y los de mapeo ignoran las claves sobrantes. Una guarda, escrita con if tras el patrón, añade una condición que solo se evalúa cuando el patrón ya encajó y ya ligó sus nombres. Si es falsa, se prueba el siguiente case. El error típico del alumno es creer que un nombre suelto compara con una variable existente. No lo hace: es un patrón de captura, siempre tiene éxito y sobrescribe la variable. Para comparar con una constante hay que escribirla con punto, como Color.RED. Por la misma razón, un case formado solo por un nombre, o por el guion bajo, se traga todo lo que venga después, así que debe ir el último. En el ejemplo, classify recibe una orden ya partida en palabras. La primera rama combina una alternativa con | y as para recordar la dirección; la segunda usa una guarda para aceptar un solo objeto; la tercera junta el resto de palabras; y el comodín final atrapa cualquier otra cosa.",
++  "body_en": "A match statement takes a value, the subject, and tests it against the patterns of each case block, from top to bottom. Only the first block that fits is executed, and if none does, the program simply carries on. It looks like a switch, but it is more powerful: a pattern describes the shape of the data and, at the same time, pulls pieces out of it into variables. Sequence patterns accept a starred name that gathers the remaining elements, and mapping patterns ignore leftover keys. A guard, written with if after the pattern, adds a condition that is only evaluated once the pattern has fitted and has already bound its names. If it is false, the next case is tried. The typical learner mistake is to believe that a bare name compares against an existing variable. It does not: it is a capture pattern, it always succeeds and it overwrites the variable. To compare with a constant you must write it with a dot, such as Color.RED. For the same reason, a case made of just a name, or of the underscore, swallows everything that comes after it, so it has to be last. In the example, classify receives a command already split into words. The first branch combines an alternative with | and as to remember the direction; the second uses a guard to accept a single object; the third gathers the remaining words; and the final wildcard catches anything else.",
++  "example_code": "def classify(cmd):\n    match cmd.split():\n        case [\"go\", (\"north\" | \"south\") as d]:\n            return f\"move {d}\"\n        case [\"take\", item, *extra] if not extra:\n            return f\"take {item}\"\n        case [\"say\", *words]:\n            return \" \".join(words)\n        case _:\n            return \"unknown\"\nfor line in (\"go north\", \"take lamp\", \"take lamp now\", \"say hi all\", \"go up\"):\n    print(classify(line))",
++  "example_output": "move north\ntake lamp\nunknown\nhi all\nunknown",
++  "source": "Python Docs — https://docs.python.org/3/tutorial/controlflow.html",
++  "order": 1
++}
+diff --git a/content/lessons/track03/l030702.json b/content/lessons/track03/l030702.json
+new file mode 100644
+index 0000000..452938f
+--- /dev/null
++++ b/content/lessons/track03/l030702.json
+@@ -0,0 +1,12 @@
++{
++  "id": "l030702",
++  "skill_id": "sk030702",
++  "title_es": "ExceptionGroup y except*: varios errores a la vez",
++  "title_en": "ExceptionGroup and except*: several errors at once",
++  "body_es": "Cuando varias tareas fallan a la vez, lanzar solo el primer error esconde el resto. Para eso existe ExceptionGroup: se construye con un mensaje y una secuencia de excepciones ya creadas (instancias, no clases) y se lanza como cualquier otra. Sus hijos se leen en la tupla .exceptions. Si alguno no es subclase de Exception, hace falta BaseExceptionGroup, la clase más general.\n\nLa forma de tratarlo es except*. Cada cláusula except* parte el grupo en dos: lo que coincide con su tipo y lo que no. El cuerpo recibe un grupo nuevo solo con las coincidencias, de modo que la variable es siempre un grupo, incluso si había una única excepción. Lo que no coincide pasa a la cláusula siguiente, y lo que nadie atiende se vuelve a lanzar al terminar el try, otra vez empaquetado como grupo. En el ejemplo, los dos ValueError se gestionan y el KeyError sale hacia fuera, donde un except normal lo recoge; la cláusula de TypeError nunca se ejecuta porque no hay ninguno.\n\nEl error típico es tratar un except* como un except cualquiera. No se pueden mezclar ambos tipos en el mismo try, no se admite except* sin tipo y dentro de su cuerpo no valen break, continue ni return. Otro fallo habitual es creer que el try termina sin ruido cuando algo queda sin atender: el resto se propaga.\n\nPor último, add_note añade textos explicativos que se guardan en __notes__ y se muestran tras el error en el traceback, útil para anotar de dónde viene cada fallo del grupo.",
++  "body_en": "When several tasks fail at once, raising only the first error hides the others. That is what ExceptionGroup is for: you build it with a message and a sequence of exceptions that already exist (instances, not classes) and raise it like any other. Its children are read from the .exceptions tuple. If any child is not a subclass of Exception, you need BaseExceptionGroup, the more general class.\n\nThe way to handle a group is except*. Each except* clause splits the group in two: whatever matches its type and whatever does not. The body receives a new group holding only the matches, so the variable is always a group, even when there was a single exception. What does not match moves on to the next clause, and whatever nobody handles is raised again when the try ends, packed once more as a group. In the example, both ValueError items are handled and the KeyError escapes outward, where a plain except picks it up; the TypeError clause never runs because there is none.\n\nThe typical mistake is treating except* as an ordinary except. You cannot mix both kinds in the same try, except* without a type is not accepted, and inside its body break, continue and return are not allowed. Another common slip is believing the try ends quietly when something stays unhandled: the remainder propagates.\n\nFinally, add_note attaches explanatory text that is stored in __notes__ and shown after the error in the traceback, which is handy for recording where each failure in the group came from.",
++  "example_code": "def run(items):\n    try:\n        raise ExceptionGroup(\"batch\", [ValueError(i) for i in items] + [KeyError(\"k\")])\n    except* ValueError as g:\n        print(\"values:\", len(g.exceptions))\n    except* TypeError:\n        print(\"never printed\")\n\ntry:\n    run([1, 2])\nexcept ExceptionGroup as rest:\n    print(\"left:\", rest.exceptions)\n    rest.add_note(\"not handled\")\n    print(rest.__notes__)",
++  "example_output": "values: 2\nleft: (KeyError('k'),)\n['not handled']",
++  "source": "Python Docs — https://docs.python.org/3/tutorial/errors.html",
++  "order": 1
++}
+diff --git a/content/lessons/track03/l030703.json b/content/lessons/track03/l030703.json
+new file mode 100644
+index 0000000..25652c2
+--- /dev/null
++++ b/content/lessons/track03/l030703.json
+@@ -0,0 +1,12 @@
++{
++  "id": "l030703",
++  "skill_id": "sk030703",
++  "title_es": "Decimal y Fraction: aritmética exacta",
++  "title_en": "Decimal and Fraction: exact arithmetic",
++  "body_es": "Los números float se guardan en binario, así que 0.1 no es exacto y comparaciones como 0.1 + 0.2 == 0.3 salen False. El módulo decimal trabaja en base diez: Decimal('0.1') + Decimal('0.2') da justo 0.3. El error típico es construir el Decimal desde un float: Decimal(0.1) convierte con exactitud el valor binario ya impreciso y produce decenas de dígitos, por eso en el ejemplo la comparación con Decimal('0.1') sale False. Crea siempre los Decimal desde cadenas o enteros. La precisión del contexto, 28 cifras por defecto, no influye al construir un número, solo en el resultado de las operaciones. Con localcontext(prec=5) la cambias de forma temporal y, al salir del bloque, vuelve la anterior. Para dinero, quantize redondea a un número fijo de decimales; el modo por defecto, ROUND_HALF_EVEN, manda los empates exactos al dígito par. Así, 10 entre 3 queda en 3.33, mientras que 19.99 por un entero conserva sus dos decimales y da 59.97. Cuando necesitas fracciones exactas, fractions guarda numerador y denominador ya reducidos: 1/3 + 1/6 es 1/2. Fraction(1.1) arrastra el mismo error binario, pero limit_denominator() recupera la fracción simple más cercana, 11/10.",
++  "body_en": "Float numbers are stored in binary, so 0.1 is not exact and comparisons such as 0.1 + 0.2 == 0.3 come out False. The decimal module works in base ten: Decimal('0.1') + Decimal('0.2') gives exactly 0.3. The typical mistake is building a Decimal from a float: Decimal(0.1) converts the already imprecise binary value exactly and yields dozens of digits, which is why the comparison with Decimal('0.1') in the example prints False. Always create Decimal values from strings or integers. Context precision, 28 digits by default, does not matter when you build a number, only for the result of operations. With localcontext(prec=5) you change it temporarily and, on leaving the block, the previous one returns. For money, quantize rounds to a fixed number of decimals; the default mode, ROUND_HALF_EVEN, sends exact ties to the even digit. So 10 divided by 3 becomes 3.33, while 19.99 times an integer keeps its two decimals and gives 59.97. When you need exact fractions, fractions stores numerator and denominator already reduced: 1/3 + 1/6 is 1/2. Fraction(1.1) carries the same binary error, but limit_denominator() recovers the closest simple fraction, 11/10.",
++  "example_code": "from decimal import Decimal, localcontext\nfrom fractions import Fraction\n\nprint(0.1 + 0.2 == 0.3)\nprint(Decimal('0.1') + Decimal('0.2'))\nprint(Decimal(0.1) == Decimal('0.1'))\nprint(Decimal('19.99') * 3)\nprint((Decimal('10') / Decimal('3')).quantize(Decimal('0.01')))\nwith localcontext(prec=5):\n    print(Decimal(1) / Decimal(7))\nprint(Fraction(1, 3) + Fraction(1, 6))\nprint(Fraction(1.1).limit_denominator())",
++  "example_output": "False\n0.3\nFalse\n59.97\n3.33\n0.14286\n1/2\n11/10",
++  "source": "Python Docs — https://docs.python.org/3/library/decimal.html",
++  "order": 1
++}
+diff --git a/content/lessons/track03/l030704.json b/content/lessons/track03/l030704.json
+new file mode 100644
+index 0000000..882351a
+--- /dev/null
++++ b/content/lessons/track03/l030704.json
+@@ -0,0 +1,12 @@
++{
++  "id": "l030704",
++  "skill_id": "sk030704",
++  "title_es": "functools: despacho por tipo, caché de propiedades y orden total",
++  "title_en": "functools: type dispatch, cached properties and total ordering",
++  "body_es": "Las tres herramientas de esta skill resuelven problemas distintos del módulo functools. singledispatch convierte una función en genérica: la versión original queda registrada para object y, con register, añades variantes para otros tipos, ya sea indicando el tipo (`@f.register(list)`) o anotando el parámetro (`def _(x: str)`). Python elige según el tipo del primer argumento y, si no hay coincidencia exacta, recorre el orden de resolución de métodos; por eso un bool acaba en la variante de int. Un error típico es creer que la anotación list[int] filtra por contenido: en ejecución solo cuenta list. Dentro de una clase se usa singledispatchmethod, que ignora self al decidir.\n\ncached_property calcula el valor la primera vez y lo guarda en el __dict__ de la instancia con el mismo nombre. Desde ese momento es un atributo corriente: se lee sin recalcular, se puede sobrescribir y, si lo borras con del, la siguiente lectura vuelve a calcular. Por eso exige instancias con un __dict__ modificable.\n\ntotal_ordering completa los operadores de comparación: defines __eq__ y uno de los cuatro métodos de orden, y el decorador genera el resto, a cambio de algo de velocidad. El ejemplo reúne las tres piezas: imprime el resultado de dos despachos por tipo, una comparación generada y un valor cacheado que se calculó una sola vez, como muestra el contador final.",
++  "body_en": "The three tools in this skill solve different problems in the functools module. singledispatch turns a function into a generic one: the original version stays registered for object and, with register, you add variants for other types, either by naming the type (`@f.register(list)`) or by annotating the parameter (`def _(x: str)`). Python chooses by the type of the first argument and, when there is no exact match, walks the method resolution order; that is why a bool ends up in the int variant. A typical mistake is to believe the list[int] annotation filters by content: at runtime only list counts. Inside a class you use singledispatchmethod, which ignores self when deciding.\n\ncached_property computes the value the first time and stores it in the instance's __dict__ under the same name. From then on it is an ordinary attribute: it is read without recomputing, it can be overwritten and, if you delete it with del, the next read computes again. That is why it needs instances with a modifiable __dict__.\n\ntotal_ordering completes the comparison operators: you define __eq__ and one of the four ordering methods, and the decorator generates the rest, at the cost of some speed. The example brings the three pieces together: it prints the result of two type-based dispatches, a generated comparison and a cached value that was computed only once, as the final counter shows.",
++  "example_code": "from functools import singledispatch, cached_property, total_ordering\n@singledispatch\ndef size(x): return \"unknown\"\n@size.register\ndef _(x: str): return \"text\"\n@total_ordering\nclass Ver:\n    def __init__(self, n): self.n = n\n    def __eq__(self, o): return self.n == o.n\n    def __lt__(self, o): return self.n < o.n\nclass Report:\n    runs = 0\n    @cached_property\n    def total(self):\n        Report.runs += 1\n        return 42\nr = Report()\nprint(size(\"a\"), size(1), Ver(2) >= Ver(1), r.total, r.total, Report.runs)",
++  "example_output": "text unknown True 42 42 1",
++  "source": "Python Docs — https://docs.python.org/3/library/functools.html",
++  "order": 1
++}
+diff --git a/content/questions/track03_python_advanced/sk030105_37_6.json b/content/questions/track03_python_advanced/sk030105_37_6.json
+new file mode 100644
+index 0000000..25e31bb
+--- /dev/null
++++ b/content/questions/track03_python_advanced/sk030105_37_6.json
+@@ -0,0 +1,290 @@
++{
++  "questions": [
++    {
++      "id": "q030105001",
++      "skill_id": "sk030105",
++      "type": "mcq",
++      "difficulty_tier": "easy",
++      "question_es": "¿Cuál de estos tipos incorporados no admite referencias débiles ni siquiera al crear una subclase propia?",
++      "question_en": "Which of these built-in types does not support weak references even when you create your own subclass?",
++      "options_es": [
++        "`int`",
++        "`list`",
++        "`dict`",
++        "`set`"
++      ],
++      "options_en": [
++        "`int`",
++        "`list`",
++        "`dict`",
++        "`set`"
++      ],
++      "correct_index": 0,
++      "correct_answer_es": null,
++      "correct_answer_en": null,
++      "explanation_es": "`int` y `tuple` no admiten referencias débiles ni subclasificándolos. `list` y `dict` tampoco las admiten directamente, pero una subclase suya sí; y `set` las admite sin más.",
++      "explanation_en": "`int` and `tuple` do not support weak references, not even through subclassing. `list` and `dict` lack direct support too, but a subclass of either works; and `set` supports them as is.",
++      "source": "Python Docs — https://docs.python.org/3/library/weakref.html",
++      "expected_time_ms": 18000,
++      "tags": [
++        "weakref",
++        "tipos",
++        "subclases"
++      ]
++    },
++    {
++      "id": "q030105002",
++      "skill_id": "sk030105",
++      "type": "true_false",
++      "difficulty_tier": "easy",
++      "question_es": "Dos referencias débiles se pueden comparar con `==`, pero no admiten comparaciones de orden como `<`.",
++      "question_en": "Two weak references can be compared with `==`, but they do not support ordering comparisons such as `<`.",
++      "options_es": [
++        "Verdadero",
++        "Falso"
++      ],
++      "options_en": [
++        "True",
++        "False"
++      ],
++      "correct_index": 0,
++      "correct_answer_es": null,
++      "correct_answer_en": null,
++      "explanation_es": "Verdadero. Las referencias débiles admiten pruebas de igualdad, pero no de orden. Si los dos referentes siguen vivos, `==` equivale a comparar los referentes; si alguno murió, solo son iguales si son el mismo objeto de referencia.",
++      "explanation_en": "True. Weak references support equality tests but not ordering. If both referents are alive, `==` is the same as comparing the referents; if either has died, the references are equal only if they are the same reference object.",
++      "source": "Python Docs — https://docs.python.org/3/library/weakref.html",
++      "expected_time_ms": 15000,
++      "tags": [
++        "weakref",
++        "igualdad",
++        "ref"
++      ]
++    },
++    {
++      "id": "q030105003",
++      "skill_id": "sk030105",
++      "type": "mcq",
++      "difficulty_tier": "medium",
++      "question_es": "Se calculó `hash(r)` de una referencia débil `r` a un objeto hashable mientras el objeto vivía, y después el objeto se destruyó. ¿Qué devuelve `hash(r)` ahora?",
++      "question_en": "`hash(r)` was computed for a weak reference `r` to a hashable object while the object was alive, and then the object was destroyed. What does `hash(r)` return now?",
++      "options_es": [
++        "Lanza `ReferenceError`, porque el referente ya no existe",
++        "El mismo valor que devolvió cuando el objeto vivía",
++        "El hash de `None`, que es lo que devuelve `r()`",
++        "Lanza `TypeError`, porque la referencia quedó muerta"
++      ],
++      "options_en": [
++        "It raises `ReferenceError`, because the referent is gone",
++        "The same value it returned while the object was alive",
++        "The hash of `None`, which is what `r()` returns",
++        "It raises `TypeError`, because the reference is now dead"
++      ],
++      "correct_index": 1,
++      "correct_answer_es": null,
++      "correct_answer_en": null,
++      "explanation_es": "La referencia conserva el hash que ya había calculado, aunque el objeto desaparezca. El `TypeError` solo aparece si el hash se pide por primera vez después de la muerte del objeto, que no es este caso.",
++      "explanation_en": "The reference keeps the hash it already computed, even after the object disappears. The `TypeError` only appears if the hash is requested for the first time after the object died, which is not this case.",
++      "source": "Python Docs — https://docs.python.org/3/library/weakref.html",
++      "expected_time_ms": 35000,
++      "tags": [
++        "weakref",
++        "hash",
++        "ref"
++      ]
++    },
++    {
++      "id": "q030105004",
++      "skill_id": "sk030105",
++      "type": "code_output",
++      "difficulty_tier": "medium",
++      "question_es": "¿Qué imprime este código?\n\n```python\nimport weakref\n\nclass C:\n    def m(self):\n        return \"hi\"\n\nc = C()\nr1 = weakref.ref(c.m)\nr2 = weakref.WeakMethod(c.m)\nprint(r1() is None, r2()())\n```",
++      "question_en": "What does this code print?\n\n```python\nimport weakref\n\nclass C:\n    def m(self):\n        return \"hi\"\n\nc = C()\nr1 = weakref.ref(c.m)\nr2 = weakref.WeakMethod(c.m)\nprint(r1() is None, r2()())\n```",
++      "options_es": [
++        "False hi",
++        "True None",
++        "True hi",
++        "False None"
++      ],
++      "options_en": [
++        "False hi",
++        "True None",
++        "True hi",
++        "False None"
++      ],
++      "correct_index": 2,
++      "correct_answer_es": null,
++      "correct_answer_en": null,
++      "explanation_es": "El método enlazado `c.m` es efímero: nadie lo retiene, así que `weakref.ref` lo ve morir de inmediato y `r1()` es `None`. `WeakMethod` recrea el método mientras `c` viva, de modo que `r2()()` devuelve `\"hi\"`.",
++      "explanation_en": "The bound method `c.m` is ephemeral: nothing holds it, so `weakref.ref` sees it die at once and `r1()` is `None`. `WeakMethod` recreates the method while `c` lives, so `r2()()` returns `\"hi\"`.",
++      "source": "Python Docs — https://docs.python.org/3/library/weakref.html",
++      "expected_time_ms": 45000,
++      "tags": [
++        "weakref",
++        "weakmethod",
++        "metodos"
++      ]
++    },
++    {
++      "id": "q030105005",
++      "skill_id": "sk030105",
++      "type": "fill_blank_exec",
++      "difficulty_tier": "medium",
++      "question_es": "Rellena el hueco para que el programa imprima `bye` y después `False`, comprobando que el finalizador ya está muerto tras llamarlo.\n\n```python\nimport weakref\n\nclass Obj:\n    pass\n\no = Obj()\nf = weakref.finalize(o, print, \"bye\")\nf()\nprint(f.___)\ndel o\n```",
++      "question_en": "Fill in the blank so the program prints `bye` and then `False`, checking that the finalizer is already dead after being called.\n\n```python\nimport weakref\n\nclass Obj:\n    pass\n\no = Obj()\nf = weakref.finalize(o, print, \"bye\")\nf()\nprint(f.___)\ndel o\n```",
++      "options_es": null,
++      "options_en": null,
++      "correct_index": null,
++      "correct_answer_es": "bye\nFalse",
++      "correct_answer_en": "bye\nFalse",
++      "explanation_es": "Llamar al finalizador ejecuta `print(\"bye\")` y lo marca como muerto, así que `f.alive` vale `False`. Por eso el posterior `del o` no vuelve a imprimir `bye`: el callback se ejecuta como mucho una vez.",
++      "explanation_en": "Calling the finalizer runs `print(\"bye\")` and marks it dead, so `f.alive` is `False`. That is why the later `del o` does not print `bye` again: the callback runs at most once.",
++      "source": "Python Docs — https://docs.python.org/3/library/weakref.html",
++      "expected_time_ms": 45000,
++      "tags": [
++        "weakref",
++        "finalize",
++        "alive"
++      ]
++    },
++    {
++      "id": "q030105006",
++      "skill_id": "sk030105",
++      "type": "mcq",
++      "difficulty_tier": "hard",
++      "question_es": "Se usa un `weakref.proxy` a un objeto hashable como clave de un diccionario. ¿Qué ocurre?",
++      "question_en": "A `weakref.proxy` to a hashable object is used as a dictionary key. What happens?",
++      "options_es": [
++        "Funciona mientras el referente siga vivo y la entrada se borra al morir",
++        "Funciona como con el propio objeto, porque el proxy copia el hash",
++        "Falla con `TypeError`, porque el proxy no es hashable aunque el referente sí",
++        "Falla con `ReferenceError`, porque el proxy no admite comparaciones ni hashing"
++      ],
++      "options_en": [
++        "It works while the referent is alive and the entry vanishes when it dies",
++        "It works as with the object itself, because the proxy copies the hash",
++        "It fails with `TypeError`, since the proxy is unhashable though its referent is not",
++        "It fails with `ReferenceError`, because the proxy does not support comparisons or hashing"
++      ],
++      "correct_index": 2,
++      "correct_answer_es": null,
++      "correct_answer_en": null,
++      "explanation_es": "Los proxies no son hashables sea cual sea el referente, y por eso no sirven como claves. La opción de la entrada que se borra describe a `WeakKeyDictionary`, que es otra herramienta.",
++      "explanation_en": "Proxies are unhashable whatever the referent is, which is why they cannot be keys. The vanishing-entry option describes `WeakKeyDictionary`, which is a different tool.",
++      "source": "Python Docs — https://docs.python.org/3/library/weakref.html",
++      "expected_time_ms": 60000,
++      "tags": [
++        "weakref",
++        "proxy",
++        "hash"
++      ]
++    },
++    {
++      "id": "q030105007",
++      "skill_id": "sk030105",
++      "type": "mcq",
++      "difficulty_tier": "hard",
++      "question_es": "Un programa registra `weakref.finalize(obj, obj.cleanup)` para limpiar `obj` al recolectarlo, pero la limpieza nunca se ejecuta. ¿Cuál es la causa?",
++      "question_en": "A program registers `weakref.finalize(obj, obj.cleanup)` to clean up `obj` when it is collected, but the cleanup never runs. What is the cause?",
++      "options_es": [
++        "`finalize` solo acepta funciones sueltas y rechaza métodos en silencio",
++        "El método se ejecuta al registrar, no cuando se recolecta el objeto",
++        "El finalizador muere cuando `obj` pierde sus referencias fuertes",
++        "El método enlazado retiene a `obj`, que así nunca llega a recolectarse"
++      ],
++      "options_en": [
++        "`finalize` only accepts plain functions and silently rejects methods",
++        "The method runs at registration time, not when the object is collected",
++        "The finalizer dies when `obj` loses its strong references",
++        "The bound method holds `obj`, which therefore is never collected"
++      ],
++      "correct_index": 3,
++      "correct_answer_es": null,
++      "correct_answer_en": null,
++      "explanation_es": "`obj.cleanup` es un método enlazado que guarda una referencia fuerte a `obj`, y el finalizador la conserva, así que `obj` nunca se recolecta. Lo contrario de la opción del finalizador que muere: `finalize` sobrevive hasta que el objeto se recolecta.",
++      "explanation_en": "`obj.cleanup` is a bound method holding a strong reference to `obj`, and the finalizer keeps it, so `obj` is never collected. The dying-finalizer option has it backwards: `finalize` survives until the object is collected.",
++      "source": "Python Docs — https://docs.python.org/3/library/weakref.html",
++      "expected_time_ms": 70000,
++      "tags": [
++        "weakref",
++        "finalize",
++        "ciclos"
++      ]
++    },
++    {
++      "id": "q030105008",
++      "skill_id": "sk030105",
++      "type": "fill_blank_exec",
++      "difficulty_tier": "hard",
++      "question_es": "Rellena el hueco para que el programa imprima `1` y después `0`, de modo que la entrada de la caché desaparezca sola al quedar solo la referencia débil.\n\n```python\nimport weakref\n\nclass Img:\n    pass\n\ncache = weakref.WeakValueDictionary()\na = Img()\ncache[\"a\"] = a\nprint(len(cache))\n___\nprint(len(cache))\n```",
++      "question_en": "Fill in the blank so the program prints `1` and then `0`, so that the cache entry disappears by itself once only the weak reference remains.\n\n```python\nimport weakref\n\nclass Img:\n    pass\n\ncache = weakref.WeakValueDictionary()\na = Img()\ncache[\"a\"] = a\nprint(len(cache))\n___\nprint(len(cache))\n```",
++      "options_es": null,
++      "options_en": null,
++      "correct_index": null,
++      "correct_answer_es": "1\n0",
++      "correct_answer_en": "1\n0",
++      "explanation_es": "`WeakValueDictionary` no cuenta como dueño de sus valores, así que al borrar el único nombre fuerte `a` el objeto se libera y su entrada se elimina. Con un `dict` normal la longitud seguiría siendo 1.",
++      "explanation_en": "`WeakValueDictionary` is not an owner of its values, so deleting the only strong name `a` frees the object and removes its entry. With a regular `dict` the length would stay 1.",
++      "source": "Python Docs — https://docs.python.org/3/library/weakref.html",
++      "expected_time_ms": 80000,
++      "tags": [
++        "weakref",
++        "weakvaluedictionary",
++        "cache"
++      ]
++    },
++    {
++      "id": "q030105009",
++      "skill_id": "sk030105",
++      "type": "fill_blank",
++      "difficulty_tier": "medium",
++      "question_es": "Al acceder a un atributo de un `weakref.proxy` cuando su referente ya fue recolectado, se lanza la excepción ___.",
++      "question_en": "Accessing an attribute of a `weakref.proxy` after its referent has been collected raises the exception ___.",
++      "options_es": null,
++      "options_en": null,
++      "correct_index": null,
++      "correct_answer_es": "ReferenceError",
++      "correct_answer_en": "ReferenceError",
++      "explanation_es": "El proxy no devuelve `None` como hace una referencia normal al llamarla: falla con `ReferenceError` al tocar un atributo de un referente muerto. Quien espere un `None` aquí se encontrará con una excepción.",
++      "explanation_en": "Unlike a plain reference, which returns `None` when called, the proxy fails with `ReferenceError` when you touch an attribute of a dead referent. Anyone expecting a `None` here will get an exception instead.",
++      "source": "Python Docs — https://docs.python.org/3/library/weakref.html",
++      "expected_time_ms": 30000,
++      "tags": [
++        "weakref",
++        "proxy",
++        "excepciones"
++      ]
++    },
++    {
++      "id": "q030105010",
++      "skill_id": "sk030105",
++      "type": "code_output",
++      "difficulty_tier": "expert",
++      "question_es": "¿Qué imprime este código?\n\n```python\nimport weakref\n\nclass T(str):\n    pass\n\nk1, k2 = T(\"a\"), T(\"a\")\nd = weakref.WeakKeyDictionary()\nd[k1] = 1\nd[k2] = 2\nseen = (len(d), d[k2])\ndel k1\nprint(seen, len(d))\n```",
++      "question_en": "What does this code print?\n\n```python\nimport weakref\n\nclass T(str):\n    pass\n\nk1, k2 = T(\"a\"), T(\"a\")\nd = weakref.WeakKeyDictionary()\nd[k1] = 1\nd[k2] = 2\nseen = (len(d), d[k2])\ndel k1\nprint(seen, len(d))\n```",
++      "options_es": [
++        "(2, 2) 0",
++        "(1, 2) 0",
++        "(1, 2) 1",
++        "(1, 1) 0"
++      ],
++      "options_en": [
++        "(2, 2) 0",
++        "(1, 2) 0",
++        "(1, 2) 1",
++        "(1, 1) 0"
++      ],
++      "correct_index": 1,
++      "correct_answer_es": null,
++      "correct_answer_en": null,
++      "explanation_es": "`k1` y `k2` son iguales, así que la segunda asignación solo cambia el valor a 2 y conserva `k1` como clave: hay una entrada. Al hacer `del k1` muere esa clave y la entrada se borra aunque `k2` siga viva, por eso la longitud final es 0 y no 1.",
++      "explanation_en": "`k1` and `k2` are equal, so the second assignment only changes the value to 2 and keeps `k1` as the key: there is one entry. After `del k1` that key dies and the entry is removed even though `k2` is alive, so the final length is 0, not 1.",
++      "source": "Python Docs — https://docs.python.org/3/library/weakref.html",
++      "expected_time_ms": 110000,
++      "tags": [
++        "weakref",
++        "weakkeydictionary",
++        "claves"
++      ]
++    }
++  ]
++}
+diff --git a/content/questions/track03_python_advanced/sk030106_37_6.json b/content/questions/track03_python_advanced/sk030106_37_6.json
+new file mode 100644
+index 0000000..d33c0b0
+--- /dev/null
++++ b/content/questions/track03_python_advanced/sk030106_37_6.json
+@@ -0,0 +1,294 @@
++{
++  "questions": [
++    {
++      "id": "q030106001",
++      "skill_id": "sk030106",
++      "type": "mcq",
++      "difficulty_tier": "easy",
++      "question_es": "¿Qué devuelve `C.__dict__` cuando `C` es una clase?",
++      "question_en": "What does `C.__dict__` return when `C` is a class?",
++      "options_es": [
++        "Una copia del espacio de nombres de la clase que se puede editar",
++        "Una vista de solo lectura del espacio de nombres de la clase",
++        "Un diccionario con los atributos de todas las instancias de C",
++        "Una tupla con los nombres de las clases base de C"
++      ],
++      "options_en": [
++        "A copy of the class namespace that can be freely edited",
++        "A read-only view of the namespace of the class itself",
++        "A dictionary holding the attributes of every instance of C",
++        "A tuple with the names of the base classes of C"
++      ],
++      "correct_index": 1,
++      "correct_answer_es": null,
++      "correct_answer_en": null,
++      "explanation_es": "`type.__dict__` es un `mapping proxy`: una vista de solo lectura del espacio de nombres de la clase. No es una copia editable, y los atributos de cada instancia viven en el `__dict__` de esa instancia, no en el de la clase.",
++      "explanation_en": "`type.__dict__` is a `mapping proxy`: a read-only view of the class's namespace. It is not an editable copy, and the attributes of each instance live in that instance's own `__dict__`, not in the class one.",
++      "source": "Python Docs — https://docs.python.org/3/reference/datamodel.html",
++      "expected_time_ms": 18000,
++      "tags": [
++        "python",
++        "datamodel",
++        "dict",
++        "class"
++      ]
++    },
++    {
++      "id": "q030106002",
++      "skill_id": "sk030106",
++      "type": "mcq",
++      "difficulty_tier": "hard",
++      "question_es": "Una clase declara `__slots__ = ('x',)` y además escribe `x = 0` en su cuerpo para dar un valor inicial. ¿Por qué esa técnica no funciona como se espera?",
++      "question_en": "A class declares `__slots__ = ('x',)` and also writes `x = 0` in its body to give an initial value. Why does this technique not work as expected?",
++      "options_es": [
++        "El valor de clase se copia a cada instancia y luego queda congelado",
++        "Los slots solo aceptan valores asignados desde __init__",
++        "Cada slot es un descriptor de clase y el atributo lo pisaría a él",
++        "El valor inicial se descarta porque los slots se leen una sola vez"
++      ],
++      "options_en": [
++        "The class value is copied into each instance and then frozen",
++        "Slots only accept values that are assigned from __init__",
++        "Each slot is a class descriptor, so the attribute overwrites it",
++        "The initial value is discarded because slots are read only once"
++      ],
++      "correct_index": 2,
++      "correct_answer_es": null,
++      "correct_answer_en": null,
++      "explanation_es": "Los slots se implementan como descriptores en la clase, así que un atributo de clase con el mismo nombre pisaría ese descriptor. No se trata de métodos ni de copias a las instancias: el conflicto está entre dos entradas del mismo espacio de nombres de la clase.",
++      "explanation_en": "Slots are implemented as descriptors on the class, so a class attribute with the same name would overwrite that descriptor. It has nothing to do with methods or copies into instances: the clash is between two entries in the same class namespace.",
++      "source": "Python Docs — https://docs.python.org/3/reference/datamodel.html",
++      "expected_time_ms": 55000,
++      "tags": [
++        "python",
++        "slots",
++        "descriptors",
++        "class"
++      ]
++    },
++    {
++      "id": "q030106003",
++      "skill_id": "sk030106",
++      "type": "mcq",
++      "difficulty_tier": "medium",
++      "question_es": "Dentro de un método `__getattribute__` personalizado necesitas leer otros atributos de `self`. ¿Cómo evitas la recursión infinita?",
++      "question_en": "Inside a custom `__getattribute__` method you need to read other attributes of `self`. How do you avoid infinite recursion?",
++      "options_es": [
++        "Leyendo siempre a través de `self.__dict__[name]` de forma directa",
++        "Usando `getattr(self, name)`, que se salta el método personalizado",
++        "Capturando `RecursionError` y recurriendo al atributo de la clase",
++        "Llamando a `object.__getattribute__(self, name)` en la clase base"
++      ],
++      "options_en": [
++        "Always reading through `self.__dict__[name]` directly",
++        "Using `getattr(self, name)`, which skips the custom method",
++        "Catching `RecursionError` and falling back to the class attribute",
++        "Calling `object.__getattribute__(self, name)` on the base class"
++      ],
++      "correct_index": 3,
++      "correct_answer_es": null,
++      "correct_answer_en": null,
++      "explanation_es": "La implementación debe llamar al método de la clase base con el mismo nombre, por ejemplo `object.__getattribute__(self, name)`. `self.__dict__[name]` y `getattr(self, name)` vuelven a pasar por `__getattribute__` y reinician la recursión.",
++      "explanation_en": "The implementation must call the base class method of the same name, for example `object.__getattribute__(self, name)`. Both `self.__dict__[name]` and `getattr(self, name)` go through `__getattribute__` again and restart the recursion.",
++      "source": "Python Docs — https://docs.python.org/3/reference/datamodel.html",
++      "expected_time_ms": 35000,
++      "tags": [
++        "python",
++        "getattribute",
++        "recursion",
++        "datamodel"
++      ]
++    },
++    {
++      "id": "q030106004",
++      "skill_id": "sk030106",
++      "type": "mcq",
++      "difficulty_tier": "medium",
++      "question_es": "La clase `Counter` define el atributo de clase `count = 0` y no usa `__slots__`. Si `c` es una instancia y ejecutas `c.count = 5`, ¿qué ocurre?",
++      "question_en": "Class `Counter` defines the class attribute `count = 0` and does not use `__slots__`. If `c` is an instance and you run `c.count = 5`, what happens?",
++      "options_es": [
++        "Solo el diccionario de la instancia recibe `count`; la clase conserva 0",
++        "El atributo de la clase pasa a valer 5 para todas las instancias",
++        "El diccionario de la clase se actualiza y la instancia recibe una copia",
++        "Se lanza `AttributeError` porque los atributos de clase son de solo lectura"
++      ],
++      "options_en": [
++        "Only the instance dictionary receives `count`; the class keeps 0",
++        "The class attribute becomes 5 for every instance of the class",
++        "The class dictionary is updated and the instance gets a copy",
++        "`AttributeError` is raised because class attributes are read-only"
++      ],
++      "correct_index": 0,
++      "correct_answer_es": null,
++      "correct_answer_en": null,
++      "explanation_es": "Las asignaciones actualizan el diccionario de la instancia y nunca el de la clase, así que `Counter.count` sigue valiendo 0. La opción de que cambie para todas las instancias es la confusión típica con variables compartidas.",
++      "explanation_en": "Assignments update the instance's dictionary and never the class's one, so `Counter.count` still equals 0. The idea that it changes for every instance is the typical mix-up with shared variables.",
++      "source": "Python Docs — https://docs.python.org/3/reference/datamodel.html",
++      "expected_time_ms": 32000,
++      "tags": [
++        "python",
++        "instances",
++        "class-attributes",
++        "dict"
++      ]
++    },
++    {
++      "id": "q030106005",
++      "skill_id": "sk030106",
++      "type": "true_false",
++      "difficulty_tier": "medium",
++      "question_es": "Si una clase padre define `__slots__`, una subclase que no define `__slots__` propio tampoco tiene `__dict__` en sus instancias.",
++      "question_en": "If a parent class defines `__slots__`, a subclass that defines no `__slots__` of its own also has no `__dict__` on its instances.",
++      "options_es": [
++        "Verdadero",
++        "Falso"
++      ],
++      "options_en": [
++        "True",
++        "False"
++      ],
++      "correct_index": 1,
++      "correct_answer_es": null,
++      "correct_answer_en": null,
++      "explanation_es": "Falso. Los slots del padre siguen disponibles en la subclase, pero sus instancias reciben `__dict__` y `__weakref__` a menos que la subclase también defina `__slots__`.",
++      "explanation_en": "False. The parent's slots remain available in the subclass, but its instances get `__dict__` and `__weakref__` unless the subclass also defines `__slots__`.",
++      "source": "Python Docs — https://docs.python.org/3/reference/datamodel.html",
++      "expected_time_ms": 22000,
++      "tags": [
++        "python",
++        "slots",
++        "inheritance"
++      ]
++    },
++    {
++      "id": "q030106006",
++      "skill_id": "sk030106",
++      "type": "code_output",
++      "difficulty_tier": "hard",
++      "question_es": "¿Qué imprime el siguiente código?\n\n```python\nclass P:\n    __slots__ = ('x', '__dict__')\n\np = P()\np.x = 1\np.y = 2\nprint(p.x, p.y, p.__dict__)\n```",
++      "question_en": "What does the following code print?\n\n```python\nclass P:\n    __slots__ = ('x', '__dict__')\n\np = P()\np.x = 1\np.y = 2\nprint(p.x, p.y, p.__dict__)\n```",
++      "options_es": [
++        "1 2 {}",
++        "1 2 {'x': 1, 'y': 2}",
++        "1 2 {'x': 1}",
++        "1 2 {'y': 2}"
++      ],
++      "options_en": [
++        "1 2 {}",
++        "1 2 {'x': 1, 'y': 2}",
++        "1 2 {'x': 1}",
++        "1 2 {'y': 2}"
++      ],
++      "correct_index": 3,
++      "correct_answer_es": null,
++      "correct_answer_en": null,
++      "explanation_es": "Al incluir `'__dict__'` en los slots la instancia admite atributos dinámicos: `y` va al diccionario, pero `x` es un slot y se guarda fuera de él. Por eso el diccionario solo contiene `{'y': 2}`.",
++      "explanation_en": "Including `'__dict__'` in the slots lets the instance accept dynamic attributes: `y` goes into the dictionary, but `x` is a slot and is stored outside it. That is why the dictionary only holds `{'y': 2}`.",
++      "source": "Python Docs — https://docs.python.org/3/reference/datamodel.html",
++      "expected_time_ms": 60000,
++      "tags": [
++        "python",
++        "slots",
++        "dict"
++      ]
++    },
++    {
++      "id": "q030106007",
++      "skill_id": "sk030106",
++      "type": "code_output",
++      "difficulty_tier": "expert",
++      "question_es": "¿Qué imprime el siguiente código?\n\n```python\nclass T:\n    def __init__(self):\n        object.__setattr__(self, 'log', [])\n\n    def __setattr__(self, name, value):\n        self.log.append(name)\n        object.__setattr__(self, name, value * 2)\n\nt = T()\nt.a = 1\nt.b = \"x\"\nprint(t.log, t.a, t.b)\n```",
++      "question_en": "What does the following code print?\n\n```python\nclass T:\n    def __init__(self):\n        object.__setattr__(self, 'log', [])\n\n    def __setattr__(self, name, value):\n        self.log.append(name)\n        object.__setattr__(self, name, value * 2)\n\nt = T()\nt.a = 1\nt.b = \"x\"\nprint(t.log, t.a, t.b)\n```",
++      "options_es": [
++        "['a', 'b'] 1 x",
++        "['a'] 2 xx",
++        "['a', 'b'] 2 xx",
++        "['b', 'a'] 2 xx"
++      ],
++      "options_en": [
++        "['a', 'b'] 1 x",
++        "['a'] 2 xx",
++        "['a', 'b'] 2 xx",
++        "['b', 'a'] 2 xx"
++      ],
++      "correct_index": 2,
++      "correct_answer_es": null,
++      "correct_answer_en": null,
++      "explanation_es": "`__setattr__` se llama en lugar del mecanismo normal en cada asignación, así que `a` y `b` quedan registrados en ese orden. Cada valor se duplica al guardarse con `object.__setattr__`; `log` se creó en `__init__` por la misma vía para no pasar por el método propio.",
++      "explanation_en": "`__setattr__` runs instead of the normal mechanism on every assignment, so `a` and `b` are logged in that order. Each value is doubled when stored through `object.__setattr__`; `log` was created in `__init__` the same way to avoid going through the custom method.",
++      "source": "Python Docs — https://docs.python.org/3/reference/datamodel.html",
++      "expected_time_ms": 100000,
++      "tags": [
++        "python",
++        "setattr",
++        "datamodel"
++      ]
++    },
++    {
++      "id": "q030106008",
++      "skill_id": "sk030106",
++      "type": "fill_blank_exec",
++      "difficulty_tier": "hard",
++      "question_es": "Completa el hueco para que el programa imprima `3`:\n\n```python\nclass D:\n    __slots__ = {'a': 'first value', 'b': 'second value'}\n\nd = D()\nd.a = 1\nd.___ = 2\nprint(d.a + d.b)\n```",
++      "question_en": "Fill in the blank so the program prints `3`:\n\n```python\nclass D:\n    __slots__ = {'a': 'first value', 'b': 'second value'}\n\nd = D()\nd.a = 1\nd.___ = 2\nprint(d.a + d.b)\n```",
++      "options_es": null,
++      "options_en": null,
++      "correct_index": null,
++      "correct_answer_es": "3",
++      "correct_answer_en": "3",
++      "explanation_es": "Si `__slots__` es un diccionario, sus claves (`a` y `b`) son los nombres de los slots y los valores solo sirven como documentación. Falta asignar `b`, que es el atributo que luego se suma; cualquier otro nombre lanzaría `AttributeError`.",
++      "explanation_en": "When `__slots__` is a dictionary, its keys (`a` and `b`) are the slot names and the values only serve as documentation. The missing assignment is to `b`, the attribute that is added later; any other name would raise `AttributeError`.",
++      "source": "Python Docs — https://docs.python.org/3/reference/datamodel.html",
++      "expected_time_ms": 60000,
++      "tags": [
++        "python",
++        "slots",
++        "dict"
++      ]
++    },
++    {
++      "id": "q030106009",
++      "skill_id": "sk030106",
++      "type": "fill_blank_exec",
++      "difficulty_tier": "medium",
++      "question_es": "Completa el hueco para que el programa imprima `True` (la instancia admite referencias débiles):\n\n```python\nimport weakref\n\nclass B:\n    __slots__ = ('v', '___')\n\nb = B()\nprint(weakref.ref(b)() is b)\n```",
++      "question_en": "Fill in the blank so the program prints `True` (the instance supports weak references):\n\n```python\nimport weakref\n\nclass B:\n    __slots__ = ('v', '___')\n\nb = B()\nprint(weakref.ref(b)() is b)\n```",
++      "options_es": null,
++      "options_en": null,
++      "correct_index": null,
++      "correct_answer_es": "True",
++      "correct_answer_en": "True",
++      "explanation_es": "Una clase con `__slots__` no admite referencias débiles salvo que incluya `'__weakref__'` en la lista. Con otro nombre, como `'__dict__'`, `weakref.ref(b)` lanzaría `TypeError`.",
++      "explanation_en": "A class with `__slots__` does not support weak references unless it includes `'__weakref__'` in the list. With another name, such as `'__dict__'`, `weakref.ref(b)` would raise `TypeError`.",
++      "source": "Python Docs — https://docs.python.org/3/reference/datamodel.html",
++      "expected_time_ms": 45000,
++      "tags": [
++        "python",
++        "slots",
++        "weakref"
++      ]
++    },
++    {
++      "id": "q030106010",
++      "skill_id": "sk030106",
++      "type": "fill_blank",
++      "difficulty_tier": "easy",
++      "question_es": "Cuando un atributo no se encuentra en el diccionario de la instancia, la búsqueda continúa con los atributos de la ___.",
++      "question_en": "When an attribute is not found in the instance's dictionary, the search continues with the attributes of the ___.",
++      "options_es": null,
++      "options_en": null,
++      "correct_index": null,
++      "correct_answer_es": "clase",
++      "correct_answer_en": "class",
++      "explanation_es": "El diccionario de la instancia es el primer lugar donde se busca; si falla y la clase tiene un atributo con ese nombre, se usa el de la clase. No se consulta ningún diccionario global ni el módulo en este paso.",
++      "explanation_en": "The instance dictionary is the first place searched; if that fails and the class has an attribute of that name, the class one is used. No global or module dictionary is consulted at this step.",
++      "source": "Python Docs — https://docs.python.org/3/reference/datamodel.html",
++      "expected_time_ms": 20000,
++      "tags": [
++        "python",
++        "instances",
++        "lookup"
++      ]
++    }
++  ]
++}
+diff --git a/content/questions/track03_python_advanced/sk030205_37_6.json b/content/questions/track03_python_advanced/sk030205_37_6.json
+new file mode 100644
+index 0000000..de63fbb
+--- /dev/null
++++ b/content/questions/track03_python_advanced/sk030205_37_6.json
+@@ -0,0 +1,289 @@
++{
++  "questions": [
++    {
++      "id": "q030205001",
++      "skill_id": "sk030205",
++      "type": "mcq",
++      "difficulty_tier": "easy",
++      "question_es": "Creas `v = ContextVar('v', default=7)` y no llamas a `v.set` en el contexto actual. ¿Qué devuelve `v.get()`?",
++      "question_en": "You create `v = ContextVar('v', default=7)` and never call `v.set` in the current context. What does `v.get()` return?",
++      "options_es": [
++        "Lanza LookupError, porque nunca se asignó un valor",
++        "Devuelve None, porque no hay ningún valor asignado",
++        "Devuelve 7, el valor indicado al crear la variable",
++        "Devuelve 0, el valor neutro de un entero en Python"
++      ],
++      "options_en": [
++        "Raises LookupError, because no value was ever set",
++        "Returns None, because no value has been assigned to the variable",
++        "Returns 7, the value given when creating the variable",
++        "Returns 0, the neutral value of an integer in Python"
++      ],
++      "correct_index": 2,
++      "correct_answer_es": null,
++      "correct_answer_en": null,
++      "explanation_es": "Cuando el contexto actual no tiene valor, `get` devuelve el valor indicado al crear la variable, aquí 7. El `LookupError` solo aparece si no hay ni valor asignado ni valor indicado al crearla, y por eso es la opción más tentadora.",
++      "explanation_en": "When the current context holds no value, `get` returns the value given when the variable was created, here 7. `LookupError` only appears when there is neither an assigned value nor a creation-time one, which is why it is the most tempting option.",
++      "source": "Python Docs — https://docs.python.org/3/library/contextvars.html",
++      "expected_time_ms": 20000,
++      "tags": [
++        "contextvars",
++        "default",
++        "get"
++      ]
++    },
++    {
++      "id": "q030205002",
++      "skill_id": "sk030205",
++      "type": "mcq",
++      "difficulty_tier": "medium",
++      "question_es": "En el servidor de eco de la documentación, ¿para qué se guarda la dirección del cliente en una variable de contexto?",
++      "question_en": "In the documentation's echo server, why is the client address stored in a context variable?",
++      "options_es": [
++        "Para compartirla entre todas las conexiones que el servidor atiende a la vez",
++        "Para que asyncio cierre la conexión al acabar la tarea",
++        "Para convertirla en una constante global del módulo",
++        "Para leerla desde cualquier función sin pasarla como argumento"
++      ],
++      "options_en": [
++        "To share it across every connection that the server handles at once",
++        "So asyncio closes the connection when the task ends",
++        "To turn it into a module-level global constant",
++        "To read it from any function without passing it as an argument"
++      ],
++      "correct_index": 3,
++      "correct_answer_es": null,
++      "correct_answer_en": null,
++      "explanation_es": "La variable permite que cualquier función llamada mientras se atiende a ese cliente lea su dirección sin recibirla como argumento. No se comparte entre conexiones: cada tarea ve la suya, así que la opción de compartirla entre todas es justo la contraria.",
++      "explanation_en": "The variable lets any function called while handling that client read its address without receiving it as an argument. It is not shared between connections: each task sees its own, so the option about sharing it across all of them is exactly backwards.",
++      "source": "Python Docs — https://docs.python.org/3/library/contextvars.html",
++      "expected_time_ms": 35000,
++      "tags": [
++        "contextvars",
++        "asyncio",
++        "tareas"
++      ]
++    },
++    {
++      "id": "q030205003",
++      "skill_id": "sk030205",
++      "type": "mcq",
++      "difficulty_tier": "medium",
++      "question_es": "Llamas a `token = v.set(1)` y luego a `v.reset(token)`. ¿Qué dice la documentación sobre ese mismo `token`?",
++      "question_en": "You call `token = v.set(1)` and then `v.reset(token)`. What does the documentation say about that same `token`?",
++      "options_es": [
++        "Solo vale para un reset: no restablece dos veces",
++        "Sirve para tantos reset como quieras si v no cambia",
++        "Se reutiliza en cualquier hilo, pero no en la misma tarea",
++        "Queda invalidado solo si v tenía un valor inicial"
++      ],
++      "options_en": [
++        "It works for one reset only; it cannot reset twice",
++        "It serves any number of resets as long as v is unchanged",
++        "It can be reused in any thread, but not in the same task",
++        "It is invalidated only if v had an initial value"
++      ],
++      "correct_index": 0,
++      "correct_answer_es": null,
++      "correct_answer_en": null,
++      "explanation_es": "Un mismo token no puede restablecer una variable de contexto más de una vez; para volver a deshacer un cambio hace falta un token nuevo, de otro `set`. Que `v` no cambie entre medias no lo vuelve reutilizable.",
++      "explanation_en": "A single token cannot reset a context variable more than once; undoing another change needs a new token from another `set`. Leaving `v` unchanged in between does not make it reusable.",
++      "source": "Python Docs — https://docs.python.org/3/library/contextvars.html",
++      "expected_time_ms": 30000,
++      "tags": [
++        "contextvars",
++        "token",
++        "reset"
++      ]
++    },
++    {
++      "id": "q030205004",
++      "skill_id": "sk030205",
++      "type": "mcq",
++      "difficulty_tier": "hard",
++      "question_es": "¿Por qué la documentación pide crear las `ContextVar` en el nivel superior del módulo y no dentro de closures?",
++      "question_en": "Why does the documentation ask you to create `ContextVar` objects at module top level and not inside closures?",
++      "options_es": [
++        "Porque dentro de una closure la llamada a `set` falla en silencio",
++        "Porque `Context` retiene referencias fuertes a sus variables",
++        "Porque cada llamada a la closure crearía un contexto vacío nuevo",
++        "Porque `ContextVar` exige un nombre único en el programa"
++      ],
++      "options_en": [
++        "Because `set` fails silently when called inside a closure",
++        "Because Context keeps strong references to its variables",
++        "Because each closure call would create a new empty context",
++        "Because `ContextVar` needs a name unique in the program"
++      ],
++      "correct_index": 1,
++      "correct_answer_es": null,
++      "correct_answer_en": null,
++      "explanation_es": "Los objetos `Context` mantienen referencias fuertes a las variables, así que una variable creada en una closure no se recolecta como basura. El nombre es solo para depuración e introspección, por lo que no tiene que ser único.",
++      "explanation_en": "Context objects keep strong references to variables, so a variable created in a closure is not garbage collected. The name is only for debugging and introspection, so it does not have to be unique.",
++      "source": "Python Docs — https://docs.python.org/3/library/contextvars.html",
++      "expected_time_ms": 60000,
++      "tags": [
++        "contextvars",
++        "gc",
++        "closures"
++      ]
++    },
++    {
++      "id": "q030205005",
++      "skill_id": "sk030205",
++      "type": "true_false",
++      "difficulty_tier": "medium",
++      "question_es": "Intentar entrar en un contexto que ya está entrado, incluso si lo entró otro hilo, lanza `RuntimeError`.",
++      "question_en": "Trying to enter a context that has already been entered, even by another thread, raises `RuntimeError`.",
++      "options_es": [
++        "Verdadero",
++        "Falso"
++      ],
++      "options_en": [
++        "True",
++        "False"
++      ],
++      "correct_index": 0,
++      "correct_answer_es": null,
++      "correct_answer_en": null,
++      "explanation_es": "Verdadero. Un contexto activo no se puede volver a entrar mientras siga entrado, ni siquiera desde otro hilo. Sí puede reentrarse (desde cualquier hilo) una vez que se ha salido de él.",
++      "explanation_en": "True. An active context cannot be entered again while it is still entered, not even from another thread. It can be re-entered (from any thread) once it has been exited.",
++      "source": "Python Docs — https://docs.python.org/3/library/contextvars.html",
++      "expected_time_ms": 30000,
++      "tags": [
++        "context",
++        "run",
++        "runtimeerror"
++      ]
++    },
++    {
++      "id": "q030205006",
++      "skill_id": "sk030205",
++      "type": "code_output",
++      "difficulty_tier": "hard",
++      "question_es": "¿Qué imprime este código?\n\n```python\nfrom contextvars import ContextVar, Token\n\nv = ContextVar('v', default='base')\nt = v.set('a')\nv.set('b')\nv.reset(t)\nprint(v.get(), t.old_value is Token.MISSING)\n```",
++      "question_en": "What does this code print?\n\n```python\nfrom contextvars import ContextVar, Token\n\nv = ContextVar('v', default='base')\nt = v.set('a')\nv.set('b')\nv.reset(t)\nprint(v.get(), t.old_value is Token.MISSING)\n```",
++      "options_es": [
++        "base True",
++        "b False",
++        "a False",
++        "base False"
++      ],
++      "options_en": [
++        "base True",
++        "b False",
++        "a False",
++        "base False"
++      ],
++      "correct_index": 0,
++      "correct_answer_es": null,
++      "correct_answer_en": null,
++      "explanation_es": "`reset(t)` devuelve la variable al valor que tenía antes del `set` que creó `t`, y entonces no tenía ninguno (`old_value` es `Token.MISSING`), así que `get` devuelve `'base'`. El `'b'` intermedio no cuenta, y `'a'` es el valor que `t` deshace.",
++      "explanation_en": "`reset(t)` returns the variable to the value it had before the `set` that created `t`, and it had none then (`old_value` is `Token.MISSING`), so `get` returns `'base'`. The intermediate `'b'` does not matter, and `'a'` is the value `t` undoes.",
++      "source": "Python Docs — https://docs.python.org/3/library/contextvars.html",
++      "expected_time_ms": 60000,
++      "tags": [
++        "contextvars",
++        "token",
++        "missing"
++      ]
++    },
++    {
++      "id": "q030205007",
++      "skill_id": "sk030205",
++      "type": "code_output",
++      "difficulty_tier": "expert",
++      "question_es": "¿Qué imprime este código?\n\n```python\nfrom contextvars import ContextVar, copy_context\n\nv = ContextVar('v', default=0)\nv.set(1)\nctx = copy_context()\n\ndef bump():\n    v.set(v.get() + 10)\n    return v.get()\n\nprint(ctx.run(bump), v.get(), ctx[v])\n```",
++      "question_en": "What does this code print?\n\n```python\nfrom contextvars import ContextVar, copy_context\n\nv = ContextVar('v', default=0)\nv.set(1)\nctx = copy_context()\n\ndef bump():\n    v.set(v.get() + 10)\n    return v.get()\n\nprint(ctx.run(bump), v.get(), ctx[v])\n```",
++      "options_es": [
++        "11 11 11",
++        "11 1 1",
++        "1 1 11",
++        "11 1 11"
++      ],
++      "options_en": [
++        "11 11 11",
++        "11 1 1",
++        "1 1 11",
++        "11 1 11"
++      ],
++      "correct_index": 3,
++      "correct_answer_es": null,
++      "correct_answer_en": null,
++      "explanation_es": "`bump` corre dentro de `ctx`, una copia: ahí `v` pasa de 1 a 11, por eso `run` devuelve 11 y `ctx[v]` vale 11. Fuera de `ctx` el contexto actual sigue con 1, así que `v.get()` imprime 1.",
++      "explanation_en": "`bump` runs inside `ctx`, a copy: there `v` goes from 1 to 11, so `run` returns 11 and `ctx[v]` is 11. Outside `ctx` the current context still holds 1, so `v.get()` prints 1.",
++      "source": "Python Docs — https://docs.python.org/3/library/contextvars.html",
++      "expected_time_ms": 100000,
++      "tags": [
++        "contextvars",
++        "copy_context",
++        "run"
++      ]
++    },
++    {
++      "id": "q030205008",
++      "skill_id": "sk030205",
++      "type": "fill_blank_exec",
++      "difficulty_tier": "hard",
++      "question_es": "Completa el hueco para que el programa imprima `x y`. La copia del contexto conserva el valor que tenía al copiarse.\n\n```python\nfrom contextvars import ContextVar, copy_context\n\nv = ContextVar('v')\nv.set('x')\nctx = copy_context()\nv.set('y')\nprint(ctx[___], v.get())\n```",
++      "question_en": "Fill in the blank so the program prints `x y`. The context copy keeps the value it had when it was copied.\n\n```python\nfrom contextvars import ContextVar, copy_context\n\nv = ContextVar('v')\nv.set('x')\nctx = copy_context()\nv.set('y')\nprint(ctx[___], v.get())\n```",
++      "options_es": null,
++      "options_en": null,
++      "correct_index": null,
++      "correct_answer_es": "x y",
++      "correct_answer_en": "x y",
++      "explanation_es": "`ctx` es una copia tomada cuando `v` valía `'x'`, y se consulta con `ctx[v]`; el `set('y')` posterior solo afecta al contexto actual. Poner `'v'` entre comillas fallaría: se indexa con la variable, no con su nombre.",
++      "explanation_en": "`ctx` is a copy taken when `v` held `'x'`, and it is queried with `ctx[v]`; the later `set('y')` only affects the current context. Putting `'v'` in quotes would fail: you index with the variable, not with its name.",
++      "source": "Python Docs — https://docs.python.org/3/library/contextvars.html",
++      "expected_time_ms": 70000,
++      "tags": [
++        "contextvars",
++        "context",
++        "mapping"
++      ]
++    },
++    {
++      "id": "q030205009",
++      "skill_id": "sk030205",
++      "type": "fill_blank_exec",
++      "difficulty_tier": "medium",
++      "question_es": "Completa el hueco para que el programa imprima `none`. Se consulta un contexto vacío y debe devolverse el segundo argumento sin lanzar `KeyError`.\n\n```python\nfrom contextvars import ContextVar, Context\n\nv = ContextVar('v', default='dflt')\nctx = Context()\nprint(ctx.___(v, 'none'))\n```",
++      "question_en": "Fill in the blank so the program prints `none`. An empty context is queried and must return the second argument without raising `KeyError`.\n\n```python\nfrom contextvars import ContextVar, Context\n\nv = ContextVar('v', default='dflt')\nctx = Context()\nprint(ctx.___(v, 'none'))\n```",
++      "options_es": null,
++      "options_en": null,
++      "correct_index": null,
++      "correct_answer_es": "none",
++      "correct_answer_en": "none",
++      "explanation_es": "`Context.get(var, default)` devuelve el segundo argumento cuando la variable no tiene valor en ese contexto. El valor por defecto de `ContextVar` no interviene aquí, y `ctx[v]` lanzaría `KeyError`.",
++      "explanation_en": "`Context.get(var, default)` returns the second argument when the variable has no value in that context. The `ContextVar` default does not come into play here, and `ctx[v]` would raise `KeyError`.",
++      "source": "Python Docs — https://docs.python.org/3/library/contextvars.html",
++      "expected_time_ms": 42000,
++      "tags": [
++        "contextvars",
++        "context",
++        "get"
++      ]
++    },
++    {
++      "id": "q030205010",
++      "skill_id": "sk030205",
++      "type": "fill_blank",
++      "difficulty_tier": "easy",
++      "question_es": "Las variables de contexto funcionan en el módulo ___ sin ninguna configuración adicional.",
++      "question_en": "Context variables work in the ___ module without any extra configuration.",
++      "options_es": null,
++      "options_en": null,
++      "correct_index": null,
++      "correct_answer_es": "asyncio",
++      "correct_answer_en": "asyncio",
++      "explanation_es": "La documentación indica que `asyncio` las soporta de forma nativa. Por eso cada tarea puede tener sus propios valores sin pasar nada a mano.",
++      "explanation_en": "The documentation says `asyncio` supports them natively. That is why each task can have its own values without passing anything by hand.",
++      "source": "Python Docs — https://docs.python.org/3/library/contextvars.html",
++      "expected_time_ms": 20000,
++      "tags": [
++        "contextvars",
++        "asyncio"
++      ]
++    }
++  ]
++}
+diff --git a/content/questions/track03_python_advanced/sk030405_37_6.json b/content/questions/track03_python_advanced/sk030405_37_6.json
+new file mode 100644
+index 0000000..2eab4a4
+--- /dev/null
++++ b/content/questions/track03_python_advanced/sk030405_37_6.json
+@@ -0,0 +1,290 @@
++{
++  "questions": [
++    {
++      "id": "q030405001",
++      "skill_id": "sk030405",
++      "type": "mcq",
++      "difficulty_tier": "easy",
++      "question_es": "Con `UserId = NewType('UserId', int)`, ¿qué valor produce en ejecución la expresión `UserId(524313)`?",
++      "question_en": "Given `UserId = NewType('UserId', int)`, what value does the expression `UserId(524313)` produce at runtime?",
++      "options_es": [
++        "Una instancia nueva de UserId que guarda el valor 524313",
++        "Una subclase de int creada al vuelo con el valor 524313",
++        "Un TypeError, porque 524313 todavía no es un UserId",
++        "El propio entero 524313, devuelto exactamente como llegó"
++      ],
++      "options_en": [
++        "A new UserId instance that stores the value 524313",
++        "A subclass of int created on the fly with the value 524313",
++        "A TypeError, because 524313 is not yet a UserId",
++        "The integer 524313 itself, returned exactly as it arrived"
++      ],
++      "correct_index": 3,
++      "correct_answer_es": null,
++      "correct_answer_en": null,
++      "explanation_es": "En ejecución `UserId` es un objeto llamable que devuelve su argumento tal cual, así que el resultado es el mismo int. La distinción entre UserId e int solo existe para el verificador estático; no se crea ninguna clase ni se lanza ningún error por pasar un entero cualquiera.",
++      "explanation_en": "At runtime `UserId` is a callable that hands back its argument as it is, so the result is the very same int. The difference between UserId and int exists only for the static checker; no class is created and passing a plain integer raises no error.",
++      "source": "Python Docs — https://docs.python.org/3/library/typing.html",
++      "expected_time_ms": 20000,
++      "tags": [
++        "newtype",
++        "typing",
++        "runtime"
++      ]
++    },
++    {
++      "id": "q030405002",
++      "skill_id": "sk030405",
++      "type": "mcq",
++      "difficulty_tier": "hard",
++      "question_es": "Desde Python 3.11, `@final` intenta poner un atributo en el objeto decorado. ¿Qué comprobación en ejecución permite saber si un objeto `obj` fue marcado con `@final`?",
++      "question_en": "Since Python 3.11, `@final` tries to set an attribute on the decorated object. Which runtime check tells you whether an object `obj` was marked with `@final`?",
++      "options_es": [
++        "`getattr(obj, \"__final__\", False)`",
++        "`issubclass(type(obj), typing.Final)`",
++        "`hasattr(obj, \"__final_class__\")`",
++        "`obj.__annotations__.get(\"final\", 0)`"
++      ],
++      "options_en": [
++        "`getattr(obj, \"__final__\", False)`",
++        "`issubclass(type(obj), typing.Final)`",
++        "`hasattr(obj, \"__final_class__\")`",
++        "`obj.__annotations__.get(\"final\", 0)`"
++      ],
++      "correct_index": 0,
++      "correct_answer_es": null,
++      "correct_answer_en": null,
++      "explanation_es": "El decorador deja `__final__ = True` en el objeto, y `getattr` con valor por defecto False evita un AttributeError en los objetos sin marcar. `Final` es una construcción para anotar nombres, no una clase de la que se herede ni un marcador que se consulte con issubclass.",
++      "explanation_en": "The decorator leaves `__final__ = True` on the object, and `getattr` with a False fallback avoids an AttributeError on unmarked objects. `Final` is a construct for annotating names, not a base class and not a marker you can query with issubclass.",
++      "source": "Python Docs — https://docs.python.org/3/library/typing.html",
++      "expected_time_ms": 60000,
++      "tags": [
++        "final",
++        "typing",
++        "introspection"
++      ]
++    },
++    {
++      "id": "q030405003",
++      "skill_id": "sk030405",
++      "type": "mcq",
++      "difficulty_tier": "medium",
++      "question_es": "Dada esta definición, ¿qué claves contiene `Point.__required_keys__`?\n\n```python\nclass Point(TypedDict, total=False):\n    x: Required[int]\n    y: int\n```",
++      "question_en": "Given this definition, which keys does `Point.__required_keys__` contain?\n\n```python\nclass Point(TypedDict, total=False):\n    x: Required[int]\n    y: int\n```",
++      "options_es": [
++        "Ninguna, porque total=False anula Required en todas las claves",
++        "Solo x; la clave y sigue siendo opcional por culpa de total=False",
++        "x e y, porque Required prevalece sobre total=False en toda la clase",
++        "Ninguna, porque en ejecución el atributo siempre sale vacío"
++      ],
++      "options_en": [
++        "None, because total=False overrides Required on every key",
++        "Only x; the key y stays optional because of the total=False setting",
++        "Both x and y, because Required wins over total=False in the whole class",
++        "None, because at runtime the attribute always comes out empty"
++      ],
++      "correct_index": 1,
++      "correct_answer_es": null,
++      "correct_answer_en": null,
++      "explanation_es": "`Required` marca la clave concreta como obligatoria aunque la clase tenga total=False, y las demás siguen la totalidad de la clase, así que y queda opcional. No es que Required afecte a toda la clase: solo toca la clave que anota.",
++      "explanation_en": "`Required` marks that one key as mandatory even though the class has total=False, and the other keys follow the class totality, so y stays optional. Required does not affect the whole class: it only touches the key it annotates.",
++      "source": "Python Docs — https://docs.python.org/3/library/typing.html",
++      "expected_time_ms": 35000,
++      "tags": [
++        "typeddict",
++        "required",
++        "typing"
++      ]
++    },
++    {
++      "id": "q030405004",
++      "skill_id": "sk030405",
++      "type": "mcq",
++      "difficulty_tier": "hard",
++      "question_es": "Un programa evalúa `Literal[3.5]` en ejecución, aunque los verificadores solo esperan valores literales admitidos. ¿Qué hace el intérprete?",
++      "question_en": "A program evaluates `Literal[3.5]` at runtime, even though type checkers only expect supported literal values. What does the interpreter do?",
++      "options_es": [
++        "Lanza TypeError porque solo valen int, str, bool y None",
++        "Lanza SyntaxError al compilar porque 3.5 no es un literal válido",
++        "Construye el Literal sin error; solo un verificador objetaría",
++        "Trunca el decimal y construye Literal[3] sin avisar al programa"
++      ],
++      "options_en": [
++        "Raises TypeError because only int, str, bool and None are valid",
++        "Raises SyntaxError at compile time because 3.5 is not a valid literal",
++        "Builds the Literal without complaint; only a checker might object",
++        "Truncates the decimal and builds Literal[3] without warning the program"
++      ],
++      "correct_index": 2,
++      "correct_answer_es": null,
++      "correct_answer_en": null,
++      "explanation_es": "En ejecución se admite un valor arbitrario como argumento de `Literal[...]`; las restricciones las pueden imponer los verificadores. Por eso no hay TypeError ni SyntaxError: 3.5 es una expresión normal y el objeto se crea con ese mismo valor.",
++      "explanation_en": "At runtime an arbitrary value is accepted as an argument of `Literal[...]`; any restrictions are up to the type checkers. That is why there is no TypeError or SyntaxError: 3.5 is an ordinary expression and the object is built with that very value.",
++      "source": "Python Docs — https://docs.python.org/3/library/typing.html",
++      "expected_time_ms": 55000,
++      "tags": [
++        "literal",
++        "typing",
++        "runtime"
++      ]
++    },
++    {
++      "id": "q030405005",
++      "skill_id": "sk030405",
++      "type": "true_false",
++      "difficulty_tier": "medium",
++      "question_es": "Verdadero o falso: al declarar `MAX_SIZE: Final = 9000`, Python lanza un error en ejecución en cuanto el programa reasigna `MAX_SIZE`.",
++      "question_en": "True or false: after declaring `MAX_SIZE: Final = 9000`, Python raises an error at runtime as soon as the program reassigns `MAX_SIZE`.",
++      "options_es": [
++        "Verdadero",
++        "Falso"
++      ],
++      "options_en": [
++        "True",
++        "False"
++      ],
++      "correct_index": 1,
++      "correct_answer_es": null,
++      "correct_answer_en": null,
++      "explanation_es": "Falso. `Final` solo informa al verificador estático, que marcaría la reasignación; el intérprete ejecuta `MAX_SIZE += 1` sin protestar. Creer lo contrario es confundir una anotación con una constante protegida.",
++      "explanation_en": "False. `Final` only informs the static checker, which would flag the reassignment; the interpreter runs `MAX_SIZE += 1` without complaint. Believing otherwise confuses an annotation with a protected constant.",
++      "source": "Python Docs — https://docs.python.org/3/library/typing.html",
++      "expected_time_ms": 30000,
++      "tags": [
++        "final",
++        "typing",
++        "runtime"
++      ]
++    },
++    {
++      "id": "q030405006",
++      "skill_id": "sk030405",
++      "type": "code_output",
++      "difficulty_tier": "medium",
++      "question_es": "¿Qué imprime este código?\n\n```python\nfrom typing import TypedDict\n\nclass Point(TypedDict):\n    x: int\n    y: int\n\np = Point(x=1, y=\"two\")\nprint(p, type(p).__name__)\n```",
++      "question_en": "What does this code print?\n\n```python\nfrom typing import TypedDict\n\nclass Point(TypedDict):\n    x: int\n    y: int\n\np = Point(x=1, y=\"two\")\nprint(p, type(p).__name__)\n```",
++      "options_es": [
++        "{'x': 1, 'y': 'two'} Point",
++        "{'x': 1, 'y': 'two'} dict",
++        "{'x': 1, 'y': 2} dict",
++        "Point(x=1, y='two') dict"
++      ],
++      "options_en": [
++        "{'x': 1, 'y': 'two'} Point",
++        "{'x': 1, 'y': 'two'} dict",
++        "{'x': 1, 'y': 2} dict",
++        "Point(x=1, y='two') dict"
++      ],
++      "correct_index": 1,
++      "correct_answer_es": null,
++      "correct_answer_en": null,
++      "explanation_es": "Las instancias de un TypedDict son diccionarios corrientes: `Point(...)` devuelve un dict y nadie comprueba que `y` sea int. La opción con `Point` al final confunde la clase declarada con el tipo real del objeto.",
++      "explanation_en": "TypedDict instances are plain dictionaries: `Point(...)` returns a dict and nobody checks that `y` is an int. The option ending in `Point` mixes up the declared class with the real type of the object.",
++      "source": "Python Docs — https://docs.python.org/3/library/typing.html",
++      "expected_time_ms": 45000,
++      "tags": [
++        "typeddict",
++        "runtime",
++        "dict"
++      ]
++    },
++    {
++      "id": "q030405007",
++      "skill_id": "sk030405",
++      "type": "code_output",
++      "difficulty_tier": "expert",
++      "question_es": "¿Qué imprime este código?\n\n```python\nfrom typing import Literal\n\ntype A = Literal[1, 2]\nprint(Literal[Literal[1, 2], 3] == Literal[1, 2, 3], Literal[A, 3] == Literal[1, 2, 3])\n```",
++      "question_en": "What does this code print?\n\n```python\nfrom typing import Literal\n\ntype A = Literal[1, 2]\nprint(Literal[Literal[1, 2], 3] == Literal[1, 2, 3], Literal[A, 3] == Literal[1, 2, 3])\n```",
++      "options_es": [
++        "True False",
++        "True True",
++        "False False",
++        "False True"
++      ],
++      "options_en": [
++        "True False",
++        "True True",
++        "False False",
++        "False True"
++      ],
++      "correct_index": 0,
++      "correct_answer_es": null,
++      "correct_answer_en": null,
++      "explanation_es": "Los `Literal` anidados se aplanan, así que la primera comparación es True. Pero `A` es un alias creado con `type`, y los Literal que lo referencian no se aplanan para no forzar la evaluación del alias, de modo que la segunda comparación es False.",
++      "explanation_en": "Nested `Literal` types are flattened, so the first comparison is True. But `A` is an alias made with `type`, and Literals that reference it are not flattened so the alias is not forced to evaluate, which makes the second comparison False.",
++      "source": "Python Docs — https://docs.python.org/3/library/typing.html",
++      "expected_time_ms": 100000,
++      "tags": [
++        "literal",
++        "typing",
++        "alias"
++      ]
++    },
++    {
++      "id": "q030405008",
++      "skill_id": "sk030405",
++      "type": "fill_blank_exec",
++      "difficulty_tier": "medium",
++      "question_es": "Rellena el hueco para que el programa imprima `int`, el tipo en el que se basa el NewType.\n\n```python\nfrom typing import NewType\n\nUserId = NewType('UserId', int)\nprint(UserId.___.__name__)\n```",
++      "question_en": "Fill in the blank so the program prints `int`, the type the NewType is based on.\n\n```python\nfrom typing import NewType\n\nUserId = NewType('UserId', int)\nprint(UserId.___.__name__)\n```",
++      "options_es": null,
++      "options_en": null,
++      "correct_index": null,
++      "correct_answer_es": "int",
++      "correct_answer_en": "int",
++      "explanation_es": "`__supertype__` guarda el tipo del que parte el NewType, aquí int, y `__name__` da su nombre. Atributos como `__module__` devolverían una cadena o el nombre del módulo, no el tipo base.",
++      "explanation_en": "`__supertype__` holds the type the NewType is based on, here int, and `__name__` gives its name. Attributes such as `__module__` would give a string or the module name, not the base type.",
++      "source": "Python Docs — https://docs.python.org/3/library/typing.html",
++      "expected_time_ms": 42000,
++      "tags": [
++        "newtype",
++        "introspection",
++        "typing"
++      ]
++    },
++    {
++      "id": "q030405009",
++      "skill_id": "sk030405",
++      "type": "fill_blank_exec",
++      "difficulty_tier": "hard",
++      "question_es": "Rellena el hueco para que el programa imprima `False True`.\n\n```python\nfrom typing import TypedDict\n\nclass Base(TypedDict, total=False):\n    x: int\n\nclass Child(Base, total=___):\n    y: int\n\nprint(Base.__total__, Child.__total__)\n```",
++      "question_en": "Fill in the blank so the program prints `False True`.\n\n```python\nfrom typing import TypedDict\n\nclass Base(TypedDict, total=False):\n    x: int\n\nclass Child(Base, total=___):\n    y: int\n\nprint(Base.__total__, Child.__total__)\n```",
++      "options_es": null,
++      "options_en": null,
++      "correct_index": null,
++      "correct_answer_es": "False True",
++      "correct_answer_en": "False True",
++      "explanation_es": "`__total__` refleja solo el argumento `total` de la propia clase: Base lo fija a False, y Child no hereda ese valor, así que hay que indicarle `total=True` para obtener True. Pensar que Child arrastra el False de Base lleva a dejar el hueco como False.",
++      "explanation_en": "`__total__` reflects only the `total` argument of the class itself: Base sets it to False, and Child does not inherit that value, so you need `total=True` to get True. Assuming Child carries Base's False along leads to filling the blank with False.",
++      "source": "Python Docs — https://docs.python.org/3/library/typing.html",
++      "expected_time_ms": 70000,
++      "tags": [
++        "typeddict",
++        "total",
++        "introspection"
++      ]
++    },
++    {
++      "id": "q030405010",
++      "skill_id": "sk030405",
++      "type": "fill_blank",
++      "difficulty_tier": "easy",
++      "question_es": "Para indicar a un verificador de tipos que un método no puede sobrescribirse en una subclase, se decora con `@___`.",
++      "question_en": "To tell a type checker that a method cannot be overridden in a subclass, you decorate it with `@___`.",
++      "options_es": null,
++      "options_en": null,
++      "correct_index": null,
++      "correct_answer_es": "final",
++      "correct_answer_en": "final",
++      "explanation_es": "El decorador `@final` marca un método como no sobrescribible, o una clase como no heredable, ante el verificador. No lo confundas con `Final`, que se usa en anotaciones de nombres.",
++      "explanation_en": "The `@final` decorator marks a method as non-overridable, or a class as non-subclassable, for the checker. Do not confuse it with `Final`, which is used in name annotations.",
++      "source": "Python Docs — https://docs.python.org/3/library/typing.html",
++      "expected_time_ms": 20000,
++      "tags": [
++        "final",
++        "decorator",
++        "typing"
++      ]
++    }
++  ]
++}
+diff --git a/content/questions/track03_python_advanced/sk030701_37_6.json b/content/questions/track03_python_advanced/sk030701_37_6.json
+new file mode 100644
+index 0000000..d096ad1
+--- /dev/null
++++ b/content/questions/track03_python_advanced/sk030701_37_6.json
+@@ -0,0 +1,290 @@
++{
++  "questions": [
++    {
++      "id": "q030701001",
++      "skill_id": "sk030701",
++      "type": "mcq",
++      "difficulty_tier": "easy",
++      "question_es": "Un valor del sujeto encaja con los patrones de tres bloques `case` distintos, ninguno con guarda. ¿Cuántos de esos bloques se ejecutan?",
++      "question_en": "A subject value fits the patterns of three different `case` blocks, none of them with a guard. How many of those blocks run?",
++      "options_es": [
++        "Solo el primero que encaja, de arriba abajo",
++        "Los tres, en el orden en que están escritos",
++        "Solo el último que encaja, que sustituye a los anteriores",
++        "El más específico, esté donde esté en la lista"
++      ],
++      "options_en": [
++        "Only the first one that matches, from top to bottom",
++        "All three, in the order they are written",
++        "Only the last one that matches, replacing the earlier ones",
++        "The most specific one, wherever it sits in the list"
++      ],
++      "correct_index": 0,
++      "correct_answer_es": null,
++      "correct_answer_en": null,
++      "explanation_es": "Un `match` prueba los patrones en orden y ejecuta únicamente el primero que encaja; el resto se descarta aunque también encajara. Por eso el orden importa: un patrón general colocado arriba tapa a los específicos de abajo, que es lo contrario de elegir el más específico.",
++      "explanation_en": "A `match` tries the patterns in order and runs only the first one that matches; the rest are skipped even if they would also fit. That is why order matters: a general pattern placed on top hides the specific ones below it, the opposite of picking the most specific.",
++      "source": "Python Docs — https://docs.python.org/3/tutorial/controlflow.html",
++      "expected_time_ms": 20000,
++      "tags": [
++        "match",
++        "case",
++        "orden"
++      ]
++    },
++    {
++      "id": "q030701002",
++      "skill_id": "sk030701",
++      "type": "mcq",
++      "difficulty_tier": "medium",
++      "question_es": "Se escribe `case otro:` antes de un `case 404:` en el mismo `match`. ¿Qué ocurre?",
++      "question_en": "A `case other:` is written before a `case 404:` in the same `match`. What happens?",
++      "options_es": [
++        "Nada raro: Python prueba todos los casos y ejecuta el más concreto",
++        "Es un SyntaxError: un caso que siempre encaja debe ir el último",
++        "Se ejecuta, pero `otro` queda sin valor hasta que se prueba 404",
++        "Solo se permite si se cambia `otro` por el comodín `_`"
++      ],
++      "options_en": [
++        "Nothing odd: Python tries every case and runs the most specific one",
++        "It is a SyntaxError: a case that always matches must come last",
++        "It runs, but `other` stays unset until 404 has been tried",
++        "It is only allowed if `other` is replaced by the wildcard `_`"
++      ],
++      "correct_index": 1,
++      "correct_answer_es": null,
++      "correct_answer_en": null,
++      "explanation_es": "Un nombre suelto es un patrón de captura y siempre tiene éxito, así que forma un bloque irrefutable, y solo puede haber uno y al final. Python lo rechaza al compilar con un SyntaxError porque los casos posteriores serían inalcanzables; el comodín `_` está sujeto a la misma regla.",
++      "explanation_en": "A bare name is a capture pattern and always succeeds, so it forms an irrefutable block, and there can be only one, placed last. Python rejects it at compile time with a SyntaxError because the later cases would be unreachable; the wildcard `_` is subject to the same rule.",
++      "source": "Python Docs — https://docs.python.org/3/reference/compound_stmts.html",
++      "expected_time_ms": 30000,
++      "tags": [
++        "match",
++        "irrefutable",
++        "captura"
++      ]
++    },
++    {
++      "id": "q030701003",
++      "skill_id": "sk030701",
++      "type": "mcq",
++      "difficulty_tier": "hard",
++      "question_es": "En un patrón OR como `P1 | P2`, ¿qué condición deben cumplir los subpatrones?",
++      "question_en": "In an OR pattern such as `P1 | P2`, what condition must the subpatterns meet?",
++      "options_es": [
++        "Todos deben ser literales, porque un nombre no cabe en un patrón OR",
++        "Deben ordenarse del más general al más específico",
++        "Todos deben ligar exactamente el mismo conjunto de nombres",
++        "Cada uno debe llevar su propia guarda `if`"
++      ],
++      "options_en": [
++        "All must be literals, because a name cannot appear in an OR pattern",
++        "They must be ordered from the most general to the most specific",
++        "All of them must bind exactly the same set of names",
++        "Each one must carry its own `if` guard"
++      ],
++      "correct_index": 2,
++      "correct_answer_es": null,
++      "correct_answer_en": null,
++      "explanation_es": "Si una alternativa ligara `x` y otra ligara `y`, tras el match no se sabría qué nombre existe; por eso `(x, 0) | (0, y)` da SyntaxError. Los nombres sí caben en un OR (por ejemplo `[x] | x`), y la guarda es única, va al final del `case`, no por alternativa.",
++      "explanation_en": "If one alternative bound `x` and another bound `y`, it would be unclear after the match which name exists; that is why `(x, 0) | (0, y)` raises SyntaxError. Names are allowed inside an OR (for example `[x] | x`), and the guard is single, placed at the end of the `case`, not per alternative.",
++      "source": "Python Docs — https://docs.python.org/3/reference/compound_stmts.html",
++      "expected_time_ms": 55000,
++      "tags": [
++        "match",
++        "or",
++        "binding"
++      ]
++    },
++    {
++      "id": "q030701004",
++      "skill_id": "sk030701",
++      "type": "mcq",
++      "difficulty_tier": "hard",
++      "question_es": "Se evalúa `match \"ab\":` con el bloque `case [a, b]:`. ¿Qué ocurre?",
++      "question_en": "`match \"ab\":` is evaluated against the block `case [a, b]:`. What happens?",
++      "options_es": [
++        "Encaja y liga `a` a \"a\" y `b` a \"b\", pues una cadena es una secuencia de letras",
++        "Lanza TypeError porque una cadena no se puede desempaquetar en un case",
++        "Solo encaja si el patrón se escribe con paréntesis, `case (a, b)`",
++        "No encaja: str, bytes y bytearray nunca satisfacen un patrón de secuencia"
++      ],
++      "options_en": [
++        "It matches and binds `a` to \"a\" and `b` to \"b\", since a string is a sequence of letters",
++        "It raises TypeError because a string cannot be unpacked in a case",
++        "It only matches if the pattern is written with parentheses, `case (a, b)`",
++        "It does not match: str, bytes and bytearray never satisfy a sequence pattern"
++      ],
++      "correct_index": 3,
++      "correct_answer_es": null,
++      "correct_answer_en": null,
++      "explanation_es": "Aunque una cadena de dos letras se desempaquetaría con `a, b = \"ab\"`, los patrones de secuencia excluyen expresamente str, bytes y bytearray, y el patrón simplemente falla. Los corchetes y los paréntesis son equivalentes, así que cambiar uno por otro no cambia nada, y no se lanza ninguna excepción.",
++      "explanation_en": "Although a two-letter string would unpack with `a, b = \"ab\"`, sequence patterns expressly exclude str, bytes and bytearray, and the pattern simply fails. Square brackets and parentheses are equivalent, so swapping one for the other changes nothing, and no exception is raised.",
++      "source": "Python Docs — https://docs.python.org/3/reference/compound_stmts.html",
++      "expected_time_ms": 60000,
++      "tags": [
++        "match",
++        "secuencias",
++        "str"
++      ]
++    },
++    {
++      "id": "q030701005",
++      "skill_id": "sk030701",
++      "type": "true_false",
++      "difficulty_tier": "easy",
++      "question_es": "Si un patrón de mapeo repite una clave literal, por ejemplo `{\"a\": 1, \"a\": 2}`, Python lanza un SyntaxError.",
++      "question_en": "If a mapping pattern repeats a literal key, for example `{\"a\": 1, \"a\": 2}`, Python raises a SyntaxError.",
++      "options_es": [
++        "Verdadero",
++        "Falso"
++      ],
++      "options_en": [
++        "True",
++        "False"
++      ],
++      "correct_index": 0,
++      "correct_answer_es": null,
++      "correct_answer_en": null,
++      "explanation_es": "Verdadero. Las claves duplicadas están prohibidas en un patrón de mapeo, y si son literales iguales el error aparece al compilar como SyntaxError. Solo dos claves que no son literales pero valen lo mismo darían un ValueError, y en ejecución.",
++      "explanation_en": "True. Duplicate keys are disallowed in a mapping pattern, and when they are identical literals the error appears at compile time as a SyntaxError. Only two keys that are not literals but hold the same value would give a ValueError, and at run time.",
++      "source": "Python Docs — https://docs.python.org/3/reference/compound_stmts.html",
++      "expected_time_ms": 18000,
++      "tags": [
++        "match",
++        "mapeo",
++        "claves"
++      ]
++    },
++    {
++      "id": "q030701006",
++      "skill_id": "sk030701",
++      "type": "code_output",
++      "difficulty_tier": "medium",
++      "question_es": "¿Qué imprime este código?\n\n```python\nlog = []\ndef check(n):\n    log.append(f\"guard {n}\")\n    return n > 5\nfor v in (3, 8, \"x\"):\n    match v:\n        case int(n) if check(n):\n            log.append(f\"big {n}\")\n        case int(n):\n            log.append(f\"small {n}\")\n        case _:\n            log.append(\"other\")\nprint(\"|\".join(log))\n```",
++      "question_en": "What does this code print?\n\n```python\nlog = []\ndef check(n):\n    log.append(f\"guard {n}\")\n    return n > 5\nfor v in (3, 8, \"x\"):\n    match v:\n        case int(n) if check(n):\n            log.append(f\"big {n}\")\n        case int(n):\n            log.append(f\"small {n}\")\n        case _:\n            log.append(\"other\")\nprint(\"|\".join(log))\n```",
++      "options_es": [
++        "small 3|big 8|other",
++        "guard 3|small 3|guard 8|big 8|guard x|other",
++        "guard 3|small 3|guard 8|big 8|other",
++        "guard 3|guard 8|small 3|big 8|other"
++      ],
++      "options_en": [
++        "small 3|big 8|other",
++        "guard 3|small 3|guard 8|big 8|guard x|other",
++        "guard 3|small 3|guard 8|big 8|other",
++        "guard 3|guard 8|small 3|big 8|other"
++      ],
++      "correct_index": 2,
++      "correct_answer_es": null,
++      "correct_answer_en": null,
++      "explanation_es": "La guarda solo se evalúa cuando el patrón ya ha encajado: con 3 y con 8 se llama a `check`, pero con \"x\" `int(n)` falla y la guarda no se toca, así que no aparece `guard x`. Con 3 la guarda es falsa y se pasa al siguiente `case`, lo que da `small 3`.",
++      "explanation_en": "The guard is only evaluated once the pattern has matched: with 3 and 8 `check` is called, but with \"x\" `int(n)` fails and the guard is never touched, so there is no `guard x`. With 3 the guard is false and the next `case` is tried, giving `small 3`.",
++      "source": "Python Docs — https://docs.python.org/3/reference/compound_stmts.html",
++      "expected_time_ms": 45000,
++      "tags": [
++        "match",
++        "guard",
++        "orden"
++      ]
++    },
++    {
++      "id": "q030701007",
++      "skill_id": "sk030701",
++      "type": "code_output",
++      "difficulty_tier": "expert",
++      "question_es": "¿Qué imprime este código?\n\n```python\ndef describe(s):\n    match s:\n        case [first, *rest, last]:\n            return f\"{first}-{rest}-{last}\"\n        case [only]:\n            return f\"one {only}\"\n        case _:\n            return \"other\"\nitems = [[1, 2, 3, 4], (7,), [5, 6], []]\nprint(\"|\".join(describe(i) for i in items))\n```",
++      "question_en": "What does this code print?\n\n```python\ndef describe(s):\n    match s:\n        case [first, *rest, last]:\n            return f\"{first}-{rest}-{last}\"\n        case [only]:\n            return f\"one {only}\"\n        case _:\n            return \"other\"\nitems = [[1, 2, 3, 4], (7,), [5, 6], []]\nprint(\"|\".join(describe(i) for i in items))\n```",
++      "options_es": [
++        "1-[2, 3]-4|one 7|other|other",
++        "1-[2, 3]-4|one 7|5-[]-6|other",
++        "1-(2, 3)-4|one 7|5-()-6|other",
++        "1-[2, 3]-4|other|5-[]-6|other"
++      ],
++      "options_en": [
++        "1-[2, 3]-4|one 7|other|other",
++        "1-[2, 3]-4|one 7|5-[]-6|other",
++        "1-(2, 3)-4|one 7|5-()-6|other",
++        "1-[2, 3]-4|other|5-[]-6|other"
++      ],
++      "correct_index": 1,
++      "correct_answer_es": null,
++      "correct_answer_en": null,
++      "explanation_es": "El patrón con estrella necesita al menos dos elementos y recoge el resto en una lista, que puede quedar vacía: `[5, 6]` da `5-[]-6`. La tupla `(7,)` es una secuencia, así que encaja en `[only]`, y la lista vacía no cumple ninguno de los dos primeros y cae en `_`. Un error común es esperar una tupla en `rest`: siempre es una lista.",
++      "explanation_en": "The starred pattern needs at least two items and collects the remainder into a list, which may be empty: `[5, 6]` gives `5-[]-6`. The tuple `(7,)` is a sequence, so it fits `[only]`, and the empty list satisfies neither of the first two and falls to `_`. A common mistake is expecting a tuple in `rest`: it is always a list.",
++      "source": "Python Docs — https://docs.python.org/3/reference/compound_stmts.html",
++      "expected_time_ms": 110000,
++      "tags": [
++        "match",
++        "secuencias",
++        "estrella"
++      ]
++    },
++    {
++      "id": "q030701008",
++      "skill_id": "sk030701",
++      "type": "fill_blank_exec",
++      "difficulty_tier": "medium",
++      "question_es": "Rellena el hueco `___` con el nombre que recoge el resto de claves del diccionario, para que el programa imprima `ada {'age': 36, 'city': 'Lima'}`.\n\n```python\nuser = {\"name\": \"ada\", \"age\": 36, \"city\": \"Lima\"}\nmatch user:\n    case {\"name\": n, **___}:\n        print(n, rest)\n```",
++      "question_en": "Fill in the blank `___` with the name that collects the remaining keys of the dictionary so that the program prints `ada {'age': 36, 'city': 'Lima'}`.\n\n```python\nuser = {\"name\": \"ada\", \"age\": 36, \"city\": \"Lima\"}\nmatch user:\n    case {\"name\": n, **___}:\n        print(n, rest)\n```",
++      "options_es": null,
++      "options_en": null,
++      "correct_index": null,
++      "correct_answer_es": "ada {'age': 36, 'city': 'Lima'}",
++      "correct_answer_en": "ada {'age': 36, 'city': 'Lima'}",
++      "explanation_es": "En un patrón de mapeo, `**nombre` captura las claves que el patrón no menciona y debe ir al final; como el `print` usa `rest`, ese es el nombre del hueco. Las claves \"age\" y \"city\" sobran respecto al patrón pero no lo impiden, porque un mapeo ignora las claves extra.",
++      "explanation_en": "In a mapping pattern, `**name` captures the keys the pattern does not mention and must come last; since the `print` uses `rest`, that is the name for the blank. The keys \"age\" and \"city\" are extra with respect to the pattern but do not prevent the match, because a mapping ignores extra keys.",
++      "source": "Python Docs — https://docs.python.org/3/tutorial/controlflow.html",
++      "expected_time_ms": 42000,
++      "tags": [
++        "match",
++        "mapeo",
++        "resto"
++      ]
++    },
++    {
++      "id": "q030701009",
++      "skill_id": "sk030701",
++      "type": "fill_blank_exec",
++      "difficulty_tier": "hard",
++      "question_es": "Rellena el hueco `___` con el nombre que captura el segundo atributo de `Point` en el patrón posicional, para que el programa imprima tres líneas: `Y axis at 5`, `X axis at 2` y `elsewhere`.\n\n```python\nfrom dataclasses import dataclass\n@dataclass\nclass Point:\n    x: int\n    y: int\nfor p in (Point(0, 5), Point(2, 0), Point(1, 1)):\n    match p:\n        case Point(0, ___):\n            print(f\"Y axis at {y}\")\n        case Point(x, 0):\n            print(f\"X axis at {x}\")\n        case _:\n            print(\"elsewhere\")\n```",
++      "question_en": "Fill in the blank `___` with the name that captures the second attribute of `Point` in the positional pattern so that the program prints three lines: `Y axis at 5`, `X axis at 2` and `elsewhere`.\n\n```python\nfrom dataclasses import dataclass\n@dataclass\nclass Point:\n    x: int\n    y: int\nfor p in (Point(0, 5), Point(2, 0), Point(1, 1)):\n    match p:\n        case Point(0, ___):\n            print(f\"Y axis at {y}\")\n        case Point(x, 0):\n            print(f\"X axis at {x}\")\n        case _:\n            print(\"elsewhere\")\n```",
++      "options_es": null,
++      "options_en": null,
++      "correct_index": null,
++      "correct_answer_es": "Y axis at 5\nX axis at 2\nelsewhere",
++      "correct_answer_en": "Y axis at 5\nX axis at 2\nelsewhere",
++      "explanation_es": "Una dataclass define `__match_args__` con sus campos en orden, así que `Point(0, y)` equivale a `Point(x=0, y=y)` y liga el campo `y` al nombre `y`. Ese nombre es el que usa el f-string de la rama, por eso no vale ningún otro; el atributo `x=` o `y=` de un patrón de clase nunca se asigna.",
++      "explanation_en": "A dataclass defines `__match_args__` with its fields in order, so `Point(0, y)` is equivalent to `Point(x=0, y=y)` and binds the `y` field to the name `y`. That is the name the branch's f-string uses, so no other works; the `x=` or `y=` attribute in a class pattern is never assigned.",
++      "source": "Python Docs — https://docs.python.org/3/reference/compound_stmts.html",
++      "expected_time_ms": 70000,
++      "tags": [
++        "match",
++        "dataclass",
++        "clase"
++      ]
++    },
++    {
++      "id": "q030701010",
++      "skill_id": "sk030701",
++      "type": "fill_blank",
++      "difficulty_tier": "medium",
++      "question_es": "Un nombre suelto en un `case`, como `RED`, no compara con una constante: se interpreta como una variable de ___.",
++      "question_en": "A bare name in a `case`, such as `RED`, does not compare against a constant: it is interpreted as a ___ variable.",
++      "options_es": null,
++      "options_en": null,
++      "correct_index": null,
++      "correct_answer_es": "captura",
++      "correct_answer_en": "capture",
++      "explanation_es": "Un nombre suelto es un patrón de captura: siempre encaja y sobrescribe la variable. Para comparar con una constante hay que usar un nombre con punto, como `Color.RED`, que es un patrón de valor y se compara con `==`.",
++      "explanation_en": "A bare name is a capture pattern: it always matches and overwrites the variable. To compare against a constant you need a dotted name such as `Color.RED`, which is a value pattern compared with `==`.",
++      "source": "Python Docs — https://docs.python.org/3/tutorial/controlflow.html",
++      "expected_time_ms": 28000,
++      "tags": [
++        "match",
++        "constantes",
++        "captura"
++      ]
++    }
++  ]
++}
+diff --git a/content/questions/track03_python_advanced/sk030702_37_6.json b/content/questions/track03_python_advanced/sk030702_37_6.json
+new file mode 100644
+index 0000000..0e7e611
+--- /dev/null
++++ b/content/questions/track03_python_advanced/sk030702_37_6.json
+@@ -0,0 +1,290 @@
++{
++  "questions": [
++    {
++      "id": "q030702001",
++      "skill_id": "sk030702",
++      "type": "mcq",
++      "difficulty_tier": "medium",
++      "question_es": "¿Qué afirmación sobre `ExceptionGroup` y `BaseExceptionGroup` es correcta?",
++      "question_en": "Which statement about `ExceptionGroup` and `BaseExceptionGroup` is correct?",
++      "options_es": [
++        "`ExceptionGroup` hereda de `BaseException` y envuelve cualquier excepción, también `KeyboardInterrupt`",
++        "`ExceptionGroup` hereda de `Exception` y solo envuelve subclases de `Exception`, así que `except Exception` lo captura",
++        "`BaseExceptionGroup` hereda de `Exception`, así que `except Exception` captura todo grupo de cualquier clase, sin importar qué envuelvan",
++        "Ambas clases envuelven cualquier excepción y su constructor elige solo cuál de las dos usar"
++      ],
++      "options_en": [
++        "`ExceptionGroup` extends `BaseException` and wraps any exception, including `KeyboardInterrupt`",
++        "`ExceptionGroup` extends `Exception` and wraps only `Exception` subclasses, so `except Exception` catches it",
++        "`BaseExceptionGroup` extends `Exception`, so `except Exception` catches every group of either class, whatever they wrap",
++        "Both classes wrap any exception and the constructor alone decides which of the two is used"
++      ],
++      "correct_index": 1,
++      "correct_answer_es": null,
++      "correct_answer_en": null,
++      "explanation_es": "Correcta la segunda: `ExceptionGroup` hereda de `Exception` y solo admite instancias de `Exception`, por eso `except Exception` lo atrapa. La primera invierte los papeles: quien hereda de `BaseException` y envuelve cualquier cosa es `BaseExceptionGroup`.",
++      "explanation_en": "The second is correct: `ExceptionGroup` extends `Exception` and accepts only `Exception` instances, which is why `except Exception` catches it. The first one swaps the roles: it is `BaseExceptionGroup` that extends `BaseException` and wraps anything.",
++      "source": "Python Docs — https://docs.python.org/3/builtins/exceptions.html",
++      "expected_time_ms": 28000,
++      "tags": [
++        "exceptiongroup",
++        "baseexceptiongroup",
++        "exceptions"
++      ]
++    },
++    {
++      "id": "q030702002",
++      "skill_id": "sk030702",
++      "type": "mcq",
++      "difficulty_tier": "medium",
++      "question_es": "¿Qué cláusulas se pueden poner en una misma sentencia `try`?",
++      "question_en": "Which clauses can you put in the same `try` statement?",
++      "options_es": [
++        "Cláusulas `except` primero y después `except*` para los grupos que sobren",
++        "Cláusulas `except*` para los grupos y un único `except` normal como último recurso para todo lo demás",
++        "O solo cláusulas `except` o solo cláusulas `except*`, pero nunca los dos tipos a la vez",
++        "Cualquier mezcla, con tal de que cada `except*` vaya antes del `except` normal"
++      ],
++      "options_en": [
++        "`except` clauses first and then `except*` clauses for any groups left over",
++        "`except*` clauses for groups and a single plain `except` as the very last resort for everything else",
++        "Either only `except` clauses or only `except*` clauses, but never both kinds together",
++        "Any mix, as long as every `except*` comes before the plain `except`"
++      ],
++      "correct_index": 2,
++      "correct_answer_es": null,
++      "correct_answer_en": null,
++      "explanation_es": "Un `try` usa `except` o `except*`, no los dos: mezclarlos es un error de sintaxis. Quien piense que un `except` final sirve de red de seguridad para el resto del grupo confunde el orden de las cláusulas con la regla de exclusión.",
++      "explanation_en": "A `try` uses `except` or `except*`, not both: mixing them is a syntax error. Anyone who expects a final plain `except` to act as a safety net for the rest of the group confuses clause ordering with the exclusion rule.",
++      "source": "Python Docs — https://docs.python.org/3/reference/compound_stmts.html",
++      "expected_time_ms": 30000,
++      "tags": [
++        "except-star",
++        "try",
++        "sintaxis"
++      ]
++    },
++    {
++      "id": "q030702003",
++      "skill_id": "sk030702",
++      "type": "mcq",
++      "difficulty_tier": "hard",
++      "question_es": "¿Qué devuelve `grupo.split(ValueError)`?",
++      "question_en": "What does `group.split(ValueError)` return?",
++      "options_es": [
++        "Solo las excepciones `ValueError`, como una tupla de instancias",
++        "Una lista con los `ValueError` y otra lista con las demás excepciones del grupo",
++        "El primer `ValueError` que encuentre, dejando el grupo sin tocar",
++        "Una pareja `(match, rest)`: la parte que coincide y la parte que no coincide"
++      ],
++      "options_en": [
++        "Only the `ValueError` exceptions, as a tuple of instances",
++        "A list with the `ValueError` items and another list with the other exceptions",
++        "The first `ValueError` it finds, leaving the group untouched",
++        "A pair `(match, rest)`: the part that matches and the part that does not"
++      ],
++      "correct_index": 3,
++      "correct_answer_es": null,
++      "correct_answer_en": null,
++      "explanation_es": "`split` devuelve la pareja `(match, rest)` y ambas partes son grupos, no listas. Devolver solo los `ValueError` (primera opción) es lo que hace `subgroup`, que descarta el resto.",
++      "explanation_en": "`split` returns the pair `(match, rest)` and both parts are groups, not lists. Returning only the `ValueError` items (first option) is what `subgroup` does, discarding the rest.",
++      "source": "Python Docs — https://docs.python.org/3/builtins/exceptions.html",
++      "expected_time_ms": 55000,
++      "tags": [
++        "split",
++        "subgroup",
++        "exceptiongroup"
++      ]
++    },
++    {
++      "id": "q030702004",
++      "skill_id": "sk030702",
++      "type": "mcq",
++      "difficulty_tier": "medium",
++      "question_es": "Una excepción recibe `add_note('a')` y luego `add_note('b')`. ¿Cómo muestra las notas el traceback?",
++      "question_en": "An exception gets `add_note('a')` and then `add_note('b')`. How does the traceback display the notes?",
++      "options_es": [
++        "Tras la excepción y en el orden en que se añadieron: primero a, luego b",
++        "Antes de la excepción y del más nuevo al más antiguo: primero b, luego a",
++        "Tras la excepción y del más nuevo al más antiguo: primero b, luego a",
++        "Solo la última nota, porque cada llamada a `add_note` sustituye a la anterior"
++      ],
++      "options_en": [
++        "After the exception and in the order they were added: a first, then b",
++        "Before the exception and newest first: b first, then a",
++        "After the exception and newest first: b first, then a",
++        "Only the last note, because each `add_note` call replaces the previous one"
++      ],
++      "correct_index": 0,
++      "correct_answer_es": null,
++      "correct_answer_en": null,
++      "explanation_es": "Las notas se acumulan en una lista y el traceback las imprime después de la excepción, en orden de inserción. La opción de la sustitución falla porque `add_note` añade, no reemplaza.",
++      "explanation_en": "Notes accumulate in a list and the traceback prints them after the exception, in insertion order. The replacement option fails because `add_note` appends rather than overwrites.",
++      "source": "Python Docs — https://docs.python.org/3/tutorial/errors.html",
++      "expected_time_ms": 27000,
++      "tags": [
++        "add_note",
++        "notes",
++        "traceback"
++      ]
++    },
++    {
++      "id": "q030702005",
++      "skill_id": "sk030702",
++      "type": "true_false",
++      "difficulty_tier": "easy",
++      "question_es": "Verdadero o falso: `except*:` sin indicar ningún tipo de excepción es válido y captura todas las excepciones del grupo.",
++      "question_en": "True or false: `except*:` with no exception type is valid and catches every exception in the group.",
++      "options_es": [
++        "Verdadero",
++        "Falso"
++      ],
++      "options_en": [
++        "True",
++        "False"
++      ],
++      "correct_index": 1,
++      "correct_answer_es": null,
++      "correct_answer_en": null,
++      "explanation_es": "Falso. En `except*` el tipo es obligatorio, así que `except*:` es un error de sintaxis. Confundirlo con el `except:` desnudo es el error habitual, pero este último no admite grupos por tipo.",
++      "explanation_en": "False. With `except*` the type is mandatory, so `except*:` is a syntax error. Mixing it up with the bare `except:` is the usual slip, but the bare form cannot split groups by type.",
++      "source": "Python Docs — https://docs.python.org/3/reference/compound_stmts.html",
++      "expected_time_ms": 18000,
++      "tags": [
++        "except-star",
++        "sintaxis",
++        "tipos"
++      ]
++    },
++    {
++      "id": "q030702006",
++      "skill_id": "sk030702",
++      "type": "code_output",
++      "difficulty_tier": "hard",
++      "question_es": "¿Qué imprime este código?\n\n```python\nlog = []\ntry:\n    raise ExceptionGroup(\"eg\", [ValueError(1), TypeError(2), ValueError(3)])\nexcept* ValueError as g:\n    log.append(len(g.exceptions))\nexcept* TypeError as g:\n    log.append(type(g).__name__)\nprint(log)\n```",
++      "question_en": "What does this code print?\n\n```python\nlog = []\ntry:\n    raise ExceptionGroup(\"eg\", [ValueError(1), TypeError(2), ValueError(3)])\nexcept* ValueError as g:\n    log.append(len(g.exceptions))\nexcept* TypeError as g:\n    log.append(type(g).__name__)\nprint(log)\n```",
++      "options_es": [
++        "[1, 'TypeError']",
++        "[2, 'TypeError']",
++        "[3, 'ExceptionGroup']",
++        "[2, 'ExceptionGroup']"
++      ],
++      "options_en": [
++        "[1, 'TypeError']",
++        "[2, 'TypeError']",
++        "[3, 'ExceptionGroup']",
++        "[2, 'ExceptionGroup']"
++      ],
++      "correct_index": 3,
++      "correct_answer_es": null,
++      "correct_answer_en": null,
++      "explanation_es": "El primer `except*` recibe un grupo con los dos `ValueError` (longitud 2) y el segundo, un grupo con el `TypeError`. Por eso `g` es siempre un `ExceptionGroup`, no el tipo suelto `TypeError`, que es la trampa de la segunda opción.",
++      "explanation_en": "The first `except*` receives a group holding both `ValueError` items (length 2) and the second one a group holding the `TypeError`. So `g` is always an `ExceptionGroup`, never the bare `TypeError` that the second option suggests.",
++      "source": "Python Docs — https://docs.python.org/3/reference/compound_stmts.html",
++      "expected_time_ms": 70000,
++      "tags": [
++        "except-star",
++        "split",
++        "grupos"
++      ]
++    },
++    {
++      "id": "q030702007",
++      "skill_id": "sk030702",
++      "type": "code_output",
++      "difficulty_tier": "expert",
++      "question_es": "¿Qué imprime este código?\n\n```python\nlog = []\ntry:\n    try:\n        raise ExceptionGroup(\"eg\", [ValueError(1), KeyError(2)])\n    except* ValueError:\n        log.append(\"handled\")\nexcept ExceptionGroup as g:\n    log.append(repr(g.exceptions))\nprint(log)\n```",
++      "question_en": "What does this code print?\n\n```python\nlog = []\ntry:\n    try:\n        raise ExceptionGroup(\"eg\", [ValueError(1), KeyError(2)])\n    except* ValueError:\n        log.append(\"handled\")\nexcept ExceptionGroup as g:\n    log.append(repr(g.exceptions))\nprint(log)\n```",
++      "options_es": [
++        "['handled', 'KeyError(2)']",
++        "['handled', '(ValueError(1),)']",
++        "['handled', '(KeyError(2),)']",
++        "['handled']"
++      ],
++      "options_en": [
++        "['handled', 'KeyError(2)']",
++        "['handled', '(ValueError(1),)']",
++        "['handled', '(KeyError(2),)']",
++        "['handled']"
++      ],
++      "correct_index": 2,
++      "correct_answer_es": null,
++      "correct_answer_en": null,
++      "explanation_es": "El `except*` atiende el `ValueError`; el `KeyError` queda sin atender y sale como un nuevo grupo, que el `except ExceptionGroup` externo recibe con `.exceptions` igual a una tupla de un elemento. Es un grupo, no la excepción suelta de la primera opción.",
++      "explanation_en": "The `except*` handles the `ValueError`; the `KeyError` stays unhandled and leaves as a new group, which the outer `except ExceptionGroup` receives with `.exceptions` as a one-element tuple. It is a group, not the bare exception of the first option.",
++      "source": "Python Docs — https://docs.python.org/3/reference/compound_stmts.html",
++      "expected_time_ms": 105000,
++      "tags": [
++        "except-star",
++        "reraise",
++        "exceptiongroup"
++      ]
++    },
++    {
++      "id": "q030702008",
++      "skill_id": "sk030702",
++      "type": "fill_blank_exec",
++      "difficulty_tier": "hard",
++      "question_es": "Rellena el hueco ___ con el atributo del grupo que contiene la tupla de excepciones hijas, para que el programa imprima `2`.\n\n```python\neg = ExceptionGroup(\"eg\", [ValueError(1), TypeError(2), ValueError(3)])\nmatch = eg.subgroup(ValueError)\nprint(len(match.___))\n```",
++      "question_en": "Fill in the blank ___ with the group attribute that holds the tuple of contained exceptions so the program prints `2`.\n\n```python\neg = ExceptionGroup(\"eg\", [ValueError(1), TypeError(2), ValueError(3)])\nmatch = eg.subgroup(ValueError)\nprint(len(match.___))\n```",
++      "options_es": null,
++      "options_en": null,
++      "correct_index": null,
++      "correct_answer_es": "2",
++      "correct_answer_en": "2",
++      "explanation_es": "`subgroup(ValueError)` devuelve un grupo con los dos `ValueError`, y su atributo `exceptions` es la tupla de hijos; `len` la mide y da 2. `message` también existe, pero es el texto del grupo, no sus hijos.",
++      "explanation_en": "`subgroup(ValueError)` returns a group with both `ValueError` items, and its `exceptions` attribute is the tuple of children; `len` measures it and gives 2. `message` also exists, but it is the group's text, not its children.",
++      "source": "Python Docs — https://docs.python.org/3/builtins/exceptions.html",
++      "expected_time_ms": 75000,
++      "tags": [
++        "exceptions",
++        "subgroup",
++        "atributos"
++      ]
++    },
++    {
++      "id": "q030702009",
++      "skill_id": "sk030702",
++      "type": "fill_blank_exec",
++      "difficulty_tier": "medium",
++      "question_es": "Rellena el hueco ___ con el método que añade una nota a la excepción, para que el programa imprima `['first']`.\n\n```python\ne = ValueError(\"bad\")\ne.___(\"first\")\nprint(e.__notes__)\n```",
++      "question_en": "Fill in the blank ___ with the method that attaches a note to the exception so the program prints `['first']`.\n\n```python\ne = ValueError(\"bad\")\ne.___(\"first\")\nprint(e.__notes__)\n```",
++      "options_es": null,
++      "options_en": null,
++      "correct_index": null,
++      "correct_answer_es": "['first']",
++      "correct_answer_en": "['first']",
++      "explanation_es": "`add_note` recibe una cadena y la guarda en la lista `__notes__` de la excepción, que es lo que se imprime. No hay un `append` sobre la excepción: la lista se gestiona solo a través de ese método.",
++      "explanation_en": "`add_note` takes a string and stores it in the exception's `__notes__` list, which is what gets printed. There is no `append` on the exception itself: the list is managed through that method.",
++      "source": "Python Docs — https://docs.python.org/3/tutorial/errors.html",
++      "expected_time_ms": 45000,
++      "tags": [
++        "add_note",
++        "notes",
++        "metodos"
++      ]
++    },
++    {
++      "id": "q030702010",
++      "skill_id": "sk030702",
++      "type": "fill_blank",
++      "difficulty_tier": "easy",
++      "question_es": "Completa: `subgroup` omite de su resultado los grupos anidados ___.",
++      "question_en": "Complete: `subgroup` omits from its result any nested groups that are ___.",
++      "options_es": null,
++      "options_en": null,
++      "correct_index": null,
++      "correct_answer_es": "vacíos",
++      "correct_answer_en": "empty",
++      "explanation_es": "Los grupos anidados que quedan sin ninguna excepción coincidente no aparecen en el resultado, que conserva solo la estructura con contenido. Un grupo vacío no tiene sentido como excepción, por eso se descarta y no se devuelve vacío.",
++      "explanation_en": "Nested groups left with no matching exception do not appear in the result, which keeps only the structure that has content. An empty group makes no sense as an exception, so it is dropped rather than returned empty.",
++      "source": "Python Docs — https://docs.python.org/3/builtins/exceptions.html",
++      "expected_time_ms": 20000,
++      "tags": [
++        "subgroup",
++        "anidados",
++        "exceptiongroup"
++      ]
++    }
++  ]
++}
+diff --git a/content/questions/track03_python_advanced/sk030703_37_6.json b/content/questions/track03_python_advanced/sk030703_37_6.json
+new file mode 100644
+index 0000000..e25d57e
+--- /dev/null
++++ b/content/questions/track03_python_advanced/sk030703_37_6.json
+@@ -0,0 +1,290 @@
++{
++  "questions": [
++    {
++      "id": "q030703001",
++      "skill_id": "sk030703",
++      "type": "mcq",
++      "difficulty_tier": "easy",
++      "question_es": "Ejecutas `Decimal(1.1)` con el contexto por defecto. ¿Qué obtienes?",
++      "question_en": "You run `Decimal(1.1)` with the default context. What do you get?",
++      "options_es": [
++        "Decimal('1.1'), porque Decimal convierte antes el float a su texto más corto",
++        "Decimal('1.100000000000000088817841970'), recortado a las 28 cifras de la precisión del contexto, nada más",
++        "Decimal('1.100000000000000088817841970012523233890533447265625'), el valor exacto guardado",
++        "Un TypeError, porque Decimal solo admite cadenas y enteros al construirse"
++      ],
++      "options_en": [
++        "Decimal('1.1'), because Decimal first converts the float to its shortest text",
++        "Decimal('1.100000000000000088817841970'), trimmed to the 28 digits of the context precision, nothing more",
++        "Decimal('1.100000000000000088817841970012523233890533447265625'), the exact stored value",
++        "A TypeError, because Decimal only accepts strings and integers when built"
++      ],
++      "correct_index": 2,
++      "correct_answer_es": null,
++      "correct_answer_en": null,
++      "explanation_es": "Un float ya es un valor binario aproximado, y Decimal lo convierte sin pérdida a su equivalente decimal exacto, que necesita muchas cifras. La precisión del contexto no recorta la construcción, así que la opción de las 28 cifras falla.",
++      "explanation_en": "A float is already an approximate binary value, and Decimal converts it losslessly to its exact decimal equivalent, which needs many digits. Context precision does not trim construction, so the 28-digit option is wrong.",
++      "source": "Python Docs — https://docs.python.org/3/library/decimal.html",
++      "expected_time_ms": 22000,
++      "tags": [
++        "decimal",
++        "float",
++        "constructor"
++      ]
++    },
++    {
++      "id": "q030703002",
++      "skill_id": "sk030703",
++      "type": "mcq",
++      "difficulty_tier": "medium",
++      "question_es": "Con `getcontext().prec = 3`, ¿qué contiene `d` justo después de `d = Decimal('3.14159')`?",
++      "question_en": "With `getcontext().prec = 3`, what does `d` hold right after `d = Decimal('3.14159')`?",
++      "options_es": [
++        "Decimal('3.14'), porque el constructor redondea a la precisión activa del contexto",
++        "Decimal('3.1'), porque la precisión cuenta también el dígito entero",
++        "Un InvalidOperation, porque el texto tiene más cifras que la precisión",
++        "Decimal('3.14159') completo; el redondeo solo llega al operar con él"
++      ],
++      "options_en": [
++        "Decimal('3.14'), because the constructor rounds to the active context precision",
++        "Decimal('3.1'), because the precision also counts the integer digit",
++        "An InvalidOperation, because the text has more digits than the precision",
++        "The full Decimal('3.14159'); rounding only happens when you operate on it"
++      ],
++      "correct_index": 3,
++      "correct_answer_es": null,
++      "correct_answer_en": null,
++      "explanation_es": "Las cifras guardadas dependen solo del valor que se le pasa; la precisión del contexto actúa en la aritmética (por ejemplo `+d` sí daría 3.14). Redondear al construir es el error habitual.",
++      "explanation_en": "The stored digits depend only on the value you pass in; context precision acts during arithmetic (for example `+d` would give 3.14). Expecting rounding at construction is the usual mistake.",
++      "source": "Python Docs — https://docs.python.org/3/library/decimal.html",
++      "expected_time_ms": 32000,
++      "tags": [
++        "decimal",
++        "context",
++        "precision"
++      ]
++    },
++    {
++      "id": "q030703003",
++      "skill_id": "sk030703",
++      "type": "mcq",
++      "difficulty_tier": "hard",
++      "question_es": "¿Qué resultado da `Decimal(-7) % Decimal(4)`, sabiendo que `-7 % 4` con enteros vale `1`?",
++      "question_en": "What does `Decimal(-7) % Decimal(4)` return, given that `-7 % 4` with integers is `1`?",
++      "options_es": [
++        "Decimal('-3')",
++        "Decimal('1')",
++        "Decimal('3')",
++        "Decimal('-1')"
++      ],
++      "options_en": [
++        "Decimal('-3')",
++        "Decimal('1')",
++        "Decimal('3')",
++        "Decimal('-1')"
++      ],
++      "correct_index": 0,
++      "correct_answer_es": null,
++      "correct_answer_en": null,
++      "explanation_es": "En Decimal el resto toma el signo del dividendo (-7), igual que `//` trunca hacia cero: -7 = (-1)*4 + (-3). El 1 de los enteros sale de redondear el cociente hacia abajo, y el -1 es el cociente, no el resto.",
++      "explanation_en": "In Decimal the remainder takes the sign of the dividend (-7), just as `//` truncates toward zero: -7 = (-1)*4 + (-3). The 1 from integers comes from flooring the quotient, and -1 is the quotient, not the remainder.",
++      "source": "Python Docs — https://docs.python.org/3/library/decimal.html",
++      "expected_time_ms": 60000,
++      "tags": [
++        "decimal",
++        "remainder",
++        "operators"
++      ]
++    },
++    {
++      "id": "q030703004",
++      "skill_id": "sk030703",
++      "type": "mcq",
++      "difficulty_tier": "hard",
++      "question_es": "¿Cuál de estas expresiones devuelve exactamente `Fraction(11, 10)`?",
++      "question_en": "Which of these expressions returns exactly `Fraction(11, 10)`?",
++      "options_es": [
++        "Fraction(1.1)",
++        "Fraction(Decimal('1.1'))",
++        "Fraction.from_float(float('1.1'))",
++        "Fraction(float('1.1'))"
++      ],
++      "options_en": [
++        "Fraction(1.1)",
++        "Fraction(Decimal('1.1'))",
++        "Fraction.from_float(float('1.1'))",
++        "Fraction(float('1.1'))"
++      ],
++      "correct_index": 1,
++      "correct_answer_es": null,
++      "correct_answer_en": null,
++      "explanation_es": "Decimal('1.1') es exactamente 11/10, así que la fracción sale limpia. Las otras tres parten del float 1.1, que es un valor binario aproximado, y dan numeradores y denominadores enormes.",
++      "explanation_en": "Decimal('1.1') is exactly 11/10, so the fraction comes out clean. The other three start from the float 1.1, an approximate binary value, and give huge numerators and denominators.",
++      "source": "Python Docs — https://docs.python.org/3/library/fractions.html",
++      "expected_time_ms": 55000,
++      "tags": [
++        "fractions",
++        "decimal",
++        "float"
++      ]
++    },
++    {
++      "id": "q030703005",
++      "skill_id": "sk030703",
++      "type": "true_false",
++      "difficulty_tier": "medium",
++      "question_es": "Verdadero o falso: sumar un `Decimal` y un `float` lanza `TypeError`, pero compararlos con operadores como `==` sí está permitido.",
++      "question_en": "True or false: adding a `Decimal` and a `float` raises `TypeError`, but comparing them with operators such as `==` is allowed.",
++      "options_es": [
++        "Verdadero",
++        "Falso"
++      ],
++      "options_en": [
++        "True",
++        "False"
++      ],
++      "correct_index": 0,
++      "correct_answer_es": null,
++      "correct_answer_en": null,
++      "explanation_es": "Verdadero. La aritmética mixta se rechaza para evitar resultados confusos, pero los operadores de comparación sí funcionan entre Decimal y otros tipos numéricos. Por eso `Decimal('3.5') == 3.5` es True y no hace falta convertir antes.",
++      "explanation_en": "True. Mixed arithmetic is rejected to avoid confusing results, but comparison operators do work between Decimal and other numeric types. That is why `Decimal('3.5') == 3.5` is True and no conversion is needed first.",
++      "source": "Python Docs — https://docs.python.org/3/library/decimal.html",
++      "expected_time_ms": 28000,
++      "tags": [
++        "decimal",
++        "float",
++        "comparison"
++      ]
++    },
++    {
++      "id": "q030703006",
++      "skill_id": "sk030703",
++      "type": "code_output",
++      "difficulty_tier": "hard",
++      "question_es": "¿Qué imprime este programa con el contexto por defecto?\n\n```python\nfrom decimal import Decimal\n\ncent = Decimal('0.01')\na = Decimal('2.665').quantize(cent)\nb = Decimal('2.675').quantize(cent)\nc = Decimal('2.685').quantize(cent)\nprint(a, b, c)\n```",
++      "question_en": "What does this program print with the default context?\n\n```python\nfrom decimal import Decimal\n\ncent = Decimal('0.01')\na = Decimal('2.665').quantize(cent)\nb = Decimal('2.675').quantize(cent)\nc = Decimal('2.685').quantize(cent)\nprint(a, b, c)\n```",
++      "options_es": [
++        "2.66 2.68 2.68",
++        "2.67 2.68 2.69",
++        "2.66 2.67 2.68",
++        "2.67 2.68 2.68"
++      ],
++      "options_en": [
++        "2.66 2.68 2.68",
++        "2.67 2.68 2.69",
++        "2.66 2.67 2.68",
++        "2.67 2.68 2.68"
++      ],
++      "correct_index": 0,
++      "correct_answer_es": null,
++      "correct_answer_en": null,
++      "explanation_es": "El redondeo por defecto es ROUND_HALF_EVEN: en un empate exacto (5 final) se elige el dígito par, así que 2.665 baja a 2.66, 2.675 sube a 2.68 y 2.685 baja a 2.68. Redondear siempre hacia arriba en los empates, como esperaría un alumno, daría 2.67 2.68 2.69.",
++      "explanation_en": "The default rounding is ROUND_HALF_EVEN: on an exact tie (a trailing 5) the even digit is chosen, so 2.665 goes down to 2.66, 2.675 goes up to 2.68 and 2.685 goes down to 2.68. Always rounding ties up, as a learner might expect, would give 2.67 2.68 2.69.",
++      "source": "Python Docs — https://docs.python.org/3/library/decimal.html",
++      "expected_time_ms": 75000,
++      "tags": [
++        "decimal",
++        "quantize",
++        "rounding"
++      ]
++    },
++    {
++      "id": "q030703007",
++      "skill_id": "sk030703",
++      "type": "code_output",
++      "difficulty_tier": "expert",
++      "question_es": "¿Qué imprime este programa?\n\n```python\nfrom decimal import Decimal, localcontext\n\nwith localcontext(prec=10):\n    with localcontext(prec=5):\n        a = Decimal(1) / Decimal(7)\n    b = Decimal(1) / Decimal(7)\nprint(a, b)\n```",
++      "question_en": "What does this program print?\n\n```python\nfrom decimal import Decimal, localcontext\n\nwith localcontext(prec=10):\n    with localcontext(prec=5):\n        a = Decimal(1) / Decimal(7)\n    b = Decimal(1) / Decimal(7)\nprint(a, b)\n```",
++      "options_es": [
++        "0.14286 0.14286",
++        "0.1428571429 0.1428571429",
++        "0.14286 0.142857142857142857142857143",
++        "0.14286 0.1428571429"
++      ],
++      "options_en": [
++        "0.14286 0.14286",
++        "0.1428571429 0.1428571429",
++        "0.14286 0.142857142857142857142857143",
++        "0.14286 0.1428571429"
++      ],
++      "correct_index": 3,
++      "correct_answer_es": null,
++      "correct_answer_en": null,
++      "explanation_es": "Dentro del `with` interior la precisión es 5, así que `a` es 0.14286. Al salir se restaura el contexto anterior, el del `with` exterior con precisión 10, y `b` es 0.1428571429. Suponer que se conserva la precisión 5 daría 0.14286 en ambos.",
++      "explanation_en": "Inside the inner `with` the precision is 5, so `a` is 0.14286. On exit the previous context is restored, the outer `with` with precision 10, so `b` is 0.1428571429. Assuming precision 5 persists would give 0.14286 for both.",
++      "source": "Python Docs — https://docs.python.org/3/library/decimal.html",
++      "expected_time_ms": 100000,
++      "tags": [
++        "decimal",
++        "localcontext",
++        "precision"
++      ]
++    },
++    {
++      "id": "q030703008",
++      "skill_id": "sk030703",
++      "type": "fill_blank_exec",
++      "difficulty_tier": "medium",
++      "question_es": "Rellena el hueco con el método que convierte valores equivalentes en una única forma canónica, de modo que el programa imprima `2E+2`.\n\n```python\nfrom decimal import Decimal\n\nprint(Decimal('200.000').___())\n```",
++      "question_en": "Fill in the blank with the method that maps equivalent values to a single canonical form, so that the program prints `2E+2`.\n\n```python\nfrom decimal import Decimal\n\nprint(Decimal('200.000').___())\n```",
++      "options_es": null,
++      "options_en": null,
++      "correct_index": null,
++      "correct_answer_es": "2E+2",
++      "correct_answer_en": "2E+2",
++      "explanation_es": "El método `normalize` elimina los ceros finales y representa 200, 200.000 o 2E2 con el mismo valor `2E+2`. `quantize` necesitaría un exponente de referencia y no daría esta forma.",
++      "explanation_en": "The `normalize` method strips trailing zeros and represents 200, 200.000 or 2E2 with the same value `2E+2`. `quantize` would need a reference exponent and would not give this form.",
++      "source": "Python Docs — https://docs.python.org/3/library/decimal.html",
++      "expected_time_ms": 42000,
++      "tags": [
++        "decimal",
++        "normalize",
++        "canonical"
++      ]
++    },
++    {
++      "id": "q030703009",
++      "skill_id": "sk030703",
++      "type": "fill_blank_exec",
++      "difficulty_tier": "medium",
++      "question_es": "Rellena el hueco con el método que redondea a dos decimales fijos tras una multiplicación no entera, de modo que el programa imprima `325.62`.\n\n```python\nfrom decimal import Decimal\n\na = Decimal('102.72')\nb = Decimal('3.17')\nprint((a * b).___(Decimal('0.01')))\n```",
++      "question_en": "Fill in the blank with the method that rounds to two fixed decimal places after a non-integer multiplication, so that the program prints `325.62`.\n\n```python\nfrom decimal import Decimal\n\na = Decimal('102.72')\nb = Decimal('3.17')\nprint((a * b).___(Decimal('0.01')))\n```",
++      "options_es": null,
++      "options_en": null,
++      "correct_index": null,
++      "correct_answer_es": "325.62",
++      "correct_answer_en": "325.62",
++      "explanation_es": "El producto exacto es 325.6224, con cuatro decimales. `quantize` con el patrón 0.01 lo deja en dos decimales; sin ese paso, la multiplicación no entera no conserva el punto fijo.",
++      "explanation_en": "The exact product is 325.6224, with four decimal places. `quantize` with the 0.01 pattern brings it to two decimals; without that step, non-integer multiplication does not preserve fixed point.",
++      "source": "Python Docs — https://docs.python.org/3/library/decimal.html",
++      "expected_time_ms": 45000,
++      "tags": [
++        "decimal",
++        "quantize",
++        "money"
++      ]
++    },
++    {
++      "id": "q030703010",
++      "skill_id": "sk030703",
++      "type": "fill_blank",
++      "difficulty_tier": "medium",
++      "question_es": "Para obtener `Fraction(11, 10)` a partir de `Fraction(1.1)`, se llama a su método ___, que busca la fracción más cercana con un denominador acotado.",
++      "question_en": "To get `Fraction(11, 10)` from `Fraction(1.1)`, you call its ___ method, which finds the closest fraction with a bounded denominator.",
++      "options_es": null,
++      "options_en": null,
++      "correct_index": null,
++      "correct_answer_es": "limit_denominator",
++      "correct_answer_en": "limit_denominator",
++      "explanation_es": "`limit_denominator` devuelve la fracción más cercana cuyo denominador no supera el máximo (1 000 000 por defecto), lo que recupera 11/10. Un método como `from_float` no ayuda: parte del mismo float impreciso.",
++      "explanation_en": "`limit_denominator` returns the closest fraction whose denominator does not exceed the maximum (1,000,000 by default), which recovers 11/10. A method like `from_float` does not help: it starts from the same imprecise float.",
++      "source": "Python Docs — https://docs.python.org/3/library/fractions.html",
++      "expected_time_ms": 30000,
++      "tags": [
++        "fractions",
++        "limit_denominator",
++        "float"
++      ]
++    }
++  ]
++}
+diff --git a/content/questions/track03_python_advanced/sk030704_37_6.json b/content/questions/track03_python_advanced/sk030704_37_6.json
+new file mode 100644
+index 0000000..864bb85
+--- /dev/null
++++ b/content/questions/track03_python_advanced/sk030704_37_6.json
+@@ -0,0 +1,290 @@
++{
++  "questions": [
++    {
++      "id": "q030704001",
++      "skill_id": "sk030704",
++      "source": "Python Docs — https://docs.python.org/3/library/functools.html",
++      "type": "mcq",
++      "difficulty_tier": "medium",
++      "question_es": "Quieres registrar una implementación para `str` en una función `@singledispatch` llamada `fun` sin pasar el tipo a `register`. ¿Qué exige ese atajo?",
++      "question_en": "You want to register an implementation for `str` on a `@singledispatch` function called `fun` without passing the type to `register`. What does that shortcut require?",
++      "options_es": [
++        "Un docstring que nombre el tipo, por ejemplo \"\"\"str\"\"\"",
++        "Que la función se llame igual que el tipo, como `def str(arg)`",
++        "Llamar antes a `fun.register_type(str)` una sola vez",
++        "Una anotación de tipo en el parámetro, como `def _(arg: str)`"
++      ],
++      "options_en": [
++        "A docstring naming the type, such as \"\"\"str\"\"\"",
++        "A function named exactly like the type, such as `def str(arg)` in the module",
++        "Calling `fun.register_type(str)` once beforehand",
++        "A type annotation on the parameter, such as `def _(arg: str)`"
++      ],
++      "correct_index": 3,
++      "correct_answer_es": null,
++      "correct_answer_en": null,
++      "explanation_es": "Con `@fun.register` sin argumentos, Python lee la anotación del parámetro y la usa como tipo de despacho. El nombre de la función no influye (por eso se usa `_`), así que nombrarla como el tipo no sirve de nada.",
++      "explanation_en": "With a bare `@fun.register`, Python reads the parameter's annotation and uses it as the dispatch type. The function's name plays no role (that is why `_` is used), so naming it after the type achieves nothing.",
++      "expected_time_ms": 35000,
++      "tags": [
++        "functools",
++        "singledispatch",
++        "register"
++      ]
++    },
++    {
++      "id": "q030704002",
++      "skill_id": "sk030704",
++      "source": "Python Docs — https://docs.python.org/3/library/functools.html",
++      "type": "mcq",
++      "difficulty_tier": "easy",
++      "question_es": "Una clase usa `@cached_property` para `total` y el valor ya está guardado en una instancia. ¿Cómo haces que se calcule de nuevo?",
++      "question_en": "A class uses `@cached_property` for `total`, and the value is already stored on an instance. How do you make it be computed again?",
++      "options_es": [
++        "Borrar el atributo con `del obj.total` y volver a leerlo",
++        "Llamar a `obj.total.clear()` sobre el valor guardado",
++        "Asignar `None` a `obj.total` para reiniciar la caché",
++        "Crear otra instancia, porque una caché no se puede refrescar"
++      ],
++      "options_en": [
++        "Remove the attribute from the instance, then read it",
++        "Call `obj.total.clear()` on the stored value",
++        "Assign `None` to `obj.total` to reset the cache",
++        "Create a new instance, because a cache cannot be refreshed"
++      ],
++      "correct_index": 0,
++      "correct_answer_es": null,
++      "correct_answer_en": null,
++      "explanation_es": "El valor vive como un atributo normal de la instancia; al borrarlo, la próxima lectura vuelve a ejecutar el método. Asignar `None` no sirve: sería un valor nuevo que tiene prioridad y el método ya no se ejecutaría.",
++      "explanation_en": "The value lives as an ordinary instance attribute; once deleted, the next read runs the method again. Assigning `None` does not work: it is just a new value that takes precedence, so the method never runs.",
++      "expected_time_ms": 20000,
++      "tags": [
++        "functools",
++        "cached_property",
++        "cache"
++      ]
++    },
++    {
++      "id": "q030704003",
++      "skill_id": "sk030704",
++      "source": "Python Docs — https://docs.python.org/3/library/functools.html",
++      "type": "mcq",
++      "difficulty_tier": "medium",
++      "question_es": "¿Qué debe definir una clase para que `@total_ordering` pueda generar los métodos de comparación que faltan?",
++      "question_en": "What must a class define so that `@total_ordering` can generate the missing comparison methods?",
++      "options_es": [
++        "Solo `__eq__`; los cuatro métodos de orden se derivan de él",
++        "Al menos uno entre `__lt__`, `__le__`, `__gt__` y `__ge__`, y conviene `__eq__`",
++        "Los cuatro: `__lt__`, `__le__`, `__gt__` y `__ge__`, sin excepción",
++        "Exactamente `__lt__` o `__gt__`; `__le__` y `__ge__` no sirven de punto de partida"
++      ],
++      "options_en": [
++        "Only `__eq__`; the four ordering methods are derived from it",
++        "At least one of `__lt__`, `__le__`, `__gt__` and `__ge__`, plus `__eq__` ideally",
++        "All four: `__lt__`, `__le__`, `__gt__` and `__ge__`, without exception",
++        "Exactly `__lt__` or `__gt__`; `__le__` and `__ge__` cannot be the starting point"
++      ],
++      "correct_index": 1,
++      "correct_answer_es": null,
++      "correct_answer_en": null,
++      "explanation_es": "La clase debe definir uno de los cuatro métodos de orden y, además, debería ofrecer `__eq__`; el decorador rellena el resto. Definir solo `__eq__` no basta porque no dice nada sobre el orden, y cualquiera de los cuatro vale como punto de partida.",
++      "explanation_en": "The class must define one of the four ordering methods and should also supply `__eq__`; the decorator fills in the rest. `__eq__` alone is not enough because it says nothing about order, and any of the four works as the starting point.",
++      "expected_time_ms": 35000,
++      "tags": [
++        "functools",
++        "total_ordering",
++        "comparison"
++      ]
++    },
++    {
++      "id": "q030704004",
++      "skill_id": "sk030704",
++      "source": "Python Docs — https://docs.python.org/3/library/functools.html",
++      "type": "mcq",
++      "difficulty_tier": "medium",
++      "question_es": "Dentro de una clase, ¿sobre qué argumento despacha `@singledispatchmethod`?",
++      "question_en": "Inside a class, which argument does `@singledispatchmethod` dispatch on?",
++      "options_es": [
++        "Sobre la propia instancia `self`, así cada clase tiene su propia variante",
++        "Sobre el último argumento posicional pasado al método",
++        "Sobre el primer argumento después de `self` (o `cls`), no sobre `self`",
++        "Sobre el argumento con anotación, esté donde esté en la firma"
++      ],
++      "options_en": [
++        "On the instance `self` itself, so each class gets its own variant",
++        "On the last positional argument passed to the method",
++        "On the first argument after `self` (or `cls`), not on `self`",
++        "On the annotated argument, wherever it sits in the signature"
++      ],
++      "correct_index": 2,
++      "correct_answer_es": null,
++      "correct_answer_en": null,
++      "explanation_es": "Para métodos, el despacho usa el tipo del primer argumento que no es `self` ni `cls`. Tomar `self` como criterio haría que todas las llamadas fueran a la misma variante, y la posición, no la anotación, decide cuál se mira.",
++      "explanation_en": "For methods, dispatch uses the type of the first argument that is neither `self` nor `cls`. Using `self` would send every call to the same variant, and it is the position, not the annotation, that decides which argument is inspected.",
++      "expected_time_ms": 35000,
++      "tags": [
++        "functools",
++        "singledispatchmethod",
++        "methods"
++      ]
++    },
++    {
++      "id": "q030704005",
++      "skill_id": "sk030704",
++      "source": "Python Docs — https://docs.python.org/3/library/functools.html",
++      "type": "true_false",
++      "difficulty_tier": "easy",
++      "question_es": "Si registras `def _(arg: list[int])` con `@fun.register(list)`, la función despacha a esa variante solo con listas de enteros; una lista de cadenas va a otra implementación.",
++      "question_en": "If you register `def _(arg: list[int])` with `@fun.register(list)`, the function dispatches to that variant only for lists of ints; a list of strings goes to another implementation.",
++      "options_es": [
++        "Verdadero",
++        "Falso"
++      ],
++      "options_en": [
++        "True",
++        "False"
++      ],
++      "correct_index": 1,
++      "correct_answer_es": null,
++      "correct_answer_en": null,
++      "explanation_es": "Falso. En ejecución el despacho solo mira que sea una `list`, sin importar qué contenga; `list[int]` es una pista para verificadores de tipos. Una lista de cadenas llega a la misma variante.",
++      "explanation_en": "False. At runtime dispatch only checks that the argument is a `list`, whatever it contains; `list[int]` is a hint for type checkers. A list of strings reaches the same variant.",
++      "expected_time_ms": 20000,
++      "tags": [
++        "functools",
++        "singledispatch",
++        "annotations"
++      ]
++    },
++    {
++      "id": "q030704006",
++      "skill_id": "sk030704",
++      "source": "Python Docs — https://docs.python.org/3/library/functools.html",
++      "type": "code_output",
++      "difficulty_tier": "hard",
++      "question_es": "¿Qué imprime el siguiente código?\n\n```python\nfrom functools import singledispatch\n\n@singledispatch\ndef kind(x):\n    return \"other\"\n\n@kind.register\ndef _(x: int):\n    return \"int\"\n\n@kind.register(list)\ndef _(x: list[int]):\n    return \"list\"\n\nprint(kind(True), kind([\"a\"]), kind(2.5), kind(\"a\"))\n```",
++      "question_en": "What does the following code print?\n\n```python\nfrom functools import singledispatch\n\n@singledispatch\ndef kind(x):\n    return \"other\"\n\n@kind.register\ndef _(x: int):\n    return \"int\"\n\n@kind.register(list)\ndef _(x: list[int]):\n    return \"list\"\n\nprint(kind(True), kind([\"a\"]), kind(2.5), kind(\"a\"))\n```",
++      "options_es": [
++        "other list other other",
++        "int list other other",
++        "int list float other",
++        "int other other other"
++      ],
++      "options_en": [
++        "other list other other",
++        "int list other other",
++        "int list float other",
++        "int other other other"
++      ],
++      "correct_index": 1,
++      "correct_answer_es": null,
++      "correct_answer_en": null,
++      "explanation_es": "`True` es un `bool`, que no tiene variante propia; se recorre su orden de resolución de métodos y se llega a `int`. `2.5` y `\"a\"` no encuentran nada más específico y caen en la función original, registrada para `object`.",
++      "explanation_en": "`True` is a `bool`, which has no variant of its own; its method resolution order is walked and reaches `int`. `2.5` and `\"a\"` find nothing more specific and fall to the original function, registered for `object`.",
++      "expected_time_ms": 70000,
++      "tags": [
++        "functools",
++        "singledispatch",
++        "mro"
++      ]
++    },
++    {
++      "id": "q030704007",
++      "skill_id": "sk030704",
++      "source": "Python Docs — https://docs.python.org/3/library/functools.html",
++      "type": "code_output",
++      "difficulty_tier": "hard",
++      "question_es": "¿Qué imprime el siguiente código?\n\n```python\nfrom functools import singledispatch\n\n@singledispatch\ndef f(x):\n    return \"base\"\n\n@f.register(float)\n@f.register(int)\ndef g(x):\n    return \"num\"\n\nprint(g is f, g(None), f(2), f(2.5), f(\"a\"))\n```",
++      "question_en": "What does the following code print?\n\n```python\nfrom functools import singledispatch\n\n@singledispatch\ndef f(x):\n    return \"base\"\n\n@f.register(float)\n@f.register(int)\ndef g(x):\n    return \"num\"\n\nprint(g is f, g(None), f(2), f(2.5), f(\"a\"))\n```",
++      "options_es": [
++        "False num num num base",
++        "True num num num base",
++        "False num num float base",
++        "False None num num base"
++      ],
++      "options_en": [
++        "False num num num base",
++        "True num num num base",
++        "False num num float base",
++        "False None num num base"
++      ],
++      "correct_index": 0,
++      "correct_answer_es": null,
++      "correct_answer_en": null,
++      "explanation_es": "`register` devuelve la función sin decorar, así que `g` no es `f` y sigue siendo una función normal que se puede llamar con `None`. Los dos registros apilados envían `int` y `float` a esa función; `\"a\"` cae en la original. Suponer que `g` es la genérica daría `True`.",
++      "explanation_en": "`register` returns the undecorated function, so `g` is not `f` and stays an ordinary function that can be called with `None`. The two stacked registrations send `int` and `float` to it; `\"a\"` falls to the original. Assuming `g` is the generic function would give `True`.",
++      "expected_time_ms": 75000,
++      "tags": [
++        "functools",
++        "singledispatch",
++        "decorators"
++      ]
++    },
++    {
++      "id": "q030704008",
++      "skill_id": "sk030704",
++      "source": "Python Docs — https://docs.python.org/3/library/functools.html",
++      "type": "fill_blank_exec",
++      "difficulty_tier": "hard",
++      "question_es": "Completa el hueco para que el programa imprima `num`, obteniendo la implementación que la función genérica elegiría para el tipo `bool`.\n\n```python\nfrom functools import singledispatch\n\n@singledispatch\ndef fun(x):\n    return \"base\"\n\n@fun.register\ndef _(x: int):\n    return \"num\"\n\nimpl = fun.___(bool)\nprint(impl(True))\n```",
++      "question_en": "Fill in the blank so the program prints `num`, getting the implementation the generic function would choose for the type `bool`.\n\n```python\nfrom functools import singledispatch\n\n@singledispatch\ndef fun(x):\n    return \"base\"\n\n@fun.register\ndef _(x: int):\n    return \"num\"\n\nimpl = fun.___(bool)\nprint(impl(True))\n```",
++      "options_es": null,
++      "options_en": null,
++      "correct_index": null,
++      "correct_answer_es": "num",
++      "correct_answer_en": "num",
++      "explanation_es": "El atributo `dispatch` recibe un tipo y devuelve la implementación elegida. Como `bool` no tiene variante propia, su orden de resolución llega a `int` y devuelve la registrada para `int`. Usar `registry[bool]` fallaría con `KeyError`, porque solo lista los tipos registrados.",
++      "explanation_en": "The `dispatch` attribute takes a type and returns the chosen implementation. Since `bool` has no variant of its own, its resolution order reaches `int` and returns the one registered for `int`. Using `registry[bool]` would fail with `KeyError`, because it lists only registered types.",
++      "expected_time_ms": 60000,
++      "tags": [
++        "functools",
++        "singledispatch",
++        "dispatch"
++      ]
++    },
++    {
++      "id": "q030704009",
++      "skill_id": "sk030704",
++      "source": "Python Docs — https://docs.python.org/3/library/functools.html",
++      "type": "fill_blank_exec",
++      "difficulty_tier": "expert",
++      "question_es": "Completa el hueco para que el programa imprima `text:hi generic`, registrando la función existente `show_str` como variante para cadenas.\n\n```python\nfrom functools import singledispatch\n\n@singledispatch\ndef show(x):\n    return \"generic\"\n\ndef show_str(x):\n    return \"text:\" + x\n\nshow.register(___, show_str)\nprint(show(\"hi\"), show(3))\n```",
++      "question_en": "Fill in the blank so the program prints `text:hi generic`, registering the existing function `show_str` as the variant for strings.\n\n```python\nfrom functools import singledispatch\n\n@singledispatch\ndef show(x):\n    return \"generic\"\n\ndef show_str(x):\n    return \"text:\" + x\n\nshow.register(___, show_str)\nprint(show(\"hi\"), show(3))\n```",
++      "options_es": null,
++      "options_en": null,
++      "correct_index": null,
++      "correct_answer_es": "text:hi generic",
++      "correct_answer_en": "text:hi generic",
++      "explanation_es": "La forma funcional `show.register(tipo, función)` añade una función ya existente como variante para ese tipo. Con `str`, `show(\"hi\")` usa `show_str`, mientras que el entero `3` no tiene variante y cae en la función genérica original.",
++      "explanation_en": "The functional form `show.register(type, function)` adds an already existing function as the variant for that type. With `str`, `show(\"hi\")` uses `show_str`, while the integer `3` has no variant and falls to the original generic function.",
++      "expected_time_ms": 95000,
++      "tags": [
++        "functools",
++        "singledispatch",
++        "register"
++      ]
++    },
++    {
++      "id": "q030704010",
++      "skill_id": "sk030704",
++      "source": "Python Docs — https://docs.python.org/3/library/functools.html",
++      "type": "fill_blank",
++      "difficulty_tier": "medium",
++      "question_es": "Completa: `cached_property` guarda el valor calculado en la instancia, por lo que esta necesita un atributo `___` que sea un mapeo mutable.",
++      "question_en": "Fill in the blank: `cached_property` stores the computed value on the instance, so the instance needs a `___` attribute that is a mutable mapping.",
++      "options_es": null,
++      "options_en": null,
++      "correct_index": null,
++      "correct_answer_es": "__dict__",
++      "correct_answer_en": "__dict__",
++      "explanation_es": "El decorador escribe el resultado en el `__dict__` de cada instancia, por eso exige que sea mutable. Falla con clases que usan `__slots__` sin incluir `__dict__`, porque esas instancias no tienen ese atributo.",
++      "explanation_en": "The decorator writes the result into each instance's `__dict__`, which is why it must be mutable. It fails with classes that use `__slots__` without including `__dict__`, because such instances have no such attribute.",
++      "expected_time_ms": 30000,
++      "tags": [
++        "functools",
++        "cached_property",
++        "slots"
++      ]
++    }
++  ]
++}
+-- 
+2.43.0
+
+
+From a17496494e39bc9b643b325eaef3d8e2bef2165b Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Fri, 6 Nov 2026 22:55:38 +0000
+Subject: [PATCH 2/2] docs(contenido): cifras compartidas tras track03 (+80
+ preguntas, +8 skills, +8 lecciones, +8 terminos, +1 curso)
+
+Solo numeros, los que marca check_docs.py, con los valores de project_snapshot.py.
+
+Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01MaG41p8eWVJ12dH4G143DD
+---
+ docs/ARCHITECTURE.md        |  4 ++--
+ docs/AUTONOMOUS_STATE.md    |  2 +-
+ docs/CATALOGO_MAESTRO.md    | 10 +++++-----
+ frontend/src/lib/catalog.ts |  4 ++--
+ 4 files changed, 10 insertions(+), 10 deletions(-)
+
+diff --git a/docs/ARCHITECTURE.md b/docs/ARCHITECTURE.md
+index 3ce1e4d..a14bf72 100644
+--- a/docs/ARCHITECTURE.md
++++ b/docs/ARCHITECTURE.md
+@@ -115,8 +115,8 @@ were removed on 2026-10-13: nothing in the API used them.
+ ## Content
+ 
+ Live numbers come from `python scripts/check_docs.py` (they are also the `Contenido`
+-row of `docs/AUTONOMOUS_STATE.md`); as of 2026-10-30: **12,166 questions / 35 tracks /
+-730 skills / 730 lessons / 1,058 glossary terms**, every question with a canonical
++row of `docs/AUTONOMOUS_STATE.md`); as of 2026-10-30: **12,246 questions / 35 tracks /
++738 skills / 738 lessons / 1,066 glossary terms**, every question with a canonical
+ `source`. Eleven certification tracks (AWS CLF-C02, SAA-C03, AIF-C01, MLA-C01, PCEP, PCAP, ISC2 CC, Security+, AZ-900, AI-901, DP-900)
+ carry official domains with verified weights (`exam_domain` + `exam_weight_pct`).
+ Executable questions (`fill_blank_exec` / `fix_bug` / `sql_exec` / `js_exec`) have
+diff --git a/docs/AUTONOMOUS_STATE.md b/docs/AUTONOMOUS_STATE.md
+index b247b6e..561c306 100644
+--- a/docs/AUTONOMOUS_STATE.md
++++ b/docs/AUTONOMOUS_STATE.md
+@@ -26,7 +26,7 @@
+ | Fuentes de contenido | **Solo gratuitas y legales** (ADR-11): reutilizable = MIT / Apache-2 / BSD / CC BY / CC0 / PSF / dominio público;… |
+ | Railway deploy | **AUTOMÁTICO DESDE `master` — el invariante anterior («MANUAL, sin webhook GitHub») es FALSO y llevaba meses ahí.**… |
+ | Alembic HEAD | `20261101_llm_calls` (76 migraciones) |
+-| Contenido | **12.166 preguntas** / 35 tracks / 730 skills / **730 lecciones (100 %)** / **1.058 términos glosario**. Tracks 09/10/11 =… |
++| Contenido | **12.246 preguntas** / 35 tracks / 738 skills / **738 lecciones (100 %)** / **1.066 términos glosario**. Tracks 09/10/11 =… |
+ 
+ ### Gotchas verificados
+ 
+diff --git a/docs/CATALOGO_MAESTRO.md b/docs/CATALOGO_MAESTRO.md
+index 98618e1..33098dd 100644
+--- a/docs/CATALOGO_MAESTRO.md
++++ b/docs/CATALOGO_MAESTRO.md
+@@ -50,11 +50,11 @@ profundidad de producto*, no adquisición.
+ | Métrica | Valor 2026-10-16 | Comando |
+ |---|---|---|
+ | Tracks | **35** (track01–23 + track26–30 + track40–46) | `python scripts/check_docs.py` |
+-| Módulos (unidad de presentación en la web; el plan mide skills, ADR-54) | **174** | ídem |
+-| Skills | **730** | ídem |
+-| Preguntas | **12.166** | `python scripts/check_question_bank.py` |
+-| Lecciones | **730** (una por skill: las 730 skills tienen lección) | `python scripts/catalog_coverage.py --json` |
+-| Glosario | **1.058** | `check_docs.py` |
++| Módulos (unidad de presentación en la web; el plan mide skills, ADR-54) | **175** | ídem |
++| Skills | **738** | ídem |
++| Preguntas | **12.246** | `python scripts/check_question_bank.py` |
++| Lecciones | **738** (una por skill: las 738 skills tienen lección) | `python scripts/catalog_coverage.py --json` |
++| Glosario | **1.066** | `check_docs.py` |
+ | Ejecutables (las que se ejecutan de verdad: `fill_blank_exec`, `fix_bug`, `sql_exec`, `js_exec`; ADR-61 §23 prop.) | **7** tracks ≥ 15 % (01, 02, 04, 06, 07, 09 y 12 — este, 20 %); track03 13,4 %, track13 4,8 %, track14 4,5 %, track40 2,1 %, track43 1,5 %, track45 0,9 %; 0 % en track16–23, track26–30, track41, track42, track44 y track46; exentos track05, 08, 10, 11 y 15 (ADR-9). El 2026-10-01 se quitaron 216 «ejecutables» que daban correcto sin escribir nada (sin hueco `___` o con el hueco vacío válido) y pasaron a `fill_blank`, que es lo que eran: track16 decía 44,9 % y track17 36,7 %. El 2026-10-02, 24 que pasaban en CPython no podían resolverse en el navegador (hilos, `asyncio.run`, `sqlite3`, `tempfile`): 7 se reescribieron para el sandbox, 3 pasaron a `sql_exec` y 14 a `mcq`; `frontend/scripts/check-exec-pyodide.mjs` los corre en Pyodide | `check_question_bank.py`, `check-exec-pyodide.mjs` |
+ | Certificaciones | **11** (CLF-C02, PCEP, SAA-C03, AIF-C01, ISC2 CC, **PCAP**, **Security+**, **MLA-C01**, **AZ-900**, **AI-901** (antes AI-900, retirado por Microsoft el 30-06-2026; blueprint migrado 39.24, 2026-10-02), **DP-900**) | `pytest tests/content/test_certification_blueprints.py` |
+ | Proyectos multi-paso | 0 | — |
+diff --git a/frontend/src/lib/catalog.ts b/frontend/src/lib/catalog.ts
+index bdd82e9..c7aaa72 100644
+--- a/frontend/src/lib/catalog.ts
++++ b/frontend/src/lib/catalog.ts
+@@ -9,5 +9,5 @@
+ export const CATALOG_TRACKS = 35;
+ /** Curso = módulo del molde (ADR-46, 37.2); antes «track × nivel» (49). Solo es unidad de
+  *  presentación: el plan del catálogo mide skills y temario (ADR-53). */
+-export const CATALOG_COURSES = 174;
+-export const CATALOG_QUESTIONS = 12166;
++export const CATALOG_COURSES = 175;
++export const CATALOG_QUESTIONS = 12246;
+-- 
+2.43.0
+
