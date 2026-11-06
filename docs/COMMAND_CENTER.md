@@ -17,7 +17,8 @@ La única entrada administrativa (`/admin`). Un escritorio con lanzador de módu
 Ctrl/⌘ K y enlaces profundos (`/admin?w=users&t=log`). No hay un segundo panel ni endpoints nuevos para
 el shell: reutiliza los de `/admin/*`.
 
-Los permisos no se deciden en el cliente. Cada endpoint exige dueño y 2FA en el backend; el cliente solo
+Los permisos no se deciden en el cliente. Los endpoints de `/admin/*` exigen dueño y 2FA en el backend (excepción: `content.py`, `push.py` y
+`analytics.py`, que usan `X-Admin-Key` sin 2FA, ver «Pendiente de la Fase 0»); el cliente solo
 explica el 401/403 y el `2fa_required` cuando llegan.
 
 ## 2. Dónde está (frontend)
@@ -74,7 +75,7 @@ tests adaptados). Detalle y evidencia en el cuerpo del PR #363.
 5. Los bloqueos por intentos fallidos ignoraban la IP → ahora por (email, ip) con las constantes de
    `core/security.py`.
 6. La etiqueta «Stripe» del panel cuando el cobro es Paddle → `billing_provider` / `billing_mode`.
-7. `X-Admin-Key` se comparaba con `==` → `hmac.compare_digest` en `content.py` y `push.py`.
+7. `X-Admin-Key` se comparaba con `==` → `hmac.compare_digest`, hoy en `core/admin_auth.py` (`static_key_matches`), que usan `content.py` y `push.py`.
 
 **Pendiente de la Fase 0:** `core/admin_auth.py` (HMAC) no lo usa ninguna ruta; la autenticación por
 clave de `content.py`, `push.py` y `analytics.py` sigue siendo `CONTENT_ADMIN_KEY` sin 2FA. Búsqueda:
