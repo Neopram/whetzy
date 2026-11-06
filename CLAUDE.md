@@ -18,7 +18,7 @@
 - Estado narrativo e histórico: `docs/STATUS.md` (registro por sesión; no se reescribe hacia atrás)
 - Prompt operativo: `docs/ORCHESTRATOR.md`
 - Posición competitiva con pesos fijos: `docs/competitive-teardown.md` (última: §14 ADR-53; §12 captura en vivo, sin re-puntuar) y mercado verificado con URL y fecha en `docs/COMPETENCIA.md` §A
-- Decisiones irreversibles: `docs/DECISIONS.md` (ADR-11 fuentes, ADR-12 herramientas, ADR-13 social login, ADR-40 memoria en el repo, ADR-41 precios del dueño, **ADR-45 rama + PR y `master` solo por el dueño, ADR-46 corpus abierto fuera del repo y guarda 37.0 (su meta de volumen, sustituida: hoy manda ADR-54), ADR-47 valores por defecto de la cola humana, ADR-48 un plan = una fila, ADR-49 Pro Max = tutor ilimitado y certificación 39,99 $ pago único, ADR-50 aprobación en bloque del 2026-09-26 (Free, analítica propia, Sentry, correo, staging), ADR-53 plan por cobertura (sustituido por ADR-54), ADR-54 catálogo uniforme 32 × 10 (la meta vigente), ADR-55 la fuente legal es lo publicado (claves i18n `legal.*`), ADR-56 fin de la pausa, ADR-58 los créditos no compran simulacros ni cursos (el plan decide) y privacidad con IP y navegador a 90 días, ADR-59 autoría de contenido: escribe Sonnet 5 desde la fuente, por `Workflow`, en paralelo al piloto, ADR-60 Knowledge/Retention/Readiness y Career Path, ADR-61 decisiones del dueño tras la auditoría del 2026-10-09 (transcrita; su fidelidad sigue en H.54), ADR-82 serie 52 (dirección gráfica 52.0), ADR-85 vuelve el contenido nuevo, por lotes, ADR-86 serie 53: la interfaz idéntica a las maquetas neón de `docs/design/neon/` (sustituye ADR-82 #3 y #4 en lo visual)**)
+- Decisiones irreversibles: `docs/DECISIONS.md` (ADR-11 fuentes, ADR-12 herramientas, ADR-13 social login, ADR-40 memoria en el repo, ADR-41 precios del dueño, **ADR-45 rama + PR y `master` solo por el dueño, ADR-46 corpus abierto fuera del repo y guarda 37.0 (su meta de volumen, sustituida: hoy manda ADR-54), ADR-47 valores por defecto de la cola humana, ADR-48 un plan = una fila, ADR-49 Pro Max = tutor ilimitado y certificación 39,99 $ pago único, ADR-50 aprobación en bloque del 2026-09-26 (Free, analítica propia, Sentry, correo, staging), ADR-53 plan por cobertura (sustituido por ADR-54), ADR-54 catálogo uniforme 32 × 10 (la meta vigente), ADR-55 la fuente legal es lo publicado (claves i18n `legal.*`), ADR-56 fin de la pausa, ADR-58 los créditos no compran simulacros ni cursos (el plan decide) y privacidad con IP y navegador a 90 días, ADR-59 autoría de contenido: escribe Sonnet 5 desde la fuente, por `Workflow`, en paralelo al piloto, ADR-60 Knowledge/Retention/Readiness y Career Path, ADR-61 decisiones del dueño tras la auditoría del 2026-10-09 (transcrita; su fidelidad sigue en H.54), ADR-82 serie 52 (dirección gráfica 52.0), ADR-85 vuelve el contenido nuevo, por lotes, ADR-86 serie 53: la interfaz idéntica a las maquetas neón de `docs/design/neon/` (sustituye ADR-82 #3 y #4 en lo visual), ADR-92 lección larga firmada el 2026-11-06 (campo nuevo, la corta intacta; piloto de 10 con Sonnet antes de producir), ADR-99 aceptación en bloque del 2026-11-06 de las 18 decisiones del plan de contenido (ADR-90 retirada, ADR-91 solo track01–03, ids de modelos, orden y topes de 37.6)**)
 - Prompt de arranque con control total: `docs/PROMPT_CONTROL_TOTAL.md`
 - Oleada 0 (documentación al día con el código) ejecutada el 2026-10-16: prompt archivado en
   `docs/archive/PROMPT_SINCRONIZACION_DOCS.md`. Lo siguiente es la serie 42 de `docs/PLAN_ULTRACODE.md`;
@@ -77,11 +77,11 @@
 
 | Papel | Modelo |
 |---|---|
-| Hilo principal de una sesión interactiva | **Sonnet 5** (lo fija el dueño al arrancar) |
-| Autoría masiva de contenido (escritor en `Workflow`, desde un fragmento de fuente `reusar`) | **Sonnet 5** (ADR-59) |
-| Revisor y corrector de calidad en `Workflow`; workers de la lista de riesgo de `docs/PROTOCOLO_VERIFICACION.md` §2 | **Sonnet 5** |
-| Lecturas, inventarios, diffs | **Haiku 4.5** |
-| Sesiones autónomas programadas | workers **Haiku 4.5** (ADR-14); hilo, el de `settings.json` |
+| Hilo principal de una sesión interactiva | **Sonnet** (`claude-sonnet-5-5`, ADR-99 #12; lo fija el dueño al arrancar) |
+| Autoría masiva de contenido (escritor en `Workflow`, desde un fragmento de fuente `reusar`) | **Sonnet** (`claude-sonnet-5-5`, ADR-59; ADR-90 retirada) |
+| Revisor y corrector de calidad en `Workflow`; workers de la lista de riesgo de `docs/PROTOCOLO_VERIFICACION.md` §2 | **Sonnet** (`claude-sonnet-5-5`) |
+| Lecturas, inventarios, diffs | **Haiku** (`claude-haiku-5-5`, ADR-99 #12) |
+| Sesiones autónomas programadas | workers **Haiku** (`claude-haiku-5-5`, ADR-14); hilo, el de `settings.json` |
 | Fable (cualquier versión), Opus 4.x | **Nunca**, en ningún papel |
 
 Todo lo que se escribe para el alumno pasa revisión adversaria **completa** de Sonnet 5 contra

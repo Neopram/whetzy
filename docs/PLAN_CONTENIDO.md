@@ -46,6 +46,10 @@ dos veces, las dos con Haiku 4.5:
 4. El contenido corre **en paralelo** al piloto con alumnos (31.8).
 5. **Un solo motor.** La producción nueva la lleva la sesión coordinadora. S2 cierra sus PRs en
    curso y no empieza autoría nueva.
+6. **ADR-99 (dueño, 2026-11-06), aceptación en bloque de 18 decisiones:** ADR-90 retirada (Sonnet
+   escribe y revisa; ids en `CLAUDE.md`), ADR-91 solo para track01–03, orden y topes de §5 y §6,
+   exenciones «con código», longitud de trabajo de los exámenes de Microsoft (50) y el resto de
+   la tabla de ADR-99. El detalle está en `DECISIONS.md`; aquí solo lo que cambia el método.
 
 ## 3. Método: escribir desde la fuente
 
@@ -108,22 +112,69 @@ reutilizan: se citan y se enlazan.
 - **Regla de parada:** si más de 3 de 10 salen `blocker`/`major` tras la revisión, se para, se
   anota en el ledger y decide el dueño. No se cambia de modelo ni de método por cuenta propia.
 
-## 5. Orden de producción (si el piloto pasa)
+## 5. Orden de producción (ADR-85 #3 y ADR-99 #5–#9, #11, #17)
 
-1. **37.10, certificaciones:** track44 (AZ-900), track46 (DP-900), track43 (MLA-C01) y
-   track45 (AI-901) están hechos (§7; los dos últimos en `b499f68`). Sigue el resto de la
-   regla de ADR-54.
-2. **37.6, tracks construidos a la forma 32 × 10:** primero los de nivel A, luego B y C. Cada
-   skill nueva lleva su lección y su término.
-3. **39.8:** indexar la fuente de las preguntas que no la tienen, o dejar la lista exacta de las
-   que no se pueden indexar.
+1. **37.10, certificaciones: hecho.** Práctica ≥ 300 en las 11 (lotes 1–3 de ADR-85, §7).
+2. **39.47, coletillas:** 113 preguntas de AZ-900, AI-901 y DP-900 más la cola de 76 de saco
+   (`known_defects/cola_saco_ids.json`). Es el lote siguiente: son defectos que el alumno ve hoy.
+3. **Piloto de lecciones largas** (punto 4 de abajo). Decide si las largas entran en el calendario.
+4. **37.6, tracks construidos a la forma 32 × 10, A → B → C.** Orden dentro de A: 02, 03 (corpus
+   `cpython` ya indexado), 12, 14, 18, 22, 26, 27, 28, 30, 15; luego B (19, 23) y C. Cada skill
+   nueva lleva su lección corta y su término. track22 y track23 completan antes su temario (37.1).
+   «Con código»: exentos con razón escrita 18, 19, 22, 23, 26, 27 y 30; 16, 17, 20, 21, 28 y 29
+   deben llegar a ≥ 3 por skill en su lote. **Limpieza intercalada:** tras cada track, un lote
+   de 37.17 (ejecutables con inglés o atajo), 39.43 (cuarta familia de coletillas) y 39.33.
+5. **37.24, reservadas, en paralelo:** desde las 986 ya escritas, por el orden del README de
+   `scripts/content_qa/reservadas_37_24/` (265 menores → 188 graves → 373 sin revisar → 54 sin
+   escribir), una certificación por lote; la bandera del pool se enciende por certificación al
+   llegar a 2 × L. Para AZ-900, AI-901 y DP-900, L de trabajo = 50 (ADR-99 #15).
+6. **37.15:** indexar primero la fuente de las preguntas de certificación; después el resto.
+7. **37.7 y 37.8** (track24/25 y tracks nuevos por demanda) cuando los 24 construidos estén en
+   la forma.
 
-4. **Lecciones (decisión del dueño, 2026-10-04):** cada lección tendrá dos versiones y el
-   alumno elegirá cuál leer: una corta y otra extensa de 15 a 20 minutos. Hoy solo existe la
-   corta: las 730 tienen una mediana de 217 palabras en ES y 205 en EN (mínimo 151, máximo 300). No hay nada
-   escrito todavía. Primero va un piloto de 10 lecciones extensas, con la misma regla de
-   parada de §4 y su coste anotado en §7, y solo después el plan maestro les da prioridad.
-   El campo nuevo del esquema y su pantalla son de S1.
+4. **Lecciones (decisión del dueño, 2026-10-04; ADR-92 firmada el 2026-11-06):** cada lección
+   tendrá dos versiones y el alumno elegirá cuál leer: una corta y otra extensa de 15 a 20 minutos.
+   Hoy solo existe la corta: las 730 tienen una mediana de 217 palabras en ES y 205 en EN (mínimo
+   151, máximo 300). La larga es un campo nuevo en la misma fila; la corta no se toca. Primero va
+   un piloto de 10 lecciones extensas, con la misma regla de parada de §4 y su coste anotado en
+   §7, y solo después el plan maestro les da prioridad. **Escribe y revisa Sonnet** (ADR-59;
+   ADR-90 retirada por ADR-99 #1). **Piloto (ADR-99 #3–#4):** 10 lecciones de track01 desde
+   `cpython-docs`, criterio 8 de 10 sin `blocker` ni `major` confirmado y código 10/10 ejecutado,
+   tope de 8 M de tokens de subagente fijado por delegación antes de correr; formato de partida,
+   las propuestas de ADR-92, y el piloto fija el definitivo. El piloto Haiku 5.5 del 2026-11-01 (6 de
+   10, criterio 8 de 10; rama `claude/haiku-piloto-2026-11-01`, sin integrar) no vale como el
+   piloto de esta fila. Formato de bloques, tamaño en palabras y visuales son propuestas de la
+   sesión en ADR-92: los fija el piloto. El campo nuevo del esquema y su pantalla son de S1
+   (`[S1] NECESITO` en #89).
+
+## 5.5 Repetición del piloto de lecciones largas (dueño, 2026-11-06)
+
+El primer piloto con Sonnet (carril 5, PR #434) no se superó: 4 de 10 con el criterio estricto, regla de
+parada superada (§7). El dueño ordenó repetirlo **con el diseño corregido**. Todo lo que sigue queda fijado
+**antes de correr** y no se cambia después de ver resultados.
+
+- **Diseño corregido** (el de la sección «Si se repite» de `scripts/content_qa/piloto_lecciones_sonnet/INFORME.md`):
+  un fragmento de fuente por bloque; una sola regla de respaldo, «la fuente», igual en el escritor y en los
+  tres revisores; versión de Python declarada (la documentación de `cpython` viene de la rama principal,
+  3.15, y el alumno ejecuta 3.12: usar la rama 3.12 de la documentación si `scripts/corpus` la permite);
+  datos de visual bilingües; límite de copia de 8 palabras en el prompt con comprobación local previa;
+  comprobación a máquina de referencias huérfanas y de conteos anunciados («siete métodos»).
+- **Mismas 10 lecciones** (los mismos ficheros de `Doc/tutorial` de track01) para poder comparar. Riesgo
+  asumido: el carril ya vio los defectos de esas lecciones. El prompt debe ser general, **sin citar ningún
+  defecto concreto de la primera vuelta**.
+- **Criterio, idéntico al de la primera vuelta:** 8 de 10 lecciones sin `blocker`/`major` confirmado por ≥ 2
+  de 3 revisores independientes, con copia ≤ 8 palabras seguidas medida a máquina; y código 10/10 que
+  ejecuta y coincide en Python 3.12 y 3.13. **El veredicto se mide sobre la lección tal como la escribe
+  Sonnet, antes de cualquier corrector**; si no, la comparación con la primera vuelta no vale.
+- **Parada y tope:** más de 3 de 10 con grave confirmado, o 8 M de tokens de subagente para el veredicto
+  (10 escritores y 30 revisores): se para y decide el dueño. Un solo reintento ante el límite de uso.
+- **Corrector (solo si el veredicto pasa):** un único pase de corrector sobre las 10, con tope aparte de
+  2 M de tokens y comprobación a máquina del resultado. No cuenta para el veredicto.
+- **Salida:** `scripts/content_qa/piloto_lecciones_sonnet_v2/` (el v1 no se toca), sin esquema, cargador ni
+  pantalla (de S1). Informe con el mismo formato: graves por revisor y su agrupación con el texto de cada
+  uno, copia máxima, código, y tokens por fase y por lección.
+- **Si vuelve a fallar con el diseño ya corregido,** mi recomendación al dueño es sacar las largas del
+  calendario y quedarse con las cortas; la decisión es suya.
 
 ## 6. Organización
 
@@ -137,12 +188,82 @@ reutilizan: se citan y se enlazan.
   con VERDE (regla 7d). Fusiona el dueño (ADR-45).
 - **Paralelo por dentro, en serie por fuera:** el `Workflow` escribe varias skills o tracks a la
   vez sobre ficheros disjuntos, y se fusiona un PR detrás de otro.
+- **Autorización en bloque de los 11 tracks A de 37.6 (ADR-99 #6, enmienda ADR-85 #4):** no hace
+  falta un «sí» por track; cada uno tiene un tope de 60 M de tokens de subagente (≈ 300 Q × 200 k)
+  y un informe al cierre. Un track que supere el tope o la regla de 3/10 para y vuelve al dueño.
+  Los lotes B y C siguen pidiendo «sí». **Motor único:** la sesión coordinadora (ADR-59 #5).
+
+## 8. Carriles de producción (enmienda de ADR-99, 2026-11-06)
+
+Un coordinador y carriles de autoría con ficheros disjuntos. El coordinador es la sesión
+«Plan exhaustivo de contenido»: verifica cada lote, lleva el registro de costes de §7, es dueño de
+los ficheros compartidos (ledger, cifras de `ARCHITECTURE.md`, `CATALOGO_MAESTRO.md` §1 y
+`frontend/src/lib/catalog.ts`, `STATUS.md`, `CHANGELOG.md`, este plan) y archiva cada carril cuando
+el dueño fusiona su último PR. El «100 %» se mide con `python scripts/catalog_coverage.py`: cero
+pendientes en los 24 tracks construidos y en las 11 certificaciones (práctica y reservadas).
+
+| Carril | Contenido | Estado |
+|---|---|---|
+| 1 · Contenido · Certificaciones y reservadas | 39.47 (146 preguntas: 114 con coletilla o «fragmento» y la cola de saco de 76, con solapes), después 37.24 (reservadas desde las 986 escritas) y 37.15 (fuentes de certificación) | **Creado 2026-11-06** (`claude/cert-39-47`) |
+| 2 · Contenido · Python y datos | 37.6 **nivel A**: track02, 03, 12. **Nivel C, autorizados el 2026-11-06 (dueño):** 20, 21, 16 | **Creado 2026-11-06** (`claude/python-track02`) |
+| 3 · Contenido · Web, backend y NoSQL | 37.6 **nivel A**: track14, 26, 27, 28. **Nivel C, autorizados el 2026-11-06 (dueño):** 29, 05, 04 | **Creado 2026-11-06** (`claude/web-track14`) |
+| 4 · Contenido · Nube y DevOps | 37.6 **nivel A**: track18, 22 (completa antes su temario, 37.1), 30. **Nivel B, autorizados el 2026-11-06 (dueño):** 19, 23 | **Creado 2026-11-06** (`claude/nube-track18`) |
+| 5 · Contenido · Sistemas, seguridad e IA | Primero el piloto de lecciones largas (§5.4); luego 37.6 **nivel A**: track15. **Nivel C, autorizados el 2026-11-06 (dueño):** 17, 13, 06, 07 | **Creado 2026-11-06** (`claude/sistemas-piloto-largas`) |
+
+Los 11 tracks de nivel A suman +1.280 preguntas; los 2 de B y los 10 de C (+1.330) quedaron autorizados
+con el «sí» explícito del dueño el 2026-11-06 (ADR-99 #6), con los mismos topes. El «sí» no cambia el ritmo:
+ningún carril empieza un track nuevo sin que la coordinadora lo escriba (regla del límite de uso, más abajo).
+
+Reglas de todo carril:
+
+- **Método de §3** sin atajos; escribe y revisa Sonnet por `Workflow` (ADR-59); Haiku solo lee.
+- **Un track = una rama = un PR borrador.** Nombre de rama: `claude/<carril>-<id>` (por ejemplo
+  `claude/cert-39-47`, `claude/python-track02`); cada lote nuevo parte del `master` más reciente.
+- **Puerta §7 completa** y revisión adversaria antes de proponer un PR; sin `--no-verify`.
+- **`check_docs.py` debe dar «All checks PASSED»** (medido el 2026-11-06). Los fallos de Alembic y de
+  API↔OpenAPI que daba en un contenedor recién creado eran dependencias del backend sin instalar, no
+  un fallo ignorable: crea un venv fuera del repo (`python3 -m venv <scratchpad>/venv-docs`), instala
+  `backend/requirements.txt` sin `pywebpush` ni `http-ece` (no compilan) y ejecuta el script con ese
+  Python. No instales en el Python del sistema: deja un `ruff` 0.16.9 que el hook de push rechaza
+  frente al 0.16.8 de CI.
+- **Paradas** (se avisa al coordinador por `send_message`): un track por encima de 60 M de tokens,
+  más de 3 de 10 con `blocker`/`major`, o cualquier mensaje de límite de uso. Con el límite semanal
+  se pausan todos los carriles.
+- **Límite de uso de 5 horas (medido el 2026-11-06).** Cuatro carriles lo alcanzaron a la vez
+  (reinicios a las 17:20 y 22:20 UTC). Reglas desde entonces: **un solo reintento** por carril, con
+  caché del `Workflow`; ante otro mensaje de límite se para y se espera a la coordinadora, y nunca
+  se reanuda solo en el siguiente reinicio. Al cerrar un lote o track, el carril informa y **no
+  empieza el siguiente hasta que la coordinadora lo escriba**, para medir el coste real antes de
+  sostener varios carriles a la vez. El carril 4 queda en pausa hasta nueva orden.
+- **Fuentes versionadas (Python).** `cpython-docs` es la rama principal (docs 3.15) y el código del
+  alumno corre en Python 3.12 (Pyodide). Lo que cambió entre versiones (por ejemplo, UTF-8 como valor
+  por defecto) se prohíbe al escritor o se contrasta con 3.12 y 3.13; el piloto de lecciones largas lo
+  encontró en pl05.
+- **Informe al cerrar cada lote** (al coordinador): preguntas escritas, integradas y descartadas;
+  defectos por etiqueta antes y después del corrector; tokens de subagente y por pregunta
+  integrada; tiempo de pared; si hubo choque con el límite de uso.
+- **Cifras compartidas (autorizado por el dueño el 2026-11-06).** `check_docs.py` y el hook de push
+  exigen que los totales de preguntas, skills, lecciones, términos y cursos del ledger (fila
+  «Contenido»), de `docs/ARCHITECTURE.md`, de `CATALOGO_MAESTRO.md` §1 y de `frontend/src/lib/catalog.ts`
+  coincidan con el banco. **Cada carril cambia, en su PR de contenido, solo esos números**, con el
+  resultado de `python scripts/project_snapshot.py`, y deja `check_docs.py` en «All checks PASSED». No
+  toca el texto ni el estado de ninguna fila, ni `STATUS.md`, `CHANGELOG.md` ni este plan.
+- **Peligro conocido de esas cifras.** Dos PR que parten de la misma base y suman el mismo delta editan
+  las mismas líneas con el mismo valor: no chocan al fusionarse, pero dejan `master` con un total
+  equivocado. Por eso se fusionan de uno en uno, y **tras cada fusión el siguiente PR hace
+  `git merge origin/master` y regenera esos números** antes de que el dueño lo fusione. La coordinadora
+  avisa y comprueba `check_docs.py` sobre master más ese PR.
+- **Orden de fusión:** primero #418 (documentación y metas que los carriles necesitan), luego un PR
+  detrás de otro.
 
 ## 7. Registro
 
 | Fecha | Qué | Resultado |
 |---|---|---|
 | 2026-10-03 | Plan escrito y decisiones del dueño (ADR-59) | Piloto 37.25 pendiente |
+| 2026-11-01 | **Piloto de lecciones largas con Haiku 5.5** (sesión «Plan C», rama `claude/haiku-piloto-2026-11-01`): 10 lecciones de track01 desde `cpython-docs` (PSF-2.0), escritas y revisadas por Haiku, 40 agentes | **No superado: 6 de 10** frente a un criterio de 8 de 10 fijado antes de correr; 3 con defecto grave confirmado por ≥ 2 revisores y 1 con una copia de 10 palabras seguidas (máximo 8); código 10/10 ejecuta y coincide. Coste: 4.439.087 tokens de subagente, por encima del tope de 3 M que la sesión se había fijado. Sin integrar. No sustituye al piloto de §5.4 |
+| 2026-11-06 | **ADR-92 firmada por el dueño** (lección larga: campo nuevo, la corta intacta; fin de la pausa de ADR-70 #5; H.55 decidida) | Siguiente: piloto de 10 lecciones largas con Sonnet como escritor y revisor (§5.4), con coste aquí |
+| 2026-11-06 | **ADR-99, aceptación en bloque de las 18 decisiones del plan** (dueño: «acepta todas tus recomendaciones y actualiza el plan») | ADR-90 retirada; ADR-91 solo track01–03; orden §5; A en bloque con tope de 60 M por track; exenciones en metas; L de Microsoft = 50 de trabajo; ids de modelos en `CLAUDE.md`; 39.48 (resembrar ids) nueva; H.50, H.55 y H.57 decididas; documentación del piloto Haiku integrada como registro |
 | 2026-10-03 | **Piloto 37.25:** 10 Q de sk440203 (AZ-900, Azure Storage) desde 4 artículos de `azure-docs` (CC BY 4.0) | Revisión: **0 blocker, 1 major** (distractor defendible, corregido), 17 minor; 0 descartadas; 10/10 citas literales (comprobado con búsqueda en el texto). Puerta §7 PASS. Coste: 21 agentes Sonnet, 1.762.599 tokens de subagente según el Workflow (≈ 176 k por pregunta aceptada, casi todo relectura de artículos de ~3.400 palabras), 212 s de pared. Precio en dólares sin calcular |
 | 2026-10-04 | **Producción 37.10, track44 (AZ-900):** 190 Q en 10 skills (sk440201–sk440305), desde fragmentos de 7 repos de Microsoft Learn (CC BY 4.0; `entra-docs`, MIT) | Integradas 190, 0 descartadas; posiciones 48/47/47/48. Revisión del pase que entra: **1 blocker y 17 major en 17 preguntas** (8,9 %, bajo el umbral del 30 %), 433 minor; todas corregidas; releídas a mano contra su fragmento las 7 marcadas como no literales o no respaldadas y 5 al azar. Comprobación literal: 190/190 (el script cazó una mutación a propósito). Puerta §7 PASS. **Coste: 58.358.792 tokens de subagente, ≈ 307 k por pregunta**, porque fueron **dos pases**: el primero (29,1 M) se quedó sin 18 correctores por el límite de sesión, y al reanudarlo la caché solo sirvió a los 19 escritores; revisores y correctores corrieron otra vez (29,2 M). Un pase completo habría costado ≈ 153 k por pregunta, frente a 176 k del piloto: los fragmentos casi no abaratan. Pendiente: averiguar por qué la reanudación no reutilizó a los revisores antes del próximo track |
 | 2026-10-04 | **Producción 37.10, track46 (DP-900):** 208 Q en 16 skills (5–16 por skill según la fuente disponible), desde fragmentos elegidos a mano de `azure-docs` (Storage, Synapse, Data Factory, Stream Analytics), `sql-docs` (Azure SQL y tablas) y `architecture-center` (guía de datos), los tres CC BY 4.0 leído en su `LICENSE`. `azure-databases-docs` (Cosmos DB, MySQL, PostgreSQL) y `powerbi-docs` piden credenciales al clonar: no se usan, por no poder leer su licencia | 211 escritas → 208 integradas (fuera: 1 duplicada entre skills, 1 con un anuncio que caduca y 1 duplicada exacta que cazó `test_originality`). Revisión: **0 blocker y 12 major (5,8 %)**, todos corregidos; 409 minor. Cita literal 208/208 (con una mutación en rojo). `check_expl_key`: 10 sospechosas leídas; las 7 nuevas están bien y las 3 malas son de las 96 previas de plantilla (deuda aparte). La guarda de relleno cazó 2 opciones con «by default», reescritas. Puerta §7 PASS; track46 en 304/300. **Coste: 34.117.408 tokens de subagente, ≈ 164 k por pregunta** (lote A partido por el límite de uso y revisado con un workflow solo de revisión que lee las preguntas de fichero, sin reanudar). Que cada revisor lea solo su fragmento **no** abarata: el coste fijo es el contexto con el que arranca cada subagente, no el texto de la fuente |
@@ -150,3 +271,10 @@ reutilizan: se citan y se enlazan.
 | 2026-10-30 | **ADR-85, lote 2 de 37.10: track09 PCEP (variante `reusar`).** Fuente: documentación de Python de la rama 3.15 de cpython (la que sirve docs.python.org/3; stdtypes, functions y exceptions viven en `builtins/`), 645 fragmentos por encabezado y por directiva (`#int`, `#ValueError`). Escritor, juez de gemelas, revisor y corrector Sonnet por skill; cada pregunta con `quote` literal del fragmento y, si muestra código, `code_check` que se ejecuta | 66 escritas → **34 integradas** (29 de opción múltiple y 5 ejecutables; el §7 quitó 4 gemelas más del track01). Comprobación a máquina de las 59 de opción múltiple: cita literal, el código de 53 se ejecutó y su salida es la opción correcta, la correcta nunca la más larga, sin coletillas. Revisión: 2 blocker y 10 major en total, corregidos; 0 descartadas por el corrector. **Gemelas:** el juez dentro del Workflow (práctica y reservadas de la skill + 25 vecinas) cazó 1; un juez posterior contra **todo** el banco (8 vecinas TF-IDF por pregunta) quitó **21 de 45** y, tras reponer 14 con las 80 más parecidas como prohibidas, **5 de 14**. El track01 (Python básico) ya cubre casi todos los hechos de PCEP: **desde aquí, el juez de todo el banco va antes del revisor y la lista prohibida sale de todo el banco, no de la skill**. La correcta es la más corta en 5/33. **Suelo de ejecutables:** las 33 bajaban track09 a 13,9 % de práctica ejecutable (suelo 15 %, `check_question_bank`): 7 `fill_blank_exec` más, cada relleno ejecutado y su salida igual a la respuesta; el juez de gemelas quitó 2 (una de ellas, la trasposición de matrices, la vio la lectura y no las vecinas TF-IDF). Ejecutable 47/303 = 15,5 %. Práctica 267 → 301. **Coste: 12.829.724 tokens de subagente** (6.074.245 el pase de 45, 4.319.351 la reposición de 14, 2.132.865 las ejecutables, 303.263 los tres jueces), **≈ 377 k por pregunta integrada**: 32 de 66 se tiraron por gemelas. **Lección:** aun con juez, el §7 que lee a mano el track01 encuentra gemelas que TF-IDF no trae, y cada ronda encontraba más. **El dueño fijó el criterio (ADR-85 #5):** gemela es solo frente a la misma certificación (práctica o reservada) o a otra certificación; un hecho repetido de un track de aprendizaje es refuerzo. Con ese criterio, las 2 que marcó el tercer §7 (frente a `q010403011` y `q010302002`) se quedan |
 | 2026-10-30 | **ADR-85, lote 3 de 37.10: track44 AZ-900 (variante `reusar`).** 13 artículos de `azure-docs` (CC BY 4.0) en 151 fragmentos; 5 skills de mod4402/4403 (los de fiabilidad y Azure Monitor ya no viven en `azure-docs`; mod4401 sale de la ruta de formación, fuera del índice). **Orden nuevo:** escritor (con las 60 preguntas más parecidas de todo el banco como prohibidas) → juez de gemelas contra todo el banco → revisor y corrector solo sobre las supervivientes | 10 escritas → **9 integradas** (1 gemela). Revisión: 0 blocker, 1 major, 13 minor, corregidos. Cita literal 9/9. La correcta era la más corta en 7/9 (EN) y 8/9 (ES): se alargó solo la correcta de 4, con un matiz del fragmento y revisión, sin tocar distractores → 3/9 y 4/9. AZ-900 295 → 304; **práctica de las 11 certificaciones completa**. **Coste: 1.792.582 tokens de subagente, ≈ 199 k por pregunta integrada.** Lección: la regla de longitud del escritor tiene que decir también «no la más corta» |
 | 2026-10-31 | **ADR-85, lote 4 (39.44): relleno de plantilla reescrito en sitio.** 127 preguntas de práctica (MLA-C01 54, AZ-900 27, AI-901 16, DP-900 30) con los mismos ids, porque el cargador no retira preguntas; fuentes: 60 páginas de SageMaker (`cita`) y 6 repos de Microsoft Learn (`reusar`) | Primera pasada: 6 blocker, 34 major, 108 minor en 122 (28 % con blocker/major, bajo la regla de parada); segunda revisión de las 34: 0 blocker, 9 major, corregidas; 0 descartadas; §7: gemelas entre las propias reescritas → juez de gemelas sobre el lote entero, 23 + 5 reescritas (las 5, en serie); §7 n.º 3: 2.ª familia de plantilla, 56 más (+ 20 gemelas en serie); §7 n.º 4: 3.ª familia («primary function of»), 10 más y 4 gemelas antiguas, en serie por certificación (4,2 M); §7 n.º 5: 2 más de MLA-C01 con la 1.ª familia sin «del servicio» y un «MLA-C02» inexistente, desde fragmentos de Bedrock (0,6 M); §7 n.º 6: esas 2 eran gemelas de AIF-C01 (mismo corpus) y 5 de una línea llevaban español en `options_en`; 7 reescritas, 4 de ellas una segunda vez por nivel o por gemela (3,7 M); §7 n.º 7: 28 definiciones de una línea con distractores de una palabra («Database», «VM», «A web server») repetidos en 5–12 preguntas, reescritas en serie con las preguntas de los tracks 08–11 y 40–46 como prohibidas (≈ 9 M, cota alta: la reanudación tras el límite de uso puede repetir el cómputo de los agentes en caché). **232 preguntas, ≈ 65 M de tokens, ≈ 282 k por pregunta** **§7 n.º 8 (REFUTADA): 45 preguntas más (36 con distractores de saco con sufijo, `q4401053` con `options_en` en español y 8 gemelas entre ellas y el banco), ≈ 15,8 M de tokens; lección: la guarda de saco no quitaba «by default / per the specification» y la de idioma no veía listas idénticas a las ES.** |
+| 2026-11-06 | **Carriles de contenido autorizados** (enmienda de ADR-99: el dueño delegó en la sesión de progreso; respuesta «autorizo con cambios») | Carriles 1 y 2 primero; ante el «autoriza todo completo» del dueño (15:59 UTC) se crean también el 3, el 4 y el 5 a las 16:12. Los lotes B y C siguen esperando su «sí». Choque abierto con el hook de push por las cifras compartidas: punto 6 de la enmienda |
+| 2026-11-06 | **El dueño da el «sí» a los lotes B y C** (track19 y 23; 20, 21, 16, 29, 05, 04, 17, 13, 06 y 07), en el chat de la sesión coordinadora | Los 23 tracks pendientes de 37.6 quedan autorizados con los topes de ADR-99 #6. El ritmo lo sigue marcando la coordinadora: sin track nuevo hasta medir el coste por pregunta tras el límite de uso de 5 h |
+| 2026-11-06 | **Carril 2, lote track02 (37.6, nivel A).** 8 skills nuevas (dataclasses, enum, unittest, doctest, re, contextlib, logging, glob y pathlib) en el módulo nuevo mod0207 y en mod0201 y mod0205, desde `cpython-docs` (PSF-2.0, `reusar`). Cifras del **informe del carril**: la rama aún no está empujada y no las he reproducido | 80 escritas → **80 integradas**, 0 descartadas, 0 gemelas marcadas. Revisión: 0 blocker, 1 major (un hueco de doctest con 2 respuestas válidas) y 11 minor, todos corregidos. La comprobación a máquina cazó lo que el revisor no vio: 4 preguntas con la correcta la más larga y 8 ejecutables que no corren en el navegador. **Coste: 4.322.919 tokens de subagente (2.617.324 el pase cortado por el límite de uso y 1.705.595 el reintento), ≈ 54 k por pregunta integrada**, frente a 125–377 k de los lotes 1–4: este lote no tuvo reposiciones por gemelas. Un choque con el límite de 5 h, un solo reintento. **Defecto de producto hallado:** `frontend/public/pyodide-worker.js` bloquea el módulo `os` incluso cuando lo importa la biblioteca estándar por dentro, de modo que `unittest`, `doctest`, `pathlib`, `glob` y `tempfile` dan `ImportError` en el navegador. Esas preguntas pasaron a `code_output` (como ya lo está `pytest` en sk020501), y el botón «Ejecutar para verificar» de `QuizScreen.tsx` aparece en toda `code_output` con código y fallará en ellas. sk020506, sk020507 y sk020704 no tienen ninguna pregunta ejecutable en el navegador. `pytest backend/tests/content`: un fallo (les200203, EXPLAIN de SQLite en la lección SQL de track20) que el carril ve igual sin sus cambios |
+| 2026-11-06 | **Piloto de lecciones largas con Sonnet (carril 5, PR #434).** 10 lecciones de track01 desde `cpython-docs` (rama principal, docs 3.15, sha 3c92a06e; el índice anota 80f9aa0b); 10 escritores y 30 revisores independientes (3 por lección), todos Sonnet. Criterio fijado antes: 8 de 10 sin `blocker`/`major` confirmado por ≥ 2 revisores, código 10/10, copia ≤ 8 palabras; aplicado a la lección sin corrector | **NO SUPERADO y regla de parada superada** (más de 3 de 10 con grave confirmado). Código 10/10 en Python 3.12 y 3.13. Copia: pl04 y pl10 con 10 palabras seguidas (fallan). 0 blocker y 27 major en 8 de 10 lecciones. Graves confirmados por ≥ 2 revisores en pl03, pl04, pl05, pl08 y pl09; pasan 4 de 10 con el criterio estricto (pl01, pl02, pl06, pl07). **Reproduje dos fallos** que el carril da por reproducidos: en pl10 el entero 3602879701896397 tiene 52 bits y no 53 (`bit_length`), y pl03 anuncia «siete métodos de lista» con más de siete en su código. Lectura del propio carril: casi todos los graves son «cierto y ejecutado, pero no está en el fragmento asignado», una incoherencia de su diseño (la regla del escritor decía «fuente o ejecución» y los revisores exigieron «fuente»), no una incapacidad demostrada del modelo. No es comparable sin más con el 6/10 de Haiku, porque los revisores eran distintos. **Coste: 3,86–5,49 M de tokens de subagente** (1.639.107 los escritores y 3.855.636 la segunda pasada; el workflow no dice si esta incluye los escritores servidos de caché), 386–549 k por lección; tope de 8 M respetado. Un choque con el límite de 5 h, un reintento. **Decide el dueño** (ADR-92 y regla de parada): repetir con el diseño corregido (un fragmento por bloque y datos de visual bilingües) o sacar las largas del calendario |
+| 2026-11-06 | **Carril 1, lote 39.47 (PR #440, rama `claude/cert-39-47`).** Reescritura en sitio de distractores y explicaciones de práctica de track44, 45 y 46 (AZ-900, AI-901, DP-900): 114 con coletilla o «fragmento» más la cola de saco de 76, con 44 comunes = 146 tratadas | 146 integradas, 0 descartadas, **140 cambiadas**; delta de cifras 0. Revisión (Sonnet, 14 lotes y una segunda pasada de 8): 3 blocker, 1 major y 62 minor, corregidos; sin segunda revisión tras el corrector. Guarda nueva `test_no_fragment_mentions` (mutada en rojo por el carril). **Desviación:** la cola de saco no llega a 0 por reescritura sino a **23, con una lista de excepción nominal** que solo puede encoger (nombres de servicio, cifras, listas paralelas; alargarlos crea pista de longitud). 57 de las 146 citan una guía de estudio sin fragmento verificable. **Coste (informe del carril): 5,40 M de tokens de subagente, ≈ 37 k por pregunta tratada**; no recuenta quizá los agentes servidos de caché. Un choque con el límite de 5 h, un reintento. **Verificación independiente de la coordinadora:** 140 cambiadas de 915 preguntas en 9 ficheros; solo cambian opciones (109 ES, 107 EN) y explicaciones (137); enunciado, `correct_index` y texto de la opción correcta idénticos, 0 ids añadidos o quitados; la correcta era la más corta en el 37 % de las 110 con opciones cambiadas y ahora lo es en el 6 % (ES) y 4 % (EN), y nunca la más larga; las tres guardas pasan (8 tests), `check_question_bank`, `question_diversity`, `catalog_coverage --check` y `check_docs.py` pasan en la rama del carril; leída una muestra de 12 al azar sin ver defectos (no es revisión completa). **Suite entera de `tests/content` repetida por mí sobre la rama del carril (HEAD fd348191, tras el merge de la rama del #418): 77.512 pasan, 1 falla y 21 xfail, en 2 min 23 s.** El único fallo es `les200203` (la columna `notused` de `EXPLAIN QUERY PLAN` sale 55 y la lección espera 0): falla igual en mi rama sin los cambios del carril, con SQLite 3.53.1, así que es una guarda que depende de la versión de SQLite del entorno y no del lote |
+| 2026-11-06 | **Carril 3, lote track14 (37.6, nivel A).** 8 skills nuevas de JavaScript puro en dos módulos nuevos (mod1407, APIs de la plataforma web: URL, fetch sin red, JSON y `structuredClone`, expresiones regulares; mod1408, calidad, estado y rendimiento: tests, inmutabilidad, reducers, memoización). Fuentes: `react-dev` (CC BY 4.0, entrada nueva en el índice con alias), `nodejs-docs` solo como `cita` y MDN como `cita`. Cifras del **informe del carril**, verificadas por mí al final de la fila; PR #444 | 80 escritas → **80 integradas**, 0 descartadas. La comprobación a máquina rechazó 31 de 80 antes de reparar (≈ 20 con la correcta la más larga, 7 que faltaban, 3 con tramos de 8 palabras, 2 con el hueco vacío dando la respuesta, 2 con opciones de una palabra) y se repararon en un segundo Workflow. Revisión: 1 blocker, 6 major y 20 minor en el primer pase; 1 major y 7 minor en las reparadas; todos corregidos. Los jueces de gemelas marcaron 0 (el carril no pudo verificar que ejecutaran su script; contraste propio con TF-IDF: 23 pares ≥ 0,5 que a mano son hechos distintos). Los 33 `js_exec` dan la misma salida en Node y en un Worker real de Chromium. **Coste: ≤ 6,64 M de tokens de subagente, ≤ 83 k por pregunta integrada** (cota superior: incluye agentes servidos de caché; 1,43 M + 2,82 M + 2,39 M). Un choque con el límite de 5 h, un reintento. track14: 32 skills, 435 preguntas, 8 de 32 con ≥ 3 con código (las 24 existentes siguen en 0 de 24, sin convertir). Delta de cifras compartidas: +80 preguntas, +8 skills, +8 lecciones, +8 términos y +2 cursos. **Verificación independiente de la coordinadora (PR #444, rama `claude/web-track14`):** el lote se limita a track14 (en `tracks.json` solo cambia track14, de 6 a 8 módulos y de 24 a 32 skills, con las 24 existentes intactas; glosario de 40 a 48 con los existentes intactos; `index.json` gana una sola entrada, `react-dev`, sin tocar las demás, y su licencia CC BY 4.0 la contrasté yo en `LICENSE-DOCS.md` de reactjs/react.dev); 80 preguntas nuevas (33 `js_exec` y 47 de opción múltiple, 10 por skill, todas de práctica); **los 33 `js_exec` reejecutados por mí en Node 22: 66 ejecuciones (ES y EN) sin fallos, con el hueco vacío ninguno da la respuesta y ninguno usa `require`, `process`, `import` ni módulos de Node**; las cifras compartidas cambian solo en números (ledger, `ARCHITECTURE.md`, cinco filas de `CATALOGO_MAESTRO.md` §1 y `catalog.ts`); `check_question_bank`, `question_diversity`, `catalog_coverage --check` y `check_docs` pasan en la rama; **suite entera de `tests/content` repetida por mí: 77.996 pasan, 1 falla (`les200203`, el mismo fallo de SQLite del entorno) y 21 xfail**; leída una muestra de 10 preguntas de opción múltiple, hechos correctos y sin defectos a la vista (no es revisión completa). No repetí la prueba en un Worker real de Chromium que hizo el carril |
+| 2026-11-06 | **El dueño ordena repetir el piloto de lecciones largas con el diseño corregido.** Criterio, tope y diseño fijados antes de correr en §5.5 | Lo ejecuta el carril 5, rama `claude/sistemas-piloto-v2`. El veredicto se mide igual que en la primera vuelta (antes de corrector) para que sean comparables; tope de 8 M de tokens |

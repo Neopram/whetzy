@@ -119,12 +119,20 @@ def test_reservadas_son_2_veces_el_examen() -> None:
 
 def test_sin_longitud_publicada_las_reservadas_quedan_pendientes(metas, catalog) -> None:
     assert cov.cert_targets(None, CERT) == {"practica": 300, "reservadas": "pendiente"}
-    result = cov.measure(metas, catalog)
+    # Desde ADR-99 #15 las tres de Microsoft llevan una L de trabajo (50) con su URL; el camino
+    # «sin L → pendiente» se comprueba quitándosela a una copia.
+    m = copy.deepcopy(metas)
+    az = next(c for c in m["certificaciones"] if c["id"] == "track44")
+    assert az["preguntas_examen"] == 50 and az["preguntas_examen_fuente"].startswith("https://")
+    az["preguntas_examen"] = None
+    result = cov.measure(m, catalog)
     az900 = next(c for c in result["certificaciones"] if c["id"] == "track44")
     assert az900["reservadas_meta"] == "pendiente"
     assert "track44" in result["totales"]["cert_sin_longitud"]
     con_l = [c for c in result["certificaciones"] if c["preguntas_examen"]]
     assert result["totales"]["cert_reservadas_pendientes"] == sum(c["reservadas_pendientes"] for c in con_l)
+    real = cov.measure(metas, catalog)
+    assert real["totales"]["cert_sin_longitud"] == []
 
 
 # ── metas ↔ catálogo (--check) ───────────────────────────────────────────────

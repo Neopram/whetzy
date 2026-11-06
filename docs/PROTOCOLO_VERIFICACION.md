@@ -48,11 +48,11 @@ verificación**. De ahí las cinco reglas de §1.
 
 | Rol | Modelo | Regla |
 |---|---|---|
-| Hilo principal (orquestador) | Sesión programada: el de `settings.json` (Sonnet 4.6); sesión interactiva: **Sonnet 5** (ADR-52) | Decide, integra, commitea. No lee lo que puede delegar. |
-| Workers de lectura | **Haiku 4.5** | Inventarios, diffs doc↔código, greps, verificación adversaria de tareas que no son contenido. |
-| Escritor de contenido (autoría masiva) | **Sonnet 5** | Lecciones, preguntas, distractores y explicaciones en `Workflow`, escritas desde un fragmento de fuente `reusar` (ADR-59, 2026-10-03; `PLAN_CONTENIDO.md`). Nunca llega al repo sin el revisor de la fila siguiente. |
-| Revisor y corrector de contenido | **Sonnet 5** | Revisión adversaria **completa** contra el fragmento de fuente y corrección de lo que escribe el escritor, tras la puerta §7 del catálogo y `scripts/content_qa/` (ADR-52/59). |
-| Workers de riesgo | Sonnet 5 (ADR-52) | Solo si la tarea **escribe** en: `backend/app/core/**`, `backend/app/api/v1/endpoints/auth*.py`, `oauth*`, `billing*`, `entitlements*`, `backend/app/services/engine/**`, `backend/alembic/**`, `backend/app/main.py`, `frontend/src/services/api.ts`, `frontend/src/App.tsx`, cualquier fichero de `legal/`. |
+| Hilo principal (orquestador) | Sesión programada: el de `settings.json` (Sonnet 4.6); sesión interactiva: **Sonnet** (`claude-sonnet-5-5`, ADR-52 y ADR-99 #12) | Decide, integra, commitea. No lee lo que puede delegar. |
+| Workers de lectura | **Haiku** (`claude-haiku-5-5`) | Inventarios, diffs doc↔código, greps, verificación adversaria de tareas que no son contenido. |
+| Escritor de contenido (autoría masiva) | **Sonnet** (`claude-sonnet-5-5`) | Lecciones, preguntas, distractores y explicaciones en `Workflow`, escritas desde un fragmento de fuente `reusar` (ADR-59, 2026-10-03; `PLAN_CONTENIDO.md`). Nunca llega al repo sin el revisor de la fila siguiente. |
+| Revisor y corrector de contenido | **Sonnet** (`claude-sonnet-5-5`) | Revisión adversaria **completa** contra el fragmento de fuente y corrección de lo que escribe el escritor, tras la puerta §7 del catálogo y `scripts/content_qa/` (ADR-52/59). |
+| Workers de riesgo | Sonnet (`claude-sonnet-5-5`, ADR-52) | Solo si la tarea **escribe** en: `backend/app/core/**`, `backend/app/api/v1/endpoints/auth*.py`, `oauth*`, `billing*`, `entitlements*`, `backend/app/services/engine/**`, `backend/alembic/**`, `backend/app/main.py`, `frontend/src/services/api.ts`, `frontend/src/App.tsx`, cualquier fichero de `legal/`. |
 | Opus 4.x / Fable | **Prohibidos** en cualquier sesión (ADR-52) | Si una tarea parece necesitarlos, es `HUMAN-BLOCKED`: describe qué decisión irreversible hay y sigue con otra. |
 
 **Dieta de contexto** (lo que más tokens ahorra, en orden):
