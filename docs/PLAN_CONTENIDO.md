@@ -193,6 +193,12 @@ Reglas de todo carril:
 - **Paradas** (se avisa al coordinador por `send_message`): un track por encima de 60 M de tokens,
   más de 3 de 10 con `blocker`/`major`, o cualquier mensaje de límite de uso. Con el límite semanal
   se pausan todos los carriles.
+- **Límite de uso de 5 horas (medido el 2026-11-06).** Cuatro carriles lo alcanzaron a la vez
+  (reinicios a las 17:20 y 22:20 UTC). Reglas desde entonces: **un solo reintento** por carril, con
+  caché del `Workflow`; ante otro mensaje de límite se para y se espera a la coordinadora, y nunca
+  se reanuda solo en el siguiente reinicio. Al cerrar un lote o track, el carril informa y **no
+  empieza el siguiente hasta que la coordinadora lo escriba**, para medir el coste real antes de
+  sostener varios carriles a la vez. El carril 4 queda en pausa hasta nueva orden.
 - **Informe al cerrar cada lote** (al coordinador): preguntas escritas, integradas y descartadas;
   defectos por etiqueta antes y después del corrector; tokens de subagente y por pregunta
   integrada; tiempo de pared; si hubo choque con el límite de uso.
