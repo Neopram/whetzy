@@ -5,6 +5,23 @@ Versioning: [Semantic Versioning](https://semver.org/)
 
 ---
 
+## [Unreleased] — 2026-11-06 (reembolso de Paddle atómico, Pg-1)
+
+**ES**
+
+- `_apply_refund` ya no hace `commit` entre retirar la certificación y retirar el plan: ambas cosas, y la fila del
+  evento en `paddle_events`, se confirman juntas. Antes, si la retirada del plan fallaba después, el evento quedaba
+  confirmado, Paddle reintentaba, el reintento se descartaba como duplicado y el plan no se retiraba nunca. La
+  cancelación de la suscripción en Paddle sigue yendo después del commit y sin 500 si Paddle no la acepta.
+- Sin verificar: Postgres real ni una entrega real de Paddle. Pg-2 y Pg-7 siguen abiertos.
+
+**EN**
+
+- `_apply_refund` no longer commits between revoking the certification and revoking the plan: both, and the
+  `paddle_events` row, commit together, so a Paddle retry after a mid-way failure is applied instead of dropped.
+
+---
+
 ## [Unreleased] — 2026-11-01 (nuevo endpoint GET /progress/activity)
 
 **ES**
