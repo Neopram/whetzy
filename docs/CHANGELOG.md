@@ -5,6 +5,20 @@ Versioning: [Semantic Versioning](https://semver.org/)
 
 ---
 
+## [Unreleased] — 2026-11-06 (documentación; la app no cambia)
+
+**ES**
+
+- La app no cambia. Se transcriben la firma de ADR-92 (lección larga) y la aceptación en bloque ADR-99 de las
+  18 decisiones del plan de contenido: modelos, orden de producción, topes por lote, exenciones «con código»
+  y longitud de trabajo de los exámenes de Microsoft en las metas del catálogo.
+
+**EN**
+
+- The app does not change. The owner's signature of ADR-92 (long lesson) and the ADR-99 block acceptance of
+  the 18 content-plan decisions are written down: models, production order, per-batch caps, "with code"
+  exemptions and a working exam length for the Microsoft certifications in the catalog targets.
+
 ## [Unreleased] — 2026-11-01 (nuevo endpoint GET /progress/activity)
 
 **ES**
