@@ -1,0 +1,170 @@
+{
+  "id": "pl04",
+  "skill_id": "sk010801",
+  "fuente_fichero": "Doc/tutorial/modules.rst",
+  "titulo_es": "import y from...import: qué nombres entran en tu programa",
+  "titulo_en": "import and from...import: which names enter your program",
+  "bloques": [
+    {
+      "tipo": "escenario",
+      "titulo_es": "Un precio de envío que no debe pisar tu precio de producto",
+      "titulo_en": "A shipping price that must not overwrite your product price",
+      "texto_es": "Un compañero ha escrito un fichero llamado tarifas.py con una función que calcula el coste de envío según los kilos y una constante con el IVA. Tú estás haciendo un programa de pedidos y ya tienes una variable llamada precio que guarda el precio del producto: 25. Necesitas el coste de enviar un paquete de 3 kilos, usando la función del compañero, sin perder tu variable.\nAquí aparece el problema real de importar: la función del módulo también se llama precio. Según cómo escribas la importación, la función vivirá bajo un prefijo y tu variable seguirá intacta, o la función ocupará el nombre y tu 25 desaparecerá sin aviso. Además, el módulo imprime un mensaje al cargarse, y quieres saber cuántas veces aparece si lo importas desde varios sitios del programa.\nResolver este encargo exige entender una sola idea: cada importación decide qué nombre se crea en tu espacio de nombres y a qué apunta ese nombre.",
+      "texto_en": "A colleague has written a file called tarifas.py containing a function that computes the shipping cost from the weight in kilos, plus a constant holding the VAT rate. You are building an orders program and you already have a variable called precio that stores the product price: 25. You need the cost of shipping a 3 kilo parcel, using your colleague's function, without losing your variable.\nHere is the real problem of importing: the module's function is also called precio. Depending on how you write the import, the function will live under a prefix and your variable stays untouched, or the function will take over the name and your 25 vanishes without any warning. On top of that, the module prints a message when it loads, and you want to know how many times that message shows up if you import it from several places in the program.\nSolving this task requires a single idea: every import decides which name is created in your namespace and what that name points to."
+    },
+    {
+      "tipo": "concepto",
+      "titulo_es": "Un módulo es un fichero, y importar crea un nombre",
+      "titulo_en": "A module is a file, and importing creates a name",
+      "texto_es": "Un módulo es un fichero con definiciones y sentencias de Python. Su nombre es el del fichero sin la terminación .py: el fichero tarifas.py es el módulo tarifas. Dentro del propio módulo, ese nombre está disponible como texto en la variable global __name__.\nLa forma básica es escribir import seguido del nombre del módulo. Esta sentencia no copia las funciones del módulo a tu programa. Lo único que añade a tu espacio de nombres es el nombre del módulo, que apunta al módulo cargado. Para llegar a lo que contiene hay que pasar por ese nombre, con un punto: el módulo, un punto y el elemento.\nPor qué funciona así: cada módulo tiene su propio espacio de nombres privado, que es el espacio global para todas las funciones definidas en él. Gracias a eso, el autor de tarifas puede tener una variable o una función llamada precio sin preocuparse de si tu programa también usa ese nombre. Tu precio y el suyo viven en sitios distintos, y el prefijo del módulo es lo que te permite distinguirlos.\nPor convención, aunque no es obligatorio, las sentencias import se escriben al principio del fichero. Los nombres que importas en el nivel superior pasan a ser globales de ese fichero.",
+      "texto_en": "A module is a file holding Python definitions and statements. Its name is the file name without the .py ending: the file tarifas.py is the module tarifas. Inside the module itself, that name is available as a string in the global variable __name__.\nThe basic form is import followed by the module name. This statement does not copy the module's functions into your program. The only thing it adds to your namespace is the module name, which points to the loaded module. To reach what the module contains you go through that name, with a dot: the module, a dot, and the item.\nWhy it works this way: every module has its own private namespace, which acts as the global space for all functions defined in it. Thanks to that, the author of tarifas can have a variable or function called precio without worrying whether your program uses the same name. Your precio and theirs live in different places, and the module prefix is what lets you tell them apart.\nBy convention, although it is not mandatory, import statements are written at the top of the file. The names you import at the top level become globals of that file."
+    },
+    {
+      "tipo": "concepto",
+      "titulo_es": "from...import: traer el nombre suelto, sin prefijo",
+      "titulo_en": "from...import: bringing the bare name, with no prefix",
+      "texto_es": "La variante from módulo import nombre hace otra cosa: crea directamente en tu espacio de nombres el nombre que indicas, apuntando al objeto que ese módulo define. Después lo usas sin prefijo. A cambio, el nombre del módulo no se crea: si solo escribiste from tarifas import IVA, la palabra tarifas no existe en tu programa, y usarla provoca un NameError.\nEste detalle tiene una consecuencia seria para tu escenario. Un nombre de tu programa solo puede apuntar a una cosa a la vez. Si antes de la importación ya tenías una variable llamada precio y escribes from tarifas import precio, el nombre pasa a apuntar a la función y tu 25 queda sin ninguna referencia. Python no avisa: la asignación implícita de la importación es una asignación más.\nLa salida es la palabra as, que decide el nombre local. Con import tarifas as t, el nombre t apunta al módulo; el efecto es el mismo que import tarifas, solo que el módulo se llama t en tu código. Con from tarifas import precio as precio_envio, el nombre precio_envio apunta a la función y tu precio no se toca. En ambos casos el nombre original del módulo o de la función no se crea.\nUna regla práctica: usa import módulo cuando necesites varias cosas del módulo o cuando el prefijo aclare de dónde viene cada nombre; usa from...import cuando uses una o dos funciones muchas veces y el nombre no choque con ninguno tuyo.",
+      "texto_en": "The variant from module import name does something different: it creates, directly in your namespace, the name you list, pointing to the object that module defines. Afterwards you use it with no prefix. In exchange, the module name is not created: if you only wrote from tarifas import IVA, the word tarifas does not exist in your program, and using it raises a NameError.\nThis detail has a serious consequence for your scenario. A name in your program can only point to one thing at a time. If you already had a variable called precio before the import and you write from tarifas import precio, the name now points to the function and your 25 is left without any reference. Python gives no warning: the implicit assignment done by the import is just one more assignment.\nThe way out is the word as, which chooses the local name. With import tarifas as t, the name t points to the module; the effect is the same as import tarifas, except that the module is called t in your code. With from tarifas import precio as precio_envio, the name precio_envio points to the function and your precio is not touched. In both cases the original name of the module or function is not created.\nA practical rule: use import module when you need several things from the module or when the prefix makes clear where each name comes from; use from...import when you use one or two functions many times and the name does not clash with any of yours."
+    },
+    {
+      "tipo": "concepto",
+      "titulo_es": "El módulo se ejecuta una vez, y el asterisco trae demasiado",
+      "titulo_en": "The module runs once, and the star brings too much",
+      "texto_es": "Un módulo puede contener sentencias ejecutables además de definiciones, y están pensadas para inicializarlo. Se ejecutan solo la primera vez que el nombre del módulo aparece en una sentencia de importación. Las siguientes importaciones, de cualquiera de las dos formas, reutilizan el módulo ya cargado en esa sesión del intérprete y no repiten el mensaje. Una definición de función también es una sentencia que se ejecuta: ejecutarla añade el nombre de la función al espacio global del módulo.\nPor eso, si editas un módulo mientras pruebas algo de forma interactiva, tus cambios no se ven: hay que reiniciar el intérprete o, si solo es un módulo, recargarlo con importlib.reload.\nQueda la forma con asterisco: from módulo import * trae todos los nombres que el módulo define, salvo los que empiezan por guion bajo. Es cómodo, pero mete en tu programa un conjunto de nombres que no controlas y que puede tapar otros tuyos; además, quien lee el código no sabe de dónde viene cada nombre. La práctica habitual es evitarla; solo se tolera en sesiones interactivas para escribir menos.\nSi lo que importas viene de un paquete, que es una carpeta de módulos, la forma from paquete import submódulo es la notación recomendada, salvo que necesites submódulos con el mismo nombre de paquetes distintos. Esa excepción es otro caso de choque de nombres.",
+      "texto_en": "A module can contain executable statements as well as definitions, and they are meant to initialise it. They run only the first time the module name appears in an import statement. Later imports, in either form, reuse the module already loaded in that interpreter session and do not repeat the message. A function definition is also a statement that gets executed: running it adds the function name to the module's global namespace.\nFor that reason, if you edit a module while testing something interactively, your changes do not show up: you must restart the interpreter or, if it is just one module, reload it with importlib.reload.\nThat leaves the star form: from module import * brings every name the module defines, except those starting with an underscore. It is convenient, but it drops into your program a set of names you do not control, which may cover some of yours; besides, whoever reads the code cannot tell where each name comes from. The usual practice is to avoid it; it is only tolerated in interactive sessions to save typing.\nIf what you import comes from a package, which is a folder of modules, the form from package import submodule is the recommended notation, unless you need submodules with the same name from different packages. That exception is one more case of name clashes."
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo_es": "Solución: el envío de 3 kilos con el precio del producto intacto",
+      "titulo_en": "Solution: shipping 3 kilos with the product price intact",
+      "intro_es": "El programa crea tarifas.py en una carpeta temporal para ser autocontenido, la añade a la lista de carpetas donde Python busca módulos y resuelve el escenario: obtiene el envío y conserva el 25.",
+      "intro_en": "The program creates tarifas.py in a temporary folder so that it is self-contained, adds that folder to the list of directories where Python looks for modules, and solves the scenario: it gets the shipping cost and keeps the 25.",
+      "pasos": [
+        {
+          "es": "Se escribe el fichero tarifas.py con el mensaje de carga, el IVA, una base con guion bajo y la función precio(kg), que devuelve la base más dos por kilo. La carpeta se inserta en sys.path para que la importación lo encuentre.",
+          "en": "The file tarifas.py is written with the loading message, the VAT rate, a base with a leading underscore, and the function precio(kg), which returns the base plus two per kilo. The folder is inserted into sys.path so the import can find it.",
+          "codigo_ref": "c1"
+        },
+        {
+          "es": "Se crea tu variable precio con el valor 25. Todavía no se ha importado nada.",
+          "en": "Your variable precio is created with the value 25. Nothing has been imported yet.",
+          "codigo_ref": "c1"
+        },
+        {
+          "es": "Se escribe import tarifas dos veces seguidas. El mensaje de carga sale una sola vez: la segunda sentencia reutiliza el módulo ya cargado.",
+          "en": "import tarifas is written twice in a row. The loading message appears only once: the second statement reuses the module already loaded.",
+          "codigo_ref": "c1"
+        },
+        {
+          "es": "tarifas.precio(3) calcula 4 + 2 * 3 = 10, y precio sigue valiendo 25. El prefijo mantiene separadas la función del módulo y tu variable.",
+          "en": "tarifas.precio(3) computes 4 + 2 * 3 = 10, and precio is still 25. The prefix keeps the module's function and your variable apart.",
+          "codigo_ref": "c1"
+        },
+        {
+          "es": "from tarifas import precio as precio_envio crea el nombre precio_envio sin recargar el módulo (no hay segundo mensaje). Devuelve el mismo 10 y tu precio sigue en 25.",
+          "en": "from tarifas import precio as precio_envio creates the name precio_envio without reloading the module (there is no second message). It returns the same 10 and your precio is still 25.",
+          "codigo_ref": "c1"
+        },
+        {
+          "es": "La última línea comprueba con dir() que los nombres tarifas y precio_envio existen a la vez en tu programa: el módulo y el alias de la función conviven.",
+          "en": "The last line checks with dir() that the names tarifas and precio_envio exist side by side in your program: the module and the function alias coexist.",
+          "codigo_ref": "c1"
+        }
+      ],
+      "codigo_ref": "c1"
+    },
+    {
+      "tipo": "visual",
+      "titulo_es": "Qué nombre crea cada forma de importar",
+      "titulo_en": "Which name each import form creates",
+      "visual": {
+        "forma": "tabla",
+        "datos": {
+          "columnas": ["Sentencia", "Nombre que se crea", "Cómo se usa precio", "Riesgo de pisar un nombre tuyo"],
+          "filas": [
+            ["import tarifas", "tarifas (el módulo)", "tarifas.precio(3)", "Solo si ya usabas tarifas"],
+            ["import tarifas as t", "t (el módulo)", "t.precio(3)", "Solo si ya usabas t"],
+            ["from tarifas import precio", "precio (la función); tarifas no existe", "precio(3)", "Alto: tapa tu precio"],
+            ["from tarifas import precio as precio_envio", "precio_envio (la función)", "precio_envio(3)", "Solo si ya usabas precio_envio"],
+            ["from tarifas import *", "Todos los públicos, sin guion bajo inicial", "precio(3)", "Alto: no controlas cuáles son"]
+          ]
+        }
+      },
+      "alt_es": "Tabla de cinco filas con cuatro columnas: la sentencia de importación, el nombre que crea en tu programa, cómo se llama a la función precio y el riesgo de sobrescribir un nombre propio. Las dos formas con prefijo o alias tienen riesgo bajo; from con precio y el asterisco tienen riesgo alto.",
+      "alt_en": "Table with five rows and four columns: the import statement, the name it creates in your program, how the function precio is called, and the risk of overwriting one of your own names. The two forms with prefix or alias carry low risk; from with precio and the star carry high risk."
+    },
+    {
+      "tipo": "errores",
+      "titulo_es": "Tres errores que se repiten",
+      "titulo_en": "Three mistakes that keep recurring",
+      "items": [
+        {
+          "es": "Usar el prefijo después de un from...import. Tras traer solo IVA, el nombre tarifas no existe y escribir tarifas.IVA falla con NameError. Elige una forma y usa el nombre que esa forma crea. El segundo ejemplo lo muestra, y también cómo importar precio tapa una variable propia con ese nombre: multiplicarla por 2 pasa a dar un TypeError, porque ya es una función.",
+          "en": "Using the prefix after a from...import. After bringing in only IVA, the name tarifas does not exist and writing tarifas.IVA fails with a NameError. Pick one form and use the name that form creates. The second example shows it, and also shows how importing precio covers a variable of your own with that name: multiplying it by 2 now gives a TypeError, because it is a function.",
+          "codigo_ref": "c2"
+        },
+        {
+          "es": "Creer que el asterisco trae todo. Se queda fuera todo lo que empieza por guion bajo, así que _BASE da NameError. Y lo que sí trae sobrescribe sin avisar: tu IVA de 0.10 pasa a valer 0.21. Es el motivo de que se desaconseje en código normal.",
+          "en": "Believing the star brings everything. Anything starting with an underscore is left out, so _BASE gives a NameError. And what it does bring overwrites silently: your IVA of 0.10 becomes 0.21. That is why it is discouraged in regular code.",
+          "codigo_ref": "c3"
+        },
+        {
+          "es": "Pensar que cada import ejecuta el módulo de nuevo. El código del módulo corre en la primera importación de la sesión; las demás reutilizan el resultado. Si cambias el fichero y quieres ver el cambio sin reiniciar, recarga el módulo con importlib.reload."
+          ,
+          "en": "Thinking that every import runs the module again. The module's code runs on the first import of the session; the rest reuse the result. If you change the file and want to see the change without restarting, reload the module with importlib.reload."
+        }
+      ]
+    },
+    {
+      "tipo": "mini_preguntas",
+      "ids": ["q010801011", "q010801005"]
+    },
+    {
+      "tipo": "resumen",
+      "titulo_es": "Lo que te llevas",
+      "titulo_en": "What to take away",
+      "puntos_es": [
+        "Un módulo es un fichero .py; import crea en tu programa únicamente el nombre del módulo, y accedes a su contenido con un punto.",
+        "from módulo import nombre crea el nombre suelto, sin prefijo, y no crea el nombre del módulo.",
+        "Importar un nombre que ya usabas lo sobrescribe en silencio; la palabra as te deja elegir otro nombre local.",
+        "import módulo as alias y from módulo import nombre as alias se diferencian solo en si el alias apunta al módulo o a un objeto de dentro.",
+        "El código de un módulo corre la primera vez que se importa en la sesión; recargarlo exige importlib.reload.",
+        "from módulo import * omite los nombres con guion bajo inicial, puede tapar los tuyos y oculta el origen de cada nombre: evítalo fuera de sesiones interactivas."
+      ],
+      "puntos_en": [
+        "A module is a .py file; import creates in your program only the module name, and you reach its contents with a dot.",
+        "from module import name creates the bare name, with no prefix, and does not create the module name.",
+        "Importing a name you were already using overwrites it silently; the word as lets you choose another local name.",
+        "import module as alias and from module import name as alias differ only in whether the alias points to the module or to an object inside it.",
+        "A module's code runs the first time it is imported in the session; reloading it requires importlib.reload.",
+        "from module import * skips names with a leading underscore, can cover your own and hides the origin of each name: avoid it outside interactive sessions."
+      ]
+    },
+    {
+      "tipo": "fuentes",
+      "items": [
+        {
+          "titulo": "The Python Tutorial, capítulo 6: Modules",
+          "url": "https://docs.python.org/3/tutorial/modules.html"
+        }
+      ]
+    }
+  ],
+  "codigos": [
+    {
+      "id": "c1",
+      "codigo": "import sys, tempfile, pathlib\n\nMODULO = '''\nprint(\"cargando tarifas\")\nIVA = 0.21\n_BASE = 4\n\ndef precio(kg):\n    return _BASE + 2 * kg\n'''\ncarpeta = tempfile.mkdtemp()\npathlib.Path(carpeta, \"tarifas.py\").write_text(MODULO)\nsys.path.insert(0, carpeta)\n\nprecio = 25                      # precio del producto\nimport tarifas\nimport tarifas\nprint(tarifas.precio(3), precio)\n\nfrom tarifas import precio as precio_envio\nprint(precio_envio(3), precio)\nprint(\"tarifas\" in dir(), \"precio_envio\" in dir())",
+      "salida_esperada": "cargando tarifas\n10 25\n10 25\nTrue True"
+    },
+    {
+      "id": "c2",
+      "codigo": "import sys, tempfile, pathlib\n\nMODULO = '''\nIVA = 0.21\n_BASE = 4\n\ndef precio(kg):\n    return _BASE + 2 * kg\n'''\ncarpeta = tempfile.mkdtemp()\npathlib.Path(carpeta, \"tarifas.py\").write_text(MODULO)\nsys.path.insert(0, carpeta)\n\nfrom tarifas import IVA\ntry:\n    print(tarifas.IVA)\nexcept NameError as e:\n    print(\"NameError:\", e)\n\nprecio = 25\nfrom tarifas import precio\ntry:\n    print(precio * 2)\nexcept TypeError as e:\n    print(\"TypeError:\", e)",
+      "salida_esperada": "NameError: name 'tarifas' is not defined\nTypeError: unsupported operand type(s) for *: 'function' and 'int'"
+    },
+    {
+      "id": "c3",
+      "codigo": "import sys, tempfile, pathlib\n\nMODULO = '''\nIVA = 0.21\n_BASE = 4\n\ndef precio(kg):\n    return _BASE + 2 * kg\n'''\ncarpeta = tempfile.mkdtemp()\npathlib.Path(carpeta, \"tarifas.py\").write_text(MODULO)\nsys.path.insert(0, carpeta)\n\nIVA = 0.10\nfrom tarifas import *\nprint(IVA)\ntry:\n    print(_BASE)\nexcept NameError as e:\n    print(\"NameError:\", e)\nprint(precio(1))",
+      "salida_esperada": "0.21\nNameError: name '_BASE' is not defined\n6"
+    }
+  ]
+}
