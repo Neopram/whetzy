@@ -129,6 +129,25 @@ Versioning: [Semantic Versioning](https://semver.org/)
 
 - `_apply_refund` no longer commits between revoking the certification and revoking the plan: both, and the
   `paddle_events` row, commit together, so a Paddle retry after a mid-way failure is applied instead of dropped.
+## [Unreleased] — 2026-11-06 (canje de códigos promocionales atómico: Pg-4 y Pg-5)
+
+**ES**
+
+- `PromoCodeService.redeem_code` reserva el uso con un `UPDATE ... SET current_uses = current_uses + 1 WHERE current_uses < max_uses`
+  (atómico) y hace reserva, concesión de créditos y registro del canje **dentro de un savepoint**. Antes comprobaba
+  `current_uses` sobre un objeto ya leído y hacía `+= 1` en Python: dos canjes simultáneos de un código con `max_uses=1`
+  concedían los dos, y el contador perdía actualizaciones. Si el mismo usuario canjeaba en paralelo, `uq_user_promo` saltaba
+  como `IntegrityError` (500) **después** de haber concedido los créditos; ahora el savepoint lo deshace todo y devuelve `None`.
+- Sin migraciones. Sin cambios de precios ni de límites; el comportamiento sin carrera es el mismo.
+
+**EN**
+
+- `PromoCodeService.redeem_code` claims the use with an atomic `UPDATE ... SET current_uses = current_uses + 1 WHERE current_uses <
+  max_uses` and performs claim, credit grant and redemption record **inside a savepoint**. Before, it checked `current_uses` on an
+  already-loaded object and did `+= 1` in Python: two simultaneous redemptions of a `max_uses=1` code both succeeded, and the
+  counter lost updates. If the same user redeemed in parallel, `uq_user_promo` raised an `IntegrityError` (500) **after** credits
+  were granted; the savepoint now undoes everything and returns `None`.
+- No migrations. No price or limit changes; behaviour without a race is unchanged.
 
 ---
 ## [Unreleased] — 2026-11-06 (evidencia de master y correcciones de docs)
