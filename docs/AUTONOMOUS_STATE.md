@@ -42,7 +42,7 @@
 | Serie | Nombre | DONE/Total | % | Abiertas |
 |---|---|---|---|---|
 | 55 | Whetzy 2036: base técnica sobre lo que ya existe | 0/17 | 0 % | 55.1, 55.2, 55.3, 55.4, 55.5, 55.6 +11 |
-| 54 | Command Center: costes de IA y módulos futuros con fuente verificable | 1/6 | 50 % | 54.2, 54.3, 54.4, 54.5, 54.6 |
+| 54 | Command Center: costes de IA y módulos futuros con fuente verificable | 0/5 | 0 % | 54.2, 54.3, 54.4, 54.5, 54.6 |
 | 53 | Whetzy idéntico a las maquetas neón | 0/10 | 0 % | 53.9, 53.10, 53.11, 53.12, 53.13, 53.14 +4 |
 | 52 | La interfaz al nivel gráfico de las referencias | 0/5 | 0 % | 52.2, 52.4, 52.5, 52.6, 52.7 |
 | 51 | El motor medido y mejorado, solo con código | 0/1 | 0 % | 51.4 |
@@ -52,7 +52,7 @@
 | 42 | Ultracode: código tras la sincronización | 0/6 | 0 % | 42.1, 42.3, 42.7, 42.8, 42.10, 42.13 |
 | 41 | Documentación al día con el código | 0/1 | 0 % | 41.3 |
 | 40 | Superar a Brilliant y Kodree donde hoy ganan | 0/12 | 0 % | 40.2, 40.3, 40.4, 40.5, 40.6, 40.7 +6 |
-| 39 | Noche 2026-09-26 — incidente de arranque, deuda de calidad y aprobaci… | 0/14 | 0 % | 39.8, 39.9, 39.10, 39.26, 39.27, 39.33 +6 |
+| 39 | Noche 2026-09-26 — incidente de arranque, deuda de calidad y aprobaci… | 0/12 | 0 % | 39.8, 39.9, 39.10, 39.26, 39.27, 39.33 +6 |
 | 37 | Catálogo uniforme 32 × 10, simulacros reservados y prioridad por dema… | 0/16 | 0 % | 37.1, 37.4, 37.5, 37.6, 37.7, 37.8 +10 |
 | 35 | Lo que el mercado enseña: competencia verificada → producto | 0/1 | 0 % | 35.6 |
 | 34 | Una sola interfaz: todas las pantallas al lenguaje visual de la landi… | 0/2 | 0 % | 34.4, 34.9 |
@@ -82,6 +82,7 @@
 
 ### 11 — Superioridad medible (cerrar las brechas honestas)
 > Filas DONE archivadas el 2026-10-31 en `LEDGER_HISTORY.md` §D: 11.6.
+> Filas DONE/RESUELTA archivadas el 2026-11-06 en `LEDGER_HISTORY.md` §D.3: 39.20, 39.21, 53.0–53.8 y 54.1.
 | ID | PRI | Tarea | Estado | Criterio de aceptación |
 |---|---|---|---|---|
 | 11.8 | 3 | **Prueba de aprendizaje real**: cohorte beta ≥ 30 usuarios | HUMAN-BLOCKED (H.10) | Dashboard 5.5 muestra D1 ≥ 40 % / D7 ≥ 20… |
@@ -406,8 +407,6 @@ uno. Sin H.11 y H.SEED, nada de esta serie existe para un usuario.
 | 39.9 | **2** | Explicaciones de < 2 frases en tracks 13, 15, 16, 17 | **PARCIAL** | track13 4/4; track15/16/17: 11 reescritas y `q160303005` corregida (`687426f`, #104); sin muestreo de los ~113 «falsos positivos» → §R |
 | 39.10 | **3** | Mapa de tracks con rutas y recomendación | TODO | vitest + e2e, ES/EN, a11y |
 | 39.26 | **2** | **Security+ V8 hacia el 17-11-2026** (comptia.org, leído 2026-09-26) | TODO | track42 revisado contra el temario V8 al publicarse |
-| 39.20 | **2** | PostHog en el frontend (ADR-50j) | **DECIDIDO: no** | La analítica ya es propia (`analytics_events` + embudo admin); PostHog en el navegador rompería la promesa de la landing y la CSP (ADR-50j revisada) |
-| 39.21 | **2** | Sentry en el frontend (ADR-50k) | **DECIDIDO: no** | Solo backend; privacidad y DPA ES/EN actualizados: Sentry activo desde 2026-09-26, UE, sin PII |
 
 ### 40. Superar a Brilliant y Kodree donde hoy ganan (abierta 2026-09-28, a petición del dueño; spec `PLAN_EXPERIENCIA.md`)
 
@@ -512,7 +511,6 @@ uno. Sin H.11 y H.SEED, nada de esta serie existe para un usuario.
 | 52.7 | **2** | Landing en la dirección 52.0 | TODO — 53.3 (#376) en `master`; falta EN en `prerender-landing.mjs` | prerender ES/EN; textos de `landing.*` |
 
 ### 53. Whetzy idéntico a las maquetas neón (dueño 2026-10-30; ADR-86; maquetas en `docs/design/neon/`)
-> Filas DONE archivadas el 2026-11-06 en `LEDGER_HISTORY.md` §D: 53.0–53.8.
 
 > **Estado:** `ABIERTA` (§1). **PRI:** 1. La ejecuta `dreamy-faraday`; el §7, `youthful-allen`. Un PR por fila, con preview de Cloudflare Pages y capturas `antes | después | maqueta` a 390 px, en oscuro y claro, en `docs/ui-snapshots/53.x/`. 53.0 → 53.1 → 53.2 en serie; 53.3–53.12 en paralelo, con ficheros disjuntos.
 
@@ -535,7 +533,6 @@ uno. Sin H.11 y H.SEED, nada de esta serie existe para un usuario.
 
 | ID | PRI | Tarea | Estado | Criterio de aceptación |
 |---|---|---|---|---|
-| 54.1 | **1** | Registro de llamadas a LLM (`llm_calls`): proveedor, modelo, tokens, latencia, error; coste solo con precio verificable; sin `user_id` ni texto (#3, #8) | DONE | #398 · tokens `NULL` y no 0; sin fuente → coste `NULL`; guardas mutadas |
 | 54.2 | **2** | Lectura de 54.1 en Operación | TODO | tras 54.1 y con datos; axe 0 |
 | 54.3 | **3** | Contabilidad | HUMAN-BLOCKED — fuente contable | cada cifra con fuente y fecha |
 | 54.4 | **3** | SEO | HUMAN-BLOCKED — fuente (Search Console u otra) | ídem |
@@ -572,7 +569,7 @@ uno. Sin H.11 y H.SEED, nada de esta serie existe para un usuario.
 > Decididas archivadas el 2026-11-06 en `LEDGER_HISTORY.md` §D: H.16, H.62, H.64, H.65.
 
 | H.12 | PRI 0 de seguridad — rotar la `GROQ_API_KEY`. Estuvo commite… |
-| H.13 | **CERRADA** 2026-10-22 (ADR-70): runners de vuelta desde el 2026-10-21; CI verde en #322 |
+| H.13 | **CERRADA** 2026-10-22 (ADR-70): runners de vuelta desde el 2026-10-21; CI verde en #322. **2026-11-06: de nuevo rojo** — `master` y las ramas fallan en ~4 s sin correr tests (p. ej. run 42213723937); causa sin investigar (¿facturación?), la puerta es la local |
 | H.2 | Apple Developer Program — y desde 2026-09-18 también bloquea… |
 | H.3 | Google Play Console |
 | H.5 | Submisión a stores |
