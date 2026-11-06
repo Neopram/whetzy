@@ -493,7 +493,7 @@ for _blk in re.split(r"\n\s*-\s*package-ecosystem:\s*", _dep_text)[1:]:
     _dep_blocks[_eco] = _blk
 _MUST_COVER = {
     "pip": ("backend/requirements.txt", ("redis", "bcrypt")),
-    "npm": ("frontend/package.json", ("typescript", "react-router-dom")),
+    "npm": ("frontend/package.json", ("typescript", "@vitest/coverage-v8")),
 }
 for _eco, (_manifest, _pkgs) in _MUST_COVER.items():
     _blk = _dep_blocks.get(_eco, "")
