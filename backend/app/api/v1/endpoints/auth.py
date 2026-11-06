@@ -25,7 +25,9 @@ from app.core.security import (
     get_current_user,
     get_password_hash,
     log_audit_event,
+    new_refresh_jti,
     record_login_attempt,
+    rotate_refresh_jti,
     session_is_live,
     user_has_2fa,
     verify_password,
@@ -167,7 +169,9 @@ async def register(
     sid = await create_session(user.id, _client_ip(request), request.headers.get("user-agent", ""), db)
     token = Token(
         access_token=create_access_token(user.id, jwt_version=user.jwt_version, sid=sid),
-        refresh_token=create_refresh_token(user.id, jwt_version=user.jwt_version, sid=sid),
+        refresh_token=create_refresh_token(
+            user.id, jwt_version=user.jwt_version, sid=sid, jti=await new_refresh_jti(sid, db)
+        ),
     )
     set_auth_cookies(response, token.access_token, token.refresh_token)
     return token
@@ -203,7 +207,9 @@ async def complete_login(
     )
     token = Token(
         access_token=create_access_token(user.id, jwt_version=user.jwt_version, sid=sid),
-        refresh_token=create_refresh_token(user.id, jwt_version=user.jwt_version, sid=sid),
+        refresh_token=create_refresh_token(
+            user.id, jwt_version=user.jwt_version, sid=sid, jti=await new_refresh_jti(sid, db)
+        ),
     )
     set_auth_cookies(response, token.access_token, token.refresh_token)
     return token
@@ -383,6 +389,22 @@ async def refresh(
             update(UserSession).where(UserSession.id == sid).values(last_activity=datetime.now(UTC))
         )
 
+    # S-3: el refresh se cambia por otro en cada uso. Reutilizar uno ya rotado cierra la sesión.
+    jti: str | None = None
+    if sid is not None:
+        verdict, jti = await rotate_refresh_jti(sid, token_data.jti, db)
+        if verdict == "reuse":
+            await log_audit_event(
+                user.id,
+                "refresh_reuse_detected",
+                ip=client_ip,
+                user_agent=user_agent,
+                result="blocked",
+                error_message="Refresh token reused; session revoked",
+                db=db,
+            )
+            raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="Invalid refresh token")
+
     # Log token refresh
     await log_audit_event(
         user.id,
@@ -395,7 +417,7 @@ async def refresh(
 
     token = Token(
         access_token=create_access_token(user.id, jwt_version=user.jwt_version, sid=sid),
-        refresh_token=create_refresh_token(user.id, jwt_version=user.jwt_version, sid=sid),
+        refresh_token=create_refresh_token(user.id, jwt_version=user.jwt_version, sid=sid, jti=jti),
     )
     set_auth_cookies(response, token.access_token, token.refresh_token)
     return token

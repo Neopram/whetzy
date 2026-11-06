@@ -19,6 +19,7 @@ from app.core.security import (
     enable_2fa,
     get_current_user,
     get_user_sessions,
+    new_refresh_jti,
     record_login_attempt,
     revoke_session,
     setup_2fa,
@@ -175,7 +176,9 @@ async def enable_2fa_endpoint(
             current_user.id, _client_ip(request), request.headers.get("user-agent", ""), db
         )
         access = create_access_token(current_user.id, jwt_version=current_user.jwt_version, sid=sid)
-        refresh = create_refresh_token(current_user.id, jwt_version=current_user.jwt_version, sid=sid)
+        refresh = create_refresh_token(
+            current_user.id, jwt_version=current_user.jwt_version, sid=sid, jti=await new_refresh_jti(sid, db)
+        )
         set_auth_cookies(response, access, refresh)
         from app.services import email as email_svc
 

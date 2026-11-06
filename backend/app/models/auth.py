@@ -75,6 +75,11 @@ class UserSession(Base):
         DateTime(timezone=True), server_default=func.now(), onupdate=func.now(), nullable=False, index=True
     )
     revoked: Mapped[bool] = mapped_column(Boolean, default=False, nullable=False, index=True)
+    # S-3: cadena de refresh de la sesión. `refresh_jti` es el vigente, `prev_refresh_jti` el
+    # anterior (vale `REFRESH_GRACE_SECONDS` tras rotar) y `refreshed_at` cuándo se rotó.
+    refresh_jti: Mapped[str | None] = mapped_column(String(32), nullable=True)
+    prev_refresh_jti: Mapped[str | None] = mapped_column(String(32), nullable=True)
+    refreshed_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
 
 
 class User2FA(Base):
