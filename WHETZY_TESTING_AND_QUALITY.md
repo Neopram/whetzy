@@ -1,0 +1,72 @@
+> **Generado el 2026-11-02** sobre `origin/master` = `7b145b8f` (Misión final de documentación). Punto de entrada: [`WHETZY_COMPLETE_TECHNICAL_HANDBOOK.md`](WHETZY_COMPLETE_TECHNICAL_HANDBOOK.md). Etiquetas: **Verificado** (lo observé en esta misión: lectura de código o comando), **Parcialmente verificado**, **No verificado**, **Obsoleto**, **Contradictorio**. Los apartados «Lectura de subsistema» proceden de un agente de lectura (Haiku 5.5, solo lectura) cuyas afirmaciones clave contrasté por muestreo; lo no contrastado figura en su sección *NO VERIFICADO*.
+
+# WHETZY — Pruebas y calidad
+
+## 1. Qué hay (Verificado por recuento de ficheros en `7b145b8f`)
+
+| Tipo | Cantidad | Dónde |
+|---|---|---|
+| Pruebas backend (ficheros `test_*.py`) | 233 | `backend/tests/` (+ `unit/`, `integration/`, `content/`) |
+| Pruebas frontend unitarias (ficheros `*.test.ts(x)`) | 283 | `frontend/src/` |
+| E2E Playwright | decenas de `*.spec.ts` | `frontend/e2e/` |
+| Regresión visual | 288 capturas (pantallas × 390/1280 × ES/EN × oscuro/claro), solo nivel 2 | `frontend/e2e/visual.spec.ts` |
+| Guardas del repositorio | `scripts/check_docs.py`, `check_question_bank.py`, `ledger.py check`, matriz de autorización (192 rutas), paridad i18n | `scripts/`, `backend/tests/authz_matrix.json` |
+
+**Resultados observados por mí en ramas de esta sesión** (no son resultados de `master`): backend 2958–2963 pasadas (+1 fallo de «bomba de fecha» de precios, corregido en `…-fix-fecha-precios`), vitest 2131–2135 en 284 ficheros, `tsc`, `oxlint`, `ruff`, `mypy --strict` limpios sobre lo tocado. **No** ejecuté la suite entera de `master` en esta misión.
+
+## 2. Diagrama 14 — Puerta local y flujo de PR
+
+```mermaid
+flowchart LR
+    DEV["Rama claude/...<br/>commit"] --> HOOK{"git push: .githooks/pre-push<br/>nivel 1, ~20-30 s, bloquea"}
+    HOOK -->|"ruff, gitleaks si hay,<br/>guardas de esquema, migraciones,<br/>banco de preguntas, Pyodide, check_docs"| PUSH["push a origin/rama"]
+    HOOK -->|falla| STOP["no sube"]
+    PUSH --> L2["scripts/ci_local.sh nivel 2<br/>al fondo: suite entera, slow, content,<br/>mypy strict, frontend, visual, e2e"]
+    L2 --> EST[".ci-local/estado<br/>veredicto en el push siguiente"]
+    PUSH --> PR["PR en borrador con evidencia"]
+    PR --> GHA["GitHub Actions CI<br/>en la práctica: falla en segundos"]
+    PR --> CFP["Cloudflare Pages: preview por rama"]
+    PR --> S7["Verificador adversario §7<br/>de otro agente"]
+    S7 --> OWN["Dueño revisa y fusiona a master"]
+    OWN --> DEP["Railway y Cloudflare despliegan master"]
+    DEP --> POST["node frontend/scripts/check-deployed.mjs"]
+```
+
+## 3. Estado del CI de GitHub (Contradictorio entre documentos; observación propia)
+
+- `CLAUDE.md` dice que desde el 2026-10-01 ningún job recibe runner (`runner_id: 0`). El ledger (`H.13`, `H.17`) dice **CERRADA el 2026-10-22 (ADR-70): runners de vuelta desde el 2026-10-21**.
+- **Observación propia (2026-11-02):** `list_workflow_runs` devuelve, para los 25 runs más recientes (números 1790–1819), `conclusion: failure` con duración de **3 a 32 segundos**, tanto en `pull_request` como en `push` a `master` y en el cron. Un `backend` real con pytest no cabe en 3 s. Conclusión: **el CI de GitHub no está aportando verificación hoy**, y el documento que dice «cerrada» está **Obsoleto**. La causa exacta (facturación, runner) **no está verificada** por mí; los jobs de #410 acaban en ~3 s (`run 41529925990`, 21:36:44→21:36:47).
+- Consecuencia: la **puerta local** es la única verificación efectiva y no la ve nadie más que quien la corre. Ver riesgos.
+
+## 4. Lectura de subsistema — CI y puerta local
+
+## 3. CI y puerta local
+
+**GitHub Actions** (`.github/workflows/ci.yml`). Disparadores: push a `master`, `pull_request`, `workflow_dispatch` y cron nocturno `0 4 * * *` (`:3-9`).
+- `backend` (`:12-94`): deps con `ruff==0.16.8` y `mypy==2.3.1` (`:36`); `pip-audit` con excepciones listadas (`:45-55`); `scripts/check_question_bank.py` (`:61-63`); `ruff check app tests` (`:65-66`); `mypy app --strict` (`:68-69`); pytest con `--cov-fail-under=80` (`:71-78`); suite `slow` con 60 min (`:85-87`); subida de cobertura (`:89-94`). Usa SQLite en memoria (`:18`).
+- `frontend` (`:96-152`): `npm audit --audit-level=high` (`:116`), `tsc -b`, `oxlint --deny-warnings`, `vitest`, `npm run build`, `check-prerender`, `check-bundle`, `check-no-third-party`, `check-exec-pyodide`, `check:i18n` (`:118-152`). Node 22 (`:107`).
+- `e2e` (`:154-229`): servicio `postgres:16` (`:157-170`), migra y siembra (`:199-206`), Playwright (`:216-220`), sube informe si falla (`:222-229`).
+- `android` (`:231-274`): Java 21, `assembleDebug` y APK de 14 días (`:251-274`).
+- `.github/dependabot.yml`: pip y npm semanales sin majors, pyodide excluido (`:13-43`).
+
+**Puerta local de dos niveles** (`.githooks/pre-push`, `scripts/ci_local.sh`):
+- Nivel 1, bloquea (`.githooks/pre-push`): ruff con la versión de CI (`:129-139`); gitleaks solo si está instalado (`:140-145`); guardas de esquema y contrato con pytest (`:149-163`); migraciones: si se tocan, debe contener `origin/master` (`:168-176`); banco de preguntas (`:178-182`); Pyodide (`:187-195`); `check_docs.py` (`:197-201`). Si el árbol no es el commit, usa un worktree (`:94-110`).
+- Nivel 2, no bloquea (`scripts/ci_local.sh`): suite completa sin `tests/content` (`:289-290`), `slow` (`:299-300`), contenido (`:302-303`), migración con datos (`:308-309`), mypy strict (`:322-323`), bandit si está (`:325-330`), frontend (`:332-383`), regresión visual solo con baselines de plataforma (`:377-383`) y e2e solo con `WHETZY_E2E_DATABASE_URL` (`:388-407`; si falta, queda en SALTADOS). Veredicto en `.ci-local/estado` (`:206`, `:482`). Límite por paso 2700 s (`:251`).
+- Limpieza de procesos y puertos del e2e en `scripts/nivel2_procesos.sh` (solo Linux, `:24-28`; puertos `:145-181`).
+
+
+## 5. Cobertura de la calidad por área (qué protege qué)
+
+| Área | Guarda | ¿Mutada en rojo? |
+|---|---|---|
+| Autorización de rutas | `test_authz_matrix.py` + `authz_matrix.json` | La matriz se regenera/compara; no verifiqué la mutación |
+| Auditoría de acciones admin | `test_admin_audit_coverage.py` (toda mutación admin audita o figura en `EXENTAS`) | No verificado |
+| Reembolso de certificación | `test_certification_revocada.py` (rama #409) | **Sí** (3 mutaciones en rojo, documentadas en el PR) |
+| Dinero en `Numeric` | `test_dinero_numeric.py` (rama #408) | **Sí** |
+| Cifras para Free | `test_content_tracks_cifras.py`, `cifrasCatalogo.free.test.ts` (rama #410) | **Sí** |
+| Accesibilidad de campos | `a11y.camposYCopy.test.ts` (rama #407) | **Sí** (3 mutaciones) |
+| Seguridad de auth | ~25 ficheros de test (lista en Seguridad §9) | No verificado |
+
+## 6. Huecos de calidad
+
+1. **Sin verificación remota** (ver §3). 2. Visual no reproducible en contenedor: toda rama que cambia pantallas deja baselines por regenerar. 3. No se ejecutaron `pip-audit`/`npm audit`. 4. Los carriles de e2e dependen de `WHETZY_E2E_DATABASE_URL`; sin ella quedan «SALTADOS». 5. Cobertura: el CI exige 80 % (`--cov-fail-under=80`, `ci.yml:71-78`), pero ese job no corre; el porcentaje real no está medido en esta misión.
