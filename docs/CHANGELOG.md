@@ -32,6 +32,23 @@ Versioning: [Semantic Versioning](https://semver.org/)
 - `backend/backup.sql` and `backend/backup_local.sql` leave the index (they were tracked, empty at 0 bytes, with no references).
   `.gitignore` now ignores `backup*.sql`, `dump*.sql` and `*.sql.dump`. New `tests/test_repo_hygiene.py` fails if a dump with a
   common name is committed. No behaviour change.
+## [Unreleased] — 2026-11-06 (activar la 2FA corta las demás sesiones, S-4)
+
+**ES**
+
+- `POST /auth/2fa/enable` sube `jwt_version` y revoca las sesiones registradas: una sesión robada antes de activar
+  la 2FA deja de valer. Quien activa recibe una sesión nueva en cookies y en el cuerpo (`access_token`,
+  `refresh_token`); el cliente la pasa por el mismo puente de iOS que el login. Un código malo no corta nada.
+- Sin verificar: Postgres real, iOS real, y qué ve la persona en otros dispositivos al perder la sesión.
+
+**EN**
+
+- `POST /auth/2fa/enable` bumps `jwt_version` and revokes registered sessions, so a session stolen before 2FA was
+  turned on stops working. The caller gets a fresh session in cookies and body; the client runs it through the same
+  iOS bridge as login. A wrong code revokes nothing.
+
+---
+
 ## [Unreleased] — 2026-11-06 (un código TOTP vale una sola vez)
 
 **ES**

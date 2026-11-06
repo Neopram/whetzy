@@ -696,8 +696,14 @@ async def _consume_totp_step(user_id: uuid.UUID, step: int, interval: int, db: A
     return bool(result.rowcount == 1)  # type: ignore[attr-defined]
 
 
-async def enable_2fa(user_id: uuid.UUID, totp_code: str, db: AsyncSession) -> bool:
-    """Verify TOTP code and enable 2FA."""
+async def enable_2fa(
+    user_id: uuid.UUID, totp_code: str, db: AsyncSession, *, cut_other_sessions: bool = False
+) -> bool:
+    """Verify TOTP code and enable 2FA.
+
+    S-4: con `cut_other_sessions` el mismo commit que activa la 2FA sube `jwt_version`
+    y revoca las sesiones registradas, así no queda la 2FA activa con una sesión
+    anterior abierta si algo falla después. El llamador emite la sesión nueva."""
     try:
         import pyotp
     except ImportError:
@@ -718,6 +724,15 @@ async def enable_2fa(user_id: uuid.UUID, totp_code: str, db: AsyncSession) -> bo
         return False
 
     u2fa.enabled = True
+    if cut_other_sessions:
+        from app.models.auth import UserSession
+
+        await db.execute(update(User).where(User.id == user_id).values(jwt_version=User.jwt_version + 1))
+        await db.execute(
+            update(UserSession)
+            .where(UserSession.user_id == user_id, UserSession.revoked.is_(False))
+            .values(revoked=True)
+        )
     await db.commit()
     await log_audit_event(user_id, "2fa_enabled")
 
