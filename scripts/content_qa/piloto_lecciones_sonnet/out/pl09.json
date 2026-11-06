@@ -1,0 +1,236 @@
+{
+ "id": "pl09",
+ "skill_id": "sk010802",
+ "fuente_fichero": "Doc/tutorial/stdlib2.rst",
+ "titulo_es": "Decimal y el módulo adecuado: un ticket que cuadra al céntimo",
+ "titulo_en": "Decimal and the right module: a receipt that balances to the cent",
+ "bloques": [
+  {
+   "tipo": "escenario",
+   "titulo_es": "Un ticket que no cuadra por un céntimo",
+   "titulo_en": "A receipt that is off by one cent",
+   "texto_es": "Una cafetería vende café a 0,70, té a 0,55 y tostadas a 1,20. Sobre cada línea del ticket aplica un 5 % de impuesto y redondea la línea al céntimo, igual que haría una persona con calculadora. Quien revisa las cuentas compara el programa con esa calculadora y exige coincidencia exacta. Para calcular el impuesto de un solo café, el programa con números decimales corrientes (float) ya da un resultado distinto del que espera la contable. El objetivo de esta lección es construir un cálculo de ticket que cuente las unidades de cada producto, aplique el 5 %, redondee cada línea con una regla explícita y sume el total sin sorpresas.",
+   "texto_en": "A café sells coffee at 0.70, tea at 0.55 and toast at 1.20. Every receipt line gets a 5% tax and is rounded to the cent, just as a person with a calculator would do. The accountant compares the program against that calculator and demands an exact match. Even for the tax on a single coffee, a program using ordinary floating-point numbers (float) gives a different answer from the one the accountant expects. The goal of this lesson is to build a receipt calculation that counts the units of each product, applies the 5%, rounds each line with an explicit rule and adds up the total with no surprises."
+  },
+  {
+   "tipo": "concepto",
+   "titulo_es": "Por qué float no sirve para este caso",
+   "titulo_en": "Why float is the wrong tool here",
+   "texto_es": "Un float guarda el número en binario. Muchos valores decimales sencillos, como 0,1, no tienen representación binaria exacta, así que el float guarda el más cercano que puede. Al imprimirlo se ve una versión recortada y todo parece correcto; el error aparece cuando redondeas. En el primer programa de la lección, 0,70 por 1,05 se muestra como 0.735 con float, pero el valor guardado queda un poco por debajo, y round(..., 2) devuelve 0.73. Con Decimal el mismo producto es exactamente 0.7350 y el redondeo da 0.74, el resultado de la calculadora. La biblioteca estándar incluye el módulo decimal justamente para este tipo de trabajo: dinero y otros usos que necesitan representación decimal exacta, control de la precisión, control del redondeo exigido por una norma, seguimiento de las cifras significativas o coincidencia con el cálculo a mano.",
+   "texto_en": "A float stores the number in binary. Many simple decimal values, such as 0.1, have no exact binary representation, so the float keeps the nearest value it can. When printed you see a trimmed version and everything looks right; the error shows up when you round. In the lesson's first program, 0.70 times 1.05 displays as 0.735 with float, but the stored value sits slightly below it, and round(..., 2) returns 0.73. With Decimal the same product is exactly 0.7350 and rounding gives 0.74, the calculator's answer. The standard library ships the decimal module for exactly this kind of work: money and other uses that need exact decimal representation, control of precision, control of the rounding a regulation demands, tracking of significant digits, or agreement with hand calculation."
+  },
+  {
+   "tipo": "concepto",
+   "titulo_es": "Decimal: crear, operar y redondear con una regla",
+   "titulo_en": "Decimal: create, calculate and round by an explicit rule",
+   "texto_es": "Se importa desde decimal y se construye normalmente a partir de una cadena: Decimal('0.1') guarda exactamente 0.1. Si le pasas un float, Decimal copia fielmente el valor binario ya inexacto, y verás una cola larguísima de dígitos (ejemplo de errores). Por eso, en cálculos de dinero, las constantes se escriben como cadenas. El resultado de una operación conserva las cifras que cada operando aporta: 0.70 por 1.05 da 0.7350, con cuatro decimales, porque cada factor tenía dos; y 1.10 por 3 da 3.30, con el cero final. Esos ceros no son ruido, indican las posiciones significativas que se conservan. Puedes mezclar Decimal con enteros, pero no con float: sumar un Decimal y un float lanza TypeError, una barrera útil que impide meter errores binarios sin darte cuenta.\n\nPara fijar los céntimos se usa el método quantize, que recibe un Decimal con el formato deseado, aquí Decimal('0.01'). Si no indicas modo de redondeo, usa el del contexto, que por defecto es ROUND_HALF_EVEN: el valor 2.205 pasa a 2.20, no a 2.21. Una norma fiscal suele pedir que la mitad suba; entonces se indica rounding=ROUND_HALF_UP y se obtiene 2.21. Cada operación se evalúa con un contexto activo cuya precisión (cifras significativas) vale 28 por defecto y puede cambiarse con getcontext().prec; con 36 cifras, 1/7 se calcula con 36 dígitos; con 10 se corta en 10.",
+   "texto_en": "You import it from decimal and normally build it from a string: Decimal('0.1') stores exactly 0.1. If you pass it a float, Decimal faithfully copies the already inexact binary value, and you get a very long tail of digits (see the errors block). That is why money constants are written as strings. A result keeps the digits each operand contributes: 0.70 times 1.05 gives 0.7350, four decimals, because each factor had two; and 1.10 times 3 gives 3.30, trailing zero included. Those zeros are not noise, they mark the significant places that are kept. You can mix Decimal with integers but not with float: adding a Decimal and a float raises TypeError, a useful barrier that stops binary errors slipping in unnoticed.\n\nTo fix the cents you use the quantize method, which takes a Decimal with the format you want, here Decimal('0.01'). With no rounding mode given, it uses the context's, which defaults to ROUND_HALF_EVEN: the value 2.205 becomes 2.20, not 2.21. A tax rule often requires halves to go up; then you pass rounding=ROUND_HALF_UP and get 2.21. Every operation runs under an active context whose precision (significant digits) is 28 by default and can be changed with getcontext().prec; with 36 digits, 1/7 is computed to 36 digits; with 10 it is cut at 10."
+  },
+  {
+   "tipo": "concepto",
+   "titulo_es": "El módulo adecuado y sus aliados: collections.Counter",
+   "titulo_en": "Picking the right module, with an ally: collections.Counter",
+   "texto_es": "Un recorrido por la biblioteca estándar sirve para saber qué existe antes de escribir código propio. Cada módulo resuelve una necesidad concreta y se identifica por su nombre de importación; la tabla de la lección reúne algunos del segundo recorrido del tutorial. Para el ticket, además de decimal, hace falta contar cuántas veces aparece cada producto en el pedido. El módulo collections ofrece Counter, que recibe un iterable y devuelve un contador de apariciones. Se accede a cada cuenta como en un diccionario: Counter('abracadabra')['a'] vale 5; el método most_common(1) devuelve una lista con la pareja más frecuente, por ejemplo [('b', 3)] para 'aabbbc'. Contar con Counter evita escribir el bucle de acumulación a mano y deja el cálculo del precio como la única lógica del programa.\n\nOtras necesidades de ese mismo recorrido tienen su módulo propio. Para seguir lo que hace un programa, logging reparte los mensajes por niveles de prioridad (DEBUG, INFO, WARNING, ERROR y CRITICAL); por defecto se suprimen los de información y depuración, y la salida va al error estándar. Para una cola donde se saca por la izquierda con rapidez, collections ofrece deque, que es ágil en los extremos y lento en el medio. Para obtener siempre el menor elemento sin ordenar la lista entera, heapq mantiene un montículo en una lista corriente. Y para plantillas que edita el usuario final, string.Template usa marcadores con el signo $. Antes de programar una utilidad, conviene comprobar si ya existe un módulo así.",
+   "texto_en": "A tour of the standard library tells you what exists before you write your own code. Each module solves a specific need and is identified by its import name; the lesson's table gathers some from the tutorial's second tour. For the receipt, besides decimal, you need to count how many times each product appears in the order. The collections module offers Counter, which takes an iterable and returns a tally of occurrences. You read each count like a dictionary entry: Counter('abracadabra')['a'] is 5; the most_common(1) method returns a list with the most frequent pair, for example [('b', 3)] for 'aabbbc'. Counting with Counter spares you the hand-written accumulation loop and leaves the price calculation as the program's only real logic.\n\nOther needs from that same tour have their own module. To follow what a program does, logging sorts messages by priority level (DEBUG, INFO, WARNING, ERROR and CRITICAL); by default the informational and debugging ones are suppressed, and output goes to standard error. For a queue where you take items from the left quickly, collections offers deque, which is quick at the ends and slow in the middle. To always get the smallest element without sorting the whole list, heapq maintains a heap inside an ordinary list. And for templates that the end user edits, string.Template uses markers with the $ sign. Before coding a utility yourself, check whether a module like that already exists."
+  },
+  {
+   "tipo": "ejemplo",
+   "titulo_es": "El ticket completo, línea a línea",
+   "titulo_en": "The complete receipt, line by line",
+   "intro_es": "Este programa resuelve el escenario: cuenta las unidades de un pedido de cinco artículos, aplica el 5 % a cada línea, redondea al céntimo hacia arriba en las mitades y suma el total.",
+   "intro_en": "This program solves the scenario: it counts the units in a five-item order, applies the 5% to each line, rounds to the cent with halves going up, and adds up the total.",
+   "pasos": [
+    {
+     "es": "Se importan Counter y, de decimal, Decimal y la constante ROUND_HALF_UP. Los precios y el factor 1.05 se escriben como cadenas para que nazcan exactos.",
+     "en": "Counter and, from decimal, Decimal and the ROUND_HALF_UP constant are imported. Prices and the 1.05 factor are written as strings so they are born exact.",
+     "codigo_ref": "c2"
+    },
+    {
+     "es": "Counter(pedido) convierte la lista en cuentas: tres cafés, un té y una tostada.",
+     "en": "Counter(pedido) turns the list into counts: three coffees, one tea and one toast.",
+     "codigo_ref": "c2"
+    },
+    {
+     "es": "En cada vuelta, precio por factor por unidades se calcula sin redondear. Para el café eso es 2.2050; quantize lo lleva a dos decimales con ROUND_HALF_UP y da 2.21.",
+     "en": "On each pass, price times factor times units is computed unrounded. For coffee that is 2.2050; quantize brings it to two decimals with ROUND_HALF_UP and gives 2.21.",
+     "codigo_ref": "c2"
+    },
+    {
+     "es": "El té da 0.5775, que sube a 0.58; la tostada da 1.26 exacto. La cadena formateada alinea el nombre y la cantidad al imprimir.",
+     "en": "Tea gives 0.5775, which rises to 0.58; toast gives exactly 1.26. The formatted string aligns name and quantity when printing.",
+     "codigo_ref": "c2"
+    },
+    {
+     "es": "El acumulador empieza en Decimal('0.00') y suma líneas ya redondeadas: 2.21 más 0.58 más 1.26 es 4.05, el mismo total que daría la calculadora línea a línea.",
+     "en": "The accumulator starts at Decimal('0.00') and adds already-rounded lines: 2.21 plus 0.58 plus 1.26 is 4.05, the same total the calculator gives line by line.",
+     "codigo_ref": "c2"
+    }
+   ],
+   "codigo_ref": "c2"
+  },
+  {
+   "tipo": "visual",
+   "titulo_es": "Qué módulo para qué necesidad",
+   "titulo_en": "Which module for which need",
+   "visual": {
+    "forma": "tabla",
+    "datos": {
+     "columnas": [
+      "Módulo",
+      "Necesidad",
+      "Qué aporta"
+     ],
+     "filas": [
+      [
+       "decimal",
+       "Dinero y cuentas exactas",
+       "Decimal con precisión y redondeo controlables"
+      ],
+      [
+       "collections",
+       "Contar y colas",
+       "Counter para contar, deque para colas"
+      ],
+      [
+       "logging",
+       "Mensajes de diagnóstico",
+       "Niveles DEBUG a CRITICAL y destinos configurables"
+      ],
+      [
+       "string",
+       "Plantillas editables",
+       "Template con marcadores $nombre"
+      ],
+      [
+       "reprlib",
+       "Mostrar contenedores grandes",
+       "repr abreviado"
+      ],
+      [
+       "heapq",
+       "Sacar siempre el menor",
+       "Montículo sobre listas"
+      ],
+      [
+       "bisect",
+       "Mantener una lista ordenada",
+       "insort inserta en su posición"
+      ]
+     ]
+    }
+   },
+   "alt_es": "Tabla de tres columnas que asocia siete módulos de la biblioteca estándar con la necesidad que resuelven y lo que aportan: decimal, collections, logging, string, reprlib, heapq y bisect.",
+   "alt_en": "Three-column table matching seven standard-library modules with the need they solve and what they provide: decimal, collections, logging, string, reprlib, heapq and bisect."
+  },
+  {
+   "tipo": "errores",
+   "titulo_es": "Errores típicos con decimal",
+   "titulo_en": "Typical mistakes with decimal",
+   "items": [
+    {
+     "es": "Construir Decimal desde un float. Decimal(0.1) copia el binario inexacto y muestra una cola larga de dígitos; Decimal('0.1') da 0.1. Escribe las constantes como cadenas.",
+     "en": "Building a Decimal from a float. Decimal(0.1) copies the inexact binary value and shows a long tail of digits; Decimal('0.1') gives 0.1. Write constants as strings.",
+     "codigo_ref": "c3"
+    },
+    {
+     "es": "Mezclar Decimal y float en una suma. Lanza TypeError; suma Decimal con Decimal (o con enteros).",
+     "en": "Mixing Decimal and float in an addition. It raises TypeError; add Decimal to Decimal (or to integers).",
+     "codigo_ref": "c3"
+    },
+    {
+     "es": "Dejar el redondeo al valor por defecto sin saberlo. El modo del contexto es ROUND_HALF_EVEN: 2.205 queda en 2.20. Si la norma pide que la mitad suba, indica ROUND_HALF_UP.",
+     "en": "Leaving rounding at its default without knowing it. The context mode is ROUND_HALF_EVEN: 2.205 becomes 2.20. If the rule says halves go up, pass ROUND_HALF_UP.",
+     "codigo_ref": "c5"
+    },
+    {
+     "es": "Confiar en el float para igualdades y restos. Sumar 0.1 diez veces con float no da 1.0 y 1.00 % 0.10 da 0.09999999999999995; con Decimal la suma es igual a 1.0 y el resto es 0.00.",
+     "en": "Trusting float for equality and remainders. Adding 0.1 ten times with float does not give 1.0 and 1.00 % 0.10 gives 0.09999999999999995; with Decimal the sum equals 1.0 and the remainder is 0.00.",
+     "codigo_ref": "c4"
+    },
+    {
+     "es": "Olvidar que la precisión es global. Cambiar getcontext().prec afecta a todas las divisiones posteriores del hilo; 1/7 pasa de 28 cifras a 10.",
+     "en": "Forgetting that precision is global. Changing getcontext().prec affects every later division in the thread; 1/7 goes from 28 digits to 10.",
+     "codigo_ref": "c4"
+    },
+    {
+     "es": "Escribir a mano el recuento de unidades. Counter lo hace en una línea y se lee como un diccionario.",
+     "en": "Hand-writing the unit count. Counter does it in one line and reads like a dictionary.",
+     "codigo_ref": "c6"
+    }
+   ]
+  },
+  {
+   "tipo": "mini_preguntas",
+   "ids": [
+    "q010802005",
+    "q010802011"
+   ]
+  },
+  {
+   "tipo": "resumen",
+   "titulo_es": "Lo esencial",
+   "titulo_en": "Key points",
+   "puntos_es": [
+    "float guarda valores binarios aproximados; para dinero y redondeos legales se usa decimal.Decimal.",
+    "Los Decimal se crean desde cadenas; desde un float copian su error y con un float no se pueden sumar.",
+    "El resultado conserva las cifras significativas de los operandos: 0.70 por 1.05 es 0.7350.",
+    "quantize fija los decimales y el modo de redondeo por defecto es ROUND_HALF_EVEN; ROUND_HALF_UP se pide por nombre.",
+    "La precisión del contexto vale 28 cifras y se cambia con getcontext().prec.",
+    "collections.Counter cuenta apariciones y most_common devuelve las más frecuentes; el segundo recorrido del tutorial reúne más módulos por necesidad."
+   ],
+   "puntos_en": [
+    "float stores approximate binary values; for money and legal rounding use decimal.Decimal.",
+    "Decimals are created from strings; from a float they copy its error, and they cannot be added to a float.",
+    "A result keeps the operands' significant digits: 0.70 times 1.05 is 0.7350.",
+    "quantize fixes the decimals and the default rounding mode is ROUND_HALF_EVEN; ROUND_HALF_UP is requested by name.",
+    "Context precision is 28 digits and is changed with getcontext().prec.",
+    "collections.Counter counts occurrences and most_common returns the most frequent; the tutorial's second tour gathers more modules by need."
+   ]
+  },
+  {
+   "tipo": "fuentes",
+   "items": [
+    {
+     "titulo": "Python Tutorial: Brief Tour of the Standard Library, Part II",
+     "url": "https://docs.python.org/3/tutorial/stdlib2.html"
+    },
+    {
+     "titulo": "Python Tutorial: Decimal floating-point arithmetic",
+     "url": "https://docs.python.org/3/tutorial/stdlib2.html#decimal-floating-point-arithmetic"
+    }
+   ]
+  }
+ ],
+ "codigos": [
+  {
+   "id": "c1",
+   "codigo": "from decimal import Decimal\n\nprecio = Decimal(\"0.70\")\ncon_iva = precio * Decimal(\"1.05\")\nprint(con_iva)\nprint(round(con_iva, 2))\nprint(0.70 * 1.05)\nprint(round(0.70 * 1.05, 2))\n",
+   "salida_esperada": "0.7350\n0.74\n0.735\n0.73"
+  },
+  {
+   "id": "c2",
+   "codigo": "from collections import Counter\nfrom decimal import Decimal, ROUND_HALF_UP\n\nprecios = {\"cafe\": Decimal(\"0.70\"), \"te\": Decimal(\"0.55\"), \"tostada\": Decimal(\"1.20\")}\nIVA = Decimal(\"1.05\")\npedido = [\"cafe\", \"te\", \"cafe\", \"tostada\", \"cafe\"]\n\nunidades = Counter(pedido)\ntotal = Decimal(\"0.00\")\nfor producto, n in unidades.items():\n    linea = (precios[producto] * IVA * n).quantize(Decimal(\"0.01\"), rounding=ROUND_HALF_UP)\n    print(f\"{producto:8}{n} x -> {linea}\")\n    total += linea\nprint(\"TOTAL\", total)\n",
+   "salida_esperada": "cafe    3 x -> 2.21\nte      1 x -> 0.58\ntostada 1 x -> 1.26\nTOTAL 4.05"
+  },
+  {
+   "id": "c3",
+   "codigo": "from decimal import Decimal\n\nprint(Decimal(0.1))\nprint(Decimal(\"0.1\"))\ntry:\n    Decimal(\"0.10\") + 0.05\nexcept TypeError as e:\n    print(type(e).__name__)\nprint(Decimal(\"0.10\") + Decimal(\"0.05\"))\nprint(Decimal(\"1.10\") * Decimal(\"3\"))\n",
+   "salida_esperada": "0.1000000000000000055511151231257827021181583404541015625\n0.1\nTypeError\n0.15\n3.30"
+  },
+  {
+   "id": "c4",
+   "codigo": "from decimal import Decimal, getcontext\n\nprint(Decimal(\"1.00\") % Decimal(\".10\"))\nprint(1.00 % 0.10)\nexacto = Decimal(\"0\")\nbinario = 0.0\nfor _ in range(10):\n    exacto += Decimal(\"0.1\")\n    binario += 0.1\nprint(exacto == Decimal(\"1.0\"))\nprint(binario == 1.0)\nprint(binario)\nprint(Decimal(1) / Decimal(7))\ngetcontext().prec = 10\nprint(Decimal(1) / Decimal(7))\n",
+   "salida_esperada": "0.00\n0.09999999999999995\nTrue\nFalse\n0.9999999999999999\n0.1428571428571428571428571429\n0.1428571429"
+  },
+  {
+   "id": "c5",
+   "codigo": "from decimal import Decimal, ROUND_HALF_UP, getcontext\n\nx = Decimal(\"2.205\")\ncentimo = Decimal(\"0.01\")\nprint(x.quantize(centimo))\nprint(x.quantize(centimo, rounding=ROUND_HALF_UP))\nprint(getcontext().rounding)\nprint(getcontext().prec)\n",
+   "salida_esperada": "2.20\n2.21\nROUND_HALF_EVEN\n28"
+  },
+  {
+   "id": "c6",
+   "codigo": "from collections import Counter\n\nprint(Counter(\"abracadabra\")[\"a\"])\nprint(Counter(\"aabbbc\").most_common(1))\nprint(Counter([\"cafe\", \"te\", \"cafe\"]))\n",
+   "salida_esperada": "5\n[('b', 3)]\nCounter({'cafe': 2, 'te': 1})"
+  }
+ ]
+}
