@@ -369,7 +369,7 @@ uno. Sin H.11 y H.SEED, nada de esta serie existe para un usuario.
 | ID | PRI | Tarea | Estado | Criterio de aceptación |
 |---|---|---|---|---|
 | 37.1 | **1** | Temario de referencia por track (ADR-54: solo elige qué 32 skills… | **PARCIAL** | ADR-99 #15–16: L de Microsoft = 50 (de trabajo) en metas; track22 y 23 antes de su lote de 37.6, los demás en 37.8; faltan objetivos de SY0-701 |
-| 37.4 | **2** | **Descarga y verificación del corpus por área** (una subfila por área en… | **PARCIAL** | **PARCIAL** (2026-09-25) → §I |
+| 37.4 | **2** | **Descarga y verificación del corpus por área** (una subfila por área en… | **PARCIAL** | **PARCIAL** (2026-09-25); 11-06: `verify_license` rechaza `nodejs-docs`, usar como `cita` → §I |
 | 37.5 | **2** | Generador desde corpus: `scripts/generate_track_content.py` (absor… |  | → §I (criterio archivado por 20.10) |
 | 37.6 | **1** | Tracks construidos a la forma 32 × 10: A primero (02, 03, 12, 14… | TODO — ADR-99 #6–8: los 11 A autorizados en bloque, orden 02 03 12 14 18 22 26 27 28 30 15, tope 60 M tok/track; luego B (19, 23) y C | `catalog_coverage.py`: el track sin pendientes; 37.0 y puerta §7 en verde; un track = un PR |
 | 37.7 | **2** | track24 y track25 reconstruidos con la forma 32 × 10 desde la cuar… | TODO | ídem, fuera de `_quarantine` y `question_diversity.py` sin línea base |
@@ -400,7 +400,7 @@ uno. Sin H.11 y H.SEED, nada de esta serie existe para un usuario.
 | 39.44 | **1** | Relleno de plantilla en la práctica de MLA-C01, AZ-900, AI-901 y DP-900: distractores de saco y explicaciones de plantilla (277 preguntas) | DOING — #377: reescritas en sitio; guarda mutada; 9 §7 REFUTADA (cola de 76 → 39.47); falta nivel 2 | guarda en verde; sin familias medidas ni explicación de plantilla; las 4 ≥ 300 |
 | 39.45 | **2** | El cargador no retira preguntas: quitar una del JSON la deja viva en producción (`content_loader.py`, solo upsert; solo los tracks tienen `is_active`) | TODO — las 45 borradas en 39.42 siguen servidas [sin medir en prod] | migración `is_active` en Question + filtro en quiz/examen + retirada en el cargador, con test |
 | 39.46 | **2** | track43: 36 explicaciones de plantilla («X: la respuesta correcta es…») | DOING — dentro de 39.44 (#377); la guarda las vigila | → 39.44 |
-| 39.47 | **2** | 113 preguntas de práctica (AZ-900 41, AI-901 23, DP-900 49) con distractores con coletilla y explicaciones con «según el fragmento» | TODO — siguiente lote (ADR-99 #5): 113 + cola de 76 (`known_defects/cola_saco_ids.json`); escribe y revisa Sonnet | coletillas y cola a 0 (`TAIL_BASELINE` 76); guarda de «el fragmento»; 44–46 ≥ 300 |
+| 39.47 | **2** | 113 preguntas de práctica (AZ-900 41, AI-901 23, DP-900 49) con distractores con coletilla y explicaciones con «según el fragmento» | **PARCIAL** — PR #440 (146 tratadas; cola 76 → 23 con lista de excepción; verificado 11-06, sin fusionar) | coletillas y cola a 0 (`TAIL_BASELINE` 76); guarda de «el fragmento»; 44–46 ≥ 300 |
 | 39.48 | **2** | Resembrar los ids de las 278 preguntas reescritas en sitio (#377): id nuevo; se pierde su historial FSRS (ADR-99 #10) | TODO (S1) | ids nuevos en banco y sidecars; `check_question_bank` PASS; antes de que haya alumnos con historial |
 | 39.8 | **1** | Cerrar el índice de fuentes (37.15) | TODO | 0 % sin indexar o lista exacta de las imposibles |
 | 39.9 | **2** | Explicaciones de < 2 frases en tracks 13, 15, 16, 17 | **PARCIAL** | track13 4/4; track15/16/17: 11 reescritas y `q160303005` corregida (`687426f`, #104); sin muestreo de los ~113 «falsos positivos» → §R |
@@ -605,7 +605,7 @@ uno. Sin H.11 y H.SEED, nada de esta serie existe para un usuario.
 | H.52 | Duelos: opt-out de ligas ⇒ no retar ni ser retado; caducidad a 7 días; sin XP; desempate por tiempo de servidor. El copy ya dice «por turnos» | DECIDIDO por delegación (ADR-69 #6, 2026-10-22) |
 | H.53 | `exam_pass_predictor` (sin importadores en `backend/app`): retirarlo a `ml/` (recomendado) o conectarlo tras una bandera | Dueño |
 | H.54 | DECIDIDO (ADR-70): ADR-61 fiel, edad mínima 16; titular persona física; Chipre y el código al constituir la entidad | Dueño |
-| H.55 | **DECIDIDA** 2026-11-06: ADR-92 firmada (lección larga como campo nuevo; la corta no se toca; fin de la pausa de ADR-70 #5). Siguiente paso: piloto de 10 lecciones largas con Sonnet (`PLAN_CONTENIDO.md` §5.4); formato y tamaño los fija el piloto; esquema y pantalla son `[S1] NECESITO` en #89 | Dueño |
+| H.55 | **DECIDIDA** 2026-11-06: ADR-92 firmada (lección larga como campo nuevo; la corta no se toca; fin de la pausa de ADR-70 #5). Piloto Sonnet NO superado (4–5 de 10, 11-06; `PLAN_CONTENIDO.md` §7): decide el dueño; esquema y pantalla siguen en `[S1] NECESITO` #89 | Dueño |
 | H.56 | «Panel de equipo» prometido en `docs/legal/b2b_pilot_offer_*.md` sin producto. Recomendado: retirar la promesa (S4) | Dueño |
 | H.57 | **DECIDIDA** 2026-11-06 (ADR-99 #12): Sonnet = `claude-sonnet-5-5`, Haiku = `claude-haiku-5-5`; Fable y Opus vetados; tabla de `CLAUDE.md` al día | Dueño |
 | H.58 | Las 119 preguntas del barrido de la Oleada 0 (`docs/archive/verificacion/claims-2026-10-16.md`, «Escalados»), con la opción recomendada primero | Dueño |
