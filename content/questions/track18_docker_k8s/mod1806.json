@@ -286,13 +286,13 @@
         "Declarar `ARG CACHEBUST` antes del paso y pasar un valor nuevo con --build-arg CACHEBUST al cambiar el secreto",
         "Cambiar solo el valor del secreto, porque el builder incluye el contenido del secreto en el checksum de la caché",
         "Montar el secreto con la opción rw para que el builder registre el contenido montado como parte de la capa",
-        "Usar --no-cache-filter con el id del secreto, que invalida solo las capas que consumen ese secreto concreto"
+        "Marcar el montaje con `required=true`, que obliga al builder a invalidar el paso al cambiar el secreto"
       ],
       "options_en": [
         "Declare `ARG CACHEBUST` before the step and pass a new --build-arg CACHEBUST value whenever the secret changes",
         "Change only the secret value, because the builder includes the secret contents in the cache checksum",
         "Mount the secret with the rw option so the builder records the mounted content as part of the layer",
-        "Use --no-cache-filter with the secret id, which invalidates only the layers that consume that particular secret"
+        "Mark the mount with `required=true`, which forces the builder to invalidate the step whenever the secret changes"
       ],
       "correct_index": 0,
       "explanation_es": "Los build arguments sí forman parte de la clave de caché, pero el contenido del secreto no. Cambiar un `ARG` de relleno a la vez que el secreto obliga al builder a repetir el paso.",

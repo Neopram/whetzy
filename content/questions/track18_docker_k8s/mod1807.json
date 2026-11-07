@@ -82,10 +82,10 @@
         "Borrar los Pods que ya intentaron arrancar con la config mala para recrearlos"
       ],
       "options_en": [
-        "Restart the kube-controller-manager so that it forgets the failed revision of the set entirely",
-        "Raise `minReadySeconds` to give the broken Pod much more time to start up and pass probes",
-        "Wait for `revisionHistoryLimit` to discard the faulty revision from the stored history",
-        "Delete the Pods that already tried to start with the bad configuration so they are recreated"
+        "Restart the kube-controller-manager so that it forgets the failed revision of the set",
+        "Raise `minReadySeconds` to give the broken Pod more time to start up and pass its probes",
+        "Wait for `revisionHistoryLimit` to discard the faulty revision from the history",
+        "Delete the Pods that already started with the bad configuration so they get recreated"
       ],
       "correct_index": 3,
       "explanation_es": "El StatefulSet sigue esperando a que el Pod roto llegue a Ready, algo que nunca ocurre. Tras revertir la plantilla hay que borrar esos Pods para que se recreen con la versión buena.",
@@ -197,10 +197,10 @@
         "Marcar la StorageClass como predeterminada para que el scheduler la priorice al decidir"
       ],
       "options_en": [
-        "Set `nodeName` on the Pod so the scheduler places it next to the volume directly",
+        "Set `nodeName` on the Pod so the scheduler places it next to the volume",
         "Use `volumeBindingMode: WaitForFirstConsumer` so the volume follows Pod scheduling",
         "Enable `allowVolumeExpansion` so that the volume can grow into the zone of the Pod",
-        "Mark the StorageClass as default so that the scheduler prioritizes it above others when deciding"
+        "Mark the StorageClass as default so that the scheduler prefers it when placing Pods"
       ],
       "correct_index": 1,
       "explanation_es": "Con `Immediate` el PV se crea al crear el PVC, sin conocer dónde se planificará el Pod. `WaitForFirstConsumer` retrasa el aprovisionamiento hasta que el Pod existe y respeta sus restricciones de topología.",
