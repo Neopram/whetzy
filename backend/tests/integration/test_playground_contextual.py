@@ -48,9 +48,10 @@ def test_el_catalogo_real_tiene_runtime_en_las_de_python_sql_y_js():
             if isinstance(lesson, dict) and "example_code" in lesson:
                 rt = lesson_code_runtime(lesson)
                 counts[rt] = counts.get(rt, 0) + 1
-    assert sum(counts.values()) == 730
-    # 330 + 218 Python, 32 SQL, 28 JS; el resto (122) no se ejecuta en el navegador.
-    assert counts == {"python": 548, "sql": 32, "js": 28, None: 122}
+    assert sum(counts.values()) == 750
+    # 330 + 218 Python, 32 SQL, 28 JS; el resto (142: 122 + las 20 de shell de track15) no se
+    # ejecuta en el navegador.
+    assert counts == {"python": 548, "sql": 32, "js": 28, None: 142}
 
 
 async def test_el_loader_guarda_el_runtime_y_la_api_lo_devuelve(client, db_session):
