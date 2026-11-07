@@ -556,19 +556,19 @@
       "id": "q220703005",
       "type": "multiple_choice",
       "skill_id": "sk220703",
-      "question_es": "Un administrador quiere que una regla de ciclo de vida afecte a todo el contenedor datos salvo a los blobs bajo datos/legal. ¿Qué enfoque es válido?",
-      "question_en": "An administrator wants a lifecycle rule to affect the whole datos container except the blobs under datos/legal. Which approach is valid?",
+      "question_es": "Un administrador quiere que una regla de ciclo de vida afecte a todo el contenedor records salvo a los blobs bajo records/legal. ¿Qué enfoque es válido?",
+      "question_en": "An administrator wants a lifecycle rule to affect the whole records container except the blobs under records/legal. Which approach is valid?",
       "options_es": [
-        "Añadir en blobIndexMatch una condición negada que descarte los blobs de datos/legal",
-        "Poner datos/legal en un filtro de exclusión de prefixMatch y datos en uno de inclusión",
+        "Añadir en blobIndexMatch una condición negada que descarte los blobs de records/legal",
+        "Poner records/legal en un filtro de exclusión de prefixMatch y records en uno de inclusión",
         "Limitar la regla con prefixMatch a las rutas deseadas, porque un filtro solo incluye",
-        "Crear una segunda regla para datos/legal con enabled en false que anule a la primera"
+        "Crear una segunda regla para records/legal con enabled en false que anule a la primera"
       ],
       "options_en": [
-        "Add a negated condition in blobIndexMatch that discards the datos/legal blobs",
-        "Put datos/legal in a prefixMatch exclusion filter and datos in an inclusion one",
+        "Add a negated condition in blobIndexMatch that discards the records/legal blobs",
+        "Put records/legal in a prefixMatch exclusion filter and records in an inclusion one",
         "Limit the rule with prefixMatch to the wanted paths, because a filter can only include",
-        "Create a second rule for datos/legal with enabled set to false that overrides the first"
+        "Create a second rule for records/legal with enabled set to false that overrides the first"
       ],
       "correct_index": 2,
       "explanation_es": "Los filtros solo sirven para incluir blobs, no para excluirlos; por eso hay que enumerar con prefixMatch las rutas que sí deben procesarse.",
@@ -675,7 +675,7 @@
       "question_en": "A team enables versioning and assumes it can now recover from any accidental deletion, including that of a whole container. What is correct?",
       "options_es": [
         "No cubre el borrado de contenedores ni de la cuenta; solo protege cada blob individual",
-        "Las versiones sobreviven al borrado del contenedor y se recuperan con su version ID",
+        "Las versiones sobreviven al borrado del contenedor y se recuperan con su identificador de versión",
         "El versionado cubre el borrado de la cuenta si la versión anterior está en archive",
         "El versionado recupera contenedores borrados mientras queden versiones anteriores de sus blobs"
       ],
