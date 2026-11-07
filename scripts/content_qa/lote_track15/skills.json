@@ -1,0 +1,377 @@
+{
+ "modulos_nuevos": [
+  {
+   "id": "mod1504",
+   "level": "intermediate",
+   "name_es": "Procesamiento de texto y editores",
+   "name_en": "Text Processing and Editors"
+  },
+  {
+   "id": "mod1505",
+   "level": "advanced",
+   "name_es": "Administración del sistema",
+   "name_en": "System Administration"
+  }
+ ],
+ "skills": [
+  {
+   "id": "sk150105",
+   "modulo": "mod1501",
+   "es": "Comodines y expansión de nombres de archivo",
+   "en": "Globbing and wildcards",
+   "tldr": [],
+   "bash": [
+    "Filename-Expansion",
+    "Pattern-Matching",
+    "Brace-Expansion",
+    "Tilde-Expansion"
+   ],
+   "exercism": [],
+   "tlcl": []
+  },
+  {
+   "id": "sk150106",
+   "modulo": "mod1501",
+   "es": "Comillas y escape",
+   "en": "Quoting and escaping",
+   "tldr": [],
+   "bash": [
+    "Quoting",
+    "Escape-Character",
+    "Single-Quotes",
+    "Double-Quotes",
+    "ANSI_002dC-Quoting"
+   ],
+   "exercism": [
+    "quoting"
+   ],
+   "tlcl": []
+  },
+  {
+   "id": "sk150107",
+   "modulo": "mod1501",
+   "es": "Búsqueda de archivos (find, locate, which)",
+   "en": "Finding files (find, locate, which)",
+   "tldr": [
+    "common/find",
+    "linux/locate",
+    "common/which",
+    "linux/whereis",
+    "common/xargs"
+   ],
+   "bash": [],
+   "exercism": [],
+   "tlcl": []
+  },
+  {
+   "id": "sk150108",
+   "modulo": "mod1501",
+   "es": "Enlaces duros y simbólicos",
+   "en": "Hard and symbolic links",
+   "tldr": [
+    "common/ln",
+    "common/readlink",
+    "linux/stat"
+   ],
+   "bash": [],
+   "exercism": [],
+   "tlcl": [
+    "links"
+   ]
+  },
+  {
+   "id": "sk150205",
+   "modulo": "mod1502",
+   "es": "Permisos especiales y umask",
+   "en": "Special permissions and umask",
+   "tldr": [
+    "common/chmod",
+    "common/umask",
+    "common/chown",
+    "common/chgrp"
+   ],
+   "bash": [],
+   "exercism": [],
+   "tlcl": [
+    "setuid"
+   ]
+  },
+  {
+   "id": "sk150206",
+   "modulo": "mod1502",
+   "es": "Uso de disco y sistemas de archivos",
+   "en": "Disk usage and filesystems",
+   "tldr": [
+    "common/df",
+    "common/du",
+    "linux/mount",
+    "linux/umount",
+    "linux/lsblk"
+   ],
+   "bash": [],
+   "exercism": [],
+   "tlcl": [
+    "storage"
+   ]
+  },
+  {
+   "id": "sk150207",
+   "modulo": "mod1502",
+   "es": "Archivado y compresión (tar, gzip, zip)",
+   "en": "Archiving and compression (tar, gzip, zip)",
+   "tldr": [
+    "common/tar",
+    "common/gzip",
+    "common/gunzip",
+    "common/zip",
+    "common/unzip",
+    "common/bzip2",
+    "common/xz"
+   ],
+   "bash": [],
+   "exercism": [],
+   "tlcl": []
+  },
+  {
+   "id": "sk150208",
+   "modulo": "mod1502",
+   "es": "Gestión de paquetes (apt, dnf, rpm)",
+   "en": "Package management (apt, dnf, rpm)",
+   "tldr": [
+    "linux/apt",
+    "linux/dpkg",
+    "linux/dnf",
+    "linux/rpm"
+   ],
+   "bash": [],
+   "exercism": [],
+   "tlcl": [
+    "packages"
+   ]
+  },
+  {
+   "id": "sk150209",
+   "modulo": "mod1502",
+   "es": "Control de trabajos (jobs, fg, bg, nohup)",
+   "en": "Job control (jobs, fg, bg, nohup)",
+   "tldr": [
+    "common/jobs",
+    "common/fg",
+    "common/bg",
+    "common/nohup",
+    "common/disown",
+    "common/kill"
+   ],
+   "bash": [
+    "Job-Control-Basics",
+    "Job-Control-Builtins"
+   ],
+   "exercism": [],
+   "tlcl": []
+  },
+  {
+   "id": "sk150210",
+   "modulo": "mod1502",
+   "es": "Tareas programadas (cron, at)",
+   "en": "Scheduled tasks (cron, at)",
+   "tldr": [
+    "common/crontab",
+    "linux/at",
+    "common/atq",
+    "common/atrm",
+    "common/sleep",
+    "common/watch",
+    "common/timeout",
+    "common/date",
+    "common/batch",
+    "linux/systemd-run"
+   ],
+   "bash": [],
+   "exercism": [],
+   "tlcl": []
+  },
+  {
+   "id": "sk150305",
+   "modulo": "mod1503",
+   "es": "Estado de salida y pruebas condicionales",
+   "en": "Exit status and tests",
+   "tldr": [
+    "common/test"
+   ],
+   "bash": [
+    "Exit-Status",
+    "Conditional-Constructs",
+    "Bash-Conditional-Expressions",
+    "Lists"
+   ],
+   "exercism": [
+    "conditionals"
+   ],
+   "tlcl": []
+  },
+  {
+   "id": "sk150306",
+   "modulo": "mod1503",
+   "es": "Arrays en bash",
+   "en": "Arrays in bash",
+   "tldr": [],
+   "bash": [
+    "Arrays"
+   ],
+   "exercism": [
+    "arrays",
+    "more-arrays"
+   ],
+   "tlcl": []
+  },
+  {
+   "id": "sk150307",
+   "modulo": "mod1503",
+   "es": "Lectura de entrada y here-documents",
+   "en": "Reading input and here-documents",
+   "tldr": [
+    "common/read"
+   ],
+   "bash": [
+    "Here-Documents",
+    "Here-Strings",
+    "Redirections"
+   ],
+   "exercism": [
+    "heredocs"
+   ],
+   "tlcl": []
+  },
+  {
+   "id": "sk150308",
+   "modulo": "mod1503",
+   "es": "Expansión de parámetros y manipulación de cadenas",
+   "en": "Parameter expansion and string manipulation",
+   "tldr": [],
+   "bash": [
+    "Shell-Parameter-Expansion",
+    "Shell-Arithmetic",
+    "Arithmetic-Expansion"
+   ],
+   "exercism": [
+    "variables",
+    "arithmetic"
+   ],
+   "tlcl": []
+  },
+  {
+   "id": "sk150309",
+   "modulo": "mod1503",
+   "es": "Scripts más seguros (set -euo pipefail, trap)",
+   "en": "Safer scripts (set -euo pipefail, trap)",
+   "tldr": [],
+   "bash": [
+    "The-Set-Builtin",
+    "Pipelines"
+   ],
+   "exercism": [],
+   "tlcl": []
+  },
+  {
+   "id": "sk150401",
+   "modulo": "mod1504",
+   "es": "Ordenar y procesar columnas (sort, uniq, cut, tr, wc)",
+   "en": "Sorting and column tools (sort, uniq, cut, tr, wc)",
+   "tldr": [
+    "common/sort",
+    "common/uniq",
+    "common/cut",
+    "common/paste",
+    "common/tr",
+    "common/wc",
+    "common/comm"
+   ],
+   "bash": [],
+   "exercism": [],
+   "tlcl": []
+  },
+  {
+   "id": "sk150402",
+   "modulo": "mod1504",
+   "es": "Editores de texto: vi/vim y nano",
+   "en": "Text editors: vi/vim and nano",
+   "tldr": [
+    "common/vim",
+    "common/vi",
+    "common/nano",
+    "common/vimtutor",
+    "common/view",
+    "common/vimdiff",
+    "common/ed",
+    "common/ex",
+    "common/micro"
+   ],
+   "bash": [],
+   "exercism": [],
+   "tlcl": []
+  },
+  {
+   "id": "sk150501",
+   "modulo": "mod1505",
+   "es": "Servicios con systemd (systemctl, journalctl)",
+   "en": "systemd services (systemctl, journalctl)",
+   "tldr": [
+    "linux/systemctl",
+    "linux/journalctl",
+    "linux/systemd-analyze",
+    "linux/hostnamectl",
+    "linux/timedatectl",
+    "linux/loginctl",
+    "linux/systemd-run",
+    "linux/systemd-cat",
+    "linux/coredumpctl"
+   ],
+   "bash": [],
+   "exercism": [],
+   "tlcl": []
+  },
+  {
+   "id": "sk150502",
+   "modulo": "mod1505",
+   "es": "Registros e información del sistema",
+   "en": "Logs and system information",
+   "tldr": [
+    "linux/dmesg",
+    "common/uname",
+    "common/uptime",
+    "linux/free",
+    "common/w",
+    "linux/last",
+    "linux/lastlog",
+    "linux/top",
+    "linux/vmstat",
+    "common/who",
+    "linux/lscpu",
+    "linux/lsmod",
+    "linux/lspci",
+    "linux/lsusb"
+   ],
+   "bash": [],
+   "exercism": [],
+   "tlcl": []
+  },
+  {
+   "id": "sk150503",
+   "modulo": "mod1505",
+   "es": "Acceso remoto con SSH",
+   "en": "Remote access with SSH",
+   "tldr": [
+    "common/ssh",
+    "common/scp",
+    "common/ssh-keygen",
+    "common/ssh-copy-id",
+    "common/rsync",
+    "common/sftp",
+    "common/ssh-agent"
+   ],
+   "bash": [],
+   "exercism": [],
+   "tlcl": []
+  }
+ ]
+}

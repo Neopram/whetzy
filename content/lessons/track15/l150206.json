@@ -1,0 +1,14 @@
+{
+  "id": "l150206",
+  "skill_id": "sk150206",
+  "title_es": "Cuánto ocupa y dónde está: df, du y lsblk",
+  "title_en": "How much it takes and where it lives: df, du and lsblk",
+  "language": "shell",
+  "body_es": "Dos preguntas distintas exigen dos herramientas distintas. `df` responde a «¿cuánto espacio queda en este sistema de archivos?»: sin argumentos lista todos, y si le das una ruta, `df ruta`, muestra el sistema de archivos que la contiene. `du` responde a «¿cuánto ocupa esto?»: recorre un directorio y suma lo que hay dentro. Confundirlos es el error clásico: `df` habla de la partición entera, `du` de un árbol concreto.\n\nCon `du` casi siempre querrás opciones. `-h` da unidades legibles, `-s` resume en una sola línea, `-d 1` limita la profundidad a un nivel y `-c` añade un total al final. Para investigar un disco lleno, empieza con `df` para saber qué partición se llena y luego usa `du -h -d 1` en su punto de montaje, bajando carpeta a carpeta hacia la que más pesa.\n\nPara ver qué hay montado y dónde, `mount` sin argumentos lista los sistemas de archivos montados, y `lsblk -f` dibuja los dispositivos en árbol con su tipo de sistema de archivos. Para soltar uno, `umount` acepta el dispositivo o el directorio, pero falla si está ocupado; en ese caso `-l` lo separa ahora y lo desmonta cuando deje de usarse.",
+  "body_en": "Two different questions call for two different tools. `df` answers \"how much space is left on this filesystem?\": with no arguments it lists them all, and given a path, `df path`, it shows the filesystem that contains it. `du` answers \"how much does this take?\": it walks a directory and adds up what is inside. Mixing them up is the classic mistake: `df` speaks about the whole partition, `du` about one specific tree.\n\nWith `du` you will almost always want options. `-h` gives readable units, `-s` summarizes into one line, `-d 1` limits the depth to one level and `-c` adds a total at the end. To investigate a full disk, start with `df` to learn which partition is filling up, then use `du -h -d 1` on its mount point, going down folder by folder toward the heaviest one.\n\nTo see what is mounted and where, `mount` with no arguments lists the mounted filesystems, and `lsblk -f` draws the devices as a tree with their filesystem type. To release one, `umount` accepts the device or the directory, but it fails when the filesystem is busy; in that case `-l` detaches it now and unmounts it once it stops being used.",
+  "example_code": "mkdir -p proj/src\nhead -c 1000 /dev/zero > proj/a.dat\nhead -c 3000 /dev/zero > proj/src/b.dat\ndu -b proj/a.dat proj/src/b.dat | tr '\\t' ' '\ndu -cb proj/a.dat proj/src/b.dat | tail -n 1 | tr '\\t' ' '\ndf -Pk . | awk 'NR==1{print $2}'",
+  "example_output": "1000 proj/a.dat\n3000 proj/src/b.dat\n4000 total\n1024-blocks",
+  "source": "tldr-pages (df) — https://github.com/tldr-pages/tldr/blob/main/pages/common/df.md",
+  "order": 1,
+  "executable": false
+}

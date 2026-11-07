@@ -1,0 +1,246 @@
+{
+  "questions": [
+    {
+      "id": "q150105001",
+      "skill_id": "sk150105",
+      "type": "mcq",
+      "difficulty_tier": "easy",
+      "question_es": "En un directorio sin ningún archivo `.zzz`, ejecutas `echo *.zzz` con la configuración habitual de Bash. ¿Qué imprime?",
+      "question_en": "In a directory with no `.zzz` files, you run `echo *.zzz` with Bash's usual settings. What does it print?",
+      "options_es": [
+        "Una línea vacía",
+        "Un error de «No such file»",
+        "`*.zzz`",
+        "`zzz`"
+      ],
+      "options_en": [
+        "An empty line",
+        "A \"No such file\" error",
+        "`*.zzz`",
+        "`zzz`"
+      ],
+      "correct_index": 2,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "Si el patrón no encuentra coincidencias y `nullglob` está desactivada, Bash deja la palabra tal cual y `echo` la imprime.",
+      "explanation_en": "When a pattern matches nothing and `nullglob` is off, Bash leaves the word as written and `echo` prints it.",
+      "source": "GNU Bash Reference Manual (Filename Expansion) — https://www.gnu.org/software/bash/manual/bash.html",
+      "expected_time_ms": 25000
+    },
+    {
+      "id": "q150105002",
+      "skill_id": "sk150105",
+      "type": "mcq",
+      "difficulty_tier": "easy",
+      "question_es": "Existen `file1.txt`, `file2.txt` y `file10.txt`. ¿Qué patrón selecciona solo los dos primeros?",
+      "question_en": "The files `file1.txt`, `file2.txt` and `file10.txt` exist. Which pattern selects only the first two?",
+      "options_es": [
+        "`file*.txt`",
+        "`file??.txt`",
+        "`file[1-10].txt`",
+        "`file?.txt`"
+      ],
+      "options_en": [
+        "`file*.txt`",
+        "`file??.txt`",
+        "`file[1-10].txt`",
+        "`file?.txt`"
+      ],
+      "correct_index": 3,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "`?` representa exactamente un carácter, así que `file10.txt` (dos caracteres entre `file` y `.txt`) queda fuera.",
+      "explanation_en": "`?` stands for exactly one character, so `file10.txt` (two characters between `file` and `.txt`) is left out.",
+      "source": "GNU Bash Reference Manual (Pattern Matching) — https://www.gnu.org/software/bash/manual/bash.html",
+      "expected_time_ms": 25000
+    },
+    {
+      "id": "q150105003",
+      "skill_id": "sk150105",
+      "type": "mcq",
+      "difficulty_tier": "medium",
+      "question_es": "Quieres listar los archivos visibles cuyo nombre NO empieza por un dígito. ¿Qué patrón sirve?",
+      "question_en": "You want to list visible files whose name does NOT start with a digit. Which pattern works?",
+      "options_es": [
+        "`[^0-9]?`",
+        "`[!0-9]*`",
+        "`!([0-9])*`",
+        "`[0-9!]*`"
+      ],
+      "options_en": [
+        "`[^0-9]?`",
+        "`[!0-9]*`",
+        "`!([0-9])*`",
+        "`[0-9!]*`"
+      ],
+      "correct_index": 1,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "Un `!` justo después de `[` niega el conjunto: `[!0-9]` es cualquier carácter que no sea dígito y `*` completa el resto del nombre.",
+      "explanation_en": "A `!` right after `[` negates the set: `[!0-9]` is any non-digit character and `*` covers the rest of the name.",
+      "source": "GNU Bash Reference Manual (Pattern Matching) — https://www.gnu.org/software/bash/manual/bash.html",
+      "expected_time_ms": 25000
+    },
+    {
+      "id": "q150105004",
+      "skill_id": "sk150105",
+      "type": "mcq",
+      "difficulty_tier": "medium",
+      "question_es": "Necesitas que `*` también devuelva archivos ocultos como `.env` en la sesión actual. ¿Qué haces?",
+      "question_en": "You need `*` to also return hidden files like `.env` in the current session. What do you do?",
+      "options_es": [
+        "Ejecutar `shopt -s globstar`",
+        "Ejecutar `shopt -s dotglob`",
+        "Ejecutar `shopt -s nocaseglob`",
+        "Ejecutar `shopt -s failglob`"
+      ],
+      "options_en": [
+        "Run `shopt -s globstar`",
+        "Run `shopt -s dotglob`",
+        "Run `shopt -s nocaseglob`",
+        "Run `shopt -s failglob`"
+      ],
+      "correct_index": 1,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "`dotglob` hace que los nombres que empiezan por punto entren en el conjunto de candidatos sin escribir el punto en el patrón.",
+      "explanation_en": "`dotglob` puts names starting with a dot into the candidate set without typing the dot in the pattern.",
+      "source": "GNU Bash Reference Manual (Filename Expansion) — https://www.gnu.org/software/bash/manual/bash.html",
+      "expected_time_ms": 25000
+    },
+    {
+      "id": "q150105005",
+      "skill_id": "sk150105",
+      "type": "true_false",
+      "difficulty_tier": "easy",
+      "question_es": "`echo x{a,b}` imprime `xa xb` aunque no exista ningún archivo con esos nombres.",
+      "question_en": "`echo x{a,b}` prints `xa xb` even when no files with those names exist.",
+      "options_es": [
+        "Verdadero",
+        "Falso"
+      ],
+      "options_en": [
+        "True",
+        "False"
+      ],
+      "correct_index": 0,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "La expansión de llaves es puramente textual: genera cadenas sin consultar el sistema de archivos.",
+      "explanation_en": "Brace expansion is purely textual: it generates strings without looking at the filesystem.",
+      "source": "GNU Bash Reference Manual (Brace Expansion) — https://www.gnu.org/software/bash/manual/bash.html",
+      "expected_time_ms": 15000
+    },
+    {
+      "id": "q150105006",
+      "skill_id": "sk150105",
+      "type": "true_false",
+      "difficulty_tier": "medium",
+      "question_es": "Con `shopt -s failglob` activada, `echo *.zzz` sin coincidencias imprime `*.zzz`, igual que sin esa opción.",
+      "question_en": "With `shopt -s failglob` on, `echo *.zzz` with no matches prints `*.zzz`, just as it does without that option.",
+      "options_es": [
+        "Verdadero",
+        "Falso"
+      ],
+      "options_en": [
+        "True",
+        "False"
+      ],
+      "correct_index": 1,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "Con `failglob`, un patrón sin coincidencias provoca un mensaje de error y el comando ni se ejecuta, así que `echo` no imprime nada.",
+      "explanation_en": "With `failglob`, a pattern with no matches produces an error message and the command is not run, so `echo` prints nothing.",
+      "source": "GNU Bash Reference Manual (Filename Expansion) — https://www.gnu.org/software/bash/manual/bash.html",
+      "expected_time_ms": 15000
+    },
+    {
+      "id": "q150105007",
+      "skill_id": "sk150105",
+      "type": "fill_blank",
+      "difficulty_tier": "easy",
+      "question_es": "Quieres que un patrón sin coincidencias desaparezca de la línea de comandos en lugar de quedarse escrito: `shopt -s ___`.",
+      "question_en": "You want a pattern with no matches to vanish from the command line instead of staying as typed: `shopt -s ___`.",
+      "options_es": null,
+      "options_en": null,
+      "correct_index": null,
+      "correct_answer_es": "nullglob",
+      "correct_answer_en": "nullglob",
+      "explanation_es": "Con `nullglob` activa, un patrón sin coincidencias se elimina; así `set -- *.zzz` deja cero argumentos.",
+      "explanation_en": "With `nullglob` on, a pattern with no matches is removed, so `set -- *.zzz` leaves zero arguments.",
+      "source": "GNU Bash Reference Manual (Filename Expansion) — https://www.gnu.org/software/bash/manual/bash.html",
+      "expected_time_ms": 30000
+    },
+    {
+      "id": "q150105008",
+      "skill_id": "sk150105",
+      "type": "fill_blank",
+      "difficulty_tier": "medium",
+      "question_es": "Quieres los números impares del 1 al 9 con llaves: `echo {1..9..___}`.",
+      "question_en": "You want the odd numbers from 1 to 9 using braces: `echo {1..9..___}`.",
+      "options_es": null,
+      "options_en": null,
+      "correct_index": null,
+      "correct_answer_es": "2",
+      "correct_answer_en": "2",
+      "explanation_es": "El tercer valor de `x..y..incr` es el incremento: con 2 se salta de dos en dos y salen `1 3 5 7 9`.",
+      "explanation_en": "The third value in `x..y..incr` is the increment: with 2 it steps by two and yields `1 3 5 7 9`.",
+      "source": "GNU Bash Reference Manual (Brace Expansion) — https://www.gnu.org/software/bash/manual/bash.html",
+      "expected_time_ms": 30000
+    },
+    {
+      "id": "q150105009",
+      "skill_id": "sk150105",
+      "type": "code_output",
+      "difficulty_tier": "hard",
+      "question_es": "Se ejecuta `touch Readme.MD notes.md; echo r*.md; shopt -s nocaseglob; echo r*.md`. ¿Qué imprime?",
+      "question_en": "You run `touch Readme.MD notes.md; echo r*.md; shopt -s nocaseglob; echo r*.md`. What is printed?",
+      "options_es": [
+        "`r*.md\nReadme.MD`",
+        "`Readme.MD\nReadme.MD`",
+        "`r*.md\nr*.md`",
+        "`r*.md\nnotes.md Readme.MD`"
+      ],
+      "options_en": [
+        "`r*.md\nReadme.MD`",
+        "`Readme.MD\nReadme.MD`",
+        "`r*.md\nr*.md`",
+        "`r*.md\nnotes.md Readme.MD`"
+      ],
+      "correct_index": 0,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "Sin `nocaseglob`, `r*.md` no coincide con `Readme.MD` y el patrón queda escrito; con la opción activa se ignoran las mayúsculas y solo coincide `Readme.MD`.",
+      "explanation_en": "Without `nocaseglob`, `r*.md` does not match `Readme.MD` and stays as written; with the option on, case is ignored and only `Readme.MD` matches.",
+      "source": "GNU Bash Reference Manual (Filename Expansion) — https://www.gnu.org/software/bash/manual/bash.html",
+      "expected_time_ms": 40000
+    },
+    {
+      "id": "q150105010",
+      "skill_id": "sk150105",
+      "type": "code_output",
+      "difficulty_tier": "hard",
+      "question_es": "Se ejecuta `touch f1 f2 f3 f10; echo f[1-2]*`. ¿Qué imprime?",
+      "question_en": "You run `touch f1 f2 f3 f10; echo f[1-2]*`. What is printed?",
+      "options_es": [
+        "`f1 f2`",
+        "`f1 f2 f10`",
+        "`f1 f10 f2 f3`",
+        "`f1 f10 f2`"
+      ],
+      "options_en": [
+        "`f1 f2`",
+        "`f1 f2 f10`",
+        "`f1 f10 f2 f3`",
+        "`f1 f10 f2`"
+      ],
+      "correct_index": 3,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "`[1-2]` es un solo carácter y `*` admite cualquier resto, así que entra `f10`; el orden es alfabético, no numérico.",
+      "explanation_en": "`[1-2]` is a single character and `*` accepts any remainder, so `f10` matches; the order is alphabetical, not numeric.",
+      "source": "GNU Bash Reference Manual (Pattern Matching) — https://www.gnu.org/software/bash/manual/bash.html",
+      "expected_time_ms": 40000
+    }
+  ]
+}

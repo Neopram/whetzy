@@ -1,0 +1,14 @@
+{
+  "id": "l150205",
+  "skill_id": "sk150205",
+  "title_es": "umask y permisos simbólicos: quién puede crear qué",
+  "title_en": "umask and symbolic permissions: who gets what on creation",
+  "language": "shell",
+  "body_es": "Cuando creas un archivo, el sistema parte de unos permisos máximos y la máscara `umask` indica qué bits se quitan. Por eso `umask` no concede permisos: restringe. Con `umask` a secas ves la máscara en octal, y con `umask -S` la ves en forma simbólica, que muestra lo que sí queda permitido.\n\nLa máscara se escribe con tres dígitos, uno para el propietario, otro para el grupo y otro para el resto. Un `0` significa que no se quita nada y un `7` que se quita todo. Así, `umask 077` deja al propietario sin restricciones y cierra el acceso a grupo y otros, algo útil en equipos compartidos. También puedes cambiarla en modo simbólico, por ejemplo `umask a+r`, que permite lectura a todos y deja el resto de bits como estaban.\n\nLa máscara solo afecta a lo que se cree después. Para corregir un archivo ya existente usas `chmod`: `chmod o=` vacía los permisos de otros, `chmod o=g` copia a otros los del grupo y `chmod -R a+rX` añade ejecución solo a directorios y a archivos que ya eran ejecutables. El ejemplo compara dos máscaras y muestra el resultado de cada una.",
+  "body_en": "When you create a file, the system starts from a maximum set of permissions and the `umask` mask says which bits get removed. That is why `umask` never grants anything: it restricts. Plain `umask` shows the mask in octal, and `umask -S` shows it in symbolic form, which lists what remains allowed.\n\nThe mask is written with three digits, one for the owner, one for the group and one for everyone else. A `0` means nothing is removed and a `7` means everything is removed. So `umask 077` leaves the owner unrestricted and closes access to group and others, which is handy on shared machines. You can also change it symbolically, for example `umask a+r`, which allows read for everyone and leaves the other bits as they were.\n\nThe mask only affects what you create afterwards. To fix a file that already exists you use `chmod`: `chmod o=` empties the permissions of others, `chmod o=g` copies the group's permissions to others, and `chmod -R a+rX` adds execute only to directories and to files that were already executable. The example below compares two masks and shows the result of each.",
+  "example_code": "umask 022; touch a; umask 077; touch b; stat -c '%a %n' a b; umask -S",
+  "example_output": "644 a\n600 b\nu=rwx,g=,o=",
+  "source": "tldr-pages (umask) — https://github.com/tldr-pages/tldr/blob/main/pages/common/umask.md",
+  "order": 1,
+  "executable": false
+}

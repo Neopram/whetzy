@@ -1,0 +1,14 @@
+{
+  "id": "l150503",
+  "skill_id": "sk150503",
+  "title_es": "Conectar y copiar archivos por SSH",
+  "title_en": "Connecting and copying files over SSH",
+  "language": "shell",
+  "body_es": "SSH (Secure Shell) es el protocolo para entrar de forma segura en sistemas remotos y ejecutar órdenes en ellos. La forma básica es `ssh usuario@host`. Si el servidor usa otro puerto añades `-p`, si tienes una clave concreta usas `-i ruta/clave`, y si solo se llega a través de un bastión usas `-J usuario@bastion`.\n\nLas claves evitan escribir la contraseña cada vez. `ssh-keygen` genera el par, `ssh-copy-id usuario@host` instala la clave pública en el servidor y `ssh-agent` mantiene las claves descifradas en memoria. Si un servidor se reinstala y cambia su clave, `ssh-keygen -R host` limpia la entrada antigua de `known_hosts`.\n\nPara mover archivos tienes tres herramientas que viajan por SSH: `scp` para copias directas (ojo, el puerto va con `-P` mayúscula), `rsync` para sincronizar y reanudar, y `sftp` para una sesión interactiva con `get` y `put`. El ejemplo arma las órdenes a partir de un destino `usuario@host`, sin conectar con nadie.",
+  "body_en": "SSH (Secure Shell) is the protocol for securely logging into remote systems and running commands on them. The basic form is `ssh user@host`. If the server uses another port you add `-p`, if you have a specific key you use `-i path/key`, and if the server is only reachable through a bastion you use `-J user@bastion`.\n\nKeys save you from typing a password every time. `ssh-keygen` creates the pair, `ssh-copy-id user@host` installs the public key on the server, and `ssh-agent` keeps decrypted keys in memory. If a server is reinstalled and its key changes, `ssh-keygen -R host` clears the old entry from `known_hosts`.\n\nTo move files you have three tools that travel over SSH: `scp` for direct copies (note that the port goes with uppercase `-P`), `rsync` for syncing and resuming, and `sftp` for an interactive session with `get` and `put`. The example builds the commands from a `user@host` target, without connecting to anything.",
+  "example_code": "conn=\"admin@10.0.0.5\"\nuser=${conn%@*}\nhost=${conn#*@}\necho \"ssh -i ~/.ssh/id_ed25519 -p 2222 $user@$host\"\necho \"scp -P 2222 report.txt $user@$host:/tmp/\"",
+  "example_output": "ssh -i ~/.ssh/id_ed25519 -p 2222 admin@10.0.0.5\nscp -P 2222 report.txt admin@10.0.0.5:/tmp/",
+  "source": "tldr-pages (ssh) — https://github.com/tldr-pages/tldr/blob/main/pages/common/ssh.md",
+  "order": 1,
+  "executable": false
+}

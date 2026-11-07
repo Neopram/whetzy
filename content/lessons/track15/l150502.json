@@ -1,0 +1,14 @@
+{
+  "id": "l150502",
+  "skill_id": "sk150502",
+  "title_es": "Dónde mirar cuando algo falla: el sistema se explica solo",
+  "title_en": "Where to look when something fails: the system explains itself",
+  "language": "shell",
+  "body_es": "Cuando un servidor se comporta raro, antes de tocar nada conviene preguntarle al sistema. Cada comando de información responde a una pregunta distinta. `uname -n` da el nombre de host y `uname -a` todo lo demás, `uptime -p` cuánto lleva encendida la máquina, `free -h` cuánta memoria queda (con `--si` usa potencias de 1000), `lscpu` cómo es el procesador, `lspci -k` qué controlador atiende cada dispositivo PCI y `lsusb` qué ve el bus USB.\n\nLos registros cuentan lo que pasó. `dmesg` imprime los mensajes del kernel: con `-H` es más legible, con `--level err` solo salen los errores y con `-w` se queda esperando mensajes nuevos. Para el historial de accesos, `last` lee `/var/log/wtmp` y `last reboot` enseña los reinicios, siempre del más reciente al más antiguo. `lastlog` resume el último acceso de cada usuario y `who` o `w` indican quién está conectado ahora.\n\nUna buena costumbre es combinar estas herramientas con filtros. Como `last` ordena de más reciente a más antiguo, `head -n 1` da lo último. El ejemplo simula un registro en un fichero y responde dos preguntas: cuántas sesiones tuvo `ana` y si hubo algún reinicio.",
+  "body_en": "When a server behaves strangely, it pays to ask the system before touching anything. Each information command answers a different question. `uname -n` gives the hostname and `uname -a` everything else, `uptime -p` how long the machine has been running, `free -h` how much memory is left (`--si` uses powers of 1000), `lscpu` what the processor looks like, `lspci -k` which driver handles each PCI device and `lsusb` what the USB bus sees.\n\nLogs tell you what happened. `dmesg` prints the kernel messages: `-H` makes them easier to read, `--level err` shows only errors and `-w` keeps waiting for new messages. For login history, `last` reads `/var/log/wtmp` and `last reboot` shows the reboots, always from most recent to oldest. `lastlog` summarizes each user's latest login and `who` or `w` tell you who is connected right now.\n\nA good habit is to combine these tools with filters. Since `last` sorts from most recent to oldest, `head -n 1` gives the latest entry. The example simulates a log in a file and answers two questions: how many sessions `ana` had and whether a reboot happened.",
+  "example_code": "printf 'reboot system\\nana pts/0\\nbob pts/1\\nana pts/2\\n' > last.txt\ngrep -c '^ana' last.txt\ngrep reboot last.txt | head -n 1",
+  "example_output": "2\nreboot system",
+  "source": "tldr-pages (dmesg) — https://github.com/tldr-pages/tldr/blob/main/pages/linux/dmesg.md",
+  "order": 1,
+  "executable": false
+}

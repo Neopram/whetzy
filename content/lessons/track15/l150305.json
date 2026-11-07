@@ -1,0 +1,14 @@
+{
+  "id": "l150305",
+  "skill_id": "sk150305",
+  "title_es": "El estado de salida decide el flujo",
+  "title_en": "Exit status drives the flow",
+  "language": "shell",
+  "body_es": "En Bash no existen los booleanos: cada comando, incluidos los integrados y las funciones, termina con un estado de salida entre 0 y 255. El cero significa éxito y cualquier otro valor significa fallo. Ese número queda disponible en `$?` justo después de ejecutar el comando.\n\n`if`, `&&` y `||` no miran la salida de texto, miran ese estado. Por eso `if grep -q patrón fichero; then ...` funciona: `grep` devuelve 0 si encuentra algo y 1 si no. Hay valores con significado propio: 127 cuando el comando no existe, 126 cuando existe pero no es ejecutable y 128+N cuando una señal N lo mata.\n\nPara probar condiciones de ficheros, cadenas o números se usa `test`, que es lo mismo que `[` salvo que `[` exige `]` al final. Son comandos normales, así que necesitan espacios y conviene entrecomillar las variables. Y cuidado: `A && B || C` no es un if/else, porque `C` también corre si `B` falla.",
+  "body_en": "Bash has no boolean values: every command, including builtins and functions, ends with an exit status between 0 and 255. Zero means success and any other value means failure. That number is available in `$?` right after the command runs.\n\n`if`, `&&` and `||` do not look at text output, they look at that status. This is why `if grep -q pattern file; then ...` works: `grep` returns 0 when it finds something and 1 when it does not. Some values have their own meaning: 127 when the command does not exist, 126 when it exists but is not executable, and 128+N when signal N kills it.\n\nTo test files, strings or numbers you use `test`, which is the same as `[` except that `[` requires a closing `]`. They are ordinary commands, so they need spaces and variables should be quoted. And beware: `A && B || C` is not an if/else, because `C` also runs when `B` fails.",
+  "example_code": "mkdir -p d\nif test -d d; then echo \"dir exists\"; fi\ngrep -q zzz /dev/null; echo \"grep: $?\"\nnosuchcmd 2>/dev/null; echo \"missing: $?\"\n[ -f nofile ] && echo found || echo absent",
+  "example_output": "dir exists\ngrep: 1\nmissing: 127\nabsent",
+  "source": "tldr-pages (test) — https://github.com/tldr-pages/tldr/blob/main/pages/common/test.md",
+  "order": 1,
+  "executable": false
+}

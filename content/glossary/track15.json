@@ -94,5 +94,165 @@
     "definition_en": "Background process that runs continuously on the system, typically without user interaction. Examples: sshd, httpd, mysqld.",
     "skill_id": "sk150203",
     "track_id": "track15"
+  },
+  {
+    "term_es": "Partición en palabras",
+    "term_en": "Word splitting",
+    "definition_es": "Paso del shell que trocea el resultado de una expansión sin comillas en varias palabras usando los caracteres de `$IFS` (por defecto espacio, tabulador y salto de línea). Las comillas dobles lo evitan.",
+    "definition_en": "Shell step that splits the result of an unquoted expansion into several words using the characters in `$IFS` (by default space, tab and newline). Double quotes prevent it.",
+    "skill_id": "sk150106",
+    "track_id": "track15"
+  },
+  {
+    "term_es": "updatedb",
+    "term_en": "updatedb",
+    "definition_es": "Comando que recalcula la base de datos que consulta `locate`; hay que ejecutarlo para que aparezcan los archivos recién creados.",
+    "definition_en": "Command that rebuilds the database `locate` reads; it must be run before newly created files can be found.",
+    "skill_id": "sk150107",
+    "track_id": "track15"
+  },
+  {
+    "term_es": "Array indexado",
+    "term_en": "Indexed array",
+    "definition_es": "Variable de bash que guarda una lista de valores accesibles por un índice numérico que empieza en 0, como `${a[0]}`. Se crea con `a=(x y z)`.",
+    "definition_en": "A bash variable that holds a list of values reachable by a numeric index starting at 0, such as `${a[0]}`. It is created with `a=(x y z)`.",
+    "skill_id": "sk150306",
+    "track_id": "track15"
+  },
+  {
+    "term_es": "Globbing",
+    "term_en": "Globbing",
+    "definition_es": "Expansión de nombres de archivo por la que el shell reemplaza un patrón con `*`, `?` o `[...]` por la lista ordenada de archivos que coinciden.",
+    "definition_en": "Filename expansion in which the shell replaces a pattern containing `*`, `?` or `[...]` with the sorted list of matching files.",
+    "skill_id": "sk150105",
+    "track_id": "track15"
+  },
+  {
+    "term_es": "Enlace simbólico",
+    "term_en": "Symbolic link",
+    "definition_es": "Archivo especial que guarda la ruta de otro archivo o directorio y se crea con `ln -s`. Si el destino desaparece, el enlace queda roto.",
+    "definition_en": "A special file that stores the path of another file or directory, created with `ln -s`. If the target disappears, the link is left broken.",
+    "skill_id": "sk150108",
+    "track_id": "track15"
+  },
+  {
+    "term_es": "umask",
+    "term_en": "umask",
+    "definition_es": "Máscara que define qué permisos se quitan a los archivos y directorios nuevos al crearlos. Se escribe en octal (`077`) o en forma simbólica (`umask -S`).",
+    "definition_en": "A mask that defines which permissions are removed from newly created files and directories. It is written in octal (`077`) or shown symbolically (`umask -S`).",
+    "skill_id": "sk150205",
+    "track_id": "track15"
+  },
+  {
+    "term_es": "purge",
+    "term_en": "purge",
+    "definition_es": "Eliminar un paquete junto con sus ficheros de configuración, a diferencia de `remove`, que los conserva.",
+    "definition_en": "Removing a package together with its configuration files, unlike `remove`, which keeps them.",
+    "skill_id": "sk150208",
+    "track_id": "track15"
+  },
+  {
+    "term_es": "crontab",
+    "term_en": "crontab",
+    "definition_es": "Tabla por usuario con las tareas que `cron` repite según cinco campos de tiempo. Se gestiona con `crontab -e`, `-l` y `-r`.",
+    "definition_en": "Per-user table of jobs that `cron` repeats according to five time fields. It is managed with `crontab -e`, `-l` and `-r`.",
+    "skill_id": "sk150210",
+    "track_id": "track15"
+  },
+  {
+    "term_es": "Estado de salida",
+    "term_en": "Exit status",
+    "definition_es": "Número entre 0 y 255 que devuelve un comando al terminar; 0 indica éxito y cualquier otro valor, fallo. Está disponible en `$?` y lo usan `if`, `&&` y `||`.",
+    "definition_en": "A number from 0 to 255 that a command returns when it ends; 0 means success and any other value means failure. It is available in `$?` and used by `if`, `&&` and `||`.",
+    "skill_id": "sk150305",
+    "track_id": "track15"
+  },
+  {
+    "term_es": "here-string",
+    "term_en": "here string",
+    "definition_es": "Redirección `<<<` que entrega una sola cadena de texto como entrada estándar de un comando, sin delimitador final.",
+    "definition_en": "The `<<<` redirection that gives a command a single string of text as standard input, with no ending delimiter.",
+    "skill_id": "sk150307",
+    "track_id": "track15"
+  },
+  {
+    "term_es": "Expansión de parámetros",
+    "term_en": "Parameter expansion",
+    "definition_es": "Mecanismo de la shell, introducido por `$`, que sustituye una variable por su valor y permite transformarlo con formas como `${x:-d}`, `${x#p}` o `${x/a/b}`.",
+    "definition_en": "Shell mechanism introduced by `$` that replaces a variable with its value and can transform it with forms such as `${x:-d}`, `${x#p}` or `${x/a/b}`.",
+    "skill_id": "sk150308",
+    "track_id": "track15"
+  },
+  {
+    "term_es": "pipefail",
+    "term_en": "pipefail",
+    "definition_es": "Opción de Bash (`set -o pipefail`) que hace que el estado de una tubería sea el del último comando, empezando por la derecha, que falló, o 0 si todos tuvieron éxito.",
+    "definition_en": "A Bash option (`set -o pipefail`) that makes a pipeline's status that of the rightmost command that failed, or 0 if every command succeeded.",
+    "skill_id": "sk150309",
+    "track_id": "track15"
+  },
+  {
+    "term_es": "Tubería de filtros",
+    "term_en": "Filter pipeline",
+    "definition_es": "Cadena de comandos unidos con `|` donde la salida de cada uno es la entrada del siguiente, como `sort | uniq -c | sort -nr`.",
+    "definition_en": "A chain of commands joined with `|` where each one's output is the next one's input, such as `sort | uniq -c | sort -nr`.",
+    "skill_id": "sk150401",
+    "track_id": "track15"
+  },
+  {
+    "term_es": "Modo normal (vim)",
+    "term_en": "Normal mode (vim)",
+    "definition_es": "Modo de `vim` en el que cada tecla es un comando en lugar de texto; se llega a él con `<Esc>` y desde él se entra en inserción con `i`.",
+    "definition_en": "The `vim` mode in which each key is a command rather than text; you reach it with `<Esc>` and enter insert mode from it with `i`.",
+    "skill_id": "sk150402",
+    "track_id": "track15"
+  },
+  {
+    "term_es": "Unidad (unit)",
+    "term_en": "Unit",
+    "definition_es": "Recurso que systemd gestiona, como un servicio, un socket o un punto de montaje, descrito en un fichero de unidad. Se controla con `systemctl`.",
+    "definition_en": "A resource that systemd manages, such as a service, socket or mount point, described in a unit file. It is controlled with `systemctl`.",
+    "skill_id": "sk150501",
+    "track_id": "track15"
+  },
+  {
+    "term_es": "Tiempo en marcha (uptime)",
+    "term_en": "Uptime",
+    "definition_es": "Tiempo que lleva el sistema encendido desde su último arranque. El comando `uptime` lo muestra junto con la hora actual y el número de usuarios conectados.",
+    "definition_en": "The time a system has been running since its last boot. The `uptime` command shows it along with the current time and the number of logged-in users.",
+    "skill_id": "sk150502",
+    "track_id": "track15"
+  },
+  {
+    "term_es": "Bastión (jump host)",
+    "term_en": "Jump host",
+    "definition_es": "Servidor intermedio por el que se pasa para llegar a otro que no es accesible directamente. Con `ssh -J usuario@bastion` la conexión salta por él.",
+    "definition_en": "An intermediate server you pass through to reach another one that is not directly accessible. With `ssh -J user@bastion` the connection hops through it.",
+    "skill_id": "sk150503",
+    "track_id": "track15"
+  },
+  {
+    "term_es": "Punto de montaje",
+    "term_en": "Mount point",
+    "definition_es": "Directorio del árbol de archivos donde se hace accesible el contenido de un sistema de archivos al montarlo con `mount`; `umount` lo suelta.",
+    "definition_en": "Directory in the file tree where the contents of a filesystem become accessible once mounted with `mount`; `umount` releases it.",
+    "skill_id": "sk150206",
+    "track_id": "track15"
+  },
+  {
+    "term_es": "tarball",
+    "term_en": "tarball",
+    "definition_es": "Archivo creado con `tar` que agrupa varios ficheros en uno solo, a menudo comprimido, como `proyecto.tar.gz`.",
+    "definition_en": "An archive made with `tar` that bundles many files into one, often compressed, such as `proyecto.tar.gz`.",
+    "skill_id": "sk150207",
+    "track_id": "track15"
+  },
+  {
+    "term_es": "Especificación de trabajo (jobspec)",
+    "term_en": "Jobspec",
+    "definition_es": "Forma de referirse a un trabajo del shell con `%`, por ejemplo `%1`, `%+` o `%-`, que usan `fg`, `bg`, `kill` y `disown`.",
+    "definition_en": "A way to refer to a shell job with `%`, such as `%1`, `%+` or `%-`, used by `fg`, `bg`, `kill` and `disown`.",
+    "skill_id": "sk150209",
+    "track_id": "track15"
   }
 ]

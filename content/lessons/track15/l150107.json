@@ -1,0 +1,14 @@
+{
+  "id": "l150107",
+  "skill_id": "sk150107",
+  "title_es": "Encontrar archivos y comandos",
+  "title_en": "Finding files and commands",
+  "language": "shell",
+  "body_es": "Linux ofrece varias herramientas para localizar cosas, y cada una responde a una pregunta distinta. `find` recorre un árbol de directorios en el momento y filtra por nombre (`-name`, `-iname`), tipo (`-type f` o `-type d`), tamaño, fecha o vacío (`-empty`). Recorre el disco cada vez, pero siempre refleja el estado real del disco y permite actuar sobre los resultados con `-exec`.\n\n`locate` es mucho más rápido porque no mira el disco, sino una base de datos que se recalcula periódicamente. Por eso un archivo recién creado no aparece hasta ejecutar `sudo updatedb`. Úsalo cuando buscas por nombre y no te importa que el resultado tenga unas horas o incluso días de retraso.\n\nPara programas, `which` muestra qué ejecutable del `$PATH` se lanzaría al escribir su nombre, y con `-a` los lista todos. `whereis` va más lejos y localiza también el código fuente y las páginas de manual. En el ejemplo, `find` busca los scripts `.sh` bajo `proj` y luego solo los directorios; `sort` fija el orden para que la salida sea siempre la misma.",
+  "body_en": "Linux has several tools for locating things, and each answers a different question. `find` walks a directory tree on the spot and filters by name (`-name`, `-iname`), type (`-type f` or `-type d`), size, date or emptiness (`-empty`). It scans the disk every time, but it always reflects the real state of the disk and can act on the results with `-exec`.\n\n`locate` is much faster because it does not look at the disk at all; it reads a database that is recomputed periodically. That is why a freshly created file does not show up until you run `sudo updatedb`. Use it when you search by name and a few hours or even days of staleness is acceptable.\n\nFor programs, `which` shows which executable from the `$PATH` would run when you type its name, and with `-a` it lists all of them. `whereis` goes further and also locates the source code and manual pages. In the example, `find` looks for `.sh` scripts under `proj` and then for directories only; `sort` fixes the order so the output is always the same.",
+  "example_code": "mkdir -p proj/src proj/lib\ntouch proj/src/run.sh proj/lib/util.sh proj/lib/notes.txt\nfind proj -name '*.sh' | sort\nfind proj -type d | sort",
+  "example_output": "proj/lib/util.sh\nproj/src/run.sh\nproj\nproj/lib\nproj/src",
+  "source": "tldr-pages (locate) — https://github.com/tldr-pages/tldr/blob/main/pages/linux/locate.md",
+  "order": 1,
+  "executable": false
+}

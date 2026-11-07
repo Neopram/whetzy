@@ -1,0 +1,246 @@
+{
+  "questions": [
+    {
+      "id": "q150307001",
+      "skill_id": "sk150307",
+      "type": "mcq",
+      "difficulty_tier": "easy",
+      "question_es": "Un script debe escribir un texto que contiene literalmente `$HOME` mediante un here-document. ¿Qué apertura evita que Bash lo expanda?",
+      "question_en": "A script must output text that literally contains `$HOME` using a here document. Which opening keeps Bash from expanding it?",
+      "options_es": [
+        "`cat << EOF`",
+        "`cat << 'EOF'`",
+        "`cat <<< 'EOF'`",
+        "`cat <<- EOF`"
+      ],
+      "options_en": [
+        "`cat << EOF`",
+        "`cat << 'EOF'`",
+        "`cat <<< 'EOF'`",
+        "`cat <<- EOF`"
+      ],
+      "correct_index": 1,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "Si el delimitador va entre comillas (`'EOF'`), el contenido se toma literal y no se expanden variables, sustituciones de comandos ni aritmética. Con `EOF` sin comillas, `$HOME` se sustituiría.",
+      "explanation_en": "When the delimiter is quoted (`'EOF'`), the body is taken literally and no variables, command substitutions or arithmetic are expanded. With an unquoted `EOF`, `$HOME` would be replaced.",
+      "source": "Exercism Bash track — https://github.com/exercism/bash/blob/main/concepts/heredocs/about.md",
+      "expected_time_ms": 25000
+    },
+    {
+      "id": "q150307002",
+      "skill_id": "sk150307",
+      "type": "mcq",
+      "difficulty_tier": "easy",
+      "question_es": "Un script pide una contraseña y los caracteres escritos no deben verse en pantalla. ¿Qué opción de `read` lo consigue?",
+      "question_en": "A script asks for a password and the typed characters must not appear on screen. Which `read` option does that?",
+      "options_es": [
+        "`read -r clave`",
+        "`read -a clave`",
+        "`read -p clave`",
+        "`read -s clave`"
+      ],
+      "options_en": [
+        "`read -r pass`",
+        "`read -a pass`",
+        "`read -p pass`",
+        "`read -s pass`"
+      ],
+      "correct_index": 3,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "`-s` activa el modo silencioso: no se muestra lo que se teclea. `-r` solo trata la barra invertida como carácter normal, `-a` guarda en un array y `-p` muestra un mensaje previo.",
+      "explanation_en": "`-s` enables silent mode: what is typed is not echoed. `-r` only treats backslash as a normal character, `-a` stores into an array and `-p` shows a prompt.",
+      "source": "tldr-pages (read) — https://github.com/tldr-pages/tldr/blob/main/pages/common/read.md",
+      "expected_time_ms": 25000
+    },
+    {
+      "id": "q150307003",
+      "skill_id": "sk150307",
+      "type": "mcq",
+      "difficulty_tier": "medium",
+      "question_es": "Se quiere que `read` guarde como máximo 1 carácter en la variable `key`. ¿Qué comando lo hace?",
+      "question_en": "You want `read` to store at most 1 character in the variable `key`. Which command does it?",
+      "options_es": [
+        "`read -a 1 key`",
+        "`read -p 1 key`",
+        "`read -n 1 key`",
+        "`read -s 1 key`"
+      ],
+      "options_en": [
+        "`read -a 1 key`",
+        "`read -p 1 key`",
+        "`read -n 1 key`",
+        "`read -s 1 key`"
+      ],
+      "correct_index": 2,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "`-n` fija el número máximo de caracteres que lee `read`; con `1` guarda un solo carácter. Las otras opciones sirven para arrays, mensajes o modo silencioso, no para limitar la longitud.",
+      "explanation_en": "`-n` sets the maximum number of characters to read; with `1`, `read` returns after one character. The other options are for arrays, prompts or silent mode, not for limiting length.",
+      "source": "tldr-pages (read) — https://github.com/tldr-pages/tldr/blob/main/pages/common/read.md",
+      "expected_time_ms": 25000
+    },
+    {
+      "id": "q150307004",
+      "skill_id": "sk150307",
+      "type": "mcq",
+      "difficulty_tier": "medium",
+      "question_es": "El resultado de un cálculo largo está guardado en la variable `result`. ¿Cómo se pasa a dos comandos distintos sin repetir el cálculo?",
+      "question_en": "The result of a long computation is stored in the variable `result`. How do you feed it to two different commands without repeating the computation?",
+      "options_es": [
+        "`compute | first` y `compute | second`",
+        "`first << \"$result\" END` y `second << \"$result\" END`",
+        "`first < \"$result\"` y `second < \"$result\"`",
+        "`first <<< \"$result\"` y `second <<< \"$result\"`"
+      ],
+      "options_en": [
+        "`compute | first` and `compute | second`",
+        "`first << \"$result\" END` and `second << \"$result\" END`",
+        "`first < \"$result\"` and `second < \"$result\"`",
+        "`first <<< \"$result\"` and `second <<< \"$result\"`"
+      ],
+      "correct_index": 3,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "Una here-string (`<<<`) entrega el contenido de la variable como entrada estándar de cada comando. Con dos tuberías el cálculo se ejecutaría dos veces; `<` espera un fichero y `<<` espera un delimitador.",
+      "explanation_en": "A here string (`<<<`) delivers the variable's content as each command's standard input. Two pipelines would run the computation twice; `<` expects a file and `<<` expects a delimiter.",
+      "source": "Exercism Bash track — https://github.com/exercism/bash/blob/main/concepts/heredocs/about.md",
+      "expected_time_ms": 25000
+    },
+    {
+      "id": "q150307005",
+      "skill_id": "sk150307",
+      "type": "true_false",
+      "difficulty_tier": "easy",
+      "question_es": "Un here-document con tres líneas de texto pasado a `wc -l` hace que imprima `3`.",
+      "question_en": "A here document with three lines of text fed to `wc -l` makes it print `3`.",
+      "options_es": [
+        "Verdadero",
+        "Falso"
+      ],
+      "options_en": [
+        "True",
+        "False"
+      ],
+      "correct_index": 0,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "`wc -l` cuenta las líneas que recibe por la entrada estándar, y el here-document le entrega las tres líneas del cuerpo, así que imprime `3`.",
+      "explanation_en": "`wc -l` counts the lines it receives on standard input, and the here document hands it the three body lines, so it prints `3`.",
+      "source": "Exercism Bash track — https://github.com/exercism/bash/blob/main/concepts/heredocs/about.md",
+      "expected_time_ms": 15000
+    },
+    {
+      "id": "q150307006",
+      "skill_id": "sk150307",
+      "type": "true_false",
+      "difficulty_tier": "hard",
+      "question_es": "Con `<<-`, Bash elimina del cuerpo del here-document tanto los espacios como los tabuladores iniciales de cada línea.",
+      "question_en": "With `<<-`, Bash removes both leading spaces and leading tabs from each line of the here document body.",
+      "options_es": [
+        "Verdadero",
+        "Falso"
+      ],
+      "options_en": [
+        "True",
+        "False"
+      ],
+      "correct_index": 1,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "`<<-` solo quita tabuladores iniciales; los espacios se conservan. Por eso un editor que convierta tabuladores en espacios rompe la sangría que se pretendía eliminar.",
+      "explanation_en": "`<<-` strips leading tabs only; spaces are kept. That is why an editor that converts tabs to spaces breaks the indentation you meant to remove.",
+      "source": "Exercism Bash track — https://github.com/exercism/bash/blob/main/concepts/heredocs/about.md",
+      "expected_time_ms": 15000
+    },
+    {
+      "id": "q150307007",
+      "skill_id": "sk150307",
+      "type": "fill_blank",
+      "difficulty_tier": "easy",
+      "question_es": "Para guardar las palabras que escribes en un array `w`, usas `read ___ w`.",
+      "question_en": "To store the words you type as elements of an array `w`, you use `read ___ w`.",
+      "options_es": null,
+      "options_en": null,
+      "correct_index": null,
+      "correct_answer_es": "-a",
+      "correct_answer_en": "-a",
+      "explanation_es": "`read -a w` reparte la entrada en los elementos del array `w`; con `read -a w <<< \"x y z\"` el array queda con 3 elementos.",
+      "explanation_en": "`read -a w` splits the input into the elements of array `w`; with `read -a w <<< \"x y z\"` the array ends up with 3 elements.",
+      "source": "tldr-pages (read) — https://github.com/tldr-pages/tldr/blob/main/pages/common/read.md",
+      "expected_time_ms": 30000
+    },
+    {
+      "id": "q150307008",
+      "skill_id": "sk150307",
+      "type": "fill_blank",
+      "difficulty_tier": "medium",
+      "question_es": "Para pasar la cadena `hello` como entrada de `tr` sin tubería ni delimitador final se usa el operador ___: `tr 'a-z' 'A-Z' ___ \"hello\"`.",
+      "question_en": "To pass the string `hello` as input to `tr` without a pipe or an ending delimiter you use the operator ___: `tr 'a-z' 'A-Z' ___ \"hello\"`.",
+      "options_es": null,
+      "options_en": null,
+      "correct_index": null,
+      "correct_answer_es": "<<<",
+      "correct_answer_en": "<<<",
+      "explanation_es": "`<<<` es la here-string: entrega una sola cadena como entrada estándar y no necesita delimitador de cierre.",
+      "explanation_en": "`<<<` is the here string: it delivers a single string as standard input and needs no closing delimiter.",
+      "source": "Exercism Bash track — https://github.com/exercism/bash/blob/main/concepts/heredocs/about.md",
+      "expected_time_ms": 30000
+    },
+    {
+      "id": "q150307009",
+      "skill_id": "sk150307",
+      "type": "code_output",
+      "difficulty_tier": "medium",
+      "question_es": "¿Qué imprime este script?\n`n=4`\n`cat << EOF`\n`n=$n sum=$((n + 1))`\n`EOF`",
+      "question_en": "What does this script print?\n`n=4`\n`cat << EOF`\n`n=$n sum=$((n + 1))`\n`EOF`",
+      "options_es": [
+        "n=$n sum=$((n + 1))",
+        "n=4 sum=$((n + 1))",
+        "n=4 sum=4+1",
+        "n=4 sum=5"
+      ],
+      "options_en": [
+        "n=$n sum=$((n + 1))",
+        "n=4 sum=$((n + 1))",
+        "n=4 sum=4+1",
+        "n=4 sum=5"
+      ],
+      "correct_index": 3,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "El delimitador `EOF` no lleva comillas, así que `$n` se sustituye por 4 y `$((n + 1))` se calcula como 5.",
+      "explanation_en": "The `EOF` delimiter is unquoted, so `$n` becomes 4 and `$((n + 1))` evaluates to 5.",
+      "source": "Exercism Bash track — https://github.com/exercism/bash/blob/main/concepts/heredocs/about.md",
+      "expected_time_ms": 40000
+    },
+    {
+      "id": "q150307010",
+      "skill_id": "sk150307",
+      "type": "code_output",
+      "difficulty_tier": "hard",
+      "question_es": "¿Qué imprime este comando?\n`read <<<\"The surname is Bond\" _ a _ b; echo \"$b,$a\"`",
+      "question_en": "What does this command print?\n`read <<<\"The surname is Bond\" _ a _ b; echo \"$b,$a\"`",
+      "options_es": [
+        "Bond,surname",
+        "surname is,Bond",
+        "Bond,The",
+        "is,The"
+      ],
+      "options_en": [
+        "Bond,surname",
+        "surname is,Bond",
+        "Bond,The",
+        "is,The"
+      ],
+      "correct_index": 0,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "`read` reparte las palabras en orden entre las variables: `_` toma `The`, `a` toma `surname`, `_` toma `is` y `b` toma `Bond`. Se imprime `Bond,surname`.",
+      "explanation_en": "`read` splits the words across the variables in order: `_` gets `The`, `a` gets `surname`, `_` gets `is` and `b` gets `Bond`. It prints `Bond,surname`.",
+      "source": "tldr-pages (read) — https://github.com/tldr-pages/tldr/blob/main/pages/common/read.md",
+      "expected_time_ms": 40000
+    }
+  ]
+}

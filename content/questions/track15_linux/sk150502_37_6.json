@@ -1,0 +1,246 @@
+{
+  "questions": [
+    {
+      "id": "q150502001",
+      "skill_id": "sk150502",
+      "type": "mcq",
+      "difficulty_tier": "easy",
+      "question_es": "Quieres leer los mensajes del kernel con colores y tiempos relativos, en un formato cómodo para una persona. ¿Qué comando usas?",
+      "question_en": "You want to read kernel messages with colors and relative times, in a format that is comfortable for a person. Which command do you use?",
+      "options_es": [
+        "`sudo dmesg --follow`",
+        "`sudo dmesg --level err`",
+        "`sudo dmesg --since \"1 hour ago\"`",
+        "`sudo dmesg --human`"
+      ],
+      "options_en": [
+        "`sudo dmesg --follow`",
+        "`sudo dmesg --level err`",
+        "`sudo dmesg --since \"1 hour ago\"`",
+        "`sudo dmesg --human`"
+      ],
+      "correct_index": 3,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "`dmesg -H` (`--human`) equivale a combinar `--color` y `--reltime` y paginar la salida. `--follow` espera mensajes nuevos, `--level err` filtra por gravedad y `--since` filtra por tiempo.",
+      "explanation_en": "`dmesg -H` (`--human`) is the equivalent of combining `--color` and `--reltime` and paging the output. `--follow` waits for new messages, `--level err` filters by severity and `--since` filters by time.",
+      "source": "tldr-pages (dmesg) — https://github.com/tldr-pages/tldr/blob/main/pages/linux/dmesg.md",
+      "expected_time_ms": 25000
+    },
+    {
+      "id": "q150502002",
+      "skill_id": "sk150502",
+      "type": "mcq",
+      "difficulty_tier": "easy",
+      "question_es": "Necesitas mostrar solo cuánto tiempo lleva encendido el sistema, sin la hora actual ni los usuarios conectados. ¿Qué comando sirve?",
+      "question_en": "You need to show only how long the system has been up, without the current time or the logged-in users. Which command works?",
+      "options_es": [
+        "`uptime -p`",
+        "`uptime -s`",
+        "`uptime -h`",
+        "`uptime -V`"
+      ],
+      "options_en": [
+        "`uptime -p`",
+        "`uptime -s`",
+        "`uptime -h`",
+        "`uptime -V`"
+      ],
+      "correct_index": 0,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "`uptime -p` (`--pretty`) muestra solo el tiempo en marcha. `-s` da la fecha y hora de arranque, `-h` imprime la ayuda y `-V` la versión.",
+      "explanation_en": "`uptime -p` (`--pretty`) shows only the time the system has been up. `-s` gives the boot date and time, `-h` prints the help and `-V` the version.",
+      "source": "tldr-pages (uptime) — https://github.com/tldr-pages/tldr/blob/main/pages/common/uptime.md",
+      "expected_time_ms": 25000
+    },
+    {
+      "id": "q150502003",
+      "skill_id": "sk150502",
+      "type": "mcq",
+      "difficulty_tier": "medium",
+      "question_es": "Sospechas que el servidor se reinició varias veces esta semana. ¿Qué comando lista los reinicios registrados leyendo `/var/log/wtmp`?",
+      "question_en": "You suspect the server rebooted several times this week. Which command lists the recorded reboots by reading `/var/log/wtmp`?",
+      "options_es": [
+        "`lastlog --before 7`",
+        "`uptime -s`",
+        "`last reboot`",
+        "`who am i`"
+      ],
+      "options_en": [
+        "`lastlog --before 7`",
+        "`uptime -s`",
+        "`last reboot`",
+        "`who am i`"
+      ],
+      "correct_index": 2,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "`last reboot` filtra por el pseudousuario `reboot` y enseña cada arranque registrado. `uptime -s` solo da el último arranque y `lastlog` informa del último acceso de cada usuario.",
+      "explanation_en": "`last reboot` filters on the pseudo user `reboot` and shows every recorded boot. `uptime -s` only gives the latest boot and `lastlog` reports each user's most recent login.",
+      "source": "tldr-pages (last) — https://github.com/tldr-pages/tldr/blob/main/pages/linux/last.md",
+      "expected_time_ms": 25000
+    },
+    {
+      "id": "q150502004",
+      "skill_id": "sk150502",
+      "type": "mcq",
+      "difficulty_tier": "medium",
+      "question_es": "Una tarjeta PCI no funciona y quieres saber qué controlador del kernel gestiona cada dispositivo. ¿Qué comando lo muestra?",
+      "question_en": "A PCI card is not working and you want to know which kernel driver handles each device. Which command shows it?",
+      "options_es": [
+        "`lspci -nn`",
+        "`lsusb -t`",
+        "`lscpu -C`",
+        "`lspci -k`"
+      ],
+      "options_en": [
+        "`lspci -nn`",
+        "`lsusb -t`",
+        "`lscpu -C`",
+        "`lspci -k`"
+      ],
+      "correct_index": 3,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "`lspci -k` añade a cada dispositivo los controladores y módulos del kernel que lo atienden. `-nn` añade los códigos de fabricante y dispositivo junto a los nombres, `lsusb` trata el bus USB y `lscpu -C` las cachés de la CPU.",
+      "explanation_en": "`lspci -k` adds the kernel drivers and modules in charge of each device. `-nn` adds the vendor and device codes next to the names, `lsusb` deals with the USB bus and `lscpu -C` with CPU caches.",
+      "source": "tldr-pages (lspci) — https://github.com/tldr-pages/tldr/blob/main/pages/linux/lspci.md",
+      "expected_time_ms": 25000
+    },
+    {
+      "id": "q150502005",
+      "skill_id": "sk150502",
+      "type": "true_false",
+      "difficulty_tier": "easy",
+      "question_es": "`vmstat 2 5` imprime estadísticas de memoria virtual cada 2 segundos y se detiene tras 5 informes.",
+      "question_en": "`vmstat 2 5` prints virtual memory statistics every 2 seconds and stops after 5 reports.",
+      "options_es": [
+        "Verdadero",
+        "Falso"
+      ],
+      "options_en": [
+        "True",
+        "False"
+      ],
+      "correct_index": 0,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "Verdadero: el primer número es el intervalo en segundos y el segundo, cuántos informes se generan; útil para vigilar la memoria mientras algo falla.",
+      "explanation_en": "True: the first number is the interval in seconds and the second is how many reports are produced; handy to watch memory while something is failing.",
+      "source": "tldr-pages (vmstat) — https://github.com/tldr-pages/tldr/blob/main/pages/linux/vmstat.md",
+      "expected_time_ms": 15000
+    },
+    {
+      "id": "q150502006",
+      "skill_id": "sk150502",
+      "type": "true_false",
+      "difficulty_tier": "medium",
+      "question_es": "`free -h --si` muestra la memoria en unidades de potencias de 1024 (KiB, MiB, GiB).",
+      "question_en": "`free -h --si` shows memory in units that are powers of 1024 (KiB, MiB, GiB).",
+      "options_es": [
+        "Verdadero",
+        "Falso"
+      ],
+      "options_en": [
+        "True",
+        "False"
+      ],
+      "correct_index": 1,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "Falso: con `--si` las unidades son potencias de 1000 (kB, MB, GB). Sin `--si`, `free -h` usa potencias de 1024.",
+      "explanation_en": "False: with `--si` the units are powers of 1000 (kB, MB, GB). Without `--si`, `free -h` uses powers of 1024.",
+      "source": "tldr-pages (free) — https://github.com/tldr-pages/tldr/blob/main/pages/linux/free.md",
+      "expected_time_ms": 15000
+    },
+    {
+      "id": "q150502007",
+      "skill_id": "sk150502",
+      "type": "fill_blank",
+      "difficulty_tier": "easy",
+      "question_es": "Quieres ver los mensajes actuales del kernel y quedarte esperando los nuevos conforme lleguen. Ejecutas `sudo dmesg -___`.",
+      "question_en": "You want to see the current kernel messages and keep waiting for new ones as they arrive. You run `sudo dmesg -___`.",
+      "options_es": null,
+      "options_en": null,
+      "correct_index": null,
+      "correct_answer_es": "w",
+      "correct_answer_en": "w",
+      "explanation_es": "`-w` (`--follow`) mantiene `dmesg` esperando y escribe los mensajes nuevos según llegan, tras mostrar los actuales.",
+      "explanation_en": "`-w` (`--follow`) keeps `dmesg` waiting and prints new messages as they arrive, after showing the current ones.",
+      "source": "tldr-pages (dmesg) — https://github.com/tldr-pages/tldr/blob/main/pages/linux/dmesg.md",
+      "expected_time_ms": 30000
+    },
+    {
+      "id": "q150502008",
+      "skill_id": "sk150502",
+      "type": "fill_blank",
+      "difficulty_tier": "medium",
+      "question_es": "Para imprimir solo el nombre de host del sistema ejecutas `uname -___`.",
+      "question_en": "To print only the system hostname you run `uname -___`.",
+      "options_es": null,
+      "options_en": null,
+      "correct_index": null,
+      "correct_answer_es": "n",
+      "correct_answer_en": "n",
+      "explanation_es": "`uname -n` (`--nodename`) imprime el nombre de host en una sola línea.",
+      "explanation_en": "`uname -n` (`--nodename`) prints the hostname on a single line.",
+      "source": "tldr-pages (uname) — https://github.com/tldr-pages/tldr/blob/main/pages/common/uname.md",
+      "expected_time_ms": 30000
+    },
+    {
+      "id": "q150502009",
+      "skill_id": "sk150502",
+      "type": "code_output",
+      "difficulty_tier": "medium",
+      "question_es": "Un texto imita la salida de `last`. ¿Cuántos nombres distintos hay en su primera columna?\n```bash\nprintf 'ana pts/0\\nbob pts/1\\nana pts/2\\nreboot system\\n' | cut -d' ' -f1 | sort -u | wc -l\n```",
+      "question_en": "A text mimics the output of `last`. How many distinct names are in its first column?\n```bash\nprintf 'ana pts/0\\nbob pts/1\\nana pts/2\\nreboot system\\n' | cut -d' ' -f1 | sort -u | wc -l\n```",
+      "options_es": [
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "options_en": [
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "correct_index": 2,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "`cut` se queda con la primera columna (`ana`, `bob`, `ana`, `reboot`), `sort -u` elimina repetidos y deja tres nombres que `wc -l` cuenta.",
+      "explanation_en": "`cut` keeps the first column (`ana`, `bob`, `ana`, `reboot`), `sort -u` drops duplicates leaving three names, which `wc -l` counts.",
+      "source": "tldr-pages (last) — https://github.com/tldr-pages/tldr/blob/main/pages/linux/last.md",
+      "expected_time_ms": 40000
+    },
+    {
+      "id": "q150502010",
+      "skill_id": "sk150502",
+      "type": "code_output",
+      "difficulty_tier": "hard",
+      "question_es": "`last reboot` lista primero el arranque más reciente. Se filtra un listado con ese mismo orden para quedarse con el último arranque. ¿Qué imprime?\n```bash\nprintf 'reboot 5.15 Wed\\nana pts/0 Tue\\nreboot 5.15 Mon\\n' | grep reboot | head -n 1\n```",
+      "question_en": "`last reboot` lists the most recent boot first. A listing in that same order is filtered to keep the latest boot. What does it print?\n```bash\nprintf 'reboot 5.15 Wed\\nana pts/0 Tue\\nreboot 5.15 Mon\\n' | grep reboot | head -n 1\n```",
+      "options_es": [
+        "reboot 5.15 Mon",
+        "reboot 5.15 Wed",
+        "ana pts/0 Tue",
+        "reboot 5.15 Mon\nreboot 5.15 Wed"
+      ],
+      "options_en": [
+        "reboot 5.15 Mon",
+        "reboot 5.15 Wed",
+        "ana pts/0 Tue",
+        "reboot 5.15 Mon\nreboot 5.15 Wed"
+      ],
+      "correct_index": 1,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "`grep reboot` deja dos líneas, con el miércoles primero, y `head -n 1` conserva solo la primera, la más reciente.",
+      "explanation_en": "`grep reboot` leaves two lines, Wednesday first, and `head -n 1` keeps only the first one, the most recent.",
+      "source": "tldr-pages (last) — https://github.com/tldr-pages/tldr/blob/main/pages/linux/last.md",
+      "expected_time_ms": 40000
+    }
+  ]
+}

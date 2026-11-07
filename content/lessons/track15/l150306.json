@@ -1,0 +1,14 @@
+{
+  "id": "l150306",
+  "skill_id": "sk150306",
+  "title_es": "Arrays en bash: listas de valores",
+  "title_en": "Arrays in bash: lists of values",
+  "language": "shell",
+  "body_es": "Una variable normal de bash guarda un único valor. Cuando necesitas una lista, usas un array: `c=(rojo verde azul)`. Sin comas y sin espacios alrededor del signo igual. Los índices empiezan en 0, y se lee un elemento con `${c[0]}`; las llaves son obligatorias. Si el índice no existe, la expansión da una cadena vacía.\n\nPara trabajar con el conjunto entero hay tres expansiones clave. `\"${c[@]}\"` entrega cada elemento como palabra independiente, y por eso es la forma correcta de recorrer con `for`, incluso si hay espacios dentro de los valores. `${#c[@]}` devuelve el número de elementos y `\"${!c[@]}\"` la lista de índices, útil con arrays dispersos como `r=([3]=a [5]=b)`. Para añadir al final se usa `c+=(blanco)`, y para una porción, `\"${c[@]:1:2}\"` (desfase y longitud).\n\nRecuerda dos límites: un array solo guarda valores escalares, así que no hay arrays de arrays, y los arrays asociativos, con claves de texto, hay que declararlos con `declare -A`. Con `\"${c[*]}\"` obtienes una sola cadena unida por el primer carácter de `IFS`. Para inspeccionar el contenido, `declare -p c` lo muestra con su quoting canónico.",
+  "body_en": "A normal bash variable holds a single value. When you need a list, you use an array: `c=(red green blue)`. No commas, and no spaces around the equals sign. Indices start at 0, and you read one element with `${c[0]}`; the curly braces are required. If the index does not exist, the expansion gives an empty string.\n\nThree expansions matter for working with the whole set. `\"${c[@]}\"` yields each element as an independent word, which makes it the right way to loop with `for`, even when values contain spaces. `${#c[@]}` returns the number of elements and `\"${!c[@]}\"` the list of indices, useful with sparse arrays such as `r=([3]=a [5]=b)`. To append, use `c+=(white)`, and for a slice, `\"${c[@]:1:2}\"` (offset and length).\n\nKeep two limits in mind: an array only stores scalar values, so there are no arrays of arrays, and associative arrays, with text keys, must be declared with `declare -A`. With `\"${c[*]}\"` you get a single string joined by the first character of `IFS`. To inspect the contents, `declare -p c` prints them with canonical quoting.",
+  "example_code": "c=(red green blue)\nc+=(white)\necho \"${#c[@]}\"\nfor i in \"${!c[@]}\"; do echo \"$i:${c[i]}\"; done\necho \"${c[@]:1:2}\"",
+  "example_output": "4\n0:red\n1:green\n2:blue\n3:white\ngreen blue\n",
+  "source": "Exercism Bash track — https://github.com/exercism/bash/blob/main/concepts/arrays/about.md",
+  "order": 1,
+  "executable": false
+}

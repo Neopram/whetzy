@@ -1,0 +1,301 @@
+{
+ "skill_id": "sk150305",
+ "questions": [
+  {
+   "id": "q150305001",
+   "skill_id": "sk150305",
+   "type": "mcq",
+   "difficulty_tier": "easy",
+   "question_es": "Un paso de tu script debe tener éxito solo cuando el directorio `build` todavía no existe. ¿Qué comando usas?",
+   "question_en": "A step in your script must succeed only when the `build` directory does not exist yet. Which command do you use?",
+   "options_es": [
+    "`test -d build || true`",
+    "`test -f build`",
+    "`test ! -d build`",
+    "`test -z \"$build\"`"
+   ],
+   "options_en": [
+    "`test -d build || true`",
+    "`test -f build`",
+    "`test ! -d build`",
+    "`test -z \"$build\"`"
+   ],
+   "correct_index": 2,
+   "correct_answer_es": null,
+   "correct_answer_en": null,
+   "explanation_es": "`test ! -d build` niega la prueba de directorio: devuelve 0 cuando `build` no existe. `-d` sin negar hace lo contrario, `-f` mira ficheros regulares y `-z` comprueba si una cadena está vacía.",
+   "explanation_en": "`test ! -d build` negates the directory test, so it returns 0 when `build` does not exist. Plain `-d` does the opposite, `-f` checks regular files and `-z` checks whether a string is empty.",
+   "fid": "tldr:common/test",
+   "quote": "Test if a [d]irectory does not exist",
+   "check": {
+    "script": "test ! -d build; echo $?; mkdir build; test ! -d build; echo $?",
+    "expected": "0\n1"
+   }
+  },
+  {
+   "id": "q150305002",
+   "skill_id": "sk150305",
+   "type": "mcq",
+   "difficulty_tier": "easy",
+   "question_es": "En `if grep -q error app.log; then echo hay; fi`, ¿qué es lo que decide si se ejecuta `echo`?",
+   "question_en": "In `if grep -q error app.log; then echo found; fi`, what decides whether `echo` runs?",
+   "options_es": [
+    "El estado de salida de `grep`, 0 si hay coincidencia",
+    "El número de líneas que `grep` imprime en la pantalla del terminal",
+    "Que `grep` no escriba nada en la salida de error estándar",
+    "La primera línea coincidente que `grep` envía a la salida estándar"
+   ],
+   "options_en": [
+    "The exit status of `grep`: 0 on a match",
+    "The number of lines `grep` prints to the terminal screen",
+    "Whether `grep` writes nothing to the standard error output",
+    "The first matching line that `grep` sends to standard output"
+   ],
+   "correct_index": 0,
+   "correct_answer_es": null,
+   "correct_answer_en": null,
+   "explanation_es": "`if` solo mira el estado de salida del comando de la condición. `grep` devuelve 0 si hay coincidencia y 1 si no; `-q` suprime la salida y deja únicamente ese estado.",
+   "explanation_en": "`if` only looks at the exit status of the condition command. `grep` returns 0 on a match and 1 otherwise; `-q` suppresses output and leaves only that status.",
+   "fid": "exercism:conditionals",
+   "quote": "returns 0 if a match is found, and 1 if a match is not found",
+   "check": {
+    "script": "echo 'error: x' > app.log; if grep -q error app.log; then echo found; fi",
+    "expected": "found"
+   }
+  },
+  {
+   "id": "q150305003",
+   "skill_id": "sk150305",
+   "type": "mcq",
+   "difficulty_tier": "medium",
+   "question_es": "Con `name=\"\"`, el comando `[ -n $name ]` (sin comillas) termina con estado 0. ¿Por qué?",
+   "question_en": "With `name=\"\"`, the command `[ -n $name ]` (unquoted) exits with status 0. Why?",
+   "options_es": [
+    "Porque `-n` devuelve siempre éxito cuando la variable existe, esté vacía o no",
+    "Porque `[` convierte la cadena vacía en el número 0 antes de comparar",
+    "Porque `[` da un error de sintaxis y Bash lo interpreta como éxito",
+    "Porque `[` solo recibe `-n`, un argumento no vacío"
+   ],
+   "options_en": [
+    "Because `-n` always returns success whenever the variable exists, empty or not",
+    "Because `[` converts the empty string into the number 0 before comparing",
+    "Because `[` raises a syntax error and Bash treats it as success",
+    "Because `[` only receives `-n`, a non-empty argument"
+   ],
+   "correct_index": 3,
+   "correct_answer_es": null,
+   "correct_answer_en": null,
+   "explanation_es": "Sin comillas, la expansión vacía desaparece por la división de palabras. `[` ve un solo argumento (`-n`), y con un argumento no vacío el resultado es éxito. Con `\"$name\"` daría 1.",
+   "explanation_en": "Unquoted, the empty expansion disappears through word splitting. `[` sees a single argument (`-n`), and a single non-empty argument means success. With `\"$name\"` it would give 1.",
+   "fid": "exercism:conditionals",
+   "quote": "leaving the variable unquoted results in incorrect \"not empty\" output",
+   "check": {
+    "script": "name=\"\"; [ -n $name ]; echo $?; [ -n \"$name\" ]; echo $?",
+    "expected": "0\n1"
+   }
+  },
+  {
+   "id": "q150305004",
+   "skill_id": "sk150305",
+   "type": "mcq",
+   "difficulty_tier": "medium",
+   "question_es": "En un directorio cualquiera ejecutas `[ -d . ] && false || echo fallback`. ¿Qué ocurre?",
+   "question_en": "In any directory you run `[ -d . ] && false || echo fallback`. What happens?",
+   "options_es": [
+    "No imprime nada, porque `.` es un directorio y la rama `||` se salta",
+    "Imprime `fallback`, porque `false` hace fallar la lista `&&`",
+    "No imprime nada, porque `false` detiene toda la línea de comandos",
+    "Imprime `fallback` solo porque `[ -d . ]` ha fallado antes de `false`"
+   ],
+   "options_en": [
+    "Nothing is printed, because `.` is a directory and the `||` branch is skipped",
+    "It prints `fallback`, because `false` makes the `&&` list fail",
+    "Nothing is printed, because `false` stops the whole command line",
+    "It prints `fallback` only because `[ -d . ]` failed before `false`"
+   ],
+   "correct_index": 1,
+   "correct_answer_es": null,
+   "correct_answer_en": null,
+   "explanation_es": "`A && B || C` no es un if/else: si `A` tiene éxito pero `B` falla, `C` también se ejecuta. Aquí `[ -d . ]` vale 0, `false` vale 1 y por eso corre `echo fallback`.",
+   "explanation_en": "`A && B || C` is not an if/else: if `A` succeeds but `B` fails, `C` runs too. Here `[ -d . ]` gives 0, `false` gives 1, and so `echo fallback` runs.",
+   "fid": "bashman:Lists-of-Commands",
+   "quote": "command2 is executed if, and only if, command1 returns a non-zero exit status",
+   "check": {
+    "script": "[ -d . ] && false || echo fallback",
+    "expected": "fallback"
+   }
+  },
+  {
+   "id": "q150305005",
+   "skill_id": "sk150305",
+   "type": "true_false",
+   "difficulty_tier": "easy",
+   "question_es": "Si un proceso hijo muere por la señal 9 (SIGKILL), el shell informa de estado de salida 137.",
+   "question_en": "If a child process is killed by signal 9 (SIGKILL), the shell reports exit status 137.",
+   "options_es": [
+    "Verdadero",
+    "Falso"
+   ],
+   "options_en": [
+    "True",
+    "False"
+   ],
+   "correct_index": 0,
+   "correct_answer_es": null,
+   "correct_answer_en": null,
+   "explanation_es": "Cuando un comando termina por una señal fatal de número N, Bash usa 128+N. Con N=9 resulta 137.",
+   "explanation_en": "When a command ends on a fatal signal numbered N, Bash uses 128+N. With N=9 that gives 137.",
+   "fid": "bashman:Exit-Status",
+   "quote": "",
+   "check": {
+    "script": "bash -c 'kill -9 $$'; echo $?",
+    "expected": "137"
+   }
+  },
+  {
+   "id": "q150305006",
+   "skill_id": "sk150305",
+   "type": "true_false",
+   "difficulty_tier": "medium",
+   "question_es": "Si llamas a un comando integrado de Bash con una opción que no existe, por ejemplo `cd -z`, su estado de salida es 1.",
+   "question_en": "If you call a Bash builtin with an option that does not exist, for example `cd -z`, its exit status is 1.",
+   "options_es": [
+    "Verdadero",
+    "Falso"
+   ],
+   "options_en": [
+    "True",
+    "False"
+   ],
+   "correct_index": 1,
+   "correct_answer_es": null,
+   "correct_answer_en": null,
+   "explanation_es": "Un uso incorrecto de un integrado (opción inválida o falta un argumento) devuelve 2, no 1. El 1 queda para fallos generales de la operación.",
+   "explanation_en": "Incorrect use of a builtin (an invalid option or a missing argument) returns 2, not 1. Status 1 is left for general failures of the operation.",
+   "fid": "bashman:Exit-Status",
+   "quote": "All builtins return an exit status of 2 to indicate incorrect usage",
+   "check": {
+    "script": "cd -z 2>/dev/null; echo $?",
+    "expected": "2"
+   }
+  },
+  {
+   "id": "q150305007",
+   "skill_id": "sk150305",
+   "type": "fill_blank",
+   "difficulty_tier": "easy",
+   "question_es": "Como `[` es un comando y no sintaxis especial, su último argumento tiene que ser ___.",
+   "question_en": "Since `[` is a command and not special syntax, its last argument must be ___.",
+   "options_es": null,
+   "options_en": null,
+   "correct_index": null,
+   "correct_answer_es": "]",
+   "correct_answer_en": "]",
+   "explanation_es": "`[` es sinónimo de `test`, salvo que exige `]` como último argumento. Por eso necesita espacios alrededor de cada argumento.",
+   "explanation_en": "`[` is a synonym for `test`, except that it requires `]` as its last argument. That is why every argument needs surrounding whitespace.",
+   "fid": "exercism:conditionals",
+   "quote": "the last argument to `[` _must_ be `]`",
+   "check": {
+    "script": "[ -d . {ANS} ; echo $?",
+    "expected": "0"
+   }
+  },
+  {
+   "id": "q150305008",
+   "skill_id": "sk150305",
+   "type": "fill_blank",
+   "difficulty_tier": "medium",
+   "question_es": "Si ejecutas un fichero que existe pero no tiene permiso de ejecución, Bash devuelve el estado ___.",
+   "question_en": "If you run a file that exists but has no execute permission, Bash returns status ___.",
+   "options_es": null,
+   "options_en": null,
+   "correct_index": null,
+   "correct_answer_es": "126",
+   "correct_answer_en": "126",
+   "explanation_es": "126 significa «encontrado pero no ejecutable»; 127 significa «comando no encontrado».",
+   "explanation_en": "126 means \"found but not executable\"; 127 means \"command not found\".",
+   "fid": "bashman:Exit-Status",
+   "quote": "If a command is found but is not executable, the return status is 126.",
+   "check": {
+    "script": "touch f; ./f 2>/dev/null; [ $? -eq {ANS} ] && echo ok",
+    "expected": "ok"
+   }
+  },
+  {
+   "id": "q150305009",
+   "skill_id": "sk150305",
+   "type": "code_output",
+   "difficulty_tier": "hard",
+   "question_es": "¿Qué imprime este script?\n\n```bash\n(( 0 )); echo $?\n(( 7 )); echo $?\nre='('; [[ abc =~ $re ]]; echo $?\n```",
+   "question_en": "What does this script print?\n\n```bash\n(( 0 )); echo $?\n(( 7 )); echo $?\nre='('; [[ abc =~ $re ]]; echo $?\n```",
+   "options_es": [
+    "0\n0\n2",
+    "1\n0\n1",
+    "1\n0\n2",
+    "1\n1\n2"
+   ],
+   "options_en": [
+    "0\n0\n2",
+    "1\n0\n1",
+    "1\n0\n2",
+    "1\n1\n2"
+   ],
+   "correct_index": 2,
+   "correct_answer_es": null,
+   "correct_answer_en": null,
+   "explanation_es": "`(( 0 ))` da 1 y `(( 7 ))` da 0. Una expresión regular sintácticamente incorrecta en `[[ =~ ]]` hace que devuelva 2, no 1.",
+   "explanation_en": "`(( 0 ))` gives 1 and `(( 7 ))` gives 0. A syntactically incorrect regular expression in `[[ =~ ]]` makes it return 2, not 1.",
+   "fid": "bashman:Conditional-Constructs",
+   "quote": "If the regular expression is syntactically incorrect, the conditional expression returns 2.",
+   "check": {
+    "script": "(( 0 )); echo $?\n(( 7 )); echo $?\nre='('; [[ abc =~ $re ]] 2>/dev/null; echo $?",
+    "expected": "1\n0\n2"
+   }
+  },
+  {
+   "id": "q150305010",
+   "skill_id": "sk150305",
+   "type": "code_output",
+   "difficulty_tier": "hard",
+   "question_es": "¿Qué imprime este script?\n\n```bash\nf() { return 3; }\nf; echo $?\nf || echo \"r=$?\"\nf && echo yes; echo $?\n```",
+   "question_en": "What does this script print?\n\n```bash\nf() { return 3; }\nf; echo $?\nf || echo \"r=$?\"\nf && echo yes; echo $?\n```",
+   "options_es": [
+    "3\nr=3\n0",
+    "3\nr=3\n3",
+    "3\nr=0\n3",
+    "3\nr=3\nyes"
+   ],
+   "options_en": [
+    "3\nr=3\n0",
+    "3\nr=3\n3",
+    "3\nr=0\n3",
+    "3\nr=3\nyes"
+   ],
+   "correct_index": 1,
+   "correct_answer_es": null,
+   "correct_answer_en": null,
+   "explanation_es": "Las funciones también producen estado de salida. `f` devuelve 3, así que `||` ejecuta el `echo` con `$?` igual a 3, y `&&` no ejecuta `echo yes`; el estado de la lista es el del último comando ejecutado, `f`, o sea 3.",
+   "explanation_en": "Functions produce exit statuses too. `f` returns 3, so `||` runs the `echo` with `$?` equal to 3, and `&&` skips `echo yes`; the list status is that of the last command executed, `f`, which is 3.",
+   "fid": "bashman:Lists-of-Commands",
+   "quote": "The return status of AND and OR lists is the exit status of the last command executed in the list.",
+   "check": {
+    "script": "f() { return 3; }\nf; echo $?\nf || echo \"r=$?\"\nf && echo yes; echo $?",
+    "expected": "3\nr=3\n3"
+   }
+  }
+ ],
+ "lesson": {
+  "title_es": "El estado de salida decide el flujo",
+  "title_en": "Exit status drives the flow",
+  "body_es": "En Bash no existen los booleanos: cada comando, incluidos los integrados y las funciones, termina con un estado de salida entre 0 y 255. El cero significa éxito y cualquier otro valor significa fallo. Ese número queda disponible en `$?` justo después de ejecutar el comando.\n\n`if`, `&&` y `||` no miran la salida de texto, miran ese estado. Por eso `if grep -q patrón fichero; then ...` funciona: `grep` devuelve 0 si encuentra algo y 1 si no. Hay valores con significado propio: 127 cuando el comando no existe, 126 cuando existe pero no es ejecutable y 128+N cuando una señal N lo mata.\n\nPara probar condiciones de ficheros, cadenas o números se usa `test`, que es lo mismo que `[` salvo que `[` exige `]` al final. Son comandos normales, así que necesitan espacios y conviene entrecomillar las variables. Y cuidado: `A && B || C` no es un if/else, porque `C` también corre si `B` falla.",
+  "body_en": "Bash has no boolean values: every command, including builtins and functions, ends with an exit status between 0 and 255. Zero means success and any other value means failure. That number is available in `$?` right after the command runs.\n\n`if`, `&&` and `||` do not look at text output, they look at that status. This is why `if grep -q pattern file; then ...` works: `grep` returns 0 when it finds something and 1 when it does not. Some values have their own meaning: 127 when the command does not exist, 126 when it exists but is not executable, and 128+N when signal N kills it.\n\nTo test files, strings or numbers you use `test`, which is the same as `[` except that `[` requires a closing `]`. They are ordinary commands, so they need spaces and variables should be quoted. And beware: `A && B || C` is not an if/else, because `C` also runs when `B` fails.",
+  "example_code": "mkdir -p d\nif test -d d; then echo \"dir exists\"; fi\ngrep -q zzz /dev/null; echo \"grep: $?\"\nnosuchcmd 2>/dev/null; echo \"missing: $?\"\n[ -f nofile ] && echo found || echo absent",
+  "example_output": "dir exists\ngrep: 1\nmissing: 127\nabsent"
+ },
+ "term": {
+  "term_es": "Estado de salida",
+  "term_en": "Exit status",
+  "definition_es": "Número entre 0 y 255 que devuelve un comando al terminar; 0 indica éxito y cualquier otro valor, fallo. Está disponible en `$?` y lo usan `if`, `&&` y `||`.",
+  "definition_en": "A number from 0 to 255 that a command returns when it ends; 0 means success and any other value means failure. It is available in `$?` and used by `if`, `&&` and `||`."
+ }
+}
