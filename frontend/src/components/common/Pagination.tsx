@@ -2,6 +2,11 @@ import { useTranslation } from 'react-i18next';
 import { Button } from './Button';
 import styles from './Pagination.module.css';
 
+/** Un entero; con un valor que no es un número finito (NaN, Infinity), el de respaldo. */
+function whole(n: number, fallback: number): number {
+  return Number.isFinite(n) ? Math.floor(n) : fallback;
+}
+
 /** Un hueco entre páginas que no se muestran. */
 export const GAP = 'gap' as const;
 export type PageItem = number | typeof GAP;
@@ -13,12 +18,12 @@ export type PageItem = number | typeof GAP;
  * rellena con esa página. Función pura para probarla sin render.
  */
 export function pageWindow(page: number, pages: number, siblings = 1): PageItem[] {
-  const total = Math.max(1, Math.floor(pages));
-  const current = Math.min(Math.max(1, Math.floor(page)), total);
+  const total = Math.max(1, whole(pages, 1));
+  const current = Math.min(Math.max(1, whole(page, 1)), total);
+  const around = Math.max(0, whole(siblings, 1));
   const shown = new Set<number>([1, total]);
-  for (let p = current - siblings; p <= current + siblings; p += 1) {
-    if (p >= 1 && p <= total) shown.add(p);
-  }
+  // El bucle se acota a las páginas que existen: un `siblings` enorme no lo alarga.
+  for (let p = Math.max(1, current - around); p <= Math.min(total, current + around); p += 1) shown.add(p);
   const sorted = [...shown].sort((a, b) => a - b);
   const items: PageItem[] = [];
   sorted.forEach((p, i) => {
@@ -51,9 +56,9 @@ interface Props {
  */
 export function Pagination({ page, pages, onPage, siblings = 1 }: Props) {
   const { t } = useTranslation();
-  const total = Math.max(1, Math.floor(pages));
+  const total = Math.max(1, whole(pages, 1));
   if (total <= 1) return null;
-  const current = Math.min(Math.max(1, Math.floor(page)), total);
+  const current = Math.min(Math.max(1, whole(page, 1)), total);
   const items = pageWindow(current, total, siblings);
   return (
     <nav className={styles.nav} aria-label={t('ui.pagination.label')}>
@@ -66,7 +71,8 @@ export function Pagination({ page, pages, onPage, siblings = 1 }: Props) {
       >
         {t('ui.pagination.prev')}
       </Button>
-      <ul className={styles.list}>
+      {/* `list-style: none` hace que Safari con VoiceOver deje de anunciar la lista: el rol lo devuelve. */}
+      <ul className={styles.list} role="list">
         {items.map((item, i) =>
           item === GAP ? (
             <li key={`gap-${i}`} className={styles.gap} aria-hidden="true">…</li>

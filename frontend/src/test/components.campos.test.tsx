@@ -9,6 +9,8 @@ import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { IconInput } from '../components/common/IconInput';
 import { Select } from '../components/common/Select';
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
 
 afterEach(cleanup);
 
@@ -60,6 +62,21 @@ describe('53.13 b: Select', () => {
     expect(screen.queryByText('Ayuda')).toBeNull();
   });
 
+  it('un error vacío (el patrón de los formularios cuando no hay error) no tapa la ayuda', () => {
+    render(<Select label="X" value="recent" onChange={() => undefined} options={OPCIONES} hint="Ayuda" error="" />);
+    expect(screen.getByText('Ayuda')).toBeInTheDocument();
+    expect(screen.queryByRole('alert')).toBeNull();
+    expect(screen.getByLabelText('X')).not.toHaveAttribute('aria-invalid');
+  });
+
+  it('un aria-describedby del llamador se conserva y se le suma el mensaje, no lo pisa', () => {
+    render(<Select label="X" value="recent" onChange={() => undefined} options={OPCIONES} hint="Ayuda" aria-describedby="nota-externa" />);
+    const ids = (screen.getByLabelText('X').getAttribute('aria-describedby') ?? '').split(' ');
+    expect(ids).toContain('nota-externa');
+    expect(ids).toHaveLength(2);
+    expect(document.getElementById(ids.find((i) => i !== 'nota-externa') as string)).toHaveTextContent('Ayuda');
+  });
+
   it('dos selectores a la vez no comparten id', () => {
     render(
       <>
@@ -68,6 +85,19 @@ describe('53.13 b: Select', () => {
       </>,
     );
     expect(screen.getByLabelText('Uno').id).not.toBe(screen.getByLabelText('Dos').id);
+  });
+});
+
+describe('53.13 b: foco de los campos en alto contraste', () => {
+  // El foco de estos campos es un halo (box-shadow) y el alto contraste de Windows quita las sombras:
+  // sin un contorno de respaldo, quien lo usa no ve dónde está. `foco.visible.test` se conforma con
+  // cualquier señal, así que esto lo fija aparte.
+  const css = readFileSync(join(__dirname, '../components/common/Field.module.css'), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
+
+  it('hay un bloque forced-colors con un contorno para el foco del campo', () => {
+    const bloque = css.match(/@media\s*\(forced-colors:\s*active\)\s*\{([\s\S]*?\})\s*\}/)?.[1] ?? '';
+    expect(bloque).toMatch(/\.control:focus-visible/);
+    expect(bloque).toMatch(/outline:\s*\d+px\s+solid\s+\w+/);
   });
 });
 
@@ -106,5 +136,14 @@ describe('53.13 b: IconInput', () => {
     const ref = { current: null as HTMLInputElement | null };
     render(<IconInput label="Buscar" icon={icono} ref={ref} />);
     expect(ref.current).toBeInstanceOf(HTMLInputElement);
+  });
+
+  it('un error vacío no tapa la ayuda y un aria-describedby del llamador no se pierde', () => {
+    render(<IconInput label="Buscar" icon={icono} hint="Mínimo tres letras" error="" aria-describedby="nota-externa" />);
+    const campo = screen.getByLabelText('Buscar');
+    expect(screen.getByText('Mínimo tres letras')).toBeInTheDocument();
+    expect(screen.queryByRole('alert')).toBeNull();
+    expect(campo).not.toHaveAttribute('aria-invalid');
+    expect((campo.getAttribute('aria-describedby') ?? '').split(' ')).toContain('nota-externa');
   });
 });

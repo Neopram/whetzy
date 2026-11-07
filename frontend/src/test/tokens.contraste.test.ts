@@ -260,3 +260,30 @@ describe('53.13 b: StatusChip, texto sobre su propio tinte', () => {
     }
   }
 })
+
+/**
+ * 53.13 b: campos (Select e IconInput). WCAG 1.4.11: el borde de un campo es lo
+ * único que marca dónde acaba, así que se distingue del fondo con 3:1. El
+ * `--le-neon-line` que usa el registro es translúcido y daba 1,7:1 en claro y
+ * 2,9:1 en oscuro (revisión adversaria del 2026-11-07). Aquí el borde tiene que
+ * ser un token de color sólido que se pueda medir: uno translúcido no se puede
+ * comprobar y falla a propósito.
+ */
+describe('53.13 b: el borde de los campos se distingue del fondo (WCAG 1.4.11)', () => {
+  const css = readFileSync(join(RAIZ, 'src/components/common/Field.module.css'), 'utf8')
+  const token = css.match(/\.control\s*\{[^}]*?border:\s*1px solid var\((--le-[\w-]+)\)/)?.[1]
+
+  it('el CSS declara el borde del campo con un token', () => {
+    expect(token).toBeDefined()
+  })
+
+  for (const [tema, t] of [['oscuro', tokens()], ['claro', tokensClaro()]] as const) {
+    for (const base of ['--le-bg', '--le-surface']) {
+      it(`el borde sobre ${base} en el tema ${tema} (≥ 3:1)`, () => {
+        const borde = t[token as string]
+        expect(borde, `${token} tiene que ser un color hexadecimal sólido en el tema ${tema}, no un color-mix translúcido`).toBeDefined()
+        expect(ratio(borde, t[base])).toBeGreaterThanOrEqual(3)
+      })
+    }
+  }
+})

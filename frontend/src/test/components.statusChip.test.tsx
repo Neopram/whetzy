@@ -29,6 +29,19 @@ describe('53.13 b: StatusChip', () => {
     expect(new Set(classes).size).toBe(STATUSES.length);
   });
 
+  it('cada estado lleva la clase de SU estado, no la de otro (un éxito nunca sale en rojo)', () => {
+    // Contar clases distintas no basta: permutarlas deja el mismo número. Se mira cuál es.
+    for (const s of STATUSES) {
+      const { container, unmount } = render(<StatusChip status={s}>{s}</StatusChip>);
+      const cls = (container.firstElementChild as HTMLElement).className;
+      expect(cls, `estado ${s}`).toMatch(new RegExp(`(^|[\\s_])${s}([\\s_]|$)`));
+      for (const otro of STATUSES.filter((x) => x !== s)) {
+        expect(cls, `${s} no debe llevar la clase de ${otro}`).not.toMatch(new RegExp(`(^|[\\s_])${otro}([\\s_]|$)`));
+      }
+      unmount();
+    }
+  });
+
   it('sin texto no hay chip con sentido: el contenido es obligatorio por tipo y se pinta tal cual', () => {
     render(<StatusChip status="info"><span data-testid="dentro">Nuevo</span></StatusChip>);
     expect(screen.getByTestId('dentro').parentElement).toHaveAttribute('data-status', 'info');

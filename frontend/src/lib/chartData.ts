@@ -3,9 +3,11 @@
  *
  * ADR-60: mientras el modelo no esté calibrado, un gráfico solo dibuja **cuentas
  * observables** (respuestas, aciertos, días, dominios con evidencia), nunca la
- * estimación de dominio del motor. Por eso un valor que no sea un número finito
- * y no negativo invalida el gráfico entero: se pinta vacío y marcado
- * (`data-invalid`), igual que `RingGauge`, y no una barra a medias.
+ * estimación de dominio del motor. Por eso un valor que no sea un **entero** no
+ * negativo invalida el gráfico entero: se pinta vacío y marcado (`data-invalid`),
+ * igual que `RingGauge`, y no una barra a medias. Un 0,73 es justo lo que sale
+ * de un modelo, y una cuenta nunca es fraccionaria. (Una tasa de aciertos que
+ * ADR-60 sí permite se dibuja con los aciertos y los intentos como dos cuentas.)
  */
 
 /** Los colores del gráfico son los de las bandas de evidencia y la marca. */
@@ -14,14 +16,14 @@ export type ChartTone = 'brand' | 'strong' | 'developing' | 'insufficient' | 'un
 export interface ChartDatum {
   /** Lo que mide este punto, ya traducido («Seguridad», «lun»). */
   label: string;
-  /** Una cuenta: finita y no negativa. */
+  /** Una cuenta: un entero no negativo. */
   value: number;
   tone?: ChartTone;
 }
 
-/** Una cuenta observable: finita y no negativa. */
+/** Una cuenta observable: un entero no negativo (la misma regla que `RingGauge`). */
 export function isCount(value: number): boolean {
-  return Number.isFinite(value) && value >= 0;
+  return Number.isInteger(value) && value >= 0;
 }
 
 /** Con datos y todos válidos. Un solo valor roto invalida el gráfico. */

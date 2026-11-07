@@ -23,13 +23,16 @@ interface Props extends Omit<SelectHTMLAttributes<HTMLSelectElement>, 'size' | '
  * de la escala neón). Para elegir entre pocas opciones a la vista, `Segmented`.
  */
 export const Select = forwardRef<HTMLSelectElement, Props>(function Select(
-  { label, options, onChange, hint, error, id, className = '', ...rest },
+  { label, options, onChange, hint, error, id, className = '', 'aria-describedby': describedByCaller, ...rest },
   ref,
 ) {
   const auto = useId();
   const selectId = id ?? auto;
   const messageId = `${selectId}-msg`;
-  const message = error ?? hint;
+  // `||` y no `??`: un `error=""` (el patrón de los formularios cuando no hay error) no tapa la ayuda.
+  const message = error || hint;
+  // Lo que ya describía el campo para quien lo usa se conserva y se suma el mensaje.
+  const describedBy = [describedByCaller, message ? messageId : undefined].filter(Boolean).join(' ') || undefined;
   return (
     <div className={styles.field}>
       <label htmlFor={selectId} className={styles.label}>{label}</label>
@@ -39,7 +42,7 @@ export const Select = forwardRef<HTMLSelectElement, Props>(function Select(
           id={selectId}
           className={`${styles.control} ${className}`}
           aria-invalid={error ? true : undefined}
-          aria-describedby={message ? messageId : undefined}
+          aria-describedby={describedBy}
           onChange={(e) => onChange(e.target.value)}
           {...rest}
         >

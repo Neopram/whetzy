@@ -20,6 +20,27 @@ describe('53.13 b: AvatarGroup', () => {
     expect(container).toBeEmptyDOMElement();
   });
 
+  it('el máximo por defecto es 4: con 6 personas salen 4 avatares y «+2»', () => {
+    const { container } = render(<AvatarGroup members={GENTE} />);
+    expect(container.querySelectorAll('[data-kind]')).toHaveLength(4);
+    expect(container.textContent).toContain('+2');
+  });
+
+  it('un miembro con emoji pinta su emoji y uno sin él, sus iniciales', () => {
+    const { container } = render(<AvatarGroup members={[{ name: 'Ana García', emoji: '🦊' }, { name: 'Bo Díaz' }]} />);
+    const [a, b] = Array.from(container.querySelectorAll('[data-kind]'));
+    expect(a).toHaveAttribute('data-kind', 'emoji');
+    expect(a.textContent).toBe('🦊');
+    expect(b).toHaveAttribute('data-kind', 'initials');
+    expect(b.textContent).toBe('BD');
+  });
+
+  it('un máximo que no es un número (NaN) vuelve al de siempre y no deja el grupo sin avatares', () => {
+    const { container } = render(<AvatarGroup members={GENTE} max={NaN} />);
+    expect(container.querySelectorAll('[data-kind]')).toHaveLength(4);
+    expect(screen.getByRole('img').getAttribute('aria-label')).toMatch(/^Ana, Bo, Cy, Di /);
+  });
+
   it('sin pasar el máximo, el nombre accesible son los nombres y no hay «+N»', () => {
     const { container } = render(<AvatarGroup members={GENTE.slice(0, 3)} />);
     expect(screen.getByRole('img', { name: 'Ana, Bo, Cy' })).toBeInTheDocument();

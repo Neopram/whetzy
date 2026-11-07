@@ -24,7 +24,10 @@
   width: 100%;
   min-height: 50px;
   padding: var(--le-space-md);
-  border: 1px solid var(--le-neon-line);
+  /* WCAG 1.4.11: el borde es lo único que marca dónde acaba el campo, así que necesita 3:1 contra el
+     fondo. El `--le-neon-line` del registro es translúcido y daba 1,7:1 en claro y 2,9:1 en oscuro;
+     `--le-neon` sólido da entre 4,4 y 5,7 en los dos temas. Lo vigila `tokens.contraste`. */
+  border: 1px solid var(--le-neon);
   border-radius: var(--le-radius-md);
   background: color-mix(in srgb, var(--le-bg) 70%, transparent);
   box-shadow: var(--le-shadow-inset);
@@ -39,6 +42,15 @@
   outline: none;
   border-color: var(--le-brand);
   box-shadow: 0 0 0 3px color-mix(in srgb, var(--le-brand) 35%, transparent), var(--le-neon-glow-strong);
+}
+
+/* Alto contraste de Windows: el sistema quita las sombras, así que el foco que no es un contorno
+   desaparece. Se le devuelve un contorno del color del texto del sistema. */
+@media (forced-colors: active) {
+  .control:focus-visible {
+    outline: 3px solid CanvasText;
+    outline-offset: 2px;
+  }
 }
 
 .control[aria-invalid='true'] {

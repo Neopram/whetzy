@@ -177,13 +177,28 @@
   vector-effect: non-scaling-stroke;
 }
 
+/* Una columna por punto, del mismo ancho que las del gráfico: la etiqueta cae bajo su punto. */
 .lineAxis {
-  display: flex;
-  justify-content: space-between;
-  gap: var(--le-space-2xs);
+  display: grid;
+  grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
   margin: var(--le-space-2xs) 0 0;
   padding: 0;
   list-style: none;
+}
+
+/* Con muchas barras el valor de encima no cabe: se oculta y queda en el nombre accesible. */
+.bars[data-dense] .value {
+  display: none;
+}
+
+.noData {
+  align-self: center;
+  justify-self: center;
+  padding: var(--le-space-xs);
+  color: var(--le-text-muted);
+  font-size: var(--le-fs-sm);
+  line-height: var(--le-lh-snug);
+  text-align: center;
 }
 
 /* Un gráfico inválido se ve como tal: borde discontinuo y sin datos, no una barra a medias. */

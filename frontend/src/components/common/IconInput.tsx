@@ -17,13 +17,16 @@ interface Props extends Omit<InputHTMLAttributes<HTMLInputElement>, 'size'> {
  * etiqueta y la ayuda o el error van asociados con `htmlFor` y `aria-describedby`.
  */
 export const IconInput = forwardRef<HTMLInputElement, Props>(function IconInput(
-  { label, icon, hint, error, id, className = '', ...rest },
+  { label, icon, hint, error, id, className = '', 'aria-describedby': describedByCaller, ...rest },
   ref,
 ) {
   const auto = useId();
   const inputId = id ?? auto;
   const messageId = `${inputId}-msg`;
-  const message = error ?? hint;
+  // `||` y no `??`: un `error=""` (el patrón de los formularios cuando no hay error) no tapa la ayuda.
+  const message = error || hint;
+  // Lo que ya describía el campo para quien lo usa se conserva y se suma el mensaje.
+  const describedBy = [describedByCaller, message ? messageId : undefined].filter(Boolean).join(' ') || undefined;
   return (
     <div className={styles.field}>
       <label htmlFor={inputId} className={styles.label}>{label}</label>
@@ -33,7 +36,7 @@ export const IconInput = forwardRef<HTMLInputElement, Props>(function IconInput(
           id={inputId}
           className={`${styles.control} ${styles.withIcon} ${className}`}
           aria-invalid={error ? true : undefined}
-          aria-describedby={message ? messageId : undefined}
+          aria-describedby={describedBy}
           {...rest}
         />
         <span className={styles.icon} aria-hidden="true">{icon}</span>

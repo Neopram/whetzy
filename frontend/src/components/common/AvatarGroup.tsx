@@ -24,7 +24,8 @@ interface Props {
 export function AvatarGroup({ members, max = 4, size = 'sm' }: Props) {
   const { t } = useTranslation();
   if (members.length === 0) return null;
-  const limit = Math.max(1, Math.floor(max));
+  // Un máximo que no es un número (NaN) vuelve al de siempre en lugar de dejar el grupo sin avatares.
+  const limit = Number.isFinite(max) ? Math.max(1, Math.floor(max)) : 4;
   const shown = members.slice(0, limit);
   const extra = members.length - shown.length;
   const names = shown.map((m) => m.name).join(', ');
