@@ -7,18 +7,18 @@
       "question_es": "¿Qué hace `git worktree add ../hotfix` si no se indica ninguna rama ni commit?",
       "question_en": "What does `git worktree add ../hotfix` do when no branch or commit is given?",
       "options_es": [
-        "Crea un worktree con HEAD desacoplado en `../hotfix`",
-        "Falla, porque exige indicar una rama de partida",
+        "Replica en `../hotfix` la rama que tienes activa ahora",
         "Crea la rama `hotfix` y la deja activa en esa ruta",
-        "Replica en `../hotfix` la rama que tienes activa ahora"
+        "Crea un worktree con HEAD desacoplado en `../hotfix`",
+        "Falla, porque exige indicar una rama de partida"
       ],
       "options_en": [
-        "Creates a worktree with a detached HEAD at `../hotfix`",
-        "Fails, because a branch name must be supplied",
+        "Mirrors the currently checked-out branch into `../hotfix`",
         "Creates branch `hotfix` and checks it out at that path",
-        "Mirrors the currently checked-out branch into `../hotfix`"
+        "Creates a worktree with a detached HEAD at `../hotfix`",
+        "Fails, because a branch name must be supplied"
       ],
-      "correct_index": 2,
+      "correct_index": 1,
       "explanation_es": "Sin commit-ish, Git toma el último componente de la ruta como nombre de una rama nueva, basada en HEAD, y la activa en el worktree. El HEAD desacoplado solo se obtiene con `-d`/`--detach`.",
       "explanation_en": "With no commit-ish, Git uses the last component of the path as the name of a new branch based on HEAD and checks it out in the worktree. A detached HEAD only comes from `-d`/`--detach`.",
       "source": "git-worktree — https://git-scm.com/docs/git-worktree"
@@ -30,16 +30,16 @@
       "question_es": "Un worktree enlazado contiene un archivo sin seguimiento. ¿Qué ocurre al ejecutar `git worktree remove` sobre él?",
       "question_en": "A linked worktree holds an untracked file. What happens when you run `git worktree remove` on it?",
       "options_es": [
-        "Se elimina y el archivo sin seguimiento pasa al worktree principal",
+        "Se guardan los cambios en un stash y luego se elimina",
         "Se rechaza hasta que se añada `--force` por estar sucio",
         "Se elimina conservando el archivo sin seguimiento en disco",
-        "Se guardan los cambios en un stash y luego se elimina"
+        "Se elimina y el archivo sin seguimiento pasa al worktree principal"
       ],
       "options_en": [
-        "It is removed, and the untracked file moves to the main worktree",
+        "Its changes are stashed and then the worktree is removed",
         "It is refused unless you add `--force`, since it is unclean",
         "It is removed, keeping the untracked file on disk",
-        "Its changes are stashed and then the worktree is removed"
+        "It is removed, and the untracked file moves to the main worktree"
       ],
       "correct_index": 1,
       "explanation_es": "Solo los worktrees limpios (sin archivos sin seguimiento ni modificaciones) se eliminan sin más; uno sucio exige `--force`.",
@@ -53,18 +53,18 @@
       "question_es": "Moviste a mano un worktree enlazado a otra carpeta y el repositorio principal ya no lo localiza. ¿Qué reconecta ambos?",
       "question_en": "You manually moved a linked worktree to another folder and the main repository can no longer find it. What reconnects them?",
       "options_es": [
+        "Ejecutar `git worktree unlock` sobre la nueva ruta del worktree",
         "Ejecutar `git worktree repair` dentro del worktree movido",
         "Ejecutar `git worktree prune` dentro del repositorio principal",
-        "Ejecutar `git worktree unlock` sobre la nueva ruta del worktree",
         "Ejecutar `git worktree add --force` con la ruta antigua"
       ],
       "options_en": [
+        "Run `git worktree unlock` on the worktree's new path",
         "Run `git worktree repair` inside the moved worktree",
         "Run `git worktree prune` from the main repository",
-        "Run `git worktree unlock` on the worktree's new path",
         "Run `git worktree add --force` using the old path"
       ],
-      "correct_index": 0,
+      "correct_index": 1,
       "explanation_es": "`repair` ejecutado dentro del worktree recién movido restablece el vínculo. `prune` solo borra metadatos de worktrees que faltan, y `unlock` no repara enlaces.",
       "explanation_en": "Running `repair` inside the freshly moved worktree restores the link. `prune` only discards metadata of missing worktrees, and `unlock` does not fix links.",
       "source": "git-worktree — https://git-scm.com/docs/git-worktree"
@@ -76,16 +76,16 @@
       "question_es": "La rama `fix` ya existe. ¿Qué hace `git worktree add -B fix ../fix main`?",
       "question_en": "Branch `fix` already exists. What does `git worktree add -B fix ../fix main` do?",
       "options_es": [
-        "Se niega a continuar porque `fix` ya existe",
+        "Crea la rama `fix2` a partir de `main` en `../fix`",
         "Mueve `fix` a `main` y la activa en `../fix`",
         "Activa `fix` en `../fix` sin mover su posición",
-        "Crea la rama `fix2` a partir de `main` en `../fix`"
+        "Se niega a continuar porque `fix` ya existe"
       ],
       "options_en": [
-        "It refuses to proceed, since `fix` already exists as a branch",
+        "It creates a new branch `fix2` from `main` inside `../fix`",
         "It resets `fix` to `main` and checks it out in `../fix`",
         "It checks out `fix` in `../fix` as it stands",
-        "It creates a new branch `fix2` from `main` inside `../fix`"
+        "It refuses to proceed, since `fix` already exists as a branch"
       ],
       "correct_index": 1,
       "explanation_es": "`-b` se niega a crear una rama que ya existe, pero `-B` anula esa protección y reinicia la rama en el commit indicado, que aquí es `main`.",
@@ -99,18 +99,18 @@
       "question_es": "Casi todo lo que cuelga de `refs/` es común a todos los worktrees de un repositorio. ¿Cuál de estas referencias, en cambio, es propia de cada worktree?",
       "question_en": "Nearly everything under `refs/` is common to all worktrees of a repository. Which of these references, by contrast, belongs to each worktree individually?",
       "options_es": [
-        "`refs/heads/release`",
-        "`refs/tags/v2.0`",
+        "`refs/remotes/origin/main`",
         "`refs/bisect/good`",
-        "`refs/remotes/origin/main`"
+        "`refs/heads/release`",
+        "`refs/tags/v2.0`"
       ],
       "options_en": [
-        "`refs/heads/release`",
-        "`refs/tags/v2.0`",
+        "`refs/remotes/origin/main`",
         "`refs/bisect/good`",
-        "`refs/remotes/origin/main`"
+        "`refs/heads/release`",
+        "`refs/tags/v2.0`"
       ],
-      "correct_index": 2,
+      "correct_index": 1,
       "explanation_es": "El estado de bisect, junto con `refs/worktree` y `refs/rewritten`, queda aparte para cada worktree. Las ramas, las etiquetas y las referencias de seguimiento remoto son comunes a todos.",
       "explanation_en": "Bisect state, along with `refs/worktree` and `refs/rewritten`, is kept apart for each worktree. Branches, tags and remote-tracking references are common to all of them.",
       "source": "git-worktree — https://git-scm.com/docs/git-worktree"
@@ -122,18 +122,18 @@
       "question_es": "Con `extensions.worktreeConfig` activada, ¿qué comando guarda un valor solo para el worktree actual?",
       "question_en": "With `extensions.worktreeConfig` turned on, which command stores a value for the current worktree only?",
       "options_es": [
-        "`git config --local --add core.editor vim`",
+        "`git config --worktree core.editor vim`",
         "`git config --global core.editor vim`",
         "`git config --system core.editor vim`",
-        "`git config --worktree core.editor vim`"
+        "`git config --local --add core.editor vim`"
       ],
       "options_en": [
-        "`git config --local --add core.editor vim`",
+        "`git config --worktree core.editor vim`",
         "`git config --global core.editor vim`",
         "`git config --system core.editor vim`",
-        "`git config --worktree core.editor vim`"
+        "`git config --local --add core.editor vim`"
       ],
-      "correct_index": 3,
+      "correct_index": 0,
       "explanation_es": "En este modo la configuración específica vive en `config.worktree`, y `--worktree` es la opción que escribe ahí. Las demás apuntan a archivos compartidos o de usuario.",
       "explanation_en": "In this mode worktree-specific settings live in `config.worktree`, and `--worktree` is the option that writes there. The others target shared or user-level files.",
       "source": "git-worktree — https://git-scm.com/docs/git-worktree"
@@ -145,18 +145,18 @@
       "question_es": "Estás en el worktree enlazado `/path/other/test-next`, cuyo repositorio principal es `/path/main/.git`. ¿Qué ruta devuelve `git rev-parse --git-path refs/heads/master`?",
       "question_en": "You are in the linked worktree `/path/other/test-next`, whose main repository is `/path/main/.git`. Which path does `git rev-parse --git-path refs/heads/master` return?",
       "options_es": [
-        "`/path/other/test-next/.git/refs/heads/master`",
-        "`/path/main/.git/refs/heads/master`",
+        "`/path/.git/refs/heads/master`",
         "`/path/main/.git/worktrees/test-next/refs/heads/master`",
-        "`/path/.git/refs/heads/master`"
+        "`/path/other/test-next/.git/refs/heads/master`",
+        "`/path/main/.git/refs/heads/master`"
       ],
       "options_en": [
-        "`/path/other/test-next/.git/refs/heads/master`",
-        "`/path/main/.git/refs/heads/master`",
+        "`/path/.git/refs/heads/master`",
         "`/path/main/.git/worktrees/test-next/refs/heads/master`",
-        "`/path/.git/refs/heads/master`"
+        "`/path/other/test-next/.git/refs/heads/master`",
+        "`/path/main/.git/refs/heads/master`"
       ],
-      "correct_index": 1,
+      "correct_index": 3,
       "explanation_es": "Las referencias de ramas son comunes a todos los worktrees, así que la ruta se resuelve con `$GIT_COMMON_DIR`, es decir, el `.git` del principal.",
       "explanation_en": "Branch refs are common to all worktrees, so the path resolves through `$GIT_COMMON_DIR`, which is the main worktree's `.git`.",
       "source": "git-worktree — https://git-scm.com/docs/git-worktree"
@@ -168,18 +168,18 @@
       "question_es": "Un repositorio tiene solo dos worktrees: `/work/app/feat` y `/work/app/docs`. ¿Qué texto identifica sin ambigüedad al primero en `git worktree remove`?",
       "question_en": "A repository has just two worktrees: `/work/app/feat` and `/work/app/docs`. Which text pinpoints the first one unambiguously in `git worktree remove`?",
       "options_es": [
-        "`/work/app`",
         "`app/docs`",
         "`app/feat`",
+        "`/work/app`",
         "`docs`"
       ],
       "options_en": [
-        "`/work/app`",
         "`app/docs`",
         "`app/feat`",
+        "`/work/app`",
         "`docs`"
       ],
-      "correct_index": 2,
+      "correct_index": 1,
       "explanation_es": "Basta con el final de la ruta cuando ningún otro worktree lo comparte: `app/feat` solo encaja con el primero. `/work/app` es el directorio padre de ambos y las otras dos opciones apuntan al segundo.",
       "explanation_en": "The tail of the path is enough when no other worktree shares it: `app/feat` matches only the first. `/work/app` is the parent directory of both, and the other two options point to the second one.",
       "source": "git-worktree — https://git-scm.com/docs/git-worktree"
@@ -193,16 +193,16 @@
       "options_es": [
         "Con una línea que contiene solo `end`",
         "Con la etiqueta `HEAD` del siguiente worktree",
-        "Con un byte NUL tras la etiqueta `bare`",
-        "Con una línea vacía tras el último atributo"
+        "Con una línea vacía tras el último atributo",
+        "Con un byte NUL tras la etiqueta `bare`"
       ],
       "options_en": [
         "A line containing only the word `end`",
         "The `HEAD` label of the following worktree",
-        "A NUL byte placed after the `bare` label",
-        "An empty line after the last attribute"
+        "An empty line after the last attribute",
+        "A NUL byte placed after the `bare` label"
       ],
-      "correct_index": 3,
+      "correct_index": 2,
       "explanation_es": "Cada registro empieza con el atributo `worktree` y termina con una línea vacía, lo que facilita el análisis desde scripts.",
       "explanation_en": "Each record starts with the `worktree` attribute and ends with an empty line, which makes it easy to parse from scripts.",
       "source": "git-worktree — https://git-scm.com/docs/git-worktree"
@@ -214,18 +214,18 @@
       "question_es": "¿Qué ventaja tiene `git worktree add --lock` frente a ejecutar `git worktree add` y luego `git worktree lock`?",
       "question_en": "What advantage does `git worktree add --lock` have over running `git worktree add` and then `git worktree lock`?",
       "options_es": [
-        "Evita el intervalo en que el worktree nuevo estaría sin bloquear",
         "Rellena automáticamente el motivo con el nombre de la rama nueva",
         "Marca el worktree como de solo lectura en el sistema de archivos",
+        "Evita el intervalo en que el worktree nuevo estaría sin bloquear",
         "Impide que la misma rama se active en otro worktree después"
       ],
       "options_en": [
-        "There is no moment when the new worktree is left unlocked",
         "It fills in the lock reason with the branch name automatically",
         "It makes the worktree files read-only on the file system",
+        "There is no moment when the new worktree is left unlocked",
         "It stops the same branch from being checked out elsewhere later"
       ],
-      "correct_index": 0,
+      "correct_index": 2,
       "explanation_es": "`--lock` equivale a bloquear justo tras crear, pero sin la condición de carrera de hacerlo en dos comandos separados.",
       "explanation_en": "`--lock` is equivalent to locking right after creation, but without the race condition of doing it in two separate commands.",
       "source": "git-worktree — https://git-scm.com/docs/git-worktree"
@@ -237,18 +237,18 @@
       "question_es": "Ejecutas `git submodule deinit` sin indicar ninguna ruta ni `--all`. ¿Qué ocurre?",
       "question_en": "You run `git submodule deinit` without giving any path or `--all`. What happens?",
       "options_es": [
+        "Git pregunta uno por uno qué submódulos anular",
         "Se anulan todos los submódulos registrados",
         "El comando falla con error y no cambia nada",
-        "Solo se anula el primer submódulo de la lista",
-        "Git pregunta uno por uno qué submódulos anular"
+        "Solo se anula el primer submódulo de la lista"
       ],
       "options_en": [
+        "It asks which submodules to unregister, one by one",
         "It unregisters every registered submodule",
         "It exits with an error and changes nothing",
-        "It unregisters only the first listed submodule",
-        "It asks which submodules to unregister, one by one"
+        "It unregisters only the first listed submodule"
       ],
-      "correct_index": 1,
+      "correct_index": 2,
       "explanation_es": "Sin ruta, `deinit` se niega a actuar y devuelve un error, precisamente para que nadie desregistre todo por accidente. Para anular todos hay que pedirlo de forma explícita con `--all`.",
       "explanation_en": "With no path, `deinit` refuses to act and reports an error, so nobody unregisters everything by accident. To unregister them all you must ask explicitly with `--all`.",
       "source": "git-submodule — https://git-scm.com/docs/git-submodule"
@@ -261,14 +261,14 @@
       "question_en": "A submodule's URL changed upstream and `.gitmodules` already reflects it. Which command copies that URL into the local configuration of already-initialized submodules, nested ones included?",
       "options_es": [
         "Ejecutar `git submodule sync --recursive`",
-        "Ejecutar `git submodule status --recursive`",
         "Ejecutar `git submodule summary --files`",
+        "Ejecutar `git submodule status --recursive`",
         "Ejecutar `git submodule absorbgitdirs`"
       ],
       "options_en": [
         "Run `git submodule sync --recursive`",
-        "Run `git submodule status --recursive`",
         "Run `git submodule summary --files`",
+        "Run `git submodule status --recursive`",
         "Run `git submodule absorbgitdirs`"
       ],
       "correct_index": 0,
@@ -283,18 +283,18 @@
       "question_es": "En la configuración, el submódulo `foo` tiene `submodule.foo.active = false` y además `submodule.foo.url` definida. ¿Cómo lo trata Git?",
       "question_en": "In the configuration, submodule `foo` has `submodule.foo.active = false` and also a `submodule.foo.url` set. How does Git treat it?",
       "options_es": [
-        "Activo, porque tener una URL basta para activarlo",
-        "Inactivo, porque `active = false` pesa más que la URL",
         "Activo, porque la URL se evalúa antes que `active`",
-        "Indeterminado hasta que se ejecute `git submodule init`"
+        "Activo, porque tener una URL basta para activarlo",
+        "Indeterminado hasta que se ejecute `git submodule init`",
+        "Inactivo, porque `active = false` pesa más que la URL"
       ],
       "options_en": [
-        "Active, because having a URL is enough to activate it",
-        "Inactive, because `active = false` outranks the URL",
         "Active, because the URL is evaluated before `active`",
-        "Undecided until `git submodule init` is run"
+        "Active, because having a URL is enough to activate it",
+        "Undecided until `git submodule init` is run",
+        "Inactive, because `active = false` outranks the URL"
       ],
-      "correct_index": 1,
+      "correct_index": 3,
       "explanation_es": "La regla de `active` se evalúa primero y la de la URL es un residuo histórico que se ignora si `active` o el patrón excluyen el submódulo. Por eso `foo` queda inactivo.",
       "explanation_en": "The `active` rule is evaluated first, and the URL rule is a historical leftover that is ignored when `active` or the pathspec excludes the submodule. That is why `foo` ends up inactive.",
       "source": "gitsubmodules — https://git-scm.com/docs/gitsubmodules"
@@ -306,18 +306,18 @@
       "question_es": "Eliminas un submódulo con `git rm <ruta>` y confirmas el commit. ¿Qué pasa con su directorio Git dentro del superproyecto?",
       "question_en": "You delete a submodule with `git rm <path>` and commit. What happens to its Git directory inside the superproject?",
       "options_es": [
-        "Se borra de inmediato junto con el árbol de trabajo",
         "Se traslada a `.git/hooks/` hasta el próximo `git gc`",
         "Se queda en `$GIT_DIR/modules/<name>/` para reutilizarlo",
+        "Se borra de inmediato junto con el árbol de trabajo",
         "Se empaqueta dentro del fichero `.gitmodules` del proyecto"
       ],
       "options_en": [
-        "It is deleted at once along with the working tree",
         "It is relocated to `.git/hooks/` until the next `git gc` run",
         "It stays in `$GIT_DIR/modules/<name>/` for later reuse",
+        "It is deleted at once along with the working tree",
         "It is packed into the project's `.gitmodules` file"
       ],
-      "correct_index": 2,
+      "correct_index": 1,
       "explanation_es": "Git conserva el directorio en `$GIT_DIR/modules/<name>/` para poder extraer commits antiguos sin volver a descargar nada. Quitarlo del todo exige borrarlo a mano.",
       "explanation_en": "Git keeps the directory in `$GIT_DIR/modules/<name>/` so older commits can be checked out without downloading anything again. Removing it completely requires deleting it by hand.",
       "source": "gitsubmodules — https://git-scm.com/docs/gitsubmodules"
@@ -329,18 +329,18 @@
       "question_es": "En la salida de `git submodule status`, una línea empieza por `+`. ¿Qué indica?",
       "question_en": "In the output of `git submodule status`, a line starts with `+`. What does it indicate?",
       "options_es": [
+        "El commit en uso no coincide con el del índice",
         "El submódulo todavía no está inicializado",
         "El submódulo presenta conflictos de fusión",
-        "Hay commits nuevos esperando en el servidor remoto",
-        "El commit en uso no coincide con el del índice"
+        "Hay commits nuevos esperando en el servidor remoto"
       ],
       "options_en": [
+        "The commit in use differs from the indexed one",
         "The submodule has not been initialized so far",
         "The submodule has unresolved merge conflicts",
-        "New commits are waiting on the remote server side",
-        "The commit in use differs from the indexed one"
+        "New commits are waiting on the remote server side"
       ],
-      "correct_index": 3,
+      "correct_index": 0,
       "explanation_es": "El prefijo `+` avisa de que el commit extraído en el submódulo no es el que el superproyecto tiene registrado en su índice. `-` es no inicializado y `U` es conflicto.",
       "explanation_en": "The `+` prefix warns that the commit checked out in the submodule is not the one the superproject has recorded in its index. `-` means uninitialized and `U` means conflict.",
       "source": "git-submodule — https://git-scm.com/docs/git-submodule"
@@ -352,18 +352,18 @@
       "question_es": "¿Qué commit toma como destino `git submodule update --remote`?",
       "question_en": "Which commit does `git submodule update --remote` target?",
       "options_es": [
-        "El commit que el superproyecto tiene guardado",
         "La punta actual de la rama remota de seguimiento",
+        "El `HEAD` local del submódulo, sin consultar remotos",
         "La etiqueta más reciente del repositorio remoto",
-        "El `HEAD` local del submódulo, sin consultar remotos"
+        "El commit que el superproyecto tiene guardado"
       ],
       "options_en": [
-        "The commit the superproject has recorded",
         "The tip of the submodule's remote-tracking branch",
+        "The submodule's local HEAD, without checking any remote",
         "The newest tag in the remote repository",
-        "The submodule's local HEAD, without checking any remote"
+        "The commit the superproject has recorded"
       ],
-      "correct_index": 1,
+      "correct_index": 0,
       "explanation_es": "Con `--remote` se ignora el SHA-1 anotado en el superproyecto y se usa el estado de la rama remota de seguimiento del submódulo. Sin esa opción, el destino es el commit registrado.",
       "explanation_en": "With `--remote` the SHA-1 noted in the superproject is ignored and the state of the submodule's remote-tracking branch is used. Without that option, the target is the recorded commit.",
       "source": "git-submodule — https://git-scm.com/docs/git-submodule"
@@ -398,15 +398,15 @@
       "question_es": "¿Qué guarda el superproyecto en la entrada `gitlink` de un submódulo?",
       "question_en": "What does the superproject store in a submodule's `gitlink` entry?",
       "options_es": [
+        "Una copia comprimida de los archivos del submódulo",
         "La rama del submódulo que se debe seguir",
         "La URL desde la que se obtiene el submódulo",
-        "Una copia comprimida de los archivos del submódulo",
         "El identificador del commit que espera encontrar"
       ],
       "options_en": [
+        "A compressed copy of the submodule's files",
         "The name of the branch the submodule should follow",
         "The URL from which the submodule is fetched",
-        "A compressed copy of the submodule's files",
         "The ID of the commit it expects the submodule at"
       ],
       "correct_index": 3,
@@ -423,14 +423,14 @@
       "options_es": [
         "Usar `git submodule add ../foo.git`",
         "Usar `git submodule add ./foo.git`",
-        "Usar `git submodule add ../bar.git/foo.git`",
-        "Usar `git submodule add foo.git`"
+        "Usar `git submodule add foo.git`",
+        "Usar `git submodule add ../bar.git/foo.git`"
       ],
       "options_en": [
         "Use `git submodule add ../foo.git`",
         "Use `git submodule add ./foo.git`",
-        "Use `git submodule add ../bar.git/foo.git`",
-        "Use `git submodule add foo.git`"
+        "Use `git submodule add foo.git`",
+        "Use `git submodule add ../bar.git/foo.git`"
       ],
       "correct_index": 0,
       "explanation_es": "Git evalúa las URL relativas como si fueran directorios, así que un repositorio hermano se escribe con `../foo.git`. Con `./foo.git` buscaría dentro del propio superproyecto.",
@@ -444,18 +444,18 @@
       "question_es": "¿Qué opción de `git submodule update` permite clonar varios submódulos nuevos a la vez?",
       "question_en": "Which `git submodule update` option lets you clone several new submodules at the same time?",
       "options_es": [
-        "`--recursive`, que recorre también los submódulos anidados",
+        "`--depth=<n>`, que trunca el historial clonado",
         "`--single-branch`, que baja una sola rama",
-        "`--jobs=<n>`, que clona en paralelo con n tareas",
-        "`--depth=<n>`, que trunca el historial clonado"
+        "`--recursive`, que recorre también los submódulos anidados",
+        "`--jobs=<n>`, que clona en paralelo con n tareas"
       ],
       "options_en": [
-        "`--recursive`, which also walks into nested submodules",
+        "`--depth=<n>`, which truncates the cloned history",
         "`--single-branch`, which fetches just one branch",
-        "`--jobs=<n>`, which clones in parallel with n tasks",
-        "`--depth=<n>`, which truncates the cloned history"
+        "`--recursive`, which also walks into nested submodules",
+        "`--jobs=<n>`, which clones in parallel with n tasks"
       ],
-      "correct_index": 2,
+      "correct_index": 3,
       "explanation_es": "`--jobs=<n>` (o `-j`) reparte la clonación de los submódulos nuevos en n tareas simultáneas. Las otras opciones cambian qué se recorre o cuánta historia se baja, no el paralelismo.",
       "explanation_en": "`--jobs=<n>` (or `-j`) spreads the cloning of new submodules over n simultaneous tasks. The other options change what is traversed or how much history is fetched, not the parallelism.",
       "source": "git-submodule — https://git-scm.com/docs/git-submodule"
@@ -467,18 +467,18 @@
       "question_es": "¿Qué fichero de atributos tiene la precedencia más alta cuando Git calcula los atributos de una ruta?",
       "question_en": "Which attributes file has the highest precedence when Git works out the attributes of a path?",
       "options_es": [
-        "`$GIT_DIR/info/attributes` de ese mismo repositorio",
-        "El `.gitattributes` del directorio raíz del proyecto",
         "El fichero global fijado en `core.attributesFile`",
-        "El fichero de atributos de todo el sistema"
+        "El `.gitattributes` del directorio raíz del proyecto",
+        "El fichero de atributos de todo el sistema",
+        "`$GIT_DIR/info/attributes` de ese mismo repositorio"
       ],
       "options_en": [
-        "`$GIT_DIR/info/attributes` of that repository",
-        "The `.gitattributes` at the top of the project tree",
         "The global file named by `core.attributesFile`",
-        "The system-wide attributes file under `etc`"
+        "The `.gitattributes` at the top of the project tree",
+        "The system-wide attributes file under `etc`",
+        "`$GIT_DIR/info/attributes` of that repository"
       ],
-      "correct_index": 0,
+      "correct_index": 3,
       "explanation_es": "Git consulta primero `$GIT_DIR/info/attributes`, que prevalece sobre cualquier `.gitattributes` del árbol de trabajo. Los de carpetas más lejanas pesan menos, y los ficheros global y de sistema son los de menor prioridad.",
       "explanation_en": "Git reads `$GIT_DIR/info/attributes` first, and it overrides every `.gitattributes` in the work tree. Files in more distant folders weigh less, and the global and system files rank lowest.",
       "source": "gitattributes — https://git-scm.com/docs/gitattributes"
@@ -491,17 +491,17 @@
       "question_en": "You want every text file that any contributor adds to be normalized to LF. Which `.gitattributes` line achieves that?",
       "options_es": [
         "`* -text`",
-        "`* text=auto`",
         "`* -diff`",
-        "`* merge=text`"
+        "`* merge=text`",
+        "`* text=auto`"
       ],
       "options_en": [
         "`* -text`",
-        "`* text=auto`",
         "`* -diff`",
-        "`* merge=text`"
+        "`* merge=text`",
+        "`* text=auto`"
       ],
-      "correct_index": 1,
+      "correct_index": 3,
       "explanation_es": "Asignar `text=auto` a todos los archivos hace que Git decida cuáles son texto y normalice sus finales de línea al añadirlos. Activar solo `core.autocrlf` no fuerza esa normalización para todos.",
       "explanation_en": "Giving every path `text=auto` lets Git detect which files are text and normalize their line endings when they are added. Enabling only `core.autocrlf` does not force that normalization on everyone.",
       "source": "gitattributes — https://git-scm.com/docs/gitattributes"
@@ -513,18 +513,18 @@
       "question_es": "Un `.gitattributes` asigna `filter=crypt` a ciertos archivos, pero la configuración no define ningún driver llamado `crypt`. ¿Qué hace Git con esos archivos?",
       "question_en": "A `.gitattributes` line gives some files `filter=crypt`, but the config defines no driver named `crypt`. What does Git do with those files?",
       "options_es": [
+        "Los deja pasar sin transformar, sin dar error",
         "Aborta el `git add` con un error de configuración",
         "Los trata como binarios y omite su contenido",
-        "Los deja pasar sin transformar, sin dar error",
         "Ignora el resto de líneas del `.gitattributes`"
       ],
       "options_en": [
+        "It passes them through unchanged, with no error",
         "It aborts `git add` with a configuration error",
         "It treats them as binary and skips their contents",
-        "It passes them through unchanged, with no error",
         "It ignores the other lines of the `.gitattributes`"
       ],
-      "correct_index": 2,
+      "correct_index": 0,
       "explanation_es": "Sin definición del driver, el filtro simplemente no actúa y el contenido pasa intacto. Para exigir que el filtro funcione hay que declarar `filter.<driver>.required`.",
       "explanation_en": "With no driver definition the filter simply does nothing and the content goes through untouched. To demand that the filter works, you must set `filter.<driver>.required`.",
       "source": "gitattributes — https://git-scm.com/docs/gitattributes"
@@ -536,15 +536,15 @@
       "question_es": "¿Qué efecto tiene dejar el atributo `diff` activado (set) en una ruta cuyo contenido incluye bytes NUL?",
       "question_en": "What does leaving the `diff` attribute set on a path do when the file contains NUL bytes?",
       "options_es": [
+        "Se aplica el algoritmo `minimal` solo a ese archivo",
         "Se muestra `Binary files differ`, no un parche",
         "Se usa un driver externo definido en `diff.<name>`",
-        "Se aplica el algoritmo `minimal` solo a ese archivo",
         "Se genera un parche textual, como con texto normal"
       ],
       "options_en": [
+        "It applies the `minimal` algorithm to that file only",
         "It prints `Binary files differ`, not a patch",
         "It runs an external driver defined in `diff.<name>`",
-        "It applies the `minimal` algorithm to that file only",
         "It generates a textual patch, as it does for text"
       ],
       "correct_index": 3,
@@ -559,18 +559,18 @@
       "question_es": "Un archivo tiene el atributo `merge` desactivado (`-merge`). ¿Qué ocurre cuando `git merge` necesita fusionar sus tres versiones?",
       "question_en": "A file has the `merge` attribute unset (`-merge`). What happens when `git merge` must combine its three versions?",
       "options_es": [
+        "Se ejecuta el driver de tres vías integrado como siempre",
         "Se fusionan las líneas de ambas versiones sin marcadores",
         "Se toma la versión de tu rama y se declara conflicto",
-        "Se aplica la versión de la otra rama sin avisar",
-        "Se ejecuta el driver de tres vías integrado como siempre"
+        "Se aplica la versión de la otra rama sin avisar"
       ],
       "options_en": [
+        "The built-in three-way driver merges it as usual",
         "Lines from both versions are combined with no markers",
         "Your branch's version is kept, marked as conflicted",
-        "The other branch's version is applied without a warning",
-        "The built-in three-way driver merges it as usual"
+        "The other branch's version is applied without a warning"
       ],
-      "correct_index": 1,
+      "correct_index": 2,
       "explanation_es": "Con `-merge`, Git deja como resultado provisional lo que hay en la rama actual y marca la ruta en conflicto. Es lo adecuado para binarios sin una semántica de fusión clara.",
       "explanation_en": "With `-merge`, Git keeps the current branch's content as the tentative result and flags the path as conflicted. That suits binaries that have no well-defined way to merge.",
       "source": "gitattributes — https://git-scm.com/docs/gitattributes"
@@ -582,18 +582,18 @@
       "question_es": "¿Dónde se pueden definir macros de atributos personalizadas (`[attr]nombre ...`)?",
       "question_en": "Where can custom macro attributes (`[attr]name ...`) be defined?",
       "options_es": [
-        "En cualquier `.gitattributes`, también en subdirectorios",
-        "Solo en `.git/config`, dentro de la sección `[attr]`",
         "En los ficheros de nivel superior, no en subcarpetas",
-        "Únicamente en el fichero `~/.gitconfig` de cada usuario"
+        "Únicamente en el fichero `~/.gitconfig` de cada usuario",
+        "Solo en `.git/config`, dentro de la sección `[attr]`",
+        "En cualquier `.gitattributes`, también en subdirectorios"
       ],
       "options_en": [
-        "In any `.gitattributes` file, subdirectories included",
-        "Only in `.git/config`, under a section named `[attr]`",
         "In top-level attribute files, not in subfolders",
-        "Only in the `~/.gitconfig` file of each user"
+        "Only in the `~/.gitconfig` file of each user",
+        "Only in `.git/config`, under a section named `[attr]`",
+        "In any `.gitattributes` file, subdirectories included"
       ],
-      "correct_index": 2,
+      "correct_index": 0,
       "explanation_es": "Las macros propias solo valen en los ficheros de atributos de nivel superior: `info/attributes`, el `.gitattributes` de la raíz y los de usuario o sistema. Los `.gitattributes` de subcarpetas no pueden definirlas.",
       "explanation_en": "Custom macros are valid only in top-level attribute files: `info/attributes`, the root `.gitattributes`, and the user or system ones. `.gitattributes` files in subfolders cannot define them.",
       "source": "gitattributes — https://git-scm.com/docs/gitattributes"
@@ -606,17 +606,17 @@
       "question_en": "You want LFS to track a file named `project [1].psd` and read its brackets as part of the name, not as a pattern. Which `git lfs track` option do you use?",
       "options_es": [
         "`--lockable`",
-        "`--dry-run`",
+        "`--filename`",
         "`--no-modify-attrs`",
-        "`--filename`"
+        "`--dry-run`"
       ],
       "options_en": [
         "`--lockable`",
-        "`--dry-run`",
+        "`--filename`",
         "`--no-modify-attrs`",
-        "`--filename`"
+        "`--dry-run`"
       ],
-      "correct_index": 3,
+      "correct_index": 1,
       "explanation_es": "`--filename` trata el argumento como nombre literal y escapa los caracteres especiales al escribir en `.gitattributes`. `--lockable` hace los archivos de solo lectura salvo bloqueo, `--dry-run` solo simula y `--no-modify-attrs` no toca `.gitattributes`.",
       "explanation_en": "`--filename` takes the argument as a literal name and escapes special characters when writing to `.gitattributes`. `--lockable` makes files read-only unless locked, `--dry-run` only simulates, and `--no-modify-attrs` leaves `.gitattributes` alone.",
       "source": "git-lfs-track — https://github.com/git-lfs/git-lfs/blob/main/docs/man/git-lfs-track.adoc"
@@ -628,18 +628,18 @@
       "question_es": "¿Qué consecuencia tiene ejecutar `git lfs install --skip-smudge`?",
       "question_en": "What does running `git lfs install --skip-smudge` cause?",
       "options_es": [
-        "Los objetos LFS no se descargan solos al hacer pull",
-        "Los filtros se escriben solo en la configuración local",
         "Se sobrescriben los filtros `lfs` ya existentes",
-        "No se instala el hook pre-push en este repositorio"
+        "No se instala el hook pre-push en este repositorio",
+        "Los objetos LFS no se descargan solos al hacer pull",
+        "Los filtros se escriben solo en la configuración local"
       ],
       "options_en": [
-        "Objects are not downloaded automatically on pull",
-        "The filters are written only to the local config",
         "Existing `lfs` filters are overwritten by the command",
-        "The pre-push hook is not installed in this repo"
+        "The pre-push hook is not installed in this repo",
+        "Objects are not downloaded automatically on pull",
+        "The filters are written only to the local config"
       ],
-      "correct_index": 0,
+      "correct_index": 2,
       "explanation_es": "Con `--skip-smudge` la descarga automática se omite, así que hay que lanzar `git lfs pull` a mano tras cada cambio de commit. Las otras tres descripciones corresponden a `--local`, `--force` y `--skip-repo`.",
       "explanation_en": "With `--skip-smudge` automatic downloading is skipped, so you run `git lfs pull` by hand after switching commits. The other three descriptions match `--local`, `--force` and `--skip-repo`.",
       "source": "git-lfs-install — https://github.com/git-lfs/git-lfs/blob/main/docs/man/git-lfs-install.adoc"
@@ -651,18 +651,18 @@
       "question_es": "Tras ejecutar `git lfs migrate import` sobre una rama ya publicada, ¿qué hace falta para actualizar el remoto?",
       "question_en": "After running `git lfs migrate import` on an already published branch, what is needed to update the remote?",
       "options_es": [
-        "Nada: `migrate` publica solo los commits reescritos",
-        "Un `git push` normal, ya que los SHA no cambian",
         "Un force-push, ya que se reescribe el historial",
-        "Repetir `git lfs install --force` en el remoto"
+        "Nada: `migrate` publica solo los commits reescritos",
+        "Repetir `git lfs install --force` en el remoto",
+        "Un `git push` normal, ya que los SHA no cambian"
       ],
       "options_en": [
-        "Nothing: `migrate` pushes the rewritten commits itself",
-        "A plain `git push`, since the SHAs are unchanged",
         "A force-push, because the history was rewritten",
-        "Running `git lfs install --force` on the remote"
+        "Nothing: `migrate` pushes the rewritten commits itself",
+        "Running `git lfs install --force` on the remote",
+        "A plain `git push`, since the SHAs are unchanged"
       ],
-      "correct_index": 2,
+      "correct_index": 0,
       "explanation_es": "`migrate` solo cambia el repositorio local y reescribe commits, con lo que aparecen SHA nuevos. Por eso, tras validar el resultado, las ramas reescritas se publican con force-push, con cuidado.",
       "explanation_en": "`migrate` only changes the local repository and rewrites commits, which produces new SHAs. So after checking the result, the rewritten branches are published with a force-push, carefully.",
       "source": "git-lfs-migrate — https://github.com/git-lfs/git-lfs/blob/main/docs/man/git-lfs-migrate.adoc"
@@ -674,18 +674,18 @@
       "question_es": "Antes de decidir qué archivos convertir a LFS, ¿qué te ofrece `git lfs migrate info`?",
       "question_en": "Before deciding which files to move into LFS, what does `git lfs migrate info` give you?",
       "options_es": [
-        "Una lista de los commits que tocan archivos binarios",
-        "Un resumen del peso de los archivos agrupado por tipo",
         "Un informe de los objetos LFS ya subidos al remoto",
-        "Una vista previa de los SHA que cambiarían al reescribir"
+        "Una vista previa de los SHA que cambiarían al reescribir",
+        "Una lista de los commits que tocan archivos binarios",
+        "Un resumen del peso de los archivos agrupado por tipo"
       ],
       "options_en": [
-        "A list of the commits that touch any binary file",
-        "A summary of the file sizes, grouped by file type",
         "A report of LFS objects already uploaded to the remote",
-        "A preview of the SHAs that a rewrite would change"
+        "A preview of the SHAs that a rewrite would change",
+        "A list of the commits that touch any binary file",
+        "A summary of the file sizes, grouped by file type"
       ],
-      "correct_index": 1,
+      "correct_index": 3,
       "explanation_es": "El modo `info` resume el tamaño de los archivos por tipo y ayuda a elegir qué importar o exportar. Los modos que reescriben commits son `import` y `export`, no `info`.",
       "explanation_en": "The `info` mode summarizes file sizes by type and helps you choose what to import or export. The modes that rewrite commits are `import` and `export`, not `info`.",
       "source": "git-lfs-migrate — https://github.com/git-lfs/git-lfs/blob/main/docs/man/git-lfs-migrate.adoc"
@@ -698,17 +698,17 @@
       "question_en": "Which default label determines which issues show up on a repository's `contribute` page?",
       "options_es": [
         "`help wanted`, que indica que el equipo mantenedor busca ayuda externa",
-        "`good first issue`, pensada para quien contribuye por primera vez",
         "`enhancement`, que señala solicitudes de nuevas funcionalidades en el proyecto",
+        "`good first issue`, pensada para quien contribuye por primera vez",
         "`question`, que señala que hace falta más información del autor"
       ],
       "options_en": [
         "`help wanted`, which says the maintainers are looking for outside help",
-        "`good first issue`, meant for people contributing for the first time",
         "`enhancement`, which flags requests for new features in the project",
+        "`good first issue`, meant for people contributing for the first time",
         "`question`, which flags that more information is needed from the author"
       ],
-      "correct_index": 1,
+      "correct_index": 2,
       "explanation_es": "La página `contribute` se alimenta de los issues con la etiqueta `good first issue`, pensada para quienes colaboran por primera vez. Las otras etiquetas existen, pero cumplen otra función.",
       "explanation_en": "The `contribute` page is fed by issues carrying the `good first issue` label, meant for first-time contributors. The other labels exist but serve a different purpose.",
       "source": "Managing labels — https://docs.github.com/en/issues/using-labels-and-milestones-to-track-work/managing-labels"
@@ -720,18 +720,18 @@
       "question_es": "¿Qué ocurre con los issues y pull requests asociados cuando se elimina un milestone?",
       "question_en": "What happens to the issues and pull requests tied to a milestone when that milestone is deleted?",
       "options_es": [
+        "Permanecen sin cambios; solo desaparece el propio milestone",
         "Se cierran de forma automática junto con el milestone eliminado",
         "Pasan a un milestone de archivo que GitHub crea para ellos",
-        "Permanecen sin cambios; solo desaparece el propio milestone",
         "Se borran también del repositorio, historial incluido"
       ],
       "options_en": [
+        "They remain exactly as they were; only the milestone is gone",
         "They are closed automatically along with the deleted milestone",
         "They move to an archive milestone that GitHub creates for them",
-        "They remain exactly as they were; only the milestone is gone",
         "They are deleted too, together with their history"
       ],
-      "correct_index": 2,
+      "correct_index": 0,
       "explanation_es": "Borrar un milestone no afecta a los issues ni a las pull requests que tenía asociados; solo desaparece el milestone.",
       "explanation_en": "Deleting a milestone leaves its issues and pull requests unaffected; only the milestone itself goes away.",
       "source": "Creating and editing milestones for issues and pull requests — https://docs.github.com/en/issues/using-labels-and-milestones-to-track-work/creating-and-editing-milestones-for-issues-and-pull-requests"
@@ -743,18 +743,18 @@
       "question_es": "¿En qué situación no se pueden reordenar arrastrando los issues abiertos de un milestone?",
       "question_en": "When is it impossible to reorder the open issues in a milestone by dragging them?",
       "options_es": [
-        "Cuando el milestone no tiene una fecha de entrega definida",
         "Cuando el milestone mezcla issues con pull requests",
-        "Cuando el milestone se comparte con varios equipos a la vez",
-        "Cuando el milestone acumula más de 500 issues abiertos"
+        "Cuando el milestone acumula más de 500 issues abiertos",
+        "Cuando el milestone no tiene una fecha de entrega definida",
+        "Cuando el milestone se comparte con varios equipos a la vez"
       ],
       "options_en": [
-        "When the milestone has no due date defined for it",
         "When the milestone mixes issues with pull requests",
-        "When the milestone is shared by several teams at once",
-        "When the milestone holds more than 500 open issues"
+        "When the milestone holds more than 500 open issues",
+        "When the milestone has no due date defined for it",
+        "When the milestone is shared by several teams at once"
       ],
-      "correct_index": 3,
+      "correct_index": 1,
       "explanation_es": "La priorización por arrastre deja de estar disponible si el milestone supera los 500 issues abiertos. La fecha, la mezcla con pull requests o los equipos no influyen.",
       "explanation_en": "Drag-and-drop prioritization stops being available once a milestone has over 500 open issues. The due date, mixing with pull requests or teams play no role.",
       "source": "About milestones — https://docs.github.com/en/issues/using-labels-and-milestones-to-track-work/about-milestones"
@@ -766,18 +766,18 @@
       "question_es": "¿Cuántos campos admite como máximo un proyecto, sumando los integrados y los personalizados?",
       "question_en": "What is the maximum number of fields a project can use, adding built-in and custom ones together?",
       "options_es": [
+        "Hasta 25 campos, sin contar los integrados de GitHub",
         "Hasta 10 campos entre integrados y personalizados",
         "Hasta 50 campos, contando integrados y personalizados",
-        "Hasta 100 campos, contando integrados y personalizados",
-        "Hasta 25 campos, sin contar los integrados de GitHub"
+        "Hasta 100 campos, contando integrados y personalizados"
       ],
       "options_en": [
+        "Up to 25 fields, not counting GitHub's built-in metadata",
         "Up to 10 fields, counting built-in and custom ones",
         "Up to 50 fields, with built-in and custom ones counted",
-        "Up to 100 fields, counting built-in and custom ones",
-        "Up to 25 fields, not counting GitHub's built-in metadata"
+        "Up to 100 fields, counting built-in and custom ones"
       ],
-      "correct_index": 1,
+      "correct_index": 2,
       "explanation_es": "El límite es de 50 campos por proyecto, y en esa cuenta entran tanto los metadatos integrados como los campos personalizados.",
       "explanation_en": "The limit is 50 fields per project, and both built-in metadata and custom fields count toward it.",
       "source": "About {% data variables.product.prodname_projects_v2 %} — https://docs.github.com/en/issues/planning-and-tracking-with-projects/learning-about-projects/about-projects"
@@ -789,16 +789,16 @@
       "question_es": "Un equipo quiere planificar el trabajo semana a semana y reflejar sus pausas. ¿Qué tipo de campo de proyecto encaja?",
       "question_en": "A team wants to plan work week by week and show when it takes time off. Which project field type fits?",
       "options_es": [
+        "Un campo de fecha, que registra la entrega objetivo de cada elemento",
         "Un campo numérico, que anota la complejidad de cada tarea",
-        "Un campo de selección única, con una lista cerrada de valores",
         "Un campo de iteración, que admite bloques de tiempo con pausas",
-        "Un campo de fecha, que registra la entrega objetivo de cada elemento"
+        "Un campo de selección única, con una lista cerrada de valores"
       ],
       "options_en": [
+        "A date field, which records each item's target ship date",
         "A number field, which records how complex each task is",
-        "A single select field, which offers a closed list of values",
         "An iteration field, which supports time blocks with breaks",
-        "A date field, which records each item's target ship date"
+        "A single select field, which offers a closed list of values"
       ],
       "correct_index": 2,
       "explanation_es": "El campo de iteración sirve para repartir el trabajo en bloques repetidos y permite marcar pausas. Los demás tipos guardan un número, una opción o una fecha.",
@@ -813,14 +813,14 @@
       "question_en": "Which practice does GitHub recommend so a target ship date does not drift out of sync in a project?",
       "options_es": [
         "Repetir la fecha en cada campo para que cualquiera la encuentre",
-        "Duplicar el proyecto cada vez que cambie la fecha prevista",
         "Anotar la fecha en un campo de texto que se revisa cada semana",
+        "Duplicar el proyecto cada vez que cambie la fecha prevista",
         "Guardar la fecha en un único lugar y actualizar solo ese dato"
       ],
       "options_en": [
         "Repeat the date in every field so anyone can find it",
-        "Duplicate the project each time the planned date changes",
         "Put the date in a free text field that gets reviewed every week",
+        "Duplicate the project each time the planned date changes",
         "Keep the date in one single place and update only that one"
       ],
       "correct_index": 3,
@@ -835,18 +835,18 @@
       "question_es": "Al guardar un proyecto como plantilla de la organización, ¿qué elemento no se incluye en la plantilla?",
       "question_en": "When a project is saved as an organization template, which element is not carried into the template?",
       "options_es": [
+        "Los borradores de issues con sus campos asociados",
         "Los flujos de trabajo de añadido automático de elementos",
         "Los campos personalizados definidos en el proyecto original",
-        "Las vistas guardadas del proyecto que sirve de base",
-        "Los borradores de issues con sus campos asociados"
+        "Las vistas guardadas del proyecto que sirve de base"
       ],
       "options_en": [
+        "Draft issues together with their associated fields",
         "Workflows that add items to a project automatically",
         "Custom fields that were defined in the original project",
-        "The saved views of the project used as the base",
-        "Draft issues together with their associated fields"
+        "The saved views of the project used as the base"
       ],
-      "correct_index": 0,
+      "correct_index": 1,
       "explanation_es": "La plantilla conserva vistas, campos, borradores, flujos configurados e insights, salvo los flujos de añadido automático.",
       "explanation_en": "A template keeps views, fields, drafts, configured workflows and insights, except the workflows that add items automatically.",
       "source": "About {% data variables.product.prodname_projects_v2 %} — https://docs.github.com/en/issues/planning-and-tracking-with-projects/learning-about-projects/about-projects"
@@ -858,18 +858,18 @@
       "question_es": "En la lista de tareas del cuerpo de un issue, cada casilla enlaza con otro issue. ¿Qué pasa al cerrar uno de esos issues enlazados?",
       "question_en": "An issue body has a task list where each checkbox links to another issue. What happens when one of those linked issues is closed?",
       "options_es": [
+        "Hay que marcar la casilla a mano porque no se sincroniza",
         "Se elimina esa línea de la lista de tareas del issue principal",
         "El issue principal se cierra cuando se cierra cualquiera de ellos",
-        "La casilla correspondiente se marca como completada por sí sola",
-        "Hay que marcar la casilla a mano porque no se sincroniza"
+        "La casilla correspondiente se marca como completada por sí sola"
       ],
       "options_en": [
+        "You must tick the box manually because it never syncs",
         "That line is removed from the parent issue's task list",
         "The parent issue gets closed as soon as any one of them closes",
-        "The matching checkbox gets ticked off without manual action",
-        "You must tick the box manually because it never syncs"
+        "The matching checkbox gets ticked off without manual action"
       ],
-      "correct_index": 2,
+      "correct_index": 3,
       "explanation_es": "En el cuerpo de un issue, la lista de tareas reacciona al cierre de los issues enlazados y marca su casilla de forma automática.",
       "explanation_en": "In an issue body, the task list reacts when a linked issue is closed and ticks its checkbox automatically.",
       "source": "Planning and tracking work for your team or project — https://docs.github.com/en/issues/tracking-your-work-with-issues/learning-about-issues/planning-and-tracking-work-for-your-team-or-project"
@@ -881,18 +881,18 @@
       "question_es": "Una pull request incluye en su descripción una palabra clave como `fixes:` seguida de la referencia a un issue. ¿Qué efecto tiene?",
       "question_en": "A pull request description contains a keyword like `fixes:` followed by a reference to an issue. What effect does it have?",
       "options_es": [
-        "El issue queda bloqueado hasta que la pull request se revise",
-        "GitHub cierra por sí solo el issue que se haya referenciado",
+        "El issue se mueve al milestone vinculado a la pull request",
         "El issue se convierte en sub-issue de la pull request",
-        "El issue se mueve al milestone vinculado a la pull request"
+        "GitHub cierra por sí solo el issue que se haya referenciado",
+        "El issue queda bloqueado hasta que la pull request se revise"
       ],
       "options_en": [
-        "The issue is locked until the pull request has been reviewed",
-        "The referenced issue is closed automatically by GitHub",
+        "The issue moves to the milestone attached to the pull request",
         "The issue turns into a sub-issue of the pull request",
-        "The issue moves to the milestone attached to the pull request"
+        "The referenced issue is closed automatically by GitHub",
+        "The issue is locked until the pull request has been reviewed"
       ],
-      "correct_index": 1,
+      "correct_index": 2,
       "explanation_es": "Las palabras clave de cierre en una pull request provocan el cierre automático del issue asociado; no lo bloquean, ni lo convierten en sub-issue, ni lo cambian de milestone.",
       "explanation_en": "Closing keywords in a pull request trigger the automatic closing of the associated issue; they do not lock it, turn it into a sub-issue or change its milestone.",
       "source": "About issues — https://docs.github.com/en/issues/tracking-your-work-with-issues/learning-about-issues/about-issues"
@@ -905,15 +905,15 @@
       "question_en": "Which piece of metadata lets you track an issue toward a date-based target and see progress as that date approaches?",
       "options_es": [
         "Un milestone, que agrupa issues bajo una fecha objetivo concreta",
-        "Una etiqueta, que clasifica el issue dentro del repositorio",
         "Un tipo de issue, que clasifica el trabajo en toda la organización",
-        "Un asignado, que indica quién se responsabiliza del trabajo"
+        "Un asignado, que indica quién se responsabiliza del trabajo",
+        "Una etiqueta, que clasifica el issue dentro del repositorio"
       ],
       "options_en": [
         "A milestone, which groups issues under a fixed target date",
-        "A label, which categorizes issues within the repository",
         "An issue type, which classifies work across the organization",
-        "An assignee, which says who takes responsibility for the work"
+        "An assignee, which says who takes responsibility for the work",
+        "A label, which categorizes issues within the repository"
       ],
       "correct_index": 0,
       "explanation_es": "El milestone vincula el issue a un objetivo con fecha y muestra el progreso a medida que esa fecha llega. Etiquetas, tipos y asignados cumplen otros fines.",
