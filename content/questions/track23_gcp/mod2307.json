@@ -1,0 +1,924 @@
+{
+  "questions": [
+    {
+      "id": "q230701001",
+      "type": "multiple_choice",
+      "skill_id": "sk230701",
+      "question_es": "Un equipo necesita ejecutar un script que haga migraciones de base de datos y termine al acabar, lanzado a mano o con una programación. ¿Qué recurso de Cloud Run encaja?",
+      "question_en": "A team needs to run a script that performs database migrations and exits when done, launched manually or on a schedule. Which Cloud Run resource fits?",
+      "options_es": [
+        "Un service, que responde a peticiones HTTP en un endpoint único y estable",
+        "Un worker pool, que mantiene un proceso siempre activo en segundo plano",
+        "Una instance, que ejecuta una carga singleton de larga duración",
+        "Un job, que ejecuta el trabajo hasta completarlo y luego se detiene"
+      ],
+      "options_en": [
+        "A service, which answers HTTP requests at a unique, stable endpoint",
+        "A worker pool, which keeps a process running in the background nonstop",
+        "An instance, which runs a long-lived singleton workload",
+        "A job, which runs the work until it finishes and then stops"
+      ],
+      "correct_index": 3,
+      "explanation_es": "Un job es el recurso para código que realiza un trabajo y se detiene, y puede ejecutarse a mano o programado. Un service está pensado para atender peticiones HTTP, no para terminar.",
+      "explanation_en": "A job is the resource for code that does its work and then stops, and it can be run manually or on a schedule. A service is meant to answer HTTP requests, not to finish.",
+      "source": "Google Cloud Documentation (https://cloud.google.com/run/docs/overview/what-is-cloud-run)"
+    },
+    {
+      "id": "q230701002",
+      "type": "multiple_choice",
+      "skill_id": "sk230701",
+      "question_es": "Un equipo despliega un consumidor que extrae mensajes de un topic de Kafka. No atiende peticiones entrantes y quiere evitar un endpoint público y gestionar puertos para health checks. ¿Qué recurso de Cloud Run encaja mejor?",
+      "question_en": "A team deploys a consumer that pulls messages from a Kafka topic. It serves no inbound requests, and the team wants to avoid a public endpoint and managing ports for health checks. Which Cloud Run resource fits best?",
+      "options_es": [
+        "Un service, que expone un endpoint HTTPS con balanceo de carga hacia el exterior",
+        "Un worker pool, pensado para cargas en segundo plano que no atienden HTTP",
+        "Un job, que arranca una vez y termina cuando acaba el trabajo",
+        "Una instance, un único entorno singleton de larga duración"
+      ],
+      "options_en": [
+        "A service, which exposes a load-balanced HTTPS endpoint to the outside",
+        "A worker pool, built for background workloads that don't handle HTTP",
+        "A job, which starts once and finishes when the work is done",
+        "An instance, a single long-lived singleton environment"
+      ],
+      "correct_index": 1,
+      "explanation_es": "Un worker pool sirve cargas de segundo plano basadas en pull, como un consumidor de Kafka, sin endpoint público ni puertos de health check. Un service sí necesita atender HTTP.",
+      "explanation_en": "A worker pool serves pull-based background workloads such as a Kafka consumer, with no public endpoint or health-check ports. A service, by contrast, has to handle HTTP.",
+      "source": "Google Cloud Documentation (https://cloud.google.com/run/docs/overview/what-is-cloud-run)"
+    },
+    {
+      "id": "q230701003",
+      "type": "multiple_choice",
+      "skill_id": "sk230701",
+      "question_es": "Se desplegó un service con la imagen my-image:latest. Después alguien sube al registro una imagen distinta con la misma etiqueta :latest, sin desplegar de nuevo. ¿Qué sirve la revisión ya existente?",
+      "question_en": "A service was deployed with the image my-image:latest. Later someone pushes a different image to the registry under the same :latest tag, without redeploying. What does the existing revision serve?",
+      "options_es": [
+        "La imagen nueva, porque la revisión vuelve a resolver la etiqueta cada vez que arranca una instancia",
+        "La imagen original, porque la etiqueta se resolvió a un digest al desplegar",
+        "Ambas imágenes a la vez, repartidas entre sus instancias",
+        "La imagen nueva, pero solo cuando se reinicia la instancia por escalado"
+      ],
+      "options_en": [
+        "The new image, because the revision re-resolves the tag whenever a new instance starts",
+        "The original image, because the tag was resolved to a digest at deploy time",
+        "Both images at once, split across its instances",
+        "The new image, but only when an instance restarts because of scaling"
+      ],
+      "correct_index": 1,
+      "explanation_es": "Al desplegar, la etiqueta se resuelve a un digest concreto y la revisión, que es inmutable, sirve siempre ese digest. Para usar la imagen nueva hay que desplegar una revisión nueva.",
+      "explanation_en": "At deploy time the tag is resolved to a specific digest, and the immutable revision always serves that digest. Using the new image requires deploying a new revision.",
+      "source": "Google Cloud Documentation (https://cloud.google.com/run/docs/deploying)"
+    },
+    {
+      "id": "q230701004",
+      "type": "multiple_choice",
+      "skill_id": "sk230701",
+      "question_es": "Un equipo de operaciones solo cambia el límite de memoria de un service y redespliega, sin tocar la imagen del contenedor. ¿Qué resultado obtiene?",
+      "question_en": "An operations team only changes the memory limit of a service and redeploys, without touching the container image. What is the result?",
+      "options_es": [
+        "Se modifica la revisión actual en el sitio, conservando su identificador",
+        "Se crea una revisión nueva, aunque la imagen no haya cambiado",
+        "No ocurre nada, porque la memoria solo cambia con una imagen nueva",
+        "Se crea un service nuevo con su propio endpoint de run.app"
+      ],
+      "options_en": [
+        "The current revision is modified in place and keeps its identifier",
+        "A new revision is created, even though the image did not change",
+        "Nothing happens, because memory only changes with a new image",
+        "A new service is created with its own run.app endpoint"
+      ],
+      "correct_index": 1,
+      "explanation_es": "Cualquier cambio de configuración genera una revisión nueva, ya que las revisiones son inmutables. No hace falta cambiar la imagen.",
+      "explanation_en": "Any configuration change creates a new revision, since revisions are immutable. The image does not need to change.",
+      "source": "Google Cloud Documentation (https://cloud.google.com/run/docs/deploying)"
+    },
+    {
+      "id": "q230701005",
+      "type": "multiple_choice",
+      "skill_id": "sk230701",
+      "question_es": "Un service usa un contenedor cuyo código guarda estado global que dos peticiones simultáneas no pueden compartir sin corromperse. ¿Qué ajuste de concurrencia conviene?",
+      "question_en": "A service uses a container whose code keeps global state that two simultaneous requests cannot share without corrupting it. Which concurrency setting makes sense?",
+      "options_es": [
+        "Subir el máximo de peticiones simultáneas por instancia al valor permitido",
+        "Mantener el valor por defecto, porque Cloud Run aísla las peticiones",
+        "Desactivar el escalado para que una única instancia atienda todo",
+        "Limitar la concurrencia a una sola petición a la vez por instancia"
+      ],
+      "options_en": [
+        "Raise the maximum concurrent requests per instance to the allowed ceiling",
+        "Keep the default value, since Cloud Run isolates concurrent requests",
+        "Turn off scaling so that a single instance serves everything",
+        "Limit concurrency so each instance receives one request at a time"
+      ],
+      "correct_index": 3,
+      "explanation_es": "Si el contenedor no soporta peticiones paralelas por depender de estado global, se limita la concurrencia a 1. A cambio se necesitan más instancias ante picos.",
+      "explanation_en": "When the container cannot handle parallel requests because of global state, concurrency is limited to 1. The trade-off is that spikes need more instances.",
+      "source": "Google Cloud Documentation (https://cloud.google.com/run/docs/about-concurrency)"
+    },
+    {
+      "id": "q230701006",
+      "type": "multiple_choice",
+      "skill_id": "sk230701",
+      "question_es": "Una aplicación en un service guarda en el disco local las imágenes que suben los usuarios, y tras un escalado hacia dentro los archivos desaparecen. ¿Cómo debería conservarlos?",
+      "question_en": "An application in a service saves user-uploaded images to local disk, and after a scale-in the files are gone. How should it keep them?",
+      "options_es": [
+        "Guardarlos en Cloud Storage o en un sistema de archivos de red (NFS)",
+        "Escribirlos en el overlay del contenedor y fijar instancias mínimas",
+        "Montar el sistema de archivos de la revisión anterior en la nueva",
+        "Guardarlos en memoria compartida entre todas las revisiones del service"
+      ],
+      "options_en": [
+        "Store them in Cloud Storage or on a network file system (NFS) mount",
+        "Keep them in memory shared across the revisions of the service",
+        "Mount the file system of the previous revision into the new revision",
+        "Write them to the container overlay and set minimum instances"
+      ],
+      "correct_index": 0,
+      "explanation_es": "El sistema de archivos de una instancia es un overlay en memoria que no persiste al apagarse el contenedor. Para conservar archivos hay que usar un almacenamiento externo como Cloud Storage o NFS.",
+      "explanation_en": "An instance's file system is an in-memory overlay that does not persist when the container shuts down. Keeping files requires external storage such as Cloud Storage or NFS.",
+      "source": "Google Cloud Documentation (https://cloud.google.com/run/docs/overview/what-is-cloud-run)"
+    },
+    {
+      "id": "q230701007",
+      "type": "multiple_choice",
+      "skill_id": "sk230701",
+      "question_es": "Un equipo quiere desplegar una revisión nueva de un service con poco riesgo: que reciba solo una pequeña parte de las peticiones mientras observa la telemetría, y subir ese porcentaje después. ¿Qué capacidad usa?",
+      "question_en": "A team wants to roll out a new revision of a service with low risk: it should receive only a small share of requests while the team watches telemetry, and the share goes up later. Which capability does it use?",
+      "options_es": [
+        "Un worker pool, que reparte las instancias entre revisiones distintas",
+        "La división del tráfico entre varias revisiones al mismo tiempo",
+        "Instancias mínimas, que mantienen activa la revisión anterior",
+        "El flag --dry-run, que prueba la revisión sin aplicar cambios"
+      ],
+      "options_en": [
+        "A worker pool, which splits instances between different revisions",
+        "Traffic splitting across several revisions at the same time",
+        "Minimum instances, which keep the previous revision active",
+        "The --dry-run flag, which tests the revision without applying changes"
+      ],
+      "correct_index": 1,
+      "explanation_es": "La gestión de tráfico de un service permite un despliegue gradual: repartir las peticiones entre revisiones y aumentar el porcentaje de la nueva. Los worker pools reparten instancias, no tráfico, y no son services.",
+      "explanation_en": "A service's traffic management allows a gradual rollout: split requests among revisions and raise the new one's share. Worker pools split instances rather than traffic, and they are not services.",
+      "source": "Google Cloud Documentation (https://cloud.google.com/run/docs/overview/what-is-cloud-run)"
+    },
+    {
+      "id": "q230701008",
+      "type": "multiple_choice",
+      "skill_id": "sk230701",
+      "question_es": "Un service usa facturación basada en peticiones y tiene un sidecar que recoge métricas también cuando no hay peticiones en curso. ¿Qué ajuste debe hacer el equipo?",
+      "question_en": "A service uses request-based billing and has a sidecar that collects metrics even when no request is in progress. What adjustment should the team make?",
+      "options_es": [
+        "Cambiar la facturación del service a facturación basada en instancia",
+        "Fusionar el sidecar con el contenedor de ingress dentro de una sola imagen",
+        "Poner el sidecar a escuchar en el puerto del contenedor de ingress",
+        "Subir la concurrencia máxima para que el sidecar reciba más CPU"
+      ],
+      "options_en": [
+        "Switch the service's billing setting to instance-based billing",
+        "Merge the sidecar into the ingress container within a single image",
+        "Make the sidecar listen on the ingress container's port",
+        "Raise the maximum concurrency so the sidecar gets more CPU"
+      ],
+      "correct_index": 0,
+      "explanation_es": "Con facturación por petición, los sidecars solo reciben CPU mientras se procesa una petición o arranca el ingress. Para usar CPU fuera de las peticiones hace falta facturación basada en instancia.",
+      "explanation_en": "With request-based billing, sidecars only get CPU while a request is processed or the ingress container starts. Using CPU outside requests requires instance-based billing.",
+      "source": "Google Cloud Documentation (https://cloud.google.com/run/docs/deploying)"
+    },
+    {
+      "id": "q230701009",
+      "type": "multiple_choice",
+      "skill_id": "sk230701",
+      "question_es": "Un service con varias vCPU ejecuta una aplicación de un solo hilo y limitada por CPU. El uso medio de CPU se mantiene bajo, así que el escalado por CPU apenas crea instancias y la latencia sube. ¿Qué conviene hacer?",
+      "question_en": "A multi-vCPU service runs a single-threaded, CPU-bound application. Average CPU utilization stays low, so CPU-based scaling barely creates instances and latency rises. What is a good move?",
+      "options_es": [
+        "Poner las instancias mínimas a cero para que el escalador reaccione antes",
+        "Subir la concurrencia máxima para que cada instancia absorba más",
+        "Añadir más vCPU a cada instancia para repartir la carga entre ellas",
+        "Bajar la concurrencia máxima para que el escalado siga las peticiones"
+      ],
+      "options_en": [
+        "Set minimum instances to zero so the autoscaler reacts sooner",
+        "Raise the maximum concurrency so that each instance absorbs more load",
+        "Add more vCPUs to every instance to spread the load among them",
+        "Lower the maximum concurrency so scaling follows request throughput"
+      ],
+      "correct_index": 3,
+      "explanation_es": "El hilo único satura una vCPU y las demás quedan libres, por lo que la media engaña al escalador por CPU. Bajar la concurrencia fuerza a escalar según las peticiones.",
+      "explanation_en": "The single thread saturates one vCPU while the others idle, so the average misleads the CPU autoscaler. Lowering concurrency forces scaling based on requests.",
+      "source": "Google Cloud Documentation (https://cloud.google.com/run/docs/about-concurrency)"
+    },
+    {
+      "id": "q230701010",
+      "type": "multiple_choice",
+      "skill_id": "sk230701",
+      "question_es": "Un equipo despliega una revisión nueva cuyo contenedor nunca supera su startup probe. ¿Qué hace Cloud Run con esa revisión?",
+      "question_en": "A team deploys a new revision whose container never passes its startup probe. What does Cloud Run do with that revision?",
+      "options_es": [
+        "La da por saludable pasado un tiempo y le envía todo el tráfico",
+        "La elimina y repite el despliegue hasta que arranque",
+        "Reinicia el service entero y devuelve el tráfico a la primera revisión",
+        "La marca como revisión no saludable y no le enruta tráfico"
+      ],
+      "options_en": [
+        "It treats it as healthy after a while and sends it all the traffic",
+        "It deletes it and repeats the deployment until it starts",
+        "It restarts the whole service and returns traffic to the first revision",
+        "It marks it as unhealthy and does not route traffic to it"
+      ],
+      "correct_index": 3,
+      "explanation_es": "El health check del despliegue espera a que pase el startup probe; si falla, la revisión queda marcada como no saludable y no recibe tráfico.",
+      "explanation_en": "The deployment health check waits for the startup probe to pass; if it fails, the revision is marked unhealthy and receives no traffic.",
+      "source": "Google Cloud Documentation (https://cloud.google.com/run/docs/deploying)"
+    },
+    {
+      "id": "q230702001",
+      "type": "multiple_choice",
+      "skill_id": "sk230702",
+      "question_es": "Un equipo va a crear una instancia de Spanner y quiere que sus datos permanezcan en una única región de Google Cloud. ¿Qué elección de la instancia lo determina?",
+      "question_en": "A team is about to create a Spanner instance and wants its data to stay within a single Google Cloud region. Which instance choice determines that?",
+      "options_es": [
+        "La capacidad de cómputo, indicada en nodos o unidades",
+        "La edición, que fija el modelo de precios por niveles",
+        "El esquema de la base, que reparte las filas por regiones",
+        "La configuración de instancia, que define la geografía"
+      ],
+      "options_en": [
+        "The compute capacity, given in nodes or processing units",
+        "The edition, which sets the tier-based pricing model",
+        "The database schema, which spreads rows across regions",
+        "The instance configuration, which fixes the geography"
+      ],
+      "correct_index": 3,
+      "explanation_es": "La configuración de instancia define la ubicación geográfica y la topología de replicación; la edición solo afecta a capacidades y precio.",
+      "explanation_en": "The instance configuration defines geographic placement and replication topology; the edition only affects capabilities and pricing.",
+      "source": "Google Cloud Documentation (https://cloud.google.com/spanner/docs/instances)"
+    },
+    {
+      "id": "q230702002",
+      "type": "multiple_choice",
+      "skill_id": "sk230702",
+      "question_es": "¿Cómo se reparten los recursos en una configuración dual-region de Spanner?",
+      "question_en": "How are resources laid out in a Spanner dual-region configuration?",
+      "options_es": [
+        "En dos regiones distintas, ambas del mismo país",
+        "En una única región de Google Cloud, sin réplicas",
+        "En varias regiones repartidas por distintos países",
+        "En dos zonas de disponibilidad de una región"
+      ],
+      "options_en": [
+        "Across two different regions within a single country",
+        "Within one Google Cloud region, with no replication",
+        "Across several regions spread over different countries",
+        "Across two availability zones within a single region"
+      ],
+      "correct_index": 0,
+      "explanation_es": "Dual-region abarca dos regiones de un solo país; regional se queda en una región y multi-region usa varias.",
+      "explanation_en": "Dual-region spans two regions in one country; regional stays in one region and multi-region uses several.",
+      "source": "Google Cloud Documentation (https://cloud.google.com/spanner/docs/instances)"
+    },
+    {
+      "id": "q230702003",
+      "type": "multiple_choice",
+      "skill_id": "sk230702",
+      "question_es": "Un equipo quiere una instancia de Spanner más pequeña que un nodo completo para un entorno de pruebas. ¿Cómo debe indicar su capacidad de cómputo?",
+      "question_en": "A team wants a Spanner instance smaller than a full node for a test environment. How must it specify the compute capacity?",
+      "options_es": [
+        "En nodos con decimales, por ejemplo medio nodo",
+        "En nodos enteros, y Spanner ajusta el tamaño al crearla",
+        "En unidades de procesamiento, no en nodos completos",
+        "En vCPU, indicando el número exacto de núcleos"
+      ],
+      "options_en": [
+        "In fractional nodes, such as half of a node",
+        "In whole nodes, and Spanner adjusts the size at creation",
+        "In processing units, rather than in whole nodes",
+        "In vCPUs, stating the exact number of cores"
+      ],
+      "correct_index": 2,
+      "explanation_es": "Por debajo de un nodo solo se pueden usar unidades de procesamiento; por encima, nodos y unidades son equivalentes.",
+      "explanation_en": "Below one node only processing units can be used; above that, nodes and processing units are interchangeable.",
+      "source": "Google Cloud Documentation (https://cloud.google.com/spanner/docs/instances)"
+    },
+    {
+      "id": "q230702004",
+      "type": "multiple_choice",
+      "skill_id": "sk230702",
+      "question_es": "Un equipo quiere ahorrar costes deteniendo su instancia de Spanner cada noche y reiniciándola por la mañana. ¿Qué debe saber?",
+      "question_en": "A team wants to save money by stopping its Spanner instance every night and restarting it each morning. What should it know?",
+      "options_es": [
+        "Puede pausarla con gcloud y sus datos se conservan intactos",
+        "Spanner no deja detenerla ni reiniciarla: es administrado",
+        "Debe reiniciarla a mano cada noche para liberar recursos",
+        "Puede detenerla desde la consola durante las horas valle"
+      ],
+      "options_en": [
+        "It can pause it with gcloud and the data is kept",
+        "Spanner offers no stop or restart, being fully managed",
+        "It must restart it by hand so it releases its resources",
+        "It can stop it from the console during off-peak hours"
+      ],
+      "correct_index": 1,
+      "explanation_es": "Spanner es un servicio totalmente administrado que gestiona y reinicia sus procesos sin tiempo de inactividad, por lo que no ofrece detener ni reiniciar instancias.",
+      "explanation_en": "Spanner is fully managed and handles and restarts its own processes with zero downtime, so it provides no way to stop or restart an instance.",
+      "source": "Google Cloud Documentation (https://cloud.google.com/spanner/docs/instances)"
+    },
+    {
+      "id": "q230702005",
+      "type": "multiple_choice",
+      "skill_id": "sk230702",
+      "question_es": "Una tabla usa un entero autoincremental como clave primaria y las inserciones masivas saturan un solo servidor. ¿Qué cambio reparte mejor la carga?",
+      "question_en": "A table uses an auto-incrementing integer as its primary key and bulk inserts overload a single server. Which change spreads the load best?",
+      "options_es": [
+        "Usar un UUID versión 1, que lleva la marca de tiempo arriba",
+        "Añadir nodos a la instancia para que absorba las inserciones",
+        "Quitar la clave primaria para no ordenar las filas",
+        "Invertir los bits de los valores secuenciales de la clave"
+      ],
+      "options_en": [
+        "Use a version 1 UUID, which carries the timestamp up front",
+        "Add nodes to the instance so it can absorb the inserts",
+        "Drop the primary key so rows are no longer sorted",
+        "Bit-reverse the sequential values that form the key"
+      ],
+      "correct_index": 3,
+      "explanation_es": "Spanner reparte datos por rangos de clave, así que una clave creciente envía todo al final del rango; invertir bits, usar UUID v4 o un hash dispersa las escrituras.",
+      "explanation_en": "Spanner splits data by key range, so an increasing key sends everything to the end of the range; bit-reversing, a v4 UUID or a hash disperses the writes.",
+      "source": "Google Cloud Documentation (https://cloud.google.com/spanner/docs/schema-and-data-model)"
+    },
+    {
+      "id": "q230702006",
+      "type": "multiple_choice",
+      "skill_id": "sk230702",
+      "question_es": "En una base de datos GoogleSQL, ¿qué ocurre con una tabla definida sin ninguna columna de clave primaria?",
+      "question_en": "In a GoogleSQL database, what happens with a table defined without any primary key column?",
+      "options_es": [
+        "Spanner la rechaza: toda tabla necesita clave",
+        "Solo puede almacenar una única fila en total",
+        "Spanner crea una clave oculta por fila",
+        "Solo admite lecturas por rango, nunca puntuales"
+      ],
+      "options_en": [
+        "Spanner rejects it, as every table requires a primary key",
+        "It can hold just a single row in the entire table",
+        "Spanner creates a hidden key for every new row",
+        "It supports only range reads, never point lookups"
+      ],
+      "correct_index": 1,
+      "explanation_es": "Una tabla sin columnas de clave primaria solo puede tener una fila, y esto solo es posible en bases con dialecto GoogleSQL.",
+      "explanation_en": "A table without primary key columns can hold only one row, and that is possible only in GoogleSQL-dialect databases.",
+      "source": "Google Cloud Documentation (https://cloud.google.com/spanner/docs/schema-and-data-model)"
+    },
+    {
+      "id": "q230702007",
+      "type": "multiple_choice",
+      "skill_id": "sk230702",
+      "question_es": "Una aplicación consulta casi siempre todas las facturas de un cliente. Hoy Customers e Invoices son tablas independientes. ¿Cómo mejora el rendimiento?",
+      "question_en": "An application almost always fetches every invoice for a customer. Today Customers and Invoices are independent tables. How can performance improve?",
+      "options_es": [
+        "Declarando Invoices como tabla raíz, situada junto a Customers",
+        "Añadiendo una clave foránea de Invoices hacia Customers",
+        "Declarando Invoices como tabla hija intercalada de Customers",
+        "Copiando los datos del cliente en cada fila de Invoices"
+      ],
+      "options_en": [
+        "Declaring Invoices as a root table placed next to Customers",
+        "Adding a foreign key from Invoices to Customers",
+        "Declaring Invoices as an interleaved child of Customers",
+        "Copying the customer data into every row of Invoices"
+      ],
+      "correct_index": 2,
+      "explanation_es": "El intercalado guarda físicamente las facturas junto a su cliente; una clave foránea no implica colocación conjunta y las tablas raíz no tienen relación de localidad.",
+      "explanation_en": "Interleaving stores invoices physically next to their customer; a foreign key implies no co-location and root tables have no locality relationship.",
+      "source": "Google Cloud Documentation (https://cloud.google.com/spanner/docs/schema-and-data-model)"
+    },
+    {
+      "id": "q230702008",
+      "type": "multiple_choice",
+      "skill_id": "sk230702",
+      "question_es": "¿Qué requisito cumple la clave primaria de una tabla hija intercalada?",
+      "question_en": "What requirement does the primary key of an interleaved child table meet?",
+      "options_es": [
+        "Es una sola columna UUID, independiente de la del padre",
+        "Contiene las columnas de la clave del padre, en cualquier orden",
+        "Es compuesta e incluye la clave del padre, en el mismo orden",
+        "Coincide solo con la última columna de la clave del padre"
+      ],
+      "options_en": [
+        "It is a single UUID column, fully independent of the parent's",
+        "It holds the parent's key columns, in any order",
+        "It is composite and has the parent's key, in the same order",
+        "It matches only the last column of the parent's key"
+      ],
+      "correct_index": 2,
+      "explanation_es": "La clave de la hija debe ser compuesta y empezar por todos los componentes de la clave del padre, en su orden, más columnas propias.",
+      "explanation_en": "The child key must be composite and begin with every component of the parent's key, in order, plus columns of its own.",
+      "source": "Google Cloud Documentation (https://cloud.google.com/spanner/docs/schema-and-data-model)"
+    },
+    {
+      "id": "q230702009",
+      "type": "multiple_choice",
+      "skill_id": "sk230702",
+      "question_es": "Un equipo declaró Albums como hija intercalada de Singers y ahora quiere que sean independientes. ¿Qué debe hacer?",
+      "question_en": "A team declared Albums as an interleaved child of Singers and now wants them independent. What must it do?",
+      "options_es": [
+        "Cambiar la tabla a no intercalada desde la consola, sin mover datos",
+        "Quitar la cláusula de intercalado con un cambio de esquema",
+        "Borrar la tabla padre para que las hijas pasen a ser tablas raíz",
+        "Recrear la tabla sin intercalar y migrar sus datos a la nueva"
+      ],
+      "options_en": [
+        "Switch the table to non-interleaved from the console, moving no data",
+        "Remove the interleave clause with a schema change",
+        "Delete the parent table so the children become root tables",
+        "Recreate the table without interleaving and migrate its data"
+      ],
+      "correct_index": 3,
+      "explanation_es": "El intercalado es permanente y no se puede deshacer: hay que crear la tabla otra vez y migrar sus datos.",
+      "explanation_en": "Interleaving is permanent and cannot be undone: the table has to be created again and its data migrated.",
+      "source": "Google Cloud Documentation (https://cloud.google.com/spanner/docs/schema-and-data-model)"
+    },
+    {
+      "id": "q230702010",
+      "type": "multiple_choice",
+      "skill_id": "sk230702",
+      "question_es": "Albums se declara INTERLEAVE IN PARENT Singers, sin la anotación ON DELETE CASCADE. Un desarrollador intenta borrar un Singers que aún tiene Albums. ¿Qué debe ocurrir?",
+      "question_en": "Albums is declared INTERLEAVE IN PARENT Singers, without the ON DELETE CASCADE annotation. A developer tries to delete a Singers row that still has Albums. What must happen?",
+      "options_es": [
+        "Las filas hijas se borran solas junto con la del padre",
+        "Hay que borrar antes las hijas para poder borrar al padre",
+        "Las filas hijas se conservan y pasan a ser huérfanas",
+        "Las filas hijas se mueven a una tabla raíz de forma silenciosa"
+      ],
+      "options_en": [
+        "The child rows are deleted along with the parent row",
+        "The child rows must go first, before the parent row",
+        "The child rows are kept and become orphans",
+        "The child rows are quietly moved to a root table"
+      ],
+      "correct_index": 1,
+      "explanation_es": "Sin CASCADE (o con NO ACTION) las filas hijas deben eliminarse antes que la fila padre; el borrado automático solo ocurre con ON DELETE CASCADE.",
+      "explanation_en": "Without CASCADE (or with NO ACTION) child rows must be removed before the parent row; automatic deletion happens only with ON DELETE CASCADE.",
+      "source": "Google Cloud Documentation (https://cloud.google.com/spanner/docs/schema-and-data-model)"
+    },
+    {
+      "id": "q230703001",
+      "type": "multiple_choice",
+      "skill_id": "sk230703",
+      "question_es": "Un administrador elimina una VM de un MIG con una acción ajena al grupo, no iniciada por el MIG. ¿Qué hace el grupo?",
+      "question_en": "An administrator deletes a VM from a MIG through an action the MIG did not initiate. What does the group do?",
+      "options_es": [
+        "Reduce el tamaño objetivo del grupo y no crea ninguna instancia nueva",
+        "Crea una VM con un nombre distinto y la plantilla más reciente del proyecto",
+        "Deja el grupo con una VM menos hasta que alguien lo redimensione a mano",
+        "Recrea la VM con el mismo nombre y la misma plantilla que ya usaba antes"
+      ],
+      "options_en": [
+        "It lowers the group's target size and creates no new instance",
+        "It creates a VM with a different name from the project's newest template",
+        "It leaves the group one VM short until someone resizes it by hand",
+        "It recreates the VM with the same name and the template it already used"
+      ],
+      "correct_index": 3,
+      "explanation_es": "Si una VM se elimina por una acción que no inició el MIG, el grupo la recrea con su configuración original: mismo nombre y misma plantilla, para que retome su trabajo.",
+      "explanation_en": "When a VM is deleted by an action the MIG didn't start, the group recreates it from its original configuration: same name and same template, so it can resume its work.",
+      "source": "Google Cloud Documentation (https://cloud.google.com/compute/docs/instance-groups)"
+    },
+    {
+      "id": "q230703002",
+      "type": "multiple_choice",
+      "skill_id": "sk230703",
+      "question_es": "Una app se cuelga en una VM de un MIG cuyo único health check es el del balanceador de carga. ¿Qué ocurre con esa VM?",
+      "question_en": "An app freezes on a VM in a MIG whose only health check is the load balancer's. What happens to that VM?",
+      "options_es": [
+        "El MIG la detiene y espera a que un administrador la reinicie a mano",
+        "El MIG la recrea al instante porque el balanceador la marca como UNHEALTHY",
+        "Deja de recibir tráfico, pero Compute Engine no la recrea por ese motivo",
+        "El balanceador la quita del grupo y el autoscaler reduce el tamaño objetivo"
+      ],
+      "options_en": [
+        "The MIG stops it and waits for an administrator to restart it by hand",
+        "The MIG recreates it instantly because the load balancer flags it UNHEALTHY",
+        "It stops receiving traffic, but Compute Engine does not recreate it for that reason",
+        "The load balancer removes it from the group and the autoscaler shrinks the target size"
+      ],
+      "correct_index": 2,
+      "explanation_es": "Los health checks del balanceador solo desvían el tráfico; quien provoca la recreación es el health check de autohealing del MIG.",
+      "explanation_en": "Load balancing health checks only steer traffic away; recreating the VM is the job of the MIG's own autohealing health check.",
+      "source": "Google Cloud Documentation (https://cloud.google.com/compute/docs/instance-groups)"
+    },
+    {
+      "id": "q230703003",
+      "type": "multiple_choice",
+      "skill_id": "sk230703",
+      "question_es": "Un equipo necesita cambiar el tipo de máquina de una instance template que ya usan varios MIG. ¿Cómo debe proceder?",
+      "question_en": "A team needs to change the machine type of an instance template that several MIGs already use. How should it proceed?",
+      "options_es": [
+        "Editar la plantilla existente desde la consola y guardar el cambio en el sitio",
+        "Pausar el MIG, modificar la plantilla y reanudar el grupo para que la adopte",
+        "Ejecutar un comando de parche sobre la plantilla para ese campo",
+        "Crear otra plantilla a partir de la existente con ese cambio ya aplicado"
+      ],
+      "options_en": [
+        "Edit the existing template in the console and save the change in place",
+        "Pause the MIG, modify the template, and resume the group so it picks it up",
+        "Run a patch command against the template to replace that single field",
+        "Create a new template based on the existing one with the change applied"
+      ],
+      "correct_index": 3,
+      "explanation_es": "Una instance template no se puede actualizar tras crearse, así que se crea una nueva basada en la existente con la modificación.",
+      "explanation_en": "An instance template can't be updated after creation, so you create a new one based on the existing template with the modification.",
+      "source": "Google Cloud Documentation (https://cloud.google.com/compute/docs/instance-templates)"
+    },
+    {
+      "id": "q230703004",
+      "type": "multiple_choice",
+      "skill_id": "sk230703",
+      "question_es": "¿Por qué se recomienda indicar una instance template por su ID y no por su nombre?",
+      "question_en": "Why is it recommended to specify an instance template by its ID rather than by its name?",
+      "options_es": [
+        "Porque el ID acorta la URL y permite omitir el proyecto y la región al crear el MIG",
+        "Porque la API solo acepta el ID cuando la plantilla se usa para crear un MIG",
+        "Porque el nombre cambia solo cada vez que se crea una versión nueva de la plantilla",
+        "Porque un ID no se puede reutilizar y un nombre sí, y apunta siempre a lo mismo"
+      ],
+      "options_en": [
+        "Because the ID shortens the URL and lets you leave out the project and region",
+        "Because the API only accepts the ID when the template is used to create a MIG",
+        "Because the name changes by itself each time a new version of the template is made",
+        "Because an ID can't be reused the way a name can, so it always means one template"
+      ],
+      "correct_index": 3,
+      "explanation_es": "Los nombres pueden reutilizarse y los ID no, de modo que el ID ayuda a asegurar que los recursos se crean con las propiedades que se pretenden.",
+      "explanation_en": "Names can be reused but IDs can't, so the ID helps ensure the resources are created with the properties you intend.",
+      "source": "Google Cloud Documentation (https://cloud.google.com/compute/docs/instance-templates)"
+    },
+    {
+      "id": "q230703005",
+      "type": "multiple_choice",
+      "skill_id": "sk230703",
+      "question_es": "Un equipo despliega cada MIG en su propia región, sin reutilizar plantillas entre regiones, y quiere que un fallo de hardware en una no afecte a las demás regiones. ¿Qué plantilla le conviene?",
+      "question_en": "A team deploys each MIG in its own region, with no template reuse across regions, and wants a hardware fault in one region not to affect the other regions. Which template suits it?",
+      "options_es": [
+        "Una regional, porque limita los errores de hardware a su región",
+        "Cualquiera de las dos, porque ambos tipos aíslan los errores de hardware igual",
+        "Una global, porque se puede reutilizar en cualquier región",
+        "Una global, porque replica la plantilla en todas las regiones a la vez"
+      ],
+      "options_en": [
+        "A regional one, because it confines hardware errors to its region",
+        "Either one, because both types isolate hardware errors equally",
+        "A global one, because it can be reused in any region",
+        "A global one, because it replicates the template to every region at once"
+      ],
+      "correct_index": 0,
+      "explanation_es": "Con una plantilla regional los errores de hardware quedan aislados en su región; con una global pueden afectar a cualquier región donde se use.",
+      "explanation_en": "With a regional template, hardware errors stay isolated to its region; with a global one they can affect any region where it is used.",
+      "source": "Google Cloud Documentation (https://cloud.google.com/compute/docs/instance-templates)"
+    },
+    {
+      "id": "q230703006",
+      "type": "multiple_choice",
+      "skill_id": "sk230703",
+      "question_es": "Una instance template incluye un Persistent Disk de solo lectura que existe en una zona concreta. Un equipo intenta usarla en otra zona. ¿Qué ocurre?",
+      "question_en": "An instance template includes a read-only Persistent Disk that exists in one specific zone. A team tries to use it in another zone. What happens?",
+      "options_es": [
+        "No puede, porque ese disco restringe la plantilla a la zona donde existe",
+        "Funciona, porque Compute Engine copia el disco a la zona nueva al crear la VM",
+        "Funciona, pero la VM se crea sin ese disco y sin avisar al equipo",
+        "No puede, porque las plantillas con discos solo se usan en un MIG regional"
+      ],
+      "options_en": [
+        "It can't, because that disk restricts the template to the zone where it exists",
+        "It works, because Compute Engine copies the disk to the new zone when creating the VM",
+        "It works, but the VM is created without that disk and with no warning",
+        "It can't, because templates with disks can only be used in a regional MIG"
+      ],
+      "correct_index": 0,
+      "explanation_es": "Un recurso zonal dentro de la plantilla la limita a esa zona, porque el disco solo existe allí.",
+      "explanation_en": "A zonal resource inside the template restricts it to that zone, because the disk exists only there.",
+      "source": "Google Cloud Documentation (https://cloud.google.com/compute/docs/instance-templates)"
+    },
+    {
+      "id": "q230703007",
+      "type": "multiple_choice",
+      "skill_id": "sk230703",
+      "question_es": "Una política de autoscaling tiene tres señales: la de CPU recomienda 5 VMs, la de capacidad del balanceador 8 y una métrica de Cloud Monitoring 6. ¿Qué tamaño recomendado fija el autoscaler?",
+      "question_en": "An autoscaling policy has three signals: CPU recommends 5 VMs, load balancing capacity recommends 8, and a Cloud Monitoring metric recommends 6. What recommended size does the autoscaler set?",
+      "options_es": [
+        "5 VMs, el valor más bajo, para minimizar el coste del grupo",
+        "6 VMs, el valor intermedio, como equilibrio entre las tres señales",
+        "8 VMs, el valor más alto de todos los que calculan las señales",
+        "19 VMs, la suma, porque cada señal aporta su propia capacidad"
+      ],
+      "options_en": [
+        "5 VMs, the lowest value, to minimize the group's cost",
+        "6 VMs, the middle value, as a balance between the three signals",
+        "8 VMs, the highest of the values the signals calculate",
+        "19 VMs, the sum, since each signal contributes its own capacity"
+      ],
+      "correct_index": 2,
+      "explanation_es": "Con varias señales, el autoscaler calcula el número de VMs de cada una y toma el mayor, así que el tamaño recomendado es 8.",
+      "explanation_en": "With several signals, the autoscaler computes the VM count for each and takes the largest, so the recommended size is 8.",
+      "source": "Google Cloud Documentation (https://cloud.google.com/compute/docs/autoscaler)"
+    },
+    {
+      "id": "q230703008",
+      "type": "multiple_choice",
+      "skill_id": "sk230703",
+      "question_es": "Un equipo quiere que su MIG escale a cero instancias sin carga. Fija minNumReplicas en 0, pero su única señal es average CPU utilization. ¿Qué pasará?",
+      "question_en": "A team wants its MIG to scale in to zero instances when there is no load. It sets minNumReplicas to 0, but its only signal is average CPU utilization. What will happen?",
+      "options_es": [
+        "El grupo llegará a cero en cuanto la CPU media caiga a cero",
+        "El grupo no podrá escalar a cero mientras use esa señal de CPU",
+        "El grupo llegará a cero si se añade una programación activa",
+        "El grupo llegará a cero solo fuera del horario de sus programaciones"
+      ],
+      "options_en": [
+        "The group will reach zero as soon as average CPU utilization drops to zero",
+        "The group can't scale in to zero while it relies on that CPU signal",
+        "The group will reach zero if an active schedule is added to the policy",
+        "The group will reach zero only outside the hours of its schedules"
+      ],
+      "correct_index": 1,
+      "explanation_es": "Las señales de CPU media, capacidad del balanceador y métricas por instancia impiden escalar a cero, aunque el mínimo sea 0.",
+      "explanation_en": "Average CPU, load balancing capacity, and per-instance metrics prevent scaling in to zero, even with a minimum of 0.",
+      "source": "Google Cloud Documentation (https://cloud.google.com/compute/docs/autoscaler)"
+    },
+    {
+      "id": "q230703009",
+      "type": "multiple_choice",
+      "skill_id": "sk230703",
+      "question_es": "Tras un pico, la carga de un MIG baja de golpe, pero el autoscaler tarda en eliminar VMs. ¿Qué explica el retraso?",
+      "question_en": "After a spike, a MIG's load drops sharply, but the autoscaler is slow to delete VMs. What explains the delay?",
+      "options_es": [
+        "Espera a que acabe el periodo de inicialización de las VMs que arrancaron",
+        "Mantiene capacidad para el pico visto durante el periodo de estabilización",
+        "Solo elimina VMs cuando el administrador confirma la reducción en la consola",
+        "Ignora los datos de uso de todas las instancias hasta que la carga suba"
+      ],
+      "options_en": [
+        "It waits for the initialization period of the VMs that just started",
+        "It keeps capacity for the peak it saw during the stabilization period",
+        "It only deletes VMs once an administrator confirms the reduction in the console",
+        "It ignores usage data from every instance until the load rises again"
+      ],
+      "correct_index": 1,
+      "explanation_es": "El periodo de estabilización solo se aplica a la reducción: el autoscaler borra VMs cuando hay capacidad suficiente para el pico observado, lo que parece un retraso.",
+      "explanation_en": "The stabilization period applies only to scale-in: the autoscaler deletes VMs once capacity suffices for the observed peak, which can look like a delay.",
+      "source": "Google Cloud Documentation (https://cloud.google.com/compute/docs/autoscaler)"
+    },
+    {
+      "id": "q230703010",
+      "type": "multiple_choice",
+      "skill_id": "sk230703",
+      "question_es": "Un equipo fija un periodo de inicialización mucho más largo de lo que tarda realmente su app en arrancar. ¿Qué riesgo introduce?",
+      "question_en": "A team sets an initialization period much longer than the time its app really takes to start. What risk does that create?",
+      "options_es": [
+        "Que el autoscaler elimine VMs demasiado pronto al ignorar el uso en la reducción",
+        "Que el autoscaler cree VMs de sobra al contar dos veces la carga de las nuevas",
+        "Que el autoscaler descarte datos de uso válidos y tarde más en ampliar el grupo",
+        "Que el autoscaler deje de aplicar la estabilización y reduzca el grupo sin demora"
+      ],
+      "options_en": [
+        "The autoscaler deletes VMs too early by ignoring usage during scale-in",
+        "The autoscaler creates extra VMs by counting the new VMs' load twice",
+        "The autoscaler discards valid usage data, which delays scaling out the group",
+        "The autoscaler stops applying stabilization and shrinks the group with no delay"
+      ],
+      "correct_index": 2,
+      "explanation_es": "Durante el periodo de inicialización se ignoran los datos de las instancias al decidir ampliar; si es excesivo, se descartan datos legítimos y se subestima el tamaño necesario.",
+      "explanation_en": "Usage data from initializing instances is ignored for scale-out decisions; if the period is excessive, legitimate data is discarded and the needed size is underestimated.",
+      "source": "Google Cloud Documentation (https://cloud.google.com/compute/docs/autoscaler)"
+    },
+    {
+      "id": "q230704001",
+      "type": "multiple_choice",
+      "skill_id": "sk230704",
+      "question_es": "Un equipo quiere conservar una copia de un disco incluso después de eliminar el disco de origen. ¿Qué tipo de copia le sirve?",
+      "question_en": "A team wants to keep a backup of a disk even after the source disk itself is deleted. Which kind of backup fits?",
+      "options_es": [
+        "Un instant snapshot, guardado en la misma zona que el disco de origen",
+        "Un instant snapshot con calendario, conservado por más tiempo",
+        "Una instantánea estándar o de archivo, independiente del disco",
+        "Un instant snapshot replicado en varias regiones del mundo"
+      ],
+      "options_en": [
+        "An instant snapshot, stored in the same zone as the disk",
+        "A scheduled instant snapshot, kept for a longer period",
+        "A standard or archive snapshot, independent of the disk",
+        "An instant snapshot replicated across several world regions"
+      ],
+      "correct_index": 2,
+      "explanation_es": "El instant snapshot solo existe mientras exista el disco de origen; las instantáneas estándar y de archivo sobreviven a su borrado.",
+      "explanation_en": "An instant snapshot only exists until its source disk is deleted, whereas standard and archive snapshots outlive the disk.",
+      "source": "Google Cloud Documentation (https://cloud.google.com/compute/docs/disks/snapshots)"
+    },
+    {
+      "id": "q230704002",
+      "type": "multiple_choice",
+      "skill_id": "sk230704",
+      "question_es": "Una base de datos corre sobre un volumen Hyperdisk con espacio de sobra, pero necesita más rendimiento. ¿Qué puede hacer el equipo?",
+      "question_en": "A database runs on a Hyperdisk volume with plenty of free space but needs more performance. What can the team do?",
+      "options_es": [
+        "Ampliar la capacidad del volumen hasta lograr el rendimiento deseado",
+        "Subir el rendimiento aprovisionado del volumen sin modificar su tamaño",
+        "Pasar el volumen a Persistent Disk, con más IOPS y throughput que Hyperdisk",
+        "Usar Local SSD como disco de arranque para ganar velocidad de lectura"
+      ],
+      "options_en": [
+        "Grow the volume capacity until it reaches the performance it needs",
+        "Raise the provisioned performance without changing the volume size",
+        "Move the volume to Persistent Disk, which has higher IOPS and throughput",
+        "Use Local SSD as the boot volume to gain extra read speed"
+      ],
+      "correct_index": 1,
+      "explanation_es": "En Hyperdisk el rendimiento es independiente de la capacidad, así que se ajusta por separado; en Persistent Disk sí habría que agrandar el disco.",
+      "explanation_en": "Hyperdisk performance is independent of capacity, so it can be tuned on its own; only with Persistent Disk would you need to enlarge the volume.",
+      "source": "Google Cloud Documentation (https://cloud.google.com/compute/docs/disks)"
+    },
+    {
+      "id": "q230704003",
+      "type": "multiple_choice",
+      "skill_id": "sk230704",
+      "question_es": "Una empresa debe crear una VM en una serie de máquinas que no admite Hyperdisk y necesita un volumen de arranque. ¿Qué almacenamiento elige?",
+      "question_en": "A company must create a VM on a machine series that doesn't support Hyperdisk, and it needs a boot volume. Which storage should it choose?",
+      "options_es": [
+        "Local SSD, porque ofrece el mejor rendimiento entre todo el almacenamiento",
+        "Persistent Disk, el almacenamiento duradero que sí admite la serie",
+        "Un RAM disk montado en la memoria de la propia VM",
+        "Hyperdisk igualmente, habilitándolo en esa serie de máquinas"
+      ],
+      "options_en": [
+        "Local SSD, because it gives the best performance of all block storage",
+        "Persistent Disk, as the durable storage the series does support",
+        "A RAM disk mounted in the memory of the VM itself",
+        "Hyperdisk anyway, by enabling it on that machine series"
+      ],
+      "correct_index": 1,
+      "explanation_es": "El arranque exige almacenamiento duradero y, si la serie no soporta Hyperdisk, la opción es Persistent Disk. Local SSD es temporal y no sirve de volumen de arranque.",
+      "explanation_en": "A boot volume needs durable storage, and when the series lacks Hyperdisk support the answer is Persistent Disk. Local SSD is temporary and can't be a boot volume.",
+      "source": "Google Cloud Documentation (https://cloud.google.com/compute/docs/disks)"
+    },
+    {
+      "id": "q230704004",
+      "type": "multiple_choice",
+      "skill_id": "sk230704",
+      "question_es": "Un administrador borra una instantánea del medio de una cadena incremental. ¿Qué pasa con los datos que las instantáneas posteriores aún necesitan?",
+      "question_en": "An administrator deletes a snapshot from the middle of an incremental chain. What happens to the data that later snapshots still need?",
+      "options_es": [
+        "Pasan a la siguiente instantánea, que aumenta su tamaño al absorberlos",
+        "Se pierden, y las instantáneas posteriores dejan de poder restaurarse del todo",
+        "Se copian a una instantánea nueva que captura todo el disco",
+        "Se conservan en el disco de origen, fuera de cualquier instantánea"
+      ],
+      "options_en": [
+        "They move into the next snapshot, which grows in size as a result",
+        "They are lost, and the later snapshots can no longer be restored",
+        "They are copied into a brand new snapshot that captures the whole disk",
+        "They are kept on the source disk, outside of any snapshot"
+      ],
+      "correct_index": 0,
+      "explanation_es": "Compute Engine traslada a la siguiente instantánea lo imprescindible para restaurar las demás, por eso esta crece, y descarta el resto.",
+      "explanation_en": "Compute Engine moves whatever the other snapshots need to restore into the next snapshot, which is why it grows, and discards the rest.",
+      "source": "Google Cloud Documentation (https://cloud.google.com/compute/docs/disks/snapshots)"
+    },
+    {
+      "id": "q230704005",
+      "type": "multiple_choice",
+      "skill_id": "sk230704",
+      "question_es": "Al revisar la consola, un técnico ve una instantánea estándar con tamaño de cero bytes. ¿Qué indica?",
+      "question_en": "While reviewing the console, a technician sees a standard snapshot whose size is zero bytes. What does it indicate?",
+      "options_es": [
+        "Que el disco de origen está vacío y no había nada que copiar",
+        "Que no cambió ningún dato desde la instantánea anterior",
+        "Que la copia falló y hay que repetir la instantánea",
+        "Que la instantánea quedó almacenada en otra región distinta"
+      ],
+      "options_en": [
+        "That the source disk is empty and there was nothing to copy",
+        "That nothing changed since the previous snapshot was taken",
+        "That the backup failed and the snapshot must be taken again",
+        "That the snapshot ended up stored in a different region"
+      ],
+      "correct_index": 1,
+      "explanation_es": "El tamaño refleja lo que cambió desde la instantánea previa; cero significa que nada cambió, no que el disco esté vacío ni que haya un error.",
+      "explanation_en": "Size reflects what changed since the previous snapshot; zero means nothing changed, not that the disk is empty or that something went wrong.",
+      "source": "Google Cloud Documentation (https://cloud.google.com/compute/docs/disks/snapshots)"
+    },
+    {
+      "id": "q230704006",
+      "type": "multiple_choice",
+      "skill_id": "sk230704",
+      "question_es": "El sistema de archivos de una VM informa de poco espacio usado, pero sus instantáneas ocupan bastante más. ¿Qué buena práctica ayuda a evitarlo?",
+      "question_en": "A VM's file system reports little used space, yet its snapshots are much bigger. Which best practice helps avoid this?",
+      "options_es": [
+        "Habilitar la opción discard o ejecutar fstrim sobre el disco",
+        "Eliminar todas las instantáneas anteriores antes de crear otra",
+        "Reducir el tamaño aprovisionado del disco al uso real",
+        "Cambiar las instantáneas estándar por instantáneas de archivo"
+      ],
+      "options_en": [
+        "Enable the discard option or run fstrim on the affected disk",
+        "Delete all earlier snapshots before taking a new one",
+        "Shrink the provisioned size of the disk to match its real usage",
+        "Switch from standard snapshots to archive snapshots"
+      ],
+      "correct_index": 0,
+      "explanation_es": "Las instantáneas capturan lo escrito y no descartado; con discard o fstrim los archivos borrados dejan de contar en la copia.",
+      "explanation_en": "Snapshots capture what was written and not discarded; with discard or fstrim, deleted files stop being counted in the backup.",
+      "source": "Google Cloud Documentation (https://cloud.google.com/compute/docs/disks/snapshots)"
+    },
+    {
+      "id": "q230704007",
+      "type": "multiple_choice",
+      "skill_id": "sk230704",
+      "question_es": "Una app no está desplegada en ninguna multirregión y el equipo prioriza bajar los costes de red por encima de la alta disponibilidad de sus instantáneas. ¿Dónde debe guardarlas?",
+      "question_en": "An app isn't deployed in any multi-region, and the team prioritizes low networking costs over high snapshot availability. Where should it store its snapshots?",
+      "options_es": [
+        "En una ubicación multirregional, por ser más barata",
+        "En la misma región donde se aloja el disco de origen",
+        "En una región distinta a la del disco, por seguridad",
+        "En cualquier región, pues el acceso entre regiones no cuesta"
+      ],
+      "options_en": [
+        "In a multi-regional location, since it is the cheapest",
+        "In the same region where the source disk is located",
+        "In a region different from the disk's, for safety",
+        "In any region, since cross-region access costs nothing"
+      ],
+      "correct_index": 1,
+      "explanation_es": "Guardar la instantánea en la región del disco evita cargos de red al crearla y restaurarla; el acceso desde otra región sí los genera.",
+      "explanation_en": "Storing the snapshot in the disk's own region avoids network charges when creating and restoring it; access from another region does incur them.",
+      "source": "Google Cloud Documentation (https://cloud.google.com/compute/docs/disks/snapshots)"
+    },
+    {
+      "id": "q230704008",
+      "type": "multiple_choice",
+      "skill_id": "sk230704",
+      "question_es": "Las plantillas de instancia de un equipo usan una familia de imágenes personalizada y la última imagen trae un fallo. ¿Cómo vuelven a la versión anterior sin editar las plantillas?",
+      "question_en": "A team's instance templates use a custom image family, and the newest image has a bug. How can they go back to the previous version without editing the templates?",
+      "options_es": [
+        "Marcando como obsoleta la imagen más reciente de la familia",
+        "Borrando todas las imágenes anteriores de la familia",
+        "Creando otra familia con distinto nombre y migrando a ella",
+        "Esperando a que Compute Engine actualice las imágenes públicas"
+      ],
+      "options_en": [
+        "Deprecating the most recent image in the family",
+        "Deleting all the earlier images in the family",
+        "Creating another family with a different name and migrating to it",
+        "Waiting for Compute Engine to update the public images"
+      ],
+      "correct_index": 0,
+      "explanation_es": "La familia apunta siempre a la imagen más reciente no obsoleta; deprecar la última hace que apunte a la anterior, siempre que esta no esté obsoleta.",
+      "explanation_en": "A family always points to the latest non-deprecated image; deprecating the newest makes it point to the previous one, provided that one isn't deprecated.",
+      "source": "Google Cloud Documentation (https://cloud.google.com/compute/docs/images)"
+    },
+    {
+      "id": "q230704009",
+      "type": "multiple_choice",
+      "skill_id": "sk230704",
+      "question_es": "Un administrador intenta eliminar un calendario de instantáneas y la operación falla porque sigue asociado a un disco. ¿Qué debe hacer primero?",
+      "question_en": "An administrator tries to delete a snapshot schedule and the operation fails because it is still tied to a disk. What must be done first?",
+      "options_es": [
+        "Borrar a mano todas las instantáneas que generó el calendario",
+        "Detener la VM a la que está conectado el disco",
+        "Convertir sus instantáneas a instantáneas de archivo",
+        "Desasociar el calendario del disco y después eliminarlo"
+      ],
+      "options_en": [
+        "Manually delete every snapshot the schedule created",
+        "Stop the VM that the disk is attached to",
+        "Convert its snapshots into archive snapshots",
+        "Detach the schedule from the disk and delete it"
+      ],
+      "correct_index": 3,
+      "explanation_es": "Un calendario adjunto a un disco no se puede borrar; hay que desasociarlo antes, lo que además detiene las nuevas copias.",
+      "explanation_en": "A schedule attached to a disk can't be deleted; it has to be detached first, which also stops further snapshot activity.",
+      "source": "Google Cloud Documentation (https://cloud.google.com/compute/docs/disks/snapshots)"
+    },
+    {
+      "id": "q230704010",
+      "type": "multiple_choice",
+      "skill_id": "sk230704",
+      "question_es": "Un equipo quiere respaldar de una sola vez una VM completa con varios discos. ¿Qué recurso debería crear?",
+      "question_en": "A team wants to back up an entire VM with several disks in a single operation. What should it create?",
+      "options_es": [
+        "Una imagen personalizada distinta de cada disco de datos de la VM",
+        "Una instantánea estándar del disco de arranque de la VM",
+        "Un instant snapshot de uno solo de los discos de la VM",
+        "Una machine image que abarque la VM entera y sus discos"
+      ],
+      "options_en": [
+        "A separate custom image for each data disk attached to the VM",
+        "A standard snapshot of only the boot disk of the VM",
+        "An instant snapshot of one single disk of the VM",
+        "A machine image covering the VM and all of its disks"
+      ],
+      "correct_index": 3,
+      "explanation_es": "Una instantánea cubre un solo disco; para respaldar la VM entera o varios discos a la vez se usa una machine image.",
+      "explanation_en": "A snapshot covers a single disk; to back up the whole VM or several disks at once you use a machine image.",
+      "source": "Google Cloud Documentation (https://cloud.google.com/compute/docs/disks/snapshots)"
+    }
+  ]
+}
