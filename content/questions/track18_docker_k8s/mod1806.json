@@ -1,0 +1,924 @@
+{
+  "questions": [
+    {
+      "id": "q180601001",
+      "type": "multiple_choice",
+      "skill_id": "sk180601",
+      "question_es": "Un equipo arranca un contenedor con `docker run -m 512m --memory-swap 512m app`. ¿Qué efecto tiene esa combinación de flags?",
+      "question_en": "A team starts a container with `docker run -m 512m --memory-swap 512m app`. What effect does that combination of flags have?",
+      "options_es": [
+        "El contenedor puede usar hasta 1 GB en total, porque Docker suma el valor de `--memory-swap` al de `--memory`",
+        "`--memory-swap` queda ignorado al coincidir con `--memory`, y el contenedor usa el swap que tenga configurado el host",
+        "El contenedor no tiene acceso a swap, porque `--memory-swap` cuenta memoria más swap en total y coincide con `--memory`",
+        "El contenedor recibe swap ilimitado hasta el máximo del host, porque un valor igual al de `--memory` equivale a poner `-1`"
+      ],
+      "options_en": [
+        "The container can use up to 1 GB in total, because Docker adds the `--memory-swap` value on top of the `--memory` value",
+        "`--memory-swap` is ignored when it matches `--memory`, and the container uses whatever swap the host has configured",
+        "The container gets no swap access, because `--memory-swap` counts memory plus swap combined and it equals `--memory`",
+        "The container gets unlimited swap up to the host maximum, because a value equal to `--memory` is treated as setting `-1`"
+      ],
+      "correct_index": 2,
+      "explanation_es": "`--memory-swap` es el total de memoria más swap; si es igual a `--memory`, no queda nada para swap. Un valor de `0` sí se ignoraría, y `-1` sí daría swap ilimitado, pero no es el caso.",
+      "explanation_en": "`--memory-swap` is the combined total of memory plus swap, so when it equals `--memory` nothing is left for swap. Only a value of `0` would be ignored and only `-1` would give unlimited swap.",
+      "source": "Docker Documentation (https://docs.docker.com/engine/containers/resource_constraints/)"
+    },
+    {
+      "id": "q180601002",
+      "type": "multiple_choice",
+      "skill_id": "sk180601",
+      "question_es": "Un equipo ejecuta `docker run --memory=1g --memory-reservation=512m api` y da por hecho que el contenedor nunca pasará de 512 MB. ¿Qué debería saber?",
+      "question_en": "A team runs `docker run --memory=1g --memory-reservation=512m api` and assumes the container will never go past 512 MB. What should they know?",
+      "options_es": [
+        "`--memory-reservation` es un límite blando que solo actúa con contención o poca memoria del host, así que se pueden superar 512 MB",
+        "`--memory-reservation` es un límite duro de 512 MB, y al superarlo el kernel mata el contenedor aunque `--memory` permita bastante más",
+        "`--memory-reservation` aparta 512 MB exclusivos del host para el contenedor, de modo que ningún otro proceso puede usar esa memoria",
+        "`--memory-reservation` se ignora porque debe ser mayor que `--memory` para tener efecto, y el único tope real es de 1 GB"
+      ],
+      "options_en": [
+        "`--memory-reservation` is a soft limit that only kicks in under host contention or low memory, so the container can exceed 512 MB",
+        "`--memory-reservation` is a hard 512 MB cap, and the kernel kills the container once it passes that even though `--memory` allows more",
+        "`--memory-reservation` sets aside 512 MB of host memory for the container alone, so no other process can ever use that memory",
+        "`--memory-reservation` is ignored because it must be higher than `--memory` to take effect, leaving 1 GB as the only real cap"
+      ],
+      "correct_index": 0,
+      "explanation_es": "`--memory-reservation` es un límite blando, inferior a `--memory`, que solo se activa cuando Docker detecta contención o poca memoria; no garantiza que el contenedor no lo supere.",
+      "explanation_en": "`--memory-reservation` is a soft limit, set below `--memory`, that only activates when Docker detects contention or low memory; it does not guarantee the container stays under it.",
+      "source": "Docker Documentation (https://docs.docker.com/engine/containers/resource_constraints/)"
+    },
+    {
+      "id": "q180601003",
+      "type": "multiple_choice",
+      "skill_id": "sk180601",
+      "question_es": "Un contenedor debe limitarse a 2 CPUs usando `--cpu-period` y `--cpu-quota`, manteniendo un periodo de 100000. ¿Qué valores equivalen a `--cpus=2`?",
+      "question_en": "A container must be capped at 2 CPUs using `--cpu-period` and `--cpu-quota`, keeping a period of 100000. Which values are equivalent to `--cpus=2`?",
+      "options_es": [
+        "`--cpu-period=100000 --cpu-quota=50000`, que deja la cuota en la mitad de lo que dura el periodo completo",
+        "`--cpu-period=200000 --cpu-quota=100000`, que duplica el periodo para repartirlo entre las dos CPUs pedidas",
+        "`--cpu-period=100000 --cpu-quota=2000`, tomando la cuota como milisegundos disponibles por cada periodo",
+        "`--cpu-period=100000 --cpu-quota=200000`, que concede el doble de microsegundos de los que dura el periodo"
+      ],
+      "options_en": [
+        "`--cpu-period=100000 --cpu-quota=50000`, which sets the quota at half of what the whole period lasts",
+        "`--cpu-period=200000 --cpu-quota=100000`, which doubles the period to spread it over the two CPUs requested",
+        "`--cpu-period=100000 --cpu-quota=2000`, reading the quota as milliseconds available in each period",
+        "`--cpu-period=100000 --cpu-quota=200000`, which grants twice as many microseconds as the period lasts"
+      ],
+      "correct_index": 3,
+      "explanation_es": "La cuota son los microsegundos de CPU permitidos por periodo; con `--cpus=1.5` son 150000 sobre 100000, así que 2 CPUs son 200000 sobre 100000.",
+      "explanation_en": "The quota is the CPU microseconds allowed per period; `--cpus=1.5` maps to 150000 over 100000, so 2 CPUs maps to 200000 over 100000.",
+      "source": "Docker Documentation (https://docs.docker.com/engine/containers/resource_constraints/)"
+    },
+    {
+      "id": "q180601004",
+      "type": "multiple_choice",
+      "skill_id": "sk180601",
+      "question_es": "Un equipo quiere que un contenedor use solo la segunda y la cuarta CPU del host. ¿Qué flag y valor debe usar?",
+      "question_en": "A team wants a container to use only the host's second and fourth CPUs. Which flag and value should they use?",
+      "options_es": [
+        "`--cpuset-cpus=2,4`, porque la numeración de las CPUs empieza en 1 y van con comas",
+        "`--cpuset-cpus=1,3`, porque la numeración de las CPUs empieza en 0 y se separan con comas",
+        "`--cpus=1,3`, que admite una lista de núcleos concretos separados por comas en vez de una cantidad",
+        "`--cpu-quota=1,3`, que enlaza el contenedor con esos núcleos y con su cuota de tiempo en cada periodo"
+      ],
+      "options_en": [
+        "`--cpuset-cpus=2,4`, because CPU numbering starts at 1 and entries are comma-separated",
+        "`--cpuset-cpus=1,3`, because CPU numbering starts at 0 and the entries are separated by commas",
+        "`--cpus=1,3`, which accepts a list of specific cores separated by commas instead of an amount",
+        "`--cpu-quota=1,3`, which binds the container to those cores and to its time quota in each period"
+      ],
+      "correct_index": 1,
+      "explanation_es": "`--cpuset-cpus` limita el contenedor a CPUs concretas y las numera desde 0, así que la segunda y la cuarta son `1,3`. `--cpus` es una cantidad, no una lista.",
+      "explanation_en": "`--cpuset-cpus` restricts the container to specific CPUs and numbers them from 0, so the second and fourth are `1,3`. `--cpus` is an amount, not a list.",
+      "source": "Docker Documentation (https://docs.docker.com/engine/containers/resource_constraints/)"
+    },
+    {
+      "id": "q180601005",
+      "type": "multiple_choice",
+      "skill_id": "sk180601",
+      "question_es": "Un equipo usa `docker run -m 256m --oom-kill-disable db` en hosts con cgroup v1 y los va a migrar a cgroup v2. ¿Qué pasará con ese flag después?",
+      "question_en": "A team uses `docker run -m 256m --oom-kill-disable db` on cgroup v1 hosts and is about to migrate them to cgroup v2. What will happen to that flag afterwards?",
+      "options_es": [
+        "Docker pasa a exigirlo junto con `--memory-swap` en v2, y sin esa pareja de flags el contenedor no arranca",
+        "El flag sigue igual, pero en v2 el kernel mata procesos del host en lugar de los del contenedor al agotarse la memoria",
+        "Docker lo descarta en v2, así que el contenedor ya no queda protegido frente al OOM killer del kernel del host",
+        "Docker lo convierte en `--memory-reservation`, de modo que los 256 MB pasan a ser un límite blando en v2"
+      ],
+      "options_en": [
+        "Docker starts requiring it alongside `--memory-swap` on v2, and without that pair of flags the container fails to start",
+        "The flag stays the same, but on v2 the kernel kills host processes instead of container ones when memory runs out",
+        "Docker discards it on v2, so the container is no longer shielded from the kernel's OOM killer",
+        "Docker turns it into `--memory-reservation`, so the 256 MB becomes a soft limit on v2"
+      ],
+      "correct_index": 2,
+      "explanation_es": "En cgroup v2 el flag `--oom-kill-disable` se descarta, por lo que no se puede confiar en él para evitar que el kernel mate procesos del contenedor.",
+      "explanation_en": "On cgroup v2 the `--oom-kill-disable` flag is discarded, so it can no longer be relied on to stop the kernel from killing processes in the container.",
+      "source": "Docker Documentation (https://docs.docker.com/engine/containers/runmetrics/)"
+    },
+    {
+      "id": "q180601006",
+      "type": "multiple_choice",
+      "skill_id": "sk180601",
+      "question_es": "`/etc/subuid` contiene `dockremap:231072:65536` y `userns-remap` está activo. Un proceso root de un contenedor logra escapar al host. ¿Con qué identidad corre allí?",
+      "question_en": "`/etc/subuid` contains `dockremap:231072:65536` and `userns-remap` is enabled. A root process in a container manages to escape to the host. What identity does it run as there?",
+      "options_es": [
+        "Como root del host, porque el UID 0 del contenedor coincide con el UID 0 del host aunque exista remapeo",
+        "Como UID 231072, un identificador alto y sin privilegios que ni siquiera se corresponde con un usuario real",
+        "Como UID 65536, el último identificador del rango, con permisos de escritura sobre los directorios del daemon",
+        "Como el usuario `dockremap` con privilegios de administrador, porque el rango se concede a una cuenta con sudo"
+      ],
+      "options_en": [
+        "As host root, because UID 0 in the container matches UID 0 on the host even when remapping is on",
+        "As UID 231072, a high unprivileged identifier that does not even correspond to a real user on the host",
+        "As UID 65536, the last identifier in the range, with write access to the daemon's directories",
+        "As the `dockremap` user with administrator rights, because the range is granted to an account with sudo"
+      ],
+      "correct_index": 1,
+      "explanation_es": "El UID 0 del contenedor se corresponde con el UID 231072 del host, un identificador alto sin privilegios; un proceso que escale fuera del namespace no tiene privilegios en el host.",
+      "explanation_en": "UID 0 in the container maps to host UID 231072, a high unprivileged identifier; a process that escalates outside the namespace has no privileges on the host.",
+      "source": "Docker Documentation (https://docs.docker.com/engine/security/userns-remap/)"
+    },
+    {
+      "id": "q180601007",
+      "type": "multiple_choice",
+      "skill_id": "sk180601",
+      "question_es": "Un administrador activa `\"userns-remap\": \"default\"` en `daemon.json` de un host con imágenes y contenedores ya creados, y reinicia Docker. Luego ejecuta `docker image ls`. ¿Qué verá?",
+      "question_en": "An administrator sets `\"userns-remap\": \"default\"` in `daemon.json` on a host that already has images and containers, then restarts Docker and runs `docker image ls`. What will they see?",
+      "options_es": [
+        "Las mismas imágenes de antes, porque Docker cambia el propietario de los datos existentes sin mover su ubicación",
+        "Las mismas imágenes, pero marcadas como solo lectura hasta que se reconstruyan con el nuevo UID",
+        "Un error del daemon, que se niega a arrancar si `/var/lib/docker/` contiene objetos anteriores al remapeo",
+        "Una lista vacía, porque Docker usa un subdirectorio del usuario remapeado y las imágenes previas quedan ocultas"
+      ],
+      "options_en": [
+        "The same images as before, because Docker changes the owner of existing data without moving its location",
+        "The same images, but flagged read-only until they are rebuilt under the new remapped UID range",
+        "A daemon error, since it refuses to start when `/var/lib/docker/` holds objects created before remapping",
+        "An empty list, because Docker uses a subdirectory for the remapped user and earlier images stay hidden"
+      ],
+      "correct_index": 3,
+      "explanation_es": "Con `userns-remap`, Docker guarda sus objetos en un subdirectorio del usuario remapeado dentro de `/var/lib/docker/`, así que lo anterior queda enmascarado. Por eso conviene activarlo en una instalación nueva.",
+      "explanation_en": "With `userns-remap`, Docker stores its objects in a subdirectory for the remapped user inside `/var/lib/docker/`, so earlier objects are masked. That is why it is best enabled on a fresh installation.",
+      "source": "Docker Documentation (https://docs.docker.com/engine/security/userns-remap/)"
+    },
+    {
+      "id": "q180601008",
+      "type": "multiple_choice",
+      "skill_id": "sk180601",
+      "question_es": "El daemon tiene `userns-remap` activo y un contenedor de diagnóstico necesita `--privileged`, pero `docker run --privileged tool` falla. ¿Qué debería hacer el equipo para ese contenedor?",
+      "question_en": "The daemon has `userns-remap` enabled and a diagnostics container needs `--privileged`, but `docker run --privileged tool` fails. What should the team do for that container?",
+      "options_es": [
+        "Añadir `--userns=host` al lanzarlo, para desactivar el remapeo solo en ese contenedor y dejar el resto igual",
+        "Añadir `--pid=host` al lanzarlo, para que comparta los namespaces del host y el modo privilegiado funcione",
+        "Desactivar `userns-remap` en el daemon, ya que no hay manera de excluir un único contenedor del remapeo",
+        "Sustituir `--privileged` por `--cap-add=sys_nice`, que concede las mismas capacidades que el modo privilegiado"
+      ],
+      "options_en": [
+        "Add `--userns=host` when launching it, which turns remapping off for that container and no other one",
+        "Add `--pid=host` when launching it, so it shares the host's namespaces and privileged mode can work",
+        "Turn off `userns-remap` on the daemon, since there is no way to exclude a single container from remapping",
+        "Swap `--privileged` for `--cap-add=sys_nice`, which grants the same capabilities as privileged mode"
+      ],
+      "correct_index": 0,
+      "explanation_es": "`--privileged` es incompatible con `userns-remap` salvo que se indique `--userns=host`, que desactiva los user namespaces solo para ese contenedor. `--pid=host` también es incompatible con el remapeo.",
+      "explanation_en": "`--privileged` is incompatible with `userns-remap` unless `--userns=host` is given, which disables user namespaces for that one container. `--pid=host` is also incompatible with remapping.",
+      "source": "Docker Documentation (https://docs.docker.com/engine/security/userns-remap/)"
+    },
+    {
+      "id": "q180601009",
+      "type": "multiple_choice",
+      "skill_id": "sk180601",
+      "question_es": "Un equipo despliega un Pod con este fragmento porque su agente necesita la red del nodo y también quiere aislar los usuarios:\n```yaml\nspec:\n  hostUsers: false\n  hostNetwork: true\n```\n¿Qué ocurre con esa combinación?",
+      "question_en": "A team deploys a Pod with this snippet because its agent needs the node's network and they also want isolated users:\n```yaml\nspec:\n  hostUsers: false\n  hostNetwork: true\n```\nWhat happens with that combination?",
+      "options_es": [
+        "Funciona, porque `hostNetwork` es independiente y el kubelet solo exige que además se fije `runAsNonRoot` en `true`",
+        "Funciona, pero el kubelet ignora `hostUsers: false` y el Pod acaba usando los usuarios del nodo sin aislamiento",
+        "No está permitida: con un user namespace no se pueden usar los namespaces del host, así que hay que elegir uno",
+        "Se acepta si el Pod declara sus discos como `volumeDevices`, que habilitan el uso de los namespaces del host"
+      ],
+      "options_en": [
+        "It works, because `hostNetwork` is independent and the kubelet only requires `runAsNonRoot` to be set to `true` as well",
+        "It works, but the kubelet ignores `hostUsers: false` and the Pod ends up using the node's users with no isolation",
+        "It is not allowed: with a user namespace the host namespaces cannot be used, so the team has to pick one of the two",
+        "It is accepted if the Pod declares its disks as `volumeDevices`, which enable the use of host namespaces"
+      ],
+      "correct_index": 2,
+      "explanation_es": "Con `hostUsers: false` no se puede activar `hostNetwork`, `hostIPC` ni `hostPID`. Además, ningún contenedor puede usar `volumeDevices` en esos Pods.",
+      "explanation_en": "With `hostUsers: false` you cannot set `hostNetwork`, `hostIPC` or `hostPID`. On top of that, no container in such a Pod can use `volumeDevices`.",
+      "source": "Kubernetes Documentation (https://kubernetes.io/docs/concepts/workloads/pods/user-namespaces/)"
+    },
+    {
+      "id": "q180601010",
+      "type": "multiple_choice",
+      "skill_id": "sk180601",
+      "question_es": "Un contenedor con `overlay2` modifica un solo byte de un fichero de 2 GB que viene en la imagen. La primera escritura tarda mucho más que las siguientes. ¿Qué lo explica?",
+      "question_en": "A container using `overlay2` changes a single byte of a 2 GB file that ships in the image. The first write takes far longer than the following ones. What explains it?",
+      "options_es": [
+        "OverlayFS copia solo el bloque modificado a la capa del contenedor, pero recalcula el índice de capas tras cada escritura",
+        "El fichero se mueve de `upperdir` a `lowerdir` para que la imagen conserve el cambio y otros contenedores lo vean",
+        "La primera escritura crea un whiteout de 2 GB en `upperdir`, y las siguientes lo reutilizan sin copiar nada",
+        "OverlayFS trabaja por ficheros: la primera escritura hace `copy_up` del fichero entero y las demás van a esa copia"
+      ],
+      "options_en": [
+        "OverlayFS copies only the changed block into the container layer, but recomputes the layer index after each write",
+        "The file is moved from `upperdir` to `lowerdir` so the image keeps the change and other containers can see it",
+        "The first write creates a 2 GB whiteout in `upperdir`, and later writes reuse it without copying anything",
+        "OverlayFS works per file: the first write runs `copy_up` on the whole file and later writes go to that copy"
+      ],
+      "correct_index": 3,
+      "explanation_es": "`copy_up` copia el fichero completo de `lowerdir` a `upperdir` solo la primera vez que se escribe en él; las escrituras posteriores ya operan sobre esa copia.",
+      "explanation_en": "`copy_up` copies the whole file from `lowerdir` to `upperdir` only the first time it is written to; later writes already operate on that copy.",
+      "source": "Docker Documentation (https://docs.docker.com/engine/storage/drivers/overlayfs-driver/)"
+    },
+    {
+      "id": "q180602001",
+      "type": "multiple_choice",
+      "skill_id": "sk180602",
+      "question_es": "Un pipeline de CI clona el repositorio en cada ejecución, así que todos los ficheros llegan con una fecha de modificación nueva, pero con el mismo contenido. ¿Qué ocurre con la capa de `COPY . .` en el siguiente build?",
+      "question_en": "A CI pipeline clones the repository on every run, so every file arrives with a fresh modification time but identical content. What happens to the `COPY . .` layer in the next build?",
+      "options_es": [
+        "Se reconstruye, porque cualquier fecha nueva cuenta como cambio de fichero y obliga a repetir también todas las capas posteriores",
+        "Se reutiliza de la caché, porque el checksum ignora la fecha de modificación y solo reacciona a otros metadatos del fichero",
+        "Solo se repite esa capa, y las posteriores siguen en caché porque el texto de sus instrucciones no ha cambiado nada",
+        "El build falla por una discrepancia de caché hasta que se limpia el almacén del builder con docker builder prune"
+      ],
+      "options_en": [
+        "It is rebuilt, because any new timestamp counts as a changed file and forces every later layer in the build to run again",
+        "It is reused from cache, because the checksum ignores the modification time and reacts only to other metadata",
+        "Only that layer reruns, and the later ones stay cached because the text of their instructions has not changed at all",
+        "The build fails with a cache mismatch until the builder store is cleared with docker builder prune by hand"
+      ],
+      "correct_index": 1,
+      "explanation_es": "El checksum de `COPY` y `ADD` se calcula con metadatos del fichero, pero el `mtime` queda fuera. Si solo cambian las fechas, la caché sigue siendo válida.",
+      "explanation_en": "The checksum for `COPY` and `ADD` is computed from file metadata, but `mtime` is excluded. If only the timestamps change, the cache stays valid.",
+      "source": "Docker Documentation (https://docs.docker.com/build/cache/invalidation/)"
+    },
+    {
+      "id": "q180602002",
+      "type": "multiple_choice",
+      "skill_id": "sk180602",
+      "question_es": "Un Dockerfile tiene una etapa `FROM alpine AS install` con `RUN apk add curl`. Al reconstruir una semana después, el curl sigue siendo el antiguo. El equipo quiere forzar solo esa etapa sin vaciar el resto de la caché. ¿Qué debería hacer?",
+      "question_en": "A Dockerfile has a stage `FROM alpine AS install` with `RUN apk add curl`. Rebuilding a week later still yields the old curl. The team wants to force only that stage without wiping the rest of the cache. What should they do?",
+      "options_es": [
+        "Esperar, porque Docker caduca solo los pasos RUN cuando el índice de paquetes del repositorio publica versiones más recientes",
+        "Ejecutar docker build --target install ., que hace que el builder repita todas las instrucciones de esa etapa",
+        "Ejecutar docker build --no-cache-filter install ., que invalida la caché únicamente de la etapa llamada install",
+        "Modificar la fecha del Dockerfile con touch para que el builder considere obsoleto el paso RUN de esa etapa"
+      ],
+      "options_en": [
+        "Wait, because Docker expires RUN steps on its own once the package index of the repository publishes newer versions",
+        "Run docker build --target install ., which makes the builder repeat every instruction of that particular stage",
+        "Run docker build --no-cache-filter install ., which invalidates the cache just for the single stage named install",
+        "Change the Dockerfile modification date with touch so the builder treats the RUN step of that stage as stale"
+      ],
+      "correct_index": 2,
+      "explanation_es": "La caché de `RUN` no se invalida sola; `--no-cache-filter` permite apuntar a una etapa concreta. `--target` solo decide hasta dónde se construye, y la caché de `RUN` no mira fechas, solo el texto del comando.",
+      "explanation_en": "The `RUN` cache is never invalidated on its own; `--no-cache-filter` lets you target one stage. `--target` only decides where the build stops, and the `RUN` cache looks at the command string, not dates.",
+      "source": "Docker Documentation (https://docs.docker.com/build/cache/invalidation/)"
+    },
+    {
+      "id": "q180602003",
+      "type": "multiple_choice",
+      "skill_id": "sk180602",
+      "question_es": "Un paso de build monta el secreto con `--mount=type=secret,id=TOKEN,env=TOKEN` y se sirve desde la caché con el resultado del token anterior, aunque el token ya se rotó. ¿Cómo se fuerza que vuelva a ejecutarse?",
+      "question_en": "A build step mounts the secret with `--mount=type=secret,id=TOKEN,env=TOKEN` and is served from cache with output from the previous token, even though the token was rotated. How do you make it run again?",
+      "options_es": [
+        "Declarar `ARG CACHEBUST` antes del paso y pasar un valor nuevo con --build-arg CACHEBUST al cambiar el secreto",
+        "Cambiar solo el valor del secreto, porque el builder incluye el contenido del secreto en el checksum de la caché",
+        "Montar el secreto con la opción rw para que el builder registre el contenido montado como parte de la capa",
+        "Usar --no-cache-filter con el id del secreto, que invalida solo las capas que consumen ese secreto concreto"
+      ],
+      "options_en": [
+        "Declare `ARG CACHEBUST` before the step and pass a new --build-arg CACHEBUST value whenever the secret changes",
+        "Change only the secret value, because the builder includes the secret contents in the cache checksum",
+        "Mount the secret with the rw option so the builder records the mounted content as part of the layer",
+        "Use --no-cache-filter with the secret id, which invalidates only the layers that consume that particular secret"
+      ],
+      "correct_index": 0,
+      "explanation_es": "Los build arguments sí forman parte de la clave de caché, pero el contenido del secreto no. Cambiar un `ARG` de relleno a la vez que el secreto obliga al builder a repetir el paso.",
+      "explanation_en": "Build arguments are part of the cache key, whereas the secret contents are not. Changing a throwaway `ARG` together with the secret makes the builder repeat the step.",
+      "source": "Docker Documentation (https://docs.docker.com/build/cache/invalidation/)"
+    },
+    {
+      "id": "q180602004",
+      "type": "multiple_choice",
+      "skill_id": "sk180602",
+      "question_es": "Un Dockerfile define `base`, `stage1` (a partir de `base`) y `stage2` (a partir de `base`). Con BuildKit activado, un desarrollador ejecuta `docker build --target stage2 .`. ¿Qué etapas se procesan?",
+      "question_en": "A Dockerfile defines `base`, `stage1` (from `base`) and `stage2` (from `base`). With BuildKit enabled, a developer runs `docker build --target stage2 .`. Which stages are processed?",
+      "options_es": [
+        "Las tres, en orden, porque BuildKit procesa todo lo que aparece antes del target aunque no dependa de ello",
+        "Solo stage2, porque la etapa base ya existe como imagen y sus instrucciones RUN se omiten siempre",
+        "base y stage1, porque BuildKit construye lo que precede al target y deja el propio target para el final",
+        "base y stage2, porque stage1 no es una dependencia del target y BuildKit se la salta sin procesarla"
+      ],
+      "options_en": [
+        "All three, in order, because BuildKit processes everything that appears before the target even if it is not needed",
+        "Only stage2, because the base stage already exists as an image and its RUN instructions are always skipped",
+        "base and stage1, because BuildKit builds what precedes the target and leaves the target stage itself for last",
+        "base and stage2, because stage1 is not a dependency of the target, so BuildKit skips the stage without processing"
+      ],
+      "correct_index": 3,
+      "explanation_es": "BuildKit solo construye las etapas de las que depende el target. El builder clásico, en cambio, procesaría también stage1.",
+      "explanation_en": "BuildKit builds only the stages the target depends on. The legacy builder, by contrast, would process stage1 as well.",
+      "source": "Docker Documentation (https://docs.docker.com/build/building/multi-stage/)"
+    },
+    {
+      "id": "q180602005",
+      "type": "multiple_choice",
+      "skill_id": "sk180602",
+      "question_es": "Un equipo escribe `RUN --mount=type=bind,target=. go build -o ./out/hello` y el build falla al escribir el binario. ¿Cuál es la corrección adecuada?",
+      "question_en": "A team writes `RUN --mount=type=bind,target=. go build -o ./out/hello` and the build fails when writing the binary. What is the right fix?",
+      "options_es": [
+        "Añadir la opción rw al montaje para que ./out/hello se guarde dentro de la imagen final del build",
+        "Escribir la salida fuera del destino del montaje, por ejemplo en /app/hello, porque el bind mount es de solo lectura",
+        "Sustituirlo por COPY, porque un bind mount no puede combinarse con una compilación que genere ficheros",
+        "Vaciar antes el directorio de destino, porque el montaje solo funciona cuando el directorio no tiene contenido previo"
+      ],
+      "options_en": [
+        "Add the rw option to the mount so ./out/hello is saved inside the final image of the build stage",
+        "Write the output outside the mount target, for example to /app/hello, since the bind mount is read-only",
+        "Replace it with COPY, because a bind mount cannot be combined with a compilation that produces new files",
+        "Empty the target directory first, because the mount only works when the directory has no prior content"
+      ],
+      "correct_index": 1,
+      "explanation_es": "El bind mount es de solo lectura por defecto, así que la salida debe ir fuera del destino. Lo que vive en el montaje no pasa a la imagen final, de modo que añadir rw tampoco serviría para conservar el binario.",
+      "explanation_en": "A bind mount is read-only by default, so the output must go outside the target. Files in the mount do not end up in the final image, so adding rw would not keep the binary either.",
+      "source": "Docker Documentation (https://docs.docker.com/build/cache/optimize/)"
+    },
+    {
+      "id": "q180602006",
+      "type": "multiple_choice",
+      "skill_id": "sk180602",
+      "question_es": "Cada vez que cambia `package.json`, el paso `RUN npm install` se ejecuta de cero y vuelve a bajar todas las dependencias. El equipo añade al paso `--mount=type=cache,target=/root/.npm`. ¿Qué efecto tiene?",
+      "question_en": "Each time `package.json` changes, the `RUN npm install` step runs from scratch and fetches every dependency again. The team adds `--mount=type=cache,target=/root/.npm` to the step. What effect does that have?",
+      "options_es": [
+        "El paso deja de invalidarse cuando cambia package.json, de modo que la instalación ya no se vuelve a ejecutar jamás en ningún build",
+        "El directorio de caché de npm queda guardado dentro de la imagen final, con los paquetes ya instalados",
+        "La capa se rehace, pero npm solo baja paquetes nuevos o cambiados y reutiliza el resto de la caché persistente",
+        "Cada build recibe una caché privada y vacía que se descarta al terminar, sin compartir nada entre builds distintos"
+      ],
+      "options_en": [
+        "The step stops being invalidated when package.json changes, so the install is never executed again in any later build",
+        "The npm cache directory is stored inside the final image, with the packages already installed in it",
+        "The layer is redone, but npm fetches only new or changed packages and reuses the rest of the persistent cache",
+        "Each build gets a private, empty cache that is thrown away when it ends, sharing nothing between different builds"
+      ],
+      "correct_index": 2,
+      "explanation_es": "Un cache mount persiste y acumula contenido entre builds. La capa se rehace, pero las dependencias sin cambios no se descargan otra vez.",
+      "explanation_en": "A cache mount persists and accumulates content across builds. The layer is redone, but dependencies that did not change are not downloaded again.",
+      "source": "Docker Documentation (https://docs.docker.com/build/cache/optimize/)"
+    },
+    {
+      "id": "q180602007",
+      "type": "multiple_choice",
+      "skill_id": "sk180602",
+      "question_es": "Los runners de CI de un equipo son efímeros: cada job arranca con una caché de build vacía y los minutos de build son caros. ¿Qué debería configurar?",
+      "question_en": "A team's CI runners are ephemeral: every job starts with an empty build cache and build minutes are expensive. What should they configure?",
+      "options_es": [
+        "Una caché externa: --cache-to exporta la caché y --cache-from la importa, por ejemplo desde un registry",
+        "Ejecutar docker builder prune al inicio de cada job para que las capas obsoletas no ralenticen el build",
+        "Pasar --no-cache y --pull juntos para que todos los jobs partan de un estado idéntico y reproducible",
+        "Un bind mount del repositorio en cada RUN para que el builder conserve los ficheros entre jobs distintos"
+      ],
+      "options_en": [
+        "An external cache: --cache-to exports the cache and --cache-from imports it, for example from a registry",
+        "Running docker builder prune at the start of each job so that stale layers do not slow the build down",
+        "Passing --no-cache and --pull together so every job starts from an identical and fully reproducible state",
+        "A bind mount of the repository on every RUN so the builder keeps the files between separate jobs"
+      ],
+      "correct_index": 0,
+      "explanation_es": "La caché interna es propia de cada builder y se pierde con runners efímeros. Una caché externa se comparte entre builds y entornos.",
+      "explanation_en": "The internal cache belongs to each builder and is lost with ephemeral runners. An external cache is shared across builds and environments.",
+      "source": "Docker Documentation (https://docs.docker.com/build/cache/optimize/)"
+    },
+    {
+      "id": "q180602008",
+      "type": "multiple_choice",
+      "skill_id": "sk180602",
+      "question_es": "Un equipo fija `SOURCE_DATE_EPOCH` con el timestamp del último commit de Git y nota que la caché se rompe desde `WORKDIR` en cada commit. Quieren builds reproducibles sin esa invalidación constante. ¿Qué hacen?",
+      "question_en": "A team sets `SOURCE_DATE_EPOCH` to the latest Git commit timestamp and notices the cache breaks from `WORKDIR` onward on every commit. They want reproducible builds without constant invalidation. What do they do?",
+      "options_es": [
+        "Declarar la variable con ENV dentro del Dockerfile, porque ENV queda excluido de las comprobaciones de caché del builder",
+        "Cambiar COPY por ADD, para que las fechas de los ficheros dejen de formar parte del checksum de la caché",
+        "Ejecutar docker builder prune antes de cada build para que los resultados sean siempre coherentes entre commits",
+        "Pasar un valor fijo, como --build-arg SOURCE_DATE_EPOCH=0, para que su valor no cambie de un commit al siguiente"
+      ],
+      "options_en": [
+        "Declare the variable with ENV inside the Dockerfile, because ENV is excluded from the cache checks of the builder",
+        "Swap COPY for ADD so that file dates stop being part of the cache checksum of the layers",
+        "Run docker builder prune before every build so results stay consistent between commits and branches",
+        "Pass a fixed value, such as --build-arg SOURCE_DATE_EPOCH=0, so it does not change between builds"
+      ],
+      "correct_index": 3,
+      "explanation_es": "Cambiar `SOURCE_DATE_EPOCH` invalida `WORKDIR` y todo lo posterior. Un valor dinámico rompe la caché en cada commit; uno fijo da reproducibilidad sin ese coste.",
+      "explanation_en": "Changing `SOURCE_DATE_EPOCH` invalidates `WORKDIR` and everything after it. A dynamic value breaks the cache on every commit; a fixed one gives reproducibility without that cost.",
+      "source": "Docker Documentation (https://docs.docker.com/build/cache/invalidation/)"
+    },
+    {
+      "id": "q180602009",
+      "type": "multiple_choice",
+      "skill_id": "sk180602",
+      "question_es": "Un equipo compila una app Go para linux/amd64 y linux/arm64 desde un builder amd64 y la compilación para arm64 va muy lenta por la emulación. Su Go soporta compilación cruzada. ¿Qué cambio resuelve el problema?",
+      "question_en": "A team builds a Go app for linux/amd64 and linux/arm64 from an amd64 builder and the arm64 compilation is very slow because of emulation. Their Go supports cross-compilation. Which change solves it?",
+      "options_es": [
+        "Fijar la etapa final `alpine` a $BUILDPLATFORM, para que la imagen de ejecución evite la emulación en el builder durante el build",
+        "Instalar QEMU a mano, porque los emuladores incluidos en BuildKit son más lentos que los instalados aparte",
+        "Usar `FROM --platform=$BUILDPLATFORM golang AS build` y pasar GOOS y GOARCH desde TARGETOS y TARGETARCH al compilar el binario",
+        "Quitar --platform del comando y dejar que el builder elija solo una arquitectura nativa para ambos destinos"
+      ],
+      "options_en": [
+        "Pin the final `alpine` stage to $BUILDPLATFORM so the runtime image avoids emulation on the builder",
+        "Install QEMU by hand, because the emulators bundled with BuildKit are slower than separately installed ones",
+        "Use `FROM --platform=$BUILDPLATFORM golang AS build` and pass GOOS and GOARCH from TARGETOS and TARGETARCH",
+        "Remove --platform from the command and let the builder pick one native architecture for both targets"
+      ],
+      "correct_index": 2,
+      "explanation_es": "Anclar la etapa de compilación a la plataforma nativa del builder evita la emulación, y las variables `GOOS`/`GOARCH` indican el destino al compilador Go.",
+      "explanation_en": "Pinning the build stage to the builder's native platform avoids emulation, and the `GOOS`/`GOARCH` variables tell the Go compiler the target.",
+      "source": "Docker Documentation (https://docs.docker.com/build/building/multi-platform/)"
+    },
+    {
+      "id": "q180602010",
+      "type": "multiple_choice",
+      "skill_id": "sk180602",
+      "question_es": "Un usuario descarga una imagen multi-plataforma en una placa con procesador ARM. ¿Cómo acaba Docker con la variante adecuada?",
+      "question_en": "A user pulls a multi-platform image onto a board with an ARM processor. How does Docker end up with the matching variant?",
+      "options_es": [
+        "El registry devuelve siempre la variante amd64 y Docker la traduce con emulación salvo que se pida otra plataforma explícita",
+        "El registry responde con una manifest list y Docker escoge la variante que casa con la arquitectura de la máquina",
+        "Hay que elegir a mano un tag distinto por arquitectura, porque cada imagen contiene un único conjunto de capas",
+        "La imagen empaqueta las capas de todas las arquitecturas y el runtime descarta en ejecución las que no encajan"
+      ],
+      "options_en": [
+        "The registry always returns the amd64 variant and Docker translates it through emulation unless another is asked for",
+        "The registry responds with a manifest list and Docker chooses the variant that fits the architecture of the host",
+        "A different tag must be chosen by hand for each architecture, because an image holds a single set of layers",
+        "The image bundles the layers of every architecture and the runtime discards the mismatching ones at run time"
+      ],
+      "correct_index": 1,
+      "explanation_es": "Una imagen multi-plataforma es una manifest list que apunta a varios manifests, cada uno con su configuración y capas. Docker elige el que encaja con el host.",
+      "explanation_en": "A multi-platform image is a manifest list pointing to several manifests, each with its own configuration and layers. Docker picks the one that fits the host.",
+      "source": "Docker Documentation (https://docs.docker.com/build/building/multi-platform/)"
+    },
+    {
+      "id": "q180603001",
+      "type": "multiple_choice",
+      "skill_id": "sk180603",
+      "question_es": "Un equipo pasa un token de su registro privado de paquetes al build con `ARG NPM_TOKEN` y `docker build --build-arg NPM_TOKEN=...`. ¿Qué problema tiene y qué debería usar?",
+      "question_en": "A team passes a private package registry token into its build with `ARG NPM_TOKEN` and `docker build --build-arg NPM_TOKEN=...`. What is wrong with this, and what should they use?",
+      "options_es": [
+        "El token queda cargado como variable del daemon y expira al reiniciarlo; debería guardarlo en un volume que el builder monte en cada ejecución",
+        "El valor persiste en la imagen final y puede extraerse de ella; debería usar un secret mount que lo exponga solo durante la instrucción",
+        "BuildKit imprime cada ARG en la salida pública de Docker Hub; debería cambiar a ENV para que el valor quede oculto dentro de la imagen del build",
+        "El token solo llega a la primera capa del build; debería repetir el ARG en cada instrucción RUN para que todas las capas lo reciban"
+      ],
+      "options_en": [
+        "The token is loaded as a daemon variable and expires on restart; it should be kept in a volume that the builder mounts on every run",
+        "The value persists in the final image and can be pulled out of it; a secret mount should expose it only during that instruction",
+        "BuildKit prints every ARG to Docker Hub's public output; it should switch to ENV so the value stays hidden inside the build image",
+        "The token only reaches the first layer of the build; the ARG should be repeated in each RUN instruction so every layer gets it"
+      ],
+      "correct_index": 1,
+      "explanation_es": "Los argumentos de build y las variables de entorno persisten en la imagen final, así que no sirven para secretos; los secret mounts los exponen de forma segura. ENV tampoco ayuda, porque también persiste.",
+      "explanation_en": "Build arguments and environment variables persist in the final image, so they are unsuitable for secrets; secret mounts expose them safely. Switching to ENV does not help, since it persists too.",
+      "source": "Docker Documentation (https://docs.docker.com/build/building/secrets/)"
+    },
+    {
+      "id": "q180603002",
+      "type": "multiple_choice",
+      "skill_id": "sk180603",
+      "question_es": "Un pipeline tiene exportada la variable `API_TOKEN` y ejecuta `docker build --secret id=API_TOKEN .`. ¿Dónde lo encuentra una instrucción `RUN` que monte ese secreto?",
+      "question_en": "A pipeline has the `API_TOKEN` variable exported and runs `docker build --secret id=API_TOKEN .`. Where does a `RUN` instruction that mounts that secret find it?",
+      "options_es": [
+        "Como variable de entorno `API_TOKEN` ya definida en todas las instrucciones RUN del Dockerfile, aunque no monten el secreto",
+        "En un archivo `/run/secrets/API_TOKEN` dentro del contenedor de build, con el mismo nombre que la variable de origen",
+        "En el archivo `/etc/secrets/api_token`, porque el id se convierte a minúsculas cuando BuildKit lo monta en el contenedor",
+        "En el directorio `/root/.docker/` del contenedor de build, junto al fichero de configuración del cliente de Docker"
+      ],
+      "options_en": [
+        "As an `API_TOKEN` environment variable already defined in every RUN instruction of the Dockerfile, even if they do not mount the secret",
+        "In a file at `/run/secrets/API_TOKEN` inside the build container, named exactly like the source variable",
+        "In the file `/etc/secrets/api_token`, because the id is lowercased when BuildKit mounts it inside the container",
+        "In the `/root/.docker/` directory of the build container, next to the Docker client configuration file"
+      ],
+      "correct_index": 2,
+      "explanation_es": "Sin la opción `env`, el secreto se monta como archivo con el mismo nombre que la variable, bajo `/run/secrets/`. Solo está disponible en las instrucciones que lo montan.",
+      "explanation_en": "Without the `env` option, the secret is mounted as a file named like the variable, under `/run/secrets/`. It is only available in the instructions that mount it.",
+      "source": "Docker Documentation (https://docs.docker.com/build/building/secrets/)"
+    },
+    {
+      "id": "q180603003",
+      "type": "multiple_choice",
+      "skill_id": "sk180603",
+      "question_es": "Un Dockerfile debe clonar un repositorio Git privado por SSH durante el build. ¿Cómo deberían darle la credencial al builder?",
+      "question_en": "A Dockerfile must clone a private Git repository over SSH during the build. How should the team hand the credential to the builder?",
+      "options_es": [
+        "Copiar la clave privada con COPY a la imagen y borrarla con `RUN rm` en una capa posterior del Dockerfile de producción",
+        "Pasar la clave como `--build-arg SSH_KEY=$(cat ~/.ssh/id_ed25519)` y escribirla en `~/.ssh` durante el build",
+        "Dejar el build sin credenciales y ejecutar `git clone` desde un contenedor con `~/.ssh` montado como bind mount después",
+        "Pasar el socket del agente con `docker buildx build --ssh default .` y usarlo con un SSH mount en el Dockerfile"
+      ],
+      "options_en": [
+        "Copy the private key into the image with COPY and delete it with `RUN rm` in a later layer of the production Dockerfile",
+        "Pass the key as `--build-arg SSH_KEY=$(cat ~/.ssh/id_ed25519)` and write it into `~/.ssh` during the build",
+        "Leave the build without credentials and run `git clone` afterwards from a container with `~/.ssh` bind-mounted",
+        "Forward the agent socket with `docker buildx build --ssh default .` and use it through an SSH mount in the Dockerfile"
+      ],
+      "correct_index": 3,
+      "explanation_es": "Para sockets o claves SSH existe el SSH mount, que se activa con la opción `--ssh` del build. Copiar la clave o pasarla como argumento la dejaría en la imagen.",
+      "explanation_en": "SSH mounts exist for SSH sockets or keys and are enabled with the build's `--ssh` option. Copying the key or passing it as an argument would leave it in the image.",
+      "source": "Docker Documentation (https://docs.docker.com/build/building/secrets/)"
+    },
+    {
+      "id": "q180603004",
+      "type": "multiple_choice",
+      "skill_id": "sk180603",
+      "question_es": "Una auditoría exige que, si alguien explota una vulnerabilidad del daemon, este no tenga privilegios de root en el host. El equipo ya usa `userns-remap`. ¿Cumple el requisito?",
+      "question_en": "An audit requires that, if someone exploits a daemon vulnerability, the daemon holds no root privileges on the host. The team already uses `userns-remap`. Does that meet the requirement?",
+      "options_es": [
+        "Sí, porque `userns-remap` mueve el daemon a un usuario sin privilegios y solo el runtime de contenedores conserva el root del host",
+        "Sí, porque ambos modos ejecutan daemon y contenedores sin root; solo cambia el rango de subordinate UIDs que cada uno consume",
+        "No, porque con `userns-remap` el daemon sigue corriendo como root; solo el modo rootless ejecuta daemon y contenedores sin root",
+        "No, porque `userns-remap` solo remapea los GIDs; para remapear también los UIDs hace falta instalar el modo rootless encima"
+      ],
+      "options_en": [
+        "Yes, because `userns-remap` moves the daemon to an unprivileged user and only the container runtime keeps the host's root privileges",
+        "Yes, because both modes run daemon and containers without root; only the range of subordinate UIDs each one uses differs",
+        "No, because with `userns-remap` the daemon still runs as root; only rootless mode runs daemon and containers without root",
+        "No, because `userns-remap` only remaps GIDs; remapping UIDs too requires installing rootless mode on top of it"
+      ],
+      "correct_index": 2,
+      "explanation_es": "Con `userns-remap` el daemon conserva el root del host y solo se remapean los IDs de los contenedores. El modo rootless ejecuta además el daemon sin privilegios.",
+      "explanation_en": "With `userns-remap` the daemon keeps the host's root and only container IDs are remapped. Rootless mode also runs the daemon unprivileged.",
+      "source": "Docker Documentation (https://docs.docker.com/engine/security/rootless/)"
+    },
+    {
+      "id": "q180603005",
+      "type": "multiple_choice",
+      "skill_id": "sk180603",
+      "question_es": "Un equipo debe exponer la API del daemon por HTTP a otras máquinas y quiere que solo se conecten clientes con certificado firmado por la CA de la empresa. ¿Qué configuración aplica?",
+      "question_en": "A team must expose the daemon API over HTTP to other machines and wants only clients with a certificate signed by the company CA to connect. Which configuration applies?",
+      "options_es": [
+        "Activar solo `tls`, `tlscert` y `tlskey` en el daemon y limitar el puerto con un firewall perimetral entre los equipos",
+        "Publicar la API en un puerto TCP sin TLS y confiar en que los contenedores no podrán alcanzar ese endpoint desde dentro",
+        "Mantener el socket Unix y compartir su archivo por NFS con permisos 0666 para que los clientes remotos lo usen directamente",
+        "Arrancar el daemon con `tlsverify`, `tlscacert`, `tlscert` y `tlskey` para que autentique a los clientes con esa CA propia"
+      ],
+      "options_en": [
+        "Enable only `tls`, `tlscert` and `tlskey` on the daemon and restrict the port with a perimeter firewall between machines",
+        "Publish the API on a plain TCP port without TLS and trust that containers will not be able to reach that endpoint from inside",
+        "Keep the Unix socket and share its file over NFS with 0666 permissions so remote clients can use it directly",
+        "Start the daemon with `tlsverify`, `tlscacert`, `tlscert` and `tlskey` so it authenticates clients against that CA"
+      ],
+      "correct_index": 3,
+      "explanation_es": "`tlsverify` con `tlscacert` hace que el daemon acepte solo conexiones de clientes autenticados con un certificado firmado por esa CA.",
+      "explanation_en": "`tlsverify` with `tlscacert` makes the daemon accept only connections from clients authenticated by a certificate signed by that CA.",
+      "source": "Docker Documentation (https://docs.docker.com/engine/security/protect-access/)"
+    },
+    {
+      "id": "q180603006",
+      "type": "multiple_choice",
+      "skill_id": "sk180603",
+      "question_es": "Un portal web crea contenedores llamando a la API de Docker con parámetros que escribe el usuario, como la imagen y los volúmenes. ¿Qué riesgo exige validarlos con especial cuidado?",
+      "question_en": "A web portal creates containers by calling the Docker API with user-supplied parameters such as the image and the volumes. What risk calls for validating them with special care?",
+      "options_es": [
+        "Que parámetros manipulados creen contenedores arbitrarios, por ejemplo uno que monte el `/` del host y lo modifique",
+        "Que cada parámetro inválido reinicie el daemon y deje sin servicio a los demás contenedores que se ejecutan en ese host",
+        "Que la API reescriba los cgroups del host cuando recibe un nombre de imagen con más de 64 caracteres en la petición",
+        "Que Docker ignore los límites de memoria y de CPU de los contenedores creados desde un proceso que no es root"
+      ],
+      "options_en": [
+        "That crafted parameters create arbitrary containers, for example one mounting the host's `/` and then modifying it",
+        "That every invalid parameter restarts the daemon and leaves the other containers running on that host without service",
+        "That the API rewrites the host cgroups when it receives an image name longer than 64 characters in the request",
+        "That Docker ignores the memory and CPU limits of containers created from a process that is not running as root"
+      ],
+      "correct_index": 0,
+      "explanation_es": "Quien controla el daemon puede crear un contenedor con el `/` del host montado y alterarlo sin restricciones. Por eso solo deben controlarlo usuarios de confianza.",
+      "explanation_en": "Whoever controls the daemon can create a container with the host's `/` mounted and alter it without restriction. That is why only trusted users should control it.",
+      "source": "Docker Documentation (https://docs.docker.com/engine/security/)"
+    },
+    {
+      "id": "q180603007",
+      "type": "multiple_choice",
+      "skill_id": "sk180603",
+      "question_es": "Un administrador cargó el perfil `docker-nginx` con `apparmor_parser -r -W` y lanza `docker run -d -p 80:80 nginx`, pero el contenedor no queda restringido por ese perfil. ¿Por qué?",
+      "question_en": "An administrator loaded the `docker-nginx` profile with `apparmor_parser -r -W` and runs `docker run -d -p 80:80 nginx`, but the container is not restricted by that profile. Why?",
+      "options_es": [
+        "Porque el perfil se cargó con la opción `-W`, que lo deja en modo complain y nunca lo aplica a contenedores nuevos del host sin más",
+        "Porque falta `--security-opt apparmor=docker-nginx`; sin ella el contenedor usa el perfil `docker-default` en lugar del cargado",
+        "Porque AppArmor solo protege al daemon de Docker y los perfiles personalizados no pueden aplicarse a contenedores",
+        "Porque los perfiles guardados bajo `/etc/apparmor.d/containers/` solo se activan tras reiniciar el host completo"
+      ],
+      "options_en": [
+        "Because the profile was loaded with the `-W` option, which leaves it in complain mode and never applies it to new containers at all",
+        "Because `--security-opt apparmor=docker-nginx` is missing; without it the container uses `docker-default`, not the loaded profile",
+        "Because AppArmor only protects the Docker daemon and custom profiles cannot be applied to containers at all",
+        "Because profiles stored under `/etc/apparmor.d/containers/` only become active after the whole host is rebooted"
+      ],
+      "correct_index": 1,
+      "explanation_es": "Cargar el perfil no basta: hay que indicarlo con `--security-opt apparmor=<perfil>`. Si no, el contenedor usa `docker-default`.",
+      "explanation_en": "Loading the profile is not enough: it must be requested with `--security-opt apparmor=<profile>`. Otherwise the container uses `docker-default`.",
+      "source": "Docker Documentation (https://docs.docker.com/engine/security/apparmor/)"
+    },
+    {
+      "id": "q180603008",
+      "type": "multiple_choice",
+      "skill_id": "sk180603",
+      "question_es": "Una aplicación en un contenedor con el perfil seccomp por defecto falla con `Permission Denied` al usar una llamada al sistema poco común que no aparece en el perfil. ¿Qué lo explica?",
+      "question_en": "An application in a container with the default seccomp profile fails with `Permission Denied` when it uses an uncommon system call that the profile does not mention. What explains it?",
+      "options_es": [
+        "El perfil es una denylist: bloquea solo las llamadas marcadas con `SCMP_ACT_ALLOW` y deja pasar el resto de llamadas al kernel",
+        "El perfil devuelve ese error porque la aplicación se ejecuta sin la capability `net_bind_service` en el contenedor",
+        "El perfil es una allowlist con `defaultAction` `SCMP_ACT_ERRNO`: lo que no esté permitido de forma explícita se deniega",
+        "El perfil solo se aplica a los procesos root, así que el error procede del AppArmor `docker-default` del daemon"
+      ],
+      "options_en": [
+        "The profile is a denylist: it blocks only the calls marked `SCMP_ACT_ALLOW` and lets every other call through",
+        "The profile returns that error because the application runs without the `net_bind_service` capability in the container",
+        "The profile is an allowlist with `defaultAction` `SCMP_ACT_ERRNO`: whatever is not explicitly allowed gets denied",
+        "The profile only applies to root processes, so the error comes from the daemon's `docker-default` AppArmor profile"
+      ],
+      "correct_index": 2,
+      "explanation_es": "El perfil seccomp por defecto deniega todo salvo lo que lista como permitido, con `SCMP_ACT_ERRNO` como acción por defecto, lo que produce `Permission Denied`.",
+      "explanation_en": "The default seccomp profile denies everything except what it lists as allowed, with `SCMP_ACT_ERRNO` as the default action, which yields `Permission Denied`.",
+      "source": "Docker Documentation (https://docs.docker.com/engine/security/seccomp/)"
+    },
+    {
+      "id": "q180603009",
+      "type": "multiple_choice",
+      "skill_id": "sk180603",
+      "question_es": "Con `DOCKER_CONTENT_TRUST=1`, `docker pull registry.example.com/user/image:1` falla porque ese tag no tiene firma. ¿Qué pasa si se hace el pull con `registry.example.com/user/image@sha256:<digest>`?",
+      "question_en": "With `DOCKER_CONTENT_TRUST=1`, `docker pull registry.example.com/user/image:1` fails because that tag has no signature. What happens if the pull uses `registry.example.com/user/image@sha256:<digest>`?",
+      "options_es": [
+        "Funciona mientras el hash exista, porque una operación con un hash de contenido explícito no exige una firma del tag",
+        "Falla igual, porque Content Trust también exige firma para los digests y solo admite imágenes con un tag firmado en Notary",
+        "Funciona, pero el daemon marca la imagen como firmada y crea una entrada nueva en el servidor Notary del registro",
+        "Falla, porque con la variable activada el cliente solo acepta imágenes cuya firma haya generado el root key local"
+      ],
+      "options_en": [
+        "It works as long as the hash exists, because an operation with an explicit content hash does not require a tag signature",
+        "It fails just the same, because Content Trust also demands a signature for digests and only accepts images with a signed tag",
+        "It works, but the daemon marks the image as signed and creates a new entry on the registry's Notary server",
+        "It fails, because with the variable enabled the client only accepts images whose signature the local root key generated"
+      ],
+      "correct_index": 0,
+      "explanation_es": "Content Trust filtra por tags firmados, pero una operación con hash de contenido explícito siempre tiene éxito si el hash existe.",
+      "explanation_en": "Content Trust filters by signed tags, but an operation with an explicit content hash always succeeds if the hash exists.",
+      "source": "Docker Documentation (https://docs.docker.com/engine/security/trust/)"
+    },
+    {
+      "id": "q180603010",
+      "type": "multiple_choice",
+      "skill_id": "sk180603",
+      "question_es": "Un equipo ejecuta nginx con `--privileged` solo para que escuche en el puerto 80 dentro del contenedor. ¿Qué enfoque reduce mejor la superficie de ataque?",
+      "question_en": "A team runs nginx with `--privileged` just so it can listen on port 80 inside the container. Which approach reduces the attack surface best?",
+      "options_es": [
+        "Mantener `--privileged` pero añadir `--read-only` al contenedor, ya que eso quita al proceso la posibilidad de abrir sockets de red",
+        "Cambiar `--privileged` por `--cap-add=ALL`, porque así el contenedor conserva solo las capabilities que realmente usa",
+        "Ejecutar el contenedor como root y quitarle la red con `--network none`, para que nginx escuche en el puerto 80 sin riesgo",
+        "Quitar `--privileged`, descartar las capabilities y conceder solo `net_bind_service`, que permite puertos por debajo de 1024"
+      ],
+      "options_en": [
+        "Keep `--privileged` but add `--read-only` to the container, since that removes the process's ability to open sockets on any port",
+        "Replace `--privileged` with `--cap-add=ALL`, since that way the container keeps only the capabilities it really uses",
+        "Run the container as root and remove its network with `--network none`, so nginx listens on port 80 without any risk",
+        "Drop `--privileged`, remove all other capabilities and grant only `net_bind_service`, which allows binding ports below 1024"
+      ],
+      "correct_index": 3,
+      "explanation_es": "Para escuchar en puertos bajos basta la capability `net_bind_service`; la buena práctica es quitar todas las demás salvo las necesarias. `--privileged` hace justo lo contrario.",
+      "explanation_en": "Listening on low ports only needs the `net_bind_service` capability; best practice is to remove all others except those required. `--privileged` does the opposite.",
+      "source": "Docker Documentation (https://docs.docker.com/engine/security/)"
+    },
+    {
+      "id": "q180604001",
+      "type": "multiple_choice",
+      "skill_id": "sk180604",
+      "question_es": "Un equipo lanza `docker run --memory=300m --memory-swap=1g api`. ¿Cuánto swap puede usar como máximo ese contenedor?",
+      "question_en": "A team runs `docker run --memory=300m --memory-swap=1g api`. How much swap can that container use at most?",
+      "options_es": [
+        "1 GB de swap, porque --memory-swap fija solo el intercambio",
+        "300 MB de swap, porque --memory-swap se suma al valor de --memory",
+        "700 MB de swap, porque --memory-swap cuenta memoria y swap en conjunto",
+        "Nada de swap, porque esa combinación solo funciona si ambos valores son iguales"
+      ],
+      "options_en": [
+        "1 GB of swap, because --memory-swap sets only the swap space itself",
+        "300 MB of swap, because --memory-swap is added on top of the --memory value",
+        "700 MB of swap, because --memory-swap counts memory and swap together",
+        "No swap at all, because the pair only works when both values are equal"
+      ],
+      "correct_index": 2,
+      "explanation_es": "--memory-swap es el total de memoria más swap; con --memory=300m quedan 1g - 300m = 700m de swap. Igualar ambos valores sería lo que impide usar swap.",
+      "explanation_en": "--memory-swap is the combined total of memory plus swap, so with --memory=300m the container gets 1g - 300m = 700m of swap. Only setting both to the same value would rule swap out.",
+      "source": "Docker Documentation (https://docs.docker.com/engine/containers/resource_constraints/)"
+    },
+    {
+      "id": "q180604002",
+      "type": "multiple_choice",
+      "skill_id": "sk180604",
+      "question_es": "Durante una prueba de carga quieres ver en directo la CPU, la memoria frente a su límite y la E/S de red de `redis1` y `redis2`. ¿Qué comando usas?",
+      "question_en": "During a load test you want a live view of CPU, memory against its limit and network I/O for `redis1` and `redis2`. Which command do you use?",
+      "options_es": [
+        "`docker stats redis1 redis2`, que emite en directo CPU, memoria y red",
+        "`docker inspect redis1 redis2`, que muestra la configuración de montajes",
+        "`docker ps --no-trunc`, que lista los IDs largos de cada contenedor",
+        "`grep cgroup /proc/mounts`, que indica dónde están montados los cgroups"
+      ],
+      "options_en": [
+        "`docker stats redis1 redis2`, which streams live CPU, memory, network",
+        "`docker inspect redis1 redis2`, which prints each mount configuration in JSON",
+        "`docker ps --no-trunc`, which lists the full long ID of each one",
+        "`grep cgroup /proc/mounts`, which shows the cgroup mount points"
+      ],
+      "correct_index": 0,
+      "explanation_es": "`docker stats` transmite en directo CPU, uso y límite de memoria y E/S de red. Los otros comandos muestran configuración, IDs o rutas de cgroups, no métricas en vivo.",
+      "explanation_en": "`docker stats` streams CPU, memory usage and limit, and network I/O live. The other commands show configuration, IDs or cgroup mount points, not live metrics.",
+      "source": "Docker Documentation (https://docs.docker.com/engine/containers/runmetrics/)"
+    },
+    {
+      "id": "q180604003",
+      "type": "multiple_choice",
+      "skill_id": "sk180604",
+      "question_es": "Un servicio corre con `--memory=512m` y `--tmpfs /scratch:size=2g`, esperando 2 GB extra de caché en RAM. ¿Qué pasa si la app llena /scratch?",
+      "question_en": "A service runs with `--memory=512m` and `--tmpfs /scratch:size=2g`, expecting 2 GB of extra RAM cache. What happens if the app fills /scratch?",
+      "options_es": [
+        "Docker concede esos 2 GB fuera del límite de memoria del contenedor",
+        "El tmpfs consume el límite de memoria del contenedor y puede acabar en OOM",
+        "Los datos desbordan a la capa escribible del contenedor sin error",
+        "El límite de memoria del contenedor se amplía hasta 2,5 GB al montar el tmpfs"
+      ],
+      "options_en": [
+        "Docker grants those 2 GB outside the container's memory limit",
+        "The tmpfs eats into the container's memory limit and can end in an OOM",
+        "The data spills into the container's writable layer with no error",
+        "The container's memory limit grows to 2.5 GB as soon as the tmpfs is mounted"
+      ],
+      "correct_index": 1,
+      "explanation_es": "Los datos de un tmpfs cuentan contra el límite de memoria del contenedor y un `size` grande no lo amplía, así que llenarlo puede provocar OOM.",
+      "explanation_en": "tmpfs data counts against the container's memory limit and a large `size` does not raise it, so filling the mount can trigger an OOM.",
+      "source": "Docker Documentation (https://docs.docker.com/engine/storage/tmpfs/)"
+    },
+    {
+      "id": "q180604004",
+      "type": "multiple_choice",
+      "skill_id": "sk180604",
+      "question_es": "En un host con dos CPU, un equipo arranca `docker run --cpus=\"1.5\" app`. ¿A qué ajustes del planificador CFS equivale ese flag?",
+      "question_en": "On a host with two CPUs, a team starts `docker run --cpus=\"1.5\" app`. Which CFS scheduler settings is that flag equivalent to?",
+      "options_es": [
+        "`--cpu-shares=1536`, que da a ese contenedor un peso mayor frente a otros",
+        "`--cpuset-cpus=0-1`, que fija el contenedor a los dos núcleos del host",
+        "`--cpu-period=100000` con `--cpu-quota=150000`, el techo de CPU por periodo",
+        "`--cpu-period=150000` con `--cpu-quota=100000`, un periodo más largo y estricto"
+      ],
+      "options_en": [
+        "`--cpu-shares=1536`, which gives that container a bigger weight than others",
+        "`--cpuset-cpus=0-1`, which pins the container to both cores of the host",
+        "`--cpu-period=100000` with `--cpu-quota=150000`, the CPU ceiling per period",
+        "`--cpu-period=150000` with `--cpu-quota=100000`, a longer and stricter period"
+      ],
+      "correct_index": 2,
+      "explanation_es": "`--cpus=\"1.5\"` es la forma cómoda de fijar un periodo de 100000 µs y una cuota de 150000 µs. La cuota es el techo de CPU por periodo, no un peso relativo ni un conjunto de núcleos.",
+      "explanation_en": "`--cpus=\"1.5\"` is the convenient way to set a 100000 µs period and a 150000 µs quota. The quota is a per-period CPU ceiling, not a relative weight or a set of cores.",
+      "source": "Docker Documentation (https://docs.docker.com/engine/containers/resource_constraints/)"
+    },
+    {
+      "id": "q180604005",
+      "type": "multiple_choice",
+      "skill_id": "sk180604",
+      "question_es": "Dos contenedores comparten un host con CPU de sobra: uno con `--cpu-shares=2048` y otro con `--cpu-shares=512`. ¿Cómo se reparte la CPU?",
+      "question_en": "Two containers share a host with plenty of spare CPU: one runs with `--cpu-shares=2048` and the other with `--cpu-shares=512`. How is CPU split?",
+      "options_es": [
+        "El primero obtiene siempre cuatro veces más CPU, aunque nadie compita",
+        "El segundo queda limitado a 512 microsegundos de CPU por cada periodo",
+        "Ambos usan la CPU que necesiten; el peso solo cuenta si la CPU escasea",
+        "El primero reserva una CPU garantizada que el segundo no puede usar jamás"
+      ],
+      "options_en": [
+        "The first one always gets four times more CPU, even if nothing is competing",
+        "The second one is capped at 512 microseconds of CPU per scheduler period",
+        "Both use the CPU they need; weights only count once CPU becomes scarce",
+        "The first one reserves a guaranteed CPU the second can never touch"
+      ],
+      "correct_index": 2,
+      "explanation_es": "`--cpu-shares` es un límite blando: solo se aplica cuando los ciclos de CPU están restringidos. Con CPU de sobra, cada contenedor usa lo que necesita.",
+      "explanation_en": "`--cpu-shares` is a soft limit: it is only enforced when CPU cycles are constrained. With CPU to spare, each container uses what it needs.",
+      "source": "Docker Documentation (https://docs.docker.com/engine/containers/resource_constraints/)"
+    },
+    {
+      "id": "q180604006",
+      "type": "multiple_choice",
+      "skill_id": "sk180604",
+      "question_es": "Una tarea batch corre con `--restart on-failure:3` y termina con código de salida 0 al acabar su trabajo. ¿Qué hace Docker?",
+      "question_en": "A batch job runs with `--restart on-failure:3` and exits with code 0 once its work is done. What does Docker do?",
+      "options_es": [
+        "La reinicia hasta tres veces, porque el contador cuenta cualquier salida",
+        "La deja parada, porque on-failure solo actúa ante salidas con error",
+        "La reinicia sin parar mientras el daemon siga en marcha y activo",
+        "La reinicia una vez y después la marca como fallida de forma definitiva"
+      ],
+      "options_en": [
+        "It restarts it up to three times, because the counter covers any exit",
+        "It leaves it stopped, as on-failure acts only on exits with an error",
+        "It restarts it forever as long as the daemon stays up and running",
+        "It restarts it once and then marks it as permanently failed afterwards"
+      ],
+      "correct_index": 1,
+      "explanation_es": "`on-failure` solo reinicia cuando el contenedor sale con error, es decir, con un código distinto de cero. Una salida 0 se considera terminada con éxito y el contenedor se queda parado.",
+      "explanation_en": "`on-failure` only restarts a container that exits with an error, meaning a non-zero code. Exit code 0 counts as clean completion, so the container stays stopped.",
+      "source": "Docker Documentation (https://docs.docker.com/engine/containers/start-containers-automatically/)"
+    },
+    {
+      "id": "q180604007",
+      "type": "multiple_choice",
+      "skill_id": "sk180604",
+      "question_es": "Un contenedor con `--restart always` tiene un bug de configuración y muere a los 2 segundos de arrancar. ¿Qué ocurre con la política de reinicio?",
+      "question_en": "A container with `--restart always` has a configuration bug and dies 2 seconds after starting. What happens with the restart policy?",
+      "options_es": [
+        "No actúa, porque exige que el contenedor lleve al menos 10 segundos en marcha",
+        "Lo reinicia cada 2 segundos sin límite hasta que alguien lo detenga a mano",
+        "Reinicia el contenedor una vez y después pasa a tratarlo como detenido a mano por Docker",
+        "Lo elimina con `docker rm` al fallar el primer arranque, para evitar bucles"
+      ],
+      "options_en": [
+        "It does not kick in, because the container must be up at least 10 seconds first",
+        "It restarts it every 2 seconds without limit until someone stops it by hand",
+        "It restarts the container once and then treats it as manually stopped from then on",
+        "It removes it with `docker rm` after the first failed start, to avoid loops"
+      ],
+      "correct_index": 0,
+      "explanation_es": "La política solo se activa cuando el contenedor ha arrancado con éxito, es decir, lleva vivo al menos 10 segundos. Así un contenedor que no llega a arrancar no entra en un bucle de reinicios.",
+      "explanation_en": "The policy only applies once the container has started successfully, meaning it has been up for at least 10 seconds. That keeps a container that never really starts out of a restart loop.",
+      "source": "Docker Documentation (https://docs.docker.com/engine/containers/start-containers-automatically/)"
+    },
+    {
+      "id": "q180604008",
+      "type": "multiple_choice",
+      "skill_id": "sk180604",
+      "question_es": "Un equipo debe actualizar Docker en un servidor sin parar los contenedores en marcha, aunque admite cortes breves de red. ¿Qué usa?",
+      "question_en": "A team must upgrade Docker on a server without stopping its running containers, accepting brief network interruptions. What should it use?",
+      "options_es": [
+        "`--restart always` en cada contenedor, para que sigan activos durante la actualización",
+        "El flag `--live-restore` del daemon, que los mantiene en marcha en la actualización",
+        "`--init` en cada contenedor, para que el init los recoja al reiniciar el daemon",
+        "Un `docker update --restart no`, para que la actualización no los reinicie"
+      ],
+      "options_en": [
+        "`--restart always` on each container, so they stay active during the upgrade",
+        "The daemon's `--live-restore` flag, which keeps them running on upgrade",
+        "`--init` on each container, so the init reaps them when the daemon restarts",
+        "A `docker update --restart no`, so the upgrade does not restart them"
+      ],
+      "correct_index": 1,
+      "explanation_es": "`--live-restore` de `dockerd` mantiene los contenedores en marcha durante la actualización, aunque la red y la entrada del usuario se interrumpen. Las políticas de reinicio son otra cosa: relanzan tras una salida.",
+      "explanation_en": "The `dockerd` `--live-restore` flag keeps containers running during an upgrade, though networking and user input are interrupted. Restart policies are different: they relaunch a container after it exits.",
+      "source": "Docker Documentation (https://docs.docker.com/engine/containers/start-containers-automatically/)"
+    },
+    {
+      "id": "q180604009",
+      "type": "multiple_choice",
+      "skill_id": "sk180604",
+      "question_es": "Un equipo ejecuta `docker run -p 5432:5432 postgres` en un servidor con IP pública, pero la base solo debe verla el propio host. ¿Qué cambia?",
+      "question_en": "A team runs `docker run -p 5432:5432 postgres` on a server with a public IP, but only the host itself should reach the database. What should change?",
+      "options_es": [
+        "`-p 5432:5432/tcp`, porque indicar el protocolo restringe el acceso al host",
+        "`-p 0.0.0.0:5432:5432`, porque fijar la dirección limita a la propia máquina",
+        "`-p 5432:5432/udp`, porque el tráfico UDP no sale de la máquina local",
+        "`-p 127.0.0.1:5432:5432`, para publicar solo en la dirección de loopback"
+      ],
+      "options_en": [
+        "`-p 5432:5432/tcp`, because naming the protocol restricts access to the host",
+        "`-p 0.0.0.0:5432:5432`, because pinning the address limits it to this machine",
+        "`-p 5432:5432/udp`, because UDP traffic never leaves the local machine",
+        "`-p 127.0.0.1:5432:5432`, to publish only on the host's loopback address"
+      ],
+      "correct_index": 3,
+      "explanation_es": "Sin dirección, Docker publica en todas las interfaces y el puerto queda expuesto al exterior. Anteponer `127.0.0.1` lo limita al host Docker.",
+      "explanation_en": "Without an address, Docker publishes on all host interfaces and the port is exposed to the outside world. Prefixing `127.0.0.1` limits it to the Docker host.",
+      "source": "Docker Documentation (https://docs.docker.com/engine/network/port-publishing/)"
+    },
+    {
+      "id": "q180604010",
+      "type": "multiple_choice",
+      "skill_id": "sk180604",
+      "question_es": "El proceso principal de una imagen lanza hijos y no los recoge (reaping) bien cuando el contenedor termina. ¿Qué opción de `docker run` conviene?",
+      "question_en": "An image's main process spawns children and does not reap them properly when the container exits. Which `docker run` option fits?",
+      "options_es": [
+        "`--init`, que pone un init mínimo como proceso principal y recoge hijos",
+        "`--restart on-failure`, que relanza los hijos huérfanos si salen con error",
+        "`--oom-kill-disable`, que impide al kernel matar a los procesos hijos",
+        "Instalar `systemd` dentro de la imagen, más completo que `--init` aquí"
+      ],
+      "options_en": [
+        "`--init`, which puts a tiny init in as the main process and reaps the children",
+        "`--restart on-failure`, which relaunches orphaned children that exit with errors",
+        "`--oom-kill-disable`, which stops the kernel from killing the child processes",
+        "Installing `systemd` inside the image, which is more complete than `--init`"
+      ],
+      "correct_index": 0,
+      "explanation_es": "`--init` inserta un init diminuto como proceso principal que se encarga de recoger a los procesos hijos al salir. La guía lo considera mejor que un init completo como `systemd` dentro del contenedor.",
+      "explanation_en": "`--init` inserts a tiny init as the main process that reaps child processes on exit. The guide considers it better than a full init such as `systemd` inside the container.",
+      "source": "Docker Documentation (https://docs.docker.com/engine/containers/multi-service_container/)"
+    }
+  ]
+}

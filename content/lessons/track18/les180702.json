@@ -1,0 +1,15 @@
+{
+  "id": "les180702",
+  "skill_id": "sk180702",
+  "title_es": "Jobs y CronJobs",
+  "title_en": "Jobs and CronJobs",
+  "duration_minutes": 30,
+  "difficulty": "intermediate",
+  "resources": [
+    "https://kubernetes.io/docs/concepts/workloads/controllers/job/",
+    "https://kubernetes.io/docs/concepts/workloads/controllers/cron-jobs/"
+  ],
+  "body_es": "Un Job crea uno o más Pods y los reintenta hasta que un número fijado de ellos termina con éxito. Su plantilla de Pod solo admite restartPolicy Never u OnFailure. Con OnFailure el contenedor se relanza en el mismo nodo; con Never, un fallo hace que el Job cree un Pod nuevo. Cada fallo cuenta contra backoffLimit, con esperas exponenciales de 10 s, 20 s, 40 s hasta un máximo de diez minutos. Si necesitas un tope de tiempo, activeDeadlineSeconds manda sobre backoffLimit. Para repartir trabajo, completions fija cuántos Pods deben acabar bien y parallelism cuántos corren a la vez; con completionMode: Indexed cada Pod recibe un índice, visible en JOB_COMPLETION_INDEX. Los Jobs terminados no se borran solos: ttlSecondsAfterFinished los elimina con sus Pods pasado el plazo indicado.\n\nUn CronJob es una línea de crontab que crea Jobs según su schedule, por ejemplo 0 3 * * 1 para los lunes a las 3:00. La zona horaria se indica en timeZone, no dentro de la schedule. concurrencyPolicy decide qué hacer si el Job anterior sigue activo: Allow, Forbid o Replace. startingDeadlineSeconds limita el retraso tolerado al arrancar. successfulJobsHistoryLimit y failedJobsHistoryLimit controlan cuántos Jobs terminados se conservan. Como a veces se crean dos Jobs o ninguno, diseña los Jobs para que sean idempotentes.",
+  "body_en": "A Job creates one or more Pods and keeps retrying them until a set number of them finish successfully. Its Pod template only accepts a restartPolicy of Never or OnFailure. With OnFailure the container is re-run on the same node; with Never, a failure makes the Job create a new Pod. Every failure counts against backoffLimit, with exponential delays of 10s, 20s, 40s up to a ten-minute cap. If you need a time cap, activeDeadlineSeconds wins over backoffLimit. To split work, completions sets how many Pods must succeed and parallelism how many run at once; with completionMode: Indexed each Pod gets an index, exposed as JOB_COMPLETION_INDEX. Finished Jobs do not delete themselves: ttlSecondsAfterFinished removes them with their Pods once the given time has passed.\n\nA CronJob is one line of a crontab that creates Jobs on its schedule, for example 0 3 * * 1 for Mondays at 3 AM. The time zone goes in timeZone, not inside the schedule. concurrencyPolicy decides what to do if the previous Job is still active: Allow, Forbid or Replace. startingDeadlineSeconds limits how late a start is tolerated. successfulJobsHistoryLimit and failedJobsHistoryLimit control how many finished Jobs are kept. Because sometimes two Jobs are created or none, design your Jobs to be idempotent.",
+  "source": "https://kubernetes.io/docs/concepts/workloads/controllers/job/"
+}

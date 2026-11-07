@@ -1,0 +1,18 @@
+{
+  "id": "les180602",
+  "skill_id": "sk180602",
+  "title_es": "Caché de capas y builds multi-stage",
+  "title_en": "Layer Caching and Multi-Stage Builds",
+  "duration_minutes": 30,
+  "difficulty": "intermediate",
+  "resources": [
+    "https://docs.docker.com/build/cache/",
+    "https://docs.docker.com/build/cache/invalidation/",
+    "https://docs.docker.com/build/cache/optimize/",
+    "https://docs.docker.com/build/building/multi-stage/",
+    "https://docs.docker.com/build/building/multi-platform/"
+  ],
+  "body_es": "Cada instrucción de un Dockerfile genera una capa, y Docker intenta reutilizarla de la caché en lugar de ejecutarla de nuevo. La regla clave es que, cuando una capa se invalida, todas las posteriores se repiten, aunque su resultado fuera a ser idéntico. Por eso el orden importa: pon primero lo caro y estable, y al final lo que cambia con frecuencia.\n\nPara `COPY` y `ADD` el builder compara metadatos de los ficheros; para un `RUN` solo mira el texto del comando, no lo que ocurre dentro del contenedor. Eso explica que `RUN apk add curl` no se actualice solo al reconstruir una semana después.\n\nUn ejemplo típico en Node: en vez de `COPY . .` seguido de `RUN npm install`, copia primero `package.json` y el lockfile, instala dependencias y solo entonces copia el código. Tocar un fichero fuente ya no reinstala nada.\n\nSi aun así la capa de instalación se reconstruye, un cache mount como `RUN --mount=type=cache,target=/root/.npm npm install` evita descargar de nuevo los paquetes sin cambios. En CI, donde los builders son efímeros, se exporta e importa la caché con `--cache-to` y `--cache-from`.\n\nLos builds multi-stage añaden otra palanca: usas varios `FROM`, compilas en una etapa con todas las herramientas y copias solo el binario a la etapa final con `COPY --from=build`. Con `docker build --target build .` puedes parar en una etapa concreta para depurarla. La imagen resultante contiene solo lo necesario para ejecutar.\n\nLa misma idea escala a varias arquitecturas: una imagen multi-plataforma es una manifest list y Docker elige la variante según el host.",
+  "body_en": "Every instruction in a Dockerfile produces a layer, and Docker tries to reuse it from the cache instead of executing it again. The key rule is that once a layer is invalidated, every layer after it runs again, even if its result would be identical. That is why order matters: put the expensive, stable steps first and the frequently changing ones last.\n\nFor `COPY` and `ADD` the builder compares file metadata; for a `RUN` it only looks at the command text, not at what happens inside the container. That explains why `RUN apk add curl` does not refresh itself when you rebuild a week later.\n\nA typical Node example: instead of `COPY . .` followed by `RUN npm install`, copy `package.json` and the lockfile first, install dependencies, and only then copy the source code. Touching a source file no longer reinstalls anything.\n\nIf the install layer still gets rebuilt, a cache mount such as `RUN --mount=type=cache,target=/root/.npm npm install` avoids downloading unchanged packages again. In CI, where builders are ephemeral, you export and import the cache with `--cache-to` and `--cache-from`.\n\nMulti-stage builds add another lever: you use several `FROM` lines, compile in one stage that has all the tools, and copy only the binary into the final stage with `COPY --from=build`. With `docker build --target build .` you can stop at a specific stage to debug it. The resulting image contains only what is needed to run.\n\nThe same idea scales to several architectures: a multi-platform image is a manifest list, and Docker picks the variant that matches the host.",
+  "source": "https://docs.docker.com/build/cache/"
+}

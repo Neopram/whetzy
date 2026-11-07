@@ -1,0 +1,924 @@
+{
+  "questions": [
+    {
+      "id": "q180701001",
+      "type": "multiple_choice",
+      "skill_id": "sk180701",
+      "question_es": "Un StatefulSet `db` tiene tres Pods (db-0, db-1, db-2), todos Running y Ready. Un operador le aplica un patch con `replicas=1`. ¿Qué Pod se termina primero?",
+      "question_en": "A StatefulSet `db` has three Pods (db-0, db-1, db-2), all Running and Ready. An operator applies a patch with `replicas=1`. Which Pod is terminated first?",
+      "options_es": [
+        "db-0, porque el ordinal más bajo se libera primero al reducir réplicas",
+        "db-2, el de mayor ordinal; db-1 no se detiene hasta que db-2 cierre del todo",
+        "Los tres a la vez, porque el patch cambia el número deseado de réplicas de golpe",
+        "El Pod que menos CPU consume, que el controller elige tras comparar las métricas"
+      ],
+      "options_en": [
+        "db-0, because the lowest ordinal is released first when replicas are reduced",
+        "db-2, the highest ordinal; db-1 is not stopped until db-2 has completely shut down",
+        "All three at once, because the patch changes the desired replica count in one step",
+        "The Pod using the least CPU, which the controller picks after comparing the metrics"
+      ],
+      "correct_index": 1,
+      "explanation_es": "Al reducir réplicas, los Pods se terminan en orden inverso, de N-1 a 0, y cada uno espera a que su sucesor haya cerrado por completo. Por eso db-2 cae primero.",
+      "explanation_en": "When scaling down, Pods are terminated in reverse order, from N-1 to 0, and each waits for its successor to shut down completely. That is why db-2 goes first.",
+      "source": "Kubernetes Documentation (https://kubernetes.io/docs/concepts/workloads/controllers/statefulset/)"
+    },
+    {
+      "id": "q180701002",
+      "type": "multiple_choice",
+      "skill_id": "sk180701",
+      "question_es": "Un StatefulSet usa `persistentVolumeClaimRetentionPolicy` con `whenDeleted: Delete` y `whenScaled: Delete`. Falla el nodo donde corría `data-1` y el control plane crea un Pod de reemplazo. ¿Qué pasa con el PVC de `data-1`?",
+      "question_en": "A StatefulSet uses `persistentVolumeClaimRetentionPolicy` with `whenDeleted: Delete` and `whenScaled: Delete`. The node running `data-1` fails and the control plane creates a replacement Pod. What happens to the PVC of `data-1`?",
+      "options_es": [
+        "Se borra con el Pod fallido y el reemplazo recibe un PVC nuevo y vacío",
+        "Pasa a Released y un administrador debe reasignarlo al Pod de reemplazo",
+        "Se conserva y el cluster lo adjunta al nodo en que arranca el reemplazo",
+        "Se copia en un snapshot automático y el original se borra tras el arranque"
+      ],
+      "options_en": [
+        "It is deleted with the failed Pod and the replacement receives a new, empty PVC",
+        "It becomes Released and an administrator must manually reassign it to the replacement Pod",
+        "It is kept and reattached to the replacement Pod wherever the scheduler places it",
+        "It is copied into an automatic snapshot and the original is removed after startup"
+      ],
+      "correct_index": 2,
+      "explanation_es": "Esas políticas solo actúan cuando los Pods se eliminan por borrar o reducir el StatefulSet. Una sustitución tras un fallo de nodo conserva el PVC existente.",
+      "explanation_en": "Those policies only apply when Pods are removed because the StatefulSet is deleted or scaled down. Replacing a Pod after a node failure keeps the existing PVC.",
+      "source": "Kubernetes Documentation (https://kubernetes.io/docs/concepts/workloads/controllers/statefulset/)"
+    },
+    {
+      "id": "q180701003",
+      "type": "multiple_choice",
+      "skill_id": "sk180701",
+      "question_es": "Un equipo ejecuta `kubectl delete statefulset web` en un cluster donde no se configuró ninguna política de retención de PVC. ¿Qué ocurre con los volúmenes de sus Pods?",
+      "question_en": "A team runs `kubectl delete statefulset web` on a cluster where no PVC retention policy was configured. What happens to the volumes of its Pods?",
+      "options_es": [
+        "Los PVC y sus PV siguen existiendo, y borrarlos exige hacerlo a mano",
+        "Se borran en cuanto terminan los Pods, porque el StatefulSet es su propietario",
+        "Solo se borran los de ordinal distinto de cero, uno tras otro",
+        "Se marcan para recolección y el garbage collector los elimina en minutos"
+      ],
+      "options_en": [
+        "The PVCs and their PVs keep existing, and removing them has to be done by hand",
+        "They are deleted as soon as the Pods end, because the StatefulSet is their owner",
+        "Only those of Pods with a non-zero ordinal are deleted, one after the other",
+        "They are flagged for collection and the garbage collector removes them in minutes"
+      ],
+      "correct_index": 0,
+      "explanation_es": "Borrar o reducir un StatefulSet no elimina sus volúmenes: se protege el dato por encima de la limpieza automática. La eliminación es manual.",
+      "explanation_en": "Deleting or scaling down a StatefulSet does not remove its volumes: data safety wins over automatic cleanup. Removal is manual.",
+      "source": "Kubernetes Documentation (https://kubernetes.io/docs/concepts/workloads/controllers/statefulset/)"
+    },
+    {
+      "id": "q180701004",
+      "type": "multiple_choice",
+      "skill_id": "sk180701",
+      "question_es": "Un rolling update de un StatefulSet (política OrderedReady) usa una imagen defectuosa y `web-2` nunca llega a Ready; el rollout se queda parado. El equipo revierte la plantilla a la imagen buena, pero nada avanza. ¿Qué falta?",
+      "question_en": "A StatefulSet rolling update (OrderedReady policy) uses a faulty image and `web-2` never becomes Ready; the rollout stalls. The team reverts the template to the good image, but nothing moves. What is missing?",
+      "options_es": [
+        "Reiniciar el kube-controller-manager para que olvide la revisión fallida del set",
+        "Subir `minReadySeconds` para dar más margen de arranque al Pod que está roto",
+        "Esperar a que `revisionHistoryLimit` descarte la revisión defectuosa del historial",
+        "Borrar los Pods que ya intentaron arrancar con la config mala para recrearlos"
+      ],
+      "options_en": [
+        "Restart the kube-controller-manager so that it forgets the failed revision of the set entirely",
+        "Raise `minReadySeconds` to give the broken Pod much more time to start up and pass probes",
+        "Wait for `revisionHistoryLimit` to discard the faulty revision from the stored history",
+        "Delete the Pods that already tried to start with the bad configuration so they are recreated"
+      ],
+      "correct_index": 3,
+      "explanation_es": "El StatefulSet sigue esperando a que el Pod roto llegue a Ready, algo que nunca ocurre. Tras revertir la plantilla hay que borrar esos Pods para que se recreen con la versión buena.",
+      "explanation_en": "The StatefulSet keeps waiting for the broken Pod to become Ready, which never happens. After reverting the template you must delete those Pods so they are recreated with the good version.",
+      "source": "Kubernetes Documentation (https://kubernetes.io/docs/concepts/workloads/controllers/statefulset/)"
+    },
+    {
+      "id": "q180701005",
+      "type": "multiple_choice",
+      "skill_id": "sk180701",
+      "question_es": "Un StatefulSet `web` tiene 4 réplicas (web-0 a web-3) y `rollingUpdate.partition: 2`. Se cambia la imagen en `spec.template`. ¿Qué Pods se actualizan?",
+      "question_en": "A StatefulSet `web` has 4 replicas (web-0 to web-3) and `rollingUpdate.partition: 2`. The image in `spec.template` is changed. Which Pods get updated?",
+      "options_es": [
+        "web-0 y web-1, los de ordinal más bajo y más antiguos",
+        "Solo web-2 y web-3; web-0 y web-1 se quedan en la versión que tenían",
+        "Ninguno, porque una partición menor que el número de réplicas bloquea el cambio",
+        "Los cuatro, de uno en uno; la partición solo decide en qué orden se recorren"
+      ],
+      "options_en": [
+        "web-0 and web-1, which have the lowest ordinals and are the oldest in the set",
+        "Only web-2 and web-3; web-0 and web-1 stay on the version they already had",
+        "None, because a partition lower than the replica count blocks the change",
+        "All four, one at a time; the partition only decides the order they are visited in"
+      ],
+      "correct_index": 1,
+      "explanation_es": "Con una partición se actualizan los Pods con ordinal mayor o igual que ella; los de ordinal menor se quedan como estaban. Sirve para canarios o despliegues por fases.",
+      "explanation_en": "With a partition, Pods whose ordinal is greater than or equal to it are updated; lower ordinals stay as they were. It is useful for canaries or phased rollouts.",
+      "source": "Kubernetes Documentation (https://kubernetes.io/docs/concepts/workloads/controllers/statefulset/)"
+    },
+    {
+      "id": "q180701006",
+      "type": "multiple_choice",
+      "skill_id": "sk180701",
+      "question_es": "Un nodo pierde la red y su Pod `db-0` queda en Terminating. Un ingeniero propone `kubectl delete pod db-0 --grace-period=0 --force` para que el reemplazo arranque ya. ¿Cuál es el riesgo principal?",
+      "question_en": "A node loses its network and its Pod `db-0` is stuck in Terminating. An engineer proposes `kubectl delete pod db-0 --grace-period=0 --force` so the replacement starts right away. What is the main risk?",
+      "options_es": [
+        "El PVC de db-0 se elimina con el Pod forzado y el dato se pierde por completo",
+        "El comando solo funciona con versiones antiguas de kubectl y no tendría ningún efecto real",
+        "Se libera el nombre sin confirmar que el Pod murió y podrían coexistir dos db-0",
+        "El StatefulSet reasigna el ordinal 0 a otro Pod y renumera el resto de las réplicas"
+      ],
+      "options_en": [
+        "The PVC of db-0 is deleted along with the forced Pod and the data is lost entirely",
+        "The command only works with old kubectl versions and would have no effect",
+        "The name is freed without confirming the Pod died and two db-0 could coexist",
+        "The StatefulSet reassigns ordinal 0 to another Pod and renumbers the other replicas"
+      ],
+      "correct_index": 2,
+      "explanation_es": "La eliminación forzada no espera la confirmación del kubelet: libera el nombre y el controller crea otro Pod con la misma identidad mientras el original puede seguir vivo. Eso rompe la garantía de «como máximo uno».",
+      "explanation_en": "Force deletion does not wait for kubelet confirmation: it frees the name and the controller creates another Pod with the same identity while the original may still be running. That breaks the at-most-one guarantee.",
+      "source": "Kubernetes Documentation (https://kubernetes.io/docs/tasks/run-application/force-delete-stateful-set-pod/)"
+    },
+    {
+      "id": "q180701007",
+      "type": "multiple_choice",
+      "skill_id": "sk180701",
+      "question_es": "Un cluster tiene dos StorageClass con la anotación `storageclass.kubernetes.io/is-default-class: \"true\"`, creadas en días distintos. Un desarrollador crea un PVC sin `storageClassName`. ¿Qué clase se le asigna?",
+      "question_en": "A cluster has two StorageClasses carrying the annotation `storageclass.kubernetes.io/is-default-class: \"true\"`, created on different days. A developer creates a PVC without `storageClassName`. Which class is assigned?",
+      "options_es": [
+        "La predeterminada creada más recientemente de las dos que hay en el cluster",
+        "La más antigua, porque el admission controller respeta el orden de alta",
+        "Ninguna: el API server rechaza el PVC al encontrar más de una clase predeterminada",
+        "Ambas: se aprovisionan dos volúmenes y el PVC se vincula al primero que quede listo"
+      ],
+      "options_en": [
+        "The most recently created default class of the two that exist in the cluster",
+        "The older of the two, because the admission controller respects creation order",
+        "None: the API server rejects the PVC on finding more than one default class",
+        "Both: two volumes are provisioned and the PVC binds to whichever is ready first"
+      ],
+      "correct_index": 0,
+      "explanation_es": "Si varias clases llevan la anotación de predeterminada, Kubernetes usa la creada más recientemente, no la más antigua.",
+      "explanation_en": "When several classes carry the default annotation, Kubernetes uses the most recently created one, not the oldest.",
+      "source": "Kubernetes Documentation (https://kubernetes.io/docs/concepts/storage/dynamic-provisioning/)"
+    },
+    {
+      "id": "q180701008",
+      "type": "multiple_choice",
+      "skill_id": "sk180701",
+      "question_es": "Un equipo crea una StorageClass sin campo `reclaimPolicy` y un PVC que aprovisiona un disco dinámicamente. Al acabar las pruebas borran el PVC. ¿Qué pasa con el PV y el disco?",
+      "question_en": "A team creates a StorageClass with no `reclaimPolicy` field and a PVC that dynamically provisions a disk. When testing ends they delete the PVC. What happens to the PV and the disk?",
+      "options_es": [
+        "Ambos se conservan en estado Released hasta que un administrador los limpie",
+        "El PV pasa a Recycle y el disco se limpia con un scrub antes de reutilizarse",
+        "El PV desaparece, pero el disco externo queda como respaldo",
+        "Se destruyen el PV y el disco externo, pues la clase usa la política Delete"
+      ],
+      "options_en": [
+        "Both are kept in the Released state until an administrator cleans them up manually",
+        "The PV moves to Recycle and the disk is scrubbed before it is reused by another claim",
+        "The PV disappears, but the external disk is kept as a backup copy for later recovery",
+        "The PV and the external disk are both destroyed, because the volume inherits Delete"
+      ],
+      "correct_index": 3,
+      "explanation_es": "Los volúmenes aprovisionados dinámicamente heredan la reclaim policy de su StorageClass, que si no se indica es Delete. Al borrar el PVC se eliminan el PV y el almacenamiento externo.",
+      "explanation_en": "Dynamically provisioned volumes inherit the reclaim policy of their StorageClass, which is Delete when unspecified. Deleting the PVC removes both the PV and the external storage.",
+      "source": "Kubernetes Documentation (https://kubernetes.io/docs/concepts/storage/persistent-volumes/)"
+    },
+    {
+      "id": "q180701009",
+      "type": "multiple_choice",
+      "skill_id": "sk180701",
+      "question_es": "En un cluster multizona, un backend solo puede adjuntar cada disco en su propia zona. La StorageClass usa el modo de binding por defecto y algunos Pods quedan sin planificar porque su PV nació en otra zona. ¿Qué cambio lo evita?",
+      "question_en": "In a multi-zone cluster, a storage backend can only attach each disk within its own zone. The StorageClass uses the default binding mode and some Pods remain unschedulable because their PV was created in another zone. Which change avoids this?",
+      "options_es": [
+        "Fijar `nodeName` en el Pod para que el scheduler lo coloque junto al volumen",
+        "Usar `volumeBindingMode: WaitForFirstConsumer` para crear el volumen según el Pod",
+        "Activar `allowVolumeExpansion` para que el volumen crezca hasta alcanzar la zona del Pod",
+        "Marcar la StorageClass como predeterminada para que el scheduler la priorice al decidir"
+      ],
+      "options_en": [
+        "Set `nodeName` on the Pod so the scheduler places it next to the volume directly",
+        "Use `volumeBindingMode: WaitForFirstConsumer` so the volume follows Pod scheduling",
+        "Enable `allowVolumeExpansion` so that the volume can grow into the zone of the Pod",
+        "Mark the StorageClass as default so that the scheduler prioritizes it above others when deciding"
+      ],
+      "correct_index": 1,
+      "explanation_es": "Con `Immediate` el PV se crea al crear el PVC, sin conocer dónde se planificará el Pod. `WaitForFirstConsumer` retrasa el aprovisionamiento hasta que el Pod existe y respeta sus restricciones de topología.",
+      "explanation_en": "With `Immediate` the PV is created when the PVC is, without knowing where the Pod will be scheduled. `WaitForFirstConsumer` delays provisioning until the Pod exists and honours its topology constraints.",
+      "source": "Kubernetes Documentation (https://kubernetes.io/docs/concepts/storage/storage-classes/)"
+    },
+    {
+      "id": "q180701010",
+      "type": "multiple_choice",
+      "skill_id": "sk180701",
+      "question_es": "Un StatefulSet `cache` tiene 3 réplicas. Se borra a mano el Pod `cache-1` y el reemplazo cae en un nodo distinto. Una aplicación cliente tenía guardado el hostname `cache-1`. ¿Qué cabe esperar?",
+      "question_en": "A StatefulSet `cache` has 3 replicas. The Pod `cache-1` is deleted by hand and the replacement lands on a different node. A client application had the hostname `cache-1` stored. What should be expected?",
+      "options_es": [
+        "Deja de resolver: el reemplazo recibe un hostname nuevo con un sufijo aleatorio",
+        "Solo sigue valiendo si el reemplazo cae en el mismo nodo que el Pod anterior",
+        "Sigue valiendo: el hostname sale del nombre del set y del ordinal, no del nodo",
+        "Deja de valer hasta que alguien reasigne el ordinal 1 al Pod nuevo de forma manual"
+      ],
+      "options_en": [
+        "Stops resolving: the replacement gets a brand-new hostname with a random suffix",
+        "Only valid if the replacement lands on the same node the previous Pod had",
+        "Still valid: the hostname derives from the set name and ordinal, not the node",
+        "Stops being valid until someone manually reassigns ordinal 1 to the new Pod"
+      ],
+      "correct_index": 2,
+      "explanation_es": "El hostname se construye como nombre del StatefulSet más ordinal, sin depender del nodo, así que el reemplazo vuelve a ser cache-1 y el cliente sigue funcionando. La identidad sobrevive a la recreación del Pod.",
+      "explanation_en": "The hostname is built as StatefulSet name plus ordinal, independent of the node, so the replacement is cache-1 again and the client keeps working. The identity survives the recreation of the Pod.",
+      "source": "Kubernetes Documentation (https://kubernetes.io/docs/concepts/workloads/controllers/statefulset/)"
+    },
+    {
+      "id": "q180702001",
+      "type": "multiple_choice",
+      "skill_id": "sk180702",
+      "question_es": "Un CronJob crea un Job cada minuto desde las 08:30 y no define startingDeadlineSeconds. El controlador estuvo caído de 08:29 a 10:21 (más de 100 ejecuciones perdidas). ¿Qué ocurre cuando vuelve?",
+      "question_en": "A CronJob creates a Job every minute starting at 08:30 and sets no startingDeadlineSeconds. The controller was down from 08:29 to 10:21 (over 100 missed runs). What happens when it comes back?",
+      "options_es": [
+        "Lanza todos los Jobs perdidos en orden hasta que el CronJob se pone al día",
+        "El CronJob queda suspendido y hay que recrearlo para que siga funcionando",
+        "Avisa con TooManyMissedTimes y arranca solo un Job, el de la última perdida",
+        "Descarta lo perdido y ya no vuelve a crear Jobs hasta reiniciar el controlador"
+      ],
+      "options_en": [
+        "It launches every missed Job in order until the CronJob has caught up",
+        "The CronJob is suspended and must be recreated for it to keep running",
+        "It warns with TooManyMissedTimes and starts one Job for the latest missed run",
+        "It drops the missed runs and creates no more Jobs until the controller restarts"
+      ],
+      "correct_index": 2,
+      "explanation_es": "Con más de 100 ejecuciones perdidas, el controlador registra el aviso y aun así inicia un Job para la más reciente; las anteriores nunca se arrancan. El CronJob sigue funcionando con normalidad.",
+      "explanation_en": "With more than 100 missed schedules the controller records the warning and still starts a Job for the most recent one; earlier ones never start. The CronJob keeps running normally.",
+      "source": "Kubernetes Documentation (https://kubernetes.io/docs/concepts/workloads/controllers/cron-jobs/)"
+    },
+    {
+      "id": "q180702002",
+      "type": "multiple_choice",
+      "skill_id": "sk180702",
+      "question_es": "Un CronJob genera un informe cada hora, pero a veces una ejecución se cuelga y dura más de una hora. El equipo quiere que la ejecución nueva sustituya a la que sigue en marcha. ¿Qué ajuste del CronJob encaja?",
+      "question_en": "A CronJob builds a report every hour, but sometimes a run hangs and lasts over an hour. The team wants the new run to take the place of the one still running. Which CronJob setting fits?",
+      "options_es": [
+        "Replace, que sustituye el Job que sigue en curso por uno nuevo cuando toca",
+        "Forbid, que omite la ejecución nueva mientras la anterior siga sin terminar",
+        "Allow, que lanza la ejecución nueva y deja la anterior corriendo en paralelo",
+        "startingDeadlineSeconds, que descarta la ejecución si llega con retraso"
+      ],
+      "options_en": [
+        "Replace, which swaps the running Job for a new one when the time comes",
+        "Forbid, which skips the new run while the previous one has not finished",
+        "Allow, which starts the new run and leaves the old one running alongside",
+        "startingDeadlineSeconds, which drops any run that starts too late"
+      ],
+      "correct_index": 0,
+      "explanation_es": "Replace es la política que cambia el Job aún activo por uno nuevo. Forbid haría justo lo contrario: conservar el viejo y saltarse el nuevo.",
+      "explanation_en": "Replace is the policy that swaps the still-active Job for a new one. Forbid does the opposite: it keeps the old one and skips the new one.",
+      "source": "Kubernetes Documentation (https://kubernetes.io/docs/concepts/workloads/controllers/cron-jobs/)"
+    },
+    {
+      "id": "q180702003",
+      "type": "multiple_choice",
+      "skill_id": "sk180702",
+      "question_es": "Un Job tiene backoffLimit: 5 y activeDeadlineSeconds: 100. Sus Pods fallan sin parar y a los 100 s solo se han gastado 2 reintentos. ¿Qué pasa?",
+      "question_en": "A Job has backoffLimit: 5 and activeDeadlineSeconds: 100. Its Pods keep failing and after 100 s only 2 retries have been used. What happens?",
+      "options_es": [
+        "El Job sigue creando Pods hasta agotar los 5 reintentos y entonces falla",
+        "El Job se pausa a los 100 s y se reanuda cuando alguien lo desuspende",
+        "Los Pods en marcha acaban sus reintentos y el Job se marca como Complete",
+        "Los Pods se terminan y el Job pasa a Failed con motivo DeadlineExceeded"
+      ],
+      "options_en": [
+        "The Job keeps creating Pods until all 5 retries are used and then fails",
+        "The Job pauses at 100 s and resumes once someone unsuspends it",
+        "The running Pods finish their retries and the Job is marked Complete",
+        "The Pods are terminated and the Job turns Failed with DeadlineExceeded"
+      ],
+      "correct_index": 3,
+      "explanation_es": "activeDeadlineSeconds tiene prioridad sobre backoffLimit: al llegar al límite de tiempo se terminan los Pods y el Job queda Failed aunque sobren reintentos.",
+      "explanation_en": "activeDeadlineSeconds takes precedence over backoffLimit: at the time limit the Pods are terminated and the Job is Failed even with retries left.",
+      "source": "Kubernetes Documentation (https://kubernetes.io/docs/concepts/workloads/controllers/job/)"
+    },
+    {
+      "id": "q180702004",
+      "type": "multiple_choice",
+      "skill_id": "sk180702",
+      "question_es": "Un ingeniero crea un Job con ttlSecondsAfterFinished: 0 y planea revisar los logs de sus Pods una hora después de que termine. ¿Qué encontrará?",
+      "question_en": "An engineer creates a Job with ttlSecondsAfterFinished: 0 and plans to check its Pods' logs an hour after it finishes. What will they find?",
+      "options_es": [
+        "El Job y sus Pods siguen ahí hasta que alguien los borre con kubectl",
+        "El Job ya es apto para borrarse nada más terminar, y sus Pods caen con él",
+        "Los Pods se conservan una hora y luego se eliminan junto con el Job",
+        "El valor 0 desactiva la limpieza, así que todo se conserva indefinidamente"
+      ],
+      "options_en": [
+        "The Job and its Pods stay around until someone deletes them with kubectl",
+        "The Job is eligible for deletion once it finishes, and its Pods go too",
+        "The Pods are kept for an hour and then removed together with the Job",
+        "The value 0 turns cleanup off, so everything is kept indefinitely"
+      ],
+      "correct_index": 1,
+      "explanation_es": "Con 0 el Job puede borrarse automáticamente en cuanto termina, en cascada con sus Pods. Es dejar el campo sin definir lo que evita la limpieza por TTL.",
+      "explanation_en": "With 0 the Job can be deleted automatically as soon as it finishes, cascading to its Pods. Leaving the field unset is what avoids TTL cleanup.",
+      "source": "Kubernetes Documentation (https://kubernetes.io/docs/concepts/workloads/controllers/job/)"
+    },
+    {
+      "id": "q180702005",
+      "type": "multiple_choice",
+      "skill_id": "sk180702",
+      "question_es": "Un Job usa restartPolicy: OnFailure y el proceso de su contenedor sale con un código distinto de cero. ¿Cómo se reintenta?",
+      "question_en": "A Job uses restartPolicy: OnFailure and its container process exits with a non-zero code. How is the retry done?",
+      "options_es": [
+        "El Job borra el Pod y crea uno nuevo en otro nodo distinto",
+        "El Job se marca como Failed sin ningún reintento adicional",
+        "El Pod pasa a Succeeded porque OnFailure ignora los códigos de salida",
+        "El Pod sigue en el nodo y el contenedor se vuelve a ejecutar allí"
+      ],
+      "options_en": [
+        "The Job deletes the Pod and creates a new one on a different node",
+        "The Job is marked Failed with no additional retry attempts",
+        "The Pod becomes Succeeded because OnFailure ignores exit codes",
+        "The Pod stays on the node and the container is run again there"
+      ],
+      "correct_index": 3,
+      "explanation_es": "Con OnFailure el reinicio es local: el Pod permanece y el contenedor se relanza. Con Never, en cambio, el fallo del Pod hace que el Job cree un Pod nuevo.",
+      "explanation_en": "With OnFailure the restart is local: the Pod stays and the container is re-run. With Never, a failed Pod makes the Job create a new Pod instead.",
+      "source": "Kubernetes Documentation (https://kubernetes.io/docs/concepts/workloads/controllers/job/)"
+    },
+    {
+      "id": "q180702006",
+      "type": "multiple_choice",
+      "skill_id": "sk180702",
+      "question_es": "Un Job Indexed de 10 índices usa backoffLimitPerIndex. Al terminar, 7 índices han ido bien y 3 han agotado sus reintentos. ¿Cuál es el estado del Job?",
+      "question_en": "An Indexed Job with 10 indexes uses backoffLimitPerIndex. When done, 7 indexes succeeded and 3 used up their retries. What is the Job's state?",
+      "options_es": [
+        "Complete, porque la mayoría de los índices acabó con éxito",
+        "Complete, pero con los 3 índices fallidos anotados como advertencia",
+        "Failed, aunque casi todos los índices se hayan procesado bien",
+        "Suspended, a la espera de que alguien reintente los índices fallidos"
+      ],
+      "options_en": [
+        "Complete, since the large majority of the indexes ended up successful",
+        "Complete, but the 3 failed indexes are recorded as a warning",
+        "Failed, even though nearly all of the indexes were handled fine",
+        "Suspended, waiting for someone to retry the 3 failed indexes"
+      ],
+      "correct_index": 2,
+      "explanation_es": "Si al menos un índice falla, el Job se marca Failed al acabar todos, por muchos que hayan tenido éxito. Los índices fallidos quedan en status.failedIndexes.",
+      "explanation_en": "If at least one index fails, the Job is marked Failed once all finish, however many succeeded. The failed ones are listed in status.failedIndexes.",
+      "source": "Kubernetes Documentation (https://kubernetes.io/docs/concepts/workloads/controllers/job/)"
+    },
+    {
+      "id": "q180702007",
+      "type": "multiple_choice",
+      "skill_id": "sk180702",
+      "question_es": "Un Job tiene completions: 3 y parallelism: 10, sin colas ni más ajustes. ¿Cuántos Pods corren a la vez como máximo?",
+      "question_en": "A Job has completions: 3 and parallelism: 10, with no queues or other settings. How many Pods run at once at most?",
+      "options_es": [
+        "Diez, porque parallelism fija siempre el número exacto de Pods a la vez",
+        "Tres, porque no superan las finalizaciones que aún faltan por lograr",
+        "Uno, porque los Jobs con completions arrancan sus Pods en serie",
+        "Trece, porque se suman ambos valores mientras haya capacidad"
+      ],
+      "options_en": [
+        "Ten, since parallelism always sets the exact number of Pods at a time",
+        "Three, since they never exceed the completions still pending",
+        "One, since Jobs with completions start their Pods in sequence",
+        "Thirteen, since both values add up while there is capacity"
+      ],
+      "correct_index": 1,
+      "explanation_es": "En un Job de recuento fijo, el paralelismo real no supera las finalizaciones pendientes, así que el valor 10 se ignora en la práctica.",
+      "explanation_en": "In a fixed completion count Job, actual parallelism cannot exceed the remaining completions, so the value 10 is effectively ignored.",
+      "source": "Kubernetes Documentation (https://kubernetes.io/docs/concepts/workloads/controllers/job/)"
+    },
+    {
+      "id": "q180702008",
+      "type": "multiple_choice",
+      "skill_id": "sk180702",
+      "question_es": "Una persona pone .spec.suspend: true en un CronJob mientras uno de sus Jobs lleva diez minutos ejecutándose. ¿Qué pasa con ese Job?",
+      "question_en": "Someone sets .spec.suspend: true on a CronJob while one of its Jobs has been running for ten minutes. What happens to that Job?",
+      "options_es": [
+        "Se termina enseguida con SIGTERM y cuenta como un Job fallido",
+        "Queda pausado hasta que alguien reactive el CronJob de nuevo",
+        "Se sustituye por una copia nueva que se ejecuta con la plantilla vigente",
+        "Sigue ejecutándose: la suspensión no afecta a los Jobs ya iniciados"
+      ],
+      "options_en": [
+        "It is stopped right away with SIGTERM and counts as a failed Job",
+        "It is paused until someone turns the CronJob back on again",
+        "It is replaced by a fresh copy that runs with the current template",
+        "It keeps running, as suspension leaves already started Jobs alone"
+      ],
+      "correct_index": 3,
+      "explanation_es": "El campo suspend del CronJob solo frena las ejecuciones futuras; los Jobs que ya se habían iniciado continúan hasta terminar.",
+      "explanation_en": "The CronJob's suspend field only holds back future runs; Jobs that had already started carry on until they finish.",
+      "source": "Kubernetes Documentation (https://kubernetes.io/docs/concepts/workloads/controllers/cron-jobs/)"
+    },
+    {
+      "id": "q180702009",
+      "type": "multiple_choice",
+      "skill_id": "sk180702",
+      "question_es": "Un Job sale con código 42 cuando hay un bug de software que ningún reintento arreglará, pero sigue reintentando hasta agotar backoffLimit. ¿Qué mecanismo permite cortarlo al instante?",
+      "question_en": "A Job exits with code 42 on a software bug no retry will fix, yet it keeps retrying until backoffLimit runs out. Which mechanism lets you stop it right away?",
+      "options_es": [
+        "Subir ttlSecondsAfterFinished para que el Job se elimine antes de tiempo",
+        "Un podFailurePolicy con una regla FailJob para ese código de salida",
+        "Añadir concurrencyPolicy: Forbid dentro de la plantilla del Job",
+        "Cambiar restartPolicy a Always para que el contenedor se reinicie"
+      ],
+      "options_en": [
+        "Raising ttlSecondsAfterFinished so the Job is deleted ahead of time",
+        "A podFailurePolicy with a FailJob action rule for that exit code",
+        "Adding concurrencyPolicy: Forbid inside the Job's template",
+        "Changing restartPolicy to Always so the container restarts"
+      ],
+      "correct_index": 1,
+      "explanation_es": "El Pod failure policy permite terminar el Job al detectar un código concreto, evitando reintentos innecesarios ante un fallo no recuperable.",
+      "explanation_en": "A Pod failure policy lets the Job terminate on a specific exit code, avoiding unnecessary retries on a non-retriable failure.",
+      "source": "Kubernetes Documentation (https://kubernetes.io/docs/tasks/job/pod-failure-policy/)"
+    },
+    {
+      "id": "q180702010",
+      "type": "multiple_choice",
+      "skill_id": "sk180702",
+      "question_es": "Un CronJob usa la schedule \"CRON_TZ=Europe/Madrid 0 3 * * *\" para correr a las 3:00 hora de Madrid. ¿Qué ocurre al aplicarlo?",
+      "question_en": "A CronJob uses the schedule \"CRON_TZ=Europe/Madrid 0 3 * * *\" to run at 3:00 Madrid time. What happens when it is applied?",
+      "options_es": [
+        "Funciona y aplica la zona horaria de Madrid tal como quería el equipo",
+        "Kubernetes lo rechaza con un error de validación; se usa timeZone",
+        "Se crea, pero la parte CRON_TZ se ignora y corre en la hora local",
+        "Se crea y avisa con un evento de que la zona no está soportada"
+      ],
+      "options_en": [
+        "It works and applies the Madrid time zone, as the team had intended",
+        "Kubernetes rejects it with a validation error; .spec.timeZone is needed",
+        "It is created, but the CRON_TZ part is ignored and it runs in local time",
+        "It is created and raises an event saying the zone is not supported"
+      ],
+      "correct_index": 1,
+      "explanation_es": "CRON_TZ y TZ dentro de schedule no están soportados y provocan un error de validación; la zona se indica en el campo timeZone.",
+      "explanation_en": "CRON_TZ and TZ inside schedule are unsupported and cause a validation error; the zone goes in the timeZone field.",
+      "source": "Kubernetes Documentation (https://kubernetes.io/docs/concepts/workloads/controllers/cron-jobs/)"
+    },
+    {
+      "id": "q180703001",
+      "type": "multiple_choice",
+      "skill_id": "sk180703",
+      "question_es": "Un Pod se crea con `nodeName: kube-01`, pero ese nodo no tiene memoria libre suficiente para sus requests. ¿Qué ocurre?",
+      "question_en": "A Pod is created with `nodeName: kube-01`, but that node lacks enough free memory for its requests. What happens?",
+      "options_es": [
+        "El scheduler lo deja Pending hasta que logra recolocarlo en otro nodo con memoria libre",
+        "El scheduler aplica preemption sobre otros Pods de kube-01 para hacerle sitio",
+        "El Pod falla indicando un motivo como OutOfmemory, porque el scheduler no interviene",
+        "El kubelet de kube-01 lo acepta igualmente y lo ejecuta por encima de la capacidad real"
+      ],
+      "options_en": [
+        "The scheduler keeps it Pending until it manages to move it to another node with free memory",
+        "The scheduler preempts other Pods on kube-01 to make room for it",
+        "The Pod fails with a reason such as OutOfmemory, because no scheduler is involved here",
+        "The kubelet on kube-01 accepts it anyway and runs it beyond the node's real capacity"
+      ],
+      "correct_index": 2,
+      "explanation_es": "Con `nodeName` el scheduler ignora el Pod y solo el kubelet del nodo nombrado intenta ejecutarlo; si no hay recursos, el Pod falla con OutOfmemory u OutOfcpu.",
+      "explanation_en": "With `nodeName` the scheduler ignores the Pod and only the named node's kubelet tries to run it; without resources the Pod fails with OutOfmemory or OutOfcpu.",
+      "source": "Kubernetes Documentation (https://kubernetes.io/docs/concepts/scheduling-eviction/assign-pod-node/)"
+    },
+    {
+      "id": "q180703002",
+      "type": "multiple_choice",
+      "skill_id": "sk180703",
+      "question_es": "Un nodo pierde conectividad con el control plane y queda unreachable. Un Pod de un Deployment no declara tolerations propias. ¿Cuánto tiempo sigue ligado al nodo antes de que se le desaloje?",
+      "question_en": "A node loses connectivity to the control plane and becomes unreachable. A Deployment's Pod declares no tolerations of its own. How long does it stay bound to the node before being evicted?",
+      "options_es": [
+        "Se desaloja al instante, porque un taint con efecto NoExecute actúa sin margen alguno",
+        "Unos 30 segundos, el plazo de gracia habitual que se concede a un Pod al terminar",
+        "Indefinidamente, hasta que un administrador elimine el nodo del cluster a mano",
+        "Unos 5 minutos, por la toleration que Kubernetes le añade automáticamente al Pod"
+      ],
+      "options_en": [
+        "It is evicted immediately, since a NoExecute taint takes effect with no margin whatsoever",
+        "About 30 seconds, the usual grace period that a Pod is given when it terminates",
+        "Indefinitely, until an administrator manually deletes the node from the cluster",
+        "About 5 minutes, thanks to a NoExecute toleration that Kubernetes adds to the Pod"
+      ],
+      "correct_index": 3,
+      "explanation_es": "Kubernetes añade tolerations para not-ready y unreachable con `tolerationSeconds=300`, así que el Pod aguanta 5 minutos tras detectarse el problema.",
+      "explanation_en": "Kubernetes adds tolerations for not-ready and unreachable with `tolerationSeconds=300`, so the Pod holds on for 5 minutes after the problem is detected.",
+      "source": "Kubernetes Documentation (https://kubernetes.io/docs/concepts/scheduling-eviction/taint-and-toleration/)"
+    },
+    {
+      "id": "q180703003",
+      "type": "multiple_choice",
+      "skill_id": "sk180703",
+      "question_es": "Una partición de red deja unreachable un nodo que ejecuta un Pod de un DaemonSet de logging. Pasada una hora, ¿qué ha ocurrido con ese Pod?",
+      "question_en": "A network partition leaves a node unreachable, and it runs a logging DaemonSet Pod. After an hour, what has happened to that Pod?",
+      "options_es": [
+        "Se ha desalojado a los 5 minutos, como cualquier Pod con las tolerations automáticas de Kubernetes",
+        "Sigue en el nodo, porque su toleration NoExecute para unreachable se creó sin tolerationSeconds",
+        "Se ha desalojado al instante, porque el taint NoExecute no concede margen a los Pods de DaemonSet",
+        "Se ha movido a otro nodo sano, porque el DaemonSet controller lo recrea fuera del nodo aislado"
+      ],
+      "options_en": [
+        "It was evicted after 5 minutes, like any Pod carrying the tolerations that Kubernetes adds to it",
+        "It stays on the node, as its NoExecute toleration for unreachable has no tolerationSeconds limit",
+        "It was evicted immediately, since the NoExecute taint gives DaemonSet Pods no margin",
+        "It moved to a healthy node, because the DaemonSet controller recreates it outside the isolated one"
+      ],
+      "correct_index": 1,
+      "explanation_es": "Los Pods de DaemonSet se crean con tolerations NoExecute para unreachable y not-ready sin `tolerationSeconds`, así que nunca se desalojan por esos problemas; a diferencia de un Pod de Deployment, no tienen el margen de 5 minutos.",
+      "explanation_en": "DaemonSet Pods are created with NoExecute tolerations for unreachable and not-ready without `tolerationSeconds`, so they are never evicted for those problems, unlike a Deployment Pod with its 5-minute margin.",
+      "source": "Kubernetes Documentation (https://kubernetes.io/docs/concepts/scheduling-eviction/taint-and-toleration/)"
+    },
+    {
+      "id": "q180703004",
+      "type": "multiple_choice",
+      "skill_id": "sk180703",
+      "question_es": "Un nodo reporta la condición DiskPressure y los Pods nuevos dejan de colocarse en él, sin que nadie haya tocado la configuración del scheduler. ¿Qué mecanismo lo explica?",
+      "question_en": "A node reports the DiskPressure condition and new Pods stop being placed on it, although nobody changed the scheduler configuration. Which mechanism explains this?",
+      "options_es": [
+        "El scheduler lee directamente las condiciones del nodo y filtra los que están bajo presión",
+        "El kubelet rechaza cada Pod nuevo en cuanto detecta presión de disco en su propio nodo",
+        "El scheduler resta puntos en la fase de scoring a los nodos que informan presión de disco",
+        "El control plane añade un taint NoSchedule de disk-pressure, y el scheduler mira taints"
+      ],
+      "options_en": [
+        "The scheduler reads node conditions directly and filters out the ones under pressure",
+        "The kubelet rejects every new Pod as soon as it detects disk pressure on its own node",
+        "The scheduler subtracts points in the scoring phase from nodes that report disk pressure",
+        "The control plane adds a disk-pressure NoSchedule taint; the scheduler looks at taints"
+      ],
+      "correct_index": 3,
+      "explanation_es": "El control plane traduce la condición en el taint `node.kubernetes.io/disk-pressure` con efecto NoSchedule; el scheduler decide por taints, no por condiciones.",
+      "explanation_en": "The control plane turns the condition into the `node.kubernetes.io/disk-pressure` taint with NoSchedule effect; the scheduler decides by taints, not conditions.",
+      "source": "Kubernetes Documentation (https://kubernetes.io/docs/concepts/scheduling-eviction/taint-and-toleration/)"
+    },
+    {
+      "id": "q180703005",
+      "type": "multiple_choice",
+      "skill_id": "sk180703",
+      "question_es": "Un servicio usa topology spread por zona con `whenUnsatisfiable: DoNotSchedule` y, en un pico, algunas réplicas quedan Pending. El equipo quiere que no queden Pending sin perder la preferencia por la zona con menos réplicas. ¿Qué cambio encaja?",
+      "question_en": "A service uses zone topology spread with `whenUnsatisfiable: DoNotSchedule` and, during a spike, some replicas stay Pending. The team wants them not to stay Pending without losing the preference for the zone with fewer replicas. Which change fits?",
+      "options_es": [
+        "Usar ScheduleAnyway, que conserva la preferencia por dominios con menos Pods sin bloquear",
+        "Cambiar topologyKey a una etiqueta que ningún nodo tenga, así la regla no se evalúa",
+        "Añadir una segunda constraint con la misma topologyKey y whenUnsatisfiable DoNotSchedule",
+        "Aplicar un taint PreferNoSchedule a los nodos de la zona que acumula más réplicas de ese servicio"
+      ],
+      "options_en": [
+        "Use ScheduleAnyway, which keeps the preference for domains with fewer Pods without blocking",
+        "Switch topologyKey to a label that no node has, so that the rule is never evaluated",
+        "Add a second constraint with the same topologyKey and whenUnsatisfiable set to DoNotSchedule",
+        "Apply a PreferNoSchedule taint to the nodes of the zone that has the most replicas of the service"
+      ],
+      "correct_index": 0,
+      "explanation_es": "Con ScheduleAnyway el Pod siempre es programable, pero se prefiere el dominio con menos Pods coincidentes. Una topologyKey ausente descarta todos los nodos.",
+      "explanation_en": "With ScheduleAnyway the Pod is always schedulable, but the domain with fewer matching Pods is preferred. A missing topologyKey makes every node get bypassed.",
+      "source": "Kubernetes Documentation (https://kubernetes.io/docs/concepts/scheduling-eviction/topology-spread-constraints/)"
+    },
+    {
+      "id": "q180703006",
+      "type": "multiple_choice",
+      "skill_id": "sk180703",
+      "question_es": "Un nodo nuevo se une al cluster con la etiqueta `zone-typo: zoneC` por una errata y sin etiqueta `zone`. Los Pods de un workload usan `topologyKey: zone`. ¿Qué pasa con ese nodo?",
+      "question_en": "A new node joins the cluster with the label `zone-typo: zoneC` due to a typo and no `zone` label. A workload's Pods use `topologyKey: zone`. What happens to that node?",
+      "options_es": [
+        "Se trata como una zona nueva llamada zoneC y recibe Pods para equilibrar el reparto",
+        "Recibe Pods solo cuando las demás zonas alcanzan el maxSkew configurado en la constraint",
+        "Queda excluido: ningún Pod de ese workload puede colocarse en él sin la etiqueta zone",
+        "Se considera una zona vacía y recibe primero las réplicas nuevas hasta igualar a las demás"
+      ],
+      "options_en": [
+        "It is treated as a new zone called zoneC and receives Pods to even out the distribution",
+        "It receives Pods only when the other zones reach the maxSkew set in the constraint",
+        "It is bypassed: no Pod of this workload can be scheduled on it without the zone label",
+        "It counts as an empty zone and gets the new replicas first until it matches the others"
+      ],
+      "correct_index": 2,
+      "explanation_es": "El scheduler solo considera nodos que tengan todas las topologyKey; sin la etiqueta `zone` el nodo se omite y los Pods del workload no se programan allí.",
+      "explanation_en": "The scheduler only considers nodes that carry every topologyKey; without the `zone` label the node is skipped and the workload's Pods are not scheduled there.",
+      "source": "Kubernetes Documentation (https://kubernetes.io/docs/concepts/scheduling-eviction/topology-spread-constraints/)"
+    },
+    {
+      "id": "q180703007",
+      "type": "multiple_choice",
+      "skill_id": "sk180703",
+      "question_es": "Un Deployment etiqueta sus Pods con `app: web`, pero su constraint de topology spread usa un `labelSelector` con `app: api`. Al escalar, las réplicas se acumulan en una sola zona. ¿Por qué?",
+      "question_en": "A Deployment labels its Pods `app: web`, but its topology spread constraint uses a `labelSelector` with `app: api`. When scaling up, replicas pile up in a single zone. Why?",
+      "options_es": [
+        "maxSkew solo se evalúa cuando se crea el Deployment y nunca cuando se escalan sus réplicas más tarde",
+        "Los Pods no coinciden con su propio selector, así que no se cuentan y su colocación no cambia nada",
+        "El scheduler solo aplica las constraints a los Pods creados a mano, no a los de un Deployment",
+        "Las etiquetas distintas colocan al Pod en otro namespace, y por eso se salta la restricción"
+      ],
+      "options_en": [
+        "maxSkew is only evaluated when the Deployment is created and never when its replicas scale up later",
+        "The Pods do not match their own selector, so they are not counted and placement changes nothing",
+        "The scheduler only applies constraints to hand-made Pods, not to those a Deployment creates",
+        "The different labels put the Pod in another namespace, which is why it skips the constraint"
+      ],
+      "correct_index": 1,
+      "explanation_es": "Un Pod que no coincide con su propio `labelSelector` no se cuenta a sí mismo, así que su colocación no cambia el cálculo de reparto y las réplicas se acumulan.",
+      "explanation_en": "A Pod that does not match its own `labelSelector` does not count itself, so placing it leaves the spread calculation unchanged and replicas accumulate.",
+      "source": "Kubernetes Documentation (https://kubernetes.io/docs/concepts/scheduling-eviction/topology-spread-constraints/)"
+    },
+    {
+      "id": "q180703008",
+      "type": "multiple_choice",
+      "skill_id": "sk180703",
+      "question_es": "Un Pod crítico de alta prioridad está Pending. Todos los nodos están llenos de Pods de baja prioridad protegidos por un PodDisruptionBudget, y ningún nodo tiene víctimas sin PDB. ¿Qué hace el scheduler?",
+      "question_en": "A critical high-priority Pod is Pending. Every node is full of low-priority Pods protected by a PodDisruptionBudget, and no node has victims without a PDB. What does the scheduler do?",
+      "options_es": [
+        "Lo deja Pending de forma indefinida, porque un PDB bloquea siempre cualquier preemption",
+        "Espera a que el PDB caduque y solo entonces expulsa a las víctimas de menor prioridad",
+        "Sube la prioridad de los Pods protegidos para poder expulsarlos sin violar su PDB",
+        "Hace preemption igualmente, pues respetar el PDB es de mejor esfuerzo, no una garantía"
+      ],
+      "options_en": [
+        "It leaves it Pending indefinitely, because a PDB always blocks any preemption",
+        "It waits for the PDB to expire and only then evicts the lower-priority victims",
+        "It raises the priority of the protected Pods so it can evict them without breaking their PDB",
+        "It preempts anyway, since honoring the PDB is best effort rather than a guarantee"
+      ],
+      "correct_index": 3,
+      "explanation_es": "El scheduler intenta elegir víctimas cuyo PDB no se viole, pero si no las hay la preemption ocurre igual y los Pods de menor prioridad se eliminan violando el PDB.",
+      "explanation_en": "The scheduler tries to pick victims whose PDB is not violated, but if none exist preemption still happens and lower-priority Pods are removed despite their PDBs.",
+      "source": "Kubernetes Documentation (https://kubernetes.io/docs/concepts/scheduling-eviction/pod-priority-preemption/)"
+    },
+    {
+      "id": "q180703009",
+      "type": "multiple_choice",
+      "skill_id": "sk180703",
+      "question_es": "Un Pod de prioridad alta tiene inter-Pod affinity hacia Pods de prioridad baja de un nodo N y no cabe en ningún sitio. El scheduler no hace preemption en N. ¿Qué solución se recomienda?",
+      "question_en": "A high-priority Pod has inter-Pod affinity to low-priority Pods on a node N and fits nowhere. The scheduler does not preempt on N. Which solution is recommended?",
+      "options_es": [
+        "Declarar la inter-Pod affinity solo hacia Pods cuya prioridad sea igual o superior a la del Pod",
+        "Añadir al Pod una toleration amplia para que el scheduler ignore la affinity en la preemption",
+        "Marcar los Pods de baja prioridad con preemptionPolicy: Never para que la affinity se cumpla",
+        "Poner a cero el grace period de los Pods de baja prioridad para que la preemption sea instantánea"
+      ],
+      "options_en": [
+        "Declare the inter-Pod affinity only towards Pods of equal or higher priority than the Pod's own",
+        "Give the Pod a broad toleration so that the scheduler ignores the affinity during preemption",
+        "Mark the low-priority Pods with preemptionPolicy: Never so that the affinity can be satisfied there",
+        "Set the grace period of the low-priority Pods to zero so that preemption becomes instantaneous"
+      ],
+      "correct_index": 0,
+      "explanation_es": "Sin esos Pods de baja prioridad la affinity no se cumpliría, así que el nodo no se considera para preemption. Se recomienda crear la affinity solo hacia Pods de prioridad igual o superior.",
+      "explanation_en": "Without those low-priority Pods the affinity could not be satisfied, so the node is not considered for preemption. The recommendation is to create the affinity only towards equal or higher priority Pods.",
+      "source": "Kubernetes Documentation (https://kubernetes.io/docs/concepts/scheduling-eviction/pod-priority-preemption/)"
+    },
+    {
+      "id": "q180703010",
+      "type": "multiple_choice",
+      "skill_id": "sk180703",
+      "question_es": "Un equipo de datos lanza un job importante que debe ir por delante en la cola, pero no quiere descartar el trabajo de los Pods en ejecución. ¿Qué PriorityClass encaja?",
+      "question_en": "A data team submits an important job that must go ahead in the queue but does not want to discard the work of running Pods. Which PriorityClass fits?",
+      "options_es": [
+        "Una con valor bajo y preemptionPolicy: Never, para que el job espere sin adelantar a nadie más",
+        "Una con preemptionPolicy: PreemptLowerPriority, para expulsar solo a los Pods que sobren",
+        "Una con valor alto y preemptionPolicy: Never, para programarse antes sin expulsar a nadie",
+        "Una cuyo nombre empiece por system- y tenga un valor mayor de mil millones, sin más ajustes"
+      ],
+      "options_en": [
+        "One with a low value and preemptionPolicy: Never, so the job waits without getting ahead of anyone",
+        "One with preemptionPolicy: PreemptLowerPriority, to evict only the Pods that are left over",
+        "One with a high value and preemptionPolicy: Never, so it queues ahead without evicting anyone",
+        "One whose name starts with system- and has a value above a billion, with no other settings"
+      ],
+      "correct_index": 2,
+      "explanation_es": "Con `preemptionPolicy: Never` y prioridad alta, el job se coloca antes en la cola pero no puede expulsar Pods; espera hasta que haya recursos libres de forma natural.",
+      "explanation_en": "With `preemptionPolicy: Never` and a high priority, the job is queued ahead but cannot preempt Pods; it waits until resources become free naturally.",
+      "source": "Kubernetes Documentation (https://kubernetes.io/docs/concepts/scheduling-eviction/pod-priority-preemption/)"
+    },
+    {
+      "id": "q180704001",
+      "type": "multiple_choice",
+      "skill_id": "sk180704",
+      "question_es": "Un HPA con maxReplicas 20 evalúa dos métricas: la de CPU recomienda 6 réplicas y una métrica custom recomienda 9. ¿A cuántas réplicas deja el workload?",
+      "question_en": "An HPA with maxReplicas 20 evaluates two metrics: the CPU metric recommends 6 replicas and a custom metric recommends 9. How many replicas does it set?",
+      "options_es": [
+        "6, porque prevalece la primera métrica declarada en la lista del HPA",
+        "8, el promedio redondeado de las dos recomendaciones calculadas por el HPA",
+        "9, la mayor recomendación entre las métricas, sin superar maxReplicas",
+        "15, la suma de ambas recomendaciones recortada hasta el valor de maxReplicas"
+      ],
+      "options_en": [
+        "6, because the first metric declared in the HPA list takes precedence",
+        "8, the rounded average of the two recommendations the HPA computed",
+        "9, the highest recommendation among the metrics, capped at maxReplicas",
+        "15, the sum of both recommendations trimmed down to the maxReplicas value"
+      ],
+      "correct_index": 2,
+      "explanation_es": "Con varias métricas el HPA evalúa cada una y se queda con la mayor escala recomendada, siempre que no pase del máximo configurado.",
+      "explanation_en": "With several metrics the HPA evaluates each one and keeps the largest recommended scale, as long as it does not exceed the configured maximum.",
+      "source": "Kubernetes Documentation (https://kubernetes.io/docs/concepts/workloads/autoscaling/horizontal-pod-autoscale/)"
+    },
+    {
+      "id": "q180704002",
+      "type": "multiple_choice",
+      "skill_id": "sk180704",
+      "question_es": "Un equipo tiene un consumidor de cola con GPU, caro de mantener, y quiere que el HPA lo baje a cero réplicas cuando no haya mensajes. ¿Qué configuración es válida?",
+      "question_en": "A team runs an expensive GPU queue consumer and wants the HPA to take it down to zero replicas when there are no messages. Which configuration is valid?",
+      "options_es": [
+        "minReplicas: 0 con una métrica de objeto o externa, como la cola de mensajes",
+        "minReplicas: 0 con una métrica Resource de CPU con averageUtilization al 50 %",
+        "minReplicas: 0 con una métrica Resource de memoria sobre el Deployment",
+        "Ninguna: minReplicas debe valer al menos 1 con cualquier tipo de métrica"
+      ],
+      "options_en": [
+        "minReplicas: 0 with an object or external metric, like the queue size",
+        "minReplicas: 0 with a Resource CPU metric using averageUtilization at 50%",
+        "minReplicas: 0 with a Resource memory metric on the Deployment",
+        "None: minReplicas must be at least 1 whatever kind of metric is used"
+      ],
+      "correct_index": 0,
+      "explanation_es": "El escalado a cero solo funciona con métricas de objeto o externas; las de recurso (CPU, memoria) solo se miden en Pods en ejecución.",
+      "explanation_en": "Scaling to zero only works with object or external metrics; resource metrics (CPU, memory) can only be measured on running Pods.",
+      "source": "Kubernetes Documentation (https://kubernetes.io/docs/concepts/workloads/autoscaling/horizontal-pod-autoscale/)"
+    },
+    {
+      "id": "q180704003",
+      "type": "multiple_choice",
+      "skill_id": "sk180704",
+      "question_es": "Un Deployment tiene un HPA con minReplicas 2. Para un mantenimiento, un operador pone las réplicas del Deployment a 0 con kubectl scale. ¿Qué hace el HPA?",
+      "question_en": "A Deployment has an HPA with minReplicas 2. For maintenance, an operator sets the Deployment's replicas to 0 with kubectl scale. What does the HPA do?",
+      "options_es": [
+        "Vuelve a subir el Deployment a 2 réplicas en el siguiente ciclo de sincronización",
+        "Se elimina solo y hay que recrearlo cuando termine el mantenimiento",
+        "Rechaza el cambio y el API server conserva las 2 réplicas originales",
+        "Deja de ajustar el target y pone ScalingActive en false hasta que se reactive"
+      ],
+      "options_en": [
+        "It scales the Deployment back up to 2 replicas on the controller's next sync cycle",
+        "It deletes itself and has to be recreated by hand after the maintenance ends",
+        "It rejects the change, so the API server keeps the original 2 replicas running",
+        "It stops adjusting the target and sets ScalingActive to false until reactivation"
+      ],
+      "correct_index": 3,
+      "explanation_es": "Poner el target a 0 con minReplicas mayor que 0 desactiva implícitamente el HPA, que marca ScalingActive en false hasta que reactives el target o su mínimo.",
+      "explanation_en": "Setting the target to 0 while minReplicas is above 0 implicitly deactivates the HPA, which sets ScalingActive to false until you adjust the target or its minimum again.",
+      "source": "Kubernetes Documentation (https://kubernetes.io/docs/concepts/workloads/autoscaling/horizontal-pod-autoscale/)"
+    },
+    {
+      "id": "q180704004",
+      "type": "multiple_choice",
+      "skill_id": "sk180704",
+      "question_es": "Un equipo activa un HPA sobre un Deployment, pero su manifiesto sigue con spec.replicas: 3 y el CI ejecuta kubectl apply en cada merge. ¿Qué problema aparece?",
+      "question_en": "A team enables an HPA on a Deployment, but its manifest still has spec.replicas: 3 and CI runs kubectl apply on every merge. What problem appears?",
+      "options_es": [
+        "El HPA ignora maxReplicas mientras spec.replicas exista en el manifiesto",
+        "Cada apply fuerza las réplicas a 3 y choca con el HPA, provocando thrashing",
+        "kubectl apply falla por validación al detectar un HPA asociado al Deployment",
+        "El HPA queda desactivado de forma permanente hasta que se recree el objeto"
+      ],
+      "options_en": [
+        "The HPA ignores maxReplicas while spec.replicas is present in the manifest",
+        "Each apply resets the replicas to 3 and fights the HPA, causing thrashing",
+        "kubectl apply fails validation when it detects an HPA bound to the Deployment",
+        "The HPA is disabled for good until the object is recreated by hand"
+      ],
+      "correct_index": 1,
+      "explanation_es": "Cada apply ordena a Kubernetes volver al valor de spec.replicas, lo que pelea con el HPA y causa flapping; por eso se recomienda quitar ese campo.",
+      "explanation_en": "Each apply tells Kubernetes to go back to the spec.replicas value, which fights the HPA and causes flapping; that is why removing the field is recommended.",
+      "source": "Kubernetes Documentation (https://kubernetes.io/docs/concepts/workloads/autoscaling/horizontal-pod-autoscale/)"
+    },
+    {
+      "id": "q180704005",
+      "type": "multiple_choice",
+      "skill_id": "sk180704",
+      "question_es": "Un HPA tiene scaleDown con stabilizationWindowSeconds: 300. Hace 2 minutos las métricas pedían 10 réplicas y ahora piden 4. ¿A cuántas réplicas queda el target?",
+      "question_en": "An HPA has scaleDown with stabilizationWindowSeconds: 300. Two minutes ago the metrics asked for 10 replicas and now they ask for 4. How many replicas does the target have?",
+      "options_es": [
+        "4, porque la ventana solo retrasa la bajada y aplica la recomendación más reciente",
+        "7, la media de los estados deseados de los últimos 5 minutos",
+        "10, el valor más alto de los estados deseados de los últimos 5 minutos",
+        "0, porque espera 5 minutos y luego elimina todas las réplicas del target"
+      ],
+      "options_en": [
+        "4, because the window only delays the scale-down and then applies the latest recommendation",
+        "7, the average of the desired states from the past 5 minutes",
+        "10, the highest of the desired states from the past 5 minutes",
+        "0, because it waits 5 minutes and then removes every replica of the target"
+      ],
+      "correct_index": 2,
+      "explanation_es": "Al bajar, el algoritmo toma el valor más alto de los estados deseados dentro de la ventana (aprox. un máximo móvil), así que sigue en 10 hasta que ese pico salga de los 5 minutos.",
+      "explanation_en": "When scaling down, the algorithm takes the highest desired state inside the window (a rolling maximum), so it stays at 10 until that peak leaves the 5 minutes.",
+      "source": "Kubernetes Documentation (https://kubernetes.io/docs/concepts/workloads/autoscaling/horizontal-pod-autoscale/)"
+    },
+    {
+      "id": "q180704006",
+      "type": "multiple_choice",
+      "skill_id": "sk180704",
+      "question_es": "Un HPA con 100 réplicas tiene en scaleDown dos políticas por minuto: Pods con valor 4 y Percent con valor 10, sin selectPolicy. ¿Cuántas réplicas puede quitar como máximo en un minuto?",
+      "question_en": "An HPA with 100 replicas has two scaleDown policies per minute: Pods with value 4 and Percent with value 10, and no selectPolicy. At most how many replicas can it remove in one minute?",
+      "options_es": [
+        "4, porque el HPA aplica la política que permite el menor cambio",
+        "14, la suma de lo que permiten ambas políticas en ese minuto",
+        "7, la media de lo que permiten las dos políticas a la vez",
+        "10, porque se elige la política que permite el mayor cambio"
+      ],
+      "options_en": [
+        "4, because the HPA applies the policy that allows the smallest change",
+        "14, the sum of what both policies allow in that minute",
+        "7, the average of what the two policies allow together",
+        "10, because the policy that allows the greatest change is chosen"
+      ],
+      "correct_index": 3,
+      "explanation_es": "Por defecto se elige la política que permite más cambio: el 10 % de 100 son 10 réplicas, más que las 4 de la política Pods.",
+      "explanation_en": "By default the policy allowing the most change wins: 10% of 100 is 10 replicas, more than the 4 of the Pods policy.",
+      "source": "Kubernetes Documentation (https://kubernetes.io/docs/concepts/workloads/autoscaling/horizontal-pod-autoscale/)"
+    },
+    {
+      "id": "q180704007",
+      "type": "multiple_choice",
+      "skill_id": "sk180704",
+      "question_es": "Un equipo quiere ver qué recursos recomendaría el VPA para un Deployment crítico, sin que se toque ningún Pod. ¿Qué updateMode le conviene?",
+      "question_en": "A team wants to see which resources the VPA would recommend for a critical Deployment, without touching any Pod. Which updateMode fits?",
+      "options_es": [
+        "Off: se generan recomendaciones que solo se guardan en el status, sin aplicarse",
+        "Recreate: aplica las recomendaciones desalojando Pods que se desvían de ellas",
+        "InPlaceOrRecreate: puede desalojar el Pod si el cambio no se puede hacer en caliente",
+        "Auto: aplica las recomendaciones sin desalojar nunca Pods que están en ejecución"
+      ],
+      "options_en": [
+        "Off: recommendations are generated but only stored in the status, not applied",
+        "Recreate: applies recommendations by evicting Pods that deviate from them",
+        "InPlaceOrRecreate: may evict the Pod if the change cannot be made while running",
+        "Auto: applies recommendations without ever evicting Pods that are running"
+      ],
+      "correct_index": 0,
+      "explanation_es": "En Off el recommender sigue analizando y guarda las recomendaciones en .status, pero no las aplica. Auto es un alias de Recreate y sí desaloja.",
+      "explanation_en": "In Off the recommender keeps analyzing and stores recommendations in .status without applying them. Auto is an alias of Recreate and does evict.",
+      "source": "Kubernetes Documentation (https://kubernetes.io/docs/concepts/workloads/autoscaling/vertical-pod-autoscale/)"
+    },
+    {
+      "id": "q180704008",
+      "type": "multiple_choice",
+      "skill_id": "sk180704",
+      "question_es": "Un VPA usa updateMode InPlace y el nodo no tiene capacidad para aplicar la nueva petición de recursos sin reiniciar. ¿Qué hace el VPA?",
+      "question_en": "A VPA uses updateMode InPlace and the node lacks the capacity to apply the new resource request without a restart. What does the VPA do?",
+      "options_es": [
+        "Desaloja el Pod y crea uno nuevo con los recursos recomendados, igual que Recreate",
+        "Aplaza la actualización y la reintenta en otro ciclo, sin desalojar nunca el Pod",
+        "Descarta la recomendación y deja los requests originales de forma permanente en el Pod",
+        "Marca el VPA como fallido y se detiene hasta que un operador lo reinicie"
+      ],
+      "options_en": [
+        "It evicts the Pod and creates a new one with the recommended resources, like Recreate",
+        "It defers the update and retries it in a later cycle without evicting the Pod",
+        "It discards the recommendation and keeps the original requests permanently",
+        "It marks the VPA as failed and stops until an operator restarts it"
+      ],
+      "correct_index": 1,
+      "explanation_es": "InPlace nunca recurre al desalojo: pospone y reintenta. Esa es la diferencia con InPlaceOrRecreate, que sí cae a eviction.",
+      "explanation_en": "InPlace never falls back to eviction: it defers and retries. That is the difference from InPlaceOrRecreate, which does fall back to eviction.",
+      "source": "Kubernetes Documentation (https://kubernetes.io/docs/concepts/workloads/autoscaling/vertical-pod-autoscale/)"
+    },
+    {
+      "id": "q180704009",
+      "type": "multiple_choice",
+      "skill_id": "sk180704",
+      "question_es": "En un clúster con Node autoscaling, los Pods piden mucha más CPU de la que usan y los nodos no se consolidan aunque su uso real es bajo. ¿Cuál es la causa y la mejora?",
+      "question_en": "In a cluster with Node autoscaling, Pods request far more CPU than they use, and the Nodes are not consolidated even though real usage is low. What is the cause and the improvement?",
+      "options_es": [
+        "Solo consolida nodos sin DaemonSets, así que habría que retirar todos los DaemonSets",
+        "Mide el uso real al instante y fluctúa, así que conviene alargar la ventana del HPA",
+        "Decide por los requests, no por el uso real; un VPA ajustaría esos requests a la baja",
+        "Solo consolida nodos creados por auto-provisioning, así que habría que recrearlos a mano"
+      ],
+      "options_en": [
+        "It only consolidates Nodes without DaemonSets, so all DaemonSets would have to be removed",
+        "It measures live usage and it fluctuates, so the HPA window should be lengthened",
+        "It decides on Pod requests, not real usage; a VPA would lower those requests over time",
+        "It only consolidates Nodes created by auto-provisioning, so they would be recreated by hand"
+      ],
+      "correct_index": 2,
+      "explanation_es": "La consolidación solo mira los requests, no el uso real; requests demasiado altos impiden consolidar, y el vertical autoscaling los corrige según el uso histórico.",
+      "explanation_en": "Consolidation looks only at requests, not real usage; requests that are too high block consolidation, and vertical autoscaling corrects them from historical usage.",
+      "source": "Kubernetes Documentation (https://kubernetes.io/docs/concepts/cluster-administration/node-autoscaling/)"
+    },
+    {
+      "id": "q180704010",
+      "type": "multiple_choice",
+      "skill_id": "sk180704",
+      "question_es": "Un equipo quiere declarar solo restricciones (recursos mínimos, una label) y que el autoscaler elija el tipo de Node para los Pods pendientes. ¿Qué opción lo permite?",
+      "question_en": "A team wants to declare only constraints (minimum resources, a label) and let the autoscaler pick the Node type for pending Pods. Which option allows that?",
+      "options_es": [
+        "Cluster Autoscaler, que decide la configuración de cada Node según los Pods pendientes",
+        "El HPA, que crea Nodes con las restricciones indicadas cuando faltan réplicas",
+        "El VPA, que escoge el tipo de Node según los requests que recomienda",
+        "Karpenter, que admite auto-provisioning a partir de constraints de un NodePool"
+      ],
+      "options_en": [
+        "Cluster Autoscaler, which decides each Node's configuration from the pending Pods",
+        "The HPA, which creates Nodes with the given restrictions when replicas are missing",
+        "The VPA, which picks the Node type based on the requests it recommends",
+        "Karpenter, which supports auto-provisioning from the constraints of a NodePool"
+      ],
+      "correct_index": 3,
+      "explanation_es": "Karpenter soporta auto-provisioning con restricciones; Cluster Autoscaler necesita Node groups preconfigurados. HPA y VPA escalan Pods, no crean Nodes.",
+      "explanation_en": "Karpenter supports auto-provisioning from constraints; Cluster Autoscaler needs pre-configured Node groups. HPA and VPA scale Pods, they do not create Nodes.",
+      "source": "Kubernetes Documentation (https://kubernetes.io/docs/concepts/cluster-administration/node-autoscaling/)"
+    }
+  ]
+}

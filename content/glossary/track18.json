@@ -352,6 +352,102 @@
       "definition_es": "Patrón de Kubernetes que empieza un Custom Resource Definition (CRD) y un controlador para automatizar tareas complejas.",
       "definition_en": "A Kubernetes pattern using Custom Resource Definition (CRD) and controller to automate complex tasks.",
       "category": "Kubernetes Advanced"
+    },
+    {
+      "id": "glos045",
+      "term_es": "cgroup (grupo de control)",
+      "term_en": "cgroup (control group)",
+      "definition_es": "Mecanismo del kernel de Linux que agrupa procesos y expone métricas de uso de CPU, memoria y E/S de bloques de cada grupo. Se presenta como un pseudo-sistema de ficheros, normalmente bajo `/sys/fs/cgroup`.",
+      "definition_en": "A Linux kernel mechanism that groups processes and exposes CPU, memory and block I/O usage metrics for each group. It is presented as a pseudo-filesystem, normally under `/sys/fs/cgroup`.",
+      "category": "Container Isolation"
+    },
+    {
+      "id": "glos046",
+      "term_es": "Invalidación de la caché de build",
+      "term_en": "Build Cache Invalidation",
+      "definition_es": "Proceso por el que Docker descarta una capa en caché porque su instrucción o los ficheros de los que depende han cambiado. Una vez invalidada una capa, todas las posteriores se vuelven a ejecutar.",
+      "definition_en": "The process by which Docker discards a cached layer because its instruction or the files it depends on have changed. Once a layer is invalidated, every layer after it runs again.",
+      "category": "Docker Build Optimization"
+    },
+    {
+      "id": "glos047",
+      "term_es": "Modo rootless",
+      "term_en": "Rootless mode",
+      "definition_es": "Modo de Docker que ejecuta el daemon y los contenedores dentro de un user namespace sin privilegios de root en el host. A diferencia de `userns-remap`, el propio daemon tampoco corre como root.",
+      "definition_en": "A Docker mode that runs the daemon and containers inside a user namespace without root privileges on the host. Unlike `userns-remap`, the daemon itself does not run as root either.",
+      "category": "Container Security"
+    },
+    {
+      "id": "glos048",
+      "term_es": "Límite de recursos del contenedor",
+      "term_en": "Container resource limit",
+      "definition_es": "Restricción que se fija en `docker run` (por ejemplo `--memory` o `--cpus`) para acotar la memoria y la CPU que un contenedor puede tomar del host. Sin ella, el contenedor usa lo que el planificador del kernel le permita.",
+      "definition_en": "A constraint set on `docker run` (such as `--memory` or `--cpus`) that caps the memory and CPU a container may take from the host. Without it, the container uses whatever the kernel scheduler allows.",
+      "category": "Docker Runtime"
+    },
+    {
+      "id": "glos049",
+      "term_es": "StatefulSet",
+      "term_en": "StatefulSet",
+      "definition_es": "Controller de Kubernetes para aplicaciones que necesitan identificadores de red estables, almacenamiento persistente y despliegue, escalado y actualización ordenados. Cada Pod conserva su nombre y su PVC aunque se reprograme.",
+      "definition_en": "A Kubernetes controller for applications that need stable network identifiers, persistent storage, and ordered deployment, scaling and updates. Each Pod keeps its name and its PVC even when rescheduled.",
+      "category": "Kubernetes Workloads"
+    },
+    {
+      "id": "glos050",
+      "term_es": "CronJob",
+      "term_en": "CronJob",
+      "definition_es": "Objeto de Kubernetes que crea Jobs de forma repetida según una schedule en formato cron, como una línea de crontab. Sirve para tareas periódicas como copias de seguridad o informes.",
+      "definition_en": "A Kubernetes object that creates Jobs on a repeating schedule written in cron format, like one line of a crontab file. It suits regular tasks such as backups or report generation.",
+      "category": "Kubernetes Workloads"
+    },
+    {
+      "id": "glos051",
+      "term_es": "Taint",
+      "term_en": "Taint",
+      "definition_es": "Marca que se aplica a un nodo para repeler los Pods que no la toleran; solo los Pods con una toleration compatible pueden programarse en él.",
+      "definition_en": "A mark applied to a node that repels Pods which do not tolerate it; only Pods with a matching toleration can be scheduled onto it.",
+      "category": "Kubernetes Scheduling"
+    },
+    {
+      "id": "glos052",
+      "term_es": "HorizontalPodAutoscaler (HPA)",
+      "term_en": "HorizontalPodAutoscaler (HPA)",
+      "definition_es": "Recurso y controlador de Kubernetes que ajusta automáticamente el número de réplicas de un Deployment o StatefulSet para que la capacidad siga a la demanda, según métricas como la CPU media o métricas custom.",
+      "definition_en": "A Kubernetes resource and controller that automatically adjusts the number of replicas of a Deployment or StatefulSet so capacity matches demand, based on metrics such as average CPU or custom metrics.",
+      "category": "Kubernetes Autoscaling"
+    },
+    {
+      "id": "glos053",
+      "term_es": "Actualización progresiva (RollingUpdate)",
+      "term_en": "Rolling update",
+      "definition_es": "Estrategia por defecto de un Deployment que sustituye gradualmente los Pods antiguos por los nuevos, controlada por maxSurge y maxUnavailable.",
+      "definition_en": "The default Deployment strategy that gradually replaces old Pods with new ones, controlled by maxSurge and maxUnavailable.",
+      "category": "Kubernetes Workloads"
+    },
+    {
+      "id": "glos054",
+      "term_es": "NetworkPolicy",
+      "term_en": "NetworkPolicy",
+      "definition_es": "Recurso de Kubernetes que define qué tráfico, a nivel de IP y puerto, pueden recibir o enviar los Pods que selecciona. Cuando un Pod queda seleccionado en una dirección, solo se permite lo que alguna política autorice.",
+      "definition_en": "A Kubernetes resource that defines which traffic, at the IP and port level, the Pods it selects may receive or send. Once a Pod is selected for a direction, only what some policy allows gets through.",
+      "category": "Kubernetes Security"
+    },
+    {
+      "id": "glos055",
+      "term_es": "Gestión declarativa",
+      "term_en": "Declarative management",
+      "definition_es": "Forma de gestionar objetos de Kubernetes que guarda la configuración deseada en ficheros y usa `kubectl apply` para crearlos y actualizarlos. Apply calcula el parche con el fichero, el objeto vivo y la anotación last-applied-configuration.",
+      "definition_en": "A way of managing Kubernetes objects that keeps the desired configuration in files and uses `kubectl apply` to create and update them. Apply computes the patch from the file, the live object and the last-applied-configuration annotation.",
+      "category": "Kubernetes Configuration"
+    },
+    {
+      "id": "glos056",
+      "term_es": "Patrón operador",
+      "term_en": "Operator pattern",
+      "definition_es": "Patrón que extiende el comportamiento del clúster sin modificar el código de Kubernetes, enlazando controladores con uno o más custom resources para automatizar la gestión de una aplicación concreta.",
+      "definition_en": "A pattern that extends cluster behavior without modifying Kubernetes code, by linking controllers to one or more custom resources in order to automate the management of a specific application.",
+      "category": "Kubernetes Extensibility"
     }
   ]
 }
