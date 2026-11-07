@@ -28,6 +28,14 @@ os.environ.setdefault("DEFAULT_RATE_LIMIT", "2000")
 # starts empty every process. The Redis backend itself is still exercised
 # directly in test_rate_limiter.py, against an explicitly unreachable URL.
 os.environ.setdefault("REDIS_URL", "")
+# El pre-push (y el nivel 2 que lanza) exporta GIT_DIR y compañía. Heredadas, cualquier
+# `git init`/`git add` de un test sobre una carpeta temporal opera sobre el repo REAL:
+# medido el 2026-11-07, test_content_studio_drafts dejaba `core.bare = true` en su config
+# (el checkout dejaba de ser árbol de trabajo) y test_release_check metía release.keystore
+# en su índice. Se quitan para todo el proceso: los tests que leen el repo usan `cwd`.
+for _var in ("GIT_DIR", "GIT_WORK_TREE", "GIT_INDEX_FILE", "GIT_OBJECT_DIRECTORY",
+             "GIT_ALTERNATE_OBJECT_DIRECTORIES", "GIT_COMMON_DIR", "GIT_PREFIX"):
+    os.environ.pop(_var, None)
 # ──────────────────────────────────────────────────────────────────────────────
 
 import uuid
