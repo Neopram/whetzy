@@ -2998,5 +2998,149 @@
   },
   "q130703009": {
     "fixed": "import hashlib\nh = lambda b: hashlib.sha256(b).hexdigest()\nvendor = {\"a.bin\": h(b\"alpha\"), \"b.bin\": h(b\"beta\")}\ndownloads = {\"a.bin\": b\"alpha\", \"b.bin\": b\"beta!\"}\naccepted = [n for n, d in downloads.items() if h(d) == vendor[n]]\nprint(accepted)"
+  },
+  "q210601_006": {
+    "kind": "exec",
+    "fill": "median_high"
+  },
+  "q210601_007": {
+    "kind": "exec",
+    "fill": "multimode"
+  },
+  "q210601_008": {
+    "kind": "exec",
+    "fill": "inclusive"
+  },
+  "q210602_006": {
+    "kind": "exec",
+    "fill": "covariance"
+  },
+  "q210602_007": {
+    "kind": "exec",
+    "fill": "'ranked'"
+  },
+  "q210602_008": {
+    "kind": "exec",
+    "fill": "True"
+  },
+  "q210603_006": {
+    "kind": "exec",
+    "fill": "inv_cdf"
+  },
+  "q210603_007": {
+    "kind": "exec",
+    "fill": "+"
+  },
+  "q210603_008": {
+    "kind": "exec",
+    "fill": "from_samples"
+  },
+  "q210604_006": {
+    "kind": "exec",
+    "fill": "counts"
+  },
+  "q210604_007": {
+    "kind": "exec",
+    "fill": "weights"
+  },
+  "q210604_008": {
+    "kind": "exec",
+    "fill": "\"batch-A\""
+  },
+  "q210605_006": {
+    "kind": "exec",
+    "fill": "abs_tol"
+  },
+  "q210605_007": {
+    "kind": "exec",
+    "fill": "isnan"
+  },
+  "q210605_008": {
+    "kind": "exec",
+    "fill": "median"
+  },
+  "q210606_006": {
+    "kind": "exec",
+    "fill": "geometric_mean"
+  },
+  "q210606_007": {
+    "kind": "exec",
+    "fill": "weights"
+  },
+  "q210606_008": {
+    "kind": "exec",
+    "fill": "10"
+  },
+  "q210607_006": {
+    "kind": "exec",
+    "fill": "+"
+  },
+  "q210607_007": {
+    "kind": "exec",
+    "fill": "subtract"
+  },
+  "q210607_008": {
+    "kind": "exec",
+    "fill": "clear"
+  },
+  "q210608_006": {
+    "kind": "exec",
+    "fill": "set"
+  },
+  "q210608_007": {
+    "kind": "exec",
+    "fill": "default_factory"
+  },
+  "q210608_008": {
+    "kind": "exec",
+    "fill": "key"
+  },
+  "q210609_006": {
+    "kind": "exec",
+    "fill": "-2"
+  },
+  "q210609_007": {
+    "kind": "exec",
+    "fill": "quantize"
+  },
+  "q210609_008": {
+    "kind": "exec",
+    "fill": "ExtendedContext"
+  },
+  "q210610_006": {
+    "kind": "exec",
+    "fill": "#"
+  },
+  "q210610_007": {
+    "kind": "exec",
+    "fill": "floor"
+  },
+  "q210610_008": {
+    "kind": "exec",
+    "fill": "/"
+  },
+  "q210611_006": {
+    "kind": "exec",
+    "fill": "max"
+  },
+  "q210611_007": {
+    "kind": "exec",
+    "fill": "mul"
+  },
+  "q210611_008": {
+    "kind": "exec",
+    "fill": "pop"
+  },
+  "q210612_006": {
+    "kind": "exec",
+    "fill": "variance"
+  },
+  "q210612_007": {
+    "kind": "exec",
+    "fill": "pdf"
+  },
+  "q210612_008": {
+    "kind": "exec",
+    "fill": "StatisticsError"
   }
 }

@@ -1,0 +1,280 @@
+{
+  "questions": [
+    {
+      "id": "q210609_001",
+      "skill_id": "sk210609",
+      "type": "multiple_choice",
+      "difficulty_tier": "easy",
+      "question_es": "Sumas importes como 0.1 con el módulo decimal en lugar de float. ¿Qué error elimina el punto flotante decimal y cuál puede seguir apareciendo?",
+      "question_en": "You add amounts such as 0.1 with the decimal module instead of float. Which error does decimal floating point remove, and which one can still appear?",
+      "options_es": [
+        "Elimina ambos errores en cuanto los datos se leen desde cadenas",
+        "Elimina el error de representación, pero puede seguir el de redondeo",
+        "Elimina el error de redondeo, pero sigue el de representación",
+        "No elimina ninguno de los dos; solo cambia la base interna de cálculo usada"
+      ],
+      "options_en": [
+        "It removes both errors as soon as the data is read from strings",
+        "It removes representation error, but round-off error can still remain",
+        "It removes round-off error, but representation error remains",
+        "It removes neither of them; it only changes the internal base used here"
+      ],
+      "correct_index": 1,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "El punto flotante decimal permite representar 0.1 exactamente, así que desaparece el error de representación. Aun así, si las cifras distintas de cero superan la precisión fija, la operación redondea; por eso no se eliminan ambos errores.",
+      "explanation_en": "Decimal floating point can represent 0.1 exactly, so representation error disappears. Even so, when the non-zero digits exceed the fixed precision the operation rounds, which is why both errors are not removed.",
+      "source": "Python Docs — https://docs.python.org/3/library/decimal.html",
+      "expected_time_ms": 25000,
+      "tags": [
+        "decimal",
+        "redondeo",
+        "precision"
+      ]
+    },
+    {
+      "id": "q210609_002",
+      "skill_id": "sk210609",
+      "type": "multiple_choice",
+      "difficulty_tier": "medium",
+      "question_es": "Comparas dos medias de una muestra con math.isclose(a, b), sin pasar argumentos de tolerancia. ¿Qué criterio se aplica?",
+      "question_en": "You compare two sample means with math.isclose(a, b), passing no tolerance arguments. Which criterion is applied?",
+      "options_es": [
+        "Una tolerancia relativa de 1e-09, de unos nueve dígitos decimales",
+        "Una tolerancia absoluta de 1e-09, nueve decimales fijos siempre",
+        "Una tolerancia nula, de modo que solo valen los valores idénticos entre sí",
+        "Una tolerancia relativa de 0.05, es decir, un cinco por ciento"
+      ],
+      "options_en": [
+        "A relative tolerance of 1e-09, roughly nine decimal digits wide",
+        "An absolute tolerance of 1e-09, nine fixed decimals every time",
+        "A zero tolerance, so that only identical values are accepted",
+        "A relative tolerance of 0.05, that is to say, a five percent gap"
+      ],
+      "correct_index": 0,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "rel_tol vale 1e-09 si no se indica, lo que asegura que ambos valores coinciden en unos nueve dígitos decimales. El 5 % solo aparece si se pasa rel_tol=0.05 de forma explícita.",
+      "explanation_en": "rel_tol is 1e-09 when not given, which ensures both values agree to about nine decimal digits. The 5% gap only appears if rel_tol=0.05 is passed explicitly.",
+      "source": "Python Docs — https://docs.python.org/3/library/math.html",
+      "expected_time_ms": 40000,
+      "tags": [
+        "isclose",
+        "tolerancia",
+        "math"
+      ]
+    },
+    {
+      "id": "q210609_003",
+      "skill_id": "sk210609",
+      "type": "multiple_choice",
+      "difficulty_tier": "medium",
+      "question_es": "Una columna de errores residuales debería valer cero. Con los argumentos por defecto, ¿qué devuelve math.isclose(x, 0) para x = 1e-12 y por qué?",
+      "question_en": "A column of residual errors should be zero. With the default arguments, what does math.isclose(x, 0) return for x = 1e-12, and why?",
+      "options_es": [
+        "True, porque el cero se trata como un caso especial y siempre cuadra",
+        "True, porque 1e-12 queda por debajo de la tolerancia de 1e-09",
+        "Lanza ValueError, porque cero no es válido como segundo argumento",
+        "False, porque la tolerancia relativa a cero se anula; usa abs_tol"
+      ],
+      "options_en": [
+        "True, because zero is treated as a special case and always fits",
+        "True, because 1e-12 falls below the tolerance of 1e-09",
+        "It raises ValueError, because zero is not valid as the second argument",
+        "False, because the relative tolerance at zero vanishes; use abs_tol"
+      ],
+      "correct_index": 3,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "Al comparar con 0.0 la condición se reduce a abs(x) <= rel_tol * abs(x), que es falsa para cualquier x distinto de cero. Por eso se añade un abs_tol positivo; la tolerancia de 1e-09 es relativa, no absoluta.",
+      "explanation_en": "When comparing with 0.0 the condition reduces to abs(x) <= rel_tol * abs(x), which is false for any nonzero x. That is why a positive abs_tol is added; the 1e-09 tolerance is relative, not absolute.",
+      "source": "Python Docs — https://docs.python.org/3/library/math.html",
+      "expected_time_ms": 45000,
+      "tags": [
+        "isclose",
+        "abs_tol",
+        "cero"
+      ]
+    },
+    {
+      "id": "q210609_004",
+      "skill_id": "sk210609",
+      "type": "multiple_choice",
+      "difficulty_tier": "hard",
+      "question_es": "Con prec = 8, (u + v) + w y u + (v + w) dan resultados distintos por pérdida de significancia. ¿Qué permite restaurar las identidades?",
+      "question_en": "With prec = 8, (u + v) + w and u + (v + w) give different results because of loss of significance. What makes it possible to restore the identities?",
+      "options_es": [
+        "Ordenar los tres valores de menor a mayor antes de sumarlos todos",
+        "Convertir los tres valores a float antes de realizar cada suma",
+        "Ampliar la precisión del contexto hasta que no se pierdan cifras",
+        "Aplicar ROUND_UP a cada resultado parcial que salga del contexto"
+      ],
+      "options_en": [
+        "Sorting the three values from smallest to largest before adding",
+        "Converting the three values to float before performing every single sum",
+        "Expanding the context precision until no significant digits are lost",
+        "Applying ROUND_UP to each partial result that leaves the context"
+      ],
+      "correct_index": 2,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "Ampliar la precisión lo suficiente evita la pérdida de significancia y las dos formas de agrupar dan el mismo resultado. Pasar a float añadiría error binario y no arregla el problema de cifras.",
+      "explanation_en": "Expanding the precision enough avoids the loss of significance, and both groupings give the same result. Switching to float would add binary error and does not solve the digits problem.",
+      "source": "Python Docs — https://docs.python.org/3/library/decimal.html",
+      "expected_time_ms": 70000,
+      "tags": [
+        "decimal",
+        "precision",
+        "prec"
+      ]
+    },
+    {
+      "id": "q210609_005",
+      "skill_id": "sk210609",
+      "type": "true_false",
+      "difficulty_tier": "easy",
+      "question_es": "Verdadero o falso: las señales (flags) de un contexto decimal permanecen activadas hasta que se limpian de forma explícita, por lo que conviene limpiarlas antes de cada conjunto de cálculos monitorizados.",
+      "question_en": "True or false: the signal flags of a decimal context stay set until they are explicitly cleared, so it is best to clear them before each set of monitored computations.",
+      "options_es": [
+        "Verdadero",
+        "Falso"
+      ],
+      "options_en": [
+        "True",
+        "False"
+      ],
+      "correct_index": 0,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "Verdadero. Las señales quedan activadas hasta que se limpian de forma explícita, por ejemplo con Context.clear_flags. No se reinician solas al empezar una nueva operación.",
+      "explanation_en": "True. The flags remain set until they are explicitly cleared, for example with Context.clear_flags. They are not reset on their own when a new operation starts.",
+      "source": "Python Docs — https://docs.python.org/3/library/decimal.html",
+      "expected_time_ms": 25000,
+      "tags": [
+        "decimal",
+        "contexto",
+        "flags"
+      ]
+    },
+    {
+      "id": "q210609_006",
+      "skill_id": "sk210609",
+      "type": "fill_blank_exec",
+      "difficulty_tier": "medium",
+      "question_es": "Los datos de una columna llegan como una tupla (signo, dígitos, exponente). Completa el hueco con el exponente para que el programa imprima `3.14`.\n\n```python\nfrom decimal import Decimal\nprint(Decimal((0, (3, 1, 4), ___)))\n```",
+      "question_en": "The values of a column arrive as a tuple (sign, digits, exponent). Fill in the blank with the exponent so the program prints `3.14`.\n\n```python\nfrom decimal import Decimal\nprint(Decimal((0, (3, 1, 4), ___)))\n```",
+      "options_es": null,
+      "options_en": null,
+      "correct_index": null,
+      "correct_answer_es": "3.14",
+      "correct_answer_en": "3.14",
+      "explanation_es": "Un Decimal puede construirse desde una tupla (signo, dígitos, exponente). Con signo 0, dígitos 3, 1, 4 y exponente -2 se obtiene 314 × 10^-2, es decir, 3.14.",
+      "explanation_en": "A Decimal can be built from a tuple (sign, digits, exponent). With sign 0, digits 3, 1, 4 and exponent -2 you get 314 × 10^-2, that is, 3.14.",
+      "source": "Python Docs — https://docs.python.org/3/library/decimal.html",
+      "expected_time_ms": 60000,
+      "tags": [
+        "decimal",
+        "tupla",
+        "constructor"
+      ]
+    },
+    {
+      "id": "q210609_007",
+      "skill_id": "sk210609",
+      "type": "fill_blank_exec",
+      "difficulty_tier": "medium",
+      "question_es": "Necesitas fijar un importe a dos decimales truncando. Completa el hueco con el método que redondea a un exponente fijo para que el programa imprima `7.32`.\n\n```python\nfrom decimal import Decimal, ROUND_DOWN\nprint(Decimal('7.325').___(Decimal('.01'), rounding=ROUND_DOWN))\n```",
+      "question_en": "You need to fix an amount to two decimals by truncating. Fill in the blank with the method that rounds to a fixed exponent so the program prints `7.32`.\n\n```python\nfrom decimal import Decimal, ROUND_DOWN\nprint(Decimal('7.325').___(Decimal('.01'), rounding=ROUND_DOWN))\n```",
+      "options_es": null,
+      "options_en": null,
+      "correct_index": null,
+      "correct_answer_es": "7.32",
+      "correct_answer_en": "7.32",
+      "explanation_es": "quantize redondea un número a un exponente fijo, algo útil con importes monetarios. Con ROUND_DOWN el 7.325 se trunca a 7.32 en lugar de subir a 7.33.",
+      "explanation_en": "quantize rounds a number to a fixed exponent, which is useful for monetary amounts. With ROUND_DOWN, 7.325 is truncated to 7.32 instead of going up to 7.33.",
+      "source": "Python Docs — https://docs.python.org/3/library/decimal.html",
+      "expected_time_ms": 60000,
+      "tags": [
+        "decimal",
+        "quantize",
+        "redondeo"
+      ]
+    },
+    {
+      "id": "q210609_008",
+      "skill_id": "sk210609",
+      "type": "fill_blank_exec",
+      "difficulty_tier": "hard",
+      "question_es": "Al limpiar un conjunto de datos, una división entre cero no debe lanzar excepción, sino devolver infinito. Completa el hueco con el contexto estándar adecuado para que el programa imprima `Infinity`.\n\n```python\nfrom decimal import Decimal, setcontext, ExtendedContext, BasicContext\nsetcontext(___)\nprint(Decimal(42) / Decimal(0))\n```",
+      "question_en": "When cleaning a dataset, a division by zero must not raise an exception but return infinity. Fill in the blank with the right standard context so the program prints `Infinity`.\n\n```python\nfrom decimal import Decimal, setcontext, ExtendedContext, BasicContext\nsetcontext(___)\nprint(Decimal(42) / Decimal(0))\n```",
+      "options_es": null,
+      "options_en": null,
+      "correct_index": null,
+      "correct_answer_es": "Infinity",
+      "correct_answer_en": "Infinity",
+      "explanation_es": "ExtendedContext no activa ninguna trampa, así que 42 / 0 devuelve Infinity. BasicContext tiene muchas trampas activas y lanzaría DivisionByZero.",
+      "explanation_en": "ExtendedContext enables no traps, so 42 / 0 returns Infinity. BasicContext has many traps enabled and would raise DivisionByZero.",
+      "source": "Python Docs — https://docs.python.org/3/library/decimal.html",
+      "expected_time_ms": 75000,
+      "tags": [
+        "decimal",
+        "contexto",
+        "trampas"
+      ]
+    },
+    {
+      "id": "q210609_009",
+      "skill_id": "sk210609",
+      "type": "code_output",
+      "difficulty_tier": "expert",
+      "question_es": "Una columna suma dos lecturas con el módulo decimal. ¿Qué imprime este programa?\n\n```python\nfrom decimal import Decimal, getcontext, ROUND_UP\n\ngetcontext().prec = 6\na = Decimal('3.1415926535')\nb = Decimal('2.7182818285')\nx = a + b\ngetcontext().rounding = ROUND_UP\nprint(x, a + b)\n```",
+      "question_en": "A column adds two readings with the decimal module. What does this program print?\n\n```python\nfrom decimal import Decimal, getcontext, ROUND_UP\n\ngetcontext().prec = 6\na = Decimal('3.1415926535')\nb = Decimal('2.7182818285')\nx = a + b\ngetcontext().rounding = ROUND_UP\nprint(x, a + b)\n```",
+      "options_es": [
+        "5.8599 5.8599",
+        "5.85988 5.85987",
+        "5.85987 5.85988",
+        "5.8598744 5.8598744"
+      ],
+      "options_en": [
+        "5.8599 5.8599",
+        "5.85988 5.85987",
+        "5.85987 5.85988",
+        "5.8598744 5.8598744"
+      ],
+      "correct_index": 2,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "La precisión del contexto (6) redondea la suma al operar, y con el redondeo por defecto da 5.85987. Tras cambiar a ROUND_UP la misma suma da 5.85988; las entradas no se recortan, solo el resultado de la operación.",
+      "explanation_en": "The context precision (6) rounds the sum when operating, and with the default rounding it gives 5.85987. After switching to ROUND_UP the same sum gives 5.85988; the inputs are not trimmed, only the result of the operation.",
+      "source": "Python Docs — https://docs.python.org/3/library/decimal.html",
+      "expected_time_ms": 100000,
+      "tags": [
+        "decimal",
+        "redondeo",
+        "contexto"
+      ]
+    },
+    {
+      "id": "q210609_010",
+      "skill_id": "sk210609",
+      "type": "fill_blank",
+      "difficulty_tier": "hard",
+      "question_es": "Según la regla de IEEE, NaN no se considera cercano a ningún valor, ni siquiera a otro NaN; por tanto math.isclose(float('nan'), float('nan')) devuelve ___.",
+      "question_en": "According to the IEEE rule, NaN is not considered close to any value, not even another NaN; therefore math.isclose(float('nan'), float('nan')) returns ___.",
+      "options_es": null,
+      "options_en": null,
+      "correct_index": null,
+      "correct_answer_es": "False",
+      "correct_answer_en": "False",
+      "explanation_es": "isclose trata NaN según las reglas IEEE: no es cercano a ningún otro valor, incluido otro NaN. Por eso una columna con valores ausentes no se puede validar con isclose consigo misma.",
+      "explanation_en": "isclose handles NaN under IEEE rules: it is not close to any other value, including another NaN. That is why a column with missing values cannot be validated by comparing it to itself with isclose.",
+      "source": "Python Docs — https://docs.python.org/3/library/math.html",
+      "expected_time_ms": 70000,
+      "tags": [
+        "isclose",
+        "nan",
+        "ieee"
+      ]
+    }
+  ]
+}

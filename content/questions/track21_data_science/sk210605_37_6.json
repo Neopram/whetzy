@@ -1,0 +1,280 @@
+{
+  "questions": [
+    {
+      "id": "q210605_001",
+      "skill_id": "sk210605",
+      "type": "multiple_choice",
+      "difficulty_tier": "easy",
+      "question_es": "En una columna de ventas leída como números decimales, `x = float('nan')` marca un dato faltante. ¿Qué devuelve `x == x`?",
+      "question_en": "In a sales column read as floats, `x = float('nan')` marks a missing value. What does `x == x` return?",
+      "options_es": [
+        "Lanza ValueError al comparar un NaN con algo",
+        "False, porque un NaN no resulta igual a sí mismo",
+        "True, porque ambos lados son el mismo objeto",
+        "Devuelve NaN, porque el resultado queda indefinido"
+      ],
+      "options_en": [
+        "It raises ValueError when a NaN gets compared",
+        "False, because a NaN is not equal to itself",
+        "True, because both sides are the same object",
+        "It returns NaN, as the result is undefined"
+      ],
+      "correct_index": 1,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "`x == x` devuelve False: según IEEE-754, `math.nan` y `float('nan')` no se consideran iguales a ningún valor numérico, ni siquiera a sí mismos. Por eso la comparación con `==` no sirve para detectar datos faltantes, aunque el objeto sea el mismo.",
+      "explanation_en": "`x == x` returns False: under IEEE-754, `math.nan` and `float('nan')` are not considered equal to any numeric value, not even themselves. That is why comparing with `==` cannot detect missing data, even when the object is the same one.",
+      "source": "Python Docs — https://docs.python.org/3/library/math.html",
+      "expected_time_ms": 25000,
+      "tags": [
+        "nan",
+        "comparacion",
+        "math"
+      ]
+    },
+    {
+      "id": "q210605_002",
+      "skill_id": "sk210605",
+      "type": "multiple_choice",
+      "difficulty_tier": "medium",
+      "question_es": "Al comparar dos medias de una muestra con `math.isclose(a, b)` sin más argumentos, ¿qué valor tiene la tolerancia relativa `rel_tol`?",
+      "question_en": "When comparing two sample means with `math.isclose(a, b)` and no other arguments, what is the value of the relative tolerance `rel_tol`?",
+      "options_es": [
+        "`1e-06`, es decir, unas seis cifras decimales",
+        "`0.0`, es decir, igualdad exacta",
+        "`1e-09`, es decir, unas nueve cifras decimales",
+        "`0.05`, es decir, una diferencia del cinco por ciento"
+      ],
+      "options_en": [
+        "`1e-06`, meaning about six decimal digits",
+        "`0.0`, meaning exact equality",
+        "`1e-09`, meaning about nine decimal digits",
+        "`0.05`, meaning a difference of five percent"
+      ],
+      "correct_index": 2,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "El valor por defecto de `rel_tol` es `1e-09`, que asegura que los dos valores coinciden en unas nueve cifras decimales. Un 5 % solo se obtiene si se pasa `rel_tol=0.05` de forma explícita; no es el valor inicial.",
+      "explanation_en": "The default `rel_tol` is `1e-09`, which ensures the two values agree to about nine decimal digits. A 5% tolerance only happens if you pass `rel_tol=0.05` explicitly; it is not the starting value.",
+      "source": "Python Docs — https://docs.python.org/3/library/math.html",
+      "expected_time_ms": 40000,
+      "tags": [
+        "isclose",
+        "tolerancia",
+        "math"
+      ]
+    },
+    {
+      "id": "q210605_003",
+      "skill_id": "sk210605",
+      "type": "multiple_choice",
+      "difficulty_tier": "medium",
+      "question_es": "Una columna de lecturas de sensor contiene `math.inf` y `-math.inf`. Según la documentación, ¿cómo trata `math.isclose` esos valores infinitos?",
+      "question_en": "A sensor-readings column contains `math.inf` and `-math.inf`. According to the documentation, how does `math.isclose` treat those infinite values?",
+      "options_es": [
+        "Cercanos solo a sí mismos y a ningún otro valor",
+        "Cercanos entre sí, porque los dos son infinitos",
+        "Cercanos a cualquier número finito demasiado grande",
+        "Nunca cercanos, ni siquiera a sí mismos"
+      ],
+      "options_en": [
+        "Close only to themselves, and to no other value",
+        "Close to each other, since both are infinite",
+        "Close to any finite number that is large enough",
+        "Never close, not even to themselves"
+      ],
+      "correct_index": 0,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "`inf` y `-inf` solo se consideran cercanos a sí mismos: `math.isclose(math.inf, math.inf)` es True, pero `inf` frente a `-inf` o frente a un número finito, por grande que sea, es False.",
+      "explanation_en": "`inf` and `-inf` are only considered close to themselves: `math.isclose(math.inf, math.inf)` is True, but `inf` against `-inf` or against a finite number, however large, is False.",
+      "source": "Python Docs — https://docs.python.org/3/library/math.html",
+      "expected_time_ms": 45000,
+      "tags": [
+        "isclose",
+        "infinito",
+        "math"
+      ]
+    },
+    {
+      "id": "q210605_004",
+      "skill_id": "sk210605",
+      "type": "multiple_choice",
+      "difficulty_tier": "easy",
+      "question_es": "Tras filtrar todos los NaN de una muestra, la lista `limpios` queda vacía. ¿Qué ocurre al llamar a `statistics.mean(limpios)`?",
+      "question_en": "After filtering every NaN out of a sample, the list `limpios` ends up empty. What happens when you call `statistics.mean(limpios)`?",
+      "options_es": [
+        "Devuelve `nan`, porque no hay nada que promediar",
+        "Devuelve `0`, la media de un conjunto sin datos",
+        "Lanza `StatisticsError`, porque faltan datos",
+        "Devuelve `None`, la ausencia de resultado"
+      ],
+      "options_en": [
+        "It returns `nan`, because there is nothing to average",
+        "It returns `0`, the mean of an empty set",
+        "It raises `StatisticsError`, because data is missing",
+        "It returns `None`, meaning no result"
+      ],
+      "correct_index": 2,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "Si los datos están vacíos, `mean` lanza `StatisticsError`; no devuelve un valor de relleno. Devolver `nan` sería tentador, pero la función avisa con una excepción para que el análisis no continúe con un resultado inventado.",
+      "explanation_en": "If the data is empty, `mean` raises `StatisticsError`; it does not return a placeholder. Returning `nan` is tempting, but the function signals the problem with an exception so the analysis does not go on with an invented result.",
+      "source": "Python Docs — https://docs.python.org/3/library/statistics.html",
+      "expected_time_ms": 20000,
+      "tags": [
+        "mean",
+        "vacio",
+        "statistics"
+      ]
+    },
+    {
+      "id": "q210605_005",
+      "skill_id": "sk210605",
+      "type": "true_false",
+      "difficulty_tier": "medium",
+      "question_es": "Verdadero o falso: al calcular `statistics.fmean(notas, pesos)`, si `pesos` tiene una longitud distinta a la de `notas`, se lanza `ValueError`.",
+      "question_en": "True or false: when computing `statistics.fmean(notas, pesos)`, if `pesos` has a different length than `notas`, a `ValueError` is raised.",
+      "options_es": [
+        "Verdadero",
+        "Falso"
+      ],
+      "options_en": [
+        "True",
+        "False"
+      ],
+      "correct_index": 0,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "Verdadero. Cuando se pasan pesos, deben tener la misma longitud que los datos o se lanza `ValueError`. No se rellenan ni se recortan los pesos que sobran o faltan.",
+      "explanation_en": "True. When weights are supplied, they must be the same length as the data or a `ValueError` is raised. Extra or missing weights are not padded or trimmed.",
+      "source": "Python Docs — https://docs.python.org/3/library/statistics.html",
+      "expected_time_ms": 50000,
+      "tags": [
+        "fmean",
+        "pesos",
+        "statistics"
+      ]
+    },
+    {
+      "id": "q210605_006",
+      "skill_id": "sk210605",
+      "type": "fill_blank_exec",
+      "difficulty_tier": "hard",
+      "question_es": "Un residuo de `1e-12` debe considerarse cercano a `0`. Completa el hueco con el nombre del argumento para que el programa imprima `True`.\n\n```python\nimport math\nresiduo = 1e-12\nprint(math.isclose(residuo, 0, ___=1e-9))\n```",
+      "question_en": "A residual of `1e-12` should count as close to `0`. Fill the blank with the argument name so the program prints `True`.\n\n```python\nimport math\nresiduo = 1e-12\nprint(math.isclose(residuo, 0, ___=1e-9))\n```",
+      "options_es": null,
+      "options_en": null,
+      "correct_index": null,
+      "correct_answer_es": "True",
+      "correct_answer_en": "True",
+      "explanation_es": "Al comparar con `0.0`, `isclose(x, 0)` solo usa la tolerancia relativa y da False para cualquier x distinto de cero, así que hace falta una tolerancia absoluta positiva: `abs_tol`. Con `rel_tol` el resultado seguiría siendo False.",
+      "explanation_en": "When comparing against `0.0`, `isclose(x, 0)` relies only on the relative tolerance and gives False for any nonzero x, so a positive absolute tolerance is needed: `abs_tol`. With `rel_tol` the result would still be False.",
+      "source": "Python Docs — https://docs.python.org/3/library/math.html",
+      "expected_time_ms": 80000,
+      "tags": [
+        "isclose",
+        "abs_tol",
+        "math"
+      ]
+    },
+    {
+      "id": "q210605_007",
+      "skill_id": "sk210605",
+      "type": "fill_blank_exec",
+      "difficulty_tier": "hard",
+      "question_es": "Una muestra tiene dos datos faltantes representados por `math.nan`. Completa el hueco con la función que detecta un NaN para que el programa imprima `6.0`, la media de los datos válidos.\n\n```python\nimport math\nimport statistics\ndatos = [4.0, math.nan, 6.0, math.nan, 8.0]\nlimpios = [x for x in datos if not math.___(x)]\nprint(statistics.mean(limpios))\n```",
+      "question_en": "A sample has two missing values represented by `math.nan`. Fill the blank with the function that detects a NaN so the program prints `6.0`, the mean of the valid values.\n\n```python\nimport math\nimport statistics\ndatos = [4.0, math.nan, 6.0, math.nan, 8.0]\nlimpios = [x for x in datos if not math.___(x)]\nprint(statistics.mean(limpios))\n```",
+      "options_es": null,
+      "options_en": null,
+      "correct_index": null,
+      "correct_answer_es": "6.0",
+      "correct_answer_en": "6.0",
+      "explanation_es": "Para saber si un número es NaN se usa `isnan`, no `is` ni `==`; así el filtro descarta los dos datos faltantes y queda `[4.0, 6.0, 8.0]`, cuya media es 6.0. Con una comparación `==` el filtro no quitaría nada y la media saldría `nan`.",
+      "explanation_en": "To tell whether a number is a NaN you use `isnan`, not `is` or `==`; the filter then drops both missing values and leaves `[4.0, 6.0, 8.0]`, whose mean is 6.0. With an `==` comparison the filter would remove nothing and the mean would come out as `nan`.",
+      "source": "Python Docs — https://docs.python.org/3/library/math.html",
+      "expected_time_ms": 85000,
+      "tags": [
+        "nan",
+        "isnan",
+        "filtrado"
+      ]
+    },
+    {
+      "id": "q210605_008",
+      "skill_id": "sk210605",
+      "type": "fill_blank_exec",
+      "difficulty_tier": "medium",
+      "question_es": "Los salarios de un equipo incluyen un valor extremo. Completa el hueco con la función de `statistics` que devuelve el valor central, promediando los dos del medio cuando hay cantidad par, para que el programa imprima `4.0`.\n\n```python\nimport statistics\nsalarios = [1, 3, 5, 100]\nprint(statistics.___(salarios))\n```",
+      "question_en": "A team's salaries include one extreme value. Fill the blank with the `statistics` function that returns the middle value, averaging the two middle ones when the count is even, so the program prints `4.0`.\n\n```python\nimport statistics\nsalarios = [1, 3, 5, 100]\nprint(statistics.___(salarios))\n```",
+      "options_es": null,
+      "options_en": null,
+      "correct_index": null,
+      "correct_answer_es": "4.0",
+      "correct_answer_en": "4.0",
+      "explanation_es": "Con cantidad par de datos, `median` interpola promediando los dos centrales: (3 + 5) / 2 = 4.0. La media daría 27.25, arrastrada por el valor extremo de 100.",
+      "explanation_en": "With an even number of data points, `median` interpolates by averaging the two middle values: (3 + 5) / 2 = 4.0. The mean would give 27.25, pulled up by the extreme value of 100.",
+      "source": "Python Docs — https://docs.python.org/3/library/statistics.html",
+      "expected_time_ms": 60000,
+      "tags": [
+        "median",
+        "statistics",
+        "atipicos"
+      ]
+    },
+    {
+      "id": "q210605_009",
+      "skill_id": "sk210605",
+      "type": "code_output",
+      "difficulty_tier": "expert",
+      "question_es": "Las notas de un curso pesan distinto. ¿Qué imprime este programa (media ponderada y media simple)?\n\n```python\nimport statistics\ngrades = [85, 92, 83, 91]\nweights = [0.20, 0.20, 0.30, 0.30]\nprint(statistics.fmean(grades, weights), statistics.fmean(grades))\n```",
+      "question_en": "Course grades carry different weights. What does this program print (weighted mean and plain mean)?\n\n```python\nimport statistics\ngrades = [85, 92, 83, 91]\nweights = [0.20, 0.20, 0.30, 0.30]\nprint(statistics.fmean(grades, weights), statistics.fmean(grades))\n```",
+      "options_es": [
+        "87.75 87.75",
+        "87.75 87.6",
+        "87.6 88.0",
+        "87.6 87.75"
+      ],
+      "options_en": [
+        "87.75 87.75",
+        "87.75 87.6",
+        "87.6 88.0",
+        "87.6 87.75"
+      ],
+      "correct_index": 3,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "La media ponderada es 87.6, porque las notas con más peso (83 y 91) cuentan más, y la media simple es 87.75. Poner los valores al revés sería el error de olvidar qué llamada lleva los pesos.",
+      "explanation_en": "The weighted mean is 87.6, because the heavier grades (83 and 91) count more, and the plain mean is 87.75. Putting the values the other way round is the mistake of forgetting which call takes the weights.",
+      "source": "Python Docs — https://docs.python.org/3/library/statistics.html",
+      "expected_time_ms": 100000,
+      "tags": [
+        "fmean",
+        "pesos",
+        "statistics"
+      ]
+    },
+    {
+      "id": "q210605_010",
+      "skill_id": "sk210605",
+      "type": "fill_blank",
+      "difficulty_tier": "hard",
+      "question_es": "Completa con el tipo de dato: `statistics.fmean` es más rápido que `mean` y devuelve siempre un valor de tipo ___.",
+      "question_en": "Fill in the data type: `statistics.fmean` runs faster than `mean` and always returns a value of type ___.",
+      "options_es": null,
+      "options_en": null,
+      "correct_index": null,
+      "correct_answer_es": "float",
+      "correct_answer_en": "float",
+      "explanation_es": "`fmean` convierte los datos a decimales y devuelve un `float`, a diferencia de `mean`, que puede devolver otros tipos como `Fraction` o `Decimal` según la entrada. Por eso es más rápido para columnas numéricas grandes.",
+      "explanation_en": "`fmean` converts the data to floats and returns a `float`, unlike `mean`, which can return other types such as `Fraction` or `Decimal` depending on the input. That is why it is faster on large numeric columns.",
+      "source": "Python Docs — https://docs.python.org/3/library/statistics.html",
+      "expected_time_ms": 75000,
+      "tags": [
+        "fmean",
+        "float",
+        "statistics"
+      ]
+    }
+  ]
+}
