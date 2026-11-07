@@ -13,7 +13,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 sys.argv, _args = [sys.argv[0], "/dev/null"], sys.argv[1:]  # preparar.py lee argv al importarse
-import importlib.util  # noqa: E402
+import importlib.util
 
 spec = importlib.util.spec_from_file_location("preparar", Path(__file__).resolve().parent / "preparar.py")
 src = Path(__file__).resolve().parent / "preparar.py"

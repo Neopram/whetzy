@@ -84,7 +84,7 @@ def bash_secciones() -> dict[str, str]:
     for i, (ini, nom) in enumerate(marcas):
         fin = marcas[i + 1][0] if i + 1 < len(marcas) else len(t)
         bruto = t[ini:fin]
-        bruto = re.sub(r"<(script|style)[^>]*>.*?</\1>", "", bruto, flags=re.S)
+        bruto = re.sub(r"<(script|style)[^>]*>.*?</\1>", "", bruto, flags=re.DOTALL)
         txt = html.unescape(re.sub(r"<[^>]+>", "", bruto))
         out[nom] = re.sub(r"[ \t]+\n", "\n", re.sub(r"\n{3,}", "\n\n", txt)).strip()
     _BASH = out
@@ -130,7 +130,9 @@ def cargar_banco() -> list[dict]:
             continue
         try:
             d = json.loads(f.read_text(encoding="utf-8"))
-        except Exception:  # noqa: BLE001
+        except ValueError:
+            d = None
+        if d is None:
             continue
         for q in d if isinstance(d, list) else d.get("questions", []):
             if isinstance(q, dict) and q.get("question_en"):

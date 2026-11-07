@@ -52,14 +52,14 @@ def bash(script: str) -> tuple[bool, str]:
     with tempfile.TemporaryDirectory() as d:
         try:
             r = subprocess.run(["bash", "--noprofile", "--norc", "-c", script], cwd=d, capture_output=True, text=True,
-                               timeout=10, env={"PATH": "/usr/local/bin:/usr/bin:/bin", "LC_ALL": "C", "HOME": d, "TZ": "UTC"})
+                               timeout=10, check=False, env={"PATH": "/usr/local/bin:/usr/bin:/bin", "LC_ALL": "C", "HOME": d, "TZ": "UTC"})
         except subprocess.TimeoutExpired:
             return False, "TIMEOUT"
     return r.returncode == 0, r.stdout.strip() if r.returncode == 0 else (r.stdout + r.stderr)[-200:]
 
 
 def codigo_python(texto: str) -> list[str]:
-    bloques = re.findall(r"```(?:python|py)\n(.*?)```", texto, re.S | re.I)
+    bloques = re.findall(r"```(?:python|py)\n(.*?)```", texto, re.DOTALL | re.IGNORECASE)
     return bloques
 
 
@@ -121,7 +121,7 @@ def main() -> int:
         # sandbox de Pyodide: ningún bloque Python importa módulos bloqueados
         todo = " ".join(str(q.get(k) or "") for k in ("question_es", "question_en", "explanation_es", "explanation_en"))
         for b in codigo_python(todo):
-            for m in re.findall(r"^\s*(?:from|import)\s+([A-Za-z_][\w]*)", b, re.M):
+            for m in re.findall(r"^\s*(?:from|import)\s+([A-Za-z_][\w]*)", b, re.MULTILINE):
                 if m in BLOQUEADOS:
                     p.append(f"{t}: código Python importa {m}, bloqueado en el sandbox de Pyodide")
         # fuente: cita literal o copia
