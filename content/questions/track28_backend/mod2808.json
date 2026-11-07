@@ -1,0 +1,828 @@
+{
+  "questions": [
+    {
+      "id": "q280801ex001",
+      "skill_id": "sk280801",
+      "type": "fill_blank_exec",
+      "difficulty_tier": "medium",
+      "question_es": "Completa el hueco para que el programa imprima `1 3`.\n\n```python\nimport sqlite3\ncon = sqlite3.connect(\":memory:\")\ncon.executescript(\"CREATE TABLE p(id, sub); CREATE TABLE h(pid, price);\"\n                  \"INSERT INTO p VALUES (1, 1), (2, 1), (3, 1);\"\n                  \"INSERT INTO h VALUES (1, 5), (2, 6), (3, 7);\")\ncalls = 0\ndef run(sql):\n    global calls\n    calls += 1\n    return con.execute(sql).fetchall()\nrows = run(\"SELECT p.id, h.price FROM p ___ WHERE p.sub = 1\")\nprint(calls, len(rows))\n```",
+      "question_en": "Fill in the blank so the program prints `1 3`.\n\n```python\nimport sqlite3\ncon = sqlite3.connect(\":memory:\")\ncon.executescript(\"CREATE TABLE p(id, sub); CREATE TABLE h(pid, price);\"\n                  \"INSERT INTO p VALUES (1, 1), (2, 1), (3, 1);\"\n                  \"INSERT INTO h VALUES (1, 5), (2, 6), (3, 7);\")\ncalls = 0\ndef run(sql):\n    global calls\n    calls += 1\n    return con.execute(sql).fetchall()\nrows = run(\"SELECT p.id, h.price FROM p ___ WHERE p.sub = 1\")\nprint(calls, len(rows))\n```",
+      "options_es": null,
+      "options_en": null,
+      "correct_index": null,
+      "correct_answer_es": "1 3",
+      "correct_answer_en": "1 3",
+      "explanation_es": "Un JOIN trae productos y precios en una sola consulta, así que solo hay 1 llamada a la base de datos y 3 filas. Con una consulta por producto (patrón N+1) serían 1 + 3 llamadas.",
+      "explanation_en": "A JOIN returns products and prices in one query, so there is just 1 database call and 3 rows. One query per product (the N+1 pattern) would take 1 + 3 calls.",
+      "source": "Chatty I/O antipattern — https://learn.microsoft.com/azure/architecture/antipatterns/chatty-io",
+      "expected_time_ms": 60000
+    },
+    {
+      "id": "q280801ex002",
+      "skill_id": "sk280801",
+      "type": "fill_blank_exec",
+      "difficulty_tier": "medium",
+      "question_es": "Completa el hueco para que el programa imprima `2 [3, 4, 5] [6]`.\n\n```python\nwrites = []\nbuf = []\ndef add(x):\n    buf.append(x)\n    if len(buf) == ___:\n        writes.append(list(buf))\n        buf.clear()\nfor i in range(7):\n    add(i)\nprint(len(writes), writes[-1], buf)\n```",
+      "question_en": "Fill in the blank so the program prints `2 [3, 4, 5] [6]`.\n\n```python\nwrites = []\nbuf = []\ndef add(x):\n    buf.append(x)\n    if len(buf) == ___:\n        writes.append(list(buf))\n        buf.clear()\nfor i in range(7):\n    add(i)\nprint(len(writes), writes[-1], buf)\n```",
+      "options_es": null,
+      "options_en": null,
+      "correct_index": null,
+      "correct_answer_es": "2 [3, 4, 5] [6]",
+      "correct_answer_en": "2 [3, 4, 5] [6]",
+      "explanation_es": "Con un lote de 3, los siete elementos producen dos escrituras agrupadas ([0, 1, 2] y [3, 4, 5]) y el 6 queda pendiente en el búfer. Agrupar reduce el número de operaciones de E/S frente a escribir cada elemento por separado.",
+      "explanation_en": "With a batch size of 3, seven items yield two grouped writes ([0, 1, 2] and [3, 4, 5]) and the 6 stays pending in the buffer. Grouping cuts the number of I/O operations compared with writing each item alone.",
+      "source": "Chatty I/O antipattern — https://learn.microsoft.com/azure/architecture/antipatterns/chatty-io",
+      "expected_time_ms": 60000
+    },
+    {
+      "id": "q280801ex003",
+      "skill_id": "sk280801",
+      "type": "fill_blank_exec",
+      "difficulty_tier": "medium",
+      "question_es": "Completa el hueco para que el programa imprima `1 60`.\n\n```python\nimport sqlite3\ncon = sqlite3.connect(\":memory:\")\ncon.execute(\"CREATE TABLE orders(total)\")\ncon.executemany(\"INSERT INTO orders VALUES (?)\", [(10,), (20,), (30,)])\nrows = con.execute(\"SELECT ___(total) FROM orders\").fetchall()\nprint(len(rows), rows[0][0])\n```",
+      "question_en": "Fill in the blank so the program prints `1 60`.\n\n```python\nimport sqlite3\ncon = sqlite3.connect(\":memory:\")\ncon.execute(\"CREATE TABLE orders(total)\")\ncon.executemany(\"INSERT INTO orders VALUES (?)\", [(10,), (20,), (30,)])\nrows = con.execute(\"SELECT ___(total) FROM orders\").fetchall()\nprint(len(rows), rows[0][0])\n```",
+      "options_es": null,
+      "options_en": null,
+      "correct_index": null,
+      "correct_answer_es": "1 60",
+      "correct_answer_en": "1 60",
+      "explanation_es": "Si la base de datos calcula la suma, solo viaja una fila con el resultado en lugar de todos los pedidos. Sumar en la aplicación obligaría a traer todas las filas antes.",
+      "explanation_en": "When the database computes the sum, a single row with the result travels back instead of every order. Summing in the application would force it to fetch all rows first.",
+      "source": "Extraneous Fetching antipattern — https://learn.microsoft.com/azure/architecture/antipatterns/extraneous-fetching",
+      "expected_time_ms": 60000
+    },
+    {
+      "id": "q280801ex004",
+      "skill_id": "sk280801",
+      "type": "fill_blank_exec",
+      "difficulty_tier": "medium",
+      "question_es": "Completa el hueco para que el programa imprima `[9, 10, 11, 12]`.\n\n```python\nimport sqlite3\ncon = sqlite3.connect(\":memory:\")\ncon.execute(\"CREATE TABLE item(n)\")\ncon.executemany(\"INSERT INTO item VALUES (?)\", [(i,) for i in range(1, 21)])\npage, size = 3, 4\nsql = \"SELECT n FROM item ORDER BY n LIMIT ? OFFSET ?\"\nprint([r[0] for r in con.execute(sql, (size, ___))])\n```",
+      "question_en": "Fill in the blank so the program prints `[9, 10, 11, 12]`.\n\n```python\nimport sqlite3\ncon = sqlite3.connect(\":memory:\")\ncon.execute(\"CREATE TABLE item(n)\")\ncon.executemany(\"INSERT INTO item VALUES (?)\", [(i,) for i in range(1, 21)])\npage, size = 3, 4\nsql = \"SELECT n FROM item ORDER BY n LIMIT ? OFFSET ?\"\nprint([r[0] for r in con.execute(sql, (size, ___))])\n```",
+      "options_es": null,
+      "options_en": null,
+      "correct_index": null,
+      "correct_answer_es": "[9, 10, 11, 12]",
+      "correct_answer_en": "[9, 10, 11, 12]",
+      "explanation_es": "Para la página 3 con 4 elementos por página hay que saltar las 2 páginas anteriores: (3 - 1) * 4 = 8 filas. Así la consulta devuelve solo un tramo limitado en vez de todo el catálogo.",
+      "explanation_en": "For page 3 with 4 items per page, you skip the 2 earlier pages: (3 - 1) * 4 = 8 rows. The query then returns only a bounded slice instead of the whole catalog.",
+      "source": "Extraneous Fetching antipattern — https://learn.microsoft.com/azure/architecture/antipatterns/extraneous-fetching",
+      "expected_time_ms": 60000
+    },
+    {
+      "id": "q280801_001",
+      "skill_id": "sk280801",
+      "type": "multiple_choice",
+      "question_es": "Al agrupar varias llamadas pequeñas en una sola petición, ¿qué compromiso hay que valorar?",
+      "question_en": "When you merge several small calls into one request, what tradeoff must you weigh?",
+      "options_es": [
+        "Menos llamadas al servidor, pero se pierde el soporte de HTTP",
+        "Menos datos transferidos, pero más peticiones simultáneas en la red",
+        "Menos llamadas de E/S, pero cada una trae más datos de los útiles",
+        "Menos carga en el cliente, pero más tablas en la base de datos"
+      ],
+      "options_en": [
+        "Fewer server calls, but you lose the ability to use plain HTTP calls",
+        "Less data transferred, but more simultaneous network requests",
+        "Fewer I/O calls, but each one may return more data than needed",
+        "Less client load, but more tables are needed in the database"
+      ],
+      "correct_index": 2,
+      "explanation_es": "Agrupar reduce el número de llamadas, pero cada respuesta crece. La decisión correcta depende de los patrones de uso reales; si los clientes suelen necesitar solo un dato, puede convenir exponerlo aparte.",
+      "explanation_en": "Batching lowers the call count, but each response grows. The right choice depends on real usage patterns; if clients often need just one value, exposing it separately may make sense.",
+      "source": "Chatty I/O antipattern — https://learn.microsoft.com/azure/architecture/antipatterns/chatty-io"
+    },
+    {
+      "id": "q280801_002",
+      "skill_id": "sk280801",
+      "type": "multiple_choice",
+      "question_es": "Un servicio acumula escrituras en memoria antes de volcarlas a disco. ¿Qué riesgo introduce y cómo se puede mitigar?",
+      "question_en": "A service accumulates writes in memory before flushing them to disk. What risk does this add, and how can it be mitigated?",
+      "options_es": [
+        "Los datos se duplican en disco; se mitiga con una caché de lectura",
+        "Los datos se pierden si el proceso cae; se mitiga con una cola durable",
+        "Los datos se cifran dos veces; se mitiga con más índices secundarios",
+        "Los datos llegan desordenados; se mitiga con bloqueos de mayor duración"
+      ],
+      "options_en": [
+        "Data gets duplicated on disk; mitigate it with a larger shared read cache",
+        "Data is lost if the process crashes; mitigate it with a durable queue",
+        "Data gets encrypted twice; mitigate it with additional indexes",
+        "Data arrives out of order; mitigate it with longer-held locks"
+      ],
+      "correct_index": 1,
+      "explanation_es": "Lo que está solo en memoria desaparece si el proceso falla. Cuando el ritmo de datos es a ráfagas o escaso, una cola externa duradera es una alternativa más segura.",
+      "explanation_en": "Anything held only in memory vanishes if the process fails. When data arrives in bursts or sparsely, an external durable queue is a safer alternative.",
+      "source": "Chatty I/O antipattern — https://learn.microsoft.com/azure/architecture/antipatterns/chatty-io"
+    },
+    {
+      "id": "q280801_003",
+      "skill_id": "sk280801",
+      "type": "multiple_choice",
+      "question_es": "Al diagnosticar lentitud en producción, ¿por qué conviene revisar las trazas de las ejecuciones más lentas y no solo los promedios?",
+      "question_en": "When diagnosing slowness in production, why inspect traces of the slowest executions instead of only averages?",
+      "options_es": [
+        "Porque el promedio puede ocultar problemas que empeoran bajo carga",
+        "Porque las trazas lentas indican siempre un fallo en la red del cliente",
+        "Porque los promedios no se calculan sin una herramienta de APM",
+        "Porque las ejecuciones lentas son las únicas que generan consultas SQL"
+      ],
+      "options_en": [
+        "Because an average can hide problems that get far worse under load",
+        "Because slow traces always point to a fault in the client's network",
+        "Because averages cannot be computed without an APM tool",
+        "Because slow executions are the only ones that generate SQL queries"
+      ],
+      "correct_index": 0,
+      "explanation_es": "Las trazas de los casos más lentos permiten ver patrones que apuntan a un problema, mientras que el promedio puede pasar por alto algo que se agrava bajo carga.",
+      "explanation_en": "Traces of the slowest cases reveal patterns that point to a problem, while the average may overlook something that worsens under load.",
+      "source": "Chatty I/O antipattern — https://learn.microsoft.com/azure/architecture/antipatterns/chatty-io"
+    },
+    {
+      "id": "q280801_004",
+      "skill_id": "sk280801",
+      "type": "multiple_choice",
+      "question_es": "¿Qué describe el problema N+1 cuando se usa un ORM?",
+      "question_en": "What does the N+1 problem describe when an ORM is used?",
+      "options_es": [
+        "El ORM abre N+1 conexiones permanentes y nunca las libera luego",
+        "El ORM carga los hijos uno a uno sin que el código lo muestre",
+        "El ORM guarda N+1 copias de cada fila en la caché local",
+        "El ORM ejecuta una consulta extra al cerrar cada transacción abierta"
+      ],
+      "options_en": [
+        "The ORM opens N+1 permanent connections and never releases them",
+        "The ORM loads children one by one without the code showing it",
+        "The ORM keeps N+1 copies of each row in its local cache",
+        "The ORM runs one extra query when closing each transaction"
+      ],
+      "correct_index": 1,
+      "explanation_es": "Se hace una consulta para los padres y luego una por cada hijo, sin que el código lo muestre de forma explícita. El ORM enmascara así el exceso de viajes a la base de datos.",
+      "explanation_en": "One query fetches the parents and then one more per child, without the code making it obvious. The ORM thereby masks the excess round trips to the database.",
+      "source": "Chatty I/O antipattern — https://learn.microsoft.com/azure/architecture/antipatterns/chatty-io"
+    },
+    {
+      "id": "q280801_005",
+      "skill_id": "sk280801",
+      "type": "multiple_choice",
+      "question_es": "¿Qué comparación de telemetría ayuda a detectar que una aplicación trae más datos de los que necesita?",
+      "question_en": "Which telemetry comparison helps reveal that an application fetches more data than it needs?",
+      "options_es": [
+        "El número de usuarios conectados frente al de hilos del servidor",
+        "El tiempo de arranque de la aplicación frente al de la base de datos",
+        "Lo que devuelve el almacén frente a lo que recibe el cliente",
+        "El tamaño del código fuente frente al de la respuesta HTTP"
+      ],
+      "options_en": [
+        "Number of connected users against the server's thread count",
+        "Application startup time against database startup time",
+        "Data returned by the store against data sent to the client",
+        "Size of the source code against the size of the HTTP response"
+      ],
+      "correct_index": 2,
+      "explanation_es": "Si el almacén entrega mucho más de lo que acaba llegando al cliente, hay una gran diferencia que merece investigarse: probablemente se descartan datos innecesarios.",
+      "explanation_en": "If the data store hands over far more than ends up reaching the client, that large gap deserves investigation: unneeded data is probably being discarded.",
+      "source": "Extraneous Fetching antipattern — https://learn.microsoft.com/azure/architecture/antipatterns/extraneous-fetching"
+    },
+    {
+      "id": "q280801_006",
+      "skill_id": "sk280801",
+      "type": "multiple_choice",
+      "question_es": "¿Cuál de estas operaciones lentas es la que menos preocupa desde el punto de vista del rendimiento?",
+      "question_en": "Which of these slow operations is the least worrying from a performance standpoint?",
+      "options_es": [
+        "Una consulta al catálogo que los clientes lanzan durante la compra",
+        "Un pago que bloquea otras operaciones importantes mientras se procesa",
+        "Un informe que se pide con frecuencia en horas de máxima carga",
+        "Un lote mensual de estadísticas que se ejecuta con baja prioridad"
+      ],
+      "options_en": [
+        "A catalog query that customers run while shopping",
+        "A payment that blocks other important operations while it runs",
+        "A report that is requested often during peak load hours",
+        "A monthly statistics batch that runs at low priority"
+      ],
+      "correct_index": 3,
+      "explanation_es": "Una operación lenta no es un problema si no se ejecuta bajo estrés, no es urgente y no perjudica a otras operaciones importantes; un lote mensual de baja prioridad cumple eso. Las consultas críticas del negocio sí merecen atención.",
+      "explanation_en": "A slow operation is not a problem if it does not run under stress, is not time critical, and does not hurt other important operations; a low-priority monthly batch fits that. Critical business queries do deserve attention.",
+      "source": "Extraneous Fetching antipattern — https://learn.microsoft.com/azure/architecture/antipatterns/extraneous-fetching"
+    },
+    {
+      "id": "q280802ex001",
+      "skill_id": "sk280802",
+      "type": "fill_blank_exec",
+      "difficulty_tier": "medium",
+      "question_es": "Completa el hueco para que el programa imprima `['a', 'b', 'b', 'a']`.\n\n```python\nimport heapq, itertools\ncounter = itertools.count()\npq = []\nfor prio, task in [(2, 'b'), (1, 'a'), (2, 'a'), (1, 'b')]:\n    heapq.heappush(pq, (prio, ___, task))\nprint([heapq.heappop(pq)[2] for _ in range(4)])\n```",
+      "question_en": "Fill in the blank so the program prints `['a', 'b', 'b', 'a']`.\n\n```python\nimport heapq, itertools\ncounter = itertools.count()\npq = []\nfor prio, task in [(2, 'b'), (1, 'a'), (2, 'a'), (1, 'b')]:\n    heapq.heappush(pq, (prio, ___, task))\nprint([heapq.heappop(pq)[2] for _ in range(4)])\n```",
+      "options_es": null,
+      "options_en": null,
+      "correct_index": null,
+      "correct_answer_es": "['a', 'b', 'b', 'a']",
+      "correct_answer_en": "['a', 'b', 'b', 'a']",
+      "explanation_es": "Cada entrada lleva un número de secuencia único entre la prioridad y la tarea. Con prioridades iguales se desempata por orden de llegada: primero salen (1, 1, 'a') y (1, 3, 'b'), luego (2, 0, 'b') y (2, 2, 'a'). Además, como los números nunca se repiten, nunca se comparan las tareas entre sí.",
+      "explanation_en": "Each entry carries a unique sequence number between the priority and the task. Equal priorities are settled by arrival order: (1, 1, 'a') and (1, 3, 'b') come out first, then (2, 0, 'b') and (2, 2, 'a'). Since the numbers never repeat, the tasks themselves are never compared.",
+      "source": "`heapq` --- Heap queue algorithm — https://docs.python.org/3/library/heapq.html",
+      "expected_time_ms": 60000
+    },
+    {
+      "id": "q280802ex002",
+      "skill_id": "sk280802",
+      "type": "fill_blank_exec",
+      "difficulty_tier": "medium",
+      "question_es": "Completa el hueco para que el programa imprima `['a1', 'b1', 'a2', 'b2']`.\n\n```python\nimport heapq\na = [('a1', 1), ('a2', 3)]\nb = [('b1', 2), ('b2', 4)]\nprint([m for m, _ in heapq.merge(a, b, key=___)])\n```",
+      "question_en": "Fill in the blank so the program prints `['a1', 'b1', 'a2', 'b2']`.\n\n```python\nimport heapq\na = [('a1', 1), ('a2', 3)]\nb = [('b1', 2), ('b2', 4)]\nprint([m for m, _ in heapq.merge(a, b, key=___)])\n```",
+      "options_es": null,
+      "options_en": null,
+      "correct_index": null,
+      "correct_answer_es": "['a1', 'b1', 'a2', 'b2']",
+      "correct_answer_en": "['a1', 'b1', 'a2', 'b2']",
+      "explanation_es": "`heapq.merge` combina flujos ya ordenados sin cargarlos enteros en memoria. Con `key` se indica qué parte de cada elemento se compara: aquí la marca de tiempo (índice 1). Así se intercalan los mensajes de los dos productores por tiempo; sin esa clave se compararían los textos y saldría otro orden.",
+      "explanation_en": "`heapq.merge` combines streams that are already sorted without loading them all into memory. The `key` argument says which part of each element is compared: here the timestamp (index 1). That interleaves the two producers' messages by time; without it the strings would be compared and the order would differ.",
+      "source": "`heapq` --- Heap queue algorithm — https://docs.python.org/3/library/heapq.html",
+      "expected_time_ms": 60000
+    },
+    {
+      "id": "q280802ex003",
+      "skill_id": "sk280802",
+      "type": "fill_blank_exec",
+      "difficulty_tier": "medium",
+      "question_es": "Completa el hueco para que el programa imprima la salida esperada: el valor que devuelve la llamada y el contenido ordenado de la cola.\n\n```python\nimport heapq\nh = [3, 5, 8]\nheapq.heapify(h)\nprint(heapq.___(h, 1), sorted(h))\n```",
+      "question_en": "Fill in the blank so the program prints the expected output: the value the call returns and the sorted contents of the queue.\n\n```python\nimport heapq\nh = [3, 5, 8]\nheapq.heapify(h)\nprint(heapq.___(h, 1), sorted(h))\n```",
+      "options_es": null,
+      "options_en": null,
+      "correct_index": null,
+      "correct_answer_es": "3 [1, 5, 8]",
+      "correct_answer_en": "3 [1, 5, 8]",
+      "explanation_es": "`heapreplace` primero extrae el elemento más pequeño del montículo (3) y después inserta el nuevo (1), de modo que el tamaño no cambia. Por eso devuelve 3 aunque el valor insertado sea menor. `heappushpop` habría devuelto 1 y dejado el montículo intacto.",
+      "explanation_en": "`heapreplace` first pops the smallest item from the heap (3) and then pushes the new one (1), so the size stays the same. That is why it returns 3 even though the inserted value is smaller. `heappushpop` would have returned 1 and left the heap untouched.",
+      "source": "`heapq` --- Heap queue algorithm — https://docs.python.org/3/library/heapq.html",
+      "expected_time_ms": 60000
+    },
+    {
+      "id": "q280802ex004",
+      "skill_id": "sk280802",
+      "type": "fill_blank_exec",
+      "difficulty_tier": "medium",
+      "question_es": "Completa el hueco para que el programa imprima `12`.\n\n```python\nfrom collections import deque\nq = deque([('m1', 5), ('m2', 7), ('m1', 5)])\nseen, total = set(), 0\nwhile q:\n    mid, amount = q.popleft()\n    if mid ___ seen:\n        continue\n    seen.add(mid)\n    total += amount\nprint(total)\n```",
+      "question_en": "Fill in the blank so the program prints `12`.\n\n```python\nfrom collections import deque\nq = deque([('m1', 5), ('m2', 7), ('m1', 5)])\nseen, total = set(), 0\nwhile q:\n    mid, amount = q.popleft()\n    if mid ___ seen:\n        continue\n    seen.add(mid)\n    total += amount\nprint(total)\n```",
+      "options_es": null,
+      "options_en": null,
+      "correct_index": null,
+      "correct_answer_es": "12",
+      "correct_answer_en": "12",
+      "explanation_es": "La cola entrega `m1` dos veces, como ocurre con la entrega al menos una vez. El consumidor idempotente recuerda los identificadores ya vistos y descarta el duplicado con `mid in seen`, así que solo suma 5 + 7 = 12 y no cobra dos veces.",
+      "explanation_en": "The queue hands over `m1` twice, as happens with at-least-once delivery. The idempotent consumer remembers the ids it has seen and skips the duplicate with `mid in seen`, so it only adds 5 + 7 = 12 and doesn't charge twice.",
+      "source": "Queue-Based Load Leveling Pattern — https://learn.microsoft.com/azure/architecture/patterns/queue-based-load-leveling",
+      "expected_time_ms": 60000
+    },
+    {
+      "id": "q280802_001",
+      "skill_id": "sk280802",
+      "type": "multiple_choice",
+      "question_es": "Varias colas por prioridad comparten un único grupo de consumidores que siempre vacía primero la cola más prioritaria. ¿Qué riesgo tiene este diseño?",
+      "question_en": "Several priority queues share one pool of consumers that always drains the highest-priority queue first. What risk does this design carry?",
+      "options_es": [
+        "Los mensajes de alta prioridad se vuelven lentos porque el grupo favorece el trabajo que llegó antes a la cola.",
+        "Los mensajes menos prioritarios pueden esperar sin límite mientras las colas superiores sigan ocupadas.",
+        "Cada cola exige un grupo de trabajadores propio antes de que se pueda acceder a sus mensajes en absoluto.",
+        "Los mensajes de colas distintas se fusionan primero en un único orden de llegada común a todas ellas."
+      ],
+      "options_en": [
+        "Higher-priority messages end up slow because the pool favors whichever work arrived earliest.",
+        "Lowest-priority messages may wait indefinitely while the higher-priority queues stay busy.",
+        "Each queue requires a dedicated group of workers before its messages can be reached at all.",
+        "Messages from separate queues are merged into a single common arrival order at the start."
+      ],
+      "correct_index": 1,
+      "explanation_es": "El grupo atiende las colas de menor prioridad solo cuando no queda nada más importante. Si llegan mensajes urgentes de forma continua, el trabajo de baja prioridad puede quedar retrasado sin fin.",
+      "explanation_en": "The pool serves lower-priority queues only when nothing more important is left. If urgent messages keep arriving, low-priority work can be delayed without end.",
+      "source": "Priority Queue Pattern — https://learn.microsoft.com/azure/architecture/patterns/priority-queue"
+    },
+    {
+      "id": "q280802_002",
+      "skill_id": "sk280802",
+      "type": "multiple_choice",
+      "question_es": "Una instancia consumidora lee un mensaje dentro de una transacción y falla antes de terminar. Si la cola admite lecturas transaccionales, ¿qué ocurre con ese mensaje?",
+      "question_en": "A consumer instance reads a message inside a transaction and fails before finishing. If the queue supports transactional reads, what happens to that message?",
+      "options_es": [
+        "Vuelve a la cola para que otra instancia consumidora pueda tomarlo y procesarlo.",
+        "Se descarta definitivamente porque el primer consumidor ya lo había recibido antes.",
+        "Se copia a todas las demás instancias consumidoras en ese mismo instante exacto.",
+        "Permanece oculto hasta que el productor decide enviarlo una vez más a la cola."
+      ],
+      "options_en": [
+        "It goes back to the queue so another consumer instance can pick it up.",
+        "It is discarded for good because the first consumer already received it.",
+        "It is copied to every other consumer instance at the same moment.",
+        "It stays hidden until the producer decides to send it one more time."
+      ],
+      "correct_index": 0,
+      "explanation_es": "La lectura transaccional permite devolver el mensaje a la cola cuando el procesamiento falla, de modo que cualquier otra instancia sana lo recoja. El productor no interviene.",
+      "explanation_en": "A transactional read lets the message be returned to the queue when processing fails, so any other healthy instance can take it. The producer isn't involved.",
+      "source": "Competing Consumers Pattern — https://learn.microsoft.com/azure/architecture/patterns/competing-consumers"
+    },
+    {
+      "id": "q280802_003",
+      "skill_id": "sk280802",
+      "type": "multiple_choice",
+      "question_es": "Un trabajador termina una tarea cuyo resultado debe ver la aplicación web, y ambos están desacoplados por la cola. ¿Qué enfoque propone el texto?",
+      "question_en": "A worker finishes a job whose outcome the web application must see, and the two are decoupled by the queue. Which approach does the text suggest?",
+      "options_es": [
+        "El trabajador invoca directamente a la aplicación web y se salta la cola para dar la respuesta.",
+        "El trabajador publica el resultado en una cola de respuesta y la app lo asocia a su pedido.",
+        "La aplicación web consulta la cola original hasta que su propio mensaje vuelve a aparecer.",
+        "El trabajador reescribe el mensaje original en su sitio para que la app note el cambio hecho."
+      ],
+      "options_en": [
+        "The worker calls the web application directly and skips the queue when sending the answer.",
+        "The worker sends the outcome to a reply queue, and the app correlates it with the request.",
+        "The web application keeps polling the original queue until its own message reappears there.",
+        "The worker rewrites the original message in place so that the app can notice the change."
+      ],
+      "correct_index": 1,
+      "explanation_es": "Como productor y consumidor no se comunican directamente, el resultado vuelve por una cola de respuesta dedicada. La aplicación debe poder correlacionar cada resultado con el mensaje original que lo originó.",
+      "explanation_en": "Since producer and consumer don't talk directly, the result travels back through a dedicated reply queue. The application must be able to correlate each result with the original message that triggered it.",
+      "source": "Competing Consumers Pattern — https://learn.microsoft.com/azure/architecture/patterns/competing-consumers"
+    },
+    {
+      "id": "q280802_004",
+      "skill_id": "sk280802",
+      "type": "multiple_choice",
+      "question_es": "¿Qué ventaja de coste aporta la nivelación de carga basada en colas?",
+      "question_en": "What cost benefit does queue-based load leveling bring?",
+      "options_es": [
+        "El servicio debe dimensionarse para la carga máxima y así ningún mensaje espere jamás.",
+        "Cada tarea necesita su propia instancia privada del servicio para evitar la contención.",
+        "El servicio solo necesita capacidad para la carga típica, no para el pico más alto.",
+        "El almacenamiento de la cola sustituye por completo a las instancias del servicio."
+      ],
+      "options_en": [
+        "The service must be sized for the peak load so that no message ever has to wait.",
+        "Each task needs its own private service instance to avoid any contention at all.",
+        "The service only needs capacity for the typical load, not the highest spike.",
+        "Queue storage replaces the need for any service instances entirely."
+      ],
+      "correct_index": 2,
+      "explanation_es": "La cola absorbe los picos, así que el servicio procesa a un ritmo estable. Basta con instancias suficientes para la demanda media, en lugar de pagar capacidad para el máximo.",
+      "explanation_en": "The queue absorbs the peaks, so the service processes at a steady rate. You only need enough instances for the average demand instead of paying for peak capacity.",
+      "source": "Queue-Based Load Leveling Pattern — https://learn.microsoft.com/azure/architecture/patterns/queue-based-load-leveling"
+    },
+    {
+      "id": "q280802_005",
+      "skill_id": "sk280802",
+      "type": "multiple_choice",
+      "question_es": "Service Bus entrega un mensaje a una función en modo PeekLock. ¿Qué hace ese modo mientras la función trabaja?",
+      "question_en": "Service Bus delivers a message to a function in PeekLock mode. What does that mode do while the function works?",
+      "options_es": [
+        "Borra el mensaje de inmediato para que un reintento nunca pueda duplicarlo, ni siquiera después.",
+        "Copia el mensaje a todos los consumidores para que todos ellos vigilen su progreso.",
+        "Envía el mensaje a la cola de mensajes fallidos hasta que termina por completo el proceso.",
+        "Conserva el mensaje en la cola y lo mantiene oculto para el resto de consumidores activos."
+      ],
+      "options_en": [
+        "It deletes the message immediately so that a retry can never duplicate it later.",
+        "It copies the message to all consumers so they can all watch its progress.",
+        "It sends the message to the dead-letter queue until the processing has ended.",
+        "It retains the message in the queue while keeping it hidden from other workers."
+      ],
+      "correct_index": 3,
+      "explanation_es": "En PeekLock el mensaje no se borra: queda bloqueado e invisible para los demás. Si la función termina bien se completa; si falla, puede abandonarse y volver a quedar visible para otro consumidor.",
+      "explanation_en": "In PeekLock the message isn't deleted: it is locked and invisible to the others. If the function succeeds it is completed; if it fails it can be abandoned and become visible again for another consumer.",
+      "source": "Competing Consumers Pattern — https://learn.microsoft.com/azure/architecture/patterns/competing-consumers"
+    },
+    {
+      "id": "q280802_006",
+      "skill_id": "sk280802",
+      "type": "multiple_choice",
+      "question_es": "¿En qué situación desaconseja el texto usar colas de prioridad?",
+      "question_en": "In which situation does the text advise against priority queues?",
+      "options_es": [
+        "Los clientes premium necesitan menor latencia que los estándar durante las ráfagas de tráfico.",
+        "Las tareas dependen unas de otras entre niveles, y reordenarlas daría resultados dispares.",
+        "Las operaciones críticas deben protegerse atendiendo primero los mensajes más urgentes.",
+        "Distintas clases de trabajo tienen objetivos de nivel de servicio diferentes que cumplir."
+      ],
+      "options_en": [
+        "Premium customers need lower latency than standard customers during traffic bursts.",
+        "Tasks rely on each other across levels, so reordering them may break consistency.",
+        "Critical operations must be protected by handling the most urgent messages first.",
+        "Different classes of work have different service-level objectives to be met."
+      ],
+      "correct_index": 1,
+      "explanation_es": "Las otras tres opciones son motivos para usar el patrón. Si hay dependencias de orden entre niveles de prioridad, reordenar por prioridad puede dar resultados incoherentes o exigir coordinación compleja.",
+      "explanation_en": "The other three options are reasons to use the pattern. When ordering dependencies cross priority levels, reordering by priority can produce incoherent results or require complex coordination.",
+      "source": "Priority Queue Pattern — https://learn.microsoft.com/azure/architecture/patterns/priority-queue"
+    },
+    {
+      "id": "q280803ex001",
+      "skill_id": "sk280803",
+      "type": "fill_blank_exec",
+      "difficulty_tier": "medium",
+      "question_es": "Completa el hueco para que el programa imprima la salida esperada. El código es el mismo para ambos despliegues; solo cambia la configuración.\n\n```python\nfrom urllib.parse import urlparse\n\ndef host_of(env):\n    return urlparse(env[\"DATABASE_URL\"]).___\n\nlocal = {\"DATABASE_URL\": \"postgresql://app@localhost:5432/shop\"}\nmanaged = {\"DATABASE_URL\": \"postgresql://app@db.example.net:5432/shop\"}\nprint(host_of(local))\nprint(host_of(managed))\n```",
+      "question_en": "Fill in the blank so the program prints the expected output. The code is the same for both deploys; only the configuration changes.\n\n```python\nfrom urllib.parse import urlparse\n\ndef host_of(env):\n    return urlparse(env[\"DATABASE_URL\"]).___\n\nlocal = {\"DATABASE_URL\": \"postgresql://app@localhost:5432/shop\"}\nmanaged = {\"DATABASE_URL\": \"postgresql://app@db.example.net:5432/shop\"}\nprint(host_of(local))\nprint(host_of(managed))\n```",
+      "options_es": null,
+      "options_en": null,
+      "correct_index": null,
+      "correct_answer_es": "localhost\ndb.example.net",
+      "correct_answer_en": "localhost\ndb.example.net",
+      "explanation_es": "El atributo `hostname` extrae el servidor del localizador guardado en la configuración. Cambiar de una base local a una de un tercero solo modifica ese valor, no el código.",
+      "explanation_en": "The `hostname` attribute pulls the server out of the locator stored in the config. Moving from a local database to a third-party one changes only that value, not the code.",
+      "source": "IV. Backing services — https://github.com/heroku/12factor/blob/master/content/en/backing-services.md",
+      "expected_time_ms": 60000
+    },
+    {
+      "id": "q280803ex002",
+      "skill_id": "sk280803",
+      "type": "fill_blank_exec",
+      "difficulty_tier": "medium",
+      "question_es": "Completa el hueco para que el programa imprima `[1, 2, 3, 4]`. Cuatro peticiones del mismo usuario llegan a procesos distintos (alternando entre dos); la clave elegida decide dónde guarda cada proceso su contador.\n\n```python\ndef handle(store, user):\n    store[user] = store.get(user, 0) + 1\n    return store[user]\n\nservice = {}\nstores = {\"memory\": [{}, {}], \"service\": [service, service]}\nout = []\nfor i in range(4):\n    store = stores[___][i % 2]\n    out.append(handle(store, \"ana\"))\nprint(out)\n```",
+      "question_en": "Fill in the blank so the program prints `[1, 2, 3, 4]`. Four requests from the same user land on different processes (alternating between two); the chosen key decides where each process keeps its counter.\n\n```python\ndef handle(store, user):\n    store[user] = store.get(user, 0) + 1\n    return store[user]\n\nservice = {}\nstores = {\"memory\": [{}, {}], \"service\": [service, service]}\nout = []\nfor i in range(4):\n    store = stores[___][i % 2]\n    out.append(handle(store, \"ana\"))\nprint(out)\n```",
+      "options_es": null,
+      "options_en": null,
+      "correct_index": null,
+      "correct_answer_es": "[1, 2, 3, 4]",
+      "correct_answer_en": "[1, 2, 3, 4]",
+      "explanation_es": "El contador solo es coherente si todos los procesos escriben en un servicio común (`\"service\"`). Con `\"memory\"` cada proceso tendría su propia cuenta y saldría `[1, 1, 2, 2]`.",
+      "explanation_en": "The counter is consistent only if every process writes to a common service (`\"service\"`). With `\"memory\"` each process would keep its own count and the output would be `[1, 1, 2, 2]`.",
+      "source": "VI. Processes — https://github.com/heroku/12factor/blob/master/content/en/processes.md",
+      "expected_time_ms": 60000
+    },
+    {
+      "id": "q280803ex003",
+      "skill_id": "sk280803",
+      "type": "fill_blank_exec",
+      "difficulty_tier": "medium",
+      "question_es": "Completa el hueco para que el programa imprima `8`. La tarea `j1` se entrega dos veces porque una terminación la devolvió a la cola; no debe contarse dos veces.\n\n```python\napplied = set()\nbalance = 0\nfor job_id, amount in [(\"j1\", 5), (\"j2\", 3), (\"j1\", 5)]:\n    if job_id ___ applied:\n        continue\n    applied.add(job_id)\n    balance += amount\nprint(balance)\n```",
+      "question_en": "Fill in the blank so the program prints `8`. Job `j1` is delivered twice because a shutdown sent it back to the queue; it must not be counted twice.\n\n```python\napplied = set()\nbalance = 0\nfor job_id, amount in [(\"j1\", 5), (\"j2\", 3), (\"j1\", 5)]:\n    if job_id ___ applied:\n        continue\n    applied.add(job_id)\n    balance += amount\nprint(balance)\n```",
+      "options_es": null,
+      "options_en": null,
+      "correct_index": null,
+      "correct_answer_es": "8",
+      "correct_answer_en": "8",
+      "explanation_es": "Comprobar `job_id in applied` hace la operación idempotente: la segunda entrega de `j1` se omite y el total es 5 + 3 = 8. Así una tarea devuelta a la cola se puede repetir sin duplicar efectos.",
+      "explanation_en": "Checking `job_id in applied` makes the operation idempotent: the second delivery of `j1` is skipped and the total is 5 + 3 = 8. That way a job returned to the queue can be re-run without duplicate effects.",
+      "source": "IX. Disposability — https://github.com/heroku/12factor/blob/master/content/en/disposability.md",
+      "expected_time_ms": 60000
+    },
+    {
+      "id": "q280803ex004",
+      "skill_id": "sk280803",
+      "type": "fill_blank_exec",
+      "difficulty_tier": "medium",
+      "question_es": "Completa el hueco para que el programa imprima `8`: el número de despliegues distintos que se obtienen combinando cada variable de forma independiente.\n\n```python\nfrom itertools import product\n\nsettings = {\n    \"DB_HOST\": [\"db1\", \"db2\"],\n    \"CACHE_HOST\": [\"c1\", \"c2\"],\n    \"DEBUG\": [\"0\", \"1\"],\n}\ndeploys = list(___(*settings.values()))\nprint(len(deploys))\n```",
+      "question_en": "Fill in the blank so the program prints `8`: the number of distinct deploys obtained by combining each variable independently.\n\n```python\nfrom itertools import product\n\nsettings = {\n    \"DB_HOST\": [\"db1\", \"db2\"],\n    \"CACHE_HOST\": [\"c1\", \"c2\"],\n    \"DEBUG\": [\"0\", \"1\"],\n}\ndeploys = list(___(*settings.values()))\nprint(len(deploys))\n```",
+      "options_es": null,
+      "options_en": null,
+      "correct_index": null,
+      "correct_answer_es": "8",
+      "correct_answer_en": "8",
+      "explanation_es": "Como cada variable de entorno es independiente de las demás, `product` genera todas las combinaciones: 2 × 2 × 2 = 8. Darles un nombre de entorno a cada una exigiría ocho grupos, la explosión combinatoria que se quiere evitar.",
+      "explanation_en": "Because each env var is independent of the others, `product` yields every combination: 2 x 2 x 2 = 8. Naming a group for each would need eight named environments, the combinatorial explosion the model avoids.",
+      "source": "III. Config — https://github.com/heroku/12factor/blob/master/content/en/config.md",
+      "expected_time_ms": 60000
+    },
+    {
+      "id": "q280803_001",
+      "skill_id": "sk280803",
+      "type": "multiple_choice",
+      "question_es": "Una aplicación guarda la sesión de cada usuario en la memoria de su proceso y espera que las peticiones siguientes de ese usuario lleguen al mismo proceso. ¿Cómo lo valora twelve-factor?",
+      "question_en": "An app keeps each user's session in the memory of its process and expects that user's later requests to reach the same process. How does twelve-factor judge this?",
+      "options_es": [
+        "Lo prohíbe; la sesión debe vivir en un almacén externo con caducidad, como Redis",
+        "Lo admite si el balanceador mantiene al usuario siempre en el mismo proceso asignado",
+        "Lo recomienda porque la memoria local responde más rápido que un almacén externo",
+        "Lo admite siempre que la sesión se copie al disco local del proceso al cerrarse"
+      ],
+      "options_en": [
+        "It forbids this; session data belongs in an external store with expiry, such as Redis",
+        "It allows this if the load balancer keeps the user pinned to the same assigned process",
+        "It recommends this because local memory answers faster than an external data store",
+        "It allows this as long as the session is copied to the process's local disk on exit"
+      ],
+      "correct_index": 0,
+      "explanation_es": "Las sesiones pegajosas contradicen el principio de procesos sin estado. El estado de sesión es buen candidato para un almacén con caducidad.",
+      "explanation_en": "Sticky sessions contradict the stateless-process principle. Session state is a good fit for a datastore with expiry.",
+      "source": "VI. Processes — https://github.com/heroku/12factor/blob/master/content/en/processes.md"
+    },
+    {
+      "id": "q280803_002",
+      "skill_id": "sk280803",
+      "type": "multiple_choice",
+      "question_es": "¿Qué ventaja ofrecen las variables de entorno frente a archivos de configuración propios de cada framework?",
+      "question_en": "What advantage do environment variables offer over framework-specific configuration files?",
+      "options_es": [
+        "Se cargan más rápido que cualquier archivo, porque el sistema operativo las guarda en memoria",
+        "Rara vez acaban en el repositorio por error y no dependen de un lenguaje ni de un SO concreto",
+        "Permiten agrupar los valores en entornos con nombre, como desarrollo, pruebas y producción",
+        "Quedan versionadas junto al código, de modo que cada despliegue reproduce la misma configuración"
+      ],
+      "options_en": [
+        "They load faster than any file, because the operating system keeps them in memory",
+        "They are unlikely to be committed by mistake and do not depend on a language or an OS",
+        "They let you group values into named environments such as development, test and production",
+        "They are versioned next to the code, so every deploy reproduces the same configuration"
+      ],
+      "correct_index": 1,
+      "explanation_es": "Las variables de entorno rara vez acaban en el repositorio por accidente y son un estándar neutro respecto al lenguaje y al sistema operativo. Agruparlas en entornos con nombre es justo lo que el modelo evita.",
+      "explanation_en": "Env vars rarely end up in the repo by accident and are a neutral standard across languages and operating systems. Grouping them into named environments is exactly what the model avoids.",
+      "source": "III. Config — https://github.com/heroku/12factor/blob/master/content/en/config.md"
+    },
+    {
+      "id": "q280803_003",
+      "skill_id": "sk280803",
+      "type": "multiple_choice",
+      "question_es": "Un proceso web recibe `SIGTERM` del gestor de procesos. ¿Cuál es su apagado ordenado?",
+      "question_en": "A web process receives `SIGTERM` from the process manager. What does its graceful shutdown look like?",
+      "options_es": [
+        "Cerrar de golpe todas las conexiones abiertas y salir de inmediato",
+        "Seguir aceptando peticiones nuevas hasta que el gestor lo termine por la fuerza",
+        "Dejar de escuchar en el puerto, terminar las peticiones en curso y salir",
+        "Guardar en disco las peticiones pendientes para atenderlas tras el reinicio"
+      ],
+      "options_en": [
+        "Close every open connection at once and exit immediately",
+        "Keep accepting new requests until the process manager kills it by force",
+        "Stop listening on the port, let in-flight requests finish, then exit",
+        "Write the pending requests to disk so they are served after the restart"
+      ],
+      "correct_index": 2,
+      "explanation_es": "El proceso rechaza peticiones nuevas al dejar de escuchar, deja acabar las actuales y solo entonces termina.",
+      "explanation_en": "The process refuses new requests by no longer listening, lets current ones finish, and only then exits.",
+      "source": "IX. Disposability — https://github.com/heroku/12factor/blob/master/content/en/disposability.md"
+    },
+    {
+      "id": "q280803_004",
+      "skill_id": "sk280803",
+      "type": "multiple_choice",
+      "question_es": "Un equipo usa SQLite en local y PostgreSQL en producción, con un adaptador que oculta las diferencias. ¿Por qué desaconseja twelve-factor esta práctica?",
+      "question_en": "A team uses SQLite locally and PostgreSQL in production, with an adapter hiding the differences. Why does twelve-factor advise against this?",
+      "options_es": [
+        "Los adaptadores no existen para ninguna de esas dos bases de datos",
+        "SQLite no puede ejecutar las pruebas automatizadas del código de la aplicación",
+        "PostgreSQL exige que el desarrollo use el mismo equipo físico que producción",
+        "Pequeñas incompatibilidades pueden romper en producción código ya probado"
+      ],
+      "options_en": [
+        "Adapters do not exist for either of those two databases",
+        "SQLite cannot run the automated tests of the application code",
+        "PostgreSQL requires development to use the same physical machine as production",
+        "Tiny incompatibilities can break in production code that passed its tests"
+      ],
+      "correct_index": 3,
+      "explanation_es": "Aunque el adaptador oculte diferencias, quedan incompatibilidades pequeñas que hacen fallar en producción lo que pasó las pruebas, y eso frena el despliegue continuo.",
+      "explanation_en": "Even with an adapter, small incompatibilities remain that make code that passed its tests fail in production, which hinders continuous deployment.",
+      "source": "X. Dev/prod parity — https://github.com/heroku/12factor/blob/master/content/en/dev-prod-parity.md"
+    },
+    {
+      "id": "q280803_005",
+      "skill_id": "sk280803",
+      "type": "multiple_choice",
+      "question_es": "Una aplicación usa un MySQL propio y quiere pasar a uno gestionado por un tercero. Según twelve-factor, ¿qué debería cambiar?",
+      "question_en": "An app uses its own MySQL and wants to move to one managed by a third party. According to twelve-factor, what should have to change?",
+      "options_es": [
+        "El código de acceso a datos, reescrito para el cliente del proveedor",
+        "Solo el localizador y las credenciales que se guardan en la configuración",
+        "La arquitectura de procesos, pasando a un único proceso que conserve estado",
+        "El repositorio, creando una rama distinta para cada proveedor de datos usado"
+      ],
+      "options_en": [
+        "The data-access code, rewritten for the new provider's client library",
+        "Only the resource locator and credentials that are kept in the configuration",
+        "The process architecture, moving to a single process that keeps its own state",
+        "The repository, creating a separate branch for each data provider in use"
+      ],
+      "correct_index": 1,
+      "explanation_es": "El código no distingue entre servicios locales y de terceros: ambos son recursos adjuntos y solo cambia su referencia en la configuración.",
+      "explanation_en": "The code makes no distinction between local and third-party services: both are attached resources, and only their reference in the config changes.",
+      "source": "IV. Backing services — https://github.com/heroku/12factor/blob/master/content/en/backing-services.md"
+    },
+    {
+      "id": "q280803_006",
+      "skill_id": "sk280803",
+      "type": "multiple_choice",
+      "question_es": "Un proceso trabajador recibe `SIGTERM` mientras ejecuta una tarea de la cola. ¿Qué apagado ordenado propone twelve-factor?",
+      "question_en": "A worker process receives `SIGTERM` while running a job from the queue. What graceful shutdown does twelve-factor describe?",
+      "options_es": [
+        "Terminar el trabajo a medias y marcarlo como completado en la cola",
+        "Descartar el trabajo, pues otro proceso lo generará de nuevo más adelante",
+        "Devolver el trabajo a la cola para que otro proceso lo retome luego",
+        "Bloquear el registro del trabajo hasta que el proceso vuelva a arrancar"
+      ],
+      "options_en": [
+        "Stop the job halfway and mark it as completed in the queue",
+        "Discard the job, since some other process will generate it again later",
+        "Return the job to the queue so another process can retry it safely",
+        "Lock the job record until the process comes back up again"
+      ],
+      "correct_index": 2,
+      "explanation_es": "El trabajador devuelve la tarea a la cola; para que sea seguro, las tareas deben poder reejecutarse sin efectos duplicados.",
+      "explanation_en": "The worker hands the job back to the queue; for this to be safe, jobs must be re-runnable without duplicate effects.",
+      "source": "IX. Disposability — https://github.com/heroku/12factor/blob/master/content/en/disposability.md"
+    },
+    {
+      "id": "q280804ex001",
+      "skill_id": "sk280804",
+      "type": "fill_blank_exec",
+      "difficulty_tier": "medium",
+      "question_es": "Completa el hueco para que el programa imprima la salida esperada.\n\n```python\nMAX_LIMIT = 25\ndef page_size(requested, default=10):\n    if requested is None:\n        return default\n    return ___\nfor r in (None, 1000, 5):\n    print(page_size(r))\n```",
+      "question_en": "Fill in the blank so the program prints the expected output.\n\n```python\nMAX_LIMIT = 25\ndef page_size(requested, default=10):\n    if requested is None:\n        return default\n    return ___\nfor r in (None, 1000, 5):\n    print(page_size(r))\n```",
+      "options_es": null,
+      "options_en": null,
+      "correct_index": null,
+      "correct_answer_es": "10\n25\n5",
+      "correct_answer_en": "10\n25\n5",
+      "explanation_es": "Cuando el cliente pide más elementos que el máximo permitido, el servicio puede devolver solo el máximo; `min` recorta el valor pedido al tope y deja intactos los valores menores.",
+      "explanation_en": "When a client asks for more items than the allowed maximum, the service can return just the maximum; `min` trims the requested value to the cap and leaves smaller values untouched.",
+      "source": "Web API Design Best Practices — https://learn.microsoft.com/azure/architecture/best-practices/api-design",
+      "expected_time_ms": 60000
+    },
+    {
+      "id": "q280804ex002",
+      "skill_id": "sk280804",
+      "type": "fill_blank_exec",
+      "difficulty_tier": "medium",
+      "question_es": "Completa el hueco para que el programa imprima la salida esperada.\n\n```python\nfrom urllib.parse import urlencode\ndef next_link(total, limit, offset, status):\n    nxt = offset + limit\n    if nxt >= total:\n        return None\n    query = {\"status\": status, \"limit\": limit, \"offset\": ___}\n    return \"/orders?\" + urlencode(query)\nprint(next_link(100, 30, 50, \"shipped\"))\nprint(next_link(100, 30, 80, \"shipped\"))\n```",
+      "question_en": "Fill in the blank so the program prints the expected output.\n\n```python\nfrom urllib.parse import urlencode\ndef next_link(total, limit, offset, status):\n    nxt = offset + limit\n    if nxt >= total:\n        return None\n    query = {\"status\": status, \"limit\": limit, \"offset\": ___}\n    return \"/orders?\" + urlencode(query)\nprint(next_link(100, 30, 50, \"shipped\"))\nprint(next_link(100, 30, 80, \"shipped\"))\n```",
+      "options_es": null,
+      "options_en": null,
+      "correct_index": null,
+      "correct_answer_es": "/orders?status=shipped&limit=30&offset=80\nNone",
+      "correct_answer_en": "/orders?status=shipped&limit=30&offset=80\nNone",
+      "explanation_es": "El enlace a la página siguiente apunta al desplazamiento `offset + limit` y conserva el filtro; en la última página no hay enlace y se devuelve `None`.",
+      "explanation_en": "The link to the next page points to the offset `offset + limit` and keeps the filter; on the last page there is no link and `None` is returned.",
+      "source": "RESTful Web API Implementation Best Practices — https://learn.microsoft.com/azure/architecture/best-practices/api-implementation",
+      "expected_time_ms": 60000
+    },
+    {
+      "id": "q280804ex003",
+      "skill_id": "sk280804",
+      "type": "fill_blank_exec",
+      "difficulty_tier": "medium",
+      "question_es": "Completa el hueco para que el programa imprima la salida esperada.\n\n```python\nimport hashlib, json\ndef etag_of(doc):\n    body = json.dumps(doc, sort_keys=True).encode()\n    return '\"' + hashlib.sha256(body).hexdigest()[:8] + '\"'\ncached = etag_of({\"qty\": 2})\nfor doc in ({\"qty\": 2}, {\"qty\": 5}):\n    print(304 if cached == ___ else 200)\n```",
+      "question_en": "Fill in the blank so the program prints the expected output.\n\n```python\nimport hashlib, json\ndef etag_of(doc):\n    body = json.dumps(doc, sort_keys=True).encode()\n    return '\"' + hashlib.sha256(body).hexdigest()[:8] + '\"'\ncached = etag_of({\"qty\": 2})\nfor doc in ({\"qty\": 2}, {\"qty\": 5}):\n    print(304 if cached == ___ else 200)\n```",
+      "options_es": null,
+      "options_en": null,
+      "correct_index": null,
+      "correct_answer_es": "304\n200",
+      "correct_answer_en": "304\n200",
+      "explanation_es": "Se recalcula el ETag del documento actual y se compara con el validador guardado: si coinciden, la respuesta es 304; si el contenido cambió, el hash difiere y se responde 200.",
+      "explanation_en": "The current document's ETag is recomputed and compared with the stored validator: if they match the answer is 304; if the content changed the hash differs and the answer is 200.",
+      "source": "RESTful Web API Implementation Best Practices — https://learn.microsoft.com/azure/architecture/best-practices/api-implementation",
+      "expected_time_ms": 60000
+    },
+    {
+      "id": "q280804ex004",
+      "skill_id": "sk280804",
+      "type": "fill_blank_exec",
+      "difficulty_tier": "medium",
+      "question_es": "Completa el hueco para que el programa imprima la salida esperada.\n\n```python\nstore = {2: {\"etag\": \"v7\", \"qty\": 2}}\ndef put(rid, if_match, qty):\n    item = store.get(rid)\n    if item is None:\n        return 404\n    if ___:\n        return 412\n    item.update(qty=qty, etag=\"v8\")\n    return 204\nprint(put(2, \"v6\", 5), put(2, \"v7\", 5), put(9, \"v7\", 1))\nprint(store[2][\"qty\"])\n```",
+      "question_en": "Fill in the blank so the program prints the expected output.\n\n```python\nstore = {2: {\"etag\": \"v7\", \"qty\": 2}}\ndef put(rid, if_match, qty):\n    item = store.get(rid)\n    if item is None:\n        return 404\n    if ___:\n        return 412\n    item.update(qty=qty, etag=\"v8\")\n    return 204\nprint(put(2, \"v6\", 5), put(2, \"v7\", 5), put(9, \"v7\", 1))\nprint(store[2][\"qty\"])\n```",
+      "options_es": null,
+      "options_en": null,
+      "correct_index": null,
+      "correct_answer_es": "412 204 404\n5",
+      "correct_answer_en": "412 204 404\n5",
+      "explanation_es": "La precondición `If-Match` falla cuando el ETag almacenado no coincide con el que envió el cliente: eso da 412 y no se modifica nada. Con el ETag correcto se actualiza (204) y un recurso inexistente da 404.",
+      "explanation_en": "The `If-Match` precondition fails when the stored ETag differs from the one the client sent: that yields 412 and nothing is changed. With the right ETag the update happens (204) and a missing resource gives 404.",
+      "source": "RESTful Web API Implementation Best Practices — https://learn.microsoft.com/azure/architecture/best-practices/api-implementation",
+      "expected_time_ms": 60000
+    },
+    {
+      "id": "q280804_001",
+      "skill_id": "sk280804",
+      "type": "multiple_choice",
+      "question_es": "¿Por qué añadir un parámetro `sort` a una API puede perjudicar la caché?",
+      "question_en": "Why can adding a `sort` parameter to an API hurt caching?",
+      "options_es": [
+        "Porque el servidor omite las cabeceras de caché cuando la URL incluye una ordenación",
+        "Porque la cadena de consulta forma parte del identificador que muchas cachés usan de clave",
+        "Porque ordenar obliga a cifrar la respuesta y las cachés públicas no guardan datos cifrados",
+        "Porque cada ordenación cambia el método HTTP y las cachés solo almacenan peticiones GET"
+      ],
+      "options_en": [
+        "Because the server drops the cache headers whenever the URL includes a sort option",
+        "Because the query string is part of the identifier that many caches use as the cache key",
+        "Because sorting forces the response to be encrypted and public caches skip encrypted data",
+        "Because each sort order changes the HTTP method and caches only store GET requests"
+      ],
+      "correct_index": 1,
+      "explanation_es": "Muchas cachés usan el identificador del recurso, que incluye la cadena de consulta, como clave. Cada variante de `sort` es entonces una entrada distinta, y las demás opciones inventan mecanismos que la fuente no menciona.",
+      "explanation_en": "Many caches use the resource identifier, which includes the query string, as the key. Each `sort` variant then becomes a separate entry; the other options invent mechanisms the source never mentions.",
+      "source": "Web API Design Best Practices — https://learn.microsoft.com/azure/architecture/best-practices/api-design"
+    },
+    {
+      "id": "q280804_002",
+      "skill_id": "sk280804",
+      "type": "multiple_choice",
+      "question_es": "Según la fuente, al comparar estrategias de versionado, ¿qué se afirma sobre la caché?",
+      "question_en": "According to the source, when versioning strategies are compared, what is stated about caching?",
+      "options_es": [
+        "El versionado por cabecera es el más amigable con la caché, ya que la URI nunca cambia entre versiones",
+        "El versionado por tipo de medio elimina por completo la duplicación de datos en la caché del servidor",
+        "Los versionados por URI y por cadena de consulta se cachean bien: cada combinación da los mismos datos",
+        "El versionado por URI exige a las cachés lógica adicional para examinar el valor de cada cabecera propia"
+      ],
+      "options_en": [
+        "Header versioning is the most cache-friendly option, since the URI never changes between versions",
+        "Media type versioning completely removes the duplication of data inside a server-side cache",
+        "URI and query string versioning cache well: each combination yields the same data every time",
+        "URI versioning requires caches to run extra logic that inspects the value of each custom header"
+      ],
+      "correct_index": 2,
+      "explanation_es": "Con URI o cadena de consulta, la misma combinación identifica siempre los mismos datos, así que la caché funciona sin más. Cabecera y tipo de medio requieren examinar valores y pueden duplicar datos en caché.",
+      "explanation_en": "With a URI or query string, the same combination always identifies the same data, so caching works with no extra effort. Header and media type schemes require inspecting values and can duplicate cached data.",
+      "source": "Web API Design Best Practices — https://learn.microsoft.com/azure/architecture/best-practices/api-design"
+    },
+    {
+      "id": "q280804_003",
+      "skill_id": "sk280804",
+      "type": "multiple_choice",
+      "question_es": "Un servidor responde a una petición con `Range` así. ¿Qué indica `Content-Length: 2500`?\n\n```http\nHTTP/1.1 206 Partial Content\nContent-Length: 2500\nContent-Range: bytes 0-2499/4580\n```",
+      "question_en": "A server answers a request carrying `Range` like this. What does `Content-Length: 2500` indicate?\n\n```http\nHTTP/1.1 206 Partial Content\nContent-Length: 2500\nContent-Range: bytes 0-2499/4580\n```",
+      "options_es": [
+        "El tamaño total del recurso, que el cliente debe descargar en varias peticiones",
+        "La posición del primer byte que se pedirá en la siguiente petición parcial",
+        "El número de bytes que faltan por descargar del recurso completo",
+        "La cantidad de bytes que lleva el cuerpo de esta respuesta parcial"
+      ],
+      "options_en": [
+        "The full size of the resource, which the client must download over several requests",
+        "The position of the first byte to be requested in the next partial request",
+        "The number of bytes still missing from the complete resource",
+        "The number of bytes carried in the body of this partial response"
+      ],
+      "correct_index": 3,
+      "explanation_es": "En una respuesta 206, `Content-Length` cuenta solo los bytes del cuerpo enviado. El total (4580) y el tramo aparecen en `Content-Range`.",
+      "explanation_en": "In a 206 response, `Content-Length` counts only the bytes of the body sent. The total (4580) and the span appear in `Content-Range`.",
+      "source": "Web API Design Best Practices — https://learn.microsoft.com/azure/architecture/best-practices/api-design"
+    },
+    {
+      "id": "q280804_004",
+      "skill_id": "sk280804",
+      "type": "multiple_choice",
+      "question_es": "Una API de clientes añade el campo `dateCreated` a su JSON sin cambiar nada más. ¿Qué efecto cabe esperar en los clientes existentes?",
+      "question_en": "A customer API adds a `dateCreated` field to its JSON and changes nothing else. What effect should existing clients expect?",
+      "options_es": [
+        "Dejan de funcionar hasta que se publique una nueva versión del esquema",
+        "Siguen funcionando si su código ignora los campos que no reconoce",
+        "Reciben un error 406 porque la representación ya no coincide",
+        "Solo funcionan si piden la versión antigua con un parámetro especial"
+      ],
+      "options_en": [
+        "They stop working until a new schema version is published",
+        "They keep working if they ignore the fields they do not know",
+        "They receive a 406 error because the representation no longer matches",
+        "They work only if they ask for the old version with a parameter"
+      ],
+      "correct_index": 1,
+      "explanation_es": "Añadir contenido no suele romper a los clientes que ignoran lo desconocido. Quitar o renombrar campos sí es un cambio incompatible que justifica una nueva versión.",
+      "explanation_en": "Adding content usually does not break clients that ignore unknown fields. Removing or renaming fields is the breaking change that justifies a new version.",
+      "source": "Web API Design Best Practices — https://learn.microsoft.com/azure/architecture/best-practices/api-design"
+    },
+    {
+      "id": "q280804_005",
+      "skill_id": "sk280804",
+      "type": "multiple_choice",
+      "question_es": "Una API con versionado por cabecera recibe peticiones sin la cabecera de versión o con un valor desconocido. ¿Qué se recomienda?",
+      "question_en": "An API using header versioning receives requests with no version header or with an unknown value. What is recommended?",
+      "options_es": [
+        "Devolver siempre la versión más reciente para que todos los clientes se actualicen",
+        "Ignorar el valor recibido y responder con el esquema que esté en caché",
+        "Definir antes la conducta ante versiones ausentes, mal formadas o no admitidas",
+        "Responder 404 en todos los casos, porque sin versión el recurso no existe"
+      ],
+      "options_en": [
+        "Always return the newest version so that every client is forced to upgrade",
+        "Ignore the received value and answer with whichever schema is cached",
+        "Decide the behavior for missing, malformed, or unsupported versions up front",
+        "Answer 404 in every case, since without a version the resource does not exist"
+      ],
+      "correct_index": 2,
+      "explanation_es": "La fuente pide definir qué pasa con identificadores ausentes, mal formados o no soportados, en vez de cambiar sin avisar el contrato que recibe un cliente existente.",
+      "explanation_en": "The source asks you to define what happens with missing, malformed, or unsupported identifiers, instead of quietly altering the contract an existing caller gets.",
+      "source": "RESTful Web API Implementation Best Practices — https://learn.microsoft.com/azure/architecture/best-practices/api-implementation"
+    },
+    {
+      "id": "q280804_006",
+      "skill_id": "sk280804",
+      "type": "multiple_choice",
+      "question_es": "¿Qué inconveniente señala la fuente para el versionado por URI, como `/v2/customers/3`?",
+      "question_en": "Which drawback does the source point out for URI versioning, such as `/v2/customers/3`?",
+      "options_es": [
+        "Las URI antiguas dejan de funcionar en cuanto se publica la versión nueva",
+        "El cliente debe enviar una cabecera personalizada en cada petición",
+        "La caché no puede distinguir entre las versiones, porque la URI es idéntica",
+        "Todos los enlaces HATEOAS tienen que llevar el número de versión en su URI"
+      ],
+      "options_en": [
+        "Older URIs stop working as soon as the new version is published",
+        "The client has to send a custom header with every request",
+        "The cache cannot tell the versions apart, because the URI is identical",
+        "Every HATEOAS link has to carry the version number in its URI"
+      ],
+      "correct_index": 3,
+      "explanation_es": "Con el número de versión en la ruta, todos los enlaces HATEOAS deben incluirlo, lo que complica su implementación. Las URI previas deben seguir operando y la URI distingue versiones en la caché.",
+      "explanation_en": "With the version number in the path, every HATEOAS link must include it, which complicates the implementation. Earlier URIs should keep working, and the URI does tell versions apart in the cache.",
+      "source": "Web API Design Best Practices — https://learn.microsoft.com/azure/architecture/best-practices/api-design"
+    }
+  ]
+}

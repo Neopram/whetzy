@@ -2449,5 +2449,197 @@
   "q030704009": {
     "kind": "exec",
     "fill": "str"
+  },
+  "q280601ex001": {
+    "fill": "etag",
+    "kind": "exec"
+  },
+  "q280601ex002": {
+    "fill": "req[\"accept-language\"]",
+    "kind": "exec"
+  },
+  "q280601ex003": {
+    "fill": "doc[\"version\"]",
+    "kind": "exec"
+  },
+  "q280601ex004": {
+    "fill": "max_age + swr",
+    "kind": "exec"
+  },
+  "q280602ex001": {
+    "fill": "now + TTL",
+    "kind": "exec"
+  },
+  "q280602ex002": {
+    "fill": "popitem",
+    "kind": "exec"
+  },
+  "q280602ex003": {
+    "fill": "cache[k] = v",
+    "kind": "exec"
+  },
+  "q280602ex004": {
+    "fill": "cache[key] == seen",
+    "kind": "exec"
+  },
+  "q280603ex001": {
+    "fill": "tokens + (t - last) * rate",
+    "kind": "exec"
+  },
+  "q280603ex002": {
+    "fill": "t // SIZE",
+    "kind": "exec"
+  },
+  "q280603ex003": {
+    "fill": "leases * share",
+    "kind": "exec"
+  },
+  "q280603ex004": {
+    "fill": "CAPACITY // COST",
+    "kind": "exec"
+  },
+  "q280604ex001": {
+    "fill": ">",
+    "kind": "exec"
+  },
+  "q280604ex002": {
+    "fill": "\"open\"",
+    "kind": "exec"
+  },
+  "q280604ex003": {
+    "fill": "max",
+    "kind": "exec"
+  },
+  "q280604ex004": {
+    "fill": "limit",
+    "kind": "exec"
+  },
+  "q280701ex001": {
+    "fill": "copy",
+    "kind": "exec"
+  },
+  "q280701ex002": {
+    "fill": "enc",
+    "kind": "exec"
+  },
+  "q280701ex003": {
+    "fill": "16",
+    "kind": "exec"
+  },
+  "q280701ex004": {
+    "fill": "alice",
+    "kind": "exec"
+  },
+  "q280702ex001": {
+    "fill": "b\"user:42\"",
+    "kind": "exec"
+  },
+  "q280702ex002": {
+    "fill": "urlsafe_b64encode",
+    "kind": "exec"
+  },
+  "q280702ex003": {
+    "fill": "-len(part) % 4",
+    "kind": "exec"
+  },
+  "q280702ex004": {
+    "fill": "update",
+    "kind": "exec"
+  },
+  "q280703ex001": {
+    "fill": "[]",
+    "kind": "exec"
+  },
+  "q280703ex002": {
+    "fill": "b64decode",
+    "kind": "exec"
+  },
+  "q280703ex003": {
+    "fill": "0",
+    "kind": "exec"
+  },
+  "q280703ex004": {
+    "fill": "\"/\"",
+    "kind": "exec"
+  },
+  "q280704ex001": {
+    "fill": "rollback",
+    "kind": "exec"
+  },
+  "q280704ex002": {
+    "fill": "sqlite3.IntegrityError",
+    "kind": "exec"
+  },
+  "q280704ex003": {
+    "fill": "None",
+    "kind": "exec"
+  },
+  "q280704ex004": {
+    "fill": "executescript",
+    "kind": "exec"
+  },
+  "q280801ex001": {
+    "fill": "JOIN h ON h.pid = p.id",
+    "kind": "exec"
+  },
+  "q280801ex002": {
+    "fill": "3",
+    "kind": "exec"
+  },
+  "q280801ex003": {
+    "fill": "SUM",
+    "kind": "exec"
+  },
+  "q280801ex004": {
+    "fill": "(page - 1) * size",
+    "kind": "exec"
+  },
+  "q280802ex001": {
+    "fill": "next(counter)",
+    "kind": "exec"
+  },
+  "q280802ex002": {
+    "fill": "lambda e: e[1]",
+    "kind": "exec"
+  },
+  "q280802ex003": {
+    "fill": "heapreplace",
+    "kind": "exec"
+  },
+  "q280802ex004": {
+    "fill": "in",
+    "kind": "exec"
+  },
+  "q280803ex001": {
+    "fill": "hostname",
+    "kind": "exec"
+  },
+  "q280803ex002": {
+    "fill": "\"service\"",
+    "kind": "exec"
+  },
+  "q280803ex003": {
+    "fill": "in",
+    "kind": "exec"
+  },
+  "q280803ex004": {
+    "fill": "product",
+    "kind": "exec"
+  },
+  "q280804ex001": {
+    "fill": "min(requested, MAX_LIMIT)",
+    "kind": "exec"
+  },
+  "q280804ex002": {
+    "fill": "nxt",
+    "kind": "exec"
+  },
+  "q280804ex003": {
+    "fill": "etag_of(doc)",
+    "kind": "exec"
+  },
+  "q280804ex004": {
+    "fill": "item[\"etag\"] != if_match",
+    "kind": "exec"
   }
 }
