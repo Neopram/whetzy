@@ -1,0 +1,105 @@
+/* Campos comunes (53.13 b, ADR-87 #9): Select e input con icono. Mismos estados que el
+   campo del registro (AuthScreen, 53.3): vacío con línea neón, foco cian con halo y error en rojo. */
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--le-space-2xs);
+}
+
+.label {
+  font-size: var(--le-fs-xs);
+  font-weight: var(--le-fw-black);
+  color: var(--le-text-secondary);
+  text-transform: uppercase;
+  letter-spacing: var(--le-ls-caps);
+}
+
+.wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.control {
+  width: 100%;
+  min-height: 50px;
+  padding: var(--le-space-md);
+  border: 1px solid var(--le-neon-line);
+  border-radius: var(--le-radius-md);
+  background: color-mix(in srgb, var(--le-bg) 70%, transparent);
+  box-shadow: var(--le-shadow-inset);
+  color: var(--le-text);
+  font-family: inherit;
+  font-size: var(--le-fs-field);
+  font-weight: var(--le-fw-semibold);
+  transition: border-color var(--le-dur-hover) var(--le-ease), box-shadow var(--le-dur-hover) var(--le-ease);
+}
+
+.control:focus-visible {
+  outline: none;
+  border-color: var(--le-brand);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--le-brand) 35%, transparent), var(--le-neon-glow-strong);
+}
+
+.control[aria-invalid='true'] {
+  border-color: var(--le-danger);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--le-danger) 30%, transparent);
+}
+
+.control:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.control::placeholder {
+  color: var(--le-text-muted);
+  font-weight: var(--le-fw-regular);
+}
+
+/* El icono va dentro del campo, a la izquierda, y no recibe el toque. */
+.icon {
+  position: absolute;
+  inset-inline-start: var(--le-space-md);
+  display: inline-flex;
+  align-items: center;
+  color: var(--le-text-muted);
+  pointer-events: none;
+}
+
+.withIcon {
+  padding-inline-start: var(--le-space-3xl);
+}
+
+.control:focus-visible ~ .icon {
+  color: var(--le-brand-text);
+}
+
+/* Select: sin la flecha del sistema; el chevron se dibuja con dos bordes. */
+select.control {
+  appearance: none;
+  padding-inline-end: var(--le-space-3xl);
+  cursor: pointer;
+}
+
+.chevron::after {
+  content: '';
+  position: absolute;
+  inset-inline-end: var(--le-space-md);
+  top: 50%;
+  width: var(--le-space-xs);
+  height: var(--le-space-xs);
+  border-right: 2px solid var(--le-text-muted);
+  border-bottom: 2px solid var(--le-text-muted);
+  transform: translateY(-70%) rotate(45deg);
+  pointer-events: none;
+}
+
+.hint,
+.error {
+  margin: 0;
+  font-size: var(--le-fs-sm);
+  line-height: var(--le-lh-snug);
+}
+
+.hint { color: var(--le-text-muted); }
+.error { color: var(--le-danger-text); }

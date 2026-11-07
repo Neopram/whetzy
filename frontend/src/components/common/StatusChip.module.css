@@ -1,0 +1,20 @@
+/* Chip de estado (53.13 b, ADR-87 #9). Solo tokens: los tests prohíben literales de color. */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  border-radius: var(--le-radius-full);
+  border: 1px solid color-mix(in srgb, currentColor 55%, transparent);
+  background: color-mix(in srgb, currentColor 10%, transparent);
+  padding: var(--le-space-2xs) var(--le-space-sm);
+  font-size: var(--le-fs-sm);
+  font-weight: var(--le-fw-bold);
+  line-height: var(--le-lh-snug);
+  white-space: nowrap;
+}
+
+.success { color: var(--le-success-text); }
+.progress { color: var(--le-band-developing); }
+.warning { color: var(--le-warning-text); }
+.error { color: var(--le-danger-text); }
+.info { color: var(--le-brand-text); }

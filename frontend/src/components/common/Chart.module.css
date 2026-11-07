@@ -1,0 +1,196 @@
+/* Gráficos de barras, donut y línea (53.13 b, ADR-87 #9). Solo tokens. Los colores son los de las
+   bandas de evidencia y la marca; ningún gráfico depende solo del color (valores y etiquetas escritos). */
+
+/* ----- Tonos: una sola tabla para barras, partes del donut y muestras de la leyenda ----- */
+.bar[data-tone='brand'],
+.swatch[data-tone='brand'] { background: var(--le-brand); }
+.bar[data-tone='strong'],
+.swatch[data-tone='strong'] { background: var(--le-band-strong); }
+.bar[data-tone='developing'],
+.swatch[data-tone='developing'] { background: var(--le-band-developing); }
+.bar[data-tone='insufficient'],
+.swatch[data-tone='insufficient'] { background: var(--le-band-insufficient); }
+.bar[data-tone='unpracticed'],
+.swatch[data-tone='unpracticed'] { background: var(--le-band-unpracticed); }
+
+.segment[data-tone='brand'] { stroke: var(--le-brand); }
+.segment[data-tone='strong'] { stroke: var(--le-band-strong); }
+.segment[data-tone='developing'] { stroke: var(--le-band-developing); }
+.segment[data-tone='insufficient'] { stroke: var(--le-band-insufficient); }
+.segment[data-tone='unpracticed'] { stroke: var(--le-band-unpracticed); }
+
+/* ----- Barras ----- */
+.bars {
+  display: grid;
+  grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
+  gap: var(--le-space-xs);
+  width: 100%;
+}
+
+.col {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--le-space-2xs);
+  height: 100%;
+  min-width: 0;
+}
+
+.value {
+  text-align: center;
+  color: var(--le-text);
+  font-size: var(--le-fs-sm);
+  font-weight: var(--le-fw-bold);
+  line-height: var(--le-lh-none);
+}
+
+.barArea {
+  flex: 1;
+  display: flex;
+  align-items: flex-end;
+  min-height: 0;
+}
+
+.bar {
+  display: block;
+  width: 100%;
+  height: calc(var(--bar) * 100%);
+  /* Un valor 0 sigue siendo una marca visible, no un hueco. */
+  min-height: var(--le-space-2xs);
+  border-radius: var(--le-radius-sm) var(--le-radius-sm) 0 0;
+}
+
+.axisLabel {
+  text-align: center;
+  color: var(--le-text-muted);
+  font-size: var(--le-fs-xs);
+  line-height: var(--le-lh-snug);
+  overflow-wrap: anywhere;
+}
+
+/* ----- Donut ----- */
+.donut {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--le-space-md);
+}
+
+.donutRing {
+  position: relative;
+  flex-shrink: 0;
+}
+
+.donutRing svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  /* El primer arco arranca arriba, no a las tres. */
+  transform: rotate(-90deg);
+}
+
+.track {
+  fill: none;
+  stroke: var(--le-s3);
+  stroke-width: 10;
+}
+
+.segment {
+  fill: none;
+  stroke-width: 10;
+}
+
+.donutCenter {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: var(--le-text);
+  font-size: var(--le-fs-base);
+  font-weight: var(--le-fw-bold);
+  line-height: var(--le-lh-snug);
+  text-align: center;
+}
+
+.legend {
+  display: flex;
+  flex-direction: column;
+  gap: var(--le-space-xs);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.legendItem {
+  display: flex;
+  align-items: center;
+  gap: var(--le-space-xs);
+  font-size: var(--le-fs-base);
+  line-height: var(--le-lh-snug);
+}
+
+.swatch {
+  flex-shrink: 0;
+  width: var(--le-space-sm);
+  height: var(--le-space-sm);
+  border-radius: var(--le-radius-full);
+}
+
+.legendLabel { color: var(--le-text-secondary); }
+.legendValue { color: var(--le-text); font-weight: var(--le-fw-bold); }
+
+/* ----- Línea ----- */
+.line {
+  width: 100%;
+}
+
+.lineSvg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.baseline {
+  stroke: var(--le-border);
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+
+.stroke {
+  fill: none;
+  stroke: var(--le-brand);
+  stroke-width: 2;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.area {
+  fill: color-mix(in srgb, var(--le-brand) 14%, transparent);
+  stroke: none;
+}
+
+.dot {
+  fill: var(--le-brand);
+  stroke: var(--le-s1);
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+
+.lineAxis {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--le-space-2xs);
+  margin: var(--le-space-2xs) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Un gráfico inválido se ve como tal: borde discontinuo y sin datos, no una barra a medias. */
+.bars[data-invalid],
+.donut[data-invalid],
+.line[data-invalid] {
+  min-height: var(--le-space-3xl);
+  border: 1px dashed var(--le-border);
+  border-radius: var(--le-radius-md);
+}

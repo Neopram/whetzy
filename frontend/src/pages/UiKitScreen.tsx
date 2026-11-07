@@ -8,6 +8,14 @@ import { Button } from '../components/common/Button';
 import { Card } from '../components/common/Card';
 import { fieldColorVar } from '../lib/trackGroups';
 import { Avatar } from '../components/common/Avatar';
+import { AvatarGroup } from '../components/common/AvatarGroup';
+import { BarChart } from '../components/common/BarChart';
+import { DonutChart } from '../components/common/DonutChart';
+import { IconInput } from '../components/common/IconInput';
+import { LineChart } from '../components/common/LineChart';
+import { Pagination } from '../components/common/Pagination';
+import { Select } from '../components/common/Select';
+import { StatusChip } from '../components/common/StatusChip';
 import { FocusCard } from '../components/common/FocusCard';
 import { IconTile } from '../components/common/IconTile';
 import { DecorPiece, TrackCover } from '../components/common/NeonArt';
@@ -66,6 +74,8 @@ export function UiKitScreen() {
   const [tab, setTab] = useState<'a' | 'b' | 'c'>('a');
   const [node, setNode] = useState<'a' | 'b' | 'c' | null>(null);
   const [goal, setGoal] = useState<string | undefined>(undefined);
+  const [page, setPage] = useState(3);
+  const [sort, setSort] = useState('recent');
 
   return (
     <div className={styles.page}>
@@ -184,6 +194,88 @@ export function UiKitScreen() {
             { id: 3, name: 'Cy', emoji: '🐼', value: '700 XP' },
           ]}
         />
+      </Section>
+
+      {/* 53.13 b (ADR-87 #9): los componentes globales nuevos. Los gráficos solo dibujan cuentas (ADR-60). */}
+      <Section title="StatusChip">
+        <div className={styles.row}>
+          <StatusChip status="success">Entregado</StatusChip>
+          <StatusChip status="progress">En proceso</StatusChip>
+          <StatusChip status="warning">Pendiente de pago</StatusChip>
+          <StatusChip status="error">Rechazado</StatusChip>
+          <StatusChip status="info">Nuevo</StatusChip>
+        </div>
+      </Section>
+
+      <Section title="Pagination / AvatarGroup">
+        <Pagination page={page} pages={12} onPage={setPage} />
+        <Pagination page={1} pages={3} onPage={() => undefined} />
+        <div className={styles.row}>
+          <AvatarGroup members={[{ name: 'Ana', emoji: '🦊' }, { name: 'Bo' }, { name: 'Cy', emoji: '🐼' }]} />
+          <AvatarGroup
+            members={[{ name: 'Ana' }, { name: 'Bo' }, { name: 'Cy' }, { name: 'Di' }, { name: 'Ed' }, { name: 'Flor' }]}
+            max={3}
+            size="md"
+          />
+        </div>
+      </Section>
+
+      <Section title="Select / IconInput">
+        <Select
+          label="Ordenar por"
+          value={sort}
+          onChange={setSort}
+          options={[
+            { value: 'recent', label: 'Más recientes' },
+            { value: 'weight', label: 'Mayor peso en el examen' },
+            { value: 'name', label: 'Nombre' },
+          ]}
+        />
+        <Select
+          label="Con error"
+          value=""
+          onChange={() => undefined}
+          error="Elige una opción"
+          options={[{ value: '', label: 'Sin elegir' }, { value: 'a', label: 'Opción A' }]}
+        />
+        <IconInput label="Buscar" icon={<StateIcon name="lupa" size={20} />} placeholder="Busca una ruta" />
+        <IconInput label="Con ayuda" icon={<StateIcon name="lupa" size={20} />} hint="Escribe al menos tres letras" />
+        <IconInput label="Con error" icon={<StateIcon name="lupa" size={20} />} defaultValue="ab" error="Mínimo tres letras" />
+      </Section>
+
+      <Section title="BarChart / DonutChart / LineChart">
+        <BarChart
+          label="Respuestas por día"
+          data={[
+            { label: 'Lun', value: 12 },
+            { label: 'Mar', value: 18 },
+            { label: 'Mié', value: 0 },
+            { label: 'Jue', value: 25 },
+            { label: 'Vie', value: 9, tone: 'strong' },
+          ]}
+        />
+        <DonutChart
+          label="Aciertos y fallos"
+          data={[
+            { label: 'Aciertos', value: 23, tone: 'strong' },
+            { label: 'Fallos', value: 41, tone: 'insufficient' },
+          ]}
+        >
+          64
+        </DonutChart>
+        <LineChart
+          label="Respuestas por día de la semana"
+          data={[
+            { label: 'L', value: 12 },
+            { label: 'M', value: 18 },
+            { label: 'X', value: 7 },
+            { label: 'J', value: 25 },
+            { label: 'V', value: 20 },
+            { label: 'S', value: 14 },
+            { label: 'D', value: 30 },
+          ]}
+        />
+        <BarChart label="Gráfico con un valor no válido" data={[{ label: 'Lun', value: -1 }]} />
       </Section>
 
       {/* 52.2a (ADR-82, patrón A): una pregunta por pantalla con baldosas. */}
