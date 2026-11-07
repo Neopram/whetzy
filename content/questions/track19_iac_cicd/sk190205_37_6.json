@@ -76,17 +76,17 @@
       "question_en": "Your team created a bucket by hand in the cloud console and now wants to manage it with Terraform. Which block brings it into state?",
       "options_es": [
         "`moved`, con `from` apuntando al ID del bucket creado a mano",
+        "`import`, con el ID del recurso y su dirección",
         "`data`, que convierte el bucket existente en un recurso gestionado",
-        "`locals`, guardando el nombre del bucket como valor reutilizable",
-        "`import`, con el ID del recurso y su dirección"
+        "`locals`, guardando el nombre del bucket como valor reutilizable"
       ],
       "options_en": [
         "`moved`, with `from` pointing to the ID of the bucket created by hand",
+        "`import`, with the resource ID and its address",
         "`data`, which turns the existing bucket into a managed resource",
-        "`locals`, storing the bucket name as a reusable value",
-        "`import`, with the resource ID and its address"
+        "`locals`, storing the bucket name as a reusable value"
       ],
-      "correct_index": 3,
+      "correct_index": 1,
       "correct_answer_es": null,
       "correct_answer_en": null,
       "explanation_es": "El bloque `import` incorpora infraestructura existente no gestionada indicando su ID y la dirección que tendrá en el estado.",
@@ -169,18 +169,18 @@
       "question_es": "Un recurso se llamó `aws_instance.a`, luego `aws_instance.b` y ahora `aws_instance.c`. Algunos usuarios tienen el objeto en `a` y otros en `b`. ¿Cómo registras los cambios para que ambos grupos actualicen sin destruir nada?",
       "question_en": "A resource was called `aws_instance.a`, then `aws_instance.b`, and is now `aws_instance.c`. Some users have the object at `a` and others at `b`. How do you record the changes so both groups can upgrade without destroying anything?",
       "options_es": [
-        "Dos bloques encadenados: `a` a `b` y `b` a `c`",
         "Solo un bloque `moved` de `a` a `c`",
         "Solo un bloque `moved` de `b` a `c`, borrando el anterior",
-        "Un bloque `import` por cada dirección antigua"
+        "Un bloque `import` por cada dirección antigua",
+        "Dos bloques encadenados: `a` a `b` y `b` a `c`"
       ],
       "options_en": [
-        "Two chained blocks: `a` to `b` and `b` to `c`",
         "Only one `moved` block from `a` to `c`",
         "Only one `moved` block from `b` to `c`, deleting the earlier one",
-        "One `import` block for each old address"
+        "One `import` block for each old address",
+        "Two chained blocks: `a` to `b` and `b` to `c`"
       ],
-      "correct_index": 0,
+      "correct_index": 3,
       "correct_answer_es": null,
       "correct_answer_en": null,
       "explanation_es": "Encadenar los bloques documenta todo el historial y permite que tanto la configuración con el objeto en `a` como la que lo tiene en `b` acaben tratándolo como `c`.",
@@ -197,17 +197,17 @@
       "question_en": "You split a large module: the resource `aws_instance.c` moves into a new module called `y`, which the original module now calls as a compatibility shim. Where is the `moved` declared and what is its target?",
       "options_es": [
         "En el módulo `y`, con `to = aws_instance.c` para que coincida con su nombre",
-        "En un módulo hermano, con `from = module.y.aws_instance.c` hacia la dirección vieja",
         "En el original, con `to = module.y.aws_instance.c`",
+        "En un módulo hermano, con `from = module.y.aws_instance.c` hacia la dirección vieja",
         "En el módulo original, con `to = module.y` como destino de todo el módulo"
       ],
       "options_en": [
         "In module `y`, with `to = aws_instance.c` so it matches its name",
-        "In a sibling module, with `from = module.y.aws_instance.c` toward the old address",
         "In the original, with `to = module.y.aws_instance.c`",
+        "In a sibling module, with `from = module.y.aws_instance.c` toward the old address",
         "In the original module, with `to = module.y` as the target for the whole module"
       ],
-      "correct_index": 2,
+      "correct_index": 1,
       "correct_answer_es": null,
       "correct_answer_en": null,
       "explanation_es": "El módulo original llama a los nuevos y declara `moved { from = aws_instance.c, to = module.y.aws_instance.c }`; un módulo solo puede hacer declaraciones sobre sus propios objetos y los de sus módulos hijos.",

@@ -8,18 +8,18 @@
       "question_es": "¿Qué evento y tipo de actividad dispara el flujo de ejemplo que publica la imagen en Docker Hub cada vez que se crea una versión nueva en GitHub?",
       "question_en": "Which event and activity type trigger the example workflow that publishes the image to Docker Hub each time a new release is created on GitHub?",
       "options_es": [
-        "`release` con el tipo de actividad `published`",
         "`push` sobre la rama `main` del repositorio",
+        "`release` con el tipo de actividad `published`",
         "`schedule` con una expresión cron semanal",
         "`pull_request` con el tipo de actividad `closed`"
       ],
       "options_en": [
-        "`release` with the `published` activity type",
         "`push` on the `main` branch of the repository",
+        "`release` with the `published` activity type",
         "`schedule` with a weekly cron expression",
         "`pull_request` with the `closed` activity type"
       ],
-      "correct_index": 0,
+      "correct_index": 1,
       "correct_answer_es": null,
       "correct_answer_en": null,
       "explanation_es": "El ejemplo de Docker Hub se ejecuta cuando el evento `release` ocurre con el tipo de actividad `published`.",
@@ -104,16 +104,16 @@
       "options_es": [
         "Poner `push-to-registry: true` en los dos pasos de compilación para que los digests de ambos registros coincidan",
         "Usar exactamente los mismos tags en ambos registros, de modo que el digest resultante sea idéntico en los dos",
-        "Generar una atestación distinta para cada registro tras construir y subir por separado",
-        "Subir primero a un registro y replicar la imagen en el otro con una herramienta como `crane copy`"
+        "Subir primero a un registro y replicar la imagen en el otro con una herramienta como `crane copy`",
+        "Generar una atestación distinta para cada registro tras construir y subir por separado"
       ],
       "options_en": [
         "Set `push-to-registry: true` in both build steps so the digests of both registries match",
         "Use exactly the same tags in both registries, so that the resulting digest is identical in both",
-        "Generate a distinct attestation for each registry after building and pushing separately",
-        "Push to one registry first and replicate the image to the other with a tool like `crane copy`"
+        "Push to one registry first and replicate the image to the other with a tool like `crane copy`",
+        "Generate a distinct attestation for each registry after building and pushing separately"
       ],
-      "correct_index": 3,
+      "correct_index": 2,
       "correct_answer_es": null,
       "correct_answer_en": null,
       "explanation_es": "Construir y subir por separado puede producir digests distintos; subir a uno y copiar mantiene un digest consistente.",
@@ -197,17 +197,17 @@
       "question_en": "A job runs directly on the runner machine and its service declares `ports: - 8080:80`. What does that mapping mean?",
       "options_es": [
         "El puerto 8080 del contenedor se publica en el puerto 80 del host",
-        "El puerto 80 del contenedor queda accesible en el puerto 8080 del host Docker",
         "Se asigna un puerto aleatorio del host al puerto 8080 del contenedor",
-        "Los puertos solo son visibles entre contenedores de la misma red, no desde el runner"
+        "Los puertos solo son visibles entre contenedores de la misma red, no desde el runner",
+        "El puerto 80 del contenedor queda accesible en el puerto 8080 del host Docker"
       ],
       "options_en": [
         "Container port 8080 is published on host port 80",
-        "Container port 80 is reachable on port 8080 of the Docker host",
         "A random host port is assigned to container port 8080",
-        "Ports are only visible between containers on the same network, not from the runner"
+        "Ports are only visible between containers on the same network, not from the runner",
+        "Container port 80 is reachable on port 8080 of the Docker host"
       ],
-      "correct_index": 1,
+      "correct_index": 3,
       "correct_answer_es": null,
       "correct_answer_en": null,
       "explanation_es": "En `host:contenedor`, `8080:80` asigna el puerto TCP 80 del contenedor al 8080 del host; los pasos lo usan vía `localhost:8080`.",

@@ -9,17 +9,17 @@
       "question_en": "You want a job to be sent to a runner only when the ref is `refs/heads/main`. Which job key achieves this?",
       "options_es": [
         "`runs-on: github.ref == 'refs/heads/main'`",
-        "`if: github.ref == 'refs/heads/main'`",
         "`needs: github.ref`",
+        "`if: github.ref == 'refs/heads/main'`",
         "`outputs: github.ref == 'refs/heads/main'`"
       ],
       "options_en": [
         "`runs-on: github.ref == 'refs/heads/main'`",
-        "`if: github.ref == 'refs/heads/main'`",
         "`needs: github.ref`",
+        "`if: github.ref == 'refs/heads/main'`",
         "`outputs: github.ref == 'refs/heads/main'`"
       ],
-      "correct_index": 1,
+      "correct_index": 2,
       "correct_answer_es": null,
       "correct_answer_en": null,
       "explanation_es": "El `if` lo evalúa GitHub Actions con el contexto `github` antes de asignar runner: si el resultado no es verdadero, el job no se envía.",
@@ -36,17 +36,17 @@
       "question_en": "A workflow defines `env: DAY_OF_WEEK: Monday` at the top level. Which step condition correctly reads that value?",
       "options_es": [
         "`if: $DAY_OF_WEEK == 'Monday'`",
-        "`if: env.DAY_OF_WEEK == 'Monday'`",
         "`if: runner.DAY_OF_WEEK == 'Monday'`",
+        "`if: env.DAY_OF_WEEK == 'Monday'`",
         "`if: vars.DAY_OF_WEEK == 'Monday'`"
       ],
       "options_en": [
         "`if: $DAY_OF_WEEK == 'Monday'`",
-        "`if: env.DAY_OF_WEEK == 'Monday'`",
         "`if: runner.DAY_OF_WEEK == 'Monday'`",
+        "`if: env.DAY_OF_WEEK == 'Monday'`",
         "`if: vars.DAY_OF_WEEK == 'Monday'`"
       ],
-      "correct_index": 1,
+      "correct_index": 2,
       "correct_answer_es": null,
       "correct_answer_en": null,
       "explanation_es": "Un `if` lo procesa GitHub Actions, no el runner, así que hay que usar un contexto: aquí `env`. `vars` es para variables de configuración, no para `env`.",
@@ -62,18 +62,18 @@
       "question_es": "Dado este workflow, ¿qué expresión debe usar `job2` para leer `output1` de `job1`?\n\n```yaml\njobs:\n  job1:\n    runs-on: ubuntu-latest\n    outputs:\n      output1: ${{ steps.step1.outputs.test }}\n    steps:\n      - id: step1\n        run: echo \"test=hello\" >> \"$GITHUB_OUTPUT\"\n  job2:\n    runs-on: ubuntu-latest\n    needs: job1\n    steps:\n      - run: echo \"valor\"\n```",
       "question_en": "Given this workflow, which expression should `job2` use to read `output1` from `job1`?\n\n```yaml\njobs:\n  job1:\n    runs-on: ubuntu-latest\n    outputs:\n      output1: ${{ steps.step1.outputs.test }}\n    steps:\n      - id: step1\n        run: echo \"test=hello\" >> \"$GITHUB_OUTPUT\"\n  job2:\n    runs-on: ubuntu-latest\n    needs: job1\n    steps:\n      - run: echo \"value\"\n```",
       "options_es": [
-        "`${{ needs.job1.outputs.output1 }}`",
         "`${{ needs.job1.outputs.test }}`",
+        "`${{ needs.job1.outputs.output1 }}`",
         "`${{ needs.job1.steps.step1.outputs.test }}`",
         "`${{ jobs.job1.outputs.output1 }}`"
       ],
       "options_en": [
-        "`${{ needs.job1.outputs.output1 }}`",
         "`${{ needs.job1.outputs.test }}`",
+        "`${{ needs.job1.outputs.output1 }}`",
         "`${{ needs.job1.steps.step1.outputs.test }}`",
         "`${{ jobs.job1.outputs.output1 }}`"
       ],
-      "correct_index": 0,
+      "correct_index": 1,
       "correct_answer_es": null,
       "correct_answer_en": null,
       "explanation_es": "Los outputs de un job se leen desde el job dependiente con el contexto `needs`, con la forma `needs.<job_id>.outputs.<nombre>`.",
@@ -91,16 +91,16 @@
       "options_es": [
         "Se ejecutan ambos pasos y el primero falla por usar PowerShell en macOS",
         "Solo se ejecuta el paso `condition 1` en el runner",
-        "Solo se ejecuta `condition 2`",
-        "Ninguno se ejecuta porque el job exige un runner Windows"
+        "Ninguno se ejecuta porque el job exige un runner Windows",
+        "Solo se ejecuta `condition 2`"
       ],
       "options_en": [
         "Both steps run and the first one fails for using PowerShell on macOS",
         "Only the `condition 1` step runs on the runner",
-        "Only `condition 2` runs",
-        "Neither runs because the job requires a Windows runner"
+        "Neither runs because the job requires a Windows runner",
+        "Only `condition 2` runs"
       ],
-      "correct_index": 2,
+      "correct_index": 3,
       "correct_answer_es": null,
       "correct_answer_en": null,
       "explanation_es": "GitHub Actions evalúa los dos `if` con `runner.os`; solo el que da verdadero se envía al runner, y en macOS es el segundo.",
@@ -116,18 +116,18 @@
       "question_es": "En un `run` puedes escribir `echo \"$Greeting\"` o `echo \"${{ env.Greeting }}\"`. ¿Cuál es la diferencia en cuándo se sustituye el valor?",
       "question_en": "In a `run` you can write `echo \"$Greeting\"` or `echo \"${{ env.Greeting }}\"`. What is the difference in when the value is substituted?",
       "options_es": [
-        "El contexto se sustituye antes del runner; `$Greeting` lo resuelve el shell",
         "Ambas formas las resuelve el shell del runner en el mismo momento exacto del paso",
         "`$Greeting` lo sustituye GitHub Actions antes del envío y el contexto lo resuelve el shell",
+        "El contexto se sustituye antes del runner; `$Greeting` lo resuelve el shell",
         "El contexto solo funciona dentro de `if` y `$Greeting` solo dentro de `run`"
       ],
       "options_en": [
-        "The context is replaced before the runner; the shell resolves `$Greeting`",
         "The runner's shell resolves both forms at exactly the same moment of the step",
         "GitHub Actions replaces `$Greeting` before dispatch and the shell resolves the context",
+        "The context is replaced before the runner; the shell resolves `$Greeting`",
         "The context only works inside `if` and `$Greeting` only works inside `run`"
       ],
-      "correct_index": 0,
+      "correct_index": 2,
       "correct_answer_es": null,
       "correct_answer_en": null,
       "explanation_es": "En los pasos `run` se pueden usar ambas formas, pero el contexto se interpola antes de enviar el job y la variable de entorno del runner, después.",

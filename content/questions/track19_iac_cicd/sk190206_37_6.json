@@ -36,17 +36,17 @@
       "question_en": "In a test file you want to check that a bucket's computed name is correct, without creating real infrastructure. What do you put in the `run` block?",
       "options_es": [
         "`command = apply`",
-        "`command = plan`",
         "`parallel = true`",
+        "`command = plan`",
         "`state_key = \"unit\"`"
       ],
       "options_en": [
         "`command = apply`",
-        "`command = plan`",
         "`parallel = true`",
+        "`command = plan`",
         "`state_key = \"unit\"`"
       ],
-      "correct_index": 1,
+      "correct_index": 2,
       "correct_answer_es": null,
       "correct_answer_en": null,
       "explanation_es": "Con `command = plan` el bloque no crea recursos y sirve para validar lógica, como una prueba unitaria. El valor por omisión, `apply`, sí crea infraestructura de prueba.",
@@ -118,16 +118,16 @@
       "options_es": [
         "Con `variables { network_id = var.crear_red.id }` en el bloque de nivel de archivo del fichero de pruebas",
         "Con `variables { network_id = output.id }` en el bloque de nivel de archivo del fichero de pruebas",
-        "Con `variables { network_id = run.crear_red.id }` dentro de `crear_app`",
-        "Con `state_key = \"crear_red\"` dentro del bloque `crear_app`, para compartir su estado"
+        "Con `state_key = \"crear_red\"` dentro del bloque `crear_app`, para compartir su estado",
+        "Con `variables { network_id = run.crear_red.id }` dentro de `crear_app`"
       ],
       "options_en": [
         "With `variables { network_id = var.crear_red.id }` in the file-level block of the test file",
         "With `variables { network_id = output.id }` in the file-level block of the test file",
-        "With `variables { network_id = run.crear_red.id }` inside `crear_app`",
-        "With `state_key = \"crear_red\"` inside the `crear_app` block, to share its state"
+        "With `state_key = \"crear_red\"` inside the `crear_app` block, to share its state",
+        "With `variables { network_id = run.crear_red.id }` inside `crear_app`"
       ],
-      "correct_index": 2,
+      "correct_index": 3,
       "correct_answer_es": null,
       "correct_answer_en": null,
       "explanation_es": "Las variables de un bloque `run` pueden referirse a outputs de bloques anteriores con `run.<nombre>.<output>`. Las del nivel de archivo solo ven variables globales.",
@@ -219,9 +219,9 @@
       "id": "q190206010",
       "skill_id": "sk190206",
       "type": "fill_blank",
-      "difficulty_tier": "hard",
-      "question_es": "El bloque `test` activa la ejecución en paralelo, pero el bloque `run \"third\"` debe ejecutarse sin compañía. Completa el atributo que falta:\n\n```hcl\ntest {\n  parallel = true\n}\n\nrun \"third\" {\n  ___ = false\n}\n```",
-      "question_en": "The `test` block enables parallel execution, but the `run \"third\"` block must run on its own. Fill in the missing attribute:\n\n```hcl\ntest {\n  parallel = true\n}\n\nrun \"third\" {\n  ___ = false\n}\n```",
+      "difficulty_tier": "medium",
+      "question_es": "El bloque `test` activa la ejecución en paralelo, pero el bloque `run \"third\"` debe ejecutarse sin compañía. Completa el atributo que falta:\n\n```hcl\nrun \"third\" {\n  ___ = false\n}\n```",
+      "question_en": "The `test` block enables parallel execution, but the `run \"third\"` block must run on its own. Fill in the missing attribute:\n\n```hcl\nrun \"third\" {\n  ___ = false\n}\n```",
       "options_es": null,
       "options_en": null,
       "correct_index": null,

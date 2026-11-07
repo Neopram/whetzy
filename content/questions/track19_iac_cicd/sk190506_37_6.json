@@ -8,18 +8,18 @@
       "question_es": "Tu equipo genera atestaciones de artefactos con `actions/attest` y nada más. ¿Qué nivel de SLSA obtiene la compilación solo con eso?",
       "question_en": "Your team generates artifact attestations with `actions/attest` and nothing more. Which SLSA level does the build reach with that alone?",
       "options_es": [
+        "SLSA v1.0 Build Level 2",
         "SLSA v1.0 Build Level 1",
         "SLSA v1.0 Build Level 3",
-        "SLSA v1.0 Source Level 3",
-        "SLSA v1.0 Build Level 2"
+        "SLSA v1.0 Source Level 3"
       ],
       "options_en": [
+        "SLSA v1.0 Build Level 2",
         "SLSA v1.0 Build Level 1",
         "SLSA v1.0 Build Level 3",
-        "SLSA v1.0 Source Level 3",
-        "SLSA v1.0 Build Level 2"
+        "SLSA v1.0 Source Level 3"
       ],
-      "correct_index": 3,
+      "correct_index": 0,
       "correct_answer_es": null,
       "correct_answer_en": null,
       "explanation_es": "Las atestaciones por sí solas dan SLSA v1.0 Build Level 2: enlazan el artefacto con sus instrucciones de compilación. Para el nivel 3, la documentación propone aislar la compilación, por ejemplo con un workflow reutilizable.",
@@ -35,18 +35,18 @@
       "question_es": "Quieres subir de Build Level 2 a Build Level 3 en toda tu organización. ¿Qué diseño de compilación propone la documentación?",
       "question_en": "You want to move from Build Level 2 to Build Level 3 across your organization. Which build design does the documentation suggest?",
       "options_es": [
-        "Firmar cada archivo de código fuente individual con `actions/attest` antes de cada commit",
         "Un workflow reutilizable compartido que aísle la compilación del llamante",
+        "Firmar cada archivo de código fuente individual con `actions/attest` antes de cada commit",
         "Un workflow reutilizable que cada repositorio copia y modifica a su gusto",
         "Generar atestaciones en cada compilación de pruebas automáticas que se ejecute en la rama"
       ],
       "options_en": [
-        "Sign every individual source file with `actions/attest` before each commit lands",
         "A shared reusable workflow that isolates the build from the caller",
+        "Sign every individual source file with `actions/attest` before each commit lands",
         "A reusable workflow that each repository copies and modifies as it likes",
         "Generate attestations on every automated test build that runs on the branch"
       ],
-      "correct_index": 1,
+      "correct_index": 0,
       "correct_answer_es": null,
       "correct_answer_en": null,
       "explanation_es": "Exigir instrucciones de compilación conocidas y revisadas mediante un workflow reutilizable compartido, que aísla la compilación del llamante, permite cumplir Build Level 3.",
@@ -96,18 +96,18 @@
       "question_es": "Al atestar una imagen de contenedor, ¿qué valor es válido para `subject-name`?",
       "question_en": "When attesting a container image, which value is valid for `subject-name`?",
       "options_es": [
-        "`ghcr.io/user/app:latest`",
         "`ghcr.io/user/app`",
+        "`ghcr.io/user/app:latest`",
         "`app`",
         "`oci://ghcr.io/user/app`"
       ],
       "options_en": [
-        "`ghcr.io/user/app:latest`",
         "`ghcr.io/user/app`",
+        "`ghcr.io/user/app:latest`",
         "`app`",
         "`oci://ghcr.io/user/app`"
       ],
-      "correct_index": 1,
+      "correct_index": 0,
       "correct_answer_es": null,
       "correct_answer_en": null,
       "explanation_es": "Debe ser el nombre completo del registro y la imagen, sin etiqueta; la identidad exacta la aporta `subject-digest`. El prefijo `oci://` se usa al verificar, no aquí.",
@@ -186,18 +186,18 @@
       "question_es": "Instalaste el Policy Controller y el chart `trust-policies`, pero un pod con una imagen sin atestación se admite en el namespace `prod`. ¿Qué falta?",
       "question_en": "You installed the Policy Controller and the `trust-policies` chart, yet a pod with an unattested image is admitted in the `prod` namespace. What is missing?",
       "options_es": [
-        "Etiquetar `prod` con `policy.sigstore.dev/include=true`",
         "Reinstalar el Policy Controller en el namespace `prod` con otra versión del chart",
         "Cambiar `subject-name` por una etiqueta de imagen en el workflow de compilación",
+        "Etiquetar `prod` con `policy.sigstore.dev/include=true`",
         "Añadir `oci://` al nombre de la imagen que usa el pod en su manifiesto"
       ],
       "options_en": [
-        "Labeling `prod` with `policy.sigstore.dev/include=true`",
         "Reinstalling the Policy Controller in the `prod` namespace with another chart version",
         "Changing `subject-name` to an image tag in the build workflow",
+        "Labeling `prod` with `policy.sigstore.dev/include=true`",
         "Adding `oci://` to the image name the pod uses in its manifest"
       ],
-      "correct_index": 0,
+      "correct_index": 2,
       "correct_answer_es": null,
       "correct_answer_en": null,
       "explanation_es": "La política no se aplica hasta indicar los namespaces; cada uno la habilita con la etiqueta, p. ej. con `kubectl label namespace prod policy.sigstore.dev/include=true`.",
@@ -215,16 +215,16 @@
       "options_es": [
         "`--format json`",
         "`--sbom`",
-        "`--predicate-type`",
-        "`--push-to-registry`"
+        "`--push-to-registry`",
+        "`--predicate-type`"
       ],
       "options_en": [
         "`--format json`",
         "`--sbom`",
-        "`--predicate-type`",
-        "`--push-to-registry`"
+        "`--push-to-registry`",
+        "`--predicate-type`"
       ],
-      "correct_index": 2,
+      "correct_index": 3,
       "correct_answer_es": null,
       "correct_answer_en": null,
       "explanation_es": "`--predicate-type` referencia un predicado no predeterminado, como el SPDX. `--format json` solo cambia la salida.",

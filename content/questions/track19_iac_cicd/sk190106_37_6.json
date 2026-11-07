@@ -8,18 +8,18 @@
       "question_es": "Un recurso declara `count = 3`. ¿Qué dirección apunta a su tercera instancia?",
       "question_en": "A resource declares `count = 3`. Which address points to its third instance?",
       "options_es": [
-        "`aws_instance.web[3]`",
         "`aws_instance.web[2]`",
+        "`aws_instance.web[3]`",
         "`aws_instance.web[\"api\"]`",
         "`aws_instance.web`"
       ],
       "options_en": [
-        "`aws_instance.web[3]`",
         "`aws_instance.web[2]`",
+        "`aws_instance.web[3]`",
         "`aws_instance.web[\"api\"]`",
         "`aws_instance.web`"
       ],
-      "correct_index": 1,
+      "correct_index": 0,
       "correct_answer_es": null,
       "correct_answer_en": null,
       "explanation_es": "Los índices de `count` empiezan en 0, así que la tercera instancia es `[2]`; `[3]` sería la cuarta. Una clave de texto como `[\"api\"]` corresponde a `for_each`, y sin índice la dirección se refiere al bloque entero.",
@@ -35,18 +35,18 @@
       "question_es": "Un equipo quiere generar las claves de un `for_each` con una función que da un valor distinto en cada evaluación. ¿Cuál de estas fuentes de claves Terraform no admite?",
       "question_en": "A team wants to build the keys of a `for_each` with a function that returns a different value on every evaluation. Which of these key sources does Terraform not accept?",
       "options_es": [
+        "Claves que salen de `uuid()`",
         "Un mapa literal escrito en el propio bloque",
         "Un conjunto de cadenas creado con `toset()`",
-        "Un mapa creado con `tomap()`",
-        "Claves que salen de `uuid()`"
+        "Un mapa creado con `tomap()`"
       ],
       "options_en": [
+        "Keys that come from `uuid()`",
         "A literal map written in the block itself",
         "A set of strings created with `toset()`",
-        "A map created with `tomap()`",
-        "Keys that come from `uuid()`"
+        "A map created with `tomap()`"
       ],
-      "correct_index": 3,
+      "correct_index": 0,
       "correct_answer_es": null,
       "correct_answer_en": null,
       "explanation_es": "Las claves no pueden depender de funciones impuras como `uuid`, `bcrypt` o `timestamp`, porque Terraform aplaza la evaluación de esas funciones durante la evaluación principal. Los mapas y conjuntos con valores conocidos sí valen.",
@@ -62,18 +62,18 @@
       "question_es": "Una variable `zones` de tipo `list(string)` se pasa directamente a `for_each` y Terraform da error. ¿Cómo se corrige?",
       "question_en": "A variable `zones` of type `list(string)` is passed straight to `for_each` and Terraform reports an error. How is it fixed?",
       "options_es": [
-        "Usar `for_each = toset(var.zones)`",
         "Añadir `count = 1` junto a `for_each`",
         "Marcar la variable como `sensitive`",
-        "Añadir `depends_on = [var.zones]`"
+        "Añadir `depends_on = [var.zones]`",
+        "Usar `for_each = toset(var.zones)`"
       ],
       "options_en": [
-        "Use `for_each = toset(var.zones)`",
         "Add `count = 1` next to `for_each`",
         "Mark the variable as `sensitive`",
-        "Add `depends_on = [var.zones]`"
+        "Add `depends_on = [var.zones]`",
+        "Use `for_each = toset(var.zones)`"
       ],
-      "correct_index": 0,
+      "correct_index": 3,
       "correct_answer_es": null,
       "correct_answer_en": null,
       "explanation_es": "`for_each` exige un mapa o un conjunto y no convierte listas de forma implícita; `toset()` lo hace de forma explícita.",
@@ -90,17 +90,17 @@
       "question_en": "An EC2 instance needs a specific IAM policy to exist in order to boot properly, yet no argument of the instance references it. What is added to the instance block?",
       "options_es": [
         "`lifecycle { replace_triggered_by = [aws_iam_role_policy.example] }`",
-        "`depends_on = [aws_iam_role_policy.example]`",
         "`for_each = aws_iam_role_policy.example` dentro de la instancia",
+        "`depends_on = [aws_iam_role_policy.example]`",
         "`prevent_destroy = true` en el recurso de la política de IAM"
       ],
       "options_en": [
         "`lifecycle { replace_triggered_by = [aws_iam_role_policy.example] }`",
-        "`depends_on = [aws_iam_role_policy.example]`",
         "`for_each = aws_iam_role_policy.example` inside the instance",
+        "`depends_on = [aws_iam_role_policy.example]`",
         "`prevent_destroy = true` on the IAM policy resource"
       ],
-      "correct_index": 1,
+      "correct_index": 2,
       "correct_answer_es": null,
       "correct_answer_en": null,
       "explanation_es": "Es una dependencia oculta: la instancia depende del comportamiento de la política, no de sus datos. `depends_on` lo declara con una lista de referencias.",
@@ -116,18 +116,18 @@
       "question_es": "Un agente externo modifica las etiquetas de una instancia y cada `terraform apply` intenta devolverlas al valor del código. ¿Qué bloque evita ese conflicto?",
       "question_en": "An external agent edits the tags of an instance and every `terraform apply` tries to restore the values in the code. Which block avoids that conflict?",
       "options_es": [
-        "`lifecycle { ignore_changes = [tags] }`",
         "`lifecycle { prevent_destroy = [tags] }`",
         "`lifecycle { create_before_destroy = tags }`",
-        "`lifecycle { replace_triggered_by = [tags] }`"
+        "`lifecycle { replace_triggered_by = [tags] }`",
+        "`lifecycle { ignore_changes = [tags] }`"
       ],
       "options_en": [
-        "`lifecycle { ignore_changes = [tags] }`",
         "`lifecycle { prevent_destroy = [tags] }`",
         "`lifecycle { create_before_destroy = tags }`",
-        "`lifecycle { replace_triggered_by = [tags] }`"
+        "`lifecycle { replace_triggered_by = [tags] }`",
+        "`lifecycle { ignore_changes = [tags] }`"
       ],
-      "correct_index": 0,
+      "correct_index": 3,
       "correct_answer_es": null,
       "correct_answer_en": null,
       "explanation_es": "`ignore_changes` indica qué atributos no se tocan al planificar actualizaciones, de modo que Terraform comparte la gestión con otro proceso.",

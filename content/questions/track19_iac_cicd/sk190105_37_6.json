@@ -8,18 +8,18 @@
       "question_es": "Un módulo define `instance_type` con `default = \"t2.micro\"` y en `terraform.tfvars` pone `t3.small`. Al ejecutar `terraform apply -var=\"instance_type=t3.medium\"`, ¿qué valor se usa?",
       "question_en": "A module declares `instance_type` with `default = \"t2.micro\"`, and `terraform.tfvars` sets `t3.small`. When you run `terraform apply -var=\"instance_type=t3.medium\"`, which value is used?",
       "options_es": [
-        "`t3.medium`",
         "`t2.micro`",
+        "`t3.medium`",
         "`t3.small`",
         "Terraform da error por valores duplicados"
       ],
       "options_en": [
-        "`t3.medium`",
         "`t2.micro`",
+        "`t3.medium`",
         "`t3.small`",
         "Terraform fails because of duplicate values"
       ],
-      "correct_index": 0,
+      "correct_index": 1,
       "correct_answer_es": null,
       "correct_answer_en": null,
       "explanation_es": "Las opciones `-var` y `-var-file` de la línea de comandos tienen la mayor precedencia; `terraform.tfvars` va por debajo y el `default` es lo último.",
@@ -37,16 +37,16 @@
       "options_es": [
         "El argumento `type` declarado como lista con los tres valores permitidos",
         "El argumento `description` con los valores permitidos",
-        "Un bloque `validation` con `condition`",
-        "El argumento `default` con el primer valor permitido"
+        "El argumento `default` con el primer valor permitido",
+        "Un bloque `validation` con `condition`"
       ],
       "options_en": [
         "The `type` argument declared as a list with the three allowed values",
         "The `description` argument listing the allowed values",
-        "A `validation` block with a `condition`",
-        "The `default` argument set to the first allowed value"
+        "The `default` argument set to the first allowed value",
+        "A `validation` block with a `condition`"
       ],
-      "correct_index": 2,
+      "correct_index": 3,
       "correct_answer_es": null,
       "correct_answer_en": null,
       "explanation_es": "Un bloque `validation` comprueba el valor de entrada con `condition` y muestra `error_message` cuando no se cumple; `type`, `description` y `default` no restringen el contenido.",
@@ -62,18 +62,18 @@
       "question_es": "Un pipeline de CI/CD debe inyectar `environment = staging` sin crear ningún archivo adicional. ¿Qué mecanismo encaja mejor?",
       "question_en": "A CI/CD pipeline must inject `environment = staging` without creating any extra file. Which mechanism fits best?",
       "options_es": [
+        "Una variable de entorno `TF_VAR_environment`",
         "Un `locals` con el valor dentro del módulo raíz",
         "Un archivo `variables.tf` generado en cada ejecución",
-        "Un bloque `output` que exporte `environment`",
-        "Una variable de entorno `TF_VAR_environment`"
+        "Un bloque `output` que exporte `environment`"
       ],
       "options_en": [
+        "An environment variable `TF_VAR_environment`",
         "A `locals` block holding the value inside the root module",
         "A `variables.tf` file generated on every run",
-        "An `output` block that exports `environment`",
-        "An environment variable `TF_VAR_environment`"
+        "An `output` block that exports `environment`"
       ],
-      "correct_index": 3,
+      "correct_index": 0,
       "correct_answer_es": null,
       "correct_answer_en": null,
       "explanation_es": "El prefijo `TF_VAR_` seguido del nombre de la variable permite pasar valores desde el entorno, útil en pipelines.",
@@ -91,16 +91,16 @@
       "options_es": [
         "Exportar `TF_VAR_prod_env` en el shell",
         "Ponerlo en un archivo `.tfvars`",
-        "Ponerlo en un archivo `terraform.tfvars.json`",
-        "Pasarlo con `-var` en la línea de comandos"
+        "Pasarlo con `-var` en la línea de comandos",
+        "Ponerlo en un archivo `terraform.tfvars.json`"
       ],
       "options_en": [
         "Exporting `TF_VAR_prod_env` in the shell",
         "Putting it in a `.tfvars` file",
-        "Putting it in a `terraform.tfvars.json` file",
-        "Passing it with `-var` on the command line"
+        "Passing it with `-var` on the command line",
+        "Putting it in a `terraform.tfvars.json` file"
       ],
-      "correct_index": 3,
+      "correct_index": 2,
       "correct_answer_es": null,
       "correct_answer_en": null,
       "explanation_es": "Con una variable no declarada, el entorno se ignora y los archivos de definición solo avisan; `-var` es lo que provoca un error.",

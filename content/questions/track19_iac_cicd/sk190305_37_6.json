@@ -35,18 +35,18 @@
       "question_es": "Tienes pendiente una corrección menor y una refactorización grande que no están relacionadas, y la refactorización puede tardar en revisarse. ¿Qué haces?",
       "question_en": "You have a small fix and a large refactor that are unrelated, and the refactor may take a while to review. What do you do?",
       "options_es": [
-        "Mantenerlos juntos en una sola rama y abrir un pull request combinado para revisión",
         "Usar una rama por cada conjunto de cambios no relacionados",
+        "Mantenerlos juntos en una sola rama y abrir un pull request combinado para revisión",
         "Hacer commit de ambos directamente en la rama predeterminada y revertir lo que dé problemas",
         "Retener la corrección en local hasta terminar la refactorización y subir todo después"
       ],
       "options_en": [
-        "Keep them together on a single branch and open one combined pull request for review",
         "Use one branch per set of unrelated changes",
+        "Keep them together on a single branch and open one combined pull request for review",
         "Commit both directly to the default branch and revert whatever causes problems",
         "Hold the fix locally until the refactor is complete and then push everything"
       ],
-      "correct_index": 1,
+      "correct_index": 0,
       "correct_answer_es": null,
       "correct_answer_en": null,
       "explanation_es": "Una rama separada por cada conjunto de cambios no relacionados facilita la revisión y evita que el retraso de unos cambios retrase también los demás.",
@@ -63,17 +63,17 @@
       "question_en": "Your pull request addresses an issue and you want that issue to close on its own when the pull request is merged. What do you do?",
       "options_es": [
         "Asignar la incidencia a la persona que revisa el pull request",
-        "Enlazar la incidencia en el pull request usando una palabra clave",
         "Marcar el pull request como borrador hasta que la incidencia esté cerrada",
+        "Enlazar la incidencia en el pull request usando una palabra clave",
         "Poner a la rama el nombre de la incidencia y subirla"
       ],
       "options_en": [
         "Assign the issue to the person reviewing the pull request",
-        "Link the issue in the pull request using a keyword",
         "Mark the pull request as a draft until the issue is closed",
+        "Link the issue in the pull request using a keyword",
         "Name the branch after the issue and push it"
       ],
-      "correct_index": 1,
+      "correct_index": 2,
       "correct_answer_es": null,
       "correct_answer_en": null,
       "explanation_es": "Si enlazas la incidencia con una palabra clave, esta se cierra automáticamente al fusionarse el pull request.",
@@ -89,18 +89,18 @@
       "question_es": "Una rama protegida recibe muchas fusiones al día y los autores pierden tiempo actualizando su rama y repitiendo compilaciones. El equipo acepta que alguna comprobación falle tras fusionar, pero quiere seguir exigiendo comprobaciones. ¿Qué configuración reduce las compilaciones?",
       "question_en": "A protected branch gets many merges a day and authors waste time updating their branch and rebuilding. The team accepts that a check may fail after merging, but still wants to require checks. Which setting reduces the builds?",
       "options_es": [
-        "Desmarcar \"Require branches to be up to date before merging\" en la regla",
         "Marcar la casilla \"Require branches to be up to date before merging\" en la regla",
+        "Desmarcar \"Require branches to be up to date before merging\" en la regla",
         "Desmarcar \"Require status checks to pass before merging\" en la regla",
         "Activar \"Require signed commits\" en la regla de la rama"
       ],
       "options_en": [
-        "Uncheck \"Require branches to be up to date before merging\" in the rule",
         "Check the \"Require branches to be up to date before merging\" box in the rule",
+        "Uncheck \"Require branches to be up to date before merging\" in the rule",
         "Uncheck \"Require status checks to pass before merging\" in the rule",
         "Enable \"Require signed commits\" in the branch rule"
       ],
-      "correct_index": 0,
+      "correct_index": 1,
       "correct_answer_es": null,
       "correct_answer_en": null,
       "explanation_es": "Con la casilla sin marcar la comprobación es \"loose\": la rama no tiene que estar al día con la base, así que hay menos compilaciones, aunque las comprobaciones pueden fallar después de fusionar. Desmarcar las comprobaciones requeridas elimina toda restricción.",
@@ -116,18 +116,18 @@
       "question_es": "Te preocupa que alguien añada contenido sin revisar a un pull request ya aprobado. ¿Qué ajuste de protección de rama invalida la aprobación cuando se suben commits que cambian el diff?",
       "question_en": "You worry that someone could add unreviewed content to an already approved pull request. Which branch protection setting invalidates the approval when commits that change the diff are pushed?",
       "options_es": [
+        "Descartar aprobaciones obsoletas al subir commits",
         "Exigir un historial lineal",
         "Exigir la resolución de todas las conversaciones abiertas",
-        "Exigir commits firmados",
-        "Descartar aprobaciones obsoletas al subir commits"
+        "Exigir commits firmados"
       ],
       "options_en": [
+        "Dismiss stale approvals on new commits",
         "Require linear history",
         "Require all open conversations to be resolved first",
-        "Require signed commits",
-        "Dismiss stale approvals on new commits"
+        "Require signed commits"
       ],
-      "correct_index": 3,
+      "correct_index": 0,
       "correct_answer_es": null,
       "correct_answer_en": null,
       "explanation_es": "Con esa opción, si el diff cambia respecto al aprobado, la revisión aprobatoria se descarta como obsoleta y hay que aprobar de nuevo antes de fusionar.",

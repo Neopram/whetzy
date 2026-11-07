@@ -9,17 +9,17 @@
       "question_en": "A repository requires the `test` check on `main`, but two different workflows define a job named `test` and some pull requests end up blocked with ambiguous results. Which fix does the documentation point to?",
       "options_es": [
         "Añadir más revisores aprobadores a la regla de protección",
+        "Dar nombres de job únicos",
         "Activar la opción de historial lineal en la regla de la rama",
-        "Mover ambos jobs al mismo archivo de workflow existente",
-        "Dar nombres de job únicos"
+        "Mover ambos jobs al mismo archivo de workflow existente"
       ],
       "options_en": [
         "Add more approving reviewers to the protection rule",
+        "Give jobs unique names",
         "Turn on the linear history option in the branch rule",
-        "Move both jobs into the same existing workflow file",
-        "Give jobs unique names"
+        "Move both jobs into the same existing workflow file"
       ],
-      "correct_index": 3,
+      "correct_index": 1,
       "correct_answer_es": null,
       "correct_answer_en": null,
       "explanation_es": "Con checks requeridos, los nombres de job deben ser únicos entre workflows; repetirlos genera resultados ambiguos que pueden impedir la fusión.",
@@ -35,18 +35,18 @@
       "question_es": "Una persona con permisos de administrador empuja directamente a una rama con una regla de protección recién creada con los valores iniciales. Quieres que la regla también la obligue a ella. ¿Qué ajustas?",
       "question_en": "A person with admin permissions pushes straight to a branch that has a freshly created protection rule with initial settings. You want the rule to bind them too. What do you adjust?",
       "options_es": [
-        "Activar «Do not allow bypassing»",
         "Subir a dos las aprobaciones requeridas en la regla",
+        "Activar «Do not allow bypassing»",
         "Añadir un check de estado más a la lista de requeridos",
         "Cambiar el patrón de nombre de la regla a `*` para todas"
       ],
       "options_en": [
-        "Enable \"Do not allow bypassing\"",
         "Raise the required approvals to two in the rule",
+        "Enable \"Do not allow bypassing\"",
         "Add one more status check to the list of required ones",
         "Change the rule's name pattern to `*` to cover all"
       ],
-      "correct_index": 0,
+      "correct_index": 1,
       "correct_answer_es": null,
       "correct_answer_en": null,
       "explanation_es": "Las restricciones no se aplican a administradores salvo que se active la opción de no permitir saltarse los ajustes.",
@@ -86,25 +86,25 @@
       "skill_id": "sk190306",
       "type": "mcq",
       "difficulty_tier": "medium",
-      "question_es": "Un equipo con mucho tráfico de PRs quiere evitar reconstruir cada rama cada vez que otro fusiona, y acepta que un check pueda fallar tras fusionar. ¿Qué configuración de checks requeridos encaja?",
-      "question_en": "A team with heavy PR traffic wants to avoid rebuilding every branch each time someone else merges, and accepts that a check may fail after merging. Which required-check setup fits?",
+      "question_es": "¿Qué protección de rama automatiza las fusiones de PRs en una rama concurrida para que cambios incompatibles entre sí nunca la rompan?",
+      "question_en": "Which branch protection automates PR merges into a busy branch so that incompatible changes can never break it?",
       "options_es": [
-        "Marcar «Require branches to be up to date before merging» en la regla",
-        "Dejar sin marcar «Require branches to be up to date»",
-        "Desmarcar «Require status checks to pass before merging» por completo",
-        "Marcar «Require conversation resolution before merging» en la regla"
+        "Require linear history",
+        "Require merge queue",
+        "Require signed commits",
+        "Require conversation resolution before merging"
       ],
       "options_en": [
-        "Check \"Require branches to be up to date before merging\" in the rule",
-        "Leave \"Require branches to be up to date\" unchecked",
-        "Uncheck \"Require status checks to pass before merging\" entirely",
-        "Check \"Require conversation resolution before merging\" in the rule"
+        "Require linear history",
+        "Require merge queue",
+        "Require signed commits",
+        "Require conversation resolution before merging"
       ],
       "correct_index": 1,
       "correct_answer_es": null,
       "correct_answer_en": null,
-      "explanation_es": "El modo «loose» exige menos builds porque no obliga a actualizar la rama; el riesgo es un fallo posterior a la fusión. Desactivar los checks por completo elimina toda restricción.",
-      "explanation_en": "The loose mode needs fewer builds because the branch need not be updated; the risk is a failure after merging. Disabling checks entirely removes all restriction.",
+      "explanation_es": "La cola de fusión automatiza las fusiones en una rama concurrida y evita que cambios incompatibles la rompan, sin que el autor tenga que actualizar su rama ni esperar los checks antes de intentar fusionar.",
+      "explanation_en": "A merge queue automates merges into a busy branch and keeps incompatible changes from breaking it, without the author having to update their branch and wait for checks before trying to merge.",
       "source": "GitHub Docs, about-protected-branches (https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches)",
       "expected_time_ms": 25000
     },
@@ -112,26 +112,26 @@
       "id": "q190306005",
       "skill_id": "sk190306",
       "type": "mcq",
-      "difficulty_tier": "hard",
-      "question_es": "Te preocupa que alguien añada contenido sin revisar a un PR ya aprobado. Comparas descartar aprobaciones obsoletas con exigir la aprobación del último push por otra persona. ¿Qué opción es más segura ante ese riesgo?",
-      "question_en": "You worry someone could add unreviewed content to an already approved PR. You compare dismissing stale approvals with requiring approval of the latest push from someone else. Which option is safer against that risk?",
+      "difficulty_tier": "medium",
+      "question_es": "Una rama exige commits firmados y una colaboradora empuja un commit sin firmar. ¿Qué debe hacer para poder publicarlo?",
+      "question_en": "A branch requires signed commits and a collaborator pushes an unsigned commit. What must they do to publish it?",
       "options_es": [
-        "Exigir aprobación del último push, porque conserva las aprobaciones antiguas",
-        "Ninguna: ambas ofrecen exactamente la misma garantía",
-        "Restringir quién puede descartar revisiones",
-        "Descartar las aprobaciones obsoletas al llegar commits nuevos"
+        "Pedir a un administrador que desactive la protección durante ese push",
+        "Añadir un commit de fusión encima que sí esté firmado",
+        "Reescribir el commit con rebase para incluir una firma verificada y empujar con force push",
+        "Marcar la opción «Require linear history» en la regla"
       ],
       "options_en": [
-        "Require approval of the latest push, because it keeps old approvals",
-        "Neither: both give exactly the same guarantee",
-        "Restrict who can dismiss reviews",
-        "Dismiss stale approvals when new commits arrive"
+        "Ask an admin to turn protection off for that push",
+        "Add a signed merge commit on top of it",
+        "Rebase the commit to include a verified signature and force push it",
+        "Enable \"Require linear history\" in the rule"
       ],
-      "correct_index": 3,
+      "correct_index": 2,
       "correct_answer_es": null,
       "correct_answer_en": null,
-      "explanation_es": "Con la aprobación del último push las revisiones obsoletas no se descartan, así que el PR sigue aprobado; descartarlas es más seguro frente al «secuestro» del PR.",
-      "explanation_en": "With latest-push approval stale reviews are not dismissed, so the PR stays approved; dismissing them is safer against PR hijacking.",
+      "explanation_es": "Con la firma obligatoria hay que rehacer el commit con rebase para que lleve una firma verificada y después empujar con force push.",
+      "explanation_en": "With required signing, the commit has to be rebased to carry a verified signature and then force pushed.",
       "source": "GitHub Docs, about-protected-branches (https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches)",
       "expected_time_ms": 25000
     },
@@ -202,16 +202,16 @@
       "id": "q190306009",
       "skill_id": "sk190306",
       "type": "fill_blank",
-      "difficulty_tier": "medium",
-      "question_es": "Con «Require linear history», los PR solo pueden fusionarse con squash merge o con ___ merge.",
-      "question_en": "With \"Require linear history\", PRs can only be merged using a squash merge or a ___ merge.",
+      "difficulty_tier": "easy",
+      "question_es": "Al exigir la firma de commits en una rama, solo se pueden empujar commits firmados y ___.",
+      "question_en": "When commit signing is required on a branch, only commits that are signed and ___ can be pushed.",
       "options_es": null,
       "options_en": null,
       "correct_index": null,
-      "correct_answer_es": "rebase",
-      "correct_answer_en": "rebase",
-      "explanation_es": "El historial lineal impide commits de fusión, de modo que quedan squash y rebase.",
-      "explanation_en": "Linear history forbids merge commits, leaving squash and rebase.",
+      "correct_answer_es": "verificados",
+      "correct_answer_en": "verified",
+      "explanation_es": "La rama solo admite commits firmados y verificados, tanto de personas como de bots.",
+      "explanation_en": "The branch only accepts signed and verified commits, from contributors and bots alike.",
       "source": "GitHub Docs, about-protected-branches (https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches)",
       "expected_time_ms": 30000
     },

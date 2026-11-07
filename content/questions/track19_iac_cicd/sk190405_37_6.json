@@ -10,16 +10,16 @@
       "options_es": [
         "4",
         "6",
-        "8",
-        "12"
+        "12",
+        "8"
       ],
       "options_en": [
         "4",
         "6",
-        "8",
-        "12"
+        "12",
+        "8"
       ],
-      "correct_index": 2,
+      "correct_index": 3,
       "correct_answer_es": null,
       "correct_answer_en": null,
       "explanation_es": "Se crea un job por cada combinación posible de las variables: 4 versiones por 2 sistemas operativos dan 8 jobs.",
@@ -118,16 +118,16 @@
       "options_es": [
         "Se cancelan todos los jobs en curso y en cola",
         "Se cancelan solo los jobs en cola, no los que ya corren",
-        "Los demás jobs no se ven afectados",
-        "El workflow se reinicia desde el primer job de la matriz"
+        "El workflow se reinicia desde el primer job de la matriz",
+        "Los demás jobs no se ven afectados"
       ],
       "options_en": [
         "All in-progress and queued jobs are cancelled",
         "Only queued jobs are cancelled, not those already running",
-        "The other jobs are not affected",
-        "The workflow restarts from the first job of the matrix"
+        "The workflow restarts from the first job of the matrix",
+        "The other jobs are not affected"
       ],
-      "correct_index": 2,
+      "correct_index": 3,
       "correct_answer_es": null,
       "correct_answer_en": null,
       "explanation_es": "Ese job tiene `continue-on-error: true` (por `experimental: true`), así que su fallo no afecta al resto. Si fallara uno con `continue-on-error: false`, `fail-fast` cancelaría los demás.",

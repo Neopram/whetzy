@@ -10,16 +10,16 @@
       "options_es": [
         "`for_each = var.enable_cache ? 1 : 0`",
         "`count = var.enable_cache == 1`",
-        "`count = var.enable_cache ? 1 : 0`",
-        "`count = if var.enable_cache then 1`"
+        "`count = if var.enable_cache then 1`",
+        "`count = var.enable_cache ? 1 : 0`"
       ],
       "options_en": [
         "`for_each = var.enable_cache ? 1 : 0`",
         "`count = var.enable_cache == 1`",
-        "`count = var.enable_cache ? 1 : 0`",
-        "`count = if var.enable_cache then 1`"
+        "`count = if var.enable_cache then 1`",
+        "`count = var.enable_cache ? 1 : 0`"
       ],
-      "correct_index": 2,
+      "correct_index": 3,
       "correct_answer_es": null,
       "correct_answer_en": null,
       "explanation_es": "La expresión condicional `condicion ? valor_si_true : valor_si_false` dentro de `count` produce 1 instancia si la condición se cumple y 0 si no. Las otras opciones no son un condicional, comparan un booleano con un número o usan `for_each` en lugar de `count`.",
@@ -35,16 +35,16 @@
       "question_es": "Tienes `var.list` con nombres y necesitas un objeto cuyas claves sean los nombres originales y cuyos valores sean esos nombres en mayúsculas. ¿Qué expresión sirve?",
       "question_en": "You have `var.list` containing names and need an object whose keys are the original names and whose values are those names uppercased. Which expression works?",
       "options_es": [
-        "`[ for s in var.list : s => upper(s) ]",
+        "`[ for s in var.list : s => upper(s) ]`",
         "`{ for i, s in var.list : upper(s) => i }`",
         "`{ for s in var.list : s => upper(s) }`",
-        "`[ for s in var.list : upper(s) ]"
+        "`[ for s in var.list : upper(s) ]`"
       ],
       "options_en": [
-        "`[ for s in var.list : s => upper(s) ]",
+        "`[ for s in var.list : s => upper(s) ]`",
         "`{ for i, s in var.list : upper(s) => i }`",
         "`{ for s in var.list : s => upper(s) }`",
-        "`[ for s in var.list : upper(s) ]"
+        "`[ for s in var.list : upper(s) ]`"
       ],
       "correct_index": 2,
       "correct_answer_es": null,
@@ -62,18 +62,18 @@
       "question_es": "Un recurso admite varios bloques anidados `setting { ... }` y su número depende de una variable. ¿Por qué una expresión `for` no basta y se usa un bloque `dynamic`?",
       "question_en": "A resource accepts several nested `setting { ... }` blocks and their number depends on a variable. Why is a `for` expression not enough, and a `dynamic` block used instead?",
       "options_es": [
+        "Porque `for` crea valores, no bloques; `dynamic` sí",
         "Porque `for` solo funciona con mapas y nunca con listas de valores",
         "Porque `dynamic` es siempre más rápido de evaluar que una expresión `for`",
-        "Porque `for` no puede escribirse dentro de ningún bloque de recurso",
-        "Porque `for` crea valores, no bloques; `dynamic` sí"
+        "Porque `for` no puede escribirse dentro de ningún bloque de recurso"
       ],
       "options_en": [
+        "Because `for` builds values, not blocks; `dynamic` does",
         "Because `for` only works with maps and never with lists of values",
         "Because `dynamic` is always quicker to evaluate than a `for` expression",
-        "Because `for` cannot be written inside any resource block at all",
-        "Because `for` builds values, not blocks; `dynamic` does"
+        "Because `for` cannot be written inside any resource block at all"
       ],
-      "correct_index": 3,
+      "correct_index": 0,
       "correct_answer_es": null,
       "correct_answer_en": null,
       "explanation_es": "Las expresiones `for` producen valores complejos que se asignan a argumentos; los bloques anidados son literales y solo `dynamic` puede generarlos a partir de una colección.",
@@ -91,16 +91,16 @@
       "options_es": [
         "Funciona siempre que `for_each` reciba un mapa y no un conjunto de valores",
         "Funciona si se declara `iterator` de forma explícita en el bloque dinámico",
-        "Funciona únicamente dentro de bloques `provider`, no en recursos normales",
-        "No es posible: `lifecycle` queda fuera de lo que `dynamic` construye"
+        "No es posible: `lifecycle` queda fuera de lo que `dynamic` construye",
+        "Funciona únicamente dentro de bloques `provider`, no en recursos normales"
       ],
       "options_en": [
         "It works as long as `for_each` receives a map and not a set of values",
         "It works if `iterator` is declared explicitly in the dynamic block",
-        "It works only inside `provider` blocks, not inside ordinary resources",
-        "It is not possible: `lifecycle` is outside what `dynamic` can build"
+        "It is not possible: `lifecycle` is outside what `dynamic` can build",
+        "It works only inside `provider` blocks, not inside ordinary resources"
       ],
-      "correct_index": 3,
+      "correct_index": 2,
       "correct_answer_es": null,
       "correct_answer_en": null,
       "explanation_es": "Terraform procesa los meta-argumentos antes, cuando aún no es seguro evaluar expresiones, así que `dynamic` solo construye bloques propios del objeto configurado; `lifecycle` queda fuera.",
@@ -117,17 +117,17 @@
       "question_en": "A module receives `var.website_setting`, a single object defaulting to `null`, and uses `dynamic \"website\" { for_each = var.website_setting[*] ... }`. What happens when the caller leaves the value unset?",
       "options_es": [
         "Un error, porque `[*]` rechaza cualquier valor que no sea una lista",
+        "Ningún bloque: `[*]` convierte `null` en una tupla vacía",
         "Un bloque `website` con todos sus atributos vacíos o sin definir",
-        "Un bloque `website` con los valores por defecto del proveedor de nube",
-        "Ningún bloque: `[*]` convierte `null` en una tupla vacía"
+        "Un bloque `website` con los valores por defecto del proveedor de nube"
       ],
       "options_en": [
         "An error, because `[*]` rejects any value that is not a list",
+        "No block: `[*]` turns `null` into an empty tuple",
         "One `website` block with all of its attributes empty or unset",
-        "One `website` block with the cloud provider's default values",
-        "No block: `[*]` turns `null` into an empty tuple"
+        "One `website` block with the cloud provider's default values"
       ],
-      "correct_index": 3,
+      "correct_index": 1,
       "correct_answer_es": null,
       "correct_answer_en": null,
       "explanation_es": "Aplicado a un valor que no es lista, conjunto ni tupla, el splat lo envuelve en una tupla de un elemento; si es `null`, devuelve una tupla vacía. Así `dynamic` genera cero bloques o uno.",
@@ -153,8 +153,8 @@
       "correct_index": 0,
       "correct_answer_es": null,
       "correct_answer_en": null,
-      "explanation_es": "Es cierto: el símbolo de expansión `...` (tres puntos ASCII) convierte una lista o tupla en argumentos individuales, y solo existe en llamadas a funciones.",
-      "explanation_en": "True: the expansion symbol `...` (three ASCII periods) turns a list or tuple into individual arguments, and it exists only in function calls.",
+      "explanation_es": "Es cierto: el símbolo de expansión `...` (tres puntos ASCII) convierte una lista o tupla en argumentos individuales, y esta expansión solo está disponible en llamadas a funciones.",
+      "explanation_en": "True: the expansion symbol `...` (three ASCII periods) turns a list or tuple into individual arguments, and this expansion is only available in function calls.",
       "source": "Terraform Documentation, function-calls (https://developer.hashicorp.com/terraform/language/expressions/function-calls)",
       "expected_time_ms": 15000
     },
