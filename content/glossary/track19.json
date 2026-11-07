@@ -94,5 +94,165 @@
     "definition_en": "A cryptographically signed claim that establishes a build's provenance and links the artifact to its workflow, repository and commit.",
     "skill_id": "sk190506",
     "track_id": "track19"
+  },
+  {
+    "term_es": "Plan de ejecución",
+    "term_en": "Execution plan",
+    "definition_es": "Vista previa de los cambios que Terraform haría en la infraestructura, obtenida al comparar la configuración con el estado actual. Permite revisarlos antes de aplicarlos.",
+    "definition_en": "A preview of the changes Terraform would make to your infrastructure, produced by comparing the configuration with the current state. It lets you review them before applying.",
+    "skill_id": "sk190101",
+    "track_id": "track19"
+  },
+  {
+    "term_es": "Argumento",
+    "term_en": "Argument",
+    "definition_es": "Construcción básica de la sintaxis de Terraform que asigna un valor a un nombre, con la forma nombre = expresión. Se escribe dentro de un bloque.",
+    "definition_en": "A basic construct of Terraform syntax that gives a name a value, written as name = expression. It appears inside a block.",
+    "skill_id": "sk190102",
+    "track_id": "track19"
+  },
+  {
+    "term_es": "Archivo de estado",
+    "term_en": "State file",
+    "definition_es": "Archivo, por defecto terraform.tfstate, donde Terraform registra qué objeto real corresponde a cada recurso declarado. No debe editarse a mano.",
+    "definition_en": "The file, terraform.tfstate by default, where Terraform records which real object corresponds to each declared resource. It should not be edited by hand.",
+    "skill_id": "sk190103",
+    "track_id": "track19"
+  },
+  {
+    "term_es": "Alias de proveedor",
+    "term_en": "Provider alias",
+    "definition_es": "Identificador único que permite definir varias configuraciones del mismo proveedor dentro de un proyecto de Terraform.",
+    "definition_en": "A unique identifier that lets you define several configurations of the same provider within one Terraform project.",
+    "skill_id": "sk190104",
+    "track_id": "track19"
+  },
+  {
+    "term_es": "Módulo raíz",
+    "term_en": "Root module",
+    "definition_es": "Es la configuración que vive en el directorio principal de un workspace y que invoca a los módulos hijos mediante bloques module. Terraform añade los recursos de esos hijos y los gestiona junto con los suyos.",
+    "definition_en": "The configuration sitting in a workspace's top-level directory, which calls child modules through module blocks. Terraform adds the children's resources and manages them together with its own.",
+    "skill_id": "sk190201",
+    "track_id": "track19"
+  },
+  {
+    "term_es": "Workspace default",
+    "term_en": "Default workspace",
+    "definition_es": "Es el workspace con el que arranca todo directorio de trabajo inicializado en la CLI. Mientras no cambies con select, los comandos operan sobre su estado.",
+    "definition_en": "The workspace every initialized CLI working directory begins with. Until you switch using select, commands act on its state data.",
+    "skill_id": "sk190202",
+    "track_id": "track19"
+  },
+  {
+    "term_es": "Bloqueo de estado",
+    "term_en": "State locking",
+    "definition_es": "Es la capacidad de algunos backends de impedir que dos operaciones modifiquen el estado a la vez, evitando conflictos e incoherencias entre personas que colaboran.",
+    "definition_en": "The ability of some backends to stop two operations from changing state simultaneously, preventing conflicts and inconsistencies among collaborating people.",
+    "skill_id": "sk190203",
+    "track_id": "track19"
+  },
+  {
+    "term_es": "Modo solo refresco",
+    "term_en": "Refresh-only mode",
+    "definition_es": "Es un modo de plan y apply que actualiza el estado para reflejar los objetos reales sin tocarlos. Permite revisar y confirmar la deriva detectada antes de guardarla.",
+    "definition_en": "A plan and apply mode that updates state to reflect the real objects without changing them. It lets you review and confirm detected drift before it is recorded.",
+    "skill_id": "sk190204",
+    "track_id": "track19"
+  },
+  {
+    "term_es": "Job (trabajo)",
+    "term_en": "Job",
+    "definition_es": "Conjunto de pasos de un workflow que se ejecutan en el mismo runner; por defecto los jobs no tienen dependencias y corren en paralelo, y un job con dependencia espera a que termine aquel del que depende.",
+    "definition_en": "A set of steps in a workflow that run on the same runner; by default jobs have no dependencies and run in parallel, and a job with a dependency waits for the job it depends on to finish.",
+    "skill_id": "sk190301",
+    "track_id": "track19"
+  },
+  {
+    "term_es": "Artefacto de workflow",
+    "term_en": "Workflow artifact",
+    "definition_es": "Archivo o conjunto de archivos producidos durante la ejecución de un workflow, que permiten conservar datos tras terminar un job y compartirlos con otro job del mismo workflow.",
+    "definition_en": "A file or collection of files produced during a workflow run, which lets you keep data after a job has completed and share it with another job in the same workflow.",
+    "skill_id": "sk190302",
+    "track_id": "track19"
+  },
+  {
+    "term_es": "Regla de protección de entorno",
+    "term_en": "Environment protection rule",
+    "definition_es": "Condición configurada en un entorno de despliegue, como exigir aprobación o limitar las ramas que lo activan, que debe cumplirse antes de que un job que lo referencia se envíe a un runner.",
+    "definition_en": "A condition configured on a deployment environment, such as requiring approval or restricting which branches can trigger it, that must pass before a job referencing the environment is sent to a runner.",
+    "skill_id": "sk190303",
+    "track_id": "track19"
+  },
+  {
+    "term_es": "Caché de herramientas (tools cache)",
+    "term_en": "Tools cache",
+    "definition_es": "Almacén en cada runner del que la acción setup-node toma una versión concreta de Node.js y añade sus binarios al PATH, lo que da un comportamiento consistente entre runners y versiones.",
+    "definition_en": "A store on each runner from which the setup-node action takes a specific Node.js version and adds its binaries to the PATH, giving consistent behavior across runners and versions.",
+    "skill_id": "sk190304",
+    "track_id": "track19"
+  },
+  {
+    "term_es": "Disparador de flujo (`on`)",
+    "term_en": "Workflow trigger (`on`)",
+    "definition_es": "Clave `on` del archivo de flujo de trabajo que define qué eventos hacen que este se ejecute, ya sea uno o varios, o una programación horaria. También permite limitar la ejecución a ciertos archivos, etiquetas o ramas.",
+    "definition_en": "The `on` key of a workflow file, which defines which events cause the workflow to run, whether one, several, or a time schedule. It can also restrict runs to specific files, tags, or branches.",
+    "skill_id": "sk190401",
+    "track_id": "track19"
+  },
+  {
+    "term_es": "Flujo de trabajo reutilizable",
+    "term_en": "Reusable workflow",
+    "definition_es": "Flujo de trabajo diseñado para que otro lo llame, en lugar de copiar y pegar su lógica. El que llama se denomina flujo llamador y el invocado, flujo llamado; así se evita la duplicación y se facilita el mantenimiento.",
+    "definition_en": "A workflow designed to be called by another one instead of copying and pasting its logic. The one that calls is the caller workflow and the one invoked is the called workflow, which avoids duplication and eases maintenance.",
+    "skill_id": "sk190402",
+    "track_id": "track19"
+  },
+  {
+    "term_es": "Imagen del runner",
+    "term_en": "Runner image",
+    "definition_es": "Imagen de máquina virtual con el sistema operativo y las herramientas preinstaladas que usa un runner alojado por GitHub. GitHub mantiene su propio conjunto de imágenes para los runners estándar.",
+    "definition_en": "A virtual machine image with the operating system and preinstalled tools used by a GitHub-hosted runner. GitHub maintains its own set of images for the standard runners.",
+    "skill_id": "sk190403",
+    "track_id": "track19"
+  },
+  {
+    "term_es": "Secreto de organización",
+    "term_en": "Organization-level secret",
+    "definition_es": "Secreto definido a nivel de organización que se comparte entre varios repositorios, lo que evita duplicarlo. Una directiva permite limitar su acceso a todos los repositorios, solo a los privados o a una lista concreta.",
+    "definition_en": "A secret defined at the organization level and shared across multiple repositories, which avoids duplicating it. A policy can limit access to all repositories, only private ones, or a specified list.",
+    "skill_id": "sk190404",
+    "track_id": "track19"
+  },
+  {
+    "term_es": "Grupo de concurrencia (`concurrency`)",
+    "term_en": "Concurrency group (`concurrency`)",
+    "definition_es": "Mecanismo que garantiza que solo se ejecute a la vez un trabajo o flujo del mismo grupo. En los despliegues permite que un entorno tenga como máximo un despliegue en curso y uno pendiente.",
+    "definition_en": "A mechanism that ensures only one job or workflow in the same group runs at a time. In deployments it lets an environment have at most one deployment in progress and one pending.",
+    "skill_id": "sk190501",
+    "track_id": "track19"
+  },
+  {
+    "term_es": "Configuración en vivo (live configuration)",
+    "term_en": "Live object configuration",
+    "definition_es": "Valores de configuración de un objeto tal como los observa el clúster de Kubernetes, guardados en su almacenamiento (normalmente etcd). Es el estado real, distinto de los archivos de configuración declarados en el control de versiones.",
+    "definition_en": "The configuration values of an object as observed by the Kubernetes cluster, kept in its storage (typically etcd). It is the actual state, distinct from the declared configuration files held in source control.",
+    "skill_id": "sk190502",
+    "track_id": "track19"
+  },
+  {
+    "term_es": "Métricas de rendimiento de Actions",
+    "term_en": "Actions performance metrics",
+    "definition_es": "Indicadores centrados en la eficiencia y fiabilidad de los flujos y trabajos, como los tiempos de ejecución, los tiempos en cola y las tasas de fallo. Sirven para detectar cuellos de botella, trabajos lentos o flujos que fallan a menudo.",
+    "definition_en": "Indicators focused on the efficiency and reliability of workflows and jobs, such as job run times, queue times, and failure rates. They help identify bottlenecks, slow jobs, or frequently failing workflows.",
+    "skill_id": "sk190503",
+    "track_id": "track19"
+  },
+  {
+    "term_es": "Inyección de scripts",
+    "term_en": "Script injection",
+    "definition_es": "Ataque en el que una entrada no confiable, como un título de incidencia o un nombre de rama, llega a un flujo de trabajo y se interpreta como código que se ejecuta en el ejecutor. Se mitiga tratando esos valores de contexto como datos peligrosos.",
+    "definition_en": "An attack in which untrusted input, such as an issue title or a branch name, reaches a workflow and is interpreted as code executed on the runner. It is mitigated by treating those context values as potentially dangerous data.",
+    "skill_id": "sk190504",
+    "track_id": "track19"
   }
 ]
