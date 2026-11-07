@@ -1,0 +1,924 @@
+{
+  "questions": [
+    {
+      "id": "q260121_001",
+      "skill_id": "sk260121",
+      "type": "multiple_choice",
+      "question_es": "Ejecutas `git reset --mixed HEAD~1`. ¿Qué ocurre con los archivos de trabajo y con lo que estaba preparado?",
+      "question_en": "You run `git reset --mixed HEAD~1`. What happens to your working files and to what was staged?",
+      "options_es": [
+        "Los archivos no cambian y ya no queda nada preparado para confirmar",
+        "Los archivos no cambian y lo preparado se mantiene tal cual estaba antes",
+        "Los archivos pasan a la versión anterior y el índice queda vacío",
+        "Los archivos pasan a la versión anterior y lo preparado se conserva"
+      ],
+      "options_en": [
+        "Files stay unchanged and nothing remains staged for the next commit",
+        "Files stay unchanged and the staged changes remain exactly as before",
+        "Files revert to the older version and the index ends up empty",
+        "Files revert to the older version and the staged changes remain"
+      ],
+      "correct_index": 0,
+      "explanation_es": "El modo `--mixed` mueve `HEAD` y alinea el índice con el nuevo `HEAD`, así que nada queda preparado, pero no toca los archivos del directorio de trabajo. Dejar índice y archivos intactos es `--soft`; reescribir también los archivos es `--hard`.",
+      "explanation_en": "The `--mixed` mode moves `HEAD` and makes the index match the new `HEAD`, so nothing stays staged, but it leaves the working directory files alone. Keeping both index and files untouched is `--soft`; rewriting the files as well is `--hard`.",
+      "source": "git-reset — https://git-scm.com/docs/git-reset"
+    },
+    {
+      "id": "q260121_002",
+      "skill_id": "sk260121",
+      "type": "multiple_choice",
+      "question_es": "Hiciste `git pull` y la fusión se completó sin conflictos, pero tenías cambios locales sin confirmar. Al revisar el resultado decides deshacer la fusión sin perder esos cambios locales. ¿Qué comando usas?",
+      "question_en": "You ran `git pull` and the merge completed cleanly, but you had uncommitted local changes. After reviewing the result you want to undo the merge without losing those local changes. Which command do you use?",
+      "options_es": [
+        "git reset --hard ORIG_HEAD",
+        "git reset --merge ORIG_HEAD",
+        "git restore --source=ORIG_HEAD .",
+        "git reset --hard HEAD"
+      ],
+      "options_en": [
+        "git reset --hard ORIG_HEAD",
+        "git reset --merge ORIG_HEAD",
+        "git restore --source=ORIG_HEAD .",
+        "git reset --hard HEAD"
+      ],
+      "correct_index": 1,
+      "explanation_es": "`ORIG_HEAD` guarda la punta anterior de la rama y `--merge` retrocede hasta ella conservando los cambios locales. `--hard` los descartaría, y `git reset --hard HEAD` ni siquiera deshace la fusión ya hecha.",
+      "explanation_en": "`ORIG_HEAD` holds the branch tip from before the pull, and `--merge` goes back to it while preserving local changes. `--hard` would throw them away, and `git reset --hard HEAD` does not even undo the completed merge.",
+      "source": "git-reset — https://git-scm.com/docs/git-reset"
+    },
+    {
+      "id": "q260121_003",
+      "skill_id": "sk260121",
+      "type": "multiple_choice",
+      "question_es": "Vas a ejecutar `git revert <commit>` sobre un commit defectuoso. ¿Qué exige este comando antes de empezar?",
+      "question_en": "You are about to run `git revert <commit>` on a faulty commit. What does the command require before it starts?",
+      "options_es": [
+        "Que los cambios del commit defectuoso estén ya preparados en el índice",
+        "Que estés en una rama distinta de la que contiene el commit defectuoso",
+        "Que el directorio de trabajo no tenga modificaciones sobre `HEAD`",
+        "Que hayas descargado antes lo último del remoto con `git fetch`"
+      ],
+      "options_en": [
+        "The faulty commit's changes must already be staged in the index",
+        "You must be on a different branch than the one holding that commit",
+        "The working tree must have no modifications compared with `HEAD`",
+        "You must have fetched the latest remote changes with `git fetch` first"
+      ],
+      "correct_index": 2,
+      "explanation_es": "`git revert` registra commits nuevos que invierten los anteriores y para ello necesita un directorio de trabajo limpio, sin cambios respecto a `HEAD`. No pide preparar nada, cambiar de rama ni hacer fetch.",
+      "explanation_en": "`git revert` records new commits that invert earlier ones, and to do so it needs a clean working tree with no changes relative to `HEAD`. It asks for no staging, no branch switch and no fetch.",
+      "source": "git-revert — https://git-scm.com/docs/git-revert"
+    },
+    {
+      "id": "q260121_004",
+      "skill_id": "sk260121",
+      "type": "multiple_choice",
+      "question_es": "¿Qué efecto tiene ejecutar `git revert -n HEAD~2`?",
+      "question_en": "What is the effect of running `git revert -n HEAD~2`?",
+      "options_es": [
+        "Crea el commit de reversión y abre el editor para escribir el mensaje",
+        "Borra ese commit del historial y conserva sus cambios preparados",
+        "Solo muestra en pantalla el parche inverso sin modificar ningún archivo",
+        "Aplica la inversión a los archivos y al índice sin crear el commit"
+      ],
+      "options_en": [
+        "It creates the revert commit and opens the editor for its message",
+        "It removes that commit from history and keeps its changes staged",
+        "It only prints the inverse patch on screen without touching any file",
+        "It applies the inversion to files and index without making a commit"
+      ],
+      "correct_index": 3,
+      "explanation_es": "Con `-n` (`--no-commit`) la inversión se aplica al directorio de trabajo y al índice, pero no se crea ningún commit; así puedes acumular varias reversiones y confirmarlas juntas. Crear el commit y abrir el editor es el comportamiento normal, sin esta opción.",
+      "explanation_en": "With `-n` (`--no-commit`) the inversion is applied to the working tree and the index, but no commit is created, so you can pile up several reverts and commit them together. Creating the commit and opening the editor is the normal behavior without this option.",
+      "source": "git-revert — https://git-scm.com/docs/git-revert"
+    },
+    {
+      "id": "q260121_005",
+      "skill_id": "sk260121",
+      "type": "multiple_choice",
+      "question_es": "Ejecutas `git restore main.c` sin ninguna otra opción. ¿Qué ocurre?",
+      "question_en": "You run `git restore main.c` with no other options. What happens?",
+      "options_es": [
+        "El índice recibe la versión que hay en `HEAD` y el archivo del disco no se toca",
+        "El archivo del disco recupera la versión del índice; el índice no cambia",
+        "El archivo del disco y el índice reciben ambos la versión que hay en `HEAD`",
+        "`HEAD` retrocede un commit y el archivo queda como estaba antes"
+      ],
+      "options_en": [
+        "The index receives the version from `HEAD` and the file on disk is left alone",
+        "The file on disk returns to the index version and the index is untouched",
+        "Both the file on disk and the index receive the version held in `HEAD`",
+        "`HEAD` moves back one commit and the file is left as it was before"
+      ],
+      "correct_index": 1,
+      "explanation_es": "Sin `--staged` ni `--worktree`, el destino por defecto es el directorio de trabajo y el origen es el índice. Actuar solo sobre el índice, tomando `HEAD`, requiere `--staged`.",
+      "explanation_en": "With neither `--staged` nor `--worktree`, the default target is the working tree and the source is the index. Acting only on the index, taking from `HEAD`, requires `--staged`.",
+      "source": "git-restore — https://git-scm.com/docs/git-restore"
+    },
+    {
+      "id": "q260121_006",
+      "skill_id": "sk260121",
+      "type": "multiple_choice",
+      "question_es": "Confirmaste un cambio en `branch1`, seguiste editando y creaste `branch2` desde ahí. Quieres que `branch2` deje de incluir ese commit y conservar tus ediciones pendientes. Una etiqueta `start` marca el punto anterior al commit. ¿Qué comando usas?",
+      "question_en": "You committed a change on `branch1`, kept editing and created `branch2` from there. You want `branch2` to stop including that commit while keeping your pending edits. A tag `start` marks the point before the commit. Which command do you use?",
+      "options_es": [
+        "git reset --hard start",
+        "git revert start",
+        "git reset --keep start",
+        "git restore --source=start ."
+      ],
+      "options_en": [
+        "git reset --hard start",
+        "git revert start",
+        "git reset --keep start",
+        "git restore --source=start ."
+      ],
+      "correct_index": 2,
+      "explanation_es": "`git reset --keep start` retira el commit no deseado de la rama y mantiene los cambios del directorio de trabajo. `--hard` descartaría las ediciones, `revert` añadiría otro commit en vez de quitar el primero y `restore` no mueve la rama.",
+      "explanation_en": "`git reset --keep start` removes the unwanted commit from the branch while keeping the working tree changes. `--hard` would discard the edits, `revert` would add another commit instead of removing the first, and `restore` does not move the branch.",
+      "source": "git-reset — https://git-scm.com/docs/git-reset"
+    },
+    {
+      "id": "q260121_007",
+      "skill_id": "sk260121",
+      "type": "multiple_choice",
+      "question_es": "Hiciste tres commits en `master` antes de tiempo. Quieres que `master` los pierda, pero seguir trabajándolos en una rama `topic/wip`. ¿Qué secuencia lo logra?",
+      "question_en": "You made three commits on `master` too early. You want `master` to lose them but keep working on them in a `topic/wip` branch. Which sequence does it?",
+      "options_es": [
+        "`git reset --hard HEAD~3`, luego `git branch topic/wip` y `git switch topic/wip`",
+        "`git switch -c topic/wip`, luego `git reset --hard HEAD~3` y `git switch master`",
+        "`git branch topic/wip`, `git switch topic/wip` y `git switch master`",
+        "`git branch topic/wip`, `git reset --hard HEAD~3` y `git switch topic/wip`"
+      ],
+      "options_en": [
+        "`git reset --hard HEAD~3`, then `git branch topic/wip` and `git switch topic/wip`",
+        "`git switch -c topic/wip`, then `git reset --hard HEAD~3` and `git switch master`",
+        "`git branch topic/wip`, `git switch topic/wip` and `git switch master`",
+        "`git branch topic/wip`, `git reset --hard HEAD~3` and `git switch topic/wip`"
+      ],
+      "correct_index": 3,
+      "explanation_es": "Primero se crea `topic/wip` en el `HEAD` actual para que apunte a los tres commits, luego se retrocede `master` con `--hard` y por último se cambia a la rama nueva. Si se retrocede antes de crearla, los commits quedan sin rama que los guarde.",
+      "explanation_en": "First `topic/wip` is created at the current `HEAD` so it points at the three commits, then `master` is rewound with `--hard`, and finally you switch to the new branch. If you rewind before creating it, no branch keeps those commits.",
+      "source": "git-reset — https://git-scm.com/docs/git-reset"
+    },
+    {
+      "id": "q260121_008",
+      "skill_id": "sk260121",
+      "type": "multiple_choice",
+      "question_es": "Para dividir el último commit en varios, ejecutas `git reset -N HEAD^` antes de `git add -p`. ¿Para qué sirve `-N` en ese paso?",
+      "question_en": "To split the last commit into several, you run `git reset -N HEAD^` before `git add -p`. What is `-N` for at that step?",
+      "options_es": [
+        "Para que `git add -p` siga viendo los archivos nuevos del commit deshecho",
+        "Para que el reset no pida confirmación ni muestre mensajes de progreso",
+        "Para recuperar el mensaje del commit original y reutilizarlo en el siguiente",
+        "Para borrar del disco los archivos nuevos que añadió el commit deshecho"
+      ],
+      "options_en": [
+        "So new files from the undone commit still show up in `git add -p`",
+        "So the reset asks for no confirmation and prints no progress messages",
+        "So the original commit message is recovered and reused in the next one",
+        "So the new files the undone commit added are deleted from disk"
+      ],
+      "correct_index": 0,
+      "explanation_es": "`-N` marca esas rutas como intención de añadir, de modo que el modo parche las encuentra aunque el commit original ya no exista. No gestiona confirmaciones, mensajes ni borrado de archivos.",
+      "explanation_en": "`-N` marks those paths as intent-to-add, so patch mode can find them even though the original commit is gone. It has nothing to do with confirmations, messages or deleting files.",
+      "source": "git-reset — https://git-scm.com/docs/git-reset"
+    },
+    {
+      "id": "q260121_009",
+      "skill_id": "sk260121",
+      "type": "multiple_choice",
+      "question_es": "Tienes ediciones sin preparar en `config.py`, y el último commit también modificó `config.py`. Ejecutas `git reset --keep HEAD~1`. ¿Qué resultado cabe esperar?",
+      "question_en": "You have unstaged edits in `config.py`, and the last commit also modified `config.py`. You run `git reset --keep HEAD~1`. What outcome should you expect?",
+      "options_es": [
+        "Tus ediciones se aplican sobre la versión anterior del archivo y el reset prosigue",
+        "El archivo queda en la versión anterior y tus ediciones se descartan sin aviso",
+        "Git rechaza el reset y deja intactos el commit, el índice y todas tus ediciones",
+        "El archivo queda marcado como conflicto sin resolver tras terminar el reset"
+      ],
+      "options_en": [
+        "Your edits are applied onto the older file version and the reset carries on",
+        "The file ends up at the older version and your edits are dropped without warning",
+        "Git refuses the reset and leaves the commit, the index and your edits intact",
+        "The file is left marked as an unresolved conflict once the reset completes"
+      ],
+      "correct_index": 2,
+      "explanation_es": "`--keep` se niega a actuar cuando hay a la vez cambios entre el directorio de trabajo y `HEAD`, y entre `HEAD` y el destino, porque podrían chocar. En ese caso el reset se rechaza sin tocar nada.",
+      "explanation_en": "`--keep` refuses to run when your edits touch a file that differs between `HEAD` and the target, since the two sets of changes could clash. The reset is rejected and nothing is modified.",
+      "source": "git-reset — https://git-scm.com/docs/git-reset"
+    },
+    {
+      "id": "q260121_010",
+      "skill_id": "sk260121",
+      "type": "multiple_choice",
+      "question_es": "Quieres traer a tu directorio de trabajo el `Makefile` tal como estaba dos commits atrás en `master`, sin tocar el resto de archivos. ¿Qué comando usas?",
+      "question_en": "You want to bring the `Makefile` into your working tree exactly as it was two commits back on `master`, without touching other files. Which command do you use?",
+      "options_es": [
+        "git restore Makefile",
+        "git restore --source master~2 Makefile",
+        "git restore --staged Makefile",
+        "git restore --source=HEAD --staged Makefile"
+      ],
+      "options_en": [
+        "git restore Makefile",
+        "git restore --source master~2 Makefile",
+        "git restore --staged Makefile",
+        "git restore --source=HEAD --staged Makefile"
+      ],
+      "correct_index": 1,
+      "explanation_es": "`--source` permite elegir otro commit como origen, y `master~2` es el segundo anterior a la punta. Sin `--source` el origen es el índice, y con `--staged` solo se modifica el índice, no el directorio de trabajo.",
+      "explanation_en": "`--source` lets you pick another commit as the origin, and `master~2` is two before the tip. Without `--source` the origin is the index, and with `--staged` only the index changes, not the working tree.",
+      "source": "git-restore — https://git-scm.com/docs/git-restore"
+    },
+    {
+      "id": "q260122_001",
+      "skill_id": "sk260122",
+      "type": "multiple_choice",
+      "question_es": "Si `A` es un commit de fusión, ¿qué comando muestra el mismo diff combinado que `git diff A A^@`?",
+      "question_en": "If `A` is a merge commit, which command prints the same combined diff as `git diff A A^@`?",
+      "options_es": [
+        "git diff A^ A",
+        "git show A",
+        "git log A",
+        "git log -p A^@"
+      ],
+      "options_en": [
+        "git diff A^ A",
+        "git show A",
+        "git log A",
+        "git log -p A^@"
+      ],
+      "correct_index": 1,
+      "explanation_es": "Con un commit de fusión, `git show A` produce el mismo diff combinado que `git diff A A^@`. Los otros comandos no dan ese resultado.",
+      "explanation_en": "`git show A` produces the same combined diff as `git diff A A^@` when A is a merge commit; the other commands do not.",
+      "source": "git-diff — https://git-scm.com/docs/git-diff"
+    },
+    {
+      "id": "q260122_002",
+      "skill_id": "sk260122",
+      "type": "multiple_choice",
+      "question_es": "Estás en una fusión con conflictos de texto. ¿Qué comando muestra solo las ediciones que has hecho hasta ahora para resolverlos?",
+      "question_en": "You are in the middle of a merge with textual conflicts. Which command shows only the edits you have made so far to resolve them?",
+      "options_es": [
+        "git diff HEAD",
+        "git diff --cached",
+        "git diff AUTO_MERGE",
+        "git diff --name-status"
+      ],
+      "options_en": [
+        "git diff HEAD",
+        "git diff --cached",
+        "git diff AUTO_MERGE",
+        "git diff --name-status"
+      ],
+      "correct_index": 2,
+      "explanation_es": "La referencia `AUTO_MERGE` apunta al árbol que escribe la estrategia `ort` al encontrar conflictos; compararlo con el árbol de trabajo enseña lo que has cambiado para resolverlos.",
+      "explanation_en": "The `AUTO_MERGE` ref points to the tree the `ort` strategy writes when it hits conflicts; comparing it with the working tree reveals what you changed to resolve them.",
+      "source": "git-diff — https://git-scm.com/docs/git-diff"
+    },
+    {
+      "id": "q260122_003",
+      "skill_id": "sk260122",
+      "type": "multiple_choice",
+      "question_es": "Al comparar el árbol de trabajo con el índice, ¿qué hace `git diff -0` con las entradas sin fusionar?",
+      "question_en": "Comparing the working tree to the index, what does `git diff -0` do with unmerged entries?",
+      "options_es": [
+        "Las compara con la versión base (etapa 1)",
+        "Las compara con nuestra rama (etapa 2)",
+        "Las compara con la rama entrante (etapa 3)",
+        "Solo escribe «Unmerged» y omite su diff"
+      ],
+      "options_en": [
+        "It compares them with the base version (stage #1)",
+        "It compares them with our branch (stage #2)",
+        "It compares them with their branch (stage #3)",
+        "It prints just `Unmerged` and skips their diff"
+      ],
+      "correct_index": 3,
+      "explanation_es": "`-0` omite el diff de las entradas sin fusionar y solo indica «Unmerged». Las comparaciones con las etapas 1, 2 y 3 son de `-1`, `-2` y `-3`.",
+      "explanation_en": "`-0` drops the diff for unmerged entries and only reports `Unmerged`. Comparing against stages 1, 2 and 3 belongs to `-1`, `-2` and `-3`.",
+      "source": "git-diff — https://git-scm.com/docs/git-diff"
+    },
+    {
+      "id": "q260122_004",
+      "skill_id": "sk260122",
+      "type": "multiple_choice",
+      "question_es": "¿A qué comando equivale `git diff A...B`?",
+      "question_en": "Which command is equivalent to `git diff A...B`?",
+      "options_es": [
+        "git diff $(git merge-base A HEAD) B",
+        "git diff $(git merge-base A B) B",
+        "git diff $(git merge-base A B) HEAD",
+        "git diff $(git merge-base A B)"
+      ],
+      "options_en": [
+        "git diff $(git merge-base A HEAD) B",
+        "git diff $(git merge-base A B) B",
+        "git diff $(git merge-base A B) HEAD",
+        "git diff $(git merge-base A B)"
+      ],
+      "correct_index": 1,
+      "explanation_es": "La forma de tres puntos parte del ancestro común de A y B y llega hasta B, que es justo lo que expresa `git merge-base A B` como origen.",
+      "explanation_en": "The three-dot form starts at the common ancestor of A and B and ends at B, which is exactly what `git merge-base A B` supplies as the starting side.",
+      "source": "git-diff — https://git-scm.com/docs/git-diff"
+    },
+    {
+      "id": "q260122_005",
+      "skill_id": "sk260122",
+      "type": "multiple_choice",
+      "question_es": "Ejecutas `git diff` con dos archivos situados fuera de cualquier árbol de trabajo de Git, sin más opciones. ¿Qué ocurre?",
+      "question_en": "You run `git diff` on two files that live outside any Git working tree, with no other options. What happens?",
+      "options_es": [
+        "Git falla porque ambas rutas deben pertenecer a un repositorio",
+        "Git compara el índice con HEAD para esas dos rutas",
+        "Git compara los dos archivos del disco, como con `--no-index`",
+        "Git lista solo los nombres, como con `--name-status`"
+      ],
+      "options_en": [
+        "Git fails because both paths must belong to a repository",
+        "Git compares the index with HEAD for those two paths",
+        "Git compares the two files on disk, like `--no-index`",
+        "Git lists only the file names, as `--name-status` does"
+      ],
+      "correct_index": 2,
+      "explanation_es": "Fuera de un árbol de trabajo de Git se puede omitir `--no-index`: el comando compara las dos rutas del sistema de archivos.",
+      "explanation_en": "Outside a Git working tree you can leave out `--no-index`: the command compares the two paths on the filesystem anyway.",
+      "source": "git-diff — https://git-scm.com/docs/git-diff"
+    },
+    {
+      "id": "q260122_006",
+      "skill_id": "sk260122",
+      "type": "multiple_choice",
+      "question_es": "En un repositorio recién creado, sin commits (HEAD no existe), ¿qué muestra `git diff --cached` si no indicas commit?",
+      "question_en": "In a brand-new repository with no commits (HEAD does not exist), what does `git diff --cached` show when you give no commit?",
+      "options_es": [
+        "Un error, porque no existe commit contra el que comparar",
+        "Nada, porque la comparación exige un HEAD ya existente",
+        "Solo los archivos modificados después de prepararlos",
+        "Todos los cambios que ya están preparados en el índice"
+      ],
+      "options_en": [
+        "An error, because there is no commit to compare against",
+        "Nothing, because the comparison requires an existing HEAD",
+        "Only the files edited after they were staged",
+        "Every change that is currently staged in the index"
+      ],
+      "correct_index": 3,
+      "explanation_es": "Normalmente `--cached` compara con `HEAD`, pero si este no existe y no das commit, enseña todos los cambios preparados.",
+      "explanation_en": "Normally `--cached` compares against `HEAD`, but when that does not exist and no commit is given, it lists all staged changes.",
+      "source": "git-diff — https://git-scm.com/docs/git-diff"
+    },
+    {
+      "id": "q260122_007",
+      "skill_id": "sk260122",
+      "type": "multiple_choice",
+      "question_es": "¿Qué variante de `git diff` muestra lo que registraría `git commit -a`?",
+      "question_en": "Which `git diff` form shows what `git commit -a` would record?",
+      "options_es": [
+        "git diff HEAD",
+        "git diff",
+        "git diff --cached",
+        "git diff HEAD^ HEAD"
+      ],
+      "options_en": [
+        "git diff HEAD",
+        "git diff",
+        "git diff --cached",
+        "git diff HEAD^ HEAD"
+      ],
+      "correct_index": 0,
+      "explanation_es": "`git diff HEAD` compara el árbol de trabajo con el último commit, justo lo que guardaría `git commit -a`. `--cached` solo refleja lo ya preparado.",
+      "explanation_en": "`git diff HEAD` compares the working tree with the last commit, which is what `git commit -a` would store. `--cached` only reflects what is already staged.",
+      "source": "git-diff — https://git-scm.com/docs/git-diff"
+    },
+    {
+      "id": "q260122_008",
+      "skill_id": "sk260122",
+      "type": "multiple_choice",
+      "question_es": "¿Qué lista `git diff --diff-filter=MRC`?",
+      "question_en": "What does `git diff --diff-filter=MRC` list?",
+      "options_es": [
+        "Solo archivos añadidos o eliminados, ocultando todos los demás cambios",
+        "Solo los nombres de los archivos, sin el cuerpo del diff",
+        "Modificados, renombrados y copiados; no añadidos ni borrados",
+        "Todos los cambios, gastando más esfuerzo en buscar copias"
+      ],
+      "options_en": [
+        "Only added or deleted files, hiding every other kind of change",
+        "Only the file names, without the diff body",
+        "Modified, renamed and copied; adds and deletes excluded",
+        "Every change, with extra effort spent finding copies"
+      ],
+      "correct_index": 2,
+      "explanation_es": "Las letras M, R y C filtran modificaciones, renombrados y copias. Los nombres sin cuerpo son de `--name-status`; buscar copias con esfuerzo extra es `--find-copies-harder`.",
+      "explanation_en": "The letters M, R and C filter for modifications, renames and copies. Names without a body come from `--name-status`; extra effort finding copies is `--find-copies-harder`.",
+      "source": "git-diff — https://git-scm.com/docs/git-diff"
+    },
+    {
+      "id": "q260122_009",
+      "skill_id": "sk260122",
+      "type": "multiple_choice",
+      "question_es": "Las opciones `-1`, `-2` y `-3` comparan contra etapas del índice. ¿Cuándo tiene el índice esas etapas?",
+      "question_en": "The `-1`, `-2` and `-3` options compare against index stages. When does the index hold those stages?",
+      "options_es": [
+        "En cualquier archivo cambiado tras el último commit",
+        "Solo en entradas sin fusionar, durante un conflicto",
+        "Únicamente después de ejecutar `git add` sobre el archivo",
+        "En cualquier repositorio con más de una rama"
+      ],
+      "options_en": [
+        "For any file changed since the last commit",
+        "Only for unmerged entries, during a conflict",
+        "Only after `git add` has been run on the file",
+        "In any repository that has more than one branch"
+      ],
+      "correct_index": 1,
+      "explanation_es": "Las etapas 1, 2 y 3 existen solo para entradas sin fusionar, es decir, mientras se resuelven conflictos.",
+      "explanation_en": "Stages 1, 2 and 3 exist only for unmerged entries, that is, while conflicts are being resolved.",
+      "source": "git-diff — https://git-scm.com/docs/git-diff"
+    },
+    {
+      "id": "q260122_010",
+      "skill_id": "sk260122",
+      "type": "multiple_choice",
+      "question_es": "¿Qué compara `git diff <blob> <blob>`?",
+      "question_en": "What does `git diff <blob> <blob>` compare?",
+      "options_es": [
+        "El texto sin procesar de dos objetos blob guardados",
+        "Las puntas de las dos ramas cuyos nombres se indican",
+        "Las versiones preparada y sin preparar de dos archivos",
+        "Dos commits, tomando su base de fusión como origen"
+      ],
+      "options_en": [
+        "The unprocessed text of two stored blob objects",
+        "The tips of the two branches whose names are given",
+        "The staged and unstaged versions of two files",
+        "Two commits, using their merge base as the starting side"
+      ],
+      "correct_index": 0,
+      "explanation_es": "Esta forma enseña las diferencias entre el contenido en bruto de dos objetos blob, no entre ramas ni entre commits.",
+      "explanation_en": "This form shows differences between the raw content of two blob objects, not between branches or commits.",
+      "source": "git-diff — https://git-scm.com/docs/git-diff"
+    },
+    {
+      "id": "q260123_001",
+      "skill_id": "sk260123",
+      "type": "multiple_choice",
+      "question_es": "Tienes cambios preparados para un commit posterior, pero quieres enmendar el último commit sin incluirlos. ¿Qué combinación lo consigue?",
+      "question_en": "You have changes staged for a later commit, but you want to amend the last commit without including them. Which combination does that?",
+      "options_es": [
+        "`--amend --include`, que incluye antes las rutas indicadas en el commit",
+        "`--amend --reset-author`, que renueva la fecha del autor",
+        "`--amend --only`, que deja fuera los cambios ya preparados",
+        "`--amend --allow-empty`, que deja vacío el commit nuevo"
+      ],
+      "options_en": [
+        "`--amend --include`, which stages the given paths before it commits them",
+        "`--amend --reset-author`, which renews the author date",
+        "`--amend --only`, which leaves the changes already staged out of it",
+        "`--amend --allow-empty`, which makes the new commit empty"
+      ],
+      "correct_index": 2,
+      "explanation_es": "Combinada con `--amend`, la opción `--only` hace que no haga falta indicar rutas y que se ignore lo que ya está preparado en el índice. `--include` añade más contenido, `--reset-author` solo cambia la autoría y `--allow-empty` permite un commit sin cambios.",
+      "explanation_en": "Paired with `--amend`, `--only` needs no paths and ignores whatever is already in the index. `--include` adds more content, `--reset-author` only changes authorship, and `--allow-empty` merely permits a commit with no changes.",
+      "source": "git-commit — https://git-scm.com/docs/git-commit"
+    },
+    {
+      "id": "q260123_002",
+      "skill_id": "sk260123",
+      "type": "multiple_choice",
+      "question_es": "¿Qué registra `git commit --fixup=reword:<commit>` una vez que `git rebase --autosquash` lo aplica?",
+      "question_en": "What does `git commit --fixup=reword:<commit>` record once `git rebase --autosquash` applies it?",
+      "options_es": [
+        "Los cambios preparados, añadidos al commit objetivo con su mensaje intacto",
+        "Los cambios preparados y además un mensaje reescrito para el objetivo",
+        "Los cambios preparados más un commit fixup! separado con su propio mensaje",
+        "Solo un mensaje nuevo para el objetivo, sin mirar nada de lo preparado"
+      ],
+      "options_en": [
+        "The staged changes, folded into the target commit with its message untouched",
+        "The staged changes plus a rewritten message for the target commit",
+        "The staged changes plus a separate fixup! commit with its own message",
+        "Only a new message for the target commit, ignoring whatever is staged"
+      ],
+      "correct_index": 3,
+      "explanation_es": "`reword` equivale a `amend` con `--only`: genera un commit \"amend!\" con solo mensaje, que sustituye el del objetivo sin tocar su contenido.",
+      "explanation_en": "`--fixup=reword:` is shorthand for `--fixup=amend: --only`: the \"amend!\" commit carries only a message and ignores whatever is in the index.",
+      "source": "git-commit — https://git-scm.com/docs/git-commit"
+    },
+    {
+      "id": "q260123_003",
+      "skill_id": "sk260123",
+      "type": "multiple_choice",
+      "question_es": "Añades `--force-if-includes` a un `git push --force-with-lease` sin valor esperado. ¿Qué comprueba además antes de forzar la actualización?",
+      "question_en": "You add `--force-if-includes` to a `git push --force-with-lease` that has no expected value. What extra check does it make before forcing the update?",
+      "options_es": [
+        "Que tu rama local sea más reciente que la remota, según las fechas de commit",
+        "Que la punta del seguimiento remoto sea alcanzable desde el reflog local",
+        "Que cada commit de submódulo esté disponible en algún remoto del submódulo",
+        "Que el push vaya firmado con GPG y el servidor acepte firmas de push"
+      ],
+      "options_en": [
+        "That your local branch is newer than the remote one, by commit dates",
+        "That the remote-tracking tip is reachable from your branch's reflog",
+        "That every submodule commit is present on some remote of the submodule",
+        "That the push is GPG-signed and the server supports signed pushes"
+      ],
+      "correct_index": 1,
+      "explanation_es": "La opción verifica que la punta de la referencia de seguimiento remoto aparezca entre las entradas del reflog de la rama local, lo que indica que esas novedades ya se integraron; si no, rechaza el push forzado. Las fechas, los submódulos y las firmas pertenecen a otras opciones.",
+      "explanation_en": "The option verifies that the remote-tracking ref's tip shows up in the local branch's reflog entries, meaning those updates were already integrated; otherwise the forced push is rejected. Dates, submodules and signatures belong to other options.",
+      "source": "git-push — https://git-scm.com/docs/git-push"
+    },
+    {
+      "id": "q260123_004",
+      "skill_id": "sk260123",
+      "type": "multiple_choice",
+      "question_es": "Quieres reescribir el último commit omitiendo únicamente el hook `post-rewrite`. ¿Qué opción de `git commit` usas?",
+      "question_en": "You want to amend the last commit while bypassing only the `post-rewrite` hook. Which `git commit` option do you use?",
+      "options_es": [
+        "`--no-verify`",
+        "`--no-edit`",
+        "`--no-post-rewrite`",
+        "`--allow-empty-message`"
+      ],
+      "options_en": [
+        "`--no-verify`",
+        "`--no-edit`",
+        "`--no-post-rewrite`",
+        "`--allow-empty-message`"
+      ],
+      "correct_index": 2,
+      "explanation_es": "`--no-post-rewrite` es la opción dedicada a omitir el hook `post-rewrite`; las demás no se describen con ese fin.",
+      "explanation_en": "`--no-post-rewrite` is the option dedicated to bypassing the `post-rewrite` hook; the others are not described as doing that.",
+      "source": "git-commit — https://git-scm.com/docs/git-commit"
+    },
+    {
+      "id": "q260123_005",
+      "skill_id": "sk260123",
+      "type": "multiple_choice",
+      "question_es": "Ejecutas `git push --force-with-lease=main:3f2a9c1 origin main`. ¿Qué condición debe cumplirse para que el servidor acepte la actualización?",
+      "question_en": "You run `git push --force-with-lease=main:3f2a9c1 origin main`. What must hold for the update to be accepted?",
+      "options_es": [
+        "Que `origin/main`, tu rama de seguimiento, apunte a 3f2a9c1",
+        "Que 3f2a9c1 descienda del valor actual de `main` en el remoto",
+        "Que nadie haya subido ninguna rama desde tu último fetch",
+        "Que `main` en el remoto apunte justo ahora al commit 3f2a9c1"
+      ],
+      "options_en": [
+        "That `origin/main`, your tracking branch, points at 3f2a9c1",
+        "That 3f2a9c1 descends from the current value of the remote `main`",
+        "That nobody has pushed any branch since your last fetch",
+        "That the remote `main` currently points at commit 3f2a9c1"
+      ],
+      "correct_index": 3,
+      "explanation_es": "Con la forma `<rama>:<esperado>` el valor esperado se da explícitamente y se compara con la rama remota real, no con tu rama de seguimiento.",
+      "explanation_en": "With the `<refname>:<expect>` form the expected value is stated explicitly and compared with the real remote ref, not with your tracking branch.",
+      "source": "git-push — https://git-scm.com/docs/git-push"
+    },
+    {
+      "id": "q260123_006",
+      "skill_id": "sk260123",
+      "type": "multiple_choice",
+      "question_es": "En la secuencia `git fetch`, `git tag base master`, `git rebase -i master`, `git push --force-with-lease=master:base master:master`, ¿para qué sirve la etiqueta `base`?",
+      "question_en": "In the sequence `git fetch`, `git tag base master`, `git rebase -i master`, `git push --force-with-lease=master:base master:master`, what is the `base` tag for?",
+      "options_es": [
+        "Fija la versión remota que viste y aceptas pisar, aunque un fetch mueva el seguimiento",
+        "Da nombre a la rama nueva del remoto que recibirá los commits reescritos tras el rebase",
+        "Indica al push que envíe únicamente los commits posteriores a la etiqueta del rebase",
+        "Convierte el push en un `--force` a secas, que ya no comprueba qué hay en el remoto"
+      ],
+      "options_en": [
+        "It pins the remote version you saw and will overwrite, even if a fetch moves tracking",
+        "It names the new remote branch that will receive the rewritten commits after the rebase",
+        "It tells the push to send only the commits made after the tag was created",
+        "It turns the push into a plain `--force` that no longer checks the remote value"
+      ],
+      "correct_index": 0,
+      "explanation_es": "La etiqueta fija el valor remoto esperado; por eso el push sigue siendo seguro aunque `origin/master` se actualice en segundo plano.",
+      "explanation_en": "The tag pins the expected remote value, so the push stays safe even when `origin/master` is updated in the background.",
+      "source": "git-push — https://git-scm.com/docs/git-push"
+    },
+    {
+      "id": "q260123_007",
+      "skill_id": "sk260123",
+      "type": "multiple_choice",
+      "question_es": "Subiste el commit A, lo reemplazaste con `git commit --amend` por B y ahora `git push` se rechaza. ¿Por qué?",
+      "question_en": "You pushed commit A, replaced it with B using `git commit --amend`, and now a plain `git push` is refused. Why?",
+      "options_es": [
+        "B no tiene commit padre y el remoto no puede enlazarlo",
+        "Amend deja el commit marcado como protegido hasta hacer fetch",
+        "B no desciende de A, por lo que aceptarlo haría perder A",
+        "B es más antiguo que A y el remoto solo acepta fechas nuevas"
+      ],
+      "options_en": [
+        "B has no parent commit, so the remote cannot attach it",
+        "Amending leaves the commit protected until a fetch is run",
+        "B does not descend from A, so accepting it would lose A",
+        "B is older than A, and the remote only takes newer dates"
+      ],
+      "correct_index": 2,
+      "explanation_es": "B sustituye a A en lugar de continuar desde A; es una actualización que no es avance rápido y por eso pierde historia.",
+      "explanation_en": "B replaces A instead of continuing from it, so the update is not a fast-forward and would lose history.",
+      "source": "git-push — https://git-scm.com/docs/git-push"
+    },
+    {
+      "id": "q260123_008",
+      "skill_id": "sk260123",
+      "type": "multiple_choice",
+      "question_es": "Un cron ejecuta `git fetch origin` cada hora en tu repositorio. ¿Por qué eso debilita un `git push --force-with-lease` sin valor esperado?",
+      "question_en": "A cron job runs `git fetch origin` hourly in your repository. Why does that weaken a `git push --force-with-lease` given without an expected value?",
+      "options_es": [
+        "El fetch reescribe la historia remota y el permiso caduca antes",
+        "El fetch mueve la rama de seguimiento y el push da por visto lo no revisado",
+        "El fetch borra la rama local que el push iba a sobrescribir",
+        "El fetch bloquea la referencia remota, y el push espera a que termine el bloqueo"
+      ],
+      "options_en": [
+        "The fetch rewrites remote history, so the lease expires early",
+        "The fetch moves tracking, so the push treats unseen work as seen",
+        "The fetch deletes the local branch the push was about to overwrite",
+        "The fetch locks the remote ref, so the push waits until it finishes"
+      ],
+      "correct_index": 1,
+      "explanation_es": "Sin valor explícito, el lease se compara con la rama de seguimiento; si un proceso la actualiza, deja de proteger los cambios ajenos.",
+      "explanation_en": "Without an explicit value, the lease is checked against the tracking branch; if a process refreshes it, others' changes are no longer protected.",
+      "source": "git-push — https://git-scm.com/docs/git-push"
+    },
+    {
+      "id": "q260123_009",
+      "skill_id": "sk260123",
+      "type": "multiple_choice",
+      "question_es": "Con historias divergentes, ejecutas `git push origin +dev:master`. ¿Qué pasa con los commits que `master` tenía antes en el origen?",
+      "question_en": "With diverged histories you run `git push origin +dev:master`. What happens to the commits `master` previously held on the origin?",
+      "options_es": [
+        "Quedan sin nombre de rama, inalcanzables, y `git gc` puede borrarlos",
+        "Git crea una rama nueva automática en el origen que los conserva",
+        "Se fusionan en `dev` antes de aplicar el push",
+        "Permanecen en `master` debajo de los commits de `dev`, como en un merge"
+      ],
+      "options_en": [
+        "They lose a branch name, become unreachable, and `git gc` can drop them",
+        "Git automatically creates a new branch on the origin that keeps them safe",
+        "They are merged into `dev` before the push is applied",
+        "They stay on `master` beneath the commits from `dev`, as a merge would keep them"
+      ],
+      "correct_index": 0,
+      "explanation_es": "Al permitir la actualización sin avance rápido, los commits antiguos quedan sin referencia y un `git gc` en el origen los puede borrar.",
+      "explanation_en": "Allowing the non-fast-forward update leaves the old commits unreferenced, so a `git gc` on the origin can delete them.",
+      "source": "git-push — https://git-scm.com/docs/git-push"
+    },
+    {
+      "id": "q260123_010",
+      "skill_id": "sk260123",
+      "type": "multiple_choice",
+      "question_es": "Tu configuración usa `push.default=matching` y solo quieres forzar `master`. ¿Qué comando limita la fuerza a esa rama?",
+      "question_en": "Your setup uses `push.default=matching` and you want to force only `master`. Which command limits the force to that branch?",
+      "options_es": [
+        "`git push -f origin`",
+        "`git push origin +master`",
+        "`git push --mirror origin`",
+        "`git push --force --all origin`"
+      ],
+      "options_en": [
+        "`git push -f origin`",
+        "`git push origin +master`",
+        "`git push --mirror origin`",
+        "`git push --force --all origin`"
+      ],
+      "correct_index": 1,
+      "explanation_es": "`--force` se aplica a todas las refs que se envían; con `matching` puede pisar otras ramas. El `+` delante del refspec fuerza solo esa.",
+      "explanation_en": "`--force` applies to every ref being pushed, so with `matching` it can overwrite other branches; a leading `+` on the refspec forces just that one.",
+      "source": "git-push — https://git-scm.com/docs/git-push"
+    },
+    {
+      "id": "q260124_001",
+      "skill_id": "sk260124",
+      "type": "multiple_choice",
+      "question_es": "Ejecutas `git tag v1.2 -m \"primera estable\"` sin `-a`, `-s` ni `-u`. ¿Qué se crea?",
+      "question_en": "You run `git tag v1.2 -m \"first stable\"` without `-a`, `-s` or `-u`. What gets created?",
+      "options_es": [
+        "Una etiqueta ligera, y el texto de `-m` se descarta",
+        "Un error, porque `-m` solo se admite junto con `-a`",
+        "Una etiqueta firmada con la clave de firma habitual del usuario",
+        "Un objeto de etiqueta anotada que guarda el mensaje dado"
+      ],
+      "options_en": [
+        "A lightweight tag, and the text given to `-m` is dropped",
+        "An error, since `-m` is only accepted together with `-a`",
+        "A signed tag made with the usual signing key",
+        "An annotated tag object that stores the given message"
+      ],
+      "correct_index": 3,
+      "explanation_es": "Pasar `-m` (o `-F`) equivale a pedir `-a` cuando no hay `-a`, `-s` ni `-u`, así que Git crea un objeto de etiqueta anotada con ese mensaje. No hay firma, porque esta exige `-s` o `-u`.",
+      "explanation_en": "Giving `-m` (or `-F`) amounts to asking for `-a` when none of `-a`, `-s` or `-u` is present, so Git builds an annotated tag object holding that message. Nothing is signed, since that needs `-s` or `-u`.",
+      "source": "git-tag — https://git-scm.com/docs/git-tag"
+    },
+    {
+      "id": "q260124_002",
+      "skill_id": "sk260124",
+      "type": "multiple_choice",
+      "question_es": "¿Qué describe mejor una etiqueta ligera (lightweight)?",
+      "question_en": "Which statement best describes a lightweight tag?",
+      "options_es": [
+        "Un objeto con autor de la etiqueta, fecha y mensaje propios",
+        "Un nombre que apunta a un objeto, normalmente un commit",
+        "Un objeto que lleva además una firma criptográfica",
+        "Una referencia parecida a una rama que avanza con cada commit"
+      ],
+      "options_en": [
+        "A tag object holding the tagger, a date and a message",
+        "A bare name that points at an object, normally a commit",
+        "A tag object that also carries a cryptographic signature",
+        "A branch-like reference that advances with each new commit"
+      ],
+      "correct_index": 1,
+      "explanation_es": "La etiqueta ligera es únicamente un nombre para un objeto. Los datos de quien etiqueta, la fecha, el mensaje y la firma pertenecen a las etiquetas anotadas, y una etiqueta no avanza con los commits.",
+      "explanation_en": "A lightweight tag is only a label for an object. The tagger, date, message and signature belong to annotated tags, and a tag does not advance as commits are added.",
+      "source": "git-tag — https://git-scm.com/docs/git-tag"
+    },
+    {
+      "id": "q260124_003",
+      "skill_id": "sk260124",
+      "type": "multiple_choice",
+      "question_es": "Ejecutas `git tag --contains` sin indicar ningún commit. ¿Qué etiquetas se listan?",
+      "question_en": "You run `git tag --contains` without naming a commit. Which tags are listed?",
+      "options_es": [
+        "Solo las que apuntan directamente al commit de HEAD",
+        "Todas las del repositorio, porque no se nombró ningún commit",
+        "Solo aquellas cuyo historial incluye el commit de HEAD",
+        "Solo las creadas después de que se hiciera el commit de HEAD"
+      ],
+      "options_en": [
+        "Only tags pointing directly at the commit in HEAD",
+        "Every tag stored in the repository, as no commit was named",
+        "Only tags whose history includes the commit in HEAD",
+        "Only tags created after the commit in HEAD was made"
+      ],
+      "correct_index": 2,
+      "explanation_es": "Sin argumento, `--contains` toma HEAD y muestra las etiquetas que contienen ese commit. Las que apuntan exactamente a un objeto se obtienen con `--points-at`.",
+      "explanation_en": "With no argument, `--contains` falls back to HEAD and shows the tags that contain that commit. Tags aimed exactly at one object come from `--points-at` instead.",
+      "source": "git-tag — https://git-scm.com/docs/git-tag"
+    },
+    {
+      "id": "q260124_004",
+      "skill_id": "sk260124",
+      "type": "multiple_choice",
+      "question_es": "Quieres las etiquetas ordenadas por versión, de la más nueva a la más antigua (v2.0.0, v1.10.0, v1.9.0). ¿Qué comando sirve?",
+      "question_en": "You want tags ordered by version, newest first (v2.0.0, then v1.10.0, then v1.9.0). Which command does it?",
+      "options_es": [
+        "git tag --sort=version:refname",
+        "git tag --sort=-refname --column",
+        "git tag -i --sort=refname -l \"v*\"",
+        "git tag --sort=-version:refname"
+      ],
+      "options_en": [
+        "git tag --sort=version:refname",
+        "git tag --sort=-refname --column",
+        "git tag -i --sort=refname -l \"v*\"",
+        "git tag --sort=-version:refname"
+      ],
+      "correct_index": 3,
+      "explanation_es": "`version:refname` trata los nombres como versiones y el prefijo `-` invierte el orden. Sin `version:`, el orden alfabético compara carácter a carácter y pone v1.10.0 antes que v1.9.0; sin `-`, la lista saldría de menor a mayor.",
+      "explanation_en": "`version:refname` reads tag names as versions and the `-` prefix reverses the order. Without `version:`, alphabetical order compares character by character and puts v1.10.0 before v1.9.0; without `-`, the list runs oldest to newest.",
+      "source": "git-tag — https://git-scm.com/docs/git-tag"
+    },
+    {
+      "id": "q260124_005",
+      "skill_id": "sk260124",
+      "type": "multiple_choice",
+      "question_es": "Quieres que Git guarde el mensaje de la etiqueta exactamente como lo escribiste, sin quitar líneas en blanco ni comentarios. ¿Qué opción usas?",
+      "question_en": "You want Git to store the tag message exactly as typed, without trimming blank lines or comment lines. Which option do you use?",
+      "options_es": [
+        "--cleanup=verbatim",
+        "--cleanup=whitespace",
+        "--cleanup=strip",
+        "--create-reflog"
+      ],
+      "options_en": [
+        "--cleanup=verbatim",
+        "--cleanup=whitespace",
+        "--cleanup=strip",
+        "--create-reflog"
+      ],
+      "correct_index": 0,
+      "explanation_es": "`verbatim` no modifica el mensaje. `whitespace` solo recorta líneas en blanco de los extremos y `strip`, el modo habitual, quita además los comentarios. `--create-reflog` no tiene relación con el mensaje.",
+      "explanation_en": "`verbatim` leaves the message untouched. `whitespace` only trims blank lines at the ends, and `strip`, the usual mode, also drops comments. `--create-reflog` has nothing to do with the message.",
+      "source": "git-tag — https://git-scm.com/docs/git-tag"
+    },
+    {
+      "id": "q260124_006",
+      "skill_id": "sk260124",
+      "type": "multiple_choice",
+      "question_es": "¿Qué relación hay entre la fecha de un release de GitHub y la de la etiqueta en que se basa?",
+      "question_en": "How does the date of a GitHub release relate to the date of the tag it is built on?",
+      "options_es": [
+        "Coinciden, porque publicar un release reescribe la etiqueta con la hora actual",
+        "Coinciden, porque GitHub copia la fecha del commit etiquetado",
+        "Pueden diferir, porque etiqueta y release se crean en momentos distintos",
+        "Solo difieren en las prereleases, cuya etiqueta se crea más tarde"
+      ],
+      "options_en": [
+        "They match, since publishing a release rewrites the tag using the current clock time",
+        "They match, because GitHub copies the release date from the tagged commit",
+        "They can differ, since the tag and the release may be made at separate moments",
+        "They differ only for prereleases, whose tag is created later than the release"
+      ],
+      "correct_index": 2,
+      "explanation_es": "Un release se apoya en una etiqueta, pero ambos pueden crearse en instantes diferentes, de modo que sus fechas no tienen por qué ser la misma.",
+      "explanation_en": "A release rests on a tag, yet the two can be created at separate moments, so their dates need not be the same.",
+      "source": "About releases — https://docs.github.com/en/repositories/releasing-projects-on-github/about-releases"
+    },
+    {
+      "id": "q260124_007",
+      "skill_id": "sk260124",
+      "type": "multiple_choice",
+      "question_es": "Etiquetaste el commit equivocado como v1.0 y ya lo publicaste; otras personas lo han descargado. ¿Qué recomienda el manual?",
+      "question_en": "You tagged the wrong commit as v1.0 and already published it; other people have fetched it. What does the manual recommend?",
+      "options_es": [
+        "Reemplazarla con `git tag -f`; cada clon la actualiza en su siguiente pull",
+        "Dar al commit corregido otro nombre, como v1.0.1, y publicar esa etiqueta",
+        "Borrarla en local con `git tag -d`; las copias remotas desaparecen solas",
+        "Volver a firmarla con `-s`, así los demás aceptan la etiqueta movida"
+      ],
+      "options_en": [
+        "Replace it with `git tag -f`; every clone updates it on its next pull",
+        "Give the fixed commit a different name, such as v1.0.1, and publish it",
+        "Delete it locally with `git tag -d`; remote copies then vanish on their own",
+        "Re-sign it with `-s`, so everyone else accepts the moved tag"
+      ],
+      "correct_index": 1,
+      "explanation_es": "Si dos personas tienen un \"v1.0\" distinto, nadie puede fiarse del nombre. Por eso lo sensato es usar un nombre nuevo. Mover la etiqueta con `-f` solo cambia tu copia: Git no la modifica a espaldas de los demás.",
+      "explanation_en": "If two people hold different things called \"v1.0\", nobody can trust the name. That is why a fresh name is the sensible route. Moving the tag with `-f` only changes your copy, because Git never alters tags behind other people's backs.",
+      "source": "git-tag — https://git-scm.com/docs/git-tag"
+    },
+    {
+      "id": "q260124_008",
+      "skill_id": "sk260124",
+      "type": "multiple_choice",
+      "question_es": "Quien mantiene un repositorio movió la etiqueta X y lo anunció públicamente. ¿Cómo obtienes tú la versión nueva?",
+      "question_en": "A maintainer moved the tag X and announced it publicly. How do you get the new version yourself?",
+      "options_es": [
+        "`git tag -d X` para borrar la tuya y luego `git fetch origin tag X`",
+        "Solo `git pull`, que sobrescribe tu etiqueta con la que se republicó",
+        "`git tag -f X origin/X` y después `git rev-parse X` para comparar hashes",
+        "`git rev-parse X`, que descarga la etiqueta nueva si es distinta"
+      ],
+      "options_en": [
+        "`git tag -d X` to drop your own copy, then `git fetch origin tag X`",
+        "Just `git pull`, which overwrites your tag with the republished version",
+        "`git tag -f X origin/X`, then `git rev-parse X` to compare hashes",
+        "`git rev-parse X`, which downloads the new tag whenever it differs"
+      ],
+      "correct_index": 0,
+      "explanation_es": "Un `pull` no pisa una etiqueta que ya tienes, así que primero la borras en local y luego la traes de nuevo. `git rev-parse X` solo sirve para comprobar qué versión tienes, no para descargarla.",
+      "explanation_en": "A pull will not overwrite a tag you already hold, so you remove it locally and then fetch it again. `git rev-parse X` only tells you which version you have; it downloads nothing.",
+      "source": "git-tag — https://git-scm.com/docs/git-tag"
+    },
+    {
+      "id": "q260124_009",
+      "skill_id": "sk260124",
+      "type": "multiple_choice",
+      "question_es": "Importaste historial de otro sistema y quieres crear la etiqueta anotada v1.0.1 con una fecha pasada. ¿Cómo lo haces?",
+      "question_en": "You imported history from another system and want to create the annotated tag v1.0.1 with an earlier date. How do you do it?",
+      "options_es": [
+        "Añadiendo la opción `--date=<fecha>` a `git tag`",
+        "Definiendo `GIT_COMMITTER_DATE` en el entorno al ejecutar `git tag`",
+        "Escribiendo la fecha en la primera línea de `$GIT_DIR/TAG_EDITMSG`",
+        "Usando `--create-reflog` para que el reflog aporte la fecha anterior"
+      ],
+      "options_en": [
+        "By adding a `--date=<when>` option to `git tag`",
+        "By setting `GIT_COMMITTER_DATE` in the environment of `git tag`",
+        "By writing the date on the first line of `$GIT_DIR/TAG_EDITMSG`",
+        "By using `--create-reflog` so the reflog supplies the earlier date"
+      ],
+      "correct_index": 1,
+      "explanation_es": "La fecha que se incrusta en el objeto de etiqueta sale de la variable de entorno `GIT_COMMITTER_DATE`, por ejemplo con el formato AAAA-MM-DD HH:MM. `git tag` no tiene una opción `--date`.",
+      "explanation_en": "The date embedded in the tag object comes from the `GIT_COMMITTER_DATE` environment variable, for instance in YYYY-MM-DD HH:MM form. `git tag` has no `--date` option.",
+      "source": "git-tag — https://git-scm.com/docs/git-tag"
+    },
+    {
+      "id": "q260124_010",
+      "skill_id": "sk260124",
+      "type": "multiple_choice",
+      "question_es": "Un repositorio tiene activados los releases inmutables y ya publicaste uno. ¿Qué cambio sigue permitido?",
+      "question_en": "A repository has immutable releases enabled and you have already published one. Which change is still allowed?",
+      "options_es": [
+        "Adjuntar un binario más al release",
+        "Mover su etiqueta a un commit más reciente",
+        "Reescribir el título y las notas del release",
+        "Sustituir un asset existente por un archivo recompilado"
+      ],
+      "options_en": [
+        "Attaching one more binary file to the release",
+        "Moving its tag to a newer commit",
+        "Rewording the title and notes of the release",
+        "Replacing an existing asset with a rebuilt file"
+      ],
+      "correct_index": 2,
+      "explanation_es": "Tras publicar, no se pueden añadir, reemplazar ni borrar assets, ni mover o borrar la etiqueta mientras exista el release. El título y las notas sí se pueden editar.",
+      "explanation_en": "After publishing, assets cannot be added, replaced or deleted, and the tag cannot be moved or removed while the release exists. The title and notes remain editable.",
+      "source": "Managing releases in a repository — https://docs.github.com/en/repositories/releasing-projects-on-github/managing-releases-in-a-repository"
+    }
+  ]
+}
