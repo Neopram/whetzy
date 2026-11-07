@@ -1,0 +1,284 @@
+[
+  {
+    "id": "q120601mc001",
+    "skill_id": "sk120601",
+    "type": "multiple_choice",
+    "difficulty_tier": "easy",
+    "question_es": "¿Cómo guarda SQLite los valores booleanos?",
+    "question_en": "How does SQLite store Boolean values?",
+    "options_es": [
+      "Como los números enteros 0 (falso) y 1 (verdadero)",
+      "Como los textos 'false' y 'true' en una columna TEXT",
+      "Como valores de una clase de almacenamiento BOOLEAN",
+      "Como los enteros 0 (verdadero) y 1 (falso)"
+    ],
+    "options_en": [
+      "As the whole numbers 0 (false) and 1 (true)",
+      "As the strings 'false' and 'true' in a TEXT column",
+      "As values of a dedicated BOOLEAN storage class",
+      "As the integers 0 (true) and 1 (false)"
+    ],
+    "correct_index": 0,
+    "correct_answer_es": null,
+    "correct_answer_en": null,
+    "explanation_es": "SQLite no tiene una clase de almacenamiento booleana: los booleanos son los enteros 0 y 1, y las palabras TRUE y FALSE son solo otra forma de escribir 1 y 0. Declarar una columna BOOLEAN no crea un tipo nuevo, solo le da afinidad numérica.",
+    "explanation_en": "SQLite has no Boolean storage class: Booleans are the integers 0 and 1, and the words TRUE and FALSE are just another way to write 1 and 0. Declaring a column BOOLEAN does not create a new type, it only gives the column numeric affinity.",
+    "source": "SQLite Documentation — https://www.sqlite.org/datatype3.html",
+    "expected_time_ms": 22000,
+    "tags": [
+      "sqlite",
+      "boolean",
+      "tipos"
+    ]
+  },
+  {
+    "id": "q120601mc002",
+    "skill_id": "sk120601",
+    "type": "multiple_choice",
+    "difficulty_tier": "medium",
+    "question_es": "¿Qué afinidad de tipo recibe una columna declarada como VARCHAR(255)?",
+    "question_en": "What type affinity does a column declared as VARCHAR(255) get?",
+    "options_es": [
+      "INTEGER, porque el 255 es un número",
+      "TEXT, porque el nombre contiene CHAR",
+      "NUMERIC, porque no es un tipo propio de SQLite",
+      "BLOB, porque no es un nombre de tipo reconocido"
+    ],
+    "options_en": [
+      "INTEGER, because 255 is a number",
+      "TEXT, because the name contains CHAR",
+      "NUMERIC, because it is not a native SQLite type",
+      "BLOB, because it is not a recognized type name"
+    ],
+    "correct_index": 1,
+    "correct_answer_es": null,
+    "correct_answer_en": null,
+    "explanation_es": "La regla 2 asigna afinidad TEXT a cualquier tipo declarado que contenga CHAR, CLOB o TEXT, y VARCHAR contiene CHAR. SQLite no exige que el nombre sea nativo y además ignora el número entre paréntesis, así que no influye.",
+    "explanation_en": "Rule 2 gives TEXT affinity to any declared type containing CHAR, CLOB or TEXT, and VARCHAR contains CHAR. SQLite does not require the name to be native and it also ignores the number in parentheses, so it plays no part.",
+    "source": "SQLite Documentation — https://www.sqlite.org/datatype3.html",
+    "expected_time_ms": 40000,
+    "tags": [
+      "sqlite",
+      "afinidad",
+      "varchar"
+    ]
+  },
+  {
+    "id": "q120601mc003",
+    "skill_id": "sk120601",
+    "type": "multiple_choice",
+    "difficulty_tier": "medium",
+    "question_es": "Una columna tiene DEFAULT CURRENT_DATE y se inserta una fila sin darle valor. ¿Qué se guarda?",
+    "question_en": "A column has DEFAULT CURRENT_DATE and a row is inserted without a value for it. What is stored?",
+    "options_es": [
+      "Un entero con los segundos desde 1970-01-01",
+      "Un número real con el día juliano actual",
+      "Un texto con la fecha actual: YYYY-MM-DD",
+      "NULL, porque SQLite no tiene tipo fecha"
+    ],
+    "options_en": [
+      "An integer with the seconds since 1970-01-01",
+      "A real number with the current Julian day",
+      "A text with the current date as YYYY-MM-DD",
+      "NULL, because SQLite has no date type"
+    ],
+    "correct_index": 2,
+    "correct_answer_es": null,
+    "correct_answer_en": null,
+    "explanation_es": "CURRENT_DATE produce un texto con la fecha actual en formato YYYY-MM-DD, mientras que CURRENT_TIME usa HH:MM:SS. Los enteros Unix y los días julianos son formas válidas de guardar fechas, pero no son lo que genera esta palabra clave.",
+    "explanation_en": "CURRENT_DATE produces a text with the current date in YYYY-MM-DD format, whereas CURRENT_TIME uses HH:MM:SS. Unix integers and Julian days are valid ways to store dates, but they are not what this keyword generates.",
+    "source": "SQLite Documentation — https://www.sqlite.org/lang_createtable.html",
+    "expected_time_ms": 45000,
+    "tags": [
+      "sqlite",
+      "default",
+      "fechas"
+    ]
+  },
+  {
+    "id": "q120601mc004",
+    "skill_id": "sk120601",
+    "type": "multiple_choice",
+    "difficulty_tier": "hard",
+    "question_es": "¿Qué se cumple en una tabla creada con CREATE TABLE ... AS SELECT?",
+    "question_en": "What is true of a table created with CREATE TABLE ... AS SELECT?",
+    "options_es": [
+      "Hereda la clave primaria de la tabla de origen",
+      "Conserva las restricciones NOT NULL de las columnas copiadas",
+      "Cada columna tiene 0 como valor por defecto",
+      "No tiene clave primaria ni restricciones de ningún tipo"
+    ],
+    "options_en": [
+      "It inherits the primary key of the source table",
+      "It keeps the NOT NULL constraints of the copied columns",
+      "Each column has 0 as its default value",
+      "It has no primary key and no constraints of any kind"
+    ],
+    "correct_index": 3,
+    "correct_answer_es": null,
+    "correct_answer_en": null,
+    "explanation_es": "La tabla nace solo de las columnas y filas del resultado: no lleva clave primaria ni restricciones, y el valor por defecto de cada columna es NULL. Copiar NOT NULL sería tentador, pero la consulta solo aporta nombres, afinidades y datos.",
+    "explanation_en": "The table is built only from the columns and rows of the result: it carries no primary key or constraints, and each column's default is NULL. Copying NOT NULL is tempting, but the query only supplies names, affinities and data.",
+    "source": "SQLite Documentation — https://www.sqlite.org/lang_createtable.html",
+    "expected_time_ms": 70000,
+    "tags": [
+      "sqlite",
+      "create-table-as",
+      "restricciones"
+    ]
+  },
+  {
+    "id": "q120601mc005",
+    "skill_id": "sk120601",
+    "type": "multiple_choice",
+    "difficulty_tier": "expert",
+    "question_es": "¿Qué afinidad tiene una columna declarada con el tipo FLOATING POINT?",
+    "question_en": "What affinity does a column declared with the type FLOATING POINT have?",
+    "options_es": [
+      "REAL",
+      "NUMERIC",
+      "INTEGER",
+      "TEXT"
+    ],
+    "options_en": [
+      "REAL",
+      "NUMERIC",
+      "INTEGER",
+      "TEXT"
+    ],
+    "correct_index": 2,
+    "correct_answer_es": null,
+    "correct_answer_en": null,
+    "explanation_es": "Las reglas se aplican en orden y la primera mira si el tipo contiene INT: POINT termina en INT, así que gana INTEGER. Que empiece por FLOA no sirve, porque la regla de REAL se evalúa después.",
+    "explanation_en": "The rules apply in order and the first one checks whether the type contains INT: POINT ends in INT, so INTEGER wins. Starting with FLOA does not help, because the REAL rule is evaluated later.",
+    "source": "SQLite Documentation — https://www.sqlite.org/datatype3.html",
+    "expected_time_ms": 100000,
+    "tags": [
+      "sqlite",
+      "afinidad",
+      "reglas"
+    ]
+  },
+  {
+    "id": "q120601tf001",
+    "skill_id": "sk120601",
+    "type": "true_false",
+    "difficulty_tier": "easy",
+    "question_es": "En SQLite, el tipo de un dato pertenece al propio valor y no a la columna que lo contiene.",
+    "question_en": "In SQLite, the type of a piece of data belongs to the value itself, not to the column that holds it.",
+    "options_es": [
+      "Verdadero",
+      "Falso"
+    ],
+    "options_en": [
+      "True",
+      "False"
+    ],
+    "correct_index": 0,
+    "correct_answer_es": null,
+    "correct_answer_en": null,
+    "explanation_es": "Verdadero. SQLite usa tipado dinámico: cada valor lleva su propia clase de almacenamiento. En otros motores el contenedor, es decir la columna, fija el tipo.",
+    "explanation_en": "True. SQLite uses dynamic typing: each value carries its own storage class. In other engines the container, that is the column, fixes the type.",
+    "source": "SQLite Documentation — https://www.sqlite.org/datatype3.html",
+    "expected_time_ms": 25000,
+    "tags": [
+      "sqlite",
+      "tipado",
+      "dinamico"
+    ]
+  },
+  {
+    "id": "q120601sql001",
+    "skill_id": "sk120601",
+    "type": "sql_exec",
+    "difficulty_tier": "medium",
+    "question_es": "Completa el hueco con un tipo declarado que haga que el número 507 se guarde como texto y que typeof(code) devuelva text.",
+    "question_en": "Fill in the blank with a declared type that makes the number 507 be stored as text so that typeof(code) returns text.",
+    "options_es": null,
+    "options_en": null,
+    "correct_index": null,
+    "code_es": "CREATE TABLE tickets(code ___);\nINSERT INTO tickets VALUES (507);\nSELECT code, typeof(code) AS tipo FROM tickets;",
+    "code_en": "CREATE TABLE tickets(code ___);\nINSERT INTO tickets VALUES (507);\nSELECT code, typeof(code) AS tipo FROM tickets;",
+    "correct_answer_es": "code | tipo\n-----+-----\n507 | text",
+    "correct_answer_en": "code | tipo\n-----+-----\n507 | text",
+    "explanation_es": "Un número insertado en una columna con afinidad TEXT se convierte a texto antes de guardarse, por eso typeof devuelve text. Con INTEGER se quedaría como entero.",
+    "explanation_en": "A number inserted into a column with TEXT affinity is converted to text before being stored, which is why typeof returns text. With INTEGER it would stay an integer.",
+    "source": "SQLite Documentation — https://www.sqlite.org/datatype3.html",
+    "expected_time_ms": 60000,
+    "tags": [
+      "sqlite",
+      "typeof",
+      "afinidad"
+    ]
+  },
+  {
+    "id": "q120601sql002",
+    "skill_id": "sk120601",
+    "type": "sql_exec",
+    "difficulty_tier": "medium",
+    "question_es": "Completa el hueco con la multiplicación de 2 por 3 entre paréntesis para que las dos filas tengan qty igual a 6 sin indicarla en el INSERT.",
+    "question_en": "Fill in the blank with the multiplication of 2 by 3 in parentheses so that both rows get qty equal to 6 without it being given in the INSERT.",
+    "options_es": null,
+    "options_en": null,
+    "correct_index": null,
+    "code_es": "CREATE TABLE items(id INTEGER, qty INTEGER DEFAULT ___);\nINSERT INTO items(id) VALUES (1);\nINSERT INTO items(id) VALUES (2);\nSELECT id, qty FROM items ORDER BY id;",
+    "code_en": "CREATE TABLE items(id INTEGER, qty INTEGER DEFAULT ___);\nINSERT INTO items(id) VALUES (1);\nINSERT INTO items(id) VALUES (2);\nSELECT id, qty FROM items ORDER BY id;",
+    "correct_answer_es": "id | qty\n---+----\n1 | 6\n2 | 6",
+    "correct_answer_en": "id | qty\n---+----\n1 | 6\n2 | 6",
+    "explanation_es": "Un DEFAULT admite una expresión constante entre paréntesis, que se evalúa en cada fila insertada. Sin los paréntesis, 2 * 3 sería un error de sintaxis.",
+    "explanation_en": "A DEFAULT accepts a constant expression enclosed in parentheses, which is evaluated for each inserted row. Without the parentheses, 2 * 3 would be a syntax error.",
+    "source": "SQLite Documentation — https://www.sqlite.org/lang_createtable.html",
+    "expected_time_ms": 60000,
+    "tags": [
+      "sqlite",
+      "default",
+      "insert"
+    ]
+  },
+  {
+    "id": "q120601sql003",
+    "skill_id": "sk120601",
+    "type": "sql_exec",
+    "difficulty_tier": "hard",
+    "question_es": "Completa el hueco con la palabra clave que crea la tabla cheap a partir del resultado de la consulta con los productos de precio menor que 10.",
+    "question_en": "Fill in the blank with the keyword that creates the table cheap from the query result holding the products priced under 10.",
+    "options_es": null,
+    "options_en": null,
+    "correct_index": null,
+    "code_es": "CREATE TABLE products(name TEXT, price REAL);\nINSERT INTO products VALUES ('pen', 3.5);\nINSERT INTO products VALUES ('lamp', 40);\nINSERT INTO products VALUES ('cup', 8.5);\nCREATE TABLE cheap ___ SELECT name, price FROM products WHERE price < 10;\nSELECT name, price FROM cheap ORDER BY name;",
+    "code_en": "CREATE TABLE products(name TEXT, price REAL);\nINSERT INTO products VALUES ('pen', 3.5);\nINSERT INTO products VALUES ('lamp', 40);\nINSERT INTO products VALUES ('cup', 8.5);\nCREATE TABLE cheap ___ SELECT name, price FROM products WHERE price < 10;\nSELECT name, price FROM cheap ORDER BY name;",
+    "correct_answer_es": "name | price\n-----+------\ncup | 8.5\npen | 3.5",
+    "correct_answer_en": "name | price\n-----+------\ncup | 8.5\npen | 3.5",
+    "explanation_es": "CREATE TABLE ... AS SELECT crea la tabla y la rellena con las filas del resultado, usando los mismos nombres de columna. Sin AS, SQLite esperaría una lista de columnas entre paréntesis.",
+    "explanation_en": "CREATE TABLE ... AS SELECT creates the table and fills it with the rows of the result, using the same column names. Without AS, SQLite would expect a column list in parentheses.",
+    "source": "SQLite Documentation — https://www.sqlite.org/lang_createtable.html",
+    "expected_time_ms": 75000,
+    "tags": [
+      "sqlite",
+      "create-table-as",
+      "select"
+    ]
+  },
+  {
+    "id": "q120601fb001",
+    "skill_id": "sk120601",
+    "type": "fill_blank",
+    "difficulty_tier": "hard",
+    "question_es": "Desde la versión 3.37.0, SQLite ofrece tablas ___ que aplican un tipado rígido a las columnas.",
+    "question_en": "Since version 3.37.0, SQLite offers ___ tables that enforce rigid typing on columns.",
+    "options_es": null,
+    "options_en": null,
+    "correct_index": null,
+    "correct_answer_es": "STRICT",
+    "correct_answer_en": "STRICT",
+    "explanation_es": "Las tablas STRICT se declaran con esa palabra al final del CREATE TABLE y rechazan valores que no encajan con el tipo de la columna. Las tablas normales siguen con tipado dinámico y afinidad.",
+    "explanation_en": "STRICT tables are declared with that word at the end of CREATE TABLE and reject values that do not fit the column type. Ordinary tables keep dynamic typing and affinity.",
+    "source": "SQLite Documentation — https://www.sqlite.org/datatype3.html",
+    "expected_time_ms": 75000,
+    "tags": [
+      "sqlite",
+      "strict",
+      "tipado"
+    ]
+  }
+]

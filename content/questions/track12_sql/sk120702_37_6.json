@@ -1,0 +1,284 @@
+[
+  {
+    "id": "q120702mc001",
+    "skill_id": "sk120702",
+    "type": "multiple_choice",
+    "difficulty_tier": "medium",
+    "question_es": "Has abierto una transacción con SAVEPOINT a y a continuación ejecutas BEGIN. ¿Qué ocurre?",
+    "question_en": "You opened a transaction with SAVEPOINT a and then run BEGIN. What happens?",
+    "options_es": [
+      "BEGIN convierte en silencio el savepoint abierto en una transacción normal",
+      "BEGIN falla con un error, porque ya hay una transacción abierta",
+      "BEGIN abre una segunda transacción encima de la primera",
+      "BEGIN confirma el savepoint y después inicia una transacción nueva"
+    ],
+    "options_en": [
+      "BEGIN silently turns the open savepoint into a regular transaction",
+      "BEGIN fails with an error, because a transaction is already open",
+      "BEGIN opens a second transaction on top of the first one",
+      "BEGIN commits the savepoint and then starts a brand new transaction"
+    ],
+    "correct_index": 1,
+    "correct_answer_es": null,
+    "correct_answer_en": null,
+    "explanation_es": "BEGIN solo funciona con la pila de transacciones vacía, y un SAVEPOINT ya la deja con un elemento, así que SQLite devuelve un error. Lo tentador es pensar que BEGIN apila otra transacción, pero para anidar se usa SAVEPOINT.",
+    "explanation_en": "BEGIN only works when the transaction stack is empty, and a SAVEPOINT already leaves one entry on it, so SQLite returns an error. It is tempting to think BEGIN stacks another transaction, but nesting is done with SAVEPOINT.",
+    "source": "SQLite Documentation — https://www.sqlite.org/lang_savepoint.html",
+    "expected_time_ms": 40000,
+    "tags": [
+      "sqlite",
+      "begin",
+      "savepoint"
+    ]
+  },
+  {
+    "id": "q120702mc002",
+    "skill_id": "sk120702",
+    "type": "multiple_choice",
+    "difficulty_tier": "medium",
+    "question_es": "Dentro de una transacción ejecutas ROLLBACK TO sp, donde sp es un savepoint existente. ¿En qué estado queda la transacción?",
+    "question_en": "Inside a transaction you run ROLLBACK TO sp, where sp is an existing savepoint. What state is the transaction in afterwards?",
+    "options_es": [
+      "Queda cancelada y la pila de savepoints se vacía por completo",
+      "Queda confirmada con los cambios previos a crear sp",
+      "Sigue abierta y se reanuda desde el punto marcado por sp",
+      "Queda cerrada, aunque el savepoint sp se puede reutilizar"
+    ],
+    "options_en": [
+      "It is cancelled and the savepoint stack is emptied completely",
+      "It is committed with the changes made before sp",
+      "It stays open and carries on from the point marked by sp",
+      "It is closed, although the savepoint sp can still be reused"
+    ],
+    "correct_index": 2,
+    "correct_answer_es": null,
+    "correct_answer_en": null,
+    "explanation_es": "ROLLBACK TO deshace los cambios posteriores a sp pero no cancela la transacción: la reanuda desde ese punto. El distractor más tentador es el primero, que describe el ROLLBACK sin TO.",
+    "explanation_en": "ROLLBACK TO undoes the changes made after sp but does not cancel the transaction: it resumes from that point. The most tempting distractor is the first one, which describes a plain ROLLBACK without TO.",
+    "source": "SQLite Documentation — https://www.sqlite.org/lang_savepoint.html",
+    "expected_time_ms": 45000,
+    "tags": [
+      "sqlite",
+      "savepoint",
+      "rollback"
+    ]
+  },
+  {
+    "id": "q120702mc003",
+    "skill_id": "sk120702",
+    "type": "multiple_choice",
+    "difficulty_tier": "medium",
+    "question_es": "¿En qué se diferencia BEGIN IMMEDIATE de un BEGIN normal (DEFERRED)?",
+    "question_en": "How does BEGIN IMMEDIATE differ from a plain BEGIN (DEFERRED)?",
+    "options_es": [
+      "Espera a la primera consulta SELECT antes de tomar ningún bloqueo de la base",
+      "Solo permite leer datos y rechaza cualquier sentencia de escritura posterior",
+      "Confirma los cambios al terminar la última sentencia ejecutada",
+      "Inicia ya una transacción de escritura, sin esperar a que se escriba nada"
+    ],
+    "options_en": [
+      "It waits for the first SELECT query before taking any lock on the database",
+      "It only allows reading data and rejects every later write statement made",
+      "It commits the changes once the last statement has ended",
+      "It starts a write transaction at once, before any write statement runs"
+    ],
+    "correct_index": 3,
+    "correct_answer_es": null,
+    "correct_answer_en": null,
+    "explanation_es": "IMMEDIATE abre ya una transacción de escritura, y por eso puede fallar con SQLITE_BUSY si otra conexión está escribiendo. El primer distractor describe a DEFERRED, que no empieza hasta acceder a la base.",
+    "explanation_en": "IMMEDIATE starts a write transaction right away, which is why it can fail with SQLITE_BUSY if another connection is writing. The first distractor describes DEFERRED, which does not start until the database is accessed.",
+    "source": "SQLite Documentation — https://www.sqlite.org/lang_transaction.html",
+    "expected_time_ms": 35000,
+    "tags": [
+      "sqlite",
+      "begin",
+      "immediate"
+    ]
+  },
+  {
+    "id": "q120702mc004",
+    "skill_id": "sk120702",
+    "type": "multiple_choice",
+    "difficulty_tier": "medium",
+    "question_es": "Ejecutas SAVEPOINT a fuera de cualquier BEGIN, haces cambios y después RELEASE a. ¿Qué efecto tiene ese RELEASE?",
+    "question_en": "You run SAVEPOINT a outside any BEGIN, make changes, and then run RELEASE a. What does that RELEASE do?",
+    "options_es": [
+      "Confirma la transacción, porque libera el savepoint más externo",
+      "Quita el savepoint, pero los cambios siguen pendientes hasta un COMMIT",
+      "Descarta los cambios, como si se hubiera ejecutado ROLLBACK",
+      "Devuelve un error, porque solo BEGIN puede abrir una transacción"
+    ],
+    "options_en": [
+      "It commits the transaction, as it releases the outermost savepoint",
+      "It removes the savepoint, but the changes stay pending until a COMMIT",
+      "It discards the changes, just as if ROLLBACK had been executed",
+      "It returns an error, because only BEGIN can open a transaction"
+    ],
+    "correct_index": 0,
+    "correct_answer_es": null,
+    "correct_answer_en": null,
+    "explanation_es": "Si el RELEASE libera el savepoint más externo y la pila queda vacía, la transacción se confirma. No hace falta un COMMIT aparte, y por eso el segundo distractor, que parece razonable, es incorrecto.",
+    "explanation_en": "When RELEASE frees the outermost savepoint and the stack becomes empty, the transaction commits. No separate COMMIT is needed, which is why the second distractor, though it sounds reasonable, is wrong.",
+    "source": "SQLite Documentation — https://www.sqlite.org/lang_savepoint.html",
+    "expected_time_ms": 45000,
+    "tags": [
+      "sqlite",
+      "savepoint",
+      "release"
+    ]
+  },
+  {
+    "id": "q120702mc005",
+    "skill_id": "sk120702",
+    "type": "multiple_choice",
+    "difficulty_tier": "hard",
+    "question_es": "La conexión X mantiene abierta una transacción de lectura y la conexión Y modifica el contenido de la base. ¿Qué ve X hasta que termine su transacción?",
+    "question_en": "Connection X holds a read transaction open and connection Y changes the content of the database. What does X see until its transaction ends?",
+    "options_es": [
+      "Los cambios de Y en cuanto ejecuta otra consulta SELECT",
+      "Un error en su siguiente SELECT hasta que reinicie su propia transacción",
+      "Los cambios de Y solo cuando Y cierre su conexión con la base",
+      "Una instantánea anterior a los cambios de Y, sin ninguno de ellos"
+    ],
+    "options_en": [
+      "Y's changes as soon as it runs its next SELECT statement",
+      "An error on its next SELECT until it restarts its own transaction",
+      "Y's changes only after Y closes its own database connection",
+      "A snapshot from before Y's changes, with none of them visible"
+    ],
+    "correct_index": 3,
+    "correct_answer_es": null,
+    "correct_answer_en": null,
+    "explanation_es": "Mientras dura la transacción de lectura, X sigue viendo una instantánea histórica de la base anterior a los cambios de Y. Por eso el primer distractor falla: ver los cambios de Y con otro SELECT rompería ese aislamiento.",
+    "explanation_en": "While the read transaction lasts, X keeps seeing a historic snapshot of the database from before Y's changes. That is why the first distractor fails: seeing Y's changes on another SELECT would break that isolation.",
+    "source": "SQLite Documentation — https://www.sqlite.org/lang_transaction.html",
+    "expected_time_ms": 75000,
+    "tags": [
+      "sqlite",
+      "snapshot",
+      "lectura"
+    ]
+  },
+  {
+    "id": "q120702tf001",
+    "skill_id": "sk120702",
+    "type": "true_false",
+    "difficulty_tier": "easy",
+    "question_es": "SQLite permite que varias conexiones tengan a la vez una transacción de escritura abierta, siempre que modifiquen tablas distintas.",
+    "question_en": "SQLite lets several connections hold a write transaction open at the same time, as long as they modify different tables.",
+    "options_es": [
+      "Verdadero",
+      "Falso"
+    ],
+    "options_en": [
+      "True",
+      "False"
+    ],
+    "correct_index": 1,
+    "correct_answer_es": null,
+    "correct_answer_en": null,
+    "explanation_es": "Falso. SQLite admite varias transacciones de lectura simultáneas, pero solo una de escritura a la vez, aunque las conexiones toquen tablas distintas. Por eso un BEGIN IMMEDIATE puede fallar con SQLITE_BUSY.",
+    "explanation_en": "False. SQLite supports several simultaneous read transactions, but only one write transaction at a time, even if the connections touch different tables. That is why a BEGIN IMMEDIATE can fail with SQLITE_BUSY.",
+    "source": "SQLite Documentation — https://www.sqlite.org/lang_transaction.html",
+    "expected_time_ms": 22000,
+    "tags": [
+      "sqlite",
+      "escritura",
+      "concurrencia"
+    ]
+  },
+  {
+    "id": "q120702sql001",
+    "skill_id": "sk120702",
+    "type": "sql_exec",
+    "difficulty_tier": "easy",
+    "question_es": "Completa el hueco para que la transacción descarte la rebaja de 30 y la consulta final devuelva los saldos originales.",
+    "question_en": "Fill in the blank so the transaction discards the 30 deduction and the final query returns the original balances.",
+    "options_es": null,
+    "options_en": null,
+    "correct_index": null,
+    "code_es": "CREATE TABLE acc AS SELECT 1 AS id, 100 AS bal UNION ALL SELECT 2, 50; BEGIN; UPDATE acc SET bal = bal - 30 WHERE id = 1; ___; SELECT id, bal FROM acc ORDER BY id",
+    "code_en": "CREATE TABLE acc AS SELECT 1 AS id, 100 AS bal UNION ALL SELECT 2, 50; BEGIN; UPDATE acc SET bal = bal - 30 WHERE id = 1; ___; SELECT id, bal FROM acc ORDER BY id",
+    "correct_answer_es": "id | bal\n---+----\n1 | 100\n2 | 50",
+    "correct_answer_en": "id | bal\n---+----\n1 | 100\n2 | 50",
+    "explanation_es": "ROLLBACK sin TO deshace todo lo hecho desde el BEGIN, así que el UPDATE desaparece y el saldo 1 sigue en 100. Con COMMIT el saldo habría quedado en 70.",
+    "explanation_en": "ROLLBACK without TO undoes everything done since BEGIN, so the UPDATE disappears and balance 1 stays at 100. With COMMIT the balance would have ended at 70.",
+    "source": "SQLite Documentation — https://www.sqlite.org/lang_savepoint.html",
+    "expected_time_ms": 60000,
+    "tags": [
+      "sqlite",
+      "rollback",
+      "begin"
+    ]
+  },
+  {
+    "id": "q120702sql002",
+    "skill_id": "sk120702",
+    "type": "sql_exec",
+    "difficulty_tier": "expert",
+    "question_es": "Hay dos savepoints con el mismo nombre s. Completa el hueco para que, tras el ROLLBACK TO s final, la consulta devuelva solo la fila 'a'.",
+    "question_en": "Two savepoints share the name s. Fill in the blank so that, after the final ROLLBACK TO s, the query returns only the row 'a'.",
+    "options_es": null,
+    "options_en": null,
+    "correct_index": null,
+    "code_es": "CREATE TABLE log(msg TEXT); BEGIN; INSERT INTO log VALUES ('a'); SAVEPOINT s; INSERT INTO log VALUES ('b'); SAVEPOINT s; INSERT INTO log VALUES ('c'); RELEASE ___; ROLLBACK TO s; COMMIT; SELECT msg FROM log ORDER BY rowid",
+    "code_en": "CREATE TABLE log(msg TEXT); BEGIN; INSERT INTO log VALUES ('a'); SAVEPOINT s; INSERT INTO log VALUES ('b'); SAVEPOINT s; INSERT INTO log VALUES ('c'); RELEASE ___; ROLLBACK TO s; COMMIT; SELECT msg FROM log ORDER BY rowid",
+    "correct_answer_es": "msg\n---\na",
+    "correct_answer_en": "msg\n---\na",
+    "explanation_es": "RELEASE s quita solo el savepoint s más reciente y deja intacto el anterior con el mismo nombre. El ROLLBACK TO s alcanza entonces el primer s y deshace 'b' y 'c', de modo que solo queda 'a'.",
+    "explanation_en": "RELEASE s removes only the most recent savepoint s and leaves the earlier one with the same name untouched. ROLLBACK TO s then reaches the first s and undoes 'b' and 'c', so only 'a' remains.",
+    "source": "SQLite Documentation — https://www.sqlite.org/lang_savepoint.html",
+    "expected_time_ms": 100000,
+    "tags": [
+      "sqlite",
+      "savepoint",
+      "release"
+    ]
+  },
+  {
+    "id": "q120702sql003",
+    "skill_id": "sk120702",
+    "type": "sql_exec",
+    "difficulty_tier": "hard",
+    "question_es": "Completa el hueco con el nombre del savepoint para que se deshaga solo la fila 'y' y la consulta final devuelva 'x' y 'z'.",
+    "question_en": "Fill in the blank with the savepoint name so that only the row 'y' is undone and the final query returns 'x' and 'z'.",
+    "options_es": null,
+    "options_en": null,
+    "correct_index": null,
+    "code_es": "CREATE TABLE log(msg TEXT); SAVEPOINT a; INSERT INTO log VALUES ('x'); SAVEPOINT b; INSERT INTO log VALUES ('y'); ROLLBACK TO ___; INSERT INTO log VALUES ('z'); RELEASE a; SELECT msg FROM log ORDER BY rowid",
+    "code_en": "CREATE TABLE log(msg TEXT); SAVEPOINT a; INSERT INTO log VALUES ('x'); SAVEPOINT b; INSERT INTO log VALUES ('y'); ROLLBACK TO ___; INSERT INTO log VALUES ('z'); RELEASE a; SELECT msg FROM log ORDER BY rowid",
+    "correct_answer_es": "msg\n---\nx\nz",
+    "correct_answer_en": "msg\n---\nx\nz",
+    "explanation_es": "ROLLBACK TO b devuelve la base al estado justo después de crear b, así que solo se pierde 'y'. Con ROLLBACK TO a también se perdería 'x'.",
+    "explanation_en": "ROLLBACK TO b returns the database to the state just after b was created, so only 'y' is lost. With ROLLBACK TO a, 'x' would be lost as well.",
+    "source": "SQLite Documentation — https://www.sqlite.org/lang_savepoint.html",
+    "expected_time_ms": 80000,
+    "tags": [
+      "sqlite",
+      "savepoint",
+      "rollback"
+    ]
+  },
+  {
+    "id": "q120702fb001",
+    "skill_id": "sk120702",
+    "type": "fill_blank",
+    "difficulty_tier": "hard",
+    "question_es": "Si otro hilo o proceso mantiene abierta una lectura, un COMMIT puede devolver el código ___ y la transacción sigue activa para reintentar después.",
+    "question_en": "If another thread or process holds a read open, a COMMIT may return the code ___ and the transaction stays active so it can be retried later.",
+    "options_es": null,
+    "options_en": null,
+    "correct_index": null,
+    "correct_answer_es": "SQLITE_BUSY",
+    "correct_answer_en": "SQLITE_BUSY",
+    "explanation_es": "COMMIT puede devolver SQLITE_BUSY si otro hilo o proceso tiene una lectura abierta. La transacción no se pierde: sigue activa y el COMMIT se puede reintentar cuando el lector termine.",
+    "explanation_en": "COMMIT may return SQLITE_BUSY if another thread or process has a read open. The transaction is not lost: it stays active and the COMMIT can be retried once the reader finishes.",
+    "source": "SQLite Documentation — https://www.sqlite.org/lang_transaction.html",
+    "expected_time_ms": 70000,
+    "tags": [
+      "sqlite",
+      "commit",
+      "busy"
+    ]
+  }
+]

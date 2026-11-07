@@ -1,0 +1,287 @@
+[
+  {
+    "id": "q120701mc001",
+    "skill_id": "sk120701",
+    "type": "multiple_choice",
+    "difficulty_tier": "easy",
+    "question_es": "La tabla t tiene las columnas a INTEGER, b INTEGER DEFAULT 5 y c INTEGER. Se ejecuta INSERT INTO t(a) VALUES (1). ¿Qué valores quedan en b y en c?",
+    "question_en": "Table t has the columns a INTEGER, b INTEGER DEFAULT 5 and c INTEGER. The statement INSERT INTO t(a) VALUES (1) is run. What values end up in b and c?",
+    "options_es": [
+      "b recibe 5 y c recibe NULL",
+      "b y c reciben NULL los dos",
+      "La sentencia falla porque faltan columnas",
+      "b y c reciben 0 los dos"
+    ],
+    "options_en": [
+      "b gets 5 and c gets NULL",
+      "b and c both get NULL",
+      "The statement fails because columns are missing",
+      "b and c both get 0"
+    ],
+    "correct_index": 0,
+    "correct_answer_es": null,
+    "correct_answer_en": null,
+    "explanation_es": "Las columnas que no aparecen en la lista toman su valor DEFAULT, o NULL si no tienen ninguno; por eso b vale 5 y c vale NULL. El error tentador es pensar que hay que nombrar todas las columnas, pero con una lista explícita las demás se rellenan solas.",
+    "explanation_en": "Columns missing from the list get their DEFAULT value, or NULL when they have none, so b is 5 and c is NULL. The tempting mistake is to think every column must be named, but with an explicit list the others are filled automatically.",
+    "source": "SQLite Documentation — https://www.sqlite.org/lang_insert.html",
+    "expected_time_ms": 25000,
+    "tags": [
+      "sql",
+      "insert",
+      "default"
+    ]
+  },
+  {
+    "id": "q120701mc002",
+    "skill_id": "sk120701",
+    "type": "multiple_choice",
+    "difficulty_tier": "hard",
+    "question_es": "Un INSERT ... SELECT lleva además una cláusula upsert (ON CONFLICT). ¿Por qué conviene que ese SELECT incluya siempre un WHERE, aunque sea WHERE true?",
+    "question_en": "An INSERT ... SELECT also carries an upsert clause (ON CONFLICT). Why should that SELECT always include a WHERE, even if it is just WHERE true?",
+    "options_es": [
+      "Para que SQLite acepte más de una fila en el resultado",
+      "Para que el analizador no confunda ON con la condición de un JOIN",
+      "Para que la cláusula upsert pueda actualizar las filas ya existentes",
+      "Para obligar a que el SELECT devuelva al menos una fila"
+    ],
+    "options_en": [
+      "So SQLite accepts more than one row in the result",
+      "So the parser does not mistake ON for the condition of a JOIN",
+      "So the upsert clause is able to update rows that already exist",
+      "So the SELECT is forced to return at least one row"
+    ],
+    "correct_index": 1,
+    "correct_answer_es": null,
+    "correct_answer_en": null,
+    "explanation_es": "Sin WHERE, el analizador no sabe si el token ON pertenece a una condición de unión del SELECT o al inicio de la cláusula upsert. El WHERE no cambia qué filas se leen ni habilita la actualización: solo elimina esa ambigüedad.",
+    "explanation_en": "Without a WHERE, the parser cannot tell whether the token ON belongs to a join condition in the SELECT or starts the upsert clause. The WHERE does not change which rows are read or enable updating; it only removes that ambiguity.",
+    "source": "SQLite Documentation — https://www.sqlite.org/lang_insert.html",
+    "expected_time_ms": 75000,
+    "tags": [
+      "sql",
+      "insert",
+      "upsert",
+      "select"
+    ]
+  },
+  {
+    "id": "q120701mc003",
+    "skill_id": "sk120701",
+    "type": "multiple_choice",
+    "difficulty_tier": "medium",
+    "question_es": "¿Qué hace INSERT INTO t DEFAULT VALUES?",
+    "question_en": "What does INSERT INTO t DEFAULT VALUES do?",
+    "options_es": [
+      "Inserta una fila por cada columna de la tabla",
+      "Inserta una sola fila con los valores por defecto",
+      "No inserta nada: solo valida los valores por defecto",
+      "Inserta una fila, pero solo si todas las columnas declaran DEFAULT"
+    ],
+    "options_en": [
+      "It inserts one row for every column of the table",
+      "It inserts a single row filled with default values",
+      "It inserts nothing: it only validates the default values",
+      "It inserts a row, but only if every column declares a DEFAULT"
+    ],
+    "correct_index": 1,
+    "correct_answer_es": null,
+    "correct_answer_en": null,
+    "explanation_es": "La forma DEFAULT VALUES crea exactamente una fila nueva, con el valor por defecto de cada columna. Si una columna no tiene DEFAULT no hay error: recibe NULL, así que la última opción añade una condición que no existe.",
+    "explanation_en": "The DEFAULT VALUES form creates exactly one new row, using each column's default value. A column without a DEFAULT is not an error: it receives NULL, so the last option adds a condition that does not exist.",
+    "source": "SQLite Documentation — https://www.sqlite.org/lang_insert.html",
+    "expected_time_ms": 45000,
+    "tags": [
+      "sql",
+      "insert",
+      "default"
+    ]
+  },
+  {
+    "id": "q120701mc004",
+    "skill_id": "sk120701",
+    "type": "multiple_choice",
+    "difficulty_tier": "hard",
+    "question_es": "Una fila tiene a = 1 y b = 2. Se ejecuta UPDATE t SET a = b, b = a. ¿Cuál es el resultado en esa fila?",
+    "question_en": "A row has a = 1 and b = 2. The statement UPDATE t SET a = b, b = a is run. What is the result in that row?",
+    "options_es": [
+      "a queda en 2 y b también queda en 2",
+      "a queda en 1 y b también queda en 1",
+      "Nada cambia: la segunda asignación deshace la primera",
+      "a toma el valor 2 y b el valor 1, intercambiados"
+    ],
+    "options_en": [
+      "a becomes 2 and b also becomes 2",
+      "a becomes 1 and b also becomes 1",
+      "Nothing changes: the second assignment undoes the first",
+      "a takes the value 2 and b takes the value 1, swapped"
+    ],
+    "correct_index": 3,
+    "correct_answer_es": null,
+    "correct_answer_en": null,
+    "explanation_es": "Todas las expresiones de SET se evalúan antes de asignar nada, así que ambas leen los valores antiguos y las columnas se intercambian. En otros lenguajes las asignaciones son secuenciales, y de ahí viene la tentación de pensar que b recibe el a ya modificado.",
+    "explanation_en": "All SET expressions are evaluated before anything is assigned, so both read the old values and the columns swap. In other languages assignments run one after another, which is why it is tempting to think b receives the already modified a.",
+    "source": "SQLite Documentation — https://www.sqlite.org/lang_update.html",
+    "expected_time_ms": 75000,
+    "tags": [
+      "sql",
+      "update",
+      "set"
+    ]
+  },
+  {
+    "id": "q120701mc005",
+    "skill_id": "sk120701",
+    "type": "multiple_choice",
+    "difficulty_tier": "medium",
+    "question_es": "Se ejecuta DELETE FROM t WHERE x > 5 y una fila tiene x NULL. ¿Qué pasa con esa fila?",
+    "question_en": "The statement DELETE FROM t WHERE x > 5 is run and one row has x NULL. What happens to that row?",
+    "options_es": [
+      "Se borra, porque NULL se interpreta como verdadero",
+      "Se produce un error porque NULL no se puede comparar con 5",
+      "Se conserva, porque la condición no resulta verdadera",
+      "Se borra siempre, porque la fila no tiene valor en x"
+    ],
+    "options_en": [
+      "It is deleted, because NULL is treated as true",
+      "An error occurs because NULL cannot be compared with 5",
+      "It is kept, because the condition does not come out true",
+      "It is always deleted, because the row has no value at all in x"
+    ],
+    "correct_index": 2,
+    "correct_answer_es": null,
+    "correct_answer_en": null,
+    "explanation_es": "DELETE solo borra las filas en las que el WHERE es verdadero; las que dan falso o NULL se conservan. Comparar con NULL no produce error, solo un resultado que no es verdadero.",
+    "explanation_en": "DELETE only removes rows where the WHERE is true; rows that give false or NULL are kept. Comparing with NULL raises no error, it just yields a result that is not true.",
+    "source": "SQLite Documentation — https://www.sqlite.org/lang_delete.html",
+    "expected_time_ms": 45000,
+    "tags": [
+      "sql",
+      "delete",
+      "null",
+      "where"
+    ]
+  },
+  {
+    "id": "q120701tf001",
+    "skill_id": "sk120701",
+    "type": "true_false",
+    "difficulty_tier": "easy",
+    "question_es": "Un UPDATE cuyo WHERE no se cumple en ninguna fila termina sin error y modifica cero filas.",
+    "question_en": "An UPDATE whose WHERE is not met by any row finishes without error and modifies zero rows.",
+    "options_es": [
+      "Verdadero",
+      "Falso"
+    ],
+    "options_en": [
+      "True",
+      "False"
+    ],
+    "correct_index": 0,
+    "correct_answer_es": null,
+    "correct_answer_en": null,
+    "explanation_es": "Verdadero. Que el WHERE no coincida con ninguna fila no es un error; la sentencia simplemente afecta a cero filas. Lo que sí puede sorprender es el caso contrario, un UPDATE sin WHERE, que cambia todas.",
+    "explanation_en": "True. A WHERE that matches no row is not an error; the statement simply affects zero rows. The surprising case is the opposite one, an UPDATE with no WHERE, which changes every row.",
+    "source": "SQLite Documentation — https://www.sqlite.org/lang_update.html",
+    "expected_time_ms": 25000,
+    "tags": [
+      "sql",
+      "update",
+      "where"
+    ]
+  },
+  {
+    "id": "q120701sql001",
+    "skill_id": "sk120701",
+    "type": "sql_exec",
+    "difficulty_tier": "medium",
+    "question_es": "Completa el hueco para que solo se duplique el precio del producto con id 2 y los otros dos queden igual.",
+    "question_en": "Fill in the blank so that only the price of the product with id 2 is doubled and the other two stay the same.",
+    "options_es": null,
+    "options_en": null,
+    "correct_index": null,
+    "code_es": "CREATE TABLE p(id INTEGER, price INTEGER);\nINSERT INTO p VALUES (1,10),(2,20),(3,30);\nUPDATE p SET price = price * 2 ___;\nSELECT id, price FROM p ORDER BY id;",
+    "code_en": "CREATE TABLE p(id INTEGER, price INTEGER);\nINSERT INTO p VALUES (1,10),(2,20),(3,30);\nUPDATE p SET price = price * 2 ___;\nSELECT id, price FROM p ORDER BY id;",
+    "correct_answer_es": "id | price\n---+------\n1 | 10\n2 | 40\n3 | 30",
+    "correct_answer_en": "id | price\n---+------\n1 | 10\n2 | 40\n3 | 30",
+    "explanation_es": "Con WHERE id = 2 solo cambia la fila que cumple la condición, así que el precio 20 pasa a 40. Sin esa cláusula, el UPDATE modificaría las tres filas.",
+    "explanation_en": "With WHERE id = 2 only the row meeting the condition changes, so the price 20 becomes 40. Without that clause, the UPDATE would modify all three rows.",
+    "source": "SQLite Documentation — https://www.sqlite.org/lang_update.html",
+    "expected_time_ms": 60000,
+    "tags": [
+      "sql",
+      "update",
+      "where"
+    ]
+  },
+  {
+    "id": "q120701sql002",
+    "skill_id": "sk120701",
+    "type": "sql_exec",
+    "difficulty_tier": "hard",
+    "question_es": "Completa el hueco para copiar a la tabla devs solo el id y el nombre del personal del departamento 'dev'.",
+    "question_en": "Fill in the blank to copy into the devs table only the id and name of the staff in the 'dev' department.",
+    "options_es": null,
+    "options_en": null,
+    "correct_index": null,
+    "code_es": "CREATE TABLE staff(id INTEGER, name TEXT, dept TEXT);\nINSERT INTO staff VALUES (1,'Ana','ops'),(2,'Luis','dev'),(3,'Eva','dev');\nCREATE TABLE devs(id INTEGER, name TEXT);\nINSERT INTO devs ___;\nSELECT id, name FROM devs ORDER BY id;",
+    "code_en": "CREATE TABLE staff(id INTEGER, name TEXT, dept TEXT);\nINSERT INTO staff VALUES (1,'Ana','ops'),(2,'Luis','dev'),(3,'Eva','dev');\nCREATE TABLE devs(id INTEGER, name TEXT);\nINSERT INTO devs ___;\nSELECT id, name FROM devs ORDER BY id;",
+    "correct_answer_es": "id | name\n---+-----\n2 | Luis\n3 | Eva",
+    "correct_answer_en": "id | name\n---+-----\n2 | Luis\n3 | Eva",
+    "explanation_es": "En la segunda forma de INSERT, cada fila que devuelve el SELECT se inserta como una fila nueva; aquí el SELECT devuelve dos columnas, igual que devs. Escribir VALUES con una subconsulta no sirve para insertar varias filas.",
+    "explanation_en": "In the second form of INSERT, each row the SELECT returns is inserted as a new row; here the SELECT returns two columns, matching devs. Writing VALUES with a subquery does not insert several rows.",
+    "source": "SQLite Documentation — https://www.sqlite.org/lang_insert.html",
+    "expected_time_ms": 80000,
+    "tags": [
+      "sql",
+      "insert",
+      "select"
+    ]
+  },
+  {
+    "id": "q120701sql003",
+    "skill_id": "sk120701",
+    "type": "sql_exec",
+    "difficulty_tier": "expert",
+    "question_es": "Completa el hueco del UPDATE ... FROM para que cada artículo de inv descuente el total vendido de su propio item y el artículo 3, sin ventas, quede intacto.",
+    "question_en": "Fill in the blank of the UPDATE ... FROM so that each item in inv subtracts the total sold for its own item and item 3, which has no sales, stays untouched.",
+    "options_es": null,
+    "options_en": null,
+    "correct_index": null,
+    "code_es": "CREATE TABLE inv(item INTEGER, qty INTEGER);\nINSERT INTO inv VALUES (1,100),(2,50),(3,20);\nCREATE TABLE sales(item INTEGER, n INTEGER);\nINSERT INTO sales VALUES (1,5),(1,7),(2,10);\nUPDATE inv SET qty = qty - s.total FROM (SELECT item, sum(n) AS total FROM sales GROUP BY item) AS s WHERE ___;\nSELECT item, qty FROM inv ORDER BY item;",
+    "code_en": "CREATE TABLE inv(item INTEGER, qty INTEGER);\nINSERT INTO inv VALUES (1,100),(2,50),(3,20);\nCREATE TABLE sales(item INTEGER, n INTEGER);\nINSERT INTO sales VALUES (1,5),(1,7),(2,10);\nUPDATE inv SET qty = qty - s.total FROM (SELECT item, sum(n) AS total FROM sales GROUP BY item) AS s WHERE ___;\nSELECT item, qty FROM inv ORDER BY item;",
+    "correct_answer_es": "item | qty\n-----+----\n1 | 88\n2 | 40\n3 | 20",
+    "correct_answer_en": "item | qty\n-----+----\n1 | 88\n2 | 40\n3 | 20",
+    "explanation_es": "El WHERE une la tabla destino con la subconsulta por item: el artículo 1 pierde 12 unidades y el 2 pierde 10. El artículo 3 no aparece en la subconsulta, así que no se actualiza y conserva 20.",
+    "explanation_en": "The WHERE joins the target table to the subquery on item: item 1 loses 12 units and item 2 loses 10. Item 3 does not appear in the subquery, so it is not updated and keeps 20.",
+    "source": "SQLite Documentation — https://www.sqlite.org/lang_update.html",
+    "expected_time_ms": 110000,
+    "tags": [
+      "sql",
+      "update",
+      "from",
+      "join"
+    ]
+  },
+  {
+    "id": "q120701fb001",
+    "skill_id": "sk120701",
+    "type": "fill_blank",
+    "difficulty_tier": "medium",
+    "question_es": "Si SQLite se compila con la opción que permite LIMIT en un UPDATE, un valor ___ se interpreta como «sin límite».",
+    "question_en": "If SQLite is built with the option that allows LIMIT in an UPDATE, a ___ value is interpreted as \"no limit\".",
+    "options_es": null,
+    "options_en": null,
+    "correct_index": null,
+    "correct_answer_es": "negativo",
+    "correct_answer_en": "negative",
+    "explanation_es": "Un LIMIT negativo significa que no hay tope de filas, así que se actualizan todas las que cumplan el WHERE. Un LIMIT de 0 no equivale a «sin límite»: sería un tope de cero filas.",
+    "explanation_en": "A negative LIMIT means there is no cap on rows, so every row matching the WHERE is updated. A LIMIT of 0 is not the same as \"no limit\": it would be a cap of zero rows.",
+    "source": "SQLite Documentation — https://www.sqlite.org/lang_update.html",
+    "expected_time_ms": 40000,
+    "tags": [
+      "sql",
+      "update",
+      "limit"
+    ]
+  }
+]
