@@ -1,0 +1,290 @@
+{
+  "questions": [
+    {
+      "id": "q030704001",
+      "skill_id": "sk030704",
+      "source": "Python Docs — https://docs.python.org/3/library/functools.html",
+      "type": "mcq",
+      "difficulty_tier": "medium",
+      "question_es": "Quieres registrar una implementación para `str` en una función `@singledispatch` llamada `fun` sin pasar el tipo a `register`. ¿Qué exige ese atajo?",
+      "question_en": "You want to register an implementation for `str` on a `@singledispatch` function called `fun` without passing the type to `register`. What does that shortcut require?",
+      "options_es": [
+        "Un docstring que nombre el tipo, por ejemplo \"\"\"str\"\"\"",
+        "Que la función se llame igual que el tipo, como `def str(arg)`",
+        "Llamar antes a `fun.register_type(str)` una sola vez",
+        "Una anotación de tipo en el parámetro, como `def _(arg: str)`"
+      ],
+      "options_en": [
+        "A docstring naming the type, such as \"\"\"str\"\"\"",
+        "A function named exactly like the type, such as `def str(arg)` in the module",
+        "Calling `fun.register_type(str)` once beforehand",
+        "A type annotation on the parameter, such as `def _(arg: str)`"
+      ],
+      "correct_index": 3,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "Con `@fun.register` sin argumentos, Python lee la anotación del parámetro y la usa como tipo de despacho. El nombre de la función no influye (por eso se usa `_`), así que nombrarla como el tipo no sirve de nada.",
+      "explanation_en": "With a bare `@fun.register`, Python reads the parameter's annotation and uses it as the dispatch type. The function's name plays no role (that is why `_` is used), so naming it after the type achieves nothing.",
+      "expected_time_ms": 35000,
+      "tags": [
+        "functools",
+        "singledispatch",
+        "register"
+      ]
+    },
+    {
+      "id": "q030704002",
+      "skill_id": "sk030704",
+      "source": "Python Docs — https://docs.python.org/3/library/functools.html",
+      "type": "mcq",
+      "difficulty_tier": "easy",
+      "question_es": "Una clase usa `@cached_property` para `total` y el valor ya está guardado en una instancia. ¿Cómo haces que se calcule de nuevo?",
+      "question_en": "A class uses `@cached_property` for `total`, and the value is already stored on an instance. How do you make it be computed again?",
+      "options_es": [
+        "Borrar el atributo con `del obj.total` y volver a leerlo",
+        "Llamar a `obj.total.clear()` sobre el valor guardado",
+        "Asignar `None` a `obj.total` para reiniciar la caché",
+        "Crear otra instancia, porque una caché no se puede refrescar"
+      ],
+      "options_en": [
+        "Remove the attribute from the instance, then read it",
+        "Call `obj.total.clear()` on the stored value",
+        "Assign `None` to `obj.total` to reset the cache",
+        "Create a new instance, because a cache cannot be refreshed"
+      ],
+      "correct_index": 0,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "El valor vive como un atributo normal de la instancia; al borrarlo, la próxima lectura vuelve a ejecutar el método. Asignar `None` no sirve: sería un valor nuevo que tiene prioridad y el método ya no se ejecutaría.",
+      "explanation_en": "The value lives as an ordinary instance attribute; once deleted, the next read runs the method again. Assigning `None` does not work: it is just a new value that takes precedence, so the method never runs.",
+      "expected_time_ms": 20000,
+      "tags": [
+        "functools",
+        "cached_property",
+        "cache"
+      ]
+    },
+    {
+      "id": "q030704003",
+      "skill_id": "sk030704",
+      "source": "Python Docs — https://docs.python.org/3/library/functools.html",
+      "type": "mcq",
+      "difficulty_tier": "medium",
+      "question_es": "¿Qué debe definir una clase para que `@total_ordering` pueda generar los métodos de comparación que faltan?",
+      "question_en": "What must a class define so that `@total_ordering` can generate the missing comparison methods?",
+      "options_es": [
+        "Solo `__eq__`; los cuatro métodos de orden se derivan de él",
+        "Al menos uno entre `__lt__`, `__le__`, `__gt__` y `__ge__`, y conviene `__eq__`",
+        "Los cuatro: `__lt__`, `__le__`, `__gt__` y `__ge__`, sin excepción",
+        "Exactamente `__lt__` o `__gt__`; `__le__` y `__ge__` no sirven de punto de partida"
+      ],
+      "options_en": [
+        "Only `__eq__`; the four ordering methods are derived from it",
+        "At least one of `__lt__`, `__le__`, `__gt__` and `__ge__`, plus `__eq__` ideally",
+        "All four: `__lt__`, `__le__`, `__gt__` and `__ge__`, without exception",
+        "Exactly `__lt__` or `__gt__`; `__le__` and `__ge__` cannot be the starting point"
+      ],
+      "correct_index": 1,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "La clase debe definir uno de los cuatro métodos de orden y, además, debería ofrecer `__eq__`; el decorador rellena el resto. Definir solo `__eq__` no basta porque no dice nada sobre el orden, y cualquiera de los cuatro vale como punto de partida.",
+      "explanation_en": "The class must define one of the four ordering methods and should also supply `__eq__`; the decorator fills in the rest. `__eq__` alone is not enough because it says nothing about order, and any of the four works as the starting point.",
+      "expected_time_ms": 35000,
+      "tags": [
+        "functools",
+        "total_ordering",
+        "comparison"
+      ]
+    },
+    {
+      "id": "q030704004",
+      "skill_id": "sk030704",
+      "source": "Python Docs — https://docs.python.org/3/library/functools.html",
+      "type": "mcq",
+      "difficulty_tier": "medium",
+      "question_es": "Dentro de una clase, ¿sobre qué argumento despacha `@singledispatchmethod`?",
+      "question_en": "Inside a class, which argument does `@singledispatchmethod` dispatch on?",
+      "options_es": [
+        "Sobre la propia instancia `self`, así cada clase tiene su propia variante",
+        "Sobre el último argumento posicional pasado al método",
+        "Sobre el primer argumento después de `self` (o `cls`), no sobre `self`",
+        "Sobre el argumento con anotación, esté donde esté en la firma"
+      ],
+      "options_en": [
+        "On the instance `self` itself, so each class gets its own variant",
+        "On the last positional argument passed to the method",
+        "On the first argument after `self` (or `cls`), not on `self`",
+        "On the annotated argument, wherever it sits in the signature"
+      ],
+      "correct_index": 2,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "Para métodos, el despacho usa el tipo del primer argumento que no es `self` ni `cls`. Tomar `self` como criterio haría que todas las llamadas fueran a la misma variante, y la posición, no la anotación, decide cuál se mira.",
+      "explanation_en": "For methods, dispatch uses the type of the first argument that is neither `self` nor `cls`. Using `self` would send every call to the same variant, and it is the position, not the annotation, that decides which argument is inspected.",
+      "expected_time_ms": 35000,
+      "tags": [
+        "functools",
+        "singledispatchmethod",
+        "methods"
+      ]
+    },
+    {
+      "id": "q030704005",
+      "skill_id": "sk030704",
+      "source": "Python Docs — https://docs.python.org/3/library/functools.html",
+      "type": "true_false",
+      "difficulty_tier": "easy",
+      "question_es": "Si registras `def _(arg: list[int])` con `@fun.register(list)`, la función despacha a esa variante solo con listas de enteros; una lista de cadenas va a otra implementación.",
+      "question_en": "If you register `def _(arg: list[int])` with `@fun.register(list)`, the function dispatches to that variant only for lists of ints; a list of strings goes to another implementation.",
+      "options_es": [
+        "Verdadero",
+        "Falso"
+      ],
+      "options_en": [
+        "True",
+        "False"
+      ],
+      "correct_index": 1,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "Falso. En ejecución el despacho solo mira que sea una `list`, sin importar qué contenga; `list[int]` es una pista para verificadores de tipos. Una lista de cadenas llega a la misma variante.",
+      "explanation_en": "False. At runtime dispatch only checks that the argument is a `list`, whatever it contains; `list[int]` is a hint for type checkers. A list of strings reaches the same variant.",
+      "expected_time_ms": 20000,
+      "tags": [
+        "functools",
+        "singledispatch",
+        "annotations"
+      ]
+    },
+    {
+      "id": "q030704006",
+      "skill_id": "sk030704",
+      "source": "Python Docs — https://docs.python.org/3/library/functools.html",
+      "type": "code_output",
+      "difficulty_tier": "hard",
+      "question_es": "¿Qué imprime el siguiente código?\n\n```python\nfrom functools import singledispatch\n\n@singledispatch\ndef kind(x):\n    return \"other\"\n\n@kind.register\ndef _(x: int):\n    return \"int\"\n\n@kind.register(list)\ndef _(x: list[int]):\n    return \"list\"\n\nprint(kind(True), kind([\"a\"]), kind(2.5), kind(\"a\"))\n```",
+      "question_en": "What does the following code print?\n\n```python\nfrom functools import singledispatch\n\n@singledispatch\ndef kind(x):\n    return \"other\"\n\n@kind.register\ndef _(x: int):\n    return \"int\"\n\n@kind.register(list)\ndef _(x: list[int]):\n    return \"list\"\n\nprint(kind(True), kind([\"a\"]), kind(2.5), kind(\"a\"))\n```",
+      "options_es": [
+        "other list other other",
+        "int list other other",
+        "int list float other",
+        "int other other other"
+      ],
+      "options_en": [
+        "other list other other",
+        "int list other other",
+        "int list float other",
+        "int other other other"
+      ],
+      "correct_index": 1,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "`True` es un `bool`, que no tiene variante propia; se recorre su orden de resolución de métodos y se llega a `int`. `2.5` y `\"a\"` no encuentran nada más específico y caen en la función original, registrada para `object`.",
+      "explanation_en": "`True` is a `bool`, which has no variant of its own; its method resolution order is walked and reaches `int`. `2.5` and `\"a\"` find nothing more specific and fall to the original function, registered for `object`.",
+      "expected_time_ms": 70000,
+      "tags": [
+        "functools",
+        "singledispatch",
+        "mro"
+      ]
+    },
+    {
+      "id": "q030704007",
+      "skill_id": "sk030704",
+      "source": "Python Docs — https://docs.python.org/3/library/functools.html",
+      "type": "code_output",
+      "difficulty_tier": "hard",
+      "question_es": "¿Qué imprime el siguiente código?\n\n```python\nfrom functools import singledispatch\n\n@singledispatch\ndef f(x):\n    return \"base\"\n\n@f.register(float)\n@f.register(int)\ndef g(x):\n    return \"num\"\n\nprint(g is f, g(None), f(2), f(2.5), f(\"a\"))\n```",
+      "question_en": "What does the following code print?\n\n```python\nfrom functools import singledispatch\n\n@singledispatch\ndef f(x):\n    return \"base\"\n\n@f.register(float)\n@f.register(int)\ndef g(x):\n    return \"num\"\n\nprint(g is f, g(None), f(2), f(2.5), f(\"a\"))\n```",
+      "options_es": [
+        "False num num num base",
+        "True num num num base",
+        "False num num float base",
+        "False None num num base"
+      ],
+      "options_en": [
+        "False num num num base",
+        "True num num num base",
+        "False num num float base",
+        "False None num num base"
+      ],
+      "correct_index": 0,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "`register` devuelve la función sin decorar, así que `g` no es `f` y sigue siendo una función normal que se puede llamar con `None`. Los dos registros apilados envían `int` y `float` a esa función; `\"a\"` cae en la original. Suponer que `g` es la genérica daría `True`.",
+      "explanation_en": "`register` returns the undecorated function, so `g` is not `f` and stays an ordinary function that can be called with `None`. The two stacked registrations send `int` and `float` to it; `\"a\"` falls to the original. Assuming `g` is the generic function would give `True`.",
+      "expected_time_ms": 75000,
+      "tags": [
+        "functools",
+        "singledispatch",
+        "decorators"
+      ]
+    },
+    {
+      "id": "q030704008",
+      "skill_id": "sk030704",
+      "source": "Python Docs — https://docs.python.org/3/library/functools.html",
+      "type": "fill_blank_exec",
+      "difficulty_tier": "hard",
+      "question_es": "Completa el hueco para que el programa imprima `num`, obteniendo la implementación que la función genérica elegiría para el tipo `bool`.\n\n```python\nfrom functools import singledispatch\n\n@singledispatch\ndef fun(x):\n    return \"base\"\n\n@fun.register\ndef _(x: int):\n    return \"num\"\n\nimpl = fun.___(bool)\nprint(impl(True))\n```",
+      "question_en": "Fill in the blank so the program prints `num`, getting the implementation the generic function would choose for the type `bool`.\n\n```python\nfrom functools import singledispatch\n\n@singledispatch\ndef fun(x):\n    return \"base\"\n\n@fun.register\ndef _(x: int):\n    return \"num\"\n\nimpl = fun.___(bool)\nprint(impl(True))\n```",
+      "options_es": null,
+      "options_en": null,
+      "correct_index": null,
+      "correct_answer_es": "num",
+      "correct_answer_en": "num",
+      "explanation_es": "El atributo `dispatch` recibe un tipo y devuelve la implementación elegida. Como `bool` no tiene variante propia, su orden de resolución llega a `int` y devuelve la registrada para `int`. Usar `registry[bool]` fallaría con `KeyError`, porque solo lista los tipos registrados.",
+      "explanation_en": "The `dispatch` attribute takes a type and returns the chosen implementation. Since `bool` has no variant of its own, its resolution order reaches `int` and returns the one registered for `int`. Using `registry[bool]` would fail with `KeyError`, because it lists only registered types.",
+      "expected_time_ms": 60000,
+      "tags": [
+        "functools",
+        "singledispatch",
+        "dispatch"
+      ]
+    },
+    {
+      "id": "q030704009",
+      "skill_id": "sk030704",
+      "source": "Python Docs — https://docs.python.org/3/library/functools.html",
+      "type": "fill_blank_exec",
+      "difficulty_tier": "expert",
+      "question_es": "Completa el hueco para que el programa imprima `text:hi generic`, registrando la función existente `show_str` como variante para cadenas.\n\n```python\nfrom functools import singledispatch\n\n@singledispatch\ndef show(x):\n    return \"generic\"\n\ndef show_str(x):\n    return \"text:\" + x\n\nshow.register(___, show_str)\nprint(show(\"hi\"), show(3))\n```",
+      "question_en": "Fill in the blank so the program prints `text:hi generic`, registering the existing function `show_str` as the variant for strings.\n\n```python\nfrom functools import singledispatch\n\n@singledispatch\ndef show(x):\n    return \"generic\"\n\ndef show_str(x):\n    return \"text:\" + x\n\nshow.register(___, show_str)\nprint(show(\"hi\"), show(3))\n```",
+      "options_es": null,
+      "options_en": null,
+      "correct_index": null,
+      "correct_answer_es": "text:hi generic",
+      "correct_answer_en": "text:hi generic",
+      "explanation_es": "La forma funcional `show.register(tipo, función)` añade una función ya existente como variante para ese tipo. Con `str`, `show(\"hi\")` usa `show_str`, mientras que el entero `3` no tiene variante y cae en la función genérica original.",
+      "explanation_en": "The functional form `show.register(type, function)` adds an already existing function as the variant for that type. With `str`, `show(\"hi\")` uses `show_str`, while the integer `3` has no variant and falls to the original generic function.",
+      "expected_time_ms": 95000,
+      "tags": [
+        "functools",
+        "singledispatch",
+        "register"
+      ]
+    },
+    {
+      "id": "q030704010",
+      "skill_id": "sk030704",
+      "source": "Python Docs — https://docs.python.org/3/library/functools.html",
+      "type": "fill_blank",
+      "difficulty_tier": "medium",
+      "question_es": "Completa: `cached_property` guarda el valor calculado en la instancia, por lo que esta necesita un atributo `___` que sea un mapeo mutable.",
+      "question_en": "Fill in the blank: `cached_property` stores the computed value on the instance, so the instance needs a `___` attribute that is a mutable mapping.",
+      "options_es": null,
+      "options_en": null,
+      "correct_index": null,
+      "correct_answer_es": "__dict__",
+      "correct_answer_en": "__dict__",
+      "explanation_es": "El decorador escribe el resultado en el `__dict__` de cada instancia, por eso exige que sea mutable. Falla con clases que usan `__slots__` sin incluir `__dict__`, porque esas instancias no tienen ese atributo.",
+      "explanation_en": "The decorator writes the result into each instance's `__dict__`, which is why it must be mutable. It fails with classes that use `__slots__` without including `__dict__`, because such instances have no such attribute.",
+      "expected_time_ms": 30000,
+      "tags": [
+        "functools",
+        "cached_property",
+        "slots"
+      ]
+    }
+  ]
+}

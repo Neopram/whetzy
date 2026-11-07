@@ -1,0 +1,289 @@
+{
+  "questions": [
+    {
+      "id": "q030205001",
+      "skill_id": "sk030205",
+      "type": "mcq",
+      "difficulty_tier": "easy",
+      "question_es": "Creas `v = ContextVar('v', default=7)` y no llamas a `v.set` en el contexto actual. ¿Qué devuelve `v.get()`?",
+      "question_en": "You create `v = ContextVar('v', default=7)` and never call `v.set` in the current context. What does `v.get()` return?",
+      "options_es": [
+        "Lanza LookupError, porque nunca se asignó un valor",
+        "Devuelve None, porque no hay ningún valor asignado",
+        "Devuelve 7, el valor indicado al crear la variable",
+        "Devuelve 0, el valor neutro de un entero en Python"
+      ],
+      "options_en": [
+        "Raises LookupError, because no value was ever set",
+        "Returns None, because no value has been assigned to the variable",
+        "Returns 7, the value given when creating the variable",
+        "Returns 0, the neutral value of an integer in Python"
+      ],
+      "correct_index": 2,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "Cuando el contexto actual no tiene valor, `get` devuelve el valor indicado al crear la variable, aquí 7. El `LookupError` solo aparece si no hay ni valor asignado ni valor indicado al crearla, y por eso es la opción más tentadora.",
+      "explanation_en": "When the current context holds no value, `get` returns the value given when the variable was created, here 7. `LookupError` only appears when there is neither an assigned value nor a creation-time one, which is why it is the most tempting option.",
+      "source": "Python Docs — https://docs.python.org/3/library/contextvars.html",
+      "expected_time_ms": 20000,
+      "tags": [
+        "contextvars",
+        "default",
+        "get"
+      ]
+    },
+    {
+      "id": "q030205002",
+      "skill_id": "sk030205",
+      "type": "mcq",
+      "difficulty_tier": "medium",
+      "question_es": "En el servidor de eco de la documentación, ¿para qué se guarda la dirección del cliente en una variable de contexto?",
+      "question_en": "In the documentation's echo server, why is the client address stored in a context variable?",
+      "options_es": [
+        "Para compartirla entre todas las conexiones que el servidor atiende a la vez",
+        "Para que asyncio cierre la conexión al acabar la tarea",
+        "Para convertirla en una constante global del módulo",
+        "Para leerla desde cualquier función sin pasarla como argumento"
+      ],
+      "options_en": [
+        "To share it across every connection that the server handles at once",
+        "So asyncio closes the connection when the task ends",
+        "To turn it into a module-level global constant",
+        "To read it from any function without passing it as an argument"
+      ],
+      "correct_index": 3,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "La variable permite que cualquier función llamada mientras se atiende a ese cliente lea su dirección sin recibirla como argumento. No se comparte entre conexiones: cada tarea ve la suya, así que la opción de compartirla entre todas es justo la contraria.",
+      "explanation_en": "The variable lets any function called while handling that client read its address without receiving it as an argument. It is not shared between connections: each task sees its own, so the option about sharing it across all of them is exactly backwards.",
+      "source": "Python Docs — https://docs.python.org/3/library/contextvars.html",
+      "expected_time_ms": 35000,
+      "tags": [
+        "contextvars",
+        "asyncio",
+        "tareas"
+      ]
+    },
+    {
+      "id": "q030205003",
+      "skill_id": "sk030205",
+      "type": "mcq",
+      "difficulty_tier": "medium",
+      "question_es": "Llamas a `token = v.set(1)` y luego a `v.reset(token)`. ¿Qué dice la documentación sobre ese mismo `token`?",
+      "question_en": "You call `token = v.set(1)` and then `v.reset(token)`. What does the documentation say about that same `token`?",
+      "options_es": [
+        "Solo vale para un reset: no restablece dos veces",
+        "Sirve para tantos reset como quieras si v no cambia",
+        "Se reutiliza en cualquier hilo, pero no en la misma tarea",
+        "Queda invalidado solo si v tenía un valor inicial"
+      ],
+      "options_en": [
+        "It works for one reset only; it cannot reset twice",
+        "It serves any number of resets as long as v is unchanged",
+        "It can be reused in any thread, but not in the same task",
+        "It is invalidated only if v had an initial value"
+      ],
+      "correct_index": 0,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "Un mismo token no puede restablecer una variable de contexto más de una vez; para volver a deshacer un cambio hace falta un token nuevo, de otro `set`. Que `v` no cambie entre medias no lo vuelve reutilizable.",
+      "explanation_en": "A single token cannot reset a context variable more than once; undoing another change needs a new token from another `set`. Leaving `v` unchanged in between does not make it reusable.",
+      "source": "Python Docs — https://docs.python.org/3/library/contextvars.html",
+      "expected_time_ms": 30000,
+      "tags": [
+        "contextvars",
+        "token",
+        "reset"
+      ]
+    },
+    {
+      "id": "q030205004",
+      "skill_id": "sk030205",
+      "type": "mcq",
+      "difficulty_tier": "hard",
+      "question_es": "¿Por qué la documentación pide crear las `ContextVar` en el nivel superior del módulo y no dentro de closures?",
+      "question_en": "Why does the documentation ask you to create `ContextVar` objects at module top level and not inside closures?",
+      "options_es": [
+        "Porque dentro de una closure la llamada a `set` falla en silencio",
+        "Porque `Context` retiene referencias fuertes a sus variables",
+        "Porque cada llamada a la closure crearía un contexto vacío nuevo",
+        "Porque `ContextVar` exige un nombre único en el programa"
+      ],
+      "options_en": [
+        "Because `set` fails silently when called inside a closure",
+        "Because Context keeps strong references to its variables",
+        "Because each closure call would create a new empty context",
+        "Because `ContextVar` needs a name unique in the program"
+      ],
+      "correct_index": 1,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "Los objetos `Context` mantienen referencias fuertes a las variables, así que una variable creada en una closure no se recolecta como basura. El nombre es solo para depuración e introspección, por lo que no tiene que ser único.",
+      "explanation_en": "Context objects keep strong references to variables, so a variable created in a closure is not garbage collected. The name is only for debugging and introspection, so it does not have to be unique.",
+      "source": "Python Docs — https://docs.python.org/3/library/contextvars.html",
+      "expected_time_ms": 60000,
+      "tags": [
+        "contextvars",
+        "gc",
+        "closures"
+      ]
+    },
+    {
+      "id": "q030205005",
+      "skill_id": "sk030205",
+      "type": "true_false",
+      "difficulty_tier": "medium",
+      "question_es": "Intentar entrar en un contexto que ya está entrado, incluso si lo entró otro hilo, lanza `RuntimeError`.",
+      "question_en": "Trying to enter a context that has already been entered, even by another thread, raises `RuntimeError`.",
+      "options_es": [
+        "Verdadero",
+        "Falso"
+      ],
+      "options_en": [
+        "True",
+        "False"
+      ],
+      "correct_index": 0,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "Verdadero. Un contexto activo no se puede volver a entrar mientras siga entrado, ni siquiera desde otro hilo. Sí puede reentrarse (desde cualquier hilo) una vez que se ha salido de él.",
+      "explanation_en": "True. An active context cannot be entered again while it is still entered, not even from another thread. It can be re-entered (from any thread) once it has been exited.",
+      "source": "Python Docs — https://docs.python.org/3/library/contextvars.html",
+      "expected_time_ms": 30000,
+      "tags": [
+        "context",
+        "run",
+        "runtimeerror"
+      ]
+    },
+    {
+      "id": "q030205006",
+      "skill_id": "sk030205",
+      "type": "code_output",
+      "difficulty_tier": "hard",
+      "question_es": "¿Qué imprime este código?\n\n```python\nfrom contextvars import ContextVar, Token\n\nv = ContextVar('v', default='base')\nt = v.set('a')\nv.set('b')\nv.reset(t)\nprint(v.get(), t.old_value is Token.MISSING)\n```",
+      "question_en": "What does this code print?\n\n```python\nfrom contextvars import ContextVar, Token\n\nv = ContextVar('v', default='base')\nt = v.set('a')\nv.set('b')\nv.reset(t)\nprint(v.get(), t.old_value is Token.MISSING)\n```",
+      "options_es": [
+        "base True",
+        "b False",
+        "a False",
+        "base False"
+      ],
+      "options_en": [
+        "base True",
+        "b False",
+        "a False",
+        "base False"
+      ],
+      "correct_index": 0,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "`reset(t)` devuelve la variable al valor que tenía antes del `set` que creó `t`, y entonces no tenía ninguno (`old_value` es `Token.MISSING`), así que `get` devuelve `'base'`. El `'b'` intermedio no cuenta, y `'a'` es el valor que `t` deshace.",
+      "explanation_en": "`reset(t)` returns the variable to the value it had before the `set` that created `t`, and it had none then (`old_value` is `Token.MISSING`), so `get` returns `'base'`. The intermediate `'b'` does not matter, and `'a'` is the value `t` undoes.",
+      "source": "Python Docs — https://docs.python.org/3/library/contextvars.html",
+      "expected_time_ms": 60000,
+      "tags": [
+        "contextvars",
+        "token",
+        "missing"
+      ]
+    },
+    {
+      "id": "q030205007",
+      "skill_id": "sk030205",
+      "type": "code_output",
+      "difficulty_tier": "expert",
+      "question_es": "¿Qué imprime este código?\n\n```python\nfrom contextvars import ContextVar, copy_context\n\nv = ContextVar('v', default=0)\nv.set(1)\nctx = copy_context()\n\ndef bump():\n    v.set(v.get() + 10)\n    return v.get()\n\nprint(ctx.run(bump), v.get(), ctx[v])\n```",
+      "question_en": "What does this code print?\n\n```python\nfrom contextvars import ContextVar, copy_context\n\nv = ContextVar('v', default=0)\nv.set(1)\nctx = copy_context()\n\ndef bump():\n    v.set(v.get() + 10)\n    return v.get()\n\nprint(ctx.run(bump), v.get(), ctx[v])\n```",
+      "options_es": [
+        "11 11 11",
+        "11 1 1",
+        "1 1 11",
+        "11 1 11"
+      ],
+      "options_en": [
+        "11 11 11",
+        "11 1 1",
+        "1 1 11",
+        "11 1 11"
+      ],
+      "correct_index": 3,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "`bump` corre dentro de `ctx`, una copia: ahí `v` pasa de 1 a 11, por eso `run` devuelve 11 y `ctx[v]` vale 11. Fuera de `ctx` el contexto actual sigue con 1, así que `v.get()` imprime 1.",
+      "explanation_en": "`bump` runs inside `ctx`, a copy: there `v` goes from 1 to 11, so `run` returns 11 and `ctx[v]` is 11. Outside `ctx` the current context still holds 1, so `v.get()` prints 1.",
+      "source": "Python Docs — https://docs.python.org/3/library/contextvars.html",
+      "expected_time_ms": 100000,
+      "tags": [
+        "contextvars",
+        "copy_context",
+        "run"
+      ]
+    },
+    {
+      "id": "q030205008",
+      "skill_id": "sk030205",
+      "type": "fill_blank_exec",
+      "difficulty_tier": "hard",
+      "question_es": "Completa el hueco para que el programa imprima `x y`. La copia del contexto conserva el valor que tenía al copiarse.\n\n```python\nfrom contextvars import ContextVar, copy_context\n\nv = ContextVar('v')\nv.set('x')\nctx = copy_context()\nv.set('y')\nprint(ctx[___], v.get())\n```",
+      "question_en": "Fill in the blank so the program prints `x y`. The context copy keeps the value it had when it was copied.\n\n```python\nfrom contextvars import ContextVar, copy_context\n\nv = ContextVar('v')\nv.set('x')\nctx = copy_context()\nv.set('y')\nprint(ctx[___], v.get())\n```",
+      "options_es": null,
+      "options_en": null,
+      "correct_index": null,
+      "correct_answer_es": "x y",
+      "correct_answer_en": "x y",
+      "explanation_es": "`ctx` es una copia tomada cuando `v` valía `'x'`, y se consulta con `ctx[v]`; el `set('y')` posterior solo afecta al contexto actual. Poner `'v'` entre comillas fallaría: se indexa con la variable, no con su nombre.",
+      "explanation_en": "`ctx` is a copy taken when `v` held `'x'`, and it is queried with `ctx[v]`; the later `set('y')` only affects the current context. Putting `'v'` in quotes would fail: you index with the variable, not with its name.",
+      "source": "Python Docs — https://docs.python.org/3/library/contextvars.html",
+      "expected_time_ms": 70000,
+      "tags": [
+        "contextvars",
+        "context",
+        "mapping"
+      ]
+    },
+    {
+      "id": "q030205009",
+      "skill_id": "sk030205",
+      "type": "fill_blank_exec",
+      "difficulty_tier": "medium",
+      "question_es": "Completa el hueco para que el programa imprima `none`. Se consulta un contexto vacío y debe devolverse el segundo argumento sin lanzar `KeyError`.\n\n```python\nfrom contextvars import ContextVar, Context\n\nv = ContextVar('v', default='dflt')\nctx = Context()\nprint(ctx.___(v, 'none'))\n```",
+      "question_en": "Fill in the blank so the program prints `none`. An empty context is queried and must return the second argument without raising `KeyError`.\n\n```python\nfrom contextvars import ContextVar, Context\n\nv = ContextVar('v', default='dflt')\nctx = Context()\nprint(ctx.___(v, 'none'))\n```",
+      "options_es": null,
+      "options_en": null,
+      "correct_index": null,
+      "correct_answer_es": "none",
+      "correct_answer_en": "none",
+      "explanation_es": "`Context.get(var, default)` devuelve el segundo argumento cuando la variable no tiene valor en ese contexto. El valor por defecto de `ContextVar` no interviene aquí, y `ctx[v]` lanzaría `KeyError`.",
+      "explanation_en": "`Context.get(var, default)` returns the second argument when the variable has no value in that context. The `ContextVar` default does not come into play here, and `ctx[v]` would raise `KeyError`.",
+      "source": "Python Docs — https://docs.python.org/3/library/contextvars.html",
+      "expected_time_ms": 42000,
+      "tags": [
+        "contextvars",
+        "context",
+        "get"
+      ]
+    },
+    {
+      "id": "q030205010",
+      "skill_id": "sk030205",
+      "type": "fill_blank",
+      "difficulty_tier": "easy",
+      "question_es": "Las variables de contexto funcionan en el módulo ___ sin ninguna configuración adicional.",
+      "question_en": "Context variables work in the ___ module without any extra configuration.",
+      "options_es": null,
+      "options_en": null,
+      "correct_index": null,
+      "correct_answer_es": "asyncio",
+      "correct_answer_en": "asyncio",
+      "explanation_es": "La documentación indica que `asyncio` las soporta de forma nativa. Por eso cada tarea puede tener sus propios valores sin pasar nada a mano.",
+      "explanation_en": "The documentation says `asyncio` supports them natively. That is why each task can have its own values without passing anything by hand.",
+      "source": "Python Docs — https://docs.python.org/3/library/contextvars.html",
+      "expected_time_ms": 20000,
+      "tags": [
+        "contextvars",
+        "asyncio"
+      ]
+    }
+  ]
+}

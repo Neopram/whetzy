@@ -1,0 +1,290 @@
+{
+  "questions": [
+    {
+      "id": "q030702001",
+      "skill_id": "sk030702",
+      "type": "mcq",
+      "difficulty_tier": "medium",
+      "question_es": "¿Qué afirmación sobre `ExceptionGroup` y `BaseExceptionGroup` es correcta?",
+      "question_en": "Which statement about `ExceptionGroup` and `BaseExceptionGroup` is correct?",
+      "options_es": [
+        "`ExceptionGroup` hereda de `BaseException` y envuelve cualquier excepción, también `KeyboardInterrupt`",
+        "`ExceptionGroup` hereda de `Exception` y solo envuelve subclases de `Exception`, así que `except Exception` lo captura",
+        "`BaseExceptionGroup` hereda de `Exception`, así que `except Exception` captura todo grupo de cualquier clase, sin importar qué envuelvan",
+        "Ambas clases envuelven cualquier excepción y su constructor elige solo cuál de las dos usar"
+      ],
+      "options_en": [
+        "`ExceptionGroup` extends `BaseException` and wraps any exception, including `KeyboardInterrupt`",
+        "`ExceptionGroup` extends `Exception` and wraps only `Exception` subclasses, so `except Exception` catches it",
+        "`BaseExceptionGroup` extends `Exception`, so `except Exception` catches every group of either class, whatever they wrap",
+        "Both classes wrap any exception and the constructor alone decides which of the two is used"
+      ],
+      "correct_index": 1,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "Correcta la segunda: `ExceptionGroup` hereda de `Exception` y solo admite instancias de `Exception`, por eso `except Exception` lo atrapa. La primera invierte los papeles: quien hereda de `BaseException` y envuelve cualquier cosa es `BaseExceptionGroup`.",
+      "explanation_en": "The second is correct: `ExceptionGroup` extends `Exception` and accepts only `Exception` instances, which is why `except Exception` catches it. The first one swaps the roles: it is `BaseExceptionGroup` that extends `BaseException` and wraps anything.",
+      "source": "Python Docs — https://docs.python.org/3/builtins/exceptions.html",
+      "expected_time_ms": 28000,
+      "tags": [
+        "exceptiongroup",
+        "baseexceptiongroup",
+        "exceptions"
+      ]
+    },
+    {
+      "id": "q030702002",
+      "skill_id": "sk030702",
+      "type": "mcq",
+      "difficulty_tier": "medium",
+      "question_es": "¿Qué cláusulas se pueden poner en una misma sentencia `try`?",
+      "question_en": "Which clauses can you put in the same `try` statement?",
+      "options_es": [
+        "Cláusulas `except` primero y después `except*` para los grupos que sobren",
+        "Cláusulas `except*` para los grupos y un único `except` normal como último recurso para todo lo demás",
+        "O solo cláusulas `except` o solo cláusulas `except*`, pero nunca los dos tipos a la vez",
+        "Cualquier mezcla, con tal de que cada `except*` vaya antes del `except` normal"
+      ],
+      "options_en": [
+        "`except` clauses first and then `except*` clauses for any groups left over",
+        "`except*` clauses for groups and a single plain `except` as the very last resort for everything else",
+        "Either only `except` clauses or only `except*` clauses, but never both kinds together",
+        "Any mix, as long as every `except*` comes before the plain `except`"
+      ],
+      "correct_index": 2,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "Un `try` usa `except` o `except*`, no los dos: mezclarlos es un error de sintaxis. Quien piense que un `except` final sirve de red de seguridad para el resto del grupo confunde el orden de las cláusulas con la regla de exclusión.",
+      "explanation_en": "A `try` uses `except` or `except*`, not both: mixing them is a syntax error. Anyone who expects a final plain `except` to act as a safety net for the rest of the group confuses clause ordering with the exclusion rule.",
+      "source": "Python Docs — https://docs.python.org/3/reference/compound_stmts.html",
+      "expected_time_ms": 30000,
+      "tags": [
+        "except-star",
+        "try",
+        "sintaxis"
+      ]
+    },
+    {
+      "id": "q030702003",
+      "skill_id": "sk030702",
+      "type": "mcq",
+      "difficulty_tier": "hard",
+      "question_es": "¿Qué devuelve `grupo.split(ValueError)`?",
+      "question_en": "What does `group.split(ValueError)` return?",
+      "options_es": [
+        "Solo las excepciones `ValueError`, como una tupla de instancias",
+        "Una lista con los `ValueError` y otra lista con las demás excepciones del grupo",
+        "El primer `ValueError` que encuentre, dejando el grupo sin tocar",
+        "Una pareja `(match, rest)`: la parte que coincide y la parte que no coincide"
+      ],
+      "options_en": [
+        "Only the `ValueError` exceptions, as a tuple of instances",
+        "A list with the `ValueError` items and another list with the other exceptions",
+        "The first `ValueError` it finds, leaving the group untouched",
+        "A pair `(match, rest)`: the part that matches and the part that does not"
+      ],
+      "correct_index": 3,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "`split` devuelve la pareja `(match, rest)` y ambas partes son grupos, no listas. Devolver solo los `ValueError` (primera opción) es lo que hace `subgroup`, que descarta el resto.",
+      "explanation_en": "`split` returns the pair `(match, rest)` and both parts are groups, not lists. Returning only the `ValueError` items (first option) is what `subgroup` does, discarding the rest.",
+      "source": "Python Docs — https://docs.python.org/3/builtins/exceptions.html",
+      "expected_time_ms": 55000,
+      "tags": [
+        "split",
+        "subgroup",
+        "exceptiongroup"
+      ]
+    },
+    {
+      "id": "q030702004",
+      "skill_id": "sk030702",
+      "type": "mcq",
+      "difficulty_tier": "medium",
+      "question_es": "Una excepción recibe `add_note('a')` y luego `add_note('b')`. ¿Cómo muestra las notas el traceback?",
+      "question_en": "An exception gets `add_note('a')` and then `add_note('b')`. How does the traceback display the notes?",
+      "options_es": [
+        "Tras la excepción y en el orden en que se añadieron: primero a, luego b",
+        "Antes de la excepción y del más nuevo al más antiguo: primero b, luego a",
+        "Tras la excepción y del más nuevo al más antiguo: primero b, luego a",
+        "Solo la última nota, porque cada llamada a `add_note` sustituye a la anterior"
+      ],
+      "options_en": [
+        "After the exception and in the order they were added: a first, then b",
+        "Before the exception and newest first: b first, then a",
+        "After the exception and newest first: b first, then a",
+        "Only the last note, because each `add_note` call replaces the previous one"
+      ],
+      "correct_index": 0,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "Las notas se acumulan en una lista y el traceback las imprime después de la excepción, en orden de inserción. La opción de la sustitución falla porque `add_note` añade, no reemplaza.",
+      "explanation_en": "Notes accumulate in a list and the traceback prints them after the exception, in insertion order. The replacement option fails because `add_note` appends rather than overwrites.",
+      "source": "Python Docs — https://docs.python.org/3/tutorial/errors.html",
+      "expected_time_ms": 27000,
+      "tags": [
+        "add_note",
+        "notes",
+        "traceback"
+      ]
+    },
+    {
+      "id": "q030702005",
+      "skill_id": "sk030702",
+      "type": "true_false",
+      "difficulty_tier": "easy",
+      "question_es": "Verdadero o falso: `except*:` sin indicar ningún tipo de excepción es válido y captura todas las excepciones del grupo.",
+      "question_en": "True or false: `except*:` with no exception type is valid and catches every exception in the group.",
+      "options_es": [
+        "Verdadero",
+        "Falso"
+      ],
+      "options_en": [
+        "True",
+        "False"
+      ],
+      "correct_index": 1,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "Falso. En `except*` el tipo es obligatorio, así que `except*:` es un error de sintaxis. Confundirlo con el `except:` desnudo es el error habitual, pero este último no admite grupos por tipo.",
+      "explanation_en": "False. With `except*` the type is mandatory, so `except*:` is a syntax error. Mixing it up with the bare `except:` is the usual slip, but the bare form cannot split groups by type.",
+      "source": "Python Docs — https://docs.python.org/3/reference/compound_stmts.html",
+      "expected_time_ms": 18000,
+      "tags": [
+        "except-star",
+        "sintaxis",
+        "tipos"
+      ]
+    },
+    {
+      "id": "q030702006",
+      "skill_id": "sk030702",
+      "type": "code_output",
+      "difficulty_tier": "hard",
+      "question_es": "¿Qué imprime este código?\n\n```python\nlog = []\ntry:\n    raise ExceptionGroup(\"eg\", [ValueError(1), TypeError(2), ValueError(3)])\nexcept* ValueError as g:\n    log.append(len(g.exceptions))\nexcept* TypeError as g:\n    log.append(type(g).__name__)\nprint(log)\n```",
+      "question_en": "What does this code print?\n\n```python\nlog = []\ntry:\n    raise ExceptionGroup(\"eg\", [ValueError(1), TypeError(2), ValueError(3)])\nexcept* ValueError as g:\n    log.append(len(g.exceptions))\nexcept* TypeError as g:\n    log.append(type(g).__name__)\nprint(log)\n```",
+      "options_es": [
+        "[1, 'TypeError']",
+        "[2, 'TypeError']",
+        "[3, 'ExceptionGroup']",
+        "[2, 'ExceptionGroup']"
+      ],
+      "options_en": [
+        "[1, 'TypeError']",
+        "[2, 'TypeError']",
+        "[3, 'ExceptionGroup']",
+        "[2, 'ExceptionGroup']"
+      ],
+      "correct_index": 3,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "El primer `except*` recibe un grupo con los dos `ValueError` (longitud 2) y el segundo, un grupo con el `TypeError`. Por eso `g` es siempre un `ExceptionGroup`, no el tipo suelto `TypeError`, que es la trampa de la segunda opción.",
+      "explanation_en": "The first `except*` receives a group holding both `ValueError` items (length 2) and the second one a group holding the `TypeError`. So `g` is always an `ExceptionGroup`, never the bare `TypeError` that the second option suggests.",
+      "source": "Python Docs — https://docs.python.org/3/reference/compound_stmts.html",
+      "expected_time_ms": 70000,
+      "tags": [
+        "except-star",
+        "split",
+        "grupos"
+      ]
+    },
+    {
+      "id": "q030702007",
+      "skill_id": "sk030702",
+      "type": "code_output",
+      "difficulty_tier": "expert",
+      "question_es": "¿Qué imprime este código?\n\n```python\nlog = []\ntry:\n    try:\n        raise ExceptionGroup(\"eg\", [ValueError(1), KeyError(2)])\n    except* ValueError:\n        log.append(\"handled\")\nexcept ExceptionGroup as g:\n    log.append(repr(g.exceptions))\nprint(log)\n```",
+      "question_en": "What does this code print?\n\n```python\nlog = []\ntry:\n    try:\n        raise ExceptionGroup(\"eg\", [ValueError(1), KeyError(2)])\n    except* ValueError:\n        log.append(\"handled\")\nexcept ExceptionGroup as g:\n    log.append(repr(g.exceptions))\nprint(log)\n```",
+      "options_es": [
+        "['handled', 'KeyError(2)']",
+        "['handled', '(ValueError(1),)']",
+        "['handled', '(KeyError(2),)']",
+        "['handled']"
+      ],
+      "options_en": [
+        "['handled', 'KeyError(2)']",
+        "['handled', '(ValueError(1),)']",
+        "['handled', '(KeyError(2),)']",
+        "['handled']"
+      ],
+      "correct_index": 2,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "El `except*` atiende el `ValueError`; el `KeyError` queda sin atender y sale como un nuevo grupo, que el `except ExceptionGroup` externo recibe con `.exceptions` igual a una tupla de un elemento. Es un grupo, no la excepción suelta de la primera opción.",
+      "explanation_en": "The `except*` handles the `ValueError`; the `KeyError` stays unhandled and leaves as a new group, which the outer `except ExceptionGroup` receives with `.exceptions` as a one-element tuple. It is a group, not the bare exception of the first option.",
+      "source": "Python Docs — https://docs.python.org/3/reference/compound_stmts.html",
+      "expected_time_ms": 105000,
+      "tags": [
+        "except-star",
+        "reraise",
+        "exceptiongroup"
+      ]
+    },
+    {
+      "id": "q030702008",
+      "skill_id": "sk030702",
+      "type": "fill_blank_exec",
+      "difficulty_tier": "hard",
+      "question_es": "Rellena el hueco ___ con el atributo del grupo que contiene la tupla de excepciones hijas, para que el programa imprima `2`.\n\n```python\neg = ExceptionGroup(\"eg\", [ValueError(1), TypeError(2), ValueError(3)])\nmatch = eg.subgroup(ValueError)\nprint(len(match.___))\n```",
+      "question_en": "Fill in the blank ___ with the group attribute that holds the tuple of contained exceptions so the program prints `2`.\n\n```python\neg = ExceptionGroup(\"eg\", [ValueError(1), TypeError(2), ValueError(3)])\nmatch = eg.subgroup(ValueError)\nprint(len(match.___))\n```",
+      "options_es": null,
+      "options_en": null,
+      "correct_index": null,
+      "correct_answer_es": "2",
+      "correct_answer_en": "2",
+      "explanation_es": "`subgroup(ValueError)` devuelve un grupo con los dos `ValueError`, y su atributo `exceptions` es la tupla de hijos; `len` la mide y da 2. `message` también existe, pero es el texto del grupo, no sus hijos.",
+      "explanation_en": "`subgroup(ValueError)` returns a group with both `ValueError` items, and its `exceptions` attribute is the tuple of children; `len` measures it and gives 2. `message` also exists, but it is the group's text, not its children.",
+      "source": "Python Docs — https://docs.python.org/3/builtins/exceptions.html",
+      "expected_time_ms": 75000,
+      "tags": [
+        "exceptions",
+        "subgroup",
+        "atributos"
+      ]
+    },
+    {
+      "id": "q030702009",
+      "skill_id": "sk030702",
+      "type": "fill_blank_exec",
+      "difficulty_tier": "medium",
+      "question_es": "Rellena el hueco ___ con el método que añade una nota a la excepción, para que el programa imprima `['first']`.\n\n```python\ne = ValueError(\"bad\")\ne.___(\"first\")\nprint(e.__notes__)\n```",
+      "question_en": "Fill in the blank ___ with the method that attaches a note to the exception so the program prints `['first']`.\n\n```python\ne = ValueError(\"bad\")\ne.___(\"first\")\nprint(e.__notes__)\n```",
+      "options_es": null,
+      "options_en": null,
+      "correct_index": null,
+      "correct_answer_es": "['first']",
+      "correct_answer_en": "['first']",
+      "explanation_es": "`add_note` recibe una cadena y la guarda en la lista `__notes__` de la excepción, que es lo que se imprime. No hay un `append` sobre la excepción: la lista se gestiona solo a través de ese método.",
+      "explanation_en": "`add_note` takes a string and stores it in the exception's `__notes__` list, which is what gets printed. There is no `append` on the exception itself: the list is managed through that method.",
+      "source": "Python Docs — https://docs.python.org/3/tutorial/errors.html",
+      "expected_time_ms": 45000,
+      "tags": [
+        "add_note",
+        "notes",
+        "metodos"
+      ]
+    },
+    {
+      "id": "q030702010",
+      "skill_id": "sk030702",
+      "type": "fill_blank",
+      "difficulty_tier": "easy",
+      "question_es": "Completa: `subgroup` omite de su resultado los grupos anidados ___.",
+      "question_en": "Complete: `subgroup` omits from its result any nested groups that are ___.",
+      "options_es": null,
+      "options_en": null,
+      "correct_index": null,
+      "correct_answer_es": "vacíos",
+      "correct_answer_en": "empty",
+      "explanation_es": "Los grupos anidados que quedan sin ninguna excepción coincidente no aparecen en el resultado, que conserva solo la estructura con contenido. Un grupo vacío no tiene sentido como excepción, por eso se descarta y no se devuelve vacío.",
+      "explanation_en": "Nested groups left with no matching exception do not appear in the result, which keeps only the structure that has content. An empty group makes no sense as an exception, so it is dropped rather than returned empty.",
+      "source": "Python Docs — https://docs.python.org/3/builtins/exceptions.html",
+      "expected_time_ms": 20000,
+      "tags": [
+        "subgroup",
+        "anidados",
+        "exceptiongroup"
+      ]
+    }
+  ]
+}
