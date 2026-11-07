@@ -372,7 +372,7 @@ uno. Sin H.11 y H.SEED, nada de esta serie existe para un usuario.
 | 37.1 | **1** | Temario de referencia por track (ADR-54: solo elige qué 32 skills… | **PARCIAL** | ADR-99 #15–16: L de Microsoft = 50 (de trabajo) en metas; track22 y 23 antes de su lote de 37.6, los demás en 37.8; faltan objetivos de SY0-701 |
 | 37.4 | **2** | **Descarga y verificación del corpus por área** (una subfila por área en… | **PARCIAL** | **PARCIAL** (2026-09-25); 11-06: `verify_license` rechaza `nodejs-docs`, usar como `cita` → §I |
 | 37.5 | **2** | Generador desde corpus: `scripts/generate_track_content.py` (absor… |  | → §I (criterio archivado por 20.10) |
-| 37.6 | **1** | Tracks construidos a la forma 32 × 10: A primero (02, 03, 12, 14… | **PARCIAL** — track14 en PR #444 (verificado 11-06); ADR-99 #6–8: A, B y C autorizados, tope 60 M tok/track, ritmo de la coordinadora | `catalog_coverage.py`: el track sin pendientes; 37.0 y puerta §7 en verde; un track = un PR |
+| 37.6 | **1** | Tracks construidos a la forma 32 × 10: A primero (02, 03, 12, 14… | **PARCIAL** — track02 (PR #445) y track14 (PR #444) verificados 11-06; ADR-99 #6–8: A, B y C autorizados, tope 60 M tok/track, ritmo de la coordinadora | `catalog_coverage.py`: el track sin pendientes; 37.0 y puerta §7 en verde; un track = un PR |
 | 37.7 | **2** | track24 y track25 reconstruidos con la forma 32 × 10 desde la cuar… | TODO | ídem, fuera de `_quarantine` y `question_diversity.py` sin línea base |
 | 37.8 | **2** | Tracks nuevos por demanda (`CATALOGO_MAESTRO.md` §2.0): A (38, 33… | TODO | ídem por track; `metas_catalogo.json` lo pasa a «construido» en el mismo commit |
 | 37.9 | **2** | **Glosario ≥ 1 término por skill**, ES y EN nativos (absorbe 25.12) | TODO | `catalog_coverage.py`: términos ≥ skills en cada track |
@@ -602,7 +602,7 @@ uno. Sin H.11 y H.SEED, nada de esta serie existe para un usuario.
 | H.52 | Duelos: opt-out de ligas ⇒ no retar ni ser retado; caducidad a 7 días; sin XP; desempate por tiempo de servidor. El copy ya dice «por turnos» | DECIDIDO por delegación (ADR-69 #6, 2026-10-22) |
 | H.53 | `exam_pass_predictor` (sin importadores en `backend/app`): retirarlo a `ml/` (recomendado) o conectarlo tras una bandera | Dueño |
 | H.54 | DECIDIDO (ADR-70): ADR-61 fiel, edad mínima 16; titular persona física; Chipre y el código al constituir la entidad | Dueño |
-| H.55 | **DECIDIDA** 2026-11-06: ADR-92 firmada (lección larga como campo nuevo; la corta no se toca; fin de la pausa de ADR-70 #5). Piloto Sonnet NO superado (4–5 de 10, 11-06); el dueño ordena repetirlo con el diseño corregido (`PLAN_CONTENIDO.md` §5.5, criterio fijado antes); esquema y pantalla siguen en `[S1] NECESITO` #89 | Dueño |
+| H.55 | **DECIDIDA** 2026-11-06: ADR-92 firmada (lección larga como campo nuevo; la corta no se toca; fin de la pausa de ADR-70 #5). Piloto Sonnet NO superado (4–5 de 10, 11-06); el dueño ordenó repetirlo (§5.5) y el v2 tampoco pasa (3 de 10, 7 con grave; PR #448): decide el dueño sacar las largas del calendario; esquema y pantalla siguen en `[S1] NECESITO` #89 | Dueño |
 | H.56 | «Panel de equipo» prometido en `docs/legal/b2b_pilot_offer_*.md` sin producto. Recomendado: retirar la promesa (S4) | Dueño |
 | H.57 | **DECIDIDA** 2026-11-06 (ADR-99 #12): Sonnet = `claude-sonnet-5-5`, Haiku = `claude-haiku-5-5`; Fable y Opus vetados; tabla de `CLAUDE.md` al día | Dueño |
 | H.58 | Las 119 preguntas del barrido de la Oleada 0 (`docs/archive/verificacion/claims-2026-10-16.md`, «Escalados»), con la opción recomendada primero | Dueño |

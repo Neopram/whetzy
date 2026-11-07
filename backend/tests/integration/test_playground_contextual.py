@@ -8,13 +8,18 @@ Dockerfile y texto no se pueden ejecutar aquí: sin runtime, sin botón.
 
 from __future__ import annotations
 
+import ast
 import json
 from pathlib import Path
 
 import pytest
 
 from app.models.content import Lesson, Module, Skill, Track
-from app.services.content_loader import _upsert_lesson, lesson_code_runtime
+from app.services.content_loader import (
+    _LESSON_RUNTIMES,
+    _upsert_lesson,
+    lesson_code_runtime,
+)
 
 LESSONS = Path(__file__).resolve().parents[3] / "content" / "lessons"
 
