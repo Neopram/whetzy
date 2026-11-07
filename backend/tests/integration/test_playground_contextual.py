@@ -53,10 +53,10 @@ def test_el_catalogo_real_tiene_runtime_en_las_de_python_sql_y_js():
             if isinstance(lesson, dict) and "example_code" in lesson:
                 rt = lesson_code_runtime(lesson)
                 counts[rt] = counts.get(rt, 0) + 1
-    assert sum(counts.values()) == 746
-    # 330 + 218 + 8 Python (track02, #445), 32 SQL, 28 + 8 JS (track14, #444); el resto (122)
-    # no se ejecuta en el navegador.
-    assert counts == {"python": 556, "sql": 32, "js": 36, None: 122}
+    assert sum(counts.values()) == 834
+    # Cifra del catálogo integrado (#446, 2026-11-07): los carriles de contenido 37.6 suben
+    # skills con lección; el resto (166) no se ejecuta en el navegador.
+    assert counts == {"python": 576, "sql": 44, "js": 48, None: 166}
 
 
 async def test_el_loader_guarda_el_runtime_y_la_api_lo_devuelve(client, db_session):

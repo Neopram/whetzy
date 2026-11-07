@@ -26,16 +26,7 @@
 | Fuentes de contenido | **Solo gratuitas y legales** (ADR-11): reutilizable = MIT / Apache-2 / BSD / CC BY / CC0 / PSF / dominio público;… |
 | Railway deploy | **AUTOMÁTICO DESDE `master` — el invariante anterior («MANUAL, sin webhook GitHub») es FALSO y llevaba meses ahí.**… |
 | Alembic HEAD | `20261106_refresh_rotation` (77 migraciones) |
-| Contenido | **12.326 preguntas** / 35 tracks / 746 skills / **746 lecciones (100 %)** / **1.074 términos glosario**. Tracks 09/10/11 =… |
-| Alembic HEAD | `20261101_llm_calls` (76 migraciones) |
-| Contenido | **12.246 preguntas** / 35 tracks / 738 skills / **738 lecciones (100 %)** / **1.066 términos glosario**. Tracks 09/10/11 =… |
-| Contenido | **12.286 preguntas** / 35 tracks / 742 skills / **742 lecciones (100 %)** / **1.070 términos glosario**. Tracks 09/10/11 =… |
-| Contenido | **12.286 preguntas** / 35 tracks / 742 skills / **742 lecciones (100 %)** / **1.090 términos glosario**. Tracks 09/10/11 =… |
-| Contenido | **12.286 preguntas** / 35 tracks / 742 skills / **742 lecciones (100 %)** / **1.070 términos glosario**. Tracks 09/10/11 =… |
-| Contenido | **12.286 preguntas** / 35 tracks / 742 skills / **742 lecciones (100 %)** / **1.090 términos glosario**. Tracks 09/10/11 =… |
-| Contenido | **12.366 preguntas** / 35 tracks / 750 skills / **750 lecciones (100 %)** / **1.078 términos glosario**. Tracks 09/10/11 =… |
-| Contenido | **12.286 preguntas** / 35 tracks / 742 skills / **742 lecciones (100 %)** / **1.070 términos glosario**. Tracks 09/10/11 =… |
-| Contenido | **12.201 preguntas** / 35 tracks / 730 skills / **730 lecciones (100 %)** / **1.058 términos glosario**. Tracks 09/10/11 =… |
+| Contenido | **13.241 preguntas** / 35 tracks / 834 skills / **834 lecciones (100 %)** / **1.202 términos glosario**. Tracks 09/10/11 =… |
 
 ### Gotchas verificados
 
