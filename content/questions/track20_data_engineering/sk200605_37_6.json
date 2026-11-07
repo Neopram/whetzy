@@ -1,0 +1,277 @@
+{
+  "questions": [
+    {
+      "id": "q200605_001",
+      "skill_id": "sk200605",
+      "type": "multiple_choice",
+      "difficulty_tier": "easy",
+      "question_es": "Un pipeline hace `c['sausage'] = 0` en un `Counter` que ya contaba esa clave. ¿Qué ocurre con la entrada?",
+      "question_en": "A pipeline runs `c['sausage'] = 0` on a `Counter` that already counted that key. What happens to the entry?",
+      "options_es": [
+        "Sigue en el Counter, pero con un conteo de cero",
+        "Se borra del Counter en cuanto llega a cero",
+        "Lanza ValueError porque el Counter no admite ceros",
+        "Pasa a valer None hasta que se cuente de nuevo"
+      ],
+      "options_en": [
+        "It stays in the Counter, but with a zero count",
+        "It is deleted from the Counter once it hits zero",
+        "It raises ValueError since zero counts are invalid",
+        "It becomes None until it is counted again"
+      ],
+      "correct_index": 0,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "Asignar cero a un conteo no elimina el elemento: la clave sigue presente con valor cero. Para quitarla del todo hay que usar `del c['sausage']`; creer que el cero la borra sola es el error habitual.",
+      "explanation_en": "Assigning zero to a count does not remove the element: the key stays present with a value of zero. To drop it entirely you must use `del c['sausage']`; believing that zero deletes it automatically is the usual mistake.",
+      "source": "Python Docs — https://docs.python.org/3/library/collections.html",
+      "expected_time_ms": 25000,
+      "tags": [
+        "counter",
+        "del",
+        "conteo"
+      ]
+    },
+    {
+      "id": "q200605_002",
+      "skill_id": "sk200605",
+      "type": "multiple_choice",
+      "difficulty_tier": "medium",
+      "question_es": "En el resumen de un fichero de entrada, `Counter` tiene `'r'` y `'b'` con 2 apariciones cada una, y `'r'` se vio antes que `'b'`. ¿Cómo las ordena `most_common()`?",
+      "question_en": "In the summary of an input file, a `Counter` holds `'r'` and `'b'` with 2 occurrences each, and `'r'` was seen before `'b'`. How does `most_common()` order them?",
+      "options_es": [
+        "Por orden alfabético ascendente de cada clave",
+        "En el orden en que se vieron por primera vez",
+        "El último elemento contado va el primero",
+        "Se omite uno de ellos para evitar el empate"
+      ],
+      "options_en": [
+        "By ascending alphabetical order of each key",
+        "In the order they were first encountered",
+        "The most recently counted element comes first",
+        "One of them is omitted to avoid the tie"
+      ],
+      "correct_index": 1,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "Con conteos iguales, `most_common` respeta el orden de primera aparición, así que `'r'` precede a `'b'`. El orden alfabético pondría `'b'` primero, pero no es la regla: el desempate depende de cuándo se vio cada clave, no de su nombre.",
+      "explanation_en": "With equal counts, `most_common` keeps first-encounter order, so `'r'` comes before `'b'`. Alphabetical order would put `'b'` first, but it is not the rule: the tie is broken by when each key was seen, not by its name.",
+      "source": "Python Docs — https://docs.python.org/3/library/collections.html",
+      "expected_time_ms": 45000,
+      "tags": [
+        "counter",
+        "most_common",
+        "empates"
+      ]
+    },
+    {
+      "id": "q200605_003",
+      "skill_id": "sk200605",
+      "type": "multiple_choice",
+      "difficulty_tier": "hard",
+      "question_es": "Un paso de limpieza usa `d = defaultdict(list)` y consulta `d.get('nuevo')` con una clave que no existe. ¿Qué devuelve?",
+      "question_en": "A cleaning step uses `d = defaultdict(list)` and calls `d.get('nuevo')` with a key that does not exist. What does it return?",
+      "options_es": [
+        "Una lista vacía, que además queda guardada en d",
+        "Lanza KeyError, como un dict corriente",
+        "None, porque get no consulta default_factory",
+        "Una lista vacía, pero sin guardarla en d"
+      ],
+      "options_en": [
+        "An empty list, which is also stored in d",
+        "Raises KeyError, like a plain dict",
+        "None, since get skips default_factory",
+        "An empty list, but without storing it in d"
+      ],
+      "correct_index": 2,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "`__missing__` solo lo invoca `__getitem__`, es decir, `d[clave]`; `dict.get` se comporta como en un dict normal y devuelve `None`. Esperar una lista vacía es tentador porque `d['nuevo']` sí la crearía, pero `get` no pasa por ese mecanismo.",
+      "explanation_en": "`__missing__` is only invoked by `__getitem__`, that is `d[key]`; `dict.get` behaves as in a normal dict and returns `None`. Expecting an empty list is tempting because `d['nuevo']` would create one, but `get` does not go through that mechanism.",
+      "source": "Python Docs — https://docs.python.org/3/library/collections.html",
+      "expected_time_ms": 70000,
+      "tags": [
+        "defaultdict",
+        "get",
+        "default_factory"
+      ]
+    },
+    {
+      "id": "q200605_004",
+      "skill_id": "sk200605",
+      "type": "multiple_choice",
+      "difficulty_tier": "hard",
+      "question_es": "Un script hace `grupos = [g for _, g in groupby(filas, key)]` y después recorre cada grupo con `list(g)`. ¿Qué pasa con los grupos anteriores al último?",
+      "question_en": "A script runs `groups = [g for _, g in groupby(rows, key)]` and then walks each group with `list(g)`. What happens to the groups before the last one?",
+      "options_es": [
+        "Conservan sus filas porque groupby las copia",
+        "Lanzan StopIteration al empezar el recorrido",
+        "Salen ordenados por clave de forma automática",
+        "Ya no son visibles porque comparten el origen"
+      ],
+      "options_en": [
+        "They keep their rows because groupby copies them",
+        "They raise StopIteration when the walk starts",
+        "They come out sorted by key automatically",
+        "They are unreadable since they share the source"
+      ],
+      "correct_index": 3,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "Cada grupo es un iterador que comparte el iterable de origen con `groupby`; al avanzar, el grupo anterior deja de verse. Por eso hay que guardar `list(g)` en cada vuelta, no recoger los iteradores `g` para recorrerlos más tarde.",
+      "explanation_en": "Each group is an iterator sharing the underlying iterable with `groupby`; once it advances, the previous group is no longer visible. That is why you must store `list(g)` on each pass instead of collecting the `g` iterators to walk them later.",
+      "source": "Python Docs — https://docs.python.org/3/library/itertools.html",
+      "expected_time_ms": 70000,
+      "tags": [
+        "groupby",
+        "iteradores",
+        "grupos"
+      ]
+    },
+    {
+      "id": "q200605_005",
+      "skill_id": "sk200605",
+      "type": "true_false",
+      "difficulty_tier": "easy",
+      "question_es": "Verdadero o falso: `Counter.update(otros)` suma los conteos de `otros` a los que ya hay, en lugar de reemplazarlos como hace `dict.update`.",
+      "question_en": "True or false: `Counter.update(other)` adds the counts of `other` to the existing ones instead of replacing them like `dict.update` does.",
+      "options_es": [
+        "Verdadero",
+        "Falso"
+      ],
+      "options_en": [
+        "True",
+        "False"
+      ],
+      "correct_index": 0,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "Verdadero. `Counter.update` acumula: suma conteos en vez de sobrescribir el valor. Quien lo trate como el `update` de un `dict` perdería los totales ya contados al mezclar un lote nuevo.",
+      "explanation_en": "True. `Counter.update` accumulates: it adds counts instead of overwriting the value. Treating it like a `dict` `update` would lose the totals already counted when merging a new batch.",
+      "source": "Python Docs — https://docs.python.org/3/library/collections.html",
+      "expected_time_ms": 25000,
+      "tags": [
+        "counter",
+        "update"
+      ]
+    },
+    {
+      "id": "q200605_006",
+      "skill_id": "sk200605",
+      "type": "fill_blank_exec",
+      "difficulty_tier": "medium",
+      "question_es": "Un trabajo carga filas en lotes de 2 y el último lote puede quedar más corto. Rellena el hueco con la función de `itertools` que agrupa en tuplas de longitud n, para que el programa imprima estas tres líneas: `('r1', 'r2')`, `('r3', 'r4')`, `('r5',)`.\n\n```python\nimport itertools\nrows = ['r1', 'r2', 'r3', 'r4', 'r5']\nfor b in itertools.___(rows, 2):\n    print(b)\n```",
+      "question_en": "A job loads rows in batches of 2 and the last batch may be shorter. Fill in the blank with the `itertools` function that groups data into tuples of length n, so the program prints these three lines: `('r1', 'r2')`, `('r3', 'r4')`, `('r5',)`.\n\n```python\nimport itertools\nrows = ['r1', 'r2', 'r3', 'r4', 'r5']\nfor b in itertools.___(rows, 2):\n    print(b)\n```",
+      "options_es": null,
+      "options_en": null,
+      "correct_index": null,
+      "correct_answer_es": "('r1', 'r2')\n('r3', 'r4')\n('r5',)",
+      "correct_answer_en": "('r1', 'r2')\n('r3', 'r4')\n('r5',)",
+      "explanation_es": "`batched(iterable, n)` devuelve tuplas de longitud `n` y la última puede ser más corta, como `('r5',)`. `islice` no sirve: devuelve elementos sueltos de un tramo, no lotes completos.",
+      "explanation_en": "`batched(iterable, n)` yields tuples of length `n` and the last one may be shorter, like `('r5',)`. `islice` does not fit: it returns single elements from a range, not whole batches.",
+      "source": "Python Docs — https://docs.python.org/3/library/itertools.html",
+      "expected_time_ms": 70000,
+      "tags": [
+        "batched",
+        "itertools",
+        "lotes"
+      ]
+    },
+    {
+      "id": "q200605_007",
+      "skill_id": "sk200605",
+      "type": "fill_blank_exec",
+      "difficulty_tier": "medium",
+      "question_es": "Un inventario resta lo vendido del stock usando conteos. Rellena el hueco con el método de `Counter` que resta conteos (no los reemplaza ni los suma) para que el programa imprima `Counter({'a': 3, 'b': 0, 'c': -3})`.\n\n```python\nfrom collections import Counter\nstock = Counter(a=4, b=2, c=0)\nsold = Counter(a=1, b=2, c=3)\nstock.___(sold)\nprint(stock)\n```",
+      "question_en": "An inventory subtracts what was sold from the stock using counts. Fill in the blank with the `Counter` method that subtracts counts (neither replacing nor adding them) so the program prints `Counter({'a': 3, 'b': 0, 'c': -3})`.\n\n```python\nfrom collections import Counter\nstock = Counter(a=4, b=2, c=0)\nsold = Counter(a=1, b=2, c=3)\nstock.___(sold)\nprint(stock)\n```",
+      "options_es": null,
+      "options_en": null,
+      "correct_index": null,
+      "correct_answer_es": "Counter({'a': 3, 'b': 0, 'c': -3})",
+      "correct_answer_en": "Counter({'a': 3, 'b': 0, 'c': -3})",
+      "explanation_es": "`subtract` resta conteos y admite resultados cero o negativos, por eso `'c'` queda en `-3`. Un `update` sumaría en su lugar y dejaría `'a': 5`.",
+      "explanation_en": "`subtract` subtracts counts and allows zero or negative results, which is why `'c'` ends at `-3`. An `update` would add instead and leave `'a': 5`.",
+      "source": "Python Docs — https://docs.python.org/3/library/collections.html",
+      "expected_time_ms": 60000,
+      "tags": [
+        "counter",
+        "subtract"
+      ]
+    },
+    {
+      "id": "q200605_008",
+      "skill_id": "sk200605",
+      "type": "fill_blank_exec",
+      "difficulty_tier": "medium",
+      "question_es": "Un paso agrupa pares (color, valor) y debe guardar cada valor una sola vez por color. Rellena el hueco con la fábrica de `defaultdict` para un diccionario de conjuntos, de modo que el programa imprima `[('blue', {2, 4}), ('red', {1, 3})]`.\n\n```python\nfrom collections import defaultdict\nevents = [('red', 1), ('blue', 2), ('red', 3), ('blue', 4), ('red', 1), ('blue', 4)]\nd = defaultdict(___)\nfor k, v in events:\n    d[k].add(v)\nprint(sorted(d.items()))\n```",
+      "question_en": "A step groups (color, value) pairs and must keep each value only once per color. Fill in the blank with the `defaultdict` factory for a dictionary of sets, so the program prints `[('blue', {2, 4}), ('red', {1, 3})]`.\n\n```python\nfrom collections import defaultdict\nevents = [('red', 1), ('blue', 2), ('red', 3), ('blue', 4), ('red', 1), ('blue', 4)]\nd = defaultdict(___)\nfor k, v in events:\n    d[k].add(v)\nprint(sorted(d.items()))\n```",
+      "options_es": null,
+      "options_en": null,
+      "correct_index": null,
+      "correct_answer_es": "[('blue', {2, 4}), ('red', {1, 3})]",
+      "correct_answer_en": "[('blue', {2, 4}), ('red', {1, 3})]",
+      "explanation_es": "Con `set` como `default_factory`, cada clave nueva recibe un conjunto vacío y `add` ignora los repetidos. Con `list` el programa fallaría con AttributeError, porque las listas no tienen `add`.",
+      "explanation_en": "With `set` as `default_factory`, each new key receives an empty set and `add` ignores repeats. With `list` the program would fail with AttributeError, because lists have no `add`.",
+      "source": "Python Docs — https://docs.python.org/3/library/collections.html",
+      "expected_time_ms": 65000,
+      "tags": [
+        "defaultdict",
+        "set",
+        "agrupar"
+      ]
+    },
+    {
+      "id": "q200605_009",
+      "skill_id": "sk200605",
+      "type": "code_output",
+      "difficulty_tier": "expert",
+      "question_es": "¿Qué imprime el siguiente código?\n\n```python\nfrom itertools import accumulate\nprint(list(accumulate([5, 3, 2], initial=10)))\n```",
+      "question_en": "What does the following code print?\n\n```python\nfrom itertools import accumulate\nprint(list(accumulate([5, 3, 2], initial=10)))\n```",
+      "options_es": [
+        "[15, 18, 20]",
+        "[10, 15, 18]",
+        "[10, 15, 18, 20]",
+        "[20, 18, 15, 10]"
+      ],
+      "options_en": [
+        "[15, 18, 20]",
+        "[10, 15, 18]",
+        "[10, 15, 18, 20]",
+        "[20, 18, 15, 10]"
+      ],
+      "correct_index": 2,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "Con `initial=10` la acumulación arranca en ese valor y la salida tiene un elemento más que la entrada: 10, 15, 18, 20. Omitir el valor inicial es el fallo típico: daría `[5, 8, 10]`, que no es ninguna de estas opciones.",
+      "explanation_en": "With `initial=10` the accumulation starts at that value and the output has one more element than the input: 10, 15, 18, 20. Forgetting the initial value is the typical slip: it would give `[5, 8, 10]`, which is not among these options.",
+      "source": "Python Docs — https://docs.python.org/3/library/itertools.html",
+      "expected_time_ms": 100000,
+      "tags": [
+        "accumulate",
+        "initial",
+        "itertools"
+      ]
+    },
+    {
+      "id": "q200605_010",
+      "skill_id": "sk200605",
+      "type": "fill_blank",
+      "difficulty_tier": "hard",
+      "question_es": "Completa el constructor alterno de `itertools.chain` que encadena de forma perezosa los elementos de un único iterable de iterables (por ejemplo, una lista de ficheros): `chain.___(lista_de_fuentes)`",
+      "question_en": "Complete the alternate constructor of `itertools.chain` that lazily chains the items of a single iterable of iterables (for example, a list of files): `chain.___(list_of_sources)`",
+      "options_es": null,
+      "options_en": null,
+      "correct_index": null,
+      "correct_answer_es": "from_iterable",
+      "correct_answer_en": "from_iterable",
+      "explanation_es": "`chain.from_iterable` recibe un único argumento iterable y lo evalúa de forma perezosa. Llamar a `chain(lista_de_fuentes)` a secas trataría la lista entera como una sola fuente y no encadenaría sus elementos.",
+      "explanation_en": "`chain.from_iterable` takes a single iterable argument and evaluates it lazily. Calling plain `chain(list_of_sources)` would treat the whole list as one source and would not chain its elements.",
+      "source": "Python Docs — https://docs.python.org/3/library/itertools.html",
+      "expected_time_ms": 75000,
+      "tags": [
+        "chain",
+        "from_iterable"
+      ]
+    }
+  ]
+}

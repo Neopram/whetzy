@@ -1,0 +1,280 @@
+{
+  "questions": [
+    {
+      "id": "q200601_001",
+      "skill_id": "sk200601",
+      "type": "multiple_choice",
+      "difficulty_tier": "easy",
+      "question_es": "En un pipeline, el paso de entrada pasa a csv.reader una lista de líneas ya leídas en lugar de un fichero. ¿Qué requisito debe cumplir el argumento csvfile?",
+      "question_en": "In a pipeline, the input step passes csv.reader a list of already-read lines instead of a file. What requirement must the csvfile argument meet?",
+      "options_es": [
+        "Un iterable de cadenas, como un fichero o una lista",
+        "Un objeto con método seek para poder releer líneas",
+        "Una ruta de fichero que el módulo abre por su cuenta",
+        "Un objeto de bytes que el módulo decodifica en UTF-8"
+      ],
+      "options_en": [
+        "An iterable of strings, such as a file or a list",
+        "An object with a seek method so lines can be re-read",
+        "A file path string that the module opens by itself",
+        "A bytes object that the module decodes as UTF-8"
+      ],
+      "correct_index": 0,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "csvfile debe ser un iterable de cadenas con formato CSV, y una lista de líneas sirve igual que un objeto fichero. Una ruta no vale: la apertura del fichero es cosa del programador, no de reader.",
+      "explanation_en": "csvfile must be an iterable of strings in CSV format, and a list of lines works just like a file object. A path is not accepted: opening the file is the programmer's job, not reader's.",
+      "source": "Python Docs — https://docs.python.org/3/library/csv.html",
+      "expected_time_ms": 25000,
+      "tags": [
+        "csv",
+        "reader",
+        "iterable"
+      ]
+    },
+    {
+      "id": "q200601_002",
+      "skill_id": "sk200601",
+      "type": "multiple_choice",
+      "difficulty_tier": "medium",
+      "question_es": "Un paso de carga usa csv.DictWriter(f, fieldnames=['id', 'name']) y llama a writerow con {'id': 1, 'name': 'Ana', 'tmp': 'x'}. ¿Qué ocurre con la clave sobrante 'tmp'?",
+      "question_en": "A load step uses csv.DictWriter(f, fieldnames=['id', 'name']) and calls writerow with {'id': 1, 'name': 'Ana', 'tmp': 'x'}. What happens to the extra key 'tmp'?",
+      "options_es": [
+        "La clave sobrante se ignora y la fila sale con dos columnas",
+        "Se lanza un ValueError, porque extrasaction vale 'raise'",
+        "Se añade una tercera columna llamada tmp tras las demás",
+        "Se guarda en una lista bajo la clave restkey de la fila"
+      ],
+      "options_en": [
+        "The extra key is ignored and the row has only two columns",
+        "A ValueError is raised, because extrasaction is 'raise'",
+        "A third column named tmp is appended after the others",
+        "It is stored in a list under the row's restkey key"
+      ],
+      "correct_index": 1,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "extrasaction decide qué hacer con las claves que no están en fieldnames y su valor inicial es 'raise', así que writerow lanza ValueError. Ignorar la clave exige pasar extrasaction='ignore' de forma explícita.",
+      "explanation_en": "extrasaction decides what to do with keys that are not in fieldnames, and it starts as 'raise', so writerow raises ValueError. Ignoring the key requires passing extrasaction='ignore' explicitly.",
+      "source": "Python Docs — https://docs.python.org/3/library/csv.html",
+      "expected_time_ms": 45000,
+      "tags": [
+        "csv",
+        "dictwriter",
+        "extrasaction"
+      ]
+    },
+    {
+      "id": "q200601_003",
+      "skill_id": "sk200601",
+      "type": "multiple_choice",
+      "difficulty_tier": "medium",
+      "question_es": "Un DictReader se crea con fieldnames=['id', 'name', 'city'] y el fichero contiene la línea «2,Luis». ¿Qué valor tiene row['city'] para esa fila?",
+      "question_en": "A DictReader is created with fieldnames=['id', 'name', 'city'] and the file contains the line \"2,Luis\". What value does row['city'] have for that row?",
+      "options_es": [
+        "Una cadena vacía, porque el campo no existe",
+        "Se lanza un error porque faltan campos en la fila",
+        "None, el valor que restval toma si no se indica",
+        "La clave city no existe en el diccionario de la fila"
+      ],
+      "options_en": [
+        "An empty string, because the field does not exist",
+        "An error is raised because the row is missing fields",
+        "None, the value restval takes when not specified",
+        "The city key is not present in that row's dictionary"
+      ],
+      "correct_index": 2,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "Cuando una fila no vacía trae menos campos que fieldnames, los que faltan se rellenan con restval, que vale None si no lo cambias. La clave city sí existe, con ese valor, y no hay error.",
+      "explanation_en": "When a non-blank row has fewer fields than fieldnames, the missing ones are filled with restval, which is None unless you change it. The city key does exist, holding that value, and no error occurs.",
+      "source": "Python Docs — https://docs.python.org/3/library/csv.html",
+      "expected_time_ms": 45000,
+      "tags": [
+        "csv",
+        "dictreader",
+        "restval"
+      ]
+    },
+    {
+      "id": "q200601_004",
+      "skill_id": "sk200601",
+      "type": "multiple_choice",
+      "difficulty_tier": "hard",
+      "question_es": "Un fichero de entrada tiene una celda entre comillas con un salto de línea dentro. Se abre sin newline='' y se pasa a csv.reader. ¿Qué problema documenta el módulo?",
+      "question_en": "An input file has a quoted cell with a line break inside. It is opened without newline='' and passed to csv.reader. What problem does the module's documentation describe?",
+      "options_es": [
+        "Se ignora el delimitador y cada línea queda como una sola celda",
+        "El fichero se decodifica con otra codificación distinta de UTF-8",
+        "Las celdas numéricas se convierten en float sin avisar",
+        "El salto de línea dentro de las comillas se interpreta mal"
+      ],
+      "options_en": [
+        "The delimiter is ignored and each line ends up as one cell",
+        "The file is decoded with an encoding other than UTF-8",
+        "Numeric cells are converted to float without any warning",
+        "The line break inside the quotes is interpreted wrongly"
+      ],
+      "correct_index": 3,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "El módulo aplica su propio tratamiento de saltos de línea, y para eso open no debe traducirlos antes: newline='' lo garantiza. Sin él, los saltos dentro de campos entrecomillados no se interpretan bien; la codificación y los tipos no tienen relación.",
+      "explanation_en": "The module applies its own newline handling, so open must not translate line breaks beforehand, and newline='' guarantees that. Without it, line breaks inside quoted fields are not interpreted properly; encoding and types are unrelated.",
+      "source": "Python Docs — https://docs.python.org/3/library/csv.html",
+      "expected_time_ms": 75000,
+      "tags": [
+        "csv",
+        "newline",
+        "quoting"
+      ]
+    },
+    {
+      "id": "q200601_005",
+      "skill_id": "sk200601",
+      "type": "true_false",
+      "difficulty_tier": "easy",
+      "question_es": "Cuando csv.writer escribe una fila que contiene None (por ejemplo, un NULL de SQL), esa celda sale como cadena vacía.",
+      "question_en": "When csv.writer writes a row containing None (for example, an SQL NULL), that cell comes out as an empty string.",
+      "options_es": [
+        "Verdadero",
+        "Falso"
+      ],
+      "options_en": [
+        "True",
+        "False"
+      ],
+      "correct_index": 0,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "Verdadero. El writer escribe None como cadena vacía para facilitar el volcado de NULL de SQL, aunque la transformación no es reversible: al leer volverá una cadena vacía, no None.",
+      "explanation_en": "True. The writer writes None as an empty string to make dumping SQL NULL easy, although the transformation is not reversible: reading it back gives an empty string, not None.",
+      "source": "Python Docs — https://docs.python.org/3/library/csv.html",
+      "expected_time_ms": 25000,
+      "tags": [
+        "csv",
+        "writer",
+        "none"
+      ]
+    },
+    {
+      "id": "q200601_006",
+      "skill_id": "sk200601",
+      "type": "fill_blank_exec",
+      "difficulty_tier": "medium",
+      "question_es": "Un fichero de entrada separa los campos con espacios y entrecomilla con el carácter |. Rellena el hueco para que el programa imprima `['Spam', 'Lovely Spam', 'Eggs']`.\n\n```python\nimport csv\nlines = [\"Spam |Lovely Spam| Eggs\"]\nrow = next(csv.reader(lines, delimiter=\" \", quotechar=___))\nprint(row)\n```",
+      "question_en": "An input file separates fields with spaces and quotes them with the | character. Fill in the blank so the program prints `['Spam', 'Lovely Spam', 'Eggs']`.\n\n```python\nimport csv\nlines = [\"Spam |Lovely Spam| Eggs\"]\nrow = next(csv.reader(lines, delimiter=\" \", quotechar=___))\nprint(row)\n```",
+      "options_es": null,
+      "options_en": null,
+      "correct_index": null,
+      "correct_answer_es": "['Spam', 'Lovely Spam', 'Eggs']",
+      "correct_answer_en": "['Spam', 'Lovely Spam', 'Eggs']",
+      "explanation_es": "quotechar indica qué carácter delimita los campos con espacios internos; con '|' el texto Lovely Spam queda como una sola celda. Con otro carácter, el espacio partiría el campo en dos.",
+      "explanation_en": "quotechar sets which character delimits fields containing spaces; with '|' the text Lovely Spam stays as a single cell. With any other character, the space would split the field in two.",
+      "source": "Python Docs — https://docs.python.org/3/library/csv.html",
+      "expected_time_ms": 60000,
+      "tags": [
+        "csv",
+        "quotechar",
+        "delimiter"
+      ]
+    },
+    {
+      "id": "q200601_007",
+      "skill_id": "sk200601",
+      "type": "fill_blank_exec",
+      "difficulty_tier": "hard",
+      "question_es": "La segunda fila del fichero tiene un campo de más. Rellena el hueco (el nombre de la clave) para que el programa imprima `['extra']`.\n\n```python\nimport csv, io\ntext = \"id,name\\n1,Ana,extra\\n\"\nr = csv.DictReader(io.StringIO(text), restkey=\"___\")\nprint(next(r)[\"rest\"])\n```",
+      "question_en": "The file's second row has one field too many. Fill in the blank (the key name) so the program prints `['extra']`.\n\n```python\nimport csv, io\ntext = \"id,name\\n1,Ana,extra\\n\"\nr = csv.DictReader(io.StringIO(text), restkey=\"___\")\nprint(next(r)[\"rest\"])\n```",
+      "options_es": null,
+      "options_en": null,
+      "correct_index": null,
+      "correct_answer_es": "['extra']",
+      "correct_answer_en": "['extra']",
+      "explanation_es": "Los datos sobrantes se guardan en una lista bajo el nombre que indica restkey, de modo que la clave usada al imprimir debe coincidir con ese nombre. Con el valor por omisión, None, la clave sería None.",
+      "explanation_en": "Leftover data is stored in a list under the name given by restkey, so the key used when printing must match that name. With the default value, None, the key would be None.",
+      "source": "Python Docs — https://docs.python.org/3/library/csv.html",
+      "expected_time_ms": 80000,
+      "tags": [
+        "csv",
+        "dictreader",
+        "restkey"
+      ]
+    },
+    {
+      "id": "q200601_008",
+      "skill_id": "sk200601",
+      "type": "fill_blank_exec",
+      "difficulty_tier": "hard",
+      "question_es": "El destino solo admite comillas en los campos que contienen caracteres especiales, como el delimitador. Rellena el hueco con la constante adecuada para que el programa imprima `Ana,\"x,y\",30`.\n\n```python\nimport csv, io\nbuf = io.StringIO()\nw = csv.writer(buf, quoting=csv.___, lineterminator=\"\\n\")\nw.writerow([\"Ana\", \"x,y\", 30])\nprint(buf.getvalue().strip())\n```",
+      "question_en": "The destination allows quotes only on fields that contain special characters, such as the delimiter. Fill in the blank with the right constant so the program prints `Ana,\"x,y\",30`.\n\n```python\nimport csv, io\nbuf = io.StringIO()\nw = csv.writer(buf, quoting=csv.___, lineterminator=\"\\n\")\nw.writerow([\"Ana\", \"x,y\", 30])\nprint(buf.getvalue().strip())\n```",
+      "options_es": null,
+      "options_en": null,
+      "correct_index": null,
+      "correct_answer_es": "Ana,\"x,y\",30",
+      "correct_answer_en": "Ana,\"x,y\",30",
+      "explanation_es": "QUOTE_MINIMAL entrecomilla solo los campos con caracteres especiales, así que únicamente x,y lleva comillas por su coma. QUOTE_NONNUMERIC también habría entrecomillado Ana.",
+      "explanation_en": "QUOTE_MINIMAL quotes only fields containing special characters, so only x,y gets quotes because of its comma. QUOTE_NONNUMERIC would have quoted Ana as well.",
+      "source": "Python Docs — https://docs.python.org/3/library/csv.html",
+      "expected_time_ms": 80000,
+      "tags": [
+        "csv",
+        "quoting",
+        "writer"
+      ]
+    },
+    {
+      "id": "q200601_009",
+      "skill_id": "sk200601",
+      "type": "code_output",
+      "difficulty_tier": "expert",
+      "question_es": "¿Qué imprime este código?\n\n```python\nimport csv\nrows = csv.reader(['\"a,b\",c'], quoting=csv.QUOTE_NONE)\nprint(next(rows))\n```",
+      "question_en": "What does this code print?\n\n```python\nimport csv\nrows = csv.reader(['\"a,b\",c'], quoting=csv.QUOTE_NONE)\nprint(next(rows))\n```",
+      "options_es": [
+        "['a,b', 'c']",
+        "['\"a,b\"', 'c']",
+        "['\"a', 'b\"', 'c']",
+        "['a', 'b', 'c', '']"
+      ],
+      "options_en": [
+        "['a,b', 'c']",
+        "['\"a,b\"', 'c']",
+        "['\"a', 'b\"', 'c']",
+        "['a', 'b', 'c', '']"
+      ],
+      "correct_index": 2,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "Con QUOTE_NONE el reader no da ningún tratamiento especial a las comillas, así que la coma interna parte el campo y las comillas quedan pegadas al texto. Con el modo por omisión sí se obtendría ['a,b', 'c'].",
+      "explanation_en": "With QUOTE_NONE the reader gives quote characters no special processing, so the inner comma splits the field and the quotes stay attached to the text. Only the default mode would give ['a,b', 'c'].",
+      "source": "Python Docs — https://docs.python.org/3/library/csv.html",
+      "expected_time_ms": 100000,
+      "tags": [
+        "csv",
+        "quote_none",
+        "reader"
+      ]
+    },
+    {
+      "id": "q200601_010",
+      "skill_id": "sk200601",
+      "type": "fill_blank",
+      "difficulty_tier": "medium",
+      "question_es": "Un paso de ingesta recibe una muestra de un CSV y debe decidir si la primera fila es una cabecera de columnas. ¿Qué método de Sniffer se llama? sniffer.___(muestra)",
+      "question_en": "An ingestion step receives a sample of a CSV and must decide whether the first row is a series of column headers. Which Sniffer method is called? sniffer.___(sample)",
+      "options_es": null,
+      "options_en": null,
+      "correct_index": null,
+      "correct_answer_es": "has_header",
+      "correct_answer_en": "has_header",
+      "explanation_es": "has_header analiza la muestra y devuelve True si la primera fila parece una serie de cabeceras de columna. Es una heurística aproximada, así que puede dar falsos positivos y negativos.",
+      "explanation_en": "has_header analyzes the sample and returns True if the first row appears to be a series of column headers. It is a rough heuristic, so it can give false positives and negatives.",
+      "source": "Python Docs — https://docs.python.org/3/library/csv.html",
+      "expected_time_ms": 35000,
+      "tags": [
+        "csv",
+        "sniffer",
+        "header"
+      ]
+    }
+  ]
+}

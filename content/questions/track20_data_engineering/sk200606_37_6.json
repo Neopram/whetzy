@@ -1,0 +1,298 @@
+{
+  "questions": [
+    {
+      "id": "q200606_001",
+      "skill_id": "sk200606",
+      "type": "multiple_choice",
+      "difficulty_tier": "easy",
+      "question_es": "Un pipeline carga un fichero con INSERT ... ON CONFLICT. ¿Qué hace el UPSERT cuando la fila nueva violaría una restricción de unicidad?",
+      "question_en": "A pipeline loads a file with INSERT ... ON CONFLICT. What does the UPSERT do when the new row would violate a uniqueness constraint?",
+      "options_es": [
+        "Aborta la carga y deshace las filas insertadas hasta ahí",
+        "Hace que el INSERT actúe como un UPDATE o no haga nada",
+        "Inserta la fila igualmente y conserva la clave duplicada",
+        "Borra la fila antigua y la recrea con un rowid nuevo"
+      ],
+      "options_en": [
+        "Aborts the load and undoes the rows inserted so far",
+        "Makes the INSERT behave as an UPDATE or do nothing",
+        "Inserts the row anyway and keeps a duplicate key",
+        "Deletes the old row and recreates it with a new rowid"
+      ],
+      "correct_index": 1,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "El UPSERT convierte el INSERT conflictivo en un UPDATE o en una operación sin efecto, así que la carga sigue adelante. Abortar es lo que haría un INSERT normal, no un UPSERT, y es la confusión más frecuente.",
+      "explanation_en": "The UPSERT turns the conflicting INSERT into an UPDATE or a no-op, so the load keeps going. Aborting is what a plain INSERT would do, not an UPSERT, and it is the most common mix-up.",
+      "source": "SQLite Documentation — https://www.sqlite.org/lang_upsert.html",
+      "expected_time_ms": 25000,
+      "tags": [
+        "upsert",
+        "insert",
+        "unique"
+      ],
+      "code_es": null,
+      "code_en": null
+    },
+    {
+      "id": "q200606_002",
+      "skill_id": "sk200606",
+      "type": "multiple_choice",
+      "difficulty_tier": "medium",
+      "question_es": "Un pipeline recibe filas que rompen restricciones distintas. ¿Con cuál de ellas el UPSERT no interviene?",
+      "question_en": "A pipeline receives rows that break different constraints. For which of them does the UPSERT not step in?",
+      "options_es": [
+        "Un valor repetido en una columna UNIQUE",
+        "Una clave repetida en la PRIMARY KEY",
+        "Un NULL en una columna declarada NOT NULL",
+        "Un valor repetido cubierto por un índice único"
+      ],
+      "options_en": [
+        "A repeated value in a UNIQUE column",
+        "A repeated key in the PRIMARY KEY",
+        "A NULL in a column declared NOT NULL",
+        "A repeated value covered by a unique index"
+      ],
+      "correct_index": 2,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "El UPSERT solo actúa ante restricciones de unicidad; un NULL en NOT NULL sigue fallando con error. Las otras tres opciones son UNIQUE, PRIMARY KEY e índice único, que sí cuentan como unicidad.",
+      "explanation_en": "The UPSERT only acts on uniqueness constraints; a NULL in a NOT NULL column still fails with an error. The other three options are UNIQUE, PRIMARY KEY and a unique index, which all count as uniqueness.",
+      "source": "SQLite Documentation — https://www.sqlite.org/lang_upsert.html",
+      "expected_time_ms": 40000,
+      "tags": [
+        "upsert",
+        "constraints",
+        "not-null"
+      ],
+      "code_es": null,
+      "code_en": null
+    },
+    {
+      "id": "q200606_003",
+      "skill_id": "sk200606",
+      "type": "multiple_choice",
+      "difficulty_tier": "easy",
+      "question_es": "En el DO UPDATE de un UPSERT sobre la tabla stock, ¿qué expresión da el valor de la columna total que el fichero de entrada intentaba insertar?",
+      "question_en": "In the DO UPDATE of an UPSERT on the stock table, which expression gives the value of the total column that the input file was trying to insert?",
+      "options_es": [
+        "new.total",
+        "stock.total",
+        "inserted_row.total",
+        "excluded.total"
+      ],
+      "options_en": [
+        "new.total",
+        "stock.total",
+        "inserted_row.total",
+        "excluded.total"
+      ],
+      "correct_index": 3,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "El calificador excluded. recoge el valor que se habría insertado sin el conflicto. Escribir total o stock.total se refiere al valor original que ya estaba en la tabla, que es el error habitual.",
+      "explanation_en": "The excluded. qualifier holds the value that would have been inserted without the conflict. Writing total or stock.total refers to the original value already in the table, which is the usual mistake.",
+      "source": "SQLite Documentation — https://www.sqlite.org/lang_upsert.html",
+      "expected_time_ms": 30000,
+      "tags": [
+        "upsert",
+        "excluded",
+        "do-update"
+      ],
+      "code_es": null,
+      "code_en": null
+    },
+    {
+      "id": "q200606_004",
+      "skill_id": "sk200606",
+      "type": "multiple_choice",
+      "difficulty_tier": "hard",
+      "question_es": "Un INSERT lleva varias cláusulas ON CONFLICT para distintas restricciones. ¿En cuáles puede omitirse el objetivo de conflicto?",
+      "question_en": "An INSERT has several ON CONFLICT clauses for different constraints. In which of them can the conflict target be left out?",
+      "options_es": [
+        "Solo en la última cláusula ON CONFLICT de ese INSERT",
+        "En cualquiera, si la tabla tiene una única columna UNIQUE",
+        "Solo en la primera cláusula ON CONFLICT del INSERT",
+        "En todas, porque el motor deduce la restricción afectada"
+      ],
+      "options_en": [
+        "Only in the last ON CONFLICT clause found in the INSERT",
+        "In any of them, if the table has a single UNIQUE column",
+        "Only in the first ON CONFLICT clause of the INSERT",
+        "In all of them, since the engine infers the affected constraint"
+      ],
+      "correct_index": 0,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "El objetivo puede omitirse únicamente en la última cláusula; en las anteriores es obligatorio. Pensar que basta con la primera es tentador porque se evalúan en orden, pero la omisión se reserva a la que recoge lo que las anteriores no capturan.",
+      "explanation_en": "The target can be omitted only in the last clause; in the earlier ones it is mandatory. Picking the first is tempting because they are checked in order, but omission is reserved for the clause that catches what the earlier ones do not.",
+      "source": "SQLite Documentation — https://www.sqlite.org/lang_upsert.html",
+      "expected_time_ms": 70000,
+      "tags": [
+        "upsert",
+        "conflict-target"
+      ],
+      "code_es": null,
+      "code_en": null
+    },
+    {
+      "id": "q200606_005",
+      "skill_id": "sk200606",
+      "type": "multiple_choice",
+      "difficulty_tier": "medium",
+      "question_es": "Un DO UPDATE termina con un WHERE que compara excluded.fecha con la fecha guardada. ¿Para qué sirve ese WHERE final?",
+      "question_en": "A DO UPDATE ends with a WHERE that compares excluded.fecha with the stored date. What is that final WHERE for?",
+      "options_es": [
+        "Limitar el UPDATE a la única fila que provocó el conflicto",
+        "Elegir qué restricción de unicidad concreta dispara el UPSERT",
+        "Permitir que el UPDATE modifique varias filas del lote a la vez",
+        "Volver el UPDATE un no-op según los valores viejos o nuevos"
+      ],
+      "options_en": [
+        "Restricting the UPDATE to the row that caused the conflict",
+        "Choosing which uniqueness constraint fires the UPSERT",
+        "Letting the UPDATE modify several rows at once",
+        "Making the UPDATE a no-op depending on old or new values"
+      ],
+      "correct_index": 3,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "El WHERE final permite que el DO UPDATE no haga nada según los valores originales o nuevos, por ejemplo si el dato entrante no es más reciente. Limitar a una fila no hace falta: el DO UPDATE ya actúa solo sobre la fila en conflicto.",
+      "explanation_en": "The final WHERE lets the DO UPDATE do nothing depending on the original or new values, for example when the incoming data is not newer. Restricting to one row is unnecessary: the DO UPDATE already acts only on the conflicting row.",
+      "source": "SQLite Documentation — https://www.sqlite.org/lang_upsert.html",
+      "expected_time_ms": 45000,
+      "tags": [
+        "upsert",
+        "where",
+        "do-update"
+      ],
+      "code_es": null,
+      "code_en": null
+    },
+    {
+      "id": "q200606_006",
+      "skill_id": "sk200606",
+      "type": "true_false",
+      "difficulty_tier": "hard",
+      "question_es": "Verdadero o falso: en un INSERT de varias filas con ON CONFLICT, el motor decide una sola vez para todo el lote, así que si una fila choca, todas pasan por el DO UPDATE.",
+      "question_en": "True or false: in a multi-row INSERT with ON CONFLICT, the engine decides once for the whole batch, so if one row collides, all of them go through the DO UPDATE.",
+      "options_es": [
+        "Verdadero",
+        "Falso"
+      ],
+      "options_en": [
+        "True",
+        "False"
+      ],
+      "correct_index": 1,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "Falso. La decisión del UPSERT se toma por separado para cada fila, así que solo las filas que chocan activan el DO UPDATE o el DO NOTHING y las demás se insertan con normalidad.",
+      "explanation_en": "False. The UPSERT decision is made separately for each row, so only the colliding rows trigger the DO UPDATE or DO NOTHING and the rest are inserted normally.",
+      "source": "SQLite Documentation — https://www.sqlite.org/lang_upsert.html",
+      "expected_time_ms": 60000,
+      "tags": [
+        "upsert",
+        "multi-row",
+        "batch"
+      ],
+      "code_es": null,
+      "code_en": null
+    },
+    {
+      "id": "q200606_007",
+      "skill_id": "sk200606",
+      "type": "sql_exec",
+      "difficulty_tier": "hard",
+      "question_es": "Un pipeline recibe dos contactos: uno con fecha más reciente que la guardada y otro con la misma fecha. Completa el hueco para que el DO UPDATE solo actúe si la fecha nueva es estrictamente más reciente.",
+      "question_en": "A pipeline receives two contacts: one with a date newer than the stored one and one with the same date. Fill in the blank so the DO UPDATE only acts when the new date is strictly more recent.",
+      "options_es": null,
+      "options_en": null,
+      "correct_index": null,
+      "correct_answer_es": "name | phonenumber | validDate\n-----+-------------+----------\nAlice | 704-555-9999 | 2019-01-01\nBob | 704-555-3434 | 2018-01-01",
+      "correct_answer_en": "name | phonenumber | validDate\n-----+-------------+----------\nAlice | 704-555-9999 | 2019-01-01\nBob | 704-555-3434 | 2018-01-01",
+      "explanation_es": "Con excluded.validDate > phonebook2.validDate el WHERE solo se cumple para Alice (2019 frente a 2018), así que Bob, con fecha igual, queda en no-op. Con >= también se habría sobrescrito el teléfono de Bob.",
+      "explanation_en": "With excluded.validDate > phonebook2.validDate the WHERE holds only for Alice (2019 versus 2018), so Bob, with an equal date, becomes a no-op. With >= Bob's phone would have been overwritten too.",
+      "source": "SQLite Documentation — https://www.sqlite.org/lang_upsert.html",
+      "expected_time_ms": 75000,
+      "tags": [
+        "upsert",
+        "where",
+        "sqlite"
+      ],
+      "code_es": "CREATE TABLE phonebook2(name TEXT PRIMARY KEY, phonenumber TEXT, validDate TEXT);\nINSERT INTO phonebook2 VALUES('Alice','704-555-1212','2018-05-08');\nINSERT INTO phonebook2 VALUES('Bob','704-555-3434','2018-01-01');\nINSERT INTO phonebook2(name,phonenumber,validDate) VALUES('Alice','704-555-9999','2019-01-01'),('Bob','704-555-0000','2018-01-01') ON CONFLICT(name) DO UPDATE SET phonenumber=excluded.phonenumber, validDate=excluded.validDate WHERE excluded.validDate ___ phonebook2.validDate;\nSELECT name, phonenumber, validDate FROM phonebook2 ORDER BY name;",
+      "code_en": "CREATE TABLE phonebook2(name TEXT PRIMARY KEY, phonenumber TEXT, validDate TEXT);\nINSERT INTO phonebook2 VALUES('Alice','704-555-1212','2018-05-08');\nINSERT INTO phonebook2 VALUES('Bob','704-555-3434','2018-01-01');\nINSERT INTO phonebook2(name,phonenumber,validDate) VALUES('Alice','704-555-9999','2019-01-01'),('Bob','704-555-0000','2018-01-01') ON CONFLICT(name) DO UPDATE SET phonenumber=excluded.phonenumber, validDate=excluded.validDate WHERE excluded.validDate ___ phonebook2.validDate;\nSELECT name, phonenumber, validDate FROM phonebook2 ORDER BY name;"
+    },
+    {
+      "id": "q200606_008",
+      "skill_id": "sk200606",
+      "type": "sql_exec",
+      "difficulty_tier": "medium",
+      "question_es": "Un contador de palabras debe incrementarse cada vez que la palabra ya existe. Completa el hueco con la expresión que suma uno al valor guardado.",
+      "question_en": "A word counter must increase each time the word already exists. Fill in the blank with the expression that adds one to the stored value.",
+      "options_es": null,
+      "options_en": null,
+      "correct_index": null,
+      "correct_answer_es": "word | count\n-----+------\njovial | 3\nterse | 1",
+      "correct_answer_en": "word | count\n-----+------\njovial | 3\nterse | 1",
+      "explanation_es": "En el DO UPDATE, count sin calificar es el valor original guardado, por lo que count+1 lo incrementa. Usar excluded.count+1 partiría del 5 que se intentó insertar y daría otro resultado.",
+      "explanation_en": "In the DO UPDATE, an unqualified count is the stored original value, so count+1 increments it. Using excluded.count+1 would start from the 5 that was being inserted and give a different result.",
+      "source": "SQLite Documentation — https://www.sqlite.org/lang_upsert.html",
+      "expected_time_ms": 60000,
+      "tags": [
+        "upsert",
+        "counter",
+        "sqlite"
+      ],
+      "code_es": "CREATE TABLE vocabulary(word TEXT PRIMARY KEY, count INT DEFAULT 1);\nINSERT INTO vocabulary(word) VALUES('jovial');\nINSERT INTO vocabulary(word) VALUES('terse') ON CONFLICT(word) DO UPDATE SET count=count+1;\nINSERT INTO vocabulary(word,count) VALUES('jovial',5) ON CONFLICT(word) DO UPDATE SET count=___;\nINSERT INTO vocabulary(word) VALUES('jovial') ON CONFLICT(word) DO UPDATE SET count=count+1;\nSELECT word, count FROM vocabulary ORDER BY word;",
+      "code_en": "CREATE TABLE vocabulary(word TEXT PRIMARY KEY, count INT DEFAULT 1);\nINSERT INTO vocabulary(word) VALUES('jovial');\nINSERT INTO vocabulary(word) VALUES('terse') ON CONFLICT(word) DO UPDATE SET count=count+1;\nINSERT INTO vocabulary(word,count) VALUES('jovial',5) ON CONFLICT(word) DO UPDATE SET count=___;\nINSERT INTO vocabulary(word) VALUES('jovial') ON CONFLICT(word) DO UPDATE SET count=count+1;\nSELECT word, count FROM vocabulary ORDER BY word;"
+    },
+    {
+      "id": "q200606_009",
+      "skill_id": "sk200606",
+      "type": "sql_exec",
+      "difficulty_tier": "expert",
+      "question_es": "Un pipeline recibe una fila que choca a la vez con la clave id y con el email de otro registro. Solo debe ejecutarse la acción +1 sobre la fila con ese id. Completa el hueco del primer ON CONFLICT.",
+      "question_en": "A pipeline receives a row that collides both with an existing id and with another record's email. Only the +1 action must run, on the row with that id. Fill in the blank of the first ON CONFLICT.",
+      "options_es": null,
+      "options_en": null,
+      "correct_index": null,
+      "correct_answer_es": "id | hits\n---+-----\n1 | 1\n2 | 0",
+      "correct_answer_en": "id | hits\n---+-----\n1 | 1\n2 | 0",
+      "explanation_es": "Solo se ejecuta la primera cláusula ON CONFLICT con un objetivo coincidente, y las demás se omiten para esa fila. Con id primero, la fila 1 suma 1 y la fila 2 queda en 0.",
+      "explanation_en": "Only the first ON CONFLICT clause with a matching conflict target runs, and the others are bypassed for that row. With id first, row 1 gains 1 and row 2 stays at 0.",
+      "source": "SQLite Documentation — https://www.sqlite.org/lang_upsert.html",
+      "expected_time_ms": 100000,
+      "tags": [
+        "upsert",
+        "on-conflict",
+        "orden"
+      ],
+      "code_es": "CREATE TABLE users(id INTEGER PRIMARY KEY, email TEXT UNIQUE, hits INT);\nINSERT INTO users VALUES(1,'ana@x.com',0);\nINSERT INTO users VALUES(2,'bob@x.com',0);\nINSERT INTO users VALUES(1,'bob@x.com',0) ON CONFLICT(___) DO UPDATE SET hits=hits+1 ON CONFLICT(email) DO UPDATE SET hits=hits+10;\nSELECT id, hits FROM users ORDER BY id;",
+      "code_en": "CREATE TABLE users(id INTEGER PRIMARY KEY, email TEXT UNIQUE, hits INT);\nINSERT INTO users VALUES(1,'ana@x.com',0);\nINSERT INTO users VALUES(2,'bob@x.com',0);\nINSERT INTO users VALUES(1,'bob@x.com',0) ON CONFLICT(___) DO UPDATE SET hits=hits+1 ON CONFLICT(email) DO UPDATE SET hits=hits+10;\nSELECT id, hits FROM users ORDER BY id;"
+    },
+    {
+      "id": "q200606_010",
+      "skill_id": "sk200606",
+      "type": "fill_blank",
+      "difficulty_tier": "easy",
+      "question_es": "En un UPSERT, el objetivo de conflicto se escribe entre las palabras clave ON CONFLICT y ___.",
+      "question_en": "In an UPSERT, the conflict target is written between the keywords ON CONFLICT and ___.",
+      "options_es": null,
+      "options_en": null,
+      "correct_index": null,
+      "correct_answer_es": "DO",
+      "correct_answer_en": "DO",
+      "explanation_es": "El objetivo de conflicto va entre ON CONFLICT y DO, y nombra la restricción de unicidad que dispara el UPSERT. Después de DO viene NOTHING o UPDATE.",
+      "explanation_en": "The conflict target goes between ON CONFLICT and DO, and names the uniqueness constraint that fires the UPSERT. After DO comes NOTHING or UPDATE.",
+      "source": "SQLite Documentation — https://www.sqlite.org/lang_upsert.html",
+      "expected_time_ms": 25000,
+      "tags": [
+        "upsert",
+        "conflict-target"
+      ],
+      "code_es": null,
+      "code_en": null
+    }
+  ]
+}

@@ -1,0 +1,280 @@
+{
+  "questions": [
+    {
+      "id": "q200610_001",
+      "skill_id": "sk200610",
+      "type": "multiple_choice",
+      "difficulty_tier": "easy",
+      "question_es": "Un pipeline lee una muestra de 50 pedidos de un fichero muy grande y necesita estimar su varianza. ¿Qué función de statistics está pensada para ese caso?",
+      "question_en": "A pipeline reads a sample of 50 orders from a very large file and needs to estimate its variance. Which statistics function is meant for that case?",
+      "options_es": [
+        "pvariance(data), pensada para la población completa",
+        "variance(data), pensada para datos que son una muestra",
+        "pstdev(data), pensada para la desviación de la población",
+        "fmean(data), pensada para una media rápida en coma flotante"
+      ],
+      "options_en": [
+        "pvariance(data), meant for the entire population",
+        "variance(data), meant for sampled data from a file",
+        "pstdev(data), meant for the population standard deviation",
+        "fmean(data), meant for a fast floating-point average"
+      ],
+      "correct_index": 1,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "variance calcula la varianza de la muestra y es la función indicada cuando los datos son una muestra de una población mayor. pvariance es la tentación habitual, pero asume que tienes la población entera, no un subconjunto.",
+      "explanation_en": "variance computes the sample variance and is the function to use when the data is a sample of a larger population. pvariance is the usual temptation, but it assumes you hold the entire population, not a subset.",
+      "source": "Python Docs — https://docs.python.org/3/library/statistics.html",
+      "expected_time_ms": 25000,
+      "tags": [
+        "statistics",
+        "variance",
+        "sample"
+      ]
+    },
+    {
+      "id": "q200610_002",
+      "skill_id": "sk200610",
+      "type": "multiple_choice",
+      "difficulty_tier": "medium",
+      "question_es": "En una columna de latencias de un servicio, un fallo de sensor dejó un valor de 9000 ms entre cientos de valores cercanos a 100 ms. ¿Qué resumen describe mejor la latencia habitual?",
+      "question_en": "In a service latency column, a sensor fault left one value of 9000 ms among hundreds of values near 100 ms. Which summary best describes the usual latency?",
+      "options_es": [
+        "mean(), porque promedia todos los valores",
+        "fmean(), porque convierte todos los datos a float",
+        "median(), porque el valor central casi no cambia",
+        "pvariance(), porque mide cuánto se dispersan los datos"
+      ],
+      "options_en": [
+        "mean(), because it averages all the values equally",
+        "fmean(), because it converts all the data to float",
+        "median(), because the middle value is barely affected",
+        "pvariance(), because it measures how spread out the data is"
+      ],
+      "correct_index": 2,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "La mediana es una medida robusta de la posición central y se ve poco afectada por valores atípicos. La media es la opción tentadora, pero un único 9000 la arrastra lejos del valor típico.",
+      "explanation_en": "The median is a robust measure of central location and is little affected by outliers. The mean is the tempting option, but a single 9000 drags it far from the typical value.",
+      "source": "Python Docs — https://docs.python.org/3/library/statistics.html",
+      "expected_time_ms": 45000,
+      "tags": [
+        "statistics",
+        "median",
+        "outliers"
+      ]
+    },
+    {
+      "id": "q200610_003",
+      "skill_id": "sk200610",
+      "type": "multiple_choice",
+      "difficulty_tier": "medium",
+      "question_es": "La columna de códigos de estado contiene [404, 200, 200, 404, 500]. Con dos valores igual de frecuentes, ¿qué devuelve statistics.mode()?",
+      "question_en": "The status code column holds [404, 200, 200, 404, 500]. With two equally frequent values, what does statistics.mode() return?",
+      "options_es": [
+        "Lanza StatisticsError porque la moda no es única",
+        "El menor de los valores empatados, que es 200",
+        "Una lista con los dos valores empatados",
+        "El primero encontrado en los datos, que es 404"
+      ],
+      "options_en": [
+        "It raises StatisticsError because the mode is not unique",
+        "The smallest of the tied values, which is 200",
+        "A list with both tied values",
+        "The first one found in the data, which is 404"
+      ],
+      "correct_index": 3,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "Con empates, mode devuelve el primer valor encontrado en los datos, aquí 404. Lanzar error era el comportamiento antiguo, y la lista de empates la da multimode, no mode.",
+      "explanation_en": "With ties, mode returns the first value encountered in the data, here 404. Raising an error was the old behavior, and the list of tied values comes from multimode, not mode.",
+      "source": "Python Docs — https://docs.python.org/3/library/statistics.html",
+      "expected_time_ms": 40000,
+      "tags": [
+        "statistics",
+        "mode",
+        "ties"
+      ]
+    },
+    {
+      "id": "q200610_004",
+      "skill_id": "sk200610",
+      "type": "multiple_choice",
+      "difficulty_tier": "hard",
+      "question_es": "Un filtro previo descartó todas las filas y ahora se llama a statistics.multimode() con una secuencia vacía. ¿Qué ocurre?",
+      "question_en": "An upstream filter dropped every row and now statistics.multimode() is called with an empty sequence. What happens?",
+      "options_es": [
+        "Devuelve una lista vacía sin excepción",
+        "Lanza StatisticsError igual que mode()",
+        "Devuelve None como señal de ausencia",
+        "Devuelve la cadena vacía sin error"
+      ],
+      "options_en": [
+        "It returns an empty list without failing",
+        "It raises StatisticsError just like mode()",
+        "It returns None as a signal of absence",
+        "It returns the empty string as the result"
+      ],
+      "correct_index": 0,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "multimode devuelve una lista vacía cuando no hay datos. Es la diferencia clave con mode, que sí lanza StatisticsError ante una entrada vacía, y por eso la opción que dice que lanza StatisticsError resulta tentadora.",
+      "explanation_en": "multimode returns an empty list when there is no data. That is the key difference from mode, which does raise StatisticsError on empty input, and that is why the option saying it raises StatisticsError is tempting.",
+      "source": "Python Docs — https://docs.python.org/3/library/statistics.html",
+      "expected_time_ms": 70000,
+      "tags": [
+        "statistics",
+        "multimode",
+        "empty"
+      ]
+    },
+    {
+      "id": "q200610_005",
+      "skill_id": "sk200610",
+      "type": "true_false",
+      "difficulty_tier": "easy",
+      "question_es": "Una columna usa NaN para marcar valores ausentes. Si se pasa tal cual a median(), el resultado está bien definido porque statistics ignora los NaN.",
+      "question_en": "A column uses NaN to mark missing values. If it is passed as is to median(), the result is well defined because statistics ignores NaN values.",
+      "options_es": [
+        "Verdadero",
+        "Falso"
+      ],
+      "options_en": [
+        "True",
+        "False"
+      ],
+      "correct_index": 1,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "Falso. Los NaN tienen una semántica de comparación inusual y provocan comportamientos sorprendentes o indefinidos en funciones que ordenan, como median. Hay que eliminarlos antes de llamar.",
+      "explanation_en": "False. NaN values have unusual comparison semantics and cause surprising or undefined behavior in functions that sort, such as median. They must be stripped before the call.",
+      "source": "Python Docs — https://docs.python.org/3/library/statistics.html",
+      "expected_time_ms": 25000,
+      "tags": [
+        "statistics",
+        "nan",
+        "missing"
+      ]
+    },
+    {
+      "id": "q200610_006",
+      "skill_id": "sk200610",
+      "type": "fill_blank_exec",
+      "difficulty_tier": "hard",
+      "question_es": "Completa el hueco para que el programa imprima la lista de todos los valores más frecuentes, en el orden en que aparecieron por primera vez: `[3, 1]`.\n\n```python\nimport statistics\n\nvalues = [3, 1, 3, 2, 1]\nprint(statistics.___(values))\n```",
+      "question_en": "Fill in the blank so the program prints the list of all the most frequent values, in the order they first appeared: `[3, 1]`.\n\n```python\nimport statistics\n\nvalues = [3, 1, 3, 2, 1]\nprint(statistics.___(values))\n```",
+      "options_es": null,
+      "options_en": null,
+      "correct_index": null,
+      "correct_answer_es": "[3, 1]",
+      "correct_answer_en": "[3, 1]",
+      "explanation_es": "multimode devuelve la lista de los valores más frecuentes en el orden en que se vieron por primera vez. mode devolvería solo el 3 y no una lista.",
+      "explanation_en": "multimode returns the list of the most frequent values in the order they were first seen. mode would return only 3 and not a list.",
+      "source": "Python Docs — https://docs.python.org/3/library/statistics.html",
+      "expected_time_ms": 60000,
+      "tags": [
+        "statistics",
+        "multimode",
+        "python"
+      ]
+    },
+    {
+      "id": "q200610_007",
+      "skill_id": "sk200610",
+      "type": "fill_blank_exec",
+      "difficulty_tier": "medium",
+      "question_es": "Completa el hueco para que el programa imprima `4.0`, el valor que resulta de promediar los dos valores centrales de la lista.\n\n```python\nimport statistics\n\nrows = [1, 3, 5, 9]\nprint(statistics.___(rows))\n```",
+      "question_en": "Fill in the blank so the program prints `4.0`, the value obtained by averaging the two middle values of the list.\n\n```python\nimport statistics\n\nrows = [1, 3, 5, 9]\nprint(statistics.___(rows))\n```",
+      "options_es": null,
+      "options_en": null,
+      "correct_index": null,
+      "correct_answer_es": "4.0",
+      "correct_answer_en": "4.0",
+      "explanation_es": "Con un número par de datos, median interpola promediando los dos valores centrales: (3 + 5) / 2 = 4.0. mean daría 4.5 porque usa todos los valores.",
+      "explanation_en": "With an even number of data points, median interpolates by averaging the two middle values: (3 + 5) / 2 = 4.0. mean would give 4.5 because it uses every value.",
+      "source": "Python Docs — https://docs.python.org/3/library/statistics.html",
+      "expected_time_ms": 60000,
+      "tags": [
+        "statistics",
+        "median",
+        "python"
+      ]
+    },
+    {
+      "id": "q200610_008",
+      "skill_id": "sk200610",
+      "type": "fill_blank_exec",
+      "difficulty_tier": "expert",
+      "question_es": "Los datos son una muestra que se sabe que incluye sus valores extremos, así que el mínimo cuenta como percentil 0 y el máximo como percentil 100. Completa el hueco con el método de quantiles para que imprima `[2.0, 3.0, 4.0]`.\n\n```python\nimport statistics\n\nreadings = [1, 2, 3, 4, 5]\nprint(statistics.quantiles(readings, n=4, method='___'))\n```",
+      "question_en": "The data is a sample known to include its extreme values, so the minimum counts as the 0th percentile and the maximum as the 100th. Fill in the blank with the quantiles method so it prints `[2.0, 3.0, 4.0]`.\n\n```python\nimport statistics\n\nreadings = [1, 2, 3, 4, 5]\nprint(statistics.quantiles(readings, n=4, method='___'))\n```",
+      "options_es": null,
+      "options_en": null,
+      "correct_index": null,
+      "correct_answer_es": "[2.0, 3.0, 4.0]",
+      "correct_answer_en": "[2.0, 3.0, 4.0]",
+      "explanation_es": "El método inclusive trata el mínimo como percentil 0 y el máximo como percentil 100, y así los cuartiles caen en 2.0, 3.0 y 4.0. El método por defecto, exclusive, daría [1.5, 3.0, 4.5].",
+      "explanation_en": "The inclusive method treats the minimum as the 0th percentile and the maximum as the 100th, so the quartiles land on 2.0, 3.0 and 4.0. The default method, exclusive, would give [1.5, 3.0, 4.5].",
+      "source": "Python Docs — https://docs.python.org/3/library/statistics.html",
+      "expected_time_ms": 100000,
+      "tags": [
+        "statistics",
+        "quantiles",
+        "python"
+      ]
+    },
+    {
+      "id": "q200610_009",
+      "skill_id": "sk200610",
+      "type": "code_output",
+      "difficulty_tier": "hard",
+      "question_es": "¿Qué imprime este programa?\n\n```python\nimport statistics\n\ndata = [1, 2, 3, 4, 5, 6, 7, 8, 9]\ncuts = statistics.quantiles(data, n=10)\nprint(len(cuts), cuts[4])\n```",
+      "question_en": "What does this program print?\n\n```python\nimport statistics\n\ndata = [1, 2, 3, 4, 5, 6, 7, 8, 9]\ncuts = statistics.quantiles(data, n=10)\nprint(len(cuts), cuts[4])\n```",
+      "options_es": [
+        "10 5.0",
+        "9 5",
+        "10 4.5",
+        "9 5.0"
+      ],
+      "options_en": [
+        "10 5.0",
+        "9 5",
+        "10 4.5",
+        "9 5.0"
+      ],
+      "correct_index": 3,
+      "correct_answer_es": "9 5.0",
+      "correct_answer_en": "9 5.0",
+      "explanation_es": "Dividir en n=10 intervalos produce n - 1 = 9 puntos de corte, y el quinto es el percentil 50, que con estos nueve valores cae en 5.0 como float. Pensar que hay 10 cortes es el error habitual.",
+      "explanation_en": "Splitting into n=10 intervals yields n - 1 = 9 cut points, and the fifth is the 50th percentile, which for these nine values lands on 5.0 as a float. Thinking there are 10 cuts is the usual mistake.",
+      "source": "Python Docs — https://docs.python.org/3/library/statistics.html",
+      "expected_time_ms": 80000,
+      "tags": [
+        "statistics",
+        "quantiles",
+        "deciles"
+      ]
+    },
+    {
+      "id": "q200610_010",
+      "skill_id": "sk200610",
+      "type": "fill_blank",
+      "difficulty_tier": "medium",
+      "question_es": "Si una etapa del pipeline llama a statistics.median() con una lista vacía, se lanza la excepción ___.",
+      "question_en": "If a pipeline stage calls statistics.median() with an empty list, the exception ___ is raised.",
+      "options_es": null,
+      "options_en": null,
+      "correct_index": null,
+      "correct_answer_es": "StatisticsError",
+      "correct_answer_en": "StatisticsError",
+      "explanation_es": "median lanza StatisticsError cuando los datos están vacíos, y el pipeline debe comprobar antes que quedan filas. Un IndexError sería lo propio de acceder a una lista vacía por posición, no de esta función.",
+      "explanation_en": "median raises StatisticsError when the data is empty, so the pipeline must check beforehand that rows remain. An IndexError would come from indexing an empty list by position, not from this function.",
+      "source": "Python Docs — https://docs.python.org/3/library/statistics.html",
+      "expected_time_ms": 40000,
+      "tags": [
+        "statistics",
+        "median",
+        "errors"
+      ]
+    }
+  ]
+}
