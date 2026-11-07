@@ -1,0 +1,3626 @@
+{
+ "sk180601": [
+  {
+   "id": "q180101015",
+   "q": "What is a privileged container in Docker?",
+   "a": "A container that receives all kernel capabilities of the host"
+  },
+  {
+   "id": "q040601001",
+   "q": "What is the fundamental difference between a Docker image and a container?",
+   "a": "The image is an immutable, read-only template; the container is a running instance of that image, with its own writable layer"
+  },
+  {
+   "id": "q180101001",
+   "q": "What is the fundamental difference between a Docker image and a Docker container?",
+   "a": "An image is a static immutable template, while a container is a running instance of that image"
+  },
+  {
+   "id": "q040601007",
+   "q": "What is the fundamental difference between a Docker image and a container?",
+   "a": "The image is an immutable, read-only template; the container is a running instance of that image, with an added writable layer"
+  },
+  {
+   "id": "q180204003",
+   "q": "How do you configure a logging driver in Docker?",
+   "a": "In /etc/docker/daemon.json or per container with --log-driver"
+  },
+  {
+   "id": "q180501013",
+   "q": "What is the memory limit in a container?",
+   "a": "The maximum memory the container can use; if exceeded, Pod is killed"
+  },
+  {
+   "id": "q180101003",
+   "q": "What is the main purpose of the 'docker run' command?",
+   "a": "Create and start a new container based on an image"
+  },
+  {
+   "id": "q180503013",
+   "q": "What is a privileged container?",
+   "a": "A container with all kernel capabilities of the host"
+  },
+  {
+   "id": "q180303008",
+   "q": "What are resource limits in Kubernetes?",
+   "a": "The maximum CPU and memory a container can use"
+  },
+  {
+   "id": "q040602005",
+   "q": "Running the container process as the root user is a recommended security best practice in production.",
+   "a": "False"
+  },
+  {
+   "id": "q040604007",
+   "q": "A named Docker volume (`docker volume create`) persists its data even after the container using it is removed, unlike the container's writable layer.",
+   "a": "True"
+  },
+  {
+   "id": "q180501014",
+   "q": "What is the CPU limit in a container?",
+   "a": "Maximum CPU (in millicores) the container can use at that moment"
+  },
+  {
+   "id": "q180204011",
+   "q": "How can you scale services in multi-container architectures with Docker?",
+   "a": "Both options B and C are valid for pure Docker"
+  },
+  {
+   "id": "q040601012",
+   "q": "`docker stop my-container` stops the container and also permanently deletes its writable layer and everything written inside it.",
+   "a": "False"
+  },
+  {
+   "id": "q040604001",
+   "q": "What is the purpose of a volume in Docker?",
+   "a": "Persist data beyond the container's lifecycle and/or share it between containers, managed by Docker"
+  },
+  {
+   "id": "q180101004",
+   "q": "What is an ephemeral container in Docker?",
+   "a": "A container created with the --rm flag that automatically removes itself when stopped"
+  },
+  {
+   "id": "q040601008",
+   "q": "Docker uses full virtual machines with their own kernel to isolate each container from the host system.",
+   "a": "False"
+  },
+  {
+   "id": "q180101010",
+   "q": "What happens when you run 'docker stop' on a container?",
+   "a": "A SIGTERM signal is sent to the main process of the container for graceful termination"
+  },
+  {
+   "id": "q180101006",
+   "q": "How do you access the interactive terminal of a running container?",
+   "a": "Using 'docker exec -it' to run an interactive shell in the container"
+  },
+  {
+   "id": "q040601004",
+   "q": "By default, data written inside a container's writable layer is lost when that container is removed.",
+   "a": "True"
+  },
+  {
+   "id": "q180101014",
+   "q": "How can you view the layer history of a Docker image?",
+   "a": "Using 'docker history <image>' to show each layer and its size"
+  },
+  {
+   "id": "q040604006",
+   "q": "The Docker network driver that attaches a container directly to the host's network stack, with no isolation or NAT (so the container shares the host's interfaces and ports), is called the '_____' network. (one word)",
+   "a": ""
+  },
+  {
+   "id": "q180204002",
+   "q": "What is the 'logging driver' pattern in Docker?",
+   "a": "A Docker mechanism to centralize container logs"
+  },
+  {
+   "id": "q180503012",
+   "q": "What is a securityContext?",
+   "a": "A security configuration for a Pod or container (user, permissions, etc.)"
+  },
+  {
+   "id": "q040601015",
+   "q": "`docker run ubuntu` exits immediately instead of leaving you an Ubuntu container running in the background. Why?",
+   "a": "Because a container lives exactly as long as its PID 1 process: the `ubuntu` image's default command is `bash`, which with no interactive terminal has nothing to read, exits, and takes the container with it"
+  },
+  {
+   "id": "q040601011",
+   "q": "You run this and the container finishes its work. What does the last command show?\n```bash\ndocker run --name saluda alpine echo hola\ndocker ps\n```",
+   "a": "An empty table: `docker ps` only lists running containers, and `saluda` has already exited"
+  },
+  {
+   "id": "q040604004",
+   "q": "You want your host's source code to be reflected live inside the container during development (hot reload). Which mechanism would you use?",
+   "a": "A bind mount of the host's code folder to the container's working directory"
+  },
+  {
+   "id": "q180203015",
+   "q": "How do you monitor Docker storage statistics?",
+   "a": "docker system df shows storage usage for images, containers, and volumes"
+  },
+  {
+   "id": "q180303007",
+   "q": "What are resource requests in Kubernetes?",
+   "a": "The guaranteed amount of CPU and memory a container needs"
+  },
+  {
+   "id": "q180103007",
+   "q": "What is the 'services' section in a docker-compose.yaml file?",
+   "a": "The definition of each container to run with its configuration"
+  },
+  {
+   "id": "q180302002",
+   "q": "What is the difference between a Pod and a container?",
+   "a": "Pod is a Kubernetes abstraction that can contain multiple containers"
+  },
+  {
+   "id": "q040601014",
+   "q": "The subcommand that CREATES a new container from an image and starts it in a single step is `docker ____`. (one word)",
+   "a": ""
+  },
+  {
+   "id": "q180204004",
+   "q": "What is the 'sidecar' pattern in Docker?",
+   "a": "An auxiliary container that extends another container's functionality"
+  },
+  {
+   "id": "q180101005",
+   "q": "What is the difference between 'docker ps' and 'docker ps -a'?",
+   "a": "'docker ps' shows active containers, 'docker ps -a' shows all including stopped ones"
+  },
+  {
+   "id": "q180203010",
+   "q": "How do you change the storage driver in Docker?",
+   "a": "By editing /etc/docker/daemon.json and restarting the daemon"
+  },
+  {
+   "id": "q180503014",
+   "q": "What is runAsNonRoot in securityContext?",
+   "a": "A configuration forcing the container to run as non-root user"
+  },
+  {
+   "id": "q180201001",
+   "q": "What is the purpose of volumes in Docker?",
+   "a": "Persist data beyond the container's lifecycle"
+  },
+  {
+   "id": "q180202007",
+   "q": "How do you list all available Docker networks?",
+   "a": "docker network ls"
+  },
+  {
+   "id": "q180103001",
+   "q": "What is the main purpose of Docker Compose?",
+   "a": "Define and run multiple Docker containers as a single service"
+  },
+  {
+   "id": "q190504009",
+   "q": "What is 'container scanning'?",
+   "a": "Scan Docker images for vulnerabilities"
+  },
+  {
+   "id": "q040601006",
+   "q": "The two Linux kernel features Docker uses to isolate containers (isolate their view of the system) and limit their resources, respectively, are 'namespaces' and c_____. (one word starting with 'c')",
+   "a": ""
+  },
+  {
+   "id": "q180203003",
+   "q": "How do you check which storage driver Docker is using?",
+   "a": "docker info | grep 'Storage Driver'"
+  },
+  {
+   "id": "q180101009",
+   "q": "When is the ENTRYPOINT command defined in a Docker image executed?",
+   "a": "It is executed each time a container is started from that image"
+  },
+  {
+   "id": "q220104008",
+   "q": "What command allows creating a container in ACI from Azure CLI?",
+   "a": "az container create command"
+  },
+  {
+   "id": "q040604002",
+   "q": "What is the main difference between a Docker-managed 'volume' and a 'bind mount'?",
+   "a": "A volume is managed by Docker in its storage area; a bind mount directly links a specific path from the host's filesystem to the container"
+  },
+  {
+   "id": "q040604015",
+   "q": "When is a `tmpfs` mount preferable to a volume or a bind mount?",
+   "a": "When the data must persist NEITHER in the container layer NOR on the host disk (decrypted credentials, session tokens, high-churn temporary files): `tmpfs` keeps it only in host memory and it vanishes when the container stops"
+  },
+  {
+   "id": "q430112_039",
+   "q": "A team reuses a container from a real-time endpoint behind a SageMaker AI serverless endpoint. What worker setup does the documentation recommend inside that container?",
+   "a": "A single worker in the container that loads only one copy of the model"
+  },
+  {
+   "id": "q180202011",
+   "q": "What is the command to disconnect a container from a network?",
+   "a": "docker network disconnect network container"
+  },
+  {
+   "id": "q180204006",
+   "q": "What is the 'load balancer' pattern in Docker containers?",
+   "a": "A container distributing traffic among multiple instances"
+  },
+  {
+   "id": "q180501015",
+   "q": "How do you define requests and limits in a Pod?",
+   "a": "In the 'resources' section of each container in the Pod"
+  },
+  {
+   "id": "q220104012",
+   "q": "How are container logs monitored in ACI?",
+   "a": "az container logs command"
+  },
+  {
+   "id": "q290304_007",
+   "q": "How can Docker be used for database testing?",
+   "a": "Create a container with the database, destroyed afterward"
+  },
+  {
+   "id": "q180204001",
+   "q": "What is the 'ambassador' pattern in container networking?",
+   "a": "A proxy container that acts as an intermediary between containers"
+  },
+  {
+   "id": "q040603001",
+   "q": "What is Docker Compose primarily for?",
+   "a": "To define and run multi-container applications via a YAML file describing services, networks, and volumes"
+  },
+  {
+   "id": "q040601003",
+   "q": "Which command downloads an image from a registry (like Docker Hub) to your local machine?",
+   "a": "docker pull"
+  },
+  {
+   "id": "q040602006",
+   "q": "The file that, analogous to `.gitignore`, tells Docker which files and folders to exclude from the 'build context' (so they aren't sent to the daemon or copied by `COPY .`), is called `.docker_____`. (one word after 'docker')",
+   "a": ""
+  },
+  {
+   "id": "q450602_015",
+   "q": "An organization with strict security and data governance requirements wants to run OCR in its own local environment. What can it use?",
+   "a": "The Read Docker container, deployed on-premises"
+  },
+  {
+   "id": "q180104015",
+   "q": "What happens when you run 'docker pull' on an image you already have locally?",
+   "a": "It checks for updates and only downloads new layers"
+  },
+  {
+   "id": "q180104006",
+   "q": "What is a public image in Docker Hub?",
+   "a": "An image that any user can download without authentication"
+  },
+  {
+   "id": "q180104014",
+   "q": "How do you search for images on Docker Hub from the command line?",
+   "a": "docker search name"
+  }
+ ],
+ "sk180602": [
+  {
+   "id": "q180102011",
+   "q": "What is the command to build a Docker image from a Dockerfile?",
+   "a": "docker build -t nombre:tag ."
+  },
+  {
+   "id": "q180102015",
+   "q": "How can you invalidate the build cache in Docker?",
+   "a": "Using 'docker build --no-cache .'"
+  },
+  {
+   "id": "q180103014",
+   "q": "What is the difference between 'build' and 'image' in docker-compose?",
+   "a": "'build' constructs the image from a Dockerfile, 'image' uses an existing image"
+  },
+  {
+   "id": "q180102004",
+   "q": "What is the purpose of 'COPY' in a Dockerfile?",
+   "a": "Copy files from the build context into the image"
+  },
+  {
+   "id": "q040603013",
+   "q": "In a Compose service, what is the difference between the `image:` and `build:` keys?",
+   "a": "`image:` uses an already existing image (local or from a registry); `build:` tells Compose to build the image from a Dockerfile in the context you point it at"
+  },
+  {
+   "id": "q180102001",
+   "q": "What is the basic structure of a Dockerfile?",
+   "a": "It is a text file with instructions to build a Docker image step by step"
+  },
+  {
+   "id": "q180102013",
+   "q": "What is the purpose of 'ARG' in a Dockerfile?",
+   "a": "Define variables that can be passed at build time with 'docker build --build-arg'"
+  },
+  {
+   "id": "q180102012",
+   "q": "What is the build context in Docker?",
+   "a": "The set of files and directories on disk that Docker accesses during the build"
+  },
+  {
+   "id": "q040602001",
+   "q": "In a Dockerfile, what does the `FROM` instruction do?",
+   "a": "Specifies the base image on which the new image is built"
+  },
+  {
+   "id": "q040602004",
+   "q": "What is the goal of a 'multi-stage' build in a Dockerfile?",
+   "a": "Use a stage with build tools to compile, then copy only the needed artifacts into a lightweight final image, reducing size and attack surface"
+  },
+  {
+   "id": "q180102002",
+   "q": "What is the purpose of the 'FROM' instruction in a Dockerfile?",
+   "a": "Specify the base image on which the new image will be built"
+  },
+  {
+   "id": "q040602013",
+   "q": "Adding a `RUN rm -rf /tmp/build-artifacts` instruction at the end of a Dockerfile reduces the final image size, because those files are no longer in it.",
+   "a": "False"
+  },
+  {
+   "id": "q040602010",
+   "q": "What does this Dockerfile print in the build output?\n```dockerfile\nFROM alpine\nRUN mkdir /app\nRUN cd /app\nRUN pwd\n```",
+   "a": "`/`, because each `RUN` executes in a fresh shell on top of the previous layer and the `cd` only affects that shell, which ends when the instruction finishes"
+  },
+  {
+   "id": "q190304014",
+   "q": "What is 'incremental build' in build tools?",
+   "a": "Compile only changed files since last build"
+  },
+  {
+   "id": "q190304012",
+   "q": "What is the difference between 'build' and 'test' in build tools?",
+   "a": "Build compiles code, test runs tests"
+  },
+  {
+   "id": "q180101012",
+   "q": "What does Docker store in the '.dockerignore' file?",
+   "a": "Patterns of files and directories to exclude from the build context"
+  },
+  {
+   "id": "q180102010",
+   "q": "What is the difference between a multi-stage Dockerfile and a single-stage Dockerfile?",
+   "a": "Multi-stage allows multiple 'FROM' statements to reduce final image size"
+  },
+  {
+   "id": "q180101013",
+   "q": "What is the meaning of 'layer' in the context of Docker images?",
+   "a": "Each instruction in a Dockerfile creates an incremental read-only layer that stacks to form the image"
+  },
+  {
+   "id": "q040602007",
+   "q": "Why is it recommended to copy the dependency file (e.g. `requirements.txt`) and install dependencies BEFORE copying the rest of the source code in a Dockerfile?",
+   "a": "To take advantage of Docker's layer cache: if the code changes but the dependencies don't, the install layer is reused and the build is faster"
+  },
+  {
+   "id": "q040601ex001",
+   "q": "How many Dockerfile instructions are there?\n\n```python\ndockerfile_instructions = ['FROM', 'RUN', 'COPY', 'EXPOSE', 'CMD', 'ENTRYPOINT', 'WORKDIR']\nprint(len(___))  \n```",
+   "a": ""
+  },
+  {
+   "id": "q180102003",
+   "q": "What is the difference between 'RUN' and 'CMD' in a Dockerfile?",
+   "a": "'RUN' executes commands during build, 'CMD' provides the default command when starting the container"
+  },
+  {
+   "id": "q190304009",
+   "q": "What is a 'build script' in package.json?",
+   "a": "Defined commands that run tasks (test, build, deploy)"
+  },
+  {
+   "id": "q040602006",
+   "q": "The file that, analogous to `.gitignore`, tells Docker which files and folders to exclude from the 'build context' (so they aren't sent to the daemon or copied by `COPY .`), is called `.docker_____`. (one word after 'docker')",
+   "a": ""
+  },
+  {
+   "id": "q040602016",
+   "q": "What does `docker run` print for this image?\n```dockerfile\nFROM alpine\nARG VERSION=1.0\nENV APP_VERSION=$VERSION\nCMD [\"sh\", \"-c\", \"echo v=$VERSION app=$APP_VERSION\"]\n```",
+   "a": "`v= app=1.0`, because `ARG` only exists during the build and is not defined in the container, whereas `ENV` does persist at runtime"
+  },
+  {
+   "id": "q180101001",
+   "q": "What is the fundamental difference between a Docker image and a Docker container?",
+   "a": "An image is a static immutable template, while a container is a running instance of that image"
+  },
+  {
+   "id": "q180101014",
+   "q": "How can you view the layer history of a Docker image?",
+   "a": "Using 'docker history <image>' to show each layer and its size"
+  },
+  {
+   "id": "q190304013",
+   "q": "What is the purpose of a 'Makefile' in build?",
+   "a": "Define build rules and tasks in make"
+  },
+  {
+   "id": "q040601003",
+   "q": "Which command downloads an image from a registry (like Docker Hub) to your local machine?",
+   "a": "docker pull"
+  },
+  {
+   "id": "q180101003",
+   "q": "What is the main purpose of the 'docker run' command?",
+   "a": "Create and start a new container based on an image"
+  },
+  {
+   "id": "q180104006",
+   "q": "What is a public image in Docker Hub?",
+   "a": "An image that any user can download without authentication"
+  },
+  {
+   "id": "q040604013",
+   "q": "Your image installs dependencies into `/app/node_modules` during the build. When you run it with `-v $(pwd):/app` for live code editing, the app fails with 'module not found'. What happened?",
+   "a": "The bind mount completely replaces the contents of `/app` in the container with the host directory's, which has no `node_modules`: the image's directory is hidden, not merged"
+  },
+  {
+   "id": "q190302005",
+   "q": "What is the difference between an artifact and a Docker image?",
+   "a": "Artifact is generic, Docker image is a specific format"
+  },
+  {
+   "id": "q040601001",
+   "q": "What is the fundamental difference between a Docker image and a container?",
+   "a": "The image is an immutable, read-only template; the container is a running instance of that image, with its own writable layer"
+  },
+  {
+   "id": "q040601007",
+   "q": "What is the fundamental difference between a Docker image and a container?",
+   "a": "The image is an immutable, read-only template; the container is a running instance of that image, with an added writable layer"
+  },
+  {
+   "id": "q180104014",
+   "q": "How do you search for images on Docker Hub from the command line?",
+   "a": "docker search name"
+  },
+  {
+   "id": "q180104015",
+   "q": "What happens when you run 'docker pull' on an image you already have locally?",
+   "a": "It checks for updates and only downloads new layers"
+  },
+  {
+   "id": "q180104007",
+   "q": "What is the command to download an image from a registry?",
+   "a": "docker pull"
+  },
+  {
+   "id": "q190304001",
+   "q": "What is a 'build tool' or build tool?",
+   "a": "Software that automates compilation, testing, and packaging"
+  },
+  {
+   "id": "q180102006",
+   "q": "What is 'WORKDIR' used for in a Dockerfile?",
+   "a": "Specify the working directory inside the container"
+  },
+  {
+   "id": "q180101009",
+   "q": "When is the ENTRYPOINT command defined in a Docker image executed?",
+   "a": "It is executed each time a container is started from that image"
+  },
+  {
+   "id": "q180104010",
+   "q": "How do you delete an image from the local registry?",
+   "a": "docker rmi name:tag"
+  },
+  {
+   "id": "q180202007",
+   "q": "How do you list all available Docker networks?",
+   "a": "docker network ls"
+  },
+  {
+   "id": "q040701006",
+   "q": "The CD principle that you build the software once and promote that SAME artifact through all environments (not rebuild per environment) is summarized as 'build once, deploy _____'. (one word)",
+   "a": ""
+  },
+  {
+   "id": "q040602015",
+   "q": "Your Dockerfile starts with `FROM node:latest`. Today's build works and tomorrow's fails without anyone touching the repository. What is the explanation and the fix?",
+   "a": "The build is not reproducible because `latest` is just a conventional tag that the publisher reassigns: today it points to one version and tomorrow to another. The fix is to pin a concrete tag (`node:20.11.1-slim`) or even a digest `@sha256:...`"
+  },
+  {
+   "id": "q040601011",
+   "q": "You run this and the container finishes its work. What does the last command show?\n```bash\ndocker run --name saluda alpine echo hola\ndocker ps\n```",
+   "a": "An empty table: `docker ps` only lists running containers, and `saluda` has already exited"
+  },
+  {
+   "id": "q040602011",
+   "q": "What is the difference between `COPY` and `ADD`, and which does the Docker documentation recommend by default?",
+   "a": "`COPY` copies verbatim from the build context; `ADD` additionally does two implicit things (auto-extracting local tar archives and fetching remote URLs), which is why `COPY` is recommended unless you need that behaviour"
+  },
+  {
+   "id": "q180204011",
+   "q": "How can you scale services in multi-container architectures with Docker?",
+   "a": "Both options B and C are valid for pure Docker"
+  },
+  {
+   "id": "q180103001",
+   "q": "What is the main purpose of Docker Compose?",
+   "a": "Define and run multiple Docker containers as a single service"
+  },
+  {
+   "id": "q040602014",
+   "q": "The Dockerfile instruction that sets the working directory for the following instructions (creating it if it does not exist) is ________. (one word, uppercase)",
+   "a": ""
+  },
+  {
+   "id": "q180104003",
+   "q": "How do you specify the registry when working with Docker images?",
+   "a": "Using the format 'registry/user/name:tag' in commands like 'docker pull'"
+  },
+  {
+   "id": "q190304007",
+   "q": "What is Gradle's configuration file?",
+   "a": "build.gradle (or build.gradle.kts in Kotlin), with the build configuration"
+  },
+  {
+   "id": "q180102005",
+   "q": "What is the difference between 'COPY' and 'ADD' in a Dockerfile?",
+   "a": "'COPY' is simple, 'ADD' has extra features like extracting files and copying from URLs"
+  },
+  {
+   "id": "q180101005",
+   "q": "What is the difference between 'docker ps' and 'docker ps -a'?",
+   "a": "'docker ps' shows active containers, 'docker ps -a' shows all including stopped ones"
+  },
+  {
+   "id": "q190301010",
+   "q": "What is the purpose of the 'Build' stage?",
+   "a": "Compile and package code into artifacts"
+  },
+  {
+   "id": "q180102007",
+   "q": "What is the purpose of 'ENV' in a Dockerfile?",
+   "a": "Define environment variables that will be available in the container"
+  },
+  {
+   "id": "q040601014",
+   "q": "The subcommand that CREATES a new container from an image and starts it in a single step is `docker ____`. (one word)",
+   "a": ""
+  },
+  {
+   "id": "q040602003",
+   "q": "What is the main difference between the `CMD` and `ENTRYPOINT` instructions in a Dockerfile?",
+   "a": "`ENTRYPOINT` defines the main executable (hard to override); `CMD` provides default arguments that can be easily overridden at `docker run`"
+  },
+  {
+   "id": "q430115_059",
+   "q": "A developer uses the SageMaker Python SDK and wants to train with a pre-built scikit-learn Docker image. What does it give the SDK's training class to indicate that image?",
+   "a": "The full container URI that identifies the image the training job should run"
+  },
+  {
+   "id": "q430115_060",
+   "q": "A company has a trusted Docker image of its own and is considering using it with SageMaker AI instead of a pre-built image. According to the documentation, when does bringing that external image make sense?",
+   "a": "When it meets feature or security needs that none of the available pre-built SageMaker AI images support"
+  },
+  {
+   "id": "q180104008",
+   "q": "How do you tag an image to upload it to a custom registry?",
+   "a": "Using 'docker tag image registry/user/name:tag'"
+  }
+ ],
+ "sk180603": [
+  {
+   "id": "q180101005",
+   "q": "What is the difference between 'docker ps' and 'docker ps -a'?",
+   "a": "'docker ps' shows active containers, 'docker ps -a' shows all including stopped ones"
+  },
+  {
+   "id": "q180104002",
+   "q": "What is the default public Docker registry?",
+   "a": "Docker Hub"
+  },
+  {
+   "id": "q180202007",
+   "q": "How do you list all available Docker networks?",
+   "a": "docker network ls"
+  },
+  {
+   "id": "q180102011",
+   "q": "What is the command to build a Docker image from a Dockerfile?",
+   "a": "docker build -t nombre:tag ."
+  },
+  {
+   "id": "q180103001",
+   "q": "What is the main purpose of Docker Compose?",
+   "a": "Define and run multiple Docker containers as a single service"
+  },
+  {
+   "id": "q180202013",
+   "q": "How do you delete a Docker network?",
+   "a": "docker network rm my_net"
+  },
+  {
+   "id": "q180102015",
+   "q": "How can you invalidate the build cache in Docker?",
+   "a": "Using 'docker build --no-cache .'"
+  },
+  {
+   "id": "q180104004",
+   "q": "What is the purpose of 'docker login'?",
+   "a": "Log in to a Docker registry to push private images"
+  },
+  {
+   "id": "q040601003",
+   "q": "Which command downloads an image from a registry (like Docker Hub) to your local machine?",
+   "a": "docker pull"
+  },
+  {
+   "id": "q180104003",
+   "q": "How do you specify the registry when working with Docker images?",
+   "a": "Using the format 'registry/user/name:tag' in commands like 'docker pull'"
+  },
+  {
+   "id": "q180104014",
+   "q": "How do you search for images on Docker Hub from the command line?",
+   "a": "docker search name"
+  },
+  {
+   "id": "q180204011",
+   "q": "How can you scale services in multi-container architectures with Docker?",
+   "a": "Both options B and C are valid for pure Docker"
+  },
+  {
+   "id": "q040602006",
+   "q": "The file that, analogous to `.gitignore`, tells Docker which files and folders to exclude from the 'build context' (so they aren't sent to the daemon or copied by `COPY .`), is called `.docker_____`. (one word after 'docker')",
+   "a": ""
+  },
+  {
+   "id": "q180102012",
+   "q": "What is the build context in Docker?",
+   "a": "The set of files and directories on disk that Docker accesses during the build"
+  },
+  {
+   "id": "q040601010",
+   "q": "What exactly is a *registry* such as Docker Hub?",
+   "a": "A service that stores and distributes images, organised into repositories with tags, which `docker pull` downloads from and `docker push` uploads to"
+  },
+  {
+   "id": "q180104001",
+   "q": "What is a Docker Registry?",
+   "a": "A centralized storage where Docker images are distributed and downloaded"
+  },
+  {
+   "id": "q180203010",
+   "q": "How do you change the storage driver in Docker?",
+   "a": "By editing /etc/docker/daemon.json and restarting the daemon"
+  },
+  {
+   "id": "q180101001",
+   "q": "What is the fundamental difference between a Docker image and a Docker container?",
+   "a": "An image is a static immutable template, while a container is a running instance of that image"
+  },
+  {
+   "id": "q180204003",
+   "q": "How do you configure a logging driver in Docker?",
+   "a": "In /etc/docker/daemon.json or per container with --log-driver"
+  },
+  {
+   "id": "q040604001",
+   "q": "What is the purpose of a volume in Docker?",
+   "a": "Persist data beyond the container's lifecycle and/or share it between containers, managed by Docker"
+  },
+  {
+   "id": "q180203015",
+   "q": "How do you monitor Docker storage statistics?",
+   "a": "docker system df shows storage usage for images, containers, and volumes"
+  },
+  {
+   "id": "q040601011",
+   "q": "You run this and the container finishes its work. What does the last command show?\n```bash\ndocker run --name saluda alpine echo hola\ndocker ps\n```",
+   "a": "An empty table: `docker ps` only lists running containers, and `saluda` has already exited"
+  },
+  {
+   "id": "q180103002",
+   "q": "What is the name of the default configuration file in Docker Compose?",
+   "a": "docker-compose.yaml"
+  },
+  {
+   "id": "q180202003",
+   "q": "What is the command to create a custom Docker network?",
+   "a": "docker network create my_net"
+  },
+  {
+   "id": "q180101002",
+   "q": "Which Docker command is used to list all locally available images?",
+   "a": "docker images"
+  },
+  {
+   "id": "q180204002",
+   "q": "What is the 'logging driver' pattern in Docker?",
+   "a": "A Docker mechanism to centralize container logs"
+  },
+  {
+   "id": "q180101003",
+   "q": "What is the main purpose of the 'docker run' command?",
+   "a": "Create and start a new container based on an image"
+  },
+  {
+   "id": "q180101014",
+   "q": "How can you view the layer history of a Docker image?",
+   "a": "Using 'docker history <image>' to show each layer and its size"
+  },
+  {
+   "id": "q190302005",
+   "q": "What is the difference between an artifact and a Docker image?",
+   "a": "Artifact is generic, Docker image is a specific format"
+  },
+  {
+   "id": "q180103013",
+   "q": "How can you scale services in docker-compose?",
+   "a": "Both 'docker-compose up --scale' and 'docker-compose scale' are valid"
+  },
+  {
+   "id": "q180101015",
+   "q": "What is a privileged container in Docker?",
+   "a": "A container that receives all kernel capabilities of the host"
+  },
+  {
+   "id": "q180104007",
+   "q": "What is the command to download an image from a registry?",
+   "a": "docker pull"
+  },
+  {
+   "id": "q180101011",
+   "q": "What is the difference between 'docker stop' and 'docker kill'?",
+   "a": "'docker stop' sends SIGTERM (graceful termination), 'docker kill' sends SIGKILL (immediate termination)"
+  },
+  {
+   "id": "q180103004",
+   "q": "What is the command to start services defined in docker-compose.yaml?",
+   "a": "docker-compose up"
+  },
+  {
+   "id": "q180203003",
+   "q": "How do you check which storage driver Docker is using?",
+   "a": "docker info | grep 'Storage Driver'"
+  },
+  {
+   "id": "q180201007",
+   "q": "How do you list existing volumes?",
+   "a": "Both docker volume ls and its alias docker volume list"
+  },
+  {
+   "id": "q180104010",
+   "q": "How do you delete an image from the local registry?",
+   "a": "docker rmi name:tag"
+  },
+  {
+   "id": "q180201003",
+   "q": "What is the command to create a volume in Docker?",
+   "a": "docker volume create mi_volumen"
+  },
+  {
+   "id": "q180202010",
+   "q": "How do you specify port mapping in 'docker run'?",
+   "a": "Both '-P' and '-p' are correct"
+  },
+  {
+   "id": "q180103012",
+   "q": "What is the command to run a command in a docker-compose service?",
+   "a": "docker-compose run nombre_servicio comando"
+  },
+  {
+   "id": "q180104005",
+   "q": "What is the command to push an image to a registry?",
+   "a": "docker push"
+  },
+  {
+   "id": "q040604010",
+   "q": "You start two containers with `docker run` without specifying `--network`. The first tries to reach the second by name and DNS resolution fails. Why?",
+   "a": "Because they land on the default `bridge` network, which offers no name discovery; the built-in DNS only works on *user-defined* bridge networks (`docker network create`)"
+  },
+  {
+   "id": "q180104006",
+   "q": "What is a public image in Docker Hub?",
+   "a": "An image that any user can download without authentication"
+  },
+  {
+   "id": "q040604007",
+   "q": "A named Docker volume (`docker volume create`) persists its data even after the container using it is removed, unlike the container's writable layer.",
+   "a": "True"
+  },
+  {
+   "id": "q040601008",
+   "q": "Docker uses full virtual machines with their own kernel to isolate each container from the host system.",
+   "a": "False"
+  },
+  {
+   "id": "q080303ex003",
+   "q": "Amazon ___ is the service for running Docker containers on AWS without managing underlying infrastructure.",
+   "a": ""
+  },
+  {
+   "id": "q180104009",
+   "q": "What is a private registry in Docker?",
+   "a": "A registry that only authorized users can access"
+  },
+  {
+   "id": "q180201006",
+   "q": "What is a named volume in Docker?",
+   "a": "A volume explicitly created with 'docker volume create' and a specific name"
+  },
+  {
+   "id": "q040604002",
+   "q": "What is the main difference between a Docker-managed 'volume' and a 'bind mount'?",
+   "a": "A volume is managed by Docker in its storage area; a bind mount directly links a specific path from the host's filesystem to the container"
+  },
+  {
+   "id": "q100103mc007",
+   "q": "What is an ECR (Elastic Container Registry)?",
+   "a": "AWS-managed Docker image registry"
+  },
+  {
+   "id": "q180104015",
+   "q": "What happens when you run 'docker pull' on an image you already have locally?",
+   "a": "It checks for updates and only downloads new layers"
+  },
+  {
+   "id": "q190504009",
+   "q": "What is 'container scanning'?",
+   "a": "Scan Docker images for vulnerabilities"
+  },
+  {
+   "id": "q040603006",
+   "q": "The Docker Compose command that brings up (creates and starts) all defined services, adding `-d` to do it in the background, is `docker compose _____`. (one word)",
+   "a": ""
+  },
+  {
+   "id": "q180102001",
+   "q": "What is the basic structure of a Dockerfile?",
+   "a": "It is a text file with instructions to build a Docker image step by step"
+  },
+  {
+   "id": "q180104008",
+   "q": "How do you tag an image to upload it to a custom registry?",
+   "a": "Using 'docker tag image registry/user/name:tag'"
+  },
+  {
+   "id": "q040601001",
+   "q": "What is the fundamental difference between a Docker image and a container?",
+   "a": "The image is an immutable, read-only template; the container is a running instance of that image, with its own writable layer"
+  },
+  {
+   "id": "q040601007",
+   "q": "What is the fundamental difference between a Docker image and a container?",
+   "a": "The image is an immutable, read-only template; the container is a running instance of that image, with an added writable layer"
+  },
+  {
+   "id": "q040603012",
+   "q": "`docker compose down` by default removes the containers, the project network and also the named volumes with all their data.",
+   "a": "False"
+  },
+  {
+   "id": "q040601014",
+   "q": "The subcommand that CREATES a new container from an image and starts it in a single step is `docker ____`. (one word)",
+   "a": ""
+  },
+  {
+   "id": "q180103014",
+   "q": "What is the difference between 'build' and 'image' in docker-compose?",
+   "a": "'build' constructs the image from a Dockerfile, 'image' uses an existing image"
+  }
+ ],
+ "sk180604": [
+  {
+   "id": "q180101015",
+   "q": "What is a privileged container in Docker?",
+   "a": "A container that receives all kernel capabilities of the host"
+  },
+  {
+   "id": "q040604015",
+   "q": "When is a `tmpfs` mount preferable to a volume or a bind mount?",
+   "a": "When the data must persist NEITHER in the container layer NOR on the host disk (decrypted credentials, session tokens, high-churn temporary files): `tmpfs` keeps it only in host memory and it vanishes when the container stops"
+  },
+  {
+   "id": "q040604006",
+   "q": "The Docker network driver that attaches a container directly to the host's network stack, with no isolation or NAT (so the container shares the host's interfaces and ports), is called the '_____' network. (one word)",
+   "a": ""
+  },
+  {
+   "id": "q180503013",
+   "q": "What is a privileged container?",
+   "a": "A container with all kernel capabilities of the host"
+  },
+  {
+   "id": "q040603003",
+   "q": "In a Compose service, what does the ports syntax `\"8080:80\"` express?",
+   "a": "Maps host port 8080 to container port 80 (HOST:CONTAINER)"
+  },
+  {
+   "id": "q180202006",
+   "q": "What is the difference between bridge and host networks?",
+   "a": "Bridge isolates the container, host directly uses the host's network"
+  },
+  {
+   "id": "q180202009",
+   "q": "What is the purpose of port mapping in Docker?",
+   "a": "Expose container ports through host ports"
+  },
+  {
+   "id": "q040604004",
+   "q": "You want your host's source code to be reflected live inside the container during development (hot reload). Which mechanism would you use?",
+   "a": "A bind mount of the host's code folder to the container's working directory"
+  },
+  {
+   "id": "q180101004",
+   "q": "What is an ephemeral container in Docker?",
+   "a": "A container created with the --rm flag that automatically removes itself when stopped"
+  },
+  {
+   "id": "q040601008",
+   "q": "Docker uses full virtual machines with their own kernel to isolate each container from the host system.",
+   "a": "False"
+  },
+  {
+   "id": "q180204011",
+   "q": "How can you scale services in multi-container architectures with Docker?",
+   "a": "Both options B and C are valid for pure Docker"
+  },
+  {
+   "id": "q180202007",
+   "q": "How do you list all available Docker networks?",
+   "a": "docker network ls"
+  },
+  {
+   "id": "q180501013",
+   "q": "What is the memory limit in a container?",
+   "a": "The maximum memory the container can use; if exceeded, Pod is killed"
+  },
+  {
+   "id": "q180101003",
+   "q": "What is the main purpose of the 'docker run' command?",
+   "a": "Create and start a new container based on an image"
+  },
+  {
+   "id": "q180101010",
+   "q": "What happens when you run 'docker stop' on a container?",
+   "a": "A SIGTERM signal is sent to the main process of the container for graceful termination"
+  },
+  {
+   "id": "q180303008",
+   "q": "What are resource limits in Kubernetes?",
+   "a": "The maximum CPU and memory a container can use"
+  },
+  {
+   "id": "q180202002",
+   "q": "What is the default network when you run a container?",
+   "a": "isolated private bridge network"
+  },
+  {
+   "id": "q180501014",
+   "q": "What is the CPU limit in a container?",
+   "a": "Maximum CPU (in millicores) the container can use at that moment"
+  },
+  {
+   "id": "q040604002",
+   "q": "What is the main difference between a Docker-managed 'volume' and a 'bind mount'?",
+   "a": "A volume is managed by Docker in its storage area; a bind mount directly links a specific path from the host's filesystem to the container"
+  },
+  {
+   "id": "q180204003",
+   "q": "How do you configure a logging driver in Docker?",
+   "a": "In /etc/docker/daemon.json or per container with --log-driver"
+  },
+  {
+   "id": "q180202011",
+   "q": "What is the command to disconnect a container from a network?",
+   "a": "docker network disconnect network container"
+  },
+  {
+   "id": "q040604001",
+   "q": "What is the purpose of a volume in Docker?",
+   "a": "Persist data beyond the container's lifecycle and/or share it between containers, managed by Docker"
+  },
+  {
+   "id": "q180101001",
+   "q": "What is the fundamental difference between a Docker image and a Docker container?",
+   "a": "An image is a static immutable template, while a container is a running instance of that image"
+  },
+  {
+   "id": "q180202013",
+   "q": "How do you delete a Docker network?",
+   "a": "docker network rm my_net"
+  },
+  {
+   "id": "q040604007",
+   "q": "A named Docker volume (`docker volume create`) persists its data even after the container using it is removed, unlike the container's writable layer.",
+   "a": "True"
+  },
+  {
+   "id": "q180101005",
+   "q": "What is the difference between 'docker ps' and 'docker ps -a'?",
+   "a": "'docker ps' shows active containers, 'docker ps -a' shows all including stopped ones"
+  },
+  {
+   "id": "q180201009",
+   "q": "What is the purpose of tmpfs in Docker?",
+   "a": "Store short-lived cache files in memory"
+  },
+  {
+   "id": "q180204002",
+   "q": "What is the 'logging driver' pattern in Docker?",
+   "a": "A Docker mechanism to centralize container logs"
+  },
+  {
+   "id": "q180101006",
+   "q": "How do you access the interactive terminal of a running container?",
+   "a": "Using 'docker exec -it' to run an interactive shell in the container"
+  },
+  {
+   "id": "q040601011",
+   "q": "You run this and the container finishes its work. What does the last command show?\n```bash\ndocker run --name saluda alpine echo hola\ndocker ps\n```",
+   "a": "An empty table: `docker ps` only lists running containers, and `saluda` has already exited"
+  },
+  {
+   "id": "q040604010",
+   "q": "You start two containers with `docker run` without specifying `--network`. The first tries to reach the second by name and DNS resolution fails. Why?",
+   "a": "Because they land on the default `bridge` network, which offers no name discovery; the built-in DNS only works on *user-defined* bridge networks (`docker network create`)"
+  },
+  {
+   "id": "q180103001",
+   "q": "What is the main purpose of Docker Compose?",
+   "a": "Define and run multiple Docker containers as a single service"
+  },
+  {
+   "id": "q040603015",
+   "q": "Your `web` service declares `ports: [\"8080:80\"]` and you run `docker compose up --scale web=3`. What happens?",
+   "a": "It fails: only one replica can occupy host port 8080 and the others clash. To scale you must drop the fixed host port (use just `\"80\"` or a range) and put a reverse proxy in front"
+  },
+  {
+   "id": "q040604016",
+   "q": "With the older `-v /host/path:/app` syntax, if `/host/path` does not exist Docker creates the directory automatically, whereas with `--mount type=bind,...` the command fails with an error.",
+   "a": "True"
+  },
+  {
+   "id": "q040601015",
+   "q": "`docker run ubuntu` exits immediately instead of leaving you an Ubuntu container running in the background. Why?",
+   "a": "Because a container lives exactly as long as its PID 1 process: the `ubuntu` image's default command is `bash`, which with no interactive terminal has nothing to read, exits, and takes the container with it"
+  },
+  {
+   "id": "q180204004",
+   "q": "What is the 'sidecar' pattern in Docker?",
+   "a": "An auxiliary container that extends another container's functionality"
+  },
+  {
+   "id": "q180202003",
+   "q": "What is the command to create a custom Docker network?",
+   "a": "docker network create my_net"
+  },
+  {
+   "id": "q040601012",
+   "q": "`docker stop my-container` stops the container and also permanently deletes its writable layer and everything written inside it.",
+   "a": "False"
+  },
+  {
+   "id": "q040604014",
+   "q": "On Docker Desktop, the special DNS name a container can use to reach a service listening on the host itself is ________.internal. (fill in the first part, with dots)",
+   "a": ""
+  },
+  {
+   "id": "q180103007",
+   "q": "What is the 'services' section in a docker-compose.yaml file?",
+   "a": "The definition of each container to run with its configuration"
+  },
+  {
+   "id": "q180303007",
+   "q": "What are resource requests in Kubernetes?",
+   "a": "The guaranteed amount of CPU and memory a container needs"
+  },
+  {
+   "id": "q180104002",
+   "q": "What is the default public Docker registry?",
+   "a": "Docker Hub"
+  },
+  {
+   "id": "q190504009",
+   "q": "What is 'container scanning'?",
+   "a": "Scan Docker images for vulnerabilities"
+  },
+  {
+   "id": "q180201005",
+   "q": "What is the difference between a volume and a bind mount?",
+   "a": "Volume is managed by Docker, bind mount mounts a specific host directory"
+  },
+  {
+   "id": "q040601001",
+   "q": "What is the fundamental difference between a Docker image and a container?",
+   "a": "The image is an immutable, read-only template; the container is a running instance of that image, with its own writable layer"
+  },
+  {
+   "id": "q180201004",
+   "q": "How do you mount a volume to a container?",
+   "a": "Both --mount and -v are valid (-v is short for --volume, not for --mount)"
+  },
+  {
+   "id": "q220104008",
+   "q": "What command allows creating a container in ACI from Azure CLI?",
+   "a": "az container create command"
+  },
+  {
+   "id": "q180202010",
+   "q": "How do you specify port mapping in 'docker run'?",
+   "a": "Both '-P' and '-p' are correct"
+  },
+  {
+   "id": "q180202005",
+   "q": "How do you connect a container to a specific network?",
+   "a": "Both options A and B are correct"
+  },
+  {
+   "id": "q040601007",
+   "q": "What is the fundamental difference between a Docker image and a container?",
+   "a": "The image is an immutable, read-only template; the container is a running instance of that image, with an added writable layer"
+  },
+  {
+   "id": "q040601004",
+   "q": "By default, data written inside a container's writable layer is lost when that container is removed.",
+   "a": "True"
+  },
+  {
+   "id": "q180201002",
+   "q": "What are the three types of storage mounts in Docker?",
+   "a": "volumes, binds, tmpfs"
+  },
+  {
+   "id": "q180201001",
+   "q": "What is the purpose of volumes in Docker?",
+   "a": "Persist data beyond the container's lifecycle"
+  },
+  {
+   "id": "q180203015",
+   "q": "How do you monitor Docker storage statistics?",
+   "a": "docker system df shows storage usage for images, containers, and volumes"
+  },
+  {
+   "id": "q180204006",
+   "q": "What is the 'load balancer' pattern in Docker containers?",
+   "a": "A container distributing traffic among multiple instances"
+  },
+  {
+   "id": "q040601014",
+   "q": "The subcommand that CREATES a new container from an image and starts it in a single step is `docker ____`. (one word)",
+   "a": ""
+  },
+  {
+   "id": "q180202001",
+   "q": "What are the main types of networks in Docker?",
+   "a": "bridge, host, none, overlay, macvlan"
+  },
+  {
+   "id": "q290304_007",
+   "q": "How can Docker be used for database testing?",
+   "a": "Create a container with the database, destroyed afterward"
+  },
+  {
+   "id": "q180203010",
+   "q": "How do you change the storage driver in Docker?",
+   "a": "By editing /etc/docker/daemon.json and restarting the daemon"
+  },
+  {
+   "id": "q220104012",
+   "q": "How are container logs monitored in ACI?",
+   "a": "az container logs command"
+  }
+ ],
+ "sk180701": [
+  {
+   "id": "q180302006",
+   "q": "What is a StatefulSet in Kubernetes?",
+   "a": "A controller for Pods with stable identity and persistent storage"
+  },
+  {
+   "id": "q180303011",
+   "q": "What is a PersistentVolumeClaim (PVC) in Kubernetes?",
+   "a": "A storage claim made by a Pod"
+  },
+  {
+   "id": "q180302015",
+   "q": "What is a PersistentVolume in Kubernetes?",
+   "a": "A cluster storage resource independent of Pods"
+  },
+  {
+   "id": "q180303010",
+   "q": "What is a StorageClass in Kubernetes?",
+   "a": "A description of available storage characteristics in the cluster"
+  },
+  {
+   "id": "q180201012",
+   "q": "How do you delete an unused volume?",
+   "a": "docker volume rm volume_name"
+  },
+  {
+   "id": "q180302002",
+   "q": "What is the difference between a Pod and a container?",
+   "a": "Pod is a Kubernetes abstraction that can contain multiple containers"
+  },
+  {
+   "id": "q180201014",
+   "q": "What is a volume driver in Docker?",
+   "a": "A plugin that implements volume storage logic"
+  },
+  {
+   "id": "q180201006",
+   "q": "What is a named volume in Docker?",
+   "a": "A volume explicitly created with 'docker volume create' and a specific name"
+  },
+  {
+   "id": "q180304008",
+   "q": "How do you run a command inside a Pod with kubectl?",
+   "a": "kubectl exec pod-name -- command"
+  },
+  {
+   "id": "q230104007",
+   "q": "What is the difference between a deployment and a stateful set?",
+   "a": "A StatefulSet gives each replica a stable identity and its own persistent storage"
+  },
+  {
+   "id": "q180304007",
+   "q": "How do you view logs of a Pod with kubectl?",
+   "a": "kubectl logs pod-name"
+  },
+  {
+   "id": "q180503007",
+   "q": "How do you assign a ServiceAccount to a Pod?",
+   "a": "With 'spec.serviceAccountName' in the Pod spec"
+  },
+  {
+   "id": "q180501015",
+   "q": "How do you define requests and limits in a Pod?",
+   "a": "In the 'resources' section of each container in the Pod"
+  },
+  {
+   "id": "q180402002",
+   "q": "How does a Pod access another Pod through a Service?",
+   "a": "Using the Service name as hostname (example: service:port)"
+  },
+  {
+   "id": "q180201008",
+   "q": "What happens when you delete a container with a mounted volume?",
+   "a": "The volume persists independently of the container"
+  },
+  {
+   "id": "q180201007",
+   "q": "How do you list existing volumes?",
+   "a": "Both docker volume ls and its alias docker volume list"
+  },
+  {
+   "id": "q180501001",
+   "q": "What is horizontal Pod autoscaling (HPA) in Kubernetes?",
+   "a": "Automatically adjust number of Pod replicas based on metrics"
+  },
+  {
+   "id": "q230104006",
+   "q": "What is a pod in Kubernetes?",
+   "a": "The smallest deployable unit: one or more containers sharing network and storage"
+  },
+  {
+   "id": "q100202mc007",
+   "q": "How to encrypt an existing EBS volume without downtime?",
+   "a": "Create snapshot, restore with encryption to new volume"
+  },
+  {
+   "id": "q180302007",
+   "q": "What is a DaemonSet in Kubernetes?",
+   "a": "A controller ensuring a Pod runs on every node"
+  },
+  {
+   "id": "q230104002",
+   "q": "What is the basic unit of deployment in Kubernetes?",
+   "a": "A Pod (group of containers)"
+  },
+  {
+   "id": "q180404012",
+   "q": "When is a Pod updated if a ConfigMap changes?",
+   "a": "Pod is not automatically updated; requires restart"
+  },
+  {
+   "id": "q180303001",
+   "q": "What is the main function of a node in Kubernetes?",
+   "a": "Run containers in Pods"
+  },
+  {
+   "id": "q050104009",
+   "q": "In Kubernetes, which probe decides whether a pod receives traffic from its Service?",
+   "a": "The readiness probe: while it fails, the pod is removed from the Service's Endpoints but is not restarted"
+  },
+  {
+   "id": "q180303013",
+   "q": "What is an endpoint in Kubernetes?",
+   "a": "An IP address and port of a Pod exposed by a Service"
+  },
+  {
+   "id": "q180302001",
+   "q": "What is a Pod in Kubernetes?",
+   "a": "The smallest deployable unit that can contain one or more containers"
+  },
+  {
+   "id": "q180201004",
+   "q": "How do you mount a volume to a container?",
+   "a": "Both --mount and -v are valid (-v is short for --volume, not for --mount)"
+  },
+  {
+   "id": "q040604002",
+   "q": "What is the main difference between a Docker-managed 'volume' and a 'bind mount'?",
+   "a": "A volume is managed by Docker in its storage area; a bind mount directly links a specific path from the host's filesystem to the container"
+  },
+  {
+   "id": "q180404004",
+   "q": "How does a Pod access ConfigMap data?",
+   "a": "As environment variables or mounted volumes"
+  },
+  {
+   "id": "q180201011",
+   "q": "What is the purpose of 'docker volume inspect'?",
+   "a": "Show detailed information about a specific volume"
+  },
+  {
+   "id": "q080306001",
+   "q": "What is the default Amazon S3 storage class?",
+   "a": "S3 Standard"
+  },
+  {
+   "id": "q180201003",
+   "q": "What is the command to create a volume in Docker?",
+   "a": "docker volume create mi_volumen"
+  },
+  {
+   "id": "q180402003",
+   "q": "What is session stickiness in Kubernetes?",
+   "a": "Routing all requests from a client to the same Pod"
+  },
+  {
+   "id": "q050104004",
+   "q": "In Kubernetes, how does a pod typically find another service without knowing its changing IPs?",
+   "a": "Through a Service object with a stable virtual IP (ClusterIP) and an internal DNS name; kube-proxy/DNS route to the healthy pods behind that Service"
+  },
+  {
+   "id": "q180201010",
+   "q": "How can multiple containers share a volume?",
+   "a": "By mounting the same named volume in multiple containers"
+  },
+  {
+   "id": "q180201015",
+   "q": "How do you specify a custom driver when creating a volume?",
+   "a": "Both '--driver' and '-d' are correct"
+  },
+  {
+   "id": "q110203_r001",
+   "q": "A company runs Amazon Comprehend analysis jobs on sensitive documents that are already encrypted in Amazon S3. It also wants to protect the job results and the data on the storage volume of the compute that runs the analysis, using a key it controls. What should it do?",
+   "a": "Specify its own KMS key to encrypt the job results and the data on the attached volume"
+  },
+  {
+   "id": "q180302003",
+   "q": "What is a ReplicaSet in Kubernetes?",
+   "a": "A controller ensuring the specified number of Pods run"
+  },
+  {
+   "id": "q180501008",
+   "q": "What is Quality of Service (QoS) in Kubernetes?",
+   "a": "Pod classification based on resource requests and limits"
+  },
+  {
+   "id": "q180401009",
+   "q": "What is a readiness probe in Kubernetes?",
+   "a": "A check indicating if the Pod is ready to receive traffic"
+  },
+  {
+   "id": "q180303006",
+   "q": "What is a toleration in Kubernetes?",
+   "a": "A configuration allowing a Pod to run on nodes with specific taints"
+  },
+  {
+   "id": "q180402011",
+   "q": "When is a headless service used?",
+   "a": "For stateful applications needing specific Pod identity"
+  },
+  {
+   "id": "q180303004",
+   "q": "How do you remove a node from the cluster?",
+   "a": "With kubectl drain then kubectl delete node"
+  },
+  {
+   "id": "q460203_017",
+   "q": "A team uses Azure Data Factory to copy data from a MySQL database hosted on its own servers, not in Azure Database for MySQL. Which connector does the source point to?",
+   "a": "The generic MySQL connector, meant for on-premises or cloud databases"
+  },
+  {
+   "id": "q040604007",
+   "q": "A named Docker volume (`docker volume create`) persists its data even after the container using it is removed, unlike the container's writable layer.",
+   "a": "True"
+  },
+  {
+   "id": "q050104014",
+   "q": "In Kubernetes, a Service declared with `clusterIP: None` gets no virtual IP and its DNS name resolves straight to the pod IPs. That kind of Service is called a _____ Service. (one word)",
+   "a": ""
+  },
+  {
+   "id": "q180201013",
+   "q": "What is the command to remove all unused volumes?",
+   "a": "docker volume prune"
+  },
+  {
+   "id": "q180301006",
+   "q": "What is the controller manager in Kubernetes?",
+   "a": "The service running multiple controllers that regulate cluster state"
+  },
+  {
+   "id": "q440203_028",
+   "q": "A company wants to keep its data in the archive tier of Blob Storage. Which redundancy option can the storage account use for this to be possible?",
+   "a": "Geo-redundant storage (GRS)"
+  },
+  {
+   "id": "q180503011",
+   "q": "What is the modern alternative to PodSecurityPolicy?",
+   "a": "Pod Security Standards (PSS) and Pod Security Admission"
+  },
+  {
+   "id": "q180201005",
+   "q": "What is the difference between a volume and a bind mount?",
+   "a": "Volume is managed by Docker, bind mount mounts a specific host directory"
+  },
+  {
+   "id": "q230301011",
+   "q": "What is the pricing model for Cloud Storage?",
+   "a": "Per storage and data operations"
+  },
+  {
+   "id": "q180304005",
+   "q": "What is the command to delete a resource in Kubernetes?",
+   "a": "kubectl delete"
+  },
+  {
+   "id": "q180301003",
+   "q": "What is the control plane in Kubernetes?",
+   "a": "The set of components that manages cluster state"
+  },
+  {
+   "id": "q180203015",
+   "q": "How do you monitor Docker storage statistics?",
+   "a": "docker system df shows storage usage for images, containers, and volumes"
+  },
+  {
+   "id": "q180503006",
+   "q": "What is a ServiceAccount in Kubernetes?",
+   "a": "An identity for Pods to authenticate with the API"
+  },
+  {
+   "id": "q180302008",
+   "q": "What is a Job in Kubernetes?",
+   "a": "An object that creates Pods to run tasks to completion"
+  },
+  {
+   "id": "q180301007",
+   "q": "What is the API server in Kubernetes?",
+   "a": "The main entry point for all cluster operations"
+  },
+  {
+   "id": "q180302010",
+   "q": "What is a Service in Kubernetes?",
+   "a": "An abstraction defining how to access Pods"
+  },
+  {
+   "id": "q180303014",
+   "q": "How do you cordon nodes in Kubernetes?",
+   "a": "With 'kubectl cordon' to prevent new Pods from being assigned to the node"
+  }
+ ],
+ "sk180702": [
+  {
+   "id": "q430108_017",
+   "q": "Job A is the parent of job B, and job B is a warm start tuning job. An engineer creates job C, also a warm start job, with only job B as its parent. What happens to the information learned in job A?",
+   "a": "It ignores that knowledge unless job A is also added as a parent"
+  },
+  {
+   "id": "q190401011",
+   "q": "What is 'runs-on' in job configuration?",
+   "a": "The virtual machine or runner where to run the job"
+  },
+  {
+   "id": "q190401010",
+   "q": "How do you define a job in a workflow?",
+   "a": "jobs: name:"
+  },
+  {
+   "id": "q180302008",
+   "q": "What is a Job in Kubernetes?",
+   "a": "An object that creates Pods to run tasks to completion"
+  },
+  {
+   "id": "q190401012",
+   "q": "How do you define a step in a job?",
+   "a": "steps: - name:"
+  },
+  {
+   "id": "q180503007",
+   "q": "How do you assign a ServiceAccount to a Pod?",
+   "a": "With 'spec.serviceAccountName' in the Pod spec"
+  },
+  {
+   "id": "q430103_001",
+   "q": "A team runs a nightly job on a fixed dataset and wants the EMR cluster to end on its own as soon as processing is done. How should they hand the job to the cluster?",
+   "a": "Define the job as steps when creating the cluster, so it runs and then ends"
+  },
+  {
+   "id": "q190301007",
+   "q": "What is a 'job' in a pipeline?",
+   "a": "A set of steps that run in the same environment"
+  },
+  {
+   "id": "q040702012",
+   "q": "What is `strategy: matrix:` for in a GitHub Actions job?",
+   "a": "To automatically generate one copy of the job per combination of the declared variables (for example, three Python versions times two operating systems = six parallel jobs) without duplicating the YAML"
+  },
+  {
+   "id": "q430102_005",
+   "q": "A data engineering pipeline overwrites a feature file in S3, and right after receiving the success response a training job reads it. What data does the job get?",
+   "a": "The new data, with no wait for propagation"
+  },
+  {
+   "id": "q200502_010",
+   "q": "Why are job-scoped clusters torn down after the job finishes?",
+   "a": "To avoid paying for idle compute"
+  },
+  {
+   "id": "q430117_075",
+   "q": "While setting up data quality monitoring with Model Monitor, a team runs a baseline job on an input dataset it supplies. What does that job give them?",
+   "a": "A set of expected schema rules and summary statistics per feature"
+  },
+  {
+   "id": "q460203_015",
+   "q": "An Azure Stream Analytics job uses Azure Database for PostgreSQL as an output. Where does the job write its results?",
+   "a": "It writes into an existing table in a PostgreSQL database"
+  },
+  {
+   "id": "q430108_013",
+   "q": "An ML engineer creates a warm start tuning job from earlier SageMaker tuning jobs. Which element must remain identical to the one used in the parent jobs?",
+   "a": "The objective metric that the tuning job optimizes"
+  },
+  {
+   "id": "q190301008",
+   "q": "What is a 'step' in a pipeline?",
+   "a": "An individual unit of work within a job"
+  },
+  {
+   "id": "q290501_014",
+   "q": "When is a pipeline considered to have failed?",
+   "a": "When a job fails without error handling"
+  },
+  {
+   "id": "q430107_008",
+   "q": "A data scientist has Python code in a local development environment and wants it to run as a SageMaker training job with almost no restructuring. Which option does the documentation describe?",
+   "a": "Annotate it with a remote decorator so it runs as a cloud training job"
+  },
+  {
+   "id": "q180304008",
+   "q": "How do you run a command inside a Pod with kubectl?",
+   "a": "kubectl exec pod-name -- command"
+  },
+  {
+   "id": "q040302014",
+   "q": "`POST /reports` queues a job that will take several minutes to generate the report. Which immediate response is the most appropriate?",
+   "a": "`202 Accepted`, pointing in the response to where the job status can be checked"
+  },
+  {
+   "id": "q290501_011",
+   "q": "What is a job in the context of a CI/CD pipeline?",
+   "a": "Unit of work with steps that runs on a runner"
+  },
+  {
+   "id": "q180304007",
+   "q": "How do you view logs of a Pod with kubectl?",
+   "a": "kubectl logs pod-name"
+  },
+  {
+   "id": "q420103_042",
+   "q": "A firewall's main job is to filter traffic according to rules.",
+   "a": "True"
+  },
+  {
+   "id": "q180501015",
+   "q": "How do you define requests and limits in a Pod?",
+   "a": "In the 'resources' section of each container in the Pod"
+  },
+  {
+   "id": "q180302002",
+   "q": "What is the difference between a Pod and a container?",
+   "a": "Pod is a Kubernetes abstraction that can contain multiple containers"
+  },
+  {
+   "id": "q290501_007",
+   "q": "What is a matrix in pipeline configuration?",
+   "a": "Run a job with several variable combinations"
+  },
+  {
+   "id": "q110203_r001",
+   "q": "A company runs Amazon Comprehend analysis jobs on sensitive documents that are already encrypted in Amazon S3. It also wants to protect the job results and the data on the storage volume of the compute that runs the analysis, using a key it controls. What should it do?",
+   "a": "Specify its own KMS key to encrypt the job results and the data on the attached volume"
+  },
+  {
+   "id": "q430122_002",
+   "q": "A team wants to compare candidate models quickly by having a second LLM assign each response a score and justify it. Which Amazon Bedrock evaluation job type fits?",
+   "a": "An evaluation job with a judge model"
+  },
+  {
+   "id": "q190403005",
+   "q": "How do you specify a runner for a job?",
+   "a": "runs-on: ubuntu-latest"
+  },
+  {
+   "id": "q110303_r006",
+   "q": "A data scientist wants one SageMaker processing job that both checks for bias and explains predictions through feature attributions. Which approach covers both tasks?",
+   "a": "A SageMaker Clarify processing job that combines both tasks"
+  },
+  {
+   "id": "q050502009",
+   "q": "The team has an `Email` value object and validates the format in the HTTP controller, in a CSV import service, and in a migration job. Invalid addresses show up in the database, coming from the job. What is the DDD-aligned fix?",
+   "a": "Validate inside `Email`'s own constructor so an invalid instance cannot exist, and always build the VO at the boundary"
+  },
+  {
+   "id": "q180402002",
+   "q": "How does a Pod access another Pod through a Service?",
+   "a": "Using the Service name as hostname (example: service:port)"
+  },
+  {
+   "id": "q430107_013",
+   "q": "A team starts a training job with managed Spot training enabled, but no Spot capacity becomes available during the entire configured wait time. What happens to the job?",
+   "a": "It stops when the wait time runs out, without moving to on-demand"
+  },
+  {
+   "id": "q430123_001",
+   "q": "An ML team wants to quickly check how a Bedrock model handles a specific task, using either its own prompts or a ready-made dataset, with no human raters and no second LLM scoring the output. Which evaluation job type fits?",
+   "a": "A programmatic evaluation job for the model"
+  },
+  {
+   "id": "q430118_076",
+   "q": "A team has just run a SageMaker Clarify processing job that analyzes bias and explainability. What does the output location it specified contain when the job completes?",
+   "a": "A JSON report of bias metrics and global attributions, a visual report, and local attribution files"
+  },
+  {
+   "id": "q430123_003",
+   "q": "A team maintains a Bedrock knowledge base and only wants to measure whether it fetches the right passages, without judging text written by a generator model. Which type of RAG evaluation job should they set up?",
+   "a": "A retrieve-only job run against the knowledge base"
+  },
+  {
+   "id": "q190403010",
+   "q": "What happens if a runner disconnects?",
+   "a": "Job fails and can be retried"
+  },
+  {
+   "id": "q180302007",
+   "q": "What is a DaemonSet in Kubernetes?",
+   "a": "A controller ensuring a Pod runs on every node"
+  },
+  {
+   "id": "q180404012",
+   "q": "When is a Pod updated if a ConfigMap changes?",
+   "a": "Pod is not automatically updated; requires restart"
+  },
+  {
+   "id": "q180501001",
+   "q": "What is horizontal Pod autoscaling (HPA) in Kubernetes?",
+   "a": "Automatically adjust number of Pod replicas based on metrics"
+  },
+  {
+   "id": "q460101_016",
+   "q": "What does it mean that Stream Analytics is a fully managed (PaaS) offering?",
+   "a": "The service manages the job and the infrastructure for the user"
+  },
+  {
+   "id": "q400302009",
+   "q": "How is the 'need-to-know' principle applied in access control?",
+   "a": "Users access only the specific information necessary for their current job, not all available data"
+  },
+  {
+   "id": "q190404007",
+   "q": "Where are environment variables defined in a workflow?",
+   "a": "At workflow, job, or step level with 'env:'"
+  },
+  {
+   "id": "q040702014",
+   "q": "In a GitHub Actions workflow, the key that makes one job wait for another to finish successfully before starting is ______. (one word)",
+   "a": ""
+  },
+  {
+   "id": "q200104_009",
+   "q": "What metric is most critical to monitor in a long-duration batch job?",
+   "a": "Throughput (records/second) and estimated completion time"
+  },
+  {
+   "id": "q440201_016",
+   "q": "A company is evaluating Azure Container Instances (ACI) Spot containers. Which of its workloads is the best fit?",
+   "a": "A batch job that can tolerate interruptions"
+  },
+  {
+   "id": "q430103010",
+   "q": "Besides Spot Instances and auto-scaling, what other EMR practice reduces cost for infrequent batch jobs?",
+   "a": "Launching a transient cluster that terminates automatically when the job finishes"
+  },
+  {
+   "id": "q180302003",
+   "q": "What is a ReplicaSet in Kubernetes?",
+   "a": "A controller ensuring the specified number of Pods run"
+  },
+  {
+   "id": "q190403014",
+   "q": "What is 'runner selector' in workflows?",
+   "a": "Specification of which runner to execute the job"
+  },
+  {
+   "id": "q200104_006",
+   "q": "How is idempotence typically implemented in a batch job?",
+   "a": "Use checksums or markers to detect if already processed"
+  },
+  {
+   "id": "q200104_002",
+   "q": "What is a 'job' in Airflow context and what is a 'task'?",
+   "a": "A DAG contains tasks, a run is a DAG execution"
+  },
+  {
+   "id": "q430111_039",
+   "q": "A team needs predictions for every record in a large dataset stored in Amazon S3, processed all at once, with no need for a persistent endpoint. Which SageMaker AI option fits best?",
+   "a": "A batch transform job over the S3 data"
+  },
+  {
+   "id": "q430108_015",
+   "q": "A team finished a hyperparameter tuning job in SageMaker AI and has now received new training data. It wants to use the earlier results as a starting point. Which warm start type should it choose?",
+   "a": "TRANSFER_LEARNING, which accepts input data different from that of the parent tuning jobs"
+  },
+  {
+   "id": "q430108_020",
+   "q": "An ML engineer uses random search in SageMaker automatic model tuning and wants to launch as many training jobs in parallel as the service allows. Why does this not reduce tuning performance?",
+   "a": "Because values chosen aren't based on earlier job results"
+  },
+  {
+   "id": "q430122_005",
+   "q": "A team sets up a programmatic model evaluation job in Amazon Bedrock. Which prompt dataset can it use?",
+   "a": "Either a custom dataset or a built-in one"
+  },
+  {
+   "id": "q130104013",
+   "q": "What is the principle of 'least privilege' in information security?",
+   "a": "Grant each user only the minimum permissions necessary to perform their job"
+  },
+  {
+   "id": "q200104_008",
+   "q": "What is the recommended strategy for partitioning a very large batch job?",
+   "a": "Split by date ranges or ID ranges"
+  },
+  {
+   "id": "q430123_004",
+   "q": "A team wants to evaluate a model with Bedrock automatic jobs on both text summarization and question answering. How should they organize the evaluation?",
+   "a": "Launch an independent job for each task type they want to evaluate"
+  },
+  {
+   "id": "q180302006",
+   "q": "What is a StatefulSet in Kubernetes?",
+   "a": "A controller for Pods with stable identity and persistent storage"
+  },
+  {
+   "id": "q230104002",
+   "q": "What is the basic unit of deployment in Kubernetes?",
+   "a": "A Pod (group of containers)"
+  },
+  {
+   "id": "q430116_065",
+   "q": "A team wants to apply Model Monitor to a batch transform job rather than to a real-time endpoint. What does it watch in that case?",
+   "a": "The inputs and outputs of the batch inference, with data capture enabled"
+  }
+ ],
+ "sk180703": [
+  {
+   "id": "q180303001",
+   "q": "What is the main function of a node in Kubernetes?",
+   "a": "Run containers in Pods"
+  },
+  {
+   "id": "q180302002",
+   "q": "What is the difference between a Pod and a container?",
+   "a": "Pod is a Kubernetes abstraction that can contain multiple containers"
+  },
+  {
+   "id": "q180501015",
+   "q": "How do you define requests and limits in a Pod?",
+   "a": "In the 'resources' section of each container in the Pod"
+  },
+  {
+   "id": "q180301005",
+   "q": "What is the purpose of the scheduler in Kubernetes?",
+   "a": "Assign pods to nodes based on available resources and policies"
+  },
+  {
+   "id": "q180302007",
+   "q": "What is a DaemonSet in Kubernetes?",
+   "a": "A controller ensuring a Pod runs on every node"
+  },
+  {
+   "id": "q180402002",
+   "q": "How does a Pod access another Pod through a Service?",
+   "a": "Using the Service name as hostname (example: service:port)"
+  },
+  {
+   "id": "q180301008",
+   "q": "What is the kubelet in Kubernetes?",
+   "a": "The agent running on each node to manage containers"
+  },
+  {
+   "id": "q180304007",
+   "q": "How do you view logs of a Pod with kubectl?",
+   "a": "kubectl logs pod-name"
+  },
+  {
+   "id": "q180303002",
+   "q": "How do you add a node to a Kubernetes cluster?",
+   "a": "By installing kubelet and kube-proxy on the machine"
+  },
+  {
+   "id": "q180304008",
+   "q": "How do you run a command inside a Pod with kubectl?",
+   "a": "kubectl exec pod-name -- command"
+  },
+  {
+   "id": "q180303006",
+   "q": "What is a toleration in Kubernetes?",
+   "a": "A configuration allowing a Pod to run on nodes with specific taints"
+  },
+  {
+   "id": "q180501001",
+   "q": "What is horizontal Pod autoscaling (HPA) in Kubernetes?",
+   "a": "Automatically adjust number of Pod replicas based on metrics"
+  },
+  {
+   "id": "q180503007",
+   "q": "How do you assign a ServiceAccount to a Pod?",
+   "a": "With 'spec.serviceAccountName' in the Pod spec"
+  },
+  {
+   "id": "q100103mc014",
+   "q": "How to ensure pods in EKS with GPU requirements are scheduled on GPU-available nodes?",
+   "a": "Use node selectors and taints/tolerations"
+  },
+  {
+   "id": "q180303005",
+   "q": "What is tainting a node in Kubernetes?",
+   "a": "Apply a restriction preventing certain Pods from running on it"
+  },
+  {
+   "id": "q180402009",
+   "q": "How does a Service select which Pods to route to?",
+   "a": "Using label selectors to match Pods"
+  },
+  {
+   "id": "q180404012",
+   "q": "When is a Pod updated if a ConfigMap changes?",
+   "a": "Pod is not automatically updated; requires restart"
+  },
+  {
+   "id": "q180501004",
+   "q": "What is vertical Pod autoscaling (VPA)?",
+   "a": "Automatically increase CPU/memory requests/limits of Pods"
+  },
+  {
+   "id": "q180303014",
+   "q": "How do you cordon nodes in Kubernetes?",
+   "a": "With 'kubectl cordon' to prevent new Pods from being assigned to the node"
+  },
+  {
+   "id": "q180303004",
+   "q": "How do you remove a node from the cluster?",
+   "a": "With kubectl drain then kubectl delete node"
+  },
+  {
+   "id": "q180501010",
+   "q": "Which Pods are evicted first when a node runs out of resources?",
+   "a": "BestEffort, then Burstable, finally Guaranteed"
+  },
+  {
+   "id": "q230304014",
+   "q": "What is the minimum number of nodes in a Bigtable cluster?",
+   "a": "1 node"
+  },
+  {
+   "id": "q180503011",
+   "q": "What is the modern alternative to PodSecurityPolicy?",
+   "a": "Pod Security Standards (PSS) and Pod Security Admission"
+  },
+  {
+   "id": "q230104002",
+   "q": "What is the basic unit of deployment in Kubernetes?",
+   "a": "A Pod (group of containers)"
+  },
+  {
+   "id": "q190402004",
+   "q": "What does the 'setup-node' action do?",
+   "a": "Install Node.js and npm on the runner"
+  },
+  {
+   "id": "q180303013",
+   "q": "What is an endpoint in Kubernetes?",
+   "a": "An IP address and port of a Pod exposed by a Service"
+  },
+  {
+   "id": "q180501008",
+   "q": "What is Quality of Service (QoS) in Kubernetes?",
+   "a": "Pod classification based on resource requests and limits"
+  },
+  {
+   "id": "q180302001",
+   "q": "What is a Pod in Kubernetes?",
+   "a": "The smallest deployable unit that can contain one or more containers"
+  },
+  {
+   "id": "q050104009",
+   "q": "In Kubernetes, which probe decides whether a pod receives traffic from its Service?",
+   "a": "The readiness probe: while it fails, the pod is removed from the Service's Endpoints but is not restarted"
+  },
+  {
+   "id": "q180302015",
+   "q": "What is a PersistentVolume in Kubernetes?",
+   "a": "A cluster storage resource independent of Pods"
+  },
+  {
+   "id": "q180303012",
+   "q": "How do you monitor node resources?",
+   "a": "With 'kubectl top nodes' to see real-time CPU and memory usage"
+  },
+  {
+   "id": "q050104004",
+   "q": "In Kubernetes, how does a pod typically find another service without knowing its changing IPs?",
+   "a": "Through a Service object with a stable virtual IP (ClusterIP) and an internal DNS name; kube-proxy/DNS route to the healthy pods behind that Service"
+  },
+  {
+   "id": "q160302ex004",
+   "q": "How many nodes will BFS visit in this graph?\n\n```python\nfrom collections import deque\n\ngraph = {0: [1, 2], 1: [3], 2: [3], 3: [4], 4: []}\nvisited = set()\nqueue = deque([0])\ncount = 0\n\nwhile queue:\n    node = queue.popleft()\n    if node not in visited:\n        visited.add(node)\n        count += 1\n        queue.extend(graph[node])\n\nprint(count)\n```",
+   "a": ""
+  },
+  {
+   "id": "q180402003",
+   "q": "What is session stickiness in Kubernetes?",
+   "a": "Routing all requests from a client to the same Pod"
+  },
+  {
+   "id": "q180302010",
+   "q": "What is a Service in Kubernetes?",
+   "a": "An abstraction defining how to access Pods"
+  },
+  {
+   "id": "q180503006",
+   "q": "What is a ServiceAccount in Kubernetes?",
+   "a": "An identity for Pods to authenticate with the API"
+  },
+  {
+   "id": "q200402_008",
+   "q": "According to the text, what does walking the dependency graph forward from a node reveal?",
+   "a": "Everything a change at that node would affect"
+  },
+  {
+   "id": "q230104006",
+   "q": "What is a pod in Kubernetes?",
+   "a": "The smallest deployable unit: one or more containers sharing network and storage"
+  },
+  {
+   "id": "q180302008",
+   "q": "What is a Job in Kubernetes?",
+   "a": "An object that creates Pods to run tasks to completion"
+  },
+  {
+   "id": "q180501013",
+   "q": "What is the memory limit in a container?",
+   "a": "The maximum memory the container can use; if exceeded, Pod is killed"
+  },
+  {
+   "id": "q180503012",
+   "q": "What is a securityContext?",
+   "a": "A security configuration for a Pod or container (user, permissions, etc.)"
+  },
+  {
+   "id": "q160201ex003",
+   "q": "What is the second element in this linked list?\n\n```python\nclass Node:\n    def __init__(self, data):\n        self.data = data\n        self.next = None\n\nhead = Node(10)\nhead.next = Node(20)\nhead.next.next = Node(30)\n\nprint(head.next.data)\n```",
+   "a": ""
+  },
+  {
+   "id": "q180302006",
+   "q": "What is a StatefulSet in Kubernetes?",
+   "a": "A controller for Pods with stable identity and persistent storage"
+  },
+  {
+   "id": "q180501007",
+   "q": "How does Cluster Autoscaler work?",
+   "a": "Attempts to scale Pods, adds nodes if resources lack; removes underutilized nodes"
+  },
+  {
+   "id": "q270502_03",
+   "q": "Can a MongoDB replica set function without a primary node?",
+   "a": "True"
+  },
+  {
+   "id": "q180501005",
+   "q": "What is the difference between HPA and VPA?",
+   "a": "HPA scales Pod replicas, VPA scales Pod resources"
+  },
+  {
+   "id": "q160201ex001",
+   "q": "How many nodes are in this linked list?\n\n```python\nclass Node:\n    def __init__(self, data):\n        self.data = data\n        self.next = None\n\nhead = Node(1)\nhead.next = Node(2)\nhead.next.next = Node(3)\n\ncount = 0\ncurrent = head\nwhile current:\n    count += 1\n    current = current.next\nprint(count)\n```",
+   "a": ""
+  },
+  {
+   "id": "q180302003",
+   "q": "What is a ReplicaSet in Kubernetes?",
+   "a": "A controller ensuring the specified number of Pods run"
+  },
+  {
+   "id": "q270503_15",
+   "q": "How does MongoDB choose which node to read from with NEAREST read preference?",
+   "a": "Uses measured network latency to select lowest-latency node"
+  },
+  {
+   "id": "q200303_002",
+   "q": "According to the text, under what condition does adding more nodes reduce the total time of a job that is taking too long on one node?",
+   "a": "As long as partitions are spread evenly across the nodes."
+  },
+  {
+   "id": "q230104004",
+   "q": "What is autoscaling in GKE?",
+   "a": "Automatically adjusting the number of pods or nodes to demand"
+  },
+  {
+   "id": "q180303015",
+   "q": "What is the difference between cordon and drain?",
+   "a": "'cordon' prevents new Pod assignment, 'drain' evicts existing Pods"
+  },
+  {
+   "id": "q180401009",
+   "q": "What is a readiness probe in Kubernetes?",
+   "a": "A check indicating if the Pod is ready to receive traffic"
+  },
+  {
+   "id": "q180503009",
+   "q": "What is a network policy in Kubernetes?",
+   "a": "A rule controlling network traffic between Pods"
+  },
+  {
+   "id": "q180401002",
+   "q": "What is an update strategy in a Deployment?",
+   "a": "How Kubernetes replaces old Pods with new ones"
+  },
+  {
+   "id": "q180303011",
+   "q": "What is a PersistentVolumeClaim (PVC) in Kubernetes?",
+   "a": "A storage claim made by a Pod"
+  },
+  {
+   "id": "q180402001",
+   "q": "What is service discovery in Kubernetes?",
+   "a": "The mechanism by which Pods discover and connect to Services"
+  },
+  {
+   "id": "q180302004",
+   "q": "What is a Deployment in Kubernetes?",
+   "a": "An object describing the desired state of Pods and ReplicaSets"
+  },
+  {
+   "id": "q430103_002",
+   "q": "A team wants more processing capacity in an EMR cluster, but does not want the new nodes to store data in HDFS. Which node type fits?",
+   "a": "Task nodes, because they only run tasks and keep no HDFS data"
+  },
+  {
+   "id": "q270403_07",
+   "q": "Should node label types be immutable once created?",
+   "a": "False"
+  }
+ ],
+ "sk180704": [
+  {
+   "id": "q180501001",
+   "q": "What is horizontal Pod autoscaling (HPA) in Kubernetes?",
+   "a": "Automatically adjust number of Pod replicas based on metrics"
+  },
+  {
+   "id": "q180501004",
+   "q": "What is vertical Pod autoscaling (VPA)?",
+   "a": "Automatically increase CPU/memory requests/limits of Pods"
+  },
+  {
+   "id": "q050401014",
+   "q": "A HorizontalPodAutoscaler is configured like this:\n\n```yaml\napiVersion: autoscaling/v2\nkind: HorizontalPodAutoscaler\nspec:\n  minReplicas: 2\n  maxReplicas: 10\n  metrics:\n  - type: Resource\n    resource:\n      name: cpu\n      target:\n        type: Utilization\n        averageUtilization: 50\n```\n\nRight now there are 4 replicas and average CPU utilization is 100%. How many replicas does the HPA compute as desired?",
+   "a": "8, from the formula ceil(currentReplicas x currentMetric / targetMetric) = ceil(4 x 100/50)"
+  },
+  {
+   "id": "q180501005",
+   "q": "What is the difference between HPA and VPA?",
+   "a": "HPA scales Pod replicas, VPA scales Pod resources"
+  },
+  {
+   "id": "q180501012",
+   "q": "How do you monitor metrics in a Kubernetes cluster?",
+   "a": "Using Metrics Server for CPU/memory, Prometheus for custom metrics"
+  },
+  {
+   "id": "q180304013",
+   "q": "How do you scale a Deployment's replicas with kubectl?",
+   "a": "kubectl scale deployment name --replicas=N"
+  },
+  {
+   "id": "q230104010",
+   "q": "How is horizontal auto-scaling implemented?",
+   "a": "With a HorizontalPodAutoscaler that changes the replica count based on metrics such as CPU"
+  },
+  {
+   "id": "q180501002",
+   "q": "What are common metrics for HPA?",
+   "a": "CPU, memory, custom metrics"
+  },
+  {
+   "id": "q180501015",
+   "q": "How do you define requests and limits in a Pod?",
+   "a": "In the 'resources' section of each container in the Pod"
+  },
+  {
+   "id": "q180304008",
+   "q": "How do you run a command inside a Pod with kubectl?",
+   "a": "kubectl exec pod-name -- command"
+  },
+  {
+   "id": "q180302002",
+   "q": "What is the difference between a Pod and a container?",
+   "a": "Pod is a Kubernetes abstraction that can contain multiple containers"
+  },
+  {
+   "id": "q180304007",
+   "q": "How do you view logs of a Pod with kubectl?",
+   "a": "kubectl logs pod-name"
+  },
+  {
+   "id": "q230104004",
+   "q": "What is autoscaling in GKE?",
+   "a": "Automatically adjusting the number of pods or nodes to demand"
+  },
+  {
+   "id": "q180303001",
+   "q": "What is the main function of a node in Kubernetes?",
+   "a": "Run containers in Pods"
+  },
+  {
+   "id": "q180501003",
+   "q": "How do you create an HPA?",
+   "a": "kubectl autoscale deployment name --min=1 --max=10 --cpu-percent=80"
+  },
+  {
+   "id": "q180501007",
+   "q": "How does Cluster Autoscaler work?",
+   "a": "Attempts to scale Pods, adds nodes if resources lack; removes underutilized nodes"
+  },
+  {
+   "id": "q220504012",
+   "q": "How to configure autoscaling based Monitor?",
+   "a": "Autoscale rule metrics"
+  },
+  {
+   "id": "q230104002",
+   "q": "What is the basic unit of deployment in Kubernetes?",
+   "a": "A Pod (group of containers)"
+  },
+  {
+   "id": "q180302015",
+   "q": "What is a PersistentVolume in Kubernetes?",
+   "a": "A cluster storage resource independent of Pods"
+  },
+  {
+   "id": "q180304004",
+   "q": "What is the command to update a resource in Kubernetes?",
+   "a": "kubectl apply or kubectl set"
+  },
+  {
+   "id": "q180501008",
+   "q": "What is Quality of Service (QoS) in Kubernetes?",
+   "a": "Pod classification based on resource requests and limits"
+  },
+  {
+   "id": "q180302007",
+   "q": "What is a DaemonSet in Kubernetes?",
+   "a": "A controller ensuring a Pod runs on every node"
+  },
+  {
+   "id": "q180303008",
+   "q": "What are resource limits in Kubernetes?",
+   "a": "The maximum CPU and memory a container can use"
+  },
+  {
+   "id": "q180302004",
+   "q": "What is a Deployment in Kubernetes?",
+   "a": "An object describing the desired state of Pods and ReplicaSets"
+  },
+  {
+   "id": "q180401002",
+   "q": "What is an update strategy in a Deployment?",
+   "a": "How Kubernetes replaces old Pods with new ones"
+  },
+  {
+   "id": "q180303012",
+   "q": "How do you monitor node resources?",
+   "a": "With 'kubectl top nodes' to see real-time CPU and memory usage"
+  },
+  {
+   "id": "q180302003",
+   "q": "What is a ReplicaSet in Kubernetes?",
+   "a": "A controller ensuring the specified number of Pods run"
+  },
+  {
+   "id": "q180401001",
+   "q": "What is the purpose of a Deployment in Kubernetes?",
+   "a": "Describe desired state of Pods and manage ReplicaSets"
+  },
+  {
+   "id": "q180302006",
+   "q": "What is a StatefulSet in Kubernetes?",
+   "a": "A controller for Pods with stable identity and persistent storage"
+  },
+  {
+   "id": "q100104mc006",
+   "q": "What is the default metric that Auto Scaling uses for target tracking scaling?",
+   "a": "CPU Utilization"
+  },
+  {
+   "id": "q180304006",
+   "q": "How do you get detailed information about a resource with kubectl?",
+   "a": "kubectl describe resource"
+  },
+  {
+   "id": "q180304003",
+   "q": "What is the command to create a resource in Kubernetes?",
+   "a": "kubectl create or kubectl apply"
+  },
+  {
+   "id": "q180503007",
+   "q": "How do you assign a ServiceAccount to a Pod?",
+   "a": "With 'spec.serviceAccountName' in the Pod spec"
+  },
+  {
+   "id": "q180301005",
+   "q": "What is the purpose of the scheduler in Kubernetes?",
+   "a": "Assign pods to nodes based on available resources and policies"
+  },
+  {
+   "id": "q190102005",
+   "q": "How do you define a resource block in Terraform?",
+   "a": "resource \"resource_type\" \"resource_name\" { }"
+  },
+  {
+   "id": "q180401005",
+   "q": "What is deployment update progress?",
+   "a": "The number of Pods updated vs total"
+  },
+  {
+   "id": "q180501006",
+   "q": "What is Cluster Autoscaler?",
+   "a": "A component that adds/removes nodes from the cluster based on demand"
+  },
+  {
+   "id": "q180402002",
+   "q": "How does a Pod access another Pod through a Service?",
+   "a": "Using the Service name as hostname (example: service:port)"
+  },
+  {
+   "id": "q460202_020",
+   "q": "What distinguishes dynamic scaling from autoscaling in Azure SQL Database?",
+   "a": "Dynamic scaling is manual with no downtime; autoscaling is automatic"
+  },
+  {
+   "id": "q180303004",
+   "q": "How do you remove a node from the cluster?",
+   "a": "With kubectl drain then kubectl delete node"
+  },
+  {
+   "id": "q180303014",
+   "q": "How do you cordon nodes in Kubernetes?",
+   "a": "With 'kubectl cordon' to prevent new Pods from being assigned to the node"
+  },
+  {
+   "id": "q050401001",
+   "q": "What is the difference between vertical scaling and horizontal scaling?",
+   "a": "Vertical (scale up) gives more resources to a single machine (more CPU/RAM); horizontal (scale out) adds more machines that share the load"
+  },
+  {
+   "id": "q180303007",
+   "q": "What are resource requests in Kubernetes?",
+   "a": "The guaranteed amount of CPU and memory a container needs"
+  },
+  {
+   "id": "q180503006",
+   "q": "What is a ServiceAccount in Kubernetes?",
+   "a": "An identity for Pods to authenticate with the API"
+  },
+  {
+   "id": "q180504014",
+   "q": "How is reactive scaling implemented with monitoring?",
+   "a": "HPA using Prometheus metrics and AlertManager"
+  },
+  {
+   "id": "q180304014",
+   "q": "How do you get cluster information with kubectl?",
+   "a": "kubectl cluster-info"
+  },
+  {
+   "id": "q220304011",
+   "q": "How are metrics monitored in Redis?",
+   "a": "Azure Monitor and metrics"
+  },
+  {
+   "id": "q180404012",
+   "q": "When is a Pod updated if a ConfigMap changes?",
+   "a": "Pod is not automatically updated; requires restart"
+  },
+  {
+   "id": "q180504009",
+   "q": "How are Pods logged in Kubernetes?",
+   "a": "kubectl logs displays container stdout"
+  },
+  {
+   "id": "q180302001",
+   "q": "What is a Pod in Kubernetes?",
+   "a": "The smallest deployable unit that can contain one or more containers"
+  },
+  {
+   "id": "q180504002",
+   "q": "What is Prometheus in Kubernetes?",
+   "a": "A monitoring system that collects metrics from applications and cluster"
+  },
+  {
+   "id": "q440305_046",
+   "q": "Compared with querying only through Azure Resource Manager, what can you do with Azure Resource Graph?",
+   "a": "It lets you read resource provider properties without calling each one"
+  },
+  {
+   "id": "q180402009",
+   "q": "How does a Service select which Pods to route to?",
+   "a": "Using label selectors to match Pods"
+  },
+  {
+   "id": "q180402003",
+   "q": "What is session stickiness in Kubernetes?",
+   "a": "Routing all requests from a client to the same Pod"
+  },
+  {
+   "id": "q440305_028",
+   "q": "A team uses Change Analysis to find out which changes may have caused an issue. Which resource events does Resource Graph identify for this purpose?",
+   "a": "When a resource is created, updated, or deleted through the Resource Manager control plane"
+  },
+  {
+   "id": "q180302008",
+   "q": "What is a Job in Kubernetes?",
+   "a": "An object that creates Pods to run tasks to completion"
+  },
+  {
+   "id": "q180304005",
+   "q": "What is the command to delete a resource in Kubernetes?",
+   "a": "kubectl delete"
+  },
+  {
+   "id": "q180303006",
+   "q": "What is a toleration in Kubernetes?",
+   "a": "A configuration allowing a Pod to run on nodes with specific taints"
+  },
+  {
+   "id": "q220203010",
+   "q": "How are Application Gateway metrics monitored?",
+   "a": "Azure Monitor and integrated metrics"
+  },
+  {
+   "id": "q180401007",
+   "q": "How do you revert a Deployment to a previous version?",
+   "a": "kubectl rollout undo deployment name"
+  }
+ ],
+ "sk180801": [
+  {
+   "id": "q180304013",
+   "q": "How do you scale a Deployment's replicas with kubectl?",
+   "a": "kubectl scale deployment name --replicas=N"
+  },
+  {
+   "id": "q180401007",
+   "q": "How do you revert a Deployment to a previous version?",
+   "a": "kubectl rollout undo deployment name"
+  },
+  {
+   "id": "q180302005",
+   "q": "What is the difference between a Deployment and a ReplicaSet?",
+   "a": "Deployment manages ReplicaSets and provides declarative updates"
+  },
+  {
+   "id": "q180401002",
+   "q": "What is an update strategy in a Deployment?",
+   "a": "How Kubernetes replaces old Pods with new ones"
+  },
+  {
+   "id": "q180401014",
+   "q": "How do you pause a Deployment update?",
+   "a": "kubectl rollout pause deployment name"
+  },
+  {
+   "id": "q180302004",
+   "q": "What is a Deployment in Kubernetes?",
+   "a": "An object describing the desired state of Pods and ReplicaSets"
+  },
+  {
+   "id": "q180401001",
+   "q": "What is the purpose of a Deployment in Kubernetes?",
+   "a": "Describe desired state of Pods and manage ReplicaSets"
+  },
+  {
+   "id": "q180401015",
+   "q": "How do you resume a paused Deployment update?",
+   "a": "kubectl rollout resume deployment name"
+  },
+  {
+   "id": "q180401005",
+   "q": "What is deployment update progress?",
+   "a": "The number of Pods updated vs total"
+  },
+  {
+   "id": "q440303_041",
+   "q": "A company wants to run PowerShell or Bash during an ARM template deployment to finish setting up its environment. What can it use?",
+   "a": "Deployment scripts, which run code as part of the deployment"
+  },
+  {
+   "id": "q180401012",
+   "q": "What is the revision history of a Deployment?",
+   "a": "A record of all Deployment updates allowing rollback"
+  },
+  {
+   "id": "q190501010",
+   "q": "What is a deployment 'rollback'?",
+   "a": "Revert to previous version if deployment fails"
+  },
+  {
+   "id": "q180302003",
+   "q": "What is a ReplicaSet in Kubernetes?",
+   "a": "A controller ensuring the specified number of Pods run"
+  },
+  {
+   "id": "q180401004",
+   "q": "What is Recreate in a Deployment?",
+   "a": "A strategy that deletes all Pods before creating new ones (downtime)"
+  },
+  {
+   "id": "q230104002",
+   "q": "What is the basic unit of deployment in Kubernetes?",
+   "a": "A Pod (group of containers)"
+  },
+  {
+   "id": "q180401003",
+   "q": "What is RollingUpdate in a Deployment?",
+   "a": "A strategy that gradually replaces Pods without downtime"
+  },
+  {
+   "id": "q220501004",
+   "q": "What is difference between CI and CD?",
+   "a": "CI integration, CD deployment"
+  },
+  {
+   "id": "q180304007",
+   "q": "How do you view logs of a Pod with kubectl?",
+   "a": "kubectl logs pod-name"
+  },
+  {
+   "id": "q180304008",
+   "q": "How do you run a command inside a Pod with kubectl?",
+   "a": "kubectl exec pod-name -- command"
+  },
+  {
+   "id": "q180303001",
+   "q": "What is the main function of a node in Kubernetes?",
+   "a": "Run containers in Pods"
+  },
+  {
+   "id": "q180503007",
+   "q": "How do you assign a ServiceAccount to a Pod?",
+   "a": "With 'spec.serviceAccountName' in the Pod spec"
+  },
+  {
+   "id": "q180402009",
+   "q": "How does a Service select which Pods to route to?",
+   "a": "Using label selectors to match Pods"
+  },
+  {
+   "id": "q100505mc011",
+   "q": "What are deployment strategies?",
+   "a": "All of the above"
+  },
+  {
+   "id": "q180501003",
+   "q": "How do you create an HPA?",
+   "a": "kubectl autoscale deployment name --min=1 --max=10 --cpu-percent=80"
+  },
+  {
+   "id": "q180304004",
+   "q": "What is the command to update a resource in Kubernetes?",
+   "a": "kubectl apply or kubectl set"
+  },
+  {
+   "id": "q180302007",
+   "q": "What is a DaemonSet in Kubernetes?",
+   "a": "A controller ensuring a Pod runs on every node"
+  },
+  {
+   "id": "q040703013",
+   "q": "This sequence has been deployed. What happens if, AFTER deployment 3, you need to roll the application back to v1?\n```sql\n-- deployment 1 (expand): app v1 still uses \"name\"\nALTER TABLE users ADD COLUMN full_name TEXT;\n-- deployment 2: app v2 writes to both \"name\" and \"full_name\"\n-- deployment 3 (contract): app v3 only uses \"full_name\"\nALTER TABLE users DROP COLUMN name;\n```",
+   "a": "v1 fails, because it queries `name` and that column no longer exists: the contract step is the point beyond which rolling back to v1 stops being possible, which is why it is postponed until the new version is trusted"
+  },
+  {
+   "id": "q180504009",
+   "q": "How are Pods logged in Kubernetes?",
+   "a": "kubectl logs displays container stdout"
+  },
+  {
+   "id": "q180304015",
+   "q": "How do you validate a YAML file before applying it in kubectl?",
+   "a": "kubectl apply -f file.yaml --dry-run=client"
+  },
+  {
+   "id": "q180304003",
+   "q": "What is the command to create a resource in Kubernetes?",
+   "a": "kubectl create or kubectl apply"
+  },
+  {
+   "id": "q180303014",
+   "q": "How do you cordon nodes in Kubernetes?",
+   "a": "With 'kubectl cordon' to prevent new Pods from being assigned to the node"
+  },
+  {
+   "id": "q450501_064",
+   "q": "A company must summarize thousands of documents without needing immediate answers, and wants to lower cost. Which deployment approach fits?",
+   "a": "A batch deployment that processes groups of requests"
+  },
+  {
+   "id": "q190301005",
+   "q": "What is the difference between CD: Continuous Delivery vs Continuous Deployment?",
+   "a": "Delivery requires manual approval, Deployment is fully automatic"
+  },
+  {
+   "id": "q180303004",
+   "q": "How do you remove a node from the cluster?",
+   "a": "With kubectl drain then kubectl delete node"
+  },
+  {
+   "id": "q190302023",
+   "q": "What is the purpose of a staging environment?",
+   "a": "Testing before production deployment with similar configuration"
+  },
+  {
+   "id": "q180503006",
+   "q": "What is a ServiceAccount in Kubernetes?",
+   "a": "An identity for Pods to authenticate with the API"
+  },
+  {
+   "id": "q180302008",
+   "q": "What is a Job in Kubernetes?",
+   "a": "An object that creates Pods to run tasks to completion"
+  },
+  {
+   "id": "q180401006",
+   "q": "What is a Deployment rollback?",
+   "a": "Reverting to a previous application version"
+  },
+  {
+   "id": "q190501001",
+   "q": "What is a deployment strategy in CI/CD?",
+   "a": "A plan for deploying changes minimizing risk"
+  },
+  {
+   "id": "q180302010",
+   "q": "What is a Service in Kubernetes?",
+   "a": "An abstraction defining how to access Pods"
+  },
+  {
+   "id": "q230504002",
+   "q": "What are the main components of Vertex AI?",
+   "a": "Data, training, deployment, predictions"
+  },
+  {
+   "id": "q430114_058",
+   "q": "A team updates a model using SageMaker AI deployment guardrails with a blue/green deployment and canary traffic shifting. How does this mode behave?",
+   "a": "It moves a small share of traffic, monitors it, then moves the rest"
+  },
+  {
+   "id": "q180302002",
+   "q": "What is the difference between a Pod and a container?",
+   "a": "Pod is a Kubernetes abstraction that can contain multiple containers"
+  },
+  {
+   "id": "q180304014",
+   "q": "How do you get cluster information with kubectl?",
+   "a": "kubectl cluster-info"
+  },
+  {
+   "id": "q070403ex103",
+   "q": "When a new deployment fails in production, a rollback means removing the problematic version from the deployment stack and leaving the previous one active. Complete the code to remove the last version from the stack.\n\n```python\nhistory = [\"v1.0.0\", \"v1.1.0\", \"v1.2.0\"]\nhistory.___()\nprint(history[-1])\n```",
+   "a": ""
+  },
+  {
+   "id": "q180302006",
+   "q": "What is a StatefulSet in Kubernetes?",
+   "a": "A controller for Pods with stable identity and persistent storage"
+  },
+  {
+   "id": "q180304006",
+   "q": "How do you get detailed information about a resource with kubectl?",
+   "a": "kubectl describe resource"
+  },
+  {
+   "id": "q190301004",
+   "q": "What is 'Continuous Deployment' (CD)?",
+   "a": "Automatically deploy verified changes to production"
+  },
+  {
+   "id": "q4401001",
+   "q": "Which cloud deployment model provides complete control?",
+   "a": "Private Cloud"
+  },
+  {
+   "id": "q4401056",
+   "q": "A platform team wants to use ARM templates to deploy resources not only inside a resource group but also at higher levels of its Azure hierarchy. Which deployment targets does an ARM template support?",
+   "a": "A resource group, a subscription, a management group, or a tenant, depending on the deployment"
+  },
+  {
+   "id": "q180301005",
+   "q": "What is the purpose of the scheduler in Kubernetes?",
+   "a": "Assign pods to nodes based on available resources and policies"
+  },
+  {
+   "id": "q110104mc015",
+   "q": "What is canary deployment and what is its advantage?",
+   "a": "Gradually deploy new model to a small percentage of users before full rollout, minimizing risk"
+  },
+  {
+   "id": "q180303005",
+   "q": "What is tainting a node in Kubernetes?",
+   "a": "Apply a restriction preventing certain Pods from running on it"
+  },
+  {
+   "id": "q100105mc010",
+   "q": "What is the difference between Immutable deployment and Blue/Green deployment in Elastic Beanstalk?",
+   "a": "Immutable: new instances for each deploy. Blue/Green: two environments, manual/automatic switch"
+  },
+  {
+   "id": "q190501008",
+   "q": "What is 'Rolling' deployment?",
+   "a": "Gradually replace instances while old ones run"
+  },
+  {
+   "id": "q040604017",
+   "q": "You have a `frontend` network (nginx, api) and a `backend` network (api, postgres). Which network setup lets the API talk to both while nginx CANNOT reach Postgres?",
+   "a": "Attach the API container to both networks at once: a container can belong to several networks, and two containers that share no network cannot reach each other by IP or by name"
+  },
+  {
+   "id": "q180401008",
+   "q": "What is the difference between maxSurge and maxUnavailable?",
+   "a": "maxSurge = extra new Pods, maxUnavailable = old Pods that can be shut down"
+  },
+  {
+   "id": "q260120_011",
+   "q": "What is a 'deployment stage' in a CI/CD pipeline?",
+   "a": "A step where code is built and published"
+  },
+  {
+   "id": "q190501015",
+   "q": "What is 'Shadow' deployment?",
+   "a": "Run new version in parallel without affecting real users"
+  },
+  {
+   "id": "q180302015",
+   "q": "What is a PersistentVolume in Kubernetes?",
+   "a": "A cluster storage resource independent of Pods"
+  }
+ ],
+ "sk180802": [
+  {
+   "id": "q180302002",
+   "q": "What is the difference between a Pod and a container?",
+   "a": "Pod is a Kubernetes abstraction that can contain multiple containers"
+  },
+  {
+   "id": "q180501015",
+   "q": "How do you define requests and limits in a Pod?",
+   "a": "In the 'resources' section of each container in the Pod"
+  },
+  {
+   "id": "q180503012",
+   "q": "What is a securityContext?",
+   "a": "A security configuration for a Pod or container (user, permissions, etc.)"
+  },
+  {
+   "id": "q180503007",
+   "q": "How do you assign a ServiceAccount to a Pod?",
+   "a": "With 'spec.serviceAccountName' in the Pod spec"
+  },
+  {
+   "id": "q180402002",
+   "q": "How does a Pod access another Pod through a Service?",
+   "a": "Using the Service name as hostname (example: service:port)"
+  },
+  {
+   "id": "q180503011",
+   "q": "What is the modern alternative to PodSecurityPolicy?",
+   "a": "Pod Security Standards (PSS) and Pod Security Admission"
+  },
+  {
+   "id": "q180304008",
+   "q": "How do you run a command inside a Pod with kubectl?",
+   "a": "kubectl exec pod-name -- command"
+  },
+  {
+   "id": "q180304007",
+   "q": "How do you view logs of a Pod with kubectl?",
+   "a": "kubectl logs pod-name"
+  },
+  {
+   "id": "q230104002",
+   "q": "What is the basic unit of deployment in Kubernetes?",
+   "a": "A Pod (group of containers)"
+  },
+  {
+   "id": "q180501001",
+   "q": "What is horizontal Pod autoscaling (HPA) in Kubernetes?",
+   "a": "Automatically adjust number of Pod replicas based on metrics"
+  },
+  {
+   "id": "q180303013",
+   "q": "What is an endpoint in Kubernetes?",
+   "a": "An IP address and port of a Pod exposed by a Service"
+  },
+  {
+   "id": "q180404012",
+   "q": "When is a Pod updated if a ConfigMap changes?",
+   "a": "Pod is not automatically updated; requires restart"
+  },
+  {
+   "id": "q050104009",
+   "q": "In Kubernetes, which probe decides whether a pod receives traffic from its Service?",
+   "a": "The readiness probe: while it fails, the pod is removed from the Service's Endpoints but is not restarted"
+  },
+  {
+   "id": "q180302001",
+   "q": "What is a Pod in Kubernetes?",
+   "a": "The smallest deployable unit that can contain one or more containers"
+  },
+  {
+   "id": "q180402003",
+   "q": "What is session stickiness in Kubernetes?",
+   "a": "Routing all requests from a client to the same Pod"
+  },
+  {
+   "id": "q180501008",
+   "q": "What is Quality of Service (QoS) in Kubernetes?",
+   "a": "Pod classification based on resource requests and limits"
+  },
+  {
+   "id": "q180302007",
+   "q": "What is a DaemonSet in Kubernetes?",
+   "a": "A controller ensuring a Pod runs on every node"
+  },
+  {
+   "id": "q230104006",
+   "q": "What is a pod in Kubernetes?",
+   "a": "The smallest deployable unit: one or more containers sharing network and storage"
+  },
+  {
+   "id": "q180503006",
+   "q": "What is a ServiceAccount in Kubernetes?",
+   "a": "An identity for Pods to authenticate with the API"
+  },
+  {
+   "id": "q180501013",
+   "q": "What is the memory limit in a container?",
+   "a": "The maximum memory the container can use; if exceeded, Pod is killed"
+  },
+  {
+   "id": "q180303006",
+   "q": "What is a toleration in Kubernetes?",
+   "a": "A configuration allowing a Pod to run on nodes with specific taints"
+  },
+  {
+   "id": "q180404004",
+   "q": "How does a Pod access ConfigMap data?",
+   "a": "As environment variables or mounted volumes"
+  },
+  {
+   "id": "q050104014",
+   "q": "In Kubernetes, a Service declared with `clusterIP: None` gets no virtual IP and its DNS name resolves straight to the pod IPs. That kind of Service is called a _____ Service. (one word)",
+   "a": ""
+  },
+  {
+   "id": "q050104004",
+   "q": "In Kubernetes, how does a pod typically find another service without knowing its changing IPs?",
+   "a": "Through a Service object with a stable virtual IP (ClusterIP) and an internal DNS name; kube-proxy/DNS route to the healthy pods behind that Service"
+  },
+  {
+   "id": "q180402011",
+   "q": "When is a headless service used?",
+   "a": "For stateful applications needing specific Pod identity"
+  },
+  {
+   "id": "q180401009",
+   "q": "What is a readiness probe in Kubernetes?",
+   "a": "A check indicating if the Pod is ready to receive traffic"
+  },
+  {
+   "id": "q180503009",
+   "q": "What is a network policy in Kubernetes?",
+   "a": "A rule controlling network traffic between Pods"
+  },
+  {
+   "id": "q180303011",
+   "q": "What is a PersistentVolumeClaim (PVC) in Kubernetes?",
+   "a": "A storage claim made by a Pod"
+  },
+  {
+   "id": "q180303001",
+   "q": "What is the main function of a node in Kubernetes?",
+   "a": "Run containers in Pods"
+  },
+  {
+   "id": "q180501005",
+   "q": "What is the difference between HPA and VPA?",
+   "a": "HPA scales Pod replicas, VPA scales Pod resources"
+  },
+  {
+   "id": "q180501004",
+   "q": "What is vertical Pod autoscaling (VPA)?",
+   "a": "Automatically increase CPU/memory requests/limits of Pods"
+  },
+  {
+   "id": "q180304011",
+   "q": "How do you change the default namespace in kubectl?",
+   "a": "kubectl config set-context --current --namespace=<namespace>"
+  },
+  {
+   "id": "q180304010",
+   "q": "How do you view all resources in a namespace?",
+   "a": "kubectl get all -n namespace"
+  },
+  {
+   "id": "q180302010",
+   "q": "What is a Service in Kubernetes?",
+   "a": "An abstraction defining how to access Pods"
+  },
+  {
+   "id": "q080204007",
+   "q": "What can a security group do that a network ACL cannot?",
+   "a": "Create rules that reference other security groups"
+  },
+  {
+   "id": "q180503010",
+   "q": "What is a PodSecurityPolicy?",
+   "a": "A policy controlling security privileges and capabilities of Pods"
+  },
+  {
+   "id": "q180504009",
+   "q": "How are Pods logged in Kubernetes?",
+   "a": "kubectl logs displays container stdout"
+  },
+  {
+   "id": "q180402009",
+   "q": "How does a Service select which Pods to route to?",
+   "a": "Using label selectors to match Pods"
+  },
+  {
+   "id": "q180301014",
+   "q": "What is the security model of Kubernetes?",
+   "a": "Authentication, authorization (RBAC), and network policies"
+  },
+  {
+   "id": "q180302008",
+   "q": "What is a Job in Kubernetes?",
+   "a": "An object that creates Pods to run tasks to completion"
+  },
+  {
+   "id": "q400503011",
+   "q": "How should a security policy framework be structured for an organization?",
+   "a": "Enterprise policy (vision), function-specific policies (network, data, access), technical standards"
+  },
+  {
+   "id": "q180404005",
+   "q": "How do you inject environment variables from ConfigMap?",
+   "a": "Using 'envFrom' or 'env.valueFrom.configMapKeyRef' in the Pod"
+  },
+  {
+   "id": "q050602013",
+   "q": "In Kubernetes, a team configures their API's 'livenessProbe' to return an error if the database is unreachable. During a database outage, what happens?",
+   "a": "Kubernetes restarts every pod in a loop: the liveness probe should only check whether the process itself is healthy, and external dependencies belong in the readiness probe"
+  },
+  {
+   "id": "q180304012",
+   "q": "How do you label resources in Kubernetes?",
+   "a": "With 'kubectl label' to assign key-value labels"
+  },
+  {
+   "id": "q030104011",
+   "q": "What does the following code print?\n```python\ncode = compile(\"x = 1 + 2\", \"<string>\", \"exec\")\nnamespace = {}\nexec(code, namespace)\nprint(type(code).__name__, namespace[\"x\"])\n```",
+   "a": "code 3"
+  },
+  {
+   "id": "q180402001",
+   "q": "What is service discovery in Kubernetes?",
+   "a": "The mechanism by which Pods discover and connect to Services"
+  },
+  {
+   "id": "q180301005",
+   "q": "What is the purpose of the scheduler in Kubernetes?",
+   "a": "Assign pods to nodes based on available resources and policies"
+  },
+  {
+   "id": "q180303015",
+   "q": "What is the difference between cordon and drain?",
+   "a": "'cordon' prevents new Pod assignment, 'drain' evicts existing Pods"
+  },
+  {
+   "id": "q180302006",
+   "q": "What is a StatefulSet in Kubernetes?",
+   "a": "A controller for Pods with stable identity and persistent storage"
+  },
+  {
+   "id": "q180303008",
+   "q": "What are resource limits in Kubernetes?",
+   "a": "The maximum CPU and memory a container can use"
+  },
+  {
+   "id": "q400103007",
+   "q": "What is the role of a security policy in governance?",
+   "a": "Establish guidelines and standards that guide all security decisions and actions in the organization"
+  },
+  {
+   "id": "q180302015",
+   "q": "What is a PersistentVolume in Kubernetes?",
+   "a": "A cluster storage resource independent of Pods"
+  },
+  {
+   "id": "q180503013",
+   "q": "What is a privileged container?",
+   "a": "A container with all kernel capabilities of the host"
+  },
+  {
+   "id": "q180302003",
+   "q": "What is a ReplicaSet in Kubernetes?",
+   "a": "A controller ensuring the specified number of Pods run"
+  },
+  {
+   "id": "q180503014",
+   "q": "What is runAsNonRoot in securityContext?",
+   "a": "A configuration forcing the container to run as non-root user"
+  },
+  {
+   "id": "q040602005",
+   "q": "Running the container process as the root user is a recommended security best practice in production.",
+   "a": "False"
+  },
+  {
+   "id": "q440302_031",
+   "q": "A company wants to write, in JSON, the rules that Azure Policy uses to evaluate the properties of its resources. What should it create?",
+   "a": "Policy definitions, which include metadata and the policy rule"
+  },
+  {
+   "id": "q080203012",
+   "q": "What is an AWS managed policy?",
+   "a": "A policy AWS provides for many common use cases, available in your account"
+  },
+  {
+   "id": "q180403014",
+   "q": "How is load balancing implemented with Ingress?",
+   "a": "The controller and Service together balance traffic between Pods"
+  },
+  {
+   "id": "q180303005",
+   "q": "What is tainting a node in Kubernetes?",
+   "a": "Apply a restriction preventing certain Pods from running on it"
+  }
+ ],
+ "sk180803": [
+  {
+   "id": "q180103002",
+   "q": "What is the name of the default configuration file in Docker Compose?",
+   "a": "docker-compose.yaml"
+  },
+  {
+   "id": "q180102015",
+   "q": "How can you invalidate the build cache in Docker?",
+   "a": "Using 'docker build --no-cache .'"
+  },
+  {
+   "id": "q190402008",
+   "q": "What is the 'action.yml' file in a custom action?",
+   "a": "The file that defines metadata and action configuration"
+  },
+  {
+   "id": "q180102011",
+   "q": "What is the command to build a Docker image from a Dockerfile?",
+   "a": "docker build -t nombre:tag ."
+  },
+  {
+   "id": "q180103007",
+   "q": "What is the 'services' section in a docker-compose.yaml file?",
+   "a": "The definition of each container to run with its configuration"
+  },
+  {
+   "id": "q180304015",
+   "q": "How do you validate a YAML file before applying it in kubectl?",
+   "a": "kubectl apply -f file.yaml --dry-run=client"
+  },
+  {
+   "id": "q180104004",
+   "q": "What is the purpose of 'docker login'?",
+   "a": "Log in to a Docker registry to push private images"
+  },
+  {
+   "id": "q180104005",
+   "q": "What is the command to push an image to a registry?",
+   "a": "docker push"
+  },
+  {
+   "id": "q180103003",
+   "q": "What structure does a basic docker-compose.yaml file have?",
+   "a": "A YAML file with version, services, networks, and volumes"
+  },
+  {
+   "id": "q230102005",
+   "q": "What is the app.yaml file in App Engine?",
+   "a": "The configuration file that defines how to run the application"
+  },
+  {
+   "id": "q180102012",
+   "q": "What is the build context in Docker?",
+   "a": "The set of files and directories on disk that Docker accesses during the build"
+  },
+  {
+   "id": "q180304003",
+   "q": "What is the command to create a resource in Kubernetes?",
+   "a": "kubectl create or kubectl apply"
+  },
+  {
+   "id": "q180304004",
+   "q": "What is the command to update a resource in Kubernetes?",
+   "a": "kubectl apply or kubectl set"
+  },
+  {
+   "id": "q180104014",
+   "q": "How do you search for images on Docker Hub from the command line?",
+   "a": "docker search name"
+  },
+  {
+   "id": "q040601003",
+   "q": "Which command downloads an image from a registry (like Docker Hub) to your local machine?",
+   "a": "docker pull"
+  },
+  {
+   "id": "q180104002",
+   "q": "What is the default public Docker registry?",
+   "a": "Docker Hub"
+  },
+  {
+   "id": "q040601010",
+   "q": "What exactly is a *registry* such as Docker Hub?",
+   "a": "A service that stores and distributes images, organised into repositories with tags, which `docker pull` downloads from and `docker push` uploads to"
+  },
+  {
+   "id": "q180103004",
+   "q": "What is the command to start services defined in docker-compose.yaml?",
+   "a": "docker-compose up"
+  },
+  {
+   "id": "q180101005",
+   "q": "What is the difference between 'docker ps' and 'docker ps -a'?",
+   "a": "'docker ps' shows active containers, 'docker ps -a' shows all including stopped ones"
+  },
+  {
+   "id": "q040702010",
+   "q": "In a GitHub Actions `step`, what is the difference between `run:` and `uses:`?",
+   "a": "`run:` executes a shell command on the runner; `uses:` invokes a published reusable action (your own, GitHub's or a third party's) with its inputs in `with:`"
+  },
+  {
+   "id": "q180104003",
+   "q": "How do you specify the registry when working with Docker images?",
+   "a": "Using the format 'registry/user/name:tag' in commands like 'docker pull'"
+  },
+  {
+   "id": "q180202007",
+   "q": "How do you list all available Docker networks?",
+   "a": "docker network ls"
+  },
+  {
+   "id": "q180103001",
+   "q": "What is the main purpose of Docker Compose?",
+   "a": "Define and run multiple Docker containers as a single service"
+  },
+  {
+   "id": "q190401002",
+   "q": "What is a 'workflow' in GitHub Actions?",
+   "a": "A YAML file defining automated jobs and actions"
+  },
+  {
+   "id": "q190402012",
+   "q": "How do you pass parameters to an action?",
+   "a": "Using 'with' in the step that uses the action"
+  },
+  {
+   "id": "q190401014",
+   "q": "What is 'uses' in a step?",
+   "a": "Reference to a reusable GitHub action"
+  },
+  {
+   "id": "q290501_013",
+   "q": "What is an action in GitHub Actions?",
+   "a": "Reusable component for a workflow task"
+  },
+  {
+   "id": "q040702001",
+   "q": "In GitHub Actions, where are a repository's workflows defined?",
+   "a": "In YAML files inside the `.github/workflows/` directory"
+  },
+  {
+   "id": "q180103014",
+   "q": "What is the difference between 'build' and 'image' in docker-compose?",
+   "a": "'build' constructs the image from a Dockerfile, 'image' uses an existing image"
+  },
+  {
+   "id": "q180304013",
+   "q": "How do you scale a Deployment's replicas with kubectl?",
+   "a": "kubectl scale deployment name --replicas=N"
+  },
+  {
+   "id": "q180202013",
+   "q": "How do you delete a Docker network?",
+   "a": "docker network rm my_net"
+  },
+  {
+   "id": "q180202003",
+   "q": "What is the command to create a custom Docker network?",
+   "a": "docker network create my_net"
+  },
+  {
+   "id": "q180104010",
+   "q": "How do you delete an image from the local registry?",
+   "a": "docker rmi name:tag"
+  },
+  {
+   "id": "q190402013",
+   "q": "What are 'outputs' of an action?",
+   "a": "Values that the action returns for use in later steps"
+  },
+  {
+   "id": "q180101002",
+   "q": "Which Docker command is used to list all locally available images?",
+   "a": "docker images"
+  },
+  {
+   "id": "q180104007",
+   "q": "What is the command to download an image from a registry?",
+   "a": "docker pull"
+  },
+  {
+   "id": "q180101003",
+   "q": "What is the main purpose of the 'docker run' command?",
+   "a": "Create and start a new container based on an image"
+  },
+  {
+   "id": "q190402007",
+   "q": "How do you create a custom action?",
+   "a": "Create repository with action.yml and logic"
+  },
+  {
+   "id": "q180101014",
+   "q": "How can you view the layer history of a Docker image?",
+   "a": "Using 'docker history <image>' to show each layer and its size"
+  },
+  {
+   "id": "q180104013",
+   "q": "What is a 'Docker registry pull-through cache'?",
+   "a": "A local cache that reduces latency when downloading repeated images"
+  },
+  {
+   "id": "q190401004",
+   "q": "What is the basic syntax of a workflow YAML?",
+   "a": "name, on, jobs with indented configuration"
+  },
+  {
+   "id": "q040602006",
+   "q": "The file that, analogous to `.gitignore`, tells Docker which files and folders to exclude from the 'build context' (so they aren't sent to the daemon or copied by `COPY .`), is called `.docker_____`. (one word after 'docker')",
+   "a": ""
+  },
+  {
+   "id": "q180101001",
+   "q": "What is the fundamental difference between a Docker image and a Docker container?",
+   "a": "An image is a static immutable template, while a container is a running instance of that image"
+  },
+  {
+   "id": "q040601011",
+   "q": "You run this and the container finishes its work. What does the last command show?\n```bash\ndocker run --name saluda alpine echo hola\ndocker ps\n```",
+   "a": "An empty table: `docker ps` only lists running containers, and `saluda` has already exited"
+  },
+  {
+   "id": "q180102001",
+   "q": "What is the basic structure of a Dockerfile?",
+   "a": "It is a text file with instructions to build a Docker image step by step"
+  },
+  {
+   "id": "q180104001",
+   "q": "What is a Docker Registry?",
+   "a": "A centralized storage where Docker images are distributed and downloaded"
+  },
+  {
+   "id": "q040603013",
+   "q": "In a Compose service, what is the difference between the `image:` and `build:` keys?",
+   "a": "`image:` uses an already existing image (local or from a registry); `build:` tells Compose to build the image from a Dockerfile in the context you point it at"
+  },
+  {
+   "id": "q230102004",
+   "q": "How is automatic scaling defined in App Engine?",
+   "a": "Through app.yaml file with scaling configuration"
+  },
+  {
+   "id": "q190401001",
+   "q": "What is an 'action' in GitHub Actions?",
+   "a": "A reusable unit that performs a specific task"
+  },
+  {
+   "id": "q180404010",
+   "q": "How do you create a Secret from a file?",
+   "a": "kubectl create secret generic name --from-file=file.txt"
+  },
+  {
+   "id": "q180304008",
+   "q": "How do you run a command inside a Pod with kubectl?",
+   "a": "kubectl exec pod-name -- command"
+  },
+  {
+   "id": "q190302005",
+   "q": "What is the difference between an artifact and a Docker image?",
+   "a": "Artifact is generic, Docker image is a specific format"
+  },
+  {
+   "id": "q190402005",
+   "q": "How do you specify an action version?",
+   "a": "actions/checkout@v3"
+  },
+  {
+   "id": "q180204011",
+   "q": "How can you scale services in multi-container architectures with Docker?",
+   "a": "Both options B and C are valid for pure Docker"
+  },
+  {
+   "id": "q040702005",
+   "q": "In GitHub Actions, secrets (like API keys or deployment tokens) must be stored in repository/environment 'Secrets' and referenced with `${{ secrets.NAME }}`, not written in plaintext in the YAML.",
+   "a": "True"
+  },
+  {
+   "id": "q180201003",
+   "q": "What is the command to create a volume in Docker?",
+   "a": "docker volume create mi_volumen"
+  },
+  {
+   "id": "q190302018",
+   "q": "What is the difference between development and production configuration?",
+   "a": "Development uses test configuration, production uses real data configuration"
+  },
+  {
+   "id": "q180401007",
+   "q": "How do you revert a Deployment to a previous version?",
+   "a": "kubectl rollout undo deployment name"
+  },
+  {
+   "id": "q180203015",
+   "q": "How do you monitor Docker storage statistics?",
+   "a": "docker system df shows storage usage for images, containers, and volumes"
+  },
+  {
+   "id": "q180103013",
+   "q": "How can you scale services in docker-compose?",
+   "a": "Both 'docker-compose up --scale' and 'docker-compose scale' are valid"
+  }
+ ],
+ "sk180804": [
+  {
+   "id": "q180301007",
+   "q": "What is the API server in Kubernetes?",
+   "a": "The main entry point for all cluster operations"
+  },
+  {
+   "id": "q170204011",
+   "q": "What is a RESTful API?",
+   "a": "An API based on REST"
+  },
+  {
+   "id": "q180503006",
+   "q": "What is a ServiceAccount in Kubernetes?",
+   "a": "An identity for Pods to authenticate with the API"
+  },
+  {
+   "id": "q040303ex001",
+   "q": "Build the correct RESTful endpoint.\n\n```python\nresource_type = \"products\"\nresource_id = 42\napi_version = \"v1\"\nendpoint = f\"/api/{api_version}/{___}/{resource_id}\"\nprint(endpoint)\n```",
+   "a": ""
+  },
+  {
+   "id": "q180504008",
+   "q": "What is an operator in Kubernetes?",
+   "a": "A program that extends Kubernetes with application-specific logic"
+  },
+  {
+   "id": "q180301006",
+   "q": "What is the controller manager in Kubernetes?",
+   "a": "The service running multiple controllers that regulate cluster state"
+  },
+  {
+   "id": "q100305mc010",
+   "q": "What is the mechanism to implement API versioning in API Gateway?",
+   "a": "A) Use different stages (v1, v2, etc.) with separate endpoints"
+  },
+  {
+   "id": "q100305mc006",
+   "q": "What is the difference between API Gateway authorization and authentication in Lambda?",
+   "a": "A) API Gateway handles who you are (authentication), Lambda verifies what you can do (authorization)"
+  },
+  {
+   "id": "q140504009",
+   "q": "Regarding `Fetch API` in JavaScript, which of the following statements is correct?",
+   "a": "API for HTTP requests"
+  },
+  {
+   "id": "q100505mc007",
+   "q": "What are API Gateway principles?",
+   "a": "All of the above"
+  },
+  {
+   "id": "q440304_024",
+   "q": "A company has a custom application and wants to send its data to a Log Analytics workspace by using a REST API call. Which Azure Monitor component should it use?",
+   "a": "The Logs ingestion API, which sends data to the workspace through a REST API call or client libraries"
+  },
+  {
+   "id": "q100305mc009",
+   "q": "How do you configure a WebSocket API in API Gateway to maintain bidirectional connections?",
+   "a": "A) Creating routes for $connect, $default and $disconnect"
+  },
+  {
+   "id": "q180301003",
+   "q": "What is the control plane in Kubernetes?",
+   "a": "The set of components that manages cluster state"
+  },
+  {
+   "id": "q180302015",
+   "q": "What is a PersistentVolume in Kubernetes?",
+   "a": "A cluster storage resource independent of Pods"
+  },
+  {
+   "id": "q100305mc014",
+   "q": "What is the maximum payload size that API Gateway can accept?",
+   "a": "B) 5 MB"
+  },
+  {
+   "id": "q180302006",
+   "q": "What is a StatefulSet in Kubernetes?",
+   "a": "A controller for Pods with stable identity and persistent storage"
+  },
+  {
+   "id": "q100305mc005",
+   "q": "How does API Gateway handle duplicate requests that arrive in quick succession?",
+   "a": "B) Processes them separately (API Gateway does not provide automatic deduplication)"
+  },
+  {
+   "id": "q180304001",
+   "q": "What is kubectl in Kubernetes?",
+   "a": "The command-line tool to interact with the cluster"
+  },
+  {
+   "id": "q290303_006",
+   "q": "What is Postman and how does it relate to API testing?",
+   "a": "A tool for creating and documenting API tests"
+  },
+  {
+   "id": "q180304004",
+   "q": "What is the command to update a resource in Kubernetes?",
+   "a": "kubectl apply or kubectl set"
+  },
+  {
+   "id": "q180303008",
+   "q": "What are resource limits in Kubernetes?",
+   "a": "The maximum CPU and memory a container can use"
+  },
+  {
+   "id": "q180301013",
+   "q": "What is minikube in Kubernetes?",
+   "a": "A tool to run Kubernetes locally in a virtual machine"
+  },
+  {
+   "id": "q280503_003",
+   "q": "What is a 'schema' in OpenAPI?",
+   "a": "A definition of the data structure used by the API"
+  },
+  {
+   "id": "q180502001",
+   "q": "What is Helm in Kubernetes?",
+   "a": "A package manager for Kubernetes (like apt or npm)"
+  },
+  {
+   "id": "q040604017",
+   "q": "You have a `frontend` network (nginx, api) and a `backend` network (api, postgres). Which network setup lets the API talk to both while nginx CANNOT reach Postgres?",
+   "a": "Attach the API container to both networks at once: a container can belong to several networks, and two containers that share no network cannot reach each other by IP or by name"
+  },
+  {
+   "id": "q180303002",
+   "q": "How do you add a node to a Kubernetes cluster?",
+   "a": "By installing kubelet and kube-proxy on the machine"
+  },
+  {
+   "id": "q230104001",
+   "q": "What is Google Kubernetes Engine (GKE)?",
+   "a": "Managed Kubernetes service on Google Cloud"
+  },
+  {
+   "id": "q180301015",
+   "q": "What are namespaces in Kubernetes?",
+   "a": "Logical groupings of resources within a cluster"
+  },
+  {
+   "id": "q460302_042",
+   "q": "How can applications access Azure Storage data objects from anywhere in the world?",
+   "a": "Over HTTP or HTTPS through a REST API"
+  },
+  {
+   "id": "q180301005",
+   "q": "What is the purpose of the scheduler in Kubernetes?",
+   "a": "Assign pods to nodes based on available resources and policies"
+  },
+  {
+   "id": "q180304005",
+   "q": "What is the command to delete a resource in Kubernetes?",
+   "a": "kubectl delete"
+  },
+  {
+   "id": "q180304003",
+   "q": "What is the command to create a resource in Kubernetes?",
+   "a": "kubectl create or kubectl apply"
+  },
+  {
+   "id": "q100305mc015",
+   "q": "How does API Gateway integrate with IAM for access control?",
+   "a": "A) Through IAM roles and policies that specify who can invoke APIs"
+  },
+  {
+   "id": "q180501012",
+   "q": "How do you monitor metrics in a Kubernetes cluster?",
+   "a": "Using Metrics Server for CPU/memory, Prometheus for custom metrics"
+  },
+  {
+   "id": "q230403012",
+   "q": "How are findings queried via API?",
+   "a": "Via SCC API using advanced filters"
+  },
+  {
+   "id": "q450402_057",
+   "q": "What are the key and the endpoint URL of an Azure Language resource used for when you send text to be analyzed?",
+   "a": "To authenticate the API requests sent to the service"
+  },
+  {
+   "id": "q180301002",
+   "q": "What are the main components of a Kubernetes cluster?",
+   "a": "Control plane (master) and worker nodes"
+  },
+  {
+   "id": "q180302008",
+   "q": "What is a Job in Kubernetes?",
+   "a": "An object that creates Pods to run tasks to completion"
+  },
+  {
+   "id": "q290301_002",
+   "q": "What is a smoke test in the context of API testing?",
+   "a": "A quick test that verifies whether the API is operational"
+  },
+  {
+   "id": "q180302003",
+   "q": "What is a ReplicaSet in Kubernetes?",
+   "a": "A controller ensuring the specified number of Pods run"
+  },
+  {
+   "id": "q280503_012",
+   "q": "What is an 'endpoint' in OpenAPI?",
+   "a": "A route of the API combined with an HTTP method"
+  },
+  {
+   "id": "q100305mc008",
+   "q": "What is the pricing model for API Gateway?",
+   "a": "B) By number of requests plus data transfer"
+  },
+  {
+   "id": "q080308ex001",
+   "q": "AWS ___ is the service that logs all API calls, user events, and changes in your AWS account.",
+   "a": ""
+  },
+  {
+   "id": "q280104_013",
+   "q": "What does it mean for an API to be 'RESTful'?",
+   "a": "That it follows REST's principles: resources and HTTP methods"
+  },
+  {
+   "id": "q080305005",
+   "q": "What is Amazon API Gateway?",
+   "a": "A fully managed service to create, publish, maintain, monitor and secure APIs at any scale"
+  },
+  {
+   "id": "q180503001",
+   "q": "What is RBAC in Kubernetes?",
+   "a": "Role-Based Access Control defining who can do what"
+  },
+  {
+   "id": "q180303001",
+   "q": "What is the main function of a node in Kubernetes?",
+   "a": "Run containers in Pods"
+  },
+  {
+   "id": "q040502011",
+   "q": "An API receives a JWT in the `Authorization` header. What must the server do BEFORE trusting any claim in the payload?",
+   "a": "Verify the signature with the expected key and check that `alg` is an algorithm the API accepts"
+  },
+  {
+   "id": "q4401030",
+   "q": "A company already runs its virtual machines in an Azure virtual network and wants to add a Kubernetes cluster and groups of automatically scaled virtual machines to that same network. What does Azure support?",
+   "a": "Other resources too, such as Azure Kubernetes Service and Virtual Machine Scale Sets"
+  },
+  {
+   "id": "q180301009",
+   "q": "What is kube-proxy in Kubernetes?",
+   "a": "The network component maintaining cluster routing rules"
+  },
+  {
+   "id": "q130404080",
+   "q": "If a site needs to share CORS resources with all subdomains of example.com (api.example.com, web.example.com), what is the correct Access-Control-Allow-Origin header avoiding security risks?",
+   "a": "Wildcard is not possible; must explicitly list each subdomain or use a dynamic validator"
+  },
+  {
+   "id": "q180302010",
+   "q": "What is a Service in Kubernetes?",
+   "a": "An abstraction defining how to access Pods"
+  },
+  {
+   "id": "q230301005",
+   "q": "How are objects accessed in Cloud Storage?",
+   "a": "Via gsutil, API, console, or public HTTPS"
+  },
+  {
+   "id": "q180301004",
+   "q": "What is etcd in Kubernetes?",
+   "a": "The key-value database storing cluster state"
+  },
+  {
+   "id": "q180301014",
+   "q": "What is the security model of Kubernetes?",
+   "a": "Authentication, authorization (RBAC), and network policies"
+  },
+  {
+   "id": "q100305mc002",
+   "q": "How do you configure CORS in API Gateway to allow requests from a specific domain?",
+   "a": "A) Through response headers in the OPTIONS method"
+  },
+  {
+   "id": "q280101_008",
+   "q": "Which HTTP method should you use to retrieve all users from an API?",
+   "a": "GET /users"
+  },
+  {
+   "id": "q100201mc014",
+   "q": "How to monitor access to S3 objects for compliance audit?",
+   "a": "Use CloudTrail for API calls"
+  },
+  {
+   "id": "q180302007",
+   "q": "What is a DaemonSet in Kubernetes?",
+   "a": "A controller ensuring a Pod runs on every node"
+  },
+  {
+   "id": "q180402001",
+   "q": "What is service discovery in Kubernetes?",
+   "a": "The mechanism by which Pods discover and connect to Services"
+  }
+ ]
+}

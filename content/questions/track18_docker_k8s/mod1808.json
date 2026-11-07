@@ -1,0 +1,924 @@
+{
+  "questions": [
+    {
+      "id": "q180801001",
+      "type": "multiple_choice",
+      "skill_id": "sk180801",
+      "question_es": "Un Deployment tiene el rollout en pausa con kubectl rollout pause y el equipo necesita volver a la revisión anterior. ¿Qué debe hacer primero?",
+      "question_en": "A Deployment has its rollout paused with kubectl rollout pause and the team needs to go back to the previous revision. What must it do first?",
+      "options_es": [
+        "Eliminar los ReplicaSets antiguos, porque un Deployment en pausa no los necesita para volver atrás",
+        "Añadir --to-revision a kubectl rollout undo, que sí funciona con rollouts en pausa",
+        "Reanudar el rollout con kubectl rollout resume y después ejecutar kubectl rollout undo",
+        "Bajar progressDeadlineSeconds a cero para que el Deployment cancele la pausa por sí mismo"
+      ],
+      "options_en": [
+        "Delete the old ReplicaSets, because a paused Deployment does not need them to go back",
+        "Add --to-revision to kubectl rollout undo, which does work on paused rollouts",
+        "Resume the rollout with kubectl rollout resume and then run kubectl rollout undo",
+        "Lower progressDeadlineSeconds to zero so the Deployment cancels the pause by itself"
+      ],
+      "correct_index": 2,
+      "explanation_es": "Un Deployment en pausa no admite rollback hasta que se reanuda. Indicar la revisión con --to-revision no cambia esa limitación.",
+      "explanation_en": "A paused Deployment cannot be rolled back until it is resumed. Naming the revision with --to-revision does not lift that limitation.",
+      "source": "Kubernetes Documentation (https://kubernetes.io/docs/concepts/workloads/controllers/deployment/)"
+    },
+    {
+      "id": "q180801002",
+      "type": "multiple_choice",
+      "skill_id": "sk180801",
+      "question_es": "Para acumular menos ReplicaSets antiguos, un equipo fija .spec.revisionHistoryLimit: 0 en su Deployment. Tras un despliegue defectuoso intenta kubectl rollout undo. ¿Qué pasa?",
+      "question_en": "To accumulate fewer old ReplicaSets, a team sets .spec.revisionHistoryLimit: 0 on its Deployment. After a faulty release it tries kubectl rollout undo. What happens?",
+      "options_es": [
+        "No puede volver atrás, porque con el límite en 0 se borra todo el historial de revisiones",
+        "Vuelve a la revisión anterior, porque Kubernetes conserva siempre un ReplicaSet antiguo de reserva",
+        "Vuelve atrás solo si añade --to-revision con el número exacto de la revisión previa",
+        "El rollback funciona, pero tarda más porque debe recrear los Pods antiguos desde cero"
+      ],
+      "options_en": [
+        "It cannot go back, because setting the limit to 0 deletes the entire history of revisions",
+        "It returns to the previous revision, because Kubernetes always keeps one spare old ReplicaSet",
+        "It goes back only if it adds --to-revision with the exact number of the previous revision",
+        "The rollback works, but it takes longer because it must recreate the old Pods from zero"
+      ],
+      "correct_index": 0,
+      "explanation_es": "Con .spec.revisionHistoryLimit en 0 se limpia todo el historial del Deployment y ya no puede hacer rollback; indicar --to-revision no cambia eso.",
+      "explanation_en": "With .spec.revisionHistoryLimit at 0 the whole history of the Deployment is cleaned up, so it can no longer roll back; adding --to-revision does not change that.",
+      "source": "Kubernetes Documentation (https://kubernetes.io/docs/concepts/workloads/controllers/deployment/)"
+    },
+    {
+      "id": "q180801003",
+      "type": "multiple_choice",
+      "skill_id": "sk180801",
+      "question_es": "Un Deployment con 8 réplicas antiguas listas y un rollout nuevo bloqueado recibe de un autoscaler la orden de añadir 5 réplicas más. ¿Dónde las coloca el controlador?",
+      "question_en": "A Deployment with 8 ready old replicas and a stuck new rollout gets an autoscaler request to add 5 more replicas. Where does the controller put them?",
+      "options_es": [
+        "Todas en el ReplicaSet nuevo, porque es el único que representa la plantilla deseada",
+        "Todas en el ReplicaSet antiguo, porque es el único que tiene Pods disponibles ahora",
+        "A partes iguales entre ambos ReplicaSets, sin tener en cuenta cuántas réplicas tiene cada uno",
+        "Repartidas entre ambos ReplicaSets, con mayor proporción para el que ya tiene más réplicas"
+      ],
+      "options_en": [
+        "All in the new ReplicaSet, because it is the only one that represents the desired template",
+        "All in the old ReplicaSet, because it is the only one that has available Pods right now",
+        "Evenly between both ReplicaSets, regardless of how many replicas each one already has",
+        "Spread across both ReplicaSets, with a bigger share for the one that has more replicas"
+      ],
+      "correct_index": 3,
+      "explanation_es": "Es el escalado proporcional: las réplicas extra se reparten entre los ReplicaSets activos y los que ya tienen más réplicas reciben una porción mayor.",
+      "explanation_en": "This is proportional scaling: the extra replicas are spread across the active ReplicaSets, and those that already have more replicas get a larger share.",
+      "source": "Kubernetes Documentation (https://kubernetes.io/docs/concepts/workloads/controllers/deployment/)"
+    },
+    {
+      "id": "q180801004",
+      "type": "multiple_choice",
+      "skill_id": "sk180801",
+      "question_es": "Un Deployment de 10 réplicas usa los valores por defecto de RollingUpdate (25 % en ambos parámetros). ¿Cuántos Pods extra y cuántos no disponibles se permiten como máximo?",
+      "question_en": "A 10-replica Deployment uses the default RollingUpdate values (25% for both parameters). How many extra Pods and how many unavailable Pods are allowed at most?",
+      "options_es": [
+        "Hasta 2 Pods extra y hasta 3 Pods no disponibles, redondeando maxSurge hacia abajo",
+        "Hasta 2 Pods extra y hasta 2 Pods no disponibles, redondeando ambos valores hacia abajo",
+        "Hasta 3 Pods extra y hasta 2 Pods no disponibles, redondeando maxSurge hacia arriba",
+        "Hasta 3 Pods extra y hasta 3 Pods no disponibles, redondeando ambos hacia arriba"
+      ],
+      "options_en": [
+        "Up to 2 extra Pods and up to 3 unavailable Pods, rounding maxSurge down",
+        "Up to 2 extra Pods and up to 2 unavailable Pods, rounding both down",
+        "Up to 3 extra Pods and up to 2 unavailable Pods, rounding maxSurge up",
+        "Up to 3 extra Pods and up to 3 unavailable Pods, rounding both up"
+      ],
+      "correct_index": 2,
+      "explanation_es": "El 25 % de 10 es 2,5: maxSurge se redondea hacia arriba (3) y maxUnavailable hacia abajo (2).",
+      "explanation_en": "25% of 10 is 2.5: maxSurge rounds up (3) and maxUnavailable rounds down (2).",
+      "source": "Kubernetes Documentation (https://kubernetes.io/docs/tasks/run-application/update-deployment-rolling/)"
+    },
+    {
+      "id": "q180801005",
+      "type": "multiple_choice",
+      "skill_id": "sk180801",
+      "question_es": "Un equipo quiere enviar una versión nueva solo a una parte de los usuarios usando objetos Deployment. ¿Qué patrón describe la documentación?",
+      "question_en": "A team wants to send a new version to only part of its users using Deployment objects. Which pattern does the documentation describe?",
+      "options_es": [
+        "Un único Deployment en pausa cuya plantilla mezcla la imagen antigua y la nueva en contenedores distintos",
+        "Varios Deployments, uno por release, de modo que cada versión corre en su propio grupo de Pods dedicado",
+        "Un único Deployment con RollingUpdate detenido a mitad, con la versión nueva en parte de las réplicas",
+        "Un DaemonSet con la versión nueva en los nodos elegidos, que atiende solo a los usuarios de esos nodos"
+      ],
+      "options_en": [
+        "A single paused Deployment whose template mixes the old and the new image in separate containers",
+        "Several Deployments, one for each release, so that each version runs in its own dedicated set of Pods",
+        "A single Deployment with a RollingUpdate halted midway, leaving the new version on part of the replicas",
+        "A DaemonSet running the new version on the chosen nodes, serving only the users of those nodes"
+      ],
+      "correct_index": 1,
+      "explanation_es": "La documentación propone el patrón canary con varios Deployments, uno por release, en lugar de ajustar la estrategia de uno solo.",
+      "explanation_en": "The documentation proposes the canary pattern with several Deployments, one per release, instead of tuning the strategy of a single one.",
+      "source": "Kubernetes Documentation (https://kubernetes.io/docs/concepts/workloads/controllers/deployment/)"
+    },
+    {
+      "id": "q180801006",
+      "type": "multiple_choice",
+      "skill_id": "sk180801",
+      "question_es": "Un equipo intenta cambiar con kubectl apply el label selector de un Deployment ya creado y la API lo rechaza. ¿Cómo debe proceder?",
+      "question_en": "A team tries to change the label selector of an existing Deployment with kubectl apply and the API rejects it. How should it proceed?",
+      "options_es": [
+        "Usar kubectl patch con un merge estratégico sobre el Deployment, que sí admite cambios de selector",
+        "Pausar el rollout con kubectl rollout pause y editar el selector con kubectl edit antes de reanudarlo",
+        "Subir revisionHistoryLimit para que los ReplicaSets antiguos acepten sin problemas el selector nuevo",
+        "Borrar el Deployment y recrearlo con el selector nuevo, usando --cascade=orphan para conservar Pods"
+      ],
+      "options_en": [
+        "Use kubectl patch with a strategic merge on the Deployment, which does allow selector changes",
+        "Pause the rollout with kubectl rollout pause and edit the selector with kubectl edit before resuming it",
+        "Raise revisionHistoryLimit so that the old ReplicaSets accept the new selector without any problem",
+        "Delete the Deployment and recreate it with the new selector, using --cascade=orphan to keep Pods"
+      ],
+      "correct_index": 3,
+      "explanation_es": "El selector es inmutable tras la creación, así que hay que borrar y recrear el Deployment; --cascade=orphan evita que se borren los Pods en ejecución.",
+      "explanation_en": "The selector is immutable after creation, so the Deployment must be deleted and recreated; --cascade=orphan keeps the running Pods from being deleted.",
+      "source": "Kubernetes Documentation (https://kubernetes.io/docs/concepts/workloads/controllers/deployment/)"
+    },
+    {
+      "id": "q180801007",
+      "type": "multiple_choice",
+      "skill_id": "sk180801",
+      "question_es": "Un DaemonSet de monitorización usa un nodeSelector disk=ssd. Un administrador cambia la etiqueta de un nodo de disk=ssd a disk=hdd. ¿Qué ocurre con el Pod del DaemonSet en ese nodo?",
+      "question_en": "A monitoring DaemonSet uses the nodeSelector disk=ssd. An administrator relabels a node from disk=ssd to disk=hdd. What happens to the DaemonSet Pod on that node?",
+      "options_es": [
+        "El DaemonSet lo elimina de ese nodo, porque el nodo ya no cumple el nodeSelector disk=ssd",
+        "Sigue ejecutándose en el nodo hasta que se reinicie el kubelet o se borre el DaemonSet",
+        "Se queda en el nodo, pero el DaemonSet deja de gestionarlo hasta el siguiente rolling update",
+        "El DaemonSet lo reemplaza por otro Pod con nodeAffinity ajustada al nombre del nodo hdd"
+      ],
+      "options_en": [
+        "The DaemonSet deletes it from that node, because the node no longer matches the selector",
+        "It keeps running on the node until the kubelet restarts or the DaemonSet is deleted",
+        "It stays on the node, but the DaemonSet stops managing it until the next rolling update",
+        "The DaemonSet replaces it with another Pod whose nodeAffinity targets the name of the hdd node"
+      ],
+      "correct_index": 0,
+      "explanation_es": "Al cambiar las etiquetas de nodo, el DaemonSet añade Pods a los nodos que pasan a cumplir el selector y borra los de los que dejan de cumplirlo.",
+      "explanation_en": "When node labels change, the DaemonSet adds Pods to nodes that newly match and deletes Pods from nodes that no longer match.",
+      "source": "Kubernetes Documentation (https://kubernetes.io/docs/concepts/workloads/controllers/daemonset/)"
+    },
+    {
+      "id": "q180801008",
+      "type": "multiple_choice",
+      "skill_id": "sk180801",
+      "question_es": "Un nodo nuevo no está Ready porque su plugin de red corre como DaemonSet y aún no se ha iniciado en él. ¿Qué ocurre con el Pod del plugin?",
+      "question_en": "A new node is not Ready because its network plugin runs as a DaemonSet and has not started there yet. What happens to the plugin Pod?",
+      "options_es": [
+        "Se produce un bloqueo: el nodo espera al plugin para estar Ready y el plugin espera al nodo",
+        "Se programa solo si el administrador añade a mano la toleration not-ready a la plantilla",
+        "Se programa igualmente, porque el controlador añade tolerations que admiten nodos no Ready",
+        "Se programa solo si el DaemonSet usa una PriorityClass mayor que la de los demás Pods"
+      ],
+      "options_en": [
+        "A deadlock occurs: the node waits for the plugin to become Ready and the plugin waits for the node",
+        "It is scheduled only if the administrator manually adds the not-ready toleration to the template",
+        "It is scheduled anyway, because the controller adds tolerations that admit nodes not Ready yet",
+        "It is scheduled only if the DaemonSet uses a PriorityClass higher than that of the other Pods"
+      ],
+      "correct_index": 2,
+      "explanation_es": "El controlador del DaemonSet añade automáticamente tolerations como node.kubernetes.io/not-ready, así que evita ese bloqueo.",
+      "explanation_en": "The DaemonSet controller automatically adds tolerations such as node.kubernetes.io/not-ready, which avoids that deadlock.",
+      "source": "Kubernetes Documentation (https://kubernetes.io/docs/concepts/workloads/controllers/daemonset/)"
+    },
+    {
+      "id": "q180801009",
+      "type": "multiple_choice",
+      "skill_id": "sk180801",
+      "question_es": "Un ReplicaSet frontend con 3 réplicas y selector tier=frontend ya está en marcha. Alguien crea dos Pods sueltos, sin owner, con la etiqueta tier=frontend. ¿Qué ocurre?",
+      "question_en": "A frontend ReplicaSet with 3 replicas and selector tier=frontend is already running. Someone creates two bare Pods, with no owner, labeled tier=frontend. What happens?",
+      "options_es": [
+        "Quedan fuera del ReplicaSet y siguen ejecutándose como Pods independientes sin dueño",
+        "El ReplicaSet los adopta y los termina enseguida porque superaría el número deseado",
+        "El ReplicaSet sube a cinco réplicas para incorporar esos Pods a su recuento deseado",
+        "La API rechaza la creación de los Pods porque su etiqueta choca con el selector"
+      ],
+      "options_en": [
+        "They stay outside the ReplicaSet and keep running as independent Pods with no owner",
+        "The ReplicaSet acquires them and ends them at once because it would exceed its count",
+        "The ReplicaSet scales up to five replicas in order to include them in its desired count",
+        "The API rejects the creation of the Pods because their label clashes with the selector"
+      ],
+      "correct_index": 1,
+      "explanation_es": "Un Pod sin controlador cuya etiqueta coincide con el selector se adopta de inmediato; como sobran réplicas, el ReplicaSet los termina.",
+      "explanation_en": "A Pod with no controller whose label matches the selector is acquired immediately; since there are too many replicas, the ReplicaSet terminates them.",
+      "source": "Kubernetes Documentation (https://kubernetes.io/docs/concepts/workloads/controllers/replicaset/)"
+    },
+    {
+      "id": "q180801010",
+      "type": "multiple_choice",
+      "skill_id": "sk180801",
+      "question_es": "Un Deployment de 5 réplicas está a mitad de pasar de la imagen v2 a la v3 cuando se publica la v4 y se actualiza otra vez. ¿Qué hace el controlador?",
+      "question_en": "A 5-replica Deployment is halfway through moving from image v2 to v3 when v4 is released and the Deployment is updated again. What does the controller do?",
+      "options_es": [
+        "Termina primero el rollout a v3 y solo después empieza el de v4 con un ReplicaSet nuevo",
+        "Rechaza la actualización hasta que el rollout en curso alcance el estado Complete",
+        "Revierte a v2 y reaplica la v4 sobre esa revisión estable, descartando el ReplicaSet de v3",
+        "Crea un ReplicaSet para v4 y pasa el de v3 a antiguos, reduciéndolo sin esperar al final"
+      ],
+      "options_en": [
+        "It finishes the rollout to v3 first and only then starts the one to v4 with a new ReplicaSet",
+        "It rejects the update until the rollout in progress reaches the Complete state",
+        "It reverts to v2 and reapplies v4 on top of that stable revision, discarding the v3 ReplicaSet",
+        "It creates a ReplicaSet for v4 and moves the v3 one to the old list, scaling it down at once"
+      ],
+      "correct_index": 3,
+      "explanation_es": "Es un rollover: el ReplicaSet que se estaba escalando pasa a la lista de antiguos y se reduce, mientras el nuevo crece sin esperar.",
+      "explanation_en": "This is a rollover: the ReplicaSet that was being scaled up joins the list of old ones and is scaled down while the new one grows without waiting.",
+      "source": "Kubernetes Documentation (https://kubernetes.io/docs/concepts/workloads/controllers/deployment/)"
+    },
+    {
+      "id": "q180802001",
+      "type": "multiple_choice",
+      "skill_id": "sk180802",
+      "question_es": "Un equipo aplica una NetworkPolicy que selecciona los Pods `app=api`, con `policyTypes: [Ingress]` y una regla ingress. No existe ninguna otra política en el namespace. ¿Qué ocurre con las conexiones salientes de esos Pods?",
+      "question_en": "A team applies a NetworkPolicy that selects the Pods labeled `app=api`, with `policyTypes: [Ingress]` and one ingress rule. No other policy exists in the namespace. What happens to outbound connections from those Pods?",
+      "options_es": [
+        "Quedan bloqueadas, porque aislar una dirección aísla también la contraria",
+        "Siguen sin restricción, porque los Pods continúan sin aislar para egress",
+        "Se limitan a los destinos que aparecen en el bloque from de la regla ingress",
+        "Quedan bloqueadas salvo el tráfico hacia el nodo donde corre cada Pod"
+      ],
+      "options_en": [
+        "They are blocked, because isolating one direction also isolates the opposite one",
+        "They stay unrestricted, because the Pods are still non-isolated for egress",
+        "They are limited to the destinations listed in the from block of the ingress rule",
+        "They are blocked except for traffic towards the node where each Pod runs"
+      ],
+      "correct_index": 1,
+      "explanation_es": "El aislamiento de ingress y el de egress se declaran de forma independiente: un Pod solo queda aislado para egress si alguna política que lo selecciona incluye Egress en policyTypes. Aquí solo hay Ingress, así que lo saliente no se restringe.",
+      "explanation_en": "Ingress and egress isolation are declared independently: a Pod becomes isolated for egress only if some policy selecting it lists Egress in policyTypes. Here only Ingress is listed, so outbound traffic is not restricted.",
+      "source": "Kubernetes Documentation (https://kubernetes.io/docs/concepts/services-networking/network-policies/)"
+    },
+    {
+      "id": "q180802002",
+      "type": "multiple_choice",
+      "skill_id": "sk180802",
+      "question_es": "Dos NetworkPolicy seleccionan el mismo Pod de base de datos para ingress. Una permite tráfico desde Pods `role=frontend` y la otra desde Pods `role=monitoring`. ¿Qué orígenes pueden conectarse al Pod?",
+      "question_en": "Two NetworkPolicies select the same database Pod for ingress. One allows traffic from Pods labeled `role=frontend`, the other from Pods labeled `role=monitoring`. Which sources can connect to the Pod?",
+      "options_es": [
+        "Solo los de la política creada primero, porque las posteriores no pueden ampliar lo que permite",
+        "Solo los permitidos por ambas políticas a la vez, porque las reglas solapadas se intersectan",
+        "Los Pods frontend y los monitoring, porque las políticas se combinan como una unión de reglas",
+        "Ninguno de los dos grupos, porque dos políticas sobre el mismo Pod se anulan entre sí"
+      ],
+      "options_en": [
+        "Only those from the policy created first, because later ones cannot widen what it allows",
+        "Only those allowed by both policies, because overlapping rules are intersected",
+        "Both the frontend and the monitoring Pods, because the policies combine as a union",
+        "Neither group, because two policies on the same Pod cancel each other out"
+      ],
+      "correct_index": 2,
+      "explanation_es": "Las NetworkPolicy no entran en conflicto: son aditivas y el resultado es la unión de lo que permite cada una, así que el orden de evaluación no importa.",
+      "explanation_en": "NetworkPolicies do not conflict: they are additive and the result is the union of what each one allows, so evaluation order does not matter.",
+      "source": "Kubernetes Documentation (https://kubernetes.io/docs/concepts/services-networking/network-policies/)"
+    },
+    {
+      "id": "q180802003",
+      "type": "multiple_choice",
+      "skill_id": "sk180802",
+      "question_es": "Una regla ingress contiene este único elemento en `from`:\n```yaml\n- namespaceSelector:\n    matchLabels:\n      user: alice\n  podSelector:\n    matchLabels:\n      role: client\n```\n¿Qué tráfico permite?",
+      "question_en": "An ingress rule contains this single element in `from`:\n```yaml\n- namespaceSelector:\n    matchLabels:\n      user: alice\n  podSelector:\n    matchLabels:\n      role: client\n```\nWhat traffic does it allow?",
+      "options_es": [
+        "Solo Pods con `role=client` que estén en namespaces con la etiqueta `user=alice` a la vez",
+        "Cualquier Pod de los namespaces `user=alice` y además los `role=client` del namespace de la política",
+        "Cualquier Pod `role=client` de cualquier namespace del clúster, sin mirar etiquetas del namespace",
+        "Solo Pods `role=client` situados en el mismo namespace que la propia NetworkPolicy"
+      ],
+      "options_en": [
+        "Only Pods labeled `role=client` that live in namespaces labeled `user=alice` at the same time",
+        "Any Pod in the `user=alice` namespaces plus the `role=client` Pods in the policy's own namespace",
+        "Any Pod labeled `role=client` in any namespace of the cluster, ignoring namespace labels",
+        "Only Pods labeled `role=client` located in the same namespace as the NetworkPolicy"
+      ],
+      "correct_index": 0,
+      "explanation_es": "Al ir ambos selectores en un solo elemento se combinan con AND: Pods concretos dentro de namespaces concretos. La opción de la unión corresponde a escribirlos como dos elementos separados de la lista.",
+      "explanation_en": "With both selectors in one element they are ANDed: specific Pods inside specific namespaces. The union reading would apply if they were written as two separate list items.",
+      "source": "Kubernetes Documentation (https://kubernetes.io/docs/concepts/services-networking/network-policies/)"
+    },
+    {
+      "id": "q180802004",
+      "type": "multiple_choice",
+      "skill_id": "sk180802",
+      "question_es": "Tras aplicar en un namespace una política default-deny de egress, las aplicaciones fallan al resolver nombres de Service, aunque conectar por IP funciona con las reglas abiertas. ¿Qué debería hacer el equipo?",
+      "question_en": "After applying a default-deny egress policy to a namespace, applications fail to resolve Service names, although connecting by IP works through the rules already opened. What should the team do?",
+      "options_es": [
+        "Cambiar el podSelector de la política para que elija solo los Pods de DNS y queden exentos",
+        "Añadir en los Pods de la aplicación una regla ingress que acepte respuestas de los Pods DNS",
+        "Etiquetar el namespace para que el plano de control excluya el tráfico del sistema",
+        "Crear otra NetworkPolicy que permita el tráfico saliente hacia el servicio DNS del clúster"
+      ],
+      "options_en": [
+        "Change the policy's podSelector so it selects only the DNS Pods and exempts them from the deny",
+        "Add an ingress rule on the application Pods that accepts replies from the DNS Pods",
+        "Label the namespace so the control plane excludes system traffic from the policy",
+        "Create an additional NetworkPolicy permitting outbound traffic to the cluster DNS Service"
+      ],
+      "correct_index": 3,
+      "explanation_es": "Un deny-all de egress también bloquea el tráfico DNS, que es tráfico saliente hacia el servicio DNS. Hay que permitirlo con una política adicional; las respuestas ya se permiten implícitamente.",
+      "explanation_en": "A deny-all egress policy also blocks DNS, which is outbound traffic to the DNS service. It must be allowed by an additional policy; replies are already implicitly allowed.",
+      "source": "Kubernetes Documentation (https://kubernetes.io/docs/concepts/services-networking/network-policies/)"
+    },
+    {
+      "id": "q180802005",
+      "type": "multiple_choice",
+      "skill_id": "sk180802",
+      "question_es": "Un equipo crea una NetworkPolicy para aislar los Pods `role=db`. `kubectl apply` no da error, pero cualquier Pod del clúster sigue pudiendo conectar con ellos. ¿Cuál es la causa más probable?",
+      "question_en": "A team creates a NetworkPolicy to isolate the `role=db` Pods. `kubectl apply` reports no error, yet any Pod in the cluster can still connect to them. What is the most likely cause?",
+      "options_es": [
+        "El podSelector está vacío, así que la política solo afecta a Pods de fuera del namespace",
+        "Las políticas solo se aplican cuando el controlador reinicia los Pods ya existentes",
+        "El plugin de red instalado en el clúster no hace cumplir las NetworkPolicy que se crean",
+        "Las reglas ingress son meramente informativas hasta añadir una etiqueta de Pod Security"
+      ],
+      "options_en": [
+        "The podSelector is empty, so the policy only affects Pods outside the namespace",
+        "Policies only take effect once the controller restarts the already existing Pods",
+        "The cluster's network plugin does not implement NetworkPolicy enforcement",
+        "Ingress rules are merely informative until a Pod Security label is added"
+      ],
+      "correct_index": 2,
+      "explanation_es": "El API server acepta el objeto aunque nadie lo haga cumplir: sin una solución de red que soporte NetworkPolicy, el recurso no tiene efecto. Un podSelector vacío selecciona todos los Pods del namespace, no los de fuera.",
+      "explanation_en": "The API server accepts the object even if nothing enforces it: without a networking solution that supports NetworkPolicy, the resource has no effect. An empty podSelector selects all Pods in the namespace, not those outside it.",
+      "source": "Kubernetes Documentation (https://kubernetes.io/docs/concepts/services-networking/network-policies/)"
+    },
+    {
+      "id": "q180802006",
+      "type": "multiple_choice",
+      "skill_id": "sk180802",
+      "question_es": "Hay que escribir una regla egress que permita tráfico solo hacia el namespace `payments`, pero el recurso NetworkPolicy no tiene ningún campo para indicar un namespace por su nombre. ¿Cómo se resuelve?",
+      "question_en": "You must write an egress rule that allows traffic only to the `payments` namespace, but the NetworkPolicy resource has no field to name a namespace directly. How is this solved?",
+      "options_es": [
+        "Escribir `namespace: payments` directamente dentro del elemento `to` de la regla egress",
+        "Usar un namespaceSelector sobre la etiqueta `kubernetes.io/metadata.name=payments`",
+        "Usar un podSelector con `matchLabels` de `namespace: payments` dentro del `to`",
+        "Referenciar el Service llamado payments por su nombre dentro del elemento `to` de la regla"
+      ],
+      "options_en": [
+        "Write `namespace: payments` directly inside the `to` entry of the egress rule",
+        "Use a namespaceSelector matching the label `kubernetes.io/metadata.name=payments`",
+        "Use a podSelector with `matchLabels` of `namespace: payments` in the `to` entry",
+        "Reference the Service named payments by name inside the `to` entry of the egress rule"
+      ],
+      "correct_index": 1,
+      "explanation_es": "El plano de control etiqueta cada namespace con su nombre, de modo que un namespaceSelector sobre esa etiqueta apunta a un namespace concreto. Un podSelector solo elige Pods del namespace de la política y los Services no se pueden seleccionar por nombre.",
+      "explanation_en": "The control plane labels every namespace with its own name, so a namespaceSelector on that label targets one specific namespace. A podSelector only picks Pods in the policy's namespace, and Services cannot be targeted by name.",
+      "source": "Kubernetes Documentation (https://kubernetes.io/docs/concepts/services-networking/network-policies/)"
+    },
+    {
+      "id": "q180802007",
+      "type": "multiple_choice",
+      "skill_id": "sk180802",
+      "question_es": "Un namespace tiene la etiqueta `pod-security.kubernetes.io/enforce: restricted`. Un desarrollador aplica un Deployment cuya plantilla de Pod incumple el nivel restricted. ¿Qué ocurre?",
+      "question_en": "A namespace carries the label `pod-security.kubernetes.io/enforce: restricted`. A developer applies a Deployment whose Pod template violates the restricted level. What happens?",
+      "options_es": [
+        "El Deployment se rechaza en la admisión con un error que nombra el control incumplido",
+        "Se crean el Deployment y sus Pods, y el usuario solo recibe un aviso al aplicar",
+        "Se crea el Deployment y sus Pods arrancan, pero se añade una anotación de auditoría",
+        "El Deployment se acepta, pero se rechazan después los Pods que genera su plantilla"
+      ],
+      "options_en": [
+        "The Deployment is rejected at admission with an error naming the violated control",
+        "The Deployment and its Pods are created, and only a warning is shown",
+        "The Deployment is created and its Pods start, but an audit annotation is added",
+        "The Deployment is accepted, but the Pods it tries to create are rejected"
+      ],
+      "correct_index": 3,
+      "explanation_es": "El modo enforce no se aplica a los recursos de carga como Deployment, solo a los objetos Pod resultantes; en la creación del Deployment solo actúan audit y warn.",
+      "explanation_en": "Enforce mode is not applied to workload resources such as a Deployment, only to the resulting Pod objects; at Deployment creation only audit and warn act.",
+      "source": "Kubernetes Documentation (https://kubernetes.io/docs/concepts/security/pod-security-admission/)"
+    },
+    {
+      "id": "q180802008",
+      "type": "multiple_choice",
+      "skill_id": "sk180802",
+      "question_es": "Un equipo de plataforma empieza a adoptar Pod Security Standards en decenas de namespaces que nunca se han evaluado. Quiere ver el impacto sin romper cargas y poder localizar los namespaces aún sin revisar. ¿Qué enfoque encaja?",
+      "question_en": "A platform team starts adopting Pod Security Standards across dozens of namespaces that have never been evaluated. It wants to see the impact without breaking workloads and to find the namespaces not yet reviewed. Which approach fits?",
+      "options_es": [
+        "Poner audit y warn en baseline en todos y dejar enforce sin definir para listar los pendientes",
+        "Poner enforce=restricted en todos los namespaces y revertir luego los que fallen",
+        "Declarar en la configuración del admission controller una exención para todos los namespaces hasta migrar",
+        "Poner enforce=baseline en todos y quitar la etiqueta de los namespaces que den problemas"
+      ],
+      "options_en": [
+        "Set audit and warn to baseline everywhere and leave enforce unset to list the pending ones",
+        "Set enforce=restricted on every namespace and then revert the ones that fail",
+        "Declare an exemption for every namespace in the admission controller configuration until migrated",
+        "Set enforce=baseline everywhere and remove the label from namespaces that cause problems"
+      ],
+      "correct_index": 0,
+      "explanation_es": "Con audit y warn se ve qué incumpliría sin rechazar nada, y al no fijar enforce se pueden listar con un selector los namespaces sin evaluar. Una exención haría que se ignoren incluso audit y warn.",
+      "explanation_en": "Audit and warn show what would violate without rejecting anything, and leaving enforce unset lets you list unevaluated namespaces with a selector. An exemption would make even audit and warn get skipped.",
+      "source": "Kubernetes Documentation (https://kubernetes.io/docs/tasks/configure-pod-container/enforce-standards-namespace-labels/)"
+    },
+    {
+      "id": "q180802009",
+      "type": "multiple_choice",
+      "skill_id": "sk180802",
+      "question_es": "Antes de poner `enforce=restricted` en un namespace con Pods en marcha, el equipo quiere saber cómo trataría la nueva política a esos Pods sin cambiar nada. ¿Qué debería hacer?",
+      "question_en": "Before setting `enforce=restricted` on a namespace with running Pods, the team wants to know how the new policy would treat those Pods without changing anything. What should it do?",
+      "options_es": [
+        "Añadir una exención para el namespace y así probar la etiqueta sin que se evalúen Pods",
+        "Aplicar la etiqueta de verdad en una copia del namespace, porque un dry run omite las comprobaciones",
+        "Ejecutar `kubectl label --dry-run=server --overwrite` y leer los avisos devueltos por el servidor",
+        "Esperar a que el controlador recree los Pods y revisar cuáles fallan al recrearse"
+      ],
+      "options_en": [
+        "Add an exemption for the namespace so the label can be tested without Pods being evaluated",
+        "Apply the label for real on a copy of the namespace, because a dry run skips the checks",
+        "Run `kubectl label --dry-run=server --overwrite` and read the warnings the server returns",
+        "Wait for the controller to recreate the Pods and review which ones fail when recreated"
+      ],
+      "correct_index": 2,
+      "explanation_es": "Las comprobaciones de Pod Security Standards se ejecutan también en modo dry run, así que el aviso muestra qué Pods existentes incumplirían sin actualizar el namespace.",
+      "explanation_en": "The Pod Security Standards checks also run in dry run mode, so the warnings show which existing Pods would violate the policy without updating the namespace.",
+      "source": "Kubernetes Documentation (https://kubernetes.io/docs/tasks/configure-pod-container/enforce-standards-namespace-labels/)"
+    },
+    {
+      "id": "q180802010",
+      "type": "multiple_choice",
+      "skill_id": "sk180802",
+      "question_es": "Un Pod de una aplicación que nunca habla con el API server recibe de todos modos el token de su ServiceAccount. ¿Cómo evita el equipo que se inyecten esas credenciales?",
+      "question_en": "An application Pod that never talks to the API server still receives its ServiceAccount token. How does the team stop those credentials from being injected?",
+      "options_es": [
+        "Quitar `serviceAccountName` del Pod, porque sin él no se entregan credenciales",
+        "Asignar una ServiceAccount sin RoleBindings, lo que impide que se monte el token",
+        "Borrar la ServiceAccount `default`, ya que el plano de control no la vuelve a crear",
+        "Poner `automountServiceAccountToken: false` en la especificación del Pod afectado"
+      ],
+      "options_en": [
+        "Remove `serviceAccountName` from the Pod, since without it no credentials are provided",
+        "Assign a ServiceAccount with no RoleBindings, which prevents the token from being mounted",
+        "Delete the `default` ServiceAccount, as the control plane will not create it again",
+        "Set `automountServiceAccountToken: false` in the Pod specification of this workload"
+      ],
+      "correct_index": 3,
+      "explanation_es": "El campo automountServiceAccountToken en false impide la inyección. Sin serviceAccountName se asigna la `default` y su token se monta igual, y el plano de control repone la `default` si se borra.",
+      "explanation_en": "Setting automountServiceAccountToken to false prevents injection. Without serviceAccountName the `default` account is assigned and its token is still mounted, and the control plane replaces `default` if you delete it.",
+      "source": "Kubernetes Documentation (https://kubernetes.io/docs/concepts/security/service-accounts/)"
+    },
+    {
+      "id": "q180803001",
+      "type": "multiple_choice",
+      "skill_id": "sk180803",
+      "question_es": "Un equipo gestiona un Deployment con `kubectl replace -f deploy.yaml`. Un HorizontalPodAutoscaler cambia el número de réplicas del objeto vivo, pero nadie actualiza el fichero. ¿Qué ocurre en el siguiente `replace`?",
+      "question_en": "A team manages a Deployment with `kubectl replace -f deploy.yaml`. A HorizontalPodAutoscaler changes the replica count on the live object, but nobody updates the file. What happens on the next `replace`?",
+      "options_es": [
+        "El HorizontalPodAutoscaler bloquea el comando hasta que el fichero y el objeto vivo coinciden en réplicas",
+        "kubectl fusiona ambos valores mediante la anotación last-applied-configuration y conserva el cambio del autoscaler",
+        "Los cambios hechos directamente sobre el objeto vivo se pierden, porque se sobrescribe con lo que dice el fichero",
+        "El comando solo actualiza los campos nuevos del fichero y deja intactas las ediciones del controlador"
+      ],
+      "options_en": [
+        "The HorizontalPodAutoscaler blocks the command until the file and the live object agree on the replica count",
+        "kubectl merges both values through the last-applied-configuration annotation and keeps the autoscaler's change in place",
+        "Changes made directly to the live object are lost, because the object is overwritten with what the file contains",
+        "The command only updates the fields that are new in the file and leaves the controller's edits untouched"
+      ],
+      "correct_index": 2,
+      "explanation_es": "Con `replace` el objeto vivo se ajusta al fichero, así que lo que cambió otra fuente y no está en el fichero se pierde. Para varios escritores sobre el mismo objeto se usa `kubectl apply`.",
+      "explanation_en": "With `replace` the live object is made to match the file, so anything another source changed that is not in the file is lost. For multiple writers on the same object you use `kubectl apply`.",
+      "source": "Kubernetes Documentation (https://kubernetes.io/docs/tasks/manage-kubernetes-objects/imperative-config/)"
+    },
+    {
+      "id": "q180803002",
+      "type": "multiple_choice",
+      "skill_id": "sk180803",
+      "question_es": "Un Deployment se creó con `kubectl apply -f` y su fichero incluía `minReadySeconds: 5`. Alguien borra esa línea del fichero y vuelve a ejecutar `kubectl apply -f`. ¿Qué pasa con ese campo en el objeto vivo?",
+      "question_en": "A Deployment was created with `kubectl apply -f` and its file included `minReadySeconds: 5`. Someone deletes that line from the file and runs `kubectl apply -f` again. What happens to that field on the live object?",
+      "options_es": [
+        "Se elimina del objeto vivo, porque estaba en last-applied-configuration y ya no aparece en el fichero",
+        "Se conserva con valor 5, porque apply nunca elimina campos que desaparecen del fichero de configuración",
+        "Se conserva hasta que se ejecuta `kubectl replace`, el único comando capaz de limpiar un campo retirado",
+        "Provoca un error, porque apply se niega a ejecutarse si falta en el fichero un campo del objeto vivo"
+      ],
+      "options_en": [
+        "It is removed from the live object, since it was in last-applied-configuration but is gone from the file",
+        "It stays at 5, because apply never deletes fields that disappear from the file once they reached the live object",
+        "It is kept until `kubectl replace` runs, the only command able to clear a field removed from the file",
+        "It causes an error, because apply refuses to run when the file lacks a field present on the live object"
+      ],
+      "correct_index": 0,
+      "explanation_es": "apply borra los campos presentes en la anotación last-applied-configuration que faltan en el fichero. `minReadySeconds` estaba en la última configuración aplicada, así que se limpia.",
+      "explanation_en": "apply deletes the fields that are in the last-applied-configuration annotation but missing from the file. `minReadySeconds` was in the last applied configuration, so it gets cleared.",
+      "source": "Kubernetes Documentation (https://kubernetes.io/docs/tasks/manage-kubernetes-objects/declarative-config/)"
+    },
+    {
+      "id": "q180803003",
+      "type": "multiple_choice",
+      "skill_id": "sk180803",
+      "question_es": "Un Deployment se aplicó sin definir `strategy` en el fichero. Más tarde se añade `strategy.type: Recreate` y `kubectl apply` falla. ¿Cuál es la causa?",
+      "question_en": "A Deployment was applied without defining `strategy` in the file. Later `strategy.type: Recreate` is added and `kubectl apply` fails. What is the cause?",
+      "options_es": [
+        "Recreate solo se admite al crear el Deployment y no puede introducirse después con un parche de apply",
+        "apply elimina la sección strategy completa del objeto vivo antes de aplicar y deja el campo huérfano",
+        "El selector del Deployment es inmutable y cambiar la estrategia obliga a recrear los Pods a mano",
+        "El servidor ya rellenó strategy.rollingUpdate y esos valores permanecen, incompatibles con Recreate"
+      ],
+      "options_en": [
+        "Recreate is only accepted when the Deployment is created and cannot be introduced later by an apply patch",
+        "apply removes the whole strategy section from the live object before applying and leaves the field orphaned",
+        "The Deployment selector is immutable and changing the strategy forces you to recreate the Pods by hand",
+        "The server had already defaulted strategy.rollingUpdate and those values stay, incompatible with Recreate"
+      ],
+      "correct_index": 3,
+      "explanation_es": "Los campos con valor por defecto no se vuelven a rellenar ni se limpian solos en un parche, así que rollingUpdate se queda junto a Recreate. Por eso conviene declarar la estrategia explícitamente desde el principio.",
+      "explanation_en": "Defaulted fields are neither re-defaulted nor cleared by themselves in a patch, so rollingUpdate stays next to Recreate. That is why it is advisable to declare the strategy explicitly from the start.",
+      "source": "Kubernetes Documentation (https://kubernetes.io/docs/tasks/manage-kubernetes-objects/declarative-config/)"
+    },
+    {
+      "id": "q180803004",
+      "type": "multiple_choice",
+      "skill_id": "sk180803",
+      "question_es": "Dos personas gestionan el mismo Deployment: una edita el YAML y ejecuta `kubectl apply`, la otra lo modifica con `kubectl edit`. ¿Qué recomienda la documentación de Kubernetes?",
+      "question_en": "Two people manage the same Deployment: one edits the YAML and runs `kubectl apply`, the other modifies it with `kubectl edit`. What does the Kubernetes documentation recommend?",
+      "options_es": [
+        "Combinar ambos métodos sobre el mismo objeto, siempre que cada persona escriba campos distintos del Deployment",
+        "Elegir un único método de gestión para el objeto; cambiar de método es posible, pero requiere pasos manuales",
+        "Mantener ambos métodos y ejecutar `kubectl apply` tras cada edición imperativa para sincronizar el estado",
+        "Dejar que apply y edit compartan el objeto, porque kubectl resuelve solo los conflictos entre ambos métodos"
+      ],
+      "options_en": [
+        "Combine both methods on the same object, as long as each person writes different fields of the Deployment",
+        "Choose one management method for the object; switching to another one is possible but needs manual steps",
+        "Keep both methods and run `kubectl apply` after every imperative edit to keep the state in sync",
+        "Let apply and edit share the object, because kubectl resolves any conflicts between both methods on its own"
+      ],
+      "correct_index": 1,
+      "explanation_es": "Un objeto debe gestionarse con un solo método a la vez. Cambiar de método se puede, pero es un proceso manual.",
+      "explanation_en": "An object should be managed with only one method at a time. Switching is possible, but it is a manual process.",
+      "source": "Kubernetes Documentation (https://kubernetes.io/docs/tasks/manage-kubernetes-objects/declarative-config/)"
+    },
+    {
+      "id": "q180803005",
+      "type": "multiple_choice",
+      "skill_id": "sk180803",
+      "question_es": "Un equipo gestiona sus objetos con `kubectl apply -f`. Hay un Deployment obsoleto y alguien lo borra con `kubectl delete deployment/nginx`. ¿Rompe esto la gestión declarativa?",
+      "question_en": "A team manages its objects with `kubectl apply -f`. A Deployment is obsolete and someone removes it with `kubectl delete deployment/nginx`. Does this break declarative management?",
+      "options_es": [
+        "Sí, porque tras un borrado imperativo hay que migrar todos los objetos del directorio a otro método",
+        "Sí, porque `delete` solo funciona con objetos creados con `kubectl create` y deja el estado incoherente",
+        "No, el borrado imperativo es compatible con la gestión declarativa y no obliga a cambiar de método",
+        "Depende: solo se admite si antes se elimina la anotación last-applied-configuration del objeto"
+      ],
+      "options_en": [
+        "Yes, because after an imperative deletion every object in the directory has to migrate to another method",
+        "Yes, because `delete` only works on objects created with `kubectl create` and leaves the state inconsistent",
+        "No, imperative deletion is compatible with declarative management and does not require changing the method",
+        "It depends: it is only accepted if the last-applied-configuration annotation is removed from the object first"
+      ],
+      "correct_index": 2,
+      "explanation_es": "La documentación indica expresamente que se puede usar borrado imperativo junto con la gestión declarativa.",
+      "explanation_en": "The documentation explicitly says imperative deletion can be used alongside declarative management.",
+      "source": "Kubernetes Documentation (https://kubernetes.io/docs/tasks/manage-kubernetes-objects/declarative-config/)"
+    },
+    {
+      "id": "q180803006",
+      "type": "multiple_choice",
+      "skill_id": "sk180803",
+      "question_es": "Un equipo tiene un directorio `base/` con su `kustomization.yaml` y quiere entornos dev y prod, cada uno con su propio `namePrefix`. ¿Cómo lo organiza con Kustomize?",
+      "question_en": "A team has a `base/` directory with its `kustomization.yaml` and wants dev and prod environments, each with its own `namePrefix`. How should it organize this with Kustomize?",
+      "options_es": [
+        "Un directorio por entorno con su `kustomization.yaml`, que referencia `../base` y define su `namePrefix`",
+        "Una copia completa de la base en cada entorno, porque una base solo puede usarla un overlay",
+        "Un enlace en la base hacia cada overlay, porque la base debe registrar los overlays que la usan",
+        "Editar el `namePrefix` de la base antes de cada despliegue, porque un overlay no define campos transversales"
+      ],
+      "options_en": [
+        "One directory per environment, each with a `kustomization.yaml` referencing `../base` and setting `namePrefix`",
+        "A full copy of the base inside each environment directory, because a base can be used by only one overlay",
+        "A link in the base pointing to each overlay, since the base has to register every overlay that uses it",
+        "Editing the `namePrefix` inside the base before each deployment, because an overlay cannot define cross-cutting fields"
+      ],
+      "correct_index": 0,
+      "explanation_es": "Una base se reutiliza en varios overlays y no sabe nada de ellos. Cada overlay referencia la base y añade sus propios campos transversales, como `namePrefix`.",
+      "explanation_en": "A base is reused by several overlays and knows nothing about them. Each overlay references the base and adds its own cross-cutting fields, such as `namePrefix`.",
+      "source": "Kubernetes Documentation (https://kubernetes.io/docs/tasks/manage-kubernetes-objects/kustomization/)"
+    },
+    {
+      "id": "q180803007",
+      "type": "multiple_choice",
+      "skill_id": "sk180803",
+      "question_es": "Un equipo tiene `overlays/prod` con un `kustomization.yaml` y quiere ver los recursos resultantes, ya con prefijo y etiquetas aplicados, sin crear nada en el cluster. ¿Qué comando ejecuta?",
+      "question_en": "A team has `overlays/prod` with a `kustomization.yaml` and wants to see the resulting resources, with prefix and labels already applied, without creating anything in the cluster. Which command does it run?",
+      "options_es": [
+        "`kubectl apply -k overlays/prod`, que crea o actualiza en el cluster los recursos que genera la kustomization",
+        "`kubectl delete -k overlays/prod`, que elimina del cluster los recursos que genera la kustomization",
+        "`kubectl diff -k overlays/prod`, que compara esos recursos con el estado del cluster en lugar de mostrarlos",
+        "`kubectl kustomize overlays/prod`, que imprime los recursos del directorio con la kustomization ya aplicada"
+      ],
+      "options_en": [
+        "`kubectl apply -k overlays/prod`, which creates or updates in the cluster the resources the kustomization produces",
+        "`kubectl delete -k overlays/prod`, which removes from the cluster the resources the kustomization produces",
+        "`kubectl diff -k overlays/prod`, which compares those resources with the cluster state instead of printing them",
+        "`kubectl kustomize overlays/prod`, which prints the directory's resources with the kustomization already applied"
+      ],
+      "correct_index": 3,
+      "explanation_es": "`kubectl kustomize <directorio>` muestra los recursos resultantes. `apply -k` los aplica, `delete -k` los borra y `diff -k` solo compara con el cluster.",
+      "explanation_en": "`kubectl kustomize <directory>` shows the resulting resources. `apply -k` applies them, `delete -k` deletes them and `diff -k` only compares with the cluster.",
+      "source": "Kubernetes Documentation (https://kubernetes.io/docs/tasks/manage-kubernetes-objects/kustomization/)"
+    },
+    {
+      "id": "q180803008",
+      "type": "multiple_choice",
+      "skill_id": "sk180803",
+      "question_es": "Un pipeline genera una etiqueta de imagen nueva en cada build y el equipo quiere que cada overlay apunte a ella sin escribir parches para el Deployment. ¿Qué campo de `kustomization.yaml` usa?",
+      "question_en": "A pipeline produces a new image tag on every build and the team wants each overlay to point at it without writing patches for the Deployment. Which `kustomization.yaml` field does it use?",
+      "options_es": [
+        "`replacements`, que copia el valor de un campo de un recurso en los destinos que se indiquen en la lista",
+        "`images`, que cambia el nombre, el tag o el digest de una imagen sin necesidad de escribir parches",
+        "`configMapGenerator`, que genera un ConfigMap por cada entrada de la lista de literales o ficheros",
+        "`commonAnnotations`, que añade las mismas anotaciones a todos los recursos del proyecto kustomize"
+      ],
+      "options_en": [
+        "`replacements`, which copies the value of a resource's field into any targets you specify in its list",
+        "`images`, which changes the name, the tag or the digest of an image without any patches to write",
+        "`configMapGenerator`, which generates a ConfigMap for each entry in the list of literals or files",
+        "`commonAnnotations`, which adds the same annotations to all the resources in the whole project"
+      ],
+      "correct_index": 1,
+      "explanation_es": "El campo `images` está pensado para cambiar nombre, tag o digest de una imagen sin parches. Los otros tres copian valores entre campos, generan ConfigMaps o añaden anotaciones.",
+      "explanation_en": "The `images` field is designed to change an image's name, tag or digest without patches. The other three copy values between fields, generate ConfigMaps or add annotations.",
+      "source": "Kubernetes Documentation (https://kubernetes.io/docs/tasks/manage-kubernetes-objects/kustomization/)"
+    },
+    {
+      "id": "q180803009",
+      "type": "multiple_choice",
+      "skill_id": "sk180803",
+      "question_es": "Un repositorio usa el workflow de Docker con el login y el push condicionados a `github.event_name != 'pull_request'`. Llega un pull request desde un fork, que no tiene acceso a los secretos. ¿Qué ocurre con el build?",
+      "question_en": "A repository uses the Docker workflow with login and push conditioned on `github.event_name != 'pull_request'`. A pull request arrives from a fork, which has no access to secrets. What happens to the build?",
+      "options_es": [
+        "Falla en el login porque el fork no puede leer `DOCKERHUB_TOKEN`, así que hay que desactivar el workflow en PRs",
+        "Publica la imagen con una etiqueta temporal del PR, usando el token que aporta quien mantiene el repositorio",
+        "Construye la imagen sin iniciar sesión en Docker Hub ni publicarla, así que no necesita secretos ni en forks",
+        "Se omite el job por completo, porque los pull requests desde forks nunca ejecutan el workflow de build"
+      ],
+      "options_en": [
+        "It fails at login because the fork cannot read `DOCKERHUB_TOKEN`, so the workflow must be disabled on PRs",
+        "It publishes the image with a temporary PR tag, using the token supplied by whoever maintains the repository",
+        "It builds the image without signing in to Docker Hub or pushing it, so no secrets are needed even for forks",
+        "The job is skipped entirely, because pull requests from forks never run the build workflow"
+      ],
+      "correct_index": 2,
+      "explanation_es": "En pull requests el workflow salta el login y el push, así que el build funciona sin secretos, también desde forks.",
+      "explanation_en": "On pull requests the workflow skips login and push, so the build works without secrets, including from forks.",
+      "source": "Docker Documentation (https://docs.docker.com/build/ci/github-actions/)"
+    },
+    {
+      "id": "q180803010",
+      "type": "multiple_choice",
+      "skill_id": "sk180803",
+      "question_es": "Un workflow usa `cache-to: type=inline`, pero el equipo quiere el modo de caché `max`. ¿Cómo debe cambiarlo?",
+      "question_en": "A workflow uses `cache-to: type=inline`, but the team wants the `max` cache mode. How should it change it?",
+      "options_es": [
+        "Subir imagen y caché por separado con `cache-to: type=registry,ref=user/app:buildcache,mode=max`",
+        "Añadir el modo a la línea actual, `cache-to: type=inline,mode=max`, porque inline admite ambos modos",
+        "Poner `cache-from: type=inline,mode=max`, porque el modo se elige solo al importar capas",
+        "Pasar `max` como valor de `push:` en build-push-action, porque ahí se elige cuánta caché se exporta"
+      ],
+      "options_en": [
+        "Push the image and the cache separately with `cache-to: type=registry,ref=user/app:buildcache,mode=max`",
+        "Add the mode to the current line, `cache-to: type=inline,mode=max`, because inline supports both modes",
+        "Set `cache-from: type=inline,mode=max`, because the cache mode is only chosen when importing layers",
+        "Pass `max` as the value of `push:` in build-push-action, because that is where cache export size is chosen"
+      ],
+      "correct_index": 0,
+      "explanation_es": "El exportador inline solo admite `min`. Para `max` hay que empujar la imagen y la caché por separado con el exportador de registry.",
+      "explanation_en": "The inline exporter only supports `min`. For `max` you must push the image and the cache separately with the registry exporter.",
+      "source": "Docker Documentation (https://docs.docker.com/build/ci/github-actions/cache/)"
+    },
+    {
+      "id": "q180804001",
+      "type": "multiple_choice",
+      "skill_id": "sk180804",
+      "question_es": "Un equipo debe exponer un recurso cuyos objetos tienen que vivir en una base de series temporales por rendimiento, y no en el almacén clave-valor habitual. ¿Qué extensión de la API deben usar?",
+      "question_en": "A team must expose a resource whose objects have to live in a time-series database for performance, rather than in the usual key-value store. Which API extension should they use?",
+      "options_es": [
+        "Un CRD con el campo storage de su spec apuntando a la base de series temporales elegida",
+        "Un CRD acompañado de un Validating Webhook que desvíe todas las escrituras hacia la base de datos externa",
+        "Un API server agregado propio, que permite usar una capa de almacenamiento distinta de la principal",
+        "Un controlador que copie cada objeto a la base de series temporales y borre después la copia del clúster"
+      ],
+      "options_en": [
+        "A CRD with a storage field in its spec that points to the time-series database",
+        "A CRD paired with a Validating Webhook that diverts every write to the external database instead of the store",
+        "Their own aggregated API server, which can use a storage layer different from the main one",
+        "A controller that copies each object into the time-series database and afterwards deletes the cluster copy"
+      ],
+      "correct_index": 2,
+      "explanation_es": "Custom Storage figura como Yes solo para las Aggregated APIs y como No para los CRDs. Ni un webhook ni un controlador cambian dónde guarda el API server los objetos.",
+      "explanation_en": "Custom Storage is listed as Yes only for Aggregated APIs and No for CRDs. Neither a webhook nor a controller changes where the API server stores the objects.",
+      "source": "Kubernetes Documentation (https://kubernetes.io/docs/concepts/extend-kubernetes/api-extension/custom-resources/)"
+    },
+    {
+      "id": "q180804002",
+      "type": "multiple_choice",
+      "skill_id": "sk180804",
+      "question_es": "Un equipo crea el CRD `Backup` y aplica un objeto `Backup`. `kubectl get backup` lo muestra, pero nunca se lanza ninguna copia de seguridad. ¿Qué falta?",
+      "question_en": "A team creates the `Backup` CRD and applies a `Backup` object. `kubectl get backup` shows it, but no backup is ever started. What is missing?",
+      "options_es": [
+        "Un controlador personalizado que observe los objetos Backup y actúe hasta igualar el estado real al deseado",
+        "La capa de agregación activada, para que el API server reenvíe los objetos Backup a un proceso que haga el trabajo",
+        "Un campo status declarado en el CRD, ya que sin él el API server no ejecuta acción alguna sobre el objeto",
+        "Un reinicio del kube-apiserver para que cargue el CRD y empiece a ejecutar la lógica asociada a ese tipo"
+      ],
+      "options_en": [
+        "A custom controller that watches Backup objects and acts until the current state equals the desired state",
+        "The aggregation layer enabled, so the API server forwards the Backup objects to a process that does work",
+        "A status field declared in the CRD, since without it the API server performs no action on the object at all",
+        "A kube-apiserver restart so that it loads the CRD and then starts running the logic tied to that resource type"
+      ],
+      "correct_index": 0,
+      "explanation_es": "Un custom resource por sí solo solo almacena y devuelve datos estructurados. Combinado con un controlador personalizado se convierte en una API declarativa.",
+      "explanation_en": "A custom resource alone only stores and returns structured data. Combined with a custom controller it becomes a declarative API.",
+      "source": "Kubernetes Documentation (https://kubernetes.io/docs/concepts/extend-kubernetes/api-extension/custom-resources/)"
+    },
+    {
+      "id": "q180804003",
+      "type": "multiple_choice",
+      "skill_id": "sk180804",
+      "question_es": "Un equipo ha instalado el CRD `SampleDB` y ahora quiere poner en marcha el operador que lo gestiona. ¿Cómo se suele ejecutar el controlador del operador?",
+      "question_en": "A team has installed the `SampleDB` CRD and now wants to start the operator that manages it. How is the operator's controller usually run?",
+      "options_es": [
+        "Dentro del kube-controller-manager, que carga el código del operador junto a los controladores integrados",
+        "Como un proceso del nodo del control plane, que se arranca mediante un flag del propio kube-apiserver",
+        "Dentro del kube-apiserver, como un módulo que se registra automáticamente al crear el CRD del operador",
+        "Como una aplicación en contenedor más, por ejemplo un Deployment que mantiene un Pod con el controlador"
+      ],
+      "options_en": [
+        "Inside the kube-controller-manager, which loads the operator code next to the built-in controllers",
+        "As a process on the control plane node, which is started through a flag of the kube-apiserver itself",
+        "Inside the kube-apiserver, as a module that registers itself automatically when the operator CRD is made",
+        "As one more containerized application, for example a Deployment that keeps a Pod running the controller"
+      ],
+      "correct_index": 3,
+      "explanation_es": "El controlador del operador normalmente corre fuera del control plane, como cualquier aplicación en contenedor; por ejemplo, con un Deployment que lo mantiene en marcha.",
+      "explanation_en": "The operator's controller normally runs outside the control plane, like any containerized application; for example, a Deployment can keep it running.",
+      "source": "Kubernetes Documentation (https://kubernetes.io/docs/concepts/extend-kubernetes/operator/)"
+    },
+    {
+      "id": "q180804004",
+      "type": "multiple_choice",
+      "skill_id": "sk180804",
+      "question_es": "Tras instalar un CRD, una desarrolladora cuyo Role no menciona el nuevo recurso recibe `Forbidden` al hacer `kubectl get` de él. ¿Qué ocurre y qué debe hacerse?",
+      "question_en": "After a CRD is installed, a developer whose Role does not mention the new resource gets `Forbidden` when running `kubectl get` on it. What is happening and what should be done?",
+      "options_es": [
+        "El CRD usa su propia autenticación, así que hay que configurar credenciales aparte para ese recurso",
+        "El API server audita aparte los recursos personalizados, así que hay que activar un nivel de auditoría",
+        "RBAC no concede acceso automático a recursos nuevos, así que hay que otorgarlo con reglas explícitas",
+        "Los custom resources no admiten RBAC, así que hay que migrarlos a un API server agregado que sí lo haga"
+      ],
+      "options_en": [
+        "The CRD uses its own authentication, so separate credentials must be configured for that resource",
+        "The API server audits custom resources separately, so an audit level has to be switched on for them",
+        "RBAC does not grant access to new resources automatically, so it must be given with explicit rules",
+        "Custom resources do not support RBAC, so they must be migrated to an aggregated API server that does"
+      ],
+      "correct_index": 2,
+      "explanation_es": "Los CRDs usan la misma autenticación, autorización y auditoría que los recursos integrados, pero la mayoría de roles RBAC no cubren recursos nuevos. Hay que concederlo de forma explícita.",
+      "explanation_en": "CRDs use the same authentication, authorization and auditing as built-in resources, but most RBAC roles do not cover new resources. Access must be granted explicitly.",
+      "source": "Kubernetes Documentation (https://kubernetes.io/docs/concepts/extend-kubernetes/api-extension/custom-resources/)"
+    },
+    {
+      "id": "q180804005",
+      "type": "multiple_choice",
+      "skill_id": "sk180804",
+      "question_es": "Un extension API server ya corre en Pods del clúster. ¿Qué hay que crear para que el kube-apiserver le reenvíe las peticiones de su ruta bajo `/apis/`?",
+      "question_en": "An extension API server is already running in Pods in the cluster. What must be created so that the kube-apiserver forwards requests for its path under `/apis/` to it?",
+      "options_es": [
+        "Un CustomResourceDefinition cuyo campo service apunte a los Pods del extension API server del clúster",
+        "Un objeto APIService que reclame esa ruta, tras lo cual la capa de agregación actúa como proxy hacia él",
+        "Un MutatingWebhookConfiguration que redirija esas peticiones hacia el Service del extension API server",
+        "Una regla de Ingress que envíe esa ruta al Service que expone el extension API server dentro del clúster"
+      ],
+      "options_en": [
+        "A CustomResourceDefinition whose service field points at the Pods of the extension API server in the cluster",
+        "An APIService object that claims that path, after which the aggregation layer acts as a proxy towards it",
+        "A MutatingWebhookConfiguration that redirects those requests to the Service of the extension API server",
+        "An Ingress rule that sends that path to the Service exposing the extension API server inside the cluster"
+      ],
+      "correct_index": 1,
+      "explanation_es": "Registrar un APIService reclama la ruta; desde ese momento la capa de agregación, que corre dentro del kube-apiserver, hace proxy de lo que llegue a ella.",
+      "explanation_en": "Registering an APIService claims the path; from then on the aggregation layer, which runs inside the kube-apiserver, proxies whatever arrives on it.",
+      "source": "Kubernetes Documentation (https://kubernetes.io/docs/concepts/extend-kubernetes/api-extension/apiserver-aggregation/)"
+    },
+    {
+      "id": "q180804006",
+      "type": "multiple_choice",
+      "skill_id": "sk180804",
+      "question_es": "Se crea un Job nuevo en el clúster. ¿Qué hace el Job controller para que el trabajo se lleve a cabo?",
+      "question_en": "A new Job is created in the cluster. What does the Job controller do to get the work done?",
+      "options_es": [
+        "Arranca los contenedores directamente en los Nodes con el runtime, saltándose el API server por completo",
+        "Pide al scheduler que ejecute el trabajo y espera a que el kubelet le devuelva el resultado final del Job",
+        "Ejecuta él mismo los Pods dentro del kube-controller-manager y publica después el resultado en el Job",
+        "Indica al API server que cree o elimine Pods, y otros componentes del control plane los planifican luego"
+      ],
+      "options_en": [
+        "It starts the containers directly on the Nodes through the runtime, bypassing the API server entirely",
+        "It asks the scheduler to run the work and waits for the kubelet to hand back the final result of the Job",
+        "It runs the Pods itself inside the kube-controller-manager and then publishes the outcome on the Job",
+        "It asks the API server to create or delete Pods, and other control plane parts then schedule those Pods"
+      ],
+      "correct_index": 3,
+      "explanation_es": "El Job controller nunca ejecuta Pods ni contenedores: pide al API server que los cree o elimine, y otros componentes reaccionan a esa información.",
+      "explanation_en": "The Job controller never runs Pods or containers: it asks the API server to create or remove them, and other components react to that information.",
+      "source": "Kubernetes Documentation (https://kubernetes.io/docs/concepts/architecture/controller/)"
+    },
+    {
+      "id": "q180804007",
+      "type": "multiple_choice",
+      "skill_id": "sk180804",
+      "question_es": "Un equipo escribe un controlador que debe aprovisionar balanceadores en un proveedor cloud a partir de objetos del clúster. ¿Cómo debería funcionar?",
+      "question_en": "A team writes a controller that must provision load balancers in a cloud provider from objects in the cluster. How should it work?",
+      "options_es": [
+        "Leer el estado deseado del API server, llamar directamente al sistema externo e informar del estado actual al API server",
+        "Ejecutarse solo en el proveedor cloud y leer los objetos del clúster directamente de los ficheros de cada kubelet de los nodos",
+        "Delegar toda llamada externa en el API server, que reenvía cada petición del controlador hacia el proveedor cloud elegido",
+        "Pedir al scheduler que cree los balanceadores externos al planificar el Pod asociado a cada uno de esos objetos"
+      ],
+      "options_en": [
+        "Read the desired state from the API server, call the external system directly and report the current state back to it",
+        "Run only inside the cloud provider and read the cluster objects straight from the files of each node's kubelet in the cluster",
+        "Hand every external call to the API server, which forwards each request from the controller on to the chosen cloud provider",
+        "Ask the scheduler to create the external load balancers when it schedules the Pod tied to each one of those objects"
+      ],
+      "correct_index": 0,
+      "explanation_es": "Estos controladores obtienen el estado deseado del API server, actúan sobre el sistema externo y reportan el estado actual de vuelta, para que otros bucles lo observen.",
+      "explanation_en": "Such controllers get the desired state from the API server, act on the external system and report the current state back, so other loops can observe it.",
+      "source": "Kubernetes Documentation (https://kubernetes.io/docs/concepts/architecture/controller/)"
+    },
+    {
+      "id": "q180804008",
+      "type": "multiple_choice",
+      "skill_id": "sk180804",
+      "question_es": "Un HTTPRoute del namespace `tienda` apunta con parentRefs a un Gateway del namespace `infra` y no recibe tráfico. El Gateway no define allowedRoutes. ¿Cuál es la causa y la solución?",
+      "question_en": "An HTTPRoute in namespace `tienda` points through parentRefs at a Gateway in namespace `infra` and receives no traffic. The Gateway does not define allowedRoutes. What is the cause and the fix?",
+      "options_es": [
+        "Falta un GatewayClass en `tienda`, por lo que hay que crear uno en cada namespace que tenga rutas",
+        "Una ruta entre namespaces debe ser un GRPCRoute, así que hay que cambiar el kind de la ruta en `tienda`",
+        "El Gateway solo acepta rutas de su namespace, así que hay que configurar allowedRoutes en su listener",
+        "Las rutas entre namespaces exigen un Service LoadBalancer en `tienda`, así que hay que crearlo antes"
+      ],
+      "options_en": [
+        "A GatewayClass is missing in `tienda`, so one has to be created in every namespace that has routes",
+        "A cross-namespace route must be a GRPCRoute, so the kind of the route in `tienda` has to be changed",
+        "The Gateway only accepts routes from its own namespace, so allowedRoutes must be set on its listener",
+        "Cross-namespace routes need a LoadBalancer Service in `tienda`, so one has to be created first of all"
+      ],
+      "correct_index": 2,
+      "explanation_es": "Por defecto un Gateway solo acepta Routes de su propio namespace. Para admitir otros hay que configurar allowedRoutes.",
+      "explanation_en": "By default a Gateway only accepts Routes from its own namespace. Accepting others requires configuring allowedRoutes.",
+      "source": "Kubernetes Documentation (https://kubernetes.io/docs/concepts/services-networking/gateway/)"
+    },
+    {
+      "id": "q180804009",
+      "type": "multiple_choice",
+      "skill_id": "sk180804",
+      "question_es": "Un equipo tiene decenas de objetos Ingress y quiere adoptar Gateway API. ¿Qué debe esperar al migrar?",
+      "question_en": "A team has dozens of Ingress objects and wants to adopt Gateway API. What should it expect when migrating?",
+      "options_es": [
+        "Gateway API incluye el kind Ingress, así que los objetos existentes siguen funcionando cambiando solo la apiVersion",
+        "Hará falta una conversión única de los Ingress a recursos de Gateway API, porque esta no incluye ese kind",
+        "El controlador de Gateway traduce los Ingress a rutas en caliente, sin necesidad de reescribir ningún objeto",
+        "Los Ingress se transforman solos en HTTPRoute en cuanto se instala un GatewayClass dentro del clúster"
+      ],
+      "options_en": [
+        "Gateway API includes the Ingress kind, so existing objects keep working with only an apiVersion change",
+        "A one-time conversion of the Ingress objects to Gateway API resources is needed, since it has no such kind",
+        "The Gateway controller translates Ingress objects into routes on the fly, with no object needing a rewrite",
+        "Ingress objects turn into HTTPRoute objects by themselves as soon as a GatewayClass is installed in the cluster"
+      ],
+      "correct_index": 1,
+      "explanation_es": "Gateway API sucede a Ingress pero no incluye el kind Ingress, por lo que los recursos existentes se convierten una vez.",
+      "explanation_en": "Gateway API succeeds Ingress but does not include the Ingress kind, so existing resources are converted once.",
+      "source": "Kubernetes Documentation (https://kubernetes.io/docs/concepts/services-networking/gateway/)"
+    },
+    {
+      "id": "q180804010",
+      "type": "multiple_choice",
+      "skill_id": "sk180804",
+      "question_es": "En un clúster hay dos implementaciones de Gateway API instaladas. ¿Cómo se decide cuál gestiona un Gateway concreto?",
+      "question_en": "A cluster has two Gateway API implementations installed. How is it decided which one manages a given Gateway?",
+      "options_es": [
+        "Por orden de instalación: el controlador que se desplegó primero gestiona todos los Gateways del clúster",
+        "A través de la clase: el Gateway referencia un GatewayClass, que nombra al controlador que lo gestiona",
+        "Con el hostname del listener, que cada controlador compara con su propio dominio para reclamar el Gateway",
+        "Con el parentRefs del HTTPRoute, que escoge el controlador en cuanto la ruta se enlaza con el Gateway"
+      ],
+      "options_en": [
+        "By installation order: the controller that was deployed first manages every Gateway in the cluster",
+        "Through its class: the Gateway references a GatewayClass, which names the controller that manages it",
+        "Through the listener hostname, which each controller compares with its own domain to claim the Gateway",
+        "Through the HTTPRoute parentRefs, which picks the controller as soon as the route is bound to the Gateway"
+      ],
+      "correct_index": 1,
+      "explanation_es": "Cada Gateway se asocia a exactamente un GatewayClass, y este describe el controlador responsable de los Gateways de su clase.",
+      "explanation_en": "Each Gateway is associated with exactly one GatewayClass, and that class describes the controller responsible for Gateways of its class.",
+      "source": "Kubernetes Documentation (https://kubernetes.io/docs/concepts/services-networking/gateway/)"
+    }
+  ]
+}

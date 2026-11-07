@@ -1,0 +1,11 @@
+# Carril 4 · track18 — trabajo en curso (guardado, no integrado)
+
+Estado al 2026-11-06 tras el límite de uso de 5 h. No toca `content/`.
+
+- `wf_track.js`: Workflow de una tanda de skills (escritor → juez de gemelas → revisor → corrector, Sonnet).
+- `integ.py`: comprobación a máquina e integración (necesita los paquetes de fragmentos, que NO se guardan: ADR-46).
+- `frag.py`: troceo del corpus por encabezados (`corpus/` se regenera con `scripts/corpus`).
+- `prohibidas.json`: las 60 preguntas más parecidas del banco por skill (TF-IDF), para el escritor.
+- `res_sk180702_sin_fuente.json`: resultado de la prueba de sk180702 (12 escritas, 10 limpias), sin los campos `quote` y con los tramos de >= 9 palabras de la fuente redactados.
+- Rutas absolutas del scratchpad de la sesión dentro de los scripts: hay que adaptarlas al retomar.
+- Corpus: `docker-docs` y `kubernetes-website` (ambos `reusar`).

@@ -1,0 +1,24 @@
+{
+  "id": "les180803",
+  "skill_id": "sk180803",
+  "title_es": "Gestión declarativa, Kustomize y CI",
+  "title_en": "Declarative Management, Kustomize and CI",
+  "duration_minutes": 30,
+  "difficulty": "intermediate",
+  "resources": [
+    "https://kubernetes.io/docs/tasks/manage-kubernetes-objects/declarative-config/",
+    "https://kubernetes.io/docs/tasks/manage-kubernetes-objects/imperative-config/",
+    "https://kubernetes.io/docs/tasks/manage-kubernetes-objects/imperative-command/",
+    "https://kubernetes.io/docs/tasks/manage-kubernetes-objects/kustomization/",
+    "https://docs.docker.com/build/ci/github-actions/",
+    "https://docs.docker.com/build/ci/github-actions/cache/",
+    "https://docs.docker.com/build/ci/github-actions/multi-platform/"
+  ],
+  "body_es": "La gestión declarativa describe el estado deseado en ficheros de configuración, normalmente guardados en Git, y deja que `kubectl apply` calcule los cambios. Con `kubectl apply -f <directorio>` se crean los objetos que faltan y se actualizan los existentes; además, apply guarda el contenido del fichero en la anotación `kubectl.kubernetes.io/last-applied-configuration`. Con esa anotación, el fichero y el objeto vivo, apply envía un parche: borra los campos que estaban en la última configuración aplicada y ya no están en el fichero, y fija los que difieren del objeto vivo. Antes de aplicar, `kubectl diff -f` muestra qué cambiaría.\n\nLos comandos imperativos (`run`, `scale`, `label`) actúan sobre el objeto vivo. La configuración imperativa (`create -f`, `replace -f`) usa ficheros, pero `replace` sustituye el objeto: lo que otro escritor haya cambiado y no esté en el fichero se pierde. Por eso, cuando hay varios escritores, se usa apply. La regla general es un solo método por objeto; el borrado imperativo sí es compatible.\n\nKustomize permite variar la configuración sin duplicar YAML. Una base es un directorio con un `kustomization.yaml`; un overlay lo referencia y añade campos como `namePrefix` o `images`. Un ejemplo: `dev/kustomization.yaml` con `resources: [../base]` y `namePrefix: dev-`. Se previsualiza con `kubectl kustomize dev/` y se aplica con `kubectl apply -k dev/`.\n\nEn CI con GitHub Actions, el workflow de Docker usa `docker/metadata-action` para generar etiquetas, `docker/build-push-action` para construir y `platforms: linux/amd64,linux/arm64` para varias arquitecturas. En pull requests no se inicia sesión ni se publica; la caché se exporta con `cache-to`.",
+  "body_en": "Declarative management describes the desired state in configuration files, usually stored in Git, and lets `kubectl apply` work out the changes. With `kubectl apply -f <directory>` the missing objects are created and the existing ones are updated; apply also stores the file's content in the `kubectl.kubernetes.io/last-applied-configuration` annotation. Using that annotation, the file and the live object, apply sends a patch: it deletes the fields that were in the last applied configuration and are no longer in the file, and sets those that differ from the live object. Before applying, `kubectl diff -f` shows what would change.\n\nImperative commands (`run`, `scale`, `label`) act on the live object. Imperative configuration (`create -f`, `replace -f`) uses files, but `replace` overwrites the object: whatever another writer changed that is not in the file is lost. That is why apply is used when there are several writers. The general rule is one method per object; imperative deletion is compatible, though.\n\nKustomize lets you vary configuration without duplicating YAML. A base is a directory with a `kustomization.yaml`; an overlay references it and adds fields such as `namePrefix` or `images`. For example: `dev/kustomization.yaml` with `resources: [../base]` and `namePrefix: dev-`. You preview it with `kubectl kustomize dev/` and apply it with `kubectl apply -k dev/`.\n\nIn CI with GitHub Actions, the Docker workflow uses `docker/metadata-action` to generate tags, `docker/build-push-action` to build, and `platforms: linux/amd64,linux/arm64` for several architectures. On pull requests it neither signs in nor pushes; the cache is exported with `cache-to`.",
+  "source": "https://kubernetes.io/docs/tasks/manage-kubernetes-objects/declarative-config/",
+  "language": "shell",
+  "executable": false,
+  "example_code": "cat <<EOF > kustomization.yaml\nnamePrefix: dev-\nresources:\n- deployment.yaml\nEOF\n\nkubectl apply -k ./\nkubectl delete -k ./",
+  "example_output": "deployment.apps/dev-web created\ndeployment.apps \"dev-web\" deleted"
+}
