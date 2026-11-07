@@ -25,6 +25,78 @@
       "source": "AWS — Evaluate the performance of Amazon Bedrock resources (https://docs.aws.amazon.com/bedrock/latest/userguide/evaluation.html)"
     },
     {
+      "id": "q430107_r001",
+      "skill_id": "sk430107",
+      "type": "multiple_choice",
+      "pool": "simulacro",
+      "question_es": "Un modelo de aprendizaje profundo está dividido en etapas repartidas entre varias GPU. El perfilado muestra que cada etapa permanece inactiva hasta recibir la salida de la anterior. ¿Qué técnica reduce ese tiempo muerto?",
+      "question_en": "A deep learning model is divided into stages spread across several GPUs. Profiling shows that each stage sits idle until it receives the output of the previous one. Which technique reduces this dead time?",
+      "options_es": [
+        "Dividir el conjunto de datos entre dispositivos que conservan una copia completa del modelo",
+        "Aumentar el tamaño del mini-lote para que cada dispositivo haga menos actualizaciones de gradiente",
+        "Programar los micro-lotes para que cada etapa procese muestras distintas al mismo tiempo",
+        "Pasar a un tipo de instancia mayor para evitar particionar el modelo entre dispositivos"
+      ],
+      "options_en": [
+        "Split the dataset across devices that each keep a complete copy of the model",
+        "Enlarge the mini-batch so each device performs fewer gradient updates",
+        "Schedule micro-batches so each stage handles different samples concurrently",
+        "Move to a larger instance type so the model no longer needs partitioning"
+      ],
+      "correct_index": 2,
+      "explanation_es": "El pipelining es la técnica que, dentro del paralelismo de modelo, evita la pérdida de rendimiento del cómputo secuencial: las GPU trabajan a la vez, cada una con muestras distintas. Repartir los datos entre copias completas del modelo no ataca la espera entre etapas de un modelo ya particionado. Cambiar el tamaño del mini-lote tampoco elimina la dependencia secuencial, y una instancia mayor solo evita el particionado, que es justo la situación de partida.",
+      "explanation_en": "Pipelining is the technique that, within model parallelism, removes the performance loss of sequential computation: the GPUs work at the same time, each on different samples. Splitting the data across full model copies does not address the waiting between stages of an already partitioned model. Changing the mini-batch size does not remove the sequential dependency either, and a larger instance merely avoids partitioning, which is not the situation described.",
+      "source": "AWS — Distributed training in Amazon SageMaker AI (https://docs.aws.amazon.com/sagemaker/latest/dg/distributed-training.html)"
+    },
+    {
+      "id": "q430110_r001",
+      "skill_id": "sk430110",
+      "type": "multiple_choice",
+      "pool": "simulacro",
+      "question_es": "Un equipo ya ha dejado que SageMaker Autopilot encuentre el mejor candidato para su problema y ahora quiere que aplicaciones externas reciban predicciones de ese modelo. ¿Qué ofrece Autopilot una vez identificado el mejor modelo?",
+      "question_en": "A team has let SageMaker Autopilot find the best candidate for its problem and now wants external applications to receive predictions from that model. What does Autopilot offer once it has identified the best model?",
+      "options_es": [
+        "Solo entrega un informe en PDF y exige empaquetar el modelo en un contenedor propio para poder servirlo.",
+        "Reentrena el modelo con cada petición recibida, por lo que no necesita ningún endpoint permanente.",
+        "Lo guarda en un repositorio privado y obliga a cada aplicación a cargar los artefactos en su propio código.",
+        "Ofrece desplegarlo de forma automática, con los artefactos del modelo y un endpoint que expone una API."
+      ],
+      "options_en": [
+        "It only produces a PDF report and requires the team to package the model in its own container to serve it.",
+        "It retrains the model on every incoming request, so no permanent endpoint is needed.",
+        "It stores the model in a private repository and makes every application load the artifacts in its own code.",
+        "It offers to deploy the model automatically, with its artifacts and an endpoint that exposes an API."
+      ],
+      "correct_index": 3,
+      "explanation_es": "Tras identificar el mejor modelo, Autopilot permite desplegarlo de forma automática: genera los artefactos y un endpoint con una API a la que las aplicaciones externas envían datos y de la que reciben predicciones. Las otras opciones obligan a empaquetar o cargar el modelo a mano, o inventan un reentrenamiento por petición, y nada de eso aparece entre las tareas que automatiza el servicio.",
+      "explanation_en": "After identifying the best model, Autopilot can deploy it automatically: it generates the artifacts and an endpoint with an API to which external applications send data and from which they get predictions. The other options force manual packaging or loading of the model, or invent per-request retraining, and none of that appears among the tasks the service automates.",
+      "source": "AWS — SageMaker Autopilot (https://docs.aws.amazon.com/sagemaker/latest/dg/autopilot-automate-model-development.html)"
+    },
+    {
+      "id": "q430108_r001",
+      "skill_id": "sk430108",
+      "type": "multiple_choice",
+      "pool": "simulacro",
+      "question_es": "Un ingeniero de ML crea un trabajo de ajuste de SageMaker con arranque en caliente y nota que tarda más en comenzar que un trabajo de ajuste estándar. ¿Cuál es la causa?",
+      "question_en": "An ML engineer creates a SageMaker tuning job with warm start and notices that it takes longer to begin than a standard tuning job. What is the cause?",
+      "options_es": [
+        "Repite cada trabajo de entrenamiento padre antes de lanzar el propio",
+        "Debe cargar los resultados de los trabajos padre antes de empezar",
+        "Calcula primero todas las combinaciones categóricas distintas",
+        "Espera a que haya capacidad Spot disponible para los trabajos padre"
+      ],
+      "options_en": [
+        "It repeats each parent training job before launching its own",
+        "It has to load earlier parent job outcomes before beginning",
+        "It first computes every distinct categorical combination",
+        "It waits until Spot capacity becomes available for the parents"
+      ],
+      "correct_index": 1,
+      "explanation_es": "Un trabajo con arranque en caliente se apoya en lo aprendido por sus trabajos padre, así que debe cargar esa información antes de poder iniciar, y por eso tarda más en arrancar. Las páginas no indican que se vuelvan a ejecutar los entrenamientos padre, que el arranque en caliente calcule combinaciones categóricas (eso corresponde a la búsqueda en cuadrícula) ni que dependa de capacidad Spot.",
+      "explanation_en": "A warm start job builds on what its parent jobs learned, so it must load that information before it can begin, which is why it starts more slowly. The pages do not say that parent trainings are rerun, that warm start enumerates categorical combinations (that belongs to grid search), or that it depends on Spot capacity.",
+      "source": "AWS — Run a Warm Start Hyperparameter Tuning Job (https://docs.aws.amazon.com/sagemaker/latest/dg/automatic-model-tuning-warm-start.html)"
+    },
+    {
       "id": "q430106_r001",
       "skill_id": "sk430106",
       "type": "multiple_choice",
@@ -47,6 +119,54 @@
       "explanation_es": "Aplanar convierte cada valor de la serie en su propia columna, y el número de columnas de un conjunto de datos no puede cambiar. Por eso las series deben estandarizarse a la misma longitud antes de aplanarlas. Las otras opciones inventan requisitos de frecuencia o de tipo, o suponen que el conjunto puede añadir columnas por fila, lo cual contradice la fuente.",
       "explanation_en": "Flattening turns every value of the series into its own column, and the number of columns in a dataset cannot change. That is why the series have to be standardized to one length before flattening. The other options invent frequency or type requirements, or assume the dataset can grow columns per row, which contradicts the source.",
       "source": "AWS — Transform Data (https://docs.aws.amazon.com/sagemaker/latest/dg/data-wrangler-transform.html)"
+    },
+    {
+      "id": "q430109_r001",
+      "skill_id": "sk430109",
+      "type": "multiple_choice",
+      "pool": "simulacro",
+      "question_es": "Un equipo de ingeniería de ML clasifica transacciones donde una clase supera con mucho a la otra, y quiere una métrica de exactitud que no se infle por el peso de la clase mayoritaria. ¿Qué métrica objetivo de Autopilot encaja mejor?",
+      "question_en": "An ML engineering team classifies transactions where one class vastly outnumbers the other, and it wants an accuracy measure that the majority class cannot inflate. Which Autopilot objective metric fits best?",
+      "options_es": [
+        "Accuracy, que divide los aciertos entre el total de elementos que se clasificaron",
+        "BalancedAccuracy, que normaliza los aciertos de cada clase según su tamaño",
+        "Log loss, que juzga la calidad de las probabilidades predichas",
+        "R2, que mide cuánta varianza del objetivo logra explicar el modelo"
+      ],
+      "options_en": [
+        "Accuracy, which divides correct predictions by the total number of classified items",
+        "BalancedAccuracy, which normalizes outcomes by each class's size",
+        "Log loss, which judges the quality of predicted probabilities",
+        "R2, which measures how much target variance the model explains"
+      ],
+      "correct_index": 1,
+      "explanation_es": "BalancedAccuracy normaliza los verdaderos positivos y los verdaderos negativos por el número de positivos y de negativos, así que la clase abundante no domina el resultado en conjuntos desbalanceados. Accuracy es un simple cociente de aciertos sobre el total, por lo que la clase mayoritaria pesa más. Log loss evalúa las probabilidades de salida, no la exactitud de las clases, y R2 es una métrica de regresión.",
+      "explanation_en": "BalancedAccuracy normalizes true positives and true negatives by the number of positives and negatives, so the abundant class does not dominate the result on imbalanced data. Plain Accuracy is just correct predictions over the total, so the majority class carries more weight. Log loss evaluates output probabilities rather than class accuracy, and R2 is a regression metric.",
+      "source": "AWS — Metrics and validation (https://docs.aws.amazon.com/sagemaker/latest/dg/autopilot-metrics-validation.html)"
+    },
+    {
+      "id": "q430106_r002",
+      "skill_id": "sk430106",
+      "type": "multiple_choice",
+      "pool": "simulacro",
+      "question_es": "Un equipo ingesta en un grupo de características de SageMaker Feature Store un registro con un identificador que ya existe, pero cuya marca de tiempo del evento es anterior a la del registro guardado. ¿Qué contiene cada almacén después?",
+      "question_en": "A team ingests a record into a SageMaker Feature Store feature group using an identifier that already exists, but its event time is earlier than the stored record's. What does each store hold afterward?",
+      "options_es": [
+        "El almacén en línea mantiene el registro con fecha más reciente y el almacén sin conexión retiene los dos",
+        "Ambos almacenes sustituyen el registro existente por el recién llegado y descartan el que había antes",
+        "El almacén en línea retiene los dos registros, mientras que el almacén sin conexión solo conserva el más reciente",
+        "Ambos almacenes rechazan el registro nuevo, porque la ingesta exige una fecha posterior a la guardada"
+      ],
+      "options_en": [
+        "The online store keeps the record with the latest event time, and the offline store retains both",
+        "Both stores replace the existing record with the incoming one and discard the earlier version",
+        "The online store retains both records, whereas the offline store only keeps the single most recent one",
+        "Both stores reject the incoming record, since ingestion requires a later event time than stored"
+      ],
+      "correct_index": 0,
+      "explanation_es": "El almacén en línea está pensado para consultas en tiempo real y solo guarda el registro con la marca de tiempo más reciente, así que el registro más antiguo no desplaza al existente. El almacén sin conexión funciona como historial y conserva todos los registros, por lo que contiene ambos. Las otras opciones invierten los papeles de los almacenes, suponen que se sobrescribe todo o inventan un rechazo de la ingesta que las páginas no mencionan.",
+      "explanation_en": "The online store serves real-time lookups and keeps only the record with the most recent event time, so the older incoming record does not displace the existing one. The offline store works as a historical lookup and keeps every record, so it holds both. The other options swap the roles of the stores, assume everything is overwritten, or invent a rejection of the ingestion that the pages never mention.",
+      "source": "AWS — Feature Store concepts (https://docs.aws.amazon.com/sagemaker/latest/dg/feature-store-concepts.html)"
     }
   ]
 }
