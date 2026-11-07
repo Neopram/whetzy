@@ -1,0 +1,14 @@
+{
+  "id": "l150108",
+  "skill_id": "sk150108",
+  "title_es": "Dos formas de dar otro nombre a un archivo",
+  "title_en": "Two ways to give a file another name",
+  "language": "shell",
+  "body_es": "Un enlace simbólico es un archivo especial que guarda la ruta de otro. En `ls -l` aparece con una `l` al principio y con el aspecto `nombre -> destino`. Se crea con `ln -s destino enlace` y `readlink enlace` imprime el destino al que apunta.\n\nSu uso clásico son las versiones: instalas `foo-2.6` y creas un enlace `foo` que apunta a él. Los programas siempre abren `foo`. Cuando llega `foo-2.7`, solo cambias el enlace con `ln -sf foo-2.7 foo`, y si la versión nueva falla, lo devuelves a la anterior. Las dos versiones siguen en el disco.\n\nExiste un segundo tipo, el enlace duro, que se crea con `ln` sin `-s`. También da varios nombres a un mismo archivo, pero de otra manera: no guarda una ruta, así que no se rompe al borrar el nombre original. Un enlace simbólico sí queda roto si desaparece su destino. Un destino relativo se interpreta desde la carpeta del enlace, no desde donde estás tú.",
+  "body_en": "A symbolic link is a special file that stores the path of another one. In `ls -l` it shows up with a leading `l` and looks like `name -> target`. You create it with `ln -s target link`, and `readlink link` prints the target it points to.\n\nThe classic use is versioning: you install `foo-2.6` and create a link `foo` pointing to it. Programs always open `foo`. When `foo-2.7` arrives, you only change the link with `ln -sf foo-2.7 foo`, and if the new version fails, you point it back to the old one. Both versions stay on disk.\n\nThere is a second kind, the hard link, created with `ln` without `-s`. It also gives one file several names, but in a different way: it does not store a path, so it does not break when the original name is removed. A symbolic link does end up broken if its target disappears. A relative target is read from the link's own directory, not from where you are standing.",
+  "example_code": "echo v2.6 > foo-2.6\necho v2.7 > foo-2.7\nln -s foo-2.6 foo\ncat foo\nln -sf foo-2.7 foo\ncat foo\nreadlink foo",
+  "example_output": "v2.6\nv2.7\nfoo-2.7",
+  "source": "tldr-pages (readlink) — https://github.com/tldr-pages/tldr/blob/main/pages/common/readlink.md",
+  "order": 1,
+  "executable": false
+}

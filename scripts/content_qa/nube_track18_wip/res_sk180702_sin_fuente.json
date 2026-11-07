@@ -1,0 +1,449 @@
+[
+ {
+  "skill": "sk180702",
+  "written": 12,
+  "twins": [],
+  "verdicts": [
+   {
+    "n": 1,
+    "twin": false,
+    "note": "Sin gemela: track18 solo tiene 2 preguntas de Job/CronJob (q180302008/009, definiciones) y no hay CERT de Kubernetes."
+   },
+   {
+    "n": 2,
+    "twin": false,
+    "note": "concurrencyPolicy no aparece en track18 ni en CERT."
+   },
+   {
+    "n": 3,
+    "twin": false,
+    "note": "backoffLimit/activeDeadlineSeconds no aparecen en track18 ni CERT."
+   },
+   {
+    "n": 4,
+    "twin": false,
+    "note": "ttlSecondsAfterFinished no aparece; los TTL de CERT son de S3/Route53/Bedrock."
+   },
+   {
+    "n": 5,
+    "twin": false,
+    "note": "restartPolicy de Job no está cubierto en track18 ni CERT."
+   },
+   {
+    "n": 6,
+    "twin": false,
+    "note": "Indexed Job / JOB_COMPLETION_INDEX no aparece en el banco."
+   },
+   {
+    "n": 7,
+    "twin": false,
+    "note": "backoffLimitPerIndex no aparece; distinta de la nueva 3 (otra clave)."
+   },
+   {
+    "n": 8,
+    "twin": false,
+    "note": "completions/parallelism no aparece en track18 ni CERT; distinta de las nuevas 6 y 7."
+   },
+   {
+    "n": 9,
+    "twin": false,
+    "note": "suspend de CronJob no está en el banco; distinta de la nueva 10."
+   },
+   {
+    "n": 10,
+    "twin": false,
+    "note": "Cambio del jobTemplate no está en el banco; distinta de la nueva 9."
+   },
+   {
+    "n": 11,
+    "twin": false,
+    "note": "podFailurePolicy no aparece; ttlSecondsAfterFinished/backoffLimit son otras claves."
+   },
+   {
+    "n": 12,
+    "twin": false,
+    "note": "timeZone/CRON_TZ de CronJob no aparece en track18 ni CERT."
+   }
+  ],
+  "review": {
+   "items": [
+    {
+     "ref": "q1",
+     "defects": [
+      {
+       "label": "Correcta la más larga en ES",
+       "kind": "minor",
+       "note": "En ES la opción correcta (88 car.) es la más larga por 1 carácter frente a la D (87)."
+      }
+     ]
+    },
+    {
+     "ref": "q2",
+     "defects": [
+      {
+       "label": "Distractor débil",
+       "kind": "minor",
+       "note": "«Suspend» no es un valor de concurrencyPolicy (es otro campo, spec.suspend); se descarta sin leer nada."
+      }
+     ]
+    },
+    {
+     "ref": "q3",
+     "defects": []
+    },
+    {
+     "ref": "q4",
+     "defects": []
+    },
+    {
+     "ref": "q5",
+     "defects": []
+    },
+    {
+     "ref": "q6",
+     "defects": []
+    },
+    {
+     "ref": "q7",
+     "defects": []
+    },
+    {
+     "ref": "q8",
+     "defects": []
+    },
+    {
+     "ref": "q9",
+     "defects": []
+    },
+    {
+     "ref": "q10",
+     "defects": [
+      {
+       "label": "Correcta la más larga en ES",
+       "kind": "minor",
+       "note": "En ES la opción C (69 car.) es la más larga de las cuatro, aunque por poco."
+      }
+     ]
+    },
+    {
+     "ref": "q11",
+     "defects": []
+    },
+    {
+     "ref": "q12",
+     "defects": []
+    },
+    {
+     "ref": "lesson",
+     "defects": []
+    },
+    {
+     "ref": "term",
+     "defects": []
+    }
+   ]
+  },
+  "fixed": {
+   "questions": [
+    {
+     "n": 1,
+     "correct_index": 2,
+     "scenario": true,
+     "question_es": "Un CronJob crea un Job cada minuto desde las 08:30 y no define startingDeadlineSeconds. El controlador estuvo caído de 08:29 a 10:21 (más de 100 ejecuciones perdidas). ¿Qué ocurre cuando vuelve?",
+     "question_en": "A CronJob creates a Job every minute starting at 08:30 and sets no startingDeadlineSeconds. The controller was down from 08:29 to 10:21 (over 100 missed runs). What happens when it comes back?",
+     "options_es": [
+      "Lanza todos los Jobs perdidos en orden hasta que el CronJob se pone al día",
+      "El CronJob queda suspendido y hay que recrearlo para que siga funcionando",
+      "Avisa con TooManyMissedTimes y arranca solo un Job, el de la última perdida",
+      "Descarta lo perdido y ya no vuelve a crear Jobs hasta reiniciar el controlador"
+     ],
+     "options_en": [
+      "It launches every missed Job in order until the CronJob has caught up",
+      "The CronJob is suspended and must be recreated for it to keep running",
+      "It warns with TooManyMissedTimes and starts one Job for the latest missed run",
+      "It drops the missed runs and creates no more Jobs until the controller restarts"
+     ],
+     "explanation_es": "Con más de 100 ejecuciones perdidas, el controlador registra el aviso y aun así inicia un Job para la más reciente; las anteriores nunca se arrancan. El CronJob sigue funcionando con normalidad.",
+     "explanation_en": "[redactado: tramo de >=9 palabras de la fuente]",
+     "frag_id": "ku919f5794"
+    },
+    {
+     "n": 2,
+     "correct_index": 0,
+     "scenario": true,
+     "question_es": "Un CronJob genera un informe cada hora, pero a veces una ejecución se cuelga y dura más de una hora. El equipo quiere que la ejecución nueva sustituya a la que sigue en marcha. ¿Qué ajuste del CronJob encaja?",
+     "question_en": "A CronJob builds a report every hour, but sometimes a run hangs and lasts over an hour. The team wants the new run to take the place of the one still running. Which CronJob setting fits?",
+     "options_es": [
+      "Replace, que sustituye el Job que sigue en curso por uno nuevo cuando toca",
+      "Forbid, que omite la ejecución nueva mientras la anterior siga sin terminar",
+      "Allow, que lanza la ejecución nueva y deja la anterior corriendo en paralelo",
+      "startingDeadlineSeconds, que descarta la ejecución si llega con retraso"
+     ],
+     "options_en": [
+      "Replace, which swaps the running Job for a new one when the time comes",
+      "Forbid, which skips the new run while the previous one has not finished",
+      "Allow, which starts the new run and leaves the old one running alongside",
+      "startingDeadlineSeconds, which drops any run that starts too late"
+     ],
+     "explanation_es": "Replace es la política que cambia el Job aún activo por uno nuevo. Forbid haría justo lo contrario: conservar el viejo y saltarse el nuevo.",
+     "explanation_en": "Replace is the policy that swaps the still-active Job for a new one. Forbid does the opposite: it keeps the old one and skips the new one.",
+     "frag_id": "ku6fb46b98"
+    },
+    {
+     "n": 3,
+     "correct_index": 3,
+     "scenario": true,
+     "question_es": "Un Job tiene backoffLimit: 5 y activeDeadlineSeconds: 100. Sus Pods fallan sin parar y a los 100 s solo se han gastado 2 reintentos. ¿Qué pasa?",
+     "question_en": "A Job has backoffLimit: 5 and activeDeadlineSeconds: 100. Its Pods keep failing and after 100 s only 2 retries have been used. What happens?",
+     "options_es": [
+      "El Job sigue creando Pods hasta agotar los 5 reintentos y entonces falla",
+      "El Job se pausa a los 100 s y se reanuda cuando alguien lo desuspende",
+      "Los Pods en marcha acaban sus reintentos y el Job se marca como Complete",
+      "Los Pods se terminan y el Job pasa a Failed con motivo DeadlineExceeded"
+     ],
+     "options_en": [
+      "The Job keeps creating Pods until all 5 retries are used and then fails",
+      "The Job pauses at 100 s and resumes once someone unsuspends it",
+      "The running Pods finish their retries and the Job is marked Complete",
+      "The Pods are terminated and the Job turns Failed with DeadlineExceeded"
+     ],
+     "explanation_es": "activeDeadlineSeconds tiene prioridad sobre backoffLimit: al llegar al límite de tiempo se terminan los Pods y el Job queda Failed aunque sobren reintentos.",
+     "explanation_en": "activeDeadlineSeconds takes precedence over backoffLimit: at the time limit the Pods are terminated and the Job is Failed even with retries left.",
+     "frag_id": "kucd0043f4"
+    },
+    {
+     "n": 4,
+     "correct_index": 1,
+     "scenario": true,
+     "question_es": "Un ingeniero crea un Job con ttlSecondsAfterFinished: 0 y planea revisar los logs de sus Pods una hora después de que termine. ¿Qué encontrará?",
+     "question_en": "An engineer creates a Job with ttlSecondsAfterFinished: 0 and plans to check its Pods' logs an hour after it finishes. What will they find?",
+     "options_es": [
+      "El Job y sus Pods siguen ahí hasta que alguien los borre con kubectl",
+      "El Job ya es apto para borrarse nada más terminar, y sus Pods caen con él",
+      "Los Pods se conservan una hora y luego se eliminan junto con el Job",
+      "El valor 0 desactiva la limpieza, así que todo se conserva indefinidamente"
+     ],
+     "options_en": [
+      "The Job and its Pods stay around until someone deletes them with kubectl",
+      "The Job is eligible for deletion once it finishes, and its Pods go too",
+      "The Pods are kept for an hour and then removed together with the Job",
+      "The value 0 turns cleanup off, so everything is kept indefinitely"
+     ],
+     "explanation_es": "Con 0 el Job puede borrarse automáticamente en cuanto termina, en cascada con sus Pods. Es dejar el campo sin definir lo que evita la limpieza por TTL.",
+     "explanation_en": "With 0 the Job can be deleted automatically as soon as it finishes, cascading to its Pods. Leaving the field unset is what avoids TTL cleanup.",
+     "frag_id": "ku97916b6e"
+    },
+    {
+     "n": 5,
+     "correct_index": 3,
+     "scenario": true,
+     "question_es": "Un Job usa restartPolicy: OnFailure y el proceso de su contenedor sale con un código distinto de cero. ¿Cómo se reintenta?",
+     "question_en": "A Job uses restartPolicy: OnFailure and its container process exits with a non-zero code. How is the retry done?",
+     "options_es": [
+      "El Job borra el Pod y crea uno nuevo en otro nodo distinto",
+      "El Job se marca como Failed sin ningún reintento adicional",
+      "El Pod pasa a Succeeded porque OnFailure ignora los códigos de salida",
+      "El Pod sigue en el nodo y el contenedor se vuelve a ejecutar allí"
+     ],
+     "options_en": [
+      "The Job deletes the Pod and creates a new one on a different node",
+      "The Job is marked Failed with no additional retry attempts",
+      "The Pod becomes Succeeded because OnFailure ignores exit codes",
+      "The Pod stays on the node and the container is run again there"
+     ],
+     "explanation_es": "Con OnFailure el reinicio es local: el Pod permanece y el contenedor se relanza. Con Never, en cambio, el fallo del Pod hace que el Job cree un Pod nuevo.",
+     "explanation_en": "With OnFailure the restart is local: the Pod stays and the container is re-run. With Never, a failed Pod makes the Job create a new Pod instead.",
+     "frag_id": "ku547ac5f9"
+    },
+    {
+     "n": 6,
+     "correct_index": 1,
+     "scenario": true,
+     "question_es": "Un Job Indexed con completions: 5 reparte datos en 5 particiones. ¿Cómo sabe el código de cada contenedor qué partición le toca?",
+     "question_en": "An Indexed Job with completions: 5 splits data into 5 partitions. How does each container's code know which partition is its own?",
+     "options_es": [
+      "Lee el índice del nombre del nodo donde se programó el Pod",
+      "Lee la variable de entorno JOB_COMPLETION_INDEX que define el Job",
+      "Consulta la API para ver cuántos Pods han terminado ya antes que él",
+      "Recibe el índice por la cola de trabajo que el Job crea automáticamente"
+     ],
+     "options_en": [
+      "It reads the index from the name of the node the Pod was scheduled on",
+      "It reads the JOB_COMPLETION_INDEX environment variable set by the Job",
+      "It queries the API to see how many Pods have already finished before it",
+      "It gets the index from the work queue the Job creates automatically"
+     ],
+     "explanation_es": "Cada Pod de un Job Indexed recibe un índice de 0 a completions-1, disponible dentro del contenedor en JOB_COMPLETION_INDEX, además de anotación, etiqueta y hostname.",
+     "explanation_en": "Each Pod of an Indexed Job gets an index from 0 to completions-1, available inside the container as JOB_COMPLETION_INDEX, plus an annotation, label and hostname.",
+     "frag_id": "ku6e4b79a9"
+    },
+    {
+     "n": 7,
+     "correct_index": 2,
+     "scenario": true,
+     "question_es": "Un Job Indexed de 10 índices usa backoffLimitPerIndex. Al terminar, 7 índices han ido bien y 3 han agotado sus reintentos. ¿Cuál es el estado del Job?",
+     "question_en": "An Indexed Job with 10 indexes uses backoffLimitPerIndex. When done, 7 indexes succeeded and 3 used up their retries. What is the Job's state?",
+     "options_es": [
+      "Complete, porque la mayoría de los índices acabó con éxito",
+      "Complete, pero con los 3 índices fallidos anotados como advertencia",
+      "Failed, aunque casi todos los índices se hayan procesado bien",
+      "Suspended, a la espera de que alguien reintente los índices fallidos"
+     ],
+     "options_en": [
+      "Complete, since the large majority of the indexes ended up successful",
+      "Complete, but the 3 failed indexes are recorded as a warning",
+      "Failed, even though nearly all of the indexes were handled fine",
+      "Suspended, waiting for someone to retry the 3 failed indexes"
+     ],
+     "explanation_es": "Si al menos un índice falla, el Job se marca Failed al acabar todos, por muchos que hayan tenido éxito. Los índices fallidos quedan en status.failedIndexes.",
+     "explanation_en": "If at least one index fails, the Job is marked Failed once all finish, however many succeeded. The failed ones are listed in status.failedIndexes.",
+     "frag_id": "ku429d453e"
+    },
+    {
+     "n": 8,
+     "correct_index": 1,
+     "scenario": true,
+     "question_es": "Un Job tiene completions: 3 y parallelism: 10, sin colas ni más ajustes. ¿Cuántos Pods corren a la vez como máximo?",
+     "question_en": "A Job has completions: 3 and parallelism: 10, with no queues or other settings. How many Pods run at once at most?",
+     "options_es": [
+      "Diez, porque parallelism fija siempre el número exacto de Pods a la vez",
+      "Tres, porque no superan las finalizaciones que aún faltan por lograr",
+      "Uno, porque los Jobs con completions arrancan sus Pods en serie",
+      "Trece, porque se suman ambos valores mientras haya capacidad"
+     ],
+     "options_en": [
+      "Ten, since parallelism always sets the exact number of Pods at a time",
+      "Three, since they never exceed the completions still pending",
+      "One, since Jobs with completions start their Pods in sequence",
+      "Thirteen, since both values add up while there is capacity"
+     ],
+     "explanation_es": "En un Job de recuento fijo, el paralelismo real no supera las finalizaciones pendientes, así que el valor 10 se ignora en la práctica.",
+     "explanation_en": "In a fixed completion count Job, actual parallelism cannot exceed the remaining completions, so the value 10 is effectively ignored.",
+     "frag_id": "kud265751e"
+    },
+    {
+     "n": 9,
+     "correct_index": 3,
+     "scenario": true,
+     "question_es": "Una persona pone .spec.suspend: true en un CronJob mientras uno de sus Jobs lleva diez minutos ejecutándose. ¿Qué pasa con ese Job?",
+     "question_en": "Someone sets .spec.suspend: true on a CronJob while one of its Jobs has been running for ten minutes. What happens to that Job?",
+     "options_es": [
+      "Se termina enseguida con SIGTERM y cuenta como un Job fallido",
+      "Queda pausado hasta que alguien reactive el CronJob de nuevo",
+      "Se sustituye por una copia nueva que se ejecuta con la plantilla vigente",
+      "Sigue ejecutándose: la suspensión no afecta a los Jobs ya iniciados"
+     ],
+     "options_en": [
+      "It is stopped right away with SIGTERM and counts as a failed Job",
+      "It is paused until someone turns the CronJob back on again",
+      "It is replaced by a fresh copy that runs with the current template",
+      "It keeps running, as suspension leaves already started Jobs alone"
+     ],
+     "explanation_es": "El campo suspend del CronJob solo frena las ejecuciones futuras; los Jobs que ya se habían iniciado continúan hasta terminar.",
+     "explanation_en": "The CronJob's suspend field only holds back future runs; Jobs that had already started carry on until they finish.",
+     "frag_id": "ku4b93796a"
+    },
+    {
+     "n": 10,
+     "correct_index": 2,
+     "scenario": true,
+     "question_es": "Un equipo edita la imagen del contenedor en el jobTemplate de un CronJob mientras un Job anterior sigue en marcha. ¿Qué efecto tiene el cambio?",
+     "question_en": "A team edits the container image in a CronJob's jobTemplate while an earlier Job is still running. What effect does the change have?",
+     "options_es": [
+      "El Job en marcha se reinicia con la imagen nueva en cuanto se guarda",
+      "Los Pods del Job activo se actualizan uno a uno con rolling update",
+      "Solo afecta a los Jobs que empiecen después; el activo sigue igual",
+      "El CronJob rechaza la edición hasta que no quede ningún Job activo"
+     ],
+     "options_en": [
+      "The running Job restarts with the new image as soon as the change is saved",
+      "The active Job's Pods are updated one by one with a rolling update",
+      "It only affects Jobs that start afterwards; the running Job is unchanged",
+      "The CronJob rejects the edit until there is no Job left running"
+     ],
+     "explanation_es": "El CronJob es una plantilla para Jobs nuevos y no modifica los existentes, aunque sigan ejecutándose.",
+     "explanation_en": "A CronJob is a template for new Jobs and does not update existing ones, even while they are still running.",
+     "frag_id": "kua909754e"
+    },
+    {
+     "n": 11,
+     "correct_index": 1,
+     "scenario": true,
+     "question_es": "Un Job sale con código 42 cuando hay un bug de software que ningún reintento arreglará, pero sigue reintentando hasta agotar backoffLimit. ¿Qué mecanismo permite cortarlo al instante?",
+     "question_en": "A Job exits with code 42 on a software bug no retry will fix, yet it keeps retrying until backoffLimit runs out. Which mechanism lets you stop it right away?",
+     "options_es": [
+      "Subir ttlSecondsAfterFinished para que el Job se elimine antes de tiempo",
+      "Un podFailurePolicy con una regla FailJob para ese código de salida",
+      "Añadir concurrencyPolicy: Forbid dentro de la plantilla del Job",
+      "Cambiar restartPolicy a Always para que el contenedor se reinicie"
+     ],
+     "options_en": [
+      "Raising ttlSecondsAfterFinished so the Job is deleted ahead of time",
+      "A podFailurePolicy with a FailJob action rule for that exit code",
+      "Adding concurrencyPolicy: Forbid inside the Job's template",
+      "Changing restartPolicy to Always so the container restarts"
+     ],
+     "explanation_es": "El Pod failure policy permite terminar el Job al detectar un código concreto, evitando reintentos innecesarios ante un fallo no recuperable.",
+     "explanation_en": "A Pod failure policy lets the Job terminate on a specific exit code, avoiding unnecessary retries on a non-retriable failure.",
+     "frag_id": "ku556ff224"
+    },
+    {
+     "n": 12,
+     "correct_index": 1,
+     "scenario": true,
+     "question_es": "Un CronJob usa la schedule \"CRON_TZ=Europe/Madrid 0 3 * * *\" para correr a las 3:00 hora de Madrid. ¿Qué ocurre al aplicarlo?",
+     "question_en": "A CronJob uses the schedule \"CRON_TZ=Europe/Madrid 0 3 * * *\" to run at 3:00 Madrid time. What happens when it is applied?",
+     "options_es": [
+      "Funciona y aplica la zona horaria de Madrid tal como quería el equipo",
+      "Kubernetes lo rechaza con un error de validación; se usa timeZone",
+      "Se crea, pero la parte CRON_TZ se ignora y corre en la hora local",
+      "Se crea y avisa con un evento de que la zona no está soportada"
+     ],
+     "options_en": [
+      "It works and applies the Madrid time zone, as the team had intended",
+      "Kubernetes rejects it with a validation error; .spec.timeZone is needed",
+      "It is created, but the CRON_TZ part is ignored and it runs in local time",
+      "It is created and raises an event saying the zone is not supported"
+     ],
+     "explanation_es": "CRON_TZ y TZ dentro de schedule no están soportados y provocan un error de validación; la zona se indica en el campo timeZone.",
+     "explanation_en": "CRON_TZ and TZ inside schedule are unsupported and cause a validation error; the zone goes in the timeZone field.",
+     "frag_id": "kuf479d959"
+    }
+   ],
+   "lesson": {
+    "title_es": "Jobs y CronJobs",
+    "title_en": "Jobs and CronJobs",
+    "body_es": "Un Job crea uno o más Pods y los reintenta hasta que un número fijado de ellos termina con éxito. Su plantilla de Pod solo admite restartPolicy Never u OnFailure. Con OnFailure el contenedor se relanza en el mismo nodo; con Never, un fallo hace que el Job cree un Pod nuevo. Cada fallo cuenta contra backoffLimit, con esperas exponenciales de 10 s, 20 s, 40 s hasta un máximo de diez minutos. Si necesitas un tope de tiempo, activeDeadlineSeconds manda sobre backoffLimit. Para repartir trabajo, completions fija cuántos Pods deben acabar bien y parallelism cuántos corren a la vez; con completionMode: Indexed cada Pod recibe un índice, visible en JOB_COMPLETION_INDEX. Los Jobs terminados no se borran solos: ttlSecondsAfterFinished los elimina con sus Pods pasado el plazo indicado.\n\nUn CronJob es una línea de crontab que crea Jobs según su schedule, por ejemplo 0 3 * * 1 para los lunes a las 3:00. La zona horaria se indica en timeZone, no dentro de la schedule. concurrencyPolicy decide qué hacer si el Job anterior sigue activo: Allow, Forbid o Replace. startingDeadlineSeconds limita el retraso tolerado al arrancar. successfulJobsHistoryLimit y failedJobsHistoryLimit controlan cuántos Jobs terminados se conservan. Como a veces se crean dos Jobs o ninguno, diseña los Jobs para que sean idempotentes.",
+    "body_en": "A Job creates one or more Pods and keeps retrying them until a set number of them finish successfully. Its Pod template only accepts a restartPolicy of Never or OnFailure. With OnFailure the container is re-run on the same node; with Never, a failure makes the Job create a new Pod. Every failure counts against backoffLimit, with exponential delays of 10s, 20s, 40s up to a ten-minute cap. If you need a time cap, activeDeadlineSeconds wins over backoffLimit. To split work, completions sets how many Pods must succeed and parallelism how many run at once; with completionMode: Indexed each Pod gets an index, exposed as JOB_COMPLETION_INDEX. Finished Jobs do not delete themselves: ttlSecondsAfterFinished removes them with their Pods once the given time has passed.\n\nA CronJob is one line of a crontab that creates Jobs on its schedule, for example 0 3 * * 1 for Mondays at 3 AM. The time zone goes in timeZone, not inside the schedule. concurrencyPolicy decides what to do if the previous Job is still active: Allow, Forbid or Replace. startingDeadlineSeconds limits how late a start is tolerated. successfulJobsHistoryLimit and failedJobsHistoryLimit control how many finished Jobs are kept. Because sometimes two Jobs are created or none, design your Jobs to be idempotent.",
+    "difficulty": "intermediate",
+    "duration_minutes": 30,
+    "frag_ids": [
+     "kuafc4789f",
+     "ku6f960cab",
+     "ku547ac5f9",
+     "ku0a9423ab",
+     "kucd0043f4",
+     "kud265751e",
+     "ku6e4b79a9",
+     "ku97916b6e",
+     "kud1556215",
+     "kue920b263",
+     "kue8e69c28",
+     "ku6fb46b98",
+     "ku38028c59",
+     "ku0a5c773a",
+     "ku919f5794"
+    ]
+   },
+   "term": {
+    "term_es": "CronJob",
+    "term_en": "CronJob",
+    "definition_es": "Objeto de Kubernetes que crea Jobs de forma repetida según una schedule en formato cron, como una línea de crontab. Sirve para tareas periódicas como copias de seguridad o informes.",
+    "definition_en": "A Kubernetes object that creates Jobs on a repeating schedule written in cron format, like one line of a crontab file. It suits regular tasks such as backups or report generation.",
+    "category": "Kubernetes Workloads",
+    "frag_id": "kud1556215"
+   },
+   "discarded": []
+  }
+ }
+]

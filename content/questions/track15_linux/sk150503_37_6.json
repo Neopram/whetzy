@@ -1,0 +1,246 @@
+{
+  "questions": [
+    {
+      "id": "q150503001",
+      "skill_id": "sk150503",
+      "type": "mcq",
+      "difficulty_tier": "easy",
+      "question_es": "Tu servidor de producción solo es accesible a través de un bastión (jump host). ¿Qué opción de `ssh` te conecta pasando por ese intermediario?",
+      "question_en": "Your production server can only be reached through a bastion (jump host). Which `ssh` option connects you by going through that intermediary?",
+      "options_es": [
+        "`-D`",
+        "`-L`",
+        "`-t`",
+        "`-J`"
+      ],
+      "options_en": [
+        "`-D`",
+        "`-L`",
+        "`-t`",
+        "`-J`"
+      ],
+      "correct_index": 3,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "`-J usuario@bastion` conecta con el destino saltando por el host intermedio. `-D` crea un proxy SOCKS, `-L` reenvía un puerto local y `-t` reserva un pseudo-terminal.",
+      "explanation_en": "`-J user@bastion` reaches the target by hopping through the intermediate host. `-D` creates a SOCKS proxy, `-L` forwards a local port and `-t` allocates a pseudo-terminal.",
+      "source": "tldr-pages (ssh) — https://github.com/tldr-pages/tldr/blob/main/pages/common/ssh.md",
+      "expected_time_ms": 25000
+    },
+    {
+      "id": "q150503002",
+      "skill_id": "sk150503",
+      "type": "mcq",
+      "difficulty_tier": "easy",
+      "question_es": "Acabas de generar tu par de claves y quieres entrar en un servidor sin escribir contraseña. ¿Qué comando instala tu clave pública en la máquina remota?",
+      "question_en": "You just generated your key pair and want to log into a server without typing a password. Which command installs your public key on the remote machine?",
+      "options_es": [
+        "`ssh-agent usuario@servidor`",
+        "`scp -i usuario@servidor`",
+        "`ssh-keygen -R usuario@servidor`",
+        "`ssh-copy-id usuario@servidor`"
+      ],
+      "options_en": [
+        "`ssh-agent user@server`",
+        "`scp -i user@server`",
+        "`ssh-keygen -R user@server`",
+        "`ssh-copy-id user@server`"
+      ],
+      "correct_index": 3,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "`ssh-copy-id` añade tu clave pública al archivo `authorized_keys` del servidor. `ssh-agent` solo guarda claves en memoria y `ssh-keygen -R` borra entradas de hosts conocidos.",
+      "explanation_en": "`ssh-copy-id` appends your public key to the server's `authorized_keys` file. `ssh-agent` only holds keys in memory and `ssh-keygen -R` deletes known-host entries.",
+      "source": "tldr-pages (ssh-copy-id) — https://github.com/tldr-pages/tldr/blob/main/pages/common/ssh-copy-id.md",
+      "expected_time_ms": 25000
+    },
+    {
+      "id": "q150503003",
+      "skill_id": "sk150503",
+      "type": "mcq",
+      "difficulty_tier": "medium",
+      "question_es": "Reinstalaste un servidor y ahora `ssh` se niega a conectar porque la clave del host cambió. ¿Qué comando elimina la entrada antigua de ese host en tu `known_hosts`?",
+      "question_en": "You reinstalled a server and now `ssh` refuses to connect because the host key changed. Which command removes that host's old entry from your `known_hosts`?",
+      "options_es": [
+        "`ssh-copy-id -R servidor`",
+        "`ssh-agent -k servidor`",
+        "`ssh-keygen -p servidor`",
+        "`ssh-keygen -R servidor`"
+      ],
+      "options_en": [
+        "`ssh-copy-id -R server`",
+        "`ssh-agent -k server`",
+        "`ssh-keygen -p server`",
+        "`ssh-keygen -R server`"
+      ],
+      "correct_index": 3,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "`ssh-keygen -R servidor` borra las claves de ese host de `known_hosts`, útil cuando el host tiene una clave nueva. `-p` solo cambia la contraseña de una clave privada.",
+      "explanation_en": "`ssh-keygen -R server` removes that host's keys from `known_hosts`, which helps when the host has a new key. `-p` only changes a private key's passphrase.",
+      "source": "tldr-pages (ssh-keygen) — https://github.com/tldr-pages/tldr/blob/main/pages/common/ssh-keygen.md",
+      "expected_time_ms": 25000
+    },
+    {
+      "id": "q150503004",
+      "skill_id": "sk150503",
+      "type": "mcq",
+      "difficulty_tier": "medium",
+      "question_es": "El servidor SSH escucha en el puerto 2222. ¿Cómo haces que `rsync` use ese puerto al sincronizar un archivo?",
+      "question_en": "The SSH server listens on port 2222. How do you make `rsync` use that port when syncing a file?",
+      "options_es": [
+        "`rsync -e 'ssh -p 2222' origen host:destino`",
+        "`rsync --rsh-port ssh=2222 origen host:destino`",
+        "`rsync -P 2222 origen host:destino`",
+        "`rsync --ssh-port=2222 origen host:destino`"
+      ],
+      "options_en": [
+        "`rsync -e 'ssh -p 2222' src host:dst`",
+        "`rsync --rsh-port ssh=2222 src host:dst`",
+        "`rsync -P 2222 src host:dst`",
+        "`rsync --ssh-port=2222 src host:dst`"
+      ],
+      "correct_index": 0,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "`-e` indica qué shell remota usar, así que `-e 'ssh -p 2222'` le pasa el puerto a SSH. Las demás opciones no existen con ese significado.",
+      "explanation_en": "`-e` chooses the remote shell, so `-e 'ssh -p 2222'` hands the port to SSH. The other options do not exist with that meaning.",
+      "source": "tldr-pages (rsync) — https://github.com/tldr-pages/tldr/blob/main/pages/common/rsync.md",
+      "expected_time_ms": 25000
+    },
+    {
+      "id": "q150503005",
+      "skill_id": "sk150503",
+      "type": "true_false",
+      "difficulty_tier": "easy",
+      "question_es": "Dentro de una sesión interactiva de `sftp`, el comando `lls` lista los archivos de tu máquina local.",
+      "question_en": "Inside an interactive `sftp` session, the `lls` command lists the files on your local machine.",
+      "options_es": [
+        "Verdadero",
+        "Falso"
+      ],
+      "options_en": [
+        "True",
+        "False"
+      ],
+      "correct_index": 0,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "`lls` es la versión local de `ls`; `ls` a secas lista el directorio de la máquina remota.",
+      "explanation_en": "`lls` is the local counterpart of `ls`; a plain `ls` lists the remote machine's directory.",
+      "source": "tldr-pages (sftp) — https://github.com/tldr-pages/tldr/blob/main/pages/common/sftp.md",
+      "expected_time_ms": 15000
+    },
+    {
+      "id": "q150503006",
+      "skill_id": "sk150503",
+      "type": "true_false",
+      "difficulty_tier": "easy",
+      "question_es": "Para conectar `scp` a un puerto SSH distinto se usa la opción en minúscula `-p`, igual que en `ssh`.",
+      "question_en": "To make `scp` use a different SSH port you use the lowercase `-p` option, just like in `ssh`.",
+      "options_es": [
+        "Verdadero",
+        "Falso"
+      ],
+      "options_en": [
+        "True",
+        "False"
+      ],
+      "correct_index": 1,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "En `scp` el puerto se indica con `-P` en mayúscula; `ssh` usa `-p` en minúscula. Confundirlas es un error frecuente.",
+      "explanation_en": "In `scp` the port is given with uppercase `-P`; `ssh` uses lowercase `-p`. Mixing them up is a common mistake.",
+      "source": "tldr-pages (scp) — https://github.com/tldr-pages/tldr/blob/main/pages/common/scp.md",
+      "expected_time_ms": 15000
+    },
+    {
+      "id": "q150503007",
+      "skill_id": "sk150503",
+      "type": "fill_blank",
+      "difficulty_tier": "medium",
+      "question_es": "Perdiste el archivo `.pub` pero conservas la clave privada. Para recuperar la pública ejecutas `ssh-keygen -f ~/.ssh/id_ed25519 ___`.",
+      "question_en": "You lost the `.pub` file but still have the private key. To recover the public key you run `ssh-keygen -f ~/.ssh/id_ed25519 ___`.",
+      "options_es": null,
+      "options_en": null,
+      "correct_index": null,
+      "correct_answer_es": "-y",
+      "correct_answer_en": "-y",
+      "explanation_es": "`-y` lee la clave privada y muestra la pública correspondiente.",
+      "explanation_en": "`-y` reads the private key and prints the matching public key.",
+      "source": "tldr-pages (ssh-keygen) — https://github.com/tldr-pages/tldr/blob/main/pages/common/ssh-keygen.md",
+      "expected_time_ms": 30000
+    },
+    {
+      "id": "q150503008",
+      "skill_id": "sk150503",
+      "type": "fill_blank",
+      "difficulty_tier": "hard",
+      "question_es": "Necesitas copiar un archivo de `host1` a `host2` pasando el tráfico por tu equipo local. Con `scp ___ host1:/datos/a.txt host2:/tmp/` lo consigues.",
+      "question_en": "You need to copy a file from `host1` to `host2` with the traffic going through your local machine. With `scp ___ host1:/data/a.txt host2:/tmp/` you get that.",
+      "options_es": null,
+      "options_en": null,
+      "correct_index": null,
+      "correct_answer_es": "-3",
+      "correct_answer_en": "-3",
+      "explanation_es": "`-3` hace que la copia entre dos hosts remotos transite por la máquina local en lugar de ir directa de uno a otro.",
+      "explanation_en": "`-3` makes a copy between two remote hosts transfer through the local machine instead of going directly between them.",
+      "source": "tldr-pages (scp) — https://github.com/tldr-pages/tldr/blob/main/pages/common/scp.md",
+      "expected_time_ms": 30000
+    },
+    {
+      "id": "q150503009",
+      "skill_id": "sk150503",
+      "type": "code_output",
+      "difficulty_tier": "medium",
+      "question_es": "Un script separa el destino de conexión en sus dos partes. ¿Qué imprime?\n```\ntarget=\"deploy@10.0.0.1\"\necho \"${target%@*} ${target#*@}\"\n```",
+      "question_en": "A script splits a connection target into its two parts. What does it print?\n```\ntarget=\"deploy@10.0.0.1\"\necho \"${target%@*} ${target#*@}\"\n```",
+      "options_es": [
+        "`10.0.0.1 deploy`",
+        "`deploy@10.0.0.1 deploy`",
+        "`deploy 10`",
+        "`deploy 10.0.0.1`"
+      ],
+      "options_en": [
+        "`10.0.0.1 deploy`",
+        "`deploy@10.0.0.1 deploy`",
+        "`deploy 10`",
+        "`deploy 10.0.0.1`"
+      ],
+      "correct_index": 3,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "`%@*` quita desde el último `@` hasta el final (queda el usuario) y `#*@` quita hasta el primer `@` (queda el host), el formato `usuario@host` de `ssh`.",
+      "explanation_en": "`%@*` strips from the last `@` to the end (leaving the user) and `#*@` strips up to the first `@` (leaving the host), the `user@host` form `ssh` takes.",
+      "source": "tldr-pages (ssh) — https://github.com/tldr-pages/tldr/blob/main/pages/common/ssh.md",
+      "expected_time_ms": 40000
+    },
+    {
+      "id": "q150503010",
+      "skill_id": "sk150503",
+      "type": "code_output",
+      "difficulty_tier": "hard",
+      "question_es": "Un script arma la orden para instalar una clave en un servidor con SSH en otro puerto. ¿Qué imprime?\n```\nuser=ana\nhost=srv\nport=2222\necho \"ssh-copy-id -i k.pub -p $port $user@$host\"\n```",
+      "question_en": "A script builds the command to install a key on a server whose SSH listens on another port. What does it print?\n```\nuser=ana\nhost=srv\nport=2222\necho \"ssh-copy-id -i k.pub -p $port $user@$host\"\n```",
+      "options_es": [
+        "`ssh-copy-id -i k.pub -p 2222 ana@srv`",
+        "`ssh-copy-id -i k.pub -p $port ana@srv`",
+        "`ssh-copy-id -i k.pub -p 22 ana@srv:2222`",
+        "`ssh-copy-id -i k.pub ana@srv:2222`"
+      ],
+      "options_en": [
+        "`ssh-copy-id -i k.pub -p 2222 ana@srv`",
+        "`ssh-copy-id -i k.pub -p $port ana@srv`",
+        "`ssh-copy-id -i k.pub -p 22 ana@srv:2222`",
+        "`ssh-copy-id -i k.pub ana@srv:2222`"
+      ],
+      "correct_index": 0,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "Las comillas dobles expanden las tres variables, y `-p` indica el puerto del servidor SSH al copiar la clave.",
+      "explanation_en": "Double quotes expand all three variables, and `-p` gives the SSH server's port when copying the key.",
+      "source": "tldr-pages (ssh-copy-id) — https://github.com/tldr-pages/tldr/blob/main/pages/common/ssh-copy-id.md",
+      "expected_time_ms": 40000
+    }
+  ]
+}

@@ -11,6 +11,7 @@ from __future__ import annotations
 from sqlalchemy import select
 
 from app.models.analytics import AnalyticsEvent
+from tests.admin_signer import AdminSigner
 
 URL = "/api/v1/analytics/client-events"
 FX = "/api/v1/analytics/fx"
@@ -90,7 +91,7 @@ async def test_tasa_de_salto_por_nivel_y_bandera(client, db_session, auth_header
         r = await client.post(URL, json={"events": batches[i : i + 50]}, headers=auth_headers)
         assert r.status_code == 202, r.text
 
-    r = await client.get(FX, headers={"X-Admin-Key": ADMIN_KEY})
+    r = await client.get(FX, auth=AdminSigner(ADMIN_KEY))
     assert r.status_code == 200, r.text
     tiers = {t["tier"]: t for t in r.json()["tiers"]}
     assert tiers[4] == {"tier": 4, "emitted": 40, "skipped": 30, "skip_rate": 0.75, "downgrade": True}

@@ -6,8 +6,10 @@ Also includes auth hardening: lockout, refresh rotation, sessions, 2FA, audit lo
 from __future__ import annotations
 
 import hashlib
+import hmac
 import logging
 import secrets
+import time
 import uuid
 from datetime import UTC, datetime, timedelta
 from typing import Any, Literal
@@ -16,7 +18,7 @@ import bcrypt
 import jwt
 from fastapi import Depends, HTTPException, Request, status
 from fastapi.security import OAuth2PasswordBearer
-from sqlalchemy import select
+from sqlalchemy import func, or_, select, update
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.config import settings
@@ -83,6 +85,7 @@ def _create_token(
     expires_delta: timedelta,
     jwt_version: int = 1,
     sid: uuid.UUID | None = None,
+    jti: str | None = None,
 ) -> str:
     now = datetime.now(UTC)
     to_encode: dict[str, Any] = {
@@ -97,6 +100,8 @@ def _create_token(
     # antes de este cambio) no hay sesión que mirar y vale hasta que caduque.
     if sid is not None:
         to_encode["sid"] = str(sid)
+    if jti is not None:
+        to_encode["jti"] = jti
     key, algorithm = _signing_config()
     return jwt.encode(to_encode, key, algorithm=algorithm)
 
@@ -130,9 +135,69 @@ def create_refresh_token(
     expires_delta: timedelta | None = None,
     jwt_version: int = 1,
     sid: uuid.UUID | None = None,
+    jti: str | None = None,
 ) -> str:
     delta = expires_delta or timedelta(days=settings.REFRESH_TOKEN_EXPIRE_DAYS)
-    return _create_token(subject, "refresh", delta, jwt_version, sid)
+    return _create_token(subject, "refresh", delta, jwt_version, sid, jti)
+
+
+# S-3: un refresh viejo sigue valiendo este margen tras rotarse, para dos pestañas o dos
+# peticiones que refrescan a la vez con el mismo token. Pasado el margen, reutilizarlo cierra la sesión.
+REFRESH_GRACE_SECONDS = 30
+
+
+async def new_refresh_jti(sid: uuid.UUID, db: AsyncSession) -> str:
+    """Abre la cadena de refresh de una sesión recién creada y devuelve el `jti` del primero."""
+    from app.models.auth import UserSession
+
+    jti = secrets.token_hex(16)
+    await db.execute(
+        update(UserSession)
+        .where(UserSession.id == sid)
+        .values(refresh_jti=jti, prev_refresh_jti=None, refreshed_at=None)
+    )
+    await db.commit()
+    return jti
+
+
+async def rotate_refresh_jti(
+    sid: uuid.UUID, presented: str | None, db: AsyncSession
+) -> tuple[Literal["rotated", "grace", "reuse"], str | None]:
+    """S-3: cambia el refresh presentado por el siguiente de la cadena de la sesión.
+
+    - `rotated`: era el vigente (o la sesión es anterior a la cadena y aún no tiene `jti`).
+      Se guarda uno nuevo y se devuelve para emitirlo.
+    - `grace`: era el inmediatamente anterior y la rotación fue hace menos de
+      `REFRESH_GRACE_SECONDS`. Se devuelve el vigente, sin rotar otra vez.
+    - `reuse`: cualquier otro caso. Se revoca la sesión entera.
+    """
+    from app.models.auth import UserSession
+
+    nuevo = secrets.token_hex(16)
+    ahora = datetime.now(UTC)
+    # Un solo UPDATE condicional: dos peticiones con el mismo refresh no pueden rotar las dos.
+    vigente = UserSession.refresh_jti.is_(None) if presented is None else UserSession.refresh_jti == presented
+    res = await db.execute(
+        update(UserSession)
+        .where(UserSession.id == sid, UserSession.revoked.is_(False), vigente)
+        .values(prev_refresh_jti=UserSession.refresh_jti, refresh_jti=nuevo, refreshed_at=ahora)
+    )
+    await db.commit()
+    if res.rowcount == 1:  # type: ignore[attr-defined]
+        return "rotated", nuevo
+
+    fila = (await db.execute(select(UserSession).where(UserSession.id == sid))).scalar_one_or_none()
+    if (
+        fila is not None
+        and not fila.revoked
+        and fila.refreshed_at is not None
+        and fila.prev_refresh_jti == presented
+        and (ahora - _as_utc(fila.refreshed_at)).total_seconds() < REFRESH_GRACE_SECONDS
+    ):
+        return "grace", fila.refresh_jti
+    await db.execute(update(UserSession).where(UserSession.id == sid).values(revoked=True))
+    await db.commit()
+    return "reuse", None
 
 
 # --------------------------------------------------------------------------
@@ -302,6 +367,12 @@ def _as_utc(value: datetime) -> datetime:
 # mismos bloqueos que aplica el login y no otra regla parecida.
 LOCKOUT_WINDOW_MINUTES = 15
 LOCKOUT_MIN_FAILURES = 5
+# S-6: el bloqueo por (correo, IP) no frena a quien reparte los intentos entre IPs.
+# El de cuenta suma los fallos de todas las IPs desde el último acceso correcto, con
+# umbral alto y espera con tope: frena el reparto sin servir para dejar fuera a la víctima.
+ACCOUNT_LOCKOUT_FAILURES = 20
+ACCOUNT_LOCKOUT_MAX_DELAY_SECONDS = 60
+KNOWN_IP_DAYS = 30
 
 
 async def check_lockout(email: str, ip: str, db: AsyncSession) -> bool:
@@ -318,14 +389,57 @@ async def check_lockout(email: str, ip: str, db: AsyncSession) -> bool:
     )
     attempts = result.scalars().all()
 
-    if len(attempts) < LOCKOUT_MIN_FAILURES:
-        return False  # Not locked out
+    if len(attempts) >= LOCKOUT_MIN_FAILURES:
+        # Calculate delay: 5 attempts -> 1s, 6 -> 2s, 7 -> 4s, etc.
+        delay_seconds = 2 ** (len(attempts) - 5)
+        time_since_last = (datetime.now(UTC) - _as_utc(attempts[0].created_at)).total_seconds()
+        if time_since_last < delay_seconds:
+            return True
 
-    # Calculate delay: 5 attempts -> 1s, 6 -> 2s, 7 -> 4s, etc.
-    delay_seconds = 2 ** (len(attempts) - 5)
-    time_since_last = (datetime.now(UTC) - _as_utc(attempts[0].created_at)).total_seconds()
+    return await _account_locked(email, ip, db)
 
-    return bool(time_since_last < delay_seconds)
+
+async def _account_locked(email: str, ip: str, db: AsyncSession) -> bool:
+    """S-6: bloqueo por cuenta, con los fallos de todas las IPs desde el último acceso correcto.
+
+    Una IP desde la que esta cuenta entró bien en los últimos KNOWN_IP_DAYS días queda
+    exenta: así quien reparte intentos desde otras IPs no deja fuera a la persona en su
+    sitio habitual. Sigue valiendo el bloqueo por pareja correo + IP."""
+    from app.models.auth import LoginAttempt
+
+    conocida = (
+        await db.execute(
+            select(func.count(LoginAttempt.id)).where(
+                LoginAttempt.email == email,
+                LoginAttempt.ip == ip,
+                LoginAttempt.success == True,
+                LoginAttempt.created_at > datetime.now(UTC) - timedelta(days=KNOWN_IP_DAYS),
+            )
+        )
+    ).scalar_one()
+    if conocida:
+        return False
+
+    desde = datetime.now(UTC) - timedelta(minutes=LOCKOUT_WINDOW_MINUTES)
+    last_ok = (
+        await db.execute(
+            select(func.max(LoginAttempt.created_at)).where(
+                LoginAttempt.email == email, LoginAttempt.success == True
+            )
+        )
+    ).scalar_one_or_none()
+    if last_ok is not None:
+        desde = max(desde, _as_utc(last_ok))
+    filtro = (
+        LoginAttempt.email == email,
+        LoginAttempt.success == False,
+        LoginAttempt.created_at > desde,
+    )
+    n, ultimo = (await db.execute(select(func.count(LoginAttempt.id), func.max(LoginAttempt.created_at)).where(*filtro))).one()
+    if n < ACCOUNT_LOCKOUT_FAILURES:
+        return False
+    delay = min(2 ** (n - ACCOUNT_LOCKOUT_FAILURES), ACCOUNT_LOCKOUT_MAX_DELAY_SECONDS)
+    return bool((datetime.now(UTC) - _as_utc(ultimo)).total_seconds() < delay)
 
 
 async def record_login_attempt(email: str, ip: str, success: bool, db: AsyncSession) -> None:
@@ -646,6 +760,7 @@ async def setup_2fa(user_id: uuid.UUID, db: AsyncSession) -> dict[str, Any]:
         existing_2fa.secret_key = secret
         existing_2fa.backup_codes = backup_codes_hash
         existing_2fa.enabled = False
+        existing_2fa.last_used = None  # era el paso aceptado del secreto anterior
     else:
         # Create new 2FA record
         u2fa = User2FA(
@@ -665,8 +780,42 @@ async def setup_2fa(user_id: uuid.UUID, db: AsyncSession) -> dict[str, Any]:
     }
 
 
-async def enable_2fa(user_id: uuid.UUID, totp_code: str, db: AsyncSession) -> bool:
-    """Verify TOTP code and enable 2FA."""
+def _matching_totp_step(totp: Any, code: str, now: float) -> int | None:
+    """Paso de 30 s al que corresponde `code`, dentro de la ventana ±1 (la misma de `valid_window=1`).
+
+    Se compara en bytes y en tiempo constante: `compare_digest` lanza `TypeError` con un `str` no ASCII."""
+    base = int(now // totp.interval)
+    given = str(code).encode()
+    for step in (base, base - 1, base + 1):
+        if hmac.compare_digest(totp.at(step * totp.interval).encode(), given):
+            return step
+    return None
+
+
+async def _consume_totp_step(user_id: uuid.UUID, step: int, interval: int, db: AsyncSession) -> bool:
+    """Gasta el paso `step`: solo vale si es posterior al último aceptado (RFC 6238 §5.2).
+
+    Un `UPDATE` condicional hace que dos peticiones simultáneas con el mismo código no pasen las dos."""
+    from app.models.auth import User2FA
+
+    step_time = datetime.fromtimestamp(step * interval, UTC)
+    result = await db.execute(
+        update(User2FA)
+        .where(User2FA.user_id == user_id, or_(User2FA.last_used.is_(None), User2FA.last_used < step_time))
+        .values(last_used=step_time)
+    )
+    await db.commit()
+    return bool(result.rowcount == 1)  # type: ignore[attr-defined]
+
+
+async def enable_2fa(
+    user_id: uuid.UUID, totp_code: str, db: AsyncSession, *, cut_other_sessions: bool = False
+) -> bool:
+    """Verify TOTP code and enable 2FA.
+
+    S-4: con `cut_other_sessions` el mismo commit que activa la 2FA sube `jwt_version`
+    y revoca las sesiones registradas, así no queda la 2FA activa con una sesión
+    anterior abierta si algo falla después. El llamador emite la sesión nueva."""
     try:
         import pyotp
     except ImportError:
@@ -682,10 +831,20 @@ async def enable_2fa(user_id: uuid.UUID, totp_code: str, db: AsyncSession) -> bo
 
     totp = pyotp.TOTP(u2fa.secret_key)
 
-    if not totp.verify(totp_code, valid_window=1):
+    step = _matching_totp_step(totp, totp_code, time.time())
+    if step is None or not await _consume_totp_step(user_id, step, totp.interval, db):
         return False
 
     u2fa.enabled = True
+    if cut_other_sessions:
+        from app.models.auth import UserSession
+
+        await db.execute(update(User).where(User.id == user_id).values(jwt_version=User.jwt_version + 1))
+        await db.execute(
+            update(UserSession)
+            .where(UserSession.user_id == user_id, UserSession.revoked.is_(False))
+            .values(revoked=True)
+        )
     await db.commit()
     await log_audit_event(user_id, "2fa_enabled")
 
@@ -717,11 +876,13 @@ async def verify_2fa(
 
     totp = pyotp.TOTP(u2fa.secret_key)
 
-    # Try TOTP first
-    if totp.verify(totp_code, valid_window=1):
-        u2fa.last_used = datetime.now(UTC)
-        await db.commit()
-        return True
+    # Try TOTP first. Un código vale una sola vez: el paso debe ser posterior al último aceptado.
+    step = _matching_totp_step(totp, totp_code, time.time())
+    if step is not None:
+        if await _consume_totp_step(user_id, step, totp.interval, db):
+            return True
+        await log_audit_event(user_id, "2fa_replay_rejected")
+        return False
 
     # Try backup code
     code_hash = hashlib.sha256(totp_code.encode()).hexdigest()
@@ -729,7 +890,6 @@ async def verify_2fa(
         # One-time use: remove from list
         remaining = [c for c in u2fa.backup_codes if c != code_hash]
         u2fa.backup_codes = remaining
-        u2fa.last_used = datetime.now(UTC)
         await db.commit()
         await log_audit_event(user_id, "2fa_backup_code_used")
         return True

@@ -1,0 +1,283 @@
+{
+ "skill_id": "sk150210",
+ "questions": [
+  {
+   "id": "q150210001",
+   "skill_id": "sk150210",
+   "type": "mcq",
+   "difficulty_tier": "easy",
+   "question_es": "Quieres revisar qué tareas programadas tiene tu usuario sin modificar nada. ¿Qué comando usas?",
+   "question_en": "You want to review which scheduled jobs your user has without changing anything. Which command do you use?",
+   "options_es": [
+    "`crontab -e`",
+    "`crontab -l`",
+    "`crontab -r`",
+    "`crontab -u`"
+   ],
+   "options_en": [
+    "`crontab -e`",
+    "`crontab -l`",
+    "`crontab -r`",
+    "`crontab -u`"
+   ],
+   "correct_index": 1,
+   "correct_answer_es": null,
+   "correct_answer_en": null,
+   "explanation_es": "`crontab -l` lista las tareas del usuario actual; `-e` abre el editor y `-r` las borra todas.",
+   "explanation_en": "`crontab -l` lists the current user's jobs; `-e` opens the editor and `-r` deletes them all.",
+   "fid": "tldr:common/crontab",
+   "quote": "existing cron jobs for the current user",
+   "check": null
+  },
+  {
+   "id": "q150210002",
+   "skill_id": "sk150210",
+   "type": "mcq",
+   "difficulty_tier": "easy",
+   "question_es": "¿Qué línea de crontab ejecuta un script a las 02:30 cada viernes?",
+   "question_en": "Which crontab line runs a script at 02:30 every Friday?",
+   "options_es": [
+    "`2 30 * * Fri /ruta/script.sh`",
+    "`30 2 Fri * * /ruta/script.sh`",
+    "`30 2 * * Fri /ruta/script.sh`",
+    "`*/30 2 * * Fri /ruta/script.sh`"
+   ],
+   "options_en": [
+    "`2 30 * * Fri /path/script.sh`",
+    "`30 2 Fri * * /path/script.sh`",
+    "`30 2 * * Fri /path/script.sh`",
+    "`*/30 2 * * Fri /path/script.sh`"
+   ],
+   "correct_index": 2,
+   "correct_answer_es": null,
+   "correct_answer_en": null,
+   "explanation_es": "El orden es minuto, hora, día del mes, mes y día de la semana: `30 2 * * Fri`.",
+   "explanation_en": "The order is minute, hour, day of month, month and day of week: `30 2 * * Fri`.",
+   "fid": "tldr:common/crontab",
+   "quote": "runs a certain script at 02:30 every Friday",
+   "check": null
+  },
+  {
+   "id": "q150210003",
+   "skill_id": "sk150210",
+   "type": "mcq",
+   "difficulty_tier": "medium",
+   "question_es": "Necesitas lanzar un script una sola vez esta noche a las 23:00, sin que se repita mañana. ¿Qué es lo adecuado?",
+   "question_en": "You need to launch a script just once tonight at 23:00, without it repeating tomorrow. What fits?",
+   "options_es": [
+    "Programarlo con `at 23:00`",
+    "Añadir `0 23 * * *` con `crontab -e`",
+    "Usar `watch -n 3600` sobre el script",
+    "Escribir `atq 23:00` en la terminal"
+   ],
+   "options_en": [
+    "Schedule it with `at 23:00`",
+    "Add `0 23 * * *` with `crontab -e`",
+    "Use `watch -n 3600` on the script",
+    "Type `atq 23:00` in the terminal"
+   ],
+   "correct_index": 0,
+   "correct_answer_es": null,
+   "correct_answer_en": null,
+   "explanation_es": "`at` ejecuta comandos una vez más tarde; una línea de cron se repetiría cada día y `atq` solo lista trabajos.",
+   "explanation_en": "`at` runs commands once at a later time; a cron line would repeat daily and `atq` only lists jobs.",
+   "fid": "tldr:linux/at",
+   "quote": "Execute commands once at a later time",
+   "check": null
+  },
+  {
+   "id": "q150210004",
+   "skill_id": "sk150210",
+   "type": "mcq",
+   "difficulty_tier": "medium",
+   "question_es": "Dejaste un trabajo en cola con `at` y quieres cancelarlo, pero no recuerdas su número. ¿Qué haces?",
+   "question_en": "You queued a job with `at` and want to cancel it, but you do not remember its number. What do you do?",
+   "options_es": [
+    "Ejecutas `atrm` sin ningún argumento y eliges",
+    "Abres `at -c` sin número y pulsas Ctrl d",
+    "Listas con `atq` y das el número a `atrm`",
+    "Ejecutas `crontab -r` para vaciar toda la cola"
+   ],
+   "options_en": [
+    "Run `atrm` with no arguments and pick one",
+    "Open `at -c` with no number and press Ctrl d",
+    "Run `atq`, then give its number to `atrm`",
+    "Run `crontab -r` to empty the whole queue"
+   ],
+   "correct_index": 2,
+   "correct_answer_es": null,
+   "correct_answer_en": null,
+   "explanation_es": "`atq` muestra los números de trabajo y `atrm N` elimina el trabajo con ese número.",
+   "explanation_en": "`atq` shows job numbers and `atrm N` removes the job with that number.",
+   "fid": "tldr:common/atrm",
+   "quote": "To find job numbers use `atq`",
+   "check": null
+  },
+  {
+   "id": "q150210005",
+   "skill_id": "sk150210",
+   "type": "true_false",
+   "difficulty_tier": "easy",
+   "question_es": "`crontab -r` elimina todas las tareas cron del usuario actual.",
+   "question_en": "`crontab -r` removes all cron jobs of the current user.",
+   "options_es": [
+    "Verdadero",
+    "Falso"
+   ],
+   "options_en": [
+    "True",
+    "False"
+   ],
+   "correct_index": 0,
+   "correct_answer_es": null,
+   "correct_answer_en": null,
+   "explanation_es": "Verdadero: `-r` borra el crontab entero del usuario, por eso conviene usarlo con cuidado.",
+   "explanation_en": "True: `-r` deletes the user's whole crontab, so use it with care.",
+   "fid": "tldr:common/crontab",
+   "quote": "all cron jobs for the current user",
+   "check": null
+  },
+  {
+   "id": "q150210006",
+   "skill_id": "sk150210",
+   "type": "true_false",
+   "difficulty_tier": "hard",
+   "question_es": "`batch` ejecuta sus comandos exactamente a la hora que se le pasa como argumento.",
+   "question_en": "`batch` runs its commands exactly at the clock time passed as an argument.",
+   "options_es": [
+    "Verdadero",
+    "Falso"
+   ],
+   "options_en": [
+    "True",
+    "False"
+   ],
+   "correct_index": 1,
+   "correct_answer_es": null,
+   "correct_answer_en": null,
+   "explanation_es": "Falso: `batch` espera a que la carga del sistema lo permita; la hora concreta es cosa de `at`.",
+   "explanation_en": "False: `batch` waits until system load permits; a specific time is `at`'s job.",
+   "fid": "tldr:common/batch",
+   "quote": "when the system load levels permit",
+   "check": null
+  },
+  {
+   "id": "q150210007",
+   "skill_id": "sk150210",
+   "type": "fill_blank",
+   "difficulty_tier": "medium",
+   "question_es": "Completa para que el trabajo se ejecute cada 10 minutos: `___ * * * * comando`.",
+   "question_en": "Fill in so the job runs every 10 minutes: `___ * * * * command`.",
+   "options_es": null,
+   "options_en": null,
+   "correct_index": null,
+   "correct_answer_es": "*/10",
+   "correct_answer_en": "*/10",
+   "explanation_es": "`*/10` en el campo de minutos significa cada 10 minutos.",
+   "explanation_en": "`*/10` in the minutes field means every 10 minutes.",
+   "fid": "tldr:common/crontab",
+   "quote": "runs a command every 10 minutes",
+   "check": {
+    "script": "printf '%s * * * * command\\n' '{ANS}'",
+    "expected": "*/10 * * * * command"
+   }
+  },
+  {
+   "id": "q150210008",
+   "skill_id": "sk150210",
+   "type": "fill_blank",
+   "difficulty_tier": "easy",
+   "question_es": "Listar los trabajos en cola con `at -l` equivale a ejecutar `___`.",
+   "question_en": "Listing queued jobs with `at -l` is the same as running `___`.",
+   "options_es": null,
+   "options_en": null,
+   "correct_index": null,
+   "correct_answer_es": "atq",
+   "correct_answer_en": "atq",
+   "explanation_es": "`atq` es el comando equivalente a `at -l`.",
+   "explanation_en": "`atq` is the command equivalent to `at -l`.",
+   "fid": "tldr:linux/at",
+   "quote": "List all queued jobs for the current user (same as `atq`)",
+   "check": {
+    "script": "echo \"at -l is the same as {ANS}\"",
+    "expected": "at -l is the same as atq"
+   }
+  },
+  {
+   "id": "q150210009",
+   "skill_id": "sk150210",
+   "type": "code_output",
+   "difficulty_tier": "medium",
+   "question_es": "¿Qué imprime este código?\n\n```bash\nsleep 0.2 && echo A; echo B\n```",
+   "question_en": "What does this code print?\n\n```bash\nsleep 0.2 && echo A; echo B\n```",
+   "options_es": [
+    "B\nA\nB",
+    "A",
+    "A\nB",
+    "B"
+   ],
+   "options_en": [
+    "B\nA\nB",
+    "A",
+    "A\nB",
+    "B"
+   ],
+   "correct_index": 2,
+   "correct_answer_es": null,
+   "correct_answer_en": null,
+   "explanation_es": "`sleep 0.2 && echo A` espera y luego imprime A; después `echo B` imprime B.",
+   "explanation_en": "`sleep 0.2 && echo A` waits and then prints A; then `echo B` prints B.",
+   "fid": "tldr:common/sleep",
+   "quote": "Execute a specific command after 20 seconds delay",
+   "check": {
+    "script": "sleep 0.2 && echo A; echo B",
+    "expected": "A\nB"
+   }
+  },
+  {
+   "id": "q150210010",
+   "skill_id": "sk150210",
+   "type": "code_output",
+   "difficulty_tier": "hard",
+   "question_es": "¿Qué imprime este código?\n\n```bash\ndate -u -d @86400 +%Y-%m-%d\n```",
+   "question_en": "What does this code print?\n\n```bash\ndate -u -d @86400 +%Y-%m-%d\n```",
+   "options_es": [
+    "1970-01-01",
+    "1969-12-31",
+    "1970-01-12",
+    "1970-01-02"
+   ],
+   "options_en": [
+    "1970-01-01",
+    "1969-12-31",
+    "1970-01-12",
+    "1970-01-02"
+   ],
+   "correct_index": 3,
+   "correct_answer_es": null,
+   "correct_answer_en": null,
+   "explanation_es": "`@86400` es un día después de la época Unix, así que la fecha UTC es 1970-01-02.",
+   "explanation_en": "`@86400` is one day after the Unix epoch, so the UTC date is 1970-01-02.",
+   "fid": "tldr:common/date",
+   "quote": "Convert a date specified as a Unix timestamp",
+   "check": {
+    "script": "date -u -d @86400 +%Y-%m-%d",
+    "expected": "1970-01-02"
+   }
+  }
+ ],
+ "lesson": {
+  "title_es": "Programar tareas con cron y at",
+  "title_en": "Scheduling jobs with cron and at",
+  "body_es": "Linux ofrece dos formas clásicas de programar trabajo. `cron` sirve para tareas que se repiten: cada usuario tiene su crontab, que se edita con `crontab -e`, se consulta con `crontab -l` y se vacía con `crontab -r`. Cada línea tiene cinco campos de tiempo (minuto, hora, día del mes, mes y día de la semana) seguidos del comando. El asterisco significa cualquier valor y `*/10` en los minutos repite el trabajo cada diez minutos. Así, `30 2 * * Fri` lanza el comando a las 02:30 todos los viernes.\n\nPara algo que debe ocurrir una sola vez se usa `at`. Con `at 23:00` escribes los comandos y los terminas con Ctrl d; también puedes enviarlos por la entrada estándar con `echo \"comando\" | at 1000`. El resultado se manda por correo al usuario. `atq` (igual que `at -l`) muestra la cola con los números de trabajo y `atrm` elimina uno de ellos por su número.\n\nExiste además `batch`, que espera a que la carga del sistema lo permita, y `systemd-run --on-calendar` como alternativa moderna con temporizadores. El ejemplo separa los campos de una línea de cron para ver qué significa cada uno.",
+  "body_en": "Linux offers two classic ways to schedule work. `cron` is for recurring tasks: every user has a crontab, which you edit with `crontab -e`, inspect with `crontab -l` and wipe with `crontab -r`. Each line has five time fields (minute, hour, day of month, month and day of week) followed by the command. An asterisk means any value, and `*/10` in the minutes field repeats the job every ten minutes. So `30 2 * * Fri` launches the command at 02:30 every Friday.\n\nFor something that must happen only once you use `at`. With `at 23:00` you type the commands and finish with Ctrl d; you can also pipe them in with `echo \"command\" | at 1000`. The output is mailed to the user. `atq` (the same as `at -l`) shows the queue with job numbers, and `atrm` removes one of them by its number.\n\nThere is also `batch`, which waits until system load permits, and `systemd-run --on-calendar` as a modern alternative based on timers. The example splits the fields of a cron line to show what each one means.",
+  "example_code": "printf '30 2 * * Fri /opt/backup.sh\\n' > jobs.txt\nawk '{print \"min=\"$1, \"hour=\"$2, \"dow=\"$5}' jobs.txt",
+  "example_output": "min=30 hour=2 dow=Fri"
+ },
+ "term": {
+  "term_es": "crontab",
+  "term_en": "crontab",
+  "definition_es": "Tabla por usuario con las tareas que `cron` repite según cinco campos de tiempo. Se gestiona con `crontab -e`, `-l` y `-r`.",
+  "definition_en": "Per-user table of jobs that `cron` repeats according to five time fields. It is managed with `crontab -e`, `-l` and `-r`."
+ }
+}

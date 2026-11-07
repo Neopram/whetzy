@@ -4,7 +4,7 @@
  * foto en localStorage. Sin foto previa no se celebra nada.
  */
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { fireEvent, cleanup, render, screen, waitFor } from '@testing-library/react';
+import { cleanup, render, screen, waitFor } from '@testing-library/react';
 import i18n from '../i18n';
 import { HomeScreen } from '../pages/HomeScreen';
 import { bandMoments, missionMoments } from '../lib/homeMoments';
@@ -113,7 +113,6 @@ describe('Hoy — momentos (46.3b)', () => {
     useAppStore.setState({ activeTrackId: 'track01' });
     render(<HomeScreen />);
     // Las filas van en el detalle de «Tu estado» (ADR-75).
-    fireEvent.click(await screen.findByRole('button', { name: 'Ver detalle' }));
     await waitFor(() => expect(document.querySelector('[data-band-up]')).not.toBeNull());
   });
 });

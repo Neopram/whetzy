@@ -133,6 +133,11 @@ async def webhook_paddle(request: Request, db: AsyncSession = Depends(get_db)) -
         if await db.get(PaddleEvent, event_id) is not None:
             logger.info("Paddle webhook %s ya aplicado: se ignora el duplicado", event_id)
             return {"received": True}
+        if event_type.startswith("subscription."):
+            # Pg-2: dos `subscription.*` del mismo alumno a la vez pasaban los dos la comprobación
+            # de abajo, y si el viejo confirmaba el último dejaba su estado. El bloqueo de la fila
+            # del alumno los aplica de uno en uno: el segundo ya ve confirmado el primero.
+            await _lock_subscriber(db, data)
         stale = event_type.startswith("subscription.") and await _is_stale(
             db, entity_id, occurred_at
         )
@@ -176,6 +181,20 @@ async def webhook_paddle(request: Request, db: AsyncSession = Depends(get_db)) -
     # este commit deja igualmente registrado que el evento ya se aplicó.
     await db.commit()
     return {"received": True}
+
+
+async def _lock_subscriber(db: AsyncSession, data: dict[str, Any]) -> None:
+    """Bloquea la fila del alumno de un `subscription.*` (por `custom_data.user_id` o por la
+    suscripción ya guardada) hasta el final de la transacción. Sin alumno resoluble no hay
+    nada que serializar: ese evento no cambia a nadie."""
+    user_id = paddle_billing.resolve_user_id(data)
+    if user_id is not None:
+        await db.execute(select(User.id).where(User.id == user_id).with_for_update())
+        return
+    if data.get("id"):
+        await db.execute(
+            select(User.id).where(User.paddle_subscription_id == str(data["id"])).with_for_update()
+        )
 
 
 async def _is_stale(db: AsyncSession, entity_id: str | None, occurred_at: datetime | None) -> bool:
@@ -253,26 +272,33 @@ async def _apply_refund(db: AsyncSession, data: dict[str, Any]) -> None:
         logger.warning("Paddle adjustment.refund sin transaction_id")
         return
     revoked = await certification_service.revoke_purchase_by_external_ref(db, str(txn_id))
-    if revoked:
-        await db.commit()
-        logger.info("Certificación revocada por reembolso Paddle txn=%s", txn_id)
 
+    # Pg-1: la certificación y el plan se retiran en la misma transacción que la fila del
+    # evento. Antes había un `commit` entre las dos: si la segunda parte fallaba, la fila del
+    # evento ya estaba confirmada, el reintento de Paddle se descartaba como duplicado y el
+    # plan no se retiraba nunca. Ahora o se aplica todo o se vuelve a intentar entero.
+    plan_revoked = False
     subscription_id = data.get("subscription_id")
     if subscription_id and data.get("type") == "full":
         user = await db.scalar(
             select(User).where(User.paddle_subscription_id == str(subscription_id))
         )
-        if user is not None and paddle_billing.revoke_refunded_subscription(user):
-            await db.commit()
-            logger.info("Plan retirado por reembolso Paddle sub=%s txn=%s", subscription_id, txn_id)
-            # P0-D (2026-11-01): retirar el plan aquí no paraba la suscripción en
-            # Paddle: en la renovación volvía a cobrar y su `subscription.updated`
-            # devolvía el plan. Se cancela en el acto, después del commit (el plan
-            # ya está retirado pase lo que pase con la llamada). Si Paddle no la
-            # acepta no se responde 500: el evento ya consta como aplicado y el
-            # reintento no la volvería a pedir; queda en el log para el titular.
-            if not await paddle_billing.cancel_subscription(str(subscription_id), immediately=True):
-                logger.error(
-                    "paddle_cancel_after_refund_failed sub=%s txn=%s: cancélala a mano en Paddle",
-                    subscription_id, txn_id,
-                )
+        plan_revoked = bool(user is not None and paddle_billing.revoke_refunded_subscription(user))
+
+    if revoked or plan_revoked:
+        await db.commit()
+    if revoked:
+        logger.info("Certificación revocada por reembolso Paddle txn=%s", txn_id)
+    if plan_revoked:
+        logger.info("Plan retirado por reembolso Paddle sub=%s txn=%s", subscription_id, txn_id)
+        # P0-D (2026-11-01): retirar el plan aquí no paraba la suscripción en
+        # Paddle: en la renovación volvía a cobrar y su `subscription.updated`
+        # devolvía el plan. Se cancela en el acto, después del commit (el plan
+        # ya está retirado pase lo que pase con la llamada). Si Paddle no la
+        # acepta no se responde 500: el evento ya consta como aplicado y el
+        # reintento no la volvería a pedir; queda en el log para el titular.
+        if not await paddle_billing.cancel_subscription(str(subscription_id), immediately=True):
+            logger.error(
+                "paddle_cancel_after_refund_failed sub=%s txn=%s: cancélala a mano en Paddle",
+                subscription_id, txn_id,
+            )

@@ -8,7 +8,7 @@ from collections.abc import Callable
 from datetime import UTC, datetime, timedelta
 from typing import Any
 
-from sqlalchemy import and_, delete, func, select
+from sqlalchemy import and_, delete, func, or_, select, update
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.ext.asyncio import AsyncSession
 
@@ -93,8 +93,22 @@ class CreditsService:
             idempotency_key=idempotency_key,
             expires_at=datetime.now(UTC) + timedelta(days=expires_in_days),
         )
-        db.add(lot)
-        await db.flush()
+        # Pg-5: dos concesiones a la vez pasan la comprobación de arriba y la segunda revienta
+        # en el índice único. En un savepoint, la perdedora recoge la fila de la ganadora y
+        # la transacción de quien llama (un alta, un canje) sigue sana.
+        try:
+            async with db.begin_nested():
+                db.add(lot)
+                await db.flush()
+        except IntegrityError:
+            ganadora = (
+                await db.execute(
+                    select(CreditLedger).where(CreditLedger.idempotency_key == idempotency_key)
+                )
+            ).scalar_one_or_none()
+            if ganadora is None:
+                raise
+            return ganadora
         return lot
 
     @staticmethod
@@ -172,6 +186,10 @@ class CreditsService:
            reintentar la misma compra creaba un segundo cargo, que es
            exactamente lo que esa clave existe para impedir.
         """
+        # Pg-7: dos gastos a la vez leían el mismo saldo y los dos escribían su asiento. El
+        # bloqueo de la fila del usuario los serializa; volver a pedirlo en la misma
+        # transacción (mastery_report, streak_shop, certification ya lo hacen) no espera.
+        await db.execute(select(User.id).where(User.id == user_id).with_for_update())
         balance = await CreditsService.get_balance(db, user_id)
         if balance < amount:
             return False
@@ -372,8 +390,14 @@ class ReferralService:
             referred_id=referred_user_id,
             status="pending",
         )
-        db.add(referral)
-        await db.flush()
+        # Pg-5: dos altas del mismo referido a la vez: la segunda revienta en el índice único.
+        # En un savepoint, se queda con lo que hizo la primera y no vuelve a dar los créditos.
+        try:
+            async with db.begin_nested():
+                db.add(referral)
+                await db.flush()
+        except IntegrityError:
+            return None
         # Caducan a los 30 días si no completa el diagnóstico; al completarlo,
         # el job los alarga a los 90 de cualquier otro lote.
         await CreditsService.grant_credits(
@@ -466,6 +490,12 @@ class ReferralService:
                 expires = expires.replace(tzinfo=UTC)
             if expires is None or expires < full:
                 lot.expires_at = full
+                # Pg-3: un gasto hereda la caducidad de su lote para salir del saldo con él. Si solo
+                # se alarga el lote, a los 30 días el gasto (negativo) caduca y el lote sigue: el
+                # saldo sale más alto de lo que es.
+                await db.execute(
+                    update(CreditLedger).where(CreditLedger.lot_id == lot.id).values(expires_at=full)
+                )
 
     @staticmethod
     async def activate_ready_referrals(db: AsyncSession, now: datetime | None = None) -> int:
@@ -799,6 +829,14 @@ async def referral_program_loop(
             await asyncio.sleep(interval_seconds)
 
 
+class _PromoAgotado(Exception):
+    """El código se quedó sin usos entre la comprobación y la reserva."""
+
+
+# Fragmentos del mensaje de la violación de unicidad del propio canje (Postgres da el nombre de la restricción; SQLite, las columnas).
+_CANJE_DUPLICADO = ("uq_user_promo", "promo_code_redemptions", "idempotency_key")
+
+
 class PromoCodeService:
     """Service for promo code management."""
 
@@ -871,26 +909,51 @@ class PromoCodeService:
         if existing.scalar():
             return None
         
-        # Grant credits
-        lot = await CreditsService.grant_credits(
-            db,
-            user_id,
-            promo.credits,
-            CreditReasonEnum.PROMO_CODE.value,
-            ref_type="promo_code",
-            ref_id=code,
-        )
-        
-        # Track redemption
-        redemption = PromoCodeRedemption(
-            user_id=user_id,
-            promo_code_id=promo.id,
-            credit_ledger_id=lot.id,
-        )
-        db.add(redemption)
-        
-        # Update promo code usage
-        promo.current_uses += 1
-        
-        await db.flush()
+        # Todo o nada, dentro de un savepoint: reservar el uso, conceder y registrar el canje. Si otra petición
+        # ganó la carrera (último uso gastado, o el mismo usuario canjeó en paralelo y salta `uq_user_promo`), el
+        # savepoint deshace también la reserva y los créditos: nunca queda una concesión sin canje ni un 500.
+        try:
+            async with db.begin_nested():
+                claimed = await db.execute(
+                    update(PromoCode)
+                    .where(
+                        PromoCode.id == promo.id,
+                        or_(
+                            PromoCode.max_uses.is_(None),
+                            PromoCode.max_uses == 0,
+                            PromoCode.current_uses < PromoCode.max_uses,
+                        ),
+                    )
+                    # Incremento en SQL, no `promo.current_uses += 1`: el objeto ORM puede estar desfasado.
+                    .values(current_uses=PromoCode.current_uses + 1)
+                    .execution_options(synchronize_session=False)
+                )
+                if claimed.rowcount != 1:  # type: ignore[attr-defined]
+                    raise _PromoAgotado
+                lot = await CreditsService.grant_credits(
+                    db,
+                    user_id,
+                    promo.credits,
+                    CreditReasonEnum.PROMO_CODE.value,
+                    ref_type="promo_code",
+                    ref_id=code,
+                )
+                db.add(
+                    PromoCodeRedemption(
+                        user_id=user_id,
+                        promo_code_id=promo.id,
+                        credit_ledger_id=lot.id,
+                    )
+                )
+                await db.flush()
+        except _PromoAgotado:
+            return None
+        except IntegrityError as exc:
+            # Solo la unicidad del propio canje (el mismo usuario en paralelo: `uq_user_promo` o la clave de
+            # idempotencia del libro) es «ya lo canjeó». Cualquier otra violación es un error real: se propaga.
+            if not any(m in str(exc.orig) for m in _CANJE_DUPLICADO):
+                raise
+            logger.info("promo %s: canje duplicado del mismo usuario, deshecho", code)
+            return None
+        await db.refresh(promo, ["current_uses"])
         return promo.credits

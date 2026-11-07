@@ -22,6 +22,7 @@ from app.core.security import create_access_token
 from app.models.lesson_completion import LessonCompletion
 from app.models.push_subscription import PushSubscription
 from app.models.user import User
+from tests.admin_signer import AdminSigner
 
 PUSH = "/api/v1/push"
 DUELS = "/api/v1/duels"
@@ -236,7 +237,7 @@ async def test_streak_reminder_is_spanish_for_a_spanish_user(client, db_session,
     push_mock = AsyncMock(return_value=1)
     with patch("app.api.v1.endpoints.push.push_service.send_to_user", push_mock):
         r = await client.post(
-            f"{PUSH}/streak-reminder", headers=_h({"X-Admin-Key": "test-admin-key"})
+            f"{PUSH}/streak-reminder", headers=_h(), auth=AdminSigner("test-admin-key")
         )
     assert r.status_code == 200, r.text
     assert r.json()["notified_users"] == 1
@@ -252,7 +253,7 @@ async def test_streak_reminder_is_english_for_an_english_user(client, db_session
     push_mock = AsyncMock(return_value=1)
     with patch("app.api.v1.endpoints.push.push_service.send_to_user", push_mock):
         r = await client.post(
-            f"{PUSH}/streak-reminder", headers=_h({"X-Admin-Key": "test-admin-key"})
+            f"{PUSH}/streak-reminder", headers=_h(), auth=AdminSigner("test-admin-key")
         )
     assert r.status_code == 200, r.text
     assert push_mock.call_args.kwargs["title"] == "🔥 Keep your streak alive!"

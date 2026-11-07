@@ -1,0 +1,290 @@
+{
+  "questions": [
+    {
+      "id": "q030405001",
+      "skill_id": "sk030405",
+      "type": "mcq",
+      "difficulty_tier": "easy",
+      "question_es": "Con `UserId = NewType('UserId', int)`, ¿qué valor produce en ejecución la expresión `UserId(524313)`?",
+      "question_en": "Given `UserId = NewType('UserId', int)`, what value does the expression `UserId(524313)` produce at runtime?",
+      "options_es": [
+        "Una instancia nueva de UserId que guarda el valor 524313",
+        "Una subclase de int creada al vuelo con el valor 524313",
+        "Un TypeError, porque 524313 todavía no es un UserId",
+        "El propio entero 524313, devuelto exactamente como llegó"
+      ],
+      "options_en": [
+        "A new UserId instance that stores the value 524313",
+        "A subclass of int created on the fly with the value 524313",
+        "A TypeError, because 524313 is not yet a UserId",
+        "The integer 524313 itself, returned exactly as it arrived"
+      ],
+      "correct_index": 3,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "En ejecución `UserId` es un objeto llamable que devuelve su argumento tal cual, así que el resultado es el mismo int. La distinción entre UserId e int solo existe para el verificador estático; no se crea ninguna clase ni se lanza ningún error por pasar un entero cualquiera.",
+      "explanation_en": "At runtime `UserId` is a callable that hands back its argument as it is, so the result is the very same int. The difference between UserId and int exists only for the static checker; no class is created and passing a plain integer raises no error.",
+      "source": "Python Docs — https://docs.python.org/3/library/typing.html",
+      "expected_time_ms": 20000,
+      "tags": [
+        "newtype",
+        "typing",
+        "runtime"
+      ]
+    },
+    {
+      "id": "q030405002",
+      "skill_id": "sk030405",
+      "type": "mcq",
+      "difficulty_tier": "hard",
+      "question_es": "Desde Python 3.11, `@final` intenta poner un atributo en el objeto decorado. ¿Qué comprobación en ejecución permite saber si un objeto `obj` fue marcado con `@final`?",
+      "question_en": "Since Python 3.11, `@final` tries to set an attribute on the decorated object. Which runtime check tells you whether an object `obj` was marked with `@final`?",
+      "options_es": [
+        "`getattr(obj, \"__final__\", False)`",
+        "`issubclass(type(obj), typing.Final)`",
+        "`hasattr(obj, \"__final_class__\")`",
+        "`obj.__annotations__.get(\"final\", 0)`"
+      ],
+      "options_en": [
+        "`getattr(obj, \"__final__\", False)`",
+        "`issubclass(type(obj), typing.Final)`",
+        "`hasattr(obj, \"__final_class__\")`",
+        "`obj.__annotations__.get(\"final\", 0)`"
+      ],
+      "correct_index": 0,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "El decorador deja `__final__ = True` en el objeto, y `getattr` con valor por defecto False evita un AttributeError en los objetos sin marcar. `Final` es una construcción para anotar nombres, no una clase de la que se herede ni un marcador que se consulte con issubclass.",
+      "explanation_en": "The decorator leaves `__final__ = True` on the object, and `getattr` with a False fallback avoids an AttributeError on unmarked objects. `Final` is a construct for annotating names, not a base class and not a marker you can query with issubclass.",
+      "source": "Python Docs — https://docs.python.org/3/library/typing.html",
+      "expected_time_ms": 60000,
+      "tags": [
+        "final",
+        "typing",
+        "introspection"
+      ]
+    },
+    {
+      "id": "q030405003",
+      "skill_id": "sk030405",
+      "type": "mcq",
+      "difficulty_tier": "medium",
+      "question_es": "Dada esta definición, ¿qué claves contiene `Point.__required_keys__`?\n\n```python\nclass Point(TypedDict, total=False):\n    x: Required[int]\n    y: int\n```",
+      "question_en": "Given this definition, which keys does `Point.__required_keys__` contain?\n\n```python\nclass Point(TypedDict, total=False):\n    x: Required[int]\n    y: int\n```",
+      "options_es": [
+        "Ninguna, porque total=False anula Required en todas las claves",
+        "Solo x; la clave y sigue siendo opcional por culpa de total=False",
+        "x e y, porque Required prevalece sobre total=False en toda la clase",
+        "Ninguna, porque en ejecución el atributo siempre sale vacío"
+      ],
+      "options_en": [
+        "None, because total=False overrides Required on every key",
+        "Only x; the key y stays optional because of the total=False setting",
+        "Both x and y, because Required wins over total=False in the whole class",
+        "None, because at runtime the attribute always comes out empty"
+      ],
+      "correct_index": 1,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "`Required` marca la clave concreta como obligatoria aunque la clase tenga total=False, y las demás siguen la totalidad de la clase, así que y queda opcional. No es que Required afecte a toda la clase: solo toca la clave que anota.",
+      "explanation_en": "`Required` marks that one key as mandatory even though the class has total=False, and the other keys follow the class totality, so y stays optional. Required does not affect the whole class: it only touches the key it annotates.",
+      "source": "Python Docs — https://docs.python.org/3/library/typing.html",
+      "expected_time_ms": 35000,
+      "tags": [
+        "typeddict",
+        "required",
+        "typing"
+      ]
+    },
+    {
+      "id": "q030405004",
+      "skill_id": "sk030405",
+      "type": "mcq",
+      "difficulty_tier": "hard",
+      "question_es": "Un programa evalúa `Literal[3.5]` en ejecución, aunque los verificadores solo esperan valores literales admitidos. ¿Qué hace el intérprete?",
+      "question_en": "A program evaluates `Literal[3.5]` at runtime, even though type checkers only expect supported literal values. What does the interpreter do?",
+      "options_es": [
+        "Lanza TypeError porque solo valen int, str, bool y None",
+        "Lanza SyntaxError al compilar porque 3.5 no es un literal válido",
+        "Construye el Literal sin error; solo un verificador objetaría",
+        "Trunca el decimal y construye Literal[3] sin avisar al programa"
+      ],
+      "options_en": [
+        "Raises TypeError because only int, str, bool and None are valid",
+        "Raises SyntaxError at compile time because 3.5 is not a valid literal",
+        "Builds the Literal without complaint; only a checker might object",
+        "Truncates the decimal and builds Literal[3] without warning the program"
+      ],
+      "correct_index": 2,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "En ejecución se admite un valor arbitrario como argumento de `Literal[...]`; las restricciones las pueden imponer los verificadores. Por eso no hay TypeError ni SyntaxError: 3.5 es una expresión normal y el objeto se crea con ese mismo valor.",
+      "explanation_en": "At runtime an arbitrary value is accepted as an argument of `Literal[...]`; any restrictions are up to the type checkers. That is why there is no TypeError or SyntaxError: 3.5 is an ordinary expression and the object is built with that very value.",
+      "source": "Python Docs — https://docs.python.org/3/library/typing.html",
+      "expected_time_ms": 55000,
+      "tags": [
+        "literal",
+        "typing",
+        "runtime"
+      ]
+    },
+    {
+      "id": "q030405005",
+      "skill_id": "sk030405",
+      "type": "true_false",
+      "difficulty_tier": "medium",
+      "question_es": "Verdadero o falso: al declarar `MAX_SIZE: Final = 9000`, Python lanza un error en ejecución en cuanto el programa reasigna `MAX_SIZE`.",
+      "question_en": "True or false: after declaring `MAX_SIZE: Final = 9000`, Python raises an error at runtime as soon as the program reassigns `MAX_SIZE`.",
+      "options_es": [
+        "Verdadero",
+        "Falso"
+      ],
+      "options_en": [
+        "True",
+        "False"
+      ],
+      "correct_index": 1,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "Falso. `Final` solo informa al verificador estático, que marcaría la reasignación; el intérprete ejecuta `MAX_SIZE += 1` sin protestar. Creer lo contrario es confundir una anotación con una constante protegida.",
+      "explanation_en": "False. `Final` only informs the static checker, which would flag the reassignment; the interpreter runs `MAX_SIZE += 1` without complaint. Believing otherwise confuses an annotation with a protected constant.",
+      "source": "Python Docs — https://docs.python.org/3/library/typing.html",
+      "expected_time_ms": 30000,
+      "tags": [
+        "final",
+        "typing",
+        "runtime"
+      ]
+    },
+    {
+      "id": "q030405006",
+      "skill_id": "sk030405",
+      "type": "code_output",
+      "difficulty_tier": "medium",
+      "question_es": "¿Qué imprime este código?\n\n```python\nfrom typing import TypedDict\n\nclass Point(TypedDict):\n    x: int\n    y: int\n\np = Point(x=1, y=\"two\")\nprint(p, type(p).__name__)\n```",
+      "question_en": "What does this code print?\n\n```python\nfrom typing import TypedDict\n\nclass Point(TypedDict):\n    x: int\n    y: int\n\np = Point(x=1, y=\"two\")\nprint(p, type(p).__name__)\n```",
+      "options_es": [
+        "{'x': 1, 'y': 'two'} Point",
+        "{'x': 1, 'y': 'two'} dict",
+        "{'x': 1, 'y': 2} dict",
+        "Point(x=1, y='two') dict"
+      ],
+      "options_en": [
+        "{'x': 1, 'y': 'two'} Point",
+        "{'x': 1, 'y': 'two'} dict",
+        "{'x': 1, 'y': 2} dict",
+        "Point(x=1, y='two') dict"
+      ],
+      "correct_index": 1,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "Las instancias de un TypedDict son diccionarios corrientes: `Point(...)` devuelve un dict y nadie comprueba que `y` sea int. La opción con `Point` al final confunde la clase declarada con el tipo real del objeto.",
+      "explanation_en": "TypedDict instances are plain dictionaries: `Point(...)` returns a dict and nobody checks that `y` is an int. The option ending in `Point` mixes up the declared class with the real type of the object.",
+      "source": "Python Docs — https://docs.python.org/3/library/typing.html",
+      "expected_time_ms": 45000,
+      "tags": [
+        "typeddict",
+        "runtime",
+        "dict"
+      ]
+    },
+    {
+      "id": "q030405007",
+      "skill_id": "sk030405",
+      "type": "code_output",
+      "difficulty_tier": "expert",
+      "question_es": "¿Qué imprime este código?\n\n```python\nfrom typing import Literal\n\ntype A = Literal[1, 2]\nprint(Literal[Literal[1, 2], 3] == Literal[1, 2, 3], Literal[A, 3] == Literal[1, 2, 3])\n```",
+      "question_en": "What does this code print?\n\n```python\nfrom typing import Literal\n\ntype A = Literal[1, 2]\nprint(Literal[Literal[1, 2], 3] == Literal[1, 2, 3], Literal[A, 3] == Literal[1, 2, 3])\n```",
+      "options_es": [
+        "True False",
+        "True True",
+        "False False",
+        "False True"
+      ],
+      "options_en": [
+        "True False",
+        "True True",
+        "False False",
+        "False True"
+      ],
+      "correct_index": 0,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "Los `Literal` anidados se aplanan, así que la primera comparación es True. Pero `A` es un alias creado con `type`, y los Literal que lo referencian no se aplanan para no forzar la evaluación del alias, de modo que la segunda comparación es False.",
+      "explanation_en": "Nested `Literal` types are flattened, so the first comparison is True. But `A` is an alias made with `type`, and Literals that reference it are not flattened so the alias is not forced to evaluate, which makes the second comparison False.",
+      "source": "Python Docs — https://docs.python.org/3/library/typing.html",
+      "expected_time_ms": 100000,
+      "tags": [
+        "literal",
+        "typing",
+        "alias"
+      ]
+    },
+    {
+      "id": "q030405008",
+      "skill_id": "sk030405",
+      "type": "fill_blank_exec",
+      "difficulty_tier": "medium",
+      "question_es": "Rellena el hueco para que el programa imprima `int`, el tipo en el que se basa el NewType.\n\n```python\nfrom typing import NewType\n\nUserId = NewType('UserId', int)\nprint(UserId.___.__name__)\n```",
+      "question_en": "Fill in the blank so the program prints `int`, the type the NewType is based on.\n\n```python\nfrom typing import NewType\n\nUserId = NewType('UserId', int)\nprint(UserId.___.__name__)\n```",
+      "options_es": null,
+      "options_en": null,
+      "correct_index": null,
+      "correct_answer_es": "int",
+      "correct_answer_en": "int",
+      "explanation_es": "`__supertype__` guarda el tipo del que parte el NewType, aquí int, y `__name__` da su nombre. Atributos como `__module__` devolverían una cadena o el nombre del módulo, no el tipo base.",
+      "explanation_en": "`__supertype__` holds the type the NewType is based on, here int, and `__name__` gives its name. Attributes such as `__module__` would give a string or the module name, not the base type.",
+      "source": "Python Docs — https://docs.python.org/3/library/typing.html",
+      "expected_time_ms": 42000,
+      "tags": [
+        "newtype",
+        "introspection",
+        "typing"
+      ]
+    },
+    {
+      "id": "q030405009",
+      "skill_id": "sk030405",
+      "type": "fill_blank_exec",
+      "difficulty_tier": "hard",
+      "question_es": "Rellena el hueco para que el programa imprima `False True`.\n\n```python\nfrom typing import TypedDict\n\nclass Base(TypedDict, total=False):\n    x: int\n\nclass Child(Base, total=___):\n    y: int\n\nprint(Base.__total__, Child.__total__)\n```",
+      "question_en": "Fill in the blank so the program prints `False True`.\n\n```python\nfrom typing import TypedDict\n\nclass Base(TypedDict, total=False):\n    x: int\n\nclass Child(Base, total=___):\n    y: int\n\nprint(Base.__total__, Child.__total__)\n```",
+      "options_es": null,
+      "options_en": null,
+      "correct_index": null,
+      "correct_answer_es": "False True",
+      "correct_answer_en": "False True",
+      "explanation_es": "`__total__` refleja solo el argumento `total` de la propia clase: Base lo fija a False, y Child no hereda ese valor, así que hay que indicarle `total=True` para obtener True. Pensar que Child arrastra el False de Base lleva a dejar el hueco como False.",
+      "explanation_en": "`__total__` reflects only the `total` argument of the class itself: Base sets it to False, and Child does not inherit that value, so you need `total=True` to get True. Assuming Child carries Base's False along leads to filling the blank with False.",
+      "source": "Python Docs — https://docs.python.org/3/library/typing.html",
+      "expected_time_ms": 70000,
+      "tags": [
+        "typeddict",
+        "total",
+        "introspection"
+      ]
+    },
+    {
+      "id": "q030405010",
+      "skill_id": "sk030405",
+      "type": "fill_blank",
+      "difficulty_tier": "easy",
+      "question_es": "Para indicar a un verificador de tipos que un método no puede sobrescribirse en una subclase, se decora con `@___`.",
+      "question_en": "To tell a type checker that a method cannot be overridden in a subclass, you decorate it with `@___`.",
+      "options_es": null,
+      "options_en": null,
+      "correct_index": null,
+      "correct_answer_es": "final",
+      "correct_answer_en": "final",
+      "explanation_es": "El decorador `@final` marca un método como no sobrescribible, o una clase como no heredable, ante el verificador. No lo confundas con `Final`, que se usa en anotaciones de nombres.",
+      "explanation_en": "The `@final` decorator marks a method as non-overridable, or a class as non-subclassable, for the checker. Do not confuse it with `Final`, which is used in name annotations.",
+      "source": "Python Docs — https://docs.python.org/3/library/typing.html",
+      "expected_time_ms": 20000,
+      "tags": [
+        "final",
+        "decorator",
+        "typing"
+      ]
+    }
+  ]
+}

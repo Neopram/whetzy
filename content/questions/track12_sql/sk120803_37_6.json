@@ -1,0 +1,285 @@
+[
+  {
+    "id": "q120803mc001",
+    "skill_id": "sk120803",
+    "type": "multiple_choice",
+    "difficulty_tier": "easy",
+    "question_es": "¿Qué devuelve instr('banana', 'x')?",
+    "question_en": "What does instr('banana', 'x') return?",
+    "options_es": [
+      "NULL",
+      "-1",
+      "0",
+      "6"
+    ],
+    "options_en": [
+      "NULL",
+      "-1",
+      "0",
+      "6"
+    ],
+    "correct_index": 2,
+    "correct_answer_es": null,
+    "correct_answer_en": null,
+    "explanation_es": "Cuando el texto buscado no aparece en la cadena, instr devuelve 0. NULL solo aparece si alguno de los dos argumentos es NULL, y -1 es el convenio de otros lenguajes, no de SQLite.",
+    "explanation_en": "When the searched text does not appear in the string, instr returns 0. NULL only appears if one of the two arguments is NULL, and -1 is a convention of other languages, not of SQLite.",
+    "source": "SQLite Documentation — https://www.sqlite.org/lang_corefunc.html",
+    "expected_time_ms": 22000,
+    "tags": [
+      "sqlite",
+      "instr",
+      "texto"
+    ]
+  },
+  {
+    "id": "q120803mc002",
+    "skill_id": "sk120803",
+    "type": "multiple_choice",
+    "difficulty_tier": "medium",
+    "question_es": "¿Qué devuelve substr('database', -4, 2)?",
+    "question_en": "What does substr('database', -4, 2) return?",
+    "options_es": [
+      "'da'",
+      "'se'",
+      "'as'",
+      "'ba'"
+    ],
+    "options_en": [
+      "'da'",
+      "'se'",
+      "'as'",
+      "'ba'"
+    ],
+    "correct_index": 3,
+    "correct_answer_es": null,
+    "correct_answer_en": null,
+    "explanation_es": "Con un índice negativo el primer carácter se cuenta desde la derecha: -4 apunta a la 'b' de 'base', y con longitud 2 salen 'ba'. 'se' sería substr('database', -2), que son los dos últimos caracteres.",
+    "explanation_en": "With a negative index the first character is counted from the right: -4 points to the 'b' of 'base', and with length 2 the result is 'ba'. 'se' would be substr('database', -2), the last two characters.",
+    "source": "SQLite Documentation — https://www.sqlite.org/lang_corefunc.html",
+    "expected_time_ms": 45000,
+    "tags": [
+      "sqlite",
+      "substr",
+      "texto"
+    ]
+  },
+  {
+    "id": "q120803mc003",
+    "skill_id": "sk120803",
+    "type": "multiple_choice",
+    "difficulty_tier": "medium",
+    "question_es": "¿Qué devuelve abs('abc'), con un texto que no se puede convertir a número?",
+    "question_en": "What does abs('abc') return, given a text that cannot be converted to a number?",
+    "options_es": [
+      "0.0 (REAL)",
+      "NULL",
+      "'abc' sin cambios",
+      "Un error de tipo"
+    ],
+    "options_en": [
+      "0.0 (REAL)",
+      "NULL",
+      "'abc' unchanged",
+      "A type error"
+    ],
+    "correct_index": 0,
+    "correct_answer_es": null,
+    "correct_answer_en": null,
+    "explanation_es": "Si el argumento es un texto o blob no convertible, abs devuelve 0.0 como valor real. Solo devuelve NULL cuando el argumento ya es NULL, y SQLite no lanza error de tipo aquí.",
+    "explanation_en": "If the argument is a text or blob that cannot be converted, abs returns 0.0 as a real value. It only returns NULL when the argument is already NULL, and SQLite raises no type error here.",
+    "source": "SQLite Documentation — https://www.sqlite.org/lang_corefunc.html",
+    "expected_time_ms": 40000,
+    "tags": [
+      "sqlite",
+      "abs",
+      "numerico"
+    ]
+  },
+  {
+    "id": "q120803mc004",
+    "skill_id": "sk120803",
+    "type": "multiple_choice",
+    "difficulty_tier": "hard",
+    "question_es": "¿Qué devuelve trim('xyaxbyx', 'xy')?",
+    "question_en": "What does trim('xyaxbyx', 'xy') return?",
+    "options_es": [
+      "'ab'",
+      "'axb'",
+      "'xyaxbyx'",
+      "'yaxby'"
+    ],
+    "options_en": [
+      "'ab'",
+      "'axb'",
+      "'xyaxbyx'",
+      "'yaxby'"
+    ],
+    "correct_index": 1,
+    "correct_answer_es": null,
+    "correct_answer_en": null,
+    "explanation_es": "El segundo argumento es un conjunto de caracteres: trim quita de ambos extremos cualquier 'x' o 'y' hasta toparse con otro carácter, y deja intacto lo de dentro, así que sale 'axb'. 'ab' sería quitar todas las x e y de la cadena, cosa que trim no hace.",
+    "explanation_en": "The second argument is a set of characters: trim strips any 'x' or 'y' from both ends until it meets another character and leaves the inside untouched, so the result is 'axb'. 'ab' would mean removing every x and y in the string, which trim does not do.",
+    "source": "SQLite Documentation — https://www.sqlite.org/lang_corefunc.html",
+    "expected_time_ms": 75000,
+    "tags": [
+      "sqlite",
+      "trim",
+      "texto"
+    ]
+  },
+  {
+    "id": "q120803mc005",
+    "skill_id": "sk120803",
+    "type": "multiple_choice",
+    "difficulty_tier": "easy",
+    "question_es": "¿Qué función de SQLite es un alias de format()?",
+    "question_en": "Which SQLite function is an alias of format()?",
+    "options_es": [
+      "printf()",
+      "sprintf()",
+      "char()",
+      "quote()"
+    ],
+    "options_en": [
+      "printf()",
+      "sprintf()",
+      "char()",
+      "quote()"
+    ],
+    "correct_index": 0,
+    "correct_answer_es": null,
+    "correct_answer_en": null,
+    "explanation_es": "printf() es el nombre original de format() y se conserva como alias. sprintf() existe en C y en otros lenguajes, pero SQLite no lo define.",
+    "explanation_en": "printf() is the original name of format() and is kept as an alias. sprintf() exists in C and other languages, but SQLite does not define it.",
+    "source": "SQLite Documentation — https://www.sqlite.org/lang_corefunc.html",
+    "expected_time_ms": 22000,
+    "tags": [
+      "sqlite",
+      "printf",
+      "format"
+    ]
+  },
+  {
+    "id": "q120803tf001",
+    "skill_id": "sk120803",
+    "type": "true_false",
+    "difficulty_tier": "hard",
+    "question_es": "En SQLite, upper('año') devuelve 'AñO', porque upper() solo convierte las letras minúsculas ASCII.",
+    "question_en": "In SQLite, upper('año') returns 'AñO', because upper() only converts lower-case ASCII letters.",
+    "options_es": [
+      "Verdadero",
+      "Falso"
+    ],
+    "options_en": [
+      "True",
+      "False"
+    ],
+    "correct_index": 0,
+    "correct_answer_es": null,
+    "correct_answer_en": null,
+    "explanation_es": "Verdadero. upper() solo pasa a mayúscula las letras ASCII, así que la ñ queda igual. Quien espere 'AÑO' está asumiendo que la función entiende todo Unicode, y no es así.",
+    "explanation_en": "True. upper() only converts ASCII letters to upper case, so the ñ stays as it is. Anyone expecting 'AÑO' is assuming the function understands all of Unicode, and it does not.",
+    "source": "SQLite Documentation — https://www.sqlite.org/lang_corefunc.html",
+    "expected_time_ms": 70000,
+    "tags": [
+      "sqlite",
+      "upper",
+      "unicode"
+    ]
+  },
+  {
+    "id": "q120803sql001",
+    "skill_id": "sk120803",
+    "type": "sql_exec",
+    "difficulty_tier": "medium",
+    "question_es": "Completa el hueco para que la consulta muestre cada precio redondeado a 2 decimales.",
+    "question_en": "Fill in the blank so the query shows each price rounded to 2 decimal places.",
+    "options_es": null,
+    "options_en": null,
+    "code_es": "CREATE TABLE prices(item TEXT, price REAL);\nINSERT INTO prices VALUES ('tea', 2.346), ('milk', 1.5), ('rice', 3.14159);\nSELECT item, round(price, ___) AS r FROM prices ORDER BY item",
+    "code_en": "CREATE TABLE prices(item TEXT, price REAL);\nINSERT INTO prices VALUES ('tea', 2.346), ('milk', 1.5), ('rice', 3.14159);\nSELECT item, round(price, ___) AS r FROM prices ORDER BY item",
+    "correct_index": null,
+    "correct_answer_es": "item | r\n-----+--\nmilk | 1.5\nrice | 3.14\ntea | 2.35",
+    "correct_answer_en": "item | r\n-----+--\nmilk | 1.5\nrice | 3.14\ntea | 2.35",
+    "explanation_es": "El segundo argumento de round indica cuántos dígitos se conservan a la derecha del punto decimal; con 2, 3.14159 pasa a 3.14 y 2.346 a 2.35. Con 0 saldrían enteros y con 1 solo un decimal.",
+    "explanation_en": "The second argument of round says how many digits are kept to the right of the decimal point; with 2, 3.14159 becomes 3.14 and 2.346 becomes 2.35. With 0 you would get whole numbers and with 1 only one decimal.",
+    "source": "SQLite Documentation — https://www.sqlite.org/lang_corefunc.html",
+    "expected_time_ms": 65000,
+    "tags": [
+      "sqlite",
+      "round",
+      "numerico"
+    ]
+  },
+  {
+    "id": "q120803sql002",
+    "skill_id": "sk120803",
+    "type": "sql_exec",
+    "difficulty_tier": "hard",
+    "question_es": "Completa el hueco para que replace elimine todos los guiones de cada código.",
+    "question_en": "Fill in the blank so replace removes all the hyphens from each code.",
+    "options_es": null,
+    "options_en": null,
+    "code_es": "CREATE TABLE items(code TEXT);\nINSERT INTO items VALUES ('A-1-X'), ('B-22'), ('C-3-Y-4');\nSELECT code, replace(code, '-', ___) AS limpio FROM items ORDER BY code",
+    "code_en": "CREATE TABLE items(code TEXT);\nINSERT INTO items VALUES ('A-1-X'), ('B-22'), ('C-3-Y-4');\nSELECT code, replace(code, '-', ___) AS limpio FROM items ORDER BY code",
+    "correct_index": null,
+    "correct_answer_es": "code | limpio\n-----+-------\nA-1-X | A1X\nB-22 | B22\nC-3-Y-4 | C3Y4",
+    "correct_answer_en": "code | limpio\n-----+-------\nA-1-X | A1X\nB-22 | B22\nC-3-Y-4 | C3Y4",
+    "explanation_es": "replace(X, Y, Z) sustituye cada aparición de Y por Z, y con una cadena vacía como Z el guion simplemente desaparece. Si pusieras NULL, el resultado de todas las filas sería NULL.",
+    "explanation_en": "replace(X, Y, Z) substitutes every occurrence of Y with Z, and with an empty string as Z the hyphen simply disappears. If you used NULL, the result for every row would be NULL.",
+    "source": "SQLite Documentation — https://www.sqlite.org/lang_corefunc.html",
+    "expected_time_ms": 70000,
+    "tags": [
+      "sqlite",
+      "replace",
+      "texto"
+    ]
+  },
+  {
+    "id": "q120803sql003",
+    "skill_id": "sk120803",
+    "type": "sql_exec",
+    "difficulty_tier": "expert",
+    "question_es": "Completa el hueco para que la columna bytes muestre el tamaño en bytes de cada texto, no su número de caracteres.",
+    "question_en": "Fill in the blank so the bytes column shows the size in bytes of each text, not its number of characters.",
+    "options_es": null,
+    "options_en": null,
+    "code_es": "CREATE TABLE t(s TEXT);\nINSERT INTO t VALUES ('año'), ('sol'), ('über');\nSELECT s, length(s) AS chars, length(___) AS bytes FROM t ORDER BY s",
+    "code_en": "CREATE TABLE t(s TEXT);\nINSERT INTO t VALUES ('año'), ('sol'), ('über');\nSELECT s, length(s) AS chars, length(___) AS bytes FROM t ORDER BY s",
+    "correct_index": null,
+    "correct_answer_es": "s | chars | bytes\n--+-------+------\naño | 3 | 4\nsol | 3 | 3\nüber | 4 | 5",
+    "correct_answer_en": "s | chars | bytes\n--+-------+------\naño | 3 | 4\nsol | 3 | 3\nüber | 4 | 5",
+    "explanation_es": "Para un texto, length cuenta caracteres; para un BLOB cuenta bytes. Al convertir s a BLOB, la ñ y la ü ocupan dos bytes cada una en UTF-8, y por eso 'año' pasa de 3 a 4.",
+    "explanation_en": "For a text, length counts characters; for a BLOB it counts bytes. Once s is cast to BLOB, the ñ and the ü take two bytes each in UTF-8, which is why 'año' goes from 3 to 4.",
+    "source": "SQLite Documentation — https://www.sqlite.org/lang_corefunc.html",
+    "expected_time_ms": 100000,
+    "tags": [
+      "sqlite",
+      "length",
+      "blob",
+      "utf8"
+    ]
+  },
+  {
+    "id": "q120803fb001",
+    "skill_id": "sk120803",
+    "type": "fill_blank",
+    "difficulty_tier": "medium",
+    "question_es": "La función ___(X) devuelve el tipo de dato de X como texto, por ejemplo 'integer' o 'real'.",
+    "question_en": "The function ___(X) returns the data type of X as text, for example 'integer' or 'real'.",
+    "options_es": null,
+    "options_en": null,
+    "correct_index": null,
+    "correct_answer_es": "typeof",
+    "correct_answer_en": "typeof",
+    "explanation_es": "typeof(X) devuelve una cadena que indica el tipo de dato de la expresión X. Los resultados posibles son 'null', 'integer', 'real', 'text' y 'blob'.",
+    "explanation_en": "typeof(X) returns a string that indicates the datatype of the expression X. The possible results are 'null', 'integer', 'real', 'text' and 'blob'.",
+    "source": "SQLite Documentation — https://www.sqlite.org/lang_corefunc.html",
+    "expected_time_ms": 40000,
+    "tags": [
+      "sqlite",
+      "typeof",
+      "tipos"
+    ]
+  }
+]

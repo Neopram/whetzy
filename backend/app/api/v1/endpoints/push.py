@@ -33,13 +33,16 @@ logger = logging.getLogger(__name__)
 router = APIRouter()
 
 
-def _require_admin(
-    request: Request, x_admin_key: str | None = Header(None, alias="X-Admin-Key")
+async def _require_admin(
+    request: Request,
+    x_admin_timestamp: str = Header(default=""),
+    x_admin_nonce: str = Header(default=""),
+    x_admin_signature: str = Header(default=""),
 ) -> None:
-    from app.core.admin_auth import static_key_matches
+    """Petición de script firmada con HMAC (H2): ya no se acepta `X-Admin-Key` en claro."""
+    from app.core.admin_auth import verify_signed_admin_request
 
-    if not static_key_matches(x_admin_key, request):
-        raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail="Admin key required")
+    await verify_signed_admin_request(request, x_admin_timestamp, x_admin_nonce, x_admin_signature)
 
 
 class SubscriptionKeys(BaseModel):

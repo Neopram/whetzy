@@ -1,0 +1,246 @@
+{
+  "questions": [
+    {
+      "id": "q150107001",
+      "skill_id": "sk150107",
+      "type": "mcq",
+      "difficulty_tier": "easy",
+      "question_es": "Acabas de crear un archivo y `locate` no lo encuentra aunque existe. ¿Qué hay que hacer para que aparezca?",
+      "question_en": "You just created a file and `locate` does not find it even though it exists. What makes it show up?",
+      "options_es": [
+        "Repetir la búsqueda con `locate -i` y el nombre completo",
+        "Ejecutar `which` con el nombre del archivo creado",
+        "Añadir comillas y asteriscos al patrón",
+        "Recalcular la base de datos con `sudo updatedb`"
+      ],
+      "options_en": [
+        "Repeat the search with `locate -i` and the full name",
+        "Run `which` with the name of the created file",
+        "Add quotes and asterisks to the pattern",
+        "Recompute the database with `sudo updatedb`"
+      ],
+      "correct_index": 3,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "`locate` consulta una base de datos que se regenera cada cierto tiempo, así que los archivos nuevos no están hasta que se ejecuta `sudo updatedb`.",
+      "explanation_en": "`locate` reads a database that is rebuilt only now and then, so new files are missing until `sudo updatedb` is run.",
+      "source": "tldr-pages (locate) — https://github.com/tldr-pages/tldr/blob/main/pages/linux/locate.md",
+      "expected_time_ms": 25000
+    },
+    {
+      "id": "q150107002",
+      "skill_id": "sk150107",
+      "type": "mcq",
+      "difficulty_tier": "easy",
+      "question_es": "Tienes dos versiones de un programa instaladas en directorios distintos del `$PATH`. ¿Qué comando muestra la ruta de todas las coincidencias y no solo la primera?",
+      "question_en": "Two versions of a program are installed in different directories of the `$PATH`. Which command shows the path of every match, not just the first?",
+      "options_es": [
+        "`which programa`",
+        "`locate -i programa`",
+        "`which -a programa`",
+        "`find programa -a`"
+      ],
+      "options_en": [
+        "`which program`",
+        "`locate -i program`",
+        "`which -a program`",
+        "`find program -a`"
+      ],
+      "correct_index": 2,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "`which -a` (`--all`) lista todos los ejecutables que coinciden en el `$PATH`.",
+      "explanation_en": "`which -a` (`--all`) lists every matching executable found in the `$PATH`.",
+      "source": "tldr-pages (which) — https://github.com/tldr-pages/tldr/blob/main/pages/common/which.md",
+      "expected_time_ms": 25000
+    },
+    {
+      "id": "q150107003",
+      "skill_id": "sk150107",
+      "type": "true_false",
+      "difficulty_tier": "easy",
+      "question_es": "El comando `find . -type d -iname '*lib*'` encuentra directorios llamados `Lib`, `lib` o `MyLIB`, sin distinguir mayúsculas.",
+      "question_en": "The command `find . -type d -iname '*lib*'` finds directories named `Lib`, `lib` or `MyLIB`, ignoring letter case.",
+      "options_es": [
+        "Verdadero",
+        "Falso"
+      ],
+      "options_en": [
+        "True",
+        "False"
+      ],
+      "correct_index": 0,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "`-type d` limita a directorios e `-iname` compara el nombre sin distinguir mayúsculas.",
+      "explanation_en": "`-type d` restricts matches to directories and `-iname` compares the name case-insensitively.",
+      "source": "tldr-pages (find) — https://github.com/tldr-pages/tldr/blob/main/pages/common/find.md",
+      "expected_time_ms": 15000
+    },
+    {
+      "id": "q150107004",
+      "skill_id": "sk150107",
+      "type": "true_false",
+      "difficulty_tier": "medium",
+      "question_es": "Al ejecutar `locate log`, un patrón sin comodines, solo se obtienen los archivos cuyo nombre es exactamente `log`.",
+      "question_en": "Running `locate log`, a pattern with no wildcards, returns only files whose name is exactly `log`.",
+      "options_es": [
+        "Verdadero",
+        "Falso"
+      ],
+      "options_en": [
+        "True",
+        "False"
+      ],
+      "correct_index": 1,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "Es falso: sin comodines, el patrón se trata como `*log*` y coincide con cualquier ruta que lo contenga. Para un nombre exacto se usa `\"*/log\"`.",
+      "explanation_en": "False: with no wildcards the pattern is treated as `*log*` and matches any path containing it. For an exact name use `\"*/log\"`.",
+      "source": "tldr-pages (locate) — https://github.com/tldr-pages/tldr/blob/main/pages/linux/locate.md",
+      "expected_time_ms": 15000
+    },
+    {
+      "id": "q150107005",
+      "skill_id": "sk150107",
+      "type": "fill_blank",
+      "difficulty_tier": "easy",
+      "question_es": "Para buscar archivos de más de 500 KB solo en el directorio actual, sin entrar en subdirectorios: `find . ___ 1 -size +500k`.",
+      "question_en": "To find files over 500 KB only in the current directory, without descending into subdirectories: `find . ___ 1 -size +500k`.",
+      "options_es": null,
+      "options_en": null,
+      "correct_index": null,
+      "correct_answer_es": "-maxdepth",
+      "correct_answer_en": "-maxdepth",
+      "explanation_es": "`-maxdepth 1` limita la búsqueda al nivel inicial; sin él, `find` recorrería todo el árbol.",
+      "explanation_en": "`-maxdepth 1` restricts the search to the starting level; without it `find` would walk the whole tree.",
+      "source": "tldr-pages (find) — https://github.com/tldr-pages/tldr/blob/main/pages/common/find.md",
+      "expected_time_ms": 30000
+    },
+    {
+      "id": "q150107006",
+      "skill_id": "sk150107",
+      "type": "fill_blank",
+      "difficulty_tier": "medium",
+      "question_es": "Para ejecutar `wc -l` sobre cada archivo `.log` encontrado: `find . -name '*.log' ___ wc -l {} \\;`",
+      "question_en": "To run `wc -l` on every `.log` file found: `find . -name '*.log' ___ wc -l {} \\;`",
+      "options_es": null,
+      "options_en": null,
+      "correct_index": null,
+      "correct_answer_es": "-exec",
+      "correct_answer_en": "-exec",
+      "explanation_es": "`-exec` ejecuta un comando por cada resultado y `{}` se sustituye por el nombre del archivo.",
+      "explanation_en": "`-exec` runs a command for each result and `{}` is replaced by the file name.",
+      "source": "tldr-pages (find) — https://github.com/tldr-pages/tldr/blob/main/pages/common/find.md",
+      "expected_time_ms": 30000
+    },
+    {
+      "id": "q150107007",
+      "skill_id": "sk150107",
+      "type": "code_output",
+      "difficulty_tier": "medium",
+      "question_es": "¿Qué imprime este comando?\n\n```bash\nmkdir -p src/vendor\ntouch src/a.py src/vendor/b.py\nfind . -name '*.py' -not -path '*/vendor/*'\n```",
+      "question_en": "What does this command print?\n\n```bash\nmkdir -p src/vendor\ntouch src/a.py src/vendor/b.py\nfind . -name '*.py' -not -path '*/vendor/*'\n```",
+      "options_es": [
+        "./src/a.py",
+        "./src/vendor/b.py",
+        "./src/a.py\n./src/vendor/b.py",
+        "No imprime nada"
+      ],
+      "options_en": [
+        "./src/a.py",
+        "./src/vendor/b.py",
+        "./src/a.py\n./src/vendor/b.py",
+        "It prints nothing"
+      ],
+      "correct_index": 0,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "`-not -path '*/vendor/*'` descarta lo que está bajo `vendor`, así que solo queda `./src/a.py`.",
+      "explanation_en": "`-not -path '*/vendor/*'` drops everything under `vendor`, leaving only `./src/a.py`.",
+      "source": "tldr-pages (find) — https://github.com/tldr-pages/tldr/blob/main/pages/common/find.md",
+      "expected_time_ms": 40000
+    },
+    {
+      "id": "q150107008",
+      "skill_id": "sk150107",
+      "type": "code_output",
+      "difficulty_tier": "hard",
+      "question_es": "¿Qué imprime este comando?\n\n```bash\nmkdir d\ntouch e.txt\necho hi > f.txt\nfind . -mindepth 1 -empty | sort\n```",
+      "question_en": "What does this command print?\n\n```bash\nmkdir d\ntouch e.txt\necho hi > f.txt\nfind . -mindepth 1 -empty | sort\n```",
+      "options_es": [
+        "./e.txt",
+        "./d",
+        "./d\n./e.txt",
+        "./e.txt\n./f.txt"
+      ],
+      "options_en": [
+        "./e.txt",
+        "./d",
+        "./d\n./e.txt",
+        "./e.txt\n./f.txt"
+      ],
+      "correct_index": 2,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "`-empty` acepta tanto archivos como directorios vacíos: `d` y `e.txt` lo están; `f.txt` tiene contenido.",
+      "explanation_en": "`-empty` matches both empty files and empty directories: `d` and `e.txt` are empty; `f.txt` has content.",
+      "source": "tldr-pages (find) — https://github.com/tldr-pages/tldr/blob/main/pages/common/find.md",
+      "expected_time_ms": 40000
+    },
+    {
+      "id": "q150107009",
+      "skill_id": "sk150107",
+      "type": "mcq",
+      "difficulty_tier": "medium",
+      "question_es": "Necesitas saber dónde están el binario y la página de manual de `ssh` con un solo comando. ¿Cuál usas?",
+      "question_en": "You need to know where both the binary and the manual page of `ssh` are, with a single command. Which one do you use?",
+      "options_es": [
+        "`which ssh`",
+        "`type ssh`",
+        "`whereis ssh`",
+        "`find ssh -type f`"
+      ],
+      "options_en": [
+        "`which ssh`",
+        "`type ssh`",
+        "`whereis ssh`",
+        "`find ssh -type f`"
+      ],
+      "correct_index": 2,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "`whereis` devuelve binario, fuentes y páginas de manual; `which` solo la ruta del ejecutable.",
+      "explanation_en": "`whereis` reports binary, source and manual pages; `which` gives only the executable path.",
+      "source": "tldr-pages (whereis) — https://github.com/tldr-pages/tldr/blob/main/pages/linux/whereis.md",
+      "expected_time_ms": 25000
+    },
+    {
+      "id": "q150107010",
+      "skill_id": "sk150107",
+      "type": "mcq",
+      "difficulty_tier": "hard",
+      "question_es": "Quieres lanzar `tar` una sola vez con todos los archivos hallados por `find` como argumentos, en vez de una vez por archivo. ¿Cómo debe terminar el `-exec`?",
+      "question_en": "You want to run `tar` once with all the files found by `find` as arguments, instead of once per file. How should the `-exec` end?",
+      "options_es": [
+        "Con `\\;` tras las llaves `{}`",
+        "Con `-print` tras las llaves `{}`",
+        "Con `-and` tras las llaves `{}`",
+        "Con `\\+` tras las llaves `{}`"
+      ],
+      "options_en": [
+        "With `\\;` after the braces `{}`",
+        "With `-print` after the braces `{}`",
+        "With `-and` after the braces `{}`",
+        "With `\\+` after the braces `{}`"
+      ],
+      "correct_index": 3,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "`\\+` agrupa los resultados en una única invocación; `\\;` ejecuta el comando una vez por archivo.",
+      "explanation_en": "`\\+` batches the results into one invocation; `\\;` runs the command once per file.",
+      "source": "tldr-pages (find) — https://github.com/tldr-pages/tldr/blob/main/pages/common/find.md",
+      "expected_time_ms": 25000
+    }
+  ]
+}

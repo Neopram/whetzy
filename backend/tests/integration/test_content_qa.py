@@ -5,13 +5,14 @@ from __future__ import annotations
 import uuid
 
 from app.models.content import Module, Question, Skill, Track
+from tests.admin_signer import AdminSigner
 
 CONTENT = "/api/v1/content"
 ADMIN_KEY = "test-admin-key-5-2"
 
 
-def _admin(key: str = ADMIN_KEY) -> dict:
-    return {"X-Admin-Key": key}
+def _admin(key: str = ADMIN_KEY) -> AdminSigner:
+    return AdminSigner(key)
 
 
 async def _make_question(db_session, *, defective: bool = False, **overrides) -> Question:
@@ -59,7 +60,7 @@ async def test_qa_valid_question_passes(client, db_session, monkeypatch):
     r = await client.post(
         f"{CONTENT}/qa",
         json={"question_id": q.id},
-        headers=_admin(),
+        auth=_admin(),
     )
     assert r.status_code == 200, r.text
     body = r.json()
@@ -76,7 +77,7 @@ async def test_qa_defective_question_fails(client, db_session, monkeypatch):
     r = await client.post(
         f"{CONTENT}/qa",
         json={"question_id": q.id},
-        headers=_admin(),
+        auth=_admin(),
     )
     assert r.status_code == 200, r.text
     body = r.json()
@@ -96,7 +97,7 @@ async def test_qa_unknown_question_returns_404(client, db_session, monkeypatch):
     r = await client.post(
         f"{CONTENT}/qa",
         json={"question_id": "q_does_not_exist"},
-        headers=_admin(),
+        auth=_admin(),
     )
     assert r.status_code == 404
 
@@ -105,7 +106,7 @@ async def test_qa_includes_severity_in_issues(client, db_session, monkeypatch):
     monkeypatch.setattr("app.core.config.settings.CONTENT_ADMIN_KEY", ADMIN_KEY)
     q = await _make_question(db_session, defective=True)
 
-    r = await client.post(f"{CONTENT}/qa", json={"question_id": q.id}, headers=_admin())
+    r = await client.post(f"{CONTENT}/qa", json={"question_id": q.id}, auth=_admin())
     assert r.status_code == 200
     severities = {i["severity"] for i in r.json()["issues"]}
     assert severities & {"CRITICAL", "HIGH", "MEDIUM", "LOW"}
@@ -122,7 +123,7 @@ async def test_qa_batch_mixed(client, db_session, monkeypatch):
     r = await client.post(
         f"{CONTENT}/qa/batch",
         json={"question_ids": [good.id, bad.id]},
-        headers=_admin(),
+        auth=_admin(),
     )
     assert r.status_code == 200, r.text
     results = r.json()
@@ -142,7 +143,7 @@ async def test_qa_batch_missing_question_returns_404(client, db_session, monkeyp
     r = await client.post(
         f"{CONTENT}/qa/batch",
         json={"question_ids": ["q_does_not_exist_1", "q_does_not_exist_2"]},
-        headers=_admin(),
+        auth=_admin(),
     )
     assert r.status_code == 404
 
@@ -152,6 +153,6 @@ async def test_qa_batch_empty_list_rejected(client, db_session, monkeypatch):
     r = await client.post(
         f"{CONTENT}/qa/batch",
         json={"question_ids": []},
-        headers=_admin(),
+        auth=_admin(),
     )
     assert r.status_code == 422

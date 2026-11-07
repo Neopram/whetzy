@@ -416,6 +416,16 @@
               "id": "sk020105",
               "name_es": "Clases abstractas (ABC)",
               "name_en": "Abstract classes (ABC)"
+            },
+            {
+              "id": "sk020106",
+              "name_es": "Dataclasses",
+              "name_en": "Dataclasses"
+            },
+            {
+              "id": "sk020107",
+              "name_es": "Enumeraciones (enum)",
+              "name_en": "Enumerations (enum)"
             }
           ],
           "level": 1
@@ -532,6 +542,16 @@
               "id": "sk020505",
               "name_es": "TDD (desarrollo guiado por pruebas)",
               "name_en": "TDD (test-driven development)"
+            },
+            {
+              "id": "sk020506",
+              "name_es": "unittest",
+              "name_en": "unittest"
+            },
+            {
+              "id": "sk020507",
+              "name_es": "doctest",
+              "name_en": "doctest"
             }
           ],
           "level": 3
@@ -559,6 +579,35 @@
             }
           ],
           "level": 3
+        },
+        {
+          "id": "mod0207",
+          "name_es": "Texto, recursos y registro",
+          "name_en": "Text, resources and logging",
+          "order": 7,
+          "skills": [
+            {
+              "id": "sk020701",
+              "name_es": "Expresiones regulares (re)",
+              "name_en": "Regular expressions (re)"
+            },
+            {
+              "id": "sk020702",
+              "name_es": "Context managers con contextlib",
+              "name_en": "Context managers with contextlib"
+            },
+            {
+              "id": "sk020703",
+              "name_es": "Registro con logging",
+              "name_en": "Logging"
+            },
+            {
+              "id": "sk020704",
+              "name_es": "Patrones de archivos: glob y pathlib",
+              "name_en": "File patterns: glob and pathlib"
+            }
+          ],
+          "level": 1
         }
       ]
     },
@@ -595,6 +644,16 @@
               "id": "sk030104",
               "name_es": "Bytecode y el módulo dis",
               "name_en": "Bytecode and the dis module"
+            },
+            {
+              "id": "sk030105",
+              "name_es": "weakref: referencias débiles",
+              "name_en": "weakref: weak references"
+            },
+            {
+              "id": "sk030106",
+              "name_es": "__slots__ y almacenamiento de instancias",
+              "name_en": "__slots__ and instance storage"
             }
           ],
           "level": 1
@@ -624,6 +683,11 @@
               "id": "sk030204",
               "name_es": "asyncio.gather y sincronización",
               "name_en": "asyncio.gather and synchronization"
+            },
+            {
+              "id": "sk030205",
+              "name_es": "contextvars: variables de contexto",
+              "name_en": "contextvars: context variables"
             }
           ],
           "level": 1
@@ -682,6 +746,11 @@
               "id": "sk030404",
               "name_es": "mypy y verificación estática",
               "name_en": "mypy and static checking"
+            },
+            {
+              "id": "sk030405",
+              "name_es": "TypedDict, Literal, Final y NewType",
+              "name_en": "TypedDict, Literal, Final and NewType"
             }
           ],
           "level": 2
@@ -740,6 +809,35 @@
               "id": "sk030604",
               "name_es": "Cython y alternativas",
               "name_en": "Cython and alternatives"
+            }
+          ],
+          "level": 3
+        },
+        {
+          "id": "mod0307",
+          "name_es": "Lenguaje y biblioteca avanzados",
+          "name_en": "Advanced language and library",
+          "order": 7,
+          "skills": [
+            {
+              "id": "sk030701",
+              "name_es": "Coincidencia estructural: match/case",
+              "name_en": "Structural pattern matching: match/case"
+            },
+            {
+              "id": "sk030702",
+              "name_es": "ExceptionGroup y except*",
+              "name_en": "ExceptionGroup and except*"
+            },
+            {
+              "id": "sk030703",
+              "name_es": "decimal y fractions: aritmética exacta",
+              "name_en": "decimal and fractions: exact arithmetic"
+            },
+            {
+              "id": "sk030704",
+              "name_es": "functools: singledispatch, cached_property y total_ordering",
+              "name_en": "functools: singledispatch, cached_property and total_ordering"
             }
           ],
           "level": 3
@@ -2656,6 +2754,93 @@
             }
           ],
           "level": 3
+        },
+        {
+          "id": "mod1206",
+          "name_es": "Definición de datos y restricciones",
+          "name_en": "Data definition and constraints",
+          "order": 6,
+          "skills": [
+            {
+              "id": "sk120601",
+              "name_es": "CREATE TABLE y tipos de datos",
+              "name_en": "CREATE TABLE and data types"
+            },
+            {
+              "id": "sk120602",
+              "name_es": "ALTER TABLE y DROP TABLE",
+              "name_en": "ALTER TABLE and DROP TABLE"
+            },
+            {
+              "id": "sk120603",
+              "name_es": "Restricciones: PRIMARY KEY, UNIQUE, NOT NULL y CHECK",
+              "name_en": "Constraints: PRIMARY KEY, UNIQUE, NOT NULL and CHECK"
+            },
+            {
+              "id": "sk120604",
+              "name_es": "Claves foráneas e integridad referencial",
+              "name_en": "Foreign keys and referential integrity"
+            }
+          ],
+          "level": 2
+        },
+        {
+          "id": "mod1207",
+          "name_es": "Manipulación de datos y transacciones",
+          "name_en": "Data manipulation and transactions",
+          "order": 7,
+          "skills": [
+            {
+              "id": "sk120701",
+              "name_es": "INSERT, UPDATE y DELETE",
+              "name_en": "INSERT, UPDATE and DELETE"
+            },
+            {
+              "id": "sk120702",
+              "name_es": "Transacciones: BEGIN, COMMIT, ROLLBACK y SAVEPOINT",
+              "name_en": "Transactions: BEGIN, COMMIT, ROLLBACK and SAVEPOINT"
+            },
+            {
+              "id": "sk120703",
+              "name_es": "Vistas: CREATE VIEW y DROP VIEW",
+              "name_en": "Views: CREATE VIEW and DROP VIEW"
+            },
+            {
+              "id": "sk120704",
+              "name_es": "Operaciones de conjuntos: UNION, INTERSECT y EXCEPT",
+              "name_en": "Set operations: UNION, INTERSECT and EXCEPT"
+            }
+          ],
+          "level": 2
+        },
+        {
+          "id": "mod1208",
+          "name_es": "Funciones y expresiones",
+          "name_en": "Functions and expressions",
+          "order": 8,
+          "skills": [
+            {
+              "id": "sk120801",
+              "name_es": "Self join y CROSS JOIN",
+              "name_en": "Self join and CROSS JOIN"
+            },
+            {
+              "id": "sk120802",
+              "name_es": "CASE, COALESCE y NULLIF",
+              "name_en": "CASE, COALESCE and NULLIF"
+            },
+            {
+              "id": "sk120803",
+              "name_es": "Funciones de texto y numéricas",
+              "name_en": "Text and numeric functions"
+            },
+            {
+              "id": "sk120804",
+              "name_es": "Fechas y horas: date, time y strftime",
+              "name_en": "Dates and times: date, time and strftime"
+            }
+          ],
+          "level": 3
         }
       ]
     },
@@ -3010,6 +3195,64 @@
               "name_en": "Proxy, Reflect and metaprogramming"
             }
           ]
+        },
+        {
+          "id": "mod1407",
+          "name_es": "APIs de la plataforma web",
+          "name_en": "Web platform APIs",
+          "order": 7,
+          "level": 3,
+          "skills": [
+            {
+              "id": "sk140701",
+              "name_es": "URL y URLSearchParams",
+              "name_en": "URL and URLSearchParams"
+            },
+            {
+              "id": "sk140702",
+              "name_es": "Request, Response y Headers de fetch",
+              "name_en": "Fetch Request, Response and Headers"
+            },
+            {
+              "id": "sk140703",
+              "name_es": "JSON y structuredClone",
+              "name_en": "JSON and structuredClone"
+            },
+            {
+              "id": "sk140704",
+              "name_es": "Expresiones regulares",
+              "name_en": "Regular expressions"
+            }
+          ]
+        },
+        {
+          "id": "mod1408",
+          "name_es": "Calidad, estado y rendimiento",
+          "name_en": "Quality, state and performance",
+          "order": 8,
+          "level": 3,
+          "skills": [
+            {
+              "id": "sk140801",
+              "name_es": "Pruebas unitarias y aserciones",
+              "name_en": "Unit testing and assertions"
+            },
+            {
+              "id": "sk140802",
+              "name_es": "Actualizaciones inmutables y funciones puras",
+              "name_en": "Immutable updates and pure functions"
+            },
+            {
+              "id": "sk140803",
+              "name_es": "Reducers",
+              "name_en": "Reducers"
+            },
+            {
+              "id": "sk140804",
+              "name_es": "Memoización y coste de recálculo",
+              "name_en": "Memoization and recomputation cost"
+            }
+          ]
         }
       ]
     },
@@ -3047,6 +3290,26 @@
               "id": "sk150104",
               "name_es": "Variables de entorno y shell",
               "name_en": "Environment variables and shell"
+            },
+            {
+              "id": "sk150106",
+              "name_es": "Comillas y escape",
+              "name_en": "Quoting and escaping"
+            },
+            {
+              "id": "sk150107",
+              "name_es": "Búsqueda de archivos (find, locate, which)",
+              "name_en": "Finding files (find, locate, which)"
+            },
+            {
+              "id": "sk150105",
+              "name_es": "Comodines y expansión de nombres de archivo",
+              "name_en": "Globbing and wildcards"
+            },
+            {
+              "id": "sk150108",
+              "name_es": "Enlaces duros y simbólicos",
+              "name_en": "Hard and symbolic links"
             }
           ]
         },
@@ -3076,6 +3339,36 @@
               "id": "sk150204",
               "name_es": "Redireccionamiento y tuberías",
               "name_en": "Redirection and pipes"
+            },
+            {
+              "id": "sk150205",
+              "name_es": "Permisos especiales y umask",
+              "name_en": "Special permissions and umask"
+            },
+            {
+              "id": "sk150206",
+              "name_es": "Uso de disco y sistemas de archivos",
+              "name_en": "Disk usage and filesystems"
+            },
+            {
+              "id": "sk150207",
+              "name_es": "Archivado y compresión (tar, gzip, zip)",
+              "name_en": "Archiving and compression (tar, gzip, zip)"
+            },
+            {
+              "id": "sk150208",
+              "name_es": "Gestión de paquetes (apt, dnf, rpm)",
+              "name_en": "Package management (apt, dnf, rpm)"
+            },
+            {
+              "id": "sk150209",
+              "name_es": "Control de trabajos (jobs, fg, bg, nohup)",
+              "name_en": "Job control (jobs, fg, bg, nohup)"
+            },
+            {
+              "id": "sk150210",
+              "name_es": "Tareas programadas (cron, at)",
+              "name_en": "Scheduled tasks (cron, at)"
             }
           ]
         },
@@ -3105,6 +3398,74 @@
               "id": "sk150304",
               "name_es": "Herramientas de texto (grep, sed, awk)",
               "name_en": "Text tools (grep, sed, awk)"
+            },
+            {
+              "id": "sk150306",
+              "name_es": "Arrays en bash",
+              "name_en": "Arrays in bash"
+            },
+            {
+              "id": "sk150305",
+              "name_es": "Estado de salida y pruebas condicionales",
+              "name_en": "Exit status and tests"
+            },
+            {
+              "id": "sk150307",
+              "name_es": "Lectura de entrada y here-documents",
+              "name_en": "Reading input and here-documents"
+            },
+            {
+              "id": "sk150308",
+              "name_es": "Expansión de parámetros y manipulación de cadenas",
+              "name_en": "Parameter expansion and string manipulation"
+            },
+            {
+              "id": "sk150309",
+              "name_es": "Scripts más seguros (set -euo pipefail, trap)",
+              "name_en": "Safer scripts (set -euo pipefail, trap)"
+            }
+          ]
+        },
+        {
+          "id": "mod1504",
+          "name_es": "Procesamiento de texto y editores",
+          "name_en": "Text Processing and Editors",
+          "order": 4,
+          "level": 4,
+          "skills": [
+            {
+              "id": "sk150401",
+              "name_es": "Ordenar y procesar columnas (sort, uniq, cut, tr, wc)",
+              "name_en": "Sorting and column tools (sort, uniq, cut, tr, wc)"
+            },
+            {
+              "id": "sk150402",
+              "name_es": "Editores de texto: vi/vim y nano",
+              "name_en": "Text editors: vi/vim and nano"
+            }
+          ]
+        },
+        {
+          "id": "mod1505",
+          "name_es": "Administración del sistema",
+          "name_en": "System Administration",
+          "order": 5,
+          "level": 5,
+          "skills": [
+            {
+              "id": "sk150501",
+              "name_es": "Servicios con systemd (systemctl, journalctl)",
+              "name_en": "systemd services (systemctl, journalctl)"
+            },
+            {
+              "id": "sk150502",
+              "name_es": "Registros e información del sistema",
+              "name_en": "Logs and system information"
+            },
+            {
+              "id": "sk150503",
+              "name_es": "Acceso remoto con SSH",
+              "name_en": "Remote access with SSH"
             }
           ]
         }
@@ -3469,6 +3830,102 @@
               "id": "sk180504",
               "name_es": "Monitoreo y Registros",
               "name_en": "Monitoring and Logging",
+              "order": 4
+            }
+          ]
+        },
+        {
+          "id": "mod1806",
+          "name_es": "Docker Avanzado y Seguridad",
+          "name_en": "Advanced Docker and Security",
+          "order": 6,
+          "skills": [
+            {
+              "id": "sk180601",
+              "name_es": "Aislamiento: namespaces y cgroups",
+              "name_en": "Isolation: Namespaces and cgroups",
+              "order": 1
+            },
+            {
+              "id": "sk180602",
+              "name_es": "Caché de capas y builds multi-stage",
+              "name_en": "Layer Caching and Multi-Stage Builds",
+              "order": 2
+            },
+            {
+              "id": "sk180603",
+              "name_es": "Seguridad de contenedores Docker",
+              "name_en": "Docker Container Security",
+              "order": 3
+            },
+            {
+              "id": "sk180604",
+              "name_es": "Opciones de ejecución y límites de recursos",
+              "name_en": "Runtime Options and Resource Limits",
+              "order": 4
+            }
+          ]
+        },
+        {
+          "id": "mod1807",
+          "name_es": "Cargas y Planificación en Kubernetes",
+          "name_en": "Kubernetes Workloads and Scheduling",
+          "order": 7,
+          "skills": [
+            {
+              "id": "sk180701",
+              "name_es": "StatefulSets y almacenamiento persistente",
+              "name_en": "StatefulSets and Persistent Storage",
+              "order": 1
+            },
+            {
+              "id": "sk180702",
+              "name_es": "Jobs y CronJobs",
+              "name_en": "Jobs and CronJobs",
+              "order": 2
+            },
+            {
+              "id": "sk180703",
+              "name_es": "Planificación: taints, tolerations y afinidad",
+              "name_en": "Scheduling: Taints, Tolerations and Affinity",
+              "order": 3
+            },
+            {
+              "id": "sk180704",
+              "name_es": "Autoescalado: HPA, VPA y de clúster",
+              "name_en": "Autoscaling: HPA, VPA and Cluster",
+              "order": 4
+            }
+          ]
+        },
+        {
+          "id": "mod1808",
+          "name_es": "Despliegue y Extensión de Kubernetes",
+          "name_en": "Kubernetes Delivery and Extension",
+          "order": 8,
+          "skills": [
+            {
+              "id": "sk180801",
+              "name_es": "Rolling updates, rollbacks y despliegues canary",
+              "name_en": "Rolling Updates, Rollbacks and Canary Deployments",
+              "order": 1
+            },
+            {
+              "id": "sk180802",
+              "name_es": "NetworkPolicy y seguridad de Pods",
+              "name_en": "NetworkPolicy and Pod Security",
+              "order": 2
+            },
+            {
+              "id": "sk180803",
+              "name_es": "Gestión declarativa, Kustomize y CI",
+              "name_en": "Declarative Management, Kustomize and CI",
+              "order": 3
+            },
+            {
+              "id": "sk180804",
+              "name_es": "CRDs, operadores y la API de Kubernetes",
+              "name_en": "CRDs, Operators and the Kubernetes API",
               "order": 4
             }
           ]

@@ -1,0 +1,246 @@
+{
+  "questions": [
+    {
+      "id": "q150501001",
+      "skill_id": "sk150501",
+      "type": "mcq",
+      "difficulty_tier": "easy",
+      "question_es": "Acabas de editar un fichero de unidad y quieres que systemd vuelva a leer las unidades nuevas o modificadas. ¿Qué comando usas?",
+      "question_en": "You just edited a unit file and want systemd to rescan for new or changed units. Which command do you use?",
+      "options_es": [
+        "`systemctl daemon-reload`",
+        "`systemctl restart systemd`",
+        "`systemctl reload-units`",
+        "`systemctl enable --all`"
+      ],
+      "options_en": [
+        "`systemctl daemon-reload`",
+        "`systemctl restart systemd`",
+        "`systemctl reload-units`",
+        "`systemctl enable --all`"
+      ],
+      "correct_index": 0,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "`systemctl daemon-reload` recarga systemd y busca unidades nuevas o cambiadas; no reinicia ningún servicio por sí mismo.",
+      "explanation_en": "`systemctl daemon-reload` reloads systemd and scans for new or changed units; it does not restart any service by itself.",
+      "source": "tldr-pages (systemctl) — https://github.com/tldr-pages/tldr/blob/main/pages/linux/systemctl.md",
+      "expected_time_ms": 25000
+    },
+    {
+      "id": "q150501002",
+      "skill_id": "sk150501",
+      "type": "mcq",
+      "difficulty_tier": "easy",
+      "question_es": "Un servicio `nginx.service` falla y quieres leer solo sus mensajes del diario de systemd. ¿Qué comando usas?",
+      "question_en": "A service `nginx.service` is failing and you want to read only its messages from the systemd journal. Which command do you use?",
+      "options_es": [
+        "`journalctl -b nginx.service`",
+        "`journalctl -u nginx.service`",
+        "`journalctl -p nginx.service`",
+        "`journalctl -n nginx.service`"
+      ],
+      "options_en": [
+        "`journalctl -b nginx.service`",
+        "`journalctl -u nginx.service`",
+        "`journalctl -p nginx.service`",
+        "`journalctl -n nginx.service`"
+      ],
+      "correct_index": 1,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "La opción `-u` (`--unit`) filtra los mensajes de una unidad concreta. `-b` elige un arranque, `-p` una prioridad y `-n` un número de líneas.",
+      "explanation_en": "The `-u` (`--unit`) option filters messages from one specific unit. `-b` selects a boot, `-p` a priority and `-n` a number of lines.",
+      "source": "tldr-pages (journalctl) — https://github.com/tldr-pages/tldr/blob/main/pages/linux/journalctl.md",
+      "expected_time_ms": 25000
+    },
+    {
+      "id": "q150501003",
+      "skill_id": "sk150501",
+      "type": "true_false",
+      "difficulty_tier": "easy",
+      "question_es": "`systemctl enable unidad` hace que la unidad se inicie en el arranque del sistema.",
+      "question_en": "`systemctl enable unit` makes the unit start when the system boots.",
+      "options_es": [
+        "Verdadero",
+        "Falso"
+      ],
+      "options_en": [
+        "True",
+        "False"
+      ],
+      "correct_index": 0,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "`enable` marca la unidad para arrancar en el boot y `disable` lo quita. Para arrancarla ahora hace falta `start`.",
+      "explanation_en": "`enable` marks the unit to start at boot and `disable` removes that. To start it right now you need `start`.",
+      "source": "tldr-pages (systemctl) — https://github.com/tldr-pages/tldr/blob/main/pages/linux/systemctl.md",
+      "expected_time_ms": 15000
+    },
+    {
+      "id": "q150501004",
+      "skill_id": "sk150501",
+      "type": "fill_blank",
+      "difficulty_tier": "easy",
+      "question_es": "Para ver las últimas 20 líneas del diario y seguir los mensajes nuevos según llegan, escribes `journalctl -n 20 ___` (opción corta, una letra).",
+      "question_en": "To see the last 20 journal lines and keep following new messages as they arrive, you type `journalctl -n 20 ___` (short option, one letter).",
+      "options_es": null,
+      "options_en": null,
+      "correct_index": null,
+      "correct_answer_es": "-f",
+      "correct_answer_en": "-f",
+      "explanation_es": "`-f` (`--follow`) mantiene abierto el diario y muestra los mensajes según llegan.",
+      "explanation_en": "`-f` (`--follow`) keeps the journal open and prints messages as they arrive.",
+      "source": "tldr-pages (journalctl) — https://github.com/tldr-pages/tldr/blob/main/pages/linux/journalctl.md",
+      "expected_time_ms": 30000
+    },
+    {
+      "id": "q150501005",
+      "skill_id": "sk150501",
+      "type": "mcq",
+      "difficulty_tier": "medium",
+      "question_es": "En un script quieres saber si `sshd` arrancará en el próximo boot, sin imprimir un estado completo. ¿Qué subcomando encaja?",
+      "question_en": "In a script you want to know whether `sshd` will start at the next boot, without printing a full status. Which subcommand fits?",
+      "options_es": [
+        "`systemctl is-enabled sshd`",
+        "`systemctl is-active sshd`",
+        "`systemctl is-failed sshd`",
+        "`systemctl status --full sshd`"
+      ],
+      "options_en": [
+        "`systemctl is-enabled sshd`",
+        "`systemctl is-active sshd`",
+        "`systemctl is-failed sshd`",
+        "`systemctl status --full sshd`"
+      ],
+      "correct_index": 0,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "`is-enabled` informa de si la unidad está habilitada para el arranque. `is-active` mira si corre ahora e `is-failed` si ha fallado.",
+      "explanation_en": "`is-enabled` reports whether the unit is enabled for boot. `is-active` checks whether it runs now and `is-failed` whether it failed.",
+      "source": "tldr-pages (systemctl) — https://github.com/tldr-pages/tldr/blob/main/pages/linux/systemctl.md",
+      "expected_time_ms": 25000
+    },
+    {
+      "id": "q150501006",
+      "skill_id": "sk150501",
+      "type": "mcq",
+      "difficulty_tier": "medium",
+      "question_es": "Quieres ver el contenido de una unidad junto con la ruta absoluta del fichero que systemd está usando. ¿Qué ejecutas?",
+      "question_en": "You want to see a unit's contents together with the absolute path of the file systemd is using. What do you run?",
+      "options_es": [
+        "`systemctl cat unidad`",
+        "`systemctl show unidad`",
+        "`systemctl list-units unidad`",
+        "`systemctl is-enabled unidad`"
+      ],
+      "options_en": [
+        "`systemctl cat unit`",
+        "`systemctl show unit`",
+        "`systemctl list-units unit`",
+        "`systemctl is-enabled unit`"
+      ],
+      "correct_index": 0,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "`systemctl cat` imprime el fichero de la unidad con su ruta; `systemctl edit` permite modificarlo.",
+      "explanation_en": "`systemctl cat` prints the unit file with its path; `systemctl edit` lets you modify it.",
+      "source": "tldr-pages (systemctl) — https://github.com/tldr-pages/tldr/blob/main/pages/linux/systemctl.md",
+      "expected_time_ms": 25000
+    },
+    {
+      "id": "q150501007",
+      "skill_id": "sk150501",
+      "type": "true_false",
+      "difficulty_tier": "medium",
+      "question_es": "`journalctl --vacuum-time 2d` borra los registros del diario que tienen menos de 2 días y conserva los más antiguos.",
+      "question_en": "`journalctl --vacuum-time 2d` deletes journal entries that are less than 2 days old and keeps the older ones.",
+      "options_es": [
+        "Verdadero",
+        "Falso"
+      ],
+      "options_en": [
+        "True",
+        "False"
+      ],
+      "correct_index": 1,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "Es al revés: se eliminan los registros más antiguos que 2 días y se conservan los recientes.",
+      "explanation_en": "It is the opposite: entries older than 2 days are deleted and the recent ones are kept.",
+      "source": "tldr-pages (journalctl) — https://github.com/tldr-pages/tldr/blob/main/pages/linux/journalctl.md",
+      "expected_time_ms": 15000
+    },
+    {
+      "id": "q150501008",
+      "skill_id": "sk150501",
+      "type": "fill_blank",
+      "difficulty_tier": "medium",
+      "question_es": "Para ver solo los errores del arranque anterior usas `journalctl -b -1 -p ___`, con el nivel numérico que corresponde a los errores.",
+      "question_en": "To see only errors from the previous boot you use `journalctl -b -1 -p ___`, with the numeric level that matches errors.",
+      "options_es": null,
+      "options_en": null,
+      "correct_index": null,
+      "correct_answer_es": "3",
+      "correct_answer_en": "3",
+      "explanation_es": "El nivel 3 corresponde a errores; `-b -1` selecciona el arranque anterior.",
+      "explanation_en": "Level 3 corresponds to errors; `-b -1` selects the previous boot.",
+      "source": "tldr-pages (journalctl) — https://github.com/tldr-pages/tldr/blob/main/pages/linux/journalctl.md",
+      "expected_time_ms": 30000
+    },
+    {
+      "id": "q150501009",
+      "skill_id": "sk150501",
+      "type": "code_output",
+      "difficulty_tier": "hard",
+      "question_es": "Un fichero simula mensajes del diario con su PID. ¿Qué imprime este código?\n```bash\nprintf '101 start\\n202 fail\\n101 stop\\n' > j.log\nawk '{c[$1]++} END{print c[101], c[202]}' j.log\n```",
+      "question_en": "A file simulates journal messages with their PID. What does this code print?\n```bash\nprintf '101 start\\n202 fail\\n101 stop\\n' > j.log\nawk '{c[$1]++} END{print c[101], c[202]}' j.log\n```",
+      "options_es": [
+        "1 2",
+        "2 1",
+        "3 1",
+        "2 2"
+      ],
+      "options_en": [
+        "1 2",
+        "2 1",
+        "3 1",
+        "2 2"
+      ],
+      "correct_index": 1,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "El contador por PID da 2 mensajes para 101 y 1 para 202, como al filtrar por proceso con `journalctl _PID=...`.",
+      "explanation_en": "The per-PID counter gives 2 messages for 101 and 1 for 202, like filtering by process with `journalctl _PID=...`.",
+      "source": "tldr-pages (journalctl) — https://github.com/tldr-pages/tldr/blob/main/pages/linux/journalctl.md",
+      "expected_time_ms": 40000
+    },
+    {
+      "id": "q150501010",
+      "skill_id": "sk150501",
+      "type": "code_output",
+      "difficulty_tier": "hard",
+      "question_es": "`systemd-analyze blame` ordena las unidades de la más lenta a la más rápida. Esta simulación usa segundos de arranque; ¿qué imprime?\n```bash\nprintf '3 sshd\\n12 nginx\\n5 cron\\n' | sort -rn | head -n 2\n```",
+      "question_en": "`systemd-analyze blame` orders units from slowest to fastest. This simulation uses boot seconds; what does it print?\n```bash\nprintf '3 sshd\\n12 nginx\\n5 cron\\n' | sort -rn | head -n 2\n```",
+      "options_es": [
+        "12 nginx\n5 cron\n3 sshd",
+        "12 nginx\n5 cron",
+        "3 sshd\n5 cron",
+        "12 nginx\n3 sshd"
+      ],
+      "options_en": [
+        "12 nginx\n5 cron\n3 sshd",
+        "12 nginx\n5 cron",
+        "3 sshd\n5 cron",
+        "12 nginx\n3 sshd"
+      ],
+      "correct_index": 1,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "`sort -rn` ordena numéricamente de mayor a menor y `head -n 2` deja las dos más lentas: 12 y 5.",
+      "explanation_en": "`sort -rn` sorts numerically from largest to smallest and `head -n 2` keeps the two slowest: 12 and 5.",
+      "source": "tldr-pages (systemd-analyze) — https://github.com/tldr-pages/tldr/blob/main/pages/linux/systemd-analyze.md",
+      "expected_time_ms": 40000
+    }
+  ]
+}

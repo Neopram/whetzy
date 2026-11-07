@@ -1,0 +1,283 @@
+{
+ "skill_id": "sk150206",
+ "questions": [
+  {
+   "id": "q150206001",
+   "skill_id": "sk150206",
+   "type": "mcq",
+   "difficulty_tier": "easy",
+   "question_es": "Un servicio falla al escribir en `/var/log/syslog`. ¿Qué comando te dice en qué sistema de archivos está ese fichero y cuánto espacio le queda?",
+   "question_en": "A service fails when writing to `/var/log/syslog`. Which command tells you which filesystem holds that file and how much space it has left?",
+   "options_es": [
+    "`du /var/log/syslog`",
+    "`lsblk /var/log/syslog`",
+    "`df /var/log/syslog`",
+    "`mount /var/log/syslog`"
+   ],
+   "options_en": [
+    "`du /var/log/syslog`",
+    "`lsblk /var/log/syslog`",
+    "`df /var/log/syslog`",
+    "`mount /var/log/syslog`"
+   ],
+   "correct_index": 2,
+   "correct_answer_es": null,
+   "correct_answer_en": null,
+   "explanation_es": "`df` acepta un fichero o directorio y muestra el sistema de archivos que lo contiene, con su uso. `du` mide lo que ocupa el propio fichero, no el espacio libre de la partición.",
+   "explanation_en": "`df` accepts a file or directory and shows the filesystem that contains it, with its usage. `du` measures what the file itself takes, not the free space of the partition.",
+   "fid": "tldr:common/df",
+   "quote": "Display the filesystem containing the specified file or directory",
+   "check": null
+  },
+  {
+   "id": "q150206002",
+   "skill_id": "sk150206",
+   "type": "mcq",
+   "difficulty_tier": "easy",
+   "question_es": "Quieres una sola línea con el tamaño total del directorio `logs`, en unidades legibles como `4.0K` o `12M`. ¿Qué comando usas?",
+   "question_en": "You want a single line with the total size of the `logs` directory, in readable units like `4.0K` or `12M`. Which command do you use?",
+   "options_es": [
+    "`du -h logs`",
+    "`du -sh logs`",
+    "`df -sh logs`",
+    "`du -h -d 1 logs`"
+   ],
+   "options_en": [
+    "`du -h logs`",
+    "`du -sh logs`",
+    "`df -sh logs`",
+    "`du -h -d 1 logs`"
+   ],
+   "correct_index": 1,
+   "correct_answer_es": null,
+   "correct_answer_en": null,
+   "explanation_es": "`-s` resume en una única cifra y `-h` la hace legible. Sin `-s`, `du -h` imprime una línea por cada subdirectorio.",
+   "explanation_en": "`-s` summarizes into a single figure and `-h` makes it readable. Without `-s`, `du -h` prints one line for every subdirectory.",
+   "fid": "tldr:common/du",
+   "quote": "Show the size of a single directory, in human-readable units",
+   "check": null
+  },
+  {
+   "id": "q150206003",
+   "skill_id": "sk150206",
+   "type": "mcq",
+   "difficulty_tier": "medium",
+   "question_es": "Acabas de conectar un disco USB y quieres ver, en forma de árbol, cada dispositivo con el tipo de sistema de archivos que tiene. ¿Qué ejecutas?",
+   "question_en": "You just plugged in a USB drive and want to see, as a tree, each device along with the filesystem type it holds. What do you run?",
+   "options_es": [
+    "`lsblk -t`",
+    "`lsblk -b`",
+    "`lsblk -a`",
+    "`lsblk -f`"
+   ],
+   "options_en": [
+    "`lsblk -t`",
+    "`lsblk -b`",
+    "`lsblk -a`",
+    "`lsblk -f`"
+   ],
+   "correct_index": 3,
+   "correct_answer_es": null,
+   "correct_answer_en": null,
+   "explanation_es": "`lsblk -f` añade la información de sistemas de archivos a la vista en árbol. `-t` muestra la topología, `-b` pone los tamaños en bytes y `-a` incluye dispositivos vacíos.",
+   "explanation_en": "`lsblk -f` adds filesystem information to the tree view. `-t` shows topology, `-b` prints sizes in bytes and `-a` includes empty devices.",
+   "fid": "tldr:linux/lsblk",
+   "quote": "Output info about filesystems",
+   "check": null
+  },
+  {
+   "id": "q150206004",
+   "skill_id": "sk150206",
+   "type": "mcq",
+   "difficulty_tier": "medium",
+   "question_es": "`sudo umount /mnt/datos` falla porque un proceso la está usando y no puedes esperar. Quieres soltar ya el punto de montaje y que el sistema complete la desmontura cuando nadie lo use. ¿Qué opción aplicas?",
+   "question_en": "`sudo umount /mnt/data` fails because a process is using it and you cannot wait. You want to release the mount point now and let the system finish the unmount once nobody uses it. Which option do you apply?",
+   "options_es": [
+    "`sudo umount -l /mnt/datos`",
+    "`sudo umount -r /mnt/datos`",
+    "`sudo umount --recursive /mnt/datos`",
+    "`sudo umount -a`"
+   ],
+   "options_en": [
+    "`sudo umount -l /mnt/data`",
+    "`sudo umount -r /mnt/data`",
+    "`sudo umount --recursive /mnt/data`",
+    "`sudo umount -a`"
+   ],
+   "correct_index": 0,
+   "correct_answer_es": null,
+   "correct_answer_en": null,
+   "explanation_es": "`-l` (lazy) separa el sistema de archivos de la jerarquía y lo desmonta cuando ya no queden referencias. `-r` solo lo remonta en lectura, `-R` es recursivo y `-a` desmonta todo.",
+   "explanation_en": "`-l` (lazy) detaches the filesystem from the hierarchy and unmounts it when no references remain. `-r` only remounts it read-only, `-R` is recursive and `-a` unmounts everything.",
+   "fid": "tldr:linux/umount",
+   "quote": "Detach a filesystem from the filesystem hierarchy and unmount it as soon as there are no references to it",
+   "check": null
+  },
+  {
+   "id": "q150206005",
+   "skill_id": "sk150206",
+   "type": "true_false",
+   "difficulty_tier": "easy",
+   "question_es": "Ejecutar `mount` sin ningún argumento muestra todos los sistemas de archivos montados.",
+   "question_en": "Running `mount` with no arguments shows all mounted filesystems.",
+   "options_es": [
+    "Verdadero",
+    "Falso"
+   ],
+   "options_en": [
+    "True",
+    "False"
+   ],
+   "correct_index": 0,
+   "correct_answer_es": null,
+   "correct_answer_en": null,
+   "explanation_es": "Sin argumentos, `mount` solo lista lo que está montado; para montar algo hay que indicar dispositivo y destino.",
+   "explanation_en": "With no arguments, `mount` only lists what is mounted; to mount something you must give a device and a target.",
+   "fid": "tldr:linux/mount",
+   "quote": "Show all mounted filesystems",
+   "check": null
+  },
+  {
+   "id": "q150206006",
+   "skill_id": "sk150206",
+   "type": "true_false",
+   "difficulty_tier": "medium",
+   "question_es": "`du -sh proyecto` imprime una línea por cada subdirectorio de `proyecto`, además de la del propio directorio.",
+   "question_en": "`du -sh proyecto` prints one line for every subdirectory of `proyecto`, besides the line for the directory itself.",
+   "options_es": [
+    "Verdadero",
+    "Falso"
+   ],
+   "options_en": [
+    "True",
+    "False"
+   ],
+   "correct_index": 1,
+   "correct_answer_es": null,
+   "correct_answer_en": null,
+   "explanation_es": "Con `-s` solo sale una línea con el total. Para ver los subdirectorios hay que quitar `-s` o limitar la profundidad con `-d`.",
+   "explanation_en": "With `-s` only one line with the total appears. To see subdirectories, drop `-s` or limit the depth with `-d`.",
+   "fid": "tldr:common/du",
+   "quote": "Show the size of a single directory, in human-readable units",
+   "check": {
+    "script": "mkdir -p proyecto/sub; head -c 100 /dev/zero > proyecto/sub/f; du -sh proyecto | wc -l",
+    "expected": "1"
+   }
+  },
+  {
+   "id": "q150206007",
+   "skill_id": "sk150206",
+   "type": "fill_blank",
+   "difficulty_tier": "easy",
+   "question_es": "Para listar el directorio actual y solo sus subdirectorios inmediatos con `du -h -d ___ .`, el número que falta es el de niveles de profundidad.",
+   "question_en": "To list the current directory and only its immediate subdirectories with `du -h -d ___ .`, the missing number is the depth in levels.",
+   "options_es": null,
+   "options_en": null,
+   "correct_index": null,
+   "correct_answer_es": "1",
+   "correct_answer_en": "1",
+   "explanation_es": "`-d 1` limita la salida a un nivel por debajo del punto de partida, útil para ver qué carpeta pesa más sin recorrer todo el árbol.",
+   "explanation_en": "`-d 1` limits the output to one level below the starting point, handy to spot the heaviest folder without walking the whole tree.",
+   "fid": "tldr:common/du",
+   "quote": "human-readable sizes of a directory and any subdirectories, up to `n` levels deep",
+   "check": {
+    "script": "mkdir -p a/b/c; du -h -d {ANS} . | wc -l",
+    "expected": "2"
+   }
+  },
+  {
+   "id": "q150206008",
+   "skill_id": "sk150206",
+   "type": "fill_blank",
+   "difficulty_tier": "hard",
+   "question_es": "Para que el contenido de `/srv/datos` aparezca también en `/mnt/datos` sin ningún dispositivo de por medio, usas `mount --___ /srv/datos /mnt/datos`.",
+   "question_en": "To make the contents of `/srv/data` also appear at `/mnt/data` with no device involved, you use `mount --___ /srv/data /mnt/data`.",
+   "options_es": null,
+   "options_en": null,
+   "correct_index": null,
+   "correct_answer_es": "bind",
+   "correct_answer_en": "bind",
+   "explanation_es": "`--bind` (o `-B`) monta un directorio sobre otro, de modo que se ve en dos rutas a la vez.",
+   "explanation_en": "`--bind` (or `-B`) mounts one directory onto another, so it is visible at two paths at once.",
+   "fid": "tldr:linux/mount",
+   "quote": "Mount a directory to another directory",
+   "check": null
+  },
+  {
+   "id": "q150206009",
+   "skill_id": "sk150206",
+   "type": "code_output",
+   "difficulty_tier": "medium",
+   "question_es": "En un directorio vacío se ejecuta:\n```bash\nhead -c 150 /dev/zero > datos\ndu -b datos | cut -f1\n```\n¿Qué imprime?",
+   "question_en": "In an empty directory you run:\n```bash\nhead -c 150 /dev/zero > datos\ndu -b datos | cut -f1\n```\nWhat is printed?",
+   "options_es": [
+    "1",
+    "150",
+    "4096",
+    "4.0K"
+   ],
+   "options_en": [
+    "1",
+    "150",
+    "4096",
+    "4.0K"
+   ],
+   "correct_index": 1,
+   "correct_answer_es": null,
+   "correct_answer_en": null,
+   "explanation_es": "`-b` muestra el tamaño en bytes, así que sale exactamente `150`; `cut -f1` descarta el nombre del fichero.",
+   "explanation_en": "`-b` shows the size in bytes, so it prints exactly `150`; `cut -f1` drops the file name.",
+   "fid": "tldr:common/du",
+   "quote": "List the sizes of a directory and any subdirectories, in the given unit (B/KiB/MiB)",
+   "check": {
+    "script": "head -c 150 /dev/zero > datos\ndu -b datos | cut -f1",
+    "expected": "150"
+   }
+  },
+  {
+   "id": "q150206010",
+   "skill_id": "sk150206",
+   "type": "code_output",
+   "difficulty_tier": "hard",
+   "question_es": "En un directorio vacío se ejecuta:\n```bash\nhead -c 1000 /dev/zero > a.jpg\nhead -c 3000 /dev/zero > b.jpg\ndu -cb *.jpg | cut -f1\n```\n¿Qué imprime?",
+   "question_en": "In an empty directory you run:\n```bash\nhead -c 1000 /dev/zero > a.jpg\nhead -c 3000 /dev/zero > b.jpg\ndu -cb *.jpg | cut -f1\n```\nWhat is printed?",
+   "options_es": [
+    "4000",
+    "1000\n3000",
+    "1000\n3000\n4000",
+    "1000\n3000\n4000\n4000"
+   ],
+   "options_en": [
+    "4000",
+    "1000\n3000",
+    "1000\n3000\n4000",
+    "1000\n3000\n4000\n4000"
+   ],
+   "correct_index": 2,
+   "correct_answer_es": null,
+   "correct_answer_en": null,
+   "explanation_es": "Sale una línea por fichero y, por `-c`, una última con el total acumulado: `1000`, `3000` y `4000`.",
+   "explanation_en": "One line per file comes out and, because of `-c`, a final line with the cumulative total: `1000`, `3000` and `4000`.",
+   "fid": "tldr:common/du",
+   "quote": "show a cumulative total at the end",
+   "check": {
+    "script": "head -c 1000 /dev/zero > a.jpg\nhead -c 3000 /dev/zero > b.jpg\ndu -cb *.jpg | cut -f1",
+    "expected": "1000\n3000\n4000"
+   }
+  }
+ ],
+ "lesson": {
+  "title_es": "Cuánto ocupa y dónde está: df, du y lsblk",
+  "title_en": "How much it takes and where it lives: df, du and lsblk",
+  "body_es": "Dos preguntas distintas exigen dos herramientas distintas. `df` responde a «¿cuánto espacio queda en este sistema de archivos?»: sin argumentos lista todos, y si le das una ruta, `df ruta`, muestra el sistema de archivos que la contiene. `du` responde a «¿cuánto ocupa esto?»: recorre un directorio y suma lo que hay dentro. Confundirlos es el error clásico: `df` habla de la partición entera, `du` de un árbol concreto.\n\nCon `du` casi siempre querrás opciones. `-h` da unidades legibles, `-s` resume en una sola línea, `-d 1` limita la profundidad a un nivel y `-c` añade un total al final. Para investigar un disco lleno, empieza con `df` para saber qué partición se llena y luego usa `du -h -d 1` en su punto de montaje, bajando carpeta a carpeta hacia la que más pesa.\n\nPara ver qué hay montado y dónde, `mount` sin argumentos lista los sistemas de archivos montados, y `lsblk -f` dibuja los dispositivos en árbol con su tipo de sistema de archivos. Para soltar uno, `umount` acepta el dispositivo o el directorio, pero falla si está ocupado; en ese caso `-l` lo separa ahora y lo desmonta cuando deje de usarse.",
+  "body_en": "Two different questions call for two different tools. `df` answers \"how much space is left on this filesystem?\": with no arguments it lists them all, and given a path, `df path`, it shows the filesystem that contains it. `du` answers \"how much does this take?\": it walks a directory and adds up what is inside. Mixing them up is the classic mistake: `df` speaks about the whole partition, `du` about one specific tree.\n\nWith `du` you will almost always want options. `-h` gives readable units, `-s` summarizes into one line, `-d 1` limits the depth to one level and `-c` adds a total at the end. To investigate a full disk, start with `df` to learn which partition is filling up, then use `du -h -d 1` on its mount point, going down folder by folder toward the heaviest one.\n\nTo see what is mounted and where, `mount` with no arguments lists the mounted filesystems, and `lsblk -f` draws the devices as a tree with their filesystem type. To release one, `umount` accepts the device or the directory, but it fails when the filesystem is busy; in that case `-l` detaches it now and unmounts it once it stops being used.",
+  "example_code": "mkdir -p proj/src\nhead -c 1000 /dev/zero > proj/a.dat\nhead -c 3000 /dev/zero > proj/src/b.dat\ndu -b proj/a.dat proj/src/b.dat | tr '\\t' ' '\ndu -cb proj/a.dat proj/src/b.dat | tail -n 1 | tr '\\t' ' '\ndf -Pk . | awk 'NR==1{print $2}'",
+  "example_output": "1000 proj/a.dat\n3000 proj/src/b.dat\n4000 total\n1024-blocks"
+ },
+ "term": {
+  "term_es": "Punto de montaje",
+  "term_en": "Mount point",
+  "definition_es": "Directorio del árbol de archivos donde se hace accesible el contenido de un sistema de archivos; `mount` lo crea y `umount` lo suelta.",
+  "definition_en": "Directory in the file tree where the contents of a filesystem become accessible; `mount` creates it and `umount` releases it."
+ }
+}

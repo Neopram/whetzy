@@ -5,6 +5,20 @@ Versioning: [Semantic Versioning](https://semver.org/)
 
 ---
 
+## [Unreleased] — 2026-11-06 (documentación; la app no cambia)
+
+**ES**
+
+- La app no cambia. Se transcriben la firma de ADR-92 (lección larga) y la aceptación en bloque ADR-99 de las
+  18 decisiones del plan de contenido: modelos, orden de producción, topes por lote, exenciones «con código»
+  y longitud de trabajo de los exámenes de Microsoft en las metas del catálogo.
+
+**EN**
+
+- The app does not change. The owner's signature of ADR-92 (long lesson) and the ADR-99 block acceptance of
+  the 18 content-plan decisions are written down: models, production order, per-batch caps, "with code"
+  exemptions and a working exam length for the Microsoft certifications in the catalog targets.
+
 ## [Unreleased] — 2026-11-06 (higiene: ningún volcado de base de datos en el repositorio)
 
 **ES**
@@ -18,6 +32,315 @@ Versioning: [Semantic Versioning](https://semver.org/)
 - `backend/backup.sql` and `backend/backup_local.sql` leave the index (they were tracked, empty at 0 bytes, with no references).
   `.gitignore` now ignores `backup*.sql`, `dump*.sql` and `*.sql.dump`. New `tests/test_repo_hygiene.py` fails if a dump with a
   common name is committed. No behaviour change.
+## [Unreleased] — 2026-11-06 (el refresh se rota en cada uso, S-3)
+
+**ES**
+
+- Cada sesión guarda el `jti` del refresh vigente (`user_sessions.refresh_jti`, `prev_refresh_jti`, `refreshed_at`;
+  migración `20261106_refresh_rotation`, aditiva y reversible). `POST /auth/refresh` cambia el refresh por otro; el
+  anterior vale 30 s más (dos pestañas que refrescan a la vez). Reutilizar uno viejo fuera de ese margen revoca la
+  sesión entera y deja el evento `refresh_reuse_detected`. Los refresh emitidos antes del cambio no llevan `jti`: el
+  primero de cada sesión se acepta y entra en la cadena.
+- Sin verificar: Postgres real (la migración no se ha subido ni bajado contra Postgres), carga con refrescos reales
+  simultáneos, y que 30 s sea el margen adecuado para redes lentas.
+
+**EN**
+
+- Each session now stores the current refresh `jti`; `POST /auth/refresh` rotates it, the previous one stays valid
+  for 30 s, and reusing an older one revokes the session and logs `refresh_reuse_detected`. Pre-change refresh tokens
+  have no `jti`: the first one per session is accepted and joins the chain.
+
+---
+
+## [Unreleased] — 2026-11-06 (activar la 2FA corta las demás sesiones, S-4)
+
+**ES**
+
+- `POST /auth/2fa/enable` sube `jwt_version` y revoca las sesiones registradas: una sesión robada antes de activar
+  la 2FA deja de valer. Quien activa recibe una sesión nueva en cookies y en el cuerpo (`access_token`,
+  `refresh_token`); el cliente la pasa por el mismo puente de iOS que el login. Un código malo no corta nada.
+- Sin verificar: Postgres real, iOS real, y qué ve la persona en otros dispositivos al perder la sesión.
+
+**EN**
+
+- `POST /auth/2fa/enable` bumps `jwt_version` and revokes registered sessions, so a session stolen before 2FA was
+  turned on stops working. The caller gets a fresh session in cookies and body; the client runs it through the same
+  iOS bridge as login. A wrong code revokes nothing.
+
+---
+
+## [Unreleased] — 2026-11-06 (un código TOTP vale una sola vez)
+
+**ES**
+
+- La 2FA acepta cada código **una sola vez** (RFC 6238 §5.2): tras aceptar el paso de 30 s *n*, ni ese código ni uno de un paso
+  anterior vuelven a valer. Antes `verify_2fa` guardaba `last_used` y nunca lo comparaba, así que un código visto por encima del
+  hombro o capturado en un phishing en tiempo real valía otra vez durante toda su ventana (±30 s). El gasto del paso es un
+  `UPDATE` condicional: dos peticiones simultáneas con el mismo código no pasan las dos. Un código con bytes no ASCII devuelve
+  `False` en vez de lanzar. Los códigos de respaldo siguen siendo de un solo uso y ya no tocan `last_used`.
+- Consecuencia visible: quien activa la 2FA y entra de inmediato **con el mismo código** debe esperar al siguiente (hasta 30 s).
+- Sin migraciones. **Pendiente de decisión del dueño (S-4):** activar la 2FA no sube `jwt_version`, así que las sesiones abiertas
+  antes siguen vivas; subirlo cerraría también la sesión de quien la activa (como el cambio de contraseña).
+
+**EN**
+
+- 2FA accepts each code **only once** (RFC 6238 §5.2): after step *n* of 30 s is accepted, neither that code nor one from an earlier
+  step is valid again. Before, `verify_2fa` stored `last_used` and never compared it, so a code seen over a shoulder or captured by
+  real-time phishing was valid again for its whole window (±30 s). Spending the step is a conditional `UPDATE`: two simultaneous
+  requests with the same code cannot both pass. A non-ASCII code returns `False` instead of raising. Backup codes remain single-use
+  and no longer touch `last_used`.
+- Visible consequence: someone who enables 2FA and signs in right away **with the same code** has to wait for the next one (up to 30 s).
+- No migrations. **Owner decision pending (S-4):** enabling 2FA does not bump `jwt_version`, so sessions opened before stay alive;
+  bumping it would also end the enabling user's own session (like a password change).
+## [Unreleased] — 2026-11-02 (las rutas de script exigen una petición firmada con HMAC; la clave simple `X-Admin-Key` ya no se acepta)
+
+**ES**
+
+- `content`, `push` y `analytics` (10 rutas de ingesta y métricas que usa un script sin sesión) exigen una petición **firmada con
+  HMAC-SHA256** en todos los entornos, producción incluida. `X-Admin-Key` ya no abre ninguna ruta: se rechaza con 401 y se
+  registra sin la clave. La firma cubre método, ruta, **query y cuerpo** (antes solo método y ruta), con ventana de ±5 min y
+  nonce de un solo uso; el nonce solo se gasta con una firma válida.
+- Nueva herramienta `scripts/admin_request.py` (lee `CONTENT_ADMIN_KEY` del entorno; `--dry-run` imprime las cabeceras).
+- ADR-100 (enmienda la ADR-39). **Rotura** para cualquier llamante externo que use la clave simple: recibirá 401.
+- Residual: el registro de nonces vive en la memoria de cada proceso.
+- Revisión adversaria (2026-11-06): una firma con bytes no ASCII daba 500 en vez de 401 (`hmac.compare_digest` con `str`); ahora se comparan bytes, con prueba en rojo antes del arreglo.
+
+**EN**
+
+- `content`, `push` and `analytics` (10 ingestion and metrics routes used by a script with no session) require an
+  **HMAC-SHA256-signed request** in every environment, production included. `X-Admin-Key` no longer opens any route: it is
+  rejected with 401 and logged without the key. The signature covers method, path, **query and body** (before: method and path
+  only), with a ±5 min window and a single-use nonce; the nonce is only spent on a valid signature.
+- New tool `scripts/admin_request.py` (reads `CONTENT_ADMIN_KEY` from the environment; `--dry-run` prints the headers).
+- ADR-100 (amends ADR-39). **Breaking** for any external caller still using the plain key: it will get 401.
+- Residual: the nonce registry lives in each process's memory.
+- Adversarial review (2026-11-06): a signature with non-ASCII bytes gave a 500 instead of a 401 (`hmac.compare_digest` on `str`); bytes are now compared, with a test that failed before the fix.
+## [Unreleased] — 2026-11-06 (reembolso de Paddle atómico, Pg-1)
+
+**ES**
+
+- `_apply_refund` ya no hace `commit` entre retirar la certificación y retirar el plan: ambas cosas, y la fila del
+  evento en `paddle_events`, se confirman juntas. Antes, si la retirada del plan fallaba después, el evento quedaba
+  confirmado, Paddle reintentaba, el reintento se descartaba como duplicado y el plan no se retiraba nunca. La
+  cancelación de la suscripción en Paddle sigue yendo después del commit y sin 500 si Paddle no la acepta.
+- Sin verificar: Postgres real ni una entrega real de Paddle. Pg-2 y Pg-7 siguen abiertos.
+
+**EN**
+
+- `_apply_refund` no longer commits between revoking the certification and revoking the plan: both, and the
+  `paddle_events` row, commit together, so a Paddle retry after a mid-way failure is applied instead of dropped.
+## [Unreleased] — 2026-11-06 (canje de códigos promocionales atómico: Pg-4 y Pg-5)
+
+**ES**
+
+- `PromoCodeService.redeem_code` reserva el uso con un `UPDATE ... SET current_uses = current_uses + 1 WHERE current_uses < max_uses`
+  (atómico) y hace reserva, concesión de créditos y registro del canje **dentro de un savepoint**. Antes comprobaba
+  `current_uses` sobre un objeto ya leído y hacía `+= 1` en Python: dos canjes simultáneos de un código con `max_uses=1`
+  concedían los dos, y el contador perdía actualizaciones. Si el mismo usuario canjeaba en paralelo, `uq_user_promo` saltaba
+  como `IntegrityError` (500) **después** de haber concedido los créditos; ahora el savepoint lo deshace todo y devuelve `None`.
+- Sin migraciones. Sin cambios de precios ni de límites; el comportamiento sin carrera es el mismo.
+
+**EN**
+
+- `PromoCodeService.redeem_code` claims the use with an atomic `UPDATE ... SET current_uses = current_uses + 1 WHERE current_uses <
+  max_uses` and performs claim, credit grant and redemption record **inside a savepoint**. Before, it checked `current_uses` on an
+  already-loaded object and did `+= 1` in Python: two simultaneous redemptions of a `max_uses=1` code both succeeded, and the
+  counter lost updates. If the same user redeemed in parallel, `uq_user_promo` raised an `IntegrityError` (500) **after** credits
+  were granted; the savepoint now undoes everything and returns `None`.
+- No migrations. No price or limit changes; behaviour without a race is unchanged.
+## [Unreleased] — 2026-11-06 (el gasto de créditos bloquea al usuario, Pg-7)
+
+**ES**
+
+- `CreditsService.spend_fifo` pide el bloqueo de la fila del usuario (`SELECT ... FOR UPDATE`) antes de leer el
+  saldo. Dos gastos a la vez leían el mismo saldo y los dos escribían su asiento, con saldo negativo. Cuatro
+  servicios ya bloqueaban antes de llamar; el clawback de referidos no, y cualquier llamador nuevo tampoco. Pedirlo
+  de nuevo dentro de la misma transacción no espera.
+- **La carrera no se reprodujo**: SQLite no tiene concurrencia real ni `FOR UPDATE`. El test comprueba, compilando
+  con el dialecto de PostgreSQL, que el bloqueo se pide sobre el usuario que gasta y antes de leer el saldo.
+  Sin verificar contra Postgres real.
+
+**EN**
+
+- `CreditsService.spend_fifo` now takes the user-row lock before reading the balance, so two concurrent spends
+  serialise. The race itself was not reproduced (SQLite has no real concurrency); the test checks the lock is requested.
+## [Unreleased] — 2026-11-06 (la dirección de correo ya no se escribe entera en los logs, S-8)
+
+**ES**
+
+- `email_sent`, `email_failed`, `email_not_configured`, el envío en modo log y `email_test_failed` escriben el
+  destinatario como `p***@dominio` (`mask_email`) en vez de la dirección completa. Se sigue pudiendo seguir un envío
+  por dominio y asunto.
+- Tras el §7 (REFUTADA por dos fugas): `email_failed` y `email_test_failed` dejan `logger.exception` y escriben tipo y
+  mensaje del error con cada dirección tapada (`redact_emails`), porque un 422 de Resend y `SMTPRecipientsRefused`
+  nombran al destinatario; y el arranque del dueño (`bootstrap_owner`) imprime su correo enmascarado. Tests con los dos
+  mensajes de proveedor y con el `print` de arranque; mutaciones vistas en rojo (3 y 1 fallos).
+- Sin cubrir: el sitio de `email_test_failed` no tiene test propio; el `detail` del 503 de la prueba de correo devuelve
+  el error entero al admin que la pidió (respuesta, no log); no se auditaron los logs de terceros (Railway, el
+  proveedor de correo).
+
+**EN**
+
+- Recipient addresses in email log lines are now masked (`p***@domain`) via `mask_email`; provider error text is
+  logged with every address redacted, and the owner bootstrap prints a masked address.
+## [Unreleased] — 2026-11-06 (una carrera sobre un índice único no envenena la transacción, Pg-5)
+
+**ES**
+
+- `CreditsService.grant_credits` y `ReferralService.register_referral` insertan dentro de un savepoint. Dos peticiones
+  a la vez pasaban la comprobación previa y la segunda reventaba con `IntegrityError` en el `flush`, dejando
+  inservible la transacción de quien llamaba (un alta, un canje). Ahora la perdedora recoge la fila de la ganadora
+  (`grant_credits`) o devuelve `None` sin repetir los créditos de bienvenida (`register_referral`). Con el canje de
+  promociones (rama `promo-atomico`) cierra Pg-5.
+- La carrera se simula haciendo que la comprobación previa no vea la fila; no se reprodujo con concurrencia real ni
+  contra PostgreSQL.
+
+**EN**
+
+- `grant_credits` and `register_referral` now insert inside a savepoint, so losing a unique-index race returns the
+  winner's row (or `None`) instead of poisoning the caller's transaction.
+
+---
+## [Unreleased] — 2026-11-06 (dos eventos de suscripción a la vez no dejan un estado viejo, Pg-2)
+
+**ES**
+
+- El receptor de Paddle bloquea la fila del alumno (`custom_data.user_id`, o la suscripción ya guardada) antes de
+  comprobar si un `subscription.*` es más viejo que el último aplicado. Paddle no garantiza el orden de entrega: un
+  evento viejo y uno nuevo a la vez pasaban los dos la comprobación, y si el viejo confirmaba el último dejaba su
+  estado (p. ej. una suscripción cancelada volvía a figurar activa y de pago).
+- **Reproducido con concurrencia real en PostgreSQL 16** (servidor local desechable): sin el bloqueo el estado final
+  es `active`/de pago tras un `subscription.canceled` más nuevo; con él, `canceled`. Test
+  `test_paddle_orden_race_pg.py`, que solo corre con `WHETZY_PG_TEST_URL`.
+
+**EN**
+
+- The Paddle receiver now locks the subscriber row before the staleness check, so concurrent `subscription.*`
+  events apply one at a time and an older event can no longer overwrite a newer one. Reproduced on real PostgreSQL.
+## [Unreleased] — 2026-11-06 (un solo pago de instructor por mes aunque se inscriban dos a la vez, Pg-6)
+
+**ES**
+
+- `enroll_student_in_course` bloquea la fila del instructor (`FOR UPDATE`) antes de buscar el pago pendiente del
+  mes, y suma `earnings_cents`, `enrolled_count` y `revenue_cents` en SQL en vez de sobre el valor leído.
+- Medido en PostgreSQL 16 local con dos inscripciones a la vez y una ventana de 0,5 s: sin el bloqueo, **2** pagos
+  del mismo mes para el mismo instructor; con él, 1 y `enrolled_count` = 2 (`test_instructor_payout_race_pg.py`, se
+  omite sin `WHETZY_PG_TEST_URL`). Mutación (quitar el bloqueo) vista en rojo.
+- Latente: el marketplace está apagado y los cursos de pago se rechazan (41.6). Sin restricción única en la tabla
+  (haría falta migración); la serialización la da el bloqueo.
+
+**EN**
+
+- Concurrent enrollments for the same instructor no longer create two pending payouts for the same month.
+
+---
+
+## [Unreleased] — 2026-11-02 (puerta de salida a tiendas: `release_check` y firma de Android)
+
+**ES**
+
+- Nuevo `python scripts/release_check.py`: sin red ni cuentas, falla si no coincide el id de la app o la versión entre
+  Capacitor, Android e iOS; si falta la firma de release o hay material de firma versionado; si la descripción corta de
+  Play pasa de 80 caracteres; si faltan capturas o gráfico destacado; si `PrivacyInfo.xcprivacy` no se lee; o si el
+  texto de las fichas de Play y App Store publica una cifra del catálogo (ADR-98). No compila el AAB/IPA ni sustituye la
+  firma real. Las fichas ya no llevan «35 tracks / 730 habilidades / 11 certificaciones»; iOS pasa a `MARKETING_VERSION
+  1.0.0`, igual que Android.
+- `build.gradle` de Android: firma de release por variables de entorno (`WHETZY_KEYSTORE_PATH`, `_PASSWORD`,
+  `WHETZY_KEY_ALIAS`, `WHETZY_KEY_PASSWORD`) y `versionCode` desde `WHETZY_VERSION_CODE`. Sin keystore el release sale
+  sin firmar. El keystore no entra en el repo. Sin cambio para el usuario.
+- Revisión adversaria (2026-11-06): `release_check` detecta más formas de contraseña escrita y de cifra del catálogo, avisa si `git ls-files` falla y **avisa (WARN) de que `codemagic.yaml` no define `WHETZY_VERSION_CODE`** (cada release saldría con `versionCode` 1; Codemagic firma con `-Pandroid.injected.signing.*` y no usa las `WHETZY_*` de gradle). Sin cambiar `codemagic.yaml`.
+
+**EN**
+
+- New `python scripts/release_check.py`: no network or accounts needed; fails on an app id or version mismatch across
+  Capacitor, Android and iOS, a missing release signing config or committed signing material, a Play short description
+  over 80 characters, missing screenshots or feature graphic, an unreadable `PrivacyInfo.xcprivacy`, or a catalog figure
+  in the Play or App Store listing text (ADR-98). It does not build the AAB/IPA or replace real signing. The listings no
+  longer say "35 tracks / 730 skills / 11 certifications"; iOS moves to `MARKETING_VERSION 1.0.0`, same as Android.
+- Android `build.gradle`: release signing from environment variables and `versionCode` from `WHETZY_VERSION_CODE`.
+  Without a keystore the release is unsigned. The keystore is never committed. No user-facing change.
+- Adversarial review (2026-11-06): `release_check` catches more forms of a hard-coded password and of catalog figures, warns when `git ls-files` fails, and **warns (WARN) that `codemagic.yaml` does not define `WHETZY_VERSION_CODE`** (every release would ship `versionCode` 1; Codemagic signs with `-Pandroid.injected.signing.*` and does not use gradle's `WHETZY_*`). `codemagic.yaml` is unchanged.
+## [Unreleased] — 2026-11-06 (el service worker muestra las notificaciones push)
+
+**ES**
+
+- `public/sw.js` gana los manejadores `push` y `notificationclick`. El backend ya enviaba Web Push (`push_service.send_to_user`,
+  recordatorio de racha y reto de duelo) y el cliente ya se suscribía, pero el service worker solo tenía `install`, `activate`
+  y `fetch`: el navegador recibía el mensaje y **no mostraba nada**. Ahora muestra título, cuerpo y etiqueta del servidor (un push
+  vacío o con JSON roto muestra «Whetzy»); al pulsar enfoca la app abierta o la abre, y el destino solo puede ser una ruta de la
+  propia app (una URL externa cae a «/»).
+- Sin cambios en el backend. **Sigue pendiente (no es de este cambio):** nada en el repo dispara `POST /push/streak-reminder`
+  (hace falta un cron externo con firma HMAC) y el reto de duelo no manda `url`.
+
+**EN**
+
+- `public/sw.js` gains `push` and `notificationclick` handlers. The backend already sent Web Push (`push_service.send_to_user`,
+  streak reminder and duel challenge) and the client already subscribed, but the service worker only had `install`, `activate`
+  and `fetch`: the browser received the message and **showed nothing**. It now shows the server's title, body and tag (an empty or
+  malformed push shows "Whetzy"); clicking focuses the open app or opens it, and the target can only be a path of the app itself
+  (an external URL falls back to "/").
+- No backend changes. **Still pending (not part of this change):** nothing in the repo triggers `POST /push/streak-reminder` (an
+  external cron with an HMAC signature is needed) and the duel challenge sends no `url`.
+## [Unreleased] — 2026-11-06 (retiradas dos dependencias del frontend sin ningún uso)
+
+**ES**
+
+- `react-router-dom` y `@tanstack/react-query` salen de `frontend/package.json` y del `package-lock.json` (−91 líneas, incluidas
+  sus dependencias transitivas). Ningún fichero de `src/`, `e2e/`, `scripts/` ni `vite.config.ts` las importaba: el enrutado es
+  manual por ruta en `App.tsx` y las llamadas van por `services/api.ts`. Menos superficie de avisos de seguridad y de instalación.
+  Sin cambios de comportamiento. La guarda `[13]` de `check_docs.py` exigía `react-router-dom` bajo el bloque de Dependabot que ignora majors; pasa a vigilar `@vitest/coverage-v8` (cuyo major 5 también rompió el build), con la mutación comprobada.
+
+**EN**
+
+- `react-router-dom` and `@tanstack/react-query` leave `frontend/package.json` and `package-lock.json` (−91 lines, transitive
+  dependencies included). No file in `src/`, `e2e/`, `scripts/` or `vite.config.ts` imported them: routing is manual per path in
+  `App.tsx` and calls go through `services/api.ts`. Less install and security-advisory surface. No behaviour change. Guard `[13]` in `check_docs.py` required `react-router-dom` under the Dependabot block that ignores majors; it now watches `@vitest/coverage-v8` (whose major 5 also broke the build), mutation-checked.
+## [Unreleased] — 2026-11-02 (Hoy: «Tu estado» desplegado y tu actividad)
+
+**ES**
+
+- «Tu estado» sale desplegado también en móvil (antes solo a ancho de escritorio); se puede plegar.
+- Nuevo bloque «Tu actividad» dentro de «Tu estado»: tiempo respondiendo, respuestas y aciertos de hoy, 7 y 30 días
+  (de `GET /progress/activity`). Es tiempo respondiendo, no tiempo de estudio total; sin respuestas no muestra un 0 %.
+
+**EN**
+
+- "Your status" now opens expanded on mobile too (it used to only on desktop width); it can still be collapsed.
+- New "Your activity" block inside "Your status": time answering, answers and accuracy for today, 7 and 30 days
+  (from `GET /progress/activity`). It is time answering, not total study time; with no answers it shows no 0%.
+## [Unreleased] — 2026-11-06 (bloqueo por cuenta en el login, S-6)
+
+**ES**
+
+- `check_lockout` suma ahora los fallos de la cuenta desde cualquier IP: a partir de 20 en 15 minutos, y desde el
+  último acceso correcto, hay una espera que sube 1 s, 2 s, 4 s... con tope de 60 s. Antes solo contaba por pareja
+  correo + IP, así que repartir los intentos entre IPs nunca bloqueaba. El tope y el umbral alto evitan que un
+  tercero deje fuera a la persona legítima. El intento que el bloqueo rechaza ya no se registra como fallo (no
+  comprobó ninguna contraseña), y una IP desde la que la cuenta entró bien en los últimos 30 días queda exenta del
+  bloqueo de cuenta. Residual: un tercero que siga intentando cada ~60 s mantiene el bloqueo para quien entre desde
+  una IP nueva. El límite de peticiones por proceso sigue igual.
+- Sin verificar: Postgres real, ni cuántos intentos legítimos fallidos suele hacer una persona. `/admin/security/lockouts`
+  sigue listando solo parejas correo + IP: no muestra este bloqueo.
+
+**EN**
+
+- `check_lockout` now also sums an account's failures across all IPs: from 20 in 15 minutes, since the last
+  successful login, there is a doubling wait (1 s, 2 s, 4 s...) capped at 60 s. The per-process request limit is unchanged.
+## [Unreleased] — 2026-11-06 (al alargar el lote de bienvenida, sus gastos caducan con él, Pg-3)
+
+**ES**
+
+- `ReferralService._extend_welcome` alarga a 90 días la caducidad del lote de bienvenida **y la de sus gastos**.
+  Un gasto hereda la caducidad de su lote para salir del saldo a la vez; alargar solo el lote dejaba el gasto con
+  los 30 días viejos, así que a los 30 días caducaba el gasto (negativo) y el lote seguía, y el saldo salía más
+  alto de lo que era.
+- Los lotes ya alargados antes de este cambio no se corrigen: sus gastos siguen con la caducidad vieja. Hace falta
+  una consulta de solo lectura para saber cuántos hay; no se ha ejecutado contra producción.
+
+**EN**
+
+- `_extend_welcome` now extends the welcome lot's spend rows together with the lot, so the balance is not
+  overstated once the original 30 days pass. Lots extended before this change are not repaired.
 
 ---
 ## [Unreleased] — 2026-11-06 (evidencia de master y correcciones de docs)

@@ -13,13 +13,14 @@ import numpy as np
 import pytest
 
 from app.models.content import Module, Question, Skill, Track
+from tests.admin_signer import AdminSigner
 
 CONTENT = "/api/v1/content"
 ADMIN_KEY = "test-admin-key-5-3"
 
 
-def _admin(key: str = ADMIN_KEY) -> dict:
-    return {"X-Admin-Key": key}
+def _admin(key: str = ADMIN_KEY) -> AdminSigner:
+    return AdminSigner(key)
 
 
 async def _make_skill(db_session) -> str:
@@ -69,7 +70,7 @@ async def test_duplicates_empty_bank_returns_zero_pairs(
     resp = await client.post(
         f"{CONTENT}/duplicates",
         json={"threshold": 0.85},
-        headers=_admin(),
+        auth=_admin(),
     )
     assert resp.status_code == 200
     body = resp.json()
@@ -101,7 +102,7 @@ async def test_duplicates_detects_near_duplicate(
         resp = await client.post(
             f"{CONTENT}/duplicates",
             json={"threshold": 0.99},
-            headers=_admin(),
+            auth=_admin(),
         )
 
     assert resp.status_code == 200
@@ -137,7 +138,7 @@ async def test_duplicates_skill_id_filter(
         resp = await client.post(
             f"{CONTENT}/duplicates",
             json={"skill_id": skill1, "threshold": 0.99},
-            headers=_admin(),
+            auth=_admin(),
         )
 
     assert resp.status_code == 200
@@ -165,7 +166,7 @@ async def test_duplicates_response_shape(
         resp = await client.post(
             f"{CONTENT}/duplicates",
             json={"threshold": 0.99},
-            headers=_admin(),
+            auth=_admin(),
         )
 
     assert resp.status_code == 200

@@ -23,11 +23,11 @@ lo exige: el resumen cuadra con las filas y todo `.md` vivo tiene la suya. Antes
 | Clase | Ficheros |
 |---|---|
 | normativo-vivo | 27 |
-| referencia-viva | 98 |
+| referencia-viva | 100 |
 | histórico | 84 |
 | legal | 39 |
 | obsoleto | 6 |
-| **Total** | **254** |
+| **Total** | **256** |
 
 ## Raíz del repo y otras carpetas
 
@@ -60,6 +60,7 @@ lo exige: el resumen cuadra con las filas y todo `.md` vivo tiene la suya. Antes
 | `WHETZY_ASSURANCE_DIMENSIONS_121_160.md` | referencia-viva | PROPUESTA: contraste de las dimensiones 121–160 con las 120 y criterios de aceptación | se queda; referencia del análisis, sin implementación | 2026-11-02 |
 | `WHETZY_ASSURANCE_FRAMEWORK.md` | referencia-viva | PROPUESTA: diseño del sistema de aseguramiento con evidencia reproducible e integración en el Command Center | se queda; referencia del análisis, sin implementación | 2026-11-02 |
 | `WHETZY_TESTING_AND_QUALITY.md` | referencia-viva | documentación integral del 2026-11-02: testing and quality | se queda; nace de la misión final de documentación (sin sustituir documentos previos) | 2026-11-02 |
+| `WHETZY_MASTER_AUDIT_REPORT.md` | referencia-viva | informe maestro de auditoría v3 sobre `aa551c80`: puerta de lanzamiento, cola del dueño, S-*, Pg-*, ramas y evidencias | se queda; es evidencia fechada del 2026-11-06, no sustituye a los demás `WHETZY_*.md` | 2026-11-06 |
 | `frontend/ios/App/CapApp-SPM/README.md` | referencia-viva | lo genera `npx cap add ios` (Capacitor 8): paquete SPM de los plugins; no se edita a mano | se queda (generado) | 2026-10-20 |
 | `docs/archive/SERIE_28_STATUS.md` | obsoleto | estado de la serie 28 del 2026-09-19; ADR-48 archiva los SERIE*_STATUS y el ledger es el único plan | archivado el 2026-10-01 | 2026-09-23 |
 | `docs/archive/IMPLEMENTATION_GUIDE_22_6.md` | referencia-viva | guía de integración de 22.6 (rate limit, paginación, caché, jobs) | archivado el 2026-10-01: su lista de 13 tareas sigue sin marcar aunque varias existen (worker de jobs, docs que pedía crear) | 2026-09-23 |
@@ -92,6 +93,7 @@ lo exige: el resumen cuadra con las filas y todo `.md` vivo tiene la suya. Antes
 | `content/blog/es/como-se-adapta-whetzy.md` | referencia-viva | artículo publicado del blog (26.9/27.10); dueño S6 | se queda; hechos con aviso en #89 | 2026-10-03 |
 | `design/iconos/PROCEDENCIA.md` | referencia-viva | procedencia de los iconos propios generados con IA: los neón de ChatGPT en WebP (53.2) y, como histórico, los de Canva; cómo se regeneran | se queda | 2026-10-30 |
 | `docs/design/neon/README.md` | referencia-viva | maquetas «neón» del dueño (ChatGPT, 2026-10-30): cuál manda en cada oleada de la serie 53 y qué no se copia | se queda hasta cerrar la serie 53 | 2026-10-30 |
+| `docs/design/neon/v3/README.md` | referencia-viva | maquetas v3 (escritorio y bibliotecas, 2026-10-31/11-02): decisiones del dueño del 2026-11-06 y reparto de piezas por pantalla con rutas comprobadas | se queda hasta cerrar la serie 53 | 2026-11-06 |
 | `docs/IMPLEMENTATION_MASTER_PLAN.md` | normativo-vivo | índice de la serie 55 (Whetzy 2036): capacidades, dependencias y definición de DONE; el estado vive en el ledger | se queda hasta cerrar la serie |
 | `marketing/reel-v3/README.md` | referencia-viva | reel de marketing v3 (certificación, voz Piper, subtítulos): cómo regenerarlo con un comando, qué hay y licencias | se queda mientras se use el vídeo | 2026-10-30 |
 | `marketing/reel-v4/README.md` | referencia-viva | reel de marketing v4 «El requisito» (40 s y 15 s, voz Kokoro, Valeria): cómo regenerarlo, verificación, decisiones y licencias | se queda mientras se use el vídeo | 2026-10-30 |

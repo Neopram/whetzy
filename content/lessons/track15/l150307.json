@@ -1,0 +1,14 @@
+{
+  "id": "l150307",
+  "skill_id": "sk150307",
+  "title_es": "Entrada multilínea: here-documents y read",
+  "title_en": "Multi-line input: here documents and read",
+  "language": "shell",
+  "body_es": "Un here-document (`<< DELIM`) envía varias líneas a la entrada estándar de un comando, como si las tecleases. El texto acaba cuando el delimitador aparece solo en una línea. Sirve para ayudas de uso, pequeños ficheros de configuración o datos de prueba sin crear ficheros auxiliares.\n\nSi el delimitador no lleva comillas, Bash expande variables, sustituciones de comandos y aritmética dentro del cuerpo. Si lo pones entre comillas (`<< 'EOF'`), el texto se toma literal. Con `<<-` se quitan los tabuladores iniciales (solo tabuladores, no espacios), lo que permite sangrar el bloque dentro de un script.\n\nUna here-string (`<<< \"texto\"`) hace lo mismo con una sola cadena y sin delimitador final; es útil para reutilizar el resultado de un cálculo en varios comandos sin repetirlo. Por último, `read` guarda una línea de la entrada en variables: `-r` respeta las barras invertidas, `-n` limita los caracteres, `-s` oculta lo tecleado y `-a` rellena un array. Combinado con `<<<`, reparte palabras entre variables, y la última variable recoge el resto de la línea.",
+  "body_en": "A here document (`<< DELIM`) sends several lines to a command's standard input, as if you had typed them. The text ends when the delimiter appears alone on a line. It is handy for usage help, small configuration snippets or test data, with no helper files.\n\nIf the delimiter is unquoted, Bash expands variables, command substitutions and arithmetic inside the body. If you quote it (`<< 'EOF'`), the text is taken literally. With `<<-`, leading tabs are stripped (tabs only, not spaces), so you can indent the block inside a script.\n\nA here string (`<<< \"text\"`) does the same with a single string and no closing delimiter; it is useful for reusing a computed result in several commands without repeating the work. Finally, `read` stores a line of input into variables: `-r` keeps backslashes, `-n` limits the characters, `-s` hides what is typed and `-a` fills an array. Combined with `<<<`, it splits words across variables, and the last variable receives the rest of the line.",
+  "example_code": "count=$(wc -l << END\none\ntwo\nEND\n)\necho \"lines=$count\"\nread -r first rest <<< \"alpha beta gamma\"\necho \"$first|$rest\"",
+  "example_output": "lines=2\nalpha|beta gamma",
+  "source": "Exercism Bash track — https://github.com/exercism/bash/blob/main/concepts/heredocs/about.md",
+  "order": 1,
+  "executable": false
+}

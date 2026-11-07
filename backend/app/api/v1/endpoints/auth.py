@@ -25,7 +25,9 @@ from app.core.security import (
     get_current_user,
     get_password_hash,
     log_audit_event,
+    new_refresh_jti,
     record_login_attempt,
+    rotate_refresh_jti,
     session_is_live,
     user_has_2fa,
     verify_password,
@@ -167,7 +169,9 @@ async def register(
     sid = await create_session(user.id, _client_ip(request), request.headers.get("user-agent", ""), db)
     token = Token(
         access_token=create_access_token(user.id, jwt_version=user.jwt_version, sid=sid),
-        refresh_token=create_refresh_token(user.id, jwt_version=user.jwt_version, sid=sid),
+        refresh_token=create_refresh_token(
+            user.id, jwt_version=user.jwt_version, sid=sid, jti=await new_refresh_jti(sid, db)
+        ),
     )
     set_auth_cookies(response, token.access_token, token.refresh_token)
     return token
@@ -203,7 +207,9 @@ async def complete_login(
     )
     token = Token(
         access_token=create_access_token(user.id, jwt_version=user.jwt_version, sid=sid),
-        refresh_token=create_refresh_token(user.id, jwt_version=user.jwt_version, sid=sid),
+        refresh_token=create_refresh_token(
+            user.id, jwt_version=user.jwt_version, sid=sid, jti=await new_refresh_jti(sid, db)
+        ),
     )
     set_auth_cookies(response, token.access_token, token.refresh_token)
     return token
@@ -233,8 +239,9 @@ async def login(
     # Check if account is locked out
     is_locked = await check_lockout(email, client_ip, db)
     if is_locked:
-        # Log failed attempt due to lockout
-        await record_login_attempt(email, client_ip, False, db)
+        # S-6: el intento rechazado por el bloqueo NO se registra como fallo. No comprobó
+        # ninguna contraseña, y contarlo alargaba la espera: con un intento por minuto de un
+        # tercero (o de la propia víctima) la cuenta no se desbloqueaba nunca.
         await log_audit_event(
             None,
             "login_lockout",
@@ -346,10 +353,11 @@ async def refresh(
             db=db,
         )
         raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="Invalid refresh token")
-    # S.1: un refresh token emitido antes de un cambio de contraseña, "cerrar
-    # sesión en todos los dispositivos" o activar 2FA (todos suben jwt_version)
-    # seguía siendo válido aquí y volvía a dar acceso — el mismo chequeo que ya
-    # hace /2fa/login con el mfa_token, que a este endpoint le faltaba.
+    # S.1: un refresh token emitido antes de un cambio de contraseña o de "cerrar
+    # sesión en todos los dispositivos" (ambos suben jwt_version) seguía siendo
+    # válido aquí y volvía a dar acceso — el mismo chequeo que ya hace /2fa/login
+    # con el mfa_token, que a este endpoint le faltaba. Activar la 2FA también lo
+    # sube (S-4, `/2fa/enable`), y ese endpoint reemite la sesión de quien activa.
     if token_data.jvs != user.jwt_version:
         await log_audit_event(
             user.id,
@@ -382,6 +390,22 @@ async def refresh(
             update(UserSession).where(UserSession.id == sid).values(last_activity=datetime.now(UTC))
         )
 
+    # S-3: el refresh se cambia por otro en cada uso. Reutilizar uno ya rotado cierra la sesión.
+    jti: str | None = None
+    if sid is not None:
+        verdict, jti = await rotate_refresh_jti(sid, token_data.jti, db)
+        if verdict == "reuse":
+            await log_audit_event(
+                user.id,
+                "refresh_reuse_detected",
+                ip=client_ip,
+                user_agent=user_agent,
+                result="blocked",
+                error_message="Refresh token reused; session revoked",
+                db=db,
+            )
+            raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="Invalid refresh token")
+
     # Log token refresh
     await log_audit_event(
         user.id,
@@ -394,7 +418,7 @@ async def refresh(
 
     token = Token(
         access_token=create_access_token(user.id, jwt_version=user.jwt_version, sid=sid),
-        refresh_token=create_refresh_token(user.id, jwt_version=user.jwt_version, sid=sid),
+        refresh_token=create_refresh_token(user.id, jwt_version=user.jwt_version, sid=sid, jti=jti),
     )
     set_auth_cookies(response, token.access_token, token.refresh_token)
     return token

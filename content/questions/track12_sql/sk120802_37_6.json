@@ -1,0 +1,284 @@
+[
+  {
+    "id": "q120802mc001",
+    "skill_id": "sk120802",
+    "type": "multiple_choice",
+    "difficulty_tier": "easy",
+    "question_es": "¿Qué devuelve una expresión CASE cuando ningún WHEN es verdadero y no hay cláusula ELSE?",
+    "question_en": "What does a CASE expression return when no WHEN is true and there is no ELSE clause?",
+    "options_es": [
+      "Una cadena vacía",
+      "El valor NULL",
+      "El valor 0",
+      "Un error en tiempo de ejecución"
+    ],
+    "options_en": [
+      "An empty string",
+      "The NULL value",
+      "The value 0",
+      "A runtime error"
+    ],
+    "correct_index": 1,
+    "correct_answer_es": null,
+    "correct_answer_en": null,
+    "explanation_es": "Sin ELSE y con todos los WHEN falsos, el resultado global de CASE es NULL. No es una cadena vacía ni un 0: ese tipo de valor solo aparece si lo escribes tú en un ELSE.",
+    "explanation_en": "With no ELSE and every WHEN false, the overall result of CASE is NULL. It is not an empty string or a 0: such a value only appears if you write it in an ELSE.",
+    "source": "SQLite Documentation — https://www.sqlite.org/lang_expr.html",
+    "expected_time_ms": 24000,
+    "tags": [
+      "sql",
+      "case",
+      "null"
+    ]
+  },
+  {
+    "id": "q120802mc002",
+    "skill_id": "sk120802",
+    "type": "multiple_choice",
+    "difficulty_tier": "medium",
+    "question_es": "Una columna score vale 85. ¿Qué devuelve CASE WHEN score >= 50 THEN 'B' WHEN score >= 80 THEN 'A' ELSE 'C' END?",
+    "question_en": "A column score is 85. What does CASE WHEN score >= 50 THEN 'B' WHEN score >= 80 THEN 'A' ELSE 'C' END return?",
+    "options_es": [
+      "'A', porque 85 cumple la condición más estricta",
+      "'C', porque el ELSE prioriza sobre los WHEN",
+      "'B', porque se toma el primer WHEN verdadero",
+      "NULL, porque dos WHEN son verdaderos a la vez"
+    ],
+    "options_en": [
+      "'A', because 85 meets the strictest condition",
+      "'C', because ELSE takes priority over WHENs",
+      "'B', because the first true WHEN is taken",
+      "NULL, because two WHENs are true at once"
+    ],
+    "correct_index": 2,
+    "correct_answer_es": null,
+    "correct_answer_en": null,
+    "explanation_es": "Los WHEN se evalúan de izquierda a derecha y gana el primero verdadero: 85 >= 50 ya basta para devolver 'B'. Aunque 85 también cumpla el segundo WHEN, ese ya no se llega a usar.",
+    "explanation_en": "The WHENs are evaluated from left to right and the first true one wins: 85 >= 50 is enough to return 'B'. Even though 85 also satisfies the second WHEN, it is never used.",
+    "source": "SQLite Documentation — https://www.sqlite.org/lang_expr.html",
+    "expected_time_ms": 45000,
+    "tags": [
+      "sql",
+      "case",
+      "orden"
+    ]
+  },
+  {
+    "id": "q120802mc003",
+    "skill_id": "sk120802",
+    "type": "multiple_choice",
+    "difficulty_tier": "hard",
+    "question_es": "La variable x es NULL. ¿Qué devuelve CASE x WHEN NULL THEN 'igual' ELSE 'otro' END?",
+    "question_en": "The value x is NULL. What does CASE x WHEN NULL THEN 'equal' ELSE 'other' END return?",
+    "options_es": [
+      "'igual', porque NULL es igual a NULL",
+      "NULL, porque la comparación resulta desconocida",
+      "Un error, porque WHEN NULL no es sintaxis válida",
+      "'otro', porque con base NULL gana el ELSE"
+    ],
+    "options_en": [
+      "'equal', because NULL equals NULL",
+      "NULL, because the comparison is unknown",
+      "An error, because WHEN NULL is not valid syntax",
+      "'other', since a NULL base picks the ELSE"
+    ],
+    "correct_index": 3,
+    "correct_answer_es": null,
+    "correct_answer_en": null,
+    "explanation_es": "Si la expresión base es NULL, CASE devuelve siempre el resultado del ELSE (o NULL si no existe). La tentación de esperar 'igual' viene de pensar que NULL = NULL es verdadero, pero la comparación nunca se cumple.",
+    "explanation_en": "If the base expression is NULL, CASE always returns the ELSE result (or NULL if there is none). The temptation to expect 'equal' comes from thinking NULL = NULL is true, but that comparison is never satisfied.",
+    "source": "SQLite Documentation — https://www.sqlite.org/lang_expr.html",
+    "expected_time_ms": 70000,
+    "tags": [
+      "sql",
+      "case",
+      "null"
+    ]
+  },
+  {
+    "id": "q120802mc004",
+    "skill_id": "sk120802",
+    "type": "multiple_choice",
+    "difficulty_tier": "expert",
+    "question_es": "¿Cuál es la diferencia entre CASE x WHEN w1 THEN r1 ELSE r3 END y CASE WHEN x=w1 THEN r1 ELSE r3 END?",
+    "question_en": "What is the difference between CASE x WHEN w1 THEN r1 ELSE r3 END and CASE WHEN x=w1 THEN r1 ELSE r3 END?",
+    "options_es": [
+      "x se evalúa una sola vez en la primera y quizá varias en la segunda",
+      "La primera forma compara NULL con NULL y la segunda ya no lo compara",
+      "La segunda forma no admite cláusula ELSE al final del CASE",
+      "La primera forma solo compara números y la segunda, texto"
+    ],
+    "options_en": [
+      "x is evaluated once in the first form, maybe repeatedly in the second",
+      "The first form compares NULL with NULL and the second form does not do so",
+      "The second form does not allow an ELSE clause at the end",
+      "The first form only compares numbers and the second form also compares text"
+    ],
+    "correct_index": 0,
+    "correct_answer_es": null,
+    "correct_answer_en": null,
+    "explanation_es": "Las dos formas dan el mismo resultado lógico; la única diferencia es que la forma con base evalúa x exactamente una vez, mientras que en la otra x puede evaluarse varias veces. Ninguna de las dos trata NULL = NULL como verdadero.",
+    "explanation_en": "Both forms give the same logical result; the only difference is that the base form evaluates x exactly once, whereas in the other x may be evaluated several times. Neither form treats NULL = NULL as true.",
+    "source": "SQLite Documentation — https://www.sqlite.org/lang_expr.html",
+    "expected_time_ms": 100000,
+    "tags": [
+      "sql",
+      "case",
+      "evaluacion"
+    ]
+  },
+  {
+    "id": "q120802mc005",
+    "skill_id": "sk120802",
+    "type": "multiple_choice",
+    "difficulty_tier": "medium",
+    "question_es": "¿Qué expresión CASE equivale a iif(stock > 0, 'yes', 'no')?",
+    "question_en": "Which CASE expression is equivalent to iif(stock > 0, 'yes', 'no')?",
+    "options_es": [
+      "CASE WHEN stock > 0 THEN 'no' WHEN stock = 0 THEN 'yes' END",
+      "CASE stock WHEN 0 THEN 'yes' ELSE 'no' END",
+      "CASE WHEN stock > 0 THEN 'yes' END",
+      "CASE WHEN stock > 0 THEN 'yes' ELSE 'no' END"
+    ],
+    "options_en": [
+      "CASE WHEN stock > 0 THEN 'no' WHEN stock = 0 THEN 'yes' END",
+      "CASE stock WHEN 0 THEN 'yes' ELSE 'no' END",
+      "CASE WHEN stock > 0 THEN 'yes' END",
+      "CASE WHEN stock > 0 THEN 'yes' ELSE 'no' END"
+    ],
+    "correct_index": 3,
+    "correct_answer_es": null,
+    "correct_answer_en": null,
+    "explanation_es": "iif(X,Y,Z) es equivalente a CASE WHEN X THEN Y ELSE Z END, así que hace falta el ELSE con el segundo valor. La opción sin ELSE devolvería NULL cuando stock no es positivo en lugar de 'no'.",
+    "explanation_en": "iif(X,Y,Z) is equivalent to CASE WHEN X THEN Y ELSE Z END, so the ELSE with the second value is needed. The option without ELSE would return NULL when stock is not positive instead of 'no'.",
+    "source": "SQLite Documentation — https://www.sqlite.org/lang_corefunc.html",
+    "expected_time_ms": 45000,
+    "tags": [
+      "sql",
+      "iif",
+      "case"
+    ]
+  },
+  {
+    "id": "q120802tf001",
+    "skill_id": "sk120802",
+    "type": "true_false",
+    "difficulty_tier": "hard",
+    "question_es": "SQLite evalúa todos los WHEN de una expresión CASE, incluso después de que uno anterior haya coincidido.",
+    "question_en": "SQLite evaluates every WHEN of a CASE expression, even after an earlier one has matched.",
+    "options_es": [
+      "Verdadero",
+      "Falso"
+    ],
+    "options_en": [
+      "True",
+      "False"
+    ],
+    "correct_index": 1,
+    "correct_answer_es": null,
+    "correct_answer_en": null,
+    "explanation_es": "Falso. Las dos formas de CASE usan evaluación perezosa o de cortocircuito, así que se detiene en el primer WHEN que se cumple. Pensar que se calculan todos es un error típico que lleva a temer efectos secundarios que no ocurren.",
+    "explanation_en": "False. Both forms of CASE use lazy, or short-circuit, evaluation, so it stops at the first WHEN that matches. Thinking that all of them are computed is a typical mistake that leads to fearing side effects that do not occur.",
+    "source": "SQLite Documentation — https://www.sqlite.org/lang_expr.html",
+    "expected_time_ms": 65000,
+    "tags": [
+      "sql",
+      "case",
+      "cortocircuito"
+    ]
+  },
+  {
+    "id": "q120802sql001",
+    "skill_id": "sk120802",
+    "type": "sql_exec",
+    "difficulty_tier": "medium",
+    "question_es": "Completa el hueco para que la consulta devuelva el primer teléfono disponible de cada contacto, o 'n/a' si no tiene ninguno.",
+    "question_en": "Fill in the blank so the query returns the first available phone number of each contact, or 'n/a' if it has none.",
+    "options_es": null,
+    "options_en": null,
+    "correct_index": null,
+    "code_es": "CREATE TABLE contacts(id INTEGER, phone TEXT, mobile TEXT);\nINSERT INTO contacts VALUES (1,NULL,'600111'),(2,'911222',NULL),(3,NULL,NULL);\nSELECT id, ___(phone, mobile, 'n/a') AS contacto FROM contacts ORDER BY id",
+    "code_en": "CREATE TABLE contacts(id INTEGER, phone TEXT, mobile TEXT);\nINSERT INTO contacts VALUES (1,NULL,'600111'),(2,'911222',NULL),(3,NULL,NULL);\nSELECT id, ___(phone, mobile, 'n/a') AS contacto FROM contacts ORDER BY id",
+    "correct_answer_es": "id | contacto\n---+---------\n1 | 600111\n2 | 911222\n3 | n/a",
+    "correct_answer_en": "id | contacto\n---+---------\n1 | 600111\n2 | 911222\n3 | n/a",
+    "explanation_es": "COALESCE recorre sus argumentos y devuelve el primero que no es NULL; el contacto 3 no tiene ninguno y recibe 'n/a'. IFNULL no serviría aquí porque equivale a COALESCE solo con dos argumentos.",
+    "explanation_en": "COALESCE walks through its arguments and returns the first one that is not NULL; contact 3 has none and gets 'n/a'. IFNULL would not work here because it equals COALESCE only with two arguments.",
+    "source": "SQLite Documentation — https://www.sqlite.org/lang_corefunc.html",
+    "expected_time_ms": 60000,
+    "tags": [
+      "sql",
+      "coalesce",
+      "null"
+    ]
+  },
+  {
+    "id": "q120802sql002",
+    "skill_id": "sk120802",
+    "type": "sql_exec",
+    "difficulty_tier": "hard",
+    "question_es": "Completa el hueco para que los valores 'n/a' de city se conviertan en NULL y después se sustituyan por 'unset'.",
+    "question_en": "Fill in the blank so the 'n/a' values of city become NULL and are then replaced by 'unset'.",
+    "options_es": null,
+    "options_en": null,
+    "correct_index": null,
+    "code_es": "CREATE TABLE people(id INTEGER, city TEXT);\nINSERT INTO people VALUES (1,'Lima'),(2,'n/a'),(3,'Quito');\nSELECT id, COALESCE(___(city, 'n/a'), 'unset') AS city FROM people ORDER BY id",
+    "code_en": "CREATE TABLE people(id INTEGER, city TEXT);\nINSERT INTO people VALUES (1,'Lima'),(2,'n/a'),(3,'Quito');\nSELECT id, COALESCE(___(city, 'n/a'), 'unset') AS city FROM people ORDER BY id",
+    "correct_answer_es": "id | city\n---+-----\n1 | Lima\n2 | unset\n3 | Quito",
+    "correct_answer_en": "id | city\n---+-----\n1 | Lima\n2 | unset\n3 | Quito",
+    "explanation_es": "NULLIF(city, 'n/a') devuelve NULL cuando city vale 'n/a' y city en cualquier otro caso, y COALESCE cubre ese NULL con 'unset'. IFNULL haría lo contrario: reaccionaría ante NULL, no ante un marcador de texto.",
+    "explanation_en": "NULLIF(city, 'n/a') returns NULL when city is 'n/a' and city otherwise, and COALESCE covers that NULL with 'unset'. IFNULL would do the opposite: it reacts to NULL, not to a text placeholder.",
+    "source": "SQLite Documentation — https://www.sqlite.org/lang_corefunc.html",
+    "expected_time_ms": 75000,
+    "tags": [
+      "sql",
+      "nullif",
+      "coalesce"
+    ]
+  },
+  {
+    "id": "q120802sql003",
+    "skill_id": "sk120802",
+    "type": "sql_exec",
+    "difficulty_tier": "medium",
+    "question_es": "Completa el hueco para que CASE compare la columna grade con cada valor y etiquete el nivel de cada alumno.",
+    "question_en": "Fill in the blank so CASE compares the grade column with each value and labels the level of every student.",
+    "options_es": null,
+    "options_en": null,
+    "correct_index": null,
+    "code_es": "CREATE TABLE exams(name TEXT, grade TEXT);\nINSERT INTO exams VALUES ('Ana','A'),('Luis','B'),('Eva','C');\nSELECT name, CASE ___ WHEN 'A' THEN 'top' WHEN 'B' THEN 'mid' ELSE 'low' END AS lvl FROM exams ORDER BY name",
+    "code_en": "CREATE TABLE exams(name TEXT, grade TEXT);\nINSERT INTO exams VALUES ('Ana','A'),('Luis','B'),('Eva','C');\nSELECT name, CASE ___ WHEN 'A' THEN 'top' WHEN 'B' THEN 'mid' ELSE 'low' END AS lvl FROM exams ORDER BY name",
+    "correct_answer_es": "name | lvl\n-----+----\nAna | top\nEva | low\nLuis | mid",
+    "correct_answer_en": "name | lvl\n-----+----\nAna | top\nEva | low\nLuis | mid",
+    "explanation_es": "El hueco es la expresión base: en CASE grade WHEN 'A' se compara grade con cada valor de los WHEN, de izquierda a derecha, y Eva cae en el ELSE. Sin base, WHEN 'A' sería una condición booleana y no una comparación con grade.",
+    "explanation_en": "The blank is the base expression: in CASE grade WHEN 'A', grade is compared with each WHEN value from left to right, and Eva falls to the ELSE. Without a base, WHEN 'A' would be a boolean condition, not a comparison with grade.",
+    "source": "SQLite Documentation — https://www.sqlite.org/lang_expr.html",
+    "expected_time_ms": 60000,
+    "tags": [
+      "sql",
+      "case",
+      "base"
+    ]
+  },
+  {
+    "id": "q120802fb001",
+    "skill_id": "sk120802",
+    "type": "fill_blank",
+    "difficulty_tier": "easy",
+    "question_es": "Una condición WHEN que produce el valor ausente ___ (ni verdadero ni falso) se trata como no verdadera.",
+    "question_en": "A WHEN condition that yields the missing value ___ (neither true nor false) is treated as untrue.",
+    "options_es": null,
+    "options_en": null,
+    "correct_index": null,
+    "correct_answer_es": "NULL",
+    "correct_answer_en": "NULL",
+    "explanation_es": "Un WHEN cuyo resultado es NULL no se toma como verdadero, así que CASE pasa al siguiente WHEN o al ELSE. Por eso un NULL en la condición nunca activa su THEN.",
+    "explanation_en": "A WHEN whose result is NULL is not treated as true, so CASE moves on to the next WHEN or to the ELSE. That is why a NULL in the condition never triggers its THEN.",
+    "source": "SQLite Documentation — https://www.sqlite.org/lang_expr.html",
+    "expected_time_ms": 25000,
+    "tags": [
+      "sql",
+      "case",
+      "null"
+    ]
+  }
+]

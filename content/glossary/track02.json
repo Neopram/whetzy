@@ -344,6 +344,70 @@
       "definition_es": "En `typing` y PEP 544, define un contrato estructural sin herencia explícita. `class Drawable(Protocol):` con métodos marca lo que un objeto debe soportar. Permite duck typing seguro.",
       "definition_en": "In `typing` and PEP 544, defines a structural contract without explicit inheritance. `class Drawable(Protocol):` with methods marks what an object must support. Enables safe duck typing.",
       "source": "CPython docs 3.13 — typing.Protocol; PEP 544"
+    },
+    {
+      "id": "gl02_44",
+      "term_es": "dataclass",
+      "term_en": "dataclass",
+      "definition_es": "Clase cuyos métodos especiales, como `__init__`, `__repr__` y `__eq__`, genera automáticamente el decorador `@dataclass` a partir de los campos declarados con anotación de tipo.",
+      "definition_en": "A class whose special methods, such as `__init__`, `__repr__` and `__eq__`, are generated automatically by the `@dataclass` decorator from the fields declared with a type annotation.",
+      "source": "Python Docs — https://docs.python.org/3/library/dataclasses.html"
+    },
+    {
+      "id": "gl02_45",
+      "term_es": "Enumeración (Enum)",
+      "term_en": "Enumeration (Enum)",
+      "definition_es": "Conjunto cerrado de nombres simbólicos ligados a valores únicos, definido como una clase que hereda de Enum. Cada nombre es un miembro con los atributos name y value.",
+      "definition_en": "A closed set of symbolic names bound to unique values, defined as a class that inherits from Enum. Each name is a member with the attributes name and value.",
+      "source": "Python Docs — https://docs.python.org/3/howto/enum.html"
+    },
+    {
+      "id": "gl02_46",
+      "term_es": "caso de prueba (TestCase)",
+      "term_en": "test case (TestCase)",
+      "definition_es": "Unidad individual de prueba en unittest: una subclase de TestCase cuyos métodos test* comprueban una respuesta concreta ante unas entradas dadas. Cada método se ejecuta con su propia instancia y el ejecutor recoge el resultado.",
+      "definition_en": "The individual unit of testing in unittest: a TestCase subclass whose test* methods check a specific response to given inputs. Each method runs on its own instance and the runner collects the outcome.",
+      "source": "Python Docs — https://docs.python.org/3/library/unittest.html"
+    },
+    {
+      "id": "gl02_47",
+      "term_es": "doctest",
+      "term_en": "doctest",
+      "definition_es": "Módulo de la biblioteca estándar que busca en docstrings y archivos de texto los ejemplos con forma de sesión interactiva (`>>>`), los ejecuta y comprueba que la salida coincide con la escrita.",
+      "definition_en": "Standard library module that searches docstrings and text files for examples shaped like an interactive session (`>>>`), runs them and checks that the output matches what is written.",
+      "source": "Python Docs — https://docs.python.org/3/library/doctest.html"
+    },
+    {
+      "id": "gl02_48",
+      "term_es": "Grupo de captura",
+      "term_en": "Capturing group",
+      "definition_es": "Parte de una expresión regular entre paréntesis cuyo texto coincidente se guarda y se puede recuperar después, por número o por nombre, con métodos como group() o groupdict().",
+      "definition_en": "A part of a regular expression inside parentheses whose matched text is stored and can be retrieved later, by number or by name, with methods such as group() or groupdict().",
+      "source": "Python Docs — https://docs.python.org/3/howto/regex.html"
+    },
+    {
+      "id": "gl02_49",
+      "term_es": "Gestor de contexto",
+      "term_en": "Context manager",
+      "definition_es": "Objeto que se usa con `with` para preparar un recurso al entrar y liberarlo al salir, incluso si el bloque falla. Con `contextlib.contextmanager` se crea a partir de una función generadora con un único `yield`.",
+      "definition_en": "An object used with `with` to set up a resource on entry and release it on exit, even if the block fails. With `contextlib.contextmanager` it is built from a generator function with a single `yield`.",
+      "source": "Python Docs — https://docs.python.org/3/library/contextlib.html"
+    },
+    {
+      "id": "gl02_50",
+      "term_es": "Nivel de registro",
+      "term_en": "Log level",
+      "definition_es": "Valor de importancia (DEBUG, INFO, WARNING, ERROR o CRITICAL) asignado a cada mensaje, que un logger o un handler compara con su umbral para decidir si lo procesa.",
+      "definition_en": "An importance value (DEBUG, INFO, WARNING, ERROR or CRITICAL) attached to each message, which a logger or handler compares with its threshold to decide whether to process it.",
+      "source": "Python Docs — https://docs.python.org/3/howto/logging.html"
+    },
+    {
+      "id": "gl02_51",
+      "term_es": "Patrón glob",
+      "term_en": "Glob pattern",
+      "definition_es": "Texto con comodines como *, ? y [ ] que describe un conjunto de nombres de archivo o de ruta. Python lo expande con el módulo glob o con los métodos glob y rglob de pathlib.",
+      "definition_en": "A piece of text with wildcards such as *, ? and [ ] that describes a set of file or path names. Python expands it with the glob module or with the glob and rglob methods of pathlib.",
+      "source": "Python Docs — https://docs.python.org/3/library/glob.html"
     }
   ]
 }

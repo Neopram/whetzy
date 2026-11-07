@@ -1,0 +1,14 @@
+{
+  "id": "l150208",
+  "skill_id": "sk150208",
+  "title_es": "Dos familias de paquetes: Debian y RPM",
+  "title_en": "Two package families: Debian and RPM",
+  "language": "shell",
+  "body_es": "En Linux, el software se instala y se mantiene con gestores de paquetes, y cada familia de distribuciones tiene el suyo. En Debian y derivadas conviven `apt`, pensado para el uso interactivo, y `dpkg`, la herramienta de bajo nivel que trabaja con ficheros `.deb`. En Fedora y RHEL se usan `dnf` y `rpm`, con un reparto parecido: `dnf` es el gestor de uso diario y `rpm` trabaja con paquetes concretos.\n\nEl flujo habitual con `apt` empieza por `sudo apt update`, que refresca la lista de paquetes y versiones disponibles; después `sudo apt install paquete` instala o actualiza. Para quitar algo hay dos opciones: `remove` deja la configuración y `purge` la borra también. En `dnf` los equivalentes son `install`, `remove`, `search` e `info`, y `dnf provides comando` descubre qué paquete aporta un comando.\n\nLas herramientas de bajo nivel responden a preguntas de inventario. Con `dpkg -S fichero` o `rpm -qf fichero` averiguas qué paquete es dueño de un fichero; con `dpkg -L paquete` o `rpm -ql paquete` listas los ficheros que instaló. Para practicar sin tocar el sistema, puedes simular la búsqueda de propietario con un fichero que relacione rutas y paquetes, el mismo razonamiento que `dpkg -S`.",
+  "body_en": "On Linux, software is installed and maintained with package managers, and each distribution family has its own. Debian and its derivatives use `apt`, designed for interactive use, and `dpkg`, the low-level tool that works with `.deb` files. Fedora and RHEL use `dnf` and `rpm`, with a similar split: `dnf` is the everyday manager and `rpm` works with individual packages.\n\nThe usual `apt` flow starts with `sudo apt update`, which refreshes the list of available packages and versions; then `sudo apt install package` installs or upgrades. To remove something you have two options: `remove` keeps the configuration and `purge` deletes it too. In `dnf` the equivalents are `install`, `remove`, `search` and `info`, and `dnf provides command` discovers which package supplies a command.\n\nThe low-level tools answer inventory questions. With `dpkg -S file` or `rpm -qf file` you find which package owns a file; with `dpkg -L package` or `rpm -ql package` you list the files it installed. To practice without touching the system, you can simulate the owner lookup with a file that maps paths to packages, the same reasoning as `dpkg -S`.",
+  "example_code": "printf '/usr/bin/curl curl\\n/usr/bin/git git\\n' > owners.txt\ngrep '^/usr/bin/git ' owners.txt | cut -d' ' -f2",
+  "example_output": "git",
+  "source": "tldr-pages (apt) — https://github.com/tldr-pages/tldr/blob/main/pages/linux/apt.md",
+  "order": 1,
+  "executable": false
+}

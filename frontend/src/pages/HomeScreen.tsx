@@ -5,6 +5,7 @@ import { useAppStore } from '../stores/useAppStore';
 import { Surface } from '../components/common/Surface';
 import { MissionList } from '../components/home/MissionList';
 import { GroupSummary, type GroupRow } from '../components/home/GroupSummary';
+import { ActivityTime } from '../components/home/ActivityTime';
 import { BandBar } from '../components/common/BandBar';
 import { useApi } from '../hooks/useApi';
 import { content as contentApi, exams, progress as progressApi, gamification } from '../services/api';
@@ -58,6 +59,7 @@ export function HomeScreen() {
 
   const dash = useApi(() => progressApi.dashboard(), []);
   const missions = useApi(() => gamification.missions(), []);
+  const activity = useApi(() => progressApi.activity(), []);
   const skills = useApi(() => progressApi.skills(activeTrackId ?? undefined), [activeTrackId]);
   // 43.5 (ADR-65 D7): la siguiente lección pendiente sale del currículo de la ruta activa.
   const cur = useApi(
@@ -172,9 +174,8 @@ export function HomeScreen() {
   const [missionsJustDone, setMissionsJustDone] = useState<string[]>([]);
   const [groupsJustUp, setGroupsJustUp] = useState<string[]>([]);
   // 53.22 (panel 40): a ancho de escritorio, el progreso por dominio ya viene abierto; en móvil, plegado.
-  const [stateOpen, setStateOpen] = useState(
-    () => typeof window !== 'undefined' && typeof window.matchMedia === 'function' && window.matchMedia('(min-width: 64rem)').matches,
-  );
+  // Decisión del dueño (2026-11-02): «Tu estado» va desplegado por defecto también en móvil.
+  const [stateOpen, setStateOpen] = useState(true);
   const [missionsOpen, setMissionsOpen] = useState(false);
 
   // Hoy por dominios (2026-10-26): una fila por dominio del examen (si la ruta
@@ -394,6 +395,7 @@ export function HomeScreen() {
                 insufficient={bandCount('insufficient')}
               />
             )}
+            {activity.data && <ActivityTime data={activity.data} />}
             {groupRows.length > 0 && (
               <GroupSummary
                 kind={groupKind}

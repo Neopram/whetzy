@@ -1,0 +1,196 @@
+{
+  "questions": [
+    {
+      "id": "q430114_r002",
+      "skill_id": "sk430114",
+      "type": "multiple_choice",
+      "pool": "simulacro",
+      "question_es": "Un equipo ejecuta una actualización de modelo con salvaguardas de despliegue y quiere seguir el avance del cambio de forma programática. ¿Qué puede usar?",
+      "question_en": "A team is running a model update with deployment guardrails and wants to follow the progress of the change programmatically. What can it use?",
+      "options_es": [
+        "La API DescribeEndpoint o eventos de CloudWatch Events",
+        "Los registros del trabajo de entrenamiento del modelo nuevo",
+        "El historial de versiones del modelo en el registro de modelos",
+        "Los registros de invocación del contenedor del modelo"
+      ],
+      "options_en": [
+        "The DescribeEndpoint API or CloudWatch Events",
+        "The training job logs of the new model",
+        "The model version history in the model registry",
+        "The invocation logs of the model's serving container"
+      ],
+      "correct_index": 0,
+      "explanation_es": "La documentación indica que el avance de un despliegue con salvaguardas se puede seguir mediante la API DescribeEndpoint o mediante eventos de Amazon CloudWatch Events, en los endpoints compatibles. Las otras opciones no aparecen como vías de seguimiento.",
+      "explanation_en": "Per the documentation, you can follow a guarded deployment either by calling DescribeEndpoint or by listening for Amazon CloudWatch Events, where the endpoint supports it. The other choices are not named as ways to follow it.",
+      "source": "AWS — Deployment guardrails for updating models in production (https://docs.aws.amazon.com/sagemaker/latest/dg/deployment-guardrails.html)"
+    },
+    {
+      "id": "q430111_r001",
+      "skill_id": "sk430111",
+      "type": "multiple_choice",
+      "pool": "simulacro",
+      "question_es": "Un equipo mantiene varios endpoints de SageMaker AI, cada uno con su propio modelo. Las métricas de CPU y GPU en Amazon CloudWatch muestran que casi todas las instancias están infrautilizadas y los costes suben. Quiere aprovechar mejor las instancias. ¿Qué acción recomienda la documentación?",
+      "question_en": "A team maintains several SageMaker AI endpoints, each serving its own model. CPU and GPU metrics in Amazon CloudWatch show that nearly all the instances are underused, and costs keep climbing. The team wants to make better use of the instances. Which action does the documentation recommend?",
+      "options_es": [
+        "Agrupar los modelos o contenedores de esos endpoints en un único endpoint compartido",
+        "Pasar los endpoints a inferencia asíncrona para que las solicitudes esperen en una cola",
+        "Añadir más instancias a cada endpoint para repartir mejor el tráfico",
+        "Contratar un Savings Plan para obtener un precio menor por esas instancias"
+      ],
+      "options_en": [
+        "Combine the models or containers from those endpoints into one shared endpoint",
+        "Switch the endpoints to asynchronous inference so that incoming requests wait in a queue",
+        "Add more instances to each endpoint to spread the traffic more evenly",
+        "Buy a Savings Plan to get a lower price on those instances"
+      ],
+      "correct_index": 0,
+      "explanation_es": "Cuando CloudWatch muestra instancias infrautilizadas en varios endpoints, la documentación sugiere reunir sus modelos o contenedores en un solo endpoint, de modo que compartan la instancia. Esa es la acción que propone el texto. Un Savings Plan solo rebaja el precio de las instancias, y las demás opciones no consisten en reunir los modelos de los endpoints.",
+      "explanation_en": "When CloudWatch shows underused instances across several endpoints, the documentation suggests gathering their models or containers into a single endpoint so they share the instance. That is the action the text proposes. A Savings Plan only lowers the price of the instances, and the other options do not involve pooling the endpoints' models.",
+      "source": "AWS — Inference cost optimization best practices (https://docs.aws.amazon.com/sagemaker/latest/dg/inference-cost-optimization.html)"
+    },
+    {
+      "id": "q430111_r002",
+      "skill_id": "sk430111",
+      "type": "multiple_choice",
+      "pool": "simulacro",
+      "question_es": "Un equipo quiere alojar un modelo en un endpoint sin servidor de SageMaker AI y ve que Serverless Inference se integra con AWS Lambda. ¿Qué ventajas operativas obtiene sin gestionar servidores?",
+      "question_en": "A team wants to host a model on a SageMaker AI serverless endpoint and notes that Serverless Inference integrates with AWS Lambda. What operational benefits does it get without managing servers?",
+      "options_es": [
+        "Elimina los arranques en frío, incluso después de largos periodos sin tráfico",
+        "Elige el tipo de instancia más barato y lo deja reservado para el modelo",
+        "Mantiene instancias siempre activas y las comparte con los endpoints en tiempo real",
+        "Aporta alta disponibilidad, tolerancia a fallos integrada y escalado automático"
+      ],
+      "options_en": [
+        "It removes cold starts, even after long periods during which no traffic arrives",
+        "It picks the cheapest instance type and keeps it reserved just for the model",
+        "It keeps a set of always-on instances and shares them with your real-time endpoints",
+        "It gives high availability and fault tolerance, plus scaling without manual work"
+      ],
+      "correct_index": 3,
+      "explanation_es": "La integración con AWS Lambda hace que el endpoint tenga alta disponibilidad, tolerancia a fallos y escalado automático. Los arranques en frío siguen siendo posibles, porque la opción está pensada para cargas que los toleran. Tampoco se elige un tipo de instancia, y sin solicitudes el endpoint se reduce a cero, así que no hay instancias fijas siempre activas.",
+      "explanation_en": "The AWS Lambda integration gives the endpoint high availability, fault tolerance, and automatic scaling. Cold starts remain possible, since the option is aimed at workloads that can tolerate them. There is also no instance type to choose, and with no requests the endpoint scales down to zero, so there are no fixed always-on instances.",
+      "source": "AWS — Deploy models with Amazon SageMaker Serverless Inference (https://docs.aws.amazon.com/sagemaker/latest/dg/serverless-endpoints.html)"
+    },
+    {
+      "id": "q430114_r001",
+      "skill_id": "sk430114",
+      "type": "multiple_choice",
+      "pool": "simulacro",
+      "question_es": "Un equipo prepara una actualización de endpoint con cambio de tráfico canary y quiere que se revierta sola si hay problemas. ¿Qué debe crear antes de lanzar el despliegue?",
+      "question_en": "A team is preparing an endpoint update with canary traffic shifting and wants it to roll back on its own if problems appear. What must it create before launching the deployment?",
+      "options_es": [
+        "Un segundo endpoint con los mismos pesos que el actual",
+        "Una variante en sombra que reciba copias de todas las solicitudes",
+        "Alarmas de CloudWatch que vigilen las métricas del endpoint",
+        "Un trabajo de transformación por lotes para validar el modelo"
+      ],
+      "options_en": [
+        "A second endpoint configured with the same weights as the current one",
+        "A shadow variant that receives a copy of all the live incoming requests",
+        "CloudWatch alarms that watch the metrics of the endpoint being updated",
+        "A batch transform job that validates the new model before the update"
+      ],
+      "correct_index": 2,
+      "explanation_es": "Antes de configurar un despliegue con cambio canary hay que crear alarmas de CloudWatch sobre las métricas del endpoint, que vigilan la flota nueva durante el periodo de observación. Las demás opciones describen otros mecanismos (prueba en sombra, un endpoint duplicado, validación sin conexión), no la alarma que permite el retroceso automático.",
+      "explanation_en": "Canary shifting needs CloudWatch alarms on the endpoint metrics in place first. They keep watch over the new fleet while it is observed. The other options describe different mechanisms (shadow testing, a duplicate endpoint, offline validation), not the alarm that enables the automatic rollback.",
+      "source": "AWS — Use canary traffic shifting (https://docs.aws.amazon.com/sagemaker/latest/dg/deployment-guardrails-blue-green-canary.html)"
+    },
+    {
+      "id": "q430114_r003",
+      "skill_id": "sk430114",
+      "type": "multiple_choice",
+      "pool": "simulacro",
+      "question_es": "Un equipo configuró un endpoint con dos variantes de producción para una prueba A/B y quiere comprobar con datos cómo se está repartiendo realmente el tráfico entre ellas. ¿Qué debe consultar?",
+      "question_en": "A team set up an endpoint with two production variants for an A/B test and wants evidence of how traffic is actually being divided between them. What should it look at?",
+      "options_es": [
+        "Los registros del trabajo de entrenamiento de cada modelo desplegado",
+        "Un informe de variante en sombra, generado al terminar la prueba",
+        "Las métricas por variante en CloudWatch, como las invocaciones",
+        "Los pesos iniciales fijados en la configuración del endpoint"
+      ],
+      "options_en": [
+        "The training job logs of each deployed model",
+        "A shadow variant report generated when the test ends",
+        "Per-variant CloudWatch metrics, such as invocations",
+        "The initial weights set in the endpoint configuration"
+      ],
+      "correct_index": 2,
+      "explanation_es": "Cada variante publica sus propias métricas en CloudWatch, y el número de invocaciones muestra cuántas solicitudes atendió. Los registros de entrenamiento no informan de las solicitudes servidas, la variante en sombra es otra función y los pesos configurados indican la intención, no lo medido.",
+      "explanation_en": "Each variant reports its own CloudWatch metrics, and the invocation count shows how many requests it served. Training logs say nothing about requests served, a shadow variant is a different feature, and configured weights show intent rather than what was measured.",
+      "source": "AWS — Testing models with production variants (https://docs.aws.amazon.com/sagemaker/latest/dg/model-ab-testing.html)"
+    },
+    {
+      "id": "q430114_r004",
+      "skill_id": "sk430114",
+      "type": "multiple_choice",
+      "pool": "simulacro",
+      "question_es": "Durante una actualización con cambio de tráfico canary, una de las alarmas configuradas se dispara mientras se observa la flota verde. ¿Qué hace SageMaker AI?",
+      "question_en": "During an update with canary traffic shifting, one of the configured alarms trips while the green fleet is being observed. What does SageMaker AI do?",
+      "options_es": [
+        "Revierte el cambio y devuelve el tráfico a la flota azul",
+        "Retira la flota azul y deja toda la carga en la flota verde",
+        "Pausa el despliegue hasta recibir una aprobación manual",
+        "Mantiene el canary y sigue desplazando el tráfico restante"
+      ],
+      "options_en": [
+        "It rolls the update back and sends the traffic to the blue fleet",
+        "It retires the blue fleet and leaves all the load on the green fleet",
+        "It pauses the deployment until someone approves it manually",
+        "It keeps the canary running and keeps shifting the remaining traffic"
+      ],
+      "correct_index": 0,
+      "explanation_es": "Si una alarma se dispara durante el periodo de observación, SageMaker AI deshace la actualización y todo el tráfico vuelve a la flota azul. Solo si ninguna alarma se dispara el resto del tráfico pasa a la flota verde y se retira la azul.",
+      "explanation_en": "A tripped alarm during the observation window makes SageMaker AI undo the update and route the full load back to the original blue fleet. The green fleet takes over only if no alarm trips.",
+      "source": "AWS — Use canary traffic shifting (https://docs.aws.amazon.com/sagemaker/latest/dg/deployment-guardrails-blue-green-canary.html)"
+    },
+    {
+      "id": "q430111_r003",
+      "skill_id": "sk430111",
+      "type": "multiple_choice",
+      "pool": "simulacro",
+      "question_es": "Un modelo en un endpoint sin servidor de SageMaker AI responde con lentitud porque su contenedor tiene poca capacidad de CPU, y el equipo quiere darle más vCPU. ¿Qué decisión de configuración lo consigue?",
+      "question_en": "A model on a SageMaker AI serverless endpoint runs slowly because its container is short on CPU capacity, and the team wants to give it more vCPUs. Which configuration choice does that?",
+      "options_es": [
+        "Subir la concurrencia máxima para que cada solicitud reciba más cómputo",
+        "Seleccionar un tipo de instancia más grande en la configuración del endpoint",
+        "Ampliar el almacenamiento de disco efímero asignado al contenedor",
+        "Configurar un tamaño de memoria mayor al crear el endpoint sin servidor"
+      ],
+      "options_en": [
+        "Raise the maximum concurrency so each request gets more compute",
+        "Select a larger instance type in the endpoint configuration",
+        "Expand the ephemeral disk storage assigned to the container",
+        "Set a larger memory size when creating the serverless endpoint"
+      ],
+      "correct_index": 3,
+      "explanation_es": "En Serverless Inference los recursos de cómputo se asignan de forma proporcional a la memoria elegida, así que una memoria mayor da acceso a más vCPU. En un endpoint sin servidor no se elige un tipo de instancia. El disco efímero no varía con la memoria y no aporta CPU, y la concurrencia máxima limita cuántas invocaciones se atienden a la vez, no cuánto cómputo recibe cada una.",
+      "explanation_en": "In Serverless Inference, compute resources are assigned in proportion to the memory you select, so a larger memory size gives the container access to more vCPUs. A serverless endpoint has no instance type to pick. Ephemeral disk does not vary with memory size and adds no CPU, and maximum concurrency limits how many invocations are handled at once, not how much compute each one receives.",
+      "source": "AWS — Deploy models with Amazon SageMaker Serverless Inference (https://docs.aws.amazon.com/sagemaker/latest/dg/serverless-endpoints.html)"
+    },
+    {
+      "id": "q430111_r004",
+      "skill_id": "sk430111",
+      "type": "multiple_choice",
+      "pool": "simulacro",
+      "question_es": "Un equipo tiene un endpoint sin servidor de SageMaker AI con Provisioned Concurrency y quiere que esa capacidad se ajuste sola. ¿Qué debe usar?",
+      "question_en": "A team runs a SageMaker AI serverless endpoint with Provisioned Concurrency and wants that capacity to adjust on its own. What should it use?",
+      "options_es": [
+        "Editar a mano la configuración del endpoint cada vez que cambie el tráfico diario",
+        "Application Auto Scaling, guiado por una métrica objetivo o por un horario",
+        "Un endpoint en tiempo real aparte que absorba los picos de tráfico",
+        "Una inferencia asíncrona con un número fijo de instancias"
+      ],
+      "options_en": [
+        "Edit the endpoint configuration by hand whenever traffic changes during the day",
+        "Application Auto Scaling, driven by a target metric or by a schedule",
+        "A separate real-time endpoint that absorbs the traffic spikes",
+        "An asynchronous inference setup with a fixed number of instances"
+      ],
+      "correct_index": 1,
+      "explanation_es": "Serverless Inference se integra con Application Auto Scaling para gestionar Provisioned Concurrency según una métrica objetivo o un horario. Editar la configuración a mano no es automático. Un endpoint en tiempo real aparte y una inferencia asíncrona con instancias fijas son otras opciones de despliegue, y la fuente no las presenta como forma de ajustar esa capacidad.",
+      "explanation_en": "Serverless Inference integrates with Application Auto Scaling so Provisioned Concurrency can be managed by a target metric or by a schedule. Editing the configuration by hand is not automatic. A separate real-time endpoint and an asynchronous setup with fixed instances are other deployment options, and the source does not present them as a way to adjust that capacity.",
+      "source": "AWS — Deploy models with Amazon SageMaker Serverless Inference (https://docs.aws.amazon.com/sagemaker/latest/dg/serverless-endpoints.html)"
+    }
+  ]
+}

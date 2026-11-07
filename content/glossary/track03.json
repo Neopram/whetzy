@@ -328,6 +328,70 @@
       "definition_es": "Cola FIFO segura entre hilos: lleva sus propios locks, así que no hay que sincronizar a mano — es la forma recomendada de pasar trabajo entre hilos en vez de compartir una lista. Cada `get()` debe emparejarse con `task_done()` o `join()` espera para siempre; con hilos vivos, `qsize()` es aproximado.",
       "definition_en": "A thread-safe FIFO queue: it carries its own locks, so no hand-rolled synchronisation is needed — the recommended way to hand work between threads instead of sharing a list. Every `get()` must be paired with `task_done()` or `join()` waits forever; while threads are live, `qsize()` is approximate.",
       "source": "CPython docs 3.13 — queue.Queue"
+    },
+    {
+      "id": "gl03_42",
+      "term_es": "referencia débil",
+      "term_en": "weak reference",
+      "definition_es": "Referencia a un objeto que no impide que el recolector de basura lo libere. Al llamarla devuelve el objeto mientras viva y `None` cuando ya fue destruido.",
+      "definition_en": "A reference to an object that does not stop the garbage collector from freeing it. Calling it returns the object while it lives and `None` once it has been destroyed.",
+      "source": "Python Docs — https://docs.python.org/3/library/weakref.html"
+    },
+    {
+      "id": "gl03_43",
+      "term_es": "__slots__",
+      "term_en": "__slots__",
+      "definition_es": "Variable de clase que declara de forma explícita los atributos de las instancias y reserva espacio para ellos. Con ella Python no crea `__dict__` ni `__weakref__` en cada instancia, salvo que se incluyan en la lista.",
+      "definition_en": "A class variable that explicitly declares the attributes of instances and reserves room for them. With it, Python creates neither `__dict__` nor `__weakref__` on each instance unless they are included in the list.",
+      "source": "Python Docs — https://docs.python.org/3/reference/datamodel.html"
+    },
+    {
+      "id": "gl03_44",
+      "term_es": "variable de contexto",
+      "term_en": "context variable",
+      "definition_es": "Valor declarado con `ContextVar` que se lee y se asigna en el contexto actual, de modo que cada tarea o contexto copiado ve el suyo.",
+      "definition_en": "A value declared with `ContextVar` that is read and set in the current context, so each task or copied context sees its own.",
+      "source": "Python Docs — https://docs.python.org/3/library/contextvars.html"
+    },
+    {
+      "id": "gl03_45",
+      "term_es": "NewType",
+      "term_en": "NewType",
+      "definition_es": "Ayuda de `typing` que declara ante el verificador estático un tipo distinto basado en otro, por ejemplo UserId sobre int. En ejecución es un llamable que devuelve su argumento sin cambios.",
+      "definition_en": "A `typing` helper that declares to the static checker a distinct type based on another one, for example UserId over int. At runtime it is a callable that returns its argument unchanged.",
+      "source": "Python Docs — https://docs.python.org/3/library/typing.html"
+    },
+    {
+      "id": "gl03_46",
+      "term_es": "Coincidencia estructural",
+      "term_en": "Structural pattern matching",
+      "definition_es": "Mecanismo de la sentencia match/case que compara un valor con patrones que describen su forma y, al encajar, liga partes del valor a nombres. Solo se ejecuta el primer bloque cuyo patrón (y guarda) tenga éxito.",
+      "definition_en": "A mechanism of the match/case statement that compares a value against patterns describing its shape and, on a match, binds parts of the value to names. Only the first block whose pattern (and guard) succeeds is executed.",
+      "source": "Python Docs — https://docs.python.org/3/reference/compound_stmts.html"
+    },
+    {
+      "id": "gl03_47",
+      "term_es": "grupo de excepciones",
+      "term_en": "exception group",
+      "definition_es": "Excepción que envuelve varias excepciones independientes para lanzarlas juntas. Se trata con except*, que reparte sus hijos por tipo y vuelve a lanzar los que nadie atendió.",
+      "definition_en": "An exception that wraps several unrelated exceptions so they can be raised together. It is handled with except*, which sorts its children by type and re-raises those nobody handled.",
+      "source": "Python Docs — https://docs.python.org/3/tutorial/errors.html"
+    },
+    {
+      "id": "gl03_48",
+      "term_es": "Decimal",
+      "term_en": "Decimal",
+      "definition_es": "Tipo numérico del módulo decimal que guarda los números en base diez, de modo que valores como 0.1 son exactos; el redondeo y la precisión los controla el contexto activo.",
+      "definition_en": "Numeric type from the decimal module that stores numbers in base ten, so values such as 0.1 are exact; rounding and precision are controlled by the active context.",
+      "source": "Python Docs — https://docs.python.org/3/library/decimal.html"
+    },
+    {
+      "id": "gl03_49",
+      "term_es": "despacho único",
+      "term_en": "single dispatch",
+      "definition_es": "Técnica por la que una función genérica elige qué implementación ejecutar según el tipo de su primer argumento; en functools se activa con singledispatch y se amplía con register.",
+      "definition_en": "A technique where a generic function picks which implementation to run based on the type of its first argument; in functools it is enabled with singledispatch and extended with register.",
+      "source": "Python Docs — https://docs.python.org/3/library/functools.html"
     }
   ]
 }

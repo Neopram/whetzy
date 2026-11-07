@@ -1,5 +1,9 @@
 apply plugin: 'com.android.application'
 
+// Firma de release por variables de entorno: el keystore NO entra en el repo.
+// Sin WHETZY_KEYSTORE_PATH el release sale sin firmar (sirve para comprobar que compila).
+def whetzyKeystore = System.getenv("WHETZY_KEYSTORE_PATH")
+
 android {
     namespace "app.whetzy"
     compileSdk rootProject.ext.compileSdkVersion
@@ -7,7 +11,7 @@ android {
         applicationId "app.whetzy"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
-        versionCode 1
+        versionCode (System.getenv("WHETZY_VERSION_CODE") ?: "1").toInteger()
         versionName "1.0.0"
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         aaptOptions {
@@ -16,8 +20,21 @@ android {
             ignoreAssetsPattern '!.svn:!.git:!.ds_store:!*.scc:.*:!CVS:!thumbs.db:!picasa.ini:!*~'
         }
     }
+    signingConfigs {
+        if (whetzyKeystore) {
+            release {
+                storeFile file(whetzyKeystore)
+                storePassword System.getenv("WHETZY_KEYSTORE_PASSWORD")
+                keyAlias System.getenv("WHETZY_KEY_ALIAS")
+                keyPassword System.getenv("WHETZY_KEY_PASSWORD")
+            }
+        }
+    }
     buildTypes {
         release {
+            if (whetzyKeystore) {
+                signingConfig signingConfigs.release
+            }
             minifyEnabled false
             proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
         }

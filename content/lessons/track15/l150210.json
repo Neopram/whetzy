@@ -1,0 +1,14 @@
+{
+  "id": "l150210",
+  "skill_id": "sk150210",
+  "title_es": "Programar tareas con cron y at",
+  "title_en": "Scheduling jobs with cron and at",
+  "language": "shell",
+  "body_es": "Linux ofrece dos formas clásicas de programar trabajo. `cron` sirve para tareas que se repiten: cada usuario tiene su crontab, que se edita con `crontab -e`, se consulta con `crontab -l` y se vacía con `crontab -r`. Cada línea tiene cinco campos de tiempo (minuto, hora, día del mes, mes y día de la semana) seguidos del comando. El asterisco significa cualquier valor y `*/10` en los minutos repite el trabajo cada diez minutos. Así, `30 2 * * Fri` lanza el comando a las 02:30 todos los viernes.\n\nPara algo que debe ocurrir una sola vez se usa `at`. Con `at 23:00` escribes los comandos y los terminas con Ctrl d; también puedes enviarlos por la entrada estándar con `echo \"comando\" | at 1000`. El resultado se manda por correo al usuario. `atq` (igual que `at -l`) muestra la cola con los números de trabajo y `atrm` elimina uno de ellos por su número.\n\nExiste además `batch`, que espera a que la carga del sistema lo permita, y `systemd-run --on-calendar` como alternativa moderna con temporizadores. El ejemplo separa los campos de una línea de cron para ver qué significa cada uno.",
+  "body_en": "Linux offers two classic ways to schedule work. `cron` is for recurring tasks: every user has a crontab, which you edit with `crontab -e`, inspect with `crontab -l` and wipe with `crontab -r`. Each line has five time fields (minute, hour, day of month, month and day of week) followed by the command. An asterisk means any value, and `*/10` in the minutes field repeats the job every ten minutes. So `30 2 * * Fri` launches the command at 02:30 every Friday.\n\nFor something that must happen only once you use `at`. With `at 23:00` you type the commands and finish with Ctrl d; you can also pipe them in with `echo \"command\" | at 1000`. The output is mailed to the user. `atq` (the same as `at -l`) shows the queue with job numbers, and `atrm` removes one of them by its number.\n\nThere is also `batch`, which waits until system load permits, and `systemd-run --on-calendar` as a modern alternative based on timers. The example splits the fields of a cron line to show what each one means.",
+  "example_code": "printf '30 2 * * Fri /opt/backup.sh\\n' > jobs.txt\nawk '{print \"min=\"$1, \"hour=\"$2, \"dow=\"$5}' jobs.txt",
+  "example_output": "min=30 hour=2 dow=Fri",
+  "source": "tldr-pages (crontab) — https://github.com/tldr-pages/tldr/blob/main/pages/common/crontab.md",
+  "order": 1,
+  "executable": false
+}

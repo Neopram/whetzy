@@ -1,0 +1,14 @@
+{
+  "id": "l150308",
+  "skill_id": "sk150308",
+  "title_es": "Recortar y sustituir cadenas sin comandos externos",
+  "title_en": "Trim and replace strings without external commands",
+  "language": "shell",
+  "body_es": "La expansión de parámetros permite manipular el valor de una variable directamente dentro de la shell, sin lanzar `sed`, `cut` ni `tr`. Con `${#f}` obtienes la longitud, con `${f:2:3}` una subcadena (inicio y cantidad de caracteres, contando desde cero) y con `${f/a/b}` o `${f//a/b}` sustituyes la primera o todas las coincidencias.\n\nPara recortar usa los patrones: `#` y `##` borran desde el principio la coincidencia más corta o la más larga, y `%` y `%%` hacen lo mismo desde el final. Así `${f%%.*}` deja el nombre sin ninguna extensión y `${f##*.}` devuelve solo la última extensión. Con `^^` y `,,` conviertes a mayúsculas o minúsculas.\n\nTambién sirven para valores por defecto. `${x:-valor}` usa el valor si `x` está sin definir o vacía; `${x:=valor}` además lo asigna; `${x:?mensaje}` aborta con un error, y `${x:+valor}` solo produce algo si `x` tiene contenido. Sin los dos puntos, el vacío cuenta como valor definido. Úsalas entre comillas dobles para proteger los espacios. Todo esto ocurre dentro de la shell, sin lanzar procesos nuevos.",
+  "body_en": "Parameter expansion lets you manipulate a variable's value directly inside the shell, without launching `sed`, `cut` or `tr`. `${#f}` gives the length, `${f:2:3}` a substring (start and number of characters, counting from zero), and `${f/a/b}` or `${f//a/b}` replace the first or all matches.\n\nTo trim, use patterns: `#` and `##` delete the shortest or longest match from the start, and `%` and `%%` do the same from the end. So `${f%%.*}` leaves the name without any extension and `${f##*.}` returns only the last extension. With `^^` and `,,` you convert to upper or lower case.\n\nThey also provide defaults. `${x:-value}` uses the value if `x` is unset or empty; `${x:=value}` also assigns it; `${x:?message}` aborts with an error, and `${x:+value}` only produces something if `x` has content. Without the colon, an empty value counts as defined. Use them inside double quotes to protect spaces. All of this runs inside the shell, with no new process.",
+  "example_code": "f=report-2026.tar.gz\necho \"${f%%.*}\"\necho \"${f##*.}\"\necho \"${#f}\"\necho \"${f/-/_}\"\nx=\necho \"${x:-fallback}\"",
+  "example_output": "report-2026\ngz\n18\nreport_2026.tar.gz\nfallback",
+  "source": "GNU Bash Reference Manual (Shell Parameter Expansion) — https://www.gnu.org/software/bash/manual/bash.html",
+  "order": 1,
+  "executable": false
+}

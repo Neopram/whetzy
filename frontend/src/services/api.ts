@@ -435,8 +435,15 @@ export const auth = {
       request<{ qr_uri: string; qr_svg: string; secret: string; backup_codes: string[] }>('/auth/2fa/setup', {
         method: 'POST',
       }),
-    enable: (code: string) =>
-      request<{ message: string }>('/auth/2fa/enable', { method: 'POST', body: JSON.stringify({ totp_code: code.trim() }) }),
+    /** S-4: activar la 2FA corta las demás sesiones y devuelve una nueva para esta; el puente de iOS la guarda como en el login. */
+    enable: async (code: string) => {
+      const body = await request<{ message: string; access_token?: string; refresh_token?: string }>('/auth/2fa/enable', {
+        method: 'POST',
+        body: JSON.stringify({ totp_code: code.trim() }),
+      });
+      await bridgeIfCookiesBlocked(body);
+      return body;
+    },
     disable: (code: string) =>
       request<{ enabled: boolean }>('/auth/2fa/disable', { method: 'POST', body: JSON.stringify({ code: code.trim() }) }),
   },
@@ -771,7 +778,29 @@ export interface DecayingSkill {
   days_until_due: number;
 }
 
+/** `GET /progress/activity`: tiempo RESPONDIENDO (no tiempo de estudio total; tope 300 s por respuesta). */
+export interface ActivityPeriod {
+  answers: number;
+  correct: number;
+  /** null cuando no hubo respuestas: nunca un 0 inventado. */
+  accuracy: number | null;
+  answering_seconds: number;
+  active_days: number;
+}
+export interface ActivityResponse {
+  generated_at: string;
+  tz_offset_min: number;
+  today: ActivityPeriod;
+  week: ActivityPeriod;
+  month: ActivityPeriod;
+  daily: { date: string; answers: number; correct: number; answering_seconds: number }[];
+}
+
 export const progress = {
+  /** Actividad propia del alumno; `tz_offset_min` = minutos al este de UTC (lo contrario de getTimezoneOffset). */
+  async activity() {
+    return request<ActivityResponse>(`/progress/activity?tz_offset_min=${-new Date().getTimezoneOffset()}`);
+  },
   async dashboard() {
     return request<DashboardResponse>('/progress/dashboard');
   },

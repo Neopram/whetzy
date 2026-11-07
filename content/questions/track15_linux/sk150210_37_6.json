@@ -1,0 +1,246 @@
+{
+  "questions": [
+    {
+      "id": "q150210001",
+      "skill_id": "sk150210",
+      "type": "mcq",
+      "difficulty_tier": "easy",
+      "question_es": "Quieres revisar qué tareas programadas tiene tu usuario sin modificar nada. ¿Qué comando usas?",
+      "question_en": "You want to review which scheduled jobs your user has without changing anything. Which command do you use?",
+      "options_es": [
+        "`crontab -e`",
+        "`crontab -l`",
+        "`crontab -r`",
+        "`crontab -u`"
+      ],
+      "options_en": [
+        "`crontab -e`",
+        "`crontab -l`",
+        "`crontab -r`",
+        "`crontab -u`"
+      ],
+      "correct_index": 1,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "`crontab -l` lista las tareas del usuario actual; `-e` abre el editor y `-r` borra el crontab.",
+      "explanation_en": "`crontab -l` lists the current user's jobs; `-e` opens the editor and `-r` deletes the crontab.",
+      "source": "tldr-pages (crontab) — https://github.com/tldr-pages/tldr/blob/main/pages/common/crontab.md",
+      "expected_time_ms": 25000
+    },
+    {
+      "id": "q150210002",
+      "skill_id": "sk150210",
+      "type": "mcq",
+      "difficulty_tier": "easy",
+      "question_es": "¿Qué línea de crontab ejecuta un script a las 02:30 cada viernes?",
+      "question_en": "Which crontab line runs a script at 02:30 every Friday?",
+      "options_es": [
+        "`30 2 * * Fri /ruta/script.sh`",
+        "`2 30 * * Fri /ruta/script.sh`",
+        "`30 2 Fri * * /ruta/script.sh`",
+        "`*/30 2 * * Fri /ruta/script.sh`"
+      ],
+      "options_en": [
+        "`30 2 * * Fri /path/script.sh`",
+        "`2 30 * * Fri /path/script.sh`",
+        "`30 2 Fri * * /path/script.sh`",
+        "`*/30 2 * * Fri /path/script.sh`"
+      ],
+      "correct_index": 0,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "El orden es minuto, hora, día del mes, mes y día de la semana: `30 2 * * Fri`.",
+      "explanation_en": "The order is minute, hour, day of month, month and day of week: `30 2 * * Fri`.",
+      "source": "tldr-pages (crontab) — https://github.com/tldr-pages/tldr/blob/main/pages/common/crontab.md",
+      "expected_time_ms": 25000
+    },
+    {
+      "id": "q150210003",
+      "skill_id": "sk150210",
+      "type": "mcq",
+      "difficulty_tier": "medium",
+      "question_es": "Necesitas lanzar un script una sola vez esta noche a las 23:00, sin que se repita mañana. ¿Qué es lo adecuado?",
+      "question_en": "You need to launch a script just once tonight at 23:00, without it repeating tomorrow. What fits?",
+      "options_es": [
+        "Añadir `0 23 * * *` con `crontab -e`",
+        "Programarlo con `at 23:00`",
+        "Usar `watch -n 3600` sobre el script",
+        "Escribir `atq 23:00` en la terminal"
+      ],
+      "options_en": [
+        "Add `0 23 * * *` with `crontab -e`",
+        "Schedule it with `at 23:00`",
+        "Use `watch -n 3600` on the script",
+        "Type `atq 23:00` in the terminal"
+      ],
+      "correct_index": 1,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "`at` ejecuta comandos una vez más tarde; una línea de cron se repetiría cada día y `atq` solo lista trabajos.",
+      "explanation_en": "`at` runs commands once at a later time; a cron line would repeat daily and `atq` only lists jobs.",
+      "source": "tldr-pages (at) — https://github.com/tldr-pages/tldr/blob/main/pages/linux/at.md",
+      "expected_time_ms": 25000
+    },
+    {
+      "id": "q150210004",
+      "skill_id": "sk150210",
+      "type": "mcq",
+      "difficulty_tier": "medium",
+      "question_es": "Dejaste un trabajo en cola con `at` y quieres cancelarlo, pero no recuerdas su número. ¿Qué haces?",
+      "question_en": "You queued a job with `at` and want to cancel it, but you do not remember its number. What do you do?",
+      "options_es": [
+        "Listas con `atq` y das el número a `atrm`",
+        "Ejecutas `atrm` sin ningún argumento y eliges",
+        "Abres `at -c` sin número y pulsas Ctrl d",
+        "Ejecutas `crontab -r` para vaciar toda la cola"
+      ],
+      "options_en": [
+        "Run `atq`, then give its number to `atrm`",
+        "Run `atrm` with no arguments and pick one",
+        "Open `at -c` with no number and press Ctrl d",
+        "Run `crontab -r` to empty the whole queue"
+      ],
+      "correct_index": 0,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "`atq` muestra los números de trabajo y `atrm N` elimina el trabajo con ese número.",
+      "explanation_en": "`atq` shows job numbers and `atrm N` removes the job with that number.",
+      "source": "tldr-pages (atrm) — https://github.com/tldr-pages/tldr/blob/main/pages/common/atrm.md",
+      "expected_time_ms": 25000
+    },
+    {
+      "id": "q150210005",
+      "skill_id": "sk150210",
+      "type": "true_false",
+      "difficulty_tier": "easy",
+      "question_es": "`atrm` elimina trabajos programados tanto con `at` como con `batch`.",
+      "question_en": "`atrm` removes jobs scheduled with either `at` or `batch`.",
+      "options_es": [
+        "Verdadero",
+        "Falso"
+      ],
+      "options_en": [
+        "True",
+        "False"
+      ],
+      "correct_index": 0,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "Verdadero: `atrm` borra trabajos de la cola creados con `at` o con `batch`, indicando su número.",
+      "explanation_en": "True: `atrm` deletes queued jobs created with `at` or `batch`, given their number.",
+      "source": "tldr-pages (atrm) — https://github.com/tldr-pages/tldr/blob/main/pages/common/atrm.md",
+      "expected_time_ms": 15000
+    },
+    {
+      "id": "q150210006",
+      "skill_id": "sk150210",
+      "type": "true_false",
+      "difficulty_tier": "hard",
+      "question_es": "`batch` ejecuta sus comandos exactamente a la hora que se le pasa como argumento.",
+      "question_en": "`batch` runs its commands exactly at the clock time passed as an argument.",
+      "options_es": [
+        "Verdadero",
+        "Falso"
+      ],
+      "options_en": [
+        "True",
+        "False"
+      ],
+      "correct_index": 1,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "Falso: `batch` espera a que la carga del sistema lo permita; la hora concreta es cosa de `at`.",
+      "explanation_en": "False: `batch` waits until system load permits; a specific time is `at`'s job.",
+      "source": "tldr-pages (batch) — https://github.com/tldr-pages/tldr/blob/main/pages/common/batch.md",
+      "expected_time_ms": 15000
+    },
+    {
+      "id": "q150210007",
+      "skill_id": "sk150210",
+      "type": "fill_blank",
+      "difficulty_tier": "medium",
+      "question_es": "Completa para que el trabajo se ejecute cada 10 minutos usando la forma con barra: `___ * * * * comando`.",
+      "question_en": "Fill in so the job runs every 10 minutes using the slash form: `___ * * * * command`.",
+      "options_es": null,
+      "options_en": null,
+      "correct_index": null,
+      "correct_answer_es": "*/10",
+      "correct_answer_en": "*/10",
+      "explanation_es": "`*/10` en el campo de minutos significa cada 10 minutos.",
+      "explanation_en": "`*/10` in the minutes field means every 10 minutes.",
+      "source": "tldr-pages (crontab) — https://github.com/tldr-pages/tldr/blob/main/pages/common/crontab.md",
+      "expected_time_ms": 30000
+    },
+    {
+      "id": "q150210008",
+      "skill_id": "sk150210",
+      "type": "fill_blank",
+      "difficulty_tier": "easy",
+      "question_es": "Listar los trabajos en cola con `at -l` equivale a ejecutar `___`.",
+      "question_en": "Listing queued jobs with `at -l` is the same as running `___`.",
+      "options_es": null,
+      "options_en": null,
+      "correct_index": null,
+      "correct_answer_es": "atq",
+      "correct_answer_en": "atq",
+      "explanation_es": "`atq` es el comando equivalente a `at -l`.",
+      "explanation_en": "`atq` is the command equivalent to `at -l`.",
+      "source": "tldr-pages (at) — https://github.com/tldr-pages/tldr/blob/main/pages/linux/at.md",
+      "expected_time_ms": 30000
+    },
+    {
+      "id": "q150210009",
+      "skill_id": "sk150210",
+      "type": "code_output",
+      "difficulty_tier": "medium",
+      "question_es": "¿Qué imprime este código?\n\n```bash\nsleep 0.2 || echo A; echo B\n```",
+      "question_en": "What does this code print?\n\n```bash\nsleep 0.2 || echo A; echo B\n```",
+      "options_es": [
+        "A\nB",
+        "B",
+        "A",
+        "B\nA"
+      ],
+      "options_en": [
+        "A\nB",
+        "B",
+        "A",
+        "B\nA"
+      ],
+      "correct_index": 1,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "`sleep` termina con éxito, así que `||` no ejecuta `echo A`; después `echo B` imprime B.",
+      "explanation_en": "`sleep` succeeds, so `||` skips `echo A`; then `echo B` prints B.",
+      "source": "tldr-pages (sleep) — https://github.com/tldr-pages/tldr/blob/main/pages/common/sleep.md",
+      "expected_time_ms": 40000
+    },
+    {
+      "id": "q150210010",
+      "skill_id": "sk150210",
+      "type": "code_output",
+      "difficulty_tier": "hard",
+      "question_es": "En GNU/Linux, ¿qué imprime este código?\n\n```bash\ndate -u -d @86400 +%Y-%m-%d\n```",
+      "question_en": "On GNU/Linux, what does this code print?\n\n```bash\ndate -u -d @86400 +%Y-%m-%d\n```",
+      "options_es": [
+        "1970-01-01",
+        "1970-01-02",
+        "1969-12-31",
+        "1970-01-12"
+      ],
+      "options_en": [
+        "1970-01-01",
+        "1970-01-02",
+        "1969-12-31",
+        "1970-01-12"
+      ],
+      "correct_index": 1,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "`@86400` es un día después de la época Unix, así que la fecha UTC es 1970-01-02.",
+      "explanation_en": "`@86400` is one day after the Unix epoch, so the UTC date is 1970-01-02.",
+      "source": "tldr-pages (date) — https://github.com/tldr-pages/tldr/blob/main/pages/common/date.md",
+      "expected_time_ms": 40000
+    }
+  ]
+}

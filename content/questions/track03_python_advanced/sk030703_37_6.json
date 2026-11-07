@@ -1,0 +1,290 @@
+{
+  "questions": [
+    {
+      "id": "q030703001",
+      "skill_id": "sk030703",
+      "type": "mcq",
+      "difficulty_tier": "easy",
+      "question_es": "Ejecutas `Decimal(1.1)` con el contexto por defecto. ¿Qué obtienes?",
+      "question_en": "You run `Decimal(1.1)` with the default context. What do you get?",
+      "options_es": [
+        "Decimal('1.1'), porque Decimal convierte antes el float a su texto más corto",
+        "Decimal('1.100000000000000088817841970'), recortado a las 28 cifras de la precisión del contexto, nada más",
+        "Decimal('1.100000000000000088817841970012523233890533447265625'), el valor exacto guardado",
+        "Un TypeError, porque Decimal solo admite cadenas y enteros al construirse"
+      ],
+      "options_en": [
+        "Decimal('1.1'), because Decimal first converts the float to its shortest text",
+        "Decimal('1.100000000000000088817841970'), trimmed to the 28 digits of the context precision, nothing more",
+        "Decimal('1.100000000000000088817841970012523233890533447265625'), the exact stored value",
+        "A TypeError, because Decimal only accepts strings and integers when built"
+      ],
+      "correct_index": 2,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "Un float ya es un valor binario aproximado, y Decimal lo convierte sin pérdida a su equivalente decimal exacto, que necesita muchas cifras. La precisión del contexto no recorta la construcción, así que la opción de las 28 cifras falla.",
+      "explanation_en": "A float is already an approximate binary value, and Decimal converts it losslessly to its exact decimal equivalent, which needs many digits. Context precision does not trim construction, so the 28-digit option is wrong.",
+      "source": "Python Docs — https://docs.python.org/3/library/decimal.html",
+      "expected_time_ms": 22000,
+      "tags": [
+        "decimal",
+        "float",
+        "constructor"
+      ]
+    },
+    {
+      "id": "q030703002",
+      "skill_id": "sk030703",
+      "type": "mcq",
+      "difficulty_tier": "medium",
+      "question_es": "Con `getcontext().prec = 3`, ¿qué contiene `d` justo después de `d = Decimal('3.14159')`?",
+      "question_en": "With `getcontext().prec = 3`, what does `d` hold right after `d = Decimal('3.14159')`?",
+      "options_es": [
+        "Decimal('3.14'), porque el constructor redondea a la precisión activa del contexto",
+        "Decimal('3.1'), porque la precisión cuenta también el dígito entero",
+        "Un InvalidOperation, porque el texto tiene más cifras que la precisión",
+        "Decimal('3.14159') completo; el redondeo solo llega al operar con él"
+      ],
+      "options_en": [
+        "Decimal('3.14'), because the constructor rounds to the active context precision",
+        "Decimal('3.1'), because the precision also counts the integer digit",
+        "An InvalidOperation, because the text has more digits than the precision",
+        "The full Decimal('3.14159'); rounding only happens when you operate on it"
+      ],
+      "correct_index": 3,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "Las cifras guardadas dependen solo del valor que se le pasa; la precisión del contexto actúa en la aritmética (por ejemplo `+d` sí daría 3.14). Redondear al construir es el error habitual.",
+      "explanation_en": "The stored digits depend only on the value you pass in; context precision acts during arithmetic (for example `+d` would give 3.14). Expecting rounding at construction is the usual mistake.",
+      "source": "Python Docs — https://docs.python.org/3/library/decimal.html",
+      "expected_time_ms": 32000,
+      "tags": [
+        "decimal",
+        "context",
+        "precision"
+      ]
+    },
+    {
+      "id": "q030703003",
+      "skill_id": "sk030703",
+      "type": "mcq",
+      "difficulty_tier": "hard",
+      "question_es": "¿Qué resultado da `Decimal(-7) % Decimal(4)`, sabiendo que `-7 % 4` con enteros vale `1`?",
+      "question_en": "What does `Decimal(-7) % Decimal(4)` return, given that `-7 % 4` with integers is `1`?",
+      "options_es": [
+        "Decimal('-3')",
+        "Decimal('1')",
+        "Decimal('3')",
+        "Decimal('-1')"
+      ],
+      "options_en": [
+        "Decimal('-3')",
+        "Decimal('1')",
+        "Decimal('3')",
+        "Decimal('-1')"
+      ],
+      "correct_index": 0,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "En Decimal el resto toma el signo del dividendo (-7), igual que `//` trunca hacia cero: -7 = (-1)*4 + (-3). El 1 de los enteros sale de redondear el cociente hacia abajo, y el -1 es el cociente, no el resto.",
+      "explanation_en": "In Decimal the remainder takes the sign of the dividend (-7), just as `//` truncates toward zero: -7 = (-1)*4 + (-3). The 1 from integers comes from flooring the quotient, and -1 is the quotient, not the remainder.",
+      "source": "Python Docs — https://docs.python.org/3/library/decimal.html",
+      "expected_time_ms": 60000,
+      "tags": [
+        "decimal",
+        "remainder",
+        "operators"
+      ]
+    },
+    {
+      "id": "q030703004",
+      "skill_id": "sk030703",
+      "type": "mcq",
+      "difficulty_tier": "hard",
+      "question_es": "¿Cuál de estas expresiones devuelve exactamente `Fraction(11, 10)`?",
+      "question_en": "Which of these expressions returns exactly `Fraction(11, 10)`?",
+      "options_es": [
+        "Fraction(1.1)",
+        "Fraction(Decimal('1.1'))",
+        "Fraction.from_float(float('1.1'))",
+        "Fraction(float('1.1'))"
+      ],
+      "options_en": [
+        "Fraction(1.1)",
+        "Fraction(Decimal('1.1'))",
+        "Fraction.from_float(float('1.1'))",
+        "Fraction(float('1.1'))"
+      ],
+      "correct_index": 1,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "Decimal('1.1') es exactamente 11/10, así que la fracción sale limpia. Las otras tres parten del float 1.1, que es un valor binario aproximado, y dan numeradores y denominadores enormes.",
+      "explanation_en": "Decimal('1.1') is exactly 11/10, so the fraction comes out clean. The other three start from the float 1.1, an approximate binary value, and give huge numerators and denominators.",
+      "source": "Python Docs — https://docs.python.org/3/library/fractions.html",
+      "expected_time_ms": 55000,
+      "tags": [
+        "fractions",
+        "decimal",
+        "float"
+      ]
+    },
+    {
+      "id": "q030703005",
+      "skill_id": "sk030703",
+      "type": "true_false",
+      "difficulty_tier": "medium",
+      "question_es": "Verdadero o falso: sumar un `Decimal` y un `float` lanza `TypeError`, pero compararlos con operadores como `==` sí está permitido.",
+      "question_en": "True or false: adding a `Decimal` and a `float` raises `TypeError`, but comparing them with operators such as `==` is allowed.",
+      "options_es": [
+        "Verdadero",
+        "Falso"
+      ],
+      "options_en": [
+        "True",
+        "False"
+      ],
+      "correct_index": 0,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "Verdadero. La aritmética mixta se rechaza para evitar resultados confusos, pero los operadores de comparación sí funcionan entre Decimal y otros tipos numéricos. Por eso `Decimal('3.5') == 3.5` es True y no hace falta convertir antes.",
+      "explanation_en": "True. Mixed arithmetic is rejected to avoid confusing results, but comparison operators do work between Decimal and other numeric types. That is why `Decimal('3.5') == 3.5` is True and no conversion is needed first.",
+      "source": "Python Docs — https://docs.python.org/3/library/decimal.html",
+      "expected_time_ms": 28000,
+      "tags": [
+        "decimal",
+        "float",
+        "comparison"
+      ]
+    },
+    {
+      "id": "q030703006",
+      "skill_id": "sk030703",
+      "type": "code_output",
+      "difficulty_tier": "hard",
+      "question_es": "¿Qué imprime este programa con el contexto por defecto?\n\n```python\nfrom decimal import Decimal\n\ncent = Decimal('0.01')\na = Decimal('2.665').quantize(cent)\nb = Decimal('2.675').quantize(cent)\nc = Decimal('2.685').quantize(cent)\nprint(a, b, c)\n```",
+      "question_en": "What does this program print with the default context?\n\n```python\nfrom decimal import Decimal\n\ncent = Decimal('0.01')\na = Decimal('2.665').quantize(cent)\nb = Decimal('2.675').quantize(cent)\nc = Decimal('2.685').quantize(cent)\nprint(a, b, c)\n```",
+      "options_es": [
+        "2.66 2.68 2.68",
+        "2.67 2.68 2.69",
+        "2.66 2.67 2.68",
+        "2.67 2.68 2.68"
+      ],
+      "options_en": [
+        "2.66 2.68 2.68",
+        "2.67 2.68 2.69",
+        "2.66 2.67 2.68",
+        "2.67 2.68 2.68"
+      ],
+      "correct_index": 0,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "El redondeo por defecto es ROUND_HALF_EVEN: en un empate exacto (5 final) se elige el dígito par, así que 2.665 baja a 2.66, 2.675 sube a 2.68 y 2.685 baja a 2.68. Redondear siempre hacia arriba en los empates, como esperaría un alumno, daría 2.67 2.68 2.69.",
+      "explanation_en": "The default rounding is ROUND_HALF_EVEN: on an exact tie (a trailing 5) the even digit is chosen, so 2.665 goes down to 2.66, 2.675 goes up to 2.68 and 2.685 goes down to 2.68. Always rounding ties up, as a learner might expect, would give 2.67 2.68 2.69.",
+      "source": "Python Docs — https://docs.python.org/3/library/decimal.html",
+      "expected_time_ms": 75000,
+      "tags": [
+        "decimal",
+        "quantize",
+        "rounding"
+      ]
+    },
+    {
+      "id": "q030703007",
+      "skill_id": "sk030703",
+      "type": "code_output",
+      "difficulty_tier": "expert",
+      "question_es": "¿Qué imprime este programa?\n\n```python\nfrom decimal import Decimal, localcontext\n\nwith localcontext(prec=10):\n    with localcontext(prec=5):\n        a = Decimal(1) / Decimal(7)\n    b = Decimal(1) / Decimal(7)\nprint(a, b)\n```",
+      "question_en": "What does this program print?\n\n```python\nfrom decimal import Decimal, localcontext\n\nwith localcontext(prec=10):\n    with localcontext(prec=5):\n        a = Decimal(1) / Decimal(7)\n    b = Decimal(1) / Decimal(7)\nprint(a, b)\n```",
+      "options_es": [
+        "0.14286 0.14286",
+        "0.1428571429 0.1428571429",
+        "0.14286 0.142857142857142857142857143",
+        "0.14286 0.1428571429"
+      ],
+      "options_en": [
+        "0.14286 0.14286",
+        "0.1428571429 0.1428571429",
+        "0.14286 0.142857142857142857142857143",
+        "0.14286 0.1428571429"
+      ],
+      "correct_index": 3,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "Dentro del `with` interior la precisión es 5, así que `a` es 0.14286. Al salir se restaura el contexto anterior, el del `with` exterior con precisión 10, y `b` es 0.1428571429. Suponer que se conserva la precisión 5 daría 0.14286 en ambos.",
+      "explanation_en": "Inside the inner `with` the precision is 5, so `a` is 0.14286. On exit the previous context is restored, the outer `with` with precision 10, so `b` is 0.1428571429. Assuming precision 5 persists would give 0.14286 for both.",
+      "source": "Python Docs — https://docs.python.org/3/library/decimal.html",
+      "expected_time_ms": 100000,
+      "tags": [
+        "decimal",
+        "localcontext",
+        "precision"
+      ]
+    },
+    {
+      "id": "q030703008",
+      "skill_id": "sk030703",
+      "type": "fill_blank_exec",
+      "difficulty_tier": "medium",
+      "question_es": "Rellena el hueco con el método que convierte valores equivalentes en una única forma canónica, de modo que el programa imprima `2E+2`.\n\n```python\nfrom decimal import Decimal\n\nprint(Decimal('200.000').___())\n```",
+      "question_en": "Fill in the blank with the method that maps equivalent values to a single canonical form, so that the program prints `2E+2`.\n\n```python\nfrom decimal import Decimal\n\nprint(Decimal('200.000').___())\n```",
+      "options_es": null,
+      "options_en": null,
+      "correct_index": null,
+      "correct_answer_es": "2E+2",
+      "correct_answer_en": "2E+2",
+      "explanation_es": "El método `normalize` elimina los ceros finales y representa 200, 200.000 o 2E2 con el mismo valor `2E+2`. `quantize` necesitaría un exponente de referencia y no daría esta forma.",
+      "explanation_en": "The `normalize` method strips trailing zeros and represents 200, 200.000 or 2E2 with the same value `2E+2`. `quantize` would need a reference exponent and would not give this form.",
+      "source": "Python Docs — https://docs.python.org/3/library/decimal.html",
+      "expected_time_ms": 42000,
+      "tags": [
+        "decimal",
+        "normalize",
+        "canonical"
+      ]
+    },
+    {
+      "id": "q030703009",
+      "skill_id": "sk030703",
+      "type": "fill_blank_exec",
+      "difficulty_tier": "medium",
+      "question_es": "Rellena el hueco con el método que redondea a dos decimales fijos tras una multiplicación no entera, de modo que el programa imprima `325.62`.\n\n```python\nfrom decimal import Decimal\n\na = Decimal('102.72')\nb = Decimal('3.17')\nprint((a * b).___(Decimal('0.01')))\n```",
+      "question_en": "Fill in the blank with the method that rounds to two fixed decimal places after a non-integer multiplication, so that the program prints `325.62`.\n\n```python\nfrom decimal import Decimal\n\na = Decimal('102.72')\nb = Decimal('3.17')\nprint((a * b).___(Decimal('0.01')))\n```",
+      "options_es": null,
+      "options_en": null,
+      "correct_index": null,
+      "correct_answer_es": "325.62",
+      "correct_answer_en": "325.62",
+      "explanation_es": "El producto exacto es 325.6224, con cuatro decimales. `quantize` con el patrón 0.01 lo deja en dos decimales; sin ese paso, la multiplicación no entera no conserva el punto fijo.",
+      "explanation_en": "The exact product is 325.6224, with four decimal places. `quantize` with the 0.01 pattern brings it to two decimals; without that step, non-integer multiplication does not preserve fixed point.",
+      "source": "Python Docs — https://docs.python.org/3/library/decimal.html",
+      "expected_time_ms": 45000,
+      "tags": [
+        "decimal",
+        "quantize",
+        "money"
+      ]
+    },
+    {
+      "id": "q030703010",
+      "skill_id": "sk030703",
+      "type": "fill_blank",
+      "difficulty_tier": "medium",
+      "question_es": "Para obtener `Fraction(11, 10)` a partir de `Fraction(1.1)`, se llama a su método ___, que busca la fracción más cercana con un denominador acotado.",
+      "question_en": "To get `Fraction(11, 10)` from `Fraction(1.1)`, you call its ___ method, which finds the closest fraction with a bounded denominator.",
+      "options_es": null,
+      "options_en": null,
+      "correct_index": null,
+      "correct_answer_es": "limit_denominator",
+      "correct_answer_en": "limit_denominator",
+      "explanation_es": "`limit_denominator` devuelve la fracción más cercana cuyo denominador no supera el máximo (1 000 000 por defecto), lo que recupera 11/10. Un método como `from_float` no ayuda: parte del mismo float impreciso.",
+      "explanation_en": "`limit_denominator` returns the closest fraction whose denominator does not exceed the maximum (1,000,000 by default), which recovers 11/10. A method like `from_float` does not help: it starts from the same imprecise float.",
+      "source": "Python Docs — https://docs.python.org/3/library/fractions.html",
+      "expected_time_ms": 30000,
+      "tags": [
+        "fractions",
+        "limit_denominator",
+        "float"
+      ]
+    }
+  ]
+}

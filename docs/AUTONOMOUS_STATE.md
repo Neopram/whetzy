@@ -25,8 +25,8 @@
 | Modelo LLM | `qwen/qwen3.8-27b` en Groq (llama-3.3-70b NO disponible) |
 | Fuentes de contenido | **Solo gratuitas y legales** (ADR-11): reutilizable = MIT / Apache-2 / BSD / CC BY / CC0 / PSF / dominio público;… |
 | Railway deploy | **AUTOMÁTICO DESDE `master` — el invariante anterior («MANUAL, sin webhook GitHub») es FALSO y llevaba meses ahí.**… |
-| Alembic HEAD | `20261101_llm_calls` (76 migraciones) |
-| Contenido | **12.166 preguntas** / 35 tracks / 730 skills / **730 lecciones (100 %)** / **1.058 términos glosario**. Tracks 09/10/11 =… |
+| Alembic HEAD | `20261106_refresh_rotation` (77 migraciones) |
+| Contenido | **12.881 preguntas** / 35 tracks / 798 skills / **798 lecciones (100 %)** / **1.126 términos glosario**. Tracks 09/10/11 =… |
 
 ### Gotchas verificados
 
@@ -52,7 +52,7 @@
 | 42 | Ultracode: código tras la sincronización | 0/6 | 0 % | 42.1, 42.3, 42.7, 42.8, 42.10, 42.13 |
 | 41 | Documentación al día con el código | 0/1 | 0 % | 41.3 |
 | 40 | Superar a Brilliant y Kodree donde hoy ganan | 0/12 | 0 % | 40.2, 40.3, 40.4, 40.5, 40.6, 40.7 +6 |
-| 39 | Noche 2026-09-26 — incidente de arranque, deuda de calidad y aprobaci… | 0/11 | 0 % | 39.8, 39.9, 39.10, 39.26, 39.27, 39.33 +5 |
+| 39 | Noche 2026-09-26 — incidente de arranque, deuda de calidad y aprobaci… | 0/12 | 0 % | 39.8, 39.9, 39.10, 39.26, 39.27, 39.33 +6 |
 | 37 | Catálogo uniforme 32 × 10, simulacros reservados y prioridad por dema… | 0/16 | 0 % | 37.1, 37.4, 37.5, 37.6, 37.7, 37.8 +10 |
 | 35 | Lo que el mercado enseña: competencia verificada → producto | 0/1 | 0 % | 35.6 |
 | 34 | Una sola interfaz: todas las pantallas al lenguaje visual de la landi… | 0/2 | 0 % | 34.4, 34.9 |
@@ -369,10 +369,10 @@ uno. Sin H.11 y H.SEED, nada de esta serie existe para un usuario.
 
 | ID | PRI | Tarea | Estado | Criterio de aceptación |
 |---|---|---|---|---|
-| 37.1 | **1** | Temario de referencia por track (ADR-54: solo elige qué 32 skills… | **PARCIAL** | Falta temario de track22, 23, 39, 47, 54, 55 y 56, objetivos de SY0-701 y longitud de examen de Microsoft; `catalog_coverage.py --check` PASS |
-| 37.4 | **2** | **Descarga y verificación del corpus por área** (una subfila por área en… | **PARCIAL** | **PARCIAL** (2026-09-25) → §I |
+| 37.1 | **1** | Temario de referencia por track (ADR-54: solo elige qué 32 skills… | **PARCIAL** | ADR-99 #15–16: L de Microsoft = 50 (de trabajo) en metas; track22 y 23 antes de su lote de 37.6, los demás en 37.8; faltan objetivos de SY0-701 |
+| 37.4 | **2** | **Descarga y verificación del corpus por área** (una subfila por área en… | **PARCIAL** | **PARCIAL** (2026-09-25); 11-06: `verify_license` rechaza `nodejs-docs`, usar como `cita` → §I |
 | 37.5 | **2** | Generador desde corpus: `scripts/generate_track_content.py` (absor… |  | → §I (criterio archivado por 20.10) |
-| 37.6 | **2** | Tracks construidos a la forma 32 × 10: A primero (02, 03, 12, 14… | TODO | `catalog_coverage.py`: el track sin pendientes; 37.0 y puerta §7 en verde; un track = un PR |
+| 37.6 | **1** | Tracks construidos a la forma 32 × 10: A primero (02, 03, 12, 14… | **PARCIAL** — track02 (PR #445) y track14 (PR #444) verificados 11-06; ADR-99 #6–8: A, B y C autorizados, tope 60 M tok/track, ritmo de la coordinadora | `catalog_coverage.py`: el track sin pendientes; 37.0 y puerta §7 en verde; un track = un PR |
 | 37.7 | **2** | track24 y track25 reconstruidos con la forma 32 × 10 desde la cuar… | TODO | ídem, fuera de `_quarantine` y `question_diversity.py` sin línea base |
 | 37.8 | **2** | Tracks nuevos por demanda (`CATALOGO_MAESTRO.md` §2.0): A (38, 33… | TODO | ídem por track; `metas_catalogo.json` lo pasa a «construido» en el mismo commit |
 | 37.9 | **2** | **Glosario ≥ 1 término por skill**, ES y EN nativos (absorbe 25.12) | TODO | `catalog_coverage.py`: términos ≥ skills en cada track |
@@ -380,11 +380,11 @@ uno. Sin H.11 y H.SEED, nada de esta serie existe para un usuario.
 | 37.11 | **3** | **Proyectos multi-paso**: 10 por track ejecutable (hoy 0; catálogo §1) | BLOCKED (37.6) | Cada proyecto con tests de… |
 | 37.12 | **3** | Monitoreo trimestral de competencia (`CATALOGO_MAESTRO.md` §11.4 a… |  | → §I (criterio archivado por 20.10) |
 | 37.13 | **3** | Scorecard ADR-54 (absorbe 25.13): `scripts/catalog_coverage.py` +… | **PARCIAL** | Hecho 2026-10-01 para ADR-54 (script, metas, 21 tests con mutación). Falta: cifras en `/evidence` y re-puntuar Contenido en el teardown al cambiar de tramo |
-| 37.15 | **1** | Fuentes sin indexar: 3.906 de 6.305 preguntas… | **PARCIAL** | 3.903 sin indexar de 10.949 (2026-09-29, `Workflow`) → §T |
-| 37.17 | **1** | Inglés dentro del español y ejecutables con atajo… | **PARCIAL** | 219 de 699 exec revisadas (2026-09-29); quedan ~480 y `q060203ex012` → §T |
+| 37.15 | **1** | Fuentes sin indexar: 3.906 de 6.305 preguntas… | **PARCIAL** | 3.903 sin indexar (2026-09-29); ADR-99 #11: primero certificaciones → §T |
+| 37.17 | **1** | Inglés dentro del español y ejecutables con atajo… | **PARCIAL** | 219 de 699 exec revisadas; quedan ~480; ADR-99 #17: intercalado con 37.6 → §T |
 | 37.21 | **3** | Mapa skill → nodo del temario, para elegir las 32 skills de cada t… | TODO (tras 37.6) | cada skill con su nodo |
 | 37.23 | **2** | Alineación lección↔quiz (heredera de la 37.1 vieja, antes de ADR-5… | **PARCIAL** | 8 tracks cerrados (2026-09-29); queda la expansión hacia ADR-54 (37.6-37.8) → §T |
-| 37.24 | **1** | Poblar el banco de simulacro reservado (2× la longitud del examen… | PARCIAL — 219/1.040 (2026-10-13); flag en `False`; cómo retomar en `scripts/content_qa/reservadas_37_24/README.md` | reservadas ≥ 2 × `exam_question_count` en las 8 con L publicada y flag en `True` → §T |
+| 37.24 | **1** | Poblar el banco de simulacro reservado (2× la longitud del examen… | PARCIAL — 219/1.040; retomar ya (ADR-99 #9): 265 menores → 188 graves → 373 sin revisar → 54; una cert por lote; flag por cert; README en `reservadas_37_24/` | reservadas ≥ 2 × `exam_question_count` en las 8 con L publicada y flag en `True` → §T |
 
 ### Serie 38 — Negocio medible — KPIs, pilotos B2B, instructores, afiliados (cerrada; detalle en LEDGER_HISTORY §B)
 
@@ -397,11 +397,12 @@ uno. Sin H.11 y H.SEED, nada de esta serie existe para un usuario.
 |---|---|---|---|---|
 | 39.27 | **2** | Reescribir las 12 parejas casi-duplicadas anotadas en `KNOWN` (tra… | **PARCIAL** | 10/12 reescritas (2026-09-29); las 2 restantes son el ciego de 39.40 → §T |
 | 39.33 | **1** | Claves sospechosas previas: la explicación se parece más a otra op… | **PARCIAL** | track13 sk130104/204/304 corregidas (`a17a7c8`); falta muestrear el resto del commit masivo → §T |
-| 39.43 | **2** | Cuarta familia de coletillas: cláusula de marketing cloud pegada a… | **TODO** | Revisión pregunta a pregunta (no regex: ~150 candidatas, la mayoría gerundios legítimos), vía `Workflow` (ADR-52) → §Q |
+| 39.43 | **2** | Cuarta familia de coletillas: cláusula de marketing cloud pegada a… | **TODO** | Revisión pregunta a pregunta (~150 candidatas, no regex) vía `Workflow`; ADR-99 #17: intercalado con 37.6 → §Q |
 | 39.44 | **1** | Relleno de plantilla en la práctica de MLA-C01, AZ-900, AI-901 y DP-900: distractores de saco y explicaciones de plantilla (277 preguntas) | DOING — #377: reescritas en sitio; guarda mutada; 9 §7 REFUTADA (cola de 76 → 39.47); falta nivel 2 | guarda en verde; sin familias medidas ni explicación de plantilla; las 4 ≥ 300 |
 | 39.45 | **2** | El cargador no retira preguntas: quitar una del JSON la deja viva en producción (`content_loader.py`, solo upsert; solo los tracks tienen `is_active`) | TODO — las 45 borradas en 39.42 siguen servidas [sin medir en prod] | migración `is_active` en Question + filtro en quiz/examen + retirada en el cargador, con test |
 | 39.46 | **2** | track43: 36 explicaciones de plantilla («X: la respuesta correcta es…») | DOING — dentro de 39.44 (#377); la guarda las vigila | → 39.44 |
-| 39.47 | **2** | 113 preguntas de práctica (AZ-900 41, AI-901 23, DP-900 49) con distractores con coletilla y explicaciones con «según el fragmento» | TODO — dueño 10-31: más la cola de 76 (`known_defects/cola_saco_ids.json`), primer lote Haiku si pasa G1 (ADR-90..92) | coletillas y cola a 0 (`TAIL_BASELINE` 76); guarda de «el fragmento»; 44–46 ≥ 300 |
+| 39.47 | **2** | 113 preguntas de práctica (AZ-900 41, AI-901 23, DP-900 49) con distractores con coletilla y explicaciones con «según el fragmento» | **PARCIAL** — PR #440 (146 tratadas; cola 76 → 23 con lista de excepción; verificado 11-06, sin fusionar) | coletillas y cola a 0 (`TAIL_BASELINE` 76); guarda de «el fragmento»; 44–46 ≥ 300 |
+| 39.48 | **2** | Resembrar los ids de las 278 preguntas reescritas en sitio (#377): id nuevo; se pierde su historial FSRS (ADR-99 #10) | TODO (S1) | ids nuevos en banco y sidecars; `check_question_bank` PASS; antes de que haya alumnos con historial |
 | 39.8 | **1** | Cerrar el índice de fuentes (37.15) | TODO | 0 % sin indexar o lista exacta de las imposibles |
 | 39.9 | **2** | Explicaciones de < 2 frases en tracks 13, 15, 16, 17 | **PARCIAL** | track13 4/4; track15/16/17: 11 reescritas y `q160303005` corregida (`687426f`, #104); sin muestreo de los ~113 «falsos positivos» → §R |
 | 39.10 | **3** | Mapa de tracks con rutas y recomendación | TODO | vitest + e2e, ES/EN, a11y |
@@ -565,8 +566,8 @@ uno. Sin H.11 y H.SEED, nada de esta serie existe para un usuario.
 ## 3. Cola HUMAN-BLOCKED
 
 > → `docs/archive/LEDGER_HISTORY.md` §J
+> Decididas archivadas el 2026-11-06 en `LEDGER_HISTORY.md` §D: H.16, H.62, H.64, H.65.
 
-| H.16 | **DECIDIDA** (ADR-50p) — dueño: proteger `master` (PR obligatorio) en GitHub → Branches; staging (31.1) aprobado, alta con coste por el dueño |
 | H.12 | PRI 0 de seguridad — rotar la `GROQ_API_KEY`. Estuvo commite… |
 | H.13 | **CERRADA** 2026-10-22 (ADR-70): runners de vuelta desde el 2026-10-21; CI verde en #322. **2026-11-06: de nuevo rojo** — `master` y las ramas fallan en ~4 s sin correr tests (p. ej. run 42213723937); causa sin investigar (¿facturación?), la puerta es la local |
 | H.2 | Apple Developer Program — y desde 2026-09-18 también bloquea… |
@@ -596,18 +597,15 @@ uno. Sin H.11 y H.SEED, nada de esta serie existe para un usuario.
 | H.49 | **DECIDIDA 2026-09-28** — dueño: la voz a texto del tutor (40.6) usa el mismo proveedor que el tutor (Groq, `/audio/transcriptions`) |
 | H.48 | CERRADA (ADR-70): no hace falta; ningún código llama a la API | Dueño |
 | H.47 | ¿Mantener el correo personal del dueño como contacto en la página pública `/evidence` (`EvidenceScreen.tsx:340`)? Por defecto (ADR-47) se deja y se propone un alias tipo `support@whetzy.com` | Dueño |
-| H.50 | Descarga del corpus (`scripts/corpus/`) en el setup script del entorno cloud, para que `corpus/` exista en cada sesión de autoría (ADR-59, `PLAN_CONTENIDO.md` §3) | Dueño |
+| H.50 | **DECIDIDA** 2026-11-06 (ADR-99 #13): `scripts.corpus.fetch` de las fuentes `reusar` va al setup script del entorno; lo añade el dueño en ajustes. Hasta entonces, descarga por sesión | Dueño |
 | H.51 | Firmar ADR-63 (evidencia por fuente) y los valores del prior. Recomendado: 0,10/0,20/0,30; k = 4; puerta de 7 solo con práctica | Dueño |
 | H.52 | Duelos: opt-out de ligas ⇒ no retar ni ser retado; caducidad a 7 días; sin XP; desempate por tiempo de servidor. El copy ya dice «por turnos» | DECIDIDO por delegación (ADR-69 #6, 2026-10-22) |
 | H.53 | `exam_pass_predictor` (sin importadores en `backend/app`): retirarlo a `ml/` (recomendado) o conectarlo tras una bandera | Dueño |
 | H.54 | DECIDIDO (ADR-70): ADR-61 fiel, edad mínima 16; titular persona física; Chipre y el código al constituir la entidad | Dueño |
-| H.55 | Deuda de contenido de estudio: 12.166 preguntas frente a 730 lecciones y 1.058 términos. Opciones: lecciones largas, ejemplos resueltos, laboratorios guiados; reabre «1 lección por skill» (ADR-54). Sin diseño. Pausa mantenida por el dueño (ADR-70) | Dueño |
+| H.55 | **DECIDIDA** 2026-11-06: ADR-92 firmada (lección larga como campo nuevo; la corta no se toca; fin de la pausa de ADR-70 #5). Piloto Sonnet NO superado (4–5 de 10, 11-06); el dueño ordenó repetirlo (§5.5) y el v2 tampoco pasa (3 de 10, 7 con grave; PR #448): decide el dueño sacar las largas del calendario; esquema y pantalla siguen en `[S1] NECESITO` #89 | Dueño |
 | H.56 | «Panel de equipo» prometido en `docs/legal/b2b_pilot_offer_*.md` sin producto. Recomendado: retirar la promesa (S4) | Dueño |
-| H.57 | Modelos: CLAUDE.md dice Haiku 4.5 y prohíbe Fable; el entorno ofrece otros. La tabla no se cambia hasta que decidas | Dueño |
+| H.57 | **DECIDIDA** 2026-11-06 (ADR-99 #12): Sonnet = `claude-sonnet-5-5`, Haiku = `claude-haiku-5-5`; Fable y Opus vetados; tabla de `CLAUDE.md` al día | Dueño |
 | H.58 | Las 119 preguntas del barrido de la Oleada 0 (`docs/archive/verificacion/claims-2026-10-16.md`, «Escalados»), con la opción recomendada primero | Dueño |
-| H.62 | **Hecha** 2026-10-17 — verificación en dos pasos activa en la cuenta del dueño (requisito B7 de 44.1; `PLAN_BACKOFFICE.md` §4) | Dueño |
-| H.64 | **DECIDIDA** 2026-10-27: ADR-78 firmada (D2 mantiene la pausa; racha y dominio del perfil, abiertos) → 50.3–50.4 | Dueño |
-| H.65 | **DECIDIDA** 2026-10-27: ADR-80 firmada (C completa) → 49.4, 50.5 |
 | H.66 | CI sin runner otra vez (`runner_id: 0`, 2 s; serie 49 y #345): revisar Actions (ADR-81 #4) | Dueño |
 
 ## 5. Bitácora de decisiones

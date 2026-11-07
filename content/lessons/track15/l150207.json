@@ -1,0 +1,14 @@
+{
+  "id": "l150207",
+  "skill_id": "sk150207",
+  "title_es": "Empaquetar y comprimir son dos pasos",
+  "title_en": "Packing and compressing are two steps",
+  "language": "shell",
+  "body_es": "En Linux conviene separar dos ideas. Archivar significa juntar varios ficheros y carpetas en uno solo; de eso se ocupa `tar`. Comprimir significa reducir el tamaño de un fichero; de eso se ocupan herramientas como `gzip`, `bzip2` o `xz`. Un `.tar.gz` es un `tar` pasado por `gzip`, y por eso `tar czf` hace las dos cosas a la vez: `c` crea, `z` comprime y `f` indica el nombre del fichero.\n\nPara crear un archivo con rutas relativas, usa `-C carpeta .`, que entra en la carpeta antes de archivar. Para ver el contenido sin extraer, `tar tf` lista las entradas; para extraer en otro sitio, `tar xf archivo -C destino`. Con `gzip`, ten presente que por defecto el original se sustituye por el `.gz`; añade `-k` para conservarlo y `-d` (o `gunzip`) para descomprimir.\n\n`zip` es distinto: empaqueta y comprime en un solo formato. Usa `zip -r` para incluir carpetas, `-x` para excluir patrones y `unzip -l` para listar el contenido antes de extraer con `unzip archivo.zip -d destino`.",
+  "body_en": "In Linux it helps to keep two ideas apart. Archiving means gathering many files and folders into a single one; `tar` does that. Compressing means shrinking a file; tools such as `gzip`, `bzip2` or `xz` do that. A `.tar.gz` is a `tar` passed through `gzip`, which is why `tar czf` does both at once: `c` creates, `z` compresses and `f` names the file.\n\nTo build an archive with relative paths, use `-C folder .`, which enters the folder before archiving. To see the contents without extracting, `tar tf` lists the entries; to extract elsewhere, `tar xf archive -C destination`. With `gzip`, remember that the original is replaced by the `.gz` by default; add `-k` to keep it and `-d` (or `gunzip`) to decompress.\n\n`zip` is different: it packs and compresses in one format. Use `zip -r` to include folders, `-x` to exclude patterns and `unzip -l` to list the contents before extracting with `unzip archive.zip -d destination`.",
+  "example_code": "mkdir src\necho hello > src/a.txt\ntar czf src.tar.gz -C src .\ntar tzf src.tar.gz\ngzip -k src/a.txt\nls src",
+  "example_output": "./\n./a.txt\na.txt\na.txt.gz",
+  "source": "tldr-pages (tar) — https://github.com/tldr-pages/tldr/blob/main/pages/common/tar.md",
+  "order": 1,
+  "executable": false
+}

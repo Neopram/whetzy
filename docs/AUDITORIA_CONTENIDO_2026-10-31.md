@@ -102,3 +102,40 @@ El primero reproduce la puntuación completa desde los veredictos crudos.
 
 ¿Confirmas que Haiku escribe **y** revisa la producción pese al G1 rojo? Esa regla no la puede cambiar la
 sesión. Sin tu «sí» explícito, no hay lotes.
+
+## 11. Decisiones del 2026-11-01 (registro, no firma)
+
+- **Tu respuesta:** «ok procede únicamente Haiku». Tomo esto como tu confirmación de §10: Haiku escribe y revisa
+  sin Sonnet, pese al G1 rojo. Esta sección registra la decisión; no firma ADR ni cambia la tabla de modelos de
+  `CLAUDE.md` (H.57 y ADR-52 siguen como están).
+- **Presupuesto del piloto (decisión de la sesión por delegación):** tope orientativo de 3 M de tokens de
+  subagente para las 40 llamadas del piloto. El workflow no aplica tope automático; lo informo al terminar.
+- **Criterios de éxito del piloto (decisión de la sesión por delegación, fijados antes de ver resultados):**
+  8 de 10 lecciones sin defecto `blocker` ni `major` confirmado, y código que ejecuta y coincide con su salida
+  en las 10. Si no se cumple, se para y se informa; no se corrige la regla.
+- **Fuente:** corpus `cpython-docs` (PSF-2.0, `reusar`) descargado en `corpus/` (ignorado por git, ADR-46). Desbloquea
+  parte de H.50 para este piloto; no resuelve el resto del corpus.
+- **Lo que sigue sin decidir el dueño:** firma de ADR-90–92, procedencia fuera del repo, muestra de 40 marcas (§Fase 1).
+
+## 12. Resultado del piloto de lecciones (2026-11-01): NO SUPERADO
+
+- **Ejecución:** 10 lecciones (track01, fuente `cpython-docs` tutorial), escritas y revisadas por Haiku (3 revisores
+  de voto). Workflow `wf_2550f9e2-312`: 40 agentes, 0 errores.
+- **Coste real:** 4.439.087 tokens de subagente. **Supera el tope de 3 M que la sesión fijó en §11 en 1,44 M.**
+  El workflow no aplica topes; lo registro como incumplimiento de mi propia decisión.
+- **Criterio fijado antes (§11):** 8 de 10 sin defecto `blocker` ni `major` confirmado, y código que ejecuta y
+  coincide con su salida en las 10.
+- **Código:** 10 de 10 ejecutan y coinciden (medido con `medir.py`, `python3 -I` con límite de 5 s).
+- **Copia de fuente:** `pl02` tiene una racha de 10 palabras seguidas copiadas (regla: máximo 8). Medido.
+- **Defectos graves confirmados (≥ 2 revisores, juicio mío al leer los textos):**
+  - `pl01`: el ejemplo no responde al escenario (3 de 3).
+  - `pl03`: métodos de lista descritos mal (3 de 3).
+  - `pl04`: ejemplo de `math.py` falso en el intérprete usado (2 de 3).
+- **Resultado:** 6 de 10 pasan (`pl05`, `pl06`, `pl07`, `pl08`, `pl09`, `pl10`). Falla el criterio de 8 de 10.
+- **Limitación de medida:** la agrupación de defectos la hice a mano, porque el texto de cada revisor cambia
+  aunque describa el mismo fallo. Un clasificador automático la subcontaría.
+- **Lectura:** con Haiku escribiendo y revisando, 4 de 10 lecciones tienen un error grave confirmado o una copia
+  fuera de regla. Es evidencia contra la producción Haiku-only, no a favor.
+
+Ficheros: `scripts/content_qa/piloto_lecciones/out/` (lecciones y revisiones), `out/medicion.json` (métricas),
+`scripts/content_qa/piloto_lecciones/medir.py` (medida automática; la agrupación manual de arriba no está en el script).

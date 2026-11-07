@@ -15,6 +15,7 @@ from __future__ import annotations
 
 import hashlib
 import secrets
+import time
 import uuid
 from datetime import UTC, datetime, timedelta
 
@@ -49,8 +50,11 @@ async def _user(db: AsyncSession, lang: str = "es") -> User:
     return u
 
 
+_VERSION: dict[object, int] = {}  # S-4: activar la 2FA sube jwt_version; el token viejo ya no vale
+
+
 def _auth(user: User) -> dict[str, str]:
-    return {"Authorization": f"Bearer {create_access_token(user.id)}"}
+    return {"Authorization": f"Bearer {create_access_token(user.id, jwt_version=_VERSION.get(user.id, 1))}"}
 
 
 async def _enable_2fa(client: AsyncClient, user: User) -> pyotp.TOTP:
@@ -58,6 +62,7 @@ async def _enable_2fa(client: AsyncClient, user: User) -> pyotp.TOTP:
     totp = pyotp.TOTP(setup.json()["secret"])
     r = await client.post("/api/v1/auth/2fa/enable", json={"totp_code": totp.now()}, headers=_auth(user))
     assert r.status_code == 200, r.text
+    _VERSION[user.id] = _VERSION.get(user.id, 1) + 1
     return totp
 
 
@@ -81,7 +86,7 @@ async def test_desactivar_la_2fa_avisa_y_un_codigo_malo_no(client: AsyncClient, 
     sent.clear()
     bad = await client.post("/api/v1/auth/2fa/disable", json={"code": "000000"}, headers=_auth(u))
     assert bad.status_code == 400 and sent == []
-    ok = await client.post("/api/v1/auth/2fa/disable", json={"code": totp.now()}, headers=_auth(u))
+    ok = await client.post("/api/v1/auth/2fa/disable", json={"code": totp.at(time.time() + totp.interval)}, headers=_auth(u))
     assert ok.status_code == 200
     subject, html = _aviso(sent, u.email)
     assert "two-step" in subject.lower()

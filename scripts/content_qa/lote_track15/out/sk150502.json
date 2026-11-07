@@ -1,0 +1,280 @@
+{
+ "skill_id": "sk150502",
+ "questions": [
+  {
+   "id": "q150502001",
+   "skill_id": "sk150502",
+   "type": "mcq",
+   "difficulty_tier": "easy",
+   "question_es": "Quieres leer los mensajes del kernel con colores y tiempos relativos, en un formato cómodo para una persona. ¿Qué comando usas?",
+   "question_en": "You want to read kernel messages with colors and relative times, in a format that is comfortable for a person. Which command do you use?",
+   "options_es": [
+    "`sudo dmesg --follow`",
+    "`sudo dmesg --level err`",
+    "`sudo dmesg --human`",
+    "`sudo dmesg --since \"1 hour ago\"`"
+   ],
+   "options_en": [
+    "`sudo dmesg --follow`",
+    "`sudo dmesg --level err`",
+    "`sudo dmesg --human`",
+    "`sudo dmesg --since \"1 hour ago\"`"
+   ],
+   "correct_index": 2,
+   "correct_answer_es": null,
+   "correct_answer_en": null,
+   "explanation_es": "`dmesg -H` (`--human`) equivale a combinar `--color` y `--reltime` y paginar la salida. `--follow` espera mensajes nuevos, `--level err` filtra por gravedad y `--since` filtra por tiempo.",
+   "explanation_en": "`dmesg -H` (`--human`) is the equivalent of combining `--color` and `--reltime` and paging the output. `--follow` waits for new messages, `--level err` filters by severity and `--since` filters by time.",
+   "fid": "tldr:linux/dmesg",
+   "quote": "Show kernel messages in human-readable format",
+   "check": null
+  },
+  {
+   "id": "q150502002",
+   "skill_id": "sk150502",
+   "type": "mcq",
+   "difficulty_tier": "easy",
+   "question_es": "Necesitas mostrar solo cuánto tiempo lleva encendido el sistema, sin la hora actual ni los usuarios conectados. ¿Qué comando sirve?",
+   "question_en": "You need to show only how long the system has been up, without the current time or the logged-in users. Which command works?",
+   "options_es": [
+    "`uptime -p`",
+    "`uptime -s`",
+    "`uptime -h`",
+    "`uptime -V`"
+   ],
+   "options_en": [
+    "`uptime -p`",
+    "`uptime -s`",
+    "`uptime -h`",
+    "`uptime -V`"
+   ],
+   "correct_index": 0,
+   "correct_answer_es": null,
+   "correct_answer_en": null,
+   "explanation_es": "`uptime -p` (`--pretty`) muestra solo el tiempo en marcha. `-s` da la fecha y hora de arranque, `-h` imprime la ayuda y `-V` la versión.",
+   "explanation_en": "`uptime -p` (`--pretty`) shows only the time the system has been up. `-s` gives the boot date and time, `-h` prints the help and `-V` the version.",
+   "fid": "tldr:common/uptime",
+   "quote": "Show only the amount of time the system has been booted for",
+   "check": null
+  },
+  {
+   "id": "q150502003",
+   "skill_id": "sk150502",
+   "type": "mcq",
+   "difficulty_tier": "medium",
+   "question_es": "Sospechas que el servidor se reinició varias veces esta semana. ¿Qué comando lista los reinicios registrados leyendo `/var/log/wtmp`?",
+   "question_en": "You suspect the server rebooted several times this week. Which command lists the recorded reboots by reading `/var/log/wtmp`?",
+   "options_es": [
+    "`lastlog --before 7`",
+    "`uptime -s`",
+    "`who am i`",
+    "`last reboot`"
+   ],
+   "options_en": [
+    "`lastlog --before 7`",
+    "`uptime -s`",
+    "`who am i`",
+    "`last reboot`"
+   ],
+   "correct_index": 3,
+   "correct_answer_es": null,
+   "correct_answer_en": null,
+   "explanation_es": "`last reboot` filtra por el pseudousuario `reboot` y enseña cada arranque registrado. `uptime -s` solo da el último arranque y `lastlog` informa del último acceso de cada usuario.",
+   "explanation_en": "`last reboot` filters on the pseudo user `reboot` and shows every recorded boot. `uptime -s` only gives the latest boot and `lastlog` reports each user's most recent login.",
+   "fid": "tldr:linux/last",
+   "quote": "View all recorded reboots",
+   "check": null
+  },
+  {
+   "id": "q150502004",
+   "skill_id": "sk150502",
+   "type": "mcq",
+   "difficulty_tier": "medium",
+   "question_es": "Una tarjeta PCI no funciona y quieres saber qué controlador del kernel gestiona cada dispositivo. ¿Qué comando lo muestra?",
+   "question_en": "A PCI card is not working and you want to know which kernel driver handles each device. Which command shows it?",
+   "options_es": [
+    "`lspci -nn`",
+    "`lspci -k`",
+    "`lsusb -t`",
+    "`lscpu -C`"
+   ],
+   "options_en": [
+    "`lspci -nn`",
+    "`lspci -k`",
+    "`lsusb -t`",
+    "`lscpu -C`"
+   ],
+   "correct_index": 1,
+   "correct_answer_es": null,
+   "correct_answer_en": null,
+   "explanation_es": "`lspci -k` añade a cada dispositivo los controladores y módulos del kernel que lo atienden. `-nn` añade los códigos de fabricante y dispositivo junto a los nombres, `lsusb` trata el bus USB y `lscpu -C` las cachés de la CPU.",
+   "explanation_en": "`lspci -k` adds the kernel drivers and modules in charge of each device. `-nn` adds the vendor and device codes next to the names, `lsusb` deals with the USB bus and `lscpu -C` with CPU caches.",
+   "fid": "tldr:linux/lspci",
+   "quote": "drivers and modules handling each device",
+   "check": null
+  },
+  {
+   "id": "q150502005",
+   "skill_id": "sk150502",
+   "type": "true_false",
+   "difficulty_tier": "easy",
+   "question_es": "`vmstat 2 5` imprime estadísticas de memoria virtual cada 2 segundos y se detiene tras 5 informes.",
+   "question_en": "`vmstat 2 5` prints virtual memory statistics every 2 seconds and stops after 5 reports.",
+   "options_es": [
+    "Verdadero",
+    "Falso"
+   ],
+   "options_en": [
+    "True",
+    "False"
+   ],
+   "correct_index": 0,
+   "correct_answer_es": null,
+   "correct_answer_en": null,
+   "explanation_es": "Verdadero: el primer número es el intervalo en segundos y el segundo, cuántos informes se generan; útil para vigilar la memoria mientras algo falla.",
+   "explanation_en": "True: the first number is the interval in seconds and the second is how many reports are produced; handy to watch memory while something is failing.",
+   "fid": "tldr:linux/vmstat",
+   "quote": "Display reports every 2 seconds for 5 times",
+   "check": null
+  },
+  {
+   "id": "q150502006",
+   "skill_id": "sk150502",
+   "type": "true_false",
+   "difficulty_tier": "medium",
+   "question_es": "`free -h --si` muestra la memoria en unidades de potencias de 1024 (KiB, MiB, GiB).",
+   "question_en": "`free -h --si` shows memory in units that are powers of 1024 (KiB, MiB, GiB).",
+   "options_es": [
+    "Verdadero",
+    "Falso"
+   ],
+   "options_en": [
+    "True",
+    "False"
+   ],
+   "correct_index": 1,
+   "correct_answer_es": null,
+   "correct_answer_en": null,
+   "explanation_es": "Falso: con `--si` las unidades son potencias de 1000 (kB, MB, GB). Sin `--si`, `free -h` usa potencias de 1024.",
+   "explanation_en": "False: with `--si` the units are powers of 1000 (kB, MB, GB). Without `--si`, `free -h` uses powers of 1024.",
+   "fid": "tldr:linux/free",
+   "quote": "Display memory in the most appropriate human-readable unit that is a power of 1000",
+   "check": null
+  },
+  {
+   "id": "q150502007",
+   "skill_id": "sk150502",
+   "type": "fill_blank",
+   "difficulty_tier": "easy",
+   "question_es": "Quieres ver los mensajes actuales del kernel y quedarte esperando los nuevos conforme lleguen. Ejecutas `sudo dmesg -___`.",
+   "question_en": "You want to see the current kernel messages and keep waiting for new ones as they arrive. You run `sudo dmesg -___`.",
+   "options_es": null,
+   "options_en": null,
+   "correct_index": null,
+   "correct_answer_es": "w",
+   "correct_answer_en": "w",
+   "explanation_es": "`-w` (`--follow`) mantiene `dmesg` esperando y escribe los mensajes nuevos según llegan, tras mostrar los actuales.",
+   "explanation_en": "`-w` (`--follow`) keeps `dmesg` waiting and prints new messages as they arrive, after showing the current ones.",
+   "fid": "tldr:linux/dmesg",
+   "quote": "keep [w]aiting for new ones",
+   "check": null
+  },
+  {
+   "id": "q150502008",
+   "skill_id": "sk150502",
+   "type": "fill_blank",
+   "difficulty_tier": "medium",
+   "question_es": "Para imprimir solo el nombre de host del sistema ejecutas `uname -___`.",
+   "question_en": "To print only the system hostname you run `uname -___`.",
+   "options_es": null,
+   "options_en": null,
+   "correct_index": null,
+   "correct_answer_es": "n",
+   "correct_answer_en": "n",
+   "explanation_es": "`uname -n` (`--nodename`) imprime el nombre de host en una sola línea.",
+   "explanation_en": "`uname -n` (`--nodename`) prints the hostname on a single line.",
+   "fid": "tldr:common/uname",
+   "quote": "Print details about the current machine and the operating system",
+   "check": {
+    "script": "[ \"$(uname -{ANS})\" = \"$(uname --nodename)\" ] && echo ok",
+    "expected": "ok"
+   }
+  },
+  {
+   "id": "q150502009",
+   "skill_id": "sk150502",
+   "type": "code_output",
+   "difficulty_tier": "medium",
+   "question_es": "Un texto imita la salida de `last`. ¿Cuántos nombres distintos hay en su primera columna?\n```bash\nprintf 'ana pts/0\\nbob pts/1\\nana pts/2\\nreboot system\\n' | cut -d' ' -f1 | sort -u | wc -l\n```",
+   "question_en": "A text mimics the output of `last`. How many distinct names are in its first column?\n```bash\nprintf 'ana pts/0\\nbob pts/1\\nana pts/2\\nreboot system\\n' | cut -d' ' -f1 | sort -u | wc -l\n```",
+   "options_es": [
+    "1",
+    "3",
+    "2",
+    "4"
+   ],
+   "options_en": [
+    "1",
+    "3",
+    "2",
+    "4"
+   ],
+   "correct_index": 1,
+   "correct_answer_es": null,
+   "correct_answer_en": null,
+   "explanation_es": "`cut` se queda con la primera columna (`ana`, `bob`, `ana`, `reboot`), `sort -u` elimina repetidos y deja tres nombres que `wc -l` cuenta.",
+   "explanation_en": "`cut` keeps the first column (`ana`, `bob`, `ana`, `reboot`), `sort -u` drops duplicates leaving three names, which `wc -l` counts.",
+   "fid": "tldr:linux/last",
+   "quote": "View last login information",
+   "check": {
+    "script": "printf 'ana pts/0\\nbob pts/1\\nana pts/2\\nreboot system\\n' | cut -d' ' -f1 | sort -u | wc -l",
+    "expected": "3"
+   }
+  },
+  {
+   "id": "q150502010",
+   "skill_id": "sk150502",
+   "type": "code_output",
+   "difficulty_tier": "hard",
+   "question_es": "`last reboot` lista primero el arranque más reciente. Se filtra un listado con ese mismo orden para quedarse con el último arranque. ¿Qué imprime?\n```bash\nprintf 'reboot 5.15 Wed\\nana pts/0 Tue\\nreboot 5.15 Mon\\n' | grep reboot | head -n 1\n```",
+   "question_en": "`last reboot` lists the most recent boot first. A listing in that same order is filtered to keep the latest boot. What does it print?\n```bash\nprintf 'reboot 5.15 Wed\\nana pts/0 Tue\\nreboot 5.15 Mon\\n' | grep reboot | head -n 1\n```",
+   "options_es": [
+    "reboot 5.15 Mon",
+    "ana pts/0 Tue",
+    "reboot 5.15 Mon\nreboot 5.15 Wed",
+    "reboot 5.15 Wed"
+   ],
+   "options_en": [
+    "reboot 5.15 Mon",
+    "ana pts/0 Tue",
+    "reboot 5.15 Mon\nreboot 5.15 Wed",
+    "reboot 5.15 Wed"
+   ],
+   "correct_index": 3,
+   "correct_answer_es": null,
+   "correct_answer_en": null,
+   "explanation_es": "`grep reboot` deja dos líneas, con el miércoles primero, y `head -n 1` conserva solo la primera, la más reciente.",
+   "explanation_en": "`grep reboot` leaves two lines, Wednesday first, and `head -n 1` keeps only the first one, the most recent.",
+   "fid": "tldr:linux/last",
+   "quote": "View all recorded reboots",
+   "check": {
+    "script": "printf 'reboot 5.15 Wed\\nana pts/0 Tue\\nreboot 5.15 Mon\\n' | grep reboot | head -n 1",
+    "expected": "reboot 5.15 Wed"
+   }
+  }
+ ],
+ "lesson": {
+  "title_es": "Dónde mirar cuando algo falla: el sistema se explica solo",
+  "title_en": "Where to look when something fails: the system explains itself",
+  "body_es": "Cuando un servidor se comporta raro, antes de tocar nada conviene preguntarle al sistema. Cada comando de información responde a una pregunta distinta. `uname -n` da el nombre de host y `uname -a` todo lo demás, `uptime -p` cuánto lleva encendida la máquina, `free -h` cuánta memoria queda (con `--si` usa potencias de 1000), `lscpu` cómo es el procesador, `lspci -k` qué controlador atiende cada dispositivo PCI y `lsusb` qué ve el bus USB.\n\nLos registros cuentan lo que pasó. `dmesg` imprime los mensajes del kernel: con `-H` es más legible, con `--level err` solo salen los errores y con `-w` se queda esperando mensajes nuevos. Para el historial de accesos, `last` lee `/var/log/wtmp` y `last reboot` enseña los reinicios, siempre del más reciente al más antiguo. `lastlog` resume el último acceso de cada usuario y `who` o `w` indican quién está conectado ahora.\n\nUna buena costumbre es combinar estas herramientas con filtros. Como `last` ordena de más reciente a más antiguo, `head -n 1` da lo último. El ejemplo simula un registro en un fichero y responde dos preguntas: cuántas sesiones tuvo `ana` y si hubo algún reinicio.",
+  "body_en": "When a server behaves strangely, it pays to ask the system before touching anything. Each information command answers a different question. `uname -n` gives the hostname and `uname -a` everything else, `uptime -p` how long the machine has been running, `free -h` how much memory is left (`--si` uses powers of 1000), `lscpu` what the processor looks like, `lspci -k` which driver handles each PCI device and `lsusb` what the USB bus sees.\n\nLogs tell you what happened. `dmesg` prints the kernel messages: `-H` makes them easier to read, `--level err` shows only errors and `-w` keeps waiting for new messages. For login history, `last` reads `/var/log/wtmp` and `last reboot` shows the reboots, always from most recent to oldest. `lastlog` summarizes each user's latest login and `who` or `w` tell you who is connected right now.\n\nA good habit is to combine these tools with filters. Since `last` sorts from most recent to oldest, `head -n 1` gives the latest entry. The example simulates a log in a file and answers two questions: how many sessions `ana` had and whether a reboot happened.",
+  "example_code": "printf 'reboot system\\nana pts/0\\nbob pts/1\\nana pts/2\\n' > last.txt\ngrep -c '^ana' last.txt\ngrep reboot last.txt | head -n 1",
+  "example_output": "2\nreboot system"
+ },
+ "term": {
+  "term_es": "Tiempo en marcha (uptime)",
+  "term_en": "Uptime",
+  "definition_es": "Tiempo que lleva el sistema encendido desde su último arranque. El comando `uptime` lo muestra junto con la hora actual y el número de usuarios conectados.",
+  "definition_en": "The time a system has been running since its last boot. The `uptime` command shows it along with the current time and the number of logged-in users."
+ }
+}

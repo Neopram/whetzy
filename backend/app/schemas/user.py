@@ -127,6 +127,7 @@ class TokenPayload(BaseModel):
     iat: int | None = None
     jvs: int | None = None  # jwt_version for revocation (ASVS V3.3)
     sid: str | None = None  # user_sessions.id (B8): revocar la sesión corta el token
+    jti: str | None = None  # S-3: identificador del refresh; la sesión guarda el vigente
 
 
 class RefreshRequest(BaseModel):

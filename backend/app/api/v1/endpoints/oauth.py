@@ -356,12 +356,14 @@ async def _complete(
 
     await account_deletion.restore_if_pending(db, user)
     # B8: OAuth también abre una sesión revocable (antes no aparecía en Ajustes).
-    from app.core.security import create_session
+    from app.core.security import create_session, new_refresh_jti
     from app.core.security_middleware import client_ip
 
     sid = await create_session(user.id, client_ip(request), request.headers.get("user-agent", ""), db)
     access_token = create_access_token(user.id, jwt_version=user.jwt_version, sid=sid)
-    refresh_token = create_refresh_token(user.id, jwt_version=user.jwt_version, sid=sid)
+    refresh_token = create_refresh_token(
+        user.id, jwt_version=user.jwt_version, sid=sid, jti=await new_refresh_jti(sid, db)
+    )
 
     redirect = RedirectResponse(url=f"{settings.FRONTEND_BASE_URL}/", status_code=302)
     set_auth_cookies(redirect, access_token, refresh_token)

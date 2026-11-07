@@ -1,0 +1,283 @@
+{
+ "skill_id": "sk150209",
+ "questions": [
+  {
+   "id": "q150209001",
+   "skill_id": "sk150209",
+   "type": "mcq",
+   "difficulty_tier": "easy",
+   "question_es": "Tienes tres tareas en segundo plano y necesitas el PID de cada una junto a su estado. ¿Qué comando lo muestra?",
+   "question_en": "You have three background tasks and need each one's PID next to its status. Which command shows that?",
+   "options_es": [
+    "`jobs -s`",
+    "`jobs -n`",
+    "`jobs -l`",
+    "`jobs -r`"
+   ],
+   "options_en": [
+    "`jobs -s`",
+    "`jobs -n`",
+    "`jobs -l`",
+    "`jobs -r`"
+   ],
+   "correct_index": 2,
+   "correct_answer_es": null,
+   "correct_answer_en": null,
+   "explanation_es": "`jobs -l` añade los identificadores de proceso a la información normal. `-s` y `-r` solo filtran por estado y `-n` por cambios recientes.",
+   "explanation_en": "`jobs -l` adds process IDs to the normal information. `-s` and `-r` only filter by state and `-n` by recent changes.",
+   "fid": "tldr:common/jobs",
+   "quote": "Show status and process IDs of all jobs",
+   "check": null
+  },
+  {
+   "id": "q150209002",
+   "skill_id": "sk150209",
+   "type": "true_false",
+   "difficulty_tier": "easy",
+   "question_es": "Escribir `%1` solo en la línea de comandos equivale a ejecutar `fg %1`.",
+   "question_en": "Typing just `%1` on the command line is equivalent to running `fg %1`.",
+   "options_es": [
+    "Verdadero",
+    "Falso"
+   ],
+   "options_en": [
+    "True",
+    "False"
+   ],
+   "correct_index": 0,
+   "correct_answer_es": null,
+   "correct_answer_en": null,
+   "explanation_es": "Nombrar un trabajo con su especificación lo trae al primer plano, igual que `fg %1`; con `&` al final equivale a `bg %1`.",
+   "explanation_en": "Naming a job by its jobspec brings it to the foreground, just like `fg %1`; adding `&` at the end is like `bg %1`.",
+   "fid": "bashman:Job-Control-Basics",
+   "quote": "",
+   "check": null
+  },
+  {
+   "id": "q150209003",
+   "skill_id": "sk150209",
+   "type": "true_false",
+   "difficulty_tier": "easy",
+   "question_es": "`disown %1` termina el trabajo 1 y lo elimina de la tabla de trabajos.",
+   "question_en": "`disown %1` terminates job 1 and removes it from the jobs table.",
+   "options_es": [
+    "Verdadero",
+    "Falso"
+   ],
+   "options_en": [
+    "True",
+    "False"
+   ],
+   "correct_index": 1,
+   "correct_answer_es": null,
+   "correct_answer_en": null,
+   "explanation_es": "`disown` solo quita el trabajo de la tabla del shell para que sobreviva a él; el proceso sigue ejecutándose. Para terminarlo se usa `kill`.",
+   "explanation_en": "`disown` only removes the job from the shell's table so it can outlive the shell; the process keeps running. To end it you use `kill`.",
+   "fid": "tldr:common/disown",
+   "quote": "Allow sub-processes to live beyond the shell that they are attached to",
+   "check": null
+  },
+  {
+   "id": "q150209004",
+   "skill_id": "sk150209",
+   "type": "fill_blank",
+   "difficulty_tier": "easy",
+   "question_es": "Para listar solo los PID de los trabajos del shell se ejecuta `jobs ___`.",
+   "question_en": "To list only the PIDs of the shell's jobs you run `jobs ___`.",
+   "options_es": null,
+   "options_en": null,
+   "correct_index": null,
+   "correct_answer_es": "-p",
+   "correct_answer_en": "-p",
+   "explanation_es": "`jobs -p` imprime únicamente el PID del líder del grupo de procesos de cada trabajo.",
+   "explanation_en": "`jobs -p` prints only the process group leader PID of each job.",
+   "fid": "tldr:common/jobs",
+   "quote": "Show process IDs of all jobs",
+   "check": {
+    "script": "sleep 30 &\np=$!\nout=$(jobs {ANS})\nkill %1\n[ \"$out\" = \"$p\" ] && echo ok",
+    "expected": "ok"
+   }
+  },
+  {
+   "id": "q150209005",
+   "skill_id": "sk150209",
+   "type": "fill_blank",
+   "difficulty_tier": "medium",
+   "question_es": "Para quitar de la tabla todos los trabajos de golpe, de modo que sobrevivan al shell, se usa `disown ___`.",
+   "question_en": "To drop every job from the table at once so they outlive the shell, you use `disown ___`.",
+   "options_es": null,
+   "options_en": null,
+   "correct_index": null,
+   "correct_answer_es": "-a",
+   "correct_answer_en": "-a",
+   "explanation_es": "`disown -a` (solo Bash) aplica la operación a todos los trabajos; después `jobs` no muestra ninguno.",
+   "explanation_en": "`disown -a` (Bash only) applies the operation to all jobs; afterwards `jobs` lists none.",
+   "fid": "tldr:common/disown",
+   "quote": "Disown all jobs (Bash only)",
+   "check": {
+    "script": "set -m\nsleep 30 & p1=$!\nsleep 30 & p2=$!\nkill -STOP $p2\nsleep 0.3\njobs >/dev/null\ndisown {ANS}\njobs | wc -l\nkill -CONT $p2\nkill $p1 $p2",
+    "expected": "0"
+   }
+  },
+  {
+   "id": "q150209006",
+   "skill_id": "sk150209",
+   "type": "mcq",
+   "difficulty_tier": "medium",
+   "question_es": "En la salida de `jobs`, ¿qué símbolo marca el trabajo actual, el que usarán `fg` o `bg` sin argumentos?",
+   "question_en": "In the output of `jobs`, which symbol marks the current job, the one `fg` or `bg` will use without arguments?",
+   "options_es": [
+    "`-`",
+    "`+`",
+    "`*`",
+    "`%`"
+   ],
+   "options_en": [
+    "`-`",
+    "`+`",
+    "`*`",
+    "`%`"
+   ],
+   "correct_index": 1,
+   "correct_answer_es": null,
+   "correct_answer_en": null,
+   "explanation_es": "El trabajo actual lleva `+` y el anterior `-`. `%` introduce la especificación de trabajo, no aparece como marca.",
+   "explanation_en": "The current job carries `+` and the previous one `-`. `%` introduces a jobspec and is not a marker.",
+   "fid": "bashman:Job-Control-Basics",
+   "quote": "",
+   "check": null
+  },
+  {
+   "id": "q150209007",
+   "skill_id": "sk150209",
+   "type": "mcq",
+   "difficulty_tier": "medium",
+   "question_es": "Lanzas un script de copia de seguridad por SSH y vas a cerrar la sesión, pero quieres conservar su salida en `output.log`. ¿Qué línea sirve?",
+   "question_en": "You start a backup script over SSH and will close the session, but you want to keep its output in `output.log`. Which line works?",
+   "options_es": [
+    "`./backup.sh > output.log` y luego cerrar",
+    "`bg ./backup.sh > output.log` con la sesión abierta",
+    "`fg ./backup.sh &> output.log` tras cerrar",
+    "`nohup ./backup.sh > output.log &`"
+   ],
+   "options_en": [
+    "`./backup.sh > output.log` and then log out",
+    "`bg ./backup.sh > output.log` with the session open",
+    "`fg ./backup.sh &> output.log` after closing",
+    "`nohup ./backup.sh > output.log &`"
+   ],
+   "correct_index": 3,
+   "correct_answer_es": null,
+   "correct_answer_en": null,
+   "explanation_es": "`nohup` evita que el proceso muera con el terminal; `>` guarda la salida y `&` lo deja en segundo plano. `bg` y `fg` reanudan trabajos, no lanzan comandos nuevos.",
+   "explanation_en": "`nohup` keeps the process alive after the terminal ends; `>` saves the output and `&` backgrounds it. `bg` and `fg` resume jobs, they do not launch new commands.",
+   "fid": "tldr:common/nohup",
+   "quote": "Run a process and write the output to a specific file",
+   "check": null
+  },
+  {
+   "id": "q150209008",
+   "skill_id": "sk150209",
+   "type": "mcq",
+   "difficulty_tier": "hard",
+   "question_es": "Un trabajo en segundo plano intenta leer del terminal de control. ¿Qué le ocurre si nadie lo atrapa?",
+   "question_en": "A background job tries to read from the controlling terminal. What happens to it if nothing catches the signal?",
+   "options_es": [
+    "Recibe `SIGINT` y termina de inmediato",
+    "Pasa sola a primer plano y lee la entrada",
+    "Recibe `SIGTTIN` y se suspende",
+    "Lee una línea vacía y sigue su ejecución"
+   ],
+   "options_en": [
+    "It receives `SIGINT` and ends right away",
+    "It moves to the foreground and reads input",
+    "It receives `SIGTTIN` and is suspended",
+    "It reads an empty line and keeps running"
+   ],
+   "correct_index": 2,
+   "correct_answer_es": null,
+   "correct_answer_en": null,
+   "explanation_es": "Solo los procesos en primer plano pueden leer del terminal; a los de segundo plano se les envía `SIGTTIN`, que los suspende. Luego se reanudan con `fg`.",
+   "explanation_en": "Only foreground processes may read the terminal; background ones get `SIGTTIN`, which suspends them. You then resume them with `fg`.",
+   "fid": "bashman:Job-Control-Basics",
+   "quote": "",
+   "check": null
+  },
+  {
+   "id": "q150209009",
+   "skill_id": "sk150209",
+   "type": "code_output",
+   "difficulty_tier": "medium",
+   "question_es": "¿Qué imprime este script?\n```bash\n(exit 3) & wait $!\necho $?\n```",
+   "question_en": "What does this script print?\n```bash\n(exit 3) & wait $!\necho $?\n```",
+   "options_es": [
+    "`0`",
+    "`3`",
+    "`1`",
+    "`127`"
+   ],
+   "options_en": [
+    "`0`",
+    "`3`",
+    "`1`",
+    "`127`"
+   ],
+   "correct_index": 1,
+   "correct_answer_es": null,
+   "correct_answer_en": null,
+   "explanation_es": "`wait $!` devuelve el estado de salida del proceso esperado, aquí 3.",
+   "explanation_en": "`wait $!` returns the exit status of the awaited process, here 3.",
+   "fid": "bashman:Job-Control-Builtins",
+   "quote": "",
+   "check": {
+    "script": "(exit 3) & wait $!\necho $?",
+    "expected": "3"
+   }
+  },
+  {
+   "id": "q150209010",
+   "skill_id": "sk150209",
+   "type": "code_output",
+   "difficulty_tier": "hard",
+   "question_es": "¿Qué imprime este script?\n```bash\nsleep 30 &\np=$!\ndisown -h %1\njobs | wc -l\nkill $p\n```",
+   "question_en": "What does this script print?\n```bash\nsleep 30 &\np=$!\ndisown -h %1\njobs | wc -l\nkill $p\n```",
+   "options_es": [
+    "`0`",
+    "`2`",
+    "`sleep`",
+    "`1`"
+   ],
+   "options_en": [
+    "`0`",
+    "`2`",
+    "`sleep`",
+    "`1`"
+   ],
+   "correct_index": 3,
+   "correct_answer_es": null,
+   "correct_answer_en": null,
+   "explanation_es": "`disown -h` no quita el trabajo de la tabla; solo evita que reciba `SIGHUP`. Por eso `jobs` sigue listando una línea.",
+   "explanation_en": "`disown -h` does not remove the job from the table; it only stops it receiving `SIGHUP`. So `jobs` still lists one line.",
+   "fid": "tldr:common/disown",
+   "quote": "Keep job (do not disown it), but mark it so that no future",
+   "check": {
+    "script": "sleep 30 &\np=$!\ndisown -h %1\njobs | wc -l\nkill $p",
+    "expected": "1"
+   }
+  }
+ ],
+ "lesson": {
+  "title_es": "Control de trabajos en Bash",
+  "title_en": "Job control in Bash",
+  "body_es": "Bash asocia un trabajo (job) a cada tubería y guarda una tabla que muestra el comando `jobs`. Cada trabajo tiene un número entre corchetes, que empieza en 1, y se nombra con `%`: `%1` es el trabajo 1, `%+` el actual y `%-` el anterior. Con `jobs -l` ves también los PID y con `jobs -p` solo los PID.\n\nCon `Ctrl+Z` suspendes lo que corre en primer plano. Entonces `bg %1` lo reanuda en segundo plano y `fg %1` lo trae de vuelta al primer plano. Sin argumentos, ambos actúan sobre el trabajo actual. Un trabajo en segundo plano que intenta leer del terminal recibe `SIGTTIN` y se detiene.\n\nSi vas a cerrar el terminal, `nohup comando &` evita que el proceso muera con él, y `disown` quita un trabajo de la tabla para que el shell no lo termine al salir (`disown -h` solo lo protege de `SIGHUP`). Para terminar un trabajo usa `kill %1`, que envía `SIGTERM`, y `wait` espera a que acaben y devuelve su estado de salida.",
+  "body_en": "Bash associates a job with each pipeline and keeps a table that the `jobs` command displays. Each job has a number in brackets, starting at 1, and is named with `%`: `%1` is job 1, `%+` the current one and `%-` the previous one. `jobs -l` also shows PIDs, and `jobs -p` shows only the PIDs.\n\nWith `Ctrl+Z` you suspend whatever runs in the foreground. Then `bg %1` resumes it in the background and `fg %1` brings it back to the foreground. Without arguments, both act on the current job. A background job that tries to read from the terminal receives `SIGTTIN` and stops.\n\nIf you are going to close the terminal, `nohup command &` keeps the process from dying with it, and `disown` removes a job from the table so the shell does not end it on exit (`disown -h` only protects it from `SIGHUP`). To end a job use `kill %1`, which sends `SIGTERM`, and `wait` waits for them to finish and returns their exit status.",
+  "example_code": "sleep 30 &\nsleep 31 &\njobs\nkill %1 %2\nwait 2>/dev/null\njobs | wc -l",
+  "example_output": "[1]-  Running                 sleep 30 &\n[2]+  Running                 sleep 31 &\n0"
+ },
+ "term": {
+  "term_es": "Especificación de trabajo (jobspec)",
+  "term_en": "Jobspec",
+  "definition_es": "Forma de referirse a un trabajo del shell con `%`, por ejemplo `%1`, `%+` o `%-`, que usan `fg`, `bg`, `kill` y `disown`.",
+  "definition_en": "A way to refer to a shell job with `%`, such as `%1`, `%+` or `%-`, used by `fg`, `bg`, `kill` and `disown`."
+ }
+}

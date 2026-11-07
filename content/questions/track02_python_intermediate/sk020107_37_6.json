@@ -1,0 +1,291 @@
+{
+  "questions": [
+    {
+      "id": "q020107001",
+      "skill_id": "sk020107",
+      "type": "mcq",
+      "difficulty_tier": "easy",
+      "question_es": "Dada `class Color(Enum)` con `RED = 1`, `GREEN = 2` y `BLUE = 3`, ¿qué expresión devuelve el miembro `Color.GREEN` a partir de la cadena `\"GREEN\"`?",
+      "question_en": "Given `class Color(Enum)` with `RED = 1`, `GREEN = 2` and `BLUE = 3`, which expression returns the member `Color.GREEN` from the string `\"GREEN\"`?",
+      "options_es": [
+        "`Color(\"GREEN\")`",
+        "`Color[\"GREEN\"]`",
+        "`Color.value(\"GREEN\")`",
+        "`Color.GREEN.name(\"GREEN\")`"
+      ],
+      "options_en": [
+        "`Color(\"GREEN\")`",
+        "`Color[\"GREEN\"]`",
+        "`Color.value(\"GREEN\")`",
+        "`Color.GREEN.name(\"GREEN\")`"
+      ],
+      "correct_index": 1,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "Los corchetes buscan por nombre y devuelven el miembro correspondiente. `Color(\"GREEN\")` parece razonable, pero los paréntesis buscan por valor y lanzarían ValueError, porque ningún miembro vale \"GREEN\".",
+      "explanation_en": "Square brackets look a member up by name and return it. `Color(\"GREEN\")` looks plausible, but parentheses search by value and would raise ValueError, because no member has the value \"GREEN\".",
+      "source": "Python Docs — https://docs.python.org/3/howto/enum.html",
+      "expected_time_ms": 20000,
+      "tags": [
+        "enum",
+        "miembros",
+        "acceso"
+      ]
+    },
+    {
+      "id": "q020107002",
+      "skill_id": "sk020107",
+      "type": "mcq",
+      "difficulty_tier": "medium",
+      "question_es": "Se crea `Animal = Enum('Animal', 'ANT BEE CAT DOG')` con la API funcional. ¿Cuánto vale `Animal.CAT.value`?",
+      "question_en": "`Animal = Enum('Animal', 'ANT BEE CAT DOG')` is created with the functional API. What is `Animal.CAT.value`?",
+      "options_es": [
+        "2, porque la numeración empieza en 0 como en las listas",
+        "'CAT', porque el valor repite el nombre del miembro",
+        "3, porque se cuenta desde 1 siguiendo el orden de los nombres",
+        "Ninguno, porque una cadena de nombres crea miembros sin ningún valor"
+      ],
+      "options_en": [
+        "2, because numbering starts at 0 as it does in lists",
+        "'CAT', because the value repeats the member name",
+        "3, because counting starts at 1 and follows name order",
+        "None, because a string of names creates members without values"
+      ],
+      "correct_index": 2,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "Con una cadena de nombres, los miembros reciben enteros crecientes desde 1, así que CAT, el tercero, vale 3. Empezar en 0 es la intuición de las listas, pero aquí el parámetro `start` vale 1 salvo que se indique otro.",
+      "explanation_en": "With a string of names, members get increasing integers from 1, so CAT, the third one, is 3. Starting at 0 is the list intuition, but here the `start` parameter is 1 unless another one is given.",
+      "source": "Python Docs — https://docs.python.org/3/howto/enum.html",
+      "expected_time_ms": 30000,
+      "tags": [
+        "enum",
+        "api-funcional",
+        "valores"
+      ]
+    },
+    {
+      "id": "q020107003",
+      "skill_id": "sk020107",
+      "type": "mcq",
+      "difficulty_tier": "medium",
+      "question_es": "Con `class Color(Enum)` y un miembro `BLUE = 2`, ¿qué evalúa `Color.BLUE == 2`?",
+      "question_en": "With `class Color(Enum)` and a member `BLUE = 2`, what does `Color.BLUE == 2` evaluate to?",
+      "options_es": [
+        "True, porque BLUE se definió con el valor 2 y == compara valores",
+        "True, porque Enum convierte el entero en miembro al comparar",
+        "Lanza TypeError, porque no se puede comparar un miembro con un entero",
+        "False, porque un miembro de Enum no es igual a su valor bruto"
+      ],
+      "options_en": [
+        "True, because BLUE was defined with value 2 and == compares values",
+        "True, because Enum turns the integer into a member when comparing",
+        "TypeError, because a member cannot be compared with an integer",
+        "False, because a plain Enum member is not equal to its raw value"
+      ],
+      "correct_index": 3,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "La igualdad entre un miembro de Enum y un valor que no pertenece a la enumeración da False: el miembro no es un entero. No hay TypeError porque == sí está definido; lo que falla son los operadores de orden. Con IntEnum el resultado sería True.",
+      "explanation_en": "Equality between an Enum member and a value outside the enumeration gives False: the member is not an integer. There is no TypeError because == is defined; what fails are the ordering operators. With IntEnum the result would be True.",
+      "source": "Python Docs — https://docs.python.org/3/howto/enum.html",
+      "expected_time_ms": 32000,
+      "tags": [
+        "enum",
+        "igualdad",
+        "comparaciones"
+      ]
+    },
+    {
+      "id": "q020107004",
+      "skill_id": "sk020107",
+      "type": "mcq",
+      "difficulty_tier": "hard",
+      "question_es": "Con `class Color(Enum)`, `RED = 1` y `BLUE = 3`, ¿qué ocurre al evaluar `Color.RED < Color.BLUE`?",
+      "question_en": "With `class Color(Enum)`, `RED = 1` and `BLUE = 3`, what happens when `Color.RED < Color.BLUE` is evaluated?",
+      "options_es": [
+        "Lanza TypeError, porque Enum no admite comparar con <",
+        "Devuelve True, porque RED se define antes que BLUE",
+        "Devuelve True, porque el valor 1 es menor que el valor 3",
+        "Devuelve False, porque miembros distintos nunca se ordenan"
+      ],
+      "options_en": [
+        "Raises TypeError, because Enum members cannot be ordered",
+        "Returns True, because RED is defined before BLUE",
+        "Returns True, because the value 1 is less than the value 3",
+        "Returns False, because different members are never ordered"
+      ],
+      "correct_index": 0,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "Los miembros de un Enum normal no son enteros, así que los operadores de orden no están soportados y se lanza TypeError. Da igual que RED se defina antes o que su valor sea menor: solo == y is están definidos entre miembros.",
+      "explanation_en": "Members of a plain Enum are not integers, so ordering operators are unsupported and TypeError is raised. It does not matter that RED is defined first or has the smaller value: only == and is work between members.",
+      "source": "Python Docs — https://docs.python.org/3/howto/enum.html",
+      "expected_time_ms": 60000,
+      "tags": [
+        "enum",
+        "orden",
+        "typeerror"
+      ]
+    },
+    {
+      "id": "q020107005",
+      "skill_id": "sk020107",
+      "type": "true_false",
+      "difficulty_tier": "easy",
+      "question_es": "En un `StrEnum`, un miembro definido con `auto()` recibe como valor su propio nombre tal cual; por ejemplo, `BLUE = auto()` vale `'BLUE'`.",
+      "question_en": "In a `StrEnum`, a member defined with `auto()` gets its own name unchanged as its value; for example, `BLUE = auto()` is `'BLUE'`.",
+      "options_es": [
+        "Verdadero",
+        "Falso"
+      ],
+      "options_en": [
+        "True",
+        "False"
+      ],
+      "correct_index": 1,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "Falso. En un StrEnum, auto() usa el nombre del miembro en minúsculas, así que BLUE vale 'blue'. Repetir el nombre tal cual solo ocurriría si se sobrescribe _generate_next_value_.",
+      "explanation_en": "False. In a StrEnum, auto() uses the lower-cased member name, so BLUE is 'blue'. Repeating the name unchanged would only happen if _generate_next_value_ were overridden.",
+      "source": "Python Docs — https://docs.python.org/3/library/enum.html",
+      "expected_time_ms": 18000,
+      "tags": [
+        "strenum",
+        "auto",
+        "valores"
+      ]
+    },
+    {
+      "id": "q020107006",
+      "skill_id": "sk020107",
+      "type": "code_output",
+      "difficulty_tier": "medium",
+      "question_es": "¿Qué imprime este código?\n\n```python\nfrom enum import Enum, auto\n\nclass Level(Enum):\n    LOW = auto()\n    MID = 10\n    HIGH = auto()\n\nprint([m.value for m in Level])\n```",
+      "question_en": "What does this code print?\n\n```python\nfrom enum import Enum, auto\n\nclass Level(Enum):\n    LOW = auto()\n    MID = 10\n    HIGH = auto()\n\nprint([m.value for m in Level])\n```",
+      "options_es": [
+        "[1, 2, 3]",
+        "[1, 10, 10]",
+        "[0, 10, 11]",
+        "[1, 10, 11]"
+      ],
+      "options_en": [
+        "[1, 2, 3]",
+        "[1, 10, 10]",
+        "[0, 10, 11]",
+        "[1, 10, 11]"
+      ],
+      "correct_index": 3,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "auto() elige el valor más alto visto hasta ese momento más uno, empezando en 1: LOW vale 1, MID es 10 y HIGH pasa a 11. [1, 2, 3] ignora el valor manual y [0, 10, 11] olvida que se empieza en 1.",
+      "explanation_en": "auto() picks the highest value seen so far plus one, starting at 1: LOW is 1, MID is 10 and HIGH becomes 11. [1, 2, 3] ignores the manual value and [0, 10, 11] forgets that counting starts at 1.",
+      "source": "Python Docs — https://docs.python.org/3/library/enum.html",
+      "expected_time_ms": 42000,
+      "tags": [
+        "enum",
+        "auto",
+        "valores"
+      ]
+    },
+    {
+      "id": "q020107007",
+      "skill_id": "sk020107",
+      "type": "code_output",
+      "difficulty_tier": "hard",
+      "question_es": "¿Qué imprime este código?\n\n```python\nfrom enum import Enum\n\nclass Shape(Enum):\n    SQUARE = 2\n    DIAMOND = 1\n    CIRCLE = 3\n    ALIAS_FOR_SQUARE = 2\n\nprint(len(list(Shape)), len(Shape.__members__), Shape.ALIAS_FOR_SQUARE is Shape.SQUARE)\n```",
+      "question_en": "What does this code print?\n\n```python\nfrom enum import Enum\n\nclass Shape(Enum):\n    SQUARE = 2\n    DIAMOND = 1\n    CIRCLE = 3\n    ALIAS_FOR_SQUARE = 2\n\nprint(len(list(Shape)), len(Shape.__members__), Shape.ALIAS_FOR_SQUARE is Shape.SQUARE)\n```",
+      "options_es": [
+        "4 4 True",
+        "3 3 True",
+        "3 4 True",
+        "3 4 False"
+      ],
+      "options_en": [
+        "4 4 True",
+        "3 3 True",
+        "3 4 True",
+        "3 4 False"
+      ],
+      "correct_index": 2,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "Iterar la clase no muestra los alias, así que hay 3 miembros; `__members__` incluye todos los nombres, también el alias, y suma 4. El alias es el mismo objeto que SQUARE, de ahí el True; creer que es un miembro nuevo daría 4 4.",
+      "explanation_en": "Iterating the class skips aliases, so there are 3 members; `__members__` includes every name, the alias too, and gives 4. The alias is the very same object as SQUARE, hence True; thinking it is a new member would give 4 4.",
+      "source": "Python Docs — https://docs.python.org/3/howto/enum.html",
+      "expected_time_ms": 70000,
+      "tags": [
+        "enum",
+        "alias",
+        "iteracion"
+      ]
+    },
+    {
+      "id": "q020107008",
+      "skill_id": "sk020107",
+      "type": "fill_blank_exec",
+      "difficulty_tier": "expert",
+      "question_es": "Falta un valor en este código. Rellena el hueco para que el programa imprima exactamente `duplicate values found in <enum 'Mistake'>: FOUR -> ONE`.\n\n```python\nfrom enum import Enum, unique\n\ntry:\n    @unique\n    class Mistake(Enum):\n        ONE = 1\n        FOUR = ___\nexcept ValueError as e:\n    print(e)\n```",
+      "question_en": "A value is missing in this code. Fill in the blank so the program prints exactly `duplicate values found in <enum 'Mistake'>: FOUR -> ONE`.\n\n```python\nfrom enum import Enum, unique\n\ntry:\n    @unique\n    class Mistake(Enum):\n        ONE = 1\n        FOUR = ___\nexcept ValueError as e:\n    print(e)\n```",
+      "options_es": null,
+      "options_en": null,
+      "correct_index": null,
+      "correct_answer_es": "duplicate values found in <enum 'Mistake'>: FOUR -> ONE",
+      "correct_answer_en": "duplicate values found in <enum 'Mistake'>: FOUR -> ONE",
+      "explanation_es": "Sin @unique, dos nombres con el mismo valor son alias. El decorador detecta que FOUR es alias de ONE y lanza ValueError con ese mensaje, así que FOUR debe valer 1. Con otro valor distinto no habría alias y no se imprimiría nada.",
+      "explanation_en": "Without @unique, two names with the same value are aliases. The decorator detects that FOUR is an alias of ONE and raises ValueError with that message, so FOUR must be 1. With any other value there is no alias and nothing would print.",
+      "source": "Python Docs — https://docs.python.org/3/howto/enum.html",
+      "expected_time_ms": 100000,
+      "tags": [
+        "enum",
+        "unique",
+        "alias",
+        "valueerror"
+      ]
+    },
+    {
+      "id": "q020107009",
+      "skill_id": "sk020107",
+      "type": "fill_blank_exec",
+      "difficulty_tier": "hard",
+      "question_es": "Rellena el hueco para que el programa imprima `True` en la primera línea y `False` en la segunda.\n\n```python\nfrom enum import IntEnum\n\nclass Number(IntEnum):\n    ONE = 1\n    TWO = 2\n\nprint(Number.ONE + Number.TWO == ___)\nprint(isinstance(Number.ONE + Number.TWO, Number))\n```",
+      "question_en": "Fill in the blank so the program prints `True` on the first line and `False` on the second.\n\n```python\nfrom enum import IntEnum\n\nclass Number(IntEnum):\n    ONE = 1\n    TWO = 2\n\nprint(Number.ONE + Number.TWO == ___)\nprint(isinstance(Number.ONE + Number.TWO, Number))\n```",
+      "options_es": null,
+      "options_en": null,
+      "correct_index": null,
+      "correct_answer_es": "True\nFalse",
+      "correct_answer_en": "True\nFalse",
+      "explanation_es": "Los miembros de IntEnum se comportan como enteros, así que ONE + TWO es el entero 3, igual a 3. Pero la suma pierde su condición de miembro, por eso isinstance con Number da False. Cualquier otro número haría que la primera línea fuera False.",
+      "explanation_en": "IntEnum members behave like integers, so ONE + TWO is the integer 3, equal to 3. But the sum loses its member status, which is why isinstance with Number gives False. Any other number would make the first line False.",
+      "source": "Python Docs — https://docs.python.org/3/library/enum.html",
+      "expected_time_ms": 65000,
+      "tags": [
+        "intenum",
+        "aritmetica",
+        "enum"
+      ]
+    },
+    {
+      "id": "q020107010",
+      "skill_id": "sk020107",
+      "type": "fill_blank",
+      "difficulty_tier": "medium",
+      "question_es": "Para combinar los miembros `SATURDAY` y `SUNDAY` de un `Flag` en un solo valor con el operador OR bit a bit, se escribe `Weekday.SATURDAY ___ Weekday.SUNDAY`. ¿Qué operador va en el hueco?",
+      "question_en": "To combine the `SATURDAY` and `SUNDAY` members of a `Flag` into a single value with the bitwise OR operator, you write `Weekday.SATURDAY ___ Weekday.SUNDAY`. Which operator goes in the blank?",
+      "options_es": null,
+      "options_en": null,
+      "correct_index": null,
+      "correct_answer_es": "|",
+      "correct_answer_en": "|",
+      "explanation_es": "El operador | es el OR bit a bit y une miembros de un Flag en un único valor, por ejemplo <Weekday.SATURDAY|SUNDAY: 96>. Sumar con + no está pensado para banderas y & solo conserva lo que ambos tienen en común.",
+      "explanation_en": "The | operator is bitwise OR and joins Flag members into one value, for example <Weekday.SATURDAY|SUNDAY: 96>. Adding with + is not meant for flags, and & only keeps what both have in common.",
+      "source": "Python Docs — https://docs.python.org/3/howto/enum.html",
+      "expected_time_ms": 28000,
+      "tags": [
+        "flag",
+        "enum",
+        "operadores"
+      ]
+    }
+  ]
+}

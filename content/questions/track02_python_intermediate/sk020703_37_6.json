@@ -1,0 +1,291 @@
+{
+  "questions": [
+    {
+      "id": "q020703001",
+      "skill_id": "sk020703",
+      "type": "mcq",
+      "difficulty_tier": "easy",
+      "question_es": "Un script llama a `logging.info('I told you so')` sin configurar nada y no aparece nada en la consola. ¿Por qué?",
+      "question_en": "A script calls `logging.info('I told you so')` with no configuration and nothing shows up on the console. Why?",
+      "options_es": [
+        "Porque `info` escribe solo en archivo, nunca en la consola",
+        "Porque `info` exige llamar antes a `basicConfig` con un nivel",
+        "Porque el umbral inicial es WARNING y INFO queda por debajo",
+        "Porque INFO solo se muestra cuando hay un handler propio"
+      ],
+      "options_en": [
+        "Because `info` writes only to a file, never to the console",
+        "Because `info` needs a prior `basicConfig` call that sets a level",
+        "Because the threshold starts at WARNING and INFO is below it",
+        "Because INFO only shows up when a handler of its own exists"
+      ],
+      "correct_index": 2,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "El logger raíz descarta todo lo que esté por debajo de WARNING mientras no cambies su nivel, y INFO está por debajo. Pensar que hace falta `basicConfig` es tentador, pero las funciones del módulo lo invocan solas cuando no hay handlers.",
+      "explanation_en": "The root logger drops anything below WARNING until you change its level, and INFO is below it. Thinking `basicConfig` must be called first is tempting, but the module-level functions call it for you when no handlers exist.",
+      "source": "Python Docs — https://docs.python.org/3/howto/logging.html",
+      "expected_time_ms": 20000,
+      "tags": [
+        "logging",
+        "levels",
+        "warning"
+      ]
+    },
+    {
+      "id": "q020703002",
+      "skill_id": "sk020703",
+      "type": "mcq",
+      "difficulty_tier": "hard",
+      "question_es": "Un logger tiene nivel DEBUG y su único handler tiene nivel ERROR. Llamas a `logger.warning('x')`. ¿Qué ocurre?",
+      "question_en": "A logger has level DEBUG and its only handler has level ERROR. You call `logger.warning('x')`. What happens?",
+      "options_es": [
+        "El handler lo emite, porque el nivel del logger manda sobre el del handler",
+        "El logger lo descarta, porque WARNING es menor que el nivel del handler",
+        "El mensaje sale dos veces, una por el logger y otra por el handler",
+        "El logger lo pasa al handler, pero este lo descarta por su propio nivel"
+      ],
+      "options_en": [
+        "The handler emits it, because the logger's level overrides the handler's",
+        "The logger drops it, because WARNING is below the handler's level",
+        "The message appears twice, once from the logger and once from the handler",
+        "The logger passes it to the handler, which drops it by its own level"
+      ],
+      "correct_index": 3,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "El logger decide qué pasa a sus handlers (WARNING supera a DEBUG) y luego cada handler aplica su propio umbral, que aquí es ERROR, así que descarta el aviso. La opción de que el logger lo descarta falla porque el logger solo mira su propio nivel.",
+      "explanation_en": "The logger decides what goes on to its handlers (WARNING clears DEBUG), and then each handler applies its own threshold, here ERROR, so it drops the warning. The option saying the logger drops it fails because the logger only checks its own level.",
+      "source": "Python Docs — https://docs.python.org/3/howto/logging.html",
+      "expected_time_ms": 60000,
+      "tags": [
+        "logging",
+        "handlers",
+        "levels"
+      ]
+    },
+    {
+      "id": "q020703003",
+      "skill_id": "sk020703",
+      "type": "mcq",
+      "difficulty_tier": "hard",
+      "question_es": "Existen los loggers `foo`, `foo.bar`, `foo.bar.baz` y `foo.bam`. ¿Qué afirmación sobre la jerarquía es correcta?",
+      "question_en": "The loggers `foo`, `foo.bar`, `foo.bar.baz` and `foo.bam` exist. Which statement about the hierarchy is correct?",
+      "options_es": [
+        "`foo.bar.baz` y `foo.bam` son ambos descendientes de `foo`",
+        "`foo.bam` es hijo de `foo.bar` porque se creó después de él",
+        "`foo.bar.baz` es independiente de `foo` por no ser hijo directo",
+        "Solo `foo.bar` pertenece a la jerarquía de `foo`; el resto no"
+      ],
+      "options_en": [
+        "`foo.bar.baz` and `foo.bam` are both descendants of `foo`",
+        "`foo.bam` is a child of `foo.bar` because it was created later",
+        "`foo.bar.baz` is independent of `foo` since it is no direct child",
+        "Only `foo.bar` belongs to the hierarchy of `foo`; the rest do not"
+      ],
+      "correct_index": 0,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "La jerarquía se deduce de los nombres separados por puntos, no del orden de creación, y cualquier nombre que empiece por `foo.` desciende de `foo`, sea hijo directo o nieto. Por eso `foo.bar.baz` sí depende de `foo`.",
+      "explanation_en": "The hierarchy comes from the dot-separated names, not from creation order, and any name starting with `foo.` descends from `foo`, whether a direct child or a grandchild. That is why `foo.bar.baz` does depend on `foo`.",
+      "source": "Python Docs — https://docs.python.org/3/howto/logging.html",
+      "expected_time_ms": 55000,
+      "tags": [
+        "logging",
+        "hierarchy",
+        "getlogger"
+      ]
+    },
+    {
+      "id": "q020703004",
+      "skill_id": "sk020703",
+      "type": "mcq",
+      "difficulty_tier": "medium",
+      "question_es": "¿Qué método de un logger permite emitir un mensaje en un nivel personalizado, pasando ese nivel en la propia llamada?",
+      "question_en": "Which logger method lets you emit a message at a custom level, passing that level in the call itself?",
+      "options_es": [
+        "`Logger.exception`: añade el nivel como primer parámetro",
+        "`Logger.log`: el nivel se pasa como argumento explícito",
+        "`Logger.setLevel`: emite el mensaje en el nivel indicado",
+        "`Logger.addFilter`: asigna el nivel a cada mensaje nuevo"
+      ],
+      "options_en": [
+        "`Logger.exception`: it adds the level as the first parameter",
+        "`Logger.log`: the level is passed as an explicit argument",
+        "`Logger.setLevel`: it emits the message at the given level",
+        "`Logger.addFilter`: it assigns the level to each new message"
+      ],
+      "correct_index": 1,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "`Logger.log(nivel, mensaje)` es la forma genérica; los métodos como `info` o `error` son atajos con el nivel fijo. `Logger.setLevel` es tentador, pero solo cambia el umbral del logger y no emite nada.",
+      "explanation_en": "`Logger.log(level, message)` is the generic form; methods like `info` or `error` are shortcuts with a fixed level. `Logger.setLevel` is tempting, but it only changes the logger's threshold and emits nothing.",
+      "source": "Python Docs — https://docs.python.org/3/howto/logging.html",
+      "expected_time_ms": 35000,
+      "tags": [
+        "logging",
+        "logger",
+        "custom-levels"
+      ]
+    },
+    {
+      "id": "q020703005",
+      "skill_id": "sk020703",
+      "type": "true_false",
+      "difficulty_tier": "medium",
+      "question_es": "Si el logger raíz ya tiene handlers, una llamada posterior a `logging.basicConfig(...)` no cambia nada, salvo que se pase `force=True`.",
+      "question_en": "If the root logger already has handlers, a later call to `logging.basicConfig(...)` changes nothing unless `force=True` is passed.",
+      "options_es": [
+        "Verdadero",
+        "Falso"
+      ],
+      "options_en": [
+        "True",
+        "False"
+      ],
+      "correct_index": 0,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "Verdadero. `basicConfig` no hace nada si el logger raíz ya tiene handlers, y `force=True` quita los existentes antes de configurar de nuevo. Quien espera que la segunda llamada cambie el formato o el nivel se queda sin efecto.",
+      "explanation_en": "True. `basicConfig` does nothing if the root logger already has handlers, and `force=True` removes the existing ones before configuring again. Anyone expecting the second call to change the format or level gets no effect.",
+      "source": "Python Docs — https://docs.python.org/3/library/logging.html",
+      "expected_time_ms": 30000,
+      "tags": [
+        "logging",
+        "basicconfig",
+        "force"
+      ]
+    },
+    {
+      "id": "q020703006",
+      "skill_id": "sk020703",
+      "type": "code_output",
+      "difficulty_tier": "medium",
+      "question_es": "¿Qué imprime este código?\n\n```python\nimport io\nimport logging\n\nbuf = io.StringIO()\nlogging.basicConfig(force=True, stream=buf, level=logging.INFO, format=\"%(levelname)s:%(message)s\")\nlogging.debug(\"a\")\nlogging.info(\"b\")\nlogging.warning(\"c\")\nprint(buf.getvalue().splitlines())\n```",
+      "question_en": "What does this code print?\n\n```python\nimport io\nimport logging\n\nbuf = io.StringIO()\nlogging.basicConfig(force=True, stream=buf, level=logging.INFO, format=\"%(levelname)s:%(message)s\")\nlogging.debug(\"a\")\nlogging.info(\"b\")\nlogging.warning(\"c\")\nprint(buf.getvalue().splitlines())\n```",
+      "options_es": [
+        "['INFO:b', 'WARNING:c']",
+        "['DEBUG:a', 'INFO:b', 'WARNING:c']",
+        "['WARNING:c']",
+        "['b', 'c']"
+      ],
+      "options_en": [
+        "['INFO:b', 'WARNING:c']",
+        "['DEBUG:a', 'INFO:b', 'WARNING:c']",
+        "['WARNING:c']",
+        "['b', 'c']"
+      ],
+      "correct_index": 0,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "Con el nivel en INFO se procesan INFO, WARNING, ERROR y CRITICAL, pero no DEBUG, así que `a` no aparece. El formato incluye `%(levelname)s`, por eso cada línea lleva el prefijo del nivel y no solo el texto.",
+      "explanation_en": "With the level set to INFO, INFO, WARNING, ERROR and CRITICAL are handled but DEBUG is not, so `a` never appears. The format includes `%(levelname)s`, so each line carries the level prefix rather than just the text.",
+      "source": "Python Docs — https://docs.python.org/3/howto/logging.html",
+      "expected_time_ms": 45000,
+      "tags": [
+        "logging",
+        "basicconfig",
+        "levels"
+      ]
+    },
+    {
+      "id": "q020703007",
+      "skill_id": "sk020703",
+      "type": "code_output",
+      "difficulty_tier": "expert",
+      "question_es": "¿Qué imprime este código?\n\n```python\nimport io\nimport logging\n\nbuf = io.StringIO()\nlogging.basicConfig(force=True, stream=buf, level=logging.DEBUG, format=\"root:%(message)s\")\nchild = logging.getLogger(\"app\")\nchild.setLevel(logging.DEBUG)\nhandler = logging.StreamHandler(buf)\nhandler.setFormatter(logging.Formatter(\"app:%(message)s\"))\nchild.addHandler(handler)\nchild.info(\"go\")\nprint(buf.getvalue().splitlines())\n```",
+      "question_en": "What does this code print?\n\n```python\nimport io\nimport logging\n\nbuf = io.StringIO()\nlogging.basicConfig(force=True, stream=buf, level=logging.DEBUG, format=\"root:%(message)s\")\nchild = logging.getLogger(\"app\")\nchild.setLevel(logging.DEBUG)\nhandler = logging.StreamHandler(buf)\nhandler.setFormatter(logging.Formatter(\"app:%(message)s\"))\nchild.addHandler(handler)\nchild.info(\"go\")\nprint(buf.getvalue().splitlines())\n```",
+      "options_es": [
+        "['app:go']",
+        "['root:go', 'app:go']",
+        "['root:go']",
+        "['app:go', 'root:go']"
+      ],
+      "options_en": [
+        "['app:go']",
+        "['root:go', 'app:go']",
+        "['root:go']",
+        "['app:go', 'root:go']"
+      ],
+      "correct_index": 3,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "El mensaje pasa primero por el handler del propio logger `app` y después por los de sus ancestros, entre ellos el del raíz creado por `basicConfig`, de modo que se escribe dos veces y en ese orden. Quien cree que solo cuenta el handler más cercano obtiene `['app:go']`.",
+      "explanation_en": "The message goes first through the handler of the `app` logger itself and then through those of its ancestors, including the root one created by `basicConfig`, so it is written twice and in that order. Anyone who thinks only the nearest handler counts gets `['app:go']`.",
+      "source": "Python Docs — https://docs.python.org/3/howto/logging.html",
+      "expected_time_ms": 110000,
+      "tags": [
+        "logging",
+        "propagation",
+        "handlers",
+        "hierarchy"
+      ]
+    },
+    {
+      "id": "q020703008",
+      "skill_id": "sk020703",
+      "type": "fill_blank_exec",
+      "difficulty_tier": "medium",
+      "question_es": "Completa el hueco para que el programa imprima exactamente `Look before you leap!`.\n\n```python\nimport io\nimport logging\n\nbuf = io.StringIO()\nlogging.basicConfig(force=True, stream=buf, format=\"%(message)s\")\nlogging.warning(\"%s before you %s\", \"Look\", ___)\nprint(buf.getvalue().strip())\n```",
+      "question_en": "Fill in the blank so the program prints exactly `Look before you leap!`.\n\n```python\nimport io\nimport logging\n\nbuf = io.StringIO()\nlogging.basicConfig(force=True, stream=buf, format=\"%(message)s\")\nlogging.warning(\"%s before you %s\", \"Look\", ___)\nprint(buf.getvalue().strip())\n```",
+      "options_es": null,
+      "options_en": null,
+      "correct_index": null,
+      "correct_answer_es": "Look before you leap!",
+      "correct_answer_en": "Look before you leap!",
+      "explanation_es": "Los datos variables se pasan como argumentos tras la cadena de formato: el segundo `%s` recibe el último argumento. El hueco debe ser la cadena `\"leap!\"` con su signo de exclamación.",
+      "explanation_en": "Variable data is passed as arguments after the format string: the second `%s` receives the last argument. The blank must be the string `\"leap!\"` including its exclamation mark.",
+      "source": "Python Docs — https://docs.python.org/3/howto/logging.html",
+      "expected_time_ms": 50000,
+      "tags": [
+        "logging",
+        "arguments",
+        "format-string"
+      ]
+    },
+    {
+      "id": "q020703009",
+      "skill_id": "sk020703",
+      "type": "fill_blank_exec",
+      "difficulty_tier": "hard",
+      "question_es": "Completa el hueco para que el programa imprima exactamente `DEBUG:hi`.\n\n```python\nimport io\nimport logging\n\nbuf = io.StringIO()\nlogging.basicConfig(force=True, stream=buf, format=\"___:%(message)s\", level=logging.DEBUG)\nlogging.debug(\"hi\")\nprint(buf.getvalue().strip())\n```",
+      "question_en": "Fill in the blank so the program prints exactly `DEBUG:hi`.\n\n```python\nimport io\nimport logging\n\nbuf = io.StringIO()\nlogging.basicConfig(force=True, stream=buf, format=\"___:%(message)s\", level=logging.DEBUG)\nlogging.debug(\"hi\")\nprint(buf.getvalue().strip())\n```",
+      "options_es": null,
+      "options_en": null,
+      "correct_index": null,
+      "correct_answer_es": "DEBUG:hi",
+      "correct_answer_en": "DEBUG:hi",
+      "explanation_es": "El nombre del nivel de cada registro se obtiene con el atributo `levelname`, escrito `%(levelname)s` en el formato. Con `levelno` saldría el número 10 y no la palabra DEBUG.",
+      "explanation_en": "Each record's level name comes from the `levelname` attribute, written `%(levelname)s` in the format. Using `levelno` would print the number 10 instead of the word DEBUG.",
+      "source": "Python Docs — https://docs.python.org/3/howto/logging.html",
+      "expected_time_ms": 75000,
+      "tags": [
+        "logging",
+        "format",
+        "levelname"
+      ]
+    },
+    {
+      "id": "q020703010",
+      "skill_id": "sk020703",
+      "type": "fill_blank",
+      "difficulty_tier": "easy",
+      "question_es": "Si llamas a `logging.getLogger()` sin pasar ningún nombre, obtienes el logger ___.",
+      "question_en": "If you call `logging.getLogger()` without passing any name, you get the ___ logger.",
+      "options_es": null,
+      "options_en": null,
+      "correct_index": null,
+      "correct_answer_es": "root",
+      "correct_answer_en": "root",
+      "explanation_es": "Sin nombre, `getLogger` devuelve el logger de la raíz de la jerarquía, llamado `root`. Dar un nombre como `'app'` crea o recupera un logger distinto, hijo del raíz.",
+      "explanation_en": "With no name, `getLogger` returns the logger at the top of the hierarchy, called `root`. Giving a name such as `'app'` creates or fetches a different logger, a child of the root.",
+      "source": "Python Docs — https://docs.python.org/3/howto/logging.html",
+      "expected_time_ms": 22000,
+      "tags": [
+        "logging",
+        "getlogger",
+        "root"
+      ]
+    }
+  ]
+}

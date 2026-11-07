@@ -38,7 +38,7 @@ async def get_funnel(
 ) -> dict[str, object]:
     """Return registration → first-quiz → D1 → D7 funnel metrics.
 
-    Requires X-Admin-Key header matching CONTENT_ADMIN_KEY env var.
+    Requires a signed admin request (HMAC with CONTENT_ADMIN_KEY).
     """
     return await funnel(db, period_days=period_days)
 
@@ -71,7 +71,7 @@ async def get_dashboard(
       no way to learn a real exam's outcome — and are marked as such rather
       than approximated from a definition nobody signed off on.
 
-    Requires X-Admin-Key header matching CONTENT_ADMIN_KEY env var.
+    Requires a signed admin request (HMAC with CONTENT_ADMIN_KEY).
     """
     funnel_data = await funnel(db, period_days=period_days)
     engagement_data = await engagement(db, period_days=engagement_days)

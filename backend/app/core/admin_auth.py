@@ -1,30 +1,28 @@
-"""HMAC-SHA256 admin authentication (22.15 phase 3).
+"""Autenticación HMAC de las peticiones de administración por script (22.15 fase 3; H2, auditoría 2026-11).
 
-Replaces the plaintext ``X-Admin-Key`` comparison with HMAC-signed requests.
-The caller sends three headers:
+Las rutas de ingesta y de métricas que usa un script sin sesión (`content.py`, `analytics.py`, `push.py`) exigen una
+petición **firmada** en todos los entornos, producción incluida. La clave en claro `X-Admin-Key` **ya no se acepta
+en ninguna ruta**: si llega, se rechaza con 401 y se registra (sin la clave).
 
-    X-Admin-Timestamp: <unix-epoch-seconds>
-    X-Admin-Nonce: <random-hex-16+>
-    X-Admin-Signature: <hex(HMAC-SHA256(key, timestamp.nonce.method.path))>
+El servidor comprueba:
+  1. el sello de tiempo está a ±5 min del reloj del servidor;
+  2. el nonce no se ha visto en los últimos 10 min (anti-repetición);
+  3. la firma HMAC coincide, y cubre método, ruta, query y cuerpo (ver `admin_signing`).
 
-The server validates:
-  1. Timestamp is within ±5 min of server time (replay window).
-  2. Nonce has not been seen in the last 10 min (replay prevention).
-  3. HMAC matches.
+Residual conocido: el registro de nonces vive en la memoria de cada proceso; con varios procesos de gunicorn una petición
+capturada puede repetirse una vez por proceso dentro de la ventana de 5 min. Cerrarlo pide un almacén compartido.
 
-In non-production environments the old ``X-Admin-Key: <plaintext>`` header
-is still accepted for local development and CI, but production requires
-HMAC.  Both paths share the same ``CONTENT_ADMIN_KEY`` secret.
+Quien firma: `scripts/admin_request.py`, con el mismo `CONTENT_ADMIN_KEY` del servidor.
 """
 from __future__ import annotations
 
-import hashlib
 import hmac
 import logging
 import time
 
-from fastapi import Header, HTTPException, Request, status
+from fastapi import HTTPException, Request, status
 
+from app.core.admin_signing import MIN_NONCE_LENGTH, compute_signature
 from app.core.config import settings
 
 logger = logging.getLogger("whetzy.admin_key")
@@ -41,105 +39,60 @@ def _prune_nonces() -> None:
         del _seen_nonces[k]
 
 
-def static_key_matches(provided: str | None, request: Request) -> bool:
-    """`X-Admin-Key` en claro (ADR-39: solo las rutas de ingesta de scripts).
-
-    P0-B (2026-11-01): comparación en tiempo constante (antes `!=`, que deja
-    medir cuántos caracteres acierta un intento) y un registro de cada uso, el
-    bueno y el malo, con método, ruta e IP; nunca la clave. Sin clave
-    configurada no abre nada."""
+def _log(ok: bool, request: Request, reason: str) -> None:
+    """Un registro por uso, el bueno y el malo, con método, ruta e IP; nunca la clave ni la firma."""
     from app.core.security_middleware import client_ip
 
-    key = settings.CONTENT_ADMIN_KEY
-    ok = bool(key) and bool(provided) and hmac.compare_digest(
-        (provided or "").encode(), key.encode()
-    )
     log = logger.info if ok else logger.warning
     log(
-        "admin_key_%s method=%s path=%s ip=%s",
-        "ok" if ok else "rejected", request.method, request.url.path, client_ip(request),
+        "admin_signed_%s reason=%s method=%s path=%s ip=%s",
+        "ok" if ok else "rejected", reason, request.method, request.url.path, client_ip(request),
     )
-    return ok
 
 
-def _verify_hmac(
+def _reject(request: Request, code: int, detail: str, reason: str) -> HTTPException:
+    _log(False, request, reason)
+    return HTTPException(status_code=code, detail=detail)
+
+
+async def verify_signed_admin_request(
     request: Request,
     timestamp_str: str,
     nonce: str,
     signature: str,
 ) -> None:
+    """Lanza `HTTPException` salvo que la petición venga firmada con `CONTENT_ADMIN_KEY`."""
     key = settings.CONTENT_ADMIN_KEY
     if not key:
-        raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail="Forbidden")
+        raise _reject(request, status.HTTP_403_FORBIDDEN, "Forbidden", "no_key_configured")
+
+    if not signature:
+        # La clave en claro (`X-Admin-Key`) ya no vale: el mensaje dice qué hacer, sin confirmar si acertó.
+        reason = "plain_key_not_accepted" if request.headers.get("x-admin-key") else "unsigned"
+        raise _reject(request, status.HTTP_401_UNAUTHORIZED, "HMAC signature required", reason)
 
     try:
         ts = int(timestamp_str)
     except ValueError:
-        raise HTTPException(
-            status_code=status.HTTP_400_BAD_REQUEST,
-            detail="Invalid timestamp",
-        )
+        raise _reject(request, status.HTTP_400_BAD_REQUEST, "Invalid timestamp", "bad_timestamp") from None
 
-    now = int(time.time())
-    if abs(now - ts) > _CLOCK_SKEW_SECONDS:
-        raise HTTPException(
-            status_code=status.HTTP_401_UNAUTHORIZED,
-            detail="Timestamp out of range",
-        )
+    if abs(int(time.time()) - ts) > _CLOCK_SKEW_SECONDS:
+        raise _reject(request, status.HTTP_401_UNAUTHORIZED, "Timestamp out of range", "stale")
 
-    if len(nonce) < 16:
-        raise HTTPException(
-            status_code=status.HTTP_400_BAD_REQUEST,
-            detail="Nonce too short",
-        )
+    if len(nonce) < MIN_NONCE_LENGTH:
+        raise _reject(request, status.HTTP_400_BAD_REQUEST, "Nonce too short", "short_nonce")
+
+    body = await request.body()
+    expected = compute_signature(
+        key, timestamp_str, nonce, request.method, request.url.path, request.url.query, body
+    )
+    # La firma se comprueba ANTES de gastar el nonce: un atacante sin la clave no puede quemar nonces ajenos.
+    # Se comparan bytes: `compare_digest` lanza TypeError (500) con un `str` no ASCII, y la cabecera la controla el cliente.
+    if not hmac.compare_digest(signature.encode(), expected.encode()):
+        raise _reject(request, status.HTTP_401_UNAUTHORIZED, "Invalid signature", "bad_signature")
 
     _prune_nonces()
     if nonce in _seen_nonces:
-        raise HTTPException(
-            status_code=status.HTTP_401_UNAUTHORIZED,
-            detail="Nonce already used",
-        )
+        raise _reject(request, status.HTTP_401_UNAUTHORIZED, "Nonce already used", "replay")
     _seen_nonces[nonce] = time.monotonic()
-
-    message = f"{timestamp_str}.{nonce}.{request.method}.{request.url.path}"
-    expected = hmac.new(
-        key.encode(), message.encode(), hashlib.sha256
-    ).hexdigest()
-
-    if not hmac.compare_digest(signature, expected):
-        raise HTTPException(
-            status_code=status.HTTP_401_UNAUTHORIZED,
-            detail="Invalid signature",
-        )
-
-
-async def require_admin(
-    request: Request,
-    x_admin_key: str = Header(default=""),
-    x_admin_timestamp: str = Header(default=""),
-    x_admin_nonce: str = Header(default=""),
-    x_admin_signature: str = Header(default=""),
-) -> None:
-    """FastAPI dependency: validates admin authentication.
-
-    Accepts HMAC-signed requests (preferred) or plain key (dev/CI only).
-    """
-    key = settings.CONTENT_ADMIN_KEY
-    if not key:
-        raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail="Forbidden")
-
-    if x_admin_signature:
-        _verify_hmac(request, x_admin_timestamp, x_admin_nonce, x_admin_signature)
-        return
-
-    if x_admin_key:
-        if settings.ENVIRONMENT == "production":
-            raise HTTPException(
-                status_code=status.HTTP_401_UNAUTHORIZED,
-                detail="HMAC signature required in production",
-            )
-        if hmac.compare_digest(x_admin_key, key):
-            return
-        raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail="Forbidden")
-
-    raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail="Forbidden")
+    _log(True, request, "ok")

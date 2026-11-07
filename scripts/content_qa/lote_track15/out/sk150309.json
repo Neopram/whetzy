@@ -1,0 +1,289 @@
+{
+ "skill_id": "sk150309",
+ "questions": [
+  {
+   "id": "q150309001",
+   "skill_id": "sk150309",
+   "type": "mcq",
+   "difficulty_tier": "easy",
+   "question_es": "Un script usa `$destino` sin haberlo definido y, en vez de seguir con un valor vacío, quieres que el shell aborte con un error. ¿Qué ajuste lo consigue?",
+   "question_en": "A script uses `$destino` without ever defining it, and instead of carrying on with an empty value you want the shell to abort with an error. Which setting does that?",
+   "options_es": [
+    "`set -f`",
+    "`set -a`",
+    "`set -u`",
+    "`set -n`"
+   ],
+   "options_en": [
+    "`set -f`",
+    "`set -a`",
+    "`set -u`",
+    "`set -n`"
+   ],
+   "correct_index": 2,
+   "correct_answer_es": null,
+   "correct_answer_en": null,
+   "explanation_es": "`set -u` (nounset) trata la expansión de una variable sin definir como error y un shell no interactivo termina. `-f` desactiva el globbing, `-a` exporta las variables nuevas y `-n` solo lee sin ejecutar.",
+   "explanation_en": "`set -u` (nounset) treats expanding an unset variable as an error, and a non-interactive shell exits. `-f` turns off globbing, `-a` exports new variables and `-n` only reads without running.",
+   "fid": "bashman:The-Set-Builtin",
+   "quote": "",
+   "check": null
+  },
+  {
+   "id": "q150309002",
+   "skill_id": "sk150309",
+   "type": "mcq",
+   "difficulty_tier": "medium",
+   "question_es": "Tu script tiene `set -e` y ejecuta `grep ERROR app.log | sort`. Si `grep` falla pero `sort` termina bien, el script sigue. ¿Qué hay que añadir para que se detenga?",
+   "question_en": "Your script has `set -e` and runs `grep ERROR app.log | sort`. If `grep` fails but `sort` succeeds, the script carries on. What must you add to make it stop?",
+   "options_es": [
+    "`set -u` (nounset)",
+    "`set -C` (noclobber)",
+    "`set -x` (xtrace)",
+    "`set -o pipefail`"
+   ],
+   "options_en": [
+    "`set -u` (nounset)",
+    "`set -C` (noclobber)",
+    "`set -x` (xtrace)",
+    "`set -o pipefail`"
+   ],
+   "correct_index": 3,
+   "correct_answer_es": null,
+   "correct_answer_en": null,
+   "explanation_es": "Sin `pipefail`, el estado de la tubería es el del último comando (`sort`, éxito). Con `pipefail` pasa a ser el del último comando que falló, y `-e` actúa.",
+   "explanation_en": "Without `pipefail`, the pipeline status is that of the last command (`sort`, success). With `pipefail` it becomes the status of the last command that failed, and `-e` kicks in.",
+   "fid": "bashman:Pipelines",
+   "quote": "",
+   "check": null
+  },
+  {
+   "id": "q150309003",
+   "skill_id": "sk150309",
+   "type": "mcq",
+   "difficulty_tier": "easy",
+   "question_es": "Acabas de editar un script largo y quieres comprobar que no tiene errores de sintaxis sin ejecutar ninguno de sus comandos. ¿Qué opción de `set` (o de `bash`) sirve?",
+   "question_en": "You just edited a long script and want to check it for syntax errors without running any of its commands. Which `set` (or `bash`) option does that?",
+   "options_es": [
+    "`-n`",
+    "`-x`",
+    "`-e`",
+    "`-t`"
+   ],
+   "options_en": [
+    "`-n`",
+    "`-x`",
+    "`-e`",
+    "`-t`"
+   ],
+   "correct_index": 0,
+   "correct_answer_es": null,
+   "correct_answer_en": null,
+   "explanation_es": "`-n` (noexec) lee los comandos pero no los ejecuta, así que sirve para revisar la sintaxis. `-x` ejecuta mostrando cada comando, `-e` aborta ante fallos y `-t` sale tras un comando.",
+   "explanation_en": "`-n` (noexec) reads the commands but does not run them, so it checks syntax. `-x` runs while tracing each command, `-e` aborts on failures and `-t` exits after one command.",
+   "fid": "bashman:The-Set-Builtin",
+   "quote": "",
+   "check": null
+  },
+  {
+   "id": "q150309004",
+   "skill_id": "sk150309",
+   "type": "mcq",
+   "difficulty_tier": "hard",
+   "question_es": "Un script tiene `set -e` activo. ¿Cuál de estas líneas, al fallar, hace que el script termine?",
+   "question_en": "A script has `set -e` active. Which of these lines makes the script exit when it fails?",
+   "options_es": [
+    "`false && echo hola`",
+    "`if false; then :; fi`",
+    "`! true`",
+    "`true && false`"
+   ],
+   "options_en": [
+    "`false && echo hello`",
+    "`if false; then :; fi`",
+    "`! true`",
+    "`true && false`"
+   ],
+   "correct_index": 3,
+   "correct_answer_es": null,
+   "correct_answer_en": null,
+   "explanation_es": "`-e` no actúa sobre un fallo en la condición de un `if`, en un comando de una lista `&&`/`||` que no sea el último, ni si el estado se invierte con `!`. En `true && false` el que falla es el último, así que el script termina.",
+   "explanation_en": "`-e` does not act on a failure in an `if` test, in a command of an `&&`/`||` list other than the last, or when the status is inverted with `!`. In `true && false` the failing command is the last one, so the script exits.",
+   "fid": "bashman:The-Set-Builtin",
+   "quote": "",
+   "check": null
+  },
+  {
+   "id": "q150309005",
+   "skill_id": "sk150309",
+   "type": "true_false",
+   "difficulty_tier": "easy",
+   "question_es": "Con `set -o pipefail`, la tubería `(exit 2) | (exit 3) | true` termina con estado 3.",
+   "question_en": "With `set -o pipefail`, the pipeline `(exit 2) | (exit 3) | true` finishes with status 3.",
+   "options_es": [
+    "Verdadero",
+    "Falso"
+   ],
+   "options_en": [
+    "True",
+    "False"
+   ],
+   "correct_index": 0,
+   "correct_answer_es": null,
+   "correct_answer_en": null,
+   "explanation_es": "El estado es el del comando más a la derecha que falló: `(exit 3)`. `true` al final no lo cambia.",
+   "explanation_en": "The status is that of the rightmost command that failed: `(exit 3)`. The trailing `true` does not change it.",
+   "fid": "bashman:Pipelines",
+   "quote": "",
+   "check": {
+    "script": "set -o pipefail; (exit 2) | (exit 3) | true; echo $?",
+    "expected": "3"
+   }
+  },
+  {
+   "id": "q150309006",
+   "skill_id": "sk150309",
+   "type": "true_false",
+   "difficulty_tier": "medium",
+   "question_es": "Con `set -u`, expandir `\"$@\"` en un script que se ha llamado sin argumentos provoca un error y el script termina.",
+   "question_en": "With `set -u`, expanding `\"$@\"` in a script that was called with no arguments causes an error and the script exits.",
+   "options_es": [
+    "Verdadero",
+    "Falso"
+   ],
+   "options_en": [
+    "True",
+    "False"
+   ],
+   "correct_index": 1,
+   "correct_answer_es": null,
+   "correct_answer_en": null,
+   "explanation_es": "Los parámetros especiales `@` y `*` están exceptuados de `-u`: la expansión queda vacía y el script continúa.",
+   "explanation_en": "The special parameters `@` and `*` are exempt from `-u`: the expansion is simply empty and the script continues.",
+   "fid": "bashman:The-Set-Builtin",
+   "quote": "",
+   "check": {
+    "script": "set -u; set --; echo \"[$@]\"",
+    "expected": "[]"
+   }
+  },
+  {
+   "id": "q150309007",
+   "skill_id": "sk150309",
+   "type": "fill_blank",
+   "difficulty_tier": "easy",
+   "question_es": "Para que el shell salga en cuanto un comando devuelve un estado distinto de cero, se usa `set ___` (la forma corta, de una letra con guion).",
+   "question_en": "To make the shell exit as soon as a command returns a non-zero status, you use `set ___` (the short form: a dash and one letter).",
+   "options_es": null,
+   "options_en": null,
+   "correct_index": null,
+   "correct_answer_es": "-e",
+   "correct_answer_en": "-e",
+   "explanation_es": "`set -e` (errexit) aborta ante el primer fallo no exceptuado.",
+   "explanation_en": "`set -e` (errexit) aborts at the first failure that is not exempt.",
+   "fid": "bashman:The-Set-Builtin",
+   "quote": "",
+   "check": {
+    "script": "(set {ANS}; false; echo no); echo done",
+    "expected": "done"
+   }
+  },
+  {
+   "id": "q150309008",
+   "skill_id": "sk150309",
+   "type": "fill_blank",
+   "difficulty_tier": "medium",
+   "question_es": "El nombre largo de la opción `-u` es `set -o ___`.",
+   "question_en": "The long name of the `-u` option is `set -o ___`.",
+   "options_es": null,
+   "options_en": null,
+   "correct_index": null,
+   "correct_answer_es": "nounset",
+   "correct_answer_en": "nounset",
+   "explanation_es": "`-u` y `nounset` son equivalentes: tratan las variables sin definir como error.",
+   "explanation_en": "`-u` and `nounset` are equivalent: they treat unset variables as an error.",
+   "fid": "bashman:The-Set-Builtin",
+   "quote": "",
+   "check": {
+    "script": "(set -o {ANS}; echo \"${x}\"; echo after) 2>/dev/null; echo done",
+    "expected": "done"
+   }
+  },
+  {
+   "id": "q150309009",
+   "skill_id": "sk150309",
+   "type": "code_output",
+   "difficulty_tier": "medium",
+   "question_es": "¿Qué imprime este script?\n\n```bash\nfalse | true; echo $?\nset -o pipefail\nfalse | true; echo $?\n```",
+   "question_en": "What does this script print?\n\n```bash\nfalse | true; echo $?\nset -o pipefail\nfalse | true; echo $?\n```",
+   "options_es": [
+    "1\n1",
+    "0\n0",
+    "0\n1",
+    "1\n0"
+   ],
+   "options_en": [
+    "1\n1",
+    "0\n0",
+    "0\n1",
+    "1\n0"
+   ],
+   "correct_index": 2,
+   "correct_answer_es": null,
+   "correct_answer_en": null,
+   "explanation_es": "Al principio manda el último comando (`true`, 0). Tras activar `pipefail`, cuenta el `false` que falló y el estado es 1.",
+   "explanation_en": "At first the last command (`true`, 0) decides. After enabling `pipefail`, the failed `false` counts and the status is 1.",
+   "fid": "bashman:Pipelines",
+   "quote": "",
+   "check": {
+    "script": "false | true; echo $?\nset -o pipefail\nfalse | true; echo $?",
+    "expected": "0\n1"
+   }
+  },
+  {
+   "id": "q150309010",
+   "skill_id": "sk150309",
+   "type": "code_output",
+   "difficulty_tier": "hard",
+   "question_es": "¿Qué imprime este script?\n\n```bash\nset -e\nf() { false; echo dentro; }\nf && echo ok\necho fin\n```",
+   "question_en": "What does this script print?\n\n```bash\nset -e\nf() { false; echo dentro; }\nf && echo ok\necho fin\n```",
+   "options_es": [
+    "ok\ndentro\nfin",
+    "dentro\nok\nfin",
+    "dentro\nfin\nok",
+    "fin\ndentro\nok"
+   ],
+   "options_en": [
+    "ok\ndentro\nfin",
+    "dentro\nok\nfin",
+    "dentro\nfin\nok",
+    "fin\ndentro\nok"
+   ],
+   "correct_index": 1,
+   "correct_answer_es": null,
+   "correct_answer_en": null,
+   "explanation_es": "`f` va en una lista `&&` y no es el último comando, así que `-e` se ignora dentro de la función: `false` no aborta, se imprime `dentro`, `f` devuelve 0 y siguen `ok` y `fin`.",
+   "explanation_en": "`f` sits in an `&&` list and is not the last command, so `-e` is ignored inside the function: `false` does not abort, `dentro` prints, `f` returns 0 and `ok` and `fin` follow.",
+   "fid": "bashman:The-Set-Builtin",
+   "quote": "",
+   "check": {
+    "script": "set -e\nf() { false; echo dentro; }\nf && echo ok\necho fin",
+    "expected": "dentro\nok\nfin"
+   }
+  }
+ ],
+ "lesson": {
+  "title_es": "Scripts que fallan pronto y con ruido",
+  "title_en": "Scripts that fail early and loudly",
+  "body_es": "Por defecto un script de Bash sigue adelante aunque un comando falle, y eso convierte un error pequeño en un desastre: una variable mal escrita se expande a vacío y un `rm` acaba apuntando donde no debía. Tres ajustes de `set` reducen ese riesgo. `set -e` hace que el shell salga cuando un comando devuelve un estado distinto de cero; `set -u` trata como error el uso de una variable sin definir; y `set -o pipefail` hace que el estado de una tubería sea el del último comando que falló, en lugar del último a secas. Se suelen escribir juntos al principio: `set -euo pipefail`.\n\nConviene conocer las excepciones de `-e`. No actúa en la condición de un `if` ni de un `while`, ni en los comandos de una lista `&&` o `||` salvo el último, ni cuando el estado se invierte con `!`. Dentro de un contexto donde se ignora, tampoco afecta a lo que ejecute una función. Por eso no es una red de seguridad total, sino una ayuda.\n\nPara reaccionar al fallo está `trap`. Un `trap` sobre `ERR` se ejecuta antes de que el shell salga, y sirve para dejar un mensaje o limpiar. El ejemplo combina los ajustes con un `trap`: la tubería falla por `pipefail`, se ejecuta el manejador y el script termina sin llegar al último `echo`.",
+  "body_en": "By default a Bash script keeps going even when a command fails, and that turns a small mistake into a disaster: a misspelled variable expands to nothing and an `rm` ends up pointing somewhere it should not. Three `set` settings reduce that risk. `set -e` makes the shell exit when a command returns a non-zero status; `set -u` treats using an unset variable as an error; and `set -o pipefail` makes a pipeline's status that of the last command that failed, instead of simply the last one. They are usually written together at the top: `set -euo pipefail`.\n\nIt pays to know the exceptions of `-e`. It does not act on the test of an `if` or a `while`, nor on the commands of an `&&` or `||` list except the last, nor when the status is inverted with `!`. Inside a context where it is ignored, it does not affect what a function runs either. So it is not a complete safety net, just a help.\n\nTo react to a failure there is `trap`. A `trap` on `ERR` runs before the shell exits, which is handy for leaving a message or cleaning up. The example combines the settings with a `trap`: the pipeline fails because of `pipefail`, the handler runs, and the script ends without reaching the final `echo`.",
+  "example_code": "bash -c \"set -eu -o pipefail; trap 'echo ERR trap ejecutado' ERR; echo inicio; false | true; echo fin\" || true",
+  "example_output": "inicio\nERR trap ejecutado"
+ },
+ "term": {
+  "term_es": "pipefail",
+  "term_en": "pipefail",
+  "definition_es": "Opción de Bash (`set -o pipefail`) que hace que el estado de una tubería sea el del último comando, empezando por la derecha, que falló, o 0 si todos tuvieron éxito.",
+  "definition_en": "A Bash option (`set -o pipefail`) that makes a pipeline's status that of the rightmost command that failed, or 0 if every command succeeded."
+ }
+}

@@ -1,0 +1,294 @@
+{
+  "questions": [
+    {
+      "id": "q030106001",
+      "skill_id": "sk030106",
+      "type": "mcq",
+      "difficulty_tier": "easy",
+      "question_es": "¿Qué devuelve `C.__dict__` cuando `C` es una clase?",
+      "question_en": "What does `C.__dict__` return when `C` is a class?",
+      "options_es": [
+        "Una copia del espacio de nombres de la clase que se puede editar",
+        "Una vista de solo lectura del espacio de nombres de la clase",
+        "Un diccionario con los atributos de todas las instancias de C",
+        "Una tupla con los nombres de las clases base de C"
+      ],
+      "options_en": [
+        "A copy of the class namespace that can be freely edited",
+        "A read-only view of the namespace of the class itself",
+        "A dictionary holding the attributes of every instance of C",
+        "A tuple with the names of the base classes of C"
+      ],
+      "correct_index": 1,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "`type.__dict__` es un `mapping proxy`: una vista de solo lectura del espacio de nombres de la clase. No es una copia editable, y los atributos de cada instancia viven en el `__dict__` de esa instancia, no en el de la clase.",
+      "explanation_en": "`type.__dict__` is a `mapping proxy`: a read-only view of the class's namespace. It is not an editable copy, and the attributes of each instance live in that instance's own `__dict__`, not in the class one.",
+      "source": "Python Docs — https://docs.python.org/3/reference/datamodel.html",
+      "expected_time_ms": 18000,
+      "tags": [
+        "python",
+        "datamodel",
+        "dict",
+        "class"
+      ]
+    },
+    {
+      "id": "q030106002",
+      "skill_id": "sk030106",
+      "type": "mcq",
+      "difficulty_tier": "hard",
+      "question_es": "Una clase declara `__slots__ = ('x',)` y además escribe `x = 0` en su cuerpo para dar un valor inicial. ¿Por qué esa técnica no funciona como se espera?",
+      "question_en": "A class declares `__slots__ = ('x',)` and also writes `x = 0` in its body to give an initial value. Why does this technique not work as expected?",
+      "options_es": [
+        "El valor de clase se copia a cada instancia y luego queda congelado",
+        "Los slots solo aceptan valores asignados desde __init__",
+        "Cada slot es un descriptor de clase y el atributo lo pisaría a él",
+        "El valor inicial se descarta porque los slots se leen una sola vez"
+      ],
+      "options_en": [
+        "The class value is copied into each instance and then frozen",
+        "Slots only accept values that are assigned from __init__",
+        "Each slot is a class descriptor, so the attribute overwrites it",
+        "The initial value is discarded because slots are read only once"
+      ],
+      "correct_index": 2,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "Los slots se implementan como descriptores en la clase, así que un atributo de clase con el mismo nombre pisaría ese descriptor. No se trata de métodos ni de copias a las instancias: el conflicto está entre dos entradas del mismo espacio de nombres de la clase.",
+      "explanation_en": "Slots are implemented as descriptors on the class, so a class attribute with the same name would overwrite that descriptor. It has nothing to do with methods or copies into instances: the clash is between two entries in the same class namespace.",
+      "source": "Python Docs — https://docs.python.org/3/reference/datamodel.html",
+      "expected_time_ms": 55000,
+      "tags": [
+        "python",
+        "slots",
+        "descriptors",
+        "class"
+      ]
+    },
+    {
+      "id": "q030106003",
+      "skill_id": "sk030106",
+      "type": "mcq",
+      "difficulty_tier": "medium",
+      "question_es": "Dentro de un método `__getattribute__` personalizado necesitas leer otros atributos de `self`. ¿Cómo evitas la recursión infinita?",
+      "question_en": "Inside a custom `__getattribute__` method you need to read other attributes of `self`. How do you avoid infinite recursion?",
+      "options_es": [
+        "Leyendo siempre a través de `self.__dict__[name]` de forma directa",
+        "Usando `getattr(self, name)`, que se salta el método personalizado",
+        "Capturando `RecursionError` y recurriendo al atributo de la clase",
+        "Llamando a `object.__getattribute__(self, name)` en la clase base"
+      ],
+      "options_en": [
+        "Always reading through `self.__dict__[name]` directly",
+        "Using `getattr(self, name)`, which skips the custom method",
+        "Catching `RecursionError` and falling back to the class attribute",
+        "Calling `object.__getattribute__(self, name)` on the base class"
+      ],
+      "correct_index": 3,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "La implementación debe llamar al método de la clase base con el mismo nombre, por ejemplo `object.__getattribute__(self, name)`. `self.__dict__[name]` y `getattr(self, name)` vuelven a pasar por `__getattribute__` y reinician la recursión.",
+      "explanation_en": "The implementation must call the base class method of the same name, for example `object.__getattribute__(self, name)`. Both `self.__dict__[name]` and `getattr(self, name)` go through `__getattribute__` again and restart the recursion.",
+      "source": "Python Docs — https://docs.python.org/3/reference/datamodel.html",
+      "expected_time_ms": 35000,
+      "tags": [
+        "python",
+        "getattribute",
+        "recursion",
+        "datamodel"
+      ]
+    },
+    {
+      "id": "q030106004",
+      "skill_id": "sk030106",
+      "type": "mcq",
+      "difficulty_tier": "medium",
+      "question_es": "La clase `Counter` define el atributo de clase `count = 0` y no usa `__slots__`. Si `c` es una instancia y ejecutas `c.count = 5`, ¿qué ocurre?",
+      "question_en": "Class `Counter` defines the class attribute `count = 0` and does not use `__slots__`. If `c` is an instance and you run `c.count = 5`, what happens?",
+      "options_es": [
+        "Solo el diccionario de la instancia recibe `count`; la clase conserva 0",
+        "El atributo de la clase pasa a valer 5 para todas las instancias",
+        "El diccionario de la clase se actualiza y la instancia recibe una copia",
+        "Se lanza `AttributeError` porque los atributos de clase son de solo lectura"
+      ],
+      "options_en": [
+        "Only the instance dictionary receives `count`; the class keeps 0",
+        "The class attribute becomes 5 for every instance of the class",
+        "The class dictionary is updated and the instance gets a copy",
+        "`AttributeError` is raised because class attributes are read-only"
+      ],
+      "correct_index": 0,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "Las asignaciones actualizan el diccionario de la instancia y nunca el de la clase, así que `Counter.count` sigue valiendo 0. La opción de que cambie para todas las instancias es la confusión típica con variables compartidas.",
+      "explanation_en": "Assignments update the instance's dictionary and never the class's one, so `Counter.count` still equals 0. The idea that it changes for every instance is the typical mix-up with shared variables.",
+      "source": "Python Docs — https://docs.python.org/3/reference/datamodel.html",
+      "expected_time_ms": 32000,
+      "tags": [
+        "python",
+        "instances",
+        "class-attributes",
+        "dict"
+      ]
+    },
+    {
+      "id": "q030106005",
+      "skill_id": "sk030106",
+      "type": "true_false",
+      "difficulty_tier": "medium",
+      "question_es": "Si una clase padre define `__slots__`, una subclase que no define `__slots__` propio tampoco tiene `__dict__` en sus instancias.",
+      "question_en": "If a parent class defines `__slots__`, a subclass that defines no `__slots__` of its own also has no `__dict__` on its instances.",
+      "options_es": [
+        "Verdadero",
+        "Falso"
+      ],
+      "options_en": [
+        "True",
+        "False"
+      ],
+      "correct_index": 1,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "Falso. Los slots del padre siguen disponibles en la subclase, pero sus instancias reciben `__dict__` y `__weakref__` a menos que la subclase también defina `__slots__`.",
+      "explanation_en": "False. The parent's slots remain available in the subclass, but its instances get `__dict__` and `__weakref__` unless the subclass also defines `__slots__`.",
+      "source": "Python Docs — https://docs.python.org/3/reference/datamodel.html",
+      "expected_time_ms": 22000,
+      "tags": [
+        "python",
+        "slots",
+        "inheritance"
+      ]
+    },
+    {
+      "id": "q030106006",
+      "skill_id": "sk030106",
+      "type": "code_output",
+      "difficulty_tier": "hard",
+      "question_es": "¿Qué imprime el siguiente código?\n\n```python\nclass P:\n    __slots__ = ('x', '__dict__')\n\np = P()\np.x = 1\np.y = 2\nprint(p.x, p.y, p.__dict__)\n```",
+      "question_en": "What does the following code print?\n\n```python\nclass P:\n    __slots__ = ('x', '__dict__')\n\np = P()\np.x = 1\np.y = 2\nprint(p.x, p.y, p.__dict__)\n```",
+      "options_es": [
+        "1 2 {}",
+        "1 2 {'x': 1, 'y': 2}",
+        "1 2 {'x': 1}",
+        "1 2 {'y': 2}"
+      ],
+      "options_en": [
+        "1 2 {}",
+        "1 2 {'x': 1, 'y': 2}",
+        "1 2 {'x': 1}",
+        "1 2 {'y': 2}"
+      ],
+      "correct_index": 3,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "Al incluir `'__dict__'` en los slots la instancia admite atributos dinámicos: `y` va al diccionario, pero `x` es un slot y se guarda fuera de él. Por eso el diccionario solo contiene `{'y': 2}`.",
+      "explanation_en": "Including `'__dict__'` in the slots lets the instance accept dynamic attributes: `y` goes into the dictionary, but `x` is a slot and is stored outside it. That is why the dictionary only holds `{'y': 2}`.",
+      "source": "Python Docs — https://docs.python.org/3/reference/datamodel.html",
+      "expected_time_ms": 60000,
+      "tags": [
+        "python",
+        "slots",
+        "dict"
+      ]
+    },
+    {
+      "id": "q030106007",
+      "skill_id": "sk030106",
+      "type": "code_output",
+      "difficulty_tier": "expert",
+      "question_es": "¿Qué imprime el siguiente código?\n\n```python\nclass T:\n    def __init__(self):\n        object.__setattr__(self, 'log', [])\n\n    def __setattr__(self, name, value):\n        self.log.append(name)\n        object.__setattr__(self, name, value * 2)\n\nt = T()\nt.a = 1\nt.b = \"x\"\nprint(t.log, t.a, t.b)\n```",
+      "question_en": "What does the following code print?\n\n```python\nclass T:\n    def __init__(self):\n        object.__setattr__(self, 'log', [])\n\n    def __setattr__(self, name, value):\n        self.log.append(name)\n        object.__setattr__(self, name, value * 2)\n\nt = T()\nt.a = 1\nt.b = \"x\"\nprint(t.log, t.a, t.b)\n```",
+      "options_es": [
+        "['a', 'b'] 1 x",
+        "['a'] 2 xx",
+        "['a', 'b'] 2 xx",
+        "['b', 'a'] 2 xx"
+      ],
+      "options_en": [
+        "['a', 'b'] 1 x",
+        "['a'] 2 xx",
+        "['a', 'b'] 2 xx",
+        "['b', 'a'] 2 xx"
+      ],
+      "correct_index": 2,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "`__setattr__` se llama en lugar del mecanismo normal en cada asignación, así que `a` y `b` quedan registrados en ese orden. Cada valor se duplica al guardarse con `object.__setattr__`; `log` se creó en `__init__` por la misma vía para no pasar por el método propio.",
+      "explanation_en": "`__setattr__` runs instead of the normal mechanism on every assignment, so `a` and `b` are logged in that order. Each value is doubled when stored through `object.__setattr__`; `log` was created in `__init__` the same way to avoid going through the custom method.",
+      "source": "Python Docs — https://docs.python.org/3/reference/datamodel.html",
+      "expected_time_ms": 100000,
+      "tags": [
+        "python",
+        "setattr",
+        "datamodel"
+      ]
+    },
+    {
+      "id": "q030106008",
+      "skill_id": "sk030106",
+      "type": "fill_blank_exec",
+      "difficulty_tier": "hard",
+      "question_es": "Completa el hueco para que el programa imprima `3`:\n\n```python\nclass D:\n    __slots__ = {'a': 'first value', 'b': 'second value'}\n\nd = D()\nd.a = 1\nd.___ = 2\nprint(d.a + d.b)\n```",
+      "question_en": "Fill in the blank so the program prints `3`:\n\n```python\nclass D:\n    __slots__ = {'a': 'first value', 'b': 'second value'}\n\nd = D()\nd.a = 1\nd.___ = 2\nprint(d.a + d.b)\n```",
+      "options_es": null,
+      "options_en": null,
+      "correct_index": null,
+      "correct_answer_es": "3",
+      "correct_answer_en": "3",
+      "explanation_es": "Si `__slots__` es un diccionario, sus claves (`a` y `b`) son los nombres de los slots y los valores solo sirven como documentación. Falta asignar `b`, que es el atributo que luego se suma; cualquier otro nombre lanzaría `AttributeError`.",
+      "explanation_en": "When `__slots__` is a dictionary, its keys (`a` and `b`) are the slot names and the values only serve as documentation. The missing assignment is to `b`, the attribute that is added later; any other name would raise `AttributeError`.",
+      "source": "Python Docs — https://docs.python.org/3/reference/datamodel.html",
+      "expected_time_ms": 60000,
+      "tags": [
+        "python",
+        "slots",
+        "dict"
+      ]
+    },
+    {
+      "id": "q030106009",
+      "skill_id": "sk030106",
+      "type": "fill_blank_exec",
+      "difficulty_tier": "medium",
+      "question_es": "Completa el hueco para que el programa imprima `True` (la instancia admite referencias débiles):\n\n```python\nimport weakref\n\nclass B:\n    __slots__ = ('v', '___')\n\nb = B()\nprint(weakref.ref(b)() is b)\n```",
+      "question_en": "Fill in the blank so the program prints `True` (the instance supports weak references):\n\n```python\nimport weakref\n\nclass B:\n    __slots__ = ('v', '___')\n\nb = B()\nprint(weakref.ref(b)() is b)\n```",
+      "options_es": null,
+      "options_en": null,
+      "correct_index": null,
+      "correct_answer_es": "True",
+      "correct_answer_en": "True",
+      "explanation_es": "Una clase con `__slots__` no admite referencias débiles salvo que incluya `'__weakref__'` en la lista. Con otro nombre, como `'__dict__'`, `weakref.ref(b)` lanzaría `TypeError`.",
+      "explanation_en": "A class with `__slots__` does not support weak references unless it includes `'__weakref__'` in the list. With another name, such as `'__dict__'`, `weakref.ref(b)` would raise `TypeError`.",
+      "source": "Python Docs — https://docs.python.org/3/reference/datamodel.html",
+      "expected_time_ms": 45000,
+      "tags": [
+        "python",
+        "slots",
+        "weakref"
+      ]
+    },
+    {
+      "id": "q030106010",
+      "skill_id": "sk030106",
+      "type": "fill_blank",
+      "difficulty_tier": "easy",
+      "question_es": "Cuando un atributo no se encuentra en el diccionario de la instancia, la búsqueda continúa con los atributos de la ___.",
+      "question_en": "When an attribute is not found in the instance's dictionary, the search continues with the attributes of the ___.",
+      "options_es": null,
+      "options_en": null,
+      "correct_index": null,
+      "correct_answer_es": "clase",
+      "correct_answer_en": "class",
+      "explanation_es": "El diccionario de la instancia es el primer lugar donde se busca; si falla y la clase tiene un atributo con ese nombre, se usa el de la clase. No se consulta ningún diccionario global ni el módulo en este paso.",
+      "explanation_en": "The instance dictionary is the first place searched; if that fails and the class has an attribute of that name, the class one is used. No global or module dictionary is consulted at this step.",
+      "source": "Python Docs — https://docs.python.org/3/reference/datamodel.html",
+      "expected_time_ms": 20000,
+      "tags": [
+        "python",
+        "instances",
+        "lookup"
+      ]
+    }
+  ]
+}

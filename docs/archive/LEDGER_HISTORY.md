@@ -867,6 +867,15 @@ Se movieron tal cual desde `AUTONOMOUS_STATE.md` (12 filas: 39.20, 39.21, 53.0�
 
 | 54.1 | **1** | Registro de llamadas a LLM (`llm_calls`): proveedor, modelo, tokens, latencia, error; coste solo con precio verificable; sin `user_id` ni texto (#3, #8) | DONE | #398 · tokens `NULL` y no 0; sin fuente → coste `NULL`; guardas mutadas |
 
+### Cola humana — filas decididas, archivadas el 2026-11-06 (ADR-99)
+
+| ID | Estado |
+|---|---|
+| H.16 | **DECIDIDA** (ADR-50p) — dueño: proteger `master` (PR obligatorio) en GitHub → Branches; staging (31.1) aprobado, alta con coste por el dueño |
+| H.62 | **Hecha** 2026-10-17 — verificación en dos pasos activa en la cuenta del dueño (requisito B7 de 44.1; `PLAN_BACKOFFICE.md` §4) | Dueño |
+| H.64 | **DECIDIDA** 2026-10-27: ADR-78 firmada (D2 mantiene la pausa; racha y dominio del perfil, abiertos) → 50.3–50.4 | Dueño |
+| H.65 | **DECIDIDA** 2026-10-27: ADR-80 firmada (C completa) → 49.4, 50.5 |
+
 ## E. Criterio completo de filas TODO/BLOCKED
 
 **11.9** (PARCIAL — **no lanzo 100 VUs contra prod sin un humano delante**): El script ya estaba listo y parametrizado (`backend/load-tests/k6-smoke.js`, `--env BASE_URL=... --env P95_BUDGET_MS=500`); lo que falta es solo ejecutarlo. **Decision de dueno: no se ejecuta en una sesion desatendida.** El backend corre en el free tier de Railway, **el deploy es manual** y este mismo backend acabo de estar caido 3 dias (H.1) esperando a un humano; tumbarlo con 100 VUs sin nadie que pueda redesplegar es un riesgo asimetrico, y la metrica no la consume nadie todavia (0 usuarios reales, H.10). **Lo que si se midio, que ademas cambia el diagnostico:** una sonda ligera y secuencial desde este PC daba p50 334-401 ms y p95 720-1.312 ms, con un outlier de **11,8 s** en `/glossary/track01` — parecia incumplir el presupuesto. Pero `GET /metrics` (la instrumentacion de 6.3) **responde en prod**, y el histograma del servidor dice otra cosa: `/glossary/track01` 10 req **todas <= 50 ms** (sum 0,313 s, media 31 ms) - `/progress/dashboard` 13 req, 12 <= 100 ms y **p95 <= 250 ms** (sum 0,827 s, media 64 ms) - `/auth/me` 15 req, 8 <= 25 ms, **p95 <= 50 ms**. O sea: **el tiempo de servidor no es el problema**; lo que medi desde aqui es RTT + TLS sin reutilizar conexion (TCP connect a Railway: 72-82 ms, x5 medidas) mas el edge. **Dos salvedades que impiden cantar victoria:** (1) esto es con ~1 usuario concurrente, y el criterio es **con 100 VUs**, que sigue sin demostrarse; (2) los contadores de `/metrics` ven menos peticiones de las que envie (10 de 30, 13 de 30, 15 de 30), asi que **hay mas de una instancia detras del dominio** y el histograma es una muestra de la que respondio al scrape, no el total. Para cerrarla: correr el k6 desde un host cercano a la region de Railway (o desde la propia Railway) con un humano mirando, y leer el p95 de `/metrics` despues, no el del cliente

@@ -1,0 +1,14 @@
+{
+  "id": "l150309",
+  "skill_id": "sk150309",
+  "title_es": "Scripts que fallan pronto y con ruido",
+  "title_en": "Scripts that fail early and loudly",
+  "language": "shell",
+  "body_es": "Por defecto un script de Bash sigue adelante aunque un comando falle, y eso convierte un error pequeño en un desastre: una variable mal escrita se expande a vacío y un `rm` acaba apuntando donde no debía. Tres ajustes de `set` reducen ese riesgo. `set -e` hace que el shell salga cuando un comando devuelve un estado distinto de cero; `set -u` trata como error el uso de una variable sin definir; y `set -o pipefail` hace que el estado de una tubería sea el del último comando que falló, en lugar del último a secas. Se suelen escribir juntos al principio: `set -euo pipefail`.\n\nConviene conocer las excepciones de `-e`. No actúa en la condición de un `if` ni de un `while`, ni en los comandos de una lista `&&` o `||` salvo el último, ni cuando el estado se invierte con `!`. Dentro de un contexto donde se ignora, tampoco afecta a lo que ejecute una función. Por eso no es una red de seguridad total, sino una ayuda.\n\nPara reaccionar al fallo está `trap`. Un `trap` sobre `ERR` se ejecuta antes de que el shell salga, y sirve para dejar un mensaje o limpiar. El ejemplo combina los ajustes con un `trap`: la tubería falla por `pipefail`, se ejecuta el manejador y el script termina sin llegar al último `echo`.",
+  "body_en": "By default a Bash script keeps going even when a command fails, and that turns a small mistake into a disaster: a misspelled variable expands to nothing and an `rm` ends up pointing somewhere it should not. Three `set` settings reduce that risk. `set -e` makes the shell exit when a command returns a non-zero status; `set -u` treats using an unset variable as an error; and `set -o pipefail` makes a pipeline's status that of the last command that failed, instead of simply the last one. They are usually written together at the top: `set -euo pipefail`.\n\nIt pays to know the exceptions of `-e`. It does not act on the test of an `if` or a `while`, nor on the commands of an `&&` or `||` list except the last, nor when the status is inverted with `!`. Inside a context where it is ignored, it does not affect what a function runs either. So it is not a complete safety net, just a help.\n\nTo react to a failure there is `trap`. A `trap` on `ERR` runs before the shell exits, which is handy for leaving a message or cleaning up. The example combines the settings with a `trap`: the pipeline fails because of `pipefail`, the handler runs, and the script ends without reaching the final `echo`.",
+  "example_code": "bash -c \"set -eu -o pipefail; trap 'echo ERR trap ejecutado' ERR; echo inicio; false | true; echo fin\" || true",
+  "example_output": "inicio\nERR trap ejecutado",
+  "source": "GNU Bash Reference Manual (The Set Builtin) — https://www.gnu.org/software/bash/manual/bash.html",
+  "order": 1,
+  "executable": false
+}

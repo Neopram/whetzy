@@ -1,0 +1,14 @@
+{
+  "id": "l150209",
+  "skill_id": "sk150209",
+  "title_es": "Control de trabajos en Bash",
+  "title_en": "Job control in Bash",
+  "language": "shell",
+  "body_es": "Bash asocia un trabajo (job) a cada tubería y guarda una tabla que muestra el comando `jobs`. Cada trabajo tiene un número entre corchetes, que empieza en 1, y se nombra con `%`: `%1` es el trabajo 1, `%+` el actual y `%-` el anterior. Con `jobs -l` ves también los PID y con `jobs -p` solo los PID.\n\nCon `Ctrl+Z` suspendes lo que corre en primer plano. Entonces `bg %1` lo reanuda en segundo plano y `fg %1` lo trae de vuelta al primer plano. Sin argumentos, ambos actúan sobre el trabajo actual. Un trabajo en segundo plano que intenta leer del terminal recibe `SIGTTIN` y se detiene.\n\nSi vas a cerrar el terminal, `nohup comando &` evita que el proceso muera con él, y `disown` quita un trabajo de la tabla para que el shell no lo termine al salir (`disown -h` solo lo protege de `SIGHUP`). Para terminar un trabajo usa `kill %1`, que envía `SIGTERM`, y `wait` espera a que acaben y devuelve su estado de salida.",
+  "body_en": "Bash associates a job with each pipeline and keeps a table that the `jobs` command displays. Each job has a number in brackets, starting at 1, and is named with `%`: `%1` is job 1, `%+` the current one and `%-` the previous one. `jobs -l` also shows PIDs, and `jobs -p` shows only the PIDs.\n\nWith `Ctrl+Z` you suspend whatever runs in the foreground. Then `bg %1` resumes it in the background and `fg %1` brings it back to the foreground. Without arguments, both act on the current job. A background job that tries to read from the terminal receives `SIGTTIN` and stops.\n\nIf you are going to close the terminal, `nohup command &` keeps the process from dying with it, and `disown` removes a job from the table so the shell does not end it on exit (`disown -h` only protects it from `SIGHUP`). To end a job use `kill %1`, which sends `SIGTERM`, and `wait` waits for them to finish and returns their exit status.",
+  "example_code": "sleep 30 &\nsleep 31 &\njobs\nkill %1 %2\nwait 2>/dev/null\njobs | wc -l",
+  "example_output": "[1]-  Running                 sleep 30 &\n[2]+  Running                 sleep 31 &\n0",
+  "source": "tldr-pages (jobs) — https://github.com/tldr-pages/tldr/blob/main/pages/common/jobs.md",
+  "order": 1,
+  "executable": false
+}

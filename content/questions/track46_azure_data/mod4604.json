@@ -122,20 +122,20 @@
       "question_es": "¿Importancia visualización?",
       "question_en": "Importance of visualization?",
       "options_es": [
-        "Aumenta almacenamiento en general",
+        "Acelera la carga de datos desde todas las fuentes",
         "Facilita comprensión insights",
-        "Solo presentaciones",
-        "Sin importancia"
+        "Sustituye al modelado de datos",
+        "Cifra los datos almacenados en reposo"
       ],
       "options_en": [
-        "Increases storage, in general",
+        "Speeds up the loading of data from every source",
         "Makes it easier to understand insights",
-        "Presentations only",
-        "Not important"
+        "Replaces data modeling",
+        "Encrypts the stored data at rest"
       ],
       "correct_index": 1,
-      "explanation_es": "La visualización es importante porque facilita la comprensión de los datos y ayuda a identificar insights que serían difíciles de detectar en filas y columnas crudas. 'Aumenta el almacenamiento' es incorrecto porque visualizar no añade capacidad de guardado; de hecho suele consumir recursos de renderizado, no de persistencia.",
-      "explanation_en": "Visualization matters because it makes data easier to understand and helps surface insights that would be hard to spot in raw rows and columns. 'Increases storage' is wrong because visualizing data does not add storage capacity; if anything it consumes rendering resources, not persistence.",
+      "explanation_es": "La visualización es importante porque facilita la comprensión de los datos y ayuda a identificar insights que serían difíciles de detectar en filas y columnas crudas. Las otras opciones le atribuyen funciones que no tiene: acelerar la carga de datos, sustituir el modelado de datos o cifrar los datos almacenados no forman parte de su propósito, que es presentar la información de forma comprensible.",
+      "explanation_en": "Visualization matters because it makes data easier to understand and helps surface insights that would be hard to spot in raw rows and columns. The other options give it roles it does not have: speeding up data loading, replacing data modeling, or encrypting stored data are not its purpose, which is to present information in an understandable way.",
       "source": "Microsoft Learn: https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/dp-900"
     },
     {
@@ -594,8 +594,8 @@
         "It relies mainly on Spark notebooks over the data lake"
       ],
       "correct_index": 1,
-      "explanation_es": "Según el fragmento, Azure Synapse contiene el mismo motor y las mismas experiencias de integración de datos que Azure Data Factory, y permite crear canalizaciones ETL sin salir de Synapse. Por eso no hace falta una instancia aparte. Los cuadernos de Spark aparecen en el fragmento solo como elementos que se orquestan, y Power BI no se menciona.",
-      "explanation_en": "According to the fragment, Azure Synapse contains the same Data Integration engine and experiences as Azure Data Factory, so you can build ETL pipelines without leaving Synapse. That is why no separate instance is needed. Spark notebooks appear in the fragment only as items that get orchestrated, and Power BI is not mentioned.",
+      "explanation_es": "Azure Synapse contiene el mismo motor y las mismas experiencias de integración de datos que Azure Data Factory, y permite crear canalizaciones ETL a gran escala sin salir de Synapse. Por eso no hace falta una instancia aparte. Los cuadernos de Spark sirven para preparar y transformar datos, pero la integración mediante canalizaciones ETL la ofrece el motor de Data Factory incluido en Synapse; Power BI es un servicio con el que Synapse se integra, no el mecanismo que mueve los datos.",
+      "explanation_en": "Azure Synapse contains the same Data Integration engine and experiences as Azure Data Factory, so you can build at-scale ETL pipelines without leaving Synapse. That is why no separate instance is needed. Spark notebooks serve to prepare and transform data, but pipeline-based ETL integration is provided by the Data Factory engine included in Synapse; Power BI is a service Synapse integrates with, not the mechanism that moves the data.",
       "source": "Microsoft Learn — What is Azure Synapse Analytics? (https://learn.microsoft.com/en-us/azure/synapse-analytics/overview-what-is) — CC BY 4.0"
     },
     {
@@ -606,19 +606,19 @@
       "question_en": "A team wants a Synapse pipeline to run every night and also when a file arrives. Which pipeline component makes that possible?",
       "options_es": [
         "Un conjunto de datos de integración que apunta a los datos de entrada",
-        "Un flujo de datos que aplica transformaciones sin código",
+        "Un flujo de datos para transformaciones sin código",
         "Un desencadenador que se ejecuta según un horario o ante eventos",
-        "Una actividad que copia datos entre dos servicios"
+        "Una actividad que copia datos entre servicios"
       ],
       "options_en": [
         "An integration dataset that points to the input data",
-        "A data flow that applies no-code transformations",
+        "A data flow for no-code transformations",
         "A trigger that runs on a schedule or on events",
-        "An activity that copies data between two services"
+        "An activity that copies data between services"
       ],
       "correct_index": 2,
-      "explanation_es": "El fragmento dice que el desencadenador (trigger) ejecuta una canalización, de forma manual o automática: por programación, ventana de saltos (tumbling window) o eventos. El conjunto de datos solo hace referencia a los datos de entrada o salida, el flujo de datos es una actividad de transformación sin código y una actividad define una acción dentro de la canalización, pero ninguno la inicia.",
-      "explanation_en": "The fragment says the trigger executes a pipeline, either manually or automatically: on a schedule, a tumbling window, or events. The integration dataset only references input or output data, a data flow is a no-code transformation activity, and an activity defines an action inside the pipeline, but none of them starts it.",
+      "explanation_es": "El desencadenador (trigger) ejecuta una canalización, de forma manual o automática: por programación, ventana de saltos (tumbling window) o eventos. El conjunto de datos solo hace referencia a los datos de entrada o salida, el flujo de datos es una actividad de transformación sin código y una actividad define una acción dentro de la canalización, pero ninguno la inicia.",
+      "explanation_en": "The trigger executes a pipeline, either manually or automatically: on a schedule, a tumbling window, or events. The integration dataset only references input or output data, a data flow is a no-code transformation activity, and an activity defines an action inside the pipeline, but none of them starts it.",
       "source": "Microsoft Learn — Terminology - Azure Synapse Analytics (https://learn.microsoft.com/en-us/azure/synapse-analytics/overview-terminology) — CC BY 4.0"
     },
     {
@@ -629,19 +629,19 @@
       "question_en": "What does every Synapse workspace provide so you can query data with a serverless SQL pool without provisioning anything first?",
       "options_es": [
         "Un clúster dimensionado para el volumen de consultas previsto",
-        "Un grupo de SQL dedicado con capacidad de procesamiento reservada",
+        "Un grupo de SQL dedicado con capacidad reservada",
         "Una infraestructura de nodos configurada antes de la primera consulta",
         "El punto de conexión predeterminado del área de trabajo"
       ],
       "options_en": [
         "A cluster sized for the expected volume of queries",
-        "A dedicated SQL pool with reserved processing power",
+        "A dedicated SQL pool with reserved capacity",
         "Node infrastructure configured before the first query",
         "The default endpoint included in the workspace"
       ],
       "correct_index": 3,
-      "explanation_es": "Según el fragmento, el grupo de SQL sin servidor no tiene infraestructura que configurar ni clústeres que mantener, y cada área de trabajo de Synapse incluye un punto de conexión predeterminado, de modo que se puede consultar en cuanto se crea. Por eso ninguna de las otras opciones, que implican preparar un clúster, un grupo reservado o una infraestructura de nodos de antemano, es un requisito previo.",
-      "explanation_en": "According to the fragment, serverless SQL pool has no infrastructure to set up and no clusters to maintain, and every Synapse workspace includes a default endpoint, so you can query data as soon as the workspace is created. That is why none of the other options, which involve preparing a cluster, a reserved pool, or node infrastructure beforehand, is a prerequisite.",
+      "explanation_es": "El grupo de SQL sin servidor no tiene infraestructura que configurar ni clústeres que mantener, y cada área de trabajo de Synapse incluye un punto de conexión predeterminado, de modo que se puede consultar en cuanto se crea. Por eso ninguna de las otras opciones, que implican preparar un clúster, un grupo reservado o una infraestructura de nodos de antemano, es un requisito previo.",
+      "explanation_en": "Serverless SQL pool has no infrastructure to set up and no clusters to maintain, and every Synapse workspace includes a default endpoint, so you can query data as soon as the workspace is created. That is why none of the other options, which involve preparing a cluster, a reserved pool, or node infrastructure beforehand, is a prerequisite.",
       "source": "Microsoft Learn — Serverless SQL pool (https://learn.microsoft.com/en-us/azure/synapse-analytics/sql/on-demand-workspace-overview) — CC BY 4.0"
     },
     {
@@ -676,7 +676,7 @@
       "options_es": [
         "Distribución alfabética por nombre de tabla",
         "Distribución de tipo round robin",
-        "Distribución por clave de cifrado",
+        "Distribución según clave de cifrado",
         "Distribución por nivel de acceso del usuario"
       ],
       "options_en": [
@@ -686,8 +686,8 @@
         "Distribution by user access level"
       ],
       "correct_index": 1,
-      "explanation_es": "El fragmento indica que, al definir la tabla, se puede elegir el patrón de fragmentación y enumera los admitidos: hash, round robin y replicate. Por eso round robin es válido. La distribución alfabética por nombre de tabla, por clave de cifrado o por nivel de acceso del usuario no figura entre esos patrones.",
-      "explanation_en": "The fragment says you can choose the sharding pattern when you define the table, and it lists the supported ones: hash, round robin, and replicate. That makes round robin valid. Alphabetical distribution by table name, distribution by encryption key, and distribution by user access level are not among those patterns.",
+      "explanation_es": "Al definir la tabla se puede elegir el patrón de fragmentación con el que se reparten los datos entre las distribuciones, y los patrones admitidos son hash, round robin y replicate. Por eso round robin es válido. La distribución alfabética por nombre de tabla, por clave de cifrado o por nivel de acceso del usuario no es ninguno de esos patrones.",
+      "explanation_en": "When you define the table you can choose the sharding pattern used to spread the data across the distributions, and the supported patterns are hash, round robin, and replicate. That makes round robin valid. Alphabetical distribution by table name, distribution by encryption key, and distribution by user access level are not among those patterns.",
       "source": "Microsoft Learn — Synapse SQL architecture (https://learn.microsoft.com/en-us/azure/synapse-analytics/sql/overview-architecture) — CC BY 4.0"
     },
     {
@@ -709,8 +709,8 @@
         "Azure Storage, which keeps the user data"
       ],
       "correct_index": 2,
-      "explanation_es": "Según el fragmento, el motor de consultas distribuidas se ejecuta en el nodo de control, que es el cerebro de la arquitectura y el front end que interactúa con las aplicaciones y conexiones. Los nodos de proceso ejecutan las consultas más pequeñas en las que el nodo de control divide la consulta del usuario, pero no la coordinan. El fragmento no atribuye ese papel de coordinación al servicio DMS ni a Azure Storage.",
-      "explanation_en": "According to the fragment, the distributed query engine runs on the Control node, which is the brain of the architecture and the front end that interacts with applications and connections. The Compute nodes run the smaller queries that the Control node splits the user query into, but they do not coordinate them. The fragment does not give that coordinating role to the DMS or to Azure Storage.",
+      "explanation_es": "El motor de consultas distribuidas se ejecuta en el nodo de control, que es el cerebro de la arquitectura y el front end que interactúa con las aplicaciones y conexiones. Los nodos de proceso ejecutan las consultas más pequeñas en las que el nodo de control divide la consulta del usuario, pero no las coordinan. El servicio DMS se encarga de mover datos entre nodos y Azure Storage de guardar los datos del usuario; ninguno de los dos optimiza ni coordina las consultas.",
+      "explanation_en": "The distributed query engine runs on the Control node, which is the brain of the architecture and the front end that interacts with applications and connections. The Compute nodes run the smaller queries that the Control node splits the user query into, but they do not coordinate them. The DMS moves data between nodes and Azure Storage keeps the user data; neither optimizes or coordinates queries.",
       "source": "Microsoft Learn — Synapse SQL architecture (https://learn.microsoft.com/en-us/azure/synapse-analytics/sql/overview-architecture) — CC BY 4.0"
     },
     {
@@ -732,8 +732,8 @@
         "It moves data between Compute nodes when queries need it"
       ],
       "correct_index": 3,
-      "explanation_es": "El fragmento define DMS como la tecnología de transporte de datos del grupo de SQL dedicado que coordina el movimiento de datos entre los nodos de proceso, para que las consultas en paralelo devuelvan resultados correctos. Las otras opciones describen funciones distintas (almacenar datos, recibir y optimizar comandos T-SQL, cambiar la escala), y el fragmento no se las atribuye a DMS, que se limita a transportar datos entre nodos.",
-      "explanation_en": "The fragment defines DMS as the data transport technology in a dedicated SQL pool that coordinates data movement between the Compute nodes so parallel queries return accurate results. The other options describe different functions (storing data, receiving and optimizing T-SQL commands, scaling the pool), and the fragment does not credit any of them to DMS, which is about transporting data between nodes.",
+      "explanation_es": "DMS es la tecnología de transporte de datos del grupo de SQL dedicado y coordina el movimiento de datos entre los nodos de proceso, para que las consultas en paralelo devuelvan resultados correctos. Las otras opciones describen funciones distintas (almacenar datos, recibir y optimizar comandos T-SQL, cambiar la escala), que no son de DMS: su función es transportar datos entre nodos.",
+      "explanation_en": "DMS is the data transport technology in a dedicated SQL pool and coordinates data movement between the Compute nodes so parallel queries return accurate results. The other options describe different functions (storing data, receiving and optimizing T-SQL commands, scaling the pool) that do not belong to DMS, whose job is transporting data between nodes.",
       "source": "Microsoft Learn — Synapse SQL architecture (https://learn.microsoft.com/en-us/azure/synapse-analytics/sql/overview-architecture) — CC BY 4.0"
     },
     {
@@ -745,18 +745,18 @@
       "options_es": [
         "Preparación de datos, ETL y aprendizaje automático",
         "Procesamiento de transacciones OLTP, copias de seguridad y replicación",
-        "Indexación de registros, búsqueda de texto libre y análisis de series temporales",
+        "Indexación de registros y búsqueda de texto libre",
         "Creación de informes, paneles interactivos y visualizaciones de negocio"
       ],
       "options_en": [
         "Data preparation, ETL, and machine learning",
         "OLTP transaction processing, backups, and replication",
-        "Log indexing, free-text search, and time-series analysis",
+        "Log indexing and free-text search",
         "Building reports, interactive dashboards, and business visualizations"
       ],
       "correct_index": 0,
-      "explanation_es": "El fragmento presenta Apache Spark como el motor de big data de código abierto más popular, usado para preparación de datos, ingeniería de datos, ETL y aprendizaje automático, por eso la primera opción es correcta. Las demás opciones (procesamiento de transacciones OLTP, indexación de registros, informes y paneles) no aparecen en el fragmento como usos de Spark.",
-      "explanation_en": "The fragment presents Apache Spark as the most popular open source big data engine, used for data preparation, data engineering, ETL, and machine learning, so the first option is correct. The other options (OLTP transaction processing, log indexing, reports and dashboards) do not appear in the fragment as uses of Spark.",
+      "explanation_es": "Apache Spark es el motor de big data de código abierto más popular y se usa para preparación de datos, ingeniería de datos, ETL y aprendizaje automático, por eso la primera opción es correcta. Las demás opciones (procesamiento de transacciones OLTP, indexación de registros y búsqueda de texto libre, informes y paneles) no son usos de Spark; la indexación de registros corresponde a Data Explorer.",
+      "explanation_en": "Apache Spark is the most popular open source big data engine and is used for data preparation, data engineering, ETL, and machine learning, so the first option is correct. The other options (OLTP transaction processing, log indexing and free-text search, reports and dashboards) are not uses of Spark; log indexing belongs to Data Explorer.",
       "source": "Microsoft Learn — What is Azure Synapse Analytics? (https://learn.microsoft.com/en-us/azure/synapse-analytics/overview-what-is) — CC BY 4.0"
     },
     {
@@ -768,18 +768,18 @@
       "options_es": [
         "Los grupos de SQL dedicados, para almacenes relacionales",
         "Data Explorer, para análisis de registros",
-        "Las canalizaciones, para orquestar el movimiento de datos",
+        "Las canalizaciones, para integrar datos",
         "Los grupos de Apache Spark, para procesamiento por lotes"
       ],
       "options_en": [
         "Dedicated SQL pools, for relational warehouses",
         "Data Explorer, for log analytics",
-        "Pipelines, for orchestrating data movement",
+        "Pipelines, for data integration",
         "Apache Spark pools, for batch processing"
       ],
       "correct_index": 1,
-      "explanation_es": "El fragmento dice que Azure Synapse Data Explorer ofrece una experiencia de consulta interactiva sobre los registros generados por el sistema, y que su motor está optimizado para el análisis de registros con indexación automática de texto libre y datos semiestructurados. Además, lo presenta como complemento de los motores de SQL y Apache Spark, así que esos no son el motor optimizado para este fin. Las canalizaciones no aparecen en el fragmento con ese propósito.",
-      "explanation_en": "The fragment says Azure Synapse Data Explorer provides an interactive query experience over system-generated logs, and that its runtime is optimized for log analytics with automatic indexing of free-text and semi-structured data. It also presents Data Explorer as a complement to the SQL and Apache Spark engines, so those are not the engine optimized for this purpose. Pipelines do not appear in the fragment with that purpose.",
+      "explanation_es": "Azure Synapse Data Explorer ofrece una experiencia de consulta interactiva sobre los registros generados por el sistema, y su motor está optimizado para el análisis de registros con indexación automática de texto libre y datos semiestructurados. Complementa a los motores de SQL y Apache Spark, así que esos no son el motor optimizado para este fin. Las canalizaciones sirven para la integración de datos y el ETL, no para consultar registros.",
+      "explanation_en": "Azure Synapse Data Explorer provides an interactive query experience over system-generated logs, and its runtime is optimized for log analytics with automatic indexing of free-text and semi-structured data. It complements the SQL and Apache Spark engines, so those are not the engine optimized for this purpose. Pipelines are for data integration and ETL, not for querying logs.",
       "source": "Microsoft Learn — What is Azure Synapse Analytics? (https://learn.microsoft.com/en-us/azure/synapse-analytics/overview-what-is) — CC BY 4.0"
     },
     {
@@ -792,17 +792,17 @@
         "Un grupo de SQL dedicado que reúne todas las tablas del almacén",
         "Una canalización que agrupa las actividades de una tarea de datos",
         "Un área de trabajo que permite analizar con SQL y con Spark",
-        "Una sesión de Spark que gestiona los recursos de un cuaderno"
+        "Una sesión de Spark que gestiona sus recursos"
       ],
       "options_en": [
         "A dedicated SQL pool that holds every table of the warehouse",
         "A pipeline that groups the activities of one data task",
         "A workspace that lets you run analytics with SQL and Spark",
-        "A Spark session that handles the resources of one notebook"
+        "A Spark session that handles its own resources"
       ],
       "correct_index": 2,
-      "explanation_es": "Según el fragmento, un área de trabajo de Synapse es lo que permite hacer analítica con SQL y Apache Spark. Los recursos para esa analítica se organizan en grupos de SQL y de Spark, de modo que un grupo es solo uno de esos recursos y no el lugar único que cubre ambos motores. La fuente tampoco presenta una canalización ni una sesión de Spark como aquello que permite analizar con SQL y Spark.",
-      "explanation_en": "According to the fragment, a Synapse workspace is what lets you perform analytics with SQL and Apache Spark. The resources for that analytics are organized into SQL and Spark pools, so a pool is just one of those resources and not the single place that covers both engines. The source also does not present a pipeline or a Spark session as what lets you perform analytics with SQL and Spark.",
+      "explanation_es": "Un área de trabajo de Synapse es lo que permite hacer analítica con SQL y Apache Spark. Los recursos para esa analítica se organizan en grupos de SQL y de Spark, de modo que un grupo es solo uno de esos recursos y no el lugar único que cubre ambos motores. Una canalización agrupa actividades y una sesión de Spark gestiona los recursos de esa sesión, pero ninguna es el lugar desde el que se analiza con SQL y con Spark.",
+      "explanation_en": "A Synapse workspace is what lets you perform analytics with SQL and Apache Spark. The resources for that analytics are organized into SQL and Spark pools, so a pool is just one of those resources and not the single place that covers both engines. A pipeline groups activities and a Spark session handles the resources of that session, but neither is the place from which you analyze with both SQL and Spark.",
       "source": "Microsoft Learn — Terminology - Azure Synapse Analytics (https://learn.microsoft.com/en-us/azure/synapse-analytics/overview-terminology) — CC BY 4.0"
     },
     {
@@ -824,8 +824,8 @@
         "Running DML statements against data"
       ],
       "correct_index": 3,
-      "explanation_es": "El fragmento indica que el grupo de SQL sin servidor no tiene almacenamiento local y que por eso no admite T-SQL relacionado con las instrucciones DML. Las demás opciones sí se admiten según la cita: solo se excluyen las instrucciones DDL distintas de las de vistas y seguridad, y en las bases de datos sí se guardan objetos de metadatos.",
-      "explanation_en": "The fragment states that serverless SQL pool has no local storage and therefore does not support T-SQL related to DML statements. The other options are supported according to the quote: only DDL statements other than those related to views and security are excluded, and metadata objects are stored in databases.",
+      "explanation_es": "El grupo de SQL sin servidor no tiene almacenamiento local y por eso no admite T-SQL relacionado con las instrucciones DML. Las demás opciones sí se admiten: solo se excluyen las instrucciones DDL distintas de las de vistas y seguridad, y en las bases de datos sí se guardan objetos de metadatos.",
+      "explanation_en": "Serverless SQL pool has no local storage and therefore does not support T-SQL related to DML statements. The other options are supported: only DDL statements other than those related to views and security are excluded, and metadata objects are stored in the databases.",
       "source": "Microsoft Learn — Serverless SQL pool (https://learn.microsoft.com/en-us/azure/synapse-analytics/sql/on-demand-workspace-overview) — CC BY 4.0"
     },
     {
@@ -838,17 +838,17 @@
         "Almacén de datos lógico",
         "Exploración y descubrimiento básicos",
         "Transformación de datos del lago con T-SQL",
-        "Procesamiento de flujos de eventos en tiempo real"
+        "Streaming de eventos"
       ],
       "options_en": [
         "Logical data warehouse",
         "Basic discovery and exploration",
         "Data transformation in the lake with T-SQL",
-        "Real-time event stream processing"
+        "Event streaming"
       ],
       "correct_index": 0,
-      "explanation_es": "El fragmento define el escenario de almacén de datos lógico como una abstracción relacional sobre datos sin procesar o dispares, sin reubicarlos ni transformarlos, con una vista siempre actualizada. La exploración y el descubrimiento básicos sirven para razonar sobre datos en varios formatos del lago, y la transformación sirve para prepararlos para BI o cargarlos en un almacén relacional; ninguna ofrece esa abstracción sin transformar. El procesamiento de flujos en tiempo real no figura entre los escenarios que el fragmento enumera.",
-      "explanation_en": "The fragment defines the logical data warehouse scenario as a relational abstraction over raw or disparate data without relocating or transforming it, giving an always up-to-date view. Basic discovery and exploration is for reasoning about data in various formats in the lake, and data transformation is for preparing data for BI or loading it into a relational store; neither provides that abstraction without transforming data. Real-time event stream processing is not among the scenarios the fragment lists.",
+      "explanation_es": "El escenario de almacén de datos lógico es una abstracción relacional sobre datos sin procesar o dispares, sin reubicarlos ni transformarlos, con una vista siempre actualizada. La exploración y el descubrimiento básicos sirven para razonar sobre datos en varios formatos del lago, y la transformación sirve para prepararlos para BI o cargarlos en un almacén relacional; ninguna ofrece esa abstracción sin transformar. El streaming de eventos es otro tipo de carga, distinto de esa abstracción relacional.",
+      "explanation_en": "The logical data warehouse scenario is a relational abstraction over raw or disparate data without relocating or transforming it, giving an always up-to-date view. Basic discovery and exploration is for reasoning about data in various formats in the lake, and data transformation is for preparing data for BI or loading it into a relational store; neither provides that abstraction without transforming data. Event streaming is a different kind of workload from that relational abstraction.",
       "source": "Microsoft Learn — Serverless SQL pool (https://learn.microsoft.com/en-us/azure/synapse-analytics/sql/on-demand-workspace-overview) — CC BY 4.0"
     },
     {
@@ -861,17 +861,17 @@
         "Cuadernos de Spark para ciencia e ingeniería de datos",
         "Definiciones de trabajos de Spark en un grupo",
         "Scripts SQL ejecutados en el grupo de SQL sin servidor",
-        "Bases de datos de Data Explorer alojadas en un grupo"
+        "Bases de datos de Data Explorer"
       ],
       "options_en": [
         "Spark notebooks for data science and engineering",
         "Spark job definitions in a Spark pool",
         "SQL scripts run on the serverless SQL pool",
-        "Data Explorer databases hosted on a pool"
+        "Data Explorer databases"
       ],
       "correct_index": 1,
-      "explanation_es": "Según el fragmento, Synapse ofrece dos formas de usar Spark: los cuadernos de Spark, orientados a ciencia e ingeniería de datos, y las definiciones de trabajos de Spark, pensadas para ejecutar trabajos por lotes con archivos jar. Por eso encaja la definición de trabajos. Los cuadernos se asocian a ciencia e ingeniería de datos, no a trabajos por lotes, y los scripts SQL y las bases de datos de Data Explorer no aparecen entre esas dos formas.",
-      "explanation_en": "According to the fragment, Synapse offers two ways to use Spark: Spark notebooks, aimed at data science and engineering, and Spark job definitions, meant for running batch Spark jobs using jar files. That is why job definitions fit. Notebooks are tied to data science and engineering rather than batch jobs, and SQL scripts and Data Explorer databases do not appear among those two ways.",
+      "explanation_es": "Synapse ofrece dos formas de usar Spark: los cuadernos de Spark, orientados a ciencia e ingeniería de datos, y las definiciones de trabajos de Spark, pensadas para ejecutar trabajos por lotes con archivos jar. Por eso encaja la definición de trabajos. Los cuadernos se asocian a ciencia e ingeniería de datos, no a trabajos por lotes, y los scripts SQL y las bases de datos de Data Explorer no son formas de ejecutar trabajos de Spark.",
+      "explanation_en": "Synapse offers two ways to use Spark: Spark notebooks, aimed at data science and engineering, and Spark job definitions, meant for running batch Spark jobs using jar files. That is why job definitions fit. Notebooks are tied to data science and engineering rather than batch jobs, and SQL scripts and Data Explorer databases are not ways to run Spark jobs.",
       "source": "Microsoft Learn — Terminology - Azure Synapse Analytics (https://learn.microsoft.com/en-us/azure/synapse-analytics/overview-terminology) — CC BY 4.0"
     },
     {
@@ -882,19 +882,19 @@
       "question_en": "Why can Apache Spark speed up analysis that queries the same data repeatedly?",
       "options_es": [
         "Porque guarda cada resultado intermedio en una tabla relacional en disco",
-        "Porque exige estructurar todo el trabajo como operaciones map y reduce",
+        "Porque exige operaciones map y reduce",
         "Porque puede cargar y almacenar en caché los datos en memoria",
         "Porque lee los datos de disco en cada consulta para mantenerlos al día"
       ],
       "options_en": [
         "Because it saves each intermediate result in a relational table on disk",
-        "Because it requires all work to be structured as map and reduce operations",
+        "Because it requires map and reduce operations",
         "Because it can load and cache data into memory",
         "Because it reads the data from disk on every query to keep it current"
       ],
       "correct_index": 2,
-      "explanation_es": "El fragmento explica que un trabajo de Spark puede cargar y almacenar en caché datos en memoria y consultarlos repetidamente, y que la computación en memoria es más rápida que las aplicaciones basadas en disco. Por eso fallan guardar resultados en disco y leer de disco en cada consulta: ambos dependen del disco, justo el enfoque que el fragmento presenta como más lento. También falla la opción de map y reduce, porque el fragmento aclara que no hace falta estructurar todo como operaciones map y reduce.",
-      "explanation_en": "The fragment explains that a Spark job can load and cache data into memory and query it repeatedly, and that in-memory computing is faster than disk-based applications. That is why saving results on disk and reading from disk on every query fail: both rely on disk, exactly the approach the fragment presents as slower. The map and reduce option also fails, because the fragment states there is no need to structure everything as map and reduce operations.",
+      "explanation_es": "Un trabajo de Spark puede cargar y almacenar en caché datos en memoria y consultarlos repetidamente, y la computación en memoria es más rápida que las aplicaciones basadas en disco. Por eso fallan guardar resultados en disco y leer de disco en cada consulta: ambos dependen del disco, justo el enfoque más lento. También falla la opción de map y reduce, porque no hace falta estructurar todo como operaciones map y reduce.",
+      "explanation_en": "A Spark job can load and cache data into memory and query it repeatedly, and in-memory computing is faster than disk-based applications. That is why saving results on disk and reading from disk on every query fail: both rely on disk, exactly the slower approach. The map and reduce option also fails, because there is no need to structure everything as map and reduce operations.",
       "source": "Microsoft Learn — Apache Spark in Azure Synapse Analytics overview (https://learn.microsoft.com/en-us/azure/synapse-analytics/spark/apache-spark-overview) — CC BY 4.0"
     },
     {
@@ -904,20 +904,20 @@
       "question_es": "Una empresa guarda archivos Parquet, CSV y JSON en un lago de datos. ¿Cómo permite Synapse que los equipos de SQL y de Spark compartan esos datos?",
       "question_en": "A company keeps Parquet, CSV, and JSON files in a data lake. How does Synapse let its SQL and Spark teams share that data?",
       "options_es": [
-        "Los equipos cargan los archivos en tablas internas del motor SQL",
-        "Un proceso de replicación sincroniza copias para cada motor",
-        "Spark transforma los archivos y los exporta a un almacén para SQL",
+        "Hay que copiar los archivos a tablas propias de cada motor",
+        "Un proceso de réplica sincroniza copias por motor",
+        "Spark exporta siempre los archivos a un almacén aparte para SQL",
         "Ambos motores consumen tablas definidas sobre los archivos"
       ],
       "options_en": [
-        "Teams load the files into internal tables of the SQL engine",
-        "A replication process syncs separate copies for each engine",
-        "Spark transforms the files and exports them to a store for SQL",
+        "Files must be copied into separate tables for each engine",
+        "A replication process syncs copies per engine",
+        "Spark must always export the files to a separate store for SQL",
         "Both engines consume tables defined over the files"
       ],
       "correct_index": 3,
-      "explanation_es": "Según el fragmento, Synapse elimina las barreras tecnológicas tradicionales entre usar SQL y Spark, y las tablas definidas sobre archivos del lago de datos las consumen tanto Spark como SQL. Las otras opciones plantean cargar, replicar o exportar los datos a otro almacén para cada motor, algo que no corresponde con ese enfoque de tablas compartidas sobre el lago.",
-      "explanation_en": "According to the fragment, Synapse removes the traditional technology barriers between using SQL and Spark, and tables defined on files in the data lake are consumed by either Spark or SQL. The other options involve loading, replicating, or exporting the data into a separate store for each engine, which does not match this approach of shared tables over the lake.",
+      "explanation_es": "Synapse elimina las barreras tecnológicas tradicionales entre usar SQL y Spark, y las tablas definidas sobre archivos del lago de datos las consumen tanto Spark como SQL. Las otras opciones plantean cargar, replicar o exportar los datos a otro almacén para cada motor, algo que no corresponde con ese enfoque de tablas compartidas sobre el lago.",
+      "explanation_en": "Synapse removes the traditional technology barriers between using SQL and Spark, and tables defined on files in the data lake are consumed by either Spark or SQL. The other options involve loading, replicating, or exporting the data into a separate store for each engine, which does not match this approach of shared tables over the lake.",
       "source": "Microsoft Learn — What is Azure Synapse Analytics? (https://learn.microsoft.com/en-us/azure/synapse-analytics/overview-what-is) — CC BY 4.0"
     },
     {
@@ -1319,19 +1319,19 @@
       "question_en": "Which service does Power BI rely on to authenticate users who sign in?",
       "options_es": [
         "Azure Key Vault",
-        "Azure Monitor",
-        "Azure Synapse Analytics",
+        "Canalizaciones de Azure Data Factory",
+        "Azure Data Lake Storage Gen2",
         "Microsoft Entra ID"
       ],
       "options_en": [
         "Azure Key Vault",
-        "Azure Monitor",
-        "Azure Synapse Analytics",
+        "Azure Data Factory pipelines",
+        "Azure Data Lake Storage Gen2",
         "Microsoft Entra ID"
       ],
       "correct_index": 3,
-      "explanation_es": "La fuente indica que Power BI usa Microsoft Entra ID para autenticar a los usuarios que inician sesión en el servicio de Power BI. Las otras opciones son servicios de Azure con otra función: Azure Key Vault se usa para guardar secretos y claves, Azure Monitor para supervisar recursos y generar alertas, y Azure Synapse Analytics para el análisis de datos. La fuente no los presenta como el mecanismo de autenticación de Power BI.",
-      "explanation_en": "The source states that Power BI uses Microsoft Entra ID to authenticate users who sign in to the Power BI service. The other options are Azure services with a different purpose: Azure Key Vault is used to store secrets and keys, Azure Monitor to monitor resources and raise alerts, and Azure Synapse Analytics for data analytics. The source does not present any of them as Power BI's authentication mechanism.",
+      "explanation_es": "Power BI usa Microsoft Entra ID para autenticar a los usuarios que inician sesión en el servicio de Power BI. Las otras opciones son servicios de Azure con otra función: Azure Key Vault guarda secretos y claves, las canalizaciones de Azure Data Factory mueven y transforman datos, y Azure Data Lake Storage Gen2 almacena datos. Ninguno de ellos es el mecanismo de autenticación de Power BI.",
+      "explanation_en": "Power BI uses Microsoft Entra ID to authenticate users who sign in to the Power BI service. The other options are Azure services with a different purpose: Azure Key Vault stores secrets and keys, Azure Data Factory pipelines move and transform data, and Azure Data Lake Storage Gen2 stores data. None of them is Power BI's authentication mechanism.",
       "source": "Microsoft Learn — Choose a Data Analytics and Reporting Technology in Azure (https://learn.microsoft.com/en-us/azure/architecture/data-guide/technology-choices/analysis-visualizations-reporting) — CC BY 4.0"
     },
     {
@@ -1537,8 +1537,8 @@
         "Ingestion (copper) layer"
       ],
       "correct_index": 2,
-      "explanation_es": "Según la fuente, la capa curada (oro) almacena conjuntos de datos agregados y listos para el negocio que se usan en informes y paneles. La capa sin procesar (bronce) guarda los datos ingeridos en su formato original y la depurada (plata) contiene datos validados y transformados. La fuente no describe ninguna capa de cobre entre las capas de la arquitectura de medallón.",
-      "explanation_en": "According to the source, the curated (gold) layer stores aggregated, business-ready datasets that teams use for reporting and dashboards. The raw (bronze) layer holds ingested data in its original format and the cleansed (silver) layer holds validated, transformed data. The source does not describe any copper layer among the layers of the medallion architecture.",
+      "explanation_es": "La capa curada (oro) almacena conjuntos de datos agregados y listos para el negocio que se usan en informes y paneles. La capa sin procesar (bronce) guarda los datos ingeridos en su formato original y la depurada (plata) contiene datos validados y transformados. La arquitectura de medallón no incluye ninguna capa de cobre.",
+      "explanation_en": "The curated (gold) layer stores aggregated, business-ready datasets that teams use for reporting and dashboards. The raw (bronze) layer holds ingested data in its original format and the cleansed (silver) layer holds validated, transformed data. The medallion architecture does not include any copper layer.",
       "source": "Microsoft Learn — What Is a Data Lake? (https://learn.microsoft.com/en-us/azure/architecture/data-guide/scenarios/data-lake) — CC BY 4.0"
     },
     {
@@ -1744,8 +1744,8 @@
         "Graph data store"
       ],
       "correct_index": 3,
-      "explanation_es": "La fuente explica que un almacén de grafos guarda objetos y relaciones y puede ejecutar con eficiencia consultas que recorren la red de objetos y de relaciones entre ellos; su ejemplo son los empleados de una base de datos de recursos humanos. Los almacenes clave-valor, de documentos y de familias de columnas se describen para otros patrones de acceso: recuperar por clave, consultar campos no clave o leer una familia de columnas sin escanear todos los datos.",
-      "explanation_en": "The source explains that a graph data store holds objects and relationships and can efficiently run queries that traverse the network of objects and the relationships between them; its example is employees in a human resources database. Key-value, document, and column-family stores are described for other access patterns: retrieval by key, querying non-key fields, or reading a single column family without scanning all the data.",
+      "explanation_es": "Un almacén de grafos guarda objetos y relaciones y puede ejecutar con eficiencia consultas que recorren la red de objetos y de relaciones entre ellos; un ejemplo son los empleados de una base de datos de recursos humanos, con consultas como «encontrar a todos los que trabajan directa o indirectamente para un directivo». Los almacenes clave-valor, de documentos y de familias de columnas están pensados para otros patrones de acceso: recuperar por clave, consultar campos no clave o leer una familia de columnas sin escanear todos los datos.",
+      "explanation_en": "A graph data store holds objects and relationships and can efficiently run queries that traverse the network of objects and the relationships between them; an example is employees in a human resources database, with queries such as \"find all employees who directly or indirectly work for a given executive.\" Key-value, document, and column-family stores are designed for other access patterns: retrieval by key, querying non-key fields, or reading a single column family without scanning all the data.",
       "source": "Microsoft Learn — Choose an Analytical Data Store in Azure (https://learn.microsoft.com/en-us/azure/architecture/data-guide/technology-choices/analytical-data-stores) — CC BY 4.0"
     },
     {

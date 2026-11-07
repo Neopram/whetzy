@@ -11,6 +11,7 @@ from __future__ import annotations
 from sqlalchemy import select
 
 from app.models.analytics import AnalyticsEvent
+from tests.admin_signer import AdminSigner
 
 URL = "/api/v1/analytics/client-events"
 CONVERSION = "/api/v1/analytics/conversion"
@@ -62,7 +63,7 @@ async def test_embudo_y_encuesta_con_su_n(client, auth_headers, monkeypatch):
     r = await client.post(URL, json={"events": events}, headers=auth_headers)
     assert r.status_code == 202, r.text
 
-    r = await client.get(CONVERSION, headers={"X-Admin-Key": ADMIN_KEY})
+    r = await client.get(CONVERSION, auth=AdminSigner(ADMIN_KEY))
     assert r.status_code == 200, r.text
     data = r.json()
     assert data["checkout_viewed"] == {"total": 8, "by_plan": {"plus": 5, "pro": 3}}
@@ -90,6 +91,6 @@ async def test_dashboard_incluye_el_embudo_de_pago(client, monkeypatch):
     from app.core import config as config_module
 
     monkeypatch.setattr(config_module.settings, "CONTENT_ADMIN_KEY", ADMIN_KEY)
-    r = await client.get("/api/v1/analytics/dashboard", headers={"X-Admin-Key": ADMIN_KEY})
+    r = await client.get("/api/v1/analytics/dashboard", auth=AdminSigner(ADMIN_KEY))
     assert r.status_code == 200, r.text
     assert r.json()["conversion_steps"]["checkout_unit"] == "visits"

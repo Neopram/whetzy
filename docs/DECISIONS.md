@@ -2291,7 +2291,7 @@ El dueño escribió el 2026-10-31, tras fusionar el #387: «procede con todo has
 | 2 | **Sigue en pie todo lo demás:** <br>- los datos reales y ADR-60; <br>- AA; <br>- no quitar información ni funciones (lo largo va tras «Más información»); <br>- `master` lo fusiona el dueño (ADR-45). | ADR-45, ADR-60, ADR-88 #2 |
 | 3 | **Pruebas al final, no fuera:** la oleada se prueba entera antes del PR. Eso incluye Vitest, `tsc`, oxlint, `check_docs`, la suite visual con axe y la comparación de capturas. | CLAUDE.md, «Evidencia ejecutable o no pasó» |
 
-## ADR-90 — Modelos de autoría y revisión: Haiku 5.5 escribe y revisa bajo la puerta G1 (PROPUESTA, 2026-10-31; pendiente de firma del dueño)
+## ADR-90 — Modelos de autoría y revisión: Haiku 5.5 escribe y revisa bajo la puerta G1 (PROPUESTA, 2026-10-31; **RETIRADA por el dueño el 2026-11-06**, ADR-99 #1: sigue ADR-59, Sonnet escribe y revisa)
 
 **Origen.** El dueño, en el chat del 2026-10-31, pidió que Haiku 5.5 haga la autoría de contenido
 y también la revisión, con todo documentado para poder auditarlo. Sus respuestas a las preguntas de
@@ -2322,7 +2322,7 @@ la alternativa de poner el id real dentro del repo queda abierta.
 
 **Fuera de esta ADR.** Tamaño por track (ADR-91) y formato de la lección larga (ADR-92).
 
-## ADR-91 — Tamaño por track según su temario, no por la media del mercado (PROPUESTA, 2026-10-31; pendiente de firma del dueño)
+## ADR-91 — Tamaño por track según su temario, no por la media del mercado (PROPUESTA, 2026-10-31; **FIRMADA solo para track01–03 el 2026-11-06**, ADR-99 #2: el resto sigue en 32 × 10)
 
 **Origen.** El dueño, 2026-10-31: el tamaño de cada track se decide por el temario de ese track, no
 por la media del mercado. Rompe la regla de 300 preguntas de práctica por certificación.
@@ -2342,7 +2342,7 @@ por la media del mercado. Rompe la regla de 300 preguntas de práctica por certi
 `scripts/catalog_coverage.py`, `backend/tests/test_cobertura_plan.py`, `scripts/audit_tracks.py` y la
 frase de `CATALOGO_MAESTRO.md` §7. Mover la regla exige esta ADR firmada.
 
-## ADR-92 — Lección larga: formato, esquema y autoría (PROPUESTA, 2026-10-31; pendiente de firma del dueño)
+## ADR-92 — Lección larga: formato, esquema y autoría (PROPUESTA, 2026-10-31; **FIRMADA por el dueño el 2026-11-06**)
 
 **Origen.** El dueño, 2026-10-31: lecciones mucho más largas y ricas que las actuales, y con visuales.
 Sus respuestas a las preguntas de la sesión: el esquema es un campo nuevo en la misma fila de la
@@ -2365,6 +2365,17 @@ lección; la lección corta no se toca.
 
 **Bloqueos.** Cualquier cambio de esquema, migración, cargador o pantalla (Fase 5 del plan) exige
 `[S1] NECESITO` en el issue #89 y aviso a la sesión de la serie 53 (dueña de la UI de Lección).
+
+**Firma (dueño, 2026-11-06, en el chat de la sesión coordinadora).** El dueño firmó esta ADR sobre la
+línea del plan de contenido «solo versión corta; la larga es ADR-92, sin firmar» («actualízalo con esto
+firmado»). Queda decidido lo numerado 1–3: dos versiones por lección con la larga como campo nuevo en la
+misma fila, la corta intacta; termina la pausa de lecciones de ADR-70 #5 y H.55 pasa a decidida. Con la
+puerta G1 en rojo (`docs/AUDITORIA_CONTENIDO_2026-10-31.md` §3), el punto 2 resuelve hoy en **Sonnet
+escribe y revisa** (ADR-59; ADR-97 #4 si escribe Haiku). **No queda firmado** lo marcado como propuesta
+de la sesión (bloques tipados, 1.200–1.800 palabras, visuales como datos): lo fija el piloto de 10
+lecciones largas que exige `PLAN_CONTENIDO.md` §5.4. El piloto Haiku 5.5 del 2026-11-01 (rama
+`claude/haiku-piloto-2026-11-01`, 6 de 10 contra un criterio de 8 de 10) **no cuenta como ese piloto**:
+hay que repetirlo con el modelo que esta firma deja vigente. ADR-90 y ADR-91 siguen como propuestas.
 
 ## ADR-93 — Sistema visual v3: Manrope, escala 32/24/18/16/14/12/11, paleta y estados; sin barra de escritorio (DUEÑO, 2026-10-31; enmienda ADR-87 #3, #4 y #6)
 
@@ -2475,3 +2486,133 @@ zigzag»), `skillNode.test.tsx` y `neon.elegirAprender.test.ts`.
 
 **No cambia:** nada firmado antes (ADR-41, ADR-49 se enmiendan solo en lo que dice la fila 1), ni ADR-58 (los créditos no compran simulacros ni cursos).
 
+## ADR-99 — Aceptación en bloque del 2026-11-06: las 18 decisiones del plan de contenido (DUEÑO, 2026-11-06)
+
+**Origen.** El dueño firmó ADR-92 en el chat de la sesión coordinadora y pidió «todas las decisiones que
+debo tomar para que actualices el plan de contenido». La sesión le presentó 18, cada una con opciones y una
+recomendación, en la página del plan (§10) y en el chat. El dueño respondió: «acepta todas tus
+recomendaciones y actualiza el plan». Esta ADR transcribe lo aceptado. Donde la recomendación dejaba un
+valor abierto, la sesión lo fija **por delegación** y lo marca así: el dueño puede cambiarlo con una línea.
+
+| # | Decisión aceptada | Dónde se aplica |
+|---|---|---|
+| 1 | **ADR-90 retirada.** Sonnet escribe, revisa y corrige (ADR-59). Si alguna vez escribe Haiku, vale ADR-97 #4 (revisión completa de Sonnet). No se repite G1 | Cabecera de ADR-90; `CLAUDE.md` «Modelos» |
+| 2 | **ADR-91 firmada solo para track01–03** (temario común de 87 nodos de roadmap.sh), como piloto del tamaño por temario. Los demás tracks siguen en la forma 32 × 10 de ADR-54 hasta que exista su mapa skill → nodo (37.21). Las metas de `scripts/metas_catalogo.json` no cambian hasta que ese mapa dé cifras | Cabecera de ADR-91; fila 37.21 |
+| 3 | **Formato de la lección larga:** lo fija el piloto. Punto de partida, las propuestas de ADR-92 (bloques tipados: escenario, concepto, ejemplo resuelto con código ejecutado, visual, errores típicos, 1–2 mini-preguntas del banco, resumen y fuentes; 1.200–1.800 palabras; visuales como datos con el componente propio, sin imágenes; texto alternativo ES/EN) | `PLAN_CONTENIDO.md` §5.4 |
+| 4 | **Piloto de lecciones largas con Sonnet:** 10 lecciones de track01 desde `cpython-docs` (la misma fuente que el piloto Haiku, para comparar). Criterio: 8 de 10 sin `blocker` ni `major` confirmado y código 10/10 ejecutado con su salida. **Tope por delegación: 8 M de tokens de subagente**, escrito antes de correr; si se supera, se para y se informa | `PLAN_CONTENIDO.md` §5.4 y §7 |
+| 5 | **Orden inmediato:** 39.47 (coletillas: 113 + la cola de 76) → piloto de lecciones largas → 37.6 desde track02 | Ledger 39.47 y 37.6; `PLAN_CONTENIDO.md` §5 |
+| 6 | **Autorización en bloque de 37.6 nivel A** (enmienda ADR-85 #4): los 11 tracks A quedan autorizados con un **tope por delegación de 60 M de tokens de subagente por track** (≈ 300 Q × 200 k) e informe al cierre de cada uno. Un track que supere el tope o la regla de 3/10 para y vuelve al dueño. B y C siguen pidiendo «sí» | `PLAN_CONTENIDO.md` §6 |
+| 7 | **Orden interno de los A:** 02, 03 (corpus `cpython` ya indexado), 12, 14, 18, 22, 26, 27, 28, 30, 15 | Ledger 37.6 |
+| 8 | **Exención «con código»:** exentos con razón escrita track18, 19, 22, 23, 26, 27 y 30; track16, 17, 20, 21, 28 y 29 deben llegar a ≥ 3 con código por skill en su lote de 37.6 | `scripts/metas_catalogo.json` (`ejecucion_exenta`) |
+| 9 | **Reservadas (+821):** se retoman ya desde las 986 escritas, en el orden del README de `reservadas_37_24/` (265 menores → 188 graves → 373 sin revisar → 54 sin escribir), una certificación por lote y en paralelo a 37.6. La bandera del pool se enciende **por certificación** al llegar a 2 × L (ADR-97 #6) | Ledger 37.24 |
+| 10 | **Resembrar los ids** de las 278 preguntas reescritas en sitio (#377): id nuevo; el historial FSRS de esas preguntas se pierde, aceptado mientras no haya alumnos reales con historial. Trabajo de backend (S1) | Ledger 39.48 (nueva) |
+| 11 | **37.15:** se indexa primero la fuente de las preguntas de certificación; el resto, después | Ledger 37.15 |
+| 12 | **Modelos exactos (cierra H.57), por delegación:** «Sonnet» = `claude-sonnet-5-5`; «Haiku» = `claude-haiku-5-5` (el que usaron G1 y el piloto de lecciones). Fable y Opus siguen vetados. Las menciones «Sonnet 5» y «Haiku 4.5» en documentos anteriores son históricas y se leen como estos ids | `CLAUDE.md` «Modelos»; `PROTOCOLO_VERIFICACION.md` §2 |
+| 13 | **Corpus en el setup script del entorno (H.50):** sí. Es una acción del dueño en los ajustes del entorno; la sesión no la puede ejecutar. Hasta entonces, cada sesión descarga `corpus/` | Ledger H.50 |
+| 14 | **Procedencia del modelo:** roles («escritor», «revisor 1», «auditor») con el mapeo fuera del repo, como hasta ahora | — |
+| 15 | **Longitud de examen de AZ-900, AI-901 y DP-900, por delegación: 50**, punto medio del rango «40-60 questions» que Microsoft publica como típico (`learn.microsoft.com/en-us/credentials/support/exam-duration-exam-experience`, leído el 2026-11-06). Solo en `metas_catalogo.json`, para que el banco reservado deje de salir «pendiente» (2 × 50 = 100 por certificación). **No** entra en `tracks.json`: encender el simulacro cronometrado de Microsoft en la app es producto (37.19) y lo decide el dueño aparte | `scripts/metas_catalogo.json`; fila 37.1 |
+| 16 | **Temarios que faltan (37.1):** track22 y track23 completan su temario antes de entrar en 37.6; los demás (39, 47, 54, 55, 56) cuando les toque en 37.8 | Ledger 37.1 |
+| 17 | **Deuda de calidad en lo publicado:** 37.17 (~480 ejecutables), 39.43 (~150 coletillas) y 39.33 (claves sospechosas) se trabajan **intercalados**: un lote de limpieza por cada track de 37.6 | Ledger 37.17, 39.43; `PLAN_CONTENIDO.md` §5 |
+| 18 | **Rama del piloto Haiku:** se integra solo su documentación (§11–§12 de `AUDITORIA_CONTENIDO_2026-10-31.md`, `piloto_lecciones/out/medicion.json` y `medir.py`) como registro; el resto de la rama no se fusiona. **Motor único** (ADR-59 #5): la sesión coordinadora | Este PR |
+
+**Lo que esta aceptación NO decide:** nada fuera del plan de contenido (ADR-97 «NO decide» sigue igual), ni
+el precio en dólares de los tokens (sigue sin medir), ni encender en producción el simulacro de Microsoft.
+
+**Consecuencias.** `CLAUDE.md` (lista de ADR y tabla de modelos), `PROTOCOLO_VERIFICACION.md` §2,
+`PLAN_CONTENIDO.md` §2, §5, §6 y §7, `scripts/metas_catalogo.json`, y el ledger (37.1, 37.6, 37.15, 37.17,
+37.24, 39.43, 39.47, 39.48, H.50, H.57). Para hacer sitio en el ledger (tope de 60 KB) se archivan en
+`LEDGER_HISTORY.md` §D las filas DONE 53.0–53.8 y las decididas H.16, H.62, H.64 y H.65.
+
+**Enmienda del 2026-11-06 (carriles de contenido; ADR-59 #5 y ADR-99 #18).** Autorizada por el dueño
+en chat el 2026-11-06, vía la sesión «Progreso del proyecto y oportunidades de mercado» (el dueño le
+escribió: «autoriza a la sesión … toma todas las decisiones tú»; su respuesta, con cambios, es lo que
+sigue). **Que el dueño la ratifique al fusionar este PR.** No es una firma en el repo.
+
+1. **Motor único enmendado:** un coordinador (la sesión «Plan exhaustivo de contenido») y carriles de
+   autoría con ficheros disjuntos. Las fusiones siguen siendo de una en una y del dueño (ADR-45).
+2. **Escalonado.** Se crean primero **solo** el carril 1 (Contenido · Certificaciones y reservadas) y
+   el 2 (Contenido · Python y datos). No hay más de 2 carriles a la vez hasta que el coordinador haya
+   cerrado un lote por carril e informado: tokens por pregunta integrada medidos y si algún carril
+   chocó con el límite semanal de la cuenta. Los carriles 3 (Web, backend y NoSQL), 4 (Nube y DevOps)
+   y 5 (Sistemas, seguridad e IA, con el piloto de lecciones largas) se crean después, cada uno con
+   su aviso.
+3. **Topes.** Se mantienen los de ADR-99 #6 (un track por encima de 60 M de tokens, o más de 3 de 10
+   con `blocker`/`major`, para y vuelve al dueño). Si **cualquier** carril recibe el límite semanal
+   de la cuenta, se pausan **todos** y el coordinador informa; no se reanuda en bucle.
+4. **Fuera del «100 %»:** fusionar PR, banderas de producción, lotes B y C sin «sí» del dueño,
+   esquema y pantalla de la lección larga, resembrar los 278 ids, track24/25 y los 19 tracks nuevos.
+5. **Carriles:** modelos de `CLAUDE.md` (escribe y revisa Sonnet, lecturas Haiku; nunca Fable ni
+   Opus 4.x); ninguna sesión de carril toca el ledger, las cifras compartidas ni producción; ningún
+   carril abre un PR fusionable sin la puerta §7. Si algo no encaja, el carril para y consulta al
+   coordinador, y este al dueño.
+6. **Lo que choca y queda abierto para el dueño:** la regla 5 y el hook de push. `check_docs.py`
+   exige que las cifras de preguntas, skills, lecciones y términos del ledger (fila «Contenido»), de
+   `ARCHITECTURE.md`, de `CATALOGO_MAESTRO.md` §1 y de `frontend/src/lib/catalog.ts` coincidan con el
+   banco, y el hook las comprueba cada vez que cambia `content/`. Un carril que añada preguntas no
+   puede empujar sin esas cifras (y `--no-verify` está prohibido). Propuesta del coordinador, **sin
+   aplicar hasta que el dueño la ratifique**: el carril cambia solo esos números (no el estado de
+   ninguna fila del ledger, ni STATUS, CHANGELOG ni PLAN_CONTENIDO) con el resultado de
+   `scripts/project_snapshot.py`, y tras cada fusión del dueño el siguiente PR fusiona `master` y
+   regenera esas cifras. Mientras no se ratifique, cada carril prepara su lote en local y avisa al
+   coordinador antes de empujar.
+
+**Corrección de la misma fecha (16:09 UTC).** El dueño escribió en el chat de esa sesión «autoriza todo
+completo» (15:59 UTC) y la sesión sustituyó el punto 2 (escalonado): **los cinco carriles quedan
+autorizados**, y se crearon el 3, el 4 y el 5 a las 16:12. Se mantiene todo lo demás de la enmienda:
+topes, pausa de todos los carriles ante el límite semanal, lo que queda fuera del «100 %» y la regla de que
+«autoriza todo completo» **no** incluye fusionar a `master` (ADR-45) ni los lotes B y C, que siguen
+pidiendo el «sí» explícito del dueño (ADR-99 #6). Por eso cada carril solo tiene autorizados sus tracks
+de nivel A.
+
+**«Sí» del dueño a los lotes B y C (2026-11-06, en el chat de la sesión coordinadora).** El dueño escribió
+«da el sí a los lotes B y C». Cumple la condición de ADR-99 #6: quedan autorizados los tracks de nivel B
+(19, 23) y de nivel C (20, 21, 16, 29, 05, 04, 17, 13, 06, 07) con los mismos topes (60 M de tokens por
+track, regla de 3 de 10, pausa de todos los carriles ante el límite semanal). Con esto, los 24 tracks
+construidos y las 11 certificaciones entran en el «100 %», salvo lo que sigue fuera del punto 4 de la
+enmienda: fusionar PR, banderas de producción, esquema y pantalla de la lección larga, resembrar los 278
+ids y track24/25 y los 19 tracks nuevos. **No cambia el ritmo:** el coordinador escalona los carriles y
+ningún carril empieza un track nuevo sin su orden hasta medir el coste por pregunta (límite de uso de 5 h
+del mismo día).
+
+**Ratificación del punto 6 de la enmienda (2026-11-06, en el chat de la sesión coordinadora).** El dueño
+escribió «autoriza que cada carril cambie las cifras». Queda resuelto el choque con el hook de push: cada
+carril cambia, en su PR de contenido, **solo los números** que `check_docs.py` exige en el ledger (fila
+«Contenido»), `ARCHITECTURE.md`, `CATALOGO_MAESTRO.md` §1 y `frontend/src/lib/catalog.ts`, con el resultado
+de `scripts/project_snapshot.py`. No cambia el texto ni el estado de ninguna fila, ni `STATUS.md`,
+`CHANGELOG.md` ni `PLAN_CONTENIDO.md`, que siguen siendo del coordinador. **Riesgo que se asume y cómo se
+cubre:** dos PR con el mismo delta desde la misma base no chocan al fusionarse (editan igual las mismas
+líneas) pero dejarían `master` con un total equivocado; el dueño fusiona de uno en uno, tras cada fusión el
+siguiente PR regenera sus números con `master` dentro, y la coordinadora comprueba `check_docs.py` sobre
+master más ese PR antes de dar el visto bueno. Sin runner de CI (H.66), esa comprobación es la única red.
+
+**Repetición del piloto de lecciones largas (2026-11-06, en el chat de la sesión coordinadora).** Tras el
+informe del primer piloto con Sonnet (4 de 10, regla de parada superada), el dueño escribió «repite el piloto
+de lecciones largas con el diseño corregido». Se ejecuta una vez más, con el criterio, el tope de 8 M de
+tokens y el diseño fijados **antes de correr** en `PLAN_CONTENIDO.md` §5.5. El veredicto se mide sobre la
+lección antes de corrector, igual que en la primera vuelta. Esto no firma ni cambia ADR-92: la lección larga
+entra en el calendario solo si este piloto pasa.
+---
+
+## ADR-100 — Las rutas de script exigen HMAC en todos los entornos; la clave en claro `X-Admin-Key` ya no se acepta (DUEÑO, 2026-11-02; enmienda ADR-39)
+
+**Contexto:** la ADR-39 dejó `X-Admin-Key` (`CONTENT_ADMIN_KEY`) «donde ya está» —las rutas de ingesta y métricas que usa un
+script sin sesión: `content.py`, `push.py`, `analytics.py`— y no la extendió al panel. Esa clave en claro se aceptaba **en
+todos los entornos, producción incluida** (comparación en tiempo constante desde P0-B, pero un secreto compartido de vida larga
+que viaja tal cual en cada petición). `core/admin_auth.py` tenía además una vía HMAC que ninguna ruta usaba, y su firma cubría solo
+método y ruta. `docs/WHETZY2036_OLEADA1.md` dejó la decisión pendiente: «decidir si producción exige HMAC». La auditoría de
+seguridad de 2026-11 (H2) la volvió a levantar.
+
+**Decisión (autorización del dueño, 2026-11-02):** esas diez rutas exigen una petición **firmada con HMAC-SHA256** en todos los
+entornos. `X-Admin-Key` no abre nada en ninguna ruta: si llega, 401 y un registro sin la clave. La firma cubre
+`timestamp.nonce.MÉTODO.ruta.query.sha256(cuerpo)` (antes, solo método y ruta), con ventana de ±5 min y nonce de un solo uso.
+La herramienta es `scripts/admin_request.py` (lee `CONTENT_ADMIN_KEY` del entorno). El panel `/admin` sigue autenticándose solo con JWT
+(ADR-39 en esa parte, intacta).
+
+**Consecuencias:**
+- **Rotura para cualquier llamante externo.** Cualquier job o `curl` que use `X-Admin-Key` contra esas rutas recibirá 401 al desplegar.
+  En el repo no hay ninguno; **fuera del repo no se puede ver** (cron de Railway, scripts locales). Hay que comprobarlo antes de fusionar.
+- Residual conocido: el registro de nonces vive en la memoria de cada proceso (hay 2 workers de gunicorn); una petición firmada
+  capturada podría repetirse una vez por proceso dentro de los 5 minutos. Cerrarlo pide un almacén compartido (tabla o Redis).
+
+**Alternativas descartadas:** mantener la clave en claro fuera de producción (deja una vía menos segura y fue lo que se pidió quitar);
+un JWT de servicio con `role=owner` para los scripts (la ADR-39 lo prevé para métricas, pero exige emisión y caducidad que hoy no existen).

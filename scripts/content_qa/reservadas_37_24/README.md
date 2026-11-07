@@ -93,3 +93,39 @@ revisor adversario Sonnet nuevo. Entra al banco solo si la re-revisión deja com
 - Las graves que quedan van a una segunda ronda junto con MLA-C01.
 
 El flag sigue apagado: ninguna certificación llega aún a 2 × su examen.
+
+## 2026-11-07: reconstrucción de fragmentos y primer lote de MLA-C01 (carril 1, ADR-99 #9)
+
+Los `wip/G*.json` no se pueden reintegrar tal cual (sin campo `fragment`, sin `frag/` ni `pack/`, y
+faltan `urls_existing.json` y `urls_aws.json`, que `frags.py` leía). Los ids de fragmento (`sk430101-r2`)
+dependían de ese orden y no son reproducibles. Método nuevo, en `rebuild/`, **reproducible con lo que
+hay en el repo más la red** (las rutas `S = ...` del principio de cada script apuntan al scratchpad de
+la sesión: cámbialas):
+
+1. `01_candidatas_y_piloto.py [N]`: candidatas = filas de `wip/` cuyo enunciado EN no está ya en
+   `reservadas_*.json` de la certificación (comparación por texto: **los ids reservados se numeran en
+   secuencia al integrar, no por slot**; cruzar por `(skill, slot)` da un resultado falso). Clasifica
+   cada una (menor / grave / descartada). Páginas = las `docs.aws.amazon.com` que ya citan las
+   preguntas de práctica de la skill (`source`), descargadas con curl; vecinas = TF-IDF
+   (1-2 gramas) sobre las 12 certificaciones (práctica y reservadas).
+2. `02_paquetes_por_skill.py sk1,sk2,...`: un paquete por skill (páginas, preguntas de la skill,
+   candidatas con sus vecinas) para los agentes agrupados.
+3. `wf_agrupado.js` (Workflow): por skill, escritor → juez de gemelas → reescritor de gemelas →
+   revisor adversario → corrector → re-revisor. Todo `claude-sonnet-5-5`. El escritor corrige el
+   candidato o, si su hecho ya está cubierto, escribe uno nuevo sobre otro hecho de las páginas.
+   (`wf_piloto_por_pregunta.js`: la variante de un agente por pregunta, 3× más cara.)
+4. `03_puerta.py salida.json`: opciones 4 + 4, cita `fragment` **literal** dentro del texto
+   descargado de la página, ningún campo publicado copia más de 8 palabras seguidas de las páginas,
+   la correcta no es la única más larga ni la única más corta (ES y EN), sin coletilla ni opción de una
+   palabra. Mutada en rojo (cita alterada, copia literal, correcta la más corta).
+5. `04_integrar.py`: asigna el siguiente `qSKILL_rNNN`, coloca la correcta por hash del id (0-3),
+   escribe `reservadas_<módulo>.json` ordenado por hash y toma `source` del formato `AWS — título (url)`.
+
+**Cifras del lote (2026-11-07), MLA-C01, 35 reservadas nuevas (3 → 38 de 130):**
+piloto de 10 (un agente por pregunta, 3,06 M tokens, 306 k por candidata) + 25 agrupadas por skill
+(6 skills; 3,55 M tokens, 142 k por candidata) + re-revisión del piloto (0,24 M). 19 corregidas y 16
+nuevas (el escritor vio el hecho ya cubierto en el banco). Defectos del revisor antes del corrector
+(piloto + lote): 7 major, 41 minor; tras el corrector y la re-revisión: 3 major (dos corregidos a mano
+después: una copia de 9 palabras y una correcta la más corta; el tercero es una cita sin sujeto porque
+la página de Glue pone el término en un encabezado aparte) y 36 minor. Citas literales: 35 de 35.
+Quedan en MLA-C01 64 candidatas con solo menores y 28 con defecto grave.

@@ -1,0 +1,301 @@
+{
+ "skill_id": "sk150105",
+ "questions": [
+  {
+   "id": "q150105001",
+   "skill_id": "sk150105",
+   "type": "mcq",
+   "difficulty_tier": "easy",
+   "question_es": "En un directorio sin ningún archivo `.zzz`, ejecutas `echo *.zzz` con la configuración habitual de Bash. ¿Qué imprime?",
+   "question_en": "In a directory with no `.zzz` files, you run `echo *.zzz` with Bash's usual settings. What does it print?",
+   "options_es": [
+    "Una línea vacía",
+    "`*.zzz`",
+    "Un error de «No such file»",
+    "`zzz`"
+   ],
+   "options_en": [
+    "An empty line",
+    "`*.zzz`",
+    "A \"No such file\" error",
+    "`zzz`"
+   ],
+   "correct_index": 1,
+   "correct_answer_es": null,
+   "correct_answer_en": null,
+   "explanation_es": "Si el patrón no encuentra coincidencias y `nullglob` está desactivada, Bash deja la palabra tal cual y `echo` la imprime.",
+   "explanation_en": "When a pattern matches nothing and `nullglob` is off, Bash leaves the word as written and `echo` prints it.",
+   "fid": "bashman:Filename-Expansion",
+   "quote": "",
+   "check": {
+    "script": "touch a.txt; echo *.zzz",
+    "expected": "*.zzz"
+   }
+  },
+  {
+   "id": "q150105002",
+   "skill_id": "sk150105",
+   "type": "mcq",
+   "difficulty_tier": "easy",
+   "question_es": "Existen `file1.txt`, `file2.txt` y `file10.txt`. ¿Qué patrón selecciona solo los dos primeros?",
+   "question_en": "The files `file1.txt`, `file2.txt` and `file10.txt` exist. Which pattern selects only the first two?",
+   "options_es": [
+    "`file*.txt`",
+    "`file??.txt`",
+    "`file?.txt`",
+    "`file[1-10].txt`"
+   ],
+   "options_en": [
+    "`file*.txt`",
+    "`file??.txt`",
+    "`file?.txt`",
+    "`file[1-10].txt`"
+   ],
+   "correct_index": 2,
+   "correct_answer_es": null,
+   "correct_answer_en": null,
+   "explanation_es": "`?` representa exactamente un carácter, así que `file10.txt` (dos caracteres entre `file` y `.txt`) queda fuera.",
+   "explanation_en": "`?` stands for exactly one character, so `file10.txt` (two characters between `file` and `.txt`) is left out.",
+   "fid": "bashman:Pattern-Matching",
+   "quote": "Matches any single character.",
+   "check": {
+    "script": "touch file1.txt file2.txt file10.txt; echo file?.txt",
+    "expected": "file1.txt file2.txt"
+   }
+  },
+  {
+   "id": "q150105003",
+   "skill_id": "sk150105",
+   "type": "mcq",
+   "difficulty_tier": "medium",
+   "question_es": "Quieres listar los archivos visibles cuyo nombre NO empieza por un dígito. ¿Qué patrón sirve?",
+   "question_en": "You want to list visible files whose name does NOT start with a digit. Which pattern works?",
+   "options_es": [
+    "`[!0-9]*`",
+    "`[^0-9]?`",
+    "`!([0-9])*`",
+    "`[0-9!]*`"
+   ],
+   "options_en": [
+    "`[!0-9]*`",
+    "`[^0-9]?`",
+    "`!([0-9])*`",
+    "`[0-9!]*`"
+   ],
+   "correct_index": 0,
+   "correct_answer_es": null,
+   "correct_answer_en": null,
+   "explanation_es": "Un `!` justo después de `[` niega el conjunto: `[!0-9]` es cualquier carácter que no sea dígito y `*` completa el resto del nombre.",
+   "explanation_en": "A `!` right after `[` negates the set: `[!0-9]` is any non-digit character and `*` covers the rest of the name.",
+   "fid": "bashman:Pattern-Matching",
+   "quote": "If the first character following the",
+   "check": {
+    "script": "touch 1a b2 c; echo [!0-9]*",
+    "expected": "b2 c"
+   }
+  },
+  {
+   "id": "q150105004",
+   "skill_id": "sk150105",
+   "type": "mcq",
+   "difficulty_tier": "medium",
+   "question_es": "Necesitas que `*` también devuelva archivos ocultos como `.env` en la sesión actual. ¿Qué haces?",
+   "question_en": "You need `*` to also return hidden files like `.env` in the current session. What do you do?",
+   "options_es": [
+    "Ejecutar `shopt -s globstar`",
+    "Ejecutar `shopt -s nocaseglob`",
+    "Ejecutar `shopt -s failglob`",
+    "Ejecutar `shopt -s dotglob`"
+   ],
+   "options_en": [
+    "Run `shopt -s globstar`",
+    "Run `shopt -s nocaseglob`",
+    "Run `shopt -s failglob`",
+    "Run `shopt -s dotglob`"
+   ],
+   "correct_index": 3,
+   "correct_answer_es": null,
+   "correct_answer_en": null,
+   "explanation_es": "`dotglob` hace que los nombres que empiezan por punto entren en el conjunto de candidatos sin escribir el punto en el patrón.",
+   "explanation_en": "`dotglob` puts names starting with a dot into the candidate set without typing the dot in the pattern.",
+   "fid": "bashman:Filename-Expansion",
+   "quote": "must be matched explicitly, unless the shell option dotglob is set.",
+   "check": {
+    "script": "touch .a b; shopt -s dotglob; echo *",
+    "expected": ".a b"
+   }
+  },
+  {
+   "id": "q150105005",
+   "skill_id": "sk150105",
+   "type": "true_false",
+   "difficulty_tier": "easy",
+   "question_es": "`echo x{a,b}` imprime `xa xb` aunque no exista ningún archivo con esos nombres.",
+   "question_en": "`echo x{a,b}` prints `xa xb` even when no files with those names exist.",
+   "options_es": [
+    "Verdadero",
+    "Falso"
+   ],
+   "options_en": [
+    "True",
+    "False"
+   ],
+   "correct_index": 0,
+   "correct_answer_es": null,
+   "correct_answer_en": null,
+   "explanation_es": "La expansión de llaves es puramente textual: genera cadenas sin consultar el sistema de archivos.",
+   "explanation_en": "Brace expansion is purely textual: it generates strings without looking at the filesystem.",
+   "fid": "bashman:Brace-Expansion",
+   "quote": "but the filenames generated need not exist.",
+   "check": {
+    "script": "echo x{a,b}",
+    "expected": "xa xb"
+   }
+  },
+  {
+   "id": "q150105006",
+   "skill_id": "sk150105",
+   "type": "true_false",
+   "difficulty_tier": "medium",
+   "question_es": "En un directorio con `.h` y `v`, `echo *` imprime `.h v`, porque `*` coincide con cualquier cadena.",
+   "question_en": "In a directory containing `.h` and `v`, `echo *` prints `.h v`, because `*` matches any string.",
+   "options_es": [
+    "Verdadero",
+    "Falso"
+   ],
+   "options_en": [
+    "True",
+    "False"
+   ],
+   "correct_index": 1,
+   "correct_answer_es": null,
+   "correct_answer_en": null,
+   "explanation_es": "Un punto inicial debe escribirse en el patrón (salvo `dotglob`), así que `*` solo devuelve `v`.",
+   "explanation_en": "A leading dot has to be written in the pattern (unless `dotglob` is set), so `*` returns only `v`.",
+   "fid": "bashman:Filename-Expansion",
+   "quote": "must be matched explicitly, unless the shell option dotglob is set.",
+   "check": {
+    "script": "touch .h v; echo *",
+    "expected": "v"
+   }
+  },
+  {
+   "id": "q150105007",
+   "skill_id": "sk150105",
+   "type": "fill_blank",
+   "difficulty_tier": "easy",
+   "question_es": "Quieres que un patrón sin coincidencias desaparezca de la línea de comandos en lugar de quedarse escrito: `shopt -s ___`.",
+   "question_en": "You want a pattern with no matches to vanish from the command line instead of staying as typed: `shopt -s ___`.",
+   "options_es": null,
+   "options_en": null,
+   "correct_index": null,
+   "correct_answer_es": "nullglob",
+   "correct_answer_en": "nullglob",
+   "explanation_es": "Con `nullglob` activa, un patrón sin coincidencias se elimina; así `set -- *.zzz` deja cero argumentos.",
+   "explanation_en": "With `nullglob` on, a pattern with no matches is removed, so `set -- *.zzz` leaves zero arguments.",
+   "fid": "bashman:Filename-Expansion",
+   "quote": "If the nullglob option is set, and no matches are found, the word",
+   "check": {
+    "script": "shopt -s {ANS}; set -- *.zzz; echo $#",
+    "expected": "0"
+   }
+  },
+  {
+   "id": "q150105008",
+   "skill_id": "sk150105",
+   "type": "fill_blank",
+   "difficulty_tier": "medium",
+   "question_es": "Para generar `img01 img02 img03` con ceros a la izquierda: `echo img{___}`.",
+   "question_en": "To generate `img01 img02 img03` with leading zeros: `echo img{___}`.",
+   "options_es": null,
+   "options_en": null,
+   "correct_index": null,
+   "correct_answer_es": "01..03",
+   "correct_answer_en": "01..03",
+   "explanation_es": "Si un extremo de la secuencia empieza por cero, todos los términos se rellenan con ceros al mismo ancho.",
+   "explanation_en": "If an endpoint of the sequence starts with a zero, every term is zero-padded to the same width.",
+   "fid": "bashman:Brace-Expansion",
+   "quote": "each generated term will contain the same number of digits,",
+   "check": {
+    "script": "echo img{{ANS}}",
+    "expected": "img01 img02 img03"
+   }
+  },
+  {
+   "id": "q150105009",
+   "skill_id": "sk150105",
+   "type": "code_output",
+   "difficulty_tier": "hard",
+   "question_es": "En un directorio vacío (`LC_ALL=C`) se ejecuta `touch a1 b2 .c3 A4; echo *`. ¿Qué imprime?",
+   "question_en": "In an empty directory (`LC_ALL=C`) you run `touch a1 b2 .c3 A4; echo *`. What is printed?",
+   "options_es": [
+    "`a1 b2 A4`",
+    "`.c3 A4 a1 b2`",
+    "`A4 a1 b2 .c3`",
+    "`A4 a1 b2`"
+   ],
+   "options_en": [
+    "`a1 b2 A4`",
+    "`.c3 A4 a1 b2`",
+    "`A4 a1 b2 .c3`",
+    "`A4 a1 b2`"
+   ],
+   "correct_index": 3,
+   "correct_answer_es": null,
+   "correct_answer_en": null,
+   "explanation_es": "La lista sale ordenada y en la configuración C las mayúsculas van antes que las minúsculas; `.c3` queda fuera por empezar por punto.",
+   "explanation_en": "The list comes out sorted, and in the C setting uppercase sorts before lowercase; `.c3` is excluded because it starts with a dot.",
+   "fid": "bashman:Filename-Expansion",
+   "quote": "",
+   "check": {
+    "script": "touch a1 b2 .c3 A4; echo *",
+    "expected": "A4 a1 b2"
+   }
+  },
+  {
+   "id": "q150105010",
+   "skill_id": "sk150105",
+   "type": "code_output",
+   "difficulty_tier": "hard",
+   "question_es": "Se ejecuta `touch f1 f2 f3 f10; echo f[1-2]*`. ¿Qué imprime?",
+   "question_en": "You run `touch f1 f2 f3 f10; echo f[1-2]*`. What is printed?",
+   "options_es": [
+    "`f1 f2`",
+    "`f1 f10 f2`",
+    "`f1 f2 f10`",
+    "`f1 f10 f2 f3`"
+   ],
+   "options_en": [
+    "`f1 f2`",
+    "`f1 f10 f2`",
+    "`f1 f2 f10`",
+    "`f1 f10 f2 f3`"
+   ],
+   "correct_index": 1,
+   "correct_answer_es": null,
+   "correct_answer_en": null,
+   "explanation_es": "`[1-2]` es un solo carácter y `*` admite cualquier resto, así que entra `f10`; el orden es alfabético, no numérico.",
+   "explanation_en": "`[1-2]` is a single character and `*` accepts any remainder, so `f10` matches; the order is alphabetical, not numeric.",
+   "fid": "bashman:Pattern-Matching",
+   "quote": "",
+   "check": {
+    "script": "touch f1 f2 f3 f10; echo f[1-2]*",
+    "expected": "f1 f10 f2"
+   }
+  }
+ ],
+ "lesson": {
+  "title_es": "Comodines: el shell expande antes de ejecutar",
+  "title_en": "Wildcards: the shell expands before running",
+  "body_es": "Cuando escribes un comando, Bash revisa cada palabra sin comillas en busca de `*`, `?` y `[`. Si aparece alguno, la palabra se trata como un patrón y se reemplaza por la lista ordenada de nombres de archivo que coinciden. El programa nunca ve el comodín: recibe ya los nombres. Así, `*.txt` se convierte en todos los archivos acabados en `.txt`.\n\n`*` representa cualquier cadena, `?` exactamente un carácter y `[...]` uno solo de los caracteres del conjunto o rango; con `[!...]` se niega. Los nombres que empiezan por punto no entran salvo que escribas el punto o actives `dotglob`. Si nada coincide, el patrón se queda tal cual, y por eso `echo *.zzz` imprime `*.zzz`.\n\nNo confundas esto con las llaves: `{a,b}` genera texto aunque los archivos no existan, mientras que los comodines solo devuelven nombres que ya están en el disco. Un consejo práctico: antes de borrar con `rm *.log`, ejecuta primero `echo *.log` para ver exactamente qué archivos se van a afectar. Así evitas sorpresas con patrones demasiado amplios.",
+  "body_en": "When you type a command, Bash scans every unquoted word for `*`, `?` and `[`. If one appears, the word is treated as a pattern and replaced by the sorted list of matching filenames. The program never sees the wildcard: it receives the names already. So `*.txt` becomes every file ending in `.txt`.\n\n`*` stands for any string, `?` for exactly one character, and `[...]` for a single character from a set or range; `[!...]` negates it. Names starting with a dot are skipped unless you type the dot or enable `dotglob`. If nothing matches, the pattern stays as written, which is why `echo *.zzz` prints `*.zzz`.\n\nDo not mix this up with braces: `{a,b}` generates text even when the files do not exist, whereas wildcards only return names that are already on disk. A practical tip: before deleting with `rm *.log`, run `echo *.log` first to see exactly which files will be affected, since the shell does the matching, not the command.",
+  "example_code": "touch notes.txt todo.txt a.md .env\necho *.txt\necho ?.md\necho [!n]*\necho *.zzz",
+  "example_output": "notes.txt todo.txt\na.md\na.md todo.txt\n*.zzz"
+ },
+ "term": {
+  "term_es": "Globbing",
+  "term_en": "Globbing",
+  "definition_es": "Expansión de nombres de archivo por la que el shell reemplaza un patrón con `*`, `?` o `[...]` por la lista ordenada de archivos que coinciden.",
+  "definition_en": "Filename expansion in which the shell replaces a pattern containing `*`, `?` or `[...]` with the sorted list of matching files."
+ }
+}

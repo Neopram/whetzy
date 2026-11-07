@@ -1,0 +1,284 @@
+[
+  {
+    "id": "q120804mc001",
+    "skill_id": "sk120804",
+    "type": "multiple_choice",
+    "difficulty_tier": "easy",
+    "question_es": "¿Qué devuelve la función date() de SQLite?",
+    "question_en": "What does SQLite's date() function return?",
+    "options_es": [
+      "Un número real con el día juliano",
+      "Un entero con los segundos desde 1970",
+      "Texto con la fecha como DD/MM/YYYY",
+      "Texto con la fecha como YYYY-MM-DD"
+    ],
+    "options_en": [
+      "A real number with the Julian day",
+      "An integer count of seconds since 1970",
+      "Text holding the date as DD/MM/YYYY",
+      "Text holding the date as YYYY-MM-DD"
+    ],
+    "correct_index": 3,
+    "correct_answer_es": null,
+    "correct_answer_en": null,
+    "explanation_es": "date() devuelve la fecha como texto con el formato YYYY-MM-DD. El número real tienta porque julianday() sí lo devuelve, pero date() entrega una cadena.",
+    "explanation_en": "date() returns the date as text in the YYYY-MM-DD format. The real number is tempting because julianday() does return one, but date() gives a string.",
+    "source": "SQLite Documentation — https://www.sqlite.org/lang_datefunc.html",
+    "expected_time_ms": 20000,
+    "tags": [
+      "sqlite",
+      "date",
+      "texto"
+    ]
+  },
+  {
+    "id": "q120804mc002",
+    "skill_id": "sk120804",
+    "type": "multiple_choice",
+    "difficulty_tier": "medium",
+    "question_es": "¿Cómo trata SQLite los valores de fecha y hora?",
+    "question_en": "How does SQLite handle date and time values?",
+    "options_es": [
+      "Sin tipo propio: texto ISO-8601, juliano o marca Unix",
+      "Con un tipo DATE que solo admite fechas con formato válido",
+      "Solo como texto, y un número se rechaza al insertarlo",
+      "Como BLOB con la zona horaria en el valor"
+    ],
+    "options_en": [
+      "No own type: ISO-8601 text, Julian day or Unix time",
+      "With a DATE type that only accepts well-formed dates",
+      "Only as text, and a number is rejected on insert",
+      "As a BLOB with the time zone inside the value"
+    ],
+    "correct_index": 0,
+    "correct_answer_es": null,
+    "correct_answer_en": null,
+    "explanation_es": "SQLite no tiene un tipo de fecha y hora propio; admite tres representaciones guardadas en columnas normales. La opción del tipo DATE falla porque nada valida el formato al declarar la columna.",
+    "explanation_en": "SQLite has no dedicated date/time type; it accepts three representations kept in ordinary columns. The DATE-type option fails because nothing validates the format when the column is declared.",
+    "source": "SQLite Documentation — https://www.sqlite.org/lang_datefunc.html",
+    "expected_time_ms": 40000,
+    "tags": [
+      "sqlite",
+      "tipos",
+      "fechas"
+    ]
+  },
+  {
+    "id": "q120804mc003",
+    "skill_id": "sk120804",
+    "type": "multiple_choice",
+    "difficulty_tier": "medium",
+    "question_es": "¿En qué orden se aplican varios modificadores en una llamada a date()?",
+    "question_en": "In what order are several modifiers applied in a date() call?",
+    "options_es": [
+      "Todos a la vez sobre el valor original",
+      "De izquierda a derecha, y el orden importa",
+      "De derecha a izquierda, y el orden importa",
+      "Alfabéticamente por nombre, así que el orden da igual"
+    ],
+    "options_en": [
+      "All at once on the original value",
+      "Left to right, and the order matters",
+      "Right to left, and the order matters",
+      "Alphabetically by name, so the order does not matter"
+    ],
+    "correct_index": 1,
+    "correct_answer_es": null,
+    "correct_answer_en": null,
+    "explanation_es": "Cada modificador transforma el valor que tiene a su izquierda, así que 'start of month' antes o después de '+1 month' da fechas distintas. Aplicarlos todos a la vez sobre el original ignoraría ese encadenamiento.",
+    "explanation_en": "Each modifier transforms the value to its left, so 'start of month' before or after '+1 month' gives different dates. Applying all of them to the original at once would ignore that chaining.",
+    "source": "SQLite Documentation — https://www.sqlite.org/lang_datefunc.html",
+    "expected_time_ms": 45000,
+    "tags": [
+      "sqlite",
+      "modificadores",
+      "orden"
+    ]
+  },
+  {
+    "id": "q120804mc004",
+    "skill_id": "sk120804",
+    "type": "multiple_choice",
+    "difficulty_tier": "hard",
+    "question_es": "¿Qué devuelve SELECT date('2026-03-12', 'weekday 1'), si el 12 de marzo de 2026 es jueves?",
+    "question_en": "What does SELECT date('2026-03-12', 'weekday 1') return, if 12 March 2026 is a Thursday?",
+    "options_es": [
+      "2026-03-09, el lunes anterior",
+      "2026-03-12, sin cambios",
+      "2026-03-16, el lunes siguiente",
+      "2026-03-23, el segundo lunes siguiente"
+    ],
+    "options_en": [
+      "2026-03-09, the previous Monday",
+      "2026-03-12, unchanged",
+      "2026-03-16, the next Monday",
+      "2026-03-23, the second Monday"
+    ],
+    "correct_index": 2,
+    "correct_answer_es": null,
+    "correct_answer_en": null,
+    "explanation_es": "Con weekday N la fecha avanza hasta el siguiente día cuyo número es N, y el lunes es 1, así que se llega al 16. Retroceder al lunes 9 sería un valor negativo, que es otra cosa.",
+    "explanation_en": "With weekday N the date moves forward to the next day whose number is N, and Monday is 1, so it lands on the 16th. Going back to Monday the 9th would need a negative value, which is a different thing.",
+    "source": "SQLite Documentation — https://www.sqlite.org/lang_datefunc.html",
+    "expected_time_ms": 70000,
+    "tags": [
+      "sqlite",
+      "weekday",
+      "modificadores"
+    ]
+  },
+  {
+    "id": "q120804mc005",
+    "skill_id": "sk120804",
+    "type": "multiple_choice",
+    "difficulty_tier": "hard",
+    "question_es": "¿Qué diferencia hay entre julianday(x) y strftime('%J', x)?",
+    "question_en": "What is the difference between julianday(x) and strftime('%J', x)?",
+    "options_es": [
+      "Ninguna: las dos devuelven el mismo tipo y valor",
+      "julianday() da un número; strftime('%J') da su texto",
+      "julianday() da texto; strftime('%J') da un número",
+      "julianday() cuenta desde 1970; %J, desde el año -4713"
+    ],
+    "options_en": [
+      "None: both return the same type and value",
+      "julianday() gives a number; strftime('%J') gives text",
+      "julianday() gives text; strftime('%J') gives a number",
+      "julianday() counts from 1970; %J counts from the year -4713"
+    ],
+    "correct_index": 1,
+    "correct_answer_es": null,
+    "correct_answer_en": null,
+    "explanation_es": "julianday() entrega un valor numérico, mientras que su equivalente con strftime() entrega la representación en texto de ese número. Por eso restar dos resultados de julianday() es seguro y conviene no confiar en el texto de %J.",
+    "explanation_en": "julianday() gives a numeric value, while its strftime() equivalent gives the text representation of that number. That is why subtracting two julianday() results is safe and the %J text should not be relied on.",
+    "source": "SQLite Documentation — https://www.sqlite.org/lang_datefunc.html",
+    "expected_time_ms": 80000,
+    "tags": [
+      "sqlite",
+      "julianday",
+      "strftime"
+    ]
+  },
+  {
+    "id": "q120804tf001",
+    "skill_id": "sk120804",
+    "type": "true_false",
+    "difficulty_tier": "easy",
+    "question_es": "En un modificador como '+1.5 days', el valor NNN debe ser un entero: SQLite no admite decimales.",
+    "question_en": "In a modifier such as '+1.5 days', the NNN value must be an integer: SQLite does not accept decimals.",
+    "options_es": [
+      "Verdadero",
+      "Falso"
+    ],
+    "options_en": [
+      "True",
+      "False"
+    ],
+    "correct_index": 1,
+    "correct_answer_es": null,
+    "correct_answer_en": null,
+    "explanation_es": "Falso. NNN puede ser cualquier número de coma flotante, con prefijo '+' o '-' opcional, de modo que '+1.5 days' es válido y suma un día y medio.",
+    "explanation_en": "False. NNN can be any floating point number, with an optional '+' or '-' prefix, so '+1.5 days' is valid and adds a day and a half.",
+    "source": "SQLite Documentation — https://www.sqlite.org/lang_datefunc.html",
+    "expected_time_ms": 25000,
+    "tags": [
+      "sqlite",
+      "modificadores",
+      "dias"
+    ]
+  },
+  {
+    "id": "q120804sql001",
+    "skill_id": "sk120804",
+    "type": "sql_exec",
+    "difficulty_tier": "medium",
+    "question_es": "Completa el hueco para que la consulta devuelva los días entre el inicio y el fin de cada viaje.",
+    "question_en": "Fill in the blank so the query returns the days between the start and end of each trip.",
+    "options_es": null,
+    "options_en": null,
+    "correct_index": null,
+    "code_es": "CREATE TABLE trips(name TEXT, start TEXT, finish TEXT); INSERT INTO trips VALUES ('Alpha','2026-03-01','2026-03-11'),('Beta','2026-02-20','2026-03-02'); SELECT name, ___(finish) - julianday(start) AS days FROM trips ORDER BY name;",
+    "code_en": "CREATE TABLE trips(name TEXT, start TEXT, finish TEXT); INSERT INTO trips VALUES ('Alpha','2026-03-01','2026-03-11'),('Beta','2026-02-20','2026-03-02'); SELECT name, ___(finish) - julianday(start) AS days FROM trips ORDER BY name;",
+    "correct_answer_es": "name | days\n-----+-----\nAlpha | 10\nBeta | 10",
+    "correct_answer_en": "name | days\n-----+-----\nAlpha | 10\nBeta | 10",
+    "explanation_es": "julianday() convierte cada fecha en un número de días, y la resta da la duración aunque el periodo cruce de febrero a marzo. Restar las cadenas de texto directamente no daría días.",
+    "explanation_en": "julianday() turns each date into a number of days, and the subtraction gives the duration even when the period crosses from February into March. Subtracting the text strings directly would not give days.",
+    "source": "SQLite Documentation — https://www.sqlite.org/lang_datefunc.html",
+    "expected_time_ms": 70000,
+    "tags": [
+      "sqlite",
+      "julianday",
+      "diferencia"
+    ]
+  },
+  {
+    "id": "q120804sql002",
+    "skill_id": "sk120804",
+    "type": "sql_exec",
+    "difficulty_tier": "expert",
+    "question_es": "Completa el hueco con el desfase horario para que la fila 3 caiga en la misma hora UTC que las filas 1 y 2.",
+    "question_en": "Fill in the blank with the UTC offset so row 3 lands on the same UTC time as rows 1 and 2.",
+    "options_es": null,
+    "options_en": null,
+    "correct_index": null,
+    "code_es": "CREATE TABLE ev(id INTEGER, ts TEXT); INSERT INTO ev VALUES (1,'2026-04-01 06:30:00+02:00'),(2,'2026-04-01 00:30:00-04:00'),(3,'2026-03-31 23:30:00___'),(4,'2026-04-01 05:30:00Z'); SELECT datetime(ts) AS utc, COUNT(*) AS n FROM ev GROUP BY utc ORDER BY utc;",
+    "code_en": "CREATE TABLE ev(id INTEGER, ts TEXT); INSERT INTO ev VALUES (1,'2026-04-01 06:30:00+02:00'),(2,'2026-04-01 00:30:00-04:00'),(3,'2026-03-31 23:30:00___'),(4,'2026-04-01 05:30:00Z'); SELECT datetime(ts) AS utc, COUNT(*) AS n FROM ev GROUP BY utc ORDER BY utc;",
+    "correct_answer_es": "utc | n\n----+--\n2026-04-01 04:30:00 | 3\n2026-04-01 05:30:00 | 1",
+    "correct_answer_en": "utc | n\n----+--\n2026-04-01 04:30:00 | 3\n2026-04-01 05:30:00 | 1",
+    "explanation_es": "El sufijo horario se resta de la hora indicada para obtener UTC, así que 23:30 con -05:00 pasa a las 04:30 del día siguiente, igual que las filas 1 y 2. Con +05:00 saldría a las 18:30 del mismo día y no coincidiría.",
+    "explanation_en": "The time zone suffix is subtracted from the stated time to get UTC, so 23:30 with -05:00 becomes 04:30 the next day, like rows 1 and 2. With +05:00 it would give 18:30 the same day and not match.",
+    "source": "SQLite Documentation — https://www.sqlite.org/lang_datefunc.html",
+    "expected_time_ms": 100000,
+    "tags": [
+      "sqlite",
+      "zona-horaria",
+      "datetime"
+    ]
+  },
+  {
+    "id": "q120804sql003",
+    "skill_id": "sk120804",
+    "type": "sql_exec",
+    "difficulty_tier": "hard",
+    "question_es": "Completa el hueco con el código de strftime que da el día de la semana con lunes igual a 1, para sumar las ventas por día de la semana.",
+    "question_en": "Fill in the blank with the strftime code that gives the weekday with Monday equal to 1, so the query adds up sales by weekday.",
+    "options_es": null,
+    "options_en": null,
+    "correct_index": null,
+    "code_es": "CREATE TABLE sales(d TEXT, amount INTEGER); INSERT INTO sales VALUES ('2026-03-15',100),('2026-03-16',50),('2026-03-22',70); SELECT strftime('___', d) AS dow, SUM(amount) AS total FROM sales GROUP BY dow ORDER BY dow;",
+    "code_en": "CREATE TABLE sales(d TEXT, amount INTEGER); INSERT INTO sales VALUES ('2026-03-15',100),('2026-03-16',50),('2026-03-22',70); SELECT strftime('___', d) AS dow, SUM(amount) AS total FROM sales GROUP BY dow ORDER BY dow;",
+    "correct_answer_es": "dow | total\n----+------\n1 | 50\n7 | 170",
+    "correct_answer_en": "dow | total\n----+------\n1 | 50\n7 | 170",
+    "explanation_es": "%u da el día de la semana de 1 a 7 con lunes igual a 1, así que los dos domingos suman 170 bajo el valor 7. Con %w el domingo valdría 0 y aparecería primero en el resultado.",
+    "explanation_en": "%u gives the weekday from 1 to 7 with Monday equal to 1, so the two Sundays add up to 170 under the value 7. With %w Sunday would be 0 and would appear first in the result.",
+    "source": "SQLite Documentation — https://www.sqlite.org/lang_datefunc.html",
+    "expected_time_ms": 80000,
+    "tags": [
+      "sqlite",
+      "strftime",
+      "group-by"
+    ]
+  },
+  {
+    "id": "q120804fb001",
+    "skill_id": "sk120804",
+    "type": "fill_blank",
+    "difficulty_tier": "medium",
+    "question_es": "Completa: el modificador ___ interpreta un número como día juliano o como marca Unix según su magnitud.",
+    "question_en": "Complete: the ___ modifier reads a number as a Julian day or as a Unix timestamp depending on its magnitude.",
+    "options_es": null,
+    "options_en": null,
+    "correct_index": null,
+    "correct_answer_es": "auto",
+    "correct_answer_en": "auto",
+    "explanation_es": "auto elige el formato según el tamaño del número: entre 0 y 5373484,5 es día juliano y por encima, marca Unix. El modificador unixepoch, en cambio, obliga a leer siempre una marca Unix.",
+    "explanation_en": "auto picks the format from the size of the number: between 0 and 5373484.5 it is a Julian day and beyond that, a Unix timestamp. The unixepoch modifier, by contrast, always forces a Unix timestamp.",
+    "source": "SQLite Documentation — https://www.sqlite.org/lang_datefunc.html",
+    "expected_time_ms": 35000,
+    "tags": [
+      "sqlite",
+      "modificadores",
+      "auto"
+    ]
+  }
+]

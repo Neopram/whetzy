@@ -48,6 +48,7 @@ FILLERS = (
     "in most cases", "in general", "in all scenarios",
 )
 
+# 2026-11-06 (39.47): track44, 45 y 46 a 0 y fuera de la tabla; deben seguir en 0.
 # Medido el 2026-09-26 tras reescribir track26, 28, 29 y 30 (0) y añadir la segunda familia
 # de coletillas (39.28); re-medido esa misma noche al añadir la tercera familia: las cifras
 # suben porque la guarda ahora ve más, no porque el banco empeorara. Solo baja.
@@ -62,9 +63,6 @@ BASELINE = {
     "track13_cybersecurity": 4,
     "track14_frontend": 232,
     "track16_algoritmos": 1,
-    "track44_azure_fundamentals": 32,  # 2026-10-31: relleno de plantilla reescrito en sitio (39.44, lotes 4 a 4c)
-    "track45_azure_ai": 39,  # 2026-10-31: ídem (39.44)
-    "track46_azure_data": 106,  # 2026-10-31: ídem (39.44)
 }
 
 
