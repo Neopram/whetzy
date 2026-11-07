@@ -152,19 +152,19 @@
    "skill_id": "sk150209",
    "type": "mcq",
    "difficulty_tier": "medium",
-   "question_es": "Lanzas un script de copia de seguridad por SSH y vas a cerrar la sesión, pero quieres conservar su salida en `salida.log`. ¿Qué línea sirve?",
-   "question_en": "You start a backup script over SSH and will close the session, but you want to keep its output in `salida.log`. Which line works?",
+   "question_es": "Lanzas un script de copia de seguridad por SSH y vas a cerrar la sesión, pero quieres conservar su salida en `output.log`. ¿Qué línea sirve?",
+   "question_en": "You start a backup script over SSH and will close the session, but you want to keep its output in `output.log`. Which line works?",
    "options_es": [
-    "`./copia.sh > salida.log` y luego cerrar",
-    "`bg ./copia.sh > salida.log` con la sesión abierta",
-    "`fg ./copia.sh &> salida.log` tras cerrar",
-    "`nohup ./copia.sh > salida.log &`"
+    "`./backup.sh > output.log` y luego cerrar",
+    "`bg ./backup.sh > output.log` con la sesión abierta",
+    "`fg ./backup.sh &> output.log` tras cerrar",
+    "`nohup ./backup.sh > output.log &`"
    ],
    "options_en": [
-    "`./copia.sh > salida.log` and then log out",
-    "`bg ./copia.sh > salida.log` with the session open",
-    "`fg ./copia.sh &> salida.log` after closing",
-    "`nohup ./copia.sh > salida.log &`"
+    "`./backup.sh > output.log` and then log out",
+    "`bg ./backup.sh > output.log` with the session open",
+    "`fg ./backup.sh &> output.log` after closing",
+    "`nohup ./backup.sh > output.log &`"
    ],
    "correct_index": 3,
    "correct_answer_es": null,

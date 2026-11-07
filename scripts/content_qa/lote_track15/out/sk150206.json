@@ -205,8 +205,8 @@
    "skill_id": "sk150206",
    "type": "code_output",
    "difficulty_tier": "medium",
-   "question_es": "En un directorio vacío se ejecuta con GNU `du`:\n```bash\nhead -c 150 /dev/zero > datos\ndu -b datos | cut -f1\n```\n¿Qué imprime?",
-   "question_en": "In an empty directory you run with GNU `du`:\n```bash\nhead -c 150 /dev/zero > datos\ndu -b datos | cut -f1\n```\nWhat is printed?",
+   "question_es": "En un directorio vacío se ejecuta con GNU `du`:\n```bash\nhead -c 150 /dev/zero > data\ndu -b data | cut -f1\n```\n¿Qué imprime?",
+   "question_en": "In an empty directory you run with GNU `du`:\n```bash\nhead -c 150 /dev/zero > data\ndu -b data | cut -f1\n```\nWhat is printed?",
    "options_es": [
     "1",
     "150",
@@ -227,7 +227,7 @@
    "fid": "tldr:common/du",
    "quote": "List the sizes of a directory and any subdirectories, in the given unit (B/KiB/MiB)",
    "check": {
-    "script": "head -c 150 /dev/zero > datos\ndu -b datos | cut -f1",
+    "script": "head -c 150 /dev/zero > data\ndu -b data | cut -f1",
     "expected": "150"
    }
   },
