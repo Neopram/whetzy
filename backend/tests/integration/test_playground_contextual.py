@@ -8,13 +8,18 @@ Dockerfile y texto no se pueden ejecutar aquí: sin runtime, sin botón.
 
 from __future__ import annotations
 
+import ast
 import json
 from pathlib import Path
 
 import pytest
 
 from app.models.content import Lesson, Module, Skill, Track
-from app.services.content_loader import _upsert_lesson, lesson_code_runtime
+from app.services.content_loader import (
+    _LESSON_RUNTIMES,
+    _upsert_lesson,
+    lesson_code_runtime,
+)
 
 LESSONS = Path(__file__).resolve().parents[3] / "content" / "lessons"
 
@@ -48,9 +53,31 @@ def test_el_catalogo_real_tiene_runtime_en_las_de_python_sql_y_js():
             if isinstance(lesson, dict) and "example_code" in lesson:
                 rt = lesson_code_runtime(lesson)
                 counts[rt] = counts.get(rt, 0) + 1
-    assert sum(counts.values()) == 730
-    # 330 + 218 Python, 32 SQL, 28 JS; el resto (122) no se ejecuta en el navegador.
-    assert counts == {"python": 548, "sql": 32, "js": 28, None: 122}
+    # Suelos, no totales exactos (2026-11-07, 37.6): cada lote de contenido añade lecciones y un
+    # total fijo obligaba a todos los PR a tocar esta línea y a chocar entre ellos al fusionar.
+    # Medido el 2026-11-06 sobre 730 lecciones: 548 Python, 32 SQL, 28 JS y 122 sin runtime.
+    assert counts.get("python", 0) >= 548
+    assert counts.get("sql", 0) >= 32
+    assert counts.get("js", 0) >= 28
+    assert set(counts) <= {"python", "sql", "js", None}
+
+
+def test_toda_leccion_sin_runtime_es_de_un_lenguaje_que_el_navegador_no_ejecuta():
+    """Una lección con ejemplo en Python, SQL o JS nunca se queda sin botón por un fallo del loader."""
+    for f in LESSONS.rglob("*.json"):
+        raw = json.loads(f.read_text(encoding="utf-8"))
+        items = raw if isinstance(raw, list) else raw.get("lessons", [raw])
+        for lesson in items:
+            if not (isinstance(lesson, dict) and lesson.get("example_code")):
+                continue
+            if lesson_code_runtime(lesson) is not None:
+                continue
+            language = lesson.get("language")
+            if language is None:
+                with pytest.raises(SyntaxError):
+                    ast.parse(lesson["example_code"])
+            else:
+                assert str(language).lower() not in _LESSON_RUNTIMES, f.name
 
 
 async def test_el_loader_guarda_el_runtime_y_la_api_lo_devuelve(client, db_session):
