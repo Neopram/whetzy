@@ -1,0 +1,236 @@
+{
+  "questions": [
+    {
+      "id": "q190205001",
+      "skill_id": "sk190205",
+      "type": "mcq",
+      "difficulty_tier": "easy",
+      "question_es": "Renombras el recurso `aws_instance.web` a `aws_instance.app` en tu configuración y no quieres que Terraform destruya y vuelva a crear la instancia. ¿Qué añades?",
+      "question_en": "You rename the resource `aws_instance.web` to `aws_instance.app` in your configuration and you do not want Terraform to destroy and recreate the instance. What do you add?",
+      "options_es": [
+        "Un bloque `import` con el ID de la instancia y su nueva dirección en el estado",
+        "Un bloque `moved` con `from = aws_instance.web` y `to = aws_instance.app`",
+        "Un segundo recurso `aws_instance.app` y borrar a mano el bloque antiguo del código",
+        "Un argumento `rename = true` dentro del bloque del recurso para conservar el objeto"
+      ],
+      "options_en": [
+        "An `import` block with the instance ID and its new address in state",
+        "A `moved` block with `from = aws_instance.web` and `to = aws_instance.app`",
+        "A second `aws_instance.app` resource and deleting the old block from the code by hand",
+        "A `rename = true` argument inside the resource block to keep the object"
+      ],
+      "correct_index": 1,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "Un bloque `moved` registra el cambio de dirección: Terraform comprueba si hay un objeto en `from` dentro del estado y lo trata como si siempre hubiera estado en `to`, sin destruirlo.",
+      "explanation_en": "A `moved` block records the address change: Terraform looks for an object at `from` in the state and treats it as if it had always lived at `to`, without destroying it.",
+      "source": "Terraform Documentation, refactoring (https://developer.hashicorp.com/terraform/language/modules/develop/refactoring)",
+      "expected_time_ms": 25000
+    },
+    {
+      "id": "q190205002",
+      "skill_id": "sk190205",
+      "type": "true_false",
+      "difficulty_tier": "easy",
+      "question_es": "Para aplicar un `import` escrito a mano, hace falta un bloque `resource` de destino cuya dirección coincida con la que declara el `import`.",
+      "question_en": "To apply a hand-written `import` block, you need a destination `resource` block whose address matches the one declared in the `import` block.",
+      "options_es": [
+        "Verdadero",
+        "Falso"
+      ],
+      "options_en": [
+        "True",
+        "False"
+      ],
+      "correct_index": 0,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "El `import` indica el ID real y la dirección en el estado; el bloque `resource` de destino representa el recurso en la configuración y debe coincidir con esa dirección.",
+      "explanation_en": "The `import` block gives the real ID and the address in state; the destination `resource` block represents the resource in the configuration and must match that address.",
+      "source": "Terraform Documentation, import (https://developer.hashicorp.com/terraform/language/import)",
+      "expected_time_ms": 15000
+    },
+    {
+      "id": "q190205003",
+      "skill_id": "sk190205",
+      "type": "fill_blank",
+      "difficulty_tier": "easy",
+      "question_es": "Los bloques `moved` requieren Terraform v___ o posterior (indica solo la versión, con formato mayor.menor).",
+      "question_en": "`moved` blocks require Terraform v___ or later (give only the version, in major.minor format).",
+      "options_es": null,
+      "options_en": null,
+      "correct_index": null,
+      "correct_answer_es": "1.1",
+      "correct_answer_en": "1.1",
+      "explanation_es": "Los bloques `moved` dependen de la versión: hace falta Terraform 1.1 o posterior.",
+      "explanation_en": "`moved` blocks are version dependent: Terraform 1.1 or later is needed.",
+      "source": "Terraform Documentation, refactoring (https://developer.hashicorp.com/terraform/language/modules/develop/refactoring)",
+      "expected_time_ms": 30000
+    },
+    {
+      "id": "q190205004",
+      "skill_id": "sk190205",
+      "type": "mcq",
+      "difficulty_tier": "easy",
+      "question_es": "Tu equipo creó un bucket a mano en la consola de la nube y ahora quiere gestionarlo con Terraform. ¿Qué bloque usas para traerlo al estado?",
+      "question_en": "Your team created a bucket by hand in the cloud console and now wants to manage it with Terraform. Which block brings it into state?",
+      "options_es": [
+        "`moved`, con `from` apuntando al ID del bucket creado a mano",
+        "`data`, que convierte el bucket existente en un recurso gestionado",
+        "`locals`, guardando el nombre del bucket como valor reutilizable",
+        "`import`, con el ID del recurso y su dirección"
+      ],
+      "options_en": [
+        "`moved`, with `from` pointing to the ID of the bucket created by hand",
+        "`data`, which turns the existing bucket into a managed resource",
+        "`locals`, storing the bucket name as a reusable value",
+        "`import`, with the resource ID and its address"
+      ],
+      "correct_index": 3,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "El bloque `import` incorpora infraestructura existente no gestionada indicando su ID y la dirección que tendrá en el estado.",
+      "explanation_en": "The `import` block brings existing unmanaged infrastructure under management by giving its ID and the address it will have in state.",
+      "source": "Terraform Documentation, import (https://developer.hashicorp.com/terraform/language/import)",
+      "expected_time_ms": 25000
+    },
+    {
+      "id": "q190205005",
+      "skill_id": "sk190205",
+      "type": "mcq",
+      "difficulty_tier": "medium",
+      "question_es": "Tienes `resource \"aws_instance\" \"a\" {}` ya aplicado y lo conviertes en varias instancias con `for_each` sobre las claves `big` y `small`. Quieres que el objeto existente pase a ser la instancia `small`. ¿Qué bloque escribes?",
+      "question_en": "You have `resource \"aws_instance\" \"a\" {}` already applied and you turn it into several instances with `for_each` over the keys `big` and `small`. You want the existing object to become the `small` instance. Which block do you write?",
+      "options_es": [
+        "`moved { from = aws_instance.a[\"small\"]  to = aws_instance.a }`",
+        "`moved { from = aws_instance.a  to = aws_instance.small }`",
+        "Ninguno: Terraform asigna el objeto existente a `big` por orden alfabético",
+        "`moved { from = aws_instance.a  to = aws_instance.a[\"small\"] }`"
+      ],
+      "options_en": [
+        "`moved { from = aws_instance.a[\"small\"]  to = aws_instance.a }`",
+        "`moved { from = aws_instance.a  to = aws_instance.small }`",
+        "None: Terraform assigns the existing object to `big` alphabetically",
+        "`moved { from = aws_instance.a  to = aws_instance.a[\"small\"] }`"
+      ],
+      "correct_index": 3,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "Para conservar el objeto hay que indicar qué clave de instancia ocupará; con `to = aws_instance.a[\"small\"]` Terraform lo trata como si se hubiera creado con esa clave.",
+      "explanation_en": "To keep the object you must state which instance key it takes; with `to = aws_instance.a[\"small\"]` Terraform treats it as if it had been created with that key.",
+      "source": "Terraform Documentation, refactoring (https://developer.hashicorp.com/terraform/language/modules/develop/refactoring)",
+      "expected_time_ms": 25000
+    },
+    {
+      "id": "q190205006",
+      "skill_id": "sk190205",
+      "type": "fill_blank",
+      "difficulty_tier": "medium",
+      "question_es": "Si solo escribes el bloque `import` y quieres que Terraform genere los bloques `resource`, ejecutas `terraform plan` con la opción `-___` (el nombre del flag, sin el guion inicial).",
+      "question_en": "If you write only the `import` block and want Terraform to generate the `resource` blocks, you run `terraform plan` with the `-___` option (the flag name, without the leading dash).",
+      "options_es": null,
+      "options_en": null,
+      "correct_index": null,
+      "correct_answer_es": "generate-config-out",
+      "correct_answer_en": "generate-config-out",
+      "explanation_es": "Con `terraform plan` y la opción `-generate-config-out` se generan los bloques de recurso a partir del `import`.",
+      "explanation_en": "Running `terraform plan` with the `-generate-config-out` option generates the resource blocks from the `import` block.",
+      "source": "Terraform Documentation, import (https://developer.hashicorp.com/terraform/language/import)",
+      "expected_time_ms": 30000
+    },
+    {
+      "id": "q190205007",
+      "skill_id": "sk190205",
+      "type": "true_false",
+      "difficulty_tier": "medium",
+      "question_es": "En un módulo publicado, es seguro borrar un bloque `moved` antiguo aunque aún haya usuarios con objetos en la dirección vieja.",
+      "question_en": "In a published module, it is safe to delete an old `moved` block even if some users still have objects at the old address.",
+      "options_es": [
+        "Verdadero",
+        "Falso"
+      ],
+      "options_en": [
+        "True",
+        "False"
+      ],
+      "correct_index": 1,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "Quitar un `moved` es un cambio incompatible: quien aún tenga el objeto en la dirección vieja verá un plan que lo elimina en vez de moverlo.",
+      "explanation_en": "Removing a `moved` block is a breaking change: anyone who still has the object at the old address will see a plan that deletes it instead of moving it.",
+      "source": "Terraform Documentation, refactoring (https://developer.hashicorp.com/terraform/language/modules/develop/refactoring)",
+      "expected_time_ms": 15000
+    },
+    {
+      "id": "q190205008",
+      "skill_id": "sk190205",
+      "type": "mcq",
+      "difficulty_tier": "medium",
+      "question_es": "Un recurso se llamó `aws_instance.a`, luego `aws_instance.b` y ahora `aws_instance.c`. Algunos usuarios tienen el objeto en `a` y otros en `b`. ¿Cómo registras los cambios para que ambos grupos actualicen sin destruir nada?",
+      "question_en": "A resource was called `aws_instance.a`, then `aws_instance.b`, and is now `aws_instance.c`. Some users have the object at `a` and others at `b`. How do you record the changes so both groups can upgrade without destroying anything?",
+      "options_es": [
+        "Dos bloques encadenados: `a` a `b` y `b` a `c`",
+        "Solo un bloque `moved` de `a` a `c`",
+        "Solo un bloque `moved` de `b` a `c`, borrando el anterior",
+        "Un bloque `import` por cada dirección antigua"
+      ],
+      "options_en": [
+        "Two chained blocks: `a` to `b` and `b` to `c`",
+        "Only one `moved` block from `a` to `c`",
+        "Only one `moved` block from `b` to `c`, deleting the earlier one",
+        "One `import` block for each old address"
+      ],
+      "correct_index": 0,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "Encadenar los bloques documenta todo el historial y permite que tanto la configuración con el objeto en `a` como la que lo tiene en `b` acaben tratándolo como `c`.",
+      "explanation_en": "Chaining the blocks documents the full history and lets both the configuration with the object at `a` and the one with it at `b` end up treating it as `c`.",
+      "source": "Terraform Documentation, refactoring (https://developer.hashicorp.com/terraform/language/modules/develop/refactoring)",
+      "expected_time_ms": 25000
+    },
+    {
+      "id": "q190205009",
+      "skill_id": "sk190205",
+      "type": "mcq",
+      "difficulty_tier": "hard",
+      "question_es": "Divides un módulo grande: el recurso `aws_instance.c` pasa a un módulo nuevo llamado `y`, que el módulo original ahora invoca como un módulo de compatibilidad (shim). ¿Dónde se declara el `moved` y cómo es su destino?",
+      "question_en": "You split a large module: the resource `aws_instance.c` moves into a new module called `y`, which the original module now calls as a compatibility shim. Where is the `moved` declared and what is its target?",
+      "options_es": [
+        "En el módulo `y`, con `to = aws_instance.c` para que coincida con su nombre",
+        "En un módulo hermano, con `from = module.y.aws_instance.c` hacia la dirección vieja",
+        "En el original, con `to = module.y.aws_instance.c`",
+        "En el módulo original, con `to = module.y` como destino de todo el módulo"
+      ],
+      "options_en": [
+        "In module `y`, with `to = aws_instance.c` so it matches its name",
+        "In a sibling module, with `from = module.y.aws_instance.c` toward the old address",
+        "In the original, with `to = module.y.aws_instance.c`",
+        "In the original module, with `to = module.y` as the target for the whole module"
+      ],
+      "correct_index": 2,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "El módulo original llama a los nuevos y declara `moved { from = aws_instance.c, to = module.y.aws_instance.c }`; un módulo solo puede hacer declaraciones sobre sus propios objetos y los de sus módulos hijos.",
+      "explanation_en": "The original module calls the new ones and declares `moved { from = aws_instance.c, to = module.y.aws_instance.c }`; a module can only make statements about its own objects and those of its child modules.",
+      "source": "Terraform Documentation, refactoring (https://developer.hashicorp.com/terraform/language/modules/develop/refactoring)",
+      "expected_time_ms": 25000
+    },
+    {
+      "id": "q190205010",
+      "skill_id": "sk190205",
+      "type": "fill_blank",
+      "difficulty_tier": "medium",
+      "question_es": "Un `moved` no puede convertir un recurso gestionado (`resource`) ya aplicado en un recurso de solo lectura. ¿Qué palabra clave de bloque corresponde a ese recurso de solo lectura? ___",
+      "question_en": "A `moved` block cannot turn an already applied managed resource (`resource`) into a read-only resource. Which block keyword corresponds to that read-only resource? ___",
+      "options_es": null,
+      "options_en": null,
+      "correct_index": null,
+      "correct_answer_es": "data",
+      "correct_answer_en": "data",
+      "explanation_es": "Un `moved` sirve para renombrar o reubicar, pero no puede convertir un recurso gestionado (`resource`) en uno de datos (`data`).",
+      "explanation_en": "A `moved` block renames or relocates, but it cannot turn a managed resource (`resource`) into a data resource (`data`).",
+      "source": "Terraform Documentation, refactoring (https://developer.hashicorp.com/terraform/language/modules/develop/refactoring)",
+      "expected_time_ms": 30000
+    }
+  ]
+}

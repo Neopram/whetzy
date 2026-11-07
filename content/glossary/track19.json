@@ -1,0 +1,98 @@
+[
+  {
+    "term_es": "Valor local",
+    "term_en": "Local value",
+    "definition_es": "Nombre asignado a una expresión dentro de un módulo, declarado en un bloque `locals` y leído con `local.<NOMBRE>` solo en ese mismo módulo.",
+    "definition_en": "A name assigned to an expression inside a module, declared in a `locals` block and read through `local.<NAME>` only within that same module.",
+    "skill_id": "sk190105",
+    "track_id": "track19"
+  },
+  {
+    "term_es": "Dependencia explícita (`depends_on`)",
+    "term_en": "Explicit dependency (`depends_on`)",
+    "definition_es": "Meta-argumento que lista recursos o módulos que deben procesarse antes, para dependencias ocultas que Terraform no deduce de las referencias. Es un último recurso.",
+    "definition_en": "A meta-argument listing resources or modules to be processed first, for hidden dependencies Terraform cannot infer from references. It is a last resort.",
+    "skill_id": "sk190106",
+    "track_id": "track19"
+  },
+  {
+    "term_es": "Bloque dynamic",
+    "term_en": "Dynamic block",
+    "definition_es": "Construcción especial de Terraform que genera un bloque anidado repetible por cada elemento de una colección dada en `for_each`. No puede generar bloques de meta-argumentos como `lifecycle`.",
+    "definition_en": "A special Terraform construct that generates one repeatable nested block for each element of a collection given in `for_each`. It cannot generate meta-argument blocks such as `lifecycle`.",
+    "skill_id": "sk190107",
+    "track_id": "track19"
+  },
+  {
+    "term_es": "Bloque `moved`",
+    "term_en": "`moved` block",
+    "definition_es": "Bloque de configuración que, con `from` y `to`, registra el cambio de dirección de un recurso o módulo para que Terraform conserve el objeto existente en lugar de destruirlo.",
+    "definition_en": "A configuration block that uses `from` and `to` to record an address change for a resource or module, so Terraform keeps the existing object instead of destroying it.",
+    "skill_id": "sk190205",
+    "track_id": "track19"
+  },
+  {
+    "term_es": "terraform validate",
+    "term_en": "terraform validate",
+    "definition_es": "Comando que revisa la sintaxis y la coherencia interna de una configuración, con tipos y nombres de atributos, sin consultar servicios remotos. Requiere un directorio inicializado.",
+    "definition_en": "Command that reviews a configuration's syntax and internal consistency, covering attribute names and types, without querying remote services. It requires an initialized directory.",
+    "skill_id": "sk190206",
+    "track_id": "track19"
+  },
+  {
+    "term_es": "Regla de protección de rama",
+    "term_en": "Branch protection rule",
+    "definition_es": "Configuración que exige ciertos requisitos, como revisiones aprobadas o comprobaciones superadas, antes de que alguien pueda subir cambios a una rama o fusionar un pull request en ella.",
+    "definition_en": "A setting that requires certain conditions, such as approved reviews or passing checks, before anyone can push changes to a branch or merge a pull request into it.",
+    "skill_id": "sk190305",
+    "track_id": "track19"
+  },
+  {
+    "term_es": "Check de estado requerido",
+    "term_en": "Required status check",
+    "definition_es": "Comprobación de CI que debe terminar como `successful`, `skipped` o `neutral` para poder fusionar en una rama protegida.",
+    "definition_en": "A CI check that must end as `successful`, `skipped` or `neutral` before a merge into a protected branch is allowed.",
+    "skill_id": "sk190306",
+    "track_id": "track19"
+  },
+  {
+    "term_es": "Estrategia de matriz",
+    "term_en": "Matrix strategy",
+    "definition_es": "Configuración de `strategy.matrix` que genera varias ejecuciones de un mismo job, una por cada combinación de las variables declaradas.",
+    "definition_en": "A `strategy.matrix` setting that produces several runs of the same job, one for each combination of the declared variables.",
+    "skill_id": "sk190405",
+    "track_id": "track19"
+  },
+  {
+    "term_es": "Entorno de despliegue",
+    "term_en": "Deployment environment",
+    "definition_es": "Destino general de despliegue de un repositorio (por ejemplo producción o staging) al que se asocian reglas de protección, secretos y variables que un job solo obtiene tras superar esas reglas.",
+    "definition_en": "A general deployment target of a repository (such as production or staging) with protection rules, secrets and variables attached, which a job only gets after passing those rules.",
+    "skill_id": "sk190406",
+    "track_id": "track19"
+  },
+  {
+    "term_es": "Contexto",
+    "term_en": "Context",
+    "definition_es": "Objeto con propiedades que da acceso, mediante expresiones, a datos del run, las variables, el runner, los jobs y los pasos de un workflow.",
+    "definition_en": "An object with properties that exposes, through expressions, data about the run, variables, the runner, jobs and steps of a workflow.",
+    "skill_id": "sk190407",
+    "track_id": "track19"
+  },
+  {
+    "term_es": "Atestación de artefacto",
+    "term_en": "Artifact attestation",
+    "definition_es": "Declaración infalsificable sobre dónde y cómo se construyó una imagen. Aumenta la seguridad de la cadena de suministro para quien la consume.",
+    "definition_en": "An unforgeable statement about where and how an image was built. It increases supply chain security for those who consume it.",
+    "skill_id": "sk190505",
+    "track_id": "track19"
+  },
+  {
+    "term_es": "Atestación de artefacto",
+    "term_en": "Artifact attestation",
+    "definition_es": "Afirmación firmada criptográficamente que establece la procedencia de una compilación y enlaza el artefacto con su workflow, repositorio y commit.",
+    "definition_en": "A cryptographically signed claim that establishes a build's provenance and links the artifact to its workflow, repository and commit.",
+    "skill_id": "sk190506",
+    "track_id": "track19"
+  }
+]

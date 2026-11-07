@@ -1,0 +1,236 @@
+{
+  "questions": [
+    {
+      "id": "q190407001",
+      "skill_id": "sk190407",
+      "type": "mcq",
+      "difficulty_tier": "easy",
+      "question_es": "Quieres que un job solo se envíe a un runner cuando la referencia sea `refs/heads/main`. ¿Qué clave del job lo consigue?",
+      "question_en": "You want a job to be sent to a runner only when the ref is `refs/heads/main`. Which job key achieves this?",
+      "options_es": [
+        "`runs-on: github.ref == 'refs/heads/main'`",
+        "`if: github.ref == 'refs/heads/main'`",
+        "`needs: github.ref`",
+        "`outputs: github.ref == 'refs/heads/main'`"
+      ],
+      "options_en": [
+        "`runs-on: github.ref == 'refs/heads/main'`",
+        "`if: github.ref == 'refs/heads/main'`",
+        "`needs: github.ref`",
+        "`outputs: github.ref == 'refs/heads/main'`"
+      ],
+      "correct_index": 1,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "El `if` lo evalúa GitHub Actions con el contexto `github` antes de asignar runner: si el resultado no es verdadero, el job no se envía.",
+      "explanation_en": "GitHub Actions evaluates `if` using the `github` context before assigning a runner: if the result is not true, the job is never sent.",
+      "source": "GitHub Docs, contexts (https://docs.github.com/en/actions/concepts/workflows-and-actions/contexts)",
+      "expected_time_ms": 25000
+    },
+    {
+      "id": "q190407002",
+      "skill_id": "sk190407",
+      "type": "mcq",
+      "difficulty_tier": "medium",
+      "question_es": "Un workflow define `env: DAY_OF_WEEK: Monday` en el nivel superior. ¿Qué condición de un paso accede a ese valor correctamente?",
+      "question_en": "A workflow defines `env: DAY_OF_WEEK: Monday` at the top level. Which step condition correctly reads that value?",
+      "options_es": [
+        "`if: $DAY_OF_WEEK == 'Monday'`",
+        "`if: env.DAY_OF_WEEK == 'Monday'`",
+        "`if: runner.DAY_OF_WEEK == 'Monday'`",
+        "`if: vars.DAY_OF_WEEK == 'Monday'`"
+      ],
+      "options_en": [
+        "`if: $DAY_OF_WEEK == 'Monday'`",
+        "`if: env.DAY_OF_WEEK == 'Monday'`",
+        "`if: runner.DAY_OF_WEEK == 'Monday'`",
+        "`if: vars.DAY_OF_WEEK == 'Monday'`"
+      ],
+      "correct_index": 1,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "Un `if` lo procesa GitHub Actions, no el runner, así que hay que usar un contexto: aquí `env`. `vars` es para variables de configuración, no para `env`.",
+      "explanation_en": "An `if` is processed by GitHub Actions, not the runner, so a context is required: here `env`. `vars` is for configuration variables, not for `env` keys.",
+      "source": "GitHub Docs, use-variables (https://docs.github.com/en/actions/how-tos/write-workflows/choose-what-workflows-do/use-variables)",
+      "expected_time_ms": 25000
+    },
+    {
+      "id": "q190407003",
+      "skill_id": "sk190407",
+      "type": "mcq",
+      "difficulty_tier": "hard",
+      "question_es": "Dado este workflow, ¿qué expresión debe usar `job2` para leer `output1` de `job1`?\n\n```yaml\njobs:\n  job1:\n    runs-on: ubuntu-latest\n    outputs:\n      output1: ${{ steps.step1.outputs.test }}\n    steps:\n      - id: step1\n        run: echo \"test=hello\" >> \"$GITHUB_OUTPUT\"\n  job2:\n    runs-on: ubuntu-latest\n    needs: job1\n    steps:\n      - run: echo \"valor\"\n```",
+      "question_en": "Given this workflow, which expression should `job2` use to read `output1` from `job1`?\n\n```yaml\njobs:\n  job1:\n    runs-on: ubuntu-latest\n    outputs:\n      output1: ${{ steps.step1.outputs.test }}\n    steps:\n      - id: step1\n        run: echo \"test=hello\" >> \"$GITHUB_OUTPUT\"\n  job2:\n    runs-on: ubuntu-latest\n    needs: job1\n    steps:\n      - run: echo \"value\"\n```",
+      "options_es": [
+        "`${{ needs.job1.outputs.output1 }}`",
+        "`${{ needs.job1.outputs.test }}`",
+        "`${{ needs.job1.steps.step1.outputs.test }}`",
+        "`${{ jobs.job1.outputs.output1 }}`"
+      ],
+      "options_en": [
+        "`${{ needs.job1.outputs.output1 }}`",
+        "`${{ needs.job1.outputs.test }}`",
+        "`${{ needs.job1.steps.step1.outputs.test }}`",
+        "`${{ jobs.job1.outputs.output1 }}`"
+      ],
+      "correct_index": 0,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "Los outputs de un job se leen desde el job dependiente con el contexto `needs`, con la forma `needs.<job_id>.outputs.<nombre>`.",
+      "explanation_en": "A job's outputs are read from the dependent job through the `needs` context, in the form `needs.<job_id>.outputs.<name>`.",
+      "source": "GitHub Docs, pass-job-outputs (https://docs.github.com/en/actions/how-tos/write-workflows/choose-what-workflows-do/pass-job-outputs)",
+      "expected_time_ms": 25000
+    },
+    {
+      "id": "q190407004",
+      "skill_id": "sk190407",
+      "type": "mcq",
+      "difficulty_tier": "medium",
+      "question_es": "Este job corre con `runs-on: macos-latest`:\n\n```yaml\nsteps:\n  - name: condition 1\n    if: runner.os == 'Windows'\n    run: echo \"Windows\"\n  - name: condition 2\n    if: runner.os != 'Windows'\n    run: echo \"No es Windows\"\n```\n¿Qué ocurre?",
+      "question_en": "This job runs with `runs-on: macos-latest`:\n\n```yaml\nsteps:\n  - name: condition 1\n    if: runner.os == 'Windows'\n    run: echo \"Windows\"\n  - name: condition 2\n    if: runner.os != 'Windows'\n    run: echo \"Not Windows\"\n```\nWhat happens?",
+      "options_es": [
+        "Se ejecutan ambos pasos y el primero falla por usar PowerShell en macOS",
+        "Solo se ejecuta el paso `condition 1` en el runner",
+        "Solo se ejecuta `condition 2`",
+        "Ninguno se ejecuta porque el job exige un runner Windows"
+      ],
+      "options_en": [
+        "Both steps run and the first one fails for using PowerShell on macOS",
+        "Only the `condition 1` step runs on the runner",
+        "Only `condition 2` runs",
+        "Neither runs because the job requires a Windows runner"
+      ],
+      "correct_index": 2,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "GitHub Actions evalúa los dos `if` con `runner.os`; solo el que da verdadero se envía al runner, y en macOS es el segundo.",
+      "explanation_en": "GitHub Actions evaluates both `if` conditions with `runner.os`; only the one that resolves to true is sent to the runner, and on macOS that is the second.",
+      "source": "GitHub Docs, use-variables (https://docs.github.com/en/actions/how-tos/write-workflows/choose-what-workflows-do/use-variables)",
+      "expected_time_ms": 25000
+    },
+    {
+      "id": "q190407005",
+      "skill_id": "sk190407",
+      "type": "mcq",
+      "difficulty_tier": "hard",
+      "question_es": "En un `run` puedes escribir `echo \"$Greeting\"` o `echo \"${{ env.Greeting }}\"`. ¿Cuál es la diferencia en cuándo se sustituye el valor?",
+      "question_en": "In a `run` you can write `echo \"$Greeting\"` or `echo \"${{ env.Greeting }}\"`. What is the difference in when the value is substituted?",
+      "options_es": [
+        "El contexto se sustituye antes del runner; `$Greeting` lo resuelve el shell",
+        "Ambas formas las resuelve el shell del runner en el mismo momento exacto del paso",
+        "`$Greeting` lo sustituye GitHub Actions antes del envío y el contexto lo resuelve el shell",
+        "El contexto solo funciona dentro de `if` y `$Greeting` solo dentro de `run`"
+      ],
+      "options_en": [
+        "The context is replaced before the runner; the shell resolves `$Greeting`",
+        "The runner's shell resolves both forms at exactly the same moment of the step",
+        "GitHub Actions replaces `$Greeting` before dispatch and the shell resolves the context",
+        "The context only works inside `if` and `$Greeting` only works inside `run`"
+      ],
+      "correct_index": 0,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "En los pasos `run` se pueden usar ambas formas, pero el contexto se interpola antes de enviar el job y la variable de entorno del runner, después.",
+      "explanation_en": "Both forms work in `run` steps, but the context is interpolated before the job is sent while the runner environment variable is resolved afterwards.",
+      "source": "GitHub Docs, use-variables (https://docs.github.com/en/actions/how-tos/write-workflows/choose-what-workflows-do/use-variables)",
+      "expected_time_ms": 25000
+    },
+    {
+      "id": "q190407006",
+      "skill_id": "sk190407",
+      "type": "true_false",
+      "difficulty_tier": "easy",
+      "question_es": "En un condicional `if` de un workflow normalmente se pueden omitir los delimitadores de expresión `${{ }}`.",
+      "question_en": "In a workflow `if` conditional, the `${{ }}` expression delimiters can usually be omitted.",
+      "options_es": [
+        "Verdadero",
+        "Falso"
+      ],
+      "options_en": [
+        "True",
+        "False"
+      ],
+      "correct_index": 0,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "Es la excepción a la regla general: en `if` los delimitadores son opcionales.",
+      "explanation_en": "It is the exception to the general rule: in `if` the delimiters are optional.",
+      "source": "GitHub Docs, expressions (https://docs.github.com/en/actions/concepts/workflows-and-actions/expressions)",
+      "expected_time_ms": 15000
+    },
+    {
+      "id": "q190407007",
+      "skill_id": "sk190407",
+      "type": "true_false",
+      "difficulty_tier": "medium",
+      "question_es": "Si una variable de configuración nunca se ha definido, la expresión `vars.NOMBRE` hace fallar el workflow con un error.",
+      "question_en": "If a configuration variable was never defined, the `vars.NAME` expression makes the workflow fail with an error.",
+      "options_es": [
+        "Verdadero",
+        "Falso"
+      ],
+      "options_en": [
+        "True",
+        "False"
+      ],
+      "correct_index": 1,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "Es falso: el contexto que referencia una variable sin definir devuelve una cadena vacía, no un error.",
+      "explanation_en": "It is false: a context referencing an undefined variable returns an empty string, not an error.",
+      "source": "GitHub Docs, use-variables (https://docs.github.com/en/actions/how-tos/write-workflows/choose-what-workflows-do/use-variables)",
+      "expected_time_ms": 15000
+    },
+    {
+      "id": "q190407008",
+      "skill_id": "sk190407",
+      "type": "fill_blank",
+      "difficulty_tier": "easy",
+      "question_es": "En un runner Windows con PowerShell, la variable de entorno `NAME` se lee escribiendo `$___:NAME`.",
+      "question_en": "On a Windows runner using PowerShell, the environment variable `NAME` is read by writing `$___:NAME`.",
+      "options_es": null,
+      "options_en": null,
+      "correct_index": null,
+      "correct_answer_es": "env",
+      "correct_answer_en": "env",
+      "explanation_es": "En PowerShell sobre un runner Windows se usa `$env:NAME`, mientras que en bash se usa `$NAME`.",
+      "explanation_en": "PowerShell on a Windows runner uses `$env:NAME`, while bash uses `$NAME`.",
+      "source": "GitHub Docs, use-variables (https://docs.github.com/en/actions/how-tos/write-workflows/choose-what-workflows-do/use-variables)",
+      "expected_time_ms": 30000
+    },
+    {
+      "id": "q190407009",
+      "skill_id": "sk190407",
+      "type": "fill_blank",
+      "difficulty_tier": "medium",
+      "question_es": "Para que un valor generado en un paso quede como variable de entorno en los pasos posteriores del mismo job, se asigna a una variable y se escribe en el archivo de entorno ___.",
+      "question_en": "For a value generated in one step to become an environment variable in later steps of the same job, you assign it to a variable and write it to the ___ environment file.",
+      "options_es": null,
+      "options_en": null,
+      "correct_index": null,
+      "correct_answer_es": "GITHUB_ENV",
+      "correct_answer_en": "GITHUB_ENV",
+      "explanation_es": "Asignar el valor a una variable de entorno y escribirla en `GITHUB_ENV` la deja disponible para los pasos siguientes del job.",
+      "explanation_en": "Assigning the value to an environment variable and writing it to `GITHUB_ENV` makes it available to the job's following steps.",
+      "source": "GitHub Docs, use-variables (https://docs.github.com/en/actions/how-tos/write-workflows/choose-what-workflows-do/use-variables)",
+      "expected_time_ms": 30000
+    },
+    {
+      "id": "q190407010",
+      "skill_id": "sk190407",
+      "type": "fill_blank",
+      "difficulty_tier": "easy",
+      "question_es": "El contexto `___` solo se rellena en los jobs que forman parte de una matriz.",
+      "question_en": "The `___` context is only populated for jobs that are part of a matrix.",
+      "options_es": null,
+      "options_en": null,
+      "correct_index": null,
+      "correct_answer_es": "matrix",
+      "correct_answer_en": "matrix",
+      "explanation_es": "Los contextos varían según las condiciones de ejecución; `matrix` solo existe con contenido en jobs de una matriz.",
+      "explanation_en": "Contexts vary with run conditions; `matrix` only has content in jobs that use a matrix.",
+      "source": "GitHub Docs, contexts (https://docs.github.com/en/actions/concepts/workflows-and-actions/contexts)",
+      "expected_time_ms": 30000
+    }
+  ]
+}

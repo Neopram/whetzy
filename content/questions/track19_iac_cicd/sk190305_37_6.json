@@ -1,0 +1,236 @@
+{
+  "questions": [
+    {
+      "id": "q190305001",
+      "skill_id": "sk190305",
+      "type": "mcq",
+      "difficulty_tier": "easy",
+      "question_es": "En una rama vas a renombrar una variable y añadir pruebas, y quizá más adelante quieras conservar las pruebas pero revertir el renombrado. ¿Cómo conviene organizar los commits?",
+      "question_en": "On a branch you are going to rename a variable and add tests, and later you may want to keep the tests but revert the rename. How should you organize the commits?",
+      "options_es": [
+        "Un único commit al final del día con todos los cambios pendientes",
+        "Un solo commit con el renombrado y las pruebas para que el historial sea corto",
+        "Repartir el renombrado en varios commits y dejar las pruebas en el último",
+        "Un commit para el renombrado y otro commit para las pruebas"
+      ],
+      "options_en": [
+        "A single commit at the end of the day with all pending changes",
+        "One commit with the rename and the tests together so the history stays short",
+        "Spread the rename across several commits and leave the tests in the last one",
+        "One commit for the rename and another commit for the tests"
+      ],
+      "correct_index": 3,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "Lo ideal es que cada commit contenga un cambio aislado y completo. Con el renombrado y las pruebas en commits separados puedes revertir solo el commit del renombrado y conservar las pruebas.",
+      "explanation_en": "Ideally each commit contains one isolated, complete change. With the rename and the tests in separate commits, you can revert just the rename commit and keep the tests.",
+      "source": "GitHub Docs, github-flow (https://docs.github.com/en/get-started/using-github/github-flow)",
+      "expected_time_ms": 25000
+    },
+    {
+      "id": "q190305002",
+      "skill_id": "sk190305",
+      "type": "mcq",
+      "difficulty_tier": "medium",
+      "question_es": "Tienes pendiente una corrección menor y una refactorización grande que no están relacionadas, y la refactorización puede tardar en revisarse. ¿Qué haces?",
+      "question_en": "You have a small fix and a large refactor that are unrelated, and the refactor may take a while to review. What do you do?",
+      "options_es": [
+        "Mantenerlos juntos en una sola rama y abrir un pull request combinado para revisión",
+        "Usar una rama por cada conjunto de cambios no relacionados",
+        "Hacer commit de ambos directamente en la rama predeterminada y revertir lo que dé problemas",
+        "Retener la corrección en local hasta terminar la refactorización y subir todo después"
+      ],
+      "options_en": [
+        "Keep them together on a single branch and open one combined pull request for review",
+        "Use one branch per set of unrelated changes",
+        "Commit both directly to the default branch and revert whatever causes problems",
+        "Hold the fix locally until the refactor is complete and then push everything"
+      ],
+      "correct_index": 1,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "Una rama separada por cada conjunto de cambios no relacionados facilita la revisión y evita que el retraso de unos cambios retrase también los demás.",
+      "explanation_en": "A separate branch for each set of unrelated changes makes review easier and keeps a delay in one set from delaying the others.",
+      "source": "GitHub Docs, github-flow (https://docs.github.com/en/get-started/using-github/github-flow)",
+      "expected_time_ms": 25000
+    },
+    {
+      "id": "q190305003",
+      "skill_id": "sk190305",
+      "type": "mcq",
+      "difficulty_tier": "easy",
+      "question_es": "Tu pull request resuelve una incidencia y quieres que esa incidencia se cierre sola cuando se fusione el pull request. ¿Qué haces?",
+      "question_en": "Your pull request addresses an issue and you want that issue to close on its own when the pull request is merged. What do you do?",
+      "options_es": [
+        "Asignar la incidencia a la persona que revisa el pull request",
+        "Enlazar la incidencia en el pull request usando una palabra clave",
+        "Marcar el pull request como borrador hasta que la incidencia esté cerrada",
+        "Poner a la rama el nombre de la incidencia y subirla"
+      ],
+      "options_en": [
+        "Assign the issue to the person reviewing the pull request",
+        "Link the issue in the pull request using a keyword",
+        "Mark the pull request as a draft until the issue is closed",
+        "Name the branch after the issue and push it"
+      ],
+      "correct_index": 1,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "Si enlazas la incidencia con una palabra clave, esta se cierra automáticamente al fusionarse el pull request.",
+      "explanation_en": "If you link the issue with a keyword, it closes automatically when the pull request merges.",
+      "source": "GitHub Docs, github-flow (https://docs.github.com/en/get-started/using-github/github-flow)",
+      "expected_time_ms": 25000
+    },
+    {
+      "id": "q190305004",
+      "skill_id": "sk190305",
+      "type": "mcq",
+      "difficulty_tier": "hard",
+      "question_es": "Una rama protegida recibe muchas fusiones al día y los autores pierden tiempo actualizando su rama y repitiendo compilaciones. El equipo acepta que alguna comprobación falle tras fusionar, pero quiere seguir exigiendo comprobaciones. ¿Qué configuración reduce las compilaciones?",
+      "question_en": "A protected branch gets many merges a day and authors waste time updating their branch and rebuilding. The team accepts that a check may fail after merging, but still wants to require checks. Which setting reduces the builds?",
+      "options_es": [
+        "Desmarcar \"Require branches to be up to date before merging\" en la regla",
+        "Marcar la casilla \"Require branches to be up to date before merging\" en la regla",
+        "Desmarcar \"Require status checks to pass before merging\" en la regla",
+        "Activar \"Require signed commits\" en la regla de la rama"
+      ],
+      "options_en": [
+        "Uncheck \"Require branches to be up to date before merging\" in the rule",
+        "Check the \"Require branches to be up to date before merging\" box in the rule",
+        "Uncheck \"Require status checks to pass before merging\" in the rule",
+        "Enable \"Require signed commits\" in the branch rule"
+      ],
+      "correct_index": 0,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "Con la casilla sin marcar la comprobación es \"loose\": la rama no tiene que estar al día con la base, así que hay menos compilaciones, aunque las comprobaciones pueden fallar después de fusionar. Desmarcar las comprobaciones requeridas elimina toda restricción.",
+      "explanation_en": "With the box unchecked the check is \"loose\": the branch does not have to be up to date with the base, so fewer builds are needed, although checks may fail after merging. Unchecking required checks removes all restrictions.",
+      "source": "GitHub Docs, about-protected-branches (https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches)",
+      "expected_time_ms": 25000
+    },
+    {
+      "id": "q190305005",
+      "skill_id": "sk190305",
+      "type": "mcq",
+      "difficulty_tier": "medium",
+      "question_es": "Te preocupa que alguien añada contenido sin revisar a un pull request ya aprobado. ¿Qué ajuste de protección de rama invalida la aprobación cuando se suben commits que cambian el diff?",
+      "question_en": "You worry that someone could add unreviewed content to an already approved pull request. Which branch protection setting invalidates the approval when commits that change the diff are pushed?",
+      "options_es": [
+        "Exigir un historial lineal",
+        "Exigir la resolución de todas las conversaciones abiertas",
+        "Exigir commits firmados",
+        "Descartar aprobaciones obsoletas al subir commits"
+      ],
+      "options_en": [
+        "Require linear history",
+        "Require all open conversations to be resolved first",
+        "Require signed commits",
+        "Dismiss stale approvals on new commits"
+      ],
+      "correct_index": 3,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "Con esa opción, si el diff cambia respecto al aprobado, la revisión aprobatoria se descarta como obsoleta y hay que aprobar de nuevo antes de fusionar.",
+      "explanation_en": "With that option, if the diff changes from the approved state, the approving review is dismissed as stale and must be given again before merging.",
+      "source": "GitHub Docs, about-protected-branches (https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches)",
+      "expected_time_ms": 25000
+    },
+    {
+      "id": "q190305006",
+      "skill_id": "sk190305",
+      "type": "true_false",
+      "difficulty_tier": "easy",
+      "question_es": "Si quieres opinión temprana antes de terminar tus cambios, puedes marcar tu pull request como borrador.",
+      "question_en": "If you want early feedback before you finish your changes, you can mark your pull request as a draft.",
+      "options_es": [
+        "Verdadero",
+        "Falso"
+      ],
+      "options_en": [
+        "True",
+        "False"
+      ],
+      "correct_index": 0,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "Es verdadero: un pull request en borrador sirve para pedir comentarios o consejo antes de completar los cambios.",
+      "explanation_en": "True: a draft pull request lets you ask for feedback or advice before completing your changes.",
+      "source": "GitHub Docs, github-flow (https://docs.github.com/en/get-started/using-github/github-flow)",
+      "expected_time_ms": 15000
+    },
+    {
+      "id": "q190305007",
+      "skill_id": "sk190305",
+      "type": "true_false",
+      "difficulty_tier": "medium",
+      "question_es": "Una regla de protección de rama recién creada, sin activar la opción de aplicarla a administradores, restringe también a las personas con permisos de administrador del repositorio.",
+      "question_en": "A newly created branch protection rule, without enabling the option to apply it to administrators, also restricts people with admin permissions on the repository.",
+      "options_es": [
+        "Verdadero",
+        "Falso"
+      ],
+      "options_en": [
+        "True",
+        "False"
+      ],
+      "correct_index": 1,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "Es falso: las restricciones no se aplican a quienes tienen permisos de administrador, salvo que actives la opción de aplicarlas también a administradores.",
+      "explanation_en": "False: the restrictions do not apply to people with admin permissions unless you opt in to applying them to administrators too.",
+      "source": "GitHub Docs, about-protected-branches (https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches)",
+      "expected_time_ms": 15000
+    },
+    {
+      "id": "q190305008",
+      "skill_id": "sk190305",
+      "type": "fill_blank",
+      "difficulty_tier": "easy",
+      "question_es": "En GitHub flow, tras fusionar el pull request se ___ la rama para indicar que el trabajo en ella terminó.",
+      "question_en": "In GitHub flow, after merging the pull request you ___ the branch to indicate that the work on it is complete.",
+      "options_es": null,
+      "options_en": null,
+      "correct_index": null,
+      "correct_answer_es": "elimina",
+      "correct_answer_en": "delete",
+      "explanation_es": "Se elimina la rama tras fusionar. El historial de comentarios y commits del pull request se conserva, y la rama se puede restaurar si hace falta.",
+      "explanation_en": "You delete the branch after merging. The pull request's comment and commit history is kept, and the branch can be restored if needed.",
+      "source": "GitHub Docs, github-flow (https://docs.github.com/en/get-started/using-github/github-flow)",
+      "expected_time_ms": 30000
+    },
+    {
+      "id": "q190305009",
+      "skill_id": "sk190305",
+      "type": "fill_blank",
+      "difficulty_tier": "medium",
+      "question_es": "Para proteger toda rama cuyo nombre contenga la palabra `release`, la regla de protección puede usar el patrón de nombre `___`.",
+      "question_en": "To protect every branch whose name contains the word `release`, the protection rule can use the name pattern `___`.",
+      "options_es": null,
+      "options_en": null,
+      "correct_index": null,
+      "correct_answer_es": "*release*",
+      "correct_answer_en": "*release*",
+      "explanation_es": "Los patrones de nombre usan sintaxis `fnmatch`; `*release*` coincide con cualquier rama que contenga `release`.",
+      "explanation_en": "Name patterns use `fnmatch` syntax; `*release*` matches any branch that contains `release`.",
+      "source": "GitHub Docs, about-protected-branches (https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches)",
+      "expected_time_ms": 30000
+    },
+    {
+      "id": "q190305010",
+      "skill_id": "sk190305",
+      "type": "fill_blank",
+      "difficulty_tier": "hard",
+      "question_es": "Un equipo quiere impedir los commits de fusión en `main`, de modo que todo pull request se integre con squash o rebase. Activa la opción \"Require ___ history\".",
+      "question_en": "A team wants to prevent merge commits on `main`, so every pull request is integrated with squash or rebase. It enables the \"Require ___ history\" option.",
+      "options_es": null,
+      "options_en": null,
+      "correct_index": null,
+      "correct_answer_es": "linear",
+      "correct_answer_en": "linear",
+      "explanation_es": "Exigir un historial lineal impide subir commits de fusión, así que los pull requests deben fusionarse con squash o rebase.",
+      "explanation_en": "Requiring a linear history prevents merge commits from being pushed, so pull requests must be merged with squash or rebase.",
+      "source": "GitHub Docs, about-protected-branches (https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches)",
+      "expected_time_ms": 30000
+    }
+  ]
+}

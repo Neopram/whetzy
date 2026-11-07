@@ -1,0 +1,236 @@
+{
+  "questions": [
+    {
+      "id": "q190406001",
+      "skill_id": "sk190406",
+      "type": "mcq",
+      "difficulty_tier": "easy",
+      "question_es": "Un job de un workflow referencia un entorno con reglas de protección y con secretos propios. ¿Cuándo puede el job leer esos secretos del entorno?",
+      "question_en": "A workflow job references an environment that has protection rules and its own secrets. When can the job read those environment secrets?",
+      "options_es": [
+        "Solo una vez que el job se ha enviado a un runner",
+        "Desde que empieza la ejecución del workflow, incluso antes de evaluar las reglas de protección",
+        "Solo si el job se ejecuta en una rama que no sea la principal",
+        "Solo cuando un administrador copia los secretos al repositorio"
+      ],
+      "options_en": [
+        "Only once the job has been sent to a runner",
+        "From the moment the workflow run starts, even before the protection rules are evaluated",
+        "Only if the job runs on a branch other than the main one",
+        "Only when an administrator copies the secrets to the repository"
+      ],
+      "correct_index": 0,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "Las reglas de protección deben pasar antes de que el job llegue a un runner, y los secretos del entorno solo se pueden leer una vez enviado el job al runner.",
+      "explanation_en": "Protection rules must pass before the job reaches a runner, and environment secrets can only be read once the job has been sent to a runner.",
+      "source": "GitHub Docs, deployment-environments (https://docs.github.com/en/actions/concepts/workflows-and-actions/deployment-environments)",
+      "expected_time_ms": 25000
+    },
+    {
+      "id": "q190406002",
+      "skill_id": "sk190406",
+      "type": "mcq",
+      "difficulty_tier": "medium",
+      "question_es": "Un desarrollador con permiso para editar workflows escribe `environment: canary` en un job, pero ese entorno no existe en el repositorio. ¿Qué ocurre al ejecutarlo?",
+      "question_en": "A developer who can edit workflows writes `environment: canary` in a job, but that environment does not exist in the repository. What happens when it runs?",
+      "options_es": [
+        "El workflow falla de inmediato porque el entorno no está definido",
+        "Se crea el entorno heredando las reglas de protección y los secretos del entorno `production`",
+        "Se crea un entorno vacío, sin reglas ni secretos",
+        "Se crea el entorno y exige revisores obligatorios hasta que un administrador lo apruebe"
+      ],
+      "options_en": [
+        "The workflow fails immediately because the environment is not defined",
+        "The environment is created inheriting the protection rules and secrets of `production`",
+        "An empty environment is created, without rules or secrets",
+        "The environment is created and requires reviewers until an administrator approves it"
+      ],
+      "correct_index": 2,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "Referenciar un entorno inexistente lo crea vacío. Quien edita workflows puede crearlo así, pero solo los administradores del repositorio pueden configurarlo.",
+      "explanation_en": "Referencing a missing environment creates it empty. Anyone who can edit workflows can create it this way, but only repository admins can configure it.",
+      "source": "GitHub Docs, manage-environments (https://docs.github.com/en/actions/how-tos/deploy/configure-and-manage-deployments/manage-environments)",
+      "expected_time_ms": 25000
+    },
+    {
+      "id": "q190406003",
+      "skill_id": "sk190406",
+      "type": "mcq",
+      "difficulty_tier": "medium",
+      "question_es": "Un entorno `production` tiene activada la regla Required reviewers con cinco personas designadas. ¿Cuántas deben aprobar un job para que continúe?",
+      "question_en": "A `production` environment has the Required reviewers rule enabled with five people designated. How many of them must approve a job for it to proceed?",
+      "options_es": [
+        "Las cinco, en el orden en que figuran en la lista",
+        "Al menos tres, es decir, la mayoría simple",
+        "Dos, para garantizar la revisión cruzada",
+        "Basta con una de ellas"
+      ],
+      "options_en": [
+        "All five, in the order they appear in the list",
+        "At least three, that is, a simple majority",
+        "Two, to guarantee a cross review",
+        "Just one of them is enough"
+      ],
+      "correct_index": 3,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "Se pueden indicar hasta 6 personas o equipos y con la aprobación de uno solo el job avanza.",
+      "explanation_en": "Up to 6 people or teams can be listed, and one approval is enough for the job to move on.",
+      "source": "GitHub Docs, manage-environments (https://docs.github.com/en/actions/how-tos/deploy/configure-and-manage-deployments/manage-environments)",
+      "expected_time_ms": 25000
+    },
+    {
+      "id": "q190406004",
+      "skill_id": "sk190406",
+      "type": "mcq",
+      "difficulty_tier": "hard",
+      "question_es": "Un job del repositorio `octo-org/octo-repo` referencia el entorno `prod` y pide un token OIDC. En el formato de subject mostrado en el ejemplo, ¿qué valor de `sub` debe contemplar la condición de confianza del rol en la nube?",
+      "question_en": "A job in the `octo-org/octo-repo` repository references the `prod` environment and requests an OIDC token. In the subject format shown in the example, which `sub` value should the cloud role's trust condition account for?",
+      "options_es": [
+        "`repo:octo-org/octo-repo:ref:refs/heads/prod`",
+        "`repo:octo-org/octo-repo:environment:prod`",
+        "`environment:prod:repo:octo-org/octo-repo`",
+        "`repo:octo-org/octo-repo:job:prod`"
+      ],
+      "options_en": [
+        "`repo:octo-org/octo-repo:ref:refs/heads/prod`",
+        "`repo:octo-org/octo-repo:environment:prod`",
+        "`environment:prod:repo:octo-org/octo-repo`",
+        "`repo:octo-org/octo-repo:job:prod`"
+      ],
+      "correct_index": 1,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "El proveedor en la nube compara el subject y otras claims del token con las condiciones preconfiguradas en la confianza del rol. En el ejemplo, el job con entorno `prod` lleva `repo:octo-org/octo-repo:environment:prod`.",
+      "explanation_en": "The cloud provider compares the token's subject and other claims with the conditions preconfigured in the role's trust. In the example, a job with the `prod` environment carries `repo:octo-org/octo-repo:environment:prod`.",
+      "source": "GitHub Docs, openid-connect (https://docs.github.com/en/actions/concepts/security/openid-connect)",
+      "expected_time_ms": 25000
+    },
+    {
+      "id": "q190406005",
+      "skill_id": "sk190406",
+      "type": "mcq",
+      "difficulty_tier": "easy",
+      "question_es": "Un equipo sustituye la clave de nube guardada como secreto por autenticación OIDC. ¿Qué característica tiene el token de acceso que emite el proveedor en la nube?",
+      "question_en": "A team replaces the cloud key stored as a secret with OIDC authentication. What characteristic does the access token issued by the cloud provider have?",
+      "options_es": [
+        "Es válido durante un año y se renueva a mano",
+        "Solo vale para un job y luego caduca",
+        "Se guarda cifrado en los secretos del repositorio para reutilizarlo en cada ejecución",
+        "Es válido para todos los workflows de la organización hasta que alguien lo revoque"
+      ],
+      "options_en": [
+        "It is valid for a year and renewed by hand",
+        "It is valid for one job, then expires",
+        "It is stored encrypted in the repository secrets to be reused on every run",
+        "It is valid for every workflow in the organization until someone revokes it"
+      ],
+      "correct_index": 1,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "Con OIDC el proveedor emite un token de corta duración que solo vale para un job. Así no hay que duplicar credenciales de larga duración como secretos de GitHub.",
+      "explanation_en": "With OIDC the provider issues a short-lived token valid for one job only. That removes the need to duplicate long-lived credentials as GitHub secrets.",
+      "source": "GitHub Docs, openid-connect (https://docs.github.com/en/actions/concepts/security/openid-connect)",
+      "expected_time_ms": 25000
+    },
+    {
+      "id": "q190406006",
+      "skill_id": "sk190406",
+      "type": "true_false",
+      "difficulty_tier": "easy",
+      "question_es": "Si se elimina un entorno, se borran sus secretos y reglas de protección, y los jobs que esperaban por las reglas de ese entorno fallan automáticamente.",
+      "question_en": "If an environment is deleted, its secrets and protection rules are removed, and any jobs waiting on that environment's rules fail automatically.",
+      "options_es": [
+        "Verdadero",
+        "Falso"
+      ],
+      "options_en": [
+        "True",
+        "False"
+      ],
+      "correct_index": 0,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "Eliminar un entorno borra sus secretos y reglas de protección; los jobs que esperaban por esas reglas fallan automáticamente.",
+      "explanation_en": "Deleting an environment removes its secrets and protection rules; jobs waiting on those rules fail automatically.",
+      "source": "GitHub Docs, manage-environments (https://docs.github.com/en/actions/how-tos/deploy/configure-and-manage-deployments/manage-environments)",
+      "expected_time_ms": 15000
+    },
+    {
+      "id": "q190406007",
+      "skill_id": "sk190406",
+      "type": "true_false",
+      "difficulty_tier": "medium",
+      "question_es": "Al limitar qué ramas y etiquetas pueden desplegar en un entorno, un único patrón de nombre puede cubrir a la vez una rama y una etiqueta.",
+      "question_en": "When restricting which branches and tags can deploy to an environment, a single name pattern can cover both a branch and a tag at once.",
+      "options_es": [
+        "Verdadero",
+        "Falso"
+      ],
+      "options_en": [
+        "True",
+        "False"
+      ],
+      "correct_index": 1,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "Cada regla elige un tipo de referencia (rama o etiqueta) y los patrones se configuran por separado para cada uno.",
+      "explanation_en": "Each rule picks one ref type (branch or tag), and patterns are configured separately for each.",
+      "source": "GitHub Docs, manage-environments (https://docs.github.com/en/actions/how-tos/deploy/configure-and-manage-deployments/manage-environments)",
+      "expected_time_ms": 15000
+    },
+    {
+      "id": "q190406008",
+      "skill_id": "sk190406",
+      "type": "fill_blank",
+      "difficulty_tier": "easy",
+      "question_es": "Las variables definidas en un entorno solo se leen desde los jobs que lo usan, y únicamente mediante el contexto ___.",
+      "question_en": "Variables defined in an environment can only be read from jobs that use it, and only through the ___ context.",
+      "options_es": null,
+      "options_en": null,
+      "correct_index": null,
+      "correct_answer_es": "vars",
+      "correct_answer_en": "vars",
+      "explanation_es": "Las variables de entorno de GitHub se consultan con el contexto `vars`, por ejemplo `${{ vars.NOMBRE }}`.",
+      "explanation_en": "Environment variables on GitHub are read through the `vars` context, for example `${{ vars.NAME }}`.",
+      "source": "GitHub Docs, manage-environments (https://docs.github.com/en/actions/how-tos/deploy/configure-and-manage-deployments/manage-environments)",
+      "expected_time_ms": 30000
+    },
+    {
+      "id": "q190406009",
+      "skill_id": "sk190406",
+      "type": "fill_blank",
+      "difficulty_tier": "medium",
+      "question_es": "Para impedir que quien lanzó una ejecución la apruebe él mismo, en la configuración del entorno se marca la opción (con su nombre en la interfaz de GitHub) ___.",
+      "question_en": "To stop the person who triggered a run from approving it themselves, the environment setting to select is ___.",
+      "options_es": null,
+      "options_en": null,
+      "correct_index": null,
+      "correct_answer_es": "Prevent self-review",
+      "correct_answer_en": "Prevent self-review",
+      "explanation_es": "Prevent self-review se configura junto a Required reviewers y evita que el autor de la ejecución sea quien la apruebe.",
+      "explanation_en": "Prevent self-review is set alongside Required reviewers and stops the run's author from being the one who approves it.",
+      "source": "GitHub Docs, manage-environments (https://docs.github.com/en/actions/how-tos/deploy/configure-and-manage-deployments/manage-environments)",
+      "expected_time_ms": 30000
+    },
+    {
+      "id": "q190406010",
+      "skill_id": "sk190406",
+      "type": "fill_blank",
+      "difficulty_tier": "hard",
+      "question_es": "Un administrador de la organización habilita la propiedad personalizada `business_unit` en los tokens OIDC. La claim que verá la política de confianza en la nube se llama ___.",
+      "question_en": "An organization admin enables the custom property `business_unit` in OIDC tokens. The claim the cloud trust policy will see is named ___.",
+      "options_es": null,
+      "options_en": null,
+      "correct_index": null,
+      "correct_answer_es": "repo_property_business_unit",
+      "correct_answer_en": "repo_property_business_unit",
+      "explanation_es": "Cada propiedad habilitada aparece como claim con el prefijo `repo_property_`, sin cambios en el workflow, y permite políticas de acceso basadas en atributos.",
+      "explanation_en": "Each enabled property appears as a claim with the `repo_property_` prefix, with no workflow changes, enabling attribute-based access policies.",
+      "source": "GitHub Docs, openid-connect (https://docs.github.com/en/actions/concepts/security/openid-connect)",
+      "expected_time_ms": 30000
+    }
+  ]
+}

@@ -1,0 +1,236 @@
+{
+  "questions": [
+    {
+      "id": "q190105001",
+      "skill_id": "sk190105",
+      "type": "mcq",
+      "difficulty_tier": "easy",
+      "question_es": "Un módulo define `instance_type` con `default = \"t2.micro\"` y en `terraform.tfvars` pone `t3.small`. Al ejecutar `terraform apply -var=\"instance_type=t3.medium\"`, ¿qué valor se usa?",
+      "question_en": "A module declares `instance_type` with `default = \"t2.micro\"`, and `terraform.tfvars` sets `t3.small`. When you run `terraform apply -var=\"instance_type=t3.medium\"`, which value is used?",
+      "options_es": [
+        "`t3.medium`",
+        "`t2.micro`",
+        "`t3.small`",
+        "Terraform da error por valores duplicados"
+      ],
+      "options_en": [
+        "`t3.medium`",
+        "`t2.micro`",
+        "`t3.small`",
+        "Terraform fails because of duplicate values"
+      ],
+      "correct_index": 0,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "Las opciones `-var` y `-var-file` de la línea de comandos tienen la mayor precedencia; `terraform.tfvars` va por debajo y el `default` es lo último.",
+      "explanation_en": "The command-line `-var` and `-var-file` options rank highest; `terraform.tfvars` comes below them and the `default` is last.",
+      "source": "Terraform Documentation, variables (https://developer.hashicorp.com/terraform/language/values/variables)",
+      "expected_time_ms": 25000
+    },
+    {
+      "id": "q190105002",
+      "skill_id": "sk190105",
+      "type": "mcq",
+      "difficulty_tier": "medium",
+      "question_es": "Quieres que la variable `environment` solo acepte `dev`, `staging` o `prod` y que Terraform muestre un mensaje propio si el valor no encaja. ¿Qué parte del bloque `variable` lo resuelve?",
+      "question_en": "You want the `environment` variable to accept only `dev`, `staging` or `prod`, and Terraform to show your own message when the value does not fit. Which part of the `variable` block does this?",
+      "options_es": [
+        "El argumento `type` declarado como lista con los tres valores permitidos",
+        "El argumento `description` con los valores permitidos",
+        "Un bloque `validation` con `condition`",
+        "El argumento `default` con el primer valor permitido"
+      ],
+      "options_en": [
+        "The `type` argument declared as a list with the three allowed values",
+        "The `description` argument listing the allowed values",
+        "A `validation` block with a `condition`",
+        "The `default` argument set to the first allowed value"
+      ],
+      "correct_index": 2,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "Un bloque `validation` comprueba el valor de entrada con `condition` y muestra `error_message` cuando no se cumple; `type`, `description` y `default` no restringen el contenido.",
+      "explanation_en": "A `validation` block checks the input value with `condition` and shows `error_message` when it fails; `type`, `description` and `default` do not restrict the content.",
+      "source": "Terraform Documentation, variables (https://developer.hashicorp.com/terraform/language/values/variables)",
+      "expected_time_ms": 25000
+    },
+    {
+      "id": "q190105003",
+      "skill_id": "sk190105",
+      "type": "mcq",
+      "difficulty_tier": "medium",
+      "question_es": "Un pipeline de CI/CD debe inyectar `environment = staging` sin crear ningún archivo adicional. ¿Qué mecanismo encaja mejor?",
+      "question_en": "A CI/CD pipeline must inject `environment = staging` without creating any extra file. Which mechanism fits best?",
+      "options_es": [
+        "Un `locals` con el valor dentro del módulo raíz",
+        "Un archivo `variables.tf` generado en cada ejecución",
+        "Un bloque `output` que exporte `environment`",
+        "Una variable de entorno `TF_VAR_environment`"
+      ],
+      "options_en": [
+        "A `locals` block holding the value inside the root module",
+        "A `variables.tf` file generated on every run",
+        "An `output` block that exports `environment`",
+        "An environment variable `TF_VAR_environment`"
+      ],
+      "correct_index": 3,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "El prefijo `TF_VAR_` seguido del nombre de la variable permite pasar valores desde el entorno, útil en pipelines.",
+      "explanation_en": "The `TF_VAR_` prefix followed by the variable name passes values from the environment, which suits pipelines.",
+      "source": "Terraform Documentation, variables (https://developer.hashicorp.com/terraform/language/values/variables)",
+      "expected_time_ms": 25000
+    },
+    {
+      "id": "q190105004",
+      "skill_id": "sk190105",
+      "type": "mcq",
+      "difficulty_tier": "hard",
+      "question_es": "Un compañero asigna un valor a `prod_env`, que no tiene bloque `variable`. ¿Cuál de estas situaciones hace que Terraform termine con error?",
+      "question_en": "A teammate assigns a value to `prod_env`, which has no `variable` block. Which of these situations makes Terraform fail with an error?",
+      "options_es": [
+        "Exportar `TF_VAR_prod_env` en el shell",
+        "Ponerlo en un archivo `.tfvars`",
+        "Ponerlo en un archivo `terraform.tfvars.json`",
+        "Pasarlo con `-var` en la línea de comandos"
+      ],
+      "options_en": [
+        "Exporting `TF_VAR_prod_env` in the shell",
+        "Putting it in a `.tfvars` file",
+        "Putting it in a `terraform.tfvars.json` file",
+        "Passing it with `-var` on the command line"
+      ],
+      "correct_index": 3,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "Con una variable no declarada, el entorno se ignora y los archivos de definición solo avisan; `-var` es lo que provoca un error.",
+      "explanation_en": "For an undeclared variable, the environment is ignored and definition files only warn; `-var` is what triggers an error.",
+      "source": "Terraform Documentation, variables (https://developer.hashicorp.com/terraform/language/values/variables)",
+      "expected_time_ms": 25000
+    },
+    {
+      "id": "q190105005",
+      "skill_id": "sk190105",
+      "type": "mcq",
+      "difficulty_tier": "easy",
+      "question_es": "Definiste `locals { resource_name = \"app-dev\" }`. ¿Cómo lo usas en el argumento `name` de un recurso?",
+      "question_en": "You defined `locals { resource_name = \"app-dev\" }`. How do you use it in a resource's `name` argument?",
+      "options_es": [
+        "`local.resource_name`",
+        "`locals.resource_name`",
+        "`var.resource_name`",
+        "`output.resource_name`"
+      ],
+      "options_en": [
+        "`local.resource_name`",
+        "`locals.resource_name`",
+        "`var.resource_name`",
+        "`output.resource_name`"
+      ],
+      "correct_index": 0,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "El bloque se llama `locals`, pero cada valor se referencia con la palabra en singular: `local.<NOMBRE>`.",
+      "explanation_en": "The block is called `locals`, but each value is referenced with the singular word: `local.<NAME>`.",
+      "source": "Terraform Documentation, locals (https://developer.hashicorp.com/terraform/language/values/locals)",
+      "expected_time_ms": 25000
+    },
+    {
+      "id": "q190105006",
+      "skill_id": "sk190105",
+      "type": "true_false",
+      "difficulty_tier": "medium",
+      "question_es": "Un valor definido en un bloque `locals` de un módulo hijo se puede leer directamente desde el módulo padre con `local.nombre`.",
+      "question_en": "A value defined in a `locals` block of a child module can be read directly from the parent module with `local.name`.",
+      "options_es": [
+        "Verdadero",
+        "Falso"
+      ],
+      "options_en": [
+        "True",
+        "False"
+      ],
+      "correct_index": 1,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "Los locals solo se acceden dentro del módulo donde se definen; para compartirlos hay que pasarlos como argumento a un módulo hijo o exponerlos con un `output`.",
+      "explanation_en": "Locals are only accessible inside the module where they are defined; to share them, pass them as an argument to a child module or expose them through an `output`.",
+      "source": "Terraform Documentation, locals (https://developer.hashicorp.com/terraform/language/values/locals)",
+      "expected_time_ms": 15000
+    },
+    {
+      "id": "q190105007",
+      "skill_id": "sk190105",
+      "type": "true_false",
+      "difficulty_tier": "easy",
+      "question_es": "Si un `output` está marcado con `sensitive = true`, `terraform output nombre` muestra un texto de sustitución en lugar del valor real.",
+      "question_en": "If an `output` is marked `sensitive = true`, `terraform output name` shows a placeholder instead of the real value.",
+      "options_es": [
+        "Verdadero",
+        "Falso"
+      ],
+      "options_en": [
+        "True",
+        "False"
+      ],
+      "correct_index": 0,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "La CLI muestra `<sensitive>` en vez del valor; con `-json` o `-raw` sí aparece en texto plano.",
+      "explanation_en": "The CLI prints `<sensitive>` instead of the value; with `-json` or `-raw` it does appear in plain text.",
+      "source": "Terraform Documentation, outputs (https://developer.hashicorp.com/terraform/language/values/outputs)",
+      "expected_time_ms": 15000
+    },
+    {
+      "id": "q190105008",
+      "skill_id": "sk190105",
+      "type": "fill_blank",
+      "difficulty_tier": "easy",
+      "question_es": "Un módulo hijo llamado `web_server` define un `output` llamado `instance_ip`. El módulo padre lo lee con `module.web_server.___`.",
+      "question_en": "A child module named `web_server` defines an `output` named `instance_ip`. The parent module reads it with `module.web_server.___`.",
+      "options_es": null,
+      "options_en": null,
+      "correct_index": null,
+      "correct_answer_es": "instance_ip",
+      "correct_answer_en": "instance_ip",
+      "explanation_es": "Un `output` del módulo hijo se expone al padre con la sintaxis `module.<MÓDULO_HIJO>.<SALIDA>`.",
+      "explanation_en": "A child module `output` is exposed to the parent with the `module.<CHILD_MODULE>.<OUTPUT>` syntax.",
+      "source": "Terraform Documentation, variables (https://developer.hashicorp.com/terraform/language/values/variables)",
+      "expected_time_ms": 30000
+    },
+    {
+      "id": "q190105009",
+      "skill_id": "sk190105",
+      "type": "fill_blank",
+      "difficulty_tier": "medium",
+      "question_es": "Para aplicar a mano el archivo de definición `production.tfvars` desde la CLI usarías: `terraform apply -___=\"production.tfvars\"`.",
+      "question_en": "To apply the definition file `production.tfvars` by hand from the CLI you would use: `terraform apply -___=\"production.tfvars\"`.",
+      "options_es": null,
+      "options_en": null,
+      "correct_index": null,
+      "correct_answer_es": "var-file",
+      "correct_answer_en": "var-file",
+      "explanation_es": "La opción `-var-file` aplica un archivo de definición de variables directamente desde la CLI.",
+      "explanation_en": "The `-var-file` option applies a variable definition file directly from the CLI.",
+      "source": "Terraform Documentation, variables (https://developer.hashicorp.com/terraform/language/values/variables)",
+      "expected_time_ms": 30000
+    },
+    {
+      "id": "q190105010",
+      "skill_id": "sk190105",
+      "type": "fill_blank",
+      "difficulty_tier": "hard",
+      "question_es": "En las versiones de Terraform que lo admiten, para que el valor de una variable no se guarde en los archivos de estado ni de plan, se añade el argumento ___ a su bloque `variable`.",
+      "question_en": "In the Terraform versions that support it, to keep a variable's value out of the state and plan files, you add the ___ argument to its `variable` block.",
+      "options_es": null,
+      "options_en": null,
+      "correct_index": null,
+      "correct_answer_es": "ephemeral",
+      "correct_answer_en": "ephemeral",
+      "explanation_es": "`ephemeral` omite el valor de estado y plan, a costa de restricciones sobre dónde se puede usar; `sensitive` solo lo oculta en la CLI.",
+      "explanation_en": "`ephemeral` leaves the value out of state and plan, at the cost of restrictions on where it can be used; `sensitive` only hides it in the CLI.",
+      "source": "Terraform Documentation, variables (https://developer.hashicorp.com/terraform/language/values/variables)",
+      "expected_time_ms": 30000
+    }
+  ]
+}

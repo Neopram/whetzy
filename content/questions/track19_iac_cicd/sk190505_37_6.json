@@ -1,0 +1,236 @@
+{
+  "questions": [
+    {
+      "id": "q190505001",
+      "skill_id": "sk190505",
+      "type": "mcq",
+      "difficulty_tier": "easy",
+      "question_es": "¿Qué evento y tipo de actividad dispara el flujo de ejemplo que publica la imagen en Docker Hub cada vez que se crea una versión nueva en GitHub?",
+      "question_en": "Which event and activity type trigger the example workflow that publishes the image to Docker Hub each time a new release is created on GitHub?",
+      "options_es": [
+        "`release` con el tipo de actividad `published`",
+        "`push` sobre la rama `main` del repositorio",
+        "`schedule` con una expresión cron semanal",
+        "`pull_request` con el tipo de actividad `closed`"
+      ],
+      "options_en": [
+        "`release` with the `published` activity type",
+        "`push` on the `main` branch of the repository",
+        "`schedule` with a weekly cron expression",
+        "`pull_request` with the `closed` activity type"
+      ],
+      "correct_index": 0,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "El ejemplo de Docker Hub se ejecuta cuando el evento `release` ocurre con el tipo de actividad `published`.",
+      "explanation_en": "The Docker Hub example runs when the `release` event occurs with the `published` activity type.",
+      "source": "GitHub Docs, publish-docker-images (https://docs.github.com/en/actions/tutorials/publish-packages/publish-docker-images)",
+      "expected_time_ms": 25000
+    },
+    {
+      "id": "q190505002",
+      "skill_id": "sk190505",
+      "type": "mcq",
+      "difficulty_tier": "easy",
+      "question_es": "Un paso usa `docker/build-push-action` con `push: true`, pero la compilación de la imagen falla. ¿Qué ocurre con el registro?",
+      "question_en": "A step uses `docker/build-push-action` with `push: true`, but the image build fails. What happens to the registry?",
+      "options_es": [
+        "Se sube la última capa que llegó a compilarse bien",
+        "Se sube una imagen vacía con la etiqueta indicada",
+        "No se sube nada porque la compilación no terminó con éxito",
+        "Se sube la imagen y el registro la marca como fallida"
+      ],
+      "options_en": [
+        "The last layer that built correctly is uploaded",
+        "An empty image with the given tag is uploaded",
+        "Nothing is uploaded because the build did not succeed",
+        "The image is uploaded and the registry flags it as failed"
+      ],
+      "correct_index": 2,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "Con `push: true` la imagen se envía al registro únicamente si se construyó correctamente.",
+      "explanation_en": "With `push: true` the image is sent to the registry only if it was built successfully.",
+      "source": "GitHub Docs, publish-docker-images (https://docs.github.com/en/actions/tutorials/publish-packages/publish-docker-images)",
+      "expected_time_ms": 25000
+    },
+    {
+      "id": "q190505003",
+      "skill_id": "sk190505",
+      "type": "fill_blank",
+      "difficulty_tier": "easy",
+      "question_es": "Al iniciar sesión en GitHub Packages con `login-action`, el valor de `password` puede ser el secreto generado automáticamente ___.",
+      "question_en": "When logging in to GitHub Packages with `login-action`, the `password` value can be the automatically generated secret ___.",
+      "options_es": null,
+      "options_en": null,
+      "correct_index": null,
+      "correct_answer_es": "GITHUB_TOKEN",
+      "correct_answer_en": "GITHUB_TOKEN",
+      "explanation_es": "No hace falta crear una credencial propia: se usa el secreto `GITHUB_TOKEN` que GitHub genera para cada ejecución.",
+      "explanation_en": "No custom credential is needed: the `GITHUB_TOKEN` secret that GitHub generates for each run is used.",
+      "source": "GitHub Docs, publish-docker-images (https://docs.github.com/en/actions/tutorials/publish-packages/publish-docker-images)",
+      "expected_time_ms": 30000
+    },
+    {
+      "id": "q190505004",
+      "skill_id": "sk190505",
+      "type": "true_false",
+      "difficulty_tier": "medium",
+      "question_es": "Verdadero o falso: según la documentación de GitHub, los runners alojados por GitHub no están sujetos a los límites de tasa que Docker Hub impone a las operaciones de subida y descarga.",
+      "question_en": "True or false: according to GitHub's documentation, GitHub-hosted runners are not subject to the rate limits that Docker Hub imposes on push and pull operations.",
+      "options_es": [
+        "Verdadero",
+        "Falso"
+      ],
+      "options_en": [
+        "True",
+        "False"
+      ],
+      "correct_index": 0,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "Es cierto: por un acuerdo entre GitHub y Docker, esos límites afectan a los runners autoalojados, no a los alojados por GitHub.",
+      "explanation_en": "True: because of an agreement between GitHub and Docker, those limits affect self-hosted runners, not GitHub-hosted ones.",
+      "source": "GitHub Docs, publish-docker-images (https://docs.github.com/en/actions/tutorials/publish-packages/publish-docker-images)",
+      "expected_time_ms": 15000
+    },
+    {
+      "id": "q190505005",
+      "skill_id": "sk190505",
+      "type": "mcq",
+      "difficulty_tier": "hard",
+      "question_es": "Un equipo publica la misma imagen en Docker Hub y en `ghcr.io` y necesita que una sola atestación verifique todas las copias. ¿Qué enfoque recomienda la guía?",
+      "question_en": "A team publishes the same image to Docker Hub and to `ghcr.io` and needs a single attestation to verify all copies. Which approach does the guide recommend?",
+      "options_es": [
+        "Poner `push-to-registry: true` en los dos pasos de compilación para que los digests de ambos registros coincidan",
+        "Usar exactamente los mismos tags en ambos registros, de modo que el digest resultante sea idéntico en los dos",
+        "Generar una atestación distinta para cada registro tras construir y subir por separado",
+        "Subir primero a un registro y replicar la imagen en el otro con una herramienta como `crane copy`"
+      ],
+      "options_en": [
+        "Set `push-to-registry: true` in both build steps so the digests of both registries match",
+        "Use exactly the same tags in both registries, so that the resulting digest is identical in both",
+        "Generate a distinct attestation for each registry after building and pushing separately",
+        "Push to one registry first and replicate the image to the other with a tool like `crane copy`"
+      ],
+      "correct_index": 3,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "Construir y subir por separado puede producir digests distintos; subir a uno y copiar mantiene un digest consistente.",
+      "explanation_en": "Building and pushing separately can produce different digests; pushing to one and copying keeps a consistent digest.",
+      "source": "GitHub Docs, publish-docker-images (https://docs.github.com/en/actions/tutorials/publish-packages/publish-docker-images)",
+      "expected_time_ms": 25000
+    },
+    {
+      "id": "q190505006",
+      "skill_id": "sk190505",
+      "type": "true_false",
+      "difficulty_tier": "medium",
+      "question_es": "Verdadero o falso: se pueden crear y usar contenedores de servicio dentro de una acción compuesta (composite action).",
+      "question_en": "True or false: you can create and use service containers inside a composite action.",
+      "options_es": [
+        "Verdadero",
+        "Falso"
+      ],
+      "options_en": [
+        "True",
+        "False"
+      ],
+      "correct_index": 1,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "Falso. Los pasos de un job pueden comunicarse con los contenedores de servicio de ese job, pero no es posible crearlos ni usarlos dentro de una acción compuesta.",
+      "explanation_en": "False. Steps in a job can talk to the job's service containers, but you cannot create and use them inside a composite action.",
+      "source": "GitHub Docs, use-docker-service-containers (https://docs.github.com/en/actions/tutorials/use-containerized-services/use-docker-service-containers)",
+      "expected_time_ms": 15000
+    },
+    {
+      "id": "q190505007",
+      "skill_id": "sk190505",
+      "type": "fill_blank",
+      "difficulty_tier": "medium",
+      "question_es": "En un workflow que publica una imagen, los valores `tags` y `labels` de `build-push-action` salen de la salida del paso que ejecuta `docker/___`.",
+      "question_en": "In a workflow that publishes an image, the `tags` and `labels` of `build-push-action` come from the output of the step running `docker/___`.",
+      "options_es": null,
+      "options_en": null,
+      "correct_index": null,
+      "correct_answer_es": "metadata-action",
+      "correct_answer_en": "metadata-action",
+      "explanation_es": "`metadata-action` extrae etiquetas y metadatos; con `id: meta` su salida se referencia en el paso de construcción y publicación.",
+      "explanation_en": "`metadata-action` extracts tags and labels; with `id: meta` its output is referenced in the build-and-push step.",
+      "source": "GitHub Docs, publish-docker-images (https://docs.github.com/en/actions/tutorials/publish-packages/publish-docker-images)",
+      "expected_time_ms": 30000
+    },
+    {
+      "id": "q190505008",
+      "skill_id": "sk190505",
+      "type": "mcq",
+      "difficulty_tier": "easy",
+      "question_es": "Un job se ejecuta dentro de un contenedor y declara un servicio con la etiqueta `redis`. ¿Con qué nombre de host llegan los pasos a ese servicio?",
+      "question_en": "A job runs inside a container and declares a service with the label `redis`. Which hostname do the steps use to reach that service?",
+      "options_es": [
+        "`localhost`",
+        "`127.0.0.1`",
+        "`service-redis`",
+        "`redis`"
+      ],
+      "options_en": [
+        "`localhost`",
+        "`127.0.0.1`",
+        "`service-redis`",
+        "`redis`"
+      ],
+      "correct_index": 3,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "El nombre de host del contenedor de servicio se asigna automáticamente a la etiqueta; además no hay que configurar puertos.",
+      "explanation_en": "The service container's hostname is automatically mapped to the label; no ports need to be configured either.",
+      "source": "GitHub Docs, use-docker-service-containers (https://docs.github.com/en/actions/tutorials/use-containerized-services/use-docker-service-containers)",
+      "expected_time_ms": 25000
+    },
+    {
+      "id": "q190505009",
+      "skill_id": "sk190505",
+      "type": "mcq",
+      "difficulty_tier": "medium",
+      "question_es": "Un job corre directamente en la máquina del runner y su servicio declara `ports: - 8080:80`. ¿Qué significa esa asignación?",
+      "question_en": "A job runs directly on the runner machine and its service declares `ports: - 8080:80`. What does that mapping mean?",
+      "options_es": [
+        "El puerto 8080 del contenedor se publica en el puerto 80 del host",
+        "El puerto 80 del contenedor queda accesible en el puerto 8080 del host Docker",
+        "Se asigna un puerto aleatorio del host al puerto 8080 del contenedor",
+        "Los puertos solo son visibles entre contenedores de la misma red, no desde el runner"
+      ],
+      "options_en": [
+        "Container port 8080 is published on host port 80",
+        "Container port 80 is reachable on port 8080 of the Docker host",
+        "A random host port is assigned to container port 8080",
+        "Ports are only visible between containers on the same network, not from the runner"
+      ],
+      "correct_index": 1,
+      "correct_answer_es": null,
+      "correct_answer_en": null,
+      "explanation_es": "En `host:contenedor`, `8080:80` asigna el puerto TCP 80 del contenedor al 8080 del host; los pasos lo usan vía `localhost:8080`.",
+      "explanation_en": "In `host:container`, `8080:80` maps TCP container port 80 to host port 8080; steps reach it through `localhost:8080`.",
+      "source": "GitHub Docs, use-docker-service-containers (https://docs.github.com/en/actions/tutorials/use-containerized-services/use-docker-service-containers)",
+      "expected_time_ms": 25000
+    },
+    {
+      "id": "q190505010",
+      "skill_id": "sk190505",
+      "type": "fill_blank",
+      "difficulty_tier": "hard",
+      "question_es": "Para arrancar un servicio con otro ejecutable que el de la imagen, la clave ___ sustituye la instrucción `ENTRYPOINT` de la imagen.",
+      "question_en": "To start a service with a different executable than the image's, the ___ key replaces the image's `ENTRYPOINT` instruction.",
+      "options_es": null,
+      "options_en": null,
+      "correct_index": null,
+      "correct_answer_es": "entrypoint",
+      "correct_answer_en": "entrypoint",
+      "explanation_es": "La clave `entrypoint` reemplaza `ENTRYPOINT`; `command` solo reemplaza `CMD` y basta para pasar opciones al servicio.",
+      "explanation_en": "The `entrypoint` key replaces `ENTRYPOINT`; `command` only replaces `CMD` and is enough to pass flags to the service.",
+      "source": "GitHub Docs, use-docker-service-containers (https://docs.github.com/en/actions/tutorials/use-containerized-services/use-docker-service-containers)",
+      "expected_time_ms": 30000
+    }
+  ]
+}
