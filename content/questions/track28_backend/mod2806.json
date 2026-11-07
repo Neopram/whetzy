@@ -75,18 +75,18 @@
       "question_es": "¿Qué efecto tiene `Cache-Control: no-cache` en una respuesta?",
       "question_en": "What effect does `Cache-Control: no-cache` have on a response?",
       "options_es": [
-        "Se almacena, pero se valida con el origen antes de cada reutilización",
-        "No se almacena en ninguna caché, ni privada ni compartida",
+        "Se reutiliza sin consultar al origen hasta que el usuario recargue",
         "Solo se almacena en el navegador y nunca en proxies intermedios ni CDN",
-        "Se reutiliza sin consultar al origen hasta que el usuario recargue"
+        "Se almacena, pero se valida con el origen antes de cada reutilización",
+        "No se almacena en ninguna caché, ni privada ni compartida"
       ],
       "options_en": [
-        "It is stored, but needs validation with the origin before each reuse",
-        "It is stored in no cache at all, neither private nor shared",
+        "It is reused without asking the origin until the user reloads the page",
         "It is kept only in the browser and never in proxies or CDNs in between",
-        "It is reused without asking the origin until the user reloads the page"
+        "It is stored, but needs validation with the origin before each reuse",
+        "It is stored in no cache at all, neither private nor shared"
       ],
-      "correct_index": 0,
+      "correct_index": 2,
       "explanation_es": "`no-cache` no significa «no guardar»: la caché puede almacenar la respuesta, pero debe revalidarla antes de reutilizarla. Para impedir el almacenamiento se usa `no-store`.",
       "explanation_en": "`no-cache` does not mean \"do not keep it\": the cache may store the response but must revalidate it before reuse. Preventing storage is the job of `no-store`.",
       "source": "HTTP caching — https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Caching"
@@ -98,16 +98,16 @@
       "question_es": "Una respuesta lleva `Cache-Control: max-age=60, s-maxage=600`. ¿Cómo la tratan las cachés?",
       "question_en": "A response carries `Cache-Control: max-age=60, s-maxage=600`. How do caches treat it?",
       "options_es": [
-        "Todas las cachés la consideran fresca durante 600 segundos",
+        "Se ignora `s-maxage` y todas las cachés aplican solo los 60 segundos",
         "Las cachés compartidas usan 600 s y las privadas siguen con 60 s",
         "Las cachés compartidas usan 60 segundos y las privadas usan 600",
-        "Se ignora `s-maxage` y todas las cachés aplican solo los 60 segundos"
+        "Todas las cachés la consideran fresca durante 600 segundos"
       ],
       "options_en": [
-        "Every cache treats it as fresh for 600 seconds",
+        "`s-maxage` is ignored and every cache applies only the 60 seconds",
         "Shared caches use 600 seconds while private caches stay with 60",
         "Shared caches use 60 seconds while private caches use 600",
-        "`s-maxage` is ignored and every cache applies only the 60 seconds"
+        "Every cache treats it as fresh for 600 seconds"
       ],
       "correct_index": 1,
       "explanation_es": "`s-maxage` solo afecta a las cachés compartidas y prevalece sobre `max-age` en ellas; las cachés privadas lo ignoran y se rigen por `max-age`.",
@@ -121,18 +121,18 @@
       "question_es": "¿Para qué sirve `public` en `Cache-Control: public, max-age=604800`?",
       "question_en": "What is `public` for in `Cache-Control: public, max-age=604800`?",
       "options_es": [
+        "Marca la respuesta como personalizada y válida solo para un usuario",
         "Obliga a las cachés a validar la respuesta antes de reutilizarla de nuevo",
         "Impide que el navegador conserve su propia copia de la respuesta",
-        "Permite que una caché compartida guarde respuestas con `Authorization`",
-        "Marca la respuesta como personalizada y válida solo para un usuario"
+        "Permite que una caché compartida guarde respuestas con `Authorization`"
       ],
       "options_en": [
+        "It marks the response as personalized and valid for a single user",
         "It forces caches to validate the response each time before reusing it",
         "It stops the browser from keeping its own copy of that response",
-        "It lets a shared cache store responses to `Authorization` requests",
-        "It marks the response as personalized and valid for a single user"
+        "It lets a shared cache store responses to `Authorization` requests"
       ],
-      "correct_index": 2,
+      "correct_index": 3,
       "explanation_es": "Las respuestas a peticiones con `Authorization` normalmente no se guardan en cachés compartidas; `public` levanta esa restricción. Sin esa cabecera en la petición no hace falta.",
       "explanation_en": "Responses to requests with `Authorization` are normally not kept in shared caches; `public` lifts that restriction. Without that header on the request it is not needed.",
       "source": "Cache-Control header — https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Cache-Control"
@@ -144,18 +144,18 @@
       "question_es": "Un cliente reanuda una descarga con `Range` y el recurso cambió en el servidor. ¿Qué ventaja da `If-Range` frente a `If-Match`?",
       "question_en": "A client resumes a download with `Range` and the resource changed on the server. What advantage does `If-Range` have over `If-Match`?",
       "options_es": [
-        "Admite varias ETag en la misma condición, así que es más flexible",
         "Hace que el servidor responda `304` y el cliente conserve lo descargado",
         "Obliga al cliente a reiniciar la descarga cuando recibe un error `412`",
-        "El servidor envía el recurso completo sin error ni segunda petición"
+        "El servidor envía el recurso completo sin error ni segunda petición",
+        "Admite varias ETag en la misma condición, así que es más flexible"
       ],
       "options_en": [
-        "It accepts several ETags in one condition, so it is more flexible",
         "It makes the server answer `304` so the client keeps what it downloaded",
         "It forces the client to restart the download after receiving a `412` error",
-        "The server sends the whole resource with no error and no second request"
+        "The server sends the whole resource with no error and no second request",
+        "It accepts several ETags in one condition, so it is more flexible"
       ],
-      "correct_index": 3,
+      "correct_index": 2,
       "explanation_es": "Con `If-Match` el servidor devuelve un error y el cliente debe reiniciar con otra petición. Con `If-Range`, si el recurso cambió, el servidor manda directamente el recurso completo; a cambio solo admite una ETag.",
       "explanation_en": "With `If-Match` the server returns an error and the client must start over with another request. With `If-Range`, if the resource changed, the server directly sends the whole resource; the trade-off is that it takes only one ETag.",
       "source": "HTTP conditional requests — https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Conditional_requests"
@@ -167,18 +167,18 @@
       "question_es": "¿Por qué añadir `immutable` a un recurso con URL versionada y `max-age` largo?",
       "question_en": "Why add `immutable` to a resource with a versioned URL and a long `max-age`?",
       "options_es": [
-        "Para que las cachés compartidas borren su copia al salir otra versión",
-        "Para evitar la petición condicional del navegador al recargar la página",
+        "Para obligar a validar la copia con el origen en cada recarga del usuario",
         "Para que se almacene la respuesta aunque la petición lleve `Authorization`",
-        "Para obligar a validar la copia con el origen en cada recarga del usuario"
+        "Para que las cachés compartidas borren su copia al salir otra versión",
+        "Para evitar la petición condicional del navegador al recargar la página"
       ],
       "options_en": [
-        "So shared caches delete their copy when a newer version is published",
-        "To skip the conditional request the browser would send on a page reload",
+        "To force validation against the origin on every reload by the user",
         "So the response gets stored even when the request carries `Authorization`",
-        "To force validation against the origin on every reload by the user"
+        "So shared caches delete their copy when a newer version is published",
+        "To skip the conditional request the browser would send on a page reload"
       ],
-      "correct_index": 1,
+      "correct_index": 3,
       "explanation_es": "Aunque el contenido nunca cambie, al recargar el navegador revalida. `immutable` indica que no hace falta, así que se evitan esas peticiones innecesarias.",
       "explanation_en": "Even if the content never changes, the browser revalidates on reload. `immutable` says that is unnecessary, so those needless requests are avoided.",
       "source": "HTTP caching — https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Caching"
@@ -190,18 +190,18 @@
       "question_es": "Una petición de revalidación lleva `If-Modified-Since` e `If-None-Match` a la vez. ¿Cuál manda?",
       "question_en": "A revalidation request carries both `If-Modified-Since` and `If-None-Match`. Which one takes precedence?",
       "options_es": [
-        "`If-Modified-Since`, porque una fecha es más precisa que una etiqueta",
-        "Ninguna de las dos; el servidor rechaza la petición con un error `400`",
         "`If-None-Match`, que manda como validador cuando se revalida la copia",
-        "Ambas se evalúan y basta con que una coincida para responder `304`"
+        "`If-Modified-Since`, porque una fecha es más precisa que una etiqueta",
+        "Ambas se evalúan y basta con que una coincida para responder `304`",
+        "Ninguna de las dos; el servidor rechaza la petición con un error `400`"
       ],
       "options_en": [
-        "`If-Modified-Since`, because a date is more precise than a tag",
-        "Neither one; the server rejects the request with a `400` error",
         "`If-None-Match`, which wins as the validator on revalidation",
-        "Both are evaluated and one match is enough to answer `304`"
+        "`If-Modified-Since`, because a date is more precise than a tag",
+        "Both are evaluated and one match is enough to answer `304`",
+        "Neither one; the server rejects the request with a `400` error"
       ],
-      "correct_index": 2,
+      "correct_index": 0,
       "explanation_es": "Cuando están las dos, `If-None-Match` tiene prioridad como validador. Por eso conviene enviar `ETag`, y `Last-Modified` sirve además a otros usos como CMS y rastreadores.",
       "explanation_en": "When both are present, `If-None-Match` takes precedence as the validator. That is why sending `ETag` pays off, while `Last-Modified` still serves other uses such as CMSs and crawlers.",
       "source": "HTTP caching — https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Caching"
@@ -281,16 +281,16 @@
       "question_es": "Un elemento es muy costoso de recuperar del almacén de datos. ¿Qué configuración de caché es la más sensata para él?",
       "question_en": "One item is very expensive to fetch from the data store. Which cache setup makes the most sense for it?",
       "options_es": [
-        "Aplicarle la política global idéntica y dejar que se expulse como el resto",
+        "Dar a su entrada la expiración más corta posible para renovarla a menudo",
         "Configurarlo por separado para conservarlo aunque se lea menos a menudo",
-        "Excluirlo de la caché y leerlo siempre directamente del almacén origen",
-        "Dar a su entrada la expiración más corta posible para renovarla a menudo"
+        "Aplicarle la política global idéntica y dejar que se expulse como el resto",
+        "Excluirlo de la caché y leerlo siempre directamente del almacén origen"
       ],
       "options_en": [
-        "Apply the same global policy and let it be evicted like the rest",
+        "Give its entry the shortest possible expiration so it is renewed often",
         "Configure it individually so it stays cached even if it is read less often",
-        "Leave it out of the cache and always read it straight from the origin store",
-        "Give its entry the shortest possible expiration so it is renewed often"
+        "Apply the same global policy and let it be evicted like the rest",
+        "Leave it out of the cache and always read it straight from the origin store"
       ],
       "correct_index": 1,
       "explanation_es": "Una única política global puede no servir para todos los elementos. Si recuperar un elemento cuesta mucho, compensa conservarlo en la caché aunque se acceda menos que a los baratos.",
@@ -304,18 +304,18 @@
       "question_es": "Redis alcanza su límite de memoria con la política de expulsión `noeviction`. ¿Qué ocurre?",
       "question_en": "Redis reaches its memory limit with the `noeviction` eviction policy. What happens?",
       "options_es": [
-        "Retira la clave menos usada recientemente entre todas las existentes",
-        "Borra al azar una de las claves que tienen un TTL asignado",
         "Las operaciones de escritura fallan mientras la memoria siga llena",
-        "Descarta primero las claves más antiguas sin mirar si se usan"
+        "Descarta primero las claves más antiguas sin mirar si se usan",
+        "Borra al azar una de las claves que tienen un TTL asignado",
+        "Retira la clave menos usada recientemente entre todas las existentes"
       ],
       "options_en": [
-        "It removes the least recently used key among all existing keys",
-        "It deletes at random one of the keys that have a TTL assigned",
         "Write operations are rejected for as long as the memory remains full",
-        "It discards the oldest keys first without checking whether they are used"
+        "It discards the oldest keys first without checking whether they are used",
+        "It deletes at random one of the keys that have a TTL assigned",
+        "It removes the least recently used key among all existing keys"
       ],
-      "correct_index": 2,
+      "correct_index": 0,
       "explanation_es": "Con `noeviction` Redis no retira ninguna clave: cuando la memoria se llena, las escrituras fallan. Las otras opciones describen políticas distintas (`allkeys-lru`, `volatile-random`, FIFO).",
       "explanation_en": "With `noeviction` Redis removes no key at all: once memory is full, writes fail. The other options describe different policies (`allkeys-lru`, `volatile-random`, FIFO).",
       "source": "Caching Guidance — https://learn.microsoft.com/azure/architecture/best-practices/caching"
@@ -327,18 +327,18 @@
       "question_es": "¿Qué hace una política de expulsión de tipo most-recently-used (MRU)?",
       "question_en": "What does a most-recently-used (MRU) eviction policy do?",
       "options_es": [
-        "Retira primero los elementos más antiguos, según su orden de entrada",
-        "Retira los elementos cuando un suceso, como una modificación, lo dispara",
         "Retira los elementos menos usados porque seguramente no se pedirán más",
-        "Retira lo usado más recientemente, suponiendo que no se volverá a pedir"
+        "Retira los elementos cuando un suceso, como una modificación, lo dispara",
+        "Retira lo usado más recientemente, suponiendo que no se volverá a pedir",
+        "Retira primero los elementos más antiguos, según su orden de entrada"
       ],
       "options_en": [
-        "It removes the oldest items first, following their order of entry",
-        "It removes items when a triggering event, such as a modification, fires",
         "It removes the least used items since they are unlikely to be asked for again",
-        "It removes whatever was used most recently, assuming it won't be needed"
+        "It removes items when a triggering event, such as a modification, fires",
+        "It removes whatever was used most recently, assuming it won't be needed",
+        "It removes the oldest items first, following their order of entry"
       ],
-      "correct_index": 3,
+      "correct_index": 2,
       "explanation_es": "MRU expulsa precisamente lo último que se usó, bajo la hipótesis de que ese dato no hará falta de nuevo. Lo más antiguo es FIFO; lo disparado por un evento es la expulsión explícita; lo menos usado es LRU.",
       "explanation_en": "MRU evicts precisely what was used last, on the assumption that the data will not be needed again. Oldest-first is FIFO; event-triggered is explicit removal; least used is LRU.",
       "source": "Caching Guidance — https://learn.microsoft.com/azure/architecture/best-practices/caching"
@@ -350,18 +350,18 @@
       "question_es": "¿Qué desventaja tiene una caché compartida frente a una caché privada dentro de cada instancia?",
       "question_en": "What is a drawback of a shared cache compared with a private cache inside each instance?",
       "options_es": [
-        "Cada instancia acaba viendo una versión distinta de los datos cacheados",
         "Responde con más lentitud, porque ya no reside junto a cada instancia",
-        "No admite crecer añadiendo más servidores al conjunto que la aloja",
-        "Exige guardar en ella la única copia de los datos importantes"
+        "Cada instancia acaba viendo una versión distinta de los datos cacheados",
+        "Exige guardar en ella la única copia de los datos importantes",
+        "No admite crecer añadiendo más servidores al conjunto que la aloja"
       ],
       "options_en": [
-        "Each instance ends up seeing a different version of the cached data",
         "It responds more slowly, as it no longer sits beside each instance",
-        "It cannot grow by adding more servers to the group that hosts it",
-        "It requires keeping the only copy of the important data in it"
+        "Each instance ends up seeing a different version of the cached data",
+        "It requires keeping the only copy of the important data in it",
+        "It cannot grow by adding more servers to the group that hosts it"
       ],
-      "correct_index": 1,
+      "correct_index": 0,
       "explanation_es": "La caché compartida vive fuera de las instancias, así que acceder a ella es más lento que a una memoria local. Que cada instancia vea datos distintos es el problema de la caché privada, y la compartida escala añadiendo servidores.",
       "explanation_en": "A shared cache lives outside the instances, so reaching it is slower than reading local memory. Instances seeing different data is the private-cache problem, and a shared cache scales by adding servers.",
       "source": "Caching Guidance — https://learn.microsoft.com/azure/architecture/best-practices/caching"
@@ -373,18 +373,18 @@
       "question_es": "¿Qué riesgo tiene precargar por completo una caché grande cuando arranca la aplicación?",
       "question_en": "What risk comes with fully prepopulating a large cache when the application starts?",
       "options_es": [
-        "Los datos precargados caducan enseguida y nunca llegan a servirse",
         "La caché rechaza después cualquier escritura que haga la aplicación",
         "Puede someter al almacén original a una carga súbita y muy alta",
-        "Las instancias dejan de compartir la misma vista de los datos"
+        "Las instancias dejan de compartir la misma vista de los datos",
+        "Los datos precargados caducan enseguida y nunca llegan a servirse"
       ],
       "options_en": [
-        "The preloaded data expires right away and is never served",
         "The cache then rejects any write made by the application",
         "It can overload the data store with a sudden, heavy load",
-        "Instances stop sharing the same view of the cached data"
+        "Instances stop sharing the same view of the cached data",
+        "The preloaded data expires right away and is never served"
       ],
-      "correct_index": 2,
+      "correct_index": 1,
       "explanation_es": "Sembrar una caché grande obliga a leer muchos datos del almacén a la vez al arrancar, y eso puede saturarlo. Por eso conviene analizar qué precargar en lugar de llenarla entera sin criterio.",
       "explanation_en": "Seeding a large cache means reading lots of data from the store at once on startup, which can overload it. That is why it pays to analyze what to preload instead of filling it blindly.",
       "source": "Caching Guidance — https://learn.microsoft.com/azure/architecture/best-practices/caching"
@@ -396,18 +396,18 @@
       "question_es": "¿Qué inconveniente tiene la concurrencia pesimista cuando varias instancias comparten una caché?",
       "question_en": "What is a drawback of pessimistic concurrency when several instances share a cache?",
       "options_es": [
-        "Permite que una instancia pise sin saberlo los cambios de otra",
-        "Obliga a comparar la versión del dato en cada lectura que se haga",
         "Solo es válida cuando las colisiones entre instancias son improbables",
-        "Puede bloquear a otras instancias que necesitan esos mismos datos"
+        "Obliga a comparar la versión del dato en cada lectura que se haga",
+        "Puede bloquear a otras instancias que necesitan esos mismos datos",
+        "Permite que una instancia pise sin saberlo los cambios de otra"
       ],
       "options_en": [
-        "It lets one instance overwrite another's changes without knowing",
-        "It forces a comparison of the data's version on every single read",
         "It is only valid when collisions between instances are quite unlikely",
-        "It can block other instances that need to work with the same data"
+        "It forces a comparison of the data's version on every single read",
+        "It can block other instances that need to work with the same data",
+        "It lets one instance overwrite another's changes without knowing"
       ],
-      "correct_index": 3,
+      "correct_index": 2,
       "explanation_es": "El enfoque pesimista bloquea el dato al leerlo: evita colisiones, pero otras instancias que lo necesiten quedan esperando. Por eso afecta a la escalabilidad y se reserva para operaciones breves.",
       "explanation_en": "The pessimistic approach locks the data when reading it: it prevents collisions, but other instances that need it end up waiting. That is why it hurts scalability and is kept for short operations.",
       "source": "Caching Guidance — https://learn.microsoft.com/azure/architecture/best-practices/caching"
@@ -487,18 +487,18 @@
       "question_es": "Un cliente llama a un servicio que responde HTTP 429 con una cabecera `Retry-After`. ¿Qué estrategia de reintento recomienda el patrón?",
       "question_en": "A client calls a service that answers with HTTP 429 and a `Retry-After` header. Which retry approach does the pattern recommend?",
       "options_es": [
-        "Reintentar de inmediato en bucle hasta que la llamada funcione",
+        "Dejar de reintentar y descartar toda petición rechazada",
         "Reintentar con un temporizador fijo, retrasos iguales y sin tope",
-        "Limitar los reintentos y añadir pequeñas pausas aleatorias",
-        "Dejar de reintentar y descartar toda petición rechazada"
+        "Reintentar de inmediato en bucle hasta que la llamada funcione",
+        "Limitar los reintentos y añadir pequeñas pausas aleatorias"
       ],
       "options_en": [
-        "Retry at once in a tight loop until the call finally succeeds",
+        "Stop retrying and drop every request the service rejected",
         "Retry on a fixed timer with identical delays and no retry cap",
-        "Limit retries and add small random delays between attempts",
-        "Stop retrying and drop every request the service rejected"
+        "Retry at once in a tight loop until the call finally succeeds",
+        "Limit retries and add small random delays between attempts"
       ],
-      "correct_index": 2,
+      "correct_index": 3,
       "explanation_es": "Los reintentos ciegos o agresivos aumentan la carga y provocan tormentas de reintentos. Lo adecuado es respetar la señal de contrapresión, reintentar pocas veces y añadir esperas aleatorias pequeñas.",
       "explanation_en": "Blind or aggressive retries raise the load and cause retry storms. The right move is to honor the back-pressure signal, retry only a few times, and add small random delays.",
       "source": "Rate Limiting Pattern — https://learn.microsoft.com/azure/architecture/patterns/rate-limiting-pattern"
@@ -510,18 +510,18 @@
       "question_es": "¿Para qué sirve un límite de salida (outbound rate limit) dentro del patrón Throttling?",
       "question_en": "What is the purpose of an outbound rate limit within the Throttling pattern?",
       "options_es": [
+        "Frenar llamadas a una dependencia caída y reanudar al recuperarse",
         "Ocultar los errores de la dependencia reintentando hasta que cesen",
         "Elevar el máximo de llamadas que cada inquilino puede enviar",
-        "Bloquear tráfico malicioso en el borde de red antes de que llegue",
-        "Frenar llamadas a una dependencia caída y reanudar al recuperarse"
+        "Bloquear tráfico malicioso en el borde de red antes de que llegue"
       ],
       "options_en": [
+        "Cut calls to a failing dependency and resume after it recovers",
         "Hide dependency errors from callers by retrying until they stop",
         "Raise the ceiling on how many calls each tenant may send inward",
-        "Block malicious traffic at the network edge before it arrives",
-        "Cut calls to a failing dependency and resume after it recovers"
+        "Block malicious traffic at the network edge before it arrives"
       ],
-      "correct_index": 3,
+      "correct_index": 0,
       "explanation_es": "El límite de salida reduce las llamadas propias hacia una dependencia que falla, evita llenar los registros y ahorra reintentos inútiles. Cuando la dependencia se recupera, el flujo normal se restablece.",
       "explanation_en": "An outbound limit lowers your own calls toward a failing dependency, avoids flooding the logs, and saves pointless retries. Once the dependency recovers, normal flow is restored.",
       "source": "Throttling Pattern — https://learn.microsoft.com/azure/architecture/patterns/throttling"
@@ -533,18 +533,18 @@
       "question_es": "¿Por qué conservar el throttling dentro de la aplicación aunque haya protección DDoS y reglas de tasa del WAF en el borde?",
       "question_en": "Why keep application-level throttling even when DDoS protection and WAF rate rules sit at the edge?",
       "options_es": [
+        "El límite interno absorbe inundaciones volumétricas y deja el borde opcional",
         "El WAF ya mide a cada inquilino, así que el límite interno sobra",
         "El borde frena el tráfico volumétrico, no a un usuario legítimo que satura",
-        "El límite interno absorbe inundaciones volumétricas y deja el borde opcional",
         "Ambas capas hacen el mismo trabajo, así que la segunda es solo un repuesto"
       ],
       "options_en": [
+        "App-level throttling absorbs volumetric floods, making edge rules optional",
         "The WAF already meters every tenant, so app limits add nothing",
         "Edge filters drop volumetric abuse, not a legitimate overloading user",
-        "App-level throttling absorbs volumetric floods, making edge rules optional",
         "Both layers do the same job, so the second is only a spare copy"
       ],
-      "correct_index": 1,
+      "correct_index": 2,
       "explanation_es": "Las defensas de borde descartan tráfico volumétrico o malicioso, pero no impiden que un usuario legítimo sobrecargue el servicio. El throttling interno mide ese tráfico legítimo con límites propios, por eso se usan las dos capas.",
       "explanation_en": "Edge defenses discard volumetric or malicious traffic, but they do not stop a legitimate user from overloading the service. In-app throttling meters that legitimate traffic against its own limits, so both layers are used.",
       "source": "Throttling Pattern — https://learn.microsoft.com/azure/architecture/patterns/throttling"
@@ -556,14 +556,14 @@
       "question_es": "Un límite debe valer para varias réplicas, pero cada una lleva su propio contador en memoria. ¿Qué falla?",
       "question_en": "A limit must hold across several replicas, but each replica keeps its own in-memory counter. What goes wrong?",
       "options_es": [
-        "Añaden latencia a cada decisión porque consultan un almacén compartido",
         "Sobrecuentan y rechazan a quien se mantuvo dentro del límite",
+        "Añaden latencia a cada decisión porque consultan un almacén compartido",
         "Subcuentan a un llamante cuyas peticiones se reparten entre réplicas",
         "Solo funcionan si el límite se aplica a un único inquilino"
       ],
       "options_en": [
-        "They add latency to every decision because they query a shared store",
         "They overcount, rejecting callers who stayed within the limit",
+        "They add latency to every decision because they query a shared store",
         "They undercount a caller whose requests are spread over replicas",
         "They only work when the limit applies to a single tenant"
       ],
@@ -579,18 +579,18 @@
       "question_es": "¿Por qué un diseño de throttling debe ponderar las operaciones por coste en lugar de tratarlas todas igual?",
       "question_en": "Why should a throttling design weight operations by cost rather than treat them all alike?",
       "options_es": [
-        "Las escrituras se rechazan antes, así que leer no necesita límite",
+        "Las operaciones cuestan distinto: leer puede tener un límite mayor",
         "Toda operación debe consumir la misma cuota para medir con justicia",
         "Las llamadas más caras deben ejecutarse antes y las baratas esperar",
-        "Las operaciones cuestan distinto: leer puede tener un límite mayor"
+        "Las escrituras se rechazan antes, así que leer no necesita límite"
       ],
       "options_en": [
-        "Writes are rejected first, so reads need no limit of their own",
+        "Operations differ in cost, so reads may be given a higher limit",
         "Every operation must consume the same quota to keep metering fair",
         "Costlier calls should run first so cheap ones queue behind them",
-        "Operations differ in cost, so reads may be given a higher limit"
+        "Writes are rejected first, so reads need no limit of their own"
       ],
-      "correct_index": 3,
+      "correct_index": 0,
       "explanation_es": "Las operaciones no tienen el mismo coste de ejecución: por ejemplo, el límite puede ser mayor para lecturas y menor para escrituras. Ignorar ese coste puede agotar la capacidad y abrir un vector de ataque.",
       "explanation_en": "Operations do not share the same execution cost: for example, the limit may be higher for reads and lower for writes. Ignoring that cost can exhaust capacity and open an attack vector.",
       "source": "Throttling Pattern — https://learn.microsoft.com/azure/architecture/patterns/throttling"
@@ -602,18 +602,18 @@
       "question_es": "¿Por qué es arriesgado retener el trabajo pendiente en memoria de la aplicación hasta que el servicio limitado se recupere?",
       "question_en": "Why is it risky to hold the backlog in application memory until the throttled service recovers?",
       "options_es": [
-        "Lo guardado en memoria se pierde si la aplicación deja de responder",
         "El búfer amplía la cuota del servicio, así que cesan los rechazos",
+        "Las colas en memoria las bloquea la propia política de throttling",
         "Almacenar en búfer envía antes los registros y el servicio se recupera",
-        "Las colas en memoria las bloquea la propia política de throttling"
+        "Lo guardado en memoria se pierde si la aplicación deja de responder"
       ],
       "options_en": [
-        "Anything held only in memory is lost if the app stops responding",
         "Buffers raise the service's quota, so rejected calls stop happening",
+        "In-memory queues are blocked by the service's own throttling policy",
         "Buffering sends records faster, so the service recovers sooner",
-        "In-memory queues are blocked by the service's own throttling policy"
+        "Anything held only in memory is lost if the app stops responding"
       ],
-      "correct_index": 0,
+      "correct_index": 3,
       "explanation_es": "Si la aplicación deja de responder, lo almacenado en memoria puede perderse. La alternativa es enviar los registros a un sistema de mensajería duradero y leerlos a un ritmo controlado.",
       "explanation_en": "If the application stops responding, whatever sits in memory may be lost. The alternative is to send the records to a durable messaging system and read them at a controlled pace.",
       "source": "Rate Limiting Pattern — https://learn.microsoft.com/azure/architecture/patterns/rate-limiting-pattern"
@@ -693,14 +693,14 @@
       "question_es": "Un almacén de datos está dividido en varios shards y el cliente envuelve todas las llamadas en un único circuit breaker. Un shard falla y los demás están sanos. ¿Qué riesgo hay?",
       "question_en": "A data store is split into several shards and the client wraps every call in one single circuit breaker. One shard is failing while the others are healthy. What is the risk?",
       "options_es": [
-        "El breaker lleva un contador aparte para cada shard, así que el que falla queda aislado sin trabajo extra",
         "El breaker ignora los errores de un solo shard, así que el que falla sigue recibiendo todo el tráfico y los sanos no pierden ninguno",
+        "El breaker lleva un contador aparte para cada shard, así que el que falla queda aislado sin trabajo extra",
         "El breaker solo se dispara si fallan todos los shards a la vez, así que uno defectuoso nunca afecta a quienes lo llaman en absoluto",
         "El breaker mezcla las respuestas de error, así que pueden bloquearse los shards sanos mientras se sigue intentando el que falla"
       ],
       "options_en": [
-        "The breaker keeps a separate failure counter for each shard on its own, so the failing shard is isolated without extra design work",
         "The breaker ignores errors from a single shard, so the failing shard keeps all the traffic while healthy shards lose none",
+        "The breaker keeps a separate failure counter for each shard on its own, so the failing shard is isolated without extra design work",
         "The breaker trips only when every shard fails together, so one bad shard never has any effect on the callers at all",
         "The breaker merges the error responses, so healthy shards may be blocked while calls to the failing shard are still attempted"
       ],
@@ -716,18 +716,18 @@
       "question_es": "Un servicio procesa bien una petición, pero la respuesta se pierde por el camino y el cliente reintenta. ¿Por qué importa que la operación sea idempotente?",
       "question_en": "A service processes a request correctly, but the response gets lost on the way back and the client retries. Why does it matter whether the operation is idempotent?",
       "options_es": [
-        "Porque una operación idempotente nunca se reintenta, así que la respuesta perdida se descarta sin segundo intento",
         "Porque repetir una operación idempotente es seguro; una no idempotente podría ejecutarse dos veces con efectos no deseados",
-        "Porque las operaciones idempotentes no pueden fallar por tiempo de espera, así que el cliente nunca decide si reintentarlas en absoluto",
-        "Porque una pausa entre reintentos convierte cualquier operación no idempotente en idempotente en cuanto la política espera"
+        "Porque una operación idempotente nunca se reintenta, así que la respuesta perdida se descarta sin segundo intento",
+        "Porque una pausa entre reintentos convierte cualquier operación no idempotente en idempotente en cuanto la política espera",
+        "Porque las operaciones idempotentes no pueden fallar por tiempo de espera, así que el cliente nunca decide si reintentarlas en absoluto"
       ],
       "options_en": [
-        "Because an idempotent operation is never retried, so the lost response is simply dropped and no second attempt takes place",
         "Because repeating an idempotent operation is safe, while a non-idempotent one could run twice with unwanted side effects",
-        "Because idempotent operations cannot fail with time-outs, so the client never needs to decide whether to retry them at all",
-        "Because a retry delay turns any non-idempotent operation into an idempotent one once the policy waits between attempts"
+        "Because an idempotent operation is never retried, so the lost response is simply dropped and no second attempt takes place",
+        "Because a retry delay turns any non-idempotent operation into an idempotent one once the policy waits between attempts",
+        "Because idempotent operations cannot fail with time-outs, so the client never needs to decide whether to retry them at all"
       ],
-      "correct_index": 1,
+      "correct_index": 0,
       "explanation_es": "Si la operación es idempotente, repetirla es inherentemente seguro. Si no, el reintento puede ejecutarla más de una vez, porque el cliente supone que la primera petición no llegó cuando en realidad sí se procesó.",
       "explanation_en": "If the operation is idempotent, repeating it is inherently safe. If not, the retry can execute it more than once, because the client assumes the first request never arrived when it was in fact processed.",
       "source": "Context and problem — https://learn.microsoft.com/azure/architecture/patterns/retry"
@@ -740,17 +740,17 @@
       "question_en": "A task with its own retry policy invokes another task that also has one. What does the Retry pattern guidance suggest?",
       "options_es": [
         "Dar a ambas tareas el mismo número elevado de reintentos para que cada fallo se absorba en el nivel más bajo de la cadena",
-        "Quitar los reintentos de la tarea de nivel superior para que solo la tarea interna decida cómo se gestiona cada fallo ocurrido",
         "Hacer que la tarea inferior falle rápido e informe de la causa, y que la tarea que la llama aplique su propia política",
-        "Dejar que ambas capas reintenten por separado, porque la capa extra de intentos solo acorta el tiempo total"
+        "Dejar que ambas capas reintenten por separado, porque la capa extra de intentos solo acorta el tiempo total",
+        "Quitar los reintentos de la tarea de nivel superior para que solo la tarea interna decida cómo se gestiona cada fallo ocurrido"
       ],
       "options_en": [
         "Give both tasks the same large number of retries so that every single failure is absorbed at the lowest level of the chain",
-        "Remove the retries from the higher-level task so that only the inner task decides how every failure gets handled",
         "Make the lower-level task fail fast and report the cause, and let the calling task apply its own retry policy later",
-        "Let both layers retry independently, since the extra layer of attempts only shortens the total processing time"
+        "Let both layers retry independently, since the extra layer of attempts only shortens the total processing time",
+        "Remove the retries from the higher-level task so that only the inner task decides how every failure gets handled"
       ],
-      "correct_index": 2,
+      "correct_index": 1,
       "explanation_es": "Una capa extra de reintentos puede añadir largas demoras al proceso. Es mejor que la tarea inferior falle rápido y comunique el motivo, y que la superior decida según su propia política.",
       "explanation_en": "Stacking retry policies on top of each other can stretch the processing time a lot. The inner task should give up quickly and say why, and the outer task then applies its own rules.",
       "source": "Context and problem — https://learn.microsoft.com/azure/architecture/patterns/retry"
@@ -763,17 +763,17 @@
       "question_en": "In which situation is a circuit breaker a poor fit?",
       "options_es": [
         "Llamadas a un servicio remoto que falla con frecuencia por problemas intermitentes de conectividad en la red de la empresa",
-        "Peticiones a un recurso compartido cuyos fallos podrían propagarse en cascada a otras partes no relacionadas",
+        "Acceso a estructuras de datos privadas que viven en memoria, dentro de una misma aplicación y sin compartirse",
         "Llamadas a una dependencia lenta que podría hacer incumplir al servicio sus objetivos de respuesta",
-        "Acceso a estructuras de datos privadas que viven en memoria, dentro de una misma aplicación y sin compartirse"
+        "Peticiones a un recurso compartido cuyos fallos podrían propagarse en cascada a otras partes no relacionadas"
       ],
       "options_en": [
         "Calls to a remote service that regularly fails because of intermittent connectivity problems across the network",
-        "Requests to a shared resource where failures could cascade to other unrelated parts of the system",
+        "Access to private data structures that live in memory, inside one application and never shared",
         "Calls to a slow dependency that might make the service miss its own response-time objectives",
-        "Access to private data structures that live in memory, inside one application and never shared"
+        "Requests to a shared resource where failures could cascade to other unrelated parts of the system"
       ],
-      "correct_index": 3,
+      "correct_index": 1,
       "explanation_es": "El patrón sirve para dependencias remotas o compartidas que pueden fallar o ser lentas. Para recursos locales privados, como estructuras en memoria, el breaker solo añade sobrecarga.",
       "explanation_en": "The pattern fits remote or shared dependencies that can fail or be slow. For private local resources, such as in-memory structures, the breaker only adds overhead.",
       "source": "Circuit Breaker Pattern — https://learn.microsoft.com/azure/architecture/patterns/circuit-breaker"
@@ -785,18 +785,18 @@
       "question_es": "Un cliente reintenta de inmediato una petición fallida, en un bucle sin fin, mientras el servidor está sobrecargado. ¿Cuál es el efecto probable?",
       "question_en": "A client retries a failed request right away, in an endless loop, while the server is overloaded. What is the likely effect?",
       "options_es": [
+        "No cambia nada, ya que los reintentos enviados en un plazo corto tienen muchas probabilidades de funcionar a la primera",
         "La avalancha de intentos repetidos puede saturar el servicio durante su recuperación y agravar el problema original",
         "El servidor se recupera antes, porque cada intento repetido le indica cuáles de las peticiones aún necesitan respuesta",
-        "No cambia nada, ya que los reintentos enviados en un plazo corto tienen muchas probabilidades de funcionar a la primera",
         "Las peticiones ganan validez con el tiempo, así que cuanto más insiste el cliente más probable es una respuesta"
       ],
       "options_en": [
+        "Nothing changes, since retries sent within a short period are very likely to succeed on the first repeat",
         "The flood of repeated attempts can overwhelm the service during recovery and worsen the original problem",
         "The server recovers faster, because each repeated attempt tells it which of the requests still need an answer",
-        "Nothing changes, since retries sent within a short period are very likely to succeed on the first repeat",
         "The requests become more valid over time, so the longer the client loops the likelier an answer is"
       ],
-      "correct_index": 0,
+      "correct_index": 1,
       "explanation_es": "Los reintentos inmediatos casi nunca funcionan porque el servicio aún no se ha recuperado, y el exceso de intentos lo agobia más. Es el antipatrón de la tormenta de reintentos (thundering herd).",
       "explanation_en": "Immediate retries rarely work because the service has not recovered yet, and the excess of attempts burdens it further. This is the retry storm antipattern (thundering herd).",
       "source": "Retry Storm Antipattern — https://learn.microsoft.com/azure/architecture/antipatterns/retry-storm"
@@ -808,18 +808,18 @@
       "question_es": "¿Por qué un circuit breaker puede no proteger del todo a una aplicación que llama a un servicio externo con un tiempo de espera muy largo?",
       "question_en": "Why might a circuit breaker fail to fully protect an application that calls an external service with a very long time-out?",
       "options_es": [
-        "Porque el breaker desactiva el tiempo de espera, así que el servicio externo nunca sabe que quien llama ya desistió de esperar",
         "Porque un tiempo de espera largo hace que el breaker se abra demasiado pronto y rechace muchas peticiones que habrían funcionado bien",
-        "Porque un hilo puede quedar bloqueado un buen rato antes de que el breaker registre el fallo, y otras instancias se acumulan",
-        "Porque los servicios externos ignoran los circuit breakers, así que sus respuestas nunca suben el contador de fallos"
+        "Porque los servicios externos ignoran los circuit breakers, así que sus respuestas nunca suben el contador de fallos",
+        "Porque el breaker desactiva el tiempo de espera, así que el servicio externo nunca sabe que quien llama ya desistió de esperar",
+        "Porque un hilo puede quedar bloqueado un buen rato antes de que el breaker registre el fallo, y otras instancias se acumulan"
       ],
       "options_en": [
-        "Because the breaker disables the time-out, so the external service is never told that the caller has given up waiting",
         "Because a long time-out makes the breaker open too quickly, rejecting many requests that would have succeeded fine",
-        "Because a thread may stay blocked a long while before the breaker registers the failure, and other instances pile up",
-        "Because external services ignore circuit breakers entirely, so their replies can never raise the failure count at all"
+        "Because external services ignore circuit breakers entirely, so their replies can never raise the failure count at all",
+        "Because the breaker disables the time-out, so the external service is never told that the caller has given up waiting",
+        "Because a thread may stay blocked a long while before the breaker registers the failure, and other instances pile up"
       ],
-      "correct_index": 2,
+      "correct_index": 3,
       "explanation_es": "Con un tiempo de espera excesivo, el hilo que ejecuta el breaker queda bloqueado mucho tiempo antes de que se note el fallo, y otras instancias que llaman al mismo servicio acaparan más hilos hasta fallar todas.",
       "explanation_en": "With an excessive time-out, the thread running the breaker stays blocked for a long time before the failure shows, and other instances calling the same service tie up more threads until they all fail.",
       "source": "Circuit Breaker Pattern — https://learn.microsoft.com/azure/architecture/patterns/circuit-breaker"

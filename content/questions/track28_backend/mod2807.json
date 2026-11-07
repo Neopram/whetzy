@@ -75,18 +75,18 @@
       "question_es": "¿Qué conjunto de propiedades debe tener una función pensada para guardar contraseñas?",
       "question_en": "Which set of properties should a function designed for storing passwords have?",
       "options_es": [
+        "Coste fijo y sin sal, de modo que contraseñas iguales den registros iguales",
         "Muy rápida de calcular, para que el inicio de sesión sea ágil",
         "Coste ajustable, lenta a propósito y con una sal mezclada en la entrada",
-        "Salida reversible, para que el soporte recupere las contraseñas olvidadas",
-        "Coste fijo y sin sal, de modo que contraseñas iguales den registros iguales"
+        "Salida reversible, para que el soporte recupere las contraseñas olvidadas"
       ],
       "options_en": [
+        "Fixed cost and no salt, so identical passwords yield identical stored records",
         "Extremely fast to compute, so login requests stay responsive",
         "Adjustable cost, deliberately slow, and a salt mixed into the input",
-        "Reversible output, so support can recover forgotten passwords",
-        "Fixed cost and no salt, so identical passwords yield identical stored records"
+        "Reversible output, so support can recover forgotten passwords"
       ],
-      "correct_index": 1,
+      "correct_index": 2,
       "explanation_es": "La documentación pide que sea ajustable, lenta y con sal, porque los esquemas ingenuos no resisten la fuerza bruta. Rapidez, reversibilidad y ausencia de sal facilitan los ataques.",
       "explanation_en": "The documentation asks for a tunable, slow function with a salt, since naive schemes do not resist brute force. Speed, reversibility and the absence of a salt all make attacks easier.",
       "source": "`hashlib` --- Secure hashes and message digests — https://docs.python.org/3/library/hashlib.html"
@@ -98,18 +98,18 @@
       "question_es": "Un equipo debe decidir cómo guardar las contraseñas de sus usuarios. ¿Qué enfoque sigue la guía de la biblioteca estándar?",
       "question_en": "A team must decide how to store its users' passwords. Which approach follows the standard library guidance?",
       "options_es": [
+        "Codificar cada contraseña en Base64 y guardar ese texto junto al usuario",
         "Cifrar cada contraseña con una clave robusta y descifrarla al iniciar sesión",
         "Guardar las contraseñas en texto plano en una columna de acceso muy restringido y auditado",
-        "Aplicar sal y un hash unidireccional, y comparar hashes cuando el usuario entra",
-        "Codificar cada contraseña en Base64 y guardar ese texto junto al usuario"
+        "Aplicar sal y un hash unidireccional, y comparar hashes cuando el usuario entra"
       ],
       "options_en": [
+        "Encode each password in Base64 and store that text next to the user",
         "Encrypt each password with a strong key and decrypt it at login time",
         "Keep passwords as plain text in a column with tightly restricted, audited access",
-        "Apply a salt and a one-way hash, then compare hashes when users sign in",
-        "Encode each password in Base64 and store that text next to the user"
+        "Apply a salt and a one-way hash, then compare hashes when users sign in"
       ],
-      "correct_index": 2,
+      "correct_index": 3,
       "explanation_es": "Las contraseñas no deben guardarse en formato recuperable, ni en claro ni cifradas. Lo correcto es sal más un hash criptográfico unidireccional, que no se puede revertir.",
       "explanation_en": "Passwords must not be kept in a recoverable format, neither in the clear nor encrypted. The right approach is a salt plus a one-way cryptographic hash, which cannot be reversed.",
       "source": "On standard Linux systems, use a convenient dictionary file. — https://docs.python.org/3/library/secrets.html"
@@ -121,14 +121,14 @@
       "question_es": "Una API emite enlaces de restablecimiento de contraseña con un token impredecible. ¿Qué módulo estándar debe generarlo y por qué?",
       "question_en": "An API issues password-reset links with an unpredictable token. Which standard-library module should generate it, and why?",
       "options_es": [
-        "random, porque su generador es el predeterminado y resulta bastante rápido",
         "hashlib, porque un resumen de la hora actual no se puede adivinar",
+        "random, porque su generador es el predeterminado y resulta bastante rápido",
         "random, porque sembrarlo con el id del usuario hace únicos los tokens",
         "secrets, porque random está pensado para simulación y no para seguridad"
       ],
       "options_en": [
-        "random, because its generator is the default one and fast enough for tokens",
         "hashlib, because a digest of the current time cannot be guessed",
+        "random, because its generator is the default one and fast enough for tokens",
         "random, because seeding it with the user id makes tokens unique",
         "secrets, because random is meant for simulation rather than security"
       ],
@@ -145,15 +145,15 @@
       "question_en": "A developer stores `blake2b(password, salt=per_user_salt)` as the password record. What assessment does the hashlib documentation support?",
       "options_es": [
         "Insuficiente: un hash general con sal no es adecuado para guardar contraseñas",
-        "Correcto: cualquier sal por usuario convierte un hash general en uno para contraseñas",
+        "Insuficiente solo porque BLAKE2b no admite el argumento de sal en su constructor",
         "Correcto, si además se estira el resumen hasta el tamaño máximo de salida",
-        "Insuficiente solo porque BLAKE2b no admite el argumento de sal en su constructor"
+        "Correcto: cualquier sal por usuario convierte un hash general en uno para contraseñas"
       ],
       "options_en": [
         "Insufficient: a salted general-purpose hash is not fit for passwords",
-        "Sound: any per-user salt turns a general-purpose hash into a password hash",
+        "Insufficient only because BLAKE2b cannot take a salt argument in its constructor",
         "Sound, provided the digest is stretched to the maximum output size",
-        "Insufficient only because BLAKE2b cannot take a salt argument in its constructor"
+        "Sound: any per-user salt turns a general-purpose hash into a password hash"
       ],
       "correct_index": 0,
       "explanation_es": "El hashing con sal en BLAKE2 o SHA-256 no vale para contraseñas, aunque la sal sea correcta. BLAKE2b sí acepta `salt`, y alargar el resumen no cambia el problema.",
@@ -167,18 +167,18 @@
       "question_es": "Un servicio firma cookies de sesión y quiere evitar envolver el hash en una construcción HMAC aparte. ¿Qué capacidad de BLAKE2 lo cubre?",
       "question_en": "A service signs session cookies and wants to avoid wrapping the hash in a separate HMAC construction. Which BLAKE2 capability covers that?",
       "options_es": [
-        "El hash en árbol, que reparte los datos entre nodos hoja",
-        "La personalización, que añade una cadena de propósito",
+        "El hash con sal, que acepta un argumento salt",
         "El modo con clave, que autentica con una clave secreta",
-        "El hash con sal, que acepta un argumento salt"
+        "El hash en árbol, que reparte los datos entre nodos hoja",
+        "La personalización, que añade una cadena de propósito"
       ],
       "options_en": [
-        "Tree hashing, which splits data across many leaf nodes",
-        "Personalization, which adds a purpose string",
+        "Salted hashing, which accepts a salt argument",
         "Keyed mode, which authenticates with a secret key",
-        "Salted hashing, which accepts a salt argument"
+        "Tree hashing, which splits data across many leaf nodes",
+        "Personalization, which adds a purpose string"
       ],
-      "correct_index": 2,
+      "correct_index": 1,
       "explanation_es": "El modo con clave de BLAKE2 se presenta como un sustituto más rápido y simple de HMAC para autenticar datos. Árbol, personalización y sal cumplen otras funciones.",
       "explanation_en": "BLAKE2's keyed mode is presented as a faster, simpler stand-in for HMAC when authenticating data. Tree hashing, personalization and salt serve other purposes.",
       "source": "`hashlib` --- Secure hashes and message digests — https://docs.python.org/3/library/hashlib.html"
@@ -191,17 +191,17 @@
       "question_en": "What distinguishes the digest methods of `shake_128` and `shake_256` from those of a `sha256` object?",
       "options_es": [
         "No reciben argumentos y siempre devuelven un tamaño fijo",
-        "Exigen un argumento de longitud, pues la salida tiene tamaño variable",
         "Devuelven texto en vez de bytes salvo que se pase un indicador binario",
+        "Exigen un argumento de longitud, pues la salida tiene tamaño variable",
         "Necesitan un argumento de sal antes de poder devolver un resumen"
       ],
       "options_en": [
         "They take no arguments and always return a fixed size",
-        "They require a length argument, as the output size is variable",
         "They return text instead of bytes unless a binary flag is passed",
+        "They require a length argument, as the output size is variable",
         "They need a salt argument before they can return any digest"
       ],
-      "correct_index": 1,
+      "correct_index": 2,
       "explanation_es": "SHAKE produce resúmenes de longitud variable, así que `digest(length)` y `hexdigest(length)` piden la longitud deseada. `sha256` tiene un tamaño fijo y no la necesita.",
       "explanation_en": "SHAKE produces variable-length digests, so `digest(length)` and `hexdigest(length)` ask for the desired length. `sha256` has a fixed size and needs no such argument.",
       "source": "`hashlib` --- Secure hashes and message digests — https://docs.python.org/3/library/hashlib.html"
@@ -281,18 +281,18 @@
       "question_es": "Si los dos valores que recibe `hmac.compare_digest` tienen longitudes distintas, ¿qué podría llegar a revelar un ataque de temporización?",
       "question_en": "If the two values passed to `hmac.compare_digest` differ in length, what could a timing attack end up revealing?",
       "options_es": [
-        "Los bytes exactos de la clave secreta que firmó el mensaje",
-        "El contenido íntegro de los valores que se comparan",
         "Datos sobre tipos y longitudes, pero no sobre los valores",
+        "El contenido íntegro de los valores que se comparan",
+        "Los bytes exactos de la clave secreta que firmó el mensaje",
         "Únicamente el algoritmo hash con el que se calcularon"
       ],
       "options_en": [
-        "The exact bytes of the secret key that signed each value",
-        "The entire contents of both of the values compared",
         "Details about their types and lengths, not the values",
+        "The entire contents of both of the values compared",
+        "The exact bytes of the secret key that signed each value",
         "Only which hash algorithm produced each of the digests"
       ],
-      "correct_index": 2,
+      "correct_index": 0,
       "explanation_es": "La comparación evita atajos según el contenido, así que lo único que podría filtrarse, en teoría, es información sobre tipos y longitudes; nunca los valores ni la clave.",
       "explanation_en": "The comparison avoids content-based shortcuts, so the only thing that could theoretically leak is information about types and lengths, never the values or the key.",
       "source": "`hmac` --- Keyed-Hashing for Message Authentication — https://docs.python.org/3/library/hmac.html"
@@ -305,17 +305,17 @@
       "question_en": "In the FastAPI JWT tutorial, what is the random secret key stored in `SECRET_KEY` used for?",
       "options_es": [
         "Para cifrar la contraseña del usuario antes de guardarla",
+        "Para firmar los tokens JWT que emite la aplicación web",
         "Para almacenar la sesión del usuario en el servidor",
-        "Para generar el identificador único de cada petición",
-        "Para firmar los tokens JWT que emite la aplicación web"
+        "Para generar el identificador único de cada petición"
       ],
       "options_en": [
         "To encrypt the user's password before it gets stored",
+        "To sign the JWT tokens that the application issues",
         "To keep the user's session data on the server side",
-        "To generate a unique identifier for every request",
-        "To sign the JWT tokens that the application issues"
+        "To generate a unique identifier for every request"
       ],
-      "correct_index": 3,
+      "correct_index": 1,
       "explanation_es": "La clave secreta es lo que permite firmar los tokens JWT. La contraseña se trata aparte, con una función de hash propia.",
       "explanation_en": "The secret key is what lets the application sign its JWT tokens. Passwords are handled separately, with their own hashing function.",
       "source": "OAuth2 with Password (and hashing), Bearer with JWT tokens { #oauth2-with-password-and-hashing-bearer-with-jwt-tokens } — https://fastapi.tiangolo.com/tutorial/security/oauth2-jwt/"
@@ -328,15 +328,15 @@
       "question_en": "What requirement should the value of a JWT's `sub` key meet when users, cars and blog posts coexist?",
       "options_es": [
         "Ser una cadena única para esa entidad en toda la aplicación",
-        "Ser un entero autoincremental, como la clave primaria de la tabla",
+        "Ser un objeto JSON que liste los permisos del portador",
         "Coincidir con el nombre de usuario, sin ningún prefijo",
-        "Ser un objeto JSON que liste los permisos del portador"
+        "Ser un entero autoincremental, como la clave primaria de la tabla"
       ],
       "options_en": [
         "Be a string that is unique across the whole application",
-        "Be an auto-incrementing integer, like the table's primary key",
+        "Be a JSON object that lists the permissions of the bearer",
         "Match the plain username, with no prefix of any kind",
-        "Be a JSON object that lists the permissions of the bearer"
+        "Be an auto-incrementing integer, like the table's primary key"
       ],
       "correct_index": 0,
       "explanation_es": "Como varias entidades pueden compartir el mismo id, se antepone un prefijo (por ejemplo `username:`). Lo importante es que sea una cadena identificadora única en toda la aplicación.",
@@ -352,16 +352,16 @@
       "options_es": [
         "Para guardar el hash falso como un usuario nuevo en la base de datos",
         "Para obligar al cliente a elegir una contraseña más larga",
-        "Para que la respuesta tarde un tiempo similar exista o no el usuario",
-        "Para comprobar que la base de datos responde a tiempo"
+        "Para comprobar que la base de datos responde a tiempo",
+        "Para que la respuesta tarde un tiempo similar exista o no el usuario"
       ],
       "options_en": [
         "To store the dummy hash as a brand-new user record in the database",
         "To force the client to choose a longer password next time",
-        "To keep response time the same whether the user exists or not",
-        "To confirm that the database is responding in good time"
+        "To confirm that the database is responding in good time",
+        "To keep response time the same whether the user exists or not"
       ],
-      "correct_index": 2,
+      "correct_index": 3,
       "explanation_es": "Al verificar siempre, el tiempo de respuesta es parecido con usuarios válidos e inválidos, lo que impide enumerar nombres de usuario midiendo tiempos.",
       "explanation_en": "Because verification always runs, response time is similar for valid and invalid usernames, which stops attackers from enumerating usernames by measuring timing.",
       "source": "OAuth2 with Password (and hashing), Bearer with JWT tokens { #oauth2-with-password-and-hashing-bearer-with-jwt-tokens } — https://fastapi.tiangolo.com/tutorial/security/oauth2-jwt/"
@@ -373,18 +373,18 @@
       "question_es": "¿Qué propiedad debe tener una función hash para poder usarse con el módulo `hmac`?",
       "question_en": "What property must a hash function have to be usable with the `hmac` module?",
       "options_es": [
+        "Incorporar una sal aleatoria propia en cada cálculo",
         "Producir una salida cuya longitud se ajusta en cada llamada",
-        "Producir un resumen de tamaño fijo, como el de SHA-256",
         "Aceptar como entrada solo texto ASCII sin bytes nulos",
-        "Incorporar una sal aleatoria propia en cada cálculo"
+        "Producir un resumen de tamaño fijo, como el de SHA-256"
       ],
       "options_en": [
+        "Add its own random salt to every single computation",
         "Produce an output whose length is chosen on every single call",
-        "Produce a digest of fixed size, like the one from SHA-256",
         "Accept only ASCII text as input, with no NUL bytes",
-        "Add its own random salt to every single computation"
+        "Produce a digest of fixed size, like the one from SHA-256"
       ],
-      "correct_index": 1,
+      "correct_index": 3,
       "explanation_es": "La interfaz exige un tamaño de resumen fijo. Por eso las funciones de salida extensible, como SHAKE-128, no sirven con HMAC.",
       "explanation_en": "The interface requires a fixed digest size. That is why extendable-output functions such as SHAKE-128 cannot be used with HMAC.",
       "source": "`hmac` --- Keyed-Hashing for Message Authentication — https://docs.python.org/3/library/hmac.html"
@@ -396,18 +396,18 @@
       "question_es": "¿Qué limitación tiene la interfaz heredada (legacy) de `base64` frente a la moderna al decodificar?",
       "question_en": "What limitation does the legacy interface of `base64` have compared with the modern one when decoding?",
       "options_es": [
-        "No acepta cadenas de texto como entrada al decodificar",
         "No puede decodificar datos que se codificaron con relleno",
-        "No admite ficheros, solo objetos de bytes en memoria",
-        "Solo decodifica líneas completas, nunca bloques sueltos"
+        "No acepta cadenas de texto como entrada al decodificar",
+        "Solo decodifica líneas completas, nunca bloques sueltos",
+        "No admite ficheros, solo objetos de bytes en memoria"
       ],
       "options_en": [
-        "It cannot take plain text strings as input when decoding",
         "It cannot decode data that was encoded with padding added",
-        "It has no file support, only in-memory bytes objects",
-        "It only decodes complete lines, never loose byte blocks"
+        "It cannot take plain text strings as input when decoding",
+        "It only decodes complete lines, never loose byte blocks",
+        "It has no file support, only in-memory bytes objects"
       ],
-      "correct_index": 0,
+      "correct_index": 1,
       "explanation_es": "La interfaz moderna decodifica bytes o cadenas ASCII; la heredada no decodifica desde cadenas, aunque sí ofrece funciones para trabajar con ficheros.",
       "explanation_en": "The modern interface decodes bytes or ASCII strings; the legacy one cannot decode from strings, although it does offer functions for working with files.",
       "source": "`base64` --- Base16, Base32, Base64, Base85 Data Encodings — https://docs.python.org/3/library/base64.html"
@@ -487,18 +487,18 @@
       "question_es": "¿Qué condiciones debe cumplir una cookie cuyo nombre empieza por `__Host-` para que el navegador la acepte?",
       "question_en": "Which conditions must a cookie whose name starts with `__Host-` meet for the browser to accept it?",
       "options_es": [
+        "`Secure`, sin `Domain` y con `Path` fijado a la raíz `/` del sitio",
         "Solo `HttpOnly`, sin ninguna condición sobre `Domain` ni sobre `Path`",
         "`Secure` y un `Domain` que apunte al dominio registrable completo",
-        "`HttpOnly` con `SameSite=None` y un `Path` igual al de la página",
-        "`Secure`, sin `Domain` y con `Path` fijado a la raíz `/` del sitio"
+        "`HttpOnly` con `SameSite=None` y un `Path` igual al de la página"
       ],
       "options_en": [
+        "`Secure`, no `Domain`, and a `Path` set to the root `/` of the site",
         "Only `HttpOnly`, with no condition on either `Domain` or `Path`",
         "`Secure` plus a `Domain` that points at the whole registrable domain",
-        "`HttpOnly` with `SameSite=None` and a `Path` equal to the page's own",
-        "`Secure`, no `Domain`, and a `Path` set to the root `/` of the site"
+        "`HttpOnly` with `SameSite=None` and a `Path` equal to the page's own"
       ],
-      "correct_index": 3,
+      "correct_index": 0,
       "explanation_es": "El prefijo `__Host-` exige `Secure` desde una página HTTPS, ausencia de `Domain` y `Path=/`. Así la cookie solo llega al host que la fijó y no puede sobrescribirse en otra ruta.",
       "explanation_en": "The `__Host-` prefix demands `Secure` from an HTTPS page, no `Domain`, and `Path=/`. The cookie then only reaches the host that set it and cannot be overridden on another path.",
       "source": "Using HTTP cookies — https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Cookies"
@@ -510,18 +510,18 @@
       "question_es": "Si una cookie se define con `SameSite=None`, ¿qué otro requisito tiene?",
       "question_en": "If a cookie is defined with `SameSite=None`, what further requirement applies?",
       "options_es": [
-        "Debe llevar también `Secure`, porque requiere un contexto seguro",
         "Debe llevar también `HttpOnly`, porque si no el navegador la descarta",
-        "Debe llevar un `Domain` explícito, o el navegador no la enviará",
-        "Debe tener `Max-Age` definido, ya que las de sesión no la admiten"
+        "Debe tener `Max-Age` definido, ya que las de sesión no la admiten",
+        "Debe llevar también `Secure`, porque requiere un contexto seguro",
+        "Debe llevar un `Domain` explícito, o el navegador no la enviará"
       ],
       "options_en": [
-        "It must also be marked `Secure`, since it requires a secure context",
         "It must also carry `HttpOnly`, otherwise the browser will discard it",
-        "It must carry an explicit `Domain`, or the browser will not send it",
-        "It must have `Max-Age` defined, since session cookies cannot use it"
+        "It must have `Max-Age` defined, since session cookies cannot use it",
+        "It must also be marked `Secure`, since it requires a secure context",
+        "It must carry an explicit `Domain`, or the browser will not send it"
       ],
-      "correct_index": 0,
+      "correct_index": 2,
       "explanation_es": "`SameSite=None` permite el envío en peticiones entre sitios, y eso solo se acepta en un contexto seguro, de modo que `Secure` es obligatorio.",
       "explanation_en": "`SameSite=None` allows sending on cross-site requests, which is only accepted in a secure context, so `Secure` is mandatory.",
       "source": "Using HTTP cookies — https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Cookies"
@@ -534,17 +534,17 @@
       "question_en": "A client sends valid credentials, but the account lacks permission for the requested resource. Which status should the server return?",
       "options_es": [
         "`401`, para que el cliente vuelva a introducir sus credenciales",
-        "`407`, porque quien responde es un proxy intermedio de la petición",
         "`403`, porque autenticarse otra vez con ese usuario no cambia nada",
+        "`407`, porque quien responde es un proxy intermedio de la petición",
         "`400`, porque la petición del cliente llega mal formada o inválida"
       ],
       "options_en": [
         "`401`, so that the client enters its credentials again",
-        "`407`, because the responder is an intermediate proxy of the request",
         "`403`, because authenticating again as that user changes nothing",
+        "`407`, because the responder is an intermediate proxy of the request",
         "`400`, because the client's request arrives malformed or invalid"
       ],
-      "correct_index": 2,
+      "correct_index": 1,
       "explanation_es": "`401` y `407` invitan a reintentar la autenticación; con credenciales válidas pero insuficientes lo correcto es `403`, y los navegadores no proponen un nuevo intento.",
       "explanation_en": "`401` and `407` invite another authentication attempt; with valid but inadequate credentials `403` is correct, and browsers do not offer a retry.",
       "source": "HTTP authentication — https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Authentication"
@@ -556,18 +556,18 @@
       "question_es": "Una respuesta `Set-Cookie` fija a la vez `Expires` y `Max-Age`. ¿Cuál prevalece y por qué se prefiere?",
       "question_en": "A `Set-Cookie` response sets both `Expires` and `Max-Age`. Which one prevails, and why is it preferred?",
       "options_es": [
-        "`Expires`, porque es más antiguo y por eso los navegadores lo priorizan",
         "`Max-Age`, que se impone y evita fallos por diferencias de reloj",
         "Ninguno: el navegador conserva la cookie hasta que termina la sesión",
-        "El que aparezca primero en la cabecera, sea cual sea de los dos"
+        "El que aparezca primero en la cabecera, sea cual sea de los dos",
+        "`Expires`, porque es más antiguo y por eso los navegadores lo priorizan"
       ],
       "options_en": [
-        "`Expires`, because it is older and so browsers give it priority",
         "`Max-Age`, which wins and avoids errors from clock differences",
         "Neither: the browser keeps the cookie until the session ends",
-        "Whichever appears first in the header, no matter which of the two"
+        "Whichever appears first in the header, no matter which of the two",
+        "`Expires`, because it is older and so browsers give it priority"
       ],
-      "correct_index": 1,
+      "correct_index": 0,
       "explanation_es": "`Max-Age` es un periodo relativo, así que no depende de que el reloj del servidor coincida con el del cliente, y tiene precedencia sobre `Expires`.",
       "explanation_en": "`Max-Age` is a relative period, so it does not depend on the server clock matching the client's, and it takes precedence over `Expires`.",
       "source": "Using HTTP cookies — https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Cookies"
@@ -579,18 +579,18 @@
       "question_es": "Además de viajar solo codificadas, ¿por qué HTTP Basic es especialmente vulnerable a CSRF?",
       "question_en": "Besides travelling merely encoded, why is HTTP Basic especially vulnerable to CSRF?",
       "options_es": [
-        "El navegador reenvía las credenciales en cada petición, aunque proceda de otro origen",
-        "El navegador cifra las credenciales con una clave débil que un atacante podría llegar a adivinar",
+        "Los navegadores solo envían `Authorization` si la página de origen se sirve por HTTP",
         "El servidor debe guardar la contraseña sin cifrar para compararla con cada petición recibida",
-        "Los navegadores solo envían `Authorization` si la página de origen se sirve por HTTP"
+        "El navegador reenvía las credenciales en cada petición, aunque proceda de otro origen",
+        "El navegador cifra las credenciales con una clave débil que un atacante podría llegar a adivinar"
       ],
       "options_en": [
-        "The browser resends the credentials on every request to the server, even one from another origin",
-        "The browser encrypts the credentials with a weak key that a determined attacker could easily guess",
+        "Browsers only send the `Authorization` header if the page it comes from is served over HTTP",
         "The server must store the password unencrypted to compare it with each request it receives",
-        "Browsers only send the `Authorization` header if the page it comes from is served over HTTP"
+        "The browser resends the credentials on every request to the server, even one from another origin",
+        "The browser encrypts the credentials with a weak key that a determined attacker could easily guess"
       ],
-      "correct_index": 0,
+      "correct_index": 2,
       "explanation_es": "Como las credenciales acompañan a cualquier petición sin importar su origen, un sitio malicioso puede provocar acciones autenticadas. Las cookies suelen bloquearse en contextos entre sitios.",
       "explanation_en": "Since the credentials accompany any request regardless of origin, a malicious site can trigger authenticated actions. Cookies are commonly blocked in cross-site contexts.",
       "source": "HTTP authentication — https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Authentication"
@@ -602,18 +602,18 @@
       "question_es": "En el flujo de contraseña de OAuth2 que usa FastAPI, ¿cómo debe enviar el cliente el usuario y la contraseña al endpoint `/token`?",
       "question_en": "In the OAuth2 password flow used by FastAPI, how must the client send the username and password to the `/token` endpoint?",
       "options_es": [
+        "Como una cabecera `Authorization` con ambos valores en base64",
         "Como un cuerpo JSON con esos dos campos, igual que en el resto de la API",
         "Como campos de formulario llamados exactamente `username` y `password`",
-        "Como parámetros en la URL, con los nombres que elija el desarrollador",
-        "Como una cabecera `Authorization` con ambos valores en base64"
+        "Como parámetros en la URL, con los nombres que elija el desarrollador"
       ],
       "options_en": [
+        "As an `Authorization` header with both values encoded in base64",
         "As a JSON body with those two fields, like the rest of the API",
         "As form fields with the exact names `username` and `password`",
-        "As URL parameters, with any names the developer prefers",
-        "As an `Authorization` header with both values encoded in base64"
+        "As URL parameters, with any names the developer prefers"
       ],
-      "correct_index": 1,
+      "correct_index": 2,
       "explanation_es": "La especificación pide datos de formulario, no JSON, y fija los nombres `username` y `password`; por eso `OAuth2PasswordRequestForm` los declara así.",
       "explanation_en": "The spec requires form data, not JSON, and fixes the names `username` and `password`; that is why `OAuth2PasswordRequestForm` declares them this way.",
       "source": "Simple OAuth2 with Password and Bearer { #simple-oauth2-with-password-and-bearer } — https://fastapi.tiangolo.com/tutorial/security/simple-oauth2/"
@@ -701,18 +701,18 @@
       "question_es": "En `sqlite3` con la configuración heredada, un `INSERT` ejecutado con `cur.execute` abre una transacción de forma implícita. ¿Cuándo quedan guardados esos cambios en la base de datos?",
       "question_en": "In `sqlite3` with the legacy configuration, an `INSERT` run through `cur.execute` opens a transaction implicitly. When are those changes saved to the database?",
       "options_es": [
-        "Cuando se llama a `commit()` sobre la conexión",
         "En cuanto `execute` termina de ejecutar la sentencia",
+        "Cuando se llama a `commit()` sobre la conexión",
         "Al cerrar el cursor que ejecutó el INSERT",
         "Cuando se lee la primera fila con `fetchone()`"
       ],
       "options_en": [
-        "When `commit()` is called on the connection object",
         "As soon as `execute` returns after running the statement",
+        "When `commit()` is called on the connection object",
         "When the cursor that ran the INSERT gets closed",
         "When the first row is read through `fetchone()`"
       ],
-      "correct_index": 0,
+      "correct_index": 1,
       "explanation_es": "El INSERT abre una transacción que solo se hace permanente con `con.commit()`. Cerrar el cursor o leer filas no confirma nada.",
       "explanation_en": "The INSERT opens a transaction that only becomes permanent with `con.commit()`. Closing the cursor or reading rows commits nothing.",
       "source": "This is the named style used with executemany(): — https://docs.python.org/3/library/sqlite3.html"
@@ -726,16 +726,16 @@
       "options_es": [
         "3, el id de la última fila insertada",
         "2, el id de la primera fila insertada",
-        "1, el valor que dejó el INSERT anterior",
-        "None, porque executemany lo deja sin valor"
+        "None, porque executemany lo deja sin valor",
+        "1, el valor que dejó el INSERT anterior"
       ],
       "options_en": [
         "3, the id of the last row it inserted",
         "2, the id of the first row it inserted",
-        "1, the value left by the earlier INSERT",
-        "None, because executemany resets it to empty"
+        "None, because executemany resets it to empty",
+        "1, the value left by the earlier INSERT"
       ],
-      "correct_index": 2,
+      "correct_index": 3,
       "explanation_es": "`lastrowid` solo se actualiza tras un INSERT o REPLACE con `execute`. Después de `executemany` conserva el valor anterior, que era 1.",
       "explanation_en": "`lastrowid` is only updated after an INSERT or REPLACE through `execute`. After `executemany` it keeps its previous value, which was 1.",
       "source": "This is the named style used with executemany(): — https://docs.python.org/3/library/sqlite3.html"
@@ -747,18 +747,18 @@
       "question_es": "Hay una transacción abierta con cambios pendientes y se ejecuta `CREATE TABLE` (una sentencia DDL) con `cur.execute`. ¿Qué hace `sqlite3` en las versiones actuales de Python?",
       "question_en": "A transaction is open with pending changes and `CREATE TABLE` (a DDL statement) is run with `cur.execute`. What does `sqlite3` do in current Python versions?",
       "options_es": [
+        "Lanza `ProgrammingError` porque el DDL no cabe en transacciones",
         "Confirma primero la transacción abierta de forma implícita",
         "Deja la transacción abierta y no confirma nada por sí misma",
-        "Revierte la transacción abierta y después ejecuta la sentencia",
-        "Lanza `ProgrammingError` porque el DDL no cabe en transacciones"
+        "Revierte la transacción abierta y después ejecuta la sentencia"
       ],
       "options_en": [
+        "It raises `ProgrammingError` since DDL cannot join a transaction",
         "It first commits the open transaction implicitly",
         "It keeps the transaction open and commits nothing itself",
-        "It rolls the open transaction back, then runs the statement",
-        "It raises `ProgrammingError` since DDL cannot join a transaction"
+        "It rolls the open transaction back, then runs the statement"
       ],
-      "correct_index": 1,
+      "correct_index": 2,
       "explanation_es": "Antes `sqlite3` confirmaba la transacción al ver DDL; hoy ya no lo hace. Los cambios pendientes siguen pendientes hasta un `commit` o `rollback` explícito.",
       "explanation_en": "`sqlite3` used to commit the transaction when it saw DDL; today it no longer does. Pending changes stay pending until an explicit `commit` or `rollback`.",
       "source": "This is the named style used with executemany(): — https://docs.python.org/3/library/sqlite3.html"
@@ -770,18 +770,18 @@
       "question_es": "Una conexión se usa como gestor de contexto con `with con:`. ¿Qué afirmación describe correctamente lo que ocurre al salir del bloque?",
       "question_en": "A connection is used as a context manager with `with con:`. Which statement correctly describes what happens when the block is left?",
       "options_es": [
-        "Cierra la conexión y libera el archivo de la base de datos",
         "Confirma o revierte la transacción; la conexión sigue abierta",
-        "Confirma siempre la transacción, incluso si hubo una excepción",
-        "Ejecuta un `BEGIN IMMEDIATE` para preparar el siguiente bloque"
+        "Ejecuta un `BEGIN IMMEDIATE` para preparar el siguiente bloque",
+        "Cierra la conexión y libera el archivo de la base de datos",
+        "Confirma siempre la transacción, incluso si hubo una excepción"
       ],
       "options_en": [
-        "It closes the connection and frees the database file",
         "It commits or rolls back, but the connection stays open",
-        "It always commits the transaction, even after an exception",
-        "It runs a `BEGIN IMMEDIATE` to prepare the next block"
+        "It runs a `BEGIN IMMEDIATE` to prepare the next block",
+        "It closes the connection and frees the database file",
+        "It always commits the transaction, even after an exception"
       ],
-      "correct_index": 1,
+      "correct_index": 0,
       "explanation_es": "El gestor de contexto solo confirma (sin excepción) o revierte (con excepción). No cierra la conexión; para eso hay que llamar a `close()` o usar `contextlib.closing`.",
       "explanation_en": "The context manager only commits (no exception) or rolls back (with an exception). It does not close the connection; for that call `close()` or use `contextlib.closing`.",
       "source": "This is the named style used with executemany(): — https://docs.python.org/3/library/sqlite3.html"
@@ -793,16 +793,16 @@
       "question_es": "Una conexión se creó con `autocommit=False` y se llama a `con.rollback()` con cambios pendientes. ¿Qué ocurre justo después?",
       "question_en": "A connection was created with `autocommit=False` and `con.rollback()` is called with pending changes. What happens right after?",
       "options_es": [
-        "Queda activo el modo autocommit de SQLite hasta el siguiente INSERT nuevo",
+        "No queda ninguna transacción abierta hasta ejecutar un `BEGIN`",
         "`sqlite3` abre otra transacción de inmediato para sentencias nuevas",
-        "La conexión se cierra porque la reversión termina la sesión",
-        "No queda ninguna transacción abierta hasta ejecutar un `BEGIN`"
+        "Queda activo el modo autocommit de SQLite hasta el siguiente INSERT nuevo",
+        "La conexión se cierra porque la reversión termina la sesión"
       ],
       "options_en": [
-        "SQLite's autocommit mode takes over until the next INSERT",
+        "No transaction stays open until a manual `BEGIN` is run",
         "`sqlite3` opens another transaction right away for new statements",
-        "The connection is closed because the rollback ends the whole session",
-        "No transaction stays open until a manual `BEGIN` is run"
+        "SQLite's autocommit mode takes over until the next INSERT",
+        "The connection is closed because the rollback ends the whole session"
       ],
       "correct_index": 1,
       "explanation_es": "Con `autocommit=False`, `sqlite3` mantiene siempre una transacción abierta: tras `commit()` o `rollback()` empieza otra de inmediato.",
@@ -816,18 +816,18 @@
       "question_es": "La conexión A modificó una tabla dentro de una transacción aún sin confirmar. Una segunda conexión B intenta modificar esa misma tabla. ¿Qué hace B según el parámetro `timeout` de `connect`?",
       "question_en": "Connection A changed a table inside a transaction that is not yet committed. A second connection B tries to modify that same table. According to the `timeout` parameter of `connect`, what does B do?",
       "options_es": [
-        "Modifica la tabla de inmediato y A pierde sus cambios pendientes",
         "Falla al instante con `ProgrammingError`, sin esperar nada",
-        "Espera hasta agotar `timeout` y luego lanza `OperationalError`",
-        "Se queda en cola de forma indefinida hasta que A termine"
+        "Modifica la tabla de inmediato y A pierde sus cambios pendientes",
+        "Se queda en cola de forma indefinida hasta que A termine",
+        "Espera hasta agotar `timeout` y luego lanza `OperationalError`"
       ],
       "options_en": [
-        "It modifies the table right away and A loses all of its pending changes",
         "It fails at once with `ProgrammingError`, without waiting",
-        "It waits until `timeout` expires, then raises `OperationalError`",
-        "It stays queued indefinitely until A finishes its transaction"
+        "It modifies the table right away and A loses all of its pending changes",
+        "It stays queued indefinitely until A finishes its transaction",
+        "It waits until `timeout` expires, then raises `OperationalError`"
       ],
-      "correct_index": 2,
+      "correct_index": 3,
       "explanation_es": "La tabla queda bloqueada hasta que A confirme. B espera los segundos indicados por `timeout` y, si el bloqueo sigue, lanza `OperationalError`.",
       "explanation_en": "The table stays locked until A commits. B waits for the number of seconds set by `timeout` and, if the lock remains, raises `OperationalError`.",
       "source": "This is the named style used with executemany(): — https://docs.python.org/3/library/sqlite3.html"

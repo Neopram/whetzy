@@ -81,18 +81,18 @@
       "question_es": "Al agrupar varias llamadas pequeñas en una sola petición, ¿qué compromiso hay que valorar?",
       "question_en": "When you merge several small calls into one request, what tradeoff must you weigh?",
       "options_es": [
-        "Menos llamadas al servidor, pero se pierde el soporte de HTTP",
         "Menos datos transferidos, pero más peticiones simultáneas en la red",
         "Menos llamadas de E/S, pero cada una trae más datos de los útiles",
+        "Menos llamadas al servidor, pero se pierde el soporte de HTTP",
         "Menos carga en el cliente, pero más tablas en la base de datos"
       ],
       "options_en": [
-        "Fewer server calls, but you lose the ability to use plain HTTP calls",
         "Less data transferred, but more simultaneous network requests",
         "Fewer I/O calls, but each one may return more data than needed",
+        "Fewer server calls, but you lose the ability to use plain HTTP calls",
         "Less client load, but more tables are needed in the database"
       ],
-      "correct_index": 2,
+      "correct_index": 1,
       "explanation_es": "Agrupar reduce el número de llamadas, pero cada respuesta crece. La decisión correcta depende de los patrones de uso reales; si los clientes suelen necesitar solo un dato, puede convenir exponerlo aparte.",
       "explanation_en": "Batching lowers the call count, but each response grows. The right choice depends on real usage patterns; if clients often need just one value, exposing it separately may make sense.",
       "source": "Chatty I/O antipattern — https://learn.microsoft.com/azure/architecture/antipatterns/chatty-io"
@@ -104,18 +104,18 @@
       "question_es": "Un servicio acumula escrituras en memoria antes de volcarlas a disco. ¿Qué riesgo introduce y cómo se puede mitigar?",
       "question_en": "A service accumulates writes in memory before flushing them to disk. What risk does this add, and how can it be mitigated?",
       "options_es": [
-        "Los datos se duplican en disco; se mitiga con una caché de lectura",
-        "Los datos se pierden si el proceso cae; se mitiga con una cola durable",
         "Los datos se cifran dos veces; se mitiga con más índices secundarios",
-        "Los datos llegan desordenados; se mitiga con bloqueos de mayor duración"
+        "Los datos se duplican en disco; se mitiga con una caché de lectura",
+        "Los datos llegan desordenados; se mitiga con bloqueos de mayor duración",
+        "Los datos se pierden si el proceso cae; se mitiga con una cola durable"
       ],
       "options_en": [
-        "Data gets duplicated on disk; mitigate it with a larger shared read cache",
-        "Data is lost if the process crashes; mitigate it with a durable queue",
         "Data gets encrypted twice; mitigate it with additional indexes",
-        "Data arrives out of order; mitigate it with longer-held locks"
+        "Data gets duplicated on disk; mitigate it with a larger shared read cache",
+        "Data arrives out of order; mitigate it with longer-held locks",
+        "Data is lost if the process crashes; mitigate it with a durable queue"
       ],
-      "correct_index": 1,
+      "correct_index": 3,
       "explanation_es": "Lo que está solo en memoria desaparece si el proceso falla. Cuando el ritmo de datos es a ráfagas o escaso, una cola externa duradera es una alternativa más segura.",
       "explanation_en": "Anything held only in memory vanishes if the process fails. When data arrives in bursts or sparsely, an external durable queue is a safer alternative.",
       "source": "Chatty I/O antipattern — https://learn.microsoft.com/azure/architecture/antipatterns/chatty-io"
@@ -127,18 +127,18 @@
       "question_es": "Al diagnosticar lentitud en producción, ¿por qué conviene revisar las trazas de las ejecuciones más lentas y no solo los promedios?",
       "question_en": "When diagnosing slowness in production, why inspect traces of the slowest executions instead of only averages?",
       "options_es": [
-        "Porque el promedio puede ocultar problemas que empeoran bajo carga",
         "Porque las trazas lentas indican siempre un fallo en la red del cliente",
-        "Porque los promedios no se calculan sin una herramienta de APM",
-        "Porque las ejecuciones lentas son las únicas que generan consultas SQL"
+        "Porque las ejecuciones lentas son las únicas que generan consultas SQL",
+        "Porque el promedio puede ocultar problemas que empeoran bajo carga",
+        "Porque los promedios no se calculan sin una herramienta de APM"
       ],
       "options_en": [
-        "Because an average can hide problems that get far worse under load",
         "Because slow traces always point to a fault in the client's network",
-        "Because averages cannot be computed without an APM tool",
-        "Because slow executions are the only ones that generate SQL queries"
+        "Because slow executions are the only ones that generate SQL queries",
+        "Because an average can hide problems that get far worse under load",
+        "Because averages cannot be computed without an APM tool"
       ],
-      "correct_index": 0,
+      "correct_index": 2,
       "explanation_es": "Las trazas de los casos más lentos permiten ver patrones que apuntan a un problema, mientras que el promedio puede pasar por alto algo que se agrava bajo carga.",
       "explanation_en": "Traces of the slowest cases reveal patterns that point to a problem, while the average may overlook something that worsens under load.",
       "source": "Chatty I/O antipattern — https://learn.microsoft.com/azure/architecture/antipatterns/chatty-io"
@@ -150,16 +150,16 @@
       "question_es": "¿Qué describe el problema N+1 cuando se usa un ORM?",
       "question_en": "What does the N+1 problem describe when an ORM is used?",
       "options_es": [
-        "El ORM abre N+1 conexiones permanentes y nunca las libera luego",
-        "El ORM carga los hijos uno a uno sin que el código lo muestre",
         "El ORM guarda N+1 copias de cada fila en la caché local",
-        "El ORM ejecuta una consulta extra al cerrar cada transacción abierta"
+        "El ORM carga los hijos uno a uno sin que el código lo muestre",
+        "El ORM ejecuta una consulta extra al cerrar cada transacción abierta",
+        "El ORM abre N+1 conexiones permanentes y nunca las libera luego"
       ],
       "options_en": [
-        "The ORM opens N+1 permanent connections and never releases them",
-        "The ORM loads children one by one without the code showing it",
         "The ORM keeps N+1 copies of each row in its local cache",
-        "The ORM runs one extra query when closing each transaction"
+        "The ORM loads children one by one without the code showing it",
+        "The ORM runs one extra query when closing each transaction",
+        "The ORM opens N+1 permanent connections and never releases them"
       ],
       "correct_index": 1,
       "explanation_es": "Se hace una consulta para los padres y luego una por cada hijo, sin que el código lo muestre de forma explícita. El ORM enmascara así el exceso de viajes a la base de datos.",
@@ -173,18 +173,18 @@
       "question_es": "¿Qué comparación de telemetría ayuda a detectar que una aplicación trae más datos de los que necesita?",
       "question_en": "Which telemetry comparison helps reveal that an application fetches more data than it needs?",
       "options_es": [
-        "El número de usuarios conectados frente al de hilos del servidor",
-        "El tiempo de arranque de la aplicación frente al de la base de datos",
         "Lo que devuelve el almacén frente a lo que recibe el cliente",
-        "El tamaño del código fuente frente al de la respuesta HTTP"
+        "El número de usuarios conectados frente al de hilos del servidor",
+        "El tamaño del código fuente frente al de la respuesta HTTP",
+        "El tiempo de arranque de la aplicación frente al de la base de datos"
       ],
       "options_en": [
-        "Number of connected users against the server's thread count",
-        "Application startup time against database startup time",
         "Data returned by the store against data sent to the client",
-        "Size of the source code against the size of the HTTP response"
+        "Number of connected users against the server's thread count",
+        "Size of the source code against the size of the HTTP response",
+        "Application startup time against database startup time"
       ],
-      "correct_index": 2,
+      "correct_index": 0,
       "explanation_es": "Si el almacén entrega mucho más de lo que acaba llegando al cliente, hay una gran diferencia que merece investigarse: probablemente se descartan datos innecesarios.",
       "explanation_en": "If the data store hands over far more than ends up reaching the client, that large gap deserves investigation: unneeded data is probably being discarded.",
       "source": "Extraneous Fetching antipattern — https://learn.microsoft.com/azure/architecture/antipatterns/extraneous-fetching"
@@ -196,18 +196,18 @@
       "question_es": "¿Cuál de estas operaciones lentas es la que menos preocupa desde el punto de vista del rendimiento?",
       "question_en": "Which of these slow operations is the least worrying from a performance standpoint?",
       "options_es": [
-        "Una consulta al catálogo que los clientes lanzan durante la compra",
+        "Un lote mensual de estadísticas que se ejecuta con baja prioridad",
         "Un pago que bloquea otras operaciones importantes mientras se procesa",
         "Un informe que se pide con frecuencia en horas de máxima carga",
-        "Un lote mensual de estadísticas que se ejecuta con baja prioridad"
+        "Una consulta al catálogo que los clientes lanzan durante la compra"
       ],
       "options_en": [
-        "A catalog query that customers run while shopping",
+        "A monthly statistics batch that runs at low priority",
         "A payment that blocks other important operations while it runs",
         "A report that is requested often during peak load hours",
-        "A monthly statistics batch that runs at low priority"
+        "A catalog query that customers run while shopping"
       ],
-      "correct_index": 3,
+      "correct_index": 0,
       "explanation_es": "Una operación lenta no es un problema si no se ejecuta bajo estrés, no es urgente y no perjudica a otras operaciones importantes; un lote mensual de baja prioridad cumple eso. Las consultas críticas del negocio sí merecen atención.",
       "explanation_en": "A slow operation is not a problem if it does not run under stress, is not time critical, and does not hurt other important operations; a low-priority monthly batch fits that. Critical business queries do deserve attention.",
       "source": "Extraneous Fetching antipattern — https://learn.microsoft.com/azure/architecture/antipatterns/extraneous-fetching"
@@ -287,16 +287,16 @@
       "question_es": "Varias colas por prioridad comparten un único grupo de consumidores que siempre vacía primero la cola más prioritaria. ¿Qué riesgo tiene este diseño?",
       "question_en": "Several priority queues share one pool of consumers that always drains the highest-priority queue first. What risk does this design carry?",
       "options_es": [
-        "Los mensajes de alta prioridad se vuelven lentos porque el grupo favorece el trabajo que llegó antes a la cola.",
-        "Los mensajes menos prioritarios pueden esperar sin límite mientras las colas superiores sigan ocupadas.",
         "Cada cola exige un grupo de trabajadores propio antes de que se pueda acceder a sus mensajes en absoluto.",
-        "Los mensajes de colas distintas se fusionan primero en un único orden de llegada común a todas ellas."
+        "Los mensajes menos prioritarios pueden esperar sin límite mientras las colas superiores sigan ocupadas.",
+        "Los mensajes de colas distintas se fusionan primero en un único orden de llegada común a todas ellas.",
+        "Los mensajes de alta prioridad se vuelven lentos porque el grupo favorece el trabajo que llegó antes a la cola."
       ],
       "options_en": [
-        "Higher-priority messages end up slow because the pool favors whichever work arrived earliest.",
-        "Lowest-priority messages may wait indefinitely while the higher-priority queues stay busy.",
         "Each queue requires a dedicated group of workers before its messages can be reached at all.",
-        "Messages from separate queues are merged into a single common arrival order at the start."
+        "Lowest-priority messages may wait indefinitely while the higher-priority queues stay busy.",
+        "Messages from separate queues are merged into a single common arrival order at the start.",
+        "Higher-priority messages end up slow because the pool favors whichever work arrived earliest."
       ],
       "correct_index": 1,
       "explanation_es": "El grupo atiende las colas de menor prioridad solo cuando no queda nada más importante. Si llegan mensajes urgentes de forma continua, el trabajo de baja prioridad puede quedar retrasado sin fin.",
@@ -310,18 +310,18 @@
       "question_es": "Una instancia consumidora lee un mensaje dentro de una transacción y falla antes de terminar. Si la cola admite lecturas transaccionales, ¿qué ocurre con ese mensaje?",
       "question_en": "A consumer instance reads a message inside a transaction and fails before finishing. If the queue supports transactional reads, what happens to that message?",
       "options_es": [
-        "Vuelve a la cola para que otra instancia consumidora pueda tomarlo y procesarlo.",
-        "Se descarta definitivamente porque el primer consumidor ya lo había recibido antes.",
         "Se copia a todas las demás instancias consumidoras en ese mismo instante exacto.",
-        "Permanece oculto hasta que el productor decide enviarlo una vez más a la cola."
+        "Vuelve a la cola para que otra instancia consumidora pueda tomarlo y procesarlo.",
+        "Permanece oculto hasta que el productor decide enviarlo una vez más a la cola.",
+        "Se descarta definitivamente porque el primer consumidor ya lo había recibido antes."
       ],
       "options_en": [
-        "It goes back to the queue so another consumer instance can pick it up.",
-        "It is discarded for good because the first consumer already received it.",
         "It is copied to every other consumer instance at the same moment.",
-        "It stays hidden until the producer decides to send it one more time."
+        "It goes back to the queue so another consumer instance can pick it up.",
+        "It stays hidden until the producer decides to send it one more time.",
+        "It is discarded for good because the first consumer already received it."
       ],
-      "correct_index": 0,
+      "correct_index": 1,
       "explanation_es": "La lectura transaccional permite devolver el mensaje a la cola cuando el procesamiento falla, de modo que cualquier otra instancia sana lo recoja. El productor no interviene.",
       "explanation_en": "A transactional read lets the message be returned to the queue when processing fails, so any other healthy instance can take it. The producer isn't involved.",
       "source": "Competing Consumers Pattern — https://learn.microsoft.com/azure/architecture/patterns/competing-consumers"
@@ -333,18 +333,18 @@
       "question_es": "Un trabajador termina una tarea cuyo resultado debe ver la aplicación web, y ambos están desacoplados por la cola. ¿Qué enfoque propone el texto?",
       "question_en": "A worker finishes a job whose outcome the web application must see, and the two are decoupled by the queue. Which approach does the text suggest?",
       "options_es": [
-        "El trabajador invoca directamente a la aplicación web y se salta la cola para dar la respuesta.",
-        "El trabajador publica el resultado en una cola de respuesta y la app lo asocia a su pedido.",
         "La aplicación web consulta la cola original hasta que su propio mensaje vuelve a aparecer.",
-        "El trabajador reescribe el mensaje original en su sitio para que la app note el cambio hecho."
+        "El trabajador reescribe el mensaje original en su sitio para que la app note el cambio hecho.",
+        "El trabajador publica el resultado en una cola de respuesta y la app lo asocia a su pedido.",
+        "El trabajador invoca directamente a la aplicación web y se salta la cola para dar la respuesta."
       ],
       "options_en": [
-        "The worker calls the web application directly and skips the queue when sending the answer.",
-        "The worker sends the outcome to a reply queue, and the app correlates it with the request.",
         "The web application keeps polling the original queue until its own message reappears there.",
-        "The worker rewrites the original message in place so that the app can notice the change."
+        "The worker rewrites the original message in place so that the app can notice the change.",
+        "The worker sends the outcome to a reply queue, and the app correlates it with the request.",
+        "The worker calls the web application directly and skips the queue when sending the answer."
       ],
-      "correct_index": 1,
+      "correct_index": 2,
       "explanation_es": "Como productor y consumidor no se comunican directamente, el resultado vuelve por una cola de respuesta dedicada. La aplicación debe poder correlacionar cada resultado con el mensaje original que lo originó.",
       "explanation_en": "Since producer and consumer don't talk directly, the result travels back through a dedicated reply queue. The application must be able to correlate each result with the original message that triggered it.",
       "source": "Competing Consumers Pattern — https://learn.microsoft.com/azure/architecture/patterns/competing-consumers"
@@ -356,16 +356,16 @@
       "question_es": "¿Qué ventaja de coste aporta la nivelación de carga basada en colas?",
       "question_en": "What cost benefit does queue-based load leveling bring?",
       "options_es": [
-        "El servicio debe dimensionarse para la carga máxima y así ningún mensaje espere jamás.",
+        "El almacenamiento de la cola sustituye por completo a las instancias del servicio.",
         "Cada tarea necesita su propia instancia privada del servicio para evitar la contención.",
         "El servicio solo necesita capacidad para la carga típica, no para el pico más alto.",
-        "El almacenamiento de la cola sustituye por completo a las instancias del servicio."
+        "El servicio debe dimensionarse para la carga máxima y así ningún mensaje espere jamás."
       ],
       "options_en": [
-        "The service must be sized for the peak load so that no message ever has to wait.",
+        "Queue storage replaces the need for any service instances entirely.",
         "Each task needs its own private service instance to avoid any contention at all.",
         "The service only needs capacity for the typical load, not the highest spike.",
-        "Queue storage replaces the need for any service instances entirely."
+        "The service must be sized for the peak load so that no message ever has to wait."
       ],
       "correct_index": 2,
       "explanation_es": "La cola absorbe los picos, así que el servicio procesa a un ritmo estable. Basta con instancias suficientes para la demanda media, en lugar de pagar capacidad para el máximo.",
@@ -379,18 +379,18 @@
       "question_es": "Service Bus entrega un mensaje a una función en modo PeekLock. ¿Qué hace ese modo mientras la función trabaja?",
       "question_en": "Service Bus delivers a message to a function in PeekLock mode. What does that mode do while the function works?",
       "options_es": [
-        "Borra el mensaje de inmediato para que un reintento nunca pueda duplicarlo, ni siquiera después.",
         "Copia el mensaje a todos los consumidores para que todos ellos vigilen su progreso.",
         "Envía el mensaje a la cola de mensajes fallidos hasta que termina por completo el proceso.",
-        "Conserva el mensaje en la cola y lo mantiene oculto para el resto de consumidores activos."
+        "Conserva el mensaje en la cola y lo mantiene oculto para el resto de consumidores activos.",
+        "Borra el mensaje de inmediato para que un reintento nunca pueda duplicarlo, ni siquiera después."
       ],
       "options_en": [
-        "It deletes the message immediately so that a retry can never duplicate it later.",
         "It copies the message to all consumers so they can all watch its progress.",
         "It sends the message to the dead-letter queue until the processing has ended.",
-        "It retains the message in the queue while keeping it hidden from other workers."
+        "It retains the message in the queue while keeping it hidden from other workers.",
+        "It deletes the message immediately so that a retry can never duplicate it later."
       ],
-      "correct_index": 3,
+      "correct_index": 2,
       "explanation_es": "En PeekLock el mensaje no se borra: queda bloqueado e invisible para los demás. Si la función termina bien se completa; si falla, puede abandonarse y volver a quedar visible para otro consumidor.",
       "explanation_en": "In PeekLock the message isn't deleted: it is locked and invisible to the others. If the function succeeds it is completed; if it fails it can be abandoned and become visible again for another consumer.",
       "source": "Competing Consumers Pattern — https://learn.microsoft.com/azure/architecture/patterns/competing-consumers"
@@ -402,18 +402,18 @@
       "question_es": "¿En qué situación desaconseja el texto usar colas de prioridad?",
       "question_en": "In which situation does the text advise against priority queues?",
       "options_es": [
-        "Los clientes premium necesitan menor latencia que los estándar durante las ráfagas de tráfico.",
-        "Las tareas dependen unas de otras entre niveles, y reordenarlas daría resultados dispares.",
         "Las operaciones críticas deben protegerse atendiendo primero los mensajes más urgentes.",
-        "Distintas clases de trabajo tienen objetivos de nivel de servicio diferentes que cumplir."
+        "Los clientes premium necesitan menor latencia que los estándar durante las ráfagas de tráfico.",
+        "Distintas clases de trabajo tienen objetivos de nivel de servicio diferentes que cumplir.",
+        "Las tareas dependen unas de otras entre niveles, y reordenarlas daría resultados dispares."
       ],
       "options_en": [
-        "Premium customers need lower latency than standard customers during traffic bursts.",
-        "Tasks rely on each other across levels, so reordering them may break consistency.",
         "Critical operations must be protected by handling the most urgent messages first.",
-        "Different classes of work have different service-level objectives to be met."
+        "Premium customers need lower latency than standard customers during traffic bursts.",
+        "Different classes of work have different service-level objectives to be met.",
+        "Tasks rely on each other across levels, so reordering them may break consistency."
       ],
-      "correct_index": 1,
+      "correct_index": 3,
       "explanation_es": "Las otras tres opciones son motivos para usar el patrón. Si hay dependencias de orden entre niveles de prioridad, reordenar por prioridad puede dar resultados incoherentes o exigir coordinación compleja.",
       "explanation_en": "The other three options are reasons to use the pattern. When ordering dependencies cross priority levels, reordering by priority can produce incoherent results or require complex coordination.",
       "source": "Priority Queue Pattern — https://learn.microsoft.com/azure/architecture/patterns/priority-queue"
@@ -493,18 +493,18 @@
       "question_es": "Una aplicación guarda la sesión de cada usuario en la memoria de su proceso y espera que las peticiones siguientes de ese usuario lleguen al mismo proceso. ¿Cómo lo valora twelve-factor?",
       "question_en": "An app keeps each user's session in the memory of its process and expects that user's later requests to reach the same process. How does twelve-factor judge this?",
       "options_es": [
+        "Lo admite siempre que la sesión se copie al disco local del proceso al cerrarse",
         "Lo prohíbe; la sesión debe vivir en un almacén externo con caducidad, como Redis",
-        "Lo admite si el balanceador mantiene al usuario siempre en el mismo proceso asignado",
         "Lo recomienda porque la memoria local responde más rápido que un almacén externo",
-        "Lo admite siempre que la sesión se copie al disco local del proceso al cerrarse"
+        "Lo admite si el balanceador mantiene al usuario siempre en el mismo proceso asignado"
       ],
       "options_en": [
+        "It allows this as long as the session is copied to the process's local disk on exit",
         "It forbids this; session data belongs in an external store with expiry, such as Redis",
-        "It allows this if the load balancer keeps the user pinned to the same assigned process",
         "It recommends this because local memory answers faster than an external data store",
-        "It allows this as long as the session is copied to the process's local disk on exit"
+        "It allows this if the load balancer keeps the user pinned to the same assigned process"
       ],
-      "correct_index": 0,
+      "correct_index": 1,
       "explanation_es": "Las sesiones pegajosas contradicen el principio de procesos sin estado. El estado de sesión es buen candidato para un almacén con caducidad.",
       "explanation_en": "Sticky sessions contradict the stateless-process principle. Session state is a good fit for a datastore with expiry.",
       "source": "VI. Processes — https://github.com/heroku/12factor/blob/master/content/en/processes.md"
@@ -516,18 +516,18 @@
       "question_es": "¿Qué ventaja ofrecen las variables de entorno frente a archivos de configuración propios de cada framework?",
       "question_en": "What advantage do environment variables offer over framework-specific configuration files?",
       "options_es": [
-        "Se cargan más rápido que cualquier archivo, porque el sistema operativo las guarda en memoria",
-        "Rara vez acaban en el repositorio por error y no dependen de un lenguaje ni de un SO concreto",
         "Permiten agrupar los valores en entornos con nombre, como desarrollo, pruebas y producción",
-        "Quedan versionadas junto al código, de modo que cada despliegue reproduce la misma configuración"
+        "Quedan versionadas junto al código, de modo que cada despliegue reproduce la misma configuración",
+        "Rara vez acaban en el repositorio por error y no dependen de un lenguaje ni de un SO concreto",
+        "Se cargan más rápido que cualquier archivo, porque el sistema operativo las guarda en memoria"
       ],
       "options_en": [
-        "They load faster than any file, because the operating system keeps them in memory",
-        "They are unlikely to be committed by mistake and do not depend on a language or an OS",
         "They let you group values into named environments such as development, test and production",
-        "They are versioned next to the code, so every deploy reproduces the same configuration"
+        "They are versioned next to the code, so every deploy reproduces the same configuration",
+        "They are unlikely to be committed by mistake and do not depend on a language or an OS",
+        "They load faster than any file, because the operating system keeps them in memory"
       ],
-      "correct_index": 1,
+      "correct_index": 2,
       "explanation_es": "Las variables de entorno rara vez acaban en el repositorio por accidente y son un estándar neutro respecto al lenguaje y al sistema operativo. Agruparlas en entornos con nombre es justo lo que el modelo evita.",
       "explanation_en": "Env vars rarely end up in the repo by accident and are a neutral standard across languages and operating systems. Grouping them into named environments is exactly what the model avoids.",
       "source": "III. Config — https://github.com/heroku/12factor/blob/master/content/en/config.md"
@@ -539,18 +539,18 @@
       "question_es": "Un proceso web recibe `SIGTERM` del gestor de procesos. ¿Cuál es su apagado ordenado?",
       "question_en": "A web process receives `SIGTERM` from the process manager. What does its graceful shutdown look like?",
       "options_es": [
+        "Guardar en disco las peticiones pendientes para atenderlas tras el reinicio",
         "Cerrar de golpe todas las conexiones abiertas y salir de inmediato",
         "Seguir aceptando peticiones nuevas hasta que el gestor lo termine por la fuerza",
-        "Dejar de escuchar en el puerto, terminar las peticiones en curso y salir",
-        "Guardar en disco las peticiones pendientes para atenderlas tras el reinicio"
+        "Dejar de escuchar en el puerto, terminar las peticiones en curso y salir"
       ],
       "options_en": [
+        "Write the pending requests to disk so they are served after the restart",
         "Close every open connection at once and exit immediately",
         "Keep accepting new requests until the process manager kills it by force",
-        "Stop listening on the port, let in-flight requests finish, then exit",
-        "Write the pending requests to disk so they are served after the restart"
+        "Stop listening on the port, let in-flight requests finish, then exit"
       ],
-      "correct_index": 2,
+      "correct_index": 3,
       "explanation_es": "El proceso rechaza peticiones nuevas al dejar de escuchar, deja acabar las actuales y solo entonces termina.",
       "explanation_en": "The process refuses new requests by no longer listening, lets current ones finish, and only then exits.",
       "source": "IX. Disposability — https://github.com/heroku/12factor/blob/master/content/en/disposability.md"
@@ -562,18 +562,18 @@
       "question_es": "Un equipo usa SQLite en local y PostgreSQL en producción, con un adaptador que oculta las diferencias. ¿Por qué desaconseja twelve-factor esta práctica?",
       "question_en": "A team uses SQLite locally and PostgreSQL in production, with an adapter hiding the differences. Why does twelve-factor advise against this?",
       "options_es": [
-        "Los adaptadores no existen para ninguna de esas dos bases de datos",
+        "Pequeñas incompatibilidades pueden romper en producción código ya probado",
         "SQLite no puede ejecutar las pruebas automatizadas del código de la aplicación",
-        "PostgreSQL exige que el desarrollo use el mismo equipo físico que producción",
-        "Pequeñas incompatibilidades pueden romper en producción código ya probado"
+        "Los adaptadores no existen para ninguna de esas dos bases de datos",
+        "PostgreSQL exige que el desarrollo use el mismo equipo físico que producción"
       ],
       "options_en": [
-        "Adapters do not exist for either of those two databases",
+        "Tiny incompatibilities can break in production code that passed its tests",
         "SQLite cannot run the automated tests of the application code",
-        "PostgreSQL requires development to use the same physical machine as production",
-        "Tiny incompatibilities can break in production code that passed its tests"
+        "Adapters do not exist for either of those two databases",
+        "PostgreSQL requires development to use the same physical machine as production"
       ],
-      "correct_index": 3,
+      "correct_index": 0,
       "explanation_es": "Aunque el adaptador oculte diferencias, quedan incompatibilidades pequeñas que hacen fallar en producción lo que pasó las pruebas, y eso frena el despliegue continuo.",
       "explanation_en": "Even with an adapter, small incompatibilities remain that make code that passed its tests fail in production, which hinders continuous deployment.",
       "source": "X. Dev/prod parity — https://github.com/heroku/12factor/blob/master/content/en/dev-prod-parity.md"
@@ -585,18 +585,18 @@
       "question_es": "Una aplicación usa un MySQL propio y quiere pasar a uno gestionado por un tercero. Según twelve-factor, ¿qué debería cambiar?",
       "question_en": "An app uses its own MySQL and wants to move to one managed by a third party. According to twelve-factor, what should have to change?",
       "options_es": [
-        "El código de acceso a datos, reescrito para el cliente del proveedor",
         "Solo el localizador y las credenciales que se guardan en la configuración",
-        "La arquitectura de procesos, pasando a un único proceso que conserve estado",
-        "El repositorio, creando una rama distinta para cada proveedor de datos usado"
+        "El repositorio, creando una rama distinta para cada proveedor de datos usado",
+        "El código de acceso a datos, reescrito para el cliente del proveedor",
+        "La arquitectura de procesos, pasando a un único proceso que conserve estado"
       ],
       "options_en": [
-        "The data-access code, rewritten for the new provider's client library",
         "Only the resource locator and credentials that are kept in the configuration",
-        "The process architecture, moving to a single process that keeps its own state",
-        "The repository, creating a separate branch for each data provider in use"
+        "The repository, creating a separate branch for each data provider in use",
+        "The data-access code, rewritten for the new provider's client library",
+        "The process architecture, moving to a single process that keeps its own state"
       ],
-      "correct_index": 1,
+      "correct_index": 0,
       "explanation_es": "El código no distingue entre servicios locales y de terceros: ambos son recursos adjuntos y solo cambia su referencia en la configuración.",
       "explanation_en": "The code makes no distinction between local and third-party services: both are attached resources, and only their reference in the config changes.",
       "source": "IV. Backing services — https://github.com/heroku/12factor/blob/master/content/en/backing-services.md"
@@ -608,18 +608,18 @@
       "question_es": "Un proceso trabajador recibe `SIGTERM` mientras ejecuta una tarea de la cola. ¿Qué apagado ordenado propone twelve-factor?",
       "question_en": "A worker process receives `SIGTERM` while running a job from the queue. What graceful shutdown does twelve-factor describe?",
       "options_es": [
-        "Terminar el trabajo a medias y marcarlo como completado en la cola",
-        "Descartar el trabajo, pues otro proceso lo generará de nuevo más adelante",
         "Devolver el trabajo a la cola para que otro proceso lo retome luego",
-        "Bloquear el registro del trabajo hasta que el proceso vuelva a arrancar"
+        "Terminar el trabajo a medias y marcarlo como completado en la cola",
+        "Bloquear el registro del trabajo hasta que el proceso vuelva a arrancar",
+        "Descartar el trabajo, pues otro proceso lo generará de nuevo más adelante"
       ],
       "options_en": [
-        "Stop the job halfway and mark it as completed in the queue",
-        "Discard the job, since some other process will generate it again later",
         "Return the job to the queue so another process can retry it safely",
-        "Lock the job record until the process comes back up again"
+        "Stop the job halfway and mark it as completed in the queue",
+        "Lock the job record until the process comes back up again",
+        "Discard the job, since some other process will generate it again later"
       ],
-      "correct_index": 2,
+      "correct_index": 0,
       "explanation_es": "El trabajador devuelve la tarea a la cola; para que sea seguro, las tareas deben poder reejecutarse sin efectos duplicados.",
       "explanation_en": "The worker hands the job back to the queue; for this to be safe, jobs must be re-runnable without duplicate effects.",
       "source": "IX. Disposability — https://github.com/heroku/12factor/blob/master/content/en/disposability.md"
@@ -699,18 +699,18 @@
       "question_es": "¿Por qué añadir un parámetro `sort` a una API puede perjudicar la caché?",
       "question_en": "Why can adding a `sort` parameter to an API hurt caching?",
       "options_es": [
-        "Porque el servidor omite las cabeceras de caché cuando la URL incluye una ordenación",
-        "Porque la cadena de consulta forma parte del identificador que muchas cachés usan de clave",
+        "Porque cada ordenación cambia el método HTTP y las cachés solo almacenan peticiones GET",
         "Porque ordenar obliga a cifrar la respuesta y las cachés públicas no guardan datos cifrados",
-        "Porque cada ordenación cambia el método HTTP y las cachés solo almacenan peticiones GET"
+        "Porque el servidor omite las cabeceras de caché cuando la URL incluye una ordenación",
+        "Porque la cadena de consulta forma parte del identificador que muchas cachés usan de clave"
       ],
       "options_en": [
-        "Because the server drops the cache headers whenever the URL includes a sort option",
-        "Because the query string is part of the identifier that many caches use as the cache key",
+        "Because each sort order changes the HTTP method and caches only store GET requests",
         "Because sorting forces the response to be encrypted and public caches skip encrypted data",
-        "Because each sort order changes the HTTP method and caches only store GET requests"
+        "Because the server drops the cache headers whenever the URL includes a sort option",
+        "Because the query string is part of the identifier that many caches use as the cache key"
       ],
-      "correct_index": 1,
+      "correct_index": 3,
       "explanation_es": "Muchas cachés usan el identificador del recurso, que incluye la cadena de consulta, como clave. Cada variante de `sort` es entonces una entrada distinta, y las demás opciones inventan mecanismos que la fuente no menciona.",
       "explanation_en": "Many caches use the resource identifier, which includes the query string, as the key. Each `sort` variant then becomes a separate entry; the other options invent mechanisms the source never mentions.",
       "source": "Web API Design Best Practices — https://learn.microsoft.com/azure/architecture/best-practices/api-design"
@@ -722,18 +722,18 @@
       "question_es": "Según la fuente, al comparar estrategias de versionado, ¿qué se afirma sobre la caché?",
       "question_en": "According to the source, when versioning strategies are compared, what is stated about caching?",
       "options_es": [
-        "El versionado por cabecera es el más amigable con la caché, ya que la URI nunca cambia entre versiones",
-        "El versionado por tipo de medio elimina por completo la duplicación de datos en la caché del servidor",
+        "El versionado por URI exige a las cachés lógica adicional para examinar el valor de cada cabecera propia",
         "Los versionados por URI y por cadena de consulta se cachean bien: cada combinación da los mismos datos",
-        "El versionado por URI exige a las cachés lógica adicional para examinar el valor de cada cabecera propia"
+        "El versionado por cabecera es el más amigable con la caché, ya que la URI nunca cambia entre versiones",
+        "El versionado por tipo de medio elimina por completo la duplicación de datos en la caché del servidor"
       ],
       "options_en": [
-        "Header versioning is the most cache-friendly option, since the URI never changes between versions",
-        "Media type versioning completely removes the duplication of data inside a server-side cache",
+        "URI versioning requires caches to run extra logic that inspects the value of each custom header",
         "URI and query string versioning cache well: each combination yields the same data every time",
-        "URI versioning requires caches to run extra logic that inspects the value of each custom header"
+        "Header versioning is the most cache-friendly option, since the URI never changes between versions",
+        "Media type versioning completely removes the duplication of data inside a server-side cache"
       ],
-      "correct_index": 2,
+      "correct_index": 1,
       "explanation_es": "Con URI o cadena de consulta, la misma combinación identifica siempre los mismos datos, así que la caché funciona sin más. Cabecera y tipo de medio requieren examinar valores y pueden duplicar datos en caché.",
       "explanation_en": "With a URI or query string, the same combination always identifies the same data, so caching works with no extra effort. Header and media type schemes require inspecting values and can duplicate cached data.",
       "source": "Web API Design Best Practices — https://learn.microsoft.com/azure/architecture/best-practices/api-design"
@@ -745,15 +745,15 @@
       "question_es": "Un servidor responde a una petición con `Range` así. ¿Qué indica `Content-Length: 2500`?\n\n```http\nHTTP/1.1 206 Partial Content\nContent-Length: 2500\nContent-Range: bytes 0-2499/4580\n```",
       "question_en": "A server answers a request carrying `Range` like this. What does `Content-Length: 2500` indicate?\n\n```http\nHTTP/1.1 206 Partial Content\nContent-Length: 2500\nContent-Range: bytes 0-2499/4580\n```",
       "options_es": [
-        "El tamaño total del recurso, que el cliente debe descargar en varias peticiones",
-        "La posición del primer byte que se pedirá en la siguiente petición parcial",
         "El número de bytes que faltan por descargar del recurso completo",
+        "La posición del primer byte que se pedirá en la siguiente petición parcial",
+        "El tamaño total del recurso, que el cliente debe descargar en varias peticiones",
         "La cantidad de bytes que lleva el cuerpo de esta respuesta parcial"
       ],
       "options_en": [
-        "The full size of the resource, which the client must download over several requests",
-        "The position of the first byte to be requested in the next partial request",
         "The number of bytes still missing from the complete resource",
+        "The position of the first byte to be requested in the next partial request",
+        "The full size of the resource, which the client must download over several requests",
         "The number of bytes carried in the body of this partial response"
       ],
       "correct_index": 3,
@@ -768,18 +768,18 @@
       "question_es": "Una API de clientes añade el campo `dateCreated` a su JSON sin cambiar nada más. ¿Qué efecto cabe esperar en los clientes existentes?",
       "question_en": "A customer API adds a `dateCreated` field to its JSON and changes nothing else. What effect should existing clients expect?",
       "options_es": [
-        "Dejan de funcionar hasta que se publique una nueva versión del esquema",
-        "Siguen funcionando si su código ignora los campos que no reconoce",
+        "Solo funcionan si piden la versión antigua con un parámetro especial",
         "Reciben un error 406 porque la representación ya no coincide",
-        "Solo funcionan si piden la versión antigua con un parámetro especial"
+        "Siguen funcionando si su código ignora los campos que no reconoce",
+        "Dejan de funcionar hasta que se publique una nueva versión del esquema"
       ],
       "options_en": [
-        "They stop working until a new schema version is published",
-        "They keep working if they ignore the fields they do not know",
+        "They work only if they ask for the old version with a parameter",
         "They receive a 406 error because the representation no longer matches",
-        "They work only if they ask for the old version with a parameter"
+        "They keep working if they ignore the fields they do not know",
+        "They stop working until a new schema version is published"
       ],
-      "correct_index": 1,
+      "correct_index": 2,
       "explanation_es": "Añadir contenido no suele romper a los clientes que ignoran lo desconocido. Quitar o renombrar campos sí es un cambio incompatible que justifica una nueva versión.",
       "explanation_en": "Adding content usually does not break clients that ignore unknown fields. Removing or renaming fields is the breaking change that justifies a new version.",
       "source": "Web API Design Best Practices — https://learn.microsoft.com/azure/architecture/best-practices/api-design"
@@ -791,18 +791,18 @@
       "question_es": "Una API con versionado por cabecera recibe peticiones sin la cabecera de versión o con un valor desconocido. ¿Qué se recomienda?",
       "question_en": "An API using header versioning receives requests with no version header or with an unknown value. What is recommended?",
       "options_es": [
-        "Devolver siempre la versión más reciente para que todos los clientes se actualicen",
+        "Responder 404 en todos los casos, porque sin versión el recurso no existe",
         "Ignorar el valor recibido y responder con el esquema que esté en caché",
-        "Definir antes la conducta ante versiones ausentes, mal formadas o no admitidas",
-        "Responder 404 en todos los casos, porque sin versión el recurso no existe"
+        "Devolver siempre la versión más reciente para que todos los clientes se actualicen",
+        "Definir antes la conducta ante versiones ausentes, mal formadas o no admitidas"
       ],
       "options_en": [
-        "Always return the newest version so that every client is forced to upgrade",
+        "Answer 404 in every case, since without a version the resource does not exist",
         "Ignore the received value and answer with whichever schema is cached",
-        "Decide the behavior for missing, malformed, or unsupported versions up front",
-        "Answer 404 in every case, since without a version the resource does not exist"
+        "Always return the newest version so that every client is forced to upgrade",
+        "Decide the behavior for missing, malformed, or unsupported versions up front"
       ],
-      "correct_index": 2,
+      "correct_index": 3,
       "explanation_es": "La fuente pide definir qué pasa con identificadores ausentes, mal formados o no soportados, en vez de cambiar sin avisar el contrato que recibe un cliente existente.",
       "explanation_en": "The source asks you to define what happens with missing, malformed, or unsupported identifiers, instead of quietly altering the contract an existing caller gets.",
       "source": "RESTful Web API Implementation Best Practices — https://learn.microsoft.com/azure/architecture/best-practices/api-implementation"
@@ -814,18 +814,18 @@
       "question_es": "¿Qué inconveniente señala la fuente para el versionado por URI, como `/v2/customers/3`?",
       "question_en": "Which drawback does the source point out for URI versioning, such as `/v2/customers/3`?",
       "options_es": [
+        "Todos los enlaces HATEOAS tienen que llevar el número de versión en su URI",
         "Las URI antiguas dejan de funcionar en cuanto se publica la versión nueva",
-        "El cliente debe enviar una cabecera personalizada en cada petición",
         "La caché no puede distinguir entre las versiones, porque la URI es idéntica",
-        "Todos los enlaces HATEOAS tienen que llevar el número de versión en su URI"
+        "El cliente debe enviar una cabecera personalizada en cada petición"
       ],
       "options_en": [
+        "Every HATEOAS link has to carry the version number in its URI",
         "Older URIs stop working as soon as the new version is published",
-        "The client has to send a custom header with every request",
         "The cache cannot tell the versions apart, because the URI is identical",
-        "Every HATEOAS link has to carry the version number in its URI"
+        "The client has to send a custom header with every request"
       ],
-      "correct_index": 3,
+      "correct_index": 0,
       "explanation_es": "Con el número de versión en la ruta, todos los enlaces HATEOAS deben incluirlo, lo que complica su implementación. Las URI previas deben seguir operando y la URI distingue versiones en la caché.",
       "explanation_en": "With the version number in the path, every HATEOAS link must include it, which complicates the implementation. Earlier URIs should keep working, and the URI does tell versions apart in the cache.",
       "source": "Web API Design Best Practices — https://learn.microsoft.com/azure/architecture/best-practices/api-design"
