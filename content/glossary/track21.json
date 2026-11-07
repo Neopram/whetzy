@@ -315,6 +315,90 @@
       "term_en": "k-means",
       "definition_es": "Algoritmo de clustering que agrupa datos en k clusters minimizando varianza intra-cluster.",
       "definition_en": "Clustering algorithm grouping data into k clusters minimizing within-cluster variance."
+    },
+    {
+      "id": "term046",
+      "term_es": "Cuantil",
+      "term_en": "Quantile",
+      "definition_es": "Punto de corte que reparte los datos ordenados en grupos de igual probabilidad; la mediana es el cuantil que deja la mitad de los datos a cada lado. En statistics, quantiles(datos, n) devuelve n - 1 cortes.",
+      "definition_en": "A cut point that splits sorted data into groups of equal probability; the median is the quantile that leaves half of the data on each side. In statistics, quantiles(data, n) returns n - 1 cuts."
+    },
+    {
+      "id": "term047",
+      "term_es": "Regresión lineal simple",
+      "term_en": "Simple linear regression",
+      "definition_es": "Modelo que describe la relación entre una variable independiente x y una dependiente y mediante una recta, con una pendiente y un intercepto estimados por mínimos cuadrados. Lo que la recta no explica queda como ruido.",
+      "definition_en": "A model that describes the relationship between an independent variable x and a dependent variable y with a line, using a slope and an intercept estimated by least squares. Whatever the line does not explain is left as noise."
+    },
+    {
+      "id": "term048",
+      "term_es": "NormalDist",
+      "term_en": "NormalDist",
+      "definition_es": "Clase de `statistics` que representa una distribución normal por su media y su desviación estándar, y ofrece métodos para calcular densidades, probabilidades acumuladas, cuantiles y puntuaciones z.",
+      "definition_en": "A `statistics` class that represents a normal distribution by its mean and standard deviation, with methods to compute densities, cumulative probabilities, quantiles and z-scores."
+    },
+    {
+      "id": "term049",
+      "term_es": "Semilla (seed)",
+      "term_en": "Seed",
+      "definition_es": "Valor inicial que se da al generador pseudoaleatorio. Con la misma semilla, el mismo código produce la misma secuencia de números, lo que hace reproducible un muestreo.",
+      "definition_en": "Initial value given to the pseudo-random generator. With the same seed, the same code produces the same sequence of numbers, which makes a sampling reproducible."
+    },
+    {
+      "id": "term050",
+      "term_es": "NaN (no es un número)",
+      "term_en": "NaN (not a number)",
+      "definition_es": "Valor decimal especial que representa un resultado indefinido o un dato faltante. No es igual a ningún número, ni a sí mismo, por lo que se detecta con `math.isnan` y no con `==`.",
+      "definition_en": "A special floating-point value standing for an undefined result or a missing value. It equals no number, not even itself, so you detect it with `math.isnan` rather than `==`."
+    },
+    {
+      "id": "term051",
+      "term_es": "Media armónica",
+      "term_en": "Harmonic mean",
+      "definition_es": "Promedio que se obtiene invirtiendo la media aritmética de los recíprocos de los datos; es la opción habitual para promediar tasas o razones, como velocidades.",
+      "definition_en": "An average obtained by inverting the arithmetic mean of the reciprocals of the values; it is the usual choice for averaging rates or ratios, such as speeds."
+    },
+    {
+      "id": "term052",
+      "term_es": "Tabla de frecuencias",
+      "term_en": "Frequency table",
+      "definition_es": "Recuento de cuántas veces aparece cada valor distinto en un conjunto de datos. En Python se construye pasando la secuencia de observaciones a `Counter`.",
+      "definition_en": "A tally of how many times each distinct value appears in a dataset. In Python you build one by passing the sequence of observations to `Counter`."
+    },
+    {
+      "id": "term053",
+      "term_es": "Agrupar por clave",
+      "term_en": "Group by key",
+      "definition_es": "Reunir los registros que comparten el mismo valor en una columna para resumirlos juntos, por ejemplo sumándolos. En Python se hace con `groupby` sobre datos ordenados o con `defaultdict` sin ordenar.",
+      "definition_en": "Gathering the records that share the same value in a column so they can be summarized together, for example by summing them. In Python it is done with `groupby` on sorted data or with `defaultdict` without sorting."
+    },
+    {
+      "id": "term054",
+      "term_es": "Error de redondeo",
+      "term_en": "Round-off error",
+      "definition_es": "Diferencia que aparece cuando una operación debe recortar cifras porque el resultado no cabe en la precisión disponible. Con decimal depende de la precisión del contexto; con float, además, del formato binario.",
+      "definition_en": "Difference that appears when an operation has to cut digits because the result does not fit in the available precision. With decimal it depends on the context precision; with float it also depends on the binary format."
+    },
+    {
+      "id": "term055",
+      "term_es": "Fraction",
+      "term_en": "Fraction",
+      "definition_es": "Número racional exacto guardado como numerador y denominador enteros, siempre reducido a términos mínimos y con denominador positivo. Evita los errores de redondeo que arrastran los float en proporciones y repartos.",
+      "definition_en": "An exact rational number stored as an integer numerator and denominator, always reduced to lowest terms with a positive denominator. It avoids the rounding errors that floats introduce in ratios and splits."
+    },
+    {
+      "id": "term056",
+      "term_es": "media móvil",
+      "term_en": "moving average",
+      "definition_es": "Promedio calculado solo con los últimos n valores de una serie, que se actualiza al llegar cada dato nuevo. En Python se implementa bien con un `deque` de tamaño máximo n.",
+      "definition_en": "An average computed only from the last n values of a series, updated as each new value arrives. In Python it is well implemented with a `deque` of maximum size n."
+    },
+    {
+      "id": "term057",
+      "term_es": "Clasificador bayesiano ingenuo",
+      "term_en": "Naive Bayes classifier",
+      "definition_es": "Modelo que predice la clase de un registro multiplicando el prior de cada clase por la verosimilitud de cada columna, suponiendo columnas independientes, y elige la clase con mayor posterior.",
+      "definition_en": "A model that predicts a record's class by multiplying each class's prior by the likelihood of each column, assuming independent columns, and picks the class with the largest posterior."
     }
   ]
 }
