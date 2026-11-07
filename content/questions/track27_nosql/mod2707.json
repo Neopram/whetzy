@@ -7,18 +7,18 @@
       "question_es": "¿Por qué el manual aconseja usar como máximo un árbitro en un replica set?",
       "question_en": "Why does the manual advise using at most one arbiter in a replica set?",
       "options_es": [
+        "Los árbitros dejan de poder autenticarse entre sí al añadir un segundo",
         "Cada árbitro guarda una copia completa, así que los documentos divergen",
         "Más árbitros suman votos sin datos y debilitan las escrituras con majority",
-        "Cada árbitro exige prioridad distinta de cero, lo que desordena elecciones",
-        "Los árbitros dejan de poder autenticarse entre sí al añadir un segundo"
+        "Cada árbitro exige prioridad distinta de cero, lo que desordena elecciones"
       ],
       "options_en": [
+        "Arbiters cannot authenticate to each other once a second joins",
         "Each arbiter keeps a full data copy, so document versions diverge",
         "More arbiters add votes but no data, undermining majority writes",
-        "Every arbiter needs a nonzero priority, which scrambles elections",
-        "Arbiters cannot authenticate to each other once a second joins"
+        "Every arbiter needs a nonzero priority, which scrambles elections"
       ],
-      "correct_index": 1,
+      "correct_index": 2,
       "explanation_es": "Los árbitros cuentan como nodos pero no guardan datos; con varios es menos probable que una mayoría de nodos con datos siga disponible tras un fallo, y el write concern majority pierde fiabilidad. No guardan datos ni tienen prioridad positiva por defecto.",
       "explanation_en": "Arbiters count toward the number of nodes but hold no data, so with several of them a majority of data-bearing nodes is less likely to remain after a failure, and the majority write concern becomes unreliable. They store no data and default to priority 0.",
       "source": "Replica Set Members — https://www.mongodb.com/docs/manual/core/replica-set-members/"
@@ -31,17 +31,17 @@
       "question_en": "A replica set has more members than the voting cap allows. How should the surplus members be configured?",
       "options_es": [
         "`votes: 0` con `priority: 1`",
-        "`votes: 1` con `priority: 0`",
         "`votes: 0` con `priority: 0`",
-        "`hidden: true` con `votes: 1`"
+        "`hidden: true` con `votes: 1`",
+        "`votes: 1` con `priority: 0`"
       ],
       "options_en": [
         "`votes: 0` with `priority: 1`",
-        "`votes: 1` with `priority: 0`",
         "`votes: 0` with `priority: 0`",
-        "`hidden: true` with `votes: 1`"
+        "`hidden: true` with `votes: 1`",
+        "`votes: 1` with `priority: 0`"
       ],
-      "correct_index": 2,
+      "correct_index": 1,
       "explanation_es": "Un miembro sin voto debe tener también prioridad 0; un miembro con prioridad mayor que 0 no puede tener 0 votos. Dejar `votes: 1` lo mantiene como votante, y ocultarlo no cambia sus votos.",
       "explanation_en": "A non-voting member must also have priority 0; a member with priority above 0 cannot have 0 votes. Keeping `votes: 1` leaves it voting, and hiding it does not change its votes.",
       "source": "Replica Set Elections — https://www.mongodb.com/docs/manual/core/replica-set-elections/"
@@ -53,18 +53,18 @@
       "question_es": "Esta inserción termina con un error de write concern al agotarse el plazo:\n\n```javascript\ndb.orders.insertOne(\n  { sku: \"A-17\", qty: 3 },\n  { writeConcern: { w: \"majority\", wtimeout: 5000 } }\n)\n```\n\n¿Qué se puede concluir?",
       "question_en": "This insert ends with a write concern error once the time limit runs out:\n\n```javascript\ndb.orders.insertOne(\n  { sku: \"A-17\", qty: 3 },\n  { writeConcern: { w: \"majority\", wtimeout: 5000 } }\n)\n```\n\nWhat can be concluded?",
       "options_es": [
-        "El primario rechazó la escritura, así que ningún nodo guarda el documento",
         "La escritura nunca llegó a ejecutarse, así que reintentarla no duplicaría nada",
+        "Faltaron confirmaciones a tiempo, pero algún nodo puede tener el documento",
         "El primario perdió su rol, de modo que debió convocarse una elección",
-        "Faltaron confirmaciones a tiempo, pero algún nodo puede tener el documento"
+        "El primario rechazó la escritura, así que ningún nodo guarda el documento"
       ],
       "options_en": [
-        "The primary rejected the write, so no node stores the document",
         "The write never executed, so retrying it later could not duplicate anything",
+        "Acknowledgments fell short in time, yet some node may hold the document",
         "The primary lost its role, so an election must have been called",
-        "Acknowledgments fell short in time, yet some node may hold the document"
+        "The primary rejected the write, so no node stores the document"
       ],
-      "correct_index": 3,
+      "correct_index": 1,
       "explanation_es": "El error de `wtimeout` solo dice que no se reunieron las confirmaciones requeridas a tiempo; el primario pudo aplicar la escritura y otros nodos pueden recibirla mientras sigue la replicación.",
       "explanation_en": "A `wtimeout` error only says the required acknowledgments were not collected in time; the primary may well have applied the write, and other nodes can still receive it as replication continues.",
       "source": "Write Concern for Replica Sets — https://www.mongodb.com/docs/manual/core/replica-set-write-concern/"
@@ -76,18 +76,18 @@
       "question_es": "Un equipo reduce `settings.electionTimeoutMillis` muy por debajo de su valor inicial. ¿Qué contrapartida debe esperar?",
       "question_en": "A team lowers `settings.electionTimeoutMillis` well under its default. What trade-off should they expect?",
       "options_es": [
-        "Detección más rápida de fallos, pero más elecciones y rollbacks de `w: 1`",
-        "Detección más lenta de fallos, aunque `w: 1` ya no puede revertirse",
         "Detección más rápida de fallos, y los secundarios dejan de aplicar el oplog",
-        "La detección no cambia, pero los árbitros pueden llegar a ser primario"
+        "Detección más lenta de fallos, aunque `w: 1` ya no puede revertirse",
+        "La detección no cambia, pero los árbitros pueden llegar a ser primario",
+        "Detección más rápida de fallos, pero más elecciones y rollbacks de `w: 1`"
       ],
       "options_en": [
-        "Faster failure detection, though elections and `w: 1` rollbacks rise",
-        "Slower failure detection, though `w: 1` writes can no longer roll back",
         "Faster failure detection, and secondaries stop applying the oplog",
-        "No change in detection, but arbiters can end up becoming primary"
+        "Slower failure detection, though `w: 1` writes can no longer roll back",
+        "No change in detection, but arbiters can end up becoming primary",
+        "Faster failure detection, though elections and `w: 1` rollbacks rise"
       ],
-      "correct_index": 0,
+      "correct_index": 3,
       "explanation_es": "Un tiempo menor detecta antes la caída del primario, pero una latencia de red pasajera puede provocar elecciones aunque el primario esté sano, lo que aumenta los rollbacks de escrituras `w: 1`.",
       "explanation_en": "A shorter timeout spots a failed primary sooner, but brief network latency can trigger elections even when the primary is healthy, which increases rollbacks of `w: 1` writes.",
       "source": "Replication and Replica Set Fundamentals — https://www.mongodb.com/docs/manual/replication/"
@@ -99,18 +99,18 @@
       "question_es": "Los mirrored reads están activos con este ajuste y el primario recibe 500 lecturas compatibles:\n\n```javascript\ndb.adminCommand( { setParameter: 1, mirrorReads: { samplingRate: 0.1 } } )\n```\n\n¿Cuántas se reenvían aproximadamente a los secundarios elegibles?",
       "question_en": "Mirrored reads are active with this setting and the primary receives 500 supported reads:\n\n```javascript\ndb.adminCommand( { setParameter: 1, mirrorReads: { samplingRate: 0.1 } } )\n```\n\nRoughly how many are forwarded to electable secondaries?",
       "options_es": [
-        "Unas 500 lecturas",
-        "Unas 5 lecturas",
         "Unas 50 lecturas",
-        "Unas 250 lecturas"
+        "Unas 250 lecturas",
+        "Unas 500 lecturas",
+        "Unas 5 lecturas"
       ],
       "options_en": [
-        "Around 500 reads",
-        "Around 5 reads",
         "Around 50 reads",
-        "Around 250 reads"
+        "Around 250 reads",
+        "Around 500 reads",
+        "Around 5 reads"
       ],
-      "correct_index": 2,
+      "correct_index": 0,
       "explanation_es": "`samplingRate` es la fracción de lecturas compatibles que se refleja: 0.01 es el uno por ciento, así que 0.1 es el diez por ciento, unas 50 de 500.",
       "explanation_en": "`samplingRate` is the fraction of supported reads that get mirrored: 0.01 is one percent, so 0.1 is ten percent, about 50 of 500.",
       "source": "Replication and Replica Set Fundamentals — https://www.mongodb.com/docs/manual/replication/"
@@ -123,17 +123,17 @@
       "question_en": "A secondary is configured with `priority: 0`. What follows during elections?",
       "options_es": [
         "Convoca elecciones antes que cualquier otro secundario",
-        "Jamás puede ser primario y tampoco convoca elecciones",
         "Solo llega a primario si no hay otro secundario alcanzable",
-        "Pierde su copia de los datos y queda como desempate"
+        "Pierde su copia de los datos y queda como desempate",
+        "Jamás puede ser primario y tampoco convoca elecciones"
       ],
       "options_en": [
         "It calls elections more quickly than any other secondary",
-        "It can never become primary and does not seek an election",
         "It becomes primary only when no other secondary is reachable",
-        "It loses its copy of the data and stays as a tie-breaker"
+        "It loses its copy of the data and stays as a tie-breaker",
+        "It can never become primary and does not seek an election"
       ],
-      "correct_index": 1,
+      "correct_index": 3,
       "explanation_es": "Prioridad 0 excluye al miembro como candidato: no puede ser primario ni busca ser elegido. Las prioridades altas son las que convocan antes y ganan con más probabilidad.",
       "explanation_en": "Priority 0 rules the member out as a candidate: it cannot become primary and does not seek election. It is higher priorities that call elections sooner and win more often.",
       "source": "Replica Set Elections — https://www.mongodb.com/docs/manual/core/replica-set-elections/"
@@ -147,14 +147,14 @@
       "options_es": [
         "`{ w: 3, wtimeout: 1000 }`",
         "`{ w: 2, wtimeout: 10000 }`",
-        "`{ w: 1, wtimeout: 1000 }`",
-        "`{ w: \"majority\", wtimeout: 1000 }`"
+        "`{ w: \"majority\", wtimeout: 1000 }`",
+        "`{ w: 1, wtimeout: 1000 }`"
       ],
       "options_en": [
         "`{ w: 3, wtimeout: 1000 }`",
         "`{ w: 2, wtimeout: 10000 }`",
-        "`{ w: 1, wtimeout: 1000 }`",
-        "`{ w: \"majority\", wtimeout: 1000 }`"
+        "`{ w: \"majority\", wtimeout: 1000 }`",
+        "`{ w: 1, wtimeout: 1000 }`"
       ],
       "correct_index": 0,
       "explanation_es": "Solo los miembros con datos confirman escrituras, y el árbitro no cuenta; hay dos. Un valor numérico no puede superar el total de miembros con datos, así que `w: 3` es inalcanzable.",
@@ -168,18 +168,18 @@
       "question_es": "Un trabajo de informes debe correr en un secundario sin recibir nunca las lecturas normales de las aplicaciones. ¿Qué tipo de miembro encaja?",
       "question_en": "A reporting job must run on a secondary without ever being hit by normal application reads. Which member type fits?",
       "options_es": [
+        "Un miembro con prioridad 0",
         "Un miembro retrasado",
         "Un miembro oculto",
-        "Un miembro con prioridad 0",
         "Un árbitro"
       ],
       "options_en": [
+        "A priority 0 member",
         "A delayed member",
         "A hidden member",
-        "A priority 0 member",
         "An arbiter"
       ],
-      "correct_index": 1,
+      "correct_index": 2,
       "explanation_es": "Un miembro oculto impide que las aplicaciones lean de él, así que sirve para cargas separadas del tráfico normal. El retrasado guarda una instantánea histórica y la prioridad 0 solo evita que sea primario.",
       "explanation_en": "A hidden member keeps applications from reading from it, so it suits workloads separate from normal traffic. A delayed member keeps a historical snapshot and priority 0 only prevents it from becoming primary.",
       "source": "Replica Set Members — https://www.mongodb.com/docs/manual/core/replica-set-members/"
@@ -191,18 +191,18 @@
       "question_es": "Para ahorrar hardware, un administrador quiere que un mismo proceso `mongod` sirva a dos replica sets distintos. ¿Qué indica el manual?",
       "question_en": "To save hardware, an admin wants one `mongod` process to serve two different replica sets. What does the manual say?",
       "options_es": [
-        "Permitido, siempre que sea primario en solo uno de los dos",
         "No permitido, salvo que actúe como árbitro en el otro conjunto",
-        "No permitido, pues cada nodo pertenece a un solo replica set",
-        "Permitido, siempre que ambos conjuntos compartan un solo oplog"
+        "Permitido, siempre que ambos conjuntos compartan un solo oplog",
+        "Permitido, siempre que sea primario en solo uno de los dos",
+        "No permitido, pues cada nodo pertenece a un solo replica set"
       ],
       "options_en": [
-        "Allowed, provided it is primary in only one of the two",
         "Not allowed, unless it acts as an arbiter in the other set",
-        "Not allowed, as a node belongs to one replica set only",
-        "Allowed, provided both sets share one single oplog"
+        "Allowed, provided both sets share one single oplog",
+        "Allowed, provided it is primary in only one of the two",
+        "Not allowed, as a node belongs to one replica set only"
       ],
-      "correct_index": 2,
+      "correct_index": 3,
       "explanation_es": "Un nodo solo puede ser miembro de un único replica set; no puede estar en varios, ni siquiera como árbitro.",
       "explanation_en": "A node can be a member of just one replica set, and that includes arbiters.",
       "source": "Replication and Replica Set Fundamentals — https://www.mongodb.com/docs/manual/replication/"
@@ -214,18 +214,18 @@
       "question_es": "Un despliegue tiene solo un primario y un secundario, y se añade un árbitro. ¿Qué papel cumple en esa disposición?",
       "question_en": "A deployment has only a primary and a secondary, and an arbiter is added. What role does the arbiter play in this layout?",
       "options_es": [
+        "Aporta un voto extra para que el total sea impar",
         "Guarda una copia retrasada de los datos para recuperar",
-        "Acepta lecturas para aliviar al secundario",
         "Asume las escrituras mientras el primario se reinicia",
-        "Aporta un voto extra para que el total sea impar"
+        "Acepta lecturas para aliviar al secundario"
       ],
       "options_en": [
+        "It adds an odd vote count so ties can be broken",
         "It stores a delayed copy of the data for recovery",
-        "It accepts reads to relieve the secondary",
         "It takes over writes while the primary restarts",
-        "It adds an odd vote count so ties can be broken"
+        "It accepts reads to relieve the secondary"
       ],
-      "correct_index": 3,
+      "correct_index": 0,
       "explanation_es": "Con dos miembros con datos, el árbitro hace impar el número de votos y desempata en las elecciones, sin guardar datos.",
       "explanation_en": "With two data-bearing members, the arbiter makes the vote count odd and breaks ties in elections, without storing data.",
       "source": "Replica Set Members — https://www.mongodb.com/docs/manual/core/replica-set-members/"
@@ -260,15 +260,15 @@
       "question_es": "El replica set de uno de los shards queda totalmente fuera de servicio. ¿Qué puede seguir haciendo el clúster?",
       "question_en": "One shard's replica set goes completely offline. What can the cluster still do?",
       "options_es": [
-        "Nada; todo falla hasta que vuelva a conectarse",
-        "Solo lecturas, porque escribir exige a todos los shards",
         "Servir los datos perdidos desde los config servers",
+        "Solo lecturas, porque escribir exige a todos los shards",
+        "Nada; todo falla hasta que vuelva a conectarse",
         "Atender lo dirigido a los shards que siguen activos"
       ],
       "options_en": [
-        "Nothing; every operation fails until it returns",
-        "Reads only, since writes need every shard",
         "Serve the lost shard's data from the config servers",
+        "Reads only, since writes need every shard",
+        "Nothing; every operation fails until it returns",
         "Handle operations aimed at the shards still up"
       ],
       "correct_index": 3,
@@ -284,15 +284,15 @@
       "question_en": "In a database mixing sharded and unsharded collections, where can an unsharded collection reside?",
       "options_es": [
         "En un solo shard, sin dividirse entre varios",
+        "En el router mongos que recibió la consulta",
         "En los config servers junto con los metadatos",
-        "En todos los shards como copia completa",
-        "En el router mongos que recibió la consulta"
+        "En todos los shards como copia completa"
       ],
       "options_en": [
         "On one shard, never split across several",
+        "On the mongos router that received it",
         "On the config servers alongside the metadata",
-        "On every shard as a complete copy",
-        "On the mongos router that received it"
+        "On every shard as a complete copy"
       ],
       "correct_index": 0,
       "explanation_es": "Una colección sin sharding vive en un shard concreto y no se reparte; solo las colecciones con sharding se particionan entre los shards.",
@@ -306,18 +306,18 @@
       "question_es": "Una aplicación debe leer una colección sin sharding en un clúster con shards. ¿A dónde debe conectarse?",
       "question_en": "An application must read an unsharded collection in a sharded cluster. Where should it connect?",
       "options_es": [
-        "Al shard que guarda esa colección",
         "A un miembro del replica set de config servers",
         "A un router mongos, como con datos shardeados",
-        "A cualquier mongod, pues lo no shardeado es local"
+        "A cualquier mongod, pues lo no shardeado es local",
+        "Al shard que guarda esa colección"
       ],
       "options_en": [
-        "Directly to the shard storing that collection",
         "To a config server replica set member",
         "To a mongos router, as with sharded data",
-        "To any mongod, since unsharded data is local"
+        "To any mongod, since unsharded data is local",
+        "Directly to the shard storing that collection"
       ],
-      "correct_index": 2,
+      "correct_index": 1,
       "explanation_es": "Para cualquier colección del clúster, con o sin sharding, se pasa por un router mongos; los clientes no deben hablar con un shard concreto.",
       "explanation_en": "For any collection in the cluster, sharded or not, you go through a mongos router; clients should not talk to an individual shard.",
       "source": "Sharding Introduction and Architecture — https://www.mongodb.com/docs/manual/sharding/"
@@ -329,18 +329,18 @@
       "question_es": "Una colección usa una shard key hashed. ¿Qué consulta puede mongos seguir dirigiendo a un único shard?",
       "question_en": "A collection uses a hashed shard key. Which query can mongos still route to a single shard?",
       "options_es": [
-        "Un filtro de rango entre dos valores clave",
         "Una condición de igualdad sobre la shard key",
+        "Una ordenación por la clave sin ningún filtro",
         "Un filtro sobre un campo que no es la clave",
-        "Una ordenación por la clave sin ningún filtro"
+        "Un filtro de rango entre dos valores clave"
       ],
       "options_en": [
-        "A range filter between two key values",
         "An equality condition on the shard key",
+        "A sort on the shard key, with no filter",
         "A filter on any field outside the key",
-        "A sort on the shard key, with no filter"
+        "A range filter between two key values"
       ],
-      "correct_index": 1,
+      "correct_index": 0,
       "explanation_es": "Con hash, valores cercanos se dispersan, así que un rango suele ir a muchos shards; una igualdad exacta calcula un único hash y llega a un solo shard.",
       "explanation_en": "With hashing, nearby values get scattered, so a range tends to hit many shards; an exact equality produces one hash and reaches a single shard.",
       "source": "Hashed Sharding — https://www.mongodb.com/docs/manual/core/hashed-sharding/"
@@ -353,15 +353,15 @@
       "question_en": "How does a zone treat the two ends of each shard key range it covers?",
       "options_es": [
         "Extremo inferior incluido y extremo superior excluido",
-        "Extremo superior incluido y extremo inferior excluido",
         "Ambos extremos incluidos, como en un intervalo cerrado",
-        "Ambos extremos excluidos, como en un intervalo abierto"
+        "Ambos extremos excluidos, como en un intervalo abierto",
+        "Extremo superior incluido y extremo inferior excluido"
       ],
       "options_en": [
         "Lower end inclusive and upper end exclusive",
-        "Upper end inclusive and lower end exclusive",
         "Both ends inclusive, like a closed interval",
-        "Both ends exclusive, like an open interval"
+        "Both ends exclusive, like an open interval",
+        "Upper end inclusive and lower end exclusive"
       ],
       "correct_index": 0,
       "explanation_es": "Cada rango de una zona incluye su límite inferior y excluye el superior, de modo que rangos consecutivos no se solapan.",
@@ -375,18 +375,18 @@
       "question_es": "¿Qué configura este comando?\n```js\nsh.shardCollection(\"shop.orders\", { customerId: 1 })\n```",
       "question_en": "What does this command set up?\n```js\nsh.shardCollection(\"shop.orders\", { customerId: 1 })\n```",
       "options_es": [
+        "Sharding solo por zonas sobre el campo customerId",
         "Sharding hashed sobre el campo customerId",
         "Sharding por rangos sobre el campo customerId",
-        "Sharding solo por zonas sobre el campo customerId",
         "Un reshard de shop.orders hacia customerId"
       ],
       "options_en": [
+        "Zone-only sharding on the customerId field",
         "Hashed sharding on the customerId field",
         "Ranged sharding on the customerId field",
-        "Zone-only sharding on the customerId field",
         "A reshard of shop.orders to customerId"
       ],
-      "correct_index": 1,
+      "correct_index": 2,
       "explanation_es": "En el documento de la clave, el valor 1 pide sharding por rangos; para hash habría que escribir \"hashed\".",
       "explanation_en": "In the key document, the value 1 requests ranged sharding; hashing would need \"hashed\" instead.",
       "source": "Shard Keys — https://www.mongodb.com/docs/manual/core/sharding-shard-key/"
@@ -398,18 +398,18 @@
       "question_es": "¿Para qué shard key no se puede cambiar el valor de la clave en un documento existente?",
       "question_en": "For which shard key can a document's key value never be edited afterwards?",
       "options_es": [
-        "Una clave compuesta con un campo hashed",
         "Una clave ausente en varios documentos",
-        "Una clave formada solo por el campo _id",
-        "Una clave declarada con sharding por rangos"
+        "Una clave compuesta con un campo hashed",
+        "Una clave declarada con sharding por rangos",
+        "Una clave formada solo por el campo _id"
       ],
       "options_en": [
-        "A compound key containing a hashed field",
         "A key missing from some of the documents",
-        "A key consisting of just the _id field",
-        "A key declared with ranged sharding"
+        "A compound key containing a hashed field",
+        "A key declared with ranged sharding",
+        "A key consisting of just the _id field"
       ],
-      "correct_index": 2,
+      "correct_index": 3,
       "explanation_es": "El valor de la shard key se puede modificar salvo cuando el campo de la clave es _id, que es inmutable.",
       "explanation_en": "The shard key value can be modified unless the key field is _id, which is immutable.",
       "source": "Shard Keys — https://www.mongodb.com/docs/manual/core/sharding-shard-key/"
@@ -421,18 +421,18 @@
       "question_es": "Un índice hashed cubre un campo que vale 2.3 en un documento y 2.9 en otro. ¿Qué ocurre con los valores guardados?",
       "question_en": "A hashed index covers a field holding 2.3 in one document and 2.9 in another. What happens to the stored values?",
       "options_es": [
-        "Cada uno conserva su propio hash del decimal",
-        "Se rechazan los dos: un float no se puede hashear",
         "Cada uno se redondea antes al entero más cercano",
-        "Ambos se truncan a 2 y producen el mismo hash"
+        "Cada uno conserva su propio hash del decimal",
+        "Ambos se truncan a 2 y producen el mismo hash",
+        "Se rechazan los dos: un float no se puede hashear"
       ],
       "options_en": [
-        "Each keeps its own hash of the decimal",
-        "Both are refused as floats cannot be hashed",
         "Each is first rounded to the nearest integer",
-        "Both are cut down to 2 and hash identically"
+        "Each keeps its own hash of the decimal",
+        "Both are cut down to 2 and hash identically",
+        "Both are refused as floats cannot be hashed"
       ],
-      "correct_index": 3,
+      "correct_index": 2,
       "explanation_es": "Los índices hashed truncan los decimales a enteros de 64 bits antes de calcular el hash, así que 2.3 y 2.9 colisionan en el mismo valor.",
       "explanation_en": "Before hashing, a hashed index turns decimals into whole 64-bit numbers by dropping the fraction, so 2.3 and 2.9 both become 2 and collide.",
       "source": "Hashed Sharding — https://www.mongodb.com/docs/manual/core/hashed-sharding/"
@@ -444,18 +444,18 @@
       "question_es": "Haces sharding con clave hashed sobre una colección que ya contiene documentos. ¿Cómo arranca el clúster?",
       "question_en": "You shard a collection that already contains documents using a hashed key. How does the cluster begin?",
       "options_es": [
-        "Empieza con un chunk por documento y después los une",
-        "Un solo chunk cubre todo; el balancer mueve rangos",
         "Se rechaza la orden hasta vaciar la colección",
-        "Crea de antemano un chunk en cada shard del clúster"
+        "Crea de antemano un chunk en cada shard del clúster",
+        "Empieza con un chunk por documento y después los une",
+        "Un solo chunk cubre todo; el balancer mueve rangos"
       ],
       "options_en": [
-        "It starts with one chunk per document, then merges them",
-        "One chunk covers all values; the balancer moves ranges",
         "It refuses to proceed until the collection is emptied",
-        "It pre-creates one chunk on every shard of the cluster"
+        "It pre-creates one chunk on every shard of the cluster",
+        "It starts with one chunk per document, then merges them",
+        "One chunk covers all values; the balancer moves ranges"
       ],
-      "correct_index": 1,
+      "correct_index": 3,
       "explanation_es": "En una colección con datos se crea un chunk inicial que abarca todos los valores de la clave; después el balancer mueve rangos cuando hace falta equilibrar.",
       "explanation_en": "A populated collection starts with one initial chunk spanning all key values; afterwards the balancer moves ranges whenever balancing is needed.",
       "source": "Hashed Sharding — https://www.mongodb.com/docs/manual/core/hashed-sharding/"
@@ -467,18 +467,18 @@
       "question_es": "Un mongod se inicia sin `--auth` ni `security.authorization`. ¿Qué ocurre cuando se conectan los clientes?",
       "question_en": "A mongod is started without `--auth` and without `security.authorization`. What happens when clients connect?",
       "options_es": [
-        "Cada conexión debe autenticarse, pero solo la base admin acepta usuarios",
-        "Se exige autenticación, y cada usuario recibe el rol read de forma automática",
         "SCRAM actúa en cuanto existe el primer usuario y rechaza a los clientes anónimos",
-        "No se verifica a los clientes, porque el control de acceso sigue desactivado"
+        "No se verifica a los clientes, porque el control de acceso sigue desactivado",
+        "Se exige autenticación, y cada usuario recibe el rol read de forma automática",
+        "Cada conexión debe autenticarse, pero solo la base admin acepta usuarios"
       ],
       "options_en": [
-        "Each connection must authenticate, but only the admin database accepts users",
-        "Authentication is enforced, yet every user receives the read role automatically",
         "SCRAM runs once the first user exists, rejecting unauthenticated clients afterwards",
-        "Clients are not checked, because access control stays off until you enable it"
+        "Clients are not checked, because access control stays off until you enable it",
+        "Authentication is enforced, yet every user receives the read role automatically",
+        "Each connection must authenticate, but only the admin database accepts users"
       ],
-      "correct_index": 3,
+      "correct_index": 1,
       "explanation_es": "MongoDB no activa el control de acceso por sí solo: hay que habilitarlo con `--auth` o con `security.authorization`. Sin ninguno de los dos, los clientes no se autentican. Las otras opciones inventan comportamientos que el manual no describe.",
       "explanation_en": "MongoDB does not turn access control on by itself: you must enable it with `--auth` or `security.authorization`. With neither, clients are not authenticated. The other options invent behaviors the manual does not describe.",
       "source": "Role-Based Access Control in Self-Managed Deployments — https://www.mongodb.com/docs/manual/core/authorization/"
@@ -490,18 +490,18 @@
       "question_es": "Ana ya tiene el rol `readWriteAnyDatabase`. Un administrador ejecuta:\n\n```js\ndb.grantRolesToUser(\"ana\", [{ role: \"read\", db: \"shop\" }])\n```\n\n¿Puede Ana seguir escribiendo en `shop`?",
       "question_en": "Ana already holds the `readWriteAnyDatabase` role. An administrator runs:\n\n```js\ndb.grantRolesToUser(\"ana\", [{ role: \"read\", db: \"shop\" }])\n```\n\nCan Ana still write to `shop`?",
       "options_es": [
-        "Sí, el rol read adicional no le retira la escritura que ya poseía en shop",
+        "No, MongoDB rechaza la concesión porque ambos roles entran en conflicto en shop",
         "No, el rol más reciente sustituye al más amplio en esa base de datos",
-        "Sí, pero solo en las colecciones de `shop` que ya existían al conceder",
-        "No, MongoDB rechaza la concesión porque ambos roles entran en conflicto en shop"
+        "Sí, el rol read adicional no le retira la escritura que ya poseía en shop",
+        "Sí, pero solo en las colecciones de `shop` que ya existían al conceder"
       ],
       "options_en": [
-        "Yes, the extra read role does not take away the write access she holds",
+        "No, MongoDB rejects the grant since the roles conflict on shop",
         "No, the newest role replaces the broader one for that specific database",
-        "Yes, but only for the collections in shop that existed when granted",
-        "No, MongoDB rejects the grant since the roles conflict on shop"
+        "Yes, the extra read role does not take away the write access she holds",
+        "Yes, but only for the collections in shop that existed when granted"
       ],
-      "correct_index": 0,
+      "correct_index": 2,
       "explanation_es": "Los roles solo suman: si un usuario tiene varios, manda el que da más acceso. Conceder `read` no revoca la escritura que ya daba el otro rol; para quitarla habría que retirar ese rol.",
       "explanation_en": "Roles only add up: when a user has several, the one granting more access wins. Granting `read` does not revoke the write access the other role already gives; you would have to remove that role.",
       "source": "Role-Based Access Control in Self-Managed Deployments — https://www.mongodb.com/docs/manual/core/authorization/"
@@ -513,18 +513,18 @@
       "question_es": "Se crea un usuario con `mechanisms: [\"SCRAM-SHA-256\"]`. ¿Quién debe calcular el resumen (hash) de la contraseña?",
       "question_en": "A user is created with `mechanisms: [\"SCRAM-SHA-256\"]`. Who must compute the password digest?",
       "options_es": [
-        "El cliente, que calcula el hash antes de que el servidor lo guarde",
-        "Cualquiera de los dos, según el valor de `digestPassword` que fije el admin",
+        "Ninguno, porque la contraseña se guarda tal cual y se compara directamente",
         "El servidor, porque este mecanismo exige el hash en el lado del servidor",
-        "Ninguno, porque la contraseña se guarda tal cual y se compara directamente"
+        "Cualquiera de los dos, según el valor de `digestPassword` que fije el admin",
+        "El cliente, que calcula el hash antes de que el servidor lo guarde"
       ],
       "options_en": [
-        "The client, which hashes the password before the server stores it",
-        "Either side, depending on the `digestPassword` value the admin sets",
+        "Neither side, because the password is stored as received and compared directly",
         "The server, because this mechanism requires hashing on the server side",
-        "Neither side, because the password is stored as received and compared directly"
+        "Either side, depending on the `digestPassword` value the admin sets",
+        "The client, which hashes the password before the server stores it"
       ],
-      "correct_index": 2,
+      "correct_index": 1,
       "explanation_es": "Con `SCRAM-SHA-256` MongoDB exige que el servidor genere el resumen de la contraseña; no se puede delegar en el cliente ni elegir libremente.",
       "explanation_en": "With `SCRAM-SHA-256`, MongoDB requires the server to generate the password digest; it cannot be delegated to the client or chosen freely.",
       "source": "SCRAM — https://www.mongodb.com/docs/manual/core/security-scram/"
@@ -536,18 +536,18 @@
       "question_es": "Un rol `auditor` se crea en la base `sales` (no en `admin`). ¿Qué rol podría incluir en su definición para heredar sus privilegios?",
       "question_en": "A role named `auditor` is created in the `sales` database (not `admin`). Which role could it include in its definition to inherit privileges?",
       "options_es": [
-        "Un rol definido en la base `inventory` de la misma instancia",
         "Un rol definido en la propia base `sales`, junto a `auditor`",
-        "Un rol definido en `admin`, porque esa base es de uso común",
-        "Un rol definido en `local`, porque esa base es visible a todas"
+        "Un rol definido en `local`, porque esa base es visible a todas",
+        "Un rol definido en la base `inventory` de la misma instancia",
+        "Un rol definido en `admin`, porque esa base es de uso común"
       ],
       "options_en": [
-        "A role defined in the `inventory` database of the same server",
         "A role defined in the `sales` database itself, beside `auditor`",
-        "A role defined in `admin`, because that database is shared by all",
-        "A role defined in `local`, because that database is visible to all"
+        "A role defined in `local`, because that database is visible to all",
+        "A role defined in the `inventory` database of the same server",
+        "A role defined in `admin`, because that database is shared by all"
       ],
-      "correct_index": 1,
+      "correct_index": 0,
       "explanation_es": "Salvo en `admin`, un rol solo puede heredar de roles de su misma base. Por eso `auditor` queda limitado a roles de `sales`; `inventory`, `admin` y `local` quedan excluidos.",
       "explanation_en": "Outside `admin`, a role may only inherit from roles living in its own database. So `auditor` is limited to roles in `sales`; `inventory`, `admin` and `local` are ruled out.",
       "source": "User-Defined Roles on Self-Managed Deployments — https://www.mongodb.com/docs/manual/core/security-user-defined-roles/"
@@ -559,18 +559,18 @@
       "question_es": "Un cliente quiere entrar con un certificado X.509 en lugar de contraseña. ¿Dónde debe crearse su usuario?",
       "question_en": "A client wants to log in with an X.509 certificate instead of a password. Where must its user be created?",
       "options_es": [
-        "En `$external`, con el `subject` del certificado como nombre de usuario",
-        "En `admin`, con el hash de la clave pública del certificado como nombre de usuario",
         "En la base a la que se accede, con el número de serie del certificado",
-        "En `local`, con el nombre de la autoridad certificadora que lo emitió"
+        "En `admin`, con el hash de la clave pública del certificado como nombre de usuario",
+        "En `local`, con el nombre de la autoridad certificadora que lo emitió",
+        "En `$external`, con el `subject` del certificado como nombre de usuario"
       ],
       "options_en": [
-        "In `$external`, using the certificate's `subject` as the user name",
-        "In `admin`, using the hash of the certificate's public key as its user name",
         "In the database being accessed, using the certificate serial number",
-        "In `local`, using the name of the issuing certificate authority"
+        "In `admin`, using the hash of the certificate's public key as its user name",
+        "In `local`, using the name of the issuing certificate authority",
+        "In `$external`, using the certificate's `subject` as the user name"
       ],
-      "correct_index": 0,
+      "correct_index": 3,
       "explanation_es": "El `subject` del certificado se registra como usuario en la base `$external`, que actúa como base de autenticación de ese usuario.",
       "explanation_en": "The certificate's `subject` is registered as a user in the `$external` database, which acts as that user's authentication database.",
       "source": "x.509 — https://www.mongodb.com/docs/manual/core/security-x.509/"
@@ -582,16 +582,16 @@
       "question_es": "Dos usuarios de MongoDB, `reader` y `writer`, deben autenticarse con el mismo certificado de cliente X.509. ¿Qué ocurre?",
       "question_en": "Two MongoDB users, `reader` and `writer`, should both authenticate with the same client X.509 certificate. What happens?",
       "options_es": [
-        "Funciona si ambos usuarios existen en `$external` con idéntico subject",
+        "Funciona si el certificado lo firma la autoridad del propio despliegue",
         "Falla, porque un certificado solo puede autenticar a un usuario",
         "Falla solo si los dos usuarios tienen roles distintos entre sí",
-        "Funciona si el certificado lo firma la autoridad del propio despliegue"
+        "Funciona si ambos usuarios existen en `$external` con idéntico subject"
       ],
       "options_en": [
-        "It works when both users exist in `$external` with identical subjects",
+        "It works if the certificate is signed by the deployment's own authority",
         "It fails, because one certificate can only authenticate a single user",
         "It fails only if the two users hold different roles from each other",
-        "It works if the certificate is signed by the deployment's own authority"
+        "It works when both users exist in `$external` with identical subjects"
       ],
       "correct_index": 1,
       "explanation_es": "Cada certificado de cliente X.509 corresponde a un solo usuario de MongoDB; no se puede usar uno para autenticar a más de un usuario.",
@@ -605,18 +605,18 @@
       "question_es": "¿Qué comando muestra los privilegios del rol `analyst`?",
       "question_en": "Which command shows the privileges of the `analyst` role?",
       "options_es": [
-        "db.runCommand({ usersInfo: \"analyst\", showPrivileges: true })",
-        "db.runCommand({ rolesInfo: \"analyst\", showBuiltinRoles: true })",
+        "db.runCommand({ rolesInfo: \"analyst\", showPrivileges: false, showBuiltinRoles: true })",
         "db.runCommand({ rolesInfo: \"analyst\", showPrivileges: true, showBuiltinRoles: true })",
-        "db.runCommand({ rolesInfo: \"analyst\", showPrivileges: false, showBuiltinRoles: true })"
+        "db.runCommand({ usersInfo: \"analyst\", showPrivileges: true })",
+        "db.runCommand({ rolesInfo: \"analyst\", showBuiltinRoles: true })"
       ],
       "options_en": [
-        "db.runCommand({ usersInfo: \"analyst\", showPrivileges: true })",
-        "db.runCommand({ rolesInfo: \"analyst\", showBuiltinRoles: true })",
+        "db.runCommand({ rolesInfo: \"analyst\", showPrivileges: false, showBuiltinRoles: true })",
         "db.runCommand({ rolesInfo: \"analyst\", showPrivileges: true, showBuiltinRoles: true })",
-        "db.runCommand({ rolesInfo: \"analyst\", showPrivileges: false, showBuiltinRoles: true })"
+        "db.runCommand({ usersInfo: \"analyst\", showPrivileges: true })",
+        "db.runCommand({ rolesInfo: \"analyst\", showBuiltinRoles: true })"
       ],
-      "correct_index": 2,
+      "correct_index": 1,
       "explanation_es": "`rolesInfo` consulta roles (no usuarios), y según el manual los privilegios se ven con `showPrivileges` y `showBuiltinRoles` ambos en `true`. Las otras opciones consultan usuarios, omiten `showPrivileges` o lo desactivan.",
       "explanation_en": "`rolesInfo` queries roles (not users), and per the manual the privileges are shown with `showPrivileges` and `showBuiltinRoles` both set to `true`. The other options query users, omit `showPrivileges` or turn it off.",
       "source": "Role-Based Access Control in Self-Managed Deployments — https://www.mongodb.com/docs/manual/core/authorization/"
@@ -628,15 +628,15 @@
       "question_es": "¿Dónde guarda MongoDB las definiciones de los roles personalizados y cómo debe modificarlas un administrador?",
       "question_en": "Where does MongoDB keep the definitions of custom roles, and how should an administrator change them?",
       "options_es": [
-        "En el `system.roles` de cada base, editado con operaciones `update` normales",
         "En la base `config`, ajustado mediante las utilidades del sharding",
         "En `admin.system.users`, junto a las cuentas, reescribiendo documentos",
+        "En el `system.roles` de cada base, editado con operaciones `update` normales",
         "En `system.roles` de `admin`, mediante los comandos de gestión de roles"
       ],
       "options_en": [
-        "In each database's own `system.roles`, edited with ordinary `update` calls",
         "In the `config` database, adjusted through the sharding helpers",
         "In `admin.system.users`, next to accounts, edited by rewriting documents",
+        "In each database's own `system.roles`, edited with ordinary `update` calls",
         "In `system.roles` of `admin`, changed through role management commands"
       ],
       "correct_index": 3,
@@ -651,18 +651,18 @@
       "question_es": "Además de identificar a los clientes, ¿a quién más puede exigir MongoDB que se autentique?",
       "question_en": "Besides identifying clients, MongoDB can also demand authentication from which of these?",
       "options_es": [
-        "A cada colección, que debe presentar un token antes de aceptar escrituras",
         "A los miembros de la réplica o del clúster, que prueban pertenecer a él",
+        "A cada creación de índice, que un administrador debe firmar antes de ejecutarla",
         "Solo a los routers mongos, pues los miembros con datos están exentos",
-        "A cada creación de índice, que un administrador debe firmar antes de ejecutarla"
+        "A cada colección, que debe presentar un token antes de aceptar escrituras"
       ],
       "options_en": [
-        "Each collection, which must present a token before accepting any write",
         "The member nodes themselves, proving they belong to the deployment",
+        "Each index build, which an administrator must sign before it runs",
         "Only the mongos routers, while data-bearing members are exempt",
-        "Each index build, which an administrator must sign before it runs"
+        "Each collection, which must present a token before accepting any write"
       ],
-      "correct_index": 1,
+      "correct_index": 0,
       "explanation_es": "Con la autenticación interna, los miembros de un conjunto de réplicas o de un clúster particionado deben demostrar que pertenecen a él.",
       "explanation_en": "With internal authentication, the members of a replica set or sharded cluster must prove they belong to it.",
       "source": "Authentication on Self-Managed Deployments — https://www.mongodb.com/docs/manual/core/authentication/"
@@ -674,16 +674,16 @@
       "question_es": "¿Qué mecanismo de autenticación trae MongoDB como predeterminado?",
       "question_en": "Which authentication mechanism is MongoDB's default?",
       "options_es": [
-        "Certificados X.509 emitidos por una autoridad certificadora",
         "Tickets de Kerberos obtenidos de un servidor de claves de confianza",
+        "Tokens OIDC obtenidos de un proveedor de identidad externo",
         "SCRAM, desafío y respuesta con contraseñas protegidas por sal",
-        "Tokens OIDC obtenidos de un proveedor de identidad externo"
+        "Certificados X.509 emitidos por una autoridad certificadora"
       ],
       "options_en": [
-        "X.509 certificates issued by a certificate authority",
         "Kerberos tickets obtained from a trusted ticketing server",
+        "OIDC tokens obtained from an external identity provider",
         "SCRAM, a salted challenge-response password handshake",
-        "OIDC tokens obtained from an external identity provider"
+        "X.509 certificates issued by a certificate authority"
       ],
       "correct_index": 2,
       "explanation_es": "El mecanismo de autenticación predeterminado es SCRAM (Salted Challenge Response Authentication Mechanism). X.509, Kerberos y OIDC existen, pero hay que configurarlos aparte.",
@@ -697,18 +697,18 @@
       "question_es": "En el motor de almacenamiento cifrado de MongoDB, ¿qué clave se usa para cifrar las claves de cada base de datos?",
       "question_en": "In MongoDB's encrypted storage engine, which key is used to encrypt the per-database keys?",
       "options_es": [
+        "La clave que protege el archivo de destino de auditoría",
         "La clave maestra, guardada fuera del servidor y de los datos",
-        "La clave privada del certificado TLS que usa el proceso mongod",
         "Una clave nueva generada para cada conexión de cliente",
-        "La clave que protege el archivo de destino de auditoría"
+        "La clave privada del certificado TLS que usa el proceso mongod"
       ],
       "options_en": [
+        "The key that protects the audit log destination file",
         "The master key, which is stored apart from all the data",
-        "The private key of the TLS certificate that mongod loads",
         "A fresh key generated for every client connection made",
-        "The key that protects the audit log destination file"
+        "The private key of the TLS certificate that mongod loads"
       ],
-      "correct_index": 0,
+      "correct_index": 1,
       "explanation_es": "Los datos se cifran con claves propias de cada base de datos, y esas claves se cifran a su vez con la clave maestra. Las demás opciones mezclan otros mecanismos (TLS, conexiones, auditoría) que no intervienen en esta jerarquía.",
       "explanation_en": "Data is encrypted with per-database keys, and those keys are in turn encrypted with the master key. The other options mix in unrelated mechanisms (TLS, connections, auditing) that are not part of this key hierarchy.",
       "source": "Encryption at Rest — https://www.mongodb.com/docs/manual/core/security-encryption-at-rest/"
@@ -721,17 +721,17 @@
       "question_en": "A replica set uses the encrypted storage engine. What happens to the encryption keys during replication?",
       "options_es": [
         "Copia la clave maestra a cada miembro mediante el oplog",
-        "Copia solo las claves de cada base de datos, dentro de un canal TLS",
         "No replica ninguna clave, por lo que cada nodo gestiona las suyas",
+        "Copia solo las claves de cada base de datos, dentro de un canal TLS",
         "Copia ambos tipos de claves y las vuelve a cifrar por miembro"
       ],
       "options_en": [
         "It copies the master key to each member via the oplog",
-        "It copies just the database keys, wrapped inside a TLS channel",
         "It replicates neither key type, so each node needs its own",
+        "It copies just the database keys, wrapped inside a TLS channel",
         "It copies both key types and re-encrypts them per member"
       ],
-      "correct_index": 2,
+      "correct_index": 1,
       "explanation_es": "El cifrado no forma parte de la replicación: ni la clave maestra ni las de base de datos se copian entre miembros, y por eso se recomienda una clave individual por nodo.",
       "explanation_en": "Encryption is not part of replication: neither the master key nor the database keys are copied between members, which is why individual keys per node are recommended.",
       "source": "Encryption at Rest — https://www.mongodb.com/docs/manual/core/security-encryption-at-rest/"
@@ -743,16 +743,16 @@
       "question_es": "¿Qué ventaja aportan a una sesión TLS los conjuntos de cifrado con Forward Secrecy?",
       "question_en": "What benefit do Forward Secrecy cipher suites bring to a TLS session?",
       "options_es": [
-        "Obligan a cada cliente a presentar un certificado propio",
+        "Reutilizan una misma clave de sesión con todos los clientes",
         "Una clave privada robada no permite abrir sesiones pasadas",
-        "Comprimen el tráfico para enviar menos paquetes por la red",
-        "Reutilizan una misma clave de sesión con todos los clientes"
+        "Obligan a cada cliente a presentar un certificado propio",
+        "Comprimen el tráfico para enviar menos paquetes por la red"
       ],
       "options_en": [
-        "They force every client to present its own certificate",
+        "They reuse the same session key with every client",
         "A stolen private key cannot unlock earlier sessions",
-        "They compress traffic so fewer packets cross the wire",
-        "They reuse the same session key with every client"
+        "They force every client to present its own certificate",
+        "They compress traffic so fewer packets cross the wire"
       ],
       "correct_index": 1,
       "explanation_es": "La clave de sesión es efímera y no viaja por la red. Por eso, aunque más tarde se filtre la clave privada del servidor, las conversaciones antiguas siguen siendo ilegibles.",
@@ -790,17 +790,17 @@
       "question_en": "A team wants to use both Queryable Encryption and CSFLE. Which setup does MongoDB allow?",
       "options_es": [
         "Ambos enfoques en una colección, cada uno sobre campos distintos",
-        "Ambos enfoques en un despliegue, aunque en colecciones separadas",
+        "Ambos enfoques en una misma colección si comparten las mismas claves",
         "Un solo enfoque por clúster, elegido al crearlo por primera vez",
-        "Ambos enfoques en una misma colección si comparten las mismas claves"
+        "Ambos enfoques en un despliegue, aunque en colecciones separadas"
       ],
       "options_en": [
         "Both approaches on one collection, each covering different fields",
-        "Both approaches in one deployment, but on separate collections",
+        "Both approaches on one collection if they share the same keys",
         "Only one approach per cluster, chosen when it is first created",
-        "Both approaches on one collection if they share the same keys"
+        "Both approaches in one deployment, but on separate collections"
       ],
-      "correct_index": 1,
+      "correct_index": 3,
       "explanation_es": "Pueden convivir en el mismo despliegue, pero son incompatibles entre sí dentro de una misma colección, así que cada colección debe usar solo uno.",
       "explanation_en": "Both can run side by side in one deployment, yet a single collection cannot mix them, so each collection must pick just one.",
       "source": "In-Use Encryption — https://www.mongodb.com/docs/manual/core/security-in-use-encryption/"
@@ -814,16 +814,16 @@
       "options_es": [
         "Dentro del motor de almacenamiento, justo antes de escribir en disco",
         "En el servidor mongod, nada más llegar la petición",
-        "En la propia aplicación, antes de enviar los datos al servidor",
-        "En el router mongos, una vez autorizada la consulta"
+        "En el router mongos, una vez autorizada la consulta",
+        "En la propia aplicación, antes de enviar los datos al servidor"
       ],
       "options_en": [
         "Inside the storage engine, right before they are written to disk",
         "On the mongod server, immediately after the request arrives",
-        "In the application itself, before sending data to the server",
-        "At the mongos router, once the query has been authorized"
+        "At the mongos router, once the query has been authorized",
+        "In the application itself, before sending data to the server"
       ],
-      "correct_index": 2,
+      "correct_index": 3,
       "explanation_es": "CSFLE cifra en el cliente antes de que los datos viajen por la red, por lo que ningún producto de MongoDB ve los valores sin cifrar.",
       "explanation_en": "CSFLE encrypts on the client before data travels over the network, so no MongoDB product ever sees the unencrypted values.",
       "source": "{+csfle+} — https://www.mongodb.com/docs/manual/core/csfle/"
@@ -835,18 +835,18 @@
       "question_es": "¿Qué contrapartida trae para el diagnóstico activar Queryable Encryption en una colección?",
       "question_en": "What trade-off does enabling Queryable Encryption on a collection bring for diagnostics?",
       "options_es": [
-        "Los índices de los campos cifrados ya no se pueden reconstruir",
-        "Cada consulta de la colección se anota dos veces en el log",
+        "Algunos diagnósticos se ocultan y el soporte ve menos detalle",
         "Los ingenieros de soporte obtienen acceso extra a los valores",
-        "Algunos diagnósticos se ocultan y el soporte ve menos detalle"
+        "Cada consulta de la colección se anota dos veces en el log",
+        "Los índices de los campos cifrados ya no se pueden reconstruir"
       ],
       "options_en": [
-        "Indexes on the encrypted fields can no longer be rebuilt later",
-        "Every query on the collection is written to the log twice",
+        "Some diagnostics are redacted, which limits support analysis",
         "Support engineers gain extra access to the stored field values",
-        "Some diagnostics are redacted, which limits support analysis"
+        "Every query on the collection is written to the log twice",
+        "Indexes on the encrypted fields can no longer be rebuilt later"
       ],
-      "correct_index": 3,
+      "correct_index": 0,
       "explanation_es": "Al activarlo se ocultan campos en algunos comandos de diagnóstico y se omiten operaciones del log de consultas, lo que limita el análisis de rendimiento por parte de soporte.",
       "explanation_en": "Turning it on hides fields in certain diagnostic output and leaves some operations out of the query log, so support engineers see less when analyzing performance.",
       "source": "{+qe+} — https://www.mongodb.com/docs/manual/core/queryable-encryption/"
@@ -858,18 +858,18 @@
       "question_es": "Un equipo ve que los conjuntos ECDHE son lentos. ¿Qué cambio mejora su rendimiento sin dejar de usarlos?",
       "question_en": "A team finds ECDHE cipher suites too slow. Which change improves their performance while still using them?",
       "options_es": [
+        "Bajar la versión mínima de TLS a una muy antigua",
         "Sustituir ECDHE por suites DHE, que son más rápidas",
         "Usar certificados basados en el algoritmo de firma ECDSA",
-        "Bajar la versión mínima de TLS a una muy antigua",
         "Acortar el periodo de refresco del grapado OCSP a segundos"
       ],
       "options_en": [
+        "Lower the minimum TLS version to a very old one",
         "Replace ECDHE with DHE suites, which run faster",
         "Use certificates built on the ECDSA signature algorithm",
-        "Lower the minimum TLS version to a very old one",
         "Shorten the OCSP stapling refresh period to a few seconds"
       ],
-      "correct_index": 1,
+      "correct_index": 2,
       "explanation_es": "Los certificados con ECDSA aceleran ECDHE. DHE es más lento que ECDHE, y ni la versión de TLS ni el grapado OCSP se presentan como mejora de rendimiento de estos conjuntos.",
       "explanation_en": "ECDSA certificates speed up ECDHE. DHE is slower than ECDHE, and neither the TLS version nor OCSP stapling is presented as a performance fix for these suites.",
       "source": "TLS/SSL (Transport Encryption) — https://www.mongodb.com/docs/manual/core/security-transport-encryption/"
@@ -881,14 +881,14 @@
       "question_es": "¿Qué ajuste de configuración evita que datos sensibles de clientes lleguen al registro del proceso mongod?",
       "question_en": "Which configuration setting keeps potentially sensitive client data out of the mongod process log?",
       "options_es": [
-        "auditLog.localAuditKeyFile",
         "security.kmip.useLegacyProtocol",
+        "auditLog.localAuditKeyFile",
         "security.redactClientLogData",
         "auditLog.compressionMode"
       ],
       "options_en": [
-        "auditLog.localAuditKeyFile",
         "security.kmip.useLegacyProtocol",
+        "auditLog.localAuditKeyFile",
         "security.redactClientLogData",
         "auditLog.compressionMode"
       ],
@@ -904,18 +904,18 @@
       "question_es": "Si solo se usa el motor de almacenamiento cifrado, sin TLS, ¿cuándo existen los datos en forma legible (sin cifrar)?",
       "question_en": "If only the encrypted storage engine is used, without TLS, when does data exist in readable (unencrypted) form?",
       "options_es": [
-        "Solo cuando reposa en los archivos de datos del disco",
-        "Solo mientras se construye un índice en un secundario",
         "Solo cuando un administrador rota la clave maestra a mano",
-        "Solo mientras permanece en memoria o viaja entre equipos"
+        "Solo cuando reposa en los archivos de datos del disco",
+        "Solo mientras permanece en memoria o viaja entre equipos",
+        "Solo mientras se construye un índice en un secundario"
       ],
       "options_en": [
-        "Only when it rests in the data files on disk",
-        "Only while an index is being built on a secondary",
         "Only when an administrator rotates the master key by hand",
-        "Only while it sits in memory or travels between machines"
+        "Only when it rests in the data files on disk",
+        "Only while it sits in memory or travels between machines",
+        "Only while an index is being built on a secondary"
       ],
-      "correct_index": 3,
+      "correct_index": 2,
       "explanation_es": "El cifrado es transparente en la capa de almacenamiento: los archivos de datos quedan totalmente cifrados y el dato solo aparece sin cifrar en memoria y durante la transmisión, porque el motor no cifra la red (para eso se usa TLS).",
       "explanation_en": "Encryption is transparent in the storage layer: data files are fully encrypted, and the data appears unencrypted only in memory and during transmission, because the engine does not encrypt the network (TLS is used for that).",
       "source": "Encryption at Rest — https://www.mongodb.com/docs/manual/core/security-encryption-at-rest/"
