@@ -8,18 +8,18 @@
       "question_es": "Un pipeline carga un fichero con INSERT ... ON CONFLICT. ¿Qué hace el UPSERT cuando la fila nueva violaría una restricción de unicidad?",
       "question_en": "A pipeline loads a file with INSERT ... ON CONFLICT. What does the UPSERT do when the new row would violate a uniqueness constraint?",
       "options_es": [
-        "Aborta la carga y deshace las filas insertadas hasta ahí",
         "Hace que el INSERT actúe como un UPDATE o no haga nada",
+        "Aborta la carga y deshace las filas insertadas hasta ahí",
         "Inserta la fila igualmente y conserva la clave duplicada",
         "Borra la fila antigua y la recrea con un rowid nuevo"
       ],
       "options_en": [
-        "Aborts the load and undoes the rows inserted so far",
         "Makes the INSERT behave as an UPDATE or do nothing",
+        "Aborts the load and undoes the rows inserted so far",
         "Inserts the row anyway and keeps a duplicate key",
         "Deletes the old row and recreates it with a new rowid"
       ],
-      "correct_index": 1,
+      "correct_index": 0,
       "correct_answer_es": null,
       "correct_answer_en": null,
       "explanation_es": "El UPSERT convierte el INSERT conflictivo en un UPDATE o en una operación sin efecto, así que la carga sigue adelante. Abortar es lo que haría un INSERT normal, no un UPSERT, y es la confusión más frecuente.",
@@ -76,18 +76,18 @@
       "question_es": "En el DO UPDATE de un UPSERT sobre la tabla stock, ¿qué expresión da el valor de la columna total que el fichero de entrada intentaba insertar?",
       "question_en": "In the DO UPDATE of an UPSERT on the stock table, which expression gives the value of the total column that the input file was trying to insert?",
       "options_es": [
+        "excluded.total",
         "new.total",
-        "stock.total",
         "inserted_row.total",
-        "excluded.total"
+        "stock.total"
       ],
       "options_en": [
+        "excluded.total",
         "new.total",
-        "stock.total",
         "inserted_row.total",
-        "excluded.total"
+        "stock.total"
       ],
-      "correct_index": 3,
+      "correct_index": 0,
       "correct_answer_es": null,
       "correct_answer_en": null,
       "explanation_es": "El calificador excluded. recoge el valor que se habría insertado sin el conflicto. Escribir total o stock.total se refiere al valor original que ya estaba en la tabla, que es el error habitual.",
@@ -110,18 +110,18 @@
       "question_es": "Un INSERT lleva varias cláusulas ON CONFLICT para distintas restricciones. ¿En cuáles puede omitirse el objetivo de conflicto?",
       "question_en": "An INSERT has several ON CONFLICT clauses for different constraints. In which of them can the conflict target be left out?",
       "options_es": [
-        "Solo en la última cláusula ON CONFLICT de ese INSERT",
-        "En cualquiera, si la tabla tiene una única columna UNIQUE",
+        "En todas, porque el motor deduce la restricción afectada",
         "Solo en la primera cláusula ON CONFLICT del INSERT",
-        "En todas, porque el motor deduce la restricción afectada"
+        "En cualquiera, si la tabla tiene una única columna UNIQUE",
+        "Solo en la última cláusula ON CONFLICT de ese INSERT"
       ],
       "options_en": [
-        "Only in the last ON CONFLICT clause found in the INSERT",
-        "In any of them, if the table has a single UNIQUE column",
+        "In all of them, since the engine infers the affected constraint",
         "Only in the first ON CONFLICT clause of the INSERT",
-        "In all of them, since the engine infers the affected constraint"
+        "In any of them, if the table has a single UNIQUE column",
+        "Only in the last ON CONFLICT clause found in the INSERT"
       ],
-      "correct_index": 0,
+      "correct_index": 3,
       "correct_answer_es": null,
       "correct_answer_en": null,
       "explanation_es": "El objetivo puede omitirse únicamente en la última cláusula; en las anteriores es obligatorio. Pensar que basta con la primera es tentador porque se evalúan en orden, pero la omisión se reserva a la que recoge lo que las anteriores no capturan.",
@@ -144,17 +144,17 @@
       "question_en": "A DO UPDATE ends with a WHERE that compares excluded.fecha with the stored date. What is that final WHERE for?",
       "options_es": [
         "Limitar el UPDATE a la única fila que provocó el conflicto",
+        "Volver el UPDATE un no-op según los valores viejos o nuevos",
         "Elegir qué restricción de unicidad concreta dispara el UPSERT",
-        "Permitir que el UPDATE modifique varias filas del lote a la vez",
-        "Volver el UPDATE un no-op según los valores viejos o nuevos"
+        "Permitir que el UPDATE modifique varias filas del lote a la vez"
       ],
       "options_en": [
         "Restricting the UPDATE to the row that caused the conflict",
+        "Making the UPDATE a no-op depending on old or new values",
         "Choosing which uniqueness constraint fires the UPSERT",
-        "Letting the UPDATE modify several rows at once",
-        "Making the UPDATE a no-op depending on old or new values"
+        "Letting the UPDATE modify several rows at once"
       ],
-      "correct_index": 3,
+      "correct_index": 1,
       "correct_answer_es": null,
       "correct_answer_en": null,
       "explanation_es": "El WHERE final permite que el DO UPDATE no haga nada según los valores originales o nuevos, por ejemplo si el dato entrante no es más reciente. Limitar a una fila no hace falta: el DO UPDATE ya actúa solo sobre la fila en conflicto.",

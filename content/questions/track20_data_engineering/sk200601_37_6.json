@@ -9,14 +9,14 @@
       "question_en": "In a pipeline, the input step passes csv.reader a list of already-read lines instead of a file. What requirement must the csvfile argument meet?",
       "options_es": [
         "Un iterable de cadenas, como un fichero o una lista",
-        "Un objeto con método seek para poder releer líneas",
         "Una ruta de fichero que el módulo abre por su cuenta",
+        "Un objeto con método seek para poder releer líneas",
         "Un objeto de bytes que el módulo decodifica en UTF-8"
       ],
       "options_en": [
         "An iterable of strings, such as a file or a list",
-        "An object with a seek method so lines can be re-read",
         "A file path string that the module opens by itself",
+        "An object with a seek method so lines can be re-read",
         "A bytes object that the module decodes as UTF-8"
       ],
       "correct_index": 0,
@@ -40,18 +40,18 @@
       "question_es": "Un paso de carga usa csv.DictWriter(f, fieldnames=['id', 'name']) y llama a writerow con {'id': 1, 'name': 'Ana', 'tmp': 'x'}. ¿Qué ocurre con la clave sobrante 'tmp'?",
       "question_en": "A load step uses csv.DictWriter(f, fieldnames=['id', 'name']) and calls writerow with {'id': 1, 'name': 'Ana', 'tmp': 'x'}. What happens to the extra key 'tmp'?",
       "options_es": [
-        "La clave sobrante se ignora y la fila sale con dos columnas",
         "Se lanza un ValueError, porque extrasaction vale 'raise'",
-        "Se añade una tercera columna llamada tmp tras las demás",
-        "Se guarda en una lista bajo la clave restkey de la fila"
+        "La clave sobrante se ignora y la fila sale con dos columnas",
+        "Se guarda en una lista bajo la clave restkey de la fila",
+        "Se añade una tercera columna llamada tmp tras las demás"
       ],
       "options_en": [
-        "The extra key is ignored and the row has only two columns",
         "A ValueError is raised, because extrasaction is 'raise'",
-        "A third column named tmp is appended after the others",
-        "It is stored in a list under the row's restkey key"
+        "The extra key is ignored and the row has only two columns",
+        "It is stored in a list under the row's restkey key",
+        "A third column named tmp is appended after the others"
       ],
-      "correct_index": 1,
+      "correct_index": 0,
       "correct_answer_es": null,
       "correct_answer_en": null,
       "explanation_es": "extrasaction decide qué hacer con las claves que no están en fieldnames y su valor inicial es 'raise', así que writerow lanza ValueError. Ignorar la clave exige pasar extrasaction='ignore' de forma explícita.",
@@ -72,16 +72,16 @@
       "question_es": "Un DictReader se crea con fieldnames=['id', 'name', 'city'] y el fichero contiene la línea «2,Luis». ¿Qué valor tiene row['city'] para esa fila?",
       "question_en": "A DictReader is created with fieldnames=['id', 'name', 'city'] and the file contains the line \"2,Luis\". What value does row['city'] have for that row?",
       "options_es": [
+        "La clave city no existe en el diccionario de la fila",
         "Una cadena vacía, porque el campo no existe",
-        "Se lanza un error porque faltan campos en la fila",
         "None, el valor que restval toma si no se indica",
-        "La clave city no existe en el diccionario de la fila"
+        "Se lanza un error porque faltan campos en la fila"
       ],
       "options_en": [
+        "The city key is not present in that row's dictionary",
         "An empty string, because the field does not exist",
-        "An error is raised because the row is missing fields",
         "None, the value restval takes when not specified",
-        "The city key is not present in that row's dictionary"
+        "An error is raised because the row is missing fields"
       ],
       "correct_index": 2,
       "correct_answer_es": null,
@@ -105,17 +105,17 @@
       "question_en": "An input file has a quoted cell with a line break inside. It is opened without newline='' and passed to csv.reader. What problem does the module's documentation describe?",
       "options_es": [
         "Se ignora el delimitador y cada línea queda como una sola celda",
-        "El fichero se decodifica con otra codificación distinta de UTF-8",
+        "El salto de línea dentro de las comillas se interpreta mal",
         "Las celdas numéricas se convierten en float sin avisar",
-        "El salto de línea dentro de las comillas se interpreta mal"
+        "El fichero se decodifica con otra codificación distinta de UTF-8"
       ],
       "options_en": [
         "The delimiter is ignored and each line ends up as one cell",
-        "The file is decoded with an encoding other than UTF-8",
+        "The line break inside the quotes is interpreted wrongly",
         "Numeric cells are converted to float without any warning",
-        "The line break inside the quotes is interpreted wrongly"
+        "The file is decoded with an encoding other than UTF-8"
       ],
-      "correct_index": 3,
+      "correct_index": 1,
       "correct_answer_es": null,
       "correct_answer_en": null,
       "explanation_es": "El módulo aplica su propio tratamiento de saltos de línea, y para eso open no debe traducirlos antes: newline='' lo garantiza. Sin él, los saltos dentro de campos entrecomillados no se interpretan bien; la codificación y los tipos no tienen relación.",
@@ -230,18 +230,18 @@
       "question_es": "¿Qué imprime este código?\n\n```python\nimport csv\nrows = csv.reader(['\"a,b\",c'], quoting=csv.QUOTE_NONE)\nprint(next(rows))\n```",
       "question_en": "What does this code print?\n\n```python\nimport csv\nrows = csv.reader(['\"a,b\",c'], quoting=csv.QUOTE_NONE)\nprint(next(rows))\n```",
       "options_es": [
-        "['a,b', 'c']",
+        "['a', 'b', 'c', '']",
         "['\"a,b\"', 'c']",
-        "['\"a', 'b\"', 'c']",
-        "['a', 'b', 'c', '']"
+        "['a,b', 'c']",
+        "['\"a', 'b\"', 'c']"
       ],
       "options_en": [
-        "['a,b', 'c']",
+        "['a', 'b', 'c', '']",
         "['\"a,b\"', 'c']",
-        "['\"a', 'b\"', 'c']",
-        "['a', 'b', 'c', '']"
+        "['a,b', 'c']",
+        "['\"a', 'b\"', 'c']"
       ],
-      "correct_index": 2,
+      "correct_index": 3,
       "correct_answer_es": null,
       "correct_answer_en": null,
       "explanation_es": "Con QUOTE_NONE el reader no da ningún tratamiento especial a las comillas, así que la coma interna parte el campo y las comillas quedan pegadas al texto. Con el modo por omisión sí se obtendría ['a,b', 'c'].",

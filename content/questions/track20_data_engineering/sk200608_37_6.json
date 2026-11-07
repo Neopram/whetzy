@@ -8,18 +8,18 @@
       "question_es": "Una cola de trabajos es un heap de tres elementos con las prioridades [2, 5, 9]. Se ejecuta heapq.heapreplace(heap, 1). ¿Qué ocurre?",
       "question_en": "A job queue is a heap of three items with priorities [2, 5, 9]. heapq.heapreplace(heap, 1) is called. What happens?",
       "options_es": [
-        "Devuelve 1 porque es el menor, y el heap pasa a tener cuatro elementos",
-        "Devuelve 1, el menor de los cuatro, y el heap queda con tres elementos",
         "Lanza IndexError porque el heap ya contiene tres elementos",
-        "Devuelve 2, el menor que había, e inserta 1; el tamaño no cambia"
+        "Devuelve 1, el menor de los cuatro, y el heap queda con tres elementos",
+        "Devuelve 2, el menor que había, e inserta 1; el tamaño no cambia",
+        "Devuelve 1 porque es el menor, y el heap pasa a tener cuatro elementos"
       ],
       "options_en": [
-        "Returns 1 because it is the smallest, and the heap grows to four items",
-        "Returns 1, the smallest of the four, and leaves the heap with three items",
         "Raises IndexError because the heap already holds three items",
-        "Returns 2, the smallest it held, and inserts 1; the size is unchanged"
+        "Returns 1, the smallest of the four, and leaves the heap with three items",
+        "Returns 2, the smallest it held, and inserts 1; the size is unchanged",
+        "Returns 1 because it is the smallest, and the heap grows to four items"
       ],
-      "correct_index": 3,
+      "correct_index": 2,
       "correct_answer_es": null,
       "correct_answer_en": null,
       "explanation_es": "heapreplace primero extrae y devuelve el menor que ya estaba en el heap (2) y después inserta el elemento nuevo, así que el tamaño no cambia. Quien cree que devuelve 1 confunde esta función con heappushpop, que sí devuelve el menor de los dos.",
@@ -40,18 +40,18 @@
       "question_es": "Un equipo define su propia clase de tarea para guardarla en un heap. ¿Qué operador de comparación usa heapq entre los elementos?",
       "question_en": "A team defines its own task class to store it in a heap. Which comparison operator does heapq use between items?",
       "options_es": [
-        "Solo <, igual que hace list.sort al ordenar una lista",
         "<= y >= alternados según el nivel del árbol del heap",
-        "== para detectar empates y > para desempatar entre ellas",
-        "> para empujar siempre el menor elemento hasta la raíz"
+        "Solo <, igual que hace list.sort al ordenar una lista",
+        "> para empujar siempre el menor elemento hasta la raíz",
+        "== para detectar empates y > para desempatar entre ellas"
       ],
       "options_en": [
-        "Only <, just like list.sort does when it sorts a list",
         "<= and >= alternating by the level of the heap tree",
-        "== to detect ties and > to break them between items",
-        "> to push the smallest item all the way up to the root"
+        "Only <, just like list.sort does when it sorts a list",
+        "> to push the smallest item all the way up to the root",
+        "== to detect ties and > to break them between items"
       ],
-      "correct_index": 0,
+      "correct_index": 1,
       "correct_answer_es": null,
       "correct_answer_en": null,
       "explanation_es": "heapq se apoya únicamente en <, así que a la clase de la tarea le basta con definir __lt__. Las desigualdades con <= aparecen al describir el invariante del heap, pero no son lo que se invoca al comparar elementos.",
@@ -72,16 +72,16 @@
       "question_es": "Un planificador guarda entradas [prioridad, contador, tarea] en un heap, donde el contador crece con cada alta. ¿Para qué sirve ese contador?",
       "question_en": "A scheduler stores [priority, counter, task] entries in a heap, where the counter grows with every insertion. What is that counter for?",
       "options_es": [
-        "Para contar cuántas tareas hay en la cola sin llamar a len() cada vez",
-        "Para devolver por orden de llegada las tareas con igual prioridad",
         "Para cambiar la prioridad de una tarea sin tocar el heap",
-        "Para que heappush cueste tiempo constante y no logarítmico"
+        "Para devolver por orden de llegada las tareas con igual prioridad",
+        "Para que heappush cueste tiempo constante y no logarítmico",
+        "Para contar cuántas tareas hay en la cola sin llamar a len() cada vez"
       ],
       "options_en": [
-        "To count how many tasks are queued without calling len",
-        "To return tasks with equal priority in their arrival order",
         "To change a task's priority without touching the heap",
-        "To make heappush cost constant time instead of logarithmic"
+        "To return tasks with equal priority in their arrival order",
+        "To make heappush cost constant time instead of logarithmic",
+        "To count how many tasks are queued without calling len"
       ],
       "correct_index": 1,
       "correct_answer_es": null,
@@ -104,16 +104,16 @@
       "question_es": "Necesitas solo la latencia más baja de una lista, una única vez. ¿Qué es más eficiente que heapq.nsmallest(1, latencias)?",
       "question_en": "You need only the lowest latency from a list, just once. What is more efficient than heapq.nsmallest(1, latencies)?",
       "options_es": [
+        "heapq.merge(latencias), que ya devuelve el menor elemento primero",
         "sorted(latencias)[0], porque ordena la lista en una sola pasada",
-        "deque(latencias).popleft(), porque el deque ya sale ordenado",
         "min(latencias), la función integrada pensada para un valor único",
-        "heapq.merge(latencias), que ya devuelve el menor elemento primero"
+        "deque(latencias).popleft(), porque el deque ya sale ordenado"
       ],
       "options_en": [
+        "heapq.merge(latencies), which already returns the smallest item first",
         "sorted(latencies)[0], because it orders the list in a single pass",
-        "deque(latencies).popleft(), because a deque already comes out sorted",
         "min(latencies), the built-in function designed for a single reading",
-        "heapq.merge(latencies), which already returns the smallest item first"
+        "deque(latencies).popleft(), because a deque already comes out sorted"
       ],
       "correct_index": 2,
       "correct_answer_es": null,
@@ -231,17 +231,17 @@
       "question_en": "A pipeline step places urgent records on the left. What does this code print?\n\n```python\nfrom collections import deque\nd = deque([3])\nd.extendleft([1, 2])\nd.append(4)\nprint(list(d))\n```",
       "options_es": [
         "[1, 2, 3, 4]",
+        "[3, 1, 2, 4]",
         "[2, 1, 3, 4]",
-        "[4, 2, 1, 3]",
-        "[3, 1, 2, 4]"
+        "[4, 2, 1, 3]"
       ],
       "options_en": [
         "[1, 2, 3, 4]",
+        "[3, 1, 2, 4]",
         "[2, 1, 3, 4]",
-        "[4, 2, 1, 3]",
-        "[3, 1, 2, 4]"
+        "[4, 2, 1, 3]"
       ],
-      "correct_index": 1,
+      "correct_index": 2,
       "correct_answer_es": null,
       "correct_answer_en": null,
       "explanation_es": "extendleft añade los elementos uno a uno por la izquierda, de modo que el orden del iterable queda invertido: primero entra 1 y luego 2, que se coloca delante. Después append(4) lo añade por la derecha, y el resultado es [2, 1, 3, 4].",

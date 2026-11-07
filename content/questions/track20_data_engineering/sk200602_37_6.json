@@ -8,18 +8,18 @@
       "question_es": "Un pipeline lee un registro por línea con `json.loads`. ¿De qué excepción integrada es subclase `json.JSONDecodeError`?",
       "question_en": "A pipeline reads one record per line with `json.loads`. Which built-in exception is `json.JSONDecodeError` a subclass of?",
       "options_es": [
-        "RuntimeError",
-        "ValueError",
         "TypeError",
-        "KeyError"
+        "RuntimeError",
+        "KeyError",
+        "ValueError"
       ],
       "options_en": [
-        "RuntimeError",
-        "ValueError",
         "TypeError",
-        "KeyError"
+        "RuntimeError",
+        "KeyError",
+        "ValueError"
       ],
-      "correct_index": 1,
+      "correct_index": 3,
       "correct_answer_es": null,
       "correct_answer_en": null,
       "explanation_es": "`JSONDecodeError` es subclase de `ValueError`, así que un `except ValueError` también atrapa una línea mal formada. `TypeError` tienta porque `json` lo lanza al codificar tipos que no sabe serializar, pero no es el padre de este error.",
@@ -40,18 +40,18 @@
       "question_es": "Un job llama a `json.dump(registro, f)` una vez por registro sobre el mismo fichero abierto, sin escribir saltos de línea. ¿Qué queda en el fichero?",
       "question_en": "A job calls `json.dump(record, f)` once per record on the same open file, without writing any newlines. What ends up in the file?",
       "options_es": [
-        "Un array JSON válido con todos los registros ordenados",
-        "Un fichero válido que conserva solo el último registro",
         "Un fichero inválido, pues `dump` no delimita objetos",
-        "Un fichero que `json.load` lee como una lista"
+        "Un fichero válido que conserva solo el último registro",
+        "Un fichero que `json.load` lee como una lista",
+        "Un array JSON válido con todos los registros ordenados"
       ],
       "options_en": [
-        "A valid JSON array holding every record in order",
-        "A valid file that keeps only the last record written",
         "An invalid file, since `dump` does not delimit them",
-        "A file that `json.load` reads back as a list of objects"
+        "A valid file that keeps only the last record written",
+        "A file that `json.load` reads back as a list of objects",
+        "A valid JSON array holding every record in order"
       ],
-      "correct_index": 2,
+      "correct_index": 0,
       "correct_answer_es": null,
       "correct_answer_en": null,
       "explanation_es": "Repetir `dump` sobre el mismo `fp` produce objetos pegados, que no forman un documento JSON válido, porque JSON no es un protocolo con marcos. Lo tentador es pensar que `json.load` los recompone en una lista, pero lo rechaza; por eso se escribe un registro por línea y se lee con `loads` línea a línea.",
@@ -73,17 +73,17 @@
       "question_en": "A tool exports the JSON as UTF-8 with a leading BOM. When that text is passed to `json.loads`, what happens?",
       "options_es": [
         "Ignora el BOM y devuelve el documento sin problemas",
-        "Elimina el BOM y registra un aviso antes de seguir",
+        "Lanza `ValueError` porque rechaza un BOM inicial",
         "Añade el BOM como primera clave del diccionario",
-        "Lanza `ValueError` porque rechaza un BOM inicial"
+        "Elimina el BOM y registra un aviso antes de seguir"
       ],
       "options_en": [
         "It ignores the BOM and returns the document normally",
-        "It strips the BOM and logs a warning before continuing",
+        "It raises `ValueError` as it rejects an initial BOM",
         "It adds the BOM as the first key of the dictionary",
-        "It raises `ValueError` as it rejects an initial BOM"
+        "It strips the BOM and logs a warning before continuing"
       ],
-      "correct_index": 3,
+      "correct_index": 1,
       "correct_answer_es": null,
       "correct_answer_en": null,
       "explanation_es": "El deserializador del módulo lanza `ValueError` cuando encuentra un BOM inicial; el RFC permite ignorarlo, pero no lo exige y `json` no lo hace. Ignorarlo en silencio parece lo razonable, pero no es lo que implementa el módulo.",
@@ -105,15 +105,15 @@
       "question_en": "For a readable log you try `json.dumps([1, 2], indent=0)`. What text does it produce?",
       "options_es": [
         "Un elemento por línea, sin ninguna sangría",
-        "Una sola línea, igual que sin `indent`",
         "Salida compacta, sin espacio tras las comas",
-        "Cada elemento con un espacio de sangría"
+        "Cada elemento con un espacio de sangría",
+        "Una sola línea, igual que sin `indent`"
       ],
       "options_en": [
         "One element per line, with no indentation",
-        "A single line, same as without `indent`",
         "Compact output, with no space after the commas",
-        "Each element with one space of indentation"
+        "Each element with one space of indentation",
+        "A single line, same as without `indent`"
       ],
       "correct_index": 0,
       "correct_answer_es": null,
@@ -230,18 +230,18 @@
       "question_es": "¿Qué imprime el siguiente código?\n\n```python\nimport json\n\nraw = '{\"id\": 1, \"id\": 2, \"tag\": \"x\", \"id\": 3}'\nprint(json.loads(raw))\n```",
       "question_en": "What does the following code print?\n\n```python\nimport json\n\nraw = '{\"id\": 1, \"id\": 2, \"tag\": \"x\", \"id\": 3}'\nprint(json.loads(raw))\n```",
       "options_es": [
-        "{'id': 1, 'tag': 'x'}",
-        "{'id': 2, 'tag': 'x'}",
         "{'tag': 'x', 'id': 3}",
-        "{'id': 3, 'tag': 'x'}"
+        "{'id': 1, 'tag': 'x'}",
+        "{'id': 3, 'tag': 'x'}",
+        "{'id': 2, 'tag': 'x'}"
       ],
       "options_en": [
-        "{'id': 1, 'tag': 'x'}",
-        "{'id': 2, 'tag': 'x'}",
         "{'tag': 'x', 'id': 3}",
-        "{'id': 3, 'tag': 'x'}"
+        "{'id': 1, 'tag': 'x'}",
+        "{'id': 3, 'tag': 'x'}",
+        "{'id': 2, 'tag': 'x'}"
       ],
-      "correct_index": 3,
+      "correct_index": 2,
       "correct_answer_es": "{'id': 3, 'tag': 'x'}",
       "correct_answer_en": "{'id': 3, 'tag': 'x'}",
       "explanation_es": "Con claves repetidas, `json` no lanza error y se queda con el último valor de cada nombre, aquí `3`. La clave `id` conserva la posición de su primera aparición, por eso sigue antes de `tag`.",

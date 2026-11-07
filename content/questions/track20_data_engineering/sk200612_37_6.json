@@ -8,18 +8,18 @@
       "question_es": "Un pipeline guarda el resultado de zlib.crc32 de cada fichero de entrada en una tabla de control. ¿Qué tipo de valor devuelve esa función?",
       "question_en": "A pipeline stores the zlib.crc32 result of each input file in a control table. What kind of value does that function return?",
       "options_es": [
-        "Un entero con signo de 32 bits que puede salir negativo",
-        "Una cadena hexadecimal de ocho caracteres en minúsculas",
         "Un objeto bytes de cuatro bytes, orden big-endian",
-        "Un entero sin signo de 32 bits, entre 0 y 2**32 - 1"
+        "Un entero sin signo de 32 bits, entre 0 y 2**32 - 1",
+        "Una cadena hexadecimal de ocho caracteres en minúsculas",
+        "Un entero con signo de 32 bits que puede salir negativo"
       ],
       "options_en": [
-        "A signed 32-bit integer that can even come out negative",
-        "A lowercase hexadecimal string of eight characters",
         "A four-byte bytes object in big-endian order",
-        "An unsigned 32-bit integer between 0 and 2**32 - 1"
+        "An unsigned 32-bit integer between 0 and 2**32 - 1",
+        "A lowercase hexadecimal string of eight characters",
+        "A signed 32-bit integer that can even come out negative"
       ],
-      "correct_index": 3,
+      "correct_index": 1,
       "correct_answer_es": null,
       "correct_answer_en": null,
       "explanation_es": "crc32 devuelve un entero sin signo de 32 bits, así que el valor guardado en la tabla nunca es negativo. Es un error típico esperar una cadena hexadecimal: si la quieres para mostrarla, hay que formatearla aparte.",
@@ -41,15 +41,15 @@
       "question_en": "An export job calls zlib.compress(data, wbits=-15) to store blocks without a header. What does a wbits value between −9 and −15 produce?",
       "options_es": [
         "Un flujo en bruto, sin cabecera y sin suma de control",
+        "Un flujo sin comprimir, como al usar el nivel cero",
         "Un flujo con cabecera gzip y una suma de control al final",
-        "Un flujo con cabecera zlib y suma de control final",
-        "Un flujo sin comprimir, como al usar el nivel cero"
+        "Un flujo con cabecera zlib y suma de control final"
       ],
       "options_en": [
         "A raw stream with no header and no final checksum",
+        "An uncompressed stream, as when using the level zero",
         "A stream with a gzip header and a final checksum",
-        "A stream with a zlib header and a final checksum",
-        "An uncompressed stream, as when using the level zero"
+        "A stream with a zlib header and a final checksum"
       ],
       "correct_index": 0,
       "correct_answer_es": null,
@@ -72,16 +72,16 @@
       "question_es": "Un socio sube ficheros a tu pipeline y quieres usar zlib.crc32 para comprobar que los envía él y no otra persona. ¿Por qué es mala idea?",
       "question_en": "A partner uploads files to your pipeline and you want to use zlib.crc32 to confirm that they, and nobody else, sent them. Why is that a bad idea?",
       "options_es": [
-        "Porque solo acepta datos de texto codificados como UTF-8 válido",
+        "Porque exige una clave secreta que zlib no permite configurar",
         "Porque no es criptográficamente fuerte y no autentica a nadie",
-        "Porque devuelve un valor distinto en cada ejecución del job",
-        "Porque exige una clave secreta que zlib no permite configurar"
+        "Porque solo acepta datos de texto codificados como UTF-8 válido",
+        "Porque devuelve un valor distinto en cada ejecución del job"
       ],
       "options_en": [
-        "Because it only accepts text data encoded as valid UTF-8 bytes",
+        "Because it needs a secret key that zlib does not let you set",
         "Because it is not cryptographically strong, so it cannot sign",
-        "Because it returns a different value on every run of the job",
-        "Because it needs a secret key that zlib does not let you set"
+        "Because it only accepts text data encoded as valid UTF-8 bytes",
+        "Because it returns a different value on every run of the job"
       ],
       "correct_index": 1,
       "correct_answer_es": null,
@@ -104,16 +104,16 @@
       "question_es": "Vas a calcular el SHA-256 de un fichero de entrada con hashlib.file_digest. ¿Cómo debe estar abierto el objeto fichero?",
       "question_en": "You are going to compute the SHA-256 of an input file with hashlib.file_digest. How must the file object be opened?",
       "options_es": [
+        "Para escritura y lectura, con el cursor al final del fichero",
         "En modo texto, con la codificación UTF-8 al abrir el fichero",
-        "En modo no bloqueante, para que el pipeline no se pare",
         "Para lectura en modo binario, no como un fichero de texto",
-        "Para escritura y lectura, con el cursor al final del fichero"
+        "En modo no bloqueante, para que el pipeline no se pare"
       ],
       "options_en": [
+        "For reading and writing, with the cursor at the end",
         "In text mode, with the UTF-8 encoding given when opened",
-        "In non-blocking mode, so the pipeline never gets stuck",
         "For reading, in binary mode, not as a plain text file",
-        "For reading and writing, with the cursor at the end"
+        "In non-blocking mode, so the pipeline never gets stuck"
       ],
       "correct_index": 2,
       "correct_answer_es": null,
@@ -231,17 +231,17 @@
       "question_en": "A verification script checks the starting value of adler32 with and without the parameter. What does this program print?\n\n```python\nimport zlib\n\nprint(zlib.adler32(b\"\"), zlib.adler32(b\"\", 7))\n```",
       "options_es": [
         "0 7",
+        "1 1",
         "7 7",
-        "1 7",
-        "1 1"
+        "1 7"
       ],
       "options_en": [
         "0 7",
+        "1 1",
         "7 7",
-        "1 7",
-        "1 1"
+        "1 7"
       ],
-      "correct_index": 2,
+      "correct_index": 3,
       "correct_answer_es": null,
       "correct_answer_en": null,
       "explanation_es": "Sin datos, adler32 devuelve su valor inicial: 1 por defecto y 7 si se le pasa 7. El fallo típico es suponer que arranca en 0 como crc32, cuyo valor inicial sí es 0.",

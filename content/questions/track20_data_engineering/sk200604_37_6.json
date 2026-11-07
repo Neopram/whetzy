@@ -8,18 +8,18 @@
       "question_es": "Un pipeline resta un microsegundo con `d = timedelta(microseconds=-1)`. ¿Qué valores contienen `(d.days, d.seconds, d.microseconds)` tras la normalización?",
       "question_en": "A pipeline subtracts one microsecond with `d = timedelta(microseconds=-1)`. Which values do `(d.days, d.seconds, d.microseconds)` hold after normalization?",
       "options_es": [
-        "days=0, seconds=0, microseconds=-1",
-        "days=-1, seconds=0, microseconds=999999",
         "days=-1, seconds=86400, microseconds=1000000",
-        "days=-1, seconds=86399, microseconds=999999"
+        "days=-1, seconds=0, microseconds=999999",
+        "days=-1, seconds=86399, microseconds=999999",
+        "days=0, seconds=0, microseconds=-1"
       ],
       "options_en": [
-        "days=0, seconds=0, microseconds=-1",
-        "days=-1, seconds=0, microseconds=999999",
         "days=-1, seconds=86400, microseconds=1000000",
-        "days=-1, seconds=86399, microseconds=999999"
+        "days=-1, seconds=0, microseconds=999999",
+        "days=-1, seconds=86399, microseconds=999999",
+        "days=0, seconds=0, microseconds=-1"
       ],
-      "correct_index": 3,
+      "correct_index": 2,
       "correct_answer_es": null,
       "correct_answer_en": null,
       "explanation_es": "Los días se guardan con signo, pero segundos y microsegundos quedan siempre en rangos no negativos: 0 <= seconds < 86400 y 0 <= microseconds < 1000000. Por eso -1 microsegundo es un día atrás más 86399 s y 999999 µs; dejar el signo en los microsegundos rompería la representación única.",
@@ -41,15 +41,15 @@
       "question_en": "Your pipeline uses only the `datetime` module to attach fixed-offset zones, such as UTC, to timestamps. Which is the only concrete `tzinfo` class that module supplies?",
       "options_es": [
         "timezone, clase concreta para desfases fijos desde UTC",
-        "tzinfo, clase concreta que se instancia para cualquier región",
+        "utcoffset, clase concreta que sigue el horario de verano",
         "zone, clase concreta con todas las reglas regionales",
-        "utcoffset, clase concreta que sigue el horario de verano"
+        "tzinfo, clase concreta que se instancia para cualquier región"
       ],
       "options_en": [
         "timezone, a concrete class for fixed offsets from UTC",
-        "tzinfo, a concrete class you instantiate for any region",
+        "utcoffset, a concrete class that tracks daylight saving",
         "zone, a concrete class holding every regional rule",
-        "utcoffset, a concrete class that tracks daylight saving"
+        "tzinfo, a concrete class you instantiate for any region"
       ],
       "correct_index": 0,
       "correct_answer_es": null,
@@ -72,18 +72,18 @@
       "question_es": "Un cargador escribe la hora de cada evento con `datetime(2015, 1, 1, 12, 30, 59, 987654).isoformat(timespec='milliseconds')`. ¿Qué cadena produce?",
       "question_en": "A loader writes each event time with `datetime(2015, 1, 1, 12, 30, 59, 987654).isoformat(timespec='milliseconds')`. What string does it produce?",
       "options_es": [
-        "2015-01-01T12:30:59.988",
-        "2015-01-01T12:30:59.987",
+        "2015-01-01T12:30:59",
         "2015-01-01T12:30:59.987654",
-        "2015-01-01T12:30:59"
+        "2015-01-01T12:30:59.988",
+        "2015-01-01T12:30:59.987"
       ],
       "options_en": [
-        "2015-01-01T12:30:59.988",
-        "2015-01-01T12:30:59.987",
+        "2015-01-01T12:30:59",
         "2015-01-01T12:30:59.987654",
-        "2015-01-01T12:30:59"
+        "2015-01-01T12:30:59.988",
+        "2015-01-01T12:30:59.987"
       ],
-      "correct_index": 1,
+      "correct_index": 3,
       "correct_answer_es": null,
       "correct_answer_en": null,
       "explanation_es": "Con `'milliseconds'` se incluye la hora completa pero la parte fraccionaria se trunca a milisegundos, y los componentes sobrantes se truncan, no se redondean. Por eso sale `.987` y no `.988`.",
@@ -104,18 +104,18 @@
       "question_es": "Un fichero de entrada trae la cadena `\"2024-03-09 14\"` y la tabla de destino necesita un objeto `datetime`. ¿Qué llamada convierte la cadena en objeto según su formato?",
       "question_en": "An input file holds the string `\"2024-03-09 14\"` and the target table needs a `datetime` object. Which call parses the string into an object according to its format?",
       "options_es": [
+        "datetime.strptime(\"2024-03-09 14\", \"%Y-%m-%d %H\")",
         "datetime.strftime(\"2024-03-09 14\", \"%Y-%m-%d %H:%M\")",
         "datetime.strptime(\"%Y-%m-%d %H\", \"2024-03-09 14\")",
-        "datetime.strptime(\"2024-03-09 14\", \"%Y-%m-%d %H\")",
         "\"2024-03-09 14\".strptime(\"%Y-%m-%d %H\")"
       ],
       "options_en": [
+        "datetime.strptime(\"2024-03-09 14\", \"%Y-%m-%d %H\")",
         "datetime.strftime(\"2024-03-09 14\", \"%Y-%m-%d %H:%M\")",
         "datetime.strptime(\"%Y-%m-%d %H\", \"2024-03-09 14\")",
-        "datetime.strptime(\"2024-03-09 14\", \"%Y-%m-%d %H\")",
         "\"2024-03-09 14\".strptime(\"%Y-%m-%d %H\")"
       ],
-      "correct_index": 2,
+      "correct_index": 0,
       "correct_answer_es": null,
       "correct_answer_en": null,
       "explanation_es": "`strptime(date_string, format)` es un método de clase que parsea una cadena a un objeto, con la cadena primero y el formato después. `strftime` hace lo contrario, de objeto a cadena, y no es un método de `str`.",
@@ -230,18 +230,18 @@
       "question_es": "En la documentación, el 11 de marzo de 2002 es el día ISO 1 (lunes) de la semana ISO 11. Para agrupar pedidos por semana ISO se busca el lunes de cada fecha. ¿Qué imprime el siguiente código?\n\n```python\nfrom datetime import date, timedelta\nd = date(2002, 3, 11) + timedelta(days=2)\niso_year, iso_week, iso_day = d.isocalendar()\nmonday = d - timedelta(days=iso_day - 1)\nprint(iso_week, monday)\n```",
       "question_en": "In the documentation, 11 March 2002 is ISO day 1 (Monday) of ISO week 11. To group orders by ISO week, the Monday of each date is needed. What does the following code print?\n\n```python\nfrom datetime import date, timedelta\nd = date(2002, 3, 11) + timedelta(days=2)\niso_year, iso_week, iso_day = d.isocalendar()\nmonday = d - timedelta(days=iso_day - 1)\nprint(iso_week, monday)\n```",
       "options_es": [
-        "11 2002-03-10",
-        "11 2002-03-11",
         "10 2002-03-11",
-        "11 2002-03-13"
+        "11 2002-03-10",
+        "11 2002-03-13",
+        "11 2002-03-11"
       ],
       "options_en": [
-        "11 2002-03-10",
-        "11 2002-03-11",
         "10 2002-03-11",
-        "11 2002-03-13"
+        "11 2002-03-10",
+        "11 2002-03-13",
+        "11 2002-03-11"
       ],
-      "correct_index": 1,
+      "correct_index": 3,
       "correct_answer_es": null,
       "correct_answer_en": null,
       "explanation_es": "El 13 de marzo de 2002 está dos días después del lunes 11, así que es el día ISO 3 de la semana 11. Restar `iso_day - 1` (2 días) devuelve el lunes 2002-03-11; restar `iso_day` completo se pasaría al domingo anterior.",

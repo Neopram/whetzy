@@ -8,18 +8,18 @@
       "question_es": "Un servicio recibe por red registros binarios y los lee con `struct.unpack`. El formato empieza por `!`. ¿Qué orden de bytes selecciona ese prefijo?",
       "question_en": "A service receives binary records over the network and reads them with `struct.unpack`. The format starts with `!`. Which byte order does that prefix select?",
       "options_es": [
-        "El orden nativo de la máquina que ejecuta el código",
         "Little-endian en cualquier plataforma",
-        "Big-endian, que es el orden de red estándar",
-        "El orden que use el compilador de Python"
+        "El orden que use el compilador de Python",
+        "El orden nativo de la máquina que ejecuta el código",
+        "Big-endian, que es el orden de red estándar"
       ],
       "options_en": [
-        "The native order of the machine running the code",
         "Little-endian on any platform",
-        "Big-endian, which is the standard network order",
-        "Whatever order the Python compiler uses"
+        "Whatever order the Python compiler uses",
+        "The native order of the machine running the code",
+        "Big-endian, which is the standard network order"
       ],
-      "correct_index": 2,
+      "correct_index": 3,
       "correct_answer_es": null,
       "correct_answer_en": null,
       "explanation_es": "`!` representa el orden de red, que siempre es big-endian. El distractor más tentador es el nativo, que corresponde a `@` o a `=`, no a `!`.",
@@ -41,17 +41,17 @@
       "question_en": "A teammate hesitates between the `@` and `=` prefixes when packing a header. What sets them apart?",
       "options_es": [
         "`@` fuerza big-endian y `=` fuerza little-endian en la red",
-        "`=` usa tamaño y alineación nativos; `@` usa los estándar",
+        "Ambos usan orden nativo; `=` estandariza tamaño y relleno",
         "`@` omite el relleno entre campos y `=` lo añade en todos",
-        "Ambos usan orden nativo; `=` estandariza tamaño y relleno"
+        "`=` usa tamaño y alineación nativos; `@` usa los estándar"
       ],
       "options_en": [
         "`@` forces big-endian and `=` forces little-endian on the wire",
-        "`=` keeps native size and alignment while `@` standardizes both",
+        "Both keep native order; `=` standardizes size and alignment",
         "`@` skips padding between fields while `=` adds it to all",
-        "Both keep native order; `=` standardizes size and alignment"
+        "`=` keeps native size and alignment while `@` standardizes both"
       ],
-      "correct_index": 3,
+      "correct_index": 1,
       "correct_answer_es": null,
       "correct_answer_en": null,
       "explanation_es": "Los dos usan el orden de bytes nativo, pero `=` estandariza tamaño y alineación (sin relleno), mientras que `@` los deja nativos. Invertir los papeles, como hacen varios distractores, contradice la tabla.",
@@ -72,18 +72,18 @@
       "question_es": "Un job de ingesta empaqueta cada fila con el formato `'<ci'` y otro lo hace con `'@ci'`. ¿Qué afirmación sobre el relleno es correcta para el primero?",
       "question_en": "One ingestion job packs each row with the format `'<ci'` and another uses `'@ci'`. Which statement about padding is correct for the first one?",
       "options_es": [
-        "No hay relleno automático; el programador añade bytes `x`",
-        "Se añade relleno al final de la estructura para alinearla",
+        "El relleno depende del compilador con que se construyó Python",
         "Se añade relleno delante del primer campo del bloque",
-        "El relleno depende del compilador con que se construyó Python"
+        "Se añade relleno al final de la estructura para alinearla",
+        "No hay relleno automático; el programador añade bytes `x`"
       ],
       "options_en": [
-        "No padding is added; the programmer inserts `x` bytes",
-        "Padding is added at the end of the structure to align it",
+        "Padding depends on the compiler Python was built with",
         "Padding is added before the first field of the block",
-        "Padding depends on the compiler Python was built with"
+        "Padding is added at the end of the structure to align it",
+        "No padding is added; the programmer inserts `x` bytes"
       ],
-      "correct_index": 0,
+      "correct_index": 3,
       "correct_answer_es": null,
       "correct_answer_en": null,
       "explanation_es": "Con `<`, `>`, `=` y `!` no se añade relleno, así que cualquier hueco lo pones tú con `x`. El comportamiento que depende del compilador es el del modo nativo `@`, que es el que confunde el último distractor.",
@@ -104,15 +104,15 @@
       "question_es": "Un proceso lee millones de registros con el mismo diseño binario. ¿Por qué conviene crear un objeto `Struct` una vez y llamar a sus métodos?",
       "question_en": "A process reads millions of records that share one binary layout. Why is it better to create a `Struct` object once and call its methods?",
       "options_es": [
-        "Permite usar tamaños de campo que las funciones del módulo no admiten",
-        "El formato se compila una sola vez en lugar de en cada llamada",
         "Hace que `unpack` acepte buffers de cualquier longitud",
+        "El formato se compila una sola vez en lugar de en cada llamada",
+        "Permite usar tamaños de campo que las funciones del módulo no admiten",
         "Cambia la alineación a nativa para ir más rápido"
       ],
       "options_en": [
-        "It allows field sizes that the module-level functions do not support",
-        "The format string is compiled once instead of on every call",
         "It makes `unpack` accept buffers of any length",
+        "The format string is compiled once instead of on every call",
+        "It allows field sizes that the module-level functions do not support",
         "It switches alignment to native to run faster"
       ],
       "correct_index": 1,
@@ -229,18 +229,18 @@
       "question_es": "Un pipeline empaqueta dos enteros de 2 bytes y los codifica en Base64 para enviarlos como texto. ¿Qué imprime el programa?\n\n```python\nimport base64\nimport struct\n\nblob = struct.pack('>HH', 1, 2)\nenc = base64.b64encode(blob)\nprint(enc, len(enc))\n```",
       "question_en": "A pipeline packs two 2-byte integers and encodes them in Base64 to send them as text. What does the program print?\n\n```python\nimport base64\nimport struct\n\nblob = struct.pack('>HH', 1, 2)\nenc = base64.b64encode(blob)\nprint(enc, len(enc))\n```",
       "options_es": [
-        "b'AAEAAg==' 8",
-        "b'AAEAAg=' 7",
         "b'AAEAAg==' 6",
+        "b'AAEAAg=' 7",
+        "b'AAEAAg==' 8",
         "'AAEAAg==' 8"
       ],
       "options_en": [
-        "b'AAEAAg==' 8",
-        "b'AAEAAg=' 7",
         "b'AAEAAg==' 6",
+        "b'AAEAAg=' 7",
+        "b'AAEAAg==' 8",
         "'AAEAAg==' 8"
       ],
-      "correct_index": 0,
+      "correct_index": 2,
       "correct_answer_es": null,
       "correct_answer_en": null,
       "explanation_es": "Son 4 bytes, que Base64 expande a 8 caracteres con `==` de relleno hasta múltiplo de 4; además `b64encode` devuelve `bytes`, por eso aparece el prefijo `b`. Las opciones sin relleno completo o con comillas de `str` no respetan eso.",

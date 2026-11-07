@@ -8,18 +8,18 @@
       "question_es": "Un pipeline lee una muestra de 50 pedidos de un fichero muy grande y necesita estimar su varianza. ¿Qué función de statistics está pensada para ese caso?",
       "question_en": "A pipeline reads a sample of 50 orders from a very large file and needs to estimate its variance. Which statistics function is meant for that case?",
       "options_es": [
+        "fmean(data), pensada para una media rápida en coma flotante",
         "pvariance(data), pensada para la población completa",
         "variance(data), pensada para datos que son una muestra",
-        "pstdev(data), pensada para la desviación de la población",
-        "fmean(data), pensada para una media rápida en coma flotante"
+        "pstdev(data), pensada para la desviación de la población"
       ],
       "options_en": [
+        "fmean(data), meant for a fast floating-point average",
         "pvariance(data), meant for the entire population",
         "variance(data), meant for sampled data from a file",
-        "pstdev(data), meant for the population standard deviation",
-        "fmean(data), meant for a fast floating-point average"
+        "pstdev(data), meant for the population standard deviation"
       ],
-      "correct_index": 1,
+      "correct_index": 2,
       "correct_answer_es": null,
       "correct_answer_en": null,
       "explanation_es": "variance calcula la varianza de la muestra y es la función indicada cuando los datos son una muestra de una población mayor. pvariance es la tentación habitual, pero asume que tienes la población entera, no un subconjunto.",
@@ -42,16 +42,16 @@
       "options_es": [
         "mean(), porque promedia todos los valores",
         "fmean(), porque convierte todos los datos a float",
-        "median(), porque el valor central casi no cambia",
-        "pvariance(), porque mide cuánto se dispersan los datos"
+        "pvariance(), porque mide cuánto se dispersan los datos",
+        "median(), porque el valor central casi no cambia"
       ],
       "options_en": [
         "mean(), because it averages all the values equally",
         "fmean(), because it converts all the data to float",
-        "median(), because the middle value is barely affected",
-        "pvariance(), because it measures how spread out the data is"
+        "pvariance(), because it measures how spread out the data is",
+        "median(), because the middle value is barely affected"
       ],
-      "correct_index": 2,
+      "correct_index": 3,
       "correct_answer_es": null,
       "correct_answer_en": null,
       "explanation_es": "La mediana es una medida robusta de la posición central y se ve poco afectada por valores atípicos. La media es la opción tentadora, pero un único 9000 la arrastra lejos del valor típico.",
@@ -72,18 +72,18 @@
       "question_es": "La columna de códigos de estado contiene [404, 200, 200, 404, 500]. Con dos valores igual de frecuentes, ¿qué devuelve statistics.mode()?",
       "question_en": "The status code column holds [404, 200, 200, 404, 500]. With two equally frequent values, what does statistics.mode() return?",
       "options_es": [
-        "Lanza StatisticsError porque la moda no es única",
+        "El primero encontrado en los datos, que es 404",
         "El menor de los valores empatados, que es 200",
         "Una lista con los dos valores empatados",
-        "El primero encontrado en los datos, que es 404"
+        "Lanza StatisticsError porque la moda no es única"
       ],
       "options_en": [
-        "It raises StatisticsError because the mode is not unique",
+        "The first one found in the data, which is 404",
         "The smallest of the tied values, which is 200",
         "A list with both tied values",
-        "The first one found in the data, which is 404"
+        "It raises StatisticsError because the mode is not unique"
       ],
-      "correct_index": 3,
+      "correct_index": 0,
       "correct_answer_es": null,
       "correct_answer_en": null,
       "explanation_es": "Con empates, mode devuelve el primer valor encontrado en los datos, aquí 404. Lanzar error era el comportamiento antiguo, y la lista de empates la da multimode, no mode.",
@@ -105,15 +105,15 @@
       "question_en": "An upstream filter dropped every row and now statistics.multimode() is called with an empty sequence. What happens?",
       "options_es": [
         "Devuelve una lista vacía sin excepción",
+        "Devuelve la cadena vacía sin error",
         "Lanza StatisticsError igual que mode()",
-        "Devuelve None como señal de ausencia",
-        "Devuelve la cadena vacía sin error"
+        "Devuelve None como señal de ausencia"
       ],
       "options_en": [
         "It returns an empty list without failing",
+        "It returns the empty string as the result",
         "It raises StatisticsError just like mode()",
-        "It returns None as a signal of absence",
-        "It returns the empty string as the result"
+        "It returns None as a signal of absence"
       ],
       "correct_index": 0,
       "correct_answer_es": null,
@@ -230,15 +230,15 @@
       "question_es": "¿Qué imprime este programa?\n\n```python\nimport statistics\n\ndata = [1, 2, 3, 4, 5, 6, 7, 8, 9]\ncuts = statistics.quantiles(data, n=10)\nprint(len(cuts), cuts[4])\n```",
       "question_en": "What does this program print?\n\n```python\nimport statistics\n\ndata = [1, 2, 3, 4, 5, 6, 7, 8, 9]\ncuts = statistics.quantiles(data, n=10)\nprint(len(cuts), cuts[4])\n```",
       "options_es": [
-        "10 5.0",
-        "9 5",
         "10 4.5",
+        "9 5",
+        "10 5.0",
         "9 5.0"
       ],
       "options_en": [
-        "10 5.0",
-        "9 5",
         "10 4.5",
+        "9 5",
+        "10 5.0",
         "9 5.0"
       ],
       "correct_index": 3,

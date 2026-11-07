@@ -10,14 +10,14 @@
       "options_es": [
         "sales y users son predecesores y se ejecutan antes de report",
         "sales y users son sucesores y se ejecutan después de report",
-        "sales y users son opcionales y report no depende de ellos dos",
-        "sales y users son copias de report y se fusionan con esa tarea"
+        "sales y users son copias de report y se fusionan con esa tarea",
+        "sales y users son opcionales y report no depende de ellos dos"
       ],
       "options_en": [
         "sales and users are predecessors and run before report",
         "sales and users are successors and run after report",
-        "sales and users are optional and report does not depend on them",
-        "sales and users are copies of report and get merged into that task"
+        "sales and users are copies of report and get merged into that task",
+        "sales and users are optional and report does not depend on them"
       ],
       "correct_index": 0,
       "correct_answer_es": null,
@@ -40,16 +40,16 @@
       "question_es": "Un job recorre sus tareas con `static_order()`. ¿Qué dos métodos no debe llamar el propio código del job?",
       "question_en": "A job walks its tasks with `static_order()`. Which two methods should the job's own code not call?",
       "options_es": [
-        "add() y is_active(), porque static_order() los sustituye",
+        "get_ready() y done(), porque solo sirven con hilos aparte",
         "prepare() y done(), porque static_order() ya se ocupa de ambos",
         "add() y prepare(), porque el grafo queda cerrado de antemano y no cambia",
-        "get_ready() y done(), porque solo sirven con hilos aparte"
+        "add() y is_active(), porque static_order() los sustituye"
       ],
       "options_en": [
-        "add() and is_active(), because static_order() replaces them",
+        "get_ready() and done(), because they only work with extra threads",
         "prepare() and done(), because static_order() already handles both",
         "add() and prepare(), because the graph is closed beforehand",
-        "get_ready() and done(), because they only work with extra threads"
+        "add() and is_active(), because static_order() replaces them"
       ],
       "correct_index": 1,
       "correct_answer_es": null,
@@ -74,16 +74,16 @@
       "options_es": [
         "except KeyError",
         "except RuntimeError",
-        "except ValueError",
-        "except TypeError"
+        "except TypeError",
+        "except ValueError"
       ],
       "options_en": [
         "except KeyError",
         "except RuntimeError",
-        "except ValueError",
-        "except TypeError"
+        "except TypeError",
+        "except ValueError"
       ],
-      "correct_index": 2,
+      "correct_index": 3,
       "correct_answer_es": null,
       "correct_answer_en": null,
       "explanation_es": "CycleError es una subclase de ValueError, así que un `except ValueError` también la atrapa. RuntimeError suena razonable para un fallo de ejecución, pero no está en su jerarquía.",
@@ -104,15 +104,15 @@
       "question_es": "Se captura el fallo con `except CycleError as e`. ¿Cómo se obtiene el ciclo detectado para mostrarlo en el aviso?",
       "question_en": "The failure is caught with `except CycleError as e`. How do you get the detected cycle to show it in the alert?",
       "options_es": [
-        "e.args[0], un conjunto con los nodos que bloquean el orden de ejecución",
         "e.cycle, una lista que empieza y termina en el mismo nodo",
         "e.args[1], un conjunto en el que cada nodo del ciclo aparece una vez",
+        "e.args[0], un conjunto con los nodos que bloquean el orden de ejecución",
         "e.args[1], una lista cuyo primer y último nodo del ciclo coinciden"
       ],
       "options_en": [
-        "e.args[0], a set with the nodes that block the execution order",
         "e.cycle, a list that starts and ends at the same node",
         "e.args[1], a set in which each node of the cycle appears once",
+        "e.args[0], a set with the nodes that block the execution order",
         "e.args[1], a list whose first and last node of the cycle match"
       ],
       "correct_index": 3,
@@ -230,16 +230,16 @@
       "question_es": "¿Qué imprime este programa?\n\n```python\nfrom graphlib import TopologicalSorter\n\na = TopologicalSorter()\na.add(3, 2, 1)\na.add(1, 0)\nb = TopologicalSorter()\nb.add(1, 0)\nb.add(3, 2, 1)\nprint([*a.static_order()], [*b.static_order()])\n```",
       "question_en": "What does this program print?\n\n```python\nfrom graphlib import TopologicalSorter\n\na = TopologicalSorter()\na.add(3, 2, 1)\na.add(1, 0)\nb = TopologicalSorter()\nb.add(1, 0)\nb.add(3, 2, 1)\nprint([*a.static_order()], [*b.static_order()])\n```",
       "options_es": [
+        "[0, 2, 1, 3] [2, 0, 1, 3]",
         "[0, 2, 1, 3] [0, 2, 1, 3]",
-        "[2, 0, 1, 3] [2, 0, 1, 3]",
         "[2, 0, 1, 3] [0, 2, 1, 3]",
-        "[0, 2, 1, 3] [2, 0, 1, 3]"
+        "[2, 0, 1, 3] [2, 0, 1, 3]"
       ],
       "options_en": [
+        "[0, 2, 1, 3] [2, 0, 1, 3]",
         "[0, 2, 1, 3] [0, 2, 1, 3]",
-        "[2, 0, 1, 3] [2, 0, 1, 3]",
         "[2, 0, 1, 3] [0, 2, 1, 3]",
-        "[0, 2, 1, 3] [2, 0, 1, 3]"
+        "[2, 0, 1, 3] [2, 0, 1, 3]"
       ],
       "correct_index": 2,
       "correct_answer_es": null,

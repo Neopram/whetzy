@@ -9,17 +9,17 @@
       "question_en": "A deduplication job wants to filter on row_number() = 1 directly. In which parts of a SELECT can a window function appear?",
       "options_es": [
         "En las cláusulas WHERE y HAVING",
-        "En las cláusulas FROM y GROUP BY de la consulta",
         "En las columnas del resultado y en ORDER BY",
+        "En las cláusulas FROM y GROUP BY de la consulta",
         "En cualquier cláusula si va entre paréntesis"
       ],
       "options_en": [
         "In the WHERE and HAVING clauses",
-        "In the FROM and GROUP BY clauses of the query",
         "In the result columns and in ORDER BY",
+        "In the FROM and GROUP BY clauses of the query",
         "In any clause if it is put in parentheses"
       ],
-      "correct_index": 2,
+      "correct_index": 1,
       "correct_answer_es": null,
       "correct_answer_en": null,
       "explanation_es": "Una función de ventana solo puede aparecer en las columnas del resultado y en el ORDER BY del SELECT. Por eso WHERE row_number() OVER (...) = 1 falla: para filtrar hay que envolver la consulta en una subconsulta o CTE.",
@@ -43,14 +43,14 @@
       "question_en": "A job splits 7 rows into 3 batches with ntile(3) OVER (ORDER BY id). What sizes do the batches get, in order?",
       "options_es": [
         "2, 2, 3: la fila sobrante cae en el último grupo",
-        "3, 3, 1: los grupos de tres vienen primero",
         "2, 3, 2: la fila sobrante cae en el grupo central",
+        "3, 3, 1: los grupos de tres vienen primero",
         "3, 2, 2: la fila sobrante cae en el primer grupo"
       ],
       "options_en": [
         "2, 2, 3: the extra row lands in the last group",
-        "3, 3, 1: full groups of three come first",
         "2, 3, 2: the extra row lands in the middle group",
+        "3, 3, 1: full groups of three come first",
         "3, 2, 2: the extra row lands in the first group"
       ],
       "correct_index": 3,
@@ -77,15 +77,15 @@
       "question_en": "To measure the change from the previous load you use lag(rows_in, 1, 0) OVER (ORDER BY day). What does it return on the first row, which has no previous row?",
       "options_es": [
         "0, porque el tercer argumento sustituye al NULL",
-        "NULL, porque no existe ninguna fila anterior",
+        "Un error, porque falta la fila sobre la que desplazar",
         "1, porque es el valor del desplazamiento indicado",
-        "Un error, porque falta la fila sobre la que desplazar"
+        "NULL, porque no existe ninguna fila anterior"
       ],
       "options_en": [
         "0, because the third argument replaces the NULL",
-        "NULL, because there is no previous row to read",
+        "An error, because the row to shift from is missing",
         "1, because that is the offset value given",
-        "An error, because the row to shift from is missing"
+        "NULL, because there is no previous row to read"
       ],
       "correct_index": 0,
       "correct_answer_es": null,
@@ -111,17 +111,17 @@
       "question_en": "A pipeline step uses last_value(status) OVER (ORDER BY seen ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW). Which row supplies the value on each output row?",
       "options_es": [
         "De la última fila de toda la partición ordenada",
-        "De la propia fila actual, que cierra su marco",
+        "De la fila anterior, igual que haría lag()",
         "De la primera fila de toda la partición",
-        "De la fila anterior, igual que haría lag()"
+        "De la propia fila actual, que cierra su marco"
       ],
       "options_en": [
         "From the last row of the entire ordered partition",
-        "From the current row, which closes its own frame",
+        "From the previous row, just as lag() would do",
         "From the first row of the whole partition",
-        "From the previous row, just as lag() would do"
+        "From the current row, which closes its own frame"
       ],
-      "correct_index": 1,
+      "correct_index": 3,
       "correct_answer_es": null,
       "correct_answer_en": null,
       "explanation_es": "last_value() toma la última fila del marco, y con este marco el último elemento es la fila actual. Para ver la última fila de la partición habría que ampliar el marco hasta UNBOUNDED FOLLOWING.",
@@ -144,18 +144,18 @@
       "question_es": "En SELECT x, y, row_number() OVER (ORDER BY y) AS n FROM t0 ORDER BY x, ¿qué orden tienen las filas devueltas?",
       "question_en": "In SELECT x, y, row_number() OVER (ORDER BY y) AS n FROM t0 ORDER BY x, what order do the returned rows have?",
       "options_es": [
+        "Indefinido, porque hay dos ORDER BY en conflicto",
         "El de x, porque lo fija el ORDER BY del SELECT",
         "El de y, porque la ventana ya ordenó las filas",
-        "El de n, porque row_number() numera la salida",
-        "Indefinido, porque hay dos ORDER BY en conflicto"
+        "El de n, porque row_number() numera la salida"
       ],
       "options_en": [
+        "Undefined, since two ORDER BY clauses conflict here",
         "The order of x, as the SELECT's own ORDER BY sets it",
         "The order of y, since the window already sorted rows",
-        "The order of n, since row_number() numbers the output",
-        "Undefined, since two ORDER BY clauses conflict here"
+        "The order of n, since row_number() numbers the output"
       ],
-      "correct_index": 0,
+      "correct_index": 1,
       "correct_answer_es": null,
       "correct_answer_en": null,
       "explanation_es": "El ORDER BY dentro de OVER solo define cómo se numeran las filas en la ventana; el orden final lo manda el ORDER BY de la consulta. Los dos no entran en conflicto.",
