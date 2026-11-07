@@ -1,0 +1,811 @@
+{
+  "questions": [
+    {
+      "id": "q290801ex001",
+      "skill_id": "sk290801",
+      "type": "fill_blank_exec",
+      "difficulty_tier": "medium",
+      "question_es": "Completa el hueco para que el programa imprima la salida esperada.\n\n```python\nimport warnings\n\ndef f(text):\n    warnings.warn(text, UserWarning)\n\nwith warnings.catch_warnings(record=True) as w:\n    warnings.simplefilter(\"always\")\n    f(\"first\")\n    f(\"second\")\nprint(str(w[-1].___), len(w))\n```",
+      "question_en": "Fill in the blank so the program prints the expected output.\n\n```python\nimport warnings\n\ndef f(text):\n    warnings.warn(text, UserWarning)\n\nwith warnings.catch_warnings(record=True) as w:\n    warnings.simplefilter(\"always\")\n    f(\"first\")\n    f(\"second\")\nprint(str(w[-1].___), len(w))\n```",
+      "options_es": null,
+      "options_en": null,
+      "correct_index": null,
+      "correct_answer_es": "second 2",
+      "correct_answer_en": "second 2",
+      "explanation_es": "Con `record=True`, cada aviso queda en la lista como un objeto cuyo atributo `message` guarda el texto emitido. `w[-1]` es el último aviso, \"second\", y la lista tiene dos elementos.",
+      "explanation_en": "With `record=True`, each warning is stored in the list as an object whose `message` attribute holds the emitted text. `w[-1]` is the last warning, \"second\", and the list has two entries.",
+      "source": "`warnings` --- Warning control — https://docs.python.org/3/library/warnings.html",
+      "expected_time_ms": 60000
+    },
+    {
+      "id": "q290801ex002",
+      "skill_id": "sk290801",
+      "type": "fill_blank_exec",
+      "difficulty_tier": "medium",
+      "question_es": "Completa el hueco para que el programa imprima `2`.\n\n```python\nimport warnings\n\ndef f():\n    warnings.warn(\"x\", UserWarning)\n\nwith warnings.catch_warnings(record=True) as w:\n    warnings.simplefilter(\"___\")\n    f()\n    f()\nprint(len(w))\n```",
+      "question_en": "Fill in the blank so the program prints `2`.\n\n```python\nimport warnings\n\ndef f():\n    warnings.warn(\"x\", UserWarning)\n\nwith warnings.catch_warnings(record=True) as w:\n    warnings.simplefilter(\"___\")\n    f()\n    f()\nprint(len(w))\n```",
+      "options_es": null,
+      "options_en": null,
+      "correct_index": null,
+      "correct_answer_es": "2",
+      "correct_answer_en": "2",
+      "explanation_es": "Con la acción `always` cada llamada que emite el aviso queda registrada, aunque venga de la misma línea. Con `record=True` esos avisos se acumulan en la lista `w`, que acaba con dos elementos.",
+      "explanation_en": "With the `always` action every call that emits the warning is recorded, even from the same line. With `record=True` those warnings pile up in the list `w`, which ends with two entries.",
+      "source": "`warnings` --- Warning control — https://docs.python.org/3/library/warnings.html",
+      "expected_time_ms": 60000
+    },
+    {
+      "id": "q290801ex003",
+      "skill_id": "sk290801",
+      "type": "fill_blank_exec",
+      "difficulty_tier": "medium",
+      "question_es": "Completa el hueco para que el programa imprima `caught careful`.\n\n```python\nimport warnings\n\ndef f():\n    warnings.warn(\"careful\", UserWarning)\n\nwith warnings.catch_warnings():\n    warnings.simplefilter(\"___\")\n    try:\n        f()\n    except UserWarning as e:\n        print(\"caught\", e)\n```",
+      "question_en": "Fill in the blank so the program prints `caught careful`.\n\n```python\nimport warnings\n\ndef f():\n    warnings.warn(\"careful\", UserWarning)\n\nwith warnings.catch_warnings():\n    warnings.simplefilter(\"___\")\n    try:\n        f()\n    except UserWarning as e:\n        print(\"caught\", e)\n```",
+      "options_es": null,
+      "options_en": null,
+      "correct_index": null,
+      "correct_answer_es": "caught careful",
+      "correct_answer_en": "caught careful",
+      "explanation_es": "La acción `error` convierte los avisos en excepciones de su propia categoría. Por eso `warn` lanza `UserWarning` y el `except` imprime el mensaje en lugar de dejar pasar el aviso.",
+      "explanation_en": "The `error` action turns warnings into exceptions of their own category. That is why `warn` raises `UserWarning` and the `except` prints the message instead of letting the warning through.",
+      "source": "`warnings` --- Warning control — https://docs.python.org/3/library/warnings.html",
+      "expected_time_ms": 60000
+    },
+    {
+      "id": "q290801_001",
+      "skill_id": "sk290801",
+      "type": "multiple_choice",
+      "question_es": "Una prueba llama a `self.assertRaises(ValueError, parse, '7')`, pero `parse` lanza `KeyError`. ¿Cómo lo informa unittest?",
+      "question_en": "A test calls `self.assertRaises(ValueError, parse, '7')`, but `parse` raises `KeyError`. How does unittest report it?",
+      "options_es": [
+        "Como un fallo: la llamada no lanzó nada, así que no se cumplió",
+        "Como un acierto: cualquier excepción dentro de la llamada cumple",
+        "Como una omisión: el desajuste hace que el ejecutor la salte",
+        "Como un error: una excepción de otro tipo escapó de la llamada"
+      ],
+      "options_en": [
+        "As a failure: the call raised nothing, so the check was not met",
+        "As a pass: any exception raised inside the call satisfies it",
+        "As a skip: the mismatch makes the runner pass over the test",
+        "As an error: a different exception type escaped from the call"
+      ],
+      "correct_index": 3,
+      "explanation_es": "Si se lanza una excepción distinta de la esperada, la prueba termina como error. Solo se considera fallo cuando la llamada no lanza ninguna excepción.",
+      "explanation_en": "When an exception other than the expected one is raised, the test ends as an error. It counts as a failure only when the call raises no exception at all.",
+      "source": "`unittest` --- Unit testing framework — https://docs.python.org/3/library/unittest.html"
+    },
+    {
+      "id": "q290801_002",
+      "skill_id": "sk290801",
+      "type": "multiple_choice",
+      "question_es": "¿Qué restricción tiene el argumento `msg` en `assertRaises` y `assertWarns`?",
+      "question_en": "What restriction applies to the `msg` argument of `assertRaises` and `assertWarns`?",
+      "options_es": [
+        "Solo lo admiten las variantes con Regex, nunca estas dos funciones",
+        "Solo se acepta cuando la aserción se emplea como gestor de contexto",
+        "Solo se acepta cuando se pasan también un invocable y sus argumentos",
+        "Debe ser una expresión regular compilada que se busque en el texto"
+      ],
+      "options_en": [
+        "Only the Regex variants take it, never these two methods themselves",
+        "It is accepted only when the assertion serves as a context manager",
+        "It is accepted only when a callable and its arguments are also given",
+        "It must be a compiled regular expression searched for in the text"
+      ],
+      "correct_index": 1,
+      "explanation_es": "El argumento `msg` de estas aserciones solo funciona en la forma de gestor de contexto (`with`). En la forma con invocable no se puede pasar.",
+      "explanation_en": "The `msg` argument of these assertions only works in the context-manager (`with`) form. It cannot be passed in the form that takes a callable.",
+      "source": "`unittest` --- Unit testing framework — https://docs.python.org/3/library/unittest.html"
+    },
+    {
+      "id": "q290801_003",
+      "skill_id": "sk290801",
+      "type": "multiple_choice",
+      "question_es": "Una prueba envuelve `old()` en `assertWarns(DeprecationWarning)` mientras el filtro activo es `ignore`, y `old()` sí emite ese aviso. ¿Qué resultado da la prueba?",
+      "question_en": "A test wraps `old()` in `assertWarns(DeprecationWarning)` while the active filter is `ignore`, and `old()` does emit that warning. What result does the test give?",
+      "options_es": [
+        "Falla: el filtro ignore impide que el aviso llegue a la aserción",
+        "Error: assertWarns exige que el filtro esté en modo error",
+        "Pasa: el aviso se detecta aunque el filtro activo lo descarte",
+        "Pasa solo si antes se restablecen los filtros con simplefilter"
+      ],
+      "options_en": [
+        "It fails: the ignore filter stops the warning from reaching the assertion",
+        "It errors: assertWarns requires the active filter to be set to error mode",
+        "It passes: the warning is still detected although the filter discards it",
+        "It passes only if the filters are first reset with a simplefilter call"
+      ],
+      "correct_index": 2,
+      "explanation_es": "`assertWarns` funciona sea cual sea el filtro de avisos vigente al llamarlo, así que `ignore` no lo afecta. Por eso la prueba pasa si el aviso se emite.",
+      "explanation_en": "`assertWarns` works whatever warning filter is in place when it is called, so `ignore` does not affect it. That is why the test passes if the warning is emitted.",
+      "source": "`unittest` --- Unit testing framework — https://docs.python.org/3/library/unittest.html"
+    },
+    {
+      "id": "q290801_004",
+      "skill_id": "sk290801",
+      "type": "multiple_choice",
+      "question_es": "Código de una biblioteca importada (no `__main__`) emite un `DeprecationWarning` atribuido a su propio módulo, en una compilación de lanzamiento normal con los filtros por defecto. ¿Qué ve el desarrollador?",
+      "question_en": "Code in an imported library (not `__main__`) issues a `DeprecationWarning` attributed to its own module, in a regular release build with the default filters. What does the developer see?",
+      "options_es": [
+        "Una excepción, porque en una compilación de lanzamiento son errores",
+        "Un mensaje impreso, porque todas las categorías se muestran una sola vez",
+        "Nada, porque esa categoría se ignora si no la provoca el script principal",
+        "Un mensaje impreso, porque las bibliotecas están exentas de la lista de filtros"
+      ],
+      "options_en": [
+        "An exception, because deprecations are errors in release builds",
+        "A printed message, because every category is shown once",
+        "Nothing, because that category is ignored outside the main script",
+        "A printed message, because libraries are exempt from the filter list"
+      ],
+      "correct_index": 2,
+      "explanation_es": "Los filtros por defecto muestran `DeprecationWarning` solo si lo provoca `__main__`; en el resto de módulos se ignora. Por eso conviene hacerlo visible al probar.",
+      "explanation_en": "The default filters show `DeprecationWarning` only when `__main__` triggers it; in every other module it is ignored. That is why it should be made visible while testing.",
+      "source": "`warnings` --- Warning control — https://docs.python.org/3/library/warnings.html"
+    },
+    {
+      "id": "q290801_005",
+      "skill_id": "sk290801",
+      "type": "multiple_choice",
+      "question_es": "Dentro de `with warnings.catch_warnings():` se llama a `simplefilter('error')`. ¿Cómo queda el filtro de avisos cuando el bloque termina?",
+      "question_en": "Inside `with warnings.catch_warnings():` a call to `simplefilter('error')` is made. What is the state of the warnings filter once the block ends?",
+      "options_es": [
+        "Regresa a los valores originales de fábrica del intérprete",
+        "Queda vacío, de modo que todos los avisos se muestran de nuevo",
+        "Vuelve al estado que tenía al entrar en el bloque",
+        "Sigue en `error` hasta que termine el intérprete"
+      ],
+      "options_en": [
+        "It returns to the original factory settings of the interpreter",
+        "It is left empty, so every warning is displayed afresh",
+        "It goes back to the state it had when the block was entered",
+        "It stays on `error` until the interpreter shuts down"
+      ],
+      "correct_index": 2,
+      "explanation_es": "`catch_warnings` restaura el filtro a su estado previo al salir. Así una prueba no altera los filtros de las siguientes.",
+      "explanation_en": "`catch_warnings` restores the filter to its previous state on exit. That way one test cannot alter the filters seen by the next ones.",
+      "source": "`warnings` --- Warning control — https://docs.python.org/3/library/warnings.html"
+    },
+    {
+      "id": "q290801_006",
+      "skill_id": "sk290801",
+      "type": "multiple_choice",
+      "question_es": "`PYTHONWARNINGS` vale `ignore,error::UserWarning`. ¿Qué efecto tiene?",
+      "question_en": "`PYTHONWARNINGS` is set to `ignore,error::UserWarning`. What is the effect?",
+      "options_es": [
+        "`UserWarning` se ignora y los demás avisos se convierten en excepciones",
+        "Todos los avisos se ignoran, porque la primera entrada prevalece",
+        "Todos los avisos son excepciones, porque la última sustituye a la primera",
+        "`UserWarning` se convierte en excepción y los demás avisos se ignoran"
+      ],
+      "options_en": [
+        "`UserWarning` is ignored and other warnings become exceptions",
+        "Every warning is ignored, because the first entry prevails",
+        "Every warning becomes an exception, because the last entry replaces the first",
+        "`UserWarning` becomes an exception and other warnings are ignored"
+      ],
+      "correct_index": 3,
+      "explanation_es": "Los filtros separados por comas se aplican de izquierda a derecha y los últimos tienen prioridad. Por tanto `error::UserWarning` afecta solo a esa categoría y `ignore` cubre el resto.",
+      "explanation_en": "Comma-separated filters are applied left to right and the later ones win. So `error::UserWarning` affects only that category, and `ignore` covers the rest.",
+      "source": "`warnings` --- Warning control — https://docs.python.org/3/library/warnings.html"
+    },
+    {
+      "id": "q290802ex001",
+      "skill_id": "sk290802",
+      "type": "fill_blank_exec",
+      "difficulty_tier": "medium",
+      "question_es": "Completa el hueco para que el programa imprima `False True`.\n\n```python\nimport math\nx = 1e-12\nprint(math.isclose(x, 0), math.isclose(x, 0, abs_tol=___))\n```",
+      "question_en": "Fill in the blank so the program prints `False True`.\n\n```python\nimport math\nx = 1e-12\nprint(math.isclose(x, 0), math.isclose(x, 0, abs_tol=___))\n```",
+      "options_es": null,
+      "options_en": null,
+      "correct_index": null,
+      "correct_answer_es": "False True",
+      "correct_answer_en": "False True",
+      "explanation_es": "Al comparar con cero, la tolerancia relativa no ayuda: cualquier valor distinto de cero queda fuera. Con una `abs_tol` positiva de `1e-9`, la diferencia de `1e-12` sí cabe en el umbral.",
+      "explanation_en": "Against zero the relative tolerance never helps, so any nonzero value falls outside it. With a positive `abs_tol` of `1e-9`, the `1e-12` difference fits inside the threshold.",
+      "source": "`math` --- Mathematical functions — https://docs.python.org/3/library/math.html",
+      "expected_time_ms": 60000
+    },
+    {
+      "id": "q290802ex002",
+      "skill_id": "sk290802",
+      "type": "fill_blank_exec",
+      "difficulty_tier": "medium",
+      "question_es": "Completa el hueco para que el programa imprima `True False`. Usa la variable `inf` ya definida.\n\n```python\nimport math\ninf = float(\"inf\")\nprint(math.isclose(inf, ___), math.isclose(inf, 1e308))\n```",
+      "question_en": "Fill in the blank so the program prints `True False`. Use the `inf` variable already defined.\n\n```python\nimport math\ninf = float(\"inf\")\nprint(math.isclose(inf, ___), math.isclose(inf, 1e308))\n```",
+      "options_es": null,
+      "options_en": null,
+      "correct_index": null,
+      "correct_answer_es": "True False",
+      "correct_answer_en": "True False",
+      "explanation_es": "El infinito solo se considera cercano a sí mismo, así que `isclose(inf, inf)` es verdadero, mientras que compararlo con un número finito enorme da falso.",
+      "explanation_en": "Infinity is only considered close to itself, so `isclose(inf, inf)` is true, while comparing it with a huge finite number gives false.",
+      "source": "`math` --- Mathematical functions — https://docs.python.org/3/library/math.html",
+      "expected_time_ms": 60000
+    },
+    {
+      "id": "q290802ex003",
+      "skill_id": "sk290802",
+      "type": "fill_blank_exec",
+      "difficulty_tier": "medium",
+      "question_es": "Completa el hueco para que el programa imprima `True False`.\n\n```python\nimport math\na = 0.1 + 0.2\nprint(math.___(a, 0.3), a == 0.3)\n```",
+      "question_en": "Fill in the blank so the program prints `True False`.\n\n```python\nimport math\na = 0.1 + 0.2\nprint(math.___(a, 0.3), a == 0.3)\n```",
+      "options_es": null,
+      "options_en": null,
+      "correct_index": null,
+      "correct_answer_es": "True False",
+      "correct_answer_en": "True False",
+      "explanation_es": "La suma `0.1 + 0.2` arrastra un error diminuto de representación, así que la igualdad exacta falla. `isclose` acepta esa diferencia con su tolerancia relativa por defecto.",
+      "explanation_en": "The sum `0.1 + 0.2` carries a tiny representation error, so exact equality fails. `isclose` accepts that difference through its default relative tolerance.",
+      "source": "`math` --- Mathematical functions — https://docs.python.org/3/library/math.html",
+      "expected_time_ms": 60000
+    },
+    {
+      "id": "q290802ex004",
+      "skill_id": "sk290802",
+      "type": "fill_blank_exec",
+      "difficulty_tier": "medium",
+      "question_es": "Completa el hueco para que el programa imprima `True False`.\n\n```python\nimport math\nprint(math.isclose(100, 104, ___=0.05), math.isclose(100, 104))\n```",
+      "question_en": "Fill in the blank so the program prints `True False`.\n\n```python\nimport math\nprint(math.isclose(100, 104, ___=0.05), math.isclose(100, 104))\n```",
+      "options_es": null,
+      "options_en": null,
+      "correct_index": null,
+      "correct_answer_es": "True False",
+      "correct_answer_en": "True False",
+      "explanation_es": "Con `rel_tol=0.05` se admite una diferencia de hasta el 5 % del valor mayor, y 4 sobre 104 cabe. Con la tolerancia por defecto, mucho más estricta, la misma pareja queda fuera.",
+      "explanation_en": "With `rel_tol=0.05` a difference of up to 5% of the larger value is allowed, and 4 out of 104 fits. With the much stricter default tolerance, the same pair falls outside.",
+      "source": "`math` --- Mathematical functions — https://docs.python.org/3/library/math.html",
+      "expected_time_ms": 60000
+    },
+    {
+      "id": "q290802_001",
+      "skill_id": "sk290802",
+      "type": "multiple_choice",
+      "question_es": "¿Cuándo `math.isclose(a, b)` devuelve verdadero con sus tolerancias?",
+      "question_en": "When does `math.isclose(a, b)` return true, given its tolerances?",
+      "options_es": [
+        "Cuando la diferencia es como mucho la suma de los dos umbrales: el relativo y el absoluto",
+        "Cuando la diferencia es como mucho el menor de los dos umbrales: el relativo y el absoluto",
+        "Cuando la diferencia es como mucho el umbral relativo medido con el primer argumento",
+        "Cuando la diferencia no pasa del mayor de los dos umbrales: el relativo y el absoluto"
+      ],
+      "options_en": [
+        "When the difference is at most the sum of the two thresholds: the relative and the absolute",
+        "When the difference is at most the smaller of the two thresholds: the relative and the absolute",
+        "When the difference is at most the relative threshold measured on the first argument",
+        "When the difference is at most the larger of the two thresholds, relative and absolute"
+      ],
+      "correct_index": 3,
+      "explanation_es": "El criterio toma el máximo de los dos umbrales, así que basta con cumplir el más permisivo. No se suman ni se toma el mínimo, y `abs_tol` sí interviene.",
+      "explanation_en": "The criterion takes the maximum of the two thresholds, so meeting the more permissive one is enough. They are not added, the minimum is not used, and `abs_tol` does take part.",
+      "source": "`math` --- Mathematical functions — https://docs.python.org/3/library/math.html"
+    },
+    {
+      "id": "q290802_002",
+      "skill_id": "sk290802",
+      "type": "multiple_choice",
+      "question_es": "Con `x = float(\"nan\")`, ¿qué devuelve `math.isclose(x, x)`?",
+      "question_en": "With `x = float(\"nan\")`, what does `math.isclose(x, x)` return?",
+      "options_es": [
+        "Lanza `ValueError`: un NaN no admite comparaciones de cercanía",
+        "`False`: un NaN no es cercano a ningún valor, ni a sí mismo",
+        "`True`: basta con indicar un `abs_tol` mayor que cero",
+        "`True`: ambos argumentos son exactamente el mismo objeto"
+      ],
+      "options_en": [
+        "Raises `ValueError`: a NaN does not allow closeness comparisons",
+        "`False`: a NaN is not close to any value, itself included",
+        "`True`: it is enough to give an `abs_tol` above zero",
+        "`True`: both arguments are exactly the same object"
+      ],
+      "correct_index": 1,
+      "explanation_es": "`isclose` sigue las reglas IEEE 754: NaN no es cercano a nada, tampoco a sí mismo. No lanza excepción ni depende de las tolerancias.",
+      "explanation_en": "`isclose` follows IEEE 754 rules: NaN is not close to anything, itself included. It raises no exception and does not depend on the tolerances.",
+      "source": "`math` --- Mathematical functions — https://docs.python.org/3/library/math.html"
+    },
+    {
+      "id": "q290802_003",
+      "skill_id": "sk290802",
+      "type": "multiple_choice",
+      "question_es": "¿Respecto a qué valor se mide `rel_tol` en `math.isclose`?",
+      "question_en": "Relative to which value is `rel_tol` measured in `math.isclose`?",
+      "options_es": [
+        "Respecto al módulo del primer argumento, `a`",
+        "Respecto al mayor de los módulos de `a` y `b`",
+        "Respecto al menor de los módulos de `a` y `b`",
+        "Respecto al promedio de los módulos de `a` y `b`"
+      ],
+      "options_en": [
+        "Relative to the magnitude of the first argument, `a`",
+        "Relative to the bigger of the magnitudes of `a` and `b`",
+        "Relative to the smaller of the magnitudes of `a` and `b`",
+        "Relative to the average of the magnitudes of `a` and `b`"
+      ],
+      "correct_index": 1,
+      "explanation_es": "La tolerancia relativa se escala con el valor absoluto más grande de los dos, por lo que el resultado no depende del orden de los argumentos.",
+      "explanation_en": "The relative tolerance scales with the larger absolute value of the pair, so the result does not depend on argument order.",
+      "source": "`math` --- Mathematical functions — https://docs.python.org/3/library/math.html"
+    },
+    {
+      "id": "q290802_004",
+      "skill_id": "sk290802",
+      "type": "multiple_choice",
+      "question_es": "Un colega cree que `assertAlmostEqual(a, b, places=3)` compara tres cifras significativas. ¿Qué hace en realidad?",
+      "question_en": "A colleague thinks `assertAlmostEqual(a, b, places=3)` compares three significant digits. What does it actually do?",
+      "options_es": [
+        "Trunca ambos valores a tres decimales y comprueba que coincidan",
+        "Compara las tres primeras cifras no nulas de cada valor",
+        "Exige que el error relativo quede por debajo de tres milésimas",
+        "Redondea la diferencia a tres decimales y mira si da cero"
+      ],
+      "options_en": [
+        "Truncates both values to three decimals and checks they match",
+        "Compares the first three nonzero digits of each value",
+        "Requires the relative error to stay below three thousandths",
+        "Rounds the difference to three decimals and tests it is zero"
+      ],
+      "correct_index": 3,
+      "explanation_es": "El método cuenta posiciones decimales, como `round`, no cifras significativas. Por eso `places` fija un margen absoluto, no relativo al tamaño de los valores.",
+      "explanation_en": "The method counts decimal places, like `round`, not significant digits. So `places` sets an absolute margin, not one relative to the size of the values.",
+      "source": "`unittest` --- Unit testing framework — https://docs.python.org/3/library/unittest.html"
+    },
+    {
+      "id": "q290802_005",
+      "skill_id": "sk290802",
+      "type": "multiple_choice",
+      "question_es": "¿Qué cambia en `assertAlmostEqual` cuando se pasa `delta` en lugar de `places`?",
+      "question_en": "What changes in `assertAlmostEqual` when `delta` is passed instead of `places`?",
+      "options_es": [
+        "`delta` fija cuántos decimales se redondean antes de comparar",
+        "`delta` se suma a `places` para ampliar el margen de decimales",
+        "La diferencia se divide entre el mayor valor y se compara con `delta`",
+        "La diferencia entre los dos valores debe ser como mucho `delta`"
+      ],
+      "options_en": [
+        "`delta` sets how many decimals get rounded before comparing",
+        "`delta` is added to `places` to widen the decimal margin",
+        "The gap is divided by the larger value and compared with `delta`",
+        "The gap between the two values must stay at or below `delta`"
+      ],
+      "correct_index": 3,
+      "explanation_es": "Con `delta` la comparación es directa sobre la diferencia, como un margen absoluto. No hay redondeo ni escala relativa, y no puede combinarse con `places`.",
+      "explanation_en": "With `delta` the comparison is applied directly to the difference, as an absolute margin. There is no rounding or relative scaling, and it cannot be combined with `places`.",
+      "source": "`unittest` --- Unit testing framework — https://docs.python.org/3/library/unittest.html"
+    },
+    {
+      "id": "q290802_006",
+      "skill_id": "sk290802",
+      "type": "multiple_choice",
+      "question_es": "¿Qué ocurre si se pasa un número complejo a una función del módulo `math`?",
+      "question_en": "What happens if a complex number is passed to a function of the `math` module?",
+      "options_es": [
+        "Lanza una excepción al recibir el número complejo",
+        "Lo convierte a `float` usando su módulo y continúa",
+        "Devuelve un resultado complejo, igual que `cmath`",
+        "Devuelve solo la parte real y descarta la parte imaginaria"
+      ],
+      "options_en": [
+        "It raises an exception when given the complex number",
+        "It converts it to a `float` using its magnitude and goes on",
+        "It returns a complex result, just like `cmath` would",
+        "It returns only the real part and drops the imaginary one"
+      ],
+      "correct_index": 0,
+      "explanation_es": "Las funciones de `math` no aceptan complejos: fallan con una excepción, lo que permite detectar pronto un complejo inesperado. Para trabajar con ellos se usa `cmath`.",
+      "explanation_en": "The `math` functions do not accept complex numbers: they fail with an exception, which helps catch an unexpected complex value early. `cmath` is used to work with them.",
+      "source": "`math` --- Mathematical functions — https://docs.python.org/3/library/math.html"
+    },
+    {
+      "id": "q290803ex001",
+      "skill_id": "sk290803",
+      "type": "fill_blank_exec",
+      "difficulty_tier": "medium",
+      "question_es": "Completa el hueco para que el programa imprima `['a\\n', 'b']`.\n\n```python\nimport io\ns = io.StringIO(\"a\\nb\")\nlines = []\nwhile True:\n    line = s.___()\n    if not line:\n        break\n    lines.append(line)\nprint(lines)\n```",
+      "question_en": "Fill in the blank so the program prints `['a\\n', 'b']`.\n\n```python\nimport io\ns = io.StringIO(\"a\\nb\")\nlines = []\nwhile True:\n    line = s.___()\n    if not line:\n        break\n    lines.append(line)\nprint(lines)\n```",
+      "options_es": null,
+      "options_en": null,
+      "correct_index": null,
+      "correct_answer_es": "['a\\n', 'b']",
+      "correct_answer_en": "['a\\n', 'b']",
+      "explanation_es": "`readline` devuelve una línea cada vez, con su salto de línea si lo tiene. Al llegar al final del flujo devuelve una cadena vacía, que es lo que corta el bucle.",
+      "explanation_en": "`readline` returns one line per call, keeping its newline when it has one. Once the stream is at its end it returns an empty string, which is what stops the loop.",
+      "source": "`io` --- Core tools for working with streams — https://docs.python.org/3/library/io.html",
+      "expected_time_ms": 60000
+    },
+    {
+      "id": "q290803ex002",
+      "skill_id": "sk290803",
+      "type": "fill_blank_exec",
+      "difficulty_tier": "medium",
+      "question_es": "Completa el hueco para que el programa imprima `abcdef`.\n\n```python\nimport io\ns = io.StringIO(\"abc\")\ns.___\ns.write(\"def\")\nprint(s.getvalue())\n```",
+      "question_en": "Fill in the blank so the program prints `abcdef`.\n\n```python\nimport io\ns = io.StringIO(\"abc\")\ns.___\ns.write(\"def\")\nprint(s.getvalue())\n```",
+      "options_es": null,
+      "options_en": null,
+      "correct_index": null,
+      "correct_answer_es": "abcdef",
+      "correct_answer_en": "abcdef",
+      "explanation_es": "Un `StringIO` creado con texto inicial arranca en la posición 0, así que escribir sin más sobrescribiría `abc`. `seek(0, io.SEEK_END)` mueve la posición al final y `def` se añade a continuación.",
+      "explanation_en": "A `StringIO` created with initial text starts at position 0, so writing right away would overwrite `abc`. `seek(0, io.SEEK_END)` moves the position to the end and `def` is appended after it.",
+      "source": "`io` --- Core tools for working with streams — https://docs.python.org/3/library/io.html",
+      "expected_time_ms": 60000
+    },
+    {
+      "id": "q290803ex003",
+      "skill_id": "sk290803",
+      "type": "fill_blank_exec",
+      "difficulty_tier": "medium",
+      "question_es": "Completa el hueco para que el programa imprima la salida esperada.\n\n```python\nimport io\ns = io.StringIO()\ns.write(\"abc\")\ns.write(\"def\")\nprint(repr(s.read()))\ns.seek(___)\nprint(s.read())\n```",
+      "question_en": "Fill in the blank so the program prints the expected output.\n\n```python\nimport io\ns = io.StringIO()\ns.write(\"abc\")\ns.write(\"def\")\nprint(repr(s.read()))\ns.seek(___)\nprint(s.read())\n```",
+      "options_es": null,
+      "options_en": null,
+      "correct_index": null,
+      "correct_answer_es": "''\nabcdef",
+      "correct_answer_en": "''\nabcdef",
+      "explanation_es": "Tras escribir, la posición del flujo está al final, por eso la primera lectura da una cadena vacía. `seek(0)` rebobina al inicio y la segunda lectura devuelve todo el contenido.",
+      "explanation_en": "After writing, the stream position sits at the end, which is why the first read gives an empty string. `seek(0)` rewinds to the start and the second read returns everything.",
+      "source": "`io` --- Core tools for working with streams — https://docs.python.org/3/library/io.html",
+      "expected_time_ms": 60000
+    },
+    {
+      "id": "q290803ex004",
+      "skill_id": "sk290803",
+      "type": "fill_blank_exec",
+      "difficulty_tier": "medium",
+      "question_es": "Completa el hueco para que el programa imprima `6 6`.\n\n```python\nimport io\ns = io.StringIO()\ncount = s.___(\"naïve\\n\")\nprint(count, len(s.getvalue()))\n```",
+      "question_en": "Fill in the blank so the program prints `6 6`.\n\n```python\nimport io\ns = io.StringIO()\ncount = s.___(\"naïve\\n\")\nprint(count, len(s.getvalue()))\n```",
+      "options_es": null,
+      "options_en": null,
+      "correct_index": null,
+      "correct_answer_es": "6 6",
+      "correct_answer_en": "6 6",
+      "explanation_es": "En un flujo de texto, `write` devuelve cuántos caracteres escribió (aquí 6, contando el salto de línea), que coincide con la longitud del contenido acumulado.",
+      "explanation_en": "On a text stream, `write` returns how many characters it wrote (here 6, counting the newline), which matches the length of the accumulated content.",
+      "source": "`io` --- Core tools for working with streams — https://docs.python.org/3/library/io.html",
+      "expected_time_ms": 60000
+    },
+    {
+      "id": "q290803_001",
+      "skill_id": "sk290803",
+      "type": "multiple_choice",
+      "question_es": "¿Por qué `redirect_stdout` es una mala elección dentro de código de biblioteca que usan aplicaciones con hilos?",
+      "question_en": "Why is `redirect_stdout` a poor choice inside library code used by threaded applications?",
+      "options_es": [
+        "Cambia un recurso global del proceso, así que afecta a otro código que imprima durante el bloque",
+        "Crea un intérprete nuevo por cada llamada, lo que multiplica el consumo de memoria del proceso",
+        "Cierra de forma permanente el flujo original, por lo que después ya no se puede imprimir en pantalla",
+        "Solo funciona con funciones que devuelven una cadena, y las de biblioteca suelen devolver otros tipos"
+      ],
+      "options_en": [
+        "It alters a process-wide resource, so it affects any other code that prints while the block lasts",
+        "It creates a fresh interpreter for every call, which multiplies the memory used by the process",
+        "It permanently closes the original stream, so printing to the screen is no longer possible afterwards",
+        "It only works with functions that return a string, and library functions usually return other types"
+      ],
+      "correct_index": 0,
+      "explanation_es": "La redirección sustituye `sys.stdout`, que es compartido por todo el proceso; por eso interfiere con otros hilos o con la biblioteca que lo llama.",
+      "explanation_en": "The redirection replaces `sys.stdout`, which the whole process shares, so it interferes with other threads or with the code calling the library.",
+      "source": "`contextlib` --- Utilities for `with`\\ -statement contexts — https://docs.python.org/3/library/contextlib.html"
+    },
+    {
+      "id": "q290803_002",
+      "skill_id": "sk290803",
+      "type": "multiple_choice",
+      "question_es": "Dentro de `with redirect_stdout(buf):` lanzas un proceso hijo que imprime texto. ¿Qué pasa con esa salida?",
+      "question_en": "Inside `with redirect_stdout(buf):` you launch a child process that prints text. What happens to that output?",
+      "options_es": [
+        "La redirección no la alcanza, así que esa salida no llega a `buf`",
+        "Provoca una excepción porque el hijo hereda un flujo ya reemplazado",
+        "Se captura en `buf` igual que cualquier `print` del propio programa",
+        "Se guarda en `buf`, pero solo cuando el bloque `with` termina"
+      ],
+      "options_en": [
+        "The redirection does not reach it, so it does not end up in `buf`",
+        "It raises an exception because the child inherits an already replaced stream",
+        "It is captured in `buf` just like any `print` from the program itself",
+        "It is stored in `buf`, but only once the `with` block finishes"
+      ],
+      "correct_index": 0,
+      "explanation_es": "El gestor solo reemplaza el objeto `sys.stdout` del intérprete actual; los subprocesos escriben en el descriptor real del sistema.",
+      "explanation_en": "The manager only swaps the current interpreter's `sys.stdout` object; subprocesses write to the real system descriptor.",
+      "source": "`contextlib` --- Utilities for `with`\\ -statement contexts — https://docs.python.org/3/library/contextlib.html"
+    },
+    {
+      "id": "q290803_003",
+      "skill_id": "sk290803",
+      "type": "multiple_choice",
+      "question_es": "Creas `cm = singleuse()` con una función decorada con `@contextmanager` y entras dos veces con `with cm:`. ¿Qué ocurre en la segunda?",
+      "question_en": "You create `cm = singleuse()` from a function decorated with `@contextmanager` and enter it twice with `with cm:`. What happens the second time?",
+      "options_es": [
+        "El bloque se omite sin avisar y el programa continúa tras el `with`",
+        "El cuerpo vuelve a ejecutarse y el gestor repite su preparación y su limpieza",
+        "Salta un `ValueError` indicando que el archivo asociado está cerrado",
+        "Salta un `RuntimeError` porque el generador ya no produce ningún valor"
+      ],
+      "options_en": [
+        "The block is skipped silently and the program continues after the `with`",
+        "The body runs again and the manager repeats its setup and its cleanup",
+        "A `ValueError` is raised saying the associated file is closed",
+        "A `RuntimeError` is raised because the generator no longer yields"
+      ],
+      "correct_index": 3,
+      "explanation_es": "Los gestores creados con `contextmanager` son de un solo uso: el generador ya se agotó, y el segundo intento falla con un `RuntimeError`.",
+      "explanation_en": "Managers built with `contextmanager` are single use: the generator is already exhausted, and the second attempt fails with a `RuntimeError`.",
+      "source": "`contextlib` --- Utilities for `with`\\ -statement contexts — https://docs.python.org/3/library/contextlib.html"
+    },
+    {
+      "id": "q290803_004",
+      "skill_id": "sk290803",
+      "type": "multiple_choice",
+      "question_es": "¿Cuál es la relación correcta entre ser reentrante y ser seguro entre hilos en `redirect_stdout`?",
+      "question_en": "What is the correct relationship between being reentrant and being thread safe for `redirect_stdout`?",
+      "options_es": [
+        "Es reentrante, pero no es seguro entre hilos: modifica un estado global",
+        "Es seguro entre hilos, y por eso mismo puede anidarse en varios `with`",
+        "Ser reentrante implica ser seguro entre hilos, así que cumple ambas cosas",
+        "No es reentrante ni seguro entre hilos, y cada uso exige un objeto nuevo"
+      ],
+      "options_en": [
+        "It is reentrant but not thread safe, because it changes a piece of global state",
+        "It is thread safe, and that is exactly why it can be nested in several `with` blocks",
+        "Being reentrant implies being thread safe, so it satisfies both properties",
+        "It is neither reentrant nor thread safe, and every use requires a new object"
+      ],
+      "correct_index": 0,
+      "explanation_es": "Reentrancia significa poder anidar el mismo gestor; la seguridad entre hilos es otra propiedad, y aquí falla porque se reasigna `sys.stdout`.",
+      "explanation_en": "Reentrancy means the same manager can be nested; thread safety is a separate property, and it fails here because `sys.stdout` gets rebound.",
+      "source": "`contextlib` --- Utilities for `with`\\ -statement contexts — https://docs.python.org/3/library/contextlib.html"
+    },
+    {
+      "id": "q290803_005",
+      "skill_id": "sk290803",
+      "type": "multiple_choice",
+      "question_es": "Llamas a `read()` sin tamaño (o con un valor negativo) sobre un flujo de texto. ¿Qué devuelve?",
+      "question_en": "You call `read()` with no size (or a negative one) on a text stream. What does it return?",
+      "options_es": [
+        "Todos los caracteres que quedan hasta el final, como una única cadena",
+        "Un solo carácter y deja el resto pendiente para la siguiente llamada",
+        "Únicamente la siguiente línea, terminada en salto de línea si lo hubiera",
+        "Una lista con las líneas restantes, una cadena por cada línea leída"
+      ],
+      "options_en": [
+        "All the remaining characters up to the end, as a single string",
+        "A single character, leaving the rest pending for the next call",
+        "Only the next line, ending in a newline character if there is one",
+        "A list of the remaining lines, one string for each line read"
+      ],
+      "correct_index": 0,
+      "explanation_es": "Sin tamaño positivo, `read` consume hasta el fin del flujo y entrega un `str`; la lectura por líneas corresponde a `readline`.",
+      "explanation_en": "Without a positive size, `read` consumes up to the end of the stream and hands back a `str`; line-by-line reading is what `readline` does.",
+      "source": "`io` --- Core tools for working with streams — https://docs.python.org/3/library/io.html"
+    },
+    {
+      "id": "q290803_006",
+      "skill_id": "sk290803",
+      "type": "multiple_choice",
+      "question_es": "¿Qué ocurre con el búfer de texto de un `StringIO` cuando se llama a su método `close`?",
+      "question_en": "What happens to the text buffer of a `StringIO` when its `close` method is called?",
+      "options_es": [
+        "El contenido se convierte en bytes y pasa a un búfer binario subyacente",
+        "El búfer se conserva intacto y solo se impide escribir más texto en él",
+        "El búfer se descarta, y el contenido acumulado deja de estar disponible",
+        "El contenido se vuelca a un archivo temporal que puede recuperarse después"
+      ],
+      "options_en": [
+        "The content is converted to bytes and moved to an underlying binary buffer",
+        "The buffer is kept intact and only further writing to it is blocked",
+        "The buffer is discarded, so the accumulated content is gone for good",
+        "The content is flushed to a temporary file that can be recovered later"
+      ],
+      "correct_index": 2,
+      "explanation_es": "`StringIO` vive solo en memoria: al cerrarlo se libera su búfer. Por eso conviene leer `getvalue()` antes de cerrar el flujo.",
+      "explanation_en": "`StringIO` lives purely in memory: closing it releases its buffer. That is why you should read `getvalue()` before closing the stream.",
+      "source": "`io` --- Core tools for working with streams — https://docs.python.org/3/library/io.html"
+    },
+    {
+      "id": "q290804ex001",
+      "skill_id": "sk290804",
+      "type": "fill_blank_exec",
+      "difficulty_tier": "medium",
+      "question_es": "Completa el hueco para que el programa imprima `5`.\n\n```python\nimport difflib\n\na = [\"a\", \"b\", \"c\", \"d\", \"e\"]\nb = [\"a\", \"b\", \"X\", \"d\", \"e\"]\nprint(len(list(difflib.unified_diff(a, b, n=___, lineterm=\"\"))))\n```",
+      "question_en": "Fill in the blank so the program prints `5`.\n\n```python\nimport difflib\n\na = [\"a\", \"b\", \"c\", \"d\", \"e\"]\nb = [\"a\", \"b\", \"X\", \"d\", \"e\"]\nprint(len(list(difflib.unified_diff(a, b, n=___, lineterm=\"\"))))\n```",
+      "options_es": null,
+      "options_en": null,
+      "correct_index": null,
+      "correct_answer_es": "5",
+      "correct_answer_en": "5",
+      "explanation_es": "Con `n=0` no se incluyen líneas de contexto: quedan las tres líneas de control (`---`, `+++`, `@@`), la línea quitada y la añadida, 5 en total. Con `n=1` saldrían 7.",
+      "explanation_en": "With `n=0` no context lines are included: what remains is the three control lines (`---`, `+++`, `@@`), the removed line and the added one, 5 in total. With `n=1` there would be 7.",
+      "source": "`difflib` --- Helpers for computing deltas — https://docs.python.org/3/library/difflib.html",
+      "expected_time_ms": 60000
+    },
+    {
+      "id": "q290804ex002",
+      "skill_id": "sk290804",
+      "type": "fill_blank_exec",
+      "difficulty_tier": "medium",
+      "question_es": "Completa el hueco para que el programa imprima `['apple']`.\n\n```python\nimport difflib\n\nwords = [\"ape\", \"apple\", \"peach\", \"puppy\"]\nprint(difflib.get_close_matches(\"appel\", words, n=___))\n```",
+      "question_en": "Fill in the blank so the program prints `['apple']`.\n\n```python\nimport difflib\n\nwords = [\"ape\", \"apple\", \"peach\", \"puppy\"]\nprint(difflib.get_close_matches(\"appel\", words, n=___))\n```",
+      "options_es": null,
+      "options_en": null,
+      "correct_index": null,
+      "correct_answer_es": "['apple']",
+      "correct_answer_en": "['apple']",
+      "explanation_es": "`n` fija el máximo de coincidencias devueltas, ordenadas de más a menos parecidas. Con `n=1` solo queda la mejor, `'apple'`; con el valor habitual saldrían también `'ape'`.",
+      "explanation_en": "`n` sets the maximum number of matches returned, sorted from most to least similar. With `n=1` only the best one, `'apple'`, remains; with the usual limit `'ape'` would show up too.",
+      "source": "`difflib` --- Helpers for computing deltas — https://docs.python.org/3/library/difflib.html",
+      "expected_time_ms": 60000
+    },
+    {
+      "id": "q290804ex003",
+      "skill_id": "sk290804",
+      "type": "fill_blank_exec",
+      "difficulty_tier": "medium",
+      "question_es": "Completa el hueco para que el programa imprima la salida esperada.\n\n```python\nimport difflib\n\nold = [b\"red\"]\nnew = [b\"blue\"]\nprint(list(difflib.diff_bytes(___, old, new, lineterm=b\"\")))\n```",
+      "question_en": "Fill in the blank so the program prints the expected output.\n\n```python\nimport difflib\n\nold = [b\"red\"]\nnew = [b\"blue\"]\nprint(list(difflib.diff_bytes(___, old, new, lineterm=b\"\")))\n```",
+      "options_es": null,
+      "options_en": null,
+      "correct_index": null,
+      "correct_answer_es": "[b'--- ', b'+++ ', b'@@ -1 +1 @@', b'-red', b'+blue']",
+      "correct_answer_en": "[b'--- ', b'+++ ', b'@@ -1 +1 @@', b'-red', b'+blue']",
+      "explanation_es": "El primer argumento de `diff_bytes` es la función que genera el diff, normalmente `unified_diff` o `context_diff`. Con `unified_diff` salen las cabeceras `---`, `+++` y `@@` y las líneas `-red` y `+blue`, todas como bytes.",
+      "explanation_en": "The first argument of `diff_bytes` is the function that builds the diff, usually `unified_diff` or `context_diff`. With `unified_diff` you get the `---`, `+++` and `@@` headers plus the `-red` and `+blue` lines, all as bytes.",
+      "source": "`difflib` --- Helpers for computing deltas — https://docs.python.org/3/library/difflib.html",
+      "expected_time_ms": 60000
+    },
+    {
+      "id": "q290804ex004",
+      "skill_id": "sk290804",
+      "type": "fill_blank_exec",
+      "difficulty_tier": "medium",
+      "question_es": "Completa el hueco para que el programa imprima `['one\\n', 'two\\n']`.\n\n```python\nimport difflib\n\na = [\"one\\n\", \"two\\n\"]\nb = [\"one\\n\", \"three\\n\"]\ndelta = list(difflib.ndiff(a, b))\nprint(list(difflib.___(delta, 1)))\n```",
+      "question_en": "Fill in the blank so the program prints `['one\\n', 'two\\n']`.\n\n```python\nimport difflib\n\na = [\"one\\n\", \"two\\n\"]\nb = [\"one\\n\", \"three\\n\"]\ndelta = list(difflib.ndiff(a, b))\nprint(list(difflib.___(delta, 1)))\n```",
+      "options_es": null,
+      "options_en": null,
+      "correct_index": null,
+      "correct_answer_es": "['one\\n', 'two\\n']",
+      "correct_answer_en": "['one\\n', 'two\\n']",
+      "explanation_es": "`restore(delta, 1)` extrae del delta las líneas que venían de la primera secuencia y les quita el prefijo de dos caracteres, es decir, reconstruye `a`.",
+      "explanation_en": "`restore(delta, 1)` pulls out of the delta the lines that came from the first sequence and strips their two-character prefix, which rebuilds `a`.",
+      "source": "`difflib` --- Helpers for computing deltas — https://docs.python.org/3/library/difflib.html",
+      "expected_time_ms": 60000
+    },
+    {
+      "id": "q290804_001",
+      "skill_id": "sk290804",
+      "type": "multiple_choice",
+      "question_es": "En el resultado de `Differ`, ¿qué representa una línea que empieza por `? `?",
+      "question_en": "In the output of `Differ`, what does a line starting with `? ` represent?",
+      "options_es": [
+        "Una línea idéntica que está presente en las dos secuencias comparadas",
+        "Una línea que solo aparece en la segunda de las secuencias dadas",
+        "Una guía visual hacia cambios internos que no estaba en las entradas",
+        "Una línea que no se pudo comparar a causa de su codificación de texto"
+      ],
+      "options_en": [
+        "An identical line that is present in both compared sequences",
+        "A line that appears only in the second of the given sequences",
+        "A guide to changes within a line that neither input contained",
+        "A line that could not be compared because of its text encoding"
+      ],
+      "correct_index": 2,
+      "explanation_es": "Las líneas con `? ` las añade `Differ` para guiar la vista hacia cambios dentro de una línea; no pertenecen a ninguna de las secuencias de entrada. Las comunes llevan dos espacios y las exclusivas de la segunda, `+ `.",
+      "explanation_en": "`Differ` adds the `? ` lines to guide the eye toward changes inside a line; they belong to neither input sequence. Common lines carry two spaces and lines unique to the second sequence carry `+ `.",
+      "source": "`difflib` --- Helpers for computing deltas — https://docs.python.org/3/library/difflib.html"
+    },
+    {
+      "id": "q290804_002",
+      "skill_id": "sk290804",
+      "type": "multiple_choice",
+      "question_es": "Pasas a `unified_diff` dos listas de cadenas sin salto de línea final y quieres que también las cabeceras salgan sin él. ¿Qué argumento usas?",
+      "question_en": "You pass `unified_diff` two lists of strings with no trailing newline and want the header lines to come out without one too. Which argument do you use?",
+      "options_es": [
+        "`tofile=\"\"`",
+        "`lineterm=\"\"`",
+        "`n=0`",
+        "`fromfiledate=\"\"`"
+      ],
+      "options_en": [
+        "`tofile=\"\"`",
+        "`lineterm=\"\"`",
+        "`n=0`",
+        "`fromfiledate=\"\"`"
+      ],
+      "correct_index": 1,
+      "explanation_es": "`lineterm` fija el terminador de las líneas de control (`---`, `+++`, `@@`); con una cadena vacía la salida queda uniformemente sin saltos de línea. `n` solo cambia las líneas de contexto y los demás solo los nombres o fechas del encabezado.",
+      "explanation_en": "`lineterm` sets the terminator of the control lines (`---`, `+++`, `@@`); with an empty string the output has no newlines throughout. `n` only changes the context lines and the others only change header names or dates.",
+      "source": "`difflib` --- Helpers for computing deltas — https://docs.python.org/3/library/difflib.html"
+    },
+    {
+      "id": "q290804_003",
+      "skill_id": "sk290804",
+      "type": "multiple_choice",
+      "question_es": "Registras una función con `addTypeEqualityFunc` para la clase `Point`. Luego `assertEqual` recibe dos instancias de una subclase de `Point`. ¿Qué ocurre?",
+      "question_en": "You register a function with `addTypeEqualityFunc` for class `Point`. Then `assertEqual` receives two instances of a subclass of `Point`. What happens?",
+      "options_es": [
+        "No se usa la función registrada, porque solo cuenta el tipo exacto",
+        "Se usa la función registrada, porque la subclase hereda el registro",
+        "Se usa la función registrada solo si la subclase no redefine `__eq__`",
+        "Se lanza un `TypeError` porque la subclase no está registrada"
+      ],
+      "options_en": [
+        "The registered function is skipped, because only the exact type counts",
+        "The registered function is used, because the subclass inherits the entry",
+        "The registered function is used only if the subclass skips `__eq__`",
+        "A `TypeError` is raised because the subclass is not registered"
+      ],
+      "correct_index": 0,
+      "explanation_es": "La función se llama para objetos del mismo tipo exacto, no de subclases. Con instancias de una subclase, `assertEqual` no la consulta.",
+      "explanation_en": "The function is called for objects of exactly the registered type, not of its subclasses. With subclass instances, `assertEqual` does not consult it.",
+      "source": "`unittest` --- Unit testing framework — https://docs.python.org/3/library/unittest.html"
+    },
+    {
+      "id": "q290804_004",
+      "skill_id": "sk290804",
+      "type": "multiple_choice",
+      "question_es": "¿Qué efecto tiene asignar `None` al atributo `maxDiff` de un `TestCase`?",
+      "question_en": "What effect does assigning `None` to the `maxDiff` attribute of a `TestCase` have?",
+      "options_es": [
+        "Limita el diff a la primera línea que difiere por completo",
+        "Elimina el límite de longitud y los diffs salen completos",
+        "Desactiva los diffs y el fallo solo enseña el mensaje corto",
+        "Restablece el límite habitual de longitud de los diffs"
+      ],
+      "options_en": [
+        "Limits the diff to the first line that differs entirely",
+        "Removes the length limit, so the diffs are shown in full",
+        "Turns diffs off so a failure shows only the short message",
+        "Restores the usual limit on the length of the diffs shown"
+      ],
+      "correct_index": 1,
+      "explanation_es": "`maxDiff` limita la longitud de los diffs de `assertSequenceEqual`, `assertDictEqual` y `assertMultiLineEqual`. Con `None` no hay máximo.",
+      "explanation_en": "`maxDiff` limits the length of the diffs from `assertSequenceEqual`, `assertDictEqual` and `assertMultiLineEqual`. With `None` there is no maximum.",
+      "source": "`unittest` --- Unit testing framework — https://docs.python.org/3/library/unittest.html"
+    },
+    {
+      "id": "q290804_005",
+      "skill_id": "sk290804",
+      "type": "multiple_choice",
+      "question_es": "¿Para qué sirve `difflib.diff_bytes`?",
+      "question_en": "What is `difflib.diff_bytes` for?",
+      "options_es": [
+        "Acelerar la comparación descartando las líneas consideradas basura",
+        "Comparar datos de codificación dudosa y recibir el delta en bytes",
+        "Decodificar entradas como UTF-8 y devolver el delta como texto",
+        "Pasar líneas de texto a bytes antes de guardarlas en un archivo"
+      ],
+      "options_en": [
+        "Speeding up the comparison by dropping the lines regarded as junk",
+        "Comparing data of unclear encoding and getting a delta in bytes",
+        "Decoding inputs as UTF-8 and returning the delta lines as text",
+        "Turning text lines into bytes before saving them to a disk file"
+      ],
+      "correct_index": 1,
+      "explanation_es": "`diff_bytes` convierte las entradas a `str` sin pérdida, aplica una función como `unified_diff` y devuelve el resultado de nuevo en bytes, con las mismas codificaciones que los datos originales.",
+      "explanation_en": "`diff_bytes` losslessly converts the inputs to `str`, applies a function such as `unified_diff` and converts the result back to bytes, keeping the same encodings as the original data.",
+      "source": "`difflib` --- Helpers for computing deltas — https://docs.python.org/3/library/difflib.html"
+    },
+    {
+      "id": "q290804_006",
+      "skill_id": "sk290804",
+      "type": "multiple_choice",
+      "question_es": "¿Qué pasa si una llamada a `assertAlmostEqual` recibe a la vez `delta` y `places`?",
+      "question_en": "What happens if a call to `assertAlmostEqual` receives both `delta` and `places`?",
+      "options_es": [
+        "Se aplica `delta` y se ignora `places` sin emitir ningún aviso",
+        "Prevalece `places` y `delta` se omite sin ningún aviso",
+        "La llamada falla con `TypeError` si recibe ambos parámetros",
+        "Se aplica la más estricta de las dos tolerancias recibidas"
+      ],
+      "options_en": [
+        "`delta` is applied and `places` is ignored without any warning",
+        "`places` prevails and `delta` is skipped without any warning",
+        "The call fails with a `TypeError` if it gets both parameters",
+        "The stricter of the two tolerances received is applied"
+      ],
+      "correct_index": 2,
+      "explanation_es": "`delta` y `places` son alternativas excluyentes: darlas juntas provoca un `TypeError`.",
+      "explanation_en": "`delta` and `places` are mutually exclusive alternatives: giving both raises a `TypeError`.",
+      "source": "`unittest` --- Unit testing framework — https://docs.python.org/3/library/unittest.html"
+    }
+  ]
+}
